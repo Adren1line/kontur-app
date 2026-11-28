@@ -10433,7 +10433,7 @@ html #app #hideBadge:hover {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.103';
+const APP_VER = '59.104';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -89148,6 +89148,7 @@ function drawKitchen3D(canvas, e) {
 
 
 
+
 /** kinds: g — group (island / bar), cab — has cabinets, wall — placed against a wall */
 const ISK = {
   island: {
@@ -90124,6 +90125,19 @@ function islandChecks(e) {
   return out;
 }
 
+/** The cabinets of the island as one kitchen with a run per side (for the drawings): the free island itself, otherwise the virtual kitchens merged. */
+function islandKitAll(e) {
+  if (e.kind === 'free') return islandKit(e);
+  const VK = virtKits(e);
+  if (!VK.length) return null;
+  const runs = [],
+    mods = [];
+  VK.forEach((k, i) => {
+    runs.push({ ...k.runs[0], depth: k.cfg.depth });
+    for (const m of k.mods) mods.push({ ...m, id: i * 100 + m.id, run: i });
+  });
+  return { type: 'kitchen', id: e.id, island: e.id, runs, mods, cfg: { ...VK[0].cfg } };
+}
 /* ---------- virtual kitchens for the cabinets ---------- */
 function virtKits(e) {
   const M = islandModel(e),
@@ -90516,7 +90530,7 @@ XT.kisland = {
           `${F.length} + ${Bk.length}`,
           cR('Рабочая сторона', list(F, 0)) +
             cR('Задняя сторона', list(Bk, 1)) +
-            `<dt></dt><dd><button class="btn pri" data-ixa="kd">Конструктор острова…</button></dd><dt></dt><dd class="hint" style="text-align:left">В конструкторе — модули обеих сторон из каталога кухни (техника, мойки, свои модули из деталей); торцы, свесы и столешница — здесь.</dd>`
+            `<dt></dt><dd><button class="btn pri" data-ixa="kd">Конструктор острова…</button> <button class="btn" data-ixa="dw" title="Деталировка, раскрой, комплект и инструкция по сборке">Чертежи и сборка…</button></dd><dt></dt><dd class="hint" style="text-align:left">В конструкторе — модули обеих сторон из каталога кухни (техника, мойки, свои модули из деталей); торцы, свесы и столешница — здесь.</dd>`
         ],
         [
           'Проверки',
@@ -90589,7 +90603,7 @@ XT.kisland = {
           )
           .join('') +
         cR('Сумма', `${fmt(mods.reduce((a, m) => a + +m.w, 0))} из ${fmt(c.L)} мм`) +
-        `<dt></dt><dd><button class="btn" data-ixa="add">+ Модуль</button> <button class="btn" data-ixa="auto">Заполнить автоматически</button></dd><dt></dt><dd><button class="btn" data-ixa="free" title="Остров станет свободной сборкой: модули обеих сторон, торцы и свесы — по-своему, в конструкторе">Собрать по-своему (из модулей)…</button></dd>`
+        `<dt></dt><dd><button class="btn" data-ixa="add">+ Модуль</button> <button class="btn" data-ixa="auto">Заполнить автоматически</button> <button class="btn" data-ixa="dw" title="Деталировка, раскрой, комплект и инструкция по сборке">Чертежи и сборка…</button></dd><dt></dt><dd><button class="btn" data-ixa="free" title="Остров станет свободной сборкой: модули обеих сторон, торцы и свесы — по-своему, в конструкторе">Собрать по-своему (из модулей)…</button></dd>`
       : '';
     return xGroups(e, [
       [K.g === 'b' ? 'Барная стойка' : 'Остров', K.n, xRows(e, rows)],
@@ -90642,6 +90656,10 @@ XT.kisland = {
             openKitchen(e.id);
             return;
           }
+          if (a === 'dw') {
+            openFurnDraw('kitchen', e.id);
+            return;
+          }
           if (a === 'free') {
             const c0 = icfg(e);
             const M0 = islandModel(e);
@@ -90674,6 +90692,17 @@ XT.kisland = {
     );
   },
   fields: e => [],
+  /** Drawing model for blocks/furniture/furniture-drawings: the modules of both sides as kitchen modules. */
+  furn(e) {
+    const K = islandKitAll(e);
+    if (!K) return { units: [], title: 'Остров без шкафов', hw: [], kit: null };
+    return {
+      units: kitFurnUnits(K),
+      title: `${(ISK[e.kind] || ISK.island).n}: ${K.mods.length} модулей`,
+      hw: kitHardware(K).map(h => [h.n, h.q, h.u]),
+      kit: K
+    };
+  },
   spec(e, put) {
     const M = islandModel(e),
       c = M.c;
@@ -90953,7 +90982,7 @@ const isCarcass = p =>
 
 /**
  * Drilling of one unit. opts: { join: 'conf' | 'minifix', handle, hSize, wallUnit }.
- * Adds p.holes to the parts and returns the counts { conf, cam, dowel, pin, cups, plates, run, hdlScrews, halfOverlay }.
+ * Adds p.holes to the parts (a joint hole of the butting part carries mn — the name of the part it rests on) and returns the counts { conf, cam, dowel, pin, cups, plates, run, hdlScrews, halfOverlay }.
  */
 function drillUnit(U, opts = {}) {
   const join = opts.join === 'minifix' ? 'minifix' : 'conf';
@@ -91016,7 +91045,7 @@ function drillUnit(U, opts = {}) {
       if (join === 'conf') {
         for (const s of sp) {
           hole(A, ga, pt(s, cB, zA), { f: fA, d: 7, dep: R1(ga.t), thr: true, k: 'conf' });
-          hole(B, gb, pt(s, cB, zA), { f: 'E', e: edgeB, d: 5, dep: R1(50 - ga.t + 2), k: 'conf' });
+          hole(B, gb, pt(s, cB, zA), { f: 'E', e: edgeB, d: 5, dep: R1(50 - ga.t + 2), k: 'conf', mn: A.name });
           N.conf++;
         }
       } else {
@@ -91043,18 +91072,19 @@ function drillUnit(U, opts = {}) {
         })();
         for (const s of sp) {
           hole(A, ga, pt(s, cB, zA), { f: fA, d: 5, dep: 11, k: 'bolt' });
-          hole(B, gb, pt(s, cB, zA), { f: 'E', e: edgeB, d: 8, dep: 32, k: 'bolt' });
+          hole(B, gb, pt(s, cB, zA), { f: 'E', e: edgeB, d: 8, dep: 32, k: 'bolt', mn: A.name });
           hole(B, gb, pt(s, faceBin === 'hi' ? gb.hi[bt] : gb.lo[bt], camIn), {
             f: faceOf(gb, faceBin),
             d: 15,
             dep: R1(Math.min(13, gb.t - 3)),
-            k: 'cam'
+            k: 'cam',
+            mn: A.name
           });
           N.cam++;
         }
         for (const v of dw) {
           hole(A, ga, pt(v, cB, zA), { f: fA, d: 8, dep: R1(Math.min(12, ga.t - 4)), k: 'dowel' });
-          hole(B, gb, pt(v, cB, zA), { f: 'E', e: edgeB, d: 8, dep: 20, k: 'dowel' });
+          hole(B, gb, pt(v, cB, zA), { f: 'E', e: edgeB, d: 8, dep: 20, k: 'dowel', mn: A.name });
           N.dowel++;
         }
       }
@@ -91261,6 +91291,7 @@ function drCSV(M) {
 
 
 
+
 /* корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой,
    карты раскроя ЛДСП / ХДФ / МДФ, схема сборки (аксонометрия с разнесением), спецификация материалов и фурнитуры */
 var FD_SHEET = {
@@ -91291,7 +91322,7 @@ function kitUnitCfg(e, it) {
     m = it.m,
     k = m.kind,
     w = +m.w;
-  const cd = c.depth - 40;
+  const cd = ((it.r && it.r.depth) || c.depth) - 40;
   if (it.row === 'low') {
     const tall = it.tall;
     return {
@@ -91331,6 +91362,7 @@ function kitUnitCfg(e, it) {
     fcol: c.fcol
   };
 }
+/** Units of the drawing model of a kitchen (or of the pseudo kitchen of an island): modules with fronts and drawer boxes, and the decorative ends. */
 function kitFurnUnits(e) {
   const L = kitLayout(e),
     c = e.cfg;
@@ -91460,7 +91492,7 @@ function kitFurnUnits(e) {
 function furnModel(kind, id) {
   const e = byId(id);
   if (!e) return null;
-  let units, title, hw;
+  let units, title, hw, ke;
   if (kind === 'cab') {
     const c = e.cfg;
     units = [cabFurnUnit(c, `${CBK[c.kind] || 'Корпус'} ${c.w}×${c.h}×${c.d}`)];
@@ -91471,14 +91503,16 @@ function furnModel(kind, id) {
     units = F.units;
     title = F.title;
     hw = F.hw;
+    ke = F.kit || null;
   } else {
     units = kitFurnUnits(e);
     title = `Кухня: ${e.runs.length} ${e.runs.length === 1 ? 'стена' : 'стены'}, ${units.length} модулей`;
     hw = kitHardware(e).map(h => [h.n, h.q, h.u]);
   }
   // drilling from the part geometry: connectors at the joints, shelf pins, hinges, runners, handles
-  const cfg = e.cfg || {};
-  const join = cfg.join === 'minifix' ? 'minifix' : 'conf';
+  const cfg = ke ? ke.cfg : e.cfg || {};
+  const join = (e.cfg || {}).join === 'minifix' ? 'minifix' : 'conf';
+  if (ke) kind = 'kitchen';
   const NT = {};
   const sumN = N => {
     for (const [k, v] of Object.entries(N)) NT[k] = (NT[k] || 0) + v;
@@ -91504,6 +91538,9 @@ function furnModel(kind, id) {
     }
   } else for (const U of units) sumN(drillUnit(U, { ...dOpts, wallUnit: !!(U.it && U.it.row !== 'low') }));
   hw = hw.filter(h => !/^Конфирмат/.test(h[0])).concat(drHardware(NT, join));
+  // shelf pins counted from the drilling when the item's own list has no such row (the kitchen)
+  if (NT.pin && !hw.some(h => /Полкодержатель/.test(h[0])))
+    hw.push(['Полкодержатель Ø5 (под переставные полки)', NT.pin, 'шт']);
   // positions: identical parts (with identical drilling) share a number
   const pos = new Map();
   let np = 0;
@@ -91545,7 +91582,10 @@ function furnModel(kind, id) {
     for (const p of P) if (p.mat === mat) for (let i = 0; i < p.qty; i++) items.push({ w: p.L, h: p.W, pos: p.no });
     if (items.length) cut[mat] = furnPackSheets(items, FD_SHEET[mat].W, FD_SHEET[mat].H);
   }
-  return { kind, id, e, title, units, P, hw, area, edges, cut, join, drill: NT };
+  const KE = ke || (kind === 'kitchen' ? e : null);
+  // hardware of one module (hinges, drawers, legs, hangers …) for the assembly steps of the kitchen
+  const unitHw = U => (KE && U.it ? kitHardware({ ...KE, mods: [U.it.m] }).map(h => [h.n, h.q, h.u]) : []);
+  return { kind, id, e: ke || e, title, units, P, hw, area, edges, cut, join, drill: NT, own: e, unitHw };
 }
 /* ---------- MaxRects (best short side fit), rotation allowed, kerf + trim ---------- */
 function furnPackSheets(items, SW, SH) {
@@ -91715,9 +91755,21 @@ function fdFrame(M, title, sheetName, no, tot, scale) {
     svgT(X + 1, Y + 34, 'Пров.', 2.5) +
     svgT(X + 1, Y + 49, 'Утв.', 2.5);
   s +=
-    svgT(X + 125, Y + 9, M.e.name || 'Изделие №' + M.id, 4, 'middle') +
-    svgT(X + 100, Y + 24, title.length > 46 ? title.slice(0, 45) + '…' : title, 3.2, 'middle') +
-    svgT(X + 100, Y + 31, sheetName, 3.2, 'middle') +
+    svgT(X + 125, Y + 9, (M.own || M.e).name || 'Изделие №' + M.id, 4, 'middle') +
+    svgT(
+      X + 100,
+      Y + 24,
+      title.length > 64 ? title.slice(0, 63) + '…' : title,
+      Math.min(3.2, 125 / Math.max(1, title.length)),
+      'middle'
+    ) +
+    svgT(
+      X + 100,
+      Y + 31,
+      sheetName.length > 64 ? sheetName.slice(0, 63) + '…' : sheetName,
+      Math.min(3.2, 125 / Math.max(1, sheetName.length)),
+      'middle'
+    ) +
     svgT(X + 100, Y + 50, M.mat || 'ЛДСП 16 · кромка ПВХ', 2.6, 'middle');
   s +=
     svgT(X + 143, Y + 19, 'Лист', 2.4, 'middle') +
@@ -92209,128 +92261,6 @@ function fdCut(M, mat, from) {
     );
   return { body: s, scale: fdScale(k) };
 }
-/* ---------- sheet: assembly scheme (isometric, exploded) ---------- */
-function fdAssembly(M, unitIdx) {
-  const U = M.units[unitIdx || 0];
-  const c = U.c;
-  const W = +c.w,
-    H = +c.h,
-    D = +c.d;
-  const C3 = [W / 2, D / 2, H / 2];
-  const iso = (x, y, z) => [(x - y) * 0.866, -z + (x + y) * 0.5];
-  let s = '';
-  const ex = U.parts
-    .filter(p => p.box)
-    .map(p => {
-      const b = p.box.slice();
-      const sz = [b[3] - b[0], b[4] - b[1], b[5] - b[2]];
-      const thin = sz.indexOf(Math.min(...sz));
-      const ctr = [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2];
-      const off = [0, 0, 0];
-      const f = p.grp === 'Фасады' ? [0, 1, 0] : p.mat === 'hdf' ? [0, -1, 0] : null;
-      if (f) {
-        off[1] = f[1] * Math.max(220, D * 0.5);
-      } else {
-        const dir = Math.sign(ctr[thin] - C3[thin]) || (thin === 2 ? 1 : 1);
-        off[thin] = dir * (thin === 2 ? Math.max(120, H * 0.08) : Math.max(160, W * 0.18));
-      }
-      if (p.grp === 'Ящики') off[1] += Math.max(200, D * 0.4);
-      return { p, b: [b[0] + off[0], b[1] + off[1], b[2] + off[2], b[3] + off[0], b[4] + off[1], b[5] + off[2]] };
-    });
-  let mnx = 1e9,
-    mny = 1e9,
-    mxx = -1e9,
-    mxy = -1e9;
-  for (const q of ex)
-    for (const x of [q.b[0], q.b[3]])
-      for (const y of [q.b[1], q.b[4]])
-        for (const z of [q.b[2], q.b[5]]) {
-          const [u, v] = iso(x, y, z);
-          mnx = Math.min(mnx, u);
-          mxx = Math.max(mxx, u);
-          mny = Math.min(mny, v);
-          mxy = Math.max(mxy, v);
-        }
-  const k = Math.min(215 / (mxx - mnx), 215 / (mxy - mny));
-  const ox = 28 - mnx * k,
-    oy = 12 - mny * k;
-  const T = (x, y, z) => {
-    const [u, v] = iso(x, y, z);
-    return [ox + u * k, oy + v * k];
-  };
-  ex.sort(
-    (a, b) =>
-      a.b[0] + a.b[3] + a.b[1] + a.b[4] + a.b[2] + a.b[5] - (b.b[0] + b.b[3] + b.b[1] + b.b[4] + b.b[2] + b.b[5])
-  );
-  const fill = { front: '#f3efe6', hdf: '#efe9dd', ldsp: '#ffffff' };
-  const sh = (hex, f) => hex;
-  const poly = (pts, col) =>
-    `<polygon points="${pts.map(p => p.map(v => v.toFixed(2)).join(',')).join(' ')}" fill="${col}" stroke="#000" stroke-width="0.22" stroke-linejoin="round"/>`;
-  for (const q of ex) {
-    const [x0, y0, z0, x1, y1, z1] = q.b;
-    const base = q.p.grp === 'Ящики' ? '#e8e3da' : fill[q.p.mat] || '#fff';
-    s +=
-      poly([T(x0, y1, z1), T(x1, y1, z1), T(x1, y0, z1), T(x0, y0, z1)], base) +
-      poly([T(x0, y1, z0), T(x1, y1, z0), T(x1, y1, z1), T(x0, y1, z1)], '#e9e6df') +
-      poly([T(x1, y0, z0), T(x1, y1, z0), T(x1, y1, z1), T(x1, y0, z1)], '#d9d5cc');
-  }
-  const seen = new Set();
-  const AN = [];
-  let rx = -1e9;
-  for (const q of ex)
-    for (const x of [q.b[0], q.b[3]])
-      for (const y of [q.b[1], q.b[4]]) for (const z of [q.b[2], q.b[5]]) rx = Math.max(rx, T(x, y, z)[0]);
-  for (const q of ex.slice().reverse()) {
-    if (seen.has(q.p.pos)) continue;
-    seen.add(q.p.pos);
-    const [x0, y0, z0, x1, y1, z1] = q.b;
-    const a = T(x0 + (x1 - x0) * 0.7, y1, z0 + (z1 - z0) * 0.6);
-    AN.push({ x: a[0], y: a[1], no: q.p.pos });
-  }
-  s += balloonCol(AN, Math.min(250, rx + 10), 14, 225);
-  // steps
-  const has = n => U.parts.some(p => p.name.includes(n));
-  const steps = [
-    M.join === 'minifix'
-      ? 'Присадка по картам присадки: эксцентрики Ø15 в пласти, штоки Ø8 в торцах и Ø5 в пласти, шканты Ø8; полкодержатели Ø5; чашки петель Ø35 гл. 13 с вкладышами INSERTA Ø8.'
-      : 'Присадка по картам присадки: конфирматы — Ø7 насквозь в пласти и Ø5 в торце; полкодержатели Ø5; чашки петель Ø35 гл. 13 с вкладышами INSERTA Ø8.',
-    M.join === 'minifix'
-      ? 'Вклеить шканты в торцы, вкрутить штоки в пласти; дно и крышу (царги) соединить с левой боковиной, затянуть эксцентрики, затем правую боковину.'
-      : 'Дно и крышу (царги) соединить с левой боковиной конфирматами 7×50, затем правую боковину.',
-    has('Перегородка') ? 'Установить перегородки (конфирматы через дно и крышу).' : null,
-    has('Цоколь') ? 'Закрепить цоколь и заднюю царгу.' : null,
-    c.back !== 'none' ? 'Проверить диагонали корпуса, прибить/прикрутить заднюю стенку ХДФ (шаг 150 мм).' : null,
-    has('Полка') ? 'Установить полкодержатели и полки.' : null,
-    has('Ящика') || has('ящика')
-      ? 'Собрать ящики Blum (дно + задняя стенка по формулам), установить направляющие на боковины.'
-      : null,
-    has('Фасад') ? 'Навесить фасады на петли Blum CLIP top, отрегулировать зазоры 2–3 мм.' : null,
-    c.legs || c.kitchen
-      ? 'Установить регулируемые опоры, выставить по уровню; закрепить к стене.'
-      : 'Закрепить изделие к стене (уголки / навесы).'
-  ].filter(Boolean);
-  let y = 128;
-  s += svgT(262, y - 6, 'Порядок сборки', 3.5, 'start', 'font-weight="600"');
-  steps.forEach((t, i) => {
-    const words = `${i + 1}. ${t}`.split(' ');
-    let line = '';
-    const lines = [];
-    for (const w of words) {
-      if ((line + ' ' + w).length > 58) {
-        lines.push(line);
-        line = w;
-      } else line = line ? line + ' ' + w : w;
-    }
-    lines.push(line);
-    for (const l of lines) {
-      if (y < 232) s += svgT(262, y, l, 2.5);
-      y += 3.6;
-    }
-    y += 1.2;
-  });
-  s += svgT(28, 232, `Схема сборки: ${U.name} (аксонометрия, детали разнесены)`, 3);
-  return { body: s, scale: '—' };
-}
 /* ---------- sheet: hardware calculation — what was counted and by which rule ---------- */
 function fdHwCalc(M) {
   let s = '';
@@ -92564,23 +92494,7 @@ function furnSheets(M, sel) {
         f: () => fdCut(M, mat, i)
       });
   }
-  let ui = 0;
-  if (M.kind === 'casework')
-    ui = Math.max(
-      0,
-      M.units.findIndex(u => u.sec === CWD.sel)
-    );
-  if (M.kind === 'kitchen') {
-    const i = M.units.findIndex(u => u.mod === sel);
-    ui =
-      i >= 0
-        ? i
-        : Math.max(
-            0,
-            M.units.findIndex(u => u.it && u.it.row === 'low' && !u.it.tall)
-          );
-  }
-  out.push({ n: 'Схема сборки', f: () => fdAssembly(M, ui) });
+  out.push(...asmSheets(M, sel));
   out.push({ n: 'Расчёт фурнитуры', f: () => fdHwCalc(M) });
   for (let i = 0; i * 34 < M.P.length; i++)
     out.push({ n: `Спецификация${M.P.length > 34 ? ' ' + (i + 1) : ''}`, f: () => fdSpec(M, i) });
@@ -142265,6 +142179,1643 @@ specSection('wall-finish', {
   }
 });
 
+// ===== blocks/furniture/asm-details.js =====
+/**
+ * blocks/furniture/asm-details
+ *
+ * Enlarged details of the fastening for the assembly steps («Узел А»): the confirmat and the minifix joint in section, the back
+ * panel with nails, a shelf pin, a drawer runner, a hinge with its three adjustments, a handle, a leg and wall fixing, a
+ * coupe track, a cap. Each detail is drawn in a 100 × 80 design box and scaled to the place on the sheet.
+ */
+
+
+const ADK = '#1d1d1d';
+/** Hatched pattern of a section (once per sheet, repeated definitions are the same). */
+const ASMD_HATCH = `<defs><pattern id="asmHatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2.2" stroke="#7a6a52" stroke-width="0.35"/></pattern></defs>`;
+/** Rectangle of the detail drawing. */
+const adR = (x, y, w, h, f = '#fff', sw = 0.45) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${ADK}" stroke-width="${sw}"/>`;
+/** Hatched rectangle — a section of a panel. */
+const adSec = (x, y, w, h) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f1e6cf" stroke="${ADK}" stroke-width="0.5"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#asmHatch)"/>`;
+/** Line of the detail drawing. */
+const adLn = (x1, y1, x2, y2, w = 0.4, c = ADK, d = '') =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+/** Circle of the detail drawing. */
+const adCi = (x, y, rr, f = '#fff', sw = 0.45) =>
+  `<circle cx="${x}" cy="${y}" r="${rr}" fill="${f}" stroke="${ADK}" stroke-width="${sw}"/>`;
+/** Text of the detail drawing (a little larger than the sheet default). */
+const adTx = (x, y, t, sz = 3.2, a = 'start', e = '') => svgT(x, y, t, sz * 1.15, a, e);
+/** Arrow from (x1, y1) to (x2, y2) in the accent colour. */
+const adArr = (x1, y1, x2, y2, c = '#d0451b') => {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  const p = (d, o) => `${(x2 - Math.cos(a + o) * d).toFixed(2)},${(y2 - Math.sin(a + o) * d).toFixed(2)}`;
+  return adLn(x1, y1, x2, y2, 0.6, c) + `<polygon points="${x2},${y2} ${p(3.4, 0.4)} ${p(3.4, -0.4)}" fill="${c}"/>`;
+};
+/** Simple dimension line with a value above it. */
+const adDm = (x1, y1, x2, y2, t) =>
+  adLn(x1, y1, x2, y2, 0.3) + adTx((x1 + x2) / 2, (y1 + y2) / 2 - 1.2, t, 2.8, 'middle');
+
+/** Drawers of the details by key: a function returns SVG in the 100 × 80 box; c = { t: panel thickness, hSize, handle }. */
+const ASMD = {
+  conf: c => {
+    const t = c.t || 16;
+    const s = 1.1;
+    return (
+      adSec(10, 10, t * s, 60) +
+      adSec(10 + t * s, 38, 62, t * s) +
+      adCi(10 + (t * s) / 2, 38, 0, '#fff') +
+      // confirmat from the outer face of the side into the end of the shelf
+      adR(4, 38 + (t * s) / 2 - 3.6, 4, 7.2, '#b9c1ca') +
+      adR(8, 38 + (t * s) / 2 - 3.3, 10 + t * s + 24, 6.6, '#dfe4ea') +
+      adLn(10, 38 + (t * s) / 2 - 5, 10 + t * s + 30, 38 + (t * s) / 2 - 5, 0.3, ADK, '1.6 1') +
+      adDm(10, 70, 10 + t * s, 70, 'Ø7 насквозь').replace('Ø7 насквозь', '') +
+      adTx(10, 76, `${t} мм`, 2.8) +
+      adTx(60, 24, 'Конфирмат 7×50', 3.4, 'start', 'font-weight="600"') +
+      adTx(60, 29, 'в пласти — Ø7 насквозь', 2.8) +
+      adTx(60, 33.5, 'в торце — Ø5, глубина 37', 2.8) +
+      adArr(58, 26, 36, 38 + (t * s) / 2 - 6) +
+      adTx(60, 64, 'Расстояние от края и', 2.8) +
+      adTx(60, 68, 'шаг — по карте присадки', 2.8)
+    );
+  },
+  minifix: c => {
+    const t = c.t || 16;
+    return (
+      adSec(8, 8, t, 64) +
+      adSec(8 + t, 36, 70, t) +
+      // bolt in the face of the side, into the edge hole of the shelf
+      adR(8 + t - 11, 36 + t / 2 - 2.5, 11, 5, '#b9c1ca') +
+      adR(8 + t, 36 + t / 2 - 4, 22, 8, '#dfe4ea') +
+      adCi(8 + t + 24, 36 + t / 2, 4.4) +
+      // cam in the face of the shelf
+      adCi(8 + t + 24, 36 + t / 2, 7.5, 'none', 0.6) +
+      adLn(8 + t + 24 - 5, 36 + t / 2, 8 + t + 24 + 5, 36 + t / 2, 1.2) +
+      adArr(8 + t + 24 + 8, 36 + t / 2 - 8, 8 + t + 24 + 12, 36 + t / 2 + 2) +
+      // dowel
+      adR(8 + t, 36 + t + 1 - 1, 0.1, 0.1) +
+      adTx(48, 14, 'Эксцентрик 15 + шток', 3.4, 'start', 'font-weight="600"') +
+      adTx(48, 19, 'шток — Ø5 в пласть, Ø8 в торец', 2.8) +
+      adTx(48, 23.5, 'эксцентрик — Ø15, гл. 13, 24 мм', 2.8) +
+      adTx(48, 28, 'от пласти; затянуть на пол-оборота', 2.8) +
+      adTx(40, 68, 'Шкант 8×30 — рядом, 32 мм от эксцентрика', 2.8)
+    );
+  },
+  back: () => {
+    let s = adR(8, 10, 84, 56, '#f4efe6', 0.6) + adR(12, 14, 76, 48, '#fff', 0.3);
+    for (let x = 14; x <= 86; x += 9) s += adCi(x, 15.5, 0.8, ADK, 0.2) + adCi(x, 60.5, 0.8, ADK, 0.2);
+    for (let y = 22; y <= 56; y += 9) s += adCi(13.5, y, 0.8, ADK, 0.2) + adCi(86.5, y, 0.8, ADK, 0.2);
+    return (
+      s +
+      adDm(14, 70, 23, 70, '150') +
+      adTx(30, 36, 'ХДФ 3 мм', 3.6, 'start', 'font-weight="600"') +
+      adTx(30, 41, 'гвозди / саморезы, шаг 150 мм', 2.8) +
+      adTx(30, 45.5, 'по всему периметру', 2.8)
+    );
+  },
+  pins: () => {
+    let s = adSec(10, 6, 14, 68);
+    for (let y = 12; y < 72; y += 8) s += adCi(17, y, 0.9, '#fff', 0.25);
+    s += adR(24, 34, 7, 3.6, '#dfe4ea') + adR(31, 30, 3, 7.5, '#b9c1ca') + adSec(24, 24, 60, 6);
+    return (
+      s +
+      adDm(30, 12, 30, 20, '32').replace(/y="[^"]*"/, m => m) +
+      adTx(40, 50, 'Полкодержатель Ø5', 3.4, 'start', 'font-weight="600"') +
+      adTx(40, 55, 'отверстия по системе 32 мм,', 2.8) +
+      adTx(40, 59.5, '37 мм от переднего края', 2.8) +
+      adArr(40, 48, 31, 38)
+    );
+  },
+  runner: () =>
+    adSec(10, 8, 12, 64) +
+    adR(22, 36, 3, 10, '#dfe4ea') +
+    adR(25, 38, 4, 6, '#b9c1ca') +
+    adSec(29, 12, 5, 56) +
+    adR(34, 56, 40, 4, '#e9eef2') +
+    adTx(40, 14, 'Направляющая ящика', 3.4, 'start', 'font-weight="600"') +
+    adTx(40, 19, 'Ø5, 37 / 261 / 485 мм от', 2.8) +
+    adTx(40, 23.5, 'переднего края; евровинт 6,3×16', 2.8) +
+    adTx(40, 28, 'Ящик: нажать до щелчка', 2.8) +
+    adArr(62, 44, 36, 58),
+  hinge: c =>
+    // plan section: the door at the front (bottom), the side panel with the mounting plate on its inner face, the cup in the door and the arm between
+    adSec(10, 54, 80, 8) +
+    adSec(10, 18, 8, 36) +
+    adR(30, 54, 22, 5.5, '#dfe4ea') +
+    adR(18, 30, 3, 14, '#e08a1e') +
+    adR(21, 34, 21, 4, '#b9c1ca') +
+    adR(38, 38, 6, 16, '#b9c1ca') +
+    adR(12.5, 32, 5.5, 1.6, '#b9c1ca') +
+    adR(12.5, 40.4, 5.5, 1.6, '#b9c1ca') +
+    adTx(10, 9, 'Петля CLIP top + ответная планка', 3.4, 'start', 'font-weight="600"') +
+    adTx(10, 14, 'число петель — по высоте фасада · 3 регулировки', 2.8) +
+    adTx(52, 26, 'Планка: 2 евровинта 6,3×16,', 2.8) +
+    adTx(52, 30.5, 'Ø5, 37 мм от переднего края,', 2.8) +
+    adTx(52, 35, 'шаг 32 мм', 2.8) +
+    adArr(51, 28, 22.5, 36) +
+    adTx(56, 49, 'Чашка Ø35, гл. 13,', 2.8) +
+    adTx(56, 53, '22,5 мм от кромки', 2.8) +
+    adTx(10, 70, 'глубина · высота · сдвиг — винтами петли', 2.8),
+  adjust: () => ASMD.hinge({}) + adTx(8, 74, 'зазор между фасадами 2–3 мм; проверить закрывание', 2.8),
+  handle: c => {
+    const m = c.hSize || 128;
+    return (
+      adR(14, 8, 40, 60, '#fff', 0.5) +
+      adCi(26, 22, 1.6, '#fff', 0.4) +
+      adCi(26, 54, 1.6, '#fff', 0.4) +
+      adR(23, 18, 6, 40, 'none', 0.01) +
+      adLn(26, 20, 26, 56, 0.2, ADK, '2 1') +
+      adLn(14, 30, 54, 30, 0.01) +
+      adDm(66, 22, 66, 54, `${m}`) +
+      adLn(54, 22, 66, 22, 0.2) +
+      adLn(54, 54, 66, 54, 0.2) +
+      adTx(60, 10, 'Ручка', 3.4, 'start', 'font-weight="600"') +
+      adTx(60, 14.5, `м/о ${m} мм`, 2.8) +
+      adTx(60, 62, 'Винт М4×25', 2.8) +
+      adTx(60, 66.5, 'через Ø5 в фасаде', 2.8) +
+      adTx(14, 74, 'от края фасада 40 мм', 2.8)
+    );
+  },
+  wall: () =>
+    adSec(8, 8, 8, 64) +
+    adSec(16, 8, 0.01, 0.01) +
+    adR(20, 20, 50, 46, '#fff', 0.5) +
+    adR(16, 30, 4, 12, '#dfe4ea', 0.3) +
+    // angle
+    `<path d="M20 22 L20 14 L32 14 L32 17 L24 17 L24 22Z" fill="#b9c1ca" stroke="${ADK}" stroke-width="0.4"/>` +
+    adR(8, 14.2, 12, 2.4, '#e8d7b0', 0.3) +
+    adCi(28, 15.5, 0.9, ADK, 0.1) +
+    // leg
+    adR(34, 66, 20, 3, '#444', 0.3) +
+    adR(43, 60, 3, 6, '#dfe4ea', 0.3) +
+    adArr(58, 62, 58, 70) +
+    adTx(20, 76, 'Опора: выставить по уровню', 2.8) +
+    adTx(36, 12, 'Уголок + дюбель', 3.2, 'start', 'font-weight="600"') +
+    adTx(36, 16.5, 'к стене сверху корпуса', 2.8) +
+    adTx(18, 4, 'стена', 2.8),
+  coupe: () =>
+    adR(10, 6, 80, 5, '#b9c1ca', 0.5) +
+    adR(18, 11, 8, 5, '#dfe4ea', 0.4) +
+    adR(42, 11, 8, 5, '#dfe4ea', 0.4) +
+    adCi(22, 20, 3.8, '#444', 0.4) +
+    adCi(46, 20, 3.8, '#444', 0.4) +
+    adSec(16, 24, 12, 38) +
+    adSec(40, 24, 12, 38) +
+    adR(10, 66, 80, 5, '#b9c1ca', 0.5) +
+    adTx(58, 26, 'Двери-купе в профиле', 3.2, 'start', 'font-weight="600"') +
+    adTx(58, 31, 'сверху — несущая направляющая', 2.8) +
+    adTx(58, 35.5, 'снизу — фиксирующая', 2.8) +
+    adTx(58, 40, 'ролики регулируются винтом', 2.8),
+  drawerbox: () =>
+    adSec(14, 8, 6, 52) +
+    adR(8, 54, 18, 5, '#b8c7d6', 0.5) +
+    adSec(20, 44, 44, 7) +
+    adR(64, 20, 5, 36, '#b8c7d6', 0.45) +
+    adArr(40, 22, 40, 40) +
+    adTx(10, 72, 'Дно — в паз боковины Blum,', 2.8) +
+    adTx(10, 76.5, 'задняя стенка — в замки; щелчок', 2.8) +
+    adTx(30, 14, 'Ящик Blum', 3.4, 'start', 'font-weight="600"') +
+    adTx(30, 19, 'нажать дно сверху до щелчка', 2.8),
+  worktop: () =>
+    adSec(8, 44, 6, 26) +
+    adSec(60, 44, 6, 26) +
+    adSec(8, 38, 58, 6) +
+    adSec(2, 28, 76, 10) +
+    adLn(40, 38, 40, 48, 0.8) +
+    adTx(8, 12, 'Столешница', 3.6, 'start', 'font-weight="600"') +
+    adTx(8, 17, 'на царги и боковины, свес 20–30 мм;', 2.8) +
+    adTx(8, 21.5, 'саморезы 4×25 снизу через царги', 2.8) +
+    adTx(8, 26, 'стык и торцы — герметик', 2.8) +
+    adArr(84, 6, 84, 26),
+  legs: () =>
+    adSec(8, 20, 70, 6) +
+    adSec(8, 26, 4, 22) +
+    adSec(74, 26, 4, 22) +
+    adR(14, 28, 14, 3, '#b8c7d6', 0.4) +
+    adR(19, 31, 4, 24, '#dfe4ea', 0.4) +
+    adR(10, 55, 22, 4, '#444', 0.4) +
+    adArr(40, 40, 40, 58) +
+    adTx(8, 10, 'Опора 100–150 мм', 3.6, 'start', 'font-weight="600"') +
+    adTx(8, 15, 'по уровню; по 4 на модуль, от 900 мм — 6', 2.8) +
+    adTx(8, 70, 'Проверить горизонталь уровнем в двух направлениях', 2.8),
+  plinth: () =>
+    adSec(8, 20, 70, 6) +
+    adR(20, 28, 14, 3, '#b8c7d6', 0.4) +
+    adR(25, 31, 4, 24, '#dfe4ea', 0.4) +
+    adR(16, 55, 22, 4, '#444', 0.4) +
+    adSec(46, 28, 3, 31) +
+    adR(40, 36, 8, 12, '#c9d3dd', 0.4) +
+    adArr(60, 44, 49, 44) +
+    adTx(8, 10, 'Цоколь на клипсах', 3.6, 'start', 'font-weight="600"') +
+    adTx(8, 15, 'клипса защёлкивается на опору', 2.8) +
+    adTx(8, 70, 'зазор цоколя от пола 2–3 мм', 2.8),
+  equip: () =>
+    adSec(8, 36, 84, 8) +
+    adR(30, 36, 40, 8, '#fff', 0.01) +
+    adR(26, 30, 48, 6, '#dfe4ea', 0.45) +
+    adR(32, 36, 36, 28, '#eef2f5', 0.5) +
+    adTx(8, 12, 'Врезная техника', 3.6, 'start', 'font-weight="600"') +
+    adTx(8, 17, 'вырез по шаблону изготовителя,', 2.8) +
+    adTx(8, 21.5, 'торцы выреза — герметик', 2.8) +
+    adArr(50, 22, 50, 32),
+  caps: () =>
+    adR(10, 36, 50, 14, '#f1e6cf', 0.5) +
+    adCi(26, 43, 5, '#b9c1ca', 0.4) +
+    adCi(26, 43, 2.6, '#fff', 0.3) +
+    adCi(58, 20, 5.4, '#efe6d2', 0.5) +
+    adArr(54, 24, 32, 38) +
+    adTx(10, 20, 'Заглушки', 3.4, 'start', 'font-weight="600"') +
+    adTx(10, 25, 'надавить до фиксации заподлицо', 2.8)
+};
+/**
+ * Detail of the fastening for the key at (x, y, w, h) of the sheet: a frame, the title «Узел …» and the drawing scaled to the box.
+ * c = { t, hSize, hingeN }; returns '' for an unknown key.
+ */
+function asmDetail(key, x, y, w, h, c = {}, label = 'А') {
+  const f = ASMD[key];
+  if (!f) return '';
+  const k = Math.min(w / 100, (h - 8) / 80);
+  const dx = x + (w - 100 * k) / 2,
+    dy = y + 8;
+  return (
+    ASMD_HATCH +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#000" stroke-width="0.35" rx="1"/>` +
+    svgT(x + 3, y + 5.2, `Узел ${label}`, 3.8, 'start', 'font-weight="600"') +
+    `<g transform="translate(${dx.toFixed(2)} ${dy.toFixed(2)}) scale(${k.toFixed(4)})">${f(c)}</g>`
+  );
+}
+/** Whether a detail exists for the key. */
+const asmHasDetail = key => !!ASMD[key];
+
+// ===== blocks/furniture/asm-iso.js =====
+/**
+ * blocks/furniture/asm-iso
+ *
+ * Isometric drawing of the boxes of the 3D model of a furniture item for the assembly steps: the parts that are already
+ * assembled are grey, the parts of the step are coloured and drawn shifted along the way they are inserted, with a dashed
+ * guide and an arrow to their place. The boxes are those of the drawing model (the same as in 3D, cutting and drilling).
+ */
+
+
+/** Dimetric projection (x runs gently down to the right, y steeply down to the left) of a model point (x right, y to the room, z up): [u, v] in mm. */
+const asmIso = (x, y, z) => [(x - y) * 0.866, -z + (x + y) * 0.5];
+/** Colour of a hex string multiplied by f (f < 1 darker, f > 1 lighter, to white). */
+function asmShade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v =>
+    Math.max(0, Math.min(255, Math.round(f < 1 ? v * f : v + (255 - v) * (f - 1))))
+  );
+  return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+}
+const ASM_COL = {
+  old: ['#d9d9d9', '#6b6b6b', 0.2],
+  new: ['#ffd49a', '#9a3a00', 0.32],
+  metal: ['#b8c7d6', '#2d4358', 0.25],
+  glass: ['#d7eef3', '#3a6f7c', 0.25],
+  wall: ['#f3efe6', '#9a9a9a', 0.15]
+};
+/** Draw order of boxes seen from the viewer (+x, +y, +z): a box behind another is drawn first (sort by separating planes). */
+function asmOrder(bs) {
+  const n = bs.length,
+    E = 0.5;
+  const before = (a, b) => {
+    let ok = false;
+    for (let i = 0; i < 3; i++) {
+      if (a[i + 3] <= b[i] + E) ok = true;
+      if (b[i + 3] <= a[i] + E && a[i + 3] > b[i] + E) return false;
+    }
+    return ok;
+  };
+  const adj = bs.map(() => []),
+    deg = bs.map(() => 0);
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < n; j++) {
+      if (i === j) continue;
+      let sep = false;
+      for (let q = 0; q < 3; q++) if (bs[i][q + 3] <= bs[j][q] + E || bs[j][q + 3] <= bs[i][q] + E) sep = true;
+      if (!sep) continue;
+      if (before(bs[i], bs[j]) && !before(bs[j], bs[i])) {
+        adj[i].push(j);
+        deg[j]++;
+      }
+    }
+  const key = i => bs[i][0] + bs[i][3] + bs[i][1] + bs[i][4] + bs[i][2] + bs[i][5];
+  const out = [],
+    done = new Array(n).fill(false);
+  for (let c = 0; c < n; c++) {
+    let best = -1;
+    for (let i = 0; i < n; i++) if (!done[i] && deg[i] === 0 && (best < 0 || key(i) < key(best))) best = i;
+    if (best < 0) for (let i = 0; i < n; i++) if (!done[i] && (best < 0 || key(i) < key(best))) best = i;
+    done[best] = true;
+    out.push(best);
+    for (const j of adj[best]) deg[j]--;
+  }
+  return out;
+}
+/**
+ * Draws the items in the area { x, y, w, h } of the sheet. An item: { b: [x0,y0,z0,x1,y1,z1], st: 'old' | 'new' | 'metal' | 'glass' | 'wall',
+ * off: [dx,dy,dz] shift of a new item, no: position number }. Returns { svg, k, T } (k — sheet mm per model mm, T — model point to sheet).
+ */
+function asmDraw(items, area, o = {}) {
+  const shown = items.map(it => {
+    const off = it.off || [0, 0, 0];
+    const b = it.b.map((v, i) => v + off[i % 3]);
+    return { it, b, off };
+  });
+  let mnx = 1e9,
+    mny = 1e9,
+    mxx = -1e9,
+    mxy = -1e9;
+  for (const q of shown)
+    for (const x of [q.b[0], q.b[3]])
+      for (const y of [q.b[1], q.b[4]])
+        for (const z of [q.b[2], q.b[5]]) {
+          const [u, v] = asmIso(x, y, z);
+          mnx = Math.min(mnx, u);
+          mxx = Math.max(mxx, u);
+          mny = Math.min(mny, v);
+          mxy = Math.max(mxy, v);
+        }
+  if (!shown.length) return { svg: '', k: 1, T: () => [0, 0] };
+  const pad = 6;
+  let k = Math.min((area.w - 2 * pad) / (mxx - mnx || 1), (area.h - 2 * pad) / (mxy - mny || 1));
+  if (o.maxK) k = Math.min(k, o.maxK);
+  const ox = area.x + (area.w - (mxx - mnx) * k) / 2 - mnx * k,
+    oy = area.y + (area.h - (mxy - mny) * k) / 2 - mny * k;
+  const T = (x, y, z) => {
+    const [u, v] = asmIso(x, y, z);
+    return [ox + u * k, oy + v * k];
+  };
+  const pt = a => a.map(p => p.map(v => v.toFixed(2)).join(',')).join(' ');
+  let s = '';
+  const ord = asmOrder(shown.map(q => q.b));
+  const balloons = [];
+  for (const i of ord) {
+    const { it, b, off } = shown[i];
+    const [x0, y0, z0, x1, y1, z1] = b;
+    const [fill, line, lw] = ASM_COL[it.st] || ASM_COL.old;
+    const poly = (a, f) =>
+      `<polygon points="${pt(a)}" fill="${f}"${it.st === 'glass' ? ' fill-opacity="0.55"' : ''} stroke="${line}" stroke-width="${lw}" stroke-linejoin="round"/>`;
+    // guide of a new item from its place: dashed line and an arrow
+    if (it.st === 'new' && (off[0] || off[1] || off[2])) {
+      const c0 = T((x0 + x1) / 2 - off[0], (y0 + y1) / 2 - off[1], (z0 + z1) / 2 - off[2]);
+      const c1 = T((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+      const L = Math.hypot(c1[0] - c0[0], c1[1] - c0[1]) || 1;
+      const ux = (c1[0] - c0[0]) / L,
+        uy = (c1[1] - c0[1]) / L;
+      balloons.push({ g: svgL(c1[0], c1[1], c0[0] + ux * 3, c0[1] + uy * 3, 0.3, '#d0451b', '1.6 1.1'), top: false });
+      const e = [c0[0] + ux * Math.min(L * 0.55, L - 2), c0[1] + uy * Math.min(L * 0.55, L - 2)];
+      const sz = 4;
+      balloons.push({
+        g: `<path d="M${e[0].toFixed(2)},${e[1].toFixed(2)} L${(e[0] - ux * sz - uy * sz * 0.5).toFixed(2)},${(e[1] - uy * sz + ux * sz * 0.5).toFixed(2)} L${(e[0] - ux * sz + uy * sz * 0.5).toFixed(2)},${(e[1] - uy * sz - ux * sz * 0.5).toFixed(2)}Z" fill="#d0451b"/>`,
+        top: false
+      });
+    }
+    s +=
+      poly([T(x0, y1, z1), T(x1, y1, z1), T(x1, y0, z1), T(x0, y0, z1)], asmShade(fill, 1.25)) +
+      poly([T(x0, y1, z0), T(x1, y1, z0), T(x1, y1, z1), T(x0, y1, z1)], fill) +
+      poly([T(x1, y0, z0), T(x1, y1, z0), T(x1, y1, z1), T(x1, y0, z1)], asmShade(fill, 0.84));
+    if (it.st === 'new' && it.no != null) {
+      const c = T(x1 - (x1 - x0) * 0.3, y1, z1 - (z1 - z0) * 0.5);
+      balloons.push({ g: asmBalloon(c[0], c[1], it.no), top: true });
+    }
+  }
+  for (const q of balloons.filter(b => !b.top)) s += q.g;
+  const placed = [];
+  for (const q of balloons.filter(b => b.top)) s += q.g;
+  void placed;
+  return { svg: s, k, T };
+}
+/** Round position number over a part of the picture. */
+function asmBalloon(x, y, no, r = 3.1) {
+  return (
+    `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}" fill="#fff" stroke="#9a3a00" stroke-width="0.3"/>` +
+    svgT(x, y + 1.15, no, 3.2, 'middle', 'font-weight="600"')
+  );
+}
+
+// ===== blocks/furniture/asm-kit.js =====
+/**
+ * blocks/furniture/asm-kit
+ *
+ * Assembly sheets of the kitchen and of the islands: first typical modules are assembled step by step (a base module with doors,
+ * a module with drawers, a wall module — the chosen one first), then the kitchen is put together from the modules: legs and levelling,
+ * wall cabinets on the rail, the worktop, the built-in equipment, the plinth and the end panels, handles. The pictures are drawn
+ * from the same boxes as the modules; the hardware of the kitchen steps is the totals of the hardware list.
+ */
+
+
+
+
+/** Typical modules to assemble step by step: the selected one, then a base module with a door, with a drawer, a wall module (at most 3). */
+function asmTypical(M, sel) {
+  const U = M.units.filter(u => u.it && u.parts.some(p => p.box));
+  const out = [];
+  const add = u => {
+    if (u && !out.includes(u) && out.length < 3) out.push(u);
+  };
+  add(U.find(u => u.mod === sel));
+  add(U.find(u => u.it.row === 'low' && !u.it.tall && u.parts.some(p => /Фасад распашной/.test(p.name))));
+  add(U.find(u => u.it.row === 'low' && !u.it.tall && u.parts.some(p => /Фасад ящика/.test(p.name))));
+  add(U.find(u => u.it.row === 'up' && u.parts.some(p => p.box)));
+  add(U.find(u => u.it.row === 'low' && !u.it.tall));
+  return out;
+}
+/**
+ * Frame of the kitchen scene: the plan of the kitchen is turned so that the first run goes along x and the corner (or the wall of the
+ * first run) is at the back of the picture. Returns { runs, box(r, local box) → scene box, vec(r, local vector) → scene vector, up(r) }:
+ * a module is drawn in its real place along its own run.
+ */
+function asmKitFrame(M) {
+  const runs = [];
+  for (const U of M.units) if (U.it && !runs.includes(U.it.r)) runs.push(U.it.r);
+  const r0 = runs[0] || { u: { x: 1, y: 0 } };
+  const th = Math.atan2(r0.u.y, r0.u.x),
+    co = Math.cos(th),
+    si = Math.sin(th);
+  const turn = (k, x, y) => {
+    for (let i = 0; i < k; i++) [x, y] = [-y, x];
+    return [x, y];
+  };
+  const dir = (k, x, y) => turn(k, x * co + y * si, -x * si + y * co);
+  // the quarter turn that puts the faces of the runs towards the viewer (+x, +y)
+  let best = 0,
+    bs = -1e9;
+  for (let k = 0; k < 4; k++) {
+    let sc = 0;
+    runs.forEach((r, i) => {
+      const [nx, ny] = dir(k, r.n.x, r.n.y);
+      sc += (nx + ny) * (r.L || 1000) + (i === 0 ? (nx + ny) * 1e-3 : 0);
+    });
+    if (sc > bs + 1e-6) {
+      bs = sc;
+      best = k;
+    }
+  }
+  const pt = (r, x, y) => {
+    const wx = r.a.x + r.u.x * x + r.n.x * y,
+      wy = r.a.y + r.u.y * x + r.n.y * y;
+    return dir(best, wx - r0.a.x, wy - r0.a.y);
+  };
+  return {
+    runs,
+    k: best,
+    box(r, b) {
+      const p = pt(r, b[0], b[1]),
+        q = pt(r, b[3], b[4]);
+      return [Math.min(p[0], q[0]), Math.min(p[1], q[1]), b[2], Math.max(p[0], q[0]), Math.max(p[1], q[1]), b[5]];
+    },
+    vec(r, v) {
+      const a = dir(best, r.u.x * v[0] + r.n.x * v[1], r.u.y * v[0] + r.n.y * v[1]);
+      return [a[0], a[1], v[2]];
+    },
+    face(r) {
+      const [nx, ny] = dir(best, r.n.x, r.n.y);
+      return nx + ny;
+    }
+  };
+}
+/**
+ * Scene of the whole kitchen in its real layout: the modules along all walls (an L- or U-shaped kitchen stands in the corner, an island
+ * apart). Returns { F, mods: [{ U, r, body, lb, fronts: [{ p, b, lb }], row, tall }], b } — body and b are scene boxes, lb — boxes
+ * in the coordinates of the run (x along the run, y from the wall).
+ */
+function asmKitScene(M) {
+  const c = M.e.cfg;
+  const F = asmKitFrame(M);
+  const mods = [];
+  for (const U of M.units) {
+    if (!U.it) continue;
+    const r = U.it.r;
+    const low = U.it.row === 'low';
+    const dz = low ? c.legs : c.wallZ;
+    const lb = [U.it.s0, 0, dz, U.it.s0 + U.c.w, U.c.d, dz + U.c.h];
+    const fronts = U.parts
+      .filter(p => p.box && p.grp === 'Фасады')
+      .map(p => {
+        const l = [p.box[0] + U.it.s0, p.box[1], p.box[2] + dz, p.box[3] + U.it.s0, p.box[4], p.box[5] + dz];
+        return { p, lb: l, b: F.box(r, l) };
+      });
+    mods.push({ U, r, body: F.box(r, lb), lb, fronts, row: U.it.row, tall: !!U.it.tall });
+  }
+  const b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
+  for (const m of mods)
+    for (let i = 0; i < 3; i++) {
+      b[i] = Math.min(b[i], m.body[i]);
+      b[i + 3] = Math.max(b[i + 3], m.body[i + 3]);
+    }
+  b[2] = 0;
+  return { F, mods, b };
+}
+/** Hardware rows (totals of the list) of the given kinds as step rows. */
+function asmKitRows(M, re) {
+  return asmHwRows(M)
+    .filter(r => re.test(r.k))
+    .map(r => ({ k: r.k, n: r.n, q: r.q, u: r.u }));
+}
+/** Steps of putting the kitchen together from the modules: [{ id, title, text, detail, hw, parts, items, box }]. */
+function asmKitSteps(M) {
+  const S = asmKitScene(M);
+  const F = S.F;
+  const c = M.e.cfg;
+  if (!S.mods.length) return [];
+  const b = S.b;
+  const isl = !!(M.own && M.own.type === 'kisland');
+  const top = Math.max(b[5], c.wallZ + c.wallH) + 300;
+  // walls: a slab behind every run (a corner run starts at the face of the previous wall), the floor under everything
+  const walls = [];
+  // the wall of a run that faces away from the viewer would stand in front of the picture: it is not drawn
+  if (!isl)
+    S.F.runs.forEach((r, i) => {
+      if (F.face(r) <= 0) return;
+      const nextCorner = S.F.runs[i + 1] && S.F.runs[i + 1].corner;
+      walls.push({ b: F.box(r, [r.corner ? -90 : -100, -90, -1, r.L + (nextCorner ? 5 : 100), -5, top]), st: 'wall' });
+    });
+  const fb = [b[0] - 100, b[1] - 100, b[3] + 100, b[4] + 400];
+  for (const w of walls) {
+    fb[0] = Math.min(fb[0], w.b[0]);
+    fb[1] = Math.min(fb[1], w.b[1]);
+    fb[2] = Math.max(fb[2], w.b[3]);
+    fb[3] = Math.max(fb[3], w.b[4]);
+  }
+  const wall = [...walls, { b: [fb[0], fb[1], -40, fb[2], fb[3], -1], st: 'wall' }];
+  const g = 260;
+  // a new module is moved out of its place towards the viewer; a run that faces away is lifted instead
+  const out = (m, d) => (F.face(m.r) > 0 ? F.vec(m.r, [0, d, 0]) : [0, 0, d * 1.6]);
+  const body = (m, st, off) => ({ b: m.body, st, off });
+  const lows = S.mods.filter(m => m.row === 'low');
+  const ups = S.mods.filter(m => m.row === 'up');
+  const baseLow = lows.filter(m => !m.tall);
+  const steps = [];
+  const mk = (id, title, text, detail, hw, items, parts = [], note = '') =>
+    steps.push({ id, title, text, detail, hw, items, parts, note, box: b, olds: [], news: [] });
+  const legs = lows.flatMap(m =>
+    [m.lb[0] + 40, m.lb[3] - 40].flatMap(x =>
+      [60, m.lb[4] - 100].map(y => ({ b: F.box(m.r, [x - 20, y - 20, 0, x + 20, y + 20, c.legs]), st: 'metal' }))
+    )
+  );
+  if (lows.length)
+    mk(
+      'kbase',
+      'Нижние модули на опорах',
+      [
+        'Вкрутите опоры, расставьте модули вдоль стен и выставьте по уровню от самого высокого угла пола.',
+        'Соседние модули стяните через боковины, в углу — по общей линии, проверьте общую горизонталь.'
+      ],
+      'legs',
+      asmKitRows(M, /^(leg|clip)$/),
+      [...wall, ...legs, ...lows.map(m => body(m, 'new', out(m, g)))]
+    );
+  if (ups.length)
+    mk(
+      'kwall',
+      'Навесные модули на шину',
+      [
+        'Закрепите монтажные шины по разметке от пола, навесьте модули на крюки и выставьте регулировочными винтами навесов.'
+      ],
+      'wall',
+      asmKitRows(M, /^(hanger|wallfix|angle)$/),
+      [...wall, ...lows.map(m => body(m, 'old')), ...ups.map(m => body(m, 'new', out(m, g)))]
+    );
+  if (baseLow.length) {
+    const tops = [];
+    for (const r of new Set(baseLow.map(m => m.r))) {
+      const ms = baseLow.filter(m => m.r === r);
+      const x0 = Math.min(...ms.map(m => m.lb[0])),
+        x1 = Math.max(...ms.map(m => m.lb[3]));
+      const z0 = c.legs + c.baseH;
+      tops.push({ b: F.box(r, [x0, 0, z0, x1, r.depth || c.depth, z0 + c.top]), st: 'new', off: [0, 0, 380] });
+    }
+    mk(
+      'ktop',
+      'Столешница',
+      [
+        'Уложите столешницу на модули со свесом 20–30 мм, закрепите саморезами снизу через царги.',
+        `Столешница ${c.top} мм, глубина ${c.depth} мм; стыки и торцы обработайте герметиком.`
+      ],
+      'worktop',
+      [],
+      [...wall, ...lows.map(m => body(m, 'old')), ...ups.map(m => body(m, 'old')), ...tops]
+    );
+  }
+  const eq = asmKitRows(M, /^(tray|clamp|sink|hood)$/);
+  if (eq.length) {
+    const hl = S.mods.filter(m => /b_sink|b_hob|b_oven|w_hood|b_dw/.test(m.U.it.m.kind));
+    mk(
+      'kequip',
+      'Мойка, варочная панель, вытяжка',
+      [
+        'Вставьте поддон, установите мойку и варочную панель в вырезы столешницы, закрепите вытяжку.',
+        'Подключение — по проектам водоснабжения и электрики.'
+      ],
+      'equip',
+      eq,
+      [...wall, ...S.mods.filter(m => !hl.includes(m)).map(m => body(m, 'old')), ...hl.map(m => body(m, 'new'))]
+    );
+  }
+  const ends = M.units.filter(u => !u.it && u.parts.some(p => p.grp === 'Фасады'));
+  const plinth = baseLow.map(m => ({
+    b: F.box(m.r, [m.lb[0], m.lb[4] - 60, 0, m.lb[3], m.lb[4] - 44, c.legs]),
+    st: 'new',
+    off: out(m, 200)
+  }));
+  if (plinth.length)
+    mk(
+      'kplinth',
+      'Цоколь и торцевые панели',
+      ['Закрепите цокольные планки на клипсах опор, установите декоративные боковины.'],
+      'plinth',
+      asmKitRows(M, /^clip$/),
+      [...wall, ...S.mods.map(m => body(m, 'old')), ...plinth],
+      ends
+        .flatMap(u => u.parts.filter(p => p.pos).map(p => ({ pos: p.pos, qty: p.qty, p })))
+        .filter((q, i, a) => a.findIndex(z => z.pos === q.pos) === i)
+    );
+  const hd = asmKitRows(M, /^(handle|knob|edge|gola|screw)$/);
+  if (hd.length || S.mods.some(m => m.fronts.length)) {
+    const its = [...wall, ...S.mods.map(m => body(m, 'old'))];
+    for (const m of S.mods)
+      for (const f of m.fronts) {
+        its.push({ b: f.b, st: 'new' });
+        if (/Фасад распашной|Фасад ящика/.test(f.p.name))
+          for (const h of asmHandleBoxes({ b: f.lb, p: f.p }, M))
+            its.push({ b: F.box(m.r, h.b), st: h.st, off: F.vec(m.r, h.off || [0, 0, 0]) });
+      }
+    mk(
+      'kfinish',
+      'Ручки и регулировка фасадов',
+      ['Прикрутите ручки, выставьте зазоры между фасадами 2–3 мм регулировочными винтами петель и направляющих.'],
+      'adjust',
+      hd,
+      its
+    );
+  }
+  return steps;
+}
+/**
+ * Sheets of the assembly of a kitchen or an island: typical modules step by step, then the kitchen steps.
+ * stepFn(M, A, i) draws one step (asm-sheets); returns [{ n, f }].
+ */
+function asmKitSheets(M, sel, stepFn) {
+  const out = [];
+  let no = 0;
+  const groups = [];
+  for (const U of asmTypical(M, sel)) {
+    const E = asmEntries([U], null);
+    const rows = (M.unitHw ? M.unitHw(U) : []).filter(r => hwKind(r[0]).g !== 'equip');
+    // handles, adjustment and fastening are the steps of the whole kitchen; the caps only after the first module
+    const steps = asmPlan(E, rows, M.join).filter(
+      st => !/^(handles|adjust|wall)$/.test(st.id) && (st.id !== 'caps' || !groups.length)
+    );
+    const label = `Модуль ${U.name.split(' · ')[0]}: ${(U.name.split(' · ')[1] || '').replace(/\s*\(свои детали\)/, '')}`;
+    groups.push({ E, steps, label, U });
+  }
+  for (const gr of groups)
+    gr.steps.forEach((st, i) => {
+      st.no = ++no;
+      st.sub = gr.label + ' — типовой модуль, остальные собираются так же';
+      out.push({
+        n: `Сборка ${st.no}: ${gr.label.split(':')[0].replace('Модуль ', '')} · ${st.title}`,
+        f: () => stepFn(M, gr, i)
+      });
+    });
+  const K = asmKitSteps(M);
+  const A = { E: [], steps: K };
+  K.forEach((st, i) => {
+    st.no = ++no;
+    st.sub = 'Кухня целиком';
+    out.push({ n: `Сборка ${st.no}: ${st.title}`, f: () => stepFn(M, A, i) });
+  });
+  M._asm = { groups, kit: K };
+  return out;
+}
+
+// ===== blocks/furniture/asm-model.js =====
+/**
+ * blocks/furniture/asm-model
+ *
+ * Plan of the assembly steps of a furniture item: from the parts of the drawing model (boxes, positions, holes of the drilling)
+ * and the hardware list it makes the order of the steps (carcass, back, shelves, drawers, hinges and fronts, handles, wall…),
+ * for every step — the new parts with the way they are inserted, the hardware (counted from the same holes and rows as the
+ * hardware sheet and the specification) and the key of the detail of the fastening. The sheets are drawn in asm-sheets.
+ */
+
+
+
+/** Stages of the assembly in their order: the rank is the index. */
+const ASM_STAGES = [
+  'side',
+  'bottom',
+  'top',
+  'fixshelf',
+  'plinth',
+  'back',
+  'shelf',
+  'drawer',
+  'front',
+  'coupe',
+  'other'
+];
+/** Stage of a part by its name and group. */
+function asmStageOf(p) {
+  const n = p.name || '';
+  if (/^Дверь-купе/.test(n)) return 'coupe';
+  if (p.grp === 'Ящики' || /ящика/.test(n)) return 'drawer';
+  if (/Фронт внутреннего ящика/.test(n)) return 'drawer';
+  if (p.grp === 'Фасады' || p.grp === 'Доборы' || /^Фасад|Панель глухая|Фальшпланка|^Добор/.test(n)) return 'front';
+  if (/^Боковина|^Стойка|^Перегородка|^Проставка/.test(n)) return 'side';
+  if (/^Дно$/.test(n)) return 'bottom';
+  if (/^Крыша|^Царга/.test(n)) return 'top';
+  if (/^Полка стационарная|^Полка над штангой/.test(n)) return 'fixshelf';
+  if (/^Цоколь/.test(n)) return 'plinth';
+  if (/^Полка/.test(n)) return 'shelf';
+  if (/^Задняя стенка/.test(n) || p.mat === 'hdf') return 'back';
+  return 'other';
+}
+/** Rank of a stage in the order of the assembly. */
+const rankOf = st => Math.max(0, ASM_STAGES.indexOf(st));
+/** Stage of a part by the name stored in a joint hole (mn). */
+const stageByName = n => asmStageOf({ name: n || '', grp: /ящика/.test(n || '') ? 'Ящики' : '' });
+
+/**
+ * Entries of the scene of the assembly: one per part of the units, with the box shifted by place(unit) and the stage.
+ * Synthetic metal sides of drawers (the Blum box sides) are added to every drawer bottom.
+ */
+function asmEntries(units, place) {
+  const E = [];
+  for (const U of units) {
+    const [dx, dy, dz] = place ? place(U) : [0, 0, 0];
+    const own = [];
+    for (const p of U.parts) {
+      if (p.nocut) continue;
+      const b = p.box
+        ? [p.box[0] + dx, p.box[1] + dy, p.box[2] + dz, p.box[3] + dx, p.box[4] + dy, p.box[5] + dz]
+        : null;
+      const e = { p, U, b, stage: asmStageOf(p), pos: p.pos };
+      own.push(e);
+      E.push(e);
+    }
+    // hinge cups on the doors (the same places as the drilled Ø35 holes)
+    for (const f of own.filter(e => e.b && (e.p.holes || []).some(h => h.k === 'cup'))) {
+      const b = f.b,
+        ext = [b[3] - b[0], b[4] - b[1], b[5] - b[2]];
+      if (ext[1] > ext[0] || ext[1] > ext[2]) continue;
+      for (const h of f.p.holes.filter(q => q.k === 'cup')) {
+        const cz = b[2] + (Math.abs(ext[2] - f.p.L) < Math.abs(ext[0] - f.p.L) ? h.x : h.y);
+        const cx = f.p.hinge === 'R' ? b[3] - 22.5 : b[0] + 22.5;
+        E.push({
+          p: null,
+          syn: 'cup',
+          hinge: f.p.hinge,
+          U,
+          b: [cx - 17.5, b[1] - 12, cz - 17.5, cx + 17.5, b[1], cz + 17.5],
+          stage: 'front',
+          st: 'metal'
+        });
+        // mounting plate on the inner face of the panel at the hinge side (Ø5 holes 37 mm from the front edge) and the arm to the cup
+        const xc = f.p.hinge === 'R' ? b[3] - 20 : b[0] + 20;
+        let v = null,
+          vd = 40;
+        for (const q of E)
+          if (q.b && q.p && !q.syn && q.b[3] - q.b[0] <= 40 && q.b[4] - q.b[1] > 200 && q.b[5] - q.b[2] > 200) {
+            const d = Math.abs((q.b[0] + q.b[3]) / 2 - xc);
+            if (d < vd && cz > q.b[2] && cz < q.b[5] && q.b[4] <= b[1] + 40 && q.b[4] > b[1] - 80) {
+              v = q;
+              vd = d;
+            }
+          }
+        if (v) {
+          const hi = f.p.hinge !== 'R',
+            yc = v.b[4] - 37,
+            fx = hi ? v.b[3] : v.b[0];
+          E.push({
+            p: null,
+            syn: 'plate',
+            U,
+            b: [hi ? fx : fx - 3, yc - 9, cz - 24, hi ? fx + 3 : fx, yc + 9, cz + 24],
+            stage: 'front',
+            st: 'metal'
+          });
+          E.push({
+            p: null,
+            syn: 'arm',
+            hinge: f.p.hinge,
+            U,
+            b: [
+              hi ? fx : Math.min(fx - 8, cx - 8),
+              yc - 4,
+              cz - 5,
+              hi ? Math.max(fx + 8, cx + 8) : fx,
+              b[1] - 12,
+              cz + 5
+            ],
+            stage: 'front',
+            st: 'metal'
+          });
+        }
+      }
+    }
+    // drawer boxes: metal sides beside every bottom
+    for (const bt of own.filter(e => e.b && /^Дно ящика/.test(e.p.name))) {
+      const bk = own
+        .filter(e => e.b && /^Задняя стенка ящика/.test(e.p.name))
+        .sort(
+          (a, c) =>
+            Math.abs(a.b[2] - bt.b[2]) +
+            Math.abs(a.b[0] - bt.b[0]) -
+            Math.abs(c.b[2] - bt.b[2]) -
+            Math.abs(c.b[0] - bt.b[0])
+        )[0];
+      const zt = bk ? bk.b[5] : bt.b[5] + 120;
+      for (const [x0, x1] of [
+        [bt.b[0] - 13, bt.b[0]],
+        [bt.b[3], bt.b[3] + 13]
+      ])
+        E.push({
+          p: null,
+          syn: 'side',
+          U,
+          b: [x0, bt.b[1], bt.b[2] - 6, x1, bt.b[4], zt],
+          stage: 'drawer',
+          st: 'metal'
+        });
+    }
+  }
+  return E;
+}
+/** Direction and length of the shift of a new entry from its place: [dx, dy, dz]. */
+function asmOffset(e, box, unit) {
+  const [W, D, H] = [box[3] - box[0], box[4] - box[1], box[5] - box[2]];
+  const g = Math.min(260, Math.max(90, Math.max(W, H) * 0.1));
+  const c = [(e.b[0] + e.b[3]) / 2, (e.b[1] + e.b[4]) / 2, (e.b[2] + e.b[5]) / 2];
+  const mid = [(box[0] + box[3]) / 2, (box[1] + box[4]) / 2, (box[2] + box[5]) / 2];
+  void D;
+  if (e.syn === 'plate') return [0, 0, 0];
+  switch (e.stage) {
+    case 'side':
+      return [Math.sign(c[0] - mid[0]) * g * 1.3 || g, 0, 0];
+    case 'bottom':
+      return [0, g * 1.5, 0];
+    case 'top':
+      return [0, 0, g];
+    case 'fixshelf':
+    case 'shelf':
+      return [0, g * 1.7, 0];
+    case 'plinth':
+      return [0, g * 1.4, 0];
+    case 'back':
+      return [0, -g * 1.1, 0];
+    case 'drawer':
+      return e.syn || /Дно|Задняя/.test((e.p && e.p.name) || '') ? [0, g * 2.3, 0] : [0, g * 3.2, 0];
+    case 'front':
+    case 'coupe': {
+      // a hinged door also moves aside, to its hinge side, so that the mounting plates stay visible
+      const hg = (e.p && e.p.hinge) || e.hinge;
+      if (hg === 'L' || hg === 'R') return [(hg === 'L' ? -1 : 1) * Math.max(g, (e.b[3] - e.b[0]) * 0.7), g * 1.5, 0];
+      return [0, g * 1.5, 0];
+    }
+    default:
+      void unit;
+      return [0, g, 0];
+  }
+}
+/** Bounding box of the entries with boxes. */
+function asmBounds(E) {
+  const b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
+  for (const e of E)
+    if (e.b)
+      for (let i = 0; i < 3; i++) {
+        b[i] = Math.min(b[i], e.b[i]);
+        b[i + 3] = Math.max(b[i + 3], e.b[i + 3]);
+      }
+  return b;
+}
+/** Hole counts of the entries by the step of the assembly: { conf, cam, dowel, plates, run, hdlScrews, pin, cups } per step id. */
+function asmHoleCounts(E, stepOfStage) {
+  const R = {};
+  const at = id => (R[id] = R[id] || { conf: 0, cam: 0, dowel: 0, plates: 0, run: 0, hdlScrews: 0, pin: 0, cups: 0 });
+  const stepFor = st => {
+    for (let r = rankOf(st); r >= 0; r--) if (stepOfStage[ASM_STAGES[r]]) return stepOfStage[ASM_STAGES[r]];
+    return stepOfStage[ASM_STAGES.find(s => stepOfStage[s])];
+  };
+  for (const e of E) {
+    if (!e.p) continue;
+    for (const h of e.p.holes || []) {
+      if (h.k === 'conf' && h.f === 'E')
+        at(stepFor(rankOf(e.stage) >= rankOf(stageByName(h.mn)) ? e.stage : stageByName(h.mn))).conf++;
+      else if (h.k === 'cam')
+        at(stepFor(rankOf(e.stage) >= rankOf(stageByName(h.mn)) ? e.stage : stageByName(h.mn))).cam++;
+      else if (h.k === 'dowel' && h.f === 'E')
+        at(stepFor(rankOf(e.stage) >= rankOf(stageByName(h.mn)) ? e.stage : stageByName(h.mn))).dowel++;
+      else if (h.k === 'plate') at('fronts').plates++;
+      else if (h.k === 'run') at('drawers').run++;
+      else if (h.k === 'hdl') at('handles').hdlScrews++;
+      else if (h.k === 'pin') at('shelves').pin++;
+      else if (h.k === 'cup') at('fronts').cups++;
+    }
+  }
+  return R;
+}
+/** Steps of the carcass work: id, title, the stages it adds. */
+const ASM_DEFS = [
+  { id: 'carcass', stages: ['side', 'bottom'] },
+  { id: 'top', stages: ['top'] },
+  { id: 'fix', stages: ['fixshelf', 'other'] },
+  { id: 'plinth', stages: ['plinth'] },
+  { id: 'back', stages: ['back'] },
+  { id: 'shelves', stages: ['shelf'] },
+  { id: 'drawerbox', stages: [] },
+  { id: 'drawers', stages: ['drawer'] },
+  { id: 'fronts', stages: ['front'] },
+  { id: 'coupe', stages: ['coupe'] },
+  { id: 'handles', stages: [] },
+  { id: 'adjust', stages: [] },
+  { id: 'wall', stages: [] },
+  { id: 'caps', stages: [] }
+];
+/** Step of the hardware row by its kind (the first of the list that exists wins). */
+const ASM_ROW = {
+  hinge: ['fronts'],
+  tipon: ['fronts'],
+  straight: ['fronts'],
+  lift: ['fronts'],
+  seal: ['fronts', 'coupe'],
+  fridgeslide: ['fronts', 'drawers'],
+  drawer: ['drawerbox', 'drawers'],
+  rod: ['shelves', 'fix', 'carcass'],
+  shelfpin: ['shelves', 'fix', 'carcass'],
+  pantograph: ['shelves', 'fix', 'carcass'],
+  trousers: ['drawers', 'shelves'],
+  basket: ['drawers', 'shelves'],
+  bottle: ['drawers', 'shelves'],
+  lemans: ['shelves', 'fronts'],
+  nail: ['back'],
+  hidrod: ['wall'],
+  leg: ['wall'],
+  clip: ['wall', 'plinth'],
+  hanger: ['wall'],
+  wallfix: ['wall'],
+  angle: ['wall', 'fronts'],
+  tie: ['wall'],
+  handle: ['handles'],
+  knob: ['handles'],
+  edge: ['handles'],
+  gola: ['handles'],
+  screw: ['handles'],
+  track: ['coupe'],
+  roller: ['coupe'],
+  stopper: ['coupe'],
+  brush: ['coupe'],
+  film: ['coupe'],
+  hprof: ['coupe'],
+  cprof: ['coupe'],
+  tray: ['wall'],
+  clamp: ['wall'],
+  sink: ['wall'],
+  hood: ['wall'],
+  confcap: ['caps'],
+  camcap: ['caps']
+};
+/**
+ * Plan of the assembly of one object (entries E, hardware rows [name, q, u] without the drilling ones, join type).
+ * Returns the steps: { id, title, text, news: entries, olds: entries, parts: [{ pos, qty, p }], hw: [{ k, n, q, u }], detail }.
+ */
+function asmPlan(E, rows, join, opts = {}) {
+  const has = st => E.some(e => e.stage === st);
+  const present = {
+    carcass: has('side') || has('bottom'),
+    top: has('top'),
+    fix: has('fixshelf') || has('other'),
+    plinth: has('plinth'),
+    back: has('back'),
+    shelves: has('shelf') || rows.some(r => /shelfpin|rod|pantograph/.test(hwKind(r[0]).k)),
+    drawerbox: E.some(e => e.p && /^Дно ящика/.test(e.p.name)),
+    drawers: has('drawer') || rows.some(r => hwKind(r[0]).k === 'drawer'),
+    fronts: has('front') || rows.some(r => /^(hinge|lift)$/.test(hwKind(r[0]).k)),
+    coupe: has('coupe') || rows.some(r => hwKind(r[0]).g === 'coupe'),
+    handles:
+      rows.some(r => hwKind(r[0]).g === 'handle') || E.some(e => e.p && (e.p.holes || []).some(h => h.k === 'hdl')),
+    adjust: false,
+    wall: rows.some(r => /^(leg|clip|hanger|wallfix|angle|hidrod|tie)$/.test(hwKind(r[0]).k)),
+    caps: false
+  };
+  present.adjust = (present.fronts && rows.some(r => hwKind(r[0]).k === 'hinge')) || present.coupe;
+  const stepOfStage = {};
+  const defs = ASM_DEFS.filter(d => present[d.id]);
+  for (const d of defs) for (const s of d.stages) stepOfStage[s] = d.id;
+  const HC = asmHoleCounts(E, stepOfStage);
+  // hardware: the drilled rows come from the holes of the step, the others from the rows by the kind
+  const bucket = {};
+  const put = (id, k, n, q, u = 'шт') => {
+    if (!(q > 0)) return;
+    const b = (bucket[id] = bucket[id] || []);
+    const f = b.find(x => x.n === n);
+    if (f) f.q += q;
+    else b.push({ k, n, q: Math.round(q * 100) / 100, u });
+  };
+  const drillK = /^(conf|confcap|cam|camcap|bolt|dowel|eurovint|screw)$/;
+  let capRows = [];
+  for (const id of Object.keys(HC)) {
+    const c = HC[id];
+    const hw = drHardware(
+      {
+        conf: c.conf,
+        cam: c.cam,
+        dowel: c.dowel,
+        plates: Math.floor(c.plates / 2),
+        run: c.run + (c.plates % 2),
+        hdlScrews: c.hdlScrews
+      },
+      join
+    );
+    // plates: two Eurovint per plate; the drilled count is the number of plate holes
+    for (const [n, q, u] of hw) {
+      const k = hwKind(n).k;
+      if (k === 'confcap' || k === 'camcap') capRows.push([n, q, u]);
+      else put(id, k, n, q, u);
+    }
+    if (c.pin && !rows.some(r => hwKind(r[0]).k === 'shelfpin'))
+      put('shelves', 'shelfpin', 'Полкодержатель Ø5 (под переставные полки)', c.pin);
+  }
+  if (capRows.length) {
+    for (const [n, q, u] of capRows) put('caps', hwKind(n).k, n, q, u);
+    present.caps = true;
+  }
+  for (const [n, q, u] of rows) {
+    const kd = hwKind(n);
+    if (drillK.test(kd.k)) continue;
+    const order = ASM_ROW[kd.k] || ['wall'];
+    const id =
+      order.find(x => defs.some(d => d.id === x) || (x === 'caps' && present.caps)) ||
+      (defs.length ? defs[defs.length - 1].id : 'carcass');
+    put(id, kd.k, n, q, u);
+  }
+  if (present.caps && !defs.some(d => d.id === 'caps')) defs.push(ASM_DEFS.find(d => d.id === 'caps'));
+  const steps = [];
+  let done = [];
+  const box = asmBounds(E);
+  for (const d of defs) {
+    let news = E.filter(e => d.stages.includes(e.stage));
+    if (d.id === 'drawerbox') news = [];
+    const st = {
+      id: d.id,
+      stages: d.stages,
+      news,
+      olds: done.slice(),
+      hw: bucket[d.id] || [],
+      parts: [],
+      box
+    };
+    const m = new Map();
+    const listed =
+      d.id === 'drawerbox'
+        ? E.filter(e => e.p && e.p.grp === 'Ящики')
+        : d.id === 'drawers'
+          ? news.filter(e => !(e.p && e.p.grp === 'Ящики'))
+          : news;
+    for (const e of listed)
+      if (e.p) {
+        const g = m.get(e.pos) || { pos: e.pos, qty: 0, p: e.p };
+        g.qty += e.p.qty || 1;
+        m.set(e.pos, g);
+      }
+    st.parts = [...m.values()].sort((a, b) => a.pos - b.pos);
+    if (d.id === 'drawers' && !st.parts.length) st.note = 'Ящики собраны на предыдущем шаге.';
+    asmText(st, join, E, opts);
+    steps.push(st);
+    done = done.concat(news);
+  }
+  return steps;
+}
+/** Title, instruction text and detail key of the step. */
+function asmText(st, join, E, opts) {
+  const mf = join === 'minifix';
+  const T = {
+    carcass: [
+      'Боковины и дно',
+      mf
+        ? [
+            'Вклейте шканты в торцы дна, вкрутите штоки в пласти боковин.',
+            'Вставьте торцы дна в боковины, поверните эксцентрики на пол-оборота по часовой стрелке.'
+          ]
+        : [
+            'Положите боковину на ровную поверхность, соедините с дном конфирматами 7×50.',
+            'Установите вторую боковину, проверьте прямой угол по диагоналям.'
+          ],
+      mf ? 'minifix' : 'conf'
+    ],
+    top: [
+      'Крыша и верхние царги',
+      mf
+        ? ['Закрепите крышу штоками и эксцентриками так же, как дно.']
+        : ['Закрепите крышу конфирматами 7×50 с обеих сторон.'],
+      mf ? 'minifix' : 'conf'
+    ],
+    fix: [
+      'Стационарные полки',
+      ['Стационарные полки крепятся тем же крепежом, что дно; выставьте по разметке отверстий.'],
+      mf ? 'minifix' : 'conf'
+    ],
+    plinth: [
+      'Цоколь и задняя царга',
+      ['Закрепите цоколь и заднюю царгу, они держат диагональ корпуса.'],
+      mf ? 'minifix' : 'conf'
+    ],
+    back: [
+      'Задняя стенка',
+      [
+        'Проверьте диагонали корпуса — они должны совпасть с точностью 2 мм.',
+        'Прибейте или прикрутите ХДФ с шагом 150 мм по периметру.'
+      ],
+      'back'
+    ],
+    shelves: [
+      'Полки, полкодержатели, штанги',
+      [
+        'Вставьте полкодержатели в отверстия шага 32 мм на нужной высоте.',
+        'Положите полки; штанги закрепите в держателях.'
+      ],
+      'pins'
+    ],
+    drawerbox: [
+      'Сборка ящика',
+      [
+        'Вставьте дно и заднюю стенку между боковинами комплекта Blum, зафиксируйте замками.',
+        'Прикрепите фасад ящика к кронштейнам, выставьте высоту.'
+      ],
+      'drawerbox'
+    ],
+    drawers: [
+      'Направляющие и установка ящиков',
+      [
+        'Закрепите направляющие на боковинах по отверстиям Ø5 (37 / 261 / 485 мм от переднего края).',
+        'Вставьте ящики до щелчка фиксаторов, отрегулируйте положение фасадов.'
+      ],
+      'runner'
+    ],
+    fronts: [
+      'Петли и фасады',
+      [
+        'Вкрутите евровинтами монтажные планки в боковины, вставьте чашки петель в отверстия Ø35.',
+        'Навесьте фасады на планки, закрутите фиксирующие винты.'
+      ],
+      'hinge'
+    ],
+    coupe: [
+      'Двери-купе',
+      [
+        'Закрепите верхнюю и нижнюю направляющие по уровню.',
+        'Вставьте двери сначала в верхнюю направляющую, затем в нижнюю; отрегулируйте ролики.'
+      ],
+      'coupe'
+    ],
+    handles: [
+      'Ручки',
+      ['Прикрутите ручки винтами М4 через отверстия фасадов; расстояние между центрами — по таблице присадки.'],
+      'handle'
+    ],
+    adjust: [
+      'Регулировка фасадов',
+      ['Выставьте зазоры 2–3 мм тремя винтами петли: боковой сдвиг, глубина, высота.'],
+      'adjust'
+    ],
+    wall: [
+      'Установка на место и крепление к стене',
+      ['Выставьте изделие по уровню опорами / навесами, закрепите к стене уголками и анкерами.'],
+      'wall'
+    ],
+    caps: ['Заглушки', ['Закройте головки крепежа заглушками в цвет корпуса, протрите детали.'], 'caps']
+  };
+  const t = T[st.id] || [st.id, [''], ''];
+  st.title = t[0];
+  st.text = t[1];
+  st.detail = t[2];
+  void E;
+  void opts;
+}
+
+// ===== blocks/furniture/asm-sheets.js =====
+/**
+ * blocks/furniture/asm-sheets
+ *
+ * Sheets of the assembly instruction of a furniture item: the kit (all parts drawn to scale with the edge banding, all hardware
+ * as pictograms with the quantities of the hardware list) and the assembly steps — one A3 sheet per step with an isometric picture
+ * of the 3D model (assembled parts grey, new parts coloured with arrows), the parts and the hardware of the step and the
+ * enlarged detail of the fastening. The steps are planned in asm-model, the kitchen and islands in asm-kit.
+ */
+
+
+
+
+
+
+
+/** Text cut to n characters with an ellipsis. */
+const cut = (t, n) => (String(t).length > n ? String(t).slice(0, n - 1) + '…' : String(t));
+/** Text wrapped to lines of at most n characters (at most m lines). */
+function asmWrap(t, n, m = 9) {
+  const out = [];
+  let line = '';
+  for (const w of String(t).split(' ')) {
+    if ((line + ' ' + w).trim().length > n) {
+      if (line) out.push(line);
+      line = w;
+    } else line = (line + ' ' + w).trim();
+  }
+  if (line) out.push(line);
+  if (out.length > m) {
+    out.length = m;
+    out[m - 1] = cut(out[m - 1] + '…', n);
+  }
+  return out;
+}
+/** Hardware rows of the item merged by name: [{ n, q, u, k, g }] in the order of the groups. */
+function asmHwRows(M) {
+  const m = new Map();
+  for (const [n, q, u] of M.hw) {
+    const f = m.get(n);
+    if (f) f.q = Math.round((f.q + q) * 100) / 100;
+    else m.set(n, { ...hwKind(n), n, kn: hwKind(n).n, q: +q, u: u || 'шт' });
+  }
+  const order = Object.keys(HWI_GROUPS);
+  return [...m.values()].sort((a, b) => order.indexOf(a.g) - order.indexOf(b.g));
+}
+/** Cell of the kit with one part to scale: outline, edge banding, position, sizes, quantity. */
+function kitPartCell(p, x, y, w, h) {
+  let s = svgR(x, y, w, h, 0.25, 'none', '#888');
+  const ei = edgeInfo(p.edge, p.L, p.W);
+  const nm = asmWrap(p.name, 46, 3);
+  const ex = (nm.length - 1) * 3;
+  const k = Math.min((w - 22) / p.L, (h - 24 - ex) / p.W);
+  const pw = p.L * k,
+    ph = p.W * k;
+  const px = x + (w - pw) / 2 + 3,
+    py = y + 9 + ex + (h - 24 - ex - ph) / 2;
+  s +=
+    `<circle cx="${x + 5}" cy="${y + 5}" r="3.4" fill="#fff" stroke="#000" stroke-width="0.25"/>` +
+    svgT(x + 5, y + 6.2, p.no, 3.2, 'middle') +
+    nm.map((l, i) => svgT(x + 10, y + 6 + i * 3, l, 2.5)).join('');
+  s += svgR(px, py, pw, ph, 0.45, p.mat === 'hdf' ? '#f1ece2' : p.mat === 'front' ? '#f6f1e6' : '#fff');
+  const EC = { 2: '#d0451b', '0,4': '#2a6fdb', 1: '#2a9d57' };
+  const ec = EC[ei.t] || '#d0451b';
+  const sd = {
+    b: [px, py + ph, px + pw, py + ph],
+    t: [px, py, px + pw, py],
+    l: [px, py, px, py + ph],
+    r: [px + pw, py, px + pw, py + ph]
+  };
+  for (const q of ei.sides) s += svgL(sd[q][0], sd[q][1], sd[q][2], sd[q][3], 1.1, ec);
+  // thickness hint: a second outline shifted like a slab
+  s +=
+    svgL(px + pw, py, px + pw + 1.6, py - 1.2, 0.3) +
+    svgL(px, py, px + 1.6, py - 1.2, 0.3) +
+    svgL(px + 1.6, py - 1.2, px + pw + 1.6, py - 1.2, 0.3);
+  s += dimS(px, py + ph, px + pw, py + ph, 4.5, p.L, 2.4) + dimS(px, py + ph, px, py, 4.5, p.W, 2.4);
+  s += svgT(x + 3, y + h - 3, `${p.t} мм · ${(FD_SHEET[p.mat] || { n: p.mat }).n} · ${p.qty} шт`, 2.3);
+  return s;
+}
+/** Kit sheet: the parts of the item (20 per sheet), grouped; page — the number of the sheet. */
+function fdKitParts(M, page) {
+  const per = 20,
+    order = ['Корпус', 'Ящики', 'Фасады'];
+  const P = M.P.slice()
+    .sort((a, b) => (order.indexOf(a.grp) + 1 || 9) - (order.indexOf(b.grp) + 1 || 9) || a.no - b.no)
+    .slice(page * per, (page + 1) * per);
+  let s = '';
+  const cw = 77,
+    ch = 55;
+  P.forEach((p, i) => {
+    s += kitPartCell(p, 25 + (i % 5) * cw, 8 + Math.floor(i / 5) * ch, cw, ch);
+  });
+  s +=
+    svgT(25, 234, 'Кромка:', 2.6) +
+    svgL(38, 233, 46, 233, 1.1, '#d0451b') +
+    svgT(47, 234, '2 мм', 2.6) +
+    svgL(58, 233, 66, 233, 1.1, '#2a6fdb') +
+    svgT(67, 234, '0,4 мм', 2.6) +
+    svgT(100, 234, 'Каждая деталь нарисована в своём масштабе: размеры — в мм, число — позиция спецификации.', 2.4);
+  return { body: s, scale: '—' };
+}
+/** Kit sheet: the hardware as pictograms with the quantity of the hardware list (the same rows as the calculation sheet). */
+function fdKitHw(M, page) {
+  const R = asmHwRows(M);
+  const per = 18;
+  const cw = 129,
+    ch = 36;
+  let s = svgT(25, 12, 'Фурнитура — комплект поставки', 3.8, 'start', 'font-weight="600"');
+  R.slice(page * per, (page + 1) * per).forEach((r, i) => {
+    const x = 25 + (i % 3) * cw,
+      y = 17 + Math.floor(i / 3) * ch;
+    s += svgR(x, y, cw - 2, ch - 2, 0.25, '#fff', '#888');
+    s += svgR(x + 1.5, y + 1.5, 28, 28, 0.15, '#faf8f3', '#ddd');
+    s += hwIcon(r.k, x + 15.5, y + 15.5, 24);
+    s += svgT(x + 32, y + 5, cut(HWI_GROUPS[r.g] || '', 34), 2.1, 'start', 'fill="#888"');
+    asmWrap(r.n, 38, 5).forEach((l, j) => (s += svgT(x + 32, y + 10.5 + j * 4, l, 2.9)));
+    s += svgT(x + cw - 4, y + ch - 5, `× ${String(r.q).replace('.', ',')} ${r.u}`, 4.2, 'end', 'font-weight="600"');
+    s += svgT(x + 32, y + ch - 4, cut(r.kn, 34), 2.3, 'start', 'fill="#555"');
+  });
+  return { body: s, scale: '—' };
+}
+/** Items of the picture of the step: assembled parts grey, new ones coloured and shifted, extras (handles, legs, wall). */
+function asmStepItems(M, A, st) {
+  if (st.items) return st.items;
+  const items = [];
+  const rep = asmRep(A, st);
+  const keepOld = e =>
+    !rep || e.U === rep.U || (e.stage === 'side' && e.b && e.b[3] > rep.x0 + 1 && e.b[0] < rep.x1 - 1);
+  const olds = st.olds.filter(keepOld);
+  const news = rep ? st.news.filter(e => e.U === rep.U) : st.news;
+  const box = rep ? asmBounds(olds.concat(news)) : st.box;
+  for (const e of olds) if (e.b) items.push({ b: e.b, st: e.st || 'old' });
+  if (st.id === 'drawerbox') return asmDrawerBoxItems(A, items);
+  const fronts = A.E.filter(e => e.stage === 'front' && e.b && /^Фасад|^Дверь/.test(e.p ? e.p.name : ''));
+  for (const e of news)
+    if (e.b) items.push({ b: e.b, st: e.st || 'new', off: asmOffset(e, box), no: e.p ? e.pos : null });
+  if (st.id === 'handles' || st.id === 'adjust') {
+    // fronts of the step are highlighted; handles stand on them
+    for (const f of fronts) {
+      const i = items.findIndex(q => q.b === f.b);
+      if (i >= 0) items[i] = { b: f.b, st: 'new', no: st.id === 'adjust' ? f.pos : null };
+    }
+    if (st.id === 'handles') for (const f of fronts) items.push(...asmHandleBoxes(f, M));
+  }
+  if (st.id === 'wall') items.push(...asmWallItems(A, st));
+  return items;
+}
+/** Short name of a section (С1, С2 …) from the name of its unit. */
+const asmSecName = U => String((U && U.name) || '').split(' · ')[0] || 'секция';
+/**
+ * The representative section of a step of a multi-section item: the picture shows only the first section that gets new parts in the step
+ * (with its neighbouring partitions), the others are listed in the note. Returns { U, x0, x1, same: [names] } or null (one section, or the step without new parts).
+ */
+function asmRep(A, st) {
+  if (st._rep !== undefined) return st._rep;
+  const US = [...new Set(A.E.filter(e => e.p).map(e => e.U))];
+  const nu = [...new Set(st.news.filter(e => e.p).map(e => e.U))];
+  let r = null;
+  if (US.length > 1 && nu.length) {
+    const U = nu[0];
+    const bs = A.E.filter(e => e.U === U && e.b && e.p);
+    r = {
+      U,
+      x0: Math.min(...bs.map(e => e.b[0])),
+      x1: Math.max(...bs.map(e => e.b[3])),
+      same: nu.slice(1).map(asmSecName)
+    };
+  }
+  st._rep = r;
+  return r;
+}
+/** Handle of a front as boxes (bar on two posts or a knob): the same places as the drilled holes. */
+function asmHandleBoxes(f, M) {
+  const h = (M.e && M.e.cfg && M.e.cfg.handle) || 'bar';
+  if (!/^(bar|long|knob|leather)$/.test(h)) return [];
+  const b = f.b;
+  const mo = Math.min(Math.max(+((M.e && M.e.cfg && M.e.cfg.hSize) || 128), 96), 320);
+  const door = /распашной|Дверь/.test(f.p.name);
+  const y0 = b[4],
+    y1 = b[4] + 30;
+  if (h === 'knob') {
+    const x = door ? (f.p.hinge === 'R' ? b[0] + 40 : b[3] - 40) : (b[0] + b[3]) / 2,
+      z = door ? b[5] - 80 : b[5] - 60;
+    return [{ b: [x - 12, y0, z - 12, x + 12, y1, z + 12], st: 'metal', off: [0, 90, 0] }];
+  }
+  if (door) {
+    const x = f.p.hinge === 'R' ? b[0] + 40 : b[3] - 40;
+    const zc =
+      b[5] - b[2] > 1200 ? Math.min(b[5] - mo / 2 - 60, Math.max(b[2] + mo / 2 + 60, 1050)) : b[5] - 60 - mo / 2;
+    const len = h === 'long' ? Math.min(b[5] - b[2] - 120, mo) : mo;
+    return [{ b: [x - 6, y0, zc - len / 2, x + 6, y1, zc + len / 2], st: 'metal', off: [0, 90, 0] }];
+  }
+  const xc = (b[0] + b[3]) / 2,
+    zc = b[5] - b[2] < 250 ? (b[2] + b[5]) / 2 : b[5] - 60;
+  return [{ b: [xc - mo / 2, y0, zc - 6, xc + mo / 2, y1, zc + 6], st: 'metal', off: [0, 90, 0] }];
+}
+/** Wall, floor and fastening elements for the last step: a wall slab behind, a floor slab, legs and hangers. */
+function asmWallItems(A, st) {
+  const b = st.box;
+  const out = [];
+  const pad = 140;
+  out.push({ b: [b[0] - pad, -90, -40, b[3] + pad, -5, b[5] + 200], st: 'wall' });
+  out.push({ b: [b[0] - pad, -90, -40, b[3] + pad, b[4] + 250, -1], st: 'wall' });
+  const legs = st.hw.some(h => h.k === 'leg' || h.k === 'clip');
+  const ang = st.hw.some(h => h.k === 'wallfix' || h.k === 'angle' || h.k === 'hanger');
+  if (legs && b[2] > 30)
+    for (const x of [b[0] + 40, b[3] - 40])
+      for (const y of [b[1] + 40, b[4] - 60])
+        out.push({ b: [x - 20, y - 20, 0, x + 20, y + 20, b[2]], st: 'new', off: [0, 0, -90] });
+  if (ang)
+    for (const x of [b[0] + 100, b[3] - 100])
+      out.push({ b: [x - 30, -60 + 0.1, b[5] - 110, x + 30, 0, b[5] - 90], st: 'new', off: [0, -90, 0] });
+  return out;
+}
+/** Drawer box sub-assembly of the first drawer: Blum sides, bottom, back, front, drawn in its own coordinates. */
+function asmDrawerBoxItems(A) {
+  const bt = A.E.find(e => e.b && e.p && /^Дно ящика/.test(e.p.name));
+  if (!bt) return [];
+  const bk = A.E.find(e => e.b && e.p && /^Задняя стенка ящика/.test(e.p.name));
+  const W = bt.b[3] - bt.b[0],
+    Dp = bt.b[4] - bt.b[1];
+  const H = bk ? bk.b[5] - bt.b[2] + 6 : 120;
+  const fr = A.E.find(e => e.b && e.p && /^Фасад ящика|Фронт внутреннего/.test(e.p.name));
+  const FH = fr ? Math.min(fr.b[5] - fr.b[2], 400) : H + 40;
+  const fw = fr ? Math.min(fr.b[3] - fr.b[0], W + 60) : W + 26;
+  const items = [];
+  const g = 140;
+  items.push({ b: [-13, 0, 0, 0, Dp, H], st: 'metal', off: [-g * 0.6, 0, 0] });
+  items.push({ b: [W, 0, 0, W + 13, Dp, H], st: 'metal', off: [g * 0.6, 0, 0] });
+  items.push({ b: [0, 0, 16, W, Dp, 32], st: 'new', no: bt.pos, off: [0, 0, -g * 0.9] });
+  if (bk) items.push({ b: [0, 0, 32, W, 16, 32 + (bk.b[5] - bk.b[2])], st: 'new', no: bk.pos, off: [0, -g * 1.1, 0] });
+  items.push({
+    b: [-(fw - W) / 2, Dp, 0, W + (fw - W) / 2, Dp + 18, FH],
+    st: 'new',
+    no: fr ? fr.pos : null,
+    off: [0, g * 1.2, 0]
+  });
+  return items;
+}
+/** Sheet of one assembly step. */
+function fdAsmStep(M, A, i) {
+  const st = A.steps[i];
+  const num = st.no || i + 1;
+  let s =
+    `<circle cx="38" cy="17" r="8" fill="#fff" stroke="#000" stroke-width="0.8"/>` +
+    svgT(38, num > 9 ? 20.4 : 21.2, num, num > 9 ? 8.5 : 11, 'middle', 'font-weight="700"');
+  s += svgT(50, 15, st.title, 6, 'start', 'font-weight="600"');
+  st.text.forEach((t, j) => (s += svgT(50, 21.5 + j * 4.4, cut(t, 120), 3)));
+  if (st.sub) s += svgT(50, 8.5, st.sub, 2.8, 'start', 'fill="#666"');
+  // the picture
+  const area = { x: 25, y: 27, w: 245, h: 206 };
+  s += svgR(area.x, area.y, area.w, area.h, 0.2, '#fff', '#ccc');
+  const items = asmStepItems(M, A, st);
+  const D = asmDraw(items, area, { maxK: 0.35 });
+  s += D.svg;
+  const rep = asmRep(A, st);
+  if (rep) {
+    s += svgT(
+      area.x + 3,
+      area.y + 6,
+      `На рисунке — секция ${asmSecName(rep.U)}`,
+      3.2,
+      'start',
+      'font-weight="600" fill="#444"'
+    );
+    if (rep.same.length)
+      s += svgT(
+        area.x + 3,
+        area.y + 11,
+        `То же — в секциях ${rep.same.join(', ')}; позиции в списках — на все секции`,
+        2.8,
+        'start',
+        'fill="#666"'
+      );
+  }
+  // the detail
+  const dc = {
+    t: (st.parts[0] && st.parts[0].p.t) || (A.E.find(e => e.p) || { p: { t: 16 } }).p.t,
+    hSize: M.e && M.e.cfg && M.e.cfg.hSize,
+    handle: M.e && M.e.cfg && M.e.cfg.handle
+  };
+  s += asmDetail(st.detail, 275, 27, 137, 84, dc, 'А');
+  s += asmLists(st, 275, 114, !!(rep && rep.same.length));
+  return { body: s, scale: '—' };
+}
+/**
+ * Places the rows of a list in one or two columns: [{ h }] heights in mm. Returns { pos: [{ col, y }], shown, used } — the rows
+ * that do not fit in hmax are not placed (shown < rows.length); the two columns are balanced.
+ */
+function asmFlow(rows, cols, hmax) {
+  const total = rows.reduce((a, r) => a + r.h, 0);
+  const target = cols === 1 ? hmax : Math.min(hmax, total / 2 + Math.max(0, ...rows.map(r => r.h)) / 2);
+  const pos = [];
+  let col = 0,
+    y = 0,
+    used = 0;
+  for (const r of rows) {
+    if (y + r.h > target + 0.01 && y > 0 && col < cols - 1) {
+      used = Math.max(used, y);
+      col++;
+      y = 0;
+    }
+    if (y + r.h > hmax + 0.01) break;
+    pos.push({ col, y });
+    y += r.h;
+  }
+  return { pos, shown: pos.length, used: Math.max(used, y) };
+}
+/** Height of a list row: lines of the name (2.9 mm each) and the line of the size, at least 9 mm. */
+const asmRowH = nl => Math.max(9, nl * 2.9 + 4.6);
+/**
+ * Lists of the parts and of the hardware of a step in the column (x, y): thumbnails, positions, sizes, pictograms, quantities.
+ * The names are wrapped by words (up to 3 lines), nothing is cut; one column, or two when the list is long.
+ */
+function asmLists(st, x0, y0, multi = false) {
+  const avail = 234 - y0 - 2 * 6 - 4;
+  const prep = (arr, w1, w2, size) => {
+    const mk = n =>
+      arr.map(q => ({ q, lines: asmWrap(size(q).name, n, 4) })).map(r => ({ ...r, h: asmRowH(r.lines.length) }));
+    return { one: mk(w1), two: mk(w2) };
+  };
+  const P = prep(st.parts, 64, 34, q => ({ name: q.p.name }));
+  const H = prep(st.hw, 76, 40, q => ({ name: q.n }));
+  const hOf = (rows, cols) => asmFlow(rows, cols, 1e4).used;
+  const modeP = hOf(P.one, 1) > avail * 0.45 ? 2 : 1;
+  const modeH = hOf(H.one, 1) > avail * 0.45 ? 2 : 1;
+  let hp = hOf(modeP === 1 ? P.one : P.two, modeP),
+    hh = hOf(modeH === 1 ? H.one : H.two, modeH);
+  if (hp + hh > avail) {
+    const bp = Math.min(hp, Math.max(avail / 2, avail - hh));
+    hp = bp;
+    hh = avail - bp;
+  }
+  const rowsP = modeP === 1 ? P.one : P.two,
+    rowsH = modeH === 1 ? H.one : H.two;
+  const fp = asmFlow(rowsP, modeP, hp),
+    fh = asmFlow(rowsH, modeH, hh);
+  let s = svgT(x0, y0 + 3, multi ? 'Детали шага (все секции)' : 'Детали шага', 3.2, 'start', 'font-weight="600"');
+  if (!st.parts.length) s += svgT(x0, y0 + 9, st.note || '— новых деталей нет', 2.6, 'start', 'fill="#666"');
+  rowsP.slice(0, fp.shown).forEach((r, j) => {
+    const q = r.q;
+    const x = x0 + fp.pos[j].col * 69,
+      y = y0 + 6 + fp.pos[j].y;
+    const k = Math.min(14 / q.p.L, 7 / q.p.W);
+    s += svgR(x, y + 1, q.p.L * k, q.p.W * k, 0.3, '#ffd49a', '#9a3a00');
+    s += asmBalloon(x + 19, y + 4.6, q.pos, 2.7);
+    r.lines.forEach((l, i) => (s += svgT(x + 23.5, y + 3.2 + i * 2.9, l, 2.2)));
+    s += svgT(
+      x + 23.5,
+      y + 3.2 + r.lines.length * 2.9,
+      `${q.p.L}×${q.p.W}×${q.p.t}  ×${q.qty}`,
+      2.4,
+      'start',
+      'font-weight="600"'
+    );
+  });
+  if (fp.shown < rowsP.length) s += svgT(x0, y0 + 6 + hp + 2.5, `… ещё ${rowsP.length - fp.shown} поз.`, 2.4);
+  const hy = y0 + 6 + hp + 4;
+  s += svgT(x0, hy + 3, 'Фурнитура шага', 3.2, 'start', 'font-weight="600"');
+  if (!st.hw.length) s += svgT(x0, hy + 9, '— фурнитуры нет', 2.8, 'start', 'fill="#666"');
+  rowsH.slice(0, fh.shown).forEach((r, j) => {
+    const h = r.q;
+    const x = x0 + fh.pos[j].col * 69,
+      y = hy + 6 + fh.pos[j].y;
+    s += hwIcon(h.k, x + 5, y + 4.6, 9);
+    r.lines.forEach((l, i) => (s += svgT(x + 11.5, y + 3.2 + i * 2.9, l, 2.1)));
+    s += svgT(
+      x + 11.5,
+      y + 3.2 + r.lines.length * 2.9,
+      `× ${String(h.q).replace('.', ',')} ${h.u}`,
+      2.6,
+      'start',
+      'font-weight="600"'
+    );
+  });
+  if (fh.shown < rowsH.length) s += svgT(x0, hy + 6 + hh + 2.5, `… ещё ${rowsH.length - fh.shown} вид.`, 2.4);
+  return s;
+}
+/** The model of the assembly of the item (memo in M._asm): { E, steps, note }; for a kitchen see asm-kit. */
+function asmModel(M) {
+  if (M._asm) return M._asm;
+  let A;
+  const rows = M.hw.map(h => h.slice());
+  if (M.kind === 'casework') {
+    // all sections of all runs in one scene, runs side by side
+    const runs = [];
+    for (const U of M.units) if (!runs.includes(U.S_ ? U.S_.R : U.R)) runs.push(U.S_ ? U.S_.R : U.R);
+    const offs = new Map();
+    let ox = 0;
+    for (const R of runs) {
+      const us = M.units.filter(U => (U.S_ ? U.S_.R : U.R) === R);
+      offs.set(R, ox);
+      let mx = 0;
+      for (const U of us) for (const p of U.parts) if (p.box) mx = Math.max(mx, (U.S_ ? U.S_.b0 : 0) + p.box[3]);
+      ox += mx + 500;
+    }
+    const E = asmEntries(M.units, U => [(offs.get(U.S_ ? U.S_.R : U.R) || 0) + (U.S_ ? U.S_.b0 : 0), 0, 0]);
+    A = { E, steps: asmPlan(E, rows, M.join) };
+  } else {
+    const E = asmEntries(M.units, null);
+    A = { E, steps: asmPlan(E, rows, M.join) };
+  }
+  M._asm = A;
+  return A;
+}
+/** Sheets of the instruction: the kit (parts, hardware) and one sheet per assembly step. Returns [{ n, f }] for furnSheets. */
+function asmSheets(M, sel) {
+  const out = [];
+  const per = 20;
+  const nP = Math.max(1, Math.ceil(M.P.length / per));
+  for (let i = 0; i < nP; i++)
+    out.push({ n: `Комплект: детали${nP > 1 ? ' ' + (i + 1) : ''}`, f: () => fdKitParts(M, i) });
+  const nH = Math.max(1, Math.ceil(asmHwRows(M).length / 18));
+  for (let i = 0; i < nH; i++)
+    out.push({ n: `Комплект: фурнитура${nH > 1 ? ' ' + (i + 1) : ''}`, f: () => fdKitHw(M, i) });
+  if (M.kind === 'kitchen') return out.concat(asmKitSheets(M, sel, fdAsmStep, asmStepItems));
+  const A = asmModel(M);
+  A.steps.forEach((st, i) => out.push({ n: `Сборка, шаг ${i + 1}: ${st.title}`, f: () => fdAsmStep(M, A, i) }));
+  return out;
+}
+
 // ===== blocks/furniture/checks-furniture.js =====
 /**
  * blocks/furniture/checks-furniture
@@ -142292,6 +143843,388 @@ checkRule('kitchen', {
     for (const [l, m] of kitChecks(e)) if (l !== 'info') add(e, l, m, listPt(e));
   }
 });
+
+// ===== blocks/furniture/hw-icons.js =====
+/**
+ * blocks/furniture/hw-icons
+ *
+ * Pictograms of furniture hardware for the kit and assembly sheets: every kind of hardware (confirmat, minifix cam and bolt,
+ * dowel, hinge with plate, drawer set, runner, handle, leg, shelf pin, hanger, coupe rail …) is a small line drawing in a
+ * 40 × 40 box. The kind is found from the hardware name of the item (hwKind), so the pictograms follow the same rows as the
+ * specification and the hardware calculation sheet.
+ */
+
+
+const INK = '#1d1d1d',
+  MET = '#dfe4ea',
+  MET2 = '#b9c1ca',
+  HWI_ACC = '#d0451b',
+  BLU = '#2a6fdb';
+/** Line in the local box. */
+const hl = (x1, y1, x2, y2, w = 0.9, c = INK, d = '') =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+/** Rectangle in the local box. */
+const hr = (x, y, w, h, f = MET, sw = 0.9, rx = 0) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${INK}" stroke-width="${sw}"/>`;
+/** Circle in the local box. */
+const hc = (x, y, r, f = MET, sw = 0.9, c = INK) =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${sw}"/>`;
+/** Polygon or path in the local box. */
+const hp = (d, f = MET, sw = 0.9, c = INK) =>
+  `<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+/** Thread hatch between x0 and x1 on the band y0…y1. */
+const hth = (x0, x1, y0, y1, st = 2.2) => {
+  let s = '';
+  for (let x = x0; x < x1 - 0.5; x += st) s += hl(x, y1, Math.min(x + st * 0.6, x1), y0, 0.6);
+  return s;
+};
+/** Isometric point of a local mini model (x right-front, y back-front, z up). */
+const hiso = (x, y, z) => [((x - y) * 0.866).toFixed(2), (-z + (x + y) * 0.5).toFixed(2)];
+/** Isometric box as three faces. */
+const hbox = (x, y, z, w, d, h, f = '#f4f1ea', sw = 0.7) => {
+  const P = (a, b, c) => hiso(x + a, y + b, z + c).join(',');
+  return (
+    `<path d="M${P(0, 0, h)} L${P(w, 0, h)} L${P(w, d, h)} L${P(0, d, h)}Z" fill="${f}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>` +
+    `<path d="M${P(0, d, 0)} L${P(w, d, 0)} L${P(w, d, h)} L${P(0, d, h)}Z" fill="${f}" fill-opacity="0.82" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>` +
+    `<path d="M${P(w, 0, 0)} L${P(w, d, 0)} L${P(w, d, h)} L${P(w, 0, h)}Z" fill="${f}" fill-opacity="0.6" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`
+  );
+};
+/** Hexagon (a nut) in the local box. */
+const hhex = (x, y, w, h) =>
+  hp(
+    `M${x} ${y + h / 2} L${x + w * 0.25} ${y} L${x + w * 0.75} ${y} L${x + w} ${y + h / 2} L${x + w * 0.75} ${y + h} L${x + w * 0.25} ${y + h}Z`
+  );
+
+/** Pictogram drawers by kind: a function returns SVG in the local box −20…20. */
+const HWI_DRAW = {
+  conf: () =>
+    hp('M-19 -6 L-15 -6 L-15 6 L-19 6Z', MET2) +
+    hl(-18, 0, -16, 0, 0.8) +
+    hr(-15, -3.6, 31, 7.2) +
+    hth(-12, 15, -3.6, 3.6) +
+    hp('M16 -3.6 L20 0 L16 3.6Z') +
+    hl(-15, -6, -15, 6, 0.9),
+  confcap: () =>
+    hc(0, 0, 11, '#efe6d2', 1) + hc(0, 0, 7.5, '#fff', 0.7) + hl(-5, -5, 5, 5, 0.6) + hl(5, -5, -5, 5, 0.6),
+  cam: () =>
+    hc(0, 0, 14, MET, 1.1) +
+    hc(0, 0, 10, MET2, 0.8) +
+    hl(-9, 0, 9, 0, 1.6) +
+    hp('M9 -3 L14 0 L9 3Z', HWI_ACC, 0.6, HWI_ACC) +
+    hc(0, 0, 1.6, INK, 0.5),
+  bolt: () =>
+    hr(-19, -3, 17, 6) +
+    hth(-18, -3, -3, 3) +
+    hr(-2, -4, 6, 8, MET2) +
+    hr(4, -2.4, 9, 4.8) +
+    hc(15, 0, 4.4) +
+    hc(15, 0, 1.6, '#fff', 0.6),
+  camcap: () => hc(0, 0, 13, '#efe6d2', 1) + hc(0, 0, 9, '#fff', 0.7) + hl(-5, 0, 5, 0, 0.8) + hl(0, -5, 0, 5, 0.8),
+  dowel: () => {
+    let s = hp('M-17 -4 L-15 -5.4 L15 -5.4 L17 -4 L17 4 L15 5.4 L-15 5.4 L-17 4Z', '#e8d7b0');
+    for (let x = -12; x <= 12; x += 3.4) s += hl(x, -5, x, 5, 0.6);
+    return s;
+  },
+  eurovint: () =>
+    hp('M-18 -7 L-12 -7 L-12 -4 L-9 -3 L-9 3 L-12 4 L-12 7 L-18 7Z', MET2) +
+    hl(-16, -3, -16, 3, 0.8) +
+    hr(-9, -2.8, 24, 5.6) +
+    hth(-7, 14, -2.8, 2.8, 2) +
+    hp('M15 -2.8 L19 0 L15 2.8Z'),
+  screw: () =>
+    hp('M-19 -5 Q-19 -7 -16 -7 L-14 -7 Q-12 -7 -12 -5 L-12 5 Q-12 7 -14 7 L-16 7 Q-19 7 -19 5Z', MET2) +
+    hl(-18, -3, -18, 3, 0.8) +
+    hr(-12, -2.6, 28, 5.2) +
+    hth(-10, 16, -2.6, 2.6, 1.8) +
+    hp('M16 -2.6 L19 0 L16 2.6Z'),
+  hinge: () =>
+    hc(-8, 0, 12, MET2, 1) +
+    hc(-8, 0, 8.4, MET, 0.7) +
+    hc(-8, -9, 1.2, INK, 0.5) +
+    hc(-8, 9, 1.2, INK, 0.5) +
+    hp('M2 -4 L12 -4 L12 4 L2 4Z', MET, 0.9) +
+    hr(10, -9, 8, 18, MET2) +
+    hc(14, -5, 1.1, '#fff', 0.6) +
+    hc(14, 5, 1.1, '#fff', 0.6) +
+    hc(-2, 0, 1.3, '#fff', 0.6),
+  tipon: () =>
+    hr(-15, -7, 20, 14, MET2, 1, 1.5) +
+    hr(5, -3, 11, 6, MET) +
+    hc(-8, 0, 3.2, '#fff') +
+    hl(-8, -8, -8, -13, 0.8) +
+    hp('M-11 -12 L-8 -16 L-5 -12Z', HWI_ACC, 0.5, HWI_ACC),
+  straight: () => {
+    let s = hr(-3, -18, 6, 36, MET, 1, 1);
+    for (const y of [-14, 0, 14]) s += hr(3, y - 3, 7, 6, MET2) + hc(7, y, 1, '#fff', 0.5);
+    return s + hl(-8, -16, -8, 16, 0.7, HWI_ACC, '2 1.5');
+  },
+  drawer: () => {
+    const P = (a, b, c) => hiso(a, b, c).join(',');
+    return (
+      hbox(-16, -12, -7, 2, 24, 14, MET2, 0.7) +
+      hbox(14, -12, -7, 2, 24, 14, MET2, 0.7) +
+      hbox(-14, -12, -7, 28, 2, 14, '#f4f1ea', 0.7) +
+      `<path d="M${P(-14, -12, -7)} L${P(14, -12, -7)} L${P(14, 12, -7)} L${P(-14, 12, -7)}Z" fill="#f4f1ea" stroke="${INK}" stroke-width="0.7"/>` +
+      hl(...hiso(-18, -6, -9), ...hiso(-18, 10, -9), 0.8, HWI_ACC)
+    );
+  },
+  fridgeslide: () =>
+    hr(-19, -4, 26, 4, MET2) +
+    hr(-12, 0, 26, 4, MET) +
+    [-14, -4, 6].map(x => hc(x, 2, 0.9, INK, 0.4)).join('') +
+    hp('M14 12 L19 12 L19 9 L24 13 L19 17 L19 14 L14 14Z', HWI_ACC, 0.4, HWI_ACC),
+  rod: () =>
+    hr(-15, -4, 30, 8, '#eef0f3', 1, 4) +
+    hr(-19, -8, 5, 16, MET2) +
+    hr(14, -8, 5, 16, MET2) +
+    hc(-16.5, -4.6, 0.8, '#fff', 0.5) +
+    hc(-16.5, 4.6, 0.8, '#fff', 0.5) +
+    hc(16.5, -4.6, 0.8, '#fff', 0.5) +
+    hc(16.5, 4.6, 0.8, '#fff', 0.5),
+  shelfpin: () =>
+    hr(-17, -2.5, 14, 5) +
+    hth(-16, -4, -2.5, 2.5, 2) +
+    hr(-3, -7, 3.4, 14, MET2) +
+    hp('M0.4 -7 L14 -7 L14 -3.6 L0.4 -3.6Z', MET2),
+  nail: () =>
+    hr(-17, -4, 3, 8, MET2) +
+    hr(-14, -1, 28, 2, MET, 0.8) +
+    hp('M14 -1 L19 0 L14 1Z') +
+    hr(-17, 8, 3, 8, MET2) +
+    hr(-14, 10.5, 28, 3, MET, 0.8) +
+    hth(-12, 14, 10.5, 13.5, 1.8),
+  leg: () =>
+    hr(-10, 14, 20, 4, '#444', 0.9, 1) +
+    hr(-2, -6, 4, 21, MET) +
+    hth(-1, 1, -6, 14, 2) +
+    hhex(-5, 1, 10, 5) +
+    hr(-10, -11, 20, 5, MET2, 0.9, 1) +
+    hc(-6.5, -8.5, 1, '#fff', 0.5) +
+    hc(6.5, -8.5, 1, '#fff', 0.5) +
+    hl(14, -4, 14, 12, 0.7, HWI_ACC) +
+    hp('M12 -2 L14 -6 L16 -2Z', HWI_ACC, 0.4, HWI_ACC) +
+    hp('M12 10 L14 14 L16 10Z', HWI_ACC, 0.4, HWI_ACC),
+  clip: () =>
+    hp('M-14 -8 L14 -8 L14 -3 L-8 -3 L-8 3 L14 3 L14 8 L-14 8Z', MET2, 1) +
+    hp('M14 -8 L18 -5 L14 -3Z', MET) +
+    hp('M14 3 L18 5 L14 8Z', MET),
+  hanger: () =>
+    hr(-19, 7, 38, 5, MET2) +
+    [-14, 0, 14].map(x => hr(x - 1, 8, 2, 3, '#fff', 0.5)).join('') +
+    hp('M-8 7 L-8 -9 L2 -9 L2 -4 L-3 -4 L-3 7Z', MET, 1) +
+    hc(-5.5, -12, 2.2, MET2) +
+    hc(-5.5, 0, 1.4, '#fff', 0.6) +
+    hp('M6 7 L6 -3 L16 -3 L16 7Z', MET2, 0.9) +
+    hc(11, 2, 1.4, '#fff', 0.6),
+  hidrod: () =>
+    hr(-6, -17, 12, 6, MET2) +
+    hr(-2, -11, 4, 14) +
+    hr(-2, 3, 4, 14, '#e8d7b0') +
+    hr(-17, 3, 34, 3, '#f4f1ea', 0.8) +
+    hl(-14, 12, 14, 12, 0.5, HWI_ACC, '2 1.5'),
+  angle: () =>
+    hp('M-14 -14 L-6 -14 L-6 6 L14 6 L14 14 L-14 14Z', MET2, 1) +
+    hc(-10, -8, 1.5, '#fff', 0.6) +
+    hc(-10, 0, 1.5, '#fff', 0.6) +
+    hc(0, 10, 1.5, '#fff', 0.6) +
+    hc(8, 10, 1.5, '#fff', 0.6),
+  wallfix: () =>
+    hp('M-17 -14 L-10 -14 L-10 4 L6 4 L6 11 L-17 11Z', MET2, 1) +
+    hc(-13.5, -8, 1.3, '#fff', 0.5) +
+    hc(0, 7.5, 1.3, '#fff', 0.5) +
+    hr(8, -8, 11, 6, '#e8d7b0') +
+    hth(10, 18, -8, -2, 2) +
+    hl(8, -5, 2, -5, 0.8, HWI_ACC, '1.5 1.2') +
+    hl(2, -5, -9, 2, 0.8, HWI_ACC, '1.5 1.2'),
+  handle: () =>
+    hr(-17, -9, 34, 4, MET, 1, 2) +
+    hr(-13, -5, 3, 9, MET2) +
+    hr(10, -5, 3, 9, MET2) +
+    hl(-17, 12, 17, 12, 0.6) +
+    hl(-17, 10.5, -17, 13.5, 0.6) +
+    hl(17, 10.5, 17, 13.5, 0.6) +
+    `<text x="0" y="17" font-size="4.2" text-anchor="middle" fill="${INK}">м/о</text>`,
+  knob: () =>
+    hc(0, -3, 8, MET, 1) + hc(0, -3, 4, MET2, 0.7) + hr(-2.4, 5, 4.8, 8, MET2) + hr(-8, 13, 16, 2.5, MET, 0.8),
+  edge: () => hp('M-16 -10 L16 -10 L16 -4 L-8 -4 L-8 8 L-16 8Z', MET, 1) + hl(-14, 12, 14, 12, 0.6, HWI_ACC, '2 1.5'),
+  gola: () =>
+    hp('M-16 -12 L-4 -12 L-4 -6 L-10 -6 L-10 4 L8 4 L8 12 L-16 12Z', MET, 1) + hp('M8 -12 L16 -12 L16 -9 L8 -9Z', MET2),
+  lift: () =>
+    hl(-18, -14, -18, 14, 1.4) +
+    hl(-18, 14, 12, 14, 1.4) +
+    hp('M-18 -6 L-4 -12 L12 -4 L12 8 L-2 4 L-18 8Z', 'none', 1) +
+    hc(-4, -12, 1.6, '#fff') +
+    hc(12, -4, 1.6, '#fff') +
+    hr(-2, -2, 18, 3, MET2, 0.8, 1.5) +
+    hl(-18, 8, -2, 4, 1),
+  pantograph: () =>
+    hl(-18, -14, 18, -14, 1.4) +
+    hl(-14, -14, -2, 8, 1.1) +
+    hl(2, -14, 14, 8, 1.1) +
+    hl(-2, 8, 14, 8, 1.1) +
+    hl(-14, -14, 2, -6, 0.9) +
+    [
+      [-14, -14],
+      [2, -14],
+      [-2, 8],
+      [14, 8]
+    ]
+      .map(([x, y]) => hc(x, y, 1.4, '#fff', 0.6))
+      .join('') +
+    hr(-8, 8, 22, 2.5, MET2) +
+    hp('M18 -4 L18 4 L22 0Z', HWI_ACC, 0.4, HWI_ACC),
+  trousers: () =>
+    hr(-17, -14, 34, 28, '#fff', 1) +
+    [-9, -3, 3, 9].map(y => hl(-14, y, 14, y, 1.5, '#8b929a')).join('') +
+    hr(-17, -14, 3, 28, MET2) +
+    hp('M18 -4 L18 4 L22 0Z', HWI_ACC, 0.4, HWI_ACC),
+  basket: () => {
+    let s = hp('M-17 -12 L17 -12 L13 12 L-13 12Z', '#fff', 1);
+    for (let x = -12; x <= 12; x += 6) s += hl(x * 0.9, -12, x * 0.7, 12, 0.6, '#555');
+    for (const y of [-6, 0, 6]) s += hl(-16 + (y + 12) * 0.1, y, 16 - (y + 12) * 0.1, y, 0.6, '#555');
+    return s;
+  },
+  bottle: () =>
+    hr(-17, 10, 34, 4, MET2) +
+    [-9, 0, 9].map(x => hr(x - 3.2, -6, 6.4, 16, '#d6efe0', 0.8) + hr(x - 1.4, -15, 2.8, 9, '#d6efe0', 0.8)).join(''),
+  lemans: () =>
+    hp('M-17 -14 L17 -14 L17 14 L-17 14Z', 'none', 1) +
+    hp('M-6 -9 Q-14 -9 -14 -3 Q-14 3 -6 3 L2 3 L2 -9Z', MET2, 0.9) +
+    hp('M2 -2 Q12 -2 12 5 Q12 11 4 11 L-6 11 L-6 -2Z', MET, 0.9) +
+    hc(-2, 0, 1.3, INK, 0.4),
+  tray: () => hp('M-18 -6 L18 -6 L14 10 L-14 10Z', MET, 1) + hr(-20, -9, 40, 3, MET2, 0.9, 1) + hl(-10, 2, 10, 2, 0.6),
+  sink: () =>
+    hr(-19, -12, 38, 24, MET, 1, 3) +
+    hr(-15, -8, 20, 16, '#fff', 0.9, 2) +
+    hc(11, -4, 1.4, '#fff', 0.6) +
+    hc(11, 4, 1.4, '#fff', 0.6) +
+    hl(10, -9, 10, -12, 1.2) +
+    hl(-4, 0, 4, 0, 0.6) +
+    hc(-5, 0, 1.2, INK, 0.4),
+  hood: () =>
+    hr(-5, -16, 10, 12, MET2) + hp('M-18 6 L-8 -4 L8 -4 L18 6 L18 10 L-18 10Z', MET, 1) + hl(-14, 8, 14, 8, 0.6),
+  clamp: () =>
+    hp('M-12 -12 L12 -12 L12 -7 L-7 -7 L-7 7 L12 7 L12 12 L-12 12Z', MET2, 1) +
+    hr(-4, -2, 20, 4, MET, 0.8) +
+    hth(0, 16, -2, 2, 2) +
+    hhex(10, -12, 8, 5),
+  tie: () => hr(-19, -4, 5, 8, MET2) + hr(-14, -2, 26, 4) + hth(-12, 11, -2, 2, 2) + hhex(10, -4.5, 8, 9),
+  seal: () =>
+    hp('M-16 -8 L-6 -8 L-6 -2 L6 -2 L6 -8 L16 -8 L16 6 Q16 10 12 10 L-12 10 Q-16 10 -16 6Z', '#cfd6c8', 1) +
+    hl(-10, 3, 10, 3, 0.6),
+  brush: () => {
+    let s = hr(-17, -9, 34, 5, MET2);
+    for (let x = -15; x <= 15; x += 2.5) s += hl(x, -4, x, 8, 0.8, '#555');
+    return s;
+  },
+  track: () =>
+    hp(
+      'M-17 -12 L17 -12 L17 12 L13 12 L13 -8 L7 -8 L7 12 L3 12 L3 -8 L-3 -8 L-3 12 L-7 12 L-7 -8 L-13 -8 L-13 12 L-17 12Z',
+      MET2,
+      1
+    ) + hl(-18, 15, 18, 15, 0.6),
+  roller: () =>
+    hr(-8, -17, 16, 5, MET2) +
+    hl(-3, -12, -3, -4, 1.4) +
+    hl(3, -12, 3, -4, 1.4) +
+    hc(0, 3, 9, '#444', 1) +
+    hc(0, 3, 5.2, MET) +
+    hc(0, 3, 1.6, INK, 0.5),
+  cprof: () =>
+    hp('M-8 -16 L2 -16 L2 -12 L-2 -12 L-2 12 L2 12 L2 16 L-8 16Z', MET, 1) +
+    hr(3, -14, 4, 28, '#e8f0f4', 0.7) +
+    hl(10, -14, 10, 14, 0.6, HWI_ACC, '2 1.5'),
+  hprof: () =>
+    hp('M-17 -8 L17 -8 L17 8 L-17 8Z', 'none', 0) +
+    hp('M-17 -8 L17 -8 L17 -4 L-13 -4 L-13 4 L17 4 L17 8 L-17 8Z', MET, 1) +
+    hr(-9, -2, 22, 4, '#e8f0f4', 0.6),
+  stopper: () => hr(-12, -6, 24, 12, MET2, 1, 3) + hc(0, 0, 3, '#fff') + hl(-18, 10, 18, 10, 0.6),
+  film: () =>
+    hp('M-16 -12 L14 -12 L14 6 L-16 6Z', '#e9f1f5', 1) +
+    hp('M-16 6 Q-16 14 -9 14 Q-3 14 -3 8 Q-3 4 -7 4', 'none', 0.9) +
+    hl(-10, -6, 8, -6, 0.5, '#8aa') +
+    hl(-10, -2, 8, -2, 0.5, '#8aa'),
+  misc: () =>
+    hr(-14, -10, 28, 20, MET, 1, 2) + hc(0, 0, 6, '#fff', 0.9) + hl(-14, -4, 14, -4, 0.5) + hl(-14, 4, 14, 4, 0.5)
+};
+/**
+ * Kinds of hardware: label, group on the kit sheet and the pattern of the hardware name. Order matters: the first match wins.
+ */
+const HWI_KINDS = [
+  ['confcap', 'Заглушка конфирмата', 'joint', /Заглушка конфирмата/i],
+  ['camcap', 'Заглушка эксцентрика', 'joint', /Заглушка эксцентрика/i],
+  ['conf', 'Конфирмат (евровинт-стяжка)', 'joint', /Конфирмат/i],
+  ['bolt', 'Шток эксцентрика', 'joint', /Шток эксцентрика/i],
+  ['cam', 'Эксцентрик (минификс)', 'joint', /Эксцентрик/i],
+  ['dowel', 'Шкант', 'joint', /Шкант/i],
+  ['tie', 'Стяжка межсекционная', 'joint', /Стяжка/i],
+  ['eurovint', 'Евровинт', 'joint', /Евровинт/i],
+  ['screw', 'Винт для ручек', 'handle', /Винт М4/i],
+  ['tipon', 'Толкатель TIP-ON', 'door', /^Толкатель/i],
+  ['straight', 'Выпрямитель фасада', 'door', /Выпрямитель/i],
+  ['hinge', 'Петля чашечная с планкой', 'door', /петл|CLIP top|Петля/i],
+  ['lift', 'Подъёмник фасада', 'door', /AVENTOS|подъёмник/i],
+  ['cprof', 'Профиль-ручка купе', 'coupe', /Профиль-ручка/i],
+  ['hprof', 'Профиль горизонтальный купе', 'coupe', /Профиль горизонтальный|разделитель/i],
+  ['track', 'Направляющая купе', 'coupe', /Направляющая (верхняя|нижняя)/i],
+  ['roller', 'Ролики двери-купе', 'coupe', /роликов/i],
+  ['stopper', 'Стопор двери купе', 'coupe', /Стопор/i],
+  ['brush', 'Щёточный уплотнитель', 'coupe', /шлегель|Щёточный/i],
+  ['film', 'Плёнка безопасности', 'coupe', /Плёнка/i],
+  ['seal', 'Уплотнитель / штапик', 'door', /Уплотнитель|штапик/i],
+  ['fridgeslide', 'Направляющие фасада холодильника', 'door', /холодильник/i],
+  ['drawer', 'Ящик с направляющими (комплект)', 'drawer', /LEGRABOX|TANDEMBOX|MERIVOBOX|ящик/i],
+  ['pantograph', 'Лифт для одежды', 'inside', /Пантограф/i],
+  ['trousers', 'Брючница выдвижная', 'inside', /Брючница/i],
+  ['basket', 'Корзина выдвижная', 'inside', /Корзина/i],
+  ['bottle', 'Бутылочница', 'inside', /Бутылочница/i],
+  ['lemans', 'Угловая карусель', 'inside', /LeMans|карусел/i],
+  ['rod', 'Штанга с держателями', 'inside', /Штанга/i],
+  ['shelfpin', 'Полкодержатель', 'inside', /Полкодержатель/i],
+  ['hidrod', 'Скрытый крепёж полки', 'wall', /Крепёж полки скрытый/i],
+  ['nail', 'Гвозди / саморезы для ХДФ', 'inside', /Гвозд|саморез/i],
+  ['clip', 'Клипса цоколя', 'wall', /Клипса/i],
+  ['leg', 'Опора регулируемая', 'wall', /Опора|подпятник|Регулятор/i],
+  ['hanger', 'Навес с монтажной шиной', 'wall', /Навес/i],
+  ['wallfix', 'Крепление к стене', 'wall', /к стене|анкер|дюбел/i],
+  ['angle', 'Уголок мебельный', 'wall', /уголок|Уголок/i],
+  ['gola', 'Профиль Gola', 'handle', /Gola/i],
+  ['edge', 'Профиль-ручка торцевая', 'handle', /Торцевая профиль|профиль-ручка/i],
+  ['knob', 'Ручка-кнопка', 'handle', /кнопк|Ручка-кнопка/i],
+  ['handle', 'Ручка-скоба', 'handle', /[Рр]учк/i],
+  ['tray', 'Поддон под мойку', 'equip', /Поддон/i],
+  ['clamp', 'Крепёж подстольной мойки', 'equip', /Крепёж подстольной/i],
+  ['sink', 'Мойка', 'equip', /Мойка/i],
+  ['hood', 'Вытяжка', 'equip', /Вытяжка/i],
+  ['misc', 'Прочая фурнитура', 'misc', /./]
+];
+/** Names of the groups of hardware on the kit sheet. */
+const HWI_GROUPS = {
+  joint: 'Соединение корпуса',
+  inside: 'Наполнение и задняя стенка',
+  drawer: 'Ящики',
+  door: 'Петли, фасады, уплотнители',
+  coupe: 'Система купе',
+  handle: 'Ручки и профили',
+  wall: 'Опоры и крепление к стене',
+  equip: 'Техника и встроенное оборудование',
+  misc: 'Прочее'
+};
+/** Kind of hardware by the name of the row of the hardware list: { k, n, g } (the pictogram key, the label, the group). */
+function hwKind(name) {
+  const s = String(name || '');
+  for (const [k, n, g, re] of HWI_KINDS) if (re.test(s)) return { k, n, g };
+  return { k: 'misc', n: 'Прочая фурнитура', g: 'misc' };
+}
+/** SVG of the pictogram of a kind placed with its centre at (x, y), the box side size mm. Returns '' for an unknown kind. */
+function hwIcon(kind, x, y, size = 16) {
+  const f = HWI_DRAW[kind];
+  if (!f) return '';
+  const k = size / 40;
+  return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(4)})" ${'data-hw="' + esc(kind) + '"'}>${f()}</g>`;
+}
+/** Whether a pictogram exists for the kind. */
+const hwHasIcon = kind => !!HWI_DRAW[kind];
 
 // ===== blocks/furniture/kitchen-fronts.js =====
 /**
