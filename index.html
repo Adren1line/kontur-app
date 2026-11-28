@@ -10433,7 +10433,7 @@ html #app #hideBadge:hover {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.98';
+const APP_VER = '59.99';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -34995,6 +34995,7 @@ function gbodyLoad(e) {
 
 
 
+
 /* ---------- reinforcements inside walls: steel tubes, OSB / plywood ---------- */
 const TUBES = [
   '40x20x2',
@@ -35008,26 +35009,37 @@ const TUBES = [
   '100x50x3',
   'TECE'
 ];
-/* TECEprofil: the TECE mounting system — galvanised 50×50 profile with slots, joined by its own connectors and fixed
-   to the wall / floor by its brackets, no welding. Calculated as a 50×50×1.5 tube. */
-const TECE_SEC = '50x50x1.5';
+/* TECEprofil: the TECE mounting system — galvanised 33×33 profile (the section of the official model 9000000, mm),
+   joined by connecting angles 9010002 and fixed to the wall / floor by its brackets, no welding. The section, its area and
+   inertia come from the model record (core/profile.js); the extrusion along the bar is built by the generator. */
+const TECE_SEC = { h: 33, b: 33, t: 1 };
 const isTece = s => String(s).startsWith('TECE');
 /** Display name of a tube size. */
 function tubeName(s) {
-  return isTece(s) ? 'TECEprofil 50×50' : String(s).replace(/x/g, '×');
+  if (!isTece(s)) return String(s).replace(/x/g, '×');
+  const t = tubeSec(s);
+  return `TECEprofil ${t.b}×${t.h}`;
 }
 const PANEL_M = {
   osb: { n: 'ОСП-3', caps: { 12: [350, 700], 15: [450, 850], 18: [600, 1000], 22: [700, 1150] } },
   ply: { n: 'Фанера ФСФ', caps: { 12: [450, 850], 15: [600, 1000], 18: [800, 1200], 21: [900, 1350] } },
   bar: { n: 'Брус сухой 50×40', caps: { 40: [700, 1000] } }
 };
+/** Section of a tube size: { h, b, t } in mm (TECEprofil — from the model 9000000). */
 function tubeSec(s) {
-  if (isTece(s)) s = TECE_SEC;
+  if (isTece(s)) {
+    const p = profileProps(profileId());
+    return p ? { h: p.h, b: p.b, t: p.t } : TECE_SEC;
+  }
   const m = String(s).match(/(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)\D+(\d+(?:\.\d+)?)/);
   if (!m) return { h: 40, b: 20, t: 2 };
   return { h: +m[1], b: +m[2], t: +m[3] };
 }
 function tubeProps(s) {
+  if (isTece(s)) {
+    const p = profileProps(profileId());
+    if (p) return p;
+  }
   const { h, b, t } = tubeSec(s);
   const I = (b * h ** 3 - (b - 2 * t) * (h - 2 * t) ** 3) / 12;
   const Ib = (h * b ** 3 - (h - 2 * t) * (b - 2 * t) ** 3) / 12;
@@ -35046,6 +35058,44 @@ const TOP_M = {
   ply: ['Фанера', 650]
 };
 const isCons = e => e.kind === 'tube' && e.orient === 'c';
+/**
+ * Joints of a TECEprofil tube with the other TECEprofil tubes of the same wall: { a: connecting angles [{ P, ey, ez }] in the
+ * wall frame (t, y, z) — see profileAngle, t0 / t1: the ends of a rail cut back to the faces of the posts it rests on }.
+ * A rail end within 60 mm of a post gets an angle above and / or below the rail (where the post continues); a console on a
+ * post gets two (above and below). Tubes of other sizes and plates have none.
+ */
+function teceJoints(e) {
+  const o = { a: [], t0: e.t0, t1: e.t1 };
+  if (e.kind !== 'tube' || !isTece(e.size)) return o;
+  const ts = tubeSec(e.size),
+    hb = ts.b / 2;
+  if (e.orient === 'c' && e.fix === 'post') {
+    const y = e.side * hb;
+    o.a.push({ P: [e.t, y, e.z], ey: [0, -e.side, 0], ez: [0, 0, 1] });
+    o.a.push({ P: [e.t, y, e.z - ts.h], ey: [0, -e.side, 0], ez: [0, 0, -1] });
+    return o;
+  }
+  if (e.orient !== 'h') return o;
+  const posts = S.ents.filter(
+    x => x.type === 'reinf' && x !== e && x.host === e.host && x.kind === 'tube' && x.orient === 'v' && isTece(x.size)
+  );
+  for (const end of [0, 1]) {
+    const te = end ? e.t1 : e.t0,
+      tin = end ? e.t0 : e.t1;
+    const post = posts.find(
+      x => Math.abs(x.t - te) <= 60 && e.z >= Math.min(x.z0, x.z1) - hb && e.z <= Math.max(x.z0, x.z1) + hb
+    );
+    if (!post) continue;
+    const dir = Math.sign(te - tin) || 1,
+      face = post.t - dir * hb;
+    o[end ? 't1' : 't0'] = face;
+    const up = Math.max(post.z0, post.z1) - e.z > hb + 40,
+      down = e.z - Math.min(post.z0, post.z1) > hb + 40;
+    if (up || !down) o.a.push({ P: [face, 0, e.z + hb], ey: [dir, 0, 0], ez: [0, 0, 1] });
+    if (down) o.a.push({ P: [face, 0, e.z - hb], ey: [dir, 0, 0], ez: [0, 0, -1] });
+  }
+  return o;
+}
 function topMass(e) {
   const t = e.top;
   if (!t || !t.on) return 0;
@@ -35198,7 +35248,7 @@ XT.reinf = {
   },
   k3: e => {
     const w = byId(e.host);
-    return w ? [w.a, w.b, w.th, w.z] : 0;
+    return w ? [w.a, w.b, w.th, w.z, profileReady(profileId()), profileReady(angleId()), teceJoints(e)] : 0;
   },
   build3(e) {
     const H = hostPt(e);
@@ -35209,18 +35259,51 @@ XT.reinf = {
       const ts = tubeSec(e.size);
       const nm = tubeName(e.size);
       const tcol = isTece(e.size) ? '#b9c0c7' : '#5e6670';
+      const tece = isTece(e.size),
+        pid = profileId(),
+        J = teceJoints(e);
       if (e.orient === 'v') {
-        mb.tag((isTece(e.size) ? 'Профиль ' : 'Труба профильная ') + nm);
-        mb.box(e.t - ts.b / 2, -ts.h / 2, e.z0, e.t + ts.b / 2, ts.h / 2, e.z1, tcol);
+        if (
+          !(
+            tece &&
+            profileExtrude(mb, pid, (s, x, y) => [e.t + x, y, Math.min(e.z0, e.z1) + s], 0, Math.abs(e.z1 - e.z0))
+          )
+        ) {
+          mb.tag((tece ? 'Профиль ' : 'Труба профильная ') + nm);
+          mb.box(e.t - ts.b / 2, -ts.h / 2, e.z0, e.t + ts.b / 2, ts.h / 2, e.z1, tcol);
+        }
       } else if (e.orient === 'c') {
         const f = (e.side * H.w.th) / 2,
           y0 = e.fix === 'post' ? 0 : f,
           y1 = f + e.side * e.out;
-        mb.tag('Консоль ' + nm);
-        mb.box(e.t - ts.b / 2, Math.min(y0, y1), e.z - ts.h, e.t + ts.b / 2, Math.max(y0, y1), e.z, tcol);
+        const yA = e.fix === 'post' && tece ? e.side * (ts.h / 2) : y0; // a console on a post starts at the face of the post
+        if (
+          !(
+            tece &&
+            profileExtrude(mb, pid, (s, x, y) => [e.t + x, yA + e.side * s, e.z - ts.h / 2 + y], 0, Math.abs(y1 - yA))
+          )
+        ) {
+          mb.tag('Консоль ' + nm);
+          mb.box(e.t - ts.b / 2, Math.min(y0, y1), e.z - ts.h, e.t + ts.b / 2, Math.max(y0, y1), e.z, tcol);
+        }
         if (e.fix === 'post') {
-          mb.tag('Стойка в стене ' + nm);
-          mb.box(e.t - ts.b / 2, -ts.h / 2, Math.min(e.z0, e.z1), e.t + ts.b / 2, ts.h / 2, Math.max(e.z0, e.z1), tcol);
+          if (
+            !(
+              tece &&
+              profileExtrude(mb, pid, (s, x, y) => [e.t + x, y, Math.min(e.z0, e.z1) + s], 0, Math.abs(e.z1 - e.z0))
+            )
+          ) {
+            mb.tag('Стойка в стене ' + nm);
+            mb.box(
+              e.t - ts.b / 2,
+              -ts.h / 2,
+              Math.min(e.z0, e.z1),
+              e.t + ts.b / 2,
+              ts.h / 2,
+              Math.max(e.z0, e.z1),
+              tcol
+            );
+          }
         } else {
           mb.tag('Пластина с анкерами');
           mb.box(
@@ -35249,17 +35332,21 @@ XT.reinf = {
           );
         }
       } else {
-        mb.tag((isTece(e.size) ? 'Профиль ' : 'Труба профильная ') + nm);
-        mb.box(
-          Math.min(e.t0, e.t1),
-          -ts.h / 2,
-          e.z - ts.b / 2,
-          Math.max(e.t0, e.t1),
-          ts.h / 2,
-          e.z + ts.b / 2,
-          '#5e6670'
-        );
+        const ta = Math.min(J.t0, J.t1);
+        if (!(tece && profileExtrude(mb, pid, (s, x, y) => [ta + s, x, e.z + y], 0, Math.abs(J.t1 - J.t0)))) {
+          mb.tag((tece ? 'Профиль ' : 'Труба профильная ') + nm);
+          mb.box(
+            Math.min(e.t0, e.t1),
+            -ts.h / 2,
+            e.z - ts.b / 2,
+            Math.max(e.t0, e.t1),
+            ts.h / 2,
+            e.z + ts.b / 2,
+            '#5e6670'
+          );
+        }
       }
+      if (tece) for (const a of J.a) profileAngle(mb, angleId(), a.P, a.ey, a.ez);
     } else {
       const lyr = Math.max(1, sheetLayers(H.w, e.side));
       const y1 = e.side * (H.w.th / 2 - SH_T * lyr),
@@ -35310,7 +35397,7 @@ XT.reinf = {
                   'Сечение (высота×ширина×стенка)',
                   'size',
                   's',
-                  TUBES.map(t => [t, isTece(t) ? 'TECEprofil 50×50 (система TECE, без сварки)' : t.replace(/x/g, '×')])
+                  TUBES.map(t => [t, isTece(t) ? 'TECEprofil 33×33 (система TECE, без сварки)' : t.replace(/x/g, '×')])
                 ],
                 [
                   'Ориентация',
@@ -35509,15 +35596,19 @@ XT.reinf = {
             : Math.abs(e.t1 - e.t0);
       const tp = tubeProps(e.size);
       if (isTece(e.size)) {
-        put(S_, 'tece-p', { name: 'Профиль TECEprofil 50×50 оцинкованный (система TECE), м', u: 'м' }, r => {
-          r.q += L / 1000;
-          r.ids.push(e.id);
-        });
-        put(S_, 'tece-c', { name: 'Соединитель TECEprofil (угловой / Т-образный) с винтами', u: 'шт' }, r => {
-          r.q += isCons(e) ? 2 : 1;
-          r.ids.push(e.id);
-        });
-        put(S_, 'tece-f', { name: 'Крепление TECEprofil к стене / полу (уголок с анкером)', u: 'шт' }, r => {
+        const th = (byId(e.host) || { th: 0 }).th,
+          hb = tubeSec(e.size).b / 2,
+          J = teceJoints(e);
+        const lens =
+          e.orient === 'v'
+            ? [Math.abs(e.z1 - e.z0)]
+            : isCons(e)
+              ? e.fix === 'post'
+                ? [e.out + th / 2 - hb, Math.abs(e.z1 - e.z0)]
+                : [e.out + th / 2]
+              : [Math.abs(J.t1 - J.t0)];
+        for (const row of profileSpecRows(lens, J.a.length)) profileRowPut(put, S_, row, e.id);
+        put(S_, 'tece-f', { name: 'Опорная пластина TECEprofil с анкером к стене / полу', u: 'шт' }, r => {
           r.q += 2;
           r.ids.push(e.id);
         });
@@ -37071,6 +37162,7 @@ defineTools({
 
 
 
+
 /* ---------- plumbing fixtures with connection ports ---------- */
 const CER = '#f3f4f6',
   CHR = '#c7ccd2',
@@ -38114,7 +38206,14 @@ XT.fix = {
   k3: e => [
     S.ceil,
     e.kind === 'wcinst'
-      ? JSON.stringify([instOf(e), panOf(e), libModelReady(instOf(e).model), instGeo(e).base])
+      ? JSON.stringify([
+          instOf(e),
+          panOf(e),
+          libModelReady(instOf(e).model),
+          instGeo(e).base,
+          profileReady(profileId()),
+          profileReady(angleId())
+        ])
       : e.kind === 'wcfloor'
         ? JSON.stringify(floorOf(e))
         : fixModelKey(e),
@@ -38174,11 +38273,7 @@ XT.fix = {
   spec(e, put) {
     const K = FIXK[e.kind];
     if (!K) return;
-    for (const [k, n, q, u] of K.spec(e))
-      put('Сантехника', k, { name: n, u: u || 'шт' }, r => {
-        r.q += q ?? 1;
-        r.ids.push(e.id);
-      });
+    for (const row of K.spec(e)) profileRowPut(put, 'Сантехника', row, e.id);
   }
 };
 
@@ -38188,6 +38283,7 @@ XT.fix = {
  *
  * Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor.
  */
+
 
 
 
@@ -38788,7 +38884,7 @@ function instGeo(e) {
   g.sup = instSupport(e, g);
   g.reinf = (c.reinf || 'auto') === 'on' || ((c.reinf || 'auto') === 'auto' && g.sup.need);
   g.tece = c.pipe === 'tece';
-  g.ps = g.tece ? 50 : +c.pipe || 50;
+  g.ps = g.tece ? teceSize() : +c.pipe || 50;
   g.join = c.join || 'screw';
   return g;
 }
@@ -38812,6 +38908,15 @@ function instSupport(e, g) {
       return { need: false, kind: 'solid', txt: `кронштейны к стене «${t2 ? t2.name : 'стена'}» за перегородкой` };
   }
   return { need: true, kind: 'gkl', txt: 'внутри каркасной перегородки — опора только на ГКЛ/профиль' };
+}
+/** Side of the TECEprofil section, mm (from the model of the profile; 33 until the record is known). */
+function teceSize() {
+  return ((profileInfo(profileId()) || {}).profile || {}).w || 33;
+}
+/** Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them. */
+function instReinfPieces(g) {
+  const d = instReinfDims(g);
+  return [d.top - 12, d.top - 12, d.cross - 2 * d.s];
 }
 function instReinfDims(g) {
   const s = g.ps,
@@ -39163,9 +39268,21 @@ function buildInstReinf(mb, g) {
     s = d.s,
     PC = g.tece ? '#b9c0c7' : '#4f5862',
     W = g.M.W;
-  mb.tag(g.tece ? 'Усиление: профиль TECEprofil 50×50' : `Усиление: труба профильная ${s}×${s}×${d.t}`);
-  for (const k of [-1, 1]) mb.box(k * d.px - s / 2, d.py - s / 2, 6, k * d.px + s / 2, d.py + s / 2, d.top - 6, PC);
-  mb.box(-d.px - s / 2, d.py - s / 2, d.zb - s / 2, d.px + s / 2, d.py + s / 2, d.zb + s / 2, PC);
+  // TECEprofil: the section of the model, posts floor–ceiling and a rail between them, joined by the angles 9010002
+  const pid = profileId();
+  const done =
+    g.tece &&
+    [-1, 1].every(k => profileExtrude(mb, pid, (t, x, y) => [k * d.px + x, d.py + y, 6 + t], 0, d.top - 12)) &&
+    profileExtrude(mb, pid, (t, x, y) => [-d.px + s / 2 + t, d.py + x, d.zb + y], 0, 2 * d.px - s);
+  if (done) {
+    for (const k of [-1, 1])
+      for (const q of [1, -1])
+        profileAngle(mb, angleId(), [k * (d.px - s / 2), d.py, d.zb + (q * s) / 2], [k, 0, 0], [0, 0, q]);
+  } else {
+    mb.tag(g.tece ? `Усиление: профиль TECEprofil ${s}×${s}` : `Усиление: труба профильная ${s}×${s}×${d.t}`);
+    for (const k of [-1, 1]) mb.box(k * d.px - s / 2, d.py - s / 2, 6, k * d.px + s / 2, d.py + s / 2, d.top - 6, PC);
+    mb.box(-d.px - s / 2, d.py - s / 2, d.zb - s / 2, d.px + s / 2, d.py + s / 2, d.zb + s / 2, PC);
+  }
   mb.tag('Пластины опорные с анкерами (пол / потолок)');
   for (const k of [-1, 1])
     for (const z of [0, d.top - 6]) {
@@ -39395,7 +39512,7 @@ function instPanel(e) {
             [
               [50, '50×50×2'],
               [60, '60×60×3'],
-              ['tece', 'TECEprofil 50×50 (система TECE, без сварки)']
+              ['tece', `TECEprofil ${teceSize()}×${teceSize()} (система TECE, без сварки)`]
             ]
           ],
           ...(g.tece
@@ -39415,7 +39532,7 @@ function instPanel(e) {
             'Состав усиления',
             esc(
               g.tece
-                ? `2 стойки TECEprofil 50×50 пол–потолок (${fmt(instReinfDims(g).top)} мм) + ригель над рамой ${fmt(instReinfDims(g).cross)} мм на соединителях TECE`
+                ? `2 стойки TECEprofil ${g.ps}×${g.ps} пол–потолок (${fmt(instReinfDims(g).top)} мм) + ригель над рамой ${fmt(instReinfDims(g).cross)} мм на соединителях TECE`
                 : `2 стойки ${g.ps}×${g.ps} пол–потолок (${fmt(instReinfDims(g).top)} мм) + перемычка над рамой ${fmt(instReinfDims(g).cross)} мм, ${g.join === 'weld' ? 'сварка' : 'стяжные винты'}`
             ),
             'r'
@@ -39497,16 +39614,9 @@ function instSpec(e) {
       ['sn', 'Звукоизоляционная прокладка под подвесной унитаз']
     );
   if (g.reinf && g.tece) {
-    const d = instReinfDims(g);
     r.push(
-      [
-        'tece-p',
-        'Профиль TECEprofil 50×50 оцинкованный — усиление инсталляции, м',
-        Math.round((2 * (d.top - 12) + d.cross) / 100) / 10,
-        'м'
-      ],
-      ['tece-c', 'Соединитель TECEprofil (угловой / Т-образный) с винтами', 4],
-      ['tece-f', 'Крепление TECEprofil к полу / потолку (опорный уголок)', 4],
+      ...profileSpecRows(instReinfPieces(g), 4),
+      ['tece-f', 'Опорная пластина TECEprofil с анкером к полу / потолку', 4],
       ['ran', 'Анкер М10 для креплений', 8]
     );
   } else if (g.reinf) {
@@ -132050,7 +132160,7 @@ function openConverter(openId) {
  * tools/models.js from models/src (model.json of each model) — do not edit by hand. The geometry lives in the separate files
  * dist/models/<id>.kmb (blocks/catalog/model-lib.js loads them on first use).
  */
-/** @type {Array<{id:string,section:string,type:string,brand:string,series:string,art:string,name:string,def:boolean,file:string,bbox:number[],tris:number,parts:string[],legs?:object,embed?:{part:string,box:number[],depth:number},ports:object[]}>} */
+/** @type {Array<{id:string,section:string,type:string,brand:string,series:string,art:string,name:string,def:boolean,file:string,bbox:number[],tris:number,parts:string[],legs?:object,profile?:object,embed?:{part:string,box:number[],depth:number},ports:object[]}>} */
 const LIBMODELS = [
   {
     id: 'grohe-smartcontrol-3',
@@ -132071,6 +132181,59 @@ const LIBMODELS = [
       depth: 101.5
     },
     ports: []
+  },
+  {
+    id: 'tece-9000000',
+    section: 'plumbing',
+    type: 'profile',
+    brand: 'TECE',
+    series: 'TECEprofil',
+    art: '9000000',
+    name: 'TECEprofil',
+    def: true,
+    file: 'tece-9000000.kmb',
+    bbox: [-16.5, -16.5, 0, 16.5, 16.5, 4500],
+    tris: 120,
+    parts: ['section'],
+    profile: {
+      part: 'section',
+      axis: 'z',
+      len: 4500,
+      w: 33,
+      h: 33,
+      cu: 0,
+      cv: 0.23,
+      A: 141.82,
+      Iu: 17791.6,
+      Iv: 17799.19
+    },
+    ports: []
+  },
+  {
+    id: 'tece-9010002',
+    section: 'plumbing',
+    type: 'bracket',
+    brand: 'TECE',
+    series: 'TECEprofil',
+    art: '9010002',
+    name: 'Соединительный уголок TECEprofil',
+    def: true,
+    file: 'tece-9010002.kmb',
+    bbox: [0, 0, 0, 24, 53.8, 53.75],
+    tris: 315,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'corner',
+        s: '',
+        d: 0,
+        p: [12, 53.8, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'угол узла: лицо профиля A (z = 0) и лицо профиля B (y = 53,8); x = 12 — середина ширины'
+      }
+    ]
   },
   {
     id: 'tece-9300000',
@@ -132171,6 +132334,190 @@ const LIBMODELS = [
   }
 ];
 
+// ===== core/profile.js =====
+/**
+ * core/profile
+ *
+ * Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model
+ * (an outline with grooves and holes + the end cap), the generator extrudes it to any length; fittings (the connecting
+ * angle) are placed into the joints as ordinary model parts. Also the specification rows of such a profile: metres, stock
+ * bars of the model length with a cutting plan, fittings. The library of models (blocks/catalog/model-lib.js) registers
+ * itself here with profileSource(), so the building and plumbing blocks use profiles without importing the catalog.
+ * Units: mm; the axes of a section are the axes of the model (axis: 'z' — the bar runs along Z, the section lies in X–Y).
+ */
+/** Source of the models (set by catalog/model-lib.js): info(id) — record of the database, model(id) — decoded model or null, put — places parts, def(brand, type) — id of the default model. */
+const SRC = {
+  info: () => null,
+  model: () => null,
+  ready: () => false,
+  put: () => {},
+  def: () => null
+};
+/** Registers the source of the models (called by the library of models when it loads). */
+function profileSource(o) {
+  Object.assign(SRC, o);
+}
+/** Id of the default profile model of a brand (e.g. 'tece-9000000') or null. */
+function profileId(brand = 'TECE') {
+  return SRC.def('profile', brand);
+}
+/** Id of the default connecting angle model of a brand (e.g. 'tece-9010002') or null. */
+function angleId(brand = 'TECE') {
+  return SRC.def('bracket', brand);
+}
+/** Database record of a profile or fitting model (article, name, section size, inertia …) or null. */
+function profileInfo(id) {
+  return (id && SRC.info(id)) || null;
+}
+/** True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started). */
+function profileReady(id) {
+  return !!id && SRC.ready(id);
+}
+/**
+ * Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and
+ * along v, an equivalent wall (area / perimeter-free estimate is not used: the real area gives the mass), inertia about the
+ * two axes (mm⁴), section moduli (mm³), mass per metre (kg). null when the model has no section.
+ */
+function profileProps(id) {
+  const p = (profileInfo(id) || {}).profile;
+  if (!p) return null;
+  return {
+    h: p.h,
+    b: p.w,
+    t: 1,
+    I: p.Iu,
+    W: p.Iu / (p.h / 2),
+    Ib: p.Iv,
+    Wb: p.Iv / (p.w / 2),
+    kg: p.A * 7.85e-3
+  };
+}
+/**
+ * Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s;
+ * the bar runs from s0 to s1; both ends are closed with the cap of the model. Returns false while the model is not loaded
+ * (the caller draws the procedural stand-in and the load is started) — true when the profile is built.
+ */
+function profileExtrude(mb, id, map, s0, s1) {
+  const m = id && SRC.model(id);
+  const pr = m && m.profile;
+  if (!pr) return false;
+  const ch = (m.parts[pr.part] || [])[0];
+  if (!ch) return false;
+  const ui = 'xyz'.indexOf(pr.axis);
+  const iu = (ui + 1) % 3,
+    iv = (ui + 2) % 3;
+  const O = map(0, 0, 0),
+    eu = map(0, 1, 0).map((x, k) => x - O[k]),
+    ev = map(0, 0, 1).map((x, k) => x - O[k]),
+    es = map(1, 0, 0).map((x, k) => x - O[k]);
+  const trip =
+    (eu[1] * ev[2] - eu[2] * ev[1]) * es[0] +
+    (eu[2] * ev[0] - eu[0] * ev[2]) * es[1] +
+    (eu[0] * ev[1] - eu[1] * ev[0]) * es[2];
+  const flip = trip < 0 !== s1 < s0; // a mirrored map or a reversed run turns the faces inside out
+  const T = (a, b, c) => (flip ? mb.tri3(ch.col, a, c, b, ch.op) : mb.tri3(ch.col, a, b, c, ch.op));
+  const uv = i => [ch.v[i * 3 + iu], ch.v[i * 3 + iv]];
+  mb.smooth(true);
+  mb.tag(ch.tag);
+  for (const L of pr.loops)
+    for (let k = 0; k < L.length; k++) {
+      const a = uv(L[k]),
+        b = uv(L[(k + 1) % L.length]);
+      const A0 = map(s0, a[0], a[1]),
+        B0 = map(s0, b[0], b[1]),
+        A1 = map(s1, a[0], a[1]),
+        B1 = map(s1, b[0], b[1]);
+      T(A0, B0, B1);
+      T(A0, B1, A1);
+    }
+  // the caps (the end «заглушки»): the triangles of the model, the near end faces against the run
+  const sgn = (() => {
+    const [p, q, r] = [0, 1, 2].map(k => uv(ch.i[k]));
+    return (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]) > 0 ? 1 : -1;
+  })();
+  for (let t = 0; t < ch.i.length; t += 3) {
+    const p = [0, 1, 2].map(k => uv(ch.i[t + k]));
+    const n0 = p.map(q => map(s0, q[0], q[1])),
+      n1 = p.map(q => map(s1, q[0], q[1]));
+    if (sgn > 0) {
+      T(n0[0], n0[2], n0[1]);
+      T(n1[0], n1[1], n1[2]);
+    } else {
+      T(n0[0], n0[1], n0[2]);
+      T(n1[0], n1[2], n1[1]);
+    }
+  }
+  mb.smooth(false);
+  mb.tag('');
+  return true;
+}
+/**
+ * Puts the connecting angle into a joint: P — the point where the face of the profile A meets the face of the profile B,
+ * ey — the unit vector along A towards B, ez — the unit vector along B on the side where the web of the angle is (the angle
+ * lies on the face of A that faces ez). The model's own corner port gives the anchor. Returns false while the model is not loaded.
+ */
+function profileAngle(mb, id, P, ey, ez) {
+  const m = id && SRC.model(id);
+  const c = m && (m.ports || []).find(q => q.id === 'corner');
+  if (!m || !c) return false;
+  const ex = [ey[1] * ez[2] - ey[2] * ez[1], ey[2] * ez[0] - ey[0] * ez[2], ey[0] * ez[1] - ey[1] * ez[0]];
+  SRC.put(mb, m, Object.keys(m.parts), (x, y, z) =>
+    [0, 1, 2].map(k => P[k] + (x - c.p[0]) * ex[k] + (y - c.p[1]) * ey[k] + (z - c.p[2]) * ez[k])
+  );
+  return true;
+}
+/** Cutting plan: the pieces (mm) go into stock bars of the given length (first fit decreasing, 3 mm per cut); pieces longer than a bar are split. Returns [[lengths of a bar]]. */
+function profileBars(pieces, stock = 4500) {
+  const KERF = 3;
+  const P = [];
+  for (const L of pieces) {
+    let r = L;
+    while (r > stock) (P.push(stock), (r -= stock));
+    if (r > 0.5) P.push(r);
+  }
+  P.sort((a, b) => b - a);
+  const bars = [];
+  for (const p of P) {
+    const b = bars.find(x => x.left >= p + KERF);
+    if (b) (b.cut.push(p), (b.left -= p + KERF));
+    else bars.push({ cut: [p], left: stock - p - KERF });
+  }
+  return bars.map(b => b.cut);
+}
+/**
+ * Specification rows of the profile parts of one element: [[key, name, q, unit, extra]] — metres of the profile, the stock bars
+ * (the quantity is counted over all the pieces of the table, see profileRowPut) and the connecting angles (pieces).
+ * lens — lengths of the pieces (mm), angles — number of the connecting angles.
+ */
+function profileSpecRows(lens, angles) {
+  const p = profileInfo(profileId()),
+    a = profileInfo(angleId());
+  const stock = ((p || {}).profile || {}).len || 4500;
+  const nm = p ? `${p.art} ${p.name}` : 'TECEprofil';
+  const sec = p && p.profile ? `${p.profile.w}×${p.profile.h}` : '33×33';
+  const m = lens.reduce((s, x) => s + x, 0) / 1000;
+  const rows = [];
+  if (lens.length) {
+    rows.push(['tece-p', `${nm} — профиль ${sec} оцинкованный, м`, m, 'м']);
+    rows.push(['tece-w', `${nm} — хлыст ${stock / 1000} м (с раскроем), шт`, 0, 'шт', { pcs: lens, stock }]);
+  }
+  if (angles > 0) rows.push(['tece-c', a ? `${a.art} ${a.name}` : 'Соединительный уголок TECEprofil', angles, 'шт']);
+  return rows;
+}
+/**
+ * Puts one row of profileSpecRows (or an ordinary [key, name, q, unit] row) through put(section, key, {name, u}, f); the rows with
+ * pieces accumulate them, and their quantity is the number of stock bars of the cutting plan over all the pieces.
+ */
+function profileRowPut(put, section, [k, n, q, u, x], id) {
+  put(section, k, { name: n, u: u || 'шт' }, r => {
+    if (x && x.pcs) {
+      r.pcs = (r.pcs || []).concat(x.pcs);
+      r.q = profileBars(r.pcs, x.stock).length;
+    } else r.q += q ?? 1;
+    r.ids.push(id);
+  });
+}
+
 // ===== blocks/catalog/model-lib.js =====
 /**
  * blocks/catalog/model-lib
@@ -132181,6 +132528,7 @@ const LIBMODELS = [
  * first use (libModel starts the load and answers null until it is ready), then the bus event 'libmodel' is emitted and 3D
  * rebuilds the items of that model. A failed load (no file, offline build, file://) is silent: the factory graphics stays.
  */
+
 
 
 
@@ -132201,7 +132549,7 @@ function libModelsOf(section, type, brand) {
 function libModelDefault(section, type, brand) {
   return libModelsOf(section, type, brand).find(m => m.def) || null;
 }
-/** Decodes an uncompressed KMB1 buffer: { id, bbox, ports, tris, parts: { id: [{ v: Float32Array, i: Uint16Array, col, op, tag }] } }. */
+/** Decodes an uncompressed KMB1 buffer: { id, bbox, ports, tris, profile?, parts: { id: [{ v: Float32Array, i: Uint16Array, col, op, tag }] } }. */
 function kmbDecode(buf) {
   const u8 = new Uint8Array(buf);
   const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
@@ -132220,7 +132568,7 @@ function kmbDecode(buf) {
       return { v, i, col: c.col, op: c.op, tag: c.tag, mat: c.mat };
     });
   }
-  return { id: H.id, bbox: H.bbox, ports: H.ports, tris: H.tris, parts };
+  return { id: H.id, bbox: H.bbox, ports: H.ports, tris: H.tris, profile: H.profile, parts };
 }
 /** Unpacks a downloaded file (gzip or plain KMB1) into an ArrayBuffer; gzip needs DecompressionStream. */
 async function libInflate(ab) {
@@ -132314,6 +132662,14 @@ function libModelInject(id, m) {
   libCache.set(id, m);
   libState.ver++;
 }
+/* the profile helpers (core/profile.js) reach the library through this registration, not through an import */
+profileSource({
+  info: libModelInfo,
+  model: libModel,
+  ready: libModelReady,
+  put: libModelPut,
+  def: (type, brand) => (libModelDefault('plumbing', type, brand) || {}).id || null
+});
 
 // ===== blocks/drafting/annot-xt.js =====
 /**
@@ -151299,7 +151655,7 @@ checkRule('fix-ports', {
         add_(
           e,
           'bad',
-          `Инсталляция: ${g.sup.txt}. Нужно усиление — 2 трубы ≥50×50 пол–потолок и перемычка над рамой (стяжные винты / сварка) или профиль TECEprofil 50×50 на соединителях.`,
+          `Инсталляция: ${g.sup.txt}. Нужно усиление — 2 трубы ≥50×50 пол–потолок и перемычка над рамой (стяжные винты / сварка) или профиль TECEprofil 33×33 на соединительных уголках 9010002.`,
           e.p
         );
       else if (g.reinf)
@@ -151307,7 +151663,7 @@ checkRule('fix-ports', {
           e,
           'info',
           g.tece
-            ? `Инсталляция усилена профилем TECEprofil 50×50: 2 стойки пол–потолок + ригель на соединителях TECE (${g.sup.txt}).`
+            ? `Инсталляция усилена профилем TECEprofil ${g.ps}×${g.ps}: 2 стойки пол–потолок + ригель на уголках 9010002 (${g.sup.txt}).`
             : `Инсталляция усилена: 2 стойки ${g.ps}×${g.ps} пол–потолок + перемычка, ${g.join === 'weld' ? 'сварка' : 'стяжные винты М8'} (${g.sup.txt}).`,
           e.p
         );
@@ -152821,10 +153177,11 @@ specSection('fixtures', { order: 230, title: 'Сантехника' });
  * blocks/plumbing/tece-modules
  *
  * TECEprofil installation modules for wall-hung washbasins / vanity units and for wall mixers. A module is a
- * self-supporting frame of 50×50 TECEprofil profiles standing on the floor and fixed to the wall: the washbasin,
+ * self-supporting frame of TECEprofil profiles (the 33×33 section of the model 9000000, extruded by the generator, joined by the angles 9010002) standing on the floor and fixed to the wall: the washbasin,
  * the vanity unit or the mixer is hung on its plate and studs — the wall itself needs no reinforcement.
  * Loads («НАГР») over such a module are carried by its frame (see loadCheck in blocks/building/structure/reinforcement.js).
  */
+
 
 
 
@@ -152857,6 +153214,18 @@ const TECEM = {
     note: 'монтажная пластина с двумя водорозетками ½″ на 150 мм, высота выводов регулируется'
   }
 };
+/** Side of the TECEprofil section, mm (from the model record; 33 until it is known). */
+function teceSide() {
+  return ((profileInfo(profileId()) || {}).profile || {}).w || 33;
+}
+/** Pieces of the profile of a module (mm) and the number of connecting angles: 2 posts, 2 rails (+ a cross-bar), 4 (+ 2) angles. */
+function teceParts(e) {
+  const g = teceGeo(e),
+    s = teceSide(),
+    rail = g.W - 2 * s,
+    cross = e.cfg.type !== 'mixer';
+  return { lens: [g.H, g.H, rail, rail, ...(cross ? [rail] : [])], angles: cross ? 6 : 4 };
+}
 /** Parameters of a module (with the defaults of its type). */
 function teceGeo(e) {
   const c = e.cfg || {};
@@ -152900,16 +153269,35 @@ FIXK.tecemod = {
       }
     ];
   },
+  k3: () => [profileReady(profileId()), profileReady(angleId())],
   build(mb, e) {
     const g = teceGeo(e),
       W = g.W,
       H = g.H,
-      s = 50;
-    mb.tag('Модуль TECEprofil: стойки 50×50');
-    for (const k of [-1, 1])
-      mb.box(k * (W / 2 - s / 2) - s / 2, 10, 0, k * (W / 2 - s / 2) + s / 2, 10 + s, H, TECE_COL);
-    mb.tag('Модуль TECEprofil: ригели');
-    for (const z of [0, H - s]) mb.box(-W / 2 + s, 10, z, W / 2 - s, 10 + s, z + s, TECE_COL);
+      s = teceSide(),
+      pid = profileId(),
+      yc = 10 + s / 2,
+      cross = e.cfg.type !== 'mixer';
+    // the model of the profile: posts, rails and the cross-bar are the extruded section, the corners get the angles 9010002
+    const rail = (z, zc) => profileExtrude(mb, pid, (t, x, y) => [-(W / 2 - s) + t, yc + x, zc + y], 0, W - 2 * s);
+    const model =
+      [-1, 1].every(k => profileExtrude(mb, pid, (t, x, y) => [k * (W / 2 - s / 2) + x, yc + y, t], 0, H)) &&
+      [s / 2, H - s / 2].every(z => rail(0, z)) &&
+      (!cross || rail(0, 725));
+    if (model) {
+      for (const k of [-1, 1]) {
+        const P = (z, q) => profileAngle(mb, angleId(), [k * (W / 2 - s), yc, z], [k, 0, 0], [0, 0, q]);
+        P(s, 1);
+        P(H - s, -1);
+        if (cross) (P(725 + s / 2, 1), P(725 - s / 2, -1));
+      }
+    } else {
+      mb.tag(`Модуль TECEprofil: стойки ${s}×${s}`);
+      for (const k of [-1, 1])
+        mb.box(k * (W / 2 - s / 2) - s / 2, 10, 0, k * (W / 2 - s / 2) + s / 2, 10 + s, H, TECE_COL);
+      mb.tag('Модуль TECEprofil: ригели');
+      for (const z of [0, H - s]) mb.box(-W / 2 + s, 10, z, W / 2 - s, 10 + s, z + s, TECE_COL);
+    }
     mb.tag('Опоры к полу и крепления к стене');
     for (const k of [-1, 1]) {
       mb.box(k * (W / 2 - s / 2) - 40, 0, 0, k * (W / 2 - s / 2) + 40, 80, 5, TECE_PLATE);
@@ -152919,8 +153307,10 @@ FIXK.tecemod = {
       mb.tag('Монтажная пластина смесителя');
       mb.box(-W / 2 + s, 20, g.wz - 60, W / 2 - s, 26, g.wz + 60, TECE_PLATE);
     } else {
-      mb.tag(e.cfg.type === 'vanity' ? 'Траверса под тумбу' : 'Траверса под раковину / тумбу');
-      mb.box(-W / 2 + s, 10, 700, W / 2 - s, 10 + s, 750, TECE_COL);
+      if (!model) {
+        mb.tag(e.cfg.type === 'vanity' ? 'Траверса под тумбу' : 'Траверса под раковину / тумбу');
+        mb.box(-W / 2 + s, 10, 700, W / 2 - s, 10 + s, 750, TECE_COL);
+      }
       mb.tag('Шпильки М10');
       for (const x of [-180, 180]) mb.tube([x, 60, 725], [x, 110, 725], 5, CHR, 8);
       mb.tag('Отвод Ø50');
@@ -152950,9 +153340,11 @@ FIXK.tecemod = {
     ];
   },
   spec: e => {
-    const g = teceGeo(e);
+    const g = teceGeo(e),
+      P = teceParts(e);
     return [
-      ['tecem' + e.cfg.type + g.W, `Модуль TECEprofil ${g.T.n}, ${g.W}×${g.H} мм`],
+      ['tecem' + e.cfg.type + g.W, `Модуль TECEprofil ${g.T.n}, ${g.W}×${g.H} мм (профиль и уголки — ниже)`],
+      ...profileSpecRows(P.lens, P.angles),
       ['tecemf', 'Комплект крепления модуля TECEprofil к стене и полу'],
       ...(e.cfg.type === 'mixer' ? [] : [['tecems', 'Шпильки М10 с гайками для раковины / тумбы (комплект)']])
     ];
