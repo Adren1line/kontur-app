@@ -10518,7 +10518,7 @@ html:not([data-form='phone']) #app #spec {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.105';
+const APP_VER = '59.106';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -157245,43 +157245,12 @@ function svgToCad(cad, svgText, opt = {}) {
 
 
 
-/** Weakest uplink of a repeater / wireless mesh node that still works well, dBm. */
-const REP_MIN = -70,
-  MESH_MIN = -72;
+
+
+/** Longest permanent link of twisted pair (EN 50173 / TIA-568), mm. */
+const UTP_MAX = 90000;
 /** Share of a room that may be below «good» before the check speaks. */
 const BAD_SHARE = 0.1;
-/** Link graph: Map id → Set of ids (cable ends within LINK_R of a device, devices closer than LINK_R to each other). */
-function netGraph() {
-  const nets = query('net', e => visible(e) && e.p);
-  const g = new Map(nets.map(n => [n.id, new Set()]));
-  const link = (a, b) => {
-    if (a && b && a !== b) {
-      g.get(a.id).add(b.id);
-      g.get(b.id).add(a.id);
-    }
-  };
-  for (const l of query('netline', e => e.pts && e.pts.length > 1))
-    link(nearNet(l.pts[0], nets), nearNet(l.pts[l.pts.length - 1], nets));
-  for (let i = 0; i < nets.length; i++)
-    for (let j = i + 1; j < nets.length; j++) if (dist(nets[i].p, nets[j].p) < LINK_R) link(nets[i], nets[j]);
-  return { nets, g };
-}
-/** Devices reachable from e through the graph (e excluded) that satisfy pred. */
-function reach(G, e, pred) {
-  const seen = new Set([e.id]),
-    q = [e.id],
-    out = [];
-  while (q.length) {
-    for (const id of G.g.get(q.shift()) || []) {
-      if (seen.has(id)) continue;
-      seen.add(id);
-      q.push(id);
-      const n = G.nets.find(x => x.id === id);
-      if (n && pred(n)) out.push(n);
-    }
-  }
-  return out;
-}
 /** Sockets that give 230 V: [{ p }]. DEVK kinds of the family «socket» with a power (no antenna / TV sockets). */
 function sockets() {
   return S.ents.filter(d => d.p && DEVK[d.kind] && DEVK[d.kind].f === 'socket' && DEVK[d.kind].pw > 0);
@@ -157330,14 +157299,16 @@ checkRule('net-devices', {
   run({ add, memo }) {
     const G = memo('net-graph', netGraph);
     const socks = memo('net-sockets', sockets);
+    const poe = memo('net-poe', () => netPoeLoads(G));
     const onNet = n => n.kind === 'router' || n.kind === 'switch' || n.kind === 'lvpanel';
+    const here = G.nets.some(onNet);
     for (const e of G.nets) {
       const m = netModel(e),
         nm = e.label ? `«${e.label}»` : m.n;
       if (e.kind !== 'lvpanel') {
         if (e.pwr === 'poe') {
           if (!m.poe) add(e, 'warn', `${nm}: модель не поддерживает PoE — выберите питание от розетки.`, e.p);
-          else if (!reach(G, e, n => netModel(n).poeOut > 0).length)
+          else if (!netReachable(G, e, n => netModel(n).poeOut > 0).length)
             add(e, 'warn', `${nm}: питание PoE — нужен кабель (ЛАН) до коммутатора с PoE.`, e.p);
         } else {
           const R = e.kind === 'repeater' ? 400 : 1500;
@@ -157346,27 +157317,91 @@ checkRule('net-devices', {
         }
       }
       if (e.kind === 'ap' || (e.kind === 'mesh' && e.link === 'cable')) {
-        if (!reach(G, e, onNet).length)
-          add(e, 'warn', `${nm}: нет кабеля до роутера или коммутатора — проведите кабель (ЛАН).`, e.p);
+        if (!netReachable(G, e, onNet).length)
+          add(
+            e,
+            here ? 'warn' : 'info',
+            here
+              ? `${nm}: нет кабеля до роутера или коммутатора — проведите кабель (ЛАН).`
+              : `${nm}: на этом этаже нет роутера, коммутатора или щита — кабель до другого этажа (стояк) не проверяется.`,
+            e.p
+          );
       }
       if (e.kind === 'router') {
         if (!G.nets.some(n => n.kind === 'ont'))
           add(e, 'info', `${nm}: нет ввода провайдера — добавьте модем / ONT и соедините кабелем.`, e.p);
-        else if (!reach(G, e, n => n.kind === 'ont').length) add(e, 'info', `${nm}: нет кабеля до модема / ONT.`, e.p);
+        else if (!netReachable(G, e, n => n.kind === 'ont').length)
+          add(e, 'info', `${nm}: нет кабеля до модема / ONT.`, e.p);
       }
-      if (e.kind === 'repeater' || (e.kind === 'mesh' && e.link !== 'cable')) {
-        const u = uplinkOf(e);
-        const lim = e.kind === 'repeater' ? REP_MIN : MESH_MIN;
-        if (!u) add(e, 'warn', `${nm}: нет источника сигнала, от которого он мог бы работать.`, e.p);
-        else if (u.v < lim)
+      const used = G.ports.get(e.id) || 0;
+      if (e.kind !== 'lvpanel' && used > netPorts(e))
+        add(
+          e,
+          'warn',
+          netPorts(e)
+            ? `${nm}: занято ${used} портов, а их ${netPorts(e)} — добавьте коммутатор или возьмите модель с большим числом портов.`
+            : `${nm}: у устройства нет LAN-порта, а к нему подведён кабель.`,
+          e.p
+        );
+      const pl = poe.get(e.id);
+      if (pl) {
+        if (pl.w > pl.budget)
           add(
             e,
             'warn',
-            `${nm}: в слабой зоне — ${String(Math.round(u.v)).replace('-', '−')} дБм от «${u.s.name}» (${BANDS[u.band].n}); нужно не хуже ${String(lim).replace('-', '−')} — скорость упадёт, переставьте ближе.`,
+            `${nm}: PoE-бюджет превышен — точки потребляют ${pl.w} Вт, а коммутатор отдаёт ${pl.budget} Вт.`,
+            e.p
+          );
+        else if (pl.w > pl.budget * 0.8)
+          add(
+            e,
+            'info',
+            `${nm}: PoE-бюджет занят на ${Math.round((pl.w / pl.budget) * 100)} % (${pl.w} из ${pl.budget} Вт).`,
+            e.p
+          );
+        if (pl.n > pl.ports) add(e, 'warn', `${nm}: PoE-устройств ${pl.n}, а PoE-портов ${pl.ports}.`, e.p);
+      }
+      const lim = netRelayMin(e);
+      if (lim != null) {
+        const rl = wifiRelay(e);
+        const f = v => String(Math.round(v)).replace('-', '−');
+        const sp = rl && rl.state !== 'ok' ? netRelaySpot(e) : null;
+        const hint = sp
+          ? ` Рекомендуем место около (${mm(sp.p.x)}; ${mm(sp.p.y)} м): там приём ≈ ${f(sp.v)} дБм — кнопка «Переставить сюда» в свойствах.`
+          : '';
+        if (!rl || rl.state === 'none')
+          add(
+            e,
+            'bad',
+            rl && rl.parent
+              ? `${nm}: нет приёма (${f(rl.rx)} дБм от «${rl.parent.name}») — не ретранслирует, зоны на карте нет.${hint}`
+              : `${nm}: нет источника сигнала, от которого он мог бы работать — зоны на карте нет.`,
+            e.p
+          );
+        else if (rl.state === 'weak')
+          add(
+            e,
+            'warn',
+            `${nm}: в слабой зоне — ${f(rl.rx)} дБм от «${rl.parent.name}» (${BANDS[rl.band].n}); нужно не хуже ${f(lim)} — не ретранслирует, зоны на карте нет.${hint}`,
+            e.p
+          );
+        else if (rl.hops >= 3)
+          add(
+            e,
+            'info',
+            `${nm}: цепочка из ${rl.hops} звеньев — скорость за ним ≈ ${Math.round(rl.cap)} Мбит/с, лучше соединить кабелем.`,
             e.p
           );
       }
     }
+    for (const l of query('netline', e => visible(e) && e.pts && e.pts.length > 1 && e.cable !== 'fiber'))
+      if (netLineLen(l) > UTP_MAX)
+        add(
+          l,
+          'warn',
+          `Кабель ${mm(netLineLen(l))} м длиннее ${mm(UTP_MAX)} м (предел витой пары) — поставьте коммутатор или оптику.`,
+          l.pts[0]
+        );
   }
 });
 
@@ -157850,6 +157885,72 @@ const NET_CABLES = {
   cat6a: 'Кабель витая пара F/UTP cat.6a, 4×2×0,57, LSZH',
   fiber: 'Оптический кабель абонентский (дроп), 1 волокно'
 };
+/** Power drawn from the PoE port by an access point, W (the 802.3af / at classes of the models). */
+const AP_POE_W = { 'ap-ax1800-c': 12, 'ap-ax3000-c': 15, 'ap-be5000-c': 25, 'ap-ac1200-w': 10 };
+for (const [id, w] of Object.entries(AP_POE_W)) if (NET_MODELS[id]) NET_MODELS[id].pw = w;
+/** LAN ports of a model: a switch has `ports`, a router 5 (WAN + 4 LAN), an ONT with Wi-Fi 4, a plain ONT 1, an access point 1 (uplink), a wired mesh node 2, a repeater / panel none. */
+function netPorts(e) {
+  const m = netModel(e);
+  if (m.ports) return m.ports;
+  const by = { router: 5, ont: m.b && m.b.length ? 4 : 1, ap: 1, mesh: 2, repeater: 0, lvpanel: 0, switch: 5 };
+  return m.lan != null ? m.lan : (by[m.k] ?? 0);
+}
+/** Number of PoE ports of a switch model (0 for any other device). */
+const netPoePorts = e => netModel(e).poeOut || 0;
+/** PoE budget of a switch, W (0 when it has no PoE). */
+const netPoeBudget = e => netModel(e).poeW || 0;
+/** PoE power a device draws, W: the model's `pw`, 15 W for another PoE model, 0 for a device that is not PoE or is powered from a socket. */
+function netPoeDraw(e) {
+  const m = netModel(e);
+  return e.pwr === 'poe' && m.poe ? m.pw || 15 : 0;
+}
+/** Share of the radio time that is left for clients behind a relay: repeater 0,5 (one radio receives and sends); mesh node by Wi-Fi: 0,65 on two bands, 0,95 on three (dedicated backhaul); by cable 1. */
+function netShare(e) {
+  if (e.kind === 'repeater') return 0.5;
+  if (e.kind === 'mesh' && e.link !== 'cable') return netModel(e).b.length >= 3 ? 0.95 : 0.65;
+  return 1;
+}
+/** Weakest reception (dBm) at which a repeater / a mesh node by Wi-Fi still relays the signal; null for other devices. */
+function netRelayMin(e) {
+  return e.kind === 'repeater' ? -70 : e.kind === 'mesh' && e.link !== 'cable' ? -72 : null;
+}
+/** Real-life throughput (Mbit/s) of a standard on a band at a strong signal (about the TCP rate of two spatial streams). */
+const RATE_MAX = {
+  n: { 2.4: 100, 5: 200 },
+  ac: { 2.4: 130, 5: 450 },
+  ax: { 2.4: 220, 5: 800, 6: 1000 },
+  axe: { 2.4: 220, 5: 800, 6: 1200 },
+  be: { 2.4: 280, 5: 1000, 6: 1800 }
+};
+/** Share of the maximum rate by the level, dBm → factor: points of a broken line. */
+const RATE_BY_LEVEL = [
+  [-50, 1],
+  [-60, 0.8],
+  [-67, 0.55],
+  [-72, 0.35],
+  [-75, 0.22],
+  [-80, 0.1],
+  [-85, 0.03],
+  [-90, 0]
+];
+/** Maximum rate (Mbit/s) of a standard on a band, 0 for an unknown one. */
+const netMaxRate = (std, band) => (RATE_MAX[std] && RATE_MAX[std][band]) || 0;
+/** Estimated throughput (Mbit/s) of a link at a level on a band between devices of the standards given (the slower one limits). */
+function rateAt(v, band, ...stds) {
+  const mx = Math.min(...stds.map(s => netMaxRate(s, band)));
+  if (!(mx > 0)) return 0;
+  let f = 0;
+  if (v >= RATE_BY_LEVEL[0][0]) f = 1;
+  else
+    for (let i = 1; i < RATE_BY_LEVEL.length; i++)
+      if (v >= RATE_BY_LEVEL[i][0]) {
+        const [a, fa] = RATE_BY_LEVEL[i - 1],
+          [b, fb] = RATE_BY_LEVEL[i];
+        f = fb + ((fa - fb) * (v - b)) / (a - b);
+        break;
+      }
+  return mx * f;
+}
 /** Models of one kind: [[id, name]]. */
 const modelsOf = k =>
   Object.entries(NET_MODELS)
@@ -157885,6 +157986,20 @@ const COVER = [
   { min: -85, n: 'Слабо', d: '−75…−85', col: [240, 130, 40] },
   { min: -Infinity, n: 'Нет связи', d: '< −85', col: [210, 50, 50] }
 ];
+/** Classes of the «speed» map, from the best: min Mbit/s, name, range, colour (the colours of COVER). */
+const SPEED = [
+  { min: 300, n: 'Очень быстро (4K, игры)', d: '≥ 300 Мбит/с', col: COVER[0].col },
+  { min: 100, n: 'Быстро (видео, звонки)', d: '100…300', col: COVER[1].col },
+  { min: 30, n: 'Нормально (сёрфинг)', d: '30…100', col: COVER[2].col },
+  { min: 5, n: 'Медленно', d: '5…30', col: COVER[3].col },
+  { min: -Infinity, n: 'Почти нет', d: '< 5', col: COVER[4].col }
+];
+/** Index of the speed class of a rate in Mbit/s (0 — the best). */
+function speedClass(r) {
+  let i = 0;
+  while (i < SPEED.length - 1 && r < SPEED[i].min) i++;
+  return i;
+}
 /** The level from which the signal is «good» (video, calls), dBm. */
 const GOOD = -67;
 /** Colours of access points in the «best access point» mode. */
@@ -157941,6 +158056,9 @@ function pathLoss(band, dm) {
  * pwr ('outlet'|'poe'), link ('wifi'|'cable' for mesh), label }. The record XT.net gives the plan symbol, 3D, panel, move, grips; the commands put a device at a wall
  * (back on the wall face) or at the ceiling; the specification rows come from XT.net.spec (section «Сеть и Wi-Fi»).
  */
+
+
+
 
 
 
@@ -158041,13 +158159,62 @@ function netGlyph(e, s, r, col) {
     ctx.fillText(k === 'ont' ? 'ONT' : k === 'switch' ? 'SW' : 'ЩС', s.x, s.y);
   }
 }
-/** Rows of the panel with the status of the device (reach per band, power). */
+/** A better place for a repeater / mesh node that does not work: { p, rot, mount, z, v, from, band } (the point where it hears the best source at about −65 dBm, put at a wall), or null. */
+function netRelaySpot(e) {
+  const sp = relaySpot(e, p => {
+    const sn = wallSnap(p, 600);
+    return sn ? sn.p : null;
+  });
+  if (!sp) return null;
+  const pl = netPlace(e.kind, sp.p, e.mount === 'desk' ? 'desk' : 'wall', e.model);
+  return { ...pl, v: sp.v, from: sp.from, band: sp.band };
+}
+/** Text of a level with a true minus: «−58 дБм». */
+const dBm = v => `${String(Math.round(v)).replace('-', '−')} дБм`;
+/** Rows of the panel with the status of the device (reach per band, relay reception and backhaul, ports, PoE). */
 function infoRows(e) {
   const bands = netBands(e);
-  let h = cR('EIRP', `${fmt(netEirp(e))} дБм`);
-  for (const b of bands)
-    h += cR(`Уверенный приём (−67 дБм), ${BANDS[b].n}`, `≈ ${netReach(e, b).toFixed(1).replace('.', ',')} м без стен`);
-  if (!bands.length) h += cR('Радио', 'нет (не излучает)');
+  let h = '';
+  if (netModel(e).b.length) {
+    h += cR('EIRP', `${fmt(netEirp(e))} дБм`);
+    for (const b of bands)
+      h += cR(
+        `Уверенный приём (−67 дБм), ${BANDS[b].n}`,
+        `≈ ${netReach(e, b).toFixed(1).replace('.', ',')} м без стен`
+      );
+    if (!bands.length) h += cR('Радио', 'нет (не излучает)');
+  }
+  const rl = wifiRelay(e);
+  if (rl && rl.state !== 'root') {
+    if (rl.state === 'ok')
+      h +=
+        cR('Приём', `${dBm(rl.rx)} от «${esc(rl.parent.name)}», ${BANDS[rl.band].n}`) +
+        cR('Звено цепочки', String(rl.hops)) +
+        cR(
+          'Скорость за ним (оценка)',
+          `≈ ${Math.round(rl.cap)} Мбит/с (${Math.round(netShare(e) * 100)} % радиоканала доступно клиентам)`
+        );
+    else {
+      h += cR(
+        'Приём',
+        `<b class="bad">${rl.state === 'weak' ? 'слабый' : 'нет'}</b>${rl.rx != null ? ` · ${dBm(rl.rx)} от «${esc(rl.parent.name)}»` : ''} — не ретранслирует, зоны на карте нет`
+      );
+      const sp = netRelaySpot(e);
+      if (sp)
+        h += `<dt></dt><dd><button class="btn" data-xa="moverelay" title="Точка на линии от «${esc(sp.from)}», где приём около −65 дБм">Переставить сюда: ${fmt(Math.round(sp.p.x))}; ${fmt(Math.round(sp.p.y))} (${dBm(sp.v)})</button></dd>`;
+    }
+  }
+  if (e.kind !== 'lvpanel' && netPorts(e)) {
+    const G = netGraph();
+    h += cR('Порты LAN', `занято ${G.ports.get(e.id) || 0} из ${netPorts(e)}`);
+    const pl = netPoeLoads(G).get(e.id);
+    if (pl)
+      h += cR(
+        'PoE',
+        `<b class="${pl.w > pl.budget ? 'bad' : 'ok'}">${pl.w} из ${pl.budget} Вт</b> · устройств ${pl.n} из ${pl.ports} портов`
+      );
+  }
+  if (netPoeDraw(e)) h += cR('Потребляет по PoE', `${netPoeDraw(e)} Вт`);
   return h;
 }
 XT.net = {
@@ -158158,11 +158325,22 @@ XT.net = {
       ]);
     return (
       xGroups(e, groups) +
-      (radio ? infoRows(e) : '') +
-      (e.kind === 'repeater' ? cR('', 'Репитер делит канал с источником: скорость за ним примерно вдвое ниже.') : '')
+      infoRows(e) +
+      (e.kind === 'repeater'
+        ? cR(
+            '',
+            'Репитер принимает сигнал лучшего источника и работает, если приём не хуже −70 дБм; скорость за ним примерно вдвое ниже.'
+          )
+        : '')
     );
   },
   fields: () => [],
+  action(e, a) {
+    if (a !== 'moverelay') return;
+    const sp = netRelaySpot(e);
+    if (!sp) return;
+    tx('Переставить репитер', t => t.patch(e.id, { p: sp.p, rot: sp.rot, mount: sp.mount, z: sp.z }));
+  },
   onSet(e, p) {
     if (p === 'model') {
       const d = netDefaults(e.kind, e.model);
@@ -158181,11 +158359,13 @@ XT.net = {
       r.q++;
       r.ids.push(e.id);
     });
-    if (e.pwr === 'poe')
-      put(T, 'rj45', { name: 'Розетка компьютерная RJ45 (модуль + подрозетник) — для PoE-точки', u: 'шт' }, r => {
-        r.q++;
-        r.ids.push(e.id);
-      });
+    // a patch cord between devices that stand next to each other (counted once per pair)
+    for (const n of query('net'))
+      if (n.id > e.id && n.p && dist(n.p, e.p) < LINK_R)
+        put(T, 'patch05', { name: 'Патч-корд RJ45 cat.6, 0,5 м', u: 'шт' }, r => {
+          r.q++;
+          r.ids.push(e.id);
+        });
   }
 };
 
@@ -158304,7 +158484,7 @@ defineTools(
  * blocks/network/net-lines
  *
  * Network cable (type 'netline', command ЛАН): a polyline of points between the devices — UTP cat.6 / cat.5e / cat.6a or an optical drop. Its ends snap to the
- * nearest network device. Length = the plan length + the rise from the run height to the devices at the ends, +10 % reserve; the specification gets the cable in metres and two
+ * nearest network device. Length = the plan length + the rise from the run height to the devices at the ends, +10 % reserve, +0,5 m at each end; the specification gets the cable in metres and two
  * RJ45 connectors per twisted-pair line. The link graph of the checks (checks-network) is built from the ends of these lines. Entity: { type:'netline', pts, cable, z }.
  */
 
@@ -158321,6 +158501,10 @@ defineTools(
 
 
 TN.netline = 'Сетевой кабель';
+/** Kinds of devices that a cable ends at with a socket (the device itself is connected by a patch cord). */
+const NET_END = new Set(['ap', 'mesh', 'repeater']);
+/** Cable left at each end to terminate it (loop in the box / the rack), mm. */
+const END_RESERVE = 500;
 /** Radius within which an end of a cable attaches to a device, mm. */
 const LINK_R = 600;
 /** The device nearest to a point within LINK_R among the given ones: element or null. */
@@ -158336,7 +158520,7 @@ function nearNet(p, list) {
   }
   return best;
 }
-/** Length of a cable, mm: plan length + rise to the devices at its ends + 10 % reserve. */
+/** Length of a cable, mm: (plan length + rise to the devices at its ends) + 10 % reserve + 0,5 m at each end to terminate it. */
 function netLineLen(e) {
   const z = +e.z || 0;
   let L = 0;
@@ -158347,7 +158531,7 @@ function netLineLen(e) {
     const n = nearNet(p, nets);
     rise += Math.abs(z - (n ? +n.z || 0 : 300));
   }
-  return (L + rise) * 1.1;
+  return (L + rise) * 1.1 + 2 * END_RESERVE;
 }
 XT.netline = {
   layer: 'Слаботочка',
@@ -158419,11 +158603,26 @@ XT.netline = {
       r.q = Math.round((r.q + L) * 10) / 10;
       r.ids.push(e.id);
     });
-    if (e.cable !== 'fiber')
-      put(T, 'rj45c', { name: 'Коннектор RJ45 8P8C (кабельный)', u: 'шт' }, r => {
-        r.q += 2;
-        r.ids.push(e.id);
-      });
+    if (e.cable === 'fiber' || !e.pts || e.pts.length < 2) return;
+    // every end: a socket + a patch cord at an end device (access point, mesh node, repeater), an RJ45 plug at active equipment or at a bare end
+    const nets = query('net');
+    for (const p of [e.pts[0], e.pts[e.pts.length - 1]]) {
+      const n = nearNet(p, nets);
+      if (n && NET_END.has(n.kind)) {
+        put(T, 'rj45', { name: 'Розетка компьютерная RJ45 (модуль + подрозетник)', u: 'шт' }, r => {
+          r.q++;
+          r.ids.push(e.id);
+        });
+        put(T, 'patch1', { name: 'Патч-корд RJ45 cat.6, 1 м', u: 'шт' }, r => {
+          r.q++;
+          r.ids.push(e.id);
+        });
+      } else
+        put(T, 'rj45c', { name: 'Коннектор RJ45 8P8C (кабельный)', u: 'шт' }, r => {
+          r.q++;
+          r.ids.push(e.id);
+        });
+    }
   }
 };
 
@@ -158480,6 +158679,85 @@ defineTools({
     help: 'Сетевой кабель: точки трассы по плану, Enter — готово. Концы прилипают к ближайшему устройству. [cat6/cat5e/cat6a/оптика], число — высота трассы. Нужен для PoE-точек доступа и для связи роутера с модемом / ONT.'
   }
 });
+
+// ===== blocks/network/net-links.js =====
+/**
+ * blocks/network/net-links
+ *
+ * Wired links of the network devices of a level: the link graph (cable ends within LINK_R of a device, devices standing next to each other are joined by a patch cord), the number of
+ * ports in use per device, the PoE load of the switches (every PoE device is fed by the nearest switch with PoE reachable through the graph). Read by the checks and the property panels; no state.
+ */
+
+
+
+
+
+
+/** Link graph of the current level: { nets, g: Map id → Set of ids, ports: Map id → ports in use (cable ends + patch cords) }. */
+function netGraph() {
+  const nets = query('net', e => visible(e) && e.p);
+  const g = new Map(nets.map(n => [n.id, new Set()]));
+  const ports = new Map(nets.map(n => [n.id, 0]));
+  const link = (a, b) => {
+    if (a && b && a !== b) {
+      g.get(a.id).add(b.id);
+      g.get(b.id).add(a.id);
+    }
+  };
+  for (const l of query('netline', e => e.pts && e.pts.length > 1)) {
+    const a = nearNet(l.pts[0], nets),
+      b = nearNet(l.pts[l.pts.length - 1], nets);
+    if (a) ports.set(a.id, ports.get(a.id) + 1);
+    if (b) ports.set(b.id, ports.get(b.id) + 1);
+    link(a, b);
+  }
+  for (let i = 0; i < nets.length; i++)
+    for (let j = i + 1; j < nets.length; j++)
+      if (dist(nets[i].p, nets[j].p) < LINK_R) {
+        link(nets[i], nets[j]);
+        ports.set(nets[i].id, ports.get(nets[i].id) + 1);
+        ports.set(nets[j].id, ports.get(nets[j].id) + 1);
+      }
+  return { nets, g, ports };
+}
+/** Devices reachable from e through the graph (e excluded, nearest first) that satisfy pred. */
+function netReachable(G, e, pred) {
+  const seen = new Set([e.id]),
+    q = [e.id],
+    out = [];
+  while (q.length) {
+    for (const id of G.g.get(q.shift()) || []) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      q.push(id);
+      const n = G.nets.find(x => x.id === id);
+      if (n && pred(n)) out.push(n);
+    }
+  }
+  return out;
+}
+/** PoE load of the switches: Map switch id → { n (powered devices), w (W drawn), ids, budget (W), ports (PoE ports) }; a device is fed by the nearest switch with PoE. */
+function netPoeLoads(G) {
+  const m = new Map();
+  for (const s of G.nets)
+    if (netPoePorts(s) > 0) m.set(s.id, { n: 0, w: 0, ids: [], budget: netPoeBudget(s), ports: netPoePorts(s) });
+  for (const e of G.nets) {
+    const w = netPoeDraw(e);
+    if (!w) continue;
+    const sw = netReachable(G, e, n => netPoePorts(n) > 0)[0];
+    if (!sw) continue;
+    const r = m.get(sw.id);
+    r.n++;
+    r.w += w;
+    r.ids.push(e.id);
+  }
+  return m;
+}
+/** Text of the ports in use of a device for the panel, e.g. «3 из 8», or '' for a device without LAN ports. */
+function netPortsText(G, e) {
+  const cap = netPorts(e);
+  return cap > 0 ? `${G.ports.get(e.id) || 0} из ${cap}` : '';
+}
 
 // ===== blocks/network/spec-network.js =====
 /**
@@ -158571,7 +158849,17 @@ function stepJob(job, ms) {
   while (job.i < job.cells.length) {
     const [x, y] = job.cells[job.i++];
     const r = bestAt(job.scene, job.srcs, job.band, x, y, job.h);
-    job.pts.push({ x, y, v: r.v, k: r.k, rep: !!(r.s && r.s.rep) });
+    job.pts.push({
+      x,
+      y,
+      v: r.v,
+      k: r.k,
+      rep: !!(r.s && r.s.rep),
+      sp: r.sp,
+      spb: r.spb,
+      kb: r.kb,
+      repb: r.kb >= 0 && !!job.srcs[r.kb].rep
+    });
     if ((job.i & 15) === 0 && now() - t0 > ms) return job.i >= job.cells.length;
   }
   return true;
@@ -158579,13 +158867,17 @@ function stepJob(job, ms) {
 /** The finished result of a job: cells, signal classes, average / worst / best level and the sources. */
 function finishJob(job) {
   const n = job.pts.length || 1;
-  const cls = [0, 0, 0, 0, 0];
+  const cls = [0, 0, 0, 0, 0],
+    scls = [0, 0, 0, 0, 0];
   let sum = 0,
+    spSum = 0,
     min = 0,
     max = -200,
     rep = 0;
   job.pts.forEach((q, i) => {
     cls[coverClass(q.v)]++;
+    scls[speedClass(q.spb)]++;
+    spSum += q.spb;
     sum += q.v;
     if (!i || q.v < min) min = q.v;
     if (q.v > max) max = q.v;
@@ -158599,8 +158891,18 @@ function finishJob(job) {
     band: job.band,
     h: job.h,
     A: job.A,
-    srcs: job.srcs.map(s => ({ id: s.id, name: s.name, kind: s.kind, rep: s.rep, other: s.other })),
+    srcs: job.srcs.map(s => ({
+      id: s.id,
+      name: s.name,
+      kind: s.kind,
+      rep: s.rep,
+      other: s.other,
+      cap: s.cap,
+      hops: s.hops
+    })),
     cls: cls.map(c => c / n),
+    scls: scls.map(c => c / n),
+    speed: spSum / n,
     avg: sum / n,
     min,
     max,
@@ -158702,23 +159004,29 @@ function levelCol(v, a = 0.5) {
 /** Level text with a true minus sign, rounded to dBm. */
 const dbm = v => String(Math.round(v)).replace('-', '−');
 /** Draws the legend box of a zone at the top right of its bbox on screen. */
-function drawLegend(e, R) {
+function drawLegend(e, R, speed) {
+  const cl = speed ? SPEED : COVER,
+    shares = speed ? R.scls : R.cls;
   const xs = e.pts.map(p => w2s(p).x),
     ys = e.pts.map(p => w2s(p).y);
   const x = Math.max(...xs) - 150,
     y = Math.min(...ys) + 6;
   ctx.fillStyle = 'rgba(15,17,20,.8)';
-  ctx.fillRect(x, y, 146, 16 + COVER.length * 14);
+  ctx.fillRect(x, y, 146, 16 + cl.length * 14);
   ctx.font = `10px ${TFONT}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#d9dde3';
-  ctx.fillText(`Wi-Fi ${BANDS[R.band].n}, дБм · ${R.h} мм`, x + 6, y + 9);
-  COVER.forEach((c, i) => {
+  ctx.fillText(
+    speed ? `Скорость ${BANDS[R.band].n} · ${R.h} мм` : `Wi-Fi ${BANDS[R.band].n}, дБм · ${R.h} мм`,
+    x + 6,
+    y + 9
+  );
+  cl.forEach((c, i) => {
     ctx.fillStyle = `rgb(${c.col.join(',')})`;
     ctx.fillRect(x + 6, y + 18 + i * 14, 12, 10);
     ctx.fillStyle = '#d9dde3';
-    ctx.fillText(`${c.d} · ${R.partial ? '' : Math.round(R.cls[i] * 100) + ' %'}`, x + 24, y + 23 + i * 14);
+    ctx.fillText(`${c.d} · ${R.partial ? '' : Math.round(shares[i] * 100) + ' %'}`, x + 24, y + 23 + i * 14);
   });
 }
 XT.wcalc = {
@@ -158758,9 +159066,12 @@ XT.wcalc = {
         if (e.mode === 'ap' && q.k >= 0) {
           const c = AP_COLS[q.k % AP_COLS.length];
           ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${q.v >= GOOD ? 0.5 : 0.22})`;
+        } else if (e.mode === 'speed') {
+          const c = SPEED[speedClass(q.spb)].col;
+          ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${R0.partial ? 0.3 : 0.5})`;
         } else ctx.fillStyle = levelCol(q.v, R0.partial ? 0.3 : 0.5);
         ctx.fillRect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x) + 0.6, Math.abs(b.y - a.y) + 0.6);
-        if (q.rep) {
+        if (e.mode === 'speed' ? q.repb : q.rep) {
           ctx.strokeStyle = 'rgba(20,20,20,.45)';
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -158777,7 +159088,7 @@ XT.wcalc = {
         ctx.textBaseline = 'middle';
         for (const q of R.pts) {
           const s = w2s(P(q.x, q.y));
-          ctx.fillText(dbm(q.v), s.x, s.y);
+          ctx.fillText(e.mode === 'speed' ? String(Math.round(q.spb)) : dbm(q.v), s.x, s.y);
         }
       }
       ctx.restore();
@@ -158787,7 +159098,9 @@ XT.wcalc = {
       ctx.textBaseline = 'alphabetic';
       const txt = R0.partial
         ? `Расчёт покрытия… ${Math.round(R0.done * 100)} %`
-        : `${BANDS[R.band].n}: хорошо и лучше ${Math.round(R.good * 100)} % · min ${dbm(R.min)} дБм`;
+        : e.mode === 'speed'
+          ? `${BANDS[R.band].n}: в среднем ≈ ${Math.round(R.speed)} Мбит/с (оценка) · ≥ 30 Мбит/с на ${Math.round((1 - R.scls[3] - R.scls[4]) * 100)} %`
+          : `${BANDS[R.band].n}: хорошо и лучше ${Math.round(R.good * 100)} % · min ${dbm(R.min)} дБм`;
       const tw = ctx.measureText(txt).width + 12;
       ctx.fillStyle = 'rgba(15,17,20,.75)';
       ctx.fillRect(g.x - tw / 2, g.y - 24, tw, 18);
@@ -158795,7 +159108,7 @@ XT.wcalc = {
       ctx.fillText(txt, g.x, g.y - 11);
       if (!R0.partial) {
         const sw = view.k * Math.max(...e.pts.map(p => p.x)) - view.k * Math.min(...e.pts.map(p => p.x));
-        if (sw > 220 || (o && o.sel)) drawLegend(e, R);
+        if (sw > 220 || (o && o.sel)) drawLegend(e, R, e.mode === 'speed');
       }
     }
     ctx.strokeStyle = ghost ? C.ghost : o && o.sel ? C.sel : '#62c7f0';
@@ -158811,22 +159124,42 @@ XT.wcalc = {
   panel(e) {
     const R = wcalcRun(e);
     const rooms = wcalcRooms(e, R);
-    const cls = COVER.map((c, i) =>
-      cR(
-        `<span style="display:inline-block;width:10px;height:10px;background:rgb(${c.col.join(',')});margin-right:6px"></span>${c.n}`,
-        `${c.d} дБм · ${Math.round(R.cls[i] * 100)} % (${(R.cls[i] * R.A).toFixed(1).replace('.', ',')} м²)`
-      )
-    ).join('');
+    const speed = e.mode === 'speed';
+    const cls = (speed ? SPEED : COVER)
+      .map((c, i) => {
+        const sh = (speed ? R.scls : R.cls)[i];
+        return cR(
+          `<span style="display:inline-block;width:10px;height:10px;background:rgb(${c.col.join(',')});margin-right:6px"></span>${c.n}`,
+          `${c.d}${speed ? '' : ' дБм'} · ${Math.round(sh * 100)} % (${(sh * R.A).toFixed(1).replace('.', ',')} м²)`
+        );
+      })
+      .join('');
     const res =
       cR(
         'Источники на диапазоне',
         R.srcs.length
-          ? R.srcs.map(s => esc(s.name) + (s.rep ? ' (репитер)' : s.other ? ' (другой этаж)' : '')).join('; ')
+          ? R.srcs
+              .map(
+                s =>
+                  esc(s.name) +
+                  (s.rep
+                    ? ` (${s.kind === 'repeater' ? 'репитер' : 'mesh по Wi-Fi'}, звено ${s.hops}, ≈ ${Math.round(s.cap)} Мбит/с)`
+                    : s.other
+                      ? ' (другой этаж)'
+                      : '')
+              )
+              .join('; ')
           : '<b class="bad">нет</b>'
       ) +
       cR('Средний / худший / лучший', `${dbm(R.avg)} / ${dbm(R.min)} / ${dbm(R.max)} дБм`) +
+      cR('Скорость в среднем (оценка)', `≈ ${Math.round(R.speed)} Мбит/с`) +
       cR('Хорошо и лучше', `<b class="${R.good >= 0.9 ? 'ok' : 'bad'}">${Math.round(R.good * 100)} %</b> площади`) +
-      (R.rep > 0 ? cR('Обслуживает репитер', `${Math.round(R.rep * 100)} % (штриховка): скорость вдвое ниже`) : '') +
+      (R.rep > 0
+        ? cR(
+            'Через репитер / mesh по Wi-Fi',
+            `${Math.round(R.rep * 100)} % (штриховка): скорость ниже, чем у основного источника`
+          )
+        : '') +
       cls +
       cR('Сетка', `${fmt(Math.round(R.step))} мм · ${R.pts.length} точек`) +
       rooms
@@ -158855,7 +159188,8 @@ XT.wcalc = {
               's',
               [
                 ['rssi', 'уровень сигнала'],
-                ['ap', 'лучшая точка доступа']
+                ['ap', 'лучший источник'],
+                ['speed', 'скорость (оценка)']
               ]
             ],
             ['Показывать карту', 'show', 'b']
@@ -158965,8 +159299,8 @@ defineTools({
         () => zonesSet('Диапазон Wi-Fi', () => ({ band: b }))
       ]),
       [
-        'Карта: уровень сигнала / лучшая точка доступа',
-        () => zonesSet('Режим карты', z => ({ mode: z.mode === 'ap' ? 'rssi' : 'ap' }))
+        'Карта: уровень сигнала / лучший источник / скорость',
+        () => zonesSet('Режим карты', z => ({ mode: z.mode === 'rssi' ? 'ap' : z.mode === 'ap' ? 'speed' : 'rssi' }))
       ],
       ['Карты: показать / скрыть', () => zonesSet('Карты Wi-Fi', z => ({ show: z.show === false }))]
     ]
@@ -158977,7 +159311,7 @@ defineTools({
 /**
  * blocks/network/wifi-model
  *
- * Radio propagation model of the network block. The scene is the walls of the current level (layers of the wall type → attenuation, thickness along the ray, doors and windows
+ * Radio propagation model of the network block. Repeaters and mesh nodes by Wi-Fi are relays: they radiate only when they hear a working source well enough (resolveRelays), the speed behind them is capped. The scene is the walls of the current level (layers of the wall type → attenuation, thickness along the ray, doors and windows
  * in their openings), the sources are the radios of the net devices (the other levels count through the floor slab). Signal = EIRP − PL(d) − obstacles, where
  * PL(d) = 20·log10(f MHz) + N·log10(d m) − 28 (ITU-R P.1238, residential). The scene is cached by a signature of its inputs (walls, openings, devices), not by a call.
  */
@@ -159082,46 +159416,185 @@ function wifiScene() {
   SC = { sig, scene };
   return scene;
 }
-/** Elements `net` of other levels with their vertical offset: [{ e, dz (mm, + above), slabs (count), th (slab, mm) }]. */
-function otherLevels() {
+/** Levels sorted by elevation with the index of the current one: { list, ci }, or null when the project has one level. */
+function levelsInfo() {
   const lv = S.x && S.x.lv;
-  if (!lv || !lv.list || lv.list.length < 2) return [];
+  if (!lv || !lv.list || lv.list.length < 2) return null;
   const list = lv.list.slice().sort((a, b) => a.z - b.z);
-  const ci = list.findIndex(l => l.id === lv.cur);
-  const cur = list[ci];
+  return {
+    list,
+    ci: Math.max(
+      0,
+      list.findIndex(l => l.id === lv.cur)
+    ),
+    ents: lv.ents || {}
+  };
+}
+/** Attenuation of the floor slabs between two levels (indexes of the sorted list) at 5 GHz, dB: the slab of every upper level in between + the clutter, 0 on one level. */
+function slabLoss(la, lb, info) {
+  if (la === lb || !info) return 0;
+  let s = FLOOR_CLUTTER;
+  for (let i = Math.min(la, lb) + 1; i <= Math.max(la, lb); i++)
+    s += SLAB_LOSS.c + SLAB_LOSS.k * (+info.list[i].slab || 200);
+  return s;
+}
+/** Elements `net` of other levels with their vertical offset: [{ e, dz (mm, + above), li (level index) }]. */
+function otherLevels() {
+  const info = levelsInfo();
+  if (!info) return [];
+  const cur = info.list[info.ci];
   const out = [];
-  list.forEach((l, i) => {
-    if (i === ci) return;
-    for (const e of (lv.ents && lv.ents[l.id]) || []) {
-      if (e.type !== 'net') continue;
-      out.push({ e, dz: l.z - cur.z, slabs: Math.abs(i - ci), th: +(i < ci ? l.slab : cur.slab) || 200 });
-    }
+  info.list.forEach((l, i) => {
+    if (i === info.ci) return;
+    for (const e of info.ents[l.id] || []) if (e.type === 'net' && e.p) out.push({ e, dz: l.z - cur.z, li: i });
   });
   return out;
 }
+let NODES = null;
+/** Radiating devices of every level as nodes: [{ id, e, name, kind, x, y, z, li, other, eirp, std, bands, min (relay threshold or null), share }]; cached by sceneSig. */
+function radioNodes() {
+  const sig = sceneSig();
+  if (NODES && NODES.sig === sig) return NODES.list;
+  const info = levelsInfo(),
+    ci = info ? info.ci : 0;
+  const mk = (e, dz, li, other) => ({
+    id: e.id,
+    e,
+    name: e.label || netModel(e).n,
+    kind: e.kind,
+    x: e.p.x,
+    y: e.p.y,
+    z: (+e.z || 0) + dz,
+    li,
+    other,
+    eirp: netEirp(e),
+    std: e.std || netModel(e).std,
+    bands: netBands(e),
+    min: netRelayMin(e),
+    share: netShare(e)
+  });
+  const list = [];
+  for (const e of query('net', e => visible(e) && e.p)) if (netBands(e).length) list.push(mk(e, 0, ci, false));
+  for (const o of otherLevels()) if (netBands(o.e).length) list.push(mk(o.e, o.dz, o.li, true));
+  NODES = { sig, list };
+  RL = null;
+  return list;
+}
+/** Level (dBm) that a source node s gives at the point of node r (a relay): walls count when both are on the current level, slabs when the levels differ. */
+function linkRx(scene, s, band, r, info) {
+  const d = Math.hypot(r.x - s.x, r.y - s.y, r.z - s.z) / 1000;
+  const cur = info ? info.ci : 0;
+  const obs = s.li === r.li && s.li === cur ? obstacles(scene, s.x, s.y, s.z, r.x, r.y, r.z) : 0;
+  return s.eirp - pathLoss(band, d) - (obs + slabLoss(s.li, r.li, info)) * BANDS[band].k;
+}
+/** Bands a relay tries for its uplink, the preferred first: the fast ones carry more, 2,4 is the fallback. */
+const UP_ORDER = ['5', '6', '2.4'];
+let RL = null;
+/**
+ * Resolves the relays (repeaters, mesh nodes by Wi-Fi) one after another: a relay hears the best of the radios that already work on a band (the preferred band first) and relays when the level
+ * is not below its threshold; the best-heard one goes first, so a chain is counted from the source outwards and never in a circle. Returns Map id → { state: 'root' | 'ok' | 'weak' | 'none',
+ * rx (dBm heard), band, parent (node), hops, cap (Mbit/s that the backhaul gives to its clients; Infinity for a root) }.
+ */
+function resolveRelays() {
+  const nodes = radioNodes();
+  if (RL && RL.nodes === nodes) return RL.map;
+  const scene = wifiScene(),
+    info = levelsInfo();
+  const map = new Map(),
+    done = [];
+  let pend = [];
+  for (const n of nodes.slice().sort((a, b) => (a.id > b.id ? 1 : -1))) {
+    if (n.min == null) {
+      map.set(n.id, { state: 'root', rx: null, band: null, parent: null, hops: 0, cap: Infinity });
+      done.push(n);
+    } else pend.push(n);
+  }
+  /** Best (preferred band that works) and best-any hearing of a relay among the working radios. */
+  const hear = r => {
+    let any = null,
+      good = null;
+    for (const band of UP_ORDER) {
+      if (!r.bands.includes(band)) continue;
+      let b = null;
+      for (const s of done) {
+        if (s.id === r.id || !s.bands.includes(band)) continue;
+        const v = linkRx(scene, s, band, r, info);
+        if (!b || v > b.v) b = { v, band, s };
+      }
+      if (!b) continue;
+      if (!any || b.v > any.v) any = b;
+      if (!good && b.v >= r.min) good = b;
+    }
+    return { any, good };
+  };
+  for (;;) {
+    let pick = null;
+    for (const r of pend) {
+      const h = hear(r).good;
+      if (h && (!pick || h.v > pick.h.v)) pick = { r, h };
+    }
+    if (!pick) break;
+    const { r, h } = pick;
+    const up = map.get(h.s.id);
+    const link = rateAt(h.v, h.band, r.std, h.s.std);
+    map.set(r.id, {
+      state: 'ok',
+      rx: h.v,
+      band: h.band,
+      parent: h.s,
+      hops: up.hops + 1,
+      cap: Math.min(link, up.cap) * r.share
+    });
+    done.push(r);
+    pend = pend.filter(x => x !== r);
+  }
+  for (const r of pend) {
+    const a = hear(r).any;
+    map.set(r.id, {
+      state: a && a.v >= -85 ? 'weak' : 'none',
+      rx: a ? a.v : null,
+      band: a ? a.band : null,
+      parent: a ? a.s : null,
+      hops: 0,
+      cap: 0
+    });
+  }
+  RL = { nodes, map };
+  return map;
+}
+/** Relay state of a device: { state, rx, band, parent, hops, cap } (a root radio: state 'root'), or null for a device without radio / on no level. */
+function wifiRelay(e) {
+  return resolveRelays().get(e.id) || null;
+}
 const srcCache = new Map();
-/** Radiating sources on a band: [{ id, name, kind, rep, x, y, z, eirp, extra (dB at 5 GHz), other }]; cached with the scene. */
+/** Radiating sources on a band: [{ id, name, kind, rep (served through a wireless backhaul), x, y, z, eirp, extra (dB at 5 GHz), other, std, cap (Mbit/s behind it), hops }]; relays without reception are left out; cached with the scene. */
 function wifiSources(band) {
   const sig = sceneSig();
   const c = srcCache.get(band);
   if (c && c.sig === sig) return c.list;
-  const mk = (e, dz, extra, other) => ({
-    id: e.id,
-    name: e.label || netModel(e).n,
-    kind: e.kind,
-    rep: e.kind === 'repeater',
-    x: e.p.x,
-    y: e.p.y,
-    z: (+e.z || 0) + dz,
-    eirp: netEirp(e),
-    extra,
-    other
-  });
+  const rl = resolveRelays(),
+    info = levelsInfo();
   const list = [];
-  for (const e of query('net', e => visible(e) && e.p)) if (netBands(e).includes(band)) list.push(mk(e, 0, 0, false));
-  for (const o of otherLevels())
-    if (netBands(o.e).includes(band))
-      list.push(mk(o.e, o.dz, o.slabs * (SLAB_LOSS.c + SLAB_LOSS.k * o.th) + FLOOR_CLUTTER, true));
+  for (const n of radioNodes()) {
+    if (!n.bands.includes(band)) continue;
+    const r = rl.get(n.id);
+    if (!r || (r.state !== 'root' && r.state !== 'ok')) continue;
+    list.push({
+      id: n.id,
+      name: n.name,
+      kind: n.kind,
+      rep: n.min != null,
+      x: n.x,
+      y: n.y,
+      z: n.z,
+      eirp: n.eirp,
+      extra: n.other ? slabLoss(n.li, info.ci, info) : 0,
+      other: n.other,
+      std: n.std,
+      cap: r.cap,
+      hops: r.hops
+    });
+  }
   srcCache.set(band, { sig, list });
   return list;
 }
@@ -159187,29 +159660,65 @@ function signalFrom(scene, s, band, x, y, z) {
   const obs = s.other ? 0 : obstacles(scene, s.x, s.y, s.z, x, y, z);
   return s.eirp - pathLoss(band, d) - (obs + s.extra) * BANDS[band].k;
 }
-/** The best signal at a point: { v (dBm), k (index in srcs), s (source) }; v = −120 when there is no source. */
+/** The best signal at a point: { v (dBm), k (index in srcs), s (source), sp (Mbit/s through the best-level source), spb (the best rate of all), kb (its source) }; v = −120 when there is no source. */
 function bestAt(scene, srcs, band, x, y, z) {
   let v = -120,
-    k = -1;
+    k = -1,
+    sp = 0,
+    spb = 0,
+    kb = -1;
   for (let i = 0; i < srcs.length; i++) {
     const q = signalFrom(scene, srcs[i], band, x, y, z);
+    const r = Math.min(rateAt(q, band, srcs[i].std), srcs[i].cap);
     if (q > v) {
       v = q;
       k = i;
+      sp = r;
+    }
+    if (r > spb) {
+      spb = r;
+      kb = i;
     }
   }
-  return { v, k, s: k >= 0 ? srcs[k] : null };
+  return { v, k, s: k >= 0 ? srcs[k] : null, sp, spb, kb };
 }
-/** Signal that a device e gets from the other radios that are not repeaters (its uplink): { v, s, band } or null. Compared at 5 GHz when both can, else at 2,4. */
+/** Level at which a place for a relay counts as «good» (the strong end of the recommended place), dBm. */
+const RELAY_SPOT = -65;
+/**
+ * A better place for a relay that does not work (weak or no reception): the point on the line from the best radio it hears towards its present place where the
+ * reception falls to about −65 dBm (the farthest point from the source that still has it). snap(p) may move the point to a wall (an outlet); it is kept only if the relay still works there.
+ * Returns { p, v (dBm there), from (name of the source), band } or null (the relay works, no source, the source or the relay is on another level, no point reaches −65 dBm).
+ */
+function relaySpot(e, snap) {
+  const r = wifiRelay(e);
+  if (!r || r.state === 'ok' || r.state === 'root' || !r.parent) return null;
+  const me = radioNodes().find(n => n.id === e.id),
+    s = r.parent;
+  if (!me || me.other || s.other) return null;
+  const scene = wifiScene(),
+    info = levelsInfo();
+  const L = Math.hypot(me.x - s.x, me.y - s.y);
+  let best = null;
+  for (let d = 300; d < L; d += 100) {
+    const t = d / L,
+      q = { x: s.x + (me.x - s.x) * t, y: s.y + (me.y - s.y) * t, z: me.z, li: me.li };
+    const v = linkRx(scene, s, r.band, q, info);
+    if (v >= RELAY_SPOT) best = { p: { x: q.x, y: q.y }, v };
+    else if (best) break;
+  }
+  if (!best) return null;
+  const sp = snap ? snap(best.p) : null;
+  if (sp) {
+    const v = linkRx(scene, s, r.band, { x: sp.x, y: sp.y, z: me.z, li: me.li }, info);
+    if (v >= me.min) best = { p: { x: sp.x, y: sp.y }, v };
+  }
+  return { ...best, from: s.name, band: r.band };
+}
+/** What a relay hears from its parent: { v, s (source: name, …), band, state, hops }, or null for a root radio or when it hears nothing. Kept for the checks and the panel. */
 function uplinkOf(e) {
-  const mine = netBands(e);
-  const band = mine.includes('5') ? '5' : mine.includes('2.4') ? '2.4' : mine[0];
-  if (!band) return null;
-  const scene = wifiScene();
-  const srcs = wifiSources(band).filter(s => s.id !== e.id && !s.rep);
-  if (!srcs.length) return null;
-  const r = bestAt(scene, srcs, band, e.p.x, e.p.y, +e.z || 0);
-  return { v: r.v, s: r.s, band };
+  const r = wifiRelay(e);
+  if (!r || r.state === 'root' || !r.parent) return null;
+  return { v: r.rx, s: r.parent, band: r.band, state: r.state, hops: r.hops };
 }
 /** Wi-Fi level at a point for the climate machines (2,4 GHz — their modules): dBm, or null when the project has no radios (routing: climHooks.wifiAt). */
 climHooks.wifiAt = (x, y, z) => {
