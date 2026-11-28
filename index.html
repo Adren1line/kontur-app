@@ -10433,7 +10433,7 @@ html #app #hideBadge:hover {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.101';
+const APP_VER = '59.102';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -36075,7 +36075,7 @@ const PSYS = {
   chr: { n: 'Т21', full: 'Холодоснабжение, обратка', col: '#2a7fa6', g: 'ch', kind: 'heat' }
 };
 const PMAT = {
-  water: ['PPR PN20 армированный', 'PEX-a сшитый полиэтилен', 'Металлопластик PE-Al-PE', 'Нержавеющая гофра'],
+  water: ['PEX-a сшитый полиэтилен', 'PPR PN20 армированный', 'Металлопластик PE-Al-PE', 'Нержавеющая гофра'],
   sewer: ['ПП серый (внутренняя)', 'ПП малошумный', 'ПВХ'],
   heat: ['PEX-a сшитый полиэтилен', 'PPR PN25 со стекловолокном', 'Металлопластик PE-Al-PE', 'Медь']
 };
@@ -36260,9 +36260,10 @@ function pipeModules(e) {
     const base = { i, q: Q[i], p: P(Q[i][0], Q[i][1]), u, v, deg: t, vert: vi };
     if (lib.t === 'flex') {
       const R = lib.R * d;
-      const z = R * Math.tan((t * D2R) / 2);
+      const tj = fitTurnJob(e, i, Q[i]); // a TECE elbow stands here: the pipe turns sharply, the elbow is drawn by the model
+      const z = tj ? 0 : R * Math.tan((t * D2R) / 2);
       occ[i] = z;
-      verts.push({ ...base, flex: true, R, occ: z });
+      verts.push({ ...base, flex: true, R, occ: z, ...(tj ? { elbow: tj } : {}) });
     } else {
       let dc = decompose(lib, t);
       // a right-angle turn is made of two 45° bends with a short insert (smoother flow, less clogging); a single
@@ -36563,6 +36564,8 @@ function pipePath3Base(e, M, zs) {
   const VV = new Map(M.verts.map(v => [v.i + off, v]));
   const RP = roundPath(raw, (i, deg, l1, l2) => {
     const v = VV.get(i);
+    // the elbow model is not loaded yet: the pipe keeps its bend
+    if (v && v.elbow && !fitReady(v.elbow)) return Math.min(v.R * Math.tan((deg * Math.PI) / 360), l1 * 0.5, l2 * 0.5);
     return v ? v.occ : Math.min(r * 2.2 * Math.tan((deg * Math.PI) / 360), l1 * 0.5, l2 * 0.5);
   });
   return { pts: RP.pts, bends: RP.bends.map(b => ({ ...b, v: VV.get(b.i) })) };
@@ -36858,6 +36861,22 @@ XT.pipe = {
                 ]
               : []),
             ['Соединение', M.lib.n, 'r'],
+            ...(fitEligible(e)
+              ? [
+                  [
+                    'Повороты',
+                    `<select data-x="turns">${[
+                      ['elbow', 'уголок'],
+                      ['bend', 'изгиб']
+                    ]
+                      .map(
+                        ([a, b]) => `<option value="${a}" ${(e.turns || 'elbow') === a ? 'selected' : ''}>${b}</option>`
+                      )
+                      .join('')}</select>`,
+                    'r'
+                  ]
+                ]
+              : []),
             ['Длина', (pipeLen3(e) / 1000).toFixed(2) + ' м', 'r'],
             ['Отметка в конце', fmt(zs[zs.length - 1]), 'r']
           ]
@@ -36934,7 +36953,7 @@ XT.pipe = {
           ];
         })()
       ]) +
-      `<p class="hint" style="grid-column:1/-1;margin:4px 0">Углы при рисовании подстраиваются под отводы выбранного материала (${M.lib.t === 'flex' ? 'гибкая труба — гиб с радиусом не меньше ' + M.lib.R + '×D' : 'доступно: ' + M.lib.ang.map(a => String(a).replace('.', ',') + '°').join(', ')}). Размеры фитингов ориентировочные.</p>`
+      `<p class="hint" style="grid-column:1/-1;margin:4px 0">Углы при рисовании подстраиваются под отводы выбранного материала (${M.lib.t === 'flex' ? (fitEligible(e) && e.turns !== 'bend' ? 'повороты 90° — уголки TECE, прочие — гиб' : 'гибкая труба — гиб') + ' с радиусом не меньше ' + M.lib.R + '×D' : 'доступно: ' + M.lib.ang.map(a => String(a).replace('.', ',') + '°').join(', ')}). Размеры фитингов ориентировочные.</p>`
     );
   },
   onSet(e, p, v) {
@@ -37063,7 +37082,7 @@ function pipePicker() {
       .join('')}</div>
     <div class="pform"><label>Материал<select id="ppMat">${PMAT[k].map(x => `<option ${x === cur.mat ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label>Диаметр<select id="ppD">${PD[k].map(x => `<option value="${x}" ${x === cur.d ? 'selected' : ''}>Ø${x}</option>`).join('')}</select></label>
     <label>Отметка оси, мм<input type="number" id="ppZ" value="${fmt(cur.z)}"></label>${k === 'sewer' ? `<label>Уклон (доля)<input type="number" step="0.005" id="ppI" value="${cur.slope}"></label>` : ''}</div>
-    <div class="hint">${lib.t === 'flex' ? `Гибкая труба: повороты — гибом, радиус ≥ ${lib.R}×D` : `Повороты из отводов: ${(lib.ang || []).map(a => String(a).replace('.', ',') + '°').join(', ')}`}. Начинать удобно от точки подключения прибора своей системы.</div>
+    <div class="hint">${lib.t === 'flex' ? `Гибкая труба: ${K(cur.sys) === 'water' && /PEX|Металлопластик/.test(cur.mat) ? 'повороты 90° — уголками TECE (в свойствах трубы можно выбрать изгиб), прочие' : 'повороты'} — гибом, радиус ≥ ${lib.R}×D` : `Повороты из отводов: ${(lib.ang || []).map(a => String(a).replace('.', ',') + '°').join(', ')}`}. Начинать удобно от точки подключения прибора своей системы.</div>
     <div class="btnrow"><button class="btn pri" id="ppGo">Рисовать ${PSYS[cur.sys].n} Ø${cur.d}</button><button class="btn" id="ppX">Отмена</button></div>`;
     m.querySelectorAll('[data-ps]').forEach(b => {
       b.onclick = () => {
@@ -156385,7 +156404,7 @@ function fitSites() {
   if (fitMemo.S && fitMemo.ver === documentState.docVer) return fitMemo.S;
   const S_ = new Map();
   const site = id => {
-    if (!S_.has(id)) S_.set(id, { jobs: [], endJob: [null, null], own: [] });
+    if (!S_.has(id)) S_.set(id, { jobs: [], endJob: [null, null], own: [], turn: {} });
     return S_.get(id);
   };
   const list = S.ents.filter(e => e.type === 'pipe' && visible(e) && fitEligible(e));
@@ -156408,6 +156427,7 @@ function fitSites() {
     const ids = new Set([...job.trims.map(t => t.id), ...job.cuts.map(c => c.id), job.owner]);
     for (const id of ids) site(id).jobs.push(job);
     for (const t of job.trims) site(t.id).endJob[t.i === 0 ? 0 : 1] = job;
+    if (job.turnI != null) site(job.owner).turn[job.turnI] = job;
   };
   const sleeveFor = (e, P, dir, stop) => {
     const m = fitSleeve(e.mat, e.d);
@@ -156455,8 +156475,10 @@ function fitSites() {
     const job = fitPortEnd(en, q, sleeveFor);
     if (job) add(job);
   }
-  // --- 90° bends of the pipe near the floor: the clip of the bend
-  for (const e of list) for (const job of fitBends(e)) add(job);
+  // --- 90° turns of a pipe: the elbow of the library instead of the bend (pipe property «turns», default the elbow)
+  for (const e of list) for (const job of fitTurns(e, sleeveFor)) add(job);
+  // --- 90° bends of the pipe near the floor: the clip of the bend (only where no elbow stands)
+  for (const e of list) for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) add(job);
   return S_;
 }
 /** A job of two pipe ends at one point: coupling, reducer or elbow. */
@@ -156644,8 +156666,60 @@ function fitPortEnd(en, q, sleeveFor) {
     rows: own ? [fitRow(sl.m)] : [fitRow(m), fitRow(sl.m)]
   };
 }
-/** The clips of the 90° bends of a pipe on the floor: the pipe leaves the screed upward (jobs without trims). */
-function fitBends(e) {
+/**
+ * The elbows at the 90° turns inside a pipe (any plane): TECE 767016 / 020 / 025 with a press sleeve at both ends; the pipe is cut
+ * at the stops (a cut of the path at the corner). Off when the pipe has turns === 'bend' (the bend and the clips stay), and at a
+ * turn whose legs are too short for the stops (it stays a bend). Jobs carry turnI (the vertex number).
+ */
+function fitTurns(e, sleeveFor) {
+  const out = [];
+  if (e.turns === 'bend') return out;
+  const m = fitFind('elbow', x => x.meta.d[0] === e.d && x.meta.d[1] === e.d);
+  if (!m) return out;
+  const ia = fitPipePort(m, 'a'),
+    ib = fitPipePort(m, 'b');
+  const zs = pipeZ(e),
+    n = e.pts.length;
+  const Q = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
+  const used = new Array(n).fill(0); // length of the segment i → i+1 taken by the stops
+  for (let i = 1; i < n - 1; i++) {
+    const du = fv.sub(Q[i - 1], Q[i]),
+      dv = fv.sub(Q[i + 1], Q[i]);
+    const l1 = Math.hypot(...du),
+      l2 = Math.hypot(...dv);
+    if (l1 < 1 || l2 < 1) continue;
+    const u = fvN(du),
+      v = fvN(dv);
+    if (Math.abs(fv.dot(u, v)) > 0.07) continue;
+    if (used[i - 1] + ia.stop > l1 - 5 || used[i] + ib.stop > l2 - 5) continue;
+    const sl = [sleeveFor(e, Q[i], u, ia.stop), sleeveFor(e, Q[i], v, ib.stop)];
+    if (sl.some(x => !x)) continue;
+    used[i - 1] += ia.stop;
+    used[i] += ib.stop;
+    out.push({
+      kind: 'elbow',
+      m,
+      P: Q[i],
+      owner: e.id,
+      turnI: i,
+      xf: fitXf(Q[i], m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, u, v),
+      sleeves: sl,
+      trims: [],
+      cuts: [{ id: e.id, P: Q[i], a: ia.stop, c: ib.stop }],
+      rows: [fitRow(m), ...sl.map(x => fitRow(x.m))]
+    });
+  }
+  return out;
+}
+/** The elbow job at the vertex i of the pipe (or null): the pipe turns there without a bend; checked against the current point q. */
+function fitTurnJob(e, i, q) {
+  if (e.turns === 'bend' || !fitEligible(e)) return null;
+  const s = fitSites().get(e.id);
+  const j = s && s.turn[i];
+  return j && Math.hypot(j.P[0] - q[0], j.P[1] - q[1], j.P[2] - q[2]) < 1 ? j : null;
+}
+/** The clips of the 90° bends of a pipe on the floor: the pipe leaves the screed upward (jobs without trims); turned (vertex → job) are skipped. */
+function fitBends(e, turned) {
   const out = [];
   const bm = e.d === 16 || e.d === 20;
   if (!bm) return out;
@@ -156658,6 +156732,7 @@ function fitBends(e) {
   if (!m) return out;
   const zs = pipeZ(e);
   for (let i = 1; i < e.pts.length - 1; i++) {
+    if (turned[i]) continue;
     const Q = [e.pts[i].x, e.pts[i].y, zs[i]];
     const A = [e.pts[i - 1].x, e.pts[i - 1].y, zs[i - 1]],
       B = [e.pts[i + 1].x, e.pts[i + 1].y, zs[i + 1]];
