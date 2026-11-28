@@ -10433,7 +10433,7 @@ html #app #hideBadge:hover {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.100';
+const APP_VER = '59.101';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -76342,19 +76342,44 @@ function hookRows(M) {
     ...(HOOKS[h.k].arm === 'unit' ? [['Байпас (TECE 714901 / 714905)', 'cfg.byp', 'b']] : [])
   ];
 }
+/**
+ * Connection points of the factory valves (no TECE hook-up for this device: sectional, tubular, vertical, low convector without the
+ * models, an in-floor convector): local [x, y, z], direction and side, the same places where radValves draws the valve tails.
+ */
+function radFactoryT(e, M) {
+  const c = M.c,
+    W = M.W,
+    H = M.H,
+    z0 = M.z0;
+  if (e.kind === 'conv') {
+    // in-floor convector: the heat exchanger connections at the right end of the trough, the pipes come from the screed
+    const y = 120 + M.D / 2;
+    return [
+      { p: [W / 2 - 60, y, z0 + 20], dir: [0, 0, -1], line: 0, n: 'Т1 подача (конвектор)' },
+      { p: [W / 2 - 110, y, z0 + 20], dir: [0, 0, -1], line: 1, n: 'Т2 обратка (конвектор)' }
+    ];
+  }
+  const xv = c.conn === 'bottom' ? W / 2 - 50 : W / 2 + 40,
+    xr = c.conn === 'bottom' ? W / 2 - 100 : -W / 2 - 40,
+    z = (c.conn === 'bottom' ? z0 - 60 : z0 + H - 50) + 12;
+  return [
+    { p: [xv, 0, z], dir: [0, -1, 0], line: 0, n: 'Т1 подача (клапан)' },
+    { p: [xr, 0, z], dir: [0, -1, 0], line: 1, n: 'Т2 обратка (клапан)' }
+  ];
+}
 /** Connection points T1 / T2 of the radiator in the plan format of the pipe command: [{ k, n, s, d, p, z, dir, inst, port }]. */
 function radPorts(e) {
   const M = radModel(e);
-  if (M.el || e.kind === 'conv' || !hkAvailable(e, M)) return [];
-  const o = LP(e, 0, 0);
-  return hkLayout(e, M).T.map(t => {
+  if (M.el) return [];
+  const T = hasHook(e) ? hkLayout(e, M).T : radFactoryT(e, M);
+  return T.map(t => {
     const w = LP(e, t.p[0], t.p[1]),
       d = LP(e, t.p[0] + t.dir[0], t.p[1] + t.dir[1]);
     return {
       k: t.line ? 'wret' : 'wsup',
       n: t.n,
       s: t.line ? 'otr' : 'ot',
-      d: 16,
+      d: M.c.dp || 16,
       p: P(w.x, w.y),
       z: t.p[2],
       dir: [d.x - w.x, d.y - w.y, t.dir[2]],
@@ -76363,6 +76388,19 @@ function radPorts(e) {
       port: true
     };
   });
+}
+/** Plan marks of the connection points T1 (red) and T2 (blue) of a radiator. */
+function radDrawPorts(e) {
+  for (const q of radPorts(e)) {
+    const s = w2s(q.p);
+    ctx.fillStyle = q.s === 'ot' ? '#d0453a' : '#3a6fd0';
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, NV.on ? 4.5 : 3.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
 }
 portHooks.ext.push(() => S.ents.filter(e => e.type === 'rad' && visible(e)).flatMap(radPorts));
 XT.rad = {
@@ -76374,7 +76412,7 @@ XT.rad = {
   prims: e => closedSegs(radPoly(e)),
   dist: (e, p) => (inPoly(p, radPoly(e)) ? -0.3 : null),
   inside: (e, p) => inPoly(p, radPoly(e)),
-  keys: e => [{ p: e.p, k: 'ins' }],
+  keys: e => [{ p: e.p, k: 'ins' }, ...radPorts(e).map(q => ({ p: q.p, k: 'end' }))],
   sample: e => radPoly(e),
   map: (n, e, f, dA) => {
     n.p = f(e.p);
@@ -76423,6 +76461,7 @@ XT.rad = {
       const room = floorZoneAt(LP(e, 0, 300));
       ctx.fillText(`${Math.round(radQ(e, room ? roomTin(room) : 20))} Вт`, s.x, s.y);
     }
+    if (!ghost && (NV.on || o.sel || o.hover || view.k > 0.12)) radDrawPorts(e);
     ctx.restore();
   },
   k3: e => [JSON.stringify(heatCfg()), hasHook(e) ? hkReady(e, radModel(e)) : ''],
