@@ -10433,7 +10433,7 @@ html #app #hideBadge:hover {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.99';
+const APP_VER = '59.100';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -36062,6 +36062,7 @@ XT.load = {
 
 
 
+
 /* ---------- water supply, sewage, heating pipes ---------- */
 const PSYS = {
   hvs: { n: 'В1', full: 'Холодная вода (ХВС)', col: '#4a8ef0', g: 'hvs', kind: 'water' },
@@ -36353,6 +36354,7 @@ function pipeFittingsBase(e) {
   }
   if (isW) for (const r of M.runs) for (const _ of r.joints) out.push({ key: 'm' + e.d, name: `Муфта Ø${e.d}` });
   for (const en of pipeEnds(e)) {
+    if (fitEndJob(e, en.i)) continue; // a TECE fitting of the library stands here (counted by its owner below)
     const q = portAt(en.p, 30);
     if (q && !q.fix) {
       // a port of the equipment of another block (a fan coil, an air handling unit): the connection of the hose to its thread
@@ -36441,6 +36443,7 @@ function pipeFittingsBase(e) {
       if (hit) break;
     }
   }
+  out.push(...fitOwnedRows(e));
   return out;
 }
 function pipeDrawModules(e, col, o, ghost) {
@@ -36668,6 +36671,7 @@ XT.pipe = {
       return q ? q.z : null;
     }),
     S.x && S.x.pipeLook,
+    fitKey(e),
     pipeTeesOf(e).map(t => [t.branch, Math.round(t.p.x), Math.round(t.p.y)]),
     crossOf(e).map(c => [Math.round(c.p.x), Math.round(c.p.y), Math.round(c.dz)])
   ],
@@ -36681,8 +36685,10 @@ XT.pipe = {
     const M = pipeModules(e);
     const PP = pipePath3(e, M, zs),
       flex = M.lib.t === 'flex';
+    // TECE fittings of the library replace the procedural ones where the files are loaded (pipe-fit.js)
+    const FP = fitPlan(e, PP.pts);
     mb.tag(`Труба Ø${e.d} (${M.lib.n})`);
-    mb.sweep(PP.pts, r, col, 14);
+    for (const path of FP.paths) mb.sweep(path, r, col, 14);
     for (const run of M.runs) {
       if (run.L < 1) continue;
       const A = run.a3,
@@ -36727,7 +36733,7 @@ XT.pipe = {
       const th = insTh(e);
       if (th > 0) {
         mb.tag(`Теплоизоляция ${th} мм`);
-        mb.sweep(PP.pts, r + th, '#9aa1a9', 16, 0.35, true);
+        for (const path of FP.paths) mb.sweep(path, r + th, '#9aa1a9', 16, 0.35, true);
       }
     }
     if (pipeReal()) {
@@ -36752,9 +36758,10 @@ XT.pipe = {
       }
     }
     drawModuleClips(mb, e);
+    FP.put(mb);
     for (const t of pipeTeesOf(e)) {
       const o = byId(t.host);
-      if (!o) continue;
+      if (!o || FP.tee(t)) continue;
       const zo = pipeZ(o);
       const a = o.pts[t.i],
         b = o.pts[t.i + 1];
@@ -37143,6 +37150,7 @@ defineTools({
  *
  * Plumbing fixtures registry FIXK and the fixture element type.
  */
+
 
 
 
@@ -38217,13 +38225,15 @@ XT.fix = {
       : e.kind === 'wcfloor'
         ? JSON.stringify(floorOf(e))
         : fixModelKey(e),
-    FIXK[e.kind] && FIXK[e.kind].k3 ? FIXK[e.kind].k3(e) : 0
+    FIXK[e.kind] && FIXK[e.kind].k3 ? FIXK[e.kind].k3(e) : 0,
+    fitFixKey(e)
   ],
   build3(e) {
     const K = FIXK[e.kind];
     if (!K) return null;
     const mb = MB(xfLocal(e, e.z || 0));
     // the user's own model of this fixture kind stands in the same place, the connections stay
+    mb.fixTop = fitFloorTop; // TECE connector at the top of a floor outlet (pipe-fit.js)
     if (!skinPut(mb, 'fix.' + e.kind, null, K.n)) K.build(mb, e);
     return meshGroup(mb.meshes(), { edges: true });
   },
@@ -38273,7 +38283,7 @@ XT.fix = {
   spec(e, put) {
     const K = FIXK[e.kind];
     if (!K) return;
-    for (const row of K.spec(e)) profileRowPut(put, 'Сантехника', row, e.id);
+    for (const row of fitFixRows(e, K.spec(e))) profileRowPut(put, 'Сантехника', row, e.id);
   }
 };
 
@@ -43358,6 +43368,7 @@ function tilePanel(w, z, i) {
 
 
 
+
 /* manifold node constructor (water / heating / underfloor):
    chains of real components on inlets and outlets, plumber or owner-friendly
    valves, auto-build from fixtures, 3D block with connection points */
@@ -43389,6 +43400,8 @@ const MFC = {
   drain: { n: 'Кран дренажный', cat: 'Фитинги', L: 40, col: '#c9a640' },
   american: { n: 'Американка', cat: 'Фитинги', L: 50, col: '#c9a640' },
   adapter: { n: 'Переходник / евроконус', cat: 'Фитинги', L: 40, col: '#c9a640' },
+  // TECE angle connection group: the valve of the supply (red handle) or the return (blue) line, chosen by the system of the line; the model is in the library
+  tgrp: { n: 'Группа подключения TECE (угловой кран)', cat: 'Краны', L: 100, col: '#c7ccd2', grp: true },
   tee: { n: 'Тройник', cat: 'Фитинги', L: 50, col: '#c9a640' },
   cap: { n: 'Заглушка', cat: 'Фитинги', L: 20, col: '#c9a640' },
   endgrp: { n: 'Концевая группа (воздухоотводчик + дренаж)', cat: 'Фитинги', L: 70, col: '#c9a640' },
@@ -43834,7 +43847,9 @@ const mfLen = (k, r) =>
       ? mfElbR(r)
       : Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
 const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
-const mfChainLen = (ch, r) => ch.reduce((a, k) => a + Math.max(0, +k.gap || 0) + mfLen(k, r), 0);
+/** Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector). */
+const mfLenS = (k, r, sys) => (k.k === 'tgrp' ? (mfGrpGeo(k, sys) || { len: 100 }).len : mfLen(k, r));
+const mfChainLen = (ch, r, sys) => ch.reduce((a, k) => a + Math.max(0, +k.gap || 0) + mfLenS(k, r, sys), 0);
 const mfHang = k => (k.k === 'flush' ? 300 : k.k === 'cart' ? 360 : k.k === 'filter' ? 70 : 0);
 /* one layout shared by the 3D block, the 3D editor, ports, plan and clash checks */
 const mfTankR = k => {
@@ -44014,6 +44029,7 @@ function mfTurnPart(mb, it) {
 }
 function mfPart(mb, it, hot, name) {
   if (it.turn) return mfTurnPart(mb, it);
+  if (it.k.k === 'tgrp' && mfPutGrp(mb, it)) return;
   const k = it.k,
     M = MFC[k.k] || { n: k.k, col: MFK.BR },
     d = it.d,
@@ -45038,7 +45054,7 @@ function mfLay(e) {
         const g = Math.max(0, +k.gap || 0);
         s += g;
         Pc = mfA(Pc, d, g);
-        const len = mfLen(k, r);
+        const len = mfLenS(k, r, L.sys);
         if ((MFC[k.k] || {}).turn) {
           const d2 = mfTurnDir(k, d);
           const corner = mfA(Pc, d, len),
@@ -45079,7 +45095,8 @@ function mfLay(e) {
           sys: L.sys,
           gap: g,
           s,
-          wall: mfIsWall(k)
+          wall: mfIsWall(k),
+          up: k.k === 'tgrp' ? [0, 0, -rv] : undefined
         };
         items.push(it);
         if (it.wall) items.push(mfWallItem(it, L, y));
@@ -45106,7 +45123,7 @@ function mfLay(e) {
     // inlet
     const bend = rb * 3,
       tail = 24 + Math.max(0, +L.tail || 0),
-      Tin = mfChainLen(L.inlet, rb),
+      Tin = mfChainLen(L.inlet, rb, L.sys),
       hang = Math.max(0, ...L.inlet.map(mfHang)),
       up = [0, 0, -rv];
     let port, drop, riser, tailP, dd;
@@ -45119,11 +45136,13 @@ function mfLay(e) {
       tailP = turns(L.inlet) ? mfTailRoute(place.E, place.d, S, ax, bend) : [mfA(Q0, ax, Tin), S];
       dd = v3mul(ax, -1);
     } else if (o.inMode === 'axis') {
-      const Cn = mfA(S, ax, -(Tin + bend + tail));
+      // an angle group on the inlet is the corner itself: the riser ends at the nut, the arm leaves along the bar
+      const g0 = L.inlet[0] && L.inlet[0].k === 'tgrp' ? mfGrpGeo(L.inlet[0], L.sys) : null;
+      const Cn = mfA(S, ax, -(Tin + (g0 ? 0 : bend) + tail));
       drop = Math.max(bend + 40, mfNum(L.drop, Math.max(240, hang + 110)));
       port = [Cn[0], Cn[1], Cn[2] + rv * drop];
-      const P0 = mfA(Cn, ax, bend);
-      riser = [port, Cn, P0];
+      const P0 = g0 ? Cn : mfA(Cn, ax, bend);
+      riser = g0 ? [port, [Cn[0], Cn[1], Cn[2] + rv * g0.armZ]] : [port, Cn, P0];
       place(L.inlet, P0, ax, `${li}|in`, rb);
       tailP = turns(L.inlet) ? mfTailRoute(place.E, place.d, S, ax, bend) : [mfA(P0, ax, Tin), S];
       dd = [0, 0, rv];
@@ -45234,7 +45253,15 @@ function mfLay(e) {
         s += len;
       });
       const tl = Math.max(10, mfNum(ob.len, 28));
-      const E = mfA(A, od, s + tl + ext);
+      // TECE ends: the euro-cone end of the pipe (Ø16 / Ø20), and the splitter of the outlet into two loops (two ends, two connection points)
+      const cv = mfCovRec(L, ob),
+        spl = ob.sp && cv && mfSplRec();
+      const sd0 = norm3(cross3(od, ax));
+      const sdv = Math.hypot(...sd0) > 0.5 ? sd0 : [0, 1, 0];
+      const reach = spl ? mfSplReach(cv) : 0;
+      const E0 = mfA(A, od, s + (spl ? reach + Math.max(10, tl - 12) : tl) + ext);
+      const E = spl ? mfA(E0, sdv, -mfSplPitch() / 2) : E0,
+        E2 = spl ? mfA(E0, sdv, mfSplPitch() / 2) : null;
       items.push({
         addr: `${li}|out${k}`,
         grp: `${li}|o${k}`,
@@ -45246,6 +45273,11 @@ function mfLay(e) {
         od,
         top: mfA(A, od, s),
         E,
+        E2,
+        cv,
+        sp: !!spl,
+        sd: sdv,
+        dpipe: ob.d,
         ext,
         r: ro,
         rb,
@@ -45256,9 +45288,18 @@ function mfLay(e) {
         p: E,
         sys: L.sys,
         d: ob.d,
-        n: `${PSYS[L.sys].n} вых. ${k + 1}${ob.to ? ': ' + ob.to : ''}`,
+        n: `${PSYS[L.sys].n} вых. ${k + 1}${ob.to ? ': ' + ob.to : ''}${spl ? ' (контур 1)' : ''}`,
         port: true
       });
+      if (spl)
+        conns.push({
+          key: 'out:' + L.id + ':' + ob.id + ':b',
+          p: E2,
+          sys: L.sys,
+          d: ob.d,
+          n: `${PSYS[L.sys].n} вых. ${k + 1}${ob.to ? ': ' + ob.to : ''} (контур 2)`,
+          port: true
+        });
       return { E, d: ob.d };
     });
     const ln = { L, li, ...o, ax, S, F, C: C0, cx, y, z, rb, ro, step, bw, port, drop, outs, ext };
@@ -45344,7 +45385,10 @@ function mfLay(e) {
       grow(it.S, it.r + 30);
       grow(it.F, it.r + 30);
     } else if (it.pts) it.pts.forEach(p => grow(p, it.r + 4));
-    else if (it.kind === 'out') grow(it.E, it.r);
+    else if (it.kind === 'out') {
+      grow(it.E, it.r);
+      if (it.E2) grow(it.E2, it.r);
+    }
     if (it.kind === 'wall') {
       grow([it.C[0], it.C[1], it.C[2] - it.H / 2], it.R);
       grow([it.C[0], it.C[1], it.C[2] + it.H / 2], it.R);
@@ -45410,8 +45454,8 @@ function mfPlate(mb, B, u, a, b, t, col) {
 const mfAng = L => (((Math.round((+L.ang || 0) / 45) * 45) % 360) + 360) % 360;
 const mfTilt = L => Math.max(0, Math.min(90, Math.round((+L.tilt || 0) / 45) * 45));
 // point / vector fields of the layout items that turn with the collector
-const MF_PTS = ['A', 'C', 'S', 'F', 'P', 'E', 'top', 'port', 'N', 'p', 'corner', 'B'],
-  MF_VEC = ['d', 'ax', 'od', 'dd', 'd2'],
+const MF_PTS = ['A', 'C', 'S', 'F', 'P', 'E', 'E2', 'top', 'port', 'N', 'p', 'corner', 'B'],
+  MF_VEC = ['d', 'ax', 'od', 'dd', 'd2', 'up', 'sd'],
   MF_ARR = ['pos', 'pts', 'route'];
 function mfTurnLine(L, o, ln, its, cs, C0, ax) {
   const ang = mfAng(L) * D2R,
@@ -45427,16 +45471,20 @@ function mfTurnLine(L, o, ln, its, cs, C0, ax) {
       if (!obj || done.has(obj)) return;
       done.add(obj);
       for (const f of MF_PTS) if (Array.isArray(obj[f]) && f !== 'P') obj[f] = mfRotP(obj[f], P, ax, sg * tilt);
-      for (const f of ['d', 'od']) if (Array.isArray(obj[f])) obj[f] = mfRotP(obj[f], [0, 0, 0], ax, sg * tilt);
+      for (const f of ['d', 'od', 'sd']) if (Array.isArray(obj[f])) obj[f] = mfRotP(obj[f], [0, 0, 0], ax, sg * tilt);
     };
     for (const it of its)
       if (it.kind === 'out') {
         const g = `${it.li}|o${it.addr.split('|')[1].slice(3)}`;
         const P = it.P;
         for (const q of its) if (q.kind === 'comp' && q.grp === g) turnOut(q, P);
-        const E0 = it.E;
+        const E0 = it.E,
+          F0 = it.E2;
         turnOut(it, P);
-        for (const q of cs) if (q.p === E0) q.p = it.E;
+        for (const q of cs) {
+          if (q.p === E0) q.p = it.E;
+          else if (F0 && q.p === F0) q.p = it.E2;
+        }
       }
     const bar = its.find(q => q.kind === 'bar');
     if (bar) bar.od = mfRotP(od0, [0, 0, 0], ax, sg * tilt);
@@ -45726,6 +45774,11 @@ function mfBuild(mb, e, opt) {
       T('Выход', it.addr);
       mb.smooth(true);
       const od = it.od;
+      // TECE end models replace the procedural nut and stub of the outlet; the pipe goes from them to the connection point(s)
+      if ((it.cv || it.sp) && mfPutEnds(mb, it, sc)) {
+        mb.smooth(false);
+        continue;
+      }
       mfRev(
         mb,
         mfA(it.top, od, -1),
@@ -45921,7 +45974,8 @@ function mfBuild(mb, e, opt) {
     const x0 = g.xMin - 60,
       x1 = g.xMax + 60;
     mb.tag('Шкаф коллекторный');
-    mb.box(x0, 0, g.zMin - 60, x1, g.yMax + 60, g.zMax + 80, '#d7dbe0', 0.16);
+    // the TECE cabinet model around the node; the translucent box only while the model is loading or when there is none
+    if (!mfPutCab(mb, g, c)) mb.box(x0, 0, g.zMin - 60, x1, g.yMax + 60, g.zMax + 80, '#d7dbe0', 0.16);
   }
 }
 function mfPlan(e) {
@@ -46055,13 +46109,24 @@ function mfItems(e) {
     const M = MFC[k.k] || { n: k.k };
     return `${M.n}${dn ? ' ' + dn : ''}${k.k === 'tank' ? ` ${k.vol || 12} л` : ''}${(k.k === 'tvalve' || k.k === 'tvbal') && k.servo ? ` + привод M30×1,5 ${k.volt || 230} В ${k.nc || 'NC'}` : ''}`;
   };
+  const tece = (r, q = 1) => add(`${r.name}, арт. TECE ${r.art}`, q);
+  const grp = new Map();
   for (const L of c.lines) {
     add(
       `Коллектор ${PSYS[L.sys].n} ${L.dn} на ${L.outs.length} выходов ${L.out}${c.type === 'ufh' ? ' (гребёнка ТП)' : ''}`
     );
-    for (const k of L.inlet) add(nm(k, L.dn));
+    for (const k of L.inlet)
+      if (k.k === 'tgrp' && mfGrpRec(k)) grp.set(mfGrpRec(k), (grp.get(mfGrpRec(k)) || 0) + 1);
+      else add(nm(k, L.dn));
     for (const k of L.end || []) add(nm(k, L.dn));
-    for (const o of L.outs) for (const k of o.chain) add(nm(k, L.out));
+    for (const o of L.outs) {
+      const cv = mfCovRec(L, o),
+        sp = o.sp && cv && mfSplRec();
+      if (sp) tece(sp);
+      for (const k of o.chain)
+        if (k.k === 'adapter' && cv) tece(cv, sp ? 2 : 1);
+        else add(nm(k, L.out));
+    }
     add('Кронштейн крепления коллектора', 2);
   }
   for (const L of c.lines)
@@ -46096,7 +46161,13 @@ function mfItems(e) {
         add('Трансформатор 230/24 В (если не встроен в контроллер)');
     }
   }
-  if (c.cab === 'cab') add('Шкаф коллекторный (подбор по габаритам узла)');
+  // a connection group is a pair of valves (the supply and the return line): one set per two valves
+  for (const [r, n] of grp) tece(r, Math.ceil(n / 2));
+  if (c.cab === 'cab') {
+    const f = mfCabFit(mfLay(e));
+    if (f) tece(f.rec);
+    else add('Шкаф коллекторный (подбор по габаритам узла)');
+  }
   return [...m];
 }
 FIXK.manifold = {
@@ -46105,6 +46176,7 @@ FIXK.manifold = {
   ports: mfPorts,
   plan: mfPlan,
   build: mfBuild,
+  k3: () => mfModelsKey(),
   panel: e => {
     const c = mfCfg(e);
     return [
@@ -46121,6 +46193,15 @@ FIXK.manifold = {
         [
           ['none', 'без шкафа'],
           ['cab', 'в коллекторном шкафу']
+        ]
+      ],
+      [
+        'Дверца шкафа',
+        'cfg.door',
+        's',
+        [
+          ['open', 'снята (виден узел)'],
+          ['closed', 'закрыта']
         ]
       ],
       ['Выходов', c.lines.map(L => `${PSYS[L.sys].n}: ${L.outs.length}`).join(' · '), 'r'],
@@ -46273,10 +46354,19 @@ function mfSchemeTab(el) {
                   .map(([v, [n]]) => `<option value="${v}" ${(item.dir || 'up') === v ? 'selected' : ''}>${n}</option>`)
                   .join('')}</select></label>`
               : ''
-          }${item.k === 'teeturn' ? `<label>На проходе<select data-mfe="run"><option value="gauge" ${item.run !== 'cap' ? 'selected' : ''}>манометр</option><option value="cap" ${item.run === 'cap' ? 'selected' : ''}>заглушка</option></select></label>` : ''}${item.k === 'pipe' ? `<label>Длина отрезка, мм<input data-mfe="len" type="number" min="20" step="10" value="${esc(String(item.len || 150))}"></label>` : ''}${item.k === 'reducer' ? `<label>Настройка, бар<input data-mfe="bar" value="${esc(item.bar || '3')}"></label>` : ''}${item.k === 'safety' ? `<label>Срабатывание, бар<input data-mfe="bar" value="${esc(item.bar || '3')}"></label>` : ''}</div>
+          }${item.k === 'teeturn' ? `<label>На проходе<select data-mfe="run"><option value="gauge" ${item.run !== 'cap' ? 'selected' : ''}>манометр</option><option value="cap" ${item.run === 'cap' ? 'selected' : ''}>заглушка</option></select></label>` : ''}${item.k === 'pipe' ? `<label>Длина отрезка, мм<input data-mfe="len" type="number" min="20" step="10" value="${esc(String(item.len || 150))}"></label>` : ''}${
+            item.k === 'tgrp'
+              ? `<label>Группа<select data-mfe="v">${libModelsOf('plumbing', 'mfgrp', 'TECE')
+                  .map(
+                    r =>
+                      `<option value="${r.art}" ${(mfGrpRec(item) || {}).art === r.art ? 'selected' : ''}>${esc(r.art + ' · ' + r.name)}</option>`
+                  )
+                  .join('')}</select></label>`
+              : ''
+          }${item.k === 'reducer' ? `<label>Настройка, бар<input data-mfe="bar" value="${esc(item.bar || '3')}"></label>` : ''}${item.k === 'safety' ? `<label>Срабатывание, бар<input data-mfe="bar" value="${esc(item.bar || '3')}"></label>` : ''}</div>
       <div class="btnrow"><button class="btn" id="mfUp">◀ раньше</button><button class="btn" id="mfDn">позже ▶</button><button class="btn" id="mfDup">Копия</button><button class="btn" id="mfDel">Удалить</button></div>`
         : outSel
-          ? `<div class="sech">Выход</div><div class="form mep-form1"><label>Потребитель<input data-mfo="to" value="${esc(outSel.to || '')}"></label><label>Ø трубы<select data-mfo="d">${[16, 20, 25].map(v => `<option ${outSel.d === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div><div class="btnrow"><button class="btn" id="mfOutDel">Удалить выход</button></div>`
+          ? `<div class="sech">Выход</div><div class="form mep-form1"><label>Потребитель<input data-mfo="to" value="${esc(outSel.to || '')}"></label><label>Ø трубы<select data-mfo="d">${[16, 20, 25].map(v => `<option ${outSel.d === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label><label>Труба<select data-mfo="pt"><option value="x" ${outSel.pt !== 'm' ? 'selected' : ''}>PE-Xc / PE-MDXc</option><option value="m" ${outSel.pt === 'm' ? 'selected' : ''}>многослойная композитная</option></select></label><label class="chk"><input type="checkbox" data-mfo="sp" ${outSel.sp ? 'checked' : ''}> разветвитель на 2 контура</label></div><div class="btnrow"><button class="btn" id="mfOutDel">Удалить выход</button></div>`
           : '<p class="hint">Выберите узел или подпись выхода на схеме.</p>'
     }
      <div class="sech mep-mt8">Коллекторы</div>${c.lines
@@ -46354,7 +46444,10 @@ function mfSchemeTab(el) {
       (b.onclick = () => {
         pushUndo();
         const k = b.dataset.mfa;
-        const nk = mfc(k, k === 'tank' ? { vol: 12 } : k === 'tvalve' ? { servo: true } : {});
+        const nk = mfc(
+          k,
+          k === 'tank' ? { vol: 12 } : k === 'tvalve' ? { servo: true } : k === 'tgrp' ? { v: '77381002' } : {}
+        );
         if (sel && sel[2] !== '-1') {
           const chn = mfChain(c, sel);
           chn.splice(+sel[2] + 1, 0, nk);
@@ -46415,7 +46508,8 @@ function mfSchemeTab(el) {
       inp =>
         (inp.onchange = () => {
           pushUndo();
-          outSel[inp.dataset.mfo] = inp.dataset.mfo === 'd' ? +inp.value : inp.value;
+          outSel[inp.dataset.mfo] =
+            inp.type === 'checkbox' ? inp.checked : inp.dataset.mfo === 'd' ? +inp.value : inp.value;
           const lab = outSel.chain.find(k => k.k === 'flag');
           if (lab && inp.dataset.mfo === 'to') lab.label = inp.value;
           re();
@@ -75146,6 +75240,89 @@ defineTools({
   }
 });
 
+// ===== blocks/routing/asset-ports.js =====
+/**
+ * mep/asset-ports.js
+ *
+ * Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power,
+ * low-current, ventilation, condensate). Stored in the asset as ports {k, n, d, x, y, z, dir} in element coordinates;
+ * here they are placed in the model (position, rotation, elevation of the instance), drawn on the plan and offered to
+ * the pipe command as connection points of the matching system.
+ */
+
+
+
+
+
+
+const PORTK = {
+  hvs: { n: 'ХВС', col: '#4a8ef0', s: 'hvs' },
+  gvs: { n: 'ГВС', col: '#e8584f', s: 'gvs' },
+  k: { n: 'К1', col: '#a08060', s: 'k' },
+  heat: { n: 'Т1', col: '#d36ac9', s: 'ot' },
+  gas: { n: 'Газ', col: '#f2c94c' },
+  el: { n: '230 В', col: '#c97cf0' },
+  el3: { n: '380 В', col: '#ef4f4f' },
+  low: { n: 'СС', col: '#62c7f0' },
+  vent: { n: 'В', col: '#5b8def' },
+  drain: { n: 'Др', col: '#58b88f', s: 'k' }
+};
+/** Ports of an instance in the model: [{k, n, s, d, p, z, dir, inst}]. */
+function assetPortsOf(e) {
+  const a = ASSETS.get(e.asset);
+  if (!a || !a.ports || !a.ports.length) return [];
+  const r = e.rot || 0,
+    c = Math.cos(r),
+    s = Math.sin(r);
+  return a.ports.map(q => ({
+    k: q.k,
+    n: q.n || (PORTK[q.k] || {}).n || q.k,
+    s: (PORTK[q.k] || {}).s || null,
+    d: q.d || 0,
+    p: P(e.p.x + q.x * c - q.y * s, e.p.y + q.x * s + q.y * c),
+    z: (e.z || 0) + (q.z || 0),
+    dir: q.dir ? [q.dir[0] * c - q.dir[1] * s, q.dir[0] * s + q.dir[1] * c, q.dir[2]] : [0, 0, 0],
+    inst: e,
+    port: true
+  }));
+}
+/** Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and the plan snaps see them like the ports of catalogue instances. */
+const portHooks = { ext: [] };
+/** Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext`. */
+function allInstPorts() {
+  const out = [];
+  for (const e of S.ents) if (e.type === 'inst' && visible(e)) out.push(...assetPortsOf(e));
+  for (const f of portHooks.ext)
+    try {
+      out.push(...f());
+    } catch (err) {
+      console.warn('portHooks', err);
+    }
+  return out;
+}
+function drawInstPorts(e) {
+  const ps = assetPortsOf(e);
+  if (!ps.length) return;
+  ctx.save();
+  for (const q of ps) {
+    const K = PORTK[q.k] || { col: '#999', n: q.k };
+    const s = w2s(q.p);
+    ctx.fillStyle = K.col;
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, 4, 0, TAU);
+    ctx.fill();
+    ctx.stroke();
+    if (view.k > 0.08) {
+      ctx.font = `10px ${TFONT}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(`${K.n}${q.d ? ' Ø' + q.d : ''} +${Math.round(q.z)}`, s.x + 6, s.y - 5);
+    }
+  }
+  ctx.restore();
+}
+
 // ===== blocks/heating/heating.js =====
 /**
  * blocks/heating/heating
@@ -75159,6 +75336,7 @@ defineTools({
  *
  * Project settings: S.x.heat = { ts, tr (radiators), uts, utr (underfloor), tOut, n (air changes), city }.
  */
+
 
 
 
@@ -75248,6 +75426,9 @@ function radDefaults(kind = 'panel') {
     fan: false,
     P: 1000,
     conn: kind === 'panel' ? 'bottom' : 'side',
+    hk: kind === 'panel' ? 'bu' : 'vw',
+    dp: 16,
+    byp: false,
     valve: 'thermo',
     col: '#f1f1ef'
   };
@@ -75403,6 +75584,24 @@ function radBuild(e, mb) {
     B(W / 2 - 70, y0 + D, z0 + H - 90, W / 2 - 20, y0 + D + 6, z0 + H - 40, '#3a3f45');
   }
   if (!M.el && k !== 'conv') {
+    // TECE fittings from the model library replace the factory valves once the models are loaded
+    const tece = hkBuild(e, M, mb);
+    if (!tece) radValves(e, M, mb, y0);
+    radBrackets(M, mb, y0);
+  }
+  if (k === 'panel') {
+    // top grille and side covers of a panel radiator
+    radPanelCovers(M, mb, y0);
+  }
+}
+/** Factory (procedural) valves of a radiator: used while the models of the fittings are not loaded. */
+function radValves(e, M, mb, y0) {
+  const c = M.c,
+    W = M.W,
+    H = M.H,
+    D = M.D,
+    z0 = M.z0;
+  {
     const xv = c.conn === 'bottom' ? W / 2 - 50 : W / 2 + 40;
     const zv = c.conn === 'bottom' ? z0 - 60 : z0 + H - 50;
     const yv = y0 + D / 2,
@@ -75457,6 +75656,14 @@ function radBuild(e, mb) {
     mb.cyl(xr, yv, zv + 66, zv + 68, 5, '#7d848c', 6);
     mb.lod('');
     mb.smooth(false);
+  }
+}
+/** Wall brackets of a radiator. */
+function radBrackets(M, mb, y0) {
+  const W = M.W,
+    H = M.H,
+    z0 = M.z0;
+  {
     mb.tag('Кронштейны');
     for (const x of W > 1600 ? [-W / 2 + 150, 0, W / 2 - 150] : [-W / 2 + 120, W / 2 - 120]) {
       mb.rbox(x - 22, 0, z0 + H - 110, x + 22, 4, z0 + H - 40, 2, '#a9adb0', 2);
@@ -75467,8 +75674,16 @@ function radBuild(e, mb) {
       mb.lod('');
     }
   }
-  if (k === 'panel') {
-    // top grille and side covers of a panel radiator
+}
+/** Top grille and side covers of a panel radiator. */
+function radPanelCovers(M, mb, y0) {
+  const c = M.c,
+    W = M.W,
+    H = M.H,
+    D = M.D,
+    z0 = M.z0,
+    col = c.col || '#f1f1ef';
+  {
     const np = c.type === '33' ? 3 : c.type === '11' ? 1 : 2;
     if (np > 1) {
       mb.tag('Верхняя решётка');
@@ -76112,6 +76327,44 @@ function mkUfh() {
 }
 
 /* ---------- radiator element ---------- */
+/** Whether the radiator takes the TECE hook-up fittings (every device with pipes: not floor convectors, not electric ones). */
+function hasHook(e) {
+  const M = radModel(e);
+  return !M.el && e.kind !== 'conv' && hkAvailable(e, M);
+}
+/** Rows of the radiator panel for the hook-up: scheme, pipe Ø of the mounting tubes, bypass. */
+function hookRows(M) {
+  const c = M.c,
+    h = hkScheme(c);
+  return [
+    ['Схема подключения (TECE)', 'cfg.hk', 's', hkOptions(h.conn)],
+    ...(hkTubes(c) ? [['Ø подводки, мм', 'cfg.dp', 's', [16, 20, 25].map(v => [v, v])]] : []),
+    ...(HOOKS[h.k].arm === 'unit' ? [['Байпас (TECE 714901 / 714905)', 'cfg.byp', 'b']] : [])
+  ];
+}
+/** Connection points T1 / T2 of the radiator in the plan format of the pipe command: [{ k, n, s, d, p, z, dir, inst, port }]. */
+function radPorts(e) {
+  const M = radModel(e);
+  if (M.el || e.kind === 'conv' || !hkAvailable(e, M)) return [];
+  const o = LP(e, 0, 0);
+  return hkLayout(e, M).T.map(t => {
+    const w = LP(e, t.p[0], t.p[1]),
+      d = LP(e, t.p[0] + t.dir[0], t.p[1] + t.dir[1]);
+    return {
+      k: t.line ? 'wret' : 'wsup',
+      n: t.n,
+      s: t.line ? 'otr' : 'ot',
+      d: 16,
+      p: P(w.x, w.y),
+      z: t.p[2],
+      dir: [d.x - w.x, d.y - w.y, t.dir[2]],
+      req: false,
+      inst: e,
+      port: true
+    };
+  });
+}
+portHooks.ext.push(() => S.ents.filter(e => e.type === 'rad' && visible(e)).flatMap(radPorts));
 XT.rad = {
   layer: 'Отопление',
   // an in-floor convector sits in a trough: it cuts the screed and the covering
@@ -76172,7 +76425,7 @@ XT.rad = {
     }
     ctx.restore();
   },
-  k3: e => [JSON.stringify(heatCfg())],
+  k3: e => [JSON.stringify(heatCfg()), hasHook(e) ? hkReady(e, radModel(e)) : ''],
   build3(e) {
     const mb = MB(xfLocal(e));
     radBuild(e, mb);
@@ -76291,6 +76544,7 @@ XT.rad = {
                 ['none', 'без']
               ]
             ],
+            ...hookRows(M),
             ['Низ прибора от пола, мм', 'z', 'n'],
             ['Цвет', 'cfg.col', 'c']
           ])
@@ -76338,6 +76592,7 @@ XT.rad = {
     ]);
   },
   onSet(e, p, v) {
+    if (p === 'cfg.conn' && e.cfg) e.cfg.hk = hkScheme(e.cfg).k;
     if (p === 'kind') {
       const L = e.cfg && e.cfg.L;
       e.cfg = radDefaults(v);
@@ -76361,12 +76616,15 @@ XT.rad = {
       });
     P_('r' + M.name, `${M.name}, ${Math.round(M.Qn)} Вт (ΔT ${M.el ? '—' : M.dTn})`, 1);
     if (!M.el && e.kind !== 'conv') {
-      P_(
-        'rv' + e.cfg.valve,
-        e.cfg.valve === 'thermo' ? 'Клапан термостатический + термоголовка' : 'Клапан радиаторный ручной',
-        1
-      );
-      P_('rl', 'Клапан запорно-настроечный на обратке', 1);
+      if (hasHook(e)) for (const r of hkRows(e, M)) P_('tece' + r.art, r.name, r.q);
+      else {
+        P_(
+          'rv' + e.cfg.valve,
+          e.cfg.valve === 'thermo' ? 'Клапан термостатический + термоголовка' : 'Клапан радиаторный ручной',
+          1
+        );
+        P_('rl', 'Клапан запорно-настроечный на обратке', 1);
+      }
       P_('rb', 'Кронштейны настенные (комплект)', 1);
       P_('rm', 'Воздухоотводчик (кран Маевского) + заглушка', 1);
     }
@@ -78689,12 +78947,13 @@ function flOf(e) {
     dw: +c.dw || 16,
     dk: +c.dk || 50,
     h: +c.h || 200,
+    top: c.top || 'f',
     ins: c.ins !== false
   };
 }
 FIXK.floorout = {
   n: 'Выводы воды и канализации из пола',
-  cfg: () => ({ hvs: true, gvs: true, k: true, dw: 16, dk: 50, h: 200, ins: true }),
+  cfg: () => ({ hvs: true, gvs: true, k: true, dw: 16, dk: 50, h: 200, ins: true, top: 'f' }),
   ports: e => {
     const c = flOf(e);
     const r = [];
@@ -78721,8 +78980,11 @@ FIXK.floorout = {
       if (!c[s]) continue;
       mb.tag(`Вывод ${s === 'hvs' ? 'ХВС' : 'ГВС'} Ø${c.dw} из пола${c.ins ? ' в изоляции' : ''}`);
       mb.tube([x, 0, -40], [x, 0, c.h - 30], c.dw / 2 + (c.ins ? 6 : 0), col, 14);
-      mb.tag('Водорозетка / кран шаровой ½″');
-      mb.box(x - 16, -16, c.h - 30, x + 16, 16, c.h, '#c9a65a');
+      // a library connector (mb.fixTop of the fixture builder) or the factory rosette while it loads
+      if (!(mb.fixTop && mb.fixTop(mb, x, c.h, c.dw, c.top))) {
+        mb.tag('Водорозетка / кран шаровой ½″');
+        mb.box(x - 16, -16, c.h - 30, x + 16, 16, c.h, '#c9a65a');
+      }
     }
     if (c.k) {
       mb.tag(`Вывод канализации Ø${c.dk} из пола`);
@@ -78755,6 +79017,16 @@ FIXK.floorout = {
       ]
     ],
     ['Высота выводов над полом, мм', 'cfg.h', 'n'],
+    [
+      'Окончание вывода',
+      'cfg.top',
+      's',
+      [
+        ['f', 'внутренняя резьба ½″'],
+        ['m', 'ниппель (наружная резьба) ½″'],
+        ['n', 'накидная гайка']
+      ]
+    ],
     ['Изоляция труб', 'cfg.ins', 'b']
   ],
   info: e => {
@@ -78803,89 +79075,6 @@ for (const k of ['flbox', 'flpop', 'flround'])
     }
     return [LP(e, -D.W / 2, -D.D / 2), LP(e, D.W / 2, -D.D / 2), LP(e, D.W / 2, D.D / 2), LP(e, -D.W / 2, D.D / 2)];
   };
-
-// ===== blocks/routing/asset-ports.js =====
-/**
- * mep/asset-ports.js
- *
- * Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power,
- * low-current, ventilation, condensate). Stored in the asset as ports {k, n, d, x, y, z, dir} in element coordinates;
- * here they are placed in the model (position, rotation, elevation of the instance), drawn on the plan and offered to
- * the pipe command as connection points of the matching system.
- */
-
-
-
-
-
-
-const PORTK = {
-  hvs: { n: 'ХВС', col: '#4a8ef0', s: 'hvs' },
-  gvs: { n: 'ГВС', col: '#e8584f', s: 'gvs' },
-  k: { n: 'К1', col: '#a08060', s: 'k' },
-  heat: { n: 'Т1', col: '#d36ac9', s: 'ot' },
-  gas: { n: 'Газ', col: '#f2c94c' },
-  el: { n: '230 В', col: '#c97cf0' },
-  el3: { n: '380 В', col: '#ef4f4f' },
-  low: { n: 'СС', col: '#62c7f0' },
-  vent: { n: 'В', col: '#5b8def' },
-  drain: { n: 'Др', col: '#58b88f', s: 'k' }
-};
-/** Ports of an instance in the model: [{k, n, s, d, p, z, dir, inst}]. */
-function assetPortsOf(e) {
-  const a = ASSETS.get(e.asset);
-  if (!a || !a.ports || !a.ports.length) return [];
-  const r = e.rot || 0,
-    c = Math.cos(r),
-    s = Math.sin(r);
-  return a.ports.map(q => ({
-    k: q.k,
-    n: q.n || (PORTK[q.k] || {}).n || q.k,
-    s: (PORTK[q.k] || {}).s || null,
-    d: q.d || 0,
-    p: P(e.p.x + q.x * c - q.y * s, e.p.y + q.x * s + q.y * c),
-    z: (e.z || 0) + (q.z || 0),
-    dir: q.dir ? [q.dir[0] * c - q.dir[1] * s, q.dir[0] * s + q.dir[1] * c, q.dir[2]] : [0, 0, 0],
-    inst: e,
-    port: true
-  }));
-}
-/** Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and the plan snaps see them like the ports of catalogue instances. */
-const portHooks = { ext: [] };
-/** Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext`. */
-function allInstPorts() {
-  const out = [];
-  for (const e of S.ents) if (e.type === 'inst' && visible(e)) out.push(...assetPortsOf(e));
-  for (const f of portHooks.ext)
-    try {
-      out.push(...f());
-    } catch (err) {
-      console.warn('portHooks', err);
-    }
-  return out;
-}
-function drawInstPorts(e) {
-  const ps = assetPortsOf(e);
-  if (!ps.length) return;
-  ctx.save();
-  for (const q of ps) {
-    const K = PORTK[q.k] || { col: '#999', n: q.k };
-    const s = w2s(q.p);
-    ctx.fillStyle = K.col;
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, 4, 0, TAU);
-    ctx.fill();
-    ctx.stroke();
-    if (view.k > 0.08) {
-      ctx.font = `10px ${TFONT}`;
-      ctx.textAlign = 'left';
-      ctx.fillText(`${K.n}${q.d ? ' Ø' + q.d : ''} +${Math.round(q.z)}`, s.x + 6, s.y - 5);
-    }
-  }
-  ctx.restore();
-}
 
 // ===== blocks/electrical/lights.js =====
 /**
@@ -132160,7 +132349,7 @@ function openConverter(openId) {
  * tools/models.js from models/src (model.json of each model) — do not edit by hand. The geometry lives in the separate files
  * dist/models/<id>.kmb (blocks/catalog/model-lib.js loads them on first use).
  */
-/** @type {Array<{id:string,section:string,type:string,brand:string,series:string,art:string,name:string,def:boolean,file:string,bbox:number[],tris:number,parts:string[],legs?:object,profile?:object,embed?:{part:string,box:number[],depth:number},ports:object[]}>} */
+/** @type {Array<{id:string,section:string,type:string,brand:string,series:string,art:string,name:string,def:boolean,file:string,bbox:number[],tris:number,parts:string[],legs?:object,profile?:object,embed?:{part:string,box:number[],depth:number},meta?:object,ports:object[]}>} */
 const LIBMODELS = [
   {
     id: 'grohe-smartcontrol-3',
@@ -132181,6 +132370,3571 @@ const LIBMODELS = [
       depth: 101.5
     },
     ports: []
+  },
+  {
+    id: 'tece-704016',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '704016',
+    name: 'Пресс-втулка для труб PE-Xc и PE-MDXc 16',
+    def: false,
+    file: 'tece-704016.kmb',
+    bbox: [-11, -11, 0, 11, 11, 15.15],
+    tris: 862,
+    parts: ['body'],
+    meta: {
+      fit: 'sleeve',
+      mat: 'xc',
+      d: [16],
+      c: [0, 0, 0],
+      src: '704016 Пресс-втулка для труб PE-Xc и PE-MDXc 16'
+    },
+    ports: [
+      {
+        id: 'open',
+        s: '',
+        d: 16,
+        p: [0, 0, 15.17],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'открытый торец: сюда заходит труба'
+      }
+    ]
+  },
+  {
+    id: 'tece-704020',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '704020',
+    name: 'Пресс-втулка для труб PE-Xc и PE-MDXc 20',
+    def: false,
+    file: 'tece-704020.kmb',
+    bbox: [-13, -13, 0, 13, 13, 17.4],
+    tris: 864,
+    parts: ['body'],
+    meta: {
+      fit: 'sleeve',
+      mat: 'xc',
+      d: [20],
+      c: [0, 0, 0],
+      src: '704020 Пресс-втулка для труб PE-Xc и PE-MDXc 20'
+    },
+    ports: [
+      {
+        id: 'open',
+        s: '',
+        d: 20,
+        p: [0, 0, 17.42],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'открытый торец: сюда заходит труба'
+      }
+    ]
+  },
+  {
+    id: 'tece-704025',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '704025',
+    name: 'Пресс-втулка для труб PE-Xc и PE-MDXc 25',
+    def: false,
+    file: 'tece-704025.kmb',
+    bbox: [-16.45, -16.45, 0, 16.45, 16.45, 24.45],
+    tris: 864,
+    parts: ['body'],
+    meta: {
+      fit: 'sleeve',
+      mat: 'xc',
+      d: [25],
+      c: [0, 0, 0],
+      src: '704025 Пресс-втулка для труб PE-Xc и PE-MDXc 25'
+    },
+    ports: [
+      {
+        id: 'open',
+        s: '',
+        d: 25,
+        p: [0, 0, 24.44],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'открытый торец: сюда заходит труба'
+      }
+    ]
+  },
+  {
+    id: 'tece-713020',
+    section: 'plumbing',
+    type: 'mfend',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '713020',
+    name: 'Концовка разборная 20×3/4″ EK для PE-Xc и PE-MDXс',
+    def: false,
+    file: 'tece-713020.kmb',
+    bbox: [-15, -15, 0, 15, 15, 21.55],
+    tris: 12132,
+    parts: ['body'],
+    meta: {
+      d: 20,
+      pipe: 'x',
+      thread: '3/4″ EK',
+      pipeName: 'PE-Xc и PE-MDXс'
+    },
+    ports: [
+      {
+        id: 'in',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'гайка ¾″ EK (к коллектору)'
+      },
+      {
+        id: 'pipe',
+        s: '',
+        d: 20,
+        p: [0, 0, 21.6],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'tece-713316',
+    section: 'plumbing',
+    type: 'mfend',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '713316',
+    name: 'Концовка разборная 16×3/4″ EK для многослойных композитных труб',
+    def: false,
+    file: 'tece-713316.kmb',
+    bbox: [-15, -15, 0, 15, 15, 21.55],
+    tris: 12564,
+    parts: ['body'],
+    meta: {
+      d: 16,
+      pipe: 'ml',
+      thread: '3/4″ EK',
+      pipeName: 'многослойных композитных труб'
+    },
+    ports: [
+      {
+        id: 'in',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'гайка ¾″ EK (к коллектору)'
+      },
+      {
+        id: 'pipe',
+        s: '',
+        d: 16,
+        p: [0, 0, 21.6],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      }
+    ]
+  },
+  {
+    id: 'tece-713320',
+    section: 'plumbing',
+    type: 'mfend',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '713320',
+    name: 'Концовка разборная 20×3/4″ EK для многослойных композитных труб',
+    def: false,
+    file: 'tece-713320.kmb',
+    bbox: [-15, -15, 0, 15, 15, 21.55],
+    tris: 12132,
+    parts: ['body'],
+    meta: {
+      d: 20,
+      pipe: 'ml',
+      thread: '3/4″ EK',
+      pipeName: 'многослойных композитных труб'
+    },
+    ports: [
+      {
+        id: 'in',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'гайка ¾″ EK (к коллектору)'
+      },
+      {
+        id: 'pipe',
+        s: '',
+        d: 20,
+        p: [0, 0, 21.6],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'tece-713516',
+    section: 'plumbing',
+    type: 'mfend',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '713516',
+    name: 'Концовка разборная 16×3/4″ EK для PE-Xc и PE-MDXс',
+    def: true,
+    file: 'tece-713516.kmb',
+    bbox: [-15, -15, 0, 15, 15, 21.55],
+    tris: 12564,
+    parts: ['body'],
+    meta: {
+      d: 16,
+      pipe: 'x',
+      thread: '3/4″ EK',
+      pipeName: 'PE-Xc и PE-MDXс'
+    },
+    ports: [
+      {
+        id: 'in',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'гайка ¾″ EK (к коллектору)'
+      },
+      {
+        id: 'pipe',
+        s: '',
+        d: 16,
+        p: [0, 0, 21.6],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      }
+    ]
+  },
+  {
+    id: 'tece-714016',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '714016',
+    name: 'Монтажная трубка для радиатора 16х15х300мм конечная',
+    def: false,
+    file: 'tece-714016.kmb',
+    bbox: [-10.95, -94, -10.95, 11, 7.4, 285.7],
+    tris: 4028,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'pex',
+        s: '',
+        d: 16,
+        p: [0, -94, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'штуцер PEX Ø16'
+      },
+      {
+        id: 'cu',
+        s: '',
+        d: 15,
+        p: [0, 0, 285.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15 (в концовку 8740439)'
+      }
+    ]
+  },
+  {
+    id: 'tece-714020',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '714020',
+    name: 'Монтажная трубка для радиатора 20х15х300мм конечная',
+    def: false,
+    file: 'tece-714020.kmb',
+    bbox: [-13, -94, -13.05, 13.1, 7.4, 285.7],
+    tris: 3956,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'pex',
+        s: '',
+        d: 20,
+        p: [0, -94, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'штуцер PEX Ø20'
+      },
+      {
+        id: 'cu',
+        s: '',
+        d: 15,
+        p: [0, 0, 285.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15 (в концовку 8740439)'
+      }
+    ]
+  },
+  {
+    id: 'tece-714901',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '714901',
+    name: 'Байпас 16мм, нижнее подключение',
+    def: false,
+    file: 'tece-714901.kmb',
+    bbox: [-18.1, -33.15, 0, 305.5, 83.15, 44.8],
+    tris: 7612,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'pA',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'ниппель байпаса, подача'
+      },
+      {
+        id: 'pB',
+        s: '',
+        d: 16,
+        p: [0, 50, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'ниппель байпаса, обратка'
+      }
+    ]
+  },
+  {
+    id: 'tece-714905',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '714905',
+    name: 'Байпас 16мм, подключение «Из стены»',
+    def: false,
+    file: 'tece-714905.kmb',
+    bbox: [-18.1, -97.55, 0, 237.5, 147.55, 44.8],
+    tris: 8240,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'pA',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'ниппель байпаса, подача'
+      },
+      {
+        id: 'pB',
+        s: '',
+        d: 16,
+        p: [0, 50, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'ниппель байпаса, обратка'
+      }
+    ]
+  },
+  {
+    id: 'tece-714907',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '714907',
+    name: 'Узел подключения радиатора «Из стены», универс.труба 16',
+    def: false,
+    file: 'tece-714907.kmb',
+    bbox: [0, -95, -17.6, 518.15, 145, 227.6],
+    tris: 10666,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'eA',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'конец трубы Ø16, подача'
+      },
+      {
+        id: 'eB',
+        s: '',
+        d: 16,
+        p: [0, 50, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'конец трубы Ø16, обратка'
+      }
+    ]
+  },
+  {
+    id: 'tece-715016',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '715016',
+    name: 'Монтажная трубка для радиатора 16х15х300мм, проходная',
+    def: false,
+    file: 'tece-715016.kmb',
+    bbox: [-34.75, -33.2, -11.1, 34.75, 7.5, 289],
+    tris: 5428,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'pexA',
+        s: '',
+        d: 16,
+        p: [-34.8, -22.1, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'штуцер PEX Ø16, слева'
+      },
+      {
+        id: 'pexB',
+        s: '',
+        d: 16,
+        p: [34.7, -22.1, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'штуцер PEX Ø16, справа'
+      },
+      {
+        id: 'cu',
+        s: '',
+        d: 15,
+        p: [0, 0, 289],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15 (в концовку 8740439)'
+      }
+    ]
+  },
+  {
+    id: 'tece-715020',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '715020',
+    name: 'Монтажная трубка для радиатора 20х15х300мм, проходная',
+    def: false,
+    file: 'tece-715020.kmb',
+    bbox: [-37.05, -35.05, -13.05, 36.95, 7.6, 289],
+    tris: 5140,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'pexA',
+        s: '',
+        d: 20,
+        p: [-37.1, -22, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'штуцер PEX Ø20, слева'
+      },
+      {
+        id: 'pexB',
+        s: '',
+        d: 20,
+        p: [36.9, -22, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'штуцер PEX Ø20, справа'
+      },
+      {
+        id: 'cu',
+        s: '',
+        d: 15,
+        p: [0, 0, 289],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15 (в концовку 8740439)'
+      }
+    ]
+  },
+  {
+    id: 'tece-715222',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '715222',
+    name: 'Монтажная трубка для радиатора 25х15х300мм, проходная',
+    def: false,
+    file: 'tece-715222.kmb',
+    bbox: [-45, -38.4, -16.3, 44.8, 7.5, 289],
+    tris: 4764,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'pexA',
+        s: '',
+        d: 25,
+        p: [-45, -22.1, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'штуцер PEX Ø25, слева'
+      },
+      {
+        id: 'pexB',
+        s: '',
+        d: 25,
+        p: [44.8, -22.1, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'штуцер PEX Ø25, справа'
+      },
+      {
+        id: 'cu',
+        s: '',
+        d: 15,
+        p: [0, 0, 289],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15 (в концовку 8740439)'
+      }
+    ]
+  },
+  {
+    id: 'tece-718005',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '718005',
+    name: 'Направляющий уголок для трубы 14-16',
+    def: false,
+    file: 'tece-718005.kmb',
+    bbox: [-17.2, -30, -2.5, 95, 30.1, 121],
+    tris: 2579,
+    parts: ['body'],
+    meta: {
+      fit: 'guide',
+      d: [16],
+      c: [0, 0, 22.5],
+      bend: {
+        corner: [0, 0, 22.5],
+        legA: [1, 0, 0],
+        legB: [0, 0, 1],
+        aVert: false,
+        tipA: [95, 0, 22.5],
+        tipB: [0, 0, 121]
+      },
+      src: '718005 Направляющий уголок для трубы 14-16'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [95, 0, 22.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, горизонтальный выход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 121],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, вертикальный выход'
+      }
+    ]
+  },
+  {
+    id: 'tece-720528',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '720528',
+    name: 'Монтажная пластина для 2-х настенных уголков ½″',
+    def: false,
+    file: 'tece-720528.kmb',
+    bbox: [-195, -54, 0, 195, 0, 40],
+    tris: 5955,
+    parts: ['body'],
+    meta: {
+      fit: 'plate2',
+      thr: '1/2',
+      c: [0, 0, 0],
+      src: '720528 Монтажная пластина для 2-х настенных уголков 1_2_'
+    },
+    ports: []
+  },
+  {
+    id: 'tece-730010',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '730010',
+    name: 'Комплект патрубков 15x90° с напорным вентилем для подключения радиаторов, медь',
+    def: false,
+    file: 'tece-730010.kmb',
+    bbox: [0, -11.4, -11.4, 145, 61.4, 99.9],
+    tris: 2542,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'eA',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'накидная гайка ¾″, линия A'
+      },
+      {
+        id: 'eB',
+        s: '',
+        d: 20,
+        p: [0, 50, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'накидная гайка ¾″, линия B'
+      },
+      {
+        id: 'hA',
+        s: '',
+        d: 15,
+        p: [145, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15, прямой конец A'
+      },
+      {
+        id: 'hB',
+        s: '',
+        d: 15,
+        p: [145, 50, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15, прямой конец B'
+      },
+      {
+        id: 'vA',
+        s: '',
+        d: 15,
+        p: [20.5, 0, 99.9],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15, ответвление A'
+      },
+      {
+        id: 'vB',
+        s: '',
+        d: 15,
+        p: [20.5, 50, 99.9],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15, ответвление B'
+      }
+    ]
+  },
+  {
+    id: 'tece-730025',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '730025',
+    name: 'Компл. патрубков 15x90° для подключения радиаторов, медь',
+    def: false,
+    file: 'tece-730025.kmb',
+    bbox: [-7.35, -64.65, -7.5, 57.65, 7.85, 150],
+    tris: 3769,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'stubA',
+        s: '',
+        d: 15,
+        p: [0.2, -64.7, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15, короткий конец A'
+      },
+      {
+        id: 'stubB',
+        s: '',
+        d: 15,
+        p: [50.2, -64.7, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15, короткий конец B'
+      },
+      {
+        id: 'riserA',
+        s: '',
+        d: 15,
+        p: [0.2, 0.3, 150],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15, длинный конец A'
+      },
+      {
+        id: 'riserB',
+        s: '',
+        d: 15,
+        p: [50.2, 0.3, 150],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Cu Ø15, длинный конец B'
+      }
+    ]
+  },
+  {
+    id: 'tece-734516',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '734516',
+    name: 'Пресс-втулка для универсал. многослойной трубы 16',
+    def: false,
+    file: 'tece-734516.kmb',
+    bbox: [-11, -11, 0, 11, 11, 15.15],
+    tris: 790,
+    parts: ['body'],
+    meta: {
+      fit: 'sleeve',
+      mat: 'ml',
+      d: [16],
+      c: [0, 0, 0],
+      src: '734516 Пресс-втулка для универсал. многослойной трубы 16'
+    },
+    ports: [
+      {
+        id: 'open',
+        s: '',
+        d: 16,
+        p: [0, 0, 15.17],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'открытый торец: сюда заходит труба'
+      }
+    ]
+  },
+  {
+    id: 'tece-734520',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '734520',
+    name: 'Пресс-втулка для универсал. многослойной трубы 20',
+    def: false,
+    file: 'tece-734520.kmb',
+    bbox: [-13, -13, 0, 13, 13, 17.4],
+    tris: 792,
+    parts: ['body'],
+    meta: {
+      fit: 'sleeve',
+      mat: 'ml',
+      d: [20],
+      c: [0, 0, 0],
+      src: '734520 Пресс-втулка для универсал. многослойной трубы 20'
+    },
+    ports: [
+      {
+        id: 'open',
+        s: '',
+        d: 20,
+        p: [0, 0, 17.42],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'открытый торец: сюда заходит труба'
+      }
+    ]
+  },
+  {
+    id: 'tece-734525',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '734525',
+    name: 'Пресс-втулка для универсал. многослойной трубы 25',
+    def: false,
+    file: 'tece-734525.kmb',
+    bbox: [-16.45, -16.45, 0, 16.45, 16.45, 24.45],
+    tris: 792,
+    parts: ['body'],
+    meta: {
+      fit: 'sleeve',
+      mat: 'ml',
+      d: [25],
+      c: [0, 0, 0],
+      src: '734525 Пресс-втулка для универсал. многослойной трубы 25'
+    },
+    ports: [
+      {
+        id: 'open',
+        s: '',
+        d: 25,
+        p: [0, 0, 24.44],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'открытый торец: сюда заходит труба'
+      }
+    ]
+  },
+  {
+    id: 'tece-760016',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760016',
+    name: 'Тройник 90°, 16 х 16 х 16, латунь',
+    def: false,
+    file: 'tece-760016.kmb',
+    bbox: [-38, -10.95, -10.95, 38, 38, 10.95],
+    tris: 5576,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [16, 16, 16],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 22.8
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 22.8
+        },
+        {
+          id: 'c',
+          d: 16,
+          stop: 22.8
+        }
+      ],
+      src: '760016 Тройник 90__ 16 х 16 х 16_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [-38, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 38, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 16,
+        p: [38, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760020',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760020',
+    name: 'Тройник 90°, 20 х 20 х 20, латунь',
+    def: false,
+    file: 'tece-760020.kmb',
+    bbox: [-42, -13.05, -13.05, 42, 42, 13.05],
+    tris: 5296,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [20, 20, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 24.47
+        },
+        {
+          id: 'b',
+          d: 20,
+          stop: 24.47
+        },
+        {
+          id: 'c',
+          d: 20,
+          stop: 24.47
+        }
+      ],
+      src: '760020 Тройник 90__ 20 х 20 х 20_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [-42, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 42, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [42, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760025',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760025',
+    name: 'Тройник 90°, 25 х 25 х 25, латунь',
+    def: false,
+    file: 'tece-760025.kmb',
+    bbox: [-54, -16.3, -16.3, 54, 54, 16.3],
+    tris: 5016,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [25, 25, 25],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 29.7
+        },
+        {
+          id: 'b',
+          d: 25,
+          stop: 29.7
+        },
+        {
+          id: 'c',
+          d: 25,
+          stop: 29.7
+        }
+      ],
+      src: '760025 Тройник 90__ 25 х 25 х 25_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-54, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 54, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 25,
+        p: [54, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760504',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760504',
+    name: 'Тройник 90° редукционный 16 х 20 х 16, латунь',
+    def: false,
+    file: 'tece-760504.kmb',
+    bbox: [-40, -10.95, -13.05, 40, 40, 13.05],
+    tris: 5679,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [16, 20, 16],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 24.8
+        },
+        {
+          id: 'b',
+          d: 20,
+          stop: 22.47
+        },
+        {
+          id: 'c',
+          d: 16,
+          stop: 24.8
+        }
+      ],
+      src: '760504 Тройник 90_ редукционный 16 х 20 х 16_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [-40, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 40, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 16,
+        p: [40, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760508',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760508',
+    name: 'Тройник 90° редукционный 20 х 16 х 16, латунь',
+    def: false,
+    file: 'tece-760508.kmb',
+    bbox: [-39, -13.05, -13.05, 39, 40, 13.05],
+    tris: 5528,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [20, 16, 16],
+      c: [1, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 22.47
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 24.8
+        },
+        {
+          id: 'c',
+          d: 16,
+          stop: 22.8
+        }
+      ],
+      src: '760508 Тройник 90_ редукционный 20 х 16 х 16_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [-39, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [1, 40, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 16,
+        p: [39, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760509',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760509',
+    name: 'Тройник 90° редукционный 20 х 16 х 20, латунь',
+    def: false,
+    file: 'tece-760509.kmb',
+    bbox: [-40, -13.05, -13.05, 40, 40, 13.05],
+    tris: 5376,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [20, 16, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 22.47
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 24.8
+        },
+        {
+          id: 'c',
+          d: 20,
+          stop: 22.47
+        }
+      ],
+      src: '760509 Тройник 90_ редукционный 20 х 16 х 20_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [-40, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 40, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [40, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760511',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760511',
+    name: 'Тройник 90° редукционный 20 х 20 х 16, латунь',
+    def: false,
+    file: 'tece-760511.kmb',
+    bbox: [-41, -13.05, -13.05, 41, 42, 13.05],
+    tris: 5424,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [20, 20, 16],
+      c: [1, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 24.47
+        },
+        {
+          id: 'b',
+          d: 20,
+          stop: 24.47
+        },
+        {
+          id: 'c',
+          d: 16,
+          stop: 24.8
+        }
+      ],
+      src: '760511 Тройник 90_ редукционный 20 х 20 х 16_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [-41, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [1, 42, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 16,
+        p: [41, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760514',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760514',
+    name: 'Тройник 90° редукционный 25 х 16 х 25, латунь',
+    def: false,
+    file: 'tece-760514.kmb',
+    bbox: [-48, -16.3, -16.3, 48, 43, 16.3],
+    tris: 4970,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [25, 16, 25],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 23.7
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 27.8
+        },
+        {
+          id: 'c',
+          d: 25,
+          stop: 23.7
+        }
+      ],
+      src: '760514 Тройник 90_ редукционный 25 х 16 х 25_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-48, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 43, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 25,
+        p: [48, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760515',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760515',
+    name: 'Тройник 90° редукционный 25 х 20 х 25, латунь',
+    def: false,
+    file: 'tece-760515.kmb',
+    bbox: [-50, -16.3, -16.3, 50, 46, 16.3],
+    tris: 4866,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [25, 20, 25],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 25.7
+        },
+        {
+          id: 'b',
+          d: 20,
+          stop: 28.47
+        },
+        {
+          id: 'c',
+          d: 25,
+          stop: 25.7
+        }
+      ],
+      src: '760515 Тройник 90_ редукционный 25 х 20 х 25_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-50, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 46, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 25,
+        p: [50, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760516',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760516',
+    name: 'Тройник 90° редукционный 25 х 16 х 16, латунь',
+    def: false,
+    file: 'tece-760516.kmb',
+    bbox: [-43, -16.3, -16.3, 43, 43, 16.3],
+    tris: 5277,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [25, 16, 16],
+      c: [5, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 23.7
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 27.8
+        },
+        {
+          id: 'c',
+          d: 16,
+          stop: 22.8
+        }
+      ],
+      src: '760516 Тройник 90_ редукционный 25 х 16 х 16_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-43, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [5, 43, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 16,
+        p: [43, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760521',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760521',
+    name: 'Тройник 90° редукционный 20 х 25 х 20, латунь',
+    def: false,
+    file: 'tece-760521.kmb',
+    bbox: [-46, -13.05, -16.3, 46, 50, 16.3],
+    tris: 5323,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [20, 25, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 28.47
+        },
+        {
+          id: 'b',
+          d: 25,
+          stop: 25.7
+        },
+        {
+          id: 'c',
+          d: 20,
+          stop: 28.47
+        }
+      ],
+      src: '760521 Тройник 90_ редукционный 20 х 25 х 20_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [-46, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 50, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [46, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760522',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760522',
+    name: 'Тройник 90° редукционный 25 х 20 х 20, латунь',
+    def: false,
+    file: 'tece-760522.kmb',
+    bbox: [-46, -16.3, -16.3, 46, 46, 16.3],
+    tris: 5118,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [25, 20, 20],
+      c: [4, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 25.7
+        },
+        {
+          id: 'b',
+          d: 20,
+          stop: 28.47
+        },
+        {
+          id: 'c',
+          d: 20,
+          stop: 24.47
+        }
+      ],
+      src: '760522 Тройник 90_ редукционный 25 х 20 х 20_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-46, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [4, 46, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [46, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-760544',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '760544',
+    name: 'Тройник 90° редукционный 25 х 16 х 20, латунь',
+    def: false,
+    file: 'tece-760544.kmb',
+    bbox: [-44, -16.3, -16.3, 44, 43, 16.3],
+    tris: 5181,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      d: [25, 16, 20],
+      c: [4, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 23.7
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 27.8
+        },
+        {
+          id: 'c',
+          d: 20,
+          stop: 22.47
+        }
+      ],
+      src: '760544 Тройник 90_ редукционный 25 х 16 х 20_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-44, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25, проход'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [4, 43, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16, ответвление'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [44, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20, проход'
+      }
+    ]
+  },
+  {
+    id: 'tece-763616',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '763616',
+    name: 'Соединение прямое с накидной гайкой, Евроконус, 16 х ¾″, латунь',
+    def: false,
+    file: 'tece-763616.kmb',
+    bbox: [0, -14.85, -17.15, 39.3, 14.85, 17.15],
+    tris: 5088,
+    parts: ['body'],
+    meta: {
+      fit: 'euro',
+      d: [16],
+      thr: '3/4',
+      c: [15.2, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 0
+        }
+      ],
+      src: '763616 Соединение прямое с накидной гайкой_ Евроконус_ 16 х 3_4__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [39.3, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ¾″'
+      }
+    ]
+  },
+  {
+    id: 'tece-763620',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '763620',
+    name: 'Соединение прямое с накидной гайкой, Евроконус, 20 х ¾″, латунь',
+    def: false,
+    file: 'tece-763620.kmb',
+    bbox: [0, -14.85, -17.15, 43.6, 14.85, 17.15],
+    tris: 4944,
+    parts: ['body'],
+    meta: {
+      fit: 'euro',
+      d: [20],
+      thr: '3/4',
+      c: [17.53, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 0
+        }
+      ],
+      src: '763620 Соединение прямое с накидной гайкой_ Евроконус_ 20 х 3_4__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [43.6, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ¾″'
+      }
+    ]
+  },
+  {
+    id: 'tece-765002',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '765002',
+    name: 'Соединение прямое с внутренней резьбой, 16 х ½″, латунь',
+    def: false,
+    file: 'tece-765002.kmb',
+    bbox: [0, -13.5, -15, 42.9, 13.5, 15],
+    tris: 3792,
+    parts: ['body'],
+    meta: {
+      fit: 'thrf',
+      d: [16],
+      thr: '1/2',
+      c: [15.2, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 0
+        }
+      ],
+      src: '765002 Соединение прямое с внутренней резьбой_ 16 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [42.9, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-765003',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '765003',
+    name: 'Соединение прямое с внутренней резьбой, 20 х ½″, латунь',
+    def: false,
+    file: 'tece-765003.kmb',
+    bbox: [0, -13.5, -15, 45.2, 13.5, 15],
+    tris: 3648,
+    parts: ['body'],
+    meta: {
+      fit: 'thrf',
+      d: [20],
+      thr: '1/2',
+      c: [17.53, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 0
+        }
+      ],
+      src: '765003 Соединение прямое с внутренней резьбой_ 20 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [45.2, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-765502',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '765502',
+    name: 'Соединение прямое с ниппелем 16 х ½″, латунь',
+    def: false,
+    file: 'tece-765502.kmb',
+    bbox: [0, -10.95, -10.95, 45.9, 10.95, 10.95],
+    tris: 4368,
+    parts: ['body'],
+    meta: {
+      fit: 'thrm',
+      d: [16],
+      thr: '1/2',
+      c: [15.2, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 0
+        }
+      ],
+      src: '765502 Соединение прямое с ниппелем 16 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [45.9, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-765503',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '765503',
+    name: 'Соединение прямое с ниппелем 20 х ½″, латунь',
+    def: false,
+    file: 'tece-765503.kmb',
+    bbox: [0, -13.05, -13.05, 48, 13.05, 13.05],
+    tris: 4224,
+    parts: ['body'],
+    meta: {
+      fit: 'thrm',
+      d: [20],
+      thr: '1/2',
+      c: [17.53, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 0
+        }
+      ],
+      src: '765503 Соединение прямое с ниппелем 20 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [48, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-766016',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '766016',
+    name: 'Соединение труба-труба 16/16, латунь',
+    def: false,
+    file: 'tece-766016.kmb',
+    bbox: [0, -10.95, -10.95, 43.5, 10.95, 10.95],
+    tris: 4176,
+    parts: ['body'],
+    meta: {
+      fit: 'coupling',
+      d: [16, 16],
+      c: [21.75, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 6.55
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 6.55
+        }
+      ],
+      src: '766016 Соединение труба-труба 16_16_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [43.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      }
+    ]
+  },
+  {
+    id: 'tece-766020',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '766020',
+    name: 'Соединение труба-труба 20/20, латунь',
+    def: false,
+    file: 'tece-766020.kmb',
+    bbox: [0, -13.05, -13.05, 48.1, 13.05, 13.05],
+    tris: 3888,
+    parts: ['body'],
+    meta: {
+      fit: 'coupling',
+      d: [20, 20],
+      c: [24.05, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 6.52
+        },
+        {
+          id: 'b',
+          d: 20,
+          stop: 6.52
+        }
+      ],
+      src: '766020 Соединение труба-труба 20_20_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [48.1, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'tece-766025',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '766025',
+    name: 'Соединение труба-труба 25/25, латунь',
+    def: false,
+    file: 'tece-766025.kmb',
+    bbox: [0, -16.3, -16.3, 63.9, 16.3, 16.3],
+    tris: 3600,
+    parts: ['body'],
+    meta: {
+      fit: 'coupling',
+      d: [25, 25],
+      c: [31.95, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 7.65
+        },
+        {
+          id: 'b',
+          d: 25,
+          stop: 7.65
+        }
+      ],
+      src: '766025 Соединение труба-труба 25_25_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [63.9, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'tece-766503',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '766503',
+    name: 'Соединение труба-труба редукционное, 20 х 16, латунь',
+    def: false,
+    file: 'tece-766503.kmb',
+    bbox: [0, -13.05, -13.05, 45.6, 13.05, 13.05],
+    tris: 3888,
+    parts: ['body'],
+    meta: {
+      fit: 'reducer',
+      d: [20, 16],
+      c: [23.96, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 6.43
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 6.43
+        }
+      ],
+      src: '766503 Соединение труба-труба редукционное_ 20 х 16_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [45.6, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      }
+    ]
+  },
+  {
+    id: 'tece-766504',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '766504',
+    name: 'Соединение труба-труба редукционное, 25 х 16, латунь',
+    def: false,
+    file: 'tece-766504.kmb',
+    bbox: [0, -16.3, -16.3, 53.8, 16.3, 16.3],
+    tris: 3744,
+    parts: ['body'],
+    meta: {
+      fit: 'reducer',
+      d: [25, 16],
+      c: [31.45, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 7.15
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 7.15
+        }
+      ],
+      src: '766504 Соединение труба-труба редукционное_ 25 х 16_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [53.8, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      }
+    ]
+  },
+  {
+    id: 'tece-766505',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '766505',
+    name: 'Соединение труба-труба редукционное, 25 х 20, латунь',
+    def: false,
+    file: 'tece-766505.kmb',
+    bbox: [0, -16.3, -16.3, 55.9, 16.3, 16.3],
+    tris: 3600,
+    parts: ['body'],
+    meta: {
+      fit: 'reducer',
+      d: [25, 20],
+      c: [31.33, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 7.03
+        },
+        {
+          id: 'b',
+          d: 20,
+          stop: 7.03
+        }
+      ],
+      src: '766505 Соединение труба-труба редукционное_ 25 х 20_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [55.9, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'tece-767016',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '767016',
+    name: 'Уголок соединительный 90° 16/16, латунь',
+    def: false,
+    file: 'tece-767016.kmb',
+    bbox: [0, -10.95, -10.95, 48.95, 38, 10.95],
+    tris: 5883,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      d: [16, 16],
+      c: [38, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 22.8
+        },
+        {
+          id: 'b',
+          d: 16,
+          stop: 22.8
+        }
+      ],
+      src: '767016 Уголок соединительный 90_ 16_16_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [38, 38, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      }
+    ]
+  },
+  {
+    id: 'tece-767020',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '767020',
+    name: 'Уголок соединительный 90° 20/20, латунь',
+    def: false,
+    file: 'tece-767020.kmb',
+    bbox: [0, -13.05, -13.05, 55.05, 42, 13.05],
+    tris: 5773,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      d: [20, 20],
+      c: [42, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 24.47
+        },
+        {
+          id: 'b',
+          d: 20,
+          stop: 24.47
+        }
+      ],
+      src: '767020 Уголок соединительный 90_ 20_20_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [42, 42, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'tece-767025',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '767025',
+    name: 'Уголок соединительный 90° 25/25, латунь',
+    def: false,
+    file: 'tece-767025.kmb',
+    bbox: [0, -16.3, -16.3, 70.3, 54, 16.3],
+    tris: 5403,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      d: [25, 25],
+      c: [54, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 29.7
+        },
+        {
+          id: 'b',
+          d: 25,
+          stop: 29.7
+        }
+      ],
+      src: '767025 Уголок соединительный 90_ 25_25_ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [54, 54, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'tece-767572',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '767572',
+    name: 'Соединение прямое с накидной гайкой 20 х ¾″, латунь',
+    def: false,
+    file: 'tece-767572.kmb',
+    bbox: [0, -14.55, -16.1, 45, 14.55, 16.1],
+    tris: 3838,
+    parts: ['body'],
+    meta: {
+      fit: 'nut',
+      d: [20],
+      thr: '3/4',
+      c: [17.53, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 0
+        }
+      ],
+      src: '767572 Соединение прямое с накидной гайкой 20 х 3_4__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [45, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ¾″'
+      }
+    ]
+  },
+  {
+    id: 'tece-767578',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '767578',
+    name: 'Соединение прямое с накидной гайкой 16 х ½″, латунь',
+    def: false,
+    file: 'tece-767578.kmb',
+    bbox: [0, -11.95, -13.65, 42.8, 11.95, 13.65],
+    tris: 3936,
+    parts: ['body'],
+    meta: {
+      fit: 'nut',
+      d: [16],
+      thr: '1/2',
+      c: [15.2, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 0
+        }
+      ],
+      src: '767578 Соединение прямое с накидной гайкой 16 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [42.78, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-768516',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768516',
+    name: 'Уголок с настенным креплением 16 х ½″, латунь',
+    def: false,
+    file: 'tece-768516.kmb',
+    bbox: [0, -15, -25.7, 66.7, 27, 25.7],
+    tris: 6501,
+    parts: ['body'],
+    meta: {
+      fit: 'walle',
+      d: [16],
+      thr: '1/2',
+      c: [41, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 25.8
+        }
+      ],
+      src: '768516 Уголок с настенным креплением 16 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [41, 27, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-768520',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768520',
+    name: 'Уголок с настенным креплением 20 х ½″, латунь',
+    def: false,
+    file: 'tece-768520.kmb',
+    bbox: [0, -15, -25.7, 68.7, 27, 25.7],
+    tris: 6382,
+    parts: ['body'],
+    meta: {
+      fit: 'walle',
+      d: [20],
+      thr: '1/2',
+      c: [43, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 25.47
+        }
+      ],
+      src: '768520 Уголок с настенным креплением 20 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [43, 27, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-768525',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768525',
+    name: 'Уголок с настенным креплением 20 х ¾″, латунь',
+    def: false,
+    file: 'tece-768525.kmb',
+    bbox: [0, -15, -25.7, 71.7, 31, 25.7],
+    tris: 6528,
+    parts: ['body'],
+    meta: {
+      fit: 'walle',
+      d: [20],
+      thr: '3/4',
+      c: [46, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 28.47
+        }
+      ],
+      src: '768525 Уголок с настенным креплением 20 х 3_4__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [46, 31, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ¾″'
+      }
+    ]
+  },
+  {
+    id: 'tece-768526',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768526',
+    name: 'Уголок с настенным креплением 25 х ¾″, латунь',
+    def: false,
+    file: 'tece-768526.kmb',
+    bbox: [0, -18, -25.7, 79.7, 28, 25.7],
+    tris: 6378,
+    parts: ['body'],
+    meta: {
+      fit: 'walle',
+      d: [25],
+      thr: '3/4',
+      c: [54, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 29.7
+        }
+      ],
+      src: '768526 Уголок с настенным креплением 25 х 3_4__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [54, 28, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ¾″'
+      }
+    ]
+  },
+  {
+    id: 'tece-77220035',
+    section: 'plumbing',
+    type: 'mfspl',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '77220035',
+    name: 'Разветвитель контуров 3/4″ EK',
+    def: true,
+    file: 'tece-77220035.kmb',
+    bbox: [-32.7, -14.9, 0, 32.7, 14.9, 56.75],
+    tris: 8667,
+    parts: ['body'],
+    meta: {
+      branches: 2,
+      pitch: 38.8,
+      thread: '3/4″ EK'
+    },
+    ports: [
+      {
+        id: 'in',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'вход ¾″ EK (гайка)'
+      },
+      {
+        id: 'outA',
+        s: '',
+        d: 20,
+        p: [-19.4, 0, 56.74],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'выход 1, наружная резьба ¾″'
+      },
+      {
+        id: 'outB',
+        s: '',
+        d: 20,
+        p: [19.4, 0, 56.74],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'выход 2, наружная резьба ¾″'
+      }
+    ]
+  },
+  {
+    id: 'tece-77352001',
+    section: 'plumbing',
+    type: 'mfcab',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '77352001',
+    name: 'Шкаф коллекторный TECEfloor 125×500×618 — наружный',
+    def: true,
+    file: 'tece-77352001.kmb',
+    bbox: [-249, 0, 0, 249, 129.8, 620],
+    tris: 5768,
+    parts: ['door', 'body'],
+    meta: {
+      w: 500,
+      h: 618,
+      d: 125,
+      outer: true
+    },
+    ports: []
+  },
+  {
+    id: 'tece-77352002',
+    section: 'plumbing',
+    type: 'mfcab',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '77352002',
+    name: 'Шкаф коллекторный TECEfloor 125×730×618 — наружный',
+    def: false,
+    file: 'tece-77352002.kmb',
+    bbox: [-364, 0, 0, 364, 129.8, 620],
+    tris: 5772,
+    parts: ['door', 'body'],
+    meta: {
+      w: 730,
+      h: 618,
+      d: 125,
+      outer: true
+    },
+    ports: []
+  },
+  {
+    id: 'tece-77352003',
+    section: 'plumbing',
+    type: 'mfcab',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '77352003',
+    name: 'Шкаф коллекторный TECEfloor 125×880×618 — наружный',
+    def: false,
+    file: 'tece-77352003.kmb',
+    bbox: [-439, 0, 0, 439, 129.8, 620],
+    tris: 5768,
+    parts: ['door', 'body'],
+    meta: {
+      w: 880,
+      h: 618,
+      d: 125,
+      outer: true
+    },
+    ports: []
+  },
+  {
+    id: 'tece-77352004',
+    section: 'plumbing',
+    type: 'mfcab',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '77352004',
+    name: 'Шкаф коллекторный TECEfloor 125×1030×618 — наружный',
+    def: false,
+    file: 'tece-77352004.kmb',
+    bbox: [-514, 0, 0, 514, 129.8, 620],
+    tris: 5766,
+    parts: ['door', 'body'],
+    meta: {
+      w: 1030,
+      h: 618,
+      d: 125,
+      outer: true
+    },
+    ports: []
+  },
+  {
+    id: 'tece-77381002',
+    section: 'plumbing',
+    type: 'mfgrp',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '77381002',
+    name: '3/4″×1″ Группа подключения коллектора, угловая',
+    def: true,
+    file: 'tece-77381002.kmb',
+    bbox: [-28.6, -19.7, 0, 99.5, 169.4, 79.8],
+    tris: 11004,
+    parts: ['ret', 'sup'],
+    meta: {
+      nut: '3/4″',
+      thread: '1″',
+      armZ: 34.25,
+      pitch: 149.7,
+      sup: 'sup',
+      ret: 'ret'
+    },
+    ports: [
+      {
+        id: 'retIn',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'вход обратки (гайка)'
+      },
+      {
+        id: 'retOut',
+        s: '',
+        d: 25,
+        p: [99.5, 0, 34.25],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'выход обратки (наружная резьба 1″)'
+      },
+      {
+        id: 'supIn',
+        s: '',
+        d: 20,
+        p: [0, 149.7, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'вход подачи (гайка)'
+      },
+      {
+        id: 'supOut',
+        s: '',
+        d: 25,
+        p: [47.3, 149.7, 34.25],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'выход подачи (наружная резьба 1″)'
+      }
+    ]
+  },
+  {
+    id: 'tece-77381009',
+    section: 'plumbing',
+    type: 'mfgrp',
+    brand: 'TECE',
+    series: 'TECEfloor',
+    art: '77381009',
+    name: '1″×1″ Группа подключения коллектора, угловая',
+    def: false,
+    file: 'tece-77381009.kmb',
+    bbox: [-35.4, -21.1, 0, 110.45, 170.8, 90.65],
+    tris: 11032,
+    parts: ['ret', 'sup'],
+    meta: {
+      nut: '1″',
+      thread: '1″',
+      armZ: 40,
+      pitch: 149.7,
+      sup: 'sup',
+      ret: 'ret'
+    },
+    ports: [
+      {
+        id: 'retIn',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'вход обратки (гайка)'
+      },
+      {
+        id: 'retOut',
+        s: '',
+        d: 25,
+        p: [110.5, 0, 40],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'выход обратки (наружная резьба 1″)'
+      },
+      {
+        id: 'supIn',
+        s: '',
+        d: 25,
+        p: [0, 149.7, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'вход подачи (гайка)'
+      },
+      {
+        id: 'supOut',
+        s: '',
+        d: 25,
+        p: [46.6, 149.7, 40],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'выход подачи (наружная резьба 1″)'
+      }
+    ]
+  },
+  {
+    id: 'tece-77910010',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '77910010',
+    name: 'Фиксатор поворота трубы, 16мм',
+    def: false,
+    file: 'tece-77910010.kmb',
+    bbox: [-12.2, 0, -12.2, 110, 122.2, 12.2],
+    tris: 1587,
+    parts: ['body'],
+    meta: {
+      fit: 'fixator',
+      d: [16],
+      c: [0, 110, 0],
+      bend: {
+        corner: [0, 110, 0],
+        legA: [0, -1, 0],
+        legB: [1, 0, 0],
+        aVert: true,
+        R: 96,
+        w: 12.2
+      },
+      src: '77910010 Фиксатор поворота трубы_ 16мм'
+    },
+    ports: []
+  },
+  {
+    id: 'tece-77910011',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '77910011',
+    name: 'Фиксатор поворота трубы, 20мм',
+    def: false,
+    file: 'tece-77910011.kmb',
+    bbox: [-15.05, 0, -15.05, 135.9, 150.95, 15.05],
+    tris: 1588,
+    parts: ['body'],
+    meta: {
+      fit: 'fixator',
+      d: [20],
+      c: [0, 135.88, 0],
+      bend: {
+        corner: [0, 135.88, 0],
+        legA: [0, -1, 0],
+        legB: [1, 0, 0],
+        aVert: true,
+        R: 120,
+        w: 15.07
+      },
+      src: '77910011 Фиксатор поворота трубы_ 20мм'
+    },
+    ports: []
+  },
+  {
+    id: 'tece-8740430',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '8740430',
+    name: 'Термостат с резьбой M30×1,5 белый',
+    def: false,
+    file: 'tece-8740430.kmb',
+    bbox: [-24.65, -27.6, 0, 24.65, 24.7, 81.1],
+    tris: 9827,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 30,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'M30×1,5'
+      }
+    ]
+  },
+  {
+    id: 'tece-8740431',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '8740431',
+    name: 'Термостатический вентиль 1/2″ ВР-НР, проходной под термостат',
+    def: false,
+    file: 'tece-8740431.kmb',
+    bbox: [-16.4, -14.95, 0, 35.95, 14.95, 94.3],
+    tris: 6214,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'in',
+        s: '',
+        d: 15,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'вход ВР ½″'
+      },
+      {
+        id: 'out',
+        s: '',
+        d: 15,
+        p: [0, 0, 81],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'выход НР ½″'
+      },
+      {
+        id: 'head',
+        s: '',
+        d: 30,
+        p: [19.3, 0, 34.2],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'посадка термоголовки M30×1,5'
+      }
+    ]
+  },
+  {
+    id: 'tece-8740432',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '8740432',
+    name: 'Термостатический вентиль 1/2″ ВР-НР, угловой под термостат',
+    def: false,
+    file: 'tece-8740432.kmb',
+    bbox: [-14.9, -14.95, 0, 57.55, 14.95, 58.8],
+    tris: 6254,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'in',
+        s: '',
+        d: 15,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'вход ВР ½″'
+      },
+      {
+        id: 'out',
+        s: '',
+        d: 15,
+        p: [44.2, 0, 26.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'выход НР ½″'
+      },
+      {
+        id: 'head',
+        s: '',
+        d: 30,
+        p: [0, 0, 42.1],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'посадка термоголовки M30×1,5'
+      }
+    ]
+  },
+  {
+    id: 'tece-8740433',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '8740433',
+    name: 'Вентиль обратный 1/2″ ВР-НР, проходной',
+    def: false,
+    file: 'tece-8740433.kmb',
+    bbox: [-16.4, -14.95, 0, 24.55, 14.95, 67.9],
+    tris: 5550,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'in',
+        s: '',
+        d: 15,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'вход ВР ½″'
+      },
+      {
+        id: 'out',
+        s: '',
+        d: 15,
+        p: [0, 0, 54.6],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'выход НР ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-8740434',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '8740434',
+    name: 'Вентиль обратный 1/2″ ВР-НР, угловой',
+    def: false,
+    file: 'tece-8740434.kmb',
+    bbox: [-14.4, -14.95, 0.15, 50.2, 14.95, 40.1],
+    tris: 5630,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'in',
+        s: '',
+        d: 15,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'вход ВР ½″'
+      },
+      {
+        id: 'out',
+        s: '',
+        d: 15,
+        p: [36.9, 0, 22.4],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'выход НР ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-8740435',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '8740435',
+    name: 'Узел проходной 3/4″ EK, нижнее подключение радиаторов',
+    def: false,
+    file: 'tece-8740435.kmb',
+    bbox: [-39.9, -18.8, -20.65, 39.9, 16.5, 34.45],
+    tris: 11785,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'rA',
+        s: '',
+        d: 15,
+        p: [-25, 0, 31],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'к радиатору, A'
+      },
+      {
+        id: 'rB',
+        s: '',
+        d: 15,
+        p: [25, 0, 31],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'к радиатору, B'
+      },
+      {
+        id: 'pA',
+        s: '',
+        d: 20,
+        p: [-25, 0, -14],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'к трубе ¾″ EK, A'
+      },
+      {
+        id: 'pB',
+        s: '',
+        d: 20,
+        p: [25, 0, -14],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'к трубе ¾″ EK, B'
+      }
+    ]
+  },
+  {
+    id: 'tece-8740436',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '8740436',
+    name: 'Узел угловой 3/4″ EK, нижнее подключение радиаторов',
+    def: false,
+    file: 'tece-8740436.kmb',
+    bbox: [-39.9, -18.8, -13, 39.9, 21.2, 44],
+    tris: 16608,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'rA',
+        s: '',
+        d: 15,
+        p: [-25, 0, 36],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'к радиатору, A'
+      },
+      {
+        id: 'rB',
+        s: '',
+        d: 15,
+        p: [25, 0, 36],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'к радиатору, B'
+      },
+      {
+        id: 'pA',
+        s: '',
+        d: 20,
+        p: [-25, 17.5, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'к трубе ¾″ EK, A'
+      },
+      {
+        id: 'pB',
+        s: '',
+        d: 20,
+        p: [25, 17.5, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'к трубе ¾″ EK, B'
+      }
+    ]
+  },
+  {
+    id: 'tece-8740439',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '8740439',
+    name: 'Концовка разборная 15x3/4″ EK',
+    def: false,
+    file: 'tece-8740439.kmb',
+    bbox: [-15, -15, 0, 15, 15, 23.2],
+    tris: 2256,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'eu',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'накидная гайка ¾″ EK'
+      },
+      {
+        id: 'pipe',
+        s: '',
+        d: 15,
+        p: [0, 0, 23.2],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'вход трубы Cu Ø15'
+      }
+    ]
+  },
+  {
+    id: 'tece-8740440',
+    section: 'heating',
+    type: 'radconn',
+    brand: 'TECE',
+    series: 'Подключение радиаторов',
+    art: '8740440',
+    name: 'Ниппель редукционный 1/2″x3/4″ EK',
+    def: false,
+    file: 'tece-8740440.kmb',
+    bbox: [-14.5, -13.3, 0, 14.5, 13.3, 28.2],
+    tris: 4848,
+    parts: ['body'],
+    ports: [
+      {
+        id: 'r',
+        s: '',
+        d: 15,
+        p: [0, 0, 22.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'НР ½″'
+      },
+      {
+        id: 'eu',
+        s: '',
+        d: 20,
+        p: [0, 0, 10],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'НР ¾″ EK'
+      }
+    ]
   },
   {
     id: 'tece-9000000',
@@ -139002,6 +142756,294 @@ function hiddenDoorFor(o, side = 1) {
     }
   };
   return { e, zone };
+}
+
+// ===== blocks/heating/rad-hookup.js =====
+/**
+ * blocks/heating/rad-hookup
+ *
+ * Hook-up fittings of a radiator from the models of TECE (section «heating», type «radconn» of the model library): the schemes of
+ * the connection (side valves, bottom unit, mounting tubes, copper kits, «from the wall» assembly, bypass), the layout of the
+ * fittings by the connection ports of their models (each part is mated with the previous one: the ports coincide, the directions
+ * are opposite), the connection points T1 / T2 of the radiator, the 3D build from the models and the specification rows.
+ * Everything is computed in the local frame of the radiator (x along the wall, y into the room, z up) from the records of the
+ * database (no geometry needed); the geometry is loaded only for the 3D build, until then the caller draws the factory valves.
+ */
+
+
+/** Schemes of the hook-up: arm — valves / unit, inl — direction of the inlet of the fitting (h: toward the wall, v: down), run — what is between the fitting and the pipe. */
+const HOOKS = {
+  vw: { conn: ['side', 'diag'], arm: 'valves', inl: 'h', run: 'direct', n: 'Вентили, подвод из стены' },
+  vf: { conn: ['side', 'diag'], arm: 'valves', inl: 'v', run: 'direct', n: 'Вентили, подвод из пола' },
+  vt: { conn: ['side'], arm: 'valves', inl: 'v', run: 'end', n: 'Вентили + монтажные трубки конечные (из пола)' },
+  vp: { conn: ['side'], arm: 'valves', inl: 'v', run: 'thru', n: 'Вентили + монтажные трубки проходные (из пола)' },
+  bvf: { conn: ['bottom'], arm: 'valves', inl: 'v', run: 'direct', n: 'Два вентиля проходных, подвод из пола' },
+  bvw: { conn: ['bottom'], arm: 'valves', inl: 'h', run: 'direct', n: 'Два вентиля угловых, подвод из стены' },
+  bu: { conn: ['bottom'], arm: 'unit', inl: 'v', run: 'direct', n: 'Узел проходной 8740435, подвод из пола' },
+  bw: { conn: ['bottom'], arm: 'unit', inl: 'h', run: 'direct', n: 'Узел угловой 8740436, подвод из стены' },
+  bc: { conn: ['bottom'], arm: 'unit', inl: 'v', run: 'cu', n: 'Узел проходной + патрубки медные 730025' },
+  bcv: {
+    conn: ['bottom'],
+    arm: 'unit',
+    inl: 'v',
+    run: 'cuv',
+    n: 'Узел проходной + патрубки 730010 с напорным вентилем'
+  },
+  bh: { conn: ['bottom'], arm: 'unit', inl: 'h', run: 'hair', n: 'Узел угловой + узел «Из стены» 714907' }
+};
+const HK_WALL = [0, -1, 0],
+  HK_ROOM = [0, 1, 0],
+  HK_DOWN = [0, 0, -1],
+  HK_UP = [0, 0, 1];
+/** Vector minus. */
+const hkNeg = a => a.map(x => -x);
+/** Dot product of 3-vectors. */
+const hkDot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** Difference of 3-vectors. */
+const hkSub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+/** Sum of 3-vectors. */
+const hkAdd3 = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+/** 3-vector times a number. */
+const hkMul3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+/** Cross product of 3-vectors. */
+const hkCross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** Unit vector (a zero vector stays zero). */
+const hkUnit3 = a => {
+  const l = Math.hypot(a[0], a[1], a[2]) || 1;
+  return [a[0] / l, a[1] / l, a[2] / l];
+};
+/** Right-handed orthonormal basis: the first axis is a, the second lies in the plane of a and b (any perpendicular when b is parallel to a or missing). */
+function hkBasis(a, b) {
+  const e1 = hkUnit3(a);
+  let t = b ? hkSub3(b, hkMul3(e1, hkDot3(b, e1))) : [0, 0, 0];
+  if (Math.hypot(...t) < 1e-6) {
+    t = Math.abs(e1[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    t = hkSub3(t, hkMul3(e1, hkDot3(t, e1)));
+  }
+  const e2 = hkUnit3(t);
+  return [e1, e2, hkCross3(e1, e2)];
+}
+/** Rotation (3 rows) taking the model vector m1 exactly to w1 and m2 as close as possible to w2. */
+function hkRot(m1, w1, m2, w2) {
+  const E = hkBasis(m1, m2),
+    F = hkBasis(w1, w2);
+  return [0, 1, 2].map(r => [0, 1, 2].map(c => F[0][r] * E[0][c] + F[1][r] * E[1][c] + F[2][r] * E[2][c]));
+}
+/** Matrix (3 rows) times a vector. */
+const hkRot3 = (R, v) => [hkDot3(R[0], v), hkDot3(R[1], v), hkDot3(R[2], v)];
+/** The part placed by its port: { art, id, R, t, port(id) → { p, dir } in the frame of the radiator }. */
+function hkFit(art, pid, tp, td, m2, w2) {
+  const info = libModelInfo('tece-' + art);
+  const q = info && info.ports.find(x => x.id === pid);
+  if (!q) throw new Error(`rad-hookup: no port ${pid} in tece-${art}`);
+  const R = hkRot(q.dir, hkNeg(td), m2, w2);
+  const t = hkSub3(tp, hkRot3(R, q.p));
+  return {
+    art,
+    id: 'tece-' + art,
+    R,
+    t,
+    port: id => {
+      const o = info.ports.find(x => x.id === id);
+      return { p: hkAdd3(hkRot3(R, o.p), t), dir: hkRot3(R, o.dir) };
+    }
+  };
+}
+/** Places a pair of ports (50 mm apart) of a part on two targets, trying both orders; returns the part. */
+function hkFitPair(art, ids, tg, m2, w2) {
+  let best = null;
+  for (const o of [ids, [ids[1], ids[0]]]) {
+    const a = hkFit(art, o[0], tg[0].p, tg[0].dir, m2, w2);
+    const err = Math.hypot(...hkSub3(a.port(o[1]).p, tg[1].p));
+    if (!best || err < best.err) best = { a, err };
+  }
+  return best.a;
+}
+/** The sockets of the radiator: [supply, return] → { p, dir } (dir — out of the radiator). */
+function hkSockets(M, conn) {
+  const W = M.W,
+    z0 = M.z0,
+    y = 40 + M.D / 2;
+  if (conn === 'bottom')
+    return [
+      { p: [W / 2 - 50, y, z0], dir: HK_DOWN },
+      { p: [W / 2 - 100, y, z0], dir: HK_DOWN }
+    ];
+  const zt = z0 + M.H - 50;
+  return [
+    { p: [W / 2, y, zt], dir: [1, 0, 0] },
+    { p: [-W / 2, y, conn === 'diag' ? z0 + 50 : zt], dir: [-1, 0, 0] }
+  ];
+}
+/** The scheme in force: the chosen one when it suits the connection of the radiator, otherwise the default one for it. */
+function hkScheme(c) {
+  const conn = c.conn || 'side';
+  const k = HOOKS[c.hk] && HOOKS[c.hk].conn.includes(conn) ? c.hk : conn === 'bottom' ? 'bu' : 'vw';
+  return { k, ...HOOKS[k], conn };
+}
+/** Options of the scheme select for a connection: [[key, label]]. */
+function hkOptions(conn) {
+  return Object.entries(HOOKS)
+    .filter(([, h]) => h.conn.includes(conn))
+    .map(([k, h]) => [k, h.n]);
+}
+/** Articles of the mounting tubes by the pipe Ø (end tubes exist for 16 and 20 only). */
+const HK_TUBE = {
+  end: { 16: '714016', 20: '714020', 25: '714020' },
+  thru: { 16: '715016', 20: '715020', 25: '715222' }
+};
+/** Whether the scheme takes the Ø of the pipe (mounting tubes). */
+const hkTubes = c => ['end', 'thru'].includes(hkScheme(c).run);
+const layMemo = new WeakMap();
+/**
+ * Layout of the hook-up of a radiator M (radModel): { h, parts: [placed part], T: [{ line: 0|1, p, dir, n, thru }], ok } in the local frame.
+ * T are the connection points of the pipes (line 0 — T1, supply; line 1 — T2, return); a layout is kept per the configuration.
+ */
+function hkLayout(e, M) {
+  const c = M.c,
+    key = JSON.stringify([e.kind, c, M.z0, M.W, M.H, M.D]);
+  const m = layMemo.get(e);
+  if (m && m.key === key) return m.v;
+  const v = hkLayout0(M);
+  layMemo.set(e, { key, v });
+  return v;
+}
+/** The uncached layout (see hkLayout). */
+function hkLayout0(M) {
+  const c = M.c,
+    h = hkScheme(c),
+    S = hkSockets(M, h.conn),
+    parts = [],
+    T = [];
+  const inDir = h.inl === 'h' ? HK_WALL : HK_DOWN;
+  const dp = [16, 20, 25].includes(+c.dp) ? +c.dp : 16;
+  const add = p => (parts.push(p), p);
+  const tport = (line, q, n, thru) => T.push({ line, p: q.p, dir: q.dir, n, thru: !!thru });
+  /** End piece 15 × ¾″ EK on a male ¾″ port, then the run to the pipe; returns the port of the pipe. */
+  const endPiece = q => add(hkFit('8740439', 'eu', q.p, q.dir)).port('pipe');
+  if (h.arm === 'valves') {
+    const axis = d => d.findIndex(x => Math.abs(x) > 0.5);
+    for (const line of [0, 1]) {
+      const sk = S[line];
+      const angle = axis(sk.dir) !== axis(inDir);
+      const thermo = line === 0 && c.valve !== 'none';
+      const art = angle ? (thermo ? '8740432' : '8740434') : thermo ? '8740431' : '8740433';
+      const valve = add(
+        angle ? hkFit(art, 'out', sk.p, sk.dir, [0, 0, -1], inDir) : hkFit(art, 'out', sk.p, sk.dir, [1, 0, 0], HK_ROOM)
+      );
+      if (thermo && c.valve === 'thermo') {
+        const hp = valve.port('head');
+        add(hkFit('8740430', 'seat', hp.p, hp.dir, [0, -1, 0], Math.abs(hp.dir[2]) > 0.5 ? HK_ROOM : HK_UP));
+      }
+      const vin = valve.port('in');
+      const nip = add(hkFit('8740440', 'r', vin.p, vin.dir));
+      const pe = endPiece(nip.port('eu'));
+      if (h.run === 'direct') tport(line, pe, line ? 'Т2 (обратка), Cu Ø15' : 'Т1 (подача), Cu Ø15');
+      else {
+        const tube = add(hkFit(HK_TUBE[h.run][dp], 'cu', pe.p, pe.dir, [0, -1, 0], HK_WALL));
+        if (h.run === 'end')
+          tport(line, tube.port('pex'), `${line ? 'Т2 (обратка)' : 'Т1 (подача)'}, PEX Ø${dp === 25 ? 20 : dp}`);
+        else {
+          tport(line, tube.port('pexA'), `${line ? 'Т2 (обратка)' : 'Т1 (подача)'}, PEX Ø${dp}`);
+          tport(line, tube.port('pexB'), `${line ? 'Т2 (обратка)' : 'Т1 (подача)'}, транзит, PEX Ø${dp}`, true);
+        }
+      }
+    }
+  } else {
+    const node = add(hkFitPair(h.inl === 'h' ? '8740436' : '8740435', ['rA', 'rB'], S, [0, -1, 0], HK_ROOM));
+    const pp = [node.port('pA'), node.port('pB')];
+    const nm = line => (line ? 'Т2 (обратка)' : 'Т1 (подача)');
+    // the node was fitted by its radiator side: supply is the port that lands on the supply socket
+    const sup = Math.hypot(...hkSub3(node.port('rA').p, S[0].p)) < 2 ? 0 : 1;
+    const lines = sup === 0 ? [0, 1] : [1, 0]; // line of pA, line of pB
+    if (h.run === 'cuv') {
+      const kit = add(
+        hkFitPair('730010', ['eA', 'eB'], [pp[lines.indexOf(0)], pp[lines.indexOf(1)]], [0, 0, 1], HK_WALL)
+      );
+      tport(
+        0,
+        kit.port(Math.hypot(...hkSub3(kit.port('eA').p, pp[lines.indexOf(0)].p)) < 2 ? 'vA' : 'vB'),
+        nm(0) + ', Cu Ø15'
+      );
+      tport(
+        1,
+        kit.port(Math.hypot(...hkSub3(kit.port('eA').p, pp[lines.indexOf(0)].p)) < 2 ? 'vB' : 'vA'),
+        nm(1) + ', Cu Ø15'
+      );
+    } else {
+      const pe = [0, 1].map(line => endPiece(pp[lines.indexOf(line)]));
+      if (h.run === 'direct') pe.forEach((q, line) => tport(line, q, nm(line) + ', Cu Ø15'));
+      else if (h.run === 'cu') {
+        const kit = add(hkFitPair('730025', ['stubA', 'stubB'], pe, [0, 0, 1], HK_WALL));
+        const a = Math.hypot(...hkSub3(kit.port('stubA').p, pe[0].p)) < 2;
+        tport(0, kit.port(a ? 'riserA' : 'riserB'), nm(0) + ', Cu Ø15');
+        tport(1, kit.port(a ? 'riserB' : 'riserA'), nm(1) + ', Cu Ø15');
+      } else {
+        const hp = add(hkFitPair('714907', ['eA', 'eB'], pe, [0, 0, 1], HK_UP));
+        const a = Math.hypot(...hkSub3(hp.port('eA').p, pe[0].p)) < 2;
+        // the pipes go into the wall: the connection points are where the pair crosses the face of the wall (y = 0)
+        [0, 1].forEach(line => {
+          const q = hp.port(line === 0 ? (a ? 'eA' : 'eB') : a ? 'eB' : 'eA');
+          tport(line, { p: [q.p[0], 0, q.p[2]], dir: HK_WALL }, nm(line) + ', PEX Ø16 в стене');
+        });
+      }
+    }
+  }
+  if (c.byp && h.arm === 'unit') {
+    const tg = [0, 1].map(l => T.find(t => t.line === l && !t.thru));
+    const art = h.run === 'hair' ? '714905' : '714901';
+    const horiz = Math.abs(tg[0].dir[1]) > 0.5;
+    add(hkFitPair(art, ['pA', 'pB'], tg, [1, 0, 0], horiz ? HK_UP : HK_ROOM));
+  }
+  return { h, parts, T };
+}
+/** Whether the models of the hook-up are in the library (database records exist for all parts). */
+function hkAvailable(e, M) {
+  try {
+    return hkLayout(e, M).parts.every(p => libModelInfo(p.id));
+  } catch (err) {
+    console.warn('rad-hookup', err);
+    return false;
+  }
+}
+/** Keys of readiness of the models of the hook-up (for the 3D key: the radiator is rebuilt when a model arrives). */
+function hkReady(e, M) {
+  try {
+    return hkLayout(e, M)
+      .parts.map(p => (libModelReady(p.id) ? 1 : 0))
+      .join('');
+  } catch (err) {
+    return '';
+  }
+}
+/** Puts the models of the hook-up into the mesh builder (local frame of the radiator); false while a model is not loaded (the factory valves are drawn). */
+function hkBuild(e, M, mb) {
+  let L;
+  try {
+    L = hkLayout(e, M);
+  } catch (err) {
+    console.warn('rad-hookup', err);
+    return false;
+  }
+  const ms = L.parts.map(p => libModel(p.id));
+  if (!L.parts.length || ms.some(m => !m)) return false;
+  L.parts.forEach((p, i) => {
+    const m = ms[i];
+    libModelPut(mb, m, Object.keys(m.parts), (x, y, z) => hkAdd3(hkRot3(p.R, [x, y, z]), p.t));
+  });
+  return true;
+}
+/** Rows of the specification of the hook-up: [{ art, name, q }] (article and name of TECE). */
+function hkRows(e, M) {
+  const out = new Map();
+  for (const p of hkLayout(e, M).parts) {
+    const i = libModelInfo(p.id);
+    if (!i) continue;
+    const r = out.get(p.art) || { art: p.art, name: `TECE ${i.art} ${i.name}`, q: 0 };
+    r.q++;
+    out.set(p.art, r);
+  }
+  return [...out.values()];
 }
 
 // ===== blocks/hvac/air-flow.js =====
@@ -151496,6 +155538,7 @@ climHooks.wifiAt = (x, y, z) => {
 
 
 
+
 /* the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) */
 checkRule('dev-socket-bath', {
   order: 32,
@@ -151533,6 +155576,25 @@ checkRule('fix-manifold', {
     if (e.kind !== 'manifold') return;
     try {
       for (const c of mfClash(e).slice(0, 4)) add_(e, 'warn', 'Коллекторный узел: ' + c.msg, e.p);
+      const c = e.cfg || {};
+      if (c.cab === 'cab') {
+        const f = mfCabFit(mfLay(e));
+        if (f && !f.fits)
+          add_(
+            e,
+            'info',
+            `Коллекторный узел не помещается в шкаф TECE ${f.rec.art} (${f.rec.meta.w}×${f.rec.meta.h}, глубина ${f.rec.meta.d}): узел ${Math.round(f.nw)}×${Math.round(f.nh)}, глубина ${Math.round(f.dn)} мм — уменьшите отступ от стены или число выходов.`,
+            e.p
+          );
+      }
+      for (const L of c.lines || [])
+        if (L.inlet.some(k => k.k === 'tgrp') && L.dn !== '1″')
+          add_(
+            e,
+            'warn',
+            'Группа подключения TECE рассчитана на коллектор 1″ (наружная резьба 1″), а у линии ' + L.dn,
+            e.p
+          );
       const P = mfPower(e);
       if (P.need && !mfSock(e))
         add_(
@@ -151689,6 +155751,174 @@ checkRule('fix-ports', {
 
 checkRule('screeds', { order: 70, run: ({ add }) => screedIssues(add) });
 checkRule('pipe-crossings', { order: 72, run: ({ add }) => pipeCrossIssues(add) });
+
+// ===== blocks/plumbing/manifold-tece.js =====
+/**
+ * blocks/plumbing/manifold-tece
+ *
+ * TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend of the model library): the wall cabinet chosen by the width of the node,
+ * the angle connection group on the inlet, the loop splitter and the euro-cone ends on the outlets. Only the choice of a record and the placement of its
+ * geometry live here; the layout, ports, checks and the bill of materials of the node stay in manifold.js and do not depend on the model being loaded.
+ */
+
+
+
+const TECE = [
+  ['plumbing', 'mfcab'],
+  ['plumbing', 'mfgrp'],
+  ['plumbing', 'mfspl'],
+  ['plumbing', 'mfend']
+];
+/** Overlap of a union nut over the nipple in front of it, mm. */
+const OV = 9;
+/** Thread length of a splitter leg that the nut of the end covers, mm. */
+const THS = 5;
+/** Records of the TECE models of one type of the collector family. */
+const recs = type => libModelsOf('plumbing', type, 'TECE');
+/** True for the supply side (hot water, heating supply). */
+const hotSys = s => s === 'gvs' || s === 'gvc' || s === 'ot';
+
+/** 3D key part of a collector node: which TECE models are loaded (the node is rebuilt when one arrives). */
+function mfModelsKey() {
+  return TECE.flatMap(([s, t]) => recs(t).map(r => (libModelReady(r.id) ? 1 : 0))).join('');
+}
+/** The cabinet of the series that holds a node of this inner width (the smallest), or the largest one; null without records. */
+function mfCabPick(nodeW) {
+  const rs = recs('mfcab')
+    .filter(r => r.meta)
+    .sort((a, b) => a.meta.w - b.meta.w);
+  return rs.find(r => r.meta.w - 40 >= nodeW) || rs[rs.length - 1] || null;
+}
+/**
+ * Cabinet for the layout g of a node: { rec, box, nw, nh, dn, fits }. The cabinet encloses the collector bars with their outlets (the inlet chain with
+ * pumps, filters and meters stays outside, as in a real installation): box — x0, x1, z0, z1 of that part, nw / nh / dn — its width, height and depth
+ * (mm) as the cabinet needs them, fits — whether it fits the chosen cabinet.
+ */
+function mfCabFit(g) {
+  let x0 = 1e9,
+    x1 = -1e9,
+    z0 = 1e9,
+    z1 = -1e9,
+    dn = 0;
+  const grow = (p, rx, rz) => {
+    x0 = Math.min(x0, p[0] - rx);
+    x1 = Math.max(x1, p[0] + rx);
+    z0 = Math.min(z0, p[2] - rz);
+    z1 = Math.max(z1, p[2] + rz);
+  };
+  for (const it of g.items) {
+    if (it.kind === 'bar') {
+      grow(it.S, 40, it.r + 45);
+      grow(it.F, 40, it.r + 45);
+      dn = Math.max(dn, it.y + it.r + 6);
+    } else if (it.kind === 'out') {
+      grow(it.E, it.r + 10, 10);
+      if (it.E2) grow(it.E2, it.r + 10, 10);
+    }
+  }
+  if (x0 > x1) return null;
+  const nw = x1 - x0,
+    nh = z1 - z0;
+  const rec = mfCabPick(nw);
+  if (!rec) return null;
+  const m = rec.meta;
+  return { rec, box: [x0, x1, z0, z1], nw, nh, dn, fits: nw <= m.w - 40 && nh <= m.h - 30 && dn <= m.d };
+}
+/** Puts the cabinet model around the node (the back on the wall y = 0, the middle on the bars, the bars in the middle of the height); false while it is not loaded. */
+function mfPutCab(mb, g, c) {
+  const f = mfCabFit(g);
+  const m = f && libModel(f.rec.id);
+  if (!m) return false;
+  const cx = (f.box[0] + f.box[1]) / 2,
+    z0 = (f.box[2] + f.box[3]) / 2 - f.rec.meta.h / 2;
+  libModelPut(mb, m, c.door === 'closed' ? ['body', 'door'] : ['body'], (x, y, z) => [cx + x, y, z0 + z]);
+  return true;
+}
+/** The record of a connection group by the article in the component (k.v), the default one otherwise. */
+function mfGrpRec(k) {
+  const rs = recs('mfgrp');
+  return rs.find(r => r.art === k.v) || rs.find(r => r.def) || rs[0] || null;
+}
+/** Geometry of the valve of a group for a line of the system sys: { rec, side, inP, len (nut axis → thread end), armZ (arm axis above the nut base) } or null. */
+function mfGrpGeo(k, sys) {
+  const rec = mfGrpRec(k);
+  if (!rec) return null;
+  const side = hotSys(sys) ? 'sup' : 'ret';
+  const pi = rec.ports.find(p => p.id === side + 'In'),
+    po = rec.ports.find(p => p.id === side + 'Out');
+  return pi && po ? { rec, side, inP: pi.p, len: po.p[0] - pi.p[0], armZ: po.p[2] - pi.p[2] } : null;
+}
+/** Puts the angle valve of the group into the item of a chain (A — the corner: the arm axis; d — along the bar; up — from the pipe to the handle); false while not loaded. */
+function mfPutGrp(mb, it) {
+  const G = mfGrpGeo(it.k, it.sys);
+  const m = G && libModel(G.rec.id);
+  if (!m) return false;
+  const ex = it.d,
+    ez = it.up || (Math.abs(ex[2]) > 0.9 ? [0, -1, 0] : [0, 0, 1]);
+  const ey = cross3(ez, ex),
+    A = it.A;
+  libModelPut(mb, m, [G.side], (x, y, z) => {
+    const a = x - G.inP[0],
+      b = y - G.inP[1],
+      c = z - G.inP[2] - G.armZ;
+    return [0, 1, 2].map(i => A[i] + ex[i] * a + ey[i] * b + ez[i] * c);
+  });
+  return true;
+}
+/** The euro-cone end for an outlet of a collector line (outlet thread 3/4″, pipe Ø16 / Ø20; ob.pt = 'm' — multilayer, otherwise PE-Xc), or null. */
+function mfCovRec(L, ob) {
+  if (L.out !== '3/4″') return null;
+  const pt = ob.pt === 'm' ? 'ml' : 'x';
+  return recs('mfend').find(r => r.meta && r.meta.d === +ob.d && r.meta.pipe === pt) || null;
+}
+/** The loop splitter record or null. */
+function mfSplRec() {
+  const rs = recs('mfspl');
+  return rs.find(r => r.def) || rs[0] || null;
+}
+/** The way from the end of the chain of an outlet to the far end of the ends of a splitter: -nut overlap + the splitter + the end (mm), 0 without models. */
+function mfSplReach(cv) {
+  const s = mfSplRec();
+  return s && cv ? -OV + (s.bbox[5] - THS) + cv.bbox[5] : 0;
+}
+/** Spread of the two legs of the splitter (distance between the axes, mm). */
+function mfSplPitch() {
+  const s = mfSplRec();
+  return s && s.meta ? s.meta.pitch : 38.8;
+}
+/**
+ * Draws the end of an outlet with models: the euro-cone end (item.cv) or the splitter with two ends (item.sp) at the end of the chain (item.top, direction item.od),
+ * the pipe from the end to the point(s) E / E2. Returns false while a needed model is not loaded (the procedural stub is drawn then).
+ */
+function mfPutEnds(mb, it, col) {
+  const cvr = it.cv,
+    cov = cvr && libModel(cvr.id);
+  const spr = it.sp && mfSplRec(),
+    spl = spr && libModel(spr.id);
+  if (!cov || (it.sp && !spl)) return false;
+  const Z = it.od,
+    X = it.sd || norm3(cross3(Z, [0, 1, 0]));
+  const Y = cross3(Z, X);
+  const at = (O, a, b, c) => [0, 1, 2].map(i => O[i] + X[i] * a + Y[i] * b + Z[i] * c);
+  const O = at(it.top, 0, 0, -OV);
+  const put = (m, P) => libModelPut(mb, m, ['body'], (x, y, z) => at(P, x, y, z));
+  const rp = (it.dpipe || 16) / 2;
+  mb.smooth(true);
+  const ends = it.sp ? [-1, 1] : [0];
+  if (it.sp) {
+    put(spl, O);
+    mb.tag('Труба выхода');
+  }
+  for (const j of ends) {
+    const P = it.sp ? at(O, (j * mfSplPitch()) / 2, 0, spr.bbox[5] - THS) : O;
+    put(cov, P);
+    mb.tag('Труба выхода');
+    const a = at(P, 0, 0, cov.bbox[5] - 2);
+    mb.tube(a, j > 0 ? it.E2 : it.E, rp, col, 16);
+  }
+  mb.smooth(false);
+  return true;
+}
 
 // ===== blocks/plumbing/pipe-bundles.js =====
 /**
@@ -151996,6 +156226,624 @@ function snapPipes(list) {
   let n = 0;
   for (const e of list) if (e && e.type === 'pipe') n += bundleSnap(e) ? 1 : 0;
   return n;
+}
+
+// ===== blocks/plumbing/pipe-fit.js =====
+/**
+ * blocks/plumbing/pipe-fit
+ *
+ * TECE press fittings on water pipes made of PEX-a / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the
+ * model library) replaces the procedural graphics of a tee, a coupling, a reducer, a 90° elbow, a wall elbow, a eurocone connection and
+ * of the clip of a 90° bend, and every pipe port gets its press sleeve. The choice is by kind and diameters from the records of the
+ * database (model.json «meta»), so a new size is added by data only. The sites (which fitting stands where) are found once per
+ * document version; the pipe cuts its ends and its run at the fittings in build3 (pipes.js) and the specification names the
+ * articles. Without the loaded files the pipe keeps its factory graphics (no trims, no models).
+ */
+
+
+
+
+
+
+
+
+/** Press-sleeve article by pipe material family. */
+const FIT_SLEEVE = { 'PEX-a сшитый полиэтилен': 'xc', 'Металлопластик PE-Al-PE': 'ml' };
+const fv = {
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+};
+/** Unit vector of a. */
+const fvN = a => {
+  const l = Math.hypot(a[0], a[1], a[2]) || 1;
+  return [a[0] / l, a[1] / l, a[2] / l];
+};
+/** Cross product a × b. */
+const fvX = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** a + b·t. */
+const fvAdd = (a, b, t) => [a[0] + b[0] * t, a[1] + b[1] * t, a[2] + b[2] * t];
+
+/** Records of the fittings of the library grouped by kind (meta.fit); cached by the number of records. */
+let fitIdx = null;
+/** Records of the fittings grouped by kind {fit: [records]}. */
+function fitIndex() {
+  const all = libModelsOf('plumbing', 'fit');
+  if (fitIdx && fitIdx.n === all.length) return fitIdx.by;
+  const by = {};
+  for (const m of all) if (m.meta && m.meta.fit) (by[m.meta.fit] = by[m.meta.fit] || []).push(m);
+  fitIdx = { n: all.length, by };
+  return by;
+}
+/** Record of a fitting by kind and a test of its meta (or null). */
+const fitFind = (kind, test) => (fitIndex()[kind] || []).find(test) || null;
+/** The sleeve record for a pipe of material mat and diameter d (or null). */
+const fitSleeve = (mat, d) => fitFind('sleeve', m => m.meta.mat === FIT_SLEEVE[mat] && m.meta.d[0] === d);
+/** Pipe port data (ports of the record merged with meta.pipe: stop). */
+const fitPipePort = (m, id) => (m.meta.pipe || []).find(p => p.id === id);
+/** Port of a fitting record by id (a, b, c, open). */
+const fitPort = (m, id) => m.ports.find(p => p.id === id);
+
+/** Can this pipe carry the TECE fittings: a water pipe of PEX-a / metal-plastic, 16, 20 or 25. */
+function fitEligible(e) {
+  return (
+    e.type === 'pipe' &&
+    e.pts &&
+    e.pts.length > 1 &&
+    pkind(e) === 'water' &&
+    plib(e).t === 'flex' &&
+    !!FIT_SLEEVE[e.mat] &&
+    (e.d === 16 || e.d === 20 || e.d === 25)
+  );
+}
+/** Orthonormal basis from two vectors (the second is made perpendicular to the first). */
+function fitBasis(a, b) {
+  const x = fvN(a);
+  let w = fv.sub(b, [x[0] * fv.dot(b, x), x[1] * fv.dot(b, x), x[2] * fv.dot(b, x)]);
+  if (Math.hypot(...w) < 1e-6) w = Math.abs(x[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+  const y = fvN(fv.sub(w, [x[0] * fv.dot(w, x), x[1] * fv.dot(w, x), x[2] * fv.dot(w, x)]));
+  return [x, y, fvX(x, y)];
+}
+/** Map of the model point to the world: the model vectors (a1, a2) go to the world vectors (w1, w2), the model point c to P. */
+function fitXf(P, c, a1, a2, w1, w2) {
+  const E = fitBasis(a1, a2),
+    F = fitBasis(w1, w2);
+  return (x, y, z) => {
+    const q = [x - c[0], y - c[1], z - c[2]];
+    const s = [fv.dot(q, E[0]), fv.dot(q, E[1]), fv.dot(q, E[2])];
+    return [
+      P[0] + s[0] * F[0][0] + s[1] * F[1][0] + s[2] * F[2][0],
+      P[1] + s[0] * F[0][1] + s[1] * F[1][1] + s[2] * F[2][1],
+      P[2] + s[0] * F[0][2] + s[1] * F[1][2] + s[2] * F[2][2]
+    ];
+  };
+}
+/** The second world vector of a roll-free axis: up, or X for a vertical axis; the model one: Y, or Z for the Y axis. */
+const fitSide = a => (Math.abs(a[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]);
+/** The second model vector for the axis a (see fitSide). */
+const fitSideM = a => (Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1]);
+
+/** End data of a pipe: { e, i, p (3D point), dir (unit vector from the end into the pipe) } for both ends. */
+function fitEnds(e) {
+  const zs = pipeZ(e),
+    n = e.pts.length;
+  return [0, n - 1].map(i => {
+    const p = [e.pts[i].x, e.pts[i].y, zs[i]],
+      j = i === 0 ? 1 : n - 2;
+    const q = [e.pts[j].x, e.pts[j].y, zs[j]];
+    return { e, i, p, dir: fvN(fv.sub(q, p)), len: Math.hypot(...fv.sub(q, p)), d: e.d };
+  });
+}
+/** The text of the specification row of a fitting record. */
+const fitRow = m => ({ key: 'tece' + m.art, name: `TECE ${m.art} ${m.name}` });
+
+let fitMemo = { ver: -1, S: null };
+/**
+ * Sites of the fittings of the whole document (cached by the document version): Map pipe id → { jobs (what the pipe is part of),
+ * endJob [job|null, job|null], own (the jobs the pipe draws and counts) }. A job: { kind, m (record), owner, P (the point), xf
+ * (the map of the model), sleeves: [{ m, P, dir }], trims: [{ id, i, t }], cuts: [{ id, P, a, c }], rows }.
+ */
+function fitSites() {
+  if (fitMemo.S && fitMemo.ver === documentState.docVer) return fitMemo.S;
+  const S_ = new Map();
+  const site = id => {
+    if (!S_.has(id)) S_.set(id, { jobs: [], endJob: [null, null], own: [] });
+    return S_.get(id);
+  };
+  const list = S.ents.filter(e => e.type === 'pipe' && visible(e) && fitEligible(e));
+  fitMemo = { ver: documentState.docVer, S: S_ };
+  // free ends: not at a fixture port
+  const ends = [];
+  const portEnds = [];
+  for (const e of list) {
+    const g = (PSYS[e.sys] || {}).g;
+    for (const en of fitEnds(e)) {
+      const q = portAt(pipeEnds(e)[en.i === 0 ? 0 : 1].p, 30, g);
+      en.g = g;
+      if (q) portEnds.push({ en, q });
+      else ends.push(en);
+    }
+  }
+  const add = job => {
+    job.owner = job.owner || job.trims[0].id;
+    site(job.owner).own.push(job);
+    const ids = new Set([...job.trims.map(t => t.id), ...job.cuts.map(c => c.id), job.owner]);
+    for (const id of ids) site(id).jobs.push(job);
+    for (const t of job.trims) site(t.id).endJob[t.i === 0 ? 0 : 1] = job;
+  };
+  const sleeveFor = (e, P, dir, stop) => {
+    const m = fitSleeve(e.mat, e.d);
+    return m ? { m, P: fvAdd(P, dir, stop), dir } : null;
+  };
+  // --- junctions of two or three pipe ends
+  const used = new Set();
+  for (const a of ends) {
+    if (used.has(a)) continue;
+    const grp = [a];
+    for (const b of ends)
+      if (
+        b !== a &&
+        !used.has(b) &&
+        b.e !== a.e &&
+        b.g === a.g &&
+        dist({ x: a.p[0], y: a.p[1] }, { x: b.p[0], y: b.p[1] }) < 20 &&
+        Math.abs(a.p[2] - b.p[2]) < 40
+      )
+        grp.push(b);
+    if (grp.length < 2 || grp.length > 3 || new Set(grp.map(x => x.e)).size !== grp.length) continue;
+    const P = grp.reduce((s, x) => fvAdd(s, x.p, 1 / grp.length), [0, 0, 0]);
+    let job = null;
+    if (grp.length === 2) job = fitJoint(grp[0], grp[1], P, sleeveFor);
+    else job = fitTee3(grp, P, sleeveFor);
+    if (!job) continue;
+    grp.forEach(x => used.add(x));
+    add(job);
+  }
+  // --- tees on the run of a pipe
+  for (const h of list) {
+    for (const t of pipeTeesOf(h)) {
+      const b = byId(t.branch);
+      if (!b || !fitEligible(b)) continue;
+      const en = ends
+        .filter(x => x.e === b && !used.has(x))
+        .sort((x, y) => dist({ x: x.p[0], y: x.p[1] }, t.p) - dist({ x: y.p[0], y: y.p[1] }, t.p))[0];
+      if (!en || dist({ x: en.p[0], y: en.p[1] }, t.p) > 25) continue;
+      const job = fitTeeRun(h, t, en, sleeveFor);
+      if (job) add(job);
+    }
+  }
+  // --- ends at fixture ports: wall elbow, eurocone connector
+  for (const { en, q } of portEnds) {
+    const job = fitPortEnd(en, q, sleeveFor);
+    if (job) add(job);
+  }
+  // --- 90° bends of the pipe near the floor: the clip of the bend
+  for (const e of list) for (const job of fitBends(e)) add(job);
+  return S_;
+}
+/** A job of two pipe ends at one point: coupling, reducer or elbow. */
+function fitJoint(a, b, P, sleeveFor) {
+  const ang = (Math.acos(Math.max(-1, Math.min(1, fv.dot(a.dir, b.dir)))) * 180) / Math.PI;
+  const straight = ang > 176,
+    elbow = Math.abs(ang - 90) <= 4;
+  if (!straight && !elbow) return null;
+  let m, swap;
+  if (straight) {
+    m =
+      fitFind('coupling', x => x.meta.d[0] === a.d && x.meta.d[1] === b.d) ||
+      fitFind('reducer', x => x.meta.d[0] === a.d && x.meta.d[1] === b.d);
+    swap = false;
+    if (!m) {
+      m =
+        fitFind('coupling', x => x.meta.d[0] === b.d && x.meta.d[1] === a.d) ||
+        fitFind('reducer', x => x.meta.d[0] === b.d && x.meta.d[1] === a.d);
+      swap = true;
+    }
+  } else {
+    m = a.d === b.d ? fitFind('elbow', x => x.meta.d[0] === a.d && x.meta.d[1] === b.d) : null;
+    swap = false;
+  }
+  if (!m) return null;
+  const [pa, pb] = swap ? [b, a] : [a, b];
+  const ia = fitPipePort(m, 'a'),
+    ib = fitPipePort(m, 'b');
+  const sl = [sleeveFor(pa.e, P, pa.dir, ia.stop), sleeveFor(pb.e, P, pb.dir, ib.stop)];
+  if (sl.some(x => !x)) return null;
+  const da = fitPort(m, 'a').dir,
+    db = fitPort(m, 'b').dir;
+  const xf = straight
+    ? fitXf(P, m.meta.c, da, fitSideM(da), pa.dir, fitSide(pa.dir))
+    : fitXf(P, m.meta.c, da, db, pa.dir, pb.dir);
+  return {
+    kind: straight ? 'joint' : 'elbow',
+    m,
+    P,
+    xf,
+    sleeves: sl,
+    trims: [pa, pb].map((x, k) => ({ id: x.e.id, i: x.i, t: [ia, ib][k].stop - fv.dot(fv.sub(x.p, P), x.dir) })),
+    cuts: [],
+    rows: [fitRow(m), ...sl.map(s => fitRow(s.m))]
+  };
+}
+/** A job of three pipe ends at one point: a tee (two collinear ends and a branch at 90°). */
+function fitTee3(grp, P, sleeveFor) {
+  for (let i = 0; i < 3; i++)
+    for (let j = i + 1; j < 3; j++) {
+      const k = 3 - i - j,
+        r1 = grp[i],
+        r2 = grp[j],
+        br = grp[k];
+      if (fv.dot(r1.dir, r2.dir) > -Math.cos((4 * Math.PI) / 180)) continue;
+      if (Math.abs(fv.dot(br.dir, r1.dir)) > 0.07) continue;
+      const pick = (x, y) => fitFind('tee', m => m.meta.d[0] === x.d && m.meta.d[2] === y.d && m.meta.d[1] === br.d);
+      const swap = !pick(r1, r2);
+      const [ra, rc] = swap ? [r2, r1] : [r1, r2];
+      const m = pick(ra, rc);
+      if (!m) continue;
+      return fitTeeJob(
+        m,
+        P,
+        ra,
+        rc,
+        br,
+        sleeveFor,
+        [ra, rc, br].map(x => ({ id: x.e.id, i: x.i, en: x })),
+        []
+      );
+    }
+  return null;
+}
+/** The tee job for given ends (run a, run c, branch) and what to trim / cut. */
+function fitTeeJob(m, P, ra, rc, br, sleeveFor, trims, cuts, owner) {
+  const st = id => fitPipePort(m, id).stop;
+  const sl = [
+    sleeveFor(ra.e, P, ra.dir, st('a')),
+    sleeveFor(br.e, P, br.dir, st('b')),
+    sleeveFor(rc.e, P, rc.dir, st('c'))
+  ];
+  if (sl.some(x => !x)) return null;
+  const xf = fitXf(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, ra.dir, br.dir);
+  const stopOf = { [ra.e.id + ':' + ra.i]: st('a'), [rc.e.id + ':' + rc.i]: st('c'), [br.e.id + ':' + br.i]: st('b') };
+  return {
+    kind: 'tee',
+    m,
+    P,
+    xf,
+    sleeves: sl,
+    owner,
+    trims: trims
+      .filter(t => t.en)
+      .map(t => ({ id: t.id, i: t.i, t: stopOf[t.id + ':' + t.i] - fv.dot(fv.sub(t.en.p, P), t.en.dir) })),
+    cuts,
+    rows: [fitRow(m), ...sl.map(s => fitRow(s.m))]
+  };
+}
+/** A tee on the run of the pipe h where the pipe b ends (t — the tee of the network). */
+function fitTeeRun(h, t, bEnd, sleeveFor) {
+  if (!bEnd) return null;
+  const zs = pipeZ(h),
+    a = h.pts[t.i],
+    c = h.pts[t.i + 1];
+  const L = dist(a, c) || 1,
+    f = dist(a, t.p) / L;
+  const z = zs[t.i] + (zs[t.i + 1] - zs[t.i]) * f;
+  const P = [t.p.x, t.p.y, z];
+  if (Math.abs(bEnd.p[2] - z) > 12) return null;
+  const u = fvN([c.x - a.x, c.y - a.y, zs[t.i + 1] - zs[t.i]]);
+  const bd = bEnd.dir;
+  if (Math.abs(fv.dot(u, bd)) > 0.07) return null;
+  const m = fitFind('tee', x => x.meta.d[0] === h.d && x.meta.d[2] === h.d && x.meta.d[1] === bEnd.d);
+  if (!m) return null;
+  const ra = { e: h, i: -1, d: h.d, dir: [-u[0], -u[1], -u[2]], p: P },
+    rc = { e: h, i: -2, d: h.d, dir: u, p: P };
+  const br = { e: bEnd.e, i: bEnd.i, d: bEnd.d, dir: bd, p: bEnd.p };
+  const job = fitTeeJob(
+    m,
+    P,
+    ra,
+    rc,
+    br,
+    sleeveFor,
+    [{ id: bEnd.e.id, i: bEnd.i, en: bEnd }],
+    [{ id: h.id, P, a: fitPipePort(m, 'a').stop, c: fitPipePort(m, 'c').stop }],
+    h.id
+  );
+  if (job) {
+    job.owner = h.id;
+    job.trims = job.trims.filter(x => x.id === bEnd.e.id);
+  }
+  return job;
+}
+/** A pipe end at a port of a fixture: the wall elbow (wall port) or the eurocone connector (manifold). */
+function fitPortEnd(en, q, sleeveFor) {
+  const f = q.fix;
+  if (!f) return null;
+  const K = FIXK[f.kind] || {};
+  const P = en.p;
+  if (f.kind === 'manifold') {
+    const m = fitFind('euro', x => x.meta.d[0] === en.d && !x.meta.nickel);
+    if (!m) return null;
+    const sl = sleeveFor(en.e, P, en.dir, 0);
+    if (!sl) return null;
+    const a = fitPort(m, 'a').dir;
+    return {
+      kind: 'euro',
+      m,
+      P,
+      xf: fitXf(P, m.meta.c, a, fitSideM(a), en.dir, fitSide(en.dir)),
+      sleeves: [sl],
+      trims: [{ id: en.e.id, i: en.i, t: 0 }],
+      cuts: [],
+      rows: [fitRow(m), fitRow(sl.m)]
+    };
+  }
+  if (K.src || !f.host) return null;
+  const w = byId(f.host);
+  if (!w || !w.th || !w.a) return null; // the host of a wall fixture is a wall (it has thickness and an axis)
+  const wi = wallInfo(w);
+  const off = dot(sub({ x: P[0], y: P[1] }, w.a), wi.n);
+  if (Math.abs(off) < w.th / 2 - 5 || Math.abs(off) > w.th / 2 + 40) return null;
+  const room = [wi.n.x * Math.sign(off), wi.n.y * Math.sign(off), 0];
+  if (Math.abs(fv.dot(en.dir, room)) > 0.2) return null;
+  // a module that draws its own elbows (K.fitOwn): the pipe only gets its sleeve, and only when it comes from below
+  const own = !!K.fitOwn;
+  if (own && (en.d !== 16 || en.dir[2] > -0.95)) return null;
+  const thr = own || !/¾/.test(q.n || '') ? '1/2' : '3/4';
+  const m =
+    fitFind('walle', x => x.meta.d[0] === en.d && x.meta.thr === thr) || fitFind('walle', x => x.meta.d[0] === en.d);
+  if (!m) return null;
+  const ia = fitPipePort(m, 'a');
+  const sl = sleeveFor(en.e, P, en.dir, ia.stop);
+  if (!sl) return null;
+  return {
+    kind: own ? 'wallown' : 'wall',
+    m,
+    P,
+    xf: fitXf(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, room),
+    sleeves: [sl],
+    trims: [{ id: en.e.id, i: en.i, t: ia.stop }],
+    cuts: [],
+    rows: own ? [fitRow(sl.m)] : [fitRow(m), fitRow(sl.m)]
+  };
+}
+/** The clips of the 90° bends of a pipe on the floor: the pipe leaves the screed upward (jobs without trims). */
+function fitBends(e) {
+  const out = [];
+  const bm = e.d === 16 || e.d === 20;
+  if (!bm) return out;
+  const m =
+    e.mat === 'PEX-a сшитый полиэтилен'
+      ? fitFind('fixator', x => x.meta.d[0] === e.d)
+      : e.d === 16
+        ? fitFind('guide', () => true)
+        : null;
+  if (!m) return out;
+  const zs = pipeZ(e);
+  for (let i = 1; i < e.pts.length - 1; i++) {
+    const Q = [e.pts[i].x, e.pts[i].y, zs[i]];
+    const A = [e.pts[i - 1].x, e.pts[i - 1].y, zs[i - 1]],
+      B = [e.pts[i + 1].x, e.pts[i + 1].y, zs[i + 1]];
+    const u = fvN(fv.sub(A, Q)),
+      v = fvN(fv.sub(B, Q)); // from the corner along both legs
+    if (Math.abs(fv.dot(u, v)) > 0.07) continue;
+    const vu = Math.abs(u[2]) > 0.95,
+      vv = Math.abs(v[2]) > 0.95;
+    if (vu === vv || Q[2] > 300 || Math.min(A[2], B[2], Q[2]) < -500) continue;
+    const need = plib(e).R * e.d;
+    if (Math.min(Math.hypot(...fv.sub(A, Q)), Math.hypot(...fv.sub(B, Q))) < need + 20) continue;
+    const [vert, hor] = vu ? [u, v] : [v, u];
+    const b = m.meta.bend;
+    const wA = b.aVert ? vert : hor,
+      wB = b.aVert ? hor : vert;
+    out.push({
+      kind: 'bend',
+      m,
+      P: Q,
+      owner: e.id,
+      xf: fitXf(Q, m.meta.c, b.legA, b.legB, wA, wB),
+      sleeves: [],
+      trims: [],
+      cuts: [],
+      rows: [fitRow(m)]
+    });
+  }
+  return out;
+}
+
+/** The job of the site that starts at the pipe end i (or null): the pipe does not count the generic fitting there. */
+function fitEndJob(e, i) {
+  if (!fitEligible(e)) return null;
+  const s = fitSites().get(e.id);
+  return s ? s.endJob[i === 0 ? 0 : 1] : null;
+}
+/** Specification rows { key, name } of the jobs that the pipe owns (every fitting is counted once, by its owner). */
+function fitOwnedRows(e) {
+  if (!fitEligible(e)) return [];
+  const s = fitSites().get(e.id);
+  return s ? s.own.flatMap(j => j.rows) : [];
+}
+/** Number of the jobs on the pipe and their loaded states: part of the 3D key of the pipe. */
+function fitKey(e) {
+  if (!fitEligible(e)) return null;
+  const s = fitSites().get(e.id);
+  return s ? s.jobs.map(j => [j.m.id, fitReady(j), Math.round(j.P[0]), Math.round(j.P[1]), Math.round(j.P[2])]) : null;
+}
+/** All models of the job are loaded (the request of loading is started for the missing ones). */
+function fitReady(j) {
+  let ok = true;
+  for (const id of [j.m.id, ...j.sleeves.map(s => s.m.id)]) if (!libModel(id)) ok = false;
+  return ok;
+}
+/** Names of the models that a pipe of the site uses (for tests and the card). */
+function fitModelsOf(e) {
+  const s = fitEligible(e) && fitSites().get(e.id);
+  return s ? s.jobs.map(j => j.m.id) : [];
+}
+/** Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines. */
+function fitCutPath(pts, t0, t1, cuts) {
+  const Ls = [0];
+  for (let i = 1; i < pts.length; i++) Ls.push(Ls[i - 1] + Math.hypot(...fv.sub(pts[i], pts[i - 1])));
+  const L = Ls[Ls.length - 1];
+  const at = s => {
+    s = Math.max(0, Math.min(L, s));
+    let i = 1;
+    while (i < pts.length - 1 && Ls[i] < s) i++;
+    const f = (s - Ls[i - 1]) / (Ls[i] - Ls[i - 1] || 1);
+    return fvAdd(pts[i - 1], fv.sub(pts[i], pts[i - 1]), f);
+  };
+  const gaps = cuts
+    .map(c => {
+      let best = Infinity,
+        s = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const d = fv.sub(pts[i], pts[i - 1]),
+          l2 = fv.dot(d, d) || 1;
+        const t = Math.max(0, Math.min(1, fv.dot(fv.sub(c.P, pts[i - 1]), d) / l2));
+        const q = fvAdd(pts[i - 1], d, t),
+          dd = Math.hypot(...fv.sub(q, c.P));
+        if (dd < best) {
+          best = dd;
+          s = Ls[i - 1] + t * Math.sqrt(l2);
+        }
+      }
+      return [s - c.a, s + c.c];
+    })
+    .sort((a, b) => a[0] - b[0]);
+  const keep = [];
+  let cur = Math.max(0, t0);
+  const end = L - Math.max(0, t1);
+  for (const [g0, g1] of gaps) {
+    if (g0 - cur > 0.5) keep.push([cur, Math.min(g0, end)]);
+    cur = Math.max(cur, g1);
+  }
+  if (end - cur > 0.5) keep.push([cur, end]);
+  return keep
+    .filter(([a, b]) => b - a > 0.5)
+    .map(([a, b]) => [at(a), ...pts.filter((p, i) => Ls[i] > a + 0.01 && Ls[i] < b - 0.01), at(b)]);
+}
+/**
+ * Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when
+ * the tee of the network is made by a model) }. Jobs whose files are not loaded are left out together with their trims.
+ */
+function fitPlan(e, pts) {
+  const none = { paths: [pts], put: () => {}, tee: () => false };
+  if (!fitEligible(e)) return none;
+  const s = fitSites().get(e.id);
+  if (!s || !s.jobs.length) return none;
+  const jobs = s.jobs.filter(fitReady);
+  if (!jobs.length) return none;
+  let t0 = 0,
+    t1 = 0;
+  const cuts = [];
+  for (const j of jobs) {
+    for (const t of j.trims) if (t.id === e.id) t.i === 0 ? (t0 = Math.max(t0, t.t)) : (t1 = Math.max(t1, t.t));
+    for (const c of j.cuts) if (c.id === e.id) cuts.push(c);
+  }
+  const paths = fitCutPath(pts, t0, t1, cuts);
+  return {
+    paths,
+    tee: t =>
+      jobs.some(
+        j => j.kind === 'tee' && j.owner === e.id && j.cuts.some(c => dist({ x: c.P[0], y: c.P[1] }, t.p) < 25)
+      ),
+    put(mb) {
+      for (const j of jobs) {
+        if (j.owner !== e.id) continue;
+        if (j.kind !== 'wallown') libModelPut(mb, libModel(j.m.id), ['body'], j.xf);
+        for (const sl of j.sleeves) {
+          const m = libModel(sl.m.id);
+          if (m) libModelPut(mb, m, ['body'], fitXf(sl.P, [0, 0, 0], [0, 0, 1], [1, 0, 0], sl.dir, fitSide(sl.dir)));
+        }
+      }
+    }
+  };
+}
+/** Wall elbow of a module with two outlets (TECEprofil module): the mounting plate and the elbows, true when drawn. */
+function fitModuleOutlets(mb, xs, y, z) {
+  const me = fitFind('walle', x => x.meta.d[0] === 16 && x.meta.thr === '1/2'),
+    mp = fitFind('plate2', () => true);
+  if (!me || !mp) return false;
+  const E = libModel(me.id),
+    Pl = libModel(mp.id);
+  if (!E || !Pl) return false;
+  libModelPut(mb, Pl, ['body'], (a, b, c) => [a, b + y - 15, c + z - 20]);
+  for (const x of xs)
+    libModelPut(
+      mb,
+      E,
+      ['body'],
+      fitXf([x, y, z], me.meta.c, fitPort(me, 'a').dir, fitPort(me, 'b').dir, [0, 0, -1], [0, 1, 0])
+    );
+  return true;
+}
+/** Specification rows [key, name, q, u] of the module outlets (one plate, two elbows). */
+function fitModuleRows() {
+  const me = fitFind('walle', x => x.meta.d[0] === 16 && x.meta.thr === '1/2'),
+    mp = fitFind('plate2', () => true);
+  if (!me || !mp) return [];
+  return [
+    [fitRow(mp).key, fitRow(mp).name, 1, 'шт'],
+    [fitRow(me).key, fitRow(me).name, 2, 'шт']
+  ];
+}
+/** Readiness of the models of the module outlets (part of the 3D key of the module). */
+const fitModuleKey = () =>
+  [fitFind('walle', x => x.meta.d[0] === 16 && x.meta.thr === '1/2'), fitFind('plate2', () => true)].map(
+    m => !!m && !!libModel(m.id)
+  );
+/** The record of the connector at the top of a floor water outlet: 'f' female thread, 'm' nipple, 'n' union nut (or null). */
+function fitTopRec(dw, top) {
+  const kind = { f: 'thrf', m: 'thrm', n: 'nut' }[top] || 'thrf';
+  const thr = kind === 'nut' && dw === 20 ? '3/4' : '1/2';
+  return fitFind(kind, x => x.meta.d[0] === dw && x.meta.thr === thr);
+}
+/**
+ * The top of a floor water outlet (the pipe in the screed goes up to z): the straight TECE connector with the thread, standing on the
+ * pipe with its press sleeve; mb.fixTop of a floor outlet calls it. Returns true when the models are loaded and drawn.
+ */
+function fitFloorTop(mb, x, zTop, dw, top) {
+  const m = fitTopRec(dw, top),
+    sm = fitSleeve('PEX-a сшитый полиэтилен', dw);
+  if (!m || !sm) return false;
+  const M = libModel(m.id),
+    SM = libModel(sm.id);
+  if (!M || !SM) return false;
+  const a = fitPort(m, 'a').dir,
+    len = m.bbox[3] - m.meta.c[0];
+  const P = [x, 0, zTop - len];
+  libModelPut(mb, M, ['body'], fitXf(P, m.meta.c, a, fitSideM(a), [0, 0, -1], [1, 0, 0]));
+  libModelPut(mb, SM, ['body'], fitXf(P, [0, 0, 0], [0, 0, 1], [1, 0, 0], [0, 0, -1], [1, 0, 0]));
+  return true;
+}
+/** Specification rows of the top connectors of a floor outlet: [key, name, q, u] for count legs of diameter dw. */
+function fitFloorRows(dw, top, count) {
+  const m = fitTopRec(dw, top),
+    sm = fitSleeve('PEX-a сшитый полиэтилен', dw);
+  if (!m || !sm) return null;
+  return [
+    [fitRow(m).key, fitRow(m).name, count, 'шт'],
+    [fitRow(sm).key, fitRow(sm).name, count, 'шт']
+  ];
+}
+/** Readiness of the models of the floor outlet top (part of the 3D key). */
+const fitFloorKey = (dw, top) => {
+  const m = fitTopRec(dw, top),
+    sm = fitSleeve('PEX-a сшитый полиэтилен', dw);
+  return [!!m && !!libModel(m.id), !!sm && !!libModel(sm.id)];
+};
+/** Specification rows of a fixture where the TECE connectors of the library replace the generic ones (floor outlets); rows unchanged otherwise. */
+function fitFixRows(e, rows) {
+  if (e.kind !== 'floorout') return rows;
+  const c = e.cfg || {},
+    dw = +c.dw || 16,
+    n = (c.hvs !== false ? 1 : 0) + (c.gvs !== false ? 1 : 0);
+  const add = n ? fitFloorRows(dw, c.top || 'f', n) : null;
+  return add ? [...rows.filter(r => !/^flw/.test(r[0])), ...add] : rows;
+}
+/** Part of the 3D key of a fixture: the loaded state of its library connectors. */
+function fitFixKey(e) {
+  if (e.kind !== 'floorout') return 0;
+  const c = e.cfg || {};
+  return fitFloorKey(+c.dw || 16, c.top || 'f');
 }
 
 // ===== blocks/plumbing/plumb-parts.js =====
@@ -153189,6 +158037,7 @@ specSection('fixtures', { order: 230, title: 'Сантехника' });
 
 
 
+
 const TECE_COL = '#b9c0c7',
   TECE_PLATE = '#8b939c';
 const TECEM = {
@@ -153269,7 +158118,8 @@ FIXK.tecemod = {
       }
     ];
   },
-  k3: () => [profileReady(profileId()), profileReady(angleId())],
+  fitOwn: true,
+  k3: () => [profileReady(profileId()), profileReady(angleId()), fitModuleKey()],
   build(mb, e) {
     const g = teceGeo(e),
       W = g.W,
@@ -153303,9 +158153,13 @@ FIXK.tecemod = {
       mb.box(k * (W / 2 - s / 2) - 40, 0, 0, k * (W / 2 - s / 2) + 40, 80, 5, TECE_PLATE);
       mb.box(k * (W / 2 - s / 2) - 25, 0, H - 120, k * (W / 2 - s / 2) + 25, 10, H - 40, TECE_PLATE);
     }
+    // TECE library models: the mounting plate for two wall elbows and the elbows (factory graphics while the files load)
+    const fo = fitModuleOutlets(mb, [-75, 75], 20, g.wz);
     if (e.cfg.type === 'mixer') {
-      mb.tag('Монтажная пластина смесителя');
-      mb.box(-W / 2 + s, 20, g.wz - 60, W / 2 - s, 26, g.wz + 60, TECE_PLATE);
+      if (!fo) {
+        mb.tag('Монтажная пластина смесителя');
+        mb.box(-W / 2 + s, 20, g.wz - 60, W / 2 - s, 26, g.wz + 60, TECE_PLATE);
+      }
     } else {
       if (!model) {
         mb.tag(e.cfg.type === 'vanity' ? 'Траверса под тумбу' : 'Траверса под раковину / тумбу');
@@ -153317,8 +158171,10 @@ FIXK.tecemod = {
       mb.tube([0, 30, 380], [0, 30, g.dz], 25, '#8a8f96', 14);
       mb.tube([0, 30, g.dz], [0, 90, g.dz], 25, '#8a8f96', 14);
     }
-    mb.tag('Водорозетки ½″');
-    for (const x of [-75, 75]) mb.tube([x, 20, g.wz], [x, 70, g.wz], 12, CHR, 10);
+    if (!fo) {
+      mb.tag('Водорозетки ½″');
+      for (const x of [-75, 75]) mb.tube([x, 20, g.wz], [x, 70, g.wz], 12, CHR, 10);
+    }
   },
   panel: e => {
     const g = teceGeo(e);
@@ -153346,7 +158202,8 @@ FIXK.tecemod = {
       ['tecem' + e.cfg.type + g.W, `Модуль TECEprofil ${g.T.n}, ${g.W}×${g.H} мм (профиль и уголки — ниже)`],
       ...profileSpecRows(P.lens, P.angles),
       ['tecemf', 'Комплект крепления модуля TECEprofil к стене и полу'],
-      ...(e.cfg.type === 'mixer' ? [] : [['tecems', 'Шпильки М10 с гайками для раковины / тумбы (комплект)']])
+      ...(e.cfg.type === 'mixer' ? [] : [['tecems', 'Шпильки М10 с гайками для раковины / тумбы (комплект)']]),
+      ...fitModuleRows()
     ];
   }
 };
