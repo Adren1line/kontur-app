@@ -10512,6 +10512,7 @@ html #app #side kbd {
     <div class="chip" id="stgChip"><span class="cap">Стадия</span><button id="stageBtn" class="stgbtn" title="Стадия черчения: своя видимость и свои размеры">Вся модель</button><i class="car">▾</i><button id="stgMore" class="more" title="Планы демонтажа и монтажа, стиль размеров, масштаб аннотаций" aria-label="Стадия: ещё" aria-haspopup="true">⋮</button></div>
     <div class="chip hgrp" id="hModes"><span class="cap">Режимы</span><button id="bModes" class="wide" title="Сети, светорасчёт, расчёт воздуха, AR"><span id="modeVal">Обычный</span><i class="car">▾</i></button><button id="modesMore" class="more" title="Все разделы на плане, показ фаз" aria-label="Режимы: ещё" aria-haspopup="true">⋮</button><div class="hpop" hidden>
       <button id="bNV" class="wide" title="Вид инженерных сетей · СЕТИ">Сети</button>
+      <button id="bFlow" class="wide" title="Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) · ТЕЧЕНИЕ">Течение</button>
       <button id="bLC" class="wide" title="Светорасчёт: зоны, нормы освещённости, тепловая карта, IES">☀ Светорасчёт</button>
       <button id="bAC" class="wide" title="Воздух помещений: зоны расчёта, нормы воздухообмена, холод и тепло, карта скоростей; открыть, изменить и удалить расчёт">≋ Расчёт воздуха</button>
       </div></div>
@@ -10697,7 +10698,7 @@ html #app #side kbd {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.107';
+const APP_VER = '59.108';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -12484,6 +12485,268 @@ const xfLocal = (e, z0 = 0) => {
 
 docDefaults.elec = defaultElec;
 docDefaults.vent = defaultVent;
+
+// ===== blocks/routing/flow-path.js =====
+/**
+ * blocks/routing/flow-path
+ *
+ * «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по
+ * топологии от источника к потребителям (или наоборот для канализации и обратки), а не по порядку точек.
+ *
+ * Общая часть — здесь: `flowSolve` принимает линии с ключами узлов на концах (порт прибора, устройство, свободная точка)
+ * и находит узлы по геометрии (стык концов, врезка в середину другой линии), делит линии в врезках на участки и
+ * ориентирует участки обходом в ширину от корней. Правила дисциплины (что источник, что потребитель, как называть узел)
+ * задают блоки plumbing и electrical через `flowProvider(тип, трассировщик)`; блок view3d рисует результат и берёт
+ * путь через `uiHooks.flowPathOf` (точка расширения: слои не импортируют друг друга).
+ *
+ * Формат пути (`FlowPath`): { kind: 'water'|'sewer'|'heat'|'power', sys, title, col, ids: [id элементов],
+ * touch: [id приборов на концах], runs: [{ id, pts: [[x, y, z], …] (мм, по ходу потока), known }], hubs: [{ p, name }] (коллекторы по пути), sources: [{ p, name, ent }], sinks: [{ p, name, ent, note }],
+ * len (мм), notes: [строки], noSource }.
+ */
+
+
+/** Registry of the flow tracers by element type: `flowProvider('pipe', e => FlowPath | null)`. */
+const FLOW_PROV = new Map();
+/** Registers the tracer of the element type `type`: a function (element) → FlowPath or null (the element has no flow). */
+function flowProvider(type, fn) {
+  FLOW_PROV.set(type, fn);
+}
+/** True when the element type has a flow tracer (a pipe, a cable route). */
+const hasFlow = e => !!e && FLOW_PROV.has(e.type);
+
+const memo = { ver: -1, key: '', map: new Map() };
+/** Flow path of the element (the whole line it belongs to, oriented), or null; kept per document version (C6). */
+function flowPathOf(e) {
+  if (!e || !FLOW_PROV.has(e.type)) return null;
+  const key = String(documentState.docVer);
+  if (memo.key !== key) {
+    memo.key = key;
+    memo.map = new Map();
+  }
+  if (memo.map.has(e.id)) return memo.map.get(e.id);
+  let p = null;
+  try {
+    p = FLOW_PROV.get(e.type)(e) || null;
+  } catch (err) {
+    console.warn('flowPathOf', err);
+  }
+  memo.map.set(e.id, p);
+  return p;
+}
+uiHooks.flowPathOf = flowPathOf;
+
+/** Distance between two [x, y, …] points in the plan (mm). */
+const d2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+/** Length of a polyline of [x, y, z] points in the plan (mm). */
+function flowPlen(pts) {
+  let s = 0;
+  for (let i = 1; i < pts.length; i++) s += d2(pts[i - 1], pts[i]);
+  return s;
+}
+/** Nearest point of the segment a–b to p in the plan: { q: [x, y, z], t } (t — the share along the segment, 0…1). */
+function segNear(a, b, p) {
+  const dx = b[0] - a[0],
+    dy = b[1] - a[1],
+    L2 = dx * dx + dy * dy;
+  const t = L2 < 1e-9 ? 0 : Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2));
+  return { q: [a[0] + dx * t, a[1] + dy * t, (a[2] || 0) + ((b[2] || 0) - (a[2] || 0)) * t], t };
+}
+/** The part of a polyline between the plan-distances s0 and s1 from its start (with the cut points interpolated). */
+function subLine(pts, s0, s1) {
+  const out = [];
+  let cum = 0;
+  const at = (a, b, s) => {
+    const L = d2(a, b) || 1,
+      t = (s - cum) / L;
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (a[2] || 0) + ((b[2] || 0) - (a[2] || 0)) * t];
+  };
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i],
+      b = pts[i + 1],
+      L = d2(a, b),
+      e = cum + L;
+    if (e > s0 + 1e-6 && cum < s1 - 1e-6) {
+      if (!out.length) out.push(cum >= s0 ? a : at(a, b, s0));
+      out.push(e <= s1 ? b : at(a, b, s1));
+    }
+    cum = e;
+  }
+  if (out.length < 2) out.push(pts[pts.length - 1]);
+  return out;
+}
+
+/**
+ * Orients the line network that contains the line `start`.
+ *  lines: [{ id, pts: [[x, y, z], …], a, b }] — a / b are the node keys of the first / last point (null — find by geometry);
+ *  opt: { start (line id), root: key => boolean (source nodes), reverse (flow goes TO the roots), tol (mm, default 40),
+ *         fallback: nodes => [keys] (roots when the component has none) }.
+ * Returns { runs: [{ id, pts, from, to, known }], nodes: Map(key → { key, p, deg, root, leaf }), roots: [keys], leaves: [keys],
+ * lineIds: [ids], noRoot }. A run is a line piece between two nodes (a line is cut at the branches that join it in the middle).
+ */
+function flowSolve(lines, opt) {
+  const tol = opt.tol || 40;
+  const nodes = new Map();
+  let jn = 0;
+  const node = (key, p) => {
+    let n = nodes.get(key);
+    if (!n) nodes.set(key, (n = { key, p: [p[0], p[1], p[2] || 0], deg: 0 }));
+    return n;
+  };
+  const ends = [];
+  for (const L of lines) {
+    ends.push({ L, i: 0, k: L.a, p: L.pts[0] }, { L, i: 1, k: L.b, p: L.pts[L.pts.length - 1] });
+  }
+  for (const en of ends) if (en.k != null) node(en.k, en.p);
+  // loose ends: touching ends form a junction (or join the node that stands there)
+  const freeEnds = ends.filter(en => en.k == null);
+  for (const en of freeEnds) {
+    let hit = null;
+    for (const n of nodes.values())
+      if (d2(n.p, en.p) <= tol) {
+        hit = n;
+        break;
+      }
+    if (!hit) hit = node('j' + jn++, en.p);
+    en.k = hit.key;
+    hit.deg++;
+  }
+  for (const en of ends) if (en.k != null && !freeEnds.includes(en)) node(en.k, en.p).deg++;
+  // a single loose end lying on the middle of another line is a branch (tee): the host line is cut there
+  const cuts = new Map();
+  for (const en of freeEnds) {
+    const n = nodes.get(en.k);
+    if (n.deg !== 1 || n.tee) continue;
+    let best = null;
+    for (const H of lines) {
+      if (H === en.L) continue;
+      let cum = 0;
+      for (let i = 0; i < H.pts.length - 1; i++) {
+        const a = H.pts[i],
+          b = H.pts[i + 1],
+          sg = segNear(a, b, en.p),
+          dd = d2(sg.q, en.p),
+          L = d2(a, b);
+        if (dd <= tol && (!best || dd < best.dd)) {
+          const s = cum + L * sg.t;
+          // the line end itself is an end-to-end joint, not a tee
+          if (s > tol && s < flowPlen(H.pts) - tol) best = { H, s, q: sg.q, dd };
+        }
+        cum += L;
+      }
+    }
+    if (best) {
+      n.tee = true;
+      n.p = best.q;
+      if (!cuts.has(best.H)) cuts.set(best.H, []);
+      cuts.get(best.H).push({ s: best.s, k: n.key });
+    }
+  }
+  // edges: pieces of the lines between the nodes
+  const edges = [];
+  for (const L of lines) {
+    const cs = (cuts.get(L) || []).slice().sort((x, y) => x.s - y.s);
+    const total = flowPlen(L.pts);
+    const marks = [{ s: 0, k: nodeKey(L, 0, ends) }, ...cs, { s: total, k: nodeKey(L, 1, ends) }];
+    for (let i = 0; i + 1 < marks.length; i++)
+      edges.push({
+        id: L.id,
+        a: marks[i].k,
+        b: marks[i + 1].k,
+        pts: marks.length === 2 ? L.pts : subLine(L.pts, marks[i].s, marks[i + 1].s)
+      });
+  }
+  // the component of the start line
+  const adj = new Map();
+  for (const e of edges) {
+    for (const k of [e.a, e.b]) if (!adj.has(k)) adj.set(k, []);
+    adj.get(e.a).push(e);
+    adj.get(e.b).push(e);
+  }
+  const comp = new Set(),
+    seenN = new Set(),
+    st = edges.filter(e => e.id === opt.start).flatMap(e => [e.a, e.b]);
+  while (st.length) {
+    const k = st.pop();
+    if (seenN.has(k)) continue;
+    seenN.add(k);
+    for (const e of adj.get(k) || []) {
+      comp.add(e);
+      st.push(e.a === k ? e.b : e.a);
+    }
+  }
+  // the degree of a node is counted by the pieces of the component
+  const deg = new Map();
+  for (const e of comp) {
+    deg.set(e.a, (deg.get(e.a) || 0) + 1);
+    deg.set(e.b, (deg.get(e.b) || 0) + 1);
+  }
+  let roots = [...seenN].filter(k => opt.root(k));
+  let noRoot = false;
+  if (!roots.length && opt.fallback)
+    roots = opt.fallback(
+      [...seenN].map(k => nodes.get(k)),
+      [...comp]
+    );
+  if (!roots.length) noRoot = true;
+  // breadth-first orientation away from the roots
+  const depth = new Map(roots.map(k => [k, 0]));
+  const q = roots.slice();
+  const dir = new Map();
+  for (let h = 0; h < q.length; h++) {
+    const k = q[h];
+    for (const e of adj.get(k) || []) {
+      if (!comp.has(e) || dir.has(e)) continue;
+      const o = e.a === k ? e.b : e.a;
+      if (depth.has(o) && depth.get(o) < depth.get(k)) continue; // an edge back to the parent side
+      dir.set(e, k);
+      if (!depth.has(o)) {
+        depth.set(o, depth.get(k) + 1);
+        q.push(o);
+      }
+    }
+  }
+  const runs = [];
+  for (const e of comp) {
+    const from = dir.get(e);
+    let a = e.a,
+      b = e.b,
+      pts = e.pts;
+    const known = from != null;
+    if (known && from === b) {
+      [a, b] = [b, a];
+      pts = pts.slice().reverse();
+    }
+    if (known && opt.reverse) {
+      [a, b] = [b, a];
+      pts = pts.slice().reverse();
+    }
+    runs.push({ id: e.id, pts, from: a, to: b, known });
+  }
+  const rootSet = new Set(roots);
+  const out = new Map();
+  for (const k of seenN) {
+    const n = nodes.get(k);
+    out.set(k, {
+      key: k,
+      p: n.p,
+      deg: deg.get(k) || 0,
+      root: rootSet.has(k),
+      leaf: (deg.get(k) || 0) === 1 && !rootSet.has(k)
+    });
+  }
+  return {
+    runs,
+    nodes: out,
+    roots,
+    leaves: [...out.values()].filter(n => n.leaf).map(n => n.key),
+    lineIds: [...new Set(runs.map(r => r.id))],
+    noRoot
+  };
+}
+/** Node key of the end `i` (0 — first, 1 — last point) of the line L as resolved in `ends`. */
+function nodeKey(L, i, ends) {
+  return ends.find(en => en.L === L && en.i === i).k;
+}
 
 // ===== blocks/building/walls/profiles.js =====
 /**
@@ -24159,7 +24422,11 @@ function applySel3D() {
       o.hid3 = false;
       unhid = true;
     }
-    const gh = (NV.on && !o.net) || !!(Ld && Ld.dim) || !!(en && scrDimmed(en));
+    const gh =
+      (NV.on && !o.net) ||
+      !!(Ld && Ld.dim) ||
+      !!(en && scrDimmed(en)) ||
+      !!(uiHooks.flowFxDims && uiHooks.flowFxDims(id));
     const ph = en && uiHooks.phaseMat3 ? uiHooks.phaseMat3(en) : null;
     o.obj.traverse(m => {
       if (m.isMesh && m.userData.base)
@@ -24168,6 +24435,7 @@ function applySel3D() {
     });
   }
   if (unhid && !hideState.skip) sync3D();
+  if (uiHooks.flowFxSync) uiHooks.flowFxSync();
   const es = selEnts();
   const one = es.length === 1 && es[0].type === 'inst' ? V3.objs.get(es[0].id) : null;
   if (one && V3.gizmo) {
@@ -47595,6 +47863,126 @@ function initPipeNetwork() {
   } catch (e) {}
 }
 
+// ===== blocks/plumbing/pipe-flow.js =====
+/**
+ * blocks/plumbing/pipe-flow
+ *
+ * Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии. Вода (ХВС, ГВС) и подача
+ * отопления идут от источника (ввод, стояк, котёл, коллектор без подводящей трубы) к приборам; канализация — от приборов к
+ * стояку; обратка отопления и циркуляция — к коллектору или котлу. Общий обход — `flowSolve` блока routing, здесь только
+ * правила: что является узлом, источником и приёмником.
+ */
+
+
+
+
+
+/** Systems where the flow goes TO the root: sewage (to the riser), heating return, circulation. */
+const REVERSE = new Set(['otr', 'chr', 'gvc']);
+/** True for a fixture port that gives the medium to the system (a riser, a boiler, a water inlet). */
+const isSrc = (f, s) => {
+  const K = FIXK[f.kind];
+  return (
+    !!(K && K.src) || ((f.kind === 'boiler' || f.kind === 'wheater') && (s === 'gvs' || s === 'ot' || s === 'otr'))
+  );
+};
+/** Display name of the owner of a port (fixture kind name or catalogue element name). */
+function ownerName(q) {
+  if (q.fix) {
+    const K = FIXK[q.fix.kind];
+    return (K && K.n) || q.fix.kind;
+  }
+  return (q.inst && (q.inst.name || q.inst.kind)) || q.n || 'Прибор';
+}
+/**
+ * Flow path of the pipe e: the connected network of the same system oriented from the source to the consumers
+ * (FlowPath, see routing/flow-path), or null.
+ */
+function pipeFlowPath(e) {
+  const sys = e.sys,
+    S0 = PSYS[sys] || PSYS.hvs,
+    sewer = pkind(e) === 'sewer',
+    rev = sewer || REVERSE.has(sys);
+  const pipes = S.ents.filter(p => p.type === 'pipe' && p.sys === sys && visible(p) && p.pts && p.pts.length > 1);
+  const info = new Map(),
+    inlet = new Set();
+  const lines = pipes.map(p => {
+    const zs = pipeZ(p);
+    const pts = p.pts.map((q, i) => [q.x, q.y, zs[i] != null ? zs[i] : q.z || 0]);
+    const key = en => {
+      const q = portAt({ ...en.p, z: pts[en.i][2] }, 30, S0.g);
+      if (!q || q.s !== sys) return null;
+      const f = q.fix,
+        mf = f && f.kind === 'manifold';
+      const k = f ? `f${f.id}:${mf ? S0.g : q.s}` : `i${q.inst.id}:${q.s}`;
+      if (!info.has(k)) info.set(k, { q, f, mf, name: ownerName(q) });
+      if (mf && /^ввод/.test(q.n || '')) inlet.add(k);
+      return k;
+    };
+    const [a, b] = pipeEnds(p).map(key);
+    return { id: p.id, pts, a, b, d: p.d };
+  });
+  // sources: a fixture that gives the medium (a riser, a boiler); a manifold with nothing on its inlet is the source only when the net has none
+  const rootFix = k => {
+    const I = info.get(k);
+    if (!I || !I.f) return false;
+    return sewer ? I.f.kind === 'riserK' : !I.mf && isSrc(I.f, sys);
+  };
+  const rootMf = k => {
+    const I = info.get(k);
+    return !!I && !sewer && I.mf && !inlet.has(k);
+  };
+  const lowest = sewer
+    ? nodes => {
+        const free = nodes.filter(n => n.deg === 1 && !info.has(n.key));
+        if (!free.length) return [];
+        free.sort((x, y) => x.p[2] - y.p[2]);
+        return [free[0].key];
+      }
+    : null;
+  let R = flowSolve(lines, { start: e.id, root: rootFix, reverse: rev, fallback: lowest });
+  if (R.noRoot) R = flowSolve(lines, { start: e.id, root: rootMf, reverse: rev, fallback: lowest });
+  const where = k => R.nodes.get(k);
+  const mk = k => {
+    const I = info.get(k),
+      n = where(k);
+    return { p: n.p, name: I ? I.name : 'свободный конец', ent: I ? (I.f || I.q.inst).id : null, key: k };
+  };
+  const ends = [...R.nodes.values()].filter(n => n.root || n.leaf).map(n => ({ ...mk(n.key), root: n.root }));
+  const len = R.runs.reduce((s, r) => s + flowPlen(r.pts), 0);
+  const ds = R.lineIds.map(id => (lines.find(l => l.id === id) || {}).d).filter(Boolean);
+  const kind = sewer ? 'sewer' : pkind(e) === 'heat' ? 'heat' : 'water';
+  const consumers = ends.filter(x => (rev ? !x.root : !x.root)).length;
+  const notes = [
+    `${S0.n} ${S0.full}`,
+    `Труб: ${R.lineIds.length}, длина ≈ ${(len / 1000).toFixed(1).replace('.', ',')} м` +
+      (ds.length ? `, Ø${Math.min(...ds)}–${Math.max(...ds)}` : ''),
+    rev
+      ? sewer
+        ? `Стоков: ${consumers} приборов → стояк`
+        : `Приборов: ${consumers} → к коллектору / котлу`
+      : `К приборам: ${consumers}`
+  ];
+  return {
+    kind,
+    sys,
+    title: S0.full,
+    col: S0.col,
+    ids: R.lineIds,
+    touch: ends.map(x => x.ent).filter(x => x != null),
+    runs: R.runs.map(r => ({ id: r.id, pts: r.pts, known: r.known })),
+    sources: ends.filter(x => (rev ? !x.root : x.root)).map(x => ({ p: x.p, name: x.name, ent: x.ent })),
+    sinks: ends.filter(x => (rev ? x.root : !x.root)).map(x => ({ p: x.p, name: x.name, ent: x.ent })),
+    hubs: [...R.nodes.values()]
+      .filter(n => !n.root && n.deg > 1 && info.has(n.key) && info.get(n.key).mf)
+      .map(n => ({ p: n.p, name: info.get(n.key).name })),
+    len,
+    notes,
+    noSource: R.noRoot
+  };
+}
+flowProvider('pipe', pipeFlowPath);
+
 // ===== blocks/plumbing/manifold-3d.js =====
 /**
  * blocks/plumbing/manifold-3d
@@ -50884,6 +51272,75 @@ function elecEngSpec(put) {
   wireHopSpec(put);
   jbSpec(put);
 }
+
+// ===== blocks/electrical/wire-flow.js =====
+/**
+ * blocks/electrical/wire-flow
+ *
+ * Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств. Направление —
+ * от щита к устройствам по топологии (концы трасс — устройства `from` / `to`, врезки в середину трассы), а не по порядку
+ * точек. У конечных устройств — название, мощность; в сводке — автомат группы и сумма мощностей. Общий обход — `flowSolve`
+ * блока routing.
+ */
+
+
+
+
+/** Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height. */
+function wireRoute3(w) {
+  const R = w.rt && w.rt.pts3;
+  if (R && R.length > 1) return R.map(p => [p[0], p[1], p[2]]);
+  return w.pts.map(p => [p.x, p.y, w.z || 0]);
+}
+/**
+ * Flow path of the wire w: all the cable routes of its group, oriented from the panel to the devices
+ * (FlowPath, see routing/flow-path), or null.
+ */
+function wireFlowPath(w) {
+  const g = w.group;
+  const ws = S.ents.filter(x => x.type === 'wire' && x.group === g && visible(x) && x.pts && x.pts.length > 1);
+  const dev = new Map();
+  const key = id => {
+    const d = id != null ? byId(id) : null;
+    if (!d) return null;
+    dev.set(`d${d.id}`, d);
+    return `d${d.id}`;
+  };
+  const lines = ws.map(x => ({ id: x.id, pts: wireRoute3(x), a: key(x.from), b: key(x.to) }));
+  const R = flowSolve(lines, { start: w.id, root: k => !!dev.get(k) && dev.get(k).kind === 'panel', tol: 80 });
+  const grp = (S.elec.groups || []).find(x => x.n === g) || {};
+  const name = d => (DEVK[d.kind] || {}).n || d.kind;
+  const leaves = R.leaves.map(k => ({ k, d: dev.get(k), p: R.nodes.get(k).p }));
+  const sinks = leaves.map(l => ({
+    p: l.p,
+    ent: l.d ? l.d.id : null,
+    name: l.d ? name(l.d) : 'свободный конец трассы',
+    note: l.d && l.d.pw > 0 ? `${l.d.pw} Вт` : ''
+  }));
+  const used = [...R.nodes.keys()].map(k => dev.get(k)).filter(Boolean);
+  const total = used.reduce((s, d) => s + (d.pw || 0), 0);
+  const len = R.runs.reduce((s, r) => s + flowPlen(r.pts), 0);
+  const notes = [
+    `Группа ${g}${grp.name ? ' «' + grp.name + '»' : ''}`,
+    `Автомат: ${grp.brk || '—'}${grp.cable ? ' · ' + grp.cable : ''}`,
+    `Устройств: ${used.filter(d => d.kind !== 'panel').length}, нагрузка ≈ ${total} Вт, трасса ≈ ${(len / 1000).toFixed(1).replace('.', ',')} м`
+  ];
+  return {
+    kind: 'power',
+    sys: 'g' + g,
+    title: `Группа ${g}${grp.name ? ' · ' + grp.name : ''}`,
+    col: grp.col || '#f2c94c',
+    ids: R.lineIds,
+    touch: used.map(d => d.id),
+    runs: R.runs.map(r => ({ id: r.id, pts: r.pts, known: r.known })),
+    sources: R.roots.map(k => ({ p: R.nodes.get(k).p, name: 'Щит · ' + (grp.brk || 'автомат'), ent: dev.get(k).id })),
+    sinks,
+    len,
+    notes,
+    noSource: R.noRoot
+  };
+}
+flowProvider('wire', wireFlowPath);
 
 // ===== blocks/electrical/wiring.js =====
 /**
@@ -56068,6 +56525,326 @@ defineTools({
     }
   }
 });
+
+// ===== blocks/view3d/flow-fx.js =====
+/**
+ * blocks/view3d/flow-fx
+ *
+ * Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или
+ * провода (`FlowPath` блока routing, берётся через `uiHooks.flowPathOf`) рисуется поверх сцены цветной трассой, остальные
+ * объекты приглушаются (через applySel3D), по трассе бегут стрелки по ходу потока, у приёмников — подписи (название,
+ * мощность, автомат). Анимация выключается кнопкой «Течение» / командой ТЕЧЕНИЕ (путь и подсветка остаются).
+ *
+ * Объекты эффекта лежат в группе `V3.root` с пометкой `userData.fx` — выбор лучом их пропускает.
+ */
+
+
+
+
+
+/** State of the effect: `anim` — arrows move; `path` — the path on show; `external` — somebody else calls `flowFxTick` (AR). */
+const flowFxState = {
+  anim: true,
+  path: null,
+  group: null,
+  markers: [],
+  t: 0,
+  loop: 0,
+  external: false,
+  keep: null
+};
+
+/** True when the object of the element `id` must be dimmed because a path is on show and the element is not on it. */
+function flowFxDims(id) {
+  const P = flowFxState.path;
+  if (!P) return false;
+  return !(P.ids.includes(id) || (P.touch || []).includes(id));
+}
+/** Adds a prism (a thick segment a–b of radius r) to the position / index arrays of a mesh. */
+function prism(pos, idx, a, b, r) {
+  const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const L = Math.hypot(d[0], d[1], d[2]);
+  if (L < 1) return;
+  const u = d.map(x => x / L);
+  const h = Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+  let n1 = [u[1] * h[2] - u[2] * h[1], u[2] * h[0] - u[0] * h[2], u[0] * h[1] - u[1] * h[0]];
+  const l1 = Math.hypot(...n1);
+  n1 = n1.map(x => x / l1);
+  const n2 = [u[1] * n1[2] - u[2] * n1[1], u[2] * n1[0] - u[0] * n1[2], u[0] * n1[1] - u[1] * n1[0]];
+  const base = pos.length / 3;
+  for (const P of [a, b])
+    for (let i = 0; i < 6; i++) {
+      const t = (i / 6) * Math.PI * 2,
+        c = Math.cos(t) * r,
+        s = Math.sin(t) * r;
+      pos.push(P[0] + n1[0] * c + n2[0] * s, P[1] + n1[1] * c + n2[1] * s, P[2] + n1[2] * c + n2[2] * s);
+    }
+  for (let i = 0; i < 6; i++) {
+    const j = (i + 1) % 6;
+    idx.push(base + i, base + j, base + 6 + i, base + j, base + 6 + j, base + 6 + i);
+  }
+}
+/** Text label sprite (two lines) at the point p of the model (mm). */
+function labelSprite(p, l1, l2, col) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 128;
+  const x = c.getContext('2d');
+  x.fillStyle = 'rgba(20,22,26,.86)';
+  x.strokeStyle = col;
+  x.lineWidth = 6;
+  x.beginPath();
+  x.rect(4, 4, 504, 120);
+  x.fill();
+  x.stroke();
+  x.fillStyle = '#fff';
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  const fit = (t, sz, y, w) => {
+    x.font = `700 ${sz}px system-ui, sans-serif`;
+    while (x.measureText(t).width > w && sz > 14) x.font = `700 ${--sz}px system-ui, sans-serif`;
+    x.fillText(t, 256, y);
+  };
+  fit(l1, 38, l2 ? 44 : 64, 480);
+  if (l2) {
+    x.fillStyle = col;
+    fit(l2, 34, 90, 480);
+  }
+  const sp = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true })
+  );
+  sp.center.set(0.5, 0);
+  sp.scale.set(900, 225, 1);
+  sp.position.set(p[0], p[1], p[2] + 120);
+  sp.renderOrder = 12;
+  sp.userData.fx = true;
+  return sp;
+}
+/** Removes the effect objects (geometry, materials, label textures) from the scene. */
+function flowFxDispose() {
+  const g = flowFxState.group;
+  if (g) {
+    if (g.parent) g.parent.remove(g);
+    g.traverse(o => {
+      if (o.geometry && !o.userData.shared) o.geometry.dispose();
+      if (o.material) {
+        if (o.material.map) o.material.map.dispose();
+        o.material.dispose();
+      }
+    });
+  }
+  flowFxState.group = null;
+  flowFxState.markers = [];
+}
+/** Builds the effect group of a path: the traced line, the arrows, the labels of the sources and the sinks. */
+function flowFxBuild(P) {
+  const g = new THREE.Group();
+  g.userData.fx = true;
+  const col = new THREE.Color(P.col || '#4a8ef0');
+  const lum = new THREE.Color().copy(col).lerp(new THREE.Color(0xffffff), 0.25);
+  const pos = [],
+    idx = [];
+  const r = P.kind === 'power' ? 14 : 20;
+  for (const run of P.runs) for (let i = 0; i + 1 < run.pts.length; i++) prism(pos, idx, run.pts[i], run.pts[i + 1], r);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setIndex(idx);
+  const line = new THREE.Mesh(
+    geo,
+    new THREE.MeshBasicMaterial({
+      color: lum,
+      transparent: true,
+      opacity: 0.8,
+      depthTest: false,
+      side: THREE.DoubleSide
+    })
+  );
+  line.renderOrder = 8;
+  line.userData.fx = true;
+  g.add(line);
+  // arrows along the flow
+  const total = P.runs.reduce((s, x) => s + (x.known ? x.len || 0 : 0), 0);
+  let allLen = 0;
+  for (const run of P.runs) {
+    run.cum = [0];
+    for (let i = 1; i < run.pts.length; i++)
+      run.cum.push(run.cum[i - 1] + Math.hypot(...run.pts[i].map((v, k) => v - run.pts[i - 1][k])));
+    run.len = run.cum[run.cum.length - 1];
+    allLen += run.known ? run.len : 0;
+  }
+  void total;
+  const space = Math.max(450, allLen / 320);
+  const ah = P.kind === 'power' ? 90 : 120;
+  const cone = new THREE.ConeGeometry(ah * 0.34, ah, 8);
+  const amat = new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true, opacity: 0.95 });
+  const outl = new THREE.MeshBasicMaterial({ color: col, depthTest: false, transparent: true, opacity: 0.95 });
+  P.runs.forEach((run, ri) => {
+    if (!run.known || run.len < 60) return;
+    const n = Math.max(1, Math.round(run.len / space));
+    for (let k = 0; k < n; k++) {
+      const m = new THREE.Mesh(cone, k % 2 ? amat : outl);
+      m.userData.fx = true;
+      m.userData.shared = true;
+      m.renderOrder = 10;
+      m.frustumCulled = false;
+      flowFxState.markers.push({ m, ri, off: (k / n) * run.len, n });
+      g.add(m);
+    }
+  });
+  // labels
+  const lab = (arr, pre, c, max) => {
+    for (const s of arr.slice(0, max)) g.add(labelSprite(s.p, (pre ? pre + ' ' : '') + s.name, s.note || '', c));
+  };
+  lab(P.sinks, '', P.kind === 'sewer' ? '#c9a27a' : '#6ee7a3', 40);
+  lab(P.sources, P.kind === 'sewer' ? 'Из:' : 'От:', '#ffd166', 6);
+  return g;
+}
+/** Puts the arrows in place for the time t (seconds): along the runs by the speed of the flow, still when the animation is off. */
+function flowFxTick(now) {
+  const F = flowFxState,
+    P = F.path;
+  if (!P || !F.group) return;
+  const t = F.anim ? now / 1000 : 0;
+  F.t = t;
+  const speed = P.kind === 'power' ? 900 : 500;
+  const up = new THREE.Vector3(0, 1, 0),
+    dv = new THREE.Vector3();
+  for (const k of F.markers) {
+    const run = P.runs[k.ri];
+    let s = (k.off + t * speed) % run.len;
+    if (s < 0) s += run.len;
+    let i = 1;
+    while (i < run.cum.length - 1 && run.cum[i] < s) i++;
+    const a = run.pts[i - 1],
+      b = run.pts[i],
+      L = run.cum[i] - run.cum[i - 1] || 1,
+      f = (s - run.cum[i - 1]) / L;
+    k.m.position.set(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f);
+    dv.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+    k.m.quaternion.setFromUnitVectors(up, dv);
+  }
+}
+/** Internal frame loop of the 3D window while the arrows move (AR runs its own frames and calls flowFxTick). */
+function flowFxLoop() {
+  const F = flowFxState;
+  F.loop = 0;
+  if (!F.path || !F.anim || F.external) return;
+  flowFxTick(performance.now());
+  req3();
+  F.loop = requestAnimationFrame(flowFxLoop);
+}
+/** Shows the path (null — hides it): the line, arrows and labels over the scene, the rest of the model dimmed. */
+function flowFxShow(P) {
+  const F = flowFxState;
+  if (F.path === P) return;
+  flowFxDispose();
+  F.path = P || null;
+  if (P && typeof THREE !== 'undefined' && V3.inited) {
+    F.group = flowFxBuild(P);
+    V3.root.add(F.group);
+    flowFxTick(performance.now());
+    if (!F.loop && !F.external) F.loop = requestAnimationFrame(flowFxLoop);
+  }
+  applySel3D();
+  req3();
+}
+/** Takes the path from the selection: exactly one pipe or cable route selected shows its line, anything else hides it. */
+function flowFxSync() {
+  if (!V3.inited || !uiHooks.flowPathOf) return;
+  let P = null;
+  if (S.sel.size === 1) {
+    const id = [...S.sel][0];
+    const e = S.ents.find(x => x.id === id);
+    if (e) P = uiHooks.flowPathOf(e);
+  }
+  if (P !== flowFxState.path) flowFxShow(P);
+}
+/** Turns the animation of the flow on or off (the path stays shown); returns the new state. */
+function flowFxToggle() {
+  const F = flowFxState;
+  F.anim = !F.anim;
+  const b = $('#bFlow');
+  if (b) b.textContent = F.anim ? 'Течение' : 'Течение: выкл';
+  if (F.anim && F.path && !F.loop && !F.external) F.loop = requestAnimationFrame(flowFxLoop);
+  else flowFxTick(performance.now());
+  req3();
+  if (uiHooks.log)
+    uiHooks.log(F.anim ? 'Течение: анимация включена' : 'Течение: анимация выключена, путь остаётся подсвеченным');
+  return F.anim;
+}
+/* applySel3D (build.js) asks the effect through the hooks: the dimming of the other objects and the path of the selection */
+uiHooks.flowFxDims = flowFxDims;
+uiHooks.flowFxSync = flowFxSync;
+
+// ===== blocks/view3d/hover-fx.js =====
+/**
+ * blocks/view3d/hover-fx
+ *
+ * Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра
+ * без проверки глубины. Один объект за раз; прежние материалы возвращаются при смене объекта и при `hoverFxSet(null)`.
+ * Рёбра и копии материалов помечены `userData.fx`, выбор лучом их пропускает.
+ */
+
+
+const hoverSt = { id: null, recs: [] };
+const HOVER_MATS = new WeakMap();
+const GEO_EDGES = new WeakMap();
+/** Glowing copy of a material (kept per source material). */
+function glowMat(m) {
+  let g = HOVER_MATS.get(m);
+  if (!g) {
+    g = m.clone();
+    if (g.emissive) {
+      g.emissive.setHex(0x1f7aff);
+      g.emissiveIntensity = 0.5;
+    } else if (g.color) g.color.setHex(0x59a9ff);
+    g.userData = { ...g.userData, hover: true };
+    HOVER_MATS.set(m, g);
+  }
+  return g;
+}
+/** True when the material (or every one of an array) is a glowing copy of this module. */
+const isGlow = m =>
+  Array.isArray(m) ? m.every(x => x.userData && x.userData.hover) : !!(m.userData && m.userData.hover);
+/** Returns every changed mesh to its own material and removes the outlines. */
+function hoverFxRestore() {
+  for (const r of hoverSt.recs) {
+    const cur = r.m.material;
+    if (isGlow(cur)) r.m.material = r.prev;
+    if (r.line && r.line.parent) r.line.parent.remove(r.line);
+  }
+  hoverSt.recs = [];
+}
+/** Highlights the 3D object of the element `id` (null — nothing); safe to call every frame with the same id. */
+function hoverFxSet(id) {
+  if (!V3.inited || typeof THREE === 'undefined') return;
+  const o = id != null ? V3.objs.get(id) : null;
+  if (hoverSt.id === id && o && hoverSt.recs.length && hoverSt.recs.every(r => isGlow(r.m.material))) return;
+  hoverFxRestore();
+  hoverSt.id = o ? id : null;
+  if (!o) return req3();
+  o.obj.traverse(m => {
+    if (!m.isMesh || m.userData.edge || m.userData.fx || !m.visible) return;
+    const prev = m.material;
+    m.material = Array.isArray(prev) ? prev.map(glowMat) : glowMat(prev);
+    let line = null;
+    const g = m.geometry;
+    const n = g.index ? g.index.count : g.attributes.position.count;
+    if (n < 6000) {
+      let eg = GEO_EDGES.get(g);
+      if (!eg) GEO_EDGES.set(g, (eg = new THREE.EdgesGeometry(g, 30)));
+      line = new THREE.LineSegments(
+        eg,
+        new THREE.LineBasicMaterial({ color: 0xbfe3ff, depthTest: false, transparent: true, opacity: 0.95 })
+      );
+      line.renderOrder = 11;
+      line.userData.fx = true;
+      m.add(line);
+    }
+    hoverSt.recs.push({ m, prev, line });
+  });
+  req3();
+}
 
 // ===== blocks/drafting/dynamic-input.js =====
 /**
@@ -107265,6 +108042,7 @@ function clearMarks3() {
 
 
 
+
 /* ---------- settings and anchors ---------- */
 function arCfg() {
   if (!S.x.ar) S.x.ar = { eye: 1.45, fov: 63, stride: 0.7, steps: true, layerOp: {}, geo: null };
@@ -107448,7 +108226,7 @@ function arCss() {
 #arView video,#arView canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #arView,#arView *{touch-action:none}
 #arView .arpanel{touch-action:pan-y}
-#arView .arstat{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 58px);font-size:11.5px;font-weight:600;background:rgba(0,0,0,.45);border-radius:8px;padding:4px 8px;max-width:70%;border:0;color:#fff;font-family:inherit;text-align:left}
+#arView .arstat{position:absolute;left:10px;top:calc(env(safe-area-inset-top,0px) + 106px);font-size:11.5px;font-weight:600;background:rgba(0,0,0,.45);border-radius:8px;padding:4px 8px;max-width:70%;border:0;color:#fff;font-family:inherit;text-align:left}
 #arView .arperm{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);border:0;border-radius:16px;padding:16px 22px;background:#0a84ff;color:#fff;font-weight:700;font-size:16px;line-height:1.25;font-family:inherit;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:80%}
 #arView .arstat.bad{background:rgba(255,69,58,.85)}
 #arView .arbar{position:absolute;left:0;right:0;top:0;display:flex;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));flex-wrap:wrap}
@@ -107457,14 +108235,21 @@ function arCss() {
 #arView .arbtn.warn{background:#ff9f0a;color:#111}
 #arView .arcross{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none}
 #arView .arcross::before,#arView .arcross::after{content:'';position:absolute;background:#fff;box-shadow:0 0 3px #000}
+#arView .arcross.hit::before,#arView .arcross.hit::after{background:#4cc3ff}
+#arView .arhover{position:absolute;left:146px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(28,28,32,.9);border-radius:14px;padding:10px 12px;font-size:13px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-height:40%;overflow:auto}
+#arView .arhover[hidden]{display:none}
+#arView .arh-t{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
+#arView .arh-l{margin-top:3px}
+#arView .arhover .muted{color:#a1a1a6;font-size:12px}
+#arView .arhover .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 #arView .arcross::before{left:21px;top:0;width:2px;height:44px}
 #arView .arcross::after{top:21px;left:0;height:2px;width:44px}
-#arView .armsg{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;font-weight:600;font-size:15px;font-family:inherit;text-shadow:0 1px 3px #000}
+#arView .armsg{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 170px);text-align:center;font-weight:600;font-size:15px;font-family:inherit;text-shadow:0 1px 3px #000}
 #arView .arfoot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px 10px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));flex-wrap:wrap}
 #arView .arbig{border:0;border-radius:999px;padding:13px 22px;background:#fff;color:#111;font-weight:700;font-size:15px;font-family:inherit}
 #arView .arjoy{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45)}
 #arView .arjoy i{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.8)}
-#arView .arpanel{position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 62px);width:min(330px,calc(100% - 20px));max-height:calc(100% - 180px);overflow:auto;background:rgba(28,28,32,.9);border-radius:14px;padding:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px}
+#arView .arpanel{position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 108px);width:min(330px,calc(100% - 20px));max-height:calc(100% - 300px);overflow:auto;background:rgba(28,28,32,.9);border-radius:14px;padding:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px}
 #arView .arpanel h4{margin:0 0 8px;font-size:14px}
 #arView .arpanel label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
 #arView .arpanel input[type=range]{width:140px;accent-color:#0a84ff}
@@ -107541,7 +108326,7 @@ async function arStart() {
   const v = el('div');
   v.id = 'arView';
   v.innerHTML = `<video playsinline muted autoplay></video><div class="arcross"></div>
-<div class="arbar"><button class="arbtn" data-ar="exit">✕ Выход</button><button class="arbtn" data-ar="calib">Привязка</button><button class="arbtn" data-art="info">Свойства</button><button class="arbtn" data-art="note">+ Заметка</button><button class="arbtn" data-ar="notes">Заметки</button><button class="arbtn" data-ar="layers">Слои</button><button class="arbtn" data-ar="more">Ещё</button></div>
+<div class="arbar"><button class="arbtn" data-ar="exit">✕ Выход</button><button class="arbtn" data-ar="calib">Привязка</button><button class="arbtn" data-ar="pick">Выбрать</button><button class="arbtn" data-ar="notehere">+ Заметка</button><button class="arbtn" data-ar="notes">Заметки</button><button class="arbtn" data-ar="layers">Слои</button><button class="arbtn on" data-ar="flow">Течение</button><button class="arbtn" data-ar="more">Ещё</button></div>
 <button class="arstat" data-ar="check"></button><button class="arperm" data-ar="perm" hidden>Разрешить датчики поворота</button><div class="armsg"></div><div class="arjoy"><i></i></div><div class="arfoot"></div>`;
   document.body.appendChild(v);
   AR.el = v;
@@ -107583,6 +108368,7 @@ async function arStart() {
   ret.visible = false;
   sc.add(ret);
   AR.reticle = ret;
+  flowFxState.external = true;
   applyLayerOps();
   if (uiHooks.arPins) uiHooks.arPins(pins);
   bindUi();
@@ -107646,6 +108432,7 @@ function arStop() {
   if (AR.stream) AR.stream.getTracks().forEach(t => t.stop());
   AR.stream = null;
   // the model root goes back to the 3D window, materials back to normal
+  hoverFxSet(null);
   restoreLayerOps();
   if (AR.rootParent) AR.rootParent.add(V3.root);
   V3.root.matrixAutoUpdate = true;
@@ -107654,7 +108441,10 @@ function arStop() {
   } catch (err) {}
   AR.el.remove();
   AR.el = null;
+  flowFxState.external = false;
+  flowFxShow(null);
   applySel3D();
+  flowFxSync();
   dirty();
 }
 function onResize() {
@@ -108165,6 +108955,9 @@ function arLoop() {
   if (AR.joy) moveCam(AR.joy.x * 0.02, -AR.joy.y * 0.02);
   AR.cam.position.set(AR.pos[0], AR.pos[1], AR.pos[2]);
   AR.cam.updateMatrixWorld();
+  const now = performance.now();
+  flowFxTick(now);
+  arFocusTick(AR, now, arPickAt, groupName);
   AR.r.render(AR.scene, AR.cam);
 }
 
@@ -108175,6 +108968,12 @@ const arGrpOf = name => {
 };
 function applyLayerOps() {
   const ops = arCfg().layerOp || {};
+  // the materials by selection / dimming first, then the transparency of the layer groups over them
+  applySel3D();
+  for (const [, o] of V3.objs)
+    o.obj.traverse(m => {
+      if (m.userData.arBase && m.userData.base) delete m.userData.arBase;
+    });
   for (const [id, o] of V3.objs) {
     const e = byId(id);
     if (!e) continue;
@@ -108290,6 +109089,11 @@ function showPanel(html) {
 }
 
 /* ---------- picking: model point under a screen point ---------- */
+/** True for the objects of the path / hover effects (they are not part of the model, a ray passes through). */
+const isFx = o => {
+  for (let x = o; x; x = x.parent) if (x.userData && x.userData.fx) return true;
+  return false;
+};
 function arPickAt(cx, cy) {
   const ray = new THREE.Raycaster();
   const nd = new THREE.Vector2((cx / window.innerWidth) * 2 - 1, -(cy / window.innerHeight) * 2 + 1);
@@ -108299,7 +109103,9 @@ function arPickAt(cx, cy) {
     camR = xc && xc.cameras && xc.cameras[0] ? xc.cameras[0] : xc || AR.cam;
   }
   ray.setFromCamera(nd, camR);
-  const hits = ray.intersectObject(V3.root, true).filter(h => h.object.visible && !h.object.userData.edge);
+  const hits = ray
+    .intersectObject(V3.root, true)
+    .filter(h => h.object.visible && !h.object.userData.edge && !isFx(h.object));
   const inv = new THREE.Matrix4().copy(AR.world.matrix).invert();
   if (hits.length) {
     let o = hits[0].object,
@@ -108319,6 +109125,33 @@ function arPickAt(cx, cy) {
   const t = (fl - o.y) / d.y;
   const mp = new THREE.Vector3(o.x + d.x * t, fl, o.z + d.z * t).applyMatrix4(inv);
   return { e: null, p: { x: mp.x, y: mp.y, z: 0 } };
+}
+const NEED_CALIB = 'Сначала привяжите модель («Привязка»): без неё место на объекте неизвестно';
+/** Selects the element under the crosshair (nothing there — clears the selection), then shows its path and refreshes the layers. */
+function arPick() {
+  if (!AR.solved) return msg(NEED_CALIB);
+  arFocusTick(AR, Infinity, arPickAt, groupName);
+  const e = arSelectFocus(AR);
+  if (e) AR.info = { e, p: AR.focus.p };
+  applyLayerOps();
+  arFocusTick(AR, Infinity, arPickAt, groupName);
+  msg(e ? '' : 'Выделение снято: перекрестие смотрит не на объект');
+  if (!e) setTimeout(() => AR.on && msg(''), 2000);
+}
+/** Starts a note at the surface point under the crosshair: the object, the point and the camera frame go into the form. */
+function arNoteHere() {
+  if (!AR.solved) {
+    const c = AR.el.querySelector('[data-ar="calib"]');
+    if (c) c.classList.add('warn');
+    return msg(NEED_CALIB);
+  }
+  if (!uiHooks.arNoteForm) return msg('Заметки недоступны');
+  const h = arPickAt(window.innerWidth / 2, window.innerHeight / 2);
+  if (!h) return msg('Наведите перекрестие на объект или на пол, а не вверх');
+  const frame = AR.video && AR.video.videoWidth > 0;
+  AR.panel = 'noteform';
+  showPanel(uiHooks.arNoteForm(h.p, h.e, frame ? arShot() : null));
+  msg('');
 }
 /** Snapshot of the camera and the model (JPEG, ≤ 720 px) for a note. */
 function arShot() {
@@ -108341,7 +109174,8 @@ function arShot() {
     return null;
   }
 }
-const arSnapshot = arShot;
+/** The live AR session object (tests and the focus module read it; nothing outside the block writes to it). */
+const arState = () => AR;
 
 /* ---------- UI events ---------- */
 function bindUi() {
@@ -108351,14 +109185,6 @@ function bindUi() {
     if (!b) return;
     ev.stopPropagation();
     const a = b.dataset.ar;
-    if (b.dataset.art) {
-      AR.tool = AR.tool === b.dataset.art ? 'look' : b.dataset.art;
-      setBtns();
-      msg(
-        AR.tool === 'info' ? 'Коснитесь объекта' : AR.tool === 'note' ? 'Коснитесь места заметки (пол или объект)' : ''
-      );
-      return;
-    }
     if (b.dataset.rel) return relocate(b.dataset.rel);
     if (b.dataset.lall != null) {
       const C = arCfg();
@@ -108384,16 +109210,31 @@ function bindUi() {
     if (a === 'layers') return toggle('layers', layersPanel);
     if (a === 'more') return toggle('more', morePanel);
     if (a === 'notes') return toggle('notes', () => (uiHooks.arNotesPanel ? uiHooks.arNotesPanel() : ''));
+    if (a === 'pick') return arPick();
+    if (a === 'unpick') {
+      AR.focus = null;
+      arSelectFocus(AR);
+      applyLayerOps();
+      return;
+    }
+    if (a === 'flow') {
+      flowFxToggle();
+      AR.plaqueKey = '';
+      AR.el.querySelectorAll('[data-ar="flow"]').forEach(x => x.classList.toggle('on', flowFxState.anim));
+      return;
+    }
+    if (a === 'notehere') return arNoteHere();
+    if (a === 'detail' && AR.info) {
+      AR.panel = 'info';
+      return showPanel(infoCard(AR.info.e, AR.info.p));
+    }
     if (a === 'close') {
       AR.panel = null;
       return showPanel(null);
     }
     if (a === 'xr') return startXR();
     if (a === 'gps') return toggleGps(b);
-    if (a === 'noteat' && AR.info && uiHooks.arNoteForm) {
-      AR.panel = 'noteform';
-      return showPanel(uiHooks.arNoteForm(AR.info.p, AR.info.e));
-    }
+    if (a === 'noteat') return arNoteHere();
     if (uiHooks.arPanelClick) uiHooks.arPanelClick(b, showPanel);
   });
   v.addEventListener('input', ev => {
@@ -108471,21 +109312,10 @@ function bindUi() {
     if (!down) return;
     const moved = Math.hypot(ev.clientX - down.x, ev.clientY - down.y) > 8;
     down = null;
-    if (moved || !AR.solved) return;
-    if (AR.tool === 'info') {
-      const h = arPickAt(ev.clientX, ev.clientY);
-      if (h && h.e) {
-        AR.panel = 'info';
-        showPanel(infoCard(h.e, h.p));
-      } else msg('Здесь нет объекта модели');
-    } else if (AR.tool === 'note' && uiHooks.arNoteForm) {
-      const h = arPickAt(ev.clientX, ev.clientY);
-      if (!h) return msg('Коснитесь пола или объекта');
-      AR.panel = 'noteform';
-      showPanel(uiHooks.arNoteForm(h.p, h.e));
-      AR.tool = 'look';
-      setBtns();
-    }
+    if (moved || ev.type !== 'pointerup') return;
+    // a tap on the picture selects what is under the crosshair
+    if (!AR.solved) return msg(NEED_CALIB);
+    arPick();
   };
   v.addEventListener('pointerup', up);
   v.addEventListener('pointercancel', up);
@@ -108513,6 +109343,17 @@ uiHooks.arSensorCheck = () => openSensorCheck();
 
 /* ---------- entry points ---------- */
 defineTools({
+  flow: {
+    command: {
+      t: 'ТЕЧЕНИЕ',
+      m: () => {
+        flowFxToggle();
+        return null;
+      },
+      a: ['flow', 'течение', 'поток']
+    },
+    title: 'Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) · ТЕЧЕНИЕ'
+  },
   arpt: {
     command: { t: 'AR-ТОЧКИ', m: mkArPts, a: ['arpt', 'арточки'] },
     title: 'Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру · AR-ТОЧКИ',
@@ -108544,6 +109385,112 @@ if (typeof document !== 'undefined' && document.getElementById)
     if (pop) pop.appendChild(b);
     else hm.insertBefore(b, hm.firstChild);
   }, 0);
+
+// ===== blocks/views/ar/ar-focus.js =====
+/**
+ * blocks/views/ar/ar-focus
+ *
+ * Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d),
+ * внизу экрана плашка с названием, слоем и ключевыми данными, кнопка «Выбрать» (или касание экрана) выделяет объект. У выделенной
+ * трубы или провода включается подсветка всего пути и анимация течения (flow-fx блока view3d) — в плашке сводка пути.
+ *
+ * Модуль не хранит состояние сеанса: объект AR и функция выбора лучом (`pick(x, y)` → { e, p }) передаёт ar.js.
+ */
+
+
+
+
+
+
+
+/** Key data of an element for the plaque (nameOf — its display name): { title, sub, lines: [html strings] } (by the fields it has, not by its type). */
+function arFocusInfo(e, nameOf) {
+  const lines = [];
+  const P = uiHooks.flowPathOf ? uiHooks.flowPathOf(e) : null;
+  if (P) lines.push(...P.notes.map(esc));
+  else {
+    if (typeof e.d === 'number' && e.sys) lines.push(`Ø${e.d} мм${e.mat ? ' · ' + esc(e.mat) : ''}`);
+    if (e.cable) lines.push('Кабель: ' + esc(e.cable));
+    if (e.pw > 0) lines.push(`Мощность: ${e.pw} Вт`);
+    const dims = [];
+    for (const [k, n] of [
+      ['w', 'Ш'],
+      ['h', 'В'],
+      ['d', 'Г'],
+      ['th', 'Т']
+    ])
+      if (typeof e[k] === 'number' && k !== 'd') dims.push(`${n} ${fmt(e[k])}`);
+    if (dims.length) lines.push(dims.join(' × ') + ' мм');
+  }
+  const meta = e.meta || {};
+  if (meta.note) lines.push(esc(meta.note));
+  return {
+    title: nameOf(e) || e.type,
+    sub: `Слой: ${e.layer || '—'}${e.phase ? ' · ' + (e.phase === 'demo' ? 'демонтаж' : 'монтаж') : ''}`,
+    lines,
+    flow: !!P
+  };
+}
+/** The plaque at the bottom of the AR screen: the object under the crosshair (or the selected one) and the buttons. */
+function plaque(AR, e, sel, nameOf) {
+  let p = AR.el.querySelector('.arhover');
+  if (!e) {
+    if (p) p.hidden = true;
+    AR.plaqueKey = '';
+    return;
+  }
+  const I = arFocusInfo(e, nameOf);
+  const key = e.id + '|' + sel + '|' + I.lines.join('~') + '|' + flowFxState.anim;
+  if (p && AR.plaqueKey === key) return (p.hidden = false);
+  AR.plaqueKey = key;
+  if (!p) {
+    p = document.createElement('div');
+    p.className = 'arhover';
+    AR.el.appendChild(p);
+  }
+  p.hidden = false;
+  p.innerHTML = `<div class="arh-t"><b>${esc(I.title)}</b>${sel ? '<span class="pill" style="background:#0a84ff;color:#fff">Выбрано</span>' : ''}</div>
+<div class="muted">${esc(I.sub)}</div>${I.lines.map(l => `<div class="arh-l">${l}</div>`).join('')}
+<div class="row">${
+    sel
+      ? `<button class="arbtn" data-ar="unpick">Снять</button>${I.flow ? `<button class="arbtn ${flowFxState.anim ? 'on' : ''}" data-ar="flow">Течение</button>` : ''}<button class="arbtn" data-ar="noteat">Заметка</button><button class="arbtn" data-ar="detail">Подробнее</button>`
+      : `<button class="arbtn on" data-ar="pick">Выбрать</button>`
+  }</div>`;
+}
+/**
+ * One step of the crosshair focus (call it from the frame loop): about six times a second casts a ray from the screen centre,
+ * highlights the element it meets and refreshes the plaque. `pick(x, y)` is the ray caster of ar.js, `nameOf(e)` the display name of an element.
+ */
+function arFocusTick(AR, now, pick, nameOf) {
+  if (!AR.el || now - (AR.focusT || 0) < 160) return;
+  AR.focusT = now;
+  let h = null;
+  if (AR.solved && !AR.calib && !AR.panel) {
+    try {
+      h = pick(window.innerWidth / 2, window.innerHeight / 2);
+    } catch (err) {
+      h = null;
+    }
+  }
+  AR.focus = h && h.e ? h : null;
+  const c = AR.el.querySelector('.arcross');
+  if (c) c.classList.toggle('hit', !!AR.focus);
+  hoverFxSet(AR.focus ? AR.focus.e.id : null);
+  const sid = S.sel.size === 1 ? [...S.sel][0] : null;
+  const se = sid != null ? byId(sid) : null;
+  // during the binding the bottom of the screen belongs to the «Отметить» button
+  const shown = AR.calib ? null : AR.focus ? AR.focus.e : se;
+  plaque(AR, shown, !!shown && !!se && shown.id === se.id, nameOf);
+}
+/** Selects the element under the crosshair (or clears the selection when there is none); returns it. */
+function arSelectFocus(AR) {
+  const e = AR.focus ? AR.focus.e : null;
+  if (e) selSet([e.id]);
+  else selClear();
+  applySel3D();
+  AR.focusT = 0;
+  return e;
+}
 
 // ===== blocks/views/ar/ar-notes.js =====
 /**
@@ -108671,8 +109618,9 @@ uiHooks.arNotesPanel = () => {
   return h;
 };
 let pending = null;
-uiHooks.arNoteForm = (p, e) => {
-  pending = { p, e };
+/** The note form of the AR panel: p — the point on the model (mm), e — the object under it, photo — the camera frame taken at the moment of the press (or null). */
+uiHooks.arNoteForm = (p, e, photo) => {
+  pending = { p, e, photo: photo || null };
   return `<h4>Новая заметка</h4><div class="muted">${e ? esc(groupName(e)) + ' · ' : ''}${new Date().toLocaleString('ru-RU')}</div>
 <label>Вид<select data-arnk="1">${Object.entries(ARN_KIND)
     .map(([k, [n]]) => `<option value="${k}">${n}</option>`)
@@ -108681,7 +109629,7 @@ uiHooks.arNoteForm = (p, e) => {
     .map(([k, n]) => `<option value="${k}">${n}</option>`)
     .join('')}</select></label>
 <textarea data-arnt="1" placeholder="Что увидели, что сделать"></textarea>
-<label>Снимок с камеры<input type="checkbox" data-arnp="1" checked></label>
+${photo ? `<img src="${photo}" alt="" style="width:100%;border-radius:8px;margin-top:6px"><label>Приложить снимок<input type="checkbox" data-arnp="1" checked></label>` : '<div class="muted">Кадра камеры нет: заметка без снимка</div>'}
 <div class="row"><button class="arbtn on" data-arnsave="1">Сохранить</button><button class="arbtn" data-ar="close">Отмена</button></div>`;
 };
 uiHooks.arPanelClick = (b, show) => {
@@ -108706,7 +109654,7 @@ uiHooks.arPanelClick = (b, show) => {
       state: pn.querySelector('[data-arnst]').value,
       text: pn.querySelector('[data-arnt]').value.trim(),
       ent: pending.e ? pending.e.id : null,
-      photo: pn.querySelector('[data-arnp]').checked ? arSnapshot() : null
+      photo: pn.querySelector('[data-arnp]') && pn.querySelector('[data-arnp]').checked ? pending.photo : null
     });
     pending = null;
     if (uiHooks.arShowPanel) uiHooks.arShowPanel(null, null);
@@ -108754,8 +109702,10 @@ uiHooks.arPins = group => {
 
 /* ---------- on the computer: the list and the marks on the plan ---------- */
 const NV_ = { open: false, sel: null, f: 'all', win: null };
+/** True when the marks of the notes are drawn on the plan: while the list is open, or always by the setting of the list window. */
+const planShown = () => NV_.open || !!(S.x.ar && S.x.ar.planNotes);
 uiHooks.planOverlay = () => {
-  if (!NV_.open) return;
+  if (!planShown()) return;
   const lv = LV().cur;
   ctx.save();
   for (const n of arNotes()) {
@@ -108780,6 +109730,26 @@ uiHooks.planOverlay = () => {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(String(n.no), s.x, s.y - r - 6);
+    // the callout: a leader line from the point to a bubble with the text
+    const txt = (n.text || (n.ent != null && byId(n.ent) ? groupName(byId(n.ent)) : '')).slice(0, 38);
+    if (txt) {
+      ctx.font = `600 11px ${TFONT}`;
+      const w = ctx.measureText(txt).width + 12,
+        bx = s.x + 26,
+        by = s.y - 44;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(bx, by + 9);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.94)';
+      ctx.fillRect(bx, by, w, 18);
+      ctx.strokeRect(bx, by, w, 18);
+      ctx.fillStyle = '#16191d';
+      ctx.textAlign = 'left';
+      ctx.fillText(txt, bx + 6, by + 9.5);
+    }
   }
   ctx.restore();
 };
@@ -108832,7 +109802,10 @@ function renderList() {
     .filter(n => passF(n, NV_.f))
     .slice()
     .sort((a, b) => (a.t < b.t ? 1 : -1));
-  let h = `<div class="chips">${Object.entries(FILT)
+  const pl = !!(S.x.ar && S.x.ar.planNotes);
+  let h = `<label class="hint"><input type="checkbox" data-plan="1" ${pl ? 'checked' : ''}> Показывать заметки на плане всегда</label><div class="chips">${Object.entries(
+    FILT
+  )
     .map(([k, n]) => `<button class="chipb ${NV_.f === k ? 'on' : ''}" data-f="${k}">${n}</button>`)
     .join('')}</div>`;
   if (!L.length)
@@ -108858,6 +109831,13 @@ function renderList() {
   w.setBody(h);
   w.body.scrollTop = sc;
   const p = w.body;
+  const pc = p.querySelector('[data-plan]');
+  if (pc)
+    pc.onchange = () => {
+      arCfg().planNotes = pc.checked;
+      changed();
+      dirty();
+    };
   p.querySelectorAll('[data-f]').forEach(
     b =>
       (b.onclick = () => {
@@ -122931,6 +123911,7 @@ function xBoot() {
     if (b) setWS(b.dataset.ws);
   };
   $('#bNV').onclick = () => setNV(!NV.on);
+  $('#bFlow').onclick = () => flowFxToggle();
   // header modes menu: Сети, Светорасчёт, Проверки, AR in one drop-down
   const hm = $('#hModes');
   const pop0 = hm && hm.querySelector ? hm.querySelector('.hpop') : null;
@@ -123187,7 +124168,15 @@ function xBoot() {
     zoomExtents,
     V3,
     FIXK,
-    req3
+    req3,
+    arState,
+    arStart,
+    flowPathOf,
+    flowFxState,
+    flowFxShow,
+    flowFxSync,
+    flowFxToggle,
+    flowFxTick
   };
   // the handle gives the whole document to any script: only where the page is a local file or a dev server,
   // never on the published page
