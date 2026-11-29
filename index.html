@@ -10698,7 +10698,7 @@ html #app #side kbd {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.108';
+const APP_VER = '59.109';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -56551,7 +56551,10 @@ const flowFxState = {
   t: 0,
   loop: 0,
   external: false,
-  keep: null
+  keep: null,
+  // overview: with nothing selected the arrows run on every network of the model (AR turns it on); allKey — what is built
+  overview: false,
+  allKey: ''
 };
 
 /** True when the object of the element `id` must be dimmed because a path is on show and the element is not on it. */
@@ -56637,14 +56640,14 @@ function flowFxDispose() {
   flowFxState.markers = [];
 }
 /** Builds the effect group of a path: the traced line, the arrows, the labels of the sources and the sinks. */
-function flowFxBuild(P) {
+function flowFxBuild(P, lite) {
   const g = new THREE.Group();
   g.userData.fx = true;
   const col = new THREE.Color(P.col || '#4a8ef0');
   const lum = new THREE.Color().copy(col).lerp(new THREE.Color(0xffffff), 0.25);
   const pos = [],
     idx = [];
-  const r = P.kind === 'power' ? 14 : 20;
+  const r = (P.kind === 'power' ? 14 : 20) * (lite ? 0.6 : 1);
   for (const run of P.runs) for (let i = 0; i + 1 < run.pts.length; i++) prism(pos, idx, run.pts[i], run.pts[i + 1], r);
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -56654,7 +56657,7 @@ function flowFxBuild(P) {
     new THREE.MeshBasicMaterial({
       color: lum,
       transparent: true,
-      opacity: 0.8,
+      opacity: lite ? 0.45 : 0.8,
       depthTest: false,
       side: THREE.DoubleSide
     })
@@ -56673,8 +56676,9 @@ function flowFxBuild(P) {
     allLen += run.known ? run.len : 0;
   }
   void total;
-  const space = Math.max(450, allLen / 320);
-  const ah = P.kind === 'power' ? 90 : 120;
+  const space = Math.max(lite ? 800 : 450, allLen / (lite ? 60 : 320));
+  const ah = (P.kind === 'power' ? 90 : 120) * (lite ? 0.75 : 1);
+  const speed = P.kind === 'power' ? 900 : 500;
   const cone = new THREE.ConeGeometry(ah * 0.34, ah, 8);
   const amat = new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true, opacity: 0.95 });
   const outl = new THREE.MeshBasicMaterial({ color: col, depthTest: false, transparent: true, opacity: 0.95 });
@@ -56687,10 +56691,11 @@ function flowFxBuild(P) {
       m.userData.shared = true;
       m.renderOrder = 10;
       m.frustumCulled = false;
-      flowFxState.markers.push({ m, ri, off: (k / n) * run.len, n });
+      flowFxState.markers.push({ m, run, speed, off: (k / n) * run.len, n });
       g.add(m);
     }
   });
+  if (lite) return g;
   // labels
   const lab = (arr, pre, c, max) => {
     for (const s of arr.slice(0, max)) g.add(labelSprite(s.p, (pre ? pre + ' ' : '') + s.name, s.note || '', c));
@@ -56701,17 +56706,15 @@ function flowFxBuild(P) {
 }
 /** Puts the arrows in place for the time t (seconds): along the runs by the speed of the flow, still when the animation is off. */
 function flowFxTick(now) {
-  const F = flowFxState,
-    P = F.path;
-  if (!P || !F.group) return;
+  const F = flowFxState;
+  if (!F.group) return;
   const t = F.anim ? now / 1000 : 0;
   F.t = t;
-  const speed = P.kind === 'power' ? 900 : 500;
   const up = new THREE.Vector3(0, 1, 0),
     dv = new THREE.Vector3();
   for (const k of F.markers) {
-    const run = P.runs[k.ri];
-    let s = (k.off + t * speed) % run.len;
+    const run = k.run;
+    let s = (k.off + t * k.speed) % run.len;
     if (s < 0) s += run.len;
     let i = 1;
     while (i < run.cum.length - 1 && run.cum[i] < s) i++;
@@ -56728,7 +56731,7 @@ function flowFxTick(now) {
 function flowFxLoop() {
   const F = flowFxState;
   F.loop = 0;
-  if (!F.path || !F.anim || F.external) return;
+  if (!F.group || !F.anim || F.external) return;
   flowFxTick(performance.now());
   req3();
   F.loop = requestAnimationFrame(flowFxLoop);
@@ -56736,8 +56739,9 @@ function flowFxLoop() {
 /** Shows the path (null — hides it): the line, arrows and labels over the scene, the rest of the model dimmed. */
 function flowFxShow(P) {
   const F = flowFxState;
-  if (F.path === P) return;
+  if (F.path === P && !F.allKey) return;
   flowFxDispose();
+  F.allKey = '';
   F.path = P || null;
   if (P && typeof THREE !== 'undefined' && V3.inited) {
     F.group = flowFxBuild(P);
@@ -56758,6 +56762,55 @@ function flowFxSync() {
     if (e) P = uiHooks.flowPathOf(e);
   }
   if (P !== flowFxState.path) flowFxShow(P);
+  if (!P) flowFxAll();
+}
+/**
+ * Overview of the flows (nothing is selected, the overview and the animation are on): light lines and arrows on every visible
+ * network of the model — each network once, without labels and without dimming; rebuilt when the document or the layers change.
+ */
+function flowFxAll() {
+  const F = flowFxState;
+  const want = F.overview && F.anim && !F.path && typeof THREE !== 'undefined' && V3.inited;
+  if (!want) {
+    if (F.allKey) {
+      flowFxDispose();
+      F.allKey = '';
+      req3();
+    }
+    return;
+  }
+  const seen = id => {
+    const o = V3.objs && V3.objs.get(id);
+    return !o || !o.obj || o.obj.visible !== false;
+  };
+  const done = new Set(),
+    paths = [];
+  for (const e of S.ents) {
+    if (done.has(e.id)) continue;
+    const P = uiHooks.flowPathOf(e);
+    if (!P) continue;
+    for (const id of P.ids) done.add(id);
+    if (P.ids.some(seen)) paths.push(P);
+  }
+  const key = documentState.docVer + ':' + paths.map(P => P.ids[0]).join(',');
+  if (key === F.allKey) return;
+  flowFxDispose();
+  F.allKey = key;
+  if (!paths.length) return;
+  const g = new THREE.Group();
+  g.userData.fx = true;
+  for (const P of paths.slice(0, 60)) g.add(flowFxBuild(P, true));
+  F.group = g;
+  V3.root.add(g);
+  flowFxTick(performance.now());
+  if (!F.loop && !F.external) F.loop = requestAnimationFrame(flowFxLoop);
+  req3();
+}
+/** Turns the overview of all flows on or off (AR: on while the camera view is open). */
+function flowFxOverview(on) {
+  flowFxState.overview = !!on;
+  flowFxState.allKey = flowFxState.allKey && !on ? flowFxState.allKey : '';
+  flowFxSync();
 }
 /** Turns the animation of the flow on or off (the path stays shown); returns the new state. */
 function flowFxToggle() {
@@ -56765,7 +56818,8 @@ function flowFxToggle() {
   F.anim = !F.anim;
   const b = $('#bFlow');
   if (b) b.textContent = F.anim ? 'Течение' : 'Течение: выкл';
-  if (F.anim && F.path && !F.loop && !F.external) F.loop = requestAnimationFrame(flowFxLoop);
+  flowFxAll();
+  if (F.anim && F.group && !F.loop && !F.external) F.loop = requestAnimationFrame(flowFxLoop);
   else flowFxTick(performance.now());
   req3();
   if (uiHooks.log)
@@ -108043,6 +108097,7 @@ function clearMarks3() {
 
 
 
+
 /* ---------- settings and anchors ---------- */
 function arCfg() {
   if (!S.x.ar) S.x.ar = { eye: 1.45, fov: 63, stride: 0.7, steps: true, layerOp: {}, geo: null };
@@ -108270,7 +108325,10 @@ function setBtns() {
   if (!AR.el) return;
   AR.el.querySelectorAll('[data-art]').forEach(b => b.classList.toggle('on', b.dataset.art === AR.tool));
   const c = AR.el.querySelector('[data-ar="calib"]');
-  if (c) c.classList.toggle('warn', !AR.solved);
+  if (c) {
+    c.classList.toggle('warn', !!AR.calib);
+    c.textContent = AR.calib ? 'Привязка…' : AR.solved ? 'Привязка ✓' : 'Привязка';
+  }
 }
 
 /** Opens AR. Must be called from a click (iOS asks for the sensors only in a user gesture). */
@@ -108369,6 +108427,7 @@ async function arStart() {
   sc.add(ret);
   AR.reticle = ret;
   flowFxState.external = true;
+  flowFxOverview(true);
   applyLayerOps();
   if (uiHooks.arPins) uiHooks.arPins(pins);
   bindUi();
@@ -108399,7 +108458,7 @@ async function arStart() {
   window.addEventListener('resize', onResize);
   startSensor();
   AR.mode = 'gyro';
-  startCalib();
+  startFree();
   AR.raf = requestAnimationFrame(arLoop);
   AR.camOk = !!AR.stream;
   status();
@@ -108442,6 +108501,7 @@ function arStop() {
   AR.el.remove();
   AR.el = null;
   flowFxState.external = false;
+  flowFxOverview(false);
   flowFxShow(null);
   applySel3D();
   flowFxSync();
@@ -108733,6 +108793,39 @@ function moveCam(dx, dz) {
   AR.pos[2] += f.z * dz + rt.z * dx;
 }
 
+/* ---------- free view: the model around the camera before (or without) the binding ---------- */
+/** Starts the free view: the camera stands in the model at the eye height, the joystick walks; picking, notes and the flow work. */
+function startFree() {
+  AR.calib = null;
+  // stand in the middle of the plan (the walls of the floor), not at the origin of the drawing
+  const W = query('wall', e => e.a && e.b);
+  let cx = 0,
+    cz = 0;
+  if (W.length) {
+    const xs = W.flatMap(e => [e.a.x, e.b.x]),
+      ys = W.flatMap(e => [e.a.y, e.b.y]);
+    [cx, cz] = m3({ x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 });
+  }
+  AR.pos = [cx, arCfg().eye, cz];
+  AR.world.matrix.copy(Toff());
+  AR.world.matrixWorldNeedsUpdate = true;
+  AR.foot.innerHTML = '';
+  setBtns();
+  msg(FREE_HINT);
+  setTimeout(() => AR.on && !AR.calib && AR.msgEl && AR.msgEl.textContent === FREE_HINT && msg(''), 9000);
+}
+const FREE_HINT =
+  'Свободный осмотр: джойстик — ходить по модели, перекрестие — выбрать объект. «Привязка» совместит модель с помещением.';
+/** Leaves the binding without finishing it: back to the previous binding or to the free view. */
+function cancelCalib() {
+  if (!AR.calib) return;
+  AR.calib = null;
+  AR.foot.innerHTML = '';
+  if (AR.solved) setWorld(AR.solved.phi, AR.solved.tx, AR.solved.ty, AR.solved.tz);
+  setBtns();
+  msg(AR.solved ? 'Привязка не изменена' : FREE_HINT);
+  setTimeout(() => AR.on && !AR.calib && msg(''), 5000);
+}
 /* ---------- calibration: three floor points through the crosshair ---------- */
 function startCalib() {
   AR.calib = { i: 0, F: [] };
@@ -108740,7 +108833,7 @@ function startCalib() {
   AR.world.matrix.copy(Toff());
   AR.world.matrixWorldNeedsUpdate = true;
   msg(calibText());
-  AR.foot.innerHTML = `<button class="arbig" data-ar="mark">Отметить точку ${ARN[0]}</button><button class="arbtn" data-ar="undo">Назад</button>`;
+  AR.foot.innerHTML = `<button class="arbig" data-ar="mark">Отметить точку ${ARN[0]}</button><button class="arbtn" data-ar="undo">Назад</button><button class="arbtn" data-ar="calibx">Отмена</button>`;
   setBtns();
 }
 function calibText() {
@@ -109004,6 +109097,7 @@ function applyLayerOps() {
       m.visible = op > 0.02;
     });
   }
+  flowFxSync();
 }
 function restoreLayerOps() {
   for (const [, o] of V3.objs)
@@ -109126,10 +109220,10 @@ function arPickAt(cx, cy) {
   const mp = new THREE.Vector3(o.x + d.x * t, fl, o.z + d.z * t).applyMatrix4(inv);
   return { e: null, p: { x: mp.x, y: mp.y, z: 0 } };
 }
-const NEED_CALIB = 'Сначала привяжите модель («Привязка»): без неё место на объекте неизвестно';
+const IN_CALIB = 'Идёт привязка: отметьте точки или нажмите «Отмена»';
 /** Selects the element under the crosshair (nothing there — clears the selection), then shows its path and refreshes the layers. */
 function arPick() {
-  if (!AR.solved) return msg(NEED_CALIB);
+  if (AR.calib) return msg(IN_CALIB);
   arFocusTick(AR, Infinity, arPickAt, groupName);
   const e = arSelectFocus(AR);
   if (e) AR.info = { e, p: AR.focus.p };
@@ -109140,11 +109234,7 @@ function arPick() {
 }
 /** Starts a note at the surface point under the crosshair: the object, the point and the camera frame go into the form. */
 function arNoteHere() {
-  if (!AR.solved) {
-    const c = AR.el.querySelector('[data-ar="calib"]');
-    if (c) c.classList.add('warn');
-    return msg(NEED_CALIB);
-  }
+  if (AR.calib) return msg(IN_CALIB);
   if (!uiHooks.arNoteForm) return msg('Заметки недоступны');
   const h = arPickAt(window.innerWidth / 2, window.innerHeight / 2);
   if (!h) return msg('Наведите перекрестие на объект или на пол, а не вверх');
@@ -109196,7 +109286,8 @@ function bindUi() {
     if (a === 'exit') return arStop();
     if (a === 'perm') return askSensors(true);
     if (a === 'check') return openSensorCheck();
-    if (a === 'calib') return startCalib();
+    if (a === 'calib') return AR.calib ? cancelCalib() : startCalib();
+    if (a === 'calibx') return cancelCalib();
     if (a === 'mark') return markPoint();
     if (a === 'undo') {
       if (AR.calib && AR.calib.i > 0) {
@@ -109314,7 +109405,7 @@ function bindUi() {
     down = null;
     if (moved || ev.type !== 'pointerup') return;
     // a tap on the picture selects what is under the crosshair
-    if (!AR.solved) return msg(NEED_CALIB);
+    if (AR.calib) return;
     arPick();
   };
   v.addEventListener('pointerup', up);
@@ -109465,7 +109556,7 @@ function arFocusTick(AR, now, pick, nameOf) {
   if (!AR.el || now - (AR.focusT || 0) < 160) return;
   AR.focusT = now;
   let h = null;
-  if (AR.solved && !AR.calib && !AR.panel) {
+  if (!AR.calib && !AR.panel) {
     try {
       h = pick(window.innerWidth / 2, window.innerHeight / 2);
     } catch (err) {
