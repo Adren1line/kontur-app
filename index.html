@@ -6530,19 +6530,19 @@ html .modal.win > .win-panes {
   min-width: 0;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--sp-3);
   flex-wrap: wrap;
 }
 .win-titles .win-sub:empty {
   display: none;
 }
 .win-sub {
-  font-size: 12px;
+  font-size: var(--fs-2);
   color: var(--muted);
 }
 .win-acts {
   display: flex;
-  gap: 6px;
+  gap: var(--sp-2);
   align-items: center;
   flex: none;
 }
@@ -6552,17 +6552,17 @@ html .modal.win > .win-panes {
 }
 .win-head .win-menu {
   position: absolute;
-  right: 14px;
-  top: calc(100% - 4px);
+  right: var(--sp-3);
+  top: calc(100% - var(--sp-1));
   z-index: var(--z-pop);
   min-width: 200px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 4px;
+  gap: var(--sp-1);
+  padding: var(--sp-1);
   background: var(--win-bg);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: var(--sep-w) solid var(--line);
+  border-radius: var(--r-m);
   box-shadow: var(--win-shadow);
 }
 .win-head {
@@ -6578,17 +6578,17 @@ html .modal.win > .win-panes {
 }
 .win-tabs {
   display: flex;
-  gap: 2px;
-  padding: 6px 16px 0;
-  border-bottom: 1px solid var(--line);
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-4) 0;
+  border-bottom: var(--sep-w) solid var(--line);
   flex: none;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .win-tabs button {
-  padding: 6px 12px;
+  padding: var(--sp-2) var(--sp-3);
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-3);
   border-bottom: 2px solid transparent;
   white-space: nowrap;
   flex: none;
@@ -6601,7 +6601,7 @@ html .modal.win > .win-panes {
   border-bottom-color: var(--accent);
 }
 .win-body {
-  padding: 14px 16px;
+  padding: var(--sp-4);
   overflow: auto;
   min-height: 0;
   flex: 1 1 auto;
@@ -6644,22 +6644,22 @@ html .modal.win > .win-panes {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-top: 1px solid var(--line);
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-top: var(--sep-w) solid var(--line);
   flex: none;
 }
 .win-foot .btn {
   align-self: center;
-  min-height: 32px;
+  min-height: var(--h-ctl);
 }
 .win-head .btn {
-  min-height: 30px;
+  min-height: var(--h-ctl);
 }
 /* forms inside a window */
 .win-form {
   display: grid;
-  gap: 10px 16px;
+  gap: var(--sp-3) var(--sp-4);
   align-content: start;
 }
 .win-form.two {
@@ -6668,26 +6668,26 @@ html .modal.win > .win-panes {
 .win-form label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 11.5px;
+  gap: var(--sp-1);
+  font-size: var(--fs-1);
   color: var(--muted);
 }
 .win-form input:not([type='radio']):not([type='checkbox']):not([type='color']),
 .win-form select {
   background: var(--canvas);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 5px 7px;
+  border: var(--sep-w) solid var(--line);
+  border-radius: var(--r-s);
+  padding: var(--sp-1) var(--sp-2);
   min-width: 0;
   color: var(--fg);
 }
 .win-form label.radio {
   flex-direction: row;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-2);
   color: var(--fg);
-  font-size: 13px;
-  min-height: 26px;
+  font-size: var(--fs-3);
+  min-height: var(--h-ctl-s);
 }
 .win-form .span2,
 .win-form .hint {
@@ -6699,11 +6699,11 @@ html .modal.win > .win-panes {
 .win-form .win-err,
 .win-err {
   color: var(--danger);
-  font-size: 12px;
-  min-height: 16px;
+  font-size: var(--fs-2);
+  min-height: var(--sp-4);
 }
 .win-note {
-  font-size: 12px;
+  font-size: var(--fs-2);
   color: var(--muted);
   line-height: 1.45;
 }
@@ -6746,7 +6746,7 @@ html[data-form='tablet'] .modal.win > .win-dlg {
 /* a floating panel: no backdrop, sits at the top right (placePop may move it); a bottom sheet on a phone */
 .win.win-float {
   position: fixed;
-  right: 12px;
+  right: var(--sp-3);
   top: 96px;
   z-index: var(--z-win);
   width: min(380px, calc(100vw - 24px));
@@ -6758,8 +6758,8 @@ html[data-form='tablet'] .modal.win > .win-dlg {
   width: 100%;
   background: var(--win-bg);
   box-shadow: var(--win-shadow);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: var(--sep-w) solid var(--line);
+  border-radius: var(--r-l);
   display: flex;
   flex-direction: column;
   max-height: 80vh;
@@ -8626,22 +8626,53 @@ html #arChk.modal.win {
   --dock: #e2e2e7;
   --col: #ececf0;
   --sidebg: #f1f1f4;
+  /* one scale for the whole frame (docs/UI-LAYOUT.md, «Токены»): 4 px step, heights, radii, type, separators */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --h-ctl: 32px; /* controls of the header rows and chips */
+  --h-ctl-s: 28px; /* small controls: icon buttons inside chips, tabs, mode strip */
+  --h-bar: 40px; /* floating panels and plaques over the field */
+  --r-s: 6px;
+  --r-m: 8px; /* buttons, list items */
+  --r-l: 12px; /* drop-downs, small panels */
+  --r-xl: 20px; /* floating panels, the dock, the right panel */
+  --r-pill: 999px; /* chips */
+  --fs-1: 11px; /* captions, hints, mode strip */
+  --fs-2: 12px; /* secondary text, tabs, command line */
+  --fs-3: 13px; /* controls, chips, field panel */
+  --fs-4: 15px; /* menu bar, section plaque */
+  --line-sep: color-mix(in srgb, var(--fg) 14%, transparent);
+  --sep-w: 1px;
+}
+html[data-form='tablet'] {
+  --h-ctl: 44px;
+  --h-ctl-s: 36px;
+  --h-bar: 44px;
+}
+html[data-form='phone'] {
+  --h-ctl: 40px;
+  --h-ctl-s: 32px;
+  --h-bar: 44px;
 }
 html body {
   margin: 0;
 }
 html[data-skin][data-form][data-tlab] #app {
-  --bur: 100px;
+  --bur: 96px;
   --colW: 100px;
-  --r1: 50px;
-  --r2: 50px;
+  --r1: 48px;
+  --r2: 48px;
   --hdr: calc(var(--r1) + var(--r2));
-  --fy: calc(var(--hdr) + 20px);
+  --fy: calc(var(--hdr) + var(--sp-4));
   --mR: clamp(16px, 2.6vw, 50px);
   --sideW: 300px;
-  --dockW: clamp(560px, 52vw, 1000px);
-  --stripH: 20px;
-  --dockB: 50px;
+  --dockW: clamp(560px, 53vw, 1000px);
+  --stripH: 24px;
+  --dockB: 48px;
   display: grid;
   grid-template-columns: var(--colW) minmax(0, 1fr) auto;
   grid-template-rows: var(--r1) var(--r2) minmax(0, 1fr);
@@ -8677,8 +8708,8 @@ html[data-skin] #app #mbar {
   grid-area: mbar;
   display: flex;
   align-items: center;
-  gap: 2px;
-  padding: 0 12px 0 4px;
+  gap: var(--sp-1);
+  padding: 0 var(--sp-3) 0 var(--sp-1);
   height: auto;
   background: var(--bar1);
   border: 0;
@@ -8688,9 +8719,10 @@ html[data-skin] #app #mbar {
   overflow: hidden;
 }
 html[data-skin] #app #mbar button {
-  padding: 4px 10px;
-  font-size: 16px;
-  border-radius: 8px;
+  height: var(--h-ctl);
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-4);
+  border-radius: var(--r-m);
   color: var(--fg);
   background: none;
 }
@@ -8708,14 +8740,14 @@ html #app #hr1 {
   min-width: max-content;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 var(--mR) 0 10px;
+  gap: var(--sp-2);
+  padding: 0 var(--mR) 0 var(--sp-3);
   background: var(--bar1);
   min-width: 0;
 }
 html #app .ib2 {
-  width: 36px;
-  height: 36px;
+  width: var(--h-ctl);
+  height: var(--h-ctl);
   border-radius: 50%;
   font-size: 18px;
   color: var(--fg);
@@ -8728,22 +8760,22 @@ html #app .ib2:hover {
 html #app .chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 15px;
+  gap: var(--sp-2);
+  height: var(--h-ctl);
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-pill);
   background: var(--chip2);
   color: var(--fg);
-  font-size: 13px;
+  font-size: var(--fs-3);
   white-space: nowrap;
   flex: none;
   border: 0;
 }
 html #app .chip.chipb1 {
-  height: 40px;
-  border-radius: 20px;
+  height: var(--h-ctl);
+  border-radius: var(--r-pill);
   background: var(--chip);
-  font-size: 13.5px;
+  font-size: var(--fs-3);
 }
 html #app .chip .cap {
   color: var(--muted);
@@ -8755,22 +8787,22 @@ html #app .chip button {
   background: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-2);
   font-size: inherit;
 }
 html #app .chip button:hover:not(:disabled) {
   color: var(--accent);
 }
 html #app .chip .more {
-  padding: 0 2px 0 6px;
-  font-size: 16px;
+  padding: 0 var(--sp-1);
+  font-size: var(--fs-4);
   font-weight: 700;
 }
 html #app .chip .car,
 html #app .fbpbtn .car,
 html #v3bar .car {
   font-style: normal;
-  font-size: 11px;
+  font-size: var(--fs-1);
   opacity: 0.75;
 }
 html #app .chip.open {
@@ -8782,18 +8814,18 @@ html #app button.chip {
 html #app #bIss .cnt {
   font-weight: 600;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-3);
 }
 html #app #bIss.has .cnt {
   color: var(--accent);
 }
 html #app #bCat {
-  padding: 0 4px 0 0;
-  font-size: 13.5px;
+  padding: 0 var(--sp-1) 0 0;
+  font-size: var(--fs-3);
 }
 html #app #catChip {
   justify-content: space-between;
-  min-width: 150px;
+  min-width: 152px;
 }
 
 /* ---------- second row ---------- */
@@ -8801,8 +8833,8 @@ html[data-skin] #app #top {
   grid-area: top;
   display: flex;
   align-items: center;
-  gap: 22px;
-  padding: 0 var(--mR) 0 10px;
+  gap: var(--sp-5);
+  padding: 0 var(--mR) 0 var(--sp-3);
   height: auto;
   background: var(--bar2);
   border: 0;
@@ -8821,22 +8853,23 @@ html[data-skin] #app #top .file {
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--muted);
-  font-size: 12px;
-  text-align: right;
-  padding-right: 12px;
+  font-size: var(--fs-2);
+  line-height: var(--h-ctl);
+  text-align: left;
+  padding: 0 var(--sp-2);
 }
 html #app #top .file b {
   font-weight: 500;
 }
 html #app #lvseg {
-  gap: 6px;
-  padding: 0 8px 0 14px;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2) 0 var(--sp-3);
 }
 html #app #lvseg .cap,
 html #app #stgChip .cap,
 html #app #hModes .cap,
 html #app #layerChip .cap {
-  margin-right: 2px;
+  margin-right: 0;
 }
 html #app #lvseg button {
   min-height: 0;
@@ -8866,8 +8899,8 @@ html[data-skin] #app #stageBtn {
   white-space: nowrap;
   background: none;
   border: 0;
-  padding: 0 2px;
-  font-size: 13px;
+  padding: 0 var(--sp-1);
+  font-size: var(--fs-3);
   color: var(--fg);
 }
 html #app #stageBtn.on {
@@ -8876,8 +8909,8 @@ html #app #stageBtn.on {
 html[data-skin] #app #bModes {
   background: none;
   border: 0;
-  padding: 0 2px;
-  font-size: 13px;
+  padding: 0 var(--sp-1);
+  font-size: var(--fs-3);
   color: var(--fg);
 }
 html #app #bModes.on {
@@ -8889,7 +8922,7 @@ html #app #modeVal {
   text-overflow: ellipsis;
 }
 html #app #layerChip {
-  gap: 6px;
+  gap: var(--sp-2);
 }
 html #app #layerChip .sw {
   width: 14px;
@@ -8901,7 +8934,7 @@ html #app #layerChip .sw {
   flex: none;
 }
 html #app #layerChip .ib {
-  width: 26px;
+  width: var(--h-ctl-s);
   padding: 0;
   justify-content: center;
   opacity: 0.9;
@@ -8937,7 +8970,7 @@ html[data-skin] #app #tools {
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  padding: 70px 0 8px;
+  padding: calc(var(--sp-4) + var(--h-bar) + var(--sp-3)) 0 var(--sp-2);
   overflow: hidden;
   width: auto;
 }
@@ -8945,7 +8978,7 @@ html:not([data-form='phone']) #app #tools .ttop {
   display: none;
 }
 html[data-skin]:not([data-form='phone']) #app #tools .tmain {
-  padding: 0 0 6px;
+  padding: 0 0 var(--sp-2);
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
@@ -8953,7 +8986,7 @@ html[data-skin]:not([data-form='phone']) #app #tools .tmain {
 html:not([data-form='phone']) #app #tools .tgrid {
   display: grid;
   grid-template-columns: repeat(2, var(--toolS, 34px));
-  gap: 4px 6px;
+  gap: var(--sp-1) var(--sp-2);
   justify-content: center;
   align-content: start;
 }
@@ -8971,20 +9004,22 @@ html:not([data-form='phone']) #app #tools .tool .tl {
 html:not([data-form='phone']) #app #tools .tcap {
   display: block;
   grid-column: 1/-1;
-  margin: 8px 4px 0;
-  font-size: 10px;
+  /* the caption is as wide as the column (the tracks are narrower) and wraps instead of being cut */
+  margin: var(--sp-3) calc(-1 * var(--sp-3)) 0;
+  padding: 0 var(--sp-1);
+  font-size: var(--fs-1);
+  line-height: 1.25;
   font-weight: 600;
   color: var(--muted);
   letter-spacing: 0;
   text-transform: none;
   text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 html:not([data-form='phone']) #app #tools .tgrid .tsep {
   grid-column: 1/-1;
-  margin: 4px 10px;
+  margin: var(--sp-1) var(--sp-3);
 }
 html #app #wsPlaque {
   position: absolute;
@@ -9002,13 +9037,13 @@ html #app #wsPlaque .wsbtn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 226px;
-  height: 40px;
-  padding: 0 16px 0 10px;
-  border-radius: 0 20px 20px 0;
+  width: 224px;
+  height: var(--h-bar);
+  padding: 0 var(--sp-4) 0 var(--sp-3);
+  border-radius: 0 var(--r-xl) var(--r-xl) 0;
   background: var(--chip);
   color: var(--fg);
-  font-size: 14px;
+  font-size: var(--fs-4);
   box-shadow: none;
   border: 0;
 }
@@ -9066,14 +9101,14 @@ html #app #v3bar {
   left: 50%;
   transform: translateX(-50%);
   width: var(--dockW);
-  height: 40px;
+  height: var(--h-bar);
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   background: var(--dock);
-  border-radius: 20px;
+  border-radius: var(--r-xl);
   z-index: 24;
   color: var(--fg);
-  font-size: 13px;
+  font-size: var(--fs-3);
   pointer-events: auto;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   box-sizing: border-box;
@@ -9095,10 +9130,10 @@ html #app #v3bar .fbp + .fbp::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 1px;
-  background: color-mix(in srgb, var(--fg) 16%, transparent);
+  top: var(--sp-2);
+  bottom: var(--sp-2);
+  width: var(--sep-w);
+  background: var(--line-sep);
 }
 html #app #v3bar .v3grp {
   position: relative;
@@ -9113,9 +9148,9 @@ html #app #v3bar .lswbtn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--sp-2);
   height: 100%;
-  padding: 0 10px;
+  padding: 0 var(--sp-3);
   border: 0;
   border-radius: 0;
   background: none;
@@ -9128,7 +9163,7 @@ html #app #v3bar .lswbtn {
   min-width: 0;
 }
 html #app #v3bar .fbp:first-of-type > button {
-  border-radius: 20px 0 0 20px;
+  border-radius: var(--r-xl) 0 0 var(--r-xl);
 }
 html #app #v3bar .fbp > button:hover:not(:disabled),
 html #app #v3bar .v3g:hover:not(:disabled),
@@ -9154,7 +9189,7 @@ html[data-skin] #app #v3bar .lswbtn.on {
   color: var(--accent) !important;
 }
 html[data-skin] #app #v3bar .fbp:first-of-type .lswbtn {
-  border-radius: 20px 0 0 20px !important;
+  border-radius: var(--r-xl) 0 0 var(--r-xl) !important;
 }
 html #app #v3bar button.on:not(.v3menu button) {
   color: var(--accent);
@@ -9173,16 +9208,16 @@ html #app #v3bar button:disabled {
 }
 html #app #v3bar .v3menu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + var(--sp-2));
   left: 0;
-  min-width: 210px;
+  min-width: 212px;
   max-height: calc(100vh - var(--fy) - 90px);
   overflow-y: auto;
   background: var(--chip2);
   color: var(--fg);
-  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
-  border-radius: 14px;
-  padding: 6px;
+  border: var(--sep-w) solid var(--line-sep);
+  border-radius: var(--r-l);
+  padding: var(--sp-2);
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
   z-index: 60;
 }
@@ -9193,8 +9228,8 @@ html #app #v3bar .v3menu button {
   display: flex;
   width: 100%;
   height: auto;
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-m);
   text-align: left;
   justify-content: flex-start;
   color: var(--fg);
@@ -9204,8 +9239,8 @@ html #app #v3bar .v3menu button:hover:not(:disabled) {
   background: color-mix(in srgb, var(--fg) 8%, transparent);
 }
 html #app #v3bar .v3menu .mh {
-  padding: 6px 10px 2px;
-  font-size: 11px;
+  padding: var(--sp-2) var(--sp-3) var(--sp-1);
+  font-size: var(--fs-1);
   color: var(--muted);
 }
 html #app #v3bar .fbp-views {
@@ -9217,11 +9252,11 @@ html:not([data-form='phone']) #app #side {
   position: absolute;
   top: var(--fy);
   right: var(--mR);
-  bottom: 22px;
+  bottom: var(--sp-6);
   width: min(var(--sideW), calc(100vw - 24px));
   background: var(--sidebg);
   border: 0;
-  border-radius: 20px;
+  border-radius: var(--r-xl);
   box-shadow: 0 10px 34px rgba(0, 0, 0, 0.16);
   z-index: 28;
   display: none;
@@ -9239,13 +9274,13 @@ html:not([data-form='phone']) #app #side.open {
 html #app #side::before {
   content: '';
   flex: none;
-  height: 46px;
+  height: calc(var(--h-bar) + var(--sp-2));
   /* a solid header under the arrow button: what scrolls goes beneath it, not under the arrow */
   position: sticky;
   top: 0;
   z-index: 3;
   background: var(--sidebg);
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
 }
 html:not([data-form='phone']) #app #side .stabs,
 html:not([data-form='phone']) #app #side .sec {
@@ -9257,8 +9292,8 @@ html #app #sideTog {
   right: var(--mR);
   left: auto;
   bottom: auto;
-  width: 40px;
-  height: 40px;
+  width: var(--h-bar);
+  height: var(--h-bar);
   padding: 0;
   display: grid;
   place-items: center;
@@ -9278,16 +9313,16 @@ html #app #sideTog:hover {
   border: 0;
 }
 html:not([data-form='phone']) #app:not(.sidehide) #sideTog {
-  top: calc(var(--fy) + 4px);
-  right: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) - 44px);
+  top: calc(var(--fy) + var(--sp-1));
+  right: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) - var(--h-bar) - var(--sp-1));
   background: transparent;
-  width: 36px;
-  height: 36px;
+  width: calc(var(--h-bar) - var(--sp-1));
+  height: calc(var(--h-bar) - var(--sp-1));
 }
 html #app #sideGrip {
   position: absolute;
-  top: calc(var(--fy) + 30px);
-  bottom: 52px;
+  top: calc(var(--fy) + var(--sp-4) + var(--sp-4));
+  bottom: calc(var(--sp-6) + var(--sp-6));
   right: calc(var(--mR) + var(--sideW) - 3px);
   width: 7px;
   z-index: 29;
@@ -9302,10 +9337,10 @@ html[data-skin] body .pop.dd,
 html[data-skin] #app #lswPop {
   background: var(--chip2) !important;
   color: var(--fg) !important;
-  border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent) !important;
-  border-radius: 14px !important;
+  border: var(--sep-w) solid var(--line-sep) !important;
+  border-radius: var(--r-l) !important;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24) !important;
-  padding: 6px !important;
+  padding: var(--sp-2) !important;
   overflow-y: auto;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -9326,10 +9361,10 @@ html body #popmenu {
 html body #popmenu button {
   display: flex;
   justify-content: space-between;
-  gap: 18px;
+  gap: var(--sp-4);
   width: 100%;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-m);
   color: var(--fg);
   text-align: left;
 }
@@ -9340,17 +9375,17 @@ html body #popmenu button:disabled {
   opacity: 0.45;
 }
 html body #popmenu kbd {
-  font: 11px var(--f-mono);
+  font: var(--fs-1) var(--f-mono);
   color: var(--muted);
 }
 html body #popmenu .mh {
-  padding: 6px 12px 2px;
-  font-size: 11px;
+  padding: var(--sp-2) var(--sp-3) var(--sp-1);
+  font-size: var(--fs-1);
   color: var(--muted);
 }
 html body .pop.dd .sec {
   border: 0;
-  padding: 6px 8px;
+  padding: var(--sp-2);
 }
 
 /* ---------- bottom dock ---------- */
@@ -9362,7 +9397,7 @@ html #app #dock {
   width: var(--dockW);
   z-index: 24;
   background: var(--dock);
-  border-radius: 20px;
+  border-radius: var(--r-xl);
   color: var(--fg);
   display: grid;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
@@ -9389,7 +9424,7 @@ html #app #dock #coords {
 }
 html #app #dock.expanded {
   height: 150px;
-  grid-template-columns: 122px minmax(0, 1fr);
+  grid-template-columns: 128px minmax(0, 1fr);
 }
 html #app #dock.expanded.histbig {
   height: auto;
@@ -9402,17 +9437,17 @@ html #app #dock.expanded.histbig #hist {
 html #app #dockScene {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 8px 8px 12px;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-2) var(--sp-2) var(--sp-3);
   background: color-mix(in srgb, var(--dock) 70%, var(--chip2));
-  border-radius: 20px 0 0 20px;
+  border-radius: var(--r-xl) 0 0 var(--r-xl);
   min-width: 0;
 }
 html #app .dsh {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: var(--sp-2);
+  font-size: var(--fs-2);
   color: var(--fg);
   white-space: nowrap;
 }
@@ -9425,7 +9460,7 @@ html #app .dsh .dot {
 html #app #sceneTools .tgrid {
   display: grid;
   grid-template-columns: repeat(4, 24px);
-  gap: 3px;
+  gap: var(--sp-1);
   padding: 0;
   border: 0;
   margin: 0;
@@ -9451,16 +9486,16 @@ html #app #dockMain {
 html #app #dockBar {
   display: flex;
   align-items: center;
-  gap: 4px;
-  height: 36px;
-  padding: 4px 44px 0 8px;
+  gap: var(--sp-1);
+  height: calc(var(--h-ctl) + var(--sp-1));
+  padding: var(--sp-1) 44px 0 var(--sp-2);
   flex: none;
 }
 html #app #tabs button {
-  padding: 5px 10px;
+  padding: var(--sp-1) var(--sp-2);
   background: none;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-2);
   white-space: nowrap;
   border-radius: 0;
   border-bottom: 2px solid transparent;
@@ -9475,24 +9510,24 @@ html #app #tabs button[data-tab='new'] {
   padding: 3px 7px;
   border: 1px solid var(--muted);
   border-radius: 50%;
-  font-size: 11px;
+  font-size: var(--fs-1);
   line-height: 1;
   align-self: center;
-  margin-left: 6px;
+  margin-left: var(--sp-2);
 }
 html #app #tabs {
   flex: 1;
   min-width: 0;
 }
 html #app .dmini {
-  width: 26px;
-  height: 26px;
+  width: var(--h-ctl-s);
+  height: var(--h-ctl-s);
   flex: none;
   display: grid;
   place-items: center;
   border-radius: 50%;
   color: var(--fg);
-  font-size: 13px;
+  font-size: var(--fs-3);
   background: none;
 }
 html #app .dmini:hover {
@@ -9514,27 +9549,29 @@ html #app #dock.expanded #dockCur {
   order: 5;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: var(--h-ctl-s);
+  height: var(--h-ctl-s);
   padding: 0;
   font-size: 0;
 }
 html #app #dock.expanded #dockCur .car {
-  font-size: 13px;
+  font-size: var(--fs-3);
 }
 html #app #dock.expanded #tabs {
   /* the tabs that do not fit fade out before the round «+» instead of running into it */
-  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  /* the last tab can be scrolled clear of the fade */
+  padding-right: var(--sp-4);
 }
 html #app #dock.expanded #dockAdd {
   flex: none;
-  margin-left: 6px;
-  border: 1px solid var(--muted);
-  width: 22px;
-  height: 22px;
+  margin-left: var(--sp-2);
+  border: var(--sep-w) solid var(--muted);
+  width: var(--h-ctl-s);
+  height: var(--h-ctl-s);
   align-self: center;
-  font-size: 14px;
+  font-size: var(--fs-3);
   line-height: 1;
 }
 html #app #dock.expanded #dockMore {
@@ -9553,25 +9590,25 @@ html #app #cmdline {
   min-height: 0;
   background: none;
   border: 0;
-  font-size: 12px;
+  font-size: var(--fs-2);
   grid-area: auto;
 }
 html #app #dock #hist {
   flex: 1;
   min-height: 0;
   max-height: none;
-  padding: 2px 14px 0;
+  padding: var(--sp-1) var(--sp-4) 0;
 }
 html #app #dock .row {
-  padding: 2px 76px 8px 14px;
-  gap: 8px;
+  padding: var(--sp-1) 76px var(--sp-2) var(--sp-4);
+  gap: var(--sp-2);
 }
 html #app #dock #coords {
   min-width: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-1);
   margin-left: auto;
-  padding-right: 4px;
+  padding-right: var(--sp-1);
 }
 html #app #dock #cin {
   min-width: 80px;
@@ -9583,9 +9620,9 @@ html #app #dock #prompt {
 html #app #histTog {
   position: absolute;
   right: 40px;
-  bottom: 8px;
-  width: 24px;
-  height: 24px;
+  bottom: var(--sp-2);
+  width: var(--h-ctl-s);
+  height: var(--h-ctl-s);
 }
 html #app #dock.expanded.histbig #histTog {
   transform: rotate(180deg);
@@ -9594,11 +9631,11 @@ html #app #dock.expanded.histbig #histTog {
 html #app #dock.collapsed {
   width: 284px;
   height: auto;
-  padding: 6px 8px 8px 12px;
+  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas: 'dsh bar' 'tools tools';
-  row-gap: 2px;
-  border-radius: 16px;
+  row-gap: var(--sp-1);
+  border-radius: var(--r-xl);
 }
 html #app #dock.collapsed #dockScene,
 html #app #dock.collapsed #dockMain {
@@ -9616,7 +9653,7 @@ html #app #dock.collapsed #sceneTools .tgrid {
 }
 html #app #dock.collapsed #dockBar {
   grid-area: bar;
-  height: 30px;
+  height: var(--h-ctl);
   padding: 0;
   justify-content: flex-end;
 }
@@ -9626,14 +9663,14 @@ html #app #dock.collapsed #tabs {
 html #app #dock.collapsed #dockCur {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-2);
   max-width: 120px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--fs-2);
   color: var(--fg);
-  padding: 0 4px;
+  padding: 0 var(--sp-1);
 }
 html #app #dock.collapsed #dockMore {
   position: static;
@@ -9648,12 +9685,12 @@ html #app #dock.collapsed.typing #cmdline,
 html.cmdon #app #dock.collapsed #cmdline {
   display: flex;
   position: absolute;
-  bottom: calc(100% + 8px);
+  bottom: calc(100% + var(--sp-2));
   left: 50%;
   transform: translateX(-50%);
   width: min(560px, calc(100vw - 16px));
   background: var(--dock);
-  border-radius: 16px;
+  border-radius: var(--r-xl);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
 }
 html #app #dock.collapsed #hist {
@@ -9676,12 +9713,12 @@ html #app #status {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 0 10px;
+  gap: var(--sp-1);
+  padding: 0 var(--sp-3);
   background: var(--chip);
   border: 0;
-  border-radius: 8px 8px 0 0;
-  font-size: 10px;
+  border-radius: var(--r-m) var(--r-m) 0 0;
+  font-size: var(--fs-1);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -9692,9 +9729,9 @@ html #app #status::-webkit-scrollbar {
   display: none;
 }
 html #app #status .mode {
-  font-size: 10px;
+  font-size: var(--fs-1);
   height: 100%;
-  padding: 0 6px;
+  padding: 0 var(--sp-2);
   letter-spacing: 0;
   font-weight: 500;
   border-radius: 0;
@@ -9702,7 +9739,7 @@ html #app #status .mode {
   background: none;
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--sp-1);
   flex: none;
 }
 html #app #status .mode.on {
@@ -9712,22 +9749,22 @@ html #app #status .mode.on {
 html #app #status .mode .fk {
   margin: 0;
   order: -1;
-  font-size: 10px;
+  font-size: var(--fs-1);
 }
 html #app #status .caret {
-  padding: 0 3px;
-  font-size: 9px;
+  padding: 0 var(--sp-1);
+  font-size: var(--fs-1);
 }
 html #app #status select {
-  height: 14px;
-  font-size: 10px;
-  padding: 0;
+  height: calc(var(--stripH) - var(--sp-1));
+  font-size: var(--fs-1);
+  padding: 0 var(--sp-1);
 }
 html #app #status #lvBtn {
   display: none;
 }
 html #app #status #views {
-  margin-left: 12px;
+  margin-left: var(--sp-3);
   background: none;
   border: 0;
   padding: 0;
@@ -9737,8 +9774,8 @@ html #app #status #views {
 }
 html #app #status #views button {
   height: 100%;
-  padding: 0 7px;
-  font-size: 10px;
+  padding: 0 var(--sp-2);
+  font-size: var(--fs-1);
   border-radius: 0;
   color: var(--muted);
   background: none;
@@ -9775,12 +9812,9 @@ html[data-form='tablet'] #app #mbar {
 }
 html[data-form='tablet'] #app #mbar button {
   flex: none;
-  min-height: 44px;
-  font-size: 15px;
 }
 html[data-form='tablet'] #app #hr1 {
-  gap: 6px;
-  padding-right: 10px;
+  padding-right: var(--sp-3);
 }
 html[data-form='tablet'] #app .ib2 {
   display: none;
@@ -9815,8 +9849,8 @@ html[data-form='tablet'] #app #bCat .car {
   display: none;
 }
 html[data-form='tablet'] #app #top {
-  gap: 10px;
-  padding: 0 10px;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-3);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -9830,19 +9864,8 @@ html[data-form='tablet'] #app #layerChip {
   margin-left: auto;
   box-shadow: -8px 0 8px -4px var(--bar2);
 }
-html[data-form='tablet'] #app .chip {
-  height: 40px;
-  border-radius: 20px;
-}
-html[data-form='tablet'] #app .chip.chipb1 {
-  height: 40px;
-}
 html[data-form='tablet'] #app #wsPlaque .wsbtn {
-  height: 44px;
   width: 200px;
-}
-html[data-form='tablet'] #app #tools {
-  padding-top: 76px;
 }
 html[data-form='tablet'] #app #tools .tgrid {
   grid-template-columns: var(--toolS, 42px);
@@ -9853,7 +9876,6 @@ html[data-form='tablet'] #app #v3bar {
   grid-template-columns: repeat(5, minmax(96px, max-content));
   overflow-x: auto;
   overflow-y: hidden;
-  height: 44px;
   scrollbar-width: none;
 }
 /* tablet: no function keys, so their hints leave the mode strip and it fits the width */
@@ -9874,10 +9896,6 @@ html[data-form='tablet'] #app #v3bar .v3menu {
 html[data-form='tablet'] #app #side {
   width: min(var(--sideW), calc(100vw - 24px));
   z-index: 40;
-}
-html[data-form='tablet'] #app #sideTog {
-  width: 44px;
-  height: 44px;
 }
 html[data-form='tablet'] #app #dock.collapsed {
   width: 340px;
@@ -9916,12 +9934,12 @@ html[data-form='tablet'] #app #status {
 }
 html[data-form='tablet'] #app #status .mode,
 html[data-form='tablet'] #app #status #views button {
-  font-size: 12px;
-  padding: 0 10px;
+  font-size: var(--fs-2);
+  padding: 0 var(--sp-3);
 }
 html[data-form='tablet'] #app #status select {
-  font-size: 12px;
-  height: 28px;
+  font-size: var(--fs-2);
+  height: var(--h-ctl-s);
 }
 
 /* ===================== phone (< 768) ===================== */
@@ -9956,7 +9974,7 @@ html[data-form='phone'] #app #hr1 {
 html[data-form='phone'] #app #lvseg {
   grid-area: 1/2;
   align-self: center;
-  height: 36px;
+  height: var(--h-ctl);
   padding: 0 4px 0 8px;
   gap: 2px;
   z-index: 1;
@@ -9986,7 +10004,7 @@ html[data-form='phone'] #app #lvseg button {
 html[data-form='phone'] #app #bIss {
   grid-area: 1/3;
   align-self: center;
-  height: 36px;
+  height: var(--h-ctl);
   margin-left: 6px;
   padding: 0 10px;
   z-index: 1;
@@ -9999,7 +10017,7 @@ html[data-form='phone'] #app #bIss::before {
 html[data-form='phone'] #app #catChip {
   grid-area: 1/4;
   align-self: center;
-  height: 36px;
+  height: var(--h-ctl);
   margin-left: 6px;
   padding: 0 10px;
   z-index: 1;
@@ -10019,7 +10037,7 @@ html[data-form='phone'] #app #layerChip {
   grid-area: 1/5;
   justify-self: end;
   align-self: center;
-  height: 36px;
+  height: var(--h-ctl);
   margin-right: 8px;
   padding: 0 8px 0 10px;
   z-index: 1;
@@ -10068,10 +10086,10 @@ html[data-form='phone'] #app #wsPlaque {
 }
 html[data-form='phone'] #app #wsPlaque .wsbtn {
   width: 112px;
-  height: 40px;
-  border-radius: 20px;
-  padding: 0 10px 0 14px;
-  font-size: 13px;
+  height: var(--h-bar);
+  border-radius: var(--r-xl);
+  padding: 0 var(--sp-3) 0 var(--sp-4);
+  font-size: var(--fs-3);
   background: var(--chip);
 }
 html[data-form='phone'] #app #v3bar {
@@ -10090,13 +10108,13 @@ html[data-form='phone'] #app #v3bar {
 html[data-form='phone'] #app #v3bar .fbpbtn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 20px;
+  gap: var(--sp-2);
+  height: var(--h-bar);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-xl);
   background: var(--dock);
   color: var(--fg);
-  font-size: 14px;
+  font-size: var(--fs-3);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 html[data-form='phone'] #app #v3bar .fbp {
@@ -10212,9 +10230,9 @@ html[data-form='phone'].stopen #app #status {
 html[data-form='phone'] #app #sideTog {
   display: grid;
   top: 56px;
-  right: 8px;
-  width: 40px;
-  height: 40px;
+  right: var(--sp-2);
+  width: var(--h-bar);
+  height: var(--h-bar);
   z-index: 30;
 }
 html[data-form='phone'] #app #sideGrip {
@@ -10293,15 +10311,15 @@ html[data-form='tablet'] #app #status #views {
 html #app #hideBadge {
   position: fixed;
   left: 50%;
-  top: calc(var(--fy) + 46px);
+  top: calc(var(--fy) + var(--h-bar) + var(--sp-2));
   transform: translateX(-50%);
   z-index: 23;
-  padding: 5px 14px;
+  padding: var(--sp-1) var(--sp-4);
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-l);
   background: var(--dock);
   color: var(--fg);
-  font-size: 12px;
+  font-size: var(--fs-2);
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
@@ -10314,8 +10332,169 @@ html #app #hideBadge:hover {
 
 /* specification: the heading starts below the floating panel (its 40 px bar) and the last rows scroll clear of the command panel */
 html:not([data-form='phone']) #app #spec {
-  padding-top: 72px;
+  padding-top: calc(var(--sp-4) + var(--h-bar) + var(--sp-3));
   padding-bottom: calc(var(--dockB) + 200px);
+}
+
+/* ---------- corner widget of the screen rotation (ui/rot-widget.js) ---------- */
+html #app #rotw {
+  position: absolute;
+  right: var(--mR);
+  bottom: var(--dockB);
+  z-index: 23;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1);
+  background: var(--dock);
+  border-radius: var(--r-xl);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  color: var(--fg);
+  font-size: var(--fs-3);
+  box-sizing: border-box;
+}
+html #app #rotw[hidden] {
+  display: none;
+}
+html[data-form='desk'] #app:not(.sidehide) #rotw {
+  right: calc(var(--mR) + min(var(--sideW), calc(100vw - 24px)) + var(--sp-4));
+}
+html #app #rotw button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: var(--h-ctl);
+  min-width: var(--h-ctl);
+  padding: 0 var(--sp-2);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: inherit;
+  font-size: var(--fs-1);
+  box-shadow: none;
+}
+html #app #rotw button:hover {
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
+}
+html #app #rotw button i {
+  font-style: normal;
+  font-weight: 600;
+  font-size: var(--fs-1);
+}
+html #app #rotw #rotCompass {
+  padding: 0;
+}
+html #app #rotw .rw-n {
+  transform-origin: 16px 16px;
+  transition: transform 0.15s;
+}
+html #app #rotw .rw-val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: var(--h-ctl);
+  padding: 0 var(--sp-1);
+  border-radius: var(--r-m);
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+html #app #rotw .rw-val:hover {
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
+}
+html #app #rotw .rw-val input {
+  width: 56px;
+  height: var(--h-ctl-s);
+  padding: 0 var(--sp-1);
+  border: var(--sep-w) solid var(--accent);
+  border-radius: var(--r-s);
+  background: var(--chip2);
+  color: var(--fg);
+  font: inherit;
+  text-align: center;
+}
+/* phone: a compact pill under the button of the right panel — the compass (reset) and the angle (tap to type);
+   the 90° steps and «by a line» stay in the menu «Вид → Повернуть экран» */
+html[data-form='phone'] #app #rotw {
+  top: calc(var(--fy) + var(--h-bar) + var(--sp-4));
+  bottom: auto;
+  right: var(--sp-2);
+}
+html[data-form='phone'] #app #rotw #rotCcw,
+html[data-form='phone'] #app #rotw #rotCw,
+html[data-form='phone'] #app #rotw #rotLine {
+  display: none;
+}
+
+/* a narrow column (tablet): the caption is as wide as the column minus a hair */
+html[data-form='tablet'] #app #tools .tcap {
+  margin-left: calc(-1 * var(--sp-2));
+  margin-right: calc(-1 * var(--sp-2));
+  padding: 0;
+}
+
+/* ---------- right panel: properties, forms, buttons on the same scale ---------- */
+html #app #side .sec {
+  padding: var(--sp-3) var(--sp-4);
+  gap: var(--sp-2);
+}
+html #app #side .sech,
+html #app #side summary.sech {
+  font-size: var(--fs-2);
+}
+html #app #side .props {
+  gap: var(--sp-1) var(--sp-3);
+}
+html #app #side .props dt,
+html #app #side .fl,
+html #app #side .hint {
+  font-size: var(--fs-2);
+}
+html #app #side .props dd {
+  font-size: var(--fs-3);
+}
+html #app #side .props select,
+html #app #side .props input:not([type='checkbox']):not([type='color']),
+html #app #side .form input:not([type='checkbox']):not([type='color']),
+html #app #side .form select {
+  min-height: var(--h-ctl-s);
+  border-radius: var(--r-m);
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: var(--sp-2);
+  font-size: var(--fs-3);
+  box-sizing: border-box;
+}
+html #app #side textarea {
+  border-radius: var(--r-m);
+  padding: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-2);
+}
+html #app #side .btnrow {
+  gap: var(--sp-2);
+}
+html #app #side .btn {
+  min-height: var(--h-ctl-s);
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-m);
+  font-size: var(--fs-2);
+}
+html #app #side .hd,
+html #app #side details.cfg > summary {
+  font-size: var(--fs-1);
+}
+html #app #side .stabs {
+  border-radius: var(--r-l);
+  padding: var(--sp-1);
+}
+html #app #side .stabs button {
+  min-height: var(--h-ctl-s);
+  border-radius: var(--r-m);
+  font-size: var(--fs-2);
+}
+html #app #side kbd {
+  font-size: var(--fs-1);
 }
 </style>
 
@@ -10518,7 +10697,7 @@ html:not([data-form='phone']) #app #spec {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.106';
+const APP_VER = '59.107';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -20009,7 +20188,6 @@ function selChanged() {
 
 
 
-
 /* 2D rendering */
 let needs = true;
 const dirty = () => {
@@ -21988,8 +22166,6 @@ function render() {
     }
     drawDyn();
     drawUCS();
-    drawCompass();
-    if (cur.in && compassHit(cur.sx, cur.sy)) tip(['Угол экрана — щелчок: сбросить на 0°'], cur.sx, cur.sy);
   } catch (err) {
     reportRenderError(err);
     ctx.restore && ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -24296,7 +24472,6 @@ afterChange(() => sync3DSoon(), 40);
 
 
 
-
 /* pointer input (plan) */
 let panning = null,
   lastMid = 0,
@@ -24584,11 +24759,6 @@ function initPointer() {
 function primaryDown(e, sx, sy) {
   {
     if (uiHooks.sheetDown && uiHooks.sheetDown(sx, sy, e)) return;
-    if (compassHit(sx, sy)) {
-      viewRotSet(0);
-      log('Угол экрана сброшен: 0°');
-      return;
-    }
     if (commandsState.cmd && commandsState.cmd.pan) {
       panning = { sx, sy, vx: view.x, vy: view.y };
       cv.style.cursor = 'grabbing';
@@ -94470,7 +94640,6 @@ function renderTools() {
     'pan',
     'zoomext',
     'zoomsel',
-    'rotscr',
     'hidesel',
     'hideoth',
     'hideall',
@@ -119490,6 +119659,156 @@ function palUsed(ents) {
   return M;
 }
 
+// ===== ui/rot-widget.js =====
+/**
+ * ui/rot-widget.js
+ *
+ * Corner widget of the screen rotation: a compact plaque in the bottom-right corner of the plan field (and of the active
+ * viewport window of a sheet) with the compass arrow (click — reset to 0°), the angle (click — type a number), the
+ * buttons «⟲ 90°», «⟳ 90°» and «по линии». It only calls the helpers of ui/screen-rotate.js, so the command ПОВОРОТЭКРАНА
+ * and the widget share one path. Hidden in 3D, in the specification and on a sheet outside an active window.
+ */
+
+
+
+
+
+
+
+
+/** Wraps SVG path markup into a 20×20 stroke icon (returns the markup string). */
+const rwSvg = (b, c = '') =>
+  `<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ${c}>${b}</svg>`;
+const RW_ICON = {
+  ccw: rwSvg('<path d="M5 8a6 6 0 1 1-.6 5.2"/><path d="M5 3.5V8h4.5"/>'),
+  cw: rwSvg('<path d="M15 8a6 6 0 1 0 .6 5.2"/><path d="M15 3.5V8h-4.5"/>'),
+  line: rwSvg(
+    '<path d="M3 15L17 5"/><path d="M3 15h8"/><path d="M8.5 15a5.5 5.5 0 0 0-1.4-3.6" stroke-dasharray="1.5 2"/>'
+  ),
+  needle:
+    '<svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.4"/><g class="rw-n"><path d="M16 5l4.2 11H11.8z" fill="var(--danger,#e06c6c)"/><path d="M16 27l-4.2-11h8.4z" fill="currentColor" fill-opacity=".45"/></g></svg>'
+};
+let rwRoot,
+  rwNeedle,
+  rwVal,
+  rwKey = '';
+
+/** True when the widget belongs to the current view: a plan (alone or beside 3D), or an active viewport window of a sheet. */
+function rwWanted() {
+  if (winRotGet() != null) return true;
+  if (docView.vp != null || docView.ms) return false;
+  return sceneState.viewMode === 'plan' || sceneState.viewMode === 'split';
+}
+/** Moves the widget above the bottom dock when both would share the corner (a narrow field or an open right panel). */
+function rwAvoidDock() {
+  const dock = $('#dock');
+  rwRoot.style.bottom = '';
+  if (!dock || document.documentElement.dataset.form === 'phone') return;
+  const r = rwRoot.getBoundingClientRect(),
+    d = dock.getBoundingClientRect();
+  if (r.left < d.right && r.right > d.left && r.bottom > d.top)
+    rwRoot.style.bottom = `${Math.round(window.innerHeight - d.top + 8)}px`;
+}
+/** Redraws the widget from the current angle and view; cheap, runs on a timer and after clicks. */
+function rwUpdate() {
+  const show = rwWanted();
+  rwRoot.hidden = !show;
+  if (!show) return;
+  const inWin = winRotGet() != null;
+  const d = degOf(curAngle());
+  const dock = $('#dock');
+  const key = [
+    d,
+    inWin,
+    viewAng(),
+    window.innerWidth,
+    window.innerHeight,
+    dock && dock.offsetHeight,
+    $('#app').className
+  ].join('|');
+  if (key === rwKey) return;
+  rwKey = key;
+  rwNeedle.style.transform = `rotate(${-d}deg)`;
+  if (!rwVal.querySelector('input')) rwVal.textContent = `${fmt(d)}°`;
+  rwRoot.classList.toggle('inwin', inWin);
+  rwAvoidDock();
+}
+/** Turns the screen to an absolute angle (degrees) and refreshes. */
+function rwApply(deg) {
+  setScreenAngle(deg);
+  rwKey = '';
+  rwUpdate();
+}
+/** Replaces the angle text by an input; Enter applies, Esc or leaving cancels. */
+function rwEditValue() {
+  if (rwVal.querySelector('input')) return;
+  const inp = document.createElement('input');
+  inp.type = 'text';
+  inp.inputMode = 'decimal';
+  inp.value = String(degOf(curAngle()));
+  inp.setAttribute('aria-label', 'Угол экрана, °');
+  rwVal.textContent = '';
+  rwVal.appendChild(inp);
+  inp.focus();
+  inp.select();
+  let done = false;
+  const end = ok => {
+    if (done) return;
+    done = true;
+    const v = parseFloat(inp.value.replace(',', '.').replace('−', '-'));
+    inp.remove();
+    rwKey = '';
+    if (ok && isFinite(v)) rwApply(v);
+    else rwUpdate();
+  };
+  inp.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'Enter') end(true);
+    else if (e.key === 'Escape') end(false);
+  });
+  inp.addEventListener('blur', () => end(false));
+}
+/** Builds the widget once and starts its refresh. */
+function initRotWidget() {
+  const app = $('#app');
+  if (!app || $('#rotw')) return;
+  rwRoot = document.createElement('div');
+  rwRoot.id = 'rotw';
+  rwRoot.hidden = true;
+  rwRoot.setAttribute('role', 'group');
+  rwRoot.setAttribute('aria-label', 'Поворот экрана');
+  const btn = (id, html, title) =>
+    `<button type="button" id="${id}" title="${title}" aria-label="${title}">${html}</button>`;
+  rwRoot.innerHTML =
+    btn('rotCcw', RW_ICON.ccw + '<i>90°</i>', 'Повернуть экран на 90° против часовой стрелки') +
+    btn(
+      'rotCompass',
+      RW_ICON.needle,
+      'Компас: стрелка показывает, куда смотрит «север» плана. Щелчок — сбросить поворот экрана на 0°'
+    ) +
+    `<span id="rotVal" class="rw-val" role="button" tabindex="0" title="Угол экрана, °. Щелчок — ввести угол (против часовой стрелки)"></span>` +
+    btn('rotCw', RW_ICON.cw + '<i>90°</i>', 'Повернуть экран на 90° по часовой стрелке') +
+    btn('rotLine', RW_ICON.line, 'Повернуть экран по линии: щёлкните по стене или линии — она станет горизонтальной');
+  app.appendChild(rwRoot);
+  rwNeedle = rwRoot.querySelector('.rw-n');
+  rwVal = rwRoot.querySelector('#rotVal');
+  rwRoot.querySelector('#rotCcw').onclick = () => rwApply(degOf(curAngle()) + 90);
+  rwRoot.querySelector('#rotCw').onclick = () => rwApply(degOf(curAngle()) - 90);
+  rwRoot.querySelector('#rotCompass').onclick = () => rwApply(0);
+  rwRoot.querySelector('#rotLine').onclick = () => startRotLine();
+  rwVal.onclick = rwEditValue;
+  rwVal.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      rwEditValue();
+    }
+  };
+  window.addEventListener('resize', () => ((rwKey = ''), rwUpdate()));
+  const timer = setInterval(rwUpdate, 150);
+  if (timer && timer.unref) timer.unref();
+  rwUpdate();
+}
+
 // ===== ui/screen-hide.js =====
 /**
  * ui/screen-hide.js
@@ -119637,7 +119956,8 @@ function initScreenHide() {
  * ui/screen-rotate.js
  *
  * Screen rotation of the 2D plan: the command ПОВОРОТЭКРАНА (angle by number, [Линия] — a wall or a line becomes
- * horizontal, [+90], [−90], [Сброс]), its button in the «Сцена» tile and the item of the «Вид» menu. Only the screen
+ * horizontal, [+90], [−90], [Сброс]), the item of the «Вид» menu and the corner widget (ui/rot-widget.js), which
+ * uses the exported helpers below. Only the screen
  * turns: the model, S and the print stay as they are; the angle is a view state of the level (view2d/viewport.js).
  */
 
@@ -119695,9 +120015,16 @@ function lineDirAt(e, p) {
   while (a <= -Math.PI / 2 + 1e-12) a += Math.PI;
   return a;
 }
+let lineFirst = false;
+/** Starts ПОВОРОТЭКРАНА already in the [Линия] step (the «по линии» button of the corner widget). */
+function startRotLine() {
+  lineFirst = true;
+  startCmd('rotscr');
+}
 /** Command ПОВОРОТЭКРАНА: an angle, or [Линия] (a click on a wall or a line makes it horizontal), [+90], [−90], [Сброс]. */
 function mkRotScreen() {
-  let pickLine = false;
+  let pickLine = lineFirst;
+  lineFirst = false;
   const c = {
     name: 'rotscr',
     noSnap: true,
@@ -119747,7 +120074,7 @@ defineTools({
     title:
       'Повернуть экран: на сколько градусов повернут план на экране (модель, чертёж и печать не меняются); [Линия] — стена или линия станет горизонтальной · ПОВОРОТЭКРАНА',
     icon: '<circle cx="10" cy="10" r="6.5"/><path d="M10 3.5V1.5M7.6 6.2L10 3.5l2.4 2.7M10 10l3.4 3.4"/>',
-    help: 'Внутри активного видового окна на листе (двойной щелчок по виду) команда поворачивает содержимое окна — рамка и лист остаются на месте; угол хранится в виде. Повернуть экран: введите угол в градусах (против часовой стрелки) или выберите [Линия] — щелчок по стене или линии делает её горизонтальной; [+90], [−90], [Сброс]. Поворачивается только экран: координаты, данные и печать модели не меняются; тексты и размеры поворачиваются вместе с планом, сетка, орто и полярные углы идут по осям экрана. Угол запоминается для плана каждого этажа; стрелка-компас в углу поля показывает угол, щелчок по ней — сброс.'
+    help: 'Внутри активного видового окна на листе (двойной щелчок по виду) команда поворачивает содержимое окна — рамка и лист остаются на месте; угол хранится в виде. Повернуть экран: введите угол в градусах (против часовой стрелки) или выберите [Линия] — щелчок по стене или линии делает её горизонтальной; [+90], [−90], [Сброс]. Поворачивается только экран: координаты, данные и печать модели не меняются; тексты и размеры поворачиваются вместе с планом, сетка, орто и полярные углы идут по осям экрана. Угол запоминается для плана каждого этажа; угловой виджет в правом нижнем углу поля (компас, число, ⟲/⟳ 90°, «по линии») делает то же кнопками; щелчок по компасу — сброс.'
   }
 });
 
@@ -122584,6 +122911,7 @@ defineTools({
 
 
 
+
 function xBoot() {
   $('#wsbar').innerHTML = WS.map(
     w => `<button data-ws="${w.id}" class="${w.id === curWS ? 'on' : ''}">${esc(w.n)}</button>`
@@ -122894,6 +123222,7 @@ initHeating();
 initLayerSwitch();
 initScreenHide();
 initScreenRotate();
+initRotWidget();
 initToolbar();
 initResponsive();
 initLayout();
@@ -164444,69 +164773,6 @@ ${tabHtml}${panes ? '<div class="win-cols"><div class="win-left"></div><div clas
   el.hidden = false;
   w.closed = false;
   return w;
-}
-
-// ===== blocks/view2d/compass.js =====
-/**
- * view2d/compass.js
- *
- * Compass of the turned screen: a small arrow in the corner of the field that shows where the world «up» (+Y) points
- * and the screen angle; a click on it returns the screen to 0°. Drawn only when the screen is turned (view.a ≠ 0).
- */
-
-
-
-
-const COMPASS_R = 16;
-/** Centre of the compass on the screen (px): above the axes of the corner. */
-function compassCenter() {
-  return { x: 40, y: H - 108 };
-}
-/** Draws the compass in screen px (upright, outside the turned canvas); nothing while the screen is not turned. */
-function drawCompass() {
-  const a = viewAng();
-  if (!a) return;
-  const c = compassCenter();
-  // the direction of the world +Y on the screen (px, y down)
-  const ux = -Math.sin(a),
-    uy = -Math.cos(a);
-  ctx.save();
-  ctx.lineWidth = 1.2;
-  ctx.strokeStyle = '#aab2bc';
-  ctx.beginPath();
-  ctx.arc(c.x, c.y, COMPASS_R, 0, Math.PI * 2);
-  ctx.stroke();
-  // the north half of the needle (world +Y) is red, the south half is grey
-  const nx = -uy,
-    ny = ux;
-  ctx.fillStyle = C.ucsX || '#e06c6c';
-  ctx.beginPath();
-  ctx.moveTo(c.x + ux * (COMPASS_R - 2), c.y + uy * (COMPASS_R - 2));
-  ctx.lineTo(c.x + nx * 5, c.y + ny * 5);
-  ctx.lineTo(c.x - nx * 5, c.y - ny * 5);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = '#7d8590';
-  ctx.beginPath();
-  ctx.moveTo(c.x - ux * (COMPASS_R - 2), c.y - uy * (COMPASS_R - 2));
-  ctx.lineTo(c.x + nx * 5, c.y + ny * 5);
-  ctx.lineTo(c.x - nx * 5, c.y - ny * 5);
-  ctx.closePath();
-  ctx.fill();
-  ctx.font = `600 10px ${TFONT}`;
-  ctx.fillStyle = '#aab2bc';
-  ctx.textBaseline = 'middle';
-  let d = ((a * 180) / Math.PI) % 360;
-  if (d > 180) d -= 360;
-  if (d <= -180) d += 360;
-  ctx.fillText(`${fmt(d)}°`, c.x + COMPASS_R + 7, c.y);
-  ctx.restore();
-}
-/** True when the screen point is on the compass (which is shown only for a turned screen). */
-function compassHit(sx, sy) {
-  if (!viewAng()) return false;
-  const c = compassCenter();
-  return Math.hypot(sx - c.x, sy - c.y) <= COMPASS_R + 6;
 }
 
 // ===== blocks/view2d/model-lines.js =====
