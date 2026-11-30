@@ -1,0 +1,20 @@
+name: Проверка сборки
+
+# index.html в корне — результат сборки из src/.
+# 1. Падает, если index.html правили руками или забыли пересобрать после правок в src/.
+# 2. Падает, если модуль использует имя другого модуля без import или импортирует несуществующее.
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node build/build.mjs --check
+      - run: node build/check-imports.mjs

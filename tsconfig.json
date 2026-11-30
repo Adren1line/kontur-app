@@ -1,0 +1,15 @@
+{
+  // Для редактора (VS Code и т. п.): переход к определению и подсказки между модулями src/app.
+  // Типы JS-кода пока не проверяются (checkJs: false) — включим по мере перехода на TypeScript.
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": []
+  },
+  "include": ["src/app/**/*.js", "src/types/**/*.d.ts"]
+}

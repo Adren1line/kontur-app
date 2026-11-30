@@ -1,0 +1,141 @@
+import { byId } from '../building/walls/walls.js';
+import { hasSock, modF } from './devices.js';
+import { isLV } from './power-supplies.js';
+import { KIND_CAT, WCAT, isDedicated, wcatColor, wireLoad } from './wire-colors.js';
+import { switchKeys } from './wiring.js';
+import { DEVK, cableMm, groupOf } from '../routing/engineering-data.js';
+import { S } from '../../core/document.js';
+
+/**
+ * blocks/electrical/cables
+ *
+ * Cables, corrugated conduits, colours by purpose.
+ */
+
+
+
+
+
+
+
+
+/* ---------- cables, corrugation, colours by purpose ---------- */
+const CAB_OD = { '3×1,5': 8.6, '3×2,5': 9.8, '3×4': 11.2, '3×6': 12.5, '5×2,5': 11.6, UTP: 6.2, 'RG-6': 7.0 }; // наружный Ø, мм (ориентир.)
+export function cableOD(c) {
+  c = String(c);
+  for (const k in CAB_OD) if (c.includes(k)) return CAB_OD[k];
+  return 10;
+}
+const GOFRA = [
+  [16, 10.7],
+  [20, 14.1],
+  [25, 18.3],
+  [32, 24.3]
+]; // наружный / внутренний Ø
+export function gofraFor(c) {
+  const od = cableOD(c);
+  return (GOFRA.find(g => g[1] >= od * 1.15) || GOFRA[3])[0];
+}
+const WIRECOL = {
+  sw: '#f2d15e',
+  swp: '#f5b041',
+  swx: '#ec8b3a',
+  dim: '#f4e39a',
+  light: '#f7e27a',
+  sock: '#7fa8f5',
+  sockIP: '#5fc4e6',
+  sockPow: '#9b6cf2',
+  rj45: '#62d0a0',
+  tv: '#a6d36a',
+  lv: '#c9a6f2',
+  feed: '#e86a5a'
+};
+export const WKN = {
+  sw: 'Выключатель обычный',
+  swp: 'Выключатель проходной',
+  swx: 'Выключатель перекрёстный',
+  dim: 'Диммер',
+  light: 'Питание светильников',
+  sock: 'Розетки',
+  sockIP: 'Розетки IP44 (влажные зоны)',
+  sockPow: 'Силовые розетки (≥4 мм² / 32 А)',
+  rj45: 'Интернет UTP',
+  tv: 'ТВ коаксиальный',
+  lv: 'Подсветка 12–48 В',
+  feed: 'Питание от щита'
+};
+export function wireKind(e) {
+  if (e.role === 'lfeed') return 'light';
+  const c = String(e.cable || '');
+  if (/UTP/.test(c)) return 'rj45';
+  if (/RG/.test(c)) return 'tv';
+  const mm = cableMm(c) || 0;
+  const ends = [e.from, e.to].map(id => (id != null ? byId(id) : null)).filter(d => d && d.type === 'dev');
+  if (ends.some(d => isLV(d))) return 'lv';
+  if (ends.some(d => (hasSock(d) || d.kind === 'eout') && isDedicated(d))) return 'sockPow';
+  if (e.sw) {
+    const s = byId(e.sw.dev);
+    if (s) {
+      const k = (switchKeys(s).find(k => k.id === e.sw.key) || {}).mod || s.kind;
+      return /^swp/.test(k) ? 'swp' : /^swx/.test(k) ? 'swx' : k === 'dim' ? 'dim' : 'sw';
+    }
+  }
+  for (const d of ends) {
+    const ms = d.blk ? (d.blk.mods || []).slice(0, d.blk.posts || 1) : [d.kind];
+    if (hasSock(d)) continue;
+    if (ms.some(m => /^swx/.test(m))) return 'swx';
+    if (ms.some(m => /^swp/.test(m))) return 'swp';
+    if (ms.includes('dim')) return 'dim';
+    if (ms.some(m => m === 'sw1' || m === 'sw2')) return 'sw';
+  }
+  // power lines first, whichever end is «from»: a 32 A socket, a thick cable or a dedicated group
+  const allM = ends.flatMap(d => (d.blk ? (d.blk.mods || []).slice(0, d.blk.posts || 1) : [d.kind]));
+  if (allM.includes('sock32') || allM.includes('s32') || mm >= 4) return 'sockPow';
+  if (
+    allM.some(m => modF(m) === 'socket') &&
+    isDedicated(
+      null,
+      S.elec.groups.find(g => g.n === e.group)
+    )
+  )
+    return 'sockPow';
+  for (const d of ends) {
+    const ms = d.blk ? (d.blk.mods || []).slice(0, d.blk.posts || 1) : [d.kind];
+    if (
+      ms.some(m => modF(m) === 'socket') &&
+      isDedicated(
+        null,
+        S.elec.groups.find(g => g.n === e.group)
+      )
+    )
+      return 'sockPow';
+    if (ms.includes('sockIP') || ms.includes('sc')) return 'sockIP';
+    if (ms.some(m => m === 'rj45' || m === 'rj' || m === 'rj2') && !ms.some(m => m === 's' || m === 'su'))
+      return 'rj45';
+    if (ms.includes('tv') && ms.length === 1) return 'tv';
+    if (ms.some(m => modF(m) === 'socket')) return 'sock';
+    if (ms.some(m => (DEVK[m] || {}).f === 'light')) return 'light';
+  }
+  const gd = S.ents.filter(d => d.type === 'dev' && d.group === e.group);
+  if (gd.some(d => (DEVK[d.kind] || {}).f === 'light')) return 'light';
+  if (gd.some(d => isLV(d))) return 'lv';
+  if (
+    e.group != null &&
+    isDedicated(
+      null,
+      S.elec.groups.find(g => g.n === e.group)
+    )
+  )
+    return 'sockPow';
+  if (mm >= 4 || gd.some(d => d.kind === 'sock32')) return 'sockPow';
+  if (gd.some(d => (DEVK[d.kind] || {}).f === 'socket' || d.blk)) return 'sock';
+  return 'feed';
+}
+/** Colour category of a wire: sock / light / pow / weak / lv / feed. */
+const wireCat = e => KIND_CAT[wireKind(e)] || 'feed';
+export function wireColor(e) {
+  if ((S.elec.colorBy || 'kind') !== 'kind') return groupOf(e.group).col;
+  const c = wireCat(e);
+  return WCAT[c].max ? wcatColor(c, wireLoad(e)) : wcatColor(c, 0);
+}
+

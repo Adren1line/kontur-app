@@ -1,0 +1,817 @@
+import { PK, getProf, profOpts } from '../building/walls/profiles.js';
+import { byId, joinsAll, wallInfo } from '../building/walls/walls.js';
+import { startCmd } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { facePath, faceSamples, finAt } from './finish-path.js';
+import { plen } from '../routing/engineering-data.js';
+import { xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { offsetLine, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { sweepProfile } from '../view3d/build.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, documentState, ensureLayer, view, visible } from '../../core/document.js';
+import { TFONT, ctx } from '../../core/env.js';
+import { ang, dist, fmt, mid, segPt, sub } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { entsSplice, newId, selDel } from '../../core/model-api.js';
+import { XT } from '../../core/xt.js';
+
+/**
+ * blocks/finishes/trims
+ *
+ * Transition elements: plinths, shadow gaps, cornices.
+ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- transition elements: plinths, shadow gaps, cornices ---------- */
+export const TRIMK = {
+  plinth: { n: 'Плинтус напольный', zone: 'floor', prof: 'tr_plinth', bar: 2400 },
+  hplinth: { n: 'Скрытый плинтус (алюминий, в плоскости стены)', zone: 'floor', prof: 'tr_hplinth', bar: 3000 },
+  shadowF: { n: 'Теневой профиль у пола', zone: 'floor', prof: 'tr_shadowF', bar: 3000 },
+  shadowC: { n: 'Теневой профиль потолочный', zone: 'ceil', prof: 'tr_shadowC', bar: 3000 },
+  cornice: { n: 'Карниз потолочный (молдинг)', zone: 'ceil', prof: 'tr_cornice', bar: 2000 },
+  curtain: { n: 'Карниз для штор (шина)', zone: 'ceil', prof: 'tr_curtain', bar: 3000 },
+  led: { n: 'Профиль LED угловой', zone: 'ceil', prof: 'tr_led', bar: 2000 },
+  ledR: { n: 'Профиль LED встраиваемый в потолок', zone: 'ceil', prof: 'tr_ledR', bar: 2000 },
+  molding: { n: 'Молдинг настенный', zone: 'wall', prof: 'tr_molding', bar: 2000 }
+};
+/** The sections of the built-in profiles before v50 (to recognise unedited copies in documents). */
+const TRIM_OLD = {
+  tr_hplinth: '[[-14,0],[1,0],[1,60],[-14,60]]',
+  tr_shadowF: '[[-10,0],[0,0],[0,12],[-10,12]]',
+  tr_shadowC: '[[-10,0],[0,0],[0,15],[-10,15]]',
+  tr_led: '[[0,0],[18,0],[0,18]]',
+  tr_molding: '[[0,0],[12,0],[12,40],[0,40]]'
+};
+export function trimProfiles() {
+  return [
+    {
+      id: 'tr_plinth',
+      kind: 'trim',
+      name: 'Плинтус МДФ 80×16',
+      color: '#f3f3f0',
+      pts: [
+        [0, 0],
+        [16, 0],
+        [16, 70],
+        [12, 78],
+        [0, 80]
+      ],
+      an: { W: [0, 0] }
+    },
+    {
+      id: 'tr_hplinth',
+      kind: 'trim',
+      name: 'Скрытый плинтус Al 60, заподлицо, с теневым швом',
+      color: '#c3c8ce',
+      pts: [
+        [-14, 0],
+        [1, 0],
+        [1, 56],
+        [-1.5, 56],
+        [-1.5, 2],
+        [-14, 2]
+      ],
+      parts: [
+        {
+          color: '#23272c',
+          pts: [
+            [-9, 56],
+            [1, 56],
+            [1, 64],
+            [-9, 64]
+          ]
+        }
+      ],
+      an: { W: [0, 0] }
+    },
+    {
+      id: 'tr_shadowF',
+      kind: 'trim',
+      name: 'Теневой профиль у пола Al 10×12 (чёрный)',
+      color: '#2c3036',
+      pts: [
+        [-11, 0],
+        [0.5, 0],
+        [0.5, 1.2],
+        [-9.8, 1.2],
+        [-9.8, 10.8],
+        [0.5, 10.8],
+        [0.5, 12],
+        [-11, 12]
+      ],
+      parts: [
+        {
+          color: '#16181b',
+          pts: [
+            [-0.4, 1.2],
+            [0.2, 1.2],
+            [0.2, 10.8],
+            [-0.4, 10.8]
+          ]
+        }
+      ],
+      an: { W: [0, 0] }
+    },
+    {
+      id: 'tr_shadowC',
+      kind: 'trim',
+      name: 'Теневой профиль потолочный Al 10×15 (чёрный)',
+      color: '#2c3036',
+      pts: [
+        [-11, 0],
+        [0.5, 0],
+        [0.5, 1.2],
+        [-9.8, 1.2],
+        [-9.8, 13.8],
+        [0.5, 13.8],
+        [0.5, 15],
+        [-11, 15]
+      ],
+      parts: [
+        {
+          color: '#16181b',
+          pts: [
+            [-0.4, 1.2],
+            [0.2, 1.2],
+            [0.2, 13.8],
+            [-0.4, 13.8]
+          ]
+        }
+      ],
+      an: { W: [0, 0] }
+    },
+    {
+      id: 'tr_cornice',
+      kind: 'trim',
+      name: 'Карниз полиуретановый 60×60',
+      color: '#f1f0ea',
+      pts: [
+        [0, 0],
+        [0, 60],
+        [8, 58],
+        [22, 44],
+        [40, 26],
+        [56, 10],
+        [62, 0]
+      ],
+      an: { W: [0, 0] }
+    },
+    {
+      id: 'tr_curtain',
+      kind: 'trim',
+      name: 'Шина потолочная 2-рядная',
+      color: '#c3c8ce',
+      pts: [
+        [60, 0],
+        [120, 0],
+        [120, 22],
+        [60, 22]
+      ],
+      an: { W: [0, 0] }
+    },
+    {
+      id: 'tr_led',
+      kind: 'trim',
+      name: 'LED-профиль угловой Al 18×18 с рассеивателем',
+      color: '#cfd4d9',
+      pts: [
+        [0, 0],
+        [18, 0],
+        [18, 1.5],
+        [1.5, 1.5],
+        [1.5, 18],
+        [0, 18]
+      ],
+      parts: [
+        {
+          color: '#f7f7f1',
+          pts: [
+            [18, 1.2],
+            [19.2, 2.4],
+            [2.4, 19.2],
+            [1.2, 18]
+          ]
+        },
+        {
+          color: '#f0de8c',
+          pts: [
+            [3, 1.5],
+            [12, 1.5],
+            [12, 2.6],
+            [3, 2.6]
+          ]
+        }
+      ],
+      an: { W: [0, 0] }
+    },
+    {
+      id: 'tr_molding',
+      kind: 'trim',
+      name: 'Молдинг 40×12',
+      color: '#f1f0ea',
+      pts: [
+        [0, 0],
+        [12, 0],
+        [12, 4],
+        [9, 7],
+        [9, 12],
+        [12, 16],
+        [12, 27],
+        [10, 31],
+        [7, 34],
+        [8, 37],
+        [12, 38],
+        [12, 40],
+        [0, 40]
+      ],
+      an: { W: [0, 0] }
+    },
+    {
+      id: 'tr_ledR',
+      kind: 'trim',
+      name: 'LED-профиль встраиваемый Al 28×12 с рассеивателем',
+      color: '#cfd4d9',
+      pts: [
+        [46, 1.5],
+        [46, 0],
+        [50, 0],
+        [50, -12],
+        [70, -12],
+        [70, 0],
+        [74, 0],
+        [74, 1.5],
+        [68.5, 1.5],
+        [68.5, -10.5],
+        [51.5, -10.5],
+        [51.5, 1.5]
+      ],
+      parts: [
+        {
+          color: '#f7f7f1',
+          pts: [
+            [51.5, 0.3],
+            [68.5, 0.3],
+            [68.5, 1.5],
+            [51.5, 1.5]
+          ]
+        },
+        {
+          color: '#f0de8c',
+          pts: [
+            [55, -10.5],
+            [65, -10.5],
+            [65, -9.4],
+            [55, -9.4]
+          ]
+        }
+      ],
+      an: { W: [0, 0] }
+    }
+  ];
+}
+PK.trim = {
+  n: 'Переходный элемент',
+  an: [['W', 'Прилегание', 'угол прилегания к стене и полу (у потолочных — к стене и потолку)']]
+};
+/* A trim made along a wall keeps its wall: e.wall = { id, side, s0, s1, w0, w1 } — the piece s0…s1 of the face
+   (developed: straight face, arc, roundings) of that side; w0 / w1 — the end goes on around the rounding at the
+   wall end (or to the true end of the face at a corner). The path is rebuilt from the wall, so it follows the wall
+   when it is edited, bends with a curved wall and a rounded corner, and sits on the finish (panels, tiles) of the
+   wall at the trim's height. A grip edit or a move turns it into a free polyline. */
+const TRIMW = new WeakMap();
+export function trimWallPath(e) {
+  const W = e.wall,
+    w = W && byId(W.id);
+  if (!w || w.type !== 'wall') return null;
+  const key = documentState.docVer + '|' + JSON.stringify(W) + '|' + e.z + '|' + e.zone;
+  const m = TRIMW.get(e);
+  if (m && m.key === key) return m.pts;
+  const F = facePath(w, W.side, { ends: true });
+  const a = W.w0 ? F.s0 : Math.max(F.s0, +W.s0),
+    b = W.w1 ? F.s1 : Math.min(F.s1, +W.s1);
+  const zc = e.zone === 'ceil' ? (+e.z || S.ceil) - 40 : e.zone === 'wall' ? +e.z || 900 : 40;
+  const ss = faceSamples(F, a, b);
+  // the corners of the face (the ends of the straight part) stay exact
+  const pts = ss.map(s => F.at(s, finAt(w, W.side, s, zc)));
+  const out = W.side > 0 ? pts : pts.reverse();
+  TRIMW.set(e, { key, pts: out, bent: F.bentAt(a, b) });
+  return out;
+}
+function trimPts(e) {
+  return (e.wall && trimWallPath(e)) || e.pts;
+}
+function trimPath(e) {
+  const p = trimPts(e).slice();
+  if (e.closed && p.length > 2) p.push(p[0]);
+  return p;
+}
+/** Detaches a wall trim (its current path becomes a free polyline). */
+function trimFree(n, e) {
+  if (!e.wall) return;
+  n.pts = trimPts(e).map(p => ({ ...p }));
+  delete n.wall;
+}
+function trimLen(e) {
+  return plen(trimPath(e));
+}
+/**
+ * The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single
+ * joined wall continues the face on the same hand (a wall met at its start keeps the side, at its end flips it).
+ * Stops at a free end, a T or cross join, or back at the start.
+ */
+export function trimChain(w, sd) {
+  const J = joinsAll();
+  const out = [[w, sd]],
+    seen = new Set([w.id]);
+  for (const dir of [1, 0]) {
+    let cw = w,
+      cs = sd,
+      end = dir;
+    for (let k = 0; k < 60; k++) {
+      const E_ = J.get(cw.id) && J.get(cw.id).ends[end];
+      if (!E_ || E_.parts.length !== 1) break;
+      const o = E_.parts[0].o,
+        oe = E_.parts[0].end;
+      if (seen.has(o.id)) break;
+      // travelling forward off cw's end 1 / backward off its end 0: o is entered at oe
+      const os = (end === 1) === (oe === 0) ? cs : -cs;
+      seen.add(o.id);
+      if (dir === 1) out.push([o, os]);
+      else out.unshift([o, os]);
+      cw = o;
+      cs = os;
+      end = oe === 0 ? 1 : 0;
+    }
+  }
+  return out;
+}
+/**
+ * Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a
+ * piece already there (same kind, wall, side and span) is not doubled. tpl — the fields of the new trims.
+ */
+export function trimWallAdd(kind, w, sd, tpl) {
+  const wi = wallInfo(w);
+  const F = facePath(w, sd, { ends: true });
+  let segs = [[F.s0, F.s1]];
+  if (TRIMK[kind].zone === 'floor')
+    for (const o of wi.ops.filter(o => o.o.type === 'door'))
+      segs = segs.flatMap(([a, b]) =>
+        o.s1 <= a || o.s0 >= b
+          ? [[a, b]]
+          : [
+              [a, o.s0],
+              [o.s1, b]
+            ].filter(([x, y]) => y - x > 30)
+      );
+  const made = [];
+  for (const [a, b] of segs) {
+    const W = { id: w.id, side: sd, s0: Math.round(a), s1: Math.round(b), w0: a <= F.s0 + 0.5, w1: b >= F.s1 - 0.5 };
+    if (
+      S.ents.some(
+        x =>
+          x.type === 'trim' &&
+          x.kind === kind &&
+          x.wall &&
+          x.wall.id === w.id &&
+          x.wall.side === sd &&
+          Math.abs(x.wall.s0 - W.s0) < 5 &&
+          Math.abs(x.wall.s1 - W.s1) < 5
+      )
+    )
+      continue;
+    const e = { ...tpl, wall: W, layer: ensureLayer('Переходные элементы') };
+    e.pts = (trimWallPath(e) || []).map(q => ({ ...q }));
+    if (F.bentAt(a, b)) e.flex = true;
+    made.push(addEnt(e));
+  }
+  return made;
+}
+/* ---------- editing ---------- */
+/** The developed s of a point on the face of a wall trim (nearest point of its face, the whole face). */
+function trimSAt(e, p) {
+  const w = byId(e.wall.id);
+  const F = facePath(w, e.wall.side, { ends: true });
+  let best = F.s0,
+    bd = Infinity;
+  const ss = faceSamples(F, F.s0, F.s1);
+  let step = 0;
+  for (let i = 0; i < ss.length - 1; i++) {
+    const n = Math.max(4, Math.ceil((ss[i + 1] - ss[i]) / 50));
+    for (let k = 0; k <= n; k++) {
+      const s_ = ss[i] + ((ss[i + 1] - ss[i]) * k) / n;
+      const d = dist(F.at(s_, 0), p);
+      if (d < bd) {
+        bd = d;
+        best = s_;
+        step = (ss[i + 1] - ss[i]) / n;
+      }
+    }
+  }
+  // refine to a fraction of a millimetre around the best sample
+  let lo = Math.max(F.s0, best - step),
+    hi = Math.min(F.s1, best + step);
+  for (let k = 0; k < 40; k++) {
+    const m1 = lo + (hi - lo) / 3,
+      m2 = hi - (hi - lo) / 3;
+    if (dist(F.at(m1, 0), p) < dist(F.at(m2, 0), p)) hi = m2;
+    else lo = m1;
+  }
+  best = (lo + hi) / 2;
+  return best;
+}
+/** Length parameter of the nearest point of a polyline (free trims). */
+function plParam(pts, p) {
+  let acc = 0,
+    best = 0,
+    bd = Infinity;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i],
+      b = pts[i + 1],
+      L = dist(a, b);
+    if (L < 1e-9) continue;
+    const t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / (L * L)));
+    const q = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    const d = dist(q, p);
+    if (d < bd) {
+      bd = d;
+      best = acc + t * L;
+    }
+    acc += L;
+  }
+  return best;
+}
+function plSub(pts, t0, t1) {
+  const out = [];
+  let acc = 0;
+  const at = (a, b, L, t) => ({ x: a.x + ((b.x - a.x) * t) / L, y: a.y + ((b.y - a.y) * t) / L });
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i],
+      b = pts[i + 1],
+      L = dist(a, b);
+    const s0 = acc,
+      s1 = acc + L;
+    if (s1 >= t0 && s0 <= t1 && L > 1e-9) {
+      if (!out.length) out.push(at(a, b, L, Math.max(0, t0 - s0)));
+      out.push(s1 <= t1 ? { ...b } : at(a, b, L, t1 - s0));
+    }
+    acc = s1;
+  }
+  return out;
+}
+/**
+ * Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall
+ * trim stays two wall trims on the rest of the face, a free one two polylines. Returns the pieces left.
+ */
+function trimRemovePiece(e, p1, p2) {
+  if (e.wall) {
+    let a = trimSAt(e, p1),
+      b = trimSAt(e, p2);
+    if (a > b) [a, b] = [b, a];
+    const W = e.wall,
+      F = facePath(byId(W.id), W.side, { ends: true });
+    const lo = W.w0 ? F.s0 : +W.s0,
+      hi = W.w1 ? F.s1 : +W.s1;
+    const out = [];
+    if (a - lo > 20) out.push({ ...e, wall: { ...W, s1: Math.round(a), w1: false }, pts: [] });
+    if (hi - b > 20) out.push({ ...e, wall: { ...W, s0: Math.round(b), w0: false }, pts: [] });
+    for (const n of out) {
+      delete n.id;
+      n.pts = (trimWallPath(n) || []).map(q => ({ ...q }));
+    }
+    return out;
+  }
+  const pts = trimPath(e);
+  let a = plParam(pts, p1),
+    b = plParam(pts, p2);
+  if (a > b) [a, b] = [b, a];
+  const L = plen(pts);
+  const out = [];
+  if (a > 20) out.push({ ...e, closed: false, pts: plSub(pts, 0, a) });
+  if (L - b > 20) out.push({ ...e, closed: false, pts: plSub(pts, b, L) });
+  for (const n of out) delete n.id;
+  return out;
+}
+function mkTrimGap() {
+  let e = null,
+    p1 = null;
+  const near = p => {
+    let best = null,
+      bd = Infinity;
+    for (const x of S.ents) {
+      if (x.type !== 'trim' || !visible(x)) continue;
+      const pts = trimPath(x);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const d = dist(segPt(pts[i], pts[i + 1], p), p);
+        if (d < bd) {
+          bd = d;
+          best = x;
+        }
+      }
+    }
+    return bd < Math.max(80, 12 / view.k) ? best : null;
+  };
+  return {
+    name: 'trimgap',
+    base: () => p1,
+    prompt: () =>
+      p1 ? 'Конец удаляемого участка:' : 'Удалить участок плинтуса / профиля: начало участка на элементе:',
+    onPoint(p) {
+      if (!p1) {
+        e = (mkTrimGap.e && S.ents.includes(mkTrimGap.e) && mkTrimGap.e) || near(p);
+        mkTrimGap.e = null;
+        if (!e) return void log('Укажите точку на плинтусе или профиле', true);
+        p1 = p;
+        return;
+      }
+      pushUndo();
+      const rest = trimRemovePiece(e, p1, p);
+      const i = S.ents.indexOf(e);
+      entsSplice(i, 1);
+      selDel(e.id);
+      rest.forEach((n, k) => {
+        n.id = newId();
+        entsSplice(i + k, 0, n);
+      });
+      changed();
+      log(rest.length ? `Участок удалён, осталось кусков: ${rest.length}` : 'Элемент удалён целиком');
+      return 'end';
+    },
+    onEnter: () => 'end',
+    preview(cur) {
+      if (!p1) return;
+      ctx.save();
+      ctx.strokeStyle = '#ef5f5f';
+      ctx.lineWidth = 3;
+      pathPoly([p1, cur], false);
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+}
+defineTools({
+  trimgap: {
+    command: { t: 'УДАЛИТЬ УЧАСТОК ПРОФИЛЯ', m: mkTrimGap, a: ['trimgap', 'удучасток'] },
+    title: 'Удалить участок плинтуса / профиля между двумя точками',
+    icon: '<path d="M2 14h5M13 14h5"/><path d="M8.5 11.5l3 3M11.5 11.5l-3 3"/>',
+    help: 'Две точки на плинтусе или профиле — участок между ними удаляется, остальное остаётся (у плинтуса по стене — по стене).'
+  }
+});
+/** True when the wall end of a wall trim is a rounding (the trim bends, no corner piece). */
+function trimRound(e, end) {
+  const w = byId(e.wall.id);
+  if (!w) return false;
+  const F = facePath(w, e.wall.side, { ends: true });
+  return end ? F.s1 > F.xb + 1 : F.s0 < F.xa - 1;
+}
+XT.trim = {
+  layer: 'Переходные элементы',
+  prims: e => {
+    const p = trimPath(e),
+      r = [];
+    for (let i = 0; i < p.length - 1; i++) r.push({ t: 's', a: p[i], b: p[i + 1] });
+    return r;
+  },
+  keys: e => {
+    const p = trimPts(e);
+    return e.wall ? [p[0], p[p.length - 1]].map(q => ({ p: q, k: 'end' })) : p.map(q => ({ p: q, k: 'end' }));
+  },
+  sample: e => trimPts(e),
+  map: (n, e, f) => {
+    trimFree(n, e);
+    n.pts = trimPts(n.wall ? e : n).map(f);
+  },
+  grips: (e, set) => {
+    if (e.wall) {
+      // a wall trim: its ends slide along the face of the wall (it stays on the wall)
+      const P_ = trimPts(e);
+      const first = e.wall.side > 0 ? 0 : 1;
+      return [
+        [P_[0], first === 0 ? 's0' : 's1'],
+        [P_[P_.length - 1], first === 0 ? 's1' : 's0']
+      ].map(([v, k]) => ({
+        p: v,
+        apply: set((n, p) => {
+          const s_ = trimSAt(e, p);
+          n.wall = { ...n.wall, [k]: Math.round(s_), [k === 's0' ? 'w0' : 'w1']: false };
+          if (n.wall.s0 > n.wall.s1) [n.wall.s0, n.wall.s1] = [n.wall.s1, n.wall.s0];
+          n.pts = [];
+          n.pts = (trimWallPath(n) || []).map(q => ({ ...q }));
+        })
+      }));
+    }
+    return trimPts(e).map((v, i) => ({
+      p: v,
+      apply: set((n, p) => {
+        trimFree(n, e);
+        n.pts[i] = p;
+      })
+    }));
+  },
+  draw(e, color, o, ghost, col) {
+    const pr = getProf(e.prof, 'trim');
+    const mx = Math.max(4, ...pr.pts.map(p => p[0]));
+    const p = trimPath(e);
+    ctx.lineWidth = o.hover ? 2.6 : 1.6;
+    pathPoly(p, false);
+    ctx.stroke();
+    const off = offsetLine(p, (e.side === 'R' ? -1 : 1) * mx);
+    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1;
+    pathPoly(off, false);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (!ghost && view.k * trimLen(e) > 120) {
+      let bi = 0,
+        bl = 0;
+      for (let i = 0; i < p.length - 1; i++) {
+        const l = dist(p[i], p[i + 1]);
+        if (l > bl) {
+          bl = l;
+          bi = i;
+        }
+      }
+      const a = p[bi],
+        b = p[bi + 1],
+        m = w2s(mid(a, b));
+      let an = -ang(sub(b, a));
+      if (an > Math.PI / 2) an -= Math.PI;
+      if (an < -Math.PI / 2) an += Math.PI;
+      ctx.save();
+      ctx.translate(m.x, m.y);
+      ctx.rotate(an);
+      ctx.font = `10.5px ${TFONT}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = col;
+      ctx.fillText(`${(TRIMK[e.kind] || {}).n || ''} · ${(trimLen(e) / 1000).toFixed(2)} м`, 0, -4);
+      ctx.restore();
+    }
+  },
+  k3: e => [getProf(e.prof, 'trim'), e.zone === 'ceil' ? S.ceil : 0, e.wall ? JSON.stringify(trimWallPath(e)) : 0],
+  build3(e) {
+    let pr = getProf(e.prof, 'trim');
+    if (pr.id !== e.prof) pr = trimProfiles().find(p => p.id === e.prof) || pr;
+    // a document copy of an old built-in section (a plain rectangle) — the detailed built-in one instead
+    const D = trimProfiles().find(p => p.id === pr.id);
+    if (D && D.parts && !pr.parts && TRIM_OLD[pr.id] === JSON.stringify(pr.pts)) pr = D;
+    const W0 = (pr.an && pr.an.W) || [0, 0];
+    const sg = e.side === 'R' ? 1 : -1;
+    const pts = pr.pts.map(([x, y]) => [(x - W0[0]) * sg, y - W0[1]]);
+    const z = e.z;
+    const zone = e.zone;
+    const mb = MB((a, b, c) => [a, c, b]);
+    mb.tag(pr.name);
+    sweepProfile(mb, pts, e.color || pr.color, trimPath(e), Y => (zone === 'ceil' ? z - Y : z + Y));
+    // details of the section: the shadow inside, the diffuser, the LED strip
+    for (const pt of pr.parts || []) {
+      mb.tag(pr.name + ' · деталь');
+      sweepProfile(
+        mb,
+        pt.pts.map(([x, y]) => [(x - W0[0]) * sg, y - W0[1]]),
+        pt.color,
+        trimPath(e),
+        Y => (zone === 'ceil' ? z - Y : z + Y)
+      );
+    }
+    return meshGroup(mb.meshes(), { edges: false });
+  },
+  group: e => `${(TRIMK[e.kind] || {}).n || 'Профиль'} · ${getProf(e.prof, 'trim').name}`,
+  panel: e =>
+    xGroups(e, [
+      [
+        'Общее',
+        (TRIMK[e.kind] || {}).n,
+        [
+          ['Вид', 'kind', 's', Object.entries(TRIMK).map(([k, v]) => [k, v.n])],
+          ['Сечение', 'prof', 's', profOpts('trim')],
+          [
+            'Сторона помещения',
+            'side',
+            's',
+            [
+              ['L', 'слева по ходу'],
+              ['R', 'справа по ходу']
+            ]
+          ],
+          ['Отметка', e.zone === 'ceil' ? 'z' : 'z', 'n'],
+          ...(e.wall
+            ? [
+                ['Начало по стене, мм', 'wall.s0', 'n'],
+                ['Конец по стене, мм', 'wall.s1', 'n'],
+                ['Огибать начало стены', 'wall.w0', 'b'],
+                ['Огибать конец стены', 'wall.w1', 'b']
+              ]
+            : [['Замкнутый контур', 'closed', 'b']]),
+          ['Цвет', 'color', 'c'],
+          ['Длина', (trimLen(e) / 1000).toFixed(2) + ' м', 'r']
+        ]
+      ]
+    ]) +
+    `<div class="btnrow" style="grid-column:1/-1">${e.wall ? '<button class="btn pri" data-xa="trimchain" title="Поставить такой же элемент на соседние стены, соединённые с этой концами (дуги, скругления, углы)">Продолжить по соседним стенам</button>' : ''}<button class="btn" data-xa="trimgap" title="Две точки на элементе — участок между ними удаляется">Удалить участок…</button>${e.wall ? '<button class="btn" data-xa="trimfree" title="Сделать обычной ломаной: правка вершин, как при ручном вводе">Отвязать от стены</button>' : ''}<button class="btn" data-xa="profiles">Сечения (DXF)…</button></div>`,
+  action(e, a) {
+    if (a === 'trimgap') {
+      mkTrimGap.e = e;
+      startCmd('trimgap');
+      return;
+    }
+    if (a === 'trimfree' && e.wall) {
+      pushUndo();
+      trimFree(e, e);
+      delete e.flex;
+      changed();
+      return;
+    }
+    if (a !== 'trimchain' || !e.wall) return;
+    const w = byId(e.wall.id);
+    if (!w) return;
+    pushUndo();
+    let n = 0;
+    const tpl = {
+      type: 'trim',
+      kind: e.kind,
+      prof: e.prof,
+      zone: e.zone,
+      z: e.z,
+      side: 'L',
+      closed: false,
+      pts: [],
+      color: e.color
+    };
+    for (const [ww, sd] of trimChain(w, e.wall.side)) n += trimWallAdd(e.kind, ww, sd, tpl).length;
+    changed();
+    log(n ? `Добавлено по соседним стенам: ${n}` : 'Соседние стены уже с этим элементом');
+  },
+  onSet(e, p, v) {
+    // a span edited by hand stops wrapping that end
+    if (p === 'wall.s0') e.wall.w0 = false;
+    if (p === 'wall.s1') e.wall.w1 = false;
+    if (e.wall && e.wall.s0 > e.wall.s1) [e.wall.s0, e.wall.s1] = [e.wall.s1, e.wall.s0];
+    if (p === 'kind') {
+      const k = TRIMK[v];
+      e.prof = k.prof;
+      e.zone = k.zone;
+      e.z = k.zone === 'ceil' ? S.ceil : k.zone === 'wall' ? 900 : 0;
+      e.color = getProf(k.prof, 'trim').color;
+    }
+    if (p === 'prof') e.color = getProf(v, 'trim').color;
+  },
+  spec(e, put) {
+    const k = TRIMK[e.kind] || { n: 'Профиль', bar: 2500 };
+    const pr = getProf(e.prof, 'trim');
+    const L = trimLen(e);
+    // along a curved wall: the flexible version of the profile, no corners on the faceting points
+    const bent = e.wall ? (trimWallPath(e), (TRIMW.get(e) || {}).bent) : e.flex;
+    const fx = bent ? ' — гибкий (радиусный)' : '';
+    put('Переходные элементы', 't' + e.prof + (bent ? 'f' : ''), { name: `${k.n}: ${pr.name}${fx}`, u: 'м' }, r => {
+      r.q += L / 1000;
+      r.ids.push(e.id);
+    });
+    put(
+      'Переходные элементы',
+      'tb' + e.prof + (bent ? 'f' : ''),
+      { name: `${pr.name}${fx} — хлыстов по ${fmt(k.bar)} мм (запас 8%)`, u: 'шт' },
+      r => {
+        r.L = (r.L || 0) + L;
+        r.q = Math.ceil((r.L * 1.08) / k.bar);
+        r.ids.push(e.id);
+      }
+    );
+    // a wall trim: a corner piece at each end that meets the next wall without a rounding (half — the neighbour
+    // counts the other half), an end cap where it stops at a door
+    const W = e.wall;
+    const corners = W
+      ? (W.w0 && !trimRound(e, 0) ? 0.5 : 0) + (W.w1 && !trimRound(e, 1) ? 0.5 : 0)
+      : e.flex
+        ? 0
+        : Math.max(0, e.pts.length - (e.closed ? 0 : 2));
+    const caps = W ? (W.w0 ? 0 : 1) + (W.w1 ? 0 : 1) : e.closed ? 0 : 2;
+    if ((e.kind === 'plinth' || e.kind === 'hplinth') && corners)
+      put('Переходные элементы', 'tc' + e.prof, { name: `Углы для «${pr.name}»`, u: 'шт' }, r => {
+        r.qq = (r.qq || 0) + corners;
+        r.q = Math.ceil(r.qq - 1e-9);
+        r.ids.push(e.id);
+      });
+    if ((e.kind === 'plinth' || e.kind === 'hplinth') && caps)
+      put('Переходные элементы', 'te' + e.prof, { name: `Заглушки торцевые для «${pr.name}»`, u: 'шт' }, r => {
+        r.q += caps;
+        r.ids.push(e.id);
+      });
+  }
+};
+

@@ -1,0 +1,1264 @@
+import { buildAlu3 } from '../building/openings/curtain-walls.js';
+import {
+  closerSet,
+  doorInner3,
+  doorSeal3,
+  handleSet,
+  hingeSet,
+  leafBody,
+  stopSet,
+} from '../building/openings/door-hw.js';
+import { doorModel, entryFrame, entryLeaf, leafRot } from '../building/openings/doors.js';
+import {
+  winBar,
+  winDrip,
+  winFixedBead,
+  winFrameRing,
+  winHandle,
+  winHinges,
+  winSashRing,
+  winSill,
+} from '../building/openings/window-parts.js';
+import { SILL_M, hingeAtHigh, winModel } from '../building/openings/windows.js';
+import { lvEntById, sync3DLevels } from '../building/slabs/levels.js';
+import { slabHoles, slabOutline } from '../building/slabs/railings.js';
+import { slabCsgMeshes, slabPierce } from '../building/slabs/second-light.js';
+import { byId } from '../building/walls/walls.js';
+import { ASSETS, hex2rgb } from '../catalog/assets.js';
+import { skinsState } from '../catalog/skins.js';
+import { commandsState, finishIf, selEnts } from '../commands/commands.js';
+import { wireColor } from '../electrical/cables.js';
+import { defBlk } from '../electrical/device-series.js';
+import { blkMeshes } from '../electrical/devices-3d.js';
+import { DEF_MODS } from '../electrical/devices.js';
+import { LCD, lightMesh } from '../electrical/lights.js';
+import { panelMeshes } from '../electrical/panel.js';
+import { wireEng3D } from '../electrical/routing.js';
+import { ductPath3, hvShade } from '../hvac/air-units.js';
+import { ductDetails3, rectDuctBody } from '../hvac/duct-fittings.js';
+import { flexBuild } from '../hvac/duct-joints.js';
+import { penetrationMesh } from '../hvac/duct-penetrations.js';
+import { DEVK, devF, ductW, rgbHex, sizeWH, sysOf } from '../routing/engineering-data.js';
+import { renderSpec } from '../spec/spec.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { selChanged } from '../view2d/picking.js';
+import { leafColor, offsetLine, stopPos } from '../view2d/render.js';
+import { resize } from '../view2d/viewport.js';
+import {
+  CUTH,
+  CUTM,
+  TOPK,
+  applyCut,
+  cutAbove,
+  cutCfg,
+  cutLabels,
+  renderCut,
+  topCfg,
+  topLabels,
+} from './cutaway.js';
+import { applyClip, ghostMat, isNetEnt, netShown } from './network-view.js';
+import { W3 } from './placing.js';
+import { tqCycle } from './quality.js';
+import {
+  MATC,
+  V3,
+  cats3,
+  edgeMat,
+  init3D,
+  is3D,
+  lodApply,
+  lodOk,
+  matFor,
+  meshGroup,
+  req3,
+  sceneState,
+} from './scene.js';
+import { bindCats, catsUI, sceneVis, vwExtra } from '../views/views.js';
+import {
+  S,
+  documentState,
+  elemVis,
+  hideState,
+  layerOf,
+  pickable,
+  scrDimmed,
+  scrHidden,
+  uiHooks,
+  visible,
+} from '../../core/document.js';
+import { $, D2R, cin } from '../../core/env.js';
+import { P, clamp } from '../../core/geom.js';
+import { afterChange, save } from '../../core/history.js';
+import { MB, meshState, roundPath } from '../../core/mesh.js';
+import { selAdd, selClear, selDel } from '../../core/model-api.js';
+import { NV, XT } from '../../core/xt.js';
+import { run } from '../../ui/menubar.js';
+
+/**
+ * view3d/build.js
+ *
+ * Builds three.js objects for entities and keeps the 3D scene in sync with the model.
+ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const M3X = { key: null, X: null };
+export function render3Main() {
+  const cats = cats3();
+  if (!Object.keys(cats).length || typeof sceneVis !== 'function') {
+    try {
+      applyCut(null);
+    } catch (err) {
+      console.error(err);
+    }
+    renderCut(null);
+    return;
+  }
+  try {
+    if (M3X.key !== documentState.docVer || !M3X.X) {
+      if (M3X.X) disposeObj(M3X.X.extra);
+      M3X.X = vwExtra({ detail: true, cats }, () => true, null);
+      M3X.key = documentState.docVer;
+    }
+    const X = M3X.X;
+    X.cats = cats;
+    const hid = X.hide.map(o => [o, o.visible]);
+    X.hide.forEach(o => (o.visible = false));
+    X.extra.children.forEach(g => {
+      const e = byId(g.userData.eid);
+      g.visible = !!e && visible(e);
+    });
+    try {
+      applyCut(X);
+    } catch (err) {
+      console.error(err);
+    }
+    try {
+      lodApply();
+    } catch (err) {
+      console.error(err);
+    }
+    V3.scene.add(X.extra);
+    const rv = sceneVis(X);
+    try {
+      renderCut(X.extra);
+    } finally {
+      rv();
+      V3.scene.remove(X.extra);
+      hid.forEach(([o, v]) => (o.visible = v));
+    }
+  } catch (err) {
+    console.error(err);
+    V3.r.render(V3.scene, V3.cam);
+  }
+}
+function renderCats3() {
+  const p = $('#v3cats');
+  if (!p || p.hidden) return;
+  S.x.cats3 = S.x.cats3 || {};
+  const e = S.x.clip != null ? byId(S.x.clip) : null;
+  p.innerHTML =
+    `<div class="v3cats-h"><b>Состав в 3D</b><button class="x" data-close aria-label="Закрыть">×</button></div>` +
+    catsUI({ cats: S.x.cats3 }) +
+    (e
+      ? `<p class="hint" style="margin:6px 0 0">Включена подрезка по разрезу «${esc(e.name || '')}» — к этим настройкам добавляются настройки состава этого разреза из «Проектных видов».</p>`
+      : '<p class="hint" style="margin:6px 0 0">Стены при фильтре показываются послойно: листы, каркас, утеплитель.</p>');
+  p.querySelector('[data-close]').onclick = () => {
+    p.hidden = true;
+  };
+  bindCats(p, { cats: S.x.cats3 }, () => {
+    save();
+    req3();
+  });
+  $('#v3catsBtn').classList.toggle('on', Object.keys(cats3()).length > 0);
+}
+export function hit3(e) {
+  const rect = V3.r.domElement.getBoundingClientRect();
+  const m = new THREE.Vector2(
+    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+    (-(e.clientY - rect.top) / rect.height) * 2 + 1
+  );
+  const rc = new THREE.Raycaster();
+  rc.params.Line.threshold = 25;
+  rc.setFromCamera(m, V3.cam);
+  const hits = rc
+    .intersectObjects(V3.root.children, true)
+    .filter(h => !h.object.userData.edge && h.object.visible && !cutAbove(h));
+  for (const h of hits) {
+    let o = h.object;
+    while (o && o.userData.id === undefined) o = o.parent;
+    if (o && o.visible) {
+      const e = byId(o.userData.id);
+      if (e && pickable(e)) return { e, point: h.point };
+    }
+  }
+  return null;
+}
+export function pick3(ev) {
+  if (commandsState.cmd && commandsState.cmd.pick3) {
+    const p = commandsState.cmd.pick3(ev);
+    if (p) {
+      finishIf(commandsState.cmd.onPoint(p));
+      if (commandsState.cmd && commandsState.cmd.preview3) commandsState.cmd.preview3(commandsState.cmd.pick3(ev));
+    }
+    return;
+  }
+  const h = hit3(ev);
+  if (!h) {
+    if (!ev.shiftKey) selClear();
+  } else if (ev.shiftKey) {
+    S.sel.has(h.e.id) ? selDel(h.e.id) : selAdd(h.e.id);
+  } else {
+    selClear();
+    selAdd(h.e.id);
+  }
+  selChanged();
+}
+function key3Base(e) {
+  if (e.type === 'inst') return JSON.stringify([e.asset, ASSETS.has(e.asset), e.p, e.rot, e.z]);
+  const X = XT[e.type];
+  if (X && X.build3) {
+    const k = X.k3 ? X.k3(e) : 0;
+    return k === null ? null : X.k3own ? JSON.stringify(k) : JSON.stringify([e, k]);
+  }
+  return null;
+}
+export function boxesGroup(xf, build, opts) {
+  const mb = MB(xf);
+  build(mb);
+  return meshGroup(mb.meshes(), opts);
+}
+/** 3D model of a slab (XT.slab.build3): extruded outline with holes, cut by CSG where walls of the level below rise through it. */
+export function buildSlab3(e) {
+  if (e.pts.length < 3) return null;
+  // walls of the level below rising through the slab (second light): cut by CSG
+  const cuts = slabPierce(e);
+  if (cuts.length) {
+    const g = meshGroup(slabCsgMeshes(e, slabOutline(e), slabHoles(e), cuts, MATC.slab), { edges: true });
+    g.position.z = (e.z || 0) - e.th;
+    return g;
+  }
+  const sh = new THREE.Shape(slabOutline(e).map(p => new THREE.Vector2(p.x, p.y)));
+  try {
+    for (const h of slabHoles(e)) sh.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(p.x, p.y))));
+  } catch (err) {}
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: e.th, bevelEnabled: false });
+  const m = new THREE.Mesh(geo, matFor(hex2rgb(MATC.slab)));
+  m.userData.base = m.material;
+  m.receiveShadow = true;
+  m.castShadow = true;
+  const g = new THREE.Group();
+  g.add(m);
+  const l = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), edgeMat());
+  l.userData.edge = true;
+  l.visible = V3.edges;
+  g.add(l);
+  g.position.z = (e.z || 0) - e.th;
+  return g;
+}
+/** 3D model of a duct (XT.duct.build3): rectangular body or swept round duct, flex, fittings, taps, penetrations. */
+export function buildDuct3(e, trans = []) {
+  const sy = sysOf(e.sys),
+    ins = e.ins || 0;
+  // the colour of the system (7.1): saturated, a little lighter; insulated — the system tint on the jacket
+  const col = rgbHex(hex2rgb(sy.col).map(c => c * (ins ? 0.45 : 0.82) + (ins ? 0.85 * 0.55 : 0.18)));
+  const mb = MB(),
+    z = e.z || 0,
+    W = ductW(e) + 2 * ins,
+    Hh = (e.shape === 'rect' ? e.hh : e.d) + 2 * ins,
+    rr = W / 2;
+  if (e.flex) {
+    flexBuild(e, mb, col);
+    try {
+      penetrationMesh(mb, e);
+    } catch (err) {
+      console.error(err);
+    }
+    return meshGroup(mb.meshes(), {});
+  }
+  const pts = ductPath3(e);
+  // a transition at an end (a spigot of another section): a short cone / loft instead of the first part of the duct
+  const body = pts.map(p => p.slice());
+  for (const t of trans) {
+    const i = t.i === 0 ? 0 : body.length - 1,
+      n = body[t.i === 0 ? 1 : body.length - 2];
+    if (!n) continue;
+    const a = body[i],
+      l = Math.hypot(n[0] - a[0], n[1] - a[1], n[2] - a[2]) || 1;
+    const k = Math.min(t.len, l * 0.9) / l;
+    const b = [a[0] + (n[0] - a[0]) * k, a[1] + (n[1] - a[1]) * k, a[2] + (n[2] - a[2]) * k];
+    mb.tag(`Переход ${t.name}`);
+    const dark = rgbHex(hex2rgb(col).map(c => c * 0.75));
+    if (t.s1.shape === 'round' && t.s2.shape === 'round') {
+      mb.smooth(true);
+      mb.sweep([a, b], [t.d2 / 2, rr], dark, 24);
+      mb.smooth(false);
+    } else
+      t.loft(
+        mb,
+        a,
+        b,
+        t.s2,
+        e.shape === 'rect' ? { shape: 'rect', w: W, hh: Hh } : { shape: 'round', d: 2 * rr },
+        dark
+      );
+    body[i] = b;
+  }
+  // a rectangular duct: one body with mitred corners (nothing past the elbows)
+  if (e.shape === 'rect') rectDuctBody(mb, body, W, Hh, col);
+  if (e.shape !== 'rect') {
+    const ends = [
+      [e.from, 0],
+      [e.to, pts.length - 1]
+    ].map(([id, i]) => {
+      const d = id != null ? byId(id) : null;
+      return d && d.type === 'dev' && Math.abs(d.z - z) > 1 ? [pts[i][0], pts[i][1], d.z - 15] : null;
+    });
+    mb.sweep(
+      roundPath([...(ends[0] ? [ends[0]] : []), ...body, ...(ends[1] ? [ends[1]] : [])], rr * 1.5).pts,
+      rr,
+      col,
+      18
+    );
+  }
+  [
+    [e.from, 0],
+    [e.to, pts.length - 1]
+  ].forEach(([id, i]) => {
+    const d = id != null ? byId(id) : null;
+    if (d && d.type === 'dev') {
+      const p = pts[i],
+        top = [p[0], p[1], d.z - 15];
+      if (Math.abs(d.z - z) > 1) {
+        if (e.shape === 'rect') mb.obox([p[0], p[1], z - Hh / 2], top, W, Hh, col);
+      }
+    }
+  });
+  // the parts it is made of: joints of the straight bars, the ends of the elbows
+  ductDetails3(mb, e, W, Hh, col, hvShade(col, -0.28));
+  try {
+    penetrationMesh(mb, e);
+  } catch (err) {
+    console.error(err);
+  }
+  return meshGroup(mb.meshes(), { edges: e.shape === 'rect' });
+}
+/** 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model. */
+export function buildDev3(e) {
+  const g = devMeshes(e);
+  g.position.set(e.p.x, e.p.y, 0);
+  g.rotation.z = e.rot || 0;
+  return g;
+}
+/** 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes. */
+export function buildWire3(e) {
+  // the real route: behind the ceiling / in the screed / in chases, drops inside the wall to the box
+  if (S.elec.eng !== false) {
+    const g = wireEng3D(e);
+    if (g) return g;
+  }
+  const col = wireColor(e),
+    z = e.z || 0,
+    mb = MB(),
+    pts = e.pts.map(p => [p.x, p.y, z]);
+  const ends = [
+    [e.from, 0],
+    [e.to, pts.length - 1]
+  ].map(([id, i]) => {
+    const d = id != null ? byId(id) : null;
+    if (!(d && d.type === 'dev' && Math.abs(d.z - z) > 1)) return null;
+    // the drop goes inside the wall, not on its face
+    const f = devF(d);
+    pts[i] = [pts[i][0] - f.x * 25, pts[i][1] - f.y * 25, z];
+    return [pts[i][0], pts[i][1], d.z];
+  });
+  mb.sweep(roundPath([...(ends[0] ? [ends[0]] : []), ...pts, ...(ends[1] ? [ends[1]] : [])], 45).pts, 8, col, 8);
+  return meshGroup(mb.meshes(), {});
+}
+export function build3(e) {
+  if (e.type === 'inst') {
+    const a = ASSETS.get(e.asset);
+    let g;
+    if (!a) {
+      g = boxesGroup(null, mb => mb.box(-150, -150, 0, 150, 150, 300, '#d06060'), {});
+    } else {
+      if (!V3.geo.has(a.id)) V3.geo.set(a.id, new Map());
+      g = meshGroup(a.meshes, { edges: a.tris < 20000, shared: V3.geo.get(a.id) });
+    }
+    g.position.set(e.p.x, e.p.y, e.z || 0);
+    g.rotation.z = e.rot || 0;
+    return g;
+  }
+  const X = XT[e.type];
+  if (X && X.build3) return X.build3(e);
+  return null;
+}
+export function sweepProfile(mb, pts, col, path, depth) {
+  const n = pts.length,
+    m = path.length;
+  const off = pts.map(([X, Y]) => ({ q: offsetLine(path, -X), d: depth(Y) }));
+  for (let i = 0; i < n; i++) {
+    const A = off[i],
+      B = off[(i + 1) % n];
+    for (let k = 0; k < m - 1; k++) {
+      const a = [A.q[k].x, A.d, A.q[k].y],
+        b = [A.q[k + 1].x, A.d, A.q[k + 1].y],
+        c = [B.q[k + 1].x, B.d, B.q[k + 1].y],
+        d = [B.q[k].x, B.d, B.q[k].y];
+      mb.tri3(col, a, b, c);
+      mb.tri3(col, a, c, d);
+    }
+  }
+  let tris = [];
+  try {
+    tris = THREE.ShapeUtils.triangulateShape(
+      pts.map(p => new THREE.Vector2(p[0], p[1])),
+      []
+    );
+  } catch (_) {}
+  for (const k of [0, m - 1])
+    for (const t of tris) {
+      const v = t.map(i => [off[i].q[k].x, off[i].d, off[i].q[k].y]);
+      mb.tri3(col, v[0], v[1], v[2]);
+    }
+}
+export function buildDoor3(e) {
+  const M = doorModel(e);
+  if (!M) return null;
+  const c = M.c,
+    z0 = M.I.w.z || 0;
+  const P3 = (s, d, z) => {
+    const p = M.Wp(s, d);
+    return [p.x, p.y, z + z0];
+  };
+  const mb = MB(P3);
+  const U = [P(0, 0), P(0, M.H), P(M.W, M.H), P(M.W, 0)];
+  const sw = (pts, col, dfn) => sweepProfile(mb, pts, col, U, dfn);
+  mb.tag('Коробка');
+  sw(M.frPts, c.frame.color, y => M.Dm(y));
+  mb.tag('Доборы');
+  if (M.ext) sw(M.ext.pts, c.ext.color, y => M.Dm(y));
+  for (const cs of [M.casA, M.casB]) {
+    if (!cs) continue;
+    mb.tag(cs === M.casA ? 'Наличник А' : 'Наличник Б');
+    if (c.casing.join === '90') {
+      const out = Math.max(...cs.pts.map(p => -p[0]));
+      sweepProfile(mb, cs.pts, c.casing.color, [P(0, 0), P(0, M.H)], y => M.Dm(y));
+      sweepProfile(mb, cs.pts, c.casing.color, [P(M.W, M.H), P(M.W, 0)], y => M.Dm(y));
+      sweepProfile(mb, cs.pts, c.casing.color, [P(-out, M.H), P(M.W + out, M.H)], y => M.Dm(y));
+    } else sw(cs.pts, c.casing.color, y => M.Dm(y));
+  }
+  const open = clamp(+c.open || 0, 0, 110);
+  const lc = leafColor(e, M);
+  // hinges positions
+  const hz = [];
+  const n = Math.max(2, c.hinges.count | 0);
+  const zt = M.zt - c.hinges.top,
+    zb_ = M.zb + c.hinges.bottom;
+  for (let i = 0; i < n; i++)
+    hz.push(n === 3 && c.hinges.count === 3 && i === 1 ? zt - 500 : zt - ((zt - zb_) * i) / (n - 1));
+  if (n === 3) hz.sort((a, b) => b - a);
+  for (const l of M.leaves) {
+    const lm = MB((s, d, z) => {
+      const q = leafRot(l, s, d, open);
+      return P3(q[0], q[1], z);
+    });
+    leafBody(lm, l, M, c, lc);
+    hingeSet(mb, lm, l, M, c, hz);
+    if (c.mode === 'entry') entryLeaf(lm, mb, l, M, c);
+    if (l.act) {
+      if (c.handle.type !== 'none' || c.lock.type !== 'none') handleSet(lm, mb, l, M, c);
+      stopSet(mb, l, M, c, c.stop.type === 'floor' ? stopPos(M, l) : null);
+    }
+    closerSet(mb, lm, l, M, c, open);
+    doorInner3(mb, lm, l, M, c);
+    lm.meshes().forEach(m => {
+      mb.tag(m.tag);
+      mb.lod(m.lod);
+      mb.smooth(!!m.smooth);
+      mb.raw(m.color, m.op, m.pos);
+    });
+    mb.lod('');
+    mb.smooth(false);
+    mb.tag('');
+  }
+  if (c.mode === 'entry') entryFrame(mb, M, c);
+  doorSeal3(mb, M, c);
+  return meshGroup(mb.meshes(), { edges: true });
+}
+export function buildWin3(e) {
+  if (e.cfg && e.cfg.kind === 'alu') return buildAlu3(e);
+  const M = winModel(e);
+  if (!M) return null;
+  const c = M.c,
+    z0 = M.I.w.z || 0;
+  const P3 = (s, d, z) => {
+    const p = M.Wp(s, d);
+    return [p.x, p.y, z + z0];
+  };
+  const mb = MB(P3);
+  const { dOut, dIn, x0, x1, z0: fz0, z1: fz1, fw, mw } = M;
+  const half = (dOut + dIn) / 2;
+  const ring = (a0, a1, b0, b1, w_, da, db, col) => {
+    mb.box(a0, da, b0, a1, db, b0 + w_, col);
+    mb.box(a0, da, b1 - w_, a1, db, b1, col);
+    mb.box(a0, da, b0 + w_, a0 + w_, db, b1 - w_, col);
+    mb.box(a1 - w_, da, b0 + w_, a1, db, b1 - w_, col);
+  };
+  const twoTone = fn => {
+    fn(dOut, half, c.colOut);
+    fn(half, dIn, c.colIn);
+  };
+  mb.tag('Рама');
+  winFrameRing(mb, x0, x1, fz0, fz1, fw, dOut, dIn, c.colOut, c.colIn);
+  if (M.door) {
+    const F = M.door;
+    mb.tag('Рама балконной двери');
+    twoTone((da, db, col) => {
+      mb.box(F.fx0, da, F.fz0 + 30, F.fx0 + fw, db, F.fz1, col);
+      mb.box(F.fx1 - fw, da, F.fz0 + 30, F.fx1, db, F.fz1, col);
+      mb.box(F.fx0 + fw, da, F.fz1 - fw, F.fx1 - fw, db, F.fz1, col);
+    });
+    mb.tag('Порог');
+    mb.box(F.fx0, dOut, F.fz0, F.fx1, dIn, F.fz0 + 30, '#b9bec4');
+  }
+  mb.tag('Импосты');
+  for (const [a, b] of M.mulls) winBar(mb, a, b, fz0 + fw, M.mainTop, dOut, dIn, c.colOut, c.colIn, true);
+  if (M.tr) winBar(mb, x0 + fw, x1 - fw, M.mainTop, M.mainTop + mw, dOut, dIn, c.colOut, c.colIn, false);
+  const lines = [];
+  const gl = M.gl.t;
+  for (const s of M.secs) {
+    let gx0 = s.x0,
+      gx1 = s.x1,
+      gz0 = s.z0,
+      gz1 = s.z1;
+    mb.tag('Створки');
+    if (s.t !== 'fixed') {
+      const o = 8,
+        sw_ = s.door ? 95 : 70;
+      const a0 = s.x0 - o,
+        a1 = s.x1 + o,
+        b0 = s.z0 - o,
+        b1 = s.z1 + o;
+      winSashRing(mb, a0, a1, b0, b1, sw_, dOut, dIn, gl, c.colOut, c.colIn);
+      gx0 = a0 + sw_;
+      gx1 = a1 - sw_;
+      gz0 = b0 + sw_;
+      gz1 = b1 - sw_;
+      const hi = hingeAtHigh(M, s);
+      const fs = hi ? a0 + sw_ / 2 : a1 - sw_ / 2;
+      if (s.t === 'tilt') winHandle(mb, (a0 + a1) / 2, dIn + 6, b1 - sw_ / 2, c.handleCol, true);
+      else {
+        const hz = s.door ? e.sill + 1050 : (b0 + b1) / 2;
+        winHandle(mb, fs, dIn + 6, hz, c.handleCol, false);
+        if (s.door) {
+          // outer pull handle («ракушка») and the balcony latch
+          mb.tag('Ручка-ракушка');
+          mb.rbox(fs - 14, dOut - 6, hz - 60, fs + 14, dOut + 6, hz + 60, 6, c.handleCol, 3);
+          if (c.door && c.door.latch)
+            mb.rbox(fs - 10, dIn + 6, b1 - sw_ - 60, fs + 10, dIn + 18, b1 - sw_ - 20, 4, '#c7ccd2', 2);
+        }
+      }
+      if (s.t === 'turn' || s.t === 'tt')
+        winHinges(mb, hi ? a1 - 6 : a0 + 6, dIn + 6, b0, b1, c.colIn === '#f4f5f3' ? '#eef0ef' : c.colIn, s.t === 'tt');
+      if (s.t === 'tilt') {
+        winHinges(mb, a0 + 40, dIn + 6, b0 - 60, b0 + 40, '#eef0ef', false);
+        winHinges(mb, a1 - 40, dIn + 6, b0 - 60, b0 + 40, '#eef0ef', false);
+      }
+      mb.tag('Створки');
+      if (s.door && s.panel === 'half') {
+        const pz = gz0 + Math.min(700, (gz1 - gz0) * 0.38);
+        mb.tag('Сэндвич-панель');
+        mb.box(gx0, half - 12, gz0, gx1, half + 12, pz, c.colIn);
+        mb.box(gx0, dIn - 2, pz - 30, gx1, dIn + 4, pz + 30, c.colIn);
+        gz0 = pz + 30;
+      }
+      if (s.net) {
+        mb.tag('Москитная сетка');
+        mb.box(gx0 - 20, dOut - 12, gz0 - 20, gx1 + 20, dOut - 2, gz0 - 4, '#e9ebec');
+        mb.box(gx0 - 20, dOut - 12, gz1 + 4, gx1 + 20, dOut - 2, gz1 + 20, '#e9ebec');
+        mb.box(gx0 - 20, dOut - 12, gz0 - 4, gx0 - 4, dOut - 2, gz1 + 4, '#e9ebec');
+        mb.box(gx1 + 4, dOut - 12, gz0 - 4, gx1 + 20, dOut - 2, gz1 + 4, '#e9ebec');
+        mb.box(gx0, dOut - 8, gz0, gx1, dOut - 7, gz1, '#5b6068', 0.45);
+      }
+      const dl = dIn + 7;
+      const hingeSide = hi ? gx1 : gx0,
+        handleSide = hi ? gx0 : gx1;
+      if (s.t === 'turn' || s.t === 'tt') {
+        lines.push(
+          [handleSide, dl, gz1, hingeSide, dl, (gz0 + gz1) / 2],
+          [handleSide, dl, gz0, hingeSide, dl, (gz0 + gz1) / 2]
+        );
+      }
+      if (s.t === 'tilt' || s.t === 'tt') {
+        lines.push([gx0, dl, gz1, (gx0 + gx1) / 2, dl, gz0], [gx1, dl, gz1, (gx0 + gx1) / 2, dl, gz0]);
+      }
+    } else {
+      mb.tag('Штапик');
+      winFixedBead(mb, s.x0, s.x1, s.z0, s.z1, dOut, dIn, gl, c.colIn);
+    }
+    mb.tag('Стеклопакет');
+    mb.box(gx0, half - gl / 2, gz0, gx1, half + gl / 2, gz1, '#a9d6ef', 0.3);
+    mb.lod('n');
+    // the spacer frame of the double glazing (seen through the glass)
+    mb.tag('Дистанционная рамка');
+    const sp = 9;
+    mb.box(gx0, half - gl / 2 + 4, gz0, gx1, half + gl / 2 - 4, gz0 + sp, '#9aa0a6');
+    mb.box(gx0, half - gl / 2 + 4, gz1 - sp, gx1, half + gl / 2 - 4, gz1, '#9aa0a6');
+    mb.box(gx0, half - gl / 2 + 4, gz0 + sp, gx0 + sp, half + gl / 2 - 4, gz1 - sp, '#9aa0a6');
+    mb.box(gx1 - sp, half - gl / 2 + 4, gz0 + sp, gx1, half + gl / 2 - 4, gz1 - sp, '#9aa0a6');
+    mb.lod('');
+  }
+  // sill and drip only under the window part (a balcony door has a threshold instead)
+  const sx0 = M.wx0 > 0 ? M.wx0 : -c.sill.side,
+    sx1 = M.wx1 < M.W ? M.wx1 : M.W + c.sill.side;
+  if (c.sill.on) {
+    const sm = SILL_M[c.sill.mat] || SILL_M.pvc;
+    winSill(mb, sx0, sx1, dIn - 20, c.sill.over, fz0, c.sill.th, sm[1], c.sill.mat || 'pvc');
+  }
+  if (c.drip.on)
+    winDrip(
+      mb,
+      M.wx0 > 0 ? M.wx0 : -20,
+      M.wx1 < M.W ? M.wx1 : M.W + 20,
+      dOut + 20,
+      -M.T - c.drip.over,
+      fz0 - c.sill.th,
+      c.colOut === '#f4f5f3' ? '#e6e8ea' : c.colOut
+    );
+  mb.tag('Откосы');
+  if (c.slopes !== 'none') {
+    const host = M.I.w;
+    const inA = (e.flip ? -1 : 1) > 0;
+    const f = inA ? host.fa : host.fb;
+    const sc = c.slopes === 'plaster' && f && f.k !== 'none' ? f.col : '#f1f2f4';
+    const zb = e.sill,
+      zt = e.sill + M.H;
+    mb.box(0, dIn, zb, 10, 0, zt, sc);
+    mb.box(M.W - 10, dIn, zb, M.W, 0, zt, sc);
+    mb.box(0, dIn, zt - 10, M.W, 0, zt, sc);
+  }
+  const g = meshGroup(mb.meshes(), { edges: true });
+  if (lines.length && g && g.add) {
+    const arr = [];
+    for (const L of lines) {
+      const a = P3(L[0], L[1], L[2]),
+        b = P3(L[3], L[4], L[5]);
+      arr.push(...a, ...b);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+    const ls = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x3a3f45 }));
+    ls.userData.edge = true;
+    g.add(ls);
+  }
+  return g;
+}
+function devMeshesGeneric(e) {
+  if (e.blk && DEVK[e.kind] && (DEVK[e.kind].f === 'socket' || DEVK[e.kind].f === 'switch')) return blkMeshes(e);
+  const d = DEVK[e.kind] || {};
+  const mb = MB();
+  const z = e.z || 0;
+  const W = '#eef0f2',
+    G = '#cfd4da',
+    Dk = '#2b2f35',
+    lamp = '#f4f1e6';
+  const k = e.kind;
+  switch (k) {
+    case 'sock1':
+    case 'sockUSB':
+    case 'tv':
+    case 'rj45':
+      mb.box(-40, -12, z - 40, 40, 0, z + 40, W);
+      mb.cyl(0, -14, z - 26, z + 26, 26, G, 20);
+      break;
+    case 'sock2':
+      mb.box(-78, -12, z - 40, 78, 0, z + 40, W);
+      mb.box(-66, -14, z - 28, -10, -12, z + 28, G);
+      mb.box(10, -14, z - 28, 66, -12, z + 28, G);
+      break;
+    case 'sockIP':
+      mb.box(-45, -14, z - 45, 45, 0, z + 45, '#d7dbe0');
+      mb.box(-40, -34, z - 20, 40, -14, z + 42, '#c3c9cf');
+      break;
+    case 'sock32':
+      mb.box(-50, -16, z - 50, 50, 0, z + 50, '#e3e6ea');
+      mb.box(-30, -20, z - 30, 30, -16, z + 30, '#c94a3a');
+      break;
+    case 'sw1':
+    case 'dim':
+    case 'swx':
+      mb.box(-40, -12, z - 40, 40, 0, z + 40, W);
+      mb.box(-30, -17, z - 30, 30, -12, z + 30, G);
+      break;
+    case 'sw2':
+    case 'swp':
+    case 'swp2':
+      mb.box(-40, -12, z - 40, 40, 0, z + 40, W);
+      mb.box(-30, -17, z - 30, -2, -12, z + 30, G);
+      mb.box(2, -17, z - 30, 30, -12, z + 30, G);
+      break;
+    case 'lspot':
+      mb.cyl(0, 0, z - 14, z, 46, lamp, 24);
+      mb.cyl(0, 0, z - 16, z - 14, 30, '#fffbe8', 20);
+      break;
+    case 'lpend':
+      mb.cyl(0, 0, z - 460, z, 4, Dk, 8);
+      mb.cyl(0, 0, z - 660, z - 460, 200, '#f2efe6', 28, 1, 70);
+      mb.cyl(0, 0, z - 14, z, 50, Dk, 16);
+      break;
+    case 'lsurf':
+      mb.cyl(0, 0, z - 60, z, 180, lamp, 32);
+      break;
+    case 'lwall':
+      mb.box(-60, -20, z - 60, 60, 0, z + 60, '#d8d2c6');
+      mb.cyl(0, -110, z - 10, z + 170, 40, '#f2efe6', 20, 1, 110);
+      break;
+    case 'panel':
+      return panelMeshes(e);
+    case 'vdiff': {
+      const r = (sizeWH(e.size).d || 160) / 2;
+      mb.cyl(0, 0, z - 25, z, r + 45, '#e6e9ec', 32);
+      mb.cyl(0, 0, z - 38, z - 25, r - 8, '#b8bec6', 32);
+      break;
+    }
+    case 'vgrille': {
+      const s = sizeWH(e.size);
+      mb.box(-s.w / 2 - 25, -s.h / 2 - 25, z - 12, s.w / 2 + 25, s.h / 2 + 25, z, '#dfe3e8');
+      for (let i = 1; i < 6; i++) {
+        const y = -s.h / 2 + (s.h * i) / 6;
+        mb.box(-s.w / 2, y - 4, z - 30, s.w / 2, y + 4, z - 12, '#b8bec6');
+      }
+      break;
+    }
+    case 'vwall': {
+      const s = sizeWH(e.size);
+      mb.box(-s.w / 2 - 25, -14, z - s.h / 2 - 25, s.w / 2 + 25, 0, z + s.h / 2 + 25, '#dfe3e8');
+      break;
+    }
+    case 'vvalve':
+      mb.box(-70, -28, z - 70, 70, 0, z + 70, '#e6e9ec');
+      mb.cyl(0, -30, z - 40, z + 40, 40, '#b8bec6', 20);
+      break;
+    case 'vunit': {
+      const s = sizeWH(e.size);
+      mb.box(-s.w / 2, -s.h / 2, z - 380, s.w / 2, s.h / 2, z - 60, '#b9c0c8');
+      mb.cyl(-s.w / 2 + 40, 0, z - 60, z, 8, Dk, 8);
+      mb.cyl(s.w / 2 - 40, 0, z - 60, z, 8, Dk, 8);
+      break;
+    }
+    case 'vfan':
+      mb.box(-150, -150, z - 460, 150, 150, z - 160, '#9aa1a9');
+      mb.cyl(0, 0, z - 160, z, 8, Dk, 8);
+      break;
+    default:
+      mb.box(-50, -50, z - 50, 50, 50, z + 50, '#d06060');
+  }
+  return meshGroup(mb.meshes(), { edges: true });
+}
+export function disposeObj(o) {
+  o.traverse(c => {
+    if (c.userData.shared) return;
+    if (c.geometry) c.geometry.dispose();
+    if (c.isLineSegments && !c.userData.edge && c.material) c.material.dispose();
+  });
+}
+let s3T = null;
+export function sync3DSoon() {
+  if (!V3.inited || !is3D()) return;
+  clearTimeout(s3T);
+  s3T = setTimeout(sync3D, 40);
+}
+/* Building the 3D of a big project takes seconds. Called without `force`, the work is cut into slices of
+   S3_SLICE ms with a frame painted between them: the scene fills in front of the user, the page stays alive, and an
+   edit in the meantime simply restarts the pass (what is built is kept). `force` = everything now, synchronously
+   (sheets, AR, views, tests). Elements waiting for their turn keep their old 3D. */
+const S3_SLICE = 45;
+let s3Tok = 0;
+const s3Done = [];
+export function sync3D(force, then) {
+  if (!V3.inited || (!is3D() && !force)) return;
+  if (then) s3Done.push(then);
+  const tok = ++s3Tok;
+  sync3DPass(force ? Infinity : S3_SLICE, tok);
+}
+/** True while a sliced pass is still building. */
+export function sync3DBusy() {
+  return s3Tok > 0 && s3Busy;
+}
+let s3Busy = false,
+  s3Paint = 0,
+  s3Frame = 0,
+  s3End = 0,
+  s3Painted = false;
+function sync3DNext(tok, paint) {
+  let fired = false;
+  const go = () => {
+    if (fired || tok !== s3Tok) return;
+    fired = true;
+    if (V3.inited && is3D()) sync3DPass(S3_SLICE, tok);
+    else s3Busy = false;
+  };
+  if (!paint) return void setTimeout(go, 0);
+  // after the next paint; the timer is the fallback for a hidden tab (no frames there)
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(go, 0));
+  setTimeout(go, 120);
+}
+/** Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type. */
+export const s3Stat = { slices: 0, maxMs: 0, sumMs: 0 };
+function sync3DPass(budget, tok) {
+  const t0 = performance.now();
+  // the page was blocked by the frame painted after the previous slice (a software renderer takes seconds): remember its cost
+  if (s3Painted) s3Frame = Math.min(30000, t0 - s3End);
+  s3Painted = false;
+  if (!s3Stat.open) Object.assign(s3Stat, { slices: 0, maxMs: 0, sumMs: 0, byType: {} });
+  try {
+    sync3DPass0(budget, tok, t0);
+  } finally {
+    s3End = performance.now();
+    const d = s3End - t0;
+    s3Stat.open = true;
+    s3Stat.slices++;
+    s3Stat.maxMs = Math.max(s3Stat.maxMs, Math.round(d));
+    s3Stat.sumMs += Math.round(d);
+    if (!s3Busy) s3Stat.open = false;
+  }
+}
+/** Elements whose 3D model failed, by id → the cache key it failed with (so a broken element is not rebuilt every pass). */
+const s3Failed = new Map();
+/** One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass). */
+function sync3DPass0(budget, tok, t0) {
+  const seen = new Set();
+  let more = false;
+  for (const e of S.ents) {
+    const L = layerOf(e);
+    if (!L) continue;
+    const k0 = key3(e);
+    if (k0 === null) continue;
+    const k =
+      e.type === 'wall' || e.type === 'inst' || e.type === 'slab'
+        ? k0
+        : k0 + '|q' + meshState.TQK + '|s' + skinsState.ver;
+    seen.add(e.id);
+    let o = V3.objs.get(e.id);
+    if (!o || o.key !== k) {
+      if (performance.now() - t0 > budget) {
+        more = true;
+        if (!o) continue;
+      } else {
+        if (o) {
+          if (V3.tc.object === o.obj) V3.tc.detach();
+          V3.root.remove(o.obj);
+          disposeObj(o.obj);
+        }
+        let obj = null;
+        // one broken element is skipped with a warning: it must not stop the build of the rest (C9)
+        if (s3Failed.get(e.id) === k) continue;
+        const tb = performance.now();
+        try {
+          obj = build3(e);
+          s3Failed.delete(e.id);
+        } catch (err) {
+          s3Failed.set(e.id, k);
+          console.warn('3D: element ' + e.id + ' (' + e.type + ') is skipped: ' + (err && err.message));
+          V3.objs.delete(e.id);
+          continue;
+        }
+        const bt = s3Stat.byType || (s3Stat.byType = {});
+        bt[e.type] = (bt[e.type] || 0) + (performance.now() - tb);
+        if (!obj) {
+          V3.objs.delete(e.id);
+          continue;
+        }
+        obj.userData.id = e.id;
+        V3.root.add(obj);
+        o = { key: k, obj, net: (isNetEnt(e) && e.type !== 'fix') || e.type === 'reinf' || e.type === 'load' };
+        V3.objs.set(e.id, o);
+      }
+    }
+    o.obj.visible = L.on && netShown(e) && elemVis(e);
+  }
+  if (more) {
+    s3Busy = true;
+    // a picture of the progress a few times a second: painting the scene after every slice would cost more than
+    // the slices themselves on a weak graphics card
+    // On a software renderer (no graphics card) one frame takes seconds and the next slice waits for it: the interval grows
+    // with the measured cost of a frame (s3Frame, ms), so that painting never takes more than about an eighth of the build.
+    const now = performance.now();
+    const paint = now - s3Paint > Math.max(300, s3Frame * 8);
+    if (paint) {
+      s3Paint = now;
+      s3Painted = true;
+      applySel3D();
+      applyClip();
+      req3();
+    }
+    sync3DNext(tok, paint);
+    return;
+  }
+  s3Busy = false;
+  try {
+    sync3DLevels(seen);
+  } catch (err) {
+    console.error(err);
+  }
+  for (const [id, o] of V3.objs)
+    if (!seen.has(id)) {
+      if (V3.tc.object === o.obj) V3.tc.detach();
+      V3.root.remove(o.obj);
+      disposeObj(o.obj);
+      V3.objs.delete(id);
+    }
+  // rebuilt objects start with both the near and the far parts visible: pick them by the distance of the camera now
+  try {
+    lodApply();
+  } catch (err) {
+    console.error(err);
+  }
+  applySel3D();
+  applyClip();
+  fitShadow();
+  req3();
+  for (const f of s3Done.splice(0))
+    try {
+      f();
+    } catch (err) {
+      console.error(err);
+    }
+}
+/**
+ * Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the
+ * selection material, the faded ones ghost, the hidden ones invisible (nothing is rebuilt). Objects that stopped being
+ * hidden get their visibility back through a normal sync.
+ */
+export function applySel3D() {
+  if (!V3.inited) return;
+  let unhid = false;
+  for (const [id, o] of V3.objs) {
+    const sel = S.sel.has(id);
+    const en = byId(id) || (o.lv != null && S.x.lv && o.lv !== S.x.lv.cur ? lvEntById(o.lv, id) : null);
+    const Ld = en && layerOf(en);
+    if (en && scrHidden(en)) {
+      o.obj.visible = false;
+      o.hid3 = true;
+    } else if (o.hid3) {
+      o.hid3 = false;
+      unhid = true;
+    }
+    const gh =
+      (NV.on && !o.net) ||
+      !!(Ld && Ld.dim) ||
+      !!(en && scrDimmed(en)) ||
+      !!(uiHooks.flowFxDims && uiHooks.flowFxDims(id));
+    const ph = en && uiHooks.phaseMat3 ? uiHooks.phaseMat3(en) : null;
+    o.obj.traverse(m => {
+      if (m.isMesh && m.userData.base)
+        m.material = sel ? m.userData.base.userData.selMat : ph ? ph : gh ? ghostMat() : m.userData.base;
+      if (m.userData.edge) m.visible = V3.edges && !gh && lodOk(m);
+    });
+  }
+  if (unhid && !hideState.skip) sync3D();
+  if (uiHooks.flowFxSync) uiHooks.flowFxSync();
+  const es = selEnts();
+  const one = es.length === 1 && es[0].type === 'inst' ? V3.objs.get(es[0].id) : null;
+  if (one && V3.gizmo) {
+    V3.tc.attach(one.obj);
+    V3.tc.setMode(V3.gizmo === 'rot' ? 'rotate' : 'translate');
+    V3.tc.showX = V3.gizmo !== 'rot';
+    V3.tc.showY = V3.gizmo !== 'rot';
+    V3.tc.showZ = true;
+  } else V3.tc.detach();
+  req3();
+}
+/** Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material. */
+export function hide3Pause() {
+  hideState.skip++;
+  for (const o of V3.objs.values())
+    if (o.hid3) {
+      o.obj.visible = true;
+      o.hid3 = false;
+    }
+  applySel3D();
+}
+/** Ends hide3Pause: the on-screen visibility buttons act again. */
+export function hide3Resume() {
+  hideState.skip--;
+  applySel3D();
+}
+function sceneBox() {
+  const b = new THREE.Box3();
+  for (const o of V3.objs.values()) if (o.obj.visible) b.expandByObject(o.obj);
+  if (b.isEmpty()) b.set(new THREE.Vector3(-3000, -3000, 0), new THREE.Vector3(3000, 3000, 2700));
+  return b;
+}
+function fitShadow() {
+  const b = sceneBox(),
+    c = b.getCenter(new THREE.Vector3()),
+    s = b.getSize(new THREE.Vector3()).length() || 10000;
+  const sun = V3.sun;
+  sun.position.copy(c).add(new THREE.Vector3(-0.55, -0.8, 1.1).multiplyScalar(s));
+  sun.target.position.copy(c);
+  const sc = sun.shadow.camera;
+  sc.left = sc.bottom = -s * 0.6;
+  sc.right = sc.top = s * 0.6;
+  sc.near = 1;
+  sc.far = s * 3;
+  sc.updateProjectionMatrix();
+  sun.castShadow = V3.shadows;
+}
+export function camTo(kind) {
+  if (!V3.inited) return;
+  const b = sceneBox(),
+    c = b.getCenter(new THREE.Vector3()),
+    s = b.getSize(new THREE.Vector3());
+  const R = Math.max(s.x, s.y, s.z, 1000);
+  const fov = V3.cam.fov * D2R,
+    d = (R / Math.tan(fov / 2)) * 0.75;
+  const DIRS = { front: [0, -1, 0.18], back: [0, 1, 0.18], left: [-1, 0, 0.18], right: [1, 0, 0.18] };
+  if (kind === 'sel') {
+    // fit the selection: box of the selected objects, keep the current view direction
+    const bs = new THREE.Box3();
+    for (const id of S.sel) {
+      const o = V3.objs.get(id);
+      if (o && o.obj.visible) bs.expandByObject(o.obj);
+    }
+    if (bs.isEmpty()) return log('Нечего показать: выберите объекты', true);
+    const cc = bs.getCenter(new THREE.Vector3()),
+      r = Math.max(600, bs.getSize(new THREE.Vector3()).length());
+    const dir = V3.cam.position.clone().sub(V3.ctl.target).normalize();
+    V3.cam.position.copy(cc).add(dir.multiplyScalar((r / Math.tan(fov / 2)) * 0.7));
+    V3.ctl.target.copy(cc);
+    V3.ctl.update();
+    req3();
+    return;
+  }
+  if (kind === 'top') V3.cam.position.set(c.x, c.y - d * 0.001, c.z + d * 1.1);
+  else if (DIRS[kind])
+    V3.cam.position.copy(c).add(new THREE.Vector3(...DIRS[kind]).normalize().multiplyScalar(d * 1.15));
+  else V3.cam.position.copy(c).add(new THREE.Vector3(-0.62, -0.85, 0.72).normalize().multiplyScalar(d * 1.15));
+  V3.ctl.target.copy(c);
+  V3.ctl.update();
+  req3();
+}
+export function setView(v) {
+  sceneState.viewMode = v;
+  const st = $('#stage');
+  st.className = 'v-' + v;
+  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (is3D()) {
+    if (init3D()) {
+      const sb = document.querySelector('#v3bar [data-a="shadow"]');
+      if (sb) sb.classList.toggle('on', !!V3.shadows);
+      const first = !V3.fitted;
+      if (first) V3.fitted = true;
+      // the build goes in slices: the camera is fitted to what the first slice built, and fitted again to the whole
+      // model at the end — unless the user has moved it meanwhile
+      let at = null;
+      const fit = () => {
+        camTo('iso');
+        at = V3.cam.position.clone();
+      };
+      sync3D(
+        false,
+        first
+          ? () =>
+              setTimeout(() => {
+                if (!at || V3.cam.position.distanceTo(at) < 1) fit();
+              }, 30)
+          : null
+      );
+      if (first) setTimeout(() => sync3DBusy() && fit(), 30);
+    }
+  }
+  if (v === 'spec') renderSpec();
+  setTimeout(() => {
+    resize();
+    req3();
+  }, 20);
+}
+/** 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model. */
+function devMeshes(e) {
+  const d = DEVK[e.kind] || {};
+  if (d.mesh) return d.mesh(e);
+  if ((d.f === 'socket' || d.f === 'switch') && !e.blk && DEF_MODS[e.kind])
+    return blkMeshes({ ...e, blk: defBlk(e.kind) });
+  if (d.f === 'light' && LCD[e.kind]) {
+    const mb = MB();
+    lightMesh(e, mb);
+    return meshGroup(mb.meshes(), { edges: false });
+  }
+  return devMeshesGeneric(e);
+}
+
+/** Cache key of the 3D model of an element (null = no 3D). */
+export function key3(e) {
+  const k = key3Base(e);
+  const X = XT[e.type];
+  return k && X && X.k3tail ? k + X.k3tail(e) : k;
+}
+
+/** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
+export function initBuild() {
+  // grouped menus of the 3D bar: a group button opens its list; picking an item closes it
+  $('#v3bar').addEventListener('click', e => {
+    const g = e.target.closest('.v3g');
+    const menus = [...document.querySelectorAll('#v3bar .v3menu')];
+    if (g) {
+      const m = g.nextElementSibling;
+      const open = m.hidden;
+      menus.forEach(x => (x.hidden = true));
+      m.hidden = !open;
+      document.querySelectorAll('#v3bar .v3g').forEach(x => x.classList.toggle('open', x === g && open));
+      return;
+    }
+    if (e.target.closest('.v3menu button') && !e.target.closest('[data-top]')) {
+      menus.forEach(x => (x.hidden = true));
+      document.querySelectorAll('#v3bar .v3g').forEach(x => x.classList.remove('open'));
+    }
+  });
+  // closed by any press outside — caught before the view cube and the orbit control swallow the event — and by Esc
+  const closeV3Menus = () => {
+    document.querySelectorAll('#v3bar .v3menu').forEach(x => (x.hidden = true));
+    document.querySelectorAll('#v3bar .v3g').forEach(x => x.classList.remove('open'));
+  };
+  document.addEventListener(
+    'pointerdown',
+    e => {
+      if (e.target.closest && e.target.closest('#v3bar')) return;
+      closeV3Menus();
+    },
+    true
+  );
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeV3Menus();
+  });
+  $('#v3bar').addEventListener('click', e => {
+    const cb = e.target.closest('button[data-a="cut"],button[data-a="cuth"]');
+    if (cb) {
+      const C = cutCfg();
+      if (cb.dataset.a === 'cut') {
+        const ks = Object.keys(CUTM);
+        C.mode = ks[(ks.indexOf(C.mode) + 1) % ks.length];
+      } else {
+        C.h = CUTH[(CUTH.indexOf(C.h) + 1) % CUTH.length];
+      }
+      cutLabels();
+      save();
+      req3();
+      log(C.mode === 'off' ? 'Стены в 3D: полные' : `Стены в 3D: ${CUTM[C.mode]} до ${C.h} мм, потолок скрыт`);
+      return;
+    }
+    const tb = e.target.closest('button[data-top]');
+    if (tb) {
+      const T = topCfg(),
+        k = tb.dataset.top;
+      if (k === 'all') {
+        const any = Object.keys(TOPK).some(x => !T[x]);
+        for (const x of Object.keys(TOPK)) T[x] = any;
+      } else T[k] = !T[k];
+      topLabels();
+      save();
+      req3();
+      const hid = Object.keys(TOPK).filter(x => T[x]);
+      log(
+        hid.length
+          ? 'Скрыто в 3D: ' + hid.map(x => TOPK[x].toLowerCase()).join(', ')
+          : 'Крыша, потолок и перекрытие видны'
+      );
+      return;
+    }
+    const w = e.target.closest('button[data-a="wp"]');
+    if (w) {
+      const opts = [
+        [0, 'пол'],
+        [900, '+900'],
+        [S.ceil, 'потолок']
+      ];
+      const i = opts.findIndex(o => o[0] === W3.z);
+      const nx = opts[(i + 1) % opts.length];
+      W3.z = nx[0];
+      w.textContent = 'Плоскость: ' + nx[1];
+      log('Рабочая плоскость 3D: ' + nx[1] + ' (z=' + nx[0] + ')');
+      return;
+    }
+    const b = e.target.closest('button[data-a="cats"]');
+    if (!b) return;
+    const p = $('#v3cats');
+    p.hidden = !p.hidden;
+    renderCats3();
+  });
+  $('#v3bar').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || !V3.inited) return;
+    const a = b.dataset.a;
+    if (a === 'iso' || a === 'fit') camTo('iso');
+    if (a === 'top') camTo('top');
+    if (a === 'front' || a === 'back' || a === 'left' || a === 'right' || a === 'sel') camTo(a);
+    if (a === 'move' || a === 'rot') {
+      V3.gizmo = V3.gizmo === a ? null : a;
+      document
+        .querySelectorAll('#v3bar [data-a=move],#v3bar [data-a=rot]')
+        .forEach(x => x.classList.toggle('on', x.dataset.a === V3.gizmo));
+      if (V3.gizmo && !(selEnts().length === 1 && selEnts()[0].type === 'inst'))
+        log('Выберите один объект из каталога, чтобы двигать его в 3D');
+      applySel3D();
+    }
+    if (a === 'pipe3') {
+      run('pipe');
+      return;
+    }
+    if (a === 'tq') {
+      tqCycle();
+      return;
+    }
+    if (a === 'shadow') {
+      V3.shadows = !V3.shadows;
+      V3.shadowsSet = true;
+      b.classList.toggle('on', V3.shadows);
+      V3.r.shadowMap.enabled = V3.shadows;
+      V3.mats.forEach(m => (m.needsUpdate = true));
+      fitShadow();
+      req3();
+    }
+    if (a === 'edges') {
+      V3.edges = !V3.edges;
+      b.classList.toggle('on', V3.edges);
+      V3.root.traverse(o => {
+        if (o.userData.edge) o.visible = V3.edges && lodOk(o);
+      });
+      req3();
+    }
+  });
+  document.querySelectorAll('#views button').forEach(
+    b =>
+      (b.onclick = () => {
+        setView(b.dataset.v);
+        cin.focus({ preventScroll: true });
+      })
+  );
+}
+
+afterChange(() => sync3DSoon(), 40);
+
