@@ -21,9 +21,9 @@
     "docs:schema": "node tools/doc-schema.js"
   },
   "devDependencies": {
-    "acorn": "^8.14.0",
+    "acorn": "8.18.0",
     "esbuild": "^0.25.0",
-    "eslint-scope": "^8.2.0",
-    "prettier": "^3.5.0"
+    "eslint-scope": "9.1.2",
+    "prettier": "3.8.1"
   }
 }
