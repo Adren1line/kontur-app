@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-bJUKO7toKOBs3uHi/2mUH8ES15SFAPE8NJIEQuUP544=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-3DMCbW25P0sF0KgBMXCt+xLJqVdlYzkSwv/+QqewmOc=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18174,7 +18174,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.112';
+const APP_VER = '59.113';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -22339,8 +22339,9 @@ function mitreRing(mb, map, x0, x1, z0, z1, sec, col) {
 }
 /** The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views. */
 const flexRoundR = e => Math.max(((+e.d || 0) / 2 + (+e.ins || 0)) * 2.2, 140);
-// round the corners of a 3D polyline. rad: bend radius (number) or (i,deg,l1,l2)=>tangent length
-function roundPath(pts, rad) {
+// round the corners of a 3D polyline. rad: bend radius (number) or (i,deg,l1,l2)=>tangent length;
+// circ: true (or (i)=>true) makes the bend a circular arc of radius tangent/tan(deg/2) instead of the quadratic curve
+function roundPath(pts, rad, circ) {
   const V = (a, b) => {
     const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
       l = Math.hypot(d[0], d[1], d[2]);
@@ -22366,7 +22367,9 @@ function roundPath(pts, rad) {
       continue;
     }
     let k = typeof rad === 'function' ? rad(i, deg, l1, l2) : rad * Math.tan((deg * Math.PI) / 360);
-    k = Math.max(0, Math.min(k, l1 * 0.5, l2 * 0.5));
+    const useArc = typeof circ === 'function' ? circ(i) : circ;
+    // a circular arc may use a whole leg (the planner has shared the legs between the turns); the old bend only half
+    k = Math.max(0, useArc ? Math.min(k, l1 - 1e-6, l2 - 1e-6) : Math.min(k, l1 * 0.5, l2 * 0.5));
     if (k < 1e-3) {
       out.push(P[i]);
       continue;
@@ -22375,6 +22378,25 @@ function roundPath(pts, rad) {
       B = [P[i][0] + w[0] * k, P[i][1] + w[1] * k, P[i][2] + w[2] * k];
     const ns = Math.max(4, Math.min(48, Math.ceil(deg / (7.5 / meshState.TQK))));
     const a = out.length;
+    if (useArc) {
+      const th = (deg * Math.PI) / 180,
+        R = k / Math.tan(th / 2),
+        cs = u[0] * w[0] + u[1] * w[1] + u[2] * w[2];
+      const nn = [w[0] - u[0] * cs, w[1] - u[1] * cs, w[2] - u[2] * cs],
+        nl = Math.hypot(nn[0], nn[1], nn[2]) || 1;
+      const n = [nn[0] / nl, nn[1] / nl, nn[2] / nl];
+      const C = [A[0] + n[0] * R, A[1] + n[1] * R, A[2] + n[2] * R];
+      for (let t = 0; t <= ns; t++) {
+        const f = (th * t) / ns;
+        out.push([
+          C[0] - n[0] * R * Math.cos(f) + u[0] * R * Math.sin(f),
+          C[1] - n[1] * R * Math.cos(f) + u[1] * R * Math.sin(f),
+          C[2] - n[2] * R * Math.cos(f) + u[2] * R * Math.sin(f)
+        ]);
+      }
+      bends.push({ i, a, b: out.length - 1, deg });
+      continue;
+    }
     for (let t = 0; t <= ns; t++) {
       const s = t / ns,
         c0 = (1 - s) * (1 - s),
@@ -45070,6 +45092,8 @@ XT.load = {
 
 
 
+
+
 /* ---------- water supply, sewage, heating pipes ---------- */
 const PSYS = {
   hvs: { n: 'В1', full: 'Холодная вода (ХВС)', col: '#4a8ef0', g: 'hvs', kind: 'water' },
@@ -45268,6 +45292,14 @@ const V3s = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
   },
   V3d = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
   V3m = (a, u, t) => [a[0] + u[0] * t, a[1] + u[1] * t, a[2] + u[2] * t];
+/** Length of the pipe along its axis, mm: the polyline less what the arcs of the «auto» turns save (R·(2·tan(θ/2) − θ) each). */
+function pipeBendLen(e) {
+  return pipeLen3(e) - pipeBendSave(e);
+}
+/** What the arcs of the «auto» turns of the pipe save against the sharp corners, mm. */
+function pipeBendSave(e) {
+  return e.turns === 'auto' ? pipeModules(e).verts.reduce((s, v) => s + (v.save || 0), 0) : 0;
+}
 function pipeModules(e) {
   const lib = plib(e),
     d = e.d,
@@ -45288,8 +45320,27 @@ function pipeModules(e) {
     const vi = Math.abs(u[2]) > 0.9 || Math.abs(v[2]) > 0.9;
     const base = { i, q: Q[i], p: P(Q[i][0], Q[i][1]), u, v, deg: t, vert: vi };
     if (lib.t === 'flex') {
-      const R = lib.R * d;
+      const pv = bendPlan(e) && bendPlan(e).get(i); // «auto» turns: the radius (or the elbow) comes from the bend plan
       const tj = fitTurnJob(e, i, Q[i]); // a TECE elbow stands here: the pipe turns sharply, the elbow is drawn by the model
+      if (pv) {
+        // an elbow that cannot stand (no room, no record): the pipe bends with the minimal radius, as far as the legs allow
+        const R = pv.elbow ? Math.min(pv.rmin, Math.min(V3l(s1), V3l(s2)) / pv.th) : pv.R;
+        const z = tj ? 0 : R * pv.th;
+        occ[i] = z;
+        verts.push({
+          ...base,
+          flex: true,
+          arc: true,
+          R,
+          occ: z,
+          rmin: pv.rmin,
+          save: tj ? 0 : R * (2 * pv.th - pv.t),
+          tight: !tj && R < pv.rmin - 0.5 && !(pv.elbow && fitNoElbowRec(e)),
+          ...(tj ? { elbow: tj } : {})
+        });
+        continue;
+      }
+      const R = lib.R * d;
       const z = tj ? 0 : R * Math.tan((t * D2R) / 2);
       occ[i] = z;
       verts.push({ ...base, flex: true, R, occ: z, ...(tj ? { elbow: tj } : {}) });
@@ -45383,7 +45434,7 @@ function pipeModules(e) {
         pf,
         vertical: pf < 0.1,
         L: Math.max(0, Lr),
-        short: Lr < 0,
+        short: Lr < -0.01,
         pieces: [],
         joints: []
       };
@@ -45581,7 +45632,8 @@ function pipeDrawModules(e, col, o, ghost) {
       b = w2s(P(B3[0], B3[1]));
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
-    ctx.quadraticCurveTo(c.x, c.y, b.x, b.y);
+    if (v.arc && !v.vert && v.occ > 0.5) ctx.arcTo(c.x, c.y, b.x, b.y, (v.occ / Math.tan((v.deg * D2R) / 2)) * k);
+    else ctx.quadraticCurveTo(c.x, c.y, b.x, b.y);
     ctx.strokeStyle = v.flex ? col : v.bad ? '#ef5f5f' : dark;
     ctx.lineWidth = W * (v.flex ? 1 : 1.18);
     ctx.lineCap = 'round';
@@ -45655,12 +45707,17 @@ function pipePath3Base(e, M, zs) {
   // sewer: the corners are separate elbow parts (sewer-fit.js), the pipe runs straight to them
   if (sfitOn(e)) return { pts: raw, bends: [] };
   const VV = new Map(M.verts.map(v => [v.i + off, v]));
-  const RP = roundPath(raw, (i, deg, l1, l2) => {
-    const v = VV.get(i);
-    // the elbow model is not loaded yet: the pipe keeps its bend
-    if (v && v.elbow && !fitReady(v.elbow)) return Math.min(v.R * Math.tan((deg * Math.PI) / 360), l1 * 0.5, l2 * 0.5);
-    return v ? v.occ : Math.min(r * 2.2 * Math.tan((deg * Math.PI) / 360), l1 * 0.5, l2 * 0.5);
-  });
+  const RP = roundPath(
+    raw,
+    (i, deg, l1, l2) => {
+      const v = VV.get(i);
+      // the elbow model is not loaded yet: the pipe keeps its bend
+      if (v && v.elbow && !fitReady(v.elbow))
+        return Math.min(v.R * Math.tan((deg * Math.PI) / 360), l1 * 0.5, l2 * 0.5);
+      return v ? v.occ : Math.min(r * 2.2 * Math.tan((deg * Math.PI) / 360), l1 * 0.5, l2 * 0.5);
+    },
+    i => !!(VV.get(i) && VV.get(i).arc)
+  );
   return { pts: RP.pts, bends: RP.bends.map(b => ({ ...b, v: VV.get(b.i) })) };
 }
 function drawPipePlan(e, color, o, ghost, col0) {
@@ -45672,6 +45729,7 @@ function drawPipePlan(e, color, o, ghost, col0) {
   ctx.strokeStyle = col;
   ctx.fillStyle = col;
   if (ghost) return;
+  pwDraw(e, col);
   let bi = 0,
     bl = 0;
   for (let i = 0; i < e.pts.length - 1; i++) {
@@ -45696,7 +45754,7 @@ function drawPipePlan(e, color, o, ghost, col0) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
     ctx.fillText(
-      `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${(plen(e.pts) / 1000).toFixed(1)} м`,
+      `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${((plen(e.pts) - (e.turns === 'auto' ? pipeBendSave(e) : 0)) / 1000).toFixed(1)} м`,
       0,
       -Math.max(3, (e.d * view.k) / 2 + 2)
     );
@@ -45768,8 +45826,10 @@ XT.pipe = {
     }),
     S.x && S.x.pipeLook,
     fitKey(e),
+    bendKey(e),
     fitStubKey(e),
     sfitKey(e),
+    pwKey(e),
     pipeTeesOf(e).map(t => [t.branch, Math.round(t.p.x), Math.round(t.p.y)]),
     crossOf(e).map(c => [Math.round(c.p.x), Math.round(c.p.y), Math.round(c.dz)])
   ],
@@ -45909,6 +45969,7 @@ XT.pipe = {
         mb.lod('');
       }
     }
+    pwBuild3(e, mb);
     return meshGroup(mb.meshes(), {});
   },
   /** The pipe as a solid for the IFC export: a disk of the pipe radius swept along its 3D path (fittings, clamps, insulation and markings are left to the 3D model). */
@@ -45960,6 +46021,7 @@ XT.pipe = {
             ...(e.lay === 'screed' && pkind(e) !== 'sewer'
               ? [['Ось трубы', `плита ${fmt(lvCur().top)} + ${fmt(e.d / 2 + insTh(e))} мм`, 'r']]
               : [['Отметка оси в начале', 'z', 'n']]),
+            ...pwRows(e),
             ...(e.lay === 'screed' && e.pts.some(p => pipeInWallZone(p, e.d / 2 + insTh(e) + 10))
               ? [['В стене / ГКЛ', 'штроба или короб — толщина стяжки здесь не проверяется, уровень по месту', 'r']]
               : []),
@@ -46020,11 +46082,12 @@ XT.pipe = {
                 ]
               : []),
             ['Соединение', M.lib.n, 'r'],
-            ...(fitEligible(e)
+            ...(fitEligible(e) || (plib(e).t === 'flex' && BEND_K[e.mat] && k !== 'sewer')
               ? [
                   [
                     'Повороты',
                     `<select data-x="turns">${[
+                      ['auto', 'авто (изгиб, иначе уголок)'],
                       ['elbow', 'уголок'],
                       ['bend', 'изгиб']
                     ]
@@ -46033,10 +46096,24 @@ XT.pipe = {
                       )
                       .join('')}</select>`,
                     'r'
-                  ]
+                  ],
+                  ...(e.turns === 'auto'
+                    ? [
+                        [
+                          'Гибка',
+                          'bendTool',
+                          's',
+                          [
+                            ['tool', `с оснасткой — ${BEND_K[e.mat].tool}·D`],
+                            ['hand', `вручную — ${BEND_K[e.mat].hand}·D`]
+                          ]
+                        ],
+                        ['Радиус не больше, мм (0 — без предела)', 'bendMax', 'n', '10']
+                      ]
+                    : [])
                 ]
               : []),
-            ['Длина', (pipeLen3(e) / 1000).toFixed(2) + ' м', 'r'],
+            ['Длина', (pipeBendLen(e) / 1000).toFixed(2) + ' м', 'r'],
             ['Отметка в конце', fmt(zs[zs.length - 1]), 'r']
           ]
         ],
@@ -46113,7 +46190,18 @@ XT.pipe = {
           ];
         })()
       ]) +
-      `<p class="hint" style="grid-column:1/-1;margin:4px 0">Углы при рисовании подстраиваются под отводы выбранного материала (${M.lib.t === 'flex' ? (fitEligible(e) && e.turns !== 'bend' ? 'повороты 90° — уголки TECE, прочие — гиб' : 'гибкая труба — гиб') + ' с радиусом не меньше ' + M.lib.R + '×D' : 'доступно: ' + M.lib.ang.map(a => String(a).replace('.', ',') + '°').join(', ')}). Размеры фитингов ориентировочные.</p>`
+      `<p class="hint" style="grid-column:1/-1;margin:4px 0">Углы при рисовании подстраиваются под отводы выбранного материала (${esc(
+        M.lib.t === 'flex'
+          ? e.turns === 'auto'
+            ? 'повороты — дугой радиуса не меньше ' + bendRmin(e) / e.d + '×D, где не помещается — уголок TECE'
+            : (fitEligible(e) && e.turns !== 'bend'
+                ? 'повороты 90° — уголки TECE, прочие — гиб'
+                : 'гибкая труба — гиб') +
+              ' с радиусом не меньше ' +
+              M.lib.R +
+              '×D'
+          : 'доступно: ' + M.lib.ang.map(a => String(a).replace('.', ',') + '°').join(', ')
+      )}). Размеры фитингов ориентировочные.</p>`
     );
   },
   onSet(e, p, v) {
@@ -46130,7 +46218,7 @@ XT.pipe = {
     const k = pkind(e),
       sy = PSYS[e.sys];
     const L =
-      pipeLen3(e) +
+      pipeBendLen(e) +
       pipeEnds(e).reduce((s, en) => {
         const q = portAt(en.p, 30);
         return s + (q ? Math.abs(q.z - pipeZ(e)[en.i]) : 0);
@@ -46208,6 +46296,7 @@ XT.pipe = {
           }
         );
     }
+    pwSpec(e, put, S_);
   }
 };
 
@@ -46248,7 +46337,7 @@ function pipePicker() {
       .join('')}</div>
     <div class="pform"><label>Материал<select id="ppMat">${PMAT[k].map(x => `<option ${x === cur.mat ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label>Диаметр<select id="ppD">${PD[k].map(x => `<option value="${x}" ${x === cur.d ? 'selected' : ''}>Ø${x}</option>`).join('')}</select></label>
     <label>Отметка оси, мм<input type="number" id="ppZ" value="${fmt(cur.z)}"></label>${k === 'sewer' ? `<label>Уклон (доля)<input type="number" step="0.005" id="ppI" value="${cur.slope}"></label>` : ''}</div>
-    <div class="hint">${lib.t === 'flex' ? `Гибкая труба: ${K(cur.sys) === 'water' && /PEX|Металлопластик/.test(cur.mat) ? 'повороты 90° — уголками TECE (в свойствах трубы можно выбрать изгиб), прочие' : 'повороты'} — гибом, радиус ≥ ${lib.R}×D` : `Повороты из отводов: ${(lib.ang || []).map(a => String(a).replace('.', ',') + '°').join(', ')}`}. Начинать удобно от точки подключения прибора своей системы.</div>
+    <div class="hint">${lib.t === 'flex' ? `Гибкая труба: ${K(cur.sys) === 'water' && /PEX|Металлопластик/.test(cur.mat) ? (/^PE-(Xc|MDXc)/.test(cur.mat) ? 'повороты — дугой радиуса не меньше 5×D (где не помещается — уголок TECE; режим «Повороты» — в свойствах трубы)' : 'повороты 90° — уголками TECE (в свойствах трубы можно выбрать изгиб), прочие') : 'повороты'}${/^PE-(Xc|MDXc)/.test(cur.mat) ? '' : ` — гибом, радиус ≥ ${lib.R}×D`}` : `Повороты из отводов: ${(lib.ang || []).map(a => String(a).replace('.', ',') + '°').join(', ')}`}. Начинать удобно от точки подключения прибора своей системы.</div>
     <div class="btnrow"><button class="btn pri" id="ppGo">Рисовать ${PSYS[cur.sys].n} Ø${cur.d}</button><button class="btn" id="ppX">Отмена</button></div>`;
     m.querySelectorAll('[data-ps]').forEach(b => {
       b.onclick = () => {
@@ -46305,7 +46394,7 @@ function pipePicker() {
 
 /** 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes. */
 function pipePath3(e, M, zs) {
-  return addCrossoverHumps(e, pipePath3Base(e, M, zs));
+  return addCrossoverHumps(e, pwPath(e, pipePath3Base(e, M, zs)));
 }
 
 /** All fittings of a pipe run: elbows, couplings, tees, connections and crossovers. */
@@ -56450,7 +56539,7 @@ function pipeFlowPath(e) {
       return k;
     };
     const [a, b] = pipeEnds(p).map(key);
-    return { id: p.id, pts, a, b, d: p.d };
+    return { id: p.id, pts, a, b, d: p.d, save: pipeBendSave(p) };
   });
   // sources: a fixture that gives the medium (a riser, a boiler); a manifold with nothing on its inlet is the source only when the net has none
   const rootFix = k => {
@@ -56479,7 +56568,8 @@ function pipeFlowPath(e) {
     return { p: n.p, name: I ? I.name : 'свободный конец', ent: I ? (I.f || I.q.inst).id : null, key: k };
   };
   const ends = [...R.nodes.values()].filter(n => n.root || n.leaf).map(n => ({ ...mk(n.key), root: n.root }));
-  const len = R.runs.reduce((s, r) => s + flowPlen(r.pts), 0);
+  const saved = R.lineIds.reduce((s, id) => s + ((lines.find(l => l.id === id) || {}).save || 0), 0); // the arcs of the «auto» turns
+  const len = Math.max(0, R.runs.reduce((s, r) => s + flowPlen(r.pts), 0) - saved);
   const ds = R.lineIds.map(id => (lines.find(l => l.id === id) || {}).d).filter(Boolean);
   const kind = sewer ? 'sewer' : pkind(e) === 'heat' ? 'heat' : 'water';
   const consumers = ends.filter(x => (rev ? !x.root : !x.root)).length;
@@ -114082,6 +114172,7 @@ function mkPipe(cfg) {
       z,
       slope: K() === 'sewer' ? slope : 0,
       ins: K() !== 'sewer' && sys !== 'hvs' ? 9 : 0,
+      ...(K() !== 'sewer' && /^PE-(Xc|MDXc)/.test(M_()) ? { turns: 'auto' } : {}), // PE-Xc: turns by an arc, an elbow where it does not fit (plumbing/pipe-bend.js)
       layer: layer()
     });
   const fin = () => {
@@ -114763,7 +114854,6 @@ function noteRot() {
 
 
 
-
 /* ---------- washing machine, dryer, drying cabinet ---------- */
 const WM_K = {
   front: { n: 'фронтальная', w: 600, d: 600, h: 850, kg: 7, pw: 2200 },
@@ -114946,42 +115036,54 @@ function wmPanel(e) {
 function wmBuildConn(mb, e) {
   const c = e.cfg;
   const sd = wmSides(e);
-  const roundP = pts => roundPath(pts, 40).pts;
+  const w2 = c.w / 2;
   for (const q of wmSpots(e)) {
     const [fx, , fz] = q.from;
-    const out = Math.sign(q.x) * (c.w / 2 + 30);
+    const sx = Math.sign(q.x) || 1;
+    const out = sx * (w2 + 30);
     if (q.s === 'hvs' || q.s === 'gvs') {
-      const col = q.s === 'gvs' ? '#e9b4af' : '#d8dce0';
       mb.tag('Кран ¾″' + (q.s === 'gvs' ? ' ГВС' : ''));
       mb.tube([q.x, 0, q.z], [q.x, 30, q.z], 11, CHR, 14);
       mb.tube([q.x - 20, 30, q.z], [q.x + 20, 30, q.z], 4, CHR, 8);
-      mb.tag(q.s === 'gvs' ? 'Заливной шланг ГВС' : 'Заливной шланг');
-      const path = [
-        [fx, 12, fz],
-        [fx, 12, q.z]
-      ];
-      if (sd.tap !== 'over') path.push([out, 12, q.z], [out, 30, q.z], [q.x, 30, q.z]);
-      else path.push([q.x, 12, q.z], [q.x, 30, q.z]);
-      mb.sweep(roundP(path), 8, col, 12);
+      // the inlet hose: black rubber Ø12 with ¾″ union nuts, from the nipple on the back of the machine to the tap, drooping (never through the body)
+      mb.tag(q.s === 'gvs' ? 'Шланг заливной ¾″ ГВС (резиновый)' : 'Шланг заливной ¾″ (резиновый)');
+      mb.tube([fx, 20, fz], [fx, 12, fz], 7, CHR, 10);
+      const yOf = (x, z) => 12 + Math.min(18, 0.6 * Math.max(0, Math.abs(x) - w2, z - c.h, 0));
+      const B = [q.x, 30, q.z - 22];
+      sagHose(mb, [fx, 12, fz], B, {
+        r: 6,
+        col: '#2a2c2f',
+        nut: 9,
+        slack: sd.tap === 'over' ? 40 : 90,
+        y: yOf,
+        dirA: [sd.tap === 'over' ? 0 : sx * 0.7, 0, sd.tap === 'over' ? 1 : -0.7],
+        dirB: [0, 0, -1]
+      });
     } else {
       mb.tag('Сифон для стиральной машины');
       mb.box(q.x - 30, 0, q.z - 90, q.x + 30, 60, q.z + 30, '#eceff1');
       mb.tube([q.x, 60, q.z + 30], [q.x, 60, q.z + 70], 12, '#eceff1', 12);
-      mb.tag(q.role === 'kc' ? 'Шланг слива конденсата' : 'Сливной шланг (гофра)');
-      const top = q.role === 'kc' ? Math.max(fz, q.z) + 60 : 700;
+      // the drain hose: grey plastic corrugation Ø22, along the gap behind the body, then up beside it to the U-hook on the trap
+      const kc = q.role === 'kc',
+        rr = kc ? 8 : 11;
+      mb.tag(kc ? 'Шланг слива конденсата (гофра)' : 'Шланг сливной (гофра)');
+      const top = kc ? Math.max(fz, q.z + 70) + 60 : q.z + 70 + 90;
+      const yy = 10 + rr / 8;
       gofra(
         mb,
         [
-          [fx, 12, fz],
-          [fx, 12, top],
-          [out, 12, top],
+          [fx, yy, fz],
+          [out, yy, fz],
+          [out, yy, top],
           [q.x, 60, top],
-          [q.x, 60, q.z + 70]
+          [q.x, 60, q.z + 70 + 12]
         ],
-        8,
+        rr,
         '#8f979f',
-        50
+        55
       );
+      mb.tag('U-крюк на сифоне');
+      uHook(mb, q.x, 60, top - 6);
     }
   }
 }
@@ -115146,6 +115248,7 @@ Object.assign(FIXK.washer, {
     const c = e.cfg;
     const K = WM_K[c.type] || WM_K.front;
     const wet = wmWet(c);
+    const hl = String((+c.hose > 0 ? +c.hose : WM_HOSE) / 1000).replace('.', ',');
     return [
       c.type === 'dryer'
         ? ['wd' + c.w + c.d, `Сушильная машина с тепловым насосом ${wmNom(c)}, ${c.kg} кг`]
@@ -115155,11 +115258,14 @@ Object.assign(FIXK.washer, {
       ...(wmHot(c)
         ? [
             ['wmvh', 'Кран шаровой ¾″ ГВС для стиральной машины (второй вентиль)'],
-            ['wmhh', 'Шланг заливной ¾″ ГВС (второй шланг, термостойкий)']
+            ['wmhh' + hl, `Шланг заливной ¾″ ГВС, ${hl} м (второй шланг, резиновый, термостойкий)`]
           ]
         : []),
+      ...(wet ? [['wmhs' + hl, `Шланг заливной ¾″, ${hl} м (резиновый, с гайками)`]] : []),
+      ...(wet ? [['wmgd' + hl, `Шланг сливной (гофра), ${hl} м, с U-крюком`]] : []),
       ...(wet ? [['wms', 'Сифон с отводом и обратным клапаном (для стиральной машины)']] : []),
-      ...(wmDrySew(c) ? [['wmsd', 'Отвод Ø32 для слива конденсата сушильной машины в канализацию (К1)']] : [])
+      ...(wmDrySew(c) ? [['wmsd', 'Отвод Ø32 для слива конденсата сушильной машины в канализацию (К1)']] : []),
+      ...(wmDrySew(c) ? [['wmkh' + hl, `Шланг слива конденсата (гофра), ${hl} м`]] : [])
     ];
   }
 });
@@ -115263,7 +115369,15 @@ FIXK.drycab = {
       'dcab' + e.cfg.w + e.cfg.d + e.cfg.h,
       `Сушильный шкаф ${Math.round(e.cfg.w / 10)}×${Math.round(e.cfg.d / 10)}×${Math.round(e.cfg.h / 10)} см, ${e.cfg.pw} Вт`
     ],
-    ...(e.cfg.drain !== 'tank' ? [['wmsd', 'Отвод Ø32 для слива конденсата сушильной машины в канализацию (К1)']] : [])
+    ...(e.cfg.drain !== 'tank' ? [['wmsd', 'Отвод Ø32 для слива конденсата сушильной машины в канализацию (К1)']] : []),
+    ...(e.cfg.drain !== 'tank'
+      ? [
+          [
+            'wmkh' + String((+e.cfg.hose > 0 ? +e.cfg.hose : WM_HOSE) / 1000).replace('.', ','),
+            `Шланг слива конденсата (гофра), ${String((+e.cfg.hose > 0 ? +e.cfg.hose : WM_HOSE) / 1000).replace('.', ',')} м`
+          ]
+        ]
+      : [])
   ]
 };
 
@@ -135600,6 +135714,7 @@ function xBoot() {
     XT,
     renderKitchen,
     pipeInWallZone,
+    pwRuns,
     openCatalog,
     openProfiles,
     openSanLib,
@@ -181041,6 +181156,7 @@ climHooks.wifiAt = (x, y, z) => {
 
 
 
+
 /* the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) */
 checkRule('dev-socket-bath', {
   order: 32,
@@ -181148,6 +181264,16 @@ checkRule('pipe', {
           );
           break;
         }
+      for (const v of M.verts)
+        if (v.tight) {
+          add_(
+            e,
+            'warn',
+            `Поворот Ø${e.d} R=${Math.round(v.occ / Math.tan((v.deg * Math.PI) / 360))} мм меньше ${String(v.rmin / e.d).replace('.', ',')}·D (${Math.round(v.rmin)} мм) — нужен уголок или изменить трассу.`,
+            v.p
+          );
+          break;
+        }
       // the sewer is built of standard parts by sewer-fit.js: its own checks (sewerChecks) judge the length of a run
       for (const r of k === 'sewer' ? [] : M.runs)
         if (r.short) {
@@ -181157,6 +181283,7 @@ checkRule('pipe', {
     }
     for (const c of sewerChecks(e)) add_(e, c.lvl, c.msg, c.p);
     for (const c of pipeFloorHits(e)) add_(e, c.lvl, c.msg, c.p);
+    for (const c of pwIssues(e)) add_(e, c.lvl, c.msg, c.p);
     {
       const H = pipeHyd(e);
       if (H && H.v > VMAX)
@@ -182739,6 +182866,438 @@ function mfPutMod(mb, it, ids) {
   return false;
 }
 
+// ===== blocks/plumbing/pipe-bend.js =====
+/**
+ * blocks/plumbing/pipe-bend
+ *
+ * Bend plan of the PE-Xc (and multilayer) pipes with the turns mode «auto»: every turn is a circular arc of the largest radius that fits, or a 90° elbow
+ * where the arc cannot be made. The plan is computed for the whole document once per document version (`bendPlan`), so the neighbours are known:
+ *  - the radius is not below Rmin = k·D (the table BEND_K, the pipe property `bendTool`: 'tool' with a guide / 'hand' by hand);
+ *  - the tangents R·tan(θ/2) of the two turns at a segment fit into it (the ends at a port / another pipe keep a straight stub);
+ *  - the arc keeps away from the walls (BEND_WALL_GAP from the face, or as far as the legs it replaces were) and from the other pipes;
+ *  - the turns of the pipes that run side by side and turn together form a group with concentric radii: R(k) = R(inner) + the lateral offset of
+ *    the pipe k, the inner ones that fall below Rmin become elbows (the sketch of the owner), the outer ones follow the outer contour;
+ *  - a lone pipe takes the largest R that fits (the least pipe: the saving of a turn is R·(2·tan(θ/2) − θ)).
+ * The radii of the groups are found by raising the level λ (the radius of the inner pipe) of every connected set of turns until a segment or an obstacle
+ * stops it, then those groups are frozen and the others go on (max-min). Consumers: `pipeModules` (pipes.js), `fitTurns` / `fitTurnJob` (pipe-fit.js).
+ */
+
+
+
+
+
+
+
+/**
+ * Minimal bend radius in outer diameters D by material: with a bend guide / by hand. Source: the task of the owner (5·D with a guide or by the
+ * standard, up to 5–7·D by hand without a tool, 8·D taken as the safe value); the instructions of TECE / REHAU for PE-Xc and the multilayer pipes
+ * give 5·D with a bend support. Check the catalogue of the chosen manufacturer. The names of the multilayer PE-Xc / PE-MDXc pipes are for the
+ * materials added later (the table is the one place of these numbers).
+ */
+const BEND_K = {
+  'PE-Xc (PEX) сшитый полиэтилен': { tool: 5, hand: 8 },
+  'PE-Xc многослойный (PE-Xc/EVOH)': { tool: 5, hand: 8 },
+  'PE-MDXc многослойный': { tool: 5, hand: 8 },
+  'Металлопластик PE-Al-PE': { tool: 5, hand: 8 }
+};
+/** The materials whose new pipes get the turns mode «auto» (PE-Xc and the multilayer PE-Xc); metal-plastic and PPR keep «elbow» by default. */
+const BEND_AUTO_DEFAULT = /^PE-(Xc|MDXc)/;
+/** Gap from the wall face to the pipe surface that an arc keeps (mm), unless the legs it replaces were nearer. */
+const BEND_WALL_GAP = 50;
+/** Gap between the surfaces of two pipes that an arc keeps (mm), unless the legs it replaces were nearer. */
+const BEND_PIPE_GAP = 3;
+/** What an elbow takes of a leg (the stop of the press sleeve and the elbow), mm; the exact stops are checked by `fitTurns`. */
+const BND_ELB_STOP = 25;
+/** The straight stub kept at a pipe end that sits on a port or on another pipe, mm. */
+const BND_END_STUB = 30;
+const BND_LAM_HI = 20000;
+
+/** True when the pipe has the turns mode «auto» and can bend: PE-Xc / multilayer, flexible, not a sewer pipe, at least one turn. */
+function bendAuto(e) {
+  return (
+    e.type === 'pipe' &&
+    e.turns === 'auto' &&
+    !!e.pts &&
+    e.pts.length > 2 &&
+    !!BEND_K[e.mat] &&
+    pkind(e) !== 'sewer' &&
+    plib(e).t === 'flex'
+  );
+}
+/** Minimal bend radius of the pipe, mm: k·D by the material and the way of bending. */
+const bendRmin = e =>
+  (BEND_K[e.mat] || BEND_K['PE-Xc (PEX) сшитый полиэтилен'])[e.bendTool === 'hand' ? 'hand' : 'tool'] * e.d;
+
+/** Vector a − b (3D arrays). */
+const bndSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+/** Dot product of two 3D arrays. */
+const bndDot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** Length of a 3D array. */
+const bndLen = a => Math.hypot(a[0], a[1], a[2]);
+/** Point a + u·t (3D arrays). */
+const bndMad = (a, u, t) => [a[0] + u[0] * t, a[1] + u[1] * t, a[2] + u[2] * t];
+/** Unit vector of a 3D array (zero vector stays zero). */
+const bndNrm = a => {
+  const l = bndLen(a);
+  return l > 1e-9 ? [a[0] / l, a[1] / l, a[2] / l] : [0, 0, 0];
+};
+/** Distance from the point p to the segment a–b in 3D. */
+function bndSegDist(p, a, b) {
+  const d = bndSub(b, a),
+    L2 = bndDot(d, d);
+  const t = L2 ? Math.max(0, Math.min(1, bndDot(bndSub(p, a), d) / L2)) : 0;
+  return bndLen(bndSub(p, bndMad(a, d, t)));
+}
+/** Distance from the plan point (x, y) to a polygon (0 inside). */
+function bndPolyDist(x, y, poly) {
+  const p = { x, y };
+  if (inPoly(p, poly)) return 0;
+  let m = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const c = segPt(poly[j], poly[i], p);
+    m = Math.min(m, Math.hypot(c.x - x, c.y - y));
+  }
+  return m;
+}
+/** Points of the arc of a turn of radius R (k + 1 points from the tangent point A to B). */
+function bndArcPts(nd, R, k) {
+  const A = bndMad(nd.q, nd.u, -R * nd.th);
+  const n = bndNrm(bndSub(nd.w, [nd.u[0] * nd.cos, nd.u[1] * nd.cos, nd.u[2] * nd.cos]));
+  const C = bndMad(A, n, R);
+  const out = [];
+  for (let j = 0; j <= k; j++) {
+    const f = (nd.t * j) / k;
+    out.push([
+      C[0] - n[0] * R * Math.cos(f) + nd.u[0] * R * Math.sin(f),
+      C[1] - n[1] * R * Math.cos(f) + nd.u[1] * R * Math.sin(f),
+      C[2] - n[2] * R * Math.cos(f) + nd.u[2] * R * Math.sin(f)
+    ]);
+  }
+  return out;
+}
+/** Points of the two legs the arc of radius R replaces (from the corner to the tangent points). */
+function bndLegPts(nd, R) {
+  const T = R * nd.th,
+    out = [];
+  for (const f of [0, 0.25, 0.5, 0.75, 1]) out.push(bndMad(nd.q, nd.u, -T * f), bndMad(nd.q, nd.w, T * f));
+  return out;
+}
+
+/**
+ * Does the arc of radius R of the turn nd keep clear of the walls and the pipes near it: not nearer than the gap, or than the legs it replaces.
+ * Rof(node) — the current radius of a node (to skip the arc-state neighbours of its group).
+ */
+function bndArcClear(nd, R, Rof) {
+  const arc = bndArcPts(nd, R, 8),
+    leg = bndLegPts(nd, R),
+    rr = nd.e.d / 2;
+  for (const W of nd.cw) {
+    let dA = Infinity;
+    for (const p of arc) dA = Math.min(dA, bndPolyDist(p[0], p[1], W));
+    dA -= rr;
+    if (dA >= BEND_WALL_GAP) continue;
+    let dL = Infinity;
+    for (const p of leg) dL = Math.min(dL, bndPolyDist(p[0], p[1], W));
+    if (dA < dL - rr - 0.5) return false;
+  }
+  for (const o of nd.co) {
+    const mates = nd.mates.get(o.e);
+    if (
+      mates &&
+      mates.some(m => (o.k === m.i - 1 || o.k === m.i) && Rof(m) > 0.5 && !(m.elbowOK && Rof(m) < m.rmin - 1e-3))
+    )
+      continue;
+    let dA = Infinity;
+    for (const p of arc) dA = Math.min(dA, bndSegDist(p, o.a, o.b));
+    dA -= rr + o.r;
+    if (dA >= BEND_PIPE_GAP) continue;
+    let dL = Infinity;
+    for (const p of leg) dL = Math.min(dL, bndSegDist(p, o.a, o.b));
+    if (dA < dL - rr - o.r - 0.5) return false;
+  }
+  return true;
+}
+
+/** Straight stub kept at the end idx (0 or last) of a pipe: at a port or at another pipe, else 0. */
+function bndEndStub(e, idx, pipes) {
+  const p = e.pts[idx];
+  if (portAt(p, 30, (PSYS[e.sys] || PSYS.hvs).g)) return BND_END_STUB;
+  for (const o of pipes) {
+    if (o === e) continue;
+    for (let k = 0; k + 1 < o.pts.length; k++) {
+      const c = segPt(o.pts[k], o.pts[k + 1], p);
+      if (Math.hypot(c.x - p.x, c.y - p.y) < 20) return BND_END_STUB;
+    }
+  }
+  return 0;
+}
+
+/** Builds the plan of the whole document: Map pipe id → Map vertex index → { R, elbow, rmin, th (tan θ/2), t (θ, rad) }. */
+function bendSolve() {
+  const plan = new Map();
+  const pipes = S.ents.filter(e => e.type === 'pipe' && e.pts && e.pts.length > 1 && visible(e));
+  const autos = pipes.filter(bendAuto);
+  if (!autos.length) return plan;
+  // obstacles: the walls (plan polygons) and the segments of the pipes
+  const walls = [];
+  for (const w of query('wall')) {
+    if (!visible(w) || !w.a || !w.b) continue;
+    try {
+      const poly = wallInfo(w).poly;
+      if (poly && poly.length > 2) {
+        let x0 = Infinity,
+          y0 = Infinity,
+          x1 = -Infinity,
+          y1 = -Infinity;
+        for (const p of poly)
+          ((x0 = Math.min(x0, p.x)), (x1 = Math.max(x1, p.x)), (y0 = Math.min(y0, p.y)), (y1 = Math.max(y1, p.y)));
+        poly.bb = [x0, y0, x1, y1];
+        walls.push(poly);
+      }
+    } catch (err) {
+      /* a wall without geometry is not an obstacle */
+    }
+  }
+  const segs = [];
+  for (const e of pipes) {
+    const zs = pipeZ(e);
+    for (let k = 0; k + 1 < e.pts.length; k++) {
+      const a = [e.pts[k].x, e.pts[k].y, zs[k]],
+        b = [e.pts[k + 1].x, e.pts[k + 1].y, zs[k + 1]];
+      segs.push({
+        e,
+        k,
+        a,
+        b,
+        r: e.d / 2,
+        bb: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])]
+      });
+    }
+  }
+  // the turns of the auto pipes and the segments between them
+  const nodes = [],
+    SEG = [];
+  for (const e of autos) {
+    const zs = pipeZ(e),
+      n = e.pts.length;
+    const Q = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
+    const L = [];
+    for (let k = 0; k + 1 < n; k++) L.push(bndLen(bndSub(Q[k + 1], Q[k])));
+    const rmin = bendRmin(e),
+      cap = +e.bendMax > 0 ? +e.bendMax : Infinity,
+      elbowFit = fitEligible(e);
+    const mine = [];
+    for (let i = 1; i < n - 1; i++) {
+      if (L[i - 1] < 1 || L[i] < 1) continue;
+      const u = bndNrm(bndSub(Q[i], Q[i - 1])),
+        w = bndNrm(bndSub(Q[i + 1], Q[i]));
+      const cos = Math.max(-1, Math.min(1, bndDot(u, w))),
+        t = Math.acos(cos);
+      if (t < (2 * Math.PI) / 180) continue;
+      mine.push({
+        e,
+        i,
+        t,
+        cos,
+        th: Math.tan(t / 2),
+        u,
+        w,
+        q: Q[i],
+        m: bndNrm(bndSub(w, u)),
+        rmin,
+        cap,
+        elbowOK: elbowFit && Math.abs(cos) <= 0.07,
+        delta: 0,
+        g: -1,
+        mates: new Map(),
+        cw: [],
+        co: []
+      });
+    }
+    if (!mine.length) continue;
+    const at = (i, j) => {
+      let s = 0;
+      for (let k = i; k < j; k++) s += L[k];
+      return s;
+    };
+    SEG.push({ a: null, b: mine[0], avail: at(0, mine[0].i) - bndEndStub(e, 0, pipes) });
+    for (let j = 0; j + 1 < mine.length; j++)
+      SEG.push({ a: mine[j], b: mine[j + 1], avail: at(mine[j].i, mine[j + 1].i) });
+    SEG.push({
+      a: mine[mine.length - 1],
+      b: null,
+      avail: at(mine[mine.length - 1].i, n - 1) - bndEndStub(e, n - 1, pipes)
+    });
+    nodes.push(...mine);
+  }
+  // concentric groups: turns of the same angle and legs whose corners lie on one bisector
+  const par = nodes.map((_, k) => k);
+  const find = k => (par[k] === k ? k : (par[k] = find(par[k])));
+  for (let a = 0; a < nodes.length; a++)
+    for (let b = a + 1; b < nodes.length; b++) {
+      const A = nodes[a],
+        B = nodes[b];
+      if (A.e === B.e || Math.abs(A.t - B.t) > 0.01 || bndDot(A.m, B.m) < 0.9995) continue;
+      const d = bndSub(B.q, A.q);
+      if (bndLen(d) > 3000) continue;
+      const al = bndDot(d, A.m);
+      if (bndLen(bndSub(d, [A.m[0] * al, A.m[1] * al, A.m[2] * al])) > 2) continue;
+      const same = bndDot(A.u, B.u) > 0.999 && bndDot(A.w, B.w) > 0.999;
+      const rev = bndDot(A.u, B.w) < -0.999 && bndDot(A.w, B.u) < -0.999;
+      if (same || rev) par[find(a)] = find(b);
+    }
+  const groups = new Map();
+  nodes.forEach((nd, k) => {
+    const r = find(k);
+    if (!groups.has(r)) groups.set(r, []);
+    groups.get(r).push(nd);
+  });
+  const G = [...groups.values()];
+  G.forEach((list, gi) => {
+    let s0 = Infinity;
+    for (const nd of list) s0 = Math.min(s0, -bndDot(nd.q, nd.m));
+    for (const nd of list) {
+      nd.g = gi;
+      nd.delta = (-bndDot(nd.q, nd.m) - s0) * Math.cos(nd.t / 2);
+    }
+    for (const nd of list)
+      for (const o of list) {
+        if (o === nd || o.e === nd.e) continue;
+        if (!nd.mates.has(o.e)) nd.mates.set(o.e, []);
+        nd.mates.get(o.e).push(o);
+      }
+  });
+  // obstacles near every turn
+  for (const nd of nodes) {
+    let rho = 200;
+    for (const sg of SEG) if (sg.a === nd || sg.b === nd) rho += Math.min(3000, Math.max(0, sg.avail));
+    const b0 = [nd.q[0] - rho, nd.q[1] - rho, nd.q[0] + rho, nd.q[1] + rho];
+    for (const W of walls)
+      if (W.bb[0] <= b0[2] && W.bb[2] >= b0[0] && W.bb[1] <= b0[3] && W.bb[3] >= b0[1]) nd.cw.push(W);
+    for (const s of segs) {
+      if (s.e === nd.e && (s.k === nd.i - 1 || s.k === nd.i)) continue;
+      if (s.bb[0] > b0[2] || s.bb[2] < b0[0] || s.bb[1] > b0[3] || s.bb[3] < b0[1]) continue;
+      if (Math.abs((s.a[2] + s.b[2]) / 2 - nd.q[2]) > rho) continue;
+      nd.co.push(s);
+    }
+  }
+  // connected sets of groups (coupled by the segments)
+  const gp = G.map((_, k) => k);
+  const gf = k => (gp[k] === k ? k : (gp[k] = gf(gp[k])));
+  for (const sg of SEG) if (sg.a && sg.b) gp[gf(sg.a.g)] = gf(sg.b.g);
+  const comps = new Map();
+  G.forEach((_, gi) => {
+    const r = gf(gi);
+    if (!comps.has(r)) comps.set(r, { groups: [], nodes: [], segs: [], maxDelta: 0 });
+    comps.get(r).groups.push(gi);
+  });
+  for (const nd of nodes) {
+    const c = comps.get(gf(nd.g));
+    c.nodes.push(nd);
+    c.maxDelta = Math.max(c.maxDelta, nd.delta);
+  }
+  for (const sg of SEG) comps.get(gf((sg.a || sg.b).g)).segs.push(sg);
+  const lam = new Array(G.length).fill(0);
+  for (const c of comps.values()) bendComponent(c, lam);
+  // the plan of every pipe
+  for (const nd of nodes) {
+    const R = Math.min(nd.cap, Math.max(0, lam[nd.g] + nd.delta));
+    if (!plan.has(nd.e.id)) plan.set(nd.e.id, new Map());
+    plan.get(nd.e.id).set(nd.i, {
+      R,
+      elbow: nd.elbowOK && R < nd.rmin - 1e-3,
+      rmin: nd.rmin,
+      th: nd.th,
+      t: nd.t
+    });
+  }
+  return plan;
+}
+
+/** Violations of the constraints at the levels lam (by group): the set of the groups of the turns / segments that do not hold. */
+function bendViol(c, lam) {
+  const bad = new Set();
+  const Rof = nd => Math.min(nd.cap, Math.max(0, lam[nd.g] + nd.delta));
+  const cons = nd => {
+    const r = Rof(nd);
+    return nd.elbowOK && r < nd.rmin - 1e-3 ? BND_ELB_STOP : r * nd.th;
+  };
+  for (const sg of c.segs) {
+    const used = (sg.a ? cons(sg.a) : 0) + (sg.b ? cons(sg.b) : 0);
+    if (used > sg.avail + 1e-4) {
+      if (sg.a) bad.add(sg.a.g);
+      if (sg.b) bad.add(sg.b.g);
+    }
+  }
+  for (const nd of c.nodes) {
+    const r = Rof(nd);
+    if (r < 1 || (nd.elbowOK && r < nd.rmin - 1e-3) || bad.has(nd.g)) continue;
+    if (!bndArcClear(nd, r, Rof)) bad.add(nd.g);
+  }
+  return bad;
+}
+/** Finds the levels of the groups of one connected set: the largest λ for all, freeze the groups that stop there, go on with the rest. */
+function bendComponent(c, lam) {
+  const free = new Set(c.groups);
+  const mk = L => {
+    const a = lam.slice();
+    for (const g of free) a[g] = L;
+    return a;
+  };
+  const lo0 = -c.maxDelta - 1;
+  while (free.size) {
+    if (bendViol(c, mk(lo0)).size) {
+      for (const g of free) lam[g] = lo0;
+      break;
+    }
+    let lo = lo0,
+      hi = BND_LAM_HI;
+    if (!bendViol(c, mk(hi)).size) lo = hi;
+    else
+      for (let it = 0; it < 48; it++) {
+        const m = (lo + hi) / 2;
+        if (bendViol(c, mk(m)).size) hi = m;
+        else lo = m;
+      }
+    const snap = Math.round((lo + 2e-6) * 1000) / 1000;
+    if (snap > lo && !bendViol(c, mk(snap)).size) lo = snap;
+    const V = lo >= BND_LAM_HI ? new Set(free) : bendViol(c, mk(lo + 1e-3));
+    let any = false;
+    for (const g of V)
+      if (free.has(g)) {
+        lam[g] = lo;
+        free.delete(g);
+        any = true;
+      }
+    if (!any)
+      for (const g of [...free]) {
+        lam[g] = lo;
+        free.delete(g);
+      }
+  }
+}
+
+const BND_CACHE = { v: -1, map: new Map() };
+/** The bend plan of an auto pipe: Map vertex index → { R, elbow, rmin, th, t }, or null (not an auto pipe, or not in the document). */
+function bendPlan(e) {
+  if (!bendAuto(e)) return null;
+  if (BND_CACHE.v !== documentState.docVer) {
+    BND_CACHE.v = documentState.docVer;
+    try {
+      BND_CACHE.map = bendSolve();
+    } catch (err) {
+      console.error('bendSolve', err);
+      BND_CACHE.map = new Map();
+    }
+  }
+  return BND_CACHE.map.get(e.id) || null;
+}
+/** Part of the 3D key of a pipe: the radii and elbows of its «auto» turns (they depend on the neighbours, not only on the pipe). */
+function bendKey(e) {
+  const pl = bendPlan(e);
+  return pl ? [...pl].map(([i, v]) => [i, Math.round(v.R * 10), v.elbow ? 1 : 0]) : 0;
+}
+
 // ===== blocks/plumbing/pipe-bundles.js =====
 /**
  * blocks/plumbing/pipe-bundles
@@ -183058,6 +183617,7 @@ function snapPipes(list) {
  * document version; the pipe cuts its ends and its run at the fittings in build3 (pipes.js) and the specification names the
  * articles. Without the loaded files the pipe keeps its factory graphics (no trims, no models).
  */
+
 
 
 
@@ -183496,6 +184056,8 @@ const fitStubKey = e =>
 function fitTurns(e, sleeveFor) {
   const out = [];
   if (e.turns === 'bend') return out;
+  const plan = e.turns === 'auto' ? bendPlan(e) : null; // «auto»: an elbow only where the bend plan puts one
+  if (e.turns === 'auto' && !plan) return out;
   const m = fitFind('elbow', x => x.meta.d[0] === e.d && x.meta.d[1] === e.d);
   if (!m) return out;
   const ia = fitPipePort(m, 'a'),
@@ -183510,6 +184072,7 @@ function fitTurns(e, sleeveFor) {
     const l1 = Math.hypot(...du),
       l2 = Math.hypot(...dv);
     if (l1 < 1 || l2 < 1) continue;
+    if (plan && !(plan.get(i) && plan.get(i).elbow)) continue;
     const u = fvN(du),
       v = fvN(dv);
     if (Math.abs(fv.dot(u, v)) > 0.07) continue;
@@ -183533,9 +184096,18 @@ function fitTurns(e, sleeveFor) {
   }
   return out;
 }
+/** True when the library has no elbow record for the pipe (models not available): an elbow planned there is not a defect of the route. */
+function fitNoElbowRec(e) {
+  return !fitFind('elbow', x => x.meta.d[0] === e.d && x.meta.d[1] === e.d);
+}
 /** The elbow job at the vertex i of the pipe (or null): the pipe turns there without a bend; checked against the current point q. */
 function fitTurnJob(e, i, q) {
   if (e.turns === 'bend' || !fitEligible(e)) return null;
+  if (e.turns === 'auto') {
+    const pl = bendPlan(e),
+      pv = pl && pl.get(i);
+    if (!pv || !pv.elbow) return null;
+  }
   const s = fitSites().get(e.id);
   const j = s && s.turn[i];
   return j && Math.hypot(j.P[0] - q[0], j.P[1] - q[1], j.P[2] - q[2]) < 1 ? j : null;
@@ -183564,7 +184136,9 @@ function fitBends(e, turned) {
     const vu = Math.abs(u[2]) > 0.95,
       vv = Math.abs(v[2]) > 0.95;
     if (vu === vv || Q[2] > 300 || Math.min(A[2], B[2], Q[2]) < -500) continue;
-    const need = plib(e).R * e.d;
+    const pl = e.turns === 'auto' ? bendPlan(e) : null,
+      pv = pl && pl.get(i);
+    const need = pv ? (pv.elbow ? pv.rmin : pv.R) * pv.th : plib(e).R * e.d;
     if (Math.min(Math.hypot(...fv.sub(A, Q)), Math.hypot(...fv.sub(B, Q))) < need + 20) continue;
     const [vert, hor] = vu ? [u, v] : [v, u];
     const b = m.meta.bend;
@@ -183780,6 +184354,456 @@ function fitFixKey(e) {
   if (e.kind !== 'floorout') return 0;
   const c = e.cfg || {};
   return fitFloorKey(+c.dw || 16, c.top || 'f');
+}
+
+// ===== blocks/plumbing/pipe-inwall.js =====
+/**
+ * blocks/plumbing/pipe-inwall
+ *
+ * Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by default:
+ * the pipe property «Прокладка у стены» (`wl`: '' / 'in' — in the wall, 'open' — on the surface; a project without it counts as «in the wall»).
+ * - A solid wall (aerated concrete, brick, blocks, RC, tongue-and-groove slabs): a chase of the pipe in its corrugation / insulation (width = outer Ø + 12, depth = outer Ø + 12 from the finished face),
+ *   a niche under the mounting bar of a bar outlet; the pipe axis sits at the bottom of the chase. The checks: a chase in a load-bearing / RC wall (warning), deeper than half
+ *   of a partition (error).
+ * - A framed wall (plasterboard on a frame): the pipe runs in the cavity behind the sheets; a cross-piece (profile PN 28/27 by default, or a timber / plywood) is set between the studs at the height of the
+ *   outlets, and every outlet gets a cut in the board.
+ * The module only reads the walls of the building block and the ports of the fixtures; the pipe data are not changed (the 3D path of the riser is shifted into the wall by pwPath, the plan,
+ * the specification and the checks read the runs from pwRuns). Hooks of the pipe type (pipes.js): pipePath3 → pwPath, build3 → pwBuild3, draw → pwDraw, spec → pwSpec, panel → pwRows, k3 → pwKey.
+ */
+
+
+
+
+
+
+
+
+
+
+const PW_MAT_N = { aer: 'газобетон', brick: 'кирпич', block: 'блоки', conc: 'монолит ЖБ', pgp: 'ПГП' };
+const PW_BAR_N = {
+  pn: 'Профиль ПН 28/27 (закладная под водорозетки)',
+  wood: 'Брус 50×50 (закладная под водорозетки)',
+  ply: 'Фанера 18 мм, полоса 150 мм (закладная под водорозетки)'
+};
+const PW_FADE = 200; // the length along the pipe over which the shift into the wall fades out, mm
+const PW_HOLE = 50; // the cut in the board for a wall outlet, mm
+/** Rounds a size up to a multiple of 5 mm (the chase is called 40×40, not 36×36). */
+const pwUp5 = v => Math.ceil(v / 5 - 1e-9) * 5;
+const pwMemo = new WeakMap();
+
+/** Name of the material of a solid wall for the specification: «газобетон», «кирпич»…; a wall of another kind — «стена». */
+const pwMat = cls => PW_MAT_N[cls] || 'стена';
+
+/** Layers of the wall w on the side sd (+1 / −1): { fin (plaster / finish), sheets (boards behind it), } — the depth from the finished face to the first thing that is not a finish or a board. */
+function pwSide(w, sd) {
+  let y = w.th / 2;
+  const ct = computeType(typeOf(w));
+  const L = ct.layers.map(l => {
+    const r = { ...l, y1: y, y0: y - l.th };
+    y -= l.th;
+    return r;
+  });
+  const side = sd > 0 ? L : L.slice().reverse();
+  let fin = 0,
+    sheets = 0;
+  for (const l of side) {
+    if (l.cls === 'plas') fin += l.th;
+    else break;
+  }
+  for (const l of side.slice()) {
+    if (l.cls === 'plas') continue;
+    if (l.cls === 'gkl') sheets += l.th;
+    else break;
+  }
+  return { fin, sheets };
+}
+
+/** The wall whose face the point E (a port in the plan) lies on (within 45 mm), with the side and the direction into the wall: { w, sd, u, n (into the wall), t (along the wall), off (how far the port stands off the finished face) } or null. */
+function pwHost(E, walls) {
+  let best = null,
+    bd = 45,
+    bo = 0;
+  for (const w of walls) {
+    const wi = wallInfo(w);
+    if (!wi) continue;
+    const q = segPt(w.a, w.b, E);
+    const dd = Math.abs(dist(q, E) - w.th / 2);
+    const t = dot(sub(E, w.a), wi.u);
+    if (dd < bd && t > -w.th && t < wi.L + w.th) {
+      bd = dd;
+      bo = dist(q, E) - w.th / 2;
+      best = { w, wi, t };
+    }
+  }
+  if (!best) return null;
+  const sd = dot(sub(E, best.w.a), best.wi.n) >= 0 ? 1 : -1;
+  return {
+    w: best.w,
+    sd,
+    u: best.wi.u,
+    n: { x: -sd * best.wi.n.x, y: -sd * best.wi.n.y },
+    t: best.t,
+    off: Math.max(0, bo)
+  };
+}
+
+/** The runs of a pipe e that go up to a wall port: [{ i (end index), E (the port in the plan), zlo, zTop, host, q (the port), inWall, frame, mat, od, W, D, ax (axis depth), hole }] (memo by the pipe data). */
+function pwRuns(e) {
+  if (e.type !== 'pipe' || !e.pts || e.pts.length < 2) return [];
+  const key = documentState.docVer + '|' + JSON.stringify([e.pts, e.d, e.sys, e.wl, e.ins, e.z, e.lay]);
+  const m = pwMemo.get(e);
+  if (m && m.key === key) return m.runs;
+  const runs = [];
+  const sy = PSYS[e.sys];
+  if (sy && sy.kind === 'water') {
+    const zs = pipeZ(e);
+    let walls = null;
+    for (const en of pipeEnds(e)) {
+      const q = portAt(en.p, 30, sy.g);
+      if (!q || !q.fix || q.fix.kind === 'manifold') continue;
+      // the bottom of the riser: the explicit vertical piece at the end (same plan point) or the end itself
+      let zlo = zs[en.i],
+        k = en.i;
+      const st = en.i === 0 ? 1 : -1;
+      while (k + st >= 0 && k + st < e.pts.length && dist(e.pts[k + st], en.p) < 2) {
+        k += st;
+        zlo = Math.min(zlo, zs[k]);
+      }
+      const zTop = Math.max(q.z, zs[en.i]);
+      if (zTop - zlo < 150) continue;
+      walls = walls || query('wall').filter(visible);
+      const host = pwHost(en.p, walls);
+      if (!host) continue;
+      const frame = isKnauf(host.w);
+      const ins = insTh(e);
+      const od = e.d + 2 * (ins > 0 ? ins : 4);
+      const D = od + 12,
+        W = od + 12;
+      let ax = D - od / 2;
+      if (frame) {
+        const s = pwSide(host.w, host.sd);
+        ax = s.fin + s.sheets + od / 2 + 10;
+      }
+      runs.push({
+        i: en.i,
+        E: en.p,
+        zlo,
+        zTop,
+        host,
+        q,
+        inWall: e.wl !== 'open',
+        frame,
+        mat: frame ? 'ГКЛ' : pwMat(coreOf(host.w).cls),
+        od,
+        W: pwUp5(W),
+        D: pwUp5(D),
+        ax,
+        hole: PW_HOLE
+      });
+    }
+  }
+  pwMemo.set(e, { key, runs });
+  return runs;
+}
+
+/** Whether the pipe has a riser to a wall port (the property «Прокладка у стены» makes sense for it). */
+const pwHas = e => pwRuns(e).length > 0;
+
+/** The key of the 3D build of a pipe for the cache: the in-wall runs and the property. */
+const pwKey = e =>
+  pwRuns(e)
+    .filter(r => r.inWall)
+    .map(r => [r.i, Math.round(r.ax), r.frame, r.zlo, r.zTop, e.wl || '', e.wlb || '']);
+
+/** The rows of the pipe panel: «Прокладка у стены» (and «Закладная» in a framed wall) — empty when the pipe has no riser to a wall port. */
+function pwRows(e) {
+  const R = pwRuns(e);
+  if (!R.length) return [];
+  return [
+    [
+      'Прокладка у стены',
+      'wl',
+      's',
+      [
+        ['', 'в стене (штроба / каркас ГКЛ)'],
+        ['open', 'открыто, по поверхности']
+      ]
+    ],
+    ...(R.some(r => r.frame && r.inWall)
+      ? [
+          [
+            'Закладная под водорозетки',
+            'wlb',
+            's',
+            [
+              ['', 'профиль ПН 28/27'],
+              ['wood', 'брус 50×50'],
+              ['ply', 'фанера 18 мм']
+            ]
+          ]
+        ]
+      : [])
+  ];
+}
+
+/** The 3D path of a pipe with the risers moved into the walls: the points near the port are shifted by the depth of the axis (fading along the pipe), the pipe ends inside the wall. */
+function pwPath(e, PP) {
+  const R = pwRuns(e).filter(r => r.inWall);
+  if (!R.length || !PP || !PP.pts || !PP.pts.length) return PP;
+  const pts = PP.pts.map(p => p.slice());
+  for (const r of R) {
+    const first = r.i === 0,
+      st = first ? 1 : -1;
+    for (let k = first ? 0 : pts.length - 1; k >= 0 && k < pts.length; k += st) {
+      const q = pts[k];
+      const h = Math.hypot(q[0] - r.E.x, q[1] - r.E.y);
+      if (h >= PW_FADE && k !== (first ? 0 : pts.length - 1)) break;
+      const s = h < 1.5 ? 1 : Math.max(0, 1 - h / PW_FADE);
+      q[0] += r.host.n.x * (r.ax + r.host.off) * s;
+      q[1] += r.host.n.y * (r.ax + r.host.off) * s;
+    }
+  }
+  return { ...PP, pts };
+}
+
+/** The water ports of the fixture f at one wall (to size a niche / a cross-piece): the along-wall positions of its ports. */
+function pwGroup(r) {
+  const f = r.q.fix;
+  const ts = portsOf(f)
+    .filter(q => PSYS[q.s] && PSYS[q.s].kind === 'water' && Math.abs(q.z - r.zTop) < 400)
+    .map(q => dot(sub(q.p, r.host.w.a), r.host.u));
+  return { f, t0: Math.min(...ts, r.host.t), t1: Math.max(...ts, r.host.t) };
+}
+
+/** The studs of a framed wall around the span [t0, t1] at the height z: { a, b } — the positions of the stud on the left and on the right (null at the end of the wall). */
+function pwStuds(w, t0, t1, z) {
+  const G = gklWall(w);
+  if (!G || !G.studs) return null;
+  const xs = G.studs
+    .filter(s => s.kind !== 'short' && s.z0 <= z && s.z1 >= z)
+    .map(s => s.x)
+    .sort((a, b) => a - b);
+  const a = xs.filter(x => x <= t0 - 25).pop(),
+    b = xs.find(x => x >= t1 + 25);
+  return a == null || b == null ? null : { a, b };
+}
+
+/** The cross-piece of a framed wall for a run: { a, b (positions along the wall), z, len } or null when no studs are found around it. */
+function pwBar(r) {
+  const g = pwGroup(r);
+  const S_ = pwStuds(r.host.w, g.t0, g.t1, r.zTop);
+  if (!S_) return null;
+  return { a: S_.a, b: S_.b, z: r.zTop, len: S_.b - S_.a, fix: g.f };
+}
+
+/** The plan point at the position t along the wall and the depth from the finished face of the port side. */
+const pwPt = (r, t, depth) => ({
+  x: r.E.x + r.host.u.x * (t - r.host.t) + r.host.n.x * (depth + r.host.off),
+  y: r.E.y + r.host.u.y * (t - r.host.t) + r.host.n.y * (depth + r.host.off)
+});
+
+/** 3D of the in-wall parts of a pipe: the end piece to the port, the sleeve of the riser, the chase (a translucent void) and the niche of a solid wall; the cross-piece and the cuts in the boards of a framed wall. */
+function pwBuild3(e, mb) {
+  const sy = PSYS[e.sys] || PSYS.hvs,
+    r0 = e.d / 2;
+  const first = new Set();
+  for (const r of pwRuns(e).filter(x => x.inWall)) {
+    const n = r.host.n,
+      u = r.host.u;
+    const of = r.host.off;
+    const A = [r.E.x + n.x * (r.ax + of), r.E.y + n.y * (r.ax + of), r.zTop];
+    mb.tag(`Подводка в стене Ø${e.d}`);
+    mb.sweep([A, [r.E.x, r.E.y, r.zTop]], r0, sy.col, 14);
+    if (insTh(e) <= 0) {
+      mb.tag(`Гофра-кожух Ø${Math.round(r.od)} (труба в стене)`);
+      gofra(
+        mb,
+        [
+          [A[0], A[1], r.zlo],
+          [A[0], A[1], r.zTop - r.od / 2]
+        ],
+        r.od / 2,
+        sy.col,
+        30
+      );
+    }
+    if (!r.frame) {
+      mb.tag(`Штроба ${r.W}×${r.D} (${r.mat})`);
+      const c = r.D / 2 + 0.5 + of;
+      mb.obox(
+        [r.E.x + n.x * c, r.E.y + n.y * c, r.zlo - 6],
+        [r.E.x + n.x * c, r.E.y + n.y * c, r.zTop + r.W / 2],
+        r.W,
+        r.D - 1,
+        '#6a6258',
+        0.3,
+        [u.x, u.y, 0]
+      );
+      // the niche under the mounting bar of a bar outlet: once per fixture
+      const f = r.q.fix;
+      if (f.kind === 'wout' && f.cfg && f.cfg.mode === 'bar' && !first.has(f.id)) {
+        first.add(f.id);
+        const g = pwGroup(r),
+          wN = g.t1 - g.t0 + 150,
+          dN = Math.max(r.D, 60),
+          c0 = (g.t0 + g.t1) / 2;
+        const o = pwPt(r, c0, dN / 2 + 0.5);
+        mb.tag(`Ниша под планку ${Math.round(wN)}×120×${dN}`);
+        mb.obox([o.x, o.y, r.zTop - 10], [o.x, o.y, r.zTop + 10], wN, dN - 1, '#6a6258', 0.3, [u.x, u.y, 0]);
+      }
+    } else {
+      mb.tag(`Вырез в ГКЛ Ø${r.hole}`);
+      mb.sweep(
+        [
+          [r.E.x + n.x * (of - 0.5), r.E.y + n.y * (of - 0.5), r.zTop],
+          [r.E.x + n.x * (of - 0.9), r.E.y + n.y * (of - 0.9), r.zTop]
+        ],
+        r.hole / 2,
+        '#2c2a27',
+        20,
+        1,
+        true
+      );
+      const f = r.q.fix;
+      if (!first.has(f.id)) {
+        first.add(f.id);
+        const b = pwBar(r);
+        if (b) {
+          const s = pwSide(r.host.w, r.host.sd);
+          const dep = s.fin + s.sheets + 14;
+          const bt = e.wlb === 'wood' ? 50 : e.wlb === 'ply' ? 18 : 28;
+          const o0 = pwPt(r, b.a, dep),
+            o1 = pwPt(r, b.b, dep);
+          mb.tag(
+            e.wlb === 'wood' ? 'Закладная: брус' : e.wlb === 'ply' ? 'Закладная: фанера' : 'Закладная: профиль ПН 28/27'
+          );
+          mb.obox(
+            [o0.x, o0.y, b.z],
+            [o1.x, o1.y, b.z],
+            e.wlb === 'ply' ? 150 : bt,
+            e.wlb === 'ply' ? 18 : 27,
+            e.wlb ? '#c99a5b' : '#b7bcc2',
+            1,
+            [0, 0, 1]
+          );
+          if (f.kind === 'wout') {
+            const g = pwGroup(r),
+              pa = pwPt(r, g.t0 - 40, s.fin + s.sheets + 1.5),
+              pb = pwPt(r, g.t1 + 40, s.fin + s.sheets + 1.5);
+            mb.tag('Монтажная планка водорозеток');
+            mb.obox([pa.x, pa.y, b.z], [pb.x, pb.y, b.z], 38, 3, '#aeb4ba', 1, [0, 0, 1]);
+          }
+        }
+      }
+    }
+  }
+}
+
+/** Plan of the in-wall parts: dashed chase (or the cut of a board) inside the body of the wall at its face, thin dashed line of the pipe from the floor run to it. */
+function pwDraw(e, col) {
+  const R = pwRuns(e).filter(r => r.inWall);
+  if (!R.length) return;
+  ctx.save();
+  ctx.strokeStyle = col;
+  ctx.lineWidth = 1;
+  ctx.setLineDash([3, 2]);
+  const k = Math.abs(w2s({ x: 1, y: 0 }).x - w2s({ x: 0, y: 0 }).x) || 0.1;
+  for (const r of R) {
+    const n = r.host.n,
+      u = r.host.u;
+    const at = (t, d) =>
+      w2s({ x: r.E.x + u.x * t + n.x * (d + r.host.off), y: r.E.y + u.y * t + n.y * (d + r.host.off) });
+    const D = r.frame ? r.ax + r.od / 2 + 4 : r.D;
+    const W = Math.max(r.frame ? r.od + 8 : r.W, 3 / k),
+      Dd = Math.max(D, 3 / k);
+    ctx.beginPath();
+    for (const [i, p] of [at(-W / 2, 0), at(W / 2, 0), at(W / 2, Dd), at(-W / 2, Dd)].entries()) {
+      if (i) ctx.lineTo(p.x, p.y);
+      else ctx.moveTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+    if (r.frame) {
+      // the cut in the board: a line across the opening at the face
+      const a = at(-r.hole / 2, 0),
+        b = at(r.hole / 2, 0);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/** Specification rows of the in-wall parts of a pipe: chase and its filling (m), a niche (pcs) for a solid wall; a cross-piece (m) and the cuts in the board (pcs) for a framed one. */
+function pwSpec(e, put, S_) {
+  const seen = new Set();
+  for (const r of pwRuns(e).filter(x => x.inWall)) {
+    const len = (r.zTop - r.zlo) / 1000;
+    if (!r.frame) {
+      put(S_, 'pwc' + r.mat + r.W + r.D, { name: `Штробление стены (${r.mat}) ${r.W}×${r.D} мм`, u: 'м' }, x => {
+        x.q = Math.round((x.q + len) * 100) / 100;
+        x.ids.push(e.id);
+      });
+      put(S_, 'pwf' + r.mat + r.W + r.D, { name: `Заделка штробы (${r.mat}) ${r.W}×${r.D} мм`, u: 'м' }, x => {
+        x.q = Math.round((x.q + len) * 100) / 100;
+        x.ids.push(e.id);
+      });
+      const f = r.q.fix;
+      if (f.kind === 'wout' && f.cfg && f.cfg.mode === 'bar' && !seen.has('n' + f.id)) {
+        seen.add('n' + f.id);
+        put(S_, 'pwn', { name: 'Ниша в стене под монтажную планку водорозеток', u: 'шт' }, x => {
+          x.fx = x.fx || new Set();
+          x.fx.add(f.id);
+          x.q = x.fx.size;
+          x.ids.push(e.id);
+        });
+      }
+    } else {
+      put(S_, 'pwh', { name: 'Вырез в ГКЛ под водорозетку', u: 'шт' }, x => {
+        x.q++;
+        x.ids.push(e.id);
+      });
+      const f = r.q.fix;
+      if (!seen.has('b' + f.id)) {
+        seen.add('b' + f.id);
+        const b = pwBar(r);
+        const L = b ? b.len / 1000 : 0.6;
+        put(S_, 'pwb' + (e.wlb || 'pn'), { name: PW_BAR_N[e.wlb] || PW_BAR_N.pn, u: 'м' }, x => {
+          x.fx = x.fx || new Set();
+          if (!x.fx.has(f.id)) {
+            x.fx.add(f.id);
+            x.q = Math.round((x.q + L) * 100) / 100;
+          }
+          x.ids.push(e.id);
+        });
+      }
+    }
+  }
+}
+
+/** Issues of the in-wall parts of a pipe: [{ lvl, msg, p }] — a chase in a load-bearing / RC wall (warning), a chase deeper than half of the wall (error). */
+function pwIssues(e) {
+  const out = [];
+  for (const r of pwRuns(e)) {
+    if (!r.inWall || r.frame) continue;
+    const w = r.host.w;
+    if (r.D > w.th / 2)
+      out.push({
+        lvl: 'bad',
+        msg: `Штроба ${r.W}×${r.D} мм глубже половины толщины стены (${Math.round(w.th)} мм): труба в перегородке — ведите её открыто, в коробе или по другой стене.`,
+        p: r.E
+      });
+    else if (w.bearing || isRC(w))
+      out.push({
+        lvl: 'warn',
+        msg: `Штроба ${r.W}×${r.D} мм в ${isRC(w) ? 'монолитной' : 'несущей'} стене: вертикальные штробы допустимы только по согласованию с конструктором (перерезание арматуры).`,
+        p: r.E
+      });
+  }
+  return out;
 }
 
 // ===== blocks/plumbing/plumb-parts.js =====
@@ -184282,6 +185306,54 @@ function handShowerSet(mb, x, zOut, zHold, col = PCHR) {
     '#b9bdc1',
     14
   );
+}
+
+/**
+ * A flexible hose drooping between two points (a cubic curve with slack below the chord): the same soft sagging line as the flexible
+ * mixer connections. A, B — [x, y, z] ends, o: { r (outer radius), col, slack (mm of droop), y (the y of a sample: (x, z) => y, keeps the hose off the body),
+ * nut (radius of the union nuts at both ends, 0 — none), dirA / dirB (unit directions of the hose at the ends, [x, y, z]) }. Returns the sampled points.
+ */
+function sagHose(mb, A, B, o = {}) {
+  const sl = o.slack == null ? 50 : o.slack;
+  const dA = o.dirA || [0, 0, -1],
+    dB = o.dirB || [0, 0, -1];
+  const L = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]);
+  const k = Math.max(30, L * 0.35);
+  const P1 = [A[0] + dA[0] * k, A[1] + dA[1] * k, A[2] + dA[2] * k - sl * 0.5],
+    P2 = [B[0] + dB[0] * k, B[1] + dB[1] * k, B[2] + dB[2] * k - sl];
+  const pts = [];
+  const N = 22;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N,
+      u = 1 - t;
+    const q = [0, 1, 2].map(j => u * u * u * A[j] + 3 * u * u * t * P1[j] + 3 * u * t * t * P2[j] + t * t * t * B[j]);
+    if (o.y) q[1] = o.y(q[0], q[2]);
+    pts.push(q);
+  }
+  pts[0] = A.slice();
+  pts[N] = B.slice();
+  mb.smooth(true);
+  mb.sweep(pts, o.r || 6, o.col || '#2b2d30', 12);
+  mb.smooth(false);
+  if (o.nut) {
+    const nutAt = (p, q) => {
+      const l = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) || 1;
+      const e = [p[0] + ((q[0] - p[0]) / l) * 14, p[1] + ((q[1] - p[1]) / l) * 14, p[2] + ((q[2] - p[2]) / l) * 14];
+      mb.tube(p, e, o.nut, PCHR, 6);
+    };
+    nutAt(pts[0], pts[1]);
+    nutAt(pts[N], pts[N - 1]);
+  }
+  return pts;
+}
+/** The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z (legs 40 mm apart, 36 mm long). */
+function uHook(mb, x, y, z, col = '#e4e7ea') {
+  const a = [];
+  for (let k = 0; k <= 10; k++) {
+    const t = (k / 10) * Math.PI;
+    a.push([x + Math.cos(t) * 20, y, z + Math.sin(t) * 20]);
+  }
+  mb.sweep([[x + 20, y, z - 36], ...a, [x - 20, y, z - 36]], 3.2, col, 8);
 }
 
 // ===== blocks/plumbing/sewer-fit.js =====
@@ -186323,6 +187395,24 @@ function wgClear(G, p, R) {
         G.wall[k] = 0;
       }
 }
+/**
+ * Removes the short jog at the start of a route (a leg shorter than 120 mm between the port and the first turn, followed by a leg across it and a third one
+ * along the first): the second leg is moved onto the line of the port, so the pipe has no two turns closer than an elbow needs (PE-Xc turns, pipe-bend.js).
+ */
+function wgDejog(v) {
+  if (v.length < 4) return v;
+  const [a, b, c, d] = v;
+  const t1 = { x: b.x - a.x, y: b.y - a.y },
+    t2 = { x: c.x - b.x, y: c.y - b.y },
+    t3 = { x: d.x - c.x, y: d.y - c.y };
+  const l1 = Math.hypot(t1.x, t1.y);
+  if (l1 < 1 || l1 >= 120 || Math.abs(t1.x * t2.x + t1.y * t2.y) > 1e-6) return v;
+  const l3 = Math.hypot(t3.x, t3.y);
+  if (l3 < 1 || Math.abs(t1.x * t3.y - t1.y * t3.x) > 1e-6) return v;
+  const sg = Math.sign(t1.x * t3.x + t1.y * t3.y);
+  if (l3 + sg * l1 < 60) return v; // the third leg would become too short (or turn back)
+  return [a, P(c.x - t1.x, c.y - t1.y), ...v.slice(3)];
+}
 /** A* with 4 directions and a turn cost; wall cells cost a lot and only straight through. */
 function wgSearch(G, a, b) {
   const { nx, ny, cost, block, wall } = G;
@@ -186495,6 +187585,7 @@ function waterGenerate(opts = {}) {
   }
   const pipes = [];
   for (const L of lines) {
+    L.v = wgDejog(wgDejog(L.v.slice()).reverse()).reverse();
     const d = L.o.d >= 20 ? 20 : 16;
     const a0 = P(L.v[0].x, L.v[0].y),
       a1 = P(L.v[0].x, L.v[0].y),
@@ -186519,6 +187610,8 @@ function waterGenerate(opts = {}) {
       slope: 0,
       ins: L.o.sys === 'gvs' ? 9 : 4,
       gen: 'water',
+      turns: 'auto',
+      wl: 'in', // the riser to the wall port goes inside the wall (chase / frame cavity)
       fid: L.w.fix.id,
       layer: 'Водоснабжение',
       id: newId()
