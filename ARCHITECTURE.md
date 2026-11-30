@@ -1129,6 +1129,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.117 — соосность труб
+
+- `pipes.js`: `pipePortApproach` (вставка max(60, 4·Ø) по оси порта с направлением), `pipeNearestOnPaths` (хомуты на пути).
+- `pipe-fit.js`: `fitJobPorts`, `fitBlendEnd`, `fitAlignPaths`; гильзы по оси порта в данных узла; `fitTurns` учитывает концевые обрезки.
+- Тесты 765 (замер оси, угла, зазора: радиаторы 1008 стыков, фитинги, villa), 766 (снимки `fit1-*`).
+
 ## v59.116 — AR-потоки и память 3D
 
 - `view3d/flow-fx.js` — шейдерный материал потока на систему, режимы `flowFxMode`, метки `flowFxFaultsOf`; `routing.flowInfoProvider/flowInfoOf` — данные участка; `checks.issuesNow/issuesFresh/validateSoon`.

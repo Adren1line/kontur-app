@@ -1101,7 +1101,7 @@ XT.rad = {
   prims: e => closedSegs(radPoly(e)),
   dist: (e, p) => (inPoly(p, radPoly(e)) ? -0.3 : null),
   inside: (e, p) => inPoly(p, radPoly(e)),
-  keys: e => [{ p: e.p, k: 'ins' }, ...radPorts(e).map(q => ({ p: q.p, k: 'end' }))],
+  keys: e => [{ p: e.p, k: 'ins' }, ...radPorts(e).map(q => ({ p: q.p, k: 'end', z: q.z, dir: q.dir }))],
   sample: e => radPoly(e),
   map: (n, e, f, dA) => {
     n.p = f(e.p);

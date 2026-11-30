@@ -570,7 +570,7 @@ Pipes running side by side on one level are fastened by modular (stackable) clip
 | `bundleSnap` | 169 | э | Snaps a newly drawn pipe to the pipes running next to it, so that they sit in one row of modular clips: - a piece running along an existing… (commands 2, shell 1) |
 | `snapPipes` | 302 | э | After a move / copy / paste: the moved or new pipes join the rows next to them (one by one, so they stack) (commands 1, shell 1) |
 
-### src/blocks/plumbing/pipe-fit.js (837 строк)
+### src/blocks/plumbing/pipe-fit.js (942 строк)
 
 TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t…
 
@@ -595,37 +595,40 @@ TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 
 | `fitPlanPt` | 140 | — | The plan point of an end of the pipe at the port q: the point of the pipe (not of the port), with the height z |
 | `fitRow` | 142 | э | The text of the specification row of a fitting record |
 | `fitSites` | 150 | — | Sites of the fittings of the whole document (cached by the document version): Map pipe id → { jobs (what the pipe is part of), endJob [job\|… |
-| `fitJoint` | 236 | — | A job of two pipe ends at one point: coupling, reducer or elbow |
-| `fitTee3` | 280 | — | A job of three pipe ends at one point: a tee (two collinear ends and a branch at 90°) |
-| `fitTeeJob` | 308 | — | The tee job for given ends (run a, run c, branch) and what to trim / cut |
-| `fitTeeRun` | 333 | — | A tee on the run of the pipe h where the pipe b ends (t — the tee of the network) |
-| `fitPortEnd` | 369 | — | A pipe end at a port of a fixture: the wall elbow (wall port) or the eurocone connector (manifold) |
-| `fitPortDir` | 429 | — | World unit vector of the local direction dir ([dx, dy, dz] in the frame of the fixture f; the plan part is turned like the points of the fi… |
-| `fitInWallEnd` | 435 | — | The 3D point of the end of the pipe where the riser runs in the wall (pwRuns: the end is shifted into the wall by the depth of the axis), e… |
-| `fitPortElbow` | 446 | — | A pipe end at a port of a fixture whose direction differs by ~90° from the direction of the pipe (the inlet of a cistern at the side, a pip… |
-| `fitPortStub` | 477 | в | A pipe that has no TECE fittings (PPR, a steel pipe, Ø32 …) and comes at 90° to the direction of a fixture port: { P (the end), toFix (unit… |
-| `fitPortIssues` | 502 | в | Remarks about the ends of a pipe at the cistern inlet of an installation (the port with a direction, kind wcinst) that got no angle fitting… |
-| `fitStubKey` | 526 | в | Part of the 3D key of a pipe: the PPR elbows at its ends (see fitPortStub) |
-| `fitTurns` | 536 | — | The elbows at the 90° turns inside a pipe (any plane): TECE 767016 / 020 / 025 with a press sleeve at both ends; the pipe is cut at the sto… |
-| `fitNoElbowRec` | 580 | в | True when the library has no elbow record for the pipe (models not available): an elbow planned there is not a defect of the route |
-| `fitTurnJob` | 584 | в | The elbow job at the vertex i of the pipe (or null): the pipe turns there without a bend; checked against the current point q |
-| `fitBends` | 596 | — | The clips of the 90° bends of a pipe on the floor: the pipe leaves the screed upward (jobs without trims); turned (vertex → job) are skipped |
-| `fitEndJob` | 643 | в | The job of the site that starts at the pipe end i (or null): the pipe does not count the generic fitting there |
-| `fitOwnedRows` | 649 | в | Specification rows { key, name } of the jobs that the pipe owns (every fitting is counted once, by its owner) |
-| `fitKey` | 655 | в | Number of the jobs on the pipe and their loaded states: part of the 3D key of the pipe |
-| `fitReady` | 661 | в | All models of the job are loaded (the request of loading is started for the missing ones) |
-| `fitModelsOf` | 667 | — | Names of the models that a pipe of the site uses (for tests and the card) |
-| `fitCutPath` | 672 | — | Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines |
-| `fitPlan` | 717 | в | Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when the te… |
-| `fitModuleOutlets` | 751 | в | Wall elbow of a module with two outlets (TECEprofil module): the mounting plate and the elbows, true when drawn |
-| `fitModuleRows` | 769 | в | Specification rows [key, name, q, u] of the module outlets (one plate, two elbows) |
-| `fitModuleKey` | 779 | в | Readiness of the models of the module outlets (part of the 3D key of the module) |
-| `fitTopRec` | 784 | — | The record of the connector at the top of a floor water outlet: 'f' female thread, 'm' nipple, 'n' union nut (or null) |
-| `fitFloorTop` | 793 | в | The top of a floor water outlet (the pipe in the screed goes up to z): the straight TECE connector with the thread, standing on the pipe wi… |
-| `fitFloorRows` | 808 | — | Specification rows of the top connectors of a floor outlet: [key, name, q, u] for count legs of diameter dw |
-| `fitFloorKey` | 818 | — | Readiness of the models of the floor outlet top (part of the 3D key) |
-| `fitFixRows` | 824 | в | Specification rows of a fixture where the TECE connectors of the library replace the generic ones (floor outlets); rows unchanged otherwise |
-| `fitFixKey` | 833 | в | Part of the 3D key of a fixture: the loaded state of its library connectors |
+| `fitJoint` | 247 | — | A job of two pipe ends at one point: coupling, reducer or elbow |
+| `fitTee3` | 291 | — | A job of three pipe ends at one point: a tee (two collinear ends and a branch at 90°) |
+| `fitTeeJob` | 319 | — | The tee job for given ends (run a, run c, branch) and what to trim / cut |
+| `fitTeeRun` | 344 | — | A tee on the run of the pipe h where the pipe b ends (t — the tee of the network) |
+| `fitPortEnd` | 380 | — | A pipe end at a port of a fixture: the wall elbow (wall port) or the eurocone connector (manifold) |
+| `fitPortDir` | 440 | — | World unit vector of the local direction dir ([dx, dy, dz] in the frame of the fixture f; the plan part is turned like the points of the fi… |
+| `fitInWallEnd` | 446 | — | The 3D point of the end of the pipe where the riser runs in the wall (pwRuns: the end is shifted into the wall by the depth of the axis), e… |
+| `fitPortElbow` | 457 | — | A pipe end at a port of a fixture whose direction differs by ~90° from the direction of the pipe (the inlet of a cistern at the side, a pip… |
+| `fitPortStub` | 488 | в | A pipe that has no TECE fittings (PPR, a steel pipe, Ø32 …) and comes at 90° to the direction of a fixture port: { P (the end), toFix (unit… |
+| `fitPortIssues` | 513 | в | Remarks about the ends of a pipe at the cistern inlet of an installation (the port with a direction, kind wcinst) that got no angle fitting… |
+| `fitStubKey` | 537 | в | Part of the 3D key of a pipe: the PPR elbows at its ends (see fitPortStub) |
+| `fitTurns` | 547 | — | The elbows at the 90° turns inside a pipe (any plane): TECE 767016 / 020 / 025 with a press sleeve at both ends; the pipe is cut at the sto… |
+| `fitNoElbowRec` | 598 | в | True when the library has no elbow record for the pipe (models not available): an elbow planned there is not a defect of the route |
+| `fitTurnJob` | 602 | в | The elbow job at the vertex i of the pipe (or null): the pipe turns there without a bend; checked against the current point q |
+| `fitBends` | 614 | — | The clips of the 90° bends of a pipe on the floor: the pipe leaves the screed upward (jobs without trims); turned (vertex → job) are skipped |
+| `fitEndJob` | 661 | в | The job of the site that starts at the pipe end i (or null): the pipe does not count the generic fitting there |
+| `fitOwnedRows` | 667 | в | Specification rows { key, name } of the jobs that the pipe owns (every fitting is counted once, by its owner) |
+| `fitKey` | 673 | в | Number of the jobs on the pipe and their loaded states: part of the 3D key of the pipe |
+| `fitReady` | 679 | в | All models of the job are loaded (the request of loading is started for the missing ones) |
+| `fitModelsOf` | 685 | — | Names of the models that a pipe of the site uses (for tests and the card) |
+| `fitCutPath` | 690 | — | Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines |
+| `fitJobPorts` | 735 | — | The pipe ports of a job in the world: [{ id, Q (the point where the end of the pipe stands: the stop of the port on its axis), D (unit vect… |
+| `fitBlendEnd` | 751 | — | The end of a swept path (points from the end inwards) brought onto the axis of the port: the end stands at Q, the first piece runs along D,… |
+| `fitAlignPaths` | 782 | — | The swept paths of a pipe with their ends brought onto the axes of the ports of the jobs (see fitBlendEnd) |
+| `fitPlan` | 815 | в | Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when the te… |
+| `fitModuleOutlets` | 856 | в | Wall elbow of a module with two outlets (TECEprofil module): the mounting plate and the elbows, true when drawn |
+| `fitModuleRows` | 874 | в | Specification rows [key, name, q, u] of the module outlets (one plate, two elbows) |
+| `fitModuleKey` | 884 | в | Readiness of the models of the module outlets (part of the 3D key of the module) |
+| `fitTopRec` | 889 | — | The record of the connector at the top of a floor water outlet: 'f' female thread, 'm' nipple, 'n' union nut (or null) |
+| `fitFloorTop` | 898 | в | The top of a floor water outlet (the pipe in the screed goes up to z): the straight TECE connector with the thread, standing on the pipe wi… |
+| `fitFloorRows` | 913 | — | Specification rows of the top connectors of a floor outlet: [key, name, q, u] for count legs of diameter dw |
+| `fitFloorKey` | 923 | — | Readiness of the models of the floor outlet top (part of the 3D key) |
+| `fitFixRows` | 929 | в | Specification rows of a fixture where the TECE connectors of the library replace the generic ones (floor outlets); rows unchanged otherwise |
+| `fitFixKey` | 938 | в | Part of the 3D key of a fixture: the loaded state of its library connectors |
 
 ### src/blocks/plumbing/pipe-inwall.js (458 строк)
 
@@ -672,7 +675,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 260 | в |  |
 | `initPipeNetwork` | 266 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1393 строк)
+### src/blocks/plumbing/pipes.js (1469 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -707,13 +710,15 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `pipeModules` | 275 | в |  |
 | `pipeFittingsBase` | 450 | — |  |
 | `pipeDrawModules` | 563 | — |  |
-| `pipePath3Base` | 660 | — |  |
-| `drawPipePlan` | 697 | — |  |
-| `XT.pipe` | 756 | — |  |
-| `pipePicker` | 1278 | — |  |
-| `pipePath3` | 1370 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeFittings` | 1375 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: pipe` | 1381 | — | Трубопровод ХВС/ГВС/К |
+| `pipePortApproach` | 666 | — | The straight stub of a pipe end that stands at a port with its own direction (a radiator, a catalogue element, a fan coil: D — the unit vec… |
+| `pipeNearestOnPaths` | 700 | — | The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path |
+| `pipePath3Base` | 716 | — |  |
+| `drawPipePlan` | 769 | — |  |
+| `XT.pipe` | 828 | — |  |
+| `pipePicker` | 1354 | — |  |
+| `pipePath3` | 1446 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeFittings` | 1451 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: pipe` | 1457 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (60 строк)
 

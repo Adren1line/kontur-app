@@ -657,27 +657,99 @@ function pipeDrawModules(e, col, o, ghost) {
   }
   return M;
 }
+/**
+ * The straight stub of a pipe end that stands at a port with its own direction (a radiator, a catalogue element, a fan coil: D — the unit vector out of the port): the pipe must
+ * enter the port along its axis, so the path gets the port point and a piece along D before the first turn. Returns the points from the port inwards (they stand instead of the
+ * end vertex), or null when the pipe already comes along the axis. B — the next vertex inside the pipe; low — the end vertex of a pipe that stands at another height than the port
+ * (a vertical piece up to the port is drawn there): the stub is then joined with it by a horizontal and a vertical piece. A pipe that comes against the direction of the port gets a sideways jog.
+ */
+function pipePortApproach(Q, D, B, d, low) {
+  const L = Math.max(60, 4 * d);
+  const vert = Math.abs(D[2]) > 0.99;
+  const side = vert ? [1, 0, 0] : V3n([-D[1], D[0], 0]);
+  if (low) {
+    // the end vertex stands at the plan point of the port at another height
+    const flat = [Q[0], Q[1], low[2]];
+    if (vert) {
+      if (V3d(V3s(low, Q), D) > 0) return V3l(V3s(flat, low)) > 0.05 ? [Q, flat] : [Q];
+      const S = V3m(Q, D, L),
+        S2 = V3m(S, side, L);
+      return [Q, S, S2, [S2[0], S2[1], low[2]]];
+    }
+    const S = V3m(Q, D, L);
+    return [Q, S, [S[0], S[1], low[2]]];
+  }
+  const w = V3s(B, Q),
+    len = V3l(w);
+  if (len < 1) return null;
+  const c = V3d(w, D) / len;
+  if (len * Math.sqrt(Math.max(0, 1 - c * c)) < 0.05 && c > 0) return [Q];
+  const Ls = len < 2 * L ? Math.max(15, 0.4 * len) : L;
+  const S = V3m(Q, D, Ls);
+  if (c < -0.5) return [Q, S, V3m(S, side, L)];
+  // a pipe drawn across the axis of the port: the stub along the axis, then the run parallel to the drawn line and a short step back at its next point (no slanted piece)
+  if (Math.abs(c) < 0.1) return [Q, S, V3m(B, D, Ls)];
+  return [Q, S];
+}
+/**
+ * The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path.
+ * @param {number[][][]} paths the 3D paths (pipe pieces between the fittings)
+ * @param {number[]} c the point [x, y, z]
+ * @returns {{p: number[], u: number[]}|null}
+ */
+function pipeNearestOnPaths(paths, c) {
+  let best = null;
+  for (const P of paths || [])
+    for (let i = 0; i + 1 < P.length; i++) {
+      const a = P[i],
+        w = V3s(P[i + 1], a),
+        L = V3l(w);
+      if (L < 1e-6) continue;
+      const u = [w[0] / L, w[1] / L, w[2] / L],
+        t = Math.max(0, Math.min(L, V3d(V3s(c, a), u))),
+        p = V3m(a, u, t),
+        d = V3l(V3s(c, p));
+      if (!best || d < best.d) best = { d, p, u };
+    }
+  return best && { p: best.p, u: best.u };
+}
 function pipePath3Base(e, M, zs) {
   const Q = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
   const r = e.d / 2;
   const g = (PSYS[e.sys] || {}).g;
-  let pre = null,
-    post = null;
+  let head = [],
+    tail = [],
+    dropH = 0,
+    dropT = 0;
+  const n = Q.length;
   for (const en of pipeEnds(e)) {
     const q = portAt(en.p, 30, g);
     if (!q) continue;
     const z = zs[en.i];
     // a vertical pipe has both ends over the port: only the end that is not already at the port height rises to it from the other end's side
     const own = e.pts.some((v, k) => k !== en.i && dist(v, e.pts[en.i]) < 2 && Math.abs(zs[k] - q.z) <= 2);
-    if (Math.abs(q.z - z) > 2 && !own) {
-      const p = e.pts[en.i];
-      const top = [p.x, p.y, q.z];
-      if (en.i === 0) pre = top;
-      else post = top;
+    const lifted = Math.abs(q.z - z) > 2 && !own;
+    // a port with its own direction (an instance of the catalogue, a radiator, a fan coil): the last piece goes along its axis
+    let seq = null;
+    if (q.port && q.inst && Array.isArray(q.dir) && Math.hypot(q.dir[0], q.dir[1], q.dir[2]) > 0.5 && n > 1) {
+      const QP = [q.p.x, q.p.y, q.z],
+        D = V3n(q.dir);
+      seq = pipePortApproach(QP, D, Q[en.i === 0 ? 1 : n - 2], e.d, lifted ? Q[en.i] : null);
+    }
+    if (seq && seq.length < 2 && lifted === false && V3l(V3s(seq[0], Q[en.i])) < 0.05) seq = null;
+    const put = seq || (lifted ? [[e.pts[en.i].x, e.pts[en.i].y, q.z]] : null);
+    if (!put) continue;
+    const drop = seq && !lifted ? 1 : 0;
+    if (en.i === 0) {
+      head = put;
+      dropH = drop;
+    } else {
+      tail = put.slice().reverse();
+      dropT = drop;
     }
   }
-  const raw = [...(pre ? [pre] : []), ...Q, ...(post ? [post] : [])],
-    off = pre ? 1 : 0;
+  const raw = [...head, ...Q.slice(dropH, n - dropT), ...tail],
+    off = head.length - dropH;
   // sewer: the corners are separate elbow parts (sewer-fit.js), the pipe runs straight to them
   if (sfitOn(e)) return { pts: raw, bends: [] };
   const VV = new Map(M.verts.map(v => [v.i + off, v]));
@@ -796,7 +868,12 @@ XT.pipe = {
     pipeZ(e),
     pipeEnds(e).map(en => {
       const q = portAt(en.p, 30);
-      return q ? q.z : null;
+      // the port of an instance with a direction: the last piece of the pipe follows it (pipePortApproach)
+      return q
+        ? q.port && q.inst && q.dir
+          ? [q.z, Math.round(q.p.x), Math.round(q.p.y), ...q.dir.map(v => Math.round(v * 100))]
+          : q.z
+        : null;
     }),
     S.x && S.x.pipeLook,
     fitKey(e),
@@ -896,12 +973,11 @@ XT.pipe = {
       const CL = pipeClamps(e);
       if (CL.length) {
         mb.tag(pkind(e) === 'sewer' ? 'Хомуты с резиновым уплотнением' : 'Клипсы / хомуты крепления');
-        for (const run of M.runs) {
-        }
-        for (const c of CL) {
-          const run = M.runs.find(r => Math.abs(V3l(V3s(c, r.a3)) + V3l(V3s(r.b3, c)) - r.L) < 2) || M.runs[0];
-          const u = run.u3;
-          mb.tube(V3m(c, u, -7), V3m(c, u, 7), r + 3.5, '#7d848c', 14);
+        for (const c0 of CL) {
+          // the clamp sits on the real 3D path of the pipe (it may leave the drawn line at a port: pipePortApproach, fitAlignPaths)
+          const at = pipeNearestOnPaths(PATHS, c0);
+          if (!at) continue;
+          mb.tube(V3m(at.p, at.u, -7), V3m(at.p, at.u, 7), r + 3.5, '#7d848c', 14);
         }
       }
     }

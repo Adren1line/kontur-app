@@ -174,6 +174,17 @@ function fitSites() {
   }
   const add = job => {
     job.owner = job.owner || job.trims[0].id;
+    // the press sleeves stand on the axes of the ports of the fitting (the pipe ends are brought onto them), not on the drawn pipe line
+    if (job.xf && job.m && job.m.meta && job.m.meta.c && job.sleeves && job.sleeves.length) {
+      const jp = fitJobPorts(job);
+      job.sleeves = job.sleeves.map(sl => {
+        if (!sl) return sl;
+        const q = jp
+          .filter(x => Math.hypot(...fv.sub(sl.P, x.Q)) < 60)
+          .sort((a, b) => Math.hypot(...fv.sub(sl.P, a.Q)) - Math.hypot(...fv.sub(sl.P, b.Q)))[0];
+        return q ? { ...sl, P: q.Q, dir: q.D } : sl;
+      });
+    }
     site(job.owner).own.push(job);
     const ids = new Set([...job.trims.map(t => t.id), ...job.cuts.map(c => c.id), job.owner]);
     for (const id of ids) site(id).jobs.push(job);
@@ -227,7 +238,7 @@ function fitSites() {
     if (job) add(job);
   }
   // --- 90° turns of a pipe: the elbow of the library instead of the bend (pipe property «turns», default the elbow)
-  for (const e of list) for (const job of fitTurns(e, sleeveFor)) add(job);
+  for (const e of list) for (const job of fitTurns(e, sleeveFor, S_.get(e.id))) add(job);
   // --- 90° bends of the pipe near the floor: the clip of the bend (only where no elbow stands)
   for (const e of list) for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) add(job);
   return S_;
@@ -533,7 +544,7 @@ export const fitStubKey = e =>
  * at the stops (a cut of the path at the corner). Off when the pipe has turns === 'bend' (the bend and the clips stay), and at a
  * turn whose legs are too short for the stops (it stays a bend). Jobs carry turnI (the vertex number).
  */
-function fitTurns(e, sleeveFor) {
+function fitTurns(e, sleeveFor, site0) {
   const out = [];
   if (e.turns === 'bend') return out;
   const plan = e.turns === 'auto' ? bendPlan(e) : null; // «auto»: an elbow only where the bend plan puts one
@@ -546,6 +557,13 @@ function fitTurns(e, sleeveFor) {
     n = e.pts.length;
   const Q = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
   const used = new Array(n).fill(0); // length of the segment i → i+1 taken by the stops
+  // the fittings at the ends of the pipe (a wall elbow, a euro-cone, a coupling) also take their stops from the first and the last leg
+  if (site0)
+    [0, 1].forEach(k => {
+      const j = site0.endJob[k];
+      const t = j && j.trims.find(x => x.id === e.id && (x.i === 0) === (k === 0));
+      if (t) used[k === 0 ? 0 : n - 2] += Math.max(0, t.t);
+    });
   for (let i = 1; i < n - 1; i++) {
     const du = fv.sub(Q[i - 1], Q[i]),
       dv = fv.sub(Q[i + 1], Q[i]);
@@ -711,6 +729,86 @@ function fitCutPath(pts, t0, t1, cuts) {
     .map(([a, b]) => [at(a), ...pts.filter((p, i) => Ls[i] > a + 0.01 && Ls[i] < b - 0.01), at(b)]);
 }
 /**
+ * The pipe ports of a job in the world: [{ id, Q (the point where the end of the pipe stands: the stop of the port on its axis), D (unit vector out of the fitting into the pipe) }].
+ * The axis of a port is the model axis carried by the map of the job (xf), so it is the line the pipe has to come along.
+ */
+function fitJobPorts(j) {
+  const c = j.xf(...j.m.meta.c);
+  return j.m.ports
+    .filter(p => fitPipePort(j.m, p.id))
+    .map(p => {
+      const a = j.xf(...p.p),
+        b = j.xf(p.p[0] + p.dir[0], p.p[1] + p.dir[1], p.p[2] + p.dir[2]);
+      const D = fvN(fv.sub(b, a)),
+        t = fv.dot(fv.sub(c, a), D);
+      return { id: p.id, Q: fvAdd(fvAdd(a, D, t), D, fitPipePort(j.m, p.id).stop), D };
+    });
+}
+/**
+ * The end of a swept path (points from the end inwards) brought onto the axis of the port: the end stands at Q, the first piece runs along D, and the path returns to its own
+ * course by a smooth blend (a few tens of mm, as long as the path allows), so that a pipe drawn a few mm or degrees off the axis of the fitting still enters it straight.
+ */
+function fitBlendEnd(pts, Q, D) {
+  const n = pts.length,
+    Ls = [0];
+  for (let i = 1; i < n; i++) Ls.push(Ls[i - 1] + Math.hypot(...fv.sub(pts[i], pts[i - 1])));
+  const L = Ls[n - 1];
+  const d0 = fvN(fv.sub(pts[1], pts[0]));
+  if (Math.hypot(...fv.sub(pts[0], Q)) < 0.01 && fv.dot(d0, D) > 0.999999) return pts;
+  const W = Math.min(L * 0.6, 160),
+    s1 = Math.min(25, W * 0.3);
+  if (W < 4) return pts;
+  const at = s => {
+    let i = 1;
+    while (i < n - 1 && Ls[i] < s) i++;
+    const f = (s - Ls[i - 1]) / (Ls[i] - Ls[i - 1] || 1);
+    return fvAdd(pts[i - 1], fv.sub(pts[i], pts[i - 1]), f);
+  };
+  const ss = new Set([0, s1, W]);
+  for (let s = s1; s < W; s += 12) ss.add(s);
+  for (let i = 1; i < n; i++) if (Ls[i] > s1 + 0.5 && Ls[i] < W - 0.5) ss.add(Ls[i]);
+  const out = [...ss]
+    .sort((a, b) => a - b)
+    .map(s => {
+      const o = at(s),
+        t = Math.max(0, Math.min(1, (s - s1) / (W - s1))),
+        w = t * t * (3 - 2 * t),
+        q = fvAdd(Q, D, s);
+      return [q[0] + (o[0] - q[0]) * w, q[1] + (o[1] - q[1]) * w, q[2] + (o[2] - q[2]) * w];
+    });
+  return [...out, ...pts.filter((p, i) => Ls[i] > W + 0.01)];
+}
+/** The swept paths of a pipe with their ends brought onto the axes of the ports of the jobs (see fitBlendEnd). */
+function fitAlignPaths(paths, jobs) {
+  const ports = jobs.flatMap(fitJobPorts);
+  const ends = [];
+  paths.forEach((p, k) => {
+    ends.push({ k, head: true, E: p[0] }, { k, head: false, E: p[p.length - 1] });
+  });
+  const pairs = [];
+  ends.forEach((en, i) =>
+    ports.forEach((q, j) => {
+      const d = Math.hypot(...fv.sub(en.E, q.Q));
+      if (d < 60) pairs.push({ d, i, j });
+    })
+  );
+  pairs.sort((a, b) => a.d - b.d);
+  const uE = new Set(),
+    uP = new Set(),
+    out = paths.map(p => p);
+  for (const { i, j } of pairs) {
+    if (uE.has(i) || uP.has(j)) continue;
+    uE.add(i);
+    uP.add(j);
+    const en = ends[i],
+      q = ports[j],
+      p = out[en.k];
+    if (p.length < 2) continue;
+    out[en.k] = en.head ? fitBlendEnd(p, q.Q, q.D) : fitBlendEnd(p.slice().reverse(), q.Q, q.D).reverse();
+  }
+  return out;
+}
+/**
  * Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when
  * the tee of the network is made by a model) }. Jobs whose files are not loaded are left out together with their trims.
  */
@@ -728,7 +826,7 @@ export function fitPlan(e, pts) {
     for (const t of j.trims) if (t.id === e.id) t.i === 0 ? (t0 = Math.max(t0, t.t)) : (t1 = Math.max(t1, t.t));
     for (const c of j.cuts) if (c.id === e.id) cuts.push(c);
   }
-  const paths = fitCutPath(pts, t0, t1, cuts);
+  const paths = fitAlignPaths(fitCutPath(pts, t0, t1, cuts), jobs);
   return {
     paths,
     tee: t =>
@@ -739,9 +837,16 @@ export function fitPlan(e, pts) {
       for (const j of jobs) {
         if (j.owner !== e.id) continue;
         if (j.kind !== 'wallown') libModelPut(mb, libModel(j.m.id), ['body'], j.xf);
+        const jp = fitJobPorts(j);
         for (const sl of j.sleeves) {
           const m = libModel(sl.m.id);
-          if (m) libModelPut(mb, m, ['body'], fitXf(sl.P, [0, 0, 0], [0, 0, 1], [1, 0, 0], sl.dir, fitSide(sl.dir)));
+          // the sleeve stands on the axis of the port (the pipe is brought onto it), not on the line of the drawn pipe
+          const q = jp
+            .filter(x => Math.hypot(...fv.sub(sl.P, x.Q)) < 60)
+            .sort((a, b) => Math.hypot(...fv.sub(sl.P, a.Q)) - Math.hypot(...fv.sub(sl.P, b.Q)))[0];
+          const P_ = q ? q.Q : sl.P,
+            d_ = q ? q.D : sl.dir;
+          if (m) libModelPut(mb, m, ['body'], fitXf(P_, [0, 0, 0], [0, 0, 1], [1, 0, 0], d_, fitSide(d_)));
         }
       }
     }
