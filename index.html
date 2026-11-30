@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-3DMCbW25P0sF0KgBMXCt+xLJqVdlYzkSwv/+QqewmOc=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-SkqYOSPaehwAhyBrRFYaW3MM6JYhwlZGfAGYYwZBneI=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18174,7 +18174,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.113';
+const APP_VER = '59.114';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -45695,7 +45695,9 @@ function pipePath3Base(e, M, zs) {
     const q = portAt(en.p, 30, g);
     if (!q) continue;
     const z = zs[en.i];
-    if (Math.abs(q.z - z) > 2) {
+    // a vertical pipe has both ends over the port: only the end that is not already at the port height rises to it from the other end's side
+    const own = e.pts.some((v, k) => k !== en.i && dist(v, e.pts[en.i]) < 2 && Math.abs(zs[k] - q.z) <= 2);
+    if (Math.abs(q.z - z) > 2 && !own) {
       const p = e.pts[en.i];
       const top = [p.x, p.y, q.z];
       if (en.i === 0) pre = top;
@@ -74467,7 +74469,6 @@ const DRT = {
     ln: true,
     tece: 'dl',
     Ls: [700, 800, 900, 1200, 1500],
-    q: 'до 0,95 л/с',
     dn: 50,
     vis: 65,
     body: 150
@@ -74478,7 +74479,6 @@ const DRT = {
     ln: true,
     tece: 'dp',
     Ls: [800, 900, 1000, 1200],
-    q: 'до 0,8 л/с',
     dn: 50,
     vis: 55.4,
     body: 91
@@ -74488,16 +74488,71 @@ const DRT = {
     sh: 'TECEdrainpoint S',
     ln: false,
     tece: 'pt',
-    q: 'до 0,7 л/с',
     dn: 50
   }
+};
+
+/**
+ * The figures of the manufacturer, one table (sources: the technical guides of TECE; page numbers in brackets).
+ * dl: TG 2020 EN TECEdrainline https://www.tece.com/sites/default/files/media-documents/main/2023-08/TG_2020%20EN%20TECEdrainline.pdf (2-24, 2-25, 2-28, 2-29),
+ *     TG 2018 GB (8-25, 8-63), sheet 650000 (cdn.shopify.com .../TECEdrainline_650000.pdf);
+ * dp: TG 2020 EN TECEdrainprofile https://www.tece.com/sites/default/files/media-documents/main/2023-08/TG_2020%20EN%20TECEdrainprofile.pdf (1-14, 1-15, 1-17, 1-20), sheets 673001 / 673002 / 674000;
+ * pt: TG 2020 EN TECEdrainpoint S https://www.tece.com/sites/default/files/media-documents/main/2024-08/TG_2020%20EN%20TECEdrainpoint%20S.pdf (3-9, 3-15, 3-18, 3-21, 3-22).
+ * By the article of the siphon: minH — the least height from the bottom of the siphon to the top of the channel / screed (null — not given by the manufacturer),
+ * feet — the article of the supports, fMin / fMax — their travel (from the foot to the finished floor; for the point drain to the top of the universal flange),
+ * nFeet — feet in the kit, q — the flow l/s at 10 / 20 mm of water over the grate, seal — the water seal, mm.
+ */
+const TD_DOC = {
+  650000: { line: 'dl', minH: 95, feet: '660003', fMin: 92, fMax: 139, nFeet: 4, q: [0.7, 0.8], seal: 25, dn: 50 },
+  650001: { line: 'dl', minH: 120, feet: '660003', fMin: 92, fMax: 139, nFeet: 4, q: [0.8, 0.9], seal: 50, dn: 50 },
+  673001: { line: 'dp', minH: 65, feet: '674000', fMin: 65, fMax: 164, nFeet: 3, q: [0.46, 0.53], seal: 30, dn: 40 },
+  673002: { line: 'dp', minH: 95, feet: '674000', fMin: 95, fMax: 194, nFeet: 3, q: [0.6, 0.8], seal: 50, dn: 50 },
+  3601400: {
+    line: 'pt',
+    minH: null,
+    feet: '3690007',
+    fMin: 64,
+    fMax: 165,
+    nFeet: 4,
+    q: [0.52, 1.12],
+    seal: 30,
+    dn: 50,
+    flange: true
+  },
+  3601500: {
+    line: 'pt',
+    minH: null,
+    feet: '3690007',
+    fMin: 64,
+    fMax: 165,
+    nFeet: 4,
+    q: [0.52, 1.35],
+    seal: 50,
+    dn: 50,
+    flange: true
+  }
+};
+/** The siphon of the line: [standard, low] articles. */
+const TD_SIF = { dl: ['650001', '650000'], dp: ['673002', '673001'], pt: ['3601500', '3601400'] };
+/** The slope of the floor to the drain, %: the least (TG 2020: dl 2-9, dp 1-8, pt 3-9) and the most (dp 1-9 "1–2 %", pt RU p.11 barrier-free 2 %). */
+const TD_SLOPE = { dl: [1, null], dp: [1, 2], pt: [1, 2] };
+/** The centre-to-wall distance of the profile set against the wall for the wall structure up to 18 mm, mm (TG 2020 EN TECEdrainprofile 1-17). */
+const DP_WALL = 48;
+/** The Seal System articles that are not models: the sealing tape of the channel (TG 2020 TECEdrainline 2-29) and the sleeve of the point drain (TECEdrainpoint S 3-21). */
+const TD_SEAL = {
+  dl: ['660019', 'Лента гидроизоляции Seal System TECEdrainline, 100 мм, рулон 3,9 м'],
+  pt: ['3690004', 'Манжета гидроизоляции Seal System TECEdrainpoint S 480×480 мм']
 };
 /** The turns of the siphon outlet in the panel (quarter turns anticlockwise in the plan). */
 const TD_SIDES = [
   [0, 'как в модели'],
+  [0.5, 'повернуть на 45°'],
   [1, 'повернуть на 90°'],
+  [1.5, 'повернуть на 135°'],
   [2, 'повернуть на 180°'],
-  [3, 'повернуть на 270°']
+  [2.5, 'повернуть на 225°'],
+  [3, 'повернуть на 270°'],
+  [3.5, 'повернуть на 315°']
 ];
 /** The TECE model records of one library type (a list; empty while the library is not loaded). */
 const tdRecs = type => libModelsOf('plumbing', type, 'TECE');
@@ -74511,11 +74566,11 @@ const tdMemo = new Map();
 const tdIs = c => !!DRT[c && c.model];
 /**
  * The set of a TECE drain by its cfg: { M, line, L, size, unit, base, tile, sif, leg, hair, stack (the height of the stack: the top of the grate over the
- * bottom of the siphon), H (the mounting height: the larger of the stack and the minimum of the supports), kits (kits of 4 supports), dn, rows (spec) }.
+ * bottom of the siphon), H (the mounting height: the larger of the stack and the minimum of the manufacturer), Hmax (the travel of the supports), doc (TD_DOC), kits (kits of 4 supports), dn, rows (spec) }.
  */
 function tdSet(c) {
   const M = DRT[c.model];
-  const key = [c.model, c.L, c.size, c.grate, c.low, c.fin, c.hair, c.base].join('|');
+  const key = [c.model, c.L, c.size, c.grate, c.low, c.fin, c.hair, c.base, c.seal].join('|');
   if (tdMemo.has(key)) return tdMemo.get(key);
   const line = M.tece,
     low = !!c.low;
@@ -74534,16 +74589,31 @@ function tdSet(c) {
     S.tile = size === 100 && tileC ? rec('drptb', () => true) : null;
   }
   S.sif = rec('drsif', r => r.meta.line === line && r.meta.low === low);
-  S.leg = S.sif ? rec('drleg', r => r.art === S.sif.meta.legs) : null;
+  const art = TD_SIF[line][low ? 1 : 0],
+    D = TD_DOC[art];
+  S.doc = D;
+  S.art = art;
+  S.leg = rec('drleg', r => r.art === D.feet);
   S.stack = S.unit && S.sif ? Math.round((S.sif.meta.seat - S.unit.meta.seat) * 10) / 10 : 0;
-  S.H = Math.round(Math.max(S.stack, S.leg ? S.leg.meta.min : 0));
-  S.kits = line === 'pt' ? 1 : Math.ceil(L / 1000);
-  S.dn = S.sif ? S.sif.meta.dn : M.dn;
+  // the mounting height: the larger of the stack of the models and the minimum of the manufacturer (the feet of the point drain are measured to the flange: not compared)
+  S.H = Math.round(Math.max(S.stack, D.minH || 0));
+  S.Hmax = D.flange ? null : D.fMax;
+  S.kits = 1;
+  S.seal = c.seal !== 'no' && TD_SEAL[line] ? TD_SEAL[line] : null;
+  S.dn = D.dn;
   tdMemo.set(key, S);
   return S;
 }
 /** The turn of the siphon in radians. */
-const rotOf = c => ((+c.sd || 0) % 4) * (Math.PI / 2);
+const rotOf = c => sdOf(c) * (Math.PI / 2);
+/** The turn of the siphon in quarter turns: the channel — every 45° (the drain turns freely on the body), the profile — 0° / 180° (the outlet is at an end), the point drain — 90°. */
+function sdOf(c) {
+  const v = (((+c.sd || 0) % 4) + 4) % 4,
+    ln = (DRT[c.model] || {}).tece;
+  if (ln === 'dp') return v >= 1 && v < 3 ? 2 : 0;
+  if (ln === 'pt') return Math.round(v) % 4;
+  return (Math.round(v * 2) / 2) % 4;
+}
 /** A local point (x, y) turned by a. */
 const turn = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 
@@ -74612,7 +74682,10 @@ function tdPlan(c, yc) {
       cx = (S.sif.bbox[0] + S.sif.bbox[3]) / 2,
       cy = (S.sif.bbox[1] + S.sif.bbox[4]) / 2;
     const [ox, oy] = turn(cx, cy, a);
-    const q = Math.abs(Math.sin(a)) > 0.5 ? [sy, sx] : [sx, sy];
+    const q = [
+      Math.abs(sx * Math.cos(a)) + Math.abs(sy * Math.sin(a)),
+      Math.abs(sx * Math.sin(a)) + Math.abs(sy * Math.cos(a))
+    ];
     out.push({ poly: rect(ox - q[0] / 2, yc + oy - q[1] / 2, ox + q[0] / 2, yc + oy + q[1] / 2), dash: true });
     out.push({
       poly: [
@@ -74651,12 +74724,26 @@ function tdKey(c) {
     [S.unit, S.base, S.tile, S.hair, S.sif].map(r => (r && libModelReady(r.id) ? 1 : 0)).join('') + '|' + (c.sd || 0)
   );
 }
-/** The footprint of the unit for the supports: [x0, x1, y0, y1] around the middle yc. */
+/**
+ * The place of the supports: [x0, x1, y0, y1, drop] around the middle yc; drop — how far under the top of the grate the feet end: the channel stands on its feet by its
+ * bottom (the depth of the channel body), the profile on the feet under its siphon box (TECE 674000 is screwed to the siphon), the point drain under its siphon.
+ */
 function tdFoot(c, yc) {
   const S = tdSet(c);
-  if (S.M.ln) return [-S.L / 2, S.L / 2, yc - S.M.body / 2, yc + S.M.body / 2];
+  if (S.line === 'dl') {
+    const bb = S.unit && S.unit.bbox;
+    return [-S.L / 2, S.L / 2, yc - S.M.body / 2, yc + S.M.body / 2, bb ? Math.round(bb[5] - bb[2]) : S.stack];
+  }
+  if (S.line === 'dp' && S.sif && S.sif.bbox) {
+    const a = rotOf(c),
+      b = S.sif.bbox;
+    const [ox, oy] = turn((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, a);
+    const hx = (Math.abs((b[3] - b[0]) * Math.cos(a)) + Math.abs((b[4] - b[1]) * Math.sin(a))) / 2,
+      hy = (Math.abs((b[3] - b[0]) * Math.sin(a)) + Math.abs((b[4] - b[1]) * Math.cos(a))) / 2;
+    return [ox - hx, ox + hx, yc + oy - hy, yc + oy + hy, S.stack];
+  }
   const a = (S.unit ? S.unit.meta.w : 110) / 2;
-  return [-a, a, -a, a];
+  return [-a, a, -a, a, S.stack];
 }
 /** The half sizes and the middle of the outline that replaces the covering over the unit (the floor layers are cut around it): [hx, hy, yc]. */
 function tdCut(c, yc) {
@@ -74664,7 +74751,7 @@ function tdCut(c, yc) {
   if (!S.M.ln) return [S.size / 2, S.size / 2, 0];
   return [(S.line === 'dl' ? (S.base ? S.L - 56 : S.L - 20) : S.L) / 2, S.M.vis / 2, yc];
 }
-/** The bill of materials of the set: [[key, name, quantity]] with the TECE articles (the supports — the kits of 4, the hair grate — the kit of 2). */
+/** The bill of materials of the set: [[key, name, quantity]] with the TECE articles (the supports — one kit per drain, the hair grate — the kit of 2, the Seal System tape / sleeve). */
 function tdSpec(c) {
   const S = tdSet(c),
     out = [];
@@ -74675,6 +74762,7 @@ function tdSpec(c) {
   put(S.sif);
   put(S.leg, S.kits);
   put(S.hair);
+  if (S.seal) out.push(['tece' + S.seal[0], `TECE ${S.seal[0]} ${S.seal[1]}`, 1]);
   return out;
 }
 /** The panel rows of a TECE model: [[label, path, type, options]]; the readings are added by the fixture. */
@@ -74720,8 +74808,40 @@ function tdPanel(c) {
     ]);
     rows.push(['Сифон низкий', 'cfg.low', 'b']);
   }
-  rows.push(['Выпуск сифона', 'cfg.sd', 's', TD_SIDES]);
+  if (S.line === 'dl' || S.line === 'pt')
+    rows.push([
+      'Гидроизоляция Seal System',
+      'cfg.seal',
+      's',
+      [
+        ['yes', 'в спецификации'],
+        ['no', 'нет (своя)']
+      ]
+    ]);
+  const sides =
+    S.line === 'dp'
+      ? TD_SIDES.filter(x => x[0] === 0 || x[0] === 2)
+      : S.line === 'pt'
+        ? TD_SIDES.filter(x => x[0] % 1 === 0)
+        : TD_SIDES;
+  rows.push(['Выпуск сифона', 'cfg.sd', 's', sides]);
   return rows;
+}
+/** The figures of the manufacturer for the panel and the floor check: { H, Hmax, iMin, iMax, q (text), seal, feet (text) } or null. */
+function tdFacts(c) {
+  const S = tdSet(c),
+    D = S.doc,
+    sl = TD_SLOPE[S.line];
+  const f = v => String(v).replace('.', ',');
+  return {
+    H: S.H,
+    Hmax: S.Hmax,
+    iMin: sl[0],
+    iMax: sl[1],
+    q: `${f(D.q[0])}–${f(D.q[1])} л/с (EN 1253, слой 10 / 20 мм)`,
+    seal: D.seal,
+    feet: `${S.leg ? S.leg.art : D.feet}: ${D.fMin}–${D.fMax} мм${D.flange ? ' до верха универсального фланца' : ''}, ${D.nFeet} шт`
+  };
 }
 
 // ===== blocks/plumbing/drains.js =====
@@ -74796,7 +74916,7 @@ const drSq = c => c.model === 'sq' || c.model === 'tdpt';
 function drainLegGap(e) {
   try {
     const F = floorAt(e.p);
-    const H = tdIs(e.cfg) ? tdSet(e.cfg).stack : drainH(e);
+    const H = tdIs(e.cfg) ? tdFoot(e.cfg, drainY(e))[4] : drainH(e);
     const z = F.ffl;
     const zb = z - H + (tdIs(e.cfg) ? 0 : e.cfg.model === 'sq' ? 30 : 25);
     return zb - F.slabTop;
@@ -74804,18 +74924,27 @@ function drainLegGap(e) {
     return 0;
   }
 }
-function drainLegs(mb, e, x0, x1, y0, y1, zb) {
+/** The adjustable feet under a drain (4 at the corners, 3 for the profile: one at an end, two at the other). */
+function drainLegs(mb, e, x0, x1, y0, y1, zb, n = 4) {
   const F = floorAt(e.p);
   const zs = F.slabTop - (e.z || 0);
   if (zb - zs < 3) return;
   mb.tag('Монтажные ножки (регулируемые)');
   mb.smooth(true);
-  for (const [x, y] of [
-    [x0 + 15, y0 + 15],
-    [x1 - 15, y0 + 15],
-    [x0 + 15, y1 - 15],
-    [x1 - 15, y1 - 15]
-  ]) {
+  const pts =
+    n === 3
+      ? [
+          [x0 + 15, (y0 + y1) / 2],
+          [x1 - 15, y0 + 15],
+          [x1 - 15, y1 - 15]
+        ]
+      : [
+          [x0 + 15, y0 + 15],
+          [x1 - 15, y0 + 15],
+          [x0 + 15, y1 - 15],
+          [x1 - 15, y1 - 15]
+        ];
+  for (const [x, y] of pts) {
     mb.cyl(x, y, zs, zs + 3, 22, '#7d848c', 16);
     mb.cyl(x, y, zs + 3, zb, 5, '#9aa1a9', 10);
   }
@@ -74828,6 +74957,10 @@ function drainH(e) {
   if (c.model === 'sq') return c.out === 'v' ? M.H.v : M.H.h;
   return c.low && M.H.low ? M.H.low : M.H.std;
 }
+/** The figures of the manufacturer of a TECE drain (mounting height, travel of the supports, slope, flow) or null for the others. */
+function drainFacts(e) {
+  return tdIs(e.cfg) ? tdFacts(e.cfg) : null;
+}
 function drainName(e) {
   const c = e.cfg,
     M = DRN[c.model] || DRN.sq;
@@ -74838,7 +74971,10 @@ function drainY(e) {
   const c = e.cfg,
     M = DRN[c.model] || DRN.sq;
   if (drSq(c)) return 0;
-  if (tdIs(c)) return c.place === 'wall' ? (M.body || 100) / 2 + 2 : (M.body || 100) / 2 + 15;
+  if (tdIs(c)) {
+    if (c.place === 'wall') return M.tece === 'dp' ? 48 : (M.body || 100) / 2 + 2; // dp: 48 mm axis to wall (TG 2020 1-17)
+    return (M.body || 100) / 2 + 15;
+  }
   return c.place === 'wall' ? 20 : (M.body || 100) / 2 + 15;
 }
 function drainZ(e) {
@@ -74852,7 +74988,17 @@ function drainZ(e) {
 FIXK.fdrain = {
   n: 'Трап (линейный / точечный)',
   cat: 2,
-  cfg: () => ({ model: 'vario', L: 800, size: 150, place: 'floor', out: 'h', grate: 'tile', low: false, sd: 0 }),
+  cfg: () => ({
+    model: 'vario',
+    L: 800,
+    size: 150,
+    place: 'floor',
+    out: 'h',
+    grate: 'tile',
+    low: false,
+    sd: 0,
+    seal: 'yes'
+  }),
   onSet(e, p) {
     // a TECE model takes the nearest length of its row (the old values 300–1200 of the generator drains are not all on sale)
     if (/model$/.test(p) && tdIs(e.cfg)) e.cfg.L = tdSet(e.cfg).L || e.cfg.L;
@@ -74960,7 +75106,7 @@ FIXK.fdrain = {
       const S = tdSet(c),
         ft = tdFoot(c, y);
       if (tdBuild(mb, c, y, z)) {
-        drainLegs(mb, e, ft[0], ft[1], ft[2], ft[3], z - S.stack);
+        drainLegs(mb, e, ft[0], ft[1], ft[2], ft[3], z - ft[4], S.doc.nFeet);
         return;
       }
       // the models are not loaded yet: the plain graphics of the same size
@@ -75025,7 +75171,8 @@ FIXK.fdrain = {
         F = null;
       }
       const avail = F ? F.ffl - F.slabTop : 0;
-      const top = S.leg ? S.leg.meta.max : 0;
+      const FA = tdFacts(c),
+        top = FA.Hmax || 0;
       return [
         ['Модель', 'cfg.model', 's', Object.entries(DRN).map(([k, v]) => [k, v.n])],
         ...tdPanel(c),
@@ -75048,11 +75195,13 @@ FIXK.fdrain = {
           'r'
         ],
         ['Присоединение', `DN${S.dn} (сифон ${S.sif ? S.sif.art : '—'})`, 'r'],
-        ['Монтажная высота', `${H} мм от плиты до решётки (опоры ${S.leg ? S.leg.meta.min + '–' + top : '—'} мм)`, 'r'],
+        ['Монтажная высота', `не менее ${H} мм от плиты до решётки${top ? `, не более ${top} мм` : ''}`, 'r'],
+        ['Опоры', FA.feet, 'r'],
+        ['Гидрозатвор', `${FA.seal} мм`, 'r'],
         ...(F && avail > top && top
           ? [['Диапазон опор', `пол ${Math.round(avail)} мм выше диапазона опор (до ${top} мм)`, 'r']]
           : []),
-        ['Пропускная способность', M.q, 'r'],
+        ['Пропускная способность', FA.q, 'r'],
         ['Отметка решётки', lvMark(drainZ(e)) + ' (всегда по верху покрытия)', 'r'],
         [
           'Корпус над плитой',
@@ -114202,6 +114351,17 @@ function mkPipe(cfg) {
     q.z = v;
     pts.push(q);
   };
+  /** The port with a direction under a click (the pipe system's group): a 3D pick gives only a point, so the port is found again by the plan and the height. */
+  const dirPortAt = (p, q) => {
+    if (K() !== 'water') return null;
+    const f = q && q.dir ? q : p.port ? portAt({ x: p.x, y: p.y, z: p.z }, 30, G()) : null;
+    return f && f.dir && typeof f.z === 'number' ? f : null;
+  };
+  /** A click on the port of a wall / cistern inlet at another height than the run: the vertical piece to the port height is drawn into the pipe (the elbow stands at its top). */
+  const riseToPort = q => {
+    if (!q || !pts.length || Math.abs(lastZ() - q.z) <= 2) return;
+    if (dist(pts[pts.length - 1], q.p) < 2) vertTo(q.z);
+  };
   const c = {
     name: 'pipe',
     base: () => (ask ? null : pts[pts.length - 1]),
@@ -114334,6 +114494,14 @@ function mkPipe(cfg) {
         }
         pts.push(st);
         if (p.port) z = Math.min(p.z, 300);
+        // a start at the inlet of a cistern / a wall tap above the run: the pipe leaves the port by a vertical piece down to the height of the run
+        const sq = dirPortAt(p, q);
+        if (sq && sq.z - z > 2) {
+          st.z = sq.z;
+          const lo = P(st.x, st.y);
+          lo.z = z;
+          pts.push(lo);
+        }
         return;
       }
       let np;
@@ -114345,7 +114513,10 @@ function mkPipe(cfg) {
         np = P((q.p || p).x, (q.p || p).y);
       } else np = snap(p);
       if (dist(np, pts[pts.length - 1]) > 1e-6) pts.push(np);
-      if (q) return fin();
+      if (q) {
+        riseToPort(dirPortAt(p, q));
+        return fin();
+      }
     },
     onEnter() {
       if (ask) {
@@ -114854,6 +115025,9 @@ function noteRot() {
 
 
 
+
+
+
 /* ---------- washing machine, dryer, drying cabinet ---------- */
 const WM_K = {
   front: { n: 'фронтальная', w: 600, d: 600, h: 850, kg: 7, pw: 2200 },
@@ -114956,6 +115130,7 @@ function wmSpots(e) {
   const tapX = i => (tx ? tx * (w2 + WM_GAP + i * WM_PITCH) : i ? 40 : wmHot(c) ? -40 : 0);
   const tapZ = tx ? WM_ZTAP : Math.max(1000, Math.min(1200, c.h + 150));
   const hs = c.type === 'top' ? c.h - 150 : 700; // the height of the inlets on the back of the machine
+  const sf = tx < 0 ? -1 : 1; // the inlet stubs stand on the side of the taps, so that the hoses of the cold and the hot water nest and do not cross
   if (cab)
     out.push({
       s: 'k',
@@ -114968,7 +115143,15 @@ function wmSpots(e) {
     });
   else {
     if (wmWet(c))
-      out.push({ s: 'hvs', d: 16, x: tapX(0), z: tapZ, role: 'hvs', from: [w2 - 80, 20, hs], n: 'кран ¾″ с отсечкой' });
+      out.push({
+        s: 'hvs',
+        d: 16,
+        x: tapX(0),
+        z: tapZ,
+        role: 'hvs',
+        from: [sf * (w2 - 80), 20, hs],
+        n: 'кран ¾″ с отсечкой'
+      });
     if (wmHot(c))
       out.push({
         s: 'gvs',
@@ -114976,7 +115159,7 @@ function wmSpots(e) {
         x: tapX(1),
         z: tapZ,
         role: 'gvs',
-        from: [w2 - 160, 20, hs],
+        from: [sf * (w2 - 160), 20, hs],
         n: 'кран ¾″ ГВС с отсечкой'
       });
     if (wmWet(c))
@@ -115022,7 +115205,9 @@ function wmBehind(e, w, z) {
 /** The local frame key of the sides of the machine for the 3D cache (the build depends on the free side). */
 const wmKey = e => {
   const sd = wmSides(e);
-  return sd.tap + sd.sew;
+  // the build depends on the finished face at the points and on the valves of the outlets that serve them
+  const t = wmSpots(e).map(q => [Math.round(wvFace(e, q.z)), ...(woutValveFor(e, q) || []).map(Math.round)]);
+  return sd.tap + sd.sew + JSON.stringify(t);
 };
 /** The panel rows «Подводы» and «Длина шланга» of a machine that has connection points (none for a dryer with a container). */
 function wmPanel(e) {
@@ -115032,60 +115217,121 @@ function wmPanel(e) {
     ['Длина шлангов, мм', 'cfg.hose', 'n']
   ];
 }
-/** Draws the hoses, the taps and the trap of the machine e (local frame, y = 0 is the wall face). */
-function wmBuildConn(mb, e) {
-  const c = e.cfg;
-  const sd = wmSides(e);
-  const w2 = c.w / 2;
-  for (const q of wmSpots(e)) {
+/** Hose solver data of the machine e: { jobs (the hoses to route), body (the solid of the machine), wall (the least finished face) }; the inlet hoses end at the valve outlets, the drain hose at the trap. */
+function wmHoses(e, spots, tapOut) {
+  const c = e.cfg,
+    w2 = c.w / 2,
+    len = +c.hose > 0 ? +c.hose : WM_HOSE;
+  const hoses = [];
+  let wall = 0,
+    nIn = 0;
+  for (const q of spots) {
     const [fx, , fz] = q.from;
-    const sx = Math.sign(q.x) || 1;
-    const out = sx * (w2 + 30);
+    const fin = wvFace(e, q.z);
+    wall = Math.max(wall, fin);
+    const yA = Math.min(14, (fin + 20) / 2 + 1);
+    const A = [fx, yA, fz];
     if (q.s === 'hvs' || q.s === 'gvs') {
-      mb.tag('Кран ¾″' + (q.s === 'gvs' ? ' ГВС' : ''));
-      mb.tube([q.x, 0, q.z], [q.x, 30, q.z], 11, CHR, 14);
-      mb.tube([q.x - 20, 30, q.z], [q.x + 20, 30, q.z], 4, CHR, 8);
-      // the inlet hose: black rubber Ø12 with ¾″ union nuts, from the nipple on the back of the machine to the tap, drooping (never through the body)
-      mb.tag(q.s === 'gvs' ? 'Шланг заливной ¾″ ГВС (резиновый)' : 'Шланг заливной ¾″ (резиновый)');
-      mb.tube([fx, 20, fz], [fx, 12, fz], 7, CHR, 10);
-      const yOf = (x, z) => 12 + Math.min(18, 0.6 * Math.max(0, Math.abs(x) - w2, z - c.h, 0));
-      const B = [q.x, 30, q.z - 22];
-      sagHose(mb, [fx, 12, fz], B, {
+      const o = tapOut.get(q);
+      const B = [o[0], o[1], o[2] - 16],
+        dx = Math.sign(B[0] - A[0]) || 1;
+      const over = Math.abs(B[0]) < w2;
+      hoses.push({
+        q,
+        A,
+        B,
+        kind: over ? 'over' : 'in',
+        dx,
+        xe: dx * (w2 + 18 + 14 * nIn++),
+        yA,
         r: 6,
-        col: '#2a2c2f',
-        nut: 9,
-        slack: sd.tap === 'over' ? 40 : 90,
-        y: yOf,
-        dirA: [sd.tap === 'over' ? 0 : sx * 0.7, 0, sd.tap === 'over' ? 1 : -0.7],
-        dirB: [0, 0, -1]
+        R: 50,
+        len,
+        rib: false,
+        col: '#2a2c2f'
       });
     } else {
-      mb.tag('Сифон для стиральной машины');
-      mb.box(q.x - 30, 0, q.z - 90, q.x + 30, 60, q.z + 30, '#eceff1');
-      mb.tube([q.x, 60, q.z + 30], [q.x, 60, q.z + 70], 12, '#eceff1', 12);
-      // the drain hose: grey plastic corrugation Ø22, along the gap behind the body, then up beside it to the U-hook on the trap
       const kc = q.role === 'kc',
         rr = kc ? 8 : 11;
-      mb.tag(kc ? 'Шланг слива конденсата (гофра)' : 'Шланг сливной (гофра)');
-      const top = kc ? Math.max(fz, q.z + 70) + 60 : q.z + 70 + 90;
-      const yy = 10 + rr / 8;
-      gofra(
-        mb,
-        [
-          [fx, yy, fz],
-          [out, yy, fz],
-          [out, yy, top],
-          [q.x, 60, top],
-          [q.x, 60, q.z + 70 + 12]
-        ],
-        rr,
-        '#8f979f',
-        55
-      );
-      mb.tag('U-крюк на сифоне');
-      uHook(mb, q.x, 60, top - 6);
+      const B = [q.x, 60, q.z + 70 + 12],
+        dx = Math.sign(B[0] - A[0]) || 1;
+      const R = 40,
+        xe = B[0] - dx * (2 * R + 12);
+      hoses.push({
+        q,
+        A,
+        B,
+        kind: 'arch',
+        top: kc ? Math.max(fz, q.z + 70) + 60 : q.z + 70 + 90,
+        dx,
+        xe: Math.abs(xe) < w2 + rr + 8 ? dx * (w2 + rr + 8) : xe,
+        yA,
+        r: rr,
+        R,
+        len,
+        rib: true,
+        col: '#8f979f',
+        kc
+      });
     }
   }
+  return { hoses, wall, body: { x0: -w2, x1: w2, y0: 20, y1: 20 + c.d, z0: 0, z1: c.h } };
+}
+/** Draws the hoses, the taps and the trap of the machine e (local frame, y = 0 is the wall face); the hoses are routed by the solver: smooth, with the bending radius, not through the body and not through each other. */
+function wmBuildConn(mb, e) {
+  const spots = wmSpots(e);
+  const tapOut = new Map();
+  for (const q of spots) {
+    if (q.s !== 'hvs' && q.s !== 'gvs') continue;
+    const fin = wvFace(e, q.z);
+    let out = woutValveFor(e, q);
+    if (!out) {
+      // the own tap of the machine: the angle valve on the finished face (the thread of its elbow ends there, the pipe is in the wall)
+      mb.tag('Кран ¾″' + (q.s === 'gvs' ? ' ГВС' : '') + ' (угловой вентиль Schell)');
+      out = wvValve(mb, '033000699', [q.x, fin, q.z]);
+    }
+    tapOut.set(q, out);
+  }
+  const { hoses, wall, body } = wmHoses(e, spots, tapOut);
+  const res = hsSolve(hoses, { wall, floor: 0, box: body });
+  hoses.forEach((h, k) => {
+    const q = h.q,
+      { pts } = res[k];
+    const [fx, , fz] = q.from;
+    if (!h.rib) {
+      mb.tag(q.s === 'gvs' ? 'Шланг заливной ¾″ ГВС (резиновый)' : 'Шланг заливной ¾″ (резиновый)');
+      mb.tube([fx, 20, fz], [fx, h.A[1], fz], 7, CHR, 10);
+      hoseSweep(mb, pts, h.r, h.col);
+      // the union nuts ¾″ at both ends: on the stub of the machine and on the outlet of the valve
+      mb.tag('Гайка накидная ¾″ шланга');
+      const o = tapOut.get(q);
+      mb.tube([o[0], o[1], o[2] + 2], [o[0], o[1], o[2] - 16], 11, PCHR, 8);
+      const d0 = pts[1].map((v, i) => v - pts[0][i]),
+        l0 = Math.hypot(...d0) || 1;
+      mb.tube(
+        pts[0],
+        pts[0].map((v, i) => v + (d0[i] / l0) * 14),
+        9,
+        PCHR,
+        8
+      );
+    } else {
+      const kc = h.kc;
+      mb.tag('Сифон для стиральной машины');
+      mb.box(q.x - 30, wvFace(e, q.z), q.z - 90, q.x + 30, 60, q.z + 30, '#eceff1');
+      mb.tube([q.x, 60, q.z + 30], [q.x, 60, q.z + 70], 12, '#eceff1', 12);
+      mb.tag(kc ? 'Шланг слива конденсата (гофра)' : 'Шланг сливной (гофра)');
+      mb.tube([fx, 20, fz], [fx, h.A[1], fz], h.r * 0.5, h.col, 10);
+      hoseSweep(mb, pts, h.r, h.col, true);
+      // the U-hook holds the arch of the hose over the trap: at the highest point of the end part, across the hose
+      let hi = pts.length - 1;
+      for (let i = Math.floor(pts.length / 2); i < pts.length; i++) if (pts[i][2] > pts[hi][2]) hi = i;
+      mb.tag('U-крюк на сифоне');
+      const p = pts[hi],
+        t = pts[Math.min(pts.length - 1, hi + 1)].map((v, i) => v - pts[Math.max(0, hi - 1)][i]);
+      uHook(mb, p[0], p[1], p[2] + h.r + 4 - 20, '#e4e7ea', Math.abs(t[0]) > Math.abs(t[1]));
+    }
+  });
 }
 Object.assign(FIXK.washer, {
   n: 'Стиральная машина',
@@ -115102,7 +115348,7 @@ Object.assign(FIXK.washer, {
     sup: 'auto',
     hose: 1500
   }),
-  ports: e => wmSpots(e).map(q => ({ s: q.s, d: q.d, x: q.x, y: 0, z: q.z, n: q.n })),
+  ports: e => wmSpots(e).map(q => ({ s: q.s, d: q.d, x: q.x, y: wvFace(e, q.z), z: q.z, n: q.n })),
   k3: e => [libModelReady((wmRec('wmach') || {}).id), libModelReady((wmRec('dmach') || {}).id), wmKey(e)],
   plan: e => {
     const c = e.cfg,
@@ -115285,7 +115531,7 @@ FIXK.drycab = {
     sup: 'auto',
     hose: 1500
   }),
-  ports: e => wmSpots(e).map(q => ({ s: q.s, d: q.d, x: q.x, y: 0, z: q.z, n: q.n })),
+  ports: e => wmSpots(e).map(q => ({ s: q.s, d: q.d, x: q.x, y: wvFace(e, q.z), z: q.z, n: q.n })),
   k3: e => [libModelReady((libModelsOf('plumbing', 'dcab').find(m => m.def) || {}).id), wmKey(e)],
   plan: e => {
     const c = e.cfg,
@@ -150205,7 +150451,7 @@ const LIBMODELS = [
       h: 99.3,
       seat: 99.3,
       dn: 50,
-      legs: '660004'
+      legs: '660003'
     },
     ports: [
       {
@@ -150227,7 +150473,7 @@ const LIBMODELS = [
     brand: 'TECE',
     series: 'TECEdrainline',
     art: '660003',
-    name: 'Комплект опор TECEdrainline, 4 шт, 92–139 мм',
+    name: 'Комплект опор TECEdrainline, 4 шт, 92–139 мм (сифоны 650000 / 650001)',
     def: false,
     file: 'tece-660003.kmb',
     bbox: [-27.8, -106.15, 0, 394.8, 20.15, 80.75],
@@ -150235,7 +150481,7 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       line: 'dl',
-      low: true,
+      low: null,
       min: 92,
       max: 139,
       kit: 4
@@ -150249,7 +150495,7 @@ const LIBMODELS = [
     brand: 'TECE',
     series: 'TECEdrainline',
     art: '660004',
-    name: 'Комплект опор TECEdrainline, 4 шт, 137–184 мм',
+    name: 'Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)',
     def: false,
     file: 'tece-660004.kmb',
     bbox: [-27.8, -20.15, 0, 394.8, 106.15, 125.9],
@@ -150257,7 +150503,7 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       line: 'dl',
-      low: false,
+      low: null,
       min: 137,
       max: 184,
       kit: 4
@@ -150523,7 +150769,7 @@ const LIBMODELS = [
     brand: 'TECE',
     series: 'TECEdrainprofile',
     art: '674000',
-    name: 'Опора TECEdrainprofile, комплект 4 шт, 95–194 мм',
+    name: 'Опора TECEdrainprofile, комплект 3 шт, 95–194 мм (низкий сифон 65–164 мм)',
     def: false,
     file: 'tece-674000.kmb',
     bbox: [-410.6, -50.85, -1.65, 33.7, 50.85, 127.15],
@@ -150534,7 +150780,7 @@ const LIBMODELS = [
       low: null,
       min: 95,
       max: 194,
-      kit: 4
+      kit: 3
     },
     ports: []
   },
@@ -155450,6 +155696,106 @@ const LIBMODELS = [
     ]
   },
   {
+    id: 'tece-767516',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '767516',
+    name: 'Уголок соединительный с ниппелем 16 х ½″, латунь',
+    def: false,
+    file: 'tece-767516.kmb',
+    bbox: [0, -10.95, -10.95, 47.45, 37, 10.95],
+    tris: 5939,
+    parts: ['body'],
+    meta: {
+      fit: 'elbowm',
+      d: [16],
+      thr: '1/2',
+      c: [37, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 21.8
+        }
+      ],
+      src: '767516 Уголок соединительный с ниппелем 16 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [37, 37, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-767520',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '767520',
+    name: 'Уголок соединительный с ниппелем 20 х ½″, латунь',
+    def: false,
+    file: 'tece-767520.kmb',
+    bbox: [0, -13.05, -13.05, 50.45, 38.95, 13.05],
+    tris: 5821,
+    parts: ['body'],
+    meta: {
+      fit: 'elbowm',
+      d: [20],
+      thr: '1/2',
+      c: [40, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 22.47
+        }
+      ],
+      src: '767520 Уголок соединительный с ниппелем 20 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [40, 38.96, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
     id: 'tece-767572',
     section: 'plumbing',
     type: 'fit',
@@ -155546,6 +155892,156 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-768016',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768016',
+    name: 'Уголок соединительный с муфтой 16 х ½″, латунь',
+    def: false,
+    file: 'tece-768016.kmb',
+    bbox: [0, -10.95, -13.75, 54.75, 31, 13.75],
+    tris: 6567,
+    parts: ['body'],
+    meta: {
+      fit: 'elbowf',
+      d: [16],
+      thr: '1/2',
+      c: [41, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 16,
+          stop: 25.8
+        }
+      ],
+      src: '768016 Уголок соединительный с муфтой 16 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø16'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [41, 31, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-768020',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768020',
+    name: 'Уголок соединительный с муфтой 20 х ½″, латунь',
+    def: false,
+    file: 'tece-768020.kmb',
+    bbox: [0, -13.05, -13.75, 56.75, 33, 13.75],
+    tris: 6511,
+    parts: ['body'],
+    meta: {
+      fit: 'elbowf',
+      d: [20],
+      thr: '1/2',
+      c: [43, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          stop: 25.47
+        }
+      ],
+      src: '768020 Уголок соединительный с муфтой 20 х 1_2__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 15,
+        p: [43, 33, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'tece-768025',
+    section: 'plumbing',
+    type: 'fit',
+    brand: 'TECE',
+    series: 'TECEflex',
+    art: '768025',
+    name: 'Уголок соединительный с муфтой 25 х ¾″, латунь',
+    def: false,
+    file: 'tece-768025.kmb',
+    bbox: [0, -16.3, -17, 71, 40, 17],
+    tris: 5683,
+    parts: ['body'],
+    meta: {
+      fit: 'elbowf',
+      d: [25],
+      thr: '3/4',
+      c: [54, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          stop: 29.7
+        }
+      ],
+      src: '768025 Уголок соединительный с муфтой 25 х 3_4__ латунь'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [54, 40, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ¾″'
       }
     ]
   },
@@ -181129,13 +181625,14 @@ climHooks.wifiAt = (x, y, z) => {
  *
  * Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings,
  * speed, floor and RC wall crossings), fixtures (shower drain and screed height, unconnected ports, wall-hung closet frames), screeds
- * and pipe crossings. Orders of the rules: 32, 40–44, 48, 49, 70, 72 (one list for all blocks, see docs/validation.js).
+ * and pipe crossings. Orders of the rules: 32, 40–45, 48, 49, 70, 72 (one list for all blocks, see docs/validation.js).
  *
  * Cross-discipline reads, kept in the block whose data the rule inspects:
  *  • «dev-socket-bath» (order 32) reports a socket (an electrical device) near a bath or shower; it scans the fixtures, so it lives here
  *    and not in electrical. Its counterpart is «fix-socket» (order 46) in blocks/electrical/checks-electrical: no socket near a washer.
  *  • «pipe» reads the walls of the building block (a pipe through an RC wall); the element it reports is a pipe, so it stays here.
  */
+
 
 
 
@@ -181284,6 +181781,7 @@ checkRule('pipe', {
     for (const c of sewerChecks(e)) add_(e, c.lvl, c.msg, c.p);
     for (const c of pipeFloorHits(e)) add_(e, c.lvl, c.msg, c.p);
     for (const c of pwIssues(e)) add_(e, c.lvl, c.msg, c.p);
+    for (const c of fitPortIssues(e)) add_(e, 'warn', c.msg, c.p);
     {
       const H = pipeHyd(e);
       if (H && H.v > VMAX)
@@ -181428,6 +181926,280 @@ checkRule('fix-wm-access', {
 });
 checkRule('screeds', { order: 70, run: ({ add }) => screedIssues(add) });
 checkRule('pipe-crossings', { order: 72, run: ({ add }) => pipeCrossIssues(add) });
+
+/* a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-20 / 1-8, TECEdrainpoint S 3-22 / 3-9) */
+checkRule('fix-drain-tece', {
+  order: 45,
+  sweep: 'ents',
+  types: ['fix'],
+  visible: true,
+  each(e, { add: add_ }) {
+    if (e.kind !== 'fdrain') return;
+    const FA = drainFacts(e);
+    if (!FA) return;
+    const F = floorAt(e.p);
+    if (!F.zone) return;
+    const avail = F.ffl - F.slabTop;
+    if (FA.Hmax && avail > FA.Hmax + 0.5)
+      add_(
+        e,
+        'warn',
+        `Трап ${drainName(e)}: от плиты до решётки ${Math.round(avail)} мм, опоры TECE регулируются до ${FA.Hmax} мм — нужна подсыпка под трап.`,
+        e.p
+      );
+    const sl = +(F.zone.slope || {}).i;
+    if (sl && sl < FA.iMin)
+      add_(e, 'warn', `Трап ${drainName(e)}: уклон пола ${sl}% — TECE требует не менее ${FA.iMin}% к трапу.`, e.p);
+    if (sl && FA.iMax && sl > FA.iMax)
+      add_(e, 'warn', `Трап ${drainName(e)}: уклон пола ${sl}% — TECE рекомендует не более ${FA.iMax}%.`, e.p);
+  }
+});
+
+// ===== blocks/plumbing/hose-solver.js =====
+/**
+ * blocks/plumbing/hose-solver
+ *
+ * The routing of flexible hoses (the filling hoses and the drain hose of a washing machine): every hose is a smooth curve from its end A to its end B that keeps a minimal
+ * bending radius, sags by the length of the hose, never goes through the solids (the body of the machine, the wall, the floor) and never crosses another hose (the clearance between
+ * the axes is the sum of the radii + 5 mm). A cubic curve with the slack sets the start; a few iterations of relaxation (smoothing, pushing out of the solids, pushing the hoses
+ * apart) settle it. Pure geometry in the local frame of the fixture: no document, no model library.
+ */
+
+
+const HS_N = 60; // samples of a hose
+const HS_GAP = 5; // the minimal clearance between two hoses, mm
+const HS_HEAD = 2; // the samples at each end that keep the direction of the hose fixed
+
+/** The length of a polyline (mm). */
+const hsLen = pts => {
+  let s = 0;
+  for (let i = 1; i < pts.length; i++) s += Math.hypot(...pts[i].map((v, k) => v - pts[i - 1][k]));
+  return s;
+};
+
+/** Resamples a polyline to n + 1 points at equal steps of the arc length. */
+function hsResample(P, n) {
+  const Ls = [0];
+  for (let i = 1; i < P.length; i++) Ls.push(Ls[i - 1] + Math.hypot(...P[i].map((v, k) => v - P[i - 1][k])));
+  const out = [];
+  let j = 1;
+  for (let i = 0; i <= n; i++) {
+    const s = (Ls[Ls.length - 1] * i) / n;
+    while (j < P.length - 1 && Ls[j] < s) j++;
+    const f = (s - Ls[j - 1]) / (Ls[j] - Ls[j - 1] || 1);
+    out.push(P[j - 1].map((v, k) => v + (P[j][k] - v) * f));
+  }
+  return out;
+}
+/**
+ * The way points of a hose with the droop `drop` (mm): the hose leaves the stub A sideways inside the gap behind the body, hangs down to the low level, comes out beside the body and
+ * goes to B. kind 'over' — B is above the machine: the hose climbs the gap behind the body; kind 'in' — B is the outlet of a valve, the hose leaves it downwards; kind 'arch' — B is a socket that looks up: the hose goes over its top (h.top) and down into it.
+ * h: { A, B, kind, top, r, R, dx (the side of B from A: +1 / −1), xe (x where the hose comes out of the gap), yA (depth in the gap) }.
+ */
+function hsWay(h, drop) {
+  const { A, B, dx, xe, yA } = h;
+  const zlow = A[2] - drop;
+  const W = [A];
+  if (h.kind === 'over') {
+    // the valve stands above the machine: the hose hangs low behind the body and climbs up the gap to the valve
+    W.push([B[0], yA, zlow], B);
+  } else if (h.kind === 'arch') {
+    W.push([xe, yA, zlow], [xe, B[1], h.top], [B[0], B[1], h.top], B);
+  } else {
+    const zb = B[2] - Math.max(70, h.R * 1.4);
+    // the point where the way out of the gap leaves the body: at the same height as the straight line to the foot of the outlet
+    W.push([xe, yA, Math.min(zlow, zb)], [B[0], B[1], zb], B);
+  }
+  return W;
+}
+/** The start curve of a hose: the way points rounded by circles of the minimal radius, resampled; returns N + 1 points. */
+function hsCurve(h, drop) {
+  const P = roundPath(hsWay(h, drop), h.R, true).pts;
+  return hsResample(P, HS_N);
+}
+/** The droop (mm) that makes the start curve of the hose h as long as the hose (len), not lower than the floor: bisection (the length grows with the droop). */
+function hsSlack(h, floor) {
+  const lo0 = 0,
+    hi0 = Math.max(0, h.A[2] - (floor + h.r + 30));
+  let lo = lo0,
+    hi = hi0;
+  if (hsLen(hsCurve(h, 0)) >= h.len) return 0;
+  if (hsLen(hsCurve(h, hi)) < h.len) return hi;
+  for (let i = 0; i < 24; i++) {
+    const m = (lo + hi) / 2;
+    if (hsLen(hsCurve(h, m)) < h.len) lo = m;
+    else hi = m;
+  }
+  return lo;
+}
+/** The smallest bending radius (mm) of a polyline (a circle through the points at a distance of about 30 mm along the line); Infinity for a straight one. */
+function hsMinRadius(pts, skip = 0) {
+  let best = Infinity;
+  const seg = hsLen(pts) / (pts.length - 1),
+    st = Math.max(1, Math.round(30 / seg));
+  for (let i = st + skip; i + st < pts.length - skip; i++) {
+    const a = pts[i - st],
+      b = pts[i],
+      c = pts[i + st];
+    const ab = Math.hypot(...a.map((v, k) => v - b[k])),
+      bc = Math.hypot(...c.map((v, k) => v - b[k])),
+      ac = Math.hypot(...a.map((v, k) => v - c[k]));
+    const ux = a.map((v, k) => b[k] - v),
+      vx = c.map((v, k) => v - a[k]);
+    const cr = [ux[1] * vx[2] - ux[2] * vx[1], ux[2] * vx[0] - ux[0] * vx[2], ux[0] * vx[1] - ux[1] * vx[0]];
+    const area2 = Math.hypot(...cr); // twice the area of the triangle
+    if (area2 > 1e-6) best = Math.min(best, (ab * bc * ac) / (2 * area2));
+  }
+  return best;
+}
+/** The smallest distance between the axes of two polylines minus the sum of their radii (negative — they cross). */
+function hsClearance(p, q, rp, rq) {
+  let m = Infinity;
+  for (const a of p) for (const b of q) m = Math.min(m, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]));
+  return m - rp - rq;
+}
+/** The deepest penetration (mm) of the hose of the radius r into the box (the axis-aligned solid { x0, x1, y0, y1, z0, z1 }); 0 or less — outside. */
+function hsPenetration(pts, r, box) {
+  let m = -Infinity;
+  for (const p of pts) {
+    const d = Math.min(
+      p[0] - box.x0 + r,
+      box.x1 - p[0] + r,
+      p[1] - box.y0 + r,
+      box.y1 - p[1] + r,
+      p[2] - box.z0 + r,
+      box.z1 - p[2] + r
+    );
+    m = Math.max(m, d);
+  }
+  return m;
+}
+/** Pushes the point p of a hose with the radius r out of the box when it is inside (along the axis of the least penetration); returns true when it moved. */
+function hsOut(p, r, box) {
+  const dx0 = p[0] - (box.x0 - r - 1),
+    dx1 = box.x1 + r + 1 - p[0],
+    dy0 = p[1] - (box.y0 - r - 1),
+    dy1 = box.y1 + r + 1 - p[1],
+    dz0 = p[2] - (box.z0 - r - 1),
+    dz1 = box.z1 + r + 1 - p[2];
+  if (dx0 <= 0 || dx1 <= 0 || dy0 <= 0 || dy1 <= 0 || dz0 <= 0 || dz1 <= 0) return false;
+  const m = Math.min(dx0, dx1, dy0, dy1, dz0, dz1);
+  if (m === dy0) p[1] -= dy0;
+  else if (m === dy1) p[1] += dy1;
+  else if (m === dx0) p[0] -= dx0;
+  else if (m === dx1) p[0] += dx1;
+  else if (m === dz0) p[2] -= dz0;
+  else p[2] += dz1;
+  return true;
+}
+/** True when the point p is behind the body (inside the footprint of the box in x and z, in front of the wall): the depth there is limited, only x and z may move to separate two hoses. */
+const hsGap = (p, box) => p[0] > box.x0 - 10 && p[0] < box.x1 + 10 && p[2] < box.z1 + 10 && p[1] < box.y0;
+
+/**
+ * Routes the hoses. hoses: [{ A, B (ends [x, y, z]), kind ('in' | 'arch', see hsWay), top (the height of the arch), dx (+1 / −1: the side of B from A), xe (x where the hose leaves the gap behind the
+ * body), yA (the depth in the gap), r (outer radius), R (minimal bending radius), len (length of the hose, mm) }]; env: { wall (the finished face y), floor (z), box (the solid of the machine
+ * { x0, x1, y0, y1, z0, z1 } or null) }. Returns [{ pts, r, minR, slack }] in the order of the input. The solid and the wall are respected by every point, two hoses keep r1 + r2 + 5 mm
+ * between the axes, the bending radius holds where the geometry allows it (the start curve is built of circles of the radius R).
+ */
+function hsSolve(hoses, env) {
+  const floor = env.floor == null ? 0 : env.floor;
+  // the longer the chord, the lower the hose hangs: the hoses side by side nest into each other and do not touch at the bottom
+  const chord = h => Math.hypot(h.B[0] - h.A[0], h.B[1] - h.A[1], h.B[2] - h.A[2]);
+  const rank = hoses.map(h => hoses.filter(o => chord(o) > chord(h) + 1).length);
+  const H = hoses.map((h, k) => {
+    const sl = hsSlack(h, floor) * (1 - 0.2 * rank[k]);
+    return { h, pts: hsCurve(h, sl), sl };
+  });
+  const fixed = (k, i) => {
+    const n = H[k].pts.length;
+    return i < HS_HEAD || i >= n - HS_HEAD;
+  };
+  const project = (k, i) => {
+    const { pts, h } = H[k],
+      p = pts[i];
+    if (fixed(k, i)) return;
+    if (env.wall != null && p[1] < env.wall + h.r + 1) p[1] = env.wall + h.r + 1;
+    if (p[2] < floor + h.r + 5) p[2] = floor + h.r + 5;
+    if (env.box) {
+      const b = env.box;
+      // behind the body the hose lies in the gap: the middle of the free depth
+      if (p[0] > b.x0 - h.r && p[0] < b.x1 + h.r && p[2] < b.z1 + h.r && p[1] < b.y0 + h.r) {
+        const lo = (env.wall || 0) + h.r + 1,
+          hi = b.y0 - h.r - 1;
+        p[1] = hi >= lo ? Math.max(lo, Math.min(hi, p[1])) : (lo + hi) / 2;
+      } else hsOut(p, h.r, b);
+    }
+  };
+  /** One pass of smoothing of the hose k with the weight w — only around the places that bend sharper than the hose allows (smoothing everywhere would take the slack out of the hose). */
+  const smooth = (k, w) => {
+    const { pts, h } = H[k];
+    const src = pts.map(p => p.slice());
+    const st = Math.max(1, Math.round(30 / (hsLen(pts) / (pts.length - 1))));
+    const sharp = new Array(pts.length).fill(false);
+    for (let i = st; i + st < pts.length; i++)
+      if (hsMinRadius([src[i - st], src[i], src[i + st]]) < h.R * 1.05)
+        for (let j = Math.max(1, i - st); j <= Math.min(pts.length - 2, i + st); j++) sharp[j] = true;
+    for (let i = 1; i < pts.length - 1; i++) {
+      if (fixed(k, i)) continue;
+      if (sharp[i]) for (let j = 0; j < 3; j++) pts[i][j] += w * ((src[i - 1][j] + src[i + 1][j]) / 2 - src[i][j]);
+      project(k, i);
+    }
+  };
+  /** One pass of pushing the hoses apart (every pair of samples nearer than r1 + r2 + gap); returns the number of pairs that were pushed. */
+  const separate = () => {
+    let n = 0;
+    for (let a = 0; a < H.length; a++)
+      for (let b = a + 1; b < H.length; b++) {
+        const need = H[a].h.r + H[b].h.r + HS_GAP + 1;
+        for (let i = 0; i < H[a].pts.length; i++)
+          for (let j = 0; j < H[b].pts.length; j++) {
+            const p = H[a].pts[i],
+              q = H[b].pts[j];
+            const d = [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
+            const dl = Math.hypot(...d);
+            if (dl >= need) continue;
+            n++;
+            // in the gap behind a body only x and z may change
+            const flat = env.box && (hsGap(p, env.box) || hsGap(q, env.box));
+            if (flat) d[1] = 0;
+            let m = Math.hypot(...d);
+            if (m < 1e-3) {
+              d[0] = 0;
+              d[1] = 0;
+              d[2] = a < b ? 1 : -1;
+              m = 1;
+            }
+            const push = (need - (flat ? m : dl)) / 2 + 0.2;
+            const fa = fixed(a, i) ? 0 : fixed(b, j) ? 1 : 0.5,
+              fb = fixed(b, j) ? 0 : fixed(a, i) ? 1 : 0.5;
+            for (let c = 0; c < 3; c++) {
+              p[c] += (d[c] / m) * push * 2 * fa;
+              q[c] -= (d[c] / m) * push * 2 * fb;
+            }
+            if (!fixed(a, i)) project(a, i);
+            if (!fixed(b, j)) project(b, j);
+          }
+      }
+    return n;
+  };
+  for (let it = 0; it < 30; it++) {
+    for (let k = 0; k < H.length; k++) for (let i = 0; i < H[k].pts.length; i++) project(k, i);
+    separate();
+  }
+  // the bending radius and the clearance together: smooth the hoses that bend too sharply, push apart again, until both hold
+  for (let t = 0; t < 40; t++) {
+    let bad = 0;
+    for (let k = 0; k < H.length; k++)
+      if (hsMinRadius(H[k].pts) < H[k].h.R * 1.05) {
+        bad++;
+        smooth(k, 0.25);
+      }
+    if (separate()) bad++;
+    if (!bad) break;
+  }
+  for (let k = 0; k < H.length; k++) for (let i = 0; i < H[k].pts.length; i++) project(k, i);
+  return H.map(x => ({ pts: x.pts, r: x.h.r, minR: hsMinRadius(x.pts), slack: x.sl }));
+}
 
 // ===== blocks/plumbing/manifold-parts.js =====
 /**
@@ -183627,6 +184399,7 @@ function snapPipes(list) {
 
 
 
+
 /** Press-sleeve article by pipe material family. */
 const FIT_SLEEVE = { 'PE-Xc (PEX) сшитый полиэтилен': 'xc', 'Металлопластик PE-Al-PE': 'ml' };
 const fv = {
@@ -183713,6 +184486,39 @@ function fitEnds(e) {
     return { e, i, p, dir: fvN(fv.sub(q, p)), len: Math.hypot(...fv.sub(q, p)), d: e.d };
   });
 }
+/**
+ * The end of a pipe that is over a fixture port in the plan but not at its height (the pipe was clicked on the port from a screed run: the end keeps the height of the run,
+ * pipePath3Base draws a vertical piece up to the port): the end moved to the port height, the pipe comes to it vertically ({ ...en, p, dir, len }), or null when the port has
+ * no direction or the end is not the top (bottom) of its own vertical chain (a vertical pipe whose other end already stands at the port).
+ */
+function fitLiftEnd(en, q) {
+  if (!q || !q.dir || typeof q.z !== 'number') return null;
+  const e = en.e,
+    n = e.pts.length,
+    st = en.i === 0 ? 1 : -1,
+    dz = q.z - en.p[2],
+    zs = pipeZ(e);
+  let hi = zs[en.i],
+    lo = zs[en.i];
+  for (let k = en.i + st; k >= 0 && k < n && dist(e.pts[k], e.pts[en.i]) < 2; k += st) {
+    hi = Math.max(hi, zs[k]);
+    lo = Math.min(lo, zs[k]);
+  }
+  if (dz > 0 ? zs[en.i] < hi - 1 : zs[en.i] > lo + 1) return null;
+  return { ...en, p: [en.p[0], en.p[1], q.z], dir: [0, 0, dz > 0 ? -1 : 1], len: Math.abs(dz) };
+}
+/**
+ * The end of the pipe at the port q with the height of the port: { en, q } (the end lifted by fitLiftEnd when the pipe is at the port in the plan only) or null when the pipe
+ * is not at the port (the plan or the height, 80 mm).
+ */
+function fitPortSite(en, q) {
+  if (!q) return null;
+  if (typeof q.z !== 'number' || Math.abs(q.z - en.p[2]) <= 80) return { en, q };
+  const up = fitLiftEnd(en, q);
+  return up ? { en: up, q } : null;
+}
+/** The plan point of an end of the pipe at the port q: the point of the pipe (not of the port), with the height z. */
+const fitPlanPt = (e, i, z) => ({ x: e.pts[i].x, y: e.pts[i].y, z });
 /** The text of the specification row of a fitting record. */
 const fitRow = m => ({ key: 'tece' + m.art, name: `TECE ${m.art} ${m.name}` });
 
@@ -183736,13 +184542,15 @@ function fitSites() {
   const portEnds = [];
   for (const e of list) {
     const g = (PSYS[e.sys] || {}).g;
-    for (const en of fitEnds(e)) {
-      let q = portAt(pipeEnds(e)[en.i === 0 ? 0 : 1].p, 30, g);
-      // the plan is not enough: a vertical pipe has both ends over the port, the fitting stands at the end at its height
-      if (q && typeof q.z === 'number' && Math.abs(q.z - en.p[2]) > 80) q = null;
-      en.g = g;
-      if (q) portEnds.push({ en, q });
-      else ends.push(en);
+    for (const en0 of fitEnds(e)) {
+      // the plan is not enough: a vertical pipe has both ends over the port, the fitting stands at the end at its height; a pipe that comes to the port
+      // in the plan at another height is drawn with a vertical piece up to the port (the fitting stands at its top, fitLiftEnd)
+      const site_ = fitPortSite(en0, portAt(fitPlanPt(e, en0.i, en0.p[2]), 30, g));
+      en0.g = g;
+      if (site_) {
+        site_.en.g = g;
+        portEnds.push(site_);
+      } else ends.push(en0);
     }
   }
   const add = job => {
@@ -183969,6 +184777,11 @@ function fitPortEnd(en, q, sleeveFor) {
   if (!w || !w.th || !w.a) return null; // the host of a wall fixture is a wall (it has thickness and an axis)
   const wi = wallInfo(w);
   const off = dot(sub({ x: P[0], y: P[1] }, w.a), wi.n);
+  // a riser that goes inside the wall: the elbow and its sleeve stand where the pipe ends in the wall (pipe-inwall.js)
+  const run = pwRuns(en.e).find(x => x.i === en.i && x.inWall);
+  const Pw = run
+    ? [P[0] + run.host.n.x * (run.ax + run.host.off), P[1] + run.host.n.y * (run.ax + run.host.off), P[2]]
+    : P;
   if (Math.abs(off) < w.th / 2 - 5 || Math.abs(off) > w.th / 2 + 40) return null;
   const room = [wi.n.x * Math.sign(off), wi.n.y * Math.sign(off), 0];
   if (Math.abs(fv.dot(en.dir, room)) > 0.2) return null;
@@ -183980,13 +184793,13 @@ function fitPortEnd(en, q, sleeveFor) {
     fitFind('walle', x => x.meta.d[0] === en.d && x.meta.thr === thr) || fitFind('walle', x => x.meta.d[0] === en.d);
   if (!m) return null;
   const ia = fitPipePort(m, 'a');
-  const sl = sleeveFor(en.e, P, en.dir, ia.stop);
+  const sl = sleeveFor(en.e, Pw, en.dir, ia.stop);
   if (!sl) return null;
   return {
     kind: own ? 'wallown' : 'wall',
     m,
-    P,
-    xf: fitXf(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, room),
+    P: Pw,
+    xf: fitXf(Pw, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, room),
     sleeves: [sl],
     trims: [{ id: en.e.id, i: en.i, t: ia.stop }],
     cuts: [],
@@ -183999,6 +184812,13 @@ function fitPortDir(f, dir) {
     t = LP(f, dir[0], dir[1]);
   return fvN([t.x - o.x, t.y - o.y, dir[2] || 0]);
 }
+/** The 3D point of the end of the pipe where the riser runs in the wall (pwRuns: the end is shifted into the wall by the depth of the axis), else the end itself. */
+function fitInWallEnd(en) {
+  const r = pwRuns(en.e).find(x => x.inWall && x.i === en.i);
+  if (!r) return en.p;
+  const k = r.ax + r.host.off;
+  return [en.p[0] + r.host.n.x * k, en.p[1] + r.host.n.y * k, en.p[2]];
+}
 /**
  * A pipe end at a port of a fixture whose direction differs by ~90° from the direction of the pipe (the inlet of a cistern at the side, a pipe from below):
  * the TECE wall elbow with the thread ½″ / ¾″ stands on the end, its thread looks at the fixture, the pipe is cut at the stop; the press sleeve and the
@@ -184007,18 +184827,24 @@ function fitPortDir(f, dir) {
 function fitPortElbow(en, q, qd, sleeveFor) {
   if (Math.abs(fv.dot(en.dir, qd)) > 0.2) return null;
   const thr = q.thr || (/¾/.test(q.n || '') ? '3/4' : '1/2');
-  const m =
-    fitFind('walle', x => x.meta.d[0] === en.d && x.meta.thr === thr) || fitFind('walle', x => x.meta.d[0] === en.d);
+  // the wall elbow (with the lugs) only where the port is on a wall (a riser to it runs in / along the wall); a port of a cistern, a boiler, a module in the room gets the threaded elbow with
+  // a female thread (elbowf 768016 / 768020 / 768025: the inlets are male threads), without fixing
+  const onWall = pwRuns(en.e).some(r => r.i === en.i);
+  const pick = k =>
+    fitFind(k, x => x.meta.d[0] === en.d && x.meta.thr === thr) || fitFind(k, x => x.meta.d[0] === en.d);
+  const m = (onWall ? pick('walle') : pick('elbowf') || pick('walle')) || pick('walle');
   if (!m) return null;
   const ia = fitPipePort(m, 'a');
-  const sl = sleeveFor(en.e, en.p, en.dir, ia.stop);
+  // a riser in the wall (pipe-inwall.js) ends inside the wall: the elbow stands at the real end of the pipe, its thread (the end piece to the port) looks at the fixture
+  const P = fitInWallEnd(en);
+  const sl = sleeveFor(en.e, P, en.dir, ia.stop);
   if (!sl) return null;
   const toFix = [-qd[0], -qd[1], -qd[2]];
   return {
-    kind: 'wall',
+    kind: m.meta.fit === 'walle' ? 'wall' : 'thrd',
     m,
-    P: en.p,
-    xf: fitXf(en.p, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, toFix),
+    P,
+    xf: fitXf(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, toFix),
     sleeves: [sl],
     trims: [{ id: en.e.id, i: en.i, t: ia.stop }],
     cuts: [],
@@ -184031,16 +184857,51 @@ function fitPortElbow(en, q, qd, sleeveFor) {
  */
 function fitPortStub(e, i) {
   if (fitEligible(e) || pkind(e) !== 'water' || !e.pts || e.pts.length < 2) return null;
-  const k = i === 0 ? 0 : 1,
-    en = fitEnds(e)[k];
-  const q = portAt(pipeEnds(e)[k].p, 30, (PSYS[e.sys] || {}).g);
+  const k = i === 0 ? 0 : 1;
+  let en = fitEnds(e)[k];
+  const q = portAt(fitPlanPt(e, en.i, en.p[2]), 30, (PSYS[e.sys] || {}).g);
   if (!q || !q.fix || !q.dir) return null;
-  if (typeof q.z === 'number' && Math.abs(q.z - en.p[2]) > 80) return null;
+  const st = fitPortSite(en, q);
+  if (!st) return null;
+  en = st.en;
   const K = FIXK[q.fix.kind] || {};
   if (K.fitOwn || K.src || q.fix.kind === 'manifold') return null;
   const qd = fitPortDir(q.fix, q.dir);
   if (Math.abs(fv.dot(en.dir, qd)) > 0.2) return null;
-  return { P: en.p, toFix: [-qd[0], -qd[1], -qd[2]], thr: q.thr || (/¾/.test(q.n || '') ? '3/4' : '1/2'), d: e.d };
+  return {
+    P: fitInWallEnd(en),
+    toFix: [-qd[0], -qd[1], -qd[2]],
+    thr: q.thr || (/¾/.test(q.n || '') ? '3/4' : '1/2'),
+    d: e.d
+  };
+}
+/**
+ * Remarks about the ends of a pipe at the cistern inlet of an installation (the port with a direction, kind wcinst) that got no angle fitting: [{ msg, p }].
+ * The pipe goes along the inlet (straight) or at a slant, or the library has no wall elbow for the size; a pipe that only stands under the inlet in the plan is lifted
+ * to it (fitLiftEnd) and gets the elbow, so there is no remark.
+ */
+function fitPortIssues(e) {
+  const out = [];
+  if (!e.pts || e.pts.length < 2 || pkind(e) !== 'water') return out;
+  const g = (PSYS[e.sys] || {}).g;
+  for (const en0 of fitEnds(e)) {
+    const q = portAt(fitPlanPt(e, en0.i, en0.p[2]), 30, g);
+    if (!q || !q.fix || q.fix.kind !== 'wcinst' || !q.dir) continue;
+    const st = fitPortSite(en0, q);
+    if (!st) continue;
+    const dot_ = fv.dot(st.en.dir, fitPortDir(q.fix, q.dir));
+    const has = fitEligible(e) ? !!fitEndJob(e, en0.i) : !!fitPortStub(e, en0.i === 0 ? 0 : 1);
+    if (has) continue;
+    let why = '';
+    if (Math.abs(dot_) > 0.94)
+      why = 'труба идёт вдоль входа (прямо) — подведите её к входу под 90° (снизу или сбоку), и встанет угловой фитинг';
+    else if (Math.abs(dot_) > 0.2)
+      why = `труба подходит к входу под углом ${Math.round((Math.acos(Math.min(1, Math.abs(dot_))) * 180) / Math.PI)}°, а не под 90°`;
+    else if (fitEligible(e) && (fitIndex().walle || []).length + (fitIndex().elbowf || []).length)
+      why = `в библиотеке нет уголка TECE для Ø${e.d} (${e.mat}) — возьмите Ø16–25 или PPR с угольником`;
+    if (why) out.push({ msg: `Подвод к бачку без углового фитинга — ${why}.`, p: e.pts[en0.i] });
+  }
+  return out;
 }
 /** Part of the 3D key of a pipe: the PPR elbows at its ends (see fitPortStub). */
 const fitStubKey = e =>
@@ -184380,6 +185241,7 @@ function fitFixKey(e) {
 
 
 
+
 const PW_MAT_N = { aer: 'газобетон', brick: 'кирпич', block: 'блоки', conc: 'монолит ЖБ', pgp: 'ПГП' };
 const PW_BAR_N = {
   pn: 'Профиль ПН 28/27 (закладная под водорозетки)',
@@ -184388,6 +185250,7 @@ const PW_BAR_N = {
 };
 const PW_FADE = 200; // the length along the pipe over which the shift into the wall fades out, mm
 const PW_HOLE = 50; // the cut in the board for a wall outlet, mm
+const PW_INSIDE = 8; // a port deeper than this under the face of the wall counts as inside the wall, mm
 /** Rounds a size up to a multiple of 5 mm (the chase is called 40×40, not 36×36). */
 const pwUp5 = v => Math.ceil(v / 5 - 1e-9) * 5;
 const pwMemo = new WeakMap();
@@ -184430,6 +185293,8 @@ function pwHost(E, walls) {
     const q = segPt(w.a, w.b, E);
     const dd = Math.abs(dist(q, E) - w.th / 2);
     const t = dot(sub(E, w.a), wi.u);
+    // a port inside the body of the wall (the inlet of an installation in the frame cavity) is already in the wall: nothing to move
+    if (dist(q, E) < w.th / 2 - PW_INSIDE) continue;
     if (dd < bd && t > -w.th && t < wi.L + w.th) {
       bd = dd;
       bo = dist(q, E) - w.th / 2;
@@ -184464,12 +185329,16 @@ function pwRuns(e) {
       if (!q || !q.fix || q.fix.kind === 'manifold') continue;
       // the bottom of the riser: the explicit vertical piece at the end (same plan point) or the end itself
       let zlo = zs[en.i],
+        zhi = zs[en.i],
         k = en.i;
       const st = en.i === 0 ? 1 : -1;
       while (k + st >= 0 && k + st < e.pts.length && dist(e.pts[k + st], en.p) < 2) {
         k += st;
         zlo = Math.min(zlo, zs[k]);
+        zhi = Math.max(zhi, zs[k]);
       }
+      // a vertical pipe has both ends over the port: only its upper end is the top of the riser (the lower one would move the whole pipe into the wall twice)
+      if (zhi > zs[en.i] + 1) continue;
       const zTop = Math.max(q.z, zs[en.i]);
       if (zTop - zlo < 150) continue;
       walls = walls || query('wall').filter(visible);
@@ -184485,6 +185354,8 @@ function pwRuns(e) {
         const s = pwSide(host.w, host.sd);
         ax = s.fin + s.sheets + od / 2 + 10;
       }
+      // an outlet of the wall (bar / bare): the pipe enters the elbow that is sunk by its length behind the finished face (wall-valve.js)
+      if (q.fix.kind === 'wout' && (q.fix.cfg || {}).mode !== 'mod') ax = Math.max(WV_ELB - host.off, od / 2 + 2);
       runs.push({
         i: en.i,
         E: en.p,
@@ -185347,13 +186218,26 @@ function sagHose(mb, A, B, o = {}) {
   return pts;
 }
 /** The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z (legs 40 mm apart, 36 mm long). */
-function uHook(mb, x, y, z, col = '#e4e7ea') {
+function uHook(mb, x, y, z, col = '#e4e7ea', alongY = false) {
   const a = [];
+  const at = (u, w) => (alongY ? [x, y + u, w] : [x + u, y, w]);
   for (let k = 0; k <= 10; k++) {
     const t = (k / 10) * Math.PI;
-    a.push([x + Math.cos(t) * 20, y, z + Math.sin(t) * 20]);
+    a.push(at(Math.cos(t) * 20, z + Math.sin(t) * 20));
   }
-  mb.sweep([[x + 20, y, z - 36], ...a, [x - 20, y, z - 36]], 3.2, col, 8);
+  mb.sweep([at(20, z - 36), ...a, at(-20, z - 36)], 3.2, col, 8);
+}
+/** A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smooth rubber one; pts — the axis, r — outer radius. */
+function hoseSweep(mb, pts, r, col, rib = false) {
+  mb.smooth(true);
+  if (rib) {
+    mb.lod('f');
+    mb.sweep(pts, r * 0.94, col, 14);
+    mb.lod('n');
+    ribSweep(mb, pts, r, r * 0.12, r * 0.55, col, 14);
+    mb.lod('');
+  } else mb.sweep(pts, r, col, 12);
+  mb.smooth(false);
 }
 
 // ===== blocks/plumbing/sewer-fit.js =====
@@ -187153,6 +188037,62 @@ function teceModuleAt(L) {
   return null;
 }
 
+// ===== blocks/plumbing/wall-valve.js =====
+/**
+ * blocks/plumbing/wall-valve
+ *
+ * The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the plane where the thread
+ * of a wall elbow ends and where the rosette of an angle valve Schell sits against the wall; the elbow itself and its mounting bar are sunk into the wall behind this plane (WV_ELB).
+ * Used by the wall outlet (water-outlet.js) and by the taps of the washing machines (appliances.js): the valve stands on the finished face, its hand wheel outside, its outlet (¾″
+ * union under the hose) looks down — the hoses end exactly there (wvOut).
+ */
+
+
+
+
+
+
+/** The distance from the axis of the pipe in a wall elbow to the end of its thread, mm: the elbow stands this deep behind the finished face. */
+const WV_ELB = 27;
+/** The outlet (¾″ thread) of the angle valve relative to its rosette point: 40 mm out of the wall, 27 mm lower (the model Schell Comfort: `out` at [27, 0, 40], the branch looks down). */
+const WV_OUT = [0, 40, -27];
+const wvMemo = new WeakMap();
+
+/** The finish in front of the structural face of the host wall at the height z of the fixture e (mm; 0 without a host): where the finished face stands, measured from the face. */
+function wvFace(e, z) {
+  const key = [documentState.docVer, e.p.x, e.p.y, e.host, e.rot || 0, Math.round(z)].join('|');
+  const m = wvMemo.get(e);
+  if (m && m.key === key) return m.v;
+  let v = 0;
+  try {
+    v = Math.max(0, wallFinishAt(e, z) || 0);
+  } catch (err) {
+    console.error('wvFace', err);
+  }
+  wvMemo.set(e, { key, v });
+  return v;
+}
+/** The hose outlet of the angle valve whose rosette stands at P = [x, y, z] (the local frame of a fixture): [x, y, z]. */
+const wvOut = P => [P[0] + WV_OUT[0], P[1] + WV_OUT[1], P[2] + WV_OUT[2]];
+/**
+ * Puts the angle valve Schell (the library model of the article art, or a simple body until it is loaded) with its rosette on the point P = [x, y, z]: the axis goes out of the wall (+y),
+ * the outlet looks down. Returns the outlet point (wvOut).
+ */
+function wvValve(mb, art, P) {
+  const M = art ? libModel('tece-' + art) : null;
+  if (M) {
+    libModelPut(mb, M, ['body'], fitXf(P, [0, 0, 0], [0, 0, 1], [1, 0, 0], [0, 1, 0], [0, 0, -1]));
+    return wvOut(P);
+  }
+  const [x, y, z] = P;
+  mb.tag('Угловой вентиль Schell');
+  mb.tube([x, y, z], [x, y + 6, z], 27, '#f2f3f4', 20);
+  mb.tube([x, y, z], [x, y + 40, z], 10, CHR, 12);
+  mb.tube([x, y + 40, z], [x, y + 40, z - 40], 9, CHR, 12);
+  mb.tube([x, y + 55, z], [x, y + 80, z], 13, '#f2f3f4', 12);
+  return wvOut(P);
+}
+
 // ===== blocks/plumbing/water-gen.js =====
 /**
  * blocks/plumbing/water-gen
@@ -187698,13 +188638,15 @@ function woutGeo(e) {
   const ppr = c.pipe === 'ppr';
   const d = ppr ? (+c.d === 25 ? 25 : 20) : +c.d === 20 ? 20 : 16;
   const h = +c.h > 0 ? +c.h : U.h;
+  const fin = mode === 'mod' ? 0 : wvFace(e, h);
   const off = mode === 'mod' ? Math.max(0, +c.off || 150) : 0;
   let outs;
   if (mode === 'mod' && c.use === 'wc' && mi) {
     const q = (mi.ports || []).find(p => p.id === 'inlet');
     outs = [{ s: 'hvs', x: q ? -Math.abs(q.p[0]) : -235, y: q ? off + q.p[1] : off + 80, z: q ? q.p[2] : 1020 }];
   } else {
-    const y = mode === 'mod' ? off + WOUT_WY : WOUT_WY;
+    // bar / bare: the port stands on the finished face (the end of the thread of the elbow sunk into the wall); in a module — as the module outlets
+    const y = mode === 'mod' ? off + WOUT_WY : fin;
     outs = (sys === 'hg' ? [-pitch / 2, pitch / 2] : [0]).map((x, i) => ({
       s: sys === 'g' ? 'gvs' : sys === 'h' ? 'hvs' : i ? 'gvs' : 'hvs',
       x,
@@ -187732,7 +188674,7 @@ function woutGeo(e) {
     }
   } else if (sd) sew = { x: 0, y: WOUT_SEWY, z: h - (+c.sewDz > 0 ? +c.sewDz : 450), d: sd, dir: [0, 1, 0] };
   const vart = c.vart && c.vart !== 'auto' ? c.vart : U.vart;
-  return { c, U, mode, mod, mi, sys, pitch, ppr, d, h, off, outs, sew, valve: !!c.valve && mode !== 'mod', vart };
+  return { c, U, mode, mod, mi, sys, pitch, ppr, d, h, off, fin, outs, sew, valve: !!c.valve && mode !== 'mod', vart };
 }
 /** The record of the walle elbow for the pipe Ø d, thread ½″ (null until the library is known). */
 const woutElbowRec = d => fitFind('walle', x => x.meta.d[0] === d && x.meta.thr === '1/2');
@@ -187807,7 +188749,7 @@ FIXK.wout = {
     const ok = ids.map(i => !!libModel(i));
     const el = woutElbowRec(g.d),
       pl = woutPlateRec();
-    return [g.c, ok, !!el && !!libModel(el.id), !!pl && !!libModel(pl.id)];
+    return [g.c, ok, !!el && !!libModel(el.id), !!pl && !!libModel(pl.id), g.fin];
   },
   build(mb, e) {
     const g = woutGeo(e);
@@ -187922,8 +188864,9 @@ function woutSummary(g) {
   if (g.valve) parts.push('угловые вентили Schell ' + g.vart);
   return parts.join('; ');
 }
-/** The elbow of one outlet: the TECE wall elbow (PEX) or the parametric one (PPR / models not loaded); the pipe comes from below. */
-function woutElbow(mb, g, o) {
+/** The elbow of one outlet: the TECE wall elbow (PEX) or the parametric one (PPR / models not loaded); the pipe comes from below. A bar / bare outlet sinks it into the wall: the end of its thread is on the port (the finished face). */
+function woutElbow(mb, g, o0) {
+  const o = g.mode === 'mod' ? o0 : { ...o0, y: o0.y - WV_ELB };
   const rec = woutPex(g) ? woutElbowRec(g.d) : null,
     M = rec ? libModel(rec.id) : null;
   if (rec && M) {
@@ -187939,9 +188882,10 @@ function woutElbow(mb, g, o) {
     col = g.ppr ? WOUT_PPR : WOUT_BRASS;
   mb.tag(g.ppr ? `Уголок PPR Ø${g.d} × ½″ (водорозетка)` : 'Уголок для PEX с настенным креплением');
   mb.tube([o.x, o.y, o.z - 60], [o.x, o.y, o.z], r, col, 12);
-  mb.tube([o.x, o.y, o.z], [o.x, o.y + 28, o.z], r, col, 12);
+  const th = g.mode === 'mod' ? 28 : WV_ELB - 14; // the body of the elbow, then the thread to the end
+  mb.tube([o.x, o.y, o.z], [o.x, o.y + th, o.z], r, col, 12);
   mb.tag('Резьба ½″ (латунь)');
-  mb.tube([o.x, o.y + 28, o.z], [o.x, o.y + 46, o.z], 11, WOUT_BRASS, 12);
+  mb.tube([o.x, o.y + th, o.z], [o.x, o.y + th + 18, o.z], 11, WOUT_BRASS, 12);
   mb.tag('Маркировка системы');
   mb.tube([o.x, o.y, o.z - 70], [o.x, o.y, o.z - 60], r + 0.5, (PSYS[o.s] || PSYS.hvs).col, 12);
 }
@@ -187950,7 +188894,7 @@ function woutBuildBar(mb, g) {
   const pl = woutPlateRec(),
     P = pl && g.outs.length === 2 && g.pitch === 150 && woutPex(g) ? libModel(pl.id) : null;
   if (P) {
-    libModelPut(mb, P, ['body'], (a, b, c) => [a, b + WOUT_WY - 15, c + g.h - 20]);
+    libModelPut(mb, P, ['body'], (a, b, c) => [a, b + g.fin - WV_ELB - 15, c + g.h - 20]);
     return;
   }
   const xs = g.outs.map(o => o.x),
@@ -187969,18 +188913,9 @@ function woutStub(mb, s) {
   mb.tag('Раструб');
   mb.tube([s.x, s.y - 30, s.z], [s.x, s.y, s.z], s.d / 2 + 5, WOUT_PP, 16);
 }
-/** The angle valve Schell on an outlet: the model of the library (its axis along the room) or a simple body. */
+/** The angle valve Schell on an outlet: the rosette against the finished face (the stop of the thread), the hand wheel outside, the hose outlet looks down (wvValve). */
 function woutValve(mb, g, o) {
-  const M = libModel(woutId(g.vart));
-  const y = o.y + 47; // the thread end of the elbow
-  if (M) {
-    libModelPut(mb, M, ['body'], fitXf([o.x, y, o.z], [0, 0, 0], [0, 0, 1], [1, 0, 0], [0, 1, 0], [0, 0, -1]));
-    return;
-  }
-  mb.tag('Угловой вентиль Schell');
-  mb.tube([o.x, y, o.z], [o.x, y + 50, o.z], 10, CHR, 12);
-  mb.tube([o.x, y + 45, o.z], [o.x, y + 45, o.z - 26], 8, CHR, 12);
-  mb.tube([o.x, y + 48, o.z], [o.x, y + 70, o.z], 13, '#f2f3f4', 12);
+  wvValve(mb, g.vart, [o.x, o.y, o.z]);
 }
 /** The module of the TECEprofil version: the frame (and its kit parts), the other kit, the fitting plate with the elbows, the WC module with its parts. */
 function woutBuildMod(mb, g) {
@@ -188063,6 +188998,34 @@ function woutFeeds(e, q) {
       if ((PSYS[p.s] || {}).g === gq && dist(p.p, q.p) <= 300 && Math.abs((p.z || 0) - (q.z || 0)) <= 400) return true;
   }
   return false;
+}
+/**
+ * The hose outlet [x, y, z] of the angle valve of an outlet of the wall (with the valve on) that serves the port q of the appliance e ({ s (system), x, z } in the local frame of e), in the local
+ * frame of e; null when no such outlet stands within 300 mm of the port. The hose of the machine ends there (appliances.js), not at the bar or at the elbow.
+ */
+function woutValveFor(e, q) {
+  const gq = (PSYS[q.s] || {}).g;
+  const s = devS(e),
+    f = devF(e);
+  let best = null,
+    bd = 300;
+  for (const w of S.ents) {
+    if (w.type !== 'fix' || w.kind !== 'wout' || w === e) continue;
+    const g = woutGeo(w);
+    if (!g.valve) continue;
+    for (const o of g.outs) {
+      if ((PSYS[o.s] || {}).g !== gq) continue;
+      const W = LP(w, o.x, o.y),
+        d = sub(W, e.p);
+      const P = [dot(d, s), dot(d, f), (w.z || 0) + o.z - (e.z || 0)];
+      const dd = Math.hypot(P[0] - q.x, P[2] - q.z);
+      if (dd < bd && Math.abs(P[1]) < 300) {
+        bd = dd;
+        best = wvOut(P);
+      }
+    }
+  }
+  return best;
 }
 const WOUT_OF = { sink: 'basin', ksink: 'sink', washer: 'washer' };
 /** True when a button «+ Вывод со стены» is offered for the appliance e: a sink, a kitchen sink, a washer that takes water (not a dryer). */
