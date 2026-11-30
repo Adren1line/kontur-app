@@ -19,7 +19,7 @@ import { blkBoxes3D, blkMeshes } from '../blocks/electrical/index.js';
 import { devF, devS } from '../blocks/routing/index.js';
 import { cR, esc, openGroups, openWindow, xBindForm } from '../blocks/uikit/index.js';
 import { hexA } from '../blocks/view2d/index.js';
-import { build3, disposeObj, meshGroup } from '../blocks/view3d/index.js';
+import { build3, disposeObj, glCreate, meshGroup } from '../blocks/view3d/index.js';
 import { $, D2R, HAS3 } from '../core/env.js';
 import { fmt, mul } from '../core/geom.js';
 import { changed, pushUndo } from '../core/history.js';
@@ -132,8 +132,26 @@ export function openObj(e) {
 function odInit() {
   if (OD.inited || !HAS3() || !THREE.OrbitControls) return;
   const host = $('#od3');
-  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const r = glCreate(
+    'object',
+    { antialias: true, alpha: true },
+    {
+      onRelease: () => {
+        // the window is closed for long: the context is given back, the next opening builds a new one
+        if (OD.ro) OD.ro.disconnect();
+        OD.ro = null;
+        OD.inited = false;
+        OD.r = null;
+        if (OD.obj) {
+          OD.scene.remove(OD.obj);
+          disposeObj(OD.obj);
+        }
+        OD.obj = null;
+      },
+      onRestored: () => odRender()
+    }
+  );
+  if (!r) return;
   r.outputEncoding = THREE.sRGBEncoding;
   host.appendChild(r.domElement);
   const scene = new THREE.Scene();
@@ -147,7 +165,7 @@ function odInit() {
   ctl.screenSpacePanning = true;
   ctl.addEventListener('change', odRender);
   Object.assign(OD, { inited: true, r, scene, cam, ctl, host });
-  new ResizeObserver(() => {
+  OD.ro = new ResizeObserver(() => {
     const w = host.clientWidth,
       h = host.clientHeight;
     if (!w || !h) return;

@@ -10,8 +10,8 @@
 |---|---|---|---|
 | 10 | (встроена) | src/blocks/view2d/render.js:2326 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:490 | shell |
-| 30 | (встроена) | src/blocks/checks/validation.js:153 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1221 | view3d |
+| 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
+| 40 | (встроена) | src/blocks/view3d/build.js:1224 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 
 ## guardChange
@@ -29,7 +29,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 5 | (встроена) | src/blocks/building/walls/walls.js:1431 | building |
-| 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:145) | src/blocks/checks/validation.js:154 | checks |
+| 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 
 ## afterRestore
 
@@ -60,24 +60,27 @@
 |---|---|---|---|---|
 | `uiHooks.afterEdit` | autoJoinAfterEdit (src/blocks/building/walls/wall-autojoin.js:93) | src/blocks/building/walls/wall-autojoin.js:117 | building | model 1, shell 1 |
 | `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1075 | views | model 1 |
-| `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:642) | src/blocks/views/ar/ar.js:658 | views | views 1 |
-| `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:323) | src/blocks/views/ar/ar.js:1643 | views | views 1 |
+| `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:680) | src/blocks/views/ar/ar.js:696 | views | views 1 |
+| `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:348) | src/blocks/views/ar/ar.js:1683 | views | views 1 |
 | `uiHooks.arNoteForm` | (встроена) | src/blocks/views/ar/ar-notes.js:132 | views | views 1 |
 | `uiHooks.arNotesPanel` | (встроена) | src/blocks/views/ar/ar-notes.js:103 | views | views 2 |
 | `uiHooks.arPanelChange` | (встроена) | src/blocks/views/ar/ar-notes.js:146 | views | views 1 |
 | `uiHooks.arPanelClick` | (встроена) | src/blocks/views/ar/ar-notes.js:151 | views | views 1 |
 | `uiHooks.arPins` | (встроена) | src/blocks/views/ar/ar-notes.js:182 | views | views 1 |
-| `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1634 | views | views 1 |
-| `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1644 | views | shell 1 |
-| `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1639 | views | views 1 |
+| `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1674 | views | views 1 |
+| `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1684 | views | shell 1 |
+| `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1679 | views | views 1 |
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:118) | src/ui/layout.js:128 | shell | shell 1 |
 | `uiHooks.dimStyle` | openDimStyle (src/blocks/views/sheet-ui.js:1985) | src/blocks/views/sheet-ui.js:2034 | views | shell 2 |
 | `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:415 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:93) | src/ui/layout.js:110 | shell | view2d 1 |
-| `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:35) | src/blocks/view3d/flow-fx.js:359 | view3d | view3d 1 |
-| `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:245 | view3d | view3d 1 |
-| `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:272) | src/blocks/view3d/flow-fx.js:360 | view3d | view3d 1 |
-| `uiHooks.flowPathOf` | flowPathOf (src/blocks/routing/flow-path.js:30) | src/blocks/routing/flow-path.js:47 | routing | view3d 1, views 1 |
+| `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:57) | src/blocks/view3d/flow-fx.js:736 | view3d | view3d 1 |
+| `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:445 | view3d | view3d 1 |
+| `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:472) | src/blocks/view3d/flow-fx.js:737 | view3d | view3d 1 |
+| `uiHooks.flowInfoOf` | flowInfoOf (src/blocks/routing/flow-path.js:63) | src/blocks/routing/flow-path.js:80 | routing | view3d 1, views 1 |
+| `uiHooks.flowPathOf` | flowPathOf (src/blocks/routing/flow-path.js:36) | src/blocks/routing/flow-path.js:53 | routing | view3d 1, views 1 |
+| `uiHooks.issuesFresh` | issuesFresh (src/blocks/checks/validation.js:106) | src/blocks/checks/validation.js:111 | checks | view3d 1 |
+| `uiHooks.issuesNow` | issuesNow (src/blocks/checks/validation.js:102) | src/blocks/checks/validation.js:110 | checks | view3d 1 |
 | `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:59 | building | model 1 |
 | `uiHooks.layerChip` | renderLayerChip (src/ui/layout.js:37) | src/ui/layout.js:57 | shell | shell 1 |
 | `uiHooks.log` | log (src/blocks/uikit/messages.js:11) | src/ui/command-line.js:235 | shell | model 1, view2d 1, view3d 1 |
@@ -96,7 +99,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:604 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:614 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -113,6 +116,7 @@
 | `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:196) | src/blocks/drafting/stages.js:319 | drafting | shell 1 |
 | `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:70 | shell | model 1 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
+| `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
 | `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:789 | views | drafting 1, views 1 |
 | `uiHooks.vpActive` | (встроена) | src/blocks/views/sheet-win.js:282 | views | shell 1 |

@@ -136,7 +136,7 @@
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 10 / 21 | ок |
 | io | 2 | 1 / 1 | мимо depends |
-| routing | 2 | 11 / 23 | ок |
+| routing | 2 | 11 / 25 | ок |
 | spec | 2 | 1 / 1 | ок |
 | uikit | 2 | 13 / 30 | ок |
 | view2d | 2 | 5 / 14 | ок |
@@ -190,7 +190,7 @@
 | `src/blocks/plumbing/pipe-bend.js` | 430 | Bend plan of the PE-Xc (and multilayer) pipes with the turns mode «auto»: every turn is a circular arc of the largest radius that fits, or a 90° elbow where th… |
 | `src/blocks/plumbing/pipe-bundles.js` | 306 | Pipes running side by side on one level are fastened by modular (stackable) clips: each pipe sits in its own module, the modules lock into each other along the… |
 | `src/blocks/plumbing/pipe-fit.js` | 837 | TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t… |
-| `src/blocks/plumbing/pipe-flow.js` | 124 | Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии |
+| `src/blocks/plumbing/pipe-flow.js` | 168 | Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии |
 | `src/blocks/plumbing/pipe-inwall.js` | 458 | Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by d… |
 | `src/blocks/plumbing/pipe-network.js` | 277 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
 | `src/blocks/plumbing/pipes.js` | 1393 | Pipes: systems, materials, catalogue fittings, the pipe element type |
@@ -206,7 +206,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 36 модулей, 24144 строк.
+Итого: 36 модулей, 24188 строк.
 <!-- auto:end -->
 
 ## Инварианты

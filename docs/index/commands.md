@@ -4,10 +4,10 @@
 
 | Команда | Псевдонимы | id | Название | Палитра: раздел → группа → «подпись» | Конструктор | Объявление | Блок | Регистрация |
 |---|---|---|---|---|---|---|---|---|
-| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1023 | view3d | src/blocks/commands/commands.js:1723 |
+| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1026 | view3d | src/blocks/commands/commands.js:1723 |
 | `3D-КУБ` | vbox, куб, 3dкуб | vbox | 3D-вид в кубе сечения + составные части объекта | Виды → 3D и инженерные → «3D-куб» | `mkVbox` | src/blocks/views/view3-entities.js:187 | views | src/blocks/views/view3-entities.js:358 |
-| `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:361 | views | src/blocks/views/ar/ar.js:1665 |
-| `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:103 | views | src/blocks/views/ar/ar.js:1660 |
+| `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:393 | views | src/blocks/views/ar/ar.js:1706 |
+| `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:107 | views | src/blocks/views/ar/ar.js:1701 |
 | `АДАПТЕР` | адаптер, пленум, камера, щелевая, plenum | plenum | Адаптер решётки со щелевой решёткой | Климат → Оборудование → «Адаптер» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/air-units.js:2682 |
 | `АДАПТЕРФЛАНЕЦ` | адаптерфланец, фланецпатрубка, rectflange | rflg | Адаптер-фланец патрубка машины | Климат → Прямоугольные детали → «Адаптер-фланец» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/rect-parts.js:54 |
 | `БОЙЛЕР` | boiler, бойлер, водонагреватель, накопительный | boiler | Водонагреватель накопительный: объём → размеры, группа безопасности | Сантехника → Оборудование → «Бойлер» | `mkFix()` | src/blocks/commands/element-commands.js:1149 | plumbing | src/blocks/plumbing/appliances.js:1038 |
@@ -17,7 +17,7 @@
 | `ВИД3DЛИСТ` | вид3d, 3dлист | sh3d | 3D-вид / разрез на лист | Листы → На лист → «3D-вид» | `mkVpRect()` | src/blocks/views/sheet-ui.js:1252 | views | src/blocks/views/sheet-ui.js:1306 |
 | `ВИДКОНТУР` | видконтур, vpclip, контурвида | shclip | Контур вида: окно сложной формы по замкнутой полилинии листа или по точкам | Листы → На лист → «Контур» | `log()` | src/blocks/uikit/messages.js:11 | views | src/blocks/views/sheet-win-ui.js:199 |
 | `ВИДЛИСТ` | видлист, mview, видовой | shvp | План на лист (рамкой) | Листы → На лист → «План» | `mkVpRect()` | src/blocks/views/sheet-ui.js:1252 | views | src/blocks/views/sheet-ui.js:1296 |
-| `ВИДЫ` | views, виды | views | Менеджер проектных видов | Виды → Все виды → «Все виды» | `openViews()` | src/blocks/views/views.js:68 | views | src/blocks/views/views.js:1002 |
+| `ВИДЫ` | views, виды | views | Менеджер проектных видов | Виды → Все виды → «Все виды» | `openViews()` | src/blocks/views/views.js:71 | views | src/blocks/views/views.js:1016 |
 | `ВИТРАЖ` | vitrage, curtainwall, витраж | vitrage | Витраж алюминиевый | Архитектура → Стены и проёмы → «Витраж» | `mkOpening()` | src/blocks/commands/commands.js:1401 | commands | src/blocks/commands/commands.js:1708 |
 | `ВОДОСНАБЖЕНИЕ` | watergen, водоснабжение, развести воду, развести водоснабжение | watergen | Развести водоснабжение: линии ХВС и ГВС от коллектора к каждому прибору в полу, в обход стен, приборов и мебели, рядом идущие — в общих коридорах | Сантехника → Трубы → «Водоснабжение авто» | `waterGenCmd()` | src/blocks/plumbing/water-gen.js:469 | plumbing | src/blocks/plumbing/water-gen.js:483 |
 | `ВОЗДУХОВОД` | du, duct, возд, воздуховод | duct | Воздуховод | Климат → Вентиляция → «Воздуховод» | `mkDuct` | src/blocks/commands/commands.js:1109 | commands | src/blocks/commands/commands.js:1761 |
@@ -39,7 +39,7 @@
 | `ИНСТАЛЛЯЦИЯ` | inst, инсталляция, каркас | inst | Инсталляция для подвесного унитаза: рама, бачок, клавиша | Сантехника → Закладная → «Инсталляция» | `mkFix()` | src/blocks/commands/element-commands.js:1149 | plumbing | src/blocks/plumbing/risers.js:446 |
 | `КАНАЛИЗАЦИЯ` | sewergen, канализация, развести канализацию, автоканализация | sewergen | Развести канализацию: трассы от приборов к стояку с уклоном, поворотами 2×45° и в обход ванн, поддонов и мебели | Сантехника → Трубы → «Канализация авто» | `sewerGenCmd()` | src/blocks/plumbing/sewer-gen.js:608 | plumbing | src/blocks/plumbing/sewer-gen.js:624 |
 | `КАРНИЗ` | curtain, карниз, шторы, гардина | curtain | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро | Интерьер → Отделка → «Карниз» | `mkCurtain` | src/blocks/finishes/curtains.js:739 | finishes | src/blocks/finishes/curtains.js:803 |
-| `КАТАЛОГ` | i, insert, cat, вст, вставить, каталог | catalog | Вставить из каталога | Интерьер → Мебель → «Каталог» | `openCatalog()` | src/ui/catalog.js:73 | shell | src/blocks/commands/commands.js:1715 |
+| `КАТАЛОГ` | i, insert, cat, вст, вставить, каталог | catalog | Вставить из каталога | Интерьер → Мебель → «Каталог» | `openCatalog()` | src/ui/catalog.js:85 | shell | src/blocks/commands/commands.js:1715 |
 | `КОЛЛЕКТОР` | coll, коллектор | coll |  | — | `openMEP()` | src/ui/mep-dialog.js:76 | shell | src/ui/mep-dialog.js:325 |
 | `КОЛОННА` | col, column, кол, колонна | col | Колонна | Конструкции → Несущие → «Колонна» | `mkCol` | src/blocks/commands/element-commands.js:216 | commands | src/blocks/commands/element-commands.js:1460 |
 | `КОНДИЦИОНЕР` | ac, кондиционер, кондей, сплит | ac | Кондиционер | Климат → Кондиционеры → «Кондиционер» | `mkAC` | src/blocks/hvac/air-conditioners.js:1181 | hvac | src/blocks/hvac/air-conditioners.js:1262 |
@@ -84,7 +84,7 @@
 | `ПЕРЕХОДКРУГ` | переходкруг, прямоугольникккругу, rectround | rrc | Переход прямоугольник–круг | Климат → Прямоугольные детали → «Пер. круг» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/rect-parts.js:20 |
 | `ПЕРЕХОДНИК` | переходник, редуктор, reducer | reducer | Переход диаметров | Климат → Детали → «Переход» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/air-units.js:2688 |
 | `ПЕРЕХОДПРЯМ` | переходпрямоугольный, переходпрям, rectreducer | rred | Переход прямоугольный | Климат → Прямоугольные детали → «Пер. прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/rect-parts.js:14 |
-| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1023 | view3d | src/blocks/commands/commands.js:1731 |
+| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1026 | view3d | src/blocks/commands/commands.js:1731 |
 | `ПЛИНИЯ` | pl, pline, пл, плиния, полилиния | pline | Полилиния: отрезки, дуги, скругление | Черчение → Рисование → «Полилиния» | `mkPline` | src/blocks/drafting/polyline.js:162 | drafting | src/blocks/commands/commands.js:1670 |
 | `ПЛИТАПОТОЛКА` | ceilslab, плитапотолка, плита потолка, перекрытие сверху, потолочная плита | ceilslab | Плита потолка над этажом | Архитектура → Этажи и плиты → «Плита потолка» | `mkSlab()` | src/blocks/commands/commands.js:1519 | commands | src/blocks/commands/commands.js:1710 |
 | `ПЛОЩАДЬ` | aa, area, площадь, пл2 | area |  | — | `mkArea` | src/blocks/drafting/inquiry-commands.js:36 | drafting | src/blocks/drafting/inquiry-commands.js:112 |
@@ -137,7 +137,7 @@
 | `СОЕДИНИТЬ` | j, join, соед, соединить | join | Соединить в полилинию | — | `mkJoin` | src/blocks/drafting/modify.js:1158 | drafting | src/blocks/drafting/modify.js:1217 |
 | `СОПРЯЖЕНИЕ` | f, fillet, сопр, сопряжение, скругл | fillet | Сопряжение (скругление) | Черчение → Изменение → «Сопряжение» | `mkFillet()` | src/blocks/drafting/modify.js:775 | drafting | src/blocks/drafting/modify.js:1197 |
 | `СОСТЫКОВАТЬ` | joinwalls, состыковать, стыковка, соединить стены | joinwalls | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) | Архитектура → Стены и проёмы → «Стыковка» | `joinWallsCmd()` | src/blocks/building/walls/wall-autojoin.js:119 | building | src/blocks/building/walls/wall-autojoin.js:130 |
-| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1023 | view3d | src/blocks/commands/commands.js:1739 |
+| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1026 | view3d | src/blocks/commands/commands.js:1739 |
 | `СПЛАЙН` | spl, spline, спл, сплайн | spline | Сплайн | — | `mkSpline` | src/blocks/drafting/draw-commands.js:256 | drafting | src/blocks/drafting/draw-commands.js:552 |
 | `СТАДИЯ` | stage, стадия | stage | Новая стадия черчения: своя видимость, размеры и тексты | — | `stageAdd()` | src/blocks/drafting/stages.js:126 | drafting | src/blocks/drafting/stages.js:428 |
 | `СТЕНА` | wa, wall, ст, стена | wall | Стена | Архитектура → Стены и проёмы → «Стена» | `mkWall` | src/blocks/commands/commands.js:488 | commands | src/blocks/commands/commands.js:1705 |
@@ -153,7 +153,7 @@
 | `ТЕКСТ` | t, dt, text, те, текст | text | Текст | Черчение → Оформление → «Текст» | `mkText` | src/blocks/drafting/text.js:209 | drafting | src/blocks/commands/commands.js:1674 |
 | `ТЕЛЕВИЗОР` | tvset, телевизор, тв | tv | Телевизор и кронштейн | Интерьер → Мебель → «Телевизор» | `mkTV` | src/blocks/furniture/tv.js:304 | furniture | src/blocks/furniture/tv.js:360 |
 | `ТЕЛО` | gb, gbody, гклт, короб, камин, тело, solid | gbody | Тело — сложная геометрия: короб, подиум, ниша, камин (выдавливание, вырезы, материалы) | Конструкции → ГКЛ и тела → «Тело» | `mkGbody` | src/blocks/commands/element-commands.js:439 | commands | src/blocks/commands/element-commands.js:1470 |
-| `ТЕЧЕНИЕ` | flow, течение, поток | flow | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) | — | `flowFxToggle()` | src/blocks/view3d/flow-fx.js:345 | views | src/blocks/views/ar/ar.js:1649 |
+| `ТЕЧЕНИЕ` | flow, течение, поток | flow | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) | — | `flowFxToggle()` | src/blocks/view3d/flow-fx.js:731 | views | src/blocks/views/ar/ar.js:1689 |
 | `ТИПЫ СТЕН` | wt, типы, типстен | walltypes |  | — | `openWT()` | src/ui/wall-types-dialog.js:51 | shell | src/blocks/commands/commands.js:1767 |
 | `ТОЧКА` | po, point, точ, точка | point | Точка | Черчение → Рисование → «Точка» | `mkPoint` | src/blocks/drafting/draw-commands.js:287 | drafting | src/blocks/drafting/draw-commands.js:573 |
 | `ТРАП` | drain, трап, лоток | drain | Трап (Viega, MCH, TECE, точечный) | Сантехника → Канализация → «Трап» | `mkDrain` | src/blocks/plumbing/drains.js:531 | plumbing | src/blocks/plumbing/drains.js:538 |

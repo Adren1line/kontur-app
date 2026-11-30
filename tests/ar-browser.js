@@ -56,7 +56,7 @@ async function open(o = {}) {
   ctxo.deviceScaleFactor = 1;
   const pg = await (await b.newContext(ctxo)).newPage();
   const errs = [];
-  pg.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+  pg.on('pageerror', e => errs.push('PAGEERR ' + e.message + ' ' + (e.stack||'').split('\n').slice(0,4).join(' | ')));
   await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => {
     const m = r.request().url().match(/three@0\.128\.0\/(.*)$/);
     if (m && fs.existsSync(path.join(THREE_DIR, m[1]))) return r.fulfill({ body: fs.readFileSync(path.join(THREE_DIR, m[1])), contentType: 'application/javascript' });

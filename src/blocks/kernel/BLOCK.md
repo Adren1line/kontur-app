@@ -34,7 +34,7 @@
 | `cv` | `src/core/env.js` | shell (5), io (1), view2d (1), views (1) |
 | `D2R` | `src/core/env.js` | building (8), drafting (8), plumbing (5), shell (5), furniture (3), commands (2), electrical (2), hvac (2), io (2), view2d (2), view3d (2), views (2), routing (1), uikit (1) |
 | `DS` | `src/core/env.js` | drafting (4), model (2), views (1) |
-| `HAS3` | `src/core/env.js` | shell (2), views (2), io (1), view3d (1) |
+| `HAS3` | `src/core/env.js` | shell (2), view3d (2), views (2), io (1) |
 | `INPUT` | `src/core/env.js` | view2d (2), model (1), shell (1) |
 | `swapCtx` | `src/core/env.js` | views (2), io (1) |
 | `TAU` | `src/core/env.js` | electrical (8), drafting (7), plumbing (7), building (6), furniture (4), geometry (4), hvac (4), io (2), routing (2), view2d (2), views (2), finishes (1), network (1), shell (1), view3d (1) |

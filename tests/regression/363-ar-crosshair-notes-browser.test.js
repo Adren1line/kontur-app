@@ -75,6 +75,8 @@
       await calibrate();
       // 3) the crosshair on the door
       await aim([0, 0.2, -3]);
+      // the focus follows the crosshair in the animation loop; a frame may lag while the deferred project checks run
+      await pg.waitForFunction(() => { const f = window.__kontur.arState().focus; return !!(f && f.e); }, null, { timeout: 5000 }).catch(() => {});
       const F1 = await pg.evaluate(() => {
         const K = window.__kontur, A = K.arState();
         const e = A.focus && A.focus.e;
@@ -91,6 +93,8 @@
       ok(F2.n === 0, 'the glow goes out when the crosshair leaves: ' + JSON.stringify(F2));
       // 4) «Выбрать» and a tap on the picture
       await aim([0, 0.2, -3]);
+      // the focus follows the crosshair in the animation loop; a frame may lag while the deferred project checks run
+      await pg.waitForFunction(() => { const f = window.__kontur.arState().focus; return !!(f && f.e); }, null, { timeout: 5000 }).catch(() => {});
       await pg.click('.arhover [data-ar="pick"]');
       ok(await pg.evaluate(id => [...window.__kontur.S.sel].join() === String(id), F1.id), 'the button selects the object');
       await pg.evaluate(() => window.__kontur.S.sel.clear());

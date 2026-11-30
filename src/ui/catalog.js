@@ -8,7 +8,7 @@ import { mkInsert, startCmd } from '../blocks/commands/index.js';
 import { pickFile } from '../blocks/io/index.js';
 import { renderSpec } from '../blocks/spec/index.js';
 import { esc, escNum, log, openWindow } from '../blocks/uikit/index.js';
-import { disposeObj, meshGroup, sceneState } from '../blocks/view3d/index.js';
+import { disposeObj, glCreate, glTouch, meshGroup, sceneState } from '../blocks/view3d/index.js';
 import { safeCol } from '../core/doc-sanitize.js';
 import { CATS, S, catColor } from '../core/document.js';
 import { $, D2R, HAS3, cin } from '../core/env.js';
@@ -26,7 +26,18 @@ export function makeThumb(a) {
   if (!HAS3()) return null;
   try {
     if (!TH.r) {
-      TH.r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
+      TH.r = glCreate(
+        'thumb',
+        { antialias: true, preserveDrawingBuffer: true, alpha: true },
+        {
+          idle: 5000,
+          onRelease: () => {
+            TH.r = null;
+          }
+        }
+      );
+      if (!TH.r) return null;
+      TH.r.setPixelRatio(1);
       TH.r.setSize(320, 240, false);
       TH.r.outputEncoding = THREE.sRGBEncoding;
       TH.scene = new THREE.Scene();
@@ -37,6 +48,7 @@ export function makeThumb(a) {
       TH.cam = new THREE.PerspectiveCamera(28, 4 / 3, 1, 1e7);
       TH.cam.up.set(0, 0, 1);
     }
+    glTouch(TH.r);
     const g = meshGroup(a.meshes, { edges: a.tris < 20000 });
     TH.scene.add(g);
     const b = a.bbox,

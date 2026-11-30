@@ -13,9 +13,15 @@ import { V3 } from './scene.js';
 /* 3D surface quality: auto by camera distance, or fixed */
 const TQ_LV = { fast: 1, high: 1.6, max: 2.4 };
 const TQ_N = { auto: 'авто', high: 'высокая', max: 'макс.', fast: 'быстро' };
-function tqWant() {
+/**
+ * The surface quality factor wanted now: fixed by the setting, or by the camera distance in «авто». A phone in «авто»
+ * stays at the lowest level (fewer vertices of every curved part, less memory).
+ * @returns {number} TQK
+ */
+export function tqWant() {
   const m = themeState.UI.tq || 'auto';
   if (TQ_LV[m]) return TQ_LV[m];
+  if (meshState.lite) return 1;
   if (!V3.inited || !V3.cam || !V3.ctl) return 1.6;
   const d = V3.cam.position.distanceTo(V3.ctl.target) / (V3.cam.zoom || 1);
   return d < 2200 ? 2.4 : d < 7500 ? 1.6 : 1;

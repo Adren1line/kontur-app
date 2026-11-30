@@ -23,7 +23,7 @@ floor-outlets.js: напольные выходы — электрические
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/routing/index.js` (52 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 52) используются только внутри блока.
+Точка входа блока — `src/blocks/routing/index.js` (53 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 53) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -32,9 +32,9 @@ floor-outlets.js: напольные выходы — электрические
 | `portHooks` | `src/blocks/routing/asset-ports.js` | heating (1), hvac (1) |
 | `ACL_STD` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `BREAKERS` | `src/blocks/routing/engineering-data.js` | shell (1) |
-| `brkA` | `src/blocks/routing/engineering-data.js` | electrical (1), shell (1), views (1) |
+| `brkA` | `src/blocks/routing/engineering-data.js` | electrical (2), shell (1), views (1) |
 | `CABLE_MAXA` | `src/blocks/routing/engineering-data.js` | hvac (1), shell (1) |
-| `cableMm` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (1) |
+| `cableMm` | `src/blocks/routing/engineering-data.js` | electrical (4), shell (1) |
 | `CABLES` | `src/blocks/routing/engineering-data.js` | electrical (2), commands (1), shell (1) |
 | `climHooks` | `src/blocks/routing/engineering-data.js` | hvac (1), network (1) |
 | `defaultElec` | `src/blocks/routing/engineering-data.js` | samples (1) |
@@ -60,7 +60,7 @@ floor-outlets.js: напольные выходы — электрические
 | `GPAL` | `src/blocks/routing/engineering-data.js` | shell (1) |
 | `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (5), commands (1), hvac (1), view2d (1) |
 | `LP` | `src/blocks/routing/engineering-data.js` | hvac (7), plumbing (7), building (4), furniture (3), heating (1) |
-| `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (3), commands (1), shell (1) |
+| `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (4), commands (1), shell (1) |
 | `methodZ` | `src/blocks/routing/engineering-data.js` | electrical (2), shell (2), commands (1) |
 | `plen` | `src/blocks/routing/engineering-data.js` | building (2), electrical (2), finishes (2), hvac (2), heating (1), plumbing (1) |
 | `relinkWires` | `src/blocks/routing/engineering-data.js` | commands (1), drafting (1), shell (1) |
@@ -74,7 +74,8 @@ floor-outlets.js: напольные выходы — электрические
 | `VKINDS` | `src/blocks/routing/engineering-data.js` | shell (1) |
 | `wireLen` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (1), view2d (1) |
 | `xfLocal` | `src/blocks/routing/engineering-data.js` | furniture (2), hvac (2), building (1), heating (1), plumbing (1) |
-| `flowPathOf` | `src/blocks/routing/flow-path.js` | shell (1) |
+| `flowInfoProvider` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
+| `flowPathOf` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1), shell (1) |
 | `flowPlen` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
 | `flowProvider` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
 | `flowSolve` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
@@ -124,11 +125,11 @@ floor-outlets.js: напольные выходы — электрические
 | `src/blocks/routing/asset-ports.js` | 81 | Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate) |
 | `src/blocks/routing/engineering-data.js` | 305 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
 | `src/blocks/routing/floor-outlets.js` | 592 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
-| `src/blocks/routing/flow-path.js` | 260 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
+| `src/blocks/routing/flow-path.js` | 293 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
 | `src/blocks/routing/index.js` | 50 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
 | `src/blocks/routing/panel-designations.js` | 102 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
 
-Итого: 6 модулей, 1390 строк.
+Итого: 6 модулей, 1423 строк.
 <!-- auto:end -->
 
 ## Инварианты

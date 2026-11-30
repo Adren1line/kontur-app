@@ -24,13 +24,24 @@ export {
   sync3DSoon
 } from './build.js';
 export { cutReset, cutSet } from './cutaway.js';
-export { flowFxOverview, flowFxShow, flowFxState, flowFxSync, flowFxTick, flowFxToggle } from './flow-fx.js';
+export {
+  flowFxFaultsOf,
+  flowFxMode,
+  flowFxOverview,
+  flowFxShow,
+  flowFxState,
+  flowFxSync,
+  flowFxTick,
+  flowFxToggle
+} from './flow-fx.js';
+export { glCreate, glRatio, glRegister, glRelease, glStats, glSweep, glTouch } from './gl-pool.js';
 export { hoverFxSet } from './hover-fx.js';
 export { applyClip, isNetEnt, netShown, networkViewState, setNV, xHatch, xRenderOverlay } from './network-view.js';
 export { W3, clear3pick, clearMarks3 } from './placing.js';
 export { initQuality } from './quality.js';
 export {
   V3,
+  dedupStats,
   edgeMat,
   faceNormals,
   groupAddMesh,

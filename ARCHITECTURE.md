@@ -1129,6 +1129,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.116 — AR-потоки и память 3D
+
+- `view3d/flow-fx.js` — шейдерный материал потока на систему, режимы `flowFxMode`, метки `flowFxFaultsOf`; `routing.flowInfoProvider/flowInfoOf` — данные участка; `checks.issuesNow/issuesFresh/validateSoon`.
+- `view3d/gl-pool.js` — реестр WebGL-контекстов (`glCreate`, `glRelease`, `glSweep`, `glStats`), адаптивный pixelRatio; `meshState.lite` на телефоне; `dedupGeometry` — общие геометрии со счётчиком ссылок.
+- Тесты 486 (AR-потоки) и 764 (память 3D на телефоне).
+
 ## v59.115 — коллекторный узел
 
 - `plumbing/manifold-iso.js`, `views/mf-iso.js` — изометрический лист (источники `mfiso:asm:ID`, `mfiso:exp:ID`).

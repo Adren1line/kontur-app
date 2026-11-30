@@ -33,12 +33,16 @@ import { dirty, w2s } from '../../view2d/index.js';
 import {
   V3,
   applySel3D,
+  flowFxMode,
   flowFxOverview,
   flowFxShow,
   flowFxState,
   flowFxSync,
   flowFxTick,
   flowFxToggle,
+  glRatio,
+  glRegister,
+  glTouch,
   hoverFxSet,
   init3D,
   sync3D
@@ -276,11 +280,32 @@ function arCss() {
 #arView .arcross{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none}
 #arView .arcross::before,#arView .arcross::after{content:'';position:absolute;background:#fff;box-shadow:0 0 3px #000}
 #arView .arcross.hit::before,#arView .arcross.hit::after{background:#4cc3ff}
-#arView .arhover{position:absolute;left:146px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);background:rgba(28,28,32,.9);border-radius:14px;padding:10px 12px;font-size:13px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);max-height:40%;overflow:auto}
+#arView{--g-bg:rgba(24,27,32,.88);--g-fg:#e9ecf0;--g-mut:#a1a1a6;--g-line:rgba(255,255,255,.22);--g-cell:rgba(255,255,255,.07);--g-in:#2c2c30;--g-solid:rgba(28,28,32,.97)}
+@supports (color:color-mix(in srgb,red 50%,blue)){#arView{--g-bg:color-mix(in srgb,var(--panel,#1e2227) 80%,transparent);--g-fg:var(--fg,#e9ecf0);--g-mut:var(--muted,#a1a1a6);--g-line:color-mix(in srgb,var(--fg,#fff) 24%,transparent);--g-cell:color-mix(in srgb,var(--fg,#fff) 8%,transparent);--g-in:var(--panel2,#2c2c30);--g-solid:color-mix(in srgb,var(--panel,#1e2227) 97%,transparent)}}
+#arView .arseg{display:flex;flex:none;gap:0;padding:2px;border-radius:999px;background:rgba(20,22,26,.6);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#arView .arseg .arbtn{display:inline-flex;align-items:center;gap:5px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding:6px 10px}
+#arView .arseg .arbtn.on{background:#0a84ff;box-shadow:0 0 12px rgba(10,132,255,.55)}
+#arView .arhover{position:absolute;left:146px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);background:var(--g-bg);color:var(--g-fg);border:1px solid var(--g-line);box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);border-radius:16px;padding:10px 12px;font-size:13px;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);max-height:40%;overflow:auto}
+@media(min-width:700px){#arView .arhover{left:auto;width:min(460px,calc(100% - 160px))}}
+#arView .arh-t{justify-content:flex-start}
+#arView .arh-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#arView .arh-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:var(--c,#4a8ef0);background:color-mix(in srgb,var(--c,#4a8ef0) 18%,transparent);border:1px solid color-mix(in srgb,var(--c,#4a8ef0) 55%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c,#4a8ef0) 45%,transparent)}
+#arView .arh-ic.power{color:#ffb020;border-color:rgba(255,176,32,.6);background:rgba(255,176,32,.16);box-shadow:0 0 14px rgba(255,176,32,.45)}
+#arView .arhover .pill{flex:none;background:#0a84ff;color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
+#arView .arh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:7px}
+#arView .arh-cell{display:flex;flex-direction:column;gap:0;padding:4px 8px;border-radius:10px;background:var(--g-cell);border:1px solid var(--g-line);min-width:0}
+#arView .arh-cell i{font-style:normal;font-size:11px;color:var(--g-mut)}
+#arView .arh-cell b{font-size:12.5px;font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+#arView .arh-cell.bad{border-color:#ff453a;background:rgba(255,69,58,.14)}
+#arView .arh-fault{display:flex;gap:7px;align-items:flex-start;margin-top:7px;padding:6px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff;background:rgba(229,53,43,.88);box-shadow:0 0 14px rgba(229,53,43,.4)}
+#arView .arh-fault svg{flex:none;margin-top:1px}
+#arView .arh-l{font-size:12.5px}
+#arView .arhover .arbtn{background:var(--g-cell);color:var(--g-fg);border:1px solid var(--g-line);padding:6px 11px;font-size:12.5px}
+#arView .arhover .arbtn.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
 #arView .arhover[hidden]{display:none}
 #arView .arh-t{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px}
 #arView .arh-l{margin-top:3px}
-#arView .arhover .muted{color:#a1a1a6;font-size:12px}
+#arView .arhover .muted{color:var(--g-mut);font-size:12px}
 #arView .arhover .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 #arView .arcross::before{left:21px;top:0;width:2px;height:44px}
 #arView .arcross::after{top:21px;left:0;height:2px;width:44px}
@@ -289,20 +314,20 @@ function arCss() {
 #arView .arbig{border:0;border-radius:999px;padding:13px 22px;background:#fff;color:#111;font-weight:700;font-size:15px;font-family:inherit}
 #arView .arjoy{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45)}
 #arView .arjoy i{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.8)}
-#arView .arpanel{position:absolute;right:10px;top:var(--ar-top,140px);width:min(330px,calc(100% - 20px));max-height:calc(100% - var(--ar-top,140px) - var(--ar-bot,16px));overflow:auto;box-sizing:border-box;background:rgba(28,28,32,.9);border-radius:14px;padding:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px}
+#arView .arpanel{position:absolute;right:10px;top:var(--ar-top,140px);width:min(330px,calc(100% - 20px));max-height:calc(100% - var(--ar-top,140px) - var(--ar-bot,16px));overflow:auto;box-sizing:border-box;background:var(--g-bg);color:var(--g-fg);border:1px solid var(--g-line);box-shadow:0 8px 28px rgba(0,0,0,.35);border-radius:16px;padding:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px}
 #arView .arpanel h4{margin:0 0 8px;font-size:14px}
 #arView .arpanel label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
 #arView .arpanel input[type=range]{width:140px;accent-color:#0a84ff}
-#arView .arpanel select,#arView .arpanel textarea,#arView .arpanel input[type=number],#arView .arpanel input[type=text]{background:#2c2c30;color:#fff;border:0;border-radius:8px;padding:6px 8px;font-family:inherit;font-size:13px}
+#arView .arpanel select,#arView .arpanel textarea,#arView .arpanel input[type=number],#arView .arpanel input[type=text]{background:var(--g-in);color:var(--g-fg);border:0;border-radius:8px;padding:6px 8px;font-family:inherit;font-size:13px}
 #arView .arpanel textarea{width:100%;min-height:70px;box-sizing:border-box}
 #arView .arpanel .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-#arView .arpanel .muted{color:#a1a1a6;font-size:12px}
+#arView .arpanel .muted{color:var(--g-mut);font-size:12px}
 #arView .arnote{padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
 #arView .arnote b{font-weight:650}
 #arView .pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;margin-right:6px}
 #arView [hidden]{display:none!important}
 #arView .arpanel img{display:block;max-width:100%;max-height:150px;object-fit:cover}
-#arView .arpanel>.row:last-child{position:sticky;bottom:-12px;margin:8px -12px -12px;padding:8px 12px 12px;background:rgba(28,28,32,.97)}
+#arView .arpanel>.row:last-child{position:sticky;bottom:-12px;margin:8px -12px -12px;padding:8px 12px 12px;background:var(--g-solid)}
 @media (orientation:landscape) and (max-height:560px){
 #arView .arbar{flex-wrap:nowrap;overflow-x:auto;gap:5px;padding:calc(env(safe-area-inset-top,0px) + 4px) 8px 4px;scrollbar-width:none}
 #arView .arbtn{padding:6px 10px;font-size:12px;white-space:nowrap;flex:none}
@@ -322,6 +347,13 @@ function arCss() {
 }
 function msg(t) {
   if (AR.msgEl) AR.msgEl.textContent = t || '';
+}
+/** Lights the button of the viewing mode in the bar and the «Течение» button of the card. */
+function modeBtns() {
+  if (!AR.el) return;
+  const F = flowFxState;
+  AR.el.querySelectorAll('.arseg [data-fm]').forEach(x => x.classList.toggle('on', x.dataset.fm === F.mode));
+  AR.el.querySelectorAll('.arhover [data-ar="flow"]').forEach(x => x.classList.toggle('on', F.anim));
 }
 function setBtns() {
   if (!AR.el) return;
@@ -416,7 +448,7 @@ export async function arStart() {
   const v = el('div');
   v.id = 'arView';
   v.innerHTML = `<video playsinline muted autoplay></video><div class="arcross"></div>
-<div class="arbar"><button class="arbtn" data-ar="exit">✕ Выход</button><button class="arbtn" data-ar="calib">Привязка</button><button class="arbtn" data-ar="pick">Выбрать</button><button class="arbtn" data-ar="notehere">+ Заметка</button><button class="arbtn" data-ar="notes">Заметки</button><button class="arbtn" data-ar="layers">Слои</button><button class="arbtn on" data-ar="flow">Течение</button><button class="arbtn" data-ar="more">Ещё</button></div>
+<div class="arbar"><button class="arbtn" data-ar="exit">✕ Выход</button><button class="arbtn" data-ar="calib">Привязка</button><button class="arbtn" data-ar="pick">Выбрать</button><button class="arbtn" data-ar="notehere">+ Заметка</button><button class="arbtn" data-ar="notes">Заметки</button><button class="arbtn" data-ar="layers">Слои</button><div class="arseg" role="group" aria-label="Режим просмотра"><button class="arbtn" data-ar="fmode" data-fm="view"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Обзор</button><button class="arbtn on" data-ar="flow" data-fm="run"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>Работа системы</button><button class="arbtn" data-ar="fmode" data-fm="eng"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Инженерный</button></div><button class="arbtn" data-ar="more">Ещё</button></div>
 <button class="arstat" data-ar="check"></button><button class="arperm" data-ar="perm" hidden>Разрешить датчики поворота</button><div class="armsg"></div><div class="arjoy"><i></i></div><div class="arfoot"></div>`;
   document.body.appendChild(v);
   AR.el = v;
@@ -562,13 +594,19 @@ function arRenderer() {
   if (!ARR) {
     const r = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     r.domElement.style.background = 'transparent';
-    r.domElement.addEventListener('webglcontextlost', ev => {
-      ev.preventDefault();
-      if (ARR === r) ARR = null;
+    // the pool releases it a few seconds after the AR view is closed (its canvas leaves the page)
+    glRegister(r, 'ar', {
+      onLost: () => {
+        if (ARR === r) ARR = null;
+      },
+      onRelease: () => {
+        if (ARR === r) ARR = null;
+      }
     });
     ARR = r;
   }
-  ARR.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  ARR.setPixelRatio(glRatio(2, false));
+  glTouch(ARR);
   ARR.setSize(window.innerWidth, window.innerHeight);
   return ARR;
 }
@@ -1509,10 +1547,12 @@ function bindUi() {
       applyLayerOps();
       return;
     }
-    if (a === 'flow') {
-      flowFxToggle();
+    if (a === 'flow' || a === 'fmode') {
+      // «Работа системы» is also the switch of the animation (as the old «Течение»): tapped while it runs, it goes back to «Обзор»
+      if (a === 'fmode') flowFxMode(b.dataset.fm);
+      else flowFxMode(flowFxState.mode === 'run' ? 'view' : 'run');
       AR.plaqueKey = '';
-      AR.el.querySelectorAll('[data-ar="flow"]').forEach(x => x.classList.toggle('on', flowFxState.anim));
+      modeBtns();
       noNetsHint();
       return;
     }
@@ -1650,6 +1690,7 @@ defineTools({
       t: 'ТЕЧЕНИЕ',
       m: () => {
         flowFxToggle();
+        modeBtns();
         return null;
       },
       a: ['flow', 'течение', 'поток']

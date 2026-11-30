@@ -30,6 +30,7 @@
   "blocks/view2d/snapping",
   "blocks/view2d/picking",
   "blocks/view2d/render",
+  "blocks/view3d/gl-pool",
   "blocks/view3d/scene",
   "blocks/view3d/cutaway",
   "blocks/view3d/build",

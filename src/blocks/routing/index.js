@@ -46,5 +46,5 @@ export {
   wireLen,
   xfLocal
 } from './engineering-data.js';
-export { flowPathOf, flowPlen, flowProvider, flowSolve } from './flow-path.js';
+export { flowInfoProvider, flowPathOf, flowPlen, flowProvider, flowSolve } from './flow-path.js';
 export { panelDesignations } from './panel-designations.js';

@@ -129,11 +129,11 @@
 | catalog | 2 | 2 / 3 | мимо depends |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 9 | ок |
-| routing | 2 | 18 / 49 | ок |
+| routing | 2 | 18 / 54 | ок |
 | spec | 2 | 1 / 1 | ок |
 | uikit | 2 | 14 / 37 | ок |
 | view2d | 2 | 10 / 23 | ок |
-| view3d | 2 | 11 / 15 | ок |
+| view3d | 2 | 11 / 16 | ок |
 | building | 3a | 18 / 47 | ок |
 | drafting | 3a | 2 / 2 | мимо depends |
 | plumbing | 3b | 2 / 4 | мимо depends, между 3b |
@@ -179,7 +179,7 @@
 | `src/blocks/electrical/led-lines.js` | 345 | Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —… |
 | `src/blocks/electrical/lights.js` | 959 | Light fittings: kinds, parameters, 3D models, light settings panel |
 | `src/blocks/electrical/panel-wiring.js` | 252 | Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h… |
-| `src/blocks/electrical/panel.js` | 966 | Electrical panel: enclosure, DIN modules layout, drawing and 3D |
+| `src/blocks/electrical/panel.js` | 982 | Electrical panel: enclosure, DIN modules layout, drawing and 3D |
 | `src/blocks/electrical/pendants-3d.js` | 839 | 3D models of pendant lights and chandeliers of the new model (see pendants.js): the shades (domes, cones, glass globes, an Edison lamp, rattan, fabric, paper,… |
 | `src/blocks/electrical/pendants-checks.js` | 83 | Height checks of the pendant lights of the new model: the lowest point over a passage must be at least 2100 mm above the floor; over a table or a counter (foun… |
 | `src/blocks/electrical/pendants.js` | 735 | Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and canopies, the layout of a fixture (where the shades hang, how deep it reaches)… |
@@ -189,12 +189,12 @@
 | `src/blocks/electrical/spec-electrical.js` | 115 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
 | `src/blocks/electrical/tracks.js` | 947 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
 | `src/blocks/electrical/wire-colors.js` | 212 | Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same… |
-| `src/blocks/electrical/wire-flow.js` | 72 | Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств |
+| `src/blocks/electrical/wire-flow.js` | 118 | Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств |
 | `src/blocks/electrical/wire-parts.js` | 330 | Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from afar, ribbed near the camera); - fixing of the conduit on the slab: a dowel clam… |
 | `src/blocks/electrical/wire-xt.js` | 166 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 626 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 30 модулей, 13004 строк.
+Итого: 30 модулей, 13066 строк.
 <!-- auto:end -->
 
 ## Инварианты

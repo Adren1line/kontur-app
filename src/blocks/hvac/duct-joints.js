@@ -8,7 +8,7 @@
  * plan: flexRoundR) and builds its mesh (flexBuild); the collisions (hvac-clash) take the same route.
  */
 import { S, documentState, visible } from '../../core/document.js';
-import { flexRoundR, roundPath } from '../../core/mesh.js';
+import { flexRoundR, meshState, roundPath } from '../../core/mesh.js';
 import { ductW } from '../routing/index.js';
 import { allSpigots, ductPath3 } from './air-units.js';
 import { ductTransition3 } from './duct-fittings.js';
@@ -195,7 +195,7 @@ export function flexBuild(e, mb, col) {
   const e1 = prepEnd(e0.path.slice().reverse(), J[1], r, rc);
   const path = e1.path.slice().reverse();
   // resample with a step, radius alternating — the wire coils; the overlap over a spigot is a little wider
-  const step = 22,
+  const step = meshState.lite ? 44 : 22,
     rib = Math.min(r * 0.2, Math.max(4.5, r * 0.07)); // depth of the corrugation, mm
   const pts = [],
     rs = [];
@@ -215,7 +215,7 @@ export function flexBuild(e, mb, col) {
   mb.tag(`Гибкий воздуховод ø${ductW(e)}${e.ins ? ' в изоляции' : ''}`);
   mb.smooth(true);
   mb.ribbed(true);
-  mb.sweep(pts, rs, col, 18);
+  mb.sweep(pts, rs, col, meshState.lite ? 12 : 18);
   mb.ribbed(false);
   mb.smooth(false);
   for (const p of [...e0.parts, ...e1.parts]) {

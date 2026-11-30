@@ -16,7 +16,7 @@
  * push(issue) puts a ready issue, listPt(e) the usual point of an element for the checklists ([level, text] pairs), memo(key, fn) computes a value once per run.
  * The issue list is not sorted or de-duplicated: it is the rules' output in the order of the rules.
  */
-import { S, documentState, visible } from '../../core/document.js';
+import { S, documentState, uiHooks, visible } from '../../core/document.js';
 import { samplePts } from '../../core/entity-geometry.js';
 import { P } from '../../core/geom.js';
 import { afterAdd, afterChange } from '../../core/history.js';
@@ -106,6 +106,10 @@ export function issuesNow() {
 export function issuesFresh() {
   return !!issCache && issVer === documentState.docVer;
 }
+/* The AR marks of the faults (blocks/view3d/flow-fx) read the last result through the hooks: the layers do not import each other. */
+uiHooks.issuesNow = issuesNow;
+uiHooks.issuesFresh = issuesFresh;
+uiHooks.validateSoon = (restart, then) => validateSoon(restart, then);
 /** Asks for the checks once the user pauses. restart = a new edit came: the wait starts again. */
 export function validateSoon(restart, then) {
   if (then) issAfter.push(then);

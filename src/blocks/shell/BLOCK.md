@@ -78,7 +78,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 16 / 50 | ок |
+| geometry | 0 | 16 / 51 | ок |
 | kernel | 0 | 29 / 55 | ок |
 | model | 1 | 28 / 183 | ок |
 | catalog | 2 | 10 / 49 | ок |
@@ -89,7 +89,7 @@
 | spec | 2 | 5 / 5 | ок |
 | uikit | 2 | 28 / 73 | ок |
 | view2d | 2 | 21 / 73 | ок |
-| view3d | 2 | 12 / 46 | ок |
+| view3d | 2 | 12 / 53 | ок |
 | building | 3a | 12 / 90 | ок |
 | drafting | 3a | 10 / 28 | ок |
 | electrical | 3b | 7 / 46 | ок |
@@ -123,9 +123,9 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 761 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 771 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
-| `src/ui/catalog.js` | 291 | Catalogue dialog: items, thumbnails, prices, insertion |
+| `src/ui/catalog.js` | 303 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
 | `src/ui/context-menu.js` | 232 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
@@ -135,7 +135,7 @@
 | `src/ui/layout.js` | 530 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
 | `src/ui/menubar.js` | 728 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 340 | Engineering dialog (groups, panel, collector) |
-| `src/ui/object-dialog.js` | 555 | Object settings dialog: form + 3D / exploded preview |
+| `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 515 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
 | `src/ui/profiles-dialog.js` | 539 | Profiles dialog |
@@ -158,7 +158,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 508 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 34 модулей, 13015 строк.
+Итого: 34 модулей, 13055 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -17,6 +17,7 @@
     "src/blocks/view3d/placing.js",
     "src/blocks/view3d/quality.js",
     "src/blocks/view3d/scene.js",
+    "src/blocks/view3d/gl-pool.js",
     "src/blocks/view3d/flow-fx.js",
     "src/blocks/view3d/hover-fx.js"
   ],

@@ -12,7 +12,13 @@
  *
  * Формат пути (`FlowPath`): { kind: 'water'|'sewer'|'heat'|'power', sys, title, col, ids: [id элементов],
  * touch: [id приборов на концах], runs: [{ id, pts: [[x, y, z], …] (мм, по ходу потока), known }], hubs: [{ p, name }] (коллекторы по пути), sources: [{ p, name, ent }], sinks: [{ p, name, ent, note }],
- * len (мм), notes: [строки], noSource, noSourceText (что сказать, когда источника нет) }.
+ * len (мм), notes: [строки], noSource, noSourceText (что сказать, когда источника нет),
+ * load (необязательно): { q (л/с) | w (Вт), a (А), brk } — расчётная нагрузка линии из расчётов программы,
+ * act (необязательно): 0…1 — как сильно загружена линия (скорость и яркость анимации); null — расчёта нет }.
+ *
+ * Данные участка для карточки в AR (`flowInfoOf`): блоки регистрируют `flowInfoProvider(тип, e => FlowInfo | null)`,
+ * FlowInfo = { rows: [[название, значение, 'bad'?]], tag: короткая подпись для 3D }. В карточку попадают только числа,
+ * которые программа считает сама; чего нет — строки нет.
  */
 import { documentState, uiHooks } from '../../core/document.js';
 
@@ -45,6 +51,33 @@ export function flowPathOf(e) {
   return p;
 }
 uiHooks.flowPathOf = flowPathOf;
+
+/** Registry of the data providers of a line piece by element type: `flowInfoProvider('pipe', e => FlowInfo | null)`. */
+const INFO_PROV = new Map();
+/** Registers the data provider of the element type `type`: a function (element) → { rows, tag } or null. */
+export function flowInfoProvider(type, fn) {
+  INFO_PROV.set(type, fn);
+}
+const infoMemo = { key: '', map: new Map() };
+/** Data of the line piece for the card: { rows: [[name, value, 'bad'?]], tag } or null; kept per document version (C6). */
+function flowInfoOf(e) {
+  if (!e || !INFO_PROV.has(e.type)) return null;
+  const key = String(documentState.docVer);
+  if (infoMemo.key !== key) {
+    infoMemo.key = key;
+    infoMemo.map = new Map();
+  }
+  if (infoMemo.map.has(e.id)) return infoMemo.map.get(e.id);
+  let r = null;
+  try {
+    r = INFO_PROV.get(e.type)(e) || null;
+  } catch (err) {
+    console.warn('flowInfoOf', err);
+  }
+  infoMemo.map.set(e.id, r);
+  return r;
+}
+uiHooks.flowInfoOf = flowInfoOf;
 
 /** Distance between two [x, y, …] points in the plan (mm). */
 const d2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);

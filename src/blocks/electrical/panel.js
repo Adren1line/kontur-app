@@ -10,7 +10,7 @@ import { MB } from '../../core/mesh.js';
 import { groupStats, renderMEP } from '../../ui/mep-dialog.js';
 import { DEVK, brkA, cableMm, groupOf, panelDesignations } from '../routing/index.js';
 import { esc, escNum } from '../uikit/index.js';
-import { meshGroup } from '../view3d/index.js';
+import { glCreate, meshGroup } from '../view3d/index.js';
 import { elecSchemeSvg } from '../views/index.js';
 import { comb3D, duct3D, modPoles, module3D, moduleSvg } from './din-modules.js';
 import { PWNAME, termsSvg, wires3D, wiresSvg } from './panel-wiring.js';
@@ -764,8 +764,24 @@ function renderPanel3D(el) {
     return;
   }
   if (!PV.r) {
-    const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    const r = glCreate(
+      'panel',
+      { antialias: true, alpha: true },
+      {
+        onRelease: () => {
+          // the tab is closed for long: the context goes back to the browser, the next opening builds a new one
+          if (PV.ro) PV.ro.disconnect();
+          PV.ro = null;
+          PV.r = null;
+          PV.g = null;
+        },
+        onRestored: () => PV.r && PV.r.render(PV.scene, PV.cam)
+      }
+    );
+    if (!r) {
+      host.textContent = '3D недоступно: браузер не дал WebGL.';
+      return;
+    }
     r.outputEncoding = THREE.sRGBEncoding;
     const scene = new THREE.Scene();
     scene.add(new THREE.HemisphereLight(0xf4f1ea, 0x3a4048, 0.8));
@@ -778,7 +794,7 @@ function renderPanel3D(el) {
     ctl.screenSpacePanning = true;
     Object.assign(PV, { r, scene, cam, ctl, g: null });
     ctl.addEventListener('change', () => PV.r.render(PV.scene, PV.cam));
-    new ResizeObserver(() => {
+    PV.ro = new ResizeObserver(() => {
       const h = PV.r.domElement.parentNode;
       if (!h) return;
       const w = h.clientWidth,

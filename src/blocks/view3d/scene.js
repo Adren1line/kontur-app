@@ -7,6 +7,7 @@ import { S, documentState, uiHooks } from '../../core/document.js';
 import { $, HAS3 } from '../../core/env.js';
 import { P } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
+import { meshState } from '../../core/mesh.js';
 import { showCtx } from '../../ui/context-menu.js';
 import { pad3, wheelIsPad } from '../../ui/responsive.js';
 import { byId } from '../building/index.js';
@@ -14,8 +15,9 @@ import { commandsState, wantsPoint, zoom3 } from '../commands/index.js';
 import { cur, dirty } from '../view2d/index.js';
 import { hit3, key3, pick3, render3Main } from './build.js';
 import { cutLabels, topLabels } from './cutaway.js';
+import { glRatio, glRegister, glSceneRatio } from './gl-pool.js';
 import { clear3pick, gen3Click, gen3Move } from './placing.js';
-import { tqWatch } from './quality.js';
+import { tqWant, tqWatch } from './quality.js';
 
 /* 3D */
 export const V3 = {
@@ -338,11 +340,78 @@ export function groupAddMesh(g, child) {
   if (child && child.isRaw) (g.userData.rawKids || (g.userData.rawKids = [])).push(child);
   else g.add(child);
 }
+/** Geometries of equal content on a phone: key → [geometry], with a use count in geometry.userData.refs. */
+const DEDUP = new Map();
+const DEDUP_MAX = 12000;
+/**
+ * A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets,
+ * spots and fittings of one kind are built many times in local coordinates). The content is compared in full.
+ * @param {{pos:Float32Array, smooth?:boolean, crease?:number}} m raw mesh
+ * @returns {object} THREE.BufferGeometry (use count raised; give it back with geoRelease)
+ */
+function dedupGeometry(m) {
+  const n = m.pos.length;
+  const u = new Uint32Array(m.pos.buffer, m.pos.byteOffset, n);
+  let h = 2166136261;
+  for (let i = 0; i < n; i++) h = Math.imul(h ^ u[i], 16777619);
+  const key = n + '|' + (m.smooth ? 1 : 0) + '|' + (m.crease || 0) + '|' + h;
+  const list = DEDUP.get(key) || [];
+  for (const g of list) {
+    const a = g.userData.src;
+    let same = a.length === n;
+    for (let i = 0; same && i < n; i++) if (a[i] !== u[i]) same = false;
+    if (same) {
+      g.userData.refs++;
+      return g;
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
+  if (m.smooth) geo.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease), 3));
+  else geo.computeVertexNormals();
+  geo.userData.dk = key;
+  geo.userData.refs = 1;
+  geo.userData.src = u;
+  list.push(geo);
+  DEDUP.set(key, list);
+  return geo;
+}
+/**
+ * Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once.
+ * @param {object} geo THREE.BufferGeometry
+ */
+export function geoRelease(geo) {
+  const ud = geo.userData;
+  if (ud && ud.dk) {
+    if (--ud.refs > 0) return;
+    const list = DEDUP.get(ud.dk);
+    if (list) {
+      list.splice(list.indexOf(geo), 1);
+      if (!list.length) DEDUP.delete(ud.dk);
+    }
+  }
+  geo.dispose();
+}
+/**
+ * Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests).
+ * @returns {{shared:number, uses:number}}
+ */
+export function dedupStats() {
+  let shared = 0,
+    uses = 0;
+  for (const l of DEDUP.values())
+    for (const g of l) {
+      shared++;
+      uses += g.userData.refs;
+    }
+  return { shared, uses };
+}
 export function meshGroup(meshes, opts = {}) {
   if (sceneState.raw) return rawGroup(meshes);
   const g = new THREE.Group();
   for (const m of meshes) {
     let geo = opts.shared ? opts.shared.get(m) : null;
+    if (!geo && meshState.lite && !opts.shared && m.pos.length <= DEDUP_MAX) geo = dedupGeometry(m);
     if (!geo) {
       geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
@@ -379,6 +448,24 @@ export function meshGroup(meshes, opts = {}) {
   }
   return g;
 }
+/**
+ * Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn
+ * with a lower ratio, which shrinks the canvas buffers. A computer keeps its ratio.
+ * @returns {number} triangles counted in the scene
+ */
+export function fitPixelRatio() {
+  if (!V3.inited || typeof V3.r.getPixelRatio !== 'function') return 0;
+  let tris = 0;
+  V3.root.traverse(o => {
+    if (o.isMesh && o.visible && o.geometry) {
+      const g = o.geometry;
+      tris += (g.index ? g.index.count : g.attributes.position ? g.attributes.position.count : 0) / 3;
+    }
+  });
+  const want = glSceneRatio(tris) || glRatio(2, false);
+  if (Math.abs(V3.r.getPixelRatio() - want) > 1e-6) V3.r.setPixelRatio(want);
+  return tris;
+}
 export function init3D() {
   if (V3.inited) return true;
   if (!HAS3() || !THREE.OrbitControls) {
@@ -400,8 +487,11 @@ export function init3D() {
       return false;
     }
   }
-  r.setPixelRatio(Math.min(phone ? 1.5 : 2, window.devicePixelRatio || 1));
+  r.setPixelRatio(glRatio(2, false));
   if (phone && V3.shadows && !V3.shadowsSet) V3.shadows = false;
+  // a phone builds the light 3D: no near-only micro details, the lowest surface quality
+  meshState.lite = phone;
+  if (phone) meshState.TQK = tqWant();
   r.shadowMap.enabled = V3.shadows;
   r.shadowMap.type = THREE.PCFSoftShadowMap;
   r.outputEncoding = THREE.sRGBEncoding;
@@ -465,18 +555,20 @@ export function init3D() {
   scene.add(tc);
   Object.assign(V3, { inited: true, r, scene, cam, ctl, sun, root, tc, grid, host });
   if (phone && $('#v3msg')) $('#v3msg').textContent = 'Один палец — вращать · два пальца — сдвиг · касание — выбрать';
-  // a phone may drop the WebGL context (memory, app switch): wait for it back and redraw instead of a blank view
-  r.domElement.addEventListener('webglcontextlost', ev => {
-    ev.preventDefault();
-    V3.lost = true;
-    const m = $('#v3msg');
-    if (m) m.textContent = '3D: видеопамять сброшена браузером — восстанавливаю…';
-  });
-  r.domElement.addEventListener('webglcontextrestored', () => {
-    V3.lost = false;
-    const m = $('#v3msg');
-    if (m) m.textContent = '';
-    req3();
+  // a phone may drop the WebGL context (memory, app switch): show a message, wait for it back and redraw instead of a blank view
+  glRegister(r, 'main', {
+    keep: true,
+    onLost: () => {
+      V3.lost = true;
+      const m = $('#v3msg');
+      if (m) m.textContent = '3D: видеопамять сброшена браузером — восстанавливаю…';
+    },
+    onRestored: () => {
+      V3.lost = false;
+      const m = $('#v3msg');
+      if (m) m.textContent = phone ? 'Один палец — вращать · два пальца — сдвиг · касание — выбрать' : '';
+      req3();
+    }
   });
   if (uiHooks.v3Init) uiHooks.v3Init();
   // camera: Ctrl+LMB orbit, Ctrl+RMB (or RMB / MMB) pan; OrbitControls swaps rotate/pan when Ctrl is held, hence the inverted map

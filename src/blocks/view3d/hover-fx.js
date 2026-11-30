@@ -50,7 +50,8 @@ export function hoverFxSet(id) {
     m.material = Array.isArray(prev) ? prev.map(glowMat) : glowMat(prev);
     let line = null;
     const g = m.geometry;
-    const n = g.index ? g.index.count : g.attributes.position.count;
+    // a geometry that is not built yet (an empty one) has no position: it gets the glow but no edges
+    const n = g.index ? g.index.count : g.attributes && g.attributes.position ? g.attributes.position.count : Infinity;
     if (n < 6000) {
       let eg = GEO_EDGES.get(g);
       if (!eg) GEO_EDGES.set(g, (eg = new THREE.EdgesGeometry(g, 30)));

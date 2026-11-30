@@ -1138,6 +1138,13 @@
     "views",
     "view3d"
   ],
+  "486-ar-flow-visual-browser.test.js": [
+    "views",
+    "view3d",
+    "routing",
+    "plumbing",
+    "electrical"
+  ],
   "540-wall-outlet.test.js": [
     "plumbing",
     "commands",
@@ -1268,5 +1275,10 @@
   "763-manifold-ui-browser.test.js": [
     "plumbing",
     "uikit"
+  ],
+  "764-ios-memory-browser.test.js": [
+    "view3d",
+    "views",
+    "hvac"
   ]
 }

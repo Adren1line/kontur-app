@@ -272,7 +272,7 @@ Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and 
 | `termsSvg` | 193 | в | Hit circles over the terminals for drawing wires by hand |
 | `wires3D` | 200 | в | The wires in 3D (in the coordinates of panelMeshes) |
 
-### src/blocks/electrical/panel.js (966 строк)
+### src/blocks/electrical/panel.js (982 строк)
 
 Electrical panel: enclosure, DIN modules layout, drawing and 3D
 
@@ -294,7 +294,7 @@ Electrical panel: enclosure, DIN modules layout, drawing and 3D
 | `checksHTML` | 728 | — |  |
 | `listHTML` | 737 | — |  |
 | `renderPanel3D` | 758 | — |  |
-| `panelMeshes` | 816 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z (view3d 1) |
+| `panelMeshes` | 832 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z (view3d 1) |
 
 ### src/blocks/electrical/pendants-3d.js (839 строк)
 
@@ -578,11 +578,13 @@ Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wa
 | `switchIssues` | 590 | в |  |
 | `migrate.step(order 41)` | 626 | — |  |
 
-### src/blocks/electrical/wire-flow.js (72 строк)
+### src/blocks/electrical/wire-flow.js (118 строк)
 
 Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wireRoute3` | 14 | в | Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height |
-| `wireFlowPath` | 25 | — | Flow path of the wire w: all the cable routes of its group, oriented from the panel to the devices (FlowPath, see routing/flow-path), or nu… |
+| `wireRoute3` | 25 | в | Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height |
+| `wireFlowPath` | 36 | — | Flow path of the wire w: all the cable routes of its group, oriented from the panel to the devices (FlowPath, see routing/flow-path), or nu… |
+| `wfx` | 90 | — | Decimal with a comma, as the program writes numbers |
+| `wireFlowInfo` | 95 | — | Data of a cable piece for the card in AR: the cable mark and cross-section, the voltage (230 V mains lines), the load of the group (the pow… |

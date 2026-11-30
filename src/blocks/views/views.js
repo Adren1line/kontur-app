@@ -24,6 +24,9 @@ import {
   cutReset,
   cutSet,
   disposeObj,
+  glCreate,
+  glRatio,
+  glTouch,
   hide3Pause,
   hide3Resume,
   init3D,
@@ -463,7 +466,8 @@ function withScene(X, layOn, fn) {
   }
 }
 function orthoShot(r, ww, hh, cam, planes, X, layOn, bg, fill) {
-  r.setPixelRatio(window.devicePixelRatio || 1);
+  glTouch(r);
+  r.setPixelRatio(glRatio(4, false));
   r.setSize(Math.max(1, Math.round(ww)), Math.max(1, Math.round(hh)), false);
   r.clippingPlanes = planes;
   withScene(X, layOn, () => {
@@ -592,7 +596,17 @@ function vwPreview() {
   if (!V3.inited && !init3D()) return;
   sync3D(true);
   if (!VW.inited) {
-    VW.r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    VW.r = glCreate(
+      'sheet',
+      { antialias: true, preserveDrawingBuffer: true },
+      {
+        onRelease: () => {
+          VW.r = null;
+          VW.inited = false;
+        }
+      }
+    );
+    if (!VW.r) return;
     VW.r.outputEncoding = THREE.sRGBEncoding;
     VW.inited = true;
   }
@@ -764,7 +778,7 @@ function vwBox(v, cfg, layOn) {
   if (!V3.inited && !init3D()) return;
   sync3D(true);
   if (!VW.box) {
-    VW.box = make3View(host, 0xeceae4);
+    VW.box = make3View(host, 0xeceae4, () => (VW.box = null));
     VW.box.scene = V3.scene;
   }
   const B = VW.box;

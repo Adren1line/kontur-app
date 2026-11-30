@@ -8,7 +8,18 @@
  */
 import { S, visible } from '../../core/document.js';
 import { byId } from '../building/index.js';
-import { DEVK, flowPlen, flowProvider, flowSolve } from '../routing/index.js';
+import {
+  DEVK,
+  METHODS,
+  brkA,
+  cableMm,
+  flowInfoProvider,
+  flowPathOf,
+  flowPlen,
+  flowProvider,
+  flowSolve
+} from '../routing/index.js';
+import { wireKind } from './cables.js';
 
 /** Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height. */
 export function wireRoute3(w) {
@@ -53,7 +64,12 @@ function wireFlowPath(w) {
     `Автомат: ${grp.brk || '—'}${grp.cable ? ' · ' + grp.cable : ''}`,
     `Устройств: ${used.filter(d => d.kind !== 'panel').length}, нагрузка ≈ ${total} Вт, трасса ≈ ${(len / 1000).toFixed(1).replace('.', ',')} м`
   ];
+  // the load of the group as the checks of the panel count it: the power of the devices on the line, I = P / 230
+  const amps = total / 230,
+    nom = brkA(String(grp.brk || ''));
   return {
+    load: total > 0 ? { w: total, a: amps, brk: grp.brk || '' } : null,
+    act: total > 0 ? Math.min(1, Math.max(0.15, amps / (nom || 16))) : null,
     kind: 'power',
     sys: 'g' + g,
     title: `Группа ${g}${grp.name ? ' · ' + grp.name : ''}`,
@@ -70,3 +86,33 @@ function wireFlowPath(w) {
   };
 }
 flowProvider('wire', wireFlowPath);
+/** Decimal with a comma, as the program writes numbers. */
+const wfx = (v, n = 1) => v.toFixed(n).replace('.', ',');
+/**
+ * Data of a cable piece for the card in AR: the cable mark and cross-section, the voltage (230 V mains lines), the load of the
+ * group (the power of its devices, the current P / 230 as the panel checks count it), the group, the breaker and the way of laying.
+ */
+function wireFlowInfo(w) {
+  const grp = (S.elec.groups || []).find(x => x.n === w.group) || {};
+  const rows = [];
+  const cable = w.cable || grp.cable;
+  if (cable) rows.push(['Кабель', String(cable)]);
+  const mm = cableMm(String(cable || ''));
+  if (mm) rows.push(['Сечение', `${wfx(mm)} мм²`]);
+  const k = wireKind(w);
+  if (k !== 'lv' && k !== 'rj45' && k !== 'tv') rows.push(['Напряжение', '230 В']);
+  const P = flowPathOf(w);
+  const L = P && P.load;
+  if (L) {
+    const nom = brkA(String(L.brk));
+    rows.push(['Нагрузка', `${Math.round(L.w)} Вт · ${wfx(L.a)} А`, nom && L.a > nom ? 'bad' : '']);
+  }
+  if (w.group != null) rows.push(['Группа', `${w.group}${grp.name ? ' «' + grp.name + '»' : ''}`]);
+  if (grp.brk && grp.brk !== '—') {
+    const nom = brkA(String(grp.brk));
+    rows.push(['Автомат', String(grp.brk) + (L && nom ? ` · ${Math.round((100 * L.a) / nom)} % номинала` : '')]);
+  }
+  if (METHODS[w.method]) rows.push(['Прокладка', METHODS[w.method].n]);
+  return { rows, tag: (mm ? `${wfx(mm)} мм²` : 'Кабель') + (L ? ` · ${wfx(L.a)} А` : '') };
+}
+flowInfoProvider('wire', wireFlowInfo);

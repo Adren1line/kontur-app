@@ -184,11 +184,15 @@ import {
 import {
   V3,
   build3,
+  dedupStats,
   flowFxShow,
   flowFxState,
   flowFxSync,
   flowFxTick,
   flowFxToggle,
+  glRelease,
+  glStats,
+  glSweep,
   initBuild,
   initQuality,
   req3,
@@ -233,7 +237,7 @@ import { samplePts } from '../core/entity-geometry.js';
 import { $, cin, cv } from '../core/env.js';
 import { P, polyCentroid } from '../core/geom.js';
 import { KEY, addEnt, changed, pushUndo, restore, save, saveBoot, snapshot } from '../core/history.js';
-import { MB } from '../core/mesh.js';
+import { MB, meshState } from '../core/mesh.js';
 import { NV, TN, XT } from '../core/xt.js';
 import { sample } from '../samples/sample.js';
 import { initBrowserPanel, renderBrowser } from '../ui/browser-panel.js';
@@ -568,6 +572,12 @@ function xBoot() {
     zoomExtents,
     zoomToEnts,
     V3,
+    glStats,
+    dedupStats,
+    sync3D,
+    glSweep,
+    glRelease,
+    meshState,
     FIXK,
     portsOf,
     req3,

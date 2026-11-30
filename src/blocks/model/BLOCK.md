@@ -19,7 +19,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 86, electrical 83, hvac 46, plumbing 42, shell 24, samples 20, drafting 19, views 15, io 12, view2d 11, agent 9, finishes 7, furniture 6, view3d 6, commands 4, heating 4, checks 1, network 1, routing 1, spec 1 | — |
+| `S.ents` | building 86, electrical 83, hvac 46, plumbing 43, shell 24, samples 20, drafting 19, views 15, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 6, commands 4, heating 4, checks 1, network 1, routing 1, spec 1 | — |
 | `S.layers` | shell 17, views 8, drafting 7, io 3, samples 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 23, drafting 13, views 10, commands 9, view3d 5, building 3, electrical 3, view2d 3, io 2 | — |
@@ -73,9 +73,9 @@
 | `scrHidden` | `src/core/document.js` | view3d (2) |
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
-| `uiHooks` | `src/core/document.js` | shell (15), views (9), building (5), view3d (3), drafting (2), furniture (2), view2d (2), agent (1), electrical (1), routing (1) |
+| `uiHooks` | `src/core/document.js` | shell (15), views (9), building (5), view3d (3), drafting (2), furniture (2), view2d (2), agent (1), checks (1), electrical (1), routing (1) |
 | `view` | `src/core/document.js` | building (14), electrical (7), views (7), finishes (6), hvac (6), furniture (5), drafting (4), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
-| `visible` | `src/core/document.js` | electrical (13), plumbing (13), hvac (7), building (6), views (5), drafting (4), network (4), finishes (3), view2d (3), view3d (3), io (2), routing (2), checks (1), commands (1), furniture (1), heating (1), shell (1), spec (1) |
+| `visible` | `src/core/document.js` | electrical (13), plumbing (13), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), io (2), routing (2), checks (1), commands (1), furniture (1), heating (1), shell (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |
 | `wsView` | `src/core/document.js` | shell (3), view2d (1) |
 | `areaPickDist` | `src/core/entity-geometry.js` | building (1), electrical (1), heating (1), hvac (1), network (1) |

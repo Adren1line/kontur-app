@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (761 строк)
+### src/app/boot.js (771 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 275 | — |  |
-| `uiHooks.redraw` | 604 | — |  |
+| `xBoot` | 279 | — |  |
+| `uiHooks.redraw` | 614 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -21,7 +21,7 @@ Project browser panel
 | `renderBrowser` | 29 | в |  |
 | `initBrowserPanel` | 55 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/catalog.js (291 строк)
+### src/ui/catalog.js (303 строк)
 
 Catalogue dialog: items, thumbnails, prices, insertion
 
@@ -29,16 +29,16 @@ Catalogue dialog: items, thumbnails, prices, insertion
 |---|---|---|---|
 | `catalogItems` | 21 | э | (io 1) |
 | `makeThumb` | 25 | э | (io 1) |
-| `ensureThumbs` | 60 | — |  |
-| `openCatalog` | 73 | э | (io 3, catalog 1, commands 1) |
-| `thumbHtml` | 85 | — |  |
-| `priceOf` | 89 | в |  |
-| `renderCatalog` | 94 | — |  |
-| `renderCatDetail` | 127 | — |  |
-| `renderCatalogGridOnly` | 223 | — |  |
-| `insertAsset` | 228 | — |  |
-| `catWindow` | 235 | — | Builds the catalogue window on the first call (hidden): header buttons, search, categories, grid and the details pane, and wires its events |
-| `wireCatalog` | 270 | — | Wires the events of the catalogue window (the list, the cards, the search) |
+| `ensureThumbs` | 72 | — |  |
+| `openCatalog` | 85 | э | (io 3, catalog 1, commands 1) |
+| `thumbHtml` | 97 | — |  |
+| `priceOf` | 101 | в |  |
+| `renderCatalog` | 106 | — |  |
+| `renderCatDetail` | 139 | — |  |
+| `renderCatalogGridOnly` | 235 | — |  |
+| `insertAsset` | 240 | — |  |
+| `catWindow` | 247 | — | Builds the catalogue window on the first call (hidden): header buttons, search, categories, grid and the details pane, and wires its events |
+| `wireCatalog` | 282 | — | Wires the events of the catalogue window (the list, the cards, the search) |
 
 ### src/ui/command-line.js (235 строк)
 
@@ -213,7 +213,7 @@ Engineering dialog (groups, panel, collector)
 | `defineTools: coll` | 324 | — |  |
 | `initMepDialog` | 337 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
-### src/ui/object-dialog.js (555 строк)
+### src/ui/object-dialog.js (573 строк)
 
 Object settings dialog: form + 3D / exploded preview
 
@@ -225,20 +225,20 @@ Object settings dialog: form + 3D / exploded preview
 | `odWindow` | 87 | — | The object settings window on the common frame (openWindow), built on the first opening: sections list on the left, the form in the middle,… |
 | `openObj` | 123 | э | Opens the object settings window for element e (electrical 1, hvac 1) |
 | `odInit` | 132 | — |  |
-| `odAxisDefault` | 161 | — |  |
-| `odBuildObj` | 179 | — |  |
-| `odExplode` | 206 | — |  |
-| `odRefresh` | 254 | в |  |
-| `odFit` | 304 | — |  |
-| `odRender` | 324 | — |  |
-| `odFormHtml` | 339 | — |  |
-| `odBindForm` | 362 | — |  |
-| `odBarHtml` | 379 | — |  |
-| `odBindBar` | 395 | — |  |
-| `od2d` | 424 | — |  |
-| `bindXA` | 515 | в |  |
-| `labelsApart` | 538 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
-| `odAxis` | 553 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
+| `odAxisDefault` | 179 | — |  |
+| `odBuildObj` | 197 | — |  |
+| `odExplode` | 224 | — |  |
+| `odRefresh` | 272 | в |  |
+| `odFit` | 322 | — |  |
+| `odRender` | 342 | — |  |
+| `odFormHtml` | 357 | — |  |
+| `odBindForm` | 380 | — |  |
+| `odBarHtml` | 397 | — |  |
+| `odBindBar` | 413 | — |  |
+| `od2d` | 442 | — |  |
+| `bindXA` | 533 | в |  |
+| `labelsApart` | 556 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
+| `odAxis` | 571 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
 
 ### src/ui/palette.js (319 строк)
 

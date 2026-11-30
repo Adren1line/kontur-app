@@ -46,7 +46,7 @@
 |---|---|---|---|
 | geometry | 0 | 1 / 1 | ок |
 | kernel | 0 | — | объявлено, не используется |
-| model | 1 | 1 / 6 | ок |
+| model | 1 | 1 / 7 | ок |
 | uikit | 2 | 1 / 2 | ок |
 | view2d | 2 | 1 / 1 | мимо depends |
 | view3d | 2 | 1 / 1 | мимо depends |
@@ -73,9 +73,9 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/checks/index.js` | 2 | Публичный API блока checks; генерируется tools/imports.js — не править вручную |
-| `src/blocks/checks/validation.js` | 154 | Model checks ("fool-proofing"): the framework that collects the issues for the Checks tab and the plan marks |
+| `src/blocks/checks/validation.js` | 158 | Model checks ("fool-proofing"): the framework that collects the issues for the Checks tab and the plan marks |
 
-Итого: 2 модулей, 156 строк.
+Итого: 2 модулей, 160 строк.
 <!-- auto:end -->
 
 ## Инварианты

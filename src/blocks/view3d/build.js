@@ -72,6 +72,8 @@ import {
   V3,
   cats3,
   edgeMat,
+  fitPixelRatio,
+  geoRelease,
   init3D,
   is3D,
   lodApply,
@@ -739,7 +741,7 @@ function devMeshesGeneric(e) {
 export function disposeObj(o) {
   o.traverse(c => {
     if (c.userData.shared) return;
-    if (c.geometry) c.geometry.dispose();
+    if (c.geometry) geoRelease(c.geometry);
     if (c.isLineSegments && !c.userData.edge && c.material) c.material.dispose();
   });
 }
@@ -898,6 +900,7 @@ function sync3DPass0(budget, tok, t0) {
   applySel3D();
   applyClip();
   fitShadow();
+  fitPixelRatio();
   req3();
   for (const f of s3Done.splice(0))
     try {

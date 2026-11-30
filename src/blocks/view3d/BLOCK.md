@@ -10,6 +10,8 @@
 
 Работа с точками на поверхностях и в рабочей плоскости (placing.js); качество поверхности по расстоянию до камеры (quality.js).
 
+Пул WebGL-контекстов (gl-pool.js): основной рендерер 3D — единственный постоянный контекст; вспомогательные (окно объекта, щит, «пирог» стены, листы, миниатюры каталога, AR) создаются через `glCreate` и отдаются (forceContextLoss), когда их холст скрыт дольше 8 с; владелец получает `onRelease` и строит новый при следующем использовании. На телефоне (`data-form="phone"`): pixelRatio ≤ 1,5 (≤ 1,25 при сцене больше 600 тыс. треугольников, ≤ 1 при 1,5 млн), лёгкая сборка (`meshState.lite`: без деталей «только вблизи», TQK 1, до 28 граней, грубые рёбра гофры), одинаковые геометрии общие (`geoRelease` вместо `dispose`). Потеря контекста: сообщение в `#v3msg` и перерисовка при возврате.
+
 Путь и течение (flow-fx.js): подсветка пути выделенной трубы или провода поверх сцены, остальное приглушено, бегущие стрелки по ходу потока и подписи приёмников; кнопка «Течение» / команда ТЕЧЕНИЕ выключает анимацию. Подсветка объекта под перекрестием AR — hover-fx.js.
 
 <!-- auto:begin -->
@@ -29,7 +31,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view3d/index.js` (57 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (22 из 79) используются только внутри блока.
+Точка входа блока — `src/blocks/view3d/index.js` (67 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (26 из 93) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -57,12 +59,21 @@
 | `sync3DSoon` | `src/blocks/view3d/build.js` | shell (1) |
 | `cutReset` | `src/blocks/view3d/cutaway.js` | views (1) |
 | `cutSet` | `src/blocks/view3d/cutaway.js` | views (1) |
+| `flowFxFaultsOf` | `src/blocks/view3d/flow-fx.js` | views (1) |
+| `flowFxMode` | `src/blocks/view3d/flow-fx.js` | views (1) |
 | `flowFxOverview` | `src/blocks/view3d/flow-fx.js` | views (1) |
 | `flowFxShow` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
 | `flowFxState` | `src/blocks/view3d/flow-fx.js` | views (2), shell (1) |
 | `flowFxSync` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
 | `flowFxTick` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
 | `flowFxToggle` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
+| `glCreate` | `src/blocks/view3d/gl-pool.js` | shell (2), views (2), electrical (1) |
+| `glRatio` | `src/blocks/view3d/gl-pool.js` | views (2) |
+| `glRegister` | `src/blocks/view3d/gl-pool.js` | views (1) |
+| `glRelease` | `src/blocks/view3d/gl-pool.js` | shell (1) |
+| `glStats` | `src/blocks/view3d/gl-pool.js` | shell (1) |
+| `glSweep` | `src/blocks/view3d/gl-pool.js` | shell (1) |
+| `glTouch` | `src/blocks/view3d/gl-pool.js` | views (2), shell (1) |
 | `hoverFxSet` | `src/blocks/view3d/hover-fx.js` | views (2) |
 | `applyClip` | `src/blocks/view3d/network-view.js` | drafting (1) |
 | `isNetEnt` | `src/blocks/view3d/network-view.js` | building (1), view2d (1) |
@@ -75,6 +86,7 @@
 | `clearMarks3` | `src/blocks/view3d/placing.js` | commands (1) |
 | `W3` | `src/blocks/view3d/placing.js` | building (1), commands (1), electrical (1), finishes (1) |
 | `initQuality` | `src/blocks/view3d/quality.js` | shell (1) |
+| `dedupStats` | `src/blocks/view3d/scene.js` | shell (1) |
 | `edgeMat` | `src/blocks/view3d/scene.js` | building (2) |
 | `faceNormals` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `groupAddMesh` | `src/blocks/view3d/scene.js` | building (2), electrical (1) |
@@ -97,9 +109,9 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 5 / 14 | ок |
-| kernel | 0 | 7 / 14 | ок |
-| model | 1 | 7 / 43 | ок |
+| geometry | 0 | 5 / 15 | ок |
+| kernel | 0 | 8 / 15 | ок |
+| model | 1 | 7 / 44 | ок |
 | catalog | 2 | 2 / 4 | мимо depends |
 | checks | 2 | 1 / 3 | мимо depends |
 | commands | 2 | 4 / 15 | мимо depends |
@@ -135,18 +147,19 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/view3d/build.js` | 1221 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
+| `src/blocks/view3d/build.js` | 1224 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 337 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
-| `src/blocks/view3d/flow-fx.js` | 360 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
-| `src/blocks/view3d/hover-fx.js` | 68 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
-| `src/blocks/view3d/index.js` | 47 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
+| `src/blocks/view3d/flow-fx.js` | 737 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
+| `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
+| `src/blocks/view3d/hover-fx.js` | 69 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
+| `src/blocks/view3d/index.js` | 58 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view3d/network-view.js` | 161 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
-| `src/blocks/view3d/quality.js` | 55 | 3D surface quality: automatic by camera distance or fixed |
-| `src/blocks/view3d/scene.js` | 605 | three.js scene, materials, mesh groups, 3D view state |
+| `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
+| `src/blocks/view3d/scene.js` | 697 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 583 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 
-Итого: 10 модулей, 3802 строк.
+Итого: 11 модулей, 4487 строк.
 <!-- auto:end -->
 
 ## Инварианты

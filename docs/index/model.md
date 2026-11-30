@@ -65,7 +65,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `dimStyle` | 185 | э | (drafting 1, views 1) |
 | `annK` | 189 | — |  |
 | `dimTxt` | 193 | в | Text of a dimension value by the style: rounding step and units |
-| `uiHooks` | 202 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 15, views 9, building 5, view3d 3, drafting 2, furniture 2, view2d 2, agent 1, electrical 1, routing 1) |
+| `uiHooks` | 202 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 15, views 9, building 5, view3d 3, drafting 2, furniture 2, view2d 2, agent 1, checks 1, electrical 1, routing 1) |
 | `vpVis` | 203 | — |  |
 | `wsView` | 209 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 228 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |
@@ -80,7 +80,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `wsHide` | 303 | э | (io 1, shell 1) |
 | `in2d` | 309 | э | Drawn / picked / snapped in the current 2D context (in paper space the model is not there) (view2d 2, io 1, shell 1) |
 | `sysOff` | 312 | — | A ventilation system switched off in the list of systems hides its ducts and units |
-| `visible` | 319 | э | (electrical 13, plumbing 13, hvac 7, building 6, views 5, drafting 4, network 4, finishes 3, view2d 3, view3d 3, io 2, routing 2, checks 1, commands 1, furniture 1, heating 1, shell 1, spec 1) |
+| `visible` | 319 | э | (electrical 13, plumbing 13, hvac 7, building 6, views 5, drafting 4, network 4, view3d 4, finishes 3, view2d 3, io 2, routing 2, checks 1, commands 1, furniture 1, heating 1, shell 1, spec 1) |
 | `hasLeader` | 324 | э | A shown leader points at this element: its own caption would only double that text on the drawing (hvac 1, view2d 1) |
 | `pickable` | 325 | э | (shell 4, building 2, commands 2, drafting 1, view2d 1, view3d 1) |
 | `ANN_TYPES` | 330 | э | drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) (drafting 1) |

@@ -11,19 +11,27 @@ import { TAU } from './env.js';
    continuous swept tubes with parallel-transport frames and rounded corners — no slits between segments */
 /** Mutable state of this module that other modules read or change. */
 export const meshState = {
-  TQK: 1.6
+  TQK: 1.6,
+  /** light build for a phone: near-only micro details (lod 'n') are not built, rib steps are coarser */
+  lite: false
 };
 export function segQ(seg, r) {
   seg = seg || 12;
   if (seg <= 6) return seg;
   const b = Math.max(seg, Math.round(10 + 4 * Math.sqrt(Math.max(0, r || 0))));
-  return Math.max(8, Math.min(96, Math.round(b * meshState.TQK)));
+  return Math.max(8, Math.min(meshState.lite ? 28 : 96, Math.round(b * meshState.TQK)));
 }
 /**
  * A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between
  * r and r - depth. One mesh strip instead of a ring per rib.
  */
 export function ribSweep(mb, pts, r, depth, pitch, col, seg = 8, k = 2) {
+  // a phone: twice the pitch, fewer sides, a zigzag instead of a wave (a quarter of the vertices of a hose)
+  if (meshState.lite) {
+    pitch *= 2;
+    seg = Math.min(seg, 10);
+    k = Math.min(k, 2);
+  }
   // k points per pitch: 2 — a zigzag, 4 and more — a rounded wave
   const rad = j => (k <= 2 ? (j % 2 ? r - depth : r) : r - (depth * (1 - Math.cos((TAU * j) / k))) / 2);
   const Q = [pts[0]],
@@ -574,7 +582,7 @@ export function MB(xf) {
     },
     meshes() {
       return [...G.values()]
-        .filter(v => v.p.length)
+        .filter(v => v.p.length && !(meshState.lite && v.lod === 'n'))
         .map(v => {
           const m = { pos: new Float32Array(v.p), color: v.c, op: v.op };
           if (v.tag) m.tag = v.tag;

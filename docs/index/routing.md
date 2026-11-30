@@ -20,11 +20,11 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `CABLES` | 16 | э | engineering: electrics & ventilation (electrical 2, commands 1, shell 1) |
-| `cableMm` | 25 | э | (electrical 3, shell 1) |
+| `cableMm` | 25 | э | (electrical 4, shell 1) |
 | `CABLE_MAXA` | 29 | э | (hvac 1, shell 1) |
 | `BREAKERS` | 30 | э | (shell 1) |
-| `brkA` | 43 | э | (electrical 1, shell 1, views 1) |
-| `METHODS` | 47 | э | (electrical 3, commands 1, shell 1) |
+| `brkA` | 43 | э | (electrical 2, shell 1, views 1) |
+| `METHODS` | 47 | э | (electrical 4, commands 1, shell 1) |
 | `methodZ` | 52 | э | (electrical 2, shell 2, commands 1) |
 | `DEVK` | 53 | э | (electrical 17, hvac 9, samples 3, shell 3, agent 2, furniture 2, plumbing 2, building 1, commands 1, network 1, view2d 1, view3d 1) |
 | `FAMS` | 105 | э | (samples 3, hvac 2, agent 1, commands 1, electrical 1, plumbing 1, shell 1) |
@@ -104,19 +104,22 @@ Position designations of the panel apparatus (ГОСТ 2.710, through numbering 
 | `planMods` | 51 | — | The modules «Собрать щит» puts for the groups, in its order (without power supplies and buses): [{ id, k, g }] |
 | `panelDesignations` | 77 | э | Designations of the panel apparatus, numbered through the panel in the order of the modules: QF1, QF2…, QD1…, FV1… Returns { byMod: Map(mod… (electrical 1, views 1) |
 
-### src/blocks/routing/flow-path.js (260 строк)
+### src/blocks/routing/flow-path.js (293 строк)
 
 «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `flowProvider` | 22 | э | Registers the tracer of the element type `type`: a function (element) → FlowPath or null (the element has no flow) (electrical 1, plumbing 1) |
-| `hasFlow` | 26 | — | True when the element type has a flow tracer (a pipe, a cable route) |
-| `flowPathOf` | 30 | э | Flow path of the element (the whole line it belongs to, oriented), or null; kept per document version (C6) (shell 1) |
-| `uiHooks.flowPathOf` | 47 | — | → flowPathOf |
-| `d2` | 50 | — | Distance between two [x, y, …] points in the plan (mm) |
-| `flowPlen` | 52 | э | Length of a polyline of [x, y, z] points in the plan (mm) (electrical 1, plumbing 1) |
-| `segNear` | 58 | — | Nearest point of the segment a–b to p in the plan: { q: [x, y, z], t } (t — the share along the segment, 0…1) |
-| `subLine` | 66 | — | The part of a polyline between the plan-distances s0 and s1 from its start (with the cut points interpolated) |
-| `flowSolve` | 97 | э | Orients the line network that contains the line `start` (electrical 1, plumbing 1) |
-| `nodeKey` | 258 | — | Node key of the end `i` (0 — first, 1 — last point) of the line L as resolved in `ends` |
+| `flowProvider` | 28 | э | Registers the tracer of the element type `type`: a function (element) → FlowPath or null (the element has no flow) (electrical 1, plumbing 1) |
+| `hasFlow` | 32 | — | True when the element type has a flow tracer (a pipe, a cable route) |
+| `flowPathOf` | 36 | э | Flow path of the element (the whole line it belongs to, oriented), or null; kept per document version (C6) (electrical 1, plumbing 1, shell 1) |
+| `uiHooks.flowPathOf` | 53 | — | → flowPathOf |
+| `flowInfoProvider` | 58 | э | Registers the data provider of the element type `type`: a function (element) → { rows, tag } or null (electrical 1, plumbing 1) |
+| `flowInfoOf` | 63 | — | Data of the line piece for the card: { rows: [[name, value, 'bad'?]], tag } or null; kept per document version (C6) |
+| `uiHooks.flowInfoOf` | 80 | — | → flowInfoOf |
+| `d2` | 83 | — | Distance between two [x, y, …] points in the plan (mm) |
+| `flowPlen` | 85 | э | Length of a polyline of [x, y, z] points in the plan (mm) (electrical 1, plumbing 1) |
+| `segNear` | 91 | — | Nearest point of the segment a–b to p in the plan: { q: [x, y, z], t } (t — the share along the segment, 0…1) |
+| `subLine` | 99 | — | The part of a polyline between the plan-distances s0 and s1 from its start (with the cut points interpolated) |
+| `flowSolve` | 130 | э | Orients the line network that contains the line `start` (electrical 1, plumbing 1) |
+| `nodeKey` | 291 | — | Node key of the end `i` (0 — first, 1 — last point) of the line L as resolved in `ends` |

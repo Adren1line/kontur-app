@@ -106,9 +106,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 | commands | 2 | 6 / 14 | ок |
 | routing | 2 | 1 / 2 | ок |
 | spec | 2 | 2 / 2 | ок |
-| uikit | 2 | 12 / 26 | ок |
+| uikit | 2 | 12 / 27 | ок |
 | view2d | 2 | 10 / 45 | ок |
-| view3d | 2 | 7 / 34 | ок |
+| view3d | 2 | 7 / 43 | ок |
 | building | 3a | 10 / 42 | ок |
 | drafting | 3a | 4 / 4 | ок |
 | electrical | 3b | 3 / 3 | мимо depends, между 3b |
@@ -141,12 +141,12 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/views/ar/ar-focus.js` | 112 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
+| `src/blocks/views/ar/ar-focus.js` | 181 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
-| `src/blocks/views/ar/ar.js` | 1689 | Дополненная реальность в браузере телефона, без приложений и сервера |
+| `src/blocks/views/ar/ar.js` | 1730 | Дополненная реальность в браузере телефона, без приложений и сервера |
 | `src/blocks/views/mf-iso.js` | 313 | The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi… |
 | `src/blocks/views/node.js` | 132 | Node views: wall build-up at large scale |
-| `src/blocks/views/pie3d.js` | 526 | Wall "pie" in 3D and layered walls for views |
+| `src/blocks/views/pie3d.js` | 537 | Wall "pie" in 3D and layered walls for views |
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
 | `src/blocks/views/schemes.js` | 150 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
 | `src/blocks/views/sheet-model.js` | 261 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
@@ -160,9 +160,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/viewcube.js` | 396 | Видовой домик: простой дом с двускатной крышей, подписи стен, кольцо компаса (С/Ю/З/В) и кнопка «Домой» |
 | `src/blocks/views/viewcube3d.js` | 85 | Видовой домик в углу основного 3D-окна: показывает, откуда смотрит камера; щелчок по стене / крыше / ребру / углу / букве компаса плавно поворачивает камеру во… |
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
-| `src/blocks/views/views.js` | 1013 | Project views (plans, sections, elevations, nodes) and visibility of components |
+| `src/blocks/views/views.js` | 1027 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 20 модулей, 11269 строк.
+Итого: 20 модулей, 11404 строк.
 <!-- auto:end -->
 
 ## Инварианты

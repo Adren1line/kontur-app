@@ -7,8 +7,9 @@
  * правила: что является узлом, источником и приёмником.
  */
 import { S, visible } from '../../core/document.js';
-import { flowPlen, flowProvider, flowSolve } from '../routing/index.js';
+import { flowInfoProvider, flowPathOf, flowPlen, flowProvider, flowSolve } from '../routing/index.js';
 import { FIXK } from './fixtures.js';
+import { VMAX, pipeHyd } from './pipe-network.js';
 import { PSYS, pipeBendSave, pipeEnds, pipeZ, pkind, portAt } from './pipes.js';
 
 /** Systems where the flow goes TO the root: sewage (to the riser), heating return, circulation. */
@@ -102,7 +103,28 @@ function pipeFlowPath(e) {
         : `Приборов: ${consumers} → к коллектору / котлу`
       : `К приборам: ${consumers}`
   ];
+  // the load of the line: the design flow at its source end (the whole network is downstream), counted once when asked
+  let load;
+  const loadOf = () => {
+    if (load === undefined) {
+      load = null;
+      if (kind === 'water') {
+        const rr = R.runs.find(r => (R.nodes.get(r.from) || {}).root) || R.runs[0];
+        const pe = rr && S.ents.find(x => x.id === rr.id);
+        const H = pe && pipeHyd(pe);
+        if (H && H.Q > 0) load = { q: H.Q, v: H.v };
+      }
+    }
+    return load;
+  };
   return {
+    get load() {
+      return loadOf();
+    },
+    get act() {
+      const L = loadOf();
+      return L ? Math.min(1, Math.max(0.15, L.q / 0.5)) : null;
+    },
     kind,
     sys,
     title: S0.full,
@@ -122,3 +144,25 @@ function pipeFlowPath(e) {
   };
 }
 flowProvider('pipe', pipeFlowPath);
+/** Decimal with a comma, as the program writes numbers. */
+const pfx = (v, n = 2) => v.toFixed(n).replace('.', ',');
+/**
+ * Data of a pipe piece for the card in AR: Ø, material, and — for water — the design flow and velocity of the piece from the
+ * hydraulics of the program (pipeHyd: DIN 1988-300, simplified). Pressure and temperature are not computed by the program: no rows.
+ */
+function pipeFlowInfo(e) {
+  const S0 = PSYS[e.sys] || PSYS.hvs;
+  const rows = [];
+  if (typeof e.d === 'number') rows.push(['Ø', `${e.d} мм`]);
+  if (e.mat) rows.push(['Материал', e.mat]);
+  const H = pipeHyd(e);
+  if (H && H.Q > 0) {
+    rows.push(['Расход (расч.)', `${pfx(H.Q)} л/с`]);
+    rows.push(['Скорость', `${pfx(H.v)} м/с`, H.v > VMAX ? 'bad' : '']);
+    rows.push(['Внутр. Ø', `${pfx(H.di, 1)} мм`]);
+  }
+  const P = flowPathOf(e);
+  if (P) rows.push(['Трасса', `${pfx(P.len / 1000, 1)} м`]);
+  return { rows, tag: (typeof e.d === 'number' ? `Ø${e.d}` : S0.n) + (H && H.Q > 0 ? ` · ${pfx(H.Q)} л/с` : '') };
+}
+flowInfoProvider('pipe', pipeFlowInfo);

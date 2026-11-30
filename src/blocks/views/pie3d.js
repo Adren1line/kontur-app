@@ -34,14 +34,22 @@ import {
 import { blkMeshes } from '../electrical/index.js';
 import { withZones } from '../finishes/index.js';
 import { esc } from '../uikit/index.js';
-import { build3, disposeObj, meshGroup } from '../view3d/index.js';
+import { build3, disposeObj, glCreate, meshGroup } from '../view3d/index.js';
 import { VST, applyVis, bindCats, catsUI, partCat } from './views.js';
 
 /* 3D wall "pie", layered walls in views, engineering views
    (horizontal / complex sections, 3D section box, components) */
-export function make3View(host, bg) {
-  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-  r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+/**
+ * A small orbit 3D view in `host` (wall pie, section box) on its own renderer taken from the GL pool: when the host is
+ * hidden for long the context is released and onRelease tells the owner to build a new view on the next use.
+ * @param {HTMLElement} host the container
+ * @param {number} [bg] background colour
+ * @param {Function} [onRelease] called when the pool has released the renderer
+ * @returns {object} the view (r, scene, cam, ctl, set, fit, render …)
+ */
+export function make3View(host, bg, onRelease) {
+  const r = glCreate('pie', { antialias: true, preserveDrawingBuffer: true }, { onRelease });
+  if (!r) throw new Error('WebGL недоступен');
   r.outputEncoding = THREE.sRGBEncoding;
   r.localClippingEnabled = true;
   host.appendChild(r.domElement);
@@ -302,7 +310,10 @@ export function renderPie3D(t, root) {
   if (!WT3.host) {
     WT3.host = document.createElement('div');
     WT3.host.className = 'pie3';
-    WT3.v = make3View(WT3.host);
+    WT3.v = make3View(WT3.host, undefined, () => {
+      WT3.host = null;
+      WT3.v = null;
+    });
   }
   ph.appendChild(WT3.host);
   const { g, legend } = wallPie3D(t);

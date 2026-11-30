@@ -28,4 +28,4 @@ Environment: DOM handles of the main canvas and command input, colour constants,
 | `TFONT` | 22 | э | (building 8, views 7, electrical 4, finishes 3, drafting 2, hvac 2, network 2, routing 2, commands 1, model 1, view2d 1, view3d 1) |
 | `C` | 23 | э | (building 10, drafting 5, furniture 5, hvac 5, electrical 3, network 3, plumbing 2, commands 1, finishes 1, heating 1, io 1, shell 1, view2d 1, views 1) |
 | `DS` | 44 | э | (drafting 4, model 2, views 1) |
-| `HAS3` | 45 | э | (shell 2, views 2, io 1, view3d 1) |
+| `HAS3` | 45 | э | (shell 2, view3d 2, views 2, io 1) |
