@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-yDgSJTQqCjmpEQbCIfunCjFWnp25BqDJX98mcoorMYI=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-+2sq+p0aYrwzLcf5GIZ0s8ENsd1zLRbT9J4dyH5cv3I=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -1486,6 +1486,10 @@ details.ps dl {
 }
 #catlist button .cnt {
   margin-left: auto;
+}
+#catlist button.sub {
+  padding-left: 25px;
+  font-size: 0.92em;
 }
 #catlist button:hover {
   background: var(--panel2);
@@ -18483,7 +18487,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.119';
+const APP_VER = '59.120';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -18825,6 +18829,7 @@ const CATS = [
   ['Лестницы', '#d6c27a'],
   ['Отделка', '#9ccf6a'],
   ['Мебель', '#a493f2'],
+  ['Кафе', '#e0a458'],
   ['Сантехника', '#4fd1c5'],
   ['Освещение', '#f2d15e'],
   ['Электрика', '#c97cf0'],
@@ -23111,6 +23116,2646 @@ function MB(xf) {
         });
     }
   };
+}
+
+// ===== blocks/catalog/cafe-parts.js =====
+/**
+ * blocks/catalog/cafe-parts
+ *
+ * Geometry helpers of the café furniture recipes: lofts of rounded rectangles (seats, table tops, tapered legs), bodies of
+ * revolution (pedestals, poufs, pots), thick curved sheets (shells, backs), bent tubes and the colour palette of the set.
+ * Everything is built into a mesh builder (core/mesh.js MB) in millimetres, z up, the front of an item looks to −y; the
+ * recipes (cafe-seating.js, cafe-tables.js) call these functions and never write triangles themselves. Smooth shading is
+ * switched on only inside the helpers, the 90° edges of a loft stay sharp (the viewer averages normals within ~57°).
+ */
+
+
+
+/** Palette of the café set (sRGB hex): wood, metal, upholstery, plastic, stone and plants. */
+const CF = {
+  beech: '#c9a26e',
+  oak: '#b68c58',
+  ash: '#d8c3a0',
+  walnut: '#6b4630',
+  dark: '#4b3527',
+  black: '#25272a',
+  graphite: '#3c4046',
+  brass: '#b99a58',
+  chrome: '#c9ced4',
+  iron: '#2f3033',
+  steel: '#9aa1a9',
+  cane: '#d8ba7c',
+  rattan: '#b78a52',
+  white: '#ecebe6',
+  cream: '#e4d9c4',
+  sage: '#8a9b87',
+  mustard: '#cba24a',
+  terra: '#b6694b',
+  navy: '#3b4c66',
+  grey: '#8d9299',
+  coffee: '#5b4535',
+  rose: '#c98f86',
+  teal: '#3e7a7a',
+  green: '#42624f',
+  leather: '#7a4a30',
+  marble: '#e8e5df',
+  stone: '#bdb8ae',
+  glass: '#bfe3f0',
+  plant: '#58874a',
+  plant2: '#77a35a',
+  soil: '#4a3a2e',
+  chalk: '#e9e9e2'
+};
+
+/** Squared length of the normal of the triangle abc (zero for a degenerate one). */
+function cfArea2(a, b, c) {
+  const ux = b[0] - a[0],
+    uy = b[1] - a[1],
+    uz = b[2] - a[2],
+    vx = c[0] - a[0],
+    vy = c[1] - a[1],
+    vz = c[2] - a[2];
+  const x = uy * vz - uz * vy,
+    y = uz * vx - ux * vz,
+    z = ux * vy - uy * vx;
+  return x * x + y * y + z * z;
+}
+/** Adds the triangle abc unless it is degenerate (the rounded rectangles repeat points where the radius is zero). */
+function cfTri(mb, col, a, b, c, op) {
+  if (cfArea2(a, b, c) > 1e-3) mb.tri3(col, a, b, c, op);
+}
+/** Adds the triangle abc turned so that its normal looks along `e` (the side walls of a sheet). */
+function cfTriOut(mb, col, a, b, c, e, op) {
+  const ux = b[0] - a[0],
+    uy = b[1] - a[1],
+    uz = b[2] - a[2],
+    vx = c[0] - a[0],
+    vy = c[1] - a[1],
+    vz = c[2] - a[2];
+  const d = (uy * vz - uz * vy) * e[0] + (uz * vx - ux * vz) * e[1] + (ux * vy - uy * vx) * e[2];
+  if (d >= 0) cfTri(mb, col, a, b, c, op);
+  else cfTri(mb, col, a, c, b, op);
+}
+
+/** Outline of the rounded rectangle x0..x1 × y0..y1 (corner radius r, k points per corner), counter-clockwise. */
+function cfRR(x0, y0, x1, y1, r, k) {
+  const o = [];
+  const c = [
+    [x1 - r, y0 + r, -90],
+    [x1 - r, y1 - r, 0],
+    [x0 + r, y1 - r, 90],
+    [x0 + r, y0 + r, 180]
+  ];
+  for (const [cx, cy, a0] of c)
+    for (let i = 0; i <= k; i++) {
+      const a = ((a0 + (90 * i) / k) * Math.PI) / 180;
+      o.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+  return o;
+}
+
+/**
+ * Loft of rounded rectangles, bottom to top: a layer is {z, x0, y0, x1, y1, r} (the plan corner radius r), every layer has the
+ * same number of points, so layers may shift and narrow (a tapered or leaning leg, a seat with a rounded edge). Both ends are
+ * closed. o: k — points per corner, capLo / capHi — false leaves an end open, smooth — false gives hard edges.
+ */
+function cfLoft(mb, layers, col, o = {}) {
+  const k = o.k || 5;
+  const R = layers.map(l => cfRR(l.x0, l.y0, l.x1, l.y1, Math.max(l.r || 0, 0.01), k).map(p => [p[0], p[1], l.z]));
+  const n = R[0].length;
+  mb.smooth(o.smooth !== false);
+  for (let i = 0; i + 1 < R.length; i++)
+    for (let j = 0; j < n; j++) {
+      const j2 = (j + 1) % n;
+      cfTri(mb, col, R[i][j], R[i][j2], R[i + 1][j2]);
+      cfTri(mb, col, R[i][j], R[i + 1][j2], R[i + 1][j]);
+    }
+  const cap = (ring, up) => {
+    const c = [0, 1, 2].map(a => ring.reduce((t, p) => t + p[a], 0) / n);
+    for (let j = 0; j < n; j++) {
+      const j2 = (j + 1) % n;
+      if (up) cfTri(mb, col, c, ring[j], ring[j2]);
+      else cfTri(mb, col, c, ring[j2], ring[j]);
+    }
+  };
+  if (o.capLo !== false) cap(R[0], false);
+  if (o.capHi !== false) cap(R[R.length - 1], true);
+  mb.smooth(false);
+}
+
+/**
+ * Profile [[z, inset], …] of a slab from z0 to z1 whose bottom edge is rounded with rb and the top edge with rt (k steps
+ * per quarter circle): the input of cfSlab.
+ */
+function cfFil(z0, z1, rb, rt, k = 4) {
+  const p = [];
+  if (rb > 0)
+    for (let i = 0; i <= k; i++) {
+      const a = (i / k) * (Math.PI / 2);
+      p.push([z0 + rb * (1 - Math.cos(a)), rb * (1 - Math.sin(a))]);
+    }
+  else p.push([z0, 0]);
+  if (rt > 0)
+    for (let i = 0; i <= k; i++) {
+      const a = (i / k) * (Math.PI / 2);
+      p.push([z1 - rt + rt * Math.sin(a), rt * (1 - Math.cos(a))]);
+    }
+  else p.push([z1, 0]);
+  return p;
+}
+
+/**
+ * Slab over the rectangle x0..x1 × y0..y1 with the plan corner radius o.cr (half of the shorter side — a disc or a stadium),
+ * profile prof = cfFil(z0, z1, rb, rt): every layer is the rectangle narrowed by the inset. o as for cfLoft.
+ */
+function cfSlab(mb, x0, y0, x1, y1, prof, col, o = {}) {
+  const cr = o.cr || 0;
+  const layers = prof.map(([z, d]) => ({
+    z,
+    x0: x0 + d,
+    y0: y0 + d,
+    x1: x1 - d,
+    y1: y1 - d,
+    r: Math.min(Math.max(cr - d, 0.01), (x1 - x0) / 2 - d, (y1 - y0) / 2 - d)
+  }));
+  cfLoft(mb, layers, col, o);
+}
+
+/** Round slab (a table top, a seat, a base) of the radius R with rounded edges rb (bottom) and rt (top). */
+function cfDisc(mb, cx, cy, z0, z1, R, col, rb = 0, rt = 0, o = {}) {
+  cfSlab(mb, cx - R, cy - R, cx + R, cy + R, cfFil(z0, z1, rb, rt, o.fk || 4), col, { cr: R, k: o.k || 10, ...o });
+}
+
+/**
+ * Body of revolution about the vertical axis through (cx, cy): prof = [[r, z], …] from the bottom (a closed solid starts and
+ * ends on the axis, r = 0). o: seg — facets, a0 / a1 — the angular range (a sector with its own colour), xf(p, a, i) — a
+ * free-form deformation of every point, smooth — false for hard shading.
+ */
+function cfLathe(mb, prof, col, o = {}) {
+  const seg = o.seg || 32,
+    a0 = o.a0 || 0,
+    a1 = o.a1 ?? TAU,
+    cx = o.cx || 0,
+    cy = o.cy || 0;
+  const full = Math.abs(a1 - a0 - TAU) < 1e-6;
+  const cols = full ? seg : seg + 1;
+  const R = prof.map(([r, z]) => {
+    const ring = [];
+    for (let j = 0; j < cols; j++) {
+      const a = a0 + ((a1 - a0) * j) / seg;
+      const p = [cx + r * Math.cos(a), cy + r * Math.sin(a), z];
+      ring.push(o.xf ? o.xf(p, a, r, z) : p);
+    }
+    return ring;
+  });
+  mb.smooth(o.smooth !== false);
+  for (let i = 0; i + 1 < R.length; i++)
+    for (let j = 0; j < seg; j++) {
+      const j2 = full ? (j + 1) % seg : j + 1;
+      cfTri(mb, col, R[i][j], R[i][j2], R[i + 1][j2]);
+      cfTri(mb, col, R[i][j], R[i + 1][j2], R[i + 1][j]);
+    }
+  mb.smooth(false);
+}
+
+/**
+ * Thick curved sheet: f(u, v) → [x, y, z] is its middle surface (u, v from 0 to 1), th the thickness (the top side looks
+ * along ∂u × ∂v, o.flip turns it), nu × nv cells. o: off(u, v) — extra shift along the normal (ribs, weaving, channels),
+ * parts: [{v1, tag}] — names of the stripes along v (the seat and the back of one shell), edges — false leaves the rim open.
+ */
+function cfSheet(mb, f, nu, nv, th, col, o = {}) {
+  const sg = o.flip ? -1 : 1,
+    h = 1e-3;
+  const T = [],
+    B = [],
+    M = [];
+  for (let i = 0; i <= nu; i++) {
+    T.push([]);
+    B.push([]);
+    M.push([]);
+    for (let j = 0; j <= nv; j++) {
+      const u = i / nu,
+        v = j / nv;
+      const p = f(u, v);
+      const pu = f(Math.min(1, u + h), v),
+        pu0 = f(Math.max(0, u - h), v),
+        pv = f(u, Math.min(1, v + h)),
+        pv0 = f(u, Math.max(0, v - h));
+      const du = [pu[0] - pu0[0], pu[1] - pu0[1], pu[2] - pu0[2]],
+        dv = [pv[0] - pv0[0], pv[1] - pv0[1], pv[2] - pv0[2]];
+      let n = [du[1] * dv[2] - du[2] * dv[1], du[2] * dv[0] - du[0] * dv[2], du[0] * dv[1] - du[1] * dv[0]];
+      const l = Math.hypot(n[0], n[1], n[2]) || 1;
+      n = n.map(x => (x / l) * sg);
+      const d = o.off ? o.off(u, v) : 0;
+      T[i].push([p[0] + n[0] * (th / 2 + d), p[1] + n[1] * (th / 2 + d), p[2] + n[2] * (th / 2 + d)]);
+      B[i].push([p[0] + n[0] * (d - th / 2), p[1] + n[1] * (d - th / 2), p[2] + n[2] * (d - th / 2)]);
+      M[i].push(p);
+    }
+  }
+  const parts = o.parts || null;
+  const tagOf = j => {
+    if (!parts) return;
+    const v = (j + 0.5) / nv;
+    const q = parts.find(x => v <= x.v1) || parts[parts.length - 1];
+    mb.tag(q.tag);
+  };
+  mb.smooth(true);
+  for (let j = 0; j < nv; j++) {
+    tagOf(j);
+    for (let i = 0; i < nu; i++) {
+      const [a, b, c, d] = [T[i][j], T[i + 1][j], T[i + 1][j + 1], T[i][j + 1]];
+      if (sg > 0) {
+        cfTri(mb, col, a, b, c);
+        cfTri(mb, col, a, c, d);
+      } else {
+        cfTri(mb, col, a, c, b);
+        cfTri(mb, col, a, d, c);
+      }
+      const [e, f2, g, k] = [B[i][j], B[i + 1][j], B[i + 1][j + 1], B[i][j + 1]];
+      if (sg > 0) {
+        cfTri(mb, col, e, g, f2);
+        cfTri(mb, col, e, k, g);
+      } else {
+        cfTri(mb, col, e, f2, g);
+        cfTri(mb, col, e, g, k);
+      }
+    }
+  }
+  if (o.edges !== false) {
+    const dir = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    for (let j = 0; j < nv; j++) {
+      tagOf(j);
+      for (const [i, i2] of [
+        [0, 1],
+        [nu, nu - 1]
+      ]) {
+        const e = dir(M[i][j], M[i2][j]);
+        cfTriOut(mb, col, T[i][j], T[i][j + 1], B[i][j + 1], e);
+        cfTriOut(mb, col, T[i][j], B[i][j + 1], B[i][j], e);
+      }
+    }
+    for (const [j, j2] of [
+      [0, 1],
+      [nv, nv - 1]
+    ]) {
+      tagOf(j === 0 ? 0 : nv - 1);
+      for (let i = 0; i < nu; i++) {
+        const e = dir(M[i][j], M[i][j2]);
+        cfTriOut(mb, col, T[i][j], T[i + 1][j], B[i + 1][j], e);
+        cfTriOut(mb, col, T[i][j], B[i + 1][j], B[i][j], e);
+      }
+    }
+  }
+  mb.smooth(false);
+}
+
+/**
+ * Bent tube along the points (the corners are rounded with the bend radius o.bend, default 60), r — radius or [r0, r1] of a
+ * 2-point taper. An end on the floor (z = 0) is cut flat: the end point is lifted so the tilted end ring touches z = 0.
+ */
+function cfTube(mb, pts, r, col, o = {}) {
+  const q = pts.map(p => p.slice());
+  const rr = Array.isArray(r) ? r : [r, r];
+  [
+    [0, 1, rr[0]],
+    [q.length - 1, q.length - 2, rr[rr.length - 1]]
+  ].forEach(([i, j, rad]) => {
+    if (q[i][2] > 0.5) return;
+    const d = [q[j][0] - q[i][0], q[j][1] - q[i][1], q[j][2] - q[i][2]];
+    const l = Math.hypot(d[0], d[1], d[2]) || 1;
+    q[i][2] += rad * Math.sqrt(Math.max(0, 1 - (d[2] / l) * (d[2] / l)));
+  });
+  const path = o.bend === 0 ? q : roundPath(q, o.bend ?? 60).pts;
+  mb.sweep(path, r, col, o.seg || 12);
+}
+
+/** Tube along the curve fn(t), t from 0 to 1, sampled in n steps (rings, loops, arcs). */
+function cfCurve(mb, fn, n, r, col, o = {}) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push(fn(i / n));
+  mb.sweep(pts, r, col, o.seg || 12);
+}
+
+/** Horizontal ring (a tube bent into a circle) of the radius R at the height z, tube radius r. */
+function cfRing(mb, cx, cy, z, R, r, col, o = {}) {
+  const n = o.n || 40;
+  cfCurve(mb, t => [cx + R * Math.cos(t * TAU), cy + R * Math.sin(t * TAU), z], n, r, col, o);
+}
+
+/** Leg of a rectangular section: from the floor level z0 (w0 × d0, centre x, y) up to z1 (w1 × d1, shifted by dx, dy), rounded edges r. */
+function cfLeg(mb, x, y, z0, z1, w0, d0, w1, d1, col, o = {}) {
+  const dx = o.dx || 0,
+    dy = o.dy || 0,
+    r = o.r ?? 3;
+  cfLoft(
+    mb,
+    [
+      { z: z0, x0: x - w0 / 2, y0: y - d0 / 2, x1: x + w0 / 2, y1: y + d0 / 2, r: Math.min(r, w0 / 2, d0 / 2) },
+      {
+        z: z1,
+        x0: x + dx - w1 / 2,
+        y0: y + dy - d1 / 2,
+        x1: x + dx + w1 / 2,
+        y1: y + dy + d1 / 2,
+        r: Math.min(r, w1 / 2, d1 / 2)
+      }
+    ],
+    col,
+    { k: o.k || 3, ...o }
+  );
+}
+
+/** Round tapered leg between two points (radius r0 at A, r1 at B); an end on the floor is cut flat (see cfTube). */
+function cfRod(mb, A, B, r0, r1, col, seg = 14) {
+  cfTube(mb, [A, B], [r0, r1], col, { bend: 0, seg });
+}
+
+/** Lathe profile of a fillet quarter: from (r0, z0) to (r1, z1), bulging as a convex arc (k steps), for pouf and pot shoulders. */
+function cfArc(r0, z0, r1, z1, k = 5, convex = true) {
+  const p = [];
+  for (let i = 0; i <= k; i++) {
+    const a = (i / k) * (Math.PI / 2);
+    const s = convex ? Math.sin(a) : 1 - Math.cos(a),
+      c = convex ? 1 - Math.cos(a) : Math.sin(a);
+    p.push([r0 + (r1 - r0) * s, z0 + (z1 - z0) * c]);
+  }
+  return p;
+}
+
+/** Catmull-Rom spline through the points, n samples per span: smooth bent-wood curves. */
+function cfSpline(pts, n = 8) {
+  const out = [];
+  const g = i => pts[Math.max(0, Math.min(pts.length - 1, i))];
+  for (let i = 0; i < pts.length - 1; i++)
+    for (let k = 0; k < n; k++) {
+      const t = k / n,
+        t2 = t * t,
+        t3 = t2 * t;
+      out.push(
+        [0, 1, 2].map(
+          a =>
+            0.5 *
+            (2 * g(i)[a] +
+              (-g(i - 1)[a] + g(i + 1)[a]) * t +
+              (2 * g(i - 1)[a] - 5 * g(i)[a] + 4 * g(i + 1)[a] - g(i + 2)[a]) * t2 +
+              (-g(i - 1)[a] + 3 * g(i)[a] - 3 * g(i + 1)[a] + g(i + 2)[a]) * t3)
+        )
+      );
+    }
+  out.push(pts[pts.length - 1].slice());
+  return out;
+}
+
+// ===== blocks/catalog/cafe-seating.js =====
+/**
+ * blocks/catalog/cafe-seating
+ *
+ * Recipes of the café seating: chairs, bar stools, armchairs, poufs, sofas and banquettes. A recipe is a record {id, name,
+ * sub, w, d, h, seat, mat, ifc, tags, build(mb)}: the size is the nominal bounding box of the built mesh, seat — the height
+ * of the seat surface (the mesh tagged «Сиденье» ends exactly there), build draws the item with the helpers of cafe-parts.js.
+ * The front of an item looks to −y, the back to +y. Nothing here is stored: the meshes are built on first use (cafe-lib.js).
+ */
+
+
+/** Bentwood («венский») chair: round cane seat, splayed turned legs, one bent loop of the rear legs and the back. */
+function cfChairVienna(mb) {
+  const W = CF.dark;
+  mb.tag('Сиденье');
+  cfDisc(mb, 0, 0, 430, 450, 200, CF.cane, 0, 5);
+  mb.tag('Обод и царга');
+  cfRing(mb, 0, 0, 424, 204, 12, W);
+  for (const s of [-1, 1])
+    cfTube(
+      mb,
+      [
+        [s * 158, -168, 300],
+        [s * 166, 192, 300]
+      ],
+      8,
+      W,
+      { bend: 0 }
+    );
+  mb.tag('Ножки и спинка');
+  for (const s of [-1, 1]) cfRod(mb, [s * 150, -150, 430], [s * 172, -212, 0], 17, 12, W);
+  const half = [
+    [-185, 225, 0],
+    [-160, 170, 430],
+    [-150, 150, 600],
+    [-138, 142, 780],
+    [-106, 136, 850],
+    [-56, 131, 880],
+    [0, 129, 887]
+  ];
+  const left = cfSpline(half, 7);
+  const right = left
+    .slice(0, -1)
+    .reverse()
+    .map(p => [-p[0], p[1], p[2]]);
+  cfTube(mb, [...left, ...right], 13, W, { bend: 0, seg: 14 });
+  cfCurve(mb, t => [128 * Math.cos(t * 2 * Math.PI), 146, 690 + 88 * Math.sin(t * 2 * Math.PI)], 36, 8, W);
+}
+
+/** Chair with a back of horizontal slats: oak frame with tapered square legs, the rear legs lean back. */
+function cfChairSlat(mb) {
+  mb.tag('Ножки');
+  for (const s of [-1, 1]) {
+    cfLeg(mb, s * 185, -190, 0, 430, 36, 36, 30, 30, CF.oak, { r: 5 });
+    cfLeg(mb, s * 185, 185, 0, 850, 36, 34, 28, 26, CF.oak, { r: 5, dy: 36 });
+  }
+  mb.tag('Царги');
+  mb.rbox(-170, -200, 360, 170, -178, 420, 4, CF.oak);
+  mb.rbox(-170, 175, 360, 170, 197, 420, 4, CF.oak);
+  for (const s of [-1, 1]) mb.rbox(s * 185 - 11, -180, 360, s * 185 + 11, 180, 420, 4, CF.oak);
+  mb.tag('Сиденье');
+  cfSlab(mb, -205, -212, 205, 205, cfFil(430, 450, 0, 5), CF.beech, { cr: 24 });
+  mb.tag('Перекладины спинки');
+  for (const z of [560, 640, 720]) {
+    const dy = (36 * z) / 850;
+    cfLeg(mb, 0, 185 + dy, z, z + 56, 344, 14, 344, 14, CF.beech, { dy: 2, r: 4 });
+  }
+}
+
+/** Stackable metal chair: bent tubular frame, a pressed seat and a curved back panel. */
+function cfChairMetal(mb) {
+  const M = CF.graphite;
+  mb.tag('Каркас');
+  for (const s of [-1, 1]) {
+    cfTube(
+      mb,
+      [
+        [s * 192, -205, 0],
+        [s * 180, -175, 430]
+      ],
+      11,
+      M
+    );
+    cfTube(
+      mb,
+      [
+        [s * 192, 215, 0],
+        [s * 178, 180, 430],
+        [s * 172, 172, 600],
+        [s * 168, 172, 820]
+      ],
+      11,
+      M,
+      { bend: 90 }
+    );
+    cfTube(
+      mb,
+      [
+        [s * 187, -190, 330],
+        [s * 185, 195, 330]
+      ],
+      8,
+      M
+    );
+  }
+  cfTube(
+    mb,
+    [
+      [-186, -190, 330],
+      [186, -190, 330]
+    ],
+    8,
+    M
+  );
+  mb.tag('Сиденье');
+  cfSlab(mb, -200, -205, 200, 195, cfFil(432, 450, 0, 6), CF.sage, { cr: 36 });
+  mb.tag('Спинка');
+  cfSheet(
+    mb,
+    (u, v) => [-176 + 352 * u, 172 + 16 * (1 - Math.pow(2 * u - 1, 2)) + 4 * v, 580 + 230 * v],
+    14,
+    6,
+    7,
+    CF.sage,
+    { flip: true }
+  );
+}
+
+/** Moulded shell chair on four splayed wooden legs: the seat and the back are one curved plastic sheet. */
+function cfChairShell(mb) {
+  const prof = [
+    [-225, 440],
+    [-160, 434],
+    [-40, 428],
+    [80, 430],
+    [170, 462],
+    [225, 580],
+    [245, 700],
+    [248, 815]
+  ];
+  const at = v => {
+    const x = v * (prof.length - 1),
+      i = Math.min(prof.length - 2, Math.floor(x)),
+      f = x - i;
+    const sm = f * f * (3 - 2 * f);
+    return [prof[i][0] + (prof[i + 1][0] - prof[i][0]) * sm, prof[i][1] + (prof[i + 1][1] - prof[i][1]) * sm];
+  };
+  mb.tag('Корпус');
+  cfSheet(
+    mb,
+    (u, v) => {
+      const [y, z] = at(v);
+      const w = 235 - 18 * v;
+      const x = (2 * u - 1) * w;
+      const bowl = Math.pow(2 * u - 1, 2) * (8 + 26 * v);
+      return [x, y, z + bowl];
+    },
+    16,
+    30,
+    7,
+    CF.white,
+    {
+      parts: [
+        { v1: 0.43, tag: 'Сиденье' },
+        { v1: 1, tag: 'Спинка' }
+      ]
+    }
+  );
+  mb.tag('Ножки');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfRod(mb, [sx * 120, sy * 120, 418], [sx * 200, sy * 195, 0], 17, 11, CF.beech);
+}
+
+/** Upholstered chair: padded seat, ribbed (channel) back panel and tapered round wooden legs. */
+function cfChairUpholstered(mb) {
+  mb.tag('Ножки');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfRod(mb, [sx * 170, sy * 170, 400], [sx * 190, sy * 190, 0], 22, 13, CF.walnut);
+  mb.tag('Царга');
+  cfSlab(mb, -215, -215, 215, 215, cfFil(380, 412, 0, 0), CF.walnut, { cr: 40 });
+  mb.tag('Сиденье');
+  cfSlab(mb, -222, -222, 222, 222, cfFil(412, 450, 8, 22), CF.mustard, { cr: 48 });
+  mb.tag('Спинка');
+  for (const sx of [-1, 1]) mb.rbox(sx * 150 - 18, 188, 405, sx * 150 + 18, 232, 560, 6, CF.walnut);
+  cfSheet(
+    mb,
+    (u, v) => {
+      const x = (2 * u - 1) * 205;
+      return [x, 226 - 20 * Math.pow(2 * u - 1, 2) + 30 * v, 470 + 380 * v];
+    },
+    36,
+    10,
+    52,
+    CF.mustard,
+    { flip: true, off: (u, v) => 5 * Math.pow(Math.sin(u * Math.PI * 7), 2) * Math.min(1, v * 6, (1 - v) * 6) }
+  );
+}
+
+/** Chair with armrests: oak frame, upholstered seat and back, flat armrests on tall front posts. */
+function cfChairArms(mb) {
+  mb.tag('Каркас');
+  for (const s of [-1, 1]) {
+    cfLeg(mb, s * 245, -215, 0, 640, 40, 40, 32, 32, CF.oak, { r: 6 });
+    cfLeg(mb, s * 245, 215, 0, 830, 40, 38, 30, 28, CF.oak, { r: 6, dy: 40 });
+    mb.rbox(s * 245 - 18, -235, 628, s * 245 + 18, 240, 656, 9, CF.oak);
+  }
+  mb.rbox(-230, -215, 340, 230, -195, 410, 4, CF.oak);
+  mb.rbox(-230, 195, 340, 230, 215, 410, 4, CF.oak);
+  mb.tag('Сиденье');
+  cfSlab(mb, -228, -225, 228, 218, cfFil(405, 450, 6, 18), CF.terra, { cr: 34 });
+  mb.tag('Спинка');
+  cfLoft(
+    mb,
+    [
+      { z: 480, x0: -215, y0: 200, x1: 215, y1: 238, r: 20 },
+      { z: 820, x0: -205, y0: 238, x1: 205, y1: 276, r: 32 }
+    ],
+    CF.terra
+  );
+}
+
+/** Semi-armchair («полукресло»): a padded seat and a back that wraps round into the arms, on a tubular frame. */
+function cfChairSemi(mb) {
+  mb.tag('Каркас');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfRod(mb, [sx * 175, sy * 175, 420], [sx * 205, sy * 205, 0], 14, 10, CF.black);
+  cfRing(mb, 0, 0, 330, 262, 8, CF.black);
+  mb.tag('Сиденье');
+  cfSlab(mb, -235, -235, 235, 235, cfFil(405, 450, 6, 22), CF.teal, { cr: 80 });
+  mb.tag('Спинка и подлокотники');
+  cfSheet(
+    mb,
+    (u, v) => {
+      const a = (-125 + 250 * u) * (Math.PI / 180);
+      const top = 640 + 180 * Math.pow(Math.cos(a / 2), 2);
+      return [260 * Math.sin(a), 255 * Math.cos(a), 450 + v * (top - 450)];
+    },
+    30,
+    8,
+    44,
+    CF.teal,
+    { flip: true }
+  );
+}
+
+/** Folding bistro chair: crossed metal legs, a slatted wooden seat and a three-slat back. */
+function cfChairBistro(mb) {
+  const M = CF.green;
+  mb.tag('Каркас');
+  for (const s of [-1, 1]) {
+    cfTube(
+      mb,
+      [
+        [s * 200, -215, 0],
+        [s * 200, 165, 440],
+        [s * 200, 205, 820]
+      ],
+      10,
+      M,
+      { bend: 150 }
+    );
+    cfTube(
+      mb,
+      [
+        [s * 200, 225, 0],
+        [s * 200, -190, 440]
+      ],
+      10,
+      M
+    );
+    mb.cyl(s * 200 - s * 14, 0, 244, 252, 6, CF.steel, 10);
+  }
+  mb.tag('Сиденье');
+  for (let i = 0; i < 6; i++) {
+    const y = -215 + i * 62;
+    mb.rbox(-212, y, 436, 212, y + 54, 450, 4, CF.beech);
+  }
+  mb.tag('Спинка');
+  for (const z of [620, 700, 780]) cfLeg(mb, 0, 190 + (z - 440) * 0.1, z, z + 56, 392, 12, 392, 12, CF.beech, { r: 3 });
+}
+
+/** Wicker outdoor chair: rattan tubes, a round woven seat and an oval woven back (the weave is a coarse ribbed surface). */
+function cfChairWicker(mb) {
+  const R = CF.rattan;
+  mb.tag('Каркас');
+  for (const sx of [-1, 1]) {
+    cfTube(
+      mb,
+      [
+        [sx * 205, -220, 0],
+        [sx * 190, -170, 440]
+      ],
+      12,
+      R
+    );
+    cfTube(
+      mb,
+      [
+        [sx * 215, 230, 0],
+        [sx * 195, 190, 440],
+        [sx * 190, 175, 620]
+      ],
+      12,
+      R,
+      { bend: 90 }
+    );
+  }
+  cfRing(mb, 0, 0, 430, 215, 11, R);
+  cfRing(mb, 0, 0, 280, 262, 9, R);
+  mb.tag('Сиденье');
+  const top = [];
+  for (let r = 205; r >= 0; r -= 7) top.push([r, 447 + 2.5 * Math.cos((r * Math.PI) / 7)]);
+  cfLathe(mb, [[0, 432], [205, 432], ...top], CF.cane, { seg: 40 });
+  mb.tag('Спинка');
+  cfCurve(mb, t => [195 * Math.cos(t * 2 * Math.PI), 185, 720 + 120 * Math.sin(t * 2 * Math.PI)], 40, 11, R);
+  const back = [
+    [0, -10],
+    [188, -10]
+  ];
+  for (let r = 188; r >= 0; r -= 7) back.push([r, 10 + 2.5 * Math.cos((r * Math.PI) / 7)]);
+  cfLathe(mb, back, CF.cane, { seg: 40, xf: p => [p[0], 185 + p[2], 720 + p[1] * 0.62] });
+}
+
+/** Bar stool 750 with a round wooden seat on four splayed legs joined by a ring footrest. */
+function cfStoolRound(mb) {
+  mb.tag('Сиденье');
+  cfDisc(mb, 0, 0, 730, 750, 175, CF.oak, 0, 6);
+  mb.tag('Ножки');
+  for (let i = 0; i < 4; i++) {
+    const a = Math.PI / 4 + (i * Math.PI) / 2;
+    cfRod(mb, [140 * Math.cos(a), 140 * Math.sin(a), 730], [180 * Math.cos(a), 180 * Math.sin(a), 0], 14, 10, CF.black);
+  }
+  mb.tag('Подножка');
+  cfRing(mb, 0, 0, 280, 161, 9, CF.black);
+}
+
+/** Bar stool 750 with a back: padded seat, tubular frame with a footrest and a curved padded back. */
+function cfStoolBack(mb) {
+  mb.tag('Каркас');
+  for (const sx of [-1, 1]) {
+    cfTube(
+      mb,
+      [
+        [sx * 190, -190, 0],
+        [sx * 172, -172, 730]
+      ],
+      11,
+      CF.black
+    );
+    cfTube(
+      mb,
+      [
+        [sx * 190, 205, 0],
+        [sx * 172, 180, 730],
+        [sx * 168, 178, 1060]
+      ],
+      11,
+      CF.black,
+      { bend: 90 }
+    );
+    cfTube(
+      mb,
+      [
+        [sx * 181, -181, 270],
+        [sx * 181, 192, 270]
+      ],
+      8,
+      CF.brass
+    );
+  }
+  cfTube(
+    mb,
+    [
+      [-181, -181, 270],
+      [181, -181, 270]
+    ],
+    8,
+    CF.brass
+  );
+  mb.tag('Сиденье');
+  cfSlab(mb, -205, -205, 205, 195, cfFil(715, 750, 6, 16), CF.navy, { cr: 60 });
+  mb.tag('Спинка');
+  cfSheet(
+    mb,
+    (u, v) => [-175 + 350 * u, 182 + 20 * (1 - Math.pow(2 * u - 1, 2)) + 6 * v, 790 + 260 * v],
+    14,
+    6,
+    38,
+    CF.navy,
+    { flip: true }
+  );
+}
+
+/** Bar stool 750 on one leg: gas-lift column on a round base, a padded seat, a ring footrest on struts. */
+function cfStoolPedestal(mb) {
+  mb.tag('Основание');
+  cfLathe(
+    mb,
+    [
+      [0, 0],
+      [196, 0],
+      [200, 6],
+      [200, 14],
+      [170, 26],
+      [60, 38],
+      [32, 50],
+      [0, 50]
+    ],
+    CF.chrome,
+    { seg: 40 }
+  );
+  mb.tag('Стойка');
+  cfLathe(
+    mb,
+    [
+      [0, 50],
+      [28, 50],
+      [28, 520],
+      [34, 530],
+      [34, 640],
+      [24, 650],
+      [24, 700],
+      [0, 700]
+    ],
+    CF.chrome,
+    { seg: 24 }
+  );
+  mb.tag('Подножка');
+  cfRing(mb, 0, 0, 290, 180, 9, CF.chrome);
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 2 + 0.4;
+    cfTube(
+      mb,
+      [
+        [0, 0, 290],
+        [180 * Math.cos(a), 180 * Math.sin(a), 290]
+      ],
+      7,
+      CF.chrome
+    );
+  }
+  mb.tag('Сиденье');
+  cfLathe(
+    mb,
+    [
+      [0, 690],
+      [170, 690],
+      [185, 700],
+      [190, 730],
+      [180, 744],
+      [150, 750],
+      [0, 750]
+    ],
+    CF.rust || CF.terra,
+    { seg: 40 }
+  );
+}
+
+/** Semi-bar stool 650: wooden frame with a footrest, a padded seat and a low curved wooden back. */
+function cfStoolSemi(mb) {
+  mb.tag('Каркас');
+  for (const sx of [-1, 1]) {
+    cfRod(mb, [sx * 170, -170, 635], [sx * 188, -192, 0], 19, 13, CF.walnut);
+    cfRod(mb, [sx * 170, 170, 635], [sx * 188, 192, 0], 19, 13, CF.walnut);
+    cfTube(
+      mb,
+      [
+        [sx * 181, -181, 230],
+        [sx * 181, 181, 230]
+      ],
+      9,
+      CF.walnut
+    );
+    cfTube(
+      mb,
+      [
+        [sx * 168, 172, 620],
+        [sx * 168, 190, 930]
+      ],
+      12,
+      CF.walnut
+    );
+  }
+  cfTube(
+    mb,
+    [
+      [-181, -181, 230],
+      [181, -181, 230]
+    ],
+    9,
+    CF.walnut
+  );
+  mb.tag('Сиденье');
+  cfSlab(mb, -205, -205, 205, 205, cfFil(615, 650, 6, 16), CF.mustard, { cr: 70 });
+  mb.tag('Спинка');
+  cfSheet(
+    mb,
+    (u, v) => [-175 + 350 * u, 190 + 18 * (1 - Math.pow(2 * u - 1, 2)) + 4 * v, 780 + 150 * v],
+    14,
+    5,
+    18,
+    CF.walnut,
+    { flip: true }
+  );
+}
+
+/** Low lounge armchair (seat 380): oak sled legs, a wide cushion, a leaning back and thick arms. */
+function cfArmLounge(mb) {
+  mb.tag('Ножки');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1])
+      cfLeg(mb, sx * 320, sy * 300, 0, 200, 40, 40, 34, 34, CF.oak, { r: 8, dx: sx * 12, dy: sy * 12 });
+  mb.tag('Основание');
+  cfSlab(mb, -370, -370, 370, 370, cfFil(180, 280, 0, 12), CF.terra, { cr: 60 });
+  mb.tag('Сиденье');
+  cfSlab(mb, -250, -330, 250, 280, cfFil(280, 380, 10, 40), CF.terra, { cr: 70 });
+  mb.tag('Спинка');
+  cfLoft(
+    mb,
+    [
+      { z: 300, x0: -300, y0: 230, x1: 300, y1: 380, r: 40 },
+      { z: 720, x0: -300, y0: 320, x1: 300, y1: 440, r: 56 }
+    ],
+    CF.terra
+  );
+  mb.tag('Подлокотники');
+  for (const s of [-1, 1]) mb.rbox(s * 310 - 70, -370, 280, s * 310 + 70, 370, 520, 60, CF.terra);
+}
+
+/** Tub («бочка») armchair: a wrap-round channelled shell on a low base, a round seat cushion. */
+function cfArmBarrel(mb) {
+  mb.tag('Основание');
+  for (let i = 0; i < 4; i++) {
+    const a = Math.PI / 4 + (i * Math.PI) / 2;
+    cfRod(mb, [150 * Math.cos(a), 150 * Math.sin(a), 200], [250 * Math.cos(a), 250 * Math.sin(a), 0], 24, 14, CF.black);
+  }
+  mb.tag('Корпус');
+  cfSheet(
+    mb,
+    (u, v) => {
+      const a = (-135 + 270 * u) * (Math.PI / 180);
+      const top = 520 + 270 * Math.pow(Math.cos(a / 2), 3);
+      return [330 * Math.sin(a), 330 * Math.cos(a), 200 + v * (top - 200)];
+    },
+    48,
+    10,
+    70,
+    CF.green,
+    { flip: true, off: (u, v) => 6 * Math.pow(Math.sin(u * Math.PI * 16), 2) * Math.min(1, v * 8, (1 - v) * 8) }
+  );
+  cfDisc(mb, 0, 0, 200, 290, 300, CF.green, 0, 0);
+  mb.tag('Сиденье');
+  cfDisc(mb, 0, 20, 290, 400, 290, CF.green, 8, 30);
+}
+
+/** Armchair with tall rolled arms (arm tops at 650): a deep seat, a high back, short turned legs. */
+function cfArmHighArms(mb) {
+  mb.tag('Ножки');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfRod(mb, [sx * 330, sy * 320, 90], [sx * 335, sy * 325, 0], 28, 20, CF.walnut);
+  mb.tag('Корпус');
+  mb.rbox(-410, -400, 70, 410, 400, 330, 40, CF.navy);
+  mb.tag('Подлокотники');
+  for (const s of [-1, 1]) mb.rbox(s * 330 - 80, -400, 200, s * 330 + 80, 400, 650, 70, CF.navy);
+  mb.tag('Спинка');
+  mb.rbox(-330, 190, 250, 330, 400, 800, 70, CF.navy);
+  mb.tag('Сиденье');
+  cfSlab(mb, -240, -380, 240, 250, cfFil(330, 420, 12, 40), CF.navy, { cr: 60 });
+}
+
+/** Round pouf (seat 450): a padded drum with a rounded shoulder, a piping ring and a wooden plinth. */
+function cfPoufRound(mb) {
+  mb.tag('Цоколь');
+  cfLathe(
+    mb,
+    [
+      [0, 0],
+      [160, 0],
+      [160, 50],
+      [0, 50]
+    ],
+    CF.walnut,
+    { seg: 32 }
+  );
+  mb.tag('Сиденье');
+  cfLathe(
+    mb,
+    [
+      [0, 50],
+      [196, 50],
+      [210, 66],
+      [214, 120],
+      [214, 380],
+      [208, 418],
+      [190, 440],
+      [160, 450],
+      [0, 450]
+    ],
+    CF.rose,
+    { seg: 40 }
+  );
+  mb.tag('Кант');
+  cfRing(mb, 0, 0, 436, 192, 5, CF.cream, { n: 48 });
+}
+
+/** Square pouf (seat 450): a padded block with a rounded top, 3×3 buttons and four short legs. */
+function cfPoufSquare(mb) {
+  mb.tag('Ножки');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfRod(mb, [sx * 170, sy * 170, 70], [sx * 175, sy * 175, 0], 16, 12, CF.black);
+  mb.tag('Сиденье');
+  cfSlab(mb, -225, -225, 225, 225, cfFil(60, 450, 14, 40), CF.sage, { cr: 46 });
+  mb.tag('Пуговицы');
+  for (const x of [-100, 0, 100])
+    for (const y of [-100, 0, 100]) cfDisc(mb, x, y, 446, 452 - 2, 13, CF.graphite, 0, 3, { k: 4 });
+}
+
+/** Cylinder pouf (seat 450): a ribbed drum (vertical channels), a domed top with a button. */
+function cfPoufCyl(mb) {
+  mb.tag('Сиденье');
+  cfLathe(
+    mb,
+    [
+      [0, 20],
+      [168, 20],
+      [178, 60],
+      [182, 260],
+      [176, 410],
+      [150, 440],
+      [100, 450],
+      [0, 450]
+    ],
+    CF.mustard,
+    {
+      seg: 64,
+      xf: (p, a, r, z) => {
+        const k = 1 + 0.035 * Math.sin(a * 16) * Math.min(1, Math.max(0, (z - 40) / 40), Math.max(0, (425 - z) / 40));
+        return [p[0] * k, p[1] * k, p[2]];
+      }
+    }
+  );
+  mb.tag('Основание');
+  cfLathe(
+    mb,
+    [
+      [0, 0],
+      [150, 0],
+      [150, 20],
+      [0, 20]
+    ],
+    CF.black,
+    { seg: 32 }
+  );
+  cfDisc(mb, 0, 0, 447, 456 - 4, 14, CF.coffee, 0, 3, { k: 4 });
+}
+
+/** Long pouf-bench 1200×400 (seat 450): a padded top with a seam, on four wooden legs. */
+function cfPoufBench(mb) {
+  mb.tag('Ножки');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfLeg(mb, sx * 520, sy * 140, 0, 110, 36, 36, 30, 30, CF.oak, { r: 6 });
+  mb.tag('Сиденье');
+  cfSlab(mb, -600, -200, 600, 200, cfFil(100, 450, 14, 36), CF.teal, { cr: 70 });
+  mb.tag('Кант');
+  mb.rbox(-560, -6, 440, 560, 6, 453, 4, CF.cream);
+}
+
+/** Bean bag («мешок»): a soft blob leaning to one side with a dent in the top. */
+function cfBeanBag(mb) {
+  mb.tag('Мешок');
+  const prof = [
+    [0, 0],
+    [260, 3],
+    [370, 30],
+    [430, 110],
+    [440, 200],
+    [415, 320],
+    [350, 430],
+    [260, 520],
+    [160, 590],
+    [70, 630],
+    [0, 640]
+  ];
+  cfLathe(mb, prof, CF.coffee, {
+    seg: 44,
+    xf: (p, a, r, z) => {
+      const t = z / 640;
+      const cx = 110 * t * t;
+      const dent = 60 * Math.max(0, 1 - Math.hypot(p[0] - cx - 20, p[1]) / 200) * t * t;
+      return [p[0] + cx, p[1] * (1 - 0.08 * t), p[2] - dent];
+    }
+  });
+}
+
+/** Two-seat sofa (seat 450): upholstered body with rolled arms, two seat and two back cushions, tapered wooden legs. */
+function cfSofa2(mb) {
+  mb.tag('Ножки');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfRod(mb, [sx * 650, sy * 300, 150], [sx * 665, sy * 315, 0], 28, 20, CF.walnut);
+  mb.tag('Корпус');
+  mb.rbox(-740, -380, 130, 740, 400, 340, 36, CF.sage);
+  mb.tag('Подлокотники');
+  for (const s of [-1, 1]) mb.rbox(s * 665 - 75, -400, 130, s * 665 + 75, 410, 620, 55, CF.sage);
+  mb.tag('Сиденье');
+  for (const s of [-1, 1])
+    cfSlab(mb, s * 295 - 285, -385, s * 295 + 285, 250, cfFil(300, 450, 10, 36), CF.sage, { cr: 50 });
+  mb.tag('Подушки спинки');
+  for (const s of [-1, 1])
+    cfLoft(
+      mb,
+      [
+        { z: 420, x0: s * 295 - 285, y0: 210, x1: s * 295 + 285, y1: 330, r: 40 },
+        { z: 800, x0: s * 295 - 285, y0: 290, x1: s * 295 + 285, y1: 400, r: 56 }
+      ],
+      CF.sage
+    );
+}
+
+/** Straight wall banquette module (seat 450): a wooden plinth, a padded seat and a back in four stacked bolsters. */
+function cfBanquette(mb) {
+  mb.tag('Основание');
+  mb.rbox(-600, -250, 0, 600, 280, 300, 6, CF.walnut);
+  mb.tag('Сиденье');
+  cfSlab(mb, -600, -275, 600, 250, cfFil(300, 450, 0, 40), CF.leather, { cr: 30 });
+  mb.tag('Спинка');
+  for (let i = 0; i < 4; i++) {
+    const z = 450 + i * 130;
+    cfLoft(
+      mb,
+      [
+        { z, x0: -600, y0: 250 + i * 6, x1: 600, y1: 330 + i * 6, r: 30 },
+        { z: z + 124, x0: -600, y0: 250 + i * 6 + 8, x1: 600, y1: 330 + i * 6 + 8, r: 30 }
+      ],
+      CF.leather
+    );
+  }
+}
+
+/** Corner wall banquette module (seat 450): a run along the back wall and a leg along the left wall, seats and bolster backs. */
+function cfBanquetteCorner(mb) {
+  mb.tag('Основание');
+  mb.rbox(-545, -275, 0, 625, 270, 300, 6, CF.walnut);
+  mb.rbox(-545, -920, 0, -15, 270, 300, 6, CF.walnut);
+  mb.tag('Сиденье');
+  cfSlab(mb, -545, -300, 625, 250, cfFil(300, 450, 0, 40), CF.leather, { cr: 30 });
+  cfSlab(mb, -545, -920, -15, 250, cfFil(300, 450, 0, 40), CF.leather, { cr: 30 });
+  mb.tag('Спинка');
+  for (let i = 0; i < 4; i++) {
+    const z = 450 + i * 130,
+      d = i * 6;
+    cfLoft(
+      mb,
+      [
+        { z, x0: -625, y0: 250 + d, x1: 625, y1: 330 + d, r: 30 },
+        { z: z + 124, x0: -625, y0: 258 + d, x1: 625, y1: 338 + d, r: 30 }
+      ],
+      CF.leather
+    );
+    cfLoft(
+      mb,
+      [
+        { z, x0: -625 - d, y0: -920, x1: -545 - d, y1: 250, r: 30 },
+        { z: z + 124, x0: -633 - d, y0: -920, x1: -553 - d, y1: 250, r: 30 }
+      ],
+      CF.leather
+    );
+  }
+}
+
+/** Booth sofa with a tall back (seat 450, back 1400): wooden end panels, channel-quilted back and a padded seat. */
+function cfBooth(mb) {
+  mb.tag('Основание');
+  mb.rbox(-700, -280, 0, 700, 300, 280, 6, CF.walnut);
+  mb.tag('Сиденье');
+  cfSlab(mb, -700, -300, 700, 270, cfFil(280, 450, 0, 40), CF.green, { cr: 30 });
+  mb.tag('Спинка');
+  for (let i = 0; i < 7; i++) {
+    const z = 450 + i * 136;
+    cfLoft(
+      mb,
+      [
+        { z, x0: -690, y0: 270 + i * 4, x1: 690, y1: 340 + i * 4, r: 28 },
+        { z: z + 130, x0: -690, y0: 272 + i * 4, x1: 690, y1: 342 + i * 4, r: 28 }
+      ],
+      CF.green
+    );
+  }
+  mb.tag('Боковины');
+  for (const s of [-1, 1]) mb.rbox(s * 725 - 25, -330, 0, s * 725 + 25, 370, 1180, 14, CF.oak);
+}
+
+/** Recipes of the café seating, in the order of the catalogue. */
+function cafeSeating() {
+  const wood = 'Дерево';
+  return [
+    {
+      id: 'chair_vienna',
+      name: 'Стул венский гнутый',
+      sub: 'Стулья',
+      w: 432,
+      d: 462,
+      h: 900,
+      seat: 450,
+      mat: 'Бук гнутый, ротанг',
+      ifc: 'CHAIR',
+      tags: ['стул', 'венский', 'гнутый'],
+      build: cfChairVienna
+    },
+    {
+      id: 'chair_slat',
+      name: 'Стул с деревянной спинкой-перекладинами',
+      sub: 'Стулья',
+      w: 410,
+      d: 446,
+      h: 850,
+      seat: 450,
+      mat: wood + ' (дуб, бук)',
+      ifc: 'CHAIR',
+      tags: ['стул', 'перекладины', 'дерево'],
+      build: cfChairSlat
+    },
+    {
+      id: 'chair_metal',
+      name: 'Стул металлический штабелируемый',
+      sub: 'Стулья',
+      w: 406,
+      d: 442,
+      h: 820,
+      seat: 450,
+      mat: 'Сталь, порошковая окраска',
+      ifc: 'CHAIR',
+      tags: ['стул', 'металлический', 'штабелируемый'],
+      build: cfChairMetal
+    },
+    {
+      id: 'chair_shell',
+      name: 'Стул пластиковый «ракушка» на деревянных ножках',
+      sub: 'Стулья',
+      w: 470,
+      d: 480,
+      h: 849,
+      seat: 450,
+      mat: 'Пластик, бук',
+      ifc: 'CHAIR',
+      tags: ['стул', 'пластиковый', 'ракушка'],
+      build: cfChairShell
+    },
+    {
+      id: 'chair_soft',
+      name: 'Стул мягкий обитый',
+      sub: 'Стулья',
+      w: 444,
+      d: 504,
+      h: 852,
+      seat: 450,
+      mat: 'Ткань, орех',
+      ifc: 'CHAIR',
+      tags: ['стул', 'мягкий', 'обитый'],
+      build: cfChairUpholstered
+    },
+    {
+      id: 'chair_arms',
+      name: 'Стул с подлокотниками',
+      sub: 'Стулья',
+      w: 530,
+      d: 511,
+      h: 830,
+      seat: 450,
+      mat: wood + ' (дуб), ткань',
+      ifc: 'CHAIR',
+      tags: ['стул', 'подлокотники'],
+      build: cfChairArms
+    },
+    {
+      id: 'chair_semi',
+      name: 'Полукресло',
+      sub: 'Стулья',
+      w: 564,
+      d: 547,
+      h: 820,
+      seat: 450,
+      mat: 'Ткань, сталь',
+      ifc: 'CHAIR',
+      tags: ['полукресло', 'стул'],
+      build: cfChairSemi
+    },
+    {
+      id: 'chair_bistro',
+      name: 'Стул складной бистро',
+      sub: 'Стулья',
+      w: 424,
+      d: 455,
+      h: 836,
+      seat: 450,
+      mat: 'Сталь, бук',
+      ifc: 'CHAIR',
+      tags: ['стул', 'складной', 'бистро'],
+      build: cfChairBistro
+    },
+    {
+      id: 'chair_wicker',
+      name: 'Стул плетёный уличный',
+      sub: 'Стулья',
+      w: 542,
+      d: 542,
+      h: 851,
+      seat: 450,
+      mat: 'Ротанг искусственный',
+      ifc: 'CHAIR',
+      tags: ['стул', 'плетёный', 'уличный', 'терраса'],
+      build: cfChairWicker
+    },
+    {
+      id: 'stool_round',
+      name: 'Табурет барный высокий круглый',
+      sub: 'Барные стулья',
+      w: 350,
+      d: 350,
+      h: 750,
+      seat: 750,
+      mat: 'Сталь, дуб',
+      ifc: 'CHAIR',
+      tags: ['табурет', 'барный', 'высокий'],
+      build: cfStoolRound
+    },
+    {
+      id: 'stool_back',
+      name: 'Барный стул со спинкой',
+      sub: 'Барные стулья',
+      w: 410,
+      d: 432,
+      h: 1060,
+      seat: 750,
+      mat: 'Сталь, ткань',
+      ifc: 'CHAIR',
+      tags: ['барный', 'стул', 'спинка'],
+      build: cfStoolBack
+    },
+    {
+      id: 'stool_pedestal',
+      name: 'Барный стул на одной ноге с подножкой',
+      sub: 'Барные стулья',
+      w: 400,
+      d: 400,
+      h: 750,
+      seat: 750,
+      mat: 'Хром, экокожа',
+      ifc: 'CHAIR',
+      tags: ['барный', 'табурет', 'нога', 'подножка'],
+      build: cfStoolPedestal
+    },
+    {
+      id: 'stool_semi',
+      name: 'Полубарный стул 650',
+      sub: 'Барные стулья',
+      w: 410,
+      d: 426,
+      h: 931,
+      seat: 650,
+      mat: wood + ' (орех), ткань',
+      ifc: 'CHAIR',
+      tags: ['полубарный', 'стул', '650'],
+      build: cfStoolSemi
+    },
+    {
+      id: 'arm_lounge',
+      name: 'Кресло лаунж низкое',
+      sub: 'Кресла',
+      w: 760,
+      d: 810,
+      h: 720,
+      seat: 380,
+      mat: 'Ткань, дуб',
+      ifc: 'CHAIR',
+      tags: ['кресло', 'лаунж', 'низкое'],
+      build: cfArmLounge
+    },
+    {
+      id: 'arm_barrel',
+      name: 'Кресло «бочка»',
+      sub: 'Кресла',
+      w: 739,
+      d: 668,
+      h: 790,
+      seat: 400,
+      mat: 'Велюр, сталь',
+      ifc: 'CHAIR',
+      tags: ['кресло', 'бочка', 'tub'],
+      build: cfArmBarrel
+    },
+    {
+      id: 'arm_wings',
+      name: 'Кресло с высокими подлокотниками',
+      sub: 'Кресла',
+      w: 820,
+      d: 800,
+      h: 800,
+      seat: 420,
+      mat: 'Ткань, орех',
+      ifc: 'CHAIR',
+      tags: ['кресло', 'подлокотники', 'мягкое'],
+      build: cfArmHighArms
+    },
+    {
+      id: 'pouf_round',
+      name: 'Пуф круглый Ø430',
+      sub: 'Пуфы',
+      w: 428,
+      d: 428,
+      h: 450,
+      seat: 450,
+      mat: 'Ткань, орех',
+      ifc: 'USERDEFINED',
+      tags: ['пуф', 'круглый'],
+      build: cfPoufRound
+    },
+    {
+      id: 'pouf_square',
+      name: 'Пуф квадратный 450 с пуговицами',
+      sub: 'Пуфы',
+      w: 450,
+      d: 450,
+      h: 450,
+      seat: 450,
+      mat: 'Ткань, сталь',
+      ifc: 'USERDEFINED',
+      tags: ['пуф', 'квадратный'],
+      build: cfPoufSquare
+    },
+    {
+      id: 'pouf_cyl',
+      name: 'Пуф-цилиндр ребристый',
+      sub: 'Пуфы',
+      w: 375,
+      d: 375,
+      h: 452,
+      seat: 450,
+      mat: 'Ткань',
+      ifc: 'USERDEFINED',
+      tags: ['пуф', 'цилиндр', 'ребристый'],
+      build: cfPoufCyl
+    },
+    {
+      id: 'pouf_bench',
+      name: 'Пуф-банкетка длинная 1200',
+      sub: 'Пуфы',
+      w: 1200,
+      d: 400,
+      h: 453,
+      seat: 450,
+      mat: 'Ткань, дуб',
+      ifc: 'USERDEFINED',
+      tags: ['пуф', 'банкетка', 'длинная'],
+      build: cfPoufBench
+    },
+    {
+      id: 'pouf_bean',
+      name: 'Пуф-мешок',
+      sub: 'Пуфы',
+      w: 880,
+      d: 858,
+      h: 629,
+
+      mat: 'Ткань, наполнитель',
+      ifc: 'USERDEFINED',
+      tags: ['пуф', 'мешок', 'бескаркасный'],
+      build: cfBeanBag
+    },
+    {
+      id: 'sofa_2',
+      name: 'Диван двухместный',
+      sub: 'Диваны и банкетки',
+      w: 1480,
+      d: 810,
+      h: 800,
+      seat: 450,
+      mat: 'Ткань, орех',
+      ifc: 'SOFA',
+      tags: ['диван', 'двухместный'],
+      build: cfSofa2
+    },
+    {
+      id: 'banquette',
+      name: 'Банкетка у стены, модуль прямой 1200',
+      sub: 'Диваны и банкетки',
+      w: 1200,
+      d: 631,
+      h: 964,
+      seat: 450,
+      mat: 'Экокожа, дерево',
+      ifc: 'SOFA',
+      tags: ['банкетка', 'модуль', 'у стены'],
+      build: cfBanquette
+    },
+    {
+      id: 'banquette_corner',
+      name: 'Банкетка у стены, модуль угловой',
+      sub: 'Диваны и банкетки',
+      w: 1276,
+      d: 1276,
+      h: 964,
+      seat: 450,
+      mat: 'Экокожа, дерево',
+      ifc: 'SOFA',
+      tags: ['банкетка', 'угловая', 'модуль'],
+      build: cfBanquetteCorner
+    },
+    {
+      id: 'booth',
+      name: 'Диван-кабинка с высокой спинкой',
+      sub: 'Диваны и банкетки',
+      w: 1500,
+      d: 700,
+      h: 1396,
+      seat: 450,
+      mat: 'Ткань, дуб',
+      ifc: 'SOFA',
+      tags: ['диван', 'кабинка', 'высокая спинка'],
+      build: cfBooth
+    }
+  ];
+}
+
+// ===== blocks/catalog/cafe-tables.js =====
+/**
+ * blocks/catalog/cafe-tables
+ *
+ * Recipes of the café tables (round, square, rectangular, communal), bar and high tables, coffee and side tables and the other
+ * café items (bar counter, pastry display, barista station, coat rack, planter, menu board, parasol). The record format is the
+ * one of cafe-seating.js: the surface of a table is tagged «Столешница» and ends exactly at the declared height `top`.
+ */
+
+
+
+/**
+ * Round table on one support. o: D — top diameter, H — height, base — 'cross' (cast-iron cross with four arms), 'disc' (round
+ * weighted base) or 'trumpet'; top / metal — colours; th — top thickness.
+ */
+function cfTableRound(mb, o) {
+  const { D, H, base, top, metal } = o;
+  const th = o.th || 25;
+  mb.tag('Столешница');
+  cfDisc(mb, 0, 0, H - th, H, D / 2, top, 0, o.edge ?? 4, { k: 14 });
+  mb.tag('Опора');
+  cfDisc(mb, 0, 0, H - th - 10, H - th, 85, metal, 0, 0);
+  const stem = [
+    [0, 30],
+    [30, 30],
+    [26, 90],
+    [24, H * 0.3],
+    [34, H * 0.34],
+    [26, H * 0.38],
+    [23, H - th - 40],
+    [32, H - th - 24],
+    [0, H - th - 24]
+  ];
+  if (base === 'cross') {
+    cfLathe(mb, [[0, 20], [54, 20], [46, 52], [30, 84], ...stem.slice(2)], metal, { seg: 28 });
+    const R = D / 2 - 40;
+    for (let i = 0; i < 4; i++) {
+      const a = Math.PI / 4 + (i * Math.PI) / 2;
+      cfRod(mb, [0, 0, 72], [R * Math.cos(a), R * Math.sin(a), 22], 24, 13, metal, 12);
+      cfDisc(mb, R * Math.cos(a), R * Math.sin(a), 0, 14, 22, CF.black, 0, 3, { k: 6 });
+    }
+  } else if (base === 'trumpet') {
+    cfLathe(
+      mb,
+      [[0, 0], [D * 0.3, 0], [D * 0.3, 8], [D * 0.26, 22], [90, 60], [46, 160], [34, 300], ...stem.slice(5)],
+      metal,
+      { seg: 40 }
+    );
+  } else {
+    const r = Math.min(D * 0.34, 240);
+    cfLathe(mb, [[0, 0], [r, 0], [r, 10], [r - 12, 24], [70, 38], ...stem.slice(1)], metal, { seg: 40 });
+  }
+}
+
+/** Square table: o.type — 'pedestal' (one column on a square plate), 'cross' (cast-iron cross) or 'legs' (four tapered legs and an apron). */
+function cfTableSquare(mb, o) {
+  const { S, H, top, metal } = o;
+  const th = o.th || 28;
+  mb.tag('Столешница');
+  cfSlab(mb, -S / 2, -S / 2, S / 2, S / 2, cfFil(H - th, H, 0, 4), top, { cr: o.cr ?? 10 });
+  mb.tag('Опора');
+  if (o.type === 'legs') {
+    const e = S / 2 - 48;
+    for (const sx of [-1, 1])
+      for (const sy of [-1, 1]) cfLeg(mb, sx * e, sy * e, 0, H - th, 50, 50, 34, 34, metal, { r: 6 });
+    const a = S / 2 - 48;
+    mb.rbox(-a, -a - 14, H - th - 70, a, -a + 14, H - th, 3, metal);
+    mb.rbox(-a, a - 14, H - th - 70, a, a + 14, H - th, 3, metal);
+    mb.rbox(-a - 14, -a, H - th - 70, -a + 14, a, H - th, 3, metal);
+    mb.rbox(a - 14, -a, H - th - 70, a + 14, a, H - th, 3, metal);
+    return;
+  }
+  cfDisc(mb, 0, 0, H - th - 10, H - th, 80, metal, 0, 0);
+  cfLathe(
+    mb,
+    [
+      [0, 20],
+      [34, 20],
+      [28, 80],
+      [24, H * 0.5],
+      [26, H - th - 30],
+      [0, H - th - 10]
+    ],
+    metal,
+    { seg: 24 }
+  );
+  if (o.type === 'cross') {
+    const R = S / 2 - 30;
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      cfRod(mb, [0, 0, 70], [R * Math.cos(a), R * Math.sin(a), 22], 22, 13, metal, 12);
+      cfDisc(mb, R * Math.cos(a), R * Math.sin(a), 0, 14, 20, CF.black, 0, 3, { k: 6 });
+    }
+  } else {
+    const b = Math.min(S * 0.34, 210);
+    cfSlab(mb, -b, -b, b, b, cfFil(0, 20, 0, 5), metal, { cr: 14 });
+  }
+}
+
+/** Rectangular table 1200×700 (top 750) on two T-shaped steel supports. */
+function cfTableTwoSupports(mb) {
+  mb.tag('Столешница');
+  cfSlab(mb, -600, -350, 600, 350, cfFil(722, 750, 0, 5), CF.oak, { cr: 14 });
+  mb.tag('Опоры');
+  for (const s of [-1, 1]) {
+    const x = s * 470;
+    mb.rbox(x - 22, -285, 0, x + 22, 285, 40, 8, CF.black);
+    mb.rbox(x - 30, -30, 40, x + 30, 30, 700, 6, CF.black);
+    mb.rbox(x - 25, -255, 700, x + 25, 255, 722, 4, CF.black);
+  }
+}
+
+/** Rectangular table 1200×700 (top 750) on four tapered wooden legs with an apron. */
+function cfTableFourLegs(mb) {
+  mb.tag('Столешница');
+  cfSlab(mb, -600, -350, 600, 350, cfFil(722, 750, 0, 5), CF.walnut, { cr: 16 });
+  mb.tag('Ножки');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfLeg(mb, sx * 540, sy * 290, 0, 722, 56, 56, 40, 40, CF.oak, { r: 8 });
+  mb.tag('Царга');
+  mb.rbox(-540, -318, 640, 540, -300, 722, 4, CF.oak);
+  mb.rbox(-540, 300, 640, 540, 318, 722, 4, CF.oak);
+  mb.rbox(-558, -290, 640, -540, 290, 722, 4, CF.oak);
+  mb.rbox(540, -290, 640, 558, 290, 722, 4, CF.oak);
+}
+
+/** Long communal table 2400×800 (top 750): a thick plank top on two trestle ends with a long stretcher. */
+function cfTableCommunal(mb) {
+  mb.tag('Столешница');
+  cfSlab(mb, -1200, -400, 1200, 400, cfFil(705, 750, 2, 6), CF.oak, { cr: 12 });
+  mb.tag('Опоры');
+  for (const s of [-1, 1]) {
+    const x = s * 1020;
+    for (const y of [-300, 300]) cfLeg(mb, x, y, 0, 705, 90, 80, 80, 74, CF.dark, { r: 8 });
+    mb.rbox(x - 40, -380, 640, x + 40, 380, 705, 6, CF.dark);
+    mb.rbox(x - 32, -300, 200, x + 32, 300, 262, 6, CF.dark);
+  }
+  mb.rbox(-1020, -30, 205, 1020, 30, 258, 6, CF.dark);
+}
+
+/** Bar table Ø700, top 1100: a steel column on a round base with a footrest ring. */
+function cfTableBarRound(mb) {
+  mb.tag('Столешница');
+  cfDisc(mb, 0, 0, 1068, 1100, 350, CF.black, 0, 4, { k: 14 });
+  mb.tag('Опора');
+  cfLathe(
+    mb,
+    [
+      [0, 0],
+      [230, 0],
+      [230, 12],
+      [215, 26],
+      [70, 40],
+      [36, 70],
+      [30, 400],
+      [36, 1030],
+      [90, 1050],
+      [90, 1068],
+      [0, 1068]
+    ],
+    CF.graphite,
+    { seg: 40 }
+  );
+  mb.tag('Подножка');
+  cfRing(mb, 0, 0, 280, 190, 9, CF.brass, { n: 40 });
+  for (let i = 0; i < 3; i++) {
+    const a = (i * TAU) / 3 + 0.5;
+    cfTube(
+      mb,
+      [
+        [28 * Math.cos(a), 28 * Math.sin(a), 280],
+        [190 * Math.cos(a), 190 * Math.sin(a), 280]
+      ],
+      7,
+      CF.brass
+    );
+  }
+}
+
+/** Bar table 1200×600, top 1100: four round steel legs, footrest rails on both long sides. */
+function cfTableBarRect(mb) {
+  mb.tag('Столешница');
+  cfSlab(mb, -600, -300, 600, 300, cfFil(1068, 1100, 0, 5), CF.walnut, { cr: 18 });
+  mb.tag('Опора');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfRod(mb, [sx * 540, sy * 240, 1068], [sx * 548, sy * 248, 0], 24, 22, CF.black, 16);
+  mb.tag('Подножка');
+  for (const sy of [-1, 1])
+    cfTube(
+      mb,
+      [
+        [-544, sy * 244, 260],
+        [544, sy * 244, 260]
+      ],
+      12,
+      CF.brass
+    );
+  for (const sx of [-1, 1])
+    cfTube(
+      mb,
+      [
+        [sx * 544, -244, 260],
+        [sx * 544, 244, 260]
+      ],
+      8,
+      CF.black
+    );
+}
+
+/** Window shelf-table 1800×400 (top 1050): a plank on wall brackets with two tubular front legs and a footrest. */
+function cfTableWindow(mb) {
+  mb.tag('Столешница');
+  cfSlab(mb, -900, -200, 900, 200, cfFil(1010, 1050, 0, 4), CF.oak, { cr: 8 });
+  mb.tag('Кронштейны');
+  for (const x of [-780, 0, 780]) {
+    mb.rbox(x - 15, 160, 1000, x + 15, 200, 1010, 2, CF.black);
+    mb.rbox(x - 15, 195, 760, x + 15, 205, 1010, 2, CF.black);
+    cfTube(
+      mb,
+      [
+        [x, 200, 800],
+        [x, -150, 1010]
+      ],
+      9,
+      CF.black,
+      { bend: 0 }
+    );
+  }
+  mb.tag('Ножки');
+  for (const s of [-1, 1]) cfRod(mb, [s * 850, -160, 1010], [s * 850, -160, 0], 22, 22, CF.black, 16);
+  mb.tag('Подножка');
+  cfTube(
+    mb,
+    [
+      [-850, -160, 250],
+      [850, -160, 250]
+    ],
+    12,
+    CF.brass
+  );
+}
+
+/** Low round coffee table Ø700 (top 400) on three splayed legs. */
+function cfCoffeeRound(mb) {
+  mb.tag('Столешница');
+  cfDisc(mb, 0, 0, 372, 400, 350, CF.walnut, 0, 5, { k: 14 });
+  mb.tag('Ножки');
+  for (let i = 0; i < 3; i++) {
+    const a = (i * TAU) / 3 + 0.3;
+    cfRod(mb, [150 * Math.cos(a), 150 * Math.sin(a), 372], [250 * Math.cos(a), 250 * Math.sin(a), 0], 20, 12, CF.brass);
+  }
+}
+
+/** Rectangular coffee table 1000×550 (top 400): a wooden top, a lower shelf, a black square-tube frame. */
+function cfCoffeeRect(mb) {
+  mb.tag('Столешница');
+  cfSlab(mb, -500, -275, 500, 275, cfFil(372, 400, 0, 4), CF.oak, { cr: 12 });
+  mb.tag('Каркас');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1]) cfLeg(mb, sx * 462, sy * 237, 0, 372, 30, 30, 30, 30, CF.black, { r: 3 });
+  for (const sy of [-1, 1]) mb.rbox(-462, sy * 237 - 12, 346, 462, sy * 237 + 12, 372, 2, CF.black);
+  for (const sx of [-1, 1]) mb.rbox(sx * 462 - 12, -237, 346, sx * 462 + 12, 237, 372, 2, CF.black);
+  mb.tag('Нижняя полка');
+  cfSlab(mb, -462, -237, 462, 237, cfFil(120, 140, 0, 2), CF.ash, { cr: 8 });
+}
+
+/** C-shaped side table (top 600): a bent steel tube slides under a sofa, the round top hangs over it. */
+function cfSideC(mb) {
+  mb.tag('Каркас');
+  cfTube(
+    mb,
+    [
+      [-170, -220, 14],
+      [-170, 160, 14],
+      [-170, 160, 570]
+    ],
+    13,
+    CF.black,
+    { bend: 60 }
+  );
+  cfTube(
+    mb,
+    [
+      [170, -220, 14],
+      [170, 160, 14],
+      [170, 160, 570]
+    ],
+    13,
+    CF.black,
+    { bend: 60 }
+  );
+  cfTube(
+    mb,
+    [
+      [-170, -220, 14],
+      [170, -220, 14]
+    ],
+    13,
+    CF.black
+  );
+  cfTube(
+    mb,
+    [
+      [-170, 160, 570],
+      [170, 160, 570]
+    ],
+    10,
+    CF.black
+  );
+  mb.tag('Столешница');
+  cfDisc(mb, 0, 0, 572, 600, 215, CF.white, 0, 4, { k: 12 });
+}
+
+/** Set of two coffee tables of different heights (400 and 320 tops): a bigger and a smaller round table, partly nested. */
+function cfCoffeeNest(mb) {
+  mb.tag('Столешница');
+  cfDisc(mb, -140, 60, 372, 400, 280, CF.walnut, 0, 4, { k: 12 });
+  cfDisc(mb, 230, -90, 292, 320, 200, CF.cream, 0, 4, { k: 12 });
+  mb.tag('Ножки');
+  for (let i = 0; i < 3; i++) {
+    const a = (i * TAU) / 3 + 1;
+    cfRod(
+      mb,
+      [-140 + 120 * Math.cos(a), 60 + 120 * Math.sin(a), 372],
+      [-140 + 190 * Math.cos(a), 60 + 190 * Math.sin(a), 0],
+      14,
+      10,
+      CF.black
+    );
+    cfRod(
+      mb,
+      [230 + 90 * Math.cos(a), -90 + 90 * Math.sin(a), 292],
+      [230 + 140 * Math.cos(a), -90 + 140 * Math.sin(a), 0],
+      12,
+      9,
+      CF.black
+    );
+  }
+}
+
+/** Bar counter module 1200×650 (top 1100): fluted front, a deep top with overhang, a brass footrest, shelves on the staff side. */
+function cfBarCounter(mb) {
+  mb.tag('Основание');
+  mb.rbox(-590, -190, 0, 590, 290, 90, 4, CF.black);
+  mb.tag('Корпус');
+  mb.rbox(-590, -190, 90, 590, 290, 1060, 4, CF.dark);
+  mb.tag('Рейки фасада');
+  for (let i = 0; i < 28; i++) {
+    const x = -580 + i * 41.5;
+    mb.box(x, -235, 100, x + 30, -185, 1060, CF.oak);
+  }
+  mb.tag('Столешница');
+  cfSlab(mb, -600, -330, 600, 320, cfFil(1060, 1100, 0, 5), CF.marble, { cr: 14 });
+  mb.tag('Подножка');
+  cfTube(
+    mb,
+    [
+      [-560, -285, 160],
+      [560, -285, 160]
+    ],
+    21,
+    CF.brass
+  );
+  for (const s of [-1, 1]) mb.rbox(s * 540 - 12, -285, 90, s * 540 + 12, -230, 180, 3, CF.brass);
+  mb.tag('Полки');
+  for (const z of [420, 760]) mb.rbox(-560, 150, z, 560, 300, z + 20, 3, CF.oak);
+}
+
+/** Pastry display 1200×650 (top of the base 900, case up to 1250): a base cabinet, a glass case on a frame with two shelves and pastries. */
+function cfPastryDisplay(mb) {
+  mb.tag('Основание');
+  mb.rbox(-590, -300, 0, 590, 310, 80, 4, CF.black);
+  mb.rbox(-590, -300, 80, 590, 310, 880, 4, CF.white);
+  for (let i = 0; i < 6; i++) mb.rbox(-560 + i * 190, -306, 120, -400 + i * 190, -296, 840, 2, CF.cream);
+  mb.tag('Столешница');
+  cfSlab(mb, -600, -310, 600, 320, cfFil(880, 900, 0, 4), CF.oak, { cr: 10 });
+  mb.tag('Каркас витрины');
+  for (const sx of [-1, 1])
+    for (const sy of [-1, 1])
+      mb.rbox(sx * 570 - 12, sy * 260 - 12, 900, sx * 570 + 12, sy * 260 + 12, 1230, 3, CF.black);
+  mb.rbox(-582, -272, 1226, 582, 272, 1250, 4, CF.black);
+  mb.tag('Стекло');
+  mb.box(-570, -272, 905, 570, -268, 1226, CF.glass, 0.28);
+  mb.box(-570, 268, 905, 570, 272, 1226, CF.glass, 0.28);
+  for (const s of [-1, 1]) mb.box(s * 570 - 2, -270, 905, s * 570 + 2, 270, 1226, CF.glass, 0.28);
+  mb.tag('Полки витрины');
+  mb.box(-566, -266, 1060, 566, 266, 1066, CF.glass, 0.4);
+  mb.tag('Выпечка');
+  for (let i = 0; i < 7; i++) {
+    const x = -480 + i * 160;
+    cfLathe(
+      mb,
+      [
+        [0, 902],
+        [52, 902],
+        [58, 925],
+        [50, 950],
+        [0, 956]
+      ],
+      i % 2 ? CF.beech : CF.terra,
+      { seg: 16, cx: x, cy: -90 }
+    );
+    cfLathe(
+      mb,
+      [
+        [0, 1066],
+        [44, 1066],
+        [48, 1086],
+        [40, 1104],
+        [0, 1108]
+      ],
+      i % 2 ? CF.rose : CF.mustard,
+      { seg: 16, cx: x, cy: 60 }
+    );
+    mb.rbox(x - 50, 140, 902, x + 50, 220, 940, 20, CF.beech);
+  }
+}
+
+/** Barista station 1800×700 (counter 1100): a front panel counter with an espresso machine, a grinder and cups on top. */
+function cfBaristaStation(mb) {
+  mb.tag('Основание');
+  mb.rbox(-890, -290, 0, 890, 320, 80, 4, CF.black);
+  mb.tag('Корпус');
+  mb.rbox(-890, -290, 80, 890, 320, 1060, 4, CF.graphite);
+  for (let i = 0; i < 5; i++) mb.rbox(-860 + i * 345, -300, 140, -540 + i * 345, -286, 1020, 4, CF.teal);
+  mb.tag('Столешница');
+  cfSlab(mb, -900, -350, 900, 340, cfFil(1060, 1100, 0, 4), CF.stone, { cr: 10 });
+  mb.tag('Кофемашина');
+  mb.rbox(-560, -230, 1100, 100, 230, 1420, 24, CF.chrome);
+  mb.rbox(-540, -250, 1380, 80, 210, 1440, 10, CF.graphite);
+  for (const x of [-420, -260, -100]) {
+    mb.rbox(x - 38, -280, 1250, x + 38, -230, 1290, 6, CF.black);
+    cfLathe(
+      mb,
+      [
+        [0, 1190],
+        [18, 1190],
+        [18, 1250],
+        [0, 1250]
+      ],
+      CF.black,
+      { seg: 10, cx: x, cy: -260 }
+    );
+  }
+  cfTube(
+    mb,
+    [
+      [60, -210, 1330],
+      [60, -300, 1330],
+      [60, -300, 1230]
+    ],
+    6,
+    CF.chrome,
+    { bend: 20 }
+  );
+  mb.tag('Кофемолка');
+  cfLathe(
+    mb,
+    [
+      [0, 1100],
+      [110, 1100],
+      [110, 1190],
+      [70, 1330],
+      [0, 1330]
+    ],
+    CF.black,
+    { seg: 24, cx: 360, cy: 0 }
+  );
+  cfLathe(
+    mb,
+    [
+      [0, 1330],
+      [100, 1370],
+      [140, 1520],
+      [90, 1560],
+      [0, 1560]
+    ],
+    CF.glass,
+    { seg: 24, cx: 360, cy: 0 }
+  );
+  mb.tag('Посуда');
+  for (const x of [-680, 560, 700])
+    cfLathe(
+      mb,
+      [
+        [0, 1100],
+        [34, 1100],
+        [48, 1150],
+        [0, 1150]
+      ],
+      CF.white,
+      { seg: 16, cx: x, cy: 40 }
+    );
+}
+
+/** Floor coat rack 1700: a pole on a weighted round base, two tiers of curved hooks. */
+function cfCoatRack(mb) {
+  mb.tag('Основание');
+  cfLathe(
+    mb,
+    [
+      [0, 0],
+      [190, 0],
+      [190, 14],
+      [150, 30],
+      [40, 44],
+      [0, 44]
+    ],
+    CF.black,
+    { seg: 40 }
+  );
+  mb.tag('Стойка');
+  cfLathe(
+    mb,
+    [
+      [0, 44],
+      [16, 44],
+      [14, 1650],
+      [20, 1660],
+      [20, 1700],
+      [0, 1700]
+    ],
+    CF.black,
+    { seg: 20 }
+  );
+  mb.tag('Крючки');
+  for (const [z, n, off] of [
+    [1560, 4, 0],
+    [1450, 4, Math.PI / 4],
+    [1340, 4, 0]
+  ])
+    for (let i = 0; i < n; i++) {
+      const a = off + (i * TAU) / n;
+      const c = Math.cos(a),
+        s = Math.sin(a);
+      cfTube(
+        mb,
+        [
+          [c * 10, s * 10, z],
+          [c * 130, s * 130, z + 20],
+          [c * 170, s * 170, z + 90],
+          [c * 168, s * 168, z + 120]
+        ],
+        7,
+        CF.brass,
+        { bend: 40 }
+      );
+    }
+}
+
+/** Planter with a plant: a tapered concrete pot and a fiddle-leaf style plant (the leaves are curved sheets on thin stems). */
+function cfPlanter(mb) {
+  mb.tag('Кашпо');
+  cfLathe(
+    mb,
+    [
+      [0, 0],
+      [150, 0],
+      [190, 10],
+      [220, 440],
+      [212, 450],
+      [190, 450],
+      [190, 400],
+      [0, 400]
+    ],
+    CF.stone,
+    { seg: 40 }
+  );
+  mb.tag('Грунт');
+  cfDisc(mb, 0, 0, 380, 400, 192, CF.soil, 0, 0, { k: 10 });
+  mb.tag('Растение');
+  const leaf = (x0, y0, z0, yaw, pitch, len, wid, col) => {
+    const cy = Math.cos(yaw),
+      sy = Math.sin(yaw),
+      cp = Math.cos(pitch),
+      sp = Math.sin(pitch);
+    cfSheet(
+      mb,
+      (u, v) => {
+        const l = v * len,
+          wv = (u - 0.5) * wid * Math.pow(Math.sin(Math.PI * Math.min(1, v * 0.95 + 0.05)), 0.7);
+        const sag = (0.25 * l * l) / len;
+        const lx = l * cp,
+          lz = l * sp - sag;
+        const lw = wv;
+        return [x0 + lx * cy - lw * sy, y0 + lx * sy + lw * cy, z0 + lz + 0.12 * Math.abs(wv) * (1 - v)];
+      },
+      4,
+      8,
+      3,
+      col,
+      { edges: false }
+    );
+  };
+  cfTube(
+    mb,
+    [
+      [0, 0, 400],
+      [10, 0, 800],
+      [-10, 0, 1150]
+    ],
+    11,
+    CF.walnut
+  );
+  cfTube(
+    mb,
+    [
+      [0, 0, 410],
+      [-90, 40, 650]
+    ],
+    7,
+    CF.walnut
+  );
+  let k = 0;
+  for (const [z, n, len, pitch] of [
+    [640, 5, 290, 0.35],
+    [840, 6, 300, 0.5],
+    [1020, 6, 280, 0.7],
+    [1150, 5, 240, 1.0]
+  ])
+    for (let i = 0; i < n; i++, k++)
+      leaf(0, 0, z, (i / n) * TAU + k * 0.7, pitch, len, 170, k % 2 ? CF.plant : CF.plant2);
+}
+
+/** Menu board (A-frame «штендер») 600×500×1000: two hinged boards, a chalkboard panel with lines of a menu. */
+function cfMenuBoard(mb) {
+  mb.tag('Рама');
+  mb.obox([0, -230, 0], [0, -22, 1000], 600, 30, CF.oak);
+  mb.obox([0, 230, 0], [0, 22, 990], 560, 30, CF.oak);
+  mb.rbox(-310, -60, 960, 310, 60, 1000, 8, CF.walnut);
+  mb.tag('Доска для мела');
+  mb.obox([0, -216, 130], [0, -64, 880], 500, 8, CF.black);
+  mb.obox([0, -216, 130], [0, -200, 195], 500, 12, CF.walnut);
+  mb.tag('Меню');
+  for (let i = 0; i < 7; i++) {
+    const z = 800 - i * 90,
+      y = -216 + ((z - 130) / 750) * 152 - 6;
+    const w = i === 0 ? 330 : 280 - (i % 3) * 40;
+    mb.obox([-w / 2, y, z], [w / 2, y, z], 7, 4, CF.chalk);
+  }
+}
+
+/** Parasol 2000×2000: a weighted square base, a pole and an eight-sector canopy in two colours with ribs and a valance. */
+function cfParasol(mb) {
+  mb.tag('Основание');
+  cfSlab(mb, -300, -300, 300, 300, cfFil(0, 70, 0, 8), CF.stone, { cr: 20 });
+  mb.tag('Стойка');
+  cfLathe(
+    mb,
+    [
+      [0, 70],
+      [34, 70],
+      [26, 140],
+      [22, 2330],
+      [0, 2330]
+    ],
+    CF.graphite,
+    { seg: 20 }
+  );
+  mb.tag('Купол');
+  const top = [];
+  for (let i = 0; i <= 14; i++) {
+    const t = i / 14;
+    top.push([1000 * t, 2400 - 230 * Math.pow(t, 1.6)]);
+  }
+  const under = top.map(([r, z]) => [r * 0.985, z - 8]);
+  for (let s = 0; s < 8; s++)
+    cfLathe(mb, [...under, [985, 2110], [1000, 2110], ...top.slice().reverse()], s % 2 ? CF.cream : CF.terra, {
+      seg: 6,
+      a0: (s * TAU) / 8,
+      a1: ((s + 1) * TAU) / 8
+    });
+  mb.tag('Спицы');
+  for (let s = 0; s < 8; s++) {
+    const a = (s * TAU) / 8;
+    cfTube(
+      mb,
+      [
+        [0, 0, 2300],
+        [Math.cos(a) * 980, Math.sin(a) * 980, 2160]
+      ],
+      6,
+      CF.graphite,
+      { bend: 0, seg: 8 }
+    );
+  }
+}
+
+/** Recipes of the café tables and the other items. */
+function cafeTables() {
+  const t = (id, name, sub, w, d, h, top, mat, ifc, tags, build) => ({
+    id,
+    name,
+    sub,
+    w,
+    d,
+    h,
+    top,
+    mat,
+    ifc,
+    tags,
+    build
+  });
+  return [
+    t(
+      'table_r600',
+      'Стол круглый Ø600 на чугунной крестовине',
+      'Столы',
+      600,
+      600,
+      750,
+      750,
+      'Чугун, массив ореха',
+      'TABLE',
+      ['стол', 'круглый', '600', 'крестовина', 'бистро'],
+      mb => cfTableRound(mb, { D: 600, H: 750, base: 'cross', top: CF.walnut, metal: CF.iron })
+    ),
+    t(
+      'table_r700',
+      'Стол круглый Ø700 на круглом основании',
+      'Столы',
+      700,
+      700,
+      750,
+      750,
+      'Сталь, дуб',
+      'TABLE',
+      ['стол', 'круглый', '700', 'основание'],
+      mb => cfTableRound(mb, { D: 700, H: 750, base: 'disc', top: CF.oak, metal: CF.black })
+    ),
+    t(
+      'table_r800',
+      'Стол круглый Ø800 на чугунной крестовине, мрамор',
+      'Столы',
+      800,
+      800,
+      750,
+      750,
+      'Чугун, камень',
+      'TABLE',
+      ['стол', 'круглый', '800', 'мрамор', 'крестовина'],
+      mb => cfTableRound(mb, { D: 800, H: 750, base: 'cross', top: CF.marble, metal: CF.iron, th: 28, edge: 6 })
+    ),
+    t(
+      'table_s600',
+      'Стол квадратный 600 на одной опоре',
+      'Столы',
+      600,
+      600,
+      750,
+      750,
+      'Сталь, шпон',
+      'TABLE',
+      ['стол', 'квадратный', '600'],
+      mb => cfTableSquare(mb, { S: 600, H: 750, type: 'pedestal', top: CF.ash, metal: CF.black })
+    ),
+    t(
+      'table_s700',
+      'Стол квадратный 700 на крестовине',
+      'Столы',
+      700,
+      700,
+      750,
+      750,
+      'Чугун, ламинат',
+      'TABLE',
+      ['стол', 'квадратный', '700', 'крестовина'],
+      mb => cfTableSquare(mb, { S: 700, H: 750, type: 'cross', top: CF.white, metal: CF.iron })
+    ),
+    t(
+      'table_s800',
+      'Стол квадратный 800 на четырёх ножках',
+      'Столы',
+      800,
+      800,
+      750,
+      750,
+      'Дуб',
+      'TABLE',
+      ['стол', 'квадратный', '800', 'ножки'],
+      mb => cfTableSquare(mb, { S: 800, H: 750, type: 'legs', top: CF.oak, metal: CF.walnut, th: 30 })
+    ),
+    t(
+      'table_2sup',
+      'Стол прямоугольный 1200×700 на двух опорах',
+      'Столы',
+      1200,
+      700,
+      750,
+      750,
+      'Сталь, дуб',
+      'TABLE',
+      ['стол', 'прямоугольный', '1200', 'две опоры'],
+      cfTableTwoSupports
+    ),
+    t(
+      'table_4leg',
+      'Стол прямоугольный 1200×700 на четырёх ножках',
+      'Столы',
+      1200,
+      700,
+      750,
+      750,
+      'Дуб, орех',
+      'TABLE',
+      ['стол', 'прямоугольный', '1200', 'четыре ножки'],
+      cfTableFourLegs
+    ),
+    t(
+      'table_comm',
+      'Стол общий длинный 2400',
+      'Столы',
+      2400,
+      800,
+      750,
+      750,
+      'Массив дуба',
+      'TABLE',
+      ['стол', 'общий', 'длинный', '2400'],
+      cfTableCommunal
+    ),
+    t(
+      'bar_round',
+      'Стол барный высокий круглый Ø700',
+      'Барные и высокие столы',
+      700,
+      700,
+      1100,
+      1100,
+      'Сталь, ламинат',
+      'TABLE',
+      ['стол', 'барный', 'высокий', 'круглый'],
+      cfTableBarRound
+    ),
+    t(
+      'bar_rect',
+      'Стол барный высокий прямоугольный 1200×600',
+      'Барные и высокие столы',
+      1200,
+      600,
+      1100,
+      1100,
+      'Сталь, орех',
+      'TABLE',
+      ['стол', 'барный', 'высокий', 'прямоугольный'],
+      cfTableBarRect
+    ),
+    t(
+      'table_window',
+      'Стол у окна-полка 1800×400',
+      'Барные и высокие столы',
+      1800,
+      405,
+      1050,
+      1050,
+      'Дуб, сталь',
+      'TABLE',
+      ['стол', 'у окна', 'полка', 'барная'],
+      cfTableWindow
+    ),
+    t(
+      'coffee_round',
+      'Столик кофейный низкий круглый Ø700',
+      'Кофейные и приставные столики',
+      700,
+      700,
+      400,
+      400,
+      'Орех, латунь',
+      'TABLE',
+      ['столик', 'кофейный', 'низкий', 'круглый'],
+      cfCoffeeRound
+    ),
+    t(
+      'coffee_rect',
+      'Столик кофейный прямоугольный 1000×550',
+      'Кофейные и приставные столики',
+      1000,
+      550,
+      400,
+      400,
+      'Дуб, сталь',
+      'TABLE',
+      ['столик', 'кофейный', 'прямоугольный'],
+      cfCoffeeRect
+    ),
+    t(
+      'side_c',
+      'Столик приставной C-образный',
+      'Кофейные и приставные столики',
+      430,
+      448,
+      599,
+      600,
+      'Сталь, ламинат',
+      'TABLE',
+      ['столик', 'приставной', 'C-образный'],
+      cfSideC
+    ),
+    t(
+      'coffee_nest',
+      'Набор столиков кофейных из двух, разновысоких',
+      'Кофейные и приставные столики',
+      850,
+      630,
+      400,
+      400,
+      'Орех, сталь',
+      'TABLE',
+      ['столики', 'набор', 'разновысокие'],
+      cfCoffeeNest
+    ),
+    t(
+      'bar_counter',
+      'Барная стойка, модуль 1200',
+      'Прочее',
+      1200,
+      650,
+      1100,
+      1100,
+      'Дуб, камень, латунь',
+      'USERDEFINED',
+      ['барная стойка', 'модуль'],
+      cfBarCounter
+    ),
+    t(
+      'pastry',
+      'Витрина для выпечки 1200',
+      'Прочее',
+      1200,
+      630,
+      1250,
+      900,
+      'Стекло, МДФ',
+      'USERDEFINED',
+      ['витрина', 'выпечка', 'кондитерская'],
+      cfPastryDisplay
+    ),
+    t(
+      'barista',
+      'Стойка бариста с кофемашиной 1800',
+      'Прочее',
+      1800,
+      690,
+      1560,
+      1100,
+      'Камень, МДФ, сталь',
+      'USERDEFINED',
+      ['стойка', 'бариста', 'кофемашина'],
+      cfBaristaStation
+    ),
+    t(
+      'coat_rack',
+      'Вешалка напольная',
+      'Прочее',
+      380,
+      380,
+      1700,
+      0,
+      'Сталь, латунь',
+      'USERDEFINED',
+      ['вешалка', 'напольная'],
+      cfCoatRack
+    ),
+    t(
+      'planter',
+      'Кашпо с растением',
+      'Прочее',
+      519,
+      503,
+      1293,
+      0,
+      'Бетон, растение',
+      'USERDEFINED',
+      ['кашпо', 'растение', 'декор'],
+      cfPlanter
+    ),
+    t(
+      'menu_board',
+      'Меню-штендер',
+      'Прочее',
+      620,
+      489,
+      1006,
+      0,
+      'Дерево, грифель',
+      'USERDEFINED',
+      ['штендер', 'меню', 'доска'],
+      cfMenuBoard
+    ),
+    t(
+      'parasol',
+      'Зонт уличный Ø2000',
+      'Прочее',
+      2000,
+      2000,
+      2400,
+      0,
+      'Сталь, ткань, бетон',
+      'USERDEFINED',
+      ['зонт', 'уличный', 'терраса'],
+      cfParasol
+    )
+  ];
+}
+
+// ===== blocks/catalog/cafe-lib.js =====
+/**
+ * blocks/catalog/cafe-lib
+ *
+ * Built-in café furniture set («Кафе»): the registry of the parametric recipes (cafe-seating.js, cafe-tables.js) and the lazy
+ * catalogue records made from them. Only the recipe lives in the program: a record carries its card (name, subcategory, code,
+ * properties) and builds its mesh, bounding box and plan outline on the first access to meshes / bbox / hull / tris (a
+ * non-enumerable accessor, so the record saved to IndexedDB or cloned stays small). The mesh is built at a fixed tessellation, so
+ * it does not depend on the view quality and the cached thumbnail stays valid while CAFE_VER is the same.
+ */
+
+
+
+
+
+/** Version of the recipes: a thumbnail cached for another version is dropped. */
+const CAFE_VER = 1;
+/** Category of the set in the catalogue. */
+const CAFE_CAT = 'Кафе';
+/** Subcategories in the order of the catalogue and their code letters. */
+const CAFE_SUBS = [
+  ['Стулья', 'СТУЛ'],
+  ['Барные стулья', 'БАР'],
+  ['Кресла', 'КРСЛ'],
+  ['Пуфы', 'ПУФ'],
+  ['Диваны и банкетки', 'ДИВ'],
+  ['Столы', 'СТОЛ'],
+  ['Барные и высокие столы', 'БСТЛ'],
+  ['Кофейные и приставные столики', 'СТЛК'],
+  ['Прочее', 'ПРЧ']
+];
+/** Fixed tessellation quality of the café meshes (core/mesh.js meshState.TQK). */
+const CAFE_TQK = 0.7;
+
+/** All recipes of the set, in the order of the subcategories. */
+function cafeRecipes() {
+  const all = [...cafeSeating(), ...cafeTables()];
+  const ord = s => CAFE_SUBS.findIndex(x => x[0] === s);
+  return all
+    .map((r, i) => [r, i])
+    .sort((a, b) => ord(a[0].sub) - ord(b[0].sub) || a[1] - b[1])
+    .map(x => x[0]);
+}
+
+/** Builds the mesh of a recipe: { meshes, bbox, hull, tris } centred on the plan, standing on z = 0. */
+function cafeBuild(r) {
+  const q = meshState.TQK;
+  meshState.TQK = CAFE_TQK;
+  try {
+    const mb = MB();
+    r.build(mb);
+    return normalizeAsset(assetGeomInfo({ meshes: mb.meshes() }));
+  } finally {
+    meshState.TQK = q;
+  }
+}
+
+/** Installs the lazy meshes, bbox, hull and tris on the record `a` from the recipe `r` (non-enumerable, built together). */
+function cafeLazy(a, r) {
+  let built = null;
+  for (const k of ['meshes', 'bbox', 'hull', 'tris'])
+    Object.defineProperty(a, k, {
+      configurable: true,
+      enumerable: false,
+      get() {
+        if (!built) built = cafeBuild(r);
+        return built[k];
+      },
+      set(v) {
+        Object.defineProperty(a, k, { value: v, writable: true, configurable: true, enumerable: false });
+      }
+    });
+  return a;
+}
+
+/** Re-installs the lazy geometry on a stored record of the set (after a start); a record of an older recipe version loses its thumbnail. */
+function cafeBind(a) {
+  const r = cafeRecipes().find(x => x.id === a.recipe);
+  if (!r) return a;
+  if (a.rv !== CAFE_VER) {
+    delete a.thumb;
+    a.rv = CAFE_VER;
+  }
+  return cafeLazy(a, r);
+}
+
+/** The catalogue records of the café set (lazy geometry); ids `b_cf_<recipe>`, category «Кафе». */
+function cafeAssets() {
+  const n = new Map();
+  return cafeRecipes().map(r => {
+    const code = CAFE_SUBS.find(x => x[0] === r.sub)[1];
+    const num = (n.get(code) || 0) + 1;
+    n.set(code, num);
+    const dims = `${r.w}×${r.d}×${r.h}`;
+    const props = {
+      Код: `КФ-${code}-${String(num).padStart(4, '0')}`,
+      'Класс IFC': `IfcFurniture.${r.ifc}`,
+      Подкатегория: r.sub,
+      'Габариты, мм': dims,
+      Материалы: r.mat,
+      Установка: 'на пол'
+    };
+    if (r.seat) props['Высота сиденья, мм'] = r.seat;
+    if (r.top) props['Высота столешницы, мм'] = r.top;
+    const a = {
+      id: 'b_cf_' + r.id,
+      name: r.name,
+      cat: CAFE_CAT,
+      tags: ['кафе', ...r.tags],
+      props,
+      cls: { cat: CAFE_CAT, ifc: 'IfcFurniture', predef: r.ifc, sub: r.sub, code: props['Код'] },
+      source: 'builtin',
+      inCatalog: true,
+      builtin: true,
+      created: 0,
+      defZ: 0,
+      recipe: r.id,
+      rv: CAFE_VER
+    };
+    return cafeLazy(a, r);
+  });
 }
 
 // ===== blocks/building/walls/walls.js =====
@@ -36928,7 +39573,12 @@ async function toCatalog(insts) {
 
 /* catalog */
 let catFilter = 'Все',
+  catSub = 'Все',
   catSel = null;
+/** Subcategory of a catalogue item: from its classification or the «Подкатегория» property ('' when it has none). */
+function catSubOf(a) {
+  return (a.cls && a.cls.sub) || (a.props && a.props['Подкатегория']) || '';
+}
 function catalogItems() {
   return [...ASSETS.values()].filter(a => a.inCatalog);
 }
@@ -36949,7 +39599,8 @@ function makeThumb(a) {
       );
       if (!TH.r) return null;
       TH.r.setPixelRatio(1);
-      TH.r.setSize(320, 240, false);
+      // drawn at twice the size and reduced: smooth edges of thin parts, no moiré on slats and tubes
+      TH.r.setSize(640, 480, false);
       TH.r.outputEncoding = THREE.sRGBEncoding;
       TH.scene = new THREE.Scene();
       TH.scene.add(new THREE.HemisphereLight(0xffffff, 0x40464f, 0.9));
@@ -36965,14 +39616,20 @@ function makeThumb(a) {
     const b = a.bbox,
       c = new THREE.Vector3((b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2);
     const R = Math.max(1, Math.hypot(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]) / 2);
-    const d = (R / Math.sin((TH.cam.fov * D2R) / 2)) * 0.92;
+    const d = (R / Math.sin((TH.cam.fov * D2R) / 2)) * 1.05;
     TH.cam.position.copy(c).add(new THREE.Vector3(-0.62, -1, 0.62).normalize().multiplyScalar(d));
     TH.cam.near = d / 100;
     TH.cam.far = d * 10;
     TH.cam.updateProjectionMatrix();
     TH.cam.lookAt(c);
     TH.r.render(TH.scene, TH.cam);
-    const url = TH.r.domElement.toDataURL('image/png');
+    const small = document.createElement('canvas');
+    small.width = 320;
+    small.height = 240;
+    const sc = small.getContext('2d');
+    sc.imageSmoothingQuality = 'high';
+    sc.drawImage(TH.r.domElement, 0, 0, 320, 240);
+    const url = small.toDataURL('image/png');
     TH.scene.remove(g);
     disposeObj(g);
     return url;
@@ -36988,7 +39645,11 @@ async function ensureThumbs(list) {
     if (a.thumb) {
       await idb.put('assets', a);
       n++;
-      if (n % 4 === 0) renderCatalog();
+      // the finished picture is put into its card in place: the grid is not rebuilt under the pointer while the rest are drawn
+      const card = [...document.querySelectorAll('#catgrid .card')].find(c => c.dataset.id === a.id),
+        th = card && card.querySelector('.th');
+      if (th) th.innerHTML = thumbHtml(a);
+      await new Promise(r => setTimeout(r, 0));
     }
   }
   if (n) renderCatalog();
@@ -36999,12 +39660,17 @@ function openCatalog(selectId) {
   if (selectId) {
     catSel = selectId;
     const a = ASSETS.get(selectId);
-    if (a) catFilter = 'Все';
+    if (a) catFilter = catSub = 'Все';
   }
   renderCatalog();
   ensureThumbs(catalogItems());
   setTimeout(() => $('#catq').focus(), 30);
 }
+/** Order of a subcategory in the list: the café set keeps its own order, the rest follow alphabetically. */
+const subRank = t => {
+  const i = CAFE_SUBS.findIndex(x => x[0] === t);
+  return i < 0 ? 99 : i;
+};
 const thumbHtml = a =>
   safeThumb(a.thumb)
     ? `<img src="${esc(safeThumb(a.thumb))}" alt="">`
@@ -37022,26 +39688,47 @@ function renderCatalog() {
   const order = CATS.map(c => c[0])
     .filter(c => cats.has(c))
     .concat([...cats.keys()].filter(c => !CATS.some(x => x[0] === c)));
+  // the subcategories of the chosen category (when it has two or more) go under its button
+  const subs = new Map();
+  if (catFilter !== 'Все')
+    items
+      .filter(a => a.cat === catFilter && catSubOf(a))
+      .forEach(a => subs.set(catSubOf(a), (subs.get(catSubOf(a)) || 0) + 1));
+  if (subs.size < 2) subs.clear();
+  if (catSub !== 'Все' && !subs.has(catSub)) catSub = 'Все';
+  const subOrd = [...subs.keys()].sort((x, y) => subRank(x) - subRank(y) || x.localeCompare(y));
   $('#catlist').innerHTML =
     `<button class="${catFilter === 'Все' ? 'on' : ''}" data-c="Все"><span class="dot" style="--c:var(--muted)"></span>Все<span class="cnt">${items.length}</span></button>` +
     order
       .map(
         c =>
-          `<button class="${catFilter === c ? 'on' : ''}" data-c="${esc(c)}"><span class="dot" style="--c:${catColor(c)}"></span>${esc(c)}<span class="cnt">${cats.get(c)}</span></button>`
+          `<button class="${catFilter === c && catSub === 'Все' ? 'on' : ''}" data-c="${esc(c)}"><span class="dot" style="--c:${catColor(c)}"></span>${esc(c)}<span class="cnt">${cats.get(c)}</span></button>` +
+          (c === catFilter && subs.size
+            ? subOrd
+                .map(
+                  t =>
+                    `<button class="sub ${catSub === t ? 'on' : ''}" data-c="${esc(c)}" data-s="${esc(t)}">${esc(t)}<span class="cnt">${escNum(subs.get(t))}</span></button>`
+                )
+                .join('')
+            : '')
       )
       .join('');
   const shown = items
     .filter(
       a =>
         (catFilter === 'Все' || a.cat === catFilter) &&
+        (catSub === 'Все' || catSubOf(a) === catSub) &&
         (!q || [a.name, a.cat, ...(a.tags || []), ...Object.values(a.props || {})].join(' ').toLowerCase().includes(q))
     )
-    .sort((a, b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
+    .sort(
+      (a, b) =>
+        a.cat.localeCompare(b.cat) || subRank(catSubOf(a)) - subRank(catSubOf(b)) || a.name.localeCompare(b.name)
+    );
   $('#catgrid').innerHTML = shown.length
     ? shown
         .map(a => {
           const pr = priceOf(a);
-          return `<button class="card ${a.id === catSel ? 'on' : ''}" data-id="${esc(a.id)}" title="${esc(a.name)}. Двойной щелчок — вставить в проект"><div class="th">${thumbHtml(a)}</div><div class="ci"><div class="cn">${esc(a.name)}</div><div class="cm"><span class="chip" style="--c:${safeCol(catColor(a.cat), '#888888')}">${esc(a.cat)}</span><span>${pr !== null ? fmtMoney(pr) : ''}</span></div></div></button>`;
+          return `<button class="card ${a.id === catSel ? 'on' : ''}" data-id="${esc(a.id)}" title="${esc(a.name)}. Двойной щелчок — вставить в проект"><div class="th">${thumbHtml(a)}</div><div class="ci"><div class="cn">${esc(a.name)}</div><div class="cm"><span class="chip" style="--c:${safeCol(catColor(a.cat), '#888888')}">${esc(catFilter !== 'Все' && catSubOf(a) ? catSubOf(a) : a.cat)}</span><span>${pr !== null ? fmtMoney(pr) : ''}</span></div></div></button>`;
         })
         .join('')
     : `<div class="empty-grid">Ничего не найдено. Импортируйте модель (IFC, GLB, OBJ) кнопкой «Импорт в каталог» или добавьте объект из проекта через панель свойств.</div>`;
@@ -37195,6 +39882,7 @@ function wireCatalog() {
     const b = e.target.closest('button');
     if (b) {
       catFilter = b.dataset.c;
+      catSub = b.dataset.s || 'Все';
       renderCatalog();
     }
   });
@@ -140498,10 +143186,16 @@ try {
     ASSETS.set(a.id, a);
   }
   if (plainFiles && vaultState.key) vaultRestoreFiles();
-  const bi = builtins();
+  const bi = [...builtins(), ...cafeAssets()];
   const fresh = [];
   for (const a of bi) {
     const old = ASSETS.get(a.id);
+    // the café set is a recipe: the stored record keeps its edits and thumbnail, the geometry is built on first use
+    if (a.recipe) {
+      if (old) cafeBind(old);
+      else ASSETS.set(a.id, a);
+      continue;
+    }
     if (!old) {
       fresh.push(a);
       ASSETS.set(a.id, a);
@@ -188445,7 +191139,7 @@ function ifcClassOf(e, cat) {
   const c = String(cat || '');
   if (/Освещ/.test(c)) return ['IFCLIGHTFIXTURE', 'NOTDEFINED', null];
   if (/Сантех/.test(c)) return ['IFCSANITARYTERMINAL', 'NOTDEFINED', null];
-  if (/Мебел|Кухн|Декор/.test(c)) return ['IFCFURNITURE', 'NOTDEFINED', 'Pset_FurnitureTypeCommon'];
+  if (/Мебел|Кухн|Декор|Кафе/.test(c)) return ['IFCFURNITURE', 'NOTDEFINED', 'Pset_FurnitureTypeCommon'];
   if (/Электр/.test(c)) return ['IFCELECTRICAPPLIANCE', 'NOTDEFINED', null];
   if (/Двери/.test(c)) return ['IFCDOOR', 'DOOR', null];
   if (/Окна/.test(c)) return ['IFCWINDOW', 'WINDOW', null];
@@ -188887,6 +191581,9 @@ function* ifcGen(o = {}) {
         cls = asset.ifc.cls === 'IFCWALLSTANDARDCASE' ? 'IFCWALL' : asset.ifc.cls;
         pdt = 'NOTDEFINED';
       }
+      // a catalogue item with a classification (the café set): the predefined type of IfcFurniture is its own (CHAIR, TABLE, SOFA …)
+      if (asset && asset.cls && asset.cls.ifc === 'IfcFurniture' && /^[A-Z]+$/.test(asset.cls.predef || ''))
+        pdt = asset.cls.predef;
       const reps = [rep];
       if (e.type === 'wall')
         reps.unshift(

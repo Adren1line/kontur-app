@@ -3,7 +3,7 @@
  *
  * Catalogue dialog: items, thumbnails, prices, insertion.
  */
-import { ASSETS, converterForget, idb, openConverter, saveAsset } from '../blocks/catalog/index.js';
+import { ASSETS, CAFE_SUBS, converterForget, idb, openConverter, saveAsset } from '../blocks/catalog/index.js';
 import { mkInsert, startCmd } from '../blocks/commands/index.js';
 import { pickFile } from '../blocks/io/index.js';
 import { renderSpec } from '../blocks/spec/index.js';
@@ -17,7 +17,12 @@ import { safeThumb } from './command-line.js';
 
 /* catalog */
 let catFilter = 'Все',
+  catSub = 'Все',
   catSel = null;
+/** Subcategory of a catalogue item: from its classification or the «Подкатегория» property ('' when it has none). */
+function catSubOf(a) {
+  return (a.cls && a.cls.sub) || (a.props && a.props['Подкатегория']) || '';
+}
 export function catalogItems() {
   return [...ASSETS.values()].filter(a => a.inCatalog);
 }
@@ -38,7 +43,8 @@ export function makeThumb(a) {
       );
       if (!TH.r) return null;
       TH.r.setPixelRatio(1);
-      TH.r.setSize(320, 240, false);
+      // drawn at twice the size and reduced: smooth edges of thin parts, no moiré on slats and tubes
+      TH.r.setSize(640, 480, false);
       TH.r.outputEncoding = THREE.sRGBEncoding;
       TH.scene = new THREE.Scene();
       TH.scene.add(new THREE.HemisphereLight(0xffffff, 0x40464f, 0.9));
@@ -54,14 +60,20 @@ export function makeThumb(a) {
     const b = a.bbox,
       c = new THREE.Vector3((b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2);
     const R = Math.max(1, Math.hypot(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]) / 2);
-    const d = (R / Math.sin((TH.cam.fov * D2R) / 2)) * 0.92;
+    const d = (R / Math.sin((TH.cam.fov * D2R) / 2)) * 1.05;
     TH.cam.position.copy(c).add(new THREE.Vector3(-0.62, -1, 0.62).normalize().multiplyScalar(d));
     TH.cam.near = d / 100;
     TH.cam.far = d * 10;
     TH.cam.updateProjectionMatrix();
     TH.cam.lookAt(c);
     TH.r.render(TH.scene, TH.cam);
-    const url = TH.r.domElement.toDataURL('image/png');
+    const small = document.createElement('canvas');
+    small.width = 320;
+    small.height = 240;
+    const sc = small.getContext('2d');
+    sc.imageSmoothingQuality = 'high';
+    sc.drawImage(TH.r.domElement, 0, 0, 320, 240);
+    const url = small.toDataURL('image/png');
     TH.scene.remove(g);
     disposeObj(g);
     return url;
@@ -77,7 +89,11 @@ async function ensureThumbs(list) {
     if (a.thumb) {
       await idb.put('assets', a);
       n++;
-      if (n % 4 === 0) renderCatalog();
+      // the finished picture is put into its card in place: the grid is not rebuilt under the pointer while the rest are drawn
+      const card = [...document.querySelectorAll('#catgrid .card')].find(c => c.dataset.id === a.id),
+        th = card && card.querySelector('.th');
+      if (th) th.innerHTML = thumbHtml(a);
+      await new Promise(r => setTimeout(r, 0));
     }
   }
   if (n) renderCatalog();
@@ -88,12 +104,17 @@ export function openCatalog(selectId) {
   if (selectId) {
     catSel = selectId;
     const a = ASSETS.get(selectId);
-    if (a) catFilter = 'Все';
+    if (a) catFilter = catSub = 'Все';
   }
   renderCatalog();
   ensureThumbs(catalogItems());
   setTimeout(() => $('#catq').focus(), 30);
 }
+/** Order of a subcategory in the list: the café set keeps its own order, the rest follow alphabetically. */
+const subRank = t => {
+  const i = CAFE_SUBS.findIndex(x => x[0] === t);
+  return i < 0 ? 99 : i;
+};
 const thumbHtml = a =>
   safeThumb(a.thumb)
     ? `<img src="${esc(safeThumb(a.thumb))}" alt="">`
@@ -111,26 +132,47 @@ function renderCatalog() {
   const order = CATS.map(c => c[0])
     .filter(c => cats.has(c))
     .concat([...cats.keys()].filter(c => !CATS.some(x => x[0] === c)));
+  // the subcategories of the chosen category (when it has two or more) go under its button
+  const subs = new Map();
+  if (catFilter !== 'Все')
+    items
+      .filter(a => a.cat === catFilter && catSubOf(a))
+      .forEach(a => subs.set(catSubOf(a), (subs.get(catSubOf(a)) || 0) + 1));
+  if (subs.size < 2) subs.clear();
+  if (catSub !== 'Все' && !subs.has(catSub)) catSub = 'Все';
+  const subOrd = [...subs.keys()].sort((x, y) => subRank(x) - subRank(y) || x.localeCompare(y));
   $('#catlist').innerHTML =
     `<button class="${catFilter === 'Все' ? 'on' : ''}" data-c="Все"><span class="dot" style="--c:var(--muted)"></span>Все<span class="cnt">${items.length}</span></button>` +
     order
       .map(
         c =>
-          `<button class="${catFilter === c ? 'on' : ''}" data-c="${esc(c)}"><span class="dot" style="--c:${catColor(c)}"></span>${esc(c)}<span class="cnt">${cats.get(c)}</span></button>`
+          `<button class="${catFilter === c && catSub === 'Все' ? 'on' : ''}" data-c="${esc(c)}"><span class="dot" style="--c:${catColor(c)}"></span>${esc(c)}<span class="cnt">${cats.get(c)}</span></button>` +
+          (c === catFilter && subs.size
+            ? subOrd
+                .map(
+                  t =>
+                    `<button class="sub ${catSub === t ? 'on' : ''}" data-c="${esc(c)}" data-s="${esc(t)}">${esc(t)}<span class="cnt">${escNum(subs.get(t))}</span></button>`
+                )
+                .join('')
+            : '')
       )
       .join('');
   const shown = items
     .filter(
       a =>
         (catFilter === 'Все' || a.cat === catFilter) &&
+        (catSub === 'Все' || catSubOf(a) === catSub) &&
         (!q || [a.name, a.cat, ...(a.tags || []), ...Object.values(a.props || {})].join(' ').toLowerCase().includes(q))
     )
-    .sort((a, b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
+    .sort(
+      (a, b) =>
+        a.cat.localeCompare(b.cat) || subRank(catSubOf(a)) - subRank(catSubOf(b)) || a.name.localeCompare(b.name)
+    );
   $('#catgrid').innerHTML = shown.length
     ? shown
         .map(a => {
           const pr = priceOf(a);
-          return `<button class="card ${a.id === catSel ? 'on' : ''}" data-id="${esc(a.id)}" title="${esc(a.name)}. Двойной щелчок — вставить в проект"><div class="th">${thumbHtml(a)}</div><div class="ci"><div class="cn">${esc(a.name)}</div><div class="cm"><span class="chip" style="--c:${safeCol(catColor(a.cat), '#888888')}">${esc(a.cat)}</span><span>${pr !== null ? fmtMoney(pr) : ''}</span></div></div></button>`;
+          return `<button class="card ${a.id === catSel ? 'on' : ''}" data-id="${esc(a.id)}" title="${esc(a.name)}. Двойной щелчок — вставить в проект"><div class="th">${thumbHtml(a)}</div><div class="ci"><div class="cn">${esc(a.name)}</div><div class="cm"><span class="chip" style="--c:${safeCol(catColor(a.cat), '#888888')}">${esc(catFilter !== 'Все' && catSubOf(a) ? catSubOf(a) : a.cat)}</span><span>${pr !== null ? fmtMoney(pr) : ''}</span></div></div></button>`;
         })
         .join('')
     : `<div class="empty-grid">Ничего не найдено. Импортируйте модель (IFC, GLB, OBJ) кнопкой «Импорт в каталог» или добавьте объект из проекта через панель свойств.</div>`;
@@ -284,6 +326,7 @@ function wireCatalog() {
     const b = e.target.closest('button');
     if (b) {
       catFilter = b.dataset.c;
+      catSub = b.dataset.s || 'Все';
       renderCatalog();
     }
   });

@@ -1,5 +1,6 @@
 // Публичный API блока catalog; генерируется tools/imports.js — не править вручную.
 export { ASSETS, assetGeomInfo, builtins, hex2rgb, idb, normalizeAsset, saveAsset } from './assets.js';
+export { CAFE_SUBS, cafeAssets, cafeBind } from './cafe-lib.js';
 export { converterForget, openConverter } from './converter-host.js';
 export { libModel, libModelInfo, libModelPut, libModelReady, libModelsOf } from './model-lib.js';
 export {

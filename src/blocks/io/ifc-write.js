@@ -115,7 +115,7 @@ function ifcClassOf(e, cat) {
   const c = String(cat || '');
   if (/Освещ/.test(c)) return ['IFCLIGHTFIXTURE', 'NOTDEFINED', null];
   if (/Сантех/.test(c)) return ['IFCSANITARYTERMINAL', 'NOTDEFINED', null];
-  if (/Мебел|Кухн|Декор/.test(c)) return ['IFCFURNITURE', 'NOTDEFINED', 'Pset_FurnitureTypeCommon'];
+  if (/Мебел|Кухн|Декор|Кафе/.test(c)) return ['IFCFURNITURE', 'NOTDEFINED', 'Pset_FurnitureTypeCommon'];
   if (/Электр/.test(c)) return ['IFCELECTRICAPPLIANCE', 'NOTDEFINED', null];
   if (/Двери/.test(c)) return ['IFCDOOR', 'DOOR', null];
   if (/Окна/.test(c)) return ['IFCWINDOW', 'WINDOW', null];
@@ -557,6 +557,9 @@ function* ifcGen(o = {}) {
         cls = asset.ifc.cls === 'IFCWALLSTANDARDCASE' ? 'IFCWALL' : asset.ifc.cls;
         pdt = 'NOTDEFINED';
       }
+      // a catalogue item with a classification (the café set): the predefined type of IfcFurniture is its own (CHAIR, TABLE, SOFA …)
+      if (asset && asset.cls && asset.cls.ifc === 'IfcFurniture' && /^[A-Z]+$/.test(asset.cls.predef || ''))
+        pdt = asset.cls.predef;
       const reps = [rep];
       if (e.type === 'wall')
         reps.unshift(

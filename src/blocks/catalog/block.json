@@ -11,6 +11,10 @@
   ],
   "files": [
     "src/blocks/catalog/assets.js",
+    "src/blocks/catalog/cafe-lib.js",
+    "src/blocks/catalog/cafe-parts.js",
+    "src/blocks/catalog/cafe-seating.js",
+    "src/blocks/catalog/cafe-tables.js",
     "src/blocks/catalog/converter-host.js",
     "src/blocks/catalog/index.js",
     "src/blocks/catalog/model-db.js",

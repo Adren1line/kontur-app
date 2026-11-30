@@ -90,7 +90,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `meshState` | 13 | э | Mutable state of this module that other modules read or change (view3d 3, furniture 2, plumbing 2, hvac 1, shell 1) |
+| `meshState` | 13 | э | Mutable state of this module that other modules read or change (view3d 3, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1) |
 | `segQ` | 18 | э | (plumbing 1) |
 | `ribSweep` | 28 | э | A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between r and r - depth (electrical 1, plumbing 1) |
 | `ringBasis` | 54 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |
@@ -99,8 +99,8 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `extrude` | 128 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
 | `mitreRing` | 154 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 189 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
-| `roundPath` | 192 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, furniture 2, view2d 1, view3d 1) |
-| `MB` | 264 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, view3d 3, io 2, network 2, shell 2, views 2, catalog 1, commands 1, heating 1, routing 1) |
+| `roundPath` | 192 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, furniture 2, catalog 1, view2d 1, view3d 1) |
+| `MB` | 264 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, view3d 3, catalog 2, io 2, network 2, shell 2, views 2, commands 1, heating 1, routing 1) |
 
 ### src/core/profile.js (195 строк)
 

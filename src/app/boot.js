@@ -38,6 +38,8 @@ import {
   SKIN_SLOTS,
   assetGeomInfo,
   builtins,
+  cafeAssets,
+  cafeBind,
   idb,
   skinGet,
   skinSet,
@@ -677,10 +679,16 @@ try {
     ASSETS.set(a.id, a);
   }
   if (plainFiles && vaultState.key) vaultRestoreFiles();
-  const bi = builtins();
+  const bi = [...builtins(), ...cafeAssets()];
   const fresh = [];
   for (const a of bi) {
     const old = ASSETS.get(a.id);
+    // the café set is a recipe: the stored record keeps its edits and thumbnail, the geometry is built on first use
+    if (a.recipe) {
+      if (old) cafeBind(old);
+      else ASSETS.set(a.id, a);
+      continue;
+    }
     if (!old) {
       fresh.push(a);
       ASSETS.set(a.id, a);

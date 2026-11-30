@@ -81,7 +81,7 @@
 | geometry | 0 | 16 / 51 | ок |
 | kernel | 0 | 29 / 55 | ок |
 | model | 1 | 28 / 183 | ок |
-| catalog | 2 | 10 / 49 | ок |
+| catalog | 2 | 10 / 52 | ок |
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 22 / 69 | ок |
 | io | 2 | 5 / 25 | ок |
@@ -123,9 +123,9 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 771 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 779 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
-| `src/ui/catalog.js` | 303 | Catalogue dialog: items, thumbnails, prices, insertion |
+| `src/ui/catalog.js` | 346 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
 | `src/ui/context-menu.js` | 232 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
@@ -158,7 +158,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 508 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 34 модулей, 13105 строк.
+Итого: 34 модулей, 13156 строк.
 <!-- auto:end -->
 
 ## Инварианты

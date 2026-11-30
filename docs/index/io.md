@@ -223,7 +223,7 @@ IFC elements → the project: storeys become levels, straight walls become Kontu
 | `IS_WIN` | 102 | — |  |
 | `ifcToProject` | 109 | в | Places parsed IFC elements into the project |
 
-### src/blocks/io/ifc-write.js (918 строк)
+### src/blocks/io/ifc-write.js (921 строк)
 
 IFC4 export: the model with its spatial structure (project → site → building → storeys from the levels), elements by IFC class with their geometry as solids (w…
 
@@ -236,13 +236,13 @@ IFC4 export: the model with its spatial structure (project → site → building
 | `mapSignature` | 158 | — | Signature of a product's geometry in its own frame (origin at the placement point on the lowest vertex, turned back by rot): the same model… |
 | `mapLocal` | 189 | — | The parts of a product moved into its own frame by the signature's origin and turn |
 | `ifcGen` | 211 | — | The IFC4 file of the project (all levels), built in small steps: a generator that yields the progress { done, total } about every 20 ms (so… |
-| `writeIFC` | 735 | э | The IFC4 file of the project at once (all the steps of ifcGen in a row; the page waits) (shell 1) |
-| `writeIFCAsync` | 746 | э | The IFC4 file of the project in steps of about 20 ms with the event loop between them (the page stays alive) (shell 1) |
-| `crc32` | 769 | — | CRC-32 of bytes (the checksum of a zip entry) |
-| `zipIFC` | 778 | — | One file in a zip archive (the «.ifcZIP» of IFC: the same STEP text, deflated): returns the bytes of the archive |
-| `ifcSmallOn` | 854 | — | Whether the IFC export leaves the small details (clips, screws, plugs) out and rounds the vertices to the size of the product; remembered i… |
-| `ifcSmallToggle` | 862 | э | Menu command: switches the «without small details» mode of the IFC export on or off and says which it is now (shell 1) |
-| `saveIFC` | 873 | э | Menu command: the IFC file of the whole project (zipped = the «.ifczip» archive, several times smaller) (shell 1) |
+| `writeIFC` | 738 | э | The IFC4 file of the project at once (all the steps of ifcGen in a row; the page waits) (shell 1) |
+| `writeIFCAsync` | 749 | э | The IFC4 file of the project in steps of about 20 ms with the event loop between them (the page stays alive) (shell 1) |
+| `crc32` | 772 | — | CRC-32 of bytes (the checksum of a zip entry) |
+| `zipIFC` | 781 | — | One file in a zip archive (the «.ifcZIP» of IFC: the same STEP text, deflated): returns the bytes of the archive |
+| `ifcSmallOn` | 857 | — | Whether the IFC export leaves the small details (clips, screws, plugs) out and rounds the vertices to the size of the product; remembered i… |
+| `ifcSmallToggle` | 865 | э | Menu command: switches the «without small details» mode of the IFC export on or off and says which it is now (shell 1) |
+| `saveIFC` | 876 | э | Menu command: the IFC file of the whole project (zipped = the «.ifczip» archive, several times smaller) (shell 1) |
 
 ### src/blocks/io/ifc.js (1074 строк)
 

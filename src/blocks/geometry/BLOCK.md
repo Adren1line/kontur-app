@@ -77,12 +77,12 @@
 | `extrude` | `src/core/mesh.js` | building (1), electrical (1), finishes (1) |
 | `flexRoundR` | `src/core/mesh.js` | hvac (1), view2d (1) |
 | `helixRidge` | `src/core/mesh.js` | hvac (1) |
-| `MB` | `src/core/mesh.js` | building (17), electrical (11), furniture (7), hvac (6), finishes (5), plumbing (5), view3d (3), io (2), network (2), shell (2), views (2), catalog (1), commands (1), heating (1), routing (1) |
-| `meshState` | `src/core/mesh.js` | view3d (3), furniture (2), plumbing (2), hvac (1), shell (1) |
+| `MB` | `src/core/mesh.js` | building (17), electrical (11), furniture (7), hvac (6), finishes (5), plumbing (5), view3d (3), catalog (2), io (2), network (2), shell (2), views (2), commands (1), heating (1), routing (1) |
+| `meshState` | `src/core/mesh.js` | view3d (3), furniture (2), plumbing (2), catalog (1), hvac (1), shell (1) |
 | `mitreRing` | `src/core/mesh.js` | building (2) |
 | `ribSweep` | `src/core/mesh.js` | electrical (1), plumbing (1) |
 | `ringBand` | `src/core/mesh.js` | hvac (1) |
-| `roundPath` | `src/core/mesh.js` | plumbing (5), hvac (3), building (2), electrical (2), furniture (2), view2d (1), view3d (1) |
+| `roundPath` | `src/core/mesh.js` | plumbing (5), hvac (3), building (2), electrical (2), furniture (2), catalog (1), view2d (1), view3d (1) |
 | `segQ` | `src/core/mesh.js` | plumbing (1) |
 | `angleId` | `src/core/profile.js` | plumbing (3), building (1) |
 | `profileAngle` | `src/core/profile.js` | plumbing (2), building (1) |

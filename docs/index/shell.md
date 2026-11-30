@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (771 строк)
+### src/app/boot.js (779 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 279 | — |  |
-| `uiHooks.redraw` | 614 | — |  |
+| `xBoot` | 281 | — |  |
+| `uiHooks.redraw` | 616 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -21,24 +21,26 @@ Project browser panel
 | `renderBrowser` | 29 | в |  |
 | `initBrowserPanel` | 55 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/catalog.js (303 строк)
+### src/ui/catalog.js (346 строк)
 
 Catalogue dialog: items, thumbnails, prices, insertion
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `catalogItems` | 21 | э | (io 1) |
-| `makeThumb` | 25 | э | (io 1) |
-| `ensureThumbs` | 72 | — |  |
-| `openCatalog` | 85 | э | (io 3, catalog 1, commands 1) |
-| `thumbHtml` | 97 | — |  |
-| `priceOf` | 101 | в |  |
-| `renderCatalog` | 106 | — |  |
-| `renderCatDetail` | 139 | — |  |
-| `renderCatalogGridOnly` | 235 | — |  |
-| `insertAsset` | 240 | — |  |
-| `catWindow` | 247 | — | Builds the catalogue window on the first call (hidden): header buttons, search, categories, grid and the details pane, and wires its events |
-| `wireCatalog` | 282 | — | Wires the events of the catalogue window (the list, the cards, the search) |
+| `catSubOf` | 23 | — | Subcategory of a catalogue item: from its classification or the «Подкатегория» property ('' when it has none) |
+| `catalogItems` | 26 | э | (io 1) |
+| `makeThumb` | 30 | э | (io 1) |
+| `ensureThumbs` | 84 | — |  |
+| `openCatalog` | 101 | э | (io 3, catalog 1, commands 1) |
+| `subRank` | 114 | — | Order of a subcategory in the list: the café set keeps its own order, the rest follow alphabetically |
+| `thumbHtml` | 118 | — |  |
+| `priceOf` | 122 | в |  |
+| `renderCatalog` | 127 | — |  |
+| `renderCatDetail` | 181 | — |  |
+| `renderCatalogGridOnly` | 277 | — |  |
+| `insertAsset` | 282 | — |  |
+| `catWindow` | 289 | — | Builds the catalogue window on the first call (hidden): header buttons, search, categories, grid and the details pane, and wires its events |
+| `wireCatalog` | 324 | — | Wires the events of the catalogue window (the list, the cards, the search) |
 
 ### src/ui/command-line.js (235 строк)
 

@@ -1322,5 +1322,20 @@
   "791-viega-trap-browser.test.js": [
     "plumbing",
     "view3d"
+  ],
+  "400-cafe-lib.test.js": [
+    "catalog"
+  ],
+  "401-cafe-insert.test.js": [
+    "catalog",
+    "commands"
+  ],
+  "402-cafe-catalog-browser.test.js": [
+    "catalog",
+    "shell"
+  ],
+  "403-cafe-scene-browser.test.js": [
+    "catalog",
+    "view3d"
   ]
 }

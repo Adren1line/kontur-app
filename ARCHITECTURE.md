@@ -1129,6 +1129,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.120 — мебель для кафе
+
+- `catalog/cafe-lib.js`, `cafe-parts.js`, `cafe-seating.js`, `cafe-tables.js`: набор хранится рецептами (функции), сетки строятся при первом использовании; классификация `cls` (подкатегория, IFC predefined type).
+- `ui/catalog.js`: подкатегории, миниатюры 640×480 с уменьшением, пул WebGL сохранён.
+- Тесты 400–403.
+
 ## v59.119 — POLO-KAL NG полностью, стояки, молдинги
 
 - `plumbing/sfit`: 109 записей Poloplast; `tools/pk-import.js`, `tools/gen-polokal.js`; `sewer-fit.js` — выбор отводов / тройников / крестовин / переходов / муфт, раскрой труб с раструбами, хомуты (`sockClampTs`), ASV, эксцентричные переходы (`meta.ecc`, смещение пути); свойства трубы `sclip`, `sfix`, `sasv`.

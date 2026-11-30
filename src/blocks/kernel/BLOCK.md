@@ -37,7 +37,7 @@
 | `HAS3` | `src/core/env.js` | shell (2), view3d (2), views (2), io (1) |
 | `INPUT` | `src/core/env.js` | view2d (2), model (1), shell (1) |
 | `swapCtx` | `src/core/env.js` | views (2), io (1) |
-| `TAU` | `src/core/env.js` | electrical (8), drafting (7), plumbing (7), building (6), furniture (4), geometry (4), hvac (4), io (2), routing (2), view2d (2), views (2), finishes (1), network (1), shell (1), view3d (1) |
+| `TAU` | `src/core/env.js` | electrical (8), drafting (7), plumbing (7), building (6), furniture (4), geometry (4), hvac (4), catalog (2), io (2), routing (2), view2d (2), views (2), finishes (1), network (1), shell (1), view3d (1) |
 | `TFONT` | `src/core/env.js` | building (8), views (7), electrical (4), finishes (3), drafting (2), hvac (2), network (2), routing (2), commands (1), model (1), view2d (1), view3d (1) |
 
 ## Зависимости

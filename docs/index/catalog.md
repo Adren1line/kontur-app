@@ -16,6 +16,104 @@ Asset store (IndexedDB) for imported 3D models and thumbnails, built-in procedur
 | `saveAsset` | 135 | э | (shell 2, io 1) |
 | `builtins` | 141 | э | (shell 1) |
 
+### src/blocks/catalog/cafe-lib.js (121 строк)
+
+Built-in café furniture set («Кафе»): the registry of the parametric recipes (cafe-seating.js, cafe-tables.js) and the lazy catalogue records made from them
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `CAFE_SUBS` | 20 | э | Subcategories in the order of the catalogue and their code letters (shell 1) |
+| `cafeRecipes` | 35 | — | All recipes of the set, in the order of the subcategories |
+| `cafeBuild` | 45 | — | Builds the mesh of a recipe: { meshes, bbox, hull, tris } centred on the plan, standing on z = 0. |
+| `cafeLazy` | 58 | — | Installs the lazy meshes, bbox, hull and tris on the record `a` from the recipe `r` (non-enumerable, built together) |
+| `cafeBind` | 76 | э | Re-installs the lazy geometry on a stored record of the set (after a start); a record of an older recipe version loses its thumbnail (shell 1) |
+| `cafeAssets` | 87 | э | The catalogue records of the café set (lazy geometry); ids `b_cf_<recipe>`, category «Кафе» (shell 1) |
+
+### src/blocks/catalog/cafe-parts.js (386 строк)
+
+Geometry helpers of the café furniture recipes: lofts of rounded rectangles (seats, table tops, tapered legs), bodies of revolution (pedestals, poufs, pots), t…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `CF` | 14 | в | Palette of the café set (sRGB hex): wood, metal, upholstery, plastic, stone and plants |
+| `cfArea2` | 50 | — | Squared length of the normal of the triangle abc (zero for a degenerate one) |
+| `cfTri` | 63 | — | Adds the triangle abc unless it is degenerate (the rounded rectangles repeat points where the radius is zero) |
+| `cfTriOut` | 67 | — | Adds the triangle abc turned so that its normal looks along `e` (the side walls of a sheet) |
+| `cfRR` | 80 | — | Outline of the rounded rectangle x0..x1 × y0..y1 (corner radius r, k points per corner), counter-clockwise |
+| `cfLoft` | 101 | в | Loft of rounded rectangles, bottom to top: a layer is {z, x0, y0, x1, y1, r} (the plan corner radius r), every layer has the same number of… |
+| `cfFil` | 129 | в | Profile [[z, inset], …] of a slab from z0 to z1 whose bottom edge is rounded with rb and the top edge with rt (k steps per quarter circle):… |
+| `cfSlab` | 150 | в | Slab over the rectangle x0..x1 × y0..y1 with the plan corner radius o.cr (half of the shorter side — a disc or a stadium), profile prof = c… |
+| `cfDisc` | 164 | в | Round slab (a table top, a seat, a base) of the radius R with rounded edges rb (bottom) and rt (top) |
+| `cfLathe` | 173 | в | Body of revolution about the vertical axis through (cx, cy): prof = [[r, z], …] from the bottom (a closed solid starts and ends on the axis… |
+| `cfSheet` | 205 | в | Thick curved sheet: f(u, v) → [x, y, z] is its middle surface (u, v from 0 to 1), th the thickness (the top side looks along ∂u × ∂v, o.fli… |
+| `cfTube` | 295 | в | Bent tube along the points (the corners are rounded with the bend radius o.bend, default 60), r — radius or [r0, r1] of a 2-point taper |
+| `cfCurve` | 312 | в | Tube along the curve fn(t), t from 0 to 1, sampled in n steps (rings, loops, arcs) |
+| `cfRing` | 319 | в | Horizontal ring (a tube bent into a circle) of the radius R at the height z, tube radius r |
+| `cfLeg` | 325 | в | Leg of a rectangular section: from the floor level z0 (w0 × d0, centre x, y) up to z1 (w1 × d1, shifted by dx, dy), rounded edges r |
+| `cfRod` | 348 | в | Round tapered leg between two points (radius r0 at A, r1 at B); an end on the floor is cut flat (see cfTube) |
+| `cfArc` | 353 | — | Lathe profile of a fillet quarter: from (r0, z0) to (r1, z1), bulging as a convex arc (k steps), for pouf and pot shoulders |
+| `cfSpline` | 365 | в | Catmull-Rom spline through the points, n samples per span: smooth bent-wood curves |
+
+### src/blocks/catalog/cafe-seating.js (1135 строк)
+
+Recipes of the café seating: chairs, bar stools, armchairs, poufs, sofas and banquettes
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `cfChairVienna` | 26 | — | Bentwood («венский») chair: round cane seat, splayed turned legs, one bent loop of the rear legs and the back |
+| `cfChairSlat` | 64 | — | Chair with a back of horizontal slats: oak frame with tapered square legs, the rear legs lean back |
+| `cfChairMetal` | 84 | — | Stackable metal chair: bent tubular frame, a pressed seat and a curved back panel |
+| `cfChairShell` | 143 | — | Moulded shell chair on four splayed wooden legs: the seat and the back are one curved plastic sheet |
+| `cfChairUpholstered` | 188 | — | Upholstered chair: padded seat, ribbed (channel) back panel and tapered round wooden legs |
+| `cfChairArms` | 213 | — | Chair with armrests: oak frame, upholstered seat and back, flat armrests on tall front posts |
+| `cfChairSemi` | 236 | — | Semi-armchair («полукресло»): a padded seat and a back that wraps round into the arms, on a tubular frame |
+| `cfChairBistro` | 260 | — | Folding bistro chair: crossed metal legs, a slatted wooden seat and a three-slat back |
+| `cfChairWicker` | 296 | — | Wicker outdoor chair: rattan tubes, a round woven seat and an oval woven back (the weave is a coarse ribbed surface) |
+| `cfStoolRound` | 338 | — | Bar stool 750 with a round wooden seat on four splayed legs joined by a ring footrest |
+| `cfStoolBack` | 351 | — | Bar stool 750 with a back: padded seat, tubular frame with a footrest and a curved padded back |
+| `cfStoolPedestal` | 408 | — | Bar stool 750 on one leg: gas-lift column on a round base, a padded seat, a ring footrest on struts |
+| `cfStoolSemi` | 473 | — | Semi-bar stool 650: wooden frame with a footrest, a padded seat and a low curved wooden back |
+| `cfArmLounge` | 521 | — | Low lounge armchair (seat 380): oak sled legs, a wide cushion, a leaning back and thick arms |
+| `cfArmBarrel` | 544 | — | Tub («бочка») armchair: a wrap-round channelled shell on a low base, a round seat cushion |
+| `cfArmHighArms` | 570 | — | Armchair with tall rolled arms (arm tops at 650): a deep seat, a high back, short turned legs |
+| `cfPoufRound` | 585 | — | Round pouf (seat 450): a padded drum with a rounded shoulder, a piping ring and a wooden plinth |
+| `cfPoufSquare` | 620 | — | Square pouf (seat 450): a padded block with a rounded top, 3×3 buttons and four short legs |
+| `cfPoufCyl` | 632 | — | Cylinder pouf (seat 450): a ribbed drum (vertical channels), a domed top with a button |
+| `cfPoufBench` | 671 | — | Long pouf-bench 1200×400 (seat 450): a padded top with a seam, on four wooden legs |
+| `cfBeanBag` | 682 | — | Bean bag («мешок»): a soft blob leaning to one side with a dent in the top |
+| `cfSofa2` | 709 | — | Two-seat sofa (seat 450): upholstered body with rolled arms, two seat and two back cushions, tapered wooden legs |
+| `cfBanquette` | 733 | — | Straight wall banquette module (seat 450): a wooden plinth, a padded seat and a back in four stacked bolsters |
+| `cfBanquetteCorner` | 753 | — | Corner wall banquette module (seat 450): a run along the back wall and a leg along the left wall, seats and bolster backs |
+| `cfBooth` | 784 | — | Booth sofa with a tall back (seat 450, back 1400): wooden end panels, channel-quilted back and a padded seat |
+| `cafeSeating` | 806 | в | Recipes of the café seating, in the order of the catalogue |
+
+### src/blocks/catalog/cafe-tables.js (1004 строк)
+
+Recipes of the café tables (round, square, rectangular, communal), bar and high tables, coffee and side tables and the other café items (bar counter, pastry di…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `cfTableRound` | 15 | — | Round table on one support |
+| `cfTableSquare` | 55 | — | Square table: o.type — 'pedestal' (one column on a square plate), 'cross' (cast-iron cross) or 'legs' (four tapered legs and an apron) |
+| `cfTableTwoSupports` | 100 | — | Rectangular table 1200×700 (top 750) on two T-shaped steel supports |
+| `cfTableFourLegs` | 113 | — | Rectangular table 1200×700 (top 750) on four tapered wooden legs with an apron |
+| `cfTableCommunal` | 127 | — | Long communal table 2400×800 (top 750): a thick plank top on two trestle ends with a long stretcher |
+| `cfTableBarRound` | 141 | — | Bar table Ø700, top 1100: a steel column on a round base with a footrest ring |
+| `cfTableBarRect` | 180 | — | Bar table 1200×600, top 1100: four round steel legs, footrest rails on both long sides |
+| `cfTableWindow` | 210 | — | Window shelf-table 1800×400 (top 1050): a plank on wall brackets with two tubular front legs and a footrest |
+| `cfCoffeeRound` | 243 | — | Low round coffee table Ø700 (top 400) on three splayed legs |
+| `cfCoffeeRect` | 254 | — | Rectangular coffee table 1000×550 (top 400): a wooden top, a lower shelf, a black square-tube frame |
+| `cfSideC` | 267 | — | C-shaped side table (top 600): a bent steel tube slides under a sofa, the round top hangs over it |
+| `cfCoffeeNest` | 314 | — | Set of two coffee tables of different heights (400 and 320 tops): a bigger and a smaller round table, partly nested |
+| `cfBarCounter` | 341 | — | Bar counter module 1200×650 (top 1100): fluted front, a deep top with overhang, a brass footrest, shelves on the staff side |
+| `cfPastryDisplay` | 369 | — | Pastry display 1200×650 (top of the base 900, case up to 1250): a base cabinet, a glass case on a frame with two shelves and pastries |
+| `cfBaristaStation` | 419 | — | Barista station 1800×700 (counter 1100): a front panel counter with an espresso machine, a grinder and cups on top |
+| `cfCoatRack` | 496 | — | Floor coat rack 1700: a pole on a weighted round base, two tiers of curved hooks |
+| `cfPlanter` | 551 | — | Planter with a plant: a tapered concrete pot and a fiddle-leaf style plant (the leaves are curved sheets on thin stems) |
+| `cfMenuBoard` | 625 | — | Menu board (A-frame «штендер») 600×500×1000: two hinged boards, a chalkboard panel with lines of a menu |
+| `cfParasol` | 643 | — | Parasol 2000×2000: a weighted square base, a pole and an eight-sector canopy in two colours with ribs and a valance |
+| `cafeTables` | 689 | в | Recipes of the café tables and the other items |
+
 ### src/blocks/catalog/converter-host.js (149 строк)
 
 «Контур Конвертор» inside Kontur
@@ -31,7 +129,7 @@ Asset store (IndexedDB) for imported 3D models and thumbnails, built-in procedur
 | `catalogShown` | 106 | — | True while the catalogue window is open (it is built on its first opening, so it may not exist yet) |
 | `openConverter` | 111 | э | Opens the converter (and the element `openId` in it) (shell 2) |
 
-### src/blocks/catalog/index.js (36 строк)
+### src/blocks/catalog/index.js (37 строк)
 
 Публичный API блока catalog; генерируется tools/imports.js — не править вручную
 

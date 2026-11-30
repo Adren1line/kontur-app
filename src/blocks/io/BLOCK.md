@@ -114,7 +114,7 @@
 | `src/blocks/io/dxf.js` | 220 | DXF import (profiles and drawings) |
 | `src/blocks/io/files.js` | 125 | Export/import of the project and catalogue as JSON |
 | `src/blocks/io/ifc-native.js` | 278 | IFC elements → the project: storeys become levels, straight walls become Kontur walls (with a wall type of their thickness), doors / windows / unfilled opening… |
-| `src/blocks/io/ifc-write.js` | 918 | IFC4 export: the model with its spatial structure (project → site → building → storeys from the levels), elements by IFC class with their geometry as solids (w… |
+| `src/blocks/io/ifc-write.js` | 921 | IFC4 export: the model with its spatial structure (project → site → building → storeys from the levels), elements by IFC class with their geometry as solids (w… |
 | `src/blocks/io/ifc.js` | 1074 | IFC (STEP) parser for importing models |
 | `src/blocks/io/import.js` | 326 | Import dialog and file reading (IFC, glTF/GLB, OBJ) |
 | `src/blocks/io/index.js` | 10 | Публичный API блока io; генерируется tools/imports.js — не править вручную |
@@ -124,7 +124,7 @@
 | `src/blocks/io/save-contents.js` | 89 | What goes into a project file beyond what is seen on the plan (SEC-13): before «Сохранить проект…» and «Экспорт проекта в JSON…» a window lists it — AR notes w… |
 | `src/blocks/io/svg-cad.js` | 433 | SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in sheet millimetres) → CAD document |
 
-Итого: 23 модулей, 10160 строк.
+Итого: 23 модулей, 10163 строк.
 <!-- auto:end -->
 
 ## Инварианты
