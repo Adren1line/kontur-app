@@ -1,3 +1,31 @@
+import { setCurWt } from '../blocks/building/walls/wall-current.js';
+import {
+  commandsState,
+  deliverPoint,
+  eraseSel,
+  lastCmd,
+  mkGrip,
+  selEnts,
+  startCmd,
+  wantsPoint,
+} from '../blocks/commands/commands.js';
+import { addVertex, gripEdge, gripVertex, removeVertex } from '../blocks/drafting/vertex-edit.js';
+import { finishBox, hitGrip, pickEnt, pickingState, selChanged } from '../blocks/view2d/picking.js';
+import { cur, dirty, renderState } from '../blocks/view2d/render.js';
+import { acquire, resolvePoint } from '../blocks/view2d/snapping.js';
+import { panBy, panFrom, s2w, zoomAt, zoomExtents } from '../blocks/view2d/viewport.js';
+import { S, pickable, uiHooks, view } from '../core/document.js';
+import { $, cin, cv } from '../core/env.js';
+import { P, dist, fmt, mid } from '../core/geom.js';
+import { redo, undo } from '../core/history.js';
+import { selAdd, selClear, selDel, selSet } from '../core/model-api.js';
+import { refreshPrompt, submit } from './command-line.js';
+import { CTX, clipCopy, clipPaste, dupSel, selectSimilar, sendInput, showCtx } from './context-menu.js';
+import { openObj } from './object-dialog.js';
+import { updateProps } from './properties.js';
+import { wheelIsPad } from './responsive.js';
+import { hideMenus, showSnapMenu, syncTools } from './toolbar.js';
+
 /**
  * ui/pointer.js
  *
@@ -33,7 +61,7 @@ const evPos = e => {
   const r = cv.getBoundingClientRect();
   return { sx: e.clientX - r.left, sy: e.clientY - r.top };
 };
-function updateCursor(sx, sy) {
+export function updateCursor(sx, sy) {
   cur.sx = sx;
   cur.sy = sy;
   cur.in = true;
@@ -229,7 +257,7 @@ function touchUp(e, sx, sy) {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initPointer() {
+export function initPointer() {
   cv.addEventListener('pointerdown', e => {
     const { sx, sy } = evPos(e);
     hideMenus();

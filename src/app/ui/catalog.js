@@ -1,3 +1,19 @@
+import { ASSETS, idb, saveAsset } from '../blocks/catalog/assets.js';
+import { converterForget, openConverter } from '../blocks/catalog/converter-host.js';
+import { mkInsert, startCmd } from '../blocks/commands/commands.js';
+import { pickFile } from '../blocks/io/import.js';
+import { renderSpec } from '../blocks/spec/spec.js';
+import { esc, escNum } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { disposeObj } from '../blocks/view3d/build.js';
+import { meshGroup, sceneState } from '../blocks/view3d/scene.js';
+import { safeCol } from '../core/doc-sanitize.js';
+import { CATS, S, catColor } from '../core/document.js';
+import { $, D2R, HAS3, cin } from '../core/env.js';
+import { fmt, fmtMoney } from '../core/geom.js';
+import { safeThumb } from './command-line.js';
+
 /**
  * ui/catalog.js
  *
@@ -18,11 +34,11 @@
 /* catalog */
 let catFilter = 'Все',
   catSel = null;
-function catalogItems() {
+export function catalogItems() {
   return [...ASSETS.values()].filter(a => a.inCatalog);
 }
 const TH = {};
-function makeThumb(a) {
+export function makeThumb(a) {
   if (!HAS3()) return null;
   try {
     if (!TH.r) {
@@ -70,7 +86,7 @@ async function ensureThumbs(list) {
   }
   if (n) renderCatalog();
 }
-function openCatalog(selectId) {
+export function openCatalog(selectId) {
   catWindow();
   $('#catalog').hidden = false;
   if (selectId) {
@@ -86,7 +102,7 @@ const thumbHtml = a =>
   safeThumb(a.thumb)
     ? `<img src="${esc(safeThumb(a.thumb))}" alt="">`
     : `<svg class="cat-ph" viewBox="0 0 40 30" width="60" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 20l12-7 12 7-12 7z"/><path d="M8 20v-8l12-7 12 7v8M20 13v14"/></svg>`;
-function priceOf(a) {
+export function priceOf(a) {
   const v = a.props && (a.props['Цена'] ?? a.props['цена']);
   const n = typeof v === 'number' ? v : parseFloat(String(v || '').replace(/[^\d.]/g, ''));
   return isFinite(n) ? n : null;

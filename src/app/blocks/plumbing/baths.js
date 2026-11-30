@@ -1,3 +1,17 @@
+import { CUTK } from '../building/slabs/plan-cutters.js';
+import { addRH, hatchesNear } from '../building/structure/revision-hatches.js';
+import { rectSub, wallInfo } from '../building/walls/walls.js';
+import { FACE_BLOCKERS, FINM, faceFinishAt, sideObstacles } from '../finishes/finishing.js';
+import { TILEF, isTileK, tileCfg, tileGlue, tileGrout, tileLayout } from '../finishes/tiles.js';
+import { CHR, FIXK } from './fixtures.js';
+import { LP, devF, devS } from '../routing/engineering-data.js';
+import { esc, hexOk } from '../uikit/dom.js';
+import { cR } from '../uikit/forms.js';
+import { add, dot, mul, sub } from '../../core/geom.js';
+import { ringAt, ringScale, sanLoft, sanStrip, seRing } from '../../core/loft.js';
+import { roundPath } from '../../core/mesh.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/plumbing/baths
  *

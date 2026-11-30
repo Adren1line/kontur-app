@@ -1,3 +1,10 @@
+import { asmDetail } from './asm-details.js';
+import { asmBalloon, asmDraw } from './asm-iso.js';
+import { asmKitSheets } from './asm-kit.js';
+import { asmBounds, asmEntries, asmOffset, asmPlan } from './asm-model.js';
+import { FD_SHEET, dimS, edgeInfo, svgL, svgR, svgT } from './furniture-drawings.js';
+import { HWI_GROUPS, hwIcon, hwKind } from './hw-icons.js';
+
 /**
  * blocks/furniture/asm-sheets
  *
@@ -33,7 +40,7 @@ function asmWrap(t, n, m = 9) {
   return out;
 }
 /** Hardware rows of the item merged by name: [{ n, q, u, k, g }] in the order of the groups. */
-function asmHwRows(M) {
+export function asmHwRows(M) {
   const m = new Map();
   for (const [n, q, u] of M.hw) {
     const f = m.get(n);
@@ -170,7 +177,7 @@ function asmRep(A, st) {
   return r;
 }
 /** Handle of a front as boxes (bar on two posts or a knob): the same places as the drilled holes. */
-function asmHandleBoxes(f, M) {
+export function asmHandleBoxes(f, M) {
   const h = (M.e && M.e.cfg && M.e.cfg.handle) || 'bar';
   if (!/^(bar|long|knob|leather)$/.test(h)) return [];
   const b = f.b;
@@ -404,7 +411,7 @@ function asmModel(M) {
   return A;
 }
 /** Sheets of the instruction: the kit (parts, hardware) and one sheet per assembly step. Returns [{ n, f }] for furnSheets. */
-function asmSheets(M, sel) {
+export function asmSheets(M, sel) {
   const out = [];
   const per = 20;
   const nP = Math.max(1, Math.ceil(M.P.length / per));

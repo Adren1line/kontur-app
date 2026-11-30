@@ -1,3 +1,11 @@
+import { byId } from '../building/walls/walls.js';
+import { wireExtra } from '../electrical/wiring.js';
+import { S, view, visible } from '../../core/document.js';
+import { D2R } from '../../core/env.js';
+import { P, add, clamp, dist, dot, fmt, mul, nrm, sub } from '../../core/geom.js';
+import { docDefaults } from '../../core/history.js';
+import { query } from '../../core/query.js';
+
 /**
  * mep/engineering-data.js
  *
@@ -13,7 +21,7 @@
 
 
 /* engineering: electrics & ventilation */
-const CABLES = [
+export const CABLES = [
   'ВВГнг(А)-LS 3×1,5',
   'ВВГнг(А)-LS 3×2,5',
   'ВВГнг(А)-LS 3×4',
@@ -22,12 +30,12 @@ const CABLES = [
   'UTP cat.6',
   'RG-6 (ТВ)'
 ];
-const cableMm = c => {
+export const cableMm = c => {
   const m = String(c).match(/×(\d+(?:,\d+)?)/);
   return m ? parseFloat(m[1].replace(',', '.')) : null;
 };
-const CABLE_MAXA = { 1.5: 10, 2.5: 16, 4: 25, 6: 32 };
-const BREAKERS = [
+export const CABLE_MAXA = { 1.5: 10, 2.5: 16, 4: 25, 6: 32 };
+export const BREAKERS = [
   'C6',
   'C10',
   'C16',
@@ -40,17 +48,17 @@ const BREAKERS = [
   'Дифавтомат C32 30 мА',
   '—'
 ];
-const brkA = b => {
+export const brkA = b => {
   const m = String(b).match(/C(\d+)/);
   return m ? +m[1] : null;
 };
-const METHODS = {
+export const METHODS = {
   ceil: { n: 'за потолком', kw: 'Потолок', dz: -100 },
   wall: { n: 'в штробе по стене', kw: 'Стена', dz: -150 },
   floor: { n: 'в полу (стяжка)', kw: 'Пол', abs: 30 }
 };
-const methodZ = m => (METHODS[m] ? (METHODS[m].abs ?? S.ceil + METHODS[m].dz) : S.ceil - 100);
-const DEVK = {
+export const methodZ = m => (METHODS[m] ? (METHODS[m].abs ?? S.ceil + METHODS[m].dz) : S.ceil - 100);
+export const DEVK = {
   sock1: { f: 'socket', n: 'Розетка с заземлением', kw: 'Одинарная', mount: 'wall', z: 300, pw: 500, box: 1 },
   sock2: { f: 'socket', n: 'Розетка двойная с заземлением', kw: 'Двойная', mount: 'wall', z: 300, pw: 1000, box: 2 },
   sockIP: { f: 'socket', n: 'Розетка влагозащищённая IP44', kw: 'IP44', mount: 'wall', z: 1100, pw: 1500, box: 1 },
@@ -102,24 +110,24 @@ const DEVK = {
   vunit: { f: 'vterm', n: 'Приточная установка', kw: 'Установка', mount: 'ceil', flow: 300, size: '700x450' },
   vfan: { f: 'vterm', n: 'Вентилятор канальный', kw: 'Вентилятор', mount: 'ceil', flow: 200, size: '160' }
 };
-const FAMS = {
+export const FAMS = {
   socket: { n: 'Розетка', cat: 'Электрика' },
   switch: { n: 'Выключатель', cat: 'Электрика' },
   light: { n: 'Светильник', cat: 'Освещение' },
   eq: { n: 'Щит / коробка', cat: 'Электрика' },
   vterm: { n: 'Вентиляционное устройство', cat: 'Вентиляция' }
 };
-const DUCT_MATS = [
+export const DUCT_MATS = [
   'Оцинкованная сталь',
   'ПВХ (пластиковый)',
   'ПВХ плоский канал (система)',
   'Гибкий алюминиевый',
   'Полужёсткий алюминиевый'
 ];
-const DUCT_INS = [0, 10, 25, 50];
-const VKINDS = ['Приток', 'Вытяжка', 'Кондиционер: подача', 'Кондиционер: забор', 'Рециркуляция'];
+export const DUCT_INS = [0, 10, 25, 50];
+export const VKINDS = ['Приток', 'Вытяжка', 'Кондиционер: подача', 'Кондиционер: забор', 'Рециркуляция'];
 /** Standard colours of the systems (7.1): supply blue, extract red, AC supply magenta, AC return light blue. */
-const VKCOL = {
+export const VKCOL = {
   Приток: '#2e9d4a',
   Вытяжка: '#e868a2',
   'Кондиционер: подача': '#4fb3e8',
@@ -127,10 +135,10 @@ const VKCOL = {
   Рециркуляция: '#38b2ac'
 };
 /** Earlier standard colours: systems that still have them follow the standard. */
-const VKCOL_OLD = ['#2f6fd6', '#d64545', '#c2185b', '#4fb3e8', '#5b8def', '#e0805a'];
+export const VKCOL_OLD = ['#2f6fd6', '#d64545', '#c2185b', '#4fb3e8', '#5b8def', '#e0805a'];
 /** Freon and condensate drain. */
-const ACL_STD = { freon: '#8a6d1f', drain: '#e6b800' };
-const GPAL = [
+export const ACL_STD = { freon: '#8a6d1f', drain: '#e6b800' };
+export const GPAL = [
   '#f2d15e',
   '#c97cf0',
   '#f08a6c',
@@ -142,7 +150,7 @@ const GPAL = [
   '#e8c38f',
   '#c08fe8'
 ];
-function defaultElec() {
+export function defaultElec() {
   return {
     groups: [
       { n: 1, name: 'Освещение', brk: 'C10', cable: 'ВВГнг(А)-LS 3×1,5', col: '#f2d15e' },
@@ -155,7 +163,7 @@ function defaultElec() {
     curL: 1
   };
 }
-function defaultVent() {
+export function defaultVent() {
   return {
     systems: [
       { id: 'П1', name: 'Приток', kind: 'Приток', col: '#2e9d4a' },
@@ -168,7 +176,7 @@ function defaultVent() {
     cur: 'П1'
   };
 }
-function groupOf(n) {
+export function groupOf(n) {
   return (
     S.elec.groups.find(g => g.n === n) || {
       n,
@@ -179,17 +187,17 @@ function groupOf(n) {
     }
   );
 }
-function ensureGroup(n) {
+export function ensureGroup(n) {
   if (n == null || isNaN(n)) return;
   if (!S.elec.groups.some(g => g.n === n)) {
     S.elec.groups.push({ ...groupOf(n) });
     S.elec.groups.sort((a, b) => a.n - b.n);
   }
 }
-function sysOf(id) {
+export function sysOf(id) {
   return S.vent.systems.find(s => s.id === id) || { id, name: id, kind: 'Приток', col: '#8b939d' };
 }
-function secParse(s) {
+export function secParse(s) {
   s = String(s)
     .trim()
     .replace(/[øØ⌀\s]/g, '')
@@ -199,21 +207,21 @@ function secParse(s) {
   if ((m = s.match(/^(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)$/))) return { shape: 'rect', w: +m[1], hh: +m[2] };
   return null;
 }
-const secTxt = e => (e.shape === 'rect' ? `${fmt(e.w)}×${fmt(e.hh)}` : `Ø${fmt(e.d)}`);
-const ductW = e => (e.shape === 'rect' ? e.w : e.d);
-const ductArea = e => (e.shape === 'rect' ? (e.w * e.hh) / 1e6 : (Math.PI * e.d * e.d) / 4e6);
-const ductPerim = e => (e.shape === 'rect' ? (2 * (e.w + e.hh)) / 1000 : (Math.PI * e.d) / 1000);
+export const secTxt = e => (e.shape === 'rect' ? `${fmt(e.w)}×${fmt(e.hh)}` : `Ø${fmt(e.d)}`);
+export const ductW = e => (e.shape === 'rect' ? e.w : e.d);
+export const ductArea = e => (e.shape === 'rect' ? (e.w * e.hh) / 1e6 : (Math.PI * e.d * e.d) / 4e6);
+export const ductPerim = e => (e.shape === 'rect' ? (2 * (e.w + e.hh)) / 1000 : (Math.PI * e.d) / 1000);
 /** Calculated state of a duct, set by the hvac block (the flow of a duct is never typed): flowHooks.duct(e) → { flow, v, vmax, ratio } | null. */
-const flowHooks = { duct: null };
+export const flowHooks = { duct: null };
 /** Wi-Fi level (dBm, −120 — no signal) at a point, set by the network block: climHooks.wifiAt(x, y, z) → number | null (null — no radios in the project). */
-const climHooks = { wifiAt: null };
+export const climHooks = { wifiAt: null };
 /** Calculated state of a duct: { flow, v, vmax, ratio } or null outside a network. */
-const ductCalc = e => (flowHooks.duct ? flowHooks.duct(e) : null);
+export const ductCalc = e => (flowHooks.duct ? flowHooks.duct(e) : null);
 /** Calculated flow of a duct, m³/h (0 outside a network). */
 const ductFlow = e => (flowHooks.duct && flowHooks.duct(e) ? flowHooks.duct(e).flow : 0);
 /** Calculated air velocity in a duct, m/s (0 outside a network). */
-const ductVel = e => (flowHooks.duct && flowHooks.duct(e) ? flowHooks.duct(e).v : 0);
-const plen = pts => {
+export const ductVel = e => (flowHooks.duct && flowHooks.duct(e) ? flowHooks.duct(e).v : 0);
+export const plen = pts => {
   let s = 0;
   for (let i = 1; i < pts.length; i++) s += dist(pts[i - 1], pts[i]);
   return s;
@@ -230,17 +238,17 @@ function linkLen(e) {
   }
   return { plan: plen(e.pts), drops, n };
 }
-function wireLen(e) {
+export function wireLen(e) {
   const l = linkLen(e);
   const res = l.n * (S.elec.reserve || 0);
   const ex = typeof wireExtra === 'function' ? wireExtra(e) : 0;
   return { ...l, reserve: res, extra: ex, total: l.plan + l.drops + res + ex };
 }
-function ductLen(e) {
+export function ductLen(e) {
   const l = linkLen(e);
   return l.plan + l.drops;
 }
-function ductBends(e) {
+export function ductBends(e) {
   const out = [];
   for (let i = 1; i < e.pts.length - 1; i++) {
     const a = nrm(sub(e.pts[i], e.pts[i - 1])),
@@ -250,7 +258,7 @@ function ductBends(e) {
   }
   return out;
 }
-function devAt(p, fam) {
+export function devAt(p, fam) {
   for (const e of query('dev')) {
     if (!visible(e)) continue;
     const d = DEVK[e.kind];
@@ -260,20 +268,20 @@ function devAt(p, fam) {
   }
   return null;
 }
-const devF = e => P(Math.sin(e.rot || 0), -Math.cos(e.rot || 0));
-const devS = e => P(Math.cos(e.rot || 0), Math.sin(e.rot || 0));
-const devR = () => Math.max(90, 6 / view.k);
-function devCenter(e) {
+export const devF = e => P(Math.sin(e.rot || 0), -Math.cos(e.rot || 0));
+export const devS = e => P(Math.cos(e.rot || 0), Math.sin(e.rot || 0));
+export const devR = () => Math.max(90, 6 / view.k);
+export function devCenter(e) {
   const d = DEVK[e.kind];
   if (!d || d.mount === 'ceil' || d.mount === 'floor') return e.p;
   return add(e.p, mul(devF(e), devR()));
 }
-function sizeWH(s) {
+export function sizeWH(s) {
   const p = secParse(s || '');
   if (!p) return { w: 200, h: 200, round: true, d: 200 };
   return p.shape === 'round' ? { w: p.d, h: p.d, round: true, d: p.d } : { w: p.w, h: p.hh, round: false };
 }
-function relinkWires() {
+export function relinkWires() {
   for (const e of query(['wire', 'duct'])) {
     const a = e.from != null ? byId(e.from) : null,
       b = e.to != null ? byId(e.to) : null;
@@ -281,7 +289,7 @@ function relinkWires() {
     if (b && b.type === 'dev') e.pts[e.pts.length - 1] = b.p;
   }
 }
-const rgbHex = c =>
+export const rgbHex = c =>
   '#' +
   c
     .map(v =>
@@ -290,12 +298,12 @@ const rgbHex = c =>
         .padStart(2, '0')
     )
     .join('');
-const LP = (e, x, y) => {
+export const LP = (e, x, y) => {
   const s = devS(e),
     f = devF(e);
   return add(add(e.p, mul(s, x)), mul(f, y));
 };
-const xfLocal = (e, z0 = 0) => {
+export const xfLocal = (e, z0 = 0) => {
   const s = devS(e),
     f = devF(e);
   return (x, y, z) => [e.p.x + s.x * x + f.x * y, e.p.y + s.y * x + f.y * y, z + z0];

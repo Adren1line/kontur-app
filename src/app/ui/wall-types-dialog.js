@@ -1,3 +1,39 @@
+import {
+  BRK,
+  CTPL,
+  MAT_CLS,
+  boardsAll,
+  insAll,
+  lib,
+  profsAll,
+  registerLib,
+} from '../blocks/building/build-catalog.js';
+import { curWtSet, wtypesPush, wtypesSet } from '../blocks/building/doc-api.js';
+import { setCurWt } from '../blocks/building/walls/wall-current.js';
+import {
+  KN,
+  MATS,
+  SHEETS,
+  computeType,
+  findOrMakeType,
+  knName,
+  knaufToCustom,
+  tcache,
+} from '../blocks/building/walls/wall-types.js';
+import { RFK, RFLIM, syncWalls } from '../blocks/building/walls/walls.js';
+import { selEnts } from '../blocks/commands/commands.js';
+import { esc, escNum } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { renderPie3D } from '../blocks/views/pie3d.js';
+import { safeCol } from '../core/doc-sanitize.js';
+import { S } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { fmt } from '../core/geom.js';
+import { changed, pushUndo, save } from '../core/history.js';
+import { query } from '../core/query.js';
+import { updateProps } from './properties.js';
+
 /**
  * ui/wall-types-dialog.js
  *
@@ -24,7 +60,7 @@ const sheetOpts = v =>
     .map(k => `<option value="${k}" ${k === v ? 'selected' : ''}>${SHEETS[k].n}</option>`)
     .join('');
 /** Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `id`. */
-function openWT(id) {
+export function openWT(id) {
   wtSel = id || wtSel || S.curWt;
   wtWindow();
   $('#wtdlg').hidden = false;
@@ -59,7 +95,7 @@ function renderWT() {
   }
   wtEditor(el, t, 'dlg');
 }
-function wtEditor(el, t, mode) {
+export function wtEditor(el, t, mode) {
   const side = mode === 'side';
   const rer = side ? () => updateProps() : renderWT;
   const ct = computeType(t),

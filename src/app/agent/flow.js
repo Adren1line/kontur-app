@@ -1,3 +1,13 @@
+import { AG, agAskJSON } from './model.js';
+import { agAccept, agApply, agReject, agRunEnts } from './ops.js';
+import { agSummary } from './summary.js';
+import { validate } from '../blocks/checks/validation.js';
+import { FIXK } from '../blocks/plumbing/fixtures.js';
+import { DEVK } from '../blocks/routing/engineering-data.js';
+import { S, documentState } from '../core/document.js';
+import { changed, pushUndo } from '../core/history.js';
+import { entsSet, xInit } from '../core/model-api.js';
+
 /**
  * agent/flow.js
  *
@@ -62,15 +72,15 @@ function AG_OPS() {
   return AG_OPS0 + `\nПриборы (fix.kind): ${k(FIXK)}\nУстройства (dev.kind): ${k(DEVK)}`;
 }
 /** Runs of the project: { id, task, at, status:'review'|'accepted'|'rejected'|'checked', mode, und, notes, rounds }. */
-function agRuns() {
+export function agRuns() {
   xInit();
   if (!S.x.agRuns) S.x.agRuns = [];
   return S.x.agRuns;
 }
-const agRun = id => agRuns().find(r => r.id === id);
+export const agRun = id => agRuns().find(r => r.id === id);
 
 /** Current state of the panel (one run at a time). */
-const AGS = { phase: 'idle', run: null, abort: null, msg: '', onChange: null };
+export const AGS = { phase: 'idle', run: null, abort: null, msg: '', onChange: null };
 function agSet(phase, msg) {
   AGS.phase = phase;
   AGS.msg = msg || '';
@@ -80,7 +90,7 @@ function agSig() {
   AGS.abort = typeof AbortController !== 'undefined' ? new AbortController() : null;
   return AGS.abort && AGS.abort.signal;
 }
-function agStop() {
+export function agStop() {
   if (AGS.abort) AGS.abort.abort();
   AGS.abort = null;
 }
@@ -89,7 +99,7 @@ const agJ = v => JSON.stringify(v);
 
 /** Plan pictures (PNG/JPG) of a run: kept in memory only, not in the project file. */
 const AG_IMGS = new Map();
-const agImages = id => AG_IMGS.get(id) || [];
+export const agImages = id => AG_IMGS.get(id) || [];
 const agImgsOf = run => agImages(run.imgKey || run.id);
 function agImgText(run) {
   const n = agImgsOf(run).length;
@@ -107,7 +117,7 @@ function agImgText(run) {
 }
 
 /** Step 1 — the constructor tells what it understood (nothing is built). */
-async function agUnderstand(task, opts = {}) {
+export async function agUnderstand(task, opts = {}) {
   const imgs = (opts.images || []).filter(Boolean);
   if (!AG.paid) throw { code: 'not_paid', message: 'Построение доступно по подписке; доступна проверка проекта.' };
   const run = {
@@ -158,7 +168,7 @@ ${agImgText(run)}
 const agList = v => (Array.isArray(v) ? v.map(String).filter(Boolean).slice(0, 30) : v ? [String(v)] : []);
 
 /** Step 2 — build after «Верно, строить» (corrections: the user's answers / changes to the understanding). */
-async function agBuild(corrections) {
+export async function agBuild(corrections) {
   const run = AGS.run;
   if (!run || !run.und) throw { code: 'no_run', message: 'Сначала задание' };
   if (corrections) run.corr = (run.corr ? run.corr + '\n' : '') + String(corrections);
@@ -245,7 +255,7 @@ async function agCheckLoop(run) {
 }
 
 /** Checker only (works without the subscription): the whole project against a task or just the standards. */
-async function agCheckProject(task, images) {
+export async function agCheckProject(task, images) {
   const imgs = (images || []).filter(Boolean);
   const run = {
     id: '',
@@ -288,7 +298,7 @@ async function agCheckProject(task, images) {
 }
 
 /** «Принять» — the whole run or some of its objects (ids). */
-function agAcceptRun(id, ids) {
+export function agAcceptRun(id, ids) {
   const run = agRun(id);
   if (ids && ids.length) {
     const set = new Set(ids);
@@ -308,7 +318,7 @@ function agAcceptRun(id, ids) {
   agSet('idle');
 }
 /** «Отклонить» — the whole run or some of its objects. */
-function agRejectRun(id, ids) {
+export function agRejectRun(id, ids) {
   const run = agRun(id);
   if (ids && ids.length) {
     const set = new Set(ids);
@@ -323,7 +333,7 @@ function agRejectRun(id, ids) {
   agSet('idle');
 }
 /** «Переделать» — remove what the run proposed and build again with the comment. */
-async function agRedo(id, comment) {
+export async function agRedo(id, comment) {
   const run = agRun(id);
   if (!run) throw { code: 'no_run', message: 'Нет прогона' };
   agReject(id);
@@ -336,7 +346,7 @@ async function agRedo(id, comment) {
  * Questions from the bot (Telegram / WhatsApp via CRM) or the panel: read-only answer about the program and this
  * project. Off-topic → null (the bot stays silent). Never changes the project.
  */
-async function agentAsk(question) {
+export async function agentAsk(question) {
   const q = String(question || '').trim();
   if (!q) return null;
   const prompt = `Ты — справочный агент программы проектирования «Контур». Отвечаешь только на вопросы о программе и об этом проекте; ничего не меняешь.

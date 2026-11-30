@@ -1,3 +1,5 @@
+import { svgL, svgT } from './furniture-drawings.js';
+
 /**
  * blocks/furniture/asm-iso
  *
@@ -66,7 +68,7 @@ function asmOrder(bs) {
  * Draws the items in the area { x, y, w, h } of the sheet. An item: { b: [x0,y0,z0,x1,y1,z1], st: 'old' | 'new' | 'metal' | 'glass' | 'wall',
  * off: [dx,dy,dz] shift of a new item, no: position number }. Returns { svg, k, T } (k — sheet mm per model mm, T — model point to sheet).
  */
-function asmDraw(items, area, o = {}) {
+export function asmDraw(items, area, o = {}) {
   const shown = items.map(it => {
     const off = it.off || [0, 0, 0];
     const b = it.b.map((v, i) => v + off[i % 3]);
@@ -137,7 +139,7 @@ function asmDraw(items, area, o = {}) {
   return { svg: s, k, T };
 }
 /** Round position number over a part of the picture. */
-function asmBalloon(x, y, no, r = 3.1) {
+export function asmBalloon(x, y, no, r = 3.1) {
   return (
     `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}" fill="#fff" stroke="#9a3a00" stroke-width="0.3"/>` +
     svgT(x, y + 1.15, no, 3.2, 'middle', 'font-weight="600"')

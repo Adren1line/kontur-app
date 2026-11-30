@@ -1,3 +1,6 @@
+import { drHardware } from './drilling.js';
+import { hwKind } from './hw-icons.js';
+
 /**
  * blocks/furniture/asm-model
  *
@@ -48,7 +51,7 @@ const stageByName = n => asmStageOf({ name: n || '', grp: /ящика/.test(n ||
  * Entries of the scene of the assembly: one per part of the units, with the box shifted by place(unit) and the stage.
  * Synthetic metal sides of drawers (the Blum box sides) are added to every drawer bottom.
  */
-function asmEntries(units, place) {
+export function asmEntries(units, place) {
   const E = [];
   for (const U of units) {
     const [dx, dy, dz] = place ? place(U) : [0, 0, 0];
@@ -151,7 +154,7 @@ function asmEntries(units, place) {
   return E;
 }
 /** Direction and length of the shift of a new entry from its place: [dx, dy, dz]. */
-function asmOffset(e, box, unit) {
+export function asmOffset(e, box, unit) {
   const [W, D, H] = [box[3] - box[0], box[4] - box[1], box[5] - box[2]];
   const g = Math.min(260, Math.max(90, Math.max(W, H) * 0.1));
   const c = [(e.b[0] + e.b[3]) / 2, (e.b[1] + e.b[4]) / 2, (e.b[2] + e.b[5]) / 2];
@@ -187,7 +190,7 @@ function asmOffset(e, box, unit) {
   }
 }
 /** Bounding box of the entries with boxes. */
-function asmBounds(E) {
+export function asmBounds(E) {
   const b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
   for (const e of E)
     if (e.b)
@@ -287,7 +290,7 @@ const ASM_ROW = {
  * Plan of the assembly of one object (entries E, hardware rows [name, q, u] without the drilling ones, join type).
  * Returns the steps: { id, title, text, news: entries, olds: entries, parts: [{ pos, qty, p }], hw: [{ k, n, q, u }], detail }.
  */
-function asmPlan(E, rows, join, opts = {}) {
+export function asmPlan(E, rows, join, opts = {}) {
   const has = st => E.some(e => e.stage === st);
   const present = {
     carcass: has('side') || has('bottom'),

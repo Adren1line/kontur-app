@@ -1,3 +1,18 @@
+import { xMigrate } from '../app/migrate.js';
+import { ceilSet, curWtSet, wtypesSet } from '../blocks/building/doc-api.js';
+import { defaultProfiles } from '../blocks/building/walls/profiles.js';
+import { defaultWallTypes } from '../blocks/building/walls/wall-types.js';
+import { elecSet } from '../blocks/electrical/elec-api.js';
+import { profilesSet } from '../blocks/finishes/profiles-api.js';
+import { ventSet } from '../blocks/hvac/vent-api.js';
+import { defaultElec, defaultVent } from '../blocks/routing/engineering-data.js';
+import { CATS, catColor, documentState, hideReset } from '../core/document.js';
+import { curSet, entsPush, entsSet, layersSet, newId, selClear, setNextId, xSet } from '../core/model-api.js';
+import { defaultX } from '../core/xt.js';
+import { sampleHouse } from './house.js';
+import { sampleDuplex } from './studio.js';
+import { sampleVilla } from './villa.js';
+
 /**
  * samples/sample.js
  *
@@ -33,7 +48,7 @@ function defaultLayers() {
   ].map(([name, color]) => ({ name, color, on: true, lock: false }));
 }
 /** Puts the empty document: the default layers, wall types, engineering data and settings, no elements, no levels, sheets or stages. Used by the start of the program and by «Новый чертёж». */
-function emptyDocument() {
+export function emptyDocument() {
   hideReset();
   layersSet(defaultLayers());
   curSet('Стены');
@@ -49,7 +64,7 @@ function emptyDocument() {
   xSet(defaultX());
 }
 /** Builds a demo project: the house with the second light (default) or the two-level flat ('flat'). */
-function sample(kind) {
+export function sample(kind) {
   // the regression tests start from their own fixture project
   if (typeof window !== 'undefined' && window.__legacySample && typeof window.__sampleFixture === 'function')
     return window.__sampleFixture();

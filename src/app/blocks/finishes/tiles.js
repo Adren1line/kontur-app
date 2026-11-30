@@ -1,3 +1,12 @@
+import { rectSub, wallInfo } from '../building/walls/walls.js';
+import { hex2rgb } from '../catalog/assets.js';
+import { zoneCuts, zoneOpsRects, zoneRects } from './finishing.js';
+import { cutLayout } from './layout-cut.js';
+import { rgbHex } from '../routing/engineering-data.js';
+import { esc, hexOk } from '../uikit/dom.js';
+import { S } from '../../core/document.js';
+import { fmt } from '../../core/geom.js';
+
 /**
  * blocks/finishes/tiles
  *
@@ -14,7 +23,7 @@
 
 /* tile / porcelain generator: formats, joints, patterns, alignment,
    cutting with kerf, factory-edge-only vs offcut reuse, consumption */
-const TILEF = [
+export const TILEF = [
   [100, 100],
   [150, 150],
   [200, 200],
@@ -33,8 +42,8 @@ const TILEF = [
   [1200, 2400],
   [1200, 2780]
 ];
-const isTileK = k => k === 'tile' || k === 'stone';
-function tileCfg(z) {
+export const isTileK = k => k === 'tile' || k === 'stone';
+export function tileCfg(z) {
   const st = z.k === 'stone';
   const d = {
     w: st ? 600 : 300,
@@ -138,7 +147,7 @@ function minCutOf(ps) {
   }
   return m;
 }
-function tileLayout(w, z) {
+export function tileLayout(w, z) {
   const c = tileCfg(z);
   const { W, H } = tileDims(c),
     j = +c.j || 0;
@@ -274,14 +283,14 @@ function wallEndOuter(w, wi, end, s) {
   // a wall going away from the face (outer corner), or no wall at all (a free end — its edge is visible)
   return true;
 }
-function tileGrout(L) {
+export function tileGrout(L) {
   const c = L.c;
   return L.net * ((L.W + L.H) / (L.W * L.H)) * +c.t * +c.j * 1.6;
 }
-function tileGlue(L) {
+export function tileGlue(L) {
   return L.net * 1.4 * (+L.c.glue || 0);
 }
-function tileMeshes(mb, w, z, face, s, col) {
+export function tileMeshes(mb, w, z, face, s, col) {
   const L = tileLayout(w, z),
     c = L.c,
     g = +c.glue || 0,
@@ -340,7 +349,7 @@ function tileSVG(w, z) {
   }
   return h + '</svg>';
 }
-function tilePanel(w, z, i) {
+export function tilePanel(w, z, i) {
   const L = tileLayout(w, z),
     c = L.c;
   const sel = (k, opts, v) =>

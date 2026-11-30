@@ -1,3 +1,5 @@
+import { ASSETS } from './assets.js';
+
 /**
  * core/skins.js
  *
@@ -14,15 +16,15 @@
 
 
 /** id → { id, grp, n, env: [w, d, h], align: { x, y, z }, anchors: [{ k, n, p: [x, y, z] }], hint, axis } */
-const SKIN_SLOTS = new Map();
+export const SKIN_SLOTS = new Map();
 /** lazy — declares the slots that depend on the project (user mixer models) when one is first asked for. */
-const skinsState = { map: {}, ver: 0, name: 'Своя серия', lazy: null };
+export const skinsState = { map: {}, ver: 0, name: 'Своя серия', lazy: null };
 const skinSlotOf = id => SKIN_SLOTS.get(id) || (skinsState.lazy && skinsState.lazy(id)) || null;
 const SKIN_LS = 'kontur.skins';
 const skinCache = new Map();
 
 /** Declares a slot. align: x 'c'|'min'|'max', y 'c'|'back'|'front', z 'c'|'b'|'t' — which face of the model box sits at the origin. */
-function skinSlot(id, def) {
+export function skinSlot(id, def) {
   SKIN_SLOTS.set(id, {
     id,
     env: [100, 100, 100],
@@ -32,7 +34,7 @@ function skinSlot(id, def) {
     ...def
   });
 }
-function skinsLoad() {
+export function skinsLoad() {
   try {
     const o = JSON.parse(localStorage.getItem(SKIN_LS) || 'null');
     if (o && o.map) {
@@ -52,19 +54,19 @@ function skinsSave() {
   }
 }
 /** The assignment of a slot with its model present, or null. */
-function skinGet(id) {
+export function skinGet(id) {
   const s = skinsState.map[id];
   return s && s.asset && ASSETS.has(s.asset) ? s : null;
 }
 /** Assigns (entry: { asset, rot, flip, scale, dx, dy, dz, tint, by }) or clears (null) a slot. */
-function skinSet(id, entry) {
+export function skinSet(id, entry) {
   if (entry && entry.asset) skinsState.map[id] = { rot: 0, scale: 1, dx: 0, dy: 0, dz: 0, ...entry };
   else delete skinsState.map[id];
   skinsState.ver++;
   skinCache.clear();
   skinsSave();
 }
-function skinsName(n) {
+export function skinsName(n) {
   if (n != null) {
     skinsState.name = String(n).trim() || 'Своя серия';
     skinsState.ver++;
@@ -182,7 +184,7 @@ function skinMeshes(id, col) {
  * Draws the model of a slot into a mesh builder: map(x, y, z) takes slot coordinates to the coordinates of the
  * builder. Returns false when the slot has no model (the caller then draws the factory part).
  */
-function skinPut(mb, id, map, tag, col) {
+export function skinPut(mb, id, map, tag, col) {
   const ms = skinMeshes(id, col);
   if (!ms) return false;
   if (tag != null) mb.tag(tag);
@@ -198,7 +200,7 @@ function skinPut(mb, id, map, tag, col) {
  * Anchors of the model of a slot, in the slot frame: [{ k, n, d, p: [x, y, z] }]; kind — only these kinds.
  * The factory part takes its connection points from here when the model has them.
  */
-function skinAnchors(id, kind) {
+export function skinAnchors(id, kind) {
   const s = skinGet(id),
     slot = skinSlotOf(id);
   if (!s || !slot) return [];
@@ -210,7 +212,7 @@ function skinAnchors(id, kind) {
     .map(q => ({ k: q.k, n: q.n || '', d: q.d || 0, p: xf(q.x || 0, q.y || 0, q.z || 0) }));
 }
 /** The size of the seated model against the envelope of the slot: { size: [w, d, h], fit } — fit is the scale that would fill the envelope. */
-function skinFit(id, entry) {
+export function skinFit(id, entry) {
   const slot = skinSlotOf(id),
     a = entry && ASSETS.get(entry.asset);
   if (!slot || !a || !a.bbox) return null;

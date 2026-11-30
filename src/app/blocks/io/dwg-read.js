@@ -1,3 +1,6 @@
+import { cadAdd, cadLayer, cadNew, cadUnescape, cp1251, un1251 } from './cad-doc.js';
+import { BitR, DWG_SENT, dwgCrc, lwValue } from './dwg-bits.js';
+
 /**
  * io/dwg-read.js
  *
@@ -84,7 +87,7 @@ function hvRead(r) {
   return V;
 }
 /** Writes the header variables (the writer passes V — every name of the list). */
-function hvWrite(w, V) {
+export function hvWrite(w, V) {
   for (const [t, n] of HV2000) {
     const v = V[n];
     switch (t) {
@@ -127,7 +130,7 @@ function hvWrite(w, V) {
 }
 
 /* ---------- object types ---------- */
-const DWG_T = {
+export const DWG_T = {
   TEXT: 0x01,
   ATTRIB: 0x02,
   ATTDEF: 0x03,
@@ -761,7 +764,7 @@ function decObject(B, addr, classes) {
 }
 
 /** Reads a whole R2000 DWG. Returns { ver, codepage, sections, V, classes, objs: Map(handle → object), issues }. */
-function dwgRead(B) {
+export function dwgRead(B) {
   if (!(B instanceof Uint8Array)) B = new Uint8Array(B);
   const ver = String.fromCharCode(...B.slice(0, 6));
   if (ver !== 'AC1015') {
@@ -849,7 +852,7 @@ function dwgRead(B) {
 
 /* ---------- DWG → neutral CAD document ---------- */
 /** Model space (and the blocks it inserts) of a decoded DWG as a CAD document. */
-function dwgToCad(D) {
+export function dwgToCad(D) {
   const cad = cadNew();
   const O = D.objs;
   const nm = h => (O.get(h) || {}).name;
@@ -978,7 +981,7 @@ function dwgToCad(D) {
   return cad;
 }
 /** Entity sink writing into a CAD document. */
-function cadSink(cad) {
+export function cadSink(cad) {
   const add = (e, b) => cadAdd(cad, { ...e, ...b });
   return {
     line: (a, b, o) => add({ t: 'line', a: [a[0], a[1]], b: [b[0], b[1]] }, o),
@@ -992,7 +995,7 @@ function cadSink(cad) {
   };
 }
 /** Sink that transforms through an insertion (scale, rotation, base point); layer 0 takes the insert's layer. */
-function xformSink(X, ins, sc, rot, base, insLayer) {
+export function xformSink(X, ins, sc, rot, base, insLayer) {
   const c = Math.cos(rot),
     s = Math.sin(rot);
   const T = p => {

@@ -1,3 +1,50 @@
+import { opArea } from '../blocks/building/openings/openings.js';
+import { secondLight } from '../blocks/building/slabs/second-light.js';
+import { arcOf, sagittaOfR } from '../blocks/building/walls/wall-arc.js';
+import { setCurWt } from '../blocks/building/walls/wall-current.js';
+import {
+  FIN,
+  KN,
+  RAL,
+  computeType,
+  defFin,
+  findOrMakeType,
+  typeOf,
+} from '../blocks/building/walls/wall-types.js';
+import { WLOC, byId, doorMass, hosted, locOffT, syncWalls } from '../blocks/building/walls/walls.js';
+import { ASSETS, normalizeAsset, saveAsset } from '../blocks/catalog/assets.js';
+import { issuesPanel } from '../blocks/checks/validation.js';
+import { selEnts } from '../blocks/commands/commands.js';
+import { tH } from '../blocks/drafting/text.js';
+import { autoKeyWire, unKeyWire } from '../blocks/electrical/auto-wiring.js';
+import { defBlk } from '../blocks/electrical/device-series.js';
+import { DEF_MODS, blkPanel, keyName } from '../blocks/electrical/devices.js';
+import { devCfgPanel } from '../blocks/electrical/lights.js';
+import { DEDICATED_PW } from '../blocks/electrical/wire-colors.js';
+import { lightKeyOf } from '../blocks/electrical/wiring.js';
+import { bindZones, zonesPanel } from '../blocks/finishes/finishing.js';
+import { ductAxisZ } from '../blocks/hvac/air-units.js';
+import { PVC_MAT, PVC_SIZES } from '../blocks/hvac/pvc-ducts.js';
+import { DEVK, ensureGroup, methodZ, relinkWires, secParse } from '../blocks/routing/engineering-data.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { cGrp, xBindForm, xRows } from '../blocks/uikit/forms.js';
+import { log } from '../blocks/uikit/messages.js';
+import { safeCol } from '../core/doc-sanitize.js';
+import { S, documentState, uiHooks, uid } from '../core/document.js';
+import { $, D2R } from '../core/env.js';
+import { P, add, dist, fmt, mul, nAng, nrm, sub } from '../core/geom.js';
+import { changed, pushUndo, undoSame } from '../core/history.js';
+import { MB } from '../core/mesh.js';
+import { query } from '../core/query.js';
+import { TN, XT } from '../core/xt.js';
+import { makeThumb, openCatalog } from './catalog.js';
+import { refreshPrompt } from './command-line.js';
+import { bindMeta, metaPanel } from './forms.js';
+import { run } from './menubar.js';
+import { openMEP } from './mep-dialog.js';
+import { bindXA, odSupports } from './object-dialog.js';
+import { openWT, wtEditor } from './wall-types-dialog.js';
+
 /**
  * ui/properties.js
  *
@@ -52,7 +99,7 @@ const OLDF = {
   ]
 };
 /** Form of a device in the object dialog (XT.dev.dialogPanel): the fields, the block of mechanisms, the light options, the panel of its kind. */
-function devDialogPanel(e) {
+export function devDialogPanel(e) {
   let h = '';
   for (const f of fieldsFor(e)) h += propRow(f, [e]);
   if (e.blk) h += blkPanel(e);
@@ -60,7 +107,7 @@ function devDialogPanel(e) {
   if (DEVK[e.kind] && DEVK[e.kind].panel) h += DEVK[e.kind].panel(e);
   return h;
 }
-function fieldsFor(e) {
+export function fieldsFor(e) {
   if (XT[e.type]) return XT[e.type].fields ? XT[e.type].fields(e) : [];
   return (OLDF[e.type] || []).map(([l, k, kind]) => (kind === 'bool' ? { l, k, bool: true } : { l, k, num: true }));
 }
@@ -131,7 +178,7 @@ function fieldGet(e, k) {
   }
   return e[k] ?? '';
 }
-function fieldSet(e, k, raw) {
+export function fieldSet(e, k, raw) {
   const v = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
   switch (k) {
     case 'len':
@@ -385,7 +432,7 @@ function titleSelects(root) {
     if (o) s.setAttribute('title', o.getAttribute('title') || o.textContent);
   }
 }
-function propRow(f, es) {
+export function propRow(f, es) {
   if (f.ro != null) return `<dt>${esc(f.l)}</dt><dd title="${esc(f.tip || '')}">${esc(f.ro)}</dd>`; // a calculated value, read only
   const e = es[0],
     v = fieldGet(e, f.k),
@@ -410,7 +457,7 @@ function finRow(side, lab, es) {
       ''
     )}</select><select data-fin="${side}:ral" aria-label="Цвет RAL ${lab}" title="${esc(!same ? '' : f.ral ? f.ral + ' ' + ((RAL.find(r => r[0] === f.ral) || [])[1] || '') : 'Свой цвет')}"><option value="">${same && !f.ral ? 'Свой цвет' : '— RAL —'}</option>${RAL.map(r => `<option value="${esc(r[0])}" ${same && f.ral === r[0] ? 'selected' : ''}>${esc(r[0])} ${esc(r[1])}</option>`).join('')}</select><input type="color" data-fin="${side}:col" value="${safeCol(f.col, '#ffffff')}" aria-label="Цвет ${esc(lab)}"></div>`;
 }
-function updateProps() {
+export function updateProps() {
   const el = $('#props'),
     es = selEnts();
   // with something selected the properties go up, above the layers list (no scrolling past the layers)

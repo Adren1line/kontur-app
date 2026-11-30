@@ -1,3 +1,31 @@
+import { arcPrism } from '../building/walls/wall-arc.js';
+import { arcR, cornerArcs, mortarFill } from '../building/walls/wall-corners.js';
+import { KN, MATS, SHEETS, computeType, isFramedType, typeOf } from '../building/walls/wall-types.js';
+import {
+  clipX,
+  clipY,
+  gklFrame3D,
+  joinsAll,
+  nicheBands,
+  nicheHoles,
+  prismL,
+  rectSub,
+  wallFrame,
+  wallNiches,
+  wallPieces,
+} from '../building/walls/walls.js';
+import { blkMeshes } from '../electrical/devices-3d.js';
+import { withZones } from '../finishes/finishing.js';
+import { esc } from '../uikit/dom.js';
+import { build3, disposeObj } from '../view3d/build.js';
+import { meshGroup } from '../view3d/scene.js';
+import { VST, applyVis, bindCats, catsUI, partCat } from './views.js';
+import { D2R, HAS3 } from '../../core/env.js';
+import { dot, fmt, sub } from '../../core/geom.js';
+import { MB } from '../../core/mesh.js';
+import { XT } from '../../core/xt.js';
+import { labelsApart, odAxis } from '../../ui/object-dialog.js';
+
 /**
  * blocks/views/pie3d
  *
@@ -17,7 +45,7 @@
 
 /* 3D wall "pie", layered walls in views, engineering views
    (horizontal / complex sections, 3D section box, components) */
-function make3View(host, bg) {
+export function make3View(host, bg) {
   const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   r.outputEncoding = THREE.sRGBEncoding;
@@ -113,7 +141,7 @@ function make3View(host, bg) {
   }).observe(host);
   return V;
 }
-function partsList(g) {
+export function partsList(g) {
   const parts = new Map();
   g.updateMatrixWorld(true);
   g.traverse(m => {
@@ -269,7 +297,7 @@ function wallPie3D(t) {
   return { g, legend: leg };
 }
 const WT3 = { v: null, tid: null, host: null };
-function renderPie3D(t, root) {
+export function renderPie3D(t, root) {
   WT3.root = root || document;
   const ph = WT3.root.querySelector('#wtPieHost');
   if (!ph) return;
@@ -340,7 +368,7 @@ function pieVis() {
 }
 
 /* ---------- layered 3D walls for views ---------- */
-function wallLayers3D(w, exp = 0) {
+export function wallLayers3D(w, exp = 0) {
   const t = typeOf(w);
   const ct = computeType(t);
   const F = wallFrame(w);
@@ -456,7 +484,7 @@ function wallLayers3D(w, exp = 0) {
   }
   return withZones(w, g);
 }
-function partsOf(e, f) {
+export function partsOf(e, f) {
   if (e.type === 'wall') return wallLayers3D(e, f * 120);
   const X = XT[e.type];
   if (X && X.parts3) {

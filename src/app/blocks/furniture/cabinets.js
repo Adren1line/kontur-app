@@ -1,3 +1,24 @@
+import { migrate } from '../../app/migrate.js';
+import { placeOnWall } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { openFurnDraw } from './furniture-drawings.js';
+import { partsMesh } from './parts-editor.js';
+import { openSheetEditor, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
+import { LP, devF, xfLocal } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups, xRows } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { closedSegs } from '../../core/entity-geometry.js';
+import { C, D2R, TAU, ctx } from '../../core/env.js';
+import { add, ang, dist, inPoly, mul, polar, sub } from '../../core/geom.js';
+import { addEnt, changed } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/furniture/cabinets
  *
@@ -23,7 +44,7 @@
 /* корпусная мебель: корпус из ЛДСП (боковины, крыша/дно, перегородки, полки, задняя стенка, цоколь), фасады, ящики;
    деталировка с размерами и кромкой — основа для будущего раскроя; фурнитура Blum (CLIP top, TIP-ON, LEGRABOX/TANDEMBOX) и Häfele
    local: x вдоль ширины (0…w), y от стены (0) к фасаду (d), z вверх */
-var CBK = {
+export var CBK = {
   wardrobe: 'Шкаф распашной',
   shelf: 'Стеллаж открытый',
   commode: 'Комод с ящиками',
@@ -34,12 +55,12 @@ var CBK = {
 };
 var CBFILL = { shelves: 'полки', drawers: 'ящики', rod: 'штанга + полка', open: 'открытые полки' };
 var CBH = { push: 'без ручек (Blum TIP-ON)', bar: 'ручка-скоба', gola: 'профиль Gola', knob: 'кнопка' };
-var BLUM_DR = {
+export var BLUM_DR = {
   legrabox: 'Blum LEGRABOX pure',
   tandembox: 'Blum TANDEMBOX antaro',
   merivobox: 'Blum MERIVOBOX'
 };
-function cbDefaults(k) {
+export function cbDefaults(k) {
   const D =
     {
       wardrobe: { w: 1200, h: 2300, d: 600, sec: 2, fills: ['rod', 'shelves'], nf: [0, 5], doors: true, plinth: 80 },
@@ -73,21 +94,21 @@ function cbDefaults(k) {
     }[k] || {};
   return { kind: k, t: 16, col: '#efece6', fcol: '#d8c3a5', back: 'hdf', handle: 'push', drawer: 'legrabox', ...D };
 }
-const BLUM_NL = d => {
+export const BLUM_NL = d => {
   const nl = [270, 300, 350, 400, 450, 500, 550, 600, 650];
   return nl.filter(x => x <= d - 20).pop() || 270;
 };
 /** Hinges by the door height (Blum chart): up to 900 — 2, 1600 — 3, 2000 — 4, 2400 — 5. */
-function hingeCount(h) {
+export function hingeCount(h) {
   return h <= 900 ? 2 : h <= 1600 ? 3 : h <= 2000 ? 4 : h <= 2400 ? 5 : 6;
 }
 /** Hinges of a door h × w: by height and by mass (≈ 6 kg on a pair, then +1 per 4 kg) — the larger. */
-function hingesFor(h, w, kgm2 = 13) {
+export function hingesFor(h, w, kgm2 = 13) {
   const m = ((h * w) / 1e6) * kgm2;
   return Math.max(hingeCount(h), m > 6 ? 2 + Math.ceil((m - 6) / 4) : 2);
 }
 // parts: every part also carries its box in local coordinates for 3D (so the model is exactly the деталировка)
-function cabParts(c) {
+export function cabParts(c) {
   if (c.own) {
     if (!Array.isArray(c.parts)) c.parts = sheetPreset('tv', c);
     return sheetParts(c);
@@ -223,7 +244,7 @@ function cabParts(c) {
   }
   return { parts: P_, fronts: fr, t, sw, sec, z0, inH };
 }
-function cabHardware(c, R) {
+export function cabHardware(c, R) {
   if (c.own) return sheetHardware(c, R);
   const out = [];
   const add_ = (n, q, u = 'шт') => {

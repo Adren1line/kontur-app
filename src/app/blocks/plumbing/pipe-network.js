@@ -1,3 +1,12 @@
+import { FIXK } from './fixtures.js';
+import { clampCovered, pipeModuleClips } from './pipe-bundles.js';
+import { PD, PSYS, V3m, pipeEnds, pipeModules, pipeZ, pkind, portAt } from './pipes.js';
+import { sfitChecks } from './sewer-fit.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { dist, fmt, segPt } from '../../core/geom.js';
+import { changed } from '../../core/history.js';
+import { xInit } from '../../core/model-api.js';
+
 /**
  * blocks/plumbing/pipe-network
  *
@@ -37,7 +46,7 @@ const FLOWV = {
   washer: 0.15,
   boiler: 0.15
 };
-const VMAX = 2.0;
+export const VMAX = 2.0;
 function peakQ(sum, mx) {
   if (sum <= 0) return 0;
   return Math.max(mx, Math.min(sum, 1.48 * Math.pow(sum, 0.19) - 0.94));
@@ -51,14 +60,14 @@ const CLAMP = {
   'Нержавеющая гофра': { 16: 600, 20: 700, 25: 800, 32: 900, 40: 1000 },
   Медь: { 16: 1200, 20: 1300, 25: 1500, 32: 1600 }
 };
-function clampStep(e, vertical) {
+export function clampStep(e, vertical) {
   const k = pkind(e);
   if (k === 'sewer') return vertical ? 2000 : Math.min(1100, 10 * e.d);
   const t = (CLAMP[e.mat] || {})[e.d] || 800;
   const hot = e.sys !== 'hvs' && /PPR/.test(e.mat);
   return Math.round(t * (hot ? 0.6 : 1) * (vertical ? 1.3 : 1));
 }
-function pipeClamps(e) {
+export function pipeClamps(e) {
   if ((e.z || 0) < 150 && pkind(e) !== 'sewer') return [];
   const M = pipeModules(e),
     out = [];
@@ -86,9 +95,9 @@ const PCOL = {
   'ПП малошумный': '#e4e6e8',
   ПВХ: '#8f969c'
 };
-const insTh = e => (e.ins === true ? 9 : Math.max(0, +e.ins || 0));
-const pipeReal = () => !!(S.x && S.x.pipeLook === 'real');
-function pipeCol(e, sy) {
+export const insTh = e => (e.ins === true ? 9 : Math.max(0, +e.ins || 0));
+export const pipeReal = () => !!(S.x && S.x.pipeLook === 'real');
+export function pipeCol(e, sy) {
   return pipeReal() ? PCOL[e.mat] || sy.col : sy.col;
 }
 /* network: pipes, fixture ports, manifolds as pass-through blocks */
@@ -182,7 +191,7 @@ function pnSide(net, start, skip) {
   }
   return { src, cons };
 }
-function pipeHyd(e) {
+export function pipeHyd(e) {
   const k = pkind(e);
   if (k !== 'water') return null;
   const net = pipeNet();
@@ -217,7 +226,7 @@ function pipeHyd(e) {
   return { src: up, n: cons.size, sum, Q, di, v, need };
 }
 const isRiserF = f => !!f && (/^riser/.test(f.kind) || !!(FIXK[f.kind] || {}).src);
-function sewerChecks(e) {
+export function sewerChecks(e) {
   if (pkind(e) !== 'sewer') return [];
   const out = [],
     zs = pipeZ(e);
@@ -257,13 +266,13 @@ function sewerChecks(e) {
       });
   return out;
 }
-function pipeTeesOf(e) {
+export function pipeTeesOf(e) {
   const net = pipeNet();
   return net.tees.filter(t => t.host === e.id);
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initPipeNetwork() {
+export function initPipeNetwork() {
   try {
     document.addEventListener('click', ev => {
       const b = ev.target && ev.target.closest && ev.target.closest('[data-pipelook]');

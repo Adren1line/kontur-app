@@ -1,3 +1,6 @@
+import { jbEntries, jbFrame } from './junction-boxes.js';
+import { MB, ribSweep } from '../../core/mesh.js';
+
 /**
  * blocks/electrical/wire-parts
  *
@@ -49,12 +52,12 @@ function lbox(mb, at, a0, a1, b0, b1, d0, d1, col, op) {
     mb.tri3(col, v[f[0]], v[f[1]], v[f[2]], op);
 }
 /** Grey of a PVC corrugated conduit. */
-const GOF_COL = '#c4c7c9';
+export const GOF_COL = '#c4c7c9';
 /**
  * The conduit along a 3D path: a smooth core always (the stand-in from afar), the ribs — in pieces of about a metre,
  * built only when the camera comes close (see lazyPart in view3d/scene.js). Returns the pieces: {pts, c, r}.
  */
-function conduit(mb, pts, gof, col = GOF_COL) {
+export function conduit(mb, pts, gof, col = GOF_COL) {
   const r = gof / 2;
   mb.sweep(pts, r * 0.9, col, 12);
   const out = [];
@@ -101,7 +104,7 @@ function conduit(mb, pts, gof, col = GOF_COL) {
   });
 }
 /** Positions of the ribs of one piece (smooth rounded corrugation, pitch about a third of the diameter). */
-function conduitRibs(piece, gof, col = GOF_COL) {
+export function conduitRibs(piece, gof, col = GOF_COL) {
   const r = gof / 2;
   const mb = MB();
   ribSweep(mb, piece.pts, r, r * 0.16, Math.max(4.5, gof * 0.28), col, 16, 4);
@@ -109,7 +112,7 @@ function conduitRibs(piece, gof, col = GOF_COL) {
   return m ? m.pos : null;
 }
 /** Moves the end of a path back along its last piece by len (the conduit stops at the wall of a box). */
-function trimEnd(pts, atStart, len) {
+export function trimEnd(pts, atStart, len) {
   const P = pts.slice();
   const i = atStart ? 0 : P.length - 1,
     j = atStart ? 1 : P.length - 2;
@@ -126,7 +129,7 @@ function trimEnd(pts, atStart, len) {
  * A clamp at point c on a horizontal conduit along u; up: +1 — the conduit hangs under the slab (the base is above),
  * -1 — it lies on the slab (the base is below).
  */
-function dowelClamp(mb, c, u, r, up) {
+export function dowelClamp(mb, c, u, r, up) {
   const n = [-u[1], u[0]];
   const zb = c[2] + up * (r + 1.5);
   mb.tag('Дюбель-хомут');
@@ -153,7 +156,7 @@ function dowelClamp(mb, c, u, r, up) {
   mb.lod('');
 }
 /** A comb holder across a pack of conduits: lanes — offsets along n from c, r — the largest conduit radius. */
-function combHolder(mb, c, u, lanes, r, up) {
+export function combHolder(mb, c, u, lanes, r, up) {
   const n = [-u[1], u[0]];
   const o0 = Math.min(...lanes) - r - 10,
     o1 = Math.max(...lanes) + r + 10;
@@ -175,7 +178,7 @@ function combHolder(mb, c, u, lanes, r, up) {
  * Wall backbox Ø68 at the device point p (on the finish), f — the direction into the room, s — along the wall;
  * fromUp — the conduit comes from above (else from below).
  */
-function wallBackbox(mb, p, z, f, fromUp) {
+export function wallBackbox(mb, p, z, f, fromUp) {
   const s = [f[1], -f[0]];
   const at = (d, ds = 0, dz = 0) => [p.x - f[0] * d + s[0] * ds, p.y - f[1] * d + s[1] * ds, z + dz];
   mb.tag('Подрозетник Ø68');
@@ -191,7 +194,7 @@ function wallBackbox(mb, p, z, f, fromUp) {
   mb.lod('');
 }
 /** Ceiling backbox for a luminaire: open downwards, the rim at the finished ceiling zc. */
-function ceilBackbox(mb, p, zc) {
+export function ceilBackbox(mb, p, zc) {
   mb.tag('Подрозетник потолочный (под светильник)');
   mb.cyl(p.x, p.y, zc, zc + 45, 33, BOXC, 24);
   mb.cyl(p.x, p.y, zc - 1.5, zc + 0.5, 37, BOXC, 24);
@@ -210,7 +213,7 @@ const coreCols = n => (n >= 5 ? CORE5 : n === 2 ? CORE2 : CORE3).slice(0, Math.m
  * the sides (as many as the series has), the cables coming in and their cores going to the clamps — one clamp per core
  * for each group (the incoming cable and the outgoing ones joined to it).
  */
-function drawJunctionBox(mb, box) {
+export function drawJunctionBox(mb, box) {
   const F = jbFrame(box),
     { at, A, B, H } = F;
   const ser = box.series;

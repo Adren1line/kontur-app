@@ -1,3 +1,12 @@
+import { ASSETS } from '../catalog/assets.js';
+import { vaultFileOn } from '../catalog/vault.js';
+import { busy } from './import.js';
+import { saveAsk, saveSnapshot } from './save-contents.js';
+import { log } from '../uikit/messages.js';
+import { assetSanitize } from '../../core/doc-sanitize.js';
+import { S } from '../../core/document.js';
+import { catalogItems } from '../../ui/catalog.js';
+
 /**
  * io/files.js
  *
@@ -24,10 +33,10 @@ function unb64(s) {
   for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
   return new Float32Array(u.buffer, 0, u.length >> 2);
 }
-const packAsset = a =>
+export const packAsset = a =>
   a.meshes ? { ...a, meshes: a.meshes.map(m => ({ color: m.color, op: m.op, pos: b64(m.pos), tag: m.tag })) } : a;
 /** A model from a file (meshes as base64) → model in memory; checked by assetSanitize first: null when it is unusable. */
-function unpackAsset(a0) {
+export function unpackAsset(a0) {
   const a = assetSanitize(a0);
   if (!a) return null;
   return a.meshes
@@ -43,14 +52,14 @@ function unpackAsset(a0) {
     : a;
 }
 /** Mutable state of this module that other modules read or change. */
-const filesState = {
+export const filesState = {
   downloads: null
 };
 /**
  * Saves `obj` as a JSON file: through the host's downloads (claude.ai) or, outside it, through a normal browser download
  * (<a download>). Returns true only when the file was really handed over for saving.
  */
-async function saveFile(name, obj) {
+export async function saveFile(name, obj) {
   busy('Готовлю файл…');
   let data;
   try {
@@ -88,7 +97,7 @@ async function saveFile(name, obj) {
     return false;
   }
 }
-async function exportProject(opt) {
+export async function exportProject(opt) {
   // JSON is an open exchange format: a project under a password is saved only as an encrypted «.kontur»
   if (vaultFileOn()) {
     log(
@@ -113,7 +122,7 @@ async function exportProject(opt) {
     assets
   });
 }
-function exportCatalog() {
+export function exportCatalog() {
   const assets = catalogItems()
     .filter(a => !a.builtin)
     .map(packAsset);

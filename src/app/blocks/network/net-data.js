@@ -5,7 +5,7 @@
  * parameters, bands, wall and floor attenuation per material, the signal classes of the coverage map. No state, no registrations: other files of the block read from here.
  */
 /** Wi-Fi standards: id → name. */
-const NET_STD = {
+export const NET_STD = {
   n: 'Wi-Fi 4 (n)',
   ac: 'Wi-Fi 5 (ac)',
   ax: 'Wi-Fi 6 (ax)',
@@ -13,13 +13,13 @@ const NET_STD = {
   be: 'Wi-Fi 7 (be)'
 };
 /** Bands: id → { f: centre frequency MHz, N: ITU-R P.1238 distance power-loss coefficient (residential), k: wall attenuation relative to 5 GHz, n: name }. */
-const BANDS = {
+export const BANDS = {
   2.4: { f: 2437, N: 28, k: 0.67, n: '2,4 ГГц' },
   5: { f: 5500, N: 30, k: 1, n: '5 ГГц' },
   6: { f: 6000, N: 30, k: 1.15, n: '6 ГГц' }
 };
 /** Kinds of equipment. mounts: allowed ways to mount; z: default height (mm) by mount; snap: a click near a wall puts the device on the wall. */
-const NET_KINDS = {
+export const NET_KINDS = {
   ont: {
     n: 'Модем / ONT (ввод провайдера)',
     ab: 'ONT',
@@ -71,12 +71,12 @@ const NET_KINDS = {
   lvpanel: { n: 'Слаботочный щит', ab: 'ЩС', mounts: ['wall'], mount: 'wall', z: { wall: 1500 }, snap: true }
 };
 /** Names of the mounts. */
-const NET_MOUNT = { wall: 'на стене', ceil: 'на потолке', desk: 'на полке / столе', outlet: 'в розетку' };
+export const NET_MOUNT = { wall: 'на стене', ceil: 'на потолке', desk: 'на полке / столе', outlet: 'в розетку' };
 /**
  * Typical models. k kind, std, b supported bands, tx transmitter power dBm, g antenna gain dBi, poe: powered by PoE, poeOut / poeW: PoE ports and budget
  * of a switch, ant: external antennas (3D), w × h × d: body, mm (d is the depth from the mounting surface).
  */
-const NET_MODELS = {
+export const NET_MODELS = {
   'ont-gpon': { k: 'ont', n: 'ONT GPON, 1×GE', std: null, b: [], tx: 0, g: 0, w: 150, h: 110, d: 35 },
   'ont-wifi': {
     k: 'ont',
@@ -328,7 +328,7 @@ const NET_MODELS = {
   }
 };
 /** Cables: id → { n: name, u: row of the specification }. */
-const NET_CABLES = {
+export const NET_CABLES = {
   cat6: 'Кабель витая пара U/UTP cat.6, 4×2×0,57, LSZH',
   cat5e: 'Кабель витая пара U/UTP cat.5e, 4×2×0,52, LSZH',
   cat6a: 'Кабель витая пара F/UTP cat.6a, 4×2×0,57, LSZH',
@@ -338,29 +338,29 @@ const NET_CABLES = {
 const AP_POE_W = { 'ap-ax1800-c': 12, 'ap-ax3000-c': 15, 'ap-be5000-c': 25, 'ap-ac1200-w': 10 };
 for (const [id, w] of Object.entries(AP_POE_W)) if (NET_MODELS[id]) NET_MODELS[id].pw = w;
 /** LAN ports of a model: a switch has `ports`, a router 5 (WAN + 4 LAN), an ONT with Wi-Fi 4, a plain ONT 1, an access point 1 (uplink), a wired mesh node 2, a repeater / panel none. */
-function netPorts(e) {
+export function netPorts(e) {
   const m = netModel(e);
   if (m.ports) return m.ports;
   const by = { router: 5, ont: m.b && m.b.length ? 4 : 1, ap: 1, mesh: 2, repeater: 0, lvpanel: 0, switch: 5 };
   return m.lan != null ? m.lan : (by[m.k] ?? 0);
 }
 /** Number of PoE ports of a switch model (0 for any other device). */
-const netPoePorts = e => netModel(e).poeOut || 0;
+export const netPoePorts = e => netModel(e).poeOut || 0;
 /** PoE budget of a switch, W (0 when it has no PoE). */
-const netPoeBudget = e => netModel(e).poeW || 0;
+export const netPoeBudget = e => netModel(e).poeW || 0;
 /** PoE power a device draws, W: the model's `pw`, 15 W for another PoE model, 0 for a device that is not PoE or is powered from a socket. */
-function netPoeDraw(e) {
+export function netPoeDraw(e) {
   const m = netModel(e);
   return e.pwr === 'poe' && m.poe ? m.pw || 15 : 0;
 }
 /** Share of the radio time that is left for clients behind a relay: repeater 0,5 (one radio receives and sends); mesh node by Wi-Fi: 0,65 on two bands, 0,95 on three (dedicated backhaul); by cable 1. */
-function netShare(e) {
+export function netShare(e) {
   if (e.kind === 'repeater') return 0.5;
   if (e.kind === 'mesh' && e.link !== 'cable') return netModel(e).b.length >= 3 ? 0.95 : 0.65;
   return 1;
 }
 /** Weakest reception (dBm) at which a repeater / a mesh node by Wi-Fi still relays the signal; null for other devices. */
-function netRelayMin(e) {
+export function netRelayMin(e) {
   return e.kind === 'repeater' ? -70 : e.kind === 'mesh' && e.link !== 'cable' ? -72 : null;
 }
 /** Real-life throughput (Mbit/s) of a standard on a band at a strong signal (about the TCP rate of two spatial streams). */
@@ -385,7 +385,7 @@ const RATE_BY_LEVEL = [
 /** Maximum rate (Mbit/s) of a standard on a band, 0 for an unknown one. */
 const netMaxRate = (std, band) => (RATE_MAX[std] && RATE_MAX[std][band]) || 0;
 /** Estimated throughput (Mbit/s) of a link at a level on a band between devices of the standards given (the slower one limits). */
-function rateAt(v, band, ...stds) {
+export function rateAt(v, band, ...stds) {
   const mx = Math.min(...stds.map(s => netMaxRate(s, band)));
   if (!(mx > 0)) return 0;
   let f = 0;
@@ -401,13 +401,13 @@ function rateAt(v, band, ...stds) {
   return mx * f;
 }
 /** Models of one kind: [[id, name]]. */
-const modelsOf = k =>
+export const modelsOf = k =>
   Object.entries(NET_MODELS)
     .filter(([, m]) => m.k === k)
     .map(([id, m]) => [id, m.n]);
 
 /** Per-layer attenuation at 5 GHz, dB = c + k × thickness (mm), by the class of a wall layer (computeType). */
-const LAYER_LOSS = {
+export const LAYER_LOSS = {
   conc: { c: 4, k: 0.08 },
   brick: { c: 3, k: 0.03 },
   aer: { c: 2, k: 0.035 },
@@ -420,15 +420,15 @@ const LAYER_LOSS = {
   wood: { c: 1.5, k: 0.03 }
 };
 /** Extra attenuation of a metal frame layer (studs, tracks), dB at 5 GHz. */
-const FRAME_LOSS = 1.5;
+export const FRAME_LOSS = 1.5;
 /** A wall is never counted heavier than this, dB at 5 GHz. */
-const WALL_MAX = 30;
+export const WALL_MAX = 30;
 /** Attenuation of a floor slab, dB at 5 GHz: c + k × thickness. */
-const SLAB_LOSS = { c: 4, k: 0.08 };
+export const SLAB_LOSS = { c: 4, k: 0.08 };
 /** Other obstacles between the floors (walls of the other floor are not modelled), dB at 5 GHz. */
-const FLOOR_CLUTTER = 5;
+export const FLOOR_CLUTTER = 5;
 /** Signal classes of the map, from the best: min RSSI (dBm), name, range, colour. */
-const COVER = [
+export const COVER = [
   { min: -55, n: 'Отлично', d: '≥ −55', col: [46, 184, 92] },
   { min: -67, n: 'Хорошо (видео, звонки)', d: '−55…−67', col: [140, 200, 60] },
   { min: -75, n: 'Удовлетворительно', d: '−67…−75', col: [240, 200, 50] },
@@ -436,7 +436,7 @@ const COVER = [
   { min: -Infinity, n: 'Нет связи', d: '< −85', col: [210, 50, 50] }
 ];
 /** Classes of the «speed» map, from the best: min Mbit/s, name, range, colour (the colours of COVER). */
-const SPEED = [
+export const SPEED = [
   { min: 300, n: 'Очень быстро (4K, игры)', d: '≥ 300 Мбит/с', col: COVER[0].col },
   { min: 100, n: 'Быстро (видео, звонки)', d: '100…300', col: COVER[1].col },
   { min: 30, n: 'Нормально (сёрфинг)', d: '30…100', col: COVER[2].col },
@@ -444,15 +444,15 @@ const SPEED = [
   { min: -Infinity, n: 'Почти нет', d: '< 5', col: COVER[4].col }
 ];
 /** Index of the speed class of a rate in Mbit/s (0 — the best). */
-function speedClass(r) {
+export function speedClass(r) {
   let i = 0;
   while (i < SPEED.length - 1 && r < SPEED[i].min) i++;
   return i;
 }
 /** The level from which the signal is «good» (video, calls), dBm. */
-const GOOD = -67;
+export const GOOD = -67;
 /** Colours of access points in the «best access point» mode. */
-const AP_COLS = [
+export const AP_COLS = [
   [66, 133, 244],
   [219, 68, 55],
   [244, 180, 0],
@@ -464,34 +464,34 @@ const AP_COLS = [
 ];
 
 /** Index of the signal class of a level (0 — the best). */
-function coverClass(v) {
+export function coverClass(v) {
   let i = 0;
   while (i < COVER.length - 1 && v < COVER[i].min) i++;
   return i;
 }
 /** Model record of a device (a missing model falls back to the first of its kind). */
-function netModel(e) {
+export function netModel(e) {
   const m = NET_MODELS[e.model];
   if (m) return m;
   return Object.values(NET_MODELS).find(x => x.k === e.kind) || NET_MODELS['rt-ax3000'];
 }
 /** Bands a device radiates: model support AND the switches of the element: ['2.4', 5, 6]. */
-function netBands(e) {
+export function netBands(e) {
   const m = netModel(e);
   return m.b.filter(b => (b === 2.4 ? e.b24 : b === 5 ? e.b5 : e.b6) !== false).map(b => String(b));
 }
 /** EIRP of a device, dBm: transmitter power + antenna gain (the element's own values, else the model's). */
-function netEirp(e) {
+export function netEirp(e) {
   const m = netModel(e);
   return (e.tx != null && e.tx !== '' ? +e.tx : m.tx) + (e.gain != null && e.gain !== '' ? +e.gain : m.g);
 }
 /** Free-space-like distance (m) where a band falls to `level` dBm for this device, walls not counted (ITU-R P.1238). */
-function netReach(e, band, level = GOOD) {
+export function netReach(e, band, level = GOOD) {
   const B = BANDS[band];
   return Math.pow(10, (netEirp(e) - level - (20 * Math.log10(B.f) - 28)) / B.N);
 }
 /** Path loss, dB, ITU-R P.1238 indoor model: 20·log10(f MHz) + N·log10(d m) − 28 (d is never less than 1 m). */
-function pathLoss(band, dm) {
+export function pathLoss(band, dm) {
   const B = BANDS[band];
   return 20 * Math.log10(B.f) + B.N * Math.log10(Math.max(1, dm)) - 28;
 }

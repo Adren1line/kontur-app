@@ -1,3 +1,6 @@
+import { P, convexHull } from '../../core/geom.js';
+import { MB } from '../../core/mesh.js';
+
 /**
  * core/assets.js
  *
@@ -7,8 +10,8 @@
 
 
 /* asset store */
-const ASSETS = new Map();
-const idb = {
+export const ASSETS = new Map();
+export const idb = {
   db: null,
   open() {
     return new Promise(res => {
@@ -71,11 +74,11 @@ const idb = {
     return idb.run(store, 'readonly', s => s.getAll());
   }
 };
-function hex2rgb(h) {
+export function hex2rgb(h) {
   h = h.replace('#', '');
   return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
 }
-function assetGeomInfo(a) {
+export function assetGeomInfo(a) {
   const mn = [Infinity, Infinity, Infinity],
     mx = [-Infinity, -Infinity, -Infinity];
   let n = 0;
@@ -117,7 +120,7 @@ function assetGeomInfo(a) {
   a.tris = Math.round(n / 3);
   return a;
 }
-function normalizeAsset(a) {
+export function normalizeAsset(a) {
   const b = a.bbox,
     cx = (b.min[0] + b.max[0]) / 2,
     cy = (b.min[1] + b.max[1]) / 2,
@@ -132,13 +135,13 @@ function normalizeAsset(a) {
   }
   return assetGeomInfo(a);
 }
-function saveAsset(a) {
+export function saveAsset(a) {
   ASSETS.set(a.id, a);
   return idb.put('assets', a);
 }
 
 /* ---- built-in catalog: procedural, mm, origin at floor centre ---- */
-function builtins() {
+export function builtins() {
   const fab = '#8c93a0',
     fabL = '#a3aab6',
     wood = '#b48a5c',

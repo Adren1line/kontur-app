@@ -1,3 +1,18 @@
+import { zoneSurf } from '../building/slabs/floors.js';
+import { coverCuttersIn, cutPolys } from '../building/slabs/plan-cutters.js';
+import { opInfo } from '../building/walls/walls.js';
+import { cutLayout } from './layout-cut.js';
+import { plen } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xRows } from '../uikit/forms.js';
+import { hexA } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { documentState, view } from '../../core/document.js';
+import { ctx } from '../../core/env.js';
+import { P, add, dist, inPoly, mul, polyArea, polyCentroid, triPolyXY } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+import { CANV_LIGHT } from '../../ui/theme.js';
+
 /**
  * blocks/finishes/floor-cover
  *
@@ -23,7 +38,7 @@
 
 
 /* ---------- catalogue ---------- */
-const COVER_MAT = {
+export const COVER_MAT = {
   parquet: {
     n: 'Штучный паркет (массив)',
     sizes: ['70x350', '70x420', '70x490', '90x450', '90x600', '120x600'],
@@ -134,7 +149,7 @@ const COVER_MAT = {
     fl: 'carpet'
   }
 };
-const COVER_PAT = {
+export const COVER_PAT = {
   grid: 'Прямая (сетка)',
   checker: 'Шахматка (два цвета)',
   half: 'Английская / вразбежку на 1/2',
@@ -186,7 +201,7 @@ const TRANS_POS = {
 };
 
 /** Effective covering config of a floor zone (defaults by the finishing layer). */
-function coverCfg(z) {
+export function coverCfg(z) {
   const fin = (z.layers || [])
     .slice()
     .reverse()
@@ -421,7 +436,7 @@ function fcShade(hex, k) {
   const ch = s => Math.max(0, Math.min(255, Math.round(((v >> s) & 255) * k)));
   return '#' + ((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, '0');
 }
-function coverSize(c) {
+export function coverSize(c) {
   const m = String(c.size).match(/(\d+(?:\.\d+)?)\s*[x×х*]\s*(\d+(?:\.\d+)?)/i);
   if (m) {
     const a = +m[1],
@@ -823,7 +838,7 @@ function coverTrans(z, c = coverCfg(z)) {
 const COVC = new Map();
 let COVV = -1;
 /** Layout of the covering: pieces in world coordinates with counts. */
-function coverLayout(z) {
+export function coverLayout(z) {
   // the layout depends only on the zone, its covering, the doors next to it and the cutters in it: an edit
   // elsewhere (moving a sofa, drawing a wall far away) keeps it — it used to be rebuilt on every change
   let key = null;
@@ -1249,7 +1264,7 @@ function slopeRegions(z) {
   return null;
 }
 /** Summary: areas, waste, packs, glue / grout, plywood. */
-function coverStats(z) {
+export function coverStats(z) {
   const R = coverLayout(z),
     c = R.c,
     M = COVER_MAT[c.mat] || COVER_MAT.stone;
@@ -1322,7 +1337,7 @@ function coverStats(z) {
 
 /* ---------- plan and 3D ---------- */
 const colVar = (hex, i, k = 0.07) => fcShade(hex, 1 + (((i * 2654435761) % 1000) / 1000 - 0.5) * 2 * k);
-function drawCover(z, ghost) {
+export function drawCover(z, ghost) {
   if (ghost) return;
   const R = coverLayout(z);
   if (!R.pieces.length) return;
@@ -1427,7 +1442,7 @@ function drawCover(z, ghost) {
   ctx.restore();
 }
 /** 3D pieces of the covering on the surface function f(x,y) (top of the finishing layer). */
-function coverMesh(z, mb, f) {
+export function coverMesh(z, mb, f) {
   const R = coverLayout(z);
   if (!R.pieces.length) return '';
   const c = R.c,
@@ -1518,7 +1533,7 @@ function cstRows(K) {
   if (K.fpat === 'octa') r.push(['Вставка, мм', 'cover.cst.ins', 'n']);
   return r;
 }
-function coverPanel(z) {
+export function coverPanel(z) {
   const c = coverCfg(z);
   z.cover = { ...c, ...(z.cover || {}) };
   if (!COVER_MAT[z.cover.mat]) z.cover.mat = c.mat;
@@ -1634,7 +1649,7 @@ function coverPanel(z) {
     ['Стыки в проёмах', `${T.length}`, tr]
   ];
 }
-function coverSpec(z, put) {
+export function coverSpec(z, put) {
   const c = coverCfg(z);
   if (!c.on) return;
   const st = coverStats(z),
@@ -1716,7 +1731,7 @@ function coverSpec(z, put) {
   for (const t of coverLayout(z).trans)
     if (t.kind !== 'none') P_('tr' + t.kind, `${TRANS_K[t.kind]}, м`, t.len / 1000, 'м');
 }
-function coverChecks(z) {
+export function coverChecks(z) {
   const c = coverCfg(z);
   if (!c.on) return [];
   const out = [];

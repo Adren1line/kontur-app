@@ -1,3 +1,198 @@
+import {
+  AGS,
+  agAcceptRun,
+  agBuild,
+  agCheckProject,
+  agRejectRun,
+  agRuns,
+  agUnderstand,
+  agentAsk,
+} from '../agent/flow.js';
+import { AG, agApiKeyLoad } from '../agent/model.js';
+import { agApply } from '../agent/ops.js';
+import { initAgent } from '../agent/panel.js';
+import { agSummary } from '../agent/summary.js';
+import { addFloorZ, floorAt, roomPolyAt } from '../blocks/building/slabs/floors.js';
+import { LV, initLevels, openLevels, switchLevel } from '../blocks/building/slabs/levels.js';
+import { newSolid, solidCalc } from '../blocks/building/structure/solid-body.js';
+import { packSheets } from '../blocks/building/walls/gkl-sheets.js';
+import { byId, opInfo, syncWalls } from '../blocks/building/walls/walls.js';
+import { ASSETS, assetGeomInfo, builtins, idb } from '../blocks/catalog/assets.js';
+import { SKIN_SLOTS, skinGet, skinSet } from '../blocks/catalog/skins.js';
+import {
+  vaultAssetIn,
+  vaultInit,
+  vaultIsWrapped,
+  vaultOpen,
+  vaultRestoreFiles,
+  vaultSetPassword,
+  vaultState,
+  vaultUnlock,
+  vaultUnwrapFile,
+  vaultWrapFile,
+} from '../blocks/catalog/vault.js';
+import { issuesNow, validate } from '../blocks/checks/validation.js';
+import { CMDS, commandsState, mkDuct, placeOnWall, startCmd } from '../blocks/commands/commands.js';
+import { initDynamicInput } from '../blocks/drafting/dynamic-input.js';
+import { modifyState } from '../blocks/drafting/modify.js';
+import { textEditor } from '../blocks/drafting/text.js';
+import { SER_OWN, defBlk } from '../blocks/electrical/device-series.js';
+import { initJunctionBoxes, jbAll } from '../blocks/electrical/junction-boxes.js';
+import { addIES, initPhotometry, lcalcDefaults, lcalcRun } from '../blocks/electrical/photometry.js';
+import { psuPlan } from '../blocks/electrical/power-supplies.js';
+import { routeAll, wireRoute } from '../blocks/electrical/routing.js';
+import { WCAT } from '../blocks/electrical/wire-colors.js';
+import { isLight, isSwitch, lightKeyOf } from '../blocks/electrical/wiring.js';
+import { facePath } from '../blocks/finishes/finish-path.js';
+import { initLayoutView } from '../blocks/finishes/layout-view.js';
+import { openMoldingEditor } from '../blocks/finishes/molding-editor.js';
+import { trimWallPath } from '../blocks/finishes/trims.js';
+import { cbDefaults } from '../blocks/furniture/cabinets.js';
+import { openCasework } from '../blocks/furniture/casework-ui.js';
+import { cwCreate, cwGeom, cwNiche } from '../blocks/furniture/casework.js';
+import { furnModel, openFurnDraw } from '../blocks/furniture/furniture-drawings.js';
+import {
+  KD,
+  kitAutofill,
+  kitChecks,
+  kitDefaults,
+  kitLayout,
+  openKitchen,
+  renderKitchen,
+} from '../blocks/furniture/kitchen.js';
+import { hiddenDoorFor, openSheetEditor, sheetPreset } from '../blocks/furniture/sheet-furniture.js';
+import { initHeating } from '../blocks/heating/heating.js';
+import { acSpigots } from '../blocks/hvac/air-conditioners.js';
+import { initAirCalc, openAirCalc } from '../blocks/hvac/air-panel.js';
+import { initAirRoom } from '../blocks/hvac/air-room.js';
+import {
+  attachAtEnd,
+  flexConnect,
+  hvFollow,
+  hvPorts,
+  hvSpigots,
+  insertInline,
+  insertSilencer,
+  labelSystems,
+  ventAlbum,
+} from '../blocks/hvac/air-units.js';
+import { vsDefaults } from '../blocks/hvac/vent-shafts.js';
+import { initVentTerminals } from '../blocks/hvac/vent-terminals.js';
+import { filesState } from '../blocks/io/files.js';
+import { writeIFC, writeIFCAsync } from '../blocks/io/ifc-write.js';
+import { parseIFC } from '../blocks/io/ifc.js';
+import { initImport } from '../blocks/io/import.js';
+import { konBuild, konRead, saveKontur } from '../blocks/io/kontur-format.js';
+import { initLibrary, loadStarter } from '../blocks/io/library.js';
+import { pipeCross } from '../blocks/plumbing/crossings.js';
+import { pipeInWallZone } from '../blocks/plumbing/drains.js';
+import { FIXK } from '../blocks/plumbing/fixtures.js';
+import { MF3, mf3Pick, mf3Proj } from '../blocks/plumbing/manifold-3d.js';
+import { MFE, mfeCmd, mfeOpen3D, mfeSelect } from '../blocks/plumbing/manifold-ed.js';
+import { mfIsoModel } from '../blocks/plumbing/manifold-iso.js';
+import {
+  mfMigrate,
+  mpApplyTemplate,
+  mpConnect,
+  mpDo,
+  mpInsertAt,
+  mpMove,
+  mpRotate,
+} from '../blocks/plumbing/manifold-ops.js';
+import { mpCatalog, mpCatalogCards, mpNew, mpPorts } from '../blocks/plumbing/manifold-parts.js';
+import { initManifold, manifoldState, mfDefault, mfLay, mfTemplateCfg } from '../blocks/plumbing/manifold.js';
+import { initMixers } from '../blocks/plumbing/mixers.js';
+import { bundleSnap } from '../blocks/plumbing/pipe-bundles.js';
+import { pwRuns } from '../blocks/plumbing/pipe-inwall.js';
+import { initPipeNetwork } from '../blocks/plumbing/pipe-network.js';
+import { portsOf } from '../blocks/plumbing/pipes.js';
+import { initSanitaryLib, openSanLib } from '../blocks/plumbing/sanitary-lib.js';
+import { sewerGenerate } from '../blocks/plumbing/sewer-gen.js';
+import { waterGenerate } from '../blocks/plumbing/water-gen.js';
+import { DEVK, FAMS } from '../blocks/routing/engineering-data.js';
+import { flowPathOf } from '../blocks/routing/flow-path.js';
+import { initSpec } from '../blocks/spec/spec.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { initFormGuard } from '../blocks/uikit/forms.js';
+import { log } from '../blocks/uikit/messages.js';
+import { placeNear } from '../blocks/uikit/popfit.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { assetLines, entLines, topLines } from '../blocks/view2d/model-lines.js';
+import { pickAt } from '../blocks/view2d/picking.js';
+import { dirty, drawEnt, drawModel, initRender, loop, render, renderHooks } from '../blocks/view2d/render.js';
+import { resize, s2w, w2s, zoomExtents, zoomToEnts } from '../blocks/view2d/viewport.js';
+import { build3, initBuild, s3Stat, setView, sync3D, sync3DBusy } from '../blocks/view3d/build.js';
+import { flowFxShow, flowFxState, flowFxSync, flowFxTick, flowFxToggle } from '../blocks/view3d/flow-fx.js';
+import { setNV } from '../blocks/view3d/network-view.js';
+import { initQuality } from '../blocks/view3d/quality.js';
+import { V3, req3 } from '../blocks/view3d/scene.js';
+import { arStart, arState } from '../blocks/views/ar/ar.js';
+import { mfIsoDrawing, mfIsoState } from '../blocks/views/mf-iso.js';
+import { proj, shCur } from '../blocks/views/sheet-model.js';
+import { SHT, camGeo, camRasterX, camSnaps } from '../blocks/views/sheet-render.js';
+import {
+  addCamVp,
+  addImg,
+  addMfIsoSheet,
+  addPlanVp,
+  addSpec,
+  addStarterSet,
+  addViewVp,
+  enterMS,
+  exitMS,
+  goSheet,
+  mfIsoToSheet,
+  mkDim3,
+  sheetCanvas,
+  sheetsHTML,
+} from '../blocks/views/sheet-ui.js';
+import { geoVer } from '../blocks/views/soft3d.js';
+import { openViews, viewsList } from '../blocks/views/views.js';
+import { assetSanitize } from '../core/doc-sanitize.js';
+import { S, docView, documentState, in2d, uiHooks, view, visible, wsView } from '../core/document.js';
+import { samplePts } from '../core/entity-geometry.js';
+import { $, cin, cv } from '../core/env.js';
+import { P, polyCentroid } from '../core/geom.js';
+import { KEY, addEnt, changed, pushUndo, restore, save, saveBoot, snapshot } from '../core/history.js';
+import { MB } from '../core/mesh.js';
+import { NV, TN, XT } from '../core/xt.js';
+import { sample } from '../samples/sample.js';
+import { initBrowserPanel, renderBrowser } from '../ui/browser-panel.js';
+import { openCatalog } from '../ui/catalog.js';
+import { initCommandLine, refreshPrompt } from '../ui/command-line.js';
+import { initContextMenu } from '../ui/context-menu.js';
+import { initKeyboard } from '../ui/keyboard.js';
+import { initLayerSwitch } from '../ui/layer-switch.js';
+import { initLayersPanel, renderLayers } from '../ui/layers-panel.js';
+import { initLayout } from '../ui/layout.js';
+import { MENUS, initMenubar, openHelp } from '../ui/menubar.js';
+import { initMepDialog, openMEP } from '../ui/mep-dialog.js';
+import { OD, openObj } from '../ui/object-dialog.js';
+import { initPalette } from '../ui/palette.js';
+import { initPointer, updateCursor } from '../ui/pointer.js';
+import { initProfilesDialog, openProfiles } from '../ui/profiles-dialog.js';
+import { updateProps } from '../ui/properties.js';
+import { crashRecoveryScreen, initRecovery } from '../ui/recovery-ui.js';
+import { initResponsive } from '../ui/responsive.js';
+import { initRotWidget } from '../ui/rot-widget.js';
+import { initScreenHide } from '../ui/screen-hide.js';
+import { initScreenRotate } from '../ui/screen-rotate.js';
+import { SHORT, initShortLabels } from '../ui/short-labels.js';
+import { initSide, renderIssues, renderTools, renderWS, selectAndShow } from '../ui/side-panel.js';
+import { initSkins, openSkins, skinSlotsInit } from '../ui/skins-panel.js';
+import {
+  initSolidEditor,
+  openSolidEditor,
+  solidEditorState,
+  solidPushFace,
+  solidPushRect,
+} from '../ui/solid-editor.js';
+import { GRP, GRPL } from '../ui/tool-groups.js';
+import { TOOL_SVG, initToolbar, syncModes } from '../ui/toolbar.js';
+import { openVault, vaultLockScreen, vaultUpgrade } from '../ui/vault-ui.js';
+import { openWT } from '../ui/wall-types-dialog.js';
+import { CMDHELP, HELP, TLBL, TT, WS, WSDEF, curWS, initWsView, setWS } from '../ui/workspaces.js';
+
 /**
  * app/boot.js
  *

@@ -1,3 +1,14 @@
+import { specAllLevels } from '../building/slabs/levels.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { selChanged } from '../view2d/picking.js';
+import { setView } from '../view3d/build.js';
+import { S, visible } from '../../core/document.js';
+import { $ } from '../../core/env.js';
+import { fmtMoney } from '../../core/geom.js';
+import { selSet } from '../../core/model-api.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * docs/spec.js
  *
@@ -37,7 +48,7 @@ const SECTIONS = [];
  * @param {string} id
  * @param {{order:number, title?:string, collect?:(ctx:object)=>(object[]|void), priced?:boolean, sort?:(a:object,b:object)=>number}} o
  */
-function specSection(id, o) {
+export function specSection(id, o) {
   const i = SECTIONS.findIndex(s => s.id === id);
   if (i >= 0) SECTIONS.splice(i, 1);
   SECTIONS.push({ id, ...o });
@@ -142,12 +153,12 @@ function renderSpecLevel() {
 }
 
 /** Specification tab: all levels of the project. */
-function renderSpec() {
+export function renderSpec() {
   return specAllLevels(() => renderSpecLevel());
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initSpec() {
+export function initSpec() {
   $('#spec').addEventListener('click', e => {
     const tr = e.target.closest('tr[data-ids]');
     if (!tr || !tr.dataset.ids) return;

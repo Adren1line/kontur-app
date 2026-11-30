@@ -1,3 +1,20 @@
+import { migrate } from '../../app/migrate.js';
+import { setTimeout0 } from '../building/openings/doors.js';
+import { roomAt } from '../building/slabs/floors.js';
+import { byId } from '../building/walls/walls.js';
+import { addEntNoUndo } from '../drafting/modify.js';
+import { wireKind } from './cables.js';
+import { MODK, hasSock } from './devices.js';
+import { isLV } from './power-supplies.js';
+import { wireRoute } from './routing.js';
+import { DEVK, METHODS, methodZ, plen, wireLen } from '../routing/engineering-data.js';
+import { log } from '../uikit/messages.js';
+import { S, documentState, ensureLayer, visible } from '../../core/document.js';
+import { P, dist, inPoly, segPt, segSeg } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { entsSet } from '../../core/model-api.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/electrical/wiring
  *
@@ -18,7 +35,7 @@
 
 
 
-function wireClass(e) {
+export function wireClass(e) {
   const k = wireKind(e);
   return k === 'rj45' || k === 'tv'
     ? 'low'
@@ -28,7 +45,7 @@ function wireClass(e) {
         ? 'light'
         : 'power';
 }
-function lightKeyOf(l) {
+export function lightKeyOf(l) {
   if (l.swk) {
     const [d, k] = String(l.swk).split('|');
     if (byId(+d)) return { dev: +d, key: k };
@@ -126,7 +143,7 @@ function bindLightsToKeys() {
   return bound;
 }
 /** Rebuilds all the wiring: lights get their switch keys, then the feed, switched lines, light chains and socket lines are drawn. */
-function optimizeWiring() {
+export function optimizeWiring() {
   const pd = S.ents.find(e => e.type === 'dev' && e.kind === 'panel' && visible(e));
   if (!pd) {
     log('Нет щита в проекте — поставьте устройство «Щит»', true);
@@ -240,7 +257,7 @@ function optimizeWiring() {
  * Draws the missing lines from the panel to the devices of the groups (only the groups of `only` — a set of group numbers — when it is given).
  * `quiet` (a demo project being built) adds the lines only: no undo step, no `changed()` (it would join the walls of the unfinished demo and move the hosted devices), no message.
  */
-function autoWirePanel(only, quiet) {
+export function autoWirePanel(only, quiet) {
   const pd = S.ents.find(e => e.type === 'dev' && e.kind === 'panel' && visible(e));
   if (!pd) {
     if (!quiet) log('Нет щита в проекте — поставьте устройство «Щит»', true);
@@ -336,7 +353,7 @@ function autoWirePanel(only, quiet) {
 }
 
 /* ---------- wire joints & jumpers: break in fixture vs. Wago at drawing points ---------- */
-const JOINTS = {
+export const JOINTS = {
   fixture: 'Разрыв в светильнике: кабель цельный от точки до точки',
   wago: 'Экономия: разрывы в точках трассы (клеммы Wago в распаячной коробке)'
 };
@@ -357,7 +374,7 @@ function onRoute(o, p, tol = 25) {
 }
 let wtC = null,
   wtVer = -1;
-function wireTopo() {
+export function wireTopo() {
   if (wtVer === documentState.docVer && wtC) return wtC;
   const ws = S.ents.filter(e => e.type === 'wire' && visible(e) && !/UTP|RG/.test(e.cable));
   const mode = S.elec.joints || 'fixture';
@@ -416,7 +433,7 @@ function wireTopo() {
   wtVer = documentState.docVer;
   return wtC;
 }
-function wireExtra(e) {
+export function wireExtra(e) {
   if (e.type !== 'wire') return 0;
   try {
     return wireTopo().extra.get(e.id) || 0;
@@ -424,7 +441,7 @@ function wireExtra(e) {
     return 0;
   }
 }
-function wireJointsSpec(put) {
+export function wireJointsSpec(put) {
   const T = wireTopo();
   const S_ = 'Электрика: соединения и перемычки';
   if (!S.ents.some(e => e.type === 'wire')) return;
@@ -464,7 +481,7 @@ function wireJointsSpec(put) {
 }
 /* ---------- switch keys: one line per key, empty / unconnected detection ---------- */
 const KEYS_N = { sw1: 1, sw2: 2, swp: 1, swp2: 2, swx: 1, swx2: 2, dim: 1, btn: 1 };
-const isSwitch = d =>
+export const isSwitch = d =>
   !!(
     d &&
     d.type === 'dev' &&
@@ -476,7 +493,7 @@ const isSwitch = d =>
           .slice(0, Math.max(1, d.blk.posts | 0))
           .some(m => ((MODK[m] || {}).f || (DEVK[m] || {}).f) === 'switch')))
   );
-function switchKeys(d) {
+export function switchKeys(d) {
   if (!isSwitch(d)) return [];
   const mods = d.blk ? d.blk.mods.slice(0, Math.max(1, d.blk.posts | 0)) : [d.kind];
   const multi = mods.length > 1;
@@ -497,18 +514,18 @@ function switchKeys(d) {
   });
   return out;
 }
-function keyLabel(sw) {
+export function keyLabel(sw) {
   return sw ? sw.key : '';
 }
-function allKeys() {
+export function allKeys() {
   const r = [];
   for (const d of S.ents)
     if (isSwitch(d))
       for (const k of switchKeys(d)) r.push({ dev: d.id, key: k.id, label: k.label, name: k.name, mod: k.mod });
   return r;
 }
-const isLight = d => !!(d && d.type === 'dev' && DEVK[d.kind] && DEVK[d.kind].f === 'light');
-function keyConnected(d, key) {
+export const isLight = d => !!(d && d.type === 'dev' && DEVK[d.kind] && DEVK[d.kind].f === 'light');
+export function keyConnected(d, key) {
   if (!d) return false;
   return S.ents.some(
     w =>
@@ -519,7 +536,7 @@ function keyConnected(d, key) {
       [w.from, w.to].some(id => id != null && isLight(byId(id)))
   );
 }
-function nearestSwitch(pts) {
+export function nearestSwitch(pts) {
   let best = null,
     bd = Infinity;
   for (const d of S.ents) {
@@ -537,7 +554,7 @@ function nearestSwitch(pts) {
   }
   return best;
 }
-function wireKeyOptions(p, dev) {
+export function wireKeyOptions(p, dev) {
   const out = [];
   const seen = new Set();
   for (const w of S.ents) {
@@ -587,7 +604,7 @@ function migrateKeys() {
     }
   for (const w of ws) if (w.sw === undefined) w.sw = null;
 }
-function switchIssues(add_) {
+export function switchIssues(add_) {
   const ws = S.ents.filter(e => e.type === 'wire' && visible(e));
   for (const d of S.ents) {
     if (!visible(d)) continue;

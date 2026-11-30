@@ -173,7 +173,7 @@ class CsgNode {
   }
 }
 /** A ∪ B */
-function csgUnion(A, B) {
+export function csgUnion(A, B) {
   if (!A.length) return B.slice();
   if (!B.length) return A.slice();
   const a = new CsgNode(A),
@@ -187,7 +187,7 @@ function csgUnion(A, B) {
   return a.allPolygons();
 }
 /** A − B */
-function csgSubtract(A, B) {
+export function csgSubtract(A, B) {
   if (!A.length || !B.length) return A.slice();
   const a = new CsgNode(A),
     b = new CsgNode(B);
@@ -220,7 +220,7 @@ function csgIntersect(A, B) {
  * Prism: 2D polygon (array points [u, v]) in a plane frame { o, u, v, n } extruded along n from t0 to t1.
  * Face tags: key + ':b' (bottom, t0), ':t' (top, t1), ':s' + edge index.
  */
-function prismSolid(F, pts, t0, t1, key) {
+export function prismSolid(F, pts, t0, t1, key) {
   if (t1 < t0) [t0, t1] = [t1, t0];
   if (t1 - t0 < 1e-6 || pts.length < 3) return [];
   // orientation: CCW in (u, v) so that the outward normals point out of the prism
@@ -298,13 +298,13 @@ function csgEarClip(pts) {
   return tris;
 }
 /** Volume of a closed polygon solid, mm³ (divergence theorem). */
-function solidVolume(P) {
+export function solidVolume(P) {
   let V = 0;
   for (const p of P) for (let i = 1; i + 1 < p.v.length; i++) V += csgDot(p.v[0], csgCross(p.v[i], p.v[i + 1])) / 6;
   return Math.abs(V);
 }
 /** Area of a planar polygon, mm². */
-function csgPolyArea(p) {
+export function csgPolyArea(p) {
   let s = [0, 0, 0];
   for (let i = 1; i + 1 < p.v.length; i++) {
     const c = csgCross(csgSub(p.v[i], p.v[0]), csgSub(p.v[i + 1], p.v[0]));
@@ -313,7 +313,7 @@ function csgPolyArea(p) {
   return csgLen(s) / 2;
 }
 /** Bounding box of a polygon solid. */
-function solidBBox(P) {
+export function solidBBox(P) {
   const mn = [Infinity, Infinity, Infinity],
     mx = [-Infinity, -Infinity, -Infinity];
   for (const p of P)
@@ -325,7 +325,7 @@ function solidBBox(P) {
   return { mn, mx };
 }
 /** Orthonormal frame of a plane with normal n: u horizontal when possible (for walls: along, v up). */
-function csgFrame(n, o) {
+export function csgFrame(n, o) {
   const nn = n.map(x => x / (csgLen(n) || 1));
   let u = Math.abs(nn[2]) > 0.9 ? [1, 0, 0] : csgCross([0, 0, 1], nn);
   const lu = csgLen(u);

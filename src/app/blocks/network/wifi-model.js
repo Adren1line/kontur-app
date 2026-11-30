@@ -1,3 +1,24 @@
+import { computeType, typeOf } from '../building/walls/wall-types.js';
+import { wallInfo } from '../building/walls/walls.js';
+import {
+  BANDS,
+  FLOOR_CLUTTER,
+  FRAME_LOSS,
+  LAYER_LOSS,
+  SLAB_LOSS,
+  WALL_MAX,
+  netBands,
+  netEirp,
+  netModel,
+  netRelayMin,
+  netShare,
+  pathLoss,
+  rateAt,
+} from './net-data.js';
+import { climHooks } from '../routing/engineering-data.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/network/wifi-model
  *
@@ -37,7 +58,7 @@ function openingLoss(o) {
 }
 let SIG = { ver: -1, sig: '' };
 /** Signature of everything the signal depends on (memoised per document version). */
-function sceneSig() {
+export function sceneSig() {
   if (SIG.ver === documentState.docVer) return SIG.sig;
   const walls = query('wall').map(w => [w.id, w.a.x, w.a.y, w.b.x, w.b.y, w.th, w.wt, w.z, w.h]);
   const used = new Set(walls.map(w => w[6]));
@@ -64,7 +85,7 @@ function sceneSig() {
 }
 let SC = null;
 /** The scene of the current level: [{ a, b, L, nx, ny, th, z0, z1, A0, A1, ops, bbox }]; cached by sceneSig. */
-function wifiScene() {
+export function wifiScene() {
   const sig = sceneSig();
   if (SC && SC.sig === sig) return SC.scene;
   const walls = [];
@@ -253,12 +274,12 @@ function resolveRelays() {
   return map;
 }
 /** Relay state of a device: { state, rx, band, parent, hops, cap } (a root radio: state 'root'), or null for a device without radio / on no level. */
-function wifiRelay(e) {
+export function wifiRelay(e) {
   return resolveRelays().get(e.id) || null;
 }
 const srcCache = new Map();
 /** Radiating sources on a band: [{ id, name, kind, rep (served through a wireless backhaul), x, y, z, eirp, extra (dB at 5 GHz), other, std, cap (Mbit/s behind it), hops }]; relays without reception are left out; cached with the scene. */
-function wifiSources(band) {
+export function wifiSources(band) {
   const sig = sceneSig();
   const c = srcCache.get(band);
   if (c && c.sig === sig) return c.list;
@@ -351,7 +372,7 @@ function signalFrom(scene, s, band, x, y, z) {
   return s.eirp - pathLoss(band, d) - (obs + s.extra) * BANDS[band].k;
 }
 /** The best signal at a point: { v (dBm), k (index in srcs), s (source), sp (Mbit/s through the best-level source), spb (the best rate of all), kb (its source) }; v = −120 when there is no source. */
-function bestAt(scene, srcs, band, x, y, z) {
+export function bestAt(scene, srcs, band, x, y, z) {
   let v = -120,
     k = -1,
     sp = 0,
@@ -379,7 +400,7 @@ const RELAY_SPOT = -65;
  * reception falls to about −65 dBm (the farthest point from the source that still has it). snap(p) may move the point to a wall (an outlet); it is kept only if the relay still works there.
  * Returns { p, v (dBm there), from (name of the source), band } or null (the relay works, no source, the source or the relay is on another level, no point reaches −65 dBm).
  */
-function relaySpot(e, snap) {
+export function relaySpot(e, snap) {
   const r = wifiRelay(e);
   if (!r || r.state === 'ok' || r.state === 'root' || !r.parent) return null;
   const me = radioNodes().find(n => n.id === e.id),

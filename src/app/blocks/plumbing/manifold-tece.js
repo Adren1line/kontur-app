@@ -1,3 +1,6 @@
+import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/model-lib.js';
+import { cross3, norm3 } from './mixers.js';
+
 /**
  * blocks/plumbing/manifold-tece
  *
@@ -27,7 +30,7 @@ const recs = type => libModelsOf('plumbing', type, 'TECE');
 const hotSys = s => s === 'gvs' || s === 'gvc' || s === 'ot';
 
 /** 3D key part of a collector node: which TECE models are loaded (the node is rebuilt when one arrives). */
-function mfModelsKey() {
+export function mfModelsKey() {
   return TECE.flatMap(([s, t]) => recs(t).map(r => (libModelReady(r.id) ? 1 : 0))).join('');
 }
 /** The cabinet of the series that holds a node of this inner width (the smallest), or the largest one; null without records. */
@@ -42,7 +45,7 @@ function mfCabPick(nodeW) {
  * pumps, filters and meters stays outside, as in a real installation): box — x0, x1, z0, z1 of that part, nw / nh / dn — its width, height and depth
  * (mm) as the cabinet needs them, fits — whether it fits the chosen cabinet. art — the article of the cabinet chosen by hand (the one by the width otherwise).
  */
-function mfCabFit(g, art) {
+export function mfCabFit(g, art) {
   let x0 = 1e9,
     x1 = -1e9,
     z0 = 1e9,
@@ -73,7 +76,7 @@ function mfCabFit(g, art) {
   return { rec, box: [x0, x1, z0, z1], nw, nh, dn, fits: nw <= m.w - 40 && nh <= m.h - 30 && dn <= m.d };
 }
 /** Puts the cabinet model around the node (the back on the wall y = 0, the middle on the bars, the bars in the middle of the height); false while it is not loaded. */
-function mfPutCab(mb, g, c) {
+export function mfPutCab(mb, g, c) {
   const f = mfCabFit(g);
   const m = f && libModel(f.rec.id);
   if (!m) return false;
@@ -83,12 +86,12 @@ function mfPutCab(mb, g, c) {
   return true;
 }
 /** The record of a connection group by the article in the component (k.v), the default one otherwise. */
-function mfGrpRec(k) {
+export function mfGrpRec(k) {
   const rs = recs('mfgrp');
   return rs.find(r => r.art === k.v) || rs.find(r => r.def) || rs[0] || null;
 }
 /** Geometry of the valve of a group for a line of the system sys: { rec, side, inP, len (nut axis → thread end), armZ (arm axis above the nut base) } or null. */
-function mfGrpGeo(k, sys) {
+export function mfGrpGeo(k, sys) {
   const rec = mfGrpRec(k);
   if (!rec) return null;
   const side = hotSys(sys) ? 'sup' : 'ret';
@@ -97,7 +100,7 @@ function mfGrpGeo(k, sys) {
   return pi && po ? { rec, side, inP: pi.p, len: po.p[0] - pi.p[0], armZ: po.p[2] - pi.p[2] } : null;
 }
 /** Puts the angle valve of the group into the item of a chain (A — the corner: the arm axis; d — along the bar; up — from the pipe to the handle); false while not loaded. */
-function mfPutGrp(mb, it) {
+export function mfPutGrp(mb, it) {
   const G = mfGrpGeo(it.k, it.sys);
   const m = G && libModel(G.rec.id);
   if (!m) return false;
@@ -114,23 +117,23 @@ function mfPutGrp(mb, it) {
   return true;
 }
 /** The euro-cone end for an outlet of a collector line (outlet thread 3/4″, pipe Ø16 / Ø20; ob.pt = 'm' — multilayer, otherwise PE-Xc), or null. */
-function mfCovRec(L, ob) {
+export function mfCovRec(L, ob) {
   if (L.out !== '3/4″') return null;
   const pt = ob.pt === 'm' ? 'ml' : 'x';
   return recs('mfend').find(r => r.meta && r.meta.d === +ob.d && r.meta.pipe === pt) || null;
 }
 /** The loop splitter record or null. */
-function mfSplRec() {
+export function mfSplRec() {
   const rs = recs('mfspl');
   return rs.find(r => r.def) || rs[0] || null;
 }
 /** The way from the end of the chain of an outlet to the far end of the ends of a splitter: -nut overlap + the splitter + the end (mm), 0 without models. */
-function mfSplReach(cv) {
+export function mfSplReach(cv) {
   const s = mfSplRec();
   return s && cv ? -OV + (s.bbox[5] - THS) + cv.bbox[5] : 0;
 }
 /** Spread of the two legs of the splitter (distance between the axes, mm). */
-function mfSplPitch() {
+export function mfSplPitch() {
   const s = mfSplRec();
   return s && s.meta ? s.meta.pitch : 38.8;
 }
@@ -138,7 +141,7 @@ function mfSplPitch() {
  * Draws the end of an outlet with models: the euro-cone end (item.cv) or the splitter with two ends (item.sp) at the end of the chain (item.top, direction item.od),
  * the pipe from the end to the point(s) E / E2. Returns false while a needed model is not loaded (the procedural stub is drawn then).
  */
-function mfPutEnds(mb, it, col) {
+export function mfPutEnds(mb, it, col) {
   const cvr = it.cv,
     cov = cvr && libModel(cvr.id);
   const spr = it.sp && mfSplRec(),
@@ -168,11 +171,11 @@ function mfPutEnds(mb, it, col) {
   return true;
 }
 /** The records of the TECE models of a type of the collector family (mfcab, mfgrp, mfspl, mfend, mfcomb, mfball, mfair), for the catalogue of the constructor. */
-function mfTeceRecs(type) {
+export function mfTeceRecs(type) {
   return recs(type);
 }
 /** The cabinet part of a node: the model with the back on the wall at p (the middle of the width, the bottom of the body), or a translucent box while it is not loaded. */
-function mfPutCabPart(mb, it, ids) {
+export function mfPutCabPart(mb, it, ids) {
   const rec = it.rec;
   mb.tag(ids && it.addr ? `Шкаф коллекторный@${it.addr}` : 'Шкаф коллекторный');
   const m = rec && libModel(rec.id);
@@ -191,7 +194,7 @@ function mfPutCabPart(mb, it, ids) {
   return true;
 }
 /** A TECE model of a free part (splitter, end): the model with its +z along it.d, x along it.br; a plain stub while it is not loaded (ids — tag the meshes with the address of the item). */
-function mfPutRec(mb, it, ids) {
+export function mfPutRec(mb, it, ids) {
   const rec = it.rec;
   if (!rec) return false;
   const Z = it.d,
@@ -216,12 +219,12 @@ function mfPutRec(mb, it, ids) {
   return false;
 }
 /** Geometry of the loop splitter for the free assembly: { rec, len (the nut mouth → the thread of a leg), leg (from the mouth to the leg thread, the nut of an end covers it), pitch }; defaults without records. */
-function mfSplGeo() {
+export function mfSplGeo() {
   const rec = mfSplRec();
   return { rec, len: rec ? rec.bbox[5] : 56.75, leg: rec ? rec.bbox[5] - THS : 51.75, pitch: mfSplPitch() };
 }
 /** Length of a euro-cone end model (the nut mouth → the pipe side), mm; 21.55 without a record. */
-function mfEndLen(rec) {
+export function mfEndLen(rec) {
   return rec && rec.bbox ? rec.bbox[5] : 21.55;
 }
 
@@ -230,7 +233,7 @@ function mfEndLen(rec) {
  * model go along it.r[0], it.r[1], it.r[2] from it.p; the meshes get the address of the item when ids is set. A plain stub (tubes along the bars, short pieces at
  * the ports) while the geometry is not loaded.
  */
-function mfPutMod(mb, it, ids) {
+export function mfPutMod(mb, it, ids) {
   const rec = it.rec;
   if (!rec) return false;
   const [X, Y, Z] = it.r;

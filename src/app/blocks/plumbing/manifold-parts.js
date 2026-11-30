@@ -1,3 +1,32 @@
+import { v3mul, v3sub } from './manifold-3d.js';
+import {
+  mfCabFit,
+  mfCovRec,
+  mfEndLen,
+  mfGrpGeo,
+  mfGrpRec,
+  mfSplGeo,
+  mfSplReach,
+  mfSplRec,
+  mfTeceRecs,
+} from './manifold-tece.js';
+import {
+  MFC,
+  MFCTRL,
+  MF_DNR,
+  mfA,
+  mfBoxes,
+  mfHang,
+  mfIsWall,
+  mfLenS,
+  mfNum,
+  mfPipeLen,
+  mfTankR,
+  mfWallItem,
+} from './manifold.js';
+import { cross3, norm3 } from './mixers.js';
+import { PSYS } from './pipes.js';
+
 /**
  * blocks/plumbing/manifold-parts
  *
@@ -25,7 +54,7 @@ const mpDir = (pt, x = 0, y = 0, z = 0) => {
   return [0, 1, 2].map(i => a[i] * x + b[i] * y + c[i] * z);
 };
 /** Default frame for the flow axis d: [d, branch, top] — the top up (Z, or Y for a vertical axis), the branch across (top × d). */
-function mpFrame(d) {
+export function mpFrame(d) {
   const a = norm3(d);
   const tp = Math.abs(a[2]) > 0.9 ? [0, 1, 0] : [0, 0, 1];
   let br = cross3(tp, a);
@@ -168,10 +197,10 @@ function mpKinds() {
   return K;
 }
 /** The kind record of a part (or of a kind id); an unknown kind falls back to a plain two-port component. */
-const mpKind = k =>
+export const mpKind = k =>
   mpKinds()[typeof k === 'string' ? k : k.k] || { id: 'x', n: String(k), s: '?', fam: 'comp', mfk: 'adapter' };
 /** The TECE record of a part (cabinet, group, splitter, end) by its article, or the default one of the type (null without records). */
-function mpRec(pt) {
+export function mpRec(pt) {
   const K = mpKind(pt);
   if (!K.tece) return null;
   if (pt.k === 'grp') return mfGrpRec({ v: pt.prm.v });
@@ -179,7 +208,7 @@ function mpRec(pt) {
   return rs.find(r => r.art === pt.prm.art) || rs.find(r => r.def) || rs[0] || null;
 }
 /** The categories of the catalogue of the constructor, in the order of the list. */
-const MP_CATS = [
+export const MP_CATS = [
   'Коллекторы и гребёнки',
   'Краны и вентили',
   'Защита от протечек',
@@ -234,7 +263,7 @@ const mpMfrOf = K => (K.tece ? 'TECE' : 'Универсальные');
  * The parts of the catalogue for the constructor: [{ cat, items: [{ kind, prm, label, title, art, mfr, cat }] }] by the categories of MP_CATS (empty ones are left out).
  * The label is the short name without the article and the manufacturer; the full name with the article is in the title, the article is also in `art` (the search looks in all of them).
  */
-function mpCatalog() {
+export function mpCatalog() {
   const K = mpKinds(),
     by = new Map(MP_CATS.map(c => [c, []]));
   for (const k of Object.values(K))
@@ -323,7 +352,7 @@ function mpSeriesOf(i) {
  * The catalogue of the constructor as cards: the sizes of one series (the 2…12 outlets of a collector, the thread of a ball valve, the width of a cabinet) are one card with the list
  * of the sizes. [{ cat, cards: [{ label, cat, variants: [{ kind, prm, label, title, art, mfr }] }] }]; a card of one variant is a part of its own.
  */
-function mpCatalogCards() {
+export function mpCatalogCards() {
   return mpCatalog().map(g => {
     const cards = [],
       by = new Map();
@@ -346,7 +375,7 @@ function mpCatalogCards() {
   });
 }
 /** A new part of a kind with the default parameters; o: { sys, dn, p, r, prm }. */
-function mpNew(kind, o = {}) {
+export function mpNew(kind, o = {}) {
   const K = mpKind(kind);
   const sys = o.sys || 'hvs';
   const dn = o.dn || '3/4″';
@@ -392,7 +421,7 @@ function mpNew(kind, o = {}) {
 }
 let MP_SEQ = 0;
 /** A new part id: unique within the node (time + counter + random). */
-const mpId = () =>
+export const mpId = () =>
   'p' + Date.now().toString(36) + (MP_SEQ++).toString(36) + Math.random().toString(36).slice(2, 4);
 
 /** Length of an inline component along its axis (the elbow radius for the turn fittings, the arm of a connection group), mm. */
@@ -403,7 +432,7 @@ function mpLen(pt) {
   return mfLenS({ k: K.mfk, len: pt.prm.len }, r, pt.prm.sys);
 }
 /** Geometry of a collector bar: { S, F (the ends), ax, od (the outlet direction), pos (the outlets on the axis), op (the outlet ports), tp (the top ports), rb, ro, mg, bw, step, n }. */
-function mpBar(pt) {
+export function mpBar(pt) {
   const pr = pt.prm;
   const rb = MF_DNR[pr.dn] || 16.9,
     ro = MF_DNR[pr.out] || 10.6;
@@ -458,7 +487,7 @@ function mpOutEnd(pt) {
   };
 }
 /** The ports of a part in the node axes: [{ id, p, d (outward direction), thr (thread), pd (pipe diameter), sys, closed }]. */
-function mpPorts(pt) {
+export function mpPorts(pt) {
   const K = mpKind(pt),
     pr = pt.prm,
     cl = new Set(pr.closed || []);
@@ -566,7 +595,7 @@ function mpLinked(c) {
   return s;
 }
 /** The point where a link joins: the position of the port on the part a, or null when a part or a port is missing. */
-function mpPortPos(c, ref) {
+export function mpPortPos(c, ref) {
   const pt = (c.parts || []).find(q => q.id === ref.part);
   const q = pt && mpPorts(pt).find(x => x.id === ref.port);
   return q ? q.p : null;
@@ -708,7 +737,7 @@ function mpPartItems(c, pt, items, lines) {
   }
 }
 /** The layout of a node of version 2, in the shape of the old layout: { c, lines (one per bar), items, conns (external ports), xMin…yMax, outAvg }. */
-function mpLay(e) {
+export function mpLay(e) {
   const c = e.cfg;
   const items = [],
     lines = [];
@@ -825,7 +854,7 @@ function mpOutNo(c, pt) {
  * The external ports of a node: its free (not connected and not blind) ports — the connections to the pipes of the building, to the generated water lines, to
  * the radiators and the floor loops: [{ s (system), d (pipe Ø), x, y, z, n (name), part, port, no (outlet number), fix (assigned fixture id) }].
  */
-function mpExtPorts(e) {
+export function mpExtPorts(e) {
   const c = e.cfg,
     out = [];
   const lk = mpLinked(c);
@@ -851,7 +880,7 @@ function mpExtPorts(e) {
   return out;
 }
 /** The component keys of the node ({k, servo, volt, nc, …}), for the electrical consumers and the power of the node. */
-function mpCompKs(c) {
+export function mpCompKs(c) {
   return (c.parts || [])
     .filter(p => ['comp', 'tee3', 'turn', 'grp'].includes(mpKind(p).fam))
     .map(p => ({ ...p.prm, k: mpKind(p).mfk }));
@@ -859,12 +888,12 @@ function mpCompKs(c) {
 
 /* ---- bill of materials ---- */
 /** The name of a position without the article («…, арт. TECE 713516» → «…»): for the tables of the constructor and of the sheet (the specification keeps the article). */
-const mpNoArt = n =>
+export const mpNoArt = n =>
   String(n)
     .replace(/[,\s·]*(?<![а-яё])арт\.?\s*(?:TECE\s*)?[\w-]+\s*$/i, '')
     .trim();
 /** The bill of materials of a node of version 2: [[name, quantity]] by the parts (TECE articles for the TECE parts, the pipes in metres, the fittings in pieces). */
-function mpSpec(e) {
+export function mpSpec(e) {
   const c = e.cfg,
     m = new Map();
   const add = (n, q = 1) => m.set(n, (m.get(n) || 0) + q);
@@ -979,7 +1008,7 @@ function mpSpec(e) {
 
 /* ---- checks ---- */
 /** Box of a cabinet part in the node axes: { x0, x1, z0, z1, d } or null without a record. */
-function mpCabBox(pt) {
+export function mpCabBox(pt) {
   const r = mpRec(pt);
   if (!r || !r.meta) return null;
   return {
@@ -995,7 +1024,7 @@ function mpCabBox(pt) {
  * Checks of the assembly of a node of version 2: an open port without a plug, a thread / DN that does not match in a link, a link whose ports do not meet,
  * a bar or an outlet outside the cabinet. Returns [{ sev ('warn' | 'info'), msg, part }]. The intersections of the parts are in mfClash.
  */
-function mpChecks(e) {
+export function mpChecks(e) {
   const c = e.cfg,
     out = [];
   const parts = c.parts || [];
@@ -1071,7 +1100,7 @@ function mpChecks(e) {
   return out;
 }
 /** The intersections of the parts of a node of version 2 (the parts joined by a link and the pipes of the user are not counted), in the form of mfClash: [{ a, b, msg }]. */
-function mpClash(e) {
+export function mpClash(e) {
   const c = e.cfg,
     out = [];
   const bx = mfBoxes(e);
@@ -1125,7 +1154,7 @@ function mpClash(e) {
   return out;
 }
 /** The checks of a node of version 2 for the project check rule: [{ sev, msg }] (empty for a node of the old format). */
-function mfNodeChecks(e) {
+export function mfNodeChecks(e) {
   return e.cfg && e.cfg.v === 2 ? mpChecks(e) : [];
 }
 

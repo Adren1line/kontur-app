@@ -1,3 +1,24 @@
+import { wallsFootprint } from './floors.js';
+import { stairDrawUpper } from '../stairs/stairs.js';
+import { wallInfo } from '../walls/walls.js';
+import { commandsState, endCmd } from '../../commands/commands.js';
+import { defineTools } from '../../commands/tools.js';
+import { esc } from '../../uikit/dom.js';
+import { log } from '../../uikit/messages.js';
+import { openWindow } from '../../uikit/window.js';
+import { dirty, hexA, pathPoly } from '../../view2d/render.js';
+import { viewRotSync } from '../../view2d/viewport.js';
+import { build3, disposeObj, key3, sync3D } from '../../view3d/build.js';
+import { isNetEnt } from '../../view3d/network-view.js';
+import { V3 } from '../../view3d/scene.js';
+import { S, documentState, ensureLayer, layerOf } from '../../../core/document.js';
+import { $, C, cin, ctx } from '../../../core/env.js';
+import { P, fmt } from '../../../core/geom.js';
+import { afterRestore, changed, pushUndo } from '../../../core/history.js';
+import { entsPush, entsSet, newId, selAssign, selClear, selSet } from '../../../core/model-api.js';
+import { saveUI, themeState } from '../../../ui/theme.js';
+import { hideMenus, placePop } from '../../../ui/toolbar.js';
+
 /**
  * blocks/building/slabs/levels.js
  *
@@ -21,7 +42,7 @@
 /* levels (этажи). The model of the current level lives in S.ents (all tools work as before);
    other levels are kept in S.x.lv.ents[id] and are swapped in on switch. 3D shows all levels stacked by elevation.
    level: {id, n, z: отметка ±0.000 этажа (чистый пол) в проекте, h: высота этажа (пол–пол), top: отметка верха плиты от ±0.000, slab: толщина плиты} */
-function LV() {
+export function LV() {
   const x = S.x;
   if (!x.lv || !x.lv.list || !x.lv.list.length)
     x.lv = {
@@ -34,12 +55,12 @@ function LV() {
   return x.lv;
 }
 /** The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs). */
-function lvCur() {
+export function lvCur() {
   const L = LV();
   const id = WLV != null ? WLV : L.cur;
   return L.list.find(l => l.id === id) || L.list[0];
 }
-function lvById(id) {
+export function lvById(id) {
   return LV().list.find(l => l.id === id);
 }
 function lvSorted() {
@@ -47,7 +68,7 @@ function lvSorted() {
     .list.slice()
     .sort((a, b) => a.z - b.z);
 }
-function lvBelow(lv) {
+export function lvBelow(lv) {
   const s = lvSorted();
   const i = s.findIndex(l => l.id === lv.id);
   return i > 0 ? s[i - 1] : null;
@@ -60,10 +81,10 @@ function lvEnts(id) {
   return id === L.cur ? S.ents : L.ents[id] || (L.ents[id] = []);
 }
 // run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around)
-var WLV = null,
+export var WLV = null,
   WLVKEEP = null;
 /** Runs fn with the entities of level id as the current ones (no history, no events). */
-function withLevel(id, fn) {
+export function withLevel(id, fn) {
   const L = LV();
   if (id === L.cur) return fn();
   const keep = S.ents,
@@ -86,7 +107,7 @@ function withLevel(id, fn) {
   }
 }
 /** Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in the other level, so the project file does not depend on which views were opened. */
-function withLevelView(id, fn) {
+export function withLevelView(id, fn) {
   const L = LV();
   const arr = id === L.cur ? null : L.ents[id];
   const before = arr && arr.length ? JSON.stringify(arr) : null;
@@ -97,11 +118,11 @@ function withLevelView(id, fn) {
   }
 }
 /** Mutable state of this module that other modules read or change. */
-const levelsState = {
+export const levelsState = {
   LVGEN: 0,
   LVU: null
 };
-function switchLevel(id, quiet) {
+export function switchLevel(id, quiet) {
   const L = LV();
   if (id === L.cur || !lvById(id)) return;
   if (commandsState.cmd) endCmd(true);
@@ -117,7 +138,7 @@ function switchLevel(id, quiet) {
   lvBtn();
   if (!quiet) log(`Этаж: ${lvCur().n} (отметка ${lvMark(lvCur().z)})`);
 }
-function lvMark(z) {
+export function lvMark(z) {
   return (z >= 0 ? '+' : '−') + (Math.abs(z) / 1000).toFixed(3).replace('.', ',');
 }
 function addLevel(o = {}) {
@@ -190,7 +211,7 @@ function delLevel(id) {
 function eachLevel(fn) {
   for (const lv of lvSorted()) fn(lv, lvEnts(lv.id), lv.id === LV().cur);
 }
-function allEnts() {
+export function allEnts() {
   const out = [];
   eachLevel((lv, a) => out.push(...a));
   return out;
@@ -211,11 +232,11 @@ function lvShow3(lv) {
   return m === 'all' || (m === 'cur' ? lv.id === c.id : lv.z <= c.z + 1);
 }
 /** An element of another level by id (for the 3D of other levels). */
-function lvEntById(lvId, id) {
+export function lvEntById(lvId, id) {
   const a = LV().ents[lvId];
   return a ? a.find(e => e.id === id) : null;
 }
-function sync3DLevels(seen) {
+export function sync3DLevels(seen) {
   if (!S.x.lv) return;
   const L = LV(),
     cur = lvCur();
@@ -290,7 +311,7 @@ function lvUnderlay() {
   levelsState.LVU = U;
   return U;
 }
-function drawLvUnderlay() {
+export function drawLvUnderlay() {
   const U = lvUnderlay();
   if (!U) return;
   ctx.save();
@@ -304,7 +325,7 @@ function drawLvUnderlay() {
   ctx.setLineDash([]);
   ctx.restore();
 }
-function drawLvOverlay() {
+export function drawLvOverlay() {
   const U = lvUnderlay();
   if (!U || !U.stairs.length || typeof stairDrawUpper !== 'function') return;
   for (const s of U.stairs) stairDrawUpper(s);
@@ -385,7 +406,7 @@ function lvMenu(btn) {
   placePop(m, r.left, r.top - 8 - m.offsetHeight);
 }
 /** Opens the «Этажи» window (id lvlsdlg — «Раскладка» of the finishes block owns lvdlg): the table of floors with marks, heights and slab; «+ Этаж» adds one. */
-function openLevels() {
+export function openLevels() {
   openWindow({
     id: 'lvlsdlg',
     title: 'Этажи',
@@ -450,7 +471,7 @@ function renderLevels() {
   );
 }
 /* multi-level spec: concatenate levels (wall joins stay within their level) */
-function specAllLevels(fn) {
+export function specAllLevels(fn) {
   if (!lvMulti() || themeState.UI.specLv === 'cur') return fn();
   const L = LV();
   const keep = S.ents;
@@ -502,7 +523,7 @@ function stepLevel(dir) {
   else log('Это нижний этаж');
 }
 /** Floor switcher in the header (▼ name ▲) and PgUp / PgDn. Called once by app/boot.js. */
-function initLevels() {
+export function initLevels() {
   const dn = $('#lvDn'),
     up = $('#lvUp'),
     nm = $('#lvName');

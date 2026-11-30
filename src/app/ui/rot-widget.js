@@ -1,3 +1,11 @@
+import { viewAng } from '../blocks/view2d/viewport.js';
+import { sceneState } from '../blocks/view3d/scene.js';
+import { winRotGet } from '../blocks/views/sheet-win.js';
+import { docView } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { fmt } from '../core/geom.js';
+import { curAngle, degOf, setScreenAngle, startRotLine } from './screen-rotate.js';
+
 /**
  * ui/rot-widget.js
  *
@@ -107,7 +115,7 @@ function rwEditValue() {
   inp.addEventListener('blur', () => end(false));
 }
 /** Builds the widget once and starts its refresh. */
-function initRotWidget() {
+export function initRotWidget() {
   const app = $('#app');
   if (!app || $('#rotw')) return;
   rwRoot = document.createElement('div');

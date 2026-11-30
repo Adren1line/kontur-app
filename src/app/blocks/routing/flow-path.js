@@ -1,3 +1,5 @@
+import { documentState, uiHooks } from '../../core/document.js';
+
 /**
  * blocks/routing/flow-path
  *
@@ -19,7 +21,7 @@
 /** Registry of the flow tracers by element type: `flowProvider('pipe', e => FlowPath | null)`. */
 const FLOW_PROV = new Map();
 /** Registers the tracer of the element type `type`: a function (element) → FlowPath or null (the element has no flow). */
-function flowProvider(type, fn) {
+export function flowProvider(type, fn) {
   FLOW_PROV.set(type, fn);
 }
 /** True when the element type has a flow tracer (a pipe, a cable route). */
@@ -27,7 +29,7 @@ const hasFlow = e => !!e && FLOW_PROV.has(e.type);
 
 const memo = { ver: -1, key: '', map: new Map() };
 /** Flow path of the element (the whole line it belongs to, oriented), or null; kept per document version (C6). */
-function flowPathOf(e) {
+export function flowPathOf(e) {
   if (!e || !FLOW_PROV.has(e.type)) return null;
   const key = String(documentState.docVer);
   if (memo.key !== key) {
@@ -49,7 +51,7 @@ uiHooks.flowPathOf = flowPathOf;
 /** Distance between two [x, y, …] points in the plan (mm). */
 const d2 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /** Length of a polyline of [x, y, z] points in the plan (mm). */
-function flowPlen(pts) {
+export function flowPlen(pts) {
   let s = 0;
   for (let i = 1; i < pts.length; i++) s += d2(pts[i - 1], pts[i]);
   return s;
@@ -94,7 +96,7 @@ function subLine(pts, s0, s1) {
  * Returns { runs: [{ id, pts, from, to, known }], nodes: Map(key → { key, p, deg, root, leaf }), roots: [keys], leaves: [keys],
  * lineIds: [ids], noRoot }. A run is a line piece between two nodes (a line is cut at the branches that join it in the middle).
  */
-function flowSolve(lines, opt) {
+export function flowSolve(lines, opt) {
   const tol = opt.tol || 40;
   const nodes = new Map();
   let jn = 0;

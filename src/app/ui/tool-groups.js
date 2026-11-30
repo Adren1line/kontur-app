@@ -1,3 +1,13 @@
+import { CMDS, mkInsert, startCmd } from '../blocks/commands/commands.js';
+import { mkPipe } from '../blocks/commands/element-commands.js';
+import { ARCM, mkArc } from '../blocks/drafting/arcs.js';
+import { mkPolygon } from '../blocks/drafting/draw-commands.js';
+import { arrayPopup, mkArray } from '../blocks/drafting/modify.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { $, cin } from '../core/env.js';
+import { TOOL_SVG, hideMenus, placePop, syncTools } from './toolbar.js';
+import { TLBL, TT } from './workspaces.js';
+
 /**
  * ui/tool-groups.js
  *
@@ -11,7 +21,7 @@
 
 
 /* split-button tool groups (AutoCAD-style flyouts) + repeat of the last tool with its settings */
-const GRP = {
+export const GRP = {
   pline: { n: 'Полилинии и сплайны', m: ['pline', 'spline'] },
   rect: { n: 'Прямоугольник и многоугольник', m: ['rect', 'polygon'] },
   circle: { n: 'Круг и эллипс', m: ['circle', 'ellipse'] },
@@ -61,7 +71,7 @@ let GRPLAST = {};
 try {
   GRPLAST = JSON.parse(localStorage.getItem('kontur.grp') || '{}') || {};
 } catch (_) {}
-const GRPL = {
+export const GRPL = {
   dim: ['Линейный', 'РЗМЛИН / DIM'],
   dimal: ['Параллельный', 'РЗМПАРАЛ / DAL'],
   dimang: ['Угловой', 'РЗМУГЛОВОЙ / DAN'],
@@ -154,7 +164,7 @@ function grpMenu(btn, gid) {
   const r = btn.getBoundingClientRect();
   placePop(m, r.right + 6, r.top);
 }
-function grpBtn(gid) {
+export function grpBtn(gid) {
   const b = document.createElement('button');
   b.className = 'tool grp fly';
   b.dataset.g = gid;
@@ -198,7 +208,7 @@ function grpBtn(gid) {
   return b;
 }
 /* repeat the last tool with the same settings (Space / Enter on an empty command line) */
-let LASTRUN = null;
+export let LASTRUN = null;
 const REPEAT = {
   polygon: () => {
     mkPolygon.skip = true;
@@ -212,7 +222,7 @@ const REPEAT = {
     if (mkInsert.last != null) startCmd('insert', mkInsert(mkInsert.last));
   }
 };
-function noteRun(name, inst) {
+export function noteRun(name, inst) {
   if (name === 'insert' && inst) {
     LASTRUN = REPEAT.insert;
     return;

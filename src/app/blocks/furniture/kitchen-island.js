@@ -1,3 +1,35 @@
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { kw, placeOnWall } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { kitFurnUnits, openFurnDraw } from './furniture-drawings.js';
+import {
+  KM,
+  kitBuild,
+  kitDefaults,
+  kitDraw,
+  kitHardware,
+  kitHooks,
+  kitLayout,
+  kitTopHoles,
+  kitXF,
+  openKitchen,
+} from './kitchen.js';
+import { LP, devF } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups, xRows } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { C, D2R, TAU, ctx } from '../../core/env.js';
+import { P, add, dist, fmt, inPoly, mul, nrm, polyArea, segPt, sub } from '../../core/geom.js';
+import { addEnt, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { query, queryAny } from '../../core/query.js';
+import { slabCut, slabXY } from '../../core/solids.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/furniture/kitchen-island
  *

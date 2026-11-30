@@ -10,7 +10,7 @@ const INFLATE_MAX = 200 * 1024 * 1024;
  * Unpacks u8 ('deflate-raw' by default) by streaming: throws when the output passes `max` or the declared length `want`
  * (when given, the output must also end exactly at it). Returns a Uint8Array.
  */
-async function inflateLimited(u8, want, max = INFLATE_MAX, format = 'deflate-raw') {
+export async function inflateLimited(u8, want, max = INFLATE_MAX, format = 'deflate-raw') {
   if (typeof DecompressionStream !== 'function') throw new Error('В этом браузере нет распаковки');
   const lim = want != null && want >= 0 ? Math.min(max, want) : max;
   const rd = new Blob([u8]).stream().pipeThrough(new DecompressionStream(format)).getReader();

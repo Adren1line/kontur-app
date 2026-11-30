@@ -44,7 +44,7 @@ const ACI_RGB = (() => {
 })();
 
 /** Parses a CSS colour (#rgb, #rrggbb, rgb(), rgba()) → {r,g,b,a} or null. */
-function cssColor(s) {
+export function cssColor(s) {
   if (typeof s !== 'string') return null;
   s = s.trim();
   let m = s.match(/^#([0-9a-f]{3})$/i);
@@ -65,7 +65,7 @@ function cssColor(s) {
   return null;
 }
 /** Nearest ACI (1…255) to an RGB colour; black and white both map to 7 (it flips with the background). */
-function aciOf(c) {
+export function aciOf(c) {
   if (typeof c === 'string') c = cssColor(c);
   if (!c) return 7;
   const { r, g, b } = c;
@@ -86,7 +86,7 @@ function aciOf(c) {
   return best;
 }
 /** '#rrggbb' of an ACI colour (7 → black, as on paper). */
-function aciHex(i) {
+export function aciHex(i) {
   const c = ACI_RGB[i] || ACI_RGB[7];
   if (i === 7) return '#000000';
   return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
@@ -95,7 +95,7 @@ function aciHex(i) {
 /* ---------- lineweights ---------- */
 const LW_ENUM = [0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211];
 /** Pen in mm → nearest standard lineweight in 1/100 mm. */
-function lwOf(mm) {
+export function lwOf(mm) {
   if (!(mm > 0)) return -3;
   const v = mm * 100;
   let best = 25,
@@ -121,7 +121,7 @@ function cadName(s, def = '0') {
 }
 
 /* ---------- document ---------- */
-function cadNew(o = {}) {
+export function cadNew(o = {}) {
   const cad = {
     layers: new Map(),
     ltypes: new Map(),
@@ -135,7 +135,7 @@ function cadNew(o = {}) {
   return cad;
 }
 /** Adds (or returns) a layer. color — ACI or CSS colour. */
-function cadLayer(cad, name, o = {}) {
+export function cadLayer(cad, name, o = {}) {
   name = cadName(name);
   let L = cad.layers.get(name.toUpperCase());
   if (!L) {
@@ -146,7 +146,7 @@ function cadLayer(cad, name, o = {}) {
   return L;
 }
 /** Linetype from a dash pattern in mm ([dash, gap, dash, gap…]) → its name (shared by equal patterns). */
-function cadLtype(cad, pat, desc) {
+export function cadLtype(cad, pat, desc) {
   if (!pat || pat.length < 2) return 'ByLayer';
   const q = pat.map(v => Math.max(0.01, Math.round(Math.abs(v) * 100) / 100));
   if (q.length % 2) q.push(...q);
@@ -171,7 +171,7 @@ const extAdd = (cad, x, y) => {
   if (y > E.y1) E.y1 = y;
 };
 /** Points of an entity (for extents and bounding boxes). */
-function cadEntPts(e) {
+export function cadEntPts(e) {
   switch (e.t) {
     case 'line':
       return [e.a, e.b];
@@ -201,7 +201,7 @@ const finiteEnt = e => {
   return cadEntPts(e).every(p => p && Math.abs(p[0]) < 1e12 && Math.abs(p[1]) < 1e12);
 };
 /** Adds an entity to model space (or to a block: cadAdd(cad, e, blockName)). Non-finite geometry is dropped. */
-function cadAdd(cad, e, block) {
+export function cadAdd(cad, e, block) {
   if (!finiteEnt(e)) return null;
   e.layer = e.layer ? cadLayer(cad, e.layer).name : '0';
   if (block) {
@@ -219,7 +219,7 @@ function cadBlock(cad, name, base = [0, 0]) {
   return name;
 }
 /** Moves every model-space entity by (dx, dy). */
-function cadShift(cad, dx, dy) {
+export function cadShift(cad, dx, dy) {
   const mv = p => {
     p[0] += dx;
     p[1] += dy;
@@ -255,7 +255,7 @@ function cadShift(cad, dx, dy) {
   if (E.x0 <= E.x1) Object.assign(E, { x0: E.x0 + dx, x1: E.x1 + dx, y0: E.y0 + dy, y1: E.y1 + dy });
 }
 /** Copies all entities, layers, linetypes and blocks of `src` into `dst`, shifted by (dx, dy). */
-function cadMerge(dst, src, dx = 0, dy = 0) {
+export function cadMerge(dst, src, dx = 0, dy = 0) {
   for (const L of src.layers.values()) cadLayer(dst, L.name, L);
   for (const [k, t] of src.ltypes) if (!dst.ltypes.has(k)) dst.ltypes.set(k, t);
   for (const [k, b] of src.blocks) if (!dst.blocks.has(k)) dst.blocks.set(k, b);
@@ -265,7 +265,7 @@ function cadMerge(dst, src, dx = 0, dy = 0) {
 
 /* ---------- text encoding ---------- */
 /** ASCII-only text for DXF/DWG: non-ASCII characters as \U+XXXX (read by every AutoCAD version). */
-function cadAscii(s) {
+export function cadAscii(s) {
   let o = '';
   for (const ch of String(s ?? '')) {
     const c = ch.codePointAt(0);
@@ -276,7 +276,7 @@ function cadAscii(s) {
   return o;
 }
 /** Decodes \U+XXXX and \M+NXXXX escapes, %%c/%%d/%%p and the MTEXT formatting codes to plain text. */
-function cadUnescape(s, mtext) {
+export function cadUnescape(s, mtext) {
   s = String(s ?? '')
     .replace(/\\U\+([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
     .replace(/%%[cC]/g, 'Ø')
@@ -296,7 +296,7 @@ function cadUnescape(s, mtext) {
 }
 
 /** Windows-1251 bytes (for 8-bit DWG strings); characters outside the code page come out as \U+XXXX. */
-function cp1251(s) {
+export function cp1251(s) {
   const out = [];
   for (const ch of String(s ?? '')) {
     const c = ch.codePointAt(0);
@@ -353,7 +353,7 @@ const CP1251_X = {
   0x201a: 0x82
 };
 /** Decodes Windows-1251 bytes. */
-function un1251(bytes) {
+export function un1251(bytes) {
   const rev = {};
   for (const [k, v] of Object.entries(CP1251_X)) rev[v] = +k;
   let s = '';
@@ -369,7 +369,7 @@ function un1251(bytes) {
 }
 
 /** Ø/°/± in AutoCAD notation for TEXT. */
-const cadSym = s =>
+export const cadSym = s =>
   String(s ?? '')
     .replace(/Ø|⌀/g, '%%c')
     .replace(/°/g, '%%d')

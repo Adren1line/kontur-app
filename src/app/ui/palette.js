@@ -1,3 +1,7 @@
+import { esc } from '../blocks/uikit/dom.js';
+import { S } from '../core/document.js';
+import { $ } from '../core/env.js';
+
 /**
  * ui/palette.js
  *
@@ -175,7 +179,7 @@ function lab(h) {
 const dE = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 let PAL_LAB = null;
 /** The palette entry of a colour: exact match → {kind, ...}; otherwise the nearest RAL with exact:false. */
-function palInfo(hex) {
+export function palInfo(hex) {
   if (!hex || typeof hex !== 'string' || !/^#[0-9a-f]{6}$/i.test(hex)) return null;
   const h = hex.toLowerCase();
   const m = PAL_MET.find(x => x[2] === h);
@@ -197,7 +201,7 @@ function palInfo(hex) {
   return { kind: 'ral', ral: n[0], name: n[1], ncs: n[3], hex: h, exact: false, dE: Math.round(bd * 10) / 10 };
 }
 /** «RAL 9016 Транспортный белый · NCS S 0500-N» — or the metal name; «≈» when the colour is not from the palette. */
-function palLabel(hex, short) {
+export function palLabel(hex, short) {
   const I = palInfo(hex);
   if (!I) return '';
   if (I.kind === 'metal') return I.name;
@@ -276,7 +280,7 @@ function palOpen(inp) {
   p.style.top = (below + hgt < innerHeight ? below : Math.max(8, r.top - hgt - 6)) + 'px';
 }
 /** Wires the palette to every colour field of the page. Called once by app/boot.js. */
-function initPalette() {
+export function initPalette() {
   document.addEventListener(
     'click',
     ev => {
@@ -301,7 +305,7 @@ function initPalette() {
   });
 }
 /** Colours used in the project: hex → [elements]; scans the element, its cfg and their nested objects. */
-function palUsed(ents) {
+export function palUsed(ents) {
   const M = new Map();
   const walk = (o, e, d) => {
     if (!o || d > 3) return;

@@ -1,3 +1,32 @@
+import { roomAt } from '../building/slabs/floors.js';
+import { byId } from '../building/walls/walls.js';
+import { kw, startCmd } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { ceilAt, lcEdit, lcOf } from './lights.js';
+import { pendDrop } from './pendants.js';
+import { TMK, tmodPos, trackZ } from './tracks.js';
+import { isLight } from './wiring.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups, xRows } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { setView } from '../view3d/build.js';
+import { sceneState } from '../view3d/scene.js';
+import { S, documentState, ensureLayer, layerOn, view, visible } from '../../core/document.js';
+import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
+import { $, C, TFONT, cin, ctx } from '../../core/env.js';
+import { P, clamp, dist, fmt, inPoly, polyArea, polyCentroid, segPt } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { entsSet, selDel } from '../../core/model-api.js';
+import { XT } from '../../core/xt.js';
+import { openObj } from '../../ui/object-dialog.js';
+import { updateProps } from '../../ui/properties.js';
+import { selectAndShow } from '../../ui/side-panel.js';
+import { hideMenus, placePop } from '../../ui/toolbar.js';
+import { setWS } from '../../ui/workspaces.js';
+
 /**
  * blocks/electrical/photometry
  *
@@ -151,7 +180,7 @@ function iesOf(id) {
   return d;
 }
 /** Stores an IES file in the project library (S.x.ies) and returns its id. */
-function addIES(name, text) {
+export function addIES(name, text) {
   const d = parseIES(text); // throws on a bad file
   S.x.ies = S.x.ies || {};
   let h = 0;
@@ -233,7 +262,7 @@ function Edirect(srcs, x, y, h) {
 }
 
 /* ---------- calculation zone ---------- */
-function lcalcDefaults() {
+export function lcalcDefaults() {
   return { room: 'living', h: null, step: 0, kz: 1.4, rc: 0.7, rw: 0.5, rf: 0.2, refl: true, show: true };
 }
 const LCC = new Map();
@@ -254,7 +283,7 @@ function lcalcStep(asked, w, h) {
   return { step, note };
 }
 /** Calculation of a zone: grid of maintained illuminance and the statistics. Cached by document version. */
-function lcalcRun(e) {
+export function lcalcRun(e) {
   const key = documentState.docVer + JSON.stringify([e.pts, e.room, e.h, e.step, e.kz, e.rc, e.rw, e.rf, e.refl]);
   const c = LCC.get(e.id);
   if (c && c.key === key) return c.r;
@@ -450,7 +479,7 @@ function legendHTML(En) {
   const st = [0, 0.5, 1, 1.5, 2].map(k => Math.round(k * En));
   return `<dt></dt><dd><div style="height:10px;border-radius:3px;background:linear-gradient(90deg,${[0, 0.25, 0.5, 0.75, 1].map(t => heatCol(t * 2 * En, En, 1)).join(',')})"></div><div style="display:flex;justify-content:space-between;font-size:10px">${st.map(v => `<span>${v}</span>`).join('')}</div></dd>`;
 }
-function lcalcChecks(e) {
+export function lcalcChecks(e) {
   const R = lcalcRun(e);
   const note = R.stepNote ? [['info', R.stepNote]] : [];
   if (!R.srcs) return [['warn', 'В зоне светорасчёта нет светильников.'], ...note];
@@ -463,7 +492,7 @@ function lcalcChecks(e) {
 }
 
 /* ---------- light panel: photometry rows ---------- */
-function photometryRows(e) {
+export function photometryRows(e) {
   const lc = lcOf(e);
   const lib = Object.entries(S.x.ies || {});
   const ph = photOf(e);
@@ -665,7 +694,7 @@ function pickIES(lights) {
   inp.click();
 }
 /** Wires the «Загрузить IES…» buttons of the light panel. Called once by app/boot.js. */
-function initPhotometry() {
+export function initPhotometry() {
   $('#bLC').onclick = ev => lcalcMenu(ev.currentTarget);
   document.addEventListener('click', ev => {
     const b = ev.target.closest && ev.target.closest('[data-ies-load]');

@@ -1,3 +1,15 @@
+import { ceilFrameEdges } from '../building/slabs/ceilings.js';
+import { wallInfo } from '../building/walls/walls.js';
+import { checkRule } from '../checks/validation.js';
+import { nicheTop } from './ceiling-edges.js';
+import { zoneCalc } from './finishing.js';
+import { mirrorChecks } from './mirrors.js';
+import { isTileK, tileLayout } from './tiles.js';
+import { visible } from '../../core/document.js';
+import { add, fmt, mul } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/finishes/checks-finishes
  *

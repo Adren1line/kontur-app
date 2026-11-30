@@ -1,3 +1,6 @@
+import { cadAscii, cadSym } from './cad-doc.js';
+import { cadGraph, hx } from './cad-graph.js';
+
 /**
  * io/dxf-write.js
  *
@@ -9,7 +12,7 @@
 
 
 /** Neutral CAD document → DXF text. */
-function writeDXF(cad) {
+export function writeDXF(cad) {
   const G = cadGraph(cad);
   const { H } = G;
   const o = [];

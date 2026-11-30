@@ -1,3 +1,46 @@
+import { byId } from '../building/walls/walls.js';
+import { skinFit, skinGet, skinPut } from '../catalog/skins.js';
+import { placeOnWall, selEnts } from '../commands/commands.js';
+import { mkFix } from '../commands/element-commands.js';
+import { defBlk } from '../electrical/device-series.js';
+import { DEF_MODS } from '../electrical/devices.js';
+import { FIXK } from './fixtures.js';
+import { v3dot, v3mul, v3sub } from './manifold-3d.js';
+import { mpClash, mpCompKs, mpExtPorts, mpLay, mpNoArt, mpSpec } from './manifold-parts.js';
+import { mpPanel, mpSchemeTab, mpSvg } from './manifold-scheme.js';
+import {
+  mfCabFit,
+  mfCovRec,
+  mfGrpGeo,
+  mfGrpRec,
+  mfModelsKey,
+  mfPutCab,
+  mfPutCabPart,
+  mfPutEnds,
+  mfPutGrp,
+  mfPutMod,
+  mfPutRec,
+  mfSplPitch,
+  mfSplReach,
+  mfSplRec,
+} from './manifold-tece.js';
+import { cross3, norm3 } from './mixers.js';
+import { PSYS, portsOf } from './pipes.js';
+import { sanInfoHTML } from './sanitary-lib.js';
+import { DEVK, FAMS, LP } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { S, ensureLayer, visible } from '../../core/document.js';
+import { $, D2R, TAU } from '../../core/env.js';
+import { clamp, dist } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { sanPipe } from '../../core/loft.js';
+import { MB, segQ } from '../../core/mesh.js';
+import { queryFirst } from '../../core/query.js';
+import { run } from '../../ui/menubar.js';
+import { openMEP, renderMEP } from '../../ui/mep-dialog.js';
+import { selectAndShow } from '../../ui/side-panel.js';
+
 /**
  * blocks/plumbing/manifold
  *
@@ -32,7 +75,7 @@
    chains of real components on inlets and outlets, plumber or owner-friendly
    valves, auto-build from fixtures, 3D block with connection points */
 // L — length along the pipe, мм (ориентировочно); cat — group in the palette
-const MFC = {
+export const MFC = {
   ball: { n: 'Кран шаровой (рычаг)', cat: 'Краны', L: 70, col: '#c9a640' },
   ballbf: { n: 'Кран шаровой (бабочка)', cat: 'Краны', L: 60, col: '#c9a640' },
   ballam: { n: 'Кран шаровой с американкой', cat: 'Краны', L: 90, col: '#c9a640' },
@@ -124,12 +167,12 @@ function mfTailRoute(E, dE, S, ax, bend) {
     return Math.hypot(...c) > 1e-3 * (Math.hypot(...u) * Math.hypot(...w) || 1);
   });
 }
-const MFT = {
+export const MFT = {
   water: 'Водоснабжение (ХВС / ГВС)',
   heat: 'Отопление (подача / обратка)',
   ufh: 'Тёплый пол (гребёнка со смесительным узлом)'
 };
-const MF_DN = ['1/2″', '3/4″', '1″', '1 1/4″'];
+export const MF_DN = ['1/2″', '3/4″', '1″', '1 1/4″'];
 const mfId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const mfc = (k, p) => ({ id: mfId(), k, ...(p || {}) });
 function mfOutChain(type, sys, mode, label, p) {
@@ -179,7 +222,7 @@ function mfInChain(type, sys, mode, p) {
 const MF_CAB_DY = 32,
   MF_CAB_STAG = 67;
 /** The default configuration (version 1, lines of chains) of a node of the type (water / heat / ufh) and the mode (plumber / owner). */
-function mfDefault(type, mode) {
+export function mfDefault(type, mode) {
   mode = mode || 'plumber';
   const sys = type === 'water' ? ['hvs', 'gvs'] : ['ot', 'otr'];
   const n = type === 'ufh' ? 5 : 4;
@@ -210,7 +253,7 @@ function mfDefault(type, mode) {
   };
 }
 // one outlet per consumer port (radial layout)
-function mfAutoWater(e) {
+export function mfAutoWater(e) {
   const c = e.cfg;
   const outs = { hvs: [], gvs: [] };
   for (const f of S.ents) {
@@ -259,7 +302,7 @@ MFC.tvbal = {
   col: '#c7ccd2',
   top: true
 };
-const MFP = {
+export const MFP = {
   water: {
     basic: { n: 'Базовый: шаровые краны на выходах' },
     flag: { n: 'Краны с цветными флажками и бирками' },
@@ -277,7 +320,7 @@ const MFP = {
     smart: { n: 'Умный дом: расходомеры + приводы на обратке, контроллер зон', power: true }
   }
 };
-const MFCTRL = {
+export const MFCTRL = {
   none: 'нет',
   wc: 'Коммутационный модуль (проводные термостаты)',
   smart: 'Контроллер умного дома (Wi-Fi / Zigbee)',
@@ -313,7 +356,7 @@ function mfApplyPreset(e, key) {
  * Old-format configuration of a template: the node of a type with the chains of a mode and a version (preset), without
  * touching the document (no socket is added). The parts of a v2 node are laid out from it.
  */
-function mfTemplateCfg(type, mode, preset) {
+export function mfTemplateCfg(type, mode, preset) {
   const c = mfDefault(type, mode);
   const p = preset && MFP[type][preset] ? preset : mfPresetOf(c);
   c.preset = p;
@@ -325,7 +368,7 @@ function mfTemplateCfg(type, mode, preset) {
   return c;
 }
 /** The fixture id assigned to the outlet number k (1-based) of the line of the system sys, or undefined: for the water generator. */
-function mfOutFix(m, sys, k) {
+export function mfOutFix(m, sys, k) {
   const c = m.cfg;
   if (c && c.v === 2) {
     const q = mpExtPorts(m).find(x => x.s === sys && x.no === k);
@@ -335,7 +378,7 @@ function mfOutFix(m, sys, k) {
   return L && L.outs[k - 1] && L.outs[k - 1].fix;
 }
 // electrical consumers of the node (typical ratings; check the chosen models)
-function mfPower(e) {
+export function mfPower(e) {
   const c = mfCfg(e),
     list = [];
   let W = 0;
@@ -364,14 +407,14 @@ function mfPower(e) {
   if (ct) add(MFCTRL[ct], 5);
   return { W, list, need: W > 0, v24: Object.keys(sv).some(k => k.startsWith('24')) };
 }
-function mfSock(e) {
+export function mfSock(e) {
   return queryFirst(
     'dev',
     d => DEVK[d.kind] && DEVK[d.kind].f === 'socket' && !DEVK[d.kind].weak && visible(d) && dist(d.p, e.p) < 1500
   );
 }
 /** Adds the 230 V socket next to the node when its parts need power and no socket is near yet; returns the new socket or undefined. */
-function mfEnsureSocket(e) {
+export function mfEnsureSocket(e) {
   return mfPower(e).W > 0 && !mfSock(e) ? mfAddSocket(e) : undefined;
 }
 function mfAddSocket(e) {
@@ -397,16 +440,16 @@ function mfAddSocket(e) {
   log('Добавлена розетка 230 В рядом с коллекторным узлом');
   return s;
 }
-function mfPowerHTML(e) {
+export function mfPowerHTML(e) {
   const P = mfPower(e);
   if (!P.need) return '<span class="hint">Электрических потребителей в узле нет — розетка не нужна.</span>';
   const s = mfSock(e);
   return `<span>Питание 230 В: ≈${P.W} Вт (${P.list.map(([n, q]) => `${esc(n)}${q > 1 ? ' ×' + q : ''}`).join(', ')})${P.v24 ? ' · приводы 24 В — через контроллер/трансформатор' : ''}. </span>${s ? '<span class="ok">Розетка рядом есть ✓</span>' : '<span class="bad">Розетки рядом нет.</span> <button class="btn" data-mfsock="1">Добавить розетку рядом</button>'}`;
 }
 /** Type of a collector node whose bars are underfloor-heating combs. */
-const MF_UFH = 'ufh';
+export const MF_UFH = 'ufh';
 /** Mutable state of this module that other modules read or change; render / show are the window hooks set by initManifold (redraw of the window, select and show in the scene). */
-const manifoldState = {
+export const manifoldState = {
   MFSEL: null,
   MFNODE: null,
   render: () => {},
@@ -414,7 +457,7 @@ const manifoldState = {
   /** Puts the isometric sheet of the node id (mode 'asm' or 'exp') into the project: set by the shell (the sheets belong to the views block). */
   toSheet: () => {}
 };
-function mfCfg(e) {
+export function mfCfg(e) {
   if (e.cfg && e.cfg.v === 2) return e.cfg;
   if (!e.cfg || !e.cfg.lines) e.cfg = mfDefault((e.cfg && e.cfg.type) || 'water');
   for (const L of e.cfg.lines) if (!L.id) L.id = mfId();
@@ -440,7 +483,7 @@ function mfNewLine(c, sys) {
     }))
   };
 }
-const MF_LSYS = () =>
+export const MF_LSYS = () =>
   Object.entries(PSYS)
     .filter(([k, v]) => v.kind !== 'sewer')
     .map(([k, v]) => [k, `${v.n} · ${v.full}`]);
@@ -470,7 +513,7 @@ function mfMirror(e) {
   }
   for (const p of c.pipes || []) p.pts = p.pts.map(q => [-q[0], q[1], q[2]]);
 }
-function mfRotP(p, A, d, a) {
+export function mfRotP(p, A, d, a) {
   const v = v3sub(p, A),
     c = Math.cos(a),
     s = Math.sin(a),
@@ -539,21 +582,21 @@ Object.entries({
 MFC.flowm.top = true;
 MFC.tvalve.top = true;
 MFC.balance.top = true;
-const MF_DNR = { '1/2″': 10.6, '3/4″': 13.4, '1″': 16.9, '1 1/4″': 21.2 };
-const mfNum = (v, d) => (v === '' || v == null || !isFinite(+v) ? d : +v);
+export const MF_DNR = { '1/2″': 10.6, '3/4″': 13.4, '1″': 16.9, '1 1/4″': 21.2 };
+export const mfNum = (v, d) => (v === '' || v == null || !isFinite(+v) ? d : +v);
 const mfLen = (k, r) =>
   k.k === 'pipe'
     ? Math.max(20, +k.len || 150)
     : (MFC[k.k] || {}).turn
       ? mfElbR(r)
       : Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
-const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
+export const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
 /** Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector). */
-const mfLenS = (k, r, sys) => (k.k === 'tgrp' ? (mfGrpGeo(k, sys) || { len: 100 }).len : mfLen(k, r));
+export const mfLenS = (k, r, sys) => (k.k === 'tgrp' ? (mfGrpGeo(k, sys) || { len: 100 }).len : mfLen(k, r));
 const mfChainLen = (ch, r, sys) => ch.reduce((a, k) => a + Math.max(0, +k.gap || 0) + mfLenS(k, r, sys), 0);
-const mfHang = k => (k.k === 'flush' ? 300 : k.k === 'cart' ? 360 : k.k === 'filter' ? 70 : 0);
+export const mfHang = k => (k.k === 'flush' ? 300 : k.k === 'cart' ? 360 : k.k === 'filter' ? 70 : 0);
 /* one layout shared by the 3D block, the 3D editor, ports, plan and clash checks */
-const mfTankR = k => {
+export const mfTankR = k => {
   const v = +k.vol || 12;
   return v <= 8 ? [103, 290] : v <= 12 ? [135, 280] : v <= 18 ? [160, 330] : [180, 370];
 };
@@ -1705,7 +1748,7 @@ const MF_ODN = {
   left: 'влево (вид спереди)',
   right: 'вправо (вид спереди)'
 };
-const mfIsWall = k => !!(MFC[k.k] || {}).wall && k.mount !== 'pipe';
+export const mfIsWall = k => !!(MFC[k.k] || {}).wall && k.mount !== 'pipe';
 function mfLineOpt(L, li) {
   const ori = L.ori === 'v' ? 'v' : 'h';
   const ps = li % 2 ? -1 : 1,
@@ -1724,7 +1767,7 @@ function mfLineOpt(L, li) {
 /**
  * The cabinet of a node of either format: { art } (art — the TECE article of the cabinet part, null for the old record or an unknown article), or null without a cabinet.
  */
-function mfCabOf(e) {
+export function mfCabOf(e) {
   const c = e.cfg || {};
   if (c.v === 2) {
     const cab = (c.parts || []).find(p => p.k === 'cab');
@@ -1736,7 +1779,7 @@ function mfCabOf(e) {
  * The TECE connection groups at the inlets of a node of either format: [{ dn }], dn — the thread of the collector bar the group feeds
  * (an old node: the line dn; a node of parts: the bar reached through the links from the group).
  */
-function mfInletGroups(e) {
+export function mfInletGroups(e) {
   const c = e.cfg || {};
   const out = [];
   if (c.v !== 2) {
@@ -1780,11 +1823,11 @@ function mfInletGroups(e) {
   return out;
 }
 /** Layout of a collector node: items, connection points and bounds. Nodes of version 2 (parts) come from mpLay, old ones from mfLayLegacy. */
-function mfLay(e) {
+export function mfLay(e) {
   return e.cfg && e.cfg.v === 2 ? mpLay(e) : mfLayLegacy(e);
 }
 /** Layout of a node of the old format (lines with chains of components): the base of the migration to parts. */
-function mfLayLegacy(e) {
+export function mfLayLegacy(e) {
   const c = mfCfg(e);
   const water = c.type === 'water',
     NL = c.lines.length;
@@ -2285,7 +2328,7 @@ function mfTurnLine(L, o, ln, its, cs, C0, ax) {
   ln.ang = ang;
 }
 // a wall-hung device: own position on the wall, bracket, connection pipe from the tee in the chain
-function mfWallItem(it, L, yLine) {
+export function mfWallItem(it, L, yLine) {
   const k = it.k;
   const [R, H] = mfTankR(k);
   const T = mfA(it.A, it.d, it.len / 2);
@@ -2437,7 +2480,7 @@ function mfBuildVessel(mb, it, w) {
   }
   mb.smooth(false);
 }
-function mfBuild(mb, e, opt) {
+export function mfBuild(mb, e, opt) {
   opt = opt || {};
   const g = mfLay(e),
     c = g.c,
@@ -2875,7 +2918,7 @@ function mfPlan(e) {
     }))
   ];
 }
-function mfPipeLen(p) {
+export function mfPipeLen(p) {
   let L = 0,
     el = 0;
   for (let i = 1; i < p.pts.length; i++) L += Math.hypot(...v3sub(p.pts[i], p.pts[i - 1]));
@@ -2887,7 +2930,7 @@ function mfPipeLen(p) {
   return { L, el };
 }
 
-function mfBoxes(e) {
+export function mfBoxes(e) {
   const mb = MB();
   mfBuild(mb, e, { ids: true });
   const B = new Map();
@@ -2909,7 +2952,7 @@ function mfBoxes(e) {
    of anything. The node's geometry depends only on its own record, so the answer is kept per node and reused
    until the record changes (any field: position, lines, outlets, fittings). */
 const mfClashMemo = new WeakMap();
-function mfClash(e) {
+export function mfClash(e) {
   mfCfg(e);
   const sig = JSON.stringify(e);
   const m = mfClashMemo.get(e);
@@ -2976,7 +3019,7 @@ function mfClash0(e) {
 }
 
 // bill of materials
-function mfItems(e) {
+export function mfItems(e) {
   if (e.cfg && e.cfg.v === 2) return mpSpec(e);
   const c = mfCfg(e),
     m = new Map();
@@ -3103,7 +3146,7 @@ FIXK.manifold = {
   spec: e => mfItems(e).map(([n, q]) => ['mf:' + n, n, q, 'шт'])
 };
 /* ---- constructor UI (MEP dialog, tab «Коллектор») ---- */
-function mfNodes() {
+export function mfNodes() {
   return S.ents.filter(x => x.type === 'fix' && x.kind === 'manifold');
 }
 function mfChain(c, addr) {
@@ -3115,7 +3158,7 @@ function mfChain(c, addr) {
   const o = L.outs[+ck.slice(1)];
   return o ? o.chain : null;
 }
-function mfSvg(e) {
+export function mfSvg(e) {
   if (e.cfg && e.cfg.v === 2) return mpSvg(e);
   const c = mfCfg(e);
   const SC = 0.42;
@@ -3176,7 +3219,7 @@ function mfSvg(e) {
   return `<svg id="mfsvg" viewBox="0 0 ${W_} ${y}" width="${W_}" height="${y}" style="max-width:none;touch-action:none" role="img" aria-label="Схема коллекторного узла">${h}</svg>`;
 }
 /** Draws the scheme mode of the «Коллектор» tab into `el`. */
-function mfSchemeTab(el) {
+export function mfSchemeTab(el) {
   const nodes = mfNodes();
   if (!manifoldState.MFNODE || !nodes.includes(byId(manifoldState.MFNODE)))
     manifoldState.MFNODE = nodes[0] ? nodes[0].id : null;
@@ -3197,7 +3240,7 @@ function mfSchemeTab(el) {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initManifold() {
+export function initManifold() {
   manifoldState.render = renderMEP;
   manifoldState.show = selectAndShow;
   try {

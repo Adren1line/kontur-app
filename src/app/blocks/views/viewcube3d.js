@@ -1,3 +1,7 @@
+import { V3, req3 } from '../view3d/scene.js';
+import { vcDraw, vcPick, vcTween } from './viewcube.js';
+import { uiHooks } from '../../core/document.js';
+
 /**
  * blocks/views/viewcube3d
  *

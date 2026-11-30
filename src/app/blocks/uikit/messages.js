@@ -1,3 +1,6 @@
+import { esc } from './dom.js';
+import { $ } from '../../core/env.js';
+
 /**
  * uikit/messages.js
  *
@@ -8,7 +11,7 @@
 
 /* command line */
 const hist = [];
-function log(t, err) {
+export function log(t, err) {
   if (!t) return;
   hist.push({ t, err });
   if (hist.length > 40) hist.shift();

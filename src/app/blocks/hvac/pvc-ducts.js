@@ -1,3 +1,8 @@
+import { byId } from '../building/walls/walls.js';
+import { ductPath3 } from './air-units.js';
+import { DLIB, ductElbows, ductTurns } from './duct-fittings.js';
+import { DEVK, secTxt } from '../routing/engineering-data.js';
+
 /**
  * blocks/hvac/pvc-ducts
  *
@@ -13,9 +18,9 @@
 
 
 
-const PVC_MAT = 'ПВХ плоский канал (система)';
+export const PVC_MAT = 'ПВХ плоский канал (система)';
 /** Standard flat channel sizes (width × height, mm): 50×100 is the common one. */
-const PVC_SIZES = [
+export const PVC_SIZES = [
   [100, 50],
   [110, 55],
   [120, 60],
@@ -25,7 +30,7 @@ const PVC_SIZES = [
 ];
 /** Max channel length, mm. */
 const PVC_BAR = 2000;
-const isPvc = e => e && e.type === 'duct' && e.mat === PVC_MAT && !e.flex;
+export const isPvc = e => e && e.type === 'duct' && e.mat === PVC_MAT && !e.flex;
 
 /** Straight 3D pieces of the duct path: [{ a, b, L, vert }]. */
 function pvcPieces(e) {
@@ -102,7 +107,7 @@ function roundAt(id) {
  * The specification rows of a PVC duct: [{ k, name, u, q }]. Adapters at the ends that meet a round outlet:
  * vertical (angled) when the outlet is above / below the channel (a ceiling diffuser, a drop), straight otherwise.
  */
-function pvcSpec(e) {
+export function pvcSpec(e) {
   const st = secTxt(e);
   const rows = [];
   const add = (k, name, q, u = 'шт') => {

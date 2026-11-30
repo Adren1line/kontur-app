@@ -1,3 +1,11 @@
+import { dirty } from './render.js';
+import { S, docView, uiHooks, view, visible } from '../../core/document.js';
+import { samplePts } from '../../core/entity-geometry.js';
+import { ctx, cv } from '../../core/env.js';
+import { P, clamp } from '../../core/geom.js';
+import { afterRestore, restoreState } from '../../core/history.js';
+import { vrotSet } from '../../core/model-api.js';
+
 /**
  * view2d/viewport.js
  *
@@ -12,7 +20,7 @@
 
 
 /* view 2D */
-let W = 0,
+export let W = 0,
   H = 0,
   DPR = 1;
 /**
@@ -25,7 +33,7 @@ const rotState = { ctx: false, off: false, win: null };
  * Temporarily replaces the logical canvas size (off-screen rendering of sheets and exports, which are not rotated);
  * returns the previous values, the last one is the previous «rotation off» flag: swapWH(...old) restores.
  */
-function swapWH(w, h, dpr, off = true) {
+export function swapWH(w, h, dpr, off = true) {
   const o = [W, H, DPR, rotState.off];
   W = w;
   H = h;
@@ -34,13 +42,13 @@ function swapWH(w, h, dpr, off = true) {
   return o;
 }
 /** Sets the angle (rad) of a sheet viewport that replaces the screen angle (null — none); returns the previous one. */
-function winAngSet(a) {
+export function winAngSet(a) {
   const o = rotState.win;
   rotState.win = a == null ? null : a;
   return o;
 }
 /** The screen angle in effect (rad): the model turned counter-clockwise on the screen (a sheet window: its own angle); 0 on sheets and off-screen. */
-function viewAng() {
+export function viewAng() {
   if (rotState.win != null) return rotState.win;
   const a = view.a;
   return !a || rotState.off || docView.vp != null ? 0 : a;
@@ -58,7 +66,7 @@ function rotCS(a) {
   return [rotCacheC, rotCacheS];
 }
 /** World point → screen px (rotated by the screen angle unless the rotation is in the canvas transform). */
-function w2s(p) {
+export function w2s(p) {
   const dx = (p.x - view.x) * view.k,
     dy = (p.y - view.y) * view.k,
     a = rotState.ctx ? 0 : viewAng();
@@ -67,7 +75,7 @@ function w2s(p) {
   return P(W / 2 + dx * c - dy * s, H / 2 - (dx * s + dy * c));
 }
 /** Screen px → world point (inverse of w2s). */
-function s2w(x, y) {
+export function s2w(x, y) {
   const u = (x - W / 2) / view.k,
     v = (H / 2 - y) / view.k,
     a = rotState.ctx ? 0 : viewAng();
@@ -76,21 +84,21 @@ function s2w(x, y) {
   return P(u * c + v * s + view.x, -u * s + v * c + view.y);
 }
 /** A world vector or point seen in the axes of the screen (y up): rotated by the screen angle about the origin. */
-function toFrame(p) {
+export function toFrame(p) {
   const a = viewAng();
   if (!a) return P(p.x, p.y);
   const [c, s] = rotCS(a);
   return P(p.x * c - p.y * s, p.x * s + p.y * c);
 }
 /** Inverse of toFrame: a vector given along the screen axes → world. */
-function fromFrame(p) {
+export function fromFrame(p) {
   const a = viewAng();
   if (!a) return P(p.x, p.y);
   const [c, s] = rotCS(a);
   return P(p.x * c + p.y * s, -p.x * s + p.y * c);
 }
 /** Unit screen-px direction (y down) of a world direction (the rotation in the canvas transform counts as applied). */
-function dirToScr(d) {
+export function dirToScr(d) {
   const a = rotState.ctx ? 0 : viewAng();
   let x = d.x,
     y = d.y;
@@ -103,7 +111,7 @@ function dirToScr(d) {
   return P(x / L, -y / L);
 }
 /** Turns the canvas by the screen angle about the screen centre (model drawing); true when it did (pass to rotEnd). */
-function rotBegin() {
+export function rotBegin() {
   const a = viewAng();
   if (!a || rotState.ctx) return false;
   ctx.save();
@@ -114,20 +122,20 @@ function rotBegin() {
   return true;
 }
 /** Ends the rotated drawing started by rotBegin. */
-function rotEnd(on) {
+export function rotEnd(on) {
   if (!on) return;
   rotState.ctx = false;
   ctx.restore();
 }
 /** Moves the plan with the pointer: the view as it was at (vx, vy), the pointer shifted by (dsx, dsy) px. */
-function panFrom(vx, vy, dsx, dsy) {
+export function panFrom(vx, vy, dsx, dsy) {
   const d = scrVecToWorld(dsx, dsy);
   view.x = vx - d.x;
   view.y = vy - d.y;
   if (uiHooks.vpView) uiHooks.vpView();
 }
 /** Moves the plan by a shift of (dsx, dsy) px along the screen. */
-function panBy(dsx, dsy) {
+export function panBy(dsx, dsy) {
   const d = scrVecToWorld(dsx, dsy);
   view.x -= d.x;
   view.y -= d.y;
@@ -149,14 +157,14 @@ function rotLevelId() {
   return l && l.cur != null ? l.cur : 1;
 }
 /** Sets the screen angle (rad) of the open plan and stores it with the level (a view state: no undo step). */
-function viewRotSet(a) {
+export function viewRotSet(a) {
   view.a = a || 0;
   rotLv = rotLevelId();
   if (S.x) vrotSet(rotLv, view.a);
   dirty();
 }
 /** Takes the screen angle of the open level from the document (level switch, project open); 0 when none is stored. */
-function viewRotSync() {
+export function viewRotSync() {
   rotLv = rotLevelId();
   view.a = (S.x && S.x.vrot && S.x.vrot[rotLv]) || 0;
   dirty();
@@ -167,7 +175,7 @@ afterRestore(() => {
     if (S.x && ((S.x.vrot && S.x.vrot[rotLv]) || 0) !== (view.a || 0)) vrotSet(rotLv, view.a || 0);
   } else viewRotSync();
 });
-function resize() {
+export function resize() {
   const r = cv.getBoundingClientRect();
   W = r.width;
   H = r.height;
@@ -223,7 +231,7 @@ function fitPts(pts, minSpan = 1) {
   dirty();
 }
 /** Fits the plan to all visible elements of the level (empty plan: the origin at a default scale). */
-function zoomExtents() {
+export function zoomExtents() {
   if (uiHooks.vpFit && uiHooks.vpFit(null)) return;
   const pts = finitePts(S.ents.filter(visible));
   if (!pts.length || !W) {
@@ -236,14 +244,14 @@ function zoomExtents() {
   fitPts(pts);
 }
 /** Fits the plan to the given elements (a selection, a group) with a margin; false when they have no points. */
-function zoomToEnts(ents) {
+export function zoomToEnts(ents) {
   const pts = finitePts(ents);
   if (!pts.length || !W) return false;
   if (uiHooks.vpFit && uiHooks.vpFit(pts)) return true;
   fitPts(pts, 1000);
   return true;
 }
-function zoomAt(sx, sy, f) {
+export function zoomAt(sx, sy, f) {
   const b = s2w(sx, sy);
   view.k = clamp(view.k * f, 1e-4, 200);
   const a = s2w(sx, sy);
@@ -252,7 +260,7 @@ function zoomAt(sx, sy, f) {
   if (uiHooks.vpView) uiHooks.vpView();
   dirty();
 }
-function gridStep() {
+export function gridStep() {
   return Math.max(Math.pow(10, Math.ceil(Math.log10(8 / view.k))), 0.1);
 }
 

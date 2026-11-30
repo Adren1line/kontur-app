@@ -1,3 +1,24 @@
+import { ASSETS, assetGeomInfo, idb, normalizeAsset, saveAsset } from '../catalog/assets.js';
+import { mkInsert, startCmd } from '../commands/commands.js';
+import { openCadImport } from './cad-export.js';
+import { ifcToProject } from './ifc-native.js';
+import { parseIFC, unzipIFC } from './ifc.js';
+import { KON_SIG, openJson, openKontur } from './kontur-format.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { zoomExtents } from '../view2d/viewport.js';
+import { camTo } from '../view3d/build.js';
+import { is3D } from '../view3d/scene.js';
+import { CATS, ensureLayer, uid } from '../../core/document.js';
+import { $, HAS3, cin } from '../../core/env.js';
+import { P, clamp } from '../../core/geom.js';
+import { changed, dropBadEnts, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { entsPush, newId } from '../../core/model-api.js';
+import { numSane } from '../../core/sanity.js';
+import { makeThumb, openCatalog } from '../../ui/catalog.js';
+
 /**
  * io/import.js
  *
@@ -24,7 +45,7 @@
 /* importers */
 let pendingFile = null,
   impTarget = null;
-function pickFile(accept, target) {
+export function pickFile(accept, target) {
   impTarget = target || null;
   const fi = $('#fileIn');
   fi.accept = accept || '.kontur,.txt,.ifc,.ifczip,.glb,.gltf,.obj,.json';
@@ -32,7 +53,7 @@ function pickFile(accept, target) {
   fi.click();
 }
 /** Shows the busy window with the text t (an empty text hides it); onCancel adds the «Отмена» button. */
-function busy(t, onCancel) {
+export function busy(t, onCancel) {
   $('#busy').hidden = !t;
   if (t) $('#busytxt').textContent = t;
   let b = $('#busyCancel');
@@ -49,7 +70,7 @@ function busy(t, onCancel) {
   } else if (b) b.hidden = true;
 }
 /** Opens (rebuilds) the import window #impdlg: the title, the form body, «Импортировать» (runs `go`) and «Отмена» in the footer; returns the window handle. */
-function openImportWindow(title, body, go) {
+export function openImportWindow(title, body, go) {
   const w = openWindow({
     id: 'impdlg',
     title,
@@ -113,7 +134,7 @@ function openImport(f) {
     runImport
   );
 }
-function readFile(f, asText) {
+export function readFile(f, asText) {
   return new Promise((res, rej) => {
     const r = new FileReader();
     r.onload = () => res(r.result);
@@ -318,7 +339,7 @@ async function runImport() {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initImport() {
+export function initImport() {
   $('#fileIn').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0];
     if (f) openImport(f);

@@ -1,3 +1,15 @@
+import { commandsState, startCmd } from '../blocks/commands/commands.js';
+import { defineTools } from '../blocks/commands/tools.js';
+import { ARCM, mkArc } from '../blocks/drafting/arcs.js';
+import { mkArray } from '../blocks/drafting/modify.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { S, entSection, uiHooks, wsHide, wsView } from '../core/document.js';
+import { $, cin } from '../core/env.js';
+import { selDel } from '../core/model-api.js';
+import { renderTools, renderWS } from './side-panel.js';
+import { GRP, grpBtn } from './tool-groups.js';
+import { TOOLS, TOOL_SVG, hideMenus, placePop } from './toolbar.js';
+
 /**
  * ui/workspaces.js
  *
@@ -14,7 +26,7 @@
 
 
 /* ---------- workspaces: tools only when needed ---------- */
-const TT = {
+export const TT = {
   ...Object.fromEntries(TOOLS.filter(t => Array.isArray(t))),
   undo: 'Отменить · Ctrl+Z',
   redo: 'Вернуть · Ctrl+Y'
@@ -23,7 +35,7 @@ const TT = {
  * Workspaces. Every tool lives in exactly one workspace (its «home»), inside a named group; other workspaces reach it
  * through the menus and the command line. The groups are shown as captions in the toolbar.
  */
-const WSDEF = [
+export const WSDEF = [
   {
     id: 'draft',
     n: 'Черчение',
@@ -132,14 +144,14 @@ const WSDEF = [
   }
 ];
 /** Workspaces with the flat tool list (`|` between groups) kept for older callers. */
-const WS = WSDEF.map(w => ({
+export const WS = WSDEF.map(w => ({
   ...w,
   tools: w.g.flatMap((x, i) => (i ? ['|', ...x[1]] : x[1]))
 }));
 /** Workspaces of earlier versions → current ones (saved choice). */
 const WS_OLD = { mep: 'elec', ann: 'draft' };
 /** Short names of the toolbar buttons (shown next to the icons). */
-const TLBL = {
+export const TLBL = {
   line: 'Отрезок',
   pline: 'Полилиния',
   rect: 'Прямоугольник',
@@ -287,7 +299,7 @@ const TLBL = {
   hideall: 'Скрыть всё',
   hideoff: 'Вернуть'
 };
-const HELP = {
+export const HELP = {
   draft:
     'Черчение: линии, дуги, штриховки, правка, размеры, тексты и выноски. Привязки и отслеживание работают во всех разделах. Стадии — отдельные чертежи той же модели (свои слои, размеры, тексты).',
   arch: 'Архитектура: стены (тип — «Типы стен…» в панели или правой кнопкой при рисовании; [Дуга] — криволинейный участок), проёмы, двери и окна — щелчком по прямой стене, этажи, перекрытия, крыша, лестницы. Несущую стену отметьте в свойствах — проверки начнут её учитывать.',
@@ -301,7 +313,7 @@ const HELP = {
   views:
     'Виды: разрезы, развёртки стен, узлы, 3D-вид с секущим кубом и инженерные виды — горизонтальный разрез, сложный разрез по ломаной, 3D-куб с раскладкой объекта. У каждого вида — масштаб, глубина, стадия и свои слои. AR-точки — три точки на полу для совмещения модели с объектом через камеру.'
 };
-const CMDHELP = {
+export const CMDHELP = {
   offset: 'Подобие: введите расстояние (или [Через]), выберите объект, затем сторону. Повторяется до Enter.',
   array: 'Массив: выберите объекты, затем тип и параметры в окне — превью видно на плане.',
   trimx:
@@ -381,13 +393,13 @@ const CMDHELP = {
   idpt: 'Координаты точки: щёлкните точку — её x и y покажутся в строке команды.',
   stage: 'Стадия: новая стадия черчения со своей видимостью, размерами и текстами.'
 };
-let curWS = 'arch';
+export let curWS = 'arch';
 try {
   curWS = localStorage.getItem('kontur-ws') || 'arch';
 } catch (_) {}
 curWS = WS_OLD[curWS] || curWS;
 if (!WS.some(w => w.id === curWS)) curWS = 'arch';
-function setWS(id) {
+export function setWS(id) {
   id = WS_OLD[id] || id;
   if (!WS.some(w => w.id === id)) return;
   curWS = id;
@@ -418,7 +430,7 @@ uiHooks.entAdded = e => {
   if (sec) setWS(sec.split(' ')[0]);
 };
 /** «Все разделы»: every engineering section on the plan at once (slower on a full house). */
-function initWsView() {
+export function initWsView() {
   try {
     wsView.all = localStorage.getItem('kontur-allsec') === '1';
   } catch (_) {}
@@ -433,7 +445,7 @@ function initWsView() {
     };
   wsApply(curWS);
 }
-function toolBtn(name) {
+export function toolBtn(name) {
   if (typeof GRP !== 'undefined' && GRP[name]) return grpBtn(name);
   const b = document.createElement('button');
   b.className = 'tool';
@@ -455,7 +467,7 @@ function toolBtn(name) {
   if (FLY[name]) b.classList.add('fly');
   return b;
 }
-const FLY = {
+export const FLY = {
   arc: () => Object.entries(ARCM).map(([k, n]) => [n, () => startCmd('arc', mkArc(k))]),
   array: () =>
     [

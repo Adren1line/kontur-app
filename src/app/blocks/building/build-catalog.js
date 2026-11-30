@@ -1,3 +1,7 @@
+import { MATS, SHEETS } from './walls/wall-types.js';
+import { S } from '../../core/document.js';
+import { xInit } from '../../core/model-api.js';
+
 /**
  * blocks/building/build-catalog.js
  *
@@ -155,7 +159,7 @@ const PROFS = {
   }
 };
 /** Brackets connecting a frame to the base wall (rigidity of linings and «наросты»). maxGap — max gap, mm. */
-const BRK = {
+export const BRK = {
   none: { n: 'Нет (каркас стоит свободно)' },
   direct: { n: 'Подвес прямой П-образный', maxGap: 120, kg: 0.06, dowel: 2, screw: 2 },
   director: { n: 'Кронштейн-директор (Г-образный, регулируемый)', maxGap: 200, kg: 0.12, dowel: 2, screw: 2 },
@@ -191,7 +195,7 @@ const MAT_RHO = {
   'Клей плиточный': 1500
 };
 /** Classes for user materials. */
-const MAT_CLS = {
+export const MAT_CLS = {
   block: 'Кладка / блок',
   brick: 'Кирпич',
   aer: 'Газобетон',
@@ -203,7 +207,7 @@ const MAT_CLS = {
 };
 
 /* ---------- project library ---------- */
-function lib() {
+export function lib() {
   xInit();
   S.x.lib = S.x.lib || {};
   const L = S.x.lib;
@@ -213,15 +217,15 @@ function lib() {
   L.ins = L.ins || [];
   return L;
 }
-const boardsAll = () => ({ ...BOARDS, ...Object.fromEntries(lib().boards.map(b => [b.id, b])) });
-const profsAll = () => ({ ...PROFS, ...Object.fromEntries(lib().profs.map(p => [p.id, p])) });
-const insAll = () => ({ ...INSUL, ...Object.fromEntries(lib().ins.map(i => [i.id, i])) });
-const matRho = m => {
+export const boardsAll = () => ({ ...BOARDS, ...Object.fromEntries(lib().boards.map(b => [b.id, b])) });
+export const profsAll = () => ({ ...PROFS, ...Object.fromEntries(lib().profs.map(p => [p.id, p])) });
+export const insAll = () => ({ ...INSUL, ...Object.fromEntries(lib().ins.map(i => [i.id, i])) });
+export const matRho = m => {
   const u = lib().mats.find(x => x.n === m);
   return u ? +u.rho || 0 : (MAT_RHO[m] ?? 1600);
 };
 /** User materials and boards become known to the wall machinery (colours, classes, sheet names). */
-function registerLib() {
+export function registerLib() {
   const L = lib();
   for (const m of L.mats) MATS[m.n] = { cls: m.cls || 'block', col: m.col || '#c9c3b8' };
   if (!MATS['Клей гипсовый (Перлфикс)']) MATS['Клей гипсовый (Перлфикс)'] = { cls: 'air', col: '#e9e4d6' };
@@ -229,14 +233,14 @@ function registerLib() {
   for (const [id, b] of Object.entries(boardsAll())) SHEETS['b:' + id] = { n: b.n, col: b.col || '#d6d3cc' };
 }
 /** Max height of a frame: catalogue value for step 600 and one board per side, corrected for step and boards. */
-function frameMaxH(p, step, boardsPerSide, frames) {
+export function frameMaxH(p, step, boardsPerSide, frames) {
   if (!p || !(p.maxH < 99999)) return null;
   const k = Math.pow(600 / (step || 600), 0.33) * (1 + 0.12 * Math.max(0, boardsPerSide - 1)) * (frames > 1 ? 1.15 : 1);
   return Math.round((p.maxH * k) / 50) * 50;
 }
 
 /** Ready-made stacks for the constructor (templates). */
-const CTPL = {
+export const CTPL = {
   part1: {
     n: 'Перегородка: 1 слой с каждой стороны',
     layers: [

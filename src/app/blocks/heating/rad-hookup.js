@@ -1,3 +1,5 @@
+import { libModel, libModelInfo, libModelPut, libModelReady } from '../catalog/model-lib.js';
+
 /**
  * blocks/heating/rad-hookup
  *
@@ -11,7 +13,7 @@
 
 
 /** Schemes of the hook-up: arm — valves / unit, inl — direction of the inlet of the fitting (h: toward the wall, v: down), run — what is between the fitting and the pipe. */
-const HOOKS = {
+export const HOOKS = {
   vw: { conn: ['side', 'diag'], arm: 'valves', inl: 'h', run: 'direct', n: 'Вентили, подвод из стены' },
   vf: { conn: ['side', 'diag'], arm: 'valves', inl: 'v', run: 'direct', n: 'Вентили, подвод из пола' },
   vt: { conn: ['side'], arm: 'valves', inl: 'v', run: 'end', n: 'Вентили + монтажные трубки конечные (из пола)' },
@@ -115,13 +117,13 @@ function hkSockets(M, conn) {
   ];
 }
 /** The scheme in force: the chosen one when it suits the connection of the radiator, otherwise the default one for it. */
-function hkScheme(c) {
+export function hkScheme(c) {
   const conn = c.conn || 'side';
   const k = HOOKS[c.hk] && HOOKS[c.hk].conn.includes(conn) ? c.hk : conn === 'bottom' ? 'bu' : 'vw';
   return { k, ...HOOKS[k], conn };
 }
 /** Options of the scheme select for a connection: [[key, label]]. */
-function hkOptions(conn) {
+export function hkOptions(conn) {
   return Object.entries(HOOKS)
     .filter(([, h]) => h.conn.includes(conn))
     .map(([k, h]) => [k, h.n]);
@@ -132,13 +134,13 @@ const HK_TUBE = {
   thru: { 16: '715016', 20: '715020', 25: '715222' }
 };
 /** Whether the scheme takes the Ø of the pipe (mounting tubes). */
-const hkTubes = c => ['end', 'thru'].includes(hkScheme(c).run);
+export const hkTubes = c => ['end', 'thru'].includes(hkScheme(c).run);
 const layMemo = new WeakMap();
 /**
  * Layout of the hook-up of a radiator M (radModel): { h, parts: [placed part], T: [{ line: 0|1, p, dir, n, thru }], ok } in the local frame.
  * T are the connection points of the pipes (line 0 — T1, supply; line 1 — T2, return); a layout is kept per the configuration.
  */
-function hkLayout(e, M) {
+export function hkLayout(e, M) {
   const c = M.c,
     key = JSON.stringify([e.kind, c, M.z0, M.W, M.H, M.D]);
   const m = layMemo.get(e);
@@ -237,7 +239,7 @@ function hkLayout0(M) {
   return { h, parts, T };
 }
 /** Whether the models of the hook-up are in the library (database records exist for all parts). */
-function hkAvailable(e, M) {
+export function hkAvailable(e, M) {
   try {
     return hkLayout(e, M).parts.every(p => libModelInfo(p.id));
   } catch (err) {
@@ -246,7 +248,7 @@ function hkAvailable(e, M) {
   }
 }
 /** Keys of readiness of the models of the hook-up (for the 3D key: the radiator is rebuilt when a model arrives). */
-function hkReady(e, M) {
+export function hkReady(e, M) {
   try {
     return hkLayout(e, M)
       .parts.map(p => (libModelReady(p.id) ? 1 : 0))
@@ -256,7 +258,7 @@ function hkReady(e, M) {
   }
 }
 /** Puts the models of the hook-up into the mesh builder (local frame of the radiator); false while a model is not loaded (the factory valves are drawn). */
-function hkBuild(e, M, mb) {
+export function hkBuild(e, M, mb) {
   let L;
   try {
     L = hkLayout(e, M);
@@ -273,7 +275,7 @@ function hkBuild(e, M, mb) {
   return true;
 }
 /** Rows of the specification of the hook-up: [{ art, name, q }] (article and name of TECE). */
-function hkRows(e, M) {
+export function hkRows(e, M) {
   const out = new Map();
   for (const p of hkLayout(e, M).parts) {
     const i = libModelInfo(p.id);

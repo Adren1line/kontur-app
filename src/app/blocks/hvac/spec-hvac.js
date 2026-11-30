@@ -1,3 +1,8 @@
+import { hvacQty } from './hvac-clash.js';
+import { DEVK, sizeWH } from '../routing/engineering-data.js';
+import { specSection } from '../spec/spec.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/hvac/spec-hvac
  *

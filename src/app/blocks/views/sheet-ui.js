@@ -1,3 +1,91 @@
+import { LV, switchLevel } from '../building/slabs/levels.js';
+import { byId } from '../building/walls/walls.js';
+import { commandsState, endCmd, kw, startCmd, wantsPoint } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { SCALES } from '../drafting/text.js';
+import { mlFacing, mlSheetDims } from '../finishes/molding-editor.js';
+import { fdBlobSave, furnModel, furnSheets } from '../furniture/furniture-drawings.js';
+import { renderSpec } from '../spec/spec.js';
+import { esc, escNum } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { pickEnt, selChanged } from '../view2d/picking.js';
+import { dirty, drawModel, installCadShim, renderHooks } from '../view2d/render.js';
+import { findSnapAt, snapHooks } from '../view2d/snapping.js';
+import { H, W, s2w, swapWH, w2s, winAngSet } from '../view2d/viewport.js';
+import {
+  SH_CAM,
+  SH_FMT,
+  SH_STAGE,
+  SH_STAMP,
+  SH_STYLE,
+  VP_PRESET,
+  VP_PRESET_N,
+  addSheet,
+  applyVpLayers,
+  effVer,
+  itemById,
+  m2p,
+  newItemId,
+  p2m,
+  proj,
+  shCur,
+  shIndex,
+  shInner,
+  shSize,
+  turnP,
+  vpAng,
+  vpHas,
+  vpModelView,
+  vpN,
+  vpPoly,
+  withLv,
+} from './sheet-model.js';
+import {
+  SHT,
+  camContentSize,
+  camFor,
+  camGeo,
+  camSnaps,
+  camToPaper,
+  dim3Geo,
+  drawSheet,
+  imgSvg,
+  vpTitle,
+} from './sheet-render.js';
+import { mkVpClipFor, winPanelBind, winPanelHTML, winUi } from './sheet-win-ui.js';
+import {
+  boxFromPoly,
+  keepEnd,
+  keepStart,
+  polyHandles,
+  winBase,
+  winClose,
+  winCommit,
+  winCur,
+  winDown,
+  winDrag,
+  winFit,
+  winInfo,
+  winKind,
+  winLink,
+  winOpen,
+  winPaper,
+} from './sheet-win.js';
+import { v3 } from './soft3d.js';
+import { openStampEditor } from './stamp-editor.js';
+import { viewsList, vwOf } from './views.js';
+import { S, dimStyle, docView, stageById, uiHooks, view, visible } from '../../core/document.js';
+import { samplePts } from '../../core/entity-geometry.js';
+import { $, ctx, swapCtx } from '../../core/env.js';
+import { fmt } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { entsSet, selAssign, selClear } from '../../core/model-api.js';
+import { query, queryAny } from '../../core/query.js';
+import { LSW_GROUPS, lswRender } from '../../ui/layer-switch.js';
+import { paperColors } from '../../ui/theme.js';
+import { curWS, setWS } from '../../ui/workspaces.js';
+
 /**
  * blocks/views/sheet-ui
  *
@@ -80,7 +168,7 @@ function fitSheet() {
   view.k = Math.min((W - 40) / w, (H - 40) / h);
   dirty();
 }
-function goSheet(id) {
+export function goSheet(id) {
   if (SHT.win != null) exitMS();
   proj().cur = id;
   docView.vp = 'P' + id;
@@ -94,7 +182,7 @@ function goSheet(id) {
  * the viewport); a camera view or an inserted drawing — its window. Inside, the wheel zooms about the cursor, the middle
  * button pans, the paper stays (blocks/views/sheet-win).
  */
-function enterMS(it) {
+export function enterMS(it) {
   const kind = winKind(it);
   if (!kind) return;
   if (SHT.win != null) exitMS();
@@ -127,7 +215,7 @@ function enterMS(it) {
   dirty();
 }
 /** Leaves the active window (the paper view is where it was; the new place of the content is kept in the viewport). */
-function exitMS() {
+export function exitMS() {
   const sh = shCur();
   if (commandsState.cmd) endCmd();
   const pv = winClose();
@@ -551,7 +639,7 @@ function levelBox(lv) {
   });
   return b || { x0: -3000, y0: -3000, x1: 3000, y1: 3000 };
 }
-function addPlanVp(sh, o = {}) {
+export function addPlanVp(sh, o = {}) {
   const lv = o.lv ?? LV().cur;
   const b = levelBox(lv);
   const [x0, y0, x1, y1] = shInner(sh);
@@ -662,7 +750,7 @@ function fitCamFrame(sh, it, minN) {
   it.y = Math.round(pos.y);
   sh.items.push(it);
 }
-function addCamVp(sh, o = {}) {
+export function addCamVp(sh, o = {}) {
   const w = o.w || 160,
     h = o.h || 110;
   const pos = o.x != null ? o : freeSpot(sh, w, h);
@@ -742,7 +830,7 @@ uiHooks.viewToSheet = id => {
  * Any project view (менеджер «Проектные виды») onto the sheet: the plan with its scale and layers, a node in a round
  * frame with the wall layers, sections / elevations / engineering views / 3D section boxes as camera viewports.
  */
-function addViewVp(sh, id, o = {}) {
+export function addViewVp(sh, id, o = {}) {
   const v = viewsList().find(x => String(x.id) === String(id));
   if (!v) return null;
   const cfg = vwOf(v);
@@ -779,7 +867,7 @@ function addViewVp(sh, id, o = {}) {
   it.view = String(v.id);
   return it;
 }
-function addImg(sh, src, o = {}) {
+export function addImg(sh, src, o = {}) {
   const d = imgSvg({ src });
   const [x0, y0, x1, y1] = shInner(sh);
   let w = o.w,
@@ -809,7 +897,7 @@ function addImg(sh, src, o = {}) {
   return it;
 }
 /** A new sheet «Коллекторный узел — изометрия» (A3, landscape) with the output graphic of the collector node id: mode 'asm' (assembly) or 'exp' (with the parts taken out). The scheme stays a separate sheet. Returns the sheet. */
-function addMfIsoSheet(id, mode) {
+export function addMfIsoSheet(id, mode) {
   const sh = addSheet(mode === 'exp' ? 'Коллекторный узел — изометрия с выносом' : 'Коллекторный узел — изометрия', {
     fmt: 'A3',
     orient: 'land'
@@ -824,7 +912,7 @@ function addMfIsoSheet(id, mode) {
   return sh;
 }
 /** «На лист» of a collector node: one undo step (the node must be of version 2: the caller migrates it); goes to the new sheet. Returns the sheet or null. */
-function mfIsoToSheet(id, mode) {
+export function mfIsoToSheet(id, mode) {
   const e = byId(id);
   if (!e) return null;
   pushUndo();
@@ -838,7 +926,7 @@ function mfIsoToSheet(id, mode) {
   );
   return sh;
 }
-function addSpec(sh, o = {}) {
+export function addSpec(sh, o = {}) {
   const [x0, y0, x1, y1] = shInner(sh);
   const w = 185,
     h = Math.min(250, y1 - y0 - 70);
@@ -877,7 +965,7 @@ function addFurnSet(kind, id) {
   return pages.length;
 }
 /** A starter set: general plan, furniture, electrics, plumbing, heating, 3D. */
-function addStarterSet() {
+export function addStarterSet() {
   const mk = (name, preset) => {
     const sh = addSheet(name);
     addPlanVp(sh, { preset, title: name });
@@ -1037,7 +1125,7 @@ uiHooks.annAdd = e => {
 /** annotation scale of a viewport (its own or the viewport scale) */
 const vpAnn = it => +it.ascale || vpN(it);
 
-function mkDim3() {
+export function mkDim3() {
   const sh = shCur();
   let it = itemById(sh, SHT.sel);
   if (it && !(it.t === 'vp' && it.src.k === 'cam')) it = null;
@@ -1256,7 +1344,7 @@ defineTools({
 
 /* ---------- export ---------- */
 /** Renders a sheet to a canvas, px per mm. */
-function sheetCanvas(sh, pxmm = 8) {
+export function sheetCanvas(sh, pxmm = 8) {
   const [Wm, Hm] = shSize(sh);
   const k = 4;
   const dpr = pxmm / k;
@@ -1335,7 +1423,7 @@ function sheetsPrint() {
     }, 400);
   }, 30);
 }
-function sheetsHTML() {
+export function sheetsHTML() {
   fdBlobSave(
     `${(proj().tpl.fields.object || 'Проект').replace(/[\\/:*?"<>|]+/g, ' ')} — листы.html`,
     new Blob([setHTML(8)], { type: 'text/html' })

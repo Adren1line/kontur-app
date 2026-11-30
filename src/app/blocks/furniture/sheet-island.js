@@ -1,3 +1,6 @@
+import { dimS, fdScale, niceK, svgT } from './furniture-drawings.js';
+import { esc, escNum } from '../uikit/dom.js';
+
 /**
  * blocks/furniture/sheet-island
  *
@@ -11,7 +14,7 @@
 const polySvg = (pts, X, Y, sw, fill, dash = '') =>
   `<polygon points="${pts.map(([x, y]) => `${X(x).toFixed(2)},${Y(y).toFixed(2)}`).join(' ')}" fill="${esc(fill)}" stroke="#000" stroke-width="${escNum(sw)}"${dash ? ` stroke-dasharray="${esc(dash)}"` : ''}/>`;
 /** Sheet: the plan of an island / bar counter without cabinets — tops, panels, supports, the overall sizes; returns { body, scale }. */
-function fdGeneralPlan(M) {
+export function fdGeneralPlan(M) {
   const m = M.plan;
   const pts = [...m.tops.flatMap(t => t.poly), ...m.panels.flatMap(p => p.poly), ...m.legs.map(l => [l.x, l.y])];
   let s = svgT(25, 14, M.title, 4.2);

@@ -1,3 +1,10 @@
+import { levelsState } from '../slabs/levels.js';
+import { structBox } from './structure.js';
+import { opInfo } from '../walls/walls.js';
+import { S, visible } from '../../../core/document.js';
+import { guardChange } from '../../../core/history.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/structure/struct-clash.js
  *
@@ -85,7 +92,7 @@ function structClashes(ents = S.ents) {
   return out;
 }
 /** Placement check for commands: the first clash of a not yet added element with the model, or null. */
-function clashOfNew(e) {
+export function clashOfNew(e) {
   const t = { ...e, id: -1 };
   for (const o of S.ents) {
     if (!KIND[o.type] || !visible(o)) continue;
@@ -135,7 +142,7 @@ function structGuard(undoTop) {
   return null;
 }
 /** Model check: clashes left in the project (older files). */
-function structClashIssues(add_) {
+export function structClashIssues(add_) {
   for (const c of structClashes()) add_(c.a, 'bad', c.msg + '. Сместите элемент.', c.a.p || c.a.a);
 }
 

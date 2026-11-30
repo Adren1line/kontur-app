@@ -1,3 +1,6 @@
+import { S, ensureLayer } from '../core/document.js';
+import { XT, defaultX } from '../core/xt.js';
+
 /**
  * app/migrate.js
  *
@@ -11,14 +14,14 @@
 
 
 const steps = [];
-const migrate = {
+export const migrate = {
   step(fn, order = 50) {
     steps.push({ fn, order });
     steps.sort((a, b) => a.order - b.order);
   }
 };
 /** Runs every registered migration (called by restore()). */
-function xMigrate() {
+export function xMigrate() {
   for (const s of steps) s.fn();
 }
 
@@ -40,7 +43,7 @@ migrate.step(() => {
 }, 70);
 
 /** Writes the defaults that the panel of an element fills in lazily (so the project file does not depend on what was looked at). */
-function settleDefaults(e) {
+export function settleDefaults(e) {
   const X = XT[e.type];
   if (!X || !X.panel || X.lazyDefaults) return;
   try {

@@ -4,11 +4,11 @@
  * GKL sheet layout and stock packing for partitions and ceilings.
  */
 /* ---------- sheet layout (ГКЛ 1200 × L) — simplified, piece-based ---------- */
-const SH_LEN = [2000, 2500, 2700, 3000],
+export const SH_LEN = [2000, 2500, 2700, 3000],
   SH_W = 1200,
   SH_T = 12.5;
-const sheetLen = H => SH_LEN.find(l => l >= H) || 3000;
-function chooseOff(Wd, ops, base) {
+export const sheetLen = H => SH_LEN.find(l => l >= H) || 3000;
+export function chooseOff(Wd, ops, base) {
   let best = base,
     bv = Infinity;
   for (let j = 0; j < 12; j++) {
@@ -26,7 +26,7 @@ function chooseOff(Wd, ops, base) {
   }
   return { off: best, bad: bv };
 }
-function surfPieces(Wd, Hh, ops, off, Ls, alt) {
+export function surfPieces(Wd, Hh, ops, off, Ls, alt) {
   const cols = [];
   let x = -off;
   while (x < Wd - 1) {
@@ -63,7 +63,7 @@ function surfPieces(Wd, Hh, ops, off, Ls, alt) {
   });
   return out;
 }
-function pack1D(lengths, stock) {
+export function pack1D(lengths, stock) {
   const bins = [];
   for (const h of lengths.slice().sort((a, b) => b - a)) {
     if (h > stock) {
@@ -77,7 +77,7 @@ function pack1D(lengths, stock) {
   }
   return bins.length;
 }
-function packSheets(pieces, Ls) {
+export function packSheets(pieces, Ls) {
   let n = 0;
   const full = [],
     nar = [];
@@ -114,13 +114,13 @@ function packSheets(pieces, Ls) {
   return n + sb.length;
 }
 const PS_STOCK = [2750, 3000, 4000];
-function studStock(h) {
+export function studStock(h) {
   return PS_STOCK.find(l => l >= h) || 4000;
 }
 
 /* ---------- Knauf partition breakdown: frame + sheets per side/layer ---------- */
 /** Mutable state of this module that other modules read or change. */
-const gklSheetsState = {
+export const gklSheetsState = {
   gkCache: new Map(),
   gkVer: -1
 };

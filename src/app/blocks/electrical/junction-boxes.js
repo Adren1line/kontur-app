@@ -1,3 +1,16 @@
+import { isKnauf } from '../building/walls/wall-types.js';
+import { byId } from '../building/walls/walls.js';
+import { gofraFor } from './cables.js';
+import { wireRoute } from './routing.js';
+import { drawJunctionBox } from './wire-parts.js';
+import { wireClass, wireTopo } from './wiring.js';
+import { DEVK, cableMm } from '../routing/engineering-data.js';
+import { snapHooks } from '../view2d/snapping.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { P } from '../../core/geom.js';
+import { MB } from '../../core/mesh.js';
+
 /**
  * blocks/electrical/junction-boxes
  *
@@ -89,7 +102,7 @@ function jbType(e) {
 const wiresAt = e =>
   S.ents.filter(w => w.type === 'wire' && visible(w) && (w.from === e.id || w.to === e.id) && !/UTP|RG/.test(w.cable));
 /** The size of a box device: by hand, else the smallest with enough entries. */
-function jbSeries(e) {
+export function jbSeries(e) {
   const T = JB_T[jbType(e)];
   if (T.series.length === 1) return T.series[0];
   if (e.jsz && e.jsz !== 'auto') return T.series.find(x => x.k === e.jsz) || T.series[0];
@@ -117,7 +130,7 @@ function jbPick(n, gmax, list = JB_SERIES) {
 
 const JB = { v: -1, list: [], byDev: new Map(), byKey: new Map() };
 /** All boxes with their contents and checks (cached by the document version). */
-function jbAll() {
+export function jbAll() {
   if (JB.v === documentState.docVer) return JB.list;
   JB.v = documentState.docVer;
   JB.list = [];
@@ -130,9 +143,9 @@ function jbAll() {
   }
   return JB.list;
 }
-const jbOfDev = e => (jbAll(), JB.byDev.get(e.id) || null);
+export const jbOfDev = e => (jbAll(), JB.byDev.get(e.id) || null);
 /** The box at a free end of a wire (a joint on the route), if any. */
-function jbAtPoint(p) {
+export function jbAtPoint(p) {
   jbAll();
   return JB.byKey.get(pk(p)) || null;
 }
@@ -360,7 +373,7 @@ function build() {
   }
 }
 /** Signature of a box for the 3D cache. */
-function jbSig(box) {
+export function jbSig(box) {
   if (!box) return '';
   return (
     box.series.k +
@@ -436,7 +449,7 @@ function jbBind(el, e, changed) {
   });
 }
 /** Issues of all boxes. */
-function jbIssues(add_) {
+export function jbIssues(add_) {
   for (const B of jbAll()) for (const it of B.issues) add_(B.ent, it.lvl, it.msg, B.p);
   // joints of cables on the routes: they need a box placed by hand
   try {
@@ -458,7 +471,7 @@ function jbIssues(add_) {
   } catch (err) {}
 }
 /** Specification rows: boxes by size and the clamps. */
-function jbSpec(put) {
+export function jbSpec(put) {
   const L = jbAll();
   if (!L.length) return;
   const S_ = 'Электромонтаж: распаячные коробки';
@@ -490,7 +503,7 @@ function jbSpec(put) {
  * The frame of a box in plan coordinates: c — the centre of the lid face, u / v — along the sides, w — the lid normal
  * (outwards); the body goes from d = 0 to d = −h. d0 — the depth of the entries.
  */
-function jbFrame(box) {
+export function jbFrame(box) {
   const s = box.series,
     e = box.ent,
     T = JB_T[box.type || jbType(e)] || JB_T.surf;
@@ -527,7 +540,7 @@ function jbFrame(box) {
  * The entries of a box: all the slots of the series ({a, b, sa, sb} — position and outward direction) and the slot of
  * each cable (by the side it comes from).
  */
-function jbEntries(box, F) {
+export function jbEntries(box, F) {
   const s = box.series;
   const sides = [
     [1, 0],
@@ -583,14 +596,14 @@ function jbEntries(box, F) {
   return { slots, of };
 }
 /** The point of the entry of a cable (outside the cone), plan coordinates. */
-function jbEntryPt(box, x) {
+export function jbEntryPt(box, x) {
   const F = jbFrame(box);
   const E = jbEntries(box, F).of.get(x);
   if (!E) return null;
   return F.at(E.a + E.sa * 9, E.b + E.sb * 9, F.d0);
 }
 /** The entries of a box device for snapping and routing: [{k, p (plan), z}] — the point outside each entry. */
-function jbPorts(e) {
+export function jbPorts(e) {
   const box = { ent: e, p: e.p, series: jbSeries(e), type: jbType(e), inc: [] };
   const F = jbFrame(box);
   return jbEntries(box, F).slots.map((z, k) => {
@@ -602,7 +615,7 @@ function jbPorts(e) {
   });
 }
 /** The entry of a box under the point p (plan), if any: {dev, k, p, z}. */
-function jbPortAt(p, tol = 30) {
+export function jbPortAt(p, tol = 30) {
   let best = null;
   for (const e of S.ents) {
     if (!isBoxDev(e) || !visible(e) || Math.hypot(e.p.x - p.x, e.p.y - p.y) > 400) continue;
@@ -614,7 +627,7 @@ function jbPortAt(p, tol = 30) {
   return best;
 }
 /** 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws). */
-function jbWireKey(e) {
+export function jbWireKey(e) {
   try {
     return (
       '|jb' +
@@ -628,7 +641,7 @@ function jbWireKey(e) {
   }
 }
 /** The box devices get the model with their contents and the connection table. Called once by app/boot.js. */
-function initJunctionBoxes() {
+export function initJunctionBoxes() {
   // the entries of the boxes are snap points (as the outlets of a manifold)
   const prev = snapHooks.ports;
   snapHooks.ports = (w, R) => {

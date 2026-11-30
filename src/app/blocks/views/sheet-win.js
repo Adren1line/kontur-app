@@ -1,3 +1,13 @@
+import { SCALES } from '../drafting/text.js';
+import { log } from '../uikit/messages.js';
+import { dirty } from '../view2d/render.js';
+import { panFrom, winAngSet } from '../view2d/viewport.js';
+import { polyBox, shCur, turnP, vpAng, vpN, vpPC, vpPoly } from './sheet-model.js';
+import { SHT, camFor, camGeo, imgOf, imgWin } from './sheet-render.js';
+import { v3 } from './soft3d.js';
+import { uiHooks, view } from '../../core/document.js';
+import { afterRestore, changed, pushUndo } from '../../core/history.js';
+
 /**
  * blocks/views/sheet-win
  *
@@ -18,7 +28,7 @@
 
 
 /** Standard scales of a window (1:N) in the list of the view panel. */
-const VP_SCALES = [1, 2, 5, 10, 20, 25, 50, 75, 100, 200, 500];
+export const VP_SCALES = [1, 2, 5, 10, 20, 25, 50, 75, 100, 200, 500];
 const N_MIN = 0.2,
   N_MAX = 5000;
 /** Session of the active window: snap — the undo step is taken, dirty — the data changed, base — the camera base. */
@@ -31,19 +41,19 @@ const r3 = v => Math.round(v * 1000) / 1000;
 const r6 = v => Math.round(v * 1e6) / 1e6;
 
 /** The viewport whose window is active (entered by a double click), or null. */
-function winCur() {
+export function winCur() {
   const sh = SHT.on && SHT.win != null ? shCur() : null;
   return (sh && sh.items.find(i => i.id === SHT.win)) || null;
 }
 /** Kind of the window of a viewport: 'plan', 'cam' (camera view), 'img' (inserted drawing), null — not a view. */
-function winKind(it) {
+export function winKind(it) {
   if (!it) return null;
   if (it.t === 'img') return 'img';
   if (it.t === 'vp') return it.src.k === 'cam' ? 'cam' : it.src.k === 'plan' ? 'plan' : null;
   return null;
 }
 /** The camera base of the active window (null for a plan or a drawing). */
-const winBase = () => WIN.base;
+export const winBase = () => WIN.base;
 /** Says that the content of a locked view cannot be changed (not more often than once in two seconds). */
 function lockHint() {
   const t = Date.now();
@@ -53,7 +63,7 @@ function lockHint() {
 }
 
 /** Links that sheet-ui sets (the module of the sheet UI imports this one): levelBox(lv) — the box of the building elements of a level. */
-const winLink = { levelBox: null };
+export const winLink = { levelBox: null };
 
 /* ---------- content of a window: centre, scale, angle ---------- */
 /** Focal length (paper mm) of a perspective camera viewport. */
@@ -71,7 +81,7 @@ function camBase(it) {
  * base — the camera base when it is known (a camera moves relative to it). null: the content is not available (a drawing
  * whose source is lost).
  */
-function winInfo(it, base) {
+export function winInfo(it, base) {
   const a = vpAng(it);
   if (it.t === 'img') {
     const c = imgOf(it);
@@ -114,7 +124,7 @@ function winView(it, pv, info = winInfo(it)) {
   return { x: info.cm.x + d.x * info.N, y: info.cm.y + d.y * info.N, k: pv.k / info.N };
 }
 /** The paper view that shows the content view mv through the window (the inverse of winView). */
-function winPaper(it, mv, info = winInfo(it)) {
+export function winPaper(it, mv, info = winInfo(it)) {
   const c = vpPC(it),
     d = turnP(info.a, { x: (mv.x - info.cm.x) / info.N, y: (mv.y - info.cm.y) / info.N });
   return { x: c.x + d.x, y: c.y + d.y, k: mv.k * info.N };
@@ -135,7 +145,7 @@ function winSyncView(it) {
   if (info) Object.assign(view, winView(it, SHT.pv, info));
 }
 /** Opens the window of a viewport: the paper view stays as in SHT.pv, `view` becomes the content view. */
-function winOpen(it) {
+export function winOpen(it) {
   WIN.snap = false;
   WIN.dirty = false;
   WIN.base = winKind(it) === 'cam' ? camBase(it) : null;
@@ -144,7 +154,7 @@ function winOpen(it) {
   winSyncView(it);
 }
 /** Closes the active window; returns the paper view to go back to (the paper is where it was). */
-function winClose() {
+export function winClose() {
   const it = winCur(),
     info = it && winInfo(it, WIN.base);
   const pv = info ? winPaper(it, view, info) : null;
@@ -155,7 +165,7 @@ function winClose() {
   return pv;
 }
 /** Commits the changes of the window that was closed: one change of the document (one undo step was taken before). */
-function winCommit() {
+export function winCommit() {
   if (!WIN.dirty) return;
   WIN.dirty = false;
   changed();
@@ -190,7 +200,7 @@ function winSync() {
   return true;
 }
 /** Scale 1:N of the content of the window (about the window centre); false for a locked view. */
-function winScaleSet(it, N) {
+export function winScaleSet(it, N) {
   if (it.vlock) return false;
   const info = winInfo(it, SHT.win === it.id ? WIN.base : undefined);
   if (!info || !(N > 0)) return false;
@@ -202,7 +212,7 @@ function winScaleSet(it, N) {
  * Fits the content into the window: a plan — the level (a standard scale) or the points pts (a free scale); a camera —
  * the model; a drawing — the whole drawing. Returns false for a locked view.
  */
-function winFit(it, pts = null) {
+export function winFit(it, pts = null) {
   if (it.vlock) {
     lockHint();
     return false;
@@ -238,19 +248,19 @@ function winFit(it, pts = null) {
   return true;
 }
 /** Sets the angle (rad) of the content of a viewport: 0 removes it. */
-function winRotApply(it, a) {
+export function winRotApply(it, a) {
   while (a > Math.PI) a -= 2 * Math.PI;
   while (a <= -Math.PI) a += 2 * Math.PI;
   if (Math.abs(a) < 1e-9) delete it.rot;
   else it.rot = r6(a);
 }
 /** The angle (rad) of the active window (ПОВОРОТЭКРАНА inside a window reads it), null when no window is active. */
-function winRotGet() {
+export function winRotGet() {
   const it = winCur();
   return it ? vpAng(it) : null;
 }
 /** ПОВОРОТЭКРАНА inside an active window: turns its content by a (rad); false when no window is active. */
-function winRotSet(a) {
+export function winRotSet(a) {
   const it = winCur();
   if (!it) return false;
   if (it.vlock) {
@@ -300,7 +310,7 @@ function orbitDir(f0, dx, dy) {
   return v3.nrm(f).map(r6);
 }
 /** Left button inside the active window of a camera or a drawing: starts the orbit (camera) or the pan (drawing). */
-function winDown(sx, sy) {
+export function winDown(sx, sy) {
   const it = winCur(),
     kind = winKind(it);
   if (!it || kind === 'plan') return false;
@@ -314,7 +324,7 @@ function winDown(sx, sy) {
   return true;
 }
 /** A move of such a drag; true when the drag is a window drag. */
-function winDrag(d, sx, sy) {
+export function winDrag(d, sx, sy) {
   if (d.mode !== 'orbit' && d.mode !== 'wpan') return false;
   const dx = sx - d.s0.x,
     dy = sy - d.s0.y;
@@ -337,12 +347,12 @@ function winDrag(d, sx, sy) {
 
 /* ---------- frame edits keep the content where it is on the paper ---------- */
 /** Remembers the content of the viewport before its frame is edited (a camera is fitted first, so that it stays). */
-function keepStart(it) {
+export function keepStart(it) {
   const info = winKind(it) ? winInfo(it, winKind(it) === 'cam' ? camBase(it) : undefined) : null;
   return info ? { c: vpPC(it), info } : null;
 }
 /** After the frame is edited: the content gets the shift of the window centre, so that it does not move on the paper. */
-function keepEnd(it, st) {
+export function keepEnd(it, st) {
   if (!st) return;
   const c = vpPC(it),
     d = turnP(-st.info.a, { x: c.x - st.c.x, y: c.y - st.c.y }),
@@ -350,25 +360,25 @@ function keepEnd(it, st) {
   winApply(it, { x: st.info.cm.x + d.x * k, y: st.info.cm.y + d.y * k }, k, st.info.base);
 }
 /** Takes the box of the contour as the frame of the viewport. */
-function boxFromPoly(it) {
+export function boxFromPoly(it) {
   const P_ = vpPoly(it);
   if (!P_) return;
   const [x0, y0, x1, y1] = polyBox(P_);
   Object.assign(it, { x: r2(x0), y: r2(y0), w: r2(x1 - x0), h: r2(y1 - y0) });
 }
 /** Gives the viewport a window of a complex shape (a polygon of paper points, ≥ 3); the content stays where it is. */
-function winContour(it, pts) {
+export function winContour(it, pts) {
   const st = keepStart(it);
   it.poly = pts.map(p => ({ x: r2(p.x), y: r2(p.y) }));
   boxFromPoly(it);
   keepEnd(it, st);
 }
 /** Returns the usual rectangular window (the frame stays as the box of the contour was). */
-function winRect(it) {
+export function winRect(it) {
   delete it.poly;
 }
 /** Vertices (and the mid-edge points for adding a vertex) of the contour as handles: [x, y, key]. */
-function polyHandles(it) {
+export function polyHandles(it) {
   const P_ = vpPoly(it);
   if (!P_) return [];
   const out = P_.map((p, i) => [p.x, p.y, 'v' + i]);

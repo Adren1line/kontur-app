@@ -1,3 +1,54 @@
+import { kw, mkDuct, placeOnWall } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { avSlabU, hvHooksAv } from './air-calc.js';
+import { ahuDetail } from './clim-detail.js';
+import { climChecks, climCtlRows, climCtlSummary, climDrawPorts, climSpec, climSync } from './clim-ports.js';
+import {
+  DB_SIDES,
+  dbBuild,
+  dbChecks,
+  dbDefaults,
+  dbDim,
+  dbFlow,
+  dbLabel,
+  dbSec,
+  dbSpecName,
+  dbSpigotFlows,
+  dbSpigotsL,
+} from './dist-box.js';
+import { ductTransition3 } from './duct-fittings.js';
+import {
+  RF_KIND,
+  isRF,
+  rfBuild,
+  rfDefaults,
+  rfDim,
+  rfFlange,
+  rfInOff,
+  rfLabel,
+  rfMark,
+  rfPoly,
+  rfRows,
+  rfSpec,
+  rfSpigotsL,
+} from './rect-fittings.js';
+import { DEVK, FAMS, LP, devF, devS, ductW, secTxt, sysOf, xfLocal } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups, xRows } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { hexA, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { addSheet, shInner } from '../views/sheet-model.js';
+import { addCamVp, addPlanVp } from '../views/sheet-ui.js';
+import { S, documentState, ensureLayer, hasLeader, view, visible } from '../../core/document.js';
+import { C, TAU, ctx } from '../../core/env.js';
+import { P, add, dist, dot, fmt, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { query, queryAny, queryFirst } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/hvac/air-units
  *
@@ -126,7 +177,7 @@ const HV_KIND = {
 /* ---------- geometry ---------- */
 const ahuOf = e => AHU_CAT[e.model] || AHU_CAT['komf-r700f'];
 /** Characteristic of an air handling unit from its model: { q, pa, qmax, curve, setQ } — nominal flow and pressure, max flow, catalogue curve if any, the set flow. */
-function hvMachine(e) {
+export function hvMachine(e) {
   const a = ahuOf(e);
   return { q: a.q, pa: a.pa, qmax: a.qmax, curve: a.curve, setQ: +e.flow || a.q };
 }
@@ -134,7 +185,7 @@ function hvMachine(e) {
 const ahuVert = e =>
   e.vert != null && e.vert !== '' ? e.vert === true || e.vert === 1 || e.vert === '1' : ahuOf(e).mount === 'floor';
 /** The height of the unit's reference: ahu and plen — the bottom of the body, sil — its axis. */
-function hvZ(e) {
+export function hvZ(e) {
   const ceil = S.ceil || 2700;
   if (e.z != null && isFinite(+e.z)) return +e.z;
   // everything hangs under the slab: above the suspended ceiling when there is room, never inside the slab
@@ -158,7 +209,7 @@ const silName = e => {
 /** A reducer: the length of the cone by the difference of the diameters; a tee: the branch plus the collars. */
 const redLen = e => Math.max(100, Math.round(Math.abs((+e.d || 200) - (+e.d2 || 160)) * 1.2 + 80));
 const teeLen = e => Math.round((+e.d2 || 160) * (+e.ang === 45 ? 1.5 : 1) + 120);
-function hvDim(e) {
+export function hvDim(e) {
   if (e.kind === 'dbox') return dbDim(e);
   if (isRF(e.kind)) return rfDim(e);
   if (e.kind === 'ahu') {
@@ -299,7 +350,7 @@ function hvSpigotsRaw(e) {
   return out;
 }
 /** Spigots in the world: { p:[x,y,z] (the end of the spigot), dir, d, role, sys, n, e }. */
-function hvSpigots(e) {
+export function hvSpigots(e) {
   const s = devS(e),
     f = devF(e),
     z0 = hvZ(e);
@@ -334,7 +385,7 @@ function hvPoly(e) {
   ].map(([x, y]) => LP(e, x, y));
 }
 /** Free area of the slot grille of a plenum, m², and the air velocity in the slots. */
-function plenSlot(e) {
+export function plenSlot(e) {
   const L = hvDim(e)[0];
   const ns = Math.max(1, Math.round(+e.slots || 2)),
     sw = +e.sw || 30;
@@ -357,7 +408,7 @@ function hvMark(e) {
  * The text of a unit. `short` is the drawing form: a mark and the figures that are read off the sheet; the
  * model of the catalogue stays in the properties and in the specification.
  */
-function hvLabel(e, short) {
+export function hvLabel(e, short) {
   if (e.kind === 'dbox') return dbLabel(e, short);
   if (isRF(e.kind)) return rfLabel(e);
   if (e.kind === 'ahu') {
@@ -379,7 +430,7 @@ function hvLabel(e, short) {
 }
 
 /* ---------- 3D ---------- */
-const hvShade = (h, k) => {
+export const hvShade = (h, k) => {
   const n = parseInt(String(h).replace('#', ''), 16) || 0;
   const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v =>
     Math.max(0, Math.min(255, Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k))))
@@ -581,9 +632,9 @@ function hvBuild(e, mb) {
 
 /* ---------- flexible ducts ---------- */
 /** 3D path of a duct: per-point z (flexible connections) or the duct's axis height. */
-const ductPath3 = e => ductDetour(e, ductPath3raw(e));
+export const ductPath3 = e => ductDetour(e, ductPath3raw(e));
 /** The path as drawn (no detours). */
-const ductPath3raw = e => e.pts.map(p => [p.x, p.y, p.z != null ? +p.z : +e.z || 0]);
+export const ductPath3raw = e => e.pts.map(p => [p.x, p.y, p.z != null ? +p.z : +e.z || 0]);
 /*
  * Detours under beams: a level leg whose top would cut into a beam (its bottom lower than the top of the duct plus
  * a gap) dips under it — a rigid duct down by 90° elbows before the beam, along under it, up after it, at a distance
@@ -716,7 +767,7 @@ function segPolyInterval(a, b, poly, r) {
   }
   return t1 - t0 > 1e-6 ? [t0, t1] : null;
 }
-function ductLen3(e) {
+export function ductLen3(e) {
   const q = ductPath3(e);
   let L = 0;
   for (let i = 1; i < q.length; i++)
@@ -962,11 +1013,11 @@ const AHU_W = {
   'brz-900re': 2500,
   'brz-500rp': 4200
 };
-const unitPower = e =>
+export const unitPower = e =>
   e.type === 'hvu' ? AHU_W[e.model] || 1000 : Math.round(((+e.cap || 3.5) * 1000) / 3 / 50) * 50;
 const PWR_KIND = { out: 'электровывод (кабель в клеммы блока)', sock: 'розетка' };
 /** The power point of a unit: the one made for it, else any socket or outlet within 2 m. */
-function powerNear(e) {
+export function powerNear(e) {
   return (
     queryFirst('dev', d => d.feeds === e.id) ||
     queryFirst(
@@ -977,7 +1028,7 @@ function powerNear(e) {
   );
 }
 /** Puts an outlet or a socket for the unit on the nearest wall, at the height of the unit. */
-function addPower(e) {
+export function addPower(e) {
   const pl = placeOnWall(e.p, 'wall');
   const kind = e.pwr === 'sock' ? 'sock1' : 'eout';
   const z =
@@ -1005,7 +1056,7 @@ function addPower(e) {
   return d;
 }
 /** The row of the properties: the kind of the power point, its state and the button. */
-function powerRows(e) {
+export function powerRows(e) {
   const d = powerNear(e);
   return (
     cR('Мощность', `≈ ${unitPower(e)} Вт`) +
@@ -1021,7 +1072,7 @@ function powerRows(e) {
   );
 }
 /* ---------- checks ---------- */
-function hvChecks(e) {
+export function hvChecks(e) {
   const out = [];
   if (e.kind === 'ahu') {
     const a = ahuOf(e);
@@ -1059,7 +1110,7 @@ function spigotLinked(q) {
   );
 }
 /** Checks of a flexible duct: the length limit and the bend radius. */
-function flexChecks(e) {
+export function flexChecks(e) {
   if (!e.flex) return [];
   const out = [];
   const L = ductLen3(e),
@@ -1564,7 +1615,7 @@ function dbAction(e, a) {
 
 /* ---------- connections ---------- */
 /** The duct ends standing at the spigots of a unit: [{ d: duct, i: point index, k: spigot index }]. */
-function hvPorts(e) {
+export function hvPorts(e) {
   const sp = spKeyed(e);
   const out = [];
   for (const d of S.ents) {
@@ -1697,7 +1748,7 @@ const INLINE_KINDS = ['red', 'tee', 'sil', ...Object.keys(RF_KIND)];
  * except a short stub (one run) and the ducts of an inline fitting (a reducer, a tee, a silencer) — those take it:
  * on a longer run a different Ø of the spigot is a place of a transition (checks, specification, drawing).
  */
-function hvFollow(e, links) {
+export function hvFollow(e, links) {
   const sp = spKeyed(e);
   for (const { d, i, key, old } of links) {
     const q = sp.find(x => x.key === key);
@@ -1730,7 +1781,7 @@ let SPC = { v: -1, l: [] };
  * p (the end), u (unit vector along the duct, away from the end), len }]. Such a place needs a transition d1/d2:
  * it is drawn as a short cone at the end, counted in the specification and noted by the checks. Per document version.
  */
-function ductTransitions(e) {
+export function ductTransitions(e) {
   if (!e.pts || e.pts.length < 2) return [];
   const k =
     documentState.docVer + '|' + JSON.stringify(e.pts) + '|' + e.z + '|' + e.shape + e.d + '|' + e.w + '|' + e.hh;
@@ -1788,11 +1839,11 @@ function trDiff(a, b) {
   return a.shape === 'rect' ? Math.abs(a.w - b.w) > 0.5 || Math.abs(a.hh - b.hh) > 0.5 : Math.abs(a.d - b.d) > 0.5;
 }
 /** The name of a section: «Ø160» or «400×200». */
-function trLabel(s) {
+export function trLabel(s) {
   return s.shape === 'rect' ? `${s.w}×${s.hh}` : `Ø${s.d}`;
 }
 /** The name of a transition between two sections: round–round «Ø200/Ø160» (larger first), otherwise «400×200/Ø160». */
-function trName(t) {
+export function trName(t) {
   const a = t.s1,
     b = t.s2;
   if (a.shape === 'round' && b.shape === 'round') return `Ø${Math.max(a.d, b.d)}/Ø${Math.min(a.d, b.d)}`;
@@ -1805,7 +1856,7 @@ function trName(t) {
  * The ends of the taps (ducts with tap: true) lying on the axis of a main duct: [{ d: tap, i: end, seg, u }] with
  * the number of the run of the main and the parameter along it. Taken before the main changes (XT.duct.portsOf).
  */
-function ductPorts(m) {
+export function ductPorts(m) {
   if (m.type !== 'duct' || m.flex || m.tap || m.link || !m.pts || m.pts.length < 2) return [];
   const out = [];
   for (const t of S.ents) {
@@ -1836,7 +1887,7 @@ function ductPorts(m) {
   return out;
 }
 /** After the main changed (XT.duct.followPorts): the ends of its taps go to the same run and parameter. */
-function ductFollow(m, links) {
+export function ductFollow(m, links) {
   for (const { d, i, seg, u } of links) {
     const k = Math.min(seg, m.pts.length - 1);
     if (k < 1) continue;
@@ -1952,7 +2003,7 @@ function spigotPath(a, b, rigid) {
  * equipment (an adapter to a ducted air conditioner, a silencer to an air handling unit…), whichever is closer;
  * the own system is preferred. Returns how many connections were made; flexConnect.why says why none.
  */
-function flexConnect(e, main, opt = {}) {
+export function flexConnect(e, main, opt = {}) {
   const all = (e.type === 'hvu' ? hvSpigots(e) : uiSpigots(e)).filter(q => q.role !== 'oda' && q.role !== 'eha');
   const round = all;
   const sp = round.filter(q => !spigotLinked(q));
@@ -2043,7 +2094,7 @@ function flexConnect(e, main, opt = {}) {
 }
 flexConnect.why = '';
 /** The axis height of a duct: the height of its longest horizontal run. */
-function ductAxisZ(e) {
+export function ductAxisZ(e) {
   const q = ductPath3(e);
   let best = q[0][2],
     bl = -1;
@@ -2074,10 +2125,10 @@ function ductBends3(e) {
   return out;
 }
 /** Spigots of other units (ducted air conditioners with chambers) — filled by air-conditioners.js. */
-const hvHooks = { acSpigots: null };
+export const hvHooks = { acSpigots: null };
 const uiSpigots = e => (e.type === 'ac' && hvHooks.acSpigots ? hvHooks.acSpigots(e) : []);
 /** All spigots of the model, for the duct command and the snaps. */
-function allSpigots() {
+export function allSpigots() {
   const out = [];
   for (const e of S.ents) {
     if (!visible(e)) continue;
@@ -2086,7 +2137,7 @@ function allSpigots() {
   }
   return out;
 }
-function spigotAt(p, r, skip) {
+export function spigotAt(p, r, skip) {
   // the whole spigot counts (its tube from the body to the end) plus 12 px on the screen — never a fixed distance in
   // mm: zoomed in, a click 100 mm in front of a spigot is far from it
   const tol = r != null ? r : 12 / (view.k || 1);
@@ -2109,7 +2160,7 @@ function spigotAt(p, r, skip) {
 
 /* ---------- labels ---------- */
 /** The label text of a ventilation element, or null. */
-function ventLabel(t, short) {
+export function ventLabel(t, short) {
   if (!t) return null;
   if (t.type === 'duct') return t.shape === 'rect' ? `${fmt(t.w)}×${fmt(t.hh)}` : `ø${fmt(t.d)}`;
   if (t.type === 'hvu') return hvLabel(t, short);
@@ -2139,7 +2190,7 @@ function labelAnchor(t) {
  * units, ducted air conditioners): the text shelf goes to the free side among 8 directions so that the boxes do
  * not overlap each other. Returns the number of leaders added.
  */
-function labelSystems(ids) {
+export function labelSystems(ids) {
   const els = S.ents.filter(
     t =>
       visible(t) &&
@@ -2197,7 +2248,7 @@ function ventIds() {
 
 /* ---------- commands ---------- */
 /** The command of an equipment part: «kind» is ahu, sil, red, tee, plen, dbox or one of the rectangular fittings. */
-function mkHvu(kind0) {
+export function mkHvu(kind0) {
   const kind = kind0 || 'ahu';
   let rot = mkHvu['r' + kind] || 0,
     o = mkHvu['o' + kind] || {},
@@ -2376,7 +2427,7 @@ function ductEndAt(p, tol) {
  * A fitting clicked at the free end of a duct goes onto it: its inlet on the end, the duct's height, Ø and system,
  * turned along the run (a vertical end is skipped — fittings stand on horizontal runs).
  */
-function attachAtEnd(kind, p, o = {}) {
+export function attachAtEnd(kind, p, o = {}) {
   const h = ductEndAt(p);
   if (!h || (h.d.shape === 'rect') !== isRF(kind)) return null;
   const nb = h.i === 0 ? h.d.pts[1] : h.d.pts[h.d.pts.length - 2];
@@ -2416,12 +2467,12 @@ function attachAtEnd(kind, p, o = {}) {
   return e;
 }
 /** Cuts a duct at a point and puts a silencer into the gap (axis, height, Ø and system of the duct). */
-const insertSilencer = (d, i, c, o = {}) => insertInline('sil', d, i, c, o);
+export const insertSilencer = (d, i, c, o = {}) => insertInline('sil', d, i, c, o);
 /**
  * Cuts a round duct at a point and puts an inline part into the gap: a silencer, a reducer (the run after it takes
  * the smaller Ø) or a tee (the branch stays free for a duct drawn by hand). flip — the part turned end for end.
  */
-function insertInline(kind, d, i, c, o = {}) {
+export function insertInline(kind, d, i, c, o = {}) {
   const dd = kind === 'sil' ? SIL_SNAP(d.d || 160) : +d.d || 160;
   const part = isRF(kind)
     ? rfFit(kind, d, o)
@@ -2570,7 +2621,7 @@ function mkLabels() {
  * Album sheets of the ventilation: the plan (systems over the dimmed architecture, with the leaders), the
  * axonometric scheme (systems only, with leaders) and the 3D view with the walls and without the ceilings.
  */
-function ventAlbum() {
+export function ventAlbum() {
   const ids = ventIds();
   if (!ids.length) {
     log('В проекте нет воздуховодов и оборудования вентиляции', true);

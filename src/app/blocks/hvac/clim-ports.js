@@ -1,3 +1,21 @@
+import { placeOnWall } from '../commands/commands.js';
+import { acPorts } from './ac-lines.js';
+import { ACD, ACP, acCap, acDim, acOutF, acZ } from './air-conditioners.js';
+import { hvDim, hvZ, powerNear, unitPower } from './air-units.js';
+import { portHooks } from '../routing/asset-ports.js';
+import { CABLE_MAXA, DEVK, FAMS, LP, climHooks } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xRows } from '../uikit/forms.js';
+import { pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { TFONT, ctx } from '../../core/env.js';
+import { P, dist } from '../../core/geom.js';
+import { addEnt, eraseIds } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/hvac/clim-ports
  *
@@ -48,11 +66,11 @@ const CTL_CAT = {
   t86: { n: 'Термостат фанкойла 86×86 (3 скорости, лето/зима)', w: 86, fc: true }
 };
 /** Flags of the control of a machine: { wired, ir, wifi, bms, model } (empty object — nothing chosen). */
-const climCtl = e => e.ctl || {};
+export const climCtl = e => e.ctl || {};
 /** Whether the air conditioner entity is a fan coil (water). */
 const isFc = e => e.type === 'ac' && e.fc === 'water';
 /** Number of water circuits of a fan coil: 4-pipe — heating and cooling, otherwise one. */
-const fcCircuits = e =>
+export const fcCircuits = e =>
   isFc(e) ? (e.fcp === '4' ? ['heat', 'cool'] : [e.fcc === 'cool' ? 'cool' : 'heat']) : [];
 /** Nominal pipe Ø of the water connections of a fan coil by its cooling power. */
 const fcD = e => (acCap(e) >= 5 ? 20 : 16);
@@ -259,7 +277,7 @@ function ahuPorts(e) {
   return out;
 }
 /** The ports of a climate machine (a fan coil, an air conditioner with its outdoor unit, an air handling unit): [{ k, n, s, d, p, z, dir, req, out, inst, port }]; [] for anything else. */
-function climPorts(e) {
+export function climPorts(e) {
   try {
     if (e.type === 'ac') return isFc(e) ? fcPorts(e) : acIndoorPorts(e);
     if (e.type === 'hvu' && e.kind === 'ahu') return ahuPorts(e);
@@ -333,7 +351,7 @@ portHooks.ext.push(allClimPorts);
 
 /* ---------- plan ---------- */
 /** Marks of the ports on the plan: a dot of the colour of the port (red ring where a required one is not connected) and the label when close. */
-function climDrawPorts(e, ghost) {
+export function climDrawPorts(e, ghost) {
   if (ghost || view.k < 0.03) return;
   const st = climPortStatus(e);
   ctx.save();
@@ -362,7 +380,7 @@ function wifiLevel(e) {
   return { v };
 }
 /** Checks of the ports and of the control of a machine: [[level, text]] — not connected water / drain / freon / control ports and the Wi-Fi coverage. */
-function climChecks(e) {
+export function climChecks(e) {
   const out = [];
   for (const s of climPortStatus(e))
     if (!s.ok && s.why && s.port.req && s.port.k !== 'pwr')
@@ -382,13 +400,13 @@ function climChecks(e) {
 
 /* ---------- control: group of the properties and the wired panel ---------- */
 /** Short text of the chosen ways of control for the head of the group. */
-function climCtlSummary(e) {
+export function climCtlSummary(e) {
   const c = climCtl(e),
     t = [c.wired && 'пульт', c.ir && 'ИК', c.wifi && 'телефон', c.bms && 'BMS'].filter(Boolean);
   return t.length ? t.join(', ') : 'нет';
 }
 /** Rows of the «Управление» group: wired panel, IR remote, phone, BMS, the model of the panel, the state of the panel and the cable. */
-function climCtlRows(e) {
+export function climCtlRows(e) {
   const c = climCtl(e),
     pa = climPanelOf(e);
   const mods = Object.entries(CTL_CAT)
@@ -418,7 +436,7 @@ function climCtlCable(e, pa) {
   return Math.round(L / 100) / 10;
 }
 /** After the «Управление» flags changed: puts the wired panel on the nearest wall (a device `acrc` bound to the machine) or removes it; returns the panel or null. */
-function climSync(e) {
+export function climSync(e) {
   const want = !!climCtl(e).wired;
   const have = S.ents.filter(d => d.kind === 'acrc' && d.acu === e.id);
   if (!want) {
@@ -447,7 +465,7 @@ function climSync(e) {
 
 /* ---------- specification ---------- */
 /** Rows of the climate machine's specification that come from its ports and control (the piping of a fan coil, breaker and cable, remotes, modules, control cable). */
-function climSpec(e, put) {
+export function climSpec(e, put) {
   const S_ = e.type === 'hvu' ? 'Вентиляция' : 'Кондиционирование';
   const one = (k, name, u = 'шт', q = 1) =>
     put(S_, k, { name, u }, r => {

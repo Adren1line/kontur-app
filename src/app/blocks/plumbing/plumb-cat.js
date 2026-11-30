@@ -1,3 +1,6 @@
+import { FIXK } from './fixtures.js';
+import { hideState } from '../../core/document.js';
+
 /**
  * blocks/plumbing/plumb-cat
  *
@@ -10,7 +13,7 @@
 
 
 /** The categories: short caption (palette, chips), full name (hints) and the section title of the specification. */
-const PLUMB_CATS = {
+export const PLUMB_CATS = {
   1: {
     n: 'Закладная',
     sec: 'Сантехника: закладная',
@@ -37,10 +40,10 @@ const PLUMB_CATS = {
   }
 };
 /** Display state: which categories are shown (true). Not saved in the project. */
-const plumbShow = { 1: true, 2: true, 3: true, 4: true };
+export const plumbShow = { 1: true, 2: true, 3: true, 4: true };
 
 /** Category 1..4 of a plumbing fixture by the field `cat` of its kind (default 3); 0 for an element that is not a fixture (a pipe). */
-function plumbCat(e) {
+export function plumbCat(e) {
   if (!e || e.type !== 'fix') return 0;
   const K = FIXK[e.kind];
   const c = K && K.cat != null ? (typeof K.cat === 'function' ? K.cat(e) : K.cat) : 3;
@@ -53,7 +56,7 @@ function plumbCatHidden(e) {
 }
 
 /** Switches the display of a category on or off (the plan and 3D redraw by the caller); returns the state. */
-function plumbShowSet(cat, on) {
+export function plumbShowSet(cat, on) {
   plumbShow[cat] = !!on;
   hideState.pred = Object.values(plumbShow).some(v => v === false) ? plumbCatHidden : null;
   return plumbShow[cat];

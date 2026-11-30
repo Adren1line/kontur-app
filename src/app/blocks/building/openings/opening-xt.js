@@ -1,3 +1,23 @@
+import { defDoorCfg, defEntry } from './doors.js';
+import { bindCfg, doorPanel, winPanel } from './opening-panels.js';
+import {
+  OPENING_BUSY_MSG,
+  OPENING_OFF_MSG,
+  openingOff,
+  openingOffGroup,
+  openingRehost,
+  openingSlot,
+} from './opening-place.js';
+import { defWinCfg } from './windows.js';
+import { getProf } from '../walls/profiles.js';
+import { isFramedType, typeOf } from '../walls/wall-types.js';
+import { RFK, byId, opInfo } from '../walls/walls.js';
+import { drawOpening } from '../../view2d/render.js';
+import { buildDoor3, buildWin3 } from '../../view3d/build.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { dot, fmt, inPoly, mid, sub } from '../../../core/geom.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/openings/opening-xt.js
  *

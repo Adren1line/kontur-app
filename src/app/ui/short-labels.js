@@ -6,7 +6,7 @@
  * names there. One dictionary for the whole program: the code keeps its full texts, the screen shows the short ones.
  */
 /** Full text → short label. */
-const SHORT = {
+export const SHORT = {
   // electrical
   'Оптимизировать проводку': 'Собрать проводку',
   'Дотянуть до щита': 'До щита',
@@ -244,7 +244,7 @@ function scan(root) {
   root.querySelectorAll && root.querySelectorAll(SL_SEL).forEach(apply);
 }
 /** Watches the page and shortens labels as panels are rebuilt. */
-function initShortLabels() {
+export function initShortLabels() {
   if (typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
   try {
     document.documentElement.lang = 'ru';

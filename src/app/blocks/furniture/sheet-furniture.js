@@ -1,3 +1,13 @@
+import { opInfo } from '../building/walls/walls.js';
+import { FINM, faceFinishAt, zoneCalc } from '../finishes/finishing.js';
+import { cbDefaults, hingesFor } from './cabinets.js';
+import { PART_OPEN, partCarcass, partsEditor, partsToCut } from './parts-editor.js';
+import { esc } from '../uikit/dom.js';
+import { openWindow } from '../uikit/window.js';
+import { $ } from '../../core/env.js';
+import { add, mul, sub } from '../../core/geom.js';
+import { pushUndo } from '../../core/history.js';
+
 /**
  * blocks/furniture/sheet-furniture
  *
@@ -47,7 +57,7 @@ const sfP = (k, n, mat, x, y, z, w, d, h, extra) => ({
 });
 
 /** Parts of a preset for an item w × h × d (carcass depth d; fronts in front of it). */
-function sheetPreset(kind, c) {
+export function sheetPreset(kind, c) {
   const w = +c.w,
     h = +c.h,
     d = +c.d,
@@ -120,7 +130,7 @@ function sheetPreset(kind, c) {
 }
 
 /** cabParts of an own item: parts for the drawings / spec / 3D, fronts for the hardware and the plan. */
-function sheetParts(c) {
+export function sheetParts(c) {
   const t = +c.t || 16;
   const parts = partsToCut(
     c.parts || [],
@@ -147,7 +157,7 @@ function sheetParts(c) {
 }
 
 /** Hardware of an own item: [name, qty, unit]. */
-function sheetHardware(c, R) {
+export function sheetHardware(c, R) {
   const out = [];
   const add_ = (n, q, u = 'шт') => {
     if (!q) return;
@@ -202,7 +212,7 @@ function sheetHardware(c, R) {
 /* ---------- the editor dialog ---------- */
 let SHF = null;
 /** Opens the parts editor of an own item: parts, presets, hinges, own hardware. done() after every change. */
-function openSheetEditor(e, done) {
+export function openSheetEditor(e, done) {
   const c = e.cfg;
   let dlg = $('#shdlg');
   if (!dlg || !SHF || !SHF.win)
@@ -307,7 +317,7 @@ function renderSheet() {
  * the wall on the chosen side (with the wall's panel finish, if there is one, it continues the panel). No casing,
  * a push latch. Returns the new item (a cab with own parts) or null with a reason.
  */
-function hiddenDoorFor(o, side = 1) {
+export function hiddenDoorFor(o, side = 1) {
   const I = opInfo(o);
   if (!I) return { err: 'Проём не в стене' };
   if ((o.shape || 'rect') !== 'rect' || (+o.r || 0) > 0)

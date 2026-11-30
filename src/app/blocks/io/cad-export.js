@@ -1,3 +1,37 @@
+import { LV, lvCur } from '../building/slabs/levels.js';
+import { DR_K } from '../furniture/drilling.js';
+import {
+  FD_KERF,
+  FD_SHEET,
+  FD_TRIM,
+  edgeInfo,
+  fdBlobSave,
+  furnModel,
+  furnSheets,
+} from '../furniture/furniture-drawings.js';
+import { kitFrontsOf, kitLayout } from '../furniture/kitchen.js';
+import { aciOf, cadAdd, cadLayer, cadLtype, cadMerge, cadNew, cadShift } from './cad-doc.js';
+import { DWG_VERS, cadFromFile, cadToPlan, scaleCad } from './cad-import.js';
+import { cadRecorder } from './cad-record.js';
+import { writeDWG } from './dwg-write.js';
+import { INSUNITS_MM } from './dxf-read.js';
+import { writeDXF } from './dxf-write.js';
+import { busy, openImportWindow, readFile } from './import.js';
+import { svgToCad } from './svg-cad.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { CAD, dirty, drawModel, renderState } from '../view2d/render.js';
+import { s2w, swapWH, zoomExtents } from '../view2d/viewport.js';
+import { proj, shSize, withLv } from '../views/sheet-model.js';
+import { SHT, drawSheet } from '../views/sheet-render.js';
+import { entTris } from '../views/soft3d.js';
+import { S, docView, hideState, in2d, layerOf, view, visible, wsHide } from '../../core/document.js';
+import { samplePts } from '../../core/entity-geometry.js';
+import { $, C, swapCtx } from '../../core/env.js';
+import { selAssign, selSet } from '../../core/model-api.js';
+import { NV } from '../../core/xt.js';
+import { inkC, paperColors } from '../../ui/theme.js';
+
 /**
  * io/cad-export.js
  *
@@ -193,7 +227,7 @@ function furnLayer(el, st) {
   return w >= 0.5 ? 'Контуры' : 'Чертёж';
 }
 /** Furniture drawings (all sheets, or one) → CAD document in sheet mm. */
-function furnCad(kind, id, only) {
+export function furnCad(kind, id, only) {
   const M = furnModel(kind, id);
   if (!M) return null;
   const SH = furnSheets(M);
@@ -255,7 +289,7 @@ const T11 = (cad, p, s, h, layer = 'Текст', o = {}) => cadAdd(cad, { t: 'te
  * Furniture drawings in real size (1:1, mm) for work in CAD: module fronts, every part with its edging, holes and
  * sizes, and the cutting maps of the boards — each block below the previous one.
  */
-function furnCad11(kind, id) {
+export function furnCad11(kind, id) {
   const M = furnModel(kind, id);
   if (!M) return null;
   const cad = cadNew();
@@ -738,12 +772,12 @@ const safeName = s =>
     .replace(/[\\/:*?"<>|×]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-function saveCad(cad, base, fmt) {
+export function saveCad(cad, base, fmt) {
   if (!cad || !cad.ents.length) return log('Нечего выгружать: на чертеже нет видимых элементов', true);
   fdBlobSave(`${safeName(base)}.${fmt}`, cadBlob(cad, fmt));
 }
 /** ZIP (stored, UTF-8 names) of [name, Uint8Array] pairs. */
-function zipStore(files) {
+export function zipStore(files) {
   const crcT = (() => {
     const t = new Uint32Array(256);
     for (let i = 0; i < 256; i++) {
@@ -836,7 +870,7 @@ function zipStore(files) {
 }
 const cadBytes = (cad, fmt) => (fmt === 'dxf' ? new TextEncoder().encode(writeDXF(cad)) : writeDWG(cad));
 /** CNC files of a furniture item: one layout file, or a ZIP with one file per part. */
-function saveCnc(M, fmt, perPart) {
+export function saveCnc(M, fmt, perPart) {
   const base = safeName(M.title) + ' — ЧПУ';
   const parts = M.P.filter(p => p.ex && p.ex.holes && p.ex.holes.length);
   if (!parts.length) return log('У деталей нет присадки', true);
@@ -848,7 +882,7 @@ function saveCnc(M, fmt, perPart) {
 /* ---------- dialog ---------- */
 const CADX = { what: 'plan', fmt: 'dwg' };
 /** Opens the «Экспорт в DWG / DXF» window: what to export, the format and the annotation scale; «Сохранить» builds and downloads the file. */
-function openCadExport() {
+export function openCadExport() {
   const shN = proj().sheets.length,
     lvN = LV().list.length;
   const opt = (v, t, dis) =>
@@ -901,7 +935,7 @@ function cadxGo(win) {
 }
 
 /* ---------- import dialog ---------- */
-async function openCadImport(f) {
+export async function openCadImport(f) {
   const ext = f.name.split('.').pop().toLowerCase();
   let bytes;
   try {

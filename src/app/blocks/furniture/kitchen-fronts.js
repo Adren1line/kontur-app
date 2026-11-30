@@ -1,3 +1,5 @@
+import { MB } from '../../core/mesh.js';
+
 /**
  * blocks/furniture/kitchen-fronts
  *
@@ -8,13 +10,13 @@
  */
 
 
-const KFS = {
+export const KFS = {
   flat: 'Гладкие (скруглённая кромка)',
   shaker: 'Рамочные (шейкер)',
   slim: 'Тонкая рамка (slim shaker)',
   ribs: 'Реечные (рифлёные)'
 };
-const KHC = [
+export const KHC = [
   ['#1c1c1c', 'Чёрный — RAL 9011'],
   ['#a9adb0', 'Сталь сатин'],
   ['#c2a35a', 'Латунь'],
@@ -23,7 +25,7 @@ const KHC = [
 ];
 const KDARK = '#1c1d1f';
 /** A sub-builder in module coordinates; flush() merges it into the kitchen mesh. */
-function kitSub(mb, xf, s0) {
+export function kitSub(mb, xf, s0) {
   const F = MB((x, y, z) => xf(s0 + x, y, z));
   return {
     F,
@@ -46,7 +48,7 @@ function shadeHex(hex, k) {
   return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => f(v).toString(16).padStart(2, '0')).join('');
 }
 /** One front panel between x0..x1, z0..z1, its back at y, thickness ft, in a style. */
-function kitFrontPanel(F, f, y, ft, col, style) {
+export function kitFrontPanel(F, f, y, ft, col, style) {
   const { x0, x1, z0, z1 } = f;
   const W = x1 - x0,
     H = z1 - z0;
@@ -83,7 +85,7 @@ function kitFrontPanel(F, f, y, ft, col, style) {
  * Handle on a front (y — its face). kind: bar (posts + bar), edge (aluminium profile on the edge), knob.
  * up — the front of a wall unit (handle at the bottom).
  */
-function kitHandleShape(F, f, y, kind, col, opts = {}) {
+export function kitHandleShape(F, f, y, kind, col, opts = {}) {
   const { x0, x1, z0, z1 } = f;
   const tallDoor = f.kind === 'door' && z1 - z0 > 500;
   const xc = (x0 + x1) / 2;
@@ -151,7 +153,7 @@ function kitHandleShape(F, f, y, kind, col, opts = {}) {
   }
 }
 /** Gola channel (C-section) along a base module at the top of its fronts. */
-function kitGola(F, w, cd, zt, col = '#3d4248') {
+export function kitGola(F, w, cd, zt, col = '#3d4248') {
   F.box(0, cd - 26, zt - 62, w, cd - 22, zt - 16, col);
   F.box(0, cd - 26, zt - 62, w, cd + 2, zt - 58, col);
   F.box(0, cd - 2, zt - 20, w, cd + 2, zt - 16, col);
@@ -160,7 +162,7 @@ function kitGola(F, w, cd, zt, col = '#3d4248') {
   F.lod('');
 }
 /** Built-in appliance front: oven / steam with a glazed door and knobs, microwave, coffee machine, warming drawer. */
-function kitApplianceShape(F, f, cd, hcol) {
+export function kitApplianceShape(F, f, cd, hcol) {
   const { x0, x1, z0, z1 } = f,
     BK = '#16181b',
     GL = '#22262b',

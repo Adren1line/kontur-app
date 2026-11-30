@@ -1,3 +1,19 @@
+import { byId } from '../building/walls/walls.js';
+import { defineTools } from '../commands/tools.js';
+import { targetOptions } from './power-supplies.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { w2s } from '../view2d/viewport.js';
+import { W3 } from '../view3d/placing.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, view } from '../../core/document.js';
+import { ctx } from '../../core/env.js';
+import { P, dist, fmt, segPt } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { entsPush, newId } from '../../core/model-api.js';
+import { TN, XT } from '../../core/xt.js';
+
 /**
  * blocks/electrical/led-lines
  *

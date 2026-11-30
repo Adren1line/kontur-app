@@ -1,3 +1,8 @@
+import { FIXK } from './fixtures.js';
+import { PSYS, pipeBendSave, pipeEnds, pipeZ, pkind, portAt } from './pipes.js';
+import { flowPlen, flowProvider, flowSolve } from '../routing/flow-path.js';
+import { S, visible } from '../../core/document.js';
+
 /**
  * blocks/plumbing/pipe-flow
  *

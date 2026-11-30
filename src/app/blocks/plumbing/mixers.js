@@ -1,3 +1,13 @@
+import { libModel, libModelInfo, libModelPut, libModelReady } from '../catalog/model-lib.js';
+import { skinPut } from '../catalog/skins.js';
+import { commandsState, endCmd } from '../commands/commands.js';
+import { CHR, FIXK } from './fixtures.js';
+import { SANDEF, SANF, SANLIB0, SAN_CATS, sanAll, sanInfoHTML, sanM, wallFinishAt } from './sanitary-lib.js';
+import { esc, hexOk } from '../uikit/dom.js';
+import { S } from '../../core/document.js';
+import { TAU, cin } from '../../core/env.js';
+import { ringAt, sanCap, sanLoft, sanPipe, seRing } from '../../core/loft.js';
+
 /**
  * blocks/plumbing/mixers
  *
@@ -18,9 +28,9 @@
    Local axes: x along the wall, y out of the wall (0 = finished face), z from finished floor. */
 const SRC_KZ = 'shop.grohe.kz',
   SRC_RU = '≈ по цене в РФ, сверить в KZ';
-const MIX_NOTE =
+export const MIX_NOTE =
   'Высоты и вылеты — по карточкам моделей (Essence: S/M/L по 24171/24173/24174, XL — 32901001). Высота установки, отступы и подводка — монтажные значения, задаются здесь.';
-const SHS_NOTE =
+export const SHS_NOTE =
   'Состав наборов — строго по производителю. Высота стойки и расположение выводов — монтажные значения: сверяйте с инструкцией модели.';
 Object.assign(SAN_CATS, { mix: 'Смесители для раковины', shs: 'Душевые системы', hyg: 'Гигиенические души' });
 SANLIB0.push(
@@ -521,7 +531,7 @@ function handShower(mb, base, dir, len, hd, col, stick) {
   sanLoft(mb, [A, B], col, true, true);
   mb.smooth(false);
 }
-const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+export const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
   norm3 = a => {
     const l = Math.hypot(a[0], a[1], a[2]) || 1;
     return a.map(v => v / l);
@@ -617,7 +627,7 @@ function drawWallMixer(mb, M, Z, x0, z, col) {
   mb.tag('Аэратор');
   mb.box(x0 + cc / 2 - 12, Z.reach - 26, z - 10, x0 + cc / 2 + 12, Z.reach - 6, z - 6, '#8a9199');
 }
-function mixerGeo(e, c) {
+export function mixerGeo(e, c) {
   c = c || e.cfg || {};
   const M = sanM(c.mixModel || c.model, 'mix');
   const Z = mixSize(M, c.mixSize || c.size);
@@ -779,7 +789,7 @@ function shsBox(V) {
   return { hw: 95, lo: -115, hi: 115, depth: 100, model: '' };
 }
 /** Geometry of a shower system item: model M, variant V, heights, shape and the hidden body bx (concealed sets). */
-function shsGeo(e) {
+export function shsGeo(e) {
   const c = e.cfg || {};
   const M = sanM(c.model, 'shs');
   const V = M.variants.find(v => v.k === c.v) || M.variants[0];
@@ -1125,7 +1135,7 @@ FIXK.shsys = {
 };
 
 /* ---- hygienic showers ---- */
-function hygGeo(e) {
+export function hygGeo(e) {
   const c = e.cfg || {};
   const M = sanM(c.model, 'hyg');
   const V = M.variants.find(v => v.k === c.v) || M.variants[0];
@@ -1471,7 +1481,7 @@ function ensurePopX(el) {
   };
   el.prepend(b);
 }
-function fixModelKey(e) {
+export function fixModelKey(e) {
   const c = e.cfg || {};
   const cat = { mixer: 'mix', shsys: 'shs', hyg: 'hyg' }[e.kind];
   try {
@@ -1482,7 +1492,7 @@ function fixModelKey(e) {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initMixers() {
+export function initMixers() {
   try {
     if (typeof MutationObserver !== 'undefined') {
       const po = new MutationObserver(() => document.querySelectorAll('.pop,#v3cats').forEach(ensurePopX));

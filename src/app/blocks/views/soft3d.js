@@ -1,3 +1,12 @@
+import { LV } from '../building/slabs/levels.js';
+import { hex2rgb } from '../catalog/assets.js';
+import { build3, key3 } from '../view3d/build.js';
+import { sceneState } from '../view3d/scene.js';
+import { effVer, withLv } from './sheet-model.js';
+import { S, uiHooks, visible } from '../../core/document.js';
+import { MB } from '../../core/mesh.js';
+import { slabXY } from '../../core/solids.js';
+
 /**
  * blocks/views/soft3d
  *
@@ -156,7 +165,7 @@ function entMeshes(e, out, dz) {
   flatten(g, out, null, dz);
 }
 /** World triangles of one element: [{pos: Float32Array (xyz × 3 per triangle), color: [r,g,b] 0…1}] — the 3D export. */
-function entTris(e, dz = 0) {
+export function entTris(e, dz = 0) {
   const parts = [];
   entMeshes(e, parts, dz);
   return parts.map(({ m, xf, dz: z }) => {
@@ -184,7 +193,7 @@ const GEO = new Map();
  * the 3D window rebuilds by). Moving a viewport on a sheet, paper annotations, view settings do not touch it.
  */
 const GV = { doc: -1, fp: '', ver: 0 };
-function geoVer() {
+export function geoVer() {
   const d = effVer();
   if (d === GV.doc) return GV.ver;
   GV.doc = d;
@@ -213,7 +222,7 @@ function geoVer() {
   }
   return GV.ver;
 }
-function soft3dGeo(o = {}) {
+export function soft3dGeo(o = {}) {
   // o.parts: ready raw meshes [{ m: { pos, color, op } }] (the output graphic of a collector node), cached by o.pkey instead of the scene
   const key = o.parts
     ? 'parts|' + o.pkey
@@ -469,7 +478,7 @@ function soft3dGeo(o = {}) {
 }
 
 /* ---------- camera ---------- */
-const v3 = {
+export const v3 = {
   sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
   dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
   cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
@@ -482,7 +491,7 @@ const v3 = {
  * Camera of a viewport: dir — view direction, tgt — point in the centre, N — scale 1:N (ortho), persp — perspective
  * with fov (deg); returns basis and project(v) → [x, y (paper mm from the viewport centre, y up), depth].
  */
-function camOf(c) {
+export function camOf(c) {
   const f = v3.nrm(c.dir || [1, 1, -0.82]);
   const upw = Math.abs(f[2]) > 0.99 ? [0, 1, 0] : c.up || [0, 0, 1];
   const r = v3.nrm(v3.cross(f, upw));
@@ -529,7 +538,7 @@ function camOf(c) {
   };
 }
 /** Fits the camera to the geometry: centre and, if wanted, the largest standard scale that fits w×h mm (rot — the window is turned by this angle, rad). */
-function camFit(c, G, w, h, scales, rot = 0) {
+export function camFit(c, G, w, h, scales, rot = 0) {
   const b = G.box;
   const ctr = [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2];
   const cam = camOf({ ...c, tgt: ctr, N: 1 });
@@ -825,7 +834,7 @@ function partPlanes(PR, i, clip) {
  * of an orthographic camera of direction c.dir and turned by rot (rad). Returns { tgt, ex, ey } — the centre of the shown
  * content (world) and its half sizes (mm); null when nothing is left (the caller falls back to the box of G).
  */
-function camExtents(c, G, clip, rot = 0) {
+export function camExtents(c, G, clip, rot = 0) {
   const b = G.box;
   const c0 = camOf({ ...c, tgt: [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2], N: 1 });
   const cs = Math.cos(rot),
@@ -911,7 +920,7 @@ function partOnScreen(PR, i, cam, X, Y, W_, H_) {
  * [{n, d, cut, cap}] (keep n·v + d ≥ 0); style — lines / hidden / revit / color / shade; fast — a quick frame while
  * the view is being turned (no silhouettes, no section caps, coarser).
  */
-function soft3dPaint(c2d, G, cam, o) {
+export function soft3dPaint(c2d, G, cam, o) {
   const k = o.k,
     w = o.w,
     h = o.h;
@@ -1442,7 +1451,7 @@ function drawCaps(c2d, G, cam, clip, X, Y, o, k) {
   return drawn;
 }
 /** Snap points of the geometry in viewport paper coords (from the centre): [x, y, depth, world, kind]. */
-function soft3dSnaps(G, cam, clip) {
+export function soft3dSnaps(G, cam, clip) {
   const out = [];
   for (const s of G.snaps) {
     if (clip && clip.some(pl => pl.n[0] * s[0] + pl.n[1] * s[1] + pl.n[2] * s[2] + pl.d < -0.5)) continue;

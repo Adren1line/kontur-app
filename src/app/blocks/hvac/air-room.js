@@ -1,3 +1,42 @@
+import { roomAt } from '../building/slabs/floors.js';
+import { kw, startCmd } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { heatLoss } from '../heating/heating.js';
+import { AV_KIND, avAcRooms, avCeil, avKind, avLoad, avRole, avRoomAir, avRooms } from './air-calc.js';
+import { acCap, acDim, acSpigotsL, acZ } from './air-conditioners.js';
+import { hvDim, hvZ, plenSlot } from './air-units.js';
+import { DEVK, LP, devF, devS, sizeWH, sysOf } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { setView } from '../view3d/build.js';
+import { sceneState } from '../view3d/scene.js';
+import { S, documentState, ensureLayer, layerOn, view, visible } from '../../core/document.js';
+import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
+import { $, C, TAU, TFONT, cin, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  clamp,
+  dist,
+  fmt,
+  inPoly,
+  mul,
+  polyArea,
+  polyCentroid,
+  segPt,
+  sub,
+} from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { entsSet, selDel } from '../../core/model-api.js';
+import { XT } from '../../core/xt.js';
+import { openObj } from '../../ui/object-dialog.js';
+import { selectAndShow } from '../../ui/side-panel.js';
+import { hideMenus, placePop } from '../../ui/toolbar.js';
+import { setWS } from '../../ui/workspaces.js';
+
 /**
  * blocks/hvac/air-room
  *
@@ -44,7 +83,7 @@ const AR_MODE = {
 };
 /** Heights of the check: ankles, the head of a sitting person, the head of a standing one. */
 const AR_H = { 100: '100 мм — щиколотки', 1100: '1100 мм — голова сидящего', 1700: '1700 мм — голова стоящего' };
-function acalcDefaults() {
+export function acalcDefaults() {
   return { mode: 'cool', h: 1100, step: 0, show: true, jets: true };
 }
 
@@ -931,7 +970,7 @@ function acalcMenu(btn) {
   placePop(m, Math.min(r.left, innerWidth - m.offsetWidth - 8), r.bottom + 6);
 }
 /** Wires the header button. Called once by app/boot.js. */
-function initAirRoom() {
+export function initAirRoom() {
   const b = $('#bAC');
   if (b) b.onclick = ev => acalcMenu(ev.currentTarget);
 }

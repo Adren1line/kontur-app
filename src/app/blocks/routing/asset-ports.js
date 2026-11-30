@@ -1,3 +1,9 @@
+import { ASSETS } from '../catalog/assets.js';
+import { w2s } from '../view2d/viewport.js';
+import { S, view, visible } from '../../core/document.js';
+import { TAU, TFONT, ctx } from '../../core/env.js';
+import { P } from '../../core/geom.js';
+
 /**
  * mep/asset-ports.js
  *
@@ -44,9 +50,9 @@ function assetPortsOf(e) {
   }));
 }
 /** Providers of connection ports of other element types (a block adds `() => [{ k, n, s, d, p, z, dir, inst, port }]`): the pipe command and the plan snaps see them like the ports of catalogue instances. */
-const portHooks = { ext: [] };
+export const portHooks = { ext: [] };
 /** Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext`. */
-function allInstPorts() {
+export function allInstPorts() {
   const out = [];
   for (const e of S.ents) if (e.type === 'inst' && visible(e)) out.push(...assetPortsOf(e));
   for (const f of portHooks.ext)
@@ -57,7 +63,7 @@ function allInstPorts() {
     }
   return out;
 }
-function drawInstPorts(e) {
+export function drawInstPorts(e) {
   const ps = assetPortsOf(e);
   if (!ps.length) return;
   ctx.save();

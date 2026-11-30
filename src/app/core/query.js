@@ -1,3 +1,5 @@
+import { S } from './document.js';
+
 /**
  * core/query.js
  *
@@ -13,19 +15,19 @@
 const matcher = type => (Array.isArray(type) ? e => type.includes(e.type) : e => e.type === type);
 
 /** Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents). */
-function query(type, pred, from = S.ents) {
+export function query(type, pred, from = S.ents) {
   const is = matcher(type);
   return from.filter(e => is(e) && (!pred || pred(e)));
 }
 
 /** The first such element or undefined (like find). */
-function queryFirst(type, pred, from = S.ents) {
+export function queryFirst(type, pred, from = S.ents) {
   const is = matcher(type);
   return from.find(e => is(e) && (!pred || pred(e)));
 }
 
 /** Whether there is such an element (like some). */
-function queryAny(type, pred, from = S.ents) {
+export function queryAny(type, pred, from = S.ents) {
   const is = matcher(type);
   return from.some(e => is(e) && (!pred || pred(e)));
 }

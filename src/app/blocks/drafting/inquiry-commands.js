@@ -1,3 +1,12 @@
+import { kw, selEnts, startCmd } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { pathOf } from './entities.js';
+import { log } from '../uikit/messages.js';
+import { CAD, ghostSeg, pathPoly } from '../view2d/render.js';
+import { C, D2R, ctx } from '../../core/env.js';
+import { ang, dist, fmt, len, nAng, polyArea, sub } from '../../core/geom.js';
+import { TT } from '../../ui/workspaces.js';
+
 /**
  * blocks/drafting/inquiry-commands
  *

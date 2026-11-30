@@ -1,3 +1,19 @@
+import { wallInfo } from '../building/walls/walls.js';
+import { defineTools } from '../commands/tools.js';
+import { nearestWallFace } from '../electrical/dev-host.js';
+import { ceilNicheTaken } from './ceiling-edges.js';
+import { xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { TFONT, ctx } from '../../core/env.js';
+import { P, add, ang, dist, dot, fmt, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+import { MB, extrude } from '../../core/mesh.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/finishes/curtains
  *
@@ -700,7 +716,7 @@ XT.curtain = {
 };
 
 /** A curtain rail over the window near p (overhang ext on each side), or null. */
-function curtainAtWindow(p, kind = 'niche', ext = 200) {
+export function curtainAtWindow(p, kind = 'niche', ext = 200) {
   const f = nearestWallFace(p, 800);
   if (!f) return null;
   const w = f.w,

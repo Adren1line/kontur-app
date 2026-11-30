@@ -1,3 +1,5 @@
+import { P, add, dist, mid, mul, sub } from '../../../core/geom.js';
+
 /**
  * blocks/building/walls/wall-arc.js
  *
@@ -9,7 +11,7 @@
 
 
 /** Arc of a curved wall (null for a straight one): centre C, radius R, start angle ta, direction dir, length L. */
-function arcOf(w) {
+export function arcOf(w) {
   const s = +w.arc || 0;
   const c = dist(w.a, w.b);
   if (Math.abs(s) < 1 || c < 10) return null;
@@ -29,18 +31,18 @@ function arcOf(w) {
   return { C, R, ta, dir, sweep: sw, L: R * sw, s: s_ };
 }
 /** World point of the bent frame: x along the axis arc (0…L), y across (to the left of the direction of travel). */
-function arcPt(A, x, y = 0) {
+export function arcPt(A, x, y = 0) {
   const t = A.ta + (A.dir * x) / A.R;
   const r = A.R - A.dir * y;
   return P(A.C.x + Math.cos(t) * r, A.C.y + Math.sin(t) * r);
 }
 /** Unit tangent (direction of travel a→b) at x. */
-function wArcTan(A, x) {
+export function wArcTan(A, x) {
   const t = A.ta + (A.dir * x) / A.R;
   return P(-Math.sin(t) * A.dir, Math.cos(t) * A.dir);
 }
 /** Local [x, y] of a world point (inverse of arcPt), x unwrapped around the start. */
-function arcLocal(A, p) {
+export function arcLocal(A, p) {
   let t = Math.atan2(p.y - A.C.y, p.x - A.C.x) - A.ta;
   t *= A.dir;
   while (t < A.sweep / 2 - Math.PI) t += 2 * Math.PI;
@@ -48,11 +50,11 @@ function arcLocal(A, p) {
   return [t * A.R, A.dir * (A.R - dist(p, A.C))];
 }
 /** Step along the arc for faceting: ≤ 3° and ≤ 120 mm. */
-function arcStep(A) {
+export function arcStep(A) {
   return Math.max(10, Math.min(120, A.R * ((3 * Math.PI) / 180)));
 }
 /** Local polygon densified along x, then bent to world coordinates. */
-function arcBendPoly(A, lp) {
+export function arcBendPoly(A, lp) {
   const st = arcStep(A);
   const out = [];
   for (let i = 0; i < lp.length; i++) {
@@ -89,7 +91,7 @@ function yRange(lp, x) {
  * A prism over a convex local polygon bent onto the arc (3D, world coordinates; z0…z1 above the wall base zb):
  * strips across the wall every few degrees, the faces coloured like a straight wall (C6: yp / yn / xn / zp / zn).
  */
-function arcPrism(mb, A, lp, z0, z1, C6, zb = 0) {
+export function arcPrism(mb, A, lp, z0, z1, C6, zb = 0) {
   if (lp.length < 3 || z1 - z0 < 1e-6) return;
   const C_ = k => (typeof C6 === 'string' ? C6 : C6[k]);
   const xs0 = lp.map(p => p[0]);
@@ -153,7 +155,7 @@ function arcPrism(mb, A, lp, z0, z1, C6, zb = 0) {
   }
 }
 /** Sagitta of the arc through a, b and a third point m (signed like `arc`); null when the points are in line. */
-function sagittaThrough(a, b, m) {
+export function sagittaThrough(a, b, m) {
   const c = dist(a, b);
   if (c < 1) return null;
   const u = P((b.x - a.x) / c, (b.y - a.y) / c),
@@ -169,7 +171,7 @@ function sagittaThrough(a, b, m) {
   return Math.abs(s) > c * 2 ? null : s;
 }
 /** Sagitta for a radius R (the shorter arc), with the side of the bulge sgn. */
-function sagittaOfR(c, R, sgn) {
+export function sagittaOfR(c, R, sgn) {
   if (R < c / 2) return null;
   return sgn * (R - Math.sqrt(R * R - (c * c) / 4));
 }

@@ -1,3 +1,11 @@
+import { FONTS, drawTextE, textBoxE, textEditor, textPanel } from './text.js';
+import { drawTextW, pathPoly, strokePrims } from '../view2d/render.js';
+import { dimStyle } from '../../core/document.js';
+import { closedSegs, dimGeom } from '../../core/entity-geometry.js';
+import { DS, ctx } from '../../core/env.js';
+import { P, add, inPoly, mul, nrm, sub } from '../../core/geom.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/drafting/annot-xt
  *

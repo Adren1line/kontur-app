@@ -1,3 +1,14 @@
+import { computeType, typeOf } from '../building/walls/wall-types.js';
+import { gklWall, wallInfo } from '../building/walls/walls.js';
+import { wallAt } from '../commands/element-commands.js';
+import { defineTools } from '../commands/tools.js';
+import { log } from '../uikit/messages.js';
+import { ensureLayer, visible } from '../../core/document.js';
+import { TAU, TFONT } from '../../core/env.js';
+import { P, add, dist, dot, fmt, mul, segPt, sub } from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/views/node
  *
@@ -13,7 +24,7 @@
 
 
 /* ---------- node: wall pie in plan at large scale ---------- */
-function nodePieLabels(c, e, M, r) {
+export function nodePieLabels(c, e, M, r) {
   const w = query('wall', x => visible(x))
     .map(x => ({ x, d: dist(segPt(x.a, x.b, e.c), e.c) }))
     .sort((a, b) => a.d - b.d)[0];
@@ -127,7 +138,7 @@ defineTools({
   }
 });
 /** Mutable state of this module that other modules read or change. */
-const nodeState = {
+export const nodeState = {
   pieForce: false
 };
 

@@ -1,3 +1,5 @@
+import { DS } from './env.js';
+
 /**
  * core/document.js
  *
@@ -6,7 +8,7 @@
 
 
 /* categories & document */
-const CATS = [
+export const CATS = [
   ['Стены', '#ece6da'],
   ['Двери', '#f0b45e'],
   ['Окна', '#62c7f0'],
@@ -33,8 +35,8 @@ const ANNO = [
   ['Текст', '#c9ced6'],
   ['Аннотации', '#f2c879']
 ];
-const catColor = n => (CATS.find(c => c[0] === n) || ANNO.find(c => c[0] === n) || [0, '#b8bec6'])[1];
-const S = {
+export const catColor = n => (CATS.find(c => c[0] === n) || ANNO.find(c => c[0] === n) || [0, '#b8bec6'])[1];
+export const S = {
   ents: [],
   layers: [],
   cur: '0',
@@ -48,13 +50,13 @@ const S = {
   profiles: []
 };
 /** The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise on the screen; view2d/viewport.js applies it). */
-const view = { x: 0, y: 0, k: 0.1, a: 0 };
+export const view = { x: 0, y: 0, k: 0.1, a: 0 };
 /** Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets). */
-function newAnnoRot() {
+export function newAnnoRot() {
   return view.a && docView.vp == null ? -view.a : 0;
 }
-const modes = { grid: true, snap: false, ortho: false, polar: true, osnap: true, otrack: true };
-const OSN = {
+export const modes = { grid: true, snap: false, ortho: false, polar: true, osnap: true, otrack: true };
+export const OSN = {
   end: 'Конточка',
   mid: 'Середина',
   cen: 'Центр',
@@ -70,7 +72,7 @@ const OSN = {
   port: 'Подключение (вывод, якорь)',
   m3: '3D: углы и рёбра моделей'
 };
-const osTypes = {
+export const osTypes = {
   end: true,
   mid: true,
   cen: true,
@@ -86,7 +88,7 @@ const osTypes = {
   port: true,
   m3: true
 };
-const OVR = {
+export const OVR = {
   end: ['кон', 'end', 'конточка'],
   mid: ['сер', 'mid', 'середина'],
   cen: ['цен', 'cen', 'центр'],
@@ -102,13 +104,13 @@ const OVR = {
   port: ['под', 'port', 'вывод', 'подключение'],
   none: ['нет', 'non']
 };
-const layerOf = e => S.layers.find(l => l.name === e.layer);
+export const layerOf = e => S.layers.find(l => l.name === e.layer);
 /**
  * Sheets: vp is the annotation context — null (the model plan), a viewport id (model through that viewport: the model
  * plus the annotations drawn in that viewport) or 'P<sheet id>' (paper space of a sheet: only its own annotations).
  * Annotations tagged with a context (e.vp) are not part of the model: hidden everywhere else.
  */
-const docView = {
+export const docView = {
   vp: null,
   ms: false,
   /** drawing a viewport made from a stage: that stage (null — none), undefined — the model's active stage */
@@ -121,7 +123,7 @@ const docView = {
   }
 };
 /** Drafting stage by id (S.x.stages.list). */
-function stageById(id) {
+export function stageById(id) {
   const g = S && S.x && S.x.stages;
   return id == null || !g ? null : g.list.find(s => s.id === id) || null;
 }
@@ -139,13 +141,13 @@ const hideSet = st => {
  * single elements of the model.
  */
 /** Phase display in the current context: model (no demolition) / demo (demolition plan) / new (mounting plan) / all. */
-function phaseMode() {
+export function phaseMode() {
   if (docView.phaseOv) return docView.phaseOv;
   const st = stageById(docView.stage);
   return st ? st.phase || 'model' : (S && S.x && S.x.phaseMode) || 'model';
 }
 /** Element filter by its phase (e.phase: demo / new) and by the stages it is assigned to (e.onSt). */
-const elemVis = e => {
+export const elemVis = e => {
   if (e.phase === 'demo') {
     const m = phaseMode();
     if (m !== 'demo' && m !== 'all') return false;
@@ -182,7 +184,7 @@ const DIMSTYLE_DEF = {
   round: 1,
   unit: 'мм'
 };
-function dimStyle() {
+export function dimStyle() {
   const x = (S && S.x) || {};
   return { ...DIMSTYLE_DEF, ...(x.dimStyle || {}) };
 }
@@ -190,7 +192,7 @@ const annK = () => (typeof docView.vp === 'string' ? 1 : (S && S.x && S.x.ascale
 for (const k of ['th', 'gap', 'ext', 'dle', 'tick', 'tgap'])
   Object.defineProperty(DS, k, { configurable: true, enumerable: true, get: () => (+dimStyle()[k] || 0) * annK() });
 /** Text of a dimension value by the style: rounding step and units. */
-function dimTxt(v) {
+export function dimTxt(v) {
   const st = dimStyle();
   const r = +st.round || 1;
   const q = Math.round(v / r) * r;
@@ -199,14 +201,14 @@ function dimTxt(v) {
   return String(Math.round(q));
 }
 /** Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers. */
-const uiHooks = {};
+export const uiHooks = {};
 const vpVis = e => (e.vp == null || e.vp === docView.vp) && stVis(e);
 /**
  * Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the
  * workspace of their section — a full house redraws hundreds of them on every move of the cursor. Sheets, exports and
  * 3D show everything (skip > 0 while they draw); «Все разделы» in the status bar switches the filter off.
  */
-const wsView = { ws: 'arch', all: false, skip: 0 };
+export const wsView = { ws: 'arch', all: false, skip: 0 };
 const WS_SEC = {
   wire: 'elec',
   track: 'elec',
@@ -225,7 +227,7 @@ const WS_SEC = {
   vshaft: 'hvac'
 };
 /** Workspaces an element belongs to as an engineering one: null — always shown. */
-function entSection(e) {
+export function entSection(e) {
   if (e.type === 'dev') return e.layer === 'Вентиляция' ? 'hvac' : 'elec';
   if (e.type === 'pipe')
     return e.sys === 'ot' || e.sys === 'otr' || e.sys === 'chs' || e.sys === 'chr' ? 'plumb hvac' : 'plumb';
@@ -243,15 +245,15 @@ function entSection(e) {
  * element, or of another project, no longer matches its type and is ignored). skip > 0 while a sheet, an export or a
  * 3D view for a sheet is drawn: everything is shown then.
  */
-const hideState = { hid: new Map(), dim: new Map(), skip: 0, pred: null };
+export const hideState = { hid: new Map(), dim: new Map(), skip: 0, pred: null };
 /** True while the element is hidden on the screen by the visibility buttons. */
-const scrHidden = e =>
+export const scrHidden = e =>
   hideState.skip === 0 &&
   ((hideState.hid.size > 0 && hideState.hid.get(e.id) === e.type) || (hideState.pred !== null && hideState.pred(e)));
 /** True while the element is faded and not selectable on the screen by the visibility buttons. */
-const scrDimmed = e => hideState.skip === 0 && hideState.dim.size > 0 && hideState.dim.get(e.id) === e.type;
+export const scrDimmed = e => hideState.skip === 0 && hideState.dim.size > 0 && hideState.dim.get(e.id) === e.type;
 /** Hides the given elements and the openings hosted on them; returns how many elements were added. */
-function hideAdd(ents) {
+export function hideAdd(ents) {
   const ids = new Set(ents.map(e => e.id));
   let n = 0;
   for (const e of S.ents)
@@ -263,7 +265,7 @@ function hideAdd(ents) {
   return n;
 }
 /** Fades every model element of the current level except the given ones (and the openings hosted on them). */
-function hideDimOthers(keep) {
+export function hideDimOthers(keep) {
   const ids = new Set(keep.map(e => e.id));
   hideState.dim.clear();
   for (const e of S.ents) {
@@ -273,12 +275,12 @@ function hideDimOthers(keep) {
   }
 }
 /** Forgets everything hidden or faded on the screen. */
-function hideReset() {
+export function hideReset() {
   hideState.hid.clear();
   hideState.dim.clear();
 }
 /** How many existing elements (of this and the other levels) are hidden and faded: { hidden, dimmed }. */
-function hideCounts() {
+export function hideCounts() {
   const c = { hidden: 0, dimmed: 0 };
   if (!hideState.hid.size && !hideState.dim.size) return c;
   const lists = [S.ents];
@@ -295,18 +297,18 @@ function hideCounts() {
   return c;
 }
 /** Switches a layer on (creating it when needed). */
-function layerOn(name) {
+export function layerOn(name) {
   ensureLayer(name);
   const L = S.layers.find(l => l.name === name);
   if (L) L.on = true;
 }
-const wsHide = e => {
+export const wsHide = e => {
   if (wsView.all || wsView.skip) return false;
   const sec = entSection(e);
   return !!sec && !sec.split(' ').includes(wsView.ws);
 };
 /** Drawn / picked / snapped in the current 2D context (in paper space the model is not there). */
-const in2d = e =>
+export const in2d = e =>
   typeof docView.vp === 'string' ? e.vp === docView.vp : vpVis(e) && !wsHide(e) && !scrHidden(e);
 /** A ventilation system switched off in the list of systems hides its ducts and units. */
 const sysOff = e => {
@@ -316,18 +318,18 @@ const sysOff = e => {
   const has = ids.filter(id => id != null && id !== '');
   return has.length > 0 && has.every(id => V.off[id]);
 };
-const visible = e => {
+export const visible = e => {
   const L = layerOf(e);
   return !!(L && L.on) && vpVis(e) && !sysOff(e);
 };
 /** A shown leader points at this element: its own caption would only double that text on the drawing. */
-const hasLeader = e => S.ents.some(n => n.type === 'note' && n.target === e.id && visible(n));
-const pickable = e => {
+export const hasLeader = e => S.ents.some(n => n.type === 'note' && n.target === e.id && visible(n));
+export const pickable = e => {
   const L = layerOf(e);
   return !!(L && L.on && !L.lock) && in2d(e) && !scrDimmed(e);
 };
 /** drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) */
-const ANN_TYPES = new Set([
+export const ANN_TYPES = new Set([
   'dim',
   'text',
   'note',
@@ -348,16 +350,16 @@ const ANN_TYPES = new Set([
  * taken next (pushUndo, e.g. inside addEnt right after the call that made the layer) leaves it out, so undoing the new
  * element takes its empty layer away as well (one undo step for the element and its layer).
  */
-function ensureLayer(n) {
+export function ensureLayer(n) {
   if (!S.layers.some(l => l.name === n)) {
     S.layers.push({ name: n, color: catColor(n), on: true, lock: false });
     documentState.newLayers.add(n);
   }
   return n;
 }
-const uid = () => 'a_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+export const uid = () => 'a_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 /** Mutable state of this module that other modules read or change. */
-const documentState = {
+export const documentState = {
   polarInc: 15,
   undoS: [],
   redoS: [],

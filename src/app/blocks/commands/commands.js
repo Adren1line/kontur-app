@@ -1,3 +1,95 @@
+import { winAluCfg } from '../building/openings/curtain-walls.js';
+import { defDoorCfg } from '../building/openings/doors.js';
+import { defWinCfg } from '../building/openings/windows.js';
+import { roomPolyAt, wallsFootprint } from '../building/slabs/floors.js';
+import { lvCur } from '../building/slabs/levels.js';
+import { slabOutline } from '../building/slabs/railings.js';
+import { ceilSlabTop } from '../building/slabs/second-light.js';
+import { placeOnCol } from '../building/structure/structure.js';
+import { arcOf, arcPt, sagittaOfR, sagittaThrough, wArcTan } from '../building/walls/wall-arc.js';
+import { autoJoinEnd } from '../building/walls/wall-autojoin.js';
+import { setCurWt, wtQuickMenu } from '../building/walls/wall-current.js';
+import { computeType, defFin } from '../building/walls/wall-types.js';
+import { WLOC, byId, lineX, locOffT, wallInfo } from '../building/walls/walls.js';
+import { ASSETS } from '../catalog/assets.js';
+import { mkArc } from '../drafting/arcs.js';
+import { DYN, dynPt } from '../drafting/dynamic-input.js';
+import { mkPline } from '../drafting/polyline.js';
+import { mkText } from '../drafting/text.js';
+import { nearestWallFace } from '../electrical/dev-host.js';
+import { defBlk } from '../electrical/device-series.js';
+import { DEF_MODS } from '../electrical/devices.js';
+import { jbPortAt } from '../electrical/junction-boxes.js';
+import {
+  isLight,
+  isSwitch,
+  keyConnected,
+  nearestSwitch,
+  switchKeys,
+  wireKeyOptions,
+} from '../electrical/wiring.js';
+import { mkFinish } from '../finishes/finishing.js';
+import { spigotAt } from '../hvac/air-units.js';
+import { ductLib, ductSnapTurn } from '../hvac/duct-fittings.js';
+import { PVC_MAT, PVC_SIZES } from '../hvac/pvc-ducts.js';
+import { pickFile } from '../io/import.js';
+import { bundleSnap, snapPipes } from '../plumbing/pipe-bundles.js';
+import {
+  CABLES,
+  DEVK,
+  DUCT_MATS,
+  FAMS,
+  METHODS,
+  devAt,
+  ensureGroup,
+  groupOf,
+  methodZ,
+  relinkWires,
+  secParse,
+  secTxt,
+} from '../routing/engineering-data.js';
+import { log } from '../uikit/messages.js';
+import { pickAt, pickingState } from '../view2d/picking.js';
+import { dirty, drawDev, drawDuct, drawEnt, drawOpening, drawWire, ghostSeg, seg } from '../view2d/render.js';
+import { acqTimer, snappingState } from '../view2d/snapping.js';
+import { w2s, zoomExtents } from '../view2d/viewport.js';
+import { setView } from '../view3d/build.js';
+import { W3, clear3pick } from '../view3d/placing.js';
+import { V3, sceneState } from '../view3d/scene.js';
+import { S, ensureLayer, pickable, view } from '../../core/document.js';
+import { mapEnt, mapOffGroup } from '../../core/entity-geometry.js';
+import { D2R, TFONT, cin, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  clamp,
+  cross,
+  dist,
+  dot,
+  fmt,
+  len,
+  mid,
+  mul,
+  nrm,
+  rotP,
+  segPt,
+  sub,
+} from '../../core/geom.js';
+import { addEnt, changed, eraseIds, pushUndo, redo, undo } from '../../core/history.js';
+import { entsPush, newId, selClear } from '../../core/model-api.js';
+import { query } from '../../core/query.js';
+import { entBad, ptSane } from '../../core/sanity.js';
+import { XT } from '../../core/xt.js';
+import { openCatalog } from '../../ui/catalog.js';
+import { refreshPrompt } from '../../ui/command-line.js';
+import { openMEP } from '../../ui/mep-dialog.js';
+import { openProfiles } from '../../ui/profiles-dialog.js';
+import { updateProps } from '../../ui/properties.js';
+import { GRP, noteRun } from '../../ui/tool-groups.js';
+import { syncTools } from '../../ui/toolbar.js';
+import { openWT } from '../../ui/wall-types-dialog.js';
+
 /**
  * commands/commands.js
  *
@@ -35,21 +127,21 @@
 
 
 /* commands */
-let lastCmd = null;
-const kw = (s, ...words) => {
+export let lastCmd = null;
+export const kw = (s, ...words) => {
   s = s.trim().toLowerCase();
   return words.some(w => s === w.toLowerCase());
 };
 /** Mutable state of this module that other modules read or change. */
-const commandsState = {
+export const commandsState = {
   cmd: null,
   ovr: null,
   tmp: null
 };
-const wantsPoint = () =>
+export const wantsPoint = () =>
   !!(commandsState.cmd && !commandsState.cmd.selecting && !commandsState.cmd.pan && commandsState.cmd.onPoint);
-const selEnts = () => S.ents.filter(e => S.sel.has(e.id));
-const getBase = () => {
+export const selEnts = () => S.ents.filter(e => S.sel.has(e.id));
+export const getBase = () => {
   if (commandsState.tmp && commandsState.tmp.k === 'from' && commandsState.tmp.base) return commandsState.tmp.base;
   return commandsState.cmd && commandsState.cmd.base ? commandsState.cmd.base() : null;
 };
@@ -360,7 +452,7 @@ function mkRotate() {
   };
   return c;
 }
-function eraseSel() {
+export function eraseSel() {
   if (!S.sel.size) return;
   pushUndo();
   const n = eraseIds([...S.sel]);
@@ -391,7 +483,7 @@ function mkPan() {
     onEnter: () => 'end'
   };
 }
-function mkGrip(e, g) {
+export function mkGrip(e, g) {
   const orig = JSON.parse(JSON.stringify(e));
   return {
     name: 'grip',
@@ -421,7 +513,7 @@ function mkGrip(e, g) {
     }
   };
 }
-function mkWall() {
+export function mkWall() {
   const pts = [],
     offs = [],
     arcs = [],
@@ -702,7 +794,7 @@ function mkWall() {
     }
   };
 }
-function placeOnWall(p, mount) {
+export function placeOnWall(p, mount) {
   if (mount === 'ceil') return { p, rot: 0, host: null };
   if (mount === 'floor') return { p, rot: mkDevice.rot || 0, host: null };
   {
@@ -723,8 +815,8 @@ const elecCurKey = fam => (fam === 'light' || fam === 'switch' ? 'curL' : 'cur')
  * Extra options of the device command by family, registered by the discipline blocks: DEV_OPTS[fam] = { opts: [{ id, kw, title, kinds, list(), num, pick(sel, value) }] }.
  * A list option offers [[id, name, words]]; a numeric one takes a number; pick() changes the selection sel = { kind, lc }.
  */
-const DEV_OPTS = {};
-function mkDevice(fam) {
+export const DEV_OPTS = {};
+export function mkDevice(fam) {
   const kinds = Object.keys(DEVK).filter(k => DEVK[k].f === fam);
   mkDevice.last = mkDevice.last || {};
   let kind = mkDevice.last[fam] || kinds[0],
@@ -1042,7 +1134,7 @@ function ductRisers(pts) {
   }
   return out;
 }
-function mkDuct(opt = {}) {
+export function mkDuct(opt = {}) {
   const pts = [];
   // a flexible connection drawn by hand: the same command, the duct is flexible; the end spigot gives its own height
   let flex = !!opt.flex,
@@ -1563,7 +1655,7 @@ function mkSlab(top) {
     }
   };
 }
-function mkInsert(aid) {
+export function mkInsert(aid) {
   mkInsert.last = aid;
   const a = ASSETS.get(aid);
   let rot = mkInsert.rot || 0,
@@ -1601,7 +1693,7 @@ function mkInsert(aid) {
   };
 }
 
-const CMDS = {
+export const CMDS = {
   line: { t: 'ОТРЕЗОК', m: mkLine, a: ['l', 'line', 'отр', 'отрезок'] },
   pline: { t: 'ПЛИНИЯ', m: mkPline, a: ['pl', 'pline', 'пл', 'плиния', 'полилиния'] },
   rect: { t: 'ПРЯМОУГ', m: mkRect, a: ['rec', 'rect', 'rectang', 'пря', 'прямоуг'] },
@@ -1743,7 +1835,7 @@ const cmdNames = v => [...v.a, v.t].filter(Boolean).map(cmdWord);
  * The command a typed line stands for, or null. The whole line is tried first as a name or alias (with its spaces, in
  * the Latin layout too), then without the spaces («тёплый пол» → «тёплыйпол»).
  */
-function resolveCmd(s) {
+export function resolveCmd(s) {
   s = cmdWord(s);
   // a name as the program prints it in the journal («Команда: ЩИТ / КОРОБКА») works as typed input too
   const tries = [s, cmdWord(translit(s)), s.replace(/\s+/g, '')];
@@ -1755,7 +1847,7 @@ function resolveCmd(s) {
   return null;
 }
 /** Does some command name or alias continue the typed text with more words («тёплый» → «тёплый пол»)? Then a space is part of the line. */
-function cmdContinues(s) {
+export function cmdContinues(s) {
   const t = cmdWord(s).replace(/\s+/g, '');
   if (!t) return false;
   return Object.values(CMDS).some(v =>
@@ -1787,13 +1879,13 @@ const NO_REPEAT = [
   'views'
 ];
 /** Hides a floating window by its id; true when it was open. */
-function closeFloatWindow(id) {
+export function closeFloatWindow(id) {
   const el = typeof document !== 'undefined' && document.getElementById ? document.getElementById(id) : null;
   if (!el || el.hidden) return false;
   el.hidden = true;
   return true;
 }
-function startCmd(name, inst) {
+export function startCmd(name, inst) {
   // a toolbar group id (not a command): start its first tool
   if (!inst && !CMDS[name] && typeof GRP !== 'undefined' && GRP[name]) {
     const g = GRP[name];
@@ -1823,7 +1915,7 @@ function startCmd(name, inst) {
   syncTools();
   dirty();
 }
-function endCmd() {
+export function endCmd() {
   DYN.len = null;
   if (!commandsState.cmd) return;
   if (commandsState.cmd.cleanup)
@@ -1842,7 +1934,7 @@ function endCmd() {
   updateProps();
   dirty();
 }
-function finishIf(r) {
+export function finishIf(r) {
   if (r === 'end') endCmd();
   refreshPrompt();
   dirty();
@@ -1854,7 +1946,7 @@ function cleanPt(p) {
     y = Math.round(p.y * 1e6) / 1e6;
   return x === p.x && y === p.y ? p : { ...p, x, y };
 }
-function deliverPoint(p) {
+export function deliverPoint(p) {
   if (typeof W3 !== 'undefined' && V3.inited && !commandsState.cmd) clear3pick();
   if (commandsState.cmd && DYN.len != null) {
     p = dynPt(p);

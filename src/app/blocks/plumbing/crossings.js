@@ -1,3 +1,15 @@
+import { scrMinAll } from '../building/slabs/floors.js';
+import { lvCur } from '../building/slabs/levels.js';
+import { byId } from '../building/walls/walls.js';
+import { segX2 } from '../electrical/auto-wiring.js';
+import { pipeInWallZone } from './drains.js';
+import { insTh } from './pipe-network.js';
+import { PSYS, pipeModules, pipeZ, pkind } from './pipes.js';
+import { pathPoly, seg } from '../view2d/render.js';
+import { S, documentState, view, visible } from '../../core/document.js';
+import { C, TAU, ctx } from '../../core/env.js';
+import { P, add, dist, fmt, mul, nrm, sub } from '../../core/geom.js';
+
 /**
  * blocks/plumbing/crossings
  *
@@ -15,10 +27,10 @@
 
 /* ---------- pipe × pipe crossings: обвод (PPR / медь) или обход изгибом (PEX, м/пласт) ---------- */
 const PXC = { v: -1, list: [] };
-function pipeAxisZ(e, zs, i, t) {
+export function pipeAxisZ(e, zs, i, t) {
   return zs[i] + (zs[i + 1] - zs[i]) * t;
 }
-function pipeCross() {
+export function pipeCross() {
   if (PXC.v === documentState.docVer) return PXC.list;
   PXC.v = documentState.docVer;
   const L = [];
@@ -149,9 +161,9 @@ function pipeCross() {
   PXC.list = L;
   return L;
 }
-const crossOf = e => pipeCross().filter(c => c.by === e.id);
+export const crossOf = e => pipeCross().filter(c => c.by === e.id);
 /** Plan symbol of a crossover (arc over the other pipe) — called from XT.pipe.draw. */
-function drawPipeCrossings(e, o) {
+export function drawPipeCrossings(e, o) {
   const cs = crossOf(e);
   if (!cs.length) return;
   const sy = PSYS[e.sys] || PSYS.hvs;
@@ -182,7 +194,7 @@ function drawPipeCrossings(e, o) {
   }
   ctx.restore();
 }
-function pipeCrossIssues(add_) {
+export function pipeCrossIssues(add_) {
   for (const c of pipeCross()) {
     if (c.bad) {
       add_(
@@ -217,7 +229,7 @@ function pipeCrossIssues(add_) {
 }
 
 /** Inserts the crossover humps into a 3D pipe path (part of pipePath3). */
-function addCrossoverHumps(e, PP) {
+export function addCrossoverHumps(e, PP) {
   const cs = crossOf(e);
   if (!cs.length) return PP;
   let pts = PP.pts.slice(),
@@ -273,7 +285,7 @@ function addCrossoverHumps(e, PP) {
 }
 
 /** Crossover fittings (or bends) of a pipe — part of pipeFittings. */
-function crossoverFittings(e) {
+export function crossoverFittings(e) {
   const out = [];
   for (const c of crossOf(e)) {
     const o = byId(c.ot);

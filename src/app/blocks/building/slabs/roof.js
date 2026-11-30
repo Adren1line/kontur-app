@@ -1,3 +1,19 @@
+import { wallsFootprint } from './floors.js';
+import { lvCur } from './levels.js';
+import { finishIf, kw } from '../../commands/commands.js';
+import { defineTools } from '../../commands/tools.js';
+import { xRows } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { pathPoly, seg } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, ensureLayer } from '../../../core/document.js';
+import { D2R, TFONT, ctx } from '../../../core/env.js';
+import { P, add, dist, fmt, inPoly, mul, polyCentroid } from '../../../core/geom.js';
+import { addEnt, changed } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/slabs/roof.js
  *

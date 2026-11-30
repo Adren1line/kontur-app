@@ -1,3 +1,7 @@
+import { CMDS } from './commands.js';
+import { TOOL_SVG } from '../../ui/toolbar.js';
+import { CMDHELP, FLY, TT } from '../../ui/workspaces.js';
+
 /**
  * commands/tools.js
  *
@@ -23,7 +27,7 @@
  * Fills the shared tables CMDS (commands/commands.js), TOOL_SVG (ui/toolbar.js), TT / CMDHELP / FLY (ui/workspaces.js).
  * Which tools a workspace shows is configured in WS (ui/workspaces.js).
  */
-function defineTools(defs) {
+export function defineTools(defs) {
   for (const [id, d] of Object.entries(defs)) {
     if (d.command) CMDS[id] = d.command;
     if (d.title) TT[id] = d.title;

@@ -1,3 +1,11 @@
+import { ASSETS, idb } from '../catalog/assets.js';
+import { packAsset, saveFile, unpackAsset } from './files.js';
+import { busy } from './import.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { S } from '../../core/document.js';
+import { openCatalog } from '../../ui/catalog.js';
+
 /**
  * io/library.js
  *
@@ -22,7 +30,7 @@ function libAssets() {
   return [...ASSETS.values()].filter(a => a.inCatalog && !a.builtin && a.meshes);
 }
 /** Saves the whole library to one file; the message «в файл N» only after a real save. */
-async function exportLibrary(name) {
+export async function exportLibrary(name) {
   const assets = libAssets().map(packAsset);
   if (!assets.length) return log('В библиотеке нет своих элементов — встроенные не выгружаются', true);
   const saved = await saveFile(`kontur-library-${new Date().toISOString().slice(0, 10)}.json`, {
@@ -69,7 +77,7 @@ async function loadLibrary(o, replace) {
   return list.length;
 }
 /** «Загрузить библиотеку…»: a file chooser, then add or replace. */
-function pickLibrary(replace) {
+export function pickLibrary(replace) {
   let fi = document.getElementById('libIn');
   if (!fi) {
     fi = document.createElement('input');
@@ -115,7 +123,7 @@ function starterLibrary() {
   }
 }
 /** Adds the starter library once (on the first start, or again on request). */
-async function loadStarter(force) {
+export async function loadStarter(force) {
   const o = starterLibrary();
   if (!o) {
     if (force) log('В этой сборке нет стартовой библиотеки', true);
@@ -137,7 +145,7 @@ async function loadStarter(force) {
   return n;
 }
 /** Wires the library menu of the catalogue window. Called once by app/boot.js. */
-function initLibrary() {
+export function initLibrary() {
   try {
     // «Библиотека ▾» is a header action of the catalogue window (ui/catalog.js), built on its first opening: a delegated click
     document.addEventListener('click', ev => {

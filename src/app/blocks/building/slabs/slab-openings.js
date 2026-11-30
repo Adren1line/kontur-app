@@ -1,3 +1,22 @@
+import { lvCur } from './levels.js';
+import { defineTools } from '../../commands/tools.js';
+import { insTh } from '../../plumbing/pipe-network.js';
+import { PSYS, pipeZ, portAt } from '../../plumbing/pipes.js';
+import { LP } from '../../routing/engineering-data.js';
+import { escNum } from '../../uikit/dom.js';
+import { xGroups } from '../../uikit/forms.js';
+import { drawEnt, pathPoly } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, ensureLayer, view } from '../../../core/document.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { C, D2R, TAU, ctx } from '../../../core/env.js';
+import { P, add, dist, fmt, inPoly, mul, sub } from '../../../core/geom.js';
+import { addEnt } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+import { query } from '../../../core/query.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/slabs/slab-openings.js
  *
@@ -21,7 +40,7 @@
 
 /* ---------- slab openings ---------- */
 var SHK = { round: 'Круглое (алмазное бурение)', rect: 'Прямоугольное (проём)' };
-function sholePoly(e) {
+export function sholePoly(e) {
   if (e.shape === 'round') {
     const r = (e.d || 110) / 2;
     return Array.from({ length: 32 }, (_, i) =>
@@ -39,7 +58,7 @@ function sholePoly(e) {
     [-a, b]
   ].map(([x, y]) => P(e.p.x + c * x - s * y, e.p.y + s * x + c * y));
 }
-function slabHoleAt(p, d) {
+export function slabHoleAt(p, d) {
   for (const e of S.ents) {
     if (e.type !== 'shole') continue;
     if (e.shape === 'round') {
@@ -272,7 +291,7 @@ function pipeSlabHits(e) {
   }
   return out;
 }
-function slabPassIssues(add_) {
+export function slabPassIssues(add_) {
   const top = lvCur().top,
     th = lvCur().slab || 200;
   for (const e of S.ents) {

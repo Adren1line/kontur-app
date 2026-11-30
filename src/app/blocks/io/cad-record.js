@@ -1,3 +1,6 @@
+import { aciOf, cadAdd, cadLayer, cadLtype, cssColor, lwOf } from './cad-doc.js';
+import { svgPaint, svgViewBox, xmlParse } from './svg-cad.js';
+
 /**
  * io/cad-record.js
  *
@@ -179,7 +182,7 @@ const lum = c => (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255;
 const cdist = (a, b) => Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
 
 /** Creates the recording context. */
-function cadRecorder(cad, opt) {
+export function cadRecorder(cad, opt) {
   const toW = opt.toWorld;
   const bg = cssColor(opt.bg || '#ffffff');
   // world mapping as an affine matrix (from three points)

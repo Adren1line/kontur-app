@@ -1,3 +1,18 @@
+import { PK, profReady } from '../blocks/building/walls/profiles.js';
+import { profilesPush, profilesSet } from '../blocks/finishes/profiles-api.js';
+import { parseDXF } from '../blocks/io/dxf.js';
+import { readFile } from '../blocks/io/import.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { hexA } from '../blocks/view2d/render.js';
+import { safeCol } from '../core/doc-sanitize.js';
+import { S, uiHooks } from '../core/document.js';
+import { $, TAU } from '../core/env.js';
+import { fmt } from '../core/geom.js';
+import { changed, pushUndo } from '../core/history.js';
+import { query } from '../core/query.js';
+
 /**
  * ui/profiles-dialog.js
  *
@@ -188,7 +203,7 @@ function prMark(g, k, x, y) {
 const prUsage = id =>
   query('door', e => e.cfg && (e.cfg.frame.prof === id || e.cfg.ext.prof === id || e.cfg.casing.prof === id)).length;
 /** Opens the section profiles window (built on the first call, not at start) and selects the profile `id`. */
-function openProfiles(id) {
+export function openProfiles(id) {
   prSel = id || prSel || S.profiles[0].id;
   prWindow();
   $('#prdlg').hidden = false;
@@ -499,7 +514,7 @@ function drawProfile(p) {
 }
 
 /** Wires the DXF file input (the window itself is built on the first opening). Called once by app/boot.js. */
-function initProfilesDialog() {
+export function initProfilesDialog() {
   $('#dxfIn').addEventListener('change', async e => {
     const f = e.target.files && e.target.files[0];
     if (!f) return;

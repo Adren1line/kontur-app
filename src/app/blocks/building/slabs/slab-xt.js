@@ -1,3 +1,17 @@
+import { slabHoles, slabOutline } from './railings.js';
+import { slabPierce } from './second-light.js';
+import { startCmd } from '../../commands/commands.js';
+import { edgeGrips } from '../../drafting/dynamic-input.js';
+import { log } from '../../uikit/messages.js';
+import { pickAt } from '../../view2d/picking.js';
+import { pathPoly } from '../../view2d/render.js';
+import { buildSlab3 } from '../../view3d/build.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { $, ctx } from '../../../core/env.js';
+import { fmt, mid, polyArea } from '../../../core/geom.js';
+import { pushUndo } from '../../../core/history.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/slabs/slab-xt.js
  *

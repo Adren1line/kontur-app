@@ -1,3 +1,23 @@
+import { lvCur } from '../building/slabs/levels.js';
+import { byId } from '../building/walls/walls.js';
+import { kw } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { ACD, ACK, ACP, acCap, acDim, acOutF, acZ } from './air-conditioners.js';
+import { ACL_STD, LP } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups, xRows } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { C, TAU, ctx } from '../../core/env.js';
+import { P, add, dist, fmt, mid, mul, nrm, segPt, segSeg, sub } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { MB, roundPath } from '../../core/mesh.js';
+import { query } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/hvac/ac-lines
  *
@@ -43,7 +63,7 @@ const ACL_IMIN = 0.01,
 const ACL_COL = ACL_STD;
 
 /** Ports of a unit: where the line set and the drain leave it, and the outdoor valves. */
-function acPorts(ac) {
+export function acPorts(ac) {
   const D = acDim(ac),
     z = acZ(ac);
   let freon, drain;
@@ -73,10 +93,10 @@ const capOf = e => {
     : [2.5, 3.5, 5, 7].reduce((b, c) => (Math.abs(c - (e.cap || 3.5)) < Math.abs(b - (e.cap || 3.5)) ? c : b), 3.5);
 };
 const drainOf = e => ACL_DRAIN[e.mat] || ACL_DRAIN.hose16;
-const aclD = e => (e.kind === 'drain' ? drainOf(e).d : ACP[capOf(e)][3]);
+export const aclD = e => (e.kind === 'drain' ? drainOf(e).d : ACP[capOf(e)][3]);
 
 /** Elevations of the vertices (axis). Freon: explicit z or the previous one; drain: previous minus slope × run. */
-function aclZ(e) {
+export function aclZ(e) {
   const zs = [e.pts[0] && e.pts[0].z != null ? e.pts[0].z : e.z];
   for (let i = 1; i < e.pts.length; i++) {
     const p = e.pts[i];
@@ -85,7 +105,7 @@ function aclZ(e) {
   }
   return zs;
 }
-function aclLen(e) {
+export function aclLen(e) {
   const zs = aclZ(e);
   let L = 0;
   for (let i = 1; i < e.pts.length; i++) L += Math.hypot(dist(e.pts[i - 1], e.pts[i]), zs[i] - zs[i - 1]);
@@ -102,7 +122,7 @@ function aclRuns(e) {
   }
   return R;
 }
-function aclMinSlope(e) {
+export function aclMinSlope(e) {
   const r = aclRuns(e).filter(r => r.s != null && r.L > 50);
   return r.length ? Math.min(...r.map(r => r.s)) : 0;
 }
@@ -220,7 +240,7 @@ function aclChecks(e) {
 }
 
 /** Converts the built-in route of a unit into two separate lines (freon at the route height, drain with slope). */
-function acSplitLines(ac) {
+export function acSplitLines(ac) {
   pushUndo();
   const Pt = acPorts(ac);
   const route = (ac.route || []).map(q => P(q.x, q.y));

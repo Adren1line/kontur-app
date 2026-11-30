@@ -53,9 +53,9 @@
  */
 
 /** @type {Record<string, ElementType>} Registry of element types; each feature module adds its own: XT.track = {…}. */
-const XT = {};
+export const XT = {};
 /** Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…'. */
-const TN = {
+export const TN = {
   line: 'Отрезок',
   pline: 'Полилиния',
   circle: 'Круг',
@@ -84,7 +84,7 @@ const TN = {
   sect: 'Разрез',
   node: 'Узел'
 };
-function defaultX() {
+export function defaultX() {
   return {
     ascale: 50,
     panel: { auto: true, mods: [], box: 0, head: { relay: true, surge: false, uzoF: true, meter: false } },
@@ -99,11 +99,11 @@ function defaultX() {
     screed: 60
   };
 }
-const NV = {
+export const NV = {
   on: false,
   f: { el: true, low: true, hvs: true, gvs: true, k: true, ot: true, vt: true, str: true }
 };
-const NVN = {
+export const NVN = {
   el: ['Электрика', '#c97cf0'],
   low: ['Слаботочка', '#62c7f0'],
   hvs: ['ХВС', '#4a8ef0'],

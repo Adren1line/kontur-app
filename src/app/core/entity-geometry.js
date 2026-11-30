@@ -1,3 +1,31 @@
+import { distToPoly } from '../blocks/building/slabs/floors.js';
+import { ASSETS } from '../blocks/catalog/assets.js';
+import { dimTxt, view } from './document.js';
+import { DS, INPUT, TFONT } from './env.js';
+import {
+  P,
+  add,
+  ang,
+  angIn,
+  circCirc,
+  dist,
+  dot,
+  inPoly,
+  len,
+  mid,
+  mul,
+  nrm,
+  onArc,
+  polar,
+  polyCentroid,
+  rotP,
+  segCirc,
+  segPt,
+  segSeg,
+  sub,
+} from './geom.js';
+import { XT } from './xt.js';
+
 /**
  * core/entity-geometry.js
  *
@@ -12,7 +40,7 @@
 
 
 
-function instHull(e) {
+export function instHull(e) {
   const a = ASSETS.get(e.asset);
   const r = e.rot || 0;
   const pts =
@@ -26,14 +54,14 @@ function instHull(e) {
         ];
   return pts.map(([x, y]) => add(rotP(P(x, y), P(0, 0), r), e.p));
 }
-const flatCat = c => c === 'Перекрытия' || c === 'Отделка';
+export const flatCat = c => c === 'Перекрытия' || c === 'Отделка';
 
-let measureCtx = document.createElement('canvas').getContext('2d');
-function textW(s, h) {
+export let measureCtx = document.createElement('canvas').getContext('2d');
+export function textW(s, h) {
   measureCtx.font = `100px ${TFONT}`;
   return (measureCtx.measureText(s).width * h) / 100;
 }
-function dimGeom(e) {
+export function dimGeom(e) {
   const { a, b, loc } = e;
   if (e.kind === 'al') {
     const d = sub(b, a),
@@ -105,13 +133,13 @@ function dimGeom(e) {
   const n = hor ? P(0, 1) : P(-1, 0);
   return { segs, ticks, val, rot, txt: dimTxt(val), tp: add(mid(p1, p2), mul(n, DS.tgap)), p1, p2 };
 }
-const closedSegs = pts => pts.map((p, i) => ({ t: 's', a: p, b: pts[(i + 1) % pts.length] }));
+export const closedSegs = pts => pts.map((p, i) => ({ t: 's', a: p, b: pts[(i + 1) % pts.length] }));
 /** True when the segment a–b crosses the closed polygon or lies inside it (used by the checks). */
-function segCrossPoly(a, b, poly) {
+export function segCrossPoly(a, b, poly) {
   for (const s of closedSegs(poly)) if (segSeg(a, b, s.a, s.b)) return true;
   return inPoly(a, poly) || inPoly(b, poly);
 }
-function prims(e) {
+export function prims(e) {
   if (e.type === 'inst') return closedSegs(instHull(e));
   const X = XT[e.type];
   if (X && X.prims) return X.prims(e);
@@ -128,13 +156,13 @@ function prims(e) {
   }
   return [];
 }
-function primDist(q, p) {
+export function primDist(q, p) {
   if (q.t === 's') return dist(segPt(q.a, q.b, p), p);
   const d = Math.abs(dist(p, q.c) - q.r);
   if (q.t === 'c' || angIn(ang(sub(p, q.c)), q.a0, q.a1)) return d;
   return Math.min(dist(p, polar(q.c, q.a0, q.r)), dist(p, polar(q.c, q.a1, q.r)));
 }
-function primNear(q, p) {
+export function primNear(q, p) {
   if (q.t === 's') return segPt(q.a, q.b, p);
   const a = ang(sub(p, q.c));
   if (q.t === 'c' || angIn(a, q.a0, q.a1)) return polar(q.c, a, q.r);
@@ -147,7 +175,7 @@ function primNear(q, p) {
  * picked like a line; inside it answers at the very edge of the pick radius, so anything else under the cursor —
  * furniture, a dimension, a molding, a text — wins, and the area is taken only when nothing else is there.
  */
-function areaPickDist(pts, p) {
+export function areaPickDist(pts, p) {
   if (!pts || pts.length < 3) return null;
   const de = distToPoly(p, pts);
   const k = (INPUT && INPUT.k) || 1;
@@ -155,7 +183,7 @@ function areaPickDist(pts, p) {
   // just inside the pick radius (7 px × input scale)
   return inPoly(p, pts) ? (6.9 * k) / view.k : null;
 }
-function entDist(e, p) {
+export function entDist(e, p) {
   {
     const X = XT[e.type];
     if (X && X.dist) {
@@ -168,7 +196,7 @@ function entDist(e, p) {
   for (const q of prims(e)) m = Math.min(m, primDist(q, p));
   return m;
 }
-function interPrims(p, q) {
+export function interPrims(p, q) {
   if (p.t === 's' && q.t === 's') {
     const r = segSeg(p.a, p.b, q.a, q.b);
     return r ? [r] : [];
@@ -177,7 +205,7 @@ function interPrims(p, q) {
   if (q.t === 's') return segCirc(q.a, q.b, p.c, p.r).filter(x => onArc(p, x));
   return circCirc(p.c, p.r, q.c, q.r).filter(x => onArc(p, x) && onArc(q, x));
 }
-function keyPts(e) {
+export function keyPts(e) {
   const r = [];
   if (e.type === 'inst') {
     r.push({ p: e.p, k: 'ins' });
@@ -188,12 +216,12 @@ function keyPts(e) {
   if (X && X.keys) X.keys(e).forEach(x => r.push(x));
   return r;
 }
-function gcenOf(e) {
+export function gcenOf(e) {
   if ((e.type === 'pline' && e.closed && e.pts.length > 2) || e.type === 'slab') return polyCentroid(e.pts);
   if (e.type === 'inst') return polyCentroid(instHull(e));
   return null;
 }
-function samplePts(e) {
+export function samplePts(e) {
   if (e.type === 'inst') return instHull(e);
   const X = XT[e.type];
   if (X && X.sample) return X.sample(e);
@@ -208,7 +236,7 @@ function mapOff(e, n, except) {
  * mapOff for a whole group of pairs [original, copy]: a type with XT.<type>.mapOffGroup judges its pairs together (by the final places of the group),
  * the others one by one. `leaving` is a Set of the ids whose originals go away (null for a copy). Returns the messages aligned with the pairs.
  */
-function mapOffGroup(pairs, leaving) {
+export function mapOffGroup(pairs, leaving) {
   const msgs = pairs.map(() => '');
   const groups = new Map();
   pairs.forEach(([e, n], i) => {
@@ -225,7 +253,7 @@ function mapOffGroup(pairs, leaving) {
     ).forEach((m, k) => (msgs[idx[k]] = m));
   return msgs;
 }
-function mapEnt(e, f, dA = 0) {
+export function mapEnt(e, f, dA = 0) {
   const n = JSON.parse(JSON.stringify(e));
   if (e.type === 'inst') {
     n.p = f(e.p);

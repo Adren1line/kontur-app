@@ -1,3 +1,37 @@
+import { lvCur } from '../building/slabs/levels.js';
+import { placeOnWall } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { acSplitLines, aclLen, aclMinSlope } from './ac-lines.js';
+import { avSlabU, hvHooksAv } from './air-calc.js';
+import {
+  addPower,
+  flexConnect,
+  hvFollow,
+  hvHooks,
+  hvPorts,
+  powerNear,
+  powerRows,
+  unitPower,
+} from './air-units.js';
+import { acDetail, acOutDetail } from './clim-detail.js';
+import { climChecks, climCtlRows, climCtlSummary, climDrawPorts, climSpec, climSync } from './clim-ports.js';
+import { LP, VKCOL, sysOf } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups, xRows } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { closedSegs } from '../../core/entity-geometry.js';
+import { C, D2R, TAU, ctx } from '../../core/env.js';
+import { P, add, dist, fmt, inPoly, mid, mul } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { MB, roundPath } from '../../core/mesh.js';
+import { query, queryAny } from '../../core/query.js';
+import { prism3 } from '../../core/solids.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/hvac/air-conditioners
  *
@@ -26,19 +60,19 @@
 
 /* кондиционеры: настенный сплит, канальный (с камерой статического давления, щелевыми решётками, возвратом с фильтром, помпой), кассетный;
    наружный блок (фасад/балкон/корзина), трасса: фреон (медь в изоляции), дренаж, межблочный кабель */
-var ACK = {
+export var ACK = {
   split: 'Настенная сплит-система',
   duct: 'Канальный кондиционер (за потолком)',
   cassette: 'Кассетный (в потолке)'
 };
 var ACCAP = [2.5, 3.5, 5.0, 7.0];
-var ACD = {
+export var ACD = {
   split: { 2.5: [800, 215, 290], 3.5: [850, 220, 295], 5: [1000, 235, 315], 7: [1100, 250, 330] },
   duct: { 2.5: [700, 450, 200], 3.5: [900, 450, 200], 5: [1000, 500, 250], 7: [1200, 550, 270] },
   cassette: { 2.5: [570, 570, 260], 3.5: [570, 570, 260], 5: [570, 570, 260], 7: [840, 840, 250] },
   out: { 2.5: [720, 270, 540], 3.5: [780, 290, 550], 5: [860, 310, 650], 7: [950, 340, 800] }
 };
-var ACP = {
+export var ACP = {
   2.5: ['1/4″', '3/8″', 6.35, 9.52],
   3.5: ['1/4″', '3/8″', 6.35, 9.52],
   5: ['1/4″', '1/2″', 6.35, 12.7],
@@ -179,18 +213,18 @@ const AC_CAT = {
   }
 };
 const acModel = e => (e.kind === 'duct' && e.model && AC_CAT[e.model]) || null;
-const acCap = e => {
+export const acCap = e => {
   const m = acModel(e);
   const c = m ? m.cap : e.cap;
   return [2.5, 3.5, 5, 7].reduce((a, x) => (Math.abs(x - c) < Math.abs(a - c) ? x : a), 3.5);
 };
 /** Characteristic of a ducted unit: { q, pa, qmax, curve, setQ } — flow and external static pressure of the model (at least 20 Pa: a unit with 0 still pushes through its grille). */
-function acMachine(e) {
+export function acMachine(e) {
   const m = acModel(e);
   const q = m ? m.q : Math.round(((+e.cap || 3.5) * 160) / 10) * 10;
   return { q, pa: Math.max(20, m ? m.esp : 50), qmax: 0, curve: m && m.curve, setQ: +e.flow || q };
 }
-const acDim = e => (acModel(e) ? acModel(e).dim : ACD[e.kind][acCap(e)] || ACD.split[3.5]);
+export const acDim = e => (acModel(e) ? acModel(e).dim : ACD[e.kind][acCap(e)] || ACD.split[3.5]);
 /**
  * Chambers of a ducted unit with round spigots (supply in front, return behind), in the local frame of the unit:
  * [{ x, y, z, dir, d, role, sys, n }]; empty when the unit keeps the built-in plenum and grille.
@@ -233,7 +267,7 @@ function acFlange(e, role) {
     sh = +(role === 'sup' ? e.sh : e.rh);
   return [Math.min(w - 40, sw || (c ? c[0] : w - 120)), Math.min(h - 10, sh || (c ? c[1] : h - 50))];
 }
-function acSpigotsL(e) {
+export function acSpigotsL(e) {
   if (e.kind !== 'duct') return [];
   const [w, d, h] = acDim(e);
   const out = [];
@@ -274,7 +308,7 @@ function acSpigotsL(e) {
   side('ret', rm, Math.max(1, Math.round(+e.rn || 2)), +e.rd || 200, acSysOf(e, 'sysR'), 0, -1, 'Забор');
   return out;
 }
-function acSpigots(e) {
+export function acSpigots(e) {
   const z0 = acZ(e);
   const s = P(Math.cos(e.rot || 0), Math.sin(e.rot || 0)),
     f = P(Math.sin(e.rot || 0), -Math.cos(e.rot || 0));
@@ -302,7 +336,7 @@ function acLabel(e, short) {
 }
 hvHooks.acSpigots = acSpigots;
 hvHooks.acLabel = acLabel;
-function acZ(e) {
+export function acZ(e) {
   const c = lvCur();
   const ceil = S.ceil || 2700;
   if (e.kind === 'split') return e.z ?? ceil - 200 - acDim(e)[2];
@@ -328,7 +362,7 @@ function acLen(e) {
   for (let i = 1; i < R.length; i++) L += Math.hypot(dist(R[i].p, R[i - 1].p), R[i].z - R[i - 1].z);
   return L;
 }
-function acOutF(e) {
+export function acOutF(e) {
   if (!e.out) return null;
   const r = e.out.rot ?? (e.rot || 0);
   return {
@@ -569,7 +603,7 @@ function acBuild(e, mb) {
   }
   return st;
 }
-function acChecks(e) {
+export function acChecks(e) {
   const out = [];
   const L = acLen(e) / 1000,
     cap = acCap(e);

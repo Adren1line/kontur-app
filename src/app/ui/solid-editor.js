@@ -1,3 +1,29 @@
+import {
+  SFIN,
+  SINS,
+  SMAT,
+  SPTS,
+  addFeature,
+  face2D,
+  faceLayout,
+  solidCalc,
+  solidEval,
+  solidFaces,
+  solidTouch,
+} from '../blocks/building/structure/solid-body.js';
+import { byId, wallInfo } from '../blocks/building/walls/walls.js';
+import { mf3GL } from '../blocks/plumbing/manifold-3d.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { csgFrame, prismSolid } from '../core/csg.js';
+import { safeCol } from '../core/doc-sanitize.js';
+import { S } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { fmt } from '../core/geom.js';
+import { changed, pushUndo, undo } from '../core/history.js';
+import { query } from '../core/query.js';
+
 /**
  * ui/solid-editor.js
  *
@@ -245,7 +271,7 @@ const ED = {
 };
 
 /* ---------- open / close ---------- */
-function openSolidEditor(e) {
+export function openSolidEditor(e) {
   if (!e) return;
   ED.id = e.id;
   ED.e = e;
@@ -1890,14 +1916,14 @@ function exportSVG() {
 }
 
 /** Wires double solClick on a body in the plan and the «Открыть редактор» buttons. Called by app/boot.js. */
-function initSolidEditor() {
+export function initSolidEditor() {
   document.addEventListener('click', ev => {
     const b = ev.target.closest && ev.target.closest('[data-solid-edit]');
     if (b) openSolidEditor(byId(+b.dataset.solidEdit));
   });
 }
 /** Test hooks (no DOM): apply a push/pull on a face of a body programmatically. */
-function solidPushFace(e, tag, d, mat) {
+export function solidPushFace(e, tag, d, mat) {
   const f = solidFaces(e).find(x => x.tag === tag);
   if (!f) return null;
   const loops = faceLoops(f);
@@ -1909,7 +1935,7 @@ function solidPushFace(e, tag, d, mat) {
     : addFeature(e, { ...base, op: 'cut', t0: d, t1: 1 });
 }
 /** Test hook: a rectangle sketch on a face (centre cu, cv in the face frame, size w × h) pushed by d. */
-function solidPushRect(e, tag, cu, cv, w, h, d, op, mat) {
+export function solidPushRect(e, tag, cu, cv, w, h, d, op, mat) {
   const f = solidFaces(e).find(x => x.tag === tag);
   if (!f) return null;
   const F = csgFrame(f.n, f.polys[0].v[0]);
@@ -1920,5 +1946,5 @@ function solidPushRect(e, tag, cu, cv, w, h, d, op, mat) {
     ? addFeature(e, { F, pts, op: 'add', t0: 0, t1: d, mat: mat || e.mat })
     : addFeature(e, { F, pts, op: 'cut', t0: d, t1: 1 });
 }
-const solidEditorState = ED;
+export const solidEditorState = ED;
 

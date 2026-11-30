@@ -1,3 +1,5 @@
+import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/model-lib.js';
+
 /**
  * blocks/plumbing/drain-tece
  *
@@ -10,7 +12,7 @@
 
 
 /** The TECE models of the drain fixture: the lengths, the sewer DN and the texts of the panel. */
-const DRT = {
+export const DRT = {
   tdl: {
     n: 'TECEdrainline (канал 700–1500, основа plate II)',
     sh: 'TECEdrainline',
@@ -111,12 +113,12 @@ const nearest = (list, v) => list.reduce((a, b) => (Math.abs(b - v) < Math.abs(a
 const tdMemo = new Map();
 
 /** True for a TECE model of the drain fixture (cfg.model). */
-const tdIs = c => !!DRT[c && c.model];
+export const tdIs = c => !!DRT[c && c.model];
 /**
  * The set of a TECE drain by its cfg: { M, line, L, size, unit, base, tile, sif, leg, hair, stack (the height of the stack: the top of the grate over the
  * bottom of the siphon), H (the mounting height: the larger of the stack and the minimum of the manufacturer), Hmax (the travel of the supports), doc (TD_DOC), kits (kits of 4 supports), dn, rows (spec) }.
  */
-function tdSet(c) {
+export function tdSet(c) {
   const M = DRT[c.model];
   const key = [c.model, c.L, c.size, c.grate, c.low, c.fin, c.hair, c.base, c.seal].join('|');
   if (tdMemo.has(key)) return tdMemo.get(key);
@@ -166,7 +168,7 @@ function sdOf(c) {
 const turn = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 
 /** The sewer port of the siphon in the axes of the fixture: { x, y, z (from the top of the grate: dz), d, dir (unit, the plan), n }, y is the place of the unit. */
-function tdPort(c, yc) {
+export function tdPort(c, yc) {
   const S = tdSet(c),
     P = S.sif && S.sif.ports[0];
   if (!P) return null;
@@ -183,7 +185,7 @@ function tdPort(c, yc) {
   };
 }
 /** The contours of the plan: [{ poly, dash?, open? }] in the axes of the fixture (yc — the middle of the unit across). */
-function tdPlan(c, yc) {
+export function tdPlan(c, yc) {
   const S = tdSet(c),
     M = S.M;
   const rect = (x0, y0, x1, y1) => [
@@ -246,7 +248,7 @@ function tdPlan(c, yc) {
   return out;
 }
 /** Puts the models of the set into the mesh builder: the siphon turned by its quarter turns; false while a model needed is not loaded (the caller draws the stub). */
-function tdBuild(mb, c, yc, zTop) {
+export function tdBuild(mb, c, yc, zTop) {
   const S = tdSet(c);
   const items = [
     [S.unit, 0, 0, 0],
@@ -266,7 +268,7 @@ function tdBuild(mb, c, yc, zTop) {
   return true;
 }
 /** Part of the 3D key of the fixture: which models of the set are loaded (the fixture is rebuilt when one arrives). */
-function tdKey(c) {
+export function tdKey(c) {
   const S = tdSet(c);
   return (
     [S.unit, S.base, S.tile, S.hair, S.sif].map(r => (r && libModelReady(r.id) ? 1 : 0)).join('') + '|' + (c.sd || 0)
@@ -276,7 +278,7 @@ function tdKey(c) {
  * The place of the supports: [x0, x1, y0, y1, drop] around the middle yc; drop — how far under the top of the grate the feet end: the channel stands on its feet by its
  * bottom (the depth of the channel body), the profile on the feet under its siphon box (TECE 674000 is screwed to the siphon), the point drain under its siphon.
  */
-function tdFoot(c, yc) {
+export function tdFoot(c, yc) {
   const S = tdSet(c);
   if (S.line === 'dl') {
     const bb = S.unit && S.unit.bbox;
@@ -294,13 +296,13 @@ function tdFoot(c, yc) {
   return [-a, a, -a, a, S.stack];
 }
 /** The half sizes and the middle of the outline that replaces the covering over the unit (the floor layers are cut around it): [hx, hy, yc]. */
-function tdCut(c, yc) {
+export function tdCut(c, yc) {
   const S = tdSet(c);
   if (!S.M.ln) return [S.size / 2, S.size / 2, 0];
   return [(S.line === 'dl' ? (S.base ? S.L - 56 : S.L - 20) : S.L) / 2, S.M.vis / 2, yc];
 }
 /** The bill of materials of the set: [[key, name, quantity]] with the TECE articles (the supports — one kit per drain, the hair grate — the kit of 2, the Seal System tape / sleeve). */
-function tdSpec(c) {
+export function tdSpec(c) {
   const S = tdSet(c),
     out = [];
   const put = (r, q = 1) => r && out.push(['tece' + r.art, `TECE ${r.art} ${r.name}`, q]);
@@ -314,7 +316,7 @@ function tdSpec(c) {
   return out;
 }
 /** The panel rows of a TECE model: [[label, path, type, options]]; the readings are added by the fixture. */
-function tdPanel(c) {
+export function tdPanel(c) {
   const S = tdSet(c),
     M = S.M;
   const rows = [];
@@ -376,7 +378,7 @@ function tdPanel(c) {
   return rows;
 }
 /** The figures of the manufacturer for the panel and the floor check: { H, Hmax, iMin, iMax, q (text), seal, feet (text) } or null. */
-function tdFacts(c) {
+export function tdFacts(c) {
   const S = tdSet(c),
     D = S.doc,
     sl = TD_SLOPE[S.line];

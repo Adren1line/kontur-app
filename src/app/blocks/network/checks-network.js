@@ -1,3 +1,15 @@
+import { checkRule } from '../checks/validation.js';
+import { BANDS, GOOD, netModel, netPorts, netRelayMin } from './net-data.js';
+import { netRelaySpot } from './net-devices.js';
+import { netLineLen } from './net-lines.js';
+import { netGraph, netPoeLoads, netReachable } from './net-links.js';
+import { wcalcMeters, wcalcRoomName, wcalcRooms, wcalcRun, wcalcSuggest } from './wifi-calc.js';
+import { wifiRelay } from './wifi-model.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { S, visible } from '../../core/document.js';
+import { P, dist, polyCentroid } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/network/checks-network
  *

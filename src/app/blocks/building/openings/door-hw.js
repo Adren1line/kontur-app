@@ -1,3 +1,8 @@
+import { LOCK_MILL, doorBackset, sealCalc } from './door-drawings.js';
+import { leafRot } from './doors.js';
+import { skinPut } from '../../catalog/skins.js';
+import { roundPath } from '../../../core/mesh.js';
+
 /**
  * blocks/building/openings/door-hw.js
  *
@@ -14,21 +19,21 @@
 
 
 
-const LEAF_ST = {
+export const LEAF_ST = {
   flat: 'Гладкое',
   panel: 'Филёнчатое',
   ribs: 'Реечное (рифлёное)',
   lines: 'С горизонтальными пазами'
 };
-const HANDLE_SER = { round: 'Круг', square: 'Квадрат', slim: 'Минимал (тонкая розетка)' };
-const CLOSER_T = { none: 'Без доводчика', arm: 'Накладной с рычагом', hidden: 'Скрытый (в полотне)' };
-const GLASS_K = {
+export const HANDLE_SER = { round: 'Круг', square: 'Квадрат', slim: 'Минимал (тонкая розетка)' };
+export const CLOSER_T = { none: 'Без доводчика', arm: 'Накладной с рычагом', hidden: 'Скрытый (в полотне)' };
+export const GLASS_K = {
   matte: 'Матовое (сатин)',
   clear: 'Прозрачное',
   bronze: 'Тонированное бронза',
   graphite: 'Тонированное графит'
 };
-const GLASS_GRID = {
+export const GLASS_GRID = {
   '1x1': 'Без раскладки',
   '1x2': '2 по высоте',
   '1x3': '3 по высоте',
@@ -73,7 +78,7 @@ function doorShade(hex, k) {
 }
 
 /* ---------- leaf ---------- */
-function leafBody(lm, l, M, c, col) {
+export function leafBody(lm, l, M, c, col) {
   const { sa, sb, dlo, dhi } = l,
     z0 = M.zb,
     z1 = M.zt,
@@ -231,7 +236,7 @@ function leafGlass(lm, l, M, c, col) {
 }
 
 /* ---------- hinges ---------- */
-function hingeSet(mb, lm, l, M, c, hz) {
+export function hingeSet(mb, lm, l, M, c, hz) {
   const hc = c.hinges.color,
     ht = c.hinges.type,
     dp = l.dp,
@@ -430,7 +435,7 @@ function lockFit(lm, c, ser, x, df, sg, zl, col) {
     lm.lod('');
   }
 }
-function handleSet(lm, mb, l, M, c) {
+export function handleSet(lm, mb, l, M, c) {
   const { sa, sb, dlo, dhi, dir } = l;
   const free = dir > 0 ? sb : sa,
     hx = free - dir * doorBackset(c),
@@ -555,7 +560,7 @@ function handleSet(lm, mb, l, M, c) {
 }
 
 /* ---------- stops ---------- */
-function stopSet(mb, l, M, c, sp) {
+export function stopSet(mb, l, M, c, sp) {
   mb.tag('Стопор');
   const col = c.stop.color;
   if (c.stop.type === 'floor' && sp) {
@@ -591,7 +596,7 @@ function stopSet(mb, l, M, c, sp) {
  * in the leaf bottom and the rail of a concealed stop in the leaf top. Inside the leaf they show in the transparent
  * and exploded views of the object dialog; in the model they are covered by the leaf.
  */
-function doorInner3(mb, lm, l, M, c) {
+export function doorInner3(mb, lm, l, M, c) {
   const { sa, sb, dlo, dhi, dir } = l;
   const dm = (dlo + dhi) / 2;
   const free = dir > 0 ? sb : sa;
@@ -635,7 +640,7 @@ function doorInner3(mb, lm, l, M, c) {
   }
 }
 /** The rabbet seal of the frame round the leaves (stays with the frame). */
-function doorSeal3(mb, M, c) {
+export function doorSeal3(mb, M, c) {
   if (!sealCalc(null, M).len) return;
   mb.tag('Уплотнитель');
   const sa = Math.min(...M.leaves.map(l => l.sa)),
@@ -647,7 +652,7 @@ function doorSeal3(mb, M, c) {
 }
 
 /* ---------- overhead closer with a working arm ---------- */
-function closerSet(mb, lm, l, M, c, open) {
+export function closerSet(mb, lm, l, M, c, open) {
   const t = c.closer && c.closer.type;
   if (t !== 'arm' || !l.act) return;
   const { hs, dir, dhi } = l,

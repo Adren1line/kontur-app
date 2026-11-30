@@ -1,3 +1,33 @@
+import {
+  AGS,
+  agAcceptRun,
+  agBuild,
+  agCheckProject,
+  agImages,
+  agRedo,
+  agRejectRun,
+  agRun,
+  agRuns,
+  agStop,
+  agUnderstand,
+} from './flow.js';
+import {
+  AG,
+  agApiKey,
+  agApiKeyLoad,
+  agErrText,
+  agImageMax,
+  agKeyForget,
+  agKeyMode,
+  agKeyStored,
+  agVaultMode,
+  agWhere,
+} from './model.js';
+import { agRunEnts } from './ops.js';
+import { esc, escNum } from '../blocks/uikit/dom.js';
+import { S, uiHooks } from '../core/document.js';
+import { selectAndShow } from '../ui/side-panel.js';
+
 /**
  * agent/panel.js
  *
@@ -46,7 +76,7 @@ const agEntName = e =>
 function agBox() {
   return typeof document !== 'undefined' && document.getElementById ? document.getElementById('agent') : null;
 }
-function renderAgent() {
+export function renderAgent() {
   const el = agBox();
   if (!el || el.closest('#secAgent').hidden) return;
   if (AG.mock) {
@@ -254,7 +284,7 @@ function agKeyChanged() {
       renderAgent();
     });
 }
-function initAgent() {
+export function initAgent() {
   // «Заблокировать» (ui/vault-ui.js): the key leaves memory while the project is locked and is read again after the password
   uiHooks.vaultLocked = locked => (locked ? agKeyForget() : agApiKeyLoad());
   const el = agBox();

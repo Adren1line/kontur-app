@@ -1,3 +1,20 @@
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { CHR, FIXK } from './fixtures.js';
+import { fitModuleKey, fitModuleOutlets, fitModuleRows } from './pipe-fit.js';
+import { devF } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { S } from '../../core/document.js';
+import { add, dot, mul, sub } from '../../core/geom.js';
+import {
+  angleId,
+  profileAngle,
+  profileExtrude,
+  profileId,
+  profileInfo,
+  profileReady,
+  profileSpecRows,
+} from '../../core/profile.js';
+
 /**
  * blocks/plumbing/tece-modules
  *
@@ -188,7 +205,7 @@ FIXK.tecemod = {
 /**
  * The TECE module behind a point load on a wall (or null): same wall, same face, inside the frame.
  */
-function teceModuleAt(L) {
+export function teceModuleAt(L) {
   const w = byId(L.host);
   if (!w) return null;
   const wi = wallInfo(w);

@@ -1,3 +1,8 @@
+import { log } from '../uikit/messages.js';
+import { S } from '../../core/document.js';
+import { P, dist, mid } from '../../core/geom.js';
+import { tx } from '../../core/history.js';
+
 /**
  * blocks/drafting/vertex-edit
  *
@@ -27,13 +32,13 @@ const CLOSED_T = new Set([
   'tiles',
   'sopen'
 ]);
-const isClosedPts = e => !!e.closed || CLOSED_T.has(e.type);
+export const isClosedPts = e => !!e.closed || CLOSED_T.has(e.type);
 const isClosed = isClosedPts;
 /** Arrays kept in step with e.pts (one value per point). */
 const PARALLEL = ['bulge', 'bulges', 'arcs', 'zs', 'ws', 'tags'];
 
 /** The vertex a grip stands on: {e, i} or null. */
-function gripVertex(it) {
+export function gripVertex(it) {
   if (!it || !it.e || !Array.isArray(it.e.pts) || it.g.edge) return null;
   const e = it.e;
   let i = e.pts.indexOf(it.g.p);
@@ -41,7 +46,7 @@ function gripVertex(it) {
   return i < 0 ? null : { e, i };
 }
 /** The segment an edge grip stands on (its middle): {e, i} — between points i and i+1 — or null. */
-function gripEdge(it) {
+export function gripEdge(it) {
   if (!it || !it.e || !Array.isArray(it.e.pts)) return null;
   if (it.g && it.g.seg != null) return { e: it.e, i: it.g.seg };
   const e = it.e,
@@ -53,11 +58,11 @@ function gripEdge(it) {
 function minPts(e) {
   return isClosed(e) ? 3 : 2;
 }
-function canRemoveVertex(e) {
+export function canRemoveVertex(e) {
   return Array.isArray(e.pts) && e.pts.length > minPts(e);
 }
 /** Removes vertex i: the neighbours are joined directly. */
-function removeVertex(e, i) {
+export function removeVertex(e, i) {
   if (!canRemoveVertex(e)) {
     log(`Нельзя: у объекта останется меньше ${minPts(e)} точек`, true);
     return false;
@@ -74,7 +79,7 @@ function removeVertex(e, i) {
   return true;
 }
 /** Adds a vertex in the middle of the segment i → i+1 (or at the point p on it). */
-function addVertex(e, i, p) {
+export function addVertex(e, i, p) {
   const n = e.pts.length;
   const a = e.pts[i],
     b = e.pts[(i + 1) % n];
@@ -92,7 +97,7 @@ function addVertex(e, i, p) {
   return true;
 }
 /** Delete over a grip: true when a vertex was handled (the object itself is not erased). */
-function deleteHoveredVertex(it) {
+export function deleteHoveredVertex(it) {
   const v = gripVertex(it);
   if (!v) return false;
   if (!S.ents.includes(v.e)) return false;

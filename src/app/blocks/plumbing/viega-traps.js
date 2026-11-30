@@ -1,3 +1,7 @@
+import { FIXK } from './fixtures.js';
+import { sanInfoHTML } from './sanitary-lib.js';
+import { sanPipe } from '../../core/loft.js';
+
 /**
  * blocks/plumbing/viega-traps
  *
@@ -32,7 +36,7 @@ const VTRAP = {
     note: 'Накладной трубчатый сифон с горизонтальным выходом в стену и креплением к стене. Размеры в модели ориентировочные.'
   }
 };
-const vtOf = e => VTRAP[e.cfg.v] || VTRAP['636364'];
+export const vtOf = e => VTRAP[e.cfg.v] || VTRAP['636364'];
 function vtPorts(e) {
   const c = e.cfg,
     V = vtOf(e),

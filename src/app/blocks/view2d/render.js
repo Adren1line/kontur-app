@@ -1,3 +1,97 @@
+import { drawAluPlan } from '../building/openings/curtain-walls.js';
+import { doorModel, leafRot } from '../building/openings/doors.js';
+import { SILL_M, hingeAtHigh, winModel } from '../building/openings/windows.js';
+import { drawLvOverlay, drawLvUnderlay } from '../building/slabs/levels.js';
+import { arcBendPoly, arcPt, arcStep } from '../building/walls/wall-arc.js';
+import { cornerArcs, mortarFill, stripChords } from '../building/walls/wall-corners.js';
+import { SHEETS, computeType, isKnauf, typeOf } from '../building/walls/wall-types.js';
+import { drawStudsPlan, joinsAll, opInfo, wallInfo } from '../building/walls/walls.js';
+import { ASSETS, hex2rgb } from '../catalog/assets.js';
+import { commandsState, getBase, wantsPoint } from '../commands/commands.js';
+import { drawDyn, dynOn, dynPt } from '../drafting/dynamic-input.js';
+import { gripEdge, gripVertex } from '../drafting/vertex-edit.js';
+import { wireColor } from '../electrical/cables.js';
+import { MOD2K, drawBlkPosts, postMods } from '../electrical/devices.js';
+import { jbPorts, jbSeries } from '../electrical/junction-boxes.js';
+import { panelDims } from '../electrical/panel.js';
+import { drawWireEng } from '../electrical/routing.js';
+import { keyLabel, wireTopo } from '../electrical/wiring.js';
+import { drawZonesPlan } from '../finishes/finishing.js';
+import { ductWallCrossings } from '../hvac/duct-penetrations.js';
+import { drawInstPorts } from '../routing/asset-ports.js';
+import {
+  DEVK,
+  devF,
+  devR,
+  devS,
+  ductCalc,
+  ductW,
+  groupOf,
+  secTxt,
+  sizeWH,
+  sysOf,
+  wireLen,
+} from '../routing/engineering-data.js';
+import { log } from '../uikit/messages.js';
+import { assetLines, assetPath } from './model-lines.js';
+import { gripList, pickingState } from './picking.js';
+import { snappingState } from './snapping.js';
+import {
+  DPR,
+  H,
+  W,
+  dirToScr,
+  gridStep,
+  rotBegin,
+  rotEnd,
+  toFrame,
+  viewAng,
+  w2s,
+  zoomExtents,
+} from './viewport.js';
+import { isNetEnt, netShown, xHatch, xRenderOverlay } from '../view3d/network-view.js';
+import { nodeState } from '../views/node.js';
+import {
+  OSN,
+  S,
+  docView,
+  documentState,
+  hasLeader,
+  hideState,
+  in2d,
+  layerOf,
+  modes,
+  scrDimmed,
+  uiHooks,
+  view,
+  visible,
+  wsView,
+} from '../../core/document.js';
+import { flatCat, instHull, samplePts, textW } from '../../core/entity-geometry.js';
+import { C, D2R, TAU, TFONT, cin, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  clamp,
+  cross,
+  dist,
+  dot,
+  fmt,
+  mid,
+  mul,
+  nAng,
+  nrm,
+  polar,
+  polyCentroid,
+  sub,
+} from '../../core/geom.js';
+import { afterChange } from '../../core/history.js';
+import { flexRoundR, roundPath } from '../../core/mesh.js';
+import { query } from '../../core/query.js';
+import { NV, XT } from '../../core/xt.js';
+import { inkC, themeState } from '../../ui/theme.js';
+
 /**
  * view2d/render.js
  *
@@ -30,19 +124,19 @@
 
 /* 2D rendering */
 let needs = true;
-const dirty = () => {
+export const dirty = () => {
   needs = true;
 };
-function hexA(h, a) {
+export function hexA(h, a) {
   const [r, g, b] = hex2rgb(h);
   return `rgba(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)},${a})`;
 }
-function blend(h, bg, t) {
+export function blend(h, bg, t) {
   const a = hex2rgb(h),
     b = hex2rgb(bg);
   return `rgb(${Math.round((a[0] * t + b[0] * (1 - t)) * 255)},${Math.round((a[1] * t + b[1] * (1 - t)) * 255)},${Math.round((a[2] * t + b[2] * (1 - t)) * 255)})`;
 }
-function pathPoly(pts, close = true) {
+export function pathPoly(pts, close = true) {
   ctx.beginPath();
   pts.forEach((p, i) => {
     const s = w2s(p);
@@ -50,7 +144,7 @@ function pathPoly(pts, close = true) {
   });
   if (close) ctx.closePath();
 }
-function strokePrims(pr) {
+export function strokePrims(pr) {
   ctx.beginPath();
   for (const q of pr) {
     if (q.t === 's') {
@@ -73,8 +167,8 @@ function strokePrims(pr) {
   }
   ctx.stroke();
 }
-const seg = (a, b) => strokePrims([{ t: 's', a, b }]);
-function drawTextW(p, s, h, rot, color, align) {
+export const seg = (a, b) => strokePrims([{ t: 's', a, b }]);
+export function drawTextW(p, s, h, rot, color, align) {
   const px = h * view.k,
     a = w2s(p);
   ctx.save();
@@ -93,7 +187,7 @@ function drawTextW(p, s, h, rot, color, align) {
   }
   ctx.restore();
 }
-function drawOpening(o, color, opt = {}) {
+export function drawOpening(o, color, opt = {}) {
   const I = opInfo(o);
   if (!I) return;
   const ghost = color === 'ghost',
@@ -128,7 +222,7 @@ function drawOpening(o, color, opt = {}) {
   else drawDoorPlan(o, col, ghost, opt);
   ctx.restore();
 }
-function fillPoly(pts, fill, stroke, lw) {
+export function fillPoly(pts, fill, stroke, lw) {
   pathPoly(pts);
   if (fill) {
     ctx.fillStyle = fill;
@@ -199,10 +293,10 @@ function drawDoorPlan(o, col, ghost, opt) {
     ctx.restore();
   }
 }
-function stopPos(M, l) {
+export function stopPos(M, l) {
   return [l.hs + l.dir * (M.th + 30), l.dp + l.w - 70];
 }
-function leafColor(o, M) {
+export function leafColor(o, M) {
   const c = M.c;
   if (!c.leaf.paint) return c.leaf.color;
   const host = M.I.w;
@@ -439,7 +533,7 @@ function drawZonesSafe(w) {
   }
   ctx.restore();
 }
-function devTag(e, L, r, col) {
+export function devTag(e, L, r, col) {
   if (r * view.k < 9) return;
   const d = DEVK[e.kind];
   const t = d.f === 'vterm' ? e.sys : e.group != null ? String(e.group) : '';
@@ -453,7 +547,7 @@ function devTag(e, L, r, col) {
   ctx.fillText(t, p.x, p.y);
   ctx.restore();
 }
-function drawDev(e, color, o = {}) {
+export function drawDev(e, color, o = {}) {
   const d = DEVK[e.kind];
   if (!d) return;
   const ghost = color === 'ghost';
@@ -715,7 +809,7 @@ function drawDev(e, color, o = {}) {
   ctx.restore();
 }
 const WDASH = { ceil: [10, 5], wall: [], floor: [3, 4] };
-function drawWire(e, color, o = {}) {
+export function drawWire(e, color, o = {}) {
   const ghost = color === 'ghost',
     col = ghost ? C.ghost : o.sel ? C.sel : wireColor(e);
   if (!ghost && NV.on && S.elec.eng !== false && e.id != null) {
@@ -780,7 +874,7 @@ function drawWire(e, color, o = {}) {
   }
   ctx.restore();
 }
-function offsetLine(pts, d) {
+export function offsetLine(pts, d) {
   const out = [];
   for (let i = 0; i < pts.length; i++) {
     const a = pts[i - 1],
@@ -908,7 +1002,7 @@ function ductVelColor(c) {
   if (!c || !c.vmax) return null;
   return c.ratio <= 0.9 ? '#3fae6a' : c.ratio <= 1.1 ? '#e0a82e' : '#ef5f5f';
 }
-function drawDuct(e, color, o = {}) {
+export function drawDuct(e, color, o = {}) {
   const ghost = color === 'ghost',
     sy = sysOf(e.sys),
     // optional colour by the velocity against the recommended one: green ≤ 90 %, amber ≤ 110 %, red above
@@ -1113,7 +1207,7 @@ function safeDraw(e, fn) {
   }
 }
 /** Draws an element on the plan; an element that cannot be drawn is skipped, the frame goes on. */
-function drawEnt(e, color, o = {}) {
+export function drawEnt(e, color, o = {}) {
   safeDraw(e, () => drawEnt0(e, color, o));
 }
 /** Draws one element on the plan (the body of drawEnt, without the protection of the frame). */
@@ -1152,7 +1246,7 @@ function drawEnt0(e, color, o = {}) {
   }
   ctx.restore();
 }
-function ghostSeg(a, b) {
+export function ghostSeg(a, b) {
   ctx.save();
   ctx.strokeStyle = C.ghost;
   ctx.lineWidth = 1;
@@ -1384,7 +1478,7 @@ function glyph(k, x, y, r) {
   }
   ctx.stroke();
 }
-function infLine(o, d, ray) {
+export function infLine(o, d, ray) {
   const s = w2s(o);
   const sd = dirToScr(d);
   ctx.beginPath();
@@ -1415,10 +1509,10 @@ function tip(lines, sx, sy) {
   lines.forEach((l, i) => ctx.fillText(l, x + 7, y + 6 + i * 17));
   ctx.restore();
 }
-let cur = { sx: -100, sy: -100, in: false, r: { p: P(0, 0) } };
+export let cur = { sx: -100, sy: -100, in: false, r: { p: P(0, 0) } };
 /* CAD display of the drawing: pens (lineweights by ГОСТ 2.303), LWT on/off,
    butt caps / mitre joins, no glow and no tinted fills, slanted drawing font (ГОСТ 2.304 тип Б ≈ 75°) */
-const CAD = { world: false, pen: null, ui: 0, ent: null };
+export const CAD = { world: false, pen: null, ui: 0, ent: null };
 const cadOn = () => typeof themeState.UI === 'undefined' || themeState.UI.cad !== false;
 const lwtOn = () => typeof themeState.UI === 'undefined' || themeState.UI.lwt !== false;
 // paper lineweight, мм → screen px (model space, like AutoCAD LWDISPLAY: constant on screen)
@@ -1463,8 +1557,8 @@ const CAD_FONT = '"Roboto Condensed","Arial Narrow","PT Sans Narrow",sans-serif'
 const CAD_SLANT = Math.tan((15 * Math.PI) / 180);
 /** Mutable state of this module that other modules read or change. */
 /** Sheet mode registers here (blocks/views/sheet-ui): on() — sheet shown; draw() — paper and viewports; ui() — handles. */
-const renderHooks = { sheet: null };
-const renderState = {
+export const renderHooks = { sheet: null };
+export const renderState = {
   hoverEnt: null,
   hoverGrip: null,
   /** the finger while it aims a point above itself (touch) */
@@ -1486,7 +1580,7 @@ function planElev(e) {
   if (e.type === 'ac') return e.z != null ? +e.z : e.kind === 'split' ? ceil - 500 : ceil;
   return null;
 }
-function drawModel(o = {}) {
+export function drawModel(o = {}) {
   // a sheet viewport or an export draws every section; the working plan — the section of the workspace
   if (o.plain) {
     wsView.skip++;
@@ -1847,7 +1941,7 @@ function drawHover(wp) {
     C.sel = cs;
   }
 }
-function render() {
+export function render() {
   if (!W || !H) return;
   // a non-finite or non-positive view (NaN from a broken element) would leave the plan empty: recover
   if (!Number.isFinite(view.x) || !Number.isFinite(view.y) || !(view.k > 0) || !Number.isFinite(view.k)) {
@@ -2059,7 +2153,7 @@ function render() {
     ctx.restore && ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
 }
-function loop() {
+export function loop() {
   if (needs) {
     needs = false;
     render();
@@ -2068,11 +2162,11 @@ function loop() {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initRender() {
+export function initRender() {
   installCadShim(ctx);
 }
 /** CAD display (pens, narrow slanted font, no translucent fills) on a 2D context; also used for off-screen sheets. */
-function installCadShim(c) {
+export function installCadShim(c) {
   try {
     const P2 = Object.getPrototypeOf(c);
     const d = n => {

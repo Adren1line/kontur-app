@@ -1,3 +1,19 @@
+import { defineTools } from '../commands/tools.js';
+import { PHM, setPhaseMode } from './phases.js';
+import { SCALES } from './text.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { dirty } from '../view2d/render.js';
+import { VP_PRESET, VP_PRESET_N } from '../views/sheet-model.js';
+import { S, phaseMode, stageById, uiHooks } from '../../core/document.js';
+import { $ } from '../../core/env.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { entsPush, entsSet, newId, selClear } from '../../core/model-api.js';
+import { LSW_GROUPS } from '../../ui/layer-switch.js';
+import { renderLayers } from '../../ui/layers-panel.js';
+import { renderWS } from '../../ui/side-panel.js';
+
 /**
  * blocks/drafting/stages
  *

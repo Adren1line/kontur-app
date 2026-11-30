@@ -1,3 +1,8 @@
+import { w2s } from '../../view2d/viewport.js';
+import { S } from '../../../core/document.js';
+import { ctx } from '../../../core/env.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/slabs/plan-cutters.js
  *
@@ -12,7 +17,7 @@
 
 
 /** Cut outlines by type and kind: CUTK['dev:flbox'] = (e, where) => [{x, y}] | null. */
-const CUTK = {};
+export const CUTK = {};
 const cutArea = q => {
   let a = 0;
   for (let i = 0; i < q.length; i++) {
@@ -123,7 +128,7 @@ const cutBoxOf = poly => {
 };
 const boxOverlap = (a, b) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
 /** Polygons [[x,y]] with all cutters removed (cutters from planCutters). */
-function cutPolys(polys, cutters) {
+export function cutPolys(polys, cutters) {
   let cur = polys;
   for (const c of cutters) {
     const nxt = [];
@@ -136,17 +141,17 @@ function cutPolys(polys, cutters) {
   return cur;
 }
 /** Cutters that boxOverlap the zone polygon ({x,y} points). */
-function cuttersIn(pts, where, lv) {
+export function cuttersIn(pts, where, lv) {
   const b = cutBoxOf(pts.map(p => [p.x, p.y]));
   return planCutters(where, lv).filter(c => boxOverlap(b, c.box));
 }
 /** What cuts a floor covering: everything that cuts the floor, and what stands on the floor with no covering under
  * it (where 'cover': a built-in bath unless the covering goes under it). */
-function coverCuttersIn(pts, lv) {
+export function coverCuttersIn(pts, lv) {
   return [...cuttersIn(pts, 'floor', lv), ...cuttersIn(pts, 'cover', lv)];
 }
 /** 2D: limits the following drawing to the zone minus the cutters (even–odd clip); call inside ctx.save(). */
-function clipZone(pts, cutters) {
+export function clipZone(pts, cutters) {
   ctx.beginPath();
   pts.forEach((p, i) => {
     const s = w2s(p);
@@ -201,7 +206,7 @@ function cutSimplify(pts, tol) {
  * each edge is snapped onto the nearest parallel source line ([[{x,y},{x,y}]]) and corners rebuilt.
  * Returns the largest loop as [{x, y}] (CCW) or null.
  */
-function rasterOutline(inside, box, st, lines) {
+export function rasterOutline(inside, box, st, lines) {
   const [bx0, by0, bx1, by1] = box;
   const nx = Math.ceil((bx1 - bx0) / st) + 3,
     ny = Math.ceil((by1 - by0) / st) + 3;
@@ -294,7 +299,7 @@ const segsOf = q => q.map((p, i) => [p, q[(i + 1) % q.length]]);
  * A zone outline with the cutters that cross its edge taken out (columns at walls, shafts in corners):
  * { pts, holes } — holes are the cutters lying fully inside. Cached by the caller.
  */
-function zoneMinusCutters(pts, where, lv) {
+export function zoneMinusCutters(pts, where, lv) {
   const cuts = cuttersIn(pts, where, lv);
   if (!cuts.length) return { pts, holes: [] };
   const inP = (x, y, q) => {

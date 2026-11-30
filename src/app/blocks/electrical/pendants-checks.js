@@ -1,3 +1,8 @@
+import { PEND_KINDS, pendDrop, pendIsNew, pendLayout, pendShadeH } from './pendants.js';
+import { S, visible } from '../../core/document.js';
+import { inPoly } from '../../core/geom.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/electrical/pendants-checks
  *
@@ -25,7 +30,7 @@ function pendSurfaces() {
   return out;
 }
 /** Issues of the pendants: add(e, level, text, point). */
-function pendIssues(add) {
+export function pendIssues(add) {
   let surfs = null;
   for (const e of S.ents) {
     if (e.type !== 'dev' || !PEND_KINDS.includes(e.kind) || !pendIsNew(e) || !visible(e)) continue;

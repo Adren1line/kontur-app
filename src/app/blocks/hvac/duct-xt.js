@@ -1,3 +1,32 @@
+import { byId } from '../building/walls/walls.js';
+import { avDuctCalc } from './air-calc.js';
+import { AF_RECT, AF_RND } from './air-flow.js';
+import { ductFollow, ductLen3, ductPath3, ductPorts, ductTransitions, trName } from './air-units.js';
+import { ductElbows, ductLib, ductSysRows, ductTurns } from './duct-fittings.js';
+import { ductJointsKey } from './duct-joints.js';
+import { ductWallCrossings } from './duct-penetrations.js';
+import { PVC_MAT, PVC_SIZES, isPvc, pvcSpec } from './pvc-ducts.js';
+import {
+  DUCT_INS,
+  DUCT_MATS,
+  ductArea,
+  ductBends,
+  ductLen,
+  ductPerim,
+  ductVel,
+  ductW,
+  groupOf,
+  secTxt,
+  sysOf,
+} from '../routing/engineering-data.js';
+import { sysOpts } from '../uikit/forms.js';
+import { drawDuct } from '../view2d/render.js';
+import { buildDuct3 } from '../view3d/build.js';
+import { S } from '../../core/document.js';
+import { primDist, prims } from '../../core/entity-geometry.js';
+import { P, mid } from '../../core/geom.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/hvac/duct-xt
  *

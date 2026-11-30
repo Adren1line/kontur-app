@@ -1,3 +1,90 @@
+import { migrate } from '../../app/migrate.js';
+import { floorAt } from '../building/slabs/floors.js';
+import { lvCur } from '../building/slabs/levels.js';
+import { byId } from '../building/walls/walls.js';
+import { hex2rgb } from '../catalog/assets.js';
+import { skinAnchors, skinGet, skinsState } from '../catalog/skins.js';
+import { startCmd } from '../commands/commands.js';
+import { mkPipe, pipeLen3 } from '../commands/element-commands.js';
+import { defineTools } from '../commands/tools.js';
+import { addCrossoverHumps, crossOf, crossoverFittings, drawPipeCrossings } from './crossings.js';
+import { pipeInWallZone, pipeScreedZ } from './drains.js';
+import { FIXK, FIX_PORT_DIR } from './fixtures.js';
+import { BEND_K, bendKey, bendPlan, bendRmin } from './pipe-bend.js';
+import { drawModuleClips, pipeModuleClips } from './pipe-bundles.js';
+import {
+  fitEligible,
+  fitEndJob,
+  fitKey,
+  fitNoElbowRec,
+  fitOwnedRows,
+  fitPlan,
+  fitPortStub,
+  fitReady,
+  fitStubKey,
+  fitTurnJob,
+} from './pipe-fit.js';
+import { pwBuild3, pwDraw, pwKey, pwPath, pwRows, pwSpec } from './pipe-inwall.js';
+import {
+  VMAX,
+  clampStep,
+  insTh,
+  pipeClamps,
+  pipeCol,
+  pipeHyd,
+  pipeReal,
+  pipeTeesOf,
+  sewerChecks,
+} from './pipe-network.js';
+import {
+  SF_COL,
+  SF_FIT,
+  SF_SOCK,
+  sfitChain,
+  sfitCutName,
+  sfitCutPaths,
+  sfitDraw3,
+  sfitDrawPlan,
+  sfitElbowName,
+  sfitInsDef,
+  sfitKey,
+  sfitOn,
+  sfitPieces,
+  sfitPipeName,
+  sfitRows,
+  sfitSplits,
+  sfitTrim,
+} from './sewer-fit.js';
+import { allInstPorts } from '../routing/asset-ports.js';
+import { LP, plen, rgbHex } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { blend, hexA, pathPoly, seg } from '../view2d/render.js';
+import { snapHooks } from '../view2d/snapping.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, documentState, ensureLayer, view, visible } from '../../core/document.js';
+import { $, C, D2R, TAU, cin, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  clamp,
+  cross,
+  dist,
+  dot,
+  fmt,
+  len,
+  mid,
+  mul,
+  nrm,
+  segPt,
+  sub,
+} from '../../core/geom.js';
+import { MB, roundPath } from '../../core/mesh.js';
+import { XT } from '../../core/xt.js';
+import { hideMenus, placePop } from '../../ui/toolbar.js';
+
 /**
  * blocks/plumbing/pipes
  *
@@ -28,7 +115,7 @@
 
 
 /* ---------- water supply, sewage, heating pipes ---------- */
-const PSYS = {
+export const PSYS = {
   hvs: { n: 'В1', full: 'Холодная вода (ХВС)', col: '#4a8ef0', g: 'hvs', kind: 'water' },
   gvs: { n: 'Т3', full: 'Горячая вода (ГВС)', col: '#e8584f', g: 'gvs', kind: 'water' },
   gvc: { n: 'Т4', full: 'Циркуляция ГВС', col: '#e89a4f', g: 'gvs', kind: 'water' },
@@ -38,7 +125,7 @@ const PSYS = {
   chs: { n: 'Т11', full: 'Холодоснабжение, подача', col: '#2fb4d8', g: 'ch', kind: 'heat' },
   chr: { n: 'Т21', full: 'Холодоснабжение, обратка', col: '#2a7fa6', g: 'ch', kind: 'heat' }
 };
-const PMAT = {
+export const PMAT = {
   water: ['PE-Xc (PEX) сшитый полиэтилен', 'PPR PN20 армированный', 'Металлопластик PE-Al-PE', 'Нержавеющая гофра'],
   sewer: ['ПП серый (внутренняя)', 'ПП малошумный', 'ПВХ'],
   heat: ['PE-Xc (PEX) сшитый полиэтилен', 'PPR PN25 со стекловолокном', 'Металлопластик PE-Al-PE', 'Медь']
@@ -48,11 +135,11 @@ const MAT_PEX_OLD = 'PEX-a сшитый полиэтилен';
 migrate.step(() => {
   for (const e of S.ents) if (e.mat === MAT_PEX_OLD) e.mat = 'PE-Xc (PEX) сшитый полиэтилен';
 }, 55);
-const PD = { water: [16, 20, 25, 32, 40], sewer: [32, 40, 50, 75, 110], heat: [16, 20, 25, 32] };
+export const PD = { water: [16, 20, 25, 32, 40], sewer: [32, 40, 50, 75, 110], heat: [16, 20, 25, 32] };
 // minimal slopes, typical values (SNiP 2.04.01-85 п.18.2 / СП 30.13330): Ø40–50 — 0,03; Ø85–110 — 0,02
-const SEW_MIN = { 32: 0.03, 40: 0.03, 50: 0.03, 75: 0.02, 110: 0.02 };
-const pkind = e => (PSYS[e.sys] || PSYS.hvs).kind;
-function pipeZ(e) {
+export const SEW_MIN = { 32: 0.03, 40: 0.03, 50: 0.03, 75: 0.02, 110: 0.02 };
+export const pkind = e => (PSYS[e.sys] || PSYS.hvs).kind;
+export function pipeZ(e) {
   if (e.lay === 'screed' && pkind(e) !== 'sewer' && typeof floorAt === 'function')
     return e.pts.map(p => pipeScreedZ(e, p));
   const zs = [e.pts[0] && e.pts[0].z != null ? e.pts[0].z : e.z];
@@ -66,7 +153,7 @@ function pipeZ(e) {
    out its whole assembly for that (15 ms a frame on the test house). The points are kept per fixture until the
    document changes or the fixture itself does (a drag changes it without a document change). Callers get copies. */
 const portsMemo = new WeakMap();
-function portsOf(f) {
+export function portsOf(f) {
   const key = documentState.docVer + '|' + skinsState.ver + '|' + JSON.stringify(f);
   const m = portsMemo.get(f);
   if (m && m.key === key) return m.ps.map(q => ({ ...q }));
@@ -111,7 +198,7 @@ snapHooks.ports = (w, R) => {
  * The port nearest to the point p in the plan within tol (mm; g — the group of the system), or null. Ports at the same place in the plan (the outlets of a
  * manifold column, a stack of ports of one fixture) are told apart by the height: the nearest in z wins, so that the result does not depend on the order of the ports.
  */
-function portAt(p, tol, g) {
+export function portAt(p, tol, g) {
   tol = tol || Math.max(40, 8 / view.k);
   let best = null,
     bd = tol,
@@ -139,7 +226,7 @@ function portAt(p, tol, g) {
   }
   return best;
 }
-function pipeEnds(e) {
+export function pipeEnds(e) {
   return [
     { p: e.pts[0], i: 0 },
     { p: e.pts[e.pts.length - 1], i: e.pts.length - 1 }
@@ -147,7 +234,7 @@ function pipeEnds(e) {
 }
 /* ---- real pipe modules: elbows from catalogue angles, stock lengths, sockets, bends ---- */
 // Fitting dimensions are approximate (center-to-end); verify with the chosen manufacturer's catalogue.
-const PLIB = {
+export const PLIB = {
   'ПП серый (внутренняя)': {
     t: 'sock',
     n: 'раструбная ПП',
@@ -168,10 +255,10 @@ const PLIB = {
   'Металлопластик PE-Al-PE': { t: 'flex', n: 'гибкая, пресс-фитинги', ang: [90], R: 5 },
   'Нержавеющая гофра': { t: 'flex', n: 'гофра, гиб вручную', ang: [90], R: 3 }
 };
-const plib = e =>
+export const plib = e =>
   PLIB[e.mat] || (pkind(e) === 'sewer' ? PLIB['ПП серый (внутренняя)'] : PLIB['PPR PN20 армированный']);
 /** Center-to-end size of an elbow of angle a, mm. */
-function elbowZ(lib, d, a) {
+export function elbowZ(lib, d, a) {
   return lib.t === 'sock' ? Math.round(d * (0.25 + (0.5 * a) / 87.5) + 10) : Math.round(d * (0.55 + (0.7 * a) / 90));
 }
 /** Length of the run occupied by a set of elbows c (angles) of DN d, mm. */
@@ -193,7 +280,7 @@ function angCombos(lib) {
   angCache.set(k, r);
   return r;
 }
-function decompose(lib, deg) {
+export function decompose(lib, deg) {
   let best = null;
   for (const x of angCombos(lib)) {
     const err = Math.abs(x.s - deg);
@@ -202,7 +289,7 @@ function decompose(lib, deg) {
   }
   return best;
 }
-function snapTurn(lib, deg) {
+export function snapTurn(lib, deg) {
   if (lib.t === 'flex') return deg;
   let b = 0,
     be = Infinity;
@@ -216,8 +303,8 @@ function snapTurn(lib, deg) {
   }
   return b;
 }
-const sAng = (u, v) => Math.atan2(cross(u, v), dot(u, v));
-const V3s = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+export const sAng = (u, v) => Math.atan2(cross(u, v), dot(u, v));
+export const V3s = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
   V3l = v => Math.hypot(v[0], v[1], v[2]),
   V3n = v => {
     const l = V3l(v) || 1;
@@ -230,10 +317,10 @@ function pipeBendLen(e) {
   return pipeLen3(e) - pipeBendSave(e);
 }
 /** What the arcs of the «auto» turns of the pipe save against the sharp corners, mm. */
-function pipeBendSave(e) {
+export function pipeBendSave(e) {
   return e.turns === 'auto' ? pipeModules(e).verts.reduce((s, v) => s + (v.save || 0), 0) : 0;
 }
-function pipeModules(e) {
+export function pipeModules(e) {
   const lib = plib(e),
     d = e.d,
     zs = pipeZ(e),

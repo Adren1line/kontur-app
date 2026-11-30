@@ -1,3 +1,29 @@
+import { applyDoorMode, defDoorCfg } from '../blocks/building/openings/doors.js';
+import { defWinCfg } from '../blocks/building/openings/windows.js';
+import { floorLayer, floorLayersOf } from '../blocks/building/slabs/floors.js';
+import { LV, levelsState, lvCur } from '../blocks/building/slabs/levels.js';
+import { stairDefaults } from '../blocks/building/stairs/stairs.js';
+import { computeType } from '../blocks/building/walls/wall-types.js';
+import { ASSETS } from '../blocks/catalog/assets.js';
+import { placeOnWall } from '../blocks/commands/commands.js';
+import { defBlk } from '../blocks/electrical/device-series.js';
+import { DEF_MODS } from '../blocks/electrical/devices.js';
+import { ceilAt } from '../blocks/electrical/lights.js';
+import { curtainAtWindow } from '../blocks/finishes/curtains.js';
+import { moldingAt } from '../blocks/finishes/moldings.js';
+import { cbDefaults } from '../blocks/furniture/cabinets.js';
+import { cwCreate } from '../blocks/furniture/casework.js';
+import { kitAutofill, kitDefaults } from '../blocks/furniture/kitchen.js';
+import { radDefaults, radFit } from '../blocks/heating/heating.js';
+import { FIXK } from '../blocks/plumbing/fixtures.js';
+import { DEVK, FAMS } from '../blocks/routing/engineering-data.js';
+import { addSheet, proj } from '../blocks/views/sheet-model.js';
+import { addStarterSet } from '../blocks/views/sheet-ui.js';
+import { S, documentState, ensureLayer } from '../core/document.js';
+import { P } from '../core/geom.js';
+import { entsSet } from '../core/model-api.js';
+import { XT } from '../core/xt.js';
+
 /**
  * samples/house.js
  *
@@ -24,7 +50,7 @@
 
 
 
-function sampleHouse(E) {
+export function sampleHouse(E) {
   for (const n of [
     'Конструкции',
     'Потолки',

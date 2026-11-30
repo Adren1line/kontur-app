@@ -1,3 +1,5 @@
+import { S } from '../../core/document.js';
+
 /**
  * blocks/finishes/profiles-api.js
  *
@@ -7,11 +9,11 @@
 
 
 /** S.profiles = arr: assigns this very array. */
-function profilesSet(arr) {
+export function profilesSet(arr) {
   S.profiles = arr;
 }
 /** S.profiles.push(p); returns the new length like push. */
-function profilesPush(p) {
+export function profilesPush(p) {
   return S.profiles.push(p);
 }
 

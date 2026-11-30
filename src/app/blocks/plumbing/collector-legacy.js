@@ -1,3 +1,7 @@
+import { FIXK } from './fixtures.js';
+import { PSYS, portsOf } from './pipes.js';
+import { S, visible } from '../../core/document.js';
+
 /**
  * blocks/plumbing/collector-legacy
  *
@@ -9,7 +13,7 @@
 
 /* ---------- water manifold (collector) ---------- */
 /** The outlets of the simple collector computed from the fixtures: { outs, auto, gvsFrom } (reads the document, writes nothing). */
-function buildColl() {
+export function buildColl() {
   const outs = { hvs: [], gvs: [] };
   for (const f of S.ents) {
     if (f.type !== 'fix' || !visible(f)) continue;
@@ -28,7 +32,7 @@ function buildColl() {
   return { outs, auto: true, gvsFrom: boiler ? 'водонагреватель' : 'стояк ГВС' };
 }
 /** Specification lines of the simple collector; C_ — the settings of the project joined with buildColl() when they are automatic. */
-function collItems(C_ = S.x.coll) {
+export function collItems(C_ = S.x.coll) {
   const nH = C_.outs.hvs.length,
     nG = C_.outs.gvs.length;
   const it = [];

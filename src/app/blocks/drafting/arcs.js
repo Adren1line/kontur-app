@@ -1,3 +1,13 @@
+import { startCmd } from '../commands/commands.js';
+import { bulgeArc, plineSegs } from './polyline.js';
+import { sAng } from '../plumbing/pipes.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt, ghostSeg } from '../view2d/render.js';
+import { S } from '../../core/document.js';
+import { D2R } from '../../core/env.js';
+import { P, add, ang, arc3, dist, dot, mid, mul, nAng, nrm, polar, sub } from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+
 /**
  * blocks/drafting/arcs
  *
@@ -14,7 +24,7 @@
 
 
 /* ---------- arc variants ---------- */
-const ARCM = {
+export const ARCM = {
   '3p': 'По 3 точкам',
   sce: 'Начало, центр, конец',
   sca: 'Начало, центр, угол',
@@ -56,7 +66,7 @@ function arcTan(s, d, e) {
   const q = bulgeArc(s, e, bu);
   return { c: q.c, r: q.r, a0: q.a0, a1: q.a1 };
 }
-function mkArc(mode0) {
+export function mkArc(mode0) {
   let mode = mode0 || mkArc.m || '3p';
   const pts = [];
   let rr = null;

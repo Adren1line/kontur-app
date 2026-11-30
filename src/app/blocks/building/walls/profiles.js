@@ -1,3 +1,8 @@
+import { frSteel } from '../openings/doors.js';
+import { trimProfiles } from '../../finishes/trims.js';
+import { S } from '../../../core/document.js';
+import { docDefaults } from '../../../core/history.js';
+
 /**
  * blocks/building/walls/profiles.js
  *
@@ -10,7 +15,7 @@
 
 /* profiles (sections) for frames, extensions, casings */
 // Convention: plan section of the LEFT jamb. +X — towards the opening, +Y — towards the face side (side A, where the leaf closes).
-const PK = {
+export const PK = {
   frame: {
     n: 'Коробка',
     an: [
@@ -29,7 +34,7 @@ const PK = {
   },
   casing: { n: 'Наличник', an: [['W', 'Прилегание', 'внутренний угол наличника у плоскости стены']] }
 };
-function defaultProfiles() {
+export function defaultProfiles() {
   const arc = [];
   for (let i = 0; i <= 10; i++) {
     const t = i / 10;
@@ -155,15 +160,15 @@ function defaultProfiles() {
     ...trimProfiles()
   ];
 }
-function getProf(id, kind) {
+export function getProf(id, kind) {
   return (
     S.profiles.find(p => p.id === id && p.kind === kind) ||
     S.profiles.find(p => p.kind === kind) ||
     defaultProfiles().find(p => p.kind === kind)
   );
 }
-const profOpts = kind => S.profiles.filter(p => p.kind === kind).map(p => [p.id, p.name]);
-const profReady = p => PK[p.kind].an.every(([k]) => p.an && p.an[k]);
+export const profOpts = kind => S.profiles.filter(p => p.kind === kind).map(p => [p.id, p.name]);
+export const profReady = p => PK[p.kind].an.every(([k]) => p.an && p.an[k]);
 
 docDefaults.profiles = defaultProfiles;
 

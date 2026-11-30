@@ -1,3 +1,33 @@
+import { byId } from '../building/walls/walls.js';
+import { ventLabel } from '../hvac/air-units.js';
+import { esc } from '../uikit/dom.js';
+import { xGroups } from '../uikit/forms.js';
+import { drawTextW, pathPoly, seg } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { setView } from '../view3d/build.js';
+import { applyClip } from '../view3d/network-view.js';
+import { sceneState } from '../view3d/scene.js';
+import { S, view } from '../../core/document.js';
+import { closedSegs, samplePts } from '../../core/entity-geometry.js';
+import { C, DS, TAU, TFONT, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  clamp,
+  dist,
+  inPoly,
+  mid,
+  mul,
+  nrm,
+  polar,
+  polyCentroid,
+  sub,
+} from '../../core/geom.js';
+import { changed } from '../../core/history.js';
+import { XT } from '../../core/xt.js';
+import { groupName } from '../../ui/browser-panel.js';
+
 /**
  * blocks/drafting/annotations
  *
@@ -17,7 +47,7 @@
 
 
 /* ---------- annotations: callouts, sections, nodes ---------- */
-function noteText(e) {
+export function noteText(e) {
   const t = e.target != null ? byId(e.target) : null;
   const own = (e.text || '').trim();
   if (own) return own;

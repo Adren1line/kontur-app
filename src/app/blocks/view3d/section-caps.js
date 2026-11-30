@@ -1,3 +1,5 @@
+import { documentState } from '../../core/document.js';
+
 /**
  * blocks/view3d/section-caps
  *
@@ -23,7 +25,7 @@ const CAP = { mats: new Map(), lines: null, lineKey: '', geoBox: new WeakMap(), 
  * Fill rule of the cut: 'black' for plain 3D views ('v3' — the main 3D view, 'sbox' — the section-box view), 'mat' (by materials
  * of the layers) for the engineering ones (horizontal / complex section, 3D cube, section). The view's own setting wins.
  */
-function capFillRule(kind, setting) {
+export function capFillRule(kind, setting) {
   if (setting === 'black' || setting === 'mat') return setting;
   return kind === 'v3' || kind === 'sbox' ? 'black' : 'mat';
 }
@@ -572,7 +574,7 @@ function renderCapped(r, scene, cam, planes, o = {}) {
   return info;
 }
 /** Renders the scene; when the renderer has clipping planes, the cuts are capped (see renderCapped), otherwise a plain render. */
-function renderScene(r, scene, cam, o = {}) {
+export function renderScene(r, scene, cam, o = {}) {
   const pl = r.clippingPlanes;
   if (!pl || !pl.length) {
     capState.last = null;

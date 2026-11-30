@@ -1,3 +1,42 @@
+import { ceilSet, screedSet } from '../blocks/building/doc-api.js';
+import { winAluCfg } from '../blocks/building/openings/curtain-walls.js';
+import { applyDoorMode, defDoorCfg } from '../blocks/building/openings/doors.js';
+import { defWinCfg } from '../blocks/building/openings/windows.js';
+import { floorLayer, floorLayersOf } from '../blocks/building/slabs/floors.js';
+import { lvCur } from '../blocks/building/slabs/levels.js';
+import { computeType } from '../blocks/building/walls/wall-types.js';
+import { wallInfo } from '../blocks/building/walls/walls.js';
+import { ASSETS } from '../blocks/catalog/assets.js';
+import { placeOnWall } from '../blocks/commands/commands.js';
+import { defBlk } from '../blocks/electrical/device-series.js';
+import { DEF_MODS } from '../blocks/electrical/devices.js';
+import { elecCurSet, elecGroupsSet, elecSockMethodSet } from '../blocks/electrical/elec-api.js';
+import { ceilAt } from '../blocks/electrical/lights.js';
+import { lcalcDefaults } from '../blocks/electrical/photometry.js';
+import { TMK } from '../blocks/electrical/tracks.js';
+import { optimizeWiring, switchKeys } from '../blocks/electrical/wiring.js';
+import { curtainAtWindow } from '../blocks/finishes/curtains.js';
+import { MRPRE } from '../blocks/finishes/mirrors.js';
+import { moldingAt } from '../blocks/finishes/moldings.js';
+import { cbDefaults } from '../blocks/furniture/cabinets.js';
+import { cwCreate } from '../blocks/furniture/casework.js';
+import { kitAutofill, kitDefaults } from '../blocks/furniture/kitchen.js';
+import { radDefaults, radFit } from '../blocks/heating/heating.js';
+import { acPorts } from '../blocks/hvac/ac-lines.js';
+import { acalcDefaults } from '../blocks/hvac/air-room.js';
+import { flexConnect, hvSpigots, insertInline, insertSilencer, ventAlbum } from '../blocks/hvac/air-units.js';
+import { FIXK } from '../blocks/plumbing/fixtures.js';
+import { mfDefault } from '../blocks/plumbing/manifold.js';
+import { riserNodeDef } from '../blocks/plumbing/risers.js';
+import { sewerGenerate } from '../blocks/plumbing/sewer-gen.js';
+import { waterGenerate } from '../blocks/plumbing/water-gen.js';
+import { DEVK, FAMS } from '../blocks/routing/engineering-data.js';
+import { addSheet, proj } from '../blocks/views/sheet-model.js';
+import { addImg, addStarterSet } from '../blocks/views/sheet-ui.js';
+import { S, documentState, ensureLayer } from '../core/document.js';
+import { P, dist, dot, sub } from '../core/geom.js';
+import { XT } from '../core/xt.js';
+
 /**
  * samples/villa.js
  *
@@ -26,7 +65,7 @@
 
 
 
-function sampleVilla(E) {
+export function sampleVilla(E) {
   for (const n of [
     'Конструкции',
     'Потолки',

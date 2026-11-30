@@ -1,3 +1,12 @@
+import { esc } from './dom.js';
+import { log } from './messages.js';
+import { S } from '../../core/document.js';
+import { D2R } from '../../core/env.js';
+import { fmt, nAng } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { COORD_MAX, SIZE_MAX } from '../../core/sanity.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * uikit/forms.js
  *
@@ -14,7 +23,7 @@
 
 /* ---------- generic form builder (paths into the element) ---------- */
 // def: [label, path, kind, opts]  kind: n (number) s (select) b (bool) c (colour; opts — the colour shown while the value is empty) t (text) r (read-only html)
-function xRows(e, defs) {
+export function xRows(e, defs) {
   return defs
     .map(d => {
       const [l, p, k, o] = d;
@@ -35,14 +44,14 @@ function xRows(e, defs) {
     })
     .join('');
 }
-function xGroups(e, groups) {
+export function xGroups(e, groups) {
   return groups.map(([t, tag, defs]) => cGrp(t, tag, typeof defs === 'string' ? defs : xRows(e, defs))).join('');
 }
-function getPath(o, p) {
+export function getPath(o, p) {
   if (p === 'rotd') return nAng(o.rot || 0) / D2R;
   return p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 }
-function xBindForm(el, e, after) {
+export function xBindForm(el, e, after) {
   el.querySelectorAll('details.cfg').forEach(d =>
     d.addEventListener('toggle', () => {
       d.open ? openGroups.add(d.dataset.g) : openGroups.delete(d.dataset.g);
@@ -73,7 +82,7 @@ function xBindForm(el, e, after) {
       })
   );
 }
-function setPathX(o, path, v) {
+export function setPathX(o, path, v) {
   const ks = path.split('.');
   let t = o;
   for (let i = 0; i < ks.length - 1; i++) {
@@ -83,7 +92,7 @@ function setPathX(o, path, v) {
   t[ks[ks.length - 1]] = v;
 }
 /* ---------- notes & attached data: every element ---------- */
-function metaOf(e) {
+export function metaOf(e) {
   if (!e.meta) e.meta = { note: '', data: [], files: [] };
   if (!e.meta.data) e.meta.data = [];
   if (!e.meta.files) e.meta.files = [];
@@ -98,7 +107,7 @@ function fieldLimit(el) {
   return /(^|[._-])(x|y|px|py)$/i.test(path) ? COORD_MAX : SIZE_MAX;
 }
 /** Wires the page: a number field refuses NaN, Infinity and values beyond its limit (the old value comes back, a message is shown); the handlers of the field never see the bad value. */
-function initFormGuard() {
+export function initFormGuard() {
   const guard = ev => {
     const el = ev.target;
     if (!el || el.tagName !== 'INPUT' || el.type !== 'number' || el.readOnly) return;
@@ -117,17 +126,17 @@ function initFormGuard() {
   document.addEventListener('change', guard, true);
   document.addEventListener('input', guard, true);
 }
-const grpOpts = () => S.elec.groups.map(g => [g.n, `${g.n} · ${g.name}`]);
-const sysOpts = () => S.vent.systems.map(s => [s.id, `${s.id} · ${s.name}`]);
-const openGroups = new Set(['Общее', 'Высоты', 'Корпус', 'Профиль и стеклопакет', 'Створки']);
-const cS = (path, opts, v) =>
+export const grpOpts = () => S.elec.groups.map(g => [g.n, `${g.n} · ${g.name}`]);
+export const sysOpts = () => S.vent.systems.map(s => [s.id, `${s.id} · ${s.name}`]);
+export const openGroups = new Set(['Общее', 'Высоты', 'Корпус', 'Профиль и стеклопакет', 'Створки']);
+export const cS = (path, opts, v) =>
   `<select data-c="${path}">${opts.map(([k, l]) => `<option value="${esc(k)}" ${String(k) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-const cN = (path, v, step = 'any') =>
+export const cN = (path, v, step = 'any') =>
   `<input type="number" step="${step}" data-c="${path}" data-ct="n" value="${fmt(+v || 0)}">`;
-const cB = (path, v) => `<input type="checkbox" data-c="${path}" data-ct="b" ${v ? 'checked' : ''}>`;
-const cC = (path, v, opts) =>
+export const cB = (path, v) => `<input type="checkbox" data-c="${path}" data-ct="b" ${v ? 'checked' : ''}>`;
+export const cC = (path, v, opts) =>
   `<select data-c="${esc(path)}">${opts.map(([h, n]) => `<option value="${esc(h)}" ${h === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}${opts.some(o => o[0] === v) ? '' : `<option value="${esc(v)}" selected>Свой цвет</option>`}</select>`;
-const cGrp = (t, tag, body) =>
+export const cGrp = (t, tag, body) =>
   `<details class="cfg" data-g="${esc(t)}" ${openGroups.has(t) ? 'open' : ''}><summary>${esc(t)}${tag ? `<span class="tg">${esc(tag)}</span>` : ''}</summary><dl class="props">${body}</dl></details>`;
-const cR = (l, ctl) => `<dt>${l}</dt><dd>${ctl}</dd>`;
+export const cR = (l, ctl) => `<dt>${l}</dt><dd>${ctl}</dd>`;
 

@@ -1,3 +1,9 @@
+import { netPoeBudget, netPoeDraw, netPoePorts, netPorts } from './net-data.js';
+import { LINK_R, nearNet } from './net-lines.js';
+import { visible } from '../../core/document.js';
+import { dist } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/network/net-links
  *
@@ -11,7 +17,7 @@
 
 
 /** Link graph of the current level: { nets, g: Map id → Set of ids, ports: Map id → ports in use (cable ends + patch cords) }. */
-function netGraph() {
+export function netGraph() {
   const nets = query('net', e => visible(e) && e.p);
   const g = new Map(nets.map(n => [n.id, new Set()]));
   const ports = new Map(nets.map(n => [n.id, 0]));
@@ -38,7 +44,7 @@ function netGraph() {
   return { nets, g, ports };
 }
 /** Devices reachable from e through the graph (e excluded, nearest first) that satisfy pred. */
-function netReachable(G, e, pred) {
+export function netReachable(G, e, pred) {
   const seen = new Set([e.id]),
     q = [e.id],
     out = [];
@@ -54,7 +60,7 @@ function netReachable(G, e, pred) {
   return out;
 }
 /** PoE load of the switches: Map switch id → { n (powered devices), w (W drawn), ids, budget (W), ports (PoE ports) }; a device is fed by the nearest switch with PoE. */
-function netPoeLoads(G) {
+export function netPoeLoads(G) {
   const m = new Map();
   for (const s of G.nets)
     if (netPoePorts(s) > 0) m.set(s.id, { n: 0, w: 0, ids: [], budget: netPoeBudget(s), ports: netPoePorts(s) });

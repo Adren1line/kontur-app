@@ -1,3 +1,14 @@
+import { ASSETS } from '../blocks/catalog/assets.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { selChanged } from '../blocks/view2d/picking.js';
+import { safeCol } from '../core/doc-sanitize.js';
+import { S } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { selAdd, selClear } from '../core/model-api.js';
+import { TN, XT } from '../core/xt.js';
+import { ICON, setLayerOn } from './layers-panel.js';
+
 /**
  * ui/browser-panel.js
  *
@@ -14,7 +25,7 @@
 
 
 /* UI: project browser */
-function groupName(e) {
+export function groupName(e) {
   if (e.type === 'inst') {
     const a = ASSETS.get(e.asset);
     if (!a) return 'Объект без геометрии';
@@ -26,7 +37,7 @@ function groupName(e) {
   return TN[e.type] || e.type;
 }
 const openCats = new Set();
-function renderBrowser() {
+export function renderBrowser() {
   if ($('#secBrowser').hidden) return;
   const bx = $('#browser');
   const by = new Map();
@@ -52,7 +63,7 @@ function renderBrowser() {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initBrowserPanel() {
+export function initBrowserPanel() {
   $('#browser').addEventListener('click', e => {
     const eye = e.target.closest('[data-eye]');
     if (eye) {

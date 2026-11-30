@@ -1,3 +1,5 @@
+import { extrude } from '../../core/mesh.js';
+
 /**
  * blocks/electrical/din-modules
  *
@@ -16,7 +18,7 @@
 
 
 /** Number of poles (for the levers and the screws). */
-function modPoles(k, w) {
+export function modPoles(k, w) {
   if (/^mcb1n$|^rcbo$/.test(k)) return 2;
   if (k === 'mcb1') return 1;
   if (k === 'mcb3') return 3;
@@ -30,7 +32,7 @@ const BODY = '#f2f2ef',
   SCREW = '#9aa1a9';
 
 /** A module in 3D: the body, the screws, the front by kind. hc — the colour of the lever / the accent. */
-function module3D(mb, k, x0, w, zr, yM, hc, name) {
+export function module3D(mb, k, x0, w, zr, yM, hc, name) {
   const x1 = x0 + w,
     xm = (x0 + x1) / 2;
   const poles = modPoles(k, Math.round(w / 17.5));
@@ -351,7 +353,7 @@ function module3D(mb, k, x0, w, zr, yM, hc, name) {
   mb.smooth(false);
 }
 /** A comb bus over a run of breakers of a row: the insulated bar and a tooth at every pole. */
-function comb3D(mb, xa, xb, zr, yM) {
+export function comb3D(mb, xa, xb, zr, yM) {
   mb.tag('Шина-гребёнка');
   mb.smooth(true);
   mb.rbox(xa + 1, yM + 13.5, zr + 37, xb - 1, yM + 19, zr + 43, 1.5, '#e8b84a', 2);
@@ -362,7 +364,7 @@ function comb3D(mb, xa, xb, zr, yM) {
   mb.smooth(false);
 }
 /** The cable duct between rows: the channel with fingers (on the back plate). */
-function duct3D(mb, xa, xb, zc, yB) {
+export function duct3D(mb, xa, xb, zc, yB) {
   mb.tag('Кабель-канал перфорированный');
   mb.box(xa, yB - 42, zc - 14, xb, yB - 1, zc - 12.8, '#c9cdd1');
   mb.box(xa, yB - 42, zc + 12.8, xb, yB - 1, zc + 14, '#c9cdd1');
@@ -377,7 +379,7 @@ function duct3D(mb, xa, xb, zc, yB) {
 }
 const esc_ = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /** Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code. */
-function moduleSvg(m, k, X, Y, w, hc, on, des) {
+export function moduleSvg(m, k, X, Y, w, hc, on, des) {
   const poles = modPoles(k, Math.round(w / 17.5)),
     pw = w / poles,
     xm = X + w / 2;

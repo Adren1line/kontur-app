@@ -6,7 +6,7 @@
  * dist/models/<id>.kmb (blocks/catalog/model-lib.js loads them on first use).
  */
 /** @type {Array<{id:string,section:string,type:string,brand:string,series:string,art:string,name:string,def:boolean,file:string,bbox:number[],tris:number,parts:string[],legs?:object,profile?:object,embed?:{part:string,box:number[],depth:number},meta?:object,ports:object[]}>} */
-const LIBMODELS = [
+export const LIBMODELS = [
   {
     id: 'base-dcab',
     section: 'plumbing',

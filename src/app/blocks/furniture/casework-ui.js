@@ -1,3 +1,39 @@
+import { byId } from '../building/walls/walls.js';
+import { BLUM_DR, BLUM_NL } from './cabinets.js';
+import {
+  CW_FT,
+  CW_GLASS,
+  CW_HCOL,
+  CW_HD,
+  CW_HINGE,
+  CW_MILL,
+  CW_PR,
+  CW_SL,
+  CW_SLF,
+  CW_SP,
+  CW_ZK,
+  cwApply,
+  cwChecks,
+  cwDefaults,
+  cwGeom,
+  cwHardware,
+  cwLeaves,
+  cwMass,
+  cwMeshes,
+  cwUnits,
+  cwXF,
+} from './casework.js';
+import { dimS, fdScale, niceK, openFurnDraw, svgL, svgR, svgT } from './furniture-drawings.js';
+import { mini3D } from './mini3d.js';
+import { partsEditor, partsFromCut } from './parts-editor.js';
+import { esc } from '../uikit/dom.js';
+import { openWindow } from '../uikit/window.js';
+import { S } from '../../core/document.js';
+import { $, TAU } from '../../core/env.js';
+import { P, dot, sub } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { meshState } from '../../core/mesh.js';
+
 /**
  * blocks/furniture/casework-ui
  *
@@ -67,7 +103,7 @@ function cwE() {
   return CWD.id != null ? byId(CWD.id) : null;
 }
 /** Opens the constructor of case furniture element id. */
-function openCasework(id) {
+export function openCasework(id) {
   CWD.id = id;
   CWD.run = 0;
   CWD.sel = null;
@@ -832,7 +868,7 @@ function cwSheetScale(G, wMax = 360, hMax = 170) {
   return { tot, k: niceK(Math.min(wMax / tot, hMax / G.ceil)) };
 }
 /** General view (A3): fronts of every wall with opening marks and dimensions. */
-function cwGeneral(M) {
+export function cwGeneral(M) {
   const e = M.e,
     c = e.cfg,
     G = cwGeom(e);
@@ -907,7 +943,7 @@ function cwGeneral(M) {
   return { body: s, scale: fdScale(k) };
 }
 /** Interior view (A3): carcass, zones and items of every wall, zone heights. */
-function cwGeneralInside(M) {
+export function cwGeneralInside(M) {
   const e = M.e,
     c = e.cfg,
     G = cwGeom(e),

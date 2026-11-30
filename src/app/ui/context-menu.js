@@ -1,3 +1,22 @@
+import { WLOC, byId } from '../blocks/building/walls/walls.js';
+import { CMDS, commandsState, eraseSel, lastCmd, selEnts, wantsPoint } from '../blocks/commands/commands.js';
+import { canRemoveVertex, gripEdge, gripVertex } from '../blocks/drafting/vertex-edit.js';
+import { snapPipes } from '../blocks/plumbing/pipe-bundles.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { selChanged } from '../blocks/view2d/picking.js';
+import { renderState } from '../blocks/view2d/render.js';
+import { S, documentState, hideState, pickable } from '../core/document.js';
+import { mapEnt, samplePts } from '../core/entity-geometry.js';
+import { $, cin, cv } from '../core/env.js';
+import { P, add, sub } from '../core/geom.js';
+import { changed, pushUndo } from '../core/history.js';
+import { entsPush, newId, selSet } from '../core/model-api.js';
+import { XT } from '../core/xt.js';
+import { groupName } from './browser-panel.js';
+import { promptText, submit } from './command-line.js';
+import { placePop } from './toolbar.js';
+
 /**
  * ui/context-menu.js
  *
@@ -21,9 +40,9 @@
 
 
 /* ---------- context menu (right mouse button), clipboard ---------- */
-let CLIPB = null;
+export let CLIPB = null;
 const isHostedT = e => e.type === 'door' || e.type === 'window' || (XT[e.type] && XT[e.type].hosted);
-function clipCopy(cut) {
+export function clipCopy(cut) {
   const es = selEnts();
   if (!es.length) {
     log('Ничего не выбрано', true);
@@ -44,7 +63,7 @@ function clipCopy(cut) {
     log(`Вырезано в буфер: ${list.length}`);
   } else log(`Скопировано в буфер: ${list.length} · Ctrl+V — вставить в точку курсора`);
 }
-function clipPaste(at) {
+export function clipPaste(at) {
   if (!CLIPB) {
     log('Буфер пуст', true);
     return;
@@ -82,12 +101,12 @@ function clipPaste(at) {
   selChanged();
   log(`Вставлено: ${made.length}` + (sn ? ' · трубы встали в ряд модульных клипс рядом с соседними' : ''));
 }
-function dupSel() {
+export function dupSel() {
   if (!S.sel.size) return;
   clipCopy(false);
   clipPaste(add(CLIPB.base, P(500, -500)));
 }
-function selectSimilar() {
+export function selectSimilar() {
   const es = selEnts();
   if (!es.length) return;
   const key = e =>
@@ -118,12 +137,12 @@ function cmdOptions() {
     .map(s => s.trim())
     .filter(Boolean);
 }
-function sendInput(s) {
+export function sendInput(s) {
   cin.value = s;
   submit();
   cin.focus({ preventScroll: true });
 }
-function showCtx(x, y, at) {
+export function showCtx(x, y, at) {
   const m = $('#ctxmenu');
   const it = [];
   const B = (a, label, key, dis) =>
@@ -217,7 +236,7 @@ function showCtx(x, y, at) {
   m.innerHTML = it.join('');
   placePop(m, x, y);
 }
-const CTX = { at: null, grip: null };
+export const CTX = { at: null, grip: null };
 function cmdTitle() {
   const n = commandsState.cmd && commandsState.cmd.name;
   const c = n && CMDS[n];
@@ -225,7 +244,7 @@ function cmdTitle() {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initContextMenu() {
+export function initContextMenu() {
   cv.addEventListener('auxclick', e => {
     if (e.button === 1) e.preventDefault();
   });

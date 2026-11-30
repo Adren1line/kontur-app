@@ -1,3 +1,35 @@
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { defineTools } from '../commands/tools.js';
+import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
+import { openFurnDraw } from './furniture-drawings.js';
+import { K3, drawKitchen3D, k3Draw } from './kitchen-3d.js';
+import {
+  KFS,
+  KHC,
+  kitApplianceShape,
+  kitFrontPanel,
+  kitGola,
+  kitHandleShape,
+  kitSub,
+} from './kitchen-fronts.js';
+import { partCarcass, partCol, partsEditor, partsMesh } from './parts-editor.js';
+import { pipeInWallZone } from '../plumbing/drains.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { openWindow } from '../uikit/window.js';
+import { pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { $, C, TAU, ctx } from '../../core/env.js';
+import { P, add, dist, dot, inPoly, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { MB, roundPath } from '../../core/mesh.js';
+import { query, queryAny } from '../../core/query.js';
+import { prism3, slabCut } from '../../core/solids.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/furniture/kitchen
  *
@@ -26,7 +58,7 @@
 
 /* кухня: зона по стенам (прямая, Г, П), модули в отдельном конструкторе — нижние, навесные, пеналы, техника;
    столешница, цоколь, фартук; фурнитура Blum (CLIP top BLUMOTION, LEGRABOX/TANDEMBOX, AVENTOS) и Häfele (опоры, навесы, Gola, LeMans) */
-var KM = {
+export var KM = {
   b_door: { n: 'Нижний с дверцей', row: 'low', w: [300, 400, 450, 500, 600, 800], g: 'Нижние' },
   b_drawers: { n: 'Нижний с ящиками (3)', row: 'low', w: [300, 400, 450, 500, 600, 800, 900], g: 'Нижние' },
   b_sink: { n: 'Под мойку', row: 'low', w: [500, 600, 800, 900], g: 'Нижние' },
@@ -109,7 +141,7 @@ const SINK_COL = { steel: '#c7ccd2', granite: '#4b4f55', ceramic: '#f1f0ec' };
 /** Depth of the worktop of a run (an island's back side has its own). */
 const kdep = (e, r) => (r && r.depth) || e.cfg.depth;
 /** Freestanding units: own height, no carcass, the worktop stops at them. */
-const kmFS = k => (KM[k] && KM[k].fs) || 0;
+export const kmFS = k => (KM[k] && KM[k].fs) || 0;
 var KH = {
   gola: 'профиль Gola (без ручек)',
   tipon: 'TIP-ON / SERVO-DRIVE',
@@ -117,7 +149,7 @@ var KH = {
   edge: 'профиль-ручка на кромке',
   knob: 'ручка-кнопка'
 };
-function kitDefaults() {
+export function kitDefaults() {
   return {
     legs: 100,
     baseH: 720,
@@ -168,7 +200,7 @@ function kitRuns(e) {
     return { i, a: r.a, b: r.b, u, n, L, corner, endA, endB, ET, wallA, wallB, depth: +r.depth || 0 };
   });
 }
-function kitLayout(e) {
+export function kitLayout(e) {
   const c = e.cfg,
     R = kitRuns(e);
   const out = { runs: R, items: [], over: [] };
@@ -199,7 +231,7 @@ function kitLayout(e) {
   return out;
 }
 /** Fills the modules of a kitchen by its runs: tall cabinet and base cabinets, the hob, the upper row; long walls are filled to the end. */
-function kitAutofill(e) {
+export function kitAutofill(e) {
   const R = kitRuns(e);
   e.mods = [];
   let id = 1;
@@ -312,7 +344,7 @@ function kitAutofill(e) {
   }
 }
 /* ---------- geometry ---------- */
-function kitXF(r) {
+export function kitXF(r) {
   return (x, y, z) => {
     const q = add(add(r.a, mul(r.u, x)), mul(r.n, y));
     return [q.x, q.y, z];
@@ -324,7 +356,7 @@ const kitHoodT = (e, m) => (m && m.hood) || e.cfg.hood || 'built';
 const kitHobT = (e, m) => (m && m.hobT) || e.cfg.hobT || 'ind';
 /** Appliance fronts: f.tech — not a front of the carcass (no hinges, not in the cutting list). */
 const TECH_F = { oven: 1, mw: 1, steam: 1, coffee: 1, warm: 1 };
-function kitFrontsOf(e, it) {
+export function kitFrontsOf(e, it) {
   const c = e.cfg,
     m = it.m,
     w = +m.w,
@@ -483,12 +515,12 @@ function kitSinkGeom(e, m, D = e.cfg.depth) {
   return { sk, T, bowls, wing, rim: R, holes, circ, yc };
 }
 /** Cut-outs of the worktop in the run frame (x from the run start): sinks, and the opening of a vent hob. */
-function kitTopHoles(e, it) {
+export function kitTopHoles(e, it) {
   const m = it.m;
   if (m.kind === 'b_sink') return kitSinkGeom(e, m, kdep(e, it.r)).holes.map(h => h.map(([x, y]) => [it.s0 + x, y]));
   return [];
 }
-function kitBuild(e, mb) {
+export function kitBuild(e, mb) {
   const c = e.cfg,
     L = kitLayout(e);
   const cd = c.depth - 40,
@@ -749,7 +781,7 @@ function kitEndPanels(mb, e, L, r) {
   }
 }
 /** End panels as parts of the drawings (one unit). */
-function kitEndParts(e) {
+export function kitEndParts(e) {
   const c = e.cfg,
     L = kitLayout(e),
     zt = c.legs + c.baseH,
@@ -1177,7 +1209,7 @@ function kitHoodBottom(e, m) {
   return kitHoodZ(e);
 }
 /* ---------- plan ---------- */
-function kitDraw(e, col, o, ghost) {
+export function kitDraw(e, col, o, ghost) {
   const c = e.cfg,
     L = kitLayout(e);
   const cd = c.depth - 40;
@@ -1289,7 +1321,7 @@ function kitDraw(e, col, o, ghost) {
   ctx.restore();
 }
 /* ---------- hardware & checks ---------- */
-function kitHardware(e) {
+export function kitHardware(e) {
   const c = e.cfg,
     L = kitLayout(e);
   const H = new Map();
@@ -1353,7 +1385,7 @@ function kitWorktopLen(e) {
   for (const r of L.runs) for (const sg of kitTopSegs(e, L, r)) s += sg.s1 - sg.s0;
   return s;
 }
-function kitChecks(e) {
+export function kitChecks(e) {
   const c = e.cfg,
     L = kitLayout(e),
     out = [];
@@ -1706,7 +1738,7 @@ XT.kitchen = {
       });
   }
 };
-function kitNormal(a, b) {
+export function kitNormal(a, b) {
   const u = nrm(sub(b, a)),
     n = P(-u.y, u.x);
   const m = mid(a, b);
@@ -1832,9 +1864,9 @@ function kitModToParts(e, it) {
   if (k === 'w_hood') add('tech', 'Вытяжка встроенная', 'tech', 30, 30, U.z0 + 16, w - 60, U.d - 40, 180);
   return out;
 }
-var KD = { id: null, run: 0, sel: null, win: null };
+export var KD = { id: null, run: 0, sel: null, win: null };
 /** Kitchen constructor dialog: 3D view or 2D elevation of the selected wall, module catalogue and settings. */
-function openKitchen(id) {
+export function openKitchen(id) {
   KD.id = id;
   KD.run = 0;
   KD.sel = null;
@@ -1885,14 +1917,14 @@ function openKitchen(id) {
   d.hidden = false;
   renderKitchen();
 }
-function kdE() {
+export function kdE() {
   const e = KD.id != null ? byId(KD.id) : null;
   if (e && e.type === 'kisland') return kitHooks.islandKit ? kitHooks.islandKit(e) : null;
   return e;
 }
 /** Hooks filled by other modules (the island registers its constructor proxy). */
-const kitHooks = {};
-function renderKitchen() {
+export const kitHooks = {};
+export function renderKitchen() {
   const e = kdE();
   if (!e) return;
   const c = e.cfg,

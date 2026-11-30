@@ -1,3 +1,11 @@
+import { byId } from '../building/walls/walls.js';
+import { hasSock, modF } from './devices.js';
+import { isLV } from './power-supplies.js';
+import { KIND_CAT, WCAT, isDedicated, wcatColor, wireLoad } from './wire-colors.js';
+import { switchKeys } from './wiring.js';
+import { DEVK, cableMm, groupOf } from '../routing/engineering-data.js';
+import { S } from '../../core/document.js';
+
 /**
  * blocks/electrical/cables
  *
@@ -13,7 +21,7 @@
 
 /* ---------- cables, corrugation, colours by purpose ---------- */
 const CAB_OD = { '3×1,5': 8.6, '3×2,5': 9.8, '3×4': 11.2, '3×6': 12.5, '5×2,5': 11.6, UTP: 6.2, 'RG-6': 7.0 }; // наружный Ø, мм (ориентир.)
-function cableOD(c) {
+export function cableOD(c) {
   c = String(c);
   for (const k in CAB_OD) if (c.includes(k)) return CAB_OD[k];
   return 10;
@@ -24,7 +32,7 @@ const GOFRA = [
   [25, 18.3],
   [32, 24.3]
 ]; // наружный / внутренний Ø
-function gofraFor(c) {
+export function gofraFor(c) {
   const od = cableOD(c);
   return (GOFRA.find(g => g[1] >= od * 1.15) || GOFRA[3])[0];
 }
@@ -42,7 +50,7 @@ const WIRECOL = {
   lv: '#c9a6f2',
   feed: '#e86a5a'
 };
-const WKN = {
+export const WKN = {
   sw: 'Выключатель обычный',
   swp: 'Выключатель проходной',
   swx: 'Выключатель перекрёстный',
@@ -56,7 +64,7 @@ const WKN = {
   lv: 'Подсветка 12–48 В',
   feed: 'Питание от щита'
 };
-function wireKind(e) {
+export function wireKind(e) {
   if (e.role === 'lfeed') return 'light';
   const c = String(e.cable || '');
   if (/UTP/.test(c)) return 'rj45';
@@ -125,7 +133,7 @@ function wireKind(e) {
 }
 /** Colour category of a wire: sock / light / pow / weak / lv / feed. */
 const wireCat = e => KIND_CAT[wireKind(e)] || 'feed';
-function wireColor(e) {
+export function wireColor(e) {
   if ((S.elec.colorBy || 'kind') !== 'kind') return groupOf(e.group).col;
   const c = wireCat(e);
   return WCAT[c].max ? wcatColor(c, wireLoad(e)) : wcatColor(c, 0);

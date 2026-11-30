@@ -1,3 +1,5 @@
+import { S } from '../../core/document.js';
+
 /**
  * blocks/building/doc-api.js
  *
@@ -8,23 +10,23 @@
 
 
 /** S.wtypes = arr: assigns this very array. */
-function wtypesSet(arr) {
+export function wtypesSet(arr) {
   S.wtypes = arr;
 }
 /** S.wtypes.push(t); returns the new length like push. */
-function wtypesPush(t) {
+export function wtypesPush(t) {
   return S.wtypes.push(t);
 }
 /** S.curWt = id: the current wall type. */
-function curWtSet(id) {
+export function curWtSet(id) {
   S.curWt = id;
 }
 /** S.ceil = h: the ceiling height, mm. */
-function ceilSet(h) {
+export function ceilSet(h) {
   S.ceil = h;
 }
 /** S.x.screed = v: the screed thickness, mm. */
-function screedSet(v) {
+export function screedSet(v) {
   S.x.screed = v;
 }
 

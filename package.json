@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "build": "node build/build.mjs",
-    "check": "node build/build.mjs --check"
+    "check": "node build/build.mjs --check && node build/check-imports.mjs",
+    "check:imports": "node build/check-imports.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=18"

@@ -1,3 +1,6 @@
+import { lineX } from './walls.js';
+import { P, add, arcPts, clamp, dist, dot, mul, nrm, sub } from '../../../core/geom.js';
+
 /**
  * blocks/building/walls/wall-corners.js
  *
@@ -11,7 +14,7 @@
 const rOf = (w, end) => (w.rnd && w.rnd[end]) || {};
 
 /** Rounding of the corners of wall w in its local frame (x along the wall from w.a, y to the left). */
-function wallCornerMods(w, B, J) {
+export function wallCornerMods(w, B, J) {
   const clips = [],
     fills = [],
     fillsW = [];
@@ -86,7 +89,7 @@ function wallCornerMods(w, B, J) {
   return { clips, fills, fillsW };
 }
 /** Clips a wall-local outline with the tangent half-planes of the outer fillets. */
-function applyCornerClips(lp, clips) {
+export function applyCornerClips(lp, clips) {
   let out = lp;
   for (const c of clips) {
     const r = [];
@@ -121,7 +124,7 @@ function wallCornerArcs(w) {
  * straight frames of both walls stop at the tangent points, the bent part is built by the wall with the smaller id.
  * Returns per end: { end, xT (local x of the tangent point on this wall), own, arc: world points, Rc, La }.
  */
-function wallCornerFrame(w, B, J, yc) {
+export function wallCornerFrame(w, B, J, yc) {
   const out = [];
   if (!J) return out;
   for (const end of [0, 1]) {
@@ -172,7 +175,7 @@ function wallCornerFrame(w, B, J, yc) {
 const STRIP_W = R => (R <= 300 ? 50 : R <= 700 ? 100 : 150);
 const FEATHER = 250; // mm: plaster feathered out onto the straight faces
 /** Outer rounded corners of a wall in world coordinates: [{ end, own, C, R, no, nop, d, dp, T1, T2, phi, h }]. */
-function cornerArcs(w, J) {
+export function cornerArcs(w, J) {
   const out = [];
   if (!J) return out;
   for (const end of [0, 1]) {
@@ -207,16 +210,16 @@ function cornerArcs(w, J) {
   return out;
 }
 /** Points of a concentric arc of radius r from the face of this wall (no) to the face of the other one (nop). */
-const arcR = (A, r, segs = 12) => arcPts(A.C, r, add(A.C, mul(A.no, r)), add(A.C, mul(A.nop, r)), segs);
+export const arcR = (A, r, segs = 12) => arcPts(A.C, r, add(A.C, mul(A.no, r)), add(A.C, mul(A.nop, r)), segs);
 /** Chords of the GKL segment strips on radius ro (outer face of the layer): angles split into strips ≤ STRIP_W. */
-function stripChords(A, ro, n) {
+export function stripChords(A, ro, n) {
   n = n || Math.max(2, Math.ceil((A.R * (Math.PI - A.phi)) / STRIP_W(A.R)));
   const pts = arcPts(A.C, ro, add(A.C, mul(A.no, ro)), add(A.C, mul(A.nop, ro)), 64);
   // resample to n + 1 points evenly along the arc
   return Array.from({ length: n + 1 }, (_, i) => pts[Math.round((i / n) * (pts.length - 1))]);
 }
 /** Plaster band over the strips: from the chords to the smooth radius R + tp, feathered onto both faces. */
-function plasterBand(A, chordR) {
+export function plasterBand(A, chordR) {
   const ch = stripChords(A, chordR);
   const sag = chordR * (1 - Math.cos((Math.PI - A.phi) / (ch.length - 1) / 2));
   const tp = Math.max(2, Math.ceil(sag + 1.5));
@@ -228,7 +231,7 @@ function plasterBand(A, chordR) {
   };
 }
 /** Solid walls: chamfer cuts of the body (two chords through the arc midpoint at radius rb) and the mortar fill. */
-function mortarFill(A, rb) {
+export function mortarFill(A, rb) {
   const arc = arcR(A, rb, 24);
   const T1 = arc[0],
     T2 = arc[arc.length - 1],
@@ -246,7 +249,7 @@ const polyA = pts =>
  * Quantities for the specification (wall with the smaller id of the pair):
  * framed — strips (pcs, m²), plaster kg, serpyanka m; solid — mortar m³, plaster mesh m².
  */
-function cornerFinishQty(w, J, knauf, outerFinTh, sheetLayers) {
+export function cornerFinishQty(w, J, knauf, outerFinTh, sheetLayers) {
   const r = { strips: 0, stripA: 0, putty: 0, tape: 0, mortar: 0, mesh: 0, cuts: 0 };
   const H = w.h / 1000;
   for (const A of cornerArcs(w, J)) {
@@ -281,7 +284,7 @@ function cornerFinishQty(w, J, knauf, outerFinTh, sheetLayers) {
  * of the rounding (the other half belongs to the neighbour wall). { C, R, P0 (tangent on w), Pm (middle),
  * convex (outer face: the outward direction points away from C) }.
  */
-function wallFaceRounds(w, B, J) {
+export function wallFaceRounds(w, B, J) {
   const out = [
     { 1: null, '-1': null },
     { 1: null, '-1': null }

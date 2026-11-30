@@ -1,3 +1,36 @@
+import { kw } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { netMesh } from './net-3d.js';
+import {
+  BANDS,
+  NET_KINDS,
+  NET_MODELS,
+  NET_MOUNT,
+  NET_STD,
+  modelsOf,
+  netBands,
+  netEirp,
+  netModel,
+  netPoeDraw,
+  netPorts,
+  netReach,
+  netShare,
+} from './net-data.js';
+import { LINK_R } from './net-lines.js';
+import { netGraph, netPoeLoads } from './net-links.js';
+import { relaySpot, wifiRelay } from './wifi-model.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { S, ensureLayer, view, visible } from '../../core/document.js';
+import { C, TAU, TFONT, ctx } from '../../core/env.js';
+import { P, add, dist, dot, fmt, mul, segPt, sub } from '../../core/geom.js';
+import { tx } from '../../core/history.js';
+import { query } from '../../core/query.js';
+import { TN, XT } from '../../core/xt.js';
+
 /**
  * blocks/network/net-devices
  *
@@ -23,7 +56,7 @@
 
 TN.net = 'Сетевое оборудование';
 /** Nearest wall to a point within its half thickness + reach: { w, p (on the face, the side of p), n (into the room) } or null. */
-function wallSnap(p, reach = 400) {
+export function wallSnap(p, reach = 400) {
   let best = null,
     bd = Infinity;
   for (const w of query('wall')) {
@@ -43,7 +76,7 @@ function wallSnap(p, reach = 400) {
   return best;
 }
 /** Fresh fields of a device of this kind and model (the model's std, bands, power, gain). */
-function netDefaults(kind, modelId) {
+export function netDefaults(kind, modelId) {
   const id = modelId && NET_MODELS[modelId] && NET_MODELS[modelId].k === kind ? modelId : modelsOf(kind)[0][0];
   const m = NET_MODELS[id];
   return {
@@ -65,7 +98,7 @@ function netDefaults(kind, modelId) {
   };
 }
 /** Where a device of a kind goes for a click: { p, rot, mount, z }. want: 'ceil' | 'wall' | 'desk' | null; a kind that snaps goes on the wall when a wall is near. */
-function netPlace(kind, p, want, modelId) {
+export function netPlace(kind, p, want, modelId) {
   const K = NET_KINDS[kind];
   const m = NET_MODELS[modelId] || NET_MODELS[modelsOf(kind)[0][0]];
   if (want === 'ceil' && K.mounts.includes('ceil')) return { p, rot: 0, mount: 'ceil', z: (S.ceil || 2700) - m.h / 2 };
@@ -110,7 +143,7 @@ function netGlyph(e, s, r, col) {
   }
 }
 /** A better place for a repeater / mesh node that does not work: { p, rot, mount, z, v, from, band } (the point where it hears the best source at about −65 dBm, put at a wall), or null. */
-function netRelaySpot(e) {
+export function netRelaySpot(e) {
   const sp = relaySpot(e, p => {
     const sn = wallSnap(p, 600);
     return sn ? sn.p : null;

@@ -1,3 +1,19 @@
+import { distToPoly } from '../building/slabs/floors.js';
+import { lvCur } from '../building/slabs/levels.js';
+import { wallInfo } from '../building/walls/walls.js';
+import { selEnts } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { FIXK, fixHull } from './fixtures.js';
+import { PSYS, SEW_MIN, pipeZ, portsOf } from './pipes.js';
+import { devF } from '../routing/engineering-data.js';
+import { log } from '../uikit/messages.js';
+import { S } from '../../core/document.js';
+import { instHull } from '../../core/entity-geometry.js';
+import { P, dist, dot, inPoly, segPt, segSeg, sub } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { entsPush, entsSplice, newId } from '../../core/model-api.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/plumbing/sewer-gen
  *
@@ -45,7 +61,7 @@ const SG_BEHIND = new Set(['washer', 'drycab']);
 const SG_SOFT = new Set(['casework', 'cab', 'kitchen', 'inst', 'island']);
 
 /** Obstacles of the level as polygons: {poly, cls: 'wall' | 'hard' | 'soft', e}. */
-function sewObstacles() {
+export function sewObstacles() {
   const out = [];
   for (const e of S.ents) {
     try {
@@ -339,7 +355,7 @@ function sewOutlets(fixes) {
  * Lays the sewer of the level. Returns {pipes, warn[], err} — used by the command and by the tests.
  * opts.fixes: fixtures to connect (default: all of the level), opts.riser: the riser fixture.
  */
-function sewerGenerate(opts = {}) {
+export function sewerGenerate(opts = {}) {
   const fixes = opts.fixes || S.ents.filter(e => e.type === 'fix');
   const risers = S.ents.filter(e => e.type === 'fix' && e.kind === 'riserK');
   const outs = sewOutlets(fixes);
@@ -570,7 +586,7 @@ function sewerGenerate(opts = {}) {
 /**
  * Pipes at floor level crossing a bath / shower tray / floor WC / washer in plan (checked for every sewer pipe).
  */
-function pipeFloorHits(e) {
+export function pipeFloorHits(e) {
   const out = [];
   if (!e.pts || e.pts.length < 2 || (PSYS[e.sys] || {}).kind !== 'sewer') return out;
   const zs = pipeZ(e);

@@ -1,3 +1,45 @@
+import { migrate } from '../../app/migrate.js';
+import { ceilOutline } from '../building/slabs/ceilings.js';
+import { lvCur } from '../building/slabs/levels.js';
+import { byId, hosted, opInfo, wallInfo } from '../building/walls/walls.js';
+import { HEAT_CITY, heatCfg, wallU, winU } from '../heating/heating.js';
+import { acCap, acDim, acMachine } from './air-conditioners.js';
+import {
+  AF_VREC,
+  afArea,
+  afBalance,
+  afCapacity,
+  afDyn,
+  afFanCurve,
+  afRecSection,
+  afSeg,
+  afVel,
+  afZetaBend,
+  afZetaPart,
+  afZetaReducer,
+  afZetaTee,
+  afZetaTerm,
+} from './air-flow.js';
+import { hvDim, hvLabel, hvMachine, plenSlot } from './air-units.js';
+import { hvacClashes } from './hvac-clash.js';
+import { RF_KIND, isRF, rfAreas } from './rect-fittings.js';
+import {
+  DEVK,
+  VKCOL,
+  VKCOL_OLD,
+  ductArea,
+  ductBends,
+  flowHooks,
+  plen,
+  sizeWH,
+  sysOf,
+} from '../routing/engineering-data.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { P, add, cross, dist, dot, inPoly, mid, mul, nrm, polyArea, segPt, sub } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { entsSplice, newId } from '../../core/model-api.js';
+import { query, queryAny } from '../../core/query.js';
+
 /**
  * blocks/hvac/air-calc
  *
@@ -64,19 +106,19 @@ const AV_TSUM = {
   tash: 37,
   minsk: 27
 };
-function avNorm() {
+export function avNorm() {
   if (!S.vent) return { ...AV_NORM };
   return { ...AV_NORM, ...(S.vent.norm || {}) };
 }
-function avTSum() {
+export function avTSum() {
   const n = (S.vent && S.vent.norm) || {};
   if (n.tSum != null && n.tSum !== '') return +n.tSum;
   return AV_TSUM[heatCfg().city] ?? 30;
 }
-const avCity = () => (HEAT_CITY[heatCfg().city] || ['—'])[0];
+export const avCity = () => (HEAT_CITY[heatCfg().city] || ['—'])[0];
 
 /* ---------- rooms ---------- */
-const AV_KIND = {
+export const AV_KIND = {
   living: 'Жилая',
   bed: 'Спальня',
   kitliv: 'Кухня-гостиная',
@@ -89,7 +131,7 @@ const AV_KIND = {
   other: 'Прочее'
 };
 /** Kind of a room by its name (or z.airT). */
-function avKind(z) {
+export function avKind(z) {
   if (z.airT && AV_KIND[z.airT]) return z.airT;
   const n = (z.name || '').toLowerCase();
   if (/кухн/.test(n)) return /гостин|столов/.test(n) ? 'kitliv' : 'kitchen';
@@ -104,7 +146,7 @@ function avKind(z) {
 }
 const avLiving = k => k === 'living' || k === 'bed' || k === 'kitliv';
 /** People in a room: set in the room, else by its kind. */
-function avPeople(z) {
+export function avPeople(z) {
   if (z.ppl != null && z.ppl !== '') return +z.ppl;
   const k = avKind(z),
     A = avArea(z),
@@ -116,7 +158,7 @@ function avPeople(z) {
 }
 const avArea = z => Math.abs(polyArea(z.pts)) / 1e6;
 /** Underside of the slab above the level, mm from the finished floor. */
-function avSlabU() {
+export function avSlabU() {
   const lv = lvCur();
   return (lv.h || (S.ceil || 2700) + 300) + (lv.top || 0) - (lv.slab || 200);
 }
@@ -125,7 +167,7 @@ function avSlabU() {
 function partZeta(u) {
   return afZetaPart(u.kind, isRF(u.kind) ? { ...u, ...rfAreas(u) } : u);
 }
-const hvHooksAv = { spigots: null, acSpigots: null };
+export const hvHooksAv = { spigots: null, acSpigots: null };
 /** Machine of a network source: { q, pa, qmax, curve, setQ } — nominal point from the catalogue, the set flow. */
 function avMachine(u) {
   if (u.type === 'hvu') return hvMachine(u);
@@ -134,7 +176,7 @@ function avMachine(u) {
   return { q, pa: +u.pa || (u.kind === 'vfan' ? 200 : 150), qmax: +u.qmax || 0, curve: u.curve, setQ: q };
 }
 /** Drawn false ceiling under a point, mm; null when no drawn ceiling covers it (over a wall, an open space). */
-function avFcDrawn(p) {
+export function avFcDrawn(p) {
   let best = null;
   for (const c of query('ceil'))
     if (visible(c)) {
@@ -144,7 +186,7 @@ function avFcDrawn(p) {
   return best;
 }
 /** False ceiling level over a point: a drawn ceiling, else the slab underside minus the default drop, mm. */
-function avFc(p) {
+export function avFc(p) {
   let best = null;
   for (const c of query('ceil'))
     if (visible(c)) {
@@ -154,7 +196,7 @@ function avFc(p) {
   return best != null ? best : avSlabU() - avNorm().drop;
 }
 /** Height of the room air: false ceiling over its centre, else the level ceiling, mm. */
-function avCeil(p) {
+export function avCeil(p) {
   let best = null;
   for (const c of query('ceil'))
     if (visible(c)) {
@@ -163,7 +205,7 @@ function avCeil(p) {
     }
   return best != null ? best : S.ceil || 2700;
 }
-const avRooms = () => query('floorz', e => visible(e) && e.pts && e.pts.length > 2);
+export const avRooms = () => query('floorz', e => visible(e) && e.pts && e.pts.length > 2);
 function avCenter(z) {
   let x = 0,
     y = 0;
@@ -174,7 +216,7 @@ function avCenter(z) {
   return P(x / z.pts.length, y / z.pts.length);
 }
 /** Air terminals: supply / exhaust / recirculation by the kind of their system. */
-function avRole(sysId) {
+export function avRole(sysId) {
   const k = (sysOf(sysId).kind || '').toLowerCase();
   if (/выт/.test(k)) return 'ex';
   if (/конд|рецирк|возв/.test(k)) return 'ac';
@@ -189,7 +231,7 @@ const avTerms = () =>
   );
 
 /** Required and placed air of every room + the flat balance. */
-function avRoomAir() {
+export function avRoomAir() {
   const N = avNorm();
   const terms = avTerms();
   const rows = [];
@@ -227,7 +269,7 @@ function avRoomAir() {
   return { rows, sReq, eReq, sHave, eHave, V, need, ach: V ? Math.max(sHave, eHave) / V : 0 };
 }
 /** Puts the norm flows on the terminals of each room (equal shares); returns the number of terminals changed. */
-function avApplyRoomFlows(noUndo) {
+export function avApplyRoomFlows(noUndo) {
   const R = avRoomAir();
   let n = 0;
   if (!noUndo) pushUndo();
@@ -307,7 +349,7 @@ function avOutside(z) {
   return out;
 }
 /** Cooling load of a room, W, with its parts. */
-function avLoad(z, R) {
+export function avLoad(z, R) {
   const N = avNorm(),
     tS = avTSum(),
     dT = Math.max(0, tS - N.tIn);
@@ -362,7 +404,7 @@ function avCapFor(Q) {
   return AV_CAPS.find(c => c >= need) || null;
 }
 /** Rooms an air conditioner serves: its own room, plus rooms reached by its ducts. */
-function avAcRooms(ac, rooms) {
+export function avAcRooms(ac, rooms) {
   const out = new Set();
   const own = rooms.find(z => inPoly(ac.p, z.pts));
   if (own) out.add(own);
@@ -377,7 +419,7 @@ function avAcRooms(ac, rooms) {
   return [...out];
 }
 /** Loads of all rooms and the check of the placed air conditioners. */
-function avCooling() {
+export function avCooling() {
   const R = avRoomAir();
   const rooms = avRooms();
   const L = new Map(rooms.map(z => [z, avLoad(z, R)]));
@@ -836,7 +878,7 @@ function avNet(sysId) {
 let avDcCache = null,
   avDcVer = -1;
 /** Calculated state of a duct for the plan and the properties: { flow, v, vmax, ratio, sys } of its busiest piece (cached by document version), or null outside a network. */
-function avDuctCalc(e) {
+export function avDuctCalc(e) {
   if (!avDcCache || avDcVer !== documentState.docVer) {
     avDcCache = new Map();
     avDcVer = documentState.docVer;
@@ -860,7 +902,7 @@ function avDuctCalc(e) {
 }
 flowHooks.duct = avDuctCalc;
 /** All systems that have ducts or terminals. */
-function avSystems() {
+export function avSystems() {
   const ids = new Set();
   for (const e of S.ents)
     if ((e.type === 'duct' || (e.type === 'dev' && DEVK[e.kind] && DEVK[e.kind].f === 'vterm')) && e.sys && visible(e))
@@ -877,7 +919,7 @@ function avVoid(p) {
  * Writes the network flows to the ducts and (sizes=true) selects sections: a duct whose pieces carry different
  * flows is cut at its tees first, so each piece gets its own section. One undo step. Returns a report.
  */
-function avApplyNet(sizes, noUndo) {
+export function avApplyNet(sizes, noUndo) {
   const N = avNorm();
   const rep = { systems: 0, ducts: 0, split: 0, resized: 0, msgs: [] };
   if (!noUndo) pushUndo();
@@ -942,7 +984,7 @@ function avApplyNet(sizes, noUndo) {
 
 /* ---------- noise ---------- */
 /** Sound level near a terminal, dB(A), by its face velocity (empirical, ±3 dB). */
-function avNoise(t) {
+export function avNoise(t) {
   // a slot adapter: its own free area (length × slot width × slots), not the default size of a grille
   const slot = t.type === 'hvu' && t.kind === 'plen' ? plenSlot(t) : null;
   const s = sizeWH(t.size || (DEVK[t.kind] || {}).size);
@@ -956,7 +998,7 @@ function avNoise(t) {
 let avIssCache = null,
   avIssVer = -1;
 /** Issues of the climate design: [{id, lvl, msg, p}] (cached by document version). */
-function avIssues() {
+export function avIssues() {
   if (avIssVer === documentState.docVer && avIssCache) return avIssCache;
   const out = [];
   try {
@@ -1101,7 +1143,7 @@ function avIssues() {
  * Resolves duct-to-duct clashes by height: of two crossing ducts the smaller one moves up or down until the gap
  * is 50 mm, staying between the false ceiling and the slab. One undo step. Returns { moved, left }.
  */
-function avSeparate(noUndo) {
+export function avSeparate(noUndo) {
   const rep = { moved: 0, left: 0 };
   const L = hvacClashes().filter(c => (c.kind === 'hard' || c.kind === 'soft') && c.b != null);
   if (!L.length) return rep;

@@ -1,3 +1,17 @@
+import { migrate } from '../../app/migrate.js';
+import { isKnauf, isRC } from '../building/walls/wall-types.js';
+import { byId } from '../building/walls/walls.js';
+import { SERIES, blkNorm, blkSeriesRows, defBlk, framePal, serKey } from './device-series.js';
+import { isLight, lightKeyOf, switchKeys } from './wiring.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cGrp, cR, xRows } from '../uikit/forms.js';
+import { devTag, pathPoly, seg } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { S, view, visible } from '../../core/document.js';
+import { TAU, TFONT, ctx } from '../../core/env.js';
+import { add, clamp, mul } from '../../core/geom.js';
+
 /**
  * blocks/electrical/devices
  *
@@ -15,7 +29,7 @@
 
 
 /* ---------- modular wiring devices: frame + mechanisms + back boxes ---------- */
-const MODK = {
+export const MODK = {
   s: { n: 'Розетка 2К+З', f: 'socket' },
   su: { n: 'Розетка 2К+З с USB', f: 'socket' },
   sc: { n: 'Розетка 2К+З с крышкой IP44', f: 'socket' },
@@ -34,7 +48,7 @@ const MODK = {
   therm: { n: 'Терморегулятор тёплого пола', f: 'switch' },
   blank: { n: 'Заглушка', f: 'any' }
 };
-const BOXK = {
+export const BOXK = {
   auto: 'По стене (авто)',
   brick: 'Подрозетник Ø68×45 для кирпича/блоков',
   gkl: 'Подрозетник Ø68×45 для полых стен (ГКЛ)',
@@ -42,7 +56,7 @@ const BOXK = {
   deep: 'Подрозетник глубокий Ø68×60',
   none: 'Без подрозетника (накладной монтаж)'
 };
-const DEF_MODS = {
+export const DEF_MODS = {
   sock1: ['s'],
   sock2: ['s', 's'],
   sockIP: ['sc'],
@@ -57,7 +71,7 @@ const DEF_MODS = {
   swx: ['swx'],
   dim: ['dim']
 };
-function boxType(e) {
+export function boxType(e) {
   const b = e.blk || {};
   if (b.box && b.box !== 'auto') return b.box;
   const h = e.host != null ? byId(e.host) : null;
@@ -69,7 +83,7 @@ function boxType(e) {
   }
   return 'brick';
 }
-function blkPanel(e) {
+export function blkPanel(e) {
   const b = blkNorm(e.blk);
   const n = Math.max(1, b.posts | 0);
   const allowed = Object.entries(MODK).filter(([k, v]) => v.f === 'any' || v.f === (DEVK[e.kind] || {}).f || true);
@@ -135,7 +149,7 @@ function blkPanel(e) {
   );
 }
 /** Called by the property forms after a `blk.*` field of a socket/switch block was edited. */
-function onBlockFieldSet(e, p, v) {
+export function onBlockFieldSet(e, p, v) {
   const b = e.blk;
   if (p === 'blk.posts') {
     const n = +v;
@@ -153,7 +167,7 @@ function onBlockFieldSet(e, p, v) {
 }
 
 /* ---------- multi-post blocks — each post is its own socket / switch (keys bindable) ---------- */
-const MOD2K = {
+export const MOD2K = {
   s: 'sock1',
   su: 'sockUSB',
   sc: 'sockIP',
@@ -172,14 +186,14 @@ const MOD2K = {
   therm: 'dim',
   blank: 'blank'
 };
-const postMods = d => (!d ? [] : d.blk ? d.blk.mods.slice(0, Math.max(1, d.blk.posts | 0)) : [d.kind]);
-const modF = m => (MODK[m] || {}).f || (DEVK[m] || {}).f || '';
-const hasSock = d => postMods(d).some(m => modF(m) === 'socket');
-function keyName(d, id) {
+export const postMods = d => (!d ? [] : d.blk ? d.blk.mods.slice(0, Math.max(1, d.blk.posts | 0)) : [d.kind]);
+export const modF = m => (MODK[m] || {}).f || (DEVK[m] || {}).f || '';
+export const hasSock = d => postMods(d).some(m => modF(m) === 'socket');
+export function keyName(d, id) {
   const k = switchKeys(d).find(x => x.id === id);
   return k ? k.name : 'кл.' + id;
 }
-function drawBlkPosts(e, G_) {
+export function drawBlkPosts(e, G_) {
   const { p, s, f, r, col } = G_;
   const mods = postMods(e);
   const n = mods.length;

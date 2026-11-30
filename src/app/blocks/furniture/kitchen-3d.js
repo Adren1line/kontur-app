@@ -1,3 +1,8 @@
+import { KD, kdE, kitBuild, kitLayout, kitXF, renderKitchen } from './kitchen.js';
+import { mini3D } from './mini3d.js';
+import { P, dot, sub } from '../../core/geom.js';
+import { MB, meshState } from '../../core/mesh.js';
+
 /**
  * blocks/furniture/kitchen-3d
  *
@@ -10,7 +15,7 @@
 
 /* конструктор кухни в 3D: лёгкое WebGL-окно (вращение, масштаб, выбор модуля щелчком),
    развёртка 2D остаётся вторым режимом */
-var K3 = mini3D({
+export var K3 = mini3D({
   meshes: e => {
     const mb = MB();
     kitBuild(e, mb);
@@ -83,11 +88,11 @@ function k3Pick(e, hp) {
   }
   return hit;
 }
-function k3Draw() {
+export function k3Draw() {
   K3.draw();
 }
 /** Draws the kitchen in the 3D canvas; returns false when WebGL is unavailable. */
-function drawKitchen3D(canvas, e) {
+export function drawKitchen3D(canvas, e) {
   return K3.show(canvas, e);
 }
 

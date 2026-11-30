@@ -1,3 +1,41 @@
+import { migrate } from '../../../app/migrate.js';
+import { BRK } from '../build-catalog.js';
+import { opFrame, prismXZ } from '../openings/openings.js';
+import { hatchWallNiches } from '../structure/revision-hatches.js';
+import {
+  SH_W,
+  chooseOff,
+  gklSheetsState,
+  pack1D,
+  packSheets,
+  sheetLen,
+  studStock,
+  surfPieces,
+} from './gkl-sheets.js';
+import { arcBendPoly, arcLocal, arcOf, wArcTan } from './wall-arc.js';
+import {
+  applyCornerClips,
+  cornerArcs,
+  plasterBand,
+  stripChords,
+  wallCornerFrame,
+  wallCornerMods,
+} from './wall-corners.js';
+import { KN, SHEETS, computeType, isFramedType, typeOf } from './wall-types.js';
+import { panelLayout } from '../../electrical/panel.js';
+import { zoneCalc, zoneRects } from '../../finishes/finishing.js';
+import { hygGeo, mixerGeo, shsGeo } from '../../plumbing/mixers.js';
+import { instGeo } from '../../plumbing/sanitary-lib.js';
+import { vtOf } from '../../plumbing/viega-traps.js';
+import { devF } from '../../routing/engineering-data.js';
+import { pathPoly } from '../../view2d/render.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, documentState, view } from '../../../core/document.js';
+import { TAU, ctx } from '../../../core/env.js';
+import { P, add, clamp, dist, dot, len, mid, mul, segPt, sub, triPolyXY } from '../../../core/geom.js';
+import { afterAdd } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+
 /**
  * blocks/building/walls/walls.js
  *
@@ -40,7 +78,7 @@ function rebuildW() {
     }
   }
 }
-const byId = id => {
+export const byId = id => {
   if (wcVer !== documentState.docVer) rebuildW();
   const e = byIdMap.get(id);
   if (e || id == null) return e;
@@ -50,27 +88,27 @@ const byId = id => {
   if (f) rebuildW();
   return f;
 };
-const hosted = id => {
+export const hosted = id => {
   if (wcVer !== documentState.docVer) rebuildW();
   return wcache.get('h' + id) || [];
 };
 /* wall joins (L / T / X / multi), location line, real profiles,
    door-opening reinforcement (timber / steel UA / double stud) */
-const JMODES = {
+export const JMODES = {
   auto: 'Авто',
   miter: 'Под углом (на ус)',
   butt: 'Встык — эта стена примыкает',
   through: 'Насквозь — эта стена проходит',
   none: 'Не соединять'
 };
-const WLOC = { c: 'Ось', fa: 'Сторона А', fb: 'Сторона Б' };
-const RFK = {
+export const WLOC = { c: 'Ось', fa: 'Сторона А', fb: 'Сторона Б' };
+export const RFK = {
   wood: 'Брус в стойке ПС',
   ua: 'Профиль ПУ (металл 2 мм)',
   ps2: 'Двойная стойка ПС (короб)',
   none: 'Без усиления'
 };
-const RFLIM = { wood: 25, ua: 50, ps2: 25, none: 15 }; // ориентировочные пределы массы полотна, кг
+export const RFLIM = { wood: 25, ua: 50, ps2: 25, none: 15 }; // ориентировочные пределы массы полотна, кг
 function coreRangeT(t, th) {
   const ct = computeType(t);
   th = th ?? ct.total;
@@ -85,7 +123,7 @@ function coreRangeT(t, th) {
   if (!c.length) return { y0: -th / 2, y1: th / 2 };
   return { y0: Math.min(...c.map(r => r.y0)), y1: Math.max(...c.map(r => r.y1)) };
 }
-function locOffT(t, loc, th) {
+export function locOffT(t, loc, th) {
   const ct = computeType(t);
   th = th ?? ct.total;
   switch (loc) {
@@ -120,7 +158,7 @@ function wBasis(w) {
     u = L > 1e-9 ? mul(d, 1 / L) : P(1, 0);
   return { L, u, n: P(-u.y, u.x) };
 }
-function lineX(p, d, q, e) {
+export function lineX(p, d, q, e) {
   const den = d.x * e.y - d.y * e.x;
   if (Math.abs(den) < 1e-9) return null;
   const t = ((q.x - p.x) * e.y - (q.y - p.y) * e.x) / den;
@@ -129,7 +167,7 @@ function lineX(p, d, q, e) {
 const JTOL = 2;
 let JN = null,
   JNv = -1;
-function joinsAll() {
+export function joinsAll() {
   if (JN && JNv === documentState.docVer) return JN;
   JNv = documentState.docVer;
   JN = new Map();
@@ -333,12 +371,12 @@ function clipHP(poly, f) {
   }
   return out;
 }
-const clipX = (p, x0, x1) =>
+export const clipX = (p, x0, x1) =>
   clipHP(
     clipHP(p, q => q[0] - x0),
     q => x1 - q[0]
   );
-const clipY = (p, y0, y1) =>
+export const clipY = (p, y0, y1) =>
   clipHP(
     clipHP(p, q => q[1] - y0),
     q => y1 - q[1]
@@ -349,7 +387,7 @@ function xRangeAt(lp, y) {
   const xs = c.map(p => p[0]);
   return [Math.min(...xs), Math.max(...xs)];
 }
-function prismL(mb, poly, z0, z1, col, dy = 0) {
+export function prismL(mb, poly, z0, z1, col, dy = 0) {
   if (poly.length < 3 || z1 - z0 < 1e-6) return;
   const C_ = k => (typeof col === 'string' ? col : col[k]);
   let cx = 0,
@@ -398,7 +436,7 @@ function prismL(mb, poly, z0, z1, col, dy = 0) {
     mb.tri3(C_(k), [a[0], ay, z0], [b[0], by, z1], [a[0], ay, z1]);
   }
 }
-function wallPieces(wi, H) {
+export function wallPieces(wi, H) {
   const out = [];
   let x = -1e7;
   for (const op of wi.ops) {
@@ -412,7 +450,7 @@ function wallPieces(wi, H) {
   out.push({ x0: x, x1: 1e7, z0: 0, z1: H });
   return out;
 }
-function wallInfo(w, ghost) {
+export function wallInfo(w, ghost) {
   if (wcVer !== documentState.docVer) rebuildW();
   if (!ghost && wcache.has(w.id)) return wcache.get(w.id);
   const A = arcOf(w);
@@ -452,7 +490,7 @@ function wallInfo(w, ghost) {
 }
 
 /* ---------- keeping the location line when thickness changes ---------- */
-function syncWalls() {
+export function syncWalls() {
   const ws = S.ents.filter(e => e.type === 'wall');
   const moves = new Map();
   for (const e of ws) {
@@ -516,7 +554,7 @@ function syncWalls() {
 }
 
 /* ---------- door reinforcement ---------- */
-function doorMass(d) {
+export function doorMass(d) {
   if (d.mass > 0) return d.mass;
   return Math.round(Math.max(0.5, ((d.w - 80) * (d.h - 40)) / 1e6) * 14);
 }
@@ -527,7 +565,7 @@ function rfOf(d, t) {
 /* ---------- GKL wall: frame from the joined outline, junction studs, door reinforcement ---------- */
 /* ---------- openings & niches really cut the wall build-up ---------- */
 // rectangle minus holes → list of rectangles (wall-local x/z)
-function rectSub(r, holes) {
+export function rectSub(r, holes) {
   let out = [r];
   for (const h of holes) {
     const nx = [];
@@ -689,7 +727,7 @@ function wallOpeningNiches(w) {
   return out;
 }
 // holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face)
-function nicheBands(w, nich, y0, y1) {
+export function nicheBands(w, nich, y0, y1) {
   const h = w.th / 2,
     cuts = [y0, y1];
   for (const n of nich) {
@@ -702,7 +740,7 @@ function nicheBands(w, nich, y0, y1) {
   for (let k = 0; k + 1 < cuts.length; k++) if (cuts[k + 1] - cuts[k] > 0.2) out.push([cuts[k], cuts[k + 1]]);
   return out;
 }
-function nicheHoles(w, nich, y0, y1) {
+export function nicheHoles(w, nich, y0, y1) {
   const h = w.th / 2;
   return nich.filter(n => {
     const sk = n.skip || 0;
@@ -711,7 +749,7 @@ function nicheHoles(w, nich, y0, y1) {
     return Math.min(b, y1) - Math.max(a, y0) > 0.5;
   });
 }
-function gklWall(w) {
+export function gklWall(w) {
   const t = typeOf(w);
   if (!isFramedType(t)) return null;
   if (gklSheetsState.gkVer !== documentState.docVer) {
@@ -1058,7 +1096,7 @@ function bandXZ(pts, d) {
   });
   return [...pts, ...outer.reverse()];
 }
-function gklFrame3D(w, exp = 0) {
+export function gklFrame3D(w, exp = 0) {
   // a curved wall: the frame is not modelled (bent studs and runners on site)
   if (arcOf(w)) return null;
   const G = gklWall(w);
@@ -1250,7 +1288,7 @@ function gklFrame3D(w, exp = 0) {
   return meshGroup(mb.meshes(), { edges: true });
 }
 /* plan: studs as real C-sections, timber / UA at door openings, junction studs */
-function drawStudsPlan(w) {
+export function drawStudsPlan(w) {
   const G = gklWall(w);
   if (!G || !G.hasFrame) return;
   const wi = wallInfo(w);
@@ -1360,7 +1398,7 @@ function drawStudsPlan(w) {
   ctx.restore();
 }
 
-function opInfo(o) {
+export function opInfo(o) {
   const w = byId(o.host);
   if (!w || w.type !== 'wall') return null;
   const wi = wallInfo(w);
@@ -1382,7 +1420,7 @@ function opInfo(o) {
 }
 
 /** All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches. */
-function wallNiches(w) {
+export function wallNiches(w) {
   return [...wallOpeningNiches(w), ...hatchWallNiches(w), ...userNiches(w)];
 }
 /** Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay). */
@@ -1406,7 +1444,7 @@ function userNiches(w) {
   }
   return out;
 }
-function wallFrame(w) {
+export function wallFrame(w) {
   const wi = wallInfo(w);
   const o = w.a,
     u = wi.u,

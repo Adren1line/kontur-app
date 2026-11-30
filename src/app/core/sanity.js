@@ -6,19 +6,19 @@
  * Used by the command line, the properties panel, the importers (DXF/IFC/JSON/catalog), the agent and restore() in core/history.js.
  */
 /** Largest |coordinate| in millimetres that may be entered or imported (10 km). */
-const COORD_MAX = 1e7;
+export const COORD_MAX = 1e7;
 /** Largest |size| (thickness, width, height, radius…) in millimetres that a field of the properties panel accepts by default. */
-const SIZE_MAX = 1e6;
+export const SIZE_MAX = 1e6;
 /** Largest |number| of a loaded element that is not a point: ids, colours and counters stay far below it. */
 const LOAD_MAX = 1e9;
 
 /** True for a finite number with |v| <= max. */
-const numSane = (v, max = COORD_MAX) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= max;
+export const numSane = (v, max = COORD_MAX) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= max;
 /** True for a point {x, y} whose coordinates are finite and within COORD_MAX. */
-const ptSane = p => !!p && typeof p === 'object' && numSane(p.x) && numSane(p.y);
+export const ptSane = p => !!p && typeof p === 'object' && numSane(p.x) && numSane(p.y);
 
 /** Why an element of a loaded project cannot be used (null when it can): a non-number or out-of-range coordinate, NaN/Infinity, a missing id/type. */
-function entBad(e) {
+export function entBad(e) {
   if (!e || typeof e !== 'object' || Array.isArray(e)) return 'не объект';
   if (typeof e.type !== 'string' || !e.type) return 'нет типа';
   if (!numSane(e.id, LOAD_MAX)) return 'нет номера';
@@ -55,7 +55,7 @@ function entBad(e) {
 }
 
 /** Checks the form of a parsed project ({ents, layers, …}); returns a message in Russian or null when it is fit to be loaded. */
-function docShapeError(o) {
+export function docShapeError(o) {
   if (!o || typeof o !== 'object' || Array.isArray(o)) return 'Это не проект Контура: нет данных проекта';
   if (!Array.isArray(o.ents)) return 'Неверный проект: список элементов («ents») должен быть массивом';
   for (let i = 0; i < o.ents.length; i++) {
@@ -79,7 +79,7 @@ function docShapeError(o) {
 }
 
 /** Removes from o.ents the elements entBad() rejects; returns [{id, type, why}] of the removed ones (o.nextId is repaired when it is missing). */
-function quarantineEnts(o) {
+export function quarantineEnts(o) {
   const out = [];
   o.ents = o.ents.filter(e => {
     const why = entBad(e);

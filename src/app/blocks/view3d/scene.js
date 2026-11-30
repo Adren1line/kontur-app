@@ -1,3 +1,18 @@
+import { byId } from '../building/walls/walls.js';
+import { commandsState, wantsPoint } from '../commands/commands.js';
+import { zoom3 } from '../commands/element-commands.js';
+import { cur, dirty } from '../view2d/render.js';
+import { hit3, key3, pick3, render3Main } from './build.js';
+import { cutLabels, topLabels } from './cutaway.js';
+import { clear3pick, gen3Click, gen3Move } from './placing.js';
+import { tqWatch } from './quality.js';
+import { S, documentState, uiHooks } from '../../core/document.js';
+import { $, HAS3 } from '../../core/env.js';
+import { P } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { showCtx } from '../../ui/context-menu.js';
+import { pad3, wheelIsPad } from '../../ui/responsive.js';
+
 /**
  * view3d/scene.js
  *
@@ -18,7 +33,7 @@
 
 
 /* 3D */
-const V3 = {
+export const V3 = {
   inited: false,
   objs: new Map(),
   geo: new Map(),
@@ -28,13 +43,13 @@ const V3 = {
   need: false
 };
 /** Mutable state of this module that other modules read or change. */
-const sceneState = {
+export const sceneState = {
   /** build raw meshes instead of THREE objects (sheets) */
   raw: false,
   viewMode: 'plan'
 };
-const is3D = () => sceneState.viewMode === '3d' || sceneState.viewMode === 'split';
-const MATC = {
+export const is3D = () => sceneState.viewMode === '3d' || sceneState.viewMode === 'split';
+export const MATC = {
   wall: '#e8e4dc',
   slab: '#b9b4ab',
   frame: '#e3e0da',
@@ -42,7 +57,7 @@ const MATC = {
   glass: '#a9d6ef',
   winframe: '#eceff2'
 };
-function matFor(rgb, op = 1) {
+export function matFor(rgb, op = 1) {
   const k = rgb.map(v => v.toFixed(3)).join(',') + '|' + op;
   if (V3.mats.has(k)) return V3.mats.get(k);
   const c = new THREE.Color().setRGB(rgb[0], rgb[1], rgb[2]).convertSRGBToLinear();
@@ -66,13 +81,13 @@ function matFor(rgb, op = 1) {
   V3.mats.set(k, m);
   return m;
 }
-const edgeMat = () =>
+export const edgeMat = () =>
   V3.edgeMat || (V3.edgeMat = new THREE.LineBasicMaterial({ color: 0x22262b, transparent: true, opacity: 0.55 }));
 // smooth vertex normals for ceramics: averages faces sharing a position, keeps creases sharper than ~56°
 /* Vertices of a triangle soup grouped by position (rounded to 0.1 mm): gid[v] = group of vertex v, n = groups.
    An open-addressing table on integer coordinates — the string keys of the first version took 3.5 s on the test
    house when entering 3D. */
-function vertGroups(pos) {
+export function vertGroups(pos) {
   const nV = (pos.length / 3) | 0,
     gid = new Int32Array(nV),
     qx = new Int32Array(nV),
@@ -107,7 +122,7 @@ function vertGroups(pos) {
   }
   return { gid, n };
 }
-function faceNormals(pos) {
+export function faceNormals(pos) {
   const nT = (pos.length / 9) | 0,
     fn = new Float32Array(nT * 3);
   for (let t = 0; t < nT; t++) {
@@ -129,7 +144,7 @@ function faceNormals(pos) {
   return fn;
 }
 /** Smooth normals of a triangle soup: faces meeting at a vertex within ~57° are averaged (either winding). */
-function smoothNormals(pos, minDot = 0.55) {
+export function smoothNormals(pos, minDot = 0.55) {
   const nT = (pos.length / 9) | 0,
     nV = nT * 3,
     fn = faceNormals(pos);
@@ -253,13 +268,13 @@ function rawGroup(meshes) {
 const LOD_NEAR = 4200;
 const lodBox = new WeakMap();
 /** False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden). */
-function lodOk(o) {
+export function lodOk(o) {
   const L = o.userData && o.userData.lod;
   if (!L || !o.parent || o.parent.userData.lodNear == null) return true;
   return (L === 'n') === !!o.parent.userData.lodNear;
 }
 /** Shows the near or the far parts of every object by its distance to the camera. */
-function lodApply() {
+export function lodApply() {
   if (!V3.inited || !V3.objs) return;
   const cp = V3.cam.position;
   for (const [, o] of V3.objs) {
@@ -317,7 +332,7 @@ function lazyApply(gg, cp) {
  * Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the
  * radius of the piece. Nothing in the test / export mode (no camera there).
  */
-function lazyPart(g, gen, c, r, rgb, tag) {
+export function lazyPart(g, gen, c, r, rgb, tag) {
   if (sceneState.raw || !g || typeof g.add !== 'function' || !THREE.Mesh) return;
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), matFor(rgb, 1));
   mesh.userData.lz = { gen, c, r };
@@ -334,11 +349,11 @@ function lazyPart(g, gen, c, r, rgb, tag) {
  * Adds the result of meshGroup to a THREE group. The software 3D (sceneState.raw) gets plain raw groups, which a THREE
  * group cannot hold: they are carried in userData.rawKids and picked up by soft3d.
  */
-function groupAddMesh(g, child) {
+export function groupAddMesh(g, child) {
   if (child && child.isRaw) (g.userData.rawKids || (g.userData.rawKids = [])).push(child);
   else g.add(child);
 }
-function meshGroup(meshes, opts = {}) {
+export function meshGroup(meshes, opts = {}) {
   if (sceneState.raw) return rawGroup(meshes);
   const g = new THREE.Group();
   for (const m of meshes) {
@@ -379,7 +394,7 @@ function meshGroup(meshes, opts = {}) {
   }
   return g;
 }
-function init3D() {
+export function init3D() {
   if (V3.inited) return true;
   if (!HAS3() || !THREE.OrbitControls) {
     $('#v3msg').textContent = '3D-библиотека не загрузилась. Обновите страницу.';
@@ -581,7 +596,7 @@ function init3D() {
   });
   return true;
 }
-function req3() {
+export function req3() {
   if (V3.need) return;
   V3.need = true;
   requestAnimationFrame(() => {
@@ -596,7 +611,7 @@ function req3() {
     }
   });
 }
-function cats3() {
+export function cats3() {
   const c = Object.assign({}, (S.x && S.x.cats3) || {});
   const e = S.x && S.x.clip != null ? byId(S.x.clip) : null;
   if (e && e.vw && e.vw.cats) Object.assign(c, e.vw.cats);

@@ -1,3 +1,18 @@
+import { computeType, defFin, findOrMakeType } from '../building/walls/wall-types.js';
+import { mkWall } from '../commands/commands.js';
+import { addEntNoUndo } from '../drafting/modify.js';
+import { aciHex, cadEntPts, cadLayer, cadNew, cadUnescape } from './cad-doc.js';
+import { cadSink, dwgRead, dwgToCad, xformSink } from './dwg-read.js';
+import { INSUNITS_MM, arcFromBulge, dxfDecode, readDXF } from './dxf-read.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { P, add, cross, dot, len, mul, sub } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { layersPush } from '../../core/model-api.js';
+import { query } from '../../core/query.js';
+import { COORD_MAX, entBad } from '../../core/sanity.js';
+
 /**
  * io/cad-import.js
  *
@@ -425,7 +440,7 @@ function ldbToXe(db) {
 }
 
 /** File bytes (DWG or DXF) → CAD document. Reports how it was read in .via. */
-async function cadFromFile(name, bytes) {
+export async function cadFromFile(name, bytes) {
   const u = new Uint8Array(bytes);
   const isDwg = u[0] === 0x41 && u[1] === 0x43 && u[2] === 0x31;
   if (!isDwg) {
@@ -458,7 +473,7 @@ async function cadFromFile(name, bytes) {
   cad.via = `DWG ${DWG_VERS[ver] || ver} (LibreDWG)`;
   return cad;
 }
-const DWG_VERS = {
+export const DWG_VERS = {
   AC1012: 'R13',
   AC1014: 'R14',
   AC1015: '2000',
@@ -469,7 +484,7 @@ const DWG_VERS = {
   AC1032: '2018'
 };
 /** CAD document scaled about the origin (units conversion). */
-function scaleCad(cad, k) {
+export function scaleCad(cad, k) {
   const c2 = cadNew();
   for (const L of cad.layers.values()) cadLayer(c2, L.name, L);
   const X = xformSink(cadSink(c2), [0, 0, 0], [k, k, k], 0, [0, 0, 0], '0');
@@ -492,7 +507,7 @@ function scaleCad(cad, k) {
  * Puts a CAD document on the plan. opt: { prefix (layer name prefix), move ('keep' | 'origin' | 'view') }.
  * Returns { n, layers, shift }.
  */
-function cadToPlan(cad, opt = {}) {
+export function cadToPlan(cad, opt = {}) {
   const prefix = opt.prefix ?? 'DWG · ';
   // extents of the drawing without stray points far beyond the plan (one point at 1e15 must not move everything else away)
   const E = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
@@ -654,7 +669,7 @@ function wallsFromLines(ents) {
 }
 
 /** Command «Стены по линиям»: the selected lines of an imported plan become walls of the matching thickness. */
-function wallsFromSelection() {
+export function wallsFromSelection() {
   const sel = query(['line', 'pline'], e => S.sel.has(e.id));
   if (!sel.length) return log('Выделите линии стен импортированного плана (рамкой), затем повторите', true);
   const W = wallsFromLines(sel);

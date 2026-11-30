@@ -1,3 +1,38 @@
+import { loadCheck } from './reinforcement.js';
+import { gbOps } from './revision-hatches.js';
+import { SH_T, SH_W, pack1D, packSheets, sheetLen, studStock, surfPieces } from '../walls/gkl-sheets.js';
+import { SHEETS } from '../walls/wall-types.js';
+import { wallInfo } from '../walls/walls.js';
+import { hex2rgb } from '../../catalog/assets.js';
+import { esc } from '../../uikit/dom.js';
+import { cR, openGroups, xGroups } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { hexA, pathPoly, seg } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { V3, edgeMat, groupAddMesh, matFor, meshGroup } from '../../view3d/scene.js';
+import { S, ensureLayer, view } from '../../../core/document.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { TFONT, ctx } from '../../../core/env.js';
+import {
+  P,
+  add,
+  dist,
+  dot,
+  fmt,
+  inPoly,
+  mid,
+  mul,
+  nrm,
+  polyArea,
+  polyCentroid,
+  segPt,
+  sub,
+} from '../../../core/geom.js';
+import { changed, pushUndo } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+import { entsPush, newId, selSet } from '../../../core/model-api.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/structure/gkl-bodies.js
  *
@@ -28,7 +63,7 @@ const GB_MOUNT = {
   ceil: 'Подвешен к перекрытию',
   hung: 'На стене и к перекрытию'
 };
-function gbodyCalc(e) {
+export function gbodyCalc(e) {
   const pts = e.pts,
     h = e.z1 - e.z0,
     n = pts.length,

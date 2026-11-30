@@ -1,3 +1,14 @@
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { libModel, libModelPut, libModelsOf } from '../catalog/model-lib.js';
+import { FIXK } from './fixtures.js';
+import { bendPlan } from './pipe-bend.js';
+import { pwRuns } from './pipe-inwall.js';
+import { pipeTeesOf } from './pipe-network.js';
+import { PSYS, pipeZ, pkind, plib, portAt } from './pipes.js';
+import { LP } from '../routing/engineering-data.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { dist, dot, sub } from '../../core/geom.js';
+
 /**
  * blocks/plumbing/pipe-fit
  *
@@ -47,16 +58,16 @@ function fitIndex() {
   return by;
 }
 /** Record of a fitting by kind and a test of its meta (or null). */
-const fitFind = (kind, test) => (fitIndex()[kind] || []).find(test) || null;
+export const fitFind = (kind, test) => (fitIndex()[kind] || []).find(test) || null;
 /** The sleeve record for a pipe of material mat and diameter d (or null). */
-const fitSleeve = (mat, d) => fitFind('sleeve', m => m.meta.mat === FIT_SLEEVE[mat] && m.meta.d[0] === d);
+export const fitSleeve = (mat, d) => fitFind('sleeve', m => m.meta.mat === FIT_SLEEVE[mat] && m.meta.d[0] === d);
 /** Pipe port data (ports of the record merged with meta.pipe: stop). */
 const fitPipePort = (m, id) => (m.meta.pipe || []).find(p => p.id === id);
 /** Port of a fitting record by id (a, b, c, open). */
-const fitPort = (m, id) => m.ports.find(p => p.id === id);
+export const fitPort = (m, id) => m.ports.find(p => p.id === id);
 
 /** Can this pipe carry the TECE fittings: a water pipe of PE-Xc (PEX) / metal-plastic, 16, 20 or 25. */
-function fitEligible(e) {
+export function fitEligible(e) {
   return (
     e.type === 'pipe' &&
     e.pts &&
@@ -76,7 +87,7 @@ function fitBasis(a, b) {
   return [x, y, fvX(x, y)];
 }
 /** Map of the model point to the world: the model vectors (a1, a2) go to the world vectors (w1, w2), the model point c to P. */
-function fitXf(P, c, a1, a2, w1, w2) {
+export function fitXf(P, c, a1, a2, w1, w2) {
   const E = fitBasis(a1, a2),
     F = fitBasis(w1, w2);
   return (x, y, z) => {
@@ -139,7 +150,7 @@ function fitPortSite(en, q) {
 /** The plan point of an end of the pipe at the port q: the point of the pipe (not of the port), with the height z. */
 const fitPlanPt = (e, i, z) => ({ x: e.pts[i].x, y: e.pts[i].y, z });
 /** The text of the specification row of a fitting record. */
-const fitRow = m => ({ key: 'tece' + m.art, name: `TECE ${m.art} ${m.name}` });
+export const fitRow = m => ({ key: 'tece' + m.art, name: `TECE ${m.art} ${m.name}` });
 
 let fitMemo = { ver: -1, S: null };
 /**
@@ -474,7 +485,7 @@ function fitPortElbow(en, q, qd, sleeveFor) {
  * A pipe that has no TECE fittings (PPR, a steel pipe, Ø32 …) and comes at 90° to the direction of a fixture port: { P (the end), toFix (unit vector to the fixture), thr ('1/2' / '3/4'), d }
  * or null. The generator draws a parametric PPR elbow with the inner thread there, the specification names it.
  */
-function fitPortStub(e, i) {
+export function fitPortStub(e, i) {
   if (fitEligible(e) || pkind(e) !== 'water' || !e.pts || e.pts.length < 2) return null;
   const k = i === 0 ? 0 : 1;
   let en = fitEnds(e)[k];
@@ -499,7 +510,7 @@ function fitPortStub(e, i) {
  * The pipe goes along the inlet (straight) or at a slant, or the library has no wall elbow for the size; a pipe that only stands under the inlet in the plan is lifted
  * to it (fitLiftEnd) and gets the elbow, so there is no remark.
  */
-function fitPortIssues(e) {
+export function fitPortIssues(e) {
   const out = [];
   if (!e.pts || e.pts.length < 2 || pkind(e) !== 'water') return out;
   const g = (PSYS[e.sys] || {}).g;
@@ -523,7 +534,7 @@ function fitPortIssues(e) {
   return out;
 }
 /** Part of the 3D key of a pipe: the PPR elbows at its ends (see fitPortStub). */
-const fitStubKey = e =>
+export const fitStubKey = e =>
   [0, 1].map(i => {
     const s = fitPortStub(e, i);
     return s ? [s.thr, ...s.P.map(Math.round)] : 0;
@@ -577,11 +588,11 @@ function fitTurns(e, sleeveFor) {
   return out;
 }
 /** True when the library has no elbow record for the pipe (models not available): an elbow planned there is not a defect of the route. */
-function fitNoElbowRec(e) {
+export function fitNoElbowRec(e) {
   return !fitFind('elbow', x => x.meta.d[0] === e.d && x.meta.d[1] === e.d);
 }
 /** The elbow job at the vertex i of the pipe (or null): the pipe turns there without a bend; checked against the current point q. */
-function fitTurnJob(e, i, q) {
+export function fitTurnJob(e, i, q) {
   if (e.turns === 'bend' || !fitEligible(e)) return null;
   if (e.turns === 'auto') {
     const pl = bendPlan(e),
@@ -640,25 +651,25 @@ function fitBends(e, turned) {
 }
 
 /** The job of the site that starts at the pipe end i (or null): the pipe does not count the generic fitting there. */
-function fitEndJob(e, i) {
+export function fitEndJob(e, i) {
   if (!fitEligible(e)) return null;
   const s = fitSites().get(e.id);
   return s ? s.endJob[i === 0 ? 0 : 1] : null;
 }
 /** Specification rows { key, name } of the jobs that the pipe owns (every fitting is counted once, by its owner). */
-function fitOwnedRows(e) {
+export function fitOwnedRows(e) {
   if (!fitEligible(e)) return [];
   const s = fitSites().get(e.id);
   return s ? s.own.flatMap(j => j.rows) : [];
 }
 /** Number of the jobs on the pipe and their loaded states: part of the 3D key of the pipe. */
-function fitKey(e) {
+export function fitKey(e) {
   if (!fitEligible(e)) return null;
   const s = fitSites().get(e.id);
   return s ? s.jobs.map(j => [j.m.id, fitReady(j), Math.round(j.P[0]), Math.round(j.P[1]), Math.round(j.P[2])]) : null;
 }
 /** All models of the job are loaded (the request of loading is started for the missing ones). */
-function fitReady(j) {
+export function fitReady(j) {
   let ok = true;
   for (const id of [j.m.id, ...j.sleeves.map(s => s.m.id)]) if (!libModel(id)) ok = false;
   return ok;
@@ -714,7 +725,7 @@ function fitCutPath(pts, t0, t1, cuts) {
  * Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when
  * the tee of the network is made by a model) }. Jobs whose files are not loaded are left out together with their trims.
  */
-function fitPlan(e, pts) {
+export function fitPlan(e, pts) {
   const none = { paths: [pts], put: () => {}, tee: () => false };
   if (!fitEligible(e)) return none;
   const s = fitSites().get(e.id);
@@ -748,7 +759,7 @@ function fitPlan(e, pts) {
   };
 }
 /** Wall elbow of a module with two outlets (TECEprofil module): the mounting plate and the elbows, true when drawn. */
-function fitModuleOutlets(mb, xs, y, z) {
+export function fitModuleOutlets(mb, xs, y, z) {
   const me = fitFind('walle', x => x.meta.d[0] === 16 && x.meta.thr === '1/2'),
     mp = fitFind('plate2', () => true);
   if (!me || !mp) return false;
@@ -766,7 +777,7 @@ function fitModuleOutlets(mb, xs, y, z) {
   return true;
 }
 /** Specification rows [key, name, q, u] of the module outlets (one plate, two elbows). */
-function fitModuleRows() {
+export function fitModuleRows() {
   const me = fitFind('walle', x => x.meta.d[0] === 16 && x.meta.thr === '1/2'),
     mp = fitFind('plate2', () => true);
   if (!me || !mp) return [];
@@ -776,7 +787,7 @@ function fitModuleRows() {
   ];
 }
 /** Readiness of the models of the module outlets (part of the 3D key of the module). */
-const fitModuleKey = () =>
+export const fitModuleKey = () =>
   [fitFind('walle', x => x.meta.d[0] === 16 && x.meta.thr === '1/2'), fitFind('plate2', () => true)].map(
     m => !!m && !!libModel(m.id)
   );
@@ -790,7 +801,7 @@ function fitTopRec(dw, top) {
  * The top of a floor water outlet (the pipe in the screed goes up to z): the straight TECE connector with the thread, standing on the
  * pipe with its press sleeve; mb.fixTop of a floor outlet calls it. Returns true when the models are loaded and drawn.
  */
-function fitFloorTop(mb, x, zTop, dw, top) {
+export function fitFloorTop(mb, x, zTop, dw, top) {
   const m = fitTopRec(dw, top),
     sm = fitSleeve('PE-Xc (PEX) сшитый полиэтилен', dw);
   if (!m || !sm) return false;
@@ -821,7 +832,7 @@ const fitFloorKey = (dw, top) => {
   return [!!m && !!libModel(m.id), !!sm && !!libModel(sm.id)];
 };
 /** Specification rows of a fixture where the TECE connectors of the library replace the generic ones (floor outlets); rows unchanged otherwise. */
-function fitFixRows(e, rows) {
+export function fitFixRows(e, rows) {
   if (e.kind !== 'floorout') return rows;
   const c = e.cfg || {},
     dw = +c.dw || 16,
@@ -830,7 +841,7 @@ function fitFixRows(e, rows) {
   return add ? [...rows.filter(r => !/^flw/.test(r[0])), ...add] : rows;
 }
 /** Part of the 3D key of a fixture: the loaded state of its library connectors. */
-function fitFixKey(e) {
+export function fitFixKey(e) {
   if (e.kind !== 'floorout') return 0;
   const c = e.cfg || {};
   return fitFloorKey(+c.dw || 16, c.top || 'f');

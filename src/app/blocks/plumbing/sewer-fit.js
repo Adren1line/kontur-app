@@ -1,3 +1,24 @@
+import {
+  V3d,
+  V3l,
+  V3m,
+  V3n,
+  V3s,
+  decompose,
+  elbowZ,
+  pipeEnds,
+  pipeModules,
+  pipeZ,
+  pkind,
+  plib,
+  portAt,
+} from './pipes.js';
+import { hexA, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { S, documentState, view, visible } from '../../core/document.js';
+import { D2R, ctx } from '../../core/env.js';
+import { P, dist, segPt } from '../../core/geom.js';
+
 /**
  * blocks/plumbing/sewer-fit
  *
@@ -14,7 +35,7 @@
 
 
 /** Colors of the sewer parts: the pipe (PP grey, about RAL 7037), the fittings, the sockets (a little darker). */
-const SF_COL = '#8f9396',
+export const SF_COL = '#8f9396',
   SF_FIT = '#868a8d',
   SF_SOCK = '#6e7275';
 
@@ -27,7 +48,7 @@ const SF_TOL = 3;
 /** Number with a decimal comma for names: 87.5 → «87,5». */
 const sfNum = a => String(a).replace('.', ',');
 /** Is e a sewer pipe handled by the standard fittings. */
-const sfitOn = e => !!e && e.type === 'pipe' && !!e.pts && e.pts.length > 1 && pkind(e) === 'sewer';
+export const sfitOn = e => !!e && e.type === 'pipe' && !!e.pts && e.pts.length > 1 && pkind(e) === 'sewer';
 /** Material tag for the names: ПП / ПП малошумный / ПВХ. */
 const sfTag = e => (e.mat === 'ПВХ' ? 'ПВХ' : e.mat === 'ПП малошумный' ? 'ПП малошумный' : 'ПП');
 /** Turn mode of a sewer pipe: 'x45' (two 45° bends, the default) or 'x87' (one 87.5° bend). */
@@ -35,17 +56,17 @@ const sfitTurnMode = e => (e.sturn === 'x87' ? 'x87' : 'x45');
 /** Length mode of a sewer pipe: 'std' (the stock lengths) or 'one' (one length, 3000, cut to size). */
 const sfitLenMode = e => (e.slen === 'one' ? 'one' : 'std');
 /** The name of a pipe row of the specification: «Труба ПП канализационная DN50×1000». */
-const sfitPipeName = (e, stock) => `Труба ${sfTag(e)} канализационная DN${e.d}×${stock}`;
+export const sfitPipeName = (e, stock) => `Труба ${sfTag(e)} канализационная DN${e.d}×${stock}`;
 /** The name of a cut row: «Обрезка из трубы ПП DN50×250». */
-const sfitCutName = (e, stock) => `Обрезка из трубы ${sfTag(e)} DN${e.d}×${stock}`;
+export const sfitCutName = (e, stock) => `Обрезка из трубы ${sfTag(e)} DN${e.d}×${stock}`;
 /** The name of an elbow row: «Отвод ПП DN50 45°». */
-const sfitElbowName = (e, a, d) => `Отвод ${sfTag(e)} DN${d || e.d} ${sfNum(a)}°`;
+export const sfitElbowName = (e, a, d) => `Отвод ${sfTag(e)} DN${d || e.d} ${sfNum(a)}°`;
 
 /**
  * Pieces of a run of length L: whole stock pipes and one cut one. one — only the longest length is used; stock — the lengths (default SEW_LEN).
  * Returns { pieces: [{ L, stock, cut, at }], joints: [position] }.
  */
-function sfitPieces(L, one, stock) {
+export function sfitPieces(L, one, stock) {
   const all = stock || SEW_LEN;
   const lens = one ? [all[0]] : all;
   const pieces = [],
@@ -103,13 +124,13 @@ function sfEndLeg(e, zs, i) {
 const sfAngOf = (u, v) => (Math.acos(Math.max(-1, Math.min(1, V3d(u, v)))) * 180) / Math.PI;
 
 /** Default length of the insert between two elbows of a bend, mm (a short one). */
-const sfitInsDef = (d, els) => Math.round(0.4 * Math.min(...els.map(a => elbowZ({ t: 'sock' }, d, a))));
+export const sfitInsDef = (d, els) => Math.round(0.4 * Math.min(...els.map(a => elbowZ({ t: 'sock' }, d, a))));
 /**
  * Geometry of a bend made of the elbows els (degrees) that turns the pipe by t degrees, with inserts ins mm between the elbows.
  * Planar frame: the incoming axis is +x, the corner point q is the origin. Returns { occ (what the bend takes of each leg, mm),
  * parts: [{ k: 'e', E (entry), V (corner), X (exit), wi, wo (unit directions), ang } | { k: 'i', A, B }] }.
  */
-function sfitChain(d, els, t, ins) {
+export function sfitChain(d, els, t, ins) {
   const sum = els.reduce((a, b) => a + b, 0) || 1;
   const as = els.map(a => (a * t) / sum);
   let th = 0;
@@ -187,9 +208,9 @@ function sfitInfo(e) {
   return m || { own: [], trims: new Map(), splits: [], touch: [] };
 }
 /** Cut of the pipe end i (0 or last) at its fitting, mm. */
-const sfitTrim = (e, i) => sfitInfo(e).trims.get(i) || 0;
+export const sfitTrim = (e, i) => sfitInfo(e).trims.get(i) || 0;
 /** Splits of the run of the segment k: [{ t (from the start of the segment), h }] sorted by t. */
-const sfitSplits = (e, k) =>
+export const sfitSplits = (e, k) =>
   sfitInfo(e)
     .splits.filter(s => s.k === k)
     .sort((a, b) => a.t - b.t);
@@ -462,7 +483,7 @@ function sfStubRows(e) {
   return out;
 }
 /** Specification rows { key, name } of the sites the pipe owns (every fitting is counted once, by its owner) and of the elbows at the outlets. */
-function sfitRows(e) {
+export function sfitRows(e) {
   if (!sfitOn(e)) return [];
   const out = [];
   for (const s of sfitInfo(e).own) for (const nm of s.rows) out.push({ key: 'sf:' + nm, name: nm });
@@ -470,7 +491,7 @@ function sfitRows(e) {
   return out;
 }
 /** Key of the 3D / plan cache part: the sites that touch the pipe, their kinds and places. */
-function sfitKey(e) {
+export function sfitKey(e) {
   if (!sfitOn(e)) return '';
   const I = sfitInfo(e);
   return (
@@ -486,7 +507,7 @@ function sfitKey(e) {
 }
 
 /** Checks of a sewer pipe by its sites: [{ lvl, msg, p }] (every site is reported by its owner). */
-function sfitChecks(e) {
+export function sfitChecks(e) {
   if (!sfitOn(e)) return [];
   const out = [];
   for (const s of sfitInfo(e).own) {
@@ -558,7 +579,7 @@ function sfNearS(pts, c) {
   return best;
 }
 /** The 3D paths of a sewer pipe cut at its fittings: the ends (sockets of the fittings) and the runs at the tees. */
-function sfitCutPaths(e, paths) {
+export function sfitCutPaths(e, paths) {
   if (!sfitOn(e)) return paths;
   const I = sfitInfo(e);
   const cn = sfitCorners(e);
@@ -634,7 +655,7 @@ function sfitCorners(e) {
   return out;
 }
 /** Draws the fittings owned by the pipe e into the mesh builder mb (fcol — the color of the fittings). */
-function sfitDraw3(e, mb, fcol) {
+export function sfitDraw3(e, mb, fcol) {
   if (!sfitOn(e)) return;
   for (const c of sfitCorners(e)) {
     try {
@@ -741,7 +762,7 @@ function sfitDrawSite3(mb, s, col) {
 /* ---------- plan outline ---------- */
 
 /** Draws the fittings owned by the pipe e on the plan as outlines (col — the color of the system, dark — the outline). */
-function sfitDrawPlan(e, col, dark) {
+export function sfitDrawPlan(e, col, dark) {
   if (!sfitOn(e)) return;
   const k = view.k;
   ctx.save();
@@ -865,7 +886,7 @@ function sfitDrawPlan(e, col, dark) {
  * The purchase list of the sewer pipes: how many whole stock pipes of every length to buy when the cut pieces are taken from the offcuts
  * of the others (a simple greedy packing, the longest piece first). Returns [{ key, name, q }] per material and DN.
  */
-function sfitPurchase(ents) {
+export function sfitPurchase(ents) {
   const groups = new Map();
   for (const e of ents) {
     if (!sfitOn(e)) continue;

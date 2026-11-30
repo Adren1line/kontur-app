@@ -1,3 +1,15 @@
+import { roomAt } from '../slabs/floors.js';
+import { rasterOutline } from '../slabs/plan-cutters.js';
+import { opInfo } from './walls.js';
+import { kw } from '../../commands/commands.js';
+import { defineTools } from '../../commands/tools.js';
+import { log } from '../../uikit/messages.js';
+import { drawEnt } from '../../view2d/render.js';
+import { S, uiHooks } from '../../../core/document.js';
+import { add, dist, inPoly, mid, mul, nrm, polyArea, sub } from '../../../core/geom.js';
+import { changed, pushUndo } from '../../../core/history.js';
+import { entsPush, entsSet, newId, selAdd, selClear } from '../../../core/model-api.js';
+
 /**
  * blocks/building/walls/zone-tools.js
  *

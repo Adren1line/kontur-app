@@ -1,3 +1,9 @@
+import { migrate } from '../../../app/migrate.js';
+import { boardsAll, frameMaxH, insAll, matRho, profsAll, registerLib } from '../build-catalog.js';
+import { S } from '../../../core/document.js';
+import { fmt } from '../../../core/geom.js';
+import { docDefaults } from '../../../core/history.js';
+
 /**
  * blocks/building/walls/wall-types.js
  *
@@ -10,7 +16,7 @@
 
 
 /* wall types: Knauf systems & layered walls */
-const SHEETS = {
+export const SHEETS = {
   ГКЛ: { n: 'ГКЛ (тип A)', col: '#d6d3cc' },
   ГКЛВ: { n: 'ГКЛВ влагостойкий (H2)', col: '#b9d4b2' },
   ГКЛО: { n: 'ГКЛО огнестойкий (DF)', col: '#e2bcb7' },
@@ -19,7 +25,7 @@ const SHEETS = {
 const FIRE = s => s === 'ГКЛО' || s === 'ГКЛВО';
 // Technical data: KNAUF technical sheet C11 (02/2025) — consumption per 1 m², Rw ranges, EI, mass;
 // max heights for С111 per profile from KNAUF tech card (step 600). Others: approximate (flagged).
-const KN = {
+export const KN = {
   С111: {
     n: 'С 111 · одинарный каркас, обшивка в 1 слой',
     kind: 'part',
@@ -96,7 +102,7 @@ const KN = {
   },
   С631: { n: 'С 631 · бескаркасная облицовка, лист на клей', kind: 'lin', ly: 1, profs: [0], gap: 10 }
 };
-const MATS = {
+export const MATS = {
   'Газобетон D500': { cls: 'aer', col: '#dedad2' },
   'Кирпич керамический': { cls: 'brick', col: '#b8735a' },
   'Кирпич силикатный': { cls: 'brick', col: '#dcd7cb' },
@@ -110,7 +116,7 @@ const MATS = {
   'Воздушный зазор': { cls: 'air', col: '#3a4048' },
   'Кладка (обобщённо)': { cls: 'block', col: '#c9c3b8' }
 };
-const RAL = [
+export const RAL = [
   ['RAL 9016', 'Транспортный белый', '#f1f0ea'],
   ['RAL 9010', 'Белый', '#f1ece1'],
   ['RAL 9003', 'Сигнальный белый', '#ecece7'],
@@ -130,16 +136,16 @@ const RAL = [
   ['RAL 8025', 'Бледно-коричневый', '#755c48'],
   ['RAL 9005', 'Чёрный', '#0e0e10']
 ];
-const FIN = {
+export const FIN = {
   paint: 'Покраска',
   wallpaper: 'Обои',
   tile: 'Плитка',
   plaster: 'Декор. штукатурка',
   none: 'Без отделки'
 };
-const defFin = () => ({ k: 'paint', ral: 'RAL 9016', col: '#f1f0ea' });
-const tcache = new Map();
-function computeType(t) {
+export const defFin = () => ({ k: 'paint', ral: 'RAL 9016', col: '#f1f0ea' });
+export const tcache = new Map();
+export function computeType(t) {
   if (!t) return { total: 200, layers: [{ m: 'Кладка (обобщённо)', th: 200, cls: 'block' }], info: {} };
   const key = JSON.stringify(t);
   const c = tcache.get(t.id);
@@ -205,7 +211,7 @@ function computeType(t) {
   tcache.set(t.id, { key, r });
   return r;
 }
-function knName(t) {
+export function knName(t) {
   const s = KN[t.sys];
   if (!s) return t.name || 'Стена';
   const pr = t.sys === 'С631' ? '' : t.sys === 'С623' ? 'ПП 60/27' : 'ПС ' + t.prof;
@@ -213,7 +219,7 @@ function knName(t) {
   const tot = computeType({ ...t, id: '__n' }).total;
   return `${t.sys.replace('С', 'С ')} · ${[pr, sh].filter(Boolean).join(' · ')} · ${fmt(tot)} мм`;
 }
-function defaultWallTypes() {
+export function defaultWallTypes() {
   const L = (id, name, layers) => ({ id, name, kind: 'layers', layers: layers.map(([m, th]) => ({ m, th })) });
   const K = (id, sys, prof, sa, sb, ins = true) => {
     const t = { id, kind: 'knauf', sys, prof, step: 600, sa, sb, ins, gap: KN[sys].gap, auto: true };
@@ -261,8 +267,8 @@ function defaultWallTypes() {
     K('wt_c631', 'С631', 0, 'ГКЛ', 'ГКЛ', false)
   ];
 }
-const typeOf = w => S.wtypes.find(t => t.id === w.wt) || null;
-function findOrMakeType(t) {
+export const typeOf = w => S.wtypes.find(t => t.id === w.wt) || null;
+export function findOrMakeType(t) {
   const sig = x => JSON.stringify({ ...x, id: 0, name: 0, auto: 0 });
   const f = S.wtypes.find(x => sig(x) === sig(t));
   if (f) return f;
@@ -352,7 +358,7 @@ function customLayers(t) {
   return { layers, info };
 }
 /** A custom type from a Knauf system type (to continue editing it freely). */
-function knaufToCustom(t) {
+export function knaufToCustom(t) {
   const ct = computeType(t);
   const bid = sh => ({ ГКЛ: 'gkl125', ГКЛВ: 'gklv125', ГКЛО: 'gklo125', ГКЛВО: 'gklvo125' })[sh] || 'gkl125';
   const pid = d => ({ 50: 'ps50', 65: 'ps65', 75: 'ps75', 100: 'ps100', 27: 'pp27' })[d] || 'ps75';
@@ -372,22 +378,22 @@ function knaufToCustom(t) {
   );
   return { kind: 'custom', name: t.name + ' (конструктор)', layers, dr: t.dr, drw: t.drw };
 }
-function coreOf(w) {
+export function coreOf(w) {
   const ct = computeType(typeOf(w));
   return ct.layers.reduce((a, l) => (l.th > a.th ? l : a), ct.layers[0] || { m: '', th: 0, cls: 'block' });
 }
 /** Framed (dry) construction: a Knauf system or a custom type with a frame layer. */
-const isFramedType = t =>
+export const isFramedType = t =>
   !!(t && (t.kind === 'knauf' || (t.kind === 'custom' && (t.layers || []).some(l => l.k === 'frame'))));
-const isKnauf = w => isFramedType(typeOf(w));
-const isRC = w => coreOf(w).cls === 'conc';
-function cavityOf(w) {
+export const isKnauf = w => isFramedType(typeOf(w));
+export const isRC = w => coreOf(w).cls === 'conc';
+export function cavityOf(w) {
   const t = typeOf(w);
   if (!isFramedType(t)) return 0;
   const ct = computeType(t);
   return ct.info.prof || 0;
 }
-function sheetLayers(w, side) {
+export function sheetLayers(w, side) {
   const t = typeOf(w);
   if (!isFramedType(t)) return 0;
   if (t.kind === 'custom') {

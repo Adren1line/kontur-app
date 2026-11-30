@@ -1,3 +1,41 @@
+import { libModelReady } from '../catalog/model-lib.js';
+import { skinPut } from '../catalog/skins.js';
+import { placeOnWall } from '../commands/commands.js';
+import { mfCabOf } from './manifold.js';
+import { fixModelKey } from './mixers.js';
+import { fitFixKey, fitFixRows, fitFloorTop } from './pipe-fit.js';
+import { PSYS, portsOf } from './pipes.js';
+import { PLUMB_CATS, plumbCat } from './plumb-cat.js';
+import {
+  PCHR,
+  PDARK,
+  angleValve,
+  bottleTrap,
+  deckMixer,
+  gofra,
+  handShowerSet,
+  plathe,
+  rainHead,
+  showerPanel,
+  wallMixer,
+} from './plumb-parts.js';
+import { floorOf, instGeo, instOf, panOf } from './sanitary-lib.js';
+import { LP, xfLocal } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, view } from '../../core/document.js';
+import { closedSegs } from '../../core/entity-geometry.js';
+import { TAU, ctx } from '../../core/env.js';
+import { convexHull, dist, fmt, inPoly } from '../../core/geom.js';
+import { sanLoft, seRing } from '../../core/loft.js';
+import { MB } from '../../core/mesh.js';
+import { angleId, profileId, profileReady, profileRowPut } from '../../core/profile.js';
+import { slabCut } from '../../core/solids.js';
+import { NV, XT } from '../../core/xt.js';
+
 /**
  * blocks/plumbing/fixtures
  *
@@ -27,19 +65,19 @@
 
 
 /* ---------- plumbing fixtures with connection ports ---------- */
-const CER = '#f3f4f6',
+export const CER = '#f3f4f6',
   CHR = '#c7ccd2',
   STEELF = '#7b838c';
 /** Extra groups of the fixture panel (functions e → [title, text, html] or null) and handlers of the panel buttons (e, action, el, button → true when handled): registered by files of the block. */
-const FIX_INFO = [];
-const FIX_ACT = [];
+export const FIX_INFO = [];
+export const FIX_ACT = [];
 /**
  * The direction of a water port by fixture kind (docs/MODELS.md, «Вывод воды со стены»): kind → (port, fixture) → local unit vector or null. It is the way a pipe leaves the port,
  * away from the fixture: a port on the wall face (y = 0) of an appliance that stands at the wall — into the wall (0, −1, 0); the inlets at the bottom of a heater — down. The pipe that comes
  * to such a port at 90° gets an elbow (pipe-fit.js, fitPortElbow); a port with an explicit `dir` in K.ports keeps it.
  */
 const wallDir = q => (Math.abs(q.y) < 1 ? [0, -1, 0] : null);
-const FIX_PORT_DIR = {
+export const FIX_PORT_DIR = {
   wcfloor: wallDir,
   sink: wallDir,
   ksink: wallDir,
@@ -53,7 +91,7 @@ const FIX_PORT_DIR = {
   boiler: () => [0, 0, -1],
   wheater: () => [0, 0, -1]
 };
-const FIXK = {
+export const FIXK = {
   wcinst: {
     n: 'Инсталляция + унитаз подвесной',
     cat: 1,
@@ -1019,10 +1057,10 @@ const FIXK = {
   }
 };
 
-function fixScreed(f) {
+export function fixScreed(f) {
   return f.cfg && f.cfg.screed > 0 ? f.cfg.screed : S.x.screed || 0;
 }
-function fixHull(e) {
+export function fixHull(e) {
   const K = FIXK[e.kind];
   if (!K) return [];
   const pts = [];

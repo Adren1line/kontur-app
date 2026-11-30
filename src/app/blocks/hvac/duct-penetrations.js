@@ -1,3 +1,10 @@
+import { computeType, typeOf } from '../building/walls/wall-types.js';
+import { opInfo, wallInfo } from '../building/walls/walls.js';
+import { ductPath3 } from './air-units.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { P, dist, inPoly, segSeg } from '../../core/geom.js';
+import { query, queryAny } from '../../core/query.js';
+
 /**
  * blocks/hvac/duct-penetrations
  *
@@ -17,7 +24,7 @@
 
 const PEN_GAP = 20;
 /** How a wall is passed: 'frame' (a framed wall or construction), 'core' (block / monolithic), 'other'. */
-function wallPassKind(w) {
+export function wallPassKind(w) {
   const t = typeOf(w);
   if (!t) return 'core';
   const C = computeType(t);
@@ -37,7 +44,7 @@ function wallMatName(w) {
 const PEN_MEMO = new WeakMap();
 /** Crossings of duct e with the walls: [{ w, p, z, kind, round, D | W×H (hole), depth, foamL }]. Memoised per
  * document version and the duct's own geometry (the plan draws the holes every frame). */
-function ductWallCrossings(e) {
+export function ductWallCrossings(e) {
   const k = documentState.docVer + JSON.stringify([e.pts, e.z, e.d, e.w, e.hh, e.ins, e.shape, e.flex, e.from, e.to]);
   const m = PEN_MEMO.get(e);
   if (m && m.k === k) return m.r;
@@ -108,7 +115,7 @@ function ductWallCrossings0(e) {
   return out;
 }
 /** Specification rows of the passes of duct e: [{ k, name, u, q }]. */
-function penetrationRows(e) {
+export function penetrationRows(e) {
   const rows = [];
   const add = (k, name, q, u = 'шт') => {
     const r = rows.find(x => x.k === k);
@@ -137,7 +144,7 @@ function penetrationRows(e) {
   return rows;
 }
 /** 3D of the passes: the foam ring in the wall and, in a framed wall, the profile frame. mb in world coords. */
-function penetrationMesh(mb, e) {
+export function penetrationMesh(mb, e) {
   for (const c of ductWallCrossings(e)) {
     // only inside the wall: from face to face along the duct (a skew crossing is longer than the thickness)
     const nw = wallInfo(c.w).n;

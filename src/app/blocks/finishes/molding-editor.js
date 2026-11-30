@@ -1,3 +1,25 @@
+import { byId, wallInfo } from '../building/walls/walls.js';
+import {
+  ML_CE,
+  ML_CORNER,
+  ML_DECOR,
+  ML_DECOR_SZ,
+  mlArc3,
+  mlChains,
+  mlFramePath,
+  mlFrames,
+  mlLayout,
+  mlProf,
+  mlSpline,
+} from './moldings.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { S } from '../../core/document.js';
+import { $ } from '../../core/env.js';
+import { add, mul } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+
 /**
  * blocks/finishes/molding-editor
  *
@@ -278,7 +300,7 @@ const MLE = {
 };
 const MLE_TOOLS = { sel: 'Выбор', f: 'Рамка', l: 'Линия', a: 'Дуга', s: 'Сплайн', o: 'Декор', d: 'Размер' };
 
-function openMoldingEditor(e) {
+export function openMoldingEditor(e) {
   const F = mleFace(e);
   if (!F) return log('Молдинг не на стене', true);
   MLE.e = e;
@@ -1063,7 +1085,7 @@ function mleSelPanel() {
  * Dimensions of a molding for a 3D view on a sheet (an elevation): the chains of offsets and the molding's own
  * dimensions, as 3D dimensions (sheet-render dim3Geo): {a, b, pl, m, off, ml}.
  */
-function mlSheetDims(e) {
+export function mlSheetDims(e) {
   const F = mleFace(e);
   if (!F) return [];
   const items = mleItems(e, F);
@@ -1116,7 +1138,7 @@ function mlSheetDims(e) {
   return out;
 }
 /** Does a molding face the view direction f (looking along f)? */
-function mlFacing(e, f) {
+export function mlFacing(e, f) {
   const F = mleFace(e);
   if (!F) return false;
   const n = mul(F.wi.n, F.side);

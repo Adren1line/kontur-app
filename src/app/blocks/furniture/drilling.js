@@ -1,3 +1,5 @@
+import { hingesFor } from './cabinets.js';
+
 /**
  * blocks/furniture/drilling
  *
@@ -15,12 +17,12 @@
 
 
 /** Connection systems of the carcass. */
-var DR_JOIN = {
+export var DR_JOIN = {
   conf: 'Конфирмат 7×50 (+ заглушки)',
   minifix: 'Эксцентрик Minifix 15 + шток + шкант 8×30'
 };
 /** Kinds of holes: label and colour on the drawings. */
-var DR_K = {
+export var DR_K = {
   conf: ['Конфирмат: пласть Ø7 насквозь / торец Ø5', '#111'],
   cam: ['Эксцентрик Ø15', '#7b3fb5'],
   bolt: ['Шток эксцентрика: пласть Ø5 / торец Ø8', '#7b3fb5'],
@@ -80,7 +82,7 @@ const isCarcass = p =>
  * Drilling of one unit. opts: { join: 'conf' | 'minifix', handle, hSize, wallUnit }.
  * Adds p.holes to the parts (a joint hole of the butting part carries mn — the name of the part it rests on) and returns the counts { conf, cam, dowel, pin, cups, plates, run, hdlScrews, halfOverlay }.
  */
-function drillUnit(U, opts = {}) {
+export function drillUnit(U, opts = {}) {
   const join = opts.join === 'minifix' ? 'minifix' : 'conf';
   const parts = U.parts.filter(p => p.box);
   const G = new Map();
@@ -315,14 +317,14 @@ function drillUnit(U, opts = {}) {
   return N;
 }
 /** Signature of the drilling of a part (identical parts share a position only with identical holes). */
-function drSig(p) {
+export function drSig(p) {
   return (p.holes || [])
     .map(h => [h.k, h.f, h.e || '', Math.round(h.x), Math.round(h.y), h.d].join(':'))
     .sort()
     .join(';');
 }
 /** Hardware rows from the drilling counts: [name, qty, unit]. */
-function drHardware(N, join) {
+export function drHardware(N, join) {
   const out = [];
   const add_ = (n, q, u = 'шт') => {
     if (q > 0) out.push([n, q, u]);
@@ -341,7 +343,7 @@ function drHardware(N, join) {
   return out;
 }
 /** The drilling of all parts as CSV (one line per hole) for the machine operator. */
-function drCSV(M) {
+export function drCSV(M) {
   const L = ['Поз.;Деталь;L;W;t;Пласть;Торец;X;Y;Ø;Глубина;Насквозь;Назначение'];
   for (const p of M.P) {
     const hs = (p.ex && p.ex.holes) || [];

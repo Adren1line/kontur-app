@@ -20,11 +20,11 @@ const AF_KE = { galv: 0.1, pvc: 0.05, flex: 2 };
  * ceiling ≤ 5, a round main 3–4, branches ≤ 3, feeds to grilles 2–2.5 (bedrooms 2), the face of a grille in the room
  * 1.5–2 (bedrooms 1.5). The project norms (vMain, vLeaf, vBed) override the round main and the feeds.
  */
-const AF_VREC = { mainRect: 5, mainRound: 4, branch: 3, feed: 2.5, feedBed: 2, grille: 2, grilleBed: 1.5 };
+export const AF_VREC = { mainRect: 5, mainRound: 4, branch: 3, feed: 2.5, feedBed: 2, grille: 2, grilleBed: 1.5 };
 /** Standard round sections Ø, mm. */
-const AF_RND = [100, 125, 160, 200, 250, 315, 355, 400, 450, 500, 560, 630, 710, 800];
+export const AF_RND = [100, 125, 160, 200, 250, 315, 355, 400, 450, 500, 560, 630, 710, 800];
 /** Standard rectangular sections [W, H], mm (by growing area). */
-const AF_RECT = [
+export const AF_RECT = [
   [100, 50],
   [150, 100],
   [200, 100],
@@ -43,13 +43,13 @@ const AF_RECT = [
 ];
 
 /** Area of a round or rectangular section, m² (shape 'rect' — w × hh, else Ø d). */
-const afArea = e => (e.shape === 'rect' ? (e.w * e.hh) / 1e6 : (Math.PI * e.d * e.d) / 4e6);
+export const afArea = e => (e.shape === 'rect' ? (e.w * e.hh) / 1e6 : (Math.PI * e.d * e.d) / 4e6);
 /** Equivalent (hydraulic) diameter, m: 2AB/(A+B) for a rectangle, Ø for a circle. */
 const afDeq = e => (e.shape === 'rect' ? (2 * e.w * e.hh) / (e.w + e.hh) : e.d) / 1000;
 /** Velocity, m/s, of a flow L (m³/h) in the area F (m²): v = L/(3600·F). */
-const afVel = (L, F) => (F > 0 ? L / (3600 * F) : 0);
+export const afVel = (L, F) => (F > 0 ? L / (3600 * F) : 0);
 /** Dynamic pressure, Pa: ρv²/2. */
-const afDyn = v => (AF_RHO * v * v) / 2;
+export const afDyn = v => (AF_RHO * v * v) / 2;
 /** Equivalent roughness of a duct, mm, by its material and kind. */
 function afKe(e) {
   const m = String(e.mat || '');
@@ -60,7 +60,7 @@ function afKe(e) {
 /** Altshul friction factor λ = 0.11·(kэ/d + 68/Re)^0.25, kэ in mm, d in m. */
 const afLambda = (keMm, dM, Re) => 0.11 * Math.pow(keMm / 1000 / dM + 68 / Math.max(1, Re), 0.25);
 /** Section state at a flow: { F, de, v, pd, Re, lam, R } — area, equivalent Ø, velocity, dynamic pressure, Reynolds, λ, friction Pa/m. */
-function afSeg(e, flow) {
+export function afSeg(e, flow) {
   const F = afArea(e),
     de = afDeq(e),
     v = afVel(flow, F);
@@ -71,10 +71,10 @@ function afSeg(e, flow) {
   return { F, de, v, pd, Re, lam, R: (lam / de) * pd };
 }
 /** Capacity of a section, m³/h, at the recommended velocity: 3600·v_rec·F. */
-const afCapacity = (e, vrec) => 3600 * vrec * afArea(e);
+export const afCapacity = (e, vrec) => 3600 * vrec * afArea(e);
 
 /** ζ of a bend by the section and the angle (round 90° 0.25, rectangular 90° 0.4, flexible by the radius r/d; scales with the angle). */
-function afZetaBend(e, deg, rOverD) {
+export function afZetaBend(e, deg, rOverD) {
   const k = deg / 90;
   if (e.flex) {
     const r = rOverD || 1.5;
@@ -84,7 +84,7 @@ function afZetaBend(e, deg, rOverD) {
   return (e.shape === 'rect' ? 0.4 : 0.25) * k;
 }
 /** ζ of a reducer/expander by the areas (F1 → F2, m²) and its length (m); referred to the smaller section (cone angle softens it). */
-function afZetaReducer(F1, F2, len) {
+export function afZetaReducer(F1, F2, len) {
   if (!(F1 > 0 && F2 > 0) || Math.abs(F1 - F2) / Math.max(F1, F2) < 0.05) return 0;
   const d1 = Math.sqrt((4 * F1) / Math.PI),
     d2 = Math.sqrt((4 * F2) / Math.PI);
@@ -93,12 +93,12 @@ function afZetaReducer(F1, F2, len) {
   return 0.5 * Math.pow(1 - F2 / F1, 0.75) * Math.min(1, 0.2 + al / 90);
 }
 /** ζ of a tee for the pass (role 'pass') or the 90° branch ('branch'), by the ratio of the branch flow to the common flow. */
-function afZetaTee(role, qb, qc) {
+export function afZetaTee(role, qb, qc) {
   const r = qc > 0 ? Math.min(1, Math.max(0, qb / qc)) : 0.5;
   return role === 'branch' ? 0.9 + 0.2 * r : 0.1 + 0.35 * r;
 }
 /** Typical ζ of a terminal by its kind, referred to the velocity in its spigot (grille with a plenum); a catalogue ζ (zeta) wins. */
-function afZetaTerm(t) {
+export function afZetaTerm(t) {
   if (t && +t.zeta > 0) return +t.zeta;
   const k = (t && t.kind) || '';
   return { vdiff: 3, vgrille: 3, vwall: 3.5, vvalve: 5, plen: 3 }[k] || 3;
@@ -109,7 +109,7 @@ function afZetaTerm(t) {
  * 45° elbows, a reducer by the areas (F1 → F2, at least 0.05), rectangle–round and the flange adapter at least 0.1,
  * a tee / tap 0.15 over the junction logic of the network, a cap 0 (a dead end).
  */
-function afZetaPart(kind, p) {
+export function afZetaPart(kind, p) {
   const k = { sil: 2, adp: 0.3, rtee: 0.15, rcap: 0 }[kind];
   if (k != null) return k;
   if (kind === 'rbend') return (p && p.plane === 'v' ? 0.5 : 0.4) * ((p && +p.ang === 45 ? 45 : 90) / 90);
@@ -122,7 +122,7 @@ function afZetaPart(kind, p) {
 }
 
 /** Section for a flow at a velocity limit within a height limit, from the standard rows: { shape:'round', d } | { shape:'rect', w, hh }. */
-function afRecSection(flow, vmax, hmax, shape) {
+export function afRecSection(flow, vmax, hmax, shape) {
   const A = flow / 3600 / Math.max(0.1, vmax);
   const d = AF_RND.find(x => (Math.PI * x * x) / 4e6 >= A) || AF_RND[AF_RND.length - 1];
   if (shape !== 'rect' && (shape === 'round' || d <= hmax)) return { shape: 'round', d };
@@ -143,7 +143,7 @@ function afSecStd(e) {
  * parabola P = Pmax·(1 − (Q/Qmax)²) through the nominal point (m.q, m.pa) and Qmax (m.qmax, else 1.4·q), whose Pmax
  * follows from the two. Returns { P(Q), q, pa, qmax, pmax }.
  */
-function afFanCurve(m) {
+export function afFanCurve(m) {
   const q = +m.q || 0,
     pa = +m.pa || 0;
   if (Array.isArray(m.curve) && m.curve.length >= 2) {
@@ -193,7 +193,7 @@ function afParallel(ks) {
  * - intakeDp(Q): series loss before the machine (outdoor-air leg), Pa; curve: afFanCurve(...) or null; target: m³/h.
  * Sets pc.flowF, r.flowF, returns { Q, Qw, K, iters }.
  */
-function afBalance({ order, terms, src, pieceDp, termDp, intakeDp, curve, target }) {
+export function afBalance({ order, terms, src, pieceDp, termDp, intakeDp, curve, target }) {
   const kids = new Map();
   for (const pc of order) (kids.get(pc.up) || kids.set(pc.up, []).get(pc.up)).push(pc);
   const tOf = new Map();

@@ -1,3 +1,6 @@
+import { specSection } from '../blocks/spec/spec.js';
+import { palInfo, palLabel, palUsed } from './palette.js';
+
 /**
  * ui/spec-colors.js
  *

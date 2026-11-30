@@ -1,3 +1,5 @@
+import { assetSanitize } from '../../core/doc-sanitize.js';
+
 /**
  * io/asset-intake.js
  *
@@ -18,7 +20,7 @@ function assetSig(a) {
  * Takes the models of a project file (already unpacked; ASSETS — the models in the browser, a Map by id): returns { assets — to add, remap — old id → new id }.
  * Invalid models are dropped; same id and same model as in the browser — the browser's copy stays and is used.
  */
-function projectAssetsIn(list, ASSETS) {
+export function projectAssetsIn(list, ASSETS) {
   const assets = [],
     remap = {};
   for (const a0 of list || []) {
@@ -41,7 +43,7 @@ function projectAssetsIn(list, ASSETS) {
   return { assets, remap };
 }
 /** Points the elements of a parsed project (all levels) at the renamed models and files of projectAssetsIn. */
-function projectRemapAssets(proj, remap) {
+export function projectRemapAssets(proj, remap) {
   if (!proj || !remap || !Object.keys(remap).length) return proj;
   const fix = e => {
     if (!e || typeof e !== 'object') return;

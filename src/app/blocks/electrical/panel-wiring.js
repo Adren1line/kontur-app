@@ -1,3 +1,9 @@
+import { modPoles } from './din-modules.js';
+import { MODL, panelLayout } from './panel.js';
+import { esc } from '../uikit/dom.js';
+import { S } from '../../core/document.js';
+import { roundPath } from '../../core/mesh.js';
+
 /**
  * blocks/electrical/panel-wiring
  *
@@ -19,7 +25,7 @@
 
 
 const PWCOL = { L: '#7a4a24', N: '#2b62c4', PE: '#b4c430', X: '#1e1f22' };
-const PWNAME = {
+export const PWNAME = {
   L: 'L — фаза (коричневый)',
   N: 'N — ноль (синий)',
   PE: 'PE — земля (жёлто-зелёный)',
@@ -176,7 +182,7 @@ function wireRoute2D(L, w, lane = 0) {
   return pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.1);
 }
 /** The wires in the assembly drawing (SVG fragment). */
-function wiresSvg(L, sel) {
+export function wiresSvg(L, sel) {
   let s = '';
   panelWires(L).forEach((w, i) => {
     const P = wireRoute2D(L, w, i);
@@ -190,14 +196,14 @@ function wiresSvg(L, sel) {
   return s;
 }
 /** Hit circles over the terminals for drawing wires by hand. */
-function termsSvg(L, pick) {
+export function termsSvg(L, pick) {
   let s = '';
   for (const [k, t] of panelTerms(L))
     s += `<circle class="pnterm${pick === k ? ' on' : ''}" data-term="${k}" cx="${t.x}" cy="${t.y}" r="4.2"/>`;
   return s;
 }
 /** The wires in 3D (in the coordinates of panelMeshes). */
-function wires3D(mb, L, z0, yM, yB) {
+export function wires3D(mb, L, z0, yM, yB) {
   const W = L.W,
     H = L.H;
   const yT = yM + 19,

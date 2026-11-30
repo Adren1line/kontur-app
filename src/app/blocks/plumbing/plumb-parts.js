@@ -1,3 +1,7 @@
+import { TAU } from '../../core/env.js';
+import { sanLoft, seRing } from '../../core/loft.js';
+import { ribSweep, roundPath } from '../../core/mesh.js';
+
 /**
  * blocks/plumbing/plumb-parts
  *
@@ -10,12 +14,12 @@
 
 
 
-const PCHR = '#c9cdd1',
+export const PCHR = '#c9cdd1',
   PDARK = '#1c1d1f',
   PGREY = '#9aa1a9';
 
 /** Solid of revolution about a vertical axis at (cx, cy): prof = [[r, z], ...]. */
-function plathe(mb, prof, cx, cy, col, N = 36) {
+export function plathe(mb, prof, cx, cy, col, N = 36) {
   sanLoft(
     mb,
     prof.map(([r, z]) => seRing(cx, cy, Math.max(0.05, r), Math.max(0.05, r), 2, 2, z, N)),
@@ -27,7 +31,7 @@ function plathe(mb, prof, cx, cy, col, N = 36) {
 /**
  * Corrugated hose (гофра): a smooth hose from afar, ribs near the camera. pts — a path (rounded here), r — outer radius.
  */
-function gofra(mb, pts, r, col, bend = 40) {
+export function gofra(mb, pts, r, col, bend = 40) {
   const P = roundPath(pts, bend).pts;
   mb.lod('f');
   mb.sweep(P, r * 0.94, col, 16);
@@ -36,7 +40,7 @@ function gofra(mb, pts, r, col, bend = 40) {
   mb.lod('');
 }
 /** Angle valve on the wall at (x, z) with a braided hose up to (tx, ty, tz). */
-function angleValve(mb, x, z, tx, ty, tz, handle) {
+export function angleValve(mb, x, z, tx, ty, tz, handle) {
   mb.tag('Угловой вентиль');
   mb.sweep(
     [
@@ -79,7 +83,7 @@ function angleValve(mb, x, z, tx, ty, tz, handle) {
   mb.lod('');
 }
 /** Chrome bottle trap under a basin: tail from the drain at (x, y, zTop), outlet into the wall at zOut. */
-function bottleTrap(mb, x, y, zTop, zOut) {
+export function bottleTrap(mb, x, y, zTop, zOut) {
   mb.tag('Сифон бутылочный');
   mb.tube([x, y, zTop], [x, y, zTop - 120], 15, PCHR, 24);
   const zb = zTop - 120;
@@ -143,7 +147,7 @@ function bottleTrap(mb, x, y, zTop, zOut) {
  * Deck mixer: round body on the deck at (x, y, z). kind 'basin' — a short spout forward; 'kitchen' — a tall body
  * with a U-spout and a side lever.
  */
-function deckMixer(mb, x, y, z, kind, col = PCHR, H) {
+export function deckMixer(mb, x, y, z, kind, col = PCHR, H) {
   mb.tag('Смеситель');
   if (kind === 'kitchen') {
     const h = H || 330,
@@ -227,7 +231,7 @@ function deckMixer(mb, x, y, z, kind, col = PCHR, H) {
   }
 }
 /** Wall mixer for a basin: round plate, lever on top, spout. */
-function wallMixer(mb, x, z, col = PCHR) {
+export function wallMixer(mb, x, z, col = PCHR) {
   mb.tag('Смеситель настенный');
   mb.sweep(
     [
@@ -266,7 +270,7 @@ function wallMixer(mb, x, z, col = PCHR) {
   mb.rbox(x - 6, 22, z + 66, x + 6, 100, z + 76, 4, col, 3);
 }
 /** Dual flush button on a tank lid at (x, y, z): a ring with two keys (small and large). */
-function dualButton(mb, x, y, z, col = PCHR) {
+export function dualButton(mb, x, y, z, col = PCHR) {
   mb.tag('Кнопка смыва (двойная)');
   plathe(
     mb,
@@ -289,7 +293,7 @@ function dualButton(mb, x, y, z, col = PCHR) {
   mb.lod('');
 }
 /** Concealed shower control on the wall face at height z: thermostat (two knobs) or a single lever. */
-function showerPanel(mb, z, thermo, col = PCHR) {
+export function showerPanel(mb, z, thermo, col = PCHR) {
   mb.tag(thermo ? 'Панель термостата' : 'Панель смесителя');
   mb.rbox(-80, 0, z - 150, 80, 8, z + 150, 10, col, 4);
   if (thermo) {
@@ -358,7 +362,7 @@ function showerPanel(mb, z, thermo, col = PCHR) {
   }
 }
 /** Overhead shower head: a thin disc / square plate with a rounded edge and nozzles. */
-function rainHead(mb, cx, cy, zTop, D, square, col = PCHR) {
+export function rainHead(mb, cx, cy, zTop, D, square, col = PCHR) {
   mb.tag('Верхний душ');
   const r = D / 2;
   if (square) mb.rbox(cx - r, cy - r, zTop - 9, cx + r, cy + r, zTop, 4, col, 3);
@@ -393,7 +397,7 @@ function rainHead(mb, cx, cy, zTop, D, square, col = PCHR) {
   mb.lod('');
 }
 /** Wall outlet (elbow), a holder and a hand shower hanging on it, with a hose loop. */
-function handShowerSet(mb, x, zOut, zHold, col = PCHR) {
+export function handShowerSet(mb, x, zOut, zHold, col = PCHR) {
   mb.tag('Шланговое подключение');
   mb.sweep(
     [
@@ -538,7 +542,7 @@ function sagHose(mb, A, B, o = {}) {
   return pts;
 }
 /** The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z (legs 40 mm apart, 36 mm long). */
-function uHook(mb, x, y, z, col = '#e4e7ea', alongY = false) {
+export function uHook(mb, x, y, z, col = '#e4e7ea', alongY = false) {
   const a = [];
   const at = (u, w) => (alongY ? [x, y + u, w] : [x + u, y, w]);
   for (let k = 0; k <= 10; k++) {
@@ -548,7 +552,7 @@ function uHook(mb, x, y, z, col = '#e4e7ea', alongY = false) {
   mb.sweep([at(20, z - 36), ...a, at(-20, z - 36)], 3.2, col, 8);
 }
 /** A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smooth rubber one; pts — the axis, r — outer radius. */
-function hoseSweep(mb, pts, r, col, rib = false) {
+export function hoseSweep(mb, pts, r, col, rib = false) {
   mb.smooth(true);
   if (rib) {
     mb.lod('f');

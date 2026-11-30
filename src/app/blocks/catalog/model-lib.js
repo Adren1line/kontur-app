@@ -1,3 +1,7 @@
+import { LIBMODELS } from './model-db.js';
+import { bus } from '../../core/bus.js';
+import { profileSource } from '../../core/profile.js';
+
 /**
  * blocks/catalog/model-lib
  *
@@ -17,11 +21,11 @@ const libCache = new Map();
 const libWait = new Map();
 
 /** The database record of a model (no geometry) or null. */
-function libModelInfo(id) {
+export function libModelInfo(id) {
   return LIBMODELS.find(m => m.id === id) || null;
 }
 /** Records of a section and type (e.g. 'plumbing', 'inst'), optionally of one brand. */
-function libModelsOf(section, type, brand) {
+export function libModelsOf(section, type, brand) {
   return LIBMODELS.filter(m => m.section === section && m.type === type && (!brand || m.brand === brand));
 }
 /** The default model of a brand within the section and type (the record with def), or null. */
@@ -106,18 +110,18 @@ function libModelLoad(id) {
   return p;
 }
 /** The decoded model if it is ready, otherwise null (the load is started on the first call). */
-function libModel(id) {
+export function libModel(id) {
   const m = libCache.get(id);
   if (m) return m;
   if (id && !libWait.has(id) && !libState.err[id] && libModelInfo(id)) libModelLoad(id);
   return null;
 }
 /** True when the geometry of the model is loaded (cheap: no load is started). */
-function libModelReady(id) {
+export function libModelReady(id) {
   return libCache.has(id);
 }
 /** Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror). */
-function libModelPut(mb, m, ids, map, flip) {
+export function libModelPut(mb, m, ids, map, flip) {
   mb.smooth(true);
   for (const id of ids)
     for (const c of m.parts[id] || []) {

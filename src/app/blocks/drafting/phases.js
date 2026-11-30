@@ -1,3 +1,13 @@
+import { esc } from '../uikit/dom.js';
+import { strokePrims } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { applySel3D, sync3D } from '../view3d/build.js';
+import { V3 } from '../view3d/scene.js';
+import { ANN_TYPES, S, docView, phaseMode, stageById, uiHooks } from '../../core/document.js';
+import { prims, samplePts } from '../../core/entity-geometry.js';
+import { ctx } from '../../core/env.js';
+import { changed, pushUndo, tx } from '../../core/history.js';
+
 /**
  * blocks/drafting/phases
  *
@@ -18,7 +28,7 @@
 
 
 const PHN = { exist: 'Существующее', demo: 'Демонтаж', new: 'Монтаж' };
-const PHM = {
+export const PHM = {
   model: 'Модель (без демонтажа)',
   demo: 'План демонтажа',
   new: 'План монтажа',
@@ -122,7 +132,7 @@ uiHooks.phaseMat3 = e => {
   return phMat('exist');
 };
 /** Sets the phase display of the current context (the open stage, or the model). */
-function setPhaseMode(m) {
+export function setPhaseMode(m) {
   const st = stageById(docView.stage);
   tx('setPhaseMode', () => {
     if (st) st.phase = m;

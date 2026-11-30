@@ -1,3 +1,34 @@
+import { roomAt } from '../building/slabs/floors.js';
+import { kw, selEnts, startCmd } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { HPAT, annoK, catmull, ellPts, pathAt, pathLen, pathOf } from './entities.js';
+import { addEntNoUndo } from './modify.js';
+import { hasB } from './polyline.js';
+import { log } from '../uikit/messages.js';
+import { pickAt } from '../view2d/picking.js';
+import { drawEnt, ghostSeg } from '../view2d/render.js';
+import { S, ensureLayer, visible } from '../../core/document.js';
+import { D2R, TAU } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  clamp,
+  dist,
+  dot,
+  inPoly,
+  len,
+  mid,
+  mul,
+  nrm,
+  polar,
+  polyArea,
+  sub,
+} from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { XT } from '../../core/xt.js';
+import { TT } from '../../ui/workspaces.js';
+
 /**
  * blocks/drafting/draw-commands
  *
@@ -19,7 +50,7 @@
 
 
 /* ---------------- commands: draw ---------------- */
-function mkPolygon() {
+export function mkPolygon() {
   let n = mkPolygon.n || 6,
     mode = mkPolygon.mode || 'i',
     c = null,
@@ -295,7 +326,7 @@ function mkPoint() {
     onEnter: () => 'end'
   };
 }
-function closedBoundaryAt(p, withSrc) {
+export function closedBoundaryAt(p, withSrc) {
   let best = null,
     ba = Infinity,
     src = null;

@@ -1,3 +1,7 @@
+import { asmEntries, asmPlan } from './asm-model.js';
+import { asmHandleBoxes, asmHwRows } from './asm-sheets.js';
+import { hwKind } from './hw-icons.js';
+
 /**
  * blocks/furniture/asm-kit
  *
@@ -259,7 +263,7 @@ function asmKitSteps(M) {
  * Sheets of the assembly of a kitchen or an island: typical modules step by step, then the kitchen steps.
  * stepFn(M, A, i) draws one step (asm-sheets); returns [{ n, f }].
  */
-function asmKitSheets(M, sel, stepFn) {
+export function asmKitSheets(M, sel, stepFn) {
   const out = [];
   let no = 0;
   const groups = [];

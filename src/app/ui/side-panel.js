@@ -1,3 +1,52 @@
+import { renderAgent } from '../agent/panel.js';
+import { screedSet } from '../blocks/building/doc-api.js';
+import { floorsState } from '../blocks/building/slabs/floors.js';
+import { lvCur } from '../blocks/building/slabs/levels.js';
+import { byId } from '../blocks/building/walls/walls.js';
+import { issuesFresh, issuesNow, validateSoon } from '../blocks/checks/validation.js';
+import { commandsState, wantsPoint } from '../blocks/commands/commands.js';
+import { noteText } from '../blocks/drafting/annotations.js';
+import { SCALES } from '../blocks/drafting/text.js';
+import {
+  elecColorBySet,
+  elecCoverSet,
+  elecDefMethodSet,
+  elecJointsSet,
+  elecSockMethodSet,
+} from '../blocks/electrical/elec-api.js';
+import { rerouteAll } from '../blocks/electrical/routing.js';
+import { WCAT, catSwatch } from '../blocks/electrical/wire-colors.js';
+import { JOINTS, autoWirePanel, optimizeWiring } from '../blocks/electrical/wiring.js';
+import { PLUMB_CATS, plumbShow, plumbShowSet } from '../blocks/plumbing/plumb-cat.js';
+import { METHODS } from '../blocks/routing/engineering-data.js';
+import { renderSpec } from '../blocks/spec/spec.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { selChanged } from '../blocks/view2d/picking.js';
+import { dirty } from '../blocks/view2d/render.js';
+import { setView, sync3D } from '../blocks/view3d/build.js';
+import { networkViewState, setNV } from '../blocks/view3d/network-view.js';
+import { V3, sceneState } from '../blocks/view3d/scene.js';
+import { ascaleSet } from '../blocks/views/views-api.js';
+import { openViews, viewsList, vwOf } from '../blocks/views/views.js';
+import { S, uiHooks, view } from '../core/document.js';
+import { samplePts } from '../core/entity-geometry.js';
+import { $ } from '../core/env.js';
+import { clamp, fmt, polyCentroid } from '../core/geom.js';
+import { afterChange, changed, pushUndo, save } from '../core/history.js';
+import { selSet } from '../core/model-api.js';
+import { NV, NVN } from '../core/xt.js';
+import { groupName, renderBrowser } from './browser-panel.js';
+import { openCatalog } from './catalog.js';
+import { renderLayers } from './layers-panel.js';
+import { openMEP } from './mep-dialog.js';
+import { OD, odRefresh } from './object-dialog.js';
+import { openProfiles } from './profiles-dialog.js';
+import { updateProps } from './properties.js';
+import { hideMenus, placePop, syncTools, tb } from './toolbar.js';
+import { openWT } from './wall-types-dialog.js';
+import { CMDHELP, HELP, TT, WS, curWS, toolBtn } from './workspaces.js';
+
 /**
  * ui/side-panel.js
  *
@@ -34,7 +83,7 @@
 
 
 
-function renderTools() {
+export function renderTools() {
   tb.innerHTML = '';
   const ws = WS.find(w => w.id === curWS) || WS[0];
   const mk = (c, tag = 'div') => {
@@ -145,7 +194,7 @@ function setSideOpen(on) {
   } catch (_) {}
 }
 /** Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open. */
-function initSide() {
+export function initSide() {
   let w = 300;
   try {
     const v = parseFloat(localStorage.getItem('kontur-sideW'));
@@ -191,7 +240,7 @@ function initSide() {
     setSideOpen(false);
   });
 }
-function renderWS() {
+export function renderWS() {
   const el = $('#secWS');
   if (!el) return;
   const ws = WS.find(w => w.id === curWS) || WS[0];
@@ -408,7 +457,7 @@ function renderWS() {
     };
   renderHelp();
 }
-function renderHelp() {
+export function renderHelp() {
   const el = $('#ctxHelp');
   if (!el) return;
   const n = commandsState.cmd && commandsState.cmd.name ? commandsState.cmd.name.replace(/^dev_/, '') : null;
@@ -416,7 +465,7 @@ function renderHelp() {
   const sh = $('#snapHelp');
   if (sh) sh.hidden = !(curWS === 'draft' || (commandsState.cmd && wantsPoint()));
 }
-function selectAndShow(id) {
+export function selectAndShow(id) {
   const e = byId(id);
   if (!e) return;
   selSet([id]);
@@ -431,7 +480,7 @@ function selectAndShow(id) {
   dirty();
 }
 /** Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header. */
-function showTab(t) {
+export function showTab(t) {
   if (t === 'iss' || t === 'layers') {
     if (uiHooks.openDropdown) uiHooks.openDropdown(t);
     return;
@@ -443,7 +492,7 @@ function showTab(t) {
   if (t === 'browser') renderBrowser();
   setSideOpen(true);
 }
-function renderIssues() {
+export function renderIssues() {
   if (!issuesFresh()) validateSoon(false);
   const L = issuesNow();
   const n = { bad: 0, warn: 0, info: 0 };

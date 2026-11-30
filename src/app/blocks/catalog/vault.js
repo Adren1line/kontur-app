@@ -1,3 +1,5 @@
+import { ASSETS, idb } from './assets.js';
+
 /**
  * core/vault.js
  *
@@ -17,7 +19,7 @@
 
 
 /** mode: 'none' — no encryption here; 'device' — the device key; 'pass' — a password; locked — a password is needed. */
-const vaultState = { mode: 'none', key: null, pw: null, salt: null, locked: false, why: '', rekey: false };
+export const vaultState = { mode: 'none', key: null, pw: null, salt: null, locked: false, why: '', rekey: false };
 /** PBKDF2 iterations for new storages and files (SEC-17); records and files keep their own count, 310 000 before v59.110. */
 const VAULT_IT = 600000;
 const VAULT_IT_OLD = 310000;
@@ -65,7 +67,7 @@ async function vaultDec(key, iv, ct, aad) {
 }
 
 /** Text → an encrypted box { v, z, iv, ct } with the current key (compressed first). Null when there is no key. */
-async function vaultSeal(text) {
+export async function vaultSeal(text) {
   if (!vaultState.key) return null;
   let u8 = vaultTE.encode(text),
     z = 0;
@@ -78,7 +80,7 @@ async function vaultSeal(text) {
   return { v: 1, z, iv, ct };
 }
 /** A box back to text; throws when the key does not fit or the data was changed. */
-async function vaultOpen(box) {
+export async function vaultOpen(box) {
   if (!vaultState.key) throw new Error('Хранилище закрыто');
   let u8 = await vaultDec(vaultState.key, new Uint8Array(box.iv), new Uint8Array(box.ct));
   if (box.z) u8 = await vaultUnzip(u8);
@@ -91,7 +93,7 @@ const vaultB64 = u8 => {
 };
 const vaultUnB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 /** The same as a string, for localStorage: «KV1:…». */
-async function vaultSealText(text) {
+export async function vaultSealText(text) {
   const b = await vaultSeal(text);
   if (!b) return null;
   const u = new Uint8Array(1 + 12 + b.ct.length);
@@ -100,7 +102,7 @@ async function vaultSealText(text) {
   u.set(b.ct, 13);
   return 'KV1:' + vaultB64(u);
 }
-async function vaultOpenText(s) {
+export async function vaultOpenText(s) {
   if (typeof s !== 'string' || !s.startsWith('KV1:')) return s;
   const u = vaultUnB64(s.slice(4));
   return vaultOpen({ z: u[0], iv: u.subarray(1, 13), ct: u.subarray(13) });
@@ -110,7 +112,7 @@ async function vaultOpenText(s) {
  * Start: finds the key of this browser or makes one. Returns 'ready', 'locked' (a password is set — call
  * vaultUnlock) or 'none' (no encryption in this window).
  */
-async function vaultInit() {
+export async function vaultInit() {
   vaultState.mode = 'none';
   vaultState.key = vaultState.pw = null;
   vaultState.locked = false;
@@ -145,7 +147,7 @@ async function vaultInit() {
   }
 }
 /** Opens a password-protected storage. False when the password is wrong. */
-async function vaultUnlock(password) {
+export async function vaultUnlock(password) {
   const m = await idb.get('kv', 'vault');
   if (!m || m.mode !== 'pass') return false;
   try {
@@ -169,7 +171,7 @@ async function vaultUnlock(password) {
   }
 }
 /** Does the password open this storage (asked before changing or removing it). */
-async function vaultVerify(password) {
+export async function vaultVerify(password) {
   const m = await idb.get('kv', 'vault');
   if (!m || m.mode !== 'pass') return false;
   try {
@@ -183,7 +185,7 @@ async function vaultVerify(password) {
  * Sets (a non-empty string) or removes (empty) the project password. The caller re-saves what is stored
  * (vaultRestore) right after: the key has changed.
  */
-async function vaultSetPassword(password) {
+export async function vaultSetPassword(password) {
   if (!vaultSubtle()) throw new Error('В этом окне нет шифрования браузера');
   if (password) {
     const salt = vaultRand(16);
@@ -202,7 +204,7 @@ async function vaultSetPassword(password) {
  * Re-encrypts a password storage of an earlier version with the current iteration count: a new salt and key from the
  * password key in memory. The caller writes the stored data again right after (the key has changed). False — nothing to do.
  */
-async function vaultRekey() {
+export async function vaultRekey() {
   if (vaultState.mode !== 'pass' || !vaultState.rekey || !vaultState.pw) return false;
   const salt = vaultRand(16);
   const key = await vaultDerive(vaultState.pw, salt);
@@ -212,13 +214,13 @@ async function vaultRekey() {
   return true;
 }
 /** «Заблокировать»: forgets the key in memory until the password is entered again (a password storage only). */
-function vaultLock() {
+export function vaultLock() {
   if (vaultState.mode !== 'pass') return false;
   Object.assign(vaultState, { key: null, pw: null, locked: true });
   return true;
 }
 /** Forgets the stored project and the password: a fresh device key (the way out of a forgotten password). */
-async function vaultWipe() {
+export async function vaultWipe() {
   await idb.put('kv', null, 'project');
   for (const a of [...ASSETS.values()]) if (a.kind === 'file') ASSETS.delete(a.id);
   const all = (await idb.all('assets')) || [];
@@ -248,7 +250,7 @@ async function vaultAssetOut(a) {
   return { id: a.id, kind: 'model', encModel: 1, enc: await vaultSeal(JSON.stringify({ ...a, meshes })) };
 }
 /** And back, after reading the store; a record that does not open is dropped with its name kept for the message. */
-async function vaultAssetIn(a) {
+export async function vaultAssetIn(a) {
   if (!a || !a.enc) return a;
   try {
     const o = JSON.parse(await vaultOpen(a.enc));
@@ -264,22 +266,22 @@ async function vaultAssetIn(a) {
 }
 idb.seal = vaultAssetOut;
 /** Writes the attached files and the user's models again with the current key (after the password was set, changed or removed). */
-async function vaultRestoreFiles() {
+export async function vaultRestoreFiles() {
   const files = [...ASSETS.values()].filter(a => a.kind === 'file' || (!a.builtin && a.meshes));
   if (files.length) await idb.putMany('assets', files);
 }
 
 /* ---------- project files ---------- */
-const vaultFileOn = () => vaultState.mode === 'pass' && !!vaultState.pw;
+export const vaultFileOn = () => vaultState.mode === 'pass' && !!vaultState.pw;
 /** True for a file encrypted with a project password (format 1 or 2). */
-function vaultIsWrapped(u8) {
+export function vaultIsWrapped(u8) {
   const n = VAULT_SIG.length;
   return (
     u8.length > n + 28 && VAULT_SIG.slice(0, n - 1).every((b, i) => u8[i] === b) && (u8[n - 1] === 1 || u8[n - 1] === 2)
   );
 }
 /** The bytes of a file encrypted with the project password, format 2: signature, u32 iterations, salt, iv, AES-GCM. */
-async function vaultWrapFile(u8) {
+export async function vaultWrapFile(u8) {
   const salt = vaultRand(16);
   const key = await vaultDerive(vaultState.pw, salt, VAULT_IT);
   const sig = new Uint8Array(VAULT_SIG.length + 4);
@@ -297,7 +299,7 @@ async function vaultWrapFile(u8) {
  * Opens an encrypted file: tries the project password of this browser, then asks (ask() → a password or null).
  * Returns the plain bytes, or null when the user gave up.
  */
-async function vaultUnwrapFile(u8, ask) {
+export async function vaultUnwrapFile(u8, ask) {
   if (!vaultIsWrapped(u8)) return u8;
   if (!vaultSubtle()) throw new Error('Файл зашифрован, а в этом окне нет шифрования браузера');
   const v2 = u8[VAULT_SIG.length - 1] === 2;

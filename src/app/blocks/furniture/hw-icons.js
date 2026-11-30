@@ -1,3 +1,5 @@
+import { esc } from '../uikit/dom.js';
+
 /**
  * blocks/furniture/hw-icons
  *
@@ -352,7 +354,7 @@ const HWI_KINDS = [
   ['misc', 'Прочая фурнитура', 'misc', /./]
 ];
 /** Names of the groups of hardware on the kit sheet. */
-const HWI_GROUPS = {
+export const HWI_GROUPS = {
   joint: 'Соединение корпуса',
   inside: 'Наполнение и задняя стенка',
   drawer: 'Ящики',
@@ -364,13 +366,13 @@ const HWI_GROUPS = {
   misc: 'Прочее'
 };
 /** Kind of hardware by the name of the row of the hardware list: { k, n, g } (the pictogram key, the label, the group). */
-function hwKind(name) {
+export function hwKind(name) {
   const s = String(name || '');
   for (const [k, n, g, re] of HWI_KINDS) if (re.test(s)) return { k, n, g };
   return { k: 'misc', n: 'Прочая фурнитура', g: 'misc' };
 }
 /** SVG of the pictogram of a kind placed with its centre at (x, y), the box side size mm. Returns '' for an unknown kind. */
-function hwIcon(kind, x, y, size = 16) {
+export function hwIcon(kind, x, y, size = 16) {
   const f = HWI_DRAW[kind];
   if (!f) return '';
   const k = size / 40;

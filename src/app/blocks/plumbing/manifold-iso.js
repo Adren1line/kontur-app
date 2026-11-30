@@ -1,3 +1,8 @@
+import { MP_CATS, mpKind, mpNoArt, mpPorts, mpRec } from './manifold-parts.js';
+import { MFCTRL, MFT, mfBuild, mfCfg } from './manifold.js';
+import { PSYS } from './pipes.js';
+import { MB, meshState } from '../../core/mesh.js';
+
 /**
  * blocks/plumbing/manifold-iso
  *
@@ -96,7 +101,7 @@ function mfIsoBridge(pt) {
  * `exp` marks the parts of the exploded variant (when mode is 'exp' and there is anything to take out; `moved` tells it). The positions are numbered by the category of
  * the catalogue, then by the first appearance in the node.
  */
-function mfIsoModel(e, mode) {
+export function mfIsoModel(e, mode) {
   const c = mfCfg(e);
   const mb = MB();
   const tq0 = meshState.TQK;

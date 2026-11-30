@@ -1,3 +1,16 @@
+import { distToPoly } from '../building/slabs/floors.js';
+import { selEnts } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { FIXK } from './fixtures.js';
+import { mfAutoWater, mfOutFix } from './manifold.js';
+import { PSYS, portsOf } from './pipes.js';
+import { sewObstacles } from './sewer-gen.js';
+import { log } from '../uikit/messages.js';
+import { S, visible } from '../../core/document.js';
+import { P, dist, inPoly } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { entsPush, entsSplice, newId } from '../../core/model-api.js';
+
 /**
  * blocks/plumbing/water-gen
  *
@@ -366,7 +379,7 @@ function wgSearch(G, a, b) {
   }
   return v.filter((p, k) => k === 0 || dist(p, v[k - 1]) > 1);
 }
-function waterGenerate(opts = {}) {
+export function waterGenerate(opts = {}) {
   const fixes = opts.fixes || S.ents.filter(e => e.type === 'fix');
   pushUndo();
   // a run for chosen fixtures replaces only their own lines; the lines of the others stay and keep their outlets

@@ -1,3 +1,30 @@
+import { GL_HANDLE } from '../blocks/building/openings/glass-hw.js';
+import { ASSETS } from '../blocks/catalog/assets.js';
+import {
+  SKIN_SLOTS,
+  skinAnchors,
+  skinFit,
+  skinGet,
+  skinSet,
+  skinSlot,
+  skinsLoad,
+  skinsName,
+  skinsState,
+} from '../blocks/catalog/skins.js';
+import { defineTools } from '../blocks/commands/tools.js';
+import { SER_OWN } from '../blocks/electrical/device-series.js';
+import { MODK } from '../blocks/electrical/devices.js';
+import { FIXK } from '../blocks/plumbing/fixtures.js';
+import { MFC } from '../blocks/plumbing/manifold.js';
+import { sanAll } from '../blocks/plumbing/sanitary-lib.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { render } from '../blocks/view2d/render.js';
+import { sync3DSoon } from '../blocks/view3d/build.js';
+import { req3 } from '../blocks/view3d/scene.js';
+import { safeThumb } from './command-line.js';
+
 /**
  * ui/skins-panel.js
  *
@@ -55,7 +82,7 @@ function skMixSlots() {
   }
 }
 /** Declares the slots of every module that can draw a user model. Called once at start. */
-function skinSlotsInit() {
+export function skinSlotsInit() {
   for (let n = 1; n <= 5; n++)
     skinSlot('el.frame.' + n, {
       grp: 'Электрика · рамки',
@@ -174,7 +201,7 @@ function skEnsure() {
   return m;
 }
 /** Opens the dialog; slot — the part to show, asset — a catalogue model to offer for it. */
-function openSkins(slot, asset) {
+export function openSkins(slot, asset) {
   if (!SKP.init) skinSlotsInit();
   skMixSlots();
   if (slot && SKIN_SLOTS.has(slot)) SKP.cur = slot;
@@ -333,7 +360,7 @@ function skChange(ev) {
   skinSet(slot.id, { ...cur, [k]: k === 'scale' ? Math.max(0.01, v) : v });
   skRedraw();
 }
-function initSkins() {
+export function initSkins() {
   // the slots are declared on first use: the catalogues of the modules are ready by then
   skinsState.lazy = id => {
     if (!SKP.init) skinSlotsInit();

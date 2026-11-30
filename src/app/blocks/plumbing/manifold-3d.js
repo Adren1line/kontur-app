@@ -1,3 +1,6 @@
+import { cross3, norm3 } from './mixers.js';
+import { clamp } from '../../core/geom.js';
+
 /**
  * blocks/plumbing/manifold-3d
  *
@@ -8,7 +11,7 @@
 
 
 /* ---- the WebGL view of the collector editor ---- */
-const MF3 = {
+export const MF3 = {
   cam: null,
   snap: 10,
   sel: null,
@@ -24,7 +27,7 @@ const MF3 = {
   clash: [],
   mats: null
 };
-const v3sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+export const v3sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
   v3add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
   v3mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s],
   v3dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -32,7 +35,7 @@ const v3sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
  * Puts the camera in front of the layout g: the target is the centre of its bounds, the distance is the smallest one at which all eight corners of the box
  * stay inside the view (the vertical field of view and the aspect of the canvas), with a margin.
  */
-function mf3Fit(g) {
+export function mf3Fit(g) {
   const cx = (g.xMin + g.xMax) / 2,
     cz = (g.zMin + g.zMax) / 2;
   const ext = Math.max(g.xMax - g.xMin, g.zMax - g.zMin, 400);
@@ -62,7 +65,7 @@ function mf3Fit(g) {
   cam.dist = Math.max(need, 300);
 }
 /** The camera basis: the eye, the forward, right and up vectors (the elevation is kept in a range). */
-function mf3Basis() {
+export function mf3Basis() {
   const c = MF3.cam;
   c.el = clamp(c.el, -1.45, 1.45);
   const ce = Math.cos(c.el);
@@ -76,9 +79,9 @@ function mf3Basis() {
   const up = cross3(rt, f);
   return { eye, f, rt, up };
 }
-const MF3_FOV = 0.62;
+export const MF3_FOV = 0.62;
 /** The view-projection matrix of the editor camera (column-major) and the eye. */
-function mf3Mats() {
+export function mf3Mats() {
   const { eye, f, rt, up } = mf3Basis();
   const W = MF3.cv.width,
     H = MF3.cv.height,
@@ -110,7 +113,7 @@ function mf3Mats() {
     for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) M[j * 4 + i] += P[k * 4 + i] * V[j * 4 + k];
   return { M, eye };
 }
-function mf3Proj(p) {
+export function mf3Proj(p) {
   const { M } = MF3.mats;
   const x = M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12],
     y = M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13],
@@ -119,7 +122,7 @@ function mf3Proj(p) {
   return { x: ((x / w) * 0.5 + 0.5) * r.width, y: (0.5 - (y / w) * 0.5) * r.height, ok: w > 0 };
 }
 /** The ray of the cursor of a pointer event: { o (the eye), d (unit direction) }. */
-function mf3Ray(ev) {
+export function mf3Ray(ev) {
   const r = MF3.cv.getBoundingClientRect();
   const nx = ((ev.clientX - r.left) / r.width) * 2 - 1,
     ny = 1 - ((ev.clientY - r.top) / r.height) * 2;
@@ -128,7 +131,7 @@ function mf3Ray(ev) {
     a = r.width / r.height;
   return { o: eye, d: norm3(v3add(f, v3add(v3mul(rt, nx * t * a), v3mul(up, ny * t)))) };
 }
-function mf3GL(cv) {
+export function mf3GL(cv) {
   const gl = cv.getContext('webgl', { antialias: true, preserveDrawingBuffer: true });
   if (!gl) return null;
   gl.getExtension('OES_standard_derivatives');
@@ -158,7 +161,7 @@ precision mediump float;varying vec3 vn;varying vec3 vp;uniform vec3 col;uniform
   };
   return { gl, pr, L };
 }
-function mf3Normals(pos) {
+export function mf3Normals(pos) {
   const n = new Float32Array(pos.length);
   for (let o = 0; o < pos.length; o += 9) {
     const ax = pos[o + 3] - pos[o],
@@ -180,7 +183,7 @@ function mf3Normals(pos) {
   return n;
 }
 // zoom towards the point under the cursor; steps never shrink below a minimum, the pivot follows the camera
-function mf3Zoom(ev) {
+export function mf3Zoom(ev) {
   const { eye, f } = mf3Basis();
   const { d: dir } = mf3Ray(ev);
   let P = null;
@@ -245,7 +248,7 @@ function mf3PickMesh(m, o, d, set, get) {
   if (best !== get()) set(best);
 }
 /** The mesh under the cursor: { t, addr, p } for the nearest hit of a mesh with an address, or null. */
-function mf3Pick(ev) {
+export function mf3Pick(ev) {
   const { o, d } = mf3Ray(ev);
   let best = null;
   for (const m of MF3.meshes) {
@@ -261,7 +264,7 @@ function mf3Pick(ev) {
   return best;
 }
 /** The parameter along the line P0 + t·d that is nearest to the ray of the cursor (null when the line is along the ray). */
-function mf3AxisT(ev, P0, d) {
+export function mf3AxisT(ev, P0, d) {
   const { o, d: r } = mf3Ray(ev);
   const w = v3sub(P0, o);
   const b = v3dot(d, r),

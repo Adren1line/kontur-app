@@ -1,3 +1,8 @@
+import { DEVK } from '../routing/engineering-data.js';
+import { meshGroup } from '../view3d/scene.js';
+import { sanLoft, seRing } from '../../core/loft.js';
+import { MB } from '../../core/mesh.js';
+
 /**
  * blocks/hvac/vent-terminals
  *
@@ -247,7 +252,7 @@ const BUILD = {
   }
 };
 /** Registers the shaped models of the ventilation devices. Called once by app/boot.js. */
-function initVentTerminals() {
+export function initVentTerminals() {
   for (const k of Object.keys(BUILD))
     if (DEVK[k])
       DEVK[k].mesh = e => {

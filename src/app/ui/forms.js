@@ -1,3 +1,13 @@
+import { ASSETS, idb } from '../blocks/catalog/assets.js';
+import { startCmd } from '../blocks/commands/commands.js';
+import { mkNote } from '../blocks/commands/element-commands.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { metaOf, openGroups } from '../blocks/uikit/forms.js';
+import { log } from '../blocks/uikit/messages.js';
+import { uid } from '../core/document.js';
+import { $, cin } from '../core/env.js';
+import { changed, pushUndo } from '../core/history.js';
+
 /**
  * ui/forms.js
  *
@@ -10,7 +20,7 @@
 
 
 
-function metaPanel(e) {
+export function metaPanel(e) {
   const m = e.meta || { note: '', data: [], files: [] };
   const n = (m.data || []).length + (m.files || []).length + (m.note ? 1 : 0);
   return `<details class="cfg meta" data-g="Заметка и данные" ${openGroups.has('Заметка и данные') ? 'open' : ''}><summary>Заметка и данные${n ? `<span class="tg">${n}</span>` : ''}</summary>
@@ -19,7 +29,7 @@ function metaPanel(e) {
   ${(m.files || []).length ? `<div class="files">${m.files.map((f, i) => `<div class="frow"><a href="#" data-fo="${esc(f.id)}">${esc(f.name)}</a><span class="cnt">${f.size ? Math.max(1, Math.round(f.size / 1024)) + ' КБ' : ''}</span><button data-fx="${i}" aria-label="Открепить">×</button></div>`).join('')}</div>` : ''}
   <div class="btnrow"><button class="btn" id="mAdd">+ Поле</button><button class="btn" id="mFile">Прикрепить файл…</button><button class="btn" id="mTag" title="Выноска с этой заметкой на плане">Выноска на плане</button></div></details>`;
 }
-function bindMeta(el, e) {
+export function bindMeta(el, e) {
   const nt = el.querySelector('#mNote');
   if (!nt) return;
   nt.onchange = () => {

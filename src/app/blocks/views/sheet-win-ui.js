@@ -1,3 +1,27 @@
+import { defineTools } from '../commands/tools.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { pickAt } from '../view2d/picking.js';
+import { w2s } from '../view2d/viewport.js';
+import { itemById, shCur, vpAng, vpHas, vpPoly } from './sheet-model.js';
+import { SHT } from './sheet-render.js';
+import {
+  VP_SCALES,
+  winContour,
+  winFit,
+  winInfo,
+  winKind,
+  winRect,
+  winRotApply,
+  winScaleSet,
+} from './sheet-win.js';
+import { S } from '../../core/document.js';
+import { samplePts } from '../../core/entity-geometry.js';
+import { D2R, ctx } from '../../core/env.js';
+import { fmt } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { entsSet } from '../../core/model-api.js';
+
 /**
  * blocks/views/sheet-win-ui
  *
@@ -34,7 +58,7 @@ const scaleOf = it => {
  * Rows of the view panel for a viewport or a drawing: the scale (from the list or a free number, without a scale for a
  * perspective camera), the angle of the content, the lock; then the buttons of the window.
  */
-function winPanelHTML(it) {
+export function winPanelHTML(it) {
   const kind = winKind(it);
   if (!kind) return '';
   const lock = it.vlock ? 'disabled' : '';
@@ -57,7 +81,7 @@ function winPanelHTML(it) {
  * Binds the rows of winPanelHTML inside el. api: after() — redraw and save after a change of the viewport, enter(it) —
  * enter the window. The undo step is taken here.
  */
-function winPanelBind(el, it, api) {
+export function winPanelBind(el, it, api) {
   const setScale = N => {
     if (!(N > 0)) return;
     pushUndo();
@@ -93,7 +117,7 @@ function winPanelBind(el, it, api) {
 }
 
 /** Hooks that sheet-ui registers: redraw of the side panel. */
-const winUi = { panel: null };
+export const winUi = { panel: null };
 
 /* ---------- command ВИДКОНТУР ---------- */
 /** The view (viewport or drawing) under a paper point. */
@@ -191,7 +215,7 @@ function mkVpClip(first) {
   };
 }
 /** The command for the panel button «Контур»: the viewport it is given (or the selected one) is the target. */
-function mkVpClipFor(it) {
+export function mkVpClipFor(it) {
   return mkVpClip(it);
 }
 defineTools({

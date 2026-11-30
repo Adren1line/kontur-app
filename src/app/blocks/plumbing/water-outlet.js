@@ -1,3 +1,14 @@
+import { libModel, libModelInfo, libModelPut } from '../catalog/model-lib.js';
+import { FIXK, FIX_ACT, FIX_INFO } from './fixtures.js';
+import { fitFind, fitPort, fitRow, fitSleeve, fitXf } from './pipe-fit.js';
+import { PSYS, portsOf } from './pipes.js';
+import { WV_ELB, wvFace, wvOut, wvValve } from './wall-valve.js';
+import { LP, devF, devS } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { S } from '../../core/document.js';
+import { dist, dot, sub } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+
 /**
  * blocks/plumbing/water-outlet
  *
@@ -397,7 +408,7 @@ function woutRows(g) {
  * True when an appliance port q is served by an outlet of the wall: an outlet (kind `wout`) of the same group (water / drain) within 300 mm in the plan
  * and 400 mm in height; the check «Не подключено» does not warn then.
  */
-function woutFeeds(e, q) {
+export function woutFeeds(e, q) {
   const gq = (PSYS[q.s] || {}).g;
   for (const f of S.ents) {
     if (f.type !== 'fix' || f.kind !== 'wout' || f === e) continue;
@@ -410,7 +421,7 @@ function woutFeeds(e, q) {
  * The hose outlet [x, y, z] of the angle valve of an outlet of the wall (with the valve on) that serves the port q of the appliance e ({ s (system), x, z } in the local frame of e), in the local
  * frame of e; null when no such outlet stands within 300 mm of the port. The hose of the machine ends there (appliances.js), not at the bar or at the elbow.
  */
-function woutValveFor(e, q) {
+export function woutValveFor(e, q) {
   const gq = (PSYS[q.s] || {}).g;
   const s = devS(e),
     f = devF(e);

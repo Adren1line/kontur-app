@@ -1,3 +1,16 @@
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { kw, startCmd } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { wallSideAt, zoneCuts, zoneRects } from './finishing.js';
+import { COVER_MAT, COVER_PAT, coverCfg, coverLayout, coverSize, coverStats } from './floor-cover.js';
+import { tileCfg, tileGlue, tileGrout, tileLayout } from './tiles.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { openWindow, paperCss } from '../uikit/window.js';
+import { inPoly } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { query, queryFirst } from '../../core/query.js';
+
 /**
  * blocks/finishes/layout-view
  *
@@ -657,7 +670,7 @@ defineTools({
 });
 
 /** Wires the module: the buttons «Раскладка детально» / «Начало…» in Properties. Called once by app/boot.js. */
-function initLayoutView() {
+export function initLayoutView() {
   try {
     document.addEventListener('click', ev => {
       const b = ev.target.closest && ev.target.closest('[data-lay]');

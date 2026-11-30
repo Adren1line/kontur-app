@@ -1,3 +1,27 @@
+import { floorAt } from '../building/slabs/floors.js';
+import { isRC } from '../building/walls/wall-types.js';
+import { wallInfo } from '../building/walls/walls.js';
+import { checkRule } from '../checks/validation.js';
+import { wmBehind, wmShort } from './appliances.js';
+import { pipeCrossIssues } from './crossings.js';
+import { drainFacts, drainName, screedIssues } from './drains.js';
+import { FIXK, fixHull, fixScreed } from './fixtures.js';
+import { mfNodeChecks } from './manifold-parts.js';
+import { mfCabFit } from './manifold-tece.js';
+import { mfCabOf, mfClash, mfInletGroups, mfLay, mfPower, mfSock } from './manifold.js';
+import { fitPortIssues } from './pipe-fit.js';
+import { pwIssues } from './pipe-inwall.js';
+import { VMAX, pipeHyd, sewerChecks } from './pipe-network.js';
+import { PSYS, SEW_MIN, decompose, pipeEnds, pipeModules, pkind, portsOf } from './pipes.js';
+import { instGeo } from './sanitary-lib.js';
+import { pipeFloorHits } from './sewer-gen.js';
+import { woutFeeds } from './water-outlet.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { S, visible } from '../../core/document.js';
+import { closedSegs, segCrossPoly } from '../../core/entity-geometry.js';
+import { dist, inPoly, mid, segPt } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/plumbing/checks-plumbing
  *

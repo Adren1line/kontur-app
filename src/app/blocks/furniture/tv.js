@@ -1,3 +1,23 @@
+import { isKnauf } from '../building/walls/wall-types.js';
+import { byId } from '../building/walls/walls.js';
+import { placeOnWall } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { DEVK, LP, xfLocal } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { drawEnt, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { ensureLayer, view } from '../../core/document.js';
+import { closedSegs } from '../../core/entity-geometry.js';
+import { C, D2R, ctx } from '../../core/env.js';
+import { dist, inPoly } from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { query, queryAny } from '../../core/query.js';
+import { prism3 } from '../../core/solids.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/furniture/tv
  *
@@ -120,7 +140,7 @@ function tvBuild(e, mb) {
     mb.box(-40, -30, 25, 40, 30, zc + D.H * 0.2, '#3d4248');
   }
 }
-function tvChecks(e) {
+export function tvChecks(e) {
   const out = [];
   const D = tvDims(e);
   const zc = +e.zc || 1100;

@@ -1,3 +1,8 @@
+import { computeType, typeOf } from '../blocks/building/walls/wall-types.js';
+import { secTxt } from '../blocks/routing/engineering-data.js';
+import { S } from '../core/document.js';
+import { polyArea } from '../core/geom.js';
+
 /**
  * agent/summary.js
  *
@@ -24,7 +29,7 @@ function agWallKind(w) {
   return 'other';
 }
 
-function agSummary(opts) {
+export function agSummary(opts) {
   const brief = !!(opts && opts.detail === 'brief');
   const out = { units: 'mm', ceil: S.ceil, walls: [], openings: [], rooms: [], fixtures: [], devices: [], other: {} };
   const fixN = {},

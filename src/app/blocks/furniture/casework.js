@@ -1,3 +1,24 @@
+import { wallInfo } from '../building/walls/walls.js';
+import { defineTools } from '../commands/tools.js';
+import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
+import { openCasework } from './casework-ui.js';
+import { openFurnDraw } from './furniture-drawings.js';
+import { kitNormal } from './kitchen.js';
+import { partCol, partsToCut } from './parts-editor.js';
+import { esc, escNum } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view, visible } from '../../core/document.js';
+import { C, ctx } from '../../core/env.js';
+import { P, add, dist, inPoly, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { addEnt, changed } from '../../core/history.js';
+import { MB, roundPath } from '../../core/mesh.js';
+import { query, queryAny } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/furniture/casework
  *
@@ -31,7 +52,7 @@
 
 
 /* ---------- catalogues ---------- */
-var CW_PR = {
+export var CW_PR = {
   wardrobe: 'Шкаф распашной',
   coupe: 'Шкаф-купе',
   niche: 'Встроенный шкаф-купе в нишу',
@@ -46,7 +67,7 @@ var CW_PR = {
   nichecab: 'Мебель в нишу (встроенная: шкаф над инсталляцией, в нишу стены)'
 };
 /** Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m². */
-var CW_FT = {
+export var CW_FT = {
   ldsp: { n: 'ЛДСП 16, кромка ПВХ 2 мм', t: 16, mat: 'ldsp', kg: 11.5 },
   mdf: { n: 'МДФ 19 крашеный (эмаль), гладкий', t: 19, mat: 'front', kg: 14.4, mdf: true },
   mill: { n: 'МДФ 19 крашеный, фрезеровка', t: 19, mat: 'front', kg: 14.4, mdf: true, mill: true },
@@ -89,7 +110,7 @@ var CW_FT = {
   mirror: { n: 'Зеркало 4 мм на основе ЛДСП 10', t: 14, mat: 'Зеркало 4 мм + ЛДСП 10', kg: 17, mirror: true },
   none: { n: 'Без фасада (открытая секция)', t: 0, none: true }
 };
-var CW_MILL = {
+export var CW_MILL = {
   frame: 'рамка по периметру',
   frame2: 'двойная рамка',
   h: 'горизонтальные пазы',
@@ -97,7 +118,7 @@ var CW_MILL = {
   fluted: 'рейка (флютинг)',
   grid: 'решётка'
 };
-var CW_GLASS = {
+export var CW_GLASS = {
   clear: { n: 'прозрачное', c: '#d4e6ea', op: 0.28 },
   satin: { n: 'матовое (сатин)', c: '#e6edee', op: 0.72 },
   bronze: { n: 'бронза', c: '#9b7a58', op: 0.55 },
@@ -106,7 +127,7 @@ var CW_GLASS = {
   lacobel: { n: 'крашеное (лакобель)', c: null, op: 1 }
 };
 /** Handles: projection from the front (mm) matters for the opening next to a wall. */
-var CW_HD = {
+export var CW_HD = {
   push: { n: 'Без ручек — TIP-ON (открывание нажатием)', pr: 0 },
   bar: { n: 'Ручка-скоба', pr: 32, sizes: [96, 128, 160, 192, 256, 320] },
   long: { n: 'Длинная ручка-рейлинг', pr: 35, sizes: [448, 640, 800, 1000, 1200] },
@@ -116,28 +137,28 @@ var CW_HD = {
   milled: { n: 'Фрезерованная ручка в фасаде (только МДФ)', pr: 0, mdf: true },
   leather: { n: 'Кожаная петля', pr: 24 }
 };
-var CW_HCOL = {
+export var CW_HCOL = {
   black: ['чёрный матовый (RAL 9011)', '#1c1c1c'],
   chrome: ['хром', '#c9cdd1'],
   brass: ['латунь', '#c2a35a'],
   steel: ['нерж. сталь, сатин', '#a9adb0']
 };
-var CW_HINGE = {
+export var CW_HINGE = {
   110: 'Blum CLIP top 110°',
   155: 'Blum CLIP top 155° (нулевой выступ — ящики без проставок)',
   95: 'Blum CLIP top 95° (для толстых фасадов и рамок)'
 };
-var CW_SL = {
+export var CW_SL = {
   bottom: { n: 'Опорная (ролики снизу), алюминиевый профиль', allow: 40 },
   top: { n: 'Подвесная (ролики сверху), алюминиевый профиль', allow: 60 }
 };
-var CW_SLF = {
+export var CW_SLF = {
   ft: 'фасадный материал (как у фасадов)',
   mirror: 'зеркало',
   combo: 'фасад + зеркальная вставка в середине',
   alt: 'чередование: крайние — фасад, средние — зеркало'
 };
-var CW_ZK = {
+export var CW_ZK = {
   shelves: { n: 'Полки переставные', cnt: true, def: 3 },
   rod: { n: 'Штанга для одежды', min: 850 },
   rodx: { n: 'Штанга выдвижная (торцевая)', min: 800 },
@@ -149,7 +170,7 @@ var CW_ZK = {
   open: { n: 'Свободная зона (чемоданы, пылесос)' }
 };
 /** Interior presets of a section, zones from the bottom up (h 0 — takes the rest). */
-var CW_SP = {
+export var CW_SP = {
   long: {
     n: 'Длинная одежда',
     z: [
@@ -208,7 +229,7 @@ var CW_SP = {
 };
 const CW_KG = { ldsp: 11.5, hdf: 2.6 };
 
-function cwDefaults() {
+export function cwDefaults() {
   return {
     product: 'wardrobe',
     H: 2400, // set height of the product; 0 — up to the ceiling minus the ceiling gap (only on request)
@@ -265,7 +286,7 @@ function cwRuns(e) {
     return { i, a: r.a, b: r.b, u, n, L, corner, wa: !corner && r.wa !== false, wb: r.wb !== false };
   });
 }
-function cwXF(r) {
+export function cwXF(r) {
   return (x, y, z) => {
     const q = add(add(r.a, mul(r.u, x)), mul(r.n, y));
     return [q.x, q.y, z];
@@ -275,7 +296,7 @@ function cwXF(r) {
  * Full geometry of the product: runs with carcass extents, sections with interior zones, fronts.
  * G.fronts: door | drawer | flap | coupe; G.items: rods, lifts, pull-outs (3D and hardware).
  */
-function cwGeom(e) {
+export function cwGeom(e) {
   const c = e.cfg;
   const t = +c.t || 16;
   const ceil = S.ceil || 2700;
@@ -470,7 +491,7 @@ function cwZones(G, S_) {
   S_.zOver = nA ? hA < 150 : Math.abs(room - fixedH) > 1 ? room - fixedH : 0;
   S_.zTop = z1;
 }
-function cwLeaves(S_) {
+export function cwLeaves(S_) {
   const s = S_.sec;
   return s.leaves === 1 || s.leaves === 2 ? s.leaves : S_.w > 650 ? 2 : 1;
 }
@@ -578,7 +599,7 @@ const cwRound = v => Math.round(v);
  * Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell:
  * x from the cell start, y from the carcass back, z from the floor.
  */
-function cwUnits(e, G = cwGeom(e)) {
+export function cwUnits(e, G = cwGeom(e)) {
   const c = e.cfg,
     t = G.t;
   const units = [];
@@ -883,7 +904,7 @@ function cwHinges(f) {
 function cwFrontKg(f) {
   return (((f.x1 - f.x0) * (f.z1 - f.z0)) / 1e6) * (f.ft ? f.ft.kg : 11.5);
 }
-function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
+export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
   const c = e.cfg;
   const H = new Map();
   const add_ = (n, q, u = 'шт') => {
@@ -1024,7 +1045,7 @@ function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
   return [...H.values()];
 }
 /** Mass of the product, kg (carcass, fronts, doors), from areas × kg/m². */
-function cwMass(e, U = cwUnits(e)) {
+export function cwMass(e, U = cwUnits(e)) {
   let m = 0;
   for (const u of U)
     for (const p of u.parts) {
@@ -1046,7 +1067,7 @@ function cwMass(e, U = cwUnits(e)) {
 }
 
 /* ---------- checks: gaps, opening, ergonomics, mounting ---------- */
-function cwChecks(e, G = cwGeom(e)) {
+export function cwChecks(e, G = cwGeom(e)) {
   const c = e.cfg,
     out = [];
   const W = (l, m) => out.push([l, m]);
@@ -1212,7 +1233,7 @@ function cwLiftGap(c) {
   return Math.max(40, Math.ceil((ceil - h) / 10) * 10);
 }
 /** Applies a product template: settings and sections with interiors for every run. */
-function cwApply(e, product) {
+export function cwApply(e, product) {
   const c = e.cfg;
   c.product = product;
   const T = {
@@ -1554,7 +1575,7 @@ function cwHandleMesh(mb, c, f, y0, kind) {
   mb.smooth(false);
 }
 /** Meshes of the whole product in world coordinates. */
-function cwMeshes(e) {
+export function cwMeshes(e) {
   const c = e.cfg,
     G = cwGeom(e),
     U = cwUnits(e, G);
@@ -2048,7 +2069,7 @@ function cwRay(o, d) {
   return best;
 }
 /** A niche around point p: the nearest wall face behind, the side walls left and right. */
-function cwNiche(p) {
+export function cwNiche(p) {
   let best = null;
   for (const w of query('wall')) {
     if (!visible(w)) continue;
@@ -2080,7 +2101,7 @@ function cwWallAt(q) {
   return queryAny('wall', w => visible(w) && inPoly(q, wallInfo(w).poly));
 }
 /** Creates the product along the runs, detects walls at the run ends, fills it with a template. */
-function cwCreate(runs, product = 'wardrobe', put = addEnt) {
+export function cwCreate(runs, product = 'wardrobe', put = addEnt) {
   const R = runs.map(r => {
     const u = nrm(sub(r.b, r.a));
     const n = r.n || P(-u.y, u.x);

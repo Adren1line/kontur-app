@@ -1,3 +1,5 @@
+import { roundPath } from '../../core/mesh.js';
+
 /**
  * blocks/plumbing/hose-solver
  *
@@ -143,7 +145,7 @@ const hsGap = (p, box) => p[0] > box.x0 - 10 && p[0] < box.x1 + 10 && p[2] < box
  * { x0, x1, y0, y1, z0, z1 } or null) }. Returns [{ pts, r, minR, slack }] in the order of the input. The solid and the wall are respected by every point, two hoses keep r1 + r2 + 5 mm
  * between the axes, the bending radius holds where the geometry allows it (the start curve is built of circles of the radius R).
  */
-function hsSolve(hoses, env) {
+export function hsSolve(hoses, env) {
   const floor = env.floor == null ? 0 : env.floor;
   // the longer the chord, the lower the hose hangs: the hoses side by side nest into each other and do not touch at the bottom
   const chord = h => Math.hypot(h.B[0] - h.A[0], h.B[1] - h.A[1], h.B[2] - h.A[2]);

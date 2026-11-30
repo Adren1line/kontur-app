@@ -1,3 +1,21 @@
+import { isKnauf, isRC } from '../building/walls/wall-types.js';
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { checkRule } from '../checks/validation.js';
+import { lightCeilIssues } from './ceiling-lights.js';
+import { devHostIssues } from './dev-host.js';
+import { boxType } from './devices.js';
+import { pendIssues } from './pendants-checks.js';
+import { lcalcChecks } from './photometry.js';
+import { psuIssues } from './power-supplies.js';
+import { routeAll, wireRouteIssues } from './routing.js';
+import { switchIssues, wireTopo } from './wiring.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { S, visible } from '../../core/document.js';
+import { segCrossPoly } from '../../core/entity-geometry.js';
+import { dist, dot, inPoly, mid, nrm, sub } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/electrical/checks-electrical
  *

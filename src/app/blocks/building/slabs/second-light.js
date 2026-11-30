@@ -1,3 +1,12 @@
+import { LV, WLV, WLVKEEP, lvBelow, lvById, lvCur, withLevel } from './levels.js';
+import { log } from '../../uikit/messages.js';
+import { csgSubtract, prismSolid } from '../../../core/csg.js';
+import { S } from '../../../core/document.js';
+import { P, add, dot, inPoly, mul, polyCentroid, sub } from '../../../core/geom.js';
+import { changed, pushUndo } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+import { entsPush, entsSplice, newId } from '../../../core/model-api.js';
+
 /**
  * blocks/building/slabs/second-light.js
  *
@@ -45,7 +54,7 @@ function wallRect(w, ext = 0) {
  * Cuts of a slab by the level below: [{pts (plan), why}] — footprints of walls reaching the slab top, and across
  * each opening of such walls whose top is above the slab bottom (1 m out of both faces).
  */
-function slabPierce(e) {
+export function slabPierce(e) {
   try {
     if (!S.x.lv || !e.pts || e.pts.length < 3) return [];
     const L = LV();
@@ -92,7 +101,7 @@ function slabPierce(e) {
   }
 }
 /** Slab mesh with holes and level-below cuts by CSG (z: 0…th, like the extruded slab). */
-function slabCsgMeshes(e, outline, holes, cuts, col) {
+export function slabCsgMeshes(e, outline, holes, cuts, col) {
   const F = { o: [0, 0, 0], u: [1, 0, 0], v: [0, 1, 0], n: [0, 0, 1] };
   const th = e.th || 200;
   let solid = prismSolid(
@@ -145,7 +154,7 @@ function lvWallH(id, lv) {
  * above, and the walls of that level standing on them are removed or trimmed (with the doors / windows hosted in
  * the removed parts). The slab is cut by the 3D model automatically; the void over the room is a slab opening.
  */
-function secondLight(ws) {
+export function secondLight(ws) {
   ws = ws.filter(w => w.type === 'wall');
   if (!ws.length) return log('Выделите стены помещения со вторым светом', true);
   const lv = lvCur(),
@@ -218,7 +227,7 @@ function secondLight(ws) {
  * of the level above (or the level's own floor build-up, if it is the top level). dup — the level above already
  * has a slab over that place.
  */
-function ceilSlabTop(pts) {
+export function ceilSlabTop(pts) {
   const lv = lvCur(),
     up = lvAbove(lv);
   const z = (lv.h || 3000) + (up ? up.top || 0 : lv.top || 0);

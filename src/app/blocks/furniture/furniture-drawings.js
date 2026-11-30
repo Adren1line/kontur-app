@@ -1,3 +1,22 @@
+import { doorDrawModel, doorSheets } from '../building/openings/door-drawings.js';
+import { byId } from '../building/walls/walls.js';
+import { asmSheets } from './asm-sheets.js';
+import { BLUM_NL, CBK, cabHardware, cabParts, hingeCount, hingesFor } from './cabinets.js';
+import { cwGeneral, cwGeneralInside } from './casework-ui.js';
+import { DR_JOIN, DR_K, drCSV, drHardware, drSig, drillUnit } from './drilling.js';
+import { KD, KM, kitEndParts, kitFrontsOf, kitHardware, kitLayout, kmFS } from './kitchen.js';
+import { partsToCut } from './parts-editor.js';
+import { fdGeneralPlan } from './sheet-island.js';
+import { furnCad, furnCad11, saveCad, saveCnc, zipStore } from '../io/cad-export.js';
+import { filesState } from '../io/files.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { S, uiHooks } from '../../core/document.js';
+import { $ } from '../../core/env.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/furniture/furniture-drawings
  *
@@ -21,14 +40,14 @@
 
 /* корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой,
    карты раскроя ЛДСП / ХДФ / МДФ, схема сборки (аксонометрия с разнесением), спецификация материалов и фурнитуры */
-var FD_SHEET = {
+export var FD_SHEET = {
   ldsp: { n: 'ЛДСП', W: 2800, H: 2070, th: '16/18' },
   hdf: { n: 'ХДФ 3 мм', W: 2800, H: 2070 },
   front: { n: 'МДФ/ЛДСП фасадная 18 мм', W: 2800, H: 2070 }
 };
-const FD_KERF = 4,
+export const FD_KERF = 4,
   FD_TRIM = 10;
-function edgeInfo(edge, L, W) {
+export function edgeInfo(edge, L, W) {
   const s = String(edge || '');
   if (!s) return { sides: [], len: {}, label: '—' };
   const th = (s.match(/(\d+(?:[.,]\d+)?)\s*мм/) || [])[1] || '2';
@@ -90,7 +109,7 @@ function kitUnitCfg(e, it) {
   };
 }
 /** Units of the drawing model of a kitchen (or of the pseudo kitchen of an island): modules with fronts and drawer boxes, and the decorative ends. */
-function kitFurnUnits(e) {
+export function kitFurnUnits(e) {
   const L = kitLayout(e),
     c = e.cfg;
   const out = [];
@@ -216,7 +235,7 @@ function kitFurnUnits(e) {
   }
   return out;
 }
-function furnModel(kind, id) {
+export function furnModel(kind, id) {
   const e = byId(id);
   if (!e) return null;
   let units, title, hw, ke, plan;
@@ -394,13 +413,13 @@ function furnPackSheets(items, SW, SH) {
 }
 /* ---------- SVG drawing helpers (mm on an A3 sheet) ---------- */
 const FDF = 'font-family="IBM Plex Sans, Arial, sans-serif"';
-function svgT(x, y, t, sz = 3.5, anc = 'start', extra = '') {
+export function svgT(x, y, t, sz = 3.5, anc = 'start', extra = '') {
   return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${sz}" text-anchor="${anc}" ${FDF} ${extra}>${esc(String(t))}</text>`;
 }
-function svgL(x1, y1, x2, y2, w = 0.25, col = '#000', dash = '') {
+export function svgL(x1, y1, x2, y2, w = 0.25, col = '#000', dash = '') {
   return `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
 }
-function svgR(x, y, w, h, sw = 0.35, fill = 'none', col = '#000', extra = '') {
+export function svgR(x, y, w, h, sw = 0.35, fill = 'none', col = '#000', extra = '') {
   return `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${Math.max(0, w).toFixed(2)}" height="${Math.max(0, h).toFixed(2)}" fill="${fill}" stroke="${col}" stroke-width="${sw}" ${extra}/>`;
 }
 function arrowHead(x, y, ang, s = 2.2) {
@@ -409,7 +428,7 @@ function arrowHead(x, y, ang, s = 2.2) {
   return `<path d="M${x.toFixed(2)},${y.toFixed(2)} L${(x + s * Math.cos(a1)).toFixed(2)},${(y + s * Math.sin(a1)).toFixed(2)} L${(x + s * Math.cos(a2)).toFixed(2)},${(y + s * Math.sin(a2)).toFixed(2)}Z" fill="#000"/>`;
 }
 // dimension between (x1,y1)-(x2,y2) offset perpendicular by off (sheet mm), value in real mm
-function dimS(x1, y1, x2, y2, off, val, sz = 3) {
+export function dimS(x1, y1, x2, y2, off, val, sz = 3) {
   const dx = x2 - x1,
     dy = y2 - y1,
     L = Math.hypot(dx, dy) || 1;
@@ -459,7 +478,7 @@ function balloonCol(A, colX, y0, y1) {
   return out;
 }
 /* frame and title block (simplified ГОСТ 2.104, form 1) */
-function fdFrame(M, title, sheetName, no, tot, scale) {
+export function fdFrame(M, title, sheetName, no, tot, scale) {
   const d = new Date().toLocaleDateString('ru-RU');
   let s = svgR(20, 5, 395, 287, 0.6);
   const X = 230,
@@ -510,12 +529,12 @@ function fdFrame(M, title, sheetName, no, tot, scale) {
     svgT(X + 160, Y + 48, 'A3', 3, 'middle');
   return s;
 }
-function fdScale(k) {
+export function fdScale(k) {
   const L = [1, 2, 2.5, 4, 5, 10, 15, 20, 25, 40, 50];
   const inv = 1 / k;
   return '1:' + (L.find(v => v >= inv - 1e-6) || Math.round(inv));
 }
-function niceK(k) {
+export function niceK(k) {
   const L = [1, 2, 2.5, 4, 5, 10, 15, 20, 25, 40, 50];
   const inv = 1 / k;
   const v = L.find(v => v >= inv - 1e-6) || Math.ceil(inv);
@@ -1230,7 +1249,7 @@ function fdSpec(M, page) {
   return { body: s, scale: '—' };
 }
 /* ---------- the set ---------- */
-function furnSheets(M, sel) {
+export function furnSheets(M, sel) {
   const out = [];
   // an island or a bar counter without cabinets has no parts to cut: one sheet with the plan of the top, the panels and the supports
   if (M.plan) return planSheets(M);
@@ -1281,7 +1300,7 @@ function planSheets(M) {
   ];
 }
 var FDD = { kind: null, id: null, i: 0, win: null };
-function openFurnDraw(kind, id) {
+export function openFurnDraw(kind, id) {
   FDD.kind = kind;
   FDD.id = id;
   FDD.i = 0;
@@ -1402,7 +1421,7 @@ function renderFurnDraw() {
 }
 /** Extensions the claude.ai downloads capability accepts; anything else (DWG, DXF, IFC) is handed over in a ZIP. */
 const DL_OK = /\.(gif|png|jpe?g|webp|mp4|webm|mov|txt|json|md|docx|pptx|epub|csv|ttf|html|svg|pdf|xlsx|zip)$/i;
-async function fdBlobSave(name, blob) {
+export async function fdBlobSave(name, blob) {
   if (typeof filesState.downloads !== 'undefined' && filesState.downloads) {
     let fname = name,
       data = blob;

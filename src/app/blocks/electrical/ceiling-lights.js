@@ -1,3 +1,20 @@
+import { ceilLayout } from '../building/slabs/ceilings.js';
+import { offsetPolyline } from '../building/slabs/railings.js';
+import { SH_T } from '../building/walls/gkl-sheets.js';
+import { ceilKindAt, lcOf } from './lights.js';
+import { pendBox } from './pendants.js';
+import { TRK, trackChecks, trackPath } from './tracks.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { hexA, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { groupAddMesh, meshGroup } from '../view3d/scene.js';
+import { S, view } from '../../core/document.js';
+import { TAU, ctx } from '../../core/env.js';
+import { P, add, inPoly, mul, nrm, sub } from '../../core/geom.js';
+import { MB } from '../../core/mesh.js';
+import { query } from '../../core/query.js';
+import { themeState } from '../../ui/theme.js';
+
 /**
  * blocks/electrical/ceiling-lights
  *
@@ -38,7 +55,7 @@ function spotCut(d) {
   return +(c.cut || c.dia || 80);
 }
 // which GKL profiles does a recessed spot hit?
-function spotHits(c, d) {
+export function spotHits(c, d) {
   if (c.kind !== 'gkl' || !RECESSED.has(d.kind)) return [];
   const r = ceilLayout(c);
   const q = r.R.to(d.p);
@@ -174,7 +191,7 @@ function ceilExtras(c, mb) {
   }
 }
 /** Exploded / parts view of a ceiling: profile frame, platforms and reinforcement for the lights (added to XT.ceil.parts3). */
-function addCeilLightParts(e, g) {
+export function addCeilLightParts(e, g) {
   try {
     const mb = MB();
     ceilExtras(e, mb);
@@ -185,7 +202,7 @@ function addCeilLightParts(e, g) {
   }
 }
 /** Cut-outs for recessed spots in a GKL ceiling (added to XT.ceil.build3). */
-function addCeilSpotHoles(e, g) {
+export function addCeilSpotHoles(e, g) {
   const mb = MB();
   for (const d of ceilLights(e)) {
     if (e.kind === 'gkl' && RECESSED.has(d.kind)) {
@@ -197,7 +214,7 @@ function addCeilSpotHoles(e, g) {
   if (ms.length) groupAddMesh(g, meshGroup(ms, {}));
 }
 /** 3D cache key part: lights and tracks in the ceiling. */
-function ceilLightsKey(e) {
+export function ceilLightsKey(e) {
   return [
     ceilLights(e).map(d => [d.kind, d.p, lcOf(d).cut || 0, pendBox(d)]),
     ceilTracks(e).map(t => [t.pts, t.mount, t.kind])
@@ -205,7 +222,7 @@ function ceilLightsKey(e) {
 }
 // plan: profile layout of the GKL ceiling (when the ceiling or a light in it is selected, or always with UI.ceilFrame), spot collisions, stretch platforms
 /** Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw). */
-function drawCeilLightsOverlay(e, o) {
+export function drawCeilLightsOverlay(e, o) {
   const lights = ceilLights(e);
   const selIn = lights.some(d => S.sel.has(d.id)) || ceilTracks(e).some(t => S.sel.has(t.id));
   if (!(o.sel || selIn || themeState.UI.ceilFrame)) return;
@@ -261,7 +278,7 @@ function drawCeilLightsOverlay(e, o) {
   }
   ctx.restore();
 }
-function lightCeilIssues(add_) {
+export function lightCeilIssues(add_) {
   for (const c of query('ceil')) {
     for (const d of ceilLights(c)) {
       const h = spotHits(c, d);

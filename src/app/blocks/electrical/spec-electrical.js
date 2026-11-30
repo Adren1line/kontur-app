@@ -1,3 +1,11 @@
+import { MODL, panelSize } from './panel.js';
+import { psuSpec } from './power-supplies.js';
+import { elecEngSpec, wireRoute } from './routing.js';
+import { wireJointsSpec } from './wiring.js';
+import { DEVK, sizeWH, wireLen } from '../routing/engineering-data.js';
+import { specSection } from '../spec/spec.js';
+import { S } from '../../core/document.js';
+
 /**
  * blocks/electrical/spec-electrical
  *

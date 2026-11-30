@@ -1,3 +1,15 @@
+import { commandsState, eraseSel, startCmd } from '../blocks/commands/commands.js';
+import { selChanged } from '../blocks/view2d/picking.js';
+import { V3, req3 } from '../blocks/view3d/scene.js';
+import { S } from '../core/document.js';
+import { $, INPUT, cin } from '../core/env.js';
+import { undo } from '../core/history.js';
+import { selClear } from '../core/model-api.js';
+import { submit } from './command-line.js';
+import { menubarState, openMenu } from './menubar.js';
+import { saveUI, themeState } from './theme.js';
+import { hideMenus } from './toolbar.js';
+
 /**
  * ui/responsive.js
  *
@@ -51,7 +63,7 @@ function respDetect() {
  * Is this wheel event a touchpad (two fingers) and not a mouse wheel? A mouse gives whole steps along Y only;
  * a touchpad gives small and fractional deltas and almost always some X. «Настройки» can force either.
  */
-function wheelIsPad(e) {
+export function wheelIsPad(e) {
   const m = (themeState.UI && themeState.UI.wheel) || 'auto';
   if (m === 'mouse') return false;
   if (m === 'pad') return true;
@@ -70,7 +82,7 @@ function wheelIsPad(e) {
 }
 
 /** Two fingers on a touchpad in 3D: orbit around the target (Shift — pan). */
-function pad3(e) {
+export function pad3(e) {
   if (!V3.cam || !V3.ctl) return;
   const cam = V3.cam,
     t = V3.ctl.target;
@@ -103,7 +115,7 @@ function pad3(e) {
 }
 
 /** Wires the layout to the device. Called once by app/boot.js. */
-function initResponsive() {
+export function initResponsive() {
   if (typeof document === 'undefined' || !document.documentElement || !document.querySelector) return;
   respDetect();
   window.addEventListener('resize', respDetect);
@@ -350,7 +362,7 @@ function watchTables() {
 }
 
 /** «Настройки» menu: wheel behaviour. */
-function wheelModeMenu() {
+export function wheelModeMenu() {
   const m = () => (themeState.UI && themeState.UI.wheel) || 'auto';
   const set = v => () => {
     themeState.UI.wheel = v;

@@ -1,3 +1,13 @@
+import { commandsState, endCmd } from '../commands/commands.js';
+import { esc } from '../uikit/dom.js';
+import { dirty } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { S, ensureLayer, newAnnoRot, view } from '../../core/document.js';
+import { measureCtx } from '../../core/entity-geometry.js';
+import { $, C, D2R, TFONT, cin, ctx } from '../../core/env.js';
+import { P, add, clamp, fmt, nAng, rotP } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+
 /**
  * blocks/drafting/text
  *
@@ -13,7 +23,7 @@
 
 
 /* ---------- text: fonts, annotative paper height, multi-line, in-place editor ---------- */
-const FONTS = [
+export const FONTS = [
   'IBM Plex Sans',
   'IBM Plex Mono',
   'PT Sans',
@@ -23,8 +33,8 @@ const FONTS = [
   'Montserrat',
   'Caveat'
 ];
-const SCALES = [1, 2, 5, 10, 20, 25, 50, 75, 100, 200];
-const tH = e => (e.anno ? (e.ph || 3.5) * ((S.x && S.x.ascale) || 50) : e.h);
+export const SCALES = [1, 2, 5, 10, 20, 25, 50, 75, 100, 200];
+export const tH = e => (e.anno ? (e.ph || 3.5) * ((S.x && S.x.ascale) || 50) : e.h);
 function tFont(e, px) {
   return `${e.ital ? 'italic ' : ''}${e.bold ? 700 : 400} ${px}px "${e.font || 'IBM Plex Sans'}", ${TFONT}`;
 }
@@ -36,17 +46,17 @@ function tMeasure(e) {
   return { h, ws, w: Math.max(1, ...ws), ls: (e.ls || 1.35) * h, n: ws.length };
 }
 /** Properties panel of a text (XT.text.panel): its string. */
-function textPanel(e) {
+export function textPanel(e) {
   return `<dt>Текст</dt><dd style="text-align:left;white-space:pre-wrap;font-family:var(--f-ui)">${esc(e.s)}</dd>`;
 }
-function textBoxE(e) {
+export function textBoxE(e) {
   const m = tMeasure(e),
     r = e.rot || 0;
   const x0 = e.align === 'center' ? -m.w / 2 : e.align === 'right' ? -m.w : 0;
   const yb = -(m.n - 1) * m.ls - 0.25 * m.h;
   return [P(x0, yb), P(x0 + m.w, yb), P(x0 + m.w, m.h), P(x0, m.h)].map(q => rotP(add(e.p, q), e.p, r));
 }
-function drawTextE(e, col, o) {
+export function drawTextE(e, col, o) {
   const m = tMeasure(e);
   const px = m.h * view.k;
   const a = w2s(e.p);
@@ -91,7 +101,7 @@ function textStyle() {
     })
   );
 }
-function textEditor(o) {
+export function textEditor(o) {
   const ed = $('#tedit');
   const st = o.e ? { ...o.e } : { ...textStyle(), s: '', rot: newAnnoRot() };
   const at = o.e ? o.e.p : o.p;
@@ -206,7 +216,7 @@ function textEditor(o) {
     tx.setSelectionRange(tx.value.length, tx.value.length);
   }, 10);
 }
-function mkText() {
+export function mkText() {
   let open = false;
   const c = {
     name: 'text',

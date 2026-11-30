@@ -1,3 +1,9 @@
+import { ASSETS } from '../catalog/assets.js';
+import { dirty } from './render.js';
+import { key3 } from '../view3d/build.js';
+import { faceNormals, sceneState, vertGroups } from '../view3d/scene.js';
+import { entTris } from '../views/soft3d.js';
+
 /**
  * view2d/model-lines.js
  *
@@ -23,7 +29,7 @@ const ML_MAXTRI = 400000;
  * Visible lines of a triangle soup seen from above: Float32Array [x1, y1, x2, y2, …] in the soup's own x/y.
  * cells — resolution of the depth raster along the longer side.
  */
-function topLines(pos, cells = 640) {
+export function topLines(pos, cells = 640) {
   const nT = (pos.length / 9) | 0;
   if (!nT) return new Float32Array(0);
   const fn = faceNormals(pos);
@@ -188,7 +194,7 @@ function soupOf(a) {
   return pos;
 }
 /** Lines of a catalogue model (its frame), or null while they are being made / for a too heavy model. */
-function assetLines(a) {
+export function assetLines(a) {
   if (!a || !a.meshes || !a.meshes.length || a.tris > ML_MAXTRI) return null;
   const c = ML_ASSET.get(a.id);
   if (c && c.n === a.tris) return c;
@@ -242,7 +248,7 @@ function modelLinesSync(on) {
   mlQueue = on ? 'sync' : null;
 }
 /** Path2D of the lines in the model's frame (drawing: translate / rotate / scale the context to the element). */
-function assetPath(c) {
+export function assetPath(c) {
   if (!c.path && typeof Path2D === 'function') {
     const p = new Path2D();
     const s = c.seg;
@@ -257,7 +263,7 @@ function assetPath(c) {
 
 /* ---------- snaps: world lines of an element ---------- */
 /** Kinds whose 3D is offered for snapping (walls, slabs, wires, pipes, ducts and drafting have their own points). */
-const M3_T = new Set([
+export const M3_T = new Set([
   'inst',
   'fix',
   'duct',
@@ -286,7 +292,7 @@ const M3_T = new Set([
 ]);
 const ML_ENT = new WeakMap(); // element → { k, seg }
 /** World lines of an element seen from above (Float64Array [x1, y1, x2, y2 …]) or null. */
-function entLines(e) {
+export function entLines(e) {
   if (!M3_T.has(e.type)) return null;
   if (e.type === 'inst') {
     const c = assetLines(ASSETS.get(e.asset));

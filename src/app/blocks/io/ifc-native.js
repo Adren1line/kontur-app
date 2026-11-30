@@ -1,3 +1,12 @@
+import { defDoorCfg } from '../building/openings/doors.js';
+import { defWinCfg } from '../building/openings/windows.js';
+import { LV, levelsState, lvCur, withLevel } from '../building/slabs/levels.js';
+import { computeType, defFin, findOrMakeType } from '../building/walls/wall-types.js';
+import { wallInfo } from '../building/walls/walls.js';
+import { addEntNoUndo } from '../drafting/modify.js';
+import { S, ensureLayer } from '../../core/document.js';
+import { P, dist, segPt } from '../../core/geom.js';
+
 /**
  * IFC elements → the project: storeys become levels, straight walls become Kontur walls (with a wall type of their
  * thickness), doors / windows / unfilled openings become Kontur openings hosted in those walls; everything else stays
@@ -95,7 +104,7 @@ const IS_WIN = c => /^IFCWINDOW(STANDARDCASE)?$/.test(c);
  * as Kontur elements; shift — plan shift of the whole model; mkInst(el, lv) adds a mesh object (on the current
  * level, called inside the level of the element). Returns counts.
  */
-function ifcToProject(els, opts, shift, mkInst) {
+export function ifcToProject(els, opts, shift, mkInst) {
   const res = { walls: 0, doors: 0, windows: 0, openings: 0, meshes: 0, levels: 0, newLevels: 0 };
   const Lv = LV();
   // 1. levels

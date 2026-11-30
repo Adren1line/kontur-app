@@ -12,7 +12,7 @@ const handlers = new Map();
  * Event bus of the kernel.
  * @namespace bus
  */
-const bus = {
+export const bus = {
   /**
    * Subscribes fn to the event.
    * @param {string} name event name

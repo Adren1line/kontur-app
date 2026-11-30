@@ -1,3 +1,8 @@
+import { plineSegs } from './polyline.js';
+import { S } from '../../core/document.js';
+import { P, dist } from '../../core/geom.js';
+import { entsSplice, selDel } from '../../core/model-api.js';
+
 /**
  * blocks/drafting/path-objects
  *
@@ -16,11 +21,11 @@
 
 
 
-const PATH_T = new Set(['wire', 'pipe', 'duct', 'trim', 'rail', 'track', 'acl', 'ufh']);
-const isPathObj = e =>
+export const PATH_T = new Set(['wire', 'pipe', 'duct', 'trim', 'rail', 'track', 'acl', 'ufh']);
+export const isPathObj = e =>
   !!e && !e._src && PATH_T.has(e.type) && Array.isArray(e.pts) && e.pts.length >= 2 && !e.closed;
 /** A polyline stand-in of a path object for the drafting commands. */
-function pathProxy(e) {
+export function pathProxy(e) {
   return { type: 'pline', pts: e.pts.map(p => P(p.x, p.y)), closed: false, layer: e.layer, _src: e };
 }
 /** Points of a command result (line / polyline with arcs / arc). */
@@ -54,7 +59,7 @@ function ptsOf(r) {
   return null;
 }
 /** A copy of the path object src along the points of a command result r. copy — not connected at all. */
-function pathFrom(src, r, copy) {
+export function pathFrom(src, r, copy) {
   const pts = ptsOf(r);
   if (!pts || pts.length < 2) return null;
   const n = JSON.parse(JSON.stringify(src));
@@ -80,7 +85,7 @@ function pathFrom(src, r, copy) {
   return n;
 }
 /** Writes a stand-in changed in place (fillet of a corner, lengthen) back into its object. */
-function commitProxy(e) {
+export function commitProxy(e) {
   if (!e || !e._src) return;
   const n = pathFrom(e._src, e);
   if (!n) return;
@@ -91,7 +96,7 @@ function commitProxy(e) {
   delete e._src.rt;
 }
 /** Explode: a path object into its straight pieces (objects of the same kind). */
-function explodePath(e) {
+export function explodePath(e) {
   const out = [];
   for (let i = 0; i + 1 < e.pts.length; i++) {
     const n = pathFrom(e, { type: 'pline', pts: [e.pts[i], e.pts[i + 1]] });
@@ -103,7 +108,7 @@ function explodePath(e) {
  * Join: path objects of one kind whose ends meet (≤ 5 mm) become one; the properties are those of the first one.
  * Returns the number of joins.
  */
-function joinPaths(es) {
+export function joinPaths(es) {
   let n = 0;
   const groups = new Map();
   for (const e of es.filter(isPathObj)) {

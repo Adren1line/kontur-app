@@ -1,3 +1,7 @@
+import { checkRule } from '../checks/validation.js';
+import { kitChecks } from './kitchen.js';
+import { tvChecks } from './tv.js';
+
 /**
  * blocks/furniture/checks-furniture
  *

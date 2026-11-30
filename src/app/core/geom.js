@@ -1,3 +1,5 @@
+import { TAU } from './env.js';
+
 /**
  * core/geom.js
  *
@@ -6,48 +8,48 @@
 
 
 /* geometry */
-const P = (x, y) => ({ x, y });
-const add = (a, b) => P(a.x + b.x, a.y + b.y),
+export const P = (x, y) => ({ x, y });
+export const add = (a, b) => P(a.x + b.x, a.y + b.y),
   sub = (a, b) => P(a.x - b.x, a.y - b.y),
   mul = (a, s) => P(a.x * s, a.y * s);
-const dot = (a, b) => a.x * b.x + a.y * b.y,
+export const dot = (a, b) => a.x * b.x + a.y * b.y,
   cross = (a, b) => a.x * b.y - a.y * b.x;
-const len = a => Math.hypot(a.x, a.y),
+export const len = a => Math.hypot(a.x, a.y),
   dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const nrm = a => {
+export const nrm = a => {
   const l = len(a);
   return l < 1e-12 ? P(1, 0) : P(a.x / l, a.y / l);
 };
-const ang = a => Math.atan2(a.y, a.x);
-const polar = (o, a, d) => P(o.x + Math.cos(a) * d, o.y + Math.sin(a) * d);
-const mid = (a, b) => P((a.x + b.x) / 2, (a.y + b.y) / 2);
-const rotP = (p, c, a) => {
+export const ang = a => Math.atan2(a.y, a.x);
+export const polar = (o, a, d) => P(o.x + Math.cos(a) * d, o.y + Math.sin(a) * d);
+export const mid = (a, b) => P((a.x + b.x) / 2, (a.y + b.y) / 2);
+export const rotP = (p, c, a) => {
   const s = Math.sin(a),
     co = Math.cos(a),
     dx = p.x - c.x,
     dy = p.y - c.y;
   return P(c.x + dx * co - dy * s, c.y + dx * s + dy * co);
 };
-const nAng = x => ((x % TAU) + TAU) % TAU;
-const sweepOf = (a0, a1) => {
+export const nAng = x => ((x % TAU) + TAU) % TAU;
+export const sweepOf = (a0, a1) => {
   const s = nAng(a1 - a0);
   return s < 1e-9 ? TAU : s;
 };
-const angIn = (t, a0, a1) => nAng(t - a0) <= sweepOf(a0, a1) + 1e-9;
-const fmt = n => {
+export const angIn = (t, a0, a1) => nAng(t - a0) <= sweepOf(a0, a1) + 1e-9;
+export const fmt = n => {
   const r = Math.round(n * 10) / 10;
   return (Object.is(r, -0) ? 0 : r).toString();
 };
-const fmtMoney = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-function segPt(a, b, p) {
+export const fmtMoney = n => Math.round(n).toLocaleString('ru-RU') + ' ₸';
+export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+export function segPt(a, b, p) {
   const d = sub(b, a),
     L2 = dot(d, d);
   let t = L2 ? dot(sub(p, a), d) / L2 : 0;
   t = clamp(t, 0, 1);
   return add(a, mul(d, t));
 }
-function segSeg(a, b, c, d) {
+export function segSeg(a, b, c, d) {
   const r = sub(b, a),
     s = sub(d, c),
     den = cross(r, s);
@@ -57,13 +59,13 @@ function segSeg(a, b, c, d) {
   if (t < -1e-9 || t > 1 + 1e-9 || u < -1e-9 || u > 1 + 1e-9) return null;
   return add(a, mul(r, t));
 }
-function lineLine(o1, d1, o2, d2) {
+export function lineLine(o1, d1, o2, d2) {
   const den = cross(d1, d2);
   if (Math.abs(den) < 1e-12) return null;
   const t = cross(sub(o2, o1), d2) / den;
   return add(o1, mul(d1, t));
 }
-function segCirc(a, b, c, r) {
+export function segCirc(a, b, c, r) {
   const d = sub(b, a),
     f = sub(a, c),
     A = dot(d, d),
@@ -77,7 +79,7 @@ function segCirc(a, b, c, r) {
     if (t >= -1e-9 && t <= 1 + 1e-9) o.push(add(a, mul(d, t)));
   return o;
 }
-function circCirc(c1, r1, c2, r2) {
+export function circCirc(c1, r1, c2, r2) {
   const d = dist(c1, c2);
   if (d < 1e-9 || d > r1 + r2 || d < Math.abs(r1 - r2)) return [];
   const a = (r1 * r1 - r2 * r2 + d * d) / (2 * d),
@@ -86,7 +88,7 @@ function circCirc(c1, r1, c2, r2) {
     u = P(-(c2.y - c1.y) / d, (c2.x - c1.x) / d);
   return [add(m, mul(u, h)), sub(m, mul(u, h))];
 }
-function arc3(p1, p2, p3) {
+export function arc3(p1, p2, p3) {
   const ax = p1.x,
     ay = p1.y,
     bx = p2.x,
@@ -108,8 +110,8 @@ function arc3(p1, p2, p3) {
     q3 = ang(sub(p3, c));
   return ccw ? { c, r, a0: q1, a1: q3 } : { c, r, a0: q3, a1: q1 };
 }
-const onArc = (pr, x) => pr.t !== 'a' || angIn(ang(sub(x, pr.c)), pr.a0, pr.a1);
-function polyArea(p) {
+export const onArc = (pr, x) => pr.t !== 'a' || angIn(ang(sub(x, pr.c)), pr.a0, pr.a1);
+export function polyArea(p) {
   let A = 0;
   for (let i = 0; i < p.length; i++) {
     const a = p[i],
@@ -118,7 +120,7 @@ function polyArea(p) {
   }
   return A / 2;
 }
-function polyCentroid(p) {
+export function polyCentroid(p) {
   const A = polyArea(p);
   if (Math.abs(A) < 1e-9) {
     let x = 0,
@@ -140,7 +142,7 @@ function polyCentroid(p) {
   }
   return P(cx / (6 * A), cy / (6 * A));
 }
-function inPoly(p, poly) {
+export function inPoly(p, poly) {
   let c = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
     const a = poly[i],
@@ -149,7 +151,7 @@ function inPoly(p, poly) {
   }
   return c;
 }
-function convexHull(pts) {
+export function convexHull(pts) {
   if (pts.length < 3) return pts.slice();
   const s = pts.slice().sort((a, b) => a.x - b.x || a.y - b.y);
   const cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
@@ -176,7 +178,7 @@ function convexHull(pts) {
  * because the arc centre always lies on the bisector inside the corner wedge.
  * Radii are reduced so that two fillets never overlap on one edge. `segs` — arc segments per 90°.
  */
-function filletPoly(pts, radius, segs = 8) {
+export function filletPoly(pts, radius, segs = 8) {
   const n = pts.length;
   if (n < 3) return pts.slice();
   const area = polyArea(pts);
@@ -225,7 +227,7 @@ function filletPoly(pts, radius, segs = 8) {
   return out;
 }
 /** Points of the short arc around C from P1 to P2 (both on the circle), including the ends. */
-function arcPts(C, r, P1, P2, segs = 8) {
+export function arcPts(C, r, P1, P2, segs = 8) {
   const a0 = ang(sub(P1, C));
   let da = ang(sub(P2, C)) - a0;
   while (da > Math.PI) da -= TAU;
@@ -235,7 +237,7 @@ function arcPts(C, r, P1, P2, segs = 8) {
 }
 
 // polygon helpers
-function triPolyXY(pts) {
+export function triPolyXY(pts) {
   const n = pts.length;
   if (n < 3) return [];
   let idx = [...Array(n).keys()];

@@ -1,3 +1,46 @@
+import {
+  OPENING_BUSY_MSG,
+  OPENING_OFF_MSG,
+  openingOff,
+  openingOffGroup,
+  openingRehost,
+  openingSlot,
+} from './opening-place.js';
+import { winOpRects } from './windows.js';
+import { isKnauf } from '../walls/wall-types.js';
+import { opInfo, wallInfo } from '../walls/walls.js';
+import { kw } from '../../commands/commands.js';
+import { defineTools } from '../../commands/tools.js';
+import { hiddenDoorFor } from '../../furniture/sheet-furniture.js';
+import { xGroups } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { drawEnt, pathPoly, seg } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, ensureLayer, pickable, view } from '../../../core/document.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { C, TFONT, ctx } from '../../../core/env.js';
+import {
+  P,
+  add,
+  clamp,
+  dist,
+  dot,
+  filletPoly,
+  fmt,
+  inPoly,
+  mul,
+  nrm,
+  polyArea,
+  polyCentroid,
+  segPt,
+  sub,
+  triPolyXY,
+} from '../../../core/geom.js';
+import { addEnt } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/openings/openings.js
  *
@@ -39,7 +82,7 @@ const OPREVEAL = {
   tile: 'Откосы: плитка',
   none: 'Без отделки откосов'
 };
-function opDefaults() {
+export function opDefaults() {
   return {
     w: 900,
     h: 2100,
@@ -63,7 +106,7 @@ const opShapeName = o => OPSHAPE[o.shape] || OPSHAPE.rect;
  * Outline of the opening in wall-local coordinates: x along the wall from −w/2 to +w/2 (centre at o.t),
  * z from the floor. Counter-clockwise, starting at the bottom left. Bounding box: w × h above sill.
  */
-function opOutline(o, segs = 10) {
+export function opOutline(o, segs = 10) {
   const w = +o.w,
     h = +o.h,
     s = +o.sill || 0,
@@ -194,7 +237,7 @@ function parsePolyStr(s) {
 const isRectOutline = o =>
   (o.shape || 'rect') === 'rect' && !((+o.r || 0) > 0) && !((+o.rb || 0) > 0 && (+o.sill || 0) > 0);
 /** Area of the opening, m² (real outline). Works for doors and windows too (rectangles). */
-function opArea(o) {
+export function opArea(o) {
   if (o.type !== 'opening' || isRectOutline(o)) return (o.w * o.h) / 1e6;
   return Math.abs(polyArea(opOutline(o).map(([x, z]) => P(x, z)))) / 1e6;
 }
@@ -218,7 +261,7 @@ function opReveal(o) {
  * Parts of the bounding box of the opening that are wall again (above an arch, beside rounded corners…):
  * polygons in wall-local (x, z), x measured from the wall start. Used by the 3D wall.
  */
-function openingFills(o, t) {
+export function openingFills(o, t) {
   if (o.type === 'window') {
     // balcony block: the wall under the window part stays
     const R = winOpRects(o, -o.w / 2, o.w / 2);
@@ -278,7 +321,7 @@ function opChains(o) {
  *  - cripples: short studs between the bent ПН and the lintel (above) or the sill track (below), pitch ≤ 200 mm;
  *  - L: total length of the bent ПН, mm.
  */
-function opFrame(o, step = 200) {
+export function opFrame(o, step = 200) {
   if (o.type !== 'opening' || isRectOutline(o)) return null;
   const { upper, lower, s, top } = opChains(o);
   const runsOf = (ch, zFlat) => {
@@ -327,7 +370,7 @@ function opFrame(o, step = 200) {
   return { runs, cripples, L };
 }
 /** Extrudes a polygon given in wall-local (x, z) across the wall thickness y0…y1 (for the 3D wall). */
-function prismXZ(mb, poly, y0, y1, colFace0, colFace1, colSide) {
+export function prismXZ(mb, poly, y0, y1, colFace0, colFace1, colSide) {
   if (poly.length < 3) return;
   for (const t of triPolyXY(poly)) {
     const [a, b, c] = t.map(i => poly[i]);
@@ -579,7 +622,7 @@ XT.opening = {
 };
 
 /** Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL. */
-function openingChecks(e) {
+export function openingChecks(e) {
   const out = [];
   const I = opInfo(e);
   if (!I) return [['bad', 'Проём не привязан к стене.']];

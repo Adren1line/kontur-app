@@ -9,7 +9,7 @@
  * Triangles of a mesh part → deduplicated points and 1-based index triples. The points are written relative to the origin `og` and rounded to the grid
  * `g` (0.1 mm by default; a coarser grid merges the vertices of fine tessellation and drops the triangles that collapse or repeat).
  */
-function ifcMeshIndex(pos, og = [0, 0, 0], g = 0.1) {
+export function ifcMeshIndex(pos, og = [0, 0, 0], g = 0.1) {
   const map = new Map(),
     pts = [],
     tri = [],
@@ -43,7 +43,7 @@ function ifcMeshIndex(pos, og = [0, 0, 0], g = 0.1) {
 }
 
 /** The bounding box of mesh parts: [x0, y0, z0, x1, y1, z1], or null when they are empty. */
-function ifcBounds(parts) {
+export function ifcBounds(parts) {
   const b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
   for (const m of parts)
     for (let i = 0; i + 2 < m.pos.length; i += 3)
@@ -60,7 +60,7 @@ function ifcBounds(parts) {
  * vertices (0.1 mm); a piece whose longest side is under `min(40, 3 % of the product)` mm goes when the product itself is over 150 mm. Small products stay whole.
  * Returns the parts (the same objects when nothing goes) and the number of the dropped pieces.
  */
-function ifcDropSmall(parts, bounds) {
+export function ifcDropSmall(parts, bounds) {
   const b = bounds || ifcBounds(parts);
   if (!b) return { parts, dropped: 0 };
   const D = Math.max(b[3] - b[0], b[4] - b[1], b[5] - b[2]);
@@ -133,10 +133,10 @@ function ifcDropSmall(parts, bounds) {
 }
 
 /** The grid (mm) the vertices of a product of the longest side D are rounded to in the «without small details» mode: finer for small products, 10 mm at most. */
-const ifcGrid = D => Math.min(10, Math.max(1, Math.round((D / 100) * 10) / 10));
+export const ifcGrid = D => Math.min(10, Math.max(1, Math.round((D / 100) * 10) / 10));
 
 /** Closed prism over a plan polygon (ear clipping), from z0 to z1: a Float32Array soup of triangles. */
-function prismTris(pts, z0, z1) {
+export function prismTris(pts, z0, z1) {
   const P_ = pts.map(p => [p.x, p.y]);
   let area = 0;
   for (let i = 0; i < P_.length; i++) {

@@ -1,3 +1,7 @@
+import { LV, WLV, lvCur } from '../slabs/levels.js';
+import { S, documentState } from '../../../core/document.js';
+import { P, add, mul } from '../../../core/geom.js';
+
 /**
  * blocks/building/walls/wall-tie.js
  *
@@ -58,7 +62,7 @@ function wallIsOuter(w) {
  * Extra wall height below the finished floor and above the wall top in the 3D model: {below, above} (mm, ≥ 0).
  * Only for walls standing on the floor of their level (z ≈ 0) and reaching close to the slab above.
  */
-function wallTie(e) {
+export function wallTie(e) {
   try {
     const mode = e.base || 'auto';
     if (mode === 'screed' || (mode === 'auto' && !wallIsOuter(e))) return { below: 0, above: 0 };

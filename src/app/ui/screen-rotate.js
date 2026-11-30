@@ -1,3 +1,13 @@
+import { startCmd } from '../blocks/commands/commands.js';
+import { defineTools } from '../blocks/commands/tools.js';
+import { log } from '../blocks/uikit/messages.js';
+import { pickAt } from '../blocks/view2d/picking.js';
+import { viewAng, viewRotSet } from '../blocks/view2d/viewport.js';
+import { winRotGet, winRotSet } from '../blocks/views/sheet-win.js';
+import { prims } from '../core/entity-geometry.js';
+import { D2R } from '../core/env.js';
+import { ang, dist, fmt, segPt, sub } from '../core/geom.js';
+
 /**
  * ui/screen-rotate.js
  *
@@ -15,14 +25,14 @@
 
 
 /** Angle in degrees in (−180, 180]. */
-function degOf(a) {
+export function degOf(a) {
   let d = (a / D2R) % 360;
   if (d > 180) d -= 360;
   if (d <= -180) d += 360;
   return Math.round(d * 1e6) / 1e6;
 }
 /** The angle (rad) of the screen, or of the active viewport window of a sheet: the command acts on the window there. */
-function curAngle() {
+export function curAngle() {
   const w = winRotGet();
   return w == null ? viewAng() : w;
 }
@@ -30,7 +40,7 @@ function curAngle() {
  * Sets the screen angle (degrees, counter-clockwise: how far the model is turned on the screen) and reports it. Inside
  * an active viewport window of a sheet the content of the window turns (a view state kept in the viewport, one undo step).
  */
-function setScreenAngle(deg) {
+export function setScreenAngle(deg) {
   const a = degOf(deg * D2R) * D2R;
   if (winRotGet() != null) {
     winRotSet(a);
@@ -63,7 +73,7 @@ function lineDirAt(e, p) {
 }
 let lineFirst = false;
 /** Starts ПОВОРОТЭКРАНА already in the [Линия] step (the «по линии» button of the corner widget). */
-function startRotLine() {
+export function startRotLine() {
   lineFirst = true;
   startCmd('rotscr');
 }
@@ -125,5 +135,5 @@ defineTools({
 });
 
 /** Anchor for app/boot.js: the command is registered when the module loads, before the «Сцена» tile is built. */
-function initScreenRotate() {}
+export function initScreenRotate() {}
 

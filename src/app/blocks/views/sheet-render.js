@@ -1,3 +1,38 @@
+import { byId } from '../building/walls/walls.js';
+import { panelSvgMM } from '../electrical/panel.js';
+import { furnModel, furnSheets } from '../furniture/furniture-drawings.js';
+import { acDim, acZ } from '../hvac/air-conditioners.js';
+import { ductLen3, ductPath3, hvDim, hvZ, ventLabel } from '../hvac/air-units.js';
+import { mfSvg } from '../plumbing/manifold.js';
+import { renderSpec } from '../spec/spec.js';
+import { dirty, drawModel, installCadShim } from '../view2d/render.js';
+import { DPR, rotBegin, rotEnd, swapWH, w2s, winAngSet } from '../view2d/viewport.js';
+import { capFillRule } from '../view3d/section-caps.js';
+import { mfIsoDrawing } from './mf-iso.js';
+import { nodeState } from './node.js';
+import { elecSchemeSvg } from './schemes.js';
+import {
+  SH_CAM,
+  applyVpLayers,
+  effVer,
+  lvName,
+  proj,
+  shIndex,
+  shInner,
+  shSize,
+  turnP,
+  vpAng,
+  vpModelView,
+  vpN,
+  vpPoly,
+  withLv,
+} from './sheet-model.js';
+import { camExtents, camFit, camOf, geoVer, soft3dGeo, soft3dPaint, soft3dSnaps, v3 } from './soft3d.js';
+import { customStamp, stampText } from './stamp-editor.js';
+import { S, docView, phaseMode, stageById, view, visible } from '../../core/document.js';
+import { ctx, swapCtx } from '../../core/env.js';
+import { NV, XT } from '../../core/xt.js';
+
 /**
  * blocks/views/sheet-render
  *
@@ -29,7 +64,7 @@
  * Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window
  * entered by a double click: win), the selected item.
  */
-const SHT = {
+export const SHT = {
   on: false,
   pv: { x: 210, y: 148, k: 2 },
   ms: null,
@@ -226,7 +261,7 @@ function scalesOf(sh) {
 }
 
 /* ---------- viewport titles ---------- */
-function vpTitle(it) {
+export function vpTitle(it) {
   if (it.title) return it.title;
   if (it.t === 'vp' && it.src.k === 'plan')
     return `План ${lvName(it.src.lv) ? '«' + lvName(it.src.lv) + '»' : ''}`.trim();
@@ -374,7 +409,7 @@ function planRaster(it) {
 }
 
 /** Fill of the section caps of a camera viewport ('black' | 'mat'): its own setting, else the rule of the source view kind. */
-function camFill(it) {
+export function camFill(it) {
   const s = it.src;
   if (s.fill === 'black' || s.fill === 'mat') return s.fill;
   const src = s.from != null ? byId(s.from) : null;
@@ -383,7 +418,7 @@ function camFill(it) {
   return capFillRule(kind, '');
 }
 /* camera viewports */
-function camClip(it) {
+export function camClip(it) {
   const s = it.src;
   const out = [];
   const src = s.from != null ? byId(s.from) : null;
@@ -429,7 +464,7 @@ function camClip(it) {
   if (s.cutZ) out.push({ n: [0, 0, -1], d: +s.cutZ, cut: true, cap: true });
   return out;
 }
-function camGeo(it) {
+export function camGeo(it) {
   const s = it.src;
   const restore = applyVpLayers(it);
   const ph0 = docView.phaseOv,
@@ -481,7 +516,7 @@ function fitExtents(it, G, dir) {
   return clip.length ? camExtents({ dir }, G, clip, vpAng(it)) : null;
 }
 /** The camera of a camera viewport (fitted to the geometry G first when it is not yet or «fit» is asked). */
-function camFor(it, G) {
+export function camFor(it, G) {
   const s = it.src;
   const dir = s.dir || (SH_CAM[s.view] || SH_CAM.iso)[1];
   if (!s.tgt || s.fit) {
@@ -500,7 +535,7 @@ function camFor(it, G) {
   return camOf({ dir, tgt: s.tgt, N: vpN(it), persp: !!s.persp, fov: s.fov || 45, dist: s.dist || 8000, vh: it.h });
 }
 /** Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one). */
-function camContentSize(it) {
+export function camContentSize(it) {
   const s = it.src;
   if (s.persp) return null;
   const dir = s.dir || (SH_CAM[s.view] || SH_CAM.iso)[1];
@@ -513,7 +548,7 @@ function camContentSize(it) {
   // camFit keeps 8 % of margin: N = 2·extent / (0.92·size)
   return { w: ex * 0.92, h: ey * 0.92 };
 }
-const camRasterX = it => camRaster(it);
+export const camRasterX = it => camRaster(it);
 function camRaster(it) {
   // the first fit changes the camera of the viewport: do it before the cache key
   if (it.src.fit || !it.src.tgt) camFor(it, camGeo(it));
@@ -559,7 +594,7 @@ function turnedBox(it) {
   return [it.w * ca + it.h * sa, it.w * sa + it.h * ca];
 }
 /** Projects a world point of a camera viewport to paper coords (the window angle of the viewport is applied). */
-function camToPaper(it, cam, v) {
+export function camToPaper(it, cam, v) {
   const q = cam.project(v);
   if (!q) return null;
   const d = turnP(vpAng(it), { x: q[0], y: q[1] });
@@ -567,7 +602,7 @@ function camToPaper(it, cam, v) {
 }
 const AX3 = { xy: [0, 0, 1], xz: [0, 1, 0], yz: [1, 0, 0] };
 /** Geometry of a 3D dimension: points of the dimension line and the value. */
-function dim3Geo(d) {
+export function dim3Geo(d) {
   const N = AX3[d.pl] || AX3.xy;
   const D = v3.sub(d.b, d.a);
   let dir;
@@ -768,7 +803,7 @@ function drawCamVp(it, direct) {
   } catch (err) {}
 }
 /** Snap points of a camera viewport in paper coords: [{p, w (world), k}]. */
-function camSnaps(it) {
+export function camSnaps(it) {
   const G = camGeo(it);
   const cam = camFor(it, G);
   return {
@@ -781,7 +816,7 @@ function camSnaps(it) {
 }
 
 /* ---------- inserted drawings ---------- */
-function imgSvg(it) {
+export function imgSvg(it) {
   const s = it.src;
   try {
     if (s.k === 'furn') {
@@ -819,7 +854,7 @@ function imgSvg(it) {
   return null;
 }
 /** The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, ... } or null. */
-function imgOf(it) {
+export function imgOf(it) {
   const key = JSON.stringify([it.src, effVer()]);
   let c = SHT.imgs.get(it.id);
   if (c && (c.key === key || (c.loading && Date.now() - c.t < 3000))) return c;
@@ -843,7 +878,7 @@ function imgOf(it) {
  * Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down)
  * at the window centre. Without its own «vw» the drawing is fitted into the window (turned by the window angle).
  */
-function imgWin(it, c) {
+export function imgWin(it, c) {
   const v = it.vw;
   if (v && v.z > 0 && Number.isFinite(+v.cx) && Number.isFinite(+v.cy)) return { z: +v.z, cx: +v.cx, cy: +v.cy };
   const a = vpAng(it),
@@ -945,7 +980,7 @@ function drawSpec(it) {
  * Draws the sheet into the current context with the current view as the paper view.
  * o.direct — viewports drawn directly (export); o.active — id of the viewport in model space; o.ui — selection marks.
  */
-function drawSheet(sh, o = {}) {
+export function drawSheet(sh, o = {}) {
   // the paper is drawn without the angle of an active window (a window turns only its own content)
   const winA = winAngSet(null);
   try {

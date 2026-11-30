@@ -1,3 +1,5 @@
+import { TFONT } from '../../core/env.js';
+
 /**
  * blocks/views/viewcube
  *
@@ -165,7 +167,7 @@ function vhPoly(c2d, q) {
  * Draws the view house at (x, y) in a size×size px square for the view direction dir; hover — what is under the
  * mouse (from vcPick) to highlight.
  */
-function vcDraw(c2d, x, y, size, dir, hover) {
+export function vcDraw(c2d, x, y, size, dir, hover) {
   const B = vcBasis(dir);
   const L = vcLayout(x, y, size);
   c2d.save();
@@ -318,7 +320,7 @@ const vcZ1 = v => (v < -VC_EDGE ? -1 : v > VC_EDGE ? 1 : 0);
  * What is under (px, py): {face, z, dir} — a side / edge / corner of the house (z — the zone vector) and the new
  * view direction; {compass, dir}; {home, dir}; or null.
  */
-function vcPick(x, y, size, dir, px, py) {
+export function vcPick(x, y, size, dir, px, py) {
   if (px < x || py < y || px > x + size || py > y + size) return null;
   const B = vcBasis(dir);
   const L = vcLayout(x, y, size);
@@ -363,7 +365,7 @@ function vcPick(x, y, size, dir, px, py) {
   return null;
 }
 /** Smooth turn from one direction to another (≈ Revit animation); calls step(dir) and then done(). */
-function vcTween(from, to, step, done) {
+export function vcTween(from, to, step, done) {
   const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
   const T = 260;
   const a = vcNrm(from),
@@ -386,7 +388,7 @@ function vcTween(from, to, step, done) {
   requestAnimationFrame(tick);
 }
 /** Orbit by a mouse drag: dx, dy in px → new direction (azimuth around Z, tilt limited away from the poles). */
-function vcOrbit(dir, dx, dy) {
+export function vcOrbit(dir, dx, dy) {
   const f = vcNrm(dir);
   let az = Math.atan2(f[1], f[0]);
   let el = Math.asin(Math.max(-1, Math.min(1, f[2])));

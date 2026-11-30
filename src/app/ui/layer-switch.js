@@ -1,3 +1,13 @@
+import { selEnts } from '../blocks/commands/commands.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { dirty } from '../blocks/view2d/render.js';
+import { sync3D } from '../blocks/view3d/build.js';
+import { V3 } from '../blocks/view3d/scene.js';
+import { S, documentState } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { renderLayers } from './layers-panel.js';
+
 /**
  * ui/layer-switch.js
  *
@@ -14,7 +24,7 @@
 
 
 
-const LSW_GROUPS = [
+export const LSW_GROUPS = [
   [
     'arch',
     'Архитектура',
@@ -126,7 +136,7 @@ function lswApply() {
   dirty();
   lswRender();
 }
-function lswRender() {
+export function lswRender() {
   const pop = $('#lswPop');
   if (!pop) return;
   const lab = { on: 'вкл', dim: 'тускло', off: 'выкл' };
@@ -184,7 +194,7 @@ function lswToggle(on) {
   if (LSW.open) lswRender();
 }
 /** Builds the switcher buttons on the plan and in the 3D bar. Called once by app/boot.js. */
-function initLayerSwitch() {
+export function initLayerSwitch() {
   const st = document.createElement('style');
   st.textContent = `.lswbtn{position:absolute;left:10px;top:10px;z-index:5;font:12px var(--ui,sans-serif);padding:4px 10px;border-radius:6px;border:1px solid var(--line,#3a4048);background:var(--panel,#20252b);color:var(--fg,#d9dde3);cursor:pointer;opacity:.92}.lswbtn.on{border-color:#d9a441;color:#f0c66a}
 #v3bar .lswbtn{position:static}

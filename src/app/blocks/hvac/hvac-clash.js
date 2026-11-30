@@ -1,3 +1,31 @@
+import { lvCur } from '../building/slabs/levels.js';
+import { structBox } from '../building/structure/structure.js';
+import { computeType, typeOf } from '../building/walls/wall-types.js';
+import { byId, opInfo } from '../building/walls/walls.js';
+import { aclD, aclZ } from './ac-lines.js';
+import { avFc, avFcDrawn, avSlabU, hvHooksAv } from './air-calc.js';
+import { acDim, acZ } from './air-conditioners.js';
+import { hvSpigots } from './air-units.js';
+import { ductJoints3, flexTrace } from './duct-joints.js';
+import { ductWallCrossings, penetrationRows, wallPassKind } from './duct-penetrations.js';
+import { isPvc } from './pvc-ducts.js';
+import { RF_KIND } from './rect-fittings.js';
+import { PSYS, pipeZ } from '../plumbing/pipes.js';
+import {
+  DEVK,
+  LP,
+  ductArea,
+  ductLen,
+  ductPerim,
+  ductW,
+  plen,
+  secTxt,
+  sizeWH,
+} from '../routing/engineering-data.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { P, clamp, dist, inPoly, segPt, segSeg } from '../../core/geom.js';
+import { query, queryAny } from '../../core/query.js';
+
 /**
  * blocks/hvac/hvac-clash
  *
@@ -458,7 +486,7 @@ function hcFind() {
  * Collisions of the ducts on the current level, cached by docVer (opts.fresh recomputes).
  * Returns [{ kind: 'hard'|'soft'|'slab'|'ceil'|'wall', lvl: 'bad'|'warn'|'info', a, b, p, z, msg, hole? }].
  */
-function hvacClashes(opts) {
+export function hvacClashes(opts) {
   const key = documentState.docVer + ':' + lvCur().id;
   if (hcCache.key !== key || (opts && opts.fresh)) {
     hcCache.v = hcFind();
@@ -467,7 +495,7 @@ function hvacClashes(opts) {
   return hcCache.v;
 }
 /** Model check: 'bad' and 'warn' duct collisions go to validate(); wall crossings with 'info' do not. */
-function hvacClashIssues(add_) {
+export function hvacClashIssues(add_) {
   for (const r of hvacClashes())
     if (r.lvl !== 'info') {
       const e = byId(r.a);
@@ -484,7 +512,7 @@ const hcSizeTxt = s => {
  * Ventilation quantities of the current level beyond duct length and bends: [{ grp, name, u, q, ids }].
  * Terminals are not repeated here: the specification already counts them as devices.
  */
-function hvacQty() {
+export function hvacQty() {
   const rows = new Map();
   const put = (grp, name, u, q, ids) => {
     const k = grp + '|' + name;

@@ -1,3 +1,10 @@
+import { GL_FIN_COL, GL_KIND, GL_PROF, GL_T, GL_THR, glassProfRun, glassThrRun } from './glass-hw.js';
+import { skinPut } from '../../catalog/skins.js';
+import { shade } from '../../electrical/device-series.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S } from '../../../core/document.js';
+import { MB } from '../../../core/mesh.js';
+
 /**
  * blocks/building/openings/glass-3d.js
  *
@@ -25,7 +32,7 @@ const g3Map = (p, off) => {
 };
 const g3Off = p => (p.kind === 'door' && (p.door || {}).type === 'slide' ? G3_OFF : 0);
 /** A cheap signature of the walls: the bar and the profiles depend on where the walls are. */
-function g3WallSig() {
+export function g3WallSig() {
   let n = 0,
     h = 0;
   for (const w of S.ents)
@@ -300,7 +307,7 @@ function g3SealV(mb, e, dir, z0, z1, t, lip, col, op) {
 }
 
 /* ---------- the element ---------- */
-function buildGlass(e, R, ceil) {
+export function buildGlass(e, R, ceil) {
   const c = R.c;
   const mb = MB();
   const G = GL_KIND[c.gk] || GL_KIND.clear;

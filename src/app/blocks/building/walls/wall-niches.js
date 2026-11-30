@@ -1,3 +1,24 @@
+import { isFramedType, typeOf } from './wall-types.js';
+import { byId, wallInfo } from './walls.js';
+import { defineTools } from '../../commands/tools.js';
+import { FINM, wallSideAt } from '../../finishes/finishing.js';
+import { isTileK, tileCfg } from '../../finishes/tiles.js';
+import { cwCreate } from '../../furniture/casework.js';
+import { hexOk } from '../../uikit/dom.js';
+import { cR, xGroups } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { pathPoly } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { W3 } from '../../view3d/placing.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, view } from '../../../core/document.js';
+import { ctx } from '../../../core/env.js';
+import { add, clamp, dot, fmt, mul, sub } from '../../../core/geom.js';
+import { changed, pushUndo } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+import { entsPush, newId } from '../../../core/model-api.js';
+import { TN, XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/walls/wall-niches.js
  *

@@ -1,3 +1,27 @@
+import { defineTools } from '../commands/tools.js';
+import {
+  AV_KIND,
+  avApplyNet,
+  avApplyRoomFlows,
+  avCity,
+  avCooling,
+  avKind,
+  avNoise,
+  avNorm,
+  avPeople,
+  avSeparate,
+  avSystems,
+  avTSum,
+} from './air-calc.js';
+import { hvacClashes, hvacQty } from './hvac-clash.js';
+import { ventVelColorSet } from './vent-api.js';
+import { DEVK, secTxt, sysOf } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { openWindow } from '../uikit/window.js';
+import { S } from '../../core/document.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { selectAndShow } from '../../ui/side-panel.js';
+
 /**
  * blocks/hvac/air-panel
  *
@@ -51,7 +75,7 @@ function avEnsure() {
   m.addEventListener('change', avChange);
   return m;
 }
-function openAirCalc(t) {
+export function openAirCalc(t) {
   if (!S.vent) return;
   if (t) avTab = t;
   avEnsure().hidden = false;
@@ -279,7 +303,7 @@ function avChange(ev) {
 }
 
 /** Buttons «Расчёт климата…» anywhere in the program (data-avopen = the tab). */
-function initAirCalc() {
+export function initAirCalc() {
   try {
     document.addEventListener('click', ev => {
       const b = ev.target.closest && ev.target.closest('[data-avopen]');
@@ -307,7 +331,7 @@ defineTools({
 
 const avPeopleDef = z => avPeople({ ...z, ppl: '' });
 /** Group «Вентиляция и климат» in the Properties of a room (floor zone). */
-function avRoomPanel(z) {
+export function avRoomPanel(z) {
   let R = null,
     L = null,
     row = null;

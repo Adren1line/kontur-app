@@ -1,3 +1,30 @@
+import { floorAt } from '../slabs/floors.js';
+import { allEnts, lvMark } from '../slabs/levels.js';
+import { computeType, isKnauf, typeOf } from '../walls/wall-types.js';
+import { byId, wallInfo } from '../walls/walls.js';
+import { defineTools } from '../../commands/tools.js';
+import { addEntNoUndo } from '../../drafting/modify.js';
+import { pipeZ, portsOf } from '../../plumbing/pipes.js';
+import { LP, devF, devS } from '../../routing/engineering-data.js';
+import { esc } from '../../uikit/dom.js';
+import { cR, xGroups } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { drawEnt, pathPoly } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { openViews } from '../../views/views.js';
+import { S, ensureLayer, view } from '../../../core/document.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { $, C, D2R, ctx } from '../../../core/env.js';
+import { P, add, clamp, dist, dot, inPoly, mid, mul, nrm, segPt, sub } from '../../../core/geom.js';
+import { addEnt, changed } from '../../../core/history.js';
+import { MB, mitreRing } from '../../../core/mesh.js';
+import { queryFirst } from '../../../core/query.js';
+import { XT } from '../../../core/xt.js';
+import { groupName } from '../../../ui/browser-panel.js';
+import { selectAndShow } from '../../../ui/side-panel.js';
+import { themeState } from '../../../ui/theme.js';
+
 /**
  * blocks/building/structure/revision-hatches.js
  *
@@ -80,7 +107,7 @@ function cladDepth(w, side) {
   }
 }
 // frame of the hatch: o (centre on the finished face, plan), u along, n outward; z0 bottom (wall) / surface (floor, ceiling)
-function hatchFrame(e) {
+export function hatchFrame(e) {
   const pl = e.plane;
   if (pl === 'wall') {
     const w = byId(e.host);
@@ -346,7 +373,7 @@ function hatchReach(h) {
   }
   return out;
 }
-function hatchesNear(e) {
+export function hatchesNear(e) {
   const pts = refPts(e).slice(0, e.type === 'fix' && e.kind === 'bath' ? 1 : 99);
   return S.ents.filter(h => h.type === 'rhatch' && pts.some(r => inHatchReach(h, r.p, r.z)));
 }
@@ -376,7 +403,7 @@ function needsAccess(e) {
   }
   return null;
 }
-function hatchIssues(add_) {
+export function hatchIssues(add_) {
   for (const e of S.ents) {
     const why = needsAccess(e);
     if (why && !hatchesNear(e).length) add_(e, 'warn', why, refPts(e)[0].p);
@@ -696,7 +723,7 @@ function hatchView(h, quiet) {
   if (!quiet) log(`Создан вид узла люка ${h.name}: 3D с разносом частей и спецификацией (Проектные виды)`);
   return v;
 }
-function hatchViewExtra(v) {
+export function hatchViewExtra(v) {
   const e = v && v.e;
   if (!e || !e.vw || !e.vw.hatch) return;
   const h = byId(e.vw.hatch);
@@ -826,14 +853,14 @@ function mkRHatch() {
     }
   };
 }
-function addRH(o) {
+export function addRH(o) {
   o.name = htName();
   const e = addEnt({ ...o, layer: ensureLayer('Ревизионные люки') });
   if (themeState.UI.hatchView !== false) hatchView(e, true);
   log(`Люк ${e.name} ${e.w}×${e.h}: создан вид узла (3D, разнос, спецификация) — «Проектные виды»`);
   return e;
 }
-function gbOps(e) {
+export function gbOps(e) {
   const r = [...(e.ops || [])];
   for (const h of S.ents) {
     if (h.type !== 'rhatch' || h.plane !== 'box' || h.host !== e.id) continue;
@@ -846,7 +873,7 @@ function gbOps(e) {
 
 /* tools, commands, menus */
 /** Niches cut into a wall by revision hatches (part of wallNiches). */
-function hatchWallNiches(w) {
+export function hatchWallNiches(w) {
   const out = [];
   for (const h of S.ents) {
     if (h.type !== 'rhatch' || h.plane !== 'wall' || h.host !== w.id) continue;
@@ -871,7 +898,7 @@ function hatchWallNiches(w) {
 }
 
 /** Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling). */
-function hatchAxis(e) {
+export function hatchAxis(e) {
   const F = hatchFrame(e);
   if (!F) return null;
   return F.vert ? new THREE.Vector3(F.n.x, F.n.y, 0) : new THREE.Vector3(0, 0, F.ceil ? -1 : 1);

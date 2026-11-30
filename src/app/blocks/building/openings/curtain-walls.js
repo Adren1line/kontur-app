@@ -1,3 +1,14 @@
+import { defWinCfg } from './windows.js';
+import { opInfo } from '../walls/walls.js';
+import { defineTools } from '../../commands/tools.js';
+import { esc } from '../../uikit/dom.js';
+import { cGrp, openGroups } from '../../uikit/forms.js';
+import { fillPoly, hexA, seg, strokePrims } from '../../view2d/render.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { ctx } from '../../../core/env.js';
+import { P, add, ang, cross, dot, fmt, mul, sub } from '../../../core/geom.js';
+import { MB } from '../../../core/mesh.js';
+
 /**
  * blocks/building/openings/curtain-walls.js
  *
@@ -24,7 +35,7 @@
 
 
 /* ---------- catalogues (typical published values; check against the system catalogue before ordering) ---------- */
-const ALU_SYS = {
+export const ALU_SYS = {
   alt_f50: {
     n: 'Alutech ALT F50 — стоечно-ригельная, тёплая',
     kind: 'stick',
@@ -122,7 +133,7 @@ const ALU_RAL = [
   ['#7a6a55', 'Бронза (анодирование)'],
   ['#4b4e52', 'Графит RAL 7024']
 ];
-function aluDefaults(w, h) {
+export function aluDefaults(w, h) {
   const nc = Math.max(1, Math.round(w / 1250)),
     door = w >= 1800 && h >= 2200;
   const cells = {};
@@ -148,7 +159,7 @@ function aluDefaults(w, h) {
   };
 }
 /** Window config of a new aluminium glazing. */
-function winAluCfg(w, h) {
+export function winAluCfg(w, h) {
   return { ...defWinCfg(w), kind: 'alu', alu: aluDefaults(w, h) };
 }
 const aluList = (s, total, n0) => {
@@ -300,7 +311,7 @@ function aluLeaves(M, k) {
 }
 
 /* ---------- 3D ---------- */
-function buildAlu3(e) {
+export function buildAlu3(e) {
   const M = aluModel(e);
   if (!M) return null;
   const A = M.A,
@@ -447,7 +458,7 @@ function buildAlu3(e) {
 }
 
 /* ---------- plan ---------- */
-function drawAluPlan(o, col, ghost) {
+export function drawAluPlan(o, col, ghost) {
   const M = aluModel(o);
   if (!M) return;
   const Wp = M.Wp;
@@ -492,7 +503,7 @@ function drawAluPlan(o, col, ghost) {
 
 /* ---------- specification ---------- */
 const aluKgm = d => Math.round((1.15 + d * 0.0135) * 100) / 100;
-function aluSpec(e, put, opens, wkit) {
+export function aluSpec(e, put, opens, wkit) {
   const M = aluModel(e);
   if (!M) return;
   const A = M.A,
@@ -665,7 +676,7 @@ function aluSpec(e, put, opens, wkit) {
 }
 
 /* ---------- checks ---------- */
-function aluChecks(e) {
+export function aluChecks(e) {
   const M = aluModel(e);
   if (!M) return [];
   const out = [];
@@ -734,7 +745,7 @@ function aluChecks(e) {
 }
 
 /* ---------- panel ---------- */
-function aluPanel(e) {
+export function aluPanel(e) {
   const M = aluModel(e);
   if (!M) return '';
   const A = M.A;

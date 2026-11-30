@@ -1,3 +1,7 @@
+import { ductTransition3, rectDuctBody } from './duct-fittings.js';
+import { busJoint3 } from './vent-shafts.js';
+import { fmt } from '../../core/geom.js';
+
 /**
  * blocks/hvac/rect-fittings
  *
@@ -14,7 +18,7 @@
 
 
 /** The names of the kinds of rectangular fittings. */
-const RF_KIND = {
+export const RF_KIND = {
   rred: 'Переход прямоугольный',
   rrc: 'Переход прямоугольник–круг',
   rjog: 'Утка прямоугольная',
@@ -24,7 +28,7 @@ const RF_KIND = {
   rflg: 'Адаптер-фланец патрубка'
 };
 /** Whether the kind is one of the rectangular fittings. */
-const isRF = kind => Object.prototype.hasOwnProperty.call(RF_KIND, kind);
+export const isRF = kind => Object.prototype.hasOwnProperty.call(RF_KIND, kind);
 /** The part of a spigot beyond the body of the part, mm (the stub the duct joins). */
 const EXT = 40;
 const SQ = Math.SQRT1_2;
@@ -96,11 +100,11 @@ function rfLen(e) {
   }
 }
 /** Distance from the point of the part to its inlet spigot (along −x), mm. */
-function rfInOff(e) {
+export function rfInOff(e) {
   return (e.kind === 'rbend' ? bendLeg(e) : rfLen(e) / 2) + EXT;
 }
 /** Body size in the local frame for the units' contract: [length, depth in the plan, height]. */
-function rfDim(e) {
+export function rfDim(e) {
   const a = rfSecA(e),
     b = rfSecB(e);
   if (e.kind === 'rbend') {
@@ -119,7 +123,7 @@ function outVec(e) {
   return e.plane === 'v' ? [c, 0, s * sn] : [c, s * sn, 0];
 }
 /** Spigots of a part in the local frame: { x, y, z, dir, d, shape?, w?, hh?, role, sys, n }. */
-function rfSpigotsL(e) {
+export function rfSpigotsL(e) {
   const sys = e.sys || null,
     a = rfSecA(e),
     b = rfSecB(e),
@@ -178,7 +182,7 @@ function ribbon(c, hw) {
   return [...L, ...R.reverse()];
 }
 /** Outline of a part on the plan, a closed polygon in the local frame: [[x, y], …]. */
-function rfPoly(e) {
+export function rfPoly(e) {
   const a = rfSecA(e),
     b = rfSecB(e),
     L = rfLen(e);
@@ -260,7 +264,7 @@ function rfPoly(e) {
   ];
 }
 /** The label of a part: the name and the sections. */
-function rfLabel(e) {
+export function rfLabel(e) {
   const a = rfSecA(e),
     b = rfSecB(e);
   switch (e.kind) {
@@ -281,19 +285,19 @@ function rfLabel(e) {
   }
 }
 /** The row of the specification: { k (key), name, u }. */
-function rfSpec(e) {
+export function rfSpec(e) {
   const nm = rfLabel(e);
   return { k: `hvrf${e.kind}${nm}`, name: `${nm}, оцинкованная сталь, фланцы на шинорейке`, u: 'шт' };
 }
 /** The short text on the plan under the part. */
-const rfMark = e => rfLabel(e);
+export const rfMark = e => rfLabel(e);
 /** The ζ-sizing data of a part for the flow calculation: the areas of its sections, m², and the length, m. */
-function rfAreas(e) {
+export function rfAreas(e) {
   const A = s => (s.shape === 'rect' ? (s.w * s.hh) / 1e6 : (Math.PI * s.d * s.d) / 4e6);
   return { F1: A(rfSecA(e)), F2: A(rfSecB(e)), len: rfLen(e) / 1000 };
 }
 /** Defaults of a new part of a kind (o — what the command remembers: sizes). */
-function rfDefaults(kind, o = {}) {
+export function rfDefaults(kind, o = {}) {
   const w = o.w || 400,
     hh = o.hh || 200;
   switch (kind) {
@@ -320,7 +324,7 @@ function rfDefaults(kind, o = {}) {
   }
 }
 /** Rows of the properties of a part: [[label, key, type, options?]]. */
-function rfRows(e, sysOpts) {
+export function rfRows(e, sysOpts) {
   const pl = [
     ['h', 'горизонтальный (в плане)'],
     ['v', 'вертикальный (вверх / вниз)']
@@ -442,7 +446,7 @@ function rfRows(e, sysOpts) {
   return [...r, ...tail];
 }
 /** A flange of a rectangular spigot: the bus rail (busJoint3) at the end of the stub, across the run. */
-function rfFlange(mb, tip, dir, w, hh, col) {
+export function rfFlange(mb, tip, dir, w, hh, col) {
   const u = dir[2] ? [0, 0, Math.sign(dir[2])] : dir,
     sx = Math.abs(dir[2]) > 0.9 ? [1, 0, 0] : [-dir[1], dir[0], 0];
   const l = Math.hypot(sx[0], sx[1], sx[2]) || 1;
@@ -481,7 +485,7 @@ function stub(mb, q, base, col, dark) {
 }
 const FR = { s: [0, 1, 0], v: [0, 0, 1] };
 /** 3D of a part in its local frame (the axis at z = 0): the body, the stubs, the flanges on the rectangular ends. */
-function rfBuild(mb, e, col, dark) {
+export function rfBuild(mb, e, col, dark) {
   const a = rfSecA(e),
     b = rfSecB(e),
     L = rfLen(e),

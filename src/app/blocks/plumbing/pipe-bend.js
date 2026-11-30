@@ -1,3 +1,10 @@
+import { wallInfo } from '../building/walls/walls.js';
+import { fitEligible } from './pipe-fit.js';
+import { PSYS, pipeZ, pkind, plib, portAt } from './pipes.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { inPoly, segPt } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/plumbing/pipe-bend
  *
@@ -25,7 +32,7 @@
  * give 5·D with a bend support. Check the catalogue of the chosen manufacturer. The names of the multilayer PE-Xc / PE-MDXc pipes are for the
  * materials added later (the table is the one place of these numbers).
  */
-const BEND_K = {
+export const BEND_K = {
   'PE-Xc (PEX) сшитый полиэтилен': { tool: 5, hand: 8 },
   'PE-Xc многослойный (PE-Xc/EVOH)': { tool: 5, hand: 8 },
   'PE-MDXc многослойный': { tool: 5, hand: 8 },
@@ -56,7 +63,7 @@ function bendAuto(e) {
   );
 }
 /** Minimal bend radius of the pipe, mm: k·D by the material and the way of bending. */
-const bendRmin = e =>
+export const bendRmin = e =>
   (BEND_K[e.mat] || BEND_K['PE-Xc (PEX) сшитый полиэтилен'])[e.bendTool === 'hand' ? 'hand' : 'tool'] * e.d;
 
 /** Vector a − b (3D arrays). */
@@ -410,7 +417,7 @@ function bendComponent(c, lam) {
 
 const BND_CACHE = { v: -1, map: new Map() };
 /** The bend plan of an auto pipe: Map vertex index → { R, elbow, rmin, th, t }, or null (not an auto pipe, or not in the document). */
-function bendPlan(e) {
+export function bendPlan(e) {
   if (!bendAuto(e)) return null;
   if (BND_CACHE.v !== documentState.docVer) {
     BND_CACHE.v = documentState.docVer;
@@ -424,7 +431,7 @@ function bendPlan(e) {
   return BND_CACHE.map.get(e.id) || null;
 }
 /** Part of the 3D key of a pipe: the radii and elbows of its «auto» turns (they depend on the neighbours, not only on the pipe). */
-function bendKey(e) {
+export function bendKey(e) {
   const pl = bendPlan(e);
   return pl ? [...pl].map(([i, v]) => [i, Math.round(v.R * 10), v.elbow ? 1 : 0]) : 0;
 }

@@ -1,3 +1,20 @@
+import { ASSETS, idb } from '../catalog/assets.js';
+import { vaultFileOn, vaultIsWrapped, vaultUnwrapFile, vaultWrapFile } from '../catalog/vault.js';
+import { projectAssetsIn, projectRemapAssets } from './asset-intake.js';
+import { filesState, unpackAsset } from './files.js';
+import { busy, readFile } from './import.js';
+import { inflateLimited } from './inflate-limit.js';
+import { saveAsk, saveSnapshot } from './save-contents.js';
+import { log } from '../uikit/messages.js';
+import { zoomExtents } from '../view2d/viewport.js';
+import { S, documentState, hideReset } from '../../core/document.js';
+import { cv } from '../../core/env.js';
+import { changed, pushUndo, restore } from '../../core/history.js';
+import { xInit } from '../../core/model-api.js';
+import { docShapeError } from '../../core/sanity.js';
+import { openCatalog } from '../../ui/catalog.js';
+import { vaultAsk } from '../../ui/vault-ui.js';
+
 /**
  * io/kontur-format.js
  *
@@ -24,7 +41,7 @@
      [u32 dataLength][4 ASCII type][u8 codec][u32 rawLength][data][u32 CRC32 of type..data]
    types: META (json), PROJ (json, the model), ASST (asset: u32 jsonLen + json + float32 mesh data), THMB (png), END_
    codec: 0 = stored, 1 = deflate-raw (browser CompressionStream); little-endian */
-const KON_SIG = [0x89, 0x4b, 0x4f, 0x4e, 0x54, 0x55, 0x52, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]; // \x89 K O N T U R \r \n \x1a \n \0
+export const KON_SIG = [0x89, 0x4b, 0x4f, 0x4e, 0x54, 0x55, 0x52, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]; // \x89 K O N T U R \r \n \x1a \n \0
 const KON_VER = [1, 0];
 const KON_CRC = (() => {
   const t = new Uint32Array(256);
@@ -124,7 +141,7 @@ async function konThumb() {
     return null;
   }
 }
-async function konBuild(opt = {}) {
+export async function konBuild(opt = {}) {
   const ids = new Set(S.ents.filter(e => e.type === 'inst').map(e => e.asset));
   if (!opt.lean) for (const e of S.ents) for (const f of (e.meta && e.meta.files) || []) ids.add(f.id);
   const assets = [...ids].map(id => ASSETS.get(id)).filter(a => a && !a.builtin);
@@ -161,7 +178,7 @@ function konSigHead() {
   dv.setUint32(16, 0, true);
   return h;
 }
-async function konRead(buf) {
+export async function konRead(buf) {
   const u8 = new Uint8Array(buf);
   if (u8.length < 20 || KON_SIG.some((b, i) => u8[i] !== b)) throw new Error('Это не файл проекта Контура (.kontur)');
   const dv = new DataView(buf);
@@ -197,7 +214,7 @@ async function konRead(buf) {
 }
 // inside claude.ai only allow-listed extensions can be saved: there the file gets «.kontur.txt» (same bytes; Контур opens it either way).
 // Outside claude.ai (own hosting, desktop wrapper, local file) the browser saves a real «.kontur».
-async function saveKontur(opt) {
+export async function saveKontur(opt) {
   // what goes into the file beyond the plan, and «Без служебных данных» (SEC-13); tests pass opt to skip the question
   const ask = opt || (await saveAsk('Сохранить проект', vaultFileOn()));
   if (!ask) return log('Сохранение отменено');
@@ -252,7 +269,7 @@ async function saveKontur(opt) {
     else log('Не удалось сохранить: ' + ((e && e.message) || e), true);
   }
 }
-async function openKontur(f) {
+export async function openKontur(f) {
   busy('Открываю .kontur…');
   try {
     let buf = await readFile(f, false);
@@ -331,7 +348,7 @@ function checkAssets(list, packed = true) {
     }
   });
 }
-async function openJson(f) {
+export async function openJson(f) {
   busy('Читаю файл…');
   try {
     let o;

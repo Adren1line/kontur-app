@@ -1,3 +1,7 @@
+import { S } from '../../core/document.js';
+import { TAU } from '../../core/env.js';
+import { clamp } from '../../core/geom.js';
+
 /**
  * blocks/electrical/pendants
  *
@@ -13,7 +17,7 @@
 
 
 /** The kinds of lights that hang on a suspension. */
-const PEND_KINDS = ['lpend', 'lchand', 'lpendL', 'lring'];
+export const PEND_KINDS = ['lpend', 'lchand', 'lpendL', 'lring'];
 /** Defaults of the old parameters of the four kinds (the same numbers as LCD in lights.js). */
 const PEND_DEF = {
   lpend: { shape: 'dome', drop: 700, dia: 350, n: 1 },
@@ -138,7 +142,7 @@ const PEND_CANOPY = [
   ['shared', 'общая на несколько подвесов']
 ];
 /** Materials of metal shades (a colour of the shade of its own wins over them). */
-const PEND_MATS = {
+export const PEND_MATS = {
   brass: '#b8923e',
   copper: '#b4693f',
   chrome: '#c9cdd1',
@@ -148,7 +152,7 @@ const PEND_MATS = {
   white: '#f1efe9'
 };
 /** Lamp bases: default power of a lamp, W. */
-const PEND_BASES = { E27: 8, E14: 5, GU10: 6, LED: 0 };
+export const PEND_BASES = { E27: 8, E14: 5, GU10: 6, LED: 0 };
 
 /** Name of a form by its id ('' when unknown). */
 function pendFormName(id) {
@@ -161,7 +165,7 @@ function pendSuspName(id) {
   return s ? s[1] : '';
 }
 /** Is the light a pendant that uses the new model (a new form or any new parameter is set)? Old lights return false. */
-function pendIsNew(e) {
+export function pendIsNew(e) {
   if (!e || e.type !== 'dev' || !PEND_KINDS.includes(e.kind) || !e.lc) return false;
   const c = e.lc;
   if (NEW_KEYS.some(k => pendHas(c[k]))) return true;
@@ -178,7 +182,7 @@ function pendFormId(e) {
   return 'linear';
 }
 /** Height of a shade from the point where the suspension is fixed to its lowest point, mm, for the radius R. */
-function pendShadeH(form, R) {
+export function pendShadeH(form, R) {
   switch (form) {
     case 'cone':
       return R * 1.0;
@@ -226,7 +230,7 @@ const lvl = (i, n) => {
  * dz — how much a unit hangs lower than the top one (≥ 0), depth — from the fixing point of the top unit (the top of its shade, the hub of a
  * chandelier) down to the lowest point of the fixture, rc — the radius of the group of suspension points.
  */
-function pendLayout(e) {
+export function pendLayout(e) {
   const k = e.kind,
     c = e.lc || {},
     d0 = PEND_DEF[k] || {};
@@ -344,7 +348,7 @@ function pendArms(R, n) {
   return out;
 }
 /** Length of the suspension of a light, mm: as set (lc.drop), or from the height of the lowest point when the mode is «низ на высоте». */
-function pendDrop(e, zc = e.z || S.ceil || 2700) {
+export function pendDrop(e, zc = e.z || S.ceil || 2700) {
   const c = e.lc || {},
     d0 = PEND_DEF[e.kind] || {};
   if (c.by === 'floor' && +c.low > 0) {
@@ -358,7 +362,7 @@ function pendBottom(e, zc = e.z || S.ceil || 2700) {
   return Math.round(zc - pendDrop(e, zc) - pendLayout(e).depth);
 }
 /** Number of lamps of a fixture (the shades, the arms, the rings). */
-function pendLamps(e) {
+export function pendLamps(e) {
   return pendLayout(e).lamps;
 }
 /** Power of one lamp, W: as set or by the base (0 for built-in LED). */
@@ -368,7 +372,7 @@ function pendLampW(e) {
   return PEND_BASES[c.base] || 0;
 }
 /** Name of a new-model fixture for the specification: the kind, the form, the number of shades, the suspension and its length. */
-function pendName(e, base) {
+export function pendName(e, base) {
   if (!pendIsNew(e)) return base;
   const c = e.lc || {},
     L = pendLayout(e),
@@ -389,7 +393,7 @@ function pendName(e, base) {
   return `${base}: ${parts.join(', ')}`;
 }
 /** The lamps of a fixture for the specification: put(section key, { name, u }, row => …). */
-function pendSpec(e, put) {
+export function pendSpec(e, put) {
   if (!pendIsNew(e)) return;
   const c = e.lc || {};
   if (!c.base || c.base === 'LED') return;
@@ -402,7 +406,7 @@ function pendSpec(e, put) {
   });
 }
 /** After a field of a new-model light changed: the power of the light follows the lamps (lamp power × number of lamps). */
-function pendOnSet(e, path) {
+export function pendOnSet(e, path) {
   if (!pendIsNew(e) || !/^lc\.(base|lampW|n|arms|arr|rings|shape|style)$/.test(path)) return;
   const c = e.lc || {};
   if (!c.base || c.base === 'LED') return;
@@ -410,7 +414,7 @@ function pendOnSet(e, path) {
   if (w > 0) e.pw = Math.round(w * pendLamps(e) * 10) / 10;
 }
 /** Colour of the light of the lamps by the colour temperature. */
-function pendLampColor(c) {
+export function pendLampColor(c) {
   const t = +c.cct || 2700;
   return t <= 2400 ? '#ffd48a' : t <= 2800 ? '#ffe3ae' : t <= 3200 ? '#fff0c8' : t <= 4200 ? '#fff8e8' : '#eef4ff';
 }
@@ -452,7 +456,7 @@ function pendFoot(e) {
   ];
 }
 /** Draws the outline of a new-model light on the plan: dashed, at the real size (called from drawDev through DEVK[kind].planX). */
-function pendPlan(e, api) {
+export function pendPlan(e, api) {
   const F = pendFoot(e);
   if (!F.length) return;
   const { ctx, L, circ, poly } = api;
@@ -466,7 +470,7 @@ function pendPlan(e, api) {
   ctx.restore();
 }
 /** Rows of the properties panel of a pendant for the xRows form: [label, path, type, options]. */
-function pendRows(e) {
+export function pendRows(e) {
   const c = e.lc || {},
     k = e.kind,
     L = pendLayout(e),
@@ -624,7 +628,7 @@ function pendRows(e) {
   return R;
 }
 /** The words and values of the options of the command СВЕТИЛЬНИК: the forms (kind + patch of lc), the suspensions, the arrangements. */
-function pendCmdOptions() {
+export function pendCmdOptions() {
   const forms = PEND_FORMS.map(f => [f.id, f.n, f.kw]);
   return [
     {
@@ -709,7 +713,7 @@ function pendCmdOptions() {
   ];
 }
 /** The bounding box of the outline of a new-model fixture in local coordinates [x0, x1, y0, y1] when it is wider than a plain board (360 mm); else null. */
-function pendBox(e) {
+export function pendBox(e) {
   const F = pendFoot(e);
   if (!F.length) return null;
   let x0 = 1e9,

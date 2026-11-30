@@ -1,3 +1,32 @@
+import { distToPoly, floorAt, floorChecks, floorZoneAt } from '../building/slabs/floors.js';
+import { lvMark } from '../building/slabs/levels.js';
+import { CUTK } from '../building/slabs/plan-cutters.js';
+import { wallInfo } from '../building/walls/walls.js';
+import { mkFix } from '../commands/element-commands.js';
+import { defineTools } from '../commands/tools.js';
+import {
+  DRT,
+  tdBuild,
+  tdCut,
+  tdFacts,
+  tdFoot,
+  tdIs,
+  tdKey,
+  tdPanel,
+  tdPlan,
+  tdPort,
+  tdSet,
+  tdSpec,
+} from './drain-tece.js';
+import { FIXK } from './fixtures.js';
+import { insTh } from './pipe-network.js';
+import { pipeZ, pkind } from './pipes.js';
+import { LP } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR } from '../uikit/forms.js';
+import { S } from '../../core/document.js';
+import { inPoly, polyCentroid } from '../../core/geom.js';
+
 /**
  * blocks/plumbing/drains
  *
@@ -103,7 +132,7 @@ function drainLegs(mb, e, x0, x1, y0, y1, zb, n = 4) {
   }
   mb.smooth(false);
 }
-function drainH(e) {
+export function drainH(e) {
   const c = e.cfg,
     M = DRN[c.model] || DRN.sq;
   if (tdIs(c)) return tdSet(c).H;
@@ -111,16 +140,16 @@ function drainH(e) {
   return c.low && M.H.low ? M.H.low : M.H.std;
 }
 /** The figures of the manufacturer of a TECE drain (mounting height, travel of the supports, slope, flow) or null for the others. */
-function drainFacts(e) {
+export function drainFacts(e) {
   return tdIs(e.cfg) ? tdFacts(e.cfg) : null;
 }
-function drainName(e) {
+export function drainName(e) {
   const c = e.cfg,
     M = DRN[c.model] || DRN.sq;
   if (tdIs(c)) return drSq(c) ? `${M.sh} ${tdSet(c).size}×${tdSet(c).size}` : `${M.sh} ${tdSet(c).L}`;
   return c.model === 'sq' ? `${M.sh} ${c.size}×${c.size}` : `${M.sh} L=${c.L}`;
 }
-function drainY(e) {
+export function drainY(e) {
   const c = e.cfg,
     M = DRN[c.model] || DRN.sq;
   if (drSq(c)) return 0;
@@ -462,7 +491,7 @@ FIXK.fdrain = {
   }
 };
 /* pipes and conduits in the screed */
-function pipeScreedZ(e, p) {
+export function pipeScreedZ(e, p) {
   const F = floorAt(p);
   return F.slabTop + e.d / 2 + insTh(e) + 1;
 }
@@ -470,7 +499,7 @@ function pipeScreedZ(e, p) {
  * A point of a pipe inside a wall (chase) or a plasterboard box / lining (r — outer radius of the pipe as a margin):
  * there the pipe is chased or boxed in and its level is set on site, the screed thickness does not matter.
  */
-function pipeInWallZone(p, r = 0) {
+export function pipeInWallZone(p, r = 0) {
   for (const o of S.ents) {
     let poly = null;
     if (o.type === 'wall') {
@@ -482,7 +511,7 @@ function pipeInWallZone(p, r = 0) {
   }
   return null;
 }
-function screedIssues(add_) {
+export function screedIssues(add_) {
   for (const e of S.ents) {
     if (e.type === 'floorz') {
       for (const [l, m] of floorChecks(e)) if (l !== 'info') add_(e, l, m, polyCentroid(e.pts));

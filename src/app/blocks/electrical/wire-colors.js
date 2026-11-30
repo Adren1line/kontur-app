@@ -1,3 +1,8 @@
+import { byId } from '../building/walls/walls.js';
+import { wireTopo } from './wiring.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { S, documentState, visible } from '../../core/document.js';
+
 /**
  * blocks/electrical/wire-colors
  *
@@ -16,7 +21,7 @@
 
 
 /** Colour categories: name, the scale (W at the darkest shade), the two ends of the shade. */
-const WCAT = {
+export const WCAT = {
   sock: { n: 'Розетки', lo: [32, 100, 60], hi: [18, 100, 36], max: 3500 },
   light: { n: 'Освещение', lo: [48, 100, 42], hi: [38, 100, 28], max: 300 },
   pow: { n: 'Силовые', lo: [212, 85, 58], hi: [222, 80, 34], max: 7000 },
@@ -25,7 +30,7 @@ const WCAT = {
   feed: { n: 'Прочие от щита', lo: [4, 75, 50], hi: [4, 75, 50], max: 0 }
 };
 /** Fine wire kinds (wireKind) → colour category. */
-const KIND_CAT = {
+export const KIND_CAT = {
   sw: 'light',
   swp: 'light',
   swx: 'light',
@@ -40,7 +45,7 @@ const KIND_CAT = {
   feed: 'feed'
 };
 /** What a dedicated socket feeds (the property «Назначение» of a socket). */
-const DEDICATED = {
+export const DEDICATED = {
   '': 'Общая',
   boiler: 'Бойлер',
   hob: 'Варочная панель',
@@ -53,7 +58,7 @@ const DEDICATED = {
   other: 'Другая техника'
 };
 /** Typical power of the appliances, W (set on the socket when chosen). */
-const DEDICATED_PW = {
+export const DEDICATED_PW = {
   boiler: 2000,
   hob: 7000,
   oven: 3500,
@@ -67,7 +72,7 @@ const DEDICATED_PW = {
 const DED_RX = /бойлер|водонагрев|варочн|плит[аыуе]?\b|электроплит|духов|свч|микроволн|стирал|посудомо|сушил|кондиц/i;
 
 /** True when a group or socket is a dedicated line for one appliance. */
-function isDedicated(d, group) {
+export function isDedicated(d, group) {
   if (d && d.type === 'dev' && d.ded) return true;
   // a 230 V outlet for an appliance (electrical outlet «Техника / прибор»)
   if (
@@ -97,13 +102,13 @@ function hsl([h, s, l]) {
   return '#' + f(0) + f(8) + f(4);
 }
 /** The shade of a category for a load P, W (t 0..1 — pale..deep). */
-function wcatColor(cat, P) {
+export function wcatColor(cat, P) {
   const C = WCAT[cat] || WCAT.feed;
   const t = C.max ? Math.max(0, Math.min(1, Math.sqrt(Math.max(0, P) / C.max))) : 0.5;
   return hsl(C.lo.map((v, i) => v + (C.hi[i] - v) * t));
 }
 /** A gradient swatch of the category for legends (CSS background). */
-function catSwatch(cat) {
+export function catSwatch(cat) {
   const C = WCAT[cat];
   return C.max ? `linear-gradient(90deg,${hsl(C.lo)},${hsl(C.hi)})` : hsl(C.lo.map((v, i) => (v + C.hi[i]) / 2));
 }
@@ -114,7 +119,7 @@ const wcPk = p => 'p' + Math.round(p.x / 20) + ':' + Math.round(p.y / 20);
 
 const WL = { v: -1, m: new Map() };
 /** Power fed through a wire, W (cached per document version). */
-function wireLoad(w) {
+export function wireLoad(w) {
   if (WL.v !== documentState.docVer) {
     WL.v = documentState.docVer;
     WL.m = new Map();

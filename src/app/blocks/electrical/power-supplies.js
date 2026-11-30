@@ -1,3 +1,19 @@
+import { byId } from '../building/walls/walls.js';
+import { mkDevice } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { ceilAt } from './lights.js';
+import { TMK, TRK, trackMods, trackZ } from './tracks.js';
+import { DEVK, FAMS } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cGrp, cR, xRows } from '../uikit/forms.js';
+import { pathPoly, seg } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, documentState, view, visible } from '../../core/document.js';
+import { TFONT, ctx } from '../../core/env.js';
+import { MB } from '../../core/mesh.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/electrical/power-supplies
  *
@@ -62,7 +78,7 @@ function eoOf(e) {
   if (!e.eo) e.eo = { volt: 24, use: 'led', psu: 'panel', du: 5 };
   return e.eo;
 }
-const isLV = e => !!(e && e.type === 'dev' && DEVK[e.kind] && DEVK[e.kind].lv && DEVK[e.kind].lv(e));
+export const isLV = e => !!(e && e.type === 'dev' && DEVK[e.kind] && DEVK[e.kind].lv && DEVK[e.kind].lv(e));
 
 /* ---------- device kinds ---------- */
 const eoutKind = (n, kw, mount, z) => ({
@@ -170,7 +186,7 @@ function lvCable(P, U, Lm, du = 5) {
   const S_ = SECT[SECT.length - 1];
   return { S: S_, I, dU: (200 * Lm * I * RHO) / (S_ * U), ok: false };
 }
-function psuPlan() {
+export function psuPlan() {
   if (PC.v === documentState.docVer && PC.plan) return PC.plan;
   const groups = new Map();
   for (const c of consumers()) {
@@ -257,7 +273,7 @@ function psuPlan() {
   return PC.plan;
 }
 /** DIN modules of power supplies that go into the apartment panel (used by buildPanel). */
-function panelPsuModules() {
+export function panelPsuModules() {
   return (psuPlan().byTarget.get('panel') || []).map(p => ({
     k: 'psu' + p.model.mod,
     r: `${p.U} В ${p.model.P} Вт`,
@@ -337,7 +353,7 @@ function psuboxSvg(e) {
 }
 
 /* ---------- properties ---------- */
-function targetOptions(e) {
+export function targetOptions(e) {
   const boxes = S.ents.filter(x => x.type === 'dev' && x.kind === 'psubox');
   return [...Object.entries(PSU_PLACE), ...boxes.map(b => [String(b.id), `Щиток БП №${b.id}`])];
 }
@@ -474,7 +490,7 @@ function psuboxMesh(e) {
 }
 
 /* ---------- specification and checks ---------- */
-function psuSpec(put) {
+export function psuSpec(put) {
   const P = psuPlan();
   if (!P.psus.length) return;
   const S_ = 'Электрика: блоки питания 24/48 В';
@@ -518,7 +534,7 @@ function psuSpec(put) {
       r.q += Math.round(L * 1.1 * 10) / 10;
     });
 }
-function psuIssues(add_) {
+export function psuIssues(add_) {
   const P = psuPlan();
   for (const i of P.issues) {
     const e = byId(i.id);

@@ -1,3 +1,76 @@
+import { CEILK } from '../building/slabs/ceilings.js';
+import { roomPolyAt } from '../building/slabs/floors.js';
+import { lvCur } from '../building/slabs/levels.js';
+import { ceilSlabTop } from '../building/slabs/second-light.js';
+import { slabHoleAt } from '../building/slabs/slab-openings.js';
+import { DYNK, PANEL_M, loadCheck } from '../building/structure/reinforcement.js';
+import { SMAT, newSolid } from '../building/structure/solid-body.js';
+import {
+  BRICK_COL,
+  GLULAM_BEAM,
+  GLULAM_COL,
+  STEEL,
+  sizesOf,
+  steelSection,
+} from '../building/structure/steel-profiles.js';
+import { clashOfNew } from '../building/structure/struct-clash.js';
+import { structBox } from '../building/structure/structure.js';
+import { getProf } from '../building/walls/profiles.js';
+import { arcLocal } from '../building/walls/wall-arc.js';
+import { cavityOf, isKnauf } from '../building/walls/wall-types.js';
+import { wallInfo } from '../building/walls/walls.js';
+import { kw, placeOnWall } from './commands.js';
+import { defineTools } from './tools.js';
+import { TRIMK, trimChain, trimWallAdd } from '../finishes/trims.js';
+import { FIXK } from '../plumbing/fixtures.js';
+import { bundleSnap } from '../plumbing/pipe-bundles.js';
+import {
+  PD,
+  PLIB,
+  PMAT,
+  PSYS,
+  SEW_MIN,
+  decompose,
+  pipeZ,
+  plib,
+  portAt,
+  portsOf,
+  sAng,
+  snapTurn,
+} from '../plumbing/pipes.js';
+import { metaOf } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { pickAt, selChanged } from '../view2d/picking.js';
+import { cur, dirty, drawEnt, ghostSeg, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { hit3 } from '../view3d/build.js';
+import { clearMarks3 } from '../view3d/placing.js';
+import { V3, meshGroup, req3 } from '../view3d/scene.js';
+import { S, ensureLayer, newAnnoRot, pickable, view, visible } from '../../core/document.js';
+import { C, D2R, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  clamp,
+  dist,
+  dot,
+  fmt,
+  inPoly,
+  len,
+  mul,
+  nrm,
+  polyArea,
+  polyCentroid,
+  segPt,
+  sub,
+} from '../../core/geom.js';
+import { addEnt, changed } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { selSet } from '../../core/model-api.js';
+import { query, queryAny } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+import { openSolidEditor } from '../../ui/solid-editor.js';
+
 /**
  * commands/element-commands.js
  *
@@ -431,7 +504,7 @@ function mkGbody() {
   c.onPoint = p => (ask ? undefined : on(p));
   return c;
 }
-function wallAt(p) {
+export function wallAt(p) {
   let best = null,
     bd = Infinity;
   for (const w of query('wall')) {
@@ -629,13 +702,13 @@ function mkLoad() {
     }
   };
 }
-function pipeLen3(e) {
+export function pipeLen3(e) {
   const zs = pipeZ(e);
   let L = 0;
   for (let i = 1; i < e.pts.length; i++) L += Math.hypot(dist(e.pts[i - 1], e.pts[i]), zs[i] - zs[i - 1]);
   return L;
 }
-function zoom3(ev) {
+export function zoom3(ev) {
   const cam = V3.cam,
     t = V3.ctl.target;
   const { rc } = ray3(ev);
@@ -662,7 +735,7 @@ function zoom3(ev) {
   V3.ctl.update();
   req3();
 }
-function ray3(ev) {
+export function ray3(ev) {
   const rect = V3.r.domElement.getBoundingClientRect();
   const m = new THREE.Vector2(
     ((ev.clientX - rect.left) / rect.width) * 2 - 1,
@@ -672,7 +745,7 @@ function ray3(ev) {
   rc.setFromCamera(m, V3.cam);
   return { rc, mx: ev.clientX - rect.left, my: ev.clientY - rect.top, rect };
 }
-function prev3(list, col) {
+export function prev3(list, col) {
   if (!V3.inited) return;
   if (V3.pv) {
     V3.scene.remove(V3.pv);
@@ -715,7 +788,7 @@ function portMarks3(g, col) {
   V3.pm = grp;
   req3();
 }
-function mkPipe(cfg) {
+export function mkPipe(cfg) {
   if (cfg) {
     mkPipe.sys = cfg.sys;
     mkPipe.d = cfg.d;
@@ -1092,7 +1165,7 @@ function mkPipe(cfg) {
   };
   return c;
 }
-function mkFix(kind0) {
+export function mkFix(kind0) {
   let kind = kind0 || mkFix.k || 'wcinst',
     rot = mkFix.rot || 0,
     ask = null;
@@ -1263,7 +1336,7 @@ function mkTrim() {
     }
   };
 }
-function mkNote(target) {
+export function mkNote(target) {
   let tg = target || null,
     a = null,
     p = null;

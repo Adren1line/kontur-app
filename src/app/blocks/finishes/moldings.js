@@ -1,3 +1,24 @@
+import { migrate } from '../../app/migrate.js';
+import { defaultProfiles, getProf, profOpts } from '../building/walls/profiles.js';
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { defineTools } from '../commands/tools.js';
+import { nearestWallFace } from '../electrical/dev-host.js';
+import { facePath, faceSamples, finAt } from './finish-path.js';
+import { openMoldingEditor } from './molding-editor.js';
+import { xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { sweepProfile } from '../view3d/build.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, documentState, ensureLayer, view } from '../../core/document.js';
+import { TFONT, ctx } from '../../core/env.js';
+import { P, add, ang, dot, mul, sub } from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { prism3 } from '../../core/solids.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/finishes/moldings
  *
@@ -108,7 +129,7 @@ function mlEnsureProfiles() {
   if (!S.profiles) return;
   for (const p of ML_PROFILES) if (!S.profiles.some(q => q.id === p.id)) S.profiles.push(JSON.parse(JSON.stringify(p)));
 }
-const mlProf = id => {
+export const mlProf = id => {
   mlEnsureProfiles();
   return getProf(id, 'trim') || ML_PROFILES[1];
 };
@@ -119,7 +140,7 @@ var ML_MODE = {
   two: 'Рамки снизу, поясок, рамки сверху',
   custom: 'Своя раскладка (редактор)'
 };
-var ML_CORNER = {
+export var ML_CORNER = {
   miter: 'Прямые углы (запил 45°)',
   round: 'Скруглённые углы',
   inset: 'Фигурные (вогнутые) углы',
@@ -127,9 +148,9 @@ var ML_CORNER = {
   elem: 'Угловые элементы (без запила)'
 };
 /** Corner elements of a frame (the moulding stops at them, no mitre cut). */
-var ML_CE = { square: 'квадрат с розеткой', rosette: 'розетка', leaf: 'уголок с листом' };
+export var ML_CE = { square: 'квадрат с розеткой', rosette: 'розетка', leaf: 'уголок с листом' };
 /** Stucco decor on the wall face. */
-var ML_DECOR = {
+export var ML_DECOR = {
   rosette: 'Розетка круглая',
   oval: 'Медальон овальный',
   ring: 'Кольцо (венок)',
@@ -139,7 +160,7 @@ var ML_DECOR = {
   corner: 'Угловой элемент'
 };
 /** Default sizes of a decor element (w × h, mm). */
-const ML_DECOR_SZ = {
+export const ML_DECOR_SZ = {
   rosette: [200, 200],
   oval: [300, 200],
   ring: [260, 260],
@@ -149,7 +170,7 @@ const ML_DECOR_SZ = {
   corner: [120, 120]
 };
 /** Points of an arc through a, m, b (face or wall coordinates); a straight line when they are in line. */
-function mlArc3(a, m, b, n = 24) {
+export function mlArc3(a, m, b, n = 24) {
   const ax = a[0],
     ay = a[1],
     bx = m[0],
@@ -175,7 +196,7 @@ function mlArc3(a, m, b, n = 24) {
   });
 }
 /** A smooth curve through the points (Catmull–Rom), sampled. */
-function mlSpline(pts, k = 10) {
+export function mlSpline(pts, k = 10) {
   if (pts.length < 3) return pts.map(p => p.slice());
   const out = [pts[0].slice()];
   for (let i = 0; i + 1 < pts.length; i++) {
@@ -234,7 +255,7 @@ function mlFrameElems(out, s0, z0, s1, z1, ce, cs, pw) {
   out.push({ hidden: true, box: [s0, z0, s1, z1], ce, cs, len: 0, path: [] });
 }
 /** Number of frames of a layout (a frame with corner elements is four pieces). */
-const mlFrames = L => L.filter(x => x.frame && !x.piece).length + L.filter(x => x.hidden && x.box).length;
+export const mlFrames = L => L.filter(x => x.frame && !x.piece).length + L.filter(x => x.hidden && x.box).length;
 
 /** Wall, its frame and the face side of a molding. */
 function mlWall(e) {
@@ -292,7 +313,7 @@ function mlArc(cs, cz, r, a0, a1, k = 10) {
   return out;
 }
 /** A closed frame path (s, z), starting in the middle of the bottom edge (the seam on a straight piece). */
-function mlFramePath(s0, z0, s1, z1, corner, R) {
+export function mlFramePath(s0, z0, s1, z1, corner, R) {
   const r = Math.max(0, Math.min(R || 0, (s1 - s0) / 2 - 1, (z1 - z0) / 2 - 1));
   const H = Math.PI / 2;
   const sm = (s0 + s1) / 2;
@@ -329,7 +350,7 @@ function mlFramePath(s0, z0, s1, z1, corner, R) {
   return P_;
 }
 /** The layout: [{path:[[s,z]…], closed, len, corners}], skipping frames over openings. */
-function mlLayout(e) {
+export function mlLayout(e) {
   const M = mlWall(e);
   if (!M) return [];
   const pr = mlProf(e.prof);
@@ -775,7 +796,7 @@ XT.molding = {
 };
 
 /** A molding entity on the wall face near p (whole wall, or s0…s1). */
-function moldingAt(p, mode = 'two') {
+export function moldingAt(p, mode = 'two') {
   const f = nearestWallFace(p, 600, true);
   if (!f) return null;
   mlEnsureProfiles();
@@ -885,7 +906,7 @@ defineTools({
  * under every row of frames — from the wall ends through the edges of the frames; at the left of the frames —
  * the heights of the frames and rails from the floor to the top. Items: k 'f' (x0,x1,z0,z1), 'l' (a,b).
  */
-function mlChains(items, L, H) {
+export function mlChains(items, L, H) {
   const out = [];
   const fr = items.filter(it => it.k === 'f');
   const uniq = v => {

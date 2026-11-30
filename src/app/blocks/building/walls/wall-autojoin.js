@@ -1,3 +1,9 @@
+import { defineTools } from '../../commands/tools.js';
+import { log } from '../../uikit/messages.js';
+import { S, uiHooks } from '../../../core/document.js';
+import { P, dist, dot, mul, sub } from '../../../core/geom.js';
+import { changed, pushUndo } from '../../../core/history.js';
+
 /**
  * blocks/building/walls/wall-autojoin.js
  *
@@ -30,7 +36,7 @@ function axisCross(w, o) {
  * Moves the end `k` ('a' | 'b') of wall w onto the wall it touches. skip — ids not to join with (the rest of the
  * chain being drawn). Returns a description of what was done, or null.
  */
-function autoJoinEnd(w, k, skip) {
+export function autoJoinEnd(w, k, skip) {
   const p = w[k],
     q0 = k === 'a' ? w.b : w.a;
   const Lw = dist(w.a, w.b);
@@ -116,7 +122,7 @@ function autoJoinAfterEdit() {
 }
 uiHooks.afterEdit = autoJoinAfterEdit;
 /** Command «Состыковать стены»: the selected walls, or all walls of the level. */
-function joinWallsCmd() {
+export function joinWallsCmd() {
   const sel = S.ents.filter(e => S.sel.has(e.id) && e.type === 'wall');
   const ws = sel.length ? sel : S.ents.filter(e => e.type === 'wall');
   if (!ws.length) return log('Нет стен', true);

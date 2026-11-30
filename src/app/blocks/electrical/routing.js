@@ -1,3 +1,66 @@
+import { scrMinAll } from '../building/slabs/floors.js';
+import { LV, lvCur } from '../building/slabs/levels.js';
+import { sholePoly } from '../building/slabs/slab-openings.js';
+import { colPoly } from '../building/structure/structure.js';
+import { computeType, coreOf, isKnauf, isRC, typeOf } from '../building/walls/wall-types.js';
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { hex2rgb } from '../catalog/assets.js';
+import { wireHopPass, wireHopSpec, wireStackPass } from './cable-hops.js';
+import { WKN, cableOD, gofraFor, wireColor, wireKind } from './cables.js';
+import {
+  jbAll,
+  jbAtPoint,
+  jbEntryPt,
+  jbFrame,
+  jbIssues,
+  jbOfDev,
+  jbPorts,
+  jbSpec,
+} from './junction-boxes.js';
+import { panelDims, panelLayout } from './panel.js';
+import {
+  GOF_COL,
+  ceilBackbox,
+  combHolder,
+  conduit,
+  conduitRibs,
+  dowelClamp,
+  drawJunctionBox,
+  trimEnd,
+  wallBackbox,
+} from './wire-parts.js';
+import { wireClass } from './wiring.js';
+import { sewObstacles } from '../plumbing/sewer-gen.js';
+import { DEVK, METHODS, devF } from '../routing/engineering-data.js';
+import { log } from '../uikit/messages.js';
+import { hexA, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { lazyPart, meshGroup } from '../view3d/scene.js';
+import { S, documentState, view, visible } from '../../core/document.js';
+import { samplePts } from '../../core/entity-geometry.js';
+import { C, D2R, TAU, TFONT, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  clamp,
+  dist,
+  dot,
+  fmt,
+  inPoly,
+  mid,
+  mul,
+  nrm,
+  polyArea,
+  polyCentroid,
+  segPt,
+  sub,
+} from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { query, queryFirst } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/electrical/routing
  *
@@ -408,7 +471,7 @@ function ceilAir(N, fill) {
   return air;
 }
 /* ---------- engineering route of a wire ---------- */
-const RTE = { v: -1, m: new Map() };
+export const RTE = { v: -1, m: new Map() };
 function routeZ(method, gof) {
   if (method === 'floor') return -Math.max(12, (S.x.screed || 0) / 2);
   if (method === 'wall') return S.ceil + METHODS.wall.dz;
@@ -491,7 +554,7 @@ function rtUnpack(o) {
   R.frozen = true;
   return R;
 }
-function rerouteAll() {
+export function rerouteAll() {
   pushUndo();
   for (const w of S.ents) if (w.type === 'wire') delete w.rt;
   RTE.v = -1;
@@ -594,7 +657,7 @@ function routeAllWires() {
   }
   RTE.done = true;
 }
-function wireRoute(e) {
+export function wireRoute(e) {
   routeAll();
   let r = RTE.m.get(e.id);
   if (!r) {
@@ -760,7 +823,7 @@ function zProfile(pts, R) {
     }
   return out;
 }
-function measureRoute(R) {
+export function measureRoute(R) {
   R.horiz = 0;
   R.vert = 0;
   const P3 = R.pts3;
@@ -1153,7 +1216,7 @@ function computeRoute(e) {
 }
 
 /* ---------- drawing (plan, network view) ---------- */
-function drawWireEng(e, o) {
+export function drawWireEng(e, o) {
   const R = wireRoute(e);
   const col = o.sel ? C.sel : wireColor(e);
   if (!R.pts3.length) return false;
@@ -1275,7 +1338,7 @@ function drawWireEng(e, o) {
 }
 /* ---------- 3D (network view) ---------- */
 /** Key of the 3D mesh of a wire: changes when its route changes. */
-function wireRouteKey(e) {
+export function wireRouteKey(e) {
   const R = wireRoute(e);
   if (!R || !R.pts3.length) return 'none';
   const a = R.pts3[0],
@@ -1361,7 +1424,7 @@ function drawConduitClips(mb, e, R) {
     }
   }
 }
-function wireEng3D(e) {
+export function wireEng3D(e) {
   const R = wireRoute(e);
   if (!R.pts3.length) return null;
   const mb = MB();
@@ -1504,7 +1567,7 @@ function wireEng3D(e) {
   return g;
 }
 /* ---------- issues, spec, auto-routing to the panel ---------- */
-function wireRouteIssues(add_) {
+export function wireRouteIssues(add_) {
   if (S.elec.engCheck === false) return;
   for (const e of S.ents) {
     if (e.type !== 'wire' || !visible(e)) continue;
@@ -1594,7 +1657,7 @@ function elecRouteSpec(put) {
 }
 
 /** Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes. */
-function routeAll() {
+export function routeAll() {
   routeAllWires();
   if (RTE.done && RTE.hopV !== RTE.v) {
     RTE.hopV = RTE.v;
@@ -1609,7 +1672,7 @@ function routeAll() {
 }
 
 /** Specification rows of the wire routes: corrugation, chases, boxes, clips, hops. */
-function elecEngSpec(put) {
+export function elecEngSpec(put) {
   elecRouteSpec(put);
   wireHopSpec(put);
   jbSpec(put);

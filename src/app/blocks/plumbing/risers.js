@@ -1,3 +1,11 @@
+import { lvCur } from '../building/slabs/levels.js';
+import { mkFix } from '../commands/element-commands.js';
+import { defineTools } from '../commands/tools.js';
+import { FIXK } from './fixtures.js';
+import { PSYS } from './pipes.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { roundPath } from '../../core/mesh.js';
+
 /**
  * blocks/plumbing/risers
  *
@@ -26,7 +34,7 @@ var RCH = [
   ['check', 'Обратный клапан', 60],
   ['evalve', 'Кран с электроприводом (защита от протечек)', 110]
 ];
-function riserNodeDef(sys, x) {
+export function riserNodeDef(sys, x) {
   return {
     sys,
     x,

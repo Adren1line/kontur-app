@@ -1,3 +1,5 @@
+import { S } from '../../core/document.js';
+
 /**
  * blocks/routing/panel-designations
  *
@@ -74,7 +76,7 @@ function planMods() {
  * Returns { byMod: Map(module id → designation), byGroup: Map(group n → { qf, qd, qfd }), kind: { main2, meter, relay,
  * surge, uzoF… → designation of the first module of the kind } }.
  */
-function panelDesignations() {
+export function panelDesignations() {
   const real = (S.x.panel && S.x.panel.mods) || [];
   const mods = real.length ? real : planMods();
   const n = {},

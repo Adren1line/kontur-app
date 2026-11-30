@@ -1,3 +1,31 @@
+import {
+  closeFloatWindow,
+  cmdContinues,
+  commandsState,
+  endCmd,
+  eraseSel,
+  getBase,
+  resolveCmd,
+  wantsPoint,
+} from '../blocks/commands/commands.js';
+import { DYN, dynOn } from '../blocks/drafting/dynamic-input.js';
+import { deleteHoveredVertex } from '../blocks/drafting/vertex-edit.js';
+import { mf3Esc } from '../blocks/plumbing/manifold-ed.js';
+import { log } from '../blocks/uikit/messages.js';
+import { pickingState, selChanged } from '../blocks/view2d/picking.js';
+import { cur, dirty, renderState } from '../blocks/view2d/render.js';
+import { S, modes, pickable, uiHooks } from '../core/document.js';
+import { $, cin, cv } from '../core/env.js';
+import { clamp, fmt } from '../core/geom.js';
+import { redo, undo } from '../core/history.js';
+import { selAdd, selClear } from '../core/model-api.js';
+import { commandLineState, parseNum, recall, refreshPrompt, submit } from './command-line.js';
+import { CLIPB, clipCopy, clipPaste, dupSel } from './context-menu.js';
+import { OD } from './object-dialog.js';
+import { updateCursor } from './pointer.js';
+import { saveUI, themeState } from './theme.js';
+import { hideMenus, syncModes } from './toolbar.js';
+
 /**
  * ui/keyboard.js
  *
@@ -30,7 +58,7 @@ const MODE_N = {
   polar: 'Полярное отслеживание',
   otrack: 'Объектное отслеживание'
 };
-function toggleMode(m) {
+export function toggleMode(m) {
   modes[m] = !modes[m];
   if (m === 'ortho' && modes.ortho) modes.polar = false;
   if (m === 'polar' && modes.polar) modes.ortho = false;
@@ -61,7 +89,7 @@ function escape() {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initKeyboard() {
+export function initKeyboard() {
   document.addEventListener('keydown', e => {
     {
       const ms = [...document.querySelectorAll('.modal')].filter(m => !m.hidden && m.id !== 'busy');

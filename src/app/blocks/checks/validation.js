@@ -1,3 +1,13 @@
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { dirty } from '../view2d/render.js';
+import { networkViewState } from '../view3d/network-view.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { samplePts } from '../../core/entity-geometry.js';
+import { P } from '../../core/geom.js';
+import { afterAdd, afterChange } from '../../core/history.js';
+import { renderIssues } from '../../ui/side-panel.js';
+
 /**
  * docs/validation.js
  *
@@ -32,7 +42,7 @@ const CHECK_RULES = [];
  * @param {string} id
  * @param {{order:number, stage?:()=>void, sweep?:string, types?:string[], visible?:boolean, run?:(ctx:object)=>void, each?:(e:object, ctx:object)=>void}} o
  */
-function checkRule(id, o) {
+export function checkRule(id, o) {
   const i = CHECK_RULES.findIndex(r => r.id === id);
   if (i >= 0) CHECK_RULES.splice(i, 1);
   CHECK_RULES.push({ id, ...o });
@@ -62,7 +72,7 @@ function sweep(rules, ctx) {
 /* ---------- validation ("fool-proofing") ---------- */
 let issCache = null,
   issVer = -1;
-function validate() {
+export function validate() {
   if (issVer === documentState.docVer && issCache) return issCache;
   const out = [];
   const memo = new Map();
@@ -99,15 +109,15 @@ const ISS_WAIT = 300;
 let issTimer = 0;
 const issAfter = [];
 /** The last computed list of issues, possibly one edit old; never computes. */
-function issuesNow() {
+export function issuesNow() {
   return issCache || [];
 }
 /** True when the list matches the current document. */
-function issuesFresh() {
+export function issuesFresh() {
   return !!issCache && issVer === documentState.docVer;
 }
 /** Asks for the checks once the user pauses. restart = a new edit came: the wait starts again. */
-function validateSoon(restart, then) {
+export function validateSoon(restart, then) {
   if (then) issAfter.push(then);
   if (issTimer && !restart) return;
   clearTimeout(issTimer);
@@ -137,7 +147,7 @@ function issuesFor(e) {
   if (!issuesFresh()) validateSoon(false);
   return issuesNow().filter(i => i.id === e.id);
 }
-function issuesPanel(e) {
+export function issuesPanel(e) {
   const L = issuesFor(e);
   if (!L.length) return '';
   return `<div class="iss">${L.map(i => `<div class="${i.lvl}"><b>${i.lvl === 'bad' ? 'Ошибка' : i.lvl === 'warn' ? 'Внимание' : 'Подсказка'}</b> ${esc(i.msg)}</div>`).join('')}</div>`;

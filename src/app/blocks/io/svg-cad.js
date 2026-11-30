@@ -1,3 +1,5 @@
+import { cadRecorder } from './cad-record.js';
+
 /**
  * io/svg-cad.js
  *
@@ -198,7 +200,7 @@ function svgArc(ctx, x1, y1, x2, y2, rx, ry, phi, fa, fs) {
   else ctx.ellipse(cx, cy, rx, ry, phi, t1, t1 + dt, !fs);
 }
 /** Minimal XML parser (well-formed SVG): nodes with nodeName, nodeType, getAttribute, childNodes, textContent. */
-function xmlParse(src) {
+export function xmlParse(src) {
   const ent = t =>
     t.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, e) =>
       e[0] === '#'
@@ -267,7 +269,7 @@ const SVG_INH = [
  * Walks a parsed SVG and paints it with canvas calls on ctx (a recorder or a real canvas).
  * hooks: { el(el, style) — before each element, pen(strokeWidth) — before each stroke }.
  */
-function svgPaint(ctx, root, hooks = {}) {
+export function svgPaint(ctx, root, hooks = {}) {
   const walk = (el, inh) => {
     if (el.nodeType !== 1) return;
     const tag = el.nodeName.toLowerCase();
@@ -395,7 +397,7 @@ function svgPaint(ctx, root, hooks = {}) {
   walk(root, {});
 }
 /** viewBox of a parsed SVG: [x, y, w, h]. */
-function svgViewBox(root) {
+export function svgViewBox(root) {
   const vb = (root.getAttribute('viewBox') || '')
     .split(/[\s,]+/)
     .map(Number)
@@ -407,7 +409,7 @@ function svgViewBox(root) {
  * Paints one SVG document into a CAD document (sheet millimetres, y up).
  * opt: { dx, dy — offset of the sheet in the drawing; layer(el, style) → layer name }
  */
-function svgToCad(cad, svgText, opt = {}) {
+export function svgToCad(cad, svgText, opt = {}) {
   const root = xmlParse(String(svgText));
   if (!root || root.nodeName.toLowerCase() !== 'svg') throw new Error('Не SVG');
   const [x0, y0, , Hh] = svgViewBox(root);

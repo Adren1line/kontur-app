@@ -1,3 +1,6 @@
+import { TAU } from './env.js';
+import { P, add, dist, mul, nrm, sub, triPolyXY } from './geom.js';
+
 /**
  * core/solids.js
  *
@@ -7,7 +10,7 @@
 
 
 /* ---------- generic solids ---------- */
-function prism3(mb, base, v, col, op) {
+export function prism3(mb, base, v, col, op) {
   const top = base.map(p => [p[0] + v[0], p[1] + v[1], p[2] + v[2]]);
   const all = [...base, ...top];
   const C = [0, 1, 2].map(k => all.reduce((a, p) => a + p[k], 0) / all.length);
@@ -32,7 +35,7 @@ function prism3(mb, base, v, col, op) {
     face([base[i], base[j], top[j], top[i]]);
   }
 }
-const slabXY = (mb, poly, z0, z1, col, op) => {
+export const slabXY = (mb, poly, z0, z1, col, op) => {
   if (z1 - z0 < 0.3) return;
   if (poly.length === 4 || isConvex2(poly))
     prism3(
@@ -58,7 +61,7 @@ function isConvex2(p) {
   return true;
 }
 /** Extrudes any simple 2D polygon (profile coords a, b; either winding) between t0..t1; map(a, b, t) → [x, y, z]. A closed body: no open edges. */
-function prismPoly(mb, poly, map, t0, t1, col, op) {
+export function prismPoly(mb, poly, map, t0, t1, col, op) {
   // the caps come from triPolyXY (always counter-clockwise): a clockwise outline is turned over, or its sides would be wound
   // against the caps and the body would not be closed (open edges: no section cap)
   let A = 0;
@@ -82,7 +85,7 @@ function prismPoly(mb, poly, map, t0, t1, col, op) {
   }
 }
 // rounded corners of a tread (лучковая ступень): front corners on chosen sides
-function roundTread(poly, side, R) {
+export function roundTread(poly, side, R) {
   if (!side) return poly;
   const out = [];
   const n = poly.length;
@@ -118,7 +121,7 @@ function roundTread(poly, side, R) {
  * A horizontal slab z0…z1 over the polygon `outer` ([[x,y]…]) with holes (sink cut-outs and the like).
  * map(x, y, z) → [x,y,z] (a local frame). Falls back to a slab without holes when there is no triangulator.
  */
-function slabCut(mb, outer, holes, z0, z1, col, map = (x, y, z) => [x, y, z], op) {
+export function slabCut(mb, outer, holes, z0, z1, col, map = (x, y, z) => [x, y, z], op) {
   const area = pl => {
     let s = 0;
     for (let i = 0; i < pl.length; i++) {

@@ -1,3 +1,19 @@
+import { LV } from '../building/slabs/levels.js';
+import { computeType, typeOf } from '../building/walls/wall-types.js';
+import { hosted, opInfo } from '../building/walls/walls.js';
+import { ASSETS } from '../catalog/assets.js';
+import { fdBlobSave } from '../furniture/furniture-drawings.js';
+import { ifcBounds, ifcDropSmall, ifcGrid, ifcMeshIndex, prismTris } from './ifc-mesh.js';
+import { busy } from './import.js';
+import { log } from '../uikit/messages.js';
+import { proj, withLv } from '../views/sheet-model.js';
+import { entTris } from '../views/soft3d.js';
+import { S, documentState, layerOf, visible } from '../../core/document.js';
+import { APP_VER } from '../../core/env.js';
+import { add, mul, sub } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * IFC4 export: the model with its spatial structure (project → site → building → storeys from the levels), elements
  * by IFC class with their geometry as solids (walls, slabs, pipes, ducts, cables: prisms, bars, swept disks) or triangulated face sets, colours, wall build-ups as material layer sets,
@@ -732,7 +748,7 @@ function* ifcGen(o = {}) {
   return { text: head.join('\n') + '\n' + L.join('\n') + '\nENDSEC;\nEND-ISO-10303-21;\n', stats };
 }
 /** The IFC4 file of the project at once (all the steps of ifcGen in a row; the page waits). Returns {text, stats}; options as of ifcGen. */
-function writeIFC(o = {}) {
+export function writeIFC(o = {}) {
   const g = ifcGen(o);
   for (;;) {
     const r = g.next();
@@ -743,7 +759,7 @@ function writeIFC(o = {}) {
  * The IFC4 file of the project in steps of about 20 ms with the event loop between them (the page stays alive). o.progress({done, total}) after every step,
  * o.cancel() → true stops the work. Returns {text, stats}, or null when cancelled.
  */
-async function writeIFCAsync(o = {}) {
+export async function writeIFCAsync(o = {}) {
   const g = ifcGen(o);
   for (;;) {
     if (o.cancel && o.cancel()) {
@@ -859,7 +875,7 @@ function ifcSmallOn() {
   }
 }
 /** Menu command: switches the «without small details» mode of the IFC export on or off and says which it is now. */
-function ifcSmallToggle() {
+export function ifcSmallToggle() {
   const on = !ifcSmallOn();
   try {
     localStorage.setItem('kontur.ifcSmall', on ? '1' : '0');
@@ -870,7 +886,7 @@ function ifcSmallToggle() {
  * Menu command: the IFC file of the whole project (zipped = the «.ifczip» archive, several times smaller). The file is built in steps of about 20 ms, the
  * page shows the progress and the «Отмена» button.
  */
-function saveIFC(zipped = false) {
+export function saveIFC(zipped = false) {
   let stop = false;
   const cancel = () => {
     stop = true;

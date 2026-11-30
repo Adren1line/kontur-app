@@ -1,3 +1,5 @@
+import { S } from '../../core/document.js';
+
 /**
  * blocks/electrical/elec-api.js
  *
@@ -7,39 +9,39 @@
 
 
 /** S.elec = o: assigns this very object. */
-function elecSet(o) {
+export function elecSet(o) {
   S.elec = o;
 }
 /** S.elec.groups = arr: assigns this very array. */
-function elecGroupsSet(arr) {
+export function elecGroupsSet(arr) {
   S.elec.groups = arr;
 }
 /** S.elec.cur = n: the current group. */
-function elecCurSet(n) {
+export function elecCurSet(n) {
   S.elec.cur = n;
 }
 /** S.elec.reserve = v. */
-function elecReserveSet(v) {
+export function elecReserveSet(v) {
   S.elec.reserve = v;
 }
 /** S.elec.joints = v. */
-function elecJointsSet(v) {
+export function elecJointsSet(v) {
   S.elec.joints = v;
 }
 /** S.elec.colorBy = v. */
-function elecColorBySet(v) {
+export function elecColorBySet(v) {
   S.elec.colorBy = v;
 }
 /** S.elec.defMethod = v. */
-function elecDefMethodSet(v) {
+export function elecDefMethodSet(v) {
   S.elec.defMethod = v;
 }
 /** S.elec.cover = v. */
-function elecCoverSet(v) {
+export function elecCoverSet(v) {
   S.elec.cover = v;
 }
 /** S.elec.sockMethod = v. */
-function elecSockMethodSet(v) {
+export function elecSockMethodSet(v) {
   S.elec.sockMethod = v;
 }
 

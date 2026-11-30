@@ -1,3 +1,13 @@
+import { settleDefaults, xMigrate } from '../app/migrate.js';
+import { idb } from '../blocks/catalog/assets.js';
+import { vaultSeal, vaultState } from '../blocks/catalog/vault.js';
+import { bus } from './bus.js';
+import { docParse } from './doc-sanitize.js';
+import { ANN_TYPES, S, docView, documentState, uiHooks } from './document.js';
+import { query } from './query.js';
+import { docShapeError, entBad, quarantineEnts } from './sanity.js';
+import { XT, defaultX } from './xt.js';
+
 /**
  * core/history.js
  *
@@ -25,22 +35,22 @@ const orderedAdd = (list, fn, order) => {
   list.sort(byOrder);
 };
 /** Defaults of the document parts a loaded project may lack: docDefaults.wtypes / profiles / elec / vent = () => value. */
-const docDefaults = {};
+export const docDefaults = {};
 /** fn() runs at the end of every changed(), after save(), in the order of `order` (view2d 10, panels 20, checks 30, 3D 40). */
-const afterChange = (fn, order = 50) => orderedAdd(changeHooks, fn, order);
+export const afterChange = (fn, order = 50) => orderedAdd(changeHooks, fn, order);
 /** fn(lastUndoStep) -> message|null: runs first in changed(); a message means the change was rolled back (structGuard). */
-const guardChange = fn => changeGuards.push(fn);
+export const guardChange = fn => changeGuards.push(fn);
 /** fn(e) runs after addEnt() has added e and called changed(). */
-const afterAdd = (fn, order = 50) => orderedAdd(addHooks, fn, order);
+export const afterAdd = (fn, order = 50) => orderedAdd(addHooks, fn, order);
 /** fn() runs at the end of restore(), after the project has been loaded and migrated. */
-const afterRestore = (fn, order = 50) => orderedAdd(restoreHooks, fn, order);
+export const afterRestore = (fn, order = 50) => orderedAdd(restoreHooks, fn, order);
 const say = (msg, bad) => {
   if (uiHooks.log) uiHooks.log(msg, bad);
 };
 
 /* persistence & undo */
-const KEY = 'kontur-cad-v2';
-function snapshot() {
+export const KEY = 'kontur-cad-v2';
+export function snapshot() {
   return JSON.stringify({
     ents: S.ents,
     layers: S.layers,
@@ -56,9 +66,9 @@ function snapshot() {
   });
 }
 /** True while restore() runs for the same document (undo, redo, rollback): the plan view is kept, not read from the file. */
-const restoreState = { keepView: false };
+export const restoreState = { keepView: false };
 /** Replaces the document by a snapshot; keepView — it is the same document (an undo step), not a project being opened. */
-function restore(js, keepView = false) {
+export function restore(js, keepView = false) {
   let o;
   try {
     o = JSON.parse(js);
@@ -164,7 +174,7 @@ function undoJSON(st) {
   return '{"ents":[' + st.ents.join(',') + '],' + st.rest.slice(1);
 }
 /** True when a step equals the current document. */
-function undoSame(st) {
+export function undoSame(st) {
   if (!st) return false;
   if (typeof st === 'string') return st === snapshot();
   if (st.ents.length !== S.ents.length || st.rest !== snapshotRest()) return false;
@@ -186,7 +196,7 @@ function undoPrune() {
   for (const k of UNDO_POOL.keys()) if (!keep.has(k)) UNDO_POOL.delete(k);
 }
 /** Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine of the project. Returns how many. */
-function dropBadEnts() {
+export function dropBadEnts() {
   const bad = [];
   S.ents = S.ents.filter(e => {
     const why = entBad(e);
@@ -199,14 +209,14 @@ function dropBadEnts() {
   }
   return bad.length;
 }
-function pushUndo() {
+export function pushUndo() {
   documentState.undoS.push(undoEntry(true));
   documentState.newLayers.clear();
   if (documentState.undoS.length > 120) documentState.undoS.shift();
   documentState.redoS = [];
   undoPrune();
 }
-function undo() {
+export function undo() {
   if (!documentState.undoS.length) {
     say('Нечего отменять');
     return;
@@ -216,7 +226,7 @@ function undo() {
   changed();
   say('Отменено');
 }
-function redo() {
+export function redo() {
   if (!documentState.redoS.length) {
     say('Нечего возвращать');
     return;
@@ -251,7 +261,7 @@ function saveMark(state, text) {
   if (uiHooks.saveStatus) uiHooks.saveStatus(state, text);
 }
 /** Called after a project has been read from the storage at start: remembers which save this tab has seen, and listens to the other tabs. */
-function saveBoot() {
+export function saveBoot() {
   const m = readMeta();
   saveState.known = m ? m.ts : 0;
   if (chan || typeof BroadcastChannel === 'undefined') return;
@@ -350,7 +360,7 @@ async function flushSave() {
   }
   return ok;
 }
-function save() {
+export function save() {
   clearTimeout(saveT);
   saveT = setTimeout(flushSave, 400);
 }
@@ -368,7 +378,7 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
       if (document.visibilityState === 'hidden') urgent();
     });
 }
-function changed() {
+export function changed() {
   documentState.newLayers.clear();
   // structure must not intersect openings / shafts: roll the change back
   const top = () => documentState.undoS[documentState.undoS.length - 1];
@@ -396,7 +406,7 @@ function changed() {
    the outer one. An exception in fn restores the document from the undo step taken at the start, re-throws, emits nothing. */
 let txCur = null;
 let txEmit = null;
-function tx(name, fn) {
+export function tx(name, fn) {
   if (txCur) return fn(txCur.t);
   const redoS = documentState.redoS;
   const rec = { ids: new Set(), types: new Set(), added: new Set(), removed: new Set() };
@@ -466,7 +476,7 @@ function tx(name, fn) {
   }
   return res;
 }
-function addEnt(e) {
+export function addEnt(e) {
   pushUndo();
   e.id = S.nextId++;
   e.layer = e.layer || S.cur;
@@ -483,7 +493,7 @@ function addEnt(e) {
   settleDefaults(e);
   return e;
 }
-function eraseIds(ids) {
+export function eraseIds(ids) {
   const set = new Set(ids);
   for (const e of query('view3')) if (e.vw && e.vw.hatch != null && set.has(e.vw.hatch)) set.add(e.id);
   for (const e of S.ents)

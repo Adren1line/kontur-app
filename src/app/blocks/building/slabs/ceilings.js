@@ -1,3 +1,52 @@
+import { cuttersIn, zoneMinusCutters } from './plan-cutters.js';
+import { SH_T, SH_W } from '../walls/gkl-sheets.js';
+import { SHEETS } from '../walls/wall-types.js';
+import { prismL } from '../walls/walls.js';
+import { hex2rgb } from '../../catalog/assets.js';
+import {
+  addCeilLightParts,
+  addCeilSpotHoles,
+  ceilLightsKey,
+  drawCeilLightsOverlay,
+} from '../../electrical/ceiling-lights.js';
+import {
+  CEIL_CORN,
+  CEIL_CORN_IN,
+  ceilBoards,
+  ceilBoardsMesh,
+  ceilCornerCfg,
+  ceilCorners,
+  ceilGroup,
+  ceilJointLen,
+  ceilShadowGaps,
+} from '../../finishes/ceiling-edges.js';
+import { DEVK } from '../../routing/engineering-data.js';
+import { cR, xGroups } from '../../uikit/forms.js';
+import { hexA, pathPoly } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { V3, edgeMat, groupAddMesh, matFor, meshGroup } from '../../view3d/scene.js';
+import { documentState, view } from '../../../core/document.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { TFONT, ctx } from '../../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  dist,
+  fmt,
+  inPoly,
+  mid,
+  mul,
+  nrm,
+  polyArea,
+  polyCentroid,
+  rotP,
+  sub,
+} from '../../../core/geom.js';
+import { MB } from '../../../core/mesh.js';
+import { query } from '../../../core/query.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/slabs/ceilings.js
  *
@@ -23,7 +72,7 @@
 
 
 /* ---------- ceilings: slab finish, Knauf frame ceilings, stretch ---------- */
-const CEILK = { gkl: 'Каркасный из ГКЛ (Кнауф)', stretch: 'Натяжной', slab: 'По плите перекрытия' };
+export const CEILK = { gkl: 'Каркасный из ГКЛ (Кнауф)', stretch: 'Натяжной', slab: 'По плите перекрытия' };
 const CEIL_SYS = {
   П112: 'П 112 · двухуровневый каркас ПП 60/27',
   П113: 'П 113 · одноуровневый каркас ПП 60/27 (соединитель «краб»)'
@@ -46,7 +95,7 @@ function ceilBase(e) {
   if (!e.pts || e.pts.length < 3) return e.pts;
   return ceilCorners(ceilShadowGaps(e, e.pts), ceilCornerCfg(e)).pts;
 }
-const ceilOutline = e => ceilPts(e);
+export const ceilOutline = e => ceilPts(e);
 /** The ceiling outline without columns and shafts at its edges, and the ones inside as holes (cached). */
 const CEILC = new Map();
 /* The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms
@@ -137,7 +186,7 @@ function frameEdgesOf(e) {
  * Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of
  * the cutter), inw (unit normal into the ceiling), hole (the edge of a hole)}]; cached by the document version.
  */
-function ceilFrameEdges(e) {
+export function ceilFrameEdges(e) {
   const hit = CEILF.get(e.id);
   if (hit && hit.v0 === documentState.docVer && hit.k0 === e.pts) return hit.v;
   let v = [];
@@ -214,7 +263,7 @@ const swapXY = p => P(p.y, p.x);
  * area and the sheets and no profile runs through them; a cut-out with a frame (a curtain niche) gets its own edge
  * track with hangers, the main layout stops at it: no stub shorter than 150 mm, no profile within 80 mm of the track.
  */
-function ceilLayout(e) {
+export function ceilLayout(e) {
   const R = ceilRot(e),
     cutv = ceilCut(e),
     poly = cutv.pts.map(R.to),

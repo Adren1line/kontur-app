@@ -1,3 +1,18 @@
+import { defineTools } from '../commands/tools.js';
+import { NET_CABLES } from './net-data.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { C, ctx } from '../../core/env.js';
+import { P, dist } from '../../core/geom.js';
+import { tx } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { query } from '../../core/query.js';
+import { TN, XT } from '../../core/xt.js';
+
 /**
  * blocks/network/net-lines
  *
@@ -24,9 +39,9 @@ const NET_END = new Set(['ap', 'mesh', 'repeater']);
 /** Cable left at each end to terminate it (loop in the box / the rack), mm. */
 const END_RESERVE = 500;
 /** Radius within which an end of a cable attaches to a device, mm. */
-const LINK_R = 600;
+export const LINK_R = 600;
 /** The device nearest to a point within LINK_R among the given ones: element or null. */
-function nearNet(p, list) {
+export function nearNet(p, list) {
   let best = null,
     bd = LINK_R;
   for (const n of list) {
@@ -39,7 +54,7 @@ function nearNet(p, list) {
   return best;
 }
 /** Length of a cable, mm: (plan length + rise to the devices at its ends) + 10 % reserve + 0,5 m at each end to terminate it. */
-function netLineLen(e) {
+export function netLineLen(e) {
   const z = +e.z || 0;
   let L = 0;
   for (let i = 1; i < e.pts.length; i++) L += dist(e.pts[i - 1], e.pts[i]);

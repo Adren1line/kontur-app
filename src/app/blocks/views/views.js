@@ -1,3 +1,30 @@
+import { hatchViewExtra } from '../building/structure/revision-hatches.js';
+import { MATS, isFramedType, typeOf } from '../building/walls/wall-types.js';
+import { byId } from '../building/walls/walls.js';
+import { defineTools } from '../commands/tools.js';
+import { SCALES } from '../drafting/text.js';
+import { wireEng3D } from '../electrical/routing.js';
+import { esc, escNum } from '../uikit/dom.js';
+import { openWindow } from '../uikit/window.js';
+import { dirty, offsetLine, render } from '../view2d/render.js';
+import { DPR, H, W } from '../view2d/viewport.js';
+import { disposeObj, hide3Pause, hide3Resume, sync3D } from '../view3d/build.js';
+import { cutReset, cutSet } from '../view3d/cutaway.js';
+import { V3, init3D, req3 } from '../view3d/scene.js';
+import { capFillRule, renderScene } from '../view3d/section-caps.js';
+import { nodePieLabels, nodeState } from './node.js';
+import { make3View, partsList, partsOf, wallLayers3D } from './pie3d.js';
+import { V3K, v3rect } from './view3-entities.js';
+import { S, docView, documentState, modes, uiHooks, view, visible } from '../../core/document.js';
+import { samplePts } from '../../core/entity-geometry.js';
+import { $, HAS3, TFONT, cv } from '../../core/env.js';
+import { P, dist, fmt, mid, mul, nrm, sub } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { selAssign, selSet } from '../../core/model-api.js';
+import { XT } from '../../core/xt.js';
+import { groupName } from '../../ui/browser-panel.js';
+import { selectAndShow } from '../../ui/side-panel.js';
+
 /**
  * blocks/views/views
  *
@@ -24,7 +51,7 @@
 
 
 /* ---------- project views: plans, sections, elevations, nodes ---------- */
-const VW = { sel: 'plan', inited: false };
+export const VW = { sel: 'plan', inited: false };
 /** Builds the «Проектные виды» window on the first call (the frame code is loaded after the start-up code, so not at start): the list of views, the preview and the form of the chosen view; wires the list and the preview resize. */
 function viewsWindow() {
   if ($('#viewdlg')) return;
@@ -53,7 +80,7 @@ function viewsWindow() {
     if (!$('#viewdlg').hidden) vwPreview();
   }).observe($('#vwPrev'));
 }
-function openViews(id) {
+export function openViews(id) {
   if (id != null) VW.sel = id;
   viewsWindow();
   $('#viewdlg').hidden = false;
@@ -61,7 +88,7 @@ function openViews(id) {
 }
 
 /* ---------- views list & dialog ---------- */
-function viewsList() {
+export function viewsList() {
   const L = [{ id: 'plan', type: 'plan', name: 'План этажа', e: null }];
   for (const e of S.ents) {
     if (e.type === 'sect')
@@ -80,7 +107,7 @@ function viewsList() {
     L.push({ id: 'st' + st.id, type: 'stage', name: `Стадия «${st.n}»`, e: null, st });
   return L;
 }
-function vwOf(v) {
+export function vwOf(v) {
   if (v.type === 'stage') {
     if (!v.st.layers) v.st.layers = {};
     return v.st;
@@ -349,7 +376,7 @@ function v3inside(e) {
       samplePts(x).some(p => p.x >= r.x0 && p.x <= r.x1 && p.y >= r.y0 && p.y <= r.y1)
   );
 }
-function vwExtra(cfg, layOn, explodeId) {
+export function vwExtra(cfg, layOn, explodeId) {
   // build detailed replacement objects
   const extra = new THREE.Group();
   const hide = [];
@@ -820,8 +847,8 @@ const VCATS = [
   ['furn', 'Мебель и сантехника'],
   ['other', 'Прочее']
 ];
-const VST = { on: 'видно', ghost: 'прозрачно', off: 'скрыто' };
-function partCat(name) {
+export const VST = { on: 'видно', ghost: 'прозрачно', off: 'скрыто' };
+export function partCat(name) {
   const n = name || '';
   if (/Шуруп|Дюбел|Анкер|анкерами|Уголок/i.test(n)) return 'fix';
   if (/Лента|Шпакл|Клей|Грунт/i.test(n)) return 'tape';
@@ -889,7 +916,7 @@ function vGhostMat(m) {
   }
   return g;
 }
-function applyVis(root, stateOf) {
+export function applyVis(root, stateOf) {
   // stateOf(mesh)->'on'|'ghost'|'off'; returns restore()
   const undo = [];
   root.traverse(m => {
@@ -908,7 +935,7 @@ function applyVis(root, stateOf) {
       m.material = mt;
     });
 }
-function sceneVis(X) {
+export function sceneVis(X) {
   const cats = X.cats || {};
   const parts = X.parts3 || {};
   if (!Object.values(cats).some(v => v && v !== 'on') && !Object.values(parts).some(v => v && v !== 'on'))
@@ -928,7 +955,7 @@ function sceneVis(X) {
   for (const g of X.extra.children) run(g, byId(g.userData.eid));
   return () => undo.reverse().forEach(f => f());
 }
-function catsUI(cfg, present) {
+export function catsUI(cfg, present) {
   const cats = cfg.cats || (cfg.cats = {});
   const list = VCATS.filter(([k]) => !present || present.has(k));
   return `<div class="sech" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center">Состав в разрезе<span class="hint" style="text-transform:none;letter-spacing:0">щелчок: видно → прозрачно → скрыто</span></div>
@@ -942,7 +969,7 @@ const VPRESET = {
   xray: { gkl: 'ghost', finish: 'ghost', tape: 'ghost', ins: 'ghost', struct: 'ghost' },
   mep: { gkl: 'ghost', ins: 'off', finish: 'ghost', tape: 'off', struct: 'ghost', furn: 'ghost', ceil: 'ghost' }
 };
-function bindCats(root, cfg, after) {
+export function bindCats(root, cfg, after) {
   const cats = cfg.cats || (cfg.cats = {});
   root.querySelectorAll('[data-vc]').forEach(
     b =>

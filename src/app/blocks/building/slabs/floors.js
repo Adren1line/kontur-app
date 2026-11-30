@@ -1,3 +1,55 @@
+import { lvCur, lvMark } from './levels.js';
+import { clipZone, cutPolys, cuttersIn } from './plan-cutters.js';
+import { lineX, wallInfo } from '../walls/walls.js';
+import { defineTools } from '../../commands/tools.js';
+import { closedBoundaryAt } from '../../drafting/draw-commands.js';
+import { edgeGrips } from '../../drafting/dynamic-input.js';
+import {
+  COVER_MAT,
+  coverCfg,
+  coverChecks,
+  coverMesh,
+  coverPanel,
+  coverSpec,
+  drawCover,
+} from '../../finishes/floor-cover.js';
+import { heatPanel } from '../../heating/heating.js';
+import { avRoomPanel } from '../../hvac/air-panel.js';
+import { drainH, drainName, drainY } from '../../plumbing/drains.js';
+import { LP, plen } from '../../routing/engineering-data.js';
+import { esc } from '../../uikit/dom.js';
+import { cR, xGroups } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { drawEnt, hexA, pathPoly } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, documentState, ensureLayer, uiHooks, view, visible } from '../../../core/document.js';
+import { areaPickDist, closedSegs } from '../../../core/entity-geometry.js';
+import { C, D2R, TFONT, ctx } from '../../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  cross,
+  dist,
+  dot,
+  fmt,
+  inPoly,
+  len,
+  mid,
+  mul,
+  nrm,
+  polyArea,
+  polyCentroid,
+  segPt,
+  sub,
+  triPolyXY,
+} from '../../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+import { query } from '../../../core/query.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/slabs/floors.js
  *
@@ -64,10 +116,10 @@ var FLPRE = {
   ufh: ['Тёплый водяной пол + плитка', ['insul', 'ufh', 'screed', 'glue', 'tile']]
 };
 /** A floor layer with its default thickness. */
-function floorLayer(k) {
+export function floorLayer(k) {
   return { k, th: (FLK[k] || {}).th || 10 };
 }
-function floorLayersOf(k) {
+export function floorLayersOf(k) {
   return (FLPRE[k] || FLPRE.tile)[1].map(x => ({ k: x, th: (FLK[x] || {}).th || 10 }));
 }
 const FL_SLOPE = { auto: 'к трапам (авто)', dir: 'в одну сторону', none: 'без уклона' };
@@ -115,10 +167,10 @@ function zoneDrains(z) {
 }
 let FSC = new Map();
 /** Mutable state of this module that other modules read or change. */
-const floorsState = {
+export const floorsState = {
   FSV: -1
 };
-function zoneSurf(z) {
+export function zoneSurf(z) {
   if (floorsState.FSV !== documentState.docVer) {
     FSC = new Map();
     floorsState.FSV = documentState.docVer;
@@ -216,7 +268,7 @@ function zoneLayerFns(z) {
   }
   return out;
 }
-function floorZoneAt(p) {
+export function floorZoneAt(p) {
   let best = null,
     ba = Infinity;
   for (const e of S.ents)
@@ -234,7 +286,7 @@ function floorZoneAt(p) {
  * base } where base is the top of the screed when the build-up has one (the finished floor minus the layers over it, follows
  * the slope), otherwise the top of the slab: what the feet of equipment stand on.
  */
-function floorAt(p) {
+export function floorAt(p) {
   const top = lvCur().top;
   const z = p ? floorZoneAt(p) : null;
   if (!z) return { zone: null, ffl: 0, slabTop: top, scr: -top, above: 0, base: top };
@@ -249,7 +301,7 @@ function floorAt(p) {
     base: St.si >= 0 ? ffl - St.above : top
   };
 }
-function scrMinAll() {
+export function scrMinAll() {
   let m = null;
   for (const e of S.ents)
     if (e.type === 'floorz') {
@@ -478,7 +530,7 @@ function floorBuild(z, mb) {
         }
   }
 }
-function floorChecks(z) {
+export function floorChecks(z) {
   const St = zoneStack(z),
     out = [];
   const L = z.layers || [];
@@ -921,7 +973,7 @@ function mkFloorZ() {
     }
   };
 }
-function addFloorZ(poly, pre, p) {
+export function addFloorZ(poly, pre, p) {
   const wet = pre === 'wet';
   const e = addEnt({
     type: 'floorz',
@@ -938,11 +990,11 @@ function addFloorZ(poly, pre, p) {
   return e;
 }
 /* room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces */
-function roomAt(p) {
+export function roomAt(p) {
   const poly = roomPolyAt(p);
   return poly ? { poly } : null;
 }
-function roomPolyAt(p) {
+export function roomPolyAt(p) {
   // walls within 40 m around the point: a room is never larger, and a far-away part of the model does not
   // blow up the grid
   const R_ = 40000;
@@ -1084,7 +1136,7 @@ function rasterLoop(F, nx, ny, ox, oy, st, polys) {
  * Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside
  * cannot reach). Used for the slab of a new level.
  */
-function wallsFootprint() {
+export function wallsFootprint() {
   const walls = S.ents.filter(e => e.type === 'wall' && visible(e));
   if (walls.length < 3) return null;
   const polys = walls.map(w => wallInfo(w).poly);
@@ -1151,7 +1203,7 @@ function wallsFootprint() {
   // the border cells are outside (the loop extraction looks at the neighbours)
   return rasterLoop(F, nx, ny, ox, oy, st, polys);
 }
-function distToPoly(p, q) {
+export function distToPoly(p, q) {
   let m = Infinity;
   for (let i = 0; i < q.length; i++) m = Math.min(m, dist(segPt(q[i], q[(i + 1) % q.length], p), p));
   return m;

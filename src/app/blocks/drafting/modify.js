@@ -1,3 +1,58 @@
+import { kw, selEnts, startCmd } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { commitProxy, explodePath, isPathObj, joinPaths, pathFrom, pathProxy } from './path-objects.js';
+import {
+  DRAFTABLE,
+  chamferVertex,
+  entsOfPrim,
+  filletVertex,
+  mkPlineFrom,
+  plineSegs,
+  plineSub,
+  primLen,
+  replaceEnt,
+  segParamOf,
+} from './polyline.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { pickAt } from '../view2d/picking.js';
+import { dirty, drawEnt, offsetLine } from '../view2d/render.js';
+import { rotBegin, rotEnd, w2s } from '../view2d/viewport.js';
+import { S, visible } from '../../core/document.js';
+import {
+  dimGeom,
+  interPrims,
+  mapEnt,
+  mapOffGroup,
+  primDist,
+  prims,
+  samplePts,
+} from '../../core/entity-geometry.js';
+import { $, C, D2R, DS, TAU, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  clamp,
+  cross,
+  dist,
+  dot,
+  fmt,
+  lineLine,
+  mul,
+  nAng,
+  nrm,
+  polar,
+  rotP,
+  segPt,
+  sub,
+  sweepOf,
+} from '../../core/geom.js';
+import { addEnt, changed, pushUndo, undo } from '../../core/history.js';
+import { entsPush, entsSplice, newId, selDel } from '../../core/model-api.js';
+import { entBad, numSane } from '../../core/sanity.js';
+
 /**
  * blocks/drafting/modify
  *
@@ -217,7 +272,7 @@ function arrayCopies(es, cfg) {
   return out.filter((_, i) => !msgs[i]);
 }
 /** The array parameters panel: a floating window on the common frame (openWindow float; a bottom sheet on a phone), built on each call. */
-function arrayPopup(es) {
+export function arrayPopup(es) {
   const cfg = Object.assign(
     {
       kind: 'rect',
@@ -400,7 +455,7 @@ function arrayPopup(es) {
   dirty();
 }
 const AP = { es: null, cfg: null, pick: false };
-function mkArray(kind) {
+export function mkArray(kind) {
   if (kind) arrayPopup.last = { ...(arrayPopup.last || {}), kind };
   const go = () => {
     const es = selEnts().filter(e => e.type !== 'door' && e.type !== 'window');
@@ -424,7 +479,7 @@ function mkArray(kind) {
     }
   };
 }
-function drawArrayPreview() {
+export function drawArrayPreview() {
   if (!AP.es || AP.pick || !$('#arraymenu') || $('#arraymenu').hidden) return;
   let cs = [];
   try {
@@ -645,7 +700,7 @@ function pickDraft(p, filter) {
   return e && isPathObj(e) ? pathProxy(e) : e;
 }
 /** Mutable state of this module that other modules read or change. */
-const modifyState = {
+export const modifyState = {
   lastEv: null
 };
 function mkCut(ext0) {
@@ -924,7 +979,7 @@ function mkFillet(cham0) {
     }
   };
 }
-function addEntNoUndo(e) {
+export function addEntNoUndo(e) {
   e.id = newId();
   e.layer = e.layer || S.cur;
   entsPush(e);

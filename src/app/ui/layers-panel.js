@@ -1,3 +1,14 @@
+import { selEnts } from '../blocks/commands/commands.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { dirty } from '../blocks/view2d/render.js';
+import { safeCol } from '../core/doc-sanitize.js';
+import { S, uiHooks } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { changed, pushUndo } from '../core/history.js';
+import { curSet, layersPush, selDel } from '../core/model-api.js';
+import { lswRender } from './layer-switch.js';
+
 /**
  * ui/layers-panel.js
  *
@@ -14,13 +25,13 @@
 
 
 /* UI: layers */
-const ICON = {
+export const ICON = {
   eye: '<svg viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>',
   lock: '<svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>',
   unlock:
     '<svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 4.8-1"/></svg>'
 };
-function renderLayers() {
+export function renderLayers() {
   const bx = $('#layers');
   bx.innerHTML = '';
   if ($('#lswPop')) setTimeout(() => lswRender(), 0);
@@ -93,13 +104,13 @@ function renderLayers() {
   if (uiHooks.layerChip) uiHooks.layerChip();
 }
 /** Locks or unlocks a layer (one undo step); the objects of a locked layer leave the selection. */
-function toggleLayerLock(L) {
+export function toggleLayerLock(L) {
   pushUndo();
   L.lock = !L.lock;
   if (L.lock) S.ents.forEach(e => e.layer === L.name && selDel(e.id));
   changed();
 }
-function setLayerOn(L, on) {
+export function setLayerOn(L, on) {
   pushUndo();
   L.on = on;
   if (!on) S.ents.forEach(e => e.layer === L.name && selDel(e.id));
@@ -107,7 +118,7 @@ function setLayerOn(L, on) {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initLayersPanel() {
+export function initLayersPanel() {
   $('#bAddLayer').onclick = () => {
     let i = 1;
     while (S.layers.some(l => l.name === 'Слой ' + i)) i++;

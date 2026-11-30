@@ -1,3 +1,8 @@
+import { byId } from '../building/walls/walls.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { flowPlen, flowProvider, flowSolve } from '../routing/flow-path.js';
+import { S, visible } from '../../core/document.js';
+
 /**
  * blocks/electrical/wire-flow
  *
@@ -11,7 +16,7 @@
 
 
 /** Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height. */
-function wireRoute3(w) {
+export function wireRoute3(w) {
   const R = w.rt && w.rt.pts3;
   if (R && R.length > 1) return R.map(p => [p[0], p[1], p[2]]);
   return w.pts.map(p => [p.x, p.y, w.z || 0]);

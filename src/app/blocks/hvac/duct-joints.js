@@ -1,3 +1,9 @@
+import { allSpigots, ductPath3 } from './air-units.js';
+import { ductTransition3 } from './duct-fittings.js';
+import { ductW } from '../routing/engineering-data.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { flexRoundR, roundPath } from '../../core/mesh.js';
+
 /**
  * blocks/hvac/duct-joints
  *
@@ -34,7 +40,7 @@ const jv = {
 };
 
 /** The 3D route of a flexible duct as the model draws it: the route with the detours, rounded with flexRoundR. */
-const flexTrace = e => roundPath(ductPath3(e), flexRoundR(e)).pts;
+export const flexTrace = e => roundPath(ductPath3(e), flexRoundR(e)).pts;
 
 let SPG = { v: -1, l: [] };
 /** The spigots of the model, once per document version. */
@@ -112,7 +118,7 @@ function jointAt(e, i) {
 }
 const JT_MEMO = new WeakMap();
 /** The joints of both ends of a flexible duct or a rigid tap: [joint | null, joint | null]; once per document version. */
-function ductJoints3(e) {
+export function ductJoints3(e) {
   if (!(e.flex || e.tap) || !e.pts || e.pts.length < 2) return [null, null];
   const k = [documentState.docVer, JSON.stringify(e.pts), e.z, e.d, e.ins].join('|');
   const m = JT_MEMO.get(e);
@@ -122,7 +128,7 @@ function ductJoints3(e) {
   return v;
 }
 /** The joints as a plain key for the 3D cache: what each end is joined to and the collar length. */
-const ductJointsKey = e =>
+export const ductJointsKey = e =>
   JSON.stringify(
     ductJoints3(e).map(j =>
       j
@@ -187,7 +193,7 @@ function prepEnd(path, j, r, rc) {
   };
 }
 /** Builds a flexible duct: a coiled sleeve along the rounded path, put over the spigots and the collars with clamps. */
-function flexBuild(e, mb, col) {
+export function flexBuild(e, mb, col) {
   const r = ductW(e) / 2 + (+e.ins || 0),
     rc = (ductW(e) / 2) * 0.9;
   const J = ductJoints3(e);
@@ -234,7 +240,7 @@ function flexBuild(e, mb, col) {
  * The saddle on the main and the rolled (beaded) joint at the spigot of a rigid tap (XT.duct.build3 → ductDetails3).
  * The saddle sits on the wall of the main (the main is found under the end), not inside it.
  */
-function tapRings(mb, e, rr, hh) {
+export function tapRings(mb, e, rr, hh) {
   const pts = ductPath3(e);
   if (!e.tap || pts.length < 2) return;
   const J = ductJoints3(e),

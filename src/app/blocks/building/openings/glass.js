@@ -1,3 +1,34 @@
+import { buildGlass, g3WallSig } from './glass-3d.js';
+import {
+  GL_DOOR,
+  GL_FIN,
+  GL_FIX,
+  GL_HANDLE,
+  GL_KIND,
+  GL_PROF,
+  GL_SYS,
+  GL_T,
+  GL_THR,
+  GL_USE,
+  glassCalc,
+  glassCfg,
+  glassKgM2,
+  glassProfRun,
+} from './glass-hw.js';
+import { openGlassView } from './glass-view.js';
+import { isFramedType, typeOf } from '../walls/wall-types.js';
+import { kw } from '../../commands/commands.js';
+import { defineTools } from '../../commands/tools.js';
+import { cR, xGroups } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { drawEnt } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { S, ensureLayer, view } from '../../../core/document.js';
+import { C, ctx } from '../../../core/env.js';
+import { dist, segPt } from '../../../core/geom.js';
+import { addEnt } from '../../../core/history.js';
+import { TN, XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/openings/glass.js
  *
@@ -36,9 +67,9 @@ function glassWallAt(p) {
   }
   return best ? { w: best, framed: isFramedType(typeOf(best)) } : null;
 }
-const glassCalcOf = e => glassCalc(e, ceilOf(), glassWallAt);
+export const glassCalcOf = e => glassCalc(e, ceilOf(), glassWallAt);
 /** Checks for the Checks tab: [[lvl, msg]]. */
-const glassChecks = e => glassCalcOf(e).issues;
+export const glassChecks = e => glassCalcOf(e).issues;
 TN.glass = 'Стекло';
 
 /* ---------- plan ---------- */

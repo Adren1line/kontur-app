@@ -1,3 +1,29 @@
+import { commandsState, getBase, wantsPoint } from '../commands/commands.js';
+import { M3_T, entLines } from './model-lines.js';
+import { cur, dirty } from './render.js';
+import { fromFrame, gridStep, s2w, toFrame, viewAng } from './viewport.js';
+import { OSN, S, documentState, in2d, modes, osTypes, view, visible } from '../../core/document.js';
+import { entDist, gcenOf, interPrims, keyPts, primNear, prims } from '../../core/entity-geometry.js';
+import { D2R, INPUT, TAU } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  angIn,
+  cross,
+  dist,
+  dot,
+  lineLine,
+  mul,
+  nrm,
+  onArc,
+  polar,
+  segPt,
+  sub,
+} from '../../core/geom.js';
+import { query } from '../../core/query.js';
+import { updateCursor } from '../../ui/pointer.js';
+
 /**
  * view2d/snapping.js
  *
@@ -15,9 +41,9 @@
 
 
 /* snapping & tracking */
-let acqTimer = null;
+export let acqTimer = null;
 /* snap strength per type: capture radius (px) and priority; small hysteresis so the cursor tears off with little effort */
-const SNAPK_DEF = {
+export const SNAPK_DEF = {
   end: 70,
   int: 70,
   mid: 55,
@@ -33,7 +59,7 @@ const SNAPK_DEF = {
   port: 75
 };
 /** Mutable state of this module that other modules read or change. */
-const snappingState = {
+export const snappingState = {
   tracked: [],
   acqKey: null,
   parDir: null,
@@ -48,13 +74,13 @@ try {
     if (o.rel != null) snappingState.SNAPREL = o.rel;
   }
 } catch (_) {}
-const saveSnapK = () => {
+export const saveSnapK = () => {
   try {
     localStorage.setItem('kontur.snapk', JSON.stringify({ k: snappingState.SNAPK, rel: snappingState.SNAPREL }));
   } catch (_) {}
 };
-const snapCap = k => 3 + (snappingState.SNAPK[k] ?? 50) * 0.17; // px
-const snapW = k => 0.4 + ((snappingState.SNAPK[k] ?? 50) / 100) * 0.8;
+export const snapCap = k => 3 + (snappingState.SNAPK[k] ?? 50) * 0.17; // px
+export const snapW = k => 0.4 + ((snappingState.SNAPK[k] ?? 50) / 100) * 0.8;
 let SNAPLAST = null;
 function findSnap(w, base, only) {
   const kpx = view.k;
@@ -207,9 +233,9 @@ function findSnap(w, base, only) {
   return best;
 }
 /** Extra snap sources (sheets register viewport snapping here). */
-const snapHooks = { extra: null, inner: false, ports: null };
+export const snapHooks = { extra: null, inner: false, ports: null };
 /** Object snap at a point in the current view (used through sheet viewports). */
-function findSnapAt(w, base, only) {
+export function findSnapAt(w, base, only) {
   return findSnap(w, base, only);
 }
 /** Tracking lines and polar angles follow the axes of the screen: a screen angle a is the world direction a − screen angle. */
@@ -252,7 +278,7 @@ function trackResolve(w, lines) {
   }
   return { p: A.q, track: { lines: [A] } };
 }
-function resolvePoint(sx, sy) {
+export function resolvePoint(sx, sy) {
   let w = s2w(sx, sy);
   if (!wantsPoint() || commandsState.cmd.noSnap) return { p: w };
   if (commandsState.cmd.resolve) return commandsState.cmd.resolve(sx, sy, w) || { p: w };
@@ -317,7 +343,7 @@ function nearSeg(w) {
   }
   return best;
 }
-function acquire(r, w) {
+export function acquire(r, w) {
   let key = null,
     act = null;
   if (wantsPoint() && !commandsState.cmd.noSnap) {

@@ -1,3 +1,22 @@
+import { byId } from '../building/walls/walls.js';
+import { wireHopsKey } from './cable-hops.js';
+import { wireColor } from './cables.js';
+import { MODK } from './devices.js';
+import { jbWireKey } from './junction-boxes.js';
+import { wireRoute, wireRouteKey } from './routing.js';
+import { wireRoute3 } from './wire-flow.js';
+import { allKeys } from './wiring.js';
+import { CABLES, DEVK, METHODS, groupOf, sysOf, wireLen } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { grpOpts } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawWire } from '../view2d/render.js';
+import { buildWire3 } from '../view3d/build.js';
+import { S } from '../../core/document.js';
+import { P, dist, mid, segPt } from '../../core/geom.js';
+import { pushUndo } from '../../core/history.js';
+import { NV, XT } from '../../core/xt.js';
+
 /**
  * blocks/electrical/wire-xt
  *

@@ -1,3 +1,5 @@
+import { V3, req3 } from './scene.js';
+
 /**
  * blocks/view3d/hover-fx
  *
@@ -37,7 +39,7 @@ function hoverFxRestore() {
   hoverSt.recs = [];
 }
 /** Highlights the 3D object of the element `id` (null — nothing); safe to call every frame with the same id. */
-function hoverFxSet(id) {
+export function hoverFxSet(id) {
   if (!V3.inited || typeof THREE === 'undefined') return;
   const o = id != null ? V3.objs.get(id) : null;
   if (hoverSt.id === id && o && hoverSt.recs.length && hoverSt.recs.every(r => isGlow(r.m.material))) return;

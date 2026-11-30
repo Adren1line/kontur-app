@@ -1,3 +1,23 @@
+import { kw, selEnts } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { pathLen } from './entities.js';
+import { commitProxy, isPathObj, pathProxy } from './path-objects.js';
+import { hasB } from './polyline.js';
+import { relinkWires } from '../routing/engineering-data.js';
+import { log } from '../uikit/messages.js';
+import { entCross, pickAt } from '../view2d/picking.js';
+import { drawEnt, ghostSeg, infLine } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { S, pickable } from '../../core/document.js';
+import { mapEnt, mapOffGroup, samplePts } from '../../core/entity-geometry.js';
+import { C, TAU, ctx } from '../../core/env.js';
+import { P, add, ang, dist, dot, fmt, mul, nrm, polar, sub, sweepOf } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { entsPush, newId } from '../../core/model-api.js';
+import { query } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+import { groupName } from '../../ui/browser-panel.js';
+
 /**
  * blocks/drafting/modify-commands
  *

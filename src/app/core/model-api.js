@@ -1,3 +1,5 @@
+import { S } from './document.js';
+
 /**
  * core/model-api.js
  *
@@ -13,72 +15,72 @@
 
 
 /** S.sel = new Set(ids): a new Set object (whoever held the old one keeps the old one). */
-function selSet(ids) {
+export function selSet(ids) {
   S.sel = new Set(ids);
 }
 /** S.sel = set: assigns this very Set, no copy. */
-function selAssign(set) {
+export function selAssign(set) {
   S.sel = set;
 }
 /** S.sel.clear(), in place. */
-function selClear() {
+export function selClear() {
   S.sel.clear();
 }
 /** S.sel.add(id), in place; returns the Set like add. */
-function selAdd(id) {
+export function selAdd(id) {
   return S.sel.add(id);
 }
 /** S.sel.delete(id), in place; returns the boolean like delete. */
-function selDel(id) {
+export function selDel(id) {
   return S.sel.delete(id);
 }
 
 /** S.nextId++: returns the old value and increases the counter. */
-function newId() {
+export function newId() {
   return S.nextId++;
 }
 /** S.nextId = n. */
-function setNextId(n) {
+export function setNextId(n) {
   S.nextId = n;
 }
 
 /** S.ents.push(...es); returns the new length like push. */
-function entsPush(...es) {
+export function entsPush(...es) {
   return S.ents.push(...es);
 }
 /** S.ents = arr: assigns this very array, no copy. */
-function entsSet(arr) {
+export function entsSet(arr) {
   S.ents = arr;
 }
 /** S.ents.splice(start, del, ...items); returns the removed elements like splice. */
-function entsSplice(start, del, ...items) {
+export function entsSplice(start, del, ...items) {
   return S.ents.splice(start, del, ...items);
 }
 
 /** S.layers.push(layer); returns the new length. */
-function layersPush(layer) {
+export function layersPush(layer) {
   return S.layers.push(layer);
 }
 /** S.layers = arr. */
-function layersSet(arr) {
+export function layersSet(arr) {
   S.layers = arr;
 }
 /** S.cur = name (the current layer). */
-function curSet(name) {
+export function curSet(name) {
   S.cur = name;
 }
 
 /** S.x = S.x || {}; returns S.x. */
-function xInit() {
+export function xInit() {
   return S.x || (S.x = {});
 }
 /** S.x = o. */
-function xSet(o) {
+export function xSet(o) {
   S.x = o;
 }
 
 /** S.x.vrot[id] = a: the screen angle (rad) of the plan of level id, a view state saved with the project. */
-function vrotSet(id, a) {
+export function vrotSet(id, a) {
   (S.x.vrot || (S.x.vrot = {}))[id] = a;
 }
 

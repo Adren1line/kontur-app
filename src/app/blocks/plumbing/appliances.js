@@ -1,3 +1,17 @@
+import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/model-lib.js';
+import { mkFix } from '../commands/element-commands.js';
+import { defineTools } from '../commands/tools.js';
+import { CHR, FIXK } from './fixtures.js';
+import { hsSolve } from './hose-solver.js';
+import { PCHR, hoseSweep, uHook } from './plumb-parts.js';
+import { sewObstacles } from './sewer-gen.js';
+import { wvFace, wvValve } from './wall-valve.js';
+import { woutValveFor } from './water-outlet.js';
+import { LP, devF, devS } from '../routing/engineering-data.js';
+import { esc, escNum } from '../uikit/dom.js';
+import { documentState } from '../../core/document.js';
+import { dot, inPoly, sub } from '../../core/geom.js';
+
 /**
  * blocks/plumbing/appliances
  *
@@ -181,14 +195,14 @@ function wmSpots(e) {
   return out;
 }
 /** The hose of a point: its length is 1.5 m by default (cfg.hose). Returns [{ role, dist, len }] of the hoses that do not reach the point (dist > len), for the check. */
-function wmShort(e) {
+export function wmShort(e) {
   const len = +e.cfg.hose > 0 ? +e.cfg.hose : WM_HOSE;
   return wmSpots(e)
     .map(q => ({ role: q.role, n: q.n, len, dist: Math.hypot(q.x - q.from[0], 0 - q.from[1], q.z - q.from[2]) }))
     .filter(h => h.dist > h.len);
 }
 /** True when the world point w with the height z (from the clean floor) is in the projection of the body of the machine e on the wall: its width + 30 mm each side and up to the top of the machine. */
-function wmBehind(e, w, z) {
+export function wmBehind(e, w, z) {
   const c = e.cfg,
     s = devS(e),
     f = devF(e),

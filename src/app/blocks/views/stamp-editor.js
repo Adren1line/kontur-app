@@ -1,3 +1,9 @@
+import { esc, escNum } from '../uikit/dom.js';
+import { openWindow } from '../uikit/window.js';
+import { dirty } from '../view2d/render.js';
+import { proj } from './sheet-model.js';
+import { changed, pushUndo } from '../../core/history.js';
+
 /**
  * blocks/views/stamp-editor
  *
@@ -28,7 +34,7 @@ const STAMP_TOK = [
   ['листов', 'Всего листов'],
   ['масштаб', 'Масштабы на листе']
 ];
-function stampText(t, ctx) {
+export function stampText(t, ctx) {
   const F = proj().tpl.fields || {};
   const ex = Object.fromEntries((proj().tpl.extra || []).map(([k, v]) => [String(k).toLowerCase(), v]));
   const map = {
@@ -111,7 +117,7 @@ function stampPreset(k) {
   );
   return { w: 185, h: 55, cells };
 }
-function customStamp() {
+export function customStamp() {
   const T = proj().tpl;
   if (!T.custom || !T.custom.cells) T.custom = stampPreset('gost3');
   return T.custom;
@@ -139,7 +145,7 @@ function stampSvg(st, sel, ctxv) {
   return `<svg viewBox="-6 -6 ${st.w * k + 12} ${st.h * k + 12}" style="width:100%;max-height:340px;background:#fff;border-radius:6px" role="img" aria-label="Штамп">${h}</svg>`;
 }
 let SEL = -1;
-function openStampEditor() {
+export function openStampEditor() {
   const T = proj().tpl;
   const st = customStamp();
   const c = st.cells[SEL];

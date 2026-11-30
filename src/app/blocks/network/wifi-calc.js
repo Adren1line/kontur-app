@@ -1,3 +1,24 @@
+import { roomAt, wallsFootprint } from '../building/slabs/floors.js';
+import { kw, startCmd } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { AP_COLS, BANDS, COVER, GOOD, SPEED, coverClass, speedClass } from './net-data.js';
+import { netDefaults, netPlace, wallSnap } from './net-devices.js';
+import { bestAt, sceneSig, wifiScene, wifiSources } from './wifi-model.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { dirty, drawEnt, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { setView } from '../view3d/build.js';
+import { sceneState } from '../view3d/scene.js';
+import { ensureLayer, layerOn, view } from '../../core/document.js';
+import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
+import { C, TFONT, ctx } from '../../core/env.js';
+import { P, dist, fmt, inPoly, polyArea, polyCentroid, segPt } from '../../core/geom.js';
+import { tx } from '../../core/history.js';
+import { query } from '../../core/query.js';
+import { TN, XT } from '../../core/xt.js';
+
 /**
  * blocks/network/wifi-calc
  *
@@ -140,7 +161,7 @@ function finishJob(job) {
   };
 }
 /** The complete result of a zone at once (cached by the key). */
-function wcalcRun(e) {
+export function wcalcRun(e) {
   const key = wcalcKey(e);
   const c = WCC.get(e.id);
   if (c && c.key === key && c.r) return c.r;
@@ -176,7 +197,7 @@ function wcalcPeek(e) {
   return { partial: true, done: job.i / Math.max(1, job.cells.length), job, stale: (WCC.get(e.id) || {}).stale };
 }
 /** Rooms of a zone with the share of cells below «good»: [{ name, pts, n, bad, share, avg, cells }] (a zone without floor zones is one room). */
-function wcalcRooms(e, r) {
+export function wcalcRooms(e, r) {
   if (r.rooms) return r.rooms;
   const zs = query('floorz', z => z.pts && z.pts.length > 2 && inPoly(polyCentroid(z.pts), e.pts));
   const rooms = (zs.length ? zs.map(z => ({ name: z.name || '', pts: z.pts })) : [{ name: '', pts: e.pts }]).map(o => ({
@@ -202,9 +223,9 @@ function wcalcRooms(e, r) {
   return r.rooms;
 }
 /** Millimetres → metres text with a decimal comma (two digits at most): the form of every coordinate shown to the person. */
-const wcalcMeters = v => String(Math.round(v / 10) / 100).replace('.', ',');
+export const wcalcMeters = v => String(Math.round(v / 10) / 100).replace('.', ',');
 /** The name of the room (floor zone) the point p stands in; '' when the room has no name or the point is in none. */
-function wcalcRoomName(p) {
+export function wcalcRoomName(p) {
   const f = query('floorz', z => z.pts && z.pts.length > 2 && inPoly(p, z.pts))[0];
   return (f && f.name) || '';
 }
@@ -212,7 +233,7 @@ function wcalcRoomName(p) {
  * A place for an access point / mesh node for a room with a dead zone: the nearest to the dead zone cell at a wall with a good signal ≥ −65 dBm.
  * Returns { p (the point inside the room, at the wall, mm), at (the point on the wall surface where the module is put), v, from } or null.
  */
-function wcalcSuggest(e, r, room) {
+export function wcalcSuggest(e, r, room) {
   const bad = room.cells.filter(q => q.v < GOOD);
   if (!bad.length) return null;
   const c = P(bad.reduce((a, q) => a + q.x, 0) / bad.length, bad.reduce((a, q) => a + q.y, 0) / bad.length);

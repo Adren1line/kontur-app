@@ -1,3 +1,18 @@
+import { commandsState, selEnts } from '../commands/commands.js';
+import { isClosedPts } from '../drafting/vertex-edit.js';
+import { dirty } from './render.js';
+import { fromFrame, s2w, toFrame, viewAng, w2s } from './viewport.js';
+import { applySel3D } from '../view3d/build.js';
+import { netShown } from '../view3d/network-view.js';
+import { S, pickable, view } from '../../core/document.js';
+import { entDist, mapEnt, prims, samplePts } from '../../core/entity-geometry.js';
+import { INPUT } from '../../core/env.js';
+import { P, add, dist, mid, onArc, segCirc, segSeg, sub } from '../../core/geom.js';
+import { selAdd, selDel } from '../../core/model-api.js';
+import { NV, XT } from '../../core/xt.js';
+import { refreshPrompt } from '../../ui/command-line.js';
+import { updateProps } from '../../ui/properties.js';
+
 /**
  * view2d/picking.js
  *
@@ -19,7 +34,7 @@
 
 /* picking & grips */
 const LINEAR_NET = new Set(['wire', 'duct', 'pipe']);
-function pickEnt(sx, sy) {
+export function pickEnt(sx, sy) {
   const w = s2w(sx, sy),
     tol = (7 * INPUT.k) / view.k;
   let best = null,
@@ -36,7 +51,7 @@ function pickEnt(sx, sy) {
   }
   return best;
 }
-function pickAt(p, filter) {
+export function pickAt(p, filter) {
   let best = null,
     bd = 8 / view.k;
   for (const e of S.ents) {
@@ -112,13 +127,13 @@ function gripsOf0(e) {
   if (X && X.grips) return X.grips(e, set, mv);
   return [];
 }
-function gripList() {
+export function gripList() {
   if (commandsState.cmd) return [];
   const es = selEnts().filter(pickable);
   if (es.length > 60) return [];
   return es.flatMap(e => gripsOf(e).map(g => ({ e, g })));
 }
-function hitGrip(sx, sy, r = 6) {
+export function hitGrip(sx, sy, r = 6) {
   let best = null,
     bd = Infinity;
   for (const it of gripList()) {
@@ -141,7 +156,7 @@ function entInside(e, r) {
   return ps.length && ps.every(p => inBox(p, r));
 }
 /** True when the element crosses or lies in the box r ({x0, y0, x1, y1}, plus `turned` for the axes of the turned screen). */
-function entCross(e, r) {
+export function entCross(e, r) {
   if (samplePts(e).some(p => inBox(p, r))) return true;
   const c = [P(r.x0, r.y0), P(r.x1, r.y0), P(r.x1, r.y1), P(r.x0, r.y1)].map(q => (r.turned ? fromFrame(q) : q));
   for (const q of prims(e))
@@ -153,10 +168,10 @@ function entCross(e, r) {
   return false;
 }
 /** Mutable state of this module that other modules read or change. */
-const pickingState = {
+export const pickingState = {
   box: null
 };
-function finishBox(sx, sy, shift) {
+export function finishBox(sx, sy, shift) {
   // the box is rectangular on the screen: kept in the axes of the screen (turned = the screen is rotated)
   const a0 = s2w(pickingState.box.s.x, pickingState.box.s.y),
     b0 = s2w(sx, sy),
@@ -181,7 +196,7 @@ function finishBox(sx, sy, shift) {
   selChanged();
   refreshPrompt();
 }
-function selChanged() {
+export function selChanged() {
   updateProps();
   dirty();
   applySel3D();

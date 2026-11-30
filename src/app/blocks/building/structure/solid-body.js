@@ -1,3 +1,25 @@
+import { SH_W, packSheets } from '../walls/gkl-sheets.js';
+import { wallInfo } from '../walls/walls.js';
+import { esc } from '../../uikit/dom.js';
+import { cR, xGroups } from '../../uikit/forms.js';
+import { hexA } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import {
+  csgFrame,
+  csgPolyArea,
+  csgSubtract,
+  csgUnion,
+  prismSolid,
+  solidBBox,
+  solidVolume,
+} from '../../../core/csg.js';
+import { S, ensureLayer, view } from '../../../core/document.js';
+import { TFONT, ctx } from '../../../core/env.js';
+import { P, inPoly } from '../../../core/geom.js';
+import { MB } from '../../../core/mesh.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/structure/solid-body.js
  *
@@ -26,7 +48,7 @@
 
 /* ---------- materials ---------- */
 /** Body materials. kind 'solid': density kg/m³; kind 'frame': sheathing on a frame (kg/m² per layer, frame kg/m²). */
-const SMAT = {
+export const SMAT = {
   gklf: { n: 'Каркас + ГКЛ (короб)', kind: 'frame', sheet: 'ГКЛ 12,5', kgm2: 8.5, frame: 1.6, col: '#ecebe5', ly: 2 },
   gklvf: {
     n: 'Каркас + ГКЛВ (влагостойкий)',
@@ -73,7 +95,7 @@ const SMAT = {
   glass: { n: 'Стекло', kind: 'solid', rho: 2500, col: '#bfe0ee' }
 };
 /** Inserts (reinforcement inside a body). */
-const SINS = {
+export const SINS = {
   wood: 'Брус / доска (закладная)',
   ply: 'Фанера 18–21 мм (закладная)',
   osb: 'ОСБ 15–18 мм (закладная)',
@@ -82,7 +104,7 @@ const SINS = {
 };
 const SINS_RHO = { wood: 500, ply: 650, osb: 650, steel: 7850, ua: 7850 };
 /** Finishes applied to faces. kgm2 — mass per m² including adhesive. */
-const SFIN = {
+export const SFIN = {
   none: { n: 'Без отделки', col: null, kgm2: 0 },
   paint: { n: 'Шпаклёвка + покраска', col: '#ecebe5', kgm2: 1.2 },
   plaster: { n: 'Декоративная штукатурка / микроцемент', col: '#d9d3c8', kgm2: 3 },
@@ -93,7 +115,7 @@ const SFIN = {
   hidden: { n: 'Примыкание (без отделки, не видно)', col: null, kgm2: 0 }
 };
 /** Electrical points on faces. */
-const SPTS = {
+export const SPTS = {
   sock: 'Розетка',
   sw: 'Выключатель',
   light: 'Вывод под светильник',
@@ -104,7 +126,7 @@ const SPTS = {
 /* ---------- evaluation ---------- */
 const EV = new Map();
 /** The body as parts by material: { parts: [{ mat, P (polygons), ins }], faces: Map key → face }. Cached. */
-function solidEval(e) {
+export function solidEval(e) {
   const key = JSON.stringify([e.feats, e.fin, e.mat]);
   const c = EV.get(e.id);
   if (c && c.key === key) return c.r;
@@ -178,7 +200,7 @@ function pointInPoly3(p, x) {
   return ins;
 }
 /** Logical faces with their state: against a wall / floor / ceiling / another part (not finished, not clad). */
-function solidFaces(e) {
+export function solidFaces(e) {
   const R = solidEval(e);
   const out = [];
   const walls = S.ents.filter(w => w.type === 'wall');
@@ -216,7 +238,7 @@ function faceFrame(F) {
   return csgFrame(F.n, F.polys[0].v[0]);
 }
 /** Face polygons in 2D (face frame), bbox in the frame. */
-function face2D(F) {
+export function face2D(F) {
   const Fr = faceFrame(F);
   const to = q => {
     const r = [q[0] - Fr.o[0], q[1] - Fr.o[1], q[2] - Fr.o[2]];
@@ -259,7 +281,7 @@ function clipArea(poly, x0, y0, x1, y1) {
  * Layout of a face: sheets (framed materials) or tiles / panels (finish): cells of the grid with the covered area.
  * Returns { cells: [{x0,y0,x1,y1,f}], full, cut, n, w, h, joint }.
  */
-function faceLayout(e, F, kind) {
+export function faceLayout(e, F, kind) {
   const D = face2D(F);
   let w, h, joint, x0, y0;
   if (kind === 'sheet') {
@@ -306,7 +328,7 @@ function faceLayout(e, F, kind) {
 
 /* ---------- quantities and mass ---------- */
 /** All quantities of the body: per part, finishes, points, totals. */
-function solidCalc(e) {
+export function solidCalc(e) {
   const R = solidEval(e);
   const faces = solidFaces(e);
   const parts = [];
@@ -763,7 +785,7 @@ function solidMeshes(e, parts) {
   return mb.meshes();
 }
 /** New body from a plan polygon: one 'add' feature from z0 to z1. */
-function newSolid(pts2, z0, z1, mat = 'gklf', name = 'Тело') {
+export function newSolid(pts2, z0, z1, mat = 'gklf', name = 'Тело') {
   return {
     type: 'solid',
     name,
@@ -788,14 +810,14 @@ function newSolid(pts2, z0, z1, mat = 'gklf', name = 'Тело') {
   };
 }
 /** Adds a feature (push/pull result) and returns it. */
-function addFeature(e, f) {
+export function addFeature(e, f) {
   e.nextF = Math.max(e.nextF || 1, ...e.feats.map(x => x.id + 1));
   const ft = { id: e.nextF++, ...f };
   e.feats.push(ft);
   EV.delete(e.id);
   return ft;
 }
-function solidTouch(e) {
+export function solidTouch(e) {
   EV.delete(e.id);
 }
 /** Summary for tests / panels. */

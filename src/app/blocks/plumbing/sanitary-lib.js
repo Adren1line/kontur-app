@@ -1,3 +1,46 @@
+import { floorAt } from '../building/slabs/floors.js';
+import { computeType, isFramedType, typeOf } from '../building/walls/wall-types.js';
+import { byId, rectSub, wallInfo } from '../building/walls/walls.js';
+import { libModel, libModelInfo, libModelPut } from '../catalog/model-lib.js';
+import { selEnts } from '../commands/commands.js';
+import { faceFinishAt } from '../finishes/finishing.js';
+import { saveFile } from '../io/files.js';
+import { CER, CHR, FIXK } from './fixtures.js';
+import { MIX_NOTE, SHS_NOTE } from './mixers.js';
+import { PSYS } from './pipes.js';
+import { dualButton, gofra } from './plumb-parts.js';
+import { esc, hexOk } from '../uikit/dom.js';
+import { getPath, setPathX } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { sync3D } from '../view3d/build.js';
+import { bus } from '../../core/bus.js';
+import { S } from '../../core/document.js';
+import { $, D2R } from '../../core/env.js';
+import { add, dist, dot, fmt, mul, segPt, sub } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import {
+  ringAt,
+  ringScale,
+  sanCap,
+  sanLoft,
+  sanPipe,
+  sanRingSolid,
+  sanShade,
+  sanStrip,
+  seRing,
+} from '../../core/loft.js';
+import {
+  angleId,
+  profileAngle,
+  profileExtrude,
+  profileId,
+  profileInfo,
+  profileSpecRows,
+} from '../../core/profile.js';
+import { query } from '../../core/query.js';
+import { updateProps } from '../../ui/properties.js';
+
 /**
  * blocks/plumbing/sanitary-lib
  *
@@ -31,8 +74,8 @@
 const SAN_NOTE =
   'Габариты — по данным производителей. Монтажные отметки (оси выпуска и смыва, шпильки, клавиша) — типовые по EN 33 и чертежам; сверяйте с паспортом конкретной модели.';
 const SAN_SIDES = { left: 'слева', right: 'справа', back: 'сзади (из стены)', top: 'сверху' };
-const SAN_CATS = { inst: 'Инсталляции', wcw: 'Унитазы подвесные', wcf: 'Унитазы напольные (компакт)' };
-const SANLIB0 = [
+export const SAN_CATS = { inst: 'Инсталляции', wcw: 'Унитазы подвесные', wcf: 'Унитазы напольные (компакт)' };
+export const SANLIB0 = [
   {
     id: 'grohe-38340001',
     cat: 'inst',
@@ -386,7 +429,7 @@ const SANLIB0 = [
   }
 ];
 /** Default model of each catalogue category; tece — the default installation of the TECE brand (the model of the library). */
-const SANDEF = { inst: 'grohe-38340001', wcw: 'roca-meridian-w', wcf: 'roca-meridian-cc', tece: 'tece-9300000' };
+export const SANDEF = { inst: 'grohe-38340001', wcw: 'roca-meridian-w', wcf: 'roca-meridian-cc', tece: 'tece-9300000' };
 const SANLS = 'kontur.sanlib';
 function sanUser() {
   if (!S.x.sanlib) S.x.sanlib = [];
@@ -404,7 +447,7 @@ function sanWriteLS(list) {
     localStorage.setItem(SANLS, JSON.stringify(list));
   } catch (e) {}
 }
-function sanAll(cat) {
+export function sanAll(cat) {
   const m = new Map();
   for (const x of SANLIB0) m.set(x.id, x);
   for (const x of sanLS()) m.set(x.id, { ...x, user: true });
@@ -433,7 +476,7 @@ function sanFill(m) {
   if (o.inlet && !o.inlet.sides.length) o.inlet.sides = ['left'];
   return o;
 }
-function sanM(id, cat) {
+export function sanM(id, cat) {
   const l = sanAll(cat);
   return sanFill(l.find(x => x.id === id) || l.find(x => x.id === SANDEF[cat]) || l[0]);
 }
@@ -548,17 +591,17 @@ function buildWallPan(mb, P, y0, rim, lid) {
 }
 
 /* ---- installation frame (local: y from wall face, z from finished floor) ---- */
-function instOf(e) {
+export function instOf(e) {
   return sanM((e.cfg || {}).inst, 'inst');
 }
-function panOf(e) {
+export function panOf(e) {
   const c = e.cfg || {};
   const id = c.pan !== undefined ? c.pan : c.bowl === false ? '' : SANDEF.wcw;
   return id ? sanM(id, 'wcw') : null;
 }
 // finish build-up on a wall face, мм (tile = плитка ~8–9 + клей ~3–4). Future panels/claddings pass their own f.th.
 const FIN_TH = { paint: 1, wallpaper: 1, tile: 12, plaster: 5, none: 0 };
-function finTh(f) {
+export function finTh(f) {
   if (!f) return 0;
   if (isFinite(+f.th) && f.th !== '') return +f.th;
   return FIN_TH[f.k] ?? 0;
@@ -591,14 +634,14 @@ function instHost(e) {
   return h && h.type === 'wall' ? h : null;
 }
 /** Thickness (mm) of the finish of the host wall in front of a wall item at the height zz (tiles, panels, paint: the finished surface over the structural face); 0 without a host. */
-function wallFinishAt(e, zz) {
+export function wallFinishAt(e, zz) {
   const host = instHost(e);
   if (!host) return 0;
   const wi = wallInfo(host),
     side = dot(sub(e.p, host.a), wi.n) >= 0 ? 1 : -1;
   return faceFinishAt(host, side, dot(sub(e.p, host.a), wi.u), zz).th;
 }
-function instGeo(e) {
+export function instGeo(e) {
   const M = instOf(e),
     P = panOf(e),
     c = e.cfg || {};
@@ -1401,7 +1444,7 @@ function instPanel(e) {
     ['', '<button class="btn" data-sanlib="inst">Каталог моделей…</button>', 'r']
   ];
 }
-function sanInfoHTML(rows, feats, note) {
+export function sanInfoHTML(rows, feats, note) {
   return `<dd class="sl-info" style="grid-column:1/-1;text-align:left;white-space:normal">${rows.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}${feats.length ? `<ul>${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}<small style="opacity:.65">${esc(note)}</small></dd>`;
 }
 function instInfo(e) {
@@ -1478,7 +1521,7 @@ function instSpec(e) {
 }
 
 /* ---- floor close-coupled WC ---- */
-function floorOf(e) {
+export function floorOf(e) {
   return sanM((e.cfg || {}).model, 'wcf');
 }
 function floorGeo(e) {
@@ -1718,7 +1761,7 @@ Object.assign(FIXK.wcfloor, {
 });
 
 /* ---- catalogue / editor of models ---- */
-const SANF = {
+export const SANF = {
   inst: [
     ['Производитель', 'brand', 't'],
     ['Серия', 'series', 't'],
@@ -1913,7 +1956,7 @@ function sanSideSVG(m) {
   }
   return `<svg class="sl-svg" viewBox="0 0 ${W} ${H}" width="100%">${body}</svg>`;
 }
-function openSanLib(cat) {
+export function openSanLib(cat) {
   cat = SAN_CATS[cat] ? cat : (SANSEL && SANSEL.cat) || 'inst';
   const all = sanAll();
   const cur_ = SANSEL && all.find(x => x.id === SANSEL.id);
@@ -2129,7 +2172,7 @@ function openSanLib(cat) {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initSanitaryLib() {
+export function initSanitaryLib() {
   // a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag)
   bus.on('libmodel', () => sync3D());
   try {

@@ -15,7 +15,7 @@ const DWG_CRC_T = (() => {
   }
   return t;
 })();
-function dwgCrc(seed, bytes, from = 0, to = bytes.length) {
+export function dwgCrc(seed, bytes, from = 0, to = bytes.length) {
   let dx = seed & 0xffff;
   for (let i = from; i < to; i++) dx = (dx >>> 8) ^ DWG_CRC_T[(bytes[i] ^ dx) & 0xff];
   return dx & 0xffff;
@@ -25,7 +25,7 @@ const F64 = new Float64Array(1),
   F64B = new Uint8Array(F64.buffer);
 
 /** Growable bit stream writer. */
-class BitW {
+export class BitW {
   constructor(n = 4096) {
     this.b = new Uint8Array(n);
     this.p = 0; // bit position
@@ -221,7 +221,7 @@ class BitW {
 }
 
 /** Bit stream reader. */
-class BitR {
+export class BitR {
   constructor(bytes, bytePos = 0) {
     this.b = bytes;
     this.p = bytePos * 8;
@@ -400,21 +400,21 @@ class BitR {
 
 /** DWG lineweight index (0…23, 29 ByLayer, 30 ByBlock, 31 Default) ↔ 1/100 mm. */
 const DWG_LW = [0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211];
-function lwIndex(v) {
+export function lwIndex(v) {
   if (v == null || v === -1) return 29;
   if (v === -2) return 30;
   if (v === -3) return 31;
   const i = DWG_LW.indexOf(v);
   return i < 0 ? 31 : i;
 }
-function lwValue(i) {
+export function lwValue(i) {
   i &= 31;
   if (i < 24) return DWG_LW[i];
   return i === 29 ? -1 : i === 30 ? -2 : -3;
 }
 
 /** Sentinels of the R13–R2000 file layout. */
-const DWG_SENT = {
+export const DWG_SENT = {
   hdrEnd: [0x95, 0xa0, 0x4e, 0x28, 0x99, 0x82, 0x1a, 0xe5, 0x5e, 0x41, 0xe0, 0x5f, 0x9d, 0x3a, 0x4d, 0x00],
   thumbBeg: [0x1f, 0x25, 0x6d, 0x07, 0xd4, 0x36, 0x28, 0x28, 0x9d, 0x57, 0xca, 0x3f, 0x9d, 0x44, 0x10, 0x2b],
   thumbEnd: [0xe0, 0xda, 0x92, 0xf8, 0x2b, 0xc9, 0xd7, 0xd7, 0x62, 0xa8, 0x35, 0xc0, 0x62, 0xbb, 0xef, 0xd4],

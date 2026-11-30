@@ -1,3 +1,11 @@
+import { edgeGrips } from './dynamic-input.js';
+import { arcMid, hasB, plineArea, plineSegs, primLen } from './polyline.js';
+import { pathPoly, strokePrims } from '../view2d/render.js';
+import { layerOf } from '../../core/document.js';
+import { D2R, TAU, ctx } from '../../core/env.js';
+import { ang, angIn, dist, fmt, mid, nAng, polar, polyArea, sub, sweepOf } from '../../core/geom.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/drafting/prims-xt
  *

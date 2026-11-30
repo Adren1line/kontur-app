@@ -1,3 +1,5 @@
+import { vaultOpenText, vaultSealText, vaultState } from '../blocks/catalog/vault.js';
+
 /**
  * agent/model.js
  *
@@ -10,7 +12,7 @@
  */
 
 
-const AG = {
+export const AG = {
   /** Paid: both agents work; not paid: only the checker. No payments yet → always paid. */
   paid: true,
   /** (prompt, {tier}) → value — a test double instead of the model. */
@@ -39,7 +41,7 @@ function agSampler() {
 let agKeyMem = '';
 const AG_KEY_MODE = 'kontur.agent.keyMode';
 /** Where the key is kept: 'session' — only until the page closes; 'browser' — encrypted in this browser (default); 'pass' — only under the project password. */
-function agKeyMode(v) {
+export function agKeyMode(v) {
   try {
     if (v !== undefined) {
       localStorage.setItem(AG_KEY_MODE, v);
@@ -52,15 +54,15 @@ function agKeyMode(v) {
   }
 }
 /** The vault mode of this window: 'none' (no encryption), 'device', 'pass'. */
-const agVaultMode = () => vaultState.mode;
+export const agVaultMode = () => vaultState.mode;
 /** True when the key given now is written to the browser's storage: an encryption key exists and the chosen mode allows it. */
-function agKeyStored() {
+export function agKeyStored() {
   const m = agKeyMode();
   if (!vaultState.key || vaultState.mode === 'none' || m === 'session') return false;
   return m !== 'pass' || vaultState.mode === 'pass';
 }
 /** Reads the stored key once the vault is open; a key stored in the clear by an earlier version is encrypted or removed. */
-async function agApiKeyLoad() {
+export async function agApiKeyLoad() {
   try {
     const s = localStorage.getItem(AG_KEY) || '';
     if (s.startsWith('KV1:')) agKeyMem = (await vaultOpenText(s)) || '';
@@ -73,11 +75,11 @@ async function agApiKeyLoad() {
   }
 }
 /** Forgets the key in memory only (the project is locked); the stored, encrypted copy stays for agApiKeyLoad. */
-function agKeyForget() {
+export function agKeyForget() {
   agKeyMem = '';
 }
 /** The API key: v given — remembers it (empty — forgets) and stores it as agKeyStored allows; returns the key in memory. */
-function agApiKey(v) {
+export function agApiKey(v) {
   if (v !== undefined) {
     agKeyMem = v || '';
     (async () => {
@@ -96,7 +98,7 @@ function agApiKey(v) {
   return agKeyMem;
 }
 /** Where the model is reachable from here: 'claude' | 'key' | 'mock' | null. */
-async function agWhere() {
+export async function agWhere() {
   if (AG.mock) return 'mock';
   if (await agSampler()) return 'claude';
   if (agApiKey()) return 'key';
@@ -123,7 +125,7 @@ function agParseJSON(t) {
  * (what — for the log; images — PNG/JPG plans the model looks at).
  * Rejects { code, message } — 'no_model' when nothing is reachable.
  */
-async function agAskJSON(prompt, opts = {}) {
+export async function agAskJSON(prompt, opts = {}) {
   const tier = opts.tier || 'default';
   const t0 = Date.now();
   const imgs = (opts.images || []).filter(Boolean);
@@ -206,7 +208,7 @@ async function agImgBlock(b) {
   return { type: 'image', source: { type: 'base64', media_type: blob.type || 'image/png', data: btoa(bin) } };
 }
 /** How many pictures one request may carry here (0 — pictures cannot be sent). */
-async function agImageMax() {
+export async function agImageMax() {
   if (AG.mock) return 5;
   const s = await agSampler();
   if (s) {
@@ -227,7 +229,7 @@ function agRedact(t) {
   return s.replace(/sk-ant-[\w-]{6,}/g, 'sk-ant-•••');
 }
 /** A model error → the text shown to the user (codes → plain Russian; the API key is cut out). */
-function agErrText(e) {
+export function agErrText(e) {
   const c = (e && e.code) || '';
   return (
     {

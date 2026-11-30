@@ -1,3 +1,10 @@
+import { log } from '../uikit/messages.js';
+import { sync3D } from './build.js';
+import { V3 } from './scene.js';
+import { $ } from '../../core/env.js';
+import { meshState } from '../../core/mesh.js';
+import { saveUI, themeState } from '../../ui/theme.js';
+
 /**
  * view3d/quality.js
  *
@@ -21,7 +28,7 @@ function tqWant() {
   return d < 2200 ? 2.4 : d < 7500 ? 1.6 : 1;
 }
 let tqT = null;
-function tqWatch() {
+export function tqWatch() {
   clearTimeout(tqT);
   tqT = setTimeout(() => {
     const q = tqWant();
@@ -39,7 +46,7 @@ function tqLabel() {
       'Плотность построения криволинейных поверхностей (трубы, отводы, приборы). «Авто» — чем ближе камера, тем глаже, как в Fusion 360. Щелчок — переключить';
   }
 }
-function tqCycle() {
+export function tqCycle() {
   const o = ['auto', 'high', 'max', 'fast'];
   themeState.UI.tq = o[(o.indexOf(themeState.UI.tq || 'auto') + 1) % o.length];
   saveUI();
@@ -50,7 +57,7 @@ function tqCycle() {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initQuality() {
+export function initQuality() {
   setTimeout(tqLabel, 0);
 }
 

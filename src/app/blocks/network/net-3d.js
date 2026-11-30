@@ -1,3 +1,7 @@
+import { netModel } from './net-data.js';
+import { meshGroup } from '../view3d/scene.js';
+import { MB } from '../../core/mesh.js';
+
 /**
  * blocks/network/net-3d
  *
@@ -132,7 +136,7 @@ function netParts(mb, e) {
   }
 }
 /** 3D model of a net device (a THREE group in world coordinates). */
-function netMesh(e) {
+export function netMesh(e) {
   const c = Math.cos(e.rot || 0),
     s = Math.sin(e.rot || 0);
   const mb = MB((x, y, z) => [e.p.x + x * c - y * s, e.p.y + x * s + y * c, z]);

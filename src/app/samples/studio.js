@@ -1,3 +1,36 @@
+import { winAluCfg } from '../blocks/building/openings/curtain-walls.js';
+import { applyDoorMode, defDoorCfg } from '../blocks/building/openings/doors.js';
+import { defWinCfg, winDoorToggle } from '../blocks/building/openings/windows.js';
+import { floorLayer, floorLayersOf } from '../blocks/building/slabs/floors.js';
+import { LV, levelsState, lvCur } from '../blocks/building/slabs/levels.js';
+import { stairDefaults } from '../blocks/building/stairs/stairs.js';
+import { computeType } from '../blocks/building/walls/wall-types.js';
+import { wallInfo } from '../blocks/building/walls/walls.js';
+import { ASSETS } from '../blocks/catalog/assets.js';
+import { placeOnWall } from '../blocks/commands/commands.js';
+import { autoKeyWire } from '../blocks/electrical/auto-wiring.js';
+import { spotHits } from '../blocks/electrical/ceiling-lights.js';
+import { defBlk } from '../blocks/electrical/device-series.js';
+import { DEF_MODS } from '../blocks/electrical/devices.js';
+import { ceilAt } from '../blocks/electrical/lights.js';
+import { TMK } from '../blocks/electrical/tracks.js';
+import { autoWirePanel, switchKeys } from '../blocks/electrical/wiring.js';
+import { MRPRE } from '../blocks/finishes/mirrors.js';
+import { cbDefaults } from '../blocks/furniture/cabinets.js';
+import { cwCreate } from '../blocks/furniture/casework.js';
+import { kitAutofill, kitDefaults } from '../blocks/furniture/kitchen.js';
+import { radDefaults, radFit } from '../blocks/heating/heating.js';
+import { acPorts } from '../blocks/hvac/ac-lines.js';
+import { FIXK } from '../blocks/plumbing/fixtures.js';
+import { riserNodeDef } from '../blocks/plumbing/risers.js';
+import { DEVK, FAMS } from '../blocks/routing/engineering-data.js';
+import { addSheet, proj } from '../blocks/views/sheet-model.js';
+import { addImg, addStarterSet } from '../blocks/views/sheet-ui.js';
+import { S, documentState, ensureLayer } from '../core/document.js';
+import { P, dist, dot, sub } from '../core/geom.js';
+import { entsSet } from '../core/model-api.js';
+import { XT } from '../core/xt.js';
+
 /**
  * samples/studio.js
  *
@@ -25,7 +58,7 @@
 
 /* построение одного уровня — стены, проёмы, полы, потолки, приборы — повторяет приёмы прежней студии:
    инструменты и проверки работают на этих данных так же, как на модели пользователя */
-function sampleDuplex(E) {
+export function sampleDuplex(E) {
   for (const n of [
     'Конструкции',
     'Потолки',

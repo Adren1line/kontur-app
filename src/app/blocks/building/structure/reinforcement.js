@@ -1,3 +1,31 @@
+import { SH_T } from '../walls/gkl-sheets.js';
+import { cavityOf, coreOf, isKnauf, sheetLayers } from '../walls/wall-types.js';
+import { byId, wallFrame, wallInfo } from '../walls/walls.js';
+import { teceModuleAt } from '../../plumbing/tece-modules.js';
+import { esc } from '../../uikit/dom.js';
+import { xGroups } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { hexA, pathPoly, seg } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, ensureLayer, view } from '../../../core/document.js';
+import { C, D2R, TAU, TFONT, ctx } from '../../../core/env.js';
+import { P, add, clamp, dist, dot, fmt, inPoly, mul, segPt, sub } from '../../../core/geom.js';
+import { changed, pushUndo } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+import { entsPush, newId, selSet } from '../../../core/model-api.js';
+import {
+  angleId,
+  profileAngle,
+  profileExtrude,
+  profileId,
+  profileProps,
+  profileReady,
+  profileRowPut,
+  profileSpecRows,
+} from '../../../core/profile.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/structure/reinforcement.js
  *
@@ -43,13 +71,13 @@ function tubeName(s) {
   const t = tubeSec(s);
   return `TECEprofil ${t.b}×${t.h}`;
 }
-const PANEL_M = {
+export const PANEL_M = {
   osb: { n: 'ОСП-3', caps: { 12: [350, 700], 15: [450, 850], 18: [600, 1000], 22: [700, 1150] } },
   ply: { n: 'Фанера ФСФ', caps: { 12: [450, 850], 15: [600, 1000], 18: [800, 1200], 21: [900, 1350] } },
   bar: { n: 'Брус сухой 50×40', caps: { 40: [700, 1000] } }
 };
 /** Section of a tube size: { h, b, t } in mm (TECEprofil — from the model 9000000). */
-function tubeSec(s) {
+export function tubeSec(s) {
   if (isTece(s)) {
     const p = profileProps(profileId());
     return p ? { h: p.h, b: p.b, t: p.t } : TECE_SEC;
@@ -68,7 +96,7 @@ function tubeProps(s) {
   const Ib = (h * b ** 3 - (h - 2 * t) * (b - 2 * t) ** 3) / 12;
   return { h, b, t, I, W: (2 * I) / h, Ib, Wb: (2 * Ib) / b, kg: (2 * (h + b) - 4 * t) * t * 7.85e-3 };
 }
-function hostPt(e) {
+export function hostPt(e) {
   const w = byId(e.host);
   if (!w || w.type !== 'wall') return null;
   const wi = wallInfo(w);
@@ -80,7 +108,7 @@ const TOP_M = {
   stone: ['Камень/кварцевый агломерат', 2500],
   ply: ['Фанера', 650]
 };
-const isCons = e => e.kind === 'tube' && e.orient === 'c';
+export const isCons = e => e.kind === 'tube' && e.orient === 'c';
 /**
  * Joints of a TECEprofil tube with the other TECEprofil tubes of the same wall: { a: connecting angles [{ P, ey, ez }] in the
  * wall frame (t, y, z) — see profileAngle, t0 / t1: the ends of a rail cut back to the faces of the posts it rests on }.
@@ -700,7 +728,7 @@ function consTop(e) {
 }
 
 /* ---------- point loads with a simple verdict ---------- */
-const DYNK = {
+export const DYNK = {
   static: { n: 'Статическая', k: 1 },
   dyn: { n: 'Динамическая (раскачивание, вибрация, открывание)', k: 2 },
   impact: { n: 'Ударная / опора человека', k: 3 }
@@ -721,7 +749,7 @@ const ANCH = {
 };
 const R_STEEL = 200,
   E_STEEL = 206000;
-function loadCheck(L) {
+export function loadCheck(L) {
   const H = hostPt(L);
   const out = { u: 0, lines: [], verdict: '—', support: '—', ok: false };
   if (!H) {

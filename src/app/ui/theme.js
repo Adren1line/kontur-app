@@ -1,3 +1,8 @@
+import { hex2rgb } from '../blocks/catalog/assets.js';
+import { hexOk } from '../blocks/uikit/dom.js';
+import { dirty } from '../blocks/view2d/render.js';
+import { C } from '../core/env.js';
+
 /**
  * ui/theme.js
  *
@@ -10,7 +15,7 @@
 
 /* menu bar (Файл / Правка / Вид / Вставка / Сервис / Настройки / Справка)
          interface settings (theme, drawing background, grid, accent, icons, font, crosshair) */
-const UI_DEF = {
+export const UI_DEF = {
   theme: 'mac',
   canvas: '',
   grid: '',
@@ -22,7 +27,7 @@ const UI_DEF = {
   sel: ''
 };
 /** Mutable state of this module that other modules read or change. */
-const themeState = {
+export const themeState = {
   UI: { ...UI_DEF }
 };
 try {
@@ -36,7 +41,7 @@ if (!themeState.UI.skin31) {
   themeState.UI.accent = '';
   themeState.UI.canvas = '';
 }
-const THEMES = {
+export const THEMES = {
   mac: {
     n: 'Студия',
     skin: 'mac',
@@ -161,7 +166,7 @@ const FRAME = {
     scene: '#2a2f36'
   }
 };
-const ICONS = {
+export const ICONS = {
   s: { n: 'Мелкие', t: 28, i: 16 },
   m: { n: 'Средние', t: 34, i: 20 },
   l: { n: 'Крупные', t: 42, i: 24 },
@@ -202,9 +207,9 @@ function accentText(acc, frame, light) {
   }
   return out;
 }
-let CANV_LIGHT = false;
+export let CANV_LIGHT = false;
 /** Paper colours for sheets: dark ink on white; returns a restore function. */
-function paperColors() {
+export function paperColors() {
   const keep = { ...C },
     kl = CANV_LIGHT;
   C.canvas = '#ffffff';
@@ -220,7 +225,7 @@ function paperColors() {
     CANV_LIGHT = kl;
   };
 }
-function applyUI() {
+export function applyUI() {
   const th = THEMES[themeState.UI.theme] || THEMES.mac;
   const DE = document.documentElement || { style: { setProperty() {}, removeProperty() {} } };
   const rs = DE.style;
@@ -276,7 +281,7 @@ function applyUI() {
   C.tipBd = CANV_LIGHT ? '#c9ced5' : '#454c56';
   if (typeof dirty === 'function') dirty();
 }
-function saveUI() {
+export function saveUI() {
   try {
     localStorage.setItem('kontur.ui', JSON.stringify(themeState.UI));
   } catch (_) {}
@@ -284,7 +289,7 @@ function saveUI() {
 }
 // entity colours stay readable on a light drawing background
 const INKC = new Map();
-function inkC(c) {
+export function inkC(c) {
   if (!CANV_LIGHT || typeof c !== 'string' || c[0] !== '#' || c.length !== 7) return c;
   let r = INKC.get(c);
   if (!r) {

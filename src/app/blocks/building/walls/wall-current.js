@@ -1,3 +1,12 @@
+import { esc } from '../../uikit/dom.js';
+import { log } from '../../uikit/messages.js';
+import { S, uiHooks } from '../../../core/document.js';
+import { $, cin } from '../../../core/env.js';
+import { refreshPrompt } from '../../../ui/command-line.js';
+import { updateProps } from '../../../ui/properties.js';
+import { hideMenus, placePop } from '../../../ui/toolbar.js';
+import { openWT } from '../../../ui/wall-types-dialog.js';
+
 /**
  * blocks/building/walls/wall-current.js
  *
@@ -15,7 +24,7 @@
 
 const WT_KEY = 'kontur.curWt';
 /** Makes type id the type for drawing (and remembers it). */
-function setCurWt(id, quiet) {
+export function setCurWt(id, quiet) {
   const t = S.wtypes.find(x => x.id === id);
   if (!t) return;
   S.curWt = id;
@@ -34,7 +43,7 @@ function lastWt() {
   }
 }
 /** Quick list of wall types at a screen point (the [Тип] option of the wall command). */
-function wtQuickMenu(x, y) {
+export function wtQuickMenu(x, y) {
   const m = $('#flymenu');
   if (!m) return openWT(S.curWt);
   m.classList.remove('grpm');

@@ -1,3 +1,41 @@
+import { aluDefaults, aluPanel } from './curtain-walls.js';
+import { SEAL_T, THR_T, sealCalc } from './door-drawings.js';
+import { CLOSER_T, GLASS_GRID, GLASS_K, HANDLE_SER, LEAF_ST } from './door-hw.js';
+import {
+  DCOL,
+  GLASS_T,
+  HANDLE_T,
+  HINGE_T,
+  LOCK_T,
+  MCOL,
+  STOP_T,
+  applyDoorMode,
+  defEntry,
+  doorModel,
+  leafSize,
+  setLeafSize,
+} from './doors.js';
+import {
+  SASH_T,
+  SILL_M,
+  SLOPE_T,
+  WCOL,
+  WDOOR_PANEL,
+  WGLASS,
+  WPRE,
+  WSYS,
+  winDoorDefaults,
+  winDoorToggle,
+  winModel,
+} from './windows.js';
+import { profOpts } from '../walls/profiles.js';
+import { esc } from '../../uikit/dom.js';
+import { cB, cC, cGrp, cN, cR, cS, openGroups } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { uiHooks } from '../../../core/document.js';
+import { fmt } from '../../../core/geom.js';
+import { changed, pushUndo } from '../../../core/history.js';
+
 /**
  * blocks/building/openings/opening-panels.js
  *
@@ -14,7 +52,7 @@
 
 
 
-function doorPanel(e) {
+export function doorPanel(e) {
   const c = e.cfg,
     M = doorModel(e);
   if (!M) return '';
@@ -252,7 +290,7 @@ function doorPanel(e) {
     `<div class="btnrow"><button class="btn" id="bDoorDraw" title="Чертежи двери: полотно с наполнением, коробка, доборы и наличники, фрезеровки под фурнитуру, уплотнитель, схема сборки">Чертежи…</button><button class="btn" id="bProf">Профили сечений…</button></div>`
   );
 }
-function winPanel(e) {
+export function winPanel(e) {
   const c = e.cfg;
   const kindRow = cGrp(
     'Вид изделия',
@@ -422,7 +460,7 @@ function setPath(o, path, v) {
   for (let i = 0; i < ks.length - 1; i++) t = t[ks[i]];
   t[ks[ks.length - 1]] = v;
 }
-function bindCfg(el, e) {
+export function bindCfg(el, e) {
   el.querySelectorAll('details.cfg').forEach(d =>
     d.addEventListener('toggle', () => {
       d.open ? openGroups.add(d.dataset.g) : openGroups.delete(d.dataset.g);

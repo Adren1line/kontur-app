@@ -4,23 +4,23 @@
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.115';
+export const APP_VER = '59.115';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
-const INPUT = { k: 1 };
-const TAU = Math.PI * 2,
+export const INPUT = { k: 1 };
+export const TAU = Math.PI * 2,
   D2R = Math.PI / 180;
-const $ = s => document.querySelector(s);
-const cv = $('#cv'),
+export const $ = s => document.querySelector(s);
+export const cv = $('#cv'),
   cin = $('#cin');
 /** The 2D context everything on the plan draws to; swapped temporarily to render sheets off-screen (swapCtx). */
-let ctx = cv.getContext('2d');
-function swapCtx(c) {
+export let ctx = cv.getContext('2d');
+export function swapCtx(c) {
   const o = ctx;
   ctx = c;
   return o;
 }
-const TFONT = '"IBM Plex Sans", system-ui, sans-serif';
-const C = {
+export const TFONT = '"IBM Plex Sans", system-ui, sans-serif';
+export const C = {
   canvas: '#16191d',
   grid: '150,165,185',
   cross: '#d3d9e1',
@@ -41,6 +41,6 @@ const C = {
   ucsX: '#e06c6c',
   ucsY: '#6cc98a'
 };
-const DS = { gap: 80, ext: 120, dle: 120, tick: 70, th: 160, tgap: 60 };
-const HAS3 = () => typeof THREE !== 'undefined';
+export const DS = { gap: 80, ext: 120, dle: 120, tick: 70, th: 160, tgap: 60 };
+export const HAS3 = () => typeof THREE !== 'undefined';
 

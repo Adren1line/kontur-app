@@ -1,3 +1,21 @@
+import { floorAt } from '../building/slabs/floors.js';
+import { CUTK } from '../building/slabs/plan-cutters.js';
+import { mkDevice } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { coverCfg } from '../finishes/floor-cover.js';
+import { FIXK } from '../plumbing/fixtures.js';
+import { DEVK, FAMS, LP } from './engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cGrp, cR, xRows } from '../uikit/forms.js';
+import { pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { view } from '../../core/document.js';
+import { TAU, TFONT, ctx } from '../../core/env.js';
+import { fmt } from '../../core/geom.js';
+import { pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+
 /**
  * mep/floor-outlets.js
  *

@@ -1,3 +1,10 @@
+import { ASSETS, idb, saveAsset } from './assets.js';
+import { packAsset, unpackAsset } from '../io/files.js';
+import { exportLibrary } from '../io/library.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { openCatalog } from '../../ui/catalog.js';
+
 /**
  * io/converter-host.js
  *
@@ -18,7 +25,7 @@ let kcvWin = null,
   kcvReady = false,
   kcvQueue = [];
 /** Remembers an element deleted from the catalogue (sent to the converter on its next start). */
-function converterForget(id) {
+export function converterForget(id) {
   try {
     const a = JSON.parse(localStorage.getItem(KCV_DEL) || '[]');
     if (!a.includes(id)) a.push(id);
@@ -108,7 +115,7 @@ function catalogShown() {
   return !!c && !c.hidden;
 }
 /** Opens the converter (and the element `openId` in it). */
-function openConverter(openId) {
+export function openConverter(openId) {
   let ov = document.getElementById('kcvHost');
   if (!ov) {
     const html = converterHTML();

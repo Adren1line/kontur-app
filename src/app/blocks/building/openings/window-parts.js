@@ -1,3 +1,6 @@
+import { skinPut } from '../../catalog/skins.js';
+import { extrude, mitreRing } from '../../../core/mesh.js';
+
 /**
  * blocks/building/openings/window-parts.js
  *
@@ -19,7 +22,7 @@ const ID = (x, d, z) => [x, d, z];
 const GASKET = '#2a2d31';
 
 /** The frame ring: two halves of depth (outside / inside colour), chamfers on both faces, the gasket at the rebate. */
-function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
+export function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
   const half = (dOut + dIn) / 2;
   mitreRing(
     mb,
@@ -77,7 +80,7 @@ function winFrameRing(mb, x0, x1, z0, z1, fw, dOut, dIn, colOut, colIn) {
  * The sash ring: proud of the frame towards the room, a rounded edge, the sloped glazing bead on the room side and
  * gaskets on both sides of the glass. gl — the glass thickness.
  */
-function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn) {
+export function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn) {
   const half = (dOut + dIn) / 2,
     bw = 18,
     gIn = half + gl / 2,
@@ -153,7 +156,7 @@ function winSashRing(mb, a0, a1, b0, b1, sw, dOut, dIn, gl, colOut, colIn) {
   mb.lod('');
 }
 /** The glazing bead of a fixed field (in the frame opening). */
-function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn) {
+export function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn) {
   const half = (dOut + dIn) / 2,
     gIn = half + gl / 2;
   mitreRing(
@@ -191,7 +194,7 @@ function winFixedBead(mb, x0, x1, z0, z1, dOut, dIn, gl, colIn) {
   mb.lod('');
 }
 /** A mullion (vertical, s0..s1 × z0..z1) or a transom (horizontal) with chamfered faces. */
-function winBar(mb, a0, a1, b0, b1, dOut, dIn, colOut, colIn, vertical) {
+export function winBar(mb, a0, a1, b0, b1, dOut, dIn, colOut, colIn, vertical) {
   const half = (dOut + dIn) / 2;
   const w = vertical ? a1 - a0 : b1 - b0;
   const secOut = [
@@ -218,7 +221,7 @@ function winBar(mb, a0, a1, b0, b1, dOut, dIn, colOut, colIn, vertical) {
  * Window handle on the room face d of a sash at (s, z): a rounded rosette with a cap and the neck, the lever bent
  * off the face and tapering, pointing down (dir −1) or sideways for a top-hung sash (horizontal).
  */
-function winHandle(mb, s, d, z, col, horizontal) {
+export function winHandle(mb, s, d, z, col, horizontal) {
   if (
     skinPut(
       mb,
@@ -284,7 +287,7 @@ function winHandle(mb, s, d, z, col, horizontal) {
   mb.smooth(false);
 }
 /** Hinge covers on the room face of a sash: bottom hinge and top scissors at the hinge edge hx. */
-function winHinges(mb, hx, d, zb, zt, col, tilt) {
+export function winHinges(mb, hx, d, zb, zt, col, tilt) {
   mb.tag('Петли (накладки)');
   mb.smooth(true);
   mb.rbox(hx - 9, d - 2, zb + 8, hx + 9, d + 14, zb + 78, 5, col, 3);
@@ -296,7 +299,7 @@ function winHinges(mb, hx, d, zb, zt, col, tilt) {
  * Window sill under the frame: s0..s1 along the wall, from d0 (under the frame) to the nose at d1, top at z.
  * PVC — a rounded nose and end caps; stone / wood — a chamfered top edge.
  */
-function winSill(mb, s0, s1, d0, d1, z, th, col, mat) {
+export function winSill(mb, s0, s1, d0, d1, z, th, col, mat) {
   mb.tag('Подоконник');
   const map = (s, d, zz) => [s, d, zz];
   let sec;
@@ -333,7 +336,7 @@ function winSill(mb, s0, s1, d0, d1, z, th, col, mat) {
  * Steel drip outside: the plate goes under the frame at d0, slopes out to the face of the wall plus the overhang
  * (d1, outwards is −d), bends down 22 mm with a small kick; plastic end caps.
  */
-function winDrip(mb, s0, s1, d0, d1, z, col) {
+export function winDrip(mb, s0, s1, d0, d1, z, col) {
   mb.tag('Отлив');
   const fall = Math.max(4, Math.abs(d0 - d1) * 0.08);
   const t = 1.2;

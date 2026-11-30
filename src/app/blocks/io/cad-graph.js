@@ -6,7 +6,7 @@
  * Both writers (DXF, DWG) serialise this one graph, so the two files describe the same database.
  */
 /** Builds the graph. Returns { H: {name → handle}, tables, blocks, objects, ents, seed, ext }. */
-function cadGraph(cad) {
+export function cadGraph(cad) {
   let next = 1;
   const nh = () => next++;
   const H = {
@@ -88,5 +88,5 @@ function cadGraph(cad) {
 }
 
 /** Handle as upper-case hex (DXF). */
-const hx = h => (h >>> 0).toString(16).toUpperCase();
+export const hx = h => (h >>> 0).toString(16).toUpperCase();
 

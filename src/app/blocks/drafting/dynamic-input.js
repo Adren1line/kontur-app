@@ -1,3 +1,11 @@
+import { commandsState, getBase, wantsPoint } from '../commands/commands.js';
+import { arcMid, bulgeArc } from './polyline.js';
+import { cur } from '../view2d/render.js';
+import { viewAng, w2s } from '../view2d/viewport.js';
+import { D2R, ctx } from '../../core/env.js';
+import { P, add, ang, dist, dot, fmt, len, mid, mul, nAng, nrm, sub } from '../../core/geom.js';
+import { themeState } from '../../ui/theme.js';
+
 /**
  * blocks/drafting/dynamic-input
  *
@@ -15,11 +23,11 @@
    modify tools (mirror, scale, stretch, lengthen, match properties),
    dimensions (aligned, angular, radius, diameter, continue, baseline), inquiry (distance, area, id),
    edge grips on polylines / rectangles / polygons / slabs */
-const DYN = { len: null };
-const dynOn = () => typeof themeState.UI === 'undefined' || themeState.UI.dyn !== false;
+export const DYN = { len: null };
+export const dynOn = () => typeof themeState.UI === 'undefined' || themeState.UI.dyn !== false;
 const KMOD = { ctrl: false, shift: false };
 // the point the command receives: a locked length (Tab) is applied along the cursor direction
-function dynPt(p) {
+export function dynPt(p) {
   const b = getBase();
   if (DYN.len != null && b) {
     const d = sub(p, b);
@@ -56,7 +64,7 @@ function dynBox(x, y, txt, on, lock) {
   ctx.restore();
 }
 // AutoCAD-like dynamic input drawn at the cursor: aligned dimension + angle arc, or X/Y before the first point
-function drawDyn() {
+export function drawDyn() {
   if (!dynOn() || !cur.in || !wantsPoint() || (commandsState.cmd && commandsState.cmd.noDyn)) return;
   const b = getBase(),
     p = dynPt(cur.r.p),
@@ -128,7 +136,7 @@ function drawDyn() {
 }
 
 /* ---------------- edge grips: drag a whole side of a polyline / rectangle / polygon / slab ---------------- */
-function edgeGrips(e, set) {
+export function edgeGrips(e, set) {
   const pts = e.pts,
     n = pts.length,
     closed = e.type === 'slab' || e.closed;
@@ -161,7 +169,7 @@ function edgeGrips(e, set) {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initDynamicInput() {
+export function initDynamicInput() {
   try {
     const km = e => {
       KMOD.ctrl = !!(e.ctrlKey || e.metaKey);

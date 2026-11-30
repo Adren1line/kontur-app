@@ -1,3 +1,30 @@
+import { migrate } from '../../app/migrate.js';
+import { DEV_OPTS } from '../commands/commands.js';
+import { pendMesh, pendSuspension } from './pendants-3d.js';
+import {
+  PEND_BASES,
+  PEND_KINDS,
+  pendCmdOptions,
+  pendDrop,
+  pendIsNew,
+  pendLamps,
+  pendName,
+  pendOnSet,
+  pendPlan,
+  pendRows,
+  pendSpec,
+} from './pendants.js';
+import { photometryRows } from './photometry.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { xGroups, xRows } from '../uikit/forms.js';
+import { S } from '../../core/document.js';
+import { TAU } from '../../core/env.js';
+import { inPoly } from '../../core/geom.js';
+import { sanLoft, sanStrip, seRing } from '../../core/loft.js';
+import { MB, roundPath } from '../../core/mesh.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/electrical/lights
  *
@@ -47,7 +74,7 @@ DEV_OPTS.light = {
 };
 /** Reflector / anti-glare tube finishes. */
 const REFL = { black: '#1d1f22', white: '#e9ecee', gold: '#c2a35a', chrome: '#c9cdd1' };
-const LCD = {
+export const LCD = {
   lspot: { dia: 85, cut: 75, cct: 3000, beam: 36, ring: 'round', col: '#f4f8f4', refl: 'black' },
   lspotS: { dia: 80, h: 110, cct: 3000, beam: 36, col: '#f4f8f4', refl: 'black' },
   lspotG: { dia: 110, cut: 120, cct: 3000, beam: 36, shape: 'round' },
@@ -60,7 +87,7 @@ const LCD = {
   lwall: { sw: 'group', shape: 'updown', col: '#1c1c1c' }
 };
 /** Light options of a lamp with the defaults of its kind filled in, as a copy: reading never writes into the document (use lcEdit to change). */
-function lcOf(e) {
+export function lcOf(e) {
   const d = LCD[e.kind];
   if (!d) return {};
   return { ...d, ...(e.lc || {}) };
@@ -70,14 +97,14 @@ migrate.step(() => {
   for (const e of S.ents) if (e.type === 'dev' && LCD[e.kind]) lcEdit(e);
 }, 96);
 /** The light options stored in the element (made complete, so that they can be changed in place): the only writer of e.lc. */
-function lcEdit(e) {
+export function lcEdit(e) {
   const d = LCD[e.kind];
   if (!d) return {};
   if (!e.lc) e.lc = { ...d };
   for (const k in d) if (e.lc[k] == null) e.lc[k] = d[k];
   return e.lc;
 }
-function ceilAt(p) {
+export function ceilAt(p) {
   let z = S.ceil || 2700,
     best = null;
   for (const c of query('ceil'))
@@ -86,7 +113,7 @@ function ceilAt(p) {
     }
   return best ?? z;
 }
-function ceilKindAt(p) {
+export function ceilKindAt(p) {
   for (const c of query('ceil')) if (c.pts && inPoly(p, c.pts)) return c;
   return null;
 }
@@ -111,7 +138,7 @@ function globe(mb, cx, cy, cz, R, col, N = 40, op) {
   lathe(mb, P, cx, cy, col, N, op);
 }
 const OPAL = '#f6f3ec';
-function lightMesh(e, mb0) {
+export function lightMesh(e, mb0) {
   let mb = mb0;
   const k = e.kind,
     c = lcOf(e),
@@ -752,7 +779,7 @@ function lightMesh(e, mb0) {
   mb.smooth(false);
 }
 // light options panel
-function devCfgPanel(e) {
+export function devCfgPanel(e) {
   if (e.type !== 'dev' || !LCD[e.kind]) return '';
   const c = lcOf(e),
     k = e.kind;

@@ -1,3 +1,16 @@
+import { LV, switchLevel } from '../../building/slabs/levels.js';
+import { byId } from '../../building/walls/walls.js';
+import { esc, escNum } from '../../uikit/dom.js';
+import { openWindow } from '../../uikit/window.js';
+import { dirty } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { arCfg } from './ar.js';
+import { safeCol, safeImg } from '../../../core/doc-sanitize.js';
+import { S, uiHooks, view } from '../../../core/document.js';
+import { $, TFONT, ctx } from '../../../core/env.js';
+import { changed, pushUndo } from '../../../core/history.js';
+import { groupName } from '../../../ui/browser-panel.js';
+
 /**
  * blocks/views/ar/ar-notes
  *

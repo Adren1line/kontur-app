@@ -1,3 +1,5 @@
+import { DOC_NUM_PATHS } from './doc-schema.js';
+
 /**
  * core/doc-sanitize.js
  *
@@ -55,7 +57,7 @@ const IMG_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=\s]*$/;
 const plainToken = v => typeof v === 'string' && v.length <= 400 && !/[<>"'`&=;\\{}\u0000-\u001f]/.test(v);
 
 /** A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3'). */
-const safeCol = (c, fb = '#d9dde3') => (/^#[0-9a-fA-F]{3,8}$/.test(String(c ?? '')) ? String(c) : fb);
+export const safeCol = (c, fb = '#d9dde3') => (/^#[0-9a-fA-F]{3,8}$/.test(String(c ?? '')) ? String(c) : fb);
 /** A colour value of a document: #hex, rgb()/hsl() of numbers or a plain word ('white', 'белый'); otherwise null. */
 function docColor(v) {
   if (typeof v !== 'string') return null;
@@ -65,7 +67,7 @@ function docColor(v) {
   return null;
 }
 /** A picture safe as src: a data:image/(png|jpeg|webp);base64 URL within the size limit; otherwise null. */
-function safeImg(v) {
+export function safeImg(v) {
   return typeof v === 'string' && v.length <= DOC_LIMITS.img && IMG_RE.test(v) ? v : null;
 }
 
@@ -258,7 +260,7 @@ function docSanitize(o) {
   return out;
 }
 /** Parses a project JSON string with the size limit and cleans it (docSanitize). */
-function docParse(js) {
+export function docParse(js) {
   if (typeof js !== 'string') throw new Error('Файл не похож на проект Контура');
   if (js.length > DOC_LIMITS.json) throw new Error('Файл проекта слишком большой');
   return docSanitize(JSON.parse(js));
@@ -268,7 +270,7 @@ function docParse(js) {
  * Cleans a catalogue model read from outside (project file, library, converter): numbers, colours, thumbnail, meshes and
  * hull of the right types and sizes; ids and names are plain strings. Returns the clean model or null when it is unusable.
  */
-function assetSanitize(a) {
+export function assetSanitize(a) {
   if (!a || typeof a !== 'object' || Array.isArray(a)) return null;
   const ctx = { n: 0, fixed: 0, dropped: 0, cut: 0 };
   const id = typeof a.id === 'string' && /^[\w.:~\-]{1,120}$/.test(a.id) ? a.id : null;

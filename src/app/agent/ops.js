@@ -1,3 +1,21 @@
+import { ceilSet } from '../blocks/building/doc-api.js';
+import { defDoorCfg } from '../blocks/building/openings/doors.js';
+import { opDefaults } from '../blocks/building/openings/openings.js';
+import { defWinCfg } from '../blocks/building/openings/windows.js';
+import { floorLayersOf, roomPolyAt } from '../blocks/building/slabs/floors.js';
+import { computeType } from '../blocks/building/walls/wall-types.js';
+import { wallInfo } from '../blocks/building/walls/walls.js';
+import { placeOnWall } from '../blocks/commands/commands.js';
+import { avApplyNet, avApplyRoomFlows, avSeparate } from '../blocks/hvac/air-calc.js';
+import { ventSet, ventSystemsPush } from '../blocks/hvac/vent-api.js';
+import { FIXK } from '../blocks/plumbing/fixtures.js';
+import { DEVK, DUCT_MATS, FAMS, defaultVent, devAt, secParse } from '../blocks/routing/engineering-data.js';
+import { S, documentState, ensureLayer } from '../core/document.js';
+import { P, add, dist, dot, mul, sub } from '../core/geom.js';
+import { changed, eraseIds, pushUndo } from '../core/history.js';
+import { entsPush, newId } from '../core/model-api.js';
+import { numSane } from '../core/sanity.js';
+
 /**
  * agent/ops.js
  *
@@ -100,7 +118,7 @@ const agWL = {
   ac: { cap: 1, kind: 1, rot: 1, z: 1 }
 };
 
-function agApply(ops, ctx) {
+export function agApply(ops, ctx) {
   ctx = ctx || {};
   const runId = ctx.runId || 'run_' + Date.now().toString(36);
   const layer = ctx.layer || AG_LAYER;
@@ -456,9 +474,9 @@ function agApply(ops, ctx) {
   return res;
 }
 
-const agRunEnts = runId => S.ents.filter(e => e.ai && e.ai.run === runId);
+export const agRunEnts = runId => S.ents.filter(e => e.ai && e.ai.run === runId);
 
-function agAccept(runId) {
+export function agAccept(runId) {
   const L = agRunEnts(runId);
   if (!L.length) return [];
   pushUndo();
@@ -471,7 +489,7 @@ function agAccept(runId) {
   return L.map(e => e.id);
 }
 
-function agReject(runId) {
+export function agReject(runId) {
   const L = agRunEnts(runId);
   if (!L.length) return [];
   pushUndo();

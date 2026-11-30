@@ -1,3 +1,9 @@
+import { brkA } from '../routing/engineering-data.js';
+import { panelDesignations } from '../routing/panel-designations.js';
+import { esc } from '../uikit/dom.js';
+import { S } from '../../core/document.js';
+import { groupStats } from '../../ui/mep-dialog.js';
+
 /**
  * blocks/views/schemes
  *
@@ -30,7 +36,7 @@ function rcd(x, y, lbl) {
   return r(x - 3, y, 6, 8, 0.35) + t(x, y + 5, lbl, 1.8) + l(x, y + 8, x, y + 10, 0.5);
 }
 /** Single-line diagram of the panel as SVG (mm). */
-function elecSchemeSvg() {
+export function elecSchemeSvg() {
   const st = groupStats();
   const G = (S.elec.groups || []).filter(g => String(g.brk) !== '—');
   const n = Math.max(1, G.length);

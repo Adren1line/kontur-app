@@ -1,3 +1,22 @@
+import { PHM, setPhaseMode } from '../blocks/drafting/phases.js';
+import { SCALES } from '../blocks/drafting/text.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { placeNear } from '../blocks/uikit/popfit.js';
+import { zoomExtents } from '../blocks/view2d/viewport.js';
+import { sceneState } from '../blocks/view3d/scene.js';
+import { ascaleSet } from '../blocks/views/views-api.js';
+import { safeCol } from '../core/doc-sanitize.js';
+import { S, phaseMode, uiHooks, wsView } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { changed, pushUndo } from '../core/history.js';
+import { curSet } from '../core/model-api.js';
+import { NV } from '../core/xt.js';
+import { ICON, renderLayers, setLayerOn, toggleLayerLock } from './layers-panel.js';
+import { MENUS } from './menubar.js';
+import { renderIssues } from './side-panel.js';
+import { themeState } from './theme.js';
+import { hideMenus } from './toolbar.js';
+
 /**
  * ui/layout.js
  *
@@ -407,7 +426,7 @@ function syncSideTog() {
 }
 
 /** Wires the frame to the page. Called once by app/boot.js. */
-function initLayout() {
+export function initLayout() {
   if (typeof document === 'undefined' || !document.documentElement || !document.body) return;
   const de = document.documentElement;
   const bind = (sel, fn) => {

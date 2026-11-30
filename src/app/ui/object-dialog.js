@@ -1,3 +1,25 @@
+import { bindCfg } from '../blocks/building/openings/opening-panels.js';
+import { hatchAxis } from '../blocks/building/structure/revision-hatches.js';
+import { SHEETS } from '../blocks/building/walls/wall-types.js';
+import { byId, gklFrame3D, gklWall, hosted, opInfo, syncWalls } from '../blocks/building/walls/walls.js';
+import { issuesPanel } from '../blocks/checks/validation.js';
+import { blkBoxes3D, blkMeshes } from '../blocks/electrical/devices-3d.js';
+import { devF, devS } from '../blocks/routing/engineering-data.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { cR, openGroups, xBindForm } from '../blocks/uikit/forms.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { hexA } from '../blocks/view2d/render.js';
+import { build3, disposeObj } from '../blocks/view3d/build.js';
+import { meshGroup } from '../blocks/view3d/scene.js';
+import { $, D2R, HAS3 } from '../core/env.js';
+import { fmt, mul } from '../core/geom.js';
+import { changed, pushUndo } from '../core/history.js';
+import { XT } from '../core/xt.js';
+import { groupName } from './browser-panel.js';
+import { bindMeta, metaPanel } from './forms.js';
+import { openProfiles } from './profiles-dialog.js';
+import { fieldSet, fieldsFor, propRow } from './properties.js';
+
 /**
  * ui/object-dialog.js
  *
@@ -31,7 +53,7 @@
   'Узел',
   'Тело из ГКЛ'
 ].forEach(g => openGroups.add(g));
-const OD = {
+export const OD = {
   win: null,
   id: null,
   view: '3d',
@@ -42,7 +64,7 @@ const OD = {
   obj: null,
   parts: []
 };
-const odSupports = e =>
+export const odSupports = e =>
   ['door', 'window', 'wall', 'fix', 'col', 'beam', 'ceil', 'gbody', 'trim', 'reinf', 'load'].includes(e.type) ||
   (e.type === 'dev' && !!e.blk);
 function odViews(e) {
@@ -110,7 +132,7 @@ function odWindow() {
   return w;
 }
 /** Opens the object settings window for element e. */
-function openObj(e) {
+export function openObj(e) {
   if (!e) return;
   OD.id = e.id;
   const v = odViews(e);
@@ -241,7 +263,7 @@ function odExplode(e, g) {
   }
   OD.parts = list;
 }
-function odRefresh(fit) {
+export function odRefresh(fit) {
   const e = byId(OD.id);
   if (!e) {
     if (OD.win) OD.win.el.hidden = true;
@@ -502,7 +524,7 @@ function od2d() {
   c.fillText(`${fmt(G.Hh)} мм`, 0, 0);
   c.restore();
 }
-function bindXA(el, e) {
+export function bindXA(el, e) {
   el.querySelectorAll('[data-xa]').forEach(b => {
     const ev = b.type === 'checkbox' ? 'onchange' : 'onclick';
     b[ev] = () => {
@@ -525,7 +547,7 @@ function bindXA(el, e) {
  * Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower
  * (approximate box: 6.5 px a letter at 11 px, 20 px a row).
  */
-function labelsApart(list) {
+export function labelsApart(list) {
   const out = [];
   for (const q of list.filter(Boolean).sort((a, b) => a.y - b.y)) {
     const w = String(q.t || '').length * 6.5 + 14;
@@ -540,7 +562,7 @@ function labelsApart(list) {
   return out;
 }
 /** Axis along which the parts of an element are exploded in the object dialog. */
-function odAxis(e) {
+export function odAxis(e) {
   return (e && e.type === 'rhatch' && hatchAxis(e)) || odAxisDefault(e);
 }
 

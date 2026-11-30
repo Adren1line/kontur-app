@@ -1,3 +1,6 @@
+import { D2R, TAU } from '../../core/env.js';
+import { P, add, ang, dist, mid, mul, nrm, polar, polyArea, sub, sweepOf } from '../../core/geom.js';
+
 /**
  * io/dxf.js
  *
@@ -7,7 +10,7 @@
 
 
 /* DXF import */
-function parseDXF(text) {
+export function parseDXF(text) {
   const L = text.split(/\r?\n/);
   const pr = [];
   for (let i = 0; i + 1 < L.length; i += 2) pr.push([parseInt(L[i].trim(), 10), L[i + 1].trim()]);

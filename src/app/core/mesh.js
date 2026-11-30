@@ -1,3 +1,6 @@
+import { hex2rgb } from '../blocks/catalog/assets.js';
+import { TAU } from './env.js';
+
 /**
  * core/mesh.js
  *
@@ -10,10 +13,10 @@
 /* smooth CAD surfaces: adaptive tessellation (chordal quality TQK, by camera distance),
    continuous swept tubes with parallel-transport frames and rounded corners — no slits between segments */
 /** Mutable state of this module that other modules read or change. */
-const meshState = {
+export const meshState = {
   TQK: 1.6
 };
-function segQ(seg, r) {
+export function segQ(seg, r) {
   seg = seg || 12;
   if (seg <= 6) return seg;
   const b = Math.max(seg, Math.round(10 + 4 * Math.sqrt(Math.max(0, r || 0))));
@@ -23,7 +26,7 @@ function segQ(seg, r) {
  * A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between
  * r and r - depth. One mesh strip instead of a ring per rib.
  */
-function ribSweep(mb, pts, r, depth, pitch, col, seg = 8, k = 2) {
+export function ribSweep(mb, pts, r, depth, pitch, col, seg = 8, k = 2) {
   // k points per pitch: 2 — a zigzag, 4 and more — a rounded wave
   const rad = j => (k <= 2 ? (j % 2 ? r - depth : r) : r - (depth * (1 - Math.cos((TAU * j) / k))) / 2);
   const Q = [pts[0]],
@@ -57,7 +60,7 @@ function ringBasis(u) {
  * ones of the circle; the polygon is circumscribed so its flats never sink under a round pipe. Smooth shading is the
  * caller's (mb.smooth).
  */
-function ringBand(mb, c, u, prof, col, n = 32) {
+export function ringBand(mb, c, u, prof, col, n = 32) {
   const [e1, e2] = ringBasis(u);
   const k = 1 / Math.cos(Math.PI / n);
   const R = prof.map(([s, r]) => {
@@ -86,7 +89,7 @@ function ringBand(mb, c, u, prof, col, n = 32) {
  * u), one turn per pitch, n steps per turn, a ridge of width w and height h over the radius r (the ends taper to
  * nothing over 25 mm). Four triangles per step.
  */
-function helixRidge(mb, a, u, t0, t1, r, pitch, w, h, col, n = 14) {
+export function helixRidge(mb, a, u, t0, t1, r, pitch, w, h, col, n = 14) {
   if (!(t1 - t0 > 1)) return;
   const [e1, e2] = ringBasis(u);
   const N = Math.max(2, Math.ceil(((t1 - t0) / pitch) * n));
@@ -117,7 +120,7 @@ function helixRidge(mb, a, u, t0, t1, r, pitch, w, h, col, n = 14) {
  * A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at
  * the distance s; the section is a closed polygon [[x, y], …] (convex or star-shaped around its centroid for the caps).
  */
-function extrude(mb, map, sec, s0, s1, col, caps = true, op) {
+export function extrude(mb, map, sec, s0, s1, col, caps = true, op) {
   const n = sec.length;
   for (let i = 0; i < n; i++) {
     const a = sec[i],
@@ -143,7 +146,7 @@ function extrude(mb, map, sec, s0, s1, col, caps = true, op) {
  * A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section
  * points [w, d] — w inwards from the outer edge, d across the plane (depth). map(x, d, z) — to 3D.
  */
-function mitreRing(mb, map, x0, x1, z0, z1, sec, col) {
+export function mitreRing(mb, map, x0, x1, z0, z1, sec, col) {
   const sides = [
     w => [
       [x0 + w, z0 + w],
@@ -178,10 +181,10 @@ function mitreRing(mb, map, x0, x1, z0, z1, sec, col) {
     }
 }
 /** The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views. */
-const flexRoundR = e => Math.max(((+e.d || 0) / 2 + (+e.ins || 0)) * 2.2, 140);
+export const flexRoundR = e => Math.max(((+e.d || 0) / 2 + (+e.ins || 0)) * 2.2, 140);
 // round the corners of a 3D polyline. rad: bend radius (number) or (i,deg,l1,l2)=>tangent length;
 // circ: true (or (i)=>true) makes the bend a circular arc of radius tangent/tan(deg/2) instead of the quadratic curve
-function roundPath(pts, rad, circ) {
+export function roundPath(pts, rad, circ) {
   const V = (a, b) => {
     const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
       l = Math.hypot(d[0], d[1], d[2]);
@@ -253,7 +256,7 @@ function roundPath(pts, rad, circ) {
   out.push(P[P.length - 1]);
   return { pts: out, bends };
 }
-function MB(xf) {
+export function MB(xf) {
   const G = new Map();
   const T = xf || ((x, y, z) => [x, y, z]);
   let TAG = '',

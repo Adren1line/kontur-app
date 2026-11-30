@@ -1,3 +1,16 @@
+import { lineX } from '../building/walls/walls.js';
+import { selEnts } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { annoK } from './entities.js';
+import { hasB } from './polyline.js';
+import { log } from '../uikit/messages.js';
+import { pickAt } from '../view2d/picking.js';
+import { drawEnt, ghostSeg } from '../view2d/render.js';
+import { S, ensureLayer, view, visible } from '../../core/document.js';
+import { dimGeom, primDist, prims } from '../../core/entity-geometry.js';
+import { P, add, ang, angIn, dist, mid, mul, nrm, polar, segPt, sub, sweepOf } from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+
 /**
  * blocks/drafting/dim-commands
  *

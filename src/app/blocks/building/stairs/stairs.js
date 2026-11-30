@@ -1,3 +1,35 @@
+import { lvCur } from '../slabs/levels.js';
+import { isKnauf } from '../walls/wall-types.js';
+import { lineX, wallInfo } from '../walls/walls.js';
+import { defineTools } from '../../commands/tools.js';
+import { esc } from '../../uikit/dom.js';
+import { cR, setPathX, xGroups, xRows } from '../../uikit/forms.js';
+import { drawEnt, pathPoly } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, ensureLayer, view, visible } from '../../../core/document.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { C, D2R, TAU, ctx } from '../../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  convexHull,
+  dist,
+  dot,
+  inPoly,
+  mid,
+  mul,
+  nrm,
+  polyArea,
+  segPt,
+  sub,
+} from '../../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../../core/history.js';
+import { MB, roundPath } from '../../../core/mesh.js';
+import { prism3, prismPoly, roundTread, slabXY } from '../../../core/solids.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/stairs/stairs.js
  *
@@ -34,7 +66,7 @@ var STM = {
   metal: { n: 'Металлокаркас (центральный косоур) + ступени', col: '#3d4248' },
   cant: { n: 'Консольные ступени из стены (без косоуров)', col: '#b88a5a' }
 };
-var RLT = {
+export var RLT = {
   bal: 'Балясины (вертикальное заполнение)',
   glass: 'Стекло триплекс',
   rods: 'Прутья горизонтальные',
@@ -56,7 +88,7 @@ var STF = {
   micro: { n: 'микроцемент 3 мм', th: 3, col: '#c9c4bb' },
   carpet: { n: 'ковровое покрытие 8 мм', th: 8, col: '#8c7d6b' }
 };
-function stairDefaults() {
+export function stairDefaults() {
   const lv = lvCur();
   return {
     w: 1000,
@@ -419,7 +451,7 @@ function stairOutlineW(e) {
   const X = stairXF(e);
   return stairGeo(e).outline.map(([x, y]) => X.p(x, y));
 }
-function stairHole(e, slabTh) {
+export function stairHole(e, slabTh) {
   const G = stairGeo(e),
     X = stairXF(e);
   const zc = e.H - (slabTh || 200) - 2000;
@@ -1098,7 +1130,7 @@ function stairDrawPlan(e, col, o, upper) {
   }
   ctx.restore();
 }
-function stairDrawUpper(e) {
+export function stairDrawUpper(e) {
   stairDrawPlan(e, '#8fa3b8', {}, true);
   const h = stairHole(e, lvCur().slab);
   if (!h) return;
@@ -1138,7 +1170,7 @@ function stairWallsAlong(e, side) {
   }
   return out;
 }
-function stairChecks(e) {
+export function stairChecks(e) {
   const G = stairGeo(e),
     out = [];
   const rh = G.rh,
@@ -1707,7 +1739,7 @@ function railWallJoin(pts) {
   }
   return { pts: P3, wallEnd };
 }
-function railBuild(mb, pts0, baseZ, type, o = {}) {
+export function railBuild(mb, pts0, baseZ, type, o = {}) {
   if (!pts0 || pts0.length < 2) return { len: 0, posts: 0, bal: 0, glass: 0, fl: 0 };
   const J = o.noWall ? { pts: pts0, wallEnd: [false, false] } : railWallJoin(pts0);
   const pts = J.pts;
@@ -1840,7 +1872,7 @@ function stairsOver(w) {
   }
   return out;
 }
-function stairSig(w) {
+export function stairSig(w) {
   try {
     const S_ = stairsOver(w);
     return S_.length
@@ -1850,7 +1882,7 @@ function stairSig(w) {
     return 0;
   }
 }
-function stairClampXF(w, xf) {
+export function stairClampXF(w, xf) {
   let S_ = [];
   try {
     S_ = stairsOver(w);
@@ -1881,7 +1913,7 @@ function stairClampXF(w, xf) {
     return p;
   };
 }
-function stairSplit(w, wi, pieces) {
+export function stairSplit(w, wi, pieces) {
   let S_ = [];
   try {
     S_ = stairsOver(w);

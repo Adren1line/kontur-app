@@ -1,3 +1,6 @@
+import { esc, escNum } from '../uikit/dom.js';
+import { camOf, soft3dGeo, soft3dPaint } from './soft3d.js';
+
 /**
  * blocks/views/mf-iso
  *
@@ -20,7 +23,7 @@ const MFISO_TW = 112,
   MFISO_TH = 11;
 const MFISO_CACHE = new Map();
 /** Hooks set by the shell: build(e, mode) — the model of the node (plumbing: mfIsoModel). */
-const mfIsoState = { build: null };
+export const mfIsoState = { build: null };
 /** Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint. */
 const mfIsoMarkup = s => s;
 
@@ -167,7 +170,7 @@ function mfIsoBubbles(list, box, R) {
  * The drawing of a collector node (a node of version 2) as { svg, w, h } in mm, or null without the browser canvas. mode: 'asm' — the assembly, 'exp' — with the
  * parts taken out; the model of the node comes from mfIsoState.build (plumbing: mfIsoModel, set by the shell: the views block does not import plumbing). The result is cached by the node record and the mode.
  */
-function mfIsoDrawing(e, mode) {
+export function mfIsoDrawing(e, mode) {
   const build = mfIsoState.build;
   if (typeof document === 'undefined' || !build || !e || !e.cfg || e.cfg.v !== 2) return null;
   const mdl0 = mode === 'exp' ? 'exp' : 'asm';

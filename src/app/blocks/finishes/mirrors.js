@@ -1,3 +1,23 @@
+import { hatchFrame } from '../building/structure/revision-hatches.js';
+import { isKnauf } from '../building/walls/wall-types.js';
+import { wallInfo } from '../building/walls/walls.js';
+import { defineTools } from '../commands/tools.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { ensureLayer, view } from '../../core/document.js';
+import { C, TAU, ctx } from '../../core/env.js';
+import { add, dist, dot, mul, segPt, sub } from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+import { sanStrip } from '../../core/loft.js';
+import { MB } from '../../core/mesh.js';
+import { query, queryAny } from '../../core/query.js';
+import { prismPoly } from '../../core/solids.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/finishes/mirrors
  *
@@ -40,7 +60,7 @@ var MRM = {
   clips: 'держатели-клипсы',
   rail: 'настенная шина'
 };
-var MRPRE = {
+export var MRPRE = {
   bath: [
     'Ванная: фронтальная + контурная, сенсор, подогрев',
     {
@@ -247,7 +267,7 @@ function mirrorBuild(e, mb, F) {
 function mirrorPower(e) {
   return e.light !== 'none' || e.heat;
 }
-function mirrorChecks(e) {
+export function mirrorChecks(e) {
   const out = [];
   const F = mirrorFrame(e);
   if (!F) return [['bad', 'Зеркало потеряло стену']];

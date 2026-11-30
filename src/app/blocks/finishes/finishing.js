@@ -1,3 +1,34 @@
+import { winOpRects } from '../building/openings/windows.js';
+import { FIN, RAL, computeType, typeOf } from '../building/walls/wall-types.js';
+import { rectSub, wallInfo } from '../building/walls/walls.js';
+import { commandsState, endCmd } from '../commands/commands.js';
+import {
+  PANEL_DEF,
+  facePath,
+  panelGrid,
+  panelMesh,
+  panelPlan,
+  segSplit,
+  zoneBend,
+  zoneSegW,
+  zoneSpan,
+} from './finish-path.js';
+import { TILEF, isTileK, tileCfg, tileGlue, tileGrout, tileLayout, tileMeshes, tilePanel } from './tiles.js';
+import { finTh } from '../plumbing/sanitary-lib.js';
+import { esc, hexOk } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { openWindow } from '../uikit/window.js';
+import { hexA, pathPoly } from '../view2d/render.js';
+import { W3 } from '../view3d/placing.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, documentState, view, visible } from '../../core/document.js';
+import { $, ctx } from '../../core/env.js';
+import { add, clamp, dist, dot, fmt, mul, segPt, sub } from '../../core/geom.js';
+import { changed, pushUndo, save } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { query } from '../../core/query.js';
+import { refreshPrompt } from '../../ui/command-line.js';
+
 /**
  * blocks/finishes/finishing
  *
@@ -21,7 +52,7 @@
 
 /* wall finishing tool: whole side or zones; panels surface / flush with the build-up;
    substrate made up from sheet materials; joint profiles on zone borders */
-const FINM = {
+export const FINM = {
   paint: { n: 'Покраска', th: 1 },
   wallpaper: { n: 'Обои', th: 1 },
   plaster: { n: 'Декоративная штукатурка', th: 3 },
@@ -91,7 +122,7 @@ function sideLayers(w, side) {
   const L = computeType(typeOf(w)).layers.slice();
   return side > 0 ? L : L.reverse();
 }
-function zoneCalc(w, z) {
+export function zoneCalc(w, z) {
   const M = FINM[z.k] || FINM.paint;
   const P = isTileK(z.k) ? +tileCfg(z).t + +tileCfg(z).glue : +z.th > 0 ? +z.th : M.th;
   const fb = finTh(z.side > 0 ? w.fa : w.fb);
@@ -135,7 +166,7 @@ function zoneCalc(w, z) {
     chaseL
   };
 }
-function zoneOpsRects(w) {
+export function zoneOpsRects(w) {
   const wi = wallInfo(w);
   return wi.ops.flatMap(o => winOpRects(o.o, o.s0, o.s1));
 }
@@ -144,14 +175,14 @@ function zoneOpsRects(w) {
  * z0, z1 (absolute heights) } | null. A built-in bath registers itself (blocks/plumbing/baths): no finish behind it
  * below the rim.
  */
-const FACE_BLOCKERS = {};
+export const FACE_BLOCKERS = {};
 const OBST_MEMO = new WeakMap();
 /**
  * Covered parts of a wall side — no finish there: walls abutting or crossing the face (T- and X-joints, the inner
  * corners at the ends) and elements standing against it (a built-in bath up to its rim). Wall frame: x along the
  * axis from w.a, z from the bottom of the wall. [{ x0, x1, z0, z1, by: 'wall' | 'bath' | …, e }]
  */
-function sideObstacles(w, side) {
+export function sideObstacles(w, side) {
   const key = documentState.docVer + ':' + side;
   let m = OBST_MEMO.get(w);
   if (!m || m.v !== documentState.docVer) OBST_MEMO.set(w, (m = { v: documentState.docVer }));
@@ -227,23 +258,23 @@ function sideObstacles0(w, side) {
   return out;
 }
 /** Everything a zone does not cover on its side: openings and the covered parts (sideObstacles). */
-function zoneCuts(w, side) {
+export function zoneCuts(w, side) {
   return [...zoneOpsRects(w), ...sideObstacles(w, side)];
 }
 /** Area of the covered parts of a wall side within the wall (m²) — taken off a whole-side finish. */
-function sideObstArea(w, side) {
+export function sideObstArea(w, side) {
   const L = wallInfo(w).L;
   let A = 0;
   for (const r of sideObstacles(w, side)) A += Math.max(0, Math.min(L, r.x1) - Math.max(0, r.x0)) * (r.z1 - r.z0);
   return A / 1e6;
 }
-function zoneRects(w, z) {
+export function zoneRects(w, z) {
   return rectSub({ x0: z.x0, x1: z.x1, z0: z.z0, z1: z.z1 }, zoneCuts(w, z.side));
 }
 function zoneArea(w, z) {
   return zoneRects(w, z).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) / 1e6;
 }
-function zonesArea(w, side) {
+export function zonesArea(w, side) {
   return (w.zones || []).filter(z => z.side === side).reduce((a, z) => a + zoneArea(w, z), 0);
 }
 function zoneEdges(w, z) {
@@ -261,7 +292,7 @@ function zoneProfLen(w, z) {
   return zoneEdges(w, z).reduce((a, e) => a + (e.b - e.a), 0) / 1000;
 }
 // finished surface offset (from the structural face) at a point of a wall side — used for bindings like the flush plate
-function faceFinishAt(w, side, t, zz) {
+export function faceFinishAt(w, side, t, zz) {
   let th = finTh(side > 0 ? w.fa : w.fb),
     zone = null;
   for (const z of w.zones || [])
@@ -271,7 +302,7 @@ function faceFinishAt(w, side, t, zz) {
     }
   return { th, zone };
 }
-function withZones(w, G) {
+export function withZones(w, G) {
   try {
     const zg = zonesGroup(w);
     if (zg) G.add(zg);
@@ -382,7 +413,7 @@ function zonePanels(w, z) {
     }
   return { full, cut, G, len: FP.sb - FP.sa };
 }
-function drawZonesPlan(w) {
+export function drawZonesPlan(w) {
   if (!w.zones || !w.zones.length) return;
   const wi = wallInfo(w),
     u = wi.u,
@@ -433,7 +464,7 @@ function drawZonesPlan(w) {
   }
 }
 /* ---- spec ---- */
-function zonesSpec(w, put, fins) {
+export function zonesSpec(w, put, fins) {
   for (const z of w.zones || []) {
     const C = zoneCalc(w, z),
       FP = zoneFollows(w, z),
@@ -579,7 +610,7 @@ function brush() {
     };
   return S.x.brush;
 }
-function wallSideAt(p) {
+export function wallSideAt(p) {
   let best = null,
     bd = Infinity;
   for (const w of query('wall')) {
@@ -628,7 +659,7 @@ function newZone(ws, x0, x1, z0, z1, B) {
       : {})
   };
 }
-function mkFinish() {
+export function mkFinish() {
   let first = null;
   showFinPop(true);
   const sideLbl = ws => `${ws.side > 0 ? 'А' : 'Б'}`;
@@ -859,7 +890,7 @@ function showFinPop(on) {
   );
 }
 /* ---- wall properties: zones ---- */
-function zonesPanel(w) {
+export function zonesPanel(w) {
   const zs = w.zones || [];
   if (!zs.length)
     return `<div class="hint" style="margin:4px 0 8px">Зон нет. Инструмент «Отделка» (команда ОТД) — покраска стороны целиком или зоны: другой цвет, плитка, панели накладные и вровень.</div>`;
@@ -948,7 +979,7 @@ function panelLayoutHTML(w, z, i) {
     bend
   )}${bend === 'seg' ? num('segw', 'сегмент', zoneSegW(z), 'Ширина сегмента на скруглении и дуге, мм') : ''}</div><div class="zc">${P.full} целых + ${P.cut} подрезанных · по развёртке ${fmt(P.len)} мм${bend === 'seg' ? ' · на скруглениях — плоскими сегментами' : ''}</div>`;
 }
-function bindZones(el, w) {
+export function bindZones(el, w) {
   el.querySelectorAll('[data-zn]').forEach(inp => {
     const [i, k] = inp.dataset.zn.split(':');
     const z = (w.zones || [])[+i];

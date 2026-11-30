@@ -1,3 +1,5 @@
+import { specSection } from '../spec/spec.js';
+
 /**
  * blocks/network/spec-network
  *

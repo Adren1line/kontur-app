@@ -1,3 +1,25 @@
+import {
+  BRICK_COL,
+  GLULAM_BEAM,
+  GLULAM_COL,
+  STEEL,
+  STFIRE,
+  sizesOf,
+  steelSection,
+} from './steel-profiles.js';
+import { prismL } from '../walls/walls.js';
+import { LP, xfLocal } from '../../routing/engineering-data.js';
+import { xGroups } from '../../uikit/forms.js';
+import { blend, hexA, pathPoly } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, view, visible } from '../../../core/document.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { C, D2R, TAU, TFONT, ctx } from '../../../core/env.js';
+import { P, add, ang, dist, fmt, inPoly, mid, mul, nrm, polar, segPt, sub } from '../../../core/geom.js';
+import { MB } from '../../../core/mesh.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/structure/structure.js
  *
@@ -60,7 +82,7 @@ function syncSection(e) {
 const RB_D = [10, 12, 14, 16, 18, 20, 22, 25, 28, 32];
 const rebarKg = (d, Lmm) => (0.00617 * d * d * Lmm) / 1000;
 /** Plan footprint of the column, including fire protection cladding of steel. */
-function colPoly(e) {
+export function colPoly(e) {
   const o = fireOff(e);
   if (e.shape === 'round' && !o) {
     const r = e.w / 2;
@@ -102,7 +124,7 @@ function rebarLocal(e) {
   }
   return out;
 }
-function placeOnCol(p) {
+export function placeOnCol(p) {
   let best = null,
     bd = Infinity;
   for (const c of S.ents) {
@@ -679,7 +701,7 @@ function structSpan(e) {
   return { z0: b.z0, z1: b.z1 };
 }
 /** Plan footprint and height range of a structural element (for clash checks). */
-function structBox(e) {
+export function structBox(e) {
   if (e.type === 'col') return { poly: colPoly(e), z0: e.z || 0, z1: (e.z || 0) + e.h };
   if (e.type === 'beam') {
     const o = fireOff(e);

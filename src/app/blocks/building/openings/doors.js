@@ -1,3 +1,10 @@
+import { migrate } from '../../../app/migrate.js';
+import { getProf } from '../walls/profiles.js';
+import { opInfo } from '../walls/walls.js';
+import { S } from '../../../core/document.js';
+import { D2R } from '../../../core/env.js';
+import { add, mul } from '../../../core/geom.js';
+
 /**
  * blocks/building/openings/doors.js
  *
@@ -11,13 +18,13 @@
 
 
 /* door configurator */
-const HINGE_T = {
+export const HINGE_T = {
   card: 'Карточные накладные',
   butterfly: 'Бабочки (без врезки)',
   barrel: 'Ввертные',
   hidden: 'Скрытые 3D'
 };
-const HANDLE_T = {
+export const HANDLE_T = {
   rosette: 'На розетке',
   norose: 'Без розетки (скрытая)',
   knob: 'Кноб',
@@ -26,16 +33,16 @@ const HANDLE_T = {
   flush: 'Утопленная',
   none: 'Без ручки'
 };
-const LOCK_T = {
+export const LOCK_T = {
   magnetic: 'Магнитная защёлка',
   latch: 'Механическая защёлка',
   wc: 'Сантехническая завёртка',
   cyl: 'Замок с цилиндром',
   none: 'Без замка'
 };
-const STOP_T = { floor: 'Напольный', wall: 'Настенный', hidden: 'Скрытый (в полотне)', none: 'Без стопора' };
-const GLASS_T = { none: 'Глухое', center: 'Со стеклом по центру', full: 'Остеклённое' };
-const DCOL = [
+export const STOP_T = { floor: 'Напольный', wall: 'Настенный', hidden: 'Скрытый (в полотне)', none: 'Без стопора' };
+export const GLASS_T = { none: 'Глухое', center: 'Со стеклом по центру', full: 'Остеклённое' };
+export const DCOL = [
   ['#e8e2d6', 'Белёный дуб'],
   ['#f7fbf5', 'Белая эмаль — RAL 9016'],
   ['#e3d9c6', 'Жемчужно-белая — RAL 1013'],
@@ -45,7 +52,7 @@ const DCOL = [
   ['#474a50', 'Графит — RAL 7024'],
   ['#1c1c1c', 'Чёрная — RAL 9011']
 ];
-const MCOL = [
+export const MCOL = [
   ['#c9cdd1', 'Хром'],
   ['#a9adb0', 'Нержавеющая сталь, сатин'],
   ['#b7b2a6', 'Никель брашированный'],
@@ -55,7 +62,7 @@ const MCOL = [
   ['#4a4c4f', 'Графит'],
   ['#f7fbf5', 'Белый — RAL 9016']
 ];
-function defDoorCfg(mode) {
+export function defDoorCfg(mode) {
   const c = {
     mode: 'normal',
     open: 0,
@@ -87,7 +94,7 @@ function defDoorCfg(mode) {
   if (mode === 'hidden') applyDoorMode(c, 'hidden');
   return c;
 }
-function applyDoorMode(c, m) {
+export function applyDoorMode(c, m) {
   c.mode = m;
   if (!c.entry) c.entry = defEntry();
   if (m === 'entry') {
@@ -133,7 +140,7 @@ function applyDoorMode(c, m) {
     c.flushSide = 'swing';
   }
 }
-function doorModel(e) {
+export function doorModel(e) {
   const I = opInfo(e);
   if (!I) return null;
   const c = e.cfg || defDoorCfg();
@@ -226,17 +233,17 @@ function doorModel(e) {
   const Wp = (s, d) => add(add(O, mul(u, s)), mul(nA, T / 2 + d));
   return { I, c, T, W, H, u, nA, O, Wp, Dm, frPts, ext, casA, casB, leaves, Lx, Ly, Cx, Ex, span, th, zb, zt, fr, mir };
 }
-function leafRot(l, s, d, a) {
+export function leafRot(l, s, d, a) {
   const r = a * l.dir * D2R,
     ds = s - l.hs,
     dd = d - l.dp;
   return [l.hs + ds * Math.cos(r) - dd * Math.sin(r), l.dp + ds * Math.sin(r) + dd * Math.cos(r)];
 }
-const leafSize = e => {
+export const leafSize = e => {
   const M = doorModel(e);
   return M ? { w: M.span, h: M.zt - M.zb } : null;
 };
-function setLeafSize(e, lw, lh) {
+export function setLeafSize(e, lw, lh) {
   const M = doorModel(e);
   if (!M) return;
   if (lw > 0) e.w = Math.round(lw + 2 * M.Lx);
@@ -244,14 +251,14 @@ function setLeafSize(e, lw, lh) {
 }
 
 /* ---------- entry doors ---------- */
-const setTimeout0 = f => {
+export const setTimeout0 = f => {
   try {
     f();
   } catch (err) {
     console.error(err);
   }
 };
-function defEntry() {
+export function defEntry() {
   return {
     outFin: 'Порошковое напыление',
     inFin: 'МДФ-панель 10 мм',
@@ -264,7 +271,7 @@ function defEntry() {
     thr: true
   };
 }
-function entryLeaf(lm, mb, l, M, c) {
+export function entryLeaf(lm, mb, l, M, c) {
   const en = c.entry || defEntry();
   const { sa, sb, dlo, dhi } = l,
     z1 = M.zt,
@@ -368,7 +375,7 @@ function entryLeaf(lm, mb, l, M, c) {
     }
   }
 }
-function entryFrame(mb, M, c) {
+export function entryFrame(mb, M, c) {
   const en = c.entry || defEntry();
   if (!en.thr) return;
   mb.tag('Порог');
@@ -376,7 +383,7 @@ function entryFrame(mb, M, c) {
     d1 = M.Dm(-Math.min(M.T, 90));
   mb.box(0, Math.min(d0, d1), 0, M.W, Math.max(d0, d1), 18, '#5e6670');
 }
-function frSteel() {
+export function frSteel() {
   return {
     id: 'fr_steel',
     kind: 'frame',

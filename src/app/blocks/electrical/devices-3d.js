@@ -1,3 +1,11 @@
+import { skinPut, skinsName } from '../catalog/skins.js';
+import { GAL_FMAT, blkNorm, blkSize, mechHex, serKey, shade } from './device-series.js';
+import { BOXK, MODK, boxType } from './devices.js';
+import { meshGroup } from '../view3d/scene.js';
+import { TAU } from '../../core/env.js';
+import { sanCap, sanLoft, sanStrip, seRing } from '../../core/loft.js';
+import { MB } from '../../core/mesh.js';
+
 /**
  * blocks/electrical/devices-3d
  *
@@ -278,7 +286,7 @@ function frameS(mb, cx, cz, W, H, n, orient, fc, sk) {
   }
   mb.smooth(false);
 }
-function blkMeshes(e) {
+export function blkMeshes(e) {
   const b = blkNorm(e.blk),
     n = Math.max(1, b.posts | 0),
     z = e.z || 0,
@@ -339,7 +347,7 @@ function blkMeshes(e) {
   }
   return meshGroup(mb.meshes(), { edges: false });
 }
-function blkBoxes3D(e) {
+export function blkBoxes3D(e) {
   const b = e.blk,
     n = Math.max(1, b.posts | 0),
     z = e.z || 0;
@@ -354,7 +362,7 @@ function blkBoxes3D(e) {
   }
   return mb;
 }
-function blkSpec(e, put) {
+export function blkSpec(e, put) {
   blkNorm(e.blk);
   const b = e.blk,
     n = Math.max(1, b.posts | 0);

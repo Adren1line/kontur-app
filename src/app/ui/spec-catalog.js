@@ -1,3 +1,7 @@
+import { ASSETS } from '../blocks/catalog/assets.js';
+import { specSection } from '../blocks/spec/spec.js';
+import { priceOf } from './catalog.js';
+
 /**
  * ui/spec-catalog.js
  *

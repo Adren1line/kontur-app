@@ -1,3 +1,8 @@
+import { mf3GL, mf3Normals } from '../plumbing/manifold-3d.js';
+import { smoothNormals } from '../view3d/scene.js';
+import { S } from '../../core/document.js';
+import { add, clamp, mul } from '../../core/geom.js';
+
 /**
  * blocks/furniture/mini3d
  *
@@ -15,7 +20,7 @@
 
 
 
-function mini3D(A) {
+export function mini3D(A) {
   const V = {
     gl: null,
     cv: null,

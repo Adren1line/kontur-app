@@ -1,3 +1,8 @@
+import { applySel3D } from './build.js';
+import { V3, req3 } from './scene.js';
+import { S, documentState, uiHooks } from '../../core/document.js';
+import { $ } from '../../core/env.js';
+
 /**
  * blocks/view3d/flow-fx
  *
@@ -14,7 +19,7 @@
 
 
 /** State of the effect: `anim` — arrows move; `path` — the path on show; `external` — somebody else calls `flowFxTick` (AR). */
-const flowFxState = {
+export const flowFxState = {
   anim: true,
   path: null,
   group: null,
@@ -192,7 +197,7 @@ function flowFxBuild(P, lite) {
   return g;
 }
 /** Puts the arrows in place for the time t (seconds): along the runs by the speed of the flow, still when the animation is off. */
-function flowFxTick(now, cam) {
+export function flowFxTick(now, cam) {
   const F = flowFxState;
   if (!F.group) return;
   const t = F.anim ? now / 1000 : 0;
@@ -253,7 +258,7 @@ function flowFxLoop() {
   F.loop = requestAnimationFrame(flowFxLoop);
 }
 /** Shows the path (null — hides it): the line, arrows and labels over the scene, the rest of the model dimmed. */
-function flowFxShow(P) {
+export function flowFxShow(P) {
   const F = flowFxState;
   if (F.path === P && !F.allKey) return;
   flowFxDispose();
@@ -269,7 +274,7 @@ function flowFxShow(P) {
   req3();
 }
 /** Takes the path from the selection: exactly one pipe or cable route selected shows its line, anything else hides it. */
-function flowFxSync() {
+export function flowFxSync() {
   if (!V3.inited || !uiHooks.flowPathOf) return;
   let P = null;
   if (S.sel.size === 1) {
@@ -336,13 +341,13 @@ function flowFxAll() {
   req3();
 }
 /** Turns the overview of all flows on or off (AR: on while the camera view is open). */
-function flowFxOverview(on) {
+export function flowFxOverview(on) {
   flowFxState.overview = !!on;
   flowFxState.allKey = flowFxState.allKey && !on ? flowFxState.allKey : '';
   flowFxSync();
 }
 /** Turns the animation of the flow on or off (the path stays shown); returns the new state. */
-function flowFxToggle() {
+export function flowFxToggle() {
   const F = flowFxState;
   F.anim = !F.anim;
   const b = $('#bFlow');

@@ -1,3 +1,6 @@
+import { DEF_MODS } from './devices.js';
+import { cR, xRows } from '../uikit/forms.js';
+
 /**
  * blocks/electrical/device-series
  *
@@ -10,7 +13,7 @@
 /* электроустановка по мотивам Schneider Electric AtlasDesign и ArtGallery:
    рамки 85×85 / 156,5×85 / 227×85 … (шаг постов 71 мм), отдельное окно на каждый пост,
    механизмы-вставки 56×56. Блок теперь центрирован на точке вставки (как и знак на плане). */
-function shade(hex, d) {
+export function shade(hex, d) {
   const n = parseInt(String(hex).slice(1), 16);
   if (isNaN(n)) return hex;
   const f = c => Math.max(0, Math.min(255, c + Math.round(d * 2.55)));
@@ -36,7 +39,7 @@ const SER_PAL = {
     латунь: '#b89a5e'
   }
 };
-const GAL_FMAT = {
+export const GAL_FMAT = {
   plastic: { n: 'пластик', pal: null },
   glass: { n: 'стекло', pal: { 'стекло белое': '#eef1f2', 'стекло чёрное': '#16181b', 'стекло серое': '#7f868c' } },
   metal: {
@@ -52,10 +55,10 @@ const LEGACY_SER = {
   'Дизайн: металл': ['Schneider ArtGallery', 'сталь', 'metal']
 };
 /** The series whose frames and mechanisms are the user's own models (core/skins.js); what has no model is drawn as AtlasDesign. */
-const SER_OWN = 'Своя серия (свои модели)';
-const serKey = b =>
+export const SER_OWN = 'Своя серия (свои модели)';
+export const serKey = b =>
   /ArtGallery/.test(b.series) ? 'gal' : /Безрамоч/.test(b.series) ? 'flush' : b.series === SER_OWN ? 'own' : 'atlas';
-function blkNorm(b) {
+export function blkNorm(b) {
   if (!b) return b;
   const L = LEGACY_SER[b.series];
   if (L) {
@@ -74,7 +77,7 @@ function blkNorm(b) {
   b.frameCol = b.fcol === 'свой' ? b.frameCol || '#eef0f2' : b.fcol === 'как механизм' ? pal[b.col] : fp[b.fcol];
   return b;
 }
-function framePal(b) {
+export function framePal(b) {
   const sk = serKey(b);
   if (sk === 'gal') {
     const m = GAL_FMAT[b.fmat] || GAL_FMAT.plastic;
@@ -82,8 +85,8 @@ function framePal(b) {
   }
   return SER_PAL.atlas;
 }
-const mechHex = b => SER_PAL[serKey(b) === 'gal' ? 'gal' : 'atlas'][b.col] || '#f4f4f2';
-function defBlk(kind) {
+export const mechHex = b => SER_PAL[serKey(b) === 'gal' ? 'gal' : 'atlas'][b.col] || '#f4f4f2';
+export function defBlk(kind) {
   const m = DEF_MODS[kind] || ['s'];
   return blkNorm({
     posts: m.length,
@@ -98,17 +101,17 @@ function defBlk(kind) {
   });
 }
 /* frame / insert outline sizes, as in the catalogue */
-function blkSize(b) {
+export function blkSize(b) {
   const n = Math.max(1, b.posts | 0);
   const L = Math.round((85 + 71 * (n - 1)) * 10) / 10;
   return b.orient === 'v' ? `85 × ${L} мм` : `${L} × 85 мм`;
 }
 
 /** Wiring-device series (frames + mechanisms). Old project values are mapped by LEGACY_SER. */
-const SERIES = ['Schneider AtlasDesign', 'Schneider ArtGallery', 'Безрамочная (скрытого монтажа)', SER_OWN];
+export const SERIES = ['Schneider AtlasDesign', 'Schneider ArtGallery', 'Безрамочная (скрытого монтажа)', SER_OWN];
 
 /** Series-dependent rows of the block panel: mechanism colour, frame material/colour, frame size. */
-function blkSeriesRows(e) {
+export function blkSeriesRows(e) {
   const b = blkNorm(e.blk);
   const sk = serKey(b);
   const pal = Object.keys(SER_PAL[sk === 'gal' ? 'gal' : 'atlas']);

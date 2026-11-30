@@ -1,3 +1,15 @@
+import { scrMinAll } from '../building/slabs/floors.js';
+import { lvCur } from '../building/slabs/levels.js';
+import { segX2 } from './auto-wiring.js';
+import { RTE, measureRoute, routeAll, wireRoute } from './routing.js';
+import { pipeAxisZ } from '../plumbing/crossings.js';
+import { insTh } from '../plumbing/pipe-network.js';
+import { pipeZ } from '../plumbing/pipes.js';
+import { S, visible } from '../../core/document.js';
+import { P, dist } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+import { NV } from '../../core/xt.js';
+
 /**
  * blocks/electrical/cable-hops
  *
@@ -37,7 +49,7 @@ function stSegD(a, b, c, d) {
  * ceiling down, in the floor up, in a wall chase lower; drops standing in one point move along their run. Vertical
  * pieces stretch to the moved run, a horizontal neighbour gets a short jog.
  */
-function wireStackPass() {
+export function wireStackPass() {
   const ws = S.ents.filter(e => e.type === 'wire' && visible(e)).sort((a, b) => a.id - b.id);
   const placedH = [],
     placedV = [];
@@ -203,7 +215,7 @@ function wireStackPass() {
 }
 
 /* ---------- cable × cable / cable × pipe: кабель огибает (подныривает под стяжкой нельзя — только над; по потолку — вниз) ---------- */
-function wireHopPass() {
+export function wireHopPass() {
   const ws = S.ents.filter(e => e.type === 'wire' && visible(e));
   const RR = ws
     .map(e => [e, RTE.m.get(e.id)])
@@ -391,7 +403,7 @@ function wireHopPass() {
     }
   }
 }
-function wireHopSpec(put) {
+export function wireHopSpec(put) {
   routeAll();
   let n = 0,
     np = 0;
@@ -408,7 +420,7 @@ function wireHopSpec(put) {
 }
 
 /** Part of the 3D cache key of a wire: its hops (so the tube is rebuilt when a crossing appears/disappears). */
-function wireHopsKey(e) {
+export function wireHopsKey(e) {
   if (!(NV.on && S.elec.eng !== false)) return '';
   try {
     const R = wireRoute(e);

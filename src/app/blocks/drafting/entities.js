@@ -1,3 +1,36 @@
+import { byId } from '../building/walls/walls.js';
+import { hasB, plineSegs } from './polyline.js';
+import { xGroups } from '../uikit/forms.js';
+import { drawTextW, hexA, pathPoly, seg, strokePrims } from '../view2d/render.js';
+import { H, W, s2w, w2s } from '../view2d/viewport.js';
+import { S, view, visible } from '../../core/document.js';
+import { closedSegs } from '../../core/entity-geometry.js';
+import { D2R, DS, TAU, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  angIn,
+  clamp,
+  cross,
+  dist,
+  dot,
+  fmt,
+  inPoly,
+  len,
+  mid,
+  mul,
+  nAng,
+  nrm,
+  polar,
+  polyArea,
+  rotP,
+  segPt,
+  sub,
+  sweepOf,
+} from '../../core/geom.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/drafting/entities
  *
@@ -15,7 +48,7 @@
 
 /* ---------------- geometry helpers ---------------- */
 const BIGL = 1e7;
-function ellPts(e, n = 96) {
+export function ellPts(e, n = 96) {
   const ax = e.ax,
     L = len(ax) || 1,
     u = mul(ax, 1 / L),
@@ -32,7 +65,7 @@ function ellPts(e, n = 96) {
   }
   return r;
 }
-function catmull(pts, closed, k = 16) {
+export function catmull(pts, closed, k = 16) {
   const n = pts.length;
   if (n < 2) return pts.slice();
   if (n === 2 && !closed) return pts.slice();
@@ -74,7 +107,7 @@ const minSegDist = (segs, p) => {
   return m;
 };
 // length along a path of primitives, point at a distance
-function pathOf(e) {
+export function pathOf(e) {
   if (e.type === 'line') return [e.a, e.b];
   if (e.type === 'circle') return Array.from({ length: 129 }, (_, i) => polar(e.c, (i / 128) * TAU, e.r));
   if (e.type === 'arc') {
@@ -99,7 +132,7 @@ function pathOf(e) {
   if (e.type === 'slab') return e.pts.concat([e.pts[0]]);
   return null;
 }
-function pathAt(pts, s) {
+export function pathAt(pts, s) {
   let acc = 0;
   for (let i = 1; i < pts.length; i++) {
     const L = dist(pts[i - 1], pts[i]);
@@ -111,12 +144,12 @@ function pathAt(pts, s) {
   }
   return pts[pts.length - 1];
 }
-const pathLen = pts => {
+export const pathLen = pts => {
   let L = 0;
   for (let i = 1; i < pts.length; i++) L += dist(pts[i - 1], pts[i]);
   return L;
 };
-const annoK = () => (S.x && S.x.ascale) || 50;
+export const annoK = () => (S.x && S.x.ascale) || 50;
 
 /* ---------------- new entity types ---------------- */
 XT.ellipse = {
@@ -307,7 +340,7 @@ XT.point = {
     ]),
   spec() {}
 };
-const HPAT = {
+export const HPAT = {
   ANSI31: 'Наклонные 45° (ANSI31, металл / общая)',
   ANSI37: 'Сетка 45° (ANSI37, неметалл)',
   SOLID: 'Сплошная заливка',

@@ -1,3 +1,10 @@
+import { ceilFrameEdges, ceilOutline } from '../building/slabs/ceilings.js';
+import { SH_T } from '../building/walls/gkl-sheets.js';
+import { prismL, wallInfo } from '../building/walls/walls.js';
+import { S, documentState } from '../../core/document.js';
+import { P, add, clamp, dist, dot, inPoly, mul, nrm, sub } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/finishes/ceiling-edges
  *
@@ -17,10 +24,10 @@
 
 
 
-const CEIL_CORN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска', notch: 'Обратная выборка' };
-const CEIL_CORN_IN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска' };
+export const CEIL_CORN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска', notch: 'Обратная выборка' };
+export const CEIL_CORN_IN = { none: 'Без обработки', round: 'Скругление', chamfer: 'Фаска' };
 /** Corner modes of a ceiling (old projects: rOut / rIn were radii of rounding). */
-function ceilCornerCfg(e) {
+export function ceilCornerCfg(e) {
   return {
     out: CEIL_CORN[e.cOut] ? e.cOut : +e.rOut > 0 ? 'round' : 'none',
     rOut: +e.rOut || 0,
@@ -32,7 +39,7 @@ function ceilCornerCfg(e) {
  * Outline with its corners worked: {pts, curved (m of curved edge)}. Convex (outer) corners take cOut, concave
  * (inner) ones cIn; r — the radius, the chamfer leg or the notch radius.
  */
-function ceilCorners(pts, cfg) {
+export function ceilCorners(pts, cfg) {
   const n = pts.length;
   if (n < 3 || ((cfg.out === 'none' || !cfg.rOut) && (cfg.in === 'none' || !cfg.rIn))) return { pts, curved: 0 };
   let A = 0;
@@ -107,7 +114,7 @@ function ceilCorners(pts, cfg) {
  * Edges along which a ceiling shadow profile runs move inward by the gap (the sheet stops short of the wall).
  * Returns the outline (same vertex count) or the input.
  */
-function ceilShadowGaps(e, pts) {
+export function ceilShadowGaps(e, pts) {
   const trims = S.ents.filter(t => t.type === 'trim' && t.kind === 'shadowC' && t.pts && t.pts.length > 1);
   if (!trims.length || pts.length < 3) return pts;
   const gap = +e.shadowGap || 10;
@@ -172,14 +179,14 @@ const ceilTopOf = e => (+e.z || 0) + (e.kind === 'gkl' ? SH_T * (e.layers || 1) 
 /** Top of the space over a ceiling: the slab bottom (z + gap). */
 const ceilSlabZ = e => (+e.z || 0) + Math.max(0, +e.gap || 0);
 /** Top of a niche: the highest of the ceilings that touch it plus its depth. */
-function nicheTop(cu, depth) {
+export function nicheTop(cu, depth) {
   let z = -Infinity;
   for (const o of query('ceil', o => o.pts && o.pts.length > 2))
     if (ceilFrameEdges(o).some(f => f.cu === cu)) z = Math.max(z, +o.z || 0);
   return z + depth;
 }
 /** True when a ceiling takes the niche of the curtain rail with this id (a board of a plasterboard ceiling closes it). */
-function ceilNicheTaken(cu) {
+export function ceilNicheTaken(cu) {
   return query('ceil', o => o.kind === 'gkl' && o.pts && o.pts.length > 2).some(o =>
     ceilFrameEdges(o).some(f => f.cu === cu && f.kind === 'gkl')
   );
@@ -287,13 +294,13 @@ function ceilRuns(e) {
   return res;
 }
 /** Boards of a ceiling (free edges up to the slab, steps to the neighbour): [{a, b, inw, z0, z1, len}]. */
-function ceilBoards(e) {
+export function ceilBoards(e) {
   return ceilRuns(e)
     .filter(r => r.z1 - r.z0 > 1 && r.len > 10)
     .map(r => ({ a: r.a, b: r.b, inw: mul(r.outw, -1), z0: r.z0, z1: r.z1, len: r.len, kind: r.kind }));
 }
 /** Plasterboard ceilings joined into one frame with e (sorted by id; [e] when alone or separate). */
-function ceilGroup(e) {
+export function ceilGroup(e) {
   if (e.kind !== 'gkl' || e.sep === true) return [e];
   const seen = new Set([e]),
     st = [e];
@@ -308,7 +315,7 @@ function ceilGroup(e) {
   return [...seen].sort((a, b) => a.id - b.id);
 }
 /** Length of the edges a ceiling shares with the ceilings of its joint frame, m. */
-function ceilJointLen(e) {
+export function ceilJointLen(e) {
   return (
     ceilRuns(e)
       .filter(r => r.kind === 'ceil' && r.joint)
@@ -316,7 +323,7 @@ function ceilJointLen(e) {
   );
 }
 /** 3D boards as prisms (thickness th, inside the outline) into a mesh builder. */
-function ceilBoardsMesh(e, mb, col, th) {
+export function ceilBoardsMesh(e, mb, col, th) {
   for (const bd of ceilBoards(e)) {
     const q = [bd.a, bd.b, add(bd.b, mul(bd.inw, th)), add(bd.a, mul(bd.inw, th))].map(p => [p.x, p.y]);
     prismL(mb, q, bd.z0, bd.z1, col);

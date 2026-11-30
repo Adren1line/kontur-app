@@ -1,3 +1,17 @@
+import { comb3D, duct3D, modPoles, module3D, moduleSvg } from './din-modules.js';
+import { PWNAME, termsSvg, wires3D, wiresSvg } from './panel-wiring.js';
+import { panelPsuModules } from './power-supplies.js';
+import { DEVK, brkA, cableMm, groupOf } from '../routing/engineering-data.js';
+import { panelDesignations } from '../routing/panel-designations.js';
+import { esc, escNum } from '../uikit/dom.js';
+import { meshGroup } from '../view3d/scene.js';
+import { elecSchemeSvg } from '../views/schemes.js';
+import { S, uid } from '../../core/document.js';
+import { clamp } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { groupStats, renderMEP } from '../../ui/mep-dialog.js';
+
 /**
  * blocks/electrical/panel
  *
@@ -17,7 +31,7 @@
 
 
 /* ---------- electrical panel (simplified, editable module list) ---------- */
-const MODL = {
+export const MODL = {
   main2: { n: 'Вводной автомат 2P', w: 2, r: 'C40' },
   relay: { n: 'Реле напряжения', w: 2, r: '63 А' },
   surge: { n: 'УЗИП, тип 2', w: 2, r: '' },
@@ -86,7 +100,7 @@ function buildPanel() {
   P_.mods = mods;
   P_.auto = true;
 }
-function panelSize() {
+export function panelSize() {
   const used = S.x.panel.mods.reduce((s, m) => s + (MODL[m.k] || { w: 1 }).w, 0);
   const need = Math.ceil(used * 1.2);
   const box = S.x.panel.box || BOXES.find(b => b >= need) || 72;
@@ -142,7 +156,7 @@ const RAIL = 125,
   MOD_D = 70;
 const PMOUNT = { surface: 'Накладной (на стену)', flush: 'Встраиваемый (в нишу)' };
 const PDOOR = { open: 'Дверца открыта', closed: 'Дверца закрыта', none: 'Без дверцы (вид)' };
-function panelDims() {
+export function panelDims() {
   const P_ = S.x.panel;
   const sz = panelSize();
   const b = PBOX[sz.box] || PBOX[72];
@@ -163,7 +177,7 @@ function panelDims() {
     niche: fl ? { W: W + 20, H: H + 20, D: D + 5 } : null
   };
 }
-function panelLayout() {
+export function panelLayout() {
   const P_ = S.x.panel;
   const d = panelDims();
   const rows = Array.from({ length: d.rows }, () => ({ items: [], used: 0 }));
@@ -217,7 +231,7 @@ const MODCOL = k =>
 /** Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram). */
 const panelDes = () => panelDesignations().byMod;
 const BRK_RUN = k => /^(mcb|main2|rcbo)/.test(k);
-function panelSvgMM(selId) {
+export function panelSvgMM(selId) {
   const L = panelLayout();
   const des = panelDes();
   const pad = 34,
@@ -587,7 +601,7 @@ const PTABS = [
   ['list', 'Ведомость аппаратов']
 ];
 /** Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list). */
-function renderPanelTab(el) {
+export function renderPanelTab(el) {
   const P_ = S.x.panel;
   if (!P_.mods.length) buildPanel();
   const ck = panelChecks();
@@ -813,7 +827,7 @@ function renderPanel3D(el) {
   });
 }
 /* panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z */
-function panelMeshes(e) {
+export function panelMeshes(e) {
   const L = panelLayout();
   const P_ = S.x.panel;
   const mb = MB();

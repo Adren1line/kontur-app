@@ -1,3 +1,21 @@
+import { LV, WLV, WLVKEEP, lvBelow, lvById } from './levels.js';
+import { sholePoly } from './slab-openings.js';
+import { RLT, railBuild, stairHole } from '../stairs/stairs.js';
+import { kw } from '../../commands/commands.js';
+import { defineTools } from '../../commands/tools.js';
+import { plen } from '../../routing/engineering-data.js';
+import { xGroups } from '../../uikit/forms.js';
+import { log } from '../../uikit/messages.js';
+import { drawEnt, pathPoly } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { meshGroup } from '../../view3d/scene.js';
+import { S, ensureLayer, view, visible } from '../../../core/document.js';
+import { C, ctx } from '../../../core/env.js';
+import { P, add, dist, inPoly, mul, nrm, segPt, sub } from '../../../core/geom.js';
+import { addEnt } from '../../../core/history.js';
+import { MB } from '../../../core/mesh.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/slabs/railings.js
  *
@@ -112,7 +130,7 @@ XT.rail = {
       });
   }
 };
-function offsetPolyline(pts, d) {
+export function offsetPolyline(pts, d) {
   if (pts.length < 2) return pts;
   const out = [];
   for (let i = 0; i < pts.length; i++) {
@@ -180,7 +198,7 @@ function mkRail() {
  * that wall — the slab rests on the wall (on its full thickness, or on half of it when another slab is on the other
  * side). So a slab drawn along the rooms still covers the walls under it.
  */
-function slabOutline(e) {
+export function slabOutline(e) {
   const pts = e.pts;
   const n = pts.length;
   if (n < 3) return pts;
@@ -244,7 +262,7 @@ function slabOutline(e) {
   }
   return res;
 }
-function slabHoles(e) {
+export function slabHoles(e) {
   const out = [];
   try {
     for (const h of S.ents)

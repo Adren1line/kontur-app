@@ -1,3 +1,50 @@
+import { openLevels } from '../blocks/building/slabs/levels.js';
+import { secondLight } from '../blocks/building/slabs/second-light.js';
+import { joinWallsCmd } from '../blocks/building/walls/wall-autojoin.js';
+import { openConverter } from '../blocks/catalog/converter-host.js';
+import { CMDS, eraseSel, startCmd } from '../blocks/commands/commands.js';
+import { mkFix } from '../blocks/commands/element-commands.js';
+import { rerouteAll } from '../blocks/electrical/routing.js';
+import { autoWirePanel, optimizeWiring } from '../blocks/electrical/wiring.js';
+import { openCadExport } from '../blocks/io/cad-export.js';
+import { wallsFromSelection } from '../blocks/io/cad-import.js';
+import { exportProject } from '../blocks/io/files.js';
+import { ifcSmallToggle, saveIFC } from '../blocks/io/ifc-write.js';
+import { pickFile } from '../blocks/io/import.js';
+import { saveKontur } from '../blocks/io/kontur-format.js';
+import { exportLibrary, pickLibrary } from '../blocks/io/library.js';
+import { PLUMB_CATS, plumbShow, plumbShowSet } from '../blocks/plumbing/plumb-cat.js';
+import { openSanLib } from '../blocks/plumbing/sanitary-lib.js';
+import { esc, escNum, hexOk } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { fitPop } from '../blocks/uikit/popfit.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { selChanged } from '../blocks/view2d/picking.js';
+import { cur, dirty } from '../blocks/view2d/render.js';
+import { zoomExtents } from '../blocks/view2d/viewport.js';
+import { setView, sync3D } from '../blocks/view3d/build.js';
+import { setNV } from '../blocks/view3d/network-view.js';
+import { V3, sceneState } from '../blocks/view3d/scene.js';
+import { openViews } from '../blocks/views/views.js';
+import { S, documentState, modes, phaseMode, pickable, uiHooks } from '../core/document.js';
+import { $, APP_VER, cin } from '../core/env.js';
+import { redo, save, undo } from '../core/history.js';
+import { selAdd, selClear } from '../core/model-api.js';
+import { NV } from '../core/xt.js';
+import { openCatalog } from './catalog.js';
+import { CLIPB, clipCopy, clipPaste, dupSel, selectSimilar } from './context-menu.js';
+import { toggleMode } from './keyboard.js';
+import { openMEP } from './mep-dialog.js';
+import { openProfiles } from './profiles-dialog.js';
+import { wheelModeMenu } from './responsive.js';
+import { renderWS } from './side-panel.js';
+import { openSkins } from './skins-panel.js';
+import { CANV_LIGHT, ICONS, THEMES, UI_DEF, applyUI, saveUI, themeState } from './theme.js';
+import { hideMenus } from './toolbar.js';
+import { openVault } from './vault-ui.js';
+import { openWT } from './wall-types-dialog.js';
+import { TLBL, TT, WS } from './workspaces.js';
+
 /**
  * ui/menubar.js
  *
@@ -33,7 +80,7 @@
 
 
 /* ---------- menu bar ---------- */
-const run = n => {
+export const run = n => {
   if (CMDS[n]) startCmd(n);
   else log('Команда недоступна: ' + n, true);
 };
@@ -61,7 +108,7 @@ function drawModeItems() {
     m('[data-v="cad"]', 'Чертёж (CAD-отображение)')
   ];
 }
-const MENUS = [
+export const MENUS = [
   {
     n: 'Файл',
     it: [
@@ -415,10 +462,10 @@ function fileAct(f) {
   if (b) b.click();
 }
 /** Mutable state of this module that other modules read or change. */
-const menubarState = {
+export const menubarState = {
   MB_OPEN: -1
 };
-function renderMbar() {
+export function renderMbar() {
   const m = $('#mbar');
   m.innerHTML =
     MENUS.map(
@@ -474,7 +521,7 @@ function mbarMore(btn) {
   };
 }
 /** Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл»). */
-function openMenu(i, anchor) {
+export function openMenu(i, anchor) {
   const M = MENUS[i];
   if (!M) return;
   menubarState.MB_OPEN = i;
@@ -624,7 +671,7 @@ function openUI() {
   );
 }
 /** The window «Горячие клавиши и команды» (a table of the commands and their aliases). */
-function openHelp() {
+export function openHelp() {
   const keys = [
     ['Ctrl+Z / Ctrl+Y', 'Отменить / вернуть'],
     ['Ctrl+C / X / V / D', 'Копировать / вырезать / вставить / дублировать'],
@@ -659,7 +706,7 @@ function openAbout() {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initMenubar() {
+export function initMenubar() {
   applyUI();
   {
     const br = document.querySelector('.brand');

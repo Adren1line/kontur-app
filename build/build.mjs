@@ -24,12 +24,20 @@ const read = p => readFileSync(join(SRC, p), 'utf8');
 
 const order = JSON.parse(read('build-order.json'));
 
-// --- модули приложения: один общий scope, как и раньше ---
+// --- модули приложения ---
+// Исходники — ES-модули с явными import/export. Пока сборка склеивает их в
+// один общий scope в порядке build-order.json, как раньше: убирает блок import
+// в начале файла и слово export перед объявлениями. Связи между модулями
+// проверяет build/check-imports.mjs.
+const IMPORTS_BLOCK = /^(?:import \{[^}]*\} from '[^']+';\n)+\n/;
+const EXPORT_PREFIX = /^export (?=(?:async function|function|class|const|let|var)\b)/gm;
+const toScope = code => code.replace(IMPORTS_BLOCK, '').replace(EXPORT_PREFIX, '');
+
 let app = "\n(()=>{\n'use strict';\n\n";
 for (const m of order.modules) {
   const p = join('app', m);
   if (!existsSync(join(SRC, p))) throw new Error('Нет модуля из build-order.json: ' + p);
-  app += `// ===== ${m} =====\n` + read(p);
+  app += `// ===== ${m} =====\n` + toScope(read(p));
 }
 app += '\n})();\n';
 

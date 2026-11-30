@@ -1,3 +1,6 @@
+import { S } from '../../core/document.js';
+import { fmt } from '../../core/geom.js';
+
 /**
  * blocks/hvac/dist-box
  *
@@ -16,7 +19,7 @@
 
 
 /** Faces: centre (from L, W, H), the direction out of the box, the axis along the face, the size of the face. */
-const DB_SIDES = {
+export const DB_SIDES = {
   L: {
     n: 'слева',
     c: (L, W, H) => [-L / 2, 0, H / 2],
@@ -40,7 +43,7 @@ const DB_SIDES = {
 };
 const DB_EXT = 60;
 /** Default box: 600×300×250, inlet Ø160 on the left, five outlets 100×50 in front. */
-function dbDefaults() {
+export function dbDefaults() {
   return {
     L: 600,
     W: 300,
@@ -51,12 +54,12 @@ function dbDefaults() {
     outs: [0, 1, 2, 3, 4].map(() => ({ side: 'F', sec: '100×50' }))
   };
 }
-const dbDim = e => [+e.L || 600, +e.W || 300, +e.H || 250];
+export const dbDim = e => [+e.L || 600, +e.W || 300, +e.H || 250];
 /**
  * A section from its text: «Ø125», «125» — round; «100×50», «100x50», «100*50» — rectangular (width × height).
  * Returns { shape, d } or { shape:'rect', w, h } and the normalised text.
  */
-function dbSec(s) {
+export function dbSec(s) {
   const t = String(s == null ? '' : s)
     .trim()
     .replace(/\s+/g, '')
@@ -92,7 +95,7 @@ function dbOpenings(e) {
   return all;
 }
 /** Spigots in the local frame (z from the bottom of the box): { x, y, z, dir, d, shape, w, hh, role, sys, n, i }. */
-function dbSpigotsL(e) {
+export function dbSpigotsL(e) {
   const [L, W, H] = dbDim(e);
   return dbOpenings(e).map(x => {
     const F = DB_SIDES[x.side],
@@ -126,7 +129,7 @@ function dbBoxA(e) {
  * Air flow through the box: { Q, Ain, vin, vbox, outs:[{ i, A, q, v, set }], sumA, dp, imb }.
  * Q — the inlet flow (m³/h): its own, else the sum of the flows set on the outlets.
  */
-function dbFlow(e) {
+export function dbFlow(e) {
   const inl = dbSec(e.inlet && e.inlet.sec);
   const outs = (e.outs || []).map((o, i) => ({ i, sec: dbSec(o.sec), qs: parseFloat(o.q) }));
   const setMode = e.split === 'set';
@@ -165,7 +168,7 @@ function dbFlow(e) {
 }
 const dbN1 = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',');
 /** Checks of the box: [[level, text]]. */
-function dbChecks(e) {
+export function dbChecks(e) {
   const out = [];
   const F = dbFlow(e);
   const vmax = +(S.vent && S.vent.vmax) || 4;
@@ -216,7 +219,7 @@ function dbChecks(e) {
   return out;
 }
 /** Leader text: mark, size, inlet → outlets, flow. */
-function dbLabel(e, short) {
+export function dbLabel(e, short) {
   const [L, W, H] = dbDim(e);
   const F = dbFlow(e);
   const groups = {};
@@ -233,7 +236,7 @@ function dbLabel(e, short) {
   return `${head}\nвход ${F.inTxt}, выходы ${outs || '—'}\n${tail}, Vвх=${dbN1(F.vin)} м/с`;
 }
 /** Specification line of the box. */
-function dbSpecName(e) {
+export function dbSpecName(e) {
   const [L, W, H] = dbDim(e);
   const F = dbFlow(e);
   const groups = {};
@@ -247,7 +250,7 @@ function dbSpecName(e) {
   return `Короб распределительный ${fmt(L)}×${fmt(W)}×${fmt(H)} мм, оцинкованная сталь: вход ${F.inTxt}, выходы ${outs || '—'}`;
 }
 /** 3D of the box in its local frame (z from the bottom): the body, the spigots with their collars, flow arrows. */
-function dbBuild(mb, e, col, dark) {
+export function dbBuild(mb, e, col, dark) {
   const [L, W, H] = dbDim(e);
   mb.tag(dbSpecName(e));
   mb.box(-L / 2, -W / 2, 0, L / 2, W / 2, H, col);
@@ -281,7 +284,7 @@ function dbBuild(mb, e, col, dark) {
   }
 }
 /** Flows per spigot for the plan labels: { 'in' | i → m³/h }. */
-function dbSpigotFlows(e) {
+export function dbSpigotFlows(e) {
   const F = dbFlow(e);
   const m = { in: F.Q };
   for (const o of F.outs) m[o.i] = o.q;

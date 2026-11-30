@@ -1,3 +1,9 @@
+import { arcLocal, arcOf, arcPt } from '../building/walls/wall-arc.js';
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { DEVK } from '../routing/engineering-data.js';
+import { S, uiHooks, visible } from '../../core/document.js';
+import { add, ang, clamp, dist, dot, mul, segPt, sub } from '../../core/geom.js';
+
 /**
  * blocks/electrical/dev-host
  *
@@ -19,7 +25,7 @@ const MOVE_REACH = 300;
 const isWallDev = d => d.type === 'dev' && !!DEVK[d.kind] && DEVK[d.kind].mount === 'wall' && !d.free;
 
 /** The nearest visible wall to point p, with the place on it: { w, t, side } or null. */
-function nearestWallFace(p, reach = HOST_REACH, arcs = false, prefer = null) {
+export function nearestWallFace(p, reach = HOST_REACH, arcs = false, prefer = null) {
   let best = null,
     bd = Infinity;
   for (const w of S.ents) {
@@ -121,7 +127,7 @@ function wallGap(p) {
   return f ? Math.max(0, dist(segPt(f.w.a, f.w.b, p), p) - f.w.th / 2) : Infinity;
 }
 /** Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told). */
-function devHostIssues(add_) {
+export function devHostIssues(add_) {
   for (const d of S.ents) {
     if (!isWallDev(d) || !visible(d) || d.kind === 'panel') continue;
     const w = d.host != null ? byId(d.host) : null;

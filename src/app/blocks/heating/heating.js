@@ -1,3 +1,55 @@
+import { ALU_SYS } from '../building/openings/curtain-walls.js';
+import { WSYS } from '../building/openings/windows.js';
+import { floorAt, floorZoneAt, roomAt } from '../building/slabs/floors.js';
+import { lvCur } from '../building/slabs/levels.js';
+import { computeType, typeOf } from '../building/walls/wall-types.js';
+import { byId, hosted, lineX, opInfo, wallInfo } from '../building/walls/walls.js';
+import { placeOnWall } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { edgeGrips } from '../drafting/dynamic-input.js';
+import { COVER_MAT, coverCfg } from '../finishes/floor-cover.js';
+import {
+  HOOKS,
+  hkAvailable,
+  hkBuild,
+  hkLayout,
+  hkOptions,
+  hkReady,
+  hkRows,
+  hkScheme,
+  hkTubes,
+} from './rad-hookup.js';
+import { portHooks } from '../routing/asset-ports.js';
+import { LP, plen, xfLocal } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups, xRows } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt, hexA, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view, visible } from '../../core/document.js';
+import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
+import { C, ctx } from '../../core/env.js';
+import {
+  P,
+  add,
+  cross,
+  dist,
+  dot,
+  inPoly,
+  mid,
+  mul,
+  nrm,
+  polyArea,
+  polyCentroid,
+  sub,
+} from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { xInit } from '../../core/model-api.js';
+import { query, queryFirst } from '../../core/query.js';
+import { NV, XT } from '../../core/xt.js';
+
 /**
  * blocks/heating/heating
  *
@@ -30,7 +82,7 @@
 
 
 /* ---------- climate and system ---------- */
-const HEAT_CITY = {
+export const HEAT_CITY = {
   msk: ['Москва', -25],
   spb: ['Санкт-Петербург', -24],
   ekb: ['Екатеринбург', -32],
@@ -44,7 +96,7 @@ const HEAT_CITY = {
   tash: ['Ташкент', -14],
   minsk: ['Минск', -24]
 };
-function heatCfg() {
+export function heatCfg() {
   const x = xInit();
   const h = x.heat || (x.heat = {});
   return {
@@ -85,7 +137,7 @@ const RADK = {
   wconv: { n: 'Настенный низкий конвектор', net: 'ot' },
   elconv: { n: 'Электроконвектор', net: 'el' }
 };
-function radDefaults(kind = 'panel') {
+export function radDefaults(kind = 'panel') {
   return {
     kind,
     type: '22',
@@ -396,7 +448,7 @@ const LAMBDA = {
   wood: 0.15
 };
 /** Thermal transmittance of a wall type, W/(m²·K), by its layers. */
-function wallU(w) {
+export function wallU(w) {
   const ct = computeType(typeOf(w));
   let R = 0.13 + 0.04;
   for (const l of ct.layers) {
@@ -409,7 +461,7 @@ function wallU(w) {
   }
   return { U: 1 / R, R };
 }
-function winU(o) {
+export function winU(o) {
   const c = o.cfg || {};
   if (c.kind === 'alu') {
     const sy = ALU_SYS[(c.alu || {}).sys] || {};
@@ -423,7 +475,7 @@ function winU(o) {
  * Heat loss of a room (floor zone): exterior walls (no room on the other side), windows and doors in them,
  * floor / ceiling to the outside, ventilation. Returns { Q, parts: [[name, W]], tin, A, V, sources, balance }.
  */
-function heatLoss(z) {
+export function heatLoss(z) {
   const H = heatCfg(),
     tin = roomTin(z),
     dT = tin - H.tOut;
@@ -577,7 +629,7 @@ function polyOverlapArea(a, b) {
     }
   return k * sx * sy;
 }
-function heatPanel(z) {
+export function heatPanel(z) {
   const L = heatLoss(z);
   const H = heatCfg();
   const ok = L.balance >= -0.05 * L.Q;
@@ -1351,7 +1403,7 @@ XT.rad = {
   }
 };
 /** Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it). */
-function radFit(e) {
+export function radFit(e) {
   const room = floorZoneAt(LP(e, 0, 300));
   if (!room) return false;
   const L = heatLoss(room);
@@ -1473,7 +1525,7 @@ defineTools({
   }
 });
 /** Project heating settings edited from the radiator panel (data-heat inputs). Called once by app/boot.js. */
-function initHeating() {
+export function initHeating() {
   document.addEventListener('change', heatInput);
 }
 function heatInput(ev) {

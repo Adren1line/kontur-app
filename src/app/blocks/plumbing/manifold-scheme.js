@@ -1,3 +1,9 @@
+import { mpCabBox, mpKind, mpLay, mpNoArt, mpPorts } from './manifold-parts.js';
+import { MFT, manifoldState, mfCfg, mfItems, mfNodes, mfPowerHTML } from './manifold.js';
+import { PSYS } from './pipes.js';
+import { esc } from '../uikit/dom.js';
+import { $ } from '../../core/env.js';
+
 /**
  * blocks/plumbing/manifold-scheme
  *
@@ -45,7 +51,7 @@ function mpSchemeLabels(labs, fs) {
   return out;
 }
 /** Front-view diagram of the parts of a node of version 2 as an SVG string (+X to the left, as seen from the room): parts by their ports, the selected one highlighted. */
-function mpSvg(e) {
+export function mpSvg(e) {
   const c = mfCfg(e),
     g = mpLay(e);
   const M = 36;
@@ -129,7 +135,7 @@ function mpSvg(e) {
   return `<svg id="mfsvg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" style="width:100%;height:auto;max-height:70vh" role="img" aria-label="Схема коллекторного узла">${h}</svg>`;
 }
 /** Draws the scheme mode of the collector tab for a node of version 2 into el: the diagram, the parts and the bill of materials; the editing is in the 3D editor. */
-function mpSchemeTab(el, e) {
+export function mpSchemeTab(el, e) {
   const nodes = mfNodes();
   const c = mfCfg(e);
   const items = mfItems(e);
@@ -156,7 +162,7 @@ function mpSchemeTab(el, e) {
   );
 }
 /** The rows of the property panel of a node of version 2: type, parts, power, the button of the constructor. */
-function mpPanel(e) {
+export function mpPanel(e) {
   const c = mfCfg(e);
   return [
     ['Тип узла', esc(MFT[c.type] || ''), 'r'],

@@ -1,3 +1,9 @@
+import { hex2rgb } from '../catalog/assets.js';
+import { inflateLimited } from './inflate-limit.js';
+import { D2R, TAU } from '../../core/env.js';
+import { P, arc3, clamp, cross, nAng } from '../../core/geom.js';
+import { MB } from '../../core/mesh.js';
+
 /**
  * io/ifc.js
  *
@@ -63,7 +69,7 @@ function stepRecords(text) {
  * Text of the first file of a zip archive (.ifczip): the entry is found by the central directory, deflated entries are read with
  * DecompressionStream('deflate-raw'). Throws a readable error when the archive is not a zip or uses an unknown method.
  */
-async function unzipIFC(buf) {
+export async function unzipIFC(buf) {
   const u = new Uint8Array(buf),
     dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
   let e = u.length - 22;
@@ -228,7 +234,7 @@ function ifcCat(t) {
   if (/^(SPACEHEATER|BOILER|COIL|RADIATOR)/.test(t)) return 'Отопление';
   return 'Прочее';
 }
-async function parseIFC(text, progress) {
+export async function parseIFC(text, progress) {
   const V = THREE.Vector3,
     M4 = THREE.Matrix4;
   let tYield = performance.now();

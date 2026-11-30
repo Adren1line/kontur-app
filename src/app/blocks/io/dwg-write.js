@@ -1,3 +1,8 @@
+import { cadSym, cp1251 } from './cad-doc.js';
+import { cadGraph } from './cad-graph.js';
+import { BitW, DWG_SENT, dwgCrc, lwIndex } from './dwg-bits.js';
+import { DWG_T, hvWrite } from './dwg-read.js';
+
 /**
  * io/dwg-write.js
  *
@@ -71,7 +76,7 @@ const tblHead = (w, name) => {
 };
 
 /** Neutral CAD document → DWG bytes (Uint8Array). */
-function writeDWG(cad) {
+export function writeDWG(cad) {
   const G = cadGraph(cad);
   const { H } = G;
   let next = G.seed;

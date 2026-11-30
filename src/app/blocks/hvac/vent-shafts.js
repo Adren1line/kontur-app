@@ -1,3 +1,19 @@
+import { lvCur } from '../building/slabs/levels.js';
+import { placeOnWall } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { LP, xfLocal } from '../routing/engineering-data.js';
+import { xGroups, xRows } from '../uikit/forms.js';
+import { drawEnt, hexA, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { closedSegs } from '../../core/entity-geometry.js';
+import { C, D2R, ctx } from '../../core/env.js';
+import { dist, inPoly } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/hvac/vent-shafts
  *
@@ -100,7 +116,7 @@ function gvSheet(e) {
   return gvSheetBySide(Math.max(L.W, L.D), e.ins === 'fire');
 }
 /** Sheet thickness, mm, of a galvanised channel by its larger side (a shaft and a rigid duct alike); ≥ 0,8 when fire-rated. */
-function gvSheetBySide(side, fire) {
+export function gvSheetBySide(side, fire) {
   const t = side <= 250 ? 0.5 : side <= 1000 ? 0.7 : side <= 2000 ? 0.9 : 1.2;
   return fire ? Math.max(t, 0.8) : t;
 }
@@ -109,7 +125,7 @@ function gvSheetBySide(side, fire) {
  * joints, as in a shaft: the bus joint (rail 20 + corner pieces + clips), the angle flanges, or the seam; plus the
  * sealant. [{ k, name, u, q }] — the shaft and the rigid rectangular duct count them the same way.
  */
-function gvJointRows(P_, joints, join) {
+export function gvJointRows(P_, joints, join) {
   const rows = [];
   const R = x => Math.round(x * 10) / 10;
   if (join === 'rail' || !join) {
@@ -139,7 +155,7 @@ var VSROLE = {
   round: 'круглый канал',
   flat: 'плоский канал'
 };
-function vsDefaults(k) {
+export function vsDefaults(k) {
   const K = VSK[k] || VSK.brick;
   return {
     kind: k,
@@ -580,7 +596,7 @@ const VSNORM = {
  * direction of the width W (unit), H — the height; o: { col, tag, rail, fit }. The flanges, the gasket and the corner
  * plates are always drawn, the fixings and the folded feet — only near the camera.
  */
-function busJoint3(mb, c, u, sx, W, H, o = {}) {
+export function busJoint3(mb, c, u, sx, W, H, o = {}) {
   const R = o.rail ?? (Math.max(W, H) <= 1000 ? 20 : 30),
     fit = o.fit !== false && R >= 20,
     t = R >= 20 ? 1.5 : 1,

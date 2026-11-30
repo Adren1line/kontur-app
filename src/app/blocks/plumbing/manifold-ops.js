@@ -1,3 +1,23 @@
+import { migrate } from '../../app/migrate.js';
+import { mpFrame, mpId, mpKind, mpNew, mpPortPos, mpPorts } from './manifold-parts.js';
+import { mfCabFit } from './manifold-tece.js';
+import {
+  MF_UFH,
+  mfAutoWater,
+  mfCfg,
+  mfEnsureSocket,
+  mfLayLegacy,
+  mfNum,
+  mfRotP,
+  mfTankR,
+  mfTemplateCfg,
+} from './manifold.js';
+import { cross3, norm3 } from './mixers.js';
+import { PSYS } from './pipes.js';
+import { S } from '../../core/document.js';
+import { D2R } from '../../core/env.js';
+import { changed, pushUndo } from '../../core/history.js';
+
 /**
  * blocks/plumbing/manifold-ops
  *
@@ -238,7 +258,7 @@ function mpFromLegacy(e) {
   return out;
 }
 /** Moves a node of the old format to parts (lossless: the 3D, the ports and the bill of materials stay). Returns true when it was migrated, false when it already is of version 2. */
-function mfMigrate(e) {
+export function mfMigrate(e) {
   if (e.cfg && e.cfg.v === 2) return false;
   e.cfg = mpFromLegacy(e);
   return true;
@@ -262,7 +282,7 @@ migrate.step(() => {
  * Lays a template of the type (water / heat / ufh), the mode and the version out in the node: only the parts and the links are put, afterwards everything is
  * edited by hand. The height of the node is kept, the offset from the wall is the template's own (as of a fresh node of the type); a socket is added when the node needs power; auto — the outlets of a water node by the fixtures of the project.
  */
-function mpApplyTemplate(e, type, mode, preset, auto) {
+export function mpApplyTemplate(e, type, mode, preset, auto) {
   const old = e.cfg && e.cfg.v === 2 ? e.cfg : null;
   const t = mfTemplateCfg(type, mode, preset);
   if (old) {
@@ -278,7 +298,7 @@ function mpApplyTemplate(e, type, mode, preset, auto) {
   return nc;
 }
 /** One undo step: pushUndo(), the change fn(c) of the configuration, changed(). fn returns the messages (or nothing); they are returned. */
-function mpDo(e, fn) {
+export function mpDo(e, fn) {
   pushUndo();
   const msgs = fn(mfCfg(e)) || [];
   changed();
@@ -287,19 +307,19 @@ function mpDo(e, fn) {
 
 /* ---- the parts as a set ---- */
 /** A part of the node by id (or undefined). */
-const mpPart = (c, id) => (c.parts || []).find(p => p.id === id);
+export const mpPart = (c, id) => (c.parts || []).find(p => p.id === id);
 /** The name of a part for messages. */
-const mpName = (c, id) => {
+export const mpName = (c, id) => {
   const p = mpPart(c, id);
   return p ? `${mpKind(p).s} ${(PSYS[p.prm.sys] || PSYS.hvs).n}` : '?';
 };
 /** The link that holds a port { part, port }, or undefined. */
-const mpLinkOf = (c, ref) =>
+export const mpLinkOf = (c, ref) =>
   (c.links || []).find(
     l => (l.a.part === ref.part && l.a.port === ref.port) || (l.b.part === ref.part && l.b.port === ref.port)
   );
 /** The ids of the parts connected to the part id through links (with it), for «select connected». */
-function mpGroup(c, id) {
+export function mpGroup(c, id) {
   const s = new Set([id]);
   let grow = true;
   while (grow) {
@@ -316,7 +336,7 @@ function mpGroup(c, id) {
   return [...s];
 }
 /** Drops the links whose ports no longer meet (distance over tol, mm) or whose part is gone; returns the messages about the torn ones. */
-function mpFixLinks(c, tol = 2) {
+export function mpFixLinks(c, tol = 2) {
   const msgs = [];
   c.links = (c.links || []).filter(l => {
     const pa = mpPortPos(c, l.a),
@@ -329,7 +349,7 @@ function mpFixLinks(c, tol = 2) {
   return msgs;
 }
 /** Applies a map { pt (point → point), vec (vector → vector) } to a part: its place, its frame and its own points (pipes, the wall place of a tank). */
-function mpXf(pt, f) {
+export function mpXf(pt, f) {
   pt.p = mpR3(f.pt(pt.p));
   pt.r = pt.r.map(v => mpR6(f.vec(v)));
   if (pt.prm.pts) {
@@ -348,13 +368,13 @@ function mpXf(pt, f) {
 /** The parts of the node by the ids (the missing ones dropped). */
 const sel = (c, ids) => (ids || []).map(id => mpPart(c, id)).filter(Boolean);
 /** Moves the parts ids by the vector d (mm); the links to the parts left behind are cut. Returns messages. */
-function mpMove(c, ids, d) {
+export function mpMove(c, ids, d) {
   const f = { pt: p => [p[0] + d[0], p[1] + d[1], p[2] + d[2]], vec: v => v };
   for (const pt of sel(c, ids)) mpXf(pt, f);
   return mpFixLinks(c);
 }
 /** Copies the parts ids (with the links between them) shifted by d; returns the new ids. */
-function mpCopy(c, ids, d) {
+export function mpCopy(c, ids, d) {
   const map = new Map(),
     out = [];
   for (const pt of sel(c, ids)) {
@@ -378,7 +398,7 @@ function mpCentre(c, ids) {
   return [0, 1, 2].map(i => (Math.min(...ps.map(p => p[i])) + Math.max(...ps.map(p => p[i]))) / 2);
 }
 /** Rotates the parts ids about the axis (a unit vector) through the point pivot (the centre of the selection by default) by deg degrees; cuts the torn links. */
-function mpRotate(c, ids, axis, deg, pivot) {
+export function mpRotate(c, ids, axis, deg, pivot) {
   const P = pivot || mpCentre(c, ids),
     a = deg * D2R;
   const f = { pt: p => mfRotP(p, P, axis, a), vec: v => mfRotP(v, [0, 0, 0], axis, a) };
@@ -386,7 +406,7 @@ function mpRotate(c, ids, axis, deg, pivot) {
   return mpFixLinks(c);
 }
 /** Mirrors the parts ids (all when empty) about the plane x = the centre of the selection (left ↔ right of the node). */
-function mpMirror(c, ids) {
+export function mpMirror(c, ids) {
   const list = ids && ids.length ? ids : c.parts.map(p => p.id);
   const x0 = mpCentre(c, list)[0];
   const f = { pt: p => [2 * x0 - p[0], p[1], p[2]], vec: v => [-v[0], v[1], v[2]] };
@@ -397,13 +417,13 @@ function mpMirror(c, ids) {
   return mpFixLinks(c);
 }
 /** Deletes the parts ids and their links; the neighbours stay where they are. */
-function mpDelete(c, ids) {
+export function mpDelete(c, ids) {
   const s = new Set(ids);
   c.parts = c.parts.filter(p => !s.has(p.id));
   c.links = (c.links || []).filter(l => !s.has(l.a.part) && !s.has(l.b.part));
 }
 /** Cuts the link at the port ref { part, port }; returns true when there was one. */
-function mpDisconnect(c, ref) {
+export function mpDisconnect(c, ref) {
   const l = mpLinkOf(c, ref),
     n = (c.links || []).length;
   c.links = (c.links || []).filter(x => x !== l);
@@ -413,7 +433,7 @@ function mpDisconnect(c, ref) {
  * Joins the port A (of a part that moves) to the port B: the part A turns so that the ports meet head to head (coaxial, facing each other) and moves; its other
  * links are cut when they no longer hold. Returns { ok, msgs } (ok false with the reason in msgs when the ports are busy or on one part).
  */
-function mpConnect(c, A, B) {
+export function mpConnect(c, A, B) {
   const pa = mpPart(c, A.part),
     pb = mpPart(c, B.part);
   if (!pa || !pb || pa === pb) return { ok: false, msgs: ['Соединяются порты двух разных деталей'] };
@@ -452,7 +472,7 @@ function mpConnect(c, A, B) {
  * Puts a new part of the kind joined to the free port ref: the part takes the system (and the thread) of the port and meets it with its port number
  * portIdx (Tab in the editor takes the next one). Returns the part (or null when the target is busy).
  */
-function mpInsertAt(c, kind, ref, portIdx, prm) {
+export function mpInsertAt(c, kind, ref, portIdx, prm) {
   const tp = mpPart(c, ref.part);
   if (!tp || mpLinkOf(c, ref)) return null;
   const tq = mpPorts(tp).find(q => q.id === ref.port);
@@ -469,7 +489,7 @@ function mpInsertAt(c, kind, ref, portIdx, prm) {
   return pt;
 }
 /** Puts a new part of the kind at a point (free in space) with the frame r; returns it. */
-function mpInsertFree(c, kind, p, r, prm, sys) {
+export function mpInsertFree(c, kind, p, r, prm, sys) {
   const pt = mpNew(kind, { p, r, prm, sys });
   c.parts.push(pt);
   return pt;
@@ -478,7 +498,7 @@ function mpInsertFree(c, kind, p, r, prm, sys) {
  * A pipe by the points pts (orthogonal runs): a part «pipe» of the Ø d in the system sys; its ends are joined to the ports a / b (refs, or null) when they are
  * free and meet the ends. Returns the part.
  */
-function mpAddPipe(c, pts, sys, d, a, b) {
+export function mpAddPipe(c, pts, sys, d, a, b) {
   const pt = mpNew('pipe', { sys, d, pts: pts.map(mpR3) });
   c.parts.push(pt);
   for (const [ref, id] of [

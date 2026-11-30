@@ -1,3 +1,15 @@
+import { kw } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { drawEnt, drawTextW, pathPoly, seg } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { openViews } from './views.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { closedSegs } from '../../core/entity-geometry.js';
+import { C, DS, TAU, TFONT, ctx } from '../../core/env.js';
+import { P, add, dot, fmt, mul, nrm, sub } from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/views/view3-entities
  *
@@ -14,13 +26,13 @@
 
 
 /* ---------- engineering view entities: horizontal / complex section, 3D box ---------- */
-const V3K = {
+export const V3K = {
   h: 'Горизонтальный разрез',
   c: 'Сложный разрез',
   box: '3D-вид в кубе сечения',
   sb: '3D-вид с секущим кубом'
 };
-function v3rect(e) {
+export function v3rect(e) {
   const x0 = Math.min(e.a.x, e.b.x),
     x1 = Math.max(e.a.x, e.b.x),
     y0 = Math.min(e.a.y, e.b.y),

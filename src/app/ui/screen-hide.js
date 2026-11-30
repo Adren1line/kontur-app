@@ -1,3 +1,16 @@
+import { selEnts } from '../blocks/commands/commands.js';
+import { defineTools } from '../blocks/commands/tools.js';
+import { log } from '../blocks/uikit/messages.js';
+import { selChanged } from '../blocks/view2d/picking.js';
+import { renderHooks } from '../blocks/view2d/render.js';
+import { zoomToEnts } from '../blocks/view2d/viewport.js';
+import { camTo } from '../blocks/view3d/build.js';
+import { V3, is3D, sceneState } from '../blocks/view3d/scene.js';
+import { S, hideAdd, hideCounts, hideDimOthers, hideReset, hideState, uiHooks } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { afterChange } from '../core/history.js';
+import { selSet } from '../core/model-api.js';
+
 /**
  * ui/screen-hide.js
  *
@@ -123,7 +136,7 @@ defineTools({
 });
 
 /** Plaque «Скрыто: N» over the field; a click returns everything. Called once by app/boot.js. */
-function initScreenHide() {
+export function initScreenHide() {
   const stage = $('#stage');
   if (stage && !$('#hideBadge')) {
     const b = document.createElement('button');

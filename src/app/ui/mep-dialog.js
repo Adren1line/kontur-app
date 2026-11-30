@@ -1,3 +1,49 @@
+import { ceilSet } from '../blocks/building/doc-api.js';
+import { defineTools } from '../blocks/commands/tools.js';
+import { elecGroupsSet, elecReserveSet } from '../blocks/electrical/elec-api.js';
+import { renderPanelTab } from '../blocks/electrical/panel.js';
+import { isLV } from '../blocks/electrical/power-supplies.js';
+import {
+  ventCurSet,
+  ventFlexMaxSet,
+  ventOffDel,
+  ventOffPut,
+  ventOffSet,
+  ventSystemsPush,
+  ventSystemsSplice,
+  ventVmaxSet,
+} from '../blocks/hvac/vent-api.js';
+import { renderCollTab } from '../blocks/plumbing/manifold-ed.js';
+import {
+  BREAKERS,
+  CABLES,
+  CABLE_MAXA,
+  DEVK,
+  GPAL,
+  VKCOL,
+  VKINDS,
+  brkA,
+  cableMm,
+  ductLen,
+  ductVel,
+  ensureGroup,
+  methodZ,
+  secTxt,
+  wireLen,
+} from '../blocks/routing/engineering-data.js';
+import { esc, escNum } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { selChanged } from '../blocks/view2d/picking.js';
+import { safeCol } from '../core/doc-sanitize.js';
+import { S } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { fmt } from '../core/geom.js';
+import { changed, pushUndo } from '../core/history.js';
+import { selSet } from '../core/model-api.js';
+import { query } from '../core/query.js';
+import { openWT } from './wall-types-dialog.js';
+
 /**
  * ui/mep-dialog.js
  *
@@ -48,13 +94,13 @@ function mepWindow() {
   });
 }
 /** Opens the engineering window on the tab `t` (the last tab when omitted). */
-function openMEP(t) {
+export function openMEP(t) {
   if (t) mepTab = t;
   mepWindow();
   $('#mepdlg').hidden = false;
   renderMEP();
 }
-function groupStats() {
+export function groupStats() {
   const st = new Map();
   const g = n => {
     if (!st.has(n)) st.set(n, { P: 0, n: 0, L: 0, ids: [] });
@@ -91,7 +137,7 @@ function groupCheck(gr, s) {
   return out;
 }
 /** Redraws the active tab of the engineering window. */
-function renderMEP() {
+export function renderMEP() {
   mepWindow();
   document.querySelectorAll('#mepdlg [data-wtab]').forEach(b => {
     const on = b.dataset.wtab === mepTab;
@@ -309,7 +355,7 @@ defineTools({
 });
 
 /** Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open). Called once by app/boot.js. */
-function initMepDialog() {
+export function initMepDialog() {
   $('#bWT').onclick = () => openWT();
   $('#bMEP').onclick = () => openMEP();
 }

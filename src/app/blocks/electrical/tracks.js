@@ -1,3 +1,21 @@
+import { offsetPolyline } from '../building/slabs/railings.js';
+import { byId } from '../building/walls/walls.js';
+import { defineTools } from '../commands/tools.js';
+import { ceilAt, ceilKindAt } from './lights.js';
+import { esc } from '../uikit/dom.js';
+import { cR, xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, ensureLayer, view } from '../../core/document.js';
+import { C, D2R, TAU, ctx } from '../../core/env.js';
+import { P, add, clamp, dist, dot, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+import { sanLoft, seRing } from '../../core/loft.js';
+import { MB } from '../../core/mesh.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/electrical/tracks
  *
@@ -20,7 +38,7 @@
 /* трековое освещение: встроенный / накладной / подвесной шинопровод, магнитный 48 В или однофазный 230 В.
    Раскрой хлыстов 3 м / 2 м (/1 м) с минимальным расходом, соединители прямые/угловые/гибкие, заглушки, ввод питания, блоки питания.
    Модули — отдельные элементы с положением вдоль трека. */
-var TRK = {
+export var TRK = {
   mag48: {
     n: 'Магнитный 48 В',
     W: { recessed: 30, surface: 20, susp: 20 },
@@ -41,7 +59,7 @@ var TRK = {
   }
 };
 var TRM = { recessed: 'встроенный в потолок', surface: 'накладной', susp: 'подвесной на тросах' };
-var TMK = {
+export var TMK = {
   spot: { n: 'Спот поворотный', pw: 10, L: 70 },
   spot2: { n: 'Спот двойной', pw: 20, L: 140 },
   lin: { n: 'Линейный модуль', pw: 12, L: 224 },
@@ -50,7 +68,7 @@ var TMK = {
   wash: { n: 'Диффузный (опал)', pw: 20, L: 448 },
   pend: { n: 'Подвес на трек', pw: 8, L: 70 }
 };
-function trackPath(e) {
+export function trackPath(e) {
   const P_ = e.pts;
   const segs = [];
   let acc = 0;
@@ -73,7 +91,7 @@ function trackAt(e, t) {
   const s = T.segs[T.segs.length - 1];
   return { p: s.b, u: nrm(sub(s.b, s.a)), seg: s };
 }
-function trackZ(e) {
+export function trackZ(e) {
   if (e.z != null && e.z !== '') return +e.z;
   const T = trackPath(e);
   const m = T.segs.length
@@ -81,7 +99,7 @@ function trackZ(e) {
     : e.pts[0];
   return ceilAt(m);
 }
-function trackMods(e) {
+export function trackMods(e) {
   return S.ents.filter(m => m.type === 'tmod' && m.track === e.id);
 }
 // cutting: whole sticks first, remainders packed best-fit into 2 м / 3 м (and 1 м if allowed)
@@ -164,7 +182,7 @@ function trackCut(e) {
   }
   return { L: T.L, bins, buy, total, waste, straight, corner, flex, caps, feed: 1, pw, drivers, segPieces };
 }
-function trackChecks(e) {
+export function trackChecks(e) {
   const out = [];
   const C = trackCut(e);
   const mods = trackMods(e).sort((a, b) => a.t - b.t);
@@ -502,7 +520,7 @@ function mkTrack() {
   };
 }
 /* track modules */
-function tmodPos(m) {
+export function tmodPos(m) {
   const tr = byId(m.track);
   if (!tr) return null;
   return { tr, ...trackAt(tr, m.t || 0) };

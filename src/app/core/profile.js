@@ -17,23 +17,23 @@ const SRC = {
   def: () => null
 };
 /** Registers the source of the models (called by the library of models when it loads). */
-function profileSource(o) {
+export function profileSource(o) {
   Object.assign(SRC, o);
 }
 /** Id of the default profile model of a brand (e.g. 'tece-9000000') or null. */
-function profileId(brand = 'TECE') {
+export function profileId(brand = 'TECE') {
   return SRC.def('profile', brand);
 }
 /** Id of the default connecting angle model of a brand (e.g. 'tece-9010002') or null. */
-function angleId(brand = 'TECE') {
+export function angleId(brand = 'TECE') {
   return SRC.def('bracket', brand);
 }
 /** Database record of a profile or fitting model (article, name, section size, inertia …) or null. */
-function profileInfo(id) {
+export function profileInfo(id) {
   return (id && SRC.info(id)) || null;
 }
 /** True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started). */
-function profileReady(id) {
+export function profileReady(id) {
   return !!id && SRC.ready(id);
 }
 /**
@@ -41,7 +41,7 @@ function profileReady(id) {
  * along v, an equivalent wall (area / perimeter-free estimate is not used: the real area gives the mass), inertia about the
  * two axes (mm⁴), section moduli (mm³), mass per metre (kg). null when the model has no section.
  */
-function profileProps(id) {
+export function profileProps(id) {
   const p = (profileInfo(id) || {}).profile;
   if (!p) return null;
   return {
@@ -60,7 +60,7 @@ function profileProps(id) {
  * the bar runs from s0 to s1; both ends are closed with the cap of the model. Returns false while the model is not loaded
  * (the caller draws the procedural stand-in and the load is started) — true when the profile is built.
  */
-function profileExtrude(mb, id, map, s0, s1) {
+export function profileExtrude(mb, id, map, s0, s1) {
   const m = id && SRC.model(id);
   const pr = m && m.profile;
   if (!pr) return false;
@@ -132,7 +132,7 @@ function angleSeat(m) {
  * of the angle stays outside both profiles, its lugs go through the faces into the corner grooves of A and B. Returns false
  * while the model is not loaded.
  */
-function profileAngle(mb, id, P, ey, ez) {
+export function profileAngle(mb, id, P, ey, ez) {
   const m = id && SRC.model(id);
   const c = angleSeat(m);
   if (!c) return false;
@@ -165,7 +165,7 @@ function profileBars(pieces, stock = 4500) {
  * (the quantity is counted over all the pieces of the table, see profileRowPut) and the connecting angles (pieces).
  * lens — lengths of the pieces (mm), angles — number of the connecting angles.
  */
-function profileSpecRows(lens, angles) {
+export function profileSpecRows(lens, angles) {
   const p = profileInfo(profileId()),
     a = profileInfo(angleId());
   const stock = ((p || {}).profile || {}).len || 4500;
@@ -184,7 +184,7 @@ function profileSpecRows(lens, angles) {
  * Puts one row of profileSpecRows (or an ordinary [key, name, q, unit] row) through put(section, key, {name, u}, f); the rows with
  * pieces accumulate them, and their quantity is the number of stock bars of the cutting plan over all the pieces.
  */
-function profileRowPut(put, section, [k, n, q, u, x], id) {
+export function profileRowPut(put, section, [k, n, q, u, x], id) {
   put(section, k, { name: n, u: u || 'шт' }, r => {
     if (x && x.pcs) {
       r.pcs = (r.pcs || []).concat(x.pcs);

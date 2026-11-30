@@ -1,3 +1,5 @@
+import { cadUnescape, un1251 } from './cad-doc.js';
+
 /**
  * io/dxf-read.js
  *
@@ -8,7 +10,7 @@
 
 
 /** Bytes of a DXF file → text, decoded by its version and code page. */
-function dxfDecode(bytes) {
+export function dxfDecode(bytes) {
   const u = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
   const head = String.fromCharCode(...u.subarray(0, Math.min(u.length, 20000)));
   const ver = (head.match(/\$ACADVER\s*\r?\n\s*1\s*\r?\n\s*(AC\d{4})/) || [])[1] || '';
@@ -30,7 +32,7 @@ function dxfDecode(bytes) {
 }
 
 /** Unit factor to mm from $INSUNITS. */
-const INSUNITS_MM = {
+export const INSUNITS_MM = {
   1: 25.4,
   2: 304.8,
   4: 1,
@@ -44,7 +46,7 @@ const INSUNITS_MM = {
 };
 
 /** Parses DXF text → { ver, units, layers: Map, blocks: Map(name → {base, ents}), ents: [xe] }. */
-function readDXF(text) {
+export function readDXF(text) {
   const L = text.split(/\r?\n/);
   const G = [];
   for (let i = 0; i + 1 < L.length; i += 2) {
@@ -409,7 +411,7 @@ function dxfHatch(g) {
   return { t: 'HATCH', solid, loops };
 }
 /** Points of a bulge arc between a and b (end excluded), appended to out. */
-function arcFromBulge(a, b, bu, out, step = Math.PI / 24) {
+export function arcFromBulge(a, b, bu, out, step = Math.PI / 24) {
   const th = 4 * Math.atan(bu),
     ch = Math.hypot(b[0] - a[0], b[1] - a[1]);
   if (ch < 1e-9 || Math.abs(bu) < 1e-9) return out;

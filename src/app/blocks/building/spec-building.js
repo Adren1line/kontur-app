@@ -1,3 +1,18 @@
+import { BRK } from './build-catalog.js';
+import { aluSpec } from './openings/curtain-walls.js';
+import { SEAL_T, sealCalc } from './openings/door-drawings.js';
+import { CLOSER_T, HANDLE_SER } from './openings/door-hw.js';
+import { DCOL, GLASS_T, HANDLE_T, HINGE_T, LOCK_T, STOP_T, doorModel, leafSize } from './openings/doors.js';
+import { opArea } from './openings/openings.js';
+import { SASH_T, SILL_M, SLOPE_T, winModel } from './openings/windows.js';
+import { getProf } from './walls/profiles.js';
+import { arcOf } from './walls/wall-arc.js';
+import { cornerFinishQty } from './walls/wall-corners.js';
+import { KN, MATS, SHEETS, computeType, isKnauf, typeOf } from './walls/wall-types.js';
+import { gklWall, hosted, joinsAll } from './walls/walls.js';
+import { specSection } from '../spec/spec.js';
+import { dist, fmt } from '../../core/geom.js';
+
 /**
  * blocks/building/spec-building.js
  *
@@ -25,7 +40,7 @@
 
 
 /** Type, computed type, length (mm) and net area (m², without the openings) of a wall; shared with the finishes table. */
-function wallSpecArea(e) {
+export function wallSpecArea(e) {
   const ty = typeOf(e),
     ct = computeType(ty),
     L = arcOf(e) ? arcOf(e).L : dist(e.a, e.b),

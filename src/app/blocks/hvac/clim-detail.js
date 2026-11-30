@@ -1,3 +1,8 @@
+import { ACD, acCap, acDim, acOutF } from './air-conditioners.js';
+import { hvDim } from './air-units.js';
+import { climCtl, climPorts, fcCircuits } from './clim-ports.js';
+import { sysOf } from '../routing/engineering-data.js';
+
 /**
  * blocks/hvac/clim-detail
  *
@@ -114,7 +119,7 @@ function fcPiping(e, mb) {
   }
 }
 /** Details of an indoor machine (air conditioner or fan coil) in the local frame helpers of acBuild: `box(x0,y0,z0,x1,y1,z1,col)`, `L_(x,y,z)`. */
-function acDetail(e, mb, box, L_, z) {
+export function acDetail(e, mb, box, L_, z) {
   const [w, d, h] = acDim(e);
   const fc = e.fc === 'water';
   const y0 = e.kind === 'cassette' ? -w / 2 + d / 2 : 0,
@@ -175,7 +180,7 @@ function acDetail(e, mb, box, L_, z) {
   stubs(e, mb, false);
 }
 /** Details of the outdoor unit: grille wires, service valves with caps, the terminal cover. Called with the local frame of the unit `ob(x0,y0,z0,x1,y1,z1,col)`. */
-function acOutDetail(e, mb, ob) {
+export function acOutDetail(e, mb, ob) {
   const cap = acCap(e);
   const [ow, od, oh] = ACD.out[cap];
   const OZ = acOutF(e).z;
@@ -197,7 +202,7 @@ function acOutDetail(e, mb, ob) {
   stubs(e, mb, true);
 }
 /** Details of an air handling unit in its local frame (x along the length, the service side at y = −W/2): panels, handles, locks, hinges, marks of the flows, board, sensor, condensate. */
-function ahuDetail(e, mb, SP) {
+export function ahuDetail(e, mb, SP) {
   const [L, W, H] = hvDim(e);
   const sv = -W / 2;
   mb.tag('Панели обслуживания: ручки');

@@ -1,3 +1,6 @@
+import { esc } from '../uikit/dom.js';
+import { pushUndo } from '../../core/history.js';
+
 /**
  * blocks/furniture/parts-editor
  *
@@ -48,7 +51,7 @@ const nid = parts => Math.max(PID++, ...parts.map(p => +p.id || 0)) + 1;
 const r1 = v => Math.round(v * 10) / 10;
 
 /** Opening of a door part: hinges left / right, a flap up / down, or fixed (a blind panel). */
-const PART_OPEN = {
+export const PART_OPEN = {
   L: 'петли слева',
   R: 'петли справа',
   T: 'откидная вверх',
@@ -134,7 +137,7 @@ function partPreset(k, U, parts = []) {
   }
 }
 /** A plain carcass: two sides, bottom, top (or two rails for a base unit under a worktop), back, plinth. */
-function partCarcass(U, base) {
+export function partCarcass(U, base) {
   const out = [];
   const add = (k, extra) => {
     const p = partPreset(k, U, out);
@@ -182,7 +185,7 @@ function drawerPanels(p, t = 16) {
   ];
 }
 /** The parts of a module as parts of the drawings (sizes, material, edge, box relative to zBase). */
-function partsToCut(parts, zBase = 0, grpOf, all = false) {
+export function partsToCut(parts, zBase = 0, grpOf, all = false) {
   const out = [];
   for (const p0 of parts || []) {
     if (p0.k === 'drawer') {
@@ -212,7 +215,7 @@ function partsToCut(parts, zBase = 0, grpOf, all = false) {
   return out;
 }
 /** Generated parts of a carcass (with boxes) as own parts to edit. */
-function partsFromCut(list) {
+export function partsFromCut(list) {
   const kOf = n =>
     /Боковин|Стойка/.test(n)
       ? 'side'
@@ -255,7 +258,7 @@ function partsFromCut(list) {
   return out;
 }
 /** Colour of a part in 3D and on the elevation. */
-function partCol(p, c) {
+export function partCol(p, c) {
   if (p.col) return p.col;
   return {
     ldsp: c.ccol || c.col || '#f2f2f0',
@@ -270,7 +273,7 @@ function partCol(p, c) {
   }[p.mat];
 }
 /** Draws the parts with B(x0,y0,z0,x1,y1,z1,col,op) of the module. */
-function partsMesh(mb, parts, c, B) {
+export function partsMesh(mb, parts, c, B) {
   for (const p0 of parts || []) {
     if (p0.k === 'drawer') {
       partsMesh(mb, drawerPanels(p0), c, B);
@@ -289,7 +292,7 @@ function partsMesh(mb, parts, c, B) {
  * The editor: a list of parts with their sizes, buttons to add parts of each kind.
  * el — container; get() — the parts array (edited in place); U — the module frame; done() — after every change.
  */
-function partsEditor(el, get, U, done, title = 'Детали модуля') {
+export function partsEditor(el, get, U, done, title = 'Детали модуля') {
   const parts = get();
   const num = (i, k, v) =>
     `<input type="number" data-pe="${i}:${k}" value="${Math.round(v * 10) / 10}" style="width:62px" aria-label="${k}">`;

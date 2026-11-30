@@ -1,3 +1,5 @@
+import { TAU } from '../../../core/env.js';
+
 /**
  * blocks/building/structure/steel-profiles.js
  *
@@ -9,7 +11,7 @@
 
 
 /** Families. Size rows: rolled I/channel [h, b, tw, tf, kg/m]; tubes are parsed from the size name. */
-const STEEL = {
+export const STEEL = {
   ik: {
     n: 'Двутавр колонный (К)',
     std: 'ГОСТ Р 57837-2017',
@@ -99,13 +101,13 @@ const STEEL = {
   }
 };
 const ST_RHO = 7.85e-3; // kg per mm² per metre
-const sizesOf = fam => {
+export const sizesOf = fam => {
   const F = STEEL[fam] || STEEL.ik;
   const s = F.sizes || STEEL.ch.sizes;
   return Array.isArray(s) ? s : Object.keys(s);
 };
 /** Section of a steel profile: { outer, inner (hollow sections), b, h, kgm, perim (painted perimeter, mm), name }. */
-function steelSection(fam, size) {
+export function steelSection(fam, size) {
   const F = STEEL[fam] || STEEL.ik;
   if (!sizesOf(fam).includes(size)) size = sizesOf(fam)[Math.min(2, sizesOf(fam).length - 1)];
   const name = F.kind === 'C2' ? `2[${size}` : F.kind === 'CHS' ? `Ø${size}` : F.kind === 'RHS' ? `□${size}` : size;
@@ -256,15 +258,15 @@ function rect(x, y) {
   ];
 }
 /** Fire protection of steel. */
-const STFIRE = {
+export const STFIRE = {
   none: { n: 'Без огнезащиты' },
   paint: { n: 'Огнезащитная краска (R 45–R 90)' },
   gkl: { n: 'Облицовка ГКЛО 2×12,5 на профиле (R 60–R 120)', off: 40 },
   conc: { n: 'Обетонирование 50 мм по сетке (R 120)', off: 50 }
 };
 /** Masonry columns: sizes in bricks (250×120×65 + 10 mm joints). */
-const BRICK_COL = ['380×380', '380×510', '510×510', '510×640', '640×640'];
+export const BRICK_COL = ['380×380', '380×510', '510×510', '510×640', '640×640'];
 /** Glued laminated timber (ГОСТ 33080-2014 sizes in common use). */
-const GLULAM_COL = ['140×140', '160×160', '185×185', '200×200', '240×240'];
-const GLULAM_BEAM = ['100×200', '140×240', '140×280', '160×320', '185×360', '200×400', '240×480'];
+export const GLULAM_COL = ['140×140', '160×160', '185×185', '200×200', '240×240'];
+export const GLULAM_BEAM = ['100×200', '140×240', '140×280', '160×320', '185×360', '200×400', '240×480'];
 

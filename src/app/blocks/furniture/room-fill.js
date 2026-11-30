@@ -1,3 +1,18 @@
+import { floorLayersOf, roomAt } from '../building/slabs/floors.js';
+import { getProf } from '../building/walls/profiles.js';
+import { opInfo, wallInfo } from '../building/walls/walls.js';
+import { kw } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { FINM } from '../finishes/finishing.js';
+import { TRIMK } from '../finishes/trims.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt } from '../view2d/render.js';
+import { S, ensureLayer, uiHooks } from '../../core/document.js';
+import { add, dist, dot, inPoly, mul, nrm, polyArea, polyCentroid, sub } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { entsPush, newId } from '../../core/model-api.js';
+import { query, queryAny } from '../../core/query.js';
+
 /**
  * blocks/furniture/room-fill
  *

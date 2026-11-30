@@ -1,3 +1,13 @@
+import { byId } from '../building/walls/walls.js';
+import { addEntNoUndo } from '../drafting/modify.js';
+import { keyName } from './devices.js';
+import { isLight, lightKeyOf } from './wiring.js';
+import { CABLES, groupOf, methodZ, plen } from '../routing/engineering-data.js';
+import { log } from '../uikit/messages.js';
+import { S, ensureLayer, visible } from '../../core/document.js';
+import { P, add, dist, dot, mul, nrm, segPt, sub } from '../../core/geom.js';
+import { entsSet } from '../../core/model-api.js';
+
 /**
  * blocks/electrical/auto-wiring
  *
@@ -15,7 +25,7 @@
 
 /* провод к светильнику при назначении клавиши (с объединением в дерево той же клавиши)
          и пересечения коммуникаций: трубы — обводы, кабели — огибают (подъём / опуск) */
-function segX2(a, b, c, d) {
+export function segX2(a, b, c, d) {
   const r = sub(b, a),
     s = sub(d, c);
   const den = r.x * s.y - r.y * s.x;
@@ -43,7 +53,7 @@ function wireCrossCount(pts, skip) {
   return n;
 }
 /* attach light l to the switched line of its key: nearest point of the key's existing tree (switch, lights, any point on their wires) */
-function autoKeyWire(l, quiet) {
+export function autoKeyWire(l, quiet) {
   if (!l || !isLight(l) || S.elec.autoKeyWire === false || !l.swk) return null;
   const [ds, key] = String(l.swk).split('|');
   const sw = byId(+ds);
@@ -158,7 +168,7 @@ function autoKeyWire(l, quiet) {
     );
   return w;
 }
-function unKeyWire(l) {
+export function unKeyWire(l) {
   const old = S.ents.filter(w => w.type === 'wire' && w.auto && w.sw && (w.from === l.id || w.to === l.id));
   if (!old.length) return;
   const orph = [];

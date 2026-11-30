@@ -1,3 +1,8 @@
+import { clampStep, insTh } from './pipe-network.js';
+import { pipeZ, pkind } from './pipes.js';
+import { S, documentState, visible } from '../../core/document.js';
+import { P, dist } from '../../core/geom.js';
+
 /**
  * blocks/plumbing/pipe-bundles
  *
@@ -84,7 +89,7 @@ function pipeBundles() {
   return out;
 }
 /** The modules of a pipe: [{p:[x,y,z], u, n, wL, wR, r, down}] and the covered stretches of its segments. */
-function pipeModuleClips(e) {
+export function pipeModuleClips(e) {
   const mods = [],
     cover = [];
   for (const B of pipeBundles()) {
@@ -117,7 +122,7 @@ function pipeModuleClips(e) {
   return { mods, cover };
 }
 /** True when a clamp point of the pipe lies on a stretch held by modular clips. */
-function clampCovered(cover, c) {
+export function clampCovered(cover, c) {
   for (const cv of cover) {
     const s = cv.toS({ x: c[0], y: c[1] });
     const L = dist(cv.a, cv.b),
@@ -128,7 +133,7 @@ function clampCovered(cover, c) {
   return false;
 }
 /** Modular clips of a pipe in 3D: a base block per pipe (blocks of a bundle touch and lock), a clip around the pipe. */
-function drawModuleClips(mb, e) {
+export function drawModuleClips(mb, e) {
   const { mods } = pipeModuleClips(e);
   if (!mods.length) return;
   mb.tag('Клипсы модульные (сцепляемые)');
@@ -166,7 +171,7 @@ function drawModuleClips(mb, e) {
  * - the row is filled outwards: a taken place goes to the next one.
  * Returns the number of moved pieces. Supply and heating only, horizontal pieces only.
  */
-function bundleSnap(e) {
+export function bundleSnap(e) {
   if (!e || e.type !== 'pipe' || pkind(e) === 'sewer' || !e.pts || e.pts.length < 2) return 0;
   const Dn = e.d + 2 * insTh(e);
   const zs = pipeZ(e);
@@ -299,7 +304,7 @@ function bundleSnap(e) {
   return moved;
 }
 /** After a move / copy / paste: the moved or new pipes join the rows next to them (one by one, so they stack). */
-function snapPipes(list) {
+export function snapPipes(list) {
   let n = 0;
   for (const e of list) if (e && e.type === 'pipe') n += bundleSnap(e) ? 1 : 0;
   return n;

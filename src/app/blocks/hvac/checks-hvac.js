@@ -1,3 +1,20 @@
+import { checkRule } from '../checks/validation.js';
+import { avIssues } from './air-calc.js';
+import { acChecks } from './air-conditioners.js';
+import {
+  ductPath3,
+  ductPath3raw,
+  ductTransitions,
+  flexChecks,
+  hvChecks,
+  trLabel,
+  trName,
+} from './air-units.js';
+import { ductBadTurns, ductLib } from './duct-fittings.js';
+import { hvacClashIssues, hvacClashes } from './hvac-clash.js';
+import { S, visible } from '../../core/document.js';
+import { P } from '../../core/geom.js';
+
 /**
  * blocks/hvac/checks-hvac
  *

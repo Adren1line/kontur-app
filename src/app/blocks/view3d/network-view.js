@@ -1,3 +1,19 @@
+import { isRC } from '../building/walls/wall-types.js';
+import { byId, wallInfo } from '../building/walls/walls.js';
+import { issuesFresh, issuesNow, validateSoon } from '../checks/validation.js';
+import { defineTools } from '../commands/tools.js';
+import { drawArrayPreview } from '../drafting/modify.js';
+import { wireTopo } from '../electrical/wiring.js';
+import { log } from '../uikit/messages.js';
+import { dirty, hexA, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { sync3D } from './build.js';
+import { V3, req3 } from './scene.js';
+import { S, hideState } from '../../core/document.js';
+import { $, TAU, TFONT, ctx } from '../../core/env.js';
+import { NV, XT } from '../../core/xt.js';
+import { renderWS } from '../../ui/side-panel.js';
+
 /**
  * view3d/network-view.js
  *
@@ -23,15 +39,15 @@ function netKey(e) {
   if (!X || !X.net) return null;
   return typeof X.net === 'function' ? X.net(e) : X.net;
 }
-const isNetEnt = e => e.type === 'fix' || netKey(e) != null;
-function netShown(e) {
+export const isNetEnt = e => e.type === 'fix' || netKey(e) != null;
+export function netShown(e) {
   if (!NV.on) return true;
   if (e.type === 'fix') return true;
   const k = netKey(e);
   return k == null ? true : !!NV.f[k];
 }
 let ghostM = null;
-function ghostMat() {
+export function ghostMat() {
   if (!ghostM) {
     ghostM = new THREE.MeshStandardMaterial({
       color: 0x8b939d,
@@ -43,7 +59,7 @@ function ghostMat() {
   }
   return ghostM;
 }
-function setNV(on) {
+export function setNV(on) {
   NV.on = on;
   $('#bNV').classList.toggle('on', on);
   renderWS();
@@ -53,7 +69,7 @@ function setNV(on) {
   dirty();
   log(on ? 'Вид инженерных сетей: архитектура приглушена, фильтр систем — в панели раздела' : 'Вид сетей выключен');
 }
-function applyClip() {
+export function applyClip() {
   if (!V3.inited) return;
   const e = S.x.clip != null ? byId(S.x.clip) : null;
   if (!e || e.type !== 'sect') {
@@ -66,11 +82,11 @@ function applyClip() {
   req3();
 }
 /** Fill setting of the section caps of the clipped 3D view ('' = by the rule of the view, 'black', 'mat'). */
-function clipFill() {
+export function clipFill() {
   const e = S.x.clip != null ? byId(S.x.clip) : null;
   return (e && e.capFill) || '';
 }
-function xHatch(vis) {
+export function xHatch(vis) {
   for (const w of vis)
     if (w.type === 'wall' && (w.bearing || isRC(w))) {
       ctx.save();
@@ -93,10 +109,10 @@ function xHatch(vis) {
     }
 }
 /** Mutable state of this module that other modules read or change. */
-const networkViewState = {
+export const networkViewState = {
   showIss: true
 };
-function xRenderOverlay() {
+export function xRenderOverlay() {
   drawArrayPreview();
   if (netShown({ type: 'wire', cable: '' })) {
     const T = wireTopo();

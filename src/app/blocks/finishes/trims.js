@@ -1,3 +1,23 @@
+import { PK, getProf, profOpts } from '../building/walls/profiles.js';
+import { byId, joinsAll, wallInfo } from '../building/walls/walls.js';
+import { startCmd } from '../commands/commands.js';
+import { defineTools } from '../commands/tools.js';
+import { facePath, faceSamples, finAt } from './finish-path.js';
+import { plen } from '../routing/engineering-data.js';
+import { xGroups } from '../uikit/forms.js';
+import { log } from '../uikit/messages.js';
+import { offsetLine, pathPoly } from '../view2d/render.js';
+import { w2s } from '../view2d/viewport.js';
+import { sweepProfile } from '../view3d/build.js';
+import { meshGroup } from '../view3d/scene.js';
+import { S, documentState, ensureLayer, view, visible } from '../../core/document.js';
+import { TFONT, ctx } from '../../core/env.js';
+import { ang, dist, fmt, mid, segPt, sub } from '../../core/geom.js';
+import { addEnt, changed, pushUndo } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { entsSplice, newId, selDel } from '../../core/model-api.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/finishes/trims
  *
@@ -19,7 +39,7 @@
 
 
 /* ---------- transition elements: plinths, shadow gaps, cornices ---------- */
-const TRIMK = {
+export const TRIMK = {
   plinth: { n: 'Плинтус напольный', zone: 'floor', prof: 'tr_plinth', bar: 2400 },
   hplinth: { n: 'Скрытый плинтус (алюминий, в плоскости стены)', zone: 'floor', prof: 'tr_hplinth', bar: 3000 },
   shadowF: { n: 'Теневой профиль у пола', zone: 'floor', prof: 'tr_shadowF', bar: 3000 },
@@ -38,7 +58,7 @@ const TRIM_OLD = {
   tr_led: '[[0,0],[18,0],[0,18]]',
   tr_molding: '[[0,0],[12,0],[12,40],[0,40]]'
 };
-function trimProfiles() {
+export function trimProfiles() {
   return [
     {
       id: 'tr_plinth',
@@ -275,7 +295,7 @@ PK.trim = {
    when it is edited, bends with a curved wall and a rounded corner, and sits on the finish (panels, tiles) of the
    wall at the trim's height. A grip edit or a move turns it into a free polyline. */
 const TRIMW = new WeakMap();
-function trimWallPath(e) {
+export function trimWallPath(e) {
   const W = e.wall,
     w = W && byId(W.id);
   if (!w || w.type !== 'wall') return null;
@@ -315,7 +335,7 @@ function trimLen(e) {
  * joined wall continues the face on the same hand (a wall met at its start keeps the side, at its end flips it).
  * Stops at a free end, a T or cross join, or back at the start.
  */
-function trimChain(w, sd) {
+export function trimChain(w, sd) {
   const J = joinsAll();
   const out = [[w, sd]],
     seen = new Set([w.id]);
@@ -345,7 +365,7 @@ function trimChain(w, sd) {
  * Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a
  * piece already there (same kind, wall, side and span) is not doubled. tpl — the fields of the new trims.
  */
-function trimWallAdd(kind, w, sd, tpl) {
+export function trimWallAdd(kind, w, sd, tpl) {
   const wi = wallInfo(w);
   const F = facePath(w, sd, { ends: true });
   let segs = [[F.s0, F.s1]];

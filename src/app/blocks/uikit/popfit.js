@@ -14,7 +14,7 @@ const POP_EDGE = 8;
  * `anchor` is a rectangle {left, right, top, bottom} the list hangs on: when the list does not fit below it, it opens above;
  * with no anchor the list is only moved inside the window. `align` 'right' puts the right edge of the list on the anchor's right edge.
  */
-function fitPop(el, spec) {
+export function fitPop(el, spec) {
   const o = spec || {};
   const E = POP_EDGE,
     vw = window.innerWidth,
@@ -62,7 +62,7 @@ function fitPop(el, spec) {
 }
 
 /** Opens `el` under (or above) the element `anchor`; see fitPop. */
-function placeNear(el, anchor, align, gap) {
+export function placeNear(el, anchor, align, gap) {
   return fitPop(el, { anchor: anchor.getBoundingClientRect(), align, gap });
 }
 

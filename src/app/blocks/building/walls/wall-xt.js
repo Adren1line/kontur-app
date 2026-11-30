@@ -1,3 +1,31 @@
+import { opOutline, openingFills, prismXZ } from '../openings/openings.js';
+import { stairClampXF, stairSig, stairSplit } from '../stairs/stairs.js';
+import { arcOf, arcPrism, arcPt, sagittaThrough } from './wall-arc.js';
+import { wallTie } from './wall-tie.js';
+import { KN, MATS, SHEETS, computeType, typeOf } from './wall-types.js';
+import {
+  JMODES,
+  WLOC,
+  clipX,
+  clipY,
+  gklWall,
+  hosted,
+  nicheHoles,
+  prismL,
+  rectSub,
+  wallInfo,
+  wallNiches,
+  wallPieces,
+} from './walls.js';
+import { withZones } from '../../finishes/finishing.js';
+import { pathPoly, seg } from '../../view2d/render.js';
+import { boxesGroup } from '../../view3d/build.js';
+import { S } from '../../../core/document.js';
+import { closedSegs } from '../../../core/entity-geometry.js';
+import { ctx } from '../../../core/env.js';
+import { clamp, fmt, inPoly, mid } from '../../../core/geom.js';
+import { XT } from '../../../core/xt.js';
+
 /**
  * blocks/building/walls/wall-xt.js
  *

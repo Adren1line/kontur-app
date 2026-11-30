@@ -1,3 +1,31 @@
+import { lvCur } from '../building/slabs/levels.js';
+import { arcPrism } from '../building/walls/wall-arc.js';
+import { MATS, SHEETS, computeType, typeOf } from '../building/walls/wall-types.js';
+import {
+  byId,
+  clipX,
+  clipY,
+  nicheBands,
+  nicheHoles,
+  prismL,
+  rectSub,
+  wallFrame,
+  wallInfo,
+  wallNiches,
+  wallPieces,
+} from '../building/walls/walls.js';
+import { hex2rgb } from '../catalog/assets.js';
+import { rgbHex } from '../routing/engineering-data.js';
+import { disposeObj } from './build.js';
+import { clipFill, netShown } from './network-view.js';
+import { V3, groupAddMesh, meshGroup } from './scene.js';
+import { capFillRule, renderScene } from './section-caps.js';
+import { S, documentState, layerOf, scrHidden, visible } from '../../core/document.js';
+import { $, D2R } from '../../core/env.js';
+import { MB } from '../../core/mesh.js';
+import { query } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * view3d/cutaway.js
  *
@@ -18,13 +46,13 @@
 
 
 /* ---------- Sims-like cutaway: walls between camera and view centre drop to a low stub ---------- */
-const CUTM = { off: 'полные', cut: 'срез', low: 'низкие' },
+export const CUTM = { off: 'полные', cut: 'срез', low: 'низкие' },
   CUTH = [150, 400, 900, 1200];
-function cutCfg() {
+export function cutCfg() {
   if (!S.x.cut) S.x.cut = { mode: 'off', h: 400 };
   return S.x.cut;
 }
-function cutSet(obj, k, z0) {
+export function cutSet(obj, k, z0) {
   const u = obj.userData;
   if (!u.cut0) u.cut0 = { sz: obj.scale.z, pz: obj.position.z };
   if (k >= 0.999) {
@@ -40,9 +68,9 @@ function cutSet(obj, k, z0) {
   obj.updateMatrixWorld && obj.updateMatrixWorld(true);
 }
 /* ---------- «Потолок»: what is above the room is hidden by kind — roof, finished ceiling, floor slab above ---------- */
-const TOPK = { roof: 'Крыша', ceil: 'Чистовой потолок', slab: 'Перекрытие' };
+export const TOPK = { roof: 'Крыша', ceil: 'Чистовой потолок', slab: 'Перекрытие' };
 /** Hidden kinds of the top of the room in 3D (true = hidden). */
-function topCfg() {
+export function topCfg() {
   if (!S.x.top) S.x.top = {};
   return S.x.top;
 }
@@ -53,7 +81,7 @@ function topKind(e) {
   if (e.type === 'slab' && (+e.z || 0) >= (S.ceil || 2700) - 60) return 'slab';
   return null;
 }
-function topLabels() {
+export function topLabels() {
   const T = topCfg(),
     n = Object.keys(TOPK).filter(k => T[k]).length;
   const b = $('#v3top');
@@ -135,7 +163,7 @@ function cutPlan() {
     if (typeof res.get(e.host) === 'number' && (e.type === 'door' || (e.sill || 0) + 0 >= 0)) res.set(e.id, 'hide');
   return res;
 }
-function applyCut(X) {
+export function applyCut(X) {
   if (!V3.inited) return;
   const R = cutPlan();
   const ids = new Set();
@@ -228,7 +256,7 @@ function cutCaps(ids, h) {
   return g;
 }
 // two passes: everything except the cut walls, then only the cut walls clipped at the cut height (+ caps). Geometry is never changed.
-function renderCut(extra) {
+export function renderCut(extra) {
   const r = V3.r,
     ids = V3.cutIds;
   if (!ids || !ids.size || cutCfg().mode === 'off') {
@@ -284,7 +312,7 @@ function renderCut(extra) {
   }
 }
 // picking ignores the invisible upper part of cut walls
-function cutAbove(h) {
+export function cutAbove(h) {
   if (!V3.cutIds || !V3.cutIds.size || cutCfg().mode === 'off') return false;
   let o = h.object;
   while (o && o.userData.id === undefined && o.userData.eid === undefined) o = o.parent;
@@ -292,7 +320,7 @@ function cutAbove(h) {
   const id = o.userData.id != null ? o.userData.id : o.userData.eid;
   return V3.cutIds.has(id) && h.point.z > V3.cutH + 1;
 }
-function cutReset() {
+export function cutReset() {
   if (!V3.inited) return;
   for (const [id, o] of V3.objs) {
     const e = byId(id);
@@ -304,7 +332,7 @@ function cutReset() {
     }
   }
 }
-function cutLabels() {
+export function cutLabels() {
   const C = cutCfg();
   const a = $('#v3cut'),
     b = $('#v3cuth');

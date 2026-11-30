@@ -1,3 +1,10 @@
+import { GL_DOOR, GL_KIND, GL_SYS, GL_T, GL_USE, TEMP_MIN, TEMP_MIN_HOLES } from './glass-hw.js';
+import { glassCalcOf } from './glass.js';
+import { byId } from '../walls/walls.js';
+import { esc } from '../../uikit/dom.js';
+import { log } from '../../uikit/messages.js';
+import { openWindow, paperCss } from '../../uikit/window.js';
+
 /**
  * blocks/building/openings/glass-view.js
  *
@@ -86,7 +93,7 @@ function runSvg(R) {
   }
   return s + '</svg>';
 }
-function openGlassView(id) {
+export function openGlassView(id) {
   GVS.id = id;
   let d = document.getElementById('gvdlg');
   if (!d) {

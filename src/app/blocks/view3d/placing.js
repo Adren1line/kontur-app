@@ -1,3 +1,18 @@
+import { computeType } from '../building/walls/wall-types.js';
+import { byId, locOffT } from '../building/walls/walls.js';
+import { commandsState, deliverPoint, getBase, mkDevice, mkWall, wantsPoint } from '../commands/commands.js';
+import { prev3, ray3 } from '../commands/element-commands.js';
+import { cur, dirty } from '../view2d/render.js';
+import { disposeObj } from './build.js';
+import { cutAbove } from './cutaway.js';
+import { V3, meshGroup, req3 } from './scene.js';
+import { S, modes, osTypes, visible } from '../../core/document.js';
+import { entDist, keyPts } from '../../core/entity-geometry.js';
+import { $ } from '../../core/env.js';
+import { P, dist, fmt, nrm, sub } from '../../core/geom.js';
+import { MB } from '../../core/mesh.js';
+import { updateProps } from '../../ui/properties.js';
+
 /**
  * view3d/placing.js
  *
@@ -17,7 +32,7 @@
 
 
 /* ---------- drawing & placing in 3D — any command takes points from surfaces or the work plane ---------- */
-const W3 = { z: 0, lastZ: 0, mk: null, gh: null };
+export const W3 = { z: 0, lastZ: 0, mk: null, gh: null };
 function wpZ() {
   return W3.z;
 }
@@ -321,7 +336,7 @@ function ghost3(r) {
   }
   req3();
 }
-function clear3pick() {
+export function clear3pick() {
   mark3(null);
   if (W3.gh) {
     V3.scene.remove(W3.gh);
@@ -330,7 +345,7 @@ function clear3pick() {
   }
   prev3(null);
 }
-function gen3Move(ev) {
+export function gen3Move(ev) {
   const r = gen3Pick(ev);
   if (!r) return;
   cur.r = { p: r.p, snap: r.snap ? { p: r.snap.p, k: r.snap.k } : null };
@@ -340,7 +355,7 @@ function gen3Move(ev) {
   const c = $('#coords');
   if (c) c.textContent = `X ${fmt(r.p.x)}  Y ${fmt(r.p.y)}  Z ${fmt(Math.round(r.z))}`;
 }
-function gen3Click(ev) {
+export function gen3Click(ev) {
   const r = gen3Pick(ev);
   if (!r) return;
   W3.last = { p: r.p, z: r.z, t: Date.now() };
@@ -357,7 +372,7 @@ function gen3Click(ev) {
   else gen3Move(ev);
 }
 
-function clearMarks3() {
+export function clearMarks3() {
   if (V3.pm) {
     V3.scene.remove(V3.pm);
     V3.pm = null;

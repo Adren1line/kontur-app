@@ -1,3 +1,10 @@
+import { ductPath3, hvShade } from './air-units.js';
+import { tapRings } from './duct-joints.js';
+import { PVC_MAT } from './pvc-ducts.js';
+import { busJoint3, gvJointRows, gvSheetBySide } from './vent-shafts.js';
+import { decompose, snapTurn } from '../plumbing/pipes.js';
+import { helixRidge, ringBand } from '../../core/mesh.js';
+
 /**
  * blocks/hvac/duct-fittings
  *
@@ -14,7 +21,7 @@
 
 
 
-const DLIB = {
+export const DLIB = {
   // galvanised: only 45° and 90° elbows, level and vertical (a combination — two elbows); a gentle slope is no turn
   galv: { t: 'rigid', n: 'оцинкованная сталь', ang: [45, 90], vang: [45, 90] },
   pvcRound: { t: 'rigid', n: 'ПВХ круглый', ang: [15, 30, 45, 90] },
@@ -22,25 +29,25 @@ const DLIB = {
   flex: { t: 'flex', n: 'гибкий', ang: [90] }
 };
 /** The catalogue of a duct (by its material). */
-function ductLib(e) {
+export function ductLib(e) {
   if (e.flex || /Гибкий|Полужёсткий/.test(e.mat || '')) return DLIB.flex;
   if (e.mat === PVC_MAT) return DLIB.pvcFlat;
   if (/ПВХ/.test(e.mat || '')) return DLIB.pvcRound;
   return DLIB.galv;
 }
 /** The nearest turn the catalogue makes (one or two elbows), degrees. */
-function ductSnapTurn(lib, deg) {
+export function ductSnapTurn(lib, deg) {
   return lib.t === 'flex' ? deg : snapTurn({ t: 'sock', ang: lib.ang }, deg);
 }
 /** Elbows of a turn of `deg` degrees: { c: [angles], err } (vertical — for the turns over the narrow side). */
-function ductElbows(lib, deg, vertical) {
+export function ductElbows(lib, deg, vertical) {
   if (lib.t === 'flex') return { c: [], err: 0 };
   const A = vertical && lib.vang ? lib.vang : lib.ang;
   return decompose({ t: 'sock', ang: A }, deg);
 }
 
 /** The turns of a duct path: [{ deg (exact), vertical (over the narrow side / up–down), p (plan point) }]. */
-function ductTurns(e) {
+export function ductTurns(e) {
   const q = ductPath3(e),
     out = [];
   const seg = [];
@@ -64,7 +71,7 @@ function ductTurns(e) {
   return out;
 }
 /** Turns no set of the catalogue's elbows makes (more than 3° off): for the checks. */
-function ductBadTurns(e) {
+export function ductBadTurns(e) {
   const lib = ductLib(e);
   if (lib.t === 'flex') return [];
   return ductTurns(e)
@@ -166,7 +173,7 @@ function ductLayout(e) {
  * [{ k, name, q, u? }]. A galvanised duct is counted like the galvanised shaft: the bars with the sheet thickness, the
  * joints — a round one by nipples with sealant, a rectangular one by the bus joint (rail, corner pieces, clips).
  */
-function ductSysRows(e) {
+export function ductSysRows(e) {
   const S_ = ductSys(e);
   if (!S_ || S_ === DSYS.pvcFlat) return [];
   const st = e.shape === 'rect' ? `${e.w}×${e.hh}` : `Ø${e.d}`;
@@ -215,7 +222,7 @@ function rotAB(x, a, b) {
  * rectangle → rectangle all close without gaps. sa is the section at a, sb at b: { shape, d | w, hh }; fr — optional
  * fixed frame { s, v } of the sections.
  */
-function ductTransition3(mb, a, b, sa, sb, col, fr) {
+export function ductTransition3(mb, a, b, sa, sb, col, fr) {
   const u = dv3.nrm(dv3.sub(b, a));
   let s = Math.hypot(u[0], u[1]) < 1e-6 ? [1, 0, 0] : dv3.nrm([-u[1], u[0], 0]);
   let v = dv3.cross(s, u);
@@ -269,7 +276,7 @@ function ductTransition3(mb, a, b, sa, sb, col, fr) {
  * duct turns over its narrow side; each corner of the section runs straight to the bisector plane of the turn —
  * nothing sticks out past the elbow.
  */
-function rectDuctBody(mb, q, W, H, col) {
+export function rectDuctBody(mb, q, W, H, col) {
   const segs = [];
   for (let i = 1; i < q.length; i++) {
     const d = dv3.sub(q[i], q[i - 1]),
@@ -341,7 +348,7 @@ function rectDuctBody(mb, q, W, H, col) {
  * the elbows (the fitting's collar / flange) — the duct reads as the parts it is made of; a tap gets its saddle on the
  * wall of the main and the rolled joint at the spigot (duct-joints.js).
  */
-function ductDetails3(mb, e, W, H, col, dark) {
+export function ductDetails3(mb, e, W, H, col, dark) {
   tapRings(mb, e, W / 2, H);
   const S_ = ductSys(e);
   if (!S_) return;

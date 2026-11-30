@@ -1,3 +1,6 @@
+import { defineTools } from '../commands/tools.js';
+import { mkHvu } from './air-units.js';
+
 /**
  * blocks/hvac/rect-parts
  *

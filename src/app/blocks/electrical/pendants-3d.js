@@ -1,3 +1,9 @@
+import { PEND_MATS, pendDrop, pendLampColor, pendLayout } from './pendants.js';
+import { TAU } from '../../core/env.js';
+import { clamp } from '../../core/geom.js';
+import { sanLoft, sanShade, sanStrip, seRing } from '../../core/loft.js';
+import { MB } from '../../core/mesh.js';
+
 /**
  * blocks/electrical/pendants-3d
  *
@@ -91,7 +97,7 @@ function anchorsOf(n, a) {
   return [[0, 0]];
 }
 /** A suspension from A (under the canopy) to B (the top of the body): wire, braided cord, chain, rod, steel cable, rope, strap. */
-function pendSuspension(mb, type, A, B, o) {
+export function pendSuspension(mb, type, A, B, o) {
   const len = Math.hypot(...sub3(B, A));
   if (len < 3) return;
   const d = nrm3(sub3(B, A)),
@@ -600,7 +606,7 @@ function swagHook(mb, hx, zc, col, cx) {
   return zc - 30;
 }
 /** The model of a light of the new model (pendants of any form, rings, linear bodies, «спутник» and «паук» chandeliers) at height z. */
-function pendMesh(e, mb, z) {
+export function pendMesh(e, mb, z) {
   const L = pendLayout(e),
     c = L.c,
     k = e.kind,

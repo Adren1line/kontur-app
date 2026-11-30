@@ -1,3 +1,100 @@
+import { buildAlu3 } from '../building/openings/curtain-walls.js';
+import {
+  closerSet,
+  doorInner3,
+  doorSeal3,
+  handleSet,
+  hingeSet,
+  leafBody,
+  stopSet,
+} from '../building/openings/door-hw.js';
+import { doorModel, entryFrame, entryLeaf, leafRot } from '../building/openings/doors.js';
+import {
+  winBar,
+  winDrip,
+  winFixedBead,
+  winFrameRing,
+  winHandle,
+  winHinges,
+  winSashRing,
+  winSill,
+} from '../building/openings/window-parts.js';
+import { SILL_M, hingeAtHigh, winModel } from '../building/openings/windows.js';
+import { lvEntById, sync3DLevels } from '../building/slabs/levels.js';
+import { slabHoles, slabOutline } from '../building/slabs/railings.js';
+import { slabCsgMeshes, slabPierce } from '../building/slabs/second-light.js';
+import { byId } from '../building/walls/walls.js';
+import { ASSETS, hex2rgb } from '../catalog/assets.js';
+import { skinsState } from '../catalog/skins.js';
+import { commandsState, finishIf, selEnts } from '../commands/commands.js';
+import { wireColor } from '../electrical/cables.js';
+import { defBlk } from '../electrical/device-series.js';
+import { blkMeshes } from '../electrical/devices-3d.js';
+import { DEF_MODS } from '../electrical/devices.js';
+import { LCD, lightMesh } from '../electrical/lights.js';
+import { panelMeshes } from '../electrical/panel.js';
+import { wireEng3D } from '../electrical/routing.js';
+import { ductPath3, hvShade } from '../hvac/air-units.js';
+import { ductDetails3, rectDuctBody } from '../hvac/duct-fittings.js';
+import { flexBuild } from '../hvac/duct-joints.js';
+import { penetrationMesh } from '../hvac/duct-penetrations.js';
+import { DEVK, devF, ductW, rgbHex, sizeWH, sysOf } from '../routing/engineering-data.js';
+import { renderSpec } from '../spec/spec.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { selChanged } from '../view2d/picking.js';
+import { leafColor, offsetLine, stopPos } from '../view2d/render.js';
+import { resize } from '../view2d/viewport.js';
+import {
+  CUTH,
+  CUTM,
+  TOPK,
+  applyCut,
+  cutAbove,
+  cutCfg,
+  cutLabels,
+  renderCut,
+  topCfg,
+  topLabels,
+} from './cutaway.js';
+import { applyClip, ghostMat, isNetEnt, netShown } from './network-view.js';
+import { W3 } from './placing.js';
+import { tqCycle } from './quality.js';
+import {
+  MATC,
+  V3,
+  cats3,
+  edgeMat,
+  init3D,
+  is3D,
+  lodApply,
+  lodOk,
+  matFor,
+  meshGroup,
+  req3,
+  sceneState,
+} from './scene.js';
+import { bindCats, catsUI, sceneVis, vwExtra } from '../views/views.js';
+import {
+  S,
+  documentState,
+  elemVis,
+  hideState,
+  layerOf,
+  pickable,
+  scrDimmed,
+  scrHidden,
+  uiHooks,
+  visible,
+} from '../../core/document.js';
+import { $, D2R, cin } from '../../core/env.js';
+import { P, clamp } from '../../core/geom.js';
+import { afterChange, save } from '../../core/history.js';
+import { MB, meshState, roundPath } from '../../core/mesh.js';
+import { selAdd, selClear, selDel } from '../../core/model-api.js';
+import { NV, XT } from '../../core/xt.js';
+import { run } from '../../ui/menubar.js';
+
 /**
  * view3d/build.js
  *
@@ -28,7 +125,7 @@
 
 
 const M3X = { key: null, X: null };
-function render3Main() {
+export function render3Main() {
   const cats = cats3();
   if (!Object.keys(cats).length || typeof sceneVis !== 'function') {
     try {
@@ -97,7 +194,7 @@ function renderCats3() {
   });
   $('#v3catsBtn').classList.toggle('on', Object.keys(cats3()).length > 0);
 }
-function hit3(e) {
+export function hit3(e) {
   const rect = V3.r.domElement.getBoundingClientRect();
   const m = new THREE.Vector2(
     ((e.clientX - rect.left) / rect.width) * 2 - 1,
@@ -119,7 +216,7 @@ function hit3(e) {
   }
   return null;
 }
-function pick3(ev) {
+export function pick3(ev) {
   if (commandsState.cmd && commandsState.cmd.pick3) {
     const p = commandsState.cmd.pick3(ev);
     if (p) {
@@ -148,13 +245,13 @@ function key3Base(e) {
   }
   return null;
 }
-function boxesGroup(xf, build, opts) {
+export function boxesGroup(xf, build, opts) {
   const mb = MB(xf);
   build(mb);
   return meshGroup(mb.meshes(), opts);
 }
 /** 3D model of a slab (XT.slab.build3): extruded outline with holes, cut by CSG where walls of the level below rise through it. */
-function buildSlab3(e) {
+export function buildSlab3(e) {
   if (e.pts.length < 3) return null;
   // walls of the level below rising through the slab (second light): cut by CSG
   const cuts = slabPierce(e);
@@ -182,7 +279,7 @@ function buildSlab3(e) {
   return g;
 }
 /** 3D model of a duct (XT.duct.build3): rectangular body or swept round duct, flex, fittings, taps, penetrations. */
-function buildDuct3(e, trans = []) {
+export function buildDuct3(e, trans = []) {
   const sy = sysOf(e.sys),
     ins = e.ins || 0;
   // the colour of the system (7.1): saturated, a little lighter; insulated — the system tint on the jacket
@@ -269,14 +366,14 @@ function buildDuct3(e, trans = []) {
   return meshGroup(mb.meshes(), { edges: e.shape === 'rect' });
 }
 /** 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model. */
-function buildDev3(e) {
+export function buildDev3(e) {
   const g = devMeshes(e);
   g.position.set(e.p.x, e.p.y, 0);
   g.rotation.z = e.rot || 0;
   return g;
 }
 /** 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes. */
-function buildWire3(e) {
+export function buildWire3(e) {
   // the real route: behind the ceiling / in the screed / in chases, drops inside the wall to the box
   if (S.elec.eng !== false) {
     const g = wireEng3D(e);
@@ -300,7 +397,7 @@ function buildWire3(e) {
   mb.sweep(roundPath([...(ends[0] ? [ends[0]] : []), ...pts, ...(ends[1] ? [ends[1]] : [])], 45).pts, 8, col, 8);
   return meshGroup(mb.meshes(), {});
 }
-function build3(e) {
+export function build3(e) {
   if (e.type === 'inst') {
     const a = ASSETS.get(e.asset);
     let g;
@@ -318,7 +415,7 @@ function build3(e) {
   if (X && X.build3) return X.build3(e);
   return null;
 }
-function sweepProfile(mb, pts, col, path, depth) {
+export function sweepProfile(mb, pts, col, path, depth) {
   const n = pts.length,
     m = path.length;
   const off = pts.map(([X, Y]) => ({ q: offsetLine(path, -X), d: depth(Y) }));
@@ -347,7 +444,7 @@ function sweepProfile(mb, pts, col, path, depth) {
       mb.tri3(col, v[0], v[1], v[2]);
     }
 }
-function buildDoor3(e) {
+export function buildDoor3(e) {
   const M = doorModel(e);
   if (!M) return null;
   const c = M.c,
@@ -411,7 +508,7 @@ function buildDoor3(e) {
   doorSeal3(mb, M, c);
   return meshGroup(mb.meshes(), { edges: true });
 }
-function buildWin3(e) {
+export function buildWin3(e) {
   if (e.cfg && e.cfg.kind === 'alu') return buildAlu3(e);
   const M = winModel(e);
   if (!M) return null;
@@ -681,7 +778,7 @@ function devMeshesGeneric(e) {
   }
   return meshGroup(mb.meshes(), { edges: true });
 }
-function disposeObj(o) {
+export function disposeObj(o) {
   o.traverse(c => {
     if (c.userData.shared) return;
     if (c.geometry) c.geometry.dispose();
@@ -689,7 +786,7 @@ function disposeObj(o) {
   });
 }
 let s3T = null;
-function sync3DSoon() {
+export function sync3DSoon() {
   if (!V3.inited || !is3D()) return;
   clearTimeout(s3T);
   s3T = setTimeout(sync3D, 40);
@@ -701,14 +798,14 @@ function sync3DSoon() {
 const S3_SLICE = 45;
 let s3Tok = 0;
 const s3Done = [];
-function sync3D(force, then) {
+export function sync3D(force, then) {
   if (!V3.inited || (!is3D() && !force)) return;
   if (then) s3Done.push(then);
   const tok = ++s3Tok;
   sync3DPass(force ? Infinity : S3_SLICE, tok);
 }
 /** True while a sliced pass is still building. */
-function sync3DBusy() {
+export function sync3DBusy() {
   return s3Tok > 0 && s3Busy;
 }
 let s3Busy = false,
@@ -730,7 +827,7 @@ function sync3DNext(tok, paint) {
   setTimeout(go, 120);
 }
 /** Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type. */
-const s3Stat = { slices: 0, maxMs: 0, sumMs: 0 };
+export const s3Stat = { slices: 0, maxMs: 0, sumMs: 0 };
 function sync3DPass(budget, tok) {
   const t0 = performance.now();
   // the page was blocked by the frame painted after the previous slice (a software renderer takes seconds): remember its cost
@@ -856,7 +953,7 @@ function sync3DPass0(budget, tok, t0) {
  * selection material, the faded ones ghost, the hidden ones invisible (nothing is rebuilt). Objects that stopped being
  * hidden get their visibility back through a normal sync.
  */
-function applySel3D() {
+export function applySel3D() {
   if (!V3.inited) return;
   let unhid = false;
   for (const [id, o] of V3.objs) {
@@ -896,7 +993,7 @@ function applySel3D() {
   req3();
 }
 /** Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material. */
-function hide3Pause() {
+export function hide3Pause() {
   hideState.skip++;
   for (const o of V3.objs.values())
     if (o.hid3) {
@@ -906,7 +1003,7 @@ function hide3Pause() {
   applySel3D();
 }
 /** Ends hide3Pause: the on-screen visibility buttons act again. */
-function hide3Resume() {
+export function hide3Resume() {
   hideState.skip--;
   applySel3D();
 }
@@ -931,7 +1028,7 @@ function fitShadow() {
   sc.updateProjectionMatrix();
   sun.castShadow = V3.shadows;
 }
-function camTo(kind) {
+export function camTo(kind) {
   if (!V3.inited) return;
   const b = sceneBox(),
     c = b.getCenter(new THREE.Vector3()),
@@ -965,7 +1062,7 @@ function camTo(kind) {
   V3.ctl.update();
   req3();
 }
-function setView(v) {
+export function setView(v) {
   sceneState.viewMode = v;
   const st = $('#stage');
   st.className = 'v-' + v;
@@ -1016,14 +1113,14 @@ function devMeshes(e) {
 }
 
 /** Cache key of the 3D model of an element (null = no 3D). */
-function key3(e) {
+export function key3(e) {
   const k = key3Base(e);
   const X = XT[e.type];
   return k && X && X.k3tail ? k + X.k3tail(e) : k;
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initBuild() {
+export function initBuild() {
   // grouped menus of the 3D bar: a group button opens its list; picking an item closes it
   $('#v3bar').addEventListener('click', e => {
     const g = e.target.closest('.v3g');

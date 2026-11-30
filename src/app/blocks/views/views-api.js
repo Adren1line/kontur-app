@@ -1,3 +1,5 @@
+import { S } from '../../core/document.js';
+
 /**
  * blocks/views/views-api.js
  *
@@ -7,7 +9,7 @@
 
 
 /** S.x.ascale = v: the annotation scale (1:v). */
-function ascaleSet(v) {
+export function ascaleSet(v) {
   S.x.ascale = v;
 }
 

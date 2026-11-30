@@ -1,3 +1,8 @@
+import { openWindow } from '../blocks/uikit/window.js';
+import { uiHooks } from '../core/document.js';
+import { $ } from '../core/env.js';
+import { snapshot } from '../core/history.js';
+
 /**
  * ui/recovery-ui.js
  *
@@ -51,7 +56,7 @@ function downloadProjectCopy(js, name) {
   }
 }
 /** The previous start did not reach the first frame: 'open' the last project or start 'empty' (the last project is saved to a copy file first). */
-async function crashRecoveryScreen(js) {
+export async function crashRecoveryScreen(js) {
   const v = await choose(
     'crashask',
     'Прошлый запуск не завершился',
@@ -66,7 +71,7 @@ async function crashRecoveryScreen(js) {
   return v;
 }
 /** Wires the hooks of the model: the question about a second tab and the mark of a failed autosave. */
-function initRecovery() {
+export function initRecovery() {
   uiHooks.tabConflict = async () => {
     const v = await choose(
       'tabask',

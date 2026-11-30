@@ -1,3 +1,15 @@
+import { computeType, coreOf, isKnauf, isRC, typeOf } from '../building/walls/wall-types.js';
+import { gklWall, wallInfo } from '../building/walls/walls.js';
+import { insTh } from './pipe-network.js';
+import { PSYS, pipeEnds, pipeZ, portAt, portsOf } from './pipes.js';
+import { gofra } from './plumb-parts.js';
+import { WV_ELB } from './wall-valve.js';
+import { w2s } from '../view2d/viewport.js';
+import { documentState, visible } from '../../core/document.js';
+import { ctx } from '../../core/env.js';
+import { dist, dot, segPt, sub } from '../../core/geom.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/plumbing/pipe-inwall
  *
@@ -94,7 +106,7 @@ function pwHost(E, walls) {
 }
 
 /** The runs of a pipe e that go up to a wall port: [{ i (end index), E (the port in the plan), zlo, zTop, host, q (the port), inWall, frame, mat, od, W, D, ax (axis depth), hole }] (memo by the pipe data). */
-function pwRuns(e) {
+export function pwRuns(e) {
   if (e.type !== 'pipe' || !e.pts || e.pts.length < 2) return [];
   const key = documentState.docVer + '|' + JSON.stringify([e.pts, e.d, e.sys, e.wl, e.ins, e.z, e.lay]);
   const m = pwMemo.get(e);
@@ -162,13 +174,13 @@ function pwRuns(e) {
 const pwHas = e => pwRuns(e).length > 0;
 
 /** The key of the 3D build of a pipe for the cache: the in-wall runs and the property. */
-const pwKey = e =>
+export const pwKey = e =>
   pwRuns(e)
     .filter(r => r.inWall)
     .map(r => [r.i, Math.round(r.ax), r.frame, r.zlo, r.zTop, e.wl || '', e.wlb || '']);
 
 /** The rows of the pipe panel: «Прокладка у стены» (and «Закладная» in a framed wall) — empty when the pipe has no riser to a wall port. */
-function pwRows(e) {
+export function pwRows(e) {
   const R = pwRuns(e);
   if (!R.length) return [];
   return [
@@ -199,7 +211,7 @@ function pwRows(e) {
 }
 
 /** The 3D path of a pipe with the risers moved into the walls: the points near the port are shifted by the depth of the axis (fading along the pipe), the pipe ends inside the wall. */
-function pwPath(e, PP) {
+export function pwPath(e, PP) {
   const R = pwRuns(e).filter(r => r.inWall);
   if (!R.length || !PP || !PP.pts || !PP.pts.length) return PP;
   const pts = PP.pts.map(p => p.slice());
@@ -255,7 +267,7 @@ const pwPt = (r, t, depth) => ({
 });
 
 /** 3D of the in-wall parts of a pipe: the end piece to the port, the sleeve of the riser, the chase (a translucent void) and the niche of a solid wall; the cross-piece and the cuts in the boards of a framed wall. */
-function pwBuild3(e, mb) {
+export function pwBuild3(e, mb) {
   const sy = PSYS[e.sys] || PSYS.hvs,
     r0 = e.d / 2;
   const first = new Set();
@@ -352,7 +364,7 @@ function pwBuild3(e, mb) {
 }
 
 /** Plan of the in-wall parts: dashed chase (or the cut of a board) inside the body of the wall at its face, thin dashed line of the pipe from the floor run to it. */
-function pwDraw(e, col) {
+export function pwDraw(e, col) {
   const R = pwRuns(e).filter(r => r.inWall);
   if (!R.length) return;
   ctx.save();
@@ -389,7 +401,7 @@ function pwDraw(e, col) {
 }
 
 /** Specification rows of the in-wall parts of a pipe: chase and its filling (m), a niche (pcs) for a solid wall; a cross-piece (m) and the cuts in the board (pcs) for a framed one. */
-function pwSpec(e, put, S_) {
+export function pwSpec(e, put, S_) {
   const seen = new Set();
   for (const r of pwRuns(e).filter(x => x.inWall)) {
     const len = (r.zTop - r.zlo) / 1000;
@@ -436,7 +448,7 @@ function pwSpec(e, put, S_) {
 }
 
 /** Issues of the in-wall parts of a pipe: [{ lvl, msg, p }] — a chase in a load-bearing / RC wall (warning), a chase deeper than half of the wall (error). */
-function pwIssues(e) {
+export function pwIssues(e) {
   const out = [];
   for (const r of pwRuns(e)) {
     if (!r.inWall || r.frame) continue;

@@ -1,3 +1,6 @@
+import { esc } from './dom.js';
+import { $, cin } from '../../core/env.js';
+
 /**
  * uikit/window.js
  *
@@ -48,7 +51,7 @@ function winFill(box, v) {
  * CSS text of the rules of the page whose selector matches `re` (for a print document that has no access to the page styles: the paper drawings
  * of the layout and glass windows keep their rules in the style files, not in JS strings). At-rules (media queries) are skipped; an unreadable sheet gives ''.
  */
-function paperCss(re) {
+export function paperCss(re) {
   let out = '';
   try {
     for (const sh of document.styleSheets)
@@ -67,7 +70,7 @@ function paperCss(re) {
  * closeId (id of the × button); cls (extra class of the frame, e.g. 'mini'); onClose(w).
  * Handle: { el, dlg, body, left, right, foot, setTitle(t, sub), setTab(k), setBody(v), setFooter(items), close() }.
  */
-function openWindow(o = {}) {
+export function openWindow(o = {}) {
   const id = o.id || 'win' + ++winSeq;
   let el = $('#' + id);
   if (!el) {

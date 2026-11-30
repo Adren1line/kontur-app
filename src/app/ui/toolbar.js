@@ -1,3 +1,25 @@
+import { commandsState, startCmd } from '../blocks/commands/commands.js';
+import { exportCatalog, exportProject } from '../blocks/io/files.js';
+import { pickFile } from '../blocks/io/import.js';
+import { log } from '../blocks/uikit/messages.js';
+import { fitPop } from '../blocks/uikit/popfit.js';
+import { dirty } from '../blocks/view2d/render.js';
+import { SNAPK_DEF, saveSnapK, snapCap, snapW, snappingState } from '../blocks/view2d/snapping.js';
+import { viewRotSync, zoomExtents } from '../blocks/view2d/viewport.js';
+import { camTo } from '../blocks/view3d/build.js';
+import { is3D } from '../blocks/view3d/scene.js';
+import { OSN, docView, documentState, modes, osTypes, uiHooks } from '../core/document.js';
+import { $, cin, cv } from '../core/env.js';
+import { clamp } from '../core/geom.js';
+import { changed, pushUndo, redo, snapshot, undo } from '../core/history.js';
+import { emptyDocument, sample } from '../samples/sample.js';
+import { openCatalog } from './catalog.js';
+import { applyOverride } from './command-line.js';
+import { toggleMode } from './keyboard.js';
+import { menubarState, renderMbar } from './menubar.js';
+import { renderHelp, showTab } from './side-panel.js';
+import { saveUI, themeState } from './theme.js';
+
 /**
  * ui/toolbar.js
  *
@@ -21,7 +43,7 @@
 
 
 /* UI: tools, status, menus */
-const TOOL_SVG = {
+export const TOOL_SVG = {
   line: '<path d="M4 16L16 4"/><rect x="2.5" y="14.5" width="3" height="3"/><rect x="14.5" y="2.5" width="3" height="3"/>',
   pline: '<path d="M3 16l4-9 5 6 5-10"/>',
   rect: '<rect x="3" y="5" width="14" height="10"/>',
@@ -52,7 +74,7 @@ const TOOL_SVG = {
   pan: '<path d="M7 10V5a1.3 1.3 0 0 1 2.6 0v4M9.6 9V3.8a1.3 1.3 0 0 1 2.6 0V9M12.2 9V5a1.3 1.3 0 0 1 2.6 0v6.5c0 3.2-2 5.5-5 5.5-2.2 0-3.5-1-4.6-2.8L3.3 10.6a1.3 1.3 0 0 1 2.1-1.4L7 11"/>',
   zoomext: '<path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/><rect x="7" y="7" width="6" height="6"/>'
 };
-const TOOLS = [
+export const TOOLS = [
   ['line', 'Отрезок · L'],
   ['pline', 'Полилиния · PL'],
   ['rect', 'Прямоугольник · REC'],
@@ -84,8 +106,8 @@ const TOOLS = [
   ['pan', 'Панорама · P'],
   ['zoomext', 'Показать всё · Z']
 ];
-const tb = $('#tools');
-function syncTools() {
+export const tb = $('#tools');
+export function syncTools() {
   document
     .querySelectorAll('.tool')
     .forEach(b =>
@@ -100,7 +122,7 @@ function syncTools() {
   cv.classList.toggle('pan', !!(commandsState.cmd && commandsState.cmd.pan));
   renderHelp();
 }
-function syncModes() {
+export function syncModes() {
   document.querySelectorAll('.mode').forEach(b => {
     if (b.id === 'bAllSec') return;
     const on = b.dataset.v ? themeState.UI[b.dataset.v] !== false : !!modes[b.dataset.m];
@@ -136,7 +158,7 @@ function renderOsPop() {
       .join('') +
     `<div class="osfoot"><label style="gap:6px">Усилие отрыва <input type="range" min="0" max="12" step="1" id="osRel" value="${snappingState.SNAPREL}"><span id="osRelV">${snappingState.SNAPREL} пикс</span></label><button class="btn" id="osReset">По умолчанию</button><span class="hint">Больше сила — точка ловится издалека и выигрывает у соседних. Отрыв — на сколько пикселей нужно увести курсор дальше радиуса захвата, чтобы отпустить точку.</span></div>`;
 }
-function hideMenus() {
+export function hideMenus() {
   if (typeof menubarState.MB_OPEN !== 'undefined' && menubarState.MB_OPEN >= 0) {
     menubarState.MB_OPEN = -1;
     const mm = $('#mbmenu');
@@ -159,10 +181,10 @@ function hideMenus() {
   if (uiHooks.closeDropdowns) uiHooks.closeDropdowns();
 }
 /** Shows a floating list at the point (x, y), moved and limited so that it stays inside the window (uikit/popfit.js). */
-function placePop(el, x, y) {
+export function placePop(el, x, y) {
   fitPop(el, { x, y });
 }
-function showSnapMenu(x, y) {
+export function showSnapMenu(x, y) {
   const m = $('#snapmenu');
   m.innerHTML =
     '<div class="mh">Привязка для одной точки</div><button data-o="from">От… (смещение)</button><button data-o="m2p">Середина между 2 точками</button><hr>' +
@@ -189,7 +211,7 @@ function newProject() {
   log('Новый чертёж. Ctrl+Z вернёт прежний.');
 }
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initToolbar() {
+export function initToolbar() {
   for (const t of TOOLS) {
     if (!t) {
       const s = document.createElement('div');

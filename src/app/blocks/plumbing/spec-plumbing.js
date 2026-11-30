@@ -1,3 +1,10 @@
+import { buildColl, collItems } from './collector-legacy.js';
+import { mfNodes } from './manifold.js';
+import { PLUMB_CATS } from './plumb-cat.js';
+import { sfitPurchase } from './sewer-fit.js';
+import { specSection } from '../spec/spec.js';
+import { S } from '../../core/document.js';
+
 /**
  * blocks/plumbing/spec-plumbing
  *

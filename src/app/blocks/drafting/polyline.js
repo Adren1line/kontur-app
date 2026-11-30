@@ -1,3 +1,29 @@
+import { kw } from '../commands/commands.js';
+import { PATH_T, pathFrom } from './path-objects.js';
+import { sAng } from '../plumbing/pipes.js';
+import { log } from '../uikit/messages.js';
+import { drawEnt } from '../view2d/render.js';
+import { S } from '../../core/document.js';
+import { TAU } from '../../core/env.js';
+import {
+  P,
+  add,
+  ang,
+  cross,
+  dist,
+  dot,
+  mid,
+  mul,
+  nrm,
+  polar,
+  polyArea,
+  rotP,
+  sub,
+  sweepOf,
+} from '../../core/geom.js';
+import { addEnt } from '../../core/history.js';
+import { entsSplice, newId, selDel } from '../../core/model-api.js';
+
 /**
  * blocks/drafting/polyline
  *
@@ -16,8 +42,8 @@
 
 /* drafting toolkit (AutoCAD-like): bulge polylines, offset, arrays,
    trim/extend, fillet/chamfer, break/explode/join, arc variants, text */
-const hasB = e => e.type === 'pline' && Array.isArray(e.b) && e.b.some(x => Math.abs(x || 0) > 1e-9);
-function bulgeArc(p1, p2, b) {
+export const hasB = e => e.type === 'pline' && Array.isArray(e.b) && e.b.some(x => Math.abs(x || 0) > 1e-9);
+export function bulgeArc(p1, p2, b) {
   const d = sub(p2, p1);
   const s = (1 - b * b) / (4 * b);
   const cen = add(mid(p1, p2), mul(P(-d.y, d.x), s));
@@ -26,7 +52,7 @@ function bulgeArc(p1, p2, b) {
     ? { t: 'a', c: cen, r, a0: ang(sub(p1, cen)), a1: ang(sub(p2, cen)) }
     : { t: 'a', c: cen, r, a0: ang(sub(p2, cen)), a1: ang(sub(p1, cen)) };
 }
-function plineSegs(e) {
+export function plineSegs(e) {
   const n = e.pts.length,
     out = [];
   const m = e.closed && n > 2 ? n : n - 1;
@@ -40,14 +66,14 @@ function plineSegs(e) {
   }
   return out;
 }
-const primLen = q => (q.t === 's' ? dist(q.a, q.b) : q.t === 'c' ? TAU * q.r : q.r * sweepOf(q.a0, q.a1));
-const arcMid = q => polar(q.c, q.a0 + sweepOf(q.a0, q.a1) / 2, q.r);
+export const primLen = q => (q.t === 's' ? dist(q.a, q.b) : q.t === 'c' ? TAU * q.r : q.r * sweepOf(q.a0, q.a1));
+export const arcMid = q => polar(q.c, q.a0 + sweepOf(q.a0, q.a1) / 2, q.r);
 function segPointT(sg, t) {
   if (sg.t === 's') return add(sg.p1, mul(sub(sg.p2, sg.p1), t));
   const th = 4 * Math.atan(sg.bu);
   return rotP(sg.p1, sg.c, th * t);
 }
-function segParamOf(sg, x) {
+export function segParamOf(sg, x) {
   if (sg.t === 's') {
     const d = sub(sg.p2, sg.p1);
     const L2 = dot(d, d) || 1;
@@ -59,7 +85,7 @@ function segParamOf(sg, x) {
   if (th < 0 && a > 1e-9) a -= TAU;
   return a / th;
 }
-function plineArea(e) {
+export function plineArea(e) {
   let A = polyArea(e.pts);
   for (const sg of plineSegs(e))
     if (sg.t === 'a') {
@@ -68,7 +94,7 @@ function plineArea(e) {
     }
   return A;
 }
-function plineSub(e, s0, s1) {
+export function plineSub(e, s0, s1) {
   const segs = plineSegs(e);
   const pts = [],
     bs = [];
@@ -98,17 +124,17 @@ function plineSub(e, s0, s1) {
   bs.push(0);
   return { pts, b: bs };
 }
-function mkPlineFrom(src, pts, b, closed) {
+export function mkPlineFrom(src, pts, b, closed) {
   const o = { type: 'pline', pts, closed: !!closed, layer: src.layer };
   if (b && b.some(x => Math.abs(x) > 1e-9)) o.b = b.slice(0, pts.length);
   return o;
 }
-function entsOfPrim(src, q) {
+export function entsOfPrim(src, q) {
   if (q.t === 's') return { type: 'line', a: q.a, b: q.b, layer: src.layer };
   if (q.t === 'c') return { type: 'circle', c: q.c, r: q.r, layer: src.layer };
   return { type: 'arc', c: q.c, r: q.r, a0: q.a0, a1: q.a1, layer: src.layer };
 }
-function replaceEnt(e, list) {
+export function replaceEnt(e, list) {
   // a stand-in of a wire / pipe / duct…: the results become objects of its kind
   if (e && e._src) {
     const src = e._src;
@@ -125,10 +151,10 @@ function replaceEnt(e, list) {
     entsSplice(i, 0, n);
   }
 }
-const DRAFTABLE = e => ['line', 'pline', 'circle', 'arc'].includes(e.type);
+export const DRAFTABLE = e => ['line', 'pline', 'circle', 'arc'].includes(e.type);
 
 /* ---------- polyline: straight / arc segments, auto-rounded corners ---------- */
-function filletVertex(pts, b, i, R, closed) {
+export function filletVertex(pts, b, i, R, closed) {
   const n = pts.length;
   const pi = pts[(i - 1 + n) % n],
     v = pts[i],
@@ -146,7 +172,7 @@ function filletVertex(pts, b, i, R, closed) {
   b.splice(i, 0, Math.tan(th / 4));
   return true;
 }
-function chamferVertex(pts, b, i, d1, d2) {
+export function chamferVertex(pts, b, i, d1, d2) {
   const n = pts.length;
   const pi = pts[(i - 1 + n) % n],
     v = pts[i],
@@ -159,7 +185,7 @@ function chamferVertex(pts, b, i, d1, d2) {
   b.splice(i, 0, 0);
   return true;
 }
-function mkPline() {
+export function mkPline() {
   const pts = [],
     bs = [];
   let arcMode = false,

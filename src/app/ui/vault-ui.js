@@ -1,3 +1,21 @@
+import { agApiKey } from '../agent/model.js';
+import {
+  vaultLock,
+  vaultRekey,
+  vaultRestoreFiles,
+  vaultSetPassword,
+  vaultState,
+  vaultUnlock,
+  vaultVerify,
+  vaultWipe,
+} from '../blocks/catalog/vault.js';
+import { defineTools } from '../blocks/commands/tools.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { openWindow } from '../blocks/uikit/window.js';
+import { uiHooks } from '../core/document.js';
+import { save } from '../core/history.js';
+
 /**
  * ui/vault-ui.js
  *
@@ -37,7 +55,7 @@ async function vuResave() {
 }
 
 /** After the start: a password storage of an earlier version is re-encrypted with the current PBKDF2 count (SEC-17). */
-async function vaultUpgrade() {
+export async function vaultUpgrade() {
   try {
     if (await vaultRekey()) {
       await vuResave();
@@ -61,7 +79,7 @@ async function vaultLockNow() {
   log('Проект разблокирован');
 }
 /** The question at start; resolves when the storage is open (or wiped by the user). */
-function vaultLockScreen() {
+export function vaultLockScreen() {
   vuCss();
   return new Promise(res => {
     const el = document.createElement('div');
@@ -97,7 +115,7 @@ function vaultLockScreen() {
   });
 }
 /** Asks the password of an encrypted file: a string, or null when cancelled. */
-function vaultAsk(again) {
+export function vaultAsk(again) {
   vuCss();
   return new Promise(res => {
     let fin = false;
@@ -163,7 +181,7 @@ function vuFoot() {
   ];
 }
 /** Opens the «Защита паролем» window: the state of the password and the buttons to set, change or remove it. */
-function openVault() {
+export function openVault() {
   vuCss();
   const w = openWindow({
     id: 'vudlg',

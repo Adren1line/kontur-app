@@ -1,3 +1,25 @@
+import {
+  commandsState,
+  deliverPoint,
+  endCmd,
+  finishIf,
+  getBase,
+  lastCmd,
+  resolveCmd,
+  startCmd,
+  wantsPoint,
+} from '../blocks/commands/commands.js';
+import { DYN } from '../blocks/drafting/dynamic-input.js';
+import { esc } from '../blocks/uikit/dom.js';
+import { log } from '../blocks/uikit/messages.js';
+import { cur, dirty } from '../blocks/view2d/render.js';
+import { fromFrame, viewAng } from '../blocks/view2d/viewport.js';
+import { OSN, OVR, uiHooks } from '../core/document.js';
+import { $, D2R, cin } from '../core/env.js';
+import { P, add, mul, nrm, polar, sub } from '../core/geom.js';
+import { COORD_MAX, numSane, ptSane } from '../core/sanity.js';
+import { LASTRUN } from './tool-groups.js';
+
 /**
  * ui/command-line.js
  *
@@ -15,9 +37,9 @@
 
 /* A colour read from a project file: only #hex is allowed, anything else gets the fallback. */
 /* A thumbnail read from a catalogue file: only a PNG/JPEG/WebP data URL is allowed. */
-const safeThumb = t =>
+export const safeThumb = t =>
   typeof t === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(t) ? t : '';
-function promptText() {
+export function promptText() {
   if (!commandsState.cmd) return 'Команда:';
   if (commandsState.tmp && commandsState.tmp.k === 'from')
     return !commandsState.tmp.base ? 'От — базовая точка:' : 'Смещение от базовой точки (например @300,0):';
@@ -57,7 +79,7 @@ function renderCmdBar() {
     .map((x, i) => `<button data-i="${i}" class="${x.on ? 'on' : ''}" title="${esc(x.t || '')}">${esc(x.n)}</button>`)
     .join('');
 }
-function refreshPrompt() {
+export function refreshPrompt() {
   renderCmdBar();
   // a running command keeps the command line on screen even when the bottom dock is collapsed
   if (typeof document !== 'undefined' && document.documentElement && document.documentElement.classList)
@@ -77,7 +99,7 @@ function refreshPrompt() {
     );
 }
 const normIn = s => s.trim().replace(/"/g, '@').replace(/б/g, ',').replace(/Б/g, '<').replace(/ю/g, '.');
-function parseNum(s) {
+export function parseNum(s) {
   s = normIn(s);
   if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
   const v = parseFloat(s);
@@ -117,7 +139,7 @@ function parsePoint0(s, base) {
   if (rel && s === '' && base) return base;
   return null;
 }
-function applyOverride(k) {
+export function applyOverride(k) {
   if (k === 'from') {
     commandsState.tmp = { k: 'from' };
     log('<От>');
@@ -134,12 +156,12 @@ function applyOverride(k) {
   refreshPrompt();
   dirty();
 }
-const recall = [];
+export const recall = [];
 /** Mutable state of this module that other modules read or change. */
-const commandLineState = {
+export const commandLineState = {
   recallI: -1
 };
-function submit() {
+export function submit() {
   const raw = cin.value;
   cin.value = '';
   const s = raw.trim();
@@ -211,7 +233,7 @@ function submit() {
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
-function initCommandLine() {
+export function initCommandLine() {
   $('#prompt').addEventListener('click', e => {
     const o = e.target.closest('.opt');
     if (o) {

@@ -1,3 +1,12 @@
+import { byId } from '../../building/walls/walls.js';
+import { esc } from '../../uikit/dom.js';
+import { applySel3D } from '../../view3d/build.js';
+import { flowFxState } from '../../view3d/flow-fx.js';
+import { hoverFxSet } from '../../view3d/hover-fx.js';
+import { S, uiHooks } from '../../../core/document.js';
+import { fmt } from '../../../core/geom.js';
+import { selClear, selSet } from '../../../core/model-api.js';
+
 /**
  * blocks/views/ar/ar-focus
  *
@@ -80,7 +89,7 @@ function plaque(AR, e, sel, nameOf) {
  * One step of the crosshair focus (call it from the frame loop): about six times a second casts a ray from the screen centre,
  * highlights the element it meets and refreshes the plaque. `pick(x, y)` is the ray caster of ar.js, `nameOf(e)` the display name of an element.
  */
-function arFocusTick(AR, now, pick, nameOf) {
+export function arFocusTick(AR, now, pick, nameOf) {
   if (!AR.el || now - (AR.focusT || 0) < 160) return;
   AR.focusT = now;
   let h = null;
@@ -102,7 +111,7 @@ function arFocusTick(AR, now, pick, nameOf) {
   plaque(AR, shown, !!shown && !!se && shown.id === se.id, nameOf);
 }
 /** Selects the element under the crosshair (or clears the selection when there is none); returns it. */
-function arSelectFocus(AR) {
+export function arSelectFocus(AR) {
   const e = AR.focus ? AR.focus.e : null;
   if (e) selSet([e.id]);
   else selClear();

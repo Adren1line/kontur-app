@@ -1,3 +1,34 @@
+import { byId } from '../../building/walls/walls.js';
+import { startCmd } from '../../commands/commands.js';
+import { defineTools } from '../../commands/tools.js';
+import { setPhaseMode } from '../../drafting/phases.js';
+import { esc, escNum } from '../../uikit/dom.js';
+import { log } from '../../uikit/messages.js';
+import { openWindow } from '../../uikit/window.js';
+import { dirty } from '../../view2d/render.js';
+import { w2s } from '../../view2d/viewport.js';
+import { applySel3D, sync3D } from '../../view3d/build.js';
+import {
+  flowFxOverview,
+  flowFxShow,
+  flowFxState,
+  flowFxSync,
+  flowFxTick,
+  flowFxToggle,
+} from '../../view3d/flow-fx.js';
+import { hoverFxSet } from '../../view3d/hover-fx.js';
+import { V3, init3D } from '../../view3d/scene.js';
+import { arFocusTick, arSelectFocus } from './ar-focus.js';
+import { S, ensureLayer, phaseMode, uiHooks, view } from '../../../core/document.js';
+import { TFONT, ctx } from '../../../core/env.js';
+import { P, dist, fmt } from '../../../core/geom.js';
+import { changed, pushUndo } from '../../../core/history.js';
+import { entsPush, entsSet, newId } from '../../../core/model-api.js';
+import { query } from '../../../core/query.js';
+import { XT } from '../../../core/xt.js';
+import { groupName } from '../../../ui/browser-panel.js';
+import { LSW_GROUPS } from '../../../ui/layer-switch.js';
+
 /**
  * blocks/views/ar/ar
  *
@@ -34,7 +65,7 @@
 
 
 /* ---------- settings and anchors ---------- */
-function arCfg() {
+export function arCfg() {
   if (!S.x.ar) S.x.ar = { eye: 1.45, fov: 63, stride: 0.7, steps: true, layerOp: {}, geo: null };
   return S.x.ar;
 }
@@ -346,7 +377,7 @@ async function arCamVis() {
   } catch (_) {}
 }
 /** Opens AR. Must be called from a click (iOS asks for the sensors only in a user gesture). */
-async function arStart() {
+export async function arStart() {
   if (AR.on || AR.starting) return;
   if (typeof THREE === 'undefined') {
     log('AR: 3D-библиотека не загружена. Откройте автономный файл программы или проверьте интернет.', true);
@@ -1451,7 +1482,7 @@ function arShot() {
   }
 }
 /** The live AR session object (tests and the focus module read it; nothing outside the block writes to it). */
-const arState = () => AR;
+export const arState = () => AR;
 
 /* ---------- UI events ---------- */
 function bindUi() {

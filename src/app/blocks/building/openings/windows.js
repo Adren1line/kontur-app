@@ -1,3 +1,8 @@
+import { migrate } from '../../../app/migrate.js';
+import { opInfo } from '../walls/walls.js';
+import { S } from '../../../core/document.js';
+import { P, add, dot, mul } from '../../../core/geom.js';
+
 /**
  * blocks/building/openings/windows.js
  *
@@ -9,7 +14,7 @@
 
 
 /* window configurator */
-const WSYS = [
+export const WSYS = [
   { id: 'rehau_blitz', n: 'REHAU Blitz New', d: 60, ch: 3, gmax: 32 },
   { id: 'rehau_thermo', n: 'REHAU Thermo', d: 60, ch: 4, gmax: 32 },
   { id: 'rehau_grazio', n: 'REHAU Grazio', d: 70, ch: 5, gmax: 40 },
@@ -19,7 +24,7 @@ const WSYS = [
   { id: 'veka_euroline', n: 'VEKA Euroline', d: 58, ch: 3, gmax: 32 },
   { id: 'veka_softline82', n: 'VEKA Softline 82', d: 82, ch: 7, gmax: 52 }
 ];
-const WGLASS = [
+export const WGLASS = [
   { id: '4-16-4', n: '4-16-4 · однокамерный', t: 24 },
   { id: '4-10-4-10-4', n: '4-10-4-10-4 · двухкамерный', t: 32 },
   { id: '4-12-4-12-4', n: '4-12-4-12-4 · двухкамерный', t: 36 },
@@ -27,7 +32,7 @@ const WGLASS = [
   { id: '4i-14ar-4-14ar-4i', n: '4И-14Ar-4-14Ar-4И · энергосберегающий', t: 40 },
   { id: '4-18-4-18-4', n: '4-18-4-18-4 · двухкамерный', t: 48 }
 ];
-const WCOL = [
+export const WCOL = [
   ['#f4f5f3', 'Белый'],
   ['#b07a3c', 'Золотой дуб'],
   ['#6d4c33', 'Орех'],
@@ -35,8 +40,8 @@ const WCOL = [
   ['#383e42', 'Антрацит RAL 7016'],
   ['#cbd0cc', 'Светло-серый RAL 7035']
 ];
-const SASH_T = { fixed: 'Глухая', turn: 'Поворотная', tt: 'Поворотно-откидная', tilt: 'Откидная' };
-const WPRE = {
+export const SASH_T = { fixed: 'Глухая', turn: 'Поворотная', tt: 'Поворотно-откидная', tilt: 'Откидная' };
+export const WPRE = {
   single: { n: 'Одностворчатое, поворотно-откидное', cols: [{ r: 1, t: 'tt', hg: 'L', net: true }] },
   double: {
     n: 'Двустворчатое: глухая + П/О',
@@ -62,13 +67,13 @@ const WPRE = {
   },
   fixed: { n: 'Глухое', cols: [{ r: 1, t: 'fixed', hg: 'L', net: false }] }
 };
-const SILL_M = {
+export const SILL_M = {
   pvc: ['ПВХ белый', '#f4f5f3'],
   stone: ['Искусственный камень', '#d9d4ca'],
   wood: ['Дерево (дуб)', '#b48a5c']
 };
-const SLOPE_T = { sandwich: 'Сэндвич-панели', plaster: 'Штукатурные', none: 'Без откосов' };
-function defWinCfg(w) {
+export const SLOPE_T = { sandwich: 'Сэндвич-панели', plaster: 'Штукатурные', none: 'Без откосов' };
+export function defWinCfg(w) {
   const pre = w >= 2200 ? 'triple' : w >= 1100 ? 'double' : 'single';
   return {
     sys: 'rehau_grazio',
@@ -89,12 +94,12 @@ function defWinCfg(w) {
   };
 }
 /** Balcony door in a window (балконный блок): the door goes down to the floor, the window part keeps its sill. */
-function winDoorDefaults() {
+export function winDoorDefaults() {
   return { on: false, side: 'L', w: 800, ws: 850, t: 'tt', panel: 'glass', net: true, latch: true };
 }
-const WDOOR_PANEL = { glass: 'Стеклопакет на всю высоту', half: 'С нижней сэндвич-панелью' };
+export const WDOOR_PANEL = { glass: 'Стеклопакет на всю высоту', half: 'С нижней сэндвич-панелью' };
 /** Turns the balcony door on / off keeping the window part where it is: the opening grows down to the floor. */
-function winDoorToggle(e, on) {
+export function winDoorToggle(e, on) {
   const c = e.cfg;
   const D = c.door || (c.door = winDoorDefaults());
   if (!!D.on === !!on) return;
@@ -111,7 +116,7 @@ function winDoorToggle(e, on) {
   }
 }
 /** Rectangles of the opening in wall-local x, z (two for a balcony block: the door part and the window part). */
-function winOpRects(o, s0, s1) {
+export function winOpRects(o, s0, s1) {
   const z0 = +o.sill || 0,
     z1 = z0 + +o.h;
   const D = o.type === 'window' && o.cfg && o.cfg.door && o.cfg.door.on ? o.cfg.door : null;
@@ -126,7 +131,7 @@ function winOpRects(o, s0, s1) {
 }
 const wsys = c => WSYS.find(s => s.id === c.sys) || WSYS[2];
 const wglass = c => WGLASS.find(g => g.id === c.glass) || WGLASS[0];
-function winModel(e) {
+export function winModel(e) {
   const I = opInfo(e);
   if (!I) return null;
   const c = e.cfg || defWinCfg(e.w);
@@ -241,7 +246,7 @@ function winModel(e) {
     wx1
   };
 }
-const hingeAtHigh = (M, s) => (s.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
+export const hingeAtHigh = (M, s) => (s.hg === 'L' ? M.leftAtS1 : !M.leftAtS1);
 
 migrate.step(() => {
   for (const e of S.ents)

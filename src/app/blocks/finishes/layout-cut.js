@@ -96,7 +96,7 @@ function lcTurn(q, rot, W, H) {
  * Returns { sheets: [{ n, items: [{ piece, poly }], waste: [[u, v]][] (leftover rectangles), wasteA }],
  *           full, cutTiles, total, net, usedA, wasteA, wasteP } and sets piece.no / piece.sheet / piece.rot.
  */
-function cutLayout(pieces, opt) {
+export function cutLayout(pieces, opt) {
   const W = +opt.W,
     H = +opt.H,
     k = Math.max(0, +opt.kerf || 0),

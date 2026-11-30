@@ -1,3 +1,22 @@
+import { isKnauf } from '../building/walls/wall-types.js';
+import { byId } from '../building/walls/walls.js';
+import { placeOnWall } from '../commands/commands.js';
+import { blkSpec } from './devices-3d.js';
+import { MODK, blkPanel, onBlockFieldSet } from './devices.js';
+import { jbOfDev, jbSig } from './junction-boxes.js';
+import { devCfgPanel } from './lights.js';
+import { DEDICATED } from './wire-colors.js';
+import { allKeys, isLight, isSwitch } from './wiring.js';
+import { DEVK, devCenter, devR, groupOf, sysOf } from '../routing/engineering-data.js';
+import { esc } from '../uikit/dom.js';
+import { grpOpts, sysOpts } from '../uikit/forms.js';
+import { drawDev } from '../view2d/render.js';
+import { buildDev3 } from '../view3d/build.js';
+import { S, documentState } from '../../core/document.js';
+import { P, dist } from '../../core/geom.js';
+import { NV, XT } from '../../core/xt.js';
+import { devDialogPanel } from '../../ui/properties.js';
+
 /**
  * blocks/electrical/dev-xt
  *

@@ -17,7 +17,7 @@
  * glass instead.
  */
 /** Glass kinds. op — 3D opacity, col — tint. */
-const GL_KIND = {
+export const GL_KIND = {
   clear: { n: 'Прозрачное', col: '#a9d6ef', op: 0.28 },
   opti: { n: 'Осветлённое (Optiwhite)', col: '#d9f0f7', op: 0.22 },
   satin: { n: 'Матовое (сатин)', col: '#e7eef0', op: 0.72 },
@@ -27,7 +27,7 @@ const GL_KIND = {
   mirror: { n: 'Зеркальное (односторонняя видимость)', col: '#9aa6ad', op: 0.85 }
 };
 /** Thickness, mm → what it is. */
-const GL_T = {
+export const GL_T = {
   6: 'Закалённое 6 мм',
   8: 'Закалённое 8 мм',
   10: 'Закалённое 10 мм',
@@ -36,15 +36,15 @@ const GL_T = {
   10.8: 'Триплекс 5.5.1 (10,8 мм)'
 };
 const glassLam = t => +t === 8.8 || +t === 10.8;
-const glassKgM2 = t => 2.5 * +t;
+export const glassKgM2 = t => 2.5 * +t;
 
-const GL_SYS = {
+export const GL_SYS = {
   cs: 'Цельностеклянная (на фурнитуре)',
   prof: 'Профильная (в алюминиевых профилях)'
 };
-const GL_USE = { shower: 'Душевое ограждение', part: 'Перегородка интерьерная' };
+export const GL_USE = { shower: 'Душевое ограждение', part: 'Перегородка интерьерная' };
 /** How an edge of a panel is fixed. */
-const GL_FIX = {
+export const GL_FIX = {
   free: 'Свободная кромка',
   clamp: 'Коннекторы (точечные зажимы)',
   emb: 'Профиль встроенный (в паз, вровень с отделкой)',
@@ -53,13 +53,13 @@ const GL_FIX = {
   clampP: 'Профиль зажимной (без силикона)'
 };
 /** Profile sizes: width across the glass × height, mm; groove depth. */
-const GL_PROF = {
+export const GL_PROF = {
   emb: { w: 20, h: 24, d: 18, n: 'встроенный' },
   surf: { w: 18, h: 20, d: 14, n: 'накладной' },
   u: { w: 20, h: 20, d: 15, n: 'П-образный' },
   clampP: { w: 40, h: 42, d: 30, n: 'зажимной' }
 };
-const GL_DOOR = {
+export const GL_DOOR = {
   hinge: 'Распашная на петлях',
   pivot: 'Маятниковая на оси (пол–потолок)',
   slide: 'Раздвижная (верхняя штанга с роликами)',
@@ -82,25 +82,25 @@ const GL_SEAL = {
   cover: 'Нащельник (накладка на зазор)',
   sil: 'Герметик силиконовый санитарный'
 };
-const GL_THR = {
+export const GL_THR = {
   none: 'Без порога (пол в одной плоскости, трап)',
   alu: 'Порог алюминиевый 15 мм',
   glass: 'Стеклянный барьер 50 мм',
   step: 'Бортик (под плитку) 40 мм'
 };
-const GL_HANDLE = {
+export const GL_HANDLE = {
   knob: 'Кноб Ø40',
   pull300: 'Ручка-скоба 300 мм',
   pull450: 'Ручка-скоба 450 мм',
   towel: 'Ручка-полотенцедержатель 600 мм',
   slot: 'Ручка врезная (вырез)'
 };
-const GL_FIN = { chrome: 'Хром', satin: 'Сатин', black: 'Чёрный матовый', bronze: 'Бронза', gold: 'Золото' };
-const GL_FIN_COL = { chrome: '#d4d8dc', satin: '#b9bcbf', black: '#2a2c2f', bronze: '#8a6a45', gold: '#c9a54c' };
+export const GL_FIN = { chrome: 'Хром', satin: 'Сатин', black: 'Чёрный матовый', bronze: 'Бронза', gold: 'Золото' };
+export const GL_FIN_COL = { chrome: '#d4d8dc', satin: '#b9bcbf', black: '#2a2c2f', bronze: '#8a6a45', gold: '#c9a54c' };
 
 /* ---------- processing rules ---------- */
-const TEMP_MIN = [100, 250];
-const TEMP_MIN_HOLES = [150, 400];
+export const TEMP_MIN = [100, 250];
+export const TEMP_MIN_HOLES = [150, 400];
 const TEMP_MAX = [3200, 7000];
 const ASPECT_MAX = 10;
 function holeRules(t) {
@@ -148,7 +148,7 @@ function temperCheck(w, h, t, processed) {
 }
 
 /* ---------- defaults ---------- */
-function glassCfg(e) {
+export function glassCfg(e) {
   const sh = (e.use || 'shower') === 'shower';
   const d = {
     use: sh ? 'shower' : 'part',
@@ -312,7 +312,7 @@ function glassPanels(e, ceil, wallAt) {
  * The run of a channel profile under or over a fixed pane: [s0, s1] in the frame of the pane, on its axis. At a
  * corner of the run where the neighbour pane is fixed too the profile goes to the vertex and is mitred there.
  */
-function glassProfRun(p) {
+export function glassProfRun(p) {
   const mit = (c, nb) => c && nb && nb.kind === 'fix' && nb.seg !== p.seg;
   return {
     s0: mit(p.cL, p.nL) ? p.cL.sv : 0,
@@ -325,7 +325,7 @@ function glassProfRun(p) {
  * The run of a threshold under a pane (any kind: it runs under doors too): to the vertex at a corner of the run
  * where there is a neighbour pane on the other segment, with the mitre k (0 — a square end).
  */
-function glassThrRun(p) {
+export function glassThrRun(p) {
   const mit = (c, nb) => !!(c && nb && nb.seg !== p.seg);
   const mL = mit(p.cL, p.nL),
     mR = mit(p.cR, p.nR);
@@ -340,7 +340,7 @@ function glassProfLen(p, P) {
  * Hardware, processing and loads of a glass run. walls — function(p) → the wall at a plan point (or null).
  * Returns { panels, items: [{k, n, q, u}], holes, loads: [...], issues: [[lvl, msg]] }.
  */
-function glassCalc(e, ceil, wallAt) {
+export function glassCalc(e, ceil, wallAt) {
   const c = glassCfg(e);
   const P_ = glassPanels(e, ceil, wallAt);
   const t = +c.t,

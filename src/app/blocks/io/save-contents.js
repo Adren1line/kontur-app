@@ -1,3 +1,8 @@
+import { esc } from '../uikit/dom.js';
+import { openWindow } from '../uikit/window.js';
+import { S } from '../../core/document.js';
+import { snapshot } from '../../core/history.js';
+
 /**
  * io/save-contents.js
  *
@@ -33,7 +38,7 @@ function saveContents() {
   };
 }
 /** The project JSON for a file; lean — without the service data: agent runs, AR note photos, geolocation, attached files. */
-function saveSnapshot(lean) {
+export function saveSnapshot(lean) {
   const js = snapshot();
   if (!lean) return js;
   const o = JSON.parse(js);
@@ -53,7 +58,7 @@ function saveSnapshot(lean) {
  * Asks before a project is written to a file: lists what goes in (saveContents) and offers «Без служебных данных».
  * enc — the file will be encrypted with the project password. Resolves { lean } or null when cancelled.
  */
-function saveAsk(what, enc) {
+export function saveAsk(what, enc) {
   const c = saveContents();
   const rows = [
     c.notes ? `заметок AR: ${c.notes}${c.photos ? `, из них с фото: ${c.photos}` : ''}` : '',

@@ -1,3 +1,84 @@
+import { byId } from '../building/walls/walls.js';
+import {
+  MF3,
+  MF3_FOV,
+  mf3AxisT,
+  mf3Basis,
+  mf3Fit,
+  mf3GL,
+  mf3Mats,
+  mf3Normals,
+  mf3Pick,
+  mf3Proj,
+  mf3Ray,
+  mf3Zoom,
+  v3add,
+  v3dot,
+  v3mul,
+  v3sub,
+} from './manifold-3d.js';
+import {
+  mfMigrate,
+  mpAddPipe,
+  mpApplyTemplate,
+  mpConnect,
+  mpCopy,
+  mpDelete,
+  mpDisconnect,
+  mpDo,
+  mpFixLinks,
+  mpGroup,
+  mpInsertAt,
+  mpInsertFree,
+  mpLinkOf,
+  mpMirror,
+  mpMove,
+  mpName,
+  mpPart,
+  mpRotate,
+  mpXf,
+} from './manifold-ops.js';
+import {
+  MP_CATS,
+  mpBar,
+  mpCatalog,
+  mpCatalogCards,
+  mpChecks,
+  mpKind,
+  mpNew,
+  mpNoArt,
+  mpPorts,
+  mpRec,
+} from './manifold-parts.js';
+import { mfCabFit, mfTeceRecs } from './manifold-tece.js';
+import {
+  MFCTRL,
+  MFP,
+  MFT,
+  MF_DN,
+  MF_LSYS,
+  manifoldState,
+  mfBuild,
+  mfCfg,
+  mfClash,
+  mfItems,
+  mfLay,
+  mfNodes,
+  mfPowerHTML,
+  mfRotP,
+  mfSchemeTab,
+} from './manifold.js';
+import { PSYS } from './pipes.js';
+import { esc } from '../uikit/dom.js';
+import { log } from '../uikit/messages.js';
+import { fitPop } from '../uikit/popfit.js';
+import { smoothNormals } from '../view3d/scene.js';
+import { bus } from '../../core/bus.js';
+import { $, TAU } from '../../core/env.js';
+import { clamp } from '../../core/geom.js';
+import { changed, pushUndo, redo, undo } from '../../core/history.js';
+import { MB, meshState } from '../../core/mesh.js';
+
 /**
  * blocks/plumbing/manifold-ed
  *
@@ -37,7 +118,7 @@ function mfeOnModel() {
 /** Mode of the collector tab: 'scheme' or '3d' (the constructor opens in the 3D editor). */
 let MFMODE = '3d';
 /** State of the constructor: the node id, the selection (part ids), the active command, the working plane, the snap step and the cursor data. */
-const MFE = {
+export const MFE = {
   id: null,
   sel: [],
   tool: null,
@@ -494,7 +575,7 @@ function mfeTool(tool) {
   mfeSide();
 }
 /** Selects the parts ids (replacing the selection) and refreshes the panels. */
-function mfeSelect(ids) {
+export function mfeSelect(ids) {
   MFE.sel = ids.filter((v, i) => ids.indexOf(v) === i);
   manifoldState.MFSEL = MFE.sel.length === 1 ? MFE.sel[0] : null;
   mfeDraw();
@@ -834,7 +915,7 @@ const mfeWantsNumber = () => {
   return !!T && (((T.k === 'move' || T.k === 'copy') && T.ph === 'to') || (T.k === 'pipe' && T.pts.length > 0));
 };
 /** Closes what Esc closes first: the dynamic field, the command (phase), the selection; true when something was closed (for the keyboard handler of the window). */
-function mf3Esc() {
+export function mf3Esc() {
   const mn = document.querySelector('.mfx-menu');
   if (mn) {
     mn.remove();
@@ -1272,7 +1353,7 @@ function mfeRotate(a, deg) {
   mfeOp(c => mpRotate(c, MFE.sel, ax, deg));
 }
 /** A command of the command bar or of the panel by its name. */
-function mfeCmd(k) {
+export function mfeCmd(k) {
   const e = mfeNode();
   if (!e) return;
   const c = mfCfg(e);
@@ -1881,12 +1962,12 @@ function mfeKey(ev) {
   }
 }
 /** Opens the 3D constructor on the node id (the mode and the node of the collector tab); the caller opens the window (openMEP('coll')). */
-function mfeOpen3D(id) {
+export function mfeOpen3D(id) {
   MFMODE = '3d';
   manifoldState.MFNODE = id;
 }
 /** The collector tab of the window: for the node being edited the scheme or the 3D constructor; a node of the old format is moved to parts when the tab opens. */
-function renderCollTab(el) {
+export function renderCollTab(el) {
   const nodes = mfNodes();
   if (!manifoldState.MFNODE || !nodes.includes(byId(manifoldState.MFNODE)))
     manifoldState.MFNODE = nodes[0] ? nodes[0].id : null;

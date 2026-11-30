@@ -1,3 +1,20 @@
+import { aluChecks } from './openings/curtain-walls.js';
+import { glassChecks } from './openings/glass.js';
+import { isWallOpening, openingsOverlap } from './openings/opening-place.js';
+import { openingChecks } from './openings/openings.js';
+import { slabPassIssues } from './slabs/slab-openings.js';
+import { stairChecks } from './stairs/stairs.js';
+import { gbodyCalc } from './structure/gkl-bodies.js';
+import { hostPt, isCons, loadCheck, tubeSec } from './structure/reinforcement.js';
+import { hatchIssues } from './structure/revision-hatches.js';
+import { structClashIssues } from './structure/struct-clash.js';
+import { cavityOf, computeType, isFramedType, isRC, typeOf } from './walls/wall-types.js';
+import { RFK, byId, gklWall, opInfo, wallNiches } from './walls/walls.js';
+import { checkRule } from '../checks/validation.js';
+import { S, visible } from '../../core/document.js';
+import { fmt, mid, polyCentroid, sub } from '../../core/geom.js';
+import { XT } from '../../core/xt.js';
+
 /**
  * blocks/building/checks-building.js
  *

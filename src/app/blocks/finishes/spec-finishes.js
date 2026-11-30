@@ -1,3 +1,9 @@
+import { wallSpecArea } from '../building/spec-building.js';
+import { FIN, RAL } from '../building/walls/wall-types.js';
+import { sideObstArea, zonesArea, zonesSpec } from './finishing.js';
+import { specSection } from '../spec/spec.js';
+import { query } from '../../core/query.js';
+
 /**
  * blocks/finishes/spec-finishes
  *

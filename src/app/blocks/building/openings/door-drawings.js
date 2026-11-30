@@ -1,3 +1,10 @@
+import { CLOSER_T, GLASS_K, HANDLE_SER, LEAF_ST } from './door-hw.js';
+import { DCOL, GLASS_T, HANDLE_T, HINGE_T, LOCK_T, STOP_T, defEntry, doorModel, leafSize } from './doors.js';
+import { getProf } from '../walls/profiles.js';
+import { dimS, fdFrame, fdScale, niceK, svgL, svgR, svgT } from '../../furniture/furniture-drawings.js';
+import { esc } from '../../uikit/dom.js';
+import { S } from '../../../core/document.js';
+
 /**
  * blocks/building/openings/door-drawings.js
  *
@@ -18,13 +25,13 @@
 
 /* ---------- hardware and milling data ---------- */
 /** Concealed thresholds: none, an automatic drop seal milled into the leaf bottom, a profile threshold on the floor. */
-const THR_T = {
+export const THR_T = {
   none: 'Без порога',
   drop: 'Скрытый автоматический (в полотне)',
   profile: 'Порог-профиль на полу'
 };
 /** Rabbet seals in the frame. */
-const SEAL_T = { none: 'Без уплотнителя', pvc: 'ПВХ в паз коробки', sil: 'Силиконовый в паз коробки' };
+export const SEAL_T = { none: 'Без уплотнителя', pvc: 'ПВХ в паз коробки', sil: 'Силиконовый в паз коробки' };
 /**
  * Hinge mortises, mm: in the leaf edge and the frame. card — two cards mortised flush (card 100 × 30 × 2.5);
  * butterfly — surface mounted, no mortise; barrel — two threaded pins in drilled holes; hidden — a 3D concealed hinge
@@ -45,7 +52,7 @@ const HINGE_MILL = {
   }
 };
 /** Lock mortises in the leaf edge, the strike in the frame, the backset of the handle axis, mm. */
-const LOCK_MILL = {
+export const LOCK_MILL = {
   magnetic: {
     n: 'Магнитная защёлка',
     face: [24, 110, 3],
@@ -83,7 +90,7 @@ const LOCK_MILL = {
   none: null
 };
 /** Backset of the handle axis from the free edge of the leaf, mm. */
-function doorBackset(c) {
+export function doorBackset(c) {
   if (c.mode === 'entry') return 62;
   const L = LOCK_MILL[c.lock.type];
   return L ? L.bs : 50;
@@ -222,7 +229,7 @@ function profWD(pts) {
  * All numbers of the drawings: the parts with sizes and cuts, the millings with their places, the hardware and the
  * seal. One model for every sheet and for the specification.
  */
-function doorDrawModel(e) {
+export function doorDrawModel(e) {
   const M = doorModel(e);
   if (!M) return null;
   const c = M.c,
@@ -466,7 +473,7 @@ function doorDrawModel(e) {
   };
 }
 /** Rabbet seal of the door: contours, length with a reserve. */
-function sealCalc(e, M) {
+export function sealCalc(e, M) {
   M = M || (e && doorModel(e));
   if (!M) return { len: 0, buy: 0 };
   const c = M.c;
@@ -1839,7 +1846,7 @@ function ddAssembly(D) {
 }
 
 /** Sheets of the door drawing set (the same dialog as the furniture drawings). */
-function doorSheets(D) {
+export function doorSheets(D) {
   const out = [{ n: 'Эскиз', f: () => ddSketch(D) }];
   D.M.leaves.forEach((l, i) =>
     out.push({ n: D.M.leaves.length > 1 ? `Полотно ${i + 1}` : 'Полотно и наполнение', f: () => ddLeaf(D, i) })

@@ -1,3 +1,13 @@
+import { dirty } from '../view2d/render.js';
+import { applyVpLayers } from './sheet-model.js';
+import { camClip, camFill, camGeo } from './sheet-render.js';
+import { camFit, camOf, geoVer, soft3dPaint } from './soft3d.js';
+import { vcDraw, vcOrbit, vcPick, vcTween } from './viewcube.js';
+import { VW, viewsList } from './views.js';
+import { S, uiHooks } from '../../core/document.js';
+import { TFONT } from '../../core/env.js';
+import { changed, save } from '../../core/history.js';
+
 /**
  * blocks/views/sbox-view
  *

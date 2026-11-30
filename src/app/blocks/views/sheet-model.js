@@ -1,3 +1,7 @@
+import { LV, withLevelView } from '../building/slabs/levels.js';
+import { S, documentState, stageById } from '../../core/document.js';
+import { LSW_GROUPS } from '../../ui/layer-switch.js';
+
 /**
  * blocks/views/sheet-model
  *
@@ -11,29 +15,29 @@
 
 
 
-const SH_FMT = {
+export const SH_FMT = {
   A4: [210, 297],
   A3: [297, 420],
   A2: [420, 594],
   A1: [594, 841],
   A0: [841, 1189]
 };
-const SH_STAMP = {
+export const SH_STAMP = {
   gost3: 'ГОСТ Р 21.101, форма 3 (185×55)',
   gost3s: 'Форма 3 на первом листе, сокращённая (185×15) на остальных',
   studio: 'Студийная полоса (без граф подписей)',
   custom: 'Свой штамп (редактор)',
   none: 'Без штампа'
 };
-const SH_STAGE = ['П', 'Р', 'РП', 'ЭП'];
-const SH_STYLE = {
+export const SH_STAGE = ['П', 'Р', 'РП', 'ЭП'];
+export const SH_STYLE = {
   lines: 'Линии (чертёж)',
   hidden: 'Скрытые линии',
   revit: 'Тонированный с кромками',
   color: 'Цвет с контурами',
   shade: 'Тонировка без линий'
 };
-const SH_CAM = {
+export const SH_CAM = {
   iso: ['Изометрия ЮЗ', [1, 1, -0.82]],
   iso2: ['Изометрия ЮВ', [-1, 1, -0.82]],
   iso3: ['Изометрия СВ', [-1, -1, -0.82]],
@@ -66,7 +70,7 @@ function defTpl() {
     }
   };
 }
-function proj() {
+export function proj() {
   const x = S.x;
   if (!x.proj) x.proj = { tpl: defTpl(), sheets: [], cur: null, nid: 1 };
   const P_ = x.proj;
@@ -77,58 +81,58 @@ function proj() {
   return P_;
 }
 const shById = id => proj().sheets.find(s => s.id === id);
-const shCur = () => shById(proj().cur) || proj().sheets[0] || null;
+export const shCur = () => shById(proj().cur) || proj().sheets[0] || null;
 /** Sheet size, mm [w, h] (landscape: the long side horizontal). */
-function shSize(sh) {
+export function shSize(sh) {
   const T = proj().tpl;
   const [a, b] = SH_FMT[(sh && sh.fmt) || T.fmt] || SH_FMT.A3;
   const o = (sh && sh.orient) || T.orient;
   return o === 'port' ? [a, b] : [b, a];
 }
-const shIndex = sh => proj().sheets.indexOf(sh);
-function addSheet(name, o = {}) {
+export const shIndex = sh => proj().sheets.indexOf(sh);
+export function addSheet(name, o = {}) {
   const P_ = proj();
   const sh = { id: P_.nid++, name: name || `Лист ${P_.sheets.length + 1}`, items: [], ...o };
   P_.sheets.push(sh);
   P_.cur = sh.id;
   return sh;
 }
-function itemById(sh, id) {
+export function itemById(sh, id) {
   return sh ? sh.items.find(i => i.id === id) : null;
 }
-function newItemId() {
+export function newItemId() {
   const P_ = proj();
   return 1000 + P_.nid++;
 }
 /** The drawable area inside the frame: [x0, y0, x1, y1] (ГОСТ: 20 mm on the left, 5 elsewhere). */
-function shInner(sh) {
+export function shInner(sh) {
   const [W, H] = shSize(sh);
   return [20, 5, W - 5, H - 5];
 }
 
 /* ---------- viewport mapping (plan): paper ↔ model ---------- */
-const vpN = it => +it.scale || 50;
+export const vpN = it => +it.scale || 50;
 /** The window angle of a viewport (rad): the content turned counter-clockwise on the paper about the window centre; 0 — none. */
-const vpAng = it => +it.rot || 0;
+export const vpAng = it => +it.rot || 0;
 /** Centre of the window of a viewport on the paper (the centre of its box). */
-function vpPC(it) {
+export function vpPC(it) {
   return { x: it.x + it.w / 2, y: it.y + it.h / 2 };
 }
 /** The vector p turned counter-clockwise by the angle a (rad) about the origin. */
-function turnP(a, p) {
+export function turnP(a, p) {
   if (!a) return { x: p.x, y: p.y };
   const c = Math.cos(a),
     s = Math.sin(a);
   return { x: p.x * c - p.y * s, y: p.x * s + p.y * c };
 }
 /** model → paper for a plan viewport */
-function m2p(it, m) {
+export function m2p(it, m) {
   const c = vpPC(it),
     N = vpN(it),
     d = turnP(vpAng(it), { x: (m.x - it.src.cx) / N, y: (m.y - it.src.cy) / N });
   return { x: c.x + d.x, y: c.y + d.y };
 }
-function p2m(it, p) {
+export function p2m(it, p) {
   const c = vpPC(it),
     N = vpN(it),
     d = turnP(-vpAng(it), { x: p.x - c.x, y: p.y - c.y });
@@ -138,7 +142,7 @@ function p2m(it, p) {
  * The model view (x, y, k) that shows the viewport where it is on the paper view pv: the view point is the model point
  * that lies under the centre of the paper view (a turned window: the turn about the window centre is part of it).
  */
-function vpModelView(it, pv) {
+export function vpModelView(it, pv) {
   const c = vpPC(it),
     N = vpN(it),
     d = turnP(-vpAng(it), { x: pv.x - c.x, y: pv.y - c.y });
@@ -154,9 +158,9 @@ function paperFromModelView(it, mv) {
 
 /* ---------- window shape: a rectangle or a contour (polygon on the paper) ---------- */
 /** The contour of a viewport (points on the paper, mm) or null for the usual rectangular window. */
-const vpPoly = it => (Array.isArray(it.poly) && it.poly.length > 2 ? it.poly : null);
+export const vpPoly = it => (Array.isArray(it.poly) && it.poly.length > 2 ? it.poly : null);
 /** Box [x0, y0, x1, y1] of points. */
-function polyBox(pts) {
+export function polyBox(pts) {
   let x0 = Infinity,
     y0 = Infinity,
     x1 = -Infinity,
@@ -170,7 +174,7 @@ function polyBox(pts) {
   return [x0, y0, x1, y1];
 }
 /** True when the paper point p is inside the window of the viewport (its contour, else its rectangle). */
-function vpHas(it, p) {
+export function vpHas(it, p) {
   if (!(p.x >= it.x && p.x <= it.x + it.w && p.y >= it.y && p.y <= it.y + it.h)) return false;
   const P_ = vpPoly(it);
   if (!P_) return true;
@@ -187,9 +191,9 @@ function vpHas(it, p) {
 /** Bumps of the document version made by temporary level switches while drawing sheets (not real edits). */
 const shVer = { bump: 0 };
 /** document version without those bumps — the cache key of sheet rasters and 3D geometry */
-const effVer = () => documentState.docVer - shVer.bump;
+export const effVer = () => documentState.docVer - shVer.bump;
 /** Runs fn on the entities of level id (levels.withLevel), not counting its version bumps as edits. */
-function withLv(id, fn) {
+export function withLv(id, fn) {
   const before = documentState.docVer;
   try {
     return withLevelView(id, fn);
@@ -197,7 +201,7 @@ function withLv(id, fn) {
     shVer.bump += documentState.docVer - before;
   }
 }
-const lvName = id => {
+export const lvName = id => {
   const l = LV().list.find(x => x.id === id);
   return l ? l.n : '';
 };
@@ -206,7 +210,7 @@ const groupOfLayer = name => {
   return g ? g[0] : 'other';
 };
 /** Applies the layer states of a viewport (by discipline groups); returns a restore function. */
-function applyVpLayers(it) {
+export function applyVpLayers(it) {
   const keep = S.layers.map(l => [l, l.on, l.dim]);
   // a viewport with a drafting stage: the stage's layer states first (live ones if the stage is open in the model)
   const sid = it && it.src && it.src.stage;
@@ -238,7 +242,7 @@ function applyVpLayers(it) {
     }
   };
 }
-const VP_PRESET = {
+export const VP_PRESET = {
   plan: { arch: 'on', ann: 'on', fin: 'dim', furn: 'on', el: 'off', water: 'off', heat: 'off', vent: 'off' },
   arch: { arch: 'on', ann: 'on', fin: 'off', furn: 'off', el: 'off', water: 'off', heat: 'off', vent: 'off' },
   furn: { arch: 'on', ann: 'on', fin: 'dim', furn: 'on', el: 'off', water: 'off', heat: 'off', vent: 'off' },
@@ -248,7 +252,7 @@ const VP_PRESET = {
   heat: { arch: 'dim', ann: 'on', fin: 'dim', furn: 'off', el: 'off', water: 'off', heat: 'on', vent: 'off' },
   vent: { arch: 'dim', ann: 'on', fin: 'off', furn: 'off', el: 'off', water: 'off', heat: 'off', vent: 'on' }
 };
-const VP_PRESET_N = {
+export const VP_PRESET_N = {
   '': 'Как сейчас в модели',
   plan: 'План расстановки',
   arch: 'Обмерный / архитектура',

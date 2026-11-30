@@ -1,3 +1,7 @@
+import { opInfo, wallInfo } from '../walls/walls.js';
+import { S, pickable } from '../../../core/document.js';
+import { add, clamp, dist, dot, mul, segPt, sub } from '../../../core/geom.js';
+
 /**
  * blocks/building/openings/opening-place.js
  *
@@ -14,11 +18,11 @@
 /** Element types that cut a hole in a wall by their own place along it. */
 const OPENING_TYPES = ['door', 'window', 'opening'];
 /** The message of an opening that has no wall (or no free place) at the point it was moved or copied to. */
-const OPENING_OFF_MSG = 'проём не на стене — пропущен';
+export const OPENING_OFF_MSG = 'проём не на стене — пропущен';
 /** The message of an opening whose place on the wall is taken by another opening (or by another one of the same group). */
-const OPENING_BUSY_MSG = 'место занято другим проёмом — пропущен';
+export const OPENING_BUSY_MSG = 'место занято другим проёмом — пропущен';
 /** True for a door, a window or an opening (a hole in a wall). */
-const isWallOpening = e => !!e && OPENING_TYPES.includes(e.type);
+export const isWallOpening = e => !!e && OPENING_TYPES.includes(e.type);
 /** Height stretch of an opening above the floor: [sill, sill + h]. */
 const zSpan = o => [+o.sill || 0, (+o.sill || 0) + (+o.h || 0)];
 /** Other openings of the same wall, except the ones whose ids are in `except` (an id, a Set of ids or null). */
@@ -27,7 +31,7 @@ function neighbours(host, except) {
   return S.ents.filter(e => isWallOpening(e) && e.host === host && !(ex && ex.has(e.id)));
 }
 /** True when two openings of one wall overlap: their stretches along the wall and their heights both overlap by more than 0.5 mm. */
-function openingsOverlap(a, b) {
+export function openingsOverlap(a, b) {
   const z = zSpan(a),
     zq = zSpan(b);
   if (z[1] <= zq[0] + 0.5 || zq[1] <= z[0] + 0.5) return false;
@@ -38,7 +42,7 @@ function openingBusy(o, except) {
   return neighbours(o.host, except).some(q => openingsOverlap(o, q));
 }
 /** The free place for an opening o on the wall `host` nearest to the wished centre t; null when it does not fit anywhere. */
-function openingSlot(host, t, o, except) {
+export function openingSlot(host, t, o, except) {
   const wi = wallInfo(host);
   const lo = o.w / 2,
     hi = wi.L - o.w / 2;
@@ -75,7 +79,7 @@ function wallUnder(p, extra = 100) {
  * Sets host, t, flip (the side the door opens to) and hand; when there is no wall (or it is shorter than the opening)
  * marks n as off (a hidden property `_off`, see openingOff) and leaves it as it was.
  */
-function openingRehost(n, e, f) {
+export function openingRehost(n, e, f) {
   const I = opInfo(e);
   if (!I) return;
   const c1 = f(I.c);
@@ -95,7 +99,7 @@ function openingRehost(n, e, f) {
   if (dot(du, wi.u) < 0) n.hand = !e.hand;
 }
 /** True when the copy n made by mapEnt cannot stand: it has no wall, or its place is taken (the openings in `except` are leaving). */
-function openingOff(n, except) {
+export function openingOff(n, except) {
   if (!isWallOpening(n)) return false;
   return !!n._off || openingBusy(n, except);
 }
@@ -105,7 +109,7 @@ function openingOff(n, except) {
  * against each other; a dropped one frees nothing it did not hold. `leaving` (a Set of ids or null for a copy) says that the originals go away.
  * Returns the messages aligned with the pairs ('' — stands).
  */
-function openingOffGroup(pairs, leaving) {
+export function openingOffGroup(pairs, leaving) {
   const msgs = pairs.map(([, n]) => (n._off ? OPENING_OFF_MSG : ''));
   const live = () => pairs.map((_, i) => i).filter(i => !msgs[i]);
   for (;;) {

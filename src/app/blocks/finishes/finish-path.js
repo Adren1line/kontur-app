@@ -1,3 +1,9 @@
+import { arcOf, arcPt } from '../building/walls/wall-arc.js';
+import { wallFaceRounds } from '../building/walls/wall-corners.js';
+import { joinsAll, wallInfo } from '../building/walls/walls.js';
+import { faceFinishAt } from './finishing.js';
+import { P, add, dot, mul, nrm, sub } from '../../core/geom.js';
+
 /**
  * blocks/finishes/finish-path
  *
@@ -14,14 +20,14 @@
 
 
 /** Defaults of a panel layout per material key (width along the face, height 0 = whole zone, joint). */
-const PANEL_DEF = {
+export const PANEL_DEF = {
   veneer: { pw: 1200, ph: 0, pg: 0, bend: 'smooth' },
   mdfp: { pw: 1200, ph: 0, pg: 0, bend: 'smooth' },
   hpl: { pw: 1300, ph: 0, pg: 4, bend: 'seg' }
 };
 
 /** Face path of a wall side: { s0, s1, L, at(s, d) → point, out(s) → outward unit vector, xs(s) → wall x or null }. */
-function facePath(w, side, opt = {}) {
+export function facePath(w, side, opt = {}) {
   const wi = wallInfo(w);
   const A = arcOf(w);
   const L = wi.L,
@@ -103,7 +109,7 @@ function facePath(w, side, opt = {}) {
 }
 
 /** Thickness of the finish on a wall side at s (clamped to the wall) and height z: the face the trims sit on. */
-function finAt(w, side, s, z) {
+export function finAt(w, side, s, z) {
   const L = wallInfo(w).L;
   try {
     return faceFinishAt(w, side, Math.max(0, Math.min(L, s)), z).th || 0;
@@ -112,7 +118,7 @@ function finAt(w, side, s, z) {
   }
 }
 /** The developed s range of a zone: a zone reaching a wall end continues around its rounding (unless wrap is off). */
-function zoneSpan(F, z) {
+export function zoneSpan(F, z) {
   const wrap = z.wrap !== false;
   const a = wrap && z.x0 <= 5 ? F.s0 : Math.max(F.s0, z.x0);
   const b = wrap && z.x1 >= F.L - 5 ? F.s1 : Math.min(F.s1, z.x1);
@@ -120,7 +126,7 @@ function zoneSpan(F, z) {
 }
 
 /** Panel layout of a zone: columns [sa, sb] along the face and rows [za, zb]; joints of pg mm between panels. */
-function panelGrid(z, sa, sb) {
+export function panelGrid(z, sa, sb) {
   const D = PANEL_DEF[z.k] || { pw: 1200, ph: 0, pg: 0 };
   const pw = +z.pw > 50 ? +z.pw : D.pw,
     ph = +z.ph > 50 ? +z.ph : D.ph,
@@ -149,7 +155,7 @@ function panelGrid(z, sa, sb) {
  * Flat panels cannot cross a bend: a panel is cut at the joins of the straight face and a rounding, and on a curved
  * part into facets no wider than segw (the width of a segment on a curve, set per zone; 150 mm by default).
  */
-function segSplit(F, a, b, segw) {
+export function segSplit(F, a, b, segw) {
   const cuts = [a];
   for (const j of [F.xa, F.xb]) if (j > a + 1 && j < b - 1) cuts.push(j);
   cuts.push(b);
@@ -167,15 +173,15 @@ function segSplit(F, a, b, segw) {
   return out;
 }
 /** Width of a segment on a curve for a zone, mm. */
-const zoneSegW = z => (+z.segw > 20 ? +z.segw : 150);
+export const zoneSegW = z => (+z.segw > 20 ? +z.segw : 150);
 
 /** Bending mode of a zone: 'smooth' (bent with the face) or 'seg' (flat facets). */
-function zoneBend(z) {
+export function zoneBend(z) {
   return z.bend || (PANEL_DEF[z.k] || {}).bend || 'smooth';
 }
 
 /** s samples of a piece of the face: dense on curved parts (≤ 4°, ≤ 60 mm), the ends only on straight ones. */
-function faceSamples(F, sa, sb) {
+export function faceSamples(F, sa, sb) {
   if (!F.bentAt(sa, sb)) return [sa, sb];
   const xs = [sa];
   let s = sa;
@@ -196,7 +202,7 @@ function faceSamples(F, sa, sb) {
  * wall base added by the caller's zw). Smooth: a bent strip; seg: one flat box from edge to edge, moved out by the
  * sagitta on a convex face.
  */
-function panelMesh(mb, F, sa, sb, za, zb, da, db, col, seg, zw = 0) {
+export function panelMesh(mb, F, sa, sb, za, zb, da, db, col, seg, zw = 0) {
   const tri = (a, b, c) => mb.tri3(col, a, b, c);
   const quad = (a, b, c, d) => (tri(a, b, c), tri(a, c, d));
   const V = (p, z) => [p.x, p.y, z + zw];
@@ -242,7 +248,7 @@ function panelMesh(mb, F, sa, sb, za, zb, da, db, col, seg, zw = 0) {
 }
 
 /** Plan outline of a panel band (depth da…db): a closed polygon in world x/y. */
-function panelPlan(F, sa, sb, da, db, seg) {
+export function panelPlan(F, sa, sb, da, db, seg) {
   if (seg && F.bentAt(sa, sb)) {
     const A = F.at(sa, da),
       B = F.at(sb, da);

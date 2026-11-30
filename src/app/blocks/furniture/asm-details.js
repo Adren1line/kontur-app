@@ -1,3 +1,5 @@
+import { svgT } from './furniture-drawings.js';
+
 /**
  * blocks/furniture/asm-details
  *
@@ -249,7 +251,7 @@ const ASMD = {
  * Detail of the fastening for the key at (x, y, w, h) of the sheet: a frame, the title «Узел …» and the drawing scaled to the box.
  * c = { t, hSize, hingeN }; returns '' for an unknown key.
  */
-function asmDetail(key, x, y, w, h, c = {}, label = 'А') {
+export function asmDetail(key, x, y, w, h, c = {}, label = 'А') {
   const f = ASMD[key];
   if (!f) return '';
   const k = Math.min(w / 100, (h - 8) / 80);
