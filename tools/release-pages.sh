@@ -19,7 +19,7 @@ touch .nojekyll
 git add -A
 git -c user.name="Adren1line" -c user.email="Adren1line@users.noreply.github.com" commit -qm "$1
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01ARbRFbFkfc3cN16gVwR1qB" || true
 git push -q origin main
 git log --oneline -1

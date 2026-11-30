@@ -1,0 +1,47 @@
+{
+  "id": "poloplast-01755",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "01755",
+  "name": "Соединительный хомут DN110 ASV",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 01755: Соединительный хомут DN110 ASV",
+      "col": "#c9ccce"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 01755: Соединительный хомут DN110 ASV",
+      "col": "#26282a"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 01755: Соединительный хомут DN110 ASV",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "asv",
+    "dn": {},
+    "d": 110,
+    "ri": 63.44,
+    "w": 37,
+    "c": [
+      0,
+      0,
+      18.5
+    ],
+    "pipe": [],
+    "src": "01755 DN110 Соединительный хомут POLO-KAL NG ASV"
+  },
+  "ports": []
+}

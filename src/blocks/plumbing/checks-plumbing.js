@@ -28,6 +28,7 @@ import { fitPortIssues } from './pipe-fit.js';
 import { pwIssues } from './pipe-inwall.js';
 import { VMAX, pipeHyd, sewerChecks } from './pipe-network.js';
 import { PSYS, SEW_MIN, decompose, pipeEnds, pipeModules, pkind, portsOf } from './pipes.js';
+import { rkChecks, rkTees } from './riser-sewer.js';
 import { instGeo } from './sanitary-lib.js';
 import { pipeFloorHits } from './sewer-gen.js';
 import { vtGeo, vtOf } from './viega-traps.js';
@@ -322,6 +323,20 @@ checkRule('fix-vtrap', {
         `Толщина облицовки ${Math.round(g.fin)} мм вне 20–60 мм для сифона Viega ${vtOf(e).art}: гильзу не подобрать — измените облицовку или модель сифона.`,
         e.p
       );
+  }
+});
+/**
+ * The sewer riser of POLO-KAL NG (order 46): the fittings that do not fit under one another at the given heights are moved down by the layout — the message says by how much.
+ * The riser of the series pp builds nothing of the kind.
+ */
+checkRule('fix-riserk', {
+  order: 46,
+  sweep: 'ents',
+  types: ['fix'],
+  visible: true,
+  each(e, { add: add_ }) {
+    if (e.kind !== 'riserK' || !e.cfg) return;
+    for (const m of rkChecks(e, rkTees(e))) add_(e, 'warn', m, e.p);
   }
 });
 checkRule('screeds', { order: 70, run: ({ add }) => screedIssues(add) });

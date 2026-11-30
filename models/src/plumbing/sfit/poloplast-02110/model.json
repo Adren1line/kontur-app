@@ -1,0 +1,94 @@
+{
+  "id": "poloplast-02110",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02110",
+  "name": "Отвод DN40 15° PKB",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02110: Отвод DN40 15° PKB",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02110: Отвод DN40 15° PKB",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02110: Отвод DN40 15° PKB",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "elbow",
+    "dn": {
+      "a": 40,
+      "b": 40
+    },
+    "ang": 15,
+    "c": [
+      0,
+      0,
+      53.76
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 40,
+        "kind": "spig",
+        "stop": 41.7
+      },
+      {
+        "id": "b",
+        "d": 40,
+        "kind": "sock",
+        "stop": 43.9
+      }
+    ],
+    "src": "02110 Отвод 40x15° PKB POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 40,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø40, гладкий конец: в раструб трубы на 41.7 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 40,
+      "p": [
+        13.21,
+        0,
+        103.05
+      ],
+      "dir": [
+        0.258819,
+        0,
+        0.9659258000000001
+      ],
+      "n": "Ø40, раструб: труба упирается на 43.9 мм"
+    }
+  ]
+}

@@ -134,13 +134,13 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 10 | (встроена) | src/blocks/building/walls/wall-types.js:407 | building |
-| 20 | (встроена) | src/blocks/finishes/moldings.js:919 | finishes |
+| 20 | (встроена) | src/blocks/finishes/moldings.js:973 | finishes |
 | 30 | (встроена) | src/blocks/building/openings/doors.js:397 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 40 | (встроена) | src/app/migrate.js:25 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:626 | electrical |
 | 50 | (встроена) | src/blocks/hvac/air-calc.js:1154 | hvac |
-| 55 | (встроена) | src/blocks/plumbing/pipes.js:88 | plumbing |
+| 55 | (встроена) | src/blocks/plumbing/pipes.js:95 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:675 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
@@ -185,14 +185,14 @@
 | 170 | `electrical-fittings` | Электроустановочные изделия (модульно) | src/blocks/electrical/spec-electrical.js:96 | electrical |
 | 172 | `network` | Сеть и Wi-Fi | src/blocks/network/spec-network.js:8 | network |
 | 180 | `panel` | Щит (по составу из вкладки «Щит») | src/blocks/electrical/spec-electrical.js:97 | electrical |
-| 190 | `water` | Водоснабжение | src/blocks/plumbing/spec-plumbing.js:15 | plumbing |
-| 200 | `sewer` | Канализация | src/blocks/plumbing/spec-plumbing.js:16 | plumbing |
-| 205 | `sewerbuy` |  | src/blocks/plumbing/spec-plumbing.js:17 | plumbing |
-| 210 | `heating` | Отопление | src/blocks/plumbing/spec-plumbing.js:27 | plumbing |
-| 220 | `collector` | Коллектор водоснабжения | src/blocks/plumbing/spec-plumbing.js:28 | plumbing |
+| 190 | `water` | Водоснабжение | src/blocks/plumbing/spec-plumbing.js:16 | plumbing |
+| 200 | `sewer` | Канализация | src/blocks/plumbing/spec-plumbing.js:17 | plumbing |
+| 205 | `sewerbuy` |  | src/blocks/plumbing/spec-plumbing.js:18 | plumbing |
+| 210 | `heating` | Отопление | src/blocks/plumbing/spec-plumbing.js:28 | plumbing |
+| 220 | `collector` | Коллектор водоснабжения | src/blocks/plumbing/spec-plumbing.js:29 | plumbing |
 | 9000 | `colors` | Цвета и покрытия (RAL Classic / NCS) | src/ui/spec-colors.js:10 | shell |
 | 10000 | `catalog` | Мебель и оборудование из каталога | src/ui/spec-catalog.js:11 | shell |
-| — | `?` |  | src/blocks/plumbing/spec-plumbing.js:44 | plumbing |
+| — | `?` |  | src/blocks/plumbing/spec-plumbing.js:45 | plumbing |
 
 ## checkRule
 
@@ -203,19 +203,20 @@
 | 10 | `finish-zones` |  | src/blocks/finishes/checks-finishes.js:18 | finishes |
 | 20 | `wall-niches` |  | src/blocks/building/checks-building.js:49 | building |
 | 30 | `dev-box` |  | src/blocks/electrical/checks-electrical.js:34 | electrical |
-| 32 | `dev-socket-bath` |  | src/blocks/plumbing/checks-plumbing.js:37 | plumbing |
+| 32 | `dev-socket-bath` |  | src/blocks/plumbing/checks-plumbing.js:38 | plumbing |
 | 34 | `dev-beam` |  | src/blocks/electrical/checks-electrical.js:71 | electrical |
 | 36 | `wire-bearing-wall` |  | src/blocks/electrical/checks-electrical.js:84 | electrical |
 | 38 | `door-window` |  | src/blocks/building/checks-building.js:86 | building |
 | 39 | `openings-overlap` |  | src/blocks/building/checks-building.js:107 | building |
-| 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:64 | plumbing |
-| 42 | `pipe` |  | src/blocks/plumbing/checks-plumbing.js:114 | plumbing |
-| 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:190 | plumbing |
-| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:331 | plumbing |
+| 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:65 | plumbing |
+| 42 | `pipe` |  | src/blocks/plumbing/checks-plumbing.js:115 | plumbing |
+| 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:191 | plumbing |
+| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:346 | plumbing |
+| 46 | `fix-riserk` |  | src/blocks/plumbing/checks-plumbing.js:332 | plumbing |
 | 46 | `fix-socket` |  | src/blocks/electrical/checks-electrical.js:111 | electrical |
-| 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:310 | plumbing |
-| 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:210 | plumbing |
-| 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:274 | plumbing |
+| 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:311 | plumbing |
+| 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:211 | plumbing |
+| 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:275 | plumbing |
 | 50 | `wall` |  | src/blocks/building/checks-building.js:148 | building |
 | 52 | `load` |  | src/blocks/building/checks-building.js:195 | building |
 | 54 | `reinf` |  | src/blocks/building/checks-building.js:212 | building |
@@ -225,8 +226,8 @@
 | 62 | `switches` |  | src/blocks/electrical/checks-electrical.js:140 | electrical |
 | 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:141 | electrical |
 | 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:142 | electrical |
-| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:327 | plumbing |
-| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:328 | plumbing |
+| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:342 | plumbing |
+| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:343 | plumbing |
 | 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:143 | electrical |
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:243 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |

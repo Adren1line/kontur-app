@@ -1,0 +1,95 @@
+{
+  "id": "poloplast-01854",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "01854",
+  "name": "Крепёжный шумопоглощающий хомут POLO-CLIP HS DN90_110 PKEHP",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 01854: Крепёжный шумопоглощающий хомут POLO-CLIP HS DN90_110 PKEHP",
+      "col": "#4b4e52"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 01854: Крепёжный шумопоглощающий хомут POLO-CLIP HS DN90_110 PKEHP",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [
+    {
+      "id": "d90",
+      "tag": "Крепёжный шумопоглощающий хомут POLO-CLIP HS DN90_110 PKEHP, DN90",
+      "select": {
+        "box": [
+          75,
+          240,
+          -120,
+          120,
+          -1,
+          60
+        ]
+      }
+    },
+    {
+      "id": "d110",
+      "tag": "Крепёжный шумопоглощающий хомут POLO-CLIP HS DN90_110 PKEHP, DN110",
+      "select": {
+        "box": [
+          -90,
+          75,
+          -120,
+          120,
+          -1,
+          60
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "clip",
+    "dn": {},
+    "thr": "HS",
+    "rings": {
+      "90": {
+        "c": [
+          150,
+          0,
+          25
+        ],
+        "r": 45,
+        "w": 50
+      },
+      "110": {
+        "c": [
+          0,
+          0,
+          25
+        ],
+        "r": 55,
+        "w": 50
+      }
+    },
+    "up": [
+      0,
+      -1,
+      0
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [],
+    "src": "01854 DN90_110 Крепежный шумопоглощающий хомут POLO-CLIP HS PKEHP"
+  },
+  "ports": []
+}

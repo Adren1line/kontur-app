@@ -1170,6 +1170,15 @@
     "plumbing",
     "view3d"
   ],
+  "772-polokal-riser.test.js": [
+    "catalog",
+    "plumbing"
+  ],
+  "773-polokal-riser-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
   "580-tece-w3-models.test.js": [
     "catalog",
     "plumbing"

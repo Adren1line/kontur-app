@@ -23,7 +23,7 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `esc` | `src/blocks/uikit/dom.js` | shell (22), building (12), plumbing (11), furniture (10), views (10), electrical (9), finishes (7), hvac (6), drafting (5), io (3), network (2), agent (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
+| `esc` | `src/blocks/uikit/dom.js` | shell (22), building (12), plumbing (11), furniture (10), views (10), electrical (9), finishes (8), hvac (6), drafting (5), io (3), network (2), agent (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
 | `escNum` | `src/blocks/uikit/dom.js` | views (6), shell (4), furniture (2), agent (1), building (1), electrical (1), plumbing (1) |
 | `hexOk` | `src/blocks/uikit/dom.js` | plumbing (3), finishes (2), shell (2), building (1), views (1) |
 | `cB` | `src/blocks/uikit/forms.js` | building (1) |

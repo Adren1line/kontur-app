@@ -50,7 +50,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `nAng` | 31 | э | (drafting 7, io 1, shell 1, uikit 1, view2d 1) |
 | `sweepOf` | 32 | э | (drafting 6, io 1) |
 | `angIn` | 36 | э | (drafting 3, model 1, view2d 1) |
-| `fmt` | 37 | э | (building 18, shell 12, views 8, drafting 7, hvac 6, finishes 5, plumbing 5, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
+| `fmt` | 37 | э | (building 18, shell 12, views 8, drafting 7, finishes 6, hvac 6, plumbing 5, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
 | `fmtMoney` | 41 | э | (shell 1, spec 1) |
 | `clamp` | 42 | э | (building 8, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
 | `segPt` | 43 | э | (building 11, electrical 8, plumbing 8, hvac 5, finishes 4, drafting 3, furniture 3, commands 2, network 2, io 1, model 1, shell 1, view2d 1, views 1) |

@@ -42,7 +42,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 17, electrical 14, finishes 10, furniture 10, plumbing 8, views 8, view3d 5, hvac 4, view2d 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
+| `wall` | shell 17, electrical 14, finishes 10, furniture 10, plumbing 9, views 8, view3d 5, hvac 4, view2d 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
 | `door` | drafting 9, shell 9, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, shell 7, commands 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
 | `opening` | hvac 3, io 2, agent 1, finishes 1, network 1, shell 1 |

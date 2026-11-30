@@ -132,7 +132,7 @@
 | `vrotSet` | `src/core/model-api.js` | view2d (1) |
 | `xInit` | `src/core/model-api.js` | agent (1), building (1), heating (1), io (1), plumbing (1) |
 | `xSet` | `src/core/model-api.js` | samples (1) |
-| `query` | `src/core/query.js` | hvac (8), finishes (7), electrical (6), network (6), furniture (5), plumbing (5), shell (5), building (3), views (3), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), view3d (1) |
+| `query` | `src/core/query.js` | hvac (8), finishes (7), electrical (6), network (6), plumbing (6), furniture (5), shell (5), building (3), views (3), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), view3d (1) |
 | `queryAny` | `src/core/query.js` | furniture (5), hvac (5), commands (1), finishes (1), views (1) |
 | `queryFirst` | `src/core/query.js` | building (1), electrical (1), finishes (1), heating (1), hvac (1), plumbing (1) |
 | `defaultX` | `src/core/xt.js` | samples (1) |

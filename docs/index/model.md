@@ -184,7 +184,7 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `matcher` | 13 | — |  |
-| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, finishes 7, electrical 6, network 6, furniture 5, plumbing 5, shell 5, building 3, views 3, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, view3d 1) |
+| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, finishes 7, electrical 6, network 6, plumbing 6, furniture 5, shell 5, building 3, views 3, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, view3d 1) |
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 

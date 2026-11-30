@@ -1,0 +1,117 @@
+{
+  "id": "poloplast-02216",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02216",
+  "name": "Тройник 50×50×67,5° PKEA",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02216: Тройник 50×50×67,5° PKEA",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02216: Тройник 50×50×67,5° PKEA",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02216: Тройник 50×50×67,5° PKEA",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "tee",
+    "dn": {
+      "a": 50,
+      "t": 50,
+      "b": 50
+    },
+    "ang": 67.5,
+    "c": [
+      0,
+      0,
+      70
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 50,
+        "kind": "spig",
+        "stop": 47.5
+      },
+      {
+        "id": "t",
+        "d": 50,
+        "kind": "sock",
+        "stop": 48.9
+      },
+      {
+        "id": "b",
+        "d": 50,
+        "kind": "sock",
+        "stop": 48.9
+      }
+    ],
+    "src": "02216 Тройник 50x50x67.5° PKEA POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 50,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø50, гладкий конец: в раструб трубы на 47.5 мм"
+    },
+    {
+      "id": "t",
+      "s": "k",
+      "d": 50,
+      "p": [
+        0,
+        0,
+        164.37
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Ø50, раструб: труба упирается на 48.9 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 50,
+      "p": [
+        87.19,
+        0,
+        106.11
+      ],
+      "dir": [
+        0.9238795,
+        0,
+        0.38268339999999995
+      ],
+      "n": "Ø50, раструб: труба упирается на 48.9 мм"
+    }
+  ]
+}

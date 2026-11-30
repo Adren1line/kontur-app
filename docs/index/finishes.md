@@ -35,27 +35,27 @@ Checks of the finishes block (docs/validation.js runs them): tile layouts with n
 
 ### src/blocks/finishes/evroplast-db.js (20 строк)
 
-Сечения карнизов Европласт (100 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interior/evroplast/catalog.js…
+Сечения карнизов, плинтусов и молдингов Европласт (162 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interi…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `EVROPLAST_ROWS` | 10 | в |  |
 | `EVROPLAST_ORN` | 18 | в | Ornament modules of the plinths with a relief (from OBJ, tools/evroplast-ornament.js): article → { period, step, v, f }; v — Int16 xyz (t a… |
 
-### src/blocks/finishes/evroplast.js (192 строк)
+### src/blocks/finishes/evroplast.js (205 строк)
 
-Library of cornice sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored in the project — an…
+Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `EVR_PROFILES` | 16 | э | Profiles of the library (objects of the kind «trim» with the fields art, brand, series, h, d, len, mat, flex, url, src) (shell 1) |
-| `evrFind` | 44 | э | Library profiles whose article or name contains the text (case-insensitive); an empty text gives all of them (shell 1) |
-| `evrByArt` | 51 | — | The library profile of an article typed by the user («1.50.162», «1.50.130f»), or undefined |
-| `evrThumb` | 60 | э | SVG miniature of a section (X from the wall to the right, Y from the ceiling down; the wall and the ceiling are drawn as lines); w, h — box… (shell 1) |
-| `evrInfoHtml` | 73 | э | HTML of the data of a library profile (article, series, size, length of a bar, material, link) for the properties panel and the window of p… (shell 1) |
-| `evrOrnament` | 97 | в | The ornament module of a library profile: { period, pos: Float32Array (t, X, Y in mm, three per vertex), idx: Uint16Array } or null; decode… |
-| `clipHalf` | 115 | — | Clips a convex polygon of [x, y, z, u, v…] points by the half-space s(point) ≥ 0 (s — a function of the point), interpolating all the numbe… |
-| `evrOrnamentAdd` | 136 | в | Adds the ornament of a plinth with a relief to the mesh builder: the module is repeated along every straight run of the path (from its star… |
+| `EVR_PROFILES` | 17 | э | Profiles of the library (objects of the kind «trim» with the fields art, brand, series, h, d, len, mat, flex, url, src) (shell 1) |
+| `evrFind` | 45 | э | Library profiles whose article or name contains the text (case-insensitive); an empty text gives all of them (shell 1) |
+| `evrByArt` | 52 | — | The library profile of an article typed by the user («1.50.162», «1.50.130f»), or undefined |
+| `evrThumb` | 61 | э | SVG miniature of a section (X from the wall to the right, Y from the ceiling down; the wall and the ceiling are drawn as lines; a molding s… (shell 1) |
+| `evrInfoHtml` | 86 | э | HTML of the data of a library profile (article, series, size, length of a bar, material, link) for the properties panel and the window of p… (shell 1) |
+| `evrOrnament` | 110 | в | The ornament module of a library profile: { period, pos: Float32Array (t, X, Y in mm, three per vertex), idx: Uint16Array } or null; decode… |
+| `clipHalf` | 128 | — | Clips a convex polygon of [x, y, z, u, v…] points by the half-space s(point) ≥ 0 (s — a function of the point), interpolating all the numbe… |
+| `evrOrnamentAdd` | 149 | в | Adds the ornament of a plinth with a relief to the mesh builder: the module is repeated along every straight run of the path (from its star… |
 
 ### src/blocks/finishes/finish-path.js (260 строк)
 
@@ -331,34 +331,35 @@ The molding layout editor: an elevation of the wall face with its openings, wher
 | `mlSheetDims` | 1078 | э | Dimensions of a molding for a 3D view on a sheet (an elevation): the chains of offsets and the molding's own dimensions, as 3D dimensions (… (views 1) |
 | `mlFacing` | 1131 | э | Does a molding face the view direction f (looking along f)? (views 1) |
 
-### src/blocks/finishes/moldings.js (921 строк)
+### src/blocks/finishes/moldings.js (975 строк)
 
 Wall moldings: a profile is swept along a geometry drawn on the face of a wall
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mlEnsureProfiles` | 107 | — |  |
-| `mlProf` | 111 | в |  |
-| `ML_CORNER` | 122 | в |  |
-| `ML_CE` | 130 | в | Corner elements of a frame (the moulding stops at them, no mitre cut) |
-| `ML_DECOR` | 132 | в | Stucco decor on the wall face |
-| `ML_DECOR_SZ` | 142 | в | Default sizes of a decor element (w × h, mm) |
-| `mlArc3` | 152 | в | Points of an arc through a, m, b (face or wall coordinates); a straight line when they are in line |
-| `mlSpline` | 178 | в | A smooth curve through the points (Catmull–Rom), sampled |
-| `mlPathLen` | 197 | — |  |
-| `mlFrameElems` | 203 | — | A frame with corner elements: four straight pieces between the corners and the corner elements themselves |
-| `mlFrames` | 237 | в | Number of frames of a layout (a frame with corner elements is four pieces) |
-| `mlWall` | 240 | — | Wall, its frame and the face side of a molding |
-| `mlFace` | 250 | — |  |
-| `mlAt` | 259 | — | World point of (s along the face, d off the finished face, z): moldings sit on the finish (panels, tiles) |
-| `mlDens` | 264 | — | A path (s, z) split so that it follows the bends of the face (curved wall, roundings) |
-| `mlArc` | 286 | — | An arc of points (s, z) around (cs, cz) from a0 to a1 (radians) |
-| `mlFramePath` | 295 | в | A closed frame path (s, z), starting in the middle of the bottom edge (the seam on a straight piece) |
-| `mlLayout` | 332 | в | The layout: [{path:[[s,z]…], closed, len, corners}], skipping frames over openings |
-| `mlDecorMesh` | 463 | — | A stucco element as a low relief: discs, ellipses, plates (mb in the face frame: x along, y up, z off) |
-| `XT.molding` | 554 | — |  |
-| `moldingAt` | 780 | э | A molding entity on the wall face near p (whole wall, or s0…s1) (samples 2) |
-| `mkMolding` | 806 | — |  |
-| `defineTools: molding` | 879 | — | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке |
-| `mlChains` | 890 | в | Chain dimensions of a layout in face coordinates (x from the left end of the face, z from the floor): under every row of frames — from the… |
-| `migrate.step(order 20)` | 919 | — |  |
+| `mlEnsureProfiles` | 108 | — |  |
+| `mlGallery` | 113 | — | The gallery of the Evroplast molding sections in the panel: a search field by article and a miniature button for each section (picked one i… |
+| `mlProf` | 128 | в |  |
+| `ML_CORNER` | 139 | в |  |
+| `ML_CE` | 147 | в | Corner elements of a frame (the moulding stops at them, no mitre cut) |
+| `ML_DECOR` | 149 | в | Stucco decor on the wall face |
+| `ML_DECOR_SZ` | 159 | в | Default sizes of a decor element (w × h, mm) |
+| `mlArc3` | 169 | в | Points of an arc through a, m, b (face or wall coordinates); a straight line when they are in line |
+| `mlSpline` | 195 | в | A smooth curve through the points (Catmull–Rom), sampled |
+| `mlPathLen` | 214 | — |  |
+| `mlFrameElems` | 220 | — | A frame with corner elements: four straight pieces between the corners and the corner elements themselves |
+| `mlFrames` | 254 | в | Number of frames of a layout (a frame with corner elements is four pieces) |
+| `mlWall` | 257 | — | Wall, its frame and the face side of a molding |
+| `mlFace` | 267 | — |  |
+| `mlAt` | 276 | — | World point of (s along the face, d off the finished face, z): moldings sit on the finish (panels, tiles) |
+| `mlDens` | 281 | — | A path (s, z) split so that it follows the bends of the face (curved wall, roundings) |
+| `mlArc` | 303 | — | An arc of points (s, z) around (cs, cz) from a0 to a1 (radians) |
+| `mlFramePath` | 312 | в | A closed frame path (s, z), starting in the middle of the bottom edge (the seam on a straight piece) |
+| `mlLayout` | 349 | в | The layout: [{path:[[s,z]…], closed, len, corners}], skipping frames over openings |
+| `mlDecorMesh` | 480 | — | A stucco element as a low relief: discs, ellipses, plates (mb in the face frame: x along, y up, z off) |
+| `XT.molding` | 571 | — |  |
+| `moldingAt` | 834 | э | A molding entity on the wall face near p (whole wall, or s0…s1) (samples 2) |
+| `mkMolding` | 860 | — |  |
+| `defineTools: molding` | 933 | — | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке |
+| `mlChains` | 944 | в | Chain dimensions of a layout in face coordinates (x from the left end of the face, z from the floor): under every row of frames — from the… |
+| `migrate.step(order 20)` | 973 | — |  |

@@ -1,0 +1,94 @@
+{
+  "id": "poloplast-02143",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02143",
+  "name": "Отвод DN110 67,5° PKB",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02143: Отвод DN110 67,5° PKB",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02143: Отвод DN110 67,5° PKB",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02143: Отвод DN110 67,5° PKB",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "elbow",
+    "dn": {
+      "a": 110,
+      "b": 110
+    },
+    "ang": 67.5,
+    "c": [
+      0,
+      0,
+      149.09
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 110,
+        "kind": "spig",
+        "stop": 67
+      },
+      {
+        "id": "b",
+        "d": 110,
+        "kind": "sock",
+        "stop": 66
+      }
+    ],
+    "src": "02143 Отвод 110x67.5° PKB POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 110,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø110, гладкий конец: в раструб трубы на 67 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 110,
+      "p": [
+        102.13,
+        0,
+        191.4
+      ],
+      "dir": [
+        0.9238795,
+        0,
+        0.38268339999999995
+      ],
+      "n": "Ø110, раструб: труба упирается на 66 мм"
+    }
+  ]
+}

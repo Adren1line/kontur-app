@@ -89,6 +89,5265 @@ export const LIBMODELS = [
     ports: []
   },
   {
+    id: 'poloplast-01751',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01751',
+    name: 'Соединительный хомут DN40 ASV',
+    def: false,
+    file: 'poloplast-01751.kmb',
+    bbox: [-35.5, -30.5, 0, 39.65, 30.5, 24],
+    tris: 6744,
+    parts: ['body'],
+    meta: {
+      fit: 'asv',
+      dn: {},
+      d: 40,
+      ri: 28.04,
+      w: 24,
+      c: [0, 0, 12],
+      pipe: [],
+      src: '01751 DN40 Соединительный хомут POLO-KAL NG ASV'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01752',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01752',
+    name: 'Соединительный хомут DN50 ASV',
+    def: false,
+    file: 'poloplast-01752.kmb',
+    bbox: [-43.9, -38, 0, 50.75, 38, 28],
+    tris: 6822,
+    parts: ['body'],
+    meta: {
+      fit: 'asv',
+      dn: {},
+      d: 50,
+      ri: 34.94,
+      w: 28,
+      c: [0, 0, 14],
+      pipe: [],
+      src: '01752 DN50 Соединительный хомут POLO-KAL NG ASV'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01754',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01754',
+    name: 'Соединительный хомут DN90 ASV',
+    def: false,
+    file: 'poloplast-01754.kmb',
+    bbox: [-65.85, -57.5, 0, 70.35, 57.5, 32],
+    tris: 6865,
+    parts: ['body'],
+    meta: {
+      fit: 'asv',
+      dn: {},
+      d: 90,
+      ri: 52.87,
+      w: 32,
+      c: [0, 0, 16],
+      pipe: [],
+      src: '01754 DN90 Соединительный хомут POLO-KAL NG ASV'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01755',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01755',
+    name: 'Соединительный хомут DN110 ASV',
+    def: false,
+    file: 'poloplast-01755.kmb',
+    bbox: [-76.7, -69, 0, 84.6, 69, 37],
+    tris: 6892,
+    parts: ['body'],
+    meta: {
+      fit: 'asv',
+      dn: {},
+      d: 110,
+      ri: 63.44,
+      w: 37,
+      c: [0, 0, 18.5],
+      pipe: [],
+      src: '01755 DN110 Соединительный хомут POLO-KAL NG ASV'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01810',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01810',
+    name: 'Крепёжный хомут POLO-CLIP DN40_50×M10',
+    def: false,
+    file: 'poloplast-01810.kmb',
+    bbox: [-27.65, -48.25, 0, 122.15, 36.05, 25],
+    tris: 3098,
+    parts: ['d40', 'd50'],
+    meta: {
+      fit: 'clip',
+      dn: {},
+      thr: 'M10',
+      rings: {
+        40: {
+          c: [100, 0, 12.5],
+          r: 20,
+          w: 25
+        },
+        50: {
+          c: [0, 0, 12.5],
+          r: 25,
+          w: 25
+        }
+      },
+      up: [0, -1, 0],
+      c: [0, 0, 0],
+      pipe: [],
+      src: '01810 DN40_50xM10 Крепежный хомут POLO-CLIP'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01811',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01811',
+    name: 'Крепёжный хомут POLO-CLIP DN40_50×M8',
+    def: false,
+    file: 'poloplast-01811.kmb',
+    bbox: [-27.65, -48.25, 0, 122.15, 36.05, 25],
+    tris: 3098,
+    parts: ['d40', 'd50'],
+    meta: {
+      fit: 'clip',
+      dn: {},
+      thr: 'M8',
+      rings: {
+        40: {
+          c: [100, 0, 12.5],
+          r: 20,
+          w: 25
+        },
+        50: {
+          c: [0, 0, 12.5],
+          r: 25,
+          w: 25
+        }
+      },
+      up: [0, -1, 0],
+      c: [0, 0, 0],
+      pipe: [],
+      src: '01811 DN40_50xM8 Крепежный хомут POLO-CLIP'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01812',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01812',
+    name: 'Крепёжный хомут POLO-CLIP DN90_110×M8',
+    def: false,
+    file: 'poloplast-01812.kmb',
+    bbox: [-61.5, -89.2, 0, 198.25, 80.6, 25],
+    tris: 2857,
+    parts: ['d90', 'd110'],
+    meta: {
+      fit: 'clip',
+      dn: {},
+      thr: 'M8',
+      rings: {
+        90: {
+          c: [150, 0, 12.5],
+          r: 45,
+          w: 25
+        },
+        110: {
+          c: [0, 0, 12.5],
+          r: 55,
+          w: 25
+        }
+      },
+      up: [0, -1, 0],
+      c: [0, 0, 0],
+      pipe: [],
+      src: '01812 DN90_110xM8 Крепежный хомут POLO-CLIP'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01815',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01815',
+    name: 'Крепёжный хомут POLO-CLIP DN90_110×M10',
+    def: false,
+    file: 'poloplast-01815.kmb',
+    bbox: [-61.5, -89.2, 0, 198.25, 80.6, 25],
+    tris: 2857,
+    parts: ['d90', 'd110'],
+    meta: {
+      fit: 'clip',
+      dn: {},
+      thr: 'M10',
+      rings: {
+        90: {
+          c: [150, 0, 12.5],
+          r: 45,
+          w: 25
+        },
+        110: {
+          c: [0, 0, 12.5],
+          r: 55,
+          w: 25
+        }
+      },
+      up: [0, -1, 0],
+      c: [0, 0, 0],
+      pipe: [],
+      src: '01815 DN90_110xM10 Крепежный хомут POLO-CLIP'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01854',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01854',
+    name: 'Крепёжный шумопоглощающий хомут POLO-CLIP HS DN90_110 PKEHP',
+    def: false,
+    file: 'poloplast-01854.kmb',
+    bbox: [-64.85, -77.9, 0, 203.2, 65.7, 50],
+    tris: 10880,
+    parts: ['d90', 'd110'],
+    meta: {
+      fit: 'clip',
+      dn: {},
+      thr: 'HS',
+      rings: {
+        90: {
+          c: [150, 0, 25],
+          r: 45,
+          w: 50
+        },
+        110: {
+          c: [0, 0, 25],
+          r: 55,
+          w: 50
+        }
+      },
+      up: [0, -1, 0],
+      c: [0, 0, 0],
+      pipe: [],
+      src: '01854 DN90_110 Крепежный шумопоглощающий хомут POLO-CLIP HS PKEHP'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01915',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01915',
+    name: 'Шумоизолирующий элемент для опорной пластины',
+    def: false,
+    file: 'poloplast-01915.kmb',
+    bbox: [-14.55, -14.5, -39, 14.5, 14.5, 6],
+    tris: 2338,
+    parts: ['body'],
+    meta: {
+      fit: 'iso',
+      dn: {},
+      l: 29,
+      w: 29,
+      up: 6,
+      down: 39,
+      c: [0, 0, 0],
+      pipe: [],
+      src: '01915 Шумоизолирующий элемент для опорной пластины'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-01920',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '01920',
+    name: 'Опорная пластина RBT с двумя отверстиями М10 RBLP',
+    def: false,
+    file: 'poloplast-01920.kmb',
+    bbox: [-12.5, -40, 0, 12.5, 40, 11.25],
+    tris: 712,
+    parts: ['body'],
+    meta: {
+      fit: 'plate',
+      dn: {},
+      l: 80,
+      w: 25,
+      h: 11.2,
+      thr: 'M10',
+      c: [0, 0, 0],
+      pipe: [],
+      src: '01920 Опорная пластина RBT с двумя отверстиями М10 RBLP'
+    },
+    ports: []
+  },
+  {
+    id: 'poloplast-02010',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02010',
+    name: 'Труба DN40 × 150 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02010.kmb',
+    bbox: [-27, -27, -0.3, 27, 27, 47.7],
+    tris: 5046,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 40
+      },
+      len: 150,
+      ext: 47.7,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 41.7
+        }
+      ],
+      src: '02010 Труба DN40х150 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 47.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 41.7 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02011',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02011',
+    name: 'Труба DN40 × 250 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02011.kmb',
+    bbox: [-27, -27, -0.3, 27, 27, 47.7],
+    tris: 5046,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 40
+      },
+      len: 250,
+      ext: 47.7,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 41.7
+        }
+      ],
+      src: '02011 Труба DN40х250 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 47.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 41.7 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02012',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02012',
+    name: 'Труба DN40 × 500 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02012.kmb',
+    bbox: [-27, -27, -0.3, 27, 27, 47.7],
+    tris: 5042,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 40
+      },
+      len: 500,
+      ext: 47.7,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 41.7
+        }
+      ],
+      src: '02012 Труба DN40х500 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 47.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 41.7 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02013',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02013',
+    name: 'Труба DN40 × 1000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02013.kmb',
+    bbox: [-27, -27, -0.3, 27, 27, 47.7],
+    tris: 5042,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 40
+      },
+      len: 1000,
+      ext: 47.7,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 41.7
+        }
+      ],
+      src: '02013 Труба DN40х1000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 47.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 41.7 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02014',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02014',
+    name: 'Труба DN40 × 1500 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02014.kmb',
+    bbox: [-27, -27, -0.3, 27, 27, 47.7],
+    tris: 5042,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 40
+      },
+      len: 1500,
+      ext: 47.7,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 41.7
+        }
+      ],
+      src: '02014 Труба DN40х1500 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 47.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 41.7 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02015',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02015',
+    name: 'Труба DN40 × 2000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02015.kmb',
+    bbox: [-27, -27, -0.3, 27, 27, 47.7],
+    tris: 5042,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 40
+      },
+      len: 2000,
+      ext: 47.7,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 41.7
+        }
+      ],
+      src: '02015 Труба DN40х2000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 47.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 41.7 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02016',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02016',
+    name: 'Труба DN40 × 3000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02016.kmb',
+    bbox: [-27, -27, -0.3, 27, 27, 47.7],
+    tris: 5042,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 40
+      },
+      len: 3000,
+      ext: 47.7,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 41.7
+        }
+      ],
+      src: '02016 Труба DN40х3000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 47.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 41.7 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02019',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02019',
+    name: 'Труба DN40 × 750 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02019.kmb',
+    bbox: [-27, -27, -0.3, 27, 27, 47.7],
+    tris: 5042,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 40
+      },
+      len: 750,
+      ext: 47.7,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 41.7
+        }
+      ],
+      src: '02019 Труба DN40х750 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 47.7],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 41.7 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02020',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02020',
+    name: 'Труба DN50 × 150 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02020.kmb',
+    bbox: [-32, -32, -0.3, 32, 32, 52],
+    tris: 4970,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 50
+      },
+      len: 150,
+      ext: 52,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 47.5
+        }
+      ],
+      src: '02020 Труба DN50х150 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 47.5 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02021',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02021',
+    name: 'Труба DN50 × 250 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02021.kmb',
+    bbox: [-32, -32, -0.3, 32, 32, 52],
+    tris: 4970,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 50
+      },
+      len: 250,
+      ext: 52,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 47.5
+        }
+      ],
+      src: '02021 Труба DN50х250 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 47.5 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02022',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02022',
+    name: 'Труба DN50 × 500 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02022.kmb',
+    bbox: [-32, -32, -0.3, 32, 32, 52],
+    tris: 4968,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 50
+      },
+      len: 500,
+      ext: 52,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 47.5
+        }
+      ],
+      src: '02022 Труба DN50х500 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 47.5 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02023',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02023',
+    name: 'Труба DN50 × 1000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02023.kmb',
+    bbox: [-32, -32, -0.3, 32, 32, 52],
+    tris: 4968,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 50
+      },
+      len: 1000,
+      ext: 52,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 47.5
+        }
+      ],
+      src: '02023 Труба DN50х1000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 47.5 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02024',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02024',
+    name: 'Труба DN50 × 1500 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02024.kmb',
+    bbox: [-32, -32, -0.3, 32, 32, 52],
+    tris: 4968,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 50
+      },
+      len: 1500,
+      ext: 52,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 47.5
+        }
+      ],
+      src: '02024 Труба DN50х1500 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 47.5 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02025',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02025',
+    name: 'Труба DN50 × 2000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02025.kmb',
+    bbox: [-32, -32, -0.3, 32, 32, 52],
+    tris: 4968,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 50
+      },
+      len: 2000,
+      ext: 52,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 47.5
+        }
+      ],
+      src: '02025 Труба DN50х2000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 47.5 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02026',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02026',
+    name: 'Труба DN50 × 3000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02026.kmb',
+    bbox: [-32, -32, -0.3, 32, 32, 52],
+    tris: 4968,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 50
+      },
+      len: 3000,
+      ext: 52,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 47.5
+        }
+      ],
+      src: '02026 Труба DN50х3000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 47.5 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02029',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02029',
+    name: 'Труба DN50 × 750 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02029.kmb',
+    bbox: [-32, -32, -0.3, 32, 32, 52],
+    tris: 4968,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 50
+      },
+      len: 750,
+      ext: 52,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 47.5
+        }
+      ],
+      src: '02029 Труба DN50х750 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 47.5 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02040',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02040',
+    name: 'Труба DN110 × 150 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02040.kmb',
+    bbox: [-64, -64, -0.3, 64, 64, 78],
+    tris: 5064,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 110
+      },
+      len: 150,
+      ext: 78,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 67
+        }
+      ],
+      src: '02040 Труба DN110х150 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 78],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 67 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02041',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02041',
+    name: 'Труба DN110 × 250 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02041.kmb',
+    bbox: [-64, -64, -0.3, 64, 64, 78],
+    tris: 5050,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 110
+      },
+      len: 250,
+      ext: 78,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 67
+        }
+      ],
+      src: '02041 Труба DN110х250 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 78],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 67 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02042',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02042',
+    name: 'Труба DN110 × 500 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02042.kmb',
+    bbox: [-64, -64, -0.3, 64, 64, 78],
+    tris: 5050,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 110
+      },
+      len: 500,
+      ext: 78,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 67
+        }
+      ],
+      src: '02042 Труба DN110х500 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 78],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 67 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02043',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02043',
+    name: 'Труба DN110 × 1000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02043.kmb',
+    bbox: [-64, -64, -0.3, 64, 64, 78],
+    tris: 5044,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 110
+      },
+      len: 1000,
+      ext: 78,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 67
+        }
+      ],
+      src: '02043 Труба DN110х1000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 78],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 67 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02044',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02044',
+    name: 'Труба DN110 × 1500 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02044.kmb',
+    bbox: [-64, -64, -0.3, 64, 64, 78],
+    tris: 5044,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 110
+      },
+      len: 1500,
+      ext: 78,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 67
+        }
+      ],
+      src: '02044 Труба DN110х1500 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 78],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 67 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02045',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02045',
+    name: 'Труба DN110 × 2000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02045.kmb',
+    bbox: [-64, -64, -0.3, 64, 64, 78],
+    tris: 5044,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 110
+      },
+      len: 2000,
+      ext: 78,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 67
+        }
+      ],
+      src: '02045 Труба DN110х2000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 78],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 67 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02046',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02046',
+    name: 'Труба DN110 × 3000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02046.kmb',
+    bbox: [-64, -64, -0.3, 64, 64, 78],
+    tris: 5044,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 110
+      },
+      len: 3000,
+      ext: 78,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 67
+        }
+      ],
+      src: '02046 Труба DN110х3000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 78],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 67 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02047',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02047',
+    name: 'Труба DN110 × 4000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02047.kmb',
+    bbox: [-64, -64, -0.3, 64, 64, 78],
+    tris: 5044,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 110
+      },
+      len: 4000,
+      ext: 78,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 67
+        }
+      ],
+      src: '02047 Труба DN110х4000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 78],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 67 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02049',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02049',
+    name: 'Труба DN110 × 750 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02049.kmb',
+    bbox: [-64, -64, -0.3, 64, 64, 78],
+    tris: 5050,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 110
+      },
+      len: 750,
+      ext: 78,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 67
+        }
+      ],
+      src: '02049 Труба DN110х750 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 78],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 67 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02070',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02070',
+    name: 'Труба DN90 × 150 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02070.kmb',
+    bbox: [-52.5, -52.5, -0.3, 52.5, 52.5, 67.4],
+    tris: 5055,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 90
+      },
+      len: 150,
+      ext: 67.4,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 59.4
+        }
+      ],
+      src: '02070 Труба DN90х150 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 67.4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 59.4 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02071',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02071',
+    name: 'Труба DN90 × 250 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02071.kmb',
+    bbox: [-52.5, -52.5, -0.3, 52.5, 52.5, 67.4],
+    tris: 5051,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 90
+      },
+      len: 250,
+      ext: 67.4,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 59.4
+        }
+      ],
+      src: '02071 Труба DN90х250 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 67.4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 59.4 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02072',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02072',
+    name: 'Труба DN90 × 500 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02072.kmb',
+    bbox: [-52.5, -52.5, -0.3, 52.5, 52.5, 67.4],
+    tris: 5047,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 90
+      },
+      len: 500,
+      ext: 67.4,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 59.4
+        }
+      ],
+      src: '02072 Труба DN90х500 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 67.4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 59.4 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02073',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02073',
+    name: 'Труба DN90 × 1000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02073.kmb',
+    bbox: [-52.5, -52.5, -0.3, 52.5, 52.5, 67.4],
+    tris: 5046,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 90
+      },
+      len: 1000,
+      ext: 67.4,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 59.4
+        }
+      ],
+      src: '02073 Труба DN90х1000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 67.4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 59.4 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02074',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02074',
+    name: 'Труба DN90 × 1500 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02074.kmb',
+    bbox: [-52.5, -52.5, -0.3, 52.5, 52.5, 67.4],
+    tris: 5046,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 90
+      },
+      len: 1500,
+      ext: 67.4,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 59.4
+        }
+      ],
+      src: '02074 Труба DN90х1500 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 67.4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 59.4 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02075',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02075',
+    name: 'Труба DN90 × 2000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02075.kmb',
+    bbox: [-52.5, -52.5, -0.3, 52.5, 52.5, 67.4],
+    tris: 5045,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 90
+      },
+      len: 2000,
+      ext: 67.4,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 59.4
+        }
+      ],
+      src: '02075 Труба DN90х2000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 67.4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 59.4 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02076',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02076',
+    name: 'Труба DN90 × 3000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02076.kmb',
+    bbox: [-52.5, -52.5, -0.3, 52.5, 52.5, 67.4],
+    tris: 5042,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 90
+      },
+      len: 3000,
+      ext: 67.4,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 59.4
+        }
+      ],
+      src: '02076 Труба DN90х3000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 67.4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 59.4 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02077',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02077',
+    name: 'Труба DN90 × 4000 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02077.kmb',
+    bbox: [-52.5, -52.5, -0.3, 52.5, 52.5, 67.4],
+    tris: 5042,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 90
+      },
+      len: 4000,
+      ext: 67.4,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 59.4
+        }
+      ],
+      src: '02077 Труба DN90х4000 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 67.4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 59.4 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02079',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02079',
+    name: 'Труба DN90 × 750 с раструбом PKEM',
+    def: false,
+    file: 'poloplast-02079.kmb',
+    bbox: [-52.5, -52.5, -0.3, 52.5, 52.5, 67.4],
+    tris: 5047,
+    parts: ['body'],
+    meta: {
+      fit: 'pipe',
+      dn: {
+        b: 90
+      },
+      len: 750,
+      ext: 67.4,
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 59.4
+        }
+      ],
+      src: '02079 Труба DN90х750 с раструбом PKEM POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 67.4],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 59.4 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02110',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02110',
+    name: 'Отвод DN40 15° PKB',
+    def: false,
+    file: 'poloplast-02110.kmb',
+    bbox: [-20, -27, 0, 38.1, 27, 108.8],
+    tris: 5904,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 40,
+        b: 40
+      },
+      ang: 15,
+      c: [0, 0, 53.76],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          kind: 'spig',
+          stop: 41.7
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02110 Отвод 40x15° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, гладкий конец: в раструб трубы на 41.7 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [13.21, 0, 103.05],
+        dir: [0.258819, 0, 0.9659258000000001],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02111',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02111',
+    name: 'Отвод DN40 30° PKB',
+    def: false,
+    file: 'poloplast-02111.kmb',
+    bbox: [-20, -27, 0, 48.05, 27, 117.35],
+    tris: 6192,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 40,
+        b: 40
+      },
+      ang: 30,
+      c: [0, 0, 59.63],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          kind: 'spig',
+          stop: 41.7
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02111 Отвод 40x30° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, гладкий конец: в раструб трубы на 41.7 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [26.95, 0, 106.3],
+        dir: [0.5, 0, 0.8660254],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02112',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02112',
+    name: 'Отвод DN40 45° PKB',
+    def: false,
+    file: 'poloplast-02112.kmb',
+    bbox: [-20, -27, 0, 56.2, 27, 121.9],
+    tris: 6336,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 40,
+        b: 40
+      },
+      ang: 45,
+      c: [0, 0, 65.7],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          kind: 'spig',
+          stop: 41.7
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02112 Отвод 40x45° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, гладкий конец: в раструб трубы на 41.7 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [40.28, 0, 105.98],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02113',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02113',
+    name: 'Отвод DN40 67,5° PKB',
+    def: false,
+    file: 'poloplast-02113.kmb',
+    bbox: [-20, -27, 0, 66, 27, 123.1],
+    tris: 6624,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 40,
+        b: 40
+      },
+      ang: 67.5,
+      c: [0, 0, 76.03],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          kind: 'spig',
+          stop: 41.7
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02113 Отвод 40x67.5° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, гладкий конец: в раструб трубы на 41.7 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [57.56, 0, 99.87],
+        dir: [0.9238795, 0, 0.38268339999999995],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02114',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02114',
+    name: 'Отвод DN40 87,5° PKB',
+    def: false,
+    file: 'poloplast-02114.kmb',
+    bbox: [-20, -27, 0, 69.3, 27, 117.85],
+    tris: 6912,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 40,
+        b: 40
+      },
+      ang: 87.5,
+      c: [0, 0, 88.1],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          kind: 'spig',
+          stop: 41.7
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02114 Отвод 40x87.5° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, гладкий конец: в раструб трубы на 41.7 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [68.3, 0, 91.08],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02120',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02120',
+    name: 'Отвод DN50 15° PKB',
+    def: false,
+    file: 'poloplast-02120.kmb',
+    bbox: [-25, -32, 0, 44.25, 32, 120.6],
+    tris: 5832,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 50,
+        b: 50
+      },
+      ang: 15,
+      c: [0, 0, 59.55],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02120 Отвод 50x15° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [14.47, 0, 113.56],
+        dir: [0.258819, 0, 0.9659258000000001],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02121',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02121',
+    name: 'Отвод DN50 30° PKB',
+    def: false,
+    file: 'poloplast-02121.kmb',
+    bbox: [-25, -32, 0, 55.35, 32, 132.4],
+    tris: 6120,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 50,
+        b: 50
+      },
+      ang: 30,
+      c: [0, 0, 67.23],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02121 Отвод 50x30° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [29.8, 0, 118.85],
+        dir: [0.5, 0, 0.8660254],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02122',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02122',
+    name: 'Отвод DN50 45° PKB',
+    def: false,
+    file: 'poloplast-02122.kmb',
+    bbox: [-25, -32, 0, 64.55, 32, 138.75],
+    tris: 6264,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 50,
+        b: 50
+      },
+      ang: 45,
+      c: [0, 0, 74.18],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02122 Отвод 50x45° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [44.94, 0, 119.12],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02123',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02123',
+    name: 'Отвод DN50 67,5° PKB',
+    def: false,
+    file: 'poloplast-02123.kmb',
+    bbox: [-25, -32, 0, 75.4, 32, 142.9],
+    tris: 6552,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 50,
+        b: 50
+      },
+      ang: 67.5,
+      c: [0, 0, 88.04],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02123 Отвод 50x67.5° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [65.05, 0, 114.98],
+        dir: [0.9238795, 0, 0.38268339999999995],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02124',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02124',
+    name: 'Отвод DN50 87,5° PKB',
+    def: false,
+    file: 'poloplast-02124.kmb',
+    bbox: [-25, -32, 0, 79.35, 32, 139.05],
+    tris: 6840,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 50,
+        b: 50
+      },
+      ang: 87.5,
+      c: [0, 0, 103.85],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02124 Отвод 50x87.5° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [78.14, 0, 107.26],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02140',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02140',
+    name: 'Отвод DN110 15° PKB',
+    def: false,
+    file: 'poloplast-02140.kmb',
+    bbox: [-55, -64, 0, 81.4, 64, 180.05],
+    tris: 5688,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 110,
+        b: 110
+      },
+      ang: 15,
+      c: [0, 0, 87.5],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02140 Отвод 110x15° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [20.7, 0, 164.75],
+        dir: [0.258819, 0, 0.9659258000000001],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02141',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02141',
+    name: 'Отвод DN110 30° PKB',
+    def: false,
+    file: 'poloplast-02141.kmb',
+    bbox: [-55, -64, 0, 97.15, 64, 208.8],
+    tris: 5976,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 110,
+        b: 110
+      },
+      ang: 30,
+      c: [0, 0, 103.27],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02141 Отвод 110x30° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [43.87, 0, 179.26],
+        dir: [0.5, 0, 0.8660254],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02142',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02142',
+    name: 'Отвод DN110 45° PKB',
+    def: false,
+    file: 'poloplast-02142.kmb',
+    bbox: [-55, -64, 0, 110.15, 64, 249.75],
+    tris: 6120,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 110,
+        b: 110
+      },
+      ang: 45,
+      c: [0, 0, 139.61],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02142 Отвод 110x45° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [67.94, 0, 207.55],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02143',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02143',
+    name: 'Отвод DN110 67,5° PKB',
+    def: false,
+    file: 'poloplast-02143.kmb',
+    bbox: [-55, -64, 0, 124.75, 64, 248.85],
+    tris: 6408,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 110,
+        b: 110
+      },
+      ang: 67.5,
+      c: [0, 0, 149.09],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02143 Отвод 110x67.5° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [102.13, 0, 191.4],
+        dir: [0.9238795, 0, 0.38268339999999995],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02144',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02144',
+    name: 'Отвод DN110 87,5° PKB',
+    def: false,
+    file: 'poloplast-02144.kmb',
+    bbox: [-55, -64, 0, 129.5, 64, 251.85],
+    tris: 6696,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 110,
+        b: 110
+      },
+      ang: 87.5,
+      c: [0, 0, 182.57],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02144 Отвод 110x87.5° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [126.91, 0, 188.11],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02170',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02170',
+    name: 'Отвод DN90 15° PKB',
+    def: false,
+    file: 'poloplast-02170.kmb',
+    bbox: [-45, -52.5, 0, 67.7, 52.5, 158.65],
+    tris: 5688,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 90,
+        b: 90
+      },
+      ang: 15,
+      c: [0, 0, 79.19],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'spig',
+          stop: 59.4
+        },
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        }
+      ],
+      src: '02170 Отвод 90x15° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, гладкий конец: в раструб трубы на 59.4 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [17.95, 0, 146.18],
+        dir: [0.258819, 0, 0.9659258000000001],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02171',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02171',
+    name: 'Отвод DN90 30° PKB',
+    def: false,
+    file: 'poloplast-02171.kmb',
+    bbox: [-45, -52.5, 0, 81.45, 52.5, 174.25],
+    tris: 5976,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 90,
+        b: 90
+      },
+      ang: 30,
+      c: [0, 0, 84.59],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'spig',
+          stop: 59.4
+        },
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        }
+      ],
+      src: '02171 Отвод 90x30° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, гладкий конец: в раструб трубы на 59.4 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [37.88, 0, 150.2],
+        dir: [0.5, 0, 0.8660254],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02172',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02172',
+    name: 'Отвод DN90 45° PKB',
+    def: false,
+    file: 'poloplast-02172.kmb',
+    bbox: [-45, -52.5, 0, 92.9, 52.5, 197.35],
+    tris: 6120,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 90,
+        b: 90
+      },
+      ang: 45,
+      c: [0, 0, 104.47],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'spig',
+          stop: 59.4
+        },
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        }
+      ],
+      src: '02172 Отвод 90x45° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, гладкий конец: в раструб трубы на 59.4 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [58.43, 0, 162.9],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02173',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02173',
+    name: 'Отвод DN90 67,5° PKB',
+    def: false,
+    file: 'poloplast-02173.kmb',
+    bbox: [-45, -52.5, 0, 105.75, 52.5, 206.65],
+    tris: 6408,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 90,
+        b: 90
+      },
+      ang: 67.5,
+      c: [0, 0, 123.4],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'spig',
+          stop: 59.4
+        },
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        }
+      ],
+      src: '02173 Отвод 90x67.5° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, гладкий конец: в раструб трубы на 59.4 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [87.37, 0, 159.59],
+        dir: [0.9238795, 0, 0.38268339999999995],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02174',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02174',
+    name: 'Отвод DN90 87,5° PKB',
+    def: false,
+    file: 'poloplast-02174.kmb',
+    bbox: [-45, -52.5, 0, 110.2, 52.5, 211],
+    tris: 6696,
+    parts: ['body'],
+    meta: {
+      fit: 'elbow',
+      dn: {
+        a: 90,
+        b: 90
+      },
+      ang: 87.5,
+      c: [0, 0, 153.99],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'spig',
+          stop: 59.4
+        },
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        }
+      ],
+      src: '02174 Отвод 90x87.5° PKB POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, гладкий конец: в раструб трубы на 59.4 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [108.06, 0, 158.71],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02206',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02206',
+    name: 'Тройник 40×40×45° PKEA',
+    def: false,
+    file: 'poloplast-02206.kmb',
+    bbox: [-27, -27, 0, 88.2, 27, 159.3],
+    tris: 10238,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 40,
+        t: 40,
+        b: 40
+      },
+      ang: 45,
+      c: [0, 0, 57],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          kind: 'spig',
+          stop: 41.7
+        },
+        {
+          id: 't',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02206 Тройник 40x40x45° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, гладкий конец: в раструб трубы на 41.7 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 159.27],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [72.32, 0, 129.32],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02207',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02207',
+    name: 'Тройник 40×40×67,5° PKEA',
+    def: false,
+    file: 'poloplast-02207.kmb',
+    bbox: [-27, -27, 0, 85.4, 27, 145.3],
+    tris: 10238,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 40,
+        t: 40,
+        b: 40
+      },
+      ang: 67.5,
+      c: [0, 0, 62],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          kind: 'spig',
+          stop: 41.7
+        },
+        {
+          id: 't',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02207 Тройник 40x40x67.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, гладкий конец: в раструб трубы на 41.7 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 145.27],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [76.93, 0, 93.87],
+        dir: [0.9238795, 0, 0.38268339999999995],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02208',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02208',
+    name: 'Тройник 40×40×87,5° PKEA',
+    def: false,
+    file: 'poloplast-02208.kmb',
+    bbox: [-27, -27, 0, 74.2, 27, 142.3],
+    tris: 10236,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 40,
+        t: 40,
+        b: 40
+      },
+      ang: 87.5,
+      c: [0, 0, 69],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          kind: 'spig',
+          stop: 41.7
+        },
+        {
+          id: 't',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02208 Тройник 40x40x87.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, гладкий конец: в раструб трубы на 41.7 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 142.27],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [73.2, 0, 72.2],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02210',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02210',
+    name: 'Тройник 90×50×45° PKEA',
+    def: false,
+    file: 'poloplast-02210.kmb',
+    bbox: [-52.5, -52.5, 0, 121.7, 52.5, 205.2],
+    tris: 9988,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 90,
+        t: 90,
+        b: 50
+      },
+      ang: 45,
+      c: [0, 0, 58],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'spig',
+          stop: 58
+        },
+        {
+          id: 't',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02210 Тройник 90x50x45° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, гладкий конец: в раструб трубы на 58 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 205.17],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [102.09, 0, 160.09],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02211',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02211',
+    name: 'Тройник 90×90×45° PKEA',
+    def: false,
+    file: 'poloplast-02211.kmb',
+    bbox: [-52.5, -52.5, 0, 159, 52.5, 259.2],
+    tris: 9806,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 90,
+        t: 90,
+        b: 90
+      },
+      ang: 45,
+      c: [0, 0, 83],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'spig',
+          stop: 59.4
+        },
+        {
+          id: 't',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        },
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        }
+      ],
+      src: '02211 Тройник 90x90x45° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, гладкий конец: в раструб трубы на 59.4 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 259.17],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [124.57, 0, 207.57],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02212',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02212',
+    name: 'Тройник 50×40×45° PKEA',
+    def: false,
+    file: 'poloplast-02212.kmb',
+    bbox: [-32, -32, 0, 93.15, 32, 167.4],
+    tris: 10236,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 50,
+        t: 50,
+        b: 40
+      },
+      ang: 45,
+      c: [0, 0, 56],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 't',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02212 Тройник 50x40x45° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 167.37],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [77.27, 0, 133.27],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02213',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02213',
+    name: 'Тройник 50×40×67,5° PKEA',
+    def: false,
+    file: 'poloplast-02213.kmb',
+    bbox: [-32, -32, 0, 90, 32, 153.4],
+    tris: 10236,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 50,
+        t: 50,
+        b: 40
+      },
+      ang: 67.5,
+      c: [0, 0, 65],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 't',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02213 Тройник 50x40x67.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 153.37],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [81.55, 0, 98.78],
+        dir: [0.9238795, 0, 0.38268339999999995],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02214',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02214',
+    name: 'Тройник 50×40×87,5° PKEA',
+    def: false,
+    file: 'poloplast-02214.kmb',
+    bbox: [-32, -32, 0, 79.2, 32, 150.4],
+    tris: 10236,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 50,
+        t: 50,
+        b: 40
+      },
+      ang: 87.5,
+      c: [0, 0, 73],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 't',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02214 Тройник 50x40x87.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 150.37],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [78.2, 0, 76.41],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02215',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02215',
+    name: 'Тройник 50×50×45° PKEA',
+    def: false,
+    file: 'poloplast-02215.kmb',
+    bbox: [-32, -32, 0, 103.3, 32, 181.4],
+    tris: 10094,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 50,
+        t: 50,
+        b: 50
+      },
+      ang: 45,
+      c: [0, 0, 63],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 't',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02215 Тройник 50x50x45° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 181.37],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [83.7, 0, 146.7],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02216',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02216',
+    name: 'Тройник 50×50×67,5° PKEA',
+    def: false,
+    file: 'poloplast-02216.kmb',
+    bbox: [-32, -32, 0, 97.55, 32, 164.4],
+    tris: 10094,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 50,
+        t: 50,
+        b: 50
+      },
+      ang: 67.5,
+      c: [0, 0, 70],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 't',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02216 Тройник 50x50x67.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 164.37],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [87.19, 0, 106.11],
+        dir: [0.9238795, 0, 0.38268339999999995],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02217',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02217',
+    name: 'Тройник 50×50×87,5° PKEA',
+    def: false,
+    file: 'poloplast-02217.kmb',
+    bbox: [-32, -32, 0, 83.5, 32, 160.4],
+    tris: 10092,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 50,
+        t: 50,
+        b: 50
+      },
+      ang: 87.5,
+      c: [0, 0, 78],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 't',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02217 Тройник 50x50x87.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 160.37],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [82.29, 0, 81.59],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02224',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02224',
+    name: 'Тройник 110×50×45° PKEA',
+    def: false,
+    file: 'poloplast-02224.kmb',
+    bbox: [-64, -64, 0, 133.7, 64, 225.5],
+    tris: 9972,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 110,
+        t: 110,
+        b: 50
+      },
+      ang: 45,
+      c: [0, 0, 54],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 54
+        },
+        {
+          id: 't',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02224 Тройник 110x50x45° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 54 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 225.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [114.11, 0, 168.11],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02225',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02225',
+    name: 'Тройник 110×50×67,5° PKEA',
+    def: false,
+    file: 'poloplast-02225.kmb',
+    bbox: [-64, -64, 0, 130.8, 64, 208.5],
+    tris: 9972,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 110,
+        t: 110,
+        b: 50
+      },
+      ang: 67.5,
+      c: [0, 0, 79],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 't',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02225 Тройник 110x50x67.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 208.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [120.45, 0, 128.89],
+        dir: [0.9238795, 0, 0.38268339999999995],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02226',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02226',
+    name: 'Тройник 110×50×87,5° PKEA',
+    def: false,
+    file: 'poloplast-02226.kmb',
+    bbox: [-64, -64, 0, 114.45, 64, 204.5],
+    tris: 9972,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 110,
+        t: 110,
+        b: 50
+      },
+      ang: 87.5,
+      c: [0, 0, 98],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 't',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02226 Тройник 110x50x87.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 204.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [113.26, 0, 102.95],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02230',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02230',
+    name: 'Тройник 110×110×45° PKEA',
+    def: false,
+    file: 'poloplast-02230.kmb',
+    bbox: [-64, -64, 0, 195.25, 64, 331.5],
+    tris: 9806,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 110,
+        t: 110,
+        b: 110
+      },
+      ang: 45,
+      c: [0, 0, 115],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 't',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02230 Тройник 110x110x45° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 331.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [153.07, 0, 268.07],
+        dir: [0.7071067999999999, 0, 0.7071067999999999],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02231',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02231',
+    name: 'Тройник 110×110×67,5° PKEA',
+    def: false,
+    file: 'poloplast-02231.kmb',
+    bbox: [-64, -64, 0, 174.55, 64, 275.5],
+    tris: 9806,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 110,
+        t: 110,
+        b: 110
+      },
+      ang: 67.5,
+      c: [0, 0, 110],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 't',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02231 Тройник 110x110x67.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 275.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [151.95, 0, 172.94],
+        dir: [0.9238795, 0, 0.38268339999999995],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02232',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02232',
+    name: 'Тройник 110×110×87,5° PKEA',
+    def: false,
+    file: 'poloplast-02232.kmb',
+    bbox: [-64, -64, 0, 153.45, 64, 291.5],
+    tris: 10418,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 110,
+        t: 110,
+        b: 110
+      },
+      ang: 87.5,
+      c: [0, 0, 139.5],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 't',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02232 Тройник 110x110x87.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 291.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [150.82, 0, 146.08],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02248',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02248',
+    name: 'Тройник 90×90×87,5° PKEA',
+    def: false,
+    file: 'poloplast-02248.kmb',
+    bbox: [-52.5, -52.5, 0, 132.2, 52.5, 252.2],
+    tris: 10426,
+    parts: ['body'],
+    meta: {
+      fit: 'tee',
+      dn: {
+        a: 90,
+        t: 90,
+        b: 90
+      },
+      ang: 87.5,
+      c: [0, 0, 127.01],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'spig',
+          stop: 59.4
+        },
+        {
+          id: 't',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        },
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        }
+      ],
+      src: '02248 Тройник 90x90x87.5° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, гладкий конец: в раструб трубы на 59.4 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 252.17],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [130.06, 0, 132.69],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02267',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02267',
+    name: 'Крестовина 110×110×110 87,5°×180° PKEA',
+    def: false,
+    file: 'poloplast-02267.kmb',
+    bbox: [-170.9, -64, 0, 170.9, 64, 267.5],
+    tris: 14746,
+    parts: ['body'],
+    meta: {
+      fit: 'cross',
+      dn: {
+        a: 110,
+        t: 110,
+        x: 110,
+        y: 110
+      },
+      hand: 1,
+      span: 180,
+      c: [0, 0, 126],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 't',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'x',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'y',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02267 Крестовина 110x110x110x87.5°x180° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 267.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'x',
+        s: 'k',
+        d: 110,
+        p: [168.31, 0, 133.35],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'y',
+        s: 'k',
+        d: 110,
+        p: [-168.31, 0, 133.35],
+        dir: [-0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02275',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02275',
+    name: 'Крестовина 110×110×110 87,5°×90° PKEA',
+    def: false,
+    file: 'poloplast-02275.kmb',
+    bbox: [-64, -153.95, 0, 142.95, 64, 270.5],
+    tris: 14675,
+    parts: ['body'],
+    meta: {
+      fit: 'cross',
+      dn: {
+        a: 110,
+        t: 110,
+        x: 110,
+        y: 110
+      },
+      hand: -1,
+      span: 90,
+      c: [0, 0, 130],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 't',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'x',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'y',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02275 Крестовина 110x110x110x87.5°x90° PKEA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 270.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'x',
+        s: 'k',
+        d: 110,
+        p: [140.33, 0, 136.13],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'y',
+        s: 'k',
+        d: 110,
+        p: [0, -151.32, 136.61],
+        dir: [0, -0.9990482, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02282',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02282',
+    name: 'Переходной патрубок DN50×DN40 PKR',
+    def: false,
+    file: 'poloplast-02282.kmb',
+    bbox: [0, -27, -25, 110, 27, 32],
+    tris: 1654,
+    parts: ['body'],
+    meta: {
+      fit: 'reducer',
+      dn: {
+        a: 50,
+        b: 40
+      },
+      short: false,
+      ecc: 5,
+      eccDir: [0, 0, 1],
+      c: [55, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'spig',
+          stop: 47.5
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02282 Переходной патрубок DN50xDN40 PKR POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, гладкий конец: в раструб трубы на 47.5 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [110, 0, 5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02284',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02284',
+    name: 'Переходной патрубок DN110×DN50 PKR',
+    def: false,
+    file: 'poloplast-02284.kmb',
+    bbox: [0, -55, -55, 158.5, 55, 62],
+    tris: 1654,
+    parts: ['body'],
+    meta: {
+      fit: 'reducer',
+      dn: {
+        a: 110,
+        b: 50
+      },
+      short: false,
+      ecc: 30,
+      eccDir: [0, 0, 1],
+      c: [79.25, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02284 Переходной патрубок DN110xDN50 PKR POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [158.5, 0, 30],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02290',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02290',
+    name: 'Переходной патрубок DN110×DN90 короткий PKRK',
+    def: false,
+    file: 'poloplast-02290.kmb',
+    bbox: [0, -57, -57, 94.8, 57, 59.8],
+    tris: 1736,
+    parts: ['body'],
+    meta: {
+      fit: 'reducer',
+      dn: {
+        a: 110,
+        b: 90
+      },
+      short: true,
+      ecc: 7.3,
+      eccDir: [0, 0, 1],
+      c: [67, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        }
+      ],
+      src: '02290 Переходной патрубок_ DN110xDN90 короткий PKRK POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [94.8, 0, 7.3],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02291',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02291',
+    name: 'Угловая крестовина 110×110×50 87,5°×90° PKEDA',
+    def: false,
+    file: 'poloplast-02291.kmb',
+    bbox: [-64, -64, 0, 141.95, 120.4, 269.5],
+    tris: 15466,
+    parts: ['body'],
+    meta: {
+      fit: 'cross',
+      dn: {
+        a: 110,
+        t: 110,
+        x: 110,
+        y: 50
+      },
+      hand: 1,
+      span: 90,
+      c: [0, 0, 122.5],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 't',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'x',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'y',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02291 Угловая крестовина  110x110x50 87.5°x90° PKEDA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 't',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 269.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'x',
+        s: 'k',
+        d: 110,
+        p: [139.34, 0, 131.09],
+        dir: [0.9990482, 0, 0.043619399999999996],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'y',
+        s: 'k',
+        d: 50,
+        p: [0, 120.4, 120],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02292',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02292',
+    name: 'Переходной патрубок DN90×DN50 короткий PKRK',
+    def: false,
+    file: 'poloplast-02292.kmb',
+    bbox: [0, -47, -47, 85.4, 47, 49.8],
+    tris: 1736,
+    parts: ['body'],
+    meta: {
+      fit: 'reducer',
+      dn: {
+        a: 90,
+        b: 50
+      },
+      short: true,
+      ecc: 17.8,
+      eccDir: [0, 0, 1],
+      c: [59.4, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'spig',
+          stop: 59.4
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02292 Переходной патрубок_ DN90xDN50 короткий PKRK POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, гладкий конец: в раструб трубы на 59.4 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [85.4, 0, 17.8],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02294',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02294',
+    name: 'Тройник 110×110×45° с параллельными входами PKPA',
+    def: false,
+    file: 'poloplast-02294.kmb',
+    bbox: [-64, -64, 0, 205.05, 64, 332.55],
+    tris: 10894,
+    parts: ['body'],
+    meta: {
+      fit: 'tee45p',
+      dn: {
+        a: 110,
+        b: 110,
+        c: 110
+      },
+      c: [0, 0, 156.7],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'spig',
+          stop: 67
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'c',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02294 Тройник 110x110x45° с параллельными входами PKPA POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, гладкий конец: в раструб трубы на 67 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 312.47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'c',
+        s: 'k',
+        d: 110,
+        p: [141.05, 0, 332.52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02301',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02301',
+    name: 'Муфта двухраструбная DN40 PKD',
+    def: false,
+    file: 'poloplast-02301.kmb',
+    bbox: [-27, -27, 0, 27, 27, 96],
+    tris: 8208,
+    parts: ['body'],
+    meta: {
+      fit: 'coupling',
+      dn: {
+        a: 40,
+        b: 40
+      },
+      c: [0, 0, 47.97],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        },
+        {
+          id: 'b',
+          d: 40,
+          kind: 'sock',
+          stop: 43.9
+        }
+      ],
+      src: '02301 Двухраструбная муфта 40мм PKD POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 40,
+        p: [0, 0, 95.94],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø40, раструб: труба упирается на 43.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02302',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02302',
+    name: 'Муфта двухраструбная DN50 PKD',
+    def: false,
+    file: 'poloplast-02302.kmb',
+    bbox: [-32, -32, 0, 32, 32, 104],
+    tris: 8208,
+    parts: ['body'],
+    meta: {
+      fit: 'coupling',
+      dn: {
+        a: 50,
+        b: 50
+      },
+      c: [0, 0, 51.97],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        },
+        {
+          id: 'b',
+          d: 50,
+          kind: 'sock',
+          stop: 48.9
+        }
+      ],
+      src: '02302 Двухраструбная муфта 50мм PKD POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 50,
+        p: [0, 0, 103.94],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø50, раструб: труба упирается на 48.9 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02304',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02304',
+    name: 'Муфта двухраструбная DN110 PKD',
+    def: false,
+    file: 'poloplast-02304.kmb',
+    bbox: [-64, -64, 0, 64, 64, 145],
+    tris: 8208,
+    parts: ['body'],
+    meta: {
+      fit: 'coupling',
+      dn: {
+        a: 110,
+        b: 110
+      },
+      c: [0, 0, 72.47],
+      pipe: [
+        {
+          id: 'a',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        },
+        {
+          id: 'b',
+          d: 110,
+          kind: 'sock',
+          stop: 66
+        }
+      ],
+      src: '02304 Двухраструбная муфта 110мм PKD POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 110,
+        p: [0, 0, 144.94],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø110, раструб: труба упирается на 66 мм'
+      }
+    ]
+  },
+  {
+    id: 'poloplast-02307',
+    section: 'plumbing',
+    type: 'sfit',
+    brand: 'Poloplast',
+    series: 'POLO-KAL NG',
+    art: '02307',
+    name: 'Муфта двухраструбная DN90 PKD',
+    def: false,
+    file: 'poloplast-02307.kmb',
+    bbox: [-52.5, -52.5, 0, 52.5, 52.5, 127],
+    tris: 8208,
+    parts: ['body'],
+    meta: {
+      fit: 'coupling',
+      dn: {
+        a: 90,
+        b: 90
+      },
+      c: [0, 0, 63.47],
+      pipe: [
+        {
+          id: 'a',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        },
+        {
+          id: 'b',
+          d: 90,
+          kind: 'sock',
+          stop: 58.2
+        }
+      ],
+      src: '02307 Двухраструбная муфта 90мм PKD POLO-KAL NG'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      },
+      {
+        id: 'b',
+        s: 'k',
+        d: 90,
+        p: [0, 0, 126.94],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
     id: 'poloplast-02321',
     section: 'plumbing',
     type: 'sfit',

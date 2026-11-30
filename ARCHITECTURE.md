@@ -1129,7 +1129,14 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
-## v59.118
+## v59.119 — POLO-KAL NG полностью, стояки, молдинги
+
+- `plumbing/sfit`: 109 записей Poloplast; `tools/pk-import.js`, `tools/gen-polokal.js`; `sewer-fit.js` — выбор отводов / тройников / крестовин / переходов / муфт, раскрой труб с раструбами, хомуты (`sockClampTs`), ASV, эксцентричные переходы (`meta.ecc`, смещение пути); свойства трубы `sclip`, `sfix`, `sasv`.
+- `plumbing/riser-sewer.js`: стояк `riserK` серии polokal как виртуальная вертикальная труба; проверка `fix-riserk`.
+- Европласт: набор «Молдинги» (зона `wall`) в `tools/evroplast-profiles.js`; галерея в МОЛДИНГ.
+- Тесты 770–773, 780–782; тест 765 — `@timeout 900`.
+
+## v59.118 — POLO-KAL NG, Европласт, сифон Viega
 
 - `plumbing/sfit` (Poloplast): `tools/gen-polokal.js`, `sewer-fit.js` (`pkEnd`, `pkComp`, `pkTeeP`, `pkCross`), свойство трубы `sser`; тесты 770, 771.
 - `tools/evroplast-profiles.js` → `finishes/evroplast-db.js`, орнамент `tools/evroplast-ornament.js`; правило единого контура и размеров сайта; тесты 780, 781.

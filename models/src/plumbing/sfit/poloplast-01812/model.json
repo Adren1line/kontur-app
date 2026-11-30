@@ -1,0 +1,99 @@
+{
+  "id": "poloplast-01812",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "01812",
+  "name": "Крепёжный хомут POLO-CLIP DN90_110×M8",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 01812: Крепёжный хомут POLO-CLIP DN90_110×M8",
+      "col": "#2b2d30"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 01812: Крепёжный хомут POLO-CLIP DN90_110×M8",
+      "col": "#b4b9be"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 01812: Крепёжный хомут POLO-CLIP DN90_110×M8",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [
+    {
+      "id": "d90",
+      "tag": "Крепёжный хомут POLO-CLIP DN90_110×M8, DN90",
+      "select": {
+        "box": [
+          75,
+          240,
+          -120,
+          120,
+          -1,
+          60
+        ]
+      }
+    },
+    {
+      "id": "d110",
+      "tag": "Крепёжный хомут POLO-CLIP DN90_110×M8, DN110",
+      "select": {
+        "box": [
+          -90,
+          75,
+          -120,
+          120,
+          -1,
+          60
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "fit": "clip",
+    "dn": {},
+    "thr": "M8",
+    "rings": {
+      "90": {
+        "c": [
+          150,
+          0,
+          12.5
+        ],
+        "r": 45,
+        "w": 25
+      },
+      "110": {
+        "c": [
+          0,
+          0,
+          12.5
+        ],
+        "r": 55,
+        "w": 25
+      }
+    },
+    "up": [
+      0,
+      -1,
+      0
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [],
+    "src": "01812 DN90_110xM8 Крепежный хомут POLO-CLIP"
+  },
+  "ports": []
+}

@@ -4,6 +4,8 @@
 // the cross-section of the mesh at the end of the path (perpendicular to the path) is taken in the true frame: dx — from the finished face of the wall
 // into the room, dy — from the ceiling down (cornices) or from the floor up (plinths) — and compared with the section of the library (x = 0 — the wall,
 // y = 0 — the ceiling / floor): every point must match within 0.6 mm (no gap, no penetration into the wall or the ceiling, no mirroring, no turn).
+// Moldings of Evroplast (zone «wall», 1.51.xxx: x = 0 — the back on the wall, the body into the room, y — along the wall up) are checked the same way: as a trim of the kind
+// «Молдинг настенный» and in the command МОЛДИНГ — a rail and frames on both sides of a straight and of an arc wall (the back on the face within 0.6 mm, the body into the room, not mirrored, the top up).
 // With -- verbose in the environment KONTUR_CONTACT=1 the table of the failures is printed.
 setTimeout(() => {
   try {
@@ -140,9 +142,14 @@ setTimeout(() => {
     };
     const SECT = [
       ...trimProfiles().map(p => [p.id, KIND_OF[p.id], TRIMK[KIND_OF[p.id]].zone]),
-      ...EVR_PROFILES.map(p => [p.id, p.zone === 'floor' ? 'plinth' : 'cornice', p.zone])
+      ...EVR_PROFILES.map(p => [
+        p.id,
+        p.zone === 'floor' ? 'plinth' : p.zone === 'wall' ? 'molding' : 'cornice',
+        p.zone
+      ])
     ];
-    ok(SECT.length === 109, 'sections: ' + SECT.length);
+    ok(SECT.length === 171, 'sections: ' + SECT.length);
+    ok(EVR_PROFILES.filter(p => p.zone === 'wall').length === 62, 'the moldings in the library');
     const apply = (e, [prof, kind, zone]) => {
       e.prof = prof;
       e.kind = kind;
@@ -154,7 +161,7 @@ setTimeout(() => {
       checked++;
       if (!c) fails.push({ label, art: '', zone: '', end: 0, v });
     };
-    const TYPICAL = ['ev_1.50.100', 'ev_1.53.103', 'tr_plinth', 'tr_cornice'];
+    const TYPICAL = ['ev_1.50.100', 'ev_1.53.103', 'ev_1.51.308', 'ev_1.51.301', 'tr_plinth', 'tr_cornice'];
     const fails = [];
     let checked = 0;
     /**
@@ -501,6 +508,37 @@ setTimeout(() => {
       const b = bb(X);
       return b[0] >= 0 && b[1] >= 0;
     }).filter(([id]) => id.startsWith('ev_') || id.startsWith('tr_molding'));
+    /** The section of the molding mesh in the plane across the path at q (tangent u): the set of [dx from the face, z - lowest z]. */
+    const moldSlice = (g, F, q, u) => {
+      const pts = [];
+      let zmin = 1e9;
+      for (const mm of g.raw) {
+        for (let i = 0; i < mm.pos.length; i += 3) {
+          const v = [mm.pos[i], mm.pos[i + 1]];
+          if (Math.abs((v[0] - q.x) * u[0] + (v[1] - q.y) * u[1]) > 0.4 || Math.hypot(v[0] - q.x, v[1] - q.y) > 450)
+            continue;
+          pts.push([dxOf(F, v), mm.pos[i + 2]]);
+          zmin = Math.min(zmin, mm.pos[i + 2]);
+        }
+      }
+      const Mx = [];
+      const seen = new Set();
+      for (const [dx, z] of pts) {
+        const k = Math.round(dx * 5) + '|' + Math.round((z - zmin) * 5);
+        if (!seen.has(k)) {
+          seen.add(k);
+          Mx.push([dx, z - zmin]);
+        }
+      }
+      return Mx;
+    };
+    /** A point of the face at s, z and the unit tangent of the path along s there. */
+    const moldFrameAt = (M, s_, z_) => {
+      const q = mlAt(M, s_, 0, z_);
+      const q2 = mlAt(M, s_ + 1, 0, z_);
+      const l = Math.hypot(q2.x - q.x, q2.y - q.y);
+      return { q, u: [(q2.x - q.x) / l, (q2.y - q.y) / l] };
+    };
     const moldCheck = (label, w, sd, full) => {
       const wi = wallInfo(w);
       const mid_ = add(mul(add(w.a, w.b), 0.5), P(0, 0));
@@ -512,8 +550,10 @@ setTimeout(() => {
       ok(m0.side === sd, `${label}: the molding is on the clicked side (${m0.side} vs ${sd})`);
       const e = { ...m0, id: S.nextId++ };
       const F = wallFace(w, sd);
+      const mf = { ...moldingAt(probe, 'frames'), id: S.nextId++ };
       MSECT.forEach(([id], si) => {
-        if (!full && si > 3 && si % 17) return;
+        const isMold = id.startsWith('ev_1.51.');
+        if (!full && !isMold && si > 3 && si % 17) return;
         e.prof = id;
         const pr = getProf(id, 'trim');
         const X = pr.pts.map(([x, y]) => [x + 0.5, y]);
@@ -521,40 +561,69 @@ setTimeout(() => {
         const Lr = mlLayout(e).find(it => it.rail);
         ok(Lr, label + ': the rail');
         const M = mlWall(e);
+        const g = XT.molding.build3(e);
+        // upright: the flat of a plinth or molding section (y = 0) is at the bottom, of the cornices (y = 0) at the top
+        const up = pr.zone === 'floor' || pr.zone === 'wall';
+        const Xz = X.map(([x, y]) => [x, up ? y : pw - y]);
         for (const end of [0, 1]) {
           const [s_, z_] = end ? Lr.path[Lr.path.length - 1] : Lr.path[0];
-          const q = mlAt(M, s_, 0, z_);
-          const q2 = mlAt(M, s_ + (end ? -1 : 1), 0, z_);
-          const u = [
-            (q2.x - q.x) / Math.hypot(q2.x - q.x, q2.y - q.y),
-            (q2.y - q.y) / Math.hypot(q2.x - q.x, q2.y - q.y)
-          ];
-          const g = XT.molding.build3(e);
-          const pts = [];
-          let zmin = 1e9;
-          for (const mm of g.raw) {
-            for (let i = 0; i < mm.pos.length; i += 3) {
-              const v = [mm.pos[i], mm.pos[i + 1]];
-              if (Math.abs((v[0] - q.x) * u[0] + (v[1] - q.y) * u[1]) > 0.4 || Math.hypot(v[0] - q.x, v[1] - q.y) > 450)
-                continue;
-              pts.push([dxOf(F, v), mm.pos[i + 2]]);
-              zmin = Math.min(zmin, mm.pos[i + 2]);
-            }
+          const { q, u } = moldFrameAt(M, s_, z_);
+          if (end) {
+            u[0] = -u[0];
+            u[1] = -u[1];
           }
-          const Mx = [];
-          const seen = new Set();
-          for (const [dx, z] of pts) {
-            const k = Math.round(dx * 5) + '|' + Math.round((z - zmin) * 5);
-            if (!seen.has(k)) {
-              seen.add(k);
-              Mx.push([dx, z - zmin]);
-            }
-          }
-          // upright: the flat of a plinth section (y = 0) is at the bottom, of the others (y = 0) at the top
-          const Xz = X.map(([x, y]) => [x, pr.zone === 'floor' ? y : pw - y]);
+          const Mx = moldSlice(g, F, q, u);
           checked++;
           const v = verdict(Mx, Xz);
           if (v) fails.push({ label: 'МОЛДИНГ ' + label, art: id.replace(/^ev_/, ''), zone: pr.zone || '', end, v });
+        }
+        // the frames of the molding section: the back on the face, the body into the room, both horizontal sides the right way up
+        if (isMold) {
+          mf.prof = id;
+          const FL = mlLayout(mf).filter(it => it.frame);
+          ok(FL.length > 0, label + ': frames');
+          const gf = XT.molding.build3(mf);
+          let dmin = 1e9,
+            dmax = -1e9;
+          for (const mm of gf.raw)
+            for (let i = 0; i < mm.pos.length; i += 3) {
+              const dd = dxOf(F, [mm.pos[i], mm.pos[i + 1]]);
+              dmin = Math.min(dmin, dd);
+              dmax = Math.max(dmax, dd);
+            }
+          const dd_ = Math.max(...pr.pts.map(p => p[0]));
+          checked++;
+          if (dmin < -0.1 || dmin > 0.6 || Math.abs(dmax - (dd_ + 0.5)) > 0.6)
+            fails.push({
+              label: 'МОЛДИНГ рамки ' + label,
+              art: id.replace(/^ev_/, ''),
+              zone: 'wall',
+              end: 0,
+              v: `спина dx ${dmin.toFixed(2)}, выступ ${dmax.toFixed(2)} (ожидалось 0.5 / ${(dd_ + 0.5).toFixed(2)})`
+            });
+          // the sides of the first frame: bottom (lowest z) and top (highest z), a segment of the path between two vertices with the same z
+          const path = FL[0].path;
+          const zs = path.map(p => p[1]);
+          for (const [side, zz] of [
+            ['низ', Math.min(...zs)],
+            ['верх', Math.max(...zs)]
+          ]) {
+            const on = path.filter(p => Math.abs(p[1] - zz) < 0.01).map(p => p[0]);
+            const sm = (Math.min(...on) + Math.max(...on)) / 2;
+            const { q, u } = moldFrameAt(M, sm, zz);
+            const Mx = moldSlice(gf, F, q, u);
+            const Xt = Xz; // both horizontal sides of a frame keep the top of the section up (the sweep does not turn with the path)
+            checked++;
+            const v = verdict(Mx, Xt);
+            if (v)
+              fails.push({
+                label: 'МОЛДИНГ рамки ' + label + ', ' + side,
+                art: id.replace(/^ev_/, ''),
+                zone: 'wall',
+                end: 0,
+                v
+              });
+          }
         }
       });
       // the whole body of the frames and the rail is off the wall (the wall face is the plane of dx = 0)
@@ -662,7 +731,9 @@ setTimeout(() => {
           if (Math.abs(a[0]) < 0.15 && Math.abs(c[0]) < 0.15) lv += Math.abs(a[1] - c[1]);
           if (Math.abs(a[1]) < 0.15 && Math.abs(c[1]) < 0.15) lh += Math.abs(a[0] - c[0]);
         }
-        if (!NOFLAT.includes(p.art))
+        // a molding stands on the wall with its straight back (x = 0); the other flat is not required
+        if (p.zone === 'wall') ok(lv > 5, `${p.art}: the straight back on the wall ${lv.toFixed(1)}`);
+        else if (!NOFLAT.includes(p.art))
           ok(
             lv > 1 && lh > 1,
             `${p.art}: flats on the wall ${lv.toFixed(1)} and on the ceiling / floor ${lh.toFixed(1)}`

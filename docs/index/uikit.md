@@ -8,7 +8,7 @@ Generic DOM and text helpers for property forms: HTML escaping, colour check
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 22, building 12, plumbing 11, furniture 10, views 10, electrical 9, finishes 7, hvac 6, drafting 5, io 3, network 2, agent 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
+| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 22, building 12, plumbing 11, furniture 10, views 10, electrical 9, finishes 8, hvac 6, drafting 5, io 3, network 2, agent 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
 | `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 6, shell 4, furniture 2, agent 1, building 1, electrical 1, plumbing 1) |
 | `hexOk` | 18 | э | (plumbing 3, finishes 2, shell 2, building 1, views 1) |
 

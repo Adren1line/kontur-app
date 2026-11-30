@@ -1,7 +1,7 @@
 /**
  * blocks/finishes/evroplast
  *
- * Library of cornice sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim»
+ * Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim»
  * that are not stored in the project — an element keeps only the id `ev_<article>`. Used by the plinth / profile tool, moldings and the
  * «Профили…» window; the data are in evroplast-db.js (generated).
  */
@@ -9,9 +9,10 @@ import { profLibAdd } from '../building/index.js';
 import { esc } from '../uikit/index.js';
 import { EVROPLAST_ORN, EVROPLAST_ROWS } from './evroplast-db.js';
 
-/** Names of the groups of the library in lists: cornices (corner wall–ceiling) and plinths (corner wall–floor). */
+/** Names of the groups of the library in lists: cornices (corner wall–ceiling), plinths (corner wall–floor) and moldings (the plane of the wall: x = 0 — the wall, y — along the wall, up). */
 const EVR_GROUP = 'Европласт · Карнизы';
 const EVR_GROUP_PL = 'Европласт · Плинтусы';
+const EVR_GROUP_ML = 'Европласт · Молдинги';
 /** Profiles of the library (objects of the kind «trim» with the fields art, brand, series, h, d, len, mat, flex, url, src). */
 export const EVR_PROFILES = EVROPLAST_ROWS.map(([art, name, series, h, d, len, mat, flex, url, src, flat, pl]) => {
   const pts = [];
@@ -23,8 +24,8 @@ export const EVR_PROFILES = EVROPLAST_ROWS.map(([art, name, series, h, d, len, m
     color: '#f1f0ea',
     pts,
     an: { W: [0, 0] },
-    group: pl ? EVR_GROUP_PL : EVR_GROUP,
-    zone: pl ? 'floor' : 'ceil',
+    group: pl === 2 ? EVR_GROUP_ML : pl ? EVR_GROUP_PL : EVR_GROUP,
+    zone: pl === 2 ? 'wall' : pl ? 'floor' : 'ceil',
     lib: 'evroplast',
     art,
     brand: 'Европласт',
@@ -56,8 +57,20 @@ const evrByArt = s =>
         .trim()
         .toLowerCase()
   );
-/** SVG miniature of a section (X from the wall to the right, Y from the ceiling down; the wall and the ceiling are drawn as lines); w, h — box in px. */
+/** SVG miniature of a section (X from the wall to the right, Y from the ceiling down; the wall and the ceiling are drawn as lines; a molding stands upright, only the wall is drawn); w, h — box in px. */
 export function evrThumb(p, w = 56, h = 40) {
+  if (p.zone === 'wall') {
+    const xs = p.pts.map(q => q[0]),
+      ys = p.pts.map(q => q[1]);
+    const W = Math.max(...xs, 1),
+      H = Math.max(...ys, 1);
+    const k = Math.min((w - 6) / W, (h - 6) / H);
+    const oy = h - 3 - H * k;
+    const d =
+      p.pts.map((q, i) => `${i ? 'L' : 'M'}${(3 + q[0] * k).toFixed(1)} ${(oy + (H - q[1]) * k).toFixed(1)}`).join('') +
+      'Z';
+    return `<svg class="evthumb" width="${Number(w)}" height="${Number(h)}" viewBox="0 0 ${Number(w)} ${Number(h)}" role="img" aria-label="Сечение ${esc(p.art)}"><path d="M3 1V${Number(h) - 1}" fill="none" stroke="#c0392b" stroke-width="1"/><path d="${esc(d)}" fill="#d9d6cc" stroke="#555" stroke-width=".8" stroke-linejoin="round"/></svg>`;
+  }
   const xs = p.pts.map(q => q[0]),
     ys = p.pts.map(q => q[1]);
   const W = Math.max(...xs, 1),
@@ -74,7 +87,7 @@ export function evrInfoHtml(p) {
   const rows = [
     ['Артикул', p.art],
     ['Серия', p.series],
-    ['Высота × вынос, мм', `${p.h} × ${p.d} (${p.src})`],
+    [p.zone === 'wall' ? 'Ширина по стене × выступ, мм' : 'Высота × вынос, мм', `${p.h} × ${p.d} (${p.src})`],
     ['Длина планки, мм', p.len],
     ['Материал', p.mat],
     ['Гибкий', p.flex ? 'да' : null]

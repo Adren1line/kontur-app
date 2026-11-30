@@ -1,4 +1,4 @@
-// Evroplast cornices and plinths in a real browser: a cornice round an L-shaped room (an inside and an outside corner), a plinth, the plinth
+// Evroplast cornices, plinths and moldings in a real browser: a cornice round an L-shaped room (an inside and an outside corner), a plinth, the plinth
 // 1.53.501 with the ornament (a straight run, an inside and an outside corner, the far / near switch), the «Профили…» window with the miniature
 // and the section. Pictures tests/out/ev1-*.png (looked at by eye).
 // @timeout 600
@@ -191,6 +191,102 @@
       ok(
         has.thumbs >= 100 && has.find && has.canvas,
         'the window has the library with miniatures: ' + JSON.stringify(has)
+      );
+      await pg.keyboard.press('Escape');
+      await pg.waitForTimeout(300);
+      // moldings (МОЛДИНГ): frames and a rail from a library molding on the wall of the room, near and far, a mitred corner of a frame; the pictures mo1-*.png
+      const molScene = (prof, mode, mg) =>
+        pg.evaluate(
+          ({ prof, mode, mg }) => {
+            const K = window.__kontur;
+            K.S.ents = K.S.ents.filter(e => e.type !== 'trim');
+            K.S.ents = K.S.ents.filter(e => e.type !== 'molding');
+            const w = K.S.ents.find(x => x.type === 'wall' && x.a.x === 0 && x.a.y === 0 && x.b.x === 4000);
+            const e = {
+              type: 'molding',
+              host: w.id,
+              side: 1,
+              s0: 0,
+              s1: 4000,
+              mode,
+              prof,
+              corner: 'miter',
+              R: 60,
+              n: 0,
+              gapF: 100,
+              margin: 150,
+              z0: 160,
+              z1: 2500,
+              railZ: 900,
+              gapV: 100,
+              col: '#f2f0ea'
+            };
+            Object.assign(e, { prof, col: '#f1f0ea', z0: 300, z1: 2400, railZ: 1200, ...(mg || {}) });
+            K.addEnt(e);
+            if (K.S.x) delete K.S.x.cut;
+            K.changed();
+            K.setView('3d');
+            return e.id;
+          },
+          { prof, mode, mg }
+        );
+      await scene('tr_molding', 'wall', 'molding', 0);
+      await idle();
+      const shotM = async name => {
+        await pg.waitForTimeout(900);
+        await pg.evaluate(() => window.__kontur.V3.ctl.domElement.setAttribute('data-visual3d', ''));
+        await pg.locator('[data-visual3d]').screenshot({ path: path.join(OUT, 'mo1-' + name + '.png') });
+      };
+      await molScene('ev_1.51.304', 'frames', { n: 2 });
+      await pg.waitForTimeout(1500);
+      await idle();
+      await cam(1000, 75, 1330, 2700, 0, 0.03);
+      await shotM('frames-304-wall');
+      await cam(180, 75, 220, 700, 0.55, 0.15);
+      await shotM('frames-304-corner');
+      await molScene('ev_1.51.301', 'rail', { railZ: 1200 });
+      await pg.waitForTimeout(1500);
+      await idle();
+      await cam(1000, 75, 1200, 1400, 0.35, 0.1);
+      await shotM('rail-301');
+      await molScene('ev_1.51.347', 'two', {});
+      await pg.waitForTimeout(1500);
+      await idle();
+      await cam(1000, 75, 1330, 2700, 0, 0.03);
+      await shotM('two-347-wall');
+      await cam(1000, 75, 1200, 600, 0.6, 0.15);
+      await shotM('two-347-close');
+      // the panel of the molding: search by article, the miniatures
+      const panel = await pg.evaluate(() => {
+        const K = window.__kontur;
+        const e = K.S.ents.find(x => x.type === 'molding');
+        const h = K.XT.molding.panel(e);
+        return { find: /data-mlfind/.test(h), picks: (h.match(/data-mlpick/g) || []).length, sf: /data-sf/.test(h) };
+      });
+      ok(
+        panel.find && panel.sf && panel.picks === 62,
+        'the molding panel: search and miniatures ' + JSON.stringify(panel)
+      );
+      // the «Профили…» window: the group of moldings with the miniatures, a molding section
+      await pg.evaluate(() => window.__kontur.openProfiles('ev_1.51.347'));
+      await pg.waitForTimeout(700);
+      await pg.evaluate(() => {
+        const f = document.querySelector('#prFind');
+        f.value = '1.51.3';
+        f.dispatchEvent(new Event('input'));
+        const g = [...document.querySelectorAll('#prlist .grp')].find(x => /Молдинги/.test(x.textContent));
+        if (g) g.scrollIntoView();
+      });
+      await pg.waitForTimeout(500);
+      await pg.screenshot({ path: path.join(OUT, 'mo1-profiles-window.png') });
+      const hasM = await pg.evaluate(() => ({
+        group: [...document.querySelectorAll('#prlist .grp')].some(x => /Европласт · Молдинги/.test(x.textContent)),
+        thumbs: document.querySelectorAll('#prLib svg.evthumb').length,
+        canvas: !!document.querySelector('#prc')
+      }));
+      ok(
+        hasM.group && hasM.thumbs >= 50 && hasM.canvas,
+        'the window: the group of moldings with miniatures ' + JSON.stringify(hasM)
       );
       ok(errs.length === 0, 'page errors: ' + errs.join('; '));
       console.log('ALL OK');

@@ -1,0 +1,94 @@
+{
+  "id": "poloplast-02174",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02174",
+  "name": "Отвод DN90 87,5° PKB",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02174: Отвод DN90 87,5° PKB",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02174: Отвод DN90 87,5° PKB",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02174: Отвод DN90 87,5° PKB",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "elbow",
+    "dn": {
+      "a": 90,
+      "b": 90
+    },
+    "ang": 87.5,
+    "c": [
+      0,
+      0,
+      153.99
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 90,
+        "kind": "spig",
+        "stop": 59.4
+      },
+      {
+        "id": "b",
+        "d": 90,
+        "kind": "sock",
+        "stop": 58.2
+      }
+    ],
+    "src": "02174 Отвод 90x87.5° PKB POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 90,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø90, гладкий конец: в раструб трубы на 59.4 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 90,
+      "p": [
+        108.06,
+        0,
+        158.71
+      ],
+      "dir": [
+        0.9990482,
+        0,
+        0.043619399999999996
+      ],
+      "n": "Ø90, раструб: труба упирается на 58.2 мм"
+    }
+  ]
+}

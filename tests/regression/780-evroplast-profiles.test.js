@@ -1,4 +1,4 @@
-// Evroplast cornice and plinth sections (DXF → catalogue), the ornament module of 1.53.501 (OBJ): only clean single-contour files are in; the others («нужна полная геометрия») are not;
+// Evroplast cornice, plinth and molding sections (DXF → catalogue), the ornament module of 1.53.501 (OBJ): only clean single-contour files are in; the others («нужна полная геометрия») are not;
 // the sizes agree with the DXF; the sections stand with the wall on the left axis and the ceiling on the top axis; the library is visible to
 // the plinth / molding tools and is not written into the project; the specification has the article, metres and (with a known bar length) bars.
 setTimeout(() => {
@@ -10,9 +10,16 @@ setTimeout(() => {
     const conv = require(path.join(ROOT, 'tools', 'evroplast-profiles.js'));
     const DIR = path.join(ROOT, 'models', 'inbox', 'evroplast');
     const DIRP = path.join(ROOT, 'models', 'inbox', 'evroplast-plinths');
+    const DIRM = path.join(ROOT, 'models', 'inbox', 'evroplast-moldings');
     const ok = (c, m) => {
       if (!c) throw new Error(m);
     };
+    const bb = A => [
+      Math.min(...A.map(p => p[0])),
+      Math.min(...A.map(p => p[1])),
+      Math.max(...A.map(p => p[0])),
+      Math.max(...A.map(p => p[1]))
+    ];
     // the files with more than one object in ENTITIES (owner's list of 2026-11-30): full 3D geometry is needed, not a section
     const OUT36 =
       `1.50.120 1.50.502 1.50.503 1.50.138 1.50.198 1.50.274 1.50.524 1.50.504 1.50.128 1.50.183 1.50.188 1.50.119 1.50.125 1.50.104 1.50.124 1.50.137 1.50.162 1.50.167 1.50.169 1.50.189 1.50.193 1.50.251 1.50.252 1.50.111 1.50.112 1.50.116 1.50.126 1.50.127 1.50.136 1.50.163 1.50.164 1.50.194 1.50.196 1.50.256 1.50.259 1.50.501`.split(
@@ -28,14 +35,15 @@ setTimeout(() => {
       fs.readFileSync(path.join(ROOT, 'models', 'src', 'interior', 'evroplast', 'profiles.json'), 'utf8')
     );
     const JI = Object.fromEntries(J.items.map(i => [i.art, i]));
-    ok(J.items.length === 100 && J.excluded.length === 41, 'profiles.json: 100 accepted, 41 excluded');
+    ok(J.items.length === 162 && J.excluded.length === 66, 'profiles.json: 162 accepted, 66 excluded');
     ok(
       J.excluded.filter(x => x.cat === 'Карнизы').length === 41 && OUT36.every(a => J.excluded.some(x => x.art === a)),
       'the 36 of the owner and 1.50.208 are listed as excluded'
     );
     const libAll = EVR_PROFILES;
     const lib = libAll.filter(p => p.zone === 'ceil'),
-      plin = libAll.filter(p => p.zone === 'floor');
+      plin = libAll.filter(p => p.zone === 'floor'),
+      mold = libAll.filter(p => p.zone === 'wall');
     const arts = new Set(libAll.map(p => p.art));
     // the excluded are not in the catalogue
     for (const a of OUT36)
@@ -76,8 +84,9 @@ setTimeout(() => {
         ji && JSON.stringify(ji.pts) === JSON.stringify(p.pts.map(v => [v[0], v[1]])),
         p.art + ': the module equals profiles.json'
       );
-      const fl = p.zone === 'floor';
-      const d = conv.parseDxf(fs.readFileSync(path.join(fl ? DIRP : DIR, p.art + '.dxf'), 'latin1'));
+      const fl = p.zone === 'floor',
+        ml = p.zone === 'wall';
+      const d = conv.parseDxf(fs.readFileSync(path.join(ml ? DIRM : fl ? DIRP : DIR, p.art + '.dxf'), 'latin1'));
       let ent = d.ents[0];
       if (p.art === '1.53.501') {
         // the relief: four polylines; the base section is the biggest one (ends meet), the ornament is in the OBJ module
@@ -108,7 +117,7 @@ setTimeout(() => {
       // winding as the built-in sections: cornice (tr_cornice) — the sum of x·y' is negative, plinth (tr_plinth) — positive
       let s = 0;
       for (let i = 0; i < q.length; i++) s += q[i][0] * q[(i + 1) % q.length][1] - q[(i + 1) % q.length][0] * q[i][1];
-      ok(fl ? s > 0 : s < 0, p.art + ': winding');
+      ok(fl || ml ? s > 0 : s < 0, p.art + ': winding');
       if (fl) ok(p.h >= p.d, p.art + ': a plinth stands (height ≥ depth): ' + p.h + ' × ' + p.d);
       // the mounting shelves lie on the axes: a vertical one on X = 0 (the wall) and a horizontal one on Y = 0 (the ceiling) — for the sections
       // whose shelves are straight and long enough to tell (the others are marked «проверить» in profiles.json)
@@ -125,7 +134,7 @@ setTimeout(() => {
         p.brand === 'Европласт' && p.name.includes(p.art) && p.id === 'ev_' + p.art,
         p.art + ': brand, name with the article, id'
       );
-      ok(p.kind === 'trim' && p.group === (fl ? EVR_GROUP_PL : EVR_GROUP), p.art + ': group');
+      ok(p.kind === 'trim' && p.group === (ml ? EVR_GROUP_ML : fl ? EVR_GROUP_PL : EVR_GROUP), p.art + ': group');
     }
     // the wall is on the left, the ceiling on top: in 1.50.103 the long shelf on the wall hangs below the corner, the one on the ceiling is to the right
     const p103 = getProf('ev_1.50.103', 'trim');
@@ -148,8 +157,10 @@ setTimeout(() => {
     // the library: seen in the lists, found by article, not written into the project
     const o = profOpts('trim');
     ok(
-      o.filter(x => x[2] === EVR_GROUP).length === 86 && o.filter(x => x[2] === EVR_GROUP_PL).length === 14,
-      'the groups «Европласт · Карнизы» / «Европласт · Плинтусы» in the options of the section'
+      o.filter(x => x[2] === EVR_GROUP).length === 86 &&
+        o.filter(x => x[2] === EVR_GROUP_PL).length === 14 &&
+        o.filter(x => x[2] === EVR_GROUP_ML).length === 62,
+      'the groups «Европласт · Карнизы» / «Плинтусы» / «Молдинги» in the options of the section'
     );
     ok(
       o.some(x => !x[2]) && !S.profiles.some(x => /^ev_/.test(x.id)),
@@ -329,6 +340,173 @@ setTimeout(() => {
       getProf('ev_9.9.9', 'trim') && !getProf('ev_9.9.9', 'trim').lib,
       'unknown id: the first section of the kind, as before'
     );
+
+    // ---- moldings (1.51.xxx): the wall plane x = 0, the body into the room, y along the wall up; the group «Европласт · Молдинги» ----
+    const MOLD_OUT21 =
+      `1.51.312 1.51.314 1.51.319 1.51.324 1.51.330 1.51.334 1.51.336 1.51.337 1.51.338 1.51.341 1.51.353 1.51.364 1.51.376 1.51.501 1.51.502 1.51.503 1.51.504 1.51.510 1.51.513 1.51.518 1.51.817`.split(
+        ' '
+      );
+    const MOLD_SIZE4 = ['1.51.355', '1.51.360', '1.51.803', '1.51.806'];
+    const filesM = fs
+      .readdirSync(DIRM)
+      .filter(f => /\.dxf$/.test(f))
+      .map(f => f.replace(/\.dxf$/, ''));
+    ok(filesM.length === 87, '87 DXF of the moldings: ' + filesM.length);
+    const exM = J.excluded.filter(x => x.cat === 'Молдинги');
+    ok(mold.length === 62 && exM.length === 25 && 62 + 25 === filesM.length, 'moldings: 62 accepted, 25 excluded');
+    ok(
+      MOLD_OUT21.length === 21 &&
+        MOLD_OUT21.every(a => exM.some(x => x.art === a && /^нужна полная геометрия \(OBJ\)/.test(x.reason))) &&
+        MOLD_OUT21.every(a => !arts.has(a) && !getProf('ev_' + a, 'trim').lib),
+      'the 21 files with more than one object: «нужна полная геометрия (OBJ)», not in the library'
+    );
+    ok(
+      MOLD_SIZE4.every(a =>
+        exM.some(x => x.art === a && /размеры DXF .* не совпадают с изделием на сайте/.test(x.reason))
+      ) && MOLD_SIZE4.every(a => !arts.has(a)),
+      'the 4 moldings whose size does not match the site: excluded'
+    );
+    ok(
+      filesM.every(a => arts.has(a) || MOLD_OUT21.includes(a) || MOLD_SIZE4.includes(a)),
+      'every other molding is in, the article as in the file name'
+    );
+    ok(
+      arts.has('1.51.323F') && getProf('ev_1.51.323F', 'trim').flex === true,
+      '1.51.323F is kept as written, flexible'
+    );
+    ok(
+      JSON.stringify(getProf('ev_1.51.323F', 'trim').pts) === JSON.stringify(getProf('ev_1.51.323', 'trim').pts),
+      '1.51.323F = 1.51.323 in the section'
+    );
+    const CATM = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'models', 'src', 'interior', 'evroplast', 'catalog-moldings.json'), 'utf8')
+    );
+    const cm = Object.fromEntries(CATM.map(x => [x.art, x]));
+    let nSite = 0,
+      nAsym = 0;
+    for (const p of mold) {
+      const b = bb(p.pts);
+      // the back on the wall: a straight run on x = 0 (not less than 5 mm), everything off the wall (x ≥ 0), y from 0
+      ok(Math.abs(b[0]) < 1e-6 && Math.abs(b[1]) < 1e-6, p.art + ': the back at x = 0, the bottom at y = 0');
+      let back = 0;
+      for (let i = 0; i < p.pts.length; i++) {
+        const a = p.pts[i],
+          c = p.pts[(i + 1) % p.pts.length];
+        if (Math.abs(a[0]) < 0.15 && Math.abs(c[0]) < 0.15) back += Math.abs(a[1] - c[1]);
+      }
+      ok(back >= 5, `${p.art}: the straight back on the wall ${back.toFixed(1)} mm`);
+      // width along the wall (y) and projection (x) as on the site
+      const c = cm[p.art];
+      if (c && c.w != null && c.t != null) {
+        nSite++;
+        ok(
+          Math.abs(p.h - c.w) <= 2.5 + 0.03 * c.w && Math.abs(p.d - c.t) <= 2.5 + 0.03 * c.t,
+          `${p.art}: ${p.h} × ${p.d} vs the site ${c.w} × ${c.t}`
+        );
+        ok(p.len === c.len, p.art + ': the bar length of the site');
+      }
+      const ji = JI[p.art];
+      ok(/^по спинке/.test(ji.ori) && typeof ji.sym === 'boolean', p.art + ': the orientation is written');
+      // an asymmetric section keeps the top as in the DXF and is marked «проверить»
+      ok(ji.sym || /проверить/.test(ji.ori), p.art + ': asymmetric — marked «проверить»');
+      if (!ji.sym) nAsym++;
+      // the symmetry flag is true: the section mirrored about the middle of its width is the same
+      if (ji.sym) {
+        const H = b[3];
+        const dist = (v, Q) => {
+          let m = 1e9;
+          for (let i = 0; i < Q.length; i++) {
+            const a = Q[i],
+              z = Q[(i + 1) % Q.length];
+            const dx = z[0] - a[0],
+              dy = z[1] - a[1],
+              l2 = dx * dx + dy * dy;
+            const t = l2 ? Math.max(0, Math.min(1, ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / l2)) : 0;
+            m = Math.min(m, Math.hypot(v[0] - a[0] - t * dx, v[1] - a[1] - t * dy));
+          }
+          return m;
+        };
+        ok(
+          p.pts.every(v => dist([v[0], H - v[1]], p.pts) < 0.4),
+          p.art + ': symmetric about the middle'
+        );
+      }
+    }
+    ok(nSite === 53 || nSite >= 50, 'moldings checked against the site: ' + nSite);
+    ok(nAsym > 0 && nAsym < mold.length, 'both symmetric and asymmetric moldings: ' + nAsym);
+    // the lists: МОЛДИНГ sees the moldings, the trim tools of a plinth / cornice do not (the zones differ)
+    {
+      const eP = {
+        type: 'trim',
+        kind: 'plinth',
+        prof: 'tr_plinth',
+        zone: 'floor',
+        z: 0,
+        side: 'L',
+        pts: [P(0, 0), P(1000, 0)]
+      };
+      const eC = { ...eP, kind: 'cornice', prof: 'tr_cornice', zone: 'ceil', z: S.ceil };
+      const eW = { ...eP, kind: 'molding', prof: 'ev_1.51.308', zone: 'wall', z: 900 };
+      ok(
+        !XT.trim.panel(eP).includes('ev_1.51.308') && !XT.trim.panel(eC).includes('ev_1.51.308'),
+        'a molding is not offered to a plinth / cornice'
+      );
+      ok(
+        XT.trim.panel(eW).includes('ev_1.51.308') && /optgroup label="Европласт · Молдинги"/.test(XT.trim.panel(eW)),
+        'the molding trim offers the moldings'
+      );
+      ok(
+        !XT.trim.panel(eW).includes('ev_1.50.100') && !XT.trim.panel(eW).includes('ev_1.53.103'),
+        'a molding trim does not offer cornices and plinths'
+      );
+    }
+    // the command МОЛДИНГ: the list of sections with the search by article and the miniatures, the group of moldings
+    S.ents.length = 0;
+    const Wm = { type: 'wall', th: 200, h: 2700, layer: 'Стены', id: S.nextId++, a: P(0, 0), b: P(5000, 0) };
+    S.ents.push(Wm);
+    changed();
+    const em = { ...moldingAt(P(2500, 120), 'two'), id: S.nextId++ };
+    ok(em && em.host === Wm.id, 'a molding layout on the wall');
+    em.prof = 'ev_1.51.308';
+    const mh = XT.molding.panel(em);
+    ok(
+      /data-sf/.test(mh) &&
+        /optgroup label="Европласт · Молдинги"/.test(mh) &&
+        /data-mlfind/.test(mh) &&
+        /<svg class="evthumb"/.test(mh),
+      'МОЛДИНГ: search by article, the group and the miniatures in the panel'
+    );
+    ok((mh.match(/data-mlpick=/g) || []).length === 62, 'a miniature button of every molding');
+    ok(XT.molding.build3(em), 'the layout with the library molding is built in 3D');
+    // the specification: «Молдинг Европласт 1.51.308» — metres and planks of the length of the site (waste 8 %), mitres 45° at the corners of the frames
+    const mrows = e => {
+      const m = new Map();
+      XT.molding.spec(e, (sec, k, init, fn) => {
+        if (!m.has(k)) m.set(k, { name: init.name, u: init.u, q: 0, ids: [] });
+        fn(m.get(k));
+      });
+      return m;
+    };
+    const L2 = mlLayout(em).reduce((a, x) => a + x.len, 0);
+    let mr = mrows(em);
+    const mM = [...mr.values()].find(x => x.u === 'м' && /Молдинг Европласт 1\.51\.308/.test(x.name));
+    ok(
+      mM && Math.abs(mM.q - Math.round((L2 / 1000) * 100) / 100) < 0.011 && L2 > 3000,
+      'spec: metres of «Молдинг Европласт 1.51.308»: ' + (mM && mM.q)
+    );
+    const mB = [...mr.values()].find(
+      x => /планок по 2 000 мм|планок по 2000 мм/.test(x.name) && /1\.51\.308/.test(x.name)
+    );
+    ok(mB && mB.q === Math.ceil((L2 * 1.08) / 2000), 'spec: planks of 2000 mm (waste 8 %): ' + (mB && mB.q));
+    ok(
+      [...mr.values()].some(x => /Запилы 45°/.test(x.name) && x.q > 0),
+      'spec: mitres 45° at the corners of the frames'
+    );
+    const prM = getProf('ev_1.51.308', 'trim');
+    const oldL = prM.len;
+    prM.len = null;
+    ok(![...mrows(em).values()].some(x => /планок/.test(x.name)), 'no bar length — no bars invented');
+    prM.len = oldL;
     console.log('worst size difference to DXF, mm:', worst.toFixed(3));
     console.log('ALL OK');
   } catch (err) {

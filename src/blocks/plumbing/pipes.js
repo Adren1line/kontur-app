@@ -53,15 +53,22 @@ import {
   sfitCutName,
   sfitCutPaths,
   sfitDraw3,
+  sfitDrawAsv,
+  sfitDrawClamps,
   sfitDrawPlan,
+  sfitDrawSockets,
   sfitElbowName,
+  sfitEndNeed,
+  sfitFixRows,
+  sfitHasClip,
   sfitInsDef,
   sfitKey,
   sfitLens,
+  sfitLift,
   sfitOn,
-  sfitPieces,
   sfitPipeName,
   sfitRows,
+  sfitRunPieces,
   sfitSer,
   sfitSplits,
   sfitTrim
@@ -281,7 +288,10 @@ export function pipeModules(e) {
   const Q = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
   const verts = [],
     runs = [];
-  const occ = new Array(n).fill(0);
+  const occ = new Array(n).fill(0); // what the vertex takes of the outgoing segment
+  const occI = new Array(n).fill(0); // … of the incoming segment (the elbows PKB are asymmetric)
+  const kin = new Array(n).fill(null),
+    kout = new Array(n).fill(null); // what the pipe needs at the vertex: { need, stop } of a bend of models
   for (let i = 1; i < n - 1; i++) {
     const s1 = V3s(Q[i], Q[i - 1]),
       s2 = V3s(Q[i + 1], Q[i]);
@@ -299,7 +309,7 @@ export function pipeModules(e) {
         // an elbow that cannot stand (no room, no record): the pipe bends with the minimal radius, as far as the legs allow
         const R = pv.elbow ? Math.min(pv.rmin, Math.min(V3l(s1), V3l(s2)) / pv.th) : pv.R;
         const z = tj ? 0 : R * pv.th;
-        occ[i] = z;
+        occ[i] = occI[i] = z;
         verts.push({
           ...base,
           flex: true,
@@ -315,7 +325,7 @@ export function pipeModules(e) {
       }
       const R = lib.R * d;
       const z = tj ? 0 : R * Math.tan((t * D2R) / 2);
-      occ[i] = z;
+      occ[i] = occI[i] = z;
       verts.push({ ...base, flex: true, R, occ: z, ...(tj ? { elbow: tj } : {}) });
     } else {
       let dc = decompose(lib, t);
@@ -329,8 +339,8 @@ export function pipeModules(e) {
         const z45 = elbowZ(lib, d, 45);
         // sewer: the real bend (two elbows with a short insert, or tight when the leg is short); the old estimate otherwise
         const insN = sew ? sfitInsDef(d, [45, 45]) : 0;
-        const chN = sew ? sfitChain(d, [45, 45], t, insN) : null;
-        const chT = sew ? sfitChain(d, [45, 45], t, 0) : null;
+        const chN = sew ? sfitChain(d, [45, 45], t, insN, e) : null;
+        const chT = sew ? sfitChain(d, [45, 45], t, 0, e) : null;
         const need = sew ? chT.occ : z45 * 1.6;
         const room = Math.min(V3l(s1), V3l(s2)) - 20;
         // sewer: 87.5° is chosen by the pipe («Повороты»), at a vertical leg and at the outlet of a fixture (a short leg)
@@ -350,12 +360,17 @@ export function pipeModules(e) {
           f90 = true;
         }
       }
-      const ch = sew ? sfitChain(d, dc.c, t, insV) : null;
+      const ch = sew ? sfitChain(d, dc.c, t, insV, e) : null;
       const z = sew ? ch.occ : elbowOcc(lib, d, dc.c);
-      occ[i] = z;
+      occ[i] = sew ? ch.occO : z;
+      occI[i] = sew ? ch.occI : z;
+      if (sew && ch.mdl) {
+        kin[i] = ch.kin;
+        kout[i] = ch.kout;
+      }
       verts.push({
         ...base,
-        ...(sew ? { ch, ins: insV } : {}),
+        ...(sew ? { ch, ins: insV, occI: ch.occI, occO: ch.occO } : {}),
         els: dc.c,
         err: dc.err,
         bad: dc.err > (sew || f90 || vi ? 3 : 1.5),
@@ -367,8 +382,10 @@ export function pipeModules(e) {
   }
   const sewStd = sfitOn(e);
   if (sewStd) {
-    occ[0] = sfitTrim(e, 0);
-    occ[n - 1] = sfitTrim(e, n - 1);
+    occ[0] = occI[0] = sfitTrim(e, 0);
+    occ[n - 1] = occI[n - 1] = sfitTrim(e, n - 1);
+    kout[0] = sfitEndNeed(e, 0);
+    kin[n - 1] = sfitEndNeed(e, n - 1);
   }
   for (let k = 0; k < n - 1; k++) {
     const a = Q[k],
@@ -380,18 +397,19 @@ export function pipeModules(e) {
     const u = V3n(V3s(b, a));
     const pf = Math.hypot(u[0], u[1]);
     // the run of a segment is split at the tees / compensation sleeves of a sewer pipe (the pipe is cut there)
-    let ranges = [[occ[k], L - occ[k + 1]]];
+    // [from, to, what the start needs, what the end needs] (the needs: the sockets of POLO-KAL NG, see sfitRunPieces)
+    let ranges = [[occ[k], L - occI[k + 1], kout[k], kin[k + 1]]];
     if (sewStd)
       for (const sp of sfitSplits(e, k)) {
         const nr = [];
-        for (const [r0, r1] of ranges) {
+        for (const [r0, r1, n0, n1] of ranges) {
           if (sp.t > r0 && sp.t < r1) {
-            nr.push([r0, sp.t - sp.h], [sp.t + sp.h, r1]);
-          } else nr.push([r0, r1]);
+            nr.push([r0, sp.t - sp.lo, n0, sp.nLo], [sp.t + sp.hi, r1, sp.nHi, n1]);
+          } else nr.push([r0, r1, n0, n1]);
         }
         ranges = nr;
       }
-    for (const [r0, r1] of ranges) {
+    for (const [r0, r1, n0, n1] of ranges) {
       if (sewStd && ranges.length > 1 && r1 - r0 < 1) continue;
       const A = V3m(a, u, r0),
         B = V3m(a, u, r1);
@@ -409,13 +427,16 @@ export function pipeModules(e) {
         L: Math.max(0, Lr),
         short: Lr < -0.01,
         pieces: [],
-        joints: []
+        joints: [],
+        nd0: n0 || null,
+        nd1: n1 || null
       };
       if (lib.t === 'sock') {
         if (sewStd) {
-          const R = sfitPieces(run.L, e.slen === 'one', sfitLens(e, lib.len));
+          const R = sfitRunPieces(e, run.L, e.slen === 'one', n0, n1, sfitLens(e, lib.len));
           run.pieces = R.pieces;
           run.joints = R.joints;
+          run.rev = !!R.rev;
         } else {
           let rest = run.L,
             pos = 0;
@@ -598,8 +619,8 @@ function pipeDrawModules(e, col, o, ghost) {
     }
   }
   for (const v of M.verts) {
-    const A3 = V3m(v.q, v.u, -v.occ),
-      B3 = V3m(v.q, v.v, v.occ);
+    const A3 = V3m(v.q, v.u, -(v.occI ?? v.occ)),
+      B3 = V3m(v.q, v.v, v.occO ?? v.occ);
     const a = w2s(P(A3[0], A3[1])),
       c = w2s(v.p),
       b = w2s(P(B3[0], B3[1]));
@@ -888,9 +909,11 @@ XT.pipe = {
   build3(e) {
     const sy = PSYS[e.sys] || PSYS.hvs;
     const zs = pipeZ(e);
-    const mb = MB();
-    const r = e.d / 2;
     const sew = sfitOn(e);
+    // behind an eccentric reducer POLO-KAL NG the whole pipe stands on the axis of its port (sfitLift)
+    const lf = sew ? sfitLift(e) : [0, 0, 0];
+    const mb = lf[0] || lf[1] || lf[2] ? MB((x, y, z) => [x + lf[0], y + lf[1], z + lf[2]]) : MB();
+    const r = e.d / 2;
     const col = sew ? sfitCols(e).pipe : pipeCol(e, sy);
     const fcol = sew
       ? sfitCols(e).sock
@@ -915,11 +938,13 @@ XT.pipe = {
       mb.tube(P0, V3m(P0, T, r + 4), r + 2.5, fcol, 14);
       mb.tube(V3m(P0, T, r + 4), V3m(P0, T, r + 22), 11, '#c8a24a', 12);
     }
+    // POLO-KAL NG: the sockets PKEM of the library at the pieces (the parametric bands until the file is loaded)
+    const sockMdl = sew && sfitDrawSockets(e, mb, M);
     for (const run of M.runs) {
       if (run.L < 1) continue;
       const A = run.a3,
         u = run.u3;
-      if (M.lib.t === 'sock') {
+      if (M.lib.t === 'sock' && !sockMdl) {
         mb.tag('Раструбы');
         for (const pc of run.pieces)
           mb.tube(V3m(A, u, pc.at), V3m(A, u, Math.min(run.L, pc.at + e.d * 0.6)), r + 4, fcol, 14);
@@ -972,7 +997,8 @@ XT.pipe = {
     }
     {
       const CL = pipeClamps(e);
-      if (CL.length) {
+      // POLO-KAL NG: the clamps POLO-CLIP (and the plates) of the library where the file is loaded
+      if (CL.length && !(sew && sfitDrawClamps(e, mb, PATHS, CL, pipeNearestOnPaths))) {
         mb.tag(pkind(e) === 'sewer' ? 'Хомуты с резиновым уплотнением' : 'Клипсы / хомуты крепления');
         for (const c0 of CL) {
           // the clamp sits on the real 3D path of the pipe (it may leave the drawn line at a port: pipePortApproach, fitAlignPaths)
@@ -985,6 +1011,7 @@ XT.pipe = {
     drawModuleClips(mb, e);
     FP.put(mb);
     sfitDraw3(e, mb, sfitCols(e).fit);
+    if (sew) sfitDrawAsv(e, mb);
     for (const t of pipeTeesOf(e)) {
       const o = byId(t.host);
       if (!o || FP.tee(t) || sfitOn(e)) continue;
@@ -1129,7 +1156,49 @@ XT.pipe = {
                       ['', 'нет'],
                       ['1', 'на длинном участке']
                     ]
-                  ]
+                  ],
+                  ...(sfitSer(e) === 'polokal'
+                    ? [
+                        [
+                          'Переход на меньший DN',
+                          'sred',
+                          's',
+                          [
+                            ['', 'эксцентричный, низ ровный'],
+                            ['top', 'эксцентричный, верх ровный'],
+                            ['axis', 'соосный (параметрический)']
+                          ]
+                        ],
+                        [
+                          'Хомут',
+                          'sclip',
+                          's',
+                          [
+                            ['m8', 'POLO-CLIP, резьба M8'],
+                            ['m10', 'POLO-CLIP, резьба M10'],
+                            ...(e.d >= 90 ? [['hs', 'POLO-CLIP HS шумопоглощающий']] : [])
+                          ]
+                        ],
+                        [
+                          'Крепление хомута',
+                          'sfix',
+                          's',
+                          [
+                            ['rod', 'шпилька'],
+                            ['plate', 'опорная пластина RBT с шумоизолирующим элементом']
+                          ]
+                        ],
+                        [
+                          'Защита от расстыковки',
+                          'sasv',
+                          's',
+                          [
+                            ['', 'нет'],
+                            ['1', 'соединительные хомуты ASV на раструбах']
+                          ]
+                        ]
+                      ]
+                    : [])
                 ]
               : []),
             ...(k !== 'sewer'
@@ -1282,6 +1351,15 @@ XT.pipe = {
     // DN90 exists only in the series POLO-KAL NG: back to the standard series the pipe takes the nearest DN of the common ruler
     if (p === 'sser' && v !== 'polokal' && e.d === 90) e.d = 110;
     if (p === 'sser' && v !== 'polokal' && e.endfit === 'cond') e.endfit = 'cap';
+    // the clamps, the fixing and the connecting clamps are options of the series POLO-KAL NG only
+    if (p === 'sser' && v !== 'polokal') {
+      delete e.sclip;
+      delete e.sfix;
+      delete e.sasv;
+      delete e.sred;
+    }
+    // the sound-absorbing clamp HS exists for DN90 / DN110 only
+    if (p === 'd' && +v < 90 && e.sclip === 'hs') e.sclip = 'm8';
   },
   spec(e, put) {
     const k = pkind(e),
@@ -1351,7 +1429,12 @@ XT.pipe = {
           r.ids.push(e.id);
         });
       const n = pipeClamps(e).length;
-      if (n)
+      for (const f of sfitFixRows(e, n))
+        put(S_, f.key, { name: f.name, u: 'шт' }, r => {
+          r.q += f.q;
+          r.ids.push(e.id);
+        });
+      if (n && !sfitHasClip(e))
         put(
           S_,
           'cl' + k + e.d,

@@ -10,6 +10,7 @@ import { specSection } from '../spec/index.js';
 import { buildColl, collItems } from './collector-legacy.js';
 import { mfNodes } from './manifold.js';
 import { PLUMB_CATS } from './plumb-cat.js';
+import { rkPurchase } from './riser-sewer.js';
 import { sfitPurchase } from './sewer-fit.js';
 
 specSection('water', { order: 190, title: 'Водоснабжение' });
@@ -18,7 +19,7 @@ specSection('sewerbuy', {
   order: 205,
   collect(ctx) {
     // the purchase list of the sewer pipes: whole stock pipes by length, the cuts taken from offcuts
-    for (const r of sfitPurchase(ctx.ents))
+    for (const r of sfitPurchase(ctx.ents, rkPurchase(ctx.ents)))
       ctx.put('Канализация', r.key, { name: r.name, u: 'шт' }, row => {
         row.q = r.q;
       });

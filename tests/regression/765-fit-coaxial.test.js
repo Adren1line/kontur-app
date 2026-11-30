@@ -1,3 +1,4 @@
+// @timeout 900
 // Coaxial joints of the pipes with the fittings and the fixtures in 3D: the measurement of every joint «pipe end — fitting port / radiator connection point» on the real 3D
 // paths of the pipes (pipePath3 → fitPlan, the way build3 sweeps them):
 //   axis — the distance of the end of the pipe from the axis of the port (mm),

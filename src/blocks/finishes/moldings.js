@@ -10,7 +10,7 @@
 import { migrate } from '../../app/migrate.js';
 import { S, documentState, ensureLayer, view } from '../../core/document.js';
 import { TFONT, ctx } from '../../core/env.js';
-import { P, add, ang, dot, mul, sub } from '../../core/geom.js';
+import { P, add, ang, dot, fmt, mul, sub } from '../../core/geom.js';
 import { addEnt } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { prism3 } from '../../core/solids.js';
@@ -18,9 +18,10 @@ import { XT } from '../../core/xt.js';
 import { byId, defaultProfiles, getProf, profOpts, wallInfo } from '../building/index.js';
 import { defineTools } from '../commands/index.js';
 import { nearestWallFace } from '../electrical/index.js';
-import { log, xGroups } from '../uikit/index.js';
+import { esc, log, xGroups } from '../uikit/index.js';
 import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup, sweepProfile } from '../view3d/index.js';
+import { evrFind, evrThumb } from './evroplast.js';
 import { facePath, faceSamples, finAt } from './finish-path.js';
 import { openMoldingEditor } from './molding-editor.js';
 
@@ -107,6 +108,22 @@ const ML_PROFILES = [
 function mlEnsureProfiles() {
   if (!S.profiles) return;
   for (const p of ML_PROFILES) if (!S.profiles.some(q => q.id === p.id)) S.profiles.push(JSON.parse(JSON.stringify(p)));
+}
+/** The gallery of the Evroplast molding sections in the panel: a search field by article and a miniature button for each section (picked one is marked). */
+function mlGallery(e) {
+  const L = evrFind('').filter(p => p.zone === 'wall');
+  if (!L.length) return '';
+  return (
+    `<input type="search" data-mlfind class="sfind" placeholder="Молдинги Европласт: поиск по артикулу…" aria-label="Молдинги Европласт: поиск по артикулу" style="width:100%;margin-bottom:4px">` +
+    `<div data-mlgal style="display:flex;flex-wrap:wrap;gap:4px;max-height:210px;overflow:auto">` +
+    L.map(
+      p =>
+        `<button type="button" class="btn${p.id === e.prof ? ' on' : ''}" data-mlpick="${esc(p.id)}" data-q="${esc((p.art + ' ' + p.name).toLowerCase())}" title="${esc(p.name + ' · ' + p.h + ' × ' + p.d + ' мм')}" style="display:flex;flex-direction:column;align-items:center;padding:3px;width:76px">` +
+        evrThumb(p, 68, 44) +
+        `<span style="font-size:10px">${esc(p.art.replace(/^1\.51\./, ''))}</span></button>`
+    ).join('') +
+    `</div>`
+  );
 }
 export const mlProf = id => {
   mlEnsureProfiles();
@@ -635,8 +652,8 @@ XT.molding = {
     const pr = mlProf(e.prof);
     const pw = Math.max(...pr.pts.map(p => p[1]));
     // profile in the sweep frame: X — across the path (centred), Y — off the wall; the section hangs from its top (y goes down),
-    // but a plinth section of a manufacturer's library (y goes up from the floor) stands upright
-    const up = pr.zone === 'floor';
+    // but a plinth or molding section of a manufacturer's library (y goes up from the floor / along the wall up) stands upright
+    const up = pr.zone === 'floor' || pr.zone === 'wall';
     const pts = pr.pts.map(([x, y]) => [(up ? pw - y : y) - pw / 2, x + 0.5]);
     const A = M.wi.arc,
       sd = e.side || 1;
@@ -678,7 +695,8 @@ XT.molding = {
         [
           ['Раскладка', 'mode', 's', Object.entries(ML_MODE)],
           ['', '<button class="btn" data-mled>Редактор раскладки на стене…</button>', 'r'],
-          ['Сечение', 'prof', 's', (mlEnsureProfiles(), profOpts('trim'))],
+          ['Сечение', 'prof', 'sf', (mlEnsureProfiles(), profOpts('trim'))],
+          ['', mlGallery(e), 'r'],
           ['Углы рамок', 'corner', 's', Object.entries(ML_CORNER)],
           ...(e.corner === 'elem'
             ? [
@@ -714,6 +732,22 @@ XT.molding = {
   bind(el, e) {
     const b = el.querySelector('[data-mled]');
     if (b) b.onclick = () => openMoldingEditor(e);
+    // the gallery of the library moldings: search by article and pick by the miniature (the same change as in the list of sections)
+    const find = el.querySelector('input[data-mlfind]'),
+      list = el.querySelector('[data-mlgal]'),
+      sel = el.querySelector('select[data-x="prof"]');
+    if (find && list)
+      find.oninput = () => {
+        const q = find.value.trim().toLowerCase();
+        for (const x of list.children) x.style.display = q && !x.dataset.q.includes(q) ? 'none' : 'flex';
+      };
+    if (list && sel)
+      list.onclick = ev => {
+        const x = ev.target.closest('button[data-mlpick]');
+        if (!x) return;
+        sel.value = x.dataset.mlpick;
+        sel.dispatchEvent(new Event('change'));
+      };
   },
   spec(e, put) {
     const pr = mlProf(e.prof);
@@ -722,16 +756,36 @@ XT.molding = {
     const S_ = 'Отделка: молдинги';
     const M0 = mlWall(e);
     const fx = M0 && M0.wi.arc ? ' — гибкий (радиусная стена)' : '';
-    put(S_, 'ml' + pr.id + (fx ? 'f' : ''), { name: `${pr.name}${fx} (с запасом 10 %)`, u: 'м' }, r => {
-      r.L = (r.L || 0) + len;
-      r.q = Math.round(((r.L * 1.1) / 1000) * 10) / 10;
-      r.ids.push(e.id);
-    });
-    put(S_, 'mlb' + pr.id + (fx ? 'f' : ''), { name: `${pr.name}${fx} — хлыстов по 2 м`, u: 'шт' }, r => {
-      r.L = (r.L || 0) + len;
-      r.q = Math.ceil((r.L * 1.1) / 2000);
-      r.ids.push(e.id);
-    });
+    if (pr.lib) {
+      // a manufacturer's section (Evroplast): the article name, metres as drawn, planks of the length of the product (waste 8 %, as for cornices); no length — metres only
+      put(S_, 'ml' + pr.id + (fx ? 'f' : ''), { name: `${pr.name}${fx}`, u: 'м' }, r => {
+        r.L = (r.L || 0) + len;
+        r.q = Math.round((r.L / 1000) * 100) / 100;
+        r.ids.push(e.id);
+      });
+      if (pr.len)
+        put(
+          S_,
+          'mlb' + pr.id + (fx ? 'f' : ''),
+          { name: `${pr.name}${fx} — планок по ${fmt(pr.len)} мм (запас 8%)`, u: 'шт' },
+          r => {
+            r.L = (r.L || 0) + len;
+            r.q = Math.ceil((r.L * 1.08) / pr.len);
+            r.ids.push(e.id);
+          }
+        );
+    } else {
+      put(S_, 'ml' + pr.id + (fx ? 'f' : ''), { name: `${pr.name}${fx} (с запасом 10 %)`, u: 'м' }, r => {
+        r.L = (r.L || 0) + len;
+        r.q = Math.round(((r.L * 1.1) / 1000) * 10) / 10;
+        r.ids.push(e.id);
+      });
+      put(S_, 'mlb' + pr.id + (fx ? 'f' : ''), { name: `${pr.name}${fx} — хлыстов по 2 м`, u: 'шт' }, r => {
+        r.L = (r.L || 0) + len;
+        r.q = Math.ceil((r.L * 1.1) / 2000);
+        r.ids.push(e.id);
+      });
+    }
     const fr = mlFrames(L);
     const dec = {};
     for (const x of L) if (x.decor) dec[x.t] = (dec[x.t] || 0) + 1;

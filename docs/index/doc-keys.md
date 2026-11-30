@@ -13,7 +13,7 @@
 | `S.inst` | catalog | — | — | — | — |
 | `S.layers` | model | layersPush (src/core/model-api.js:59); layersSet (src/core/model-api.js:63) | restore (src/core/history.js:61) | — | shell 17, views 8, drafting 7, model 4, io 3, samples 1 |
 | `S.nextId` | model | newId (src/core/model-api.js:37); setNextId (src/core/model-api.js:41) | tx (src/core/history.js:399); addEnt (src/core/history.js:469); restore (src/core/history.js:61) | — | model 3, shell 1 |
-| `S.profiles` | finishes | profilesSet (src/blocks/finishes/profiles-api.js:10); profilesPush (src/blocks/finishes/profiles-api.js:14) | mlEnsureProfiles (src/blocks/finishes/moldings.js:107); (код модуля) (src/blocks/finishes/moldings.js:920) | model: restore (src/core/history.js:61) | shell 7, building 3, finishes 3, model 3 |
+| `S.profiles` | finishes | profilesSet (src/blocks/finishes/profiles-api.js:10); profilesPush (src/blocks/finishes/profiles-api.js:14) | mlEnsureProfiles (src/blocks/finishes/moldings.js:108); (код модуля) (src/blocks/finishes/moldings.js:974) | model: restore (src/core/history.js:61) | shell 7, building 3, finishes 3, model 3 |
 | `S.sel` | model | selSet (src/core/model-api.js:16); selAssign (src/core/model-api.js:20); selClear (src/core/model-api.js:24); selAdd (src/core/model-api.js:28); selDel (src/core/model-api.js:32) | tx (src/core/history.js:399); eraseIds (src/core/history.js:486); restore (src/core/history.js:61) | — | shell 23, drafting 13, views 10, commands 9, view3d 5, building 3, electrical 3, view2d 3, io 2, model 1 |
 | `S.vent` | hvac | ventSet (src/blocks/hvac/vent-api.js:10); ventCurSet (src/blocks/hvac/vent-api.js:14); ventSystemsPush (src/blocks/hvac/vent-api.js:18); ventSystemsSplice (src/blocks/hvac/vent-api.js:22); ventOffSet (src/blocks/hvac/vent-api.js:26); ventOffPut (src/blocks/hvac/vent-api.js:30); ventOffDel (src/blocks/hvac/vent-api.js:34); ventFlexMaxSet (src/blocks/hvac/vent-api.js:38); … ещё 2 | (код модуля) (src/blocks/hvac/air-calc.js:1158); acSysOf (src/blocks/hvac/air-conditioners.js:211); avClick (src/blocks/hvac/air-panel.js:248); avChange (src/blocks/hvac/air-panel.js:281) | commands: mkDuct (src/blocks/commands/commands.js:1109); commands: mkDevice (src/blocks/commands/commands.js:791); model: restore (src/core/history.js:61) | hvac 39, shell 13, agent 8, commands 8, model 3, view2d 3, routing 1, uikit 1 |
 | `S.wtypes` | building | wtypesSet (src/blocks/building/doc-api.js:11); wtypesPush (src/blocks/building/doc-api.js:15) | findOrMakeType (src/blocks/building/walls/wall-types.js:265); (код модуля) (src/blocks/building/walls/wall-types.js:418) | model: restore (src/core/history.js:61) | building 11, samples 11, shell 11, agent 5, commands 3, model 3, io 2, view3d 2, network 1 |
@@ -38,7 +38,7 @@
 | `S.x.lv` | model | — | — | — | building 9, network 7, view3d 5, electrical 1, view2d 1 |
 | `S.x.panel` | electrical | — | — | — | electrical 18, views 5, routing 4 |
 | `S.x.phaseMode` | drafting | — | setPhaseMode (src/blocks/drafting/phases.js:125) | — | — |
-| `S.x.pipeLook` | plumbing | — | initPipeNetwork (src/blocks/plumbing/pipe-network.js:266) | — | plumbing 3 |
+| `S.x.pipeLook` | plumbing | — | initPipeNetwork (src/blocks/plumbing/pipe-network.js:308) | — | plumbing 3 |
 | `S.x.planView` | views | — | vwOf (src/blocks/views/views.js:98) | — | views 2 |
 | `S.x.planZ` | drafting | — | stageMenu (src/blocks/drafting/stages.js:357) | — | drafting 3, view2d 1 |
 | `S.x.proj` | views | — | — | — | drafting 2, views 2 |

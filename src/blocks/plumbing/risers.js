@@ -9,6 +9,7 @@ import { lvCur } from '../building/index.js';
 import { defineTools, mkFix } from '../commands/index.js';
 import { FIXK } from './fixtures.js';
 import { PSYS } from './pipes.js';
+import { rkBuild, rkKey, rkPorts, rkSer, rkSpec, rkTees } from './riser-sewer.js';
 
 /* стояки: узлы ввода (тройник / угловая врезка / седёлка) с регулировкой по высоте, кран, фильтр, редуктор, счётчик, обратный клапан, электрокран;
    канализационный стояк: тройники 90°/45° по высоте, ревизия
@@ -285,11 +286,7 @@ FIXK.riserW = {
   }
 };
 // sewer riser: tees by height (90° / 45°), cleanout
-function riserKTees(e) {
-  const c = e.cfg;
-  if (!c.tees) c.tees = [{ z: 300, dn: 110, ang: 45, dir: 'front' }];
-  return c.tees;
-}
+const riserKTees = rkTees;
 FIXK.riserK = {
   cat: 2,
   /** «+ тройник» / «− тройник» buttons of the sewer riser panel */
@@ -312,18 +309,28 @@ FIXK.riserK = {
   },
   n: 'Стояк канализации Ø110 (тройники, ревизия)',
   cfg: () => ({ y: 80, top: 0, rev: 1000, tees: null }),
+  /** The series POLO-KAL NG: the series options of the riser go away with it (they are options of that series only). */
+  onSet(e, p) {
+    if (p === 'cfg.sser' && rkSer(e) !== 'polokal') {
+      delete e.cfg.sclip;
+      delete e.cfg.sfix;
+      delete e.cfg.sasv;
+    }
+  },
   ports: e =>
-    riserKTees(e).map((t, i) => {
-      const d = RDIR[t.dir] || RDIR.front;
-      return {
-        s: 'k',
-        d: t.dn,
-        x: d[0] * 90,
-        y: e.cfg.y + d[1] * 90,
-        z: t.z,
-        n: `тройник ${t.ang}° Ø110×${t.dn} на +${t.z}`
-      };
-    }),
+    rkSer(e) === 'polokal'
+      ? rkPorts(e, riserKTees(e))
+      : riserKTees(e).map((t, i) => {
+          const d = RDIR[t.dir] || RDIR.front;
+          return {
+            s: 'k',
+            d: t.dn,
+            x: d[0] * 90,
+            y: e.cfg.y + d[1] * 90,
+            z: t.z,
+            n: `тройник ${t.ang}° Ø110×${t.dn} на +${t.z}`
+          };
+        }),
   plan: e => {
     const out = [{ circ: [0, e.cfg.y, 55] }, { circ: [0, e.cfg.y, 90], dash: true }];
     for (const t of riserKTees(e)) {
@@ -339,8 +346,9 @@ FIXK.riserK = {
     }
     return out;
   },
-  k3: e => lvCur().h,
+  k3: e => [lvCur().h, rkKey(e, riserKTees(e))],
   build(mb, e) {
+    if (rkBuild(mb, e, riserKTees(e))) return;
     const c = e.cfg,
       top = c.top || lvCur().h || 3000;
     mb.smooth(true);
@@ -372,7 +380,48 @@ FIXK.riserK = {
   panel: e => {
     const rows = [
       ['От стены до оси', 'cfg.y', 'n'],
-      ['Ревизия на высоте (0 — нет)', 'cfg.rev', 'n']
+      ['Ревизия на высоте (0 — нет)', 'cfg.rev', 'n'],
+      [
+        'Серия',
+        'cfg.sser',
+        's',
+        [
+          ['pp', 'ПП (стандартные детали)'],
+          ['polokal', 'Poloplast POLO-KAL NG (модели)']
+        ]
+      ],
+      ...(rkSer(e) === 'polokal'
+        ? [
+            [
+              'Хомут',
+              'cfg.sclip',
+              's',
+              [
+                ['m8', 'POLO-CLIP, резьба M8'],
+                ['m10', 'POLO-CLIP, резьба M10'],
+                ['hs', 'POLO-CLIP HS шумопоглощающий']
+              ]
+            ],
+            [
+              'Крепление хомута',
+              'cfg.sfix',
+              's',
+              [
+                ['rod', 'шпилька'],
+                ['plate', 'опорная пластина RBT с шумоизолирующим элементом']
+              ]
+            ],
+            [
+              'Защита от расстыковки',
+              'cfg.sasv',
+              's',
+              [
+                ['', 'нет'],
+                ['1', 'соединительные хомуты ASV на раструбах']
+              ]
+            ]
+          ]
+        : [])
     ];
     riserKTees(e).forEach((t, i) => {
       const P_ = `cfg.tees.${i}.`;
@@ -418,6 +467,8 @@ FIXK.riserK = {
     `<dt></dt><dd><button class="btn" data-xa="rkadd">+ Тройник</button> <button class="btn" data-xa="rkdel">− последний</button></dd>`
   ],
   spec: e => {
+    const pk = rkSpec(e, riserKTees(e));
+    if (pk) return pk;
     const r = riserKTees(e).map(t => [`rkt${t.ang}${t.dn}`, `Тройник ${t.ang}° Ø110×${t.dn}`]);
     if (e.cfg.rev) r.push(['rkrev', 'Ревизия Ø110']);
     r.push(

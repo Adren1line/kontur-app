@@ -12,11 +12,49 @@ export { hygGeo, initMixers, mixerGeo, shsGeo } from './mixers.js';
 export { bundleSnap, snapPipes } from './pipe-bundles.js';
 export { fitFind, fitPort, fitRow, fitSleeve, fitXf } from './pipe-fit.js';
 export { pwRuns } from './pipe-inwall.js';
-export { initPipeNetwork, insTh } from './pipe-network.js';
-export { PD, PLIB, PMAT, PSYS, SEW_MIN, decompose, pipeZ, plib, portAt, portsOf, sAng, snapTurn } from './pipes.js';
+export { clampStep, initPipeNetwork, insTh, sockClampTs } from './pipe-network.js';
+export {
+  PD,
+  PLIB,
+  PMAT,
+  PSYS,
+  SEW_MIN,
+  V3d,
+  V3m,
+  V3n,
+  V3s,
+  decompose,
+  pipeZ,
+  plib,
+  portAt,
+  portsOf,
+  sAng,
+  snapTurn
+} from './pipes.js';
 export { PLUMB_CATS, plumbShow, plumbShowSet } from './plumb-cat.js';
 export { riserNodeDef } from './risers.js';
 export { finTh, initSanitaryLib, instGeo, openSanLib, sanAll } from './sanitary-lib.js';
+export {
+  pkCross,
+  pkElbowRec,
+  pkFind,
+  pkJob,
+  pkPort,
+  pkRow,
+  pkSockRec,
+  pkTrim,
+  sfitAsvRec,
+  sfitClipRec,
+  sfitCols,
+  sfitCutName,
+  sfitDrawAsv,
+  sfitDrawClamps,
+  sfitDrawSockets,
+  sfitFixRows,
+  sfitLens,
+  sfitPipeName,
+  sfitRunPieces
+} from './sewer-fit.js';
 export { sewObstacles, sewerGenerate } from './sewer-gen.js';
 export { teceModuleAt } from './tece-modules.js';
 export { vtOf } from './viega-traps.js';

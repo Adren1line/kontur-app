@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Конвертер сечений карнизов Европласт: DXF (models/inbox/evroplast/<артикул>.dxf) → каталог сечений.
+// Конвертер сечений Европласт: DXF карнизов (models/inbox/evroplast), плинтусов (…/evroplast-plinths) и молдингов (…/evroplast-moldings) → каталог сечений.
 //   node tools/evroplast-profiles.js            записать models/src/interior/evroplast/profiles.json и src/blocks/finishes/evroplast-db.js
 //   node tools/evroplast-profiles.js --check    код 1, если записанные файлы устарели (по DXF, если они лежат в папке, и по catalog.json)
 //   node tools/evroplast-profiles.js --report   таблица классификации: принят / исключён с причиной / спорный, ориентация
@@ -9,6 +9,8 @@
 // Система координат сечения программы: начало — угол стена–потолок, X — от стены в комнату, Y — от потолка вниз (как у tr_cornice).
 // Ориентация определяется по геометрии: у карниза две прямые монтажные полки — вертикальная (к стене) и горизонтальная (к потолку);
 // из 8 поворотов/отражений берётся тот, где полки на левой и верхней границе сечения; при равенстве — исходное положение DXF.
+// Молдинг (настенный, одной плоскостью): X = 0 — плоскость стены (спина — самая длинная прямая полка), тело — в комнату, Y — вдоль стены вверх;
+// ширина по стене = размер по Y (w сайта), выступ = размер по X (t сайта); у несимметричного «верх» — как в DXF (метка «проверить»).
 'use strict';
 const fs = require('fs'),
   path = require('path');
@@ -17,6 +19,7 @@ const DEF_DIR = path.join(ROOT, 'models', 'inbox', 'evroplast');
 const OUT_DIR = path.join(ROOT, 'models', 'src', 'interior', 'evroplast');
 const OUT_JSON = path.join(OUT_DIR, 'profiles.json');
 const CATALOG = path.join(OUT_DIR, 'catalog.json');
+const CATALOG_M = path.join(OUT_DIR, 'catalog-moldings.json');
 const OUT_JS = path.join(ROOT, 'src', 'blocks', 'finishes', 'evroplast-db.js');
 const TOL = 0.1; // Дуглас–Пёкер, мм
 /** Ручные положения (индекс преобразования), где полки волнистые (канавки под клей) и по длине прямых рёбер не определяются; проверено по снимку. */
@@ -272,6 +275,61 @@ function orient(p, art, top, site) {
   const second = Math.max(...s.filter((_, i) => i !== tf));
   return { tf, flats: sc[tf], scores: s, tie: second > s[tf] * 0.8, fix, bySite };
 }
+/**
+ * Длина спинки в положении q: сумма прямых участков на левой границе (по цепочкам соседних вершин на границе); цепочка короче 4 мм не считается —
+ * иначе «волна» лепного края (десятки вершин, лежащих на границе) принималась бы за прямую полку.
+ */
+function spineLen(q) {
+  const x0 = bbox(q)[0],
+    n = q.length;
+  const on = q.map(v => Math.abs(v[0] - x0) < 0.15);
+  let sum = 0;
+  for (let s = 0; s < n; s++) {
+    // a run starts at an edge that is on the boundary whose previous edge is not
+    if (!(on[s] && on[(s + 1) % n]) || (on[(s - 1 + n) % n] && on[s])) continue;
+    let len = 0,
+      i = s;
+    while (on[i] && on[(i + 1) % n] && len < 1e6) {
+      len += Math.abs(q[i][1] - q[(i + 1) % n][1]);
+      i = (i + 1) % n;
+      if (i === s) break;
+    }
+    if (len >= 4) sum += len;
+  }
+  return sum;
+}
+/**
+ * Положение сечения молдинга: спина (самая длинная прямая полка на границе) — на X = 0, тело в сторону +X, Y — вдоль стены вверх.
+ * Из положений, где размеры совпадают с сайтом (w по Y, t по X; если сайта нет или не совпадает ни одно — из всех), берётся с самой длинной спиной;
+ * из равных по спине — то, что оставляет «верх» DXF сверху (поворот на 180° переворачивает несимметричный молдинг), затем без зеркала, затем первое.
+ */
+function orientMold(p, site) {
+  const near = (a, b) => Math.abs(a - b) <= Math.max(2.5, 0.03 * b);
+  const info = TF.map((f, i) => {
+    const q = p.map(f),
+      b = bbox(q);
+    return { i, lv: spineLen(q), h: b[3] - b[1], d: b[2] - b[0], keep: f([0, 1])[1] > 0.5 };
+  });
+  const sited = site && site.h != null && site.d != null;
+  let cand = sited ? info.filter(c => near(c.h, site.h) && near(c.d, site.d)) : info;
+  if (!cand.length) cand = info;
+  const mx = Math.max(...cand.map(c => c.lv));
+  const top = cand.filter(c => c.lv >= mx - 0.5);
+  top.sort((a, b) => b.keep - a.keep || (a.i >= 4) - (b.i >= 4) || a.i - b.i);
+  const c = top[0];
+  return { tf: c.i, spine: c.lv, keepUp: c.keep, tie: false };
+}
+/** Симметрично ли сечение относительно горизонтальной оси посередине (верх = низ) с допуском 0,35 мм. */
+function symmetricY(pts) {
+  const H = Math.max(...pts.map(v => v[1]));
+  const m = pts.map(v => [v[0], H - v[1]]);
+  const dist = (v, Q) => {
+    let d = 1e9;
+    for (let i = 0; i < Q.length; i++) d = Math.min(d, dseg(v, Q[i], Q[(i + 1) % Q.length]));
+    return d;
+  };
+  return m.every(v => dist(v, pts) <= 0.35) && pts.every(v => dist(v, m) <= 0.35);
+}
 const r2 = v => Math.round(v * 100) / 100;
 /** Масштаб DXF по размерам сайта: 1, или 10 / 25,4 (рисунок в 1/10 или в дюймах), если оба размера сайта кратно больше размеров контура. */
 function siteScale(raw, site) {
@@ -294,7 +352,8 @@ function siteScale(raw, site) {
  * opt.site: { h, d } с сайта (для масштаба и ориентации).
  */
 function convert(art, text, opt = {}) {
-  const plinth = opt.cat === 'plinth';
+  const plinth = opt.cat === 'plinth' || opt.cat === 'molding'; // Y вверх от начала (плинтус — от пола, молдинг — вдоль стены)
+  const mold = opt.cat === 'molding';
   const d = parseDxf(text);
   const E = d.ents;
   if (d.units !== '4') return { ok: false, reason: `единицы не мм ($INSUNITS ${d.units})` };
@@ -331,7 +390,7 @@ function convert(art, text, opt = {}) {
   const b0 = bbox(raw);
   const mx = Math.max(b0[2] - b0[0], b0[3] - b0[1]);
   const tol = Math.min(TOL, mx * 0.02);
-  const o = orient(raw, art, !plinth, opt.site);
+  const o = mold ? orientMold(raw, opt.site) : orient(raw, art, !plinth, opt.site);
   const q = raw.map(TF[o.tf]);
   const [x0, y0, , y1] = bbox(q);
   const xf = { tf: o.tf, k, x0, y0, y1, plinth };
@@ -358,13 +417,20 @@ function convert(art, text, opt = {}) {
   pts = [...pts.slice(k0), ...pts.slice(0, k0)].map(p => [r2(p[0]), r2(p[1])]);
   if (selfIntersects(pts)) return { ok: false, reason: 'после упрощения контур самопересекается' };
   const bb = bbox(pts);
-  const ori = o.fix
-    ? 'вручную'
-    : o.bySite
-      ? 'по размерам сайта'
-      : Math.min(...o.flats) >= 8
-        ? 'по полкам'
-        : 'проверить';
+  const sym = mold ? symmetricY(pts) : null;
+  const ori = mold
+    ? o.spine < 5
+      ? 'проверить (нет прямой спинки)'
+      : sym
+        ? 'по спинке'
+        : 'по спинке, верх как в DXF — проверить'
+    : o.fix
+      ? 'вручную'
+      : o.bySite
+        ? 'по размерам сайта'
+        : Math.min(...o.flats) >= 8
+          ? 'по полкам'
+          : 'проверить';
   const siteMis =
     opt.site &&
     opt.site.h != null &&
@@ -379,22 +445,22 @@ function convert(art, text, opt = {}) {
     ok: true,
     xf,
     rawPts: raw,
-    item: { art, h: r2(bb[3]), d: r2(bb[2]), scale: k, ori, siteMis: !!siteMis, pts },
+    item: { art, h: r2(bb[3]), d: r2(bb[2]), scale: k, ori, siteMis: !!siteMis, sym, pts },
     info: {
       small: mx < MIN_SIZE,
       raw: raw.length,
       n: pts.length,
       tf: o.tf,
-      flats: o.flats.map(r2),
+      flats: mold ? [o.spine, 0].map(r2) : o.flats.map(r2),
       tie: o.tie,
-      scores: o.scores.map(r2)
+      scores: mold ? [] : o.scores.map(r2)
     }
   };
 }
-/** Читает catalog.json (если есть): { артикул → { name, series, h, d, len, mat, flex, url } }; допускает массив или объект. */
-function readCatalog() {
-  if (!fs.existsSync(CATALOG)) return {};
-  const j = JSON.parse(fs.readFileSync(CATALOG, 'utf8'));
+/** Читает catalog.json (если есть): { артикул → { name, series, h, d, len, mat, flex, url } }; допускает массив или объект. У молдингов (catalog-moldings.json): w — ширина по стене (= h, размер по Y сечения), t — выступ (= d, размер по X). */
+function readCatalog(file = CATALOG) {
+  if (!fs.existsSync(file)) return {};
+  const j = JSON.parse(fs.readFileSync(file, 'utf8'));
   const arr = Array.isArray(j)
     ? j
     : Array.isArray(j.items)
@@ -411,8 +477,8 @@ function readCatalog() {
     M[String(art)] = {
       name: pick(o, 'name', 'название'),
       series: pick(o, 'series', 'серия'),
-      h: pick(o, 'h', 'height', 'высота'),
-      d: pick(o, 'd', 'projection', 'вынос'),
+      h: pick(o, 'h', 'height', 'высота', 'w', 'width'),
+      d: pick(o, 'd', 'projection', 'вынос', 't'),
       len: pick(o, 'len', 'length', 'длина'),
       mat: pick(o, 'mat', 'material', 'материал'),
       flex: pick(o, 'flex', 'flexible', 'гибкость'),
@@ -432,20 +498,29 @@ function siteName(n, art, one = 'Карниз') {
   return /европласт/i.test(c) ? c : `${c} (Европласт)`;
 }
 const artSort = (a, b) => a.localeCompare(b, 'en', { numeric: true });
-/** Папки DXF по умолчанию: карнизы (угол стена–потолок) и плинтусы (угол стена–пол). */
+/** Папки DXF по умолчанию: карнизы (угол стена–потолок), плинтусы (угол стена–пол) и молдинги (плоскость стены). */
 const SETS = [
   { cat: 'cornice', dir: DEF_DIR, cn: 'Карнизы', one: 'Карниз' },
-  { cat: 'plinth', dir: path.join(ROOT, 'models', 'inbox', 'evroplast-plinths'), cn: 'Плинтусы', one: 'Плинтус' }
+  { cat: 'plinth', dir: path.join(ROOT, 'models', 'inbox', 'evroplast-plinths'), cn: 'Плинтусы', one: 'Плинтус' },
+  {
+    cat: 'molding',
+    dir: path.join(ROOT, 'models', 'inbox', 'evroplast-moldings'),
+    cn: 'Молдинги',
+    one: 'Молдинг',
+    catalog: CATALOG_M
+  }
 ];
 /** Собирает данные каталога из папок DXF: { items, excluded, info } (items — принятые, excluded — [{ art, cat, reason }]). */
 function build(sets = SETS) {
-  const cat = readCatalog();
+  const cats = new Map();
+  const catOf = f => (cats.has(f) ? cats.get(f) : (cats.set(f, readCatalog(f)), cats.get(f)));
   const ORN = {};
   const items = [],
     excluded = [],
     info = {};
   for (const set of sets) {
     if (!fs.existsSync(set.dir)) continue;
+    const cat = catOf(set.catalog || CATALOG);
     const files = fs.readdirSync(set.dir).filter(f => /\.dxf$/i.test(f));
     files.sort((a, b) => artSort(a, b));
     for (const f of files) {
@@ -458,7 +533,9 @@ function build(sets = SETS) {
       const orn = fs.existsSync(ornF) ? JSON.parse(fs.readFileSync(ornF, 'utf8')) : null;
       const r = convert(art, text, { cat: set.cat, site, outerOnly: !!orn });
       if (!r.ok) {
-        excluded.push({ art, cat: set.cn, reason: r.reason });
+        // a molding with more than one object has elements over the section: the full geometry (OBJ) is needed
+        const need = set.cat === 'molding' && /полилиний/.test(r.reason);
+        excluded.push({ art, cat: set.cn, reason: need ? `нужна полная геометрия (OBJ): ${r.reason}` : r.reason });
         continue;
       }
       const flex = c.flex == null ? null : /^(1|true|да|гибк)/i.test(String(c.flex)) || c.flex === true;
@@ -477,6 +554,7 @@ function build(sets = SETS) {
         flex: flex == null ? /F$/.test(art) : flex,
         url: c.url ?? null,
         ori: r.item.ori,
+        sym: r.item.sym,
         scale: r.item.scale,
         siteMis: r.item.siteMis,
         src: r.item.scale !== 1 ? `по сечению, масштаб ×${r.item.scale} по размерам сайта` : 'по сечению',
@@ -504,7 +582,7 @@ function jsModule(items, orn = {}) {
     i.url,
     i.src,
     i.pts.flat(),
-    i.cat === 'Плинтусы' ? 1 : 0
+    i.cat === 'Молдинги' ? 2 : i.cat === 'Плинтусы' ? 1 : 0
   ]);
   const json = JSON.stringify(rows),
     ojson = JSON.stringify(orn);
@@ -512,10 +590,10 @@ function jsModule(items, orn = {}) {
   return `/**
  * blocks/finishes/evroplast-db
  *
- * Сечения карнизов Европласт (${items.length} артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast)
+ * Сечения карнизов, плинтусов и молдингов Европласт (${items.length} артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast)
  * и models/src/interior/evroplast/catalog.json — руками не править. Строка: [артикул, название, серия, высота h, вынос d, длина планки,
- * материал, гибкий (0/1), URL, источник размеров, контур плоским списком x0, y0, x1, y1…, плинтус (0 — карниз, 1 — плинтус)]; X — от стены, Y — у карниза от
- * потолка вниз, у плинтуса от пола вверх, мм.
+ * материал, гибкий (0/1), URL, источник размеров, контур плоским списком x0, y0, x1, y1…, вид (0 — карниз, 1 — плинтус, 2 — молдинг)]; X — от стены, Y — у карниза от
+ * потолка вниз, у плинтуса от пола вверх, у молдинга вдоль стены вверх, мм.
  */
 /** @type {Array<Array<string|number|null|number[]>>} */
 export const EVROPLAST_ROWS = JSON.parse('${json}');
@@ -530,7 +608,7 @@ export const EVROPLAST_ORN = JSON.parse('${ojson}');
 const jsonText = (items, excluded) =>
   JSON.stringify(
     {
-      note: 'Сечения карнизов Европласт из DXF: генерируется tools/evroplast-profiles.js. X — от стены, Y — от потолка вниз, мм. excluded — нужна полная геометрия.',
+      note: 'Сечения карнизов, плинтусов и молдингов Европласт из DXF: генерируется tools/evroplast-profiles.js. X — от стены; Y — у карниза от потолка вниз, у плинтуса от пола вверх, у молдинга вдоль стены вверх, мм. excluded — нужна полная геометрия.',
       items,
       excluded
     },
@@ -545,10 +623,11 @@ async function main() {
     dir
       ? [
           {
-            cat: /plinth/.test(dir) ? 'plinth' : 'cornice',
+            cat: /molding/.test(dir) ? 'molding' : /plinth/.test(dir) ? 'plinth' : 'cornice',
             dir,
-            cn: /plinth/.test(dir) ? 'Плинтусы' : 'Карнизы',
-            one: /plinth/.test(dir) ? 'Плинтус' : 'Карниз'
+            cn: /molding/.test(dir) ? 'Молдинги' : /plinth/.test(dir) ? 'Плинтусы' : 'Карнизы',
+            one: /molding/.test(dir) ? 'Молдинг' : /plinth/.test(dir) ? 'Плинтус' : 'Карниз',
+            catalog: /molding/.test(dir) ? CATALOG_M : CATALOG
           }
         ]
       : SETS
@@ -557,7 +636,7 @@ async function main() {
     for (const i of items) {
       const f = info[i.art];
       console.log(
-        `+ ${i.art}\t${i.cat[0]}\th ${i.h}\td ${i.d}\tвершин ${f.raw}→${f.n}\tполки ${f.flats.join('/')}\tположение ${f.tf}${f.tf ? ' (ПОВЁРНУТО)' : ''}${f.tie ? ' (близкая оценка)' : ''}${i.ori !== 'по полкам' ? ` [ориентация: ${i.ori}]` : ''}${i.scale !== 1 ? ` [МАСШТАБ ×${i.scale}]` : ''}${i.siteMis ? ' [размеры сайта не совпали]' : ''}${f.small ? ' (МЕЛКИЙ габарит < 10 мм)' : ''}`
+        `+ ${i.art}\t${i.cat[0]}\t${i.sym == null ? '' : i.sym ? 'симм.\t' : 'НЕсимм.\t'}h ${i.h}\td ${i.d}\tвершин ${f.raw}→${f.n}\tполки ${f.flats.join('/')}\tположение ${f.tf}${f.tf ? ' (ПОВЁРНУТО)' : ''}${f.tie ? ' (близкая оценка)' : ''}${i.ori !== 'по полкам' ? ` [ориентация: ${i.ori}]` : ''}${i.scale !== 1 ? ` [МАСШТАБ ×${i.scale}]` : ''}${i.siteMis ? ' [размеры сайта не совпали]' : ''}${f.small ? ' (МЕЛКИЙ габарит < 10 мм)' : ''}`
       );
     }
     for (const e of excluded) console.log(`- ${e.art}\t${e.cat}\t${e.reason}`);

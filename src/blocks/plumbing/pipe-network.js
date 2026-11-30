@@ -10,7 +10,7 @@ import { xInit } from '../../core/model-api.js';
 import { FIXK } from './fixtures.js';
 import { clampCovered, pipeModuleClips } from './pipe-bundles.js';
 import { PD, PSYS, V3m, pipeEnds, pipeModules, pipeZ, pkind, portAt } from './pipes.js';
-import { sfitChecks } from './sewer-fit.js';
+import { sfitChecks, sfitClampStep, sfitSer } from './sewer-fit.js';
 
 /* ---- pipes: network, simplified hydraulics (DIN 1988-300), sewer checks, clamps, tees, realistic look ---- */
 // inner diameters, мм — typical for the wall class of each material (verify with the manufacturer)
@@ -53,10 +53,40 @@ const CLAMP = {
 };
 export function clampStep(e, vertical) {
   const k = pkind(e);
-  if (k === 'sewer') return vertical ? 2000 : Math.min(1100, 10 * e.d);
+  // POLO-KAL NG: the spacing of the manual of the manufacturer by DN (p. 47)
+  if (k === 'sewer') return sfitClampStep(e, vertical) || (vertical ? 2000 : Math.min(1100, 10 * e.d));
   const t = (CLAMP[e.mat] || {})[e.d] || 800;
   const hot = e.sys !== 'hvs' && /PPR/.test(e.mat);
   return Math.round(t * (hot ? 0.6 : 1) * (vertical ? 1.3 : 1));
+}
+/**
+ * Positions of the clamps along a run whose pieces have the sockets of the library (POLO-KAL NG): the clamps stand on the pipe, not on a socket — the ends of the run and the sockets
+ * of the joints are passed by (a clamp is moved to the edge of the socket) and the step is shortened by the width of a socket, so the spacing stays within the step of the manual.
+ * Null where the pieces have no sockets (the other series).
+ */
+export function sockClampTs(r, s) {
+  if (!r.pieces.some(p => p.ext)) return null;
+  const ext = r.pieces.find(p => p.ext).ext + 24;
+  const lo = 40,
+    hi = r.L - 40;
+  const n = Math.max(1, Math.ceil((hi - lo) / Math.max(s - ext, s * 0.5)));
+  const out = [];
+  for (let i = 0; i <= n; i++) {
+    let t = lo + ((hi - lo) * i) / n;
+    for (const p of r.pieces) {
+      if (p.nosock || !p.ext || t <= p.at - 12 || t >= p.at + p.ext + 12) continue;
+      t =
+        p.at - 12 <= 0
+          ? p.at + p.ext + 12
+          : p.at + p.ext + 12 >= r.L
+            ? p.at - 12
+            : t - p.at < p.ext / 2
+              ? p.at - 12
+              : p.at + p.ext + 12;
+    }
+    out.push(Math.min(r.L - 20, Math.max(20, t)));
+  }
+  return out;
 }
 export function pipeClamps(e) {
   if ((e.z || 0) < 150 && pkind(e) !== 'sewer') return [];
@@ -65,6 +95,11 @@ export function pipeClamps(e) {
   for (const r of M.runs) {
     if (r.L < 80) continue;
     const s = clampStep(e, r.vertical);
+    const ts = sockClampTs(r, s);
+    if (ts) {
+      for (const t of ts) out.push(V3m(r.a3, r.u3, t));
+      continue;
+    }
     const n = Math.max(1, Math.ceil(r.L / s));
     for (let i = 0; i <= n; i++) {
       const t = Math.min(r.L - 40, Math.max(40, (i * r.L) / n));
@@ -225,6 +260,13 @@ export function sewerChecks(e) {
   const both = Q[0] && Q[1] && Q[0].fix && Q[1].fix && !isRiserF(Q[0].fix) && !isRiserF(Q[1].fix);
   for (const en of pipeEnds(e)) {
     const q = Q[en.i === 0 ? 0 : 1];
+    // the pipe and the sewer riser of different series: the parts of the two do not fit one another (the riser is built of the models of its own series)
+    if (q && q.fix && q.fix.kind === 'riserK' && (sfitSer(e) === 'polokal') !== ((q.fix.cfg || {}).sser === 'polokal'))
+      out.push({
+        lvl: 'warn',
+        msg: `Серии стояка и отвода различаются: труба ${sfitSer(e) === 'polokal' ? 'POLO-KAL NG' : 'ПП'}, стояк ${(q.fix.cfg || {}).sser === 'polokal' ? 'POLO-KAL NG' : 'ПП'} — задайте одну серию.`,
+        p: en.p
+      });
     if (!q || !q.fix || isRiserF(q.fix)) continue;
     if (q.d > e.d)
       out.push({
