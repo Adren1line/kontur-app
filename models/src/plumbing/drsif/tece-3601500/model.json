@@ -1,0 +1,58 @@
+{
+  "id": "tece-3601500",
+  "section": "plumbing",
+  "type": "drsif",
+  "brand": "TECE",
+  "series": "TECEdrainpoint S",
+  "art": "3601500",
+  "name": "Сифон TECEdrainpoint S горизонтальный DN50",
+  "default": true,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 3601500: Сифон TECEdrainpoint S горизонтальный DN50"
+    },
+    "mat1": {
+      "tag": "TECE 3601500: Сифон TECEdrainpoint S горизонтальный DN50"
+    },
+    "mat2": {
+      "tag": "TECE 3601500: Сифон TECEdrainpoint S горизонтальный DN50"
+    },
+    "mat3": {
+      "tag": "TECE 3601500: Сифон TECEdrainpoint S горизонтальный DN50"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "pt",
+    "low": false,
+    "h": 97.8,
+    "seat": 32,
+    "dn": 50,
+    "legs": "3690007"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "s": "k",
+      "d": 50,
+      "p": [
+        -166,
+        0,
+        34
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "Выпуск сифона DN50 (горизонтальный)"
+    }
+  ]
+}

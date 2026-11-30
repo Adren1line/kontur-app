@@ -1,0 +1,80 @@
+{
+  "id": "tece-673002",
+  "section": "plumbing",
+  "type": "drsif",
+  "brand": "TECE",
+  "series": "TECEdrainprofile",
+  "art": "673002",
+  "name": "Сифон TECEdrainprofile стандартный DN50, боковой слив",
+  "default": true,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 673002: Сифон TECEdrainprofile стандартный DN50, боковой слив"
+    },
+    "mat1": {
+      "tag": "TECE 673002: Сифон TECEdrainprofile стандартный DN50, боковой слив"
+    },
+    "mat2": {
+      "tag": "TECE 673002: Сифон TECEdrainprofile стандартный DN50, боковой слив"
+    },
+    "mat3": {
+      "tag": "TECE 673002: Сифон TECEdrainprofile стандартный DN50, боковой слив"
+    },
+    "mat4": {
+      "tag": "TECE 673002: Сифон TECEdrainprofile стандартный DN50, боковой слив"
+    },
+    "mat5": {
+      "tag": "TECE 673002: Сифон TECEdrainprofile стандартный DN50, боковой слив"
+    }
+  },
+  "parts": [
+    {
+      "id": "other",
+      "tag": "другие исполнения",
+      "drop": true,
+      "select": {
+        "box": [
+          350,
+          10000,
+          -10000,
+          10000,
+          -10000,
+          10000
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "line": "dp",
+    "low": false,
+    "h": 94.9,
+    "seat": 44.9,
+    "dn": 50,
+    "legs": "674000"
+  },
+  "ports": [
+    {
+      "id": "out",
+      "s": "k",
+      "d": 50,
+      "p": [
+        241.8,
+        0,
+        32.05
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "n": "Выпуск сифона DN50 (боковой)"
+    }
+  ]
+}

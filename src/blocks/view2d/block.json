@@ -1,0 +1,26 @@
+{
+  "name": "view2d",
+  "title": "Вид в плане",
+  "layer": 2,
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit"
+  ],
+  "files": [
+    "src/blocks/view2d/index.js",
+    "src/blocks/view2d/model-lines.js",
+    "src/blocks/view2d/picking.js",
+    "src/blocks/view2d/render.js",
+    "src/blocks/view2d/snapping.js",
+    "src/blocks/view2d/viewport.js"
+  ],
+  "owns": {
+    "types": [],
+    "doc": []
+  },
+  "emits": [],
+  "listens": [],
+  "notes": ""
+}

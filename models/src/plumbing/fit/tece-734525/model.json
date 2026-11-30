@@ -1,0 +1,60 @@
+{
+  "id": "tece-734525",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "734525",
+  "name": "Пресс-втулка для универсал. многослойной трубы 25",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p1), inches, Z up; axes of the model are kept; the pipe ports and the stops are found by tools/tece-fit-gen.js",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 734525: Пресс-втулка для универсал. многослойной трубы 25"
+    },
+    "mat1": {
+      "tag": "TECE 734525: Пресс-втулка для универсал. многослойной трубы 25"
+    },
+    "mat2": {
+      "tag": "TECE 734525: Пресс-втулка для универсал. многослойной трубы 25"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "sleeve",
+    "mat": "ml",
+    "d": [
+      25
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "src": "734525 Пресс-втулка для универсал. многослойной трубы 25"
+  },
+  "ports": [
+    {
+      "id": "open",
+      "s": "",
+      "d": 25,
+      "p": [
+        0,
+        0,
+        24.44
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "открытый торец: сюда заходит труба"
+    }
+  ]
+}

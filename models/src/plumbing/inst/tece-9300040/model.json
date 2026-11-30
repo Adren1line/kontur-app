@@ -1,0 +1,234 @@
+{
+  "section": "plumbing",
+  "type": "inst",
+  "brand": "TECE",
+  "series": "TECEbox",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up, X along the wall; the face plane of the frame is Y = 0 and the room is at -Y of the file; the TECEbox is a box 80 mm deep, its face plane is Y = 173.1 of the file (the origin is moved there)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "-y",
+    "z"
+  ],
+  "origin": [
+    0,
+    173.1,
+    0
+  ],
+  "skipMats": [
+    "mat1"
+  ],
+  "materials": {
+    "mat0": {
+      "col": "#c9cdd1",
+      "tag": "Опоры и шпильки M12"
+    },
+    "mat2": {
+      "tag": "Рама TECEprofil"
+    },
+    "mat3": {
+      "tag": "Бачок Uni (корпус)"
+    },
+    "mat4": {
+      "tag": "Бачок Uni"
+    },
+    "mat5": {
+      "tag": "Окно клавиши"
+    },
+    "mat6": {
+      "tag": "Механизм смыва"
+    },
+    "mat7": {
+      "tag": "Подвод воды R ½″ (латунь)"
+    },
+    "mat8": {
+      "tag": "Подвод воды R ½″ (корпус)"
+    },
+    "mat9": {
+      "tag": "Отвод и смывная труба (PP)"
+    },
+    "mat10": {
+      "tag": "Торец отвода Ø90"
+    },
+    "mat11": {
+      "tag": "Гайки M12"
+    }
+  },
+  "parts": [
+    {
+      "id": "studL",
+      "select": {
+        "mat": [
+          "mat0",
+          "mat11"
+        ],
+        "box": [
+          -110,
+          0,
+          113.1,
+          283.1,
+          300,
+          335
+        ]
+      }
+    },
+    {
+      "id": "studR",
+      "select": {
+        "mat": [
+          "mat0",
+          "mat11"
+        ],
+        "box": [
+          0,
+          110,
+          113.1,
+          283.1,
+          300,
+          335
+        ]
+      }
+    },
+    {
+      "id": "drainBend",
+      "select": {
+        "mat": "mat9",
+        "comp": 0
+      }
+    },
+    {
+      "id": "drainStub",
+      "select": {
+        "mat": "mat9",
+        "comp": 1
+      }
+    },
+    {
+      "id": "inlet",
+      "select": {
+        "mat": [
+          "mat7",
+          "mat8"
+        ],
+        "box": [
+          -150,
+          -80,
+          150,
+          260,
+          1070,
+          1120
+        ]
+      }
+    }
+  ],
+  "ports": [
+    {
+      "id": "drain90",
+      "s": "k",
+      "d": 90,
+      "p": [
+        0,
+        161.1,
+        210
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "align": true,
+      "n": "выпуск к унитазу Ø90"
+    },
+    {
+      "id": "flush45",
+      "s": "",
+      "d": 45,
+      "p": [
+        0,
+        171.1,
+        357
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "n": "смыв к унитазу Ø45"
+    },
+    {
+      "id": "studL",
+      "s": "",
+      "d": 12,
+      "p": [
+        -90,
+        123.1,
+        316
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "n": "шпилька M12 слева"
+    },
+    {
+      "id": "studR",
+      "s": "",
+      "d": 12,
+      "p": [
+        90,
+        123.1,
+        316
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "n": "шпилька M12 справа"
+    },
+    {
+      "id": "inlet",
+      "s": "hvs",
+      "d": 20,
+      "p": [
+        -115,
+        391.79999999999995,
+        1113
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "mirrorX": false,
+      "n": "подвод воды R ½″"
+    },
+    {
+      "id": "sewer110",
+      "s": "k",
+      "d": 110,
+      "p": [
+        0,
+        115,
+        -65
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "выпуск в стояк Ø110, вниз"
+    }
+  ],
+  "id": "tece-9300040",
+  "art": "9300040",
+  "name": "Застенный модуль TECEbox со смывным бачком, глубина 8 см, высота 1200 мм",
+  "meta": {
+    "purpose": "wc",
+    "H": 1200,
+    "box": true,
+    "depth": 102
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "section": "plumbing",
+  "type": "wkit",
+  "brand": "TECE",
+  "series": "TECEprofil",
+  "name": "Телескопическое крепление TECEprofil для ниш",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up; telescopic fixing for a niche, 680 mm wide",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Телескопическое крепление для ниш"
+    },
+    "mat1": {
+      "tag": "Телескопическое крепление для ниш"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "nicheFix",
+    "w": 680
+  },
+  "ports": [],
+  "id": "tece-9380013",
+  "art": "9380013"
+}

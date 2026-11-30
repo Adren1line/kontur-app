@@ -1,0 +1,7 @@
+const mk=(name='x')=>{const f=function(){return mk(name+'()')};return new Proxy(f,{get(t,k){if(k===Symbol.toPrimitive)return(h)=>h==='number'?0:'';if(k==='then')return undefined;if(k==='getBoundingClientRect')return()=>({width:900,height:600,left:0,top:0,right:900,bottom:600});if(k==='measureText')return()=>({width:10});if(k==='clientWidth')return 600;if(k==='clientHeight')return 170;if(k==='value')return t._v??'';if(k==='hidden')return t._h??true;if(k==='dataset')return t._d||(t._d={});if(k==='classList')return{toggle(){},add(){},remove(){}};if(k==='querySelectorAll')return()=>[];if(k==='style')return t._s||(t._s={setProperty(){}});if(k in t)return t[k];return mk(name+'.'+String(k))},set(t,k,v){if(k==='value')t._v=v;else if(k==='hidden')t._h=v;else t[k]=v;return true},apply(){return mk(name+'()')}})};
+global.window=global;global.devicePixelRatio=1;global.innerWidth=1200;global.innerHeight=800;
+global.__legacySample=true;
+const els={};global.document={querySelector:s=>els[s]||(els[s]=mk(s)),querySelectorAll:()=>[],createElement:()=>mk('el'),addEventListener(){},fonts:{ready:Promise.resolve()},getSelection:()=>mk('sel')};
+global.ResizeObserver=class{observe(){}};global.requestAnimationFrame=f=>{if(!global.__raf){global.__raf=1;setTimeout(()=>{try{f()}catch(e){console.error('RAF ERR',e)}},0)}};
+global.localStorage={getItem:()=>null,setItem(){}};global.performance={now:()=>Date.now()};
+global.TEST_ELS=els;

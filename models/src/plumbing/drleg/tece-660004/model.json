@@ -1,0 +1,40 @@
+{
+  "id": "tece-660004",
+  "section": "plumbing",
+  "type": "drleg",
+  "brand": "TECE",
+  "series": "TECEdrainline",
+  "art": "660004",
+  "name": "Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)",
+  "default": false,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 660004: Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)"
+    },
+    "mat1": {
+      "tag": "TECE 660004: Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)"
+    },
+    "mat2": {
+      "tag": "TECE 660004: Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)"
+    },
+    "mat3": {
+      "tag": "TECE 660004: Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "dl",
+    "low": null,
+    "min": 137,
+    "max": 184,
+    "kit": 4
+  },
+  "ports": []
+}

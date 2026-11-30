@@ -1,0 +1,43 @@
+{
+  "id": "tece-671010",
+  "section": "plumbing",
+  "type": "drprof",
+  "brand": "TECE",
+  "series": "TECEdrainprofile",
+  "art": "671010",
+  "name": "Профиль для душа TECEdrainprofile 1000, глянец",
+  "default": false,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    50
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 671010: Профиль для душа TECEdrainprofile 1000, глянец"
+    },
+    "mat1": {
+      "tag": "TECE 671010: Профиль для душа TECEdrainprofile 1000, глянец"
+    },
+    "mat2": {
+      "tag": "TECE 671010: Профиль для душа TECEdrainprofile 1000, глянец"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "dp",
+    "L": 1000,
+    "fin": "gloss",
+    "w": 55.4,
+    "vis": 55.4,
+    "seat": -50
+  },
+  "ports": []
+}

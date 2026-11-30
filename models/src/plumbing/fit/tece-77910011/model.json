@@ -1,0 +1,61 @@
+{
+  "id": "tece-77910011",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "77910011",
+  "name": "Фиксатор поворота трубы, 20мм",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p1), inches, Z up; axes of the model are kept; the pipe ports and the stops are found by tools/tece-fit-gen.js",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 77910011: Фиксатор поворота трубы, 20мм",
+      "col": "#33363b"
+    },
+    "mat1": {
+      "tag": "TECE 77910011: Фиксатор поворота трубы, 20мм",
+      "col": "#33363b"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "fixator",
+    "d": [
+      20
+    ],
+    "c": [
+      0,
+      135.88,
+      0
+    ],
+    "bend": {
+      "corner": [
+        0,
+        135.88,
+        0
+      ],
+      "legA": [
+        0,
+        -1,
+        0
+      ],
+      "legB": [
+        1,
+        0,
+        0
+      ],
+      "aVert": true,
+      "R": 120,
+      "w": 15.07
+    },
+    "src": "77910011 Фиксатор поворота трубы_ 20мм"
+  },
+  "ports": []
+}

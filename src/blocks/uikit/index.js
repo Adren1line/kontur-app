@@ -1,0 +1,23 @@
+// Публичный API блока uikit; генерируется tools/imports.js — не править вручную.
+export { esc, escNum, hexOk } from './dom.js';
+export {
+  cB,
+  cC,
+  cGrp,
+  cN,
+  cR,
+  cS,
+  getPath,
+  grpOpts,
+  initFormGuard,
+  metaOf,
+  openGroups,
+  setPathX,
+  sysOpts,
+  xBindForm,
+  xGroups,
+  xRows
+} from './forms.js';
+export { log } from './messages.js';
+export { fitPop, placeNear } from './popfit.js';
+export { openWindow, paperCss } from './window.js';

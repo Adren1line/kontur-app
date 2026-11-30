@@ -1,0 +1,178 @@
+# Блок view3d — Вид 3D
+
+Слой: 2. Зависит от: kernel, geometry, model.
+
+## Назначение
+
+Трёхмерная сцена на three.js: построение объектов элементов и синхронизация с моделью (view3d/build.js, около 1400 строк), сцена, материалы и группы мешей (scene.js).
+
+Разрез, при котором стены между камерой и центром вида опускаются до низкой заглушки (cutaway.js); просвечивание инженерных сетей и прочих элементов (network-view.js).
+
+Работа с точками на поверхностях и в рабочей плоскости (placing.js); качество поверхности по расстоянию до камеры (quality.js).
+
+Путь и течение (flow-fx.js): подсветка пути выделенной трубы или провода поверх сцены, остальное приглушено, бегущие стрелки по ходу потока и подписи приёмников; кнопка «Течение» / команда ТЕЧЕНИЕ выключает анимацию. Подсветка объекта под перекрестием AR — hover-fx.js.
+
+<!-- auto:begin -->
+<!-- Раздел создаётся командой `node tools/block-docs.js`; правьте block.json и код, а не этот текст. -->
+
+## Данные
+
+Ключи документа `S` (`owns.doc`); в колонках — другие блоки и число обращений к ключу:
+
+| Ключ | Читают | Пишут |
+|---|---|---|
+| `S.x.cats3` | — | — |
+| `S.x.cut` | building 3 | — |
+| `S.x.top` | — | — |
+
+Типов объектов в собственности нет.
+
+## Публичный API
+
+Точка входа блока — `src/blocks/view3d/index.js` (57 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (22 из 79) используются только внутри блока.
+
+| Имя | Модуль | Используют |
+|---|---|---|
+| `applySel3D` | `src/blocks/view3d/build.js` | views (2), drafting (1), view2d (1) |
+| `boxesGroup` | `src/blocks/view3d/build.js` | building (1) |
+| `build3` | `src/blocks/view3d/build.js` | shell (2), views (2), building (1) |
+| `buildDev3` | `src/blocks/view3d/build.js` | electrical (1) |
+| `buildDoor3` | `src/blocks/view3d/build.js` | building (1) |
+| `buildDuct3` | `src/blocks/view3d/build.js` | hvac (1) |
+| `buildSlab3` | `src/blocks/view3d/build.js` | building (1) |
+| `buildWin3` | `src/blocks/view3d/build.js` | building (1) |
+| `buildWire3` | `src/blocks/view3d/build.js` | electrical (1) |
+| `camTo` | `src/blocks/view3d/build.js` | shell (2), io (1) |
+| `disposeObj` | `src/blocks/view3d/build.js` | shell (2), views (2), building (1) |
+| `hide3Pause` | `src/blocks/view3d/build.js` | views (1) |
+| `hide3Resume` | `src/blocks/view3d/build.js` | views (1) |
+| `hit3` | `src/blocks/view3d/build.js` | commands (1) |
+| `initBuild` | `src/blocks/view3d/build.js` | shell (1) |
+| `key3` | `src/blocks/view3d/build.js` | building (1), view2d (1), views (1) |
+| `s3Stat` | `src/blocks/view3d/build.js` | shell (1) |
+| `setView` | `src/blocks/view3d/build.js` | shell (3), commands (1), drafting (1), electrical (1), hvac (1), network (1), spec (1) |
+| `sweepProfile` | `src/blocks/view3d/build.js` | finishes (2) |
+| `sync3D` | `src/blocks/view3d/build.js` | shell (4), views (2), building (1), drafting (1), plumbing (1) |
+| `sync3DBusy` | `src/blocks/view3d/build.js` | shell (1) |
+| `sync3DSoon` | `src/blocks/view3d/build.js` | shell (1) |
+| `cutReset` | `src/blocks/view3d/cutaway.js` | views (1) |
+| `cutSet` | `src/blocks/view3d/cutaway.js` | views (1) |
+| `flowFxOverview` | `src/blocks/view3d/flow-fx.js` | views (1) |
+| `flowFxShow` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
+| `flowFxState` | `src/blocks/view3d/flow-fx.js` | views (2), shell (1) |
+| `flowFxSync` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
+| `flowFxTick` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
+| `flowFxToggle` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
+| `hoverFxSet` | `src/blocks/view3d/hover-fx.js` | views (2) |
+| `applyClip` | `src/blocks/view3d/network-view.js` | drafting (1) |
+| `isNetEnt` | `src/blocks/view3d/network-view.js` | building (1), view2d (1) |
+| `netShown` | `src/blocks/view3d/network-view.js` | view2d (2) |
+| `networkViewState` | `src/blocks/view3d/network-view.js` | checks (1), shell (1) |
+| `setNV` | `src/blocks/view3d/network-view.js` | shell (3) |
+| `xHatch` | `src/blocks/view3d/network-view.js` | view2d (1) |
+| `xRenderOverlay` | `src/blocks/view3d/network-view.js` | view2d (1) |
+| `clear3pick` | `src/blocks/view3d/placing.js` | commands (1) |
+| `clearMarks3` | `src/blocks/view3d/placing.js` | commands (1) |
+| `W3` | `src/blocks/view3d/placing.js` | building (1), commands (1), electrical (1), finishes (1) |
+| `initQuality` | `src/blocks/view3d/quality.js` | shell (1) |
+| `edgeMat` | `src/blocks/view3d/scene.js` | building (2) |
+| `faceNormals` | `src/blocks/view3d/scene.js` | view2d (1) |
+| `groupAddMesh` | `src/blocks/view3d/scene.js` | building (2), electrical (1) |
+| `init3D` | `src/blocks/view3d/scene.js` | views (2) |
+| `is3D` | `src/blocks/view3d/scene.js` | shell (2), io (1) |
+| `lazyPart` | `src/blocks/view3d/scene.js` | electrical (1) |
+| `matFor` | `src/blocks/view3d/scene.js` | building (2) |
+| `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), hvac (6), finishes (5), furniture (5), network (2), plumbing (2), shell (2), commands (1), heating (1), routing (1), views (1) |
+| `req3` | `src/blocks/view3d/scene.js` | shell (3), views (2), commands (1) |
+| `sceneState` | `src/blocks/view3d/scene.js` | shell (6), commands (1), drafting (1), electrical (1), hvac (1), network (1), view2d (1), views (1) |
+| `smoothNormals` | `src/blocks/view3d/scene.js` | furniture (1), plumbing (1) |
+| `V3` | `src/blocks/view3d/scene.js` | shell (6), building (3), views (3), commands (2), drafting (1) |
+| `vertGroups` | `src/blocks/view3d/scene.js` | view2d (1) |
+| `capFillRule` | `src/blocks/view3d/section-caps.js` | views (2) |
+| `renderScene` | `src/blocks/view3d/section-caps.js` | views (1) |
+
+## Зависимости
+
+Слой: 2. Объявлено в `depends`: kernel, geometry, model, uikit. Колонка «Импортов» — модулей блока / имён.
+
+| Блок | Слой | Импортов | Состояние |
+|---|---|---|---|
+| geometry | 0 | 5 / 14 | ок |
+| kernel | 0 | 7 / 14 | ок |
+| model | 1 | 7 / 43 | ок |
+| catalog | 2 | 2 / 4 | мимо depends |
+| checks | 2 | 1 / 3 | мимо depends |
+| commands | 2 | 4 / 15 | мимо depends |
+| routing | 2 | 2 / 7 | мимо depends |
+| spec | 2 | 1 / 1 | мимо depends |
+| uikit | 2 | 3 / 4 | ок |
+| view2d | 2 | 4 / 13 | мимо depends |
+| building | 3a | 5 / 54 | мимо depends, выше слоем |
+| drafting | 3a | 1 / 1 | мимо depends, выше слоем |
+| electrical | 3b | 2 / 9 | мимо depends, выше слоем |
+| hvac | 3b | 1 / 6 | мимо depends, выше слоем |
+| views | 3b | 1 / 4 | мимо depends, выше слоем |
+| shell | 4 | 5 / 8 | мимо depends, выше слоем |
+
+## Нарушения границ
+
+Считает `node tools/boundaries.js` (допустимые на сегодня — `tools/boundaries-baseline.json`). «Исходящие» — нарушения в модулях этого блока; «входящие» — этот блок адресат (импортируют его мимо правил, пишут в его ключи `S`, проверяют его типы). Ключей / единиц:
+
+| Вид | Что | Исходящие | Входящие |
+|---|---|---|---|
+| depends | импорт мимо depends | 29 / 125 | 11 / 31 |
+| layer | импорт из более высокого слоя | 15 / 82 | — |
+| type | проверка чужого типа | 21 / 32 | — |
+| cycle | обратные рёбра циклов | 32 / 129 | — |
+
+## События
+
+Излучает: нет.
+
+Слушает: нет.
+
+## Карта файлов
+
+| Файл | Строк | Назначение (первое предложение шапки) |
+|---|---|---|
+| `src/blocks/view3d/build.js` | 1221 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
+| `src/blocks/view3d/cutaway.js` | 337 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
+| `src/blocks/view3d/flow-fx.js` | 360 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
+| `src/blocks/view3d/hover-fx.js` | 68 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
+| `src/blocks/view3d/index.js` | 47 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
+| `src/blocks/view3d/network-view.js` | 161 | Network view: highlight engineering networks, x-ray other elements, clipping |
+| `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
+| `src/blocks/view3d/quality.js` | 55 | 3D surface quality: automatic by camera distance or fixed |
+| `src/blocks/view3d/scene.js` | 605 | three.js scene, materials, mesh groups, 3D view state |
+| `src/blocks/view3d/section-caps.js` | 583 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
+
+Итого: 10 модулей, 3802 строк.
+<!-- auto:end -->
+
+## Инварианты
+
+- sync3D() пересобирает объект элемента только тогда, когда изменился key3(e) (ARCHITECTURE, раздел 5).
+- Без force построение идёт порциями: sync3DPass с лимитом 45 мс. Элементы, которым не хватило времени, ждут следующего прохода, а старый объект остаётся на сцене (ARCHITECTURE, v59.24).
+- Модели строятся через MB в локальных координатах элемента (xfLocal, LP) (ARCHITECTURE, раздел 5).
+- Подрезка 3D (clippingPlanes у рендерера) всегда рисуется через renderScene / renderCapped (section-caps.js): места разреза закрыты заглушками (stencil: обратные грани +1, лицевые −1, плоскость рисуется где счётчик ≠ 0; нужен `stencil: true`). Заглушка считает только замкнутые тела элемента (capSolidInfo), поэтому генератор 3D элемента строит объём с толщиной, а не одиночный полигон. Правило заливки — capFillRule(вид, настройка): обычный 3D — чёрная, инженерные виды — по материалам слоёв.
+- Тела конструкций замкнуты и без открытых рёбер (колонны всех материалов и стальных профилей, ригели, лестницы, тела `solid`, перекрытия): заглушка считает каждый замкнутый меш по его обходу (наружный или вывернутый), открытые меши — только вместе. Контур-профиль для `prismPoly` любой намотки. Тест: 185-cut-columns-beams.
+- Срез стен по высоте (cutaway.js, `renderCut`): стены закрываются послойными заглушками (`cutCaps`), остальные подрезанные элементы (колонны, ригели) — теми же stencil-заглушками `renderScene` (цвет материала; крышку получают типы с хуком `XT.<тип>.cutSpan` — колонна, ригель; стены и прочее пропускаются через `skip`). Ригель целиком выше среза скрыт (в зоне среза и всегда, пока камера над ним), ригель через плоскость среза подрезан, как колонна; потолок и перекрытие над этажом скрыты, пока камера выше них.
+- Качество поверхности автоматическое по расстоянию или фиксированное (view3d/quality.js).
+- В проекте сосуществуют два 3D-подхода: three.js для основной сцены и собственный WebGL для редакторов коллектора и кухни (ARCHITECTURE, раздел 9). Блок относится к первому.
+- Эффект пути живёт в группе `V3.root` с пометкой `userData.fx` (и рёбра подсветки hover-fx): выбор лучом такие объекты пропускает. Приглушение остальных — через `applySel3D` (хуки `uiHooks.flowFxDims`, `uiHooks.flowFxSync`), путь берётся из `uiHooks.flowPathOf` (routing); свой цикл кадров эффект гасит, если стрелки двигает AR (`flowFxState.external`).
+
+## Типовые задачи → куда смотреть
+
+- сборка 3D-объекта элемента, синхронизация со сценой → src/blocks/view3d/build.js
+- экранное скрытие и приглушение объектов в 3D без перестройки (visible и призрачный материал) → applySel3D в src/blocks/view3d/build.js; hide3Pause / hide3Resume — на время 3D-видов листов; камера на выделенное → camTo('sel')
+- разрез и стены, опускаемые к камере → src/blocks/view3d/cutaway.js
+- заглушки сечений при подрезке 3D, правило заливки (чёрная / по материалам) → src/blocks/view3d/section-caps.js (renderScene, capFillRule, capsPlan)
+- просвечивание сетей и затемнение элементов → src/blocks/view3d/network-view.js
+- точки на поверхностях и 3D-привязки → src/blocks/view3d/placing.js
+- сцена, материалы, группы мешей, состояние 3D-вида → src/blocks/view3d/scene.js
+- качество поверхности → src/blocks/view3d/quality.js
+- подсветка пути трубы или провода, бегущие стрелки, подписи приёмников, кнопка «Течение» → src/blocks/view3d/flow-fx (`flowFxShow`, `flowFxSync`, `flowFxToggle`); подсветка объекта под прицелом → src/blocks/view3d/hover-fx (`hoverFxSet`)
+
+## Тесты
+
+`npm test -- view3d` — тестов в блоке по tests/blocks.json: 16.

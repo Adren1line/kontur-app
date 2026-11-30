@@ -1,1 +1,8 @@
 node_modules/
+dist/
+tests/out/
+work/
+node_modules
+tests/out
+tests/visual/
+.claude/

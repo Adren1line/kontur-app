@@ -1,0 +1,605 @@
+/**
+ * view3d/scene.js
+ *
+ * three.js scene, materials, mesh groups, 3D view state.
+ */
+import { S, documentState, uiHooks } from '../../core/document.js';
+import { $, HAS3 } from '../../core/env.js';
+import { P } from '../../core/geom.js';
+import { changed, pushUndo } from '../../core/history.js';
+import { showCtx } from '../../ui/context-menu.js';
+import { pad3, wheelIsPad } from '../../ui/responsive.js';
+import { byId } from '../building/index.js';
+import { commandsState, wantsPoint, zoom3 } from '../commands/index.js';
+import { cur, dirty } from '../view2d/index.js';
+import { hit3, key3, pick3, render3Main } from './build.js';
+import { cutLabels, topLabels } from './cutaway.js';
+import { clear3pick, gen3Click, gen3Move } from './placing.js';
+import { tqWatch } from './quality.js';
+
+/* 3D */
+export const V3 = {
+  inited: false,
+  objs: new Map(),
+  geo: new Map(),
+  mats: new Map(),
+  shadows: true,
+  edges: true,
+  need: false
+};
+/** Mutable state of this module that other modules read or change. */
+export const sceneState = {
+  /** build raw meshes instead of THREE objects (sheets) */
+  raw: false,
+  viewMode: 'plan'
+};
+export const is3D = () => sceneState.viewMode === '3d' || sceneState.viewMode === 'split';
+export const MATC = {
+  wall: '#e8e4dc',
+  slab: '#b9b4ab',
+  frame: '#e3e0da',
+  wood: '#a8835a',
+  glass: '#a9d6ef',
+  winframe: '#eceff2'
+};
+export function matFor(rgb, op = 1) {
+  const k = rgb.map(v => v.toFixed(3)).join(',') + '|' + op;
+  if (V3.mats.has(k)) return V3.mats.get(k);
+  const c = new THREE.Color().setRGB(rgb[0], rgb[1], rgb[2]).convertSRGBToLinear();
+  const m = new THREE.MeshStandardMaterial({
+    color: c,
+    roughness: 0.88,
+    metalness: 0,
+    side: THREE.DoubleSide,
+    transparent: op < 1,
+    opacity: op,
+    depthWrite: op >= 1,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1
+  });
+  const s = m.clone();
+  s.emissive = new THREE.Color(0x2b5cd6);
+  s.emissiveIntensity = 0.55;
+  m.userData.selMat = s;
+  m.userData.rgb = rgb;
+  V3.mats.set(k, m);
+  return m;
+}
+export const edgeMat = () =>
+  V3.edgeMat || (V3.edgeMat = new THREE.LineBasicMaterial({ color: 0x22262b, transparent: true, opacity: 0.55 }));
+// smooth vertex normals for ceramics: averages faces sharing a position, keeps creases sharper than ~56°
+/* Vertices of a triangle soup grouped by position (rounded to 0.1 mm): gid[v] = group of vertex v, n = groups.
+   An open-addressing table on integer coordinates — the string keys of the first version took 3.5 s on the test
+   house when entering 3D. */
+export function vertGroups(pos) {
+  const nV = (pos.length / 3) | 0,
+    gid = new Int32Array(nV),
+    qx = new Int32Array(nV),
+    qy = new Int32Array(nV),
+    qz = new Int32Array(nV);
+  let size = 16;
+  while (size < nV * 2) size <<= 1;
+  const mask = size - 1,
+    tab = new Int32Array(size).fill(-1);
+  let n = 0;
+  for (let v = 0; v < nV; v++) {
+    const x = Math.round(pos[v * 3] * 10),
+      y = Math.round(pos[v * 3 + 1] * 10),
+      z = Math.round(pos[v * 3 + 2] * 10);
+    qx[v] = x;
+    qy[v] = y;
+    qz[v] = z;
+    let h = (Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)) & mask;
+    for (;;) {
+      const r = tab[h];
+      if (r < 0) {
+        tab[h] = v;
+        gid[v] = n++;
+        break;
+      }
+      if (qx[r] === x && qy[r] === y && qz[r] === z) {
+        gid[v] = gid[r];
+        break;
+      }
+      h = (h + 1) & mask;
+    }
+  }
+  return { gid, n };
+}
+export function faceNormals(pos) {
+  const nT = (pos.length / 9) | 0,
+    fn = new Float32Array(nT * 3);
+  for (let t = 0; t < nT; t++) {
+    const o = t * 9;
+    const ax = pos[o + 3] - pos[o],
+      ay = pos[o + 4] - pos[o + 1],
+      az = pos[o + 5] - pos[o + 2],
+      bx = pos[o + 6] - pos[o],
+      by = pos[o + 7] - pos[o + 1],
+      bz = pos[o + 8] - pos[o + 2];
+    const x = ay * bz - az * by,
+      y = az * bx - ax * bz,
+      z = ax * by - ay * bx;
+    const l = Math.hypot(x, y, z) || 1;
+    fn[t * 3] = x / l;
+    fn[t * 3 + 1] = y / l;
+    fn[t * 3 + 2] = z / l;
+  }
+  return fn;
+}
+/** Smooth normals of a triangle soup: faces meeting at a vertex within ~57° are averaged (either winding). */
+export function smoothNormals(pos, minDot = 0.55) {
+  const nT = (pos.length / 9) | 0,
+    nV = nT * 3,
+    fn = faceNormals(pos);
+  const { gid, n } = vertGroups(pos);
+  // members of each group in ascending order: start[g] .. start[g + 1] in mem
+  const start = new Int32Array(n + 1);
+  for (let v = 0; v < nV; v++) start[gid[v] + 1]++;
+  for (let g = 0; g < n; g++) start[g + 1] += start[g];
+  const fill = start.slice(0, n),
+    mem = new Int32Array(nV);
+  for (let v = 0; v < nV; v++) mem[fill[gid[v]]++] = v;
+  const out = new Float32Array(pos.length);
+  for (let v = 0; v < nV; v++) {
+    const t = (v / 3) | 0,
+      f0 = fn[t * 3],
+      f1 = fn[t * 3 + 1],
+      f2 = fn[t * 3 + 2],
+      g = gid[v];
+    let sx = 0,
+      sy = 0,
+      sz = 0;
+    for (let k = start[g], k1 = start[g + 1]; k < k1; k++) {
+      const u = (mem[k] / 3) | 0;
+      let g0 = fn[u * 3],
+        g1 = fn[u * 3 + 1],
+        g2 = fn[u * 3 + 2];
+      let d = f0 * g0 + f1 * g1 + f2 * g2;
+      if (d < 0) {
+        g0 = -g0;
+        g1 = -g1;
+        g2 = -g2;
+        d = -d;
+      }
+      if (d > minDot) {
+        sx += g0;
+        sy += g1;
+        sz += g2;
+      }
+    }
+    const l = Math.hypot(sx, sy, sz) || 1;
+    out[v * 3] = sx / l;
+    out[v * 3 + 1] = sy / l;
+    out[v * 3 + 2] = sz / l;
+  }
+  return out;
+}
+/**
+ * Feature edges of a triangle soup, as THREE.EdgesGeometry draws them (an edge between faces turned by more than
+ * `deg`, and every edge with one face), as line-segment positions. Same integer grouping as smoothNormals: the
+ * three.js version builds string keys and took 1.9 s on the test house.
+ */
+function featureEdges(pos, deg = 28) {
+  const nT = (pos.length / 9) | 0,
+    fn = faceNormals(pos),
+    cosT = Math.cos((deg * Math.PI) / 180);
+  const { gid } = vertGroups(pos);
+  const first = new Map(),
+    out = [];
+  const seg = (va, vb) =>
+    out.push(pos[va * 3], pos[va * 3 + 1], pos[va * 3 + 2], pos[vb * 3], pos[vb * 3 + 1], pos[vb * 3 + 2]);
+  for (let t = 0; t < nT; t++) {
+    for (let k = 0; k < 3; k++) {
+      const va = t * 3 + k,
+        vb = t * 3 + ((k + 1) % 3);
+      let a = gid[va],
+        b = gid[vb];
+      if (a === b) continue; // degenerate
+      if (a > b) [a, b] = [b, a];
+      const key = a * 67108864 + b;
+      const f = first.get(key);
+      if (f === undefined) first.set(key, t * 4 + k);
+      else if (f >= 0) {
+        const u = f >> 2;
+        if (fn[u * 3] * fn[t * 3] + fn[u * 3 + 1] * fn[t * 3 + 1] + fn[u * 3 + 2] * fn[t * 3 + 2] <= cosT) seg(va, vb);
+        first.set(key, -1);
+      }
+    }
+  }
+  for (const f of first.values())
+    if (f >= 0) {
+      const t = f >> 2,
+        k = f & 3;
+      seg(t * 3 + k, t * 3 + ((k + 1) % 3));
+    }
+  return new Float32Array(out);
+}
+/** A group of raw meshes (no THREE objects): sheets collect the model geometry with it (blocks/views/soft3d). */
+const v3stub = d => ({
+  x: d,
+  y: d,
+  z: d,
+  set(x, y, z) {
+    this.x = x;
+    this.y = y;
+    this.z = z;
+    return this;
+  },
+  copy(o) {
+    return this.set(o.x, o.y, o.z);
+  }
+});
+function rawGroup(meshes) {
+  const g = {
+    isRaw: true,
+    raw: meshes,
+    children: [],
+    userData: {},
+    visible: true,
+    position: v3stub(0),
+    rotation: v3stub(0),
+    scale: v3stub(1),
+    add(...o) {
+      g.children.push(...o);
+      return g;
+    },
+    remove() {}
+  };
+  return g;
+}
+/* ---------- level of detail: small parts are drawn only near the camera, their simple stand-ins only from afar ---------- */
+const LOD_NEAR = 4200;
+const lodBox = new WeakMap();
+/** False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden). */
+export function lodOk(o) {
+  const L = o.userData && o.userData.lod;
+  if (!L || !o.parent || o.parent.userData.lodNear == null) return true;
+  return (L === 'n') === !!o.parent.userData.lodNear;
+}
+/** Shows the near or the far parts of every object by its distance to the camera. */
+export function lodApply() {
+  if (!V3.inited || !V3.objs) return;
+  const cp = V3.cam.position;
+  for (const [, o] of V3.objs) {
+    const g = o.obj;
+    if (!g || !g.userData) continue;
+    let groups = g.userData.hasLod ? [g] : null;
+    if (!groups && g.children)
+      for (const ch of g.children) if (ch.userData && ch.userData.hasLod) (groups = groups || []).push(ch);
+    if (!groups) continue;
+    for (const gg of groups) {
+      if (gg.userData.hasLazy) lazyApply(gg, cp);
+      let c = lodBox.get(gg);
+      if (!c) {
+        const b = new THREE.Box3().setFromObject(gg);
+        if (b.isEmpty()) continue;
+        c = { p: b.getCenter(new THREE.Vector3()), r: b.getSize(new THREE.Vector3()).length() / 2 };
+        lodBox.set(gg, c);
+      }
+      const near = cp.distanceTo(c.p) - c.r < LOD_NEAR;
+      if (gg.userData.lodNear === near) continue;
+      gg.userData.lodNear = near;
+      for (const m of gg.children) {
+        const L = m.userData.lod;
+        if (!L) continue;
+        const show = L === 'n' ? near : !near;
+        m.visible = m.userData.edge ? show && V3.edges : show;
+      }
+    }
+  }
+}
+/** Lazy near-only parts (ribs of a long conduit): built the first time the camera comes close to their piece. */
+const LAZY_NEAR = 3000;
+function lazyApply(gg, cp) {
+  for (const m of gg.children) {
+    const z = m.userData.lz;
+    if (!z) continue;
+    const near = Math.hypot(cp.x - z.c[0], cp.y - z.c[1], cp.z - z.c[2]) - z.r < LAZY_NEAR;
+    if (near && !z.done) {
+      z.done = true;
+      try {
+        const pos = z.gen();
+        if (pos && pos.length) {
+          m.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          m.geometry.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(pos), 3));
+          m.geometry.computeBoundingSphere();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    m.visible = near;
+  }
+}
+/**
+ * Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the
+ * radius of the piece. Nothing in the test / export mode (no camera there).
+ */
+export function lazyPart(g, gen, c, r, rgb, tag) {
+  if (sceneState.raw || !g || typeof g.add !== 'function' || !THREE.Mesh) return;
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), matFor(rgb, 1));
+  mesh.userData.lz = { gen, c, r };
+  mesh.userData.part = tag;
+  mesh.userData.base = mesh.material;
+  mesh.castShadow = false;
+  mesh.receiveShadow = true;
+  mesh.visible = false;
+  g.add(mesh);
+  g.userData.hasLod = true;
+  g.userData.hasLazy = true;
+}
+/**
+ * Adds the result of meshGroup to a THREE group. The software 3D (sceneState.raw) gets plain raw groups, which a THREE
+ * group cannot hold: they are carried in userData.rawKids and picked up by soft3d.
+ */
+export function groupAddMesh(g, child) {
+  if (child && child.isRaw) (g.userData.rawKids || (g.userData.rawKids = [])).push(child);
+  else g.add(child);
+}
+export function meshGroup(meshes, opts = {}) {
+  if (sceneState.raw) return rawGroup(meshes);
+  const g = new THREE.Group();
+  for (const m of meshes) {
+    let geo = opts.shared ? opts.shared.get(m) : null;
+    if (!geo) {
+      geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
+      if (m.smooth) geo.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease), 3));
+      else geo.computeVertexNormals();
+      if (opts.shared) opts.shared.set(m, geo);
+    }
+    const mesh = new THREE.Mesh(geo, matFor(m.color, m.op));
+    mesh.userData.part = m.tag;
+    if (m.lod) {
+      mesh.userData.lod = m.lod;
+      g.userData.hasLod = true;
+    }
+    mesh.castShadow = m.op >= 1;
+    mesh.receiveShadow = true;
+    mesh.userData.base = mesh.material;
+    if (opts.shared) mesh.userData.shared = true;
+    g.add(mesh);
+    if (opts.edges && m.op >= 1 && m.pos.length < 9 * 20000) {
+      let eg = (opts.shared && opts.shared.get('e' + m.pos.length + '_' + m.pos[0])) || null;
+      if (!eg) {
+        eg = new THREE.BufferGeometry();
+        eg.setAttribute('position', new THREE.BufferAttribute(featureEdges(m.pos, 28), 3));
+        if (opts.shared) opts.shared.set('e' + m.pos.length + '_' + m.pos[0], eg);
+      }
+      const l = new THREE.LineSegments(eg, edgeMat());
+      l.userData.edge = true;
+      l.userData.part = m.tag;
+      if (m.lod) l.userData.lod = m.lod;
+      if (opts.shared) l.userData.shared = true;
+      l.visible = V3.edges;
+      g.add(l);
+    }
+  }
+  return g;
+}
+export function init3D() {
+  if (V3.inited) return true;
+  if (!HAS3() || !THREE.OrbitControls) {
+    $('#v3msg').textContent = '3D-библиотека не загрузилась. Обновите страницу.';
+    return false;
+  }
+  const host = $('#v3');
+  // phones: less memory for the GPU (a lost WebGL context showed a blank 3D), no soft shadows by default
+  const phone = document.documentElement && document.documentElement.dataset.form === 'phone';
+  let r;
+  try {
+    r = new THREE.WebGLRenderer({ antialias: !phone, stencil: true, powerPreference: phone ? 'low-power' : 'default' });
+  } catch (err) {
+    try {
+      r = new THREE.WebGLRenderer({ antialias: false });
+    } catch (err2) {
+      $('#v3msg').textContent =
+        '3D недоступно: браузер не дал WebGL. Закройте лишние вкладки или перезапустите браузер.';
+      return false;
+    }
+  }
+  r.setPixelRatio(Math.min(phone ? 1.5 : 2, window.devicePixelRatio || 1));
+  if (phone && V3.shadows && !V3.shadowsSet) V3.shadows = false;
+  r.shadowMap.enabled = V3.shadows;
+  r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.outputEncoding = THREE.sRGBEncoding;
+  host.insertBefore(r.domElement, host.firstChild);
+  const scene = new THREE.Scene();
+  const skin = document.documentElement && document.documentElement.dataset.skin;
+  const kalka = skin === 'kalka' || skin === 'mac';
+  scene.background = new THREE.Color(skin === 'mac' ? 0xeceef2 : kalka ? 0xdfe4e0 : 0x1b1f25);
+  const cam = new THREE.PerspectiveCamera(45, 1, 20, 800000);
+  cam.up.set(0, 0, 1);
+  cam.position.set(-6000, -8000, 7000);
+  const ctl = new THREE.OrbitControls(cam, r.domElement);
+  ctl.screenSpacePanning = true;
+  ctl.mouseButtons = { LEFT: -1, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.PAN };
+  ctl.enableZoom = false;
+  ctl.addEventListener('change', req3);
+  ctl.addEventListener('change', () => {
+    if (typeof tqWatch === 'function') tqWatch();
+    lodApply();
+  });
+  scene.add(new THREE.HemisphereLight(0xf4f1ea, 0x3a4048, 0.62));
+  const amb = new THREE.AmbientLight(0xffffff, 0.18);
+  scene.add(amb);
+  const sun = new THREE.DirectionalLight(0xfff4e6, 0.95);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048);
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 8;
+  scene.add(sun);
+  scene.add(sun.target);
+  const grid = new THREE.GridHelper(60000, 60, kalka ? 0xaab4ae : 0x39414b, kalka ? 0xc7cfca : 0x262c33);
+  grid.rotation.x = Math.PI / 2;
+  grid.position.z = -3;
+  scene.add(grid);
+  const root = new THREE.Group();
+  scene.add(root);
+  const tc = new THREE.TransformControls(cam, r.domElement);
+  tc.setSize(0.9);
+  tc.addEventListener('change', req3);
+  tc.addEventListener('dragging-changed', e => {
+    ctl.enabled = !e.value;
+    if (e.value) {
+      pushUndo();
+    } else {
+      changed();
+    }
+  });
+  tc.addEventListener('objectChange', () => {
+    const o = tc.object;
+    if (!o) return;
+    const e = byId(o.userData.id);
+    if (!e || e.type !== 'inst') return;
+    e.p = P(o.position.x, o.position.y);
+    e.z = o.position.z;
+    e.rot = o.rotation.z;
+    const rec = V3.objs.get(e.id);
+    if (rec) rec.key = key3(e);
+    documentState.docVer++;
+    dirty();
+  });
+  scene.add(tc);
+  Object.assign(V3, { inited: true, r, scene, cam, ctl, sun, root, tc, grid, host });
+  if (phone && $('#v3msg')) $('#v3msg').textContent = 'Один палец — вращать · два пальца — сдвиг · касание — выбрать';
+  // a phone may drop the WebGL context (memory, app switch): wait for it back and redraw instead of a blank view
+  r.domElement.addEventListener('webglcontextlost', ev => {
+    ev.preventDefault();
+    V3.lost = true;
+    const m = $('#v3msg');
+    if (m) m.textContent = '3D: видеопамять сброшена браузером — восстанавливаю…';
+  });
+  r.domElement.addEventListener('webglcontextrestored', () => {
+    V3.lost = false;
+    const m = $('#v3msg');
+    if (m) m.textContent = '';
+    req3();
+  });
+  if (uiHooks.v3Init) uiHooks.v3Init();
+  // camera: Ctrl+LMB orbit, Ctrl+RMB (or RMB / MMB) pan; OrbitControls swaps rotate/pan when Ctrl is held, hence the inverted map
+  host.addEventListener(
+    'pointerdown',
+    ev => {
+      const M = THREE.MOUSE;
+      ctl.mouseButtons =
+        ev.ctrlKey || ev.metaKey
+          ? { LEFT: M.PAN, MIDDLE: M.ROTATE, RIGHT: M.ROTATE }
+          : { LEFT: -1, MIDDLE: M.PAN, RIGHT: M.PAN };
+    },
+    true
+  );
+  r.domElement.addEventListener(
+    'wheel',
+    ev => {
+      ev.preventDefault();
+      if (ev.ctrlKey)
+        // a touchpad pinch: small deltas — scaled up
+        zoom3({ clientX: ev.clientX, clientY: ev.clientY, deltaY: ev.deltaY * 6, deltaMode: 0 });
+      else if (wheelIsPad(ev)) pad3(ev);
+      else zoom3(ev);
+    },
+    { passive: false }
+  );
+  // a pinch on a touch screen: OrbitControls dolly works only while a finger is down (the wheel is ours)
+  host.addEventListener(
+    'pointerdown',
+    ev => {
+      ctl.enableZoom = ev.pointerType === 'touch';
+    },
+    true
+  );
+  for (const t of ['pointerup', 'pointercancel'])
+    host.addEventListener(
+      t,
+      ev => {
+        if (ev.pointerType === 'touch') setTimeout(() => (ctl.enableZoom = false), 0);
+      },
+      true
+    );
+  try {
+    cutLabels();
+    topLabels();
+  } catch (err) {}
+  new ResizeObserver(() => {
+    const w = host.clientWidth,
+      h = host.clientHeight;
+    if (!w || !h) return;
+    r.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.updateProjectionMatrix();
+    req3();
+  }).observe(host);
+  let down = null;
+  r.domElement.addEventListener('pointerdown', e => {
+    down = { x: e.clientX, y: e.clientY, b: e.button };
+  });
+  r.domElement.addEventListener('pointermove', e => {
+    if (commandsState.cmd && commandsState.cmd.pick3 && commandsState.cmd.preview3 && !(e.buttons & 1)) {
+      try {
+        commandsState.cmd.preview3(commandsState.cmd.pick3(e));
+      } catch (err) {
+        console.error(err);
+      }
+    } else if (wantsPoint() && !(e.buttons & 1)) {
+      try {
+        gen3Move(e);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  });
+  r.domElement.addEventListener('pointerleave', () => {
+    if (!(commandsState.cmd && commandsState.cmd.pick3)) clear3pick();
+  });
+  r.domElement.addEventListener('pointerup', e => {
+    if (!down || down.b !== 0 || tc.dragging) return;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return;
+    if (wantsPoint() && !(commandsState.cmd && commandsState.cmd.pick3)) {
+      try {
+        gen3Click(e);
+      } catch (err) {
+        console.error(err);
+      }
+      return;
+    }
+    pick3(e);
+  });
+  r.domElement.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    showCtx(e.clientX, e.clientY, cur.r ? cur.r.p : null);
+  });
+  r.domElement.addEventListener('dblclick', e => {
+    const hit = hit3(e);
+    if (hit) {
+      ctl.target.copy(hit.point);
+      ctl.update();
+      req3();
+    }
+  });
+  return true;
+}
+export function req3() {
+  if (V3.need) return;
+  V3.need = true;
+  requestAnimationFrame(() => {
+    V3.need = false;
+    if (V3.inited && is3D() && !V3.lost) {
+      try {
+        if (uiHooks.flowFxScale) uiHooks.flowFxScale();
+        render3Main();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  });
+}
+export function cats3() {
+  const c = Object.assign({}, (S.x && S.x.cats3) || {});
+  const e = S.x && S.x.clip != null ? byId(S.x.clip) : null;
+  if (e && e.vw && e.vw.cats) Object.assign(c, e.vw.cats);
+  for (const k of Object.keys(c)) if (!c[k] || c[k] === 'on') delete c[k];
+  return c;
+}

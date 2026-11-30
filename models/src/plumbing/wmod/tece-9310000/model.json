@@ -1,0 +1,105 @@
+{
+  "section": "plumbing",
+  "type": "wmod",
+  "brand": "TECE",
+  "series": "TECEprofil",
+  "name": "Застенный модуль TECEprofil для раковины, высота 1120 мм",
+  "default": true,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up, X along the wall; the face plane of the frame is Y = 0 and the room is at -Y of the file; the kit part (plate, siphon) is the kit 9020033 in place (its Z is +462 mm of the kit file)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "-y",
+    "z"
+  ],
+  "skipMats": [
+    "mat1"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Модуль TECEprofil для раковины"
+    },
+    "mat1": {
+      "tag": "Модуль TECEprofil для раковины"
+    },
+    "mat2": {
+      "tag": "Рама TECEprofil"
+    },
+    "mat3": {
+      "tag": "Модуль TECEprofil для раковины"
+    },
+    "mat4": {
+      "col": "#2a2d31",
+      "tag": "Сифон (PP)"
+    },
+    "mat5": {
+      "tag": "Модуль TECEprofil для раковины"
+    },
+    "mat6": {
+      "tag": "Модуль TECEprofil для раковины"
+    }
+  },
+  "parts": [
+    {
+      "id": "kit",
+      "select": {
+        "mat": [
+          "mat0",
+          "mat4"
+        ],
+        "box": [
+          -260,
+          260,
+          -110,
+          135,
+          380,
+          670
+        ]
+      }
+    },
+    {
+      "id": "studs",
+      "select": {
+        "mat": [
+          "mat0"
+        ],
+        "box": [
+          -140,
+          140,
+          -110,
+          0,
+          840,
+          880
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "purpose": "basin",
+    "H": 1120,
+    "W": 500,
+    "kit": "9020033",
+    "kitDz": 462,
+    "wz": 550
+  },
+  "ports": [
+    {
+      "id": "drain",
+      "s": "k",
+      "d": 50,
+      "p": [
+        0,
+        100,
+        390.7
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "выпуск сифона Ø50, вниз"
+    }
+  ],
+  "id": "tece-9310000",
+  "art": "9310000"
+}

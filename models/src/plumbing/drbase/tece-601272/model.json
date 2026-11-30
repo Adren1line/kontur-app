@@ -1,0 +1,40 @@
+{
+  "id": "tece-601272",
+  "section": "plumbing",
+  "type": "drbase",
+  "brand": "TECE",
+  "series": "TECEdrainline",
+  "art": "601272",
+  "name": "Основа для плитки TECEdrainline под плитку (plate II) 1200",
+  "default": false,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    67
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 601272: Основа для плитки TECEdrainline под плитку (plate II) 1200"
+    },
+    "mat1": {
+      "tag": "TECE 601272: Основа для плитки TECEdrainline под плитку (plate II) 1200"
+    },
+    "mat2": {
+      "tag": "TECE 601272: Основа для плитки TECEdrainline под плитку (plate II) 1200"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "dl",
+    "L": 1200,
+    "w": 65
+  },
+  "ports": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "tece-674000",
+  "section": "plumbing",
+  "type": "drleg",
+  "brand": "TECE",
+  "series": "TECEdrainprofile",
+  "art": "674000",
+  "name": "Опора TECEdrainprofile, комплект 3 шт, 95–194 мм (низкий сифон 65–164 мм)",
+  "default": false,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 674000: Опора TECEdrainprofile, комплект 3 шт, 95–194 мм (низкий сифон 65–164 мм)"
+    },
+    "mat1": {
+      "tag": "TECE 674000: Опора TECEdrainprofile, комплект 3 шт, 95–194 мм (низкий сифон 65–164 мм)"
+    },
+    "mat2": {
+      "tag": "TECE 674000: Опора TECEdrainprofile, комплект 3 шт, 95–194 мм (низкий сифон 65–164 мм)"
+    },
+    "mat3": {
+      "tag": "TECE 674000: Опора TECEdrainprofile, комплект 3 шт, 95–194 мм (низкий сифон 65–164 мм)"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "dp",
+    "low": null,
+    "min": 95,
+    "max": 194,
+    "kit": 3
+  },
+  "ports": []
+}

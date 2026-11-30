@@ -1,0 +1,232 @@
+/**
+ * ui/context-menu.js
+ *
+ * Context menu and clipboard (copy/paste/duplicate/select similar).
+ */
+import { WLOC, byId } from '../blocks/building/index.js';
+import { CMDS, commandsState, eraseSel, lastCmd, selEnts, wantsPoint } from '../blocks/commands/index.js';
+import { canRemoveVertex, gripEdge, gripVertex } from '../blocks/drafting/index.js';
+import { snapPipes } from '../blocks/plumbing/index.js';
+import { esc, log } from '../blocks/uikit/index.js';
+import { renderState, selChanged } from '../blocks/view2d/index.js';
+import { S, documentState, hideState, pickable } from '../core/document.js';
+import { mapEnt, samplePts } from '../core/entity-geometry.js';
+import { $, cin, cv } from '../core/env.js';
+import { P, add, sub } from '../core/geom.js';
+import { changed, pushUndo } from '../core/history.js';
+import { entsPush, newId, selSet } from '../core/model-api.js';
+import { XT } from '../core/xt.js';
+import { groupName } from './browser-panel.js';
+import { promptText, submit } from './command-line.js';
+import { placePop } from './toolbar.js';
+
+/* ---------- context menu (right mouse button), clipboard ---------- */
+export let CLIPB = null;
+const isHostedT = e => e.type === 'door' || e.type === 'window' || (XT[e.type] && XT[e.type].hosted);
+export function clipCopy(cut) {
+  const es = selEnts();
+  if (!es.length) {
+    log('Ничего не выбрано', true);
+    return;
+  }
+  const ids = new Set(es.map(e => e.id));
+  const list = S.ents.filter(e => ids.has(e.id) || (isHostedT(e) && ids.has(e.host)));
+  const ps = list.flatMap(samplePts);
+  if (!ps.length) return;
+  const xs = ps.map(p => p.x),
+    ys = ps.map(p => p.y);
+  CLIPB = {
+    ents: JSON.parse(JSON.stringify(list)),
+    base: P((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2)
+  };
+  if (cut) {
+    eraseSel();
+    log(`Вырезано в буфер: ${list.length}`);
+  } else log(`Скопировано в буфер: ${list.length} · Ctrl+V — вставить в точку курсора`);
+}
+export function clipPaste(at) {
+  if (!CLIPB) {
+    log('Буфер пуст', true);
+    return;
+  }
+  const d = sub(at || add(CLIPB.base, P(500, -500)), CLIPB.base);
+  pushUndo();
+  const src = JSON.parse(JSON.stringify(CLIPB.ents));
+  const srcIds = new Set(src.map(e => e.id));
+  const idMap = new Map();
+  const made = [];
+  for (const e of src) {
+    let n;
+    if (isHostedT(e)) {
+      if (srcIds.has(e.host)) n = JSON.parse(JSON.stringify(e));
+      else if (byId(e.host)) n = JSON.parse(JSON.stringify(e));
+      else continue;
+    } else n = mapEnt(e, q => add(q, d), 0);
+    idMap.set(e.id, S.nextId);
+    n.id = newId();
+    made.push(n);
+  }
+  for (const n of made) {
+    if (isHostedT(n) && idMap.has(n.host)) n.host = idMap.get(n.host);
+    if (n.type === 'wire' || n.type === 'duct') {
+      n.from = idMap.has(n.from) ? idMap.get(n.from) : null;
+      n.to = idMap.has(n.to) ? idMap.get(n.to) : null;
+    }
+    if (n.type === 'node' && n.num) {
+    }
+    entsPush(n);
+  }
+  selSet(made.map(n => n.id));
+  const sn = snapPipes(made);
+  changed();
+  selChanged();
+  log(`Вставлено: ${made.length}` + (sn ? ' · трубы встали в ряд модульных клипс рядом с соседними' : ''));
+}
+export function dupSel() {
+  if (!S.sel.size) return;
+  clipCopy(false);
+  clipPaste(add(CLIPB.base, P(500, -500)));
+}
+export function selectSimilar() {
+  const es = selEnts();
+  if (!es.length) return;
+  const key = e =>
+    e.type +
+    '|' +
+    (e.type === 'wall'
+      ? e.wt
+      : e.type === 'dev'
+        ? e.kind
+        : e.type === 'inst'
+          ? e.asset
+          : e.type === 'pipe'
+            ? e.sys
+            : '') +
+    '|' +
+    (e.type === 'wall' || e.type === 'inst' ? '' : e.layer);
+  const ks = new Set(es.map(key));
+  selSet(S.ents.filter(e => pickable(e) && ks.has(key(e))).map(e => e.id));
+  selChanged();
+  log(`Выбрано подобных: ${S.sel.size}`);
+}
+function cmdOptions() {
+  const t = promptText();
+  const m = [...t.matchAll(/\[([^\]]+)\]/g)].pop();
+  if (!m) return [];
+  return m[1]
+    .split('/')
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+export function sendInput(s) {
+  cin.value = s;
+  submit();
+  cin.focus({ preventScroll: true });
+}
+export function showCtx(x, y, at) {
+  const m = $('#ctxmenu');
+  const it = [];
+  const B = (a, label, key, dis) =>
+    it.push(
+      `<button data-x="${a}" ${dis ? 'disabled' : ''}><span>${label}</span>${key ? `<kbd>${key}</kbd>` : ''}</button>`
+    );
+  const H = t => it.push(`<div class="mh">${t}</div>`),
+    HR = () => it.push('<hr>');
+  CTX.at = at;
+  if (commandsState.cmd && !commandsState.cmd.grip) {
+    H(cmdTitle());
+    B('enter', 'Ввод', 'Enter');
+    B('esc', 'Отмена', 'Esc');
+    if (commandsState.cmd.name === 'wall') {
+      HR();
+      H('Линия привязки');
+      for (const [k, n] of Object.entries(WLOC))
+        B(
+          'loc:' + k,
+          (commandsState.cmd.locNow && commandsState.cmd.locNow() === k ? '● ' : '○ ') +
+            n +
+            (k === 'fa' ? ' — линия по левой грани' : k === 'fb' ? ' — линия по правой грани' : ''),
+          ''
+        );
+    }
+    if (commandsState.cmd.name === 'wall') {
+      HR();
+      H('Тип стены');
+      for (const t of S.wtypes.slice(0, 14)) B('wt:' + t.id, (t.id === S.curWt ? '● ' : '○ ') + esc(t.name), '');
+      if (S.wtypes.length > 14) B('opt:Тип', 'Другие типы…', '');
+    }
+    const op = cmdOptions().filter(o => !(commandsState.cmd.name === 'wall' && /^(привязка|тип)$/i.test(o)));
+    if (op.length) {
+      HR();
+      H('Параметры');
+      op.forEach(o => B('opt:' + o, o, ''));
+    }
+    if (wantsPoint()) {
+      HR();
+      B('snap', 'Объектная привязка для точки…', 'Shift+ПКМ');
+    }
+  } else {
+    // a grip under the cursor: vertex operations
+    CTX.grip = renderState.hoverGrip;
+    const gv = gripVertex(CTX.grip),
+      ge = !gv && gripEdge(CTX.grip);
+    if (gv) {
+      H(`Вершина ${gv.i + 1} из ${gv.e.pts.length}`);
+      B('vmove', 'Переместить вершину', '');
+      B('vdel', 'Удалить вершину', 'Del', !canRemoveVertex(gv.e));
+      B('vadd', 'Добавить вершину рядом', '');
+      HR();
+    } else if (ge) {
+      H('Отрезок');
+      B('vsegm', 'Переместить отрезок (привязка по середине)', '');
+      B('vadde', 'Добавить вершину здесь', 'Ctrl+щелчок');
+      HR();
+    }
+    const n = S.sel.size;
+    if (n) {
+      H(n === 1 ? esc(groupName(selEnts()[0])) : `Выбрано: ${n}`);
+      B('copyc', 'Копировать', 'Ctrl+C');
+      B('cut', 'Вырезать', 'Ctrl+X');
+      B('paste', 'Вставить здесь', 'Ctrl+V', !CLIPB);
+      B('dup', 'Дублировать рядом', 'Ctrl+D');
+      HR();
+      B('move', 'Переместить…', '');
+      B('copy', 'Копировать с базовой точкой…', '');
+      B('rotate', 'Повернуть…', '');
+      B('array', 'Массив…', '');
+      HR();
+      B('scr:zoomsel', 'Показать выделенное', '');
+      B('scr:hidesel', 'Скрыть выделенное', '');
+      B('scr:hideoth', 'Скрыть всё, кроме выделенного', '');
+      B('similar', 'Выбрать подобные', '');
+      if (n === 1) B('props', 'Параметры объекта…', '');
+      B('del', 'Удалить', 'Del');
+      B('desel', 'Снять выделение', 'Esc');
+      HR();
+    } else {
+      B('paste', 'Вставить здесь', 'Ctrl+V', !CLIPB);
+      B('all', 'Выбрать всё', 'Ctrl+A');
+      HR();
+    }
+    B('undo', 'Отменить', 'Ctrl+Z', !documentState.undoS.length);
+    B('redo', 'Вернуть', 'Ctrl+Y', !documentState.redoS.length);
+    B('zoom', 'Показать всё', '');
+    if (hideState.hid.size || hideState.dim.size) B('scr:hideoff', 'Вернуть всё скрытое', '');
+    if (lastCmd && CMDS[lastCmd]) B('repeat', 'Повторить: ' + CMDS[lastCmd].t.toLowerCase(), '');
+  }
+  m.innerHTML = it.join('');
+  placePop(m, x, y);
+}
+export const CTX = { at: null, grip: null };
+function cmdTitle() {
+  const n = commandsState.cmd && commandsState.cmd.name;
+  const c = n && CMDS[n];
+  return esc(c ? c.t : (n || 'Команда').toUpperCase());
+}
+
+/** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
+export function initContextMenu() {
+  cv.addEventListener('auxclick', e => {
+    if (e.button === 1) e.preventDefault();
+  });
+}

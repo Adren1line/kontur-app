@@ -1,0 +1,47 @@
+// Публичный API блока view3d; генерируется tools/imports.js — не править вручную.
+export {
+  applySel3D,
+  boxesGroup,
+  build3,
+  buildDev3,
+  buildDoor3,
+  buildDuct3,
+  buildSlab3,
+  buildWin3,
+  buildWire3,
+  camTo,
+  disposeObj,
+  hide3Pause,
+  hide3Resume,
+  hit3,
+  initBuild,
+  key3,
+  s3Stat,
+  setView,
+  sweepProfile,
+  sync3D,
+  sync3DBusy,
+  sync3DSoon
+} from './build.js';
+export { cutReset, cutSet } from './cutaway.js';
+export { flowFxOverview, flowFxShow, flowFxState, flowFxSync, flowFxTick, flowFxToggle } from './flow-fx.js';
+export { hoverFxSet } from './hover-fx.js';
+export { applyClip, isNetEnt, netShown, networkViewState, setNV, xHatch, xRenderOverlay } from './network-view.js';
+export { W3, clear3pick, clearMarks3 } from './placing.js';
+export { initQuality } from './quality.js';
+export {
+  V3,
+  edgeMat,
+  faceNormals,
+  groupAddMesh,
+  init3D,
+  is3D,
+  lazyPart,
+  matFor,
+  meshGroup,
+  req3,
+  sceneState,
+  smoothNormals,
+  vertGroups
+} from './scene.js';
+export { capFillRule, renderScene } from './section-caps.js';

@@ -1,0 +1,27 @@
+{
+  "section": "plumbing",
+  "type": "wkit",
+  "brand": "TECE",
+  "series": "TECEprofil",
+  "name": "Установочный элемент с резьбой М10",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up; the threaded insert M10 (the axis is Y)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Установочный элемент с резьбой М10"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "insertM10"
+  },
+  "ports": [],
+  "id": "tece-9040001",
+  "art": "9040001"
+}

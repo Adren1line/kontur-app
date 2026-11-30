@@ -1,0 +1,58 @@
+{
+  "name": "views",
+  "title": "Виды и листы",
+  "layer": "3b",
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit",
+    "routing",
+    "commands",
+    "view2d",
+    "view3d",
+    "spec",
+    "building",
+    "drafting"
+  ],
+  "files": [
+    "src/blocks/views/ar/ar-notes.js",
+    "src/blocks/views/ar/ar.js",
+    "src/blocks/views/sbox-view.js",
+    "src/blocks/views/schemes.js",
+    "src/blocks/views/sheet-model.js",
+    "src/blocks/views/mf-iso.js",
+    "src/blocks/views/sheet-render.js",
+    "src/blocks/views/sheet-ui.js",
+    "src/blocks/views/sheet-win.js",
+    "src/blocks/views/sheet-win-ui.js",
+    "src/blocks/views/soft3d.js",
+    "src/blocks/views/stamp-editor.js",
+    "src/blocks/views/node.js",
+    "src/blocks/views/pie3d.js",
+    "src/blocks/views/view3-entities.js",
+    "src/blocks/views/viewcube.js",
+    "src/blocks/views/viewcube3d.js",
+    "src/blocks/views/views-api.js",
+    "src/blocks/views/views.js",
+    "src/blocks/views/ar/ar-focus.js"
+  ],
+  "owns": {
+    "types": [
+      "view3",
+      "arpt"
+    ],
+    "doc": [
+      "x.proj",
+      "x.clip",
+      "x.ascale",
+      "x.arNotes",
+      "x.ar",
+      "x.dimStyle",
+      "x.planView"
+    ]
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "routing — brkA и panelDesignations (одни обозначения аппаратов щита для схемы и ведомости); подблок views/ar (src/ar/*). sect и node читаются из drafting (аудит, п. 4), во владении не указаны."
+}

@@ -1,0 +1,66 @@
+// Публичный API блока view2d; генерируется tools/imports.js — не править вручную.
+export { assetLines, entLines, topLines } from './model-lines.js';
+export { entCross, finishBox, hitGrip, pickAt, pickEnt, pickingState, selChanged } from './picking.js';
+export {
+  CAD,
+  blend,
+  cur,
+  devTag,
+  dirty,
+  drawDev,
+  drawDuct,
+  drawEnt,
+  drawModel,
+  drawOpening,
+  drawTextW,
+  drawWire,
+  fillPoly,
+  ghostSeg,
+  hexA,
+  infLine,
+  initRender,
+  installCadShim,
+  leafColor,
+  loop,
+  offsetLine,
+  pathPoly,
+  render,
+  renderHooks,
+  renderState,
+  seg,
+  stopPos,
+  strokePrims
+} from './render.js';
+export {
+  SNAPK_DEF,
+  acqTimer,
+  acquire,
+  findSnapAt,
+  resolvePoint,
+  saveSnapK,
+  snapCap,
+  snapHooks,
+  snapW,
+  snappingState
+} from './snapping.js';
+export {
+  DPR,
+  H,
+  W,
+  fromFrame,
+  panBy,
+  panFrom,
+  resize,
+  rotBegin,
+  rotEnd,
+  s2w,
+  swapWH,
+  viewAng,
+  viewRotSet,
+  viewRotSync,
+  w2s,
+  winAngSet,
+  zoomAt,
+  zoomExtents,
+  zoomToEnts
+} from './viewport.js';

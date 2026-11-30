@@ -1,0 +1,45 @@
+{
+  "id": "tece-601500",
+  "section": "plumbing",
+  "type": "drch",
+  "brand": "TECE",
+  "series": "TECEdrainline",
+  "art": "601500",
+  "name": "Душевой канал TECEdrainline 1500",
+  "default": false,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    67
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 601500: Душевой канал TECEdrainline 1500"
+    },
+    "mat1": {
+      "tag": "TECE 601500: Душевой канал TECEdrainline 1500"
+    },
+    "mat2": {
+      "tag": "TECE 601500: Душевой канал TECEdrainline 1500"
+    },
+    "mat3": {
+      "tag": "TECE 601500: Душевой канал TECEdrainline 1500"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "dl",
+    "L": 1500,
+    "w": 150,
+    "vis": 65,
+    "seat": -17
+  },
+  "ports": []
+}

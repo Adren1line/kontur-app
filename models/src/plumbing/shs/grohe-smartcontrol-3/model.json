@@ -1,0 +1,53 @@
+{
+  "id": "grohe-smartcontrol-3",
+  "section": "plumbing",
+  "type": "shs",
+  "brand": "GROHE",
+  "series": "Grohtherm SmartControl",
+  "art": "уточнить",
+  "name": "GROHE Grohtherm SmartControl, 3 выхода, квадратная накладка + Rapido SmartBox",
+  "default": true,
+  "source": "customer OBJ (GROHE), metres, Y up, Z from the wall into the room, face plane of the wall Z = 0; the piece of the wall in the model is dropped",
+  "units": "m",
+  "axes": ["x", "z", "y"],
+  "materials": {
+    "material15": { "tag": "Накладная термостата" },
+    "material16": { "tag": "Ручка и винты" },
+    "material17": { "tag": "Rapido SmartBox (корпус)" },
+    "material18": { "tag": "Rapido SmartBox (рама)" }
+  },
+  "parts": [
+    {
+      "id": "wall",
+      "drop": true,
+      "note": "The piece of the wall that came with the model: 400 x 400 x 10 mm at Z -10..0, the connected component 3 of material18 (the box is the components 0-2 and material17). Not built.",
+      "select": { "mat": "material18", "comp": 3, "box": [-201, 201, -201, 201, -10.5, 0.5] }
+    },
+    {
+      "id": "screws",
+      "tag": "Винты накладной",
+      "select": { "mat": "material16", "box": [[65, 85, -85, 85, -1, 50], [-85, -65, -85, 85, -1, 50]] }
+    },
+    {
+      "id": "buttons",
+      "tag": "Кнопки SmartControl",
+      "select": { "mat": ["material15", "material16"], "box": [-62, 62, -3, 35, 20, 50] }
+    },
+    {
+      "id": "knob",
+      "tag": "Ручка температуры",
+      "select": { "mat": ["material15", "material16"], "box": [-35, 35, -70, -3, 10, 50] }
+    },
+    {
+      "id": "plate",
+      "tag": "Накладная термостата",
+      "select": { "mat": "material15" }
+    },
+    {
+      "id": "box",
+      "tag": "Rapido SmartBox (скрытая часть)",
+      "select": { "mat": ["material17", "material18"] }
+    }
+  ],
+  "embed": { "part": "box" }
+}

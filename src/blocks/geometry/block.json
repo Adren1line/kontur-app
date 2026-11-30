@@ -1,0 +1,24 @@
+{
+  "name": "geometry",
+  "title": "Геометрия",
+  "layer": 0,
+  "depends": [
+    "kernel"
+  ],
+  "files": [
+    "src/core/csg.js",
+    "src/core/geom.js",
+    "src/core/loft.js",
+    "src/core/mesh.js",
+    "src/core/profile.js",
+    "src/core/sanity.js",
+    "src/core/solids.js"
+  ],
+  "owns": {
+    "types": [],
+    "doc": []
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "core/solids.js — по решению аудита."
+}

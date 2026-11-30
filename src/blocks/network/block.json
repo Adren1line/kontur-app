@@ -1,0 +1,40 @@
+{
+  "name": "network",
+  "title": "Сеть и Wi-Fi",
+  "layer": "3b",
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit",
+    "commands",
+    "view2d",
+    "view3d",
+    "routing",
+    "building",
+    "spec",
+    "checks"
+  ],
+  "files": [
+    "src/blocks/network/checks-network.js",
+    "src/blocks/network/net-3d.js",
+    "src/blocks/network/net-data.js",
+    "src/blocks/network/net-devices.js",
+    "src/blocks/network/net-lines.js",
+    "src/blocks/network/net-links.js",
+    "src/blocks/network/spec-network.js",
+    "src/blocks/network/wifi-calc.js",
+    "src/blocks/network/wifi-model.js"
+  ],
+  "owns": {
+    "types": [
+      "net",
+      "netline",
+      "wcalc"
+    ],
+    "doc": []
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "routing в depends ради DEVK (поиск розеток для проверки питания без обращения к типу dev); electrical не импортируется."
+}

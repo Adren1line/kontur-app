@@ -1,0 +1,84 @@
+{
+  "id": "tece-768525",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "768525",
+  "name": "Уголок с настенным креплением 20 х ¾″, латунь",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p1), inches, Z up; axes of the model are kept; the pipe ports and the stops are found by tools/tece-fit-gen.js",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 768525: Уголок с настенным креплением 20 х ¾″, латунь"
+    },
+    "mat1": {
+      "tag": "TECE 768525: Уголок с настенным креплением 20 х ¾″, латунь"
+    },
+    "mat2": {
+      "tag": "TECE 768525: Уголок с настенным креплением 20 х ¾″, латунь"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "walle",
+    "d": [
+      20
+    ],
+    "thr": "3/4",
+    "c": [
+      46,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 20,
+        "stop": 28.47
+      }
+    ],
+    "src": "768525 Уголок с настенным креплением 20 х 3_4__ латунь"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 20,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "труба Ø20"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 20,
+      "p": [
+        46,
+        31,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "резьба ¾″",
+      "thr": "3/4"
+    }
+  ]
+}

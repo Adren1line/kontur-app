@@ -1,0 +1,46 @@
+{
+  "section": "plumbing",
+  "type": "wkit",
+  "brand": "TECE",
+  "series": "TECEprofil",
+  "name": "Монтажная пластина для фитингов для установки в модуль",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up, X along the wall; the face plane of the frame is Y = 0 and the room is at -Y of the file; the plate lies in front of the face plane (Y -76.5…-3 of the file), Z 0 is the middle of the plate",
+  "units": "mm",
+  "axes": [
+    "x",
+    "-y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Монтажная пластина для фитингов"
+    },
+    "mat1": {
+      "tag": "Монтажная пластина для фитингов"
+    },
+    "mat2": {
+      "tag": "Монтажная пластина для фитингов"
+    },
+    "mat3": {
+      "tag": "Монтажная пластина для фитингов"
+    },
+    "mat4": {
+      "tag": "Монтажная пластина для фитингов"
+    },
+    "mat5": {
+      "tag": "Монтажная пластина для фитингов"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "fitPlate",
+    "pitch": [
+      -75,
+      75
+    ]
+  },
+  "ports": [],
+  "id": "tece-9020041",
+  "art": "9020041"
+}

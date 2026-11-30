@@ -1,0 +1,25 @@
+{
+  "name": "uikit",
+  "title": "Помощники интерфейса",
+  "layer": 2,
+  "depends": [
+    "kernel",
+    "geometry",
+    "model"
+  ],
+  "files": [
+    "src/blocks/uikit/dom.js",
+    "src/blocks/uikit/forms.js",
+    "src/blocks/uikit/index.js",
+    "src/blocks/uikit/messages.js",
+    "src/blocks/uikit/popfit.js",
+    "src/blocks/uikit/window.js"
+  ],
+  "owns": {
+    "types": [],
+    "doc": []
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "Служебный блок этапа 4.1: мелкие помощники, на которых записи типов строят панели свойств (экранирование, строки и группы форм, привязка форм к путям элемента, журнал команд, общий каркас внутренних окон openWindow). Не содержит логики приложения."
+}

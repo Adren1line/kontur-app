@@ -1,0 +1,22 @@
+{
+  "name": "spec",
+  "title": "Спецификация",
+  "layer": 2,
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit"
+  ],
+  "files": [
+    "src/blocks/spec/index.js",
+    "src/blocks/spec/spec.js"
+  ],
+  "owns": {
+    "types": [],
+    "doc": []
+  },
+  "emits": [],
+  "listens": [],
+  "notes": ""
+}

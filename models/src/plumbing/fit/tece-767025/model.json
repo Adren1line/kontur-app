@@ -1,0 +1,88 @@
+{
+  "id": "tece-767025",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "767025",
+  "name": "Уголок соединительный 90° 25/25, латунь",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p1), inches, Z up; axes of the model are kept; the pipe ports and the stops are found by tools/tece-fit-gen.js",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 767025: Уголок соединительный 90° 25/25, латунь"
+    },
+    "mat1": {
+      "tag": "TECE 767025: Уголок соединительный 90° 25/25, латунь"
+    },
+    "mat2": {
+      "tag": "TECE 767025: Уголок соединительный 90° 25/25, латунь"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "elbow",
+    "d": [
+      25,
+      25
+    ],
+    "c": [
+      54,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 25,
+        "stop": 29.7
+      },
+      {
+        "id": "b",
+        "d": 25,
+        "stop": 29.7
+      }
+    ],
+    "src": "767025 Уголок соединительный 90_ 25_25_ латунь"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 25,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "труба Ø25"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 25,
+      "p": [
+        54,
+        54,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "труба Ø25"
+    }
+  ]
+}

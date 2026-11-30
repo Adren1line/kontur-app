@@ -1,0 +1,32 @@
+{
+  "name": "catalog",
+  "title": "Каталог и конвертер",
+  "layer": 2,
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit",
+    "io"
+  ],
+  "files": [
+    "src/blocks/catalog/assets.js",
+    "src/blocks/catalog/converter-host.js",
+    "src/blocks/catalog/index.js",
+    "src/blocks/catalog/model-db.js",
+    "src/blocks/catalog/model-lib.js",
+    "src/blocks/catalog/skins.js",
+    "src/blocks/catalog/vault.js"
+  ],
+  "owns": {
+    "types": [],
+    "doc": [
+      "inst",
+      "x.lib",
+      "x.sanlib"
+    ]
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "core/assets.js, skins.js, vault.js и io/converter-host.js — по решению аудита (наполнение каталога)."
+}

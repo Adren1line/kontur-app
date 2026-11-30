@@ -1,0 +1,37 @@
+{
+  "id": "tece-3690007",
+  "section": "plumbing",
+  "type": "drleg",
+  "brand": "TECE",
+  "series": "TECEdrainpoint S",
+  "art": "3690007",
+  "name": "Опора для сифона TECEdrainpoint S, комплект 4 шт, 64–165 мм",
+  "default": false,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 3690007: Опора для сифона TECEdrainpoint S, комплект 4 шт, 64–165 мм"
+    },
+    "mat1": {
+      "tag": "TECE 3690007: Опора для сифона TECEdrainpoint S, комплект 4 шт, 64–165 мм"
+    },
+    "mat2": {
+      "tag": "TECE 3690007: Опора для сифона TECEdrainpoint S, комплект 4 шт, 64–165 мм"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "pt",
+    "low": null,
+    "min": 64,
+    "max": 165,
+    "kit": 4
+  },
+  "ports": []
+}

@@ -1,0 +1,64 @@
+{
+  "section": "plumbing",
+  "type": "angv",
+  "brand": "Schell",
+  "series": "Comfort",
+  "name": "Угловой вентиль Schell Comfort ½″×⅜″",
+  "default": false,
+  "source": "official Schell model (SketchUp pack tece-p2), mm, Z up; the flange at Z 0, the side branch to +X",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Угловой вентиль Schell Comfort ½″×⅜″"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "angv",
+    "in": "1/2",
+    "out": "3/8"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "s": "",
+      "d": 15,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "thr": "1/2",
+      "n": "вход (от стены / водорозетки)"
+    },
+    {
+      "id": "out",
+      "s": "",
+      "d": 15,
+      "p": [
+        34.5,
+        0,
+        48.9
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "thr": "3/8",
+      "n": "выход (к прибору)"
+    }
+  ],
+  "id": "tece-049070699",
+  "art": "049070699"
+}

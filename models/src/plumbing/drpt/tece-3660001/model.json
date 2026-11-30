@@ -1,0 +1,45 @@
+{
+  "id": "tece-3660001",
+  "section": "plumbing",
+  "type": "drpt",
+  "brand": "TECE",
+  "series": "TECEdrainpoint S",
+  "art": "3660001",
+  "name": "Базовая решётка TECEdrainpoint S 100×100 с монтажным элементом, пластик",
+  "default": false,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    100.6
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 3660001: Базовая решётка TECEdrainpoint S 100×100 с монтажным элементом, пластик"
+    },
+    "mat1": {
+      "tag": "TECE 3660001: Базовая решётка TECEdrainpoint S 100×100 с монтажным элементом, пластик"
+    },
+    "mat2": {
+      "tag": "TECE 3660001: Базовая решётка TECEdrainpoint S 100×100 с монтажным элементом, пластик"
+    },
+    "mat3": {
+      "tag": "TECE 3660001: Базовая решётка TECEdrainpoint S 100×100 с монтажным элементом, пластик"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "pt",
+    "size": 100,
+    "cover": "grate",
+    "seat": -100.6,
+    "w": 110.6
+  },
+  "ports": []
+}

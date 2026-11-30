@@ -1,0 +1,385 @@
+/* ===== Inner windows: the common frame built by uikit/window.js (docs/UI-LAYOUT.md, «Внутренние окна»).
+   Sizes — four classes; colours — only theme variables (--win-bg, --win-head, --win-shadow, --ok, --warn, --scene are set per theme
+   by ui/theme.js, the values below are the fallback); layers — --z-win, --z-win2, --z-pop. Loaded after zz-touch.css. ===== */
+:root {
+  --win-bg: #1e2227;
+  --win-head: #2b3037;
+  --win-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --ok: #7fd6a5;
+  --warn: #e0a84a;
+  --scene: #14171c;
+  --z-win: 40;
+  --z-win2: 62;
+  --z-pop: 80;
+}
+.btn.danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+}
+.btn.danger:hover {
+  background: color-mix(in srgb, var(--danger) 14%, var(--panel2));
+}
+html .modal.win {
+  z-index: var(--z-win);
+}
+html .modal.win.win-over {
+  z-index: var(--z-win2);
+}
+html .modal.win > .win-dlg {
+  --ww: 680px;
+  width: min(var(--ww), 100%);
+  height: auto;
+  max-height: min(92vh, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--win-bg);
+  box-shadow: var(--win-shadow);
+}
+html .modal.win > .win-s {
+  --ww: 520px;
+}
+html .modal.win > .win-m {
+  --ww: 680px;
+}
+html .modal.win > .win-l {
+  --ww: 1060px;
+}
+html .modal.win > .win-xl {
+  --ww: 1400px;
+  height: min(900px, 100%);
+}
+html .modal.win > .win-panes {
+  height: min(760px, 100%);
+}
+.win-head {
+  background: var(--win-head);
+  flex: none;
+  flex-wrap: nowrap;
+}
+.win-titles {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.win-titles .win-sub:empty {
+  display: none;
+}
+.win-sub {
+  font-size: var(--fs-2);
+  color: var(--muted);
+}
+.win-acts {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  flex: none;
+}
+.win-head .x {
+  margin-left: 0;
+  flex: none;
+}
+.win-head .win-menu {
+  position: absolute;
+  right: var(--sp-3);
+  top: calc(100% - var(--sp-1));
+  z-index: var(--z-pop);
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-1);
+  background: var(--win-bg);
+  border: var(--sep-w) solid var(--line);
+  border-radius: var(--r-m);
+  box-shadow: var(--win-shadow);
+}
+.win-head {
+  position: relative;
+}
+.win-menu .win-mi {
+  text-align: left;
+  border: 0;
+  background: none;
+}
+.win-menu .win-mi:hover {
+  background: var(--panel2);
+}
+.win-tabs {
+  display: flex;
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-4) 0;
+  border-bottom: var(--sep-w) solid var(--line);
+  flex: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.win-tabs button {
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-3);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  flex: none;
+}
+.win-tabs button:hover {
+  color: var(--fg);
+}
+.win-tabs button.on {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+.win-body {
+  padding: var(--sp-4);
+  overflow: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.win-cols {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.win-cols > .win-left:empty,
+.win-cols > .win-right:empty {
+  display: none;
+}
+/* fixed columns: an empty (hidden) side pane must not shift the others */
+.win-cols > .win-left {
+  grid-column: 1;
+}
+.win-cols > .win-main {
+  grid-column: 2;
+}
+.win-cols > .win-right {
+  grid-column: 3;
+}
+.win-cols > .win-left {
+  width: 250px;
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+.win-cols > .win-right {
+  width: 310px;
+  border-left: 1px solid var(--line);
+  overflow: auto;
+}
+.win-cols > .win-main {
+  min-width: 0;
+}
+.win-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-top: var(--sep-w) solid var(--line);
+  flex: none;
+}
+.win-foot .btn {
+  align-self: center;
+  min-height: var(--h-ctl);
+}
+.win-head .btn {
+  min-height: var(--h-ctl);
+}
+/* forms inside a window */
+.win-form {
+  display: grid;
+  gap: var(--sp-3) var(--sp-4);
+  align-content: start;
+}
+.win-form.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.win-form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  font-size: var(--fs-1);
+  color: var(--muted);
+}
+.win-form input:not([type='radio']):not([type='checkbox']):not([type='color']),
+.win-form select {
+  background: var(--canvas);
+  border: var(--sep-w) solid var(--line);
+  border-radius: var(--r-s);
+  padding: var(--sp-1) var(--sp-2);
+  min-width: 0;
+  color: var(--fg);
+}
+.win-form label.radio {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--fg);
+  font-size: var(--fs-3);
+  min-height: var(--h-ctl-s);
+}
+.win-form .span2,
+.win-form .hint {
+  grid-column: 1 / -1;
+}
+.win-form .hint {
+  margin: 0;
+}
+.win-form .win-err,
+.win-err {
+  color: var(--danger);
+  font-size: var(--fs-2);
+  min-height: var(--sp-4);
+}
+.win-note {
+  font-size: var(--fs-2);
+  color: var(--muted);
+  line-height: 1.45;
+}
+.win-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+/* the table of the floors window: the name column is wider, number fields are compact */
+.win-body .mtbl input[data-k='n'] {
+  width: 100%;
+  min-width: 120px;
+}
+.win-body .mtbl input[type='number'] {
+  width: 100%;
+  min-width: 72px;
+}
+/* tablet and touch: 44 px targets */
+html[data-form='tablet'] .win-dlg .btn,
+html[data-touch='1'] .win-dlg .btn,
+html[data-form='tablet'] .win-dlg .x,
+html[data-touch='1'] .win-dlg .x,
+html[data-form='tablet'] .win-tabs button,
+html[data-touch='1'] .win-tabs button {
+  min-height: 44px;
+  min-width: 44px;
+}
+html[data-form='tablet'] .win-dlg input:not([type='checkbox']):not([type='radio']):not([type='color']),
+html[data-touch='1'] .win-dlg input:not([type='checkbox']):not([type='radio']):not([type='color']),
+html[data-form='tablet'] .win-dlg select,
+html[data-touch='1'] .win-dlg select {
+  min-height: 44px;
+}
+html[data-form='tablet'] .win-form label.radio,
+html[data-touch='1'] .win-form label.radio {
+  min-height: 44px;
+}
+html[data-form='tablet'] .modal.win > .win-dlg {
+  max-width: 96vw;
+}
+/* a floating panel: no backdrop, sits at the top right (placePop may move it); a bottom sheet on a phone */
+.win.win-float {
+  position: fixed;
+  right: var(--sp-3);
+  top: 96px;
+  z-index: var(--z-win);
+  width: min(380px, calc(100vw - 24px));
+  pointer-events: none;
+}
+.win.win-float > .win-dlg {
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--win-bg);
+  box-shadow: var(--win-shadow);
+  border: var(--sep-w) solid var(--line);
+  border-radius: var(--r-l);
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh;
+  overflow: hidden;
+}
+/* phone: the window fills the screen, the header is 48 px, the close button is on the left */
+@media (max-width: 760px) {
+  html .modal.win {
+    padding: 0;
+  }
+  html .modal.win > .win-dlg,
+  html .modal.win > .win-dlg.mini {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+  }
+  .win-head {
+    min-height: 48px;
+    padding: max(6px, env(safe-area-inset-top, 0px)) 8px 6px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .win-head .x {
+    order: -1;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 22px;
+  }
+  .win-titles {
+    flex: 1 1 0;
+  }
+  .win-acts {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    order: 3;
+  }
+  .win-form.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .win-cols {
+    display: block;
+    overflow: auto;
+  }
+  .win-cols > .win-left,
+  .win-cols > .win-right {
+    width: auto;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    max-height: 40vh;
+  }
+  .win-foot {
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  }
+  .win-foot .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+  .win.win-float {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+  }
+  .win.win-float > .win-dlg {
+    border-radius: 14px 14px 0 0;
+    max-height: 70vh;
+  }
+}
+.win-form .colrow {
+  display: flex;
+  grid-column: auto;
+  gap: 8px;
+  align-items: center;
+}
+.win-form .colrow .btn {
+  flex: none;
+}
+.win-body .mtbl td:last-child {
+  white-space: nowrap;
+}
+.win-form.two + .win-form {
+  margin-top: 14px;
+}
+.win-form .colrow input[type='color'] {
+  width: 44px;
+  height: 30px;
+  padding: 0;
+  flex: none;
+}

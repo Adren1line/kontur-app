@@ -1,0 +1,45 @@
+{
+  "id": "tece-600900",
+  "section": "plumbing",
+  "type": "drch",
+  "brand": "TECE",
+  "series": "TECEdrainline",
+  "art": "600900",
+  "name": "Душевой канал TECEdrainline 900",
+  "default": true,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    67
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 600900: Душевой канал TECEdrainline 900"
+    },
+    "mat1": {
+      "tag": "TECE 600900: Душевой канал TECEdrainline 900"
+    },
+    "mat2": {
+      "tag": "TECE 600900: Душевой канал TECEdrainline 900"
+    },
+    "mat3": {
+      "tag": "TECE 600900: Душевой канал TECEdrainline 900"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "dl",
+    "L": 900,
+    "w": 150,
+    "vis": 65,
+    "seat": -17
+  },
+  "ports": []
+}

@@ -1,0 +1,84 @@
+{
+  "id": "tece-768016",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "768016",
+  "name": "Уголок соединительный с муфтой 16 х ½″, латунь",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p1), inches, Z up; axes of the model are kept; the pipe ports and the stops are found by tools/tece-fit-gen.js",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 768016: Уголок соединительный с муфтой 16 х ½″, латунь"
+    },
+    "mat1": {
+      "tag": "TECE 768016: Уголок соединительный с муфтой 16 х ½″, латунь"
+    },
+    "mat2": {
+      "tag": "TECE 768016: Уголок соединительный с муфтой 16 х ½″, латунь"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "elbowf",
+    "d": [
+      16
+    ],
+    "thr": "1/2",
+    "c": [
+      41,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 16,
+        "stop": 25.8
+      }
+    ],
+    "src": "768016 Уголок соединительный с муфтой 16 х 1_2__ латунь"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 16,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "труба Ø16"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 15,
+      "p": [
+        41,
+        31,
+        0
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "резьба ½″",
+      "thr": "1/2"
+    }
+  ]
+}

@@ -1,0 +1,651 @@
+# Указатель блока shell — Оболочка приложения
+
+Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
+
+### src/app/boot.js (761 строк)
+
+Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `xBoot` | 275 | — |  |
+| `uiHooks.redraw` | 604 | — |  |
+
+### src/ui/browser-panel.js (79 строк)
+
+Project browser panel
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `groupName` | 17 | э | UI: project browser (views 3, drafting 2, building 1) |
+| `renderBrowser` | 29 | в |  |
+| `initBrowserPanel` | 55 | в | Wires this module to the page (DOM events, initial UI state) |
+
+### src/ui/catalog.js (291 строк)
+
+Catalogue dialog: items, thumbnails, prices, insertion
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `catalogItems` | 21 | э | (io 1) |
+| `makeThumb` | 25 | э | (io 1) |
+| `ensureThumbs` | 60 | — |  |
+| `openCatalog` | 73 | э | (io 3, catalog 1, commands 1) |
+| `thumbHtml` | 85 | — |  |
+| `priceOf` | 89 | в |  |
+| `renderCatalog` | 94 | — |  |
+| `renderCatDetail` | 127 | — |  |
+| `renderCatalogGridOnly` | 223 | — |  |
+| `insertAsset` | 228 | — |  |
+| `catWindow` | 235 | — | Builds the catalogue window on the first call (hidden): header buttons, search, categories, grid and the details pane, and wires its events |
+| `wireCatalog` | 270 | — | Wires the events of the catalogue window (the list, the cards, the search) |
+
+### src/ui/command-line.js (235 строк)
+
+Command line: log, prompt, input parsing, history
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `safeThumb` | 28 | в | A thumbnail read from a catalogue file: only a PNG/JPEG/WebP data URL is allowed |
+| `promptText` | 30 | в |  |
+| `renderCmdBar` | 39 | — | Buttons of the running command (cmd.bar(): [{n, on, a, t}]) over the drawing — modes like fill / contour |
+| `refreshPrompt` | 70 | э | (building 1, commands 1, finishes 1, view2d 1) |
+| `normIn` | 89 | — |  |
+| `parseNum` | 90 | в |  |
+| `parsePoint` | 101 | — | Parses a point typed in the command line; a point beyond ±10 km (or not a finite number) is refused with a message |
+| `parsePoint0` | 110 | — | Parses a point typed in the command line («x,y», «@dx,dy», «@длина<угол») without the range check |
+| `applyOverride` | 130 | в |  |
+| `recall` | 147 | в |  |
+| `commandLineState` | 149 | в | Mutable state of this module that other modules read or change |
+| `submit` | 152 | в |  |
+| `initCommandLine` | 224 | в | Wires this module to the page (DOM events, initial UI state) |
+| `uiHooks.log` | 235 | — | → log |
+
+### src/ui/context-menu.js (232 строк)
+
+Context menu and clipboard (copy/paste/duplicate/select similar)
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `CLIPB` | 24 | в |  |
+| `isHostedT` | 25 | — |  |
+| `clipCopy` | 26 | в |  |
+| `clipPaste` | 47 | в |  |
+| `dupSel` | 85 | в |  |
+| `selectSimilar` | 90 | в |  |
+| `cmdOptions` | 112 | — |  |
+| `sendInput` | 121 | в |  |
+| `showCtx` | 126 | э | (view3d 1) |
+| `CTX` | 220 | в |  |
+| `cmdTitle` | 221 | — |  |
+| `initContextMenu` | 228 | в | Wires this module to the page (DOM events, initial UI state) |
+
+### src/ui/forms.js (118 строк)
+
+Generic property forms bound to paths in an element; notes and attached data
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `metaPanel` | 13 | в |  |
+| `bindMeta` | 22 | в |  |
+
+### src/ui/keyboard.js (231 строк)
+
+Keyboard shortcuts and mode toggles
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `toggleMode` | 42 | в |  |
+| `escape` | 51 | в |  |
+| `initKeyboard` | 73 | в | Wires this module to the page (DOM events, initial UI state) |
+
+### src/ui/layer-switch.js (217 строк)
+
+Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `LSW_GROUPS` | 17 | э | (views 3, drafting 1) |
+| `lswGroupOf` | 63 | — |  |
+| `lswLayers` | 67 | — |  |
+| `lswState` | 70 | — |  |
+| `lswSet` | 78 | — |  |
+| `lswSnap` | 84 | — |  |
+| `lswPreset` | 86 | — | Applies a preset: groups not mentioned are switched on |
+| `lswIsolate` | 93 | — | Isolates the layers of the selection: they stay on, the rest is dimmed |
+| `lswRestore` | 103 | — |  |
+| `lswApply` | 120 | — |  |
+| `lswRender` | 129 | э | (views 1) |
+| `lswToggle` | 180 | — |  |
+| `initLayerSwitch` | 187 | в | Builds the switcher buttons on the plan and in the 3D bar |
+
+### src/ui/layers-panel.js (120 строк)
+
+Layers panel
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `ICON` | 17 | в | UI: layers |
+| `renderLayers` | 23 | э | (drafting 1) |
+| `toggleLayerLock` | 96 | в | Locks or unlocks a layer (one undo step); the objects of a locked layer leave the selection |
+| `setLayerOn` | 102 | в |  |
+| `initLayersPanel` | 110 | в | Wires this module to the page (DOM events, initial UI state) |
+
+### src/ui/layout.js (530 строк)
+
+Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `curLayer` | 32 | — | The record of the current layer (S.cur), or the first layer, or null when the project has no layers |
+| `renderLayerChip` | 37 | — | Paints the «Слои» chip: colour, eye, lock and name of the current layer |
+| `uiHooks.layerChip` | 57 | — | → renderLayerChip |
+| `layerChipToggle` | 60 | — | The eye or the lock of the layer chip: switches the visibility / the lock of the current layer |
+| `layerChipPick` | 68 | — | Makes the layer with this name the current one (the chip's list); returns true when it exists |
+| `checksChipText` | 76 | — | Text of the «Проверки» chip: the count of errors and warnings |
+| `fbarState` | 84 | — | Which controls of the panel over the field work in the given view: layers always; «Показать всё» in the plan too; walls cut, ceiling and di… |
+| `fitInsets` | 93 | — | Space of the plan canvas taken by the panels floating over it (the panel over the field on top, the dock below, the right panel on a deskto… |
+| `uiHooks.fitInsets` | 110 | — | → fitInsets |
+| `placeUnder` | 114 | — | Places a floating element under (or above) its anchor, aligned to the anchor's left or right edge, with scroll when it does not fit the win… |
+| `closeDropdowns` | 118 | — | Closes every drop-down of the frame (items menu, checks, layers) |
+| `uiHooks.closeDropdowns` | 128 | — | → closeDropdowns |
+| `popMenu` | 134 | — | Opens a drop-down list under the anchor |
+| `popPanel` | 162 | — | Opens a panel (checks or layers) under the anchor; a second press closes it |
+| `openIssuesPop` | 175 | — | Opens the checks list under its chip (also from «Сервис → Проверки проекта») |
+| `uiHooks.openDropdown` | 183 | — |  |
+| `openLayersPop` | 185 | — | Opens the full list of layers and categories under the layer chip |
+| `catalogMoreItems` | 195 | — | Items of the «⋮» menu of the catalogue chip: catalogues, the converter, own models |
+| `stageMoreItems` | 211 | — | Items of the «⋮» menu of the stage chip: demolition and installation plans, dimension style, annotation scale |
+| `modesMoreItems` | 238 | — | Items of the «⋮» menu of the modes chip: all sections on the plan, phase display |
+| `layerListItems` | 251 | — | Items of the layer list under the chip: every layer, the current one ticked |
+| `dockMoreItems` | 255 | — | Items of the «⋮» menu of the bottom panel: collapse or expand it, history size, the mode strip |
+| `tabItems` | 266 | — | Items of the sheet list of the collapsed bottom panel: the tabs «Модель» and the sheets, the open one ticked |
+| `formNow` | 274 | — | The form of the device now: phone, tablet or desk (from <html data-form>) |
+| `setDock` | 278 | — | Collapses or expands the bottom dock; the choice is kept per device form |
+| `dockDefault` | 295 | — | Sets the bottom panel to the state stored for the current form (collapsed by default on a tablet and a phone) |
+| `typeInCmd` | 303 | — | Opens the command line of the collapsed bottom panel and gives it the keyboard focus |
+| `toggleHist` | 310 | — | Switches the command history between the short and the tall view |
+| `toggleStrip` | 315 | — | Shows or hides the mode strip at the bottom edge and remembers the choice |
+| `syncDockCur` | 323 | — | Writes the name of the open sheet tab into the collapsed bottom panel |
+| `syncFbar` | 331 | — | Greys the controls of the panel over the field that do not apply to the current view |
+| `placeV3Menus` | 355 | — | Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet) |
+| `buildPhoneViews` | 370 | — | Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden |
+| `syncSideTog` | 398 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
+| `initLayout` | 410 | в | Wires the frame to the page |
+
+### src/ui/menubar.js (728 строк)
+
+Menu bar and small dialogs
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `run` | 46 | э | (plumbing 1, view3d 1) |
+| `clickId` | 50 | — |  |
+| `drawModeItems` | 55 | — | «Настройки → Черчение»: the toggles of the mode strip (grid, step, ortho, angles, snap, tracking, …) as menu items |
+| `MENUS` | 74 | в |  |
+| `insertMenu` | 382 | — |  |
+| `fileAct` | 423 | — |  |
+| `menubarState` | 428 | в | Mutable state of this module that other modules read or change |
+| `renderMbar` | 431 | в |  |
+| `isPhoneForm` | 441 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
+| `mbarFit` | 447 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
+| `mbarMore` | 466 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
+| `openMenu` | 487 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
+| `closeMenu` | 512 | — |  |
+| `miniDlg` | 520 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
+| `openUI` | 523 | — |  |
+| `openHelp` | 637 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
+| `openAbout` | 659 | — |  |
+| `initMenubar` | 672 | в | Wires this module to the page (DOM events, initial UI state) |
+
+### src/ui/mep-dialog.js (340 строк)
+
+Engineering dialog (groups, panel, collector)
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `mepWindow` | 58 | — | Builds the «Инженерные системы» window once, on the first call (the frame code loads after the start-up code): one row of tabs, the body is… |
+| `openMEP` | 76 | э | Opens the engineering window on the tab `t` (the last tab when omitted) (commands 1, plumbing 1) |
+| `groupStats` | 82 | э | (electrical 1, views 1) |
+| `groupCheck` | 103 | — |  |
+| `renderMEP` | 119 | э | Redraws the active tab of the engineering window (electrical 1, plumbing 1) |
+| `defineTools: panel` | 313 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
+| `defineTools: coll` | 324 | — |  |
+| `initMepDialog` | 337 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
+
+### src/ui/object-dialog.js (555 строк)
+
+Object settings dialog: form + 3D / exploded preview
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `OD` | 44 | в |  |
+| `odSupports` | 55 | в |  |
+| `odViews` | 58 | — |  |
+| `odWindow` | 87 | — | The object settings window on the common frame (openWindow), built on the first opening: sections list on the left, the form in the middle,… |
+| `openObj` | 123 | э | Opens the object settings window for element e (electrical 1, hvac 1) |
+| `odInit` | 132 | — |  |
+| `odAxisDefault` | 161 | — |  |
+| `odBuildObj` | 179 | — |  |
+| `odExplode` | 206 | — |  |
+| `odRefresh` | 254 | в |  |
+| `odFit` | 304 | — |  |
+| `odRender` | 324 | — |  |
+| `odFormHtml` | 339 | — |  |
+| `odBindForm` | 362 | — |  |
+| `odBarHtml` | 379 | — |  |
+| `odBindBar` | 395 | — |  |
+| `od2d` | 424 | — |  |
+| `bindXA` | 515 | в |  |
+| `labelsApart` | 538 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
+| `odAxis` | 553 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
+
+### src/ui/palette.js (319 строк)
+
+The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all)
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `H2` | 159 | — |  |
+| `lab` | 164 | — | CIE Lab of an sRGB hex (D65) |
+| `dE` | 175 | — |  |
+| `palInfo` | 178 | в | The palette entry of a colour: exact match → {kind, ...}; otherwise the nearest RAL with exact:false |
+| `palLabel` | 200 | в | «RAL 9016 Транспортный белый · NCS S 0500-N» — or the metal name; «≈» when the colour is not from the palette |
+| `palClose` | 210 | — |  |
+| `palSet` | 215 | — |  |
+| `palOpen` | 220 | — |  |
+| `initPalette` | 279 | в | Wires the palette to every colour field of the page |
+| `palUsed` | 304 | в | Colours used in the project: hex → [elements]; scans the element, its cfg and their nested objects |
+
+### src/ui/pointer.js (515 строк)
+
+Pointer input on the plan: pan, zoom, pinch, selection, grips
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `evPos` | 57 | — |  |
+| `updateCursor` | 61 | э | (view2d 1) |
+| `up` | 78 | — |  |
+| `touchCancel` | 128 | — |  |
+| `touchDown` | 133 | — |  |
+| `touchMove` | 179 | — |  |
+| `touchUp` | 211 | — | Returns true when the touch is fully handled here |
+| `initPointer` | 257 | в | Wires this module to the page (DOM events, initial UI state) |
+| `primaryDown` | 332 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
+| `initPointerRest` | 390 | — |  |
+
+### src/ui/profiles-dialog.js (539 строк)
+
+Profiles dialog
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `prMapGeo` | 33 | — | Applies a point transform to the drawing lines and arc centers of a profile |
+| `prLines` | 44 | — | The lines of a section: those of the DXF, or the outline when the profile has none |
+| `prSnapSet` | 48 | — | Snap candidates of a profile (cached by its geometry): [{k, q}] and the straight pieces for «on the line» |
+| `prSnap` | 112 | — | The snap under the cursor (screen px): points first, then the nearest point on a line |
+| `prMark` | 149 | — | Snap marker in the usual CAD shapes |
+| `prUsage` | 188 | — |  |
+| `openProfiles` | 191 | э | Opens the section profiles window (built on the first call, not at start) and selects the profile `id` (commands 1) |
+| `prWindow` | 198 | — | Builds the profiles window once: the DXF import button in the header, the list of profiles on the left, the editor of the chosen one in the… |
+| `renderProfiles` | 228 | — |  |
+| `drawProfile` | 394 | — |  |
+| `initProfilesDialog` | 502 | в | Wires the DXF file input (the window itself is built on the first opening) |
+| `uiHooks.openProfiles` | 539 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
+
+### src/ui/properties.js (728 строк)
+
+Properties panel of the selection
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `devDialogPanel` | 84 | э | Form of a device in the object dialog (XT.dev.dialogPanel): the fields, the block of mechanisms, the light options, the panel of its kind (electrical 1) |
+| `fieldsFor` | 92 | в |  |
+| `fieldGet` | 96 | — |  |
+| `fieldSet` | 163 | в |  |
+| `titleSelects` | 410 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
+| `propRow` | 417 | в |  |
+| `finRow` | 431 | — |  |
+| `updateProps` | 442 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
+| `toCatalog` | 686 | — |  |
+
+### src/ui/responsive.js (364 строк)
+
+Phones, tablets and laptops with a touchpad
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `respDetect` | 31 | — | Phone / tablet / desktop from the size and the pointer |
+| `wheelIsPad` | 54 | э | Is this wheel event a touchpad (two fingers) and not a mouse wheel? (view3d 1) |
+| `pad3` | 73 | э | Two fingers on a touchpad in 3D: orbit around the target (Shift — pan) (view3d 1) |
+| `initResponsive` | 106 | в | Wires the layout to the device |
+| `labelTables` | 328 | — | Phone: the cells of dialog tables get the names of their columns (data-l), so a table can be shown as cards — one card per row, «Автомат: C… |
+| `watchTables` | 339 | — |  |
+| `wheelModeMenu` | 353 | в | «Настройки» menu: wheel behaviour |
+
+### src/ui/screen-hide.js (140 строк)
+
+On-screen visibility of single objects: «Скрыть выделенное», «Скрыть остальное», «Скрыть всё», «Вернуть всё» and «Показать выделенное» (zoom to the selection)…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `hideRefresh` | 20 | — | Shows what the buttons changed: selection without hidden objects, plan, 3D, plaque |
+| `hideBadge` | 30 | — | Updates the plaque over the field: counts of hidden and faded objects; hidden when there are none |
+| `hideSelected` | 41 | — | «Скрыть выделенное»: the selected objects (and the openings in them) are neither drawn nor picked |
+| `hideOthers` | 49 | — | «Скрыть всё, кроме выделенного»: the rest is faded and cannot be picked; the selection stays as it is |
+| `hideEverything` | 57 | — | «Скрыть всё»: every model object of the level is hidden, the field is empty |
+| `hideRestore` | 63 | — | «Вернуть всё»: everything hidden or faded by these buttons is shown as it was |
+| `showSelected` | 71 | — | «Показать выделенное»: the plan and the 3D camera are fitted to the selection (on a sheet only inside an active view window: the selection… |
+| `instant` | 82 | — | Command that runs fn at once and starts nothing to wait for |
+| `defineTools: hidesel` | 91 | — | Скрыть выделенное: объекты не рисуются и не выбираются, только на экране (в листы, печать и экспорт не попадает) |
+| `defineTools: hideoth` | 98 | — | Скрыть всё, кроме выделенного: остальное тусклое и не выбирается, выделенное как есть |
+| `defineTools: hideall` | 104 | — | Скрыть всё: поле пустое, только на экране |
+| `defineTools: hideoff` | 110 | — | Вернуть всё: снять скрытие и приглушение, сделанные кнопками видимости |
+| `defineTools: zoomsel` | 116 | — | Показать выделенное: масштаб и центр по выбранному объекту или группе; в 3D камера нацеливается на него |
+| `initScreenHide` | 126 | в | Plaque «Скрыто: N» over the field; a click returns everything |
+| `afterChange(order 60) в initScreenHide` | 136 | — |  |
+
+### src/ui/rot-widget.js (148 строк)
+
+Corner widget of the screen rotation: a compact plaque in the bottom-right corner of the plan field (and of the active viewport window of a sheet) with the com…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `rwSvg` | 18 | — | Wraps SVG path markup into a 20×20 stroke icon (returns the markup string) |
+| `rwWanted` | 35 | — | True when the widget belongs to the current view: a plan (alone or beside 3D), or an active viewport window of a sheet |
+| `rwAvoidDock` | 41 | — | Moves the widget above the bottom dock when both would share the corner (a narrow field or an open right panel) |
+| `rwUpdate` | 51 | — | Redraws the widget from the current angle and view; cheap, runs on a timer and after clicks |
+| `rwApply` | 75 | — | Turns the screen to an absolute angle (degrees) and refreshes |
+| `rwEditValue` | 81 | — | Replaces the angle text by an input; Enter applies, Esc or leaving cancels |
+| `initRotWidget` | 110 | в | Builds the widget once and starts its refresh |
+
+### src/ui/screen-rotate.js (128 строк)
+
+Screen rotation of the 2D plan: the command ПОВОРОТЭКРАНА (angle by number, [Линия] — a wall or a line becomes horizontal, [+90], [−90], [Сброс]), the item of…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `degOf` | 18 | в | Angle in degrees in (−180, 180] |
+| `curAngle` | 25 | в | The angle (rad) of the screen, or of the active viewport window of a sheet: the command acts on the window there |
+| `setScreenAngle` | 33 | в | Sets the screen angle (degrees, counter-clockwise: how far the model is turned on the screen) and reports it |
+| `lineDirAt` | 47 | — | The direction (rad, in (−π/2, π/2]) of the straight piece of the element nearest to the point p, or null when the element has none |
+| `startRotLine` | 66 | в | Starts ПОВОРОТЭКРАНА already in the [Линия] step (the «по линии» button of the corner widget) |
+| `mkRotScreen` | 71 | — | Command ПОВОРОТЭКРАНА: an angle, or [Линия] (a click on a wall or a line makes it horizontal), [+90], [−90], [Сброс] |
+| `defineTools: rotscr` | 114 | — | Повернуть экран: на сколько градусов повернут план на экране (модель, чертёж и печать не меняются); [Линия] — стена или линия станет горизо… |
+| `initScreenRotate` | 128 | в | Anchor for app/boot.js: the command is registered when the module loads, before the «Сцена» tile is built |
+
+### src/ui/short-labels.js (282 строк)
+
+Short labels for the interface
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `SHORT` | 9 | в | Full text → short label |
+| `shortOf` | 203 | — |  |
+| `apply` | 211 | — |  |
+| `scan` | 240 | — |  |
+| `initShortLabels` | 247 | в | Watches the page and shortens labels as panels are rebuilt |
+
+### src/ui/side-panel.js (501 строк)
+
+Side panel: tools of the workspace, help, issues
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `renderTools` | 49 | в |  |
+| `formOf` | 130 | — | Device form from <html data-form> (desk when not set) |
+| `sideW` | 135 | — | Sets the width of the right panel (px); a width of 0 or less closes the panel |
+| `setSideOpen` | 149 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
+| `initSide` | 160 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
+| `renderWS` | 206 | э | (drafting 1, view3d 1) |
+| `renderHelp` | 423 | в |  |
+| `selectAndShow` | 431 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
+| `showTab` | 446 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
+| `renderIssues` | 458 | э | (checks 1) |
+| `afterChange(order 20)` | 490 | — |  |
+
+### src/ui/skins-panel.js (375 строк)
+
+«Свои модели изделий»: the list of factory parts whose graphics can be replaced by a catalogue model (slots of core/skins.js), the assignment of a model to a p…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `skMixSlots` | 40 | — | Mixer models come from the sanitary library of the project and the browser: declared when the project is there |
+| `skinSlotsInit` | 69 | в | Declares the slots of every module that can draw a user model |
+| `skEnsure` | 163 | — | Builds the «Свои модели изделий» window once (hidden): the list of parts on the left, the seating of the chosen part in the main pane |
+| `openSkins` | 188 | в | Opens the dialog; slot — the part to show, asset — a catalogue model to offer for it |
+| `skList` | 198 | — |  |
+| `skNum` | 224 | — |  |
+| `skBody` | 225 | — |  |
+| `skRedraw` | 281 | — |  |
+| `skAssign` | 292 | — |  |
+| `skClick` | 304 | — |  |
+| `skChange` | 329 | — |  |
+| `initSkins` | 347 | в |  |
+| `skinsCount` | 365 | — | How many parts use their own models now (for the catalogue card) |
+| `defineTools: skins` | 368 | — | Свои модели изделий: своя графика розеток, рамок, смесителей, деталей коллектора, ручек и петель |
+
+### src/ui/solid-editor.js (1937 строк)
+
+Editor of solid bodies («Тело»), modelled on SketchUp: - draw on any face (or on the floor / a wall around the body): rectangle, line (polygon), circle; - Push…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `sm4mul` | 52 | — |  |
+| `sm4persp` | 58 | — |  |
+| `sm4ortho` | 62 | — |  |
+| `sm4look` | 65 | — |  |
+| `sm4inv` | 88 | — |  |
+| `hexRGB` | 206 | — |  |
+| `openSolidEditor` | 262 | э | (commands 1) |
+| `solCur` | 280 | — |  |
+| `buildDialog` | 286 | — | Builds the solid editor window on the common frame: views are the tabs, tools on the left, the stage with its toolbar, the side panel on th… |
+| `solSetTool` | 348 | — |  |
+| `solSetView` | 356 | — |  |
+| `fitCamera` | 364 | — |  |
+| `solResize` | 379 | — |  |
+| `eyeOf` | 394 | — |  |
+| `updMatrices` | 401 | — |  |
+| `sproj` | 413 | — | World → screen px (x, y, depth) |
+| `rayAt` | 422 | — | Screen px → ray { o, d } |
+| `contextPolys` | 439 | — |  |
+| `buildScene` | 477 | — |  |
+| `outlineSegs` | 513 | — | Outline of coplanar convex fragments (2D): the parts of fragment edges that are not shared with another fragment |
+| `faceName` | 558 | — | Readable name of a face: side by its normal + the history element it came from |
+| `solRenderAll` | 577 | — |  |
+| `renderGL` | 598 | — |  |
+| `layoutSegs` | 719 | — | Grid lines of a face layout clipped to the face polygons, in world coordinates (lifted 0.6 mm off the face) |
+| `clipSeg` | 743 | — | Cyrus–Beck: segment a–b clipped by a convex polygon (any orientation) |
+| `ovCtx` | 774 | — |  |
+| `renderOverlay` | 782 | — |  |
+| `sk3` | 880 | — |  |
+| `drawDim3` | 881 | — |  |
+| `hitPoly` | 923 | — | Ray vs convex polygon |
+| `pickFace` | 943 | — | Nearest face under the cursor: body face, context wall or floor |
+| `snapAt` | 959 | — | Inference points near the cursor (vertices, midpoints, on-edge) |
+| `onPlane` | 1002 | — | Point on a plane frame under the cursor |
+| `to2` | 1009 | — |  |
+| `r5` | 1013 | — |  |
+| `updateHover` | 1015 | — | Hover state: face, snapped point, axis lock relative to the draft origin |
+| `frameForFace` | 1057 | — | Frame of the face under the cursor for drawing: u horizontal, v up (or x / y on horizontal faces) |
+| `solOnWheel` | 1065 | — |  |
+| `solOnDown` | 1081 | — |  |
+| `solOnUp` | 1096 | — |  |
+| `solOnMove` | 1099 | — |  |
+| `solOnKey` | 1136 | — |  |
+| `cancelDraft` | 1154 | — |  |
+| `solHint` | 1158 | — |  |
+| `solClick` | 1165 | — |  |
+| `removeFeature` | 1256 | — |  |
+| `inside2` | 1267 | — |  |
+| `drawClick` | 1277 | — | drawing tools: rectangle, line (polygon), circle — sketches on a plane |
+| `rectPts` | 1304 | — |  |
+| `circPts` | 1305 | — |  |
+| `finishSketch` | 1310 | — |  |
+| `updateDraft` | 1324 | — |  |
+| `pushClick` | 1384 | — | push / pull and inserts |
+| `commitPush` | 1415 | — |  |
+| `faceLoops` | 1437 | — | Boundary loops of a face (merged convex fragments): outer loop and holes, in world coordinates |
+| `simplify` | 1476 | — |  |
+| `applyVCB` | 1488 | — | measurements box |
+| `solRenderSide` | 1516 | — |  |
+| `unfoldLayout` | 1618 | — | Faces laid out on a sheet: visible faces first (walls of the body), each with its 2D outline and offset |
+| `renderUnfold` | 1645 | — |  |
+| `drawDim2` | 1790 | — |  |
+| `unfoldClick` | 1820 | — | Unfold: dimension tool (snap to outline vertices, layout corners and points) |
+| `exportSVG` | 1862 | — |  |
+| `initSolidEditor` | 1907 | в | Wires double solClick on a body in the plan and the «Открыть редактор» buttons |
+| `solidPushFace` | 1914 | в | Test hooks (no DOM): apply a push/pull on a face of a body programmatically |
+| `solidPushRect` | 1926 | в | Test hook: a rectangle sketch on a face (centre cu, cv in the face frame, size w × h) pushed by d |
+| `solidEditorState` | 1937 | в |  |
+
+### src/ui/spec-catalog.js (38 строк)
+
+Specification section «Мебель и оборудование из каталога»: the catalog instances (type inst) with article and price; docs/spec.js sorts the rows by layer and t…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `specSection('catalog')` | 11 | — | порядок 10000, «Мебель и оборудование из каталога» |
+
+### src/ui/spec-colors.js (61 строк)
+
+Specification section «Цвета и покрытия (RAL Classic / NCS)»: the colours of the elements (RAL Classic and NCS for paint colours, the name for metals), summed…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `specSection('colors')` | 10 | — | порядок 9000, «Цвета и покрытия (RAL Classic / NCS)» |
+
+### src/ui/theme.js (307 строк)
+
+UI settings and themes
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `UI_DEF` | 13 | в | menu bar (Файл / Правка / Вид / Вставка / Сервис / Настройки / Справка) interface settings (theme, drawing background, grid, accent, icons,… |
+| `themeState` | 25 | э | Mutable state of this module that other modules read or change (building 2, drafting 1, electrical 1, view2d 1, view3d 1) |
+| `THEMES` | 39 | в |  |
+| `ICONS` | 164 | в |  |
+| `lumOf` | 170 | — |  |
+| `contrastOf` | 176 | — | Contrast ratio of two #rrggbb colours (WCAG) |
+| `accentText` | 185 | — | Accent for text on the surfaces of the frame: the accent mixed with black (light themes) or white (dark ones) until it has 4.8:1 on every s… |
+| `CANV_LIGHT` | 205 | э | (finishes 1) |
+| `paperColors` | 207 | э | Paper colours for sheets: dark ink on white; returns a restore function (io 1, views 1) |
+| `applyUI` | 223 | в |  |
+| `saveUI` | 279 | э | (building 1, view3d 1) |
+| `inkC` | 287 | э | (io 1, view2d 1) |
+
+### src/ui/tool-groups.js (225 строк)
+
+Split-button tool groups and repeat of the last tool
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `GRP` | 14 | э | split-button tool groups (AutoCAD-style flyouts) + repeat of the last tool with its settings (commands 1) |
+| `GRPL` | 64 | в |  |
+| `grpLabel` | 80 | — |  |
+| `grpItems` | 86 | — |  |
+| `grpCur` | 91 | — |  |
+| `grpOf` | 95 | — |  |
+| `grpPaint` | 102 | — |  |
+| `grpSet` | 112 | — |  |
+| `grpNote` | 121 | — |  |
+| `grpMenu` | 131 | — |  |
+| `grpBtn` | 157 | в |  |
+| `LASTRUN` | 201 | в | repeat the last tool with the same settings (Space / Enter on an empty command line) |
+| `noteRun` | 215 | э | (commands 1) |
+
+### src/ui/toolbar.js (357 строк)
+
+Toolbar: icons, buttons, snap popup
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `TOOL_SVG` | 33 | э | UI: tools, status, menus (commands 1) |
+| `TOOLS` | 64 | в |  |
+| `tb` | 96 | в |  |
+| `syncTools` | 97 | э | (commands 1) |
+| `syncModes` | 112 | в |  |
+| `renderOsPop` | 137 | — |  |
+| `hideMenus` | 148 | э | (building 2, electrical 1, hvac 1, plumbing 1) |
+| `placePop` | 171 | э | Shows a floating list at the point (x, y), moved and limited so that it stays inside the window (uikit/popfit.js) (building 2, electrical 1, hvac 1, plumbing 1) |
+| `showSnapMenu` | 174 | в |  |
+| `newProject` | 186 | — | «Новый чертёж»: the empty document (emptyDocument, as at a start without the example) in one undo step; leaves a sheet for the model plan |
+| `initToolbar` | 201 | в | Wires this module to the page (DOM events, initial UI state) |
+
+### src/ui/recovery-ui.js (93 строк)
+
+Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `choose` | 13 | — | Asks a question in a window; resolves with the `v` of the pressed button (`dflt` when the window is closed) |
+| `downloadProjectCopy` | 34 | — | Saves the text of a project to a file without leaving the page (a copy before the project is replaced) |
+| `crashRecoveryScreen` | 54 | в | The previous start did not reach the first frame: 'open' the last project or start 'empty' (the last project is saved to a copy file first) |
+| `initRecovery` | 69 | в | Wires the hooks of the model: the question about a second tab and the mark of a failed autosave |
+| `uiHooks.tabConflict в initRecovery` | 70 | — |  |
+| `uiHooks.saveStatus в initRecovery` | 86 | — |  |
+
+### src/ui/vault-ui.js (237 строк)
+
+The windows of the vault (core/vault.js): the password question at start, the password of an encrypted file, «Защита паролем» — set, change or remove the proje…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `vuCss` | 33 | — |  |
+| `vuResave` | 41 | — | Writes everything stored again with the current key |
+| `vaultUpgrade` | 49 | в | After the start: a password storage of an earlier version is re-encrypted with the current PBKDF2 count (SEC-17) |
+| `vaultLockNow` | 60 | — | «Заблокировать»: writes the project, forgets the keys in memory and covers the program until the password is entered |
+| `vaultLockScreen` | 73 | в | The question at start; resolves when the storage is open (or wiped by the user) |
+| `vaultAsk` | 109 | э | Asks the password of an encrypted file: a string, or null when cancelled (io 1) |
+| `vuBody` | 144 | — |  |
+| `vuFoot` | 161 | — | Footer buttons of the «Защита паролем» window: set / change the password and, when one is set, remove it |
+| `openVault` | 175 | в | Opens the «Защита паролем» window: the state of the password and the buttons to set, change or remove it |
+| `defineTools: vaultlock` | 225 | — | Заблокировать: забыть ключ в памяти до ввода пароля проекта |
+| `defineTools: vault` | 231 | — | Защита паролем: шифрование проекта в браузере и файлов «.kontur» |
+
+### src/ui/wall-types-dialog.js (776 строк)
+
+Wall types dialog
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `wtUsage` | 44 | — |  |
+| `sheetOpts` | 45 | — |  |
+| `openWT` | 51 | э | Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `i… (building 1, commands 1) |
+| `renderWT` | 57 | — |  |
+| `wtEditor` | 86 | в |  |
+| `drawSection` | 336 | — |  |
+| `wtWindow` | 422 | — | Builds the wall types window once: three creation buttons in the header, the list of types on the left, the editor of the chosen type in th… |
+| `wtNewKnauf` | 447 | — | Adds a Knauf partition type (С112) and selects it |
+| `wtNewCustom` | 465 | — | Adds an empty custom wall (constructor) type and selects it |
+| `wtNewLayers` | 479 | — | Adds a layered wall type (plaster, aerated concrete, plaster) and selects it |
+| `opt` | 499 | — |  |
+| `ctLayerColor` | 503 | — |  |
+| `ctEditorHTML` | 510 | — |  |
+| `ctConsHTML` | 628 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
+| `ctBind` | 659 | — |  |
+
+### src/ui/workspaces.js (508 строк)
+
+Workspaces (which tools are shown), tooltips, help texts, flyouts
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `TT` | 17 | э | (drafting 2, commands 1) |
+| `WSDEF` | 26 | в | Workspaces |
+| `WS` | 135 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
+| `TLBL` | 142 | в | Short names of the toolbar buttons (shown next to the icons) |
+| `HELP` | 290 | в |  |
+| `CMDHELP` | 304 | э | (commands 1) |
+| `curWS` | 384 | э | (views 1) |
+| `setWS` | 390 | э | (electrical 1, hvac 1, views 1) |
+| `wsApply` | 405 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
+| `uiHooks.entAdded` | 415 | — |  |
+| `initWsView` | 421 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
+| `toolBtn` | 436 | в |  |
+| `FLY` | 458 | э | (commands 1) |
+| `flyMenu` | 473 | — |  |
+| `defineTools: finish` | 494 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
+| `defineTools: joinwalls` | 498 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
+| `defineTools: pline` | 502 | — | Полилиния: отрезки, дуги, скругление |
+| `defineTools: arc` | 505 | — | Дуга (варианты построения) |

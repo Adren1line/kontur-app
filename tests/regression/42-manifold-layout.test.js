@@ -1,0 +1,6 @@
+setTimeout(()=>{try{const w=S.ents.find(w=>w.type==='wall');const wi=wallInfo(w);const pl=placeOnWall(add(w.a,mul(wi.u,1600)),'wall');const out={};
+ for(const[t,p]of[['ufh','flow'],['ufh','bal'],['ufh','basic'],['ufh','smart'],['heat','basic'],['heat','tv'],['heat','smart'],['water','basic'],['water','flag'],['water','leak']]){const e=addEnt({type:'fix',kind:'manifold',p:pl.p,rot:pl.rot,host:pl.host,z:0,cfg:mfDefault(t,'plumber'),layer:ensureLayer('Сантехника')});
+  const n0=S.ents.filter(d=>d.type==='dev').length;mfApplyPreset(e,p);const n1=S.ents.filter(d=>d.type==='dev').length;const mb=MB();FIXK.manifold.build(mb,e);out[t+'_'+p]=mb.meshes().map(m=>({pos:Array.from(m.pos),color:m.color,op:m.op}));
+  const P=mfPower(e);console.log(t,p,'| out0',e.cfg.lines.map(L=>L.outs[0].chain.map(k=>k.k+(k.servo?'*':'')).join('+')).join(' / '),'| ctrl',e.cfg.ctrl.k,'| W',P.W,'| sockets added',n1-n0,'| clash',mfClash(e).length,'| items',mfItems(e).filter(x=>/привод|Контроллер|Модуль|Коммут|Датчик|Трансф/.test(x[0])).map(x=>x.join('×')).join('; '));
+  FIXK.manifold.panel(e);FIXK.manifold.info(e);S.ents.splice(S.ents.indexOf(e),1)}
+ require('fs').writeFileSync('mf3_mesh.json',JSON.stringify(out));const v=validate();console.log('ALL OK')}catch(err){console.log('ERR',err.stack)}},80);

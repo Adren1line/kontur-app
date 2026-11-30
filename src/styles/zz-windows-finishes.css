@@ -1,0 +1,613 @@
+/* ===== Windows of the group «Отделка и стены» on the common frame (uikit/window.js): wall types (#wtdlg), section profiles (#prdlg),
+   molding layout (#mledlg), tile layout (#lvdlg), glass drawing (#gvdlg), the finishing brush (#finpop, a floating panel).
+   Colours — only theme variables; dark canvases and 3D previews — --scene. Paper drawings (the layout scheme, the cut tiles, the glass sheet,
+   the molding elevation) stay black on white. The rules of the layout and glass pages (.lv*, .gv*) are also copied into the print document
+   (paperCss), so they carry no window selectors. Loaded after zz-window.css. ===== */
+
+/* ---- 03 wall types and 09 section profiles: list | editor ---- */
+html .modal.win > .wtwin.win-dlg,
+html .modal.win > .prwin.win-dlg {
+  height: min(820px, 100%);
+}
+.wtwin .win-cols > .win-left {
+  width: 300px;
+}
+.prwin .win-cols > .win-left {
+  width: 280px;
+}
+.wtwin .win-cols > .win-main,
+.prwin .win-cols > .win-main {
+  padding: 0;
+  min-width: 0;
+}
+#wtlist,
+#prlist {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+#wtlist .grp,
+#prlist .grp {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 10px 8px 4px;
+  font-weight: 600;
+}
+#wtlist button,
+#prlist button {
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+#wtlist button span:first-child,
+#prlist button span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#wtlist button:hover,
+#wtlist button.on,
+#prlist button:hover,
+#prlist button.on {
+  background: var(--panel2);
+  color: var(--fg);
+}
+#wted,
+#preditor {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+#preditor {
+  gap: 12px;
+}
+.wtwin .sect canvas,
+#prc {
+  background: var(--scene);
+}
+@media (max-width: 760px) {
+  .wtwin .win-cols > .win-left,
+  .prwin .win-cols > .win-left {
+    width: auto;
+  }
+  #wted,
+  #preditor {
+    padding: 12px;
+  }
+  #prc {
+    height: 260px;
+  }
+}
+
+/* ---- 18 molding layout: toolbar, drawing, right pane ---- */
+html .modal.win > .mlewin.win-dlg {
+  height: min(860px, 100%);
+}
+.mlewin .win-cols > .win-main {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+.mle-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.mle-bar .seg {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.mle-view {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #e4e1da;
+}
+.mle-view svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+}
+.mle-tip {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  right: 12px;
+  font-size: 12px;
+  color: #4a4f55;
+  pointer-events: none;
+}
+.mle-side {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 12px 14px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.mle-side h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.mle-side section {
+  display: grid;
+  gap: 8px;
+}
+.mle-side input,
+.mle-side select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.mle-side label {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.mle-side .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+.mle-side label.chk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (max-width: 760px) {
+  .mlewin .win-cols > .win-main {
+    overflow: visible;
+  }
+  .mle-view {
+    flex: none;
+    height: min(56vh, 420px);
+  }
+  .mlewin .win-cols > .win-right {
+    max-height: none;
+  }
+}
+
+/* ---- 19 tile layout: themed surround, paper drawings ---- */
+.lvwin .win-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.lv-bar {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.lv-bar .seg {
+  display: inline-flex;
+  max-width: 100%;
+}
+.lvbody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  overflow: auto;
+  color: var(--fg);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.lvh4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.lvtop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+}
+.lvst dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 10px;
+  margin: 0;
+  font-size: 12px;
+}
+.lvst dt {
+  color: var(--muted);
+}
+.lvst dd {
+  margin: 0;
+}
+.lvbody .bad {
+  color: var(--danger);
+}
+.lvtbl {
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.lvtbl th,
+.lvtbl td {
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  text-align: left;
+}
+.lvtbl tr.hl td {
+  background: color-mix(in srgb, var(--warn) 28%, transparent);
+}
+.lvleg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.lvleg i {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border: 1px solid #999;
+}
+.lvleg .full {
+  background: #e8e4dc;
+}
+.lvleg .cut {
+  background: #e8e4dc;
+  border-color: #c77d1a;
+}
+.lvleg .mit {
+  border: 0;
+  border-top: 3px dashed #c0392b;
+  height: 0;
+}
+.lvleg .slope {
+  border: 0;
+  border-top: 2px dashed #2563eb;
+  height: 0;
+}
+.lvleg .org {
+  border-radius: 50%;
+  border: 2px solid #e11d48;
+}
+.lvcards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lvbig {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+.lvct {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+/* paper: the sheets of the drawings stay black on white in every theme */
+.lvscroll {
+  overflow: auto;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 6px;
+  background: #fff;
+  color: #1b1d20;
+}
+.lvcard {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 6px;
+  background: #fafafa;
+  color: #1b1d20;
+  font-size: 11px;
+}
+.lvcard .hint {
+  color: #555;
+}
+.lvcard.full {
+  min-width: 150px;
+}
+.lvcard.hl {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px #f59e0b55;
+  background: #fffbeb;
+}
+.lvsvg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  font-family: system-ui, sans-serif;
+}
+.lvp.cut {
+  stroke: #c77d1a;
+  stroke-width: 0.9;
+  cursor: pointer;
+}
+.lvp.full {
+  stroke: none;
+}
+.lvp.slope {
+  stroke: #2563eb;
+}
+.lvp.hlsh {
+  fill: #fde68a !important;
+}
+.lvp.hl {
+  fill: #f59e0b !important;
+  stroke: #7c2d12;
+  stroke-width: 2;
+}
+.lvno {
+  fill: #1b1d20;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: all;
+}
+.lvno.hl {
+  fill: #7c2d12;
+}
+.lvsz {
+  fill: #555;
+  pointer-events: none;
+}
+.lvdim line {
+  stroke: #333;
+  stroke-width: 0.8;
+}
+.lvdim text {
+  font-size: 11px;
+  fill: #333;
+}
+.lvsch.picking {
+  cursor: crosshair;
+}
+@media (max-width: 760px) {
+  .lvtop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lvbody {
+    padding: 10px;
+  }
+  .lvtbl {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* ---- 20 glass drawing: the whole page is a sheet for printing ---- */
+.gvwin .win-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gvbody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  overflow: auto;
+  background: #fff;
+  color: #1b1d20;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.gvbody h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #555;
+}
+.gvbody .hint {
+  color: #555;
+}
+.gvtop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.gvbody dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 10px;
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+.gvbody dt {
+  color: #666;
+}
+.gvbody dd {
+  margin: 0;
+}
+.gvsvg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  font-family: system-ui, sans-serif;
+}
+.gvdim line {
+  stroke: #333;
+  stroke-width: 0.8;
+}
+.gvdim text {
+  font-size: 10.5px;
+  fill: #333;
+}
+.gvcards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gvcard {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px;
+  background: #fafafa;
+  font-size: 11px;
+}
+.gvcard.film {
+  border-color: #e5a3a3;
+  background: #fff6f6;
+}
+.gvct {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.gvtbl {
+  border-collapse: collapse;
+  font-size: 11.5px;
+  width: 100%;
+}
+.gvtbl td {
+  border: 1px solid #ddd;
+  padding: 3px 8px;
+}
+.gvrules,
+.gviss {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.gviss .bad,
+.gvbody .bad {
+  color: #c0392b;
+}
+.gviss .warn {
+  color: #b26b00;
+}
+.gviss .info {
+  color: #555;
+}
+.gviss .ok {
+  color: #2e7d32;
+}
+@media (max-width: 760px) {
+  .gvtop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gvbody {
+    padding: 10px;
+  }
+}
+
+/* ---- 37 finishing brush: a floating panel (a bottom sheet on a phone) ---- */
+@media (min-width: 761px) {
+  #finpop.win-float {
+    left: 76px;
+    right: auto;
+    top: 112px;
+  }
+}
+.finwin .win-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+}
+.finwin .fp-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.finwin .fp-row select {
+  flex: 1;
+  min-width: 0;
+}
+.finwin .fp-row label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex: 1;
+}
+.finwin .fp-row input[type='number'] {
+  width: 70px;
+}
+.finwin .hint {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.finwin .win-head h3 {
+  font-size: 13px;
+}
+
+/* ---- the zones of a wall in the properties panel (finishing) ---- */
+.props > .zone,
+.props > .btnrow,
+.props > .hint {
+  grid-column: 1 / -1;
+}
+.zone {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+  margin: 6px 0;
+}
+.zone .zh {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+.zone .zh .x {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-size: 15px;
+}
+.zone .zg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 6px 0;
+}
+.zone .zg label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 11px;
+}
+.zone .zg input[type='number'] {
+  width: 100%;
+  min-width: 0;
+}
+.zone .zc {
+  font-size: 11px;
+  opacity: 0.85;
+  line-height: 1.35;
+}
+.zone .bad {
+  color: var(--danger);
+}

@@ -1,0 +1,55 @@
+{
+  "section": "plumbing",
+  "type": "wkit",
+  "brand": "TECE",
+  "series": "TECEprofil",
+  "name": "Монтажный комплект TECEprofil для раковины",
+  "default": true,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up, X along the wall; the face plane of the frame is Y = 0 and the room is at -Y of the file; stands in the module at +462 mm in Z",
+  "units": "mm",
+  "axes": [
+    "x",
+    "-y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Монтажный комплект для раковины"
+    },
+    "mat1": {
+      "tag": "Монтажный комплект для раковины"
+    },
+    "mat2": {
+      "tag": "Монтажный комплект для раковины"
+    },
+    "mat3": {
+      "tag": "Монтажный комплект для раковины"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "basinKit",
+    "dz": 462,
+    "siphon": false
+  },
+  "ports": [
+    {
+      "id": "drain",
+      "s": "k",
+      "d": 50,
+      "p": [
+        0,
+        100,
+        -71.3
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "выпуск сифона Ø50, вниз"
+    }
+  ],
+  "id": "tece-9020033",
+  "art": "9020033"
+}

@@ -1,0 +1,140 @@
+// Публичный API блока building; генерируется tools/imports.js — не править вручную.
+export { BRK, CTPL, MAT_CLS, boardsAll, insAll, lib, profsAll, registerLib } from './build-catalog.js';
+export { ceilSet, curWtSet, screedSet, wtypesPush, wtypesSet } from './doc-api.js';
+export { ALU_SYS, buildAlu3, drawAluPlan, winAluCfg } from './openings/curtain-walls.js';
+export { doorDrawModel, doorSheets } from './openings/door-drawings.js';
+export { closerSet, doorInner3, doorSeal3, handleSet, hingeSet, leafBody, stopSet } from './openings/door-hw.js';
+export { applyDoorMode, defDoorCfg, doorModel, entryFrame, entryLeaf, leafRot, setTimeout0 } from './openings/doors.js';
+export { GL_HANDLE } from './openings/glass-hw.js';
+export { bindCfg } from './openings/opening-panels.js';
+export { opArea, opDefaults } from './openings/openings.js';
+export {
+  winBar,
+  winDrip,
+  winFixedBead,
+  winFrameRing,
+  winHandle,
+  winHinges,
+  winSashRing,
+  winSill
+} from './openings/window-parts.js';
+export { SILL_M, WSYS, defWinCfg, hingeAtHigh, winDoorToggle, winModel, winOpRects } from './openings/windows.js';
+export { CEILK, ceilFrameEdges, ceilLayout, ceilOutline } from './slabs/ceilings.js';
+export {
+  addFloorZ,
+  distToPoly,
+  floorAt,
+  floorChecks,
+  floorLayer,
+  floorLayersOf,
+  floorZoneAt,
+  floorsState,
+  roomAt,
+  roomPolyAt,
+  scrMinAll,
+  wallsFootprint,
+  zoneSurf
+} from './slabs/floors.js';
+export {
+  LV,
+  drawLvOverlay,
+  drawLvUnderlay,
+  initLevels,
+  levelsState,
+  lvCur,
+  lvEntById,
+  lvMark,
+  openLevels,
+  specAllLevels,
+  switchLevel,
+  sync3DLevels,
+  withLevel,
+  withLevelView
+} from './slabs/levels.js';
+export { CUTK, coverCuttersIn, cutPolys } from './slabs/plan-cutters.js';
+export { offsetPolyline, slabHoles, slabOutline } from './slabs/railings.js';
+export { ceilSlabTop, secondLight, slabCsgMeshes, slabPierce } from './slabs/second-light.js';
+export { sholePoly, slabHoleAt } from './slabs/slab-openings.js';
+export { wallSpecArea } from './spec-building.js';
+export { stairDefaults } from './stairs/stairs.js';
+export { DYNK, PANEL_M, loadCheck } from './structure/reinforcement.js';
+export { addRH, hatchAxis, hatchFrame, hatchViewExtra, hatchesNear } from './structure/revision-hatches.js';
+export {
+  SFIN,
+  SINS,
+  SMAT,
+  SPTS,
+  addFeature,
+  face2D,
+  faceLayout,
+  newSolid,
+  solidCalc,
+  solidEval,
+  solidFaces,
+  solidTouch
+} from './structure/solid-body.js';
+export { BRICK_COL, GLULAM_BEAM, GLULAM_COL, STEEL, sizesOf, steelSection } from './structure/steel-profiles.js';
+export { clashOfNew } from './structure/struct-clash.js';
+export { colPoly, placeOnCol, structBox } from './structure/structure.js';
+export { SH_T, packSheets } from './walls/gkl-sheets.js';
+export { PK, defaultProfiles, getProf, profOpts, profReady } from './walls/profiles.js';
+export {
+  arcBendPoly,
+  arcLocal,
+  arcOf,
+  arcPrism,
+  arcPt,
+  arcStep,
+  sagittaOfR,
+  sagittaThrough,
+  wArcTan
+} from './walls/wall-arc.js';
+export { autoJoinEnd, joinWallsCmd } from './walls/wall-autojoin.js';
+export { arcR, cornerArcs, mortarFill, stripChords, wallFaceRounds } from './walls/wall-corners.js';
+export { setCurWt, wtQuickMenu } from './walls/wall-current.js';
+export {
+  FIN,
+  KN,
+  MATS,
+  RAL,
+  SHEETS,
+  cavityOf,
+  computeType,
+  coreOf,
+  defFin,
+  defaultWallTypes,
+  findOrMakeType,
+  isFramedType,
+  isKnauf,
+  isRC,
+  knName,
+  knaufToCustom,
+  tcache,
+  typeOf
+} from './walls/wall-types.js';
+export {
+  RFK,
+  RFLIM,
+  WLOC,
+  byId,
+  clipX,
+  clipY,
+  doorMass,
+  drawStudsPlan,
+  gklFrame3D,
+  gklWall,
+  hosted,
+  joinsAll,
+  lineX,
+  locOffT,
+  nicheBands,
+  nicheHoles,
+  opInfo,
+  prismL,
+  rectSub,
+  syncWalls,
+  wallFrame,
+  wallInfo,
+  wallNiches,
+  wallPieces
+} from './walls/walls.js';

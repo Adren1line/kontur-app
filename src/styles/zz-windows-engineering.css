@@ -1,0 +1,610 @@
+/* ===== Windows of the group «Инженерия» on the common frame (uikit/window.js): engineering systems (#mepdlg: Электрика, Вентиляция, Щит,
+   Коллектор, Общие), the climate calculation (#avdlg), the collector 3D editor inside the first one (HUD, dynamic input field).
+   Colours — only theme variables; dark 3D scenes — --scene; the colours of DATA (device icons, system and group colours, schemes) stay in the data.
+   Loaded after zz-windows-catalog.css. ===== */
+
+/* ---- 04–08 engineering systems: one row of tabs, the body is a column that scrolls ---- */
+.mepwin .win-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.mepwin .mepb {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.mep-row {
+  align-items: center;
+}
+.mep-fl {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.mep-num,
+.mep-id {
+  width: 90px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 7px;
+  color: var(--fg);
+}
+.mep-id {
+  width: 80px;
+}
+.mep-sech {
+  margin-bottom: 6px;
+}
+.mep-mt8 {
+  margin-top: 8px;
+}
+.mep-mt10 {
+  margin-top: 10px;
+}
+.mep-mb4 {
+  margin-bottom: 4px;
+}
+.mep-form1 {
+  grid-template-columns: 1fr;
+}
+.mep-hint {
+  margin: 4px 0;
+}
+.mep-hint0 {
+  margin: 0;
+}
+.mep-self {
+  align-self: center;
+}
+.mep-pad {
+  padding: 16px;
+}
+.mep-fill {
+  flex: 1;
+}
+.m3cl {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--danger);
+}
+.m3cl li {
+  cursor: pointer;
+}
+
+/* ---- the second row of tabs inside a tab (the panel: Сборка / 3D / Однолинейная схема / Проверки / Ведомость) ---- */
+.wtabs.sub {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.wtabs.sub button {
+  padding: 5px 11px;
+  font-size: 12.5px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  flex: none;
+}
+.wtabs.sub button:hover {
+  color: var(--fg);
+}
+.wtabs.sub button.on {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+html[data-form='tablet'] .wtabs.sub button,
+html[data-touch='1'] .wtabs.sub button {
+  min-height: 44px;
+}
+/* the badge of the checks: the skins recolour .bad, so the text colour is set here with a stronger selector */
+html .wtabs .pnbadge,
+html .wtabs .pnbadge.bad {
+  color: var(--win-bg);
+}
+#pnSvg {
+  width: 100%;
+  max-height: 66vh;
+  touch-action: none;
+  font-family: var(--f-ui);
+}
+
+/* ---- 07 collector: the 3D area, its HUD and the dynamic input field ---- */
+.pnsvg.mf3box {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  min-height: 360px;
+  background: var(--scene);
+}
+.mf3box #mf3cv {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.mf3box #mf3ov {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mepwin .pnwrap > .pnsvg:not(.mf3box) {
+  overflow: auto;
+}
+.mf3hud,
+.mf3dynw {
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  border: 1px solid var(--warn);
+  color: var(--fg);
+}
+.mf3hud {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  /* narrow screen: the bar goes to a second row instead of running off the view */
+  max-width: calc(100% - 12px);
+  border-radius: 6px;
+  z-index: 3;
+}
+.mf3hud[hidden],
+.mf3dynw[hidden] {
+  display: none;
+}
+.mf3hud .btn {
+  min-width: 30px;
+  padding: 3px 7px;
+  margin: 0;
+}
+.mf3hud .mf3hv,
+.mf3dynw #mf3dynl {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--warn);
+  font:
+    12px 'IBM Plex Mono',
+    monospace;
+}
+.mf3hud .mf3hv input {
+  width: 64px;
+}
+.mf3hud .mf3hs {
+  color: var(--muted);
+  font:
+    11px 'IBM Plex Mono',
+    monospace;
+  margin-left: 2px;
+}
+.mf3dynw {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-radius: 5px;
+  padding: 4px 8px;
+  z-index: 3;
+}
+.mf3dynw input {
+  width: 90px;
+}
+@media (max-width: 760px) {
+  .mepwin .mepb.collmode {
+    overflow: auto;
+  }
+}
+
+/* ---- 07 collector constructor: one bar, the catalogue by categories, the view, the properties; the controls are those of the common frame ---- */
+.mepb.collmode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  overflow: hidden;
+}
+.mfx {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.mfx-top,
+.mfx-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: none;
+}
+.mfx-top > .wtabs.sub {
+  margin: 0;
+  border-bottom: 0;
+}
+.mfx-top > select,
+.mfx-cat > select {
+  height: var(--h-ctl-s);
+  font-size: var(--fs-2);
+  border-radius: var(--r-s);
+  max-width: 100%;
+}
+.mfx-top .btn,
+.mfx-bar .btn,
+.mfx-views .btn,
+.mfx-it,
+.mfx-gh {
+  min-height: var(--h-ctl-s);
+  font-size: var(--fs-2);
+  border-radius: var(--r-m);
+}
+.mfx-fill {
+  flex: 1;
+}
+.mfx-sep {
+  width: var(--sep-w);
+  align-self: stretch;
+  margin: var(--sp-1) var(--sp-1);
+  background: var(--line-sep);
+}
+.mfx-sum {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-2);
+}
+.mfx-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--sp-2);
+}
+.mfx.cat-open .mfx-main {
+  grid-template-columns: 232px minmax(0, 1fr) 280px;
+}
+.mfx:not(.cat-open) .mfx-cat {
+  display: none;
+}
+.mfx-cat,
+.mfx-side {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.mfx-cat > input {
+  width: 100%;
+  box-sizing: border-box;
+  height: var(--h-ctl-s);
+  border-radius: var(--r-s);
+  font-size: var(--fs-2);
+}
+.mfx-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.mfx-gh {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2);
+  text-align: left;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  font-weight: 600;
+}
+.mfx-gh:hover {
+  background: var(--panel2);
+}
+.mfx-gn {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mfx-ch,
+.mfx-cnt {
+  color: var(--muted);
+  font-weight: 400;
+}
+.mfx-gb {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: var(--sp-2);
+}
+.mfx-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+}
+.mfx-card .mfx-it {
+  min-width: 0;
+}
+.mfx-var {
+  flex: none;
+  margin: 0 var(--sp-2) var(--sp-1);
+  height: var(--h-ctl-s);
+  font-size: var(--fs-2);
+  border-radius: var(--r-s);
+}
+.mfx-it {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  justify-content: flex-start;
+  text-align: left;
+  height: auto;
+  padding: var(--sp-1) var(--sp-2);
+  background: none;
+  border-color: transparent;
+  white-space: normal;
+  line-height: 1.25;
+}
+.mfx-it:hover {
+  background: var(--panel2);
+  border-color: var(--line);
+}
+.mfx-it.pri {
+  background: color-mix(in srgb, var(--accent) 20%, var(--panel2));
+}
+.mfx-in {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mfx-tag {
+  flex: none;
+  font-size: var(--fs-1);
+  color: var(--muted);
+  border: var(--sep-w) solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 0 var(--sp-2);
+}
+.mfx-none {
+  padding: var(--sp-2);
+}
+.mfx-views {
+  position: absolute;
+  right: var(--sp-2);
+  bottom: var(--sp-2);
+  display: flex;
+  gap: var(--sp-1);
+  z-index: 3;
+}
+.mfx-views .btn {
+  padding: 0 var(--sp-2);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  color: var(--fg);
+}
+.mfx-h {
+  font-size: var(--fs-3);
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  overflow-wrap: anywhere;
+}
+.mfx-sub {
+  color: var(--muted);
+  font-size: var(--fs-2);
+  font-weight: 400;
+}
+.mfx-sec {
+  border-top: var(--sep-w) solid var(--line-sep);
+  padding-top: var(--sp-1);
+}
+.mfx-sec > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: var(--fs-2);
+  min-height: var(--h-ctl-s);
+  display: flex;
+  align-items: center;
+}
+.mfx-secb {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-bottom: var(--sp-2);
+}
+.mfx-side .form {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-2);
+}
+.mfx-side label,
+.mfx-side .hint,
+.mfx-side li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-2);
+}
+.mfx-side select,
+.mfx-side input:not([type='checkbox']) {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  height: var(--h-ctl-s);
+  font-size: var(--fs-2);
+  border-radius: var(--r-s);
+  text-overflow: ellipsis;
+}
+.mfx-side label:has(> input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.mfx-side .mtbl {
+  min-width: 0;
+  table-layout: auto;
+}
+.mfx-side .mtbl th,
+.mfx-side .mtbl td {
+  padding: var(--sp-1);
+  overflow-wrap: anywhere;
+  font-size: var(--fs-2);
+}
+.mfx-side .tblwrap {
+  max-height: none;
+  overflow: visible;
+}
+.mfx-side .btnrow {
+  margin: 0;
+  gap: var(--sp-1);
+}
+.mfx-side .btn {
+  min-height: var(--h-ctl-s);
+  font-size: var(--fs-2);
+  border-radius: var(--r-m);
+}
+.mfx .pnsvg.mf3box {
+  height: 100%;
+  min-height: 0;
+}
+.mfx-scheme {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(240px, 2fr);
+  gap: var(--sp-2);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.mfx-scheme .pnsvg {
+  overflow: auto;
+}
+.mfx-menu {
+  position: fixed;
+  z-index: var(--z-pop);
+  min-width: 220px;
+}
+.mfx-hr {
+  border: 0;
+  border-top: var(--sep-w) solid var(--line-sep);
+  margin: var(--sp-1) 0;
+}
+@media (max-width: 980px) {
+  .mepb.collmode,
+  .mepwin .mepb.collmode {
+    overflow: auto;
+  }
+  .mfx,
+  .mfx-main {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+  }
+  .mfx-cat,
+  .mfx-side {
+    overflow: visible;
+  }
+  .mfx.cat-open .mfx-cat {
+    max-height: 40vh;
+    overflow: auto;
+  }
+  .mfx .pnsvg.mf3box {
+    height: 56vh;
+    min-height: 300px;
+    order: -1;
+  }
+  .mfx-scheme {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- 22 climate calculation ---- */
+.avwin .avb {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.avwin .win-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.avwin .avb > * {
+  flex-shrink: 0;
+}
+.avwin .avsum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.avwin .avsum b {
+  color: var(--fg);
+  font-size: 15px;
+  display: block;
+}
+.avwin .mtbl td {
+  font-size: 12px;
+}
+.avwin td.n,
+.avwin th.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.avwin tr[data-sel] {
+  cursor: pointer;
+}
+.avwin tr[data-sel]:hover td {
+  background: var(--panel2);
+}
+.avwin .bad {
+  color: var(--danger);
+}
+.avwin .warn {
+  color: var(--warn);
+}
+.avwin .ok {
+  color: var(--ok);
+}
+.avwin .avnorm {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px 14px;
+}
+.avwin .avnorm label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+.avwin .avnorm input,
+.avwin .avnorm select {
+  width: 80px;
+}
+.avwin .avmsg {
+  font-size: 12px;
+  color: var(--muted);
+}
+html .modal.win > .avwin.win-dlg {
+  --ww: 980px;
+  height: auto;
+  max-height: min(92vh, 100%);
+}

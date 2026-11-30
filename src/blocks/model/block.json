@@ -1,0 +1,38 @@
+{
+  "name": "model",
+  "title": "Модель данных",
+  "layer": 1,
+  "depends": [
+    "kernel",
+    "geometry"
+  ],
+  "files": [
+    "src/app/migrate.js",
+    "src/core/doc-sanitize.js",
+    "src/core/doc-schema.js",
+    "src/core/document.js",
+    "src/core/entity-geometry.js",
+    "src/core/history.js",
+    "src/core/model-api.js",
+    "src/core/query.js",
+    "src/core/xt.js"
+  ],
+  "owns": {
+    "types": [],
+    "doc": [
+      "ents",
+      "layers",
+      "cur",
+      "sel",
+      "nextId",
+      "x.lv",
+      "x.stages",
+      "x.vrot",
+      "x",
+      "x.*"
+    ]
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "core/entity-geometry.js — разнести по записям XT на этапе 3 (геометрия стен, дверей и линий через switch). history.js (отмена, changed) и app/migrate.js (миграции) — в model по ТЗ: model.tx и migrate.step (решение Opus)."
+}
