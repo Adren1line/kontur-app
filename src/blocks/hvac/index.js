@@ -38,5 +38,6 @@ export {
   ventSystemsSplice,
   ventVmaxSet
 } from './vent-api.js';
+export { ventLinkAuto, ventLinkMake, ventLinkRemove } from './vent-links.js';
 export { vsDefaults } from './vent-shafts.js';
 export { initVentTerminals } from './vent-terminals.js';

@@ -46,7 +46,7 @@ floor-outlets.js: напольные выходы — электрические
 | `devR` | `src/blocks/routing/engineering-data.js` | electrical (1), view2d (1) |
 | `devS` | `src/blocks/routing/engineering-data.js` | plumbing (3), hvac (2), building (1), shell (1), view2d (1) |
 | `DUCT_INS` | `src/blocks/routing/engineering-data.js` | hvac (1) |
-| `DUCT_MATS` | `src/blocks/routing/engineering-data.js` | agent (1), commands (1), hvac (1) |
+| `DUCT_MATS` | `src/blocks/routing/engineering-data.js` | hvac (2), agent (1), commands (1) |
 | `ductArea` | `src/blocks/routing/engineering-data.js` | hvac (3) |
 | `ductBends` | `src/blocks/routing/engineering-data.js` | hvac (2) |
 | `ductCalc` | `src/blocks/routing/engineering-data.js` | view2d (1) |

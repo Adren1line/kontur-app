@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (779 строк)
+### src/app/boot.js (793 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 281 | — |  |
-| `uiHooks.redraw` | 616 | — |  |
+| `xBoot` | 288 | — |  |
+| `uiHooks.redraw` | 630 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -175,7 +175,7 @@ Frame of the application window (docs/UI-LAYOUT.md): the burger and the header c
 | `syncSideTog` | 398 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
 | `initLayout` | 410 | в | Wires the frame to the page |
 
-### src/ui/menubar.js (728 строк)
+### src/ui/menubar.js (727 строк)
 
 Menu bar and small dialogs
 
@@ -185,20 +185,20 @@ Menu bar and small dialogs
 | `clickId` | 50 | — |  |
 | `drawModeItems` | 55 | — | «Настройки → Черчение»: the toggles of the mode strip (grid, step, ortho, angles, snap, tracking, …) as menu items |
 | `MENUS` | 74 | в |  |
-| `insertMenu` | 382 | — |  |
-| `fileAct` | 423 | — |  |
-| `menubarState` | 428 | в | Mutable state of this module that other modules read or change |
-| `renderMbar` | 431 | в |  |
-| `isPhoneForm` | 441 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
-| `mbarFit` | 447 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
-| `mbarMore` | 466 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
-| `openMenu` | 487 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
-| `closeMenu` | 512 | — |  |
-| `miniDlg` | 520 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
-| `openUI` | 523 | — |  |
-| `openHelp` | 637 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
-| `openAbout` | 659 | — |  |
-| `initMenubar` | 672 | в | Wires this module to the page (DOM events, initial UI state) |
+| `insertMenu` | 381 | — |  |
+| `fileAct` | 422 | — |  |
+| `menubarState` | 427 | в | Mutable state of this module that other modules read or change |
+| `renderMbar` | 430 | в |  |
+| `isPhoneForm` | 440 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
+| `mbarFit` | 446 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
+| `mbarMore` | 465 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
+| `openMenu` | 486 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
+| `closeMenu` | 511 | — |  |
+| `miniDlg` | 519 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
+| `openUI` | 522 | — |  |
+| `openHelp` | 636 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
+| `openAbout` | 658 | — |  |
+| `initMenubar` | 671 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/mep-dialog.js (340 строк)
 
@@ -628,7 +628,7 @@ Wall types dialog
 | `ctConsHTML` | 628 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
 | `ctBind` | 659 | — |  |
 
-### src/ui/workspaces.js (508 строк)
+### src/ui/workspaces.js (509 строк)
 
 Workspaces (which tools are shown), tooltips, help texts, flyouts
 
@@ -638,17 +638,17 @@ Workspaces (which tools are shown), tooltips, help texts, flyouts
 | `WSDEF` | 26 | в | Workspaces |
 | `WS` | 135 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
 | `TLBL` | 142 | в | Short names of the toolbar buttons (shown next to the icons) |
-| `HELP` | 290 | в |  |
-| `CMDHELP` | 304 | э | (commands 1) |
-| `curWS` | 384 | э | (views 1) |
-| `setWS` | 390 | э | (electrical 1, hvac 1, views 1) |
-| `wsApply` | 405 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
-| `uiHooks.entAdded` | 415 | — |  |
-| `initWsView` | 421 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
-| `toolBtn` | 436 | в |  |
-| `FLY` | 458 | э | (commands 1) |
-| `flyMenu` | 473 | — |  |
-| `defineTools: finish` | 494 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
-| `defineTools: joinwalls` | 498 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
-| `defineTools: pline` | 502 | — | Полилиния: отрезки, дуги, скругление |
-| `defineTools: arc` | 505 | — | Дуга (варианты построения) |
+| `HELP` | 291 | в |  |
+| `CMDHELP` | 305 | э | (commands 1) |
+| `curWS` | 385 | э | (views 1) |
+| `setWS` | 391 | э | (electrical 1, hvac 1, views 1) |
+| `wsApply` | 406 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
+| `uiHooks.entAdded` | 416 | — |  |
+| `initWsView` | 422 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
+| `toolBtn` | 437 | в |  |
+| `FLY` | 459 | э | (commands 1) |
+| `flyMenu` | 474 | — |  |
+| `defineTools: finish` | 495 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
+| `defineTools: joinwalls` | 499 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
+| `defineTools: pline` | 503 | — | Полилиния: отрезки, дуги, скругление |
+| `defineTools: arc` | 506 | — | Дуга (варианты построения) |

@@ -629,6 +629,12 @@ function wallOpeningNiches(w) {
             'Ниша под встраиваемый сифон Viega',
             fs
           );
+        if (V.mount === 'in' && V.niche.skip > 0) {
+          // the closing layer is the wall itself (flush with the face): the niche is behind it, the layer has a hole for the sleeve only
+          out[out.length - 1].skip = V.niche.skip;
+          add_(e, e.p, V.hole, fz + c.z - V.hole, fz + c.z + V.hole, V.niche.skip, 'Отверстие под гильзу', fs);
+          out[out.length - 1].noFrame = true;
+        }
       } else if (e.kind === 'hyg') {
         const g = hygGeo(e);
         if (g.V.type === 'concealed')

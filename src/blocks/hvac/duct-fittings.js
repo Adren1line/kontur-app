@@ -96,7 +96,7 @@ function ductSys(e) {
   return e.shape === 'rect' ? DSYS.galvRect : DSYS.galvRound;
 }
 /** Leg of an elbow (corner to its end) for a duct section: round — one diameter, rectangular — half the width + 50. */
-function elbowLeg(e, vertical) {
+export function elbowLeg(e, vertical) {
   if (e.shape !== 'rect') return Math.max(60, +e.d || 160);
   const ins = 2 * (+e.ins || 0);
   return (vertical ? +e.hh : +e.w) / 2 + ins / 2 + 50;

@@ -18,7 +18,7 @@ import { P, add, cross, dist, dot, inPoly, mid, mul, nrm, polyArea, segPt, sub }
 import { changed, pushUndo } from '../../core/history.js';
 import { entsSplice, newId } from '../../core/model-api.js';
 import { query, queryAny } from '../../core/query.js';
-import { byId, ceilOutline, hosted, lvCur, opInfo, wallInfo } from '../building/index.js';
+import { LV, byId, ceilOutline, hosted, lvCur, lvEntsOf, opInfo, rlinkList, wallInfo } from '../building/index.js';
 import { HEAT_CITY, heatCfg, wallU, winU } from '../heating/index.js';
 import { DEVK, VKCOL, VKCOL_OLD, ductArea, ductBends, flowHooks, plen, sizeWH, sysOf } from '../routing/index.js';
 import { acCap, acDim, acMachine } from './air-conditioners.js';
@@ -41,6 +41,7 @@ import {
 import { hvDim, hvLabel, hvMachine, plenSlot } from './air-units.js';
 import { hvacClashes } from './hvac-clash.js';
 import { RF_KIND, isRF, rfAreas } from './rect-fittings.js';
+import { ductVertEnds } from './vent-links.js';
 
 /** Default norms (the ТЗ of the customer: living 30–60 m³/h per person, kitchen 100–150, bathrooms 50–100). */
 const AV_NORM = {
@@ -196,8 +197,8 @@ export function avRole(sysId) {
   return 'sup';
 }
 /** Air terminals; grille adapters with slot grilles count as terminals of their system. */
-const avTerms = () =>
-  S.ents.filter(
+const avTerms = (ents = S.ents) =>
+  ents.filter(
     e =>
       (e.type === 'dev' && visible(e) && DEVK[e.kind] && DEVK[e.kind].f === 'vterm' && !/vunit|vfan/.test(e.kind)) ||
       (e.type === 'hvu' && e.kind === 'plen' && visible(e))
@@ -410,25 +411,61 @@ export function avCooling() {
 }
 
 /* ---------- duct network ---------- */
+/** Height of a duct point: its own, else the height of the duct, mm. */
+const pz_ = (e, p) => (p.z != null ? +p.z : +e.z || 0);
 const avKey = p => Math.round(p.x / 30) + ':' + Math.round(p.y / 30);
 /**
  * The network of one system: pieces of ducts between joints, the source, terminals, flows, pressure.
  * Returns { sys, src, srcName, pieces, terms, crit, ok, msg }.
  */
-function avNet(sysId) {
+function avNet(sysId, o = {}) {
   const N = avNorm();
-  const ducts = S.ents.filter(e => e.type === 'duct' && visible(e) && e.sys === sysId && e.pts && e.pts.length >= 2);
+  const ents = o.ents || S.ents,
+    lvId = o.lv != null ? o.lv : LV().cur;
+  const ducts = ents.filter(e => e.type === 'duct' && visible(e) && e.sys === sysId && e.pts && e.pts.length >= 2);
   const res = { sys: sysId, pieces: [], terms: [], crit: 0, ok: false, msg: '' };
   if (!ducts.length) {
     res.msg = 'нет воздуховодов';
     return res;
   }
+  // the vertical ends of the risers: the two ends of a vertical duct are two nodes (a key with the end), a duct that
+  // meets a riser end at its height is joined to that node
+  const vends = [];
+  for (const d of ducts)
+    for (const v of ductVertEnds(d))
+      vends.push({ x: d.pts[v.i].x, y: d.pts[v.i].y, z: v.z, k: v.end === 'top' ? 'T' : 'B' });
+  const K = (p, d) => {
+    const k = avKey(p);
+    if (!vends.length || !d) return k;
+    const z = p.z != null ? +p.z : +d.z || 0;
+    const v = vends.find(q => Math.hypot(q.x - p.x, q.y - p.y) < 3 && Math.abs(q.z - z) < 60);
+    return v ? k + v.k : k;
+  };
   // tees: a duct end that lands inside another duct of the system splits that duct there
   const cuts = new Map(ducts.map(d => [d, []]));
   for (const d of ducts)
     for (const end of [d.pts[0], d.pts[d.pts.length - 1]])
       for (const o of ducts) {
         if (o === d) continue;
+        // a branch on the middle of a vertical run (a riser) is cut at its height
+        if (
+          o.pts.length === 2 &&
+          dist(o.pts[0], o.pts[1]) < 2.5 &&
+          Math.abs(pz_(o, o.pts[0]) - pz_(o, o.pts[1])) > 50
+        ) {
+          const z0 = Math.min(pz_(o, o.pts[0]), pz_(o, o.pts[1])),
+            z1 = Math.max(pz_(o, o.pts[0]), pz_(o, o.pts[1])),
+            ze = pz_(d, end);
+          const r0 = o.shape === 'rect' ? Math.max(+o.w || 0, +o.hh || 0) / 2 : (+o.d || 0) / 2;
+          if (dist(o.pts[0], end) < 40 + r0 && ze > z0 + 60 && ze < z1 - 60)
+            cuts.get(o).push({
+              i: 1,
+              p: Object.assign(P(o.pts[0].x, o.pts[0].y), { z: ze }),
+              s: Math.abs(ze - pz_(o, o.pts[0])),
+              v: true
+            });
+          continue;
+        }
         for (let i = 1; i < o.pts.length; i++) {
           const q = segPt(o.pts[i - 1], o.pts[i], end);
           // a branch joins the main on its side (a saddle, a flexible tap): its end may stand off the axis by the
@@ -446,7 +483,7 @@ function avNet(sysId) {
       .sort((a, b) => a.i - b.i || a.s - b.s)
       .filter(c => {
         const k = avKey(c.p);
-        if (seenK.has(k) || dist(c.p, d.pts[c.i]) < 1) return false; // a cut at a vertex is taken at the next segment start
+        if (seenK.has(k) || (!c.v && dist(c.p, d.pts[c.i]) < 1)) return false; // a cut at a vertex is taken at the next segment start
         seenK.add(k);
         return true;
       });
@@ -464,9 +501,14 @@ function avNet(sysId) {
     res.pieces.push({ d, pts: cur });
   }
   for (const pc of res.pieces) {
-    pc.a = avKey(pc.pts[0]);
-    pc.b = avKey(pc.pts[pc.pts.length - 1]);
+    pc.a = K(pc.pts[0], pc.d);
+    pc.b = K(pc.pts[pc.pts.length - 1], pc.d);
     pc.L = plen(pc.pts) / 1000;
+    // a vertical run counts by its height
+    if (pc.d)
+      for (let i = 1; i < pc.pts.length; i++)
+        if (dist(pc.pts[i - 1], pc.pts[i]) < 2.5)
+          pc.L += Math.abs(pz_(pc.d, pc.pts[i]) - pz_(pc.d, pc.pts[i - 1])) / 1000;
   }
   // inline parts (silencer, reducer, tee) stand in the gap between two ducts: the part is a piece of the run from
   // its inlet to each outlet, so the network goes on through it
@@ -486,7 +528,7 @@ function avNet(sysId) {
       }
     return best;
   };
-  for (const u of S.ents) {
+  for (const u of ents) {
     if (u.type !== 'hvu' || !visible(u) || !['sil', 'red', 'tee', ...Object.keys(RF_KIND)].includes(u.kind)) continue;
     const sp = (hvHooksAv.spigots ? hvHooksAv.spigots(u) : []).map(q => endK(P(q.p[0], q.p[1]))).filter(Boolean);
     if (sp.length < 2) continue;
@@ -507,7 +549,31 @@ function avNet(sysId) {
     nodeP.set(pc.b, pc.pts[pc.pts.length - 1]);
   }
   const tAt = new Map();
-  for (const t of avTerms().filter(t => t.sys === sysId)) {
+  // the risers that go on to the level above: what the upper floors take is one more terminal at the end of the transition
+  // (its flow and the pressure it needs come from the net of that level, taken the same way)
+  const upLinks = (o.depth || 0) < 4 ? rlinkList('vent').filter(l => l.a.lv === lvId && l.sysId === sysId && l.jl) : [];
+  for (const l of upLinks) {
+    const jn = nearNode(nodeP, l.jl);
+    if (!jn) continue;
+    const sub = avNet(sysId, { ents: lvEntsOf(l.b.lv), lv: l.b.lv, depth: (o.depth || 0) + 1, from: l.id });
+    if (!sub.ok) continue;
+    const vt = {
+      type: 'vlink',
+      kind: 'vlink',
+      id: l.id,
+      sys: sysId,
+      virtual: true,
+      flow: Math.round(sub.Qt || 0),
+      p: P(l.jl.x, l.jl.y),
+      dp0: sub.crit + (sub.intake || 0),
+      lvName: (LV().list.find(v => v.id === l.b.lv) || {}).n || '',
+      sub
+    };
+    if (!tAt.has(jn)) tAt.set(jn, []);
+    tAt.get(jn).push(vt);
+    res.terms.push({ t: vt, node: jn, flow: vt.flow });
+  }
+  for (const t of avTerms(ents).filter(t => t.sys === sysId)) {
     let best = null,
       bd = t.type === 'hvu' ? hvDim(t)[0] / 2 + 500 : 450;
     for (const d of ducts)
@@ -516,7 +582,7 @@ function avNet(sysId) {
         [d.to, d.pts.length - 1]
       ])
         if (id === t.id) {
-          best = avKey(d.pts[i]);
+          best = K(d.pts[i], d);
           bd = 0;
         }
     if (!best)
@@ -534,7 +600,7 @@ function avNet(sysId) {
   // source: air handling unit / fan of the system, a ducted AC, else a free end without terminal
   let src = null,
     srcName = '';
-  const units = S.ents.filter(
+  const units = ents.filter(
     e =>
       visible(e) &&
       ((e.type === 'dev' && (e.kind === 'vunit' || (e.kind === 'vfan' && (!e.sys || e.sys === sysId)))) ||
@@ -582,6 +648,17 @@ function avNet(sysId) {
       }
     if (src) break;
   }
+  // an upper level without a machine: the net starts at the riser that comes from the level below
+  if (!src)
+    for (const l of rlinkList('vent').filter(l => l.b.lv === lvId && l.sysId === sysId && l.ju)) {
+      const jn = nearNode(nodeP, l.ju);
+      if (jn && !tAt.has(jn)) {
+        src = jn;
+        srcName = `стояк с этажа «${(LV().list.find(v => v.id === l.a.lv) || {}).n || ''}»`;
+        res.fromLink = l.id;
+        break;
+      }
+    }
   const deg = new Map();
   for (const pc of res.pieces) {
     deg.set(pc.a, (deg.get(pc.a) || 0) + 1);
@@ -763,6 +840,11 @@ function avNet(sysId) {
   }
   for (const r of res.terms) {
     const t = r.t;
+    if (t.virtual) {
+      r.F = 1;
+      r.zeta = 0;
+      continue;
+    }
     const s = t.type === 'hvu' ? null : sizeWH(t.size || (DEVK[t.kind] || {}).size);
     r.F = s
       ? s.round
@@ -783,7 +865,10 @@ function avNet(sysId) {
     return pc.chamber ? 0 : f.R * pc.L + z * f.pd;
   };
   /** Loss of a terminal with its plenum at a flow q, Pa: ζ at the spigot velocity, not below the norm drop (scaled ∝ q²). */
-  const termDp = (r, q) => Math.max(r.zeta * afDyn(afVel(q, r.F)), N.dpTerm * Math.pow(q / Math.max(1, r.flowD), 2));
+  const termDp = (r, q) =>
+    r.t.virtual
+      ? r.t.dp0 * Math.pow(q / Math.max(1, r.t.flow), 2)
+      : Math.max(r.zeta * afDyn(afVel(q, r.F)), N.dpTerm * Math.pow(q / Math.max(1, r.flowD), 2));
   const legDp = Q => {
     let s = 0;
     for (const pc of legs) {
@@ -836,10 +921,10 @@ function avNet(sysId) {
     const pc = order.find(c => c.down === r.node);
     r.dpT = termDp(r, Math.max(1, r.flowD));
     r.P = (pc ? pc.P : 0) + r.dpT;
-    r.dev = r.flowD > 0 ? (r.flowAct - r.flowD) / r.flowD : 0;
+    r.dev = r.flowD > 0 && !r.t.virtual ? (r.flowAct - r.flowD) / r.flowD : 0;
   }
   res.crit = res.terms.reduce((m, r) => Math.max(m, r.P), 0);
-  for (const r of res.terms) r.damper = res.crit - r.P > Math.max(10, 0.15 * res.crit);
+  for (const r of res.terms) r.damper = !r.t.virtual && res.crit - r.P > Math.max(10, 0.15 * res.crit);
   res.intake = legs.length ? legDp(Math.max(1, target)) : 0;
   res.need = res.crit + res.intake;
   res.avail = res.curve ? res.curve.P(target) : null;
@@ -847,6 +932,21 @@ function avNet(sysId) {
   res.order = order;
   res.ok = true;
   return res;
+}
+/** The node of the network nearest to a point (plan distance up to 60 mm, the height within 100 mm where the node has one). */
+function nearNode(nodeP, q) {
+  let best = null,
+    bc = Infinity;
+  for (const [k, p] of nodeP) {
+    const d = dist(p, q);
+    if (d >= 60) continue;
+    const c = d + (p.z != null && q.z != null ? Math.abs(+p.z - q.z) : 0);
+    if (c < bc) {
+      bc = c;
+      best = k;
+    }
+  }
+  return best;
 }
 let avDcCache = null,
   avDcVer = -1;
@@ -880,7 +980,7 @@ export function avSystems() {
   for (const e of S.ents)
     if ((e.type === 'duct' || (e.type === 'dev' && DEVK[e.kind] && DEVK[e.kind].f === 'vterm')) && e.sys && visible(e))
       ids.add(e.sys);
-  return [...ids].map(avNet);
+  return [...ids].map(s => avNet(s));
 }
 /** Ceiling void available for ducts over a point, mm (slab underside − false ceiling − 50 mm clearance). */
 function avVoid(p) {

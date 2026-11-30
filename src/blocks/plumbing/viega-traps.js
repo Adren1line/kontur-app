@@ -8,7 +8,7 @@ import { dot, sub } from '../../core/geom.js';
 import { sanPipe } from '../../core/loft.js';
 import { LP, devF, devS } from '../routing/index.js';
 import { CHR, FIXK } from './fixtures.js';
-import { sanInfoHTML } from './sanitary-lib.js';
+import { sanInfoHTML, wallFaceCol, wallFinishZoneAt } from './sanitary-lib.js';
 import { wvFace } from './wall-valve.js';
 
 /* ---- Viega traps for washing machines / dishwashers ---- */
@@ -55,19 +55,39 @@ const VT = {
 };
 /** The extra sizes that the drawing does not give (taken by its scale): the rosette 9 mm deep, 20 mm of the thread behind it, the nut Ø44 × 15, the barb 4 × 10 mm. */
 const VX = { RT: 9, TH: 20, NR: 22, NL: 15, BARB: 4, BP: 10, BR: [7.5, 10.5], BC: 7 };
-export const vtOf = e => VTRAP[e.cfg.v] || VTRAP['636364'];
+/** The record of the trap of the fixture e (VTRAP entry by cfg.v), without the niche fitted to the wall (see vtOf). */
+const vtRec = e => VTRAP[e.cfg.v] || VTRAP['636364'];
+/**
+ * The record of the trap e. For a built-in one the depth of the niche (niche.d) is the actual one: the body 50 + 5 mm of play and the closing layer in front of it (deeper by the sinking of the body, see vtGeo),
+ * at most the wall less 15 mm (a thinner wall gets the remark of the check «fix-vtrap» — vtThin); niche.skip is the closing layer inside the wall (the wall keeps its own material there, flush with the face, with
+ * the hole of the half-width `hole` for the sleeve; the part of the finish that is outside the wall is the mesh «Заделка ниши»).
+ */
+export const vtOf = e => {
+  const r = vtRec(e);
+  if (r.mount !== 'in') return r;
+  const w = e.host != null ? S.ents.find(x => x.id === e.host) : null,
+    d = r.niche.d - vtGeo(e).dy;
+  return {
+    ...r,
+    niche: { ...r.niche, d: w && w.th ? Math.min(d, w.th - 15) : d, skip: Math.max(0, -vtGeo(e).dy) },
+    hole: VT.SD / 2 + 1.35
+  };
+};
 
 /**
  * The geometry of the built-in trap e in its local frame (y = 0 is the structural face of the wall, z of the model is the axis of the hose connection): the finish in front of the wall fin (mm, 0 without a host),
- * the length of the sleeve L (the finish clamped to 20–60 mm, 40 mm when the finish is not known), whether the finish is within the range of the sleeve (ok; true without a host), the y of the rosette yR (its back plane
+ * the length of the sleeve L (the finish clamped to 20–60 mm, 40 mm when the finish is not known), whether the niche is closed by the program (open: no drawn finish; then the body is shifted by dy so that the closing layer L ends flush with the finished face), whether the finish is within the range of the sleeve (ok; true without a host; with a niche closed by the program only a finish over 60 mm is a fault), the y of the rosette yR (its back plane
  * stands on the finished face), of the nut yN and of the axis of the hose elbow yE, the z of the tip of the barb (zTip) and of the foot of the socket (zEnd) relative to the axis.
  */
 export function vtGeo(e) {
   const c = e.cfg,
     host = e.host != null,
     fin = host ? Math.max(0, wvFace(e, (e.z || 0) + (+c.z || 0))) : 0,
-    L = fin > 0 ? Math.min(VT.SL[1], Math.max(VT.SL[0], fin)) : 40,
-    yR = fin > 0 ? fin : L,
+    open = host && vtNicheOpen(e),
+    L = fin > 0 || open ? Math.min(VT.SL[1], Math.max(VT.SL[0], fin)) : 40,
+    // the body sinks (dy < 0) or stands off (dy > 0) so that the closing layer of the length of the sleeve ends flush with the finished face (only where the niche is closed by the program, not by a drawn finish)
+    dy = open ? fin - L : 0,
+    yR = fin > 0 ? fin : open ? 0 : L,
     yN = yR + VX.RT + VX.TH,
     yE = yN + VT.ELB,
     zTip = -14 - VX.BARB * VX.BP;
@@ -75,13 +95,24 @@ export function vtGeo(e) {
     fin,
     L,
     host,
-    ok: !host || (fin >= VT.SL[0] && fin <= VT.SL[1]),
+    open,
+    dy,
+    ok: !host || (open ? fin <= VT.SL[1] : fin >= VT.SL[0] && fin <= VT.SL[1]),
     yR,
     yN,
     yE,
     zTip,
     zEnd: -VT.UP - VT.P1.l - VT.P2.l
   };
+}
+/**
+ * The thickness of the wall (mm) that the built-in trap e needs when the wall is too thin for it, else 0: the niche (the body 50 + 5 mm of play, deeper by the sinking of the body where the program closes the niche)
+ * and 15 mm of the wall behind it. A thinner wall gets the niche cut to leave 15 mm (vtOf) and the remark of the check «fix-vtrap».
+ */
+export function vtThin(e) {
+  const w = e.host != null ? S.ents.find(x => x.id === e.host) : null,
+    need = vtRec(e).niche.d - vtGeo(e).dy + 15;
+  return w && w.th && w.th < need ? need : 0;
 }
 /**
  * The end of the hose [x, y, z] (the local frame of the machine e) that stands on the barb of the elbow of a built-in trap Viega next to the port q ({ x, z } in the local frame of e): the nearest trap
@@ -146,6 +177,47 @@ function vtBody(mb, x0, x1, z0, z1, y0, y1, col) {
     mb.tri3(col, [a[0], y0, a[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]);
   }
 }
+/**
+ * Does the niche of the trap e stand open in the face of the wall (no drawn finish layer covers it): a host wall with no finish zone over the whole mouth of the niche. A free trap and a wall with a drawn
+ * finish zone need no closing piece.
+ */
+function vtNicheOpen(e) {
+  if (e.host == null) return false;
+  const c = e.cfg,
+    N = vtRec(e).niche,
+    z0 = (e.z || 0) + (+c.z || 0);
+  for (const dx of [-N.hw, 0, N.hw])
+    for (const dz of [N.z0, 0, N.z1]) if (!wallFinishZoneAt(e, z0 + dz, dx)) return true;
+  return false;
+}
+/**
+ * The closing piece of the niche («Заделка ниши»): the part of the closing layer that is in front of the structural face (the finish by thickness: from the face to the finished face G.yR, flush with it; the part in the wall is the wall's own layer, see vtOf), as wide and high as the niche, of the colour of the face, with a round hole for the sleeve (the
+ * thread Ø1″ + 2.7 mm of play, a stepped circle round the sleeve: the steps are 1.5 mm, so the hole is up to 2 mm wider than the circle). The body stays behind it; only the sleeve, the rosette and the elbow come out. Not built where a drawn finish zone covers the niche.
+ */
+function vtPlug(mb, e, G) {
+  const N = vtOf(e).niche,
+    z = e.cfg.z,
+    col = wallFaceCol(e) || '#ebe8e1',
+    R = VT.SD / 2 + 1.35,
+    n = 24,
+    y1 = G.yR,
+    y0 = 0;
+  mb.smooth(false);
+  mb.tag('Заделка ниши');
+  // the niche runs from zLo (below the axis) to zHi (above it): the boxes are given low → high, or their faces look inside and render dark
+  const zLo = z + Math.min(N.z0, N.z1),
+    zHi = z + Math.max(N.z0, N.z1);
+  mb.box(-N.hw, y0, zLo, N.hw, y1, z - R, col);
+  mb.box(-N.hw, y0, z + R, N.hw, y1, zHi, col);
+  for (let i = 0; i < n; i++) {
+    const a = z - R + ((2 * R) / n) * i,
+      b = a + (2 * R) / n,
+      m = a < z && b > z ? R : Math.sqrt(Math.max(0, R * R - Math.min(Math.abs(a - z), Math.abs(b - z)) ** 2));
+    mb.box(-N.hw, y0, a, -m, y1, b, col);
+    mb.box(m, y0, a, N.hw, y1, b, col);
+  }
+  mb.smooth(true);
+}
 /** Draws the built-in trap Viega by the drawing of the maker (see VT): the body behind the wall, the sleeve through the finish, the rosette on the finished face, the nut and the elbow with the barb, the outlet down. */
 function vtBuildIn(mb, e) {
   const c = e.cfg,
@@ -157,25 +229,27 @@ function vtBuildIn(mb, e) {
     zb = z - VT.UP;
   mb.smooth(false);
   mb.tag('Корпус сифона Viega');
-  vtBody(mb, -VT.W / 2, VT.W / 2, zb, zt, -VT.D, 0, PP);
+  const dy = G.dy;
+  vtBody(mb, -VT.W / 2, VT.W / 2, zb, zt, -VT.D + dy, dy, PP);
   mb.smooth(true);
+  if (G.open && G.yR > 0.5) vtPlug(mb, e, G);
   mb.tag('Выпуск Ø40');
-  mb.cyl(VT.OUT - 5, VT.OY, zb - VT.P1.l, zb + 2, VT.P1.d / 2, PP, 28);
+  mb.cyl(VT.OUT - 5, VT.OY + dy, zb - VT.P1.l, zb + 2, VT.P1.d / 2, PP, 28);
   mb.tag('Раструб Ø50');
   const zs = zb - VT.P1.l;
-  mb.cyl(VT.OUT, VT.OY, zs - VT.P2.l, zs, VT.P2.d / 2, PP, 32);
+  mb.cyl(VT.OUT, VT.OY + dy, zs - VT.P2.l, zs, VT.P2.d / 2, PP, 32);
   mb.tag('Кромка раструба');
-  mb.cyl(VT.OUT, VT.OY, zs - 4, zs, VT.P2.d / 2 + 2, PP, 32);
+  mb.cyl(VT.OUT, VT.OY + dy, zs - 4, zs, VT.P2.d / 2 + 2, PP, 32);
   mb.tag('Шурупы крепления');
   for (const sx of [-25.5, 25.5]) {
-    mb.tube([sx, -70, z], [sx, 0, z], 2, GR, 8);
-    mb.tube([sx, 0, z], [sx, 2.5, z], 4.5, GR, 10);
+    mb.tube([sx, -70 + dy, z], [sx, dy, z], 2, GR, 8);
+    mb.tube([sx, dy, z], [sx, dy + 2.5, z], 4.5, GR, 10);
   }
   mb.tag('Гильза Ø1″');
-  mb.tube([0, -4, z], [0, G.yN + VX.NL + 2, z], VT.SD / 2 - 1, PP, 20);
+  mb.tube([0, -4 + dy, z], [0, G.yN + VX.NL + 2, z], VT.SD / 2 - 1, PP, 20);
   mb.lod('n');
   mb.tag('Резьба гильзы');
-  for (let y = 4; y < G.yN; y += 3.5) vtRing(mb, y, z, VT.SD / 2 - 0.6, 0.9, PP);
+  for (let y = 4 + dy; y < G.yN; y += 3.5) vtRing(mb, y, z, VT.SD / 2 - 0.6, 0.9, PP);
   mb.lod('');
   mb.tag('Розетка (нерж.)');
   mb.tube([0, G.yR, z], [0, G.yR + 2, z], VT.RO / 2, CHR, 40);
@@ -227,7 +301,7 @@ function vtPorts(e) {
     d = V.dn.includes(+c.dn) ? +c.dn : V.dn[V.dn.length - 1];
   if (V.mount === 'surf') return [{ s: 'k', d, x: 0, y: 55, z: c.z - 260, n: `слив DN${d} вниз` }];
   if (V.mount === 'in')
-    return [{ s: 'k', d, x: VT.OUT, y: VT.OY, z: c.z + vtGeo(e).zEnd, n: `слив DN${d} вниз (раструб)` }];
+    return [{ s: 'k', d, x: VT.OUT, y: VT.OY + vtGeo(e).dy, z: c.z + vtGeo(e).zEnd, n: `слив DN${d} вниз (раструб)` }];
   return [{ s: 'k', d, x: 0, y: 0, z: c.z - 150, n: `слив DN${d} в стену` }];
 }
 function vtBuild(mb, e) {

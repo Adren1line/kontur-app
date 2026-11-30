@@ -17,6 +17,7 @@ import { V3, build3, disposeObj, isNetEnt, key3, sync3D } from '../../view3d/ind
 import { stairDrawUpper } from '../stairs/stairs.js';
 import { wallInfo } from '../walls/walls.js';
 import { wallsFootprint } from './floors.js';
+import { drawRlinkMarks } from './level-links.js';
 
 /* levels (этажи). The model of the current level lives in S.ents (all tools work as before);
    other levels are kept in S.x.lv.ents[id] and are swapped in on switch. 3D shows all levels stacked by elevation.
@@ -120,7 +121,8 @@ export function switchLevel(id, quiet) {
 export function lvMark(z) {
   return (z >= 0 ? '+' : '−') + (Math.abs(z) / 1000).toFixed(3).replace('.', ',');
 }
-function addLevel(o = {}) {
+/** Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns the level. */
+export function addLevel(o = {}) {
   pushUndo();
   const L = LV();
   const top = lvSorted().slice(-1)[0];
@@ -305,6 +307,7 @@ export function drawLvUnderlay() {
   ctx.restore();
 }
 export function drawLvOverlay() {
+  drawRlinkMarks();
   const U = lvUnderlay();
   if (!U || !U.stairs.length || typeof stairDrawUpper !== 'function') return;
   for (const s of U.stairs) stairDrawUpper(s);

@@ -1337,5 +1337,21 @@
   "403-cafe-scene-browser.test.js": [
     "catalog",
     "view3d"
+  ],
+  "794-viega-niche-plug.test.js": [
+    "plumbing",
+    "building"
+  ],
+  "795-tece-catalog-loaded.test.js": [
+    "plumbing"
+  ],
+  "792-vent-riser-link.test.js": [
+    "hvac",
+    "building"
+  ],
+  "793-vent-riser-link-browser.test.js": [
+    "hvac",
+    "building",
+    "view3d"
   ]
 }

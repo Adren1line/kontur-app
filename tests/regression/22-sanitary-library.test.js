@@ -17,7 +17,7 @@ setTimeout(()=>{try{
  ex.cfg.pan='roca-gap-w';ex.cfg.seat=600;console.log('rim warn',/вне регулировки/.test(XT.fix.panel(ex)));ex.cfg.seat=400;
  // user model: duplicate, edit, k3 changes
  const k0=XT.fix.k3(ex)[1];const c=JSON.parse(JSON.stringify(sanM('roca-gap-w','wcw')));c.id='u-test';c.L=600;c.bolt=230;sanStore(c);ex.cfg.pan='u-test';const k1=XT.fix.k3(ex)[1];console.log('k3 differs',k0!==k1,'user listed',sanAll('wcw').some(x=>x.id==='u-test'&&x.user),'grohe supports 230',!/шаг шпилек/.test(XT.fix.panel(ex)));
- ex.cfg.inst='tece-9400400';console.log('tecebase 230 warn',/шаг шпилек 230/.test(XT.fix.panel(ex)));
+ ex.cfg.inst='tece-9300000';console.log('tecebase 230 warn',/шаг шпилек 230/.test(XT.fix.panel(ex)));
  const js=snapshot();restore(js);console.log('persisted in project',(S.x.sanlib||[]).some(x=>x.id==='u-test'));
  // spec rows in full spec
  changed();const sp=XT.fix.spec;let rows=[];XT.fix.spec(S.ents.find(e=>e.type==='fix'&&e.kind==='wcinst'),(sec,k,o,f)=>{const r={q:0,ids:[]};f(r);rows.push(o.name)});console.log('spec',rows.join(' | '));

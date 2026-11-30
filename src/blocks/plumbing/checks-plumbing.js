@@ -29,9 +29,9 @@ import { pwIssues } from './pipe-inwall.js';
 import { VMAX, pipeHyd, sewerChecks } from './pipe-network.js';
 import { PSYS, SEW_MIN, decompose, pipeEnds, pipeModules, pkind, portsOf } from './pipes.js';
 import { rkChecks, rkTees } from './riser-sewer.js';
-import { instGeo } from './sanitary-lib.js';
+import { SAN_RETIRED, instGeo } from './sanitary-lib.js';
 import { pipeFloorHits } from './sewer-gen.js';
-import { vtGeo, vtOf } from './viega-traps.js';
+import { vtGeo, vtOf, vtThin } from './viega-traps.js';
 import { woutFeeds } from './water-outlet.js';
 
 /* the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) */
@@ -305,6 +305,30 @@ checkRule('fix-wm-access', {
   }
 });
 /**
+ * A TECE module that left the catalog (order 44): the project had an installation or a module that the program drew itself (no model of the maker); it was replaced by the loaded one when the project was opened —
+ * the remark says what was replaced by what.
+ */
+checkRule('fix-migrated', {
+  order: 44,
+  sweep: 'ents',
+  types: ['fix'],
+  visible: true,
+  each(e, { add: add_ }) {
+    const c = e.cfg;
+    if (!c || !c.migFrom) return;
+    const to =
+      e.kind === 'wcinst'
+        ? 'TECE ' + String(SAN_RETIRED[c.migFrom] || c.inst).replace('tece-', '')
+        : 'вывод воды со стены';
+    add_(
+      e,
+      'info',
+      `«${c.migFrom}» больше нет в каталоге (в каталоге только модули TECE, загруженные моделью производителя): заменено на ${to}.`,
+      e.p
+    );
+  }
+});
+/**
  * The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must be as thick; with another
  * thickness the sleeve does not fit (a bare wall gives 0 mm).
  */
@@ -315,7 +339,15 @@ checkRule('fix-vtrap', {
   visible: true,
   each(e, { add: add_ }) {
     if (e.kind !== 'vtrap' || !e.cfg || vtOf(e).mount !== 'in') return;
-    const g = vtGeo(e);
+    const g = vtGeo(e),
+      th = vtThin(e);
+    if (th)
+      add_(
+        e,
+        'warn',
+        `Стена ${Math.round(S.ents.find(w => w.id === e.host).th)} мм тонка для встраиваемого сифона Viega ${vtOf(e).art}: нужно не меньше ${Math.round(th)} мм.`,
+        e.p
+      );
     if (!g.ok)
       add_(
         e,

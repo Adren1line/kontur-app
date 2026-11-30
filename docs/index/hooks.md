@@ -28,8 +28,9 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:1431 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:1437 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
+| 60 | (встроена) | src/blocks/hvac/vent-links.js:440 | hvac |
 
 ## afterRestore
 
@@ -37,7 +38,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/levels.js:531 | building |
+| 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/levels.js:534 | building |
 | 50 (по умолчанию) | (встроена) | src/blocks/view2d/viewport.js:165 | view2d |
 | 50 (по умолчанию) | (встроена) | src/blocks/views/sheet-win.js:164 | views |
 
@@ -72,7 +73,7 @@
 | `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1679 | views | views 1 |
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:118) | src/ui/layout.js:128 | shell | shell 1 |
 | `uiHooks.dimStyle` | openDimStyle (src/blocks/views/sheet-ui.js:1985) | src/blocks/views/sheet-ui.js:2034 | views | shell 2 |
-| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:415 | shell | model 1 |
+| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:416 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:93) | src/ui/layout.js:110 | shell | view2d 1 |
 | `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:57) | src/blocks/view3d/flow-fx.js:736 | view3d | view3d 1 |
 | `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:445 | view3d | view3d 1 |
@@ -99,7 +100,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:616 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:630 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -139,14 +140,16 @@
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 40 | (встроена) | src/app/migrate.js:25 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:626 | electrical |
-| 50 | (встроена) | src/blocks/hvac/air-calc.js:1154 | hvac |
+| 50 | (встроена) | src/blocks/hvac/air-calc.js:1254 | hvac |
 | 55 | (встроена) | src/blocks/plumbing/pipes.js:95 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
+| 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:396 | plumbing |
+| 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:675 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:462) | src/blocks/building/walls/walls.js:1429 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:462) | src/blocks/building/walls/walls.js:1435 | building |
 | 95 | (встроена) | src/app/migrate.js:51 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 
@@ -156,7 +159,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:96 | src/blocks/plumbing/manifold-ed.js:1632 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2144 |
+| `libmodel` | src/blocks/catalog/model-lib.js:96 | src/blocks/plumbing/manifold-ed.js:1632 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2118 |
 | `model:ents-changed` | src/core/history.js:391 | — |
 
 ## specSection
@@ -210,11 +213,12 @@
 | 39 | `openings-overlap` |  | src/blocks/building/checks-building.js:107 | building |
 | 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:65 | plumbing |
 | 42 | `pipe` |  | src/blocks/plumbing/checks-plumbing.js:115 | plumbing |
+| 44 | `fix-migrated` |  | src/blocks/plumbing/checks-plumbing.js:311 | plumbing |
 | 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:191 | plumbing |
-| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:346 | plumbing |
-| 46 | `fix-riserk` |  | src/blocks/plumbing/checks-plumbing.js:332 | plumbing |
+| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:378 | plumbing |
+| 46 | `fix-riserk` |  | src/blocks/plumbing/checks-plumbing.js:364 | plumbing |
 | 46 | `fix-socket` |  | src/blocks/electrical/checks-electrical.js:111 | electrical |
-| 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:311 | plumbing |
+| 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:335 | plumbing |
 | 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:211 | plumbing |
 | 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:275 | plumbing |
 | 50 | `wall` |  | src/blocks/building/checks-building.js:148 | building |
@@ -226,13 +230,14 @@
 | 62 | `switches` |  | src/blocks/electrical/checks-electrical.js:140 | electrical |
 | 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:141 | electrical |
 | 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:142 | electrical |
-| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:342 | plumbing |
-| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:343 | plumbing |
+| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:374 | plumbing |
+| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:375 | plumbing |
 | 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:143 | electrical |
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:243 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
 | 80 | `hatches` |  | src/blocks/building/checks-building.js:244 | building |
 | 82 | `slab-passages` |  | src/blocks/building/checks-building.js:245 | building |
+| 83 | `level-links` |  | src/blocks/building/slabs/level-links.js:391 | building |
 | 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:145 | electrical |
 | 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:144 | electrical |
 | 86 | `air-exchange` |  | src/blocks/hvac/checks-hvac.js:19 | hvac |

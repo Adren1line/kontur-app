@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-+2sq+p0aYrwzLcf5GIZ0s8ENsd1zLRbT9J4dyH5cv3I=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-uS0OiUb5er6/4EGZaqlcHcInwjoaZmL9lH8oF2vtRac=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18487,7 +18487,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.120';
+const APP_VER = '59.121';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -26383,6 +26383,12 @@ function wallOpeningNiches(w) {
             'Ниша под встраиваемый сифон Viega',
             fs
           );
+        if (V.mount === 'in' && V.niche.skip > 0) {
+          // the closing layer is the wall itself (flush with the face): the niche is behind it, the layer has a hole for the sleeve only
+          out[out.length - 1].skip = V.niche.skip;
+          add_(e, e.p, V.hole, fz + c.z - V.hole, fz + c.z + V.hole, V.niche.skip, 'Отверстие под гильзу', fs);
+          out[out.length - 1].noFrame = true;
+        }
       } else if (e.kind === 'hyg') {
         const g = hygGeo(e);
         if (g.V.type === 'concealed')
@@ -37719,7 +37725,6 @@ const INS_NOT = { joinwalls: 1, lcalc: 1, zmerge: 1, ztrans: 1 };
 const INS_EXTRA = {
   plumb: [
     ['Смеситель для раковины', 'mixer'],
-    ['Модуль TECEprofil', 'tecemod', 'раковина, тумба, смеситель'],
     ['Вывод воды со стены', 'wout', 'планка, водорозетки, выпуск К1'],
     ['Душевая система', 'shsys'],
     ['Гигиенический душ', 'hyg'],
@@ -41547,7 +41552,7 @@ const WSDEF = [
     ab: 'Клим.',
     g: [
       ['Отопление', ['rad', 'ufh']],
-      ['Вентиляция', ['duct', 'vterm', 'vshaft']],
+      ['Вентиляция', ['duct', 'vterm', 'vshaft', 'ventlink']],
       ['Расчёт', ['avcalc', 'acalc']],
       ['Оборудование', ['ahu', 'silencer', 'plenum']],
       ['Детали', ['reducer', 'ductee', 'distbox', 'flexconn']],
@@ -41685,6 +41690,7 @@ const TLBL = {
   duct: 'Воздуховод',
   vterm: 'Решётка',
   vshaft: 'Вентканал',
+  ventlink: 'Связь этажей',
   avcalc: 'Климат',
   ac: 'Кондиционер',
   acfreon: 'Фреон',
@@ -51303,6 +51309,7 @@ XT.fix = {
 
 
 
+
 /* sanitary model library: GROHE / TECE installations, Roca WC pans
    Frame follows the pan: drain/flush axes and studs come from the pan
    model and the chosen rim height; inlet side and bend direction come
@@ -51376,39 +51383,6 @@ const SANLIB0 = [
       'Пониженная рама — под окном, под скатом, у низкой перегородки',
       'Тот же клапан, отвод и подключения, что у версии 1,13 м',
       'Артикул уточните у поставщика (у серии несколько вариантов 0,82 м)'
-    ]
-  },
-  {
-    id: 'tece-9300302',
-    cat: 'inst',
-    look: 'tece',
-    brand: 'TECE',
-    series: 'TECEprofil',
-    art: '9300302',
-    name: 'TECEprofil модуль для WC, 1120 мм',
-    H: 1120,
-    W: 500,
-    D: 150,
-    legs: 200,
-    frameCol: '#8d949c',
-    bendCol: '#585d64',
-    cistCol: '#e7ecf2',
-    cist: { w: 390, d: 95, top: 1070, bot: 580, kind: 'Uni-бачок 10 л' },
-    flush: '6 л (переключается на 4,5 / 7,5 / 9 л), частичный 3 л',
-    drainZ: 220,
-    flushZ: 320,
-    bolts: [180, 230],
-    inlet: { sides: ['left', 'right'], z: 1030, valve: 'наружная резьба R ½″ сбоку, под быстроразъёмные адаптеры' },
-    plate: { w: 220, h: 150, z: 1000, style: 'tece', name: 'TECEloop / TECEnow 220×150' },
-    plateIncl: false,
-    feats: [
-      'Uni-бачок 10 л: одинарный или двойной смыв, объём меняется в любой момент',
-      'Наполнительный клапан малошумный, гр. I по DIN 4109',
-      'Отвод DN90 PP + переходник DN90/100 — годится и для горизонтального монтажа',
-      'Смывная труба 269 мм с уплотнительным кольцом (сухой монтаж)',
-      'Две шпильки M12 с гайками',
-      'Клавиша ставится по системе «easy fit»',
-      'Опция: керамическая надставка под высоту сиденья 48 см (DIN 18040)'
     ]
   },
   {
@@ -51540,35 +51514,6 @@ const SANLIB0 = [
       'Модель производителя TECE (3D): короб глубиной 8 см для встраивания в стену',
       'Подвод воды сверху',
       'Шпильки M12'
-    ]
-  },
-  {
-    id: 'tece-9400400',
-    cat: 'inst',
-    look: 'tece',
-    brand: 'TECE',
-    series: 'TECEbase',
-    art: '9400400',
-    name: 'TECEbase kit (модуль + клавиша), 1120 мм',
-    H: 1120,
-    W: 500,
-    D: 150,
-    legs: 200,
-    frameCol: '#8d949c',
-    bendCol: '#585d64',
-    cistCol: '#e7ecf2',
-    cist: { w: 390, d: 95, top: 1070, bot: 580, kind: 'бачок 10 л' },
-    flush: 'частичный 3 л, полный 4,5 / 7,5 / 9 л',
-    drainZ: 220,
-    flushZ: 320,
-    bolts: [180],
-    inlet: { sides: ['left', 'right'], z: 1030, valve: 'R ½″ сбоку' },
-    plate: { w: 220, h: 150, z: 1000, style: 'round', name: 'TECEbase, белая (в комплекте)' },
-    plateIncl: true,
-    feats: [
-      'Комплект: модуль с бачком, клавиша, крепёж, шпильки, патрубки',
-      'Шпильки с шагом 180 мм',
-      'Опция: звукоизоляционная прокладка'
     ]
   },
   {
@@ -51712,10 +51657,24 @@ function sanFill(m) {
   if (o.inlet && !o.inlet.sides.length) o.inlet.sides = ['left'];
   return o;
 }
+/**
+ * The installation records that left the catalog (TECE modules that the program drew itself, without a file of the maker) and the loaded record that stands in for each (the same purpose and height 1120 mm).
+ * Older projects keep the old id in the element; it is replaced when the project is opened (see the step below) and by sanM.
+ */
+const SAN_RETIRED = { 'tece-9300302': 'tece-9300000', 'tece-9400400': 'tece-9300000' };
 function sanM(id, cat) {
+  if (cat === 'inst' && SAN_RETIRED[id]) id = SAN_RETIRED[id];
   const l = sanAll(cat);
   return sanFill(l.find(x => x.id === id) || l.find(x => x.id === SANDEF[cat]) || l[0]);
 }
+// a project with a retired TECE installation: the element gets the loaded record (cfg.inst) and remembers the old id (cfg.migFrom — the remark of the check «fix-migrated»)
+migrate.step(() => {
+  for (const e of S.ents)
+    if (e.type === 'fix' && e.kind === 'wcinst' && e.cfg && SAN_RETIRED[e.cfg.inst]) {
+      e.cfg.migFrom = e.cfg.inst;
+      e.cfg.inst = SAN_RETIRED[e.cfg.inst];
+    }
+}, 56);
 function sanStore(m) {
   const u = sanUser();
   const i = u.findIndex(x => x.id === m.id);
@@ -51876,6 +51835,27 @@ function wallFinishAt(e, zz) {
   const wi = wallInfo(host),
     side = dot(sub(e.p, host.a), wi.n) >= 0 ? 1 : -1;
   return faceFinishAt(host, side, dot(sub(e.p, host.a), wi.u), zz).th;
+}
+/**
+ * The finish zone (a drawn layer of the wall: tile, panels, paint) that stands in front of a wall item e at the height zz and the shift dx along the wall (mm, from the item); null when the face is
+ * bare there or the finish is only the thickness of the face (fa / fb) without a drawn layer, and without a host.
+ */
+function wallFinishZoneAt(e, zz, dx = 0) {
+  const host = instHost(e);
+  if (!host) return null;
+  const wi = wallInfo(host),
+    side = dot(sub(e.p, host.a), wi.n) >= 0 ? 1 : -1;
+  return faceFinishAt(host, side, dot(sub(e.p, host.a), wi.u) + dx, zz).zone;
+}
+/**
+ * The colour of the finished face of the host wall in front of a wall item e (the finish of its side: the paint, the plaster; '' without a host or a finish colour).
+ */
+function wallFaceCol(e) {
+  const host = instHost(e);
+  if (!host) return '';
+  const wi = wallInfo(host),
+    f = dot(sub(e.p, host.a), wi.n) >= 0 ? host.fa : host.fb;
+  return f && f.k !== 'none' && hexOk(f.col) ? f.col : '';
 }
 function instGeo(e) {
   const M = instOf(e),
@@ -59737,19 +59717,39 @@ const VT = {
 };
 /** The extra sizes that the drawing does not give (taken by its scale): the rosette 9 mm deep, 20 mm of the thread behind it, the nut Ø44 × 15, the barb 4 × 10 mm. */
 const VX = { RT: 9, TH: 20, NR: 22, NL: 15, BARB: 4, BP: 10, BR: [7.5, 10.5], BC: 7 };
-const vtOf = e => VTRAP[e.cfg.v] || VTRAP['636364'];
+/** The record of the trap of the fixture e (VTRAP entry by cfg.v), without the niche fitted to the wall (see vtOf). */
+const vtRec = e => VTRAP[e.cfg.v] || VTRAP['636364'];
+/**
+ * The record of the trap e. For a built-in one the depth of the niche (niche.d) is the actual one: the body 50 + 5 mm of play and the closing layer in front of it (deeper by the sinking of the body, see vtGeo),
+ * at most the wall less 15 mm (a thinner wall gets the remark of the check «fix-vtrap» — vtThin); niche.skip is the closing layer inside the wall (the wall keeps its own material there, flush with the face, with
+ * the hole of the half-width `hole` for the sleeve; the part of the finish that is outside the wall is the mesh «Заделка ниши»).
+ */
+const vtOf = e => {
+  const r = vtRec(e);
+  if (r.mount !== 'in') return r;
+  const w = e.host != null ? S.ents.find(x => x.id === e.host) : null,
+    d = r.niche.d - vtGeo(e).dy;
+  return {
+    ...r,
+    niche: { ...r.niche, d: w && w.th ? Math.min(d, w.th - 15) : d, skip: Math.max(0, -vtGeo(e).dy) },
+    hole: VT.SD / 2 + 1.35
+  };
+};
 
 /**
  * The geometry of the built-in trap e in its local frame (y = 0 is the structural face of the wall, z of the model is the axis of the hose connection): the finish in front of the wall fin (mm, 0 without a host),
- * the length of the sleeve L (the finish clamped to 20–60 mm, 40 mm when the finish is not known), whether the finish is within the range of the sleeve (ok; true without a host), the y of the rosette yR (its back plane
+ * the length of the sleeve L (the finish clamped to 20–60 mm, 40 mm when the finish is not known), whether the niche is closed by the program (open: no drawn finish; then the body is shifted by dy so that the closing layer L ends flush with the finished face), whether the finish is within the range of the sleeve (ok; true without a host; with a niche closed by the program only a finish over 60 mm is a fault), the y of the rosette yR (its back plane
  * stands on the finished face), of the nut yN and of the axis of the hose elbow yE, the z of the tip of the barb (zTip) and of the foot of the socket (zEnd) relative to the axis.
  */
 function vtGeo(e) {
   const c = e.cfg,
     host = e.host != null,
     fin = host ? Math.max(0, wvFace(e, (e.z || 0) + (+c.z || 0))) : 0,
-    L = fin > 0 ? Math.min(VT.SL[1], Math.max(VT.SL[0], fin)) : 40,
-    yR = fin > 0 ? fin : L,
+    open = host && vtNicheOpen(e),
+    L = fin > 0 || open ? Math.min(VT.SL[1], Math.max(VT.SL[0], fin)) : 40,
+    // the body sinks (dy < 0) or stands off (dy > 0) so that the closing layer of the length of the sleeve ends flush with the finished face (only where the niche is closed by the program, not by a drawn finish)
+    dy = open ? fin - L : 0,
+    yR = fin > 0 ? fin : open ? 0 : L,
     yN = yR + VX.RT + VX.TH,
     yE = yN + VT.ELB,
     zTip = -14 - VX.BARB * VX.BP;
@@ -59757,13 +59757,24 @@ function vtGeo(e) {
     fin,
     L,
     host,
-    ok: !host || (fin >= VT.SL[0] && fin <= VT.SL[1]),
+    open,
+    dy,
+    ok: !host || (open ? fin <= VT.SL[1] : fin >= VT.SL[0] && fin <= VT.SL[1]),
     yR,
     yN,
     yE,
     zTip,
     zEnd: -VT.UP - VT.P1.l - VT.P2.l
   };
+}
+/**
+ * The thickness of the wall (mm) that the built-in trap e needs when the wall is too thin for it, else 0: the niche (the body 50 + 5 mm of play, deeper by the sinking of the body where the program closes the niche)
+ * and 15 mm of the wall behind it. A thinner wall gets the niche cut to leave 15 mm (vtOf) and the remark of the check «fix-vtrap».
+ */
+function vtThin(e) {
+  const w = e.host != null ? S.ents.find(x => x.id === e.host) : null,
+    need = vtRec(e).niche.d - vtGeo(e).dy + 15;
+  return w && w.th && w.th < need ? need : 0;
 }
 /**
  * The end of the hose [x, y, z] (the local frame of the machine e) that stands on the barb of the elbow of a built-in trap Viega next to the port q ({ x, z } in the local frame of e): the nearest trap
@@ -59828,6 +59839,47 @@ function vtBody(mb, x0, x1, z0, z1, y0, y1, col) {
     mb.tri3(col, [a[0], y0, a[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]);
   }
 }
+/**
+ * Does the niche of the trap e stand open in the face of the wall (no drawn finish layer covers it): a host wall with no finish zone over the whole mouth of the niche. A free trap and a wall with a drawn
+ * finish zone need no closing piece.
+ */
+function vtNicheOpen(e) {
+  if (e.host == null) return false;
+  const c = e.cfg,
+    N = vtRec(e).niche,
+    z0 = (e.z || 0) + (+c.z || 0);
+  for (const dx of [-N.hw, 0, N.hw])
+    for (const dz of [N.z0, 0, N.z1]) if (!wallFinishZoneAt(e, z0 + dz, dx)) return true;
+  return false;
+}
+/**
+ * The closing piece of the niche («Заделка ниши»): the part of the closing layer that is in front of the structural face (the finish by thickness: from the face to the finished face G.yR, flush with it; the part in the wall is the wall's own layer, see vtOf), as wide and high as the niche, of the colour of the face, with a round hole for the sleeve (the
+ * thread Ø1″ + 2.7 mm of play, a stepped circle round the sleeve: the steps are 1.5 mm, so the hole is up to 2 mm wider than the circle). The body stays behind it; only the sleeve, the rosette and the elbow come out. Not built where a drawn finish zone covers the niche.
+ */
+function vtPlug(mb, e, G) {
+  const N = vtOf(e).niche,
+    z = e.cfg.z,
+    col = wallFaceCol(e) || '#ebe8e1',
+    R = VT.SD / 2 + 1.35,
+    n = 24,
+    y1 = G.yR,
+    y0 = 0;
+  mb.smooth(false);
+  mb.tag('Заделка ниши');
+  // the niche runs from zLo (below the axis) to zHi (above it): the boxes are given low → high, or their faces look inside and render dark
+  const zLo = z + Math.min(N.z0, N.z1),
+    zHi = z + Math.max(N.z0, N.z1);
+  mb.box(-N.hw, y0, zLo, N.hw, y1, z - R, col);
+  mb.box(-N.hw, y0, z + R, N.hw, y1, zHi, col);
+  for (let i = 0; i < n; i++) {
+    const a = z - R + ((2 * R) / n) * i,
+      b = a + (2 * R) / n,
+      m = a < z && b > z ? R : Math.sqrt(Math.max(0, R * R - Math.min(Math.abs(a - z), Math.abs(b - z)) ** 2));
+    mb.box(-N.hw, y0, a, -m, y1, b, col);
+    mb.box(m, y0, a, N.hw, y1, b, col);
+  }
+  mb.smooth(true);
+}
 /** Draws the built-in trap Viega by the drawing of the maker (see VT): the body behind the wall, the sleeve through the finish, the rosette on the finished face, the nut and the elbow with the barb, the outlet down. */
 function vtBuildIn(mb, e) {
   const c = e.cfg,
@@ -59839,25 +59891,27 @@ function vtBuildIn(mb, e) {
     zb = z - VT.UP;
   mb.smooth(false);
   mb.tag('Корпус сифона Viega');
-  vtBody(mb, -VT.W / 2, VT.W / 2, zb, zt, -VT.D, 0, PP);
+  const dy = G.dy;
+  vtBody(mb, -VT.W / 2, VT.W / 2, zb, zt, -VT.D + dy, dy, PP);
   mb.smooth(true);
+  if (G.open && G.yR > 0.5) vtPlug(mb, e, G);
   mb.tag('Выпуск Ø40');
-  mb.cyl(VT.OUT - 5, VT.OY, zb - VT.P1.l, zb + 2, VT.P1.d / 2, PP, 28);
+  mb.cyl(VT.OUT - 5, VT.OY + dy, zb - VT.P1.l, zb + 2, VT.P1.d / 2, PP, 28);
   mb.tag('Раструб Ø50');
   const zs = zb - VT.P1.l;
-  mb.cyl(VT.OUT, VT.OY, zs - VT.P2.l, zs, VT.P2.d / 2, PP, 32);
+  mb.cyl(VT.OUT, VT.OY + dy, zs - VT.P2.l, zs, VT.P2.d / 2, PP, 32);
   mb.tag('Кромка раструба');
-  mb.cyl(VT.OUT, VT.OY, zs - 4, zs, VT.P2.d / 2 + 2, PP, 32);
+  mb.cyl(VT.OUT, VT.OY + dy, zs - 4, zs, VT.P2.d / 2 + 2, PP, 32);
   mb.tag('Шурупы крепления');
   for (const sx of [-25.5, 25.5]) {
-    mb.tube([sx, -70, z], [sx, 0, z], 2, GR, 8);
-    mb.tube([sx, 0, z], [sx, 2.5, z], 4.5, GR, 10);
+    mb.tube([sx, -70 + dy, z], [sx, dy, z], 2, GR, 8);
+    mb.tube([sx, dy, z], [sx, dy + 2.5, z], 4.5, GR, 10);
   }
   mb.tag('Гильза Ø1″');
-  mb.tube([0, -4, z], [0, G.yN + VX.NL + 2, z], VT.SD / 2 - 1, PP, 20);
+  mb.tube([0, -4 + dy, z], [0, G.yN + VX.NL + 2, z], VT.SD / 2 - 1, PP, 20);
   mb.lod('n');
   mb.tag('Резьба гильзы');
-  for (let y = 4; y < G.yN; y += 3.5) vtRing(mb, y, z, VT.SD / 2 - 0.6, 0.9, PP);
+  for (let y = 4 + dy; y < G.yN; y += 3.5) vtRing(mb, y, z, VT.SD / 2 - 0.6, 0.9, PP);
   mb.lod('');
   mb.tag('Розетка (нерж.)');
   mb.tube([0, G.yR, z], [0, G.yR + 2, z], VT.RO / 2, CHR, 40);
@@ -59909,7 +59963,7 @@ function vtPorts(e) {
     d = V.dn.includes(+c.dn) ? +c.dn : V.dn[V.dn.length - 1];
   if (V.mount === 'surf') return [{ s: 'k', d, x: 0, y: 55, z: c.z - 260, n: `слив DN${d} вниз` }];
   if (V.mount === 'in')
-    return [{ s: 'k', d, x: VT.OUT, y: VT.OY, z: c.z + vtGeo(e).zEnd, n: `слив DN${d} вниз (раструб)` }];
+    return [{ s: 'k', d, x: VT.OUT, y: VT.OY + vtGeo(e).dy, z: c.z + vtGeo(e).zEnd, n: `слив DN${d} вниз (раструб)` }];
   return [{ s: 'k', d, x: 0, y: 0, z: c.z - 150, n: `слив DN${d} в стену` }];
 }
 function vtBuild(mb, e) {
@@ -72642,6 +72696,7 @@ function initQuality() {
 
 
 
+
 /* levels (этажи). The model of the current level lives in S.ents (all tools work as before);
    other levels are kept in S.x.lv.ents[id] and are swapped in on switch. 3D shows all levels stacked by elevation.
    level: {id, n, z: отметка ±0.000 этажа (чистый пол) в проекте, h: высота этажа (пол–пол), top: отметка верха плиты от ±0.000, slab: толщина плиты} */
@@ -72744,6 +72799,7 @@ function switchLevel(id, quiet) {
 function lvMark(z) {
   return (z >= 0 ? '+' : '−') + (Math.abs(z) / 1000).toFixed(3).replace('.', ',');
 }
+/** Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns the level. */
 function addLevel(o = {}) {
   pushUndo();
   const L = LV();
@@ -72929,6 +72985,7 @@ function drawLvUnderlay() {
   ctx.restore();
 }
 function drawLvOverlay() {
+  drawRlinkMarks();
   const U = lvUnderlay();
   if (!U || !U.stairs.length || typeof stairDrawUpper !== 'function') return;
   for (const s of U.stairs) stairDrawUpper(s);
@@ -81227,6 +81284,7 @@ defineTools({
 
 
 
+
 /* вентканалы и шахты: ж/б вентблок МКД со спутниками, кирпичный (частный дом), модульный блочный, стальной/ПВХ в коробе
    local: x along the face, y from the wall (0) into the room (D), z up */
 var VSK = {
@@ -81380,6 +81438,20 @@ function vsLayout(e) {
     D = Math.max(D, c.h);
   });
   return { W: x, D: D + 2 * tw, tw, twi, cells };
+}
+/**
+ * The axis of channel i of a shaft in the plan and its section: { x, y, shape, d, w, hh } (a round steel channel — Ø, the
+ * others — the width along the face × the depth), or null.
+ */
+function vshaftChannel(e, i) {
+  const c = e.ch && e.ch[i];
+  if (!c) return null;
+  const L = vsLayout(e);
+  const cc = L.cells[i];
+  const q = LP(e, (cc.x0 + cc.x1) / 2 - L.W / 2, L.tw + cc.h / 2);
+  return c.role === 'round'
+    ? { x: q.x, y: q.y, shape: 'round', d: c.w, w: c.w, hh: c.w }
+    : { x: q.x, y: q.y, shape: 'rect', d: Math.round(Math.sqrt(c.w * c.h)), w: c.w, hh: c.h };
 }
 function vsPoly(e) {
   const L = vsLayout(e);
@@ -81608,6 +81680,7 @@ XT.vshaft = {
         xRows(e, rows) +
           `<dt></dt><dd><button class="btn" data-xa="vsadd">+ Канал</button> <button class="btn" data-xa="vsdel">− последний</button></dd>`
       ],
+      ['Связь с этажами', `${ventLinksOf(lvCur().id, e.id).length}`, ventLinkPanel(e, lvCur().id)],
       ['Нормы', '', `<dt></dt><dd class="info" style="text-align:left">${VSNORM[e.kind] || VSNORM.def}</dd>`]
     ]);
   },
@@ -81621,6 +81694,7 @@ XT.vshaft = {
     }
   },
   action(e, a) {
+    if (ventLinkAction(e, a)) return;
     pushUndo();
     if (a === 'vsadd') {
       const l = e.ch[e.ch.length - 1] || { w: 140, h: 140, role: 'single' };
@@ -82073,6 +82147,7 @@ function galvSpec(e, L, H, put, S_) {
 
 
 
+
 /** Default norms (the ТЗ of the customer: living 30–60 m³/h per person, kitchen 100–150, bathrooms 50–100). */
 const AV_NORM = {
   person: 60, // m³/h per person in living rooms
@@ -82227,8 +82302,8 @@ function avRole(sysId) {
   return 'sup';
 }
 /** Air terminals; grille adapters with slot grilles count as terminals of their system. */
-const avTerms = () =>
-  S.ents.filter(
+const avTerms = (ents = S.ents) =>
+  ents.filter(
     e =>
       (e.type === 'dev' && visible(e) && DEVK[e.kind] && DEVK[e.kind].f === 'vterm' && !/vunit|vfan/.test(e.kind)) ||
       (e.type === 'hvu' && e.kind === 'plen' && visible(e))
@@ -82441,25 +82516,61 @@ function avCooling() {
 }
 
 /* ---------- duct network ---------- */
+/** Height of a duct point: its own, else the height of the duct, mm. */
+const pz_ = (e, p) => (p.z != null ? +p.z : +e.z || 0);
 const avKey = p => Math.round(p.x / 30) + ':' + Math.round(p.y / 30);
 /**
  * The network of one system: pieces of ducts between joints, the source, terminals, flows, pressure.
  * Returns { sys, src, srcName, pieces, terms, crit, ok, msg }.
  */
-function avNet(sysId) {
+function avNet(sysId, o = {}) {
   const N = avNorm();
-  const ducts = S.ents.filter(e => e.type === 'duct' && visible(e) && e.sys === sysId && e.pts && e.pts.length >= 2);
+  const ents = o.ents || S.ents,
+    lvId = o.lv != null ? o.lv : LV().cur;
+  const ducts = ents.filter(e => e.type === 'duct' && visible(e) && e.sys === sysId && e.pts && e.pts.length >= 2);
   const res = { sys: sysId, pieces: [], terms: [], crit: 0, ok: false, msg: '' };
   if (!ducts.length) {
     res.msg = 'нет воздуховодов';
     return res;
   }
+  // the vertical ends of the risers: the two ends of a vertical duct are two nodes (a key with the end), a duct that
+  // meets a riser end at its height is joined to that node
+  const vends = [];
+  for (const d of ducts)
+    for (const v of ductVertEnds(d))
+      vends.push({ x: d.pts[v.i].x, y: d.pts[v.i].y, z: v.z, k: v.end === 'top' ? 'T' : 'B' });
+  const K = (p, d) => {
+    const k = avKey(p);
+    if (!vends.length || !d) return k;
+    const z = p.z != null ? +p.z : +d.z || 0;
+    const v = vends.find(q => Math.hypot(q.x - p.x, q.y - p.y) < 3 && Math.abs(q.z - z) < 60);
+    return v ? k + v.k : k;
+  };
   // tees: a duct end that lands inside another duct of the system splits that duct there
   const cuts = new Map(ducts.map(d => [d, []]));
   for (const d of ducts)
     for (const end of [d.pts[0], d.pts[d.pts.length - 1]])
       for (const o of ducts) {
         if (o === d) continue;
+        // a branch on the middle of a vertical run (a riser) is cut at its height
+        if (
+          o.pts.length === 2 &&
+          dist(o.pts[0], o.pts[1]) < 2.5 &&
+          Math.abs(pz_(o, o.pts[0]) - pz_(o, o.pts[1])) > 50
+        ) {
+          const z0 = Math.min(pz_(o, o.pts[0]), pz_(o, o.pts[1])),
+            z1 = Math.max(pz_(o, o.pts[0]), pz_(o, o.pts[1])),
+            ze = pz_(d, end);
+          const r0 = o.shape === 'rect' ? Math.max(+o.w || 0, +o.hh || 0) / 2 : (+o.d || 0) / 2;
+          if (dist(o.pts[0], end) < 40 + r0 && ze > z0 + 60 && ze < z1 - 60)
+            cuts.get(o).push({
+              i: 1,
+              p: Object.assign(P(o.pts[0].x, o.pts[0].y), { z: ze }),
+              s: Math.abs(ze - pz_(o, o.pts[0])),
+              v: true
+            });
+          continue;
+        }
         for (let i = 1; i < o.pts.length; i++) {
           const q = segPt(o.pts[i - 1], o.pts[i], end);
           // a branch joins the main on its side (a saddle, a flexible tap): its end may stand off the axis by the
@@ -82477,7 +82588,7 @@ function avNet(sysId) {
       .sort((a, b) => a.i - b.i || a.s - b.s)
       .filter(c => {
         const k = avKey(c.p);
-        if (seenK.has(k) || dist(c.p, d.pts[c.i]) < 1) return false; // a cut at a vertex is taken at the next segment start
+        if (seenK.has(k) || (!c.v && dist(c.p, d.pts[c.i]) < 1)) return false; // a cut at a vertex is taken at the next segment start
         seenK.add(k);
         return true;
       });
@@ -82495,9 +82606,14 @@ function avNet(sysId) {
     res.pieces.push({ d, pts: cur });
   }
   for (const pc of res.pieces) {
-    pc.a = avKey(pc.pts[0]);
-    pc.b = avKey(pc.pts[pc.pts.length - 1]);
+    pc.a = K(pc.pts[0], pc.d);
+    pc.b = K(pc.pts[pc.pts.length - 1], pc.d);
     pc.L = plen(pc.pts) / 1000;
+    // a vertical run counts by its height
+    if (pc.d)
+      for (let i = 1; i < pc.pts.length; i++)
+        if (dist(pc.pts[i - 1], pc.pts[i]) < 2.5)
+          pc.L += Math.abs(pz_(pc.d, pc.pts[i]) - pz_(pc.d, pc.pts[i - 1])) / 1000;
   }
   // inline parts (silencer, reducer, tee) stand in the gap between two ducts: the part is a piece of the run from
   // its inlet to each outlet, so the network goes on through it
@@ -82517,7 +82633,7 @@ function avNet(sysId) {
       }
     return best;
   };
-  for (const u of S.ents) {
+  for (const u of ents) {
     if (u.type !== 'hvu' || !visible(u) || !['sil', 'red', 'tee', ...Object.keys(RF_KIND)].includes(u.kind)) continue;
     const sp = (hvHooksAv.spigots ? hvHooksAv.spigots(u) : []).map(q => endK(P(q.p[0], q.p[1]))).filter(Boolean);
     if (sp.length < 2) continue;
@@ -82538,7 +82654,31 @@ function avNet(sysId) {
     nodeP.set(pc.b, pc.pts[pc.pts.length - 1]);
   }
   const tAt = new Map();
-  for (const t of avTerms().filter(t => t.sys === sysId)) {
+  // the risers that go on to the level above: what the upper floors take is one more terminal at the end of the transition
+  // (its flow and the pressure it needs come from the net of that level, taken the same way)
+  const upLinks = (o.depth || 0) < 4 ? rlinkList('vent').filter(l => l.a.lv === lvId && l.sysId === sysId && l.jl) : [];
+  for (const l of upLinks) {
+    const jn = nearNode(nodeP, l.jl);
+    if (!jn) continue;
+    const sub = avNet(sysId, { ents: lvEntsOf(l.b.lv), lv: l.b.lv, depth: (o.depth || 0) + 1, from: l.id });
+    if (!sub.ok) continue;
+    const vt = {
+      type: 'vlink',
+      kind: 'vlink',
+      id: l.id,
+      sys: sysId,
+      virtual: true,
+      flow: Math.round(sub.Qt || 0),
+      p: P(l.jl.x, l.jl.y),
+      dp0: sub.crit + (sub.intake || 0),
+      lvName: (LV().list.find(v => v.id === l.b.lv) || {}).n || '',
+      sub
+    };
+    if (!tAt.has(jn)) tAt.set(jn, []);
+    tAt.get(jn).push(vt);
+    res.terms.push({ t: vt, node: jn, flow: vt.flow });
+  }
+  for (const t of avTerms(ents).filter(t => t.sys === sysId)) {
     let best = null,
       bd = t.type === 'hvu' ? hvDim(t)[0] / 2 + 500 : 450;
     for (const d of ducts)
@@ -82547,7 +82687,7 @@ function avNet(sysId) {
         [d.to, d.pts.length - 1]
       ])
         if (id === t.id) {
-          best = avKey(d.pts[i]);
+          best = K(d.pts[i], d);
           bd = 0;
         }
     if (!best)
@@ -82565,7 +82705,7 @@ function avNet(sysId) {
   // source: air handling unit / fan of the system, a ducted AC, else a free end without terminal
   let src = null,
     srcName = '';
-  const units = S.ents.filter(
+  const units = ents.filter(
     e =>
       visible(e) &&
       ((e.type === 'dev' && (e.kind === 'vunit' || (e.kind === 'vfan' && (!e.sys || e.sys === sysId)))) ||
@@ -82613,6 +82753,17 @@ function avNet(sysId) {
       }
     if (src) break;
   }
+  // an upper level without a machine: the net starts at the riser that comes from the level below
+  if (!src)
+    for (const l of rlinkList('vent').filter(l => l.b.lv === lvId && l.sysId === sysId && l.ju)) {
+      const jn = nearNode(nodeP, l.ju);
+      if (jn && !tAt.has(jn)) {
+        src = jn;
+        srcName = `стояк с этажа «${(LV().list.find(v => v.id === l.a.lv) || {}).n || ''}»`;
+        res.fromLink = l.id;
+        break;
+      }
+    }
   const deg = new Map();
   for (const pc of res.pieces) {
     deg.set(pc.a, (deg.get(pc.a) || 0) + 1);
@@ -82794,6 +82945,11 @@ function avNet(sysId) {
   }
   for (const r of res.terms) {
     const t = r.t;
+    if (t.virtual) {
+      r.F = 1;
+      r.zeta = 0;
+      continue;
+    }
     const s = t.type === 'hvu' ? null : sizeWH(t.size || (DEVK[t.kind] || {}).size);
     r.F = s
       ? s.round
@@ -82814,7 +82970,10 @@ function avNet(sysId) {
     return pc.chamber ? 0 : f.R * pc.L + z * f.pd;
   };
   /** Loss of a terminal with its plenum at a flow q, Pa: ζ at the spigot velocity, not below the norm drop (scaled ∝ q²). */
-  const termDp = (r, q) => Math.max(r.zeta * afDyn(afVel(q, r.F)), N.dpTerm * Math.pow(q / Math.max(1, r.flowD), 2));
+  const termDp = (r, q) =>
+    r.t.virtual
+      ? r.t.dp0 * Math.pow(q / Math.max(1, r.t.flow), 2)
+      : Math.max(r.zeta * afDyn(afVel(q, r.F)), N.dpTerm * Math.pow(q / Math.max(1, r.flowD), 2));
   const legDp = Q => {
     let s = 0;
     for (const pc of legs) {
@@ -82867,10 +83026,10 @@ function avNet(sysId) {
     const pc = order.find(c => c.down === r.node);
     r.dpT = termDp(r, Math.max(1, r.flowD));
     r.P = (pc ? pc.P : 0) + r.dpT;
-    r.dev = r.flowD > 0 ? (r.flowAct - r.flowD) / r.flowD : 0;
+    r.dev = r.flowD > 0 && !r.t.virtual ? (r.flowAct - r.flowD) / r.flowD : 0;
   }
   res.crit = res.terms.reduce((m, r) => Math.max(m, r.P), 0);
-  for (const r of res.terms) r.damper = res.crit - r.P > Math.max(10, 0.15 * res.crit);
+  for (const r of res.terms) r.damper = !r.t.virtual && res.crit - r.P > Math.max(10, 0.15 * res.crit);
   res.intake = legs.length ? legDp(Math.max(1, target)) : 0;
   res.need = res.crit + res.intake;
   res.avail = res.curve ? res.curve.P(target) : null;
@@ -82878,6 +83037,21 @@ function avNet(sysId) {
   res.order = order;
   res.ok = true;
   return res;
+}
+/** The node of the network nearest to a point (plan distance up to 60 mm, the height within 100 mm where the node has one). */
+function nearNode(nodeP, q) {
+  let best = null,
+    bc = Infinity;
+  for (const [k, p] of nodeP) {
+    const d = dist(p, q);
+    if (d >= 60) continue;
+    const c = d + (p.z != null && q.z != null ? Math.abs(+p.z - q.z) : 0);
+    if (c < bc) {
+      bc = c;
+      best = k;
+    }
+  }
+  return best;
 }
 let avDcCache = null,
   avDcVer = -1;
@@ -82911,7 +83085,7 @@ function avSystems() {
   for (const e of S.ents)
     if ((e.type === 'duct' || (e.type === 'dev' && DEVK[e.kind] && DEVK[e.kind].f === 'vterm')) && e.sys && visible(e))
       ids.add(e.sys);
-  return [...ids].map(avNet);
+  return [...ids].map(s => avNet(s));
 }
 /** Ceiling void available for ducts over a point, mm (slab underside − false ceiling − 50 mm clearance). */
 function avVoid(p) {
@@ -119690,9 +119864,7 @@ function mkFix(kind0) {
         гигиенический: 'hyg',
         коллектор: 'manifold',
         гидрозатвор: 'vtrap',
-        тесе: 'tecemod',
-        тесемодуль: 'tecemod',
-        модуль: 'tecemod',
+        модуль: 'wout',
         вывод: 'wout',
         водорозетка: 'wout',
         выводводы: 'wout',
@@ -131758,14 +131930,14 @@ function avNetTab() {
         });
         const trows = net.terms.map(r => {
           const bad = r.flowD > 0 && Math.abs(r.dev) >= 0.15;
-          return `<tr data-sel="${esc(r.t.id)}"><td>${esc(DEVK[r.t.kind] ? DEVK[r.t.kind].n : r.t.kind === 'plen' ? 'Адаптер решётки' : r.t.kind)}</td><td class="n">${avN(r.flowD)}</td><td class="n">${avN(r.flowAct)}</td><td class="n">${avLv(!bad, (r.dev > 0 ? '+' : '') + avN(r.dev * 100, 0) + ' %')}</td><td class="n">${avN(r.P, 0)}</td><td>${r.damper ? 'дроссель-клапан' : ''}</td></tr>`;
+          return `<tr data-sel="${esc(r.t.id)}"><td>${esc(r.t.virtual ? 'Стояк на ' + r.t.lvName : DEVK[r.t.kind] ? DEVK[r.t.kind].n : r.t.kind === 'plen' ? 'Адаптер решётки' : r.t.kind)}</td><td class="n">${avN(r.flowD)}</td><td class="n">${avN(r.flowAct)}</td><td class="n">${avLv(!bad, (r.dev > 0 ? '+' : '') + avN(r.dev * 100, 0) + ' %')}</td><td class="n">${avN(r.P, 0)}</td><td>${r.damper ? 'дроссель-клапан' : ''}</td></tr>`;
         });
         const damp = net.terms.filter(t => t.damper).length;
         const mach = net.machine
           ? `<div><b>${avN(net.need)} / ${net.avail != null ? avN(net.avail) : '—'} Па</b>нужно / машина даёт при ${avN(net.Qt)} м³/ч</div><div><b>${avLv(!net.short, avN(net.Q) + ' м³/ч')}</b>рабочая точка (факт)</div>`
           : '';
         return `<div class="sech">${esc(net.sys)} · ${esc(sy.name || '')} — ${esc(net.srcName)} · ${net.dir < 0 ? 'вытяжка / забор' : 'приток'}</div>
-<div class="avsum"><div><b>${avN(net.Qt)} м³/ч</b>расход системы (по решёткам)</div><div><b>${avN(net.crit)} Па</b>потери по главной ветке${net.intake ? ' (+ забор ' + avN(net.intake) + ')' : ''}</div>${mach}<div><b>${net.terms.length}</b>решёток</div><div><b>${damp ? avLv('warn', damp) : 0}</b>нужны регулирующие клапаны</div></div>
+<div class="avsum"><div><b>${avN(net.Qt)} м³/ч</b>расход системы (по решёткам)</div><div><b>${avN(net.crit)} Па</b>потери по главной ветке${net.intake ? ' (+ забор ' + avN(net.intake) + ')' : ''}</div>${mach}<div><b>${net.terms.filter(t => !t.t.virtual).length}</b>решёток</div><div><b>${damp ? avLv('warn', damp) : 0}</b>нужны регулирующие клапаны</div></div>
 ${net.short ? `<div class="avmsg bad">Машина не вытягивает: нужно ${avN(net.need)} Па при ${avN(net.Qt)} м³/ч, располагаемое ${avN(net.avail)} Па — расход упадёт до ${avN(net.Q)} м³/ч. Увеличьте сечения (Подобрать сечения) или возьмите машину мощнее.</div>` : ''}
 ${avTbl(['Участок', '#L, м', '#м³/ч', '#F, см²', '#v / рек., м/с', '#R, Па/м', '#Z, Па', '#ΔP, Па', '#Запас'], rows)}
 ${avTbl(['Решётка', '#Проект, м³/ч', '#Факт, м³/ч', '#±', '#P, Па', 'Коррекция'], trows)}`;
@@ -143078,6 +143250,13 @@ function xBoot() {
     cwGeom,
     switchLevel,
     LV,
+    addLevel,
+    lvPush,
+    lvFind,
+    rlinkList,
+    ventLinkMake,
+    ventLinkAuto,
+    ventLinkRemove,
     zoomExtents,
     zoomToEnts,
     V3,
@@ -150169,6 +150348,409 @@ function winDrip(mb, s0, s1, d0, d1, z, col) {
     mb.box(s, Math.min(d0, d1) - 6, z - fall - 26, s + 2, Math.max(d0, d1), z + 6, '#d9dcdf');
   mb.lod('');
 }
+
+// ===== blocks/building/slabs/level-links.js =====
+/**
+ * blocks/building/slabs/level-links.js
+ *
+ * Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the
+ * riser of the upper one, in line (coaxial) or off-axis — with an offset under the ceiling of the lower floor or over
+ * the floor of the upper one. This module is the common mechanism of every kind of riser (ventilation, sewer, …) and
+ * knows nothing of a particular system:
+ * - the records of the links, `S.x.rl` (a list), written only by the functions here;
+ * - the providers: a block that owns a kind of riser registers `rlinkProvider(sys, fn)`, and `fn(ref)` gives the end
+ *   of its riser as { x, y, z, … } in the coordinates of the level of the riser;
+ * - the geometry that does not depend on the system: coaxiality and offset, heights between the levels, the planner of the
+ *   path of the transition (`rlinkPlan`), a hole in the slab (`rlinkPierce`), adding and deleting elements of any level
+ *   without switching to it (`lvPush`, `lvErase`), the marks on the plan.
+ * A link record: { id, sys, a: ref of the lower riser (its top end), b: ref of the upper riser (its bottom end), mode:
+ * 'under' | 'over', form: 'auto' | 'ortho' | 'diag', made: [{ lv, id }] elements that the system built for the link }.
+ * A ref is { lv: id of the level, id: id of the element, ch?: number of the channel, end: 'top' | 'bottom' }.
+ */
+
+
+
+
+
+
+
+
+/** The plan distance, mm, within which two risers of neighbouring levels count as one axis. */
+const RL_TOL = 30;
+/** Clear gap, mm, of a transition duct to the slab and to the floor. */
+const RL_CLEAR = 50;
+const PROV = {};
+
+/** The list of the link records (created on the first use). */
+function rlinks() {
+  const x = S.x;
+  if (!Array.isArray(x.rl)) x.rl = [];
+  return x.rl;
+}
+/** Registers the provider of the risers of a system: fn(ref) → { x, y, z, shape, d, w, hh, ins, … } or null. */
+function rlinkProvider(sys, fn) {
+  PROV[sys] = fn;
+}
+/** The levels sorted from the lowest. */
+function lvSortedAll() {
+  return LV()
+    .list.slice()
+    .sort((a, b) => a.z - b.z);
+}
+/** The level just above (dir = 1) or below (dir = −1) the level id, or null. */
+function lvNeighbour(id, dir) {
+  const s = lvSortedAll(),
+    i = s.findIndex(l => l.id === id);
+  return i < 0 ? null : s[i + dir] || null;
+}
+/** The elements of a level by its id without switching to it (the open level — S.ents). */
+function lvEntsOf(id) {
+  const L = LV();
+  return id === L.cur ? S.ents : L.ents[id] || (L.ents[id] = []);
+}
+/** An element of any level by id. */
+function lvFind(lvId, id) {
+  return lvEntsOf(lvId).find(e => e.id === id) || null;
+}
+/** Adds an element to any level (a new id if it has none); the caller calls changed() and pushUndo(). */
+function lvPush(lvId, e) {
+  if (e.id == null) e.id = newId();
+  if (lvId === LV().cur) entsPush(e);
+  else lvEntsOf(lvId).push(e);
+  documentState.docVer++;
+  return e;
+}
+/** Deletes the elements with the given ids from a level; returns how many went. */
+function lvErase(lvId, ids) {
+  const set = new Set(ids),
+    a = lvEntsOf(lvId);
+  let n = 0;
+  for (let i = a.length - 1; i >= 0; i--)
+    if (set.has(a[i].id)) {
+      a.splice(i, 1);
+      n++;
+    }
+  if (n) documentState.docVer++;
+  return n;
+}
+/** A height given in the coordinates of the level `from` as a height in the coordinates of the level `to`. */
+function lvLocalZ(from, to, z) {
+  return z + from.z - to.z;
+}
+/**
+ * The heights between the lower level and the upper one in the coordinates of the lower one: the underside of the
+ * slab between them, its top, the finished floor of the upper level.
+ */
+function rlinkLevels(lo, up) {
+  const k = up.z - lo.z;
+  const slab = up.slab || 200;
+  const top = k + (up.top ?? -80);
+  return { slabBot: top - slab, slabTop: top, floorUp: k, h: lo.h };
+}
+
+/* ---------- the records ---------- */
+/** A link by id, or null. */
+function rlinkGet(id) {
+  return rlinks().find(l => l.id === id) || null;
+}
+/** The links of a system (all when sys is omitted). */
+function rlinkList(sys) {
+  return rlinks().filter(l => !sys || l.sys === sys);
+}
+/** The links that an element touches (its channel, when ch is given). */
+function rlinkAt(lvId, id, ch) {
+  return rlinks().filter(l =>
+    [l.a, l.b].some(r => r.lv === lvId && r.id === id && (ch == null || r.ch == null || r.ch === ch))
+  );
+}
+/** The other end of a link as seen from the ref (lv, id, ch). */
+function rlinkPeer(l, lvId, id, ch) {
+  const mine = r => r.lv === lvId && r.id === id && (ch == null || r.ch == null || r.ch === ch);
+  return mine(l.a) ? l.b : mine(l.b) ? l.a : null;
+}
+/** The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null. */
+function rlinkEnd(l, which) {
+  const r = which === 'b' ? l.b : l.a;
+  const f = PROV[l.sys];
+  const lv = LV().list.find(v => v.id === r.lv);
+  if (!f || !lv) return null;
+  const o = f(r);
+  return o ? { ...o, ref: r, lvl: lv } : null;
+}
+/** Whether two ends lie on one axis in the plan (within the tolerance). */
+function rlinkAxial(a, b, tol = RL_TOL) {
+  return dist(P(a.x, a.y), P(b.x, b.y)) <= tol;
+}
+/**
+ * Adds a link of the lower riser `a` to the upper riser `b` (refs). A level pair that is not neighbouring, two ends
+ * on one level or an end already joined is refused: { err } instead of the record.
+ */
+function rlinkAdd(o) {
+  const la = LV().list.find(l => l.id === o.a.lv),
+    lb = LV().list.find(l => l.id === o.b.lv);
+  if (!la || !lb) return { err: 'Нет такого этажа' };
+  if (la.id === lb.id) return { err: 'Стояки одного этажа не соединяются через перекрытие' };
+  const lo = la.z < lb.z ? la : lb,
+    up = lo === la ? lb : la;
+  const [a, b] = lo === la ? [o.a, o.b] : [o.b, o.a];
+  const nb = lvNeighbour(lo.id, 1);
+  if (!nb || nb.id !== up.id) return { err: 'Соединяются стояки соседних этажей (через одно перекрытие)' };
+  const same = (r, s) => r.lv === s.lv && r.id === s.id && (r.ch ?? null) === (s.ch ?? null) && r.end === s.end;
+  const busy = rlinks().find(l => l.sys === o.sys && (same(l.a, a) || same(l.b, b)));
+  if (busy) return { err: 'Этот конец стояка уже соединён', link: busy };
+  const l = {
+    id: newId(),
+    sys: o.sys,
+    a: { ...a, end: 'top' },
+    b: { ...b, end: 'bottom' },
+    mode: o.mode === 'over' ? 'over' : 'under',
+    form: ['ortho', 'diag'].includes(o.form) ? o.form : 'auto',
+    made: []
+  };
+  rlinks().push(l);
+  return l;
+}
+/** Removes the record of a link (what the system built for it is removed by the system: `made`); returns it. */
+function rlinkDel(id) {
+  const a = rlinks(),
+    i = a.findIndex(l => l.id === id);
+  return i < 0 ? null : a.splice(i, 1)[0];
+}
+
+/* ---------- the path of the transition ---------- */
+/**
+ * Plans the path of a transition between two risers. In: A (top end of the lower riser) and B (bottom end of the
+ * upper one) — { x, y, z } in the coordinates of the lower level; mode 'under' (the horizontal run just under the slab,
+ * on the lower floor) or 'over' (just over the floor of the upper one); form 'ortho' (two 90° elbows), 'diag' (two
+ * elbows of `ang` with a slanted run between), 'auto' (90° if the elbows have it and the offset is long enough); the
+ * slab heights `slabBot`, `slabTop`, `floorUp`; `half` — half of the section height with the insulation; `ang` — the
+ * angles of the elbows of the material; `legOf(deg)` — the leg of an elbow (corner to its end) for the section.
+ * Out: { ok, err?, coaxial, offset, pts: [{ x, y, z }] (corners of the path, A first, B last), form, ang (of the slant),
+ * zh (the height of the horizontal run, or of the slant ends), hole: { x, y } (where the path crosses the slab),
+ * at: 'lower' | 'upper' (the level the path is drawn on), turns: [deg] }.
+ */
+function rlinkPlan(o) {
+  const A = o.A,
+    B = o.B;
+  const D = Math.hypot(B.x - A.x, B.y - A.y);
+  const out = { ok: false, coaxial: D <= (o.tol ?? RL_TOL), offset: D, pts: [], turns: [], form: null };
+  const under = o.mode !== 'over';
+  out.at = under ? 'lower' : 'upper';
+  if (out.coaxial) {
+    out.ok = true;
+    out.form = 'coaxial';
+    out.at = 'lower';
+    out.hole = { x: B.x, y: B.y };
+    out.pts = B.z - A.z > 1 ? [rlPt3(A.x, A.y, A.z), rlPt3(A.x, A.y, B.z)] : [];
+    return out;
+  }
+  const clear = o.clear ?? RL_CLEAR,
+    half = o.half || 80,
+    angs = (o.ang || [45, 90]).slice();
+  const ux = (B.x - A.x) / D,
+    uy = (B.y - A.y) / D;
+  out.hole = under ? { x: B.x, y: B.y } : { x: A.x, y: A.y };
+  const tryOrtho = () => {
+    if (!angs.includes(90)) return 'у материала нет отводов 90°';
+    const L = o.legOf(90);
+    if (D < 2 * L) return `смещение ${Math.round(D)} мм меньше двух отводов 90° (${Math.round(2 * L)} мм)`;
+    const zh = under ? Math.min(B.z - L, o.slabBot - clear - half) : Math.max(A.z + L, o.floorUp + clear + half);
+    if (zh < A.z + L - 0.5)
+      return `нет места: верх нижнего стояка на ${Math.round(A.z)} мм, горизонтальный участок нужен не ниже ${Math.round(A.z + L)} мм`;
+    if (zh > B.z - L + 0.5)
+      return `нет места: низ верхнего стояка на ${Math.round(B.z)} мм, горизонтальный участок нужен не выше ${Math.round(B.z - L)} мм`;
+    out.pts = [rlPt3(A.x, A.y, A.z), rlPt3(A.x, A.y, zh), rlPt3(B.x, B.y, zh), rlPt3(B.x, B.y, B.z)];
+    out.turns = [90, 90];
+    out.zh = zh;
+    out.form = 'ortho';
+    return null;
+  };
+  const tryDiag = () => {
+    const th = angs.includes(45) ? 45 : angs.filter(a => a < 90).sort((p, q) => q - p)[0];
+    if (!th) return 'у материала нет отводов меньше 90°';
+    const L = o.legOf(th),
+      rise = D / Math.tan((th * Math.PI) / 180),
+      slant = D / Math.sin((th * Math.PI) / 180);
+    if (slant < 2 * L) return `смещение ${Math.round(D)} мм мало для двух отводов по ${th}°`;
+    const zs = under ? Math.min(B.z - L, o.slabBot - clear - half) - rise : Math.max(A.z + L, o.floorUp + clear + half);
+    const ze = zs + rise;
+    if (zs < A.z + L - 0.5 || ze > B.z - L + 0.5)
+      return `нет места по высоте для перехода под ${th}°: нужно ${Math.round(rise + 2 * L)} мм между концами стояков, есть ${Math.round(B.z - A.z)} мм`;
+    out.pts = [rlPt3(A.x, A.y, A.z), rlPt3(A.x, A.y, zs), rlPt3(B.x, B.y, ze), rlPt3(B.x, B.y, B.z)];
+    out.turns = [th, th];
+    out.zh = zs;
+    out.ang = th;
+    out.form = 'diag';
+    return null;
+  };
+  let err;
+  if (o.form === 'diag') err = tryDiag();
+  else if (o.form === 'ortho') err = tryOrtho();
+  else {
+    err = tryOrtho();
+    if (err) {
+      const e2 = tryDiag();
+      err = e2 ? err : null;
+    }
+  }
+  if (err) {
+    out.err = err;
+    out.pts = [];
+    return out;
+  }
+  out.ux = ux;
+  out.uy = uy;
+  out.ok = true;
+  return out;
+}
+/** A point of a path: { x, y, z }. */
+const rlPt3 = (x, y, z) => ({ x, y, z });
+
+/**
+ * A hole in the slab of the upper level at a point for a transition of the given size, if there is none yet: round
+ * (Ø) or rectangular (w × h); returns the element ('shole'), existing or new. The caller calls changed().
+ */
+function rlinkPierce(upId, p, size, tag) {
+  const a = lvEntsOf(upId);
+  const have = a.find(
+    e =>
+      e.type === 'shole' &&
+      (e.shape === 'round'
+        ? dist(e.p, p) + (size.d || 0) / 2 <= (e.d || 110) / 2 + 1
+        : Math.abs(e.p.x - p.x) <= (e.w || 200) / 2 - (size.w || size.d || 0) / 2 + 1 &&
+          Math.abs(e.p.y - p.y) <= (e.h || 200) / 2 - (size.h || size.d || 0) / 2 + 1)
+  );
+  if (have) return have;
+  const rnd = size.shape !== 'rect';
+  const e = {
+    type: 'shole',
+    shape: rnd ? 'round' : 'rect',
+    d: Math.ceil(((size.d || 100) + 40) / 10) * 10,
+    w: Math.ceil(((size.w || 100) + 40) / 10) * 10,
+    h: Math.ceil(((size.h || 100) + 40) / 10) * 10,
+    rot: 0,
+    p: P(p.x, p.y),
+    sleeve: true,
+    fire: false,
+    layer: ensureLayer('Отверстия и проходки')
+  };
+  if (tag != null) e.rlk = tag;
+  return lvPush(upId, e);
+}
+
+/* ---------- marks on the plan ---------- */
+/**
+ * The marks of the links on the plan of the open level: a ring at the axis of the riser, an arrow up (↑) or down (↓)
+ * and the name of the level the riser goes to. The points are taken from the ends of the links.
+ */
+function rlinkMarks() {
+  const cur = lvCur(),
+    out = [];
+  for (const l of rlinks()) {
+    for (const w of ['a', 'b']) {
+      const r = w === 'a' ? l.a : l.b;
+      if (r.lv !== cur.id) continue;
+      const peer = LV().list.find(v => v.id === (w === 'a' ? l.b.lv : l.a.lv));
+      const end = rlinkEnd(l, w);
+      if (!end || !peer) continue;
+      out.push({
+        link: l,
+        p: P(end.x, end.y),
+        up: w === 'a',
+        to: peer,
+        r: Math.max(60, (end.d || end.w || 100) / 2 + 30)
+      });
+    }
+  }
+  return out;
+}
+/** Draws the marks of the links on the plan (called from drawLvOverlay). */
+function drawRlinkMarks() {
+  if (!S.x || !Array.isArray(S.x.rl) || !S.x.rl.length) return;
+  const marks = rlinkMarks();
+  if (!marks.length) return;
+  ctx.save();
+  for (const m of marks) {
+    const s = w2s(m.p);
+    const rr = Math.max(6, m.r * view.k);
+    const col = C.sel || '#2a7fff';
+    ctx.strokeStyle = col;
+    ctx.fillStyle = hexA(col, 0.12);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, rr, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // the arrow: up or down
+    const dir = m.up ? -1 : 1;
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y + dir * rr * 0.55);
+    ctx.lineTo(s.x, s.y - dir * rr * 0.55);
+    ctx.moveTo(s.x - rr * 0.3, s.y - dir * rr * 0.2);
+    ctx.lineTo(s.x, s.y - dir * rr * 0.55);
+    ctx.lineTo(s.x + rr * 0.3, s.y - dir * rr * 0.2);
+    ctx.stroke();
+    if (view.k > 0.05) {
+      ctx.fillStyle = col;
+      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${m.up ? '↑' : '↓'} ${m.to.n}`, s.x + rr + 4, s.y);
+    }
+  }
+  ctx.restore();
+}
+
+/* ---------- checks ---------- */
+/**
+ * Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not
+ * exist for the provider. [{ link, msg, lv (the level where to show it), id }]
+ */
+function rlinkProblems() {
+  const out = [];
+  for (const l of rlinks()) {
+    const lo = LV().list.find(v => v.id === l.a.lv),
+      up = LV().list.find(v => v.id === l.b.lv);
+    if (!lo || !up) {
+      out.push({ link: l, msg: 'Связь стояков: этаж удалён', lv: l.a.lv, id: l.a.id });
+      continue;
+    }
+    const nb = lvNeighbour(lo.id, 1);
+    if (!nb || nb.id !== up.id)
+      out.push({ link: l, msg: 'Связь стояков: этажи больше не соседние', lv: lo.id, id: l.a.id });
+    for (const w of ['a', 'b']) {
+      const r = l[w],
+        en = rlinkEnd(l, w),
+        was = w === 'a' ? l.pa : l.pb;
+      if (en && was && Math.hypot(en.x - was.x, en.y - was.y) > 5)
+        out.push({
+          link: l,
+          msg: `Связь стояков: ${w === 'a' ? 'нижний' : 'верхний'} стояк сдвинут — переход построен для прежнего места, соедините заново`,
+          lv: r.lv,
+          id: r.id
+        });
+      if (!lvFind(r.lv, r.id) || !en)
+        out.push({
+          link: l,
+          msg: `Связь стояков: ${w === 'a' ? 'нижний' : 'верхний'} стояк удалён или изменён`,
+          lv: r.lv,
+          id: r.id
+        });
+    }
+  }
+  return out;
+}
+checkRule('level-links', {
+  order: 83,
+  run: ({ add }) => {
+    const cur = lvCur().id;
+    for (const pr of rlinkProblems()) {
+      if (pr.lv !== cur) continue;
+      const e = lvFind(pr.lv, pr.id);
+      if (e) add(e, 'warn', pr.msg, e.p);
+    }
+  }
+});
 
 // ===== blocks/building/slabs/roof.js =====
 /**
@@ -183379,6 +183961,7 @@ function penetrationMesh(mb, e) {
 
 
 
+
 /**
  * The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two
  * end faces. Shared by the snaps and the cutting edges.
@@ -183607,7 +184190,8 @@ function ductPanel(e) {
     ro('Площадь сечения', (ductArea(e) * 1e4).toFixed(1) + ' см²') +
     ro('Длина', (L / 1000).toFixed(2) + ' м') +
     ro('Площадь поверхности', ((ductPerim(e) * L) / 1000).toFixed(2) + ' м²') +
-    ro('Отводов', ductBends(e).length)
+    ro('Отводов', ductBends(e).length) +
+    ventLinkInfo(e)
   );
 }
 /** Button row of a duct under the properties table (XT.duct.panelAfter). */
@@ -184465,6 +185049,615 @@ specSection('hvac', {
     return [...hvacQty().map(r => ({ name: r.name, u: r.u, q: r.q, ids: r.ids })), ...ctx.rows(devs)];
   }
 });
+
+// ===== blocks/hvac/vent-links.js =====
+/**
+ * blocks/hvac/vent-links
+ *
+ * Links of the ventilation risers of neighbouring levels through the slab (the common mechanism is
+ * blocks/building/slabs/level-links.js; here is what belongs to ventilation): the ends of the risers — a channel of a
+ * shaft (`vshaft`) or a vertical run of a duct (`duct`), the build of the transition between two risers that are not in
+ * line (two elbows from the catalogue of the duct material, a horizontal or slanted run under the ceiling of the lower
+ * floor or over the floor of the upper one, a reducer where the sections differ, a hole in the slab), the command
+ * СОЕДИНИТЬСТОЯКИ and the automatic link of risers that stand in line.
+ * What a link builds are ordinary elements (`duct`, `hvu`, `shole`) marked `rlk: <id of the link>`: the network, the
+ * specification, the checks and the 3D treat them like any other duct. A link without an offset builds a vertical piece
+ * of duct through the slab (for duct risers) or nothing (shafts already pass the slab).
+ */
+
+
+
+
+
+
+
+
+
+
+
+
+const SYS = 'vent';
+/** Height of a point of a duct: its own, else the height of the duct, mm. */
+const pz = (e, p) => (p.z != null ? +p.z : +e.z || 0);
+/** Rounds to ten millimetres. */
+const round10 = v => Math.round(v / 10) * 10;
+/** The level of the project by id. */
+const lvOf = id => LV().list.find(l => l.id === id);
+
+/**
+ * The vertical ends of a duct: [{ end: 'top' | 'bottom', i (index of the point), z }] — an end of the path whose last run is
+ * vertical (the neighbouring point is within 2.5 mm in the plan and more than 50 mm off in height).
+ */
+function ductVertEnds(e) {
+  const out = [];
+  if (!e.pts || e.pts.length < 2) return out;
+  const n = e.pts.length;
+  for (const i of [0, n - 1]) {
+    const nb = e.pts[i === 0 ? 1 : n - 2];
+    const dz = pz(e, e.pts[i]) - pz(e, nb);
+    if (dist(e.pts[i], nb) < 2.5 && Math.abs(dz) > 50)
+      out.push({ end: dz > 0 ? 'top' : 'bottom', i, z: pz(e, e.pts[i]) });
+  }
+  return out;
+}
+/** The system for the transition of a shaft channel: the first extract system, else the current one. */
+function shaftSys() {
+  const s = S.vent.systems.find(x => /Вытяж/i.test(x.kind || ''));
+  return (s && s.id) || S.vent.cur || S.vent.systems[0].id;
+}
+/**
+ * The provider of ventilation risers for the links (`rlinkProvider('vent')`): the end of the riser of ref { lv, id, ch?,
+ * end } as { x, y, z (in the coordinates of its level), kind: 'shaft' | 'duct', shape, d, w, hh, ins, sys, mat, label },
+ * or null when the element is gone or has no such end.
+ */
+function ventRiserEnd(ref) {
+  const e = lvFind(ref.lv, ref.id);
+  const lv = lvOf(ref.lv);
+  if (!e || !lv) return null;
+  if (e.type === 'vshaft') {
+    const c = vshaftChannel(e, ref.ch ?? 0);
+    if (!c) return null;
+    const z = ref.end === 'top' ? e.top || lv.h : lv.top - (lv.slab || 200);
+    return { ...c, z, ins: 0, kind: 'shaft', sys: shaftSys(), mat: DUCT_MATS[0], label: `ВК${(ref.ch ?? 0) + 1}` };
+  }
+  if (e.type === 'duct') {
+    const v = ductVertEnds(e).find(q => q.end === ref.end);
+    if (!v) return null;
+    const p = e.pts[v.i];
+    return {
+      x: p.x,
+      y: p.y,
+      z: v.z,
+      kind: 'duct',
+      shape: e.shape === 'rect' ? 'rect' : 'round',
+      d: +e.d || 160,
+      w: +e.w || +e.d || 160,
+      hh: +e.hh || +e.d || 160,
+      ins: +e.ins || 0,
+      sys: e.sys,
+      mat: e.mat,
+      label: 'воздуховод'
+    };
+  }
+  return null;
+}
+rlinkProvider(SYS, ventRiserEnd);
+
+/**
+ * Every riser end of a level: [{ ref, x, y, z, kind, label, ...section }] — the top and the bottom of each channel of a shaft and the
+ * vertical ends of the ducts.
+ */
+function ventRiserEnds(lvId) {
+  const out = [];
+  for (const e of lvEntsOfLevel(lvId)) {
+    if (e.type === 'vshaft')
+      e.ch.forEach((_, i) => {
+        for (const end of ['top', 'bottom']) {
+          const ref = { lv: lvId, id: e.id, ch: i, end };
+          const o = ventRiserEnd(ref);
+          if (o) out.push({ ref, ...o });
+        }
+      });
+    else if (e.type === 'duct')
+      for (const v of ductVertEnds(e)) {
+        const ref = { lv: lvId, id: e.id, end: v.end };
+        const o = ventRiserEnd(ref);
+        if (o) out.push({ ref, ...o });
+      }
+  }
+  return out;
+}
+/** The elements of a level by id (S.ents for the open one). */
+function lvEntsOfLevel(id) {
+  return id === LV().cur ? S.ents : LV().ents[id] || [];
+}
+
+/* ---------- build ---------- */
+/** The section of a riser end as a duct has it: { shape, d, w, hh }. */
+const vlSec = o => ({
+  shape: o.shape === 'rect' ? 'rect' : 'round',
+  d: o.d,
+  w: o.shape === 'rect' ? o.w : o.d,
+  hh: o.shape === 'rect' ? o.hh : o.d
+});
+/** Whether two sections are the same size. */
+const sameSec = (a, b) =>
+  a.shape === b.shape &&
+  (a.shape === 'round' ? Math.abs(a.d - b.d) < 0.5 : Math.abs(a.w - b.w) < 0.5 && Math.abs(a.hh - b.hh) < 0.5);
+/** Half of the height of a section with the insulation, mm. */
+const halfH = (s, ins) => (s.shape === 'rect' ? s.hh : s.d) / 2 + ins;
+
+/** Removes what a link has built (its ducts, parts and holes) and gives a shaft its own top back. */
+function ventLinkClear(l) {
+  for (const m of l.made || []) lvErase(m.lv, [m.id]);
+  l.made = [];
+  if (l.topWas !== undefined) {
+    const e = lvFind(l.a.lv, l.a.id);
+    if (e) e.top = l.topWas;
+    delete l.topWas;
+  }
+  delete l.jl;
+  delete l.ju;
+}
+/** The one-millimetre shift of the plan point of a vertical run that the duct command makes (the plan keeps a direction). */
+function shiftVertical(pts) {
+  for (let i = 0; i + 1 < pts.length; i++) {
+    if (dist(pts[i], pts[i + 1]) > 0.5) continue;
+    const nx = pts.slice(i + 2).find(q => dist(q, pts[i + 1]) > 1),
+      pv = pts
+        .slice(0, i)
+        .reverse()
+        .find(q => dist(q, pts[i]) > 1);
+    const tgt = nx ? [pts[i + 1], nx, 1] : pv ? [pts[i], pv, 1] : [pts[i + 1], null];
+    const [m, o] = tgt;
+    if (o) {
+      const d = dist(m, o) || 1;
+      m.x += (o.x - m.x) / d;
+      m.y += (o.y - m.y) / d;
+    } else m.x += 1;
+  }
+}
+/** The reducer between two sections on a horizontal run: { kind, part, flip } or { err }. */
+function reducerFor(a, b) {
+  if (a.shape === 'round' && b.shape === 'round') {
+    const big = Math.max(a.d, b.d),
+      small = Math.min(a.d, b.d);
+    return { kind: 'red', part: { d: big, d2: small }, flip: b.d > a.d };
+  }
+  if (a.shape === 'rect' && b.shape === 'rect') {
+    const grow = b.w >= a.w && b.hh >= a.hh,
+      shrink = b.w <= a.w && b.hh <= a.hh;
+    if (!grow && !shrink)
+      return { err: 'прямоугольные сечения стояков меняются в разные стороны — один переход их не свяжет' };
+    const big = grow ? b : a,
+      small = grow ? a : b;
+    return {
+      kind: 'rred',
+      part: { ...rfDefaults('rred', { w: big.w, hh: big.hh, w2: small.w, hh2: small.hh }) },
+      flip: grow
+    };
+  }
+  const rect = a.shape === 'rect' ? a : b,
+    rnd = a.shape === 'rect' ? b : a;
+  return {
+    kind: 'rrc',
+    part: { ...rfDefaults('rrc', { w: rect.w, hh: rect.hh, d: rnd.d }) },
+    flip: a.shape === 'round'
+  };
+}
+/**
+ * Builds (or rebuilds) what the link needs: the transition between the two risers, the reducer where their sections differ
+ * and the hole in the slab; a shaft below gets its top lowered to the transition. Returns { ok, err?, plan }. Undo and
+ * changed() are the caller's.
+ */
+function ventLinkBuild(l) {
+  ventLinkClear(l);
+  let A = rlinkEnd(l, 'a');
+  const B = rlinkEnd(l, 'b');
+  if (!A || !B) return { ok: false, err: 'не найден один из стояков' };
+  const lo = A.lvl,
+    up = B.lvl;
+  const H = rlinkLevels(lo, up);
+  const secA = vlSec(A),
+    secB = vlSec(B);
+  const ins = Math.max(A.ins || 0, B.ins || 0);
+  const mat = A.mat || B.mat || DUCT_MATS[0];
+  const half = Math.max(halfH(secA, ins), halfH(secB, ins));
+  const lib = ductLib({ mat, shape: secA.shape });
+  const bigSec =
+    secA.shape === 'rect' || secB.shape === 'rect'
+      ? { ...(secA.shape === 'rect' ? secA : secB) }
+      : secA.d >= secB.d
+        ? secA
+        : secB;
+  const legOf = deg => Math.max(40, elbowLeg({ ...bigSec, ins }, true) * Math.tan((deg * Math.PI) / 360));
+  const diff = !sameSec(secA, secB);
+  const base = {
+    mode: l.mode,
+    form: diff ? 'ortho' : l.form,
+    slabBot: H.slabBot,
+    slabTop: H.slabTop,
+    floorUp: H.floorUp,
+    half,
+    ang: lib.vang || lib.ang,
+    legOf
+  };
+  const Bz = lvLocalZ(up, lo, B.z);
+  let Az = A.z;
+  const axial = rlinkAxial(A, B);
+  // a shaft below stops at the transition: its top goes down to the elbow
+  if (A.kind === 'shaft' && !axial) {
+    const probe = rlinkPlan({
+      ...base,
+      A: { x: A.x, y: A.y, z: lo.top - (lo.slab || 200) + 200 },
+      B: { x: B.x, y: B.y, z: Bz }
+    });
+    if (!probe.ok) return { ok: false, err: probe.err, plan: probe };
+    const top = round10(probe.pts[1].z - legOf(probe.turns[0]) - 20);
+    const ent = lvFind(l.a.lv, l.a.id);
+    l.topWas = ent.top || 0;
+    ent.top = top;
+    A = rlinkEnd(l, 'a');
+    Az = A.z;
+  }
+  const plan = rlinkPlan({ ...base, A: { x: A.x, y: A.y, z: Az }, B: { x: B.x, y: B.y, z: Bz } });
+  if (!plan.ok) {
+    if (l.topWas !== undefined) {
+      lvFind(l.a.lv, l.a.id).top = l.topWas;
+      delete l.topWas;
+    }
+    return { ok: false, err: plan.err, plan };
+  }
+  const lay = ensureLayer('Вентиляция');
+  const sys = A.sys || B.sys || S.vent.cur;
+  l.sysId = sys;
+  const toLv = plan.at === 'upper' ? up : lo;
+  const zc = z => lvLocalZ(lo, toLv, z);
+  const note = e => {
+    l.made.push({ lv: toLv.id, id: e.id });
+    return e;
+  };
+  const mkDuct = (pts, sec) => {
+    const q = pts.map(p => Object.assign(P(p.x, p.y), { z: Math.round(p.z * 10) / 10 }));
+    shiftVertical(q);
+    return note(
+      lvPush(toLv.id, {
+        type: 'duct',
+        pts: q,
+        shape: sec.shape,
+        d: sec.d,
+        w: sec.w,
+        hh: sec.hh,
+        z: q[0].z,
+        sys,
+        flow: 0,
+        mat,
+        ins,
+        from: null,
+        to: null,
+        rlk: l.id,
+        layer: lay
+      })
+    );
+  };
+  const pts = plan.pts.map(p => ({ x: p.x, y: p.y, z: zc(p.z) }));
+  if (plan.coaxial) {
+    if (A.kind === 'duct' || B.kind === 'duct') {
+      if (pts.length) mkDuct(pts, secA);
+      rlinkPierceFor(l, up.id, A, secA, ins);
+    }
+    l.jl = { x: A.x, y: A.y, z: pts.length ? plan.pts[1].z : Az };
+  } else {
+    if (diff) {
+      // a reducer in the middle of the horizontal run (a part stands on a horizontal run)
+      const r = reducerFor(secA, secB);
+      if (r.err) return failBuild(l, r.err);
+      const Lp = hvDim({ kind: r.kind, ...r.part })[0];
+      const a = pts[1],
+        b = pts[2],
+        run = dist(a, b),
+        half2 = Lp / 2 + 40;
+      if (run < 2 * half2 + 40)
+        return failBuild(
+          l,
+          `на горизонтальном участке ${Math.round(run)} мм не помещается переход сечения (${Math.round(2 * half2)} мм)`
+        );
+      const u = { x: (b.x - a.x) / run, y: (b.y - a.y) / run },
+        m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      mkDuct([pts[0], pts[1], { x: m.x - u.x * half2, y: m.y - u.y * half2, z: pts[1].z }], secA);
+      note(
+        lvPush(toLv.id, {
+          type: 'hvu',
+          kind: r.kind,
+          p: P(m.x, m.y),
+          rot: Math.atan2(u.y, u.x) + (r.flip ? Math.PI : 0),
+          ...r.part,
+          sys,
+          z: Math.round(pts[1].z),
+          rlk: l.id,
+          layer: lay
+        })
+      );
+      mkDuct([{ x: m.x + u.x * half2, y: m.y + u.y * half2, z: pts[1].z }, pts[2], pts[3]], secB);
+      l.tr = trName({ s1: secA, s2: secB });
+    } else mkDuct(pts, secA);
+    rlinkPierceFor(
+      l,
+      up.id,
+      plan.hole,
+      secA.shape === 'rect' && secB.shape === 'rect' ? bigSec : { ...secA, d: Math.max(secA.d, secB.d) },
+      ins
+    );
+    l.jl = plan.at === 'lower' ? { x: B.x, y: B.y, z: plan.pts[3].z } : { x: A.x, y: A.y, z: plan.pts[0].z };
+  }
+  l.ju = plan.at === 'upper' && !plan.coaxial ? { x: A.x, y: A.y, z: zc(plan.pts[0].z) } : { x: B.x, y: B.y, z: B.z };
+  l.off = Math.round(plan.offset);
+  l.form = l.form || 'auto';
+  l.done = plan.form;
+  l.zh = plan.zh != null ? Math.round(plan.zh) : null;
+  l.angs = plan.turns;
+  l.at = plan.at;
+  l.secs = [secA, secB];
+  l.pa = { x: A.x, y: A.y };
+  l.pb = { x: B.x, y: B.y };
+  return { ok: true, plan };
+}
+/** Undoes what a failed build left (including the lowered top of a shaft) and returns the refusal. */
+function failBuild(l, err) {
+  const keep = l.topWas;
+  ventLinkClear(l);
+  if (keep !== undefined) lvFind(l.a.lv, l.a.id).top = keep;
+  return { ok: false, err };
+}
+/** The hole in the slab of the upper level for the transition (a new one is tied to the link). */
+function rlinkPierceFor(l, upId, at, sec, ins) {
+  const size =
+    sec.shape === 'rect'
+      ? { shape: 'rect', w: sec.w + 2 * ins, h: sec.hh + 2 * ins }
+      : { shape: 'round', d: sec.d + 2 * ins };
+  const h = rlinkPierce(upId, { x: at.x, y: at.y }, size, l.id);
+  if (h.rlk === l.id) l.made.push({ lv: upId, id: h.id });
+}
+
+/* ---------- making and removing ---------- */
+/**
+ * Links the riser end `a` (refs { lv, id, ch?, end }) to `b` and builds the transition. o: { mode: 'under' | 'over', form }.
+ * Returns { ok, link, err? }; on a failure of the build nothing is left (the record is removed).
+ */
+function ventLinkMake(a, b, o = {}) {
+  const l = rlinkAdd({ sys: SYS, a, b, mode: o.mode, form: o.form });
+  if (l.err) return { ok: false, err: l.err, link: l.link || null };
+  const r = ventLinkBuild(l);
+  if (!r.ok) {
+    rlinkDel(l.id);
+    return { ok: false, err: r.err };
+  }
+  return { ok: true, link: l, plan: r.plan };
+}
+/** Removes a link with everything it built. */
+function ventLinkRemove(id) {
+  const l = rlinkGet(id);
+  if (!l) return false;
+  ventLinkClear(l);
+  rlinkDel(id);
+  return true;
+}
+/**
+ * Links the risers that stand in line (within the tolerance in the plan) on neighbouring levels: the top of each riser
+ * of a level to the bottom of the riser above it. lvId — only the pairs that touch the level. Returns the links made.
+ */
+function ventLinkAuto(lvId) {
+  const made = [];
+  for (const lo of LV().list) {
+    const up = lvNeighbour(lo.id, 1);
+    if (!up || (lvId != null && lo.id !== lvId && up.id !== lvId)) continue;
+    const tops = ventRiserEnds(lo.id).filter(q => q.ref.end === 'top'),
+      bots = ventRiserEnds(up.id).filter(q => q.ref.end === 'bottom');
+    for (const t of tops)
+      for (const b of bots) {
+        if (!rlinkAxial(t, b, RL_TOL)) continue;
+        const r = ventLinkMake(t.ref, b.ref);
+        if (r.ok) made.push(r.link);
+      }
+  }
+  return made;
+}
+/** The link of the riser of an element on a level (any of its ends), or []. */
+function ventLinksOf(lvId, id, ch) {
+  return rlinkAt(lvId, id, ch).filter(l => l.sys === SYS);
+}
+/** Whether the element is a riser the links know (a shaft or a duct with a vertical end). */
+function isRiser(e) {
+  return e.type === 'vshaft' || (e.type === 'duct' && ductVertEnds(e).length > 0);
+}
+// a new riser over or under a riser in line joins it at once (a transition off the axis is made only by the command)
+afterAdd(e => {
+  if (!isRiser(e) || e.rlk != null || !S.x.lv || S.x.lv.list.length < 2) return;
+  const cur = lvCur().id;
+  const made = ventLinkAuto(cur).filter(l => [l.a, l.b].some(r => r.lv === cur && r.id === e.id));
+  if (made.length) {
+    changed();
+    log(`Стояк соединён со стояком соседнего этажа (в одной оси): связей ${made.length}`);
+  }
+}, 60);
+
+/* ---------- command ---------- */
+/** The riser end under a click on the open level: { ref, x, y, … } or null; `end` — the end that goes through the slab. */
+function riserAt(p, end) {
+  let best = null;
+  for (const q of ventRiserEnds(lvCur().id)) {
+    if (q.ref.end !== end) continue;
+    const e = lvFind(q.ref.lv, q.ref.id);
+    const r = Math.max(q.w || 0, q.hh || 0, q.d || 0) / 2 + 12 / (view.k || 1);
+    const d = e.type === 'vshaft' ? dist(P(q.x, q.y), p) : dist(P(q.x, q.y), p);
+    if (d < Math.max(r, 90) && (!best || d < best.d)) best = { ...q, d };
+  }
+  return best;
+}
+/** The command СОЕДИНИТЬСТОЯКИ: a riser of this level, then the nearest riser of the level above or below; Enter joins them. */
+function mkVentLink() {
+  let dir = mkVentLink.dir || 1,
+    mode = mkVentLink.mode || 'under',
+    form = mkVentLink.form || 'auto',
+    from = null,
+    cands = [],
+    ci = 0;
+  const lab = q => {
+    const lv = lvOf(q.ref.lv);
+    return `${q.label} (${lv ? lv.n : ''}, смещение ${Math.round(dist(P(q.x, q.y), P(from.x, from.y)))} мм)`;
+  };
+  return {
+    name: 'ventlink',
+    base: () => null,
+    prompt: () =>
+      !from
+        ? `Связь стояков: щёлкните стояк (вентканал или вертикальный воздуховод) этого этажа [${dir > 0 ? 'Вверх' : 'Вниз'}/Под потолком/Над полом/Ортогонально/45/Авто] (${dir > 0 ? 'к этажу выше' : 'к этажу ниже'}, ${mode === 'under' ? 'под потолком нижнего' : 'над полом верхнего'}):`
+        : `Стояк на соседнем этаже: ${cands.length ? lab(cands[ci]) : 'нет'} — Enter соединить [Следующий/Под потолком/Над полом/Ортогонально/45]:`,
+    onInput(s) {
+      const t = s.trim().toLowerCase();
+      const set = (k, v) => ((mkVentLink[k] = v), true);
+      if (/^(вверх|в)$/.test(t)) return ((dir = 1), set('dir', 1));
+      if (/^(вниз|н)$/.test(t)) return ((dir = -1), set('dir', -1));
+      if (/^под/.test(t)) return ((mode = 'under'), set('mode', 'under'));
+      if (/^над/.test(t)) return ((mode = 'over'), set('mode', 'over'));
+      if (/^ортог|^90/.test(t)) return ((form = 'ortho'), set('form', 'ortho'));
+      if (/^45|^диаг|^утк/.test(t)) return ((form = 'diag'), set('form', 'diag'));
+      if (/^авто/.test(t)) return ((form = 'auto'), set('form', 'auto'));
+      if (/^след|^с$/.test(t) && cands.length) {
+        ci = (ci + 1) % cands.length;
+        return true;
+      }
+      return false;
+    },
+    onPoint(p) {
+      const mine = riserAt(p, dir > 0 ? 'top' : 'bottom');
+      if (!mine) {
+        log('Здесь нет стояка с концом, который идёт через перекрытие', true);
+        return;
+      }
+      const cur = lvCur(),
+        nb = lvNeighbour(cur.id, dir);
+      if (!nb) {
+        log(dir > 0 ? 'Выше нет этажа' : 'Ниже нет этажа', true);
+        return;
+      }
+      from = mine;
+      cands = ventRiserEnds(nb.id)
+        .filter(q => q.ref.end === (dir > 0 ? 'bottom' : 'top'))
+        .sort((a, b) => dist(P(a.x, a.y), P(mine.x, mine.y)) - dist(P(b.x, b.y), P(mine.x, mine.y)));
+      ci = 0;
+      if (!cands.length) {
+        log(`На этаже «${nb.n}» нет стояков`, true);
+        from = null;
+      }
+    },
+    onEnter() {
+      if (!from || !cands.length) return 'end';
+      const o = cands[ci];
+      const [a, b] = dir > 0 ? [from.ref, o.ref] : [o.ref, from.ref];
+      pushUndo();
+      const r = ventLinkMake(a, b, { mode, form });
+      if (r.ok) {
+        changed();
+        const l = r.link;
+        log(
+          l.off <= RL_TOL
+            ? 'Стояки соединены в одной оси'
+            : `Стояки соединены со смещением ${l.off} мм: ${l.done === 'diag' ? `два отвода по ${l.angs[0]}°` : 'два отвода 90°'}, ${l.at === 'lower' ? 'под потолком нижнего этажа' : 'над полом верхнего этажа'}${l.tr ? `, переход ${l.tr}` : ''}`
+        );
+      } else log(`Связь не построена: ${r.err}`, true);
+      return 'end';
+    }
+  };
+}
+defineTools({
+  ventlink: {
+    command: { t: 'СОЕДИНИТЬСТОЯКИ', m: mkVentLink, a: ['ventlink', 'соединитьстояки', 'связьэтажей', 'стояксвязь'] },
+    title: 'Связь вентиляционных стояков соседних этажей · СОЕДИНИТЬСТОЯКИ',
+    icon: '<rect x="3" y="2" width="5" height="7"/><rect x="12" y="11" width="5" height="7"/><path d="M5.5 9v3h9v-1M14.5 11"/>',
+    help: 'Связь стояков: щёлкните вентканал или вертикальный воздуховод этого этажа — программа найдёт ближайший стояк соседнего этажа. Соосные соединяются прямо, остальные — переходом под потолком нижнего этажа или над полом верхнего: два отвода из ряда материала, участок между ними, переход сечения и проходка в плите.'
+  }
+});
+/**
+ * Properties of a riser for the panel: the links of the element and the buttons (`data-xa`): link with the level above /
+ * below, remove the link. Returns the HTML of a group body.
+ */
+function ventLinkPanel(e, lvId) {
+  const rows = ventLinksOf(lvId, e.id).map(l => {
+    const mine = l.a.id === e.id && l.a.lv === lvId;
+    const peer = lvOf(mine ? l.b.lv : l.a.lv);
+    return `<dt>${mine ? '↑ к этажу' : '↓ к этажу'}</dt><dd>${esc(peer ? peer.n : '?')}: ${l.off > RL_TOL ? `смещение ${l.off} мм, ${l.at === 'lower' ? 'под потолком' : 'над полом'}${l.tr ? esc(', переход ' + l.tr) : ''}` : 'в одной оси'} <button class="btn" data-xa="vldel:${escNum(l.id)}">Разорвать</button></dd>`;
+  });
+  return (
+    rows.join('') +
+    `<dt></dt><dd><button class="btn" data-xa="vlup">Соединить со стояком этажа выше</button> <button class="btn" data-xa="vldown">Соединить со стояком этажа ниже</button></dd>`
+  );
+}
+/**
+ * The panel buttons of a riser: 'vlup' / 'vldown' link its nearest end to the nearest riser of the level above / below,
+ * 'vldel:<id>' removes a link. Returns true when the action was one of these.
+ */
+function ventLinkAction(e, a) {
+  const lvId = lvCur().id;
+  if (a.startsWith('vldel:')) {
+    pushUndo();
+    ventLinkRemove(+a.slice(6));
+    changed();
+    return true;
+  }
+  if (a !== 'vlup' && a !== 'vldown') return false;
+  const dir = a === 'vlup' ? 1 : -1,
+    nb = lvNeighbour(lvId, dir);
+  if (!nb) {
+    log(dir > 0 ? 'Выше нет этажа' : 'Ниже нет этажа', true);
+    return true;
+  }
+  const end = dir > 0 ? 'top' : 'bottom';
+  const mine = ventRiserEnds(lvId).filter(q => q.ref.id === e.id && q.ref.end === end);
+  const others = ventRiserEnds(nb.id).filter(q => q.ref.end === (dir > 0 ? 'bottom' : 'top'));
+  let best = null;
+  for (const m of mine)
+    for (const o of others) {
+      const d = dist(P(m.x, m.y), P(o.x, o.y));
+      if (!best || d < best.d) best = { m, o, d };
+    }
+  if (!best) {
+    log('Нет пары: у этого стояка нет конца в нужную сторону или на соседнем этаже нет стояков', true);
+    return true;
+  }
+  pushUndo();
+  const [x, y] = dir > 0 ? [best.m.ref, best.o.ref] : [best.o.ref, best.m.ref];
+  const r = ventLinkMake(x, y, { mode: mkVentLink.mode || 'under', form: mkVentLink.form || 'auto' });
+  changed();
+  log(
+    r.ok
+      ? r.link.off <= RL_TOL
+        ? 'Стояки соединены в одной оси'
+        : `Стояки соединены со смещением ${r.link.off} мм`
+      : `Связь не построена: ${r.err}`,
+    !r.ok
+  );
+  return true;
+}
+/** Rows of the properties of a duct: the link of floors that it belongs to (a transition it was built by) or its vertical end is joined by. */
+function ventLinkInfo(e) {
+  const rows = [];
+  const l = e.rlk != null ? rlinkGet(e.rlk) : null;
+  if (l)
+    rows.push(
+      `<dt>Переход между этажами</dt><dd>${esc(lvOf(l.a.lv).n)} → ${esc(lvOf(l.b.lv).n)}: ${l.off > RL_TOL ? `смещение ${l.off} мм, ${l.at === 'lower' ? 'под потолком' : 'над полом'}` : 'в одной оси'}${l.tr ? esc(', переход ' + l.tr) : ''}</dd>`
+    );
+  const lv = lvCur();
+  for (const k of rlinkAt(lv.id, e.id)) {
+    if (k.sys !== SYS || k === l) continue;
+    const mine = k.a.lv === lv.id && k.a.id === e.id;
+    const peer = lvOf(mine ? k.b.lv : k.a.lv);
+    rows.push(
+      `<dt>Связь стояка</dt><dd>${mine ? '↑' : '↓'} ${esc(peer ? peer.n : '?')}${k.off > RL_TOL ? `, смещение ${k.off} мм` : ', в одной оси'}</dd>`
+    );
+  }
+  return rows.join('');
+}
 
 // ===== blocks/io/asset-intake.js =====
 /**
@@ -195328,6 +196521,30 @@ checkRule('fix-wm-access', {
   }
 });
 /**
+ * A TECE module that left the catalog (order 44): the project had an installation or a module that the program drew itself (no model of the maker); it was replaced by the loaded one when the project was opened —
+ * the remark says what was replaced by what.
+ */
+checkRule('fix-migrated', {
+  order: 44,
+  sweep: 'ents',
+  types: ['fix'],
+  visible: true,
+  each(e, { add: add_ }) {
+    const c = e.cfg;
+    if (!c || !c.migFrom) return;
+    const to =
+      e.kind === 'wcinst'
+        ? 'TECE ' + String(SAN_RETIRED[c.migFrom] || c.inst).replace('tece-', '')
+        : 'вывод воды со стены';
+    add_(
+      e,
+      'info',
+      `«${c.migFrom}» больше нет в каталоге (в каталоге только модули TECE, загруженные моделью производителя): заменено на ${to}.`,
+      e.p
+    );
+  }
+});
+/**
  * The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must be as thick; with another
  * thickness the sleeve does not fit (a bare wall gives 0 mm).
  */
@@ -195338,7 +196555,15 @@ checkRule('fix-vtrap', {
   visible: true,
   each(e, { add: add_ }) {
     if (e.kind !== 'vtrap' || !e.cfg || vtOf(e).mount !== 'in') return;
-    const g = vtGeo(e);
+    const g = vtGeo(e),
+      th = vtThin(e);
+    if (th)
+      add_(
+        e,
+        'warn',
+        `Стена ${Math.round(S.ents.find(w => w.id === e.host).th)} мм тонка для встраиваемого сифона Viega ${vtOf(e).art}: нужно не меньше ${Math.round(th)} мм.`,
+        e.p
+      );
     if (!g.ok)
       add_(
         e,
@@ -201200,6 +202425,7 @@ for (const c of [1, 2, 3, 4]) specSection('fixtures' + c, { order: 229 + c / 10,
 
 
 
+
 const TECE_COL = '#b9c0c7',
   TECE_PLATE = '#8b939c';
 const TECEM = {
@@ -201392,6 +202618,23 @@ function teceModuleAt(L) {
   }
   return null;
 }
+/**
+ * The parametric TECEprofil module (kind «tecemod») is not in the catalog any more (the program drew it itself, there is no file of the maker): an element of an older project becomes a «Вывод воды со стены»
+ * of the loaded models — a washbasin / vanity module → the module TECE 9310000 (mode «mod», the frame 10 mm from the wall), a mixer module → the outlets on the bar at the height of its outlets; the position, the
+ * host and the turn are kept, cfg.migFrom keeps the old kind (the remark of the check «fix-migrated»).
+ */
+migrate.step(() => {
+  for (const e of S.ents) {
+    if (e.type !== 'fix' || e.kind !== 'tecemod') continue;
+    const c = e.cfg || {},
+      base = FIXK.wout.cfg();
+    e.kind = 'wout';
+    e.cfg =
+      c.type === 'mixer'
+        ? { ...base, use: 'basin', mode: 'bar', h: +c.mz || 1000, migFrom: 'tecemod' }
+        : { ...base, use: 'basin', mode: 'mod', mod: '9310000', kit: '9020033', off: 10, migFrom: 'tecemod' };
+  }
+}, 56);
 
 // ===== blocks/plumbing/wall-valve.js =====
 /**

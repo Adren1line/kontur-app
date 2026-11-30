@@ -34,6 +34,7 @@
     "src/blocks/building/openings/windows.js",
     "src/blocks/building/slabs/ceilings.js",
     "src/blocks/building/slabs/floors.js",
+    "src/blocks/building/slabs/level-links.js",
     "src/blocks/building/slabs/levels.js",
     "src/blocks/building/slabs/plan-cutters.js",
     "src/blocks/building/slabs/railings.js",

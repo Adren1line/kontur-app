@@ -55,7 +55,7 @@
 | `ray3` | `src/blocks/commands/element-commands.js` | view3d (1) |
 | `wallAt` | `src/blocks/commands/element-commands.js` | views (1) |
 | `zoom3` | `src/blocks/commands/element-commands.js` | view3d (1) |
-| `defineTools` | `src/blocks/commands/tools.js` | building (13), hvac (7), drafting (6), furniture (6), plumbing (6), shell (6), views (6), finishes (5), electrical (4), network (3), heating (1), routing (1), view3d (1) |
+| `defineTools` | `src/blocks/commands/tools.js` | building (13), hvac (8), drafting (6), furniture (6), plumbing (6), shell (6), views (6), finishes (5), electrical (4), network (3), heating (1), routing (1), view3d (1) |
 
 ## Зависимости
 
@@ -103,11 +103,11 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/commands/commands.js` | 1959 | Command engine: the command table CMDS of the core tools, command start/finish, point input, core commands (line, rect, wall, device, wire, duct, opening, slab… |
-| `src/blocks/commands/element-commands.js` | 1556 | Commands that create BIM elements: ceilings, columns, beams, GKL bodies, reinforcement, loads, pipes, fixtures, trims, notes, sections, nodes; 3D picking helpe… |
+| `src/blocks/commands/element-commands.js` | 1554 | Commands that create BIM elements: ceilings, columns, beams, GKL bodies, reinforcement, loads, pipes, fixtures, trims, notes, sections, nodes; 3D picking helpe… |
 | `src/blocks/commands/index.js` | 27 | Публичный API блока commands; генерируется tools/imports.js — не править вручную |
 | `src/blocks/commands/tools.js` | 34 | Tool catalog API: defineTools() registers command, icon, tooltip, help and flyout of a tool in one place |
 
-Итого: 4 модулей, 3576 строк.
+Итого: 4 модулей, 3574 строк.
 <!-- auto:end -->
 
 ## Инварианты

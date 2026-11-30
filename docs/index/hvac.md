@@ -31,50 +31,52 @@ Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liq
 | `defineTools: acfreon` | 682 | — | Трасса фреона |
 | `defineTools: acdrain` | 688 | — | Дренаж конденсата |
 
-### src/blocks/hvac/air-calc.js (1160 строк)
+### src/blocks/hvac/air-calc.js (1260 строк)
 
 Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `avNorm` | 82 | в |  |
-| `avTSum` | 86 | в |  |
-| `avCity` | 91 | в |  |
-| `AV_KIND` | 94 | в |  |
-| `avKind` | 107 | в | Kind of a room by its name (or z.airT) |
-| `avLiving` | 120 | — |  |
-| `avPeople` | 122 | в | People in a room: set in the room, else by its kind |
-| `avArea` | 132 | — |  |
-| `avSlabU` | 134 | в | Underside of the slab above the level, mm from the finished floor |
-| `partZeta` | 140 | — | ζ of an inline part (a silencer, an adapter, a rectangular fitting by its kind and sizes) |
-| `hvHooksAv` | 143 | в |  |
-| `avMachine` | 145 | — | Machine of a network source: { q, pa, qmax, curve, setQ } — nominal point from the catalogue, the set flow |
-| `avFcDrawn` | 152 | в | Drawn false ceiling under a point, mm; null when no drawn ceiling covers it (over a wall, an open space) |
-| `avFc` | 162 | в | False ceiling level over a point: a drawn ceiling, else the slab underside minus the default drop, mm |
-| `avCeil` | 172 | в | Height of the room air: false ceiling over its centre, else the level ceiling, mm |
-| `avRooms` | 181 | в |  |
-| `avCenter` | 182 | — |  |
-| `avRole` | 192 | в | Air terminals: supply / exhaust / recirculation by the kind of their system |
-| `avTerms` | 199 | — | Air terminals; grille adapters with slot grilles count as terminals of their system |
-| `avRoomAir` | 207 | в | Required and placed air of every room + the flat balance |
-| `avApplyRoomFlows` | 245 | э | Puts the norm flows on the terminals of each room (equal shares); returns the number of terminals changed (agent 1) |
-| `avSun` | 270 | — | Peak solar gain through glazing, W/m², by the azimuth of the window's outward normal (0 — north, clockwise) |
-| `avAz` | 276 | — |  |
-| `avOutside` | 284 | — | Exterior wall pieces of a room with their openings and outward normals |
-| `avLoad` | 325 | в | Cooling load of a room, W, with its parts |
-| `avCapFor` | 375 | — | Nominal AC size (kW) that covers Q (W) with a 10 % margin, or null when one unit is not enough |
-| `avAcRooms` | 380 | в | Rooms an air conditioner serves: its own room, plus rooms reached by its ducts |
-| `avCooling` | 395 | в | Loads of all rooms and the check of the placed air conditioners |
-| `avKey` | 413 | — |  |
-| `avNet` | 418 | — | The network of one system: pieces of ducts between joints, the source, terminals, flows, pressure |
-| `avDuctCalc` | 854 | в | Calculated state of a duct for the plan and the properties: { flow, v, vmax, ratio, sys } of its busiest piece (cached by document version)… |
-| `avSystems` | 878 | в | All systems that have ducts or terminals |
-| `avVoid` | 886 | — | Ceiling void available for ducts over a point, mm (slab underside − false ceiling − 50 mm clearance) |
-| `avApplyNet` | 895 | э | Writes the network flows to the ducts and (sizes=true) selects sections: a duct whose pieces carry different flows is cut at its tees first… (agent 1) |
-| `avNoise` | 960 | в | Sound level near a terminal, dB(A), by its face velocity (empirical, ±3 dB) |
-| `avIssues` | 974 | в | Issues of the climate design: [{id, lvl, msg, p}] (cached by document version) |
-| `avSeparate` | 1119 | э | Resolves duct-to-duct clashes by height: of two crossing ducts the smaller one moves up or down until the gap is 50 mm, staying between the… (agent 1) |
-| `migrate.step(order 50)` | 1154 | — | v59.4: the standard colours of the air systems changed; a system that had a standard colour follows |
+| `avNorm` | 83 | в |  |
+| `avTSum` | 87 | в |  |
+| `avCity` | 92 | в |  |
+| `AV_KIND` | 95 | в |  |
+| `avKind` | 108 | в | Kind of a room by its name (or z.airT) |
+| `avLiving` | 121 | — |  |
+| `avPeople` | 123 | в | People in a room: set in the room, else by its kind |
+| `avArea` | 133 | — |  |
+| `avSlabU` | 135 | в | Underside of the slab above the level, mm from the finished floor |
+| `partZeta` | 141 | — | ζ of an inline part (a silencer, an adapter, a rectangular fitting by its kind and sizes) |
+| `hvHooksAv` | 144 | в |  |
+| `avMachine` | 146 | — | Machine of a network source: { q, pa, qmax, curve, setQ } — nominal point from the catalogue, the set flow |
+| `avFcDrawn` | 153 | в | Drawn false ceiling under a point, mm; null when no drawn ceiling covers it (over a wall, an open space) |
+| `avFc` | 163 | в | False ceiling level over a point: a drawn ceiling, else the slab underside minus the default drop, mm |
+| `avCeil` | 173 | в | Height of the room air: false ceiling over its centre, else the level ceiling, mm |
+| `avRooms` | 182 | в |  |
+| `avCenter` | 183 | — |  |
+| `avRole` | 193 | в | Air terminals: supply / exhaust / recirculation by the kind of their system |
+| `avTerms` | 200 | — | Air terminals; grille adapters with slot grilles count as terminals of their system |
+| `avRoomAir` | 208 | в | Required and placed air of every room + the flat balance |
+| `avApplyRoomFlows` | 246 | э | Puts the norm flows on the terminals of each room (equal shares); returns the number of terminals changed (agent 1) |
+| `avSun` | 271 | — | Peak solar gain through glazing, W/m², by the azimuth of the window's outward normal (0 — north, clockwise) |
+| `avAz` | 277 | — |  |
+| `avOutside` | 285 | — | Exterior wall pieces of a room with their openings and outward normals |
+| `avLoad` | 326 | в | Cooling load of a room, W, with its parts |
+| `avCapFor` | 376 | — | Nominal AC size (kW) that covers Q (W) with a 10 % margin, or null when one unit is not enough |
+| `avAcRooms` | 381 | в | Rooms an air conditioner serves: its own room, plus rooms reached by its ducts |
+| `avCooling` | 396 | в | Loads of all rooms and the check of the placed air conditioners |
+| `pz_` | 415 | — | Height of a duct point: its own, else the height of the duct, mm |
+| `avKey` | 416 | — |  |
+| `avNet` | 421 | — | The network of one system: pieces of ducts between joints, the source, terminals, flows, pressure |
+| `nearNode` | 937 | — | The node of the network nearest to a point (plan distance up to 60 mm, the height within 100 mm where the node has one) |
+| `avDuctCalc` | 954 | в | Calculated state of a duct for the plan and the properties: { flow, v, vmax, ratio, sys } of its busiest piece (cached by document version)… |
+| `avSystems` | 978 | в | All systems that have ducts or terminals |
+| `avVoid` | 986 | — | Ceiling void available for ducts over a point, mm (slab underside − false ceiling − 50 mm clearance) |
+| `avApplyNet` | 995 | э | Writes the network flows to the ducts and (sizes=true) selects sections: a duct whose pieces carry different flows is cut at its tees first… (agent 1) |
+| `avNoise` | 1060 | в | Sound level near a terminal, dB(A), by its face velocity (empirical, ±3 dB) |
+| `avIssues` | 1074 | в | Issues of the climate design: [{id, lvl, msg, p}] (cached by document version) |
+| `avSeparate` | 1219 | э | Resolves duct-to-duct clashes by height: of two crossing ducts the smaller one moves up or down until the gap is 50 mm, staying between the… (agent 1) |
+| `migrate.step(order 50)` | 1254 | — | v59.4: the standard colours of the air systems changed; a system that had a standard colour follows |
 
 ### src/blocks/hvac/air-flow.js (245 строк)
 
@@ -393,7 +395,7 @@ Real duct fittings: every material has its catalogue of elbows, and a turn of a 
 | `ductTurns` | 43 | в | The turns of a duct path: [{ deg (exact), vertical (over the narrow side / up–down), p (plan point) }] |
 | `ductBadTurns` | 67 | в | Turns no set of the catalogue's elbows makes (more than 3° off): for the checks |
 | `ductSys` | 91 | — |  |
-| `elbowLeg` | 99 | — | Leg of an elbow (corner to its end) for a duct section: round — one diameter, rectangular — half the width + 50. |
+| `elbowLeg` | 99 | в | Leg of an elbow (corner to its end) for a duct section: round — one diameter, rectangular — half the width + 50. |
 | `ductLayout` | 109 | — | The layout of a duct along its 3D path: per straight piece the free part between the elbows (where the straight duct goes), the joints betw… |
 | `ductSysRows` | 169 | в | Specification rows of the straight parts and joints of a rigid duct (PVC flat channels have their own): [{ k, name, q, u? |
 | `rotAB` | 204 | — | Rotation of vector x by the rotation taking unit a onto unit b (Rodrigues) |
@@ -433,20 +435,20 @@ Where a duct passes a wall
 | `penetrationRows` | 111 | в | Specification rows of the passes of duct e: [{ k, name, u, q }] |
 | `penetrationMesh` | 140 | э | 3D of the passes: the foam ring in the wall and, in a framed wall, the profile frame (view3d 1) |
 
-### src/blocks/hvac/duct-xt.js (311 строк)
+### src/blocks/hvac/duct-xt.js (313 строк)
 
 XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ductSides` | 44 | — | The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two end faces |
-| `offsetPts` | 53 | — | A polyline offset by d to the left (mitred joins) |
-| `XT.duct` | 74 | — |  |
-| `ductPanel` | 251 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
-| `ductPanelAfter` | 272 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
-| `secOptions` | 276 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
-| `ductFlowTxt` | 282 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
-| `ductFields` | 289 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
+| `ductSides` | 45 | — | The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two end faces |
+| `offsetPts` | 54 | — | A polyline offset by d to the left (mitred joins) |
+| `XT.duct` | 75 | — |  |
+| `ductPanel` | 252 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
+| `ductPanelAfter` | 274 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
+| `secOptions` | 278 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
+| `ductFlowTxt` | 284 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
+| `ductFields` | 291 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
 
 ### src/blocks/hvac/hvac-clash.js (575 строк)
 
@@ -570,25 +572,62 @@ Writes into the key S.vent that the block `hvac` owns, as functions: other block
 | `ventVmaxSet` | 42 | э | S.vent.vmax = v (shell 1) |
 | `ventVelColorSet` | 46 | в | Sets the plan colouring of the ducts by velocity against the recommended one (S.vent.velColor) |
 
-### src/blocks/hvac/vent-shafts.js (834 строк)
+### src/blocks/hvac/vent-links.js (626 строк)
+
+Links of the ventilation risers of neighbouring levels through the slab (the common mechanism is blocks/building/slabs/level-links.js; here is what belongs to…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `pz` | 47 | — | Height of a point of a duct: its own, else the height of the duct, mm |
+| `round10` | 49 | — | Rounds to ten millimetres |
+| `lvOf` | 51 | — | The level of the project by id |
+| `ductVertEnds` | 57 | в | The vertical ends of a duct: [{ end: 'top' \| 'bottom', i (index of the point), z }] — an end of the path whose last run is vertical (the ne… |
+| `shaftSys` | 70 | — | The system for the transition of a shaft channel: the first extract system, else the current one |
+| `ventRiserEnd` | 79 | — | The provider of ventilation risers for the links (`rlinkProvider('vent')`): the end of the riser of ref { lv, id, ch?, end } as { x, y, z (… |
+| `ventRiserEnds` | 116 | — | Every riser end of a level: [{ ref, x, y, z, kind, label, ...section }] — the top and the bottom of each channel of a shaft and the vertica… |
+| `lvEntsOfLevel` | 137 | — | The elements of a level by id (S.ents for the open one) |
+| `vlSec` | 143 | — | The section of a riser end as a duct has it: { shape, d, w, hh } |
+| `sameSec` | 150 | — | Whether two sections are the same size |
+| `halfH` | 154 | — | Half of the height of a section with the insulation, mm |
+| `ventLinkClear` | 157 | — | Removes what a link has built (its ducts, parts and holes) and gives a shaft its own top back |
+| `shiftVertical` | 169 | — | The one-millimetre shift of the plan point of a vertical run that the duct command makes (the plan keeps a direction) |
+| `reducerFor` | 187 | — | The reducer between two sections on a horizontal run: { kind, part, flip } or { err } |
+| `ventLinkBuild` | 219 | — | Builds (or rebuilds) what the link needs: the transition between the two risers, the reducer where their sections differ and the hole in th… |
+| `failBuild` | 372 | — | Undoes what a failed build left (including the lowered top of a shaft) and returns the refusal |
+| `rlinkPierceFor` | 379 | — | The hole in the slab of the upper level for the transition (a new one is tied to the link) |
+| `ventLinkMake` | 393 | э | Links the riser end `a` (refs { lv, id, ch?, end }) to `b` and builds the transition (shell 1) |
+| `ventLinkRemove` | 404 | э | Removes a link with everything it built (shell 1) |
+| `ventLinkAuto` | 415 | э | Links the risers that stand in line (within the tolerance in the plan) on neighbouring levels: the top of each riser of a level to the bott… (shell 1) |
+| `ventLinksOf` | 432 | в | The link of the riser of an element on a level (any of its ends), or [] |
+| `isRiser` | 436 | — | Whether the element is a riser the links know (a shaft or a duct with a vertical end) |
+| `afterAdd(order 60)` | 440 | — | a new riser over or under a riser in line joins it at once (a transition off the axis is made only by the command) |
+| `riserAt` | 452 | — | The riser end under a click on the open level: { ref, x, y, … } or null; `end` — the end that goes through the slab |
+| `mkVentLink` | 464 | — | The command СОЕДИНИТЬСТОЯКИ: a riser of this level, then the nearest riser of the level above or below; Enter joins them |
+| `defineTools: ventlink` | 540 | — | Связь вентиляционных стояков соседних этажей |
+| `ventLinkPanel` | 551 | в | Properties of a riser for the panel: the links of the element and the buttons (`data-xa`): link with the level above / below, remove the li… |
+| `ventLinkAction` | 566 | в | The panel buttons of a riser: 'vlup' / 'vldown' link its nearest end to the nearest riser of the level above / below, 'vldel:<id>' removes… |
+| `ventLinkInfo` | 609 | в | Rows of the properties of a duct: the link of floors that it belongs to (a transition it was built by) or its vertical end is joined by |
+
+### src/blocks/hvac/vent-shafts.js (851 строк)
 
 Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `gvSheet` | 97 | — | Sheet thickness of a galvanised shaft, mm: by the larger channel side (СП 60.13330, прил |
-| `gvSheetBySide` | 103 | в | Sheet thickness, mm, of a galvanised channel by its larger side (a shaft and a rigid duct alike); ≥ 0,8 when fire-rated |
-| `gvJointRows` | 112 | в | Rows of the joints between sections of a galvanised channel with the perimeter P_ (m) and the given number of joints, as in a shaft: the bu… |
-| `vsDefaults` | 142 | э | (shell 1) |
-| `vsLayout` | 159 | — |  |
-| `vsPoly` | 174 | — |  |
-| `XT.vshaft` | 183 | — |  |
-| `mkVShaft` | 507 | — |  |
-| `defineTools: vshaft` | 557 | — | Вентканал / шахта |
-| `busJoint3` | 583 | в | The bus-rail joint of two rectangular sections, one drawing for rectangular ducts and shaft sections: two thin L-section flanges (1.5 mm, 2… |
-| `buildGalv` | 690 | — | 3D of a galvanised shaft: shell of bent sheets, partitions, section joints, brackets, insulation, GKL box |
-| `inlets3` | 748 | — |  |
-| `galvSpec` | 780 | — | Specification of a galvanised sheet shaft |
+| `gvSheet` | 98 | — | Sheet thickness of a galvanised shaft, mm: by the larger channel side (СП 60.13330, прил |
+| `gvSheetBySide` | 104 | в | Sheet thickness, mm, of a galvanised channel by its larger side (a shaft and a rigid duct alike); ≥ 0,8 when fire-rated |
+| `gvJointRows` | 113 | в | Rows of the joints between sections of a galvanised channel with the perimeter P_ (m) and the given number of joints, as in a shaft: the bu… |
+| `vsDefaults` | 143 | э | (shell 1) |
+| `vsLayout` | 160 | — |  |
+| `vshaftChannel` | 179 | в | The axis of channel i of a shaft in the plan and its section: { x, y, shape, d, w, hh } (a round steel channel — Ø, the others — the width… |
+| `vsPoly` | 189 | — |  |
+| `XT.vshaft` | 198 | — |  |
+| `mkVShaft` | 524 | — |  |
+| `defineTools: vshaft` | 574 | — | Вентканал / шахта |
+| `busJoint3` | 600 | в | The bus-rail joint of two rectangular sections, one drawing for rectangular ducts and shaft sections: two thin L-section flanges (1.5 mm, 2… |
+| `buildGalv` | 707 | — | 3D of a galvanised shaft: shell of bent sheets, partitions, section joints, brackets, insulation, GKL box |
+| `inlets3` | 765 | — |  |
+| `galvSpec` | 797 | — | Specification of a galvanised sheet shaft |
 
 ### src/blocks/hvac/vent-terminals.js (260 строк)
 

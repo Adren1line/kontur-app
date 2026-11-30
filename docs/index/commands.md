@@ -12,7 +12,7 @@
 | `АДАПТЕРФЛАНЕЦ` | адаптерфланец, фланецпатрубка, rectflange | rflg | Адаптер-фланец патрубка машины | Климат → Прямоугольные детали → «Адаптер-фланец» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/rect-parts.js:54 |
 | `БОЙЛЕР` | boiler, бойлер, водонагреватель, накопительный | boiler | Водонагреватель накопительный: объём → размеры, группа безопасности | Сантехника → Оборудование → «Бойлер» | `mkFix()` | src/blocks/commands/element-commands.js:1149 | plumbing | src/blocks/plumbing/appliances.js:1068 |
 | `ВЕНТ. УСТРОЙСТВО` | vt, vent, вент, диффузор, решетка, решётка | vterm | Диффузор, решётка, клапан | Климат → Вентиляция → «Решётка» | `mkDevice()` | src/blocks/commands/commands.js:791 | commands | src/blocks/commands/commands.js:1762 |
-| `ВЕНТКАНАЛ` | vshaft, вентканал, шахта, вентблок | vshaft | Вентканал / шахта | Климат → Вентиляция → «Вентканал» | `mkVShaft` | src/blocks/hvac/vent-shafts.js:507 | hvac | src/blocks/hvac/vent-shafts.js:558 |
+| `ВЕНТКАНАЛ` | vshaft, вентканал, шахта, вентблок | vshaft | Вентканал / шахта | Климат → Вентиляция → «Вентканал» | `mkVShaft` | src/blocks/hvac/vent-shafts.js:524 | hvac | src/blocks/hvac/vent-shafts.js:575 |
 | `ВЕРНУТЬ` | redo, вернуть | redo |  | — | `redo()` | src/core/history.js:219 | model | src/blocks/commands/commands.js:1697 |
 | `ВИД3DЛИСТ` | вид3d, 3dлист | sh3d | 3D-вид / разрез на лист | Листы → На лист → «3D-вид» | `mkVpRect()` | src/blocks/views/sheet-ui.js:1252 | views | src/blocks/views/sheet-ui.js:1306 |
 | `ВИДКОНТУР` | видконтур, vpclip, контурвида | shclip | Контур вида: окно сложной формы по замкнутой полилинии листа или по точкам | Листы → На лист → «Контур» | `log()` | src/blocks/uikit/messages.js:11 | views | src/blocks/views/sheet-win-ui.js:199 |
@@ -24,7 +24,7 @@
 | `ВОЗДУХПОМЕЩЕНИЯ` | воздух, аэрорасчет, аэрорасчёт, воздухпомещения, сквозняк, acalc | acalc | Воздух помещения: нормы, холод, тепло, карта скоростей | Климат → Расчёт → «Воздух» | `mkAcalc` | src/blocks/hvac/air-room.js:740 | hvac | src/blocks/hvac/air-room.js:809 |
 | `ВРЕЗКАПРЯМ` | врезкапрямоугольная, тройникпрям, врезкапрям, recttee | rtee | Тройник / врезка прямоугольная | Климат → Прямоугольные детали → «Врезка прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/rect-parts.js:38 |
 | `ВЫКЛЮЧАТЕЛЬ` | sw, switch, выкл, выключатель | switch | Выключатель | Электрика → Устройства → «Выключатель» | `mkDevice()` | src/blocks/commands/commands.js:791 | commands | src/blocks/commands/commands.js:1757 |
-| `ВЫНОСКА` | note, вын, выноска, заметка | note | Выноска с заметкой | Черчение → Оформление → «Выноска» | `mkNote()` | src/blocks/commands/element-commands.js:1361 | commands | src/blocks/commands/element-commands.js:1536 |
+| `ВЫНОСКА` | note, вын, выноска, заметка | note | Выноска с заметкой | Черчение → Оформление → «Выноска» | `mkNote()` | src/blocks/commands/element-commands.js:1359 | commands | src/blocks/commands/element-commands.js:1534 |
 | `ГОР. РАЗРЕЗ` | hsect, гр, горразрез | hsect | Горизонтальный разрез (секущая плоскость на высоте) | Виды → 3D и инженерные → «Гор. разрез» | `mkHsect` | src/blocks/views/view3-entities.js:126 | views | src/blocks/views/view3-entities.js:348 |
 | `ДВЕРЬ` | dr, door, дв, дверь | door | Дверь | Архитектура → Стены и проёмы → «Дверь» | `mkOpening()` | src/blocks/commands/commands.js:1401 | commands | src/blocks/commands/commands.js:1706 |
 | `ДРЕНАЖ` | дренаж, конденсат | acdrain | Дренаж конденсата | Климат → Кондиционеры → «Дренаж» | `mkAcl()` | src/blocks/hvac/ac-lines.js:575 | hvac | src/blocks/hvac/ac-lines.js:689 |
@@ -41,7 +41,7 @@
 | `КАРНИЗ` | curtain, карниз, шторы, гардина | curtain | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро | Интерьер → Отделка → «Карниз» | `mkCurtain` | src/blocks/finishes/curtains.js:739 | finishes | src/blocks/finishes/curtains.js:803 |
 | `КАТАЛОГ` | i, insert, cat, вст, вставить, каталог | catalog | Вставить из каталога | Интерьер → Мебель → «Каталог» | `openCatalog()` | src/ui/catalog.js:101 | shell | src/blocks/commands/commands.js:1715 |
 | `КОЛЛЕКТОР` | coll, коллектор | coll |  | — | `openMEP()` | src/ui/mep-dialog.js:76 | shell | src/ui/mep-dialog.js:325 |
-| `КОЛОННА` | col, column, кол, колонна | col | Колонна | Конструкции → Несущие → «Колонна» | `mkCol` | src/blocks/commands/element-commands.js:216 | commands | src/blocks/commands/element-commands.js:1501 |
+| `КОЛОННА` | col, column, кол, колонна | col | Колонна | Конструкции → Несущие → «Колонна» | `mkCol` | src/blocks/commands/element-commands.js:216 | commands | src/blocks/commands/element-commands.js:1499 |
 | `КОНДИЦИОНЕР` | ac, кондиционер, кондей, сплит | ac | Кондиционер | Климат → Кондиционеры → «Кондиционер» | `mkAC` | src/blocks/hvac/air-conditioners.js:1181 | hvac | src/blocks/hvac/air-conditioners.js:1262 |
 | `КООРДИНАТЫ` | id, координаты, коорд | idpt |  | — | `mkId` | src/blocks/drafting/inquiry-commands.js:90 | drafting | src/blocks/drafting/inquiry-commands.js:118 |
 | `КОПИРОВАТЬ` | co, cp, copy, ко, копировать | copy | Копировать | — | `mkMove()` | src/blocks/commands/commands.js:319 | commands | src/blocks/commands/commands.js:1677 |
@@ -60,7 +60,7 @@
 | `МН-УГОЛ` | pol, polygon, мн, мнугол, многоугольник | polygon | Многоугольник | — | `mkPolygon` | src/blocks/drafting/draw-commands.js:22 | drafting | src/blocks/drafting/draw-commands.js:540 |
 | `МОДУЛЬ ТРЕКА` | tmod, модуль, трекмодуль | tmod | Модуль трека | Электрика → Свет → «Модуль» | `mkTMod` | src/blocks/electrical/tracks.js:779 | electrical | src/blocks/electrical/tracks.js:942 |
 | `МОЛДИНГ` | molding, молдинг, молдинги, рамки, буазери | molding | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке | Интерьер → Отделка → «Молдинги» | `mkMolding` | src/blocks/finishes/moldings.js:860 | finishes | src/blocks/finishes/moldings.js:934 |
-| `НАГРУЗКА` | load, нагр, нагрузка | load | Нагрузка с проверкой | Конструкции → Усиления → «Нагрузка» | `mkLoad` | src/blocks/commands/element-commands.js:598 | commands | src/blocks/commands/element-commands.js:1521 |
+| `НАГРУЗКА` | load, нагр, нагрузка | load | Нагрузка с проверкой | Конструкции → Усиления → «Нагрузка» | `mkLoad` | src/blocks/commands/element-commands.js:598 | commands | src/blocks/commands/element-commands.js:1519 |
 | `НАПОЛЬНАЯ` | напольная, лючок, floorbox, вывод из пола | fout | Напольная розетка / лючок / вывод | Электрика → Устройства → «Лючок» | `mkDevice()` | src/blocks/commands/commands.js:791 | routing | src/blocks/routing/floor-outlets.js:573 |
 | `НАЧАЛОРАСКЛАДКИ` | layorg, началораскладки, начало раскладки | layorg | Начало раскладки плитки — точка на стене или на полу, с привязками | — | `mkLayOrg()` | src/blocks/finishes/layout-view.js:582 | finishes | src/blocks/finishes/layout-view.js:653 |
 | `НИША` | wniche, ниша, niche, нишавстене | wniche | Ниша в стене или перегородке | Конструкции → ГКЛ и тела → «Ниша» | `mkWallNiche` | src/blocks/building/walls/wall-niches.js:398 | building | src/blocks/building/walls/wall-niches.js:528 |
@@ -99,12 +99,12 @@
 | `ПОКРЫТИЕ` | wcalc, wificalc, покрытие, покрытиеwifi | wcalc | Покрытие Wi-Fi: карта сигнала с учётом стен и перекрытий | Электрика → Wi-Fi → «Покрытие» | `mkWcalc` | src/blocks/network/wifi-calc.js:462 | network | src/blocks/network/wifi-calc.js:527 |
 | `ПОЛ` | floor, пол, стяжка, fl | floorz | Пол: пирог, стяжка, наливной, уклоны | Интерьер → Помещение → «Пол» | `mkFloorZ` | src/blocks/building/slabs/floors.js:847 | building | src/blocks/building/slabs/floors.js:1208 |
 | `ПОМЕЩЕНИЕ` | roomfill, помещение, отделкапомещения | roomfill | Отделка помещения: пол, потолок, стены и плинтус одним щелчком | Интерьер → Помещение → «Помещение» | `mkRoomFill` | src/blocks/furniture/room-fill.js:222 | furniture | src/blocks/furniture/room-fill.js:276 |
-| `ПОТОЛОК` | ceil, ceiling, пот, потолок | ceil | Потолок | Интерьер → Помещение → «Потолок» | `mkCeil` | src/blocks/commands/element-commands.js:153 | commands | src/blocks/commands/element-commands.js:1496 |
+| `ПОТОЛОК` | ceil, ceiling, пот, потолок | ceil | Потолок | Интерьер → Помещение → «Потолок» | `mkCeil` | src/blocks/commands/element-commands.js:153 | commands | src/blocks/commands/element-commands.js:1494 |
 | `ПРОЁМ` | portal, проём, проем, арка | portal | Проём (прямоугольный, арка, фигурный) | Архитектура → Стены и проёмы → «Проём» | `mkPortal` | src/blocks/building/openings/openings.js:625 | building | src/blocks/building/openings/openings.js:686 |
 | `ПРОВОД` | wi, wire, cable, пров, провод, кабель, трасса | wire | Кабельная трасса | Электрика → Щит и кабели → «Провод» | `mkWire` | src/blocks/commands/commands.js:936 | commands | src/blocks/commands/commands.js:1760 |
 | `ПРОТОЧНЫЙ` | wheater, проточный, проточник | wheater | Водонагреватель проточный: мощность → расход, кабель и автомат | Сантехника → Оборудование → «Проточный» | `mkFix()` | src/blocks/commands/element-commands.js:1149 | plumbing | src/blocks/plumbing/appliances.js:1073 |
 | `ПРОФИЛИ` | prof, profiles, профили | profiles |  | — | `openProfiles()` | src/ui/profiles-dialog.js:192 | shell | src/blocks/commands/commands.js:1783 |
-| `ПРОФИЛЬ` | trim, проф, плинтус | trim | Плинтус, теневой профиль, карниз | Интерьер → Отделка → «Плинтус» | `mkTrim` | src/blocks/commands/element-commands.js:1274 | commands | src/blocks/commands/element-commands.js:1531 |
+| `ПРОФИЛЬ` | trim, проф, плинтус | trim | Плинтус, теневой профиль, карниз | Интерьер → Отделка → «Плинтус» | `mkTrim` | src/blocks/commands/element-commands.js:1272 | commands | src/blocks/commands/element-commands.js:1529 |
 | `ПРЯМАЯ` | xl, xline, прямая, пр | xline | Прямая и луч | Черчение → Рисование → «Прямая» | `mkXline()` | src/blocks/drafting/draw-commands.js:174 | drafting | src/blocks/drafting/draw-commands.js:558 |
 | `ПРЯМОУГ` | rec, rect, rectang, пря, прямоуг | rect | Прямоугольник | Черчение → Рисование → «Прямоугольник» | `mkRect` | src/blocks/commands/commands.js:155 | commands | src/blocks/commands/commands.js:1671 |
 | `РАДИАТОР` | rad, радиатор, конвектор, батарея | rad | Радиатор / конвектор | Климат → Отопление → «Радиатор» | `mkRad` | src/blocks/heating/heating.js:1425 | heating | src/blocks/heating/heating.js:1477 |
@@ -112,7 +112,7 @@
 | `РАЗМЕР3D` | размер3d, dim3d, 3dразмер | dim3 | Размер в 3D-виде | Листы → На лист → «Размер 3D» | `mkDim3()` | src/blocks/views/sheet-ui.js:1110 | views | src/blocks/views/sheet-ui.js:1316 |
 | `РАЗМЕТИТЬ` | me, measure, разметить | measure |  | — | `mkDivide()` | src/blocks/drafting/draw-commands.js:472 | drafting | src/blocks/drafting/draw-commands.js:599 |
 | `РАЗОРВАТЬ` | br, break, разорв, разорвать | break | Разорвать в точке | Черчение → Изменение → «Разорвать» | `mkBreak` | src/blocks/drafting/modify.js:964 | drafting | src/blocks/drafting/modify.js:1207 |
-| `РАЗРЕЗ` | sect, section, разрез | sect | Разрез | Виды → Разрезы и узлы → «Разрез» | `mkSect` | src/blocks/commands/element-commands.js:1426 | commands | src/blocks/commands/element-commands.js:1541 |
+| `РАЗРЕЗ` | sect, section, разрез | sect | Разрез | Виды → Разрезы и узлы → «Разрез» | `mkSect` | src/blocks/commands/element-commands.js:1424 | commands | src/blocks/commands/element-commands.js:1539 |
 | `РАСПРКОРОБ` | распределительный, распркороб, распределитель, гребёнка, distribution | distbox | Распределительный короб (вход и несколько выходов) | Климат → Детали → «Распр. короб» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/air-units.js:2672 |
 | `РАССТОЯНИЕ` | di, dist, расстояние, дист | dist |  | — | `mkDist` | src/blocks/drafting/inquiry-commands.js:15 | drafting | src/blocks/drafting/inquiry-commands.js:106 |
 | `РАСТЯНУТЬ` | s, stretch, раст, растянуть | stretch | Растянуть | — | `mkStretch` | src/blocks/drafting/modify-commands.js:285 | drafting | src/blocks/drafting/modify-commands.js:531 |
@@ -125,9 +125,9 @@
 | `РЗМРАДИУС` | dra, dimradius, рзмрадиус, радиус | dimrad |  | — | `mkDimRadius()` | src/blocks/drafting/dim-commands.js:155 | drafting | src/blocks/drafting/dim-commands.js:247 |
 | `РЗМУГЛОВОЙ` | dan, dimangular, рзмугловой, угловой | dimang |  | — | `mkDimAngular` | src/blocks/drafting/dim-commands.js:49 | drafting | src/blocks/drafting/dim-commands.js:242 |
 | `РЗМЦЕПЬ` | dco, dimcontinue, рзмцепь, цепь | dimcont |  | — | `mkDimChain()` | src/blocks/drafting/dim-commands.js:185 | drafting | src/blocks/drafting/dim-commands.js:257 |
-| `РИГЕЛЬ` | beam, риг, ригель, балка | beam | Ригель | Конструкции → Несущие → «Ригель» | `mkBeam` | src/blocks/commands/element-commands.js:365 | commands | src/blocks/commands/element-commands.js:1506 |
+| `РИГЕЛЬ` | beam, риг, ригель, балка | beam | Ригель | Конструкции → Несущие → «Ригель» | `mkBeam` | src/blocks/commands/element-commands.js:365 | commands | src/blocks/commands/element-commands.js:1504 |
 | `РОЗЕТКА` | so, socket, роз, розетка | socket | Розетка | Электрика → Устройства → «Розетка» | `mkDevice()` | src/blocks/commands/commands.js:791 | commands | src/blocks/commands/commands.js:1756 |
-| `САНТЕХПРИБОР` | fix, plumb, сант, сантехника, прибор | fix | Сантехприбор | Сантехника → Чистовая → «Прибор» | `mkFix()` | src/blocks/commands/element-commands.js:1149 | commands | src/blocks/commands/element-commands.js:1526 |
+| `САНТЕХПРИБОР` | fix, plumb, сант, сантехника, прибор | fix | Сантехприбор | Сантехника → Чистовая → «Прибор» | `mkFix()` | src/blocks/commands/element-commands.js:1149 | commands | src/blocks/commands/element-commands.js:1524 |
 | `СВЕТИЛЬНИК` | lt, light, свет, светильник | light | Светильник | Электрика → Свет → «Светильник» | `mkDevice()` | src/blocks/commands/commands.js:791 | commands | src/blocks/commands/commands.js:1758 |
 | `СВЕТОРАСЧЁТ` | lcalc, светорасчет, светорасчёт, освещенность | lcalc | Светорасчёт помещения (тепловая карта, нормы) | Электрика → Свет → «Светорасчёт» | `mkLcalc` | src/blocks/electrical/photometry.js:506 | electrical | src/blocks/electrical/photometry.js:549 |
 | `СВОИМОДЕЛИ` | skins, своимодели, своиизделия | skins | Свои модели изделий: своя графика розеток, рамок, смесителей, деталей коллектора, ручек и петель | — | `openSkins()` | src/ui/skins-panel.js:188 | shell | src/ui/skins-panel.js:369 |
@@ -135,6 +135,7 @@
 | `СЕТИ` | nv, сети | nv |  | — | `setNV()` | src/blocks/view3d/network-view.js:46 | view3d | src/blocks/view3d/network-view.js:152 |
 | `СЛОЖНЫЙ РАЗРЕЗ` | csect, ср, сложный | csect | Сложный разрез по ломаной: вертикальный развёрнутый или горизонтальный ступенчатый | Виды → 3D и инженерные → «Сложный разрез» | `mkCsect` | src/blocks/views/view3-entities.js:257 | views | src/blocks/views/view3-entities.js:353 |
 | `СОЕДИНИТЬ` | j, join, соед, соединить | join | Соединить в полилинию | — | `mkJoin` | src/blocks/drafting/modify.js:1158 | drafting | src/blocks/drafting/modify.js:1217 |
+| `СОЕДИНИТЬСТОЯКИ` | ventlink, соединитьстояки, связьэтажей, стояксвязь | ventlink | Связь вентиляционных стояков соседних этажей | Климат → Вентиляция → «Связь этажей» | `mkVentLink` | src/blocks/hvac/vent-links.js:464 | hvac | src/blocks/hvac/vent-links.js:541 |
 | `СОПРЯЖЕНИЕ` | f, fillet, сопр, сопряжение, скругл | fillet | Сопряжение (скругление) | Черчение → Изменение → «Сопряжение» | `mkFillet()` | src/blocks/drafting/modify.js:775 | drafting | src/blocks/drafting/modify.js:1197 |
 | `СОСТЫКОВАТЬ` | joinwalls, состыковать, стыковка, соединить стены | joinwalls | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) | Архитектура → Стены и проёмы → «Стыковка» | `joinWallsCmd()` | src/blocks/building/walls/wall-autojoin.js:119 | building | src/blocks/building/walls/wall-autojoin.js:130 |
 | `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1026 | view3d | src/blocks/commands/commands.js:1739 |
@@ -152,7 +153,7 @@
 | `ТЁПЛЫЙПОЛ` | ufh, теплыйпол, тёплыйпол, тп | ufh | Тёплый пол (водяной / электрический) | Климат → Отопление → «Тёплый пол» | `mkUfh` | src/blocks/heating/heating.js:977 | heating | src/blocks/heating/heating.js:1483 |
 | `ТЕКСТ` | t, dt, text, те, текст | text | Текст | Черчение → Оформление → «Текст» | `mkText` | src/blocks/drafting/text.js:209 | drafting | src/blocks/commands/commands.js:1674 |
 | `ТЕЛЕВИЗОР` | tvset, телевизор, тв | tv | Телевизор и кронштейн | Интерьер → Мебель → «Телевизор» | `mkTV` | src/blocks/furniture/tv.js:304 | furniture | src/blocks/furniture/tv.js:360 |
-| `ТЕЛО` | gb, gbody, гклт, короб, камин, тело, solid | gbody | Тело — сложная геометрия: короб, подиум, ниша, камин (выдавливание, вырезы, материалы) | Конструкции → ГКЛ и тела → «Тело» | `mkGbody` | src/blocks/commands/element-commands.js:439 | commands | src/blocks/commands/element-commands.js:1511 |
+| `ТЕЛО` | gb, gbody, гклт, короб, камин, тело, solid | gbody | Тело — сложная геометрия: короб, подиум, ниша, камин (выдавливание, вырезы, материалы) | Конструкции → ГКЛ и тела → «Тело» | `mkGbody` | src/blocks/commands/element-commands.js:439 | commands | src/blocks/commands/element-commands.js:1509 |
 | `ТЕЧЕНИЕ` | flow, течение, поток | flow | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) | — | `flowFxToggle()` | src/blocks/view3d/flow-fx.js:731 | views | src/blocks/views/ar/ar.js:1689 |
 | `ТИПЫ СТЕН` | wt, типы, типстен | walltypes |  | — | `openWT()` | src/ui/wall-types-dialog.js:51 | shell | src/blocks/commands/commands.js:1767 |
 | `ТОЧКА` | po, point, точ, точка | point | Точка | Черчение → Рисование → «Точка» | `mkPoint` | src/blocks/drafting/draw-commands.js:287 | drafting | src/blocks/drafting/draw-commands.js:573 |
@@ -163,8 +164,8 @@
 | `УВЕЛИЧИТЬ` | len, lengthen, увеличить, увел | lengthen | Увеличить (изменить длину) | — | `mkLengthen` | src/blocks/drafting/modify-commands.js:380 | drafting | src/blocks/drafting/modify-commands.js:537 |
 | `УДАЛИТЬ УЧАСТОК ПРОФИЛЯ` | trimgap, удучасток | trimgap | Удалить участок плинтуса / профиля между двумя точками | — | `mkTrimGap` | src/blocks/finishes/trims.js:503 | finishes | src/blocks/finishes/trims.js:562 |
 | `УДЛИНИТЬ` | ex, extend, удл, удлинить | extend | Удлинить (Shift — обрезать) | — | `mkCut()` | src/blocks/drafting/modify.js:680 | drafting | src/blocks/drafting/modify.js:1192 |
-| `УЗЕЛ` | node, detail, узел | node | Узел | Виды → Разрезы и узлы → «Узел» | `mkNode` | src/blocks/commands/element-commands.js:1462 | commands | src/blocks/commands/element-commands.js:1546 |
-| `УСИЛЕНИЕ` | reinf, усил, усиление, закладная | reinf | Усиление в стене | Конструкции → Усиления → «Усиление» | `mkReinf` | src/blocks/commands/element-commands.js:501 | commands | src/blocks/commands/element-commands.js:1516 |
+| `УЗЕЛ` | node, detail, узел | node | Узел | Виды → Разрезы и узлы → «Узел» | `mkNode` | src/blocks/commands/element-commands.js:1460 | commands | src/blocks/commands/element-commands.js:1544 |
+| `УСИЛЕНИЕ` | reinf, усил, усиление, закладная | reinf | Усиление в стене | Конструкции → Усиления → «Усиление» | `mkReinf` | src/blocks/commands/element-commands.js:501 | commands | src/blocks/commands/element-commands.js:1514 |
 | `УСТАНОВКА` | установка, пву, ahu, рекуператор, приточка | ahu | Приточно-вытяжная установка | Климат → Оборудование → «Установка» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/air-units.js:2660 |
 | `УТКА` | утка, jog | rjog | Утка прямоугольная (смещение) | Климат → Прямоугольные детали → «Утка» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/rect-parts.js:26 |
 | `ФАСКА` | cha, chamfer, фас, фаска | chamfer | Фаска | — | `mkFillet()` | src/blocks/drafting/modify.js:775 | drafting | src/blocks/drafting/modify.js:1202 |
@@ -175,6 +176,6 @@
 | `ЩИТСБОР` | щитсбор, panelb | panel | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов | — | `openMEP()` | src/ui/mep-dialog.js:76 | shell | src/ui/mep-dialog.js:315 |
 | `ЭЛЕКТРОВЫВОД` | eout, вывод, электровывод | eout | Электровывод 230 / 24 / 48 В | Электрика → Устройства → «Вывод» | `mkDevice()` | src/blocks/commands/commands.js:791 | electrical | src/blocks/electrical/power-supplies.js:544 |
 | `ЭЛЛИПС` | el, ellipse, эл, эллипс | ellipse | Эллипс | — | `mkEllipse` | src/blocks/drafting/draw-commands.js:95 | drafting | src/blocks/drafting/draw-commands.js:546 |
-| `ЭТАЖИ` | level, lv, этаж, этажи | level | Этажи: отметки, добавить, переключить | Архитектура → Этажи и плиты → «Этажи» | `openLevels()` | src/blocks/building/slabs/levels.js:388 | building | src/blocks/building/slabs/levels.js:481 |
+| `ЭТАЖИ` | level, lv, этаж, этажи | level | Этажи: отметки, добавить, переключить | Архитектура → Этажи и плиты → «Этажи» | `openLevels()` | src/blocks/building/slabs/levels.js:391 | building | src/blocks/building/slabs/levels.js:484 |
 
 Кнопки палитры без своей команды (9): `inquiry`, `lvpanel`, `mesh`, `netsw`, `ont`, `repeater`, `router`, `sheetdraw`, `wap`.

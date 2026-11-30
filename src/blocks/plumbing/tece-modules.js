@@ -6,6 +6,7 @@
  * the vanity unit or the mixer is hung on its plate and studs — the wall itself needs no reinforcement.
  * Loads («НАГР») over such a module are carried by its frame (see loadCheck in blocks/building/structure/reinforcement.js).
  */
+import { migrate } from '../../app/migrate.js';
 import { S } from '../../core/document.js';
 import { add, dot, mul, sub } from '../../core/geom.js';
 import {
@@ -215,3 +216,20 @@ export function teceModuleAt(L) {
   }
   return null;
 }
+/**
+ * The parametric TECEprofil module (kind «tecemod») is not in the catalog any more (the program drew it itself, there is no file of the maker): an element of an older project becomes a «Вывод воды со стены»
+ * of the loaded models — a washbasin / vanity module → the module TECE 9310000 (mode «mod», the frame 10 mm from the wall), a mixer module → the outlets on the bar at the height of its outlets; the position, the
+ * host and the turn are kept, cfg.migFrom keeps the old kind (the remark of the check «fix-migrated»).
+ */
+migrate.step(() => {
+  for (const e of S.ents) {
+    if (e.type !== 'fix' || e.kind !== 'tecemod') continue;
+    const c = e.cfg || {},
+      base = FIXK.wout.cfg();
+    e.kind = 'wout';
+    e.cfg =
+      c.type === 'mixer'
+        ? { ...base, use: 'basin', mode: 'bar', h: +c.mz || 1000, migFrom: 'tecemod' }
+        : { ...base, use: 'basin', mode: 'mod', mod: '9310000', kit: '9020033', off: 10, migFrom: 'tecemod' };
+  }
+}, 56);

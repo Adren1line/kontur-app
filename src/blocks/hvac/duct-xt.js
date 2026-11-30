@@ -36,6 +36,7 @@ import { ductElbows, ductLib, ductSysRows, ductTurns } from './duct-fittings.js'
 import { ductJointsKey } from './duct-joints.js';
 import { ductWallCrossings } from './duct-penetrations.js';
 import { PVC_MAT, PVC_SIZES, isPvc, pvcSpec } from './pvc-ducts.js';
+import { ventLinkInfo } from './vent-links.js';
 
 /**
  * The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two
@@ -265,7 +266,8 @@ function ductPanel(e) {
     ro('Площадь сечения', (ductArea(e) * 1e4).toFixed(1) + ' см²') +
     ro('Длина', (L / 1000).toFixed(2) + ' м') +
     ro('Площадь поверхности', ((ductPerim(e) * L) / 1000).toFixed(2) + ' м²') +
-    ro('Отводов', ductBends(e).length)
+    ro('Отводов', ductBends(e).length) +
+    ventLinkInfo(e)
   );
 }
 /** Button row of a duct under the properties table (XT.duct.panelAfter). */

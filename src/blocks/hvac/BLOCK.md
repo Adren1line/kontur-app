@@ -34,7 +34,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/hvac/index.js` (49 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (126 из 175) используются только внутри блока.
+Точка входа блока — `src/blocks/hvac/index.js` (52 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (133 из 185) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -85,6 +85,9 @@
 | `ventSystemsPush` | `src/blocks/hvac/vent-api.js` | agent (1), shell (1) |
 | `ventSystemsSplice` | `src/blocks/hvac/vent-api.js` | shell (1) |
 | `ventVmaxSet` | `src/blocks/hvac/vent-api.js` | shell (1) |
+| `ventLinkAuto` | `src/blocks/hvac/vent-links.js` | shell (1) |
+| `ventLinkMake` | `src/blocks/hvac/vent-links.js` | shell (1) |
+| `ventLinkRemove` | `src/blocks/hvac/vent-links.js` | shell (1) |
 | `vsDefaults` | `src/blocks/hvac/vent-shafts.js` | shell (1) |
 | `initVentTerminals` | `src/blocks/hvac/vent-terminals.js` | shell (1) |
 
@@ -94,17 +97,17 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 16 / 84 | ок |
+| geometry | 0 | 17 / 86 | ок |
 | kernel | 0 | 6 / 21 | ок |
-| model | 1 | 16 / 94 | ок |
+| model | 1 | 17 / 100 | ок |
 | checks | 2 | 1 / 1 | ок |
-| commands | 2 | 8 / 16 | ок |
-| routing | 2 | 15 / 67 | ок |
+| commands | 2 | 9 / 17 | ок |
+| routing | 2 | 16 / 68 | ок |
 | spec | 2 | 1 / 1 | ок |
-| uikit | 2 | 8 / 27 | ок |
+| uikit | 2 | 9 / 30 | ок |
 | view2d | 2 | 7 / 19 | ок |
 | view3d | 2 | 8 / 9 | ок |
-| building | 3a | 9 / 23 | ок |
+| building | 3a | 10 / 44 | ок |
 | heating | 3b | 2 / 5 | мимо depends, между 3b |
 | plumbing | 3b | 2 / 4 | мимо depends, между 3b |
 | views | 3b | 1 / 4 | мимо depends, между 3b |
@@ -134,7 +137,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/hvac/ac-lines.js` | 694 | Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can… |
-| `src/blocks/hvac/air-calc.js` | 1160 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
+| `src/blocks/hvac/air-calc.js` | 1260 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
 | `src/blocks/hvac/air-conditioners.js` | 1267 | Air conditioners: split, ducted, cassette; routes, grilles, checks |
 | `src/blocks/hvac/air-flow.js` | 245 | Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an… |
 | `src/blocks/hvac/air-panel.js` | 346 | Window «Расчёт климата»: air exchange by rooms, cooling loads and air conditioners, duct networks (flows, sections, pressure, dampers), noise, collisions, quan… |
@@ -147,17 +150,18 @@
 | `src/blocks/hvac/duct-fittings.js` | 489 | Real duct fittings: every material has its catalogue of elbows, and a turn of a duct is made only of them (like the sewer pipes): the duct command snaps the ne… |
 | `src/blocks/hvac/duct-joints.js` | 260 | Joints of a flexible duct (and the saddle of a rigid tap) with what it is joined to, so that nothing is left open: the hose slips over a spigot with an overlap… |
 | `src/blocks/hvac/duct-penetrations.js` | 160 | Where a duct passes a wall |
-| `src/blocks/hvac/duct-xt.js` | 311 | XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking… |
+| `src/blocks/hvac/duct-xt.js` | 313 | XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking… |
 | `src/blocks/hvac/hvac-clash.js` | 575 | Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and units, ventilation units, beams, columns, the slab, the false ceiling and walls… |
 | `src/blocks/hvac/pvc-ducts.js` | 142 | Flat PVC duct system (plastic rectangular channels): channels of up to 2 m joined by connectors, horizontal and vertical elbows, adapters from rectangular to r… |
 | `src/blocks/hvac/rect-fittings.js` | 547 | Fittings of rectangular ducts as separate parts (type 'hvu', kinds rred, rrc, rjog, rbend, rtee, rcap, rflg): a rectangular reducer (concentric or one-sided),… |
 | `src/blocks/hvac/rect-parts.js` | 59 | The commands of the rectangular duct fittings (rect-fittings.js): a reducer, a rectangle–round reducer, a jog, an elbow, a tee / tap, a cap and the flange adap… |
 | `src/blocks/hvac/spec-hvac.js` | 30 | Specification section of the hvac block: the «Вентиляция» table |
 | `src/blocks/hvac/vent-api.js` | 48 | Writes into the key S.vent that the block `hvac` owns, as functions: other blocks call these instead of assigning S.vent themselves |
-| `src/blocks/hvac/vent-shafts.js` | 834 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
+| `src/blocks/hvac/vent-links.js` | 626 | Links of the ventilation risers of neighbouring levels through the slab (the common mechanism is blocks/building/slabs/level-links.js; here is what belongs to… |
+| `src/blocks/hvac/vent-shafts.js` | 851 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 23 модулей, 12253 строк.
+Итого: 24 модулей, 12998 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -179,6 +183,7 @@
 - Формулы аэродинамики (F, d_экв, v, λ по Альтшулю, ζ, кривая вентилятора, рабочая точка, распределение по ветвям) — чистые функции `blocks/hvac/air-flow`, рекомендуемые скорости — одна таблица `AF_VREC`; в air-calc они не дублируются.
 - Нормы климата редактируются и хранятся в проекте (ARCHITECTURE, v56).
 - Порты климатических машин (фанкойл: подача/обратка Т1/Т2 и Т11/Т21, дренаж, питание, кабель управления; кондиционер: фреон Ж/Г, дренаж, межблочный кабель, клапаны наружного блока; ПВУ: питание, кабель пульта, датчик, дренаж) считает `climPorts` (blocks/hvac/clim-ports); они отдаются трубам и привязкам через `portHooks.ext` блока routing, а не импортом plumbing; трубы и пульт ищутся без литерала чужого типа (труба — по `pts` и системе, пульт — `kind === 'acrc'`).
+- Связь вентиляционных стояков соседних этажей (blocks/hvac/vent-links, общий механизм — blocks/building/slabs/level-links): запись в `S.x.rl[]`; построенное по связи — обычные `duct`, `hvu` (переход сечения) и `shole` с `rlk` = номер связи, их убирает только удаление связи (`ventLinkRemove`); углы перехода — из ряда отводов материала (`ductLib`), без отвода 90° или при малом смещении — отказ с причиной, не молчаливое исправление; вентканал внизу при смещении укорачивается (`top`), прежний верх хранится в `topWas`. Сеть `avNet` считает связанные этажи вместе: верхний этаж — виртуальная «решётка» (`virtual`) нижней сети.
 - Проводной пульт — устройство `dev` вида `acrc` (`DEVK.acrc`, привязано к машине полем `acu`); создаётся и удаляется только `climSync` по галочке `ctl.wired`; кабель управления считает `climCtlCable`. Покрытие Wi‑Fi для модуля приходит через `climHooks.wifiAt` (его ставит блок network).
 
 ## Типовые задачи → куда смотреть
@@ -192,6 +197,7 @@
 - форма и размер патрубка, переходники и детали прямоугольных воздуховодов → src/blocks/hvac/rect-fittings (геометрия, 3D, план, спецификация, свойства), src/blocks/hvac/rect-parts (команды), src/blocks/hvac/air-units (`hvSecRows`, `hvSecOnSet`, `hvSpigotsL`, `hvFollow`, `ductTransitions`), фланцы кондиционера — `acFlange` в src/blocks/hvac/air-conditioners
 - патрубки машин, прямой выход 100–150 мм, подключение подводки → src/blocks/hvac/air-units (`flexConnect`, `spigotPath`, `rigidExit`, `moveDuctEnd`); рисование воздуховода (углы, уклон) → src/blocks/commands/commands.js (`mkDuct`)
 - окно «Расчёт климата» → src/blocks/hvac/air-panel
+- соединение стояков этажей (команда `СОЕДИНИТЬСТОЯКИ`, автосвязь соосных, переход со смещением, кнопки в свойствах вентканала) → src/blocks/hvac/vent-links (`ventLinkMake`, `ventLinkBuild`, `ventRiserEnd`), геометрия пути и запись связей — src/blocks/building/slabs/level-links (`rlinkPlan`, `rlinkAdd`); сеть через этажи — `avNet` в src/blocks/hvac/air-calc (узлы `T`/`B` у вертикальных концов, виртуальная решётка `vlink`)
 - проходки через стены и вентиляционные шахты → src/blocks/hvac/duct-penetrations, src/blocks/hvac/vent-shafts
 - линии кондиционеров и дренаж → src/blocks/hvac/ac-lines, src/blocks/hvac/air-conditioners
 - порты, подключение труб к фанкойлу/кондиционеру/ПВУ, «Не подключено: …», группа «Управление», пульт, Wi‑Fi модуль, обвязка фанкойла в спецификации → src/blocks/hvac/clim-ports (`climPorts`, `climPortStatus`, `climChecks`, `climSync`, `climSpec`)

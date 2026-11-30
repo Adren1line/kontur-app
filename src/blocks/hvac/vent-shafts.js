@@ -16,6 +16,7 @@ import { LP, xfLocal } from '../routing/index.js';
 import { xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, hexA, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { ventLinkAction, ventLinkPanel, ventLinksOf } from './vent-links.js';
 
 /* вентканалы и шахты: ж/б вентблок МКД со спутниками, кирпичный (частный дом), модульный блочный, стальной/ПВХ в коробе
    local: x along the face, y from the wall (0) into the room (D), z up */
@@ -170,6 +171,20 @@ function vsLayout(e) {
     D = Math.max(D, c.h);
   });
   return { W: x, D: D + 2 * tw, tw, twi, cells };
+}
+/**
+ * The axis of channel i of a shaft in the plan and its section: { x, y, shape, d, w, hh } (a round steel channel — Ø, the
+ * others — the width along the face × the depth), or null.
+ */
+export function vshaftChannel(e, i) {
+  const c = e.ch && e.ch[i];
+  if (!c) return null;
+  const L = vsLayout(e);
+  const cc = L.cells[i];
+  const q = LP(e, (cc.x0 + cc.x1) / 2 - L.W / 2, L.tw + cc.h / 2);
+  return c.role === 'round'
+    ? { x: q.x, y: q.y, shape: 'round', d: c.w, w: c.w, hh: c.w }
+    : { x: q.x, y: q.y, shape: 'rect', d: Math.round(Math.sqrt(c.w * c.h)), w: c.w, hh: c.h };
 }
 function vsPoly(e) {
   const L = vsLayout(e);
@@ -398,6 +413,7 @@ XT.vshaft = {
         xRows(e, rows) +
           `<dt></dt><dd><button class="btn" data-xa="vsadd">+ Канал</button> <button class="btn" data-xa="vsdel">− последний</button></dd>`
       ],
+      ['Связь с этажами', `${ventLinksOf(lvCur().id, e.id).length}`, ventLinkPanel(e, lvCur().id)],
       ['Нормы', '', `<dt></dt><dd class="info" style="text-align:left">${VSNORM[e.kind] || VSNORM.def}</dd>`]
     ]);
   },
@@ -411,6 +427,7 @@ XT.vshaft = {
     }
   },
   action(e, a) {
+    if (ventLinkAction(e, a)) return;
     pushUndo();
     if (a === 'vsadd') {
       const l = e.ch[e.ch.length - 1] || { w: 140, h: 140, role: 'single' };

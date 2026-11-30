@@ -65,7 +65,7 @@ Baths: built-in (screen/podium) and freestanding
 | `bathFinFields` | 1004 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
 | `bathMigrate` | 1067 | — |  |
 
-### src/blocks/plumbing/checks-plumbing.js (371 строк)
+### src/blocks/plumbing/checks-plumbing.js (403 строк)
 
 Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa…
 
@@ -77,11 +77,12 @@ Checks of the plumbing block (docs/validation.js runs them): a socket close to a
 | `checkRule('fix-screed')` | 191 | — | порядок 44 |
 | `checkRule('fix-ports')` | 211 | — | порядок 48 |
 | `checkRule('fix-wm-access')` | 275 | — | Access to the water and drain points of a washer / dryer / drying cabinet (order 49): a point behind the body (its width + 30 mm and up to… |
-| `checkRule('fix-vtrap')` | 311 | — | The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must… |
-| `checkRule('fix-riserk')` | 332 | — | The sewer riser of POLO-KAL NG (order 46): the fittings that do not fit under one another at the given heights are moved down by the layout… |
-| `checkRule('screeds')` | 342 | — | порядок 70 |
-| `checkRule('pipe-crossings')` | 343 | — | порядок 72 |
-| `checkRule('fix-drain-tece')` | 346 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
+| `checkRule('fix-migrated')` | 311 | — | A TECE module that left the catalog (order 44): the project had an installation or a module that the program drew itself (no model of the m… |
+| `checkRule('fix-vtrap')` | 335 | — | The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must… |
+| `checkRule('fix-riserk')` | 364 | — | The sewer riser of POLO-KAL NG (order 46): the fittings that do not fit under one another at the given heights are moved down by the layout… |
+| `checkRule('screeds')` | 374 | — | порядок 70 |
+| `checkRule('pipe-crossings')` | 375 | — | порядок 72 |
+| `checkRule('fix-drain-tece')` | 378 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
 
 ### src/blocks/plumbing/collector-legacy.js (66 строк)
 
@@ -773,68 +774,72 @@ Risers with inlet nodes (tees, angle taps) and sewer risers
 | `defineTools: riserk` | 490 | — | Стояк канализации Ø110: тройники, ревизия |
 | `defineTools: inst` | 496 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
 
-### src/blocks/plumbing/sanitary-lib.js (2154 строк)
+### src/blocks/plumbing/sanitary-lib.js (2128 строк)
 
 Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SAN_CATS` | 44 | в |  |
-| `SANLIB0` | 45 | в |  |
-| `SANDEF` | 399 | в | Default model of each catalogue category; tece — the default installation of the TECE brand (the model of the library) |
-| `sanUser` | 401 | — |  |
-| `sanLS` | 405 | — |  |
-| `sanWriteLS` | 412 | — |  |
-| `sanAll` | 417 | э | (shell 1) |
-| `sanFill` | 424 | — |  |
-| `sanM` | 446 | в |  |
-| `sanStore` | 450 | — |  |
-| `sanDelete` | 461 | — |  |
-| `sanBowlTop` | 471 | — | opening of the bowl and seat/lid for both wall-hung and floor pans; yb — back line, yEnd — front |
-| `buildWallPan` | 516 | — |  |
-| `instOf` | 561 | в |  |
-| `panOf` | 564 | в |  |
-| `finTh` | 571 | э | (finishes 1) |
-| `faceSheetsTh` | 577 | — | thickness of the layers between a face of a framed wall and its cavity |
-| `backBoards` | 591 | — | Are there boards between the frame and the face of the wall on this side? |
-| `instHost` | 599 | — |  |
-| `wallFinishAt` | 604 | в | Thickness (mm) of the finish of the host wall in front of a wall item at the height zz (tiles, panels, paint: the finished surface over the… |
-| `instGeo` | 611 | э | (building 1) |
-| `instSupport` | 721 | — | what carries the frame: a solid wall (brackets/anchors) or nothing / only GKL |
-| `teceSize` | 742 | — | Side of the TECEprofil section, mm (from the model of the profile; 33 until the record is known) |
-| `instReinfPieces` | 746 | — | Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them |
-| `instReinfDims` | 750 | — |  |
-| `instModelPort` | 758 | — | Connection point of a library model by id, in the frame of the item (the model is placed by its drain axis) |
-| `instPorts` | 762 | — |  |
-| `buildPlate` | 796 | — |  |
-| `buildInst` | 830 | — | 3D of the installation: the library model at every distance once it is loaded; the factory graphics only while the file loads (and when it… |
-| `buildInstShaft` | 838 | — | The revision shaft around the flush plate |
-| `instSideBox` | 848 | — | Box between x0..x1 of one side (s = ±1, x0 < x1 are absolute distances from the axis) |
-| `instRectRing` | 852 | — | Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise |
-| `buildInstLegs` | 873 | — | Telescopic legs of a library installation (the «legs» of its model.json): the feet of the model stand on the base (the top of the screed, w… |
-| `buildInstModel` | 904 | — | A library model in place of the factory frame / tank / inlet / bend: the model is shifted so that its drain Ø90 comes to the drain axis of… |
-| `buildInstTail` | 967 | — | The finishing of the installation common to every graphics: the flush plate, the pan, the reinforcement and the box |
-| `buildInstFactory` | 974 | — | The factory (procedural) graphics of the frame, tank, inlet and bend |
-| `buildInstReinf` | 1102 | — |  |
-| `buildInstBox` | 1164 | — |  |
-| `instPlan` | 1196 | — |  |
-| `instPanel` | 1251 | — |  |
-| `sanInfoHTML` | 1414 | в |  |
-| `instInfo` | 1417 | — |  |
-| `instSpec` | 1441 | — |  |
-| `floorOf` | 1491 | в |  |
-| `floorGeo` | 1494 | — |  |
-| `floorPorts` | 1501 | — |  |
-| `buildFloorWC` | 1511 | — |  |
-| `floorPlan` | 1597 | — |  |
-| `floorPanel` | 1620 | — |  |
-| `floorInfo` | 1665 | — |  |
-| `floorSpec` | 1680 | — |  |
-| `SANF` | 1731 | в |  |
-| `sanSideSVG` | 1845 | — |  |
-| `openSanLib` | 1926 | э | (shell 2) |
-| `initSanitaryLib` | 2142 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `bus.on('libmodel') в initSanitaryLib` | 2144 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
+| `SAN_CATS` | 45 | в |  |
+| `SANLIB0` | 46 | в |  |
+| `SANDEF` | 338 | в | Default model of each catalogue category; tece — the default installation of the TECE brand (the model of the library) |
+| `sanUser` | 340 | — |  |
+| `sanLS` | 344 | — |  |
+| `sanWriteLS` | 351 | — |  |
+| `sanAll` | 356 | э | (shell 1) |
+| `sanFill` | 363 | — |  |
+| `SAN_RETIRED` | 389 | в | The installation records that left the catalog (TECE modules that the program drew itself, without a file of the maker) and the loaded reco… |
+| `sanM` | 390 | в |  |
+| `migrate.step(order 56)` | 396 | — | a project with a retired TECE installation: the element gets the loaded record (cfg.inst) and remembers the old id (cfg.migFrom — the remar… |
+| `sanStore` | 403 | — |  |
+| `sanDelete` | 414 | — |  |
+| `sanBowlTop` | 424 | — | opening of the bowl and seat/lid for both wall-hung and floor pans; yb — back line, yEnd — front |
+| `buildWallPan` | 469 | — |  |
+| `instOf` | 514 | в |  |
+| `panOf` | 517 | в |  |
+| `finTh` | 524 | э | (finishes 1) |
+| `faceSheetsTh` | 530 | — | thickness of the layers between a face of a framed wall and its cavity |
+| `backBoards` | 544 | — | Are there boards between the frame and the face of the wall on this side? |
+| `instHost` | 552 | — |  |
+| `wallFinishAt` | 557 | в | Thickness (mm) of the finish of the host wall in front of a wall item at the height zz (tiles, panels, paint: the finished surface over the… |
+| `wallFinishZoneAt` | 568 | в | The finish zone (a drawn layer of the wall: tile, panels, paint) that stands in front of a wall item e at the height zz and the shift dx al… |
+| `wallFaceCol` | 578 | в | The colour of the finished face of the host wall in front of a wall item e (the finish of its side: the paint, the plaster; '' without a ho… |
+| `instGeo` | 585 | э | (building 1) |
+| `instSupport` | 695 | — | what carries the frame: a solid wall (brackets/anchors) or nothing / only GKL |
+| `teceSize` | 716 | — | Side of the TECEprofil section, mm (from the model of the profile; 33 until the record is known) |
+| `instReinfPieces` | 720 | — | Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them |
+| `instReinfDims` | 724 | — |  |
+| `instModelPort` | 732 | — | Connection point of a library model by id, in the frame of the item (the model is placed by its drain axis) |
+| `instPorts` | 736 | — |  |
+| `buildPlate` | 770 | — |  |
+| `buildInst` | 804 | — | 3D of the installation: the library model at every distance once it is loaded; the factory graphics only while the file loads (and when it… |
+| `buildInstShaft` | 812 | — | The revision shaft around the flush plate |
+| `instSideBox` | 822 | — | Box between x0..x1 of one side (s = ±1, x0 < x1 are absolute distances from the axis) |
+| `instRectRing` | 826 | — | Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise |
+| `buildInstLegs` | 847 | — | Telescopic legs of a library installation (the «legs» of its model.json): the feet of the model stand on the base (the top of the screed, w… |
+| `buildInstModel` | 878 | — | A library model in place of the factory frame / tank / inlet / bend: the model is shifted so that its drain Ø90 comes to the drain axis of… |
+| `buildInstTail` | 941 | — | The finishing of the installation common to every graphics: the flush plate, the pan, the reinforcement and the box |
+| `buildInstFactory` | 948 | — | The factory (procedural) graphics of the frame, tank, inlet and bend |
+| `buildInstReinf` | 1076 | — |  |
+| `buildInstBox` | 1138 | — |  |
+| `instPlan` | 1170 | — |  |
+| `instPanel` | 1225 | — |  |
+| `sanInfoHTML` | 1388 | в |  |
+| `instInfo` | 1391 | — |  |
+| `instSpec` | 1415 | — |  |
+| `floorOf` | 1465 | в |  |
+| `floorGeo` | 1468 | — |  |
+| `floorPorts` | 1475 | — |  |
+| `buildFloorWC` | 1485 | — |  |
+| `floorPlan` | 1571 | — |  |
+| `floorPanel` | 1594 | — |  |
+| `floorInfo` | 1639 | — |  |
+| `floorSpec` | 1654 | — |  |
+| `SANF` | 1705 | в |  |
+| `sanSideSVG` | 1819 | — |  |
+| `openSanLib` | 1900 | э | (shell 2) |
+| `initSanitaryLib` | 2116 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `bus.on('libmodel') в initSanitaryLib` | 2118 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
 
 ### src/blocks/plumbing/sewer-fit.js (1725 строк)
 
@@ -962,31 +967,36 @@ Specification sections of the plumbing block: the simple water collector (only w
 | `specSection('collector')` | 29 | — | порядок 220, «Коллектор водоснабжения» |
 | `specSection('?')` | 45 | — | plumbing fixtures: one table per category (1 rough-in, 2 sewer, 3 finish, 4 equipment), then the pipes and fittings as before |
 
-### src/blocks/plumbing/tece-modules.js (217 строк)
+### src/blocks/plumbing/tece-modules.js (235 строк)
 
 TECEprofil installation modules for wall-hung washbasins / vanity units and for wall mixers
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `teceSide` | 52 | — | Side of the TECEprofil section, mm (from the model record; 33 until it is known) |
-| `teceParts` | 56 | — | Pieces of the profile of a module (mm) and the number of connecting angles: 2 posts, 2 rails (+ a cross-bar), 4 (+ 2) angles |
-| `teceGeo` | 64 | — | Parameters of a module (with the defaults of its type) |
-| `teceModuleAt` | 199 | э | The TECE module behind a point load on a wall (or null): same wall, same face, inside the frame (building 1) |
+| `teceSide` | 53 | — | Side of the TECEprofil section, mm (from the model record; 33 until it is known) |
+| `teceParts` | 57 | — | Pieces of the profile of a module (mm) and the number of connecting angles: 2 posts, 2 rails (+ a cross-bar), 4 (+ 2) angles |
+| `teceGeo` | 65 | — | Parameters of a module (with the defaults of its type) |
+| `teceModuleAt` | 200 | э | The TECE module behind a point load on a wall (or null): same wall, same face, inside the frame (building 1) |
+| `migrate.step(order 56)` | 224 | — | The parametric TECEprofil module (kind «tecemod») is not in the catalog any more (the program drew it itself, there is no file of the maker… |
 
-### src/blocks/plumbing/viega-traps.js (365 строк)
+### src/blocks/plumbing/viega-traps.js (439 строк)
 
 Viega traps for washing machines and dishwashers
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `vtOf` | 58 | э | (building 1) |
-| `vtGeo` | 65 | в | The geometry of the built-in trap e in its local frame (y = 0 is the structural face of the wall, z of the model is the axis of the hose co… |
-| `vtHoseFor` | 90 | в | The end of the hose [x, y, z] (the local frame of the machine e) that stands on the barb of the elbow of a built-in trap Viega next to the… |
-| `vtRing` | 111 | — | A ring (a torus with the axis y) of the radius R and the thickness r in the plane y at the height z: the thread of the sleeve, the rim of t… |
-| `vtBody` | 122 | — | The body of the trap: a convex profile in the plane x–z (the corners 10 mm, the lower one on the side of the elbow 25 mm, the other lower o… |
-| `vtBuildIn` | 150 | — | Draws the built-in trap Viega by the drawing of the maker (see VT): the body behind the wall, the sleeve through the finish, the rosette on… |
-| `vtPorts` | 224 | — |  |
-| `vtBuild` | 233 | — |  |
+| `vtRec` | 59 | — | The record of the trap of the fixture e (VTRAP entry by cfg.v), without the niche fitted to the wall (see vtOf) |
+| `vtOf` | 65 | э | The record of the trap e (building 1) |
+| `vtGeo` | 82 | в | The geometry of the built-in trap e in its local frame (y = 0 is the structural face of the wall, z of the model is the axis of the hose co… |
+| `vtThin` | 112 | в | The thickness of the wall (mm) that the built-in trap e needs when the wall is too thin for it, else 0: the niche (the body 50 + 5 mm of pl… |
+| `vtHoseFor` | 121 | в | The end of the hose [x, y, z] (the local frame of the machine e) that stands on the barb of the elbow of a built-in trap Viega next to the… |
+| `vtRing` | 142 | — | A ring (a torus with the axis y) of the radius R and the thickness r in the plane y at the height z: the thread of the sleeve, the rim of t… |
+| `vtBody` | 153 | — | The body of the trap: a convex profile in the plane x–z (the corners 10 mm, the lower one on the side of the elbow 25 mm, the other lower o… |
+| `vtNicheOpen` | 184 | — | Does the niche of the trap e stand open in the face of the wall (no drawn finish layer covers it): a host wall with no finish zone over the… |
+| `vtPlug` | 197 | — | The closing piece of the niche («Заделка ниши»): the part of the closing layer that is in front of the structural face (the finish by thick… |
+| `vtBuildIn` | 222 | — | Draws the built-in trap Viega by the drawing of the maker (see VT): the body behind the wall, the sleeve through the finish, the rosette on… |
+| `vtPorts` | 298 | — |  |
+| `vtBuild` | 307 | — |  |
 
 ### src/blocks/plumbing/wall-valve.js (54 строк)
 

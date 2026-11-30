@@ -3,6 +3,7 @@
  *
  * Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor.
  */
+import { migrate } from '../../app/migrate.js';
 import { bus } from '../../core/bus.js';
 import { S } from '../../core/document.js';
 import { $, D2R } from '../../core/env.js';
@@ -107,39 +108,6 @@ export const SANLIB0 = [
       'Пониженная рама — под окном, под скатом, у низкой перегородки',
       'Тот же клапан, отвод и подключения, что у версии 1,13 м',
       'Артикул уточните у поставщика (у серии несколько вариантов 0,82 м)'
-    ]
-  },
-  {
-    id: 'tece-9300302',
-    cat: 'inst',
-    look: 'tece',
-    brand: 'TECE',
-    series: 'TECEprofil',
-    art: '9300302',
-    name: 'TECEprofil модуль для WC, 1120 мм',
-    H: 1120,
-    W: 500,
-    D: 150,
-    legs: 200,
-    frameCol: '#8d949c',
-    bendCol: '#585d64',
-    cistCol: '#e7ecf2',
-    cist: { w: 390, d: 95, top: 1070, bot: 580, kind: 'Uni-бачок 10 л' },
-    flush: '6 л (переключается на 4,5 / 7,5 / 9 л), частичный 3 л',
-    drainZ: 220,
-    flushZ: 320,
-    bolts: [180, 230],
-    inlet: { sides: ['left', 'right'], z: 1030, valve: 'наружная резьба R ½″ сбоку, под быстроразъёмные адаптеры' },
-    plate: { w: 220, h: 150, z: 1000, style: 'tece', name: 'TECEloop / TECEnow 220×150' },
-    plateIncl: false,
-    feats: [
-      'Uni-бачок 10 л: одинарный или двойной смыв, объём меняется в любой момент',
-      'Наполнительный клапан малошумный, гр. I по DIN 4109',
-      'Отвод DN90 PP + переходник DN90/100 — годится и для горизонтального монтажа',
-      'Смывная труба 269 мм с уплотнительным кольцом (сухой монтаж)',
-      'Две шпильки M12 с гайками',
-      'Клавиша ставится по системе «easy fit»',
-      'Опция: керамическая надставка под высоту сиденья 48 см (DIN 18040)'
     ]
   },
   {
@@ -271,35 +239,6 @@ export const SANLIB0 = [
       'Модель производителя TECE (3D): короб глубиной 8 см для встраивания в стену',
       'Подвод воды сверху',
       'Шпильки M12'
-    ]
-  },
-  {
-    id: 'tece-9400400',
-    cat: 'inst',
-    look: 'tece',
-    brand: 'TECE',
-    series: 'TECEbase',
-    art: '9400400',
-    name: 'TECEbase kit (модуль + клавиша), 1120 мм',
-    H: 1120,
-    W: 500,
-    D: 150,
-    legs: 200,
-    frameCol: '#8d949c',
-    bendCol: '#585d64',
-    cistCol: '#e7ecf2',
-    cist: { w: 390, d: 95, top: 1070, bot: 580, kind: 'бачок 10 л' },
-    flush: 'частичный 3 л, полный 4,5 / 7,5 / 9 л',
-    drainZ: 220,
-    flushZ: 320,
-    bolts: [180],
-    inlet: { sides: ['left', 'right'], z: 1030, valve: 'R ½″ сбоку' },
-    plate: { w: 220, h: 150, z: 1000, style: 'round', name: 'TECEbase, белая (в комплекте)' },
-    plateIncl: true,
-    feats: [
-      'Комплект: модуль с бачком, клавиша, крепёж, шпильки, патрубки',
-      'Шпильки с шагом 180 мм',
-      'Опция: звукоизоляционная прокладка'
     ]
   },
   {
@@ -443,10 +382,24 @@ function sanFill(m) {
   if (o.inlet && !o.inlet.sides.length) o.inlet.sides = ['left'];
   return o;
 }
+/**
+ * The installation records that left the catalog (TECE modules that the program drew itself, without a file of the maker) and the loaded record that stands in for each (the same purpose and height 1120 mm).
+ * Older projects keep the old id in the element; it is replaced when the project is opened (see the step below) and by sanM.
+ */
+export const SAN_RETIRED = { 'tece-9300302': 'tece-9300000', 'tece-9400400': 'tece-9300000' };
 export function sanM(id, cat) {
+  if (cat === 'inst' && SAN_RETIRED[id]) id = SAN_RETIRED[id];
   const l = sanAll(cat);
   return sanFill(l.find(x => x.id === id) || l.find(x => x.id === SANDEF[cat]) || l[0]);
 }
+// a project with a retired TECE installation: the element gets the loaded record (cfg.inst) and remembers the old id (cfg.migFrom — the remark of the check «fix-migrated»)
+migrate.step(() => {
+  for (const e of S.ents)
+    if (e.type === 'fix' && e.kind === 'wcinst' && e.cfg && SAN_RETIRED[e.cfg.inst]) {
+      e.cfg.migFrom = e.cfg.inst;
+      e.cfg.inst = SAN_RETIRED[e.cfg.inst];
+    }
+}, 56);
 function sanStore(m) {
   const u = sanUser();
   const i = u.findIndex(x => x.id === m.id);
@@ -607,6 +560,27 @@ export function wallFinishAt(e, zz) {
   const wi = wallInfo(host),
     side = dot(sub(e.p, host.a), wi.n) >= 0 ? 1 : -1;
   return faceFinishAt(host, side, dot(sub(e.p, host.a), wi.u), zz).th;
+}
+/**
+ * The finish zone (a drawn layer of the wall: tile, panels, paint) that stands in front of a wall item e at the height zz and the shift dx along the wall (mm, from the item); null when the face is
+ * bare there or the finish is only the thickness of the face (fa / fb) without a drawn layer, and without a host.
+ */
+export function wallFinishZoneAt(e, zz, dx = 0) {
+  const host = instHost(e);
+  if (!host) return null;
+  const wi = wallInfo(host),
+    side = dot(sub(e.p, host.a), wi.n) >= 0 ? 1 : -1;
+  return faceFinishAt(host, side, dot(sub(e.p, host.a), wi.u) + dx, zz).zone;
+}
+/**
+ * The colour of the finished face of the host wall in front of a wall item e (the finish of its side: the paint, the plaster; '' without a host or a finish colour).
+ */
+export function wallFaceCol(e) {
+  const host = instHost(e);
+  if (!host) return '';
+  const wi = wallInfo(host),
+    f = dot(sub(e.p, host.a), wi.n) >= 0 ? host.fa : host.fb;
+  return f && f.k !== 'none' && hexOk(f.col) ? f.col : '';
 }
 export function instGeo(e) {
   const M = instOf(e),

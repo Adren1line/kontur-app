@@ -36,7 +36,28 @@ export {
   zoneSurf
 } from './slabs/floors.js';
 export {
+  RL_TOL,
+  lvEntsOf,
+  lvErase,
+  lvFind,
+  lvLocalZ,
+  lvNeighbour,
+  lvPush,
+  rlinkAdd,
+  rlinkAt,
+  rlinkAxial,
+  rlinkDel,
+  rlinkEnd,
+  rlinkGet,
+  rlinkLevels,
+  rlinkList,
+  rlinkPierce,
+  rlinkPlan,
+  rlinkProvider
+} from './slabs/level-links.js';
+export {
   LV,
+  addLevel,
   drawLvOverlay,
   drawLvUnderlay,
   initLevels,

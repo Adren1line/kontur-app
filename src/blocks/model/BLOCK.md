@@ -19,15 +19,15 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 86, electrical 83, hvac 46, plumbing 44, shell 24, samples 20, drafting 19, views 15, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 6, commands 4, heating 4, checks 1, network 1, routing 1, spec 1 | — |
+| `S.ents` | building 87, electrical 83, plumbing 49, hvac 45, shell 24, samples 20, drafting 19, views 15, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 6, commands 4, heating 4, checks 1, network 1, routing 1, spec 1 | — |
 | `S.layers` | shell 17, views 8, drafting 7, io 3, samples 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 23, drafting 13, views 10, commands 9, view3d 5, building 3, electrical 3, view2d 3, io 2 | — |
 | `S.nextId` | shell 1 | — |
-| `S.x.lv` | building 9, network 7, view3d 5, electrical 1, view2d 1 | — |
+| `S.x.lv` | building 9, network 7, view3d 5, hvac 2, electrical 1, view2d 1 | — |
 | `S.x.stages` | views 7, drafting 2 | — |
 | `S.x.vrot` | view2d 4 | — |
-| `S.x` | io 8, view2d 5, building 3, drafting 3, network 2, plumbing 2, view3d 2, views 2, electrical 1, hvac 1 | — |
+| `S.x` | io 8, building 5, view2d 5, drafting 3, network 2, plumbing 2, view3d 2, views 2, electrical 1, hvac 1 | — |
 | `S.x.*` | — | — |
 
 Типов объектов в собственности нет.
@@ -38,7 +38,7 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `migrate` | `src/app/migrate.js` | building (4), electrical (3), plumbing (2), finishes (1), furniture (1), hvac (1) |
+| `migrate` | `src/app/migrate.js` | building (4), plumbing (4), electrical (3), finishes (1), furniture (1), hvac (1) |
 | `xMigrate` | `src/app/migrate.js` | samples (1) |
 | `assetSanitize` | `src/core/doc-sanitize.js` | io (2), shell (1) |
 | `safeCol` | `src/core/doc-sanitize.js` | shell (9), views (1) |
@@ -47,10 +47,10 @@
 | `catColor` | `src/core/document.js` | samples (1), shell (1) |
 | `CATS` | `src/core/document.js` | io (1), samples (1), shell (1) |
 | `dimStyle` | `src/core/document.js` | drafting (1), views (1) |
-| `documentState` | `src/core/document.js` | plumbing (10), electrical (7), hvac (6), shell (6), building (5), finishes (5), view3d (5), samples (4), agent (2), io (2), view2d (2), views (2), checks (1), network (1), routing (1) |
+| `documentState` | `src/core/document.js` | plumbing (10), electrical (7), building (6), hvac (6), shell (6), finishes (5), view3d (5), samples (4), agent (2), io (2), view2d (2), views (2), checks (1), network (1), routing (1) |
 | `docView` | `src/core/document.js` | shell (3), views (3), view2d (2), drafting (1), io (1) |
 | `elemVis` | `src/core/document.js` | view3d (1) |
-| `ensureLayer` | `src/core/document.js` | building (12), furniture (6), hvac (6), electrical (4), finishes (4), drafting (3), io (3), network (3), samples (3), views (3), commands (2), plumbing (2), agent (1), heating (1) |
+| `ensureLayer` | `src/core/document.js` | building (13), hvac (7), furniture (6), electrical (4), finishes (4), drafting (3), io (3), network (3), samples (3), views (3), commands (2), plumbing (2), agent (1), heating (1) |
 | `entSection` | `src/core/document.js` | shell (1) |
 | `hasLeader` | `src/core/document.js` | hvac (1), view2d (1) |
 | `hideAdd` | `src/core/document.js` | shell (1) |
@@ -68,13 +68,13 @@
 | `OVR` | `src/core/document.js` | shell (1) |
 | `phaseMode` | `src/core/document.js` | drafting (2), shell (2), views (2) |
 | `pickable` | `src/core/document.js` | shell (4), building (2), commands (2), drafting (1), view2d (1), view3d (1) |
-| `S` | `src/core/document.js` | building (33), electrical (25), plumbing (21), shell (20), hvac (15), drafting (13), views (13), finishes (8), furniture (8), io (8), view3d (6), agent (4), network (4), view2d (4), routing (3), samples (3), commands (2), checks (1), heating (1), spec (1), uikit (1) |
+| `S` | `src/core/document.js` | building (34), electrical (25), plumbing (21), shell (20), hvac (16), drafting (13), views (13), finishes (8), furniture (8), io (8), view3d (6), agent (4), network (4), view2d (4), routing (3), samples (3), commands (2), checks (1), heating (1), spec (1), uikit (1) |
 | `scrDimmed` | `src/core/document.js` | view2d (1), view3d (1) |
 | `scrHidden` | `src/core/document.js` | view3d (2) |
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
 | `uiHooks` | `src/core/document.js` | shell (15), views (9), building (5), view3d (3), drafting (2), furniture (2), view2d (2), agent (1), checks (1), electrical (1), routing (1) |
-| `view` | `src/core/document.js` | building (14), electrical (7), views (7), finishes (6), hvac (6), furniture (5), drafting (4), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
+| `view` | `src/core/document.js` | building (15), electrical (7), hvac (7), views (7), finishes (6), furniture (5), drafting (4), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
 | `visible` | `src/core/document.js` | electrical (13), plumbing (13), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), io (2), routing (2), checks (1), commands (1), furniture (1), heating (1), shell (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |
 | `wsView` | `src/core/document.js` | shell (3), view2d (1) |
@@ -97,16 +97,16 @@
 | `segCrossPoly` | `src/core/entity-geometry.js` | electrical (1), plumbing (1) |
 | `textW` | `src/core/entity-geometry.js` | view2d (1) |
 | `addEnt` | `src/core/history.js` | building (8), drafting (6), hvac (6), furniture (5), finishes (4), commands (2), electrical (2), views (2), heating (1), plumbing (1), shell (1) |
-| `afterAdd` | `src/core/history.js` | building (1), checks (1) |
+| `afterAdd` | `src/core/history.js` | building (1), checks (1), hvac (1) |
 | `afterChange` | `src/core/history.js` | shell (2), checks (1), view2d (1), view3d (1) |
 | `afterRestore` | `src/core/history.js` | building (1), view2d (1), views (1) |
-| `changed` | `src/core/history.js` | shell (13), building (12), plumbing (8), views (8), drafting (7), hvac (7), furniture (6), electrical (5), finishes (4), io (3), agent (2), commands (2), heating (1), uikit (1), view3d (1) |
+| `changed` | `src/core/history.js` | shell (13), building (12), hvac (8), plumbing (8), views (8), drafting (7), furniture (6), electrical (5), finishes (4), io (3), agent (2), commands (2), heating (1), uikit (1), view3d (1) |
 | `docDefaults` | `src/core/history.js` | building (2), routing (1) |
 | `dropBadEnts` | `src/core/history.js` | io (1) |
 | `eraseIds` | `src/core/history.js` | agent (1), commands (1), hvac (1) |
 | `guardChange` | `src/core/history.js` | building (1) |
 | `KEY` | `src/core/history.js` | shell (1) |
-| `pushUndo` | `src/core/history.js` | shell (13), building (11), furniture (7), hvac (7), plumbing (7), views (7), drafting (6), electrical (6), finishes (4), io (3), agent (2), commands (1), heating (1), routing (1), uikit (1), view3d (1) |
+| `pushUndo` | `src/core/history.js` | shell (13), building (11), hvac (8), furniture (7), plumbing (7), views (7), drafting (6), electrical (6), finishes (4), io (3), agent (2), commands (1), heating (1), routing (1), uikit (1), view3d (1) |
 | `redo` | `src/core/history.js` | shell (4), commands (1), plumbing (1) |
 | `restore` | `src/core/history.js` | io (1), shell (1) |
 | `restoreState` | `src/core/history.js` | view2d (1) |
@@ -117,12 +117,12 @@
 | `undo` | `src/core/history.js` | shell (6), commands (1), drafting (1), plumbing (1) |
 | `undoSame` | `src/core/history.js` | shell (1) |
 | `curSet` | `src/core/model-api.js` | shell (2), samples (1) |
-| `entsPush` | `src/core/model-api.js` | building (6), drafting (3), plumbing (2), agent (1), commands (1), electrical (1), furniture (1), io (1), samples (1), shell (1), views (1) |
+| `entsPush` | `src/core/model-api.js` | building (7), drafting (3), plumbing (2), agent (1), commands (1), electrical (1), furniture (1), io (1), samples (1), shell (1), views (1) |
 | `entsSet` | `src/core/model-api.js` | electrical (3), samples (3), views (3), building (2), agent (1), drafting (1), hvac (1) |
 | `entsSplice` | `src/core/model-api.js` | drafting (3), plumbing (2), building (1), finishes (1), hvac (1) |
 | `layersPush` | `src/core/model-api.js` | io (1), shell (1) |
 | `layersSet` | `src/core/model-api.js` | samples (1) |
-| `newId` | `src/core/model-api.js` | building (6), drafting (4), plumbing (2), agent (1), commands (1), electrical (1), finishes (1), furniture (1), hvac (1), io (1), samples (1), shell (1), views (1) |
+| `newId` | `src/core/model-api.js` | building (7), drafting (4), plumbing (2), agent (1), commands (1), electrical (1), finishes (1), furniture (1), hvac (1), io (1), samples (1), shell (1), views (1) |
 | `selAdd` | `src/core/model-api.js` | shell (4), building (1), view2d (1), view3d (1) |
 | `selAssign` | `src/core/model-api.js` | views (2), building (1), io (1) |
 | `selClear` | `src/core/model-api.js` | shell (5), building (2), views (2), commands (1), drafting (1), samples (1), view3d (1) |

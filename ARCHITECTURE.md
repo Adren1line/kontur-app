@@ -1129,6 +1129,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.121
+
+- `building/slabs/level-links.js`: общий механизм связи стояков этажей (`S.x.rl`, `rlinkProvider`, `rlinkPlan`, `rlinkPierce`); `hvac/vent-links.js`, команда `СОЕДИНИТЬСТОЯКИ`, `avNet(sysId, {ents, lv, depth})`; тесты 792, 793.
+- `viega-traps.js`: заглубление корпуса (`vtGeo.dy`), слой стены `skip` в нише, `vtThin`; тест 794.
+- `sanitary-lib.js`: `SAN_RETIRED`, шаг миграции 56, проверка `fix-migrated`; тест 795.
+
 ## v59.120 — мебель для кафе
 
 - `catalog/cafe-lib.js`, `cafe-parts.js`, `cafe-seating.js`, `cafe-tables.js`: набор хранится рецептами (функции), сетки строятся при первом использовании; классификация `cls` (подкатегория, IFC predefined type).

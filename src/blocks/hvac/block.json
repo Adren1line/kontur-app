@@ -37,6 +37,7 @@
     "src/blocks/hvac/rect-parts.js",
     "src/blocks/hvac/spec-hvac.js",
     "src/blocks/hvac/vent-api.js",
+    "src/blocks/hvac/vent-links.js",
     "src/blocks/hvac/vent-shafts.js",
     "src/blocks/hvac/vent-terminals.js"
   ],

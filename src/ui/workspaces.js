@@ -101,7 +101,7 @@ export const WSDEF = [
     ab: 'Клим.',
     g: [
       ['Отопление', ['rad', 'ufh']],
-      ['Вентиляция', ['duct', 'vterm', 'vshaft']],
+      ['Вентиляция', ['duct', 'vterm', 'vshaft', 'ventlink']],
       ['Расчёт', ['avcalc', 'acalc']],
       ['Оборудование', ['ahu', 'silencer', 'plenum']],
       ['Детали', ['reducer', 'ductee', 'distbox', 'flexconn']],
@@ -239,6 +239,7 @@ export const TLBL = {
   duct: 'Воздуховод',
   vterm: 'Решётка',
   vshaft: 'Вентканал',
+  ventlink: 'Связь этажей',
   avcalc: 'Климат',
   ac: 'Кондиционер',
   acfreon: 'Фреон',

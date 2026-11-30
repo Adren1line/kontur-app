@@ -528,8 +528,8 @@
     );
     ok(!/gfx|factory/.test(JSON.stringify(FIXK.wcinst.cfg())), 'the default cfg has no graphics field');
     ok(
-      sanAll('inst').some(m => m.id === 'tece-9300302'),
-      'the record 9300302 is kept'
+      !sanAll('inst').some(m => m.id === 'tece-9300302'),
+      'the record 9300302 (no model of the maker) is out of the catalog'
     );
     console.log('ALL OK');
   } catch (err) {

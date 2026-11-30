@@ -90,13 +90,13 @@
 | uikit | 2 | 28 / 73 | ок |
 | view2d | 2 | 21 / 73 | ок |
 | view3d | 2 | 12 / 53 | ок |
-| building | 3a | 12 / 91 | ок |
+| building | 3a | 12 / 95 | ок |
 | drafting | 3a | 10 / 28 | ок |
 | electrical | 3b | 7 / 46 | ок |
 | finishes | 3b | 3 / 12 | ок |
 | furniture | 3b | 1 / 17 | ок |
 | heating | 3b | 1 / 1 | ок |
-| hvac | 3b | 3 / 26 | ок |
+| hvac | 3b | 3 / 29 | ок |
 | plumbing | 3b | 8 / 50 | ок |
 | views | 3b | 7 / 37 | ок |
 | agent | 4 | 3 / 15 | мимо depends |
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 779 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 793 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 346 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
@@ -133,7 +133,7 @@
 | `src/ui/layer-switch.js` | 217 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
 | `src/ui/layers-panel.js` | 120 | Layers panel |
 | `src/ui/layout.js` | 530 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
-| `src/ui/menubar.js` | 728 | Menu bar and small dialogs |
+| `src/ui/menubar.js` | 727 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 340 | Engineering dialog (groups, panel, collector) |
 | `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
@@ -156,9 +156,9 @@
 | `src/ui/toolbar.js` | 357 | Toolbar: icons, buttons, snap popup |
 | `src/ui/vault-ui.js` | 237 | The windows of the vault (core/vault.js): the password question at start, the password of an encrypted file, «Защита паролем» — set, change or remove the proje… |
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
-| `src/ui/workspaces.js` | 508 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
+| `src/ui/workspaces.js` | 509 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 34 модулей, 13156 строк.
+Итого: 34 модулей, 13170 строк.
 <!-- auto:end -->
 
 ## Инварианты

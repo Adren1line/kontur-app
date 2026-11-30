@@ -429,45 +429,78 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `dpSimplify` | 1177 | — |  |
 | `defineTools: floorz` | 1207 | — | Пол: пирог, стяжка, наливной, уклоны |
 
-### src/blocks/building/slabs/levels.js (537 строк)
+### src/blocks/building/slabs/level-links.js (401 строк)
+
+Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `RL_TOL` | 27 | э | The plan distance, mm, within which two risers of neighbouring levels count as one axis (hvac 1) |
+| `rlinks` | 33 | — | The list of the link records (created on the first use) |
+| `rlinkProvider` | 39 | э | Registers the provider of the risers of a system: fn(ref) → { x, y, z, shape, d, w, hh, ins, … } or null (hvac 1) |
+| `lvSortedAll` | 43 | — | The levels sorted from the lowest |
+| `lvNeighbour` | 49 | э | The level just above (dir = 1) or below (dir = −1) the level id, or null (hvac 1) |
+| `lvEntsOf` | 55 | э | The elements of a level by its id without switching to it (the open level — S.ents) (hvac 1) |
+| `lvFind` | 60 | э | An element of any level by id (hvac 1, shell 1) |
+| `lvPush` | 64 | э | Adds an element to any level (a new id if it has none); the caller calls changed() and pushUndo() (hvac 1, shell 1) |
+| `lvErase` | 72 | э | Deletes the elements with the given ids from a level; returns how many went (hvac 1) |
+| `lvLocalZ` | 85 | э | A height given in the coordinates of the level `from` as a height in the coordinates of the level `to` (hvac 1) |
+| `rlinkLevels` | 92 | э | The heights between the lower level and the upper one in the coordinates of the lower one: the underside of the slab between them, its top,… (hvac 1) |
+| `rlinkGet` | 101 | э | A link by id, or null (hvac 1) |
+| `rlinkList` | 105 | э | The links of a system (all when sys is omitted) (hvac 1, shell 1) |
+| `rlinkAt` | 109 | э | The links that an element touches (its channel, when ch is given) (hvac 1) |
+| `rlinkPeer` | 115 | — | The other end of a link as seen from the ref (lv, id, ch) |
+| `rlinkEnd` | 120 | э | The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null (hvac 1) |
+| `rlinkAxial` | 129 | э | Whether two ends lie on one axis in the plan (within the tolerance) (hvac 1) |
+| `rlinkAdd` | 136 | э | Adds a link of the lower riser `a` to the upper riser `b` (refs) (hvac 1) |
+| `rlinkDel` | 162 | э | Removes the record of a link (what the system built for it is removed by the system: `made`); returns it (hvac 1) |
+| `rlinkPlan` | 180 | э | Plans the path of a transition between two risers (hvac 1) |
+| `rlPt3` | 255 | — | A point of a path: { x, y, z } |
+| `rlinkPierce` | 261 | э | A hole in the slab of the upper level at a point for a transition of the given size, if there is none yet: round (Ø) or rectangular (w × h)… (hvac 1) |
+| `rlinkMarks` | 294 | — | The marks of the links on the plan of the open level: a ring at the axis of the riser, an arrow up (↑) or down (↓) and the name of the leve… |
+| `drawRlinkMarks` | 316 | в | Draws the marks of the links on the plan (called from drawLvOverlay) |
+| `rlinkProblems` | 357 | — | Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not exist for the provider |
+| `checkRule('level-links')` | 391 | — | порядок 83 |
+
+### src/blocks/building/slabs/levels.js (540 строк)
 
 Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `LV` | 24 | э | levels (этажи) (views 4, io 3, samples 2, electrical 1, shell 1) |
-| `lvCur` | 37 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 5, plumbing 4, samples 3, commands 2, electrical 2, io 2, heating 1, shell 1, view3d 1) |
-| `lvById` | 42 | в |  |
-| `lvSorted` | 45 | — |  |
-| `lvBelow` | 50 | в |  |
-| `lvMulti` | 55 | — |  |
-| `lvEnts` | 58 | — |  |
-| `WLV` | 63 | в | run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around) |
-| `WLVKEEP` | 64 | в |  |
-| `withLevel` | 66 | э | Runs fn with the entities of level id as the current ones (no history, no events) (io 1) |
-| `withLevelView` | 89 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
-| `levelsState` | 100 | э | Mutable state of this module that other modules read or change (samples 2, io 1) |
-| `switchLevel` | 104 | э | (views 2, shell 1) |
-| `lvMark` | 120 | э | (plumbing 1) |
-| `addLevel` | 123 | — |  |
-| `delLevel` | 168 | — |  |
-| `eachLevel` | 190 | — |  |
-| `allEnts` | 193 | в |  |
-| `lvShow3` | 204 | — |  |
-| `lvEntById` | 214 | э | An element of another level by id (for the 3D of other levels) (view3d 1) |
-| `sync3DLevels` | 218 | э | (view3d 1) |
-| `lvUnderlay` | 276 | — |  |
-| `drawLvUnderlay` | 293 | э | (view2d 1) |
-| `drawLvOverlay` | 307 | э | (view2d 1) |
-| `lvBtn` | 313 | — |  |
-| `lvMenu` | 343 | — |  |
-| `openLevels` | 388 | э | Opens the «Этажи» window (id lvlsdlg — «Раскладка» of the finishes block owns lvdlg): the table of floors with marks, heights and slab; «+… (shell 2) |
-| `renderLevels` | 409 | — | Fills the floors table of the «Этажи» window and wires its fields and buttons |
-| `specAllLevels` | 453 | э | multi-level spec: concatenate levels (wall joins stay within their level) (spec 1) |
-| `defineTools: level` | 480 | — | Этажи: отметки, добавить, переключить |
-| `stepLevel` | 496 | — | Switches to the neighbouring level: dir = +1 above, −1 below |
-| `initLevels` | 505 | э | Floor switcher in the header (▼ name ▲) and PgUp / PgDn (shell 1) |
-| `afterRestore` | 531 | — |  |
+| `LV` | 25 | э | levels (этажи) (views 4, io 3, hvac 2, samples 2, electrical 1, shell 1) |
+| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 4, samples 3, commands 2, electrical 2, io 2, heating 1, shell 1, view3d 1) |
+| `lvById` | 43 | в |  |
+| `lvSorted` | 46 | — |  |
+| `lvBelow` | 51 | в |  |
+| `lvMulti` | 56 | — |  |
+| `lvEnts` | 59 | — |  |
+| `WLV` | 64 | в | run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around) |
+| `WLVKEEP` | 65 | в |  |
+| `withLevel` | 67 | э | Runs fn with the entities of level id as the current ones (no history, no events) (io 1) |
+| `withLevelView` | 90 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
+| `levelsState` | 101 | э | Mutable state of this module that other modules read or change (samples 2, io 1) |
+| `switchLevel` | 105 | э | (views 2, shell 1) |
+| `lvMark` | 121 | э | (plumbing 1) |
+| `addLevel` | 125 | э | Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns t… (shell 1) |
+| `delLevel` | 170 | — |  |
+| `eachLevel` | 192 | — |  |
+| `allEnts` | 195 | в |  |
+| `lvShow3` | 206 | — |  |
+| `lvEntById` | 216 | э | An element of another level by id (for the 3D of other levels) (view3d 1) |
+| `sync3DLevels` | 220 | э | (view3d 1) |
+| `lvUnderlay` | 278 | — |  |
+| `drawLvUnderlay` | 295 | э | (view2d 1) |
+| `drawLvOverlay` | 309 | э | (view2d 1) |
+| `lvBtn` | 316 | — |  |
+| `lvMenu` | 346 | — |  |
+| `openLevels` | 391 | э | Opens the «Этажи» window (id lvlsdlg — «Раскладка» of the finishes block owns lvdlg): the table of floors with marks, heights and slab; «+… (shell 2) |
+| `renderLevels` | 412 | — | Fills the floors table of the «Этажи» window and wires its fields and buttons |
+| `specAllLevels` | 456 | э | multi-level spec: concatenate levels (wall joins stay within their level) (spec 1) |
+| `defineTools: level` | 483 | — | Этажи: отметки, добавить, переключить |
+| `stepLevel` | 499 | — | Switches to the neighbouring level: dir = +1 above, −1 below |
+| `initLevels` | 508 | э | Floor switcher in the header (▼ name ▲) and PgUp / PgDn (shell 1) |
+| `afterRestore` | 534 | — |  |
 
 ### src/blocks/building/slabs/plan-cutters.js (324 строк)
 
@@ -934,7 +967,7 @@ XT.wall — the element type «wall» in the registry of element types: plan pri
 | `XT.wall` | 38 | — |  |
 | `wallCoreCol` | 363 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
-### src/blocks/building/walls/walls.js (1436 строк)
+### src/blocks/building/walls/walls.js (1442 строк)
 
 Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches
 
@@ -967,20 +1000,20 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `rfOf` | 530 | — |  |
 | `rectSub` | 537 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
 | `wallOpeningNiches` | 558 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
-| `nicheBands` | 699 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
-| `nicheHoles` | 712 | э | (view3d 1, views 1) |
-| `gklWall` | 721 | э | (plumbing 1, shell 1, views 1) |
-| `profC` | 1023 | — |  |
-| `profU` | 1036 | — |  |
-| `bandXZ` | 1045 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
-| `gklFrame3D` | 1068 | э | (shell 1, views 1) |
-| `drawStudsPlan` | 1260 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
-| `opInfo` | 1370 | э | (hvac 3, furniture 2, shell 2, finishes 1, heating 1, io 1, view2d 1) |
-| `wallNiches` | 1392 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
-| `userNiches` | 1396 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
-| `wallFrame` | 1416 | э | (view3d 1, views 1) |
-| `migrate.step(order 90)` | 1429 | — | → syncWalls |
-| `afterAdd(order 5)` | 1431 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
+| `nicheBands` | 705 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
+| `nicheHoles` | 718 | э | (view3d 1, views 1) |
+| `gklWall` | 727 | э | (plumbing 1, shell 1, views 1) |
+| `profC` | 1029 | — |  |
+| `profU` | 1042 | — |  |
+| `bandXZ` | 1051 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
+| `gklFrame3D` | 1074 | э | (shell 1, views 1) |
+| `drawStudsPlan` | 1266 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
+| `opInfo` | 1376 | э | (hvac 3, furniture 2, shell 2, finishes 1, heating 1, io 1, view2d 1) |
+| `wallNiches` | 1398 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
+| `userNiches` | 1402 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
+| `wallFrame` | 1422 | э | (view3d 1, views 1) |
+| `migrate.step(order 90)` | 1435 | — | → syncWalls |
+| `afterAdd(order 5)` | 1437 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
 ### src/blocks/building/walls/zone-tools.js (296 строк)
 

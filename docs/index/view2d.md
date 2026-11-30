@@ -50,7 +50,7 @@ Picking and selection on the plan, grips, box selection
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `dirty` | 111 | э | (shell 10, views 8, drafting 3, view3d 3, commands 2, building 1, checks 1, io 1, network 1) |
-| `hexA` | 114 | э | (building 8, electrical 2, finishes 2, hvac 2, plumbing 2, shell 2, drafting 1, heating 1, view3d 1) |
+| `hexA` | 114 | э | (building 9, electrical 2, finishes 2, hvac 2, plumbing 2, shell 2, drafting 1, heating 1, view3d 1) |
 | `blend` | 118 | э | (building 1, plumbing 1) |
 | `pathPoly` | 123 | э | (building 16, electrical 6, hvac 6, drafting 5, finishes 5, furniture 5, plumbing 4, commands 1, heating 1, network 1, routing 1, view3d 1, views 1) |
 | `strokePrims` | 131 | э | (drafting 4, building 1) |
@@ -144,7 +144,7 @@ Plan viewport: world ↔ screen, zoom, resize
 | `winAngSet` | 37 | э | Sets the angle (rad) of a sheet viewport that replaces the screen angle (null — none); returns the previous one (views 3) |
 | `viewAng` | 43 | э | The screen angle in effect (rad): the model turned counter-clockwise on the screen (a sheet window: its own angle); 0 on sheets and off-scr… (shell 3, drafting 1) |
 | `rotCS` | 52 | — | [cos, sin] of the angle a (cached: w2s is called for every point) |
-| `w2s` | 61 | э | World point → screen px (rotated by the screen angle unless the rotation is in the canvas transform) (building 15, drafting 7, electrical 7, hvac 6, views 6, finishes 5, furniture 5, plumbing 4, network 3, commands 2, routing 2, heating 1, shell 1, view3d 1) |
+| `w2s` | 61 | э | World point → screen px (rotated by the screen angle unless the rotation is in the canvas transform) (building 16, drafting 7, electrical 7, hvac 6, views 6, finishes 5, furniture 5, plumbing 4, network 3, commands 2, routing 2, heating 1, shell 1, view3d 1) |
 | `s2w` | 70 | э | Screen px → world point (inverse of w2s) (shell 2, drafting 1, io 1, views 1) |
 | `toFrame` | 79 | в | A world vector or point seen in the axes of the screen (y up): rotated by the screen angle about the origin |
 | `fromFrame` | 86 | э | Inverse of toFrame: a vector given along the screen axes → world (shell 1) |

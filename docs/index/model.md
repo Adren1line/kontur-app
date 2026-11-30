@@ -8,7 +8,7 @@ Upgrades older project data (fields added in later versions) when a project is l
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `migrate` | 14 | э | (building 4, electrical 3, plumbing 2, finishes 1, furniture 1, hvac 1) |
+| `migrate` | 14 | э | (building 4, plumbing 4, electrical 3, finishes 1, furniture 1, hvac 1) |
 | `xMigrate` | 21 | э | Runs every registered migration (called by restore()) (samples 1) |
 | `migrate.step(order 40)` | 25 | — |  |
 | `migrate.step(order 70)` | 30 | — |  |
@@ -48,8 +48,8 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 9 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 37 | э | (samples 1, shell 1) |
-| `S` | 38 | э | (building 33, electrical 25, plumbing 21, shell 20, hvac 15, drafting 13, views 13, finishes 8, furniture 8, io 8, view3d 6, agent 4, network 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, spec 1, uikit 1) |
-| `view` | 52 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 14, electrical 7, views 7, finishes 6, hvac 6, furniture 5, drafting 4, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
+| `S` | 38 | э | (building 34, electrical 25, plumbing 21, shell 20, hvac 16, drafting 13, views 13, finishes 8, furniture 8, io 8, view3d 6, agent 4, network 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, spec 1, uikit 1) |
+| `view` | 52 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 15, electrical 7, hvac 7, views 7, finishes 6, furniture 5, drafting 4, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
 | `newAnnoRot` | 54 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 57 | э | (shell 3, view2d 2, view3d 1, views 1) |
 | `OSN` | 58 | э | (shell 2, view2d 2) |
@@ -84,9 +84,9 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `hasLeader` | 325 | э | A shown leader points at this element: its own caption would only double that text on the drawing (hvac 1, view2d 1) |
 | `pickable` | 326 | э | (shell 4, building 2, commands 2, drafting 1, view2d 1, view3d 1) |
 | `ANN_TYPES` | 331 | э | drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) (drafting 1) |
-| `ensureLayer` | 352 | э | Makes sure the layer n exists and returns its name (building 12, furniture 6, hvac 6, electrical 4, finishes 4, drafting 3, io 3, network 3, samples 3, views 3, commands 2, plumbing 2, agent 1, heating 1) |
+| `ensureLayer` | 352 | э | Makes sure the layer n exists and returns its name (building 13, hvac 7, furniture 6, electrical 4, finishes 4, drafting 3, io 3, network 3, samples 3, views 3, commands 2, plumbing 2, agent 1, heating 1) |
 | `uid` | 359 | э | (shell 2, electrical 1, io 1) |
-| `documentState` | 361 | э | Mutable state of this module that other modules read or change (plumbing 10, electrical 7, hvac 6, shell 6, building 5, finishes 5, view3d 5, samples 4, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1) |
+| `documentState` | 361 | э | Mutable state of this module that other modules read or change (plumbing 10, electrical 7, building 6, hvac 6, shell 6, finishes 5, view3d 5, samples 4, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1) |
 
 ### src/core/entity-geometry.js (266 строк)
 
@@ -125,7 +125,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `docDefaults` | 28 | э | Defaults of the document parts a loaded project may lack: docDefaults.wtypes / profiles / elec / vent = () => value (building 2, routing 1) |
 | `afterChange` | 30 | э | fn() runs at the end of every changed(), after save(), in the order of `order` (view2d 10, panels 20, checks 30, 3D 40) (shell 2, checks 1, view2d 1, view3d 1) |
 | `guardChange` | 32 | э | fn(lastUndoStep) -> message\|null: runs first in changed(); a message means the change was rolled back (structGuard) (building 1) |
-| `afterAdd` | 34 | э | fn(e) runs after addEnt() has added e and called changed() (building 1, checks 1) |
+| `afterAdd` | 34 | э | fn(e) runs after addEnt() has added e and called changed() (building 1, checks 1, hvac 1) |
 | `afterRestore` | 36 | э | fn() runs at the end of restore(), after the project has been loaded and migrated (building 1, view2d 1, views 1) |
 | `say` | 37 | — |  |
 | `KEY` | 42 | э | persistence & undo (shell 1) |
@@ -139,7 +139,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `undoSame` | 167 | э | True when a step equals the current document (shell 1) |
 | `undoPrune` | 175 | — | Drops pooled strings no step refers to any more (cheap: runs when the pool has grown well past the steps) |
 | `dropBadEnts` | 189 | э | Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine… (io 1) |
-| `pushUndo` | 202 | э | (shell 13, building 11, furniture 7, hvac 7, plumbing 7, views 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, uikit 1, view3d 1) |
+| `pushUndo` | 202 | э | (shell 13, building 11, hvac 8, furniture 7, plumbing 7, views 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, uikit 1, view3d 1) |
 | `undo` | 209 | э | (shell 6, commands 1, drafting 1, plumbing 1) |
 | `redo` | 219 | э | (shell 4, commands 1, plumbing 1) |
 | `readMeta` | 241 | — | The record of the last autosave of any tab ({tab, ts}) or null |
@@ -149,7 +149,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `flushSave` | 301 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
 | `save` | 353 | э | (shell 5, finishes 1, view3d 1, views 1) |
 | `savePending` | 358 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
-| `changed` | 371 | э | (shell 13, building 12, plumbing 8, views 8, drafting 7, hvac 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, uikit 1, view3d 1) |
+| `changed` | 371 | э | (shell 13, building 12, hvac 8, plumbing 8, views 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, uikit 1, view3d 1) |
 | `tx` | 399 | э | (network 3, drafting 2) |
 | `addEnt` | 469 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, views 2, heating 1, plumbing 1, shell 1) |
 | `eraseIds` | 486 | э | (agent 1, commands 1, hvac 1) |
@@ -165,9 +165,9 @@ Writes into the keys of the document S that the block `model` owns, as functions
 | `selClear` | 24 | э | S.sel.clear(), in place (shell 5, building 2, views 2, commands 1, drafting 1, samples 1, view3d 1) |
 | `selAdd` | 28 | э | S.sel.add(id), in place; returns the Set like add (shell 4, building 1, view2d 1, view3d 1) |
 | `selDel` | 32 | э | S.sel.delete(id), in place; returns the boolean like delete (drafting 3, shell 3, electrical 1, finishes 1, hvac 1, view2d 1, view3d 1) |
-| `newId` | 37 | э | S.nextId++: returns the old value and increases the counter (building 6, drafting 4, plumbing 2, agent 1, commands 1, electrical 1, finishes 1, furniture 1, hvac 1, io 1, samples 1, shell 1, views 1) |
+| `newId` | 37 | э | S.nextId++: returns the old value and increases the counter (building 7, drafting 4, plumbing 2, agent 1, commands 1, electrical 1, finishes 1, furniture 1, hvac 1, io 1, samples 1, shell 1, views 1) |
 | `setNextId` | 41 | э | S.nextId = n (samples 1) |
-| `entsPush` | 46 | э | S.ents.push(...es); returns the new length like push (building 6, drafting 3, plumbing 2, agent 1, commands 1, electrical 1, furniture 1, io 1, samples 1, shell 1, views 1) |
+| `entsPush` | 46 | э | S.ents.push(...es); returns the new length like push (building 7, drafting 3, plumbing 2, agent 1, commands 1, electrical 1, furniture 1, io 1, samples 1, shell 1, views 1) |
 | `entsSet` | 50 | э | S.ents = arr: assigns this very array, no copy (electrical 3, samples 3, views 3, building 2, agent 1, drafting 1, hvac 1) |
 | `entsSplice` | 54 | э | S.ents.splice(start, del, ...items); returns the removed elements like splice (drafting 3, plumbing 2, building 1, finishes 1, hvac 1) |
 | `layersPush` | 59 | э | S.layers.push(layer); returns the new length (io 1, shell 1) |

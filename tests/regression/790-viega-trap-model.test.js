@@ -57,16 +57,18 @@
       fin(t);
       const g = vtGeo(vt);
       near(g.L, L, 0.01, 'sleeve for the finish ' + t);
-      ok(g.ok === (t >= 20 && t <= 60), 'in range ' + t);
+      ok(g.ok === t <= 60, 'in range (the niche is closed by the program: only a finish over 60 is a fault) ' + t);
       near(bbox(build(vt), 'Розетка (нерж.)')[1], t, 0.01, 'the rosette stands on the finished face ' + t);
     }
     fin(0);
-    near(vtGeo(vt).L, 40, 0.01, 'a wall without a finish: the middle sleeve 40');
+    near(vtGeo(vt).L, 20, 0.01, 'a wall without a finish: the closing layer 20 = the shortest sleeve');
+    near(vtGeo(vt).dy, -20, 0.01, 'the body sinks by 20 mm so that the layer is flush with the face');
+    near(wallNiches(gb).find(n => n.id === vt.id).depth, 75, 1, 'the niche is deeper: 20 + body 50 + 5');
     const msg = () => validate().filter(i => i.id === vt.id && /толщина облицовки/i.test(i.msg));
     fin(30);
     ok(!msg().length, 'finish 30: no remark: ' + msg().map(i => i.msg));
     fin(12);
-    ok(msg().length === 1 && /12 мм вне 20–60 мм для сифона Viega 636364/.test(msg()[0].msg), 'finish 12 mm: the remark: ' + msg().map(i => i.msg));
+    ok(!msg().length, 'finish 12 mm (not drawn): the program closes the niche with a 20 mm layer, no remark: ' + msg().map(i => i.msg));
     fin(70);
     ok(msg().length === 1 && /70 мм вне 20–60/.test(msg()[0].msg), 'finish 70 mm: the remark');
     fin(30);

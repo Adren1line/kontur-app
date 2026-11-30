@@ -134,14 +134,14 @@ function avNetTab() {
         });
         const trows = net.terms.map(r => {
           const bad = r.flowD > 0 && Math.abs(r.dev) >= 0.15;
-          return `<tr data-sel="${esc(r.t.id)}"><td>${esc(DEVK[r.t.kind] ? DEVK[r.t.kind].n : r.t.kind === 'plen' ? 'Адаптер решётки' : r.t.kind)}</td><td class="n">${avN(r.flowD)}</td><td class="n">${avN(r.flowAct)}</td><td class="n">${avLv(!bad, (r.dev > 0 ? '+' : '') + avN(r.dev * 100, 0) + ' %')}</td><td class="n">${avN(r.P, 0)}</td><td>${r.damper ? 'дроссель-клапан' : ''}</td></tr>`;
+          return `<tr data-sel="${esc(r.t.id)}"><td>${esc(r.t.virtual ? 'Стояк на ' + r.t.lvName : DEVK[r.t.kind] ? DEVK[r.t.kind].n : r.t.kind === 'plen' ? 'Адаптер решётки' : r.t.kind)}</td><td class="n">${avN(r.flowD)}</td><td class="n">${avN(r.flowAct)}</td><td class="n">${avLv(!bad, (r.dev > 0 ? '+' : '') + avN(r.dev * 100, 0) + ' %')}</td><td class="n">${avN(r.P, 0)}</td><td>${r.damper ? 'дроссель-клапан' : ''}</td></tr>`;
         });
         const damp = net.terms.filter(t => t.damper).length;
         const mach = net.machine
           ? `<div><b>${avN(net.need)} / ${net.avail != null ? avN(net.avail) : '—'} Па</b>нужно / машина даёт при ${avN(net.Qt)} м³/ч</div><div><b>${avLv(!net.short, avN(net.Q) + ' м³/ч')}</b>рабочая точка (факт)</div>`
           : '';
         return `<div class="sech">${esc(net.sys)} · ${esc(sy.name || '')} — ${esc(net.srcName)} · ${net.dir < 0 ? 'вытяжка / забор' : 'приток'}</div>
-<div class="avsum"><div><b>${avN(net.Qt)} м³/ч</b>расход системы (по решёткам)</div><div><b>${avN(net.crit)} Па</b>потери по главной ветке${net.intake ? ' (+ забор ' + avN(net.intake) + ')' : ''}</div>${mach}<div><b>${net.terms.length}</b>решёток</div><div><b>${damp ? avLv('warn', damp) : 0}</b>нужны регулирующие клапаны</div></div>
+<div class="avsum"><div><b>${avN(net.Qt)} м³/ч</b>расход системы (по решёткам)</div><div><b>${avN(net.crit)} Па</b>потери по главной ветке${net.intake ? ' (+ забор ' + avN(net.intake) + ')' : ''}</div>${mach}<div><b>${net.terms.filter(t => !t.t.virtual).length}</b>решёток</div><div><b>${damp ? avLv('warn', damp) : 0}</b>нужны регулирующие клапаны</div></div>
 ${net.short ? `<div class="avmsg bad">Машина не вытягивает: нужно ${avN(net.need)} Па при ${avN(net.Qt)} м³/ч, располагаемое ${avN(net.avail)} Па — расход упадёт до ${avN(net.Q)} м³/ч. Увеличьте сечения (Подобрать сечения) или возьмите машину мощнее.</div>` : ''}
 ${avTbl(['Участок', '#L, м', '#м³/ч', '#F, см²', '#v / рек., м/с', '#R, Па/м', '#Z, Па', '#ΔP, Па', '#Запас'], rows)}
 ${avTbl(['Решётка', '#Проект, м³/ч', '#Факт, м³/ч', '#±', '#P, Па', 'Коррекция'], trows)}`;
