@@ -1,0 +1,358 @@
+/**
+ * blocks/building/walls/wall-xt.js
+ *
+ * XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points,
+ * grips, mapping (move / rotate / mirror), plan drawing, 3D (cache key and model), project browser group, simple
+ * fields of the properties table, specification rows and the IFC class. The bodies are the wall functions
+ * (walls.js, wall-types.js, wall-arc.js …); the generic code reaches them only through XT.wall.
+ * Entity: { type:'wall', a, b, th, h, z, wt (wall type id), arc, fa, fb, … } — see walls.js.
+ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+XT.wall = {
+  layer: 'Стены',
+  prims: e => closedSegs(wallInfo(e).poly),
+  /** Inside the outline of the wall: distance 0 (outside — the generic distance to the outline). */
+  dist: (e, p) => (inPoly(p, wallInfo(e).poly) ? 0 : null),
+  keys: e => {
+    const r = [];
+    const wi = wallInfo(e);
+    r.push({ p: e.a, k: 'end' }, { p: e.b, k: 'end' }, { p: mid(e.a, e.b), k: 'mid' });
+    wi.poly.forEach(p => r.push({ p, k: 'end' }));
+    closedSegs(wi.poly).forEach(s => r.push({ p: mid(s.a, s.b), k: 'mid' }));
+    return r;
+  },
+  sample: e => wallInfo(e).poly,
+  map: (n, e, f) => {
+    n.a = f(e.a);
+    n.b = f(e.b);
+  },
+  /** Mirror: the wall keeps its handedness — the ends swap places. */
+  mirror: (n, e, f) => {
+    n.a = f(e.b);
+    n.b = f(e.a);
+  },
+  grips: (e, set, mv) => {
+    // the middle of a wall: a curved one bends through the dragged point (Shift — moves the whole wall);
+    // a straight wall gets a second grip at a quarter for bending it
+    const A = arcOf(e);
+    const bend = { apply: set((n, p) => (n.arc = Math.round((sagittaThrough(n.a, n.b, p) || 0) * 10) / 10)) };
+    if (e.id != null && hosted(e.id).length) bend.apply = null;
+    const g = [
+      { p: e.a, apply: set((n, p) => (n.a = p)) },
+      { p: e.b, apply: set((n, p) => (n.b = p)) },
+      { p: A ? arcPt(A, A.L / 2) : mid(e.a, e.b), apply: mv(A ? arcPt(A, A.L / 2) : mid(e.a, e.b)) }
+    ];
+    if (A && bend.apply) g.push({ p: arcPt(A, A.L * 0.3), apply: bend.apply, tip: 'Изгиб дуги' });
+    return g;
+  },
+  draw: (e, color, o, ghost, col) => {
+    const wi = wallInfo(e, ghost || e.id === -1);
+    for (const f of wi.fillsW || []) {
+      pathPoly(f);
+      ctx.stroke();
+    }
+    pathPoly(wi.poly);
+    if (ghost) {
+      ctx.fillStyle = 'rgba(225,232,242,0.08)';
+      ctx.fill();
+    }
+    ctx.stroke();
+    if (ghost) {
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 1;
+      seg(e.a, e.b);
+    }
+  },
+  k3own: true,
+  k3: e => {
+    const wi = wallInfo(e);
+    let nk = [];
+    try {
+      nk = wallNiches(e).map(n => [
+        Math.round(n.x0),
+        Math.round(n.x1),
+        Math.round(n.z0),
+        Math.round(n.z1),
+        n.side,
+        Math.round(n.depth),
+        n.skip || 0
+      ]);
+    } catch (err) {}
+    return [
+      typeof stairSig === 'function' ? stairSig(e) : 0,
+      wallTie(e),
+      nk,
+      e.zones || 0,
+      e.fa,
+      e.fb,
+      computeType(typeOf(e)).layers.map(l => l.m),
+      e.a,
+      e.b,
+      e.arc || 0,
+      e.th,
+      e.h,
+      e.z,
+      wi.lp,
+      wi.ops.map(x => [
+        x.s0,
+        x.s1,
+        x.o.h,
+        x.o.sill,
+        x.o.type === 'opening' ? opOutline(x.o, 6) : 0,
+        x.o.cfg && x.o.cfg.door && x.o.cfg.door.on ? [x.o.cfg.door.side, x.o.cfg.door.w, x.o.cfg.door.ws, x.o.flip] : 0
+      ]),
+      wi.fills || 0
+    ];
+  },
+  build3: e => {
+    const wi = wallInfo(e),
+      u = wi.u,
+      n = wi.n,
+      o = e.a,
+      z0 = e.z || 0;
+    const xf = (x, y, z) => [o.x + u.x * x + n.x * y, o.y + u.y * x + n.y * y, z + z0];
+    const ct = computeType(typeOf(e));
+    const coreCol = wallCoreCol(ct);
+    const fc = f => (f && f.k !== 'none' ? f.col : coreCol);
+    const C6 = {
+      xn: '#ebe8e1',
+      xp: '#ebe8e1',
+      yp: fc(e.fa),
+      yn: ct.info.lin ? coreCol : fc(e.fb),
+      zn: coreCol,
+      zp: coreCol
+    };
+    const tie = wallTie(e);
+    // a curved wall: the outline bent onto its arc (no openings, niches or stair cuts on it)
+    if (wi.arc)
+      return withZones(
+        e,
+        boxesGroup(
+          null,
+          mb => {
+            if (tie.below > 0.5) arcPrism(mb, wi.arc, wi.lp, -tie.below, 0, C6, z0);
+            if (tie.above > 0.5) arcPrism(mb, wi.arc, wi.lp, e.h, e.h + tie.above, C6, z0);
+            arcPrism(mb, wi.arc, wi.lp, 0, e.h, C6, z0);
+          },
+          { edges: true }
+        )
+      );
+    const nich = wallNiches(e);
+    return withZones(
+      e,
+      boxesGroup(
+        typeof stairClampXF === 'function' ? stairClampXF(e, xf) : xf,
+        mb => {
+          // an outer wall down to its slab and up to the slab above (the band of the floor build-up)
+          if (tie.below > 0.5) prismL(mb, wi.lp, -tie.below, 0, C6);
+          if (tie.above > 0.5) prismL(mb, wi.lp, e.h, e.h + tie.above, C6);
+          // parts of opening bounding boxes that are wall again (arches, rounded corners, sloped tops)
+          for (const op of wi.ops)
+            for (const poly of openingFills(op.o, op.s0 + (op.s1 - op.s0) / 2))
+              prismXZ(mb, poly, -e.th / 2, e.th / 2, C6.yn, C6.yp, C6.xn);
+          // fillets of inner wall corners (material added in the corner)
+          for (const f of wi.fills || []) prismL(mb, f, 0, e.h, C6);
+          if (!nich.length) {
+            for (const pc of stairSplit(e, wi, wallPieces(wi, e.h)))
+              prismL(mb, clipX(wi.lp, pc.x0, pc.x1), pc.z0, pc.z1, C6);
+            return;
+          }
+          const h2 = e.th / 2,
+            cuts = [-h2, h2];
+          for (const n of nich) {
+            const sk = n.skip || 0;
+            cuts.push(n.side > 0 ? h2 - n.depth : -h2 + sk, n.side > 0 ? h2 - sk : -h2 + n.depth);
+          }
+          const ys = [...new Set(cuts.map(v => Math.round(clamp(v, -h2, h2) * 10) / 10))].sort((a, b) => a - b);
+          for (let k = 0; k + 1 < ys.length; k++) {
+            const y0 = ys[k],
+              y1 = ys[k + 1];
+            if (y1 - y0 < 0.3) continue;
+            const lyr = clipY(wi.lp, y0, y1);
+            const hs = nicheHoles(e, nich, y0, y1);
+            for (const pc0 of stairSplit(e, wi, wallPieces(wi, e.h)))
+              for (const pc of rectSub(pc0, hs)) {
+                const q = clipX(lyr, pc.x0, pc.x1);
+                if (q.length >= 3) prismL(mb, q, pc.z0, pc.z1, C6);
+              }
+          }
+        },
+        { edges: true }
+      )
+    );
+  },
+  group: e => {
+    const t = typeOf(e);
+    return (t ? t.name : `Стена ${fmt(e.th)} мм`) + `, h ${fmt(e.h)}`;
+  },
+  fields: e => {
+    const ty = typeOf(e);
+    const F = [{ l: 'Тип стены', k: 'wt', sel: S.wtypes.map(x => [x.id, x.name]) }];
+    if (ty && ty.kind === 'knauf') {
+      const s = KN[ty.sys];
+      F.push({ l: 'Система Кнауф', k: 'kn_sys', sel: Object.keys(KN).map(k => [k, KN[k].n]) });
+      if (s.profs.length > 1) F.push({ l: 'Профиль', k: 'kn_prof', sel: s.profs.map(p => [p, `ПС ${p}/50`]) });
+      F.push({
+        l: 'Лист, сторона А',
+        k: 'kn_sa',
+        sel: Object.keys(SHEETS)
+          .filter(x => !x.startsWith('b:'))
+          .map(x => [x, SHEETS[x].n])
+      });
+      if (s.kind === 'part')
+        F.push({
+          l: 'Лист, сторона Б',
+          k: 'kn_sb',
+          sel: Object.keys(SHEETS)
+            .filter(x => !x.startsWith('b:'))
+            .map(x => [x, SHEETS[x].n])
+        });
+      if (ty.sys !== 'С631') F.push({ l: 'Минвата в каркасе', k: 'kn_ins', bool: true });
+    } else F.push({ l: 'Толщина', k: 'thk', num: true });
+    F.push(
+      { l: 'Высота', k: 'h', num: true },
+      { l: 'Отметка низа', k: 'z', num: true },
+      { l: 'Длина', k: 'len', num: true },
+      { l: 'Дуга: стрела прогиба (0 — прямая)', k: 'arc', num: true },
+      ...(arcOf(e) ? [{ l: 'Радиус оси', k: 'arcR', num: true }] : []),
+      { l: 'Несущая', k: 'bearing', bool: true },
+      {
+        l: 'Опирание',
+        k: 'base',
+        sel: [
+          ['auto', 'Авто: наружная — на плиту, перегородка — на пол'],
+          ['slab', 'На плиту, до плиты сверху'],
+          ['screed', 'На чистый пол (стяжку)']
+        ]
+      },
+      { l: 'Линия привязки', k: 'loc', sel: Object.entries(WLOC) },
+      { l: 'Стык в начале', k: 'ja', sel: Object.entries(JMODES) },
+      { l: 'Стык в конце', k: 'jb', sel: Object.entries(JMODES) }
+    );
+    return F;
+  },
+  spec: (e, put) => {
+    const G = gklWall(e);
+    if (G) {
+      const S_ = 'ГКЛ: раскрой и каркас (шт)';
+      for (const sd of G.sides)
+        for (const l of sd.layers)
+          put(
+            S_,
+            's' + l.sheet + G.Ls,
+            {
+              name: `Лист ${(SHEETS[l.sheet] || SHEETS['ГКЛ']).n} 1200×${G.Ls}×${String(Math.round((l.y1 - l.y0) * 10) / 10).replace('.', ',')} — по раскладке`,
+              u: 'шт'
+            },
+            r => {
+              r.q += l.count;
+              r.ids.push(e.id);
+            }
+          );
+      if (G.hasFrame) {
+        put(S_, 'ps' + G.studName + G.psStock, { name: `Профиль ${G.studName}, L=${G.psStock}`, u: 'шт' }, r => {
+          r.q += G.psCount;
+          r.ids.push(e.id);
+        });
+        put(S_, 'pn' + G.trackName, { name: `Профиль ${G.trackName}, L=3000`, u: 'шт' }, r => {
+          r.q += G.pnCount;
+          r.ids.push(e.id);
+        });
+        if (G.bentL)
+          put(
+            S_,
+            'bent' + G.prof,
+            { name: `в т. ч. ${G.trackName} с надрезами — гнутый по радиусам и аркам (входит в ПН выше)`, u: 'м' },
+            r => {
+              r.q = Math.round((r.q + G.bentL / 1000) * 10) / 10;
+              r.ids.push(e.id);
+            }
+          );
+        if (G.brusM)
+          put(
+            S_,
+            'br' + G.brusSec,
+            { name: `Брус сухой строганый ${G.brusSec} мм — усиление стоек дверных проёмов, м`, u: 'м' },
+            r => {
+              r.q = Math.round((r.q + G.brusM) * 100) / 100;
+              r.ids.push(e.id);
+            }
+          );
+        if (G.uaN) {
+          put(
+            S_,
+            'ua' + G.prof + G.psStock,
+            { name: `Профиль ПУ ${G.prof}/40/2, L=${G.psStock} — стойки дверных проёмов`, u: 'шт' },
+            r => {
+              r.q += G.uaN;
+              r.ids.push(e.id);
+            }
+          );
+          put(S_, 'uaa', { name: 'Уголок крепёжный для ПУ', u: 'шт' }, r => {
+            r.q += G.uaAngles;
+            r.ids.push(e.id);
+          });
+          put(S_, 'uan', { name: 'Анкер для уголков ПУ', u: 'шт' }, r => {
+            r.q += G.uaAnchors;
+            r.ids.push(e.id);
+          });
+        }
+        if (G.joinN)
+          put(S_, 'jn', { name: 'в т.ч. стойки примыкания (Т/Х-узлы), шт — учтены в ПС', u: 'шт' }, r => {
+            r.q += G.joinN;
+            r.ids.push(e.id);
+          });
+        if (G.ps2N)
+          put(S_, 'p2', { name: 'в т.ч. вторые стойки ПС у проёмов (короб), шт — учтены в ПС', u: 'шт' }, r => {
+            r.q += G.ps2N;
+            r.ids.push(e.id);
+          });
+        put(S_, 'dw', { name: 'Дюбель-гвоздь для ПН (шаг ≤1000)', u: 'шт' }, r => {
+          r.q += G.dowels;
+          r.ids.push(e.id);
+        });
+      }
+    }
+  },
+  ifc: () => ['IFCWALL', 'STANDARD', 'Pset_WallCommon'],
+  /**
+   * The wall as solids for the IFC export (instead of the triangles of the mesh): one prism over the joined outline of the wall plus the bands of the floor
+   * build-up above and below. A curved wall and a wall with niches stay meshes (null); the openings are written as voids of the wall.
+   */
+  ifcSolids: e => {
+    const wi = wallInfo(e);
+    if (wi.arc || wallNiches(e).length || !wi.poly || wi.poly.length < 3 || !(e.h > 0)) return null;
+    const tie = wallTie(e),
+      col = wallCoreCol(computeType(typeOf(e))),
+      z0 = e.z || 0;
+    const out = [{ k: 'ext', pts: wi.poly.map(p => [p.x, p.y]), z0, depth: e.h, col }];
+    if (tie.below > 0.5)
+      out.push({ k: 'ext', pts: wi.poly.map(p => [p.x, p.y]), z0: z0 - tie.below, depth: tie.below, col });
+    if (tie.above > 0.5) out.push({ k: 'ext', pts: wi.poly.map(p => [p.x, p.y]), z0: z0 + e.h, depth: tie.above, col });
+    return out;
+  }
+};
+/** The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material). */
+function wallCoreCol(ct) {
+  const core = ct.layers.reduce((a, l) => (l.th > a.th ? l : a), ct.layers[0] || { m: '', th: 0, cls: 'block' });
+  return core.cls === 'gkl'
+    ? (SHEETS[core.sheet] || SHEETS['ГКЛ']).col
+    : core.cls === 'ins' || core.cls === 'air'
+      ? '#d6d3cc'
+      : (MATS[core.m] || { col: '#d9d5cd' }).col;
+}
+

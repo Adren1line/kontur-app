@@ -1,0 +1,13 @@
+{
+  "name": "kontur-app",
+  "private": true,
+  "description": "Контур — браузерная BIM/CAD-программа для дизайна интерьеров",
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "check": "node build/build.mjs --check"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

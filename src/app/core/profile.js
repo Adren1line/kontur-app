@@ -1,0 +1,196 @@
+/**
+ * core/profile
+ *
+ * Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model
+ * (an outline with grooves and holes + the end cap), the generator extrudes it to any length; fittings (the connecting
+ * angle) are placed into the joints as ordinary model parts. Also the specification rows of such a profile: metres, stock
+ * bars of the model length with a cutting plan, fittings. The library of models (blocks/catalog/model-lib.js) registers
+ * itself here with profileSource(), so the building and plumbing blocks use profiles without importing the catalog.
+ * Units: mm; the axes of a section are the axes of the model (axis: 'z' — the bar runs along Z, the section lies in X–Y).
+ */
+/** Source of the models (set by catalog/model-lib.js): info(id) — record of the database, model(id) — decoded model or null, put — places parts, def(brand, type) — id of the default model. */
+const SRC = {
+  info: () => null,
+  model: () => null,
+  ready: () => false,
+  put: () => {},
+  def: () => null
+};
+/** Registers the source of the models (called by the library of models when it loads). */
+function profileSource(o) {
+  Object.assign(SRC, o);
+}
+/** Id of the default profile model of a brand (e.g. 'tece-9000000') or null. */
+function profileId(brand = 'TECE') {
+  return SRC.def('profile', brand);
+}
+/** Id of the default connecting angle model of a brand (e.g. 'tece-9010002') or null. */
+function angleId(brand = 'TECE') {
+  return SRC.def('bracket', brand);
+}
+/** Database record of a profile or fitting model (article, name, section size, inertia …) or null. */
+function profileInfo(id) {
+  return (id && SRC.info(id)) || null;
+}
+/** True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started). */
+function profileReady(id) {
+  return !!id && SRC.ready(id);
+}
+/**
+ * Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and
+ * along v, an equivalent wall (area / perimeter-free estimate is not used: the real area gives the mass), inertia about the
+ * two axes (mm⁴), section moduli (mm³), mass per metre (kg). null when the model has no section.
+ */
+function profileProps(id) {
+  const p = (profileInfo(id) || {}).profile;
+  if (!p) return null;
+  return {
+    h: p.h,
+    b: p.w,
+    t: 1,
+    I: p.Iu,
+    W: p.Iu / (p.h / 2),
+    Ib: p.Iv,
+    Wb: p.Iv / (p.w / 2),
+    kg: p.A * 7.85e-3
+  };
+}
+/**
+ * Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s;
+ * the bar runs from s0 to s1; both ends are closed with the cap of the model. Returns false while the model is not loaded
+ * (the caller draws the procedural stand-in and the load is started) — true when the profile is built.
+ */
+function profileExtrude(mb, id, map, s0, s1) {
+  const m = id && SRC.model(id);
+  const pr = m && m.profile;
+  if (!pr) return false;
+  const ch = (m.parts[pr.part] || [])[0];
+  if (!ch) return false;
+  const ui = 'xyz'.indexOf(pr.axis);
+  const iu = (ui + 1) % 3,
+    iv = (ui + 2) % 3;
+  const O = map(0, 0, 0),
+    eu = map(0, 1, 0).map((x, k) => x - O[k]),
+    ev = map(0, 0, 1).map((x, k) => x - O[k]),
+    es = map(1, 0, 0).map((x, k) => x - O[k]);
+  const trip =
+    (eu[1] * ev[2] - eu[2] * ev[1]) * es[0] +
+    (eu[2] * ev[0] - eu[0] * ev[2]) * es[1] +
+    (eu[0] * ev[1] - eu[1] * ev[0]) * es[2];
+  const flip = trip < 0 !== s1 < s0; // a mirrored map or a reversed run turns the faces inside out
+  const T = (a, b, c) => (flip ? mb.tri3(ch.col, a, c, b, ch.op) : mb.tri3(ch.col, a, b, c, ch.op));
+  const uv = i => [ch.v[i * 3 + iu], ch.v[i * 3 + iv]];
+  mb.smooth(true);
+  mb.tag(ch.tag);
+  for (const L of pr.loops)
+    for (let k = 0; k < L.length; k++) {
+      const a = uv(L[k]),
+        b = uv(L[(k + 1) % L.length]);
+      const A0 = map(s0, a[0], a[1]),
+        B0 = map(s0, b[0], b[1]),
+        A1 = map(s1, a[0], a[1]),
+        B1 = map(s1, b[0], b[1]);
+      T(A0, B0, B1);
+      T(A0, B1, A1);
+    }
+  // the caps (the end «заглушки»): the triangles of the model, the near end faces against the run
+  const sgn = (() => {
+    const [p, q, r] = [0, 1, 2].map(k => uv(ch.i[k]));
+    return (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]) > 0 ? 1 : -1;
+  })();
+  for (let t = 0; t < ch.i.length; t += 3) {
+    const p = [0, 1, 2].map(k => uv(ch.i[t + k]));
+    const n0 = p.map(q => map(s0, q[0], q[1])),
+      n1 = p.map(q => map(s1, q[0], q[1]));
+    if (sgn > 0) {
+      T(n0[0], n0[2], n0[1]);
+      T(n1[0], n1[1], n1[2]);
+    } else {
+      T(n0[0], n0[1], n0[2]);
+      T(n1[0], n1[2], n1[1]);
+    }
+  }
+  mb.smooth(false);
+  mb.tag('');
+  return true;
+}
+/**
+ * Seat of the connecting angle in the model's own axes, from the ports of the model: { c: [x, y, z] } — the point where the face
+ * of the profile A (port faceA, plane z = const, dir into the profile) meets the face of the profile B (port faceB, plane
+ * y = const); x of the anchor is the middle of the width. null when the model has no faceA / faceB. The lugs (ports lugA1/2,
+ * lugB1/2) go 4.5 mm behind these faces, into the corner grooves of the profile; the body stays on the free side.
+ */
+function angleSeat(m) {
+  const fa = ((m && m.ports) || []).find(q => q.id === 'faceA'),
+    fb = ((m && m.ports) || []).find(q => q.id === 'faceB');
+  return fa && fb ? { c: [fa.p[0], fb.p[1], fa.p[2]] } : null;
+}
+/**
+ * Puts the connecting angle into a joint: P — the point where the face of the profile A meets the face of the profile B,
+ * ey — the unit vector along A towards B, ez — the unit vector along B on the side where the web of the angle is (the angle
+ * lies on the face of A that faces ez). The anchor is the meeting of the two face ports (faceA, faceB) of the model: the body
+ * of the angle stays outside both profiles, its lugs go through the faces into the corner grooves of A and B. Returns false
+ * while the model is not loaded.
+ */
+function profileAngle(mb, id, P, ey, ez) {
+  const m = id && SRC.model(id);
+  const c = angleSeat(m);
+  if (!c) return false;
+  const ex = [ey[1] * ez[2] - ey[2] * ez[1], ey[2] * ez[0] - ey[0] * ez[2], ey[0] * ez[1] - ey[1] * ez[0]];
+  SRC.put(mb, m, Object.keys(m.parts), (x, y, z) =>
+    [0, 1, 2].map(k => P[k] + (x - c.c[0]) * ex[k] + (y - c.c[1]) * ey[k] + (z - c.c[2]) * ez[k])
+  );
+  return true;
+}
+/** Cutting plan: the pieces (mm) go into stock bars of the given length (first fit decreasing, 3 mm per cut); pieces longer than a bar are split. Returns [[lengths of a bar]]. */
+function profileBars(pieces, stock = 4500) {
+  const KERF = 3;
+  const P = [];
+  for (const L of pieces) {
+    let r = L;
+    while (r > stock) (P.push(stock), (r -= stock));
+    if (r > 0.5) P.push(r);
+  }
+  P.sort((a, b) => b - a);
+  const bars = [];
+  for (const p of P) {
+    const b = bars.find(x => x.left >= p + KERF);
+    if (b) (b.cut.push(p), (b.left -= p + KERF));
+    else bars.push({ cut: [p], left: stock - p - KERF });
+  }
+  return bars.map(b => b.cut);
+}
+/**
+ * Specification rows of the profile parts of one element: [[key, name, q, unit, extra]] — metres of the profile, the stock bars
+ * (the quantity is counted over all the pieces of the table, see profileRowPut) and the connecting angles (pieces).
+ * lens — lengths of the pieces (mm), angles — number of the connecting angles.
+ */
+function profileSpecRows(lens, angles) {
+  const p = profileInfo(profileId()),
+    a = profileInfo(angleId());
+  const stock = ((p || {}).profile || {}).len || 4500;
+  const nm = p ? `${p.art} ${p.name}` : 'TECEprofil';
+  const sec = p && p.profile ? `${p.profile.w}×${p.profile.h}` : '33×33';
+  const m = lens.reduce((s, x) => s + x, 0) / 1000;
+  const rows = [];
+  if (lens.length) {
+    rows.push(['tece-p', `${nm} — профиль ${sec} оцинкованный, м`, m, 'м']);
+    rows.push(['tece-w', `${nm} — хлыст ${stock / 1000} м (с раскроем), шт`, 0, 'шт', { pcs: lens, stock }]);
+  }
+  if (angles > 0) rows.push(['tece-c', a ? `${a.art} ${a.name}` : 'Соединительный уголок TECEprofil', angles, 'шт']);
+  return rows;
+}
+/**
+ * Puts one row of profileSpecRows (or an ordinary [key, name, q, unit] row) through put(section, key, {name, u}, f); the rows with
+ * pieces accumulate them, and their quantity is the number of stock bars of the cutting plan over all the pieces.
+ */
+function profileRowPut(put, section, [k, n, q, u, x], id) {
+  put(section, k, { name: n, u: u || 'шт' }, r => {
+    if (x && x.pcs) {
+      r.pcs = (r.pcs || []).concat(x.pcs);
+      r.q = profileBars(r.pcs, x.stock).length;
+    } else r.q += q ?? 1;
+    r.ids.push(id);
+  });
+}
+

@@ -1,0 +1,459 @@
+/**
+ * blocks/plumbing/pipe-inwall
+ *
+ * Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by default:
+ * the pipe property «Прокладка у стены» (`wl`: '' / 'in' — in the wall, 'open' — on the surface; a project without it counts as «in the wall»).
+ * - A solid wall (aerated concrete, brick, blocks, RC, tongue-and-groove slabs): a chase of the pipe in its corrugation / insulation (width = outer Ø + 12, depth = outer Ø + 12 from the finished face),
+ *   a niche under the mounting bar of a bar outlet; the pipe axis sits at the bottom of the chase. The checks: a chase in a load-bearing / RC wall (warning), deeper than half
+ *   of a partition (error).
+ * - A framed wall (plasterboard on a frame): the pipe runs in the cavity behind the sheets; a cross-piece (profile PN 28/27 by default, or a timber / plywood) is set between the studs at the height of the
+ *   outlets, and every outlet gets a cut in the board.
+ * The module only reads the walls of the building block and the ports of the fixtures; the pipe data are not changed (the 3D path of the riser is shifted into the wall by pwPath, the plan,
+ * the specification and the checks read the runs from pwRuns). Hooks of the pipe type (pipes.js): pipePath3 → pwPath, build3 → pwBuild3, draw → pwDraw, spec → pwSpec, panel → pwRows, k3 → pwKey.
+ */
+
+
+
+
+
+
+
+
+
+
+
+const PW_MAT_N = { aer: 'газобетон', brick: 'кирпич', block: 'блоки', conc: 'монолит ЖБ', pgp: 'ПГП' };
+const PW_BAR_N = {
+  pn: 'Профиль ПН 28/27 (закладная под водорозетки)',
+  wood: 'Брус 50×50 (закладная под водорозетки)',
+  ply: 'Фанера 18 мм, полоса 150 мм (закладная под водорозетки)'
+};
+const PW_FADE = 200; // the length along the pipe over which the shift into the wall fades out, mm
+const PW_HOLE = 50; // the cut in the board for a wall outlet, mm
+const PW_INSIDE = 8; // a port deeper than this under the face of the wall counts as inside the wall, mm
+/** Rounds a size up to a multiple of 5 mm (the chase is called 40×40, not 36×36). */
+const pwUp5 = v => Math.ceil(v / 5 - 1e-9) * 5;
+const pwMemo = new WeakMap();
+
+/** Name of the material of a solid wall for the specification: «газобетон», «кирпич»…; a wall of another kind — «стена». */
+const pwMat = cls => PW_MAT_N[cls] || 'стена';
+
+/** Layers of the wall w on the side sd (+1 / −1): { fin (plaster / finish), sheets (boards behind it), } — the depth from the finished face to the first thing that is not a finish or a board. */
+function pwSide(w, sd) {
+  let y = w.th / 2;
+  const ct = computeType(typeOf(w));
+  const L = ct.layers.map(l => {
+    const r = { ...l, y1: y, y0: y - l.th };
+    y -= l.th;
+    return r;
+  });
+  const side = sd > 0 ? L : L.slice().reverse();
+  let fin = 0,
+    sheets = 0;
+  for (const l of side) {
+    if (l.cls === 'plas') fin += l.th;
+    else break;
+  }
+  for (const l of side.slice()) {
+    if (l.cls === 'plas') continue;
+    if (l.cls === 'gkl') sheets += l.th;
+    else break;
+  }
+  return { fin, sheets };
+}
+
+/** The wall whose face the point E (a port in the plan) lies on (within 45 mm), with the side and the direction into the wall: { w, sd, u, n (into the wall), t (along the wall), off (how far the port stands off the finished face) } or null. */
+function pwHost(E, walls) {
+  let best = null,
+    bd = 45,
+    bo = 0;
+  for (const w of walls) {
+    const wi = wallInfo(w);
+    if (!wi) continue;
+    const q = segPt(w.a, w.b, E);
+    const dd = Math.abs(dist(q, E) - w.th / 2);
+    const t = dot(sub(E, w.a), wi.u);
+    // a port inside the body of the wall (the inlet of an installation in the frame cavity) is already in the wall: nothing to move
+    if (dist(q, E) < w.th / 2 - PW_INSIDE) continue;
+    if (dd < bd && t > -w.th && t < wi.L + w.th) {
+      bd = dd;
+      bo = dist(q, E) - w.th / 2;
+      best = { w, wi, t };
+    }
+  }
+  if (!best) return null;
+  const sd = dot(sub(E, best.w.a), best.wi.n) >= 0 ? 1 : -1;
+  return {
+    w: best.w,
+    sd,
+    u: best.wi.u,
+    n: { x: -sd * best.wi.n.x, y: -sd * best.wi.n.y },
+    t: best.t,
+    off: Math.max(0, bo)
+  };
+}
+
+/** The runs of a pipe e that go up to a wall port: [{ i (end index), E (the port in the plan), zlo, zTop, host, q (the port), inWall, frame, mat, od, W, D, ax (axis depth), hole }] (memo by the pipe data). */
+function pwRuns(e) {
+  if (e.type !== 'pipe' || !e.pts || e.pts.length < 2) return [];
+  const key = documentState.docVer + '|' + JSON.stringify([e.pts, e.d, e.sys, e.wl, e.ins, e.z, e.lay]);
+  const m = pwMemo.get(e);
+  if (m && m.key === key) return m.runs;
+  const runs = [];
+  const sy = PSYS[e.sys];
+  if (sy && sy.kind === 'water') {
+    const zs = pipeZ(e);
+    let walls = null;
+    for (const en of pipeEnds(e)) {
+      const q = portAt(en.p, 30, sy.g);
+      if (!q || !q.fix || q.fix.kind === 'manifold') continue;
+      // the bottom of the riser: the explicit vertical piece at the end (same plan point) or the end itself
+      let zlo = zs[en.i],
+        zhi = zs[en.i],
+        k = en.i;
+      const st = en.i === 0 ? 1 : -1;
+      while (k + st >= 0 && k + st < e.pts.length && dist(e.pts[k + st], en.p) < 2) {
+        k += st;
+        zlo = Math.min(zlo, zs[k]);
+        zhi = Math.max(zhi, zs[k]);
+      }
+      // a vertical pipe has both ends over the port: only its upper end is the top of the riser (the lower one would move the whole pipe into the wall twice)
+      if (zhi > zs[en.i] + 1) continue;
+      const zTop = Math.max(q.z, zs[en.i]);
+      if (zTop - zlo < 150) continue;
+      walls = walls || query('wall').filter(visible);
+      const host = pwHost(en.p, walls);
+      if (!host) continue;
+      const frame = isKnauf(host.w);
+      const ins = insTh(e);
+      const od = e.d + 2 * (ins > 0 ? ins : 4);
+      const D = od + 12,
+        W = od + 12;
+      let ax = D - od / 2;
+      if (frame) {
+        const s = pwSide(host.w, host.sd);
+        ax = s.fin + s.sheets + od / 2 + 10;
+      }
+      // an outlet of the wall (bar / bare): the pipe enters the elbow that is sunk by its length behind the finished face (wall-valve.js)
+      if (q.fix.kind === 'wout' && (q.fix.cfg || {}).mode !== 'mod') ax = Math.max(WV_ELB - host.off, od / 2 + 2);
+      runs.push({
+        i: en.i,
+        E: en.p,
+        zlo,
+        zTop,
+        host,
+        q,
+        inWall: e.wl !== 'open',
+        frame,
+        mat: frame ? 'ГКЛ' : pwMat(coreOf(host.w).cls),
+        od,
+        W: pwUp5(W),
+        D: pwUp5(D),
+        ax,
+        hole: PW_HOLE
+      });
+    }
+  }
+  pwMemo.set(e, { key, runs });
+  return runs;
+}
+
+/** Whether the pipe has a riser to a wall port (the property «Прокладка у стены» makes sense for it). */
+const pwHas = e => pwRuns(e).length > 0;
+
+/** The key of the 3D build of a pipe for the cache: the in-wall runs and the property. */
+const pwKey = e =>
+  pwRuns(e)
+    .filter(r => r.inWall)
+    .map(r => [r.i, Math.round(r.ax), r.frame, r.zlo, r.zTop, e.wl || '', e.wlb || '']);
+
+/** The rows of the pipe panel: «Прокладка у стены» (and «Закладная» in a framed wall) — empty when the pipe has no riser to a wall port. */
+function pwRows(e) {
+  const R = pwRuns(e);
+  if (!R.length) return [];
+  return [
+    [
+      'Прокладка у стены',
+      'wl',
+      's',
+      [
+        ['', 'в стене (штроба / каркас ГКЛ)'],
+        ['open', 'открыто, по поверхности']
+      ]
+    ],
+    ...(R.some(r => r.frame && r.inWall)
+      ? [
+          [
+            'Закладная под водорозетки',
+            'wlb',
+            's',
+            [
+              ['', 'профиль ПН 28/27'],
+              ['wood', 'брус 50×50'],
+              ['ply', 'фанера 18 мм']
+            ]
+          ]
+        ]
+      : [])
+  ];
+}
+
+/** The 3D path of a pipe with the risers moved into the walls: the points near the port are shifted by the depth of the axis (fading along the pipe), the pipe ends inside the wall. */
+function pwPath(e, PP) {
+  const R = pwRuns(e).filter(r => r.inWall);
+  if (!R.length || !PP || !PP.pts || !PP.pts.length) return PP;
+  const pts = PP.pts.map(p => p.slice());
+  for (const r of R) {
+    const first = r.i === 0,
+      st = first ? 1 : -1;
+    for (let k = first ? 0 : pts.length - 1; k >= 0 && k < pts.length; k += st) {
+      const q = pts[k];
+      const h = Math.hypot(q[0] - r.E.x, q[1] - r.E.y);
+      if (h >= PW_FADE && k !== (first ? 0 : pts.length - 1)) break;
+      const s = h < 1.5 ? 1 : Math.max(0, 1 - h / PW_FADE);
+      q[0] += r.host.n.x * (r.ax + r.host.off) * s;
+      q[1] += r.host.n.y * (r.ax + r.host.off) * s;
+    }
+  }
+  return { ...PP, pts };
+}
+
+/** The water ports of the fixture f at one wall (to size a niche / a cross-piece): the along-wall positions of its ports. */
+function pwGroup(r) {
+  const f = r.q.fix;
+  const ts = portsOf(f)
+    .filter(q => PSYS[q.s] && PSYS[q.s].kind === 'water' && Math.abs(q.z - r.zTop) < 400)
+    .map(q => dot(sub(q.p, r.host.w.a), r.host.u));
+  return { f, t0: Math.min(...ts, r.host.t), t1: Math.max(...ts, r.host.t) };
+}
+
+/** The studs of a framed wall around the span [t0, t1] at the height z: { a, b } — the positions of the stud on the left and on the right (null at the end of the wall). */
+function pwStuds(w, t0, t1, z) {
+  const G = gklWall(w);
+  if (!G || !G.studs) return null;
+  const xs = G.studs
+    .filter(s => s.kind !== 'short' && s.z0 <= z && s.z1 >= z)
+    .map(s => s.x)
+    .sort((a, b) => a - b);
+  const a = xs.filter(x => x <= t0 - 25).pop(),
+    b = xs.find(x => x >= t1 + 25);
+  return a == null || b == null ? null : { a, b };
+}
+
+/** The cross-piece of a framed wall for a run: { a, b (positions along the wall), z, len } or null when no studs are found around it. */
+function pwBar(r) {
+  const g = pwGroup(r);
+  const S_ = pwStuds(r.host.w, g.t0, g.t1, r.zTop);
+  if (!S_) return null;
+  return { a: S_.a, b: S_.b, z: r.zTop, len: S_.b - S_.a, fix: g.f };
+}
+
+/** The plan point at the position t along the wall and the depth from the finished face of the port side. */
+const pwPt = (r, t, depth) => ({
+  x: r.E.x + r.host.u.x * (t - r.host.t) + r.host.n.x * (depth + r.host.off),
+  y: r.E.y + r.host.u.y * (t - r.host.t) + r.host.n.y * (depth + r.host.off)
+});
+
+/** 3D of the in-wall parts of a pipe: the end piece to the port, the sleeve of the riser, the chase (a translucent void) and the niche of a solid wall; the cross-piece and the cuts in the boards of a framed wall. */
+function pwBuild3(e, mb) {
+  const sy = PSYS[e.sys] || PSYS.hvs,
+    r0 = e.d / 2;
+  const first = new Set();
+  for (const r of pwRuns(e).filter(x => x.inWall)) {
+    const n = r.host.n,
+      u = r.host.u;
+    const of = r.host.off;
+    const A = [r.E.x + n.x * (r.ax + of), r.E.y + n.y * (r.ax + of), r.zTop];
+    mb.tag(`Подводка в стене Ø${e.d}`);
+    mb.sweep([A, [r.E.x, r.E.y, r.zTop]], r0, sy.col, 14);
+    if (insTh(e) <= 0) {
+      mb.tag(`Гофра-кожух Ø${Math.round(r.od)} (труба в стене)`);
+      gofra(
+        mb,
+        [
+          [A[0], A[1], r.zlo],
+          [A[0], A[1], r.zTop - r.od / 2]
+        ],
+        r.od / 2,
+        sy.col,
+        30
+      );
+    }
+    if (!r.frame) {
+      mb.tag(`Штроба ${r.W}×${r.D} (${r.mat})`);
+      const c = r.D / 2 + 0.5 + of;
+      mb.obox(
+        [r.E.x + n.x * c, r.E.y + n.y * c, r.zlo - 6],
+        [r.E.x + n.x * c, r.E.y + n.y * c, r.zTop + r.W / 2],
+        r.W,
+        r.D - 1,
+        '#6a6258',
+        0.3,
+        [u.x, u.y, 0]
+      );
+      // the niche under the mounting bar of a bar outlet: once per fixture
+      const f = r.q.fix;
+      if (f.kind === 'wout' && f.cfg && f.cfg.mode === 'bar' && !first.has(f.id)) {
+        first.add(f.id);
+        const g = pwGroup(r),
+          wN = g.t1 - g.t0 + 150,
+          dN = Math.max(r.D, 60),
+          c0 = (g.t0 + g.t1) / 2;
+        const o = pwPt(r, c0, dN / 2 + 0.5);
+        mb.tag(`Ниша под планку ${Math.round(wN)}×120×${dN}`);
+        mb.obox([o.x, o.y, r.zTop - 10], [o.x, o.y, r.zTop + 10], wN, dN - 1, '#6a6258', 0.3, [u.x, u.y, 0]);
+      }
+    } else {
+      mb.tag(`Вырез в ГКЛ Ø${r.hole}`);
+      mb.sweep(
+        [
+          [r.E.x + n.x * (of - 0.5), r.E.y + n.y * (of - 0.5), r.zTop],
+          [r.E.x + n.x * (of - 0.9), r.E.y + n.y * (of - 0.9), r.zTop]
+        ],
+        r.hole / 2,
+        '#2c2a27',
+        20,
+        1,
+        true
+      );
+      const f = r.q.fix;
+      if (!first.has(f.id)) {
+        first.add(f.id);
+        const b = pwBar(r);
+        if (b) {
+          const s = pwSide(r.host.w, r.host.sd);
+          const dep = s.fin + s.sheets + 14;
+          const bt = e.wlb === 'wood' ? 50 : e.wlb === 'ply' ? 18 : 28;
+          const o0 = pwPt(r, b.a, dep),
+            o1 = pwPt(r, b.b, dep);
+          mb.tag(
+            e.wlb === 'wood' ? 'Закладная: брус' : e.wlb === 'ply' ? 'Закладная: фанера' : 'Закладная: профиль ПН 28/27'
+          );
+          mb.obox(
+            [o0.x, o0.y, b.z],
+            [o1.x, o1.y, b.z],
+            e.wlb === 'ply' ? 150 : bt,
+            e.wlb === 'ply' ? 18 : 27,
+            e.wlb ? '#c99a5b' : '#b7bcc2',
+            1,
+            [0, 0, 1]
+          );
+          if (f.kind === 'wout') {
+            const g = pwGroup(r),
+              pa = pwPt(r, g.t0 - 40, s.fin + s.sheets + 1.5),
+              pb = pwPt(r, g.t1 + 40, s.fin + s.sheets + 1.5);
+            mb.tag('Монтажная планка водорозеток');
+            mb.obox([pa.x, pa.y, b.z], [pb.x, pb.y, b.z], 38, 3, '#aeb4ba', 1, [0, 0, 1]);
+          }
+        }
+      }
+    }
+  }
+}
+
+/** Plan of the in-wall parts: dashed chase (or the cut of a board) inside the body of the wall at its face, thin dashed line of the pipe from the floor run to it. */
+function pwDraw(e, col) {
+  const R = pwRuns(e).filter(r => r.inWall);
+  if (!R.length) return;
+  ctx.save();
+  ctx.strokeStyle = col;
+  ctx.lineWidth = 1;
+  ctx.setLineDash([3, 2]);
+  const k = Math.abs(w2s({ x: 1, y: 0 }).x - w2s({ x: 0, y: 0 }).x) || 0.1;
+  for (const r of R) {
+    const n = r.host.n,
+      u = r.host.u;
+    const at = (t, d) =>
+      w2s({ x: r.E.x + u.x * t + n.x * (d + r.host.off), y: r.E.y + u.y * t + n.y * (d + r.host.off) });
+    const D = r.frame ? r.ax + r.od / 2 + 4 : r.D;
+    const W = Math.max(r.frame ? r.od + 8 : r.W, 3 / k),
+      Dd = Math.max(D, 3 / k);
+    ctx.beginPath();
+    for (const [i, p] of [at(-W / 2, 0), at(W / 2, 0), at(W / 2, Dd), at(-W / 2, Dd)].entries()) {
+      if (i) ctx.lineTo(p.x, p.y);
+      else ctx.moveTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+    if (r.frame) {
+      // the cut in the board: a line across the opening at the face
+      const a = at(-r.hole / 2, 0),
+        b = at(r.hole / 2, 0);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/** Specification rows of the in-wall parts of a pipe: chase and its filling (m), a niche (pcs) for a solid wall; a cross-piece (m) and the cuts in the board (pcs) for a framed one. */
+function pwSpec(e, put, S_) {
+  const seen = new Set();
+  for (const r of pwRuns(e).filter(x => x.inWall)) {
+    const len = (r.zTop - r.zlo) / 1000;
+    if (!r.frame) {
+      put(S_, 'pwc' + r.mat + r.W + r.D, { name: `Штробление стены (${r.mat}) ${r.W}×${r.D} мм`, u: 'м' }, x => {
+        x.q = Math.round((x.q + len) * 100) / 100;
+        x.ids.push(e.id);
+      });
+      put(S_, 'pwf' + r.mat + r.W + r.D, { name: `Заделка штробы (${r.mat}) ${r.W}×${r.D} мм`, u: 'м' }, x => {
+        x.q = Math.round((x.q + len) * 100) / 100;
+        x.ids.push(e.id);
+      });
+      const f = r.q.fix;
+      if (f.kind === 'wout' && f.cfg && f.cfg.mode === 'bar' && !seen.has('n' + f.id)) {
+        seen.add('n' + f.id);
+        put(S_, 'pwn', { name: 'Ниша в стене под монтажную планку водорозеток', u: 'шт' }, x => {
+          x.fx = x.fx || new Set();
+          x.fx.add(f.id);
+          x.q = x.fx.size;
+          x.ids.push(e.id);
+        });
+      }
+    } else {
+      put(S_, 'pwh', { name: 'Вырез в ГКЛ под водорозетку', u: 'шт' }, x => {
+        x.q++;
+        x.ids.push(e.id);
+      });
+      const f = r.q.fix;
+      if (!seen.has('b' + f.id)) {
+        seen.add('b' + f.id);
+        const b = pwBar(r);
+        const L = b ? b.len / 1000 : 0.6;
+        put(S_, 'pwb' + (e.wlb || 'pn'), { name: PW_BAR_N[e.wlb] || PW_BAR_N.pn, u: 'м' }, x => {
+          x.fx = x.fx || new Set();
+          if (!x.fx.has(f.id)) {
+            x.fx.add(f.id);
+            x.q = Math.round((x.q + L) * 100) / 100;
+          }
+          x.ids.push(e.id);
+        });
+      }
+    }
+  }
+}
+
+/** Issues of the in-wall parts of a pipe: [{ lvl, msg, p }] — a chase in a load-bearing / RC wall (warning), a chase deeper than half of the wall (error). */
+function pwIssues(e) {
+  const out = [];
+  for (const r of pwRuns(e)) {
+    if (!r.inWall || r.frame) continue;
+    const w = r.host.w;
+    if (r.D > w.th / 2)
+      out.push({
+        lvl: 'bad',
+        msg: `Штроба ${r.W}×${r.D} мм глубже половины толщины стены (${Math.round(w.th)} мм): труба в перегородке — ведите её открыто, в коробе или по другой стене.`,
+        p: r.E
+      });
+    else if (w.bearing || isRC(w))
+      out.push({
+        lvl: 'warn',
+        msg: `Штроба ${r.W}×${r.D} мм в ${isRC(w) ? 'монолитной' : 'несущей'} стене: вертикальные штробы допустимы только по согласованию с конструктором (перерезание арматуры).`,
+        p: r.E
+      });
+  }
+  return out;
+}
+

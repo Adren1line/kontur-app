@@ -1,0 +1,838 @@
+/**
+ * blocks/plumbing/pipe-fit
+ *
+ * TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the
+ * model library) replaces the procedural graphics of a tee, a coupling, a reducer, a 90° elbow, a wall elbow, a eurocone connection and
+ * of the clip of a 90° bend, and every pipe port gets its press sleeve. The choice is by kind and diameters from the records of the
+ * database (model.json «meta»), so a new size is added by data only. The sites (which fitting stands where) are found once per
+ * document version; the pipe cuts its ends and its run at the fittings in build3 (pipes.js) and the specification names the
+ * articles. Without the loaded files the pipe keeps its factory graphics (no trims, no models).
+ */
+
+
+
+
+
+
+
+
+
+
+
+/** Press-sleeve article by pipe material family. */
+const FIT_SLEEVE = { 'PE-Xc (PEX) сшитый полиэтилен': 'xc', 'Металлопластик PE-Al-PE': 'ml' };
+const fv = {
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+};
+/** Unit vector of a. */
+const fvN = a => {
+  const l = Math.hypot(a[0], a[1], a[2]) || 1;
+  return [a[0] / l, a[1] / l, a[2] / l];
+};
+/** Cross product a × b. */
+const fvX = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** a + b·t. */
+const fvAdd = (a, b, t) => [a[0] + b[0] * t, a[1] + b[1] * t, a[2] + b[2] * t];
+
+/** Records of the fittings of the library grouped by kind (meta.fit); cached by the number of records. */
+let fitIdx = null;
+/** Records of the fittings grouped by kind {fit: [records]}. */
+function fitIndex() {
+  const all = libModelsOf('plumbing', 'fit');
+  if (fitIdx && fitIdx.n === all.length) return fitIdx.by;
+  const by = {};
+  for (const m of all) if (m.meta && m.meta.fit) (by[m.meta.fit] = by[m.meta.fit] || []).push(m);
+  fitIdx = { n: all.length, by };
+  return by;
+}
+/** Record of a fitting by kind and a test of its meta (or null). */
+const fitFind = (kind, test) => (fitIndex()[kind] || []).find(test) || null;
+/** The sleeve record for a pipe of material mat and diameter d (or null). */
+const fitSleeve = (mat, d) => fitFind('sleeve', m => m.meta.mat === FIT_SLEEVE[mat] && m.meta.d[0] === d);
+/** Pipe port data (ports of the record merged with meta.pipe: stop). */
+const fitPipePort = (m, id) => (m.meta.pipe || []).find(p => p.id === id);
+/** Port of a fitting record by id (a, b, c, open). */
+const fitPort = (m, id) => m.ports.find(p => p.id === id);
+
+/** Can this pipe carry the TECE fittings: a water pipe of PE-Xc (PEX) / metal-plastic, 16, 20 or 25. */
+function fitEligible(e) {
+  return (
+    e.type === 'pipe' &&
+    e.pts &&
+    e.pts.length > 1 &&
+    pkind(e) === 'water' &&
+    plib(e).t === 'flex' &&
+    !!FIT_SLEEVE[e.mat] &&
+    (e.d === 16 || e.d === 20 || e.d === 25)
+  );
+}
+/** Orthonormal basis from two vectors (the second is made perpendicular to the first). */
+function fitBasis(a, b) {
+  const x = fvN(a);
+  let w = fv.sub(b, [x[0] * fv.dot(b, x), x[1] * fv.dot(b, x), x[2] * fv.dot(b, x)]);
+  if (Math.hypot(...w) < 1e-6) w = Math.abs(x[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+  const y = fvN(fv.sub(w, [x[0] * fv.dot(w, x), x[1] * fv.dot(w, x), x[2] * fv.dot(w, x)]));
+  return [x, y, fvX(x, y)];
+}
+/** Map of the model point to the world: the model vectors (a1, a2) go to the world vectors (w1, w2), the model point c to P. */
+function fitXf(P, c, a1, a2, w1, w2) {
+  const E = fitBasis(a1, a2),
+    F = fitBasis(w1, w2);
+  return (x, y, z) => {
+    const q = [x - c[0], y - c[1], z - c[2]];
+    const s = [fv.dot(q, E[0]), fv.dot(q, E[1]), fv.dot(q, E[2])];
+    return [
+      P[0] + s[0] * F[0][0] + s[1] * F[1][0] + s[2] * F[2][0],
+      P[1] + s[0] * F[0][1] + s[1] * F[1][1] + s[2] * F[2][1],
+      P[2] + s[0] * F[0][2] + s[1] * F[1][2] + s[2] * F[2][2]
+    ];
+  };
+}
+/** The second world vector of a roll-free axis: up, or X for a vertical axis; the model one: Y, or Z for the Y axis. */
+const fitSide = a => (Math.abs(a[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]);
+/** The second model vector for the axis a (see fitSide). */
+const fitSideM = a => (Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1]);
+
+/** End data of a pipe: { e, i, p (3D point), dir (unit vector from the end into the pipe) } for both ends. */
+function fitEnds(e) {
+  const zs = pipeZ(e),
+    n = e.pts.length;
+  return [0, n - 1].map(i => {
+    const p = [e.pts[i].x, e.pts[i].y, zs[i]],
+      j = i === 0 ? 1 : n - 2;
+    const q = [e.pts[j].x, e.pts[j].y, zs[j]];
+    return { e, i, p, dir: fvN(fv.sub(q, p)), len: Math.hypot(...fv.sub(q, p)), d: e.d };
+  });
+}
+/**
+ * The end of a pipe that is over a fixture port in the plan but not at its height (the pipe was clicked on the port from a screed run: the end keeps the height of the run,
+ * pipePath3Base draws a vertical piece up to the port): the end moved to the port height, the pipe comes to it vertically ({ ...en, p, dir, len }), or null when the port has
+ * no direction or the end is not the top (bottom) of its own vertical chain (a vertical pipe whose other end already stands at the port).
+ */
+function fitLiftEnd(en, q) {
+  if (!q || !q.dir || typeof q.z !== 'number') return null;
+  const e = en.e,
+    n = e.pts.length,
+    st = en.i === 0 ? 1 : -1,
+    dz = q.z - en.p[2],
+    zs = pipeZ(e);
+  let hi = zs[en.i],
+    lo = zs[en.i];
+  for (let k = en.i + st; k >= 0 && k < n && dist(e.pts[k], e.pts[en.i]) < 2; k += st) {
+    hi = Math.max(hi, zs[k]);
+    lo = Math.min(lo, zs[k]);
+  }
+  if (dz > 0 ? zs[en.i] < hi - 1 : zs[en.i] > lo + 1) return null;
+  return { ...en, p: [en.p[0], en.p[1], q.z], dir: [0, 0, dz > 0 ? -1 : 1], len: Math.abs(dz) };
+}
+/**
+ * The end of the pipe at the port q with the height of the port: { en, q } (the end lifted by fitLiftEnd when the pipe is at the port in the plan only) or null when the pipe
+ * is not at the port (the plan or the height, 80 mm).
+ */
+function fitPortSite(en, q) {
+  if (!q) return null;
+  if (typeof q.z !== 'number' || Math.abs(q.z - en.p[2]) <= 80) return { en, q };
+  const up = fitLiftEnd(en, q);
+  return up ? { en: up, q } : null;
+}
+/** The plan point of an end of the pipe at the port q: the point of the pipe (not of the port), with the height z. */
+const fitPlanPt = (e, i, z) => ({ x: e.pts[i].x, y: e.pts[i].y, z });
+/** The text of the specification row of a fitting record. */
+const fitRow = m => ({ key: 'tece' + m.art, name: `TECE ${m.art} ${m.name}` });
+
+let fitMemo = { ver: -1, S: null };
+/**
+ * Sites of the fittings of the whole document (cached by the document version): Map pipe id → { jobs (what the pipe is part of),
+ * endJob [job|null, job|null], own (the jobs the pipe draws and counts) }. A job: { kind, m (record), owner, P (the point), xf
+ * (the map of the model), sleeves: [{ m, P, dir }], trims: [{ id, i, t }], cuts: [{ id, P, a, c }], rows }.
+ */
+function fitSites() {
+  if (fitMemo.S && fitMemo.ver === documentState.docVer) return fitMemo.S;
+  const S_ = new Map();
+  const site = id => {
+    if (!S_.has(id)) S_.set(id, { jobs: [], endJob: [null, null], own: [], turn: {} });
+    return S_.get(id);
+  };
+  const list = S.ents.filter(e => e.type === 'pipe' && visible(e) && fitEligible(e));
+  fitMemo = { ver: documentState.docVer, S: S_ };
+  // free ends: not at a fixture port
+  const ends = [];
+  const portEnds = [];
+  for (const e of list) {
+    const g = (PSYS[e.sys] || {}).g;
+    for (const en0 of fitEnds(e)) {
+      // the plan is not enough: a vertical pipe has both ends over the port, the fitting stands at the end at its height; a pipe that comes to the port
+      // in the plan at another height is drawn with a vertical piece up to the port (the fitting stands at its top, fitLiftEnd)
+      const site_ = fitPortSite(en0, portAt(fitPlanPt(e, en0.i, en0.p[2]), 30, g));
+      en0.g = g;
+      if (site_) {
+        site_.en.g = g;
+        portEnds.push(site_);
+      } else ends.push(en0);
+    }
+  }
+  const add = job => {
+    job.owner = job.owner || job.trims[0].id;
+    site(job.owner).own.push(job);
+    const ids = new Set([...job.trims.map(t => t.id), ...job.cuts.map(c => c.id), job.owner]);
+    for (const id of ids) site(id).jobs.push(job);
+    for (const t of job.trims) site(t.id).endJob[t.i === 0 ? 0 : 1] = job;
+    if (job.turnI != null) site(job.owner).turn[job.turnI] = job;
+  };
+  const sleeveFor = (e, P, dir, stop) => {
+    const m = fitSleeve(e.mat, e.d);
+    return m ? { m, P: fvAdd(P, dir, stop), dir } : null;
+  };
+  // --- junctions of two or three pipe ends
+  const used = new Set();
+  for (const a of ends) {
+    if (used.has(a)) continue;
+    const grp = [a];
+    for (const b of ends)
+      if (
+        b !== a &&
+        !used.has(b) &&
+        b.e !== a.e &&
+        b.g === a.g &&
+        dist({ x: a.p[0], y: a.p[1] }, { x: b.p[0], y: b.p[1] }) < 20 &&
+        Math.abs(a.p[2] - b.p[2]) < 40
+      )
+        grp.push(b);
+    if (grp.length < 2 || grp.length > 3 || new Set(grp.map(x => x.e)).size !== grp.length) continue;
+    const P = grp.reduce((s, x) => fvAdd(s, x.p, 1 / grp.length), [0, 0, 0]);
+    let job = null;
+    if (grp.length === 2) job = fitJoint(grp[0], grp[1], P, sleeveFor);
+    else job = fitTee3(grp, P, sleeveFor);
+    if (!job) continue;
+    grp.forEach(x => used.add(x));
+    add(job);
+  }
+  // --- tees on the run of a pipe
+  for (const h of list) {
+    for (const t of pipeTeesOf(h)) {
+      const b = byId(t.branch);
+      if (!b || !fitEligible(b)) continue;
+      const en = ends
+        .filter(x => x.e === b && !used.has(x))
+        .sort((x, y) => dist({ x: x.p[0], y: x.p[1] }, t.p) - dist({ x: y.p[0], y: y.p[1] }, t.p))[0];
+      if (!en || dist({ x: en.p[0], y: en.p[1] }, t.p) > 25) continue;
+      const job = fitTeeRun(h, t, en, sleeveFor);
+      if (job) add(job);
+    }
+  }
+  // --- ends at fixture ports: wall elbow, eurocone connector
+  for (const { en, q } of portEnds) {
+    const job = fitPortEnd(en, q, sleeveFor);
+    if (job) add(job);
+  }
+  // --- 90° turns of a pipe: the elbow of the library instead of the bend (pipe property «turns», default the elbow)
+  for (const e of list) for (const job of fitTurns(e, sleeveFor)) add(job);
+  // --- 90° bends of the pipe near the floor: the clip of the bend (only where no elbow stands)
+  for (const e of list) for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) add(job);
+  return S_;
+}
+/** A job of two pipe ends at one point: coupling, reducer or elbow. */
+function fitJoint(a, b, P, sleeveFor) {
+  const ang = (Math.acos(Math.max(-1, Math.min(1, fv.dot(a.dir, b.dir)))) * 180) / Math.PI;
+  const straight = ang > 176,
+    elbow = Math.abs(ang - 90) <= 4;
+  if (!straight && !elbow) return null;
+  let m, swap;
+  if (straight) {
+    m =
+      fitFind('coupling', x => x.meta.d[0] === a.d && x.meta.d[1] === b.d) ||
+      fitFind('reducer', x => x.meta.d[0] === a.d && x.meta.d[1] === b.d);
+    swap = false;
+    if (!m) {
+      m =
+        fitFind('coupling', x => x.meta.d[0] === b.d && x.meta.d[1] === a.d) ||
+        fitFind('reducer', x => x.meta.d[0] === b.d && x.meta.d[1] === a.d);
+      swap = true;
+    }
+  } else {
+    m = a.d === b.d ? fitFind('elbow', x => x.meta.d[0] === a.d && x.meta.d[1] === b.d) : null;
+    swap = false;
+  }
+  if (!m) return null;
+  const [pa, pb] = swap ? [b, a] : [a, b];
+  const ia = fitPipePort(m, 'a'),
+    ib = fitPipePort(m, 'b');
+  const sl = [sleeveFor(pa.e, P, pa.dir, ia.stop), sleeveFor(pb.e, P, pb.dir, ib.stop)];
+  if (sl.some(x => !x)) return null;
+  const da = fitPort(m, 'a').dir,
+    db = fitPort(m, 'b').dir;
+  const xf = straight
+    ? fitXf(P, m.meta.c, da, fitSideM(da), pa.dir, fitSide(pa.dir))
+    : fitXf(P, m.meta.c, da, db, pa.dir, pb.dir);
+  return {
+    kind: straight ? 'joint' : 'elbow',
+    m,
+    P,
+    xf,
+    sleeves: sl,
+    trims: [pa, pb].map((x, k) => ({ id: x.e.id, i: x.i, t: [ia, ib][k].stop - fv.dot(fv.sub(x.p, P), x.dir) })),
+    cuts: [],
+    rows: [fitRow(m), ...sl.map(s => fitRow(s.m))]
+  };
+}
+/** A job of three pipe ends at one point: a tee (two collinear ends and a branch at 90°). */
+function fitTee3(grp, P, sleeveFor) {
+  for (let i = 0; i < 3; i++)
+    for (let j = i + 1; j < 3; j++) {
+      const k = 3 - i - j,
+        r1 = grp[i],
+        r2 = grp[j],
+        br = grp[k];
+      if (fv.dot(r1.dir, r2.dir) > -Math.cos((4 * Math.PI) / 180)) continue;
+      if (Math.abs(fv.dot(br.dir, r1.dir)) > 0.07) continue;
+      const pick = (x, y) => fitFind('tee', m => m.meta.d[0] === x.d && m.meta.d[2] === y.d && m.meta.d[1] === br.d);
+      const swap = !pick(r1, r2);
+      const [ra, rc] = swap ? [r2, r1] : [r1, r2];
+      const m = pick(ra, rc);
+      if (!m) continue;
+      return fitTeeJob(
+        m,
+        P,
+        ra,
+        rc,
+        br,
+        sleeveFor,
+        [ra, rc, br].map(x => ({ id: x.e.id, i: x.i, en: x })),
+        []
+      );
+    }
+  return null;
+}
+/** The tee job for given ends (run a, run c, branch) and what to trim / cut. */
+function fitTeeJob(m, P, ra, rc, br, sleeveFor, trims, cuts, owner) {
+  const st = id => fitPipePort(m, id).stop;
+  const sl = [
+    sleeveFor(ra.e, P, ra.dir, st('a')),
+    sleeveFor(br.e, P, br.dir, st('b')),
+    sleeveFor(rc.e, P, rc.dir, st('c'))
+  ];
+  if (sl.some(x => !x)) return null;
+  const xf = fitXf(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, ra.dir, br.dir);
+  const stopOf = { [ra.e.id + ':' + ra.i]: st('a'), [rc.e.id + ':' + rc.i]: st('c'), [br.e.id + ':' + br.i]: st('b') };
+  return {
+    kind: 'tee',
+    m,
+    P,
+    xf,
+    sleeves: sl,
+    owner,
+    trims: trims
+      .filter(t => t.en)
+      .map(t => ({ id: t.id, i: t.i, t: stopOf[t.id + ':' + t.i] - fv.dot(fv.sub(t.en.p, P), t.en.dir) })),
+    cuts,
+    rows: [fitRow(m), ...sl.map(s => fitRow(s.m))]
+  };
+}
+/** A tee on the run of the pipe h where the pipe b ends (t — the tee of the network). */
+function fitTeeRun(h, t, bEnd, sleeveFor) {
+  if (!bEnd) return null;
+  const zs = pipeZ(h),
+    a = h.pts[t.i],
+    c = h.pts[t.i + 1];
+  const L = dist(a, c) || 1,
+    f = dist(a, t.p) / L;
+  const z = zs[t.i] + (zs[t.i + 1] - zs[t.i]) * f;
+  const P = [t.p.x, t.p.y, z];
+  if (Math.abs(bEnd.p[2] - z) > 12) return null;
+  const u = fvN([c.x - a.x, c.y - a.y, zs[t.i + 1] - zs[t.i]]);
+  const bd = bEnd.dir;
+  if (Math.abs(fv.dot(u, bd)) > 0.07) return null;
+  const m = fitFind('tee', x => x.meta.d[0] === h.d && x.meta.d[2] === h.d && x.meta.d[1] === bEnd.d);
+  if (!m) return null;
+  const ra = { e: h, i: -1, d: h.d, dir: [-u[0], -u[1], -u[2]], p: P },
+    rc = { e: h, i: -2, d: h.d, dir: u, p: P };
+  const br = { e: bEnd.e, i: bEnd.i, d: bEnd.d, dir: bd, p: bEnd.p };
+  const job = fitTeeJob(
+    m,
+    P,
+    ra,
+    rc,
+    br,
+    sleeveFor,
+    [{ id: bEnd.e.id, i: bEnd.i, en: bEnd }],
+    [{ id: h.id, P, a: fitPipePort(m, 'a').stop, c: fitPipePort(m, 'c').stop }],
+    h.id
+  );
+  if (job) {
+    job.owner = h.id;
+    job.trims = job.trims.filter(x => x.id === bEnd.e.id);
+  }
+  return job;
+}
+/** A pipe end at a port of a fixture: the wall elbow (wall port) or the eurocone connector (manifold). */
+function fitPortEnd(en, q, sleeveFor) {
+  const f = q.fix;
+  if (!f) return null;
+  const K = FIXK[f.kind] || {};
+  const P = en.p;
+  if (f.kind === 'manifold') {
+    const m = fitFind('euro', x => x.meta.d[0] === en.d && !x.meta.nickel);
+    if (!m) return null;
+    const sl = sleeveFor(en.e, P, en.dir, 0);
+    if (!sl) return null;
+    const a = fitPort(m, 'a').dir;
+    return {
+      kind: 'euro',
+      m,
+      P,
+      xf: fitXf(P, m.meta.c, a, fitSideM(a), en.dir, fitSide(en.dir)),
+      sleeves: [sl],
+      trims: [{ id: en.e.id, i: en.i, t: 0 }],
+      cuts: [],
+      rows: [fitRow(m), fitRow(sl.m)]
+    };
+  }
+  // a port with its own direction (K.ports: dir — the way a pipe leaves the port, away from the fixture): the pipe that comes at 90° to it gets a threaded elbow
+  const qd = q.dir && !K.fitOwn ? fitPortDir(f, q.dir) : null;
+  if (qd) return fitPortElbow(en, q, qd, sleeveFor);
+  if (K.src || !f.host) return null;
+  const w = byId(f.host);
+  if (!w || !w.th || !w.a) return null; // the host of a wall fixture is a wall (it has thickness and an axis)
+  const wi = wallInfo(w);
+  const off = dot(sub({ x: P[0], y: P[1] }, w.a), wi.n);
+  // a riser that goes inside the wall: the elbow and its sleeve stand where the pipe ends in the wall (pipe-inwall.js)
+  const run = pwRuns(en.e).find(x => x.i === en.i && x.inWall);
+  const Pw = run
+    ? [P[0] + run.host.n.x * (run.ax + run.host.off), P[1] + run.host.n.y * (run.ax + run.host.off), P[2]]
+    : P;
+  if (Math.abs(off) < w.th / 2 - 5 || Math.abs(off) > w.th / 2 + 40) return null;
+  const room = [wi.n.x * Math.sign(off), wi.n.y * Math.sign(off), 0];
+  if (Math.abs(fv.dot(en.dir, room)) > 0.2) return null;
+  // a module that draws its own elbows (K.fitOwn): the pipe only gets its sleeve, and only when it comes from below
+  const own = !!K.fitOwn;
+  if (own && ((en.d !== 16 && en.d !== 20) || en.dir[2] > -0.95)) return null;
+  const thr = own || !/¾/.test(q.n || '') ? '1/2' : '3/4';
+  const m =
+    fitFind('walle', x => x.meta.d[0] === en.d && x.meta.thr === thr) || fitFind('walle', x => x.meta.d[0] === en.d);
+  if (!m) return null;
+  const ia = fitPipePort(m, 'a');
+  const sl = sleeveFor(en.e, Pw, en.dir, ia.stop);
+  if (!sl) return null;
+  return {
+    kind: own ? 'wallown' : 'wall',
+    m,
+    P: Pw,
+    xf: fitXf(Pw, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, room),
+    sleeves: [sl],
+    trims: [{ id: en.e.id, i: en.i, t: ia.stop }],
+    cuts: [],
+    rows: own ? [fitRow(sl.m)] : [fitRow(m), fitRow(sl.m)]
+  };
+}
+/** World unit vector of the local direction dir ([dx, dy, dz] in the frame of the fixture f; the plan part is turned like the points of the fixture). */
+function fitPortDir(f, dir) {
+  const o = LP(f, 0, 0),
+    t = LP(f, dir[0], dir[1]);
+  return fvN([t.x - o.x, t.y - o.y, dir[2] || 0]);
+}
+/** The 3D point of the end of the pipe where the riser runs in the wall (pwRuns: the end is shifted into the wall by the depth of the axis), else the end itself. */
+function fitInWallEnd(en) {
+  const r = pwRuns(en.e).find(x => x.inWall && x.i === en.i);
+  if (!r) return en.p;
+  const k = r.ax + r.host.off;
+  return [en.p[0] + r.host.n.x * k, en.p[1] + r.host.n.y * k, en.p[2]];
+}
+/**
+ * A pipe end at a port of a fixture whose direction differs by ~90° from the direction of the pipe (the inlet of a cistern at the side, a pipe from below):
+ * the TECE wall elbow with the thread ½″ / ¾″ stands on the end, its thread looks at the fixture, the pipe is cut at the stop; the press sleeve and the
+ * elbow are counted by the pipe. A straight approach (the pipe goes the way the port looks) and other angles give no elbow.
+ */
+function fitPortElbow(en, q, qd, sleeveFor) {
+  if (Math.abs(fv.dot(en.dir, qd)) > 0.2) return null;
+  const thr = q.thr || (/¾/.test(q.n || '') ? '3/4' : '1/2');
+  // the wall elbow (with the lugs) only where the port is on a wall (a riser to it runs in / along the wall); a port of a cistern, a boiler, a module in the room gets the threaded elbow with
+  // a female thread (elbowf 768016 / 768020 / 768025: the inlets are male threads), without fixing
+  const onWall = pwRuns(en.e).some(r => r.i === en.i);
+  const pick = k =>
+    fitFind(k, x => x.meta.d[0] === en.d && x.meta.thr === thr) || fitFind(k, x => x.meta.d[0] === en.d);
+  const m = (onWall ? pick('walle') : pick('elbowf') || pick('walle')) || pick('walle');
+  if (!m) return null;
+  const ia = fitPipePort(m, 'a');
+  // a riser in the wall (pipe-inwall.js) ends inside the wall: the elbow stands at the real end of the pipe, its thread (the end piece to the port) looks at the fixture
+  const P = fitInWallEnd(en);
+  const sl = sleeveFor(en.e, P, en.dir, ia.stop);
+  if (!sl) return null;
+  const toFix = [-qd[0], -qd[1], -qd[2]];
+  return {
+    kind: m.meta.fit === 'walle' ? 'wall' : 'thrd',
+    m,
+    P,
+    xf: fitXf(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, toFix),
+    sleeves: [sl],
+    trims: [{ id: en.e.id, i: en.i, t: ia.stop }],
+    cuts: [],
+    rows: [fitRow(m), fitRow(sl.m)]
+  };
+}
+/**
+ * A pipe that has no TECE fittings (PPR, a steel pipe, Ø32 …) and comes at 90° to the direction of a fixture port: { P (the end), toFix (unit vector to the fixture), thr ('1/2' / '3/4'), d }
+ * or null. The generator draws a parametric PPR elbow with the inner thread there, the specification names it.
+ */
+function fitPortStub(e, i) {
+  if (fitEligible(e) || pkind(e) !== 'water' || !e.pts || e.pts.length < 2) return null;
+  const k = i === 0 ? 0 : 1;
+  let en = fitEnds(e)[k];
+  const q = portAt(fitPlanPt(e, en.i, en.p[2]), 30, (PSYS[e.sys] || {}).g);
+  if (!q || !q.fix || !q.dir) return null;
+  const st = fitPortSite(en, q);
+  if (!st) return null;
+  en = st.en;
+  const K = FIXK[q.fix.kind] || {};
+  if (K.fitOwn || K.src || q.fix.kind === 'manifold') return null;
+  const qd = fitPortDir(q.fix, q.dir);
+  if (Math.abs(fv.dot(en.dir, qd)) > 0.2) return null;
+  return {
+    P: fitInWallEnd(en),
+    toFix: [-qd[0], -qd[1], -qd[2]],
+    thr: q.thr || (/¾/.test(q.n || '') ? '3/4' : '1/2'),
+    d: e.d
+  };
+}
+/**
+ * Remarks about the ends of a pipe at the cistern inlet of an installation (the port with a direction, kind wcinst) that got no angle fitting: [{ msg, p }].
+ * The pipe goes along the inlet (straight) or at a slant, or the library has no wall elbow for the size; a pipe that only stands under the inlet in the plan is lifted
+ * to it (fitLiftEnd) and gets the elbow, so there is no remark.
+ */
+function fitPortIssues(e) {
+  const out = [];
+  if (!e.pts || e.pts.length < 2 || pkind(e) !== 'water') return out;
+  const g = (PSYS[e.sys] || {}).g;
+  for (const en0 of fitEnds(e)) {
+    const q = portAt(fitPlanPt(e, en0.i, en0.p[2]), 30, g);
+    if (!q || !q.fix || q.fix.kind !== 'wcinst' || !q.dir) continue;
+    const st = fitPortSite(en0, q);
+    if (!st) continue;
+    const dot_ = fv.dot(st.en.dir, fitPortDir(q.fix, q.dir));
+    const has = fitEligible(e) ? !!fitEndJob(e, en0.i) : !!fitPortStub(e, en0.i === 0 ? 0 : 1);
+    if (has) continue;
+    let why = '';
+    if (Math.abs(dot_) > 0.94)
+      why = 'труба идёт вдоль входа (прямо) — подведите её к входу под 90° (снизу или сбоку), и встанет угловой фитинг';
+    else if (Math.abs(dot_) > 0.2)
+      why = `труба подходит к входу под углом ${Math.round((Math.acos(Math.min(1, Math.abs(dot_))) * 180) / Math.PI)}°, а не под 90°`;
+    else if (fitEligible(e) && (fitIndex().walle || []).length + (fitIndex().elbowf || []).length)
+      why = `в библиотеке нет уголка TECE для Ø${e.d} (${e.mat}) — возьмите Ø16–25 или PPR с угольником`;
+    if (why) out.push({ msg: `Подвод к бачку без углового фитинга — ${why}.`, p: e.pts[en0.i] });
+  }
+  return out;
+}
+/** Part of the 3D key of a pipe: the PPR elbows at its ends (see fitPortStub). */
+const fitStubKey = e =>
+  [0, 1].map(i => {
+    const s = fitPortStub(e, i);
+    return s ? [s.thr, ...s.P.map(Math.round)] : 0;
+  });
+/**
+ * The elbows at the 90° turns inside a pipe (any plane): TECE 767016 / 020 / 025 with a press sleeve at both ends; the pipe is cut
+ * at the stops (a cut of the path at the corner). Off when the pipe has turns === 'bend' (the bend and the clips stay), and at a
+ * turn whose legs are too short for the stops (it stays a bend). Jobs carry turnI (the vertex number).
+ */
+function fitTurns(e, sleeveFor) {
+  const out = [];
+  if (e.turns === 'bend') return out;
+  const plan = e.turns === 'auto' ? bendPlan(e) : null; // «auto»: an elbow only where the bend plan puts one
+  if (e.turns === 'auto' && !plan) return out;
+  const m = fitFind('elbow', x => x.meta.d[0] === e.d && x.meta.d[1] === e.d);
+  if (!m) return out;
+  const ia = fitPipePort(m, 'a'),
+    ib = fitPipePort(m, 'b');
+  const zs = pipeZ(e),
+    n = e.pts.length;
+  const Q = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
+  const used = new Array(n).fill(0); // length of the segment i → i+1 taken by the stops
+  for (let i = 1; i < n - 1; i++) {
+    const du = fv.sub(Q[i - 1], Q[i]),
+      dv = fv.sub(Q[i + 1], Q[i]);
+    const l1 = Math.hypot(...du),
+      l2 = Math.hypot(...dv);
+    if (l1 < 1 || l2 < 1) continue;
+    if (plan && !(plan.get(i) && plan.get(i).elbow)) continue;
+    const u = fvN(du),
+      v = fvN(dv);
+    if (Math.abs(fv.dot(u, v)) > 0.07) continue;
+    if (used[i - 1] + ia.stop > l1 - 5 || used[i] + ib.stop > l2 - 5) continue;
+    const sl = [sleeveFor(e, Q[i], u, ia.stop), sleeveFor(e, Q[i], v, ib.stop)];
+    if (sl.some(x => !x)) continue;
+    used[i - 1] += ia.stop;
+    used[i] += ib.stop;
+    out.push({
+      kind: 'elbow',
+      m,
+      P: Q[i],
+      owner: e.id,
+      turnI: i,
+      xf: fitXf(Q[i], m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, u, v),
+      sleeves: sl,
+      trims: [],
+      cuts: [{ id: e.id, P: Q[i], a: ia.stop, c: ib.stop }],
+      rows: [fitRow(m), ...sl.map(x => fitRow(x.m))]
+    });
+  }
+  return out;
+}
+/** True when the library has no elbow record for the pipe (models not available): an elbow planned there is not a defect of the route. */
+function fitNoElbowRec(e) {
+  return !fitFind('elbow', x => x.meta.d[0] === e.d && x.meta.d[1] === e.d);
+}
+/** The elbow job at the vertex i of the pipe (or null): the pipe turns there without a bend; checked against the current point q. */
+function fitTurnJob(e, i, q) {
+  if (e.turns === 'bend' || !fitEligible(e)) return null;
+  if (e.turns === 'auto') {
+    const pl = bendPlan(e),
+      pv = pl && pl.get(i);
+    if (!pv || !pv.elbow) return null;
+  }
+  const s = fitSites().get(e.id);
+  const j = s && s.turn[i];
+  return j && Math.hypot(j.P[0] - q[0], j.P[1] - q[1], j.P[2] - q[2]) < 1 ? j : null;
+}
+/** The clips of the 90° bends of a pipe on the floor: the pipe leaves the screed upward (jobs without trims); turned (vertex → job) are skipped. */
+function fitBends(e, turned) {
+  const out = [];
+  const bm = e.d === 16 || e.d === 20;
+  if (!bm) return out;
+  const m =
+    e.mat === 'PE-Xc (PEX) сшитый полиэтилен'
+      ? fitFind('fixator', x => x.meta.d[0] === e.d)
+      : e.d === 16
+        ? fitFind('guide', () => true)
+        : null;
+  if (!m) return out;
+  const zs = pipeZ(e);
+  for (let i = 1; i < e.pts.length - 1; i++) {
+    if (turned[i]) continue;
+    const Q = [e.pts[i].x, e.pts[i].y, zs[i]];
+    const A = [e.pts[i - 1].x, e.pts[i - 1].y, zs[i - 1]],
+      B = [e.pts[i + 1].x, e.pts[i + 1].y, zs[i + 1]];
+    const u = fvN(fv.sub(A, Q)),
+      v = fvN(fv.sub(B, Q)); // from the corner along both legs
+    if (Math.abs(fv.dot(u, v)) > 0.07) continue;
+    const vu = Math.abs(u[2]) > 0.95,
+      vv = Math.abs(v[2]) > 0.95;
+    if (vu === vv || Q[2] > 300 || Math.min(A[2], B[2], Q[2]) < -500) continue;
+    const pl = e.turns === 'auto' ? bendPlan(e) : null,
+      pv = pl && pl.get(i);
+    const need = pv ? (pv.elbow ? pv.rmin : pv.R) * pv.th : plib(e).R * e.d;
+    if (Math.min(Math.hypot(...fv.sub(A, Q)), Math.hypot(...fv.sub(B, Q))) < need + 20) continue;
+    const [vert, hor] = vu ? [u, v] : [v, u];
+    const b = m.meta.bend;
+    const wA = b.aVert ? vert : hor,
+      wB = b.aVert ? hor : vert;
+    out.push({
+      kind: 'bend',
+      m,
+      P: Q,
+      owner: e.id,
+      xf: fitXf(Q, m.meta.c, b.legA, b.legB, wA, wB),
+      sleeves: [],
+      trims: [],
+      cuts: [],
+      rows: [fitRow(m)]
+    });
+  }
+  return out;
+}
+
+/** The job of the site that starts at the pipe end i (or null): the pipe does not count the generic fitting there. */
+function fitEndJob(e, i) {
+  if (!fitEligible(e)) return null;
+  const s = fitSites().get(e.id);
+  return s ? s.endJob[i === 0 ? 0 : 1] : null;
+}
+/** Specification rows { key, name } of the jobs that the pipe owns (every fitting is counted once, by its owner). */
+function fitOwnedRows(e) {
+  if (!fitEligible(e)) return [];
+  const s = fitSites().get(e.id);
+  return s ? s.own.flatMap(j => j.rows) : [];
+}
+/** Number of the jobs on the pipe and their loaded states: part of the 3D key of the pipe. */
+function fitKey(e) {
+  if (!fitEligible(e)) return null;
+  const s = fitSites().get(e.id);
+  return s ? s.jobs.map(j => [j.m.id, fitReady(j), Math.round(j.P[0]), Math.round(j.P[1]), Math.round(j.P[2])]) : null;
+}
+/** All models of the job are loaded (the request of loading is started for the missing ones). */
+function fitReady(j) {
+  let ok = true;
+  for (const id of [j.m.id, ...j.sleeves.map(s => s.m.id)]) if (!libModel(id)) ok = false;
+  return ok;
+}
+/** Names of the models that a pipe of the site uses (for tests and the card). */
+function fitModelsOf(e) {
+  const s = fitEligible(e) && fitSites().get(e.id);
+  return s ? s.jobs.map(j => j.m.id) : [];
+}
+/** Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines. */
+function fitCutPath(pts, t0, t1, cuts) {
+  const Ls = [0];
+  for (let i = 1; i < pts.length; i++) Ls.push(Ls[i - 1] + Math.hypot(...fv.sub(pts[i], pts[i - 1])));
+  const L = Ls[Ls.length - 1];
+  const at = s => {
+    s = Math.max(0, Math.min(L, s));
+    let i = 1;
+    while (i < pts.length - 1 && Ls[i] < s) i++;
+    const f = (s - Ls[i - 1]) / (Ls[i] - Ls[i - 1] || 1);
+    return fvAdd(pts[i - 1], fv.sub(pts[i], pts[i - 1]), f);
+  };
+  const gaps = cuts
+    .map(c => {
+      let best = Infinity,
+        s = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const d = fv.sub(pts[i], pts[i - 1]),
+          l2 = fv.dot(d, d) || 1;
+        const t = Math.max(0, Math.min(1, fv.dot(fv.sub(c.P, pts[i - 1]), d) / l2));
+        const q = fvAdd(pts[i - 1], d, t),
+          dd = Math.hypot(...fv.sub(q, c.P));
+        if (dd < best) {
+          best = dd;
+          s = Ls[i - 1] + t * Math.sqrt(l2);
+        }
+      }
+      return [s - c.a, s + c.c];
+    })
+    .sort((a, b) => a[0] - b[0]);
+  const keep = [];
+  let cur = Math.max(0, t0);
+  const end = L - Math.max(0, t1);
+  for (const [g0, g1] of gaps) {
+    if (g0 - cur > 0.5) keep.push([cur, Math.min(g0, end)]);
+    cur = Math.max(cur, g1);
+  }
+  if (end - cur > 0.5) keep.push([cur, end]);
+  return keep
+    .filter(([a, b]) => b - a > 0.5)
+    .map(([a, b]) => [at(a), ...pts.filter((p, i) => Ls[i] > a + 0.01 && Ls[i] < b - 0.01), at(b)]);
+}
+/**
+ * Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when
+ * the tee of the network is made by a model) }. Jobs whose files are not loaded are left out together with their trims.
+ */
+function fitPlan(e, pts) {
+  const none = { paths: [pts], put: () => {}, tee: () => false };
+  if (!fitEligible(e)) return none;
+  const s = fitSites().get(e.id);
+  if (!s || !s.jobs.length) return none;
+  const jobs = s.jobs.filter(fitReady);
+  if (!jobs.length) return none;
+  let t0 = 0,
+    t1 = 0;
+  const cuts = [];
+  for (const j of jobs) {
+    for (const t of j.trims) if (t.id === e.id) t.i === 0 ? (t0 = Math.max(t0, t.t)) : (t1 = Math.max(t1, t.t));
+    for (const c of j.cuts) if (c.id === e.id) cuts.push(c);
+  }
+  const paths = fitCutPath(pts, t0, t1, cuts);
+  return {
+    paths,
+    tee: t =>
+      jobs.some(
+        j => j.kind === 'tee' && j.owner === e.id && j.cuts.some(c => dist({ x: c.P[0], y: c.P[1] }, t.p) < 25)
+      ),
+    put(mb) {
+      for (const j of jobs) {
+        if (j.owner !== e.id) continue;
+        if (j.kind !== 'wallown') libModelPut(mb, libModel(j.m.id), ['body'], j.xf);
+        for (const sl of j.sleeves) {
+          const m = libModel(sl.m.id);
+          if (m) libModelPut(mb, m, ['body'], fitXf(sl.P, [0, 0, 0], [0, 0, 1], [1, 0, 0], sl.dir, fitSide(sl.dir)));
+        }
+      }
+    }
+  };
+}
+/** Wall elbow of a module with two outlets (TECEprofil module): the mounting plate and the elbows, true when drawn. */
+function fitModuleOutlets(mb, xs, y, z) {
+  const me = fitFind('walle', x => x.meta.d[0] === 16 && x.meta.thr === '1/2'),
+    mp = fitFind('plate2', () => true);
+  if (!me || !mp) return false;
+  const E = libModel(me.id),
+    Pl = libModel(mp.id);
+  if (!E || !Pl) return false;
+  libModelPut(mb, Pl, ['body'], (a, b, c) => [a, b + y - 15, c + z - 20]);
+  for (const x of xs)
+    libModelPut(
+      mb,
+      E,
+      ['body'],
+      fitXf([x, y, z], me.meta.c, fitPort(me, 'a').dir, fitPort(me, 'b').dir, [0, 0, -1], [0, 1, 0])
+    );
+  return true;
+}
+/** Specification rows [key, name, q, u] of the module outlets (one plate, two elbows). */
+function fitModuleRows() {
+  const me = fitFind('walle', x => x.meta.d[0] === 16 && x.meta.thr === '1/2'),
+    mp = fitFind('plate2', () => true);
+  if (!me || !mp) return [];
+  return [
+    [fitRow(mp).key, fitRow(mp).name, 1, 'шт'],
+    [fitRow(me).key, fitRow(me).name, 2, 'шт']
+  ];
+}
+/** Readiness of the models of the module outlets (part of the 3D key of the module). */
+const fitModuleKey = () =>
+  [fitFind('walle', x => x.meta.d[0] === 16 && x.meta.thr === '1/2'), fitFind('plate2', () => true)].map(
+    m => !!m && !!libModel(m.id)
+  );
+/** The record of the connector at the top of a floor water outlet: 'f' female thread, 'm' nipple, 'n' union nut (or null). */
+function fitTopRec(dw, top) {
+  const kind = { f: 'thrf', m: 'thrm', n: 'nut' }[top] || 'thrf';
+  const thr = kind === 'nut' && dw === 20 ? '3/4' : '1/2';
+  return fitFind(kind, x => x.meta.d[0] === dw && x.meta.thr === thr);
+}
+/**
+ * The top of a floor water outlet (the pipe in the screed goes up to z): the straight TECE connector with the thread, standing on the
+ * pipe with its press sleeve; mb.fixTop of a floor outlet calls it. Returns true when the models are loaded and drawn.
+ */
+function fitFloorTop(mb, x, zTop, dw, top) {
+  const m = fitTopRec(dw, top),
+    sm = fitSleeve('PE-Xc (PEX) сшитый полиэтилен', dw);
+  if (!m || !sm) return false;
+  const M = libModel(m.id),
+    SM = libModel(sm.id);
+  if (!M || !SM) return false;
+  const a = fitPort(m, 'a').dir,
+    len = m.bbox[3] - m.meta.c[0];
+  const P = [x, 0, zTop - len];
+  libModelPut(mb, M, ['body'], fitXf(P, m.meta.c, a, fitSideM(a), [0, 0, -1], [1, 0, 0]));
+  libModelPut(mb, SM, ['body'], fitXf(P, [0, 0, 0], [0, 0, 1], [1, 0, 0], [0, 0, -1], [1, 0, 0]));
+  return true;
+}
+/** Specification rows of the top connectors of a floor outlet: [key, name, q, u] for count legs of diameter dw. */
+function fitFloorRows(dw, top, count) {
+  const m = fitTopRec(dw, top),
+    sm = fitSleeve('PE-Xc (PEX) сшитый полиэтилен', dw);
+  if (!m || !sm) return null;
+  return [
+    [fitRow(m).key, fitRow(m).name, count, 'шт'],
+    [fitRow(sm).key, fitRow(sm).name, count, 'шт']
+  ];
+}
+/** Readiness of the models of the floor outlet top (part of the 3D key). */
+const fitFloorKey = (dw, top) => {
+  const m = fitTopRec(dw, top),
+    sm = fitSleeve('PE-Xc (PEX) сшитый полиэтилен', dw);
+  return [!!m && !!libModel(m.id), !!sm && !!libModel(sm.id)];
+};
+/** Specification rows of a fixture where the TECE connectors of the library replace the generic ones (floor outlets); rows unchanged otherwise. */
+function fitFixRows(e, rows) {
+  if (e.kind !== 'floorout') return rows;
+  const c = e.cfg || {},
+    dw = +c.dw || 16,
+    n = (c.hvs !== false ? 1 : 0) + (c.gvs !== false ? 1 : 0);
+  const add = n ? fitFloorRows(dw, c.top || 'f', n) : null;
+  return add ? [...rows.filter(r => !/^flw/.test(r[0])), ...add] : rows;
+}
+/** Part of the 3D key of a fixture: the loaded state of its library connectors. */
+function fitFixKey(e) {
+  if (e.kind !== 'floorout') return 0;
+  const c = e.cfg || {};
+  return fitFloorKey(+c.dw || 16, c.top || 'f');
+}
+
