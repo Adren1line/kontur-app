@@ -155,14 +155,30 @@ export function defaultProfiles() {
     ...trimProfiles()
   ];
 }
+/** Read-only profile libraries of manufacturers (not stored in the document): id → profile. Filled by the owners of the data (finishes registers Evroplast). */
+const PROF_LIB = new Map();
+/** Registers a library of read-only profiles ({id, kind, name, pts, an, group, …}); a profile id may then be used as `prof` of an element. */
+export function profLibAdd(list) {
+  for (const p of list) PROF_LIB.set(p.id, p);
+}
+/** All profiles of the manufacturer libraries (of one kind when given). */
+const profLibAll = kind => [...PROF_LIB.values()].filter(p => !kind || p.kind === kind);
+/** The library profile with this id, or undefined. */
+export const profLibGet = id => PROF_LIB.get(id);
+/** The profile of a kind by id: the document's own, then a manufacturer library, then the first of the kind. */
 export function getProf(id, kind) {
   return (
     S.profiles.find(p => p.id === id && p.kind === kind) ||
+    (PROF_LIB.get(id) && PROF_LIB.get(id).kind === kind ? PROF_LIB.get(id) : 0) ||
     S.profiles.find(p => p.kind === kind) ||
     defaultProfiles().find(p => p.kind === kind)
   );
 }
-export const profOpts = kind => S.profiles.filter(p => p.kind === kind).map(p => [p.id, p.name]);
+/** Options [id, name, group?] of the profiles of a kind: the document's, then the library ones (with the group name as the third item). */
+export const profOpts = kind => [
+  ...S.profiles.filter(p => p.kind === kind).map(p => [p.id, p.name]),
+  ...profLibAll(kind).map(p => [p.id, p.name, p.group])
+];
 export const profReady = p => PK[p.kind].an.every(([k]) => p.an && p.an[k]);
 
 docDefaults.profiles = defaultProfiles;

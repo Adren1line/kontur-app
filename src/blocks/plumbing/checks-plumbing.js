@@ -30,6 +30,7 @@ import { VMAX, pipeHyd, sewerChecks } from './pipe-network.js';
 import { PSYS, SEW_MIN, decompose, pipeEnds, pipeModules, pkind, portsOf } from './pipes.js';
 import { instGeo } from './sanitary-lib.js';
 import { pipeFloorHits } from './sewer-gen.js';
+import { vtGeo, vtOf } from './viega-traps.js';
 import { woutFeeds } from './water-outlet.js';
 
 /* the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) */
@@ -298,6 +299,27 @@ checkRule('fix-wm-access', {
         e,
         'warn',
         `Шланг не дотягивается — ${Math.round(h.dist - h.len)} мм (до точки ${Math.round(h.dist)} мм, шланг ${h.len} мм): ${h.n}.`,
+        e.p
+      );
+  }
+});
+/**
+ * The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must be as thick; with another
+ * thickness the sleeve does not fit (a bare wall gives 0 mm).
+ */
+checkRule('fix-vtrap', {
+  order: 47,
+  sweep: 'ents',
+  types: ['fix'],
+  visible: true,
+  each(e, { add: add_ }) {
+    if (e.kind !== 'vtrap' || !e.cfg || vtOf(e).mount !== 'in') return;
+    const g = vtGeo(e);
+    if (!g.ok)
+      add_(
+        e,
+        'warn',
+        `Толщина облицовки ${Math.round(g.fin)} мм вне 20–60 мм для сифона Viega ${vtOf(e).art}: гильзу не подобрать — измените облицовку или модель сифона.`,
         e.p
       );
   }

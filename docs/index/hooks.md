@@ -48,7 +48,7 @@
 | Ключ | Функция | Регистрация | Блок |
 |---|---|---|---|
 | `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:145) | src/blocks/routing/engineering-data.js:304 | routing |
-| `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:168 | building |
+| `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:184 | building |
 | `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:158) | src/blocks/routing/engineering-data.js:305 | routing |
 | `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:216) | src/blocks/building/walls/wall-types.js:405 | building |
 
@@ -88,7 +88,7 @@
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
 | `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:183 | shell | shell 2 |
 | `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1284) | src/blocks/furniture/furniture-drawings.js:1335 | furniture | building 1 |
-| `uiHooks.openProfiles` | openProfiles (src/ui/profiles-dialog.js:191) | src/ui/profiles-dialog.js:539 | shell | building 1 |
+| `uiHooks.openProfiles` | openProfiles (src/ui/profiles-dialog.js:192) | src/ui/profiles-dialog.js:589 | shell | building 1 |
 | `uiHooks.phaseBind` | (встроена) | src/blocks/drafting/phases.js:166 | drafting | shell 1 |
 | `uiHooks.phaseBtn` | v3PhaseBtn (src/blocks/drafting/phases.js:200) | src/blocks/drafting/phases.js:220 | drafting | drafting 1 |
 | `uiHooks.phaseCol3` | (встроена) | src/blocks/drafting/phases.js:224 | drafting | views 1 |
@@ -134,13 +134,13 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 10 | (встроена) | src/blocks/building/walls/wall-types.js:407 | building |
-| 20 | (встроена) | src/blocks/finishes/moldings.js:917 | finishes |
+| 20 | (встроена) | src/blocks/finishes/moldings.js:919 | finishes |
 | 30 | (встроена) | src/blocks/building/openings/doors.js:397 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 40 | (встроена) | src/app/migrate.js:25 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:626 | electrical |
 | 50 | (встроена) | src/blocks/hvac/air-calc.js:1154 | hvac |
-| 55 | (встроена) | src/blocks/plumbing/pipes.js:87 | plumbing |
+| 55 | (встроена) | src/blocks/plumbing/pipes.js:88 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:675 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
@@ -203,18 +203,19 @@
 | 10 | `finish-zones` |  | src/blocks/finishes/checks-finishes.js:18 | finishes |
 | 20 | `wall-niches` |  | src/blocks/building/checks-building.js:49 | building |
 | 30 | `dev-box` |  | src/blocks/electrical/checks-electrical.js:34 | electrical |
-| 32 | `dev-socket-bath` |  | src/blocks/plumbing/checks-plumbing.js:36 | plumbing |
+| 32 | `dev-socket-bath` |  | src/blocks/plumbing/checks-plumbing.js:37 | plumbing |
 | 34 | `dev-beam` |  | src/blocks/electrical/checks-electrical.js:71 | electrical |
 | 36 | `wire-bearing-wall` |  | src/blocks/electrical/checks-electrical.js:84 | electrical |
 | 38 | `door-window` |  | src/blocks/building/checks-building.js:86 | building |
 | 39 | `openings-overlap` |  | src/blocks/building/checks-building.js:107 | building |
-| 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:63 | plumbing |
-| 42 | `pipe` |  | src/blocks/plumbing/checks-plumbing.js:113 | plumbing |
-| 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:189 | plumbing |
-| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:309 | plumbing |
+| 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:64 | plumbing |
+| 42 | `pipe` |  | src/blocks/plumbing/checks-plumbing.js:114 | plumbing |
+| 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:190 | plumbing |
+| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:331 | plumbing |
 | 46 | `fix-socket` |  | src/blocks/electrical/checks-electrical.js:111 | electrical |
-| 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:209 | plumbing |
-| 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:273 | plumbing |
+| 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:310 | plumbing |
+| 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:210 | plumbing |
+| 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:274 | plumbing |
 | 50 | `wall` |  | src/blocks/building/checks-building.js:148 | building |
 | 52 | `load` |  | src/blocks/building/checks-building.js:195 | building |
 | 54 | `reinf` |  | src/blocks/building/checks-building.js:212 | building |
@@ -224,8 +225,8 @@
 | 62 | `switches` |  | src/blocks/electrical/checks-electrical.js:140 | electrical |
 | 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:141 | electrical |
 | 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:142 | electrical |
-| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:305 | plumbing |
-| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:306 | plumbing |
+| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:327 | plumbing |
+| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:328 | plumbing |
 | 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:143 | electrical |
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:243 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
@@ -273,11 +274,11 @@
 | `inside` | 13 | да | point-in-element test for window/crossing selection |
 | `anno` | 10 | да | annotation (not part of the model) |
 | `k3own` | 9 | да | k3 returns the whole key (the key is JSON(k3)); otherwise the key is JSON([e, k3(e)]) |
+| `mirror` | 7 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
 | `parts3` | 7 | да | exploded / "parts" model for the object dialog and views |
 | `bind` | 6 | да | binds the controls of the panel after it was rendered (buttons, selects of its own) |
 | `hosted` | 6 | да | lives on a host element (e.host): moved/copied/deleted with it |
 | `ifc` | 6 | да | IFC export: [class, predefined type, property set] |
-| `mirror` | 6 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
 | `cut` | 5 | нет |  |
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |

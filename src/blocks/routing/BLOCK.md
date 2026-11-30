@@ -41,10 +41,10 @@ floor-outlets.js: напольные выходы — электрические
 | `defaultVent` | `src/blocks/routing/engineering-data.js` | agent (1), samples (1) |
 | `devAt` | `src/blocks/routing/engineering-data.js` | agent (1), commands (1) |
 | `devCenter` | `src/blocks/routing/engineering-data.js` | electrical (1) |
-| `devF` | `src/blocks/routing/engineering-data.js` | plumbing (4), building (2), furniture (2), hvac (2), electrical (1), shell (1), view2d (1), view3d (1) |
+| `devF` | `src/blocks/routing/engineering-data.js` | plumbing (5), building (2), furniture (2), hvac (2), electrical (1), shell (1), view2d (1), view3d (1) |
 | `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (17), hvac (9), samples (3), shell (3), agent (2), furniture (2), plumbing (2), building (1), commands (1), network (1), view2d (1), view3d (1) |
 | `devR` | `src/blocks/routing/engineering-data.js` | electrical (1), view2d (1) |
-| `devS` | `src/blocks/routing/engineering-data.js` | hvac (2), plumbing (2), building (1), shell (1), view2d (1) |
+| `devS` | `src/blocks/routing/engineering-data.js` | plumbing (3), hvac (2), building (1), shell (1), view2d (1) |
 | `DUCT_INS` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `DUCT_MATS` | `src/blocks/routing/engineering-data.js` | agent (1), commands (1), hvac (1) |
 | `ductArea` | `src/blocks/routing/engineering-data.js` | hvac (3) |
@@ -59,7 +59,7 @@ floor-outlets.js: напольные выходы — электрические
 | `flowHooks` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `GPAL` | `src/blocks/routing/engineering-data.js` | shell (1) |
 | `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (5), commands (1), hvac (1), view2d (1) |
-| `LP` | `src/blocks/routing/engineering-data.js` | hvac (7), plumbing (7), building (4), furniture (3), heating (1) |
+| `LP` | `src/blocks/routing/engineering-data.js` | plumbing (8), hvac (7), building (4), furniture (3), heating (1) |
 | `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (4), commands (1), shell (1) |
 | `methodZ` | `src/blocks/routing/engineering-data.js` | electrical (2), shell (2), commands (1) |
 | `plen` | `src/blocks/routing/engineering-data.js` | building (2), electrical (2), finishes (2), hvac (2), heating (1), plumbing (1) |

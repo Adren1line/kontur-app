@@ -8,33 +8,34 @@ Generic DOM and text helpers for property forms: HTML escaping, colour check
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 22, building 12, plumbing 11, furniture 10, views 10, electrical 9, finishes 6, hvac 6, drafting 5, io 3, network 2, agent 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
+| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 22, building 12, plumbing 11, furniture 10, views 10, electrical 9, finishes 7, hvac 6, drafting 5, io 3, network 2, agent 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
 | `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 6, shell 4, furniture 2, agent 1, building 1, electrical 1, plumbing 1) |
 | `hexOk` | 18 | э | (plumbing 3, finishes 2, shell 2, building 1, views 1) |
 
-### src/blocks/uikit/forms.js (132 строк)
+### src/blocks/uikit/forms.js (184 строк)
 
 Building blocks of property panels: rows and groups, forms bound to paths in an element, option lists
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xRows` | 17 | э | def: [label, path, kind, opts] kind: n (number) s (select) b (bool) c (colour; opts — the colour shown while the value is empty) t (text) r… (electrical 5, hvac 5, building 2, furniture 2, finishes 1, heating 1, routing 1, shell 1) |
-| `xGroups` | 38 | э | (building 13, furniture 5, hvac 5, electrical 4, finishes 4, network 3, drafting 2, plumbing 2, heating 1) |
-| `getPath` | 41 | э | (plumbing 1) |
-| `xBindForm` | 45 | э | (shell 2) |
-| `setPathX` | 76 | э | (building 1, plumbing 1) |
-| `metaOf` | 86 | э | (commands 1, shell 1) |
-| `fieldLimit` | 94 | — | The largest \|value\| a number field accepts: data-max of the field, a coordinate (…x, …y) — 1e7 mm, any other field — 1e6 |
-| `initFormGuard` | 101 | э | Wires the page: a number field refuses NaN, Infinity and values beyond its limit (the old value comes back, a message is shown); the handle… (shell 1) |
-| `grpOpts` | 120 | э | (electrical 2) |
-| `sysOpts` | 121 | э | (electrical 1, hvac 1) |
-| `openGroups` | 122 | э | (building 3, shell 2) |
-| `cS` | 123 | э | (building 1) |
-| `cN` | 125 | э | (building 1) |
-| `cB` | 127 | э | (building 1) |
-| `cC` | 128 | э | (building 1) |
-| `cGrp` | 130 | э | (building 2, electrical 2, routing 1, shell 1) |
-| `cR` | 132 | э | (building 9, electrical 6, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, heating 1, routing 1, shell 1) |
+| `xRows` | 17 | э | def: [label, path, kind, opts] kind: n (number) s (select; an option may carry a group as its third item) sf (select with a search field) b… (electrical 5, hvac 5, building 2, furniture 2, finishes 1, heating 1, routing 1, shell 1) |
+| `xGroups` | 66 | э | (building 13, furniture 5, hvac 5, electrical 4, finishes 4, network 3, drafting 2, plumbing 2, heating 1) |
+| `getPath` | 69 | э | (plumbing 1) |
+| `bindSearch` | 74 | — | Wires the search fields (kind «sf») of a form: the list under the field shows only the options that contain the text; Enter picks the only… |
+| `xBindForm` | 96 | э | (shell 2) |
+| `setPathX` | 128 | э | (building 1, plumbing 1) |
+| `metaOf` | 138 | э | (commands 1, shell 1) |
+| `fieldLimit` | 146 | — | The largest \|value\| a number field accepts: data-max of the field, a coordinate (…x, …y) — 1e7 mm, any other field — 1e6 |
+| `initFormGuard` | 153 | э | Wires the page: a number field refuses NaN, Infinity and values beyond its limit (the old value comes back, a message is shown); the handle… (shell 1) |
+| `grpOpts` | 172 | э | (electrical 2) |
+| `sysOpts` | 173 | э | (electrical 1, hvac 1) |
+| `openGroups` | 174 | э | (building 3, shell 2) |
+| `cS` | 175 | э | (building 1) |
+| `cN` | 177 | э | (building 1) |
+| `cB` | 179 | э | (building 1) |
+| `cC` | 180 | э | (building 1) |
+| `cGrp` | 182 | э | (building 2, electrical 2, routing 1, shell 1) |
+| `cR` | 184 | э | (building 9, electrical 6, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, heating 1, routing 1, shell 1) |
 
 ### src/blocks/uikit/index.js (23 строк)
 

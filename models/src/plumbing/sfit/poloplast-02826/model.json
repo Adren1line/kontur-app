@@ -1,0 +1,140 @@
+{
+  "id": "poloplast-02826",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02826",
+  "name": "Угловая крестовина 90×90×50 87,5°×90° PKEDA",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02826: Угловая крестовина 90×90×50 87,5°×90° PKEDA",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02826: Угловая крестовина 90×90×50 87,5°×90° PKEDA",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02826: Угловая крестовина 90×90×50 87,5°×90° PKEDA",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "cross",
+    "dn": {
+      "a": 90,
+      "t": 90,
+      "x": 90,
+      "y": 50
+    },
+    "hand": 1,
+    "c": [
+      0,
+      0,
+      114.75
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 90,
+        "kind": "spig",
+        "stop": 47
+      },
+      {
+        "id": "t",
+        "d": 90,
+        "kind": "sock",
+        "stop": 58.2
+      },
+      {
+        "id": "x",
+        "d": 90,
+        "kind": "sock",
+        "stop": 58.2
+      },
+      {
+        "id": "y",
+        "d": 50,
+        "kind": "sock",
+        "stop": 48.9
+      }
+    ],
+    "src": "02826 Угловая крестовина  90x90x50 87.5°x90° PKEDA POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 90,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø90, гладкий конец: в раструб трубы на 47 мм"
+    },
+    {
+      "id": "t",
+      "s": "k",
+      "d": 90,
+      "p": [
+        0,
+        0,
+        231.2
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Ø90, раструб: труба упирается на 58.2 мм"
+    },
+    {
+      "id": "x",
+      "s": "k",
+      "d": 90,
+      "p": [
+        118.61,
+        0,
+        118.69
+      ],
+      "dir": [
+        0.99905,
+        0,
+        0.04362
+      ],
+      "n": "Ø90, раструб: труба упирается на 58.2 мм"
+    },
+    {
+      "id": "y",
+      "s": "k",
+      "d": 50,
+      "p": [
+        0,
+        110.4,
+        116
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "Ø50, раструб: труба упирается на 48.9 мм"
+    }
+  ]
+}

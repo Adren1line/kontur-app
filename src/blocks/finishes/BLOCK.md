@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/finishes/index.js` (49 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (36 из 85) используются только внутри блока.
+Точка входа блока — `src/blocks/finishes/index.js` (53 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (40 из 93) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -47,6 +47,10 @@
 | `ceilJointLen` | `src/blocks/finishes/ceiling-edges.js` | building (1) |
 | `ceilShadowGaps` | `src/blocks/finishes/ceiling-edges.js` | building (1) |
 | `curtainAtWindow` | `src/blocks/finishes/curtains.js` | samples (2) |
+| `EVR_PROFILES` | `src/blocks/finishes/evroplast.js` | shell (1) |
+| `evrFind` | `src/blocks/finishes/evroplast.js` | shell (1) |
+| `evrInfoHtml` | `src/blocks/finishes/evroplast.js` | shell (1) |
+| `evrThumb` | `src/blocks/finishes/evroplast.js` | shell (1) |
 | `facePath` | `src/blocks/finishes/finish-path.js` | shell (1) |
 | `bindZones` | `src/blocks/finishes/finishing.js` | shell (1) |
 | `drawZonesPlan` | `src/blocks/finishes/finishing.js` | view2d (1) |
@@ -101,10 +105,10 @@
 | commands | 2 | 6 / 10 | ок |
 | routing | 2 | 3 / 3 | мимо depends |
 | spec | 2 | 1 / 1 | ок |
-| uikit | 2 | 9 / 26 | ок |
+| uikit | 2 | 10 / 27 | ок |
 | view2d | 2 | 6 / 13 | ок |
 | view3d | 2 | 5 / 8 | ок |
-| building | 3a | 13 / 47 | ок |
+| building | 3a | 14 / 48 | ок |
 | electrical | 3b | 2 / 2 | мимо depends, между 3b |
 | plumbing | 3b | 1 / 1 | мимо depends, между 3b |
 | shell | 4 | 2 / 2 | мимо depends, выше слоем |
@@ -134,6 +138,8 @@
 | `src/blocks/finishes/ceiling-edges.js` | 324 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
 | `src/blocks/finishes/checks-finishes.js` | 112 | Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic… |
 | `src/blocks/finishes/curtains.js` | 807 | Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,… |
+| `src/blocks/finishes/evroplast-db.js` | 20 | Сечения карнизов Европласт (100 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interior/evroplast/catalog.js… |
+| `src/blocks/finishes/evroplast.js` | 192 | Library of cornice sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored in the project — an… |
 | `src/blocks/finishes/finish-path.js` | 260 | The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face |
 | `src/blocks/finishes/finishing.js` | 1020 | Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool |
 | `src/blocks/finishes/floor-cover.js` | 1762 | Floor coverings of a floor zone (floorz.cover): materials with their standard formats, layout generator (deck with offsets, English 1/2, 1/3, classic / double… |
@@ -141,13 +147,13 @@
 | `src/blocks/finishes/layout-view.js` | 670 | «Раскладка детально» — the layout of a tiled wall zone or a floor covering on one page, the way a master reads it: the outline of the surface, the layout schem… |
 | `src/blocks/finishes/mirrors.js` | 529 | Mirror generator: shapes, frames, lighting, heating, mounting |
 | `src/blocks/finishes/molding-editor.js` | 1136 | The molding layout editor: an elevation of the wall face with its openings, where frames and lines are drawn, moved and resized by hand (snapping to each other… |
-| `src/blocks/finishes/moldings.js` | 919 | Wall moldings: a profile is swept along a geometry drawn on the face of a wall |
+| `src/blocks/finishes/moldings.js` | 921 | Wall moldings: a profile is swept along a geometry drawn on the face of a wall |
 | `src/blocks/finishes/profiles-api.js` | 16 | Writes into the key S.profiles that the block `finishes` owns, as functions: other blocks call these instead of assigning S.profiles themselves |
 | `src/blocks/finishes/spec-finishes.js` | 42 | Specification section of the finishes block: the table «Отделка стен» — the surface finishes of the wall faces (paint, plaster, tiles …) and the finishing zone… |
 | `src/blocks/finishes/tiles.js` | 427 | Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue |
-| `src/blocks/finishes/trims.js` | 796 | Transition elements: plinths, shadow gaps, cornices |
+| `src/blocks/finishes/trims.js` | 830 | Transition elements: plinths, shadow gaps, cornices |
 
-Итого: 15 модулей, 9100 строк.
+Итого: 17 модулей, 9348 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -158,6 +164,8 @@
 - Потолки, касающиеся друг друга, образуют одну рамку для подсчёта: периметрового профиля между ними нет (blocks/finishes/ceiling-edges, заголовок).
 - Карниз «в нише» и «в натяжном потолке» вырезает полосу ниши из всех потолков, которых касается: контур — `XT.curtain.cut` (тот же механизм, что у колонн и шахт, `planCutters`), рамка ниши — хук `XT.curtain.cutFrame` (глубина, вид), а не проверка типа в потолке. Края потолка по нише — прогон `niche` в `ceilRuns`; бортик идёт от плоскости потолка до верха ниши (самый высокий из касающихся потолков + глубина), у стрелы натяжного потолка бортика нет (blocks/finishes/ceiling-edges, curtains, заголовки).
 - Профиль ПК-14 скрытого карниза в натяжном потолке заменяет багет по кромке ниши: в профиль потолка эта длина не входит (blocks/building/slabs/ceilings, spec).
+- Сечения Европласт лежат в реестре библиотеки (`profLibAdd`), а не в `S.profiles`: только для чтения, в проект не пишутся; данные — `evroplast-db.js`, генерируется `tools/evroplast-profiles.js`, руками не правится. Орнамент плинтуса 1.53.501 — lod `n` (на телефоне и вдали пропускается), режется по биссектрисе в углах (blocks/finishes/evroplast, `evrOrnamentAdd`).
+- Сечение профиля стоит на пути так: x = 0 — на грани стены (с чистовой отделкой), y = 0 — на потолке (карниз, Y вниз) или на полу (плинтус, Y вверх); тело сечения — со стороны помещения. Это держит `tests/regression/782-profile-wall-contact` по реальному мешу. Путь по точкам не знает помещения сам: `trimSideAt` берёт сторону по стенам (тело стены с одной стороны — помещение с другой), «Зеркало» переворачивает `side` вместе с путём (`XT.trim.mirror`), у плинтусного сечения Европласт в «Молдинге» Y идёт вверх (`pr.zone === 'floor'`), в списке «Сечение» у профиля — только сечения библиотеки его зоны (`trimProfOpts`).
 - Раскладка покрытия пола кэшируется по docVer (ARCHITECTURE, раздел 3, coverLayout).
 - Пирог пола сам меняет верхний слой и фанерное основание в XT.floorz.onSet (ARCHITECTURE, раздел 3).
 
@@ -167,6 +175,7 @@
 - плитка, раскладка, резка → src/blocks/finishes/tiles, src/blocks/finishes/layout-cut, src/blocks/finishes/layout-view
 - покрытие пола, узоры, переходы в проёмах → src/blocks/finishes/floor-cover
 - плинтус, карниз, теневой зазор, края потолка → src/blocks/finishes/trims, src/blocks/finishes/ceiling-edges
+- сечения Европласт, артикул, миниатюры, орнамент плинтуса → src/blocks/finishes/evroplast; новая пачка DXF — docs/MODELS.md, карточка «Сечения профилей производителя из DXF»
 - молдинги по стене → src/blocks/finishes/moldings, src/blocks/finishes/molding-editor
 - шторы и зеркала → src/blocks/finishes/curtains, src/blocks/finishes/mirrors
 - окна «Раскладка молдингов», «Раскладка (плитка)», панель кисти отделки — на каркасе `openWindow` (uikit); стили — src/styles/zz-windows-finishes.css, не строки JS; страница печати раскладки берёт правила через `paperCss`

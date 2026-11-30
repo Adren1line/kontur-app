@@ -90,10 +90,10 @@
 | uikit | 2 | 28 / 73 | ок |
 | view2d | 2 | 21 / 73 | ок |
 | view3d | 2 | 12 / 53 | ок |
-| building | 3a | 12 / 90 | ок |
+| building | 3a | 12 / 91 | ок |
 | drafting | 3a | 10 / 28 | ок |
 | electrical | 3b | 7 / 46 | ок |
-| finishes | 3b | 3 / 8 | ок |
+| finishes | 3b | 3 / 12 | ок |
 | furniture | 3b | 1 / 17 | ок |
 | heating | 3b | 1 / 1 | ок |
 | hvac | 3b | 3 / 26 | ок |
@@ -138,7 +138,7 @@
 | `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 515 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
-| `src/ui/profiles-dialog.js` | 539 | Profiles dialog |
+| `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
 | `src/ui/properties.js` | 728 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 93 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
 | `src/ui/responsive.js` | 364 | Phones, tablets and laptops with a touchpad |
@@ -158,7 +158,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 508 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 34 модулей, 13055 строк.
+Итого: 34 модулей, 13105 строк.
 <!-- auto:end -->
 
 ## Инварианты

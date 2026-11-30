@@ -1161,6 +1161,15 @@
   "561-sewer-std-browser.test.js": [
     "plumbing"
   ],
+  "770-polokal.test.js": [
+    "catalog",
+    "plumbing"
+  ],
+  "771-polokal-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
   "580-tece-w3-models.test.js": [
     "catalog",
     "plumbing"
@@ -1280,5 +1289,29 @@
     "view3d",
     "views",
     "hvac"
+  ],
+  "780-evroplast-profiles.test.js": [
+    "finishes",
+    "building",
+    "uikit"
+  ],
+  "781-evroplast-profiles-browser.test.js": [
+    "finishes",
+    "building",
+    "uikit",
+    "shell"
+  ],
+  "782-profile-wall-contact.test.js": [
+    "finishes",
+    "commands",
+    "drafting"
+  ],
+  "790-viega-trap-model.test.js": [
+    "plumbing",
+    "building"
+  ],
+  "791-viega-trap-browser.test.js": [
+    "plumbing",
+    "view3d"
   ]
 }

@@ -16,6 +16,7 @@ import { plen } from '../routing/index.js';
 import { log, xGroups } from '../uikit/index.js';
 import { offsetLine, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup, sweepProfile } from '../view3d/index.js';
+import { evrInfoHtml, evrOrnament, evrOrnamentAdd } from './evroplast.js';
 import { facePath, faceSamples, finAt } from './finish-path.js';
 
 /* ---------- transition elements: plinths, shadow gaps, cornices ---------- */
@@ -38,6 +39,18 @@ const TRIM_OLD = {
   tr_led: '[[0,0],[18,0],[0,18]]',
   tr_molding: '[[0,0],[12,0],[12,40],[0,40]]'
 };
+/**
+ * Sections to choose for a trim: the document's and the built-in ones, and of a manufacturer's library only those of the zone of the trim
+ * (a plinth section has its flat on the floor, a cornice one on the ceiling — in the other zone it would hang upside down).
+ */
+function trimProfOpts(e) {
+  const lib = new Set(
+    profOpts('trim')
+      .filter(o => getProf(o[0], 'trim').lib && getProf(o[0], 'trim').zone !== e.zone)
+      .map(o => o[0])
+  );
+  return profOpts('trim').filter(o => !lib.has(o[0]) || o[0] === e.prof);
+}
 export function trimProfiles() {
   return [
     {
@@ -572,6 +585,10 @@ XT.trim = {
     return e.wall ? [p[0], p[p.length - 1]].map(q => ({ p: q, k: 'end' })) : p.map(q => ({ p: q, k: 'end' }));
   },
   sample: e => trimPts(e),
+  /** A mirrored trim: the path is reflected, so the room is on the other hand of it — the side turns over with it. */
+  mirror: (n, e) => {
+    n.side = e.side === 'R' ? 'L' : 'R';
+  },
   map: (n, e, f) => {
     trimFree(n, e);
     n.pts = trimPts(n.wall ? e : n).map(f);
@@ -657,7 +674,15 @@ XT.trim = {
     const zone = e.zone;
     const mb = MB((a, b, c) => [a, c, b]);
     mb.tag(pr.name);
+    const ornament = evrOrnament(pr);
+    // a section with a relief (Evroplast 1.53.501): the swept section is what is seen from afar and on a phone, the relief module — near the camera
+    if (ornament) mb.lod('f');
     sweepProfile(mb, pts, e.color || pr.color, trimPath(e), Y => (zone === 'ceil' ? z - Y : z + Y));
+    if (ornament) {
+      mb.lod('n');
+      evrOrnamentAdd(mb, pr, trimPath(e), sg, Y => (zone === 'ceil' ? z - Y : z + Y), e.color || pr.color);
+      mb.lod('');
+    }
     // details of the section: the shadow inside, the diffuser, the LED strip
     for (const pt of pr.parts || []) {
       mb.tag(pr.name + ' · деталь');
@@ -679,7 +704,8 @@ XT.trim = {
         (TRIMK[e.kind] || {}).n,
         [
           ['Вид', 'kind', 's', Object.entries(TRIMK).map(([k, v]) => [k, v.n])],
-          ['Сечение', 'prof', 's', profOpts('trim')],
+          ['Сечение', 'prof', 'sf', trimProfOpts(e)],
+          ...(getProf(e.prof, 'trim').lib ? [['Данные сечения', evrInfoHtml(getProf(e.prof, 'trim')), 'r']] : []),
           [
             'Сторона помещения',
             'side',
@@ -758,20 +784,28 @@ XT.trim = {
     // along a curved wall: the flexible version of the profile, no corners on the faceting points
     const bent = e.wall ? (trimWallPath(e), (TRIMW.get(e) || {}).bent) : e.flex;
     const fx = bent ? ' — гибкий (радиусный)' : '';
-    put('Переходные элементы', 't' + e.prof + (bent ? 'f' : ''), { name: `${k.n}: ${pr.name}${fx}`, u: 'м' }, r => {
-      r.q += L / 1000;
-      r.ids.push(e.id);
-    });
+    // a library section (Evroplast): the name is the article name, the bars are the length of its bar (none when it is unknown)
+    const bar = pr.lib ? pr.len : k.bar;
     put(
       'Переходные элементы',
-      'tb' + e.prof + (bent ? 'f' : ''),
-      { name: `${pr.name}${fx} — хлыстов по ${fmt(k.bar)} мм (запас 8%)`, u: 'шт' },
+      't' + e.prof + (bent ? 'f' : ''),
+      { name: pr.lib ? `${pr.name}${fx}` : `${k.n}: ${pr.name}${fx}`, u: 'м' },
       r => {
-        r.L = (r.L || 0) + L;
-        r.q = Math.ceil((r.L * 1.08) / k.bar);
+        r.q += L / 1000;
         r.ids.push(e.id);
       }
     );
+    if (bar)
+      put(
+        'Переходные элементы',
+        'tb' + e.prof + (bent ? 'f' : ''),
+        { name: `${pr.name}${fx} — ${pr.lib ? 'планок' : 'хлыстов'} по ${fmt(bar)} мм (запас 8%)`, u: 'шт' },
+        r => {
+          r.L = (r.L || 0) + L;
+          r.q = Math.ceil((r.L * 1.08) / bar);
+          r.ids.push(e.id);
+        }
+      );
     // a wall trim: a corner piece at each end that meets the next wall without a rounding (half — the neighbour
     // counts the other half), an end cap where it stops at a door
     const W = e.wall;

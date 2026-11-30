@@ -274,24 +274,25 @@ Pointer input on the plan: pan, zoom, pinch, selection, grips
 | `primaryDown` | 332 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
 | `initPointerRest` | 390 | — |  |
 
-### src/ui/profiles-dialog.js (539 строк)
+### src/ui/profiles-dialog.js (589 строк)
 
 Profiles dialog
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `prMapGeo` | 33 | — | Applies a point transform to the drawing lines and arc centers of a profile |
-| `prLines` | 44 | — | The lines of a section: those of the DXF, or the outline when the profile has none |
-| `prSnapSet` | 48 | — | Snap candidates of a profile (cached by its geometry): [{k, q}] and the straight pieces for «on the line» |
-| `prSnap` | 112 | — | The snap under the cursor (screen px): points first, then the nearest point on a line |
-| `prMark` | 149 | — | Snap marker in the usual CAD shapes |
-| `prUsage` | 188 | — |  |
-| `openProfiles` | 191 | э | Opens the section profiles window (built on the first call, not at start) and selects the profile `id` (commands 1) |
-| `prWindow` | 198 | — | Builds the profiles window once: the DXF import button in the header, the list of profiles on the left, the editor of the chosen one in the… |
-| `renderProfiles` | 228 | — |  |
-| `drawProfile` | 394 | — |  |
-| `initProfilesDialog` | 502 | в | Wires the DXF file input (the window itself is built on the first opening) |
-| `uiHooks.openProfiles` | 539 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
+| `prMapGeo` | 34 | — | Applies a point transform to the drawing lines and arc centers of a profile |
+| `prLines` | 45 | — | The lines of a section: those of the DXF, or the outline when the profile has none |
+| `prSnapSet` | 49 | — | Snap candidates of a profile (cached by its geometry): [{k, q}] and the straight pieces for «on the line» |
+| `prSnap` | 113 | — | The snap under the cursor (screen px): points first, then the nearest point on a line |
+| `prMark` | 150 | — | Snap marker in the usual CAD shapes |
+| `prUsage` | 189 | — |  |
+| `openProfiles` | 192 | э | Opens the section profiles window (built on the first call, not at start) and selects the profile `id` (commands 1) |
+| `prWindow` | 199 | — | Builds the profiles window once: the DXF import button in the header, the list of profiles on the left, the editor of the chosen one in the… |
+| `prLibList` | 230 | — | The buttons of the library sections that fit the search text, with a miniature of the section |
+| `renderProfiles` | 244 | — |  |
+| `drawProfile` | 444 | — |  |
+| `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
+| `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
 ### src/ui/properties.js (728 строк)
 

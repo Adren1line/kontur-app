@@ -3,8 +3,8 @@
  *
  * Profiles dialog.
  */
-import { PK, profReady } from '../blocks/building/index.js';
-import { profilesPush, profilesSet } from '../blocks/finishes/index.js';
+import { PK, profLibGet, profReady } from '../blocks/building/index.js';
+import { EVR_PROFILES, evrFind, evrInfoHtml, evrThumb, profilesPush, profilesSet } from '../blocks/finishes/index.js';
 import { parseDXF, readFile } from '../blocks/io/index.js';
 import { esc, log, openWindow } from '../blocks/uikit/index.js';
 import { hexA } from '../blocks/view2d/index.js';
@@ -17,6 +17,7 @@ import { query } from '../core/query.js';
 
 /* profiles dialog */
 let prSel = null,
+  prFind = '',
   prPick = null,
   prView = null,
   prHover = null;
@@ -225,6 +226,21 @@ function prWindow() {
     }
   });
 }
+/** The buttons of the library sections that fit the search text, with a miniature of the section. */
+function prLibList() {
+  let g = '';
+  return evrFind(prFind)
+    .map(p => {
+      const h = p.group !== g ? `<div class="grp">${esc((g = p.group))}</div>` : '';
+      return (
+        h +
+        `<button class="${p.id === prSel ? 'on' : ''}" data-id="${esc(p.id)}" title="${esc(p.name)}">` +
+        evrThumb(p, 44, 32) +
+        `<span>${esc(p.art)}</span><span class="cnt">${Number(p.h)}×${Number(p.d)}</span></button>`
+      );
+    })
+    .join('');
+}
 function renderProfiles() {
   $('#prlist').innerHTML = Object.entries(PK)
     .map(
@@ -239,8 +255,42 @@ function renderProfiles() {
           .join('')
     )
     .join('');
-  const p = S.profiles.find(x => x.id === prSel);
+  $('#prlist').insertAdjacentHTML(
+    'beforeend',
+    `<div class="grp">Европласт · ${EVR_PROFILES.length} сечений</div><input type="search" id="prFind" placeholder="Поиск по артикулу…" aria-label="Поиск по артикулу" value="${esc(prFind)}" style="width:calc(100% - 12px);margin:2px 6px"><div id="prLib">` +
+      prLibList() +
+      `</div>`
+  );
+  $('#prFind').oninput = ev => {
+    prFind = ev.target.value;
+    $('#prLib').innerHTML = prLibList();
+  };
+  const p = S.profiles.find(x => x.id === prSel) || profLibGet(prSel);
   const el = $('#preditor');
+  if (p && p.lib) {
+    // a section of a manufacturer library: read-only, a copy goes to the project to edit
+    el.innerHTML =
+      `<div class="form"><b>${esc(p.name)}</b></div>` +
+      evrInfoHtml(p) +
+      `<canvas id="prc" aria-label="Сечение профиля"></canvas><div class="hint">Начало координат — угол стены и потолка (у плинтуса — стены и пола): стена слева, потолок сверху (пол снизу). Сечение библиотеки не редактируется и не хранится в проекте (в проекте — только артикул); выбрать его можно в свойствах плинтуса, карниза и молдинга. «Копия в проект» делает такое же сечение, которое можно править.</div><div class="btnrow"><button class="btn" id="prCopy">Копия в проект</button></div>`;
+    drawProfile({ ...p, pts: p.pts.map(q => [q[0], p.zone === 'floor' ? q[1] : -q[1]]), an: {} });
+    $('#prCopy').onclick = () => {
+      pushUndo();
+      const c = {
+        id: 'pr_' + Date.now().toString(36),
+        kind: 'trim',
+        name: p.name + ' (копия)',
+        color: p.color,
+        pts: p.pts.map(q => q.slice()),
+        an: { W: [0, 0] }
+      };
+      profilesPush(c);
+      prSel = c.id;
+      changed();
+      renderProfiles();
+    };
+    return;
+  }
   if (!p) {
     el.innerHTML = '<div class="empty">Выберите профиль или импортируйте DXF.</div>';
     return;

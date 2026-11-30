@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (194 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (114 из 308) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (196 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (114 из 310) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -201,6 +201,8 @@
 | `defaultProfiles` | `src/blocks/building/walls/profiles.js` | finishes (1), samples (1) |
 | `getProf` | `src/blocks/building/walls/profiles.js` | finishes (2), commands (1), furniture (1) |
 | `PK` | `src/blocks/building/walls/profiles.js` | finishes (1), shell (1) |
+| `profLibAdd` | `src/blocks/building/walls/profiles.js` | finishes (1) |
+| `profLibGet` | `src/blocks/building/walls/profiles.js` | shell (1) |
 | `profOpts` | `src/blocks/building/walls/profiles.js` | finishes (2) |
 | `profReady` | `src/blocks/building/walls/profiles.js` | shell (1) |
 | `arcBendPoly` | `src/blocks/building/walls/wall-arc.js` | view2d (1) |
@@ -349,7 +351,7 @@
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
 | `src/blocks/building/structure/structure.js` | 689 | Load-bearing structure: columns and beams |
 | `src/blocks/building/walls/gkl-sheets.js` | 126 | GKL sheet layout and stock packing for partitions and ceilings |
-| `src/blocks/building/walls/profiles.js` | 168 | Profiles (sections) for door/window frames, extensions and casings |
+| `src/blocks/building/walls/profiles.js` | 184 | Profiles (sections) for door/window frames, extensions and casings |
 | `src/blocks/building/walls/wall-arc.js` | 175 | Curved walls: a wall with `arc` — the sagitta (mm) of its axis, positive to the left of a→b (the side of the wall normal n) |
 | `src/blocks/building/walls/wall-autojoin.js` | 139 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
 | `src/blocks/building/walls/wall-corners.js` | 346 | Rounded wall corners |
@@ -361,7 +363,7 @@
 | `src/blocks/building/walls/walls.js` | 1436 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 47 модулей, 23617 строк.
+Итого: 47 модулей, 23633 строк.
 <!-- auto:end -->
 
 ## Инварианты

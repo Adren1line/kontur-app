@@ -35,7 +35,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (83 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (222 из 305) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (83 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (225 из 308) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -129,14 +129,14 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 26 / 137 | ок |
+| geometry | 0 | 26 / 139 | ок |
 | kernel | 0 | 12 / 28 | ок |
-| model | 1 | 27 / 91 | ок |
-| catalog | 2 | 10 / 34 | ок |
+| model | 1 | 28 / 92 | ок |
+| catalog | 2 | 11 / 38 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 10 / 21 | ок |
 | io | 2 | 1 / 1 | мимо depends |
-| routing | 2 | 11 / 25 | ок |
+| routing | 2 | 12 / 28 | ок |
 | spec | 2 | 1 / 1 | ок |
 | uikit | 2 | 13 / 30 | ок |
 | view2d | 2 | 5 / 14 | ок |
@@ -169,9 +169,9 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/plumbing/appliances.js` | 1062 | Household appliances on the water: washing machine (front, narrow, top-loading, a washer-dryer column, a dryer; the base graphics without a brand come from the… |
+| `src/blocks/plumbing/appliances.js` | 1092 | Household appliances on the water: washing machine (front, narrow, top-loading, a washer-dryer column, a dryer; the base graphics without a brand come from the… |
 | `src/blocks/plumbing/baths.js` | 1098 | Baths: built-in (screen/podium) and freestanding |
-| `src/blocks/plumbing/checks-plumbing.js` | 334 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
+| `src/blocks/plumbing/checks-plumbing.js` | 356 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
 | `src/blocks/plumbing/collector-legacy.js` | 66 | Simple water collector (older collector tab, still used by the specification) |
 | `src/blocks/plumbing/crossings.js` | 291 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
 | `src/blocks/plumbing/drain-tece.js` | 393 | TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainline (channel 700–1500 + the tile base plate II + a siphon + supports), TECEdrai… |
@@ -193,20 +193,20 @@
 | `src/blocks/plumbing/pipe-flow.js` | 168 | Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии |
 | `src/blocks/plumbing/pipe-inwall.js` | 458 | Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by d… |
 | `src/blocks/plumbing/pipe-network.js` | 277 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
-| `src/blocks/plumbing/pipes.js` | 1469 | Pipes: systems, materials, catalogue fittings, the pipe element type |
+| `src/blocks/plumbing/pipes.js` | 1488 | Pipes: systems, materials, catalogue fittings, the pipe element type |
 | `src/blocks/plumbing/plumb-cat.js` | 60 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
 | `src/blocks/plumbing/plumb-parts.js` | 561 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
 | `src/blocks/plumbing/risers.js` | 451 | Risers with inlet nodes (tees, angle taps) and sewer risers |
 | `src/blocks/plumbing/sanitary-lib.js` | 2154 | Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor |
-| `src/blocks/plumbing/sewer-fit.js` | 914 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
+| `src/blocks/plumbing/sewer-fit.js` | 1162 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
 | `src/blocks/plumbing/sewer-gen.js` | 636 | Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser |
 | `src/blocks/plumbing/spec-plumbing.js` | 44 | Specification sections of the plumbing block: the simple water collector (only when no manifold unit is modelled — that one has its own specification) and the… |
 | `src/blocks/plumbing/tece-modules.js` | 217 | TECEprofil installation modules for wall-hung washbasins / vanity units and for wall mixers |
-| `src/blocks/plumbing/viega-traps.js` | 199 | Viega traps for washing machines and dishwashers |
+| `src/blocks/plumbing/viega-traps.js` | 365 | Viega traps for washing machines and dishwashers |
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 36 модулей, 24369 строк.
+Итого: 36 модулей, 24854 строк.
 <!-- auto:end -->
 
 ## Инварианты

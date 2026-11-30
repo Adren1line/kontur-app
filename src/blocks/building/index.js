@@ -77,7 +77,7 @@ export { BRICK_COL, GLULAM_BEAM, GLULAM_COL, STEEL, sizesOf, steelSection } from
 export { clashOfNew } from './structure/struct-clash.js';
 export { colPoly, placeOnCol, structBox } from './structure/structure.js';
 export { SH_T, packSheets } from './walls/gkl-sheets.js';
-export { PK, defaultProfiles, getProf, profOpts, profReady } from './walls/profiles.js';
+export { PK, defaultProfiles, getProf, profLibAdd, profLibGet, profOpts, profReady } from './walls/profiles.js';
 export {
   arcBendPoly,
   arcLocal,

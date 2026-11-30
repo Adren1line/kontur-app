@@ -48,7 +48,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 9 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 36 | э | (samples 1, shell 1) |
-| `S` | 37 | э | (building 33, electrical 25, plumbing 20, shell 20, hvac 15, drafting 13, views 13, finishes 8, furniture 8, io 8, view3d 6, agent 4, network 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, spec 1, uikit 1) |
+| `S` | 37 | э | (building 33, electrical 25, plumbing 21, shell 20, hvac 15, drafting 13, views 13, finishes 8, furniture 8, io 8, view3d 6, agent 4, network 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, spec 1, uikit 1) |
 | `view` | 51 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 14, electrical 7, views 7, finishes 6, hvac 6, furniture 5, drafting 4, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
 | `newAnnoRot` | 53 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 56 | э | (shell 3, view2d 2, view3d 1, views 1) |

@@ -56,14 +56,14 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `ductLen` | 239 | э | (hvac 2, shell 1) |
 | `ductBends` | 243 | э | (hvac 2) |
 | `devAt` | 253 | э | (agent 1, commands 1) |
-| `devF` | 263 | э | (plumbing 4, building 2, furniture 2, hvac 2, electrical 1, shell 1, view2d 1, view3d 1) |
-| `devS` | 264 | э | (hvac 2, plumbing 2, building 1, shell 1, view2d 1) |
+| `devF` | 263 | э | (plumbing 5, building 2, furniture 2, hvac 2, electrical 1, shell 1, view2d 1, view3d 1) |
+| `devS` | 264 | э | (plumbing 3, hvac 2, building 1, shell 1, view2d 1) |
 | `devR` | 265 | э | (electrical 1, view2d 1) |
 | `devCenter` | 266 | э | (electrical 1) |
 | `sizeWH` | 271 | э | (hvac 4, electrical 1, view2d 1, view3d 1) |
 | `relinkWires` | 276 | э | (commands 1, drafting 1, shell 1) |
 | `rgbHex` | 284 | э | (view3d 2, finishes 1, geometry 1, plumbing 1) |
-| `LP` | 293 | э | (hvac 7, plumbing 7, building 4, furniture 3, heating 1) |
+| `LP` | 293 | э | (plumbing 8, hvac 7, building 4, furniture 3, heating 1) |
 | `xfLocal` | 298 | э | (furniture 2, hvac 2, building 1, heating 1, plumbing 1) |
 | `docDefaults.elec` | 304 | — | → defaultElec |
 | `docDefaults.vent` | 305 | — | → defaultVent |

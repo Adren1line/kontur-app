@@ -622,10 +622,10 @@ function wallOpeningNiches(w) {
           add_(
             e,
             e.p,
-            V.box[0] / 2,
-            fz + c.z - V.box[1] / 2,
-            fz + c.z + V.box[1] / 2,
-            V.box[2],
+            V.niche.hw,
+            fz + c.z + V.niche.z0,
+            fz + c.z + V.niche.z1,
+            V.niche.d,
             'Ниша под встраиваемый сифон Viega',
             fs
           );

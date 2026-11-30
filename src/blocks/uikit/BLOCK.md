@@ -23,7 +23,7 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `esc` | `src/blocks/uikit/dom.js` | shell (22), building (12), plumbing (11), furniture (10), views (10), electrical (9), finishes (6), hvac (6), drafting (5), io (3), network (2), agent (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
+| `esc` | `src/blocks/uikit/dom.js` | shell (22), building (12), plumbing (11), furniture (10), views (10), electrical (9), finishes (7), hvac (6), drafting (5), io (3), network (2), agent (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
 | `escNum` | `src/blocks/uikit/dom.js` | views (6), shell (4), furniture (2), agent (1), building (1), electrical (1), plumbing (1) |
 | `hexOk` | `src/blocks/uikit/dom.js` | plumbing (3), finishes (2), shell (2), building (1), views (1) |
 | `cB` | `src/blocks/uikit/forms.js` | building (1) |
@@ -77,13 +77,13 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/uikit/dom.js` | 20 | Generic DOM and text helpers for property forms: HTML escaping, colour check |
-| `src/blocks/uikit/forms.js` | 132 | Building blocks of property panels: rows and groups, forms bound to paths in an element, option lists |
+| `src/blocks/uikit/forms.js` | 184 | Building blocks of property panels: rows and groups, forms bound to paths in an element, option lists |
 | `src/blocks/uikit/index.js` | 23 | Публичный API блока uikit; генерируется tools/imports.js — не править вручную |
 | `src/blocks/uikit/messages.js` | 19 | Messages to the user: the command-line log (last three lines) |
 | `src/blocks/uikit/popfit.js` | 67 | One way to put a floating list (drop-down, menu, panel) on the screen so that it never leaves the window: it opens under the anchor or above it (where there is… |
 | `src/blocks/uikit/window.js` | 198 | The common frame of inner windows (docs/UI-LAYOUT.md, «Внутренние окна»): `openWindow` builds the backdrop, the frame, the header (title, subtitle, up to three… |
 
-Итого: 6 модулей, 459 строк.
+Итого: 6 модулей, 511 строк.
 <!-- auto:end -->
 
 ## Инварианты

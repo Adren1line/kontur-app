@@ -2,36 +2,36 @@
 
 Паспорт блока: `src/blocks/plumbing/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/plumbing/appliances.js (1062 строк)
+### src/blocks/plumbing/appliances.js (1092 строк)
 
 Household appliances on the water: washing machine (front, narrow, top-loading, a washer-dryer column, a dryer; the base graphics without a brand come from the…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wmRec` | 36 | — | The base model (no brand) of the kind 'wmach' (washer) or 'dmach' (dryer) of the library: the default record or null |
-| `wmPut` | 43 | — | Puts the base graphics of a machine (washer or dryer) into the mesh: the body stands on the clean floor z0, 20 mm off the wall, stretched t… |
-| `wmNom` | 55 | — | Nominal size of a machine in cm for the specification: 600 × 610 → «60×60» |
-| `wmWet` | 57 | — | True when the type of the machine takes water (washer, column), false for a dryer |
-| `wmHot` | 59 | — | True when the hot water inlet is on (the property «Подвод воды»: only cold / cold + hot) |
-| `wmDrySew` | 64 | — | True when the dryer (alone or in a column) drains the condensate into the sewer; otherwise into its container |
-| `wmFree` | 73 | — | The free length (mm, up to 1500) beside the body of the machine e on the side sg (+1 — local x > 0, −1 — x < 0) along the wall before the f… |
-| `wmOverOk` | 84 | — | True when the taps may stand over the machine e: a washer with water, not built under a worktop, low enough, nothing of furniture over its… |
-| `wmSides0` | 91 | — | Resolves the property «Подводы» of the machine e: { tap: 'left' \| 'right' \| 'over', sew: 'left' \| 'right' } (auto — the side with more free… |
-| `wmSides` | 102 | — | wmSides0 with a memo by the document version and the things the answer depends on |
-| `wmSpots` | 115 | — | The connection points of a washer / dryer / drying cabinet e in its local frame: [{ s (system), d, x, z, n, role ('hvs', 'gvs', 'k', 'kc'),… |
-| `wmShort` | 184 | в | The hose of a point: its length is 1.5 m by default (cfg.hose) |
-| `wmBehind` | 191 | в | True when the world point w with the height z (from the clean floor) is in the projection of the body of the machine e on the wall: its wid… |
-| `wmKey` | 201 | — | The local frame key of the sides of the machine for the 3D cache (the build depends on the free side) |
-| `wmPanel` | 208 | — | The panel rows «Подводы» and «Длина шланга» of a machine that has connection points (none for a dryer with a container) |
-| `wmHoses` | 216 | — | Hose solver data of the machine e: { jobs (the hoses to route), body (the solid of the machine), wall (the least finished face) }; the inle… |
-| `wmBuildConn` | 276 | — | Draws the hoses, the taps and the trap of the machine e (local frame, y = 0 is the wall face); the hoses are routed by the solver: smooth,… |
-| `boilerSize` | 632 | — | Body sizes of a storage heater by its volume and shape: { D or W×T, H } |
-| `wheaterLine` | 770 | — | Line of the heater: current, cable, breaker |
-| `defineTools: boiler` | 1037 | — | Водонагреватель накопительный: объём → размеры, группа безопасности |
-| `defineTools: wheater` | 1042 | — | Водонагреватель проточный: мощность → расход, кабель и автомат |
-| `defineTools: washer` | 1047 | — | Стиральная и сушильная машины (в т |
-| `defineTools: drycab` | 1052 | — | Сушильный шкаф для одежды: слив конденсата, питание |
-| `defineTools: towel` | 1057 | — | Полотенцесушитель водяной или электрический |
+| `wmRec` | 37 | — | The base model (no brand) of the kind 'wmach' (washer) or 'dmach' (dryer) of the library: the default record or null |
+| `wmPut` | 44 | — | Puts the base graphics of a machine (washer or dryer) into the mesh: the body stands on the clean floor z0, 20 mm off the wall, stretched t… |
+| `wmNom` | 56 | — | Nominal size of a machine in cm for the specification: 600 × 610 → «60×60» |
+| `wmWet` | 58 | — | True when the type of the machine takes water (washer, column), false for a dryer |
+| `wmHot` | 60 | — | True when the hot water inlet is on (the property «Подвод воды»: only cold / cold + hot) |
+| `wmDrySew` | 65 | — | True when the dryer (alone or in a column) drains the condensate into the sewer; otherwise into its container |
+| `wmFree` | 74 | — | The free length (mm, up to 1500) beside the body of the machine e on the side sg (+1 — local x > 0, −1 — x < 0) along the wall before the f… |
+| `wmOverOk` | 85 | — | True when the taps may stand over the machine e: a washer with water, not built under a worktop, low enough, nothing of furniture over its… |
+| `wmSides0` | 92 | — | Resolves the property «Подводы» of the machine e: { tap: 'left' \| 'right' \| 'over', sew: 'left' \| 'right' } (auto — the side with more free… |
+| `wmSides` | 103 | — | wmSides0 with a memo by the document version and the things the answer depends on |
+| `wmSpots` | 116 | — | The connection points of a washer / dryer / drying cabinet e in its local frame: [{ s (system), d, x, z, n, role ('hvs', 'gvs', 'k', 'kc'),… |
+| `wmShort` | 185 | в | The hose of a point: its length is 1.5 m by default (cfg.hose) |
+| `wmBehind` | 192 | в | True when the world point w with the height z (from the clean floor) is in the projection of the body of the machine e on the wall: its wid… |
+| `wmKey` | 202 | — | The local frame key of the sides of the machine for the 3D cache (the build depends on the free side) |
+| `wmPanel` | 213 | — | The panel rows «Подводы» and «Длина шланга» of a machine that has connection points (none for a dryer with a container) |
+| `wmHoses` | 221 | — | Hose solver data of the machine e: { jobs (the hoses to route), body (the solid of the machine), wall (the least finished face) }; the inle… |
+| `wmBuildConn` | 303 | — | Draws the hoses, the taps and the trap of the machine e (local frame, y = 0 is the wall face); the hoses are routed by the solver: smooth,… |
+| `boilerSize` | 662 | — | Body sizes of a storage heater by its volume and shape: { D or W×T, H } |
+| `wheaterLine` | 800 | — | Line of the heater: current, cable, breaker |
+| `defineTools: boiler` | 1067 | — | Водонагреватель накопительный: объём → размеры, группа безопасности |
+| `defineTools: wheater` | 1072 | — | Водонагреватель проточный: мощность → расход, кабель и автомат |
+| `defineTools: washer` | 1077 | — | Стиральная и сушильная машины (в т |
+| `defineTools: drycab` | 1082 | — | Сушильный шкаф для одежды: слив конденсата, питание |
+| `defineTools: towel` | 1087 | — | Полотенцесушитель водяной или электрический |
 
 ### src/blocks/plumbing/baths.js (1098 строк)
 
@@ -65,21 +65,22 @@ Baths: built-in (screen/podium) and freestanding
 | `bathFinFields` | 1004 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
 | `bathMigrate` | 1067 | — |  |
 
-### src/blocks/plumbing/checks-plumbing.js (334 строк)
+### src/blocks/plumbing/checks-plumbing.js (356 строк)
 
 Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `checkRule('dev-socket-bath')` | 36 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
-| `checkRule('fix-manifold')` | 63 | — | порядок 40 |
-| `checkRule('pipe')` | 113 | — | порядок 42 |
-| `checkRule('fix-screed')` | 189 | — | порядок 44 |
-| `checkRule('fix-ports')` | 209 | — | порядок 48 |
-| `checkRule('fix-wm-access')` | 273 | — | Access to the water and drain points of a washer / dryer / drying cabinet (order 49): a point behind the body (its width + 30 mm and up to… |
-| `checkRule('screeds')` | 305 | — | порядок 70 |
-| `checkRule('pipe-crossings')` | 306 | — | порядок 72 |
-| `checkRule('fix-drain-tece')` | 309 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
+| `checkRule('dev-socket-bath')` | 37 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
+| `checkRule('fix-manifold')` | 64 | — | порядок 40 |
+| `checkRule('pipe')` | 114 | — | порядок 42 |
+| `checkRule('fix-screed')` | 190 | — | порядок 44 |
+| `checkRule('fix-ports')` | 210 | — | порядок 48 |
+| `checkRule('fix-wm-access')` | 274 | — | Access to the water and drain points of a washer / dryer / drying cabinet (order 49): a point behind the body (its width + 30 mm and up to… |
+| `checkRule('fix-vtrap')` | 310 | — | The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must… |
+| `checkRule('screeds')` | 327 | — | порядок 70 |
+| `checkRule('pipe-crossings')` | 328 | — | порядок 72 |
+| `checkRule('fix-drain-tece')` | 331 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
 
 ### src/blocks/plumbing/collector-legacy.js (66 строк)
 
@@ -675,50 +676,50 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 260 | в |  |
 | `initPipeNetwork` | 266 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1469 строк)
+### src/blocks/plumbing/pipes.js (1488 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PSYS` | 70 | э | (building 1, commands 1, hvac 1) |
-| `PMAT` | 80 | э | (commands 1) |
-| `migrate.step(order 55)` | 87 | — |  |
-| `PD` | 90 | э | (commands 1) |
-| `SEW_MIN` | 92 | э | minimal slopes, typical values (SNiP 2.04.01-85 п.18.2 / СП 30.13330): Ø40–50 — 0,03; Ø85–110 — 0,02 (commands 1) |
-| `pkind` | 93 | в |  |
-| `pipeZ` | 94 | э | (building 2, commands 1, electrical 1, hvac 1) |
-| `portsOf` | 108 | э | (building 1, commands 1, shell 1) |
-| `portsOf0` | 116 | — |  |
-| `portAt` | 153 | э | The port nearest to the point p in the plan within tol (mm; g — the group of the system), or null (building 1, commands 1) |
-| `pipeEnds` | 181 | в |  |
-| `PLIB` | 189 | э | Fitting dimensions are approximate (center-to-end); verify with the chosen manufacturer's catalogue (commands 1) |
-| `plib` | 210 | э | (commands 1) |
-| `elbowZ` | 213 | в | Center-to-end size of an elbow of angle a, mm |
-| `elbowOcc` | 217 | — | Length of the run occupied by a set of elbows c (angles) of DN d, mm |
-| `angCombos` | 222 | — |  |
-| `decompose` | 235 | э | (commands 1, hvac 1) |
-| `snapTurn` | 244 | э | (commands 1, hvac 1) |
-| `sAng` | 258 | э | (drafting 2, commands 1) |
-| `V3s` | 259 | в |  |
-| `V3l` | 260 | в |  |
-| `V3n` | 261 | в |  |
-| `V3d` | 265 | в |  |
-| `V3m` | 266 | в |  |
-| `pipeBendLen` | 268 | — | Length of the pipe along its axis, mm: the polyline less what the arcs of the «auto» turns save (R·(2·tan(θ/2) − θ) each) |
-| `pipeBendSave` | 272 | в | What the arcs of the «auto» turns of the pipe save against the sharp corners, mm |
-| `pipeModules` | 275 | в |  |
-| `pipeFittingsBase` | 450 | — |  |
-| `pipeDrawModules` | 563 | — |  |
-| `pipePortApproach` | 666 | — | The straight stub of a pipe end that stands at a port with its own direction (a radiator, a catalogue element, a fan coil: D — the unit vec… |
-| `pipeNearestOnPaths` | 700 | — | The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path |
-| `pipePath3Base` | 716 | — |  |
-| `drawPipePlan` | 769 | — |  |
-| `XT.pipe` | 828 | — |  |
-| `pipePicker` | 1354 | — |  |
-| `pipePath3` | 1446 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeFittings` | 1451 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: pipe` | 1457 | — | Трубопровод ХВС/ГВС/К |
+| `PSYS` | 71 | э | (building 1, commands 1, hvac 1) |
+| `PMAT` | 81 | э | (commands 1) |
+| `migrate.step(order 55)` | 88 | — |  |
+| `PD` | 91 | э | (commands 1) |
+| `SEW_MIN` | 93 | э | minimal slopes, typical values (SNiP 2.04.01-85 п.18.2 / СП 30.13330): Ø40–50 — 0,03; Ø85–110 — 0,02 (commands 1) |
+| `pkind` | 94 | в |  |
+| `pipeZ` | 95 | э | (building 2, commands 1, electrical 1, hvac 1) |
+| `portsOf` | 109 | э | (building 1, commands 1, shell 1) |
+| `portsOf0` | 117 | — |  |
+| `portAt` | 154 | э | The port nearest to the point p in the plan within tol (mm; g — the group of the system), or null (building 1, commands 1) |
+| `pipeEnds` | 182 | в |  |
+| `PLIB` | 190 | э | Fitting dimensions are approximate (center-to-end); verify with the chosen manufacturer's catalogue (commands 1) |
+| `plib` | 211 | э | (commands 1) |
+| `elbowZ` | 214 | в | Center-to-end size of an elbow of angle a, mm |
+| `elbowOcc` | 218 | — | Length of the run occupied by a set of elbows c (angles) of DN d, mm |
+| `angCombos` | 223 | — |  |
+| `decompose` | 236 | э | (commands 1, hvac 1) |
+| `snapTurn` | 245 | э | (commands 1, hvac 1) |
+| `sAng` | 259 | э | (drafting 2, commands 1) |
+| `V3s` | 260 | в |  |
+| `V3l` | 261 | в |  |
+| `V3n` | 262 | в |  |
+| `V3d` | 266 | в |  |
+| `V3m` | 267 | в |  |
+| `pipeBendLen` | 269 | — | Length of the pipe along its axis, mm: the polyline less what the arcs of the «auto» turns save (R·(2·tan(θ/2) − θ) each) |
+| `pipeBendSave` | 273 | в | What the arcs of the «auto» turns of the pipe save against the sharp corners, mm |
+| `pipeModules` | 276 | в |  |
+| `pipeFittingsBase` | 451 | — |  |
+| `pipeDrawModules` | 564 | — |  |
+| `pipePortApproach` | 667 | — | The straight stub of a pipe end that stands at a port with its own direction (a radiator, a catalogue element, a fan coil: D — the unit vec… |
+| `pipeNearestOnPaths` | 701 | — | The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path |
+| `pipePath3Base` | 717 | — |  |
+| `drawPipePlan` | 770 | — |  |
+| `XT.pipe` | 829 | — |  |
+| `pipePicker` | 1373 | — |  |
+| `pipePath3` | 1465 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeFittings` | 1470 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: pipe` | 1476 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (60 строк)
 
@@ -834,54 +835,67 @@ Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 | `initSanitaryLib` | 2142 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 | `bus.on('libmodel') в initSanitaryLib` | 2144 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
 
-### src/blocks/plumbing/sewer-fit.js (914 строк)
+### src/blocks/plumbing/sewer-fit.js (1163 строк)
 
 Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SF_COL` | 31 | в | Colors of the sewer parts: the pipe (PP grey, about RAL 7037), the fittings, the sockets (a little darker) |
-| `SF_FIT` | 32 | в |  |
-| `SF_SOCK` | 33 | в |  |
-| `sfNum` | 42 | — | Number with a decimal comma for names: 87.5 → «87,5» |
-| `sfitOn` | 44 | в | Is e a sewer pipe handled by the standard fittings |
-| `sfTag` | 46 | — | Material tag for the names: ПП / ПП малошумный / ПВХ |
-| `sfitTurnMode` | 48 | — | Turn mode of a sewer pipe: 'x45' (two 45° bends, the default) or 'x87' (one 87.5° bend) |
-| `sfitLenMode` | 50 | — | Length mode of a sewer pipe: 'std' (the stock lengths) or 'one' (one length, 3000, cut to size) |
-| `sfitPipeName` | 52 | в | The name of a pipe row of the specification: «Труба ПП канализационная DN50×1000» |
-| `sfitCutName` | 54 | в | The name of a cut row: «Обрезка из трубы ПП DN50×250» |
-| `sfitElbowName` | 56 | в | The name of an elbow row: «Отвод ПП DN50 45°» |
-| `sfitPieces` | 62 | в | Pieces of a run of length L: whole stock pipes and one cut one |
-| `sfitTeeDims` | 90 | — | Half-length of a tee along the run and the length of its branch from the center (mm) for the run DN dh, branch DN db, angle a |
-| `sfRevLen` | 98 | — | Length of the inspection tee body at the free end (the pipe is trimmed by it) |
-| `sfRedLen` | 100 | — | Length of the reducer |
-| `sfEndLeg` | 105 | — | The unit direction in 3D of the leg from the end i of the pipe e into the pipe, and the point |
-| `sfAngOf` | 117 | — | Angle between two unit vectors, degrees |
-| `sfitInsDef` | 120 | в | Default length of the insert between two elbows of a bend, mm (a short one) |
-| `sfitChain` | 126 | в | Geometry of a bend made of the elbows els (degrees) that turns the pipe by t degrees, with inserts ins mm between the elbows |
-| `sfW` | 157 | — | World point of a chain point c (planar frame) for the corner q, incoming unit direction u and the unit side n |
-| `sfDrawBend` | 163 | — | Draws a bend (chain) at the corner q: u — the incoming direction, v — the outgoing one; each elbow is a part with sockets |
-| `sfitSites` | 186 | — | All sites of the document (cached by the document version): { sites, byPipe: Map id → { own, trims: Map end → mm, splits: [{ k, t, h, site… |
-| `sfitInfo` | 199 | — | The data of one pipe: { own, trims, splits, touch } |
-| `sfitTrim` | 204 | в | Cut of the pipe end i (0 or last) at its fitting, mm |
-| `sfitSplits` | 206 | в | Splits of the run of the segment k: [{ t (from the start of the segment), h }] sorted by t |
-| `sfitBuild` | 212 | — | Builds all sites (see sfitSites) |
-| `sfitRegister` | 320 | — | Puts a site into the tables: owner, trims of the ends, splits of the host |
-| `sfitClassify` | 343 | — | Classifies the meeting of legs (the unit directions from the point into each pipe) at the point c: returns the site { kind, c, legs, d, row… |
-| `sfStubRows` | 469 | — | Names of the elbow rows at the vertical stubs of the ends at the ports of fixtures (87.5° at the outlet) |
-| `sfitRows` | 479 | в | Specification rows { key, name } of the sites the pipe owns (every fitting is counted once, by its owner) and of the elbows at the outlets |
-| `sfitKey` | 487 | в | Key of the 3D / plan cache part: the sites that touch the pipe, their kinds and places |
-| `sfitChecks` | 503 | в | Checks of a sewer pipe by its sites: [{ lvl, msg, p }] (every site is reported by its owner) |
-| `sfCutPoly` | 526 | — | Cuts a polyline (3D points) by the arc-length ranges [[s0, s1]] to remove: returns the remaining polylines |
-| `sfNearS` | 559 | — | Arc length of the point of the polyline nearest to c, with the distance to it |
-| `sfitCutPaths` | 575 | в | The 3D paths of a sewer pipe cut at its fittings: the ends (sockets of the fittings) and the runs at the tees |
-| `sfCollar` | 606 | — | A socket collar: the hub of a fitting at its end point a, the body goes toward the unit vector t |
-| `sfCurve` | 615 | — | Quadratic curve through A, c, B: points |
-| `sfitCorners` | 630 | — | Bends of the pipe e that are separate parts: the turns inside the pipe and the 87.5° elbows at the outlets of fixtures: [{ q (corner), u (i… |
-| `sfitDraw3` | 651 | в | Draws the fittings owned by the pipe e into the mesh builder mb (fcol — the color of the fittings) |
-| `sfitDrawSite3` | 669 | — | Draws one site |
-| `sfitDrawPlan` | 758 | в | Draws the fittings owned by the pipe e on the plan as outlines (col — the color of the system, dark — the outline) |
-| `sfitPurchase` | 882 | в | The purchase list of the sewer pipes: how many whole stock pipes of every length to buy when the cut pieces are taken from the offcuts of t… |
+| `PK_DIAMS` | 41 | в | Diameters of the POLO-KAL NG series (DN90 exists only there; the common ruler PD.sewer is not changed) |
+| `sfitSer` | 52 | в | Series of a sewer pipe: 'pp' (the standard parametric parts, the default and the old projects) or 'polokal' (Poloplast POLO-KAL NG: models… |
+| `sfitCols` | 54 | в | Colors of the pipe, the fittings and the sockets of the series of the pipe e |
+| `sfitLens` | 59 | в | Stock lengths of the pipe e: of the series (POLO-KAL NG) or the given ones |
+| `sfNum` | 70 | — | Number with a decimal comma for names: 87.5 → «87,5» |
+| `sfitOn` | 72 | в | Is e a sewer pipe handled by the standard fittings |
+| `sfTag` | 74 | — | Material tag for the names: ПП / ПП малошумный / ПВХ |
+| `sfitTurnMode` | 83 | — | Turn mode of a sewer pipe: 'x45' (two 45° bends, the default) or 'x87' (one 87.5° bend) |
+| `sfitLenMode` | 85 | — | Length mode of a sewer pipe: 'std' (the stock lengths) or 'one' (one length, 3000, cut to size) |
+| `sfitPipeName` | 87 | в | The name of a pipe row of the specification: «Труба ПП канализационная DN50×1000» |
+| `sfitCutName` | 89 | в | The name of a cut row: «Обрезка из трубы ПП DN50×250» |
+| `sfitElbowName` | 91 | в | The name of an elbow row: «Отвод ПП DN50 45°» |
+| `sfitPieces` | 97 | в | Pieces of a run of length L: whole stock pipes and one cut one |
+| `sfitTeeDims` | 125 | — | Half-length of a tee along the run and the length of its branch from the center (mm) for the run DN dh, branch DN db, angle a |
+| `sfRevLen` | 133 | — | Length of the inspection tee body at the free end (the pipe is trimmed by it) |
+| `sfRedLen` | 135 | — | Length of the reducer |
+| `pkRow` | 142 | — | Specification row of a model record: «Poloplast POLO-KAL NG 02347 Ревизия DN90 PKRE» (does not depend on the load of the file) |
+| `pkFind` | 144 | — | The record of a kind (meta.fit) whose meta passes the test (or null) |
+| `pkPort` | 147 | — | The port of a record by id, with the stop of the pipe from meta.pipe |
+| `v3x` | 149 | — | Cross product of two 3D vectors |
+| `pkSide` | 151 | — | Second world vector for a model without a second axis: up, or X for a vertical axis (the model one is X) |
+| `pkTrim` | 156 | — | Cut of a pipe at the port id of the record m, mm: the distance along the pipe from the vertex (the model point c, or meta.cBy[id]) to the p… |
+| `pkJob` | 163 | — | Placement of a model: the model point c goes to P, the model vectors (a1, a2) to the world vectors (w1, w2); `c` is the model point of the… |
+| `pkEnd` | 171 | — | The model of a free end of the pipe (leg l, the point c): a plug, a condensate collector or an inspection tee of the library with the DN of… |
+| `pkComp` | 179 | — | The long socket (compensation) of the library for the pipe e of DN d at the point c of the run with the flow direction u, or null |
+| `pkTeeP` | 190 | — | Parallel-inlet tee (45°): the spigot a goes into the pipe A, the two sockets b (straight) and c (the branch, parallel, off the axis) take t… |
+| `pkCross` | 202 | — | Corner cross (a run and two branches at 87.5° / 90° to it and to each other): the legs run t (upstream, socket) and a (downstream, spigot),… |
+| `sfEndLeg` | 214 | — | The unit direction in 3D of the leg from the end i of the pipe e into the pipe, and the point |
+| `sfAngOf` | 226 | — | Angle between two unit vectors, degrees |
+| `sfitInsDef` | 229 | в | Default length of the insert between two elbows of a bend, mm (a short one) |
+| `sfitChain` | 235 | в | Geometry of a bend made of the elbows els (degrees) that turns the pipe by t degrees, with inserts ins mm between the elbows |
+| `sfW` | 266 | — | World point of a chain point c (planar frame) for the corner q, incoming unit direction u and the unit side n |
+| `sfDrawBend` | 272 | — | Draws a bend (chain) at the corner q: u — the incoming direction, v — the outgoing one; each elbow is a part with sockets |
+| `sfitSites` | 295 | — | All sites of the document (cached by the document version): { sites, byPipe: Map id → { own, trims: Map end → mm, splits: [{ k, t, h, site… |
+| `sfitInfo` | 308 | — | The data of one pipe: { own, trims, splits, touch } |
+| `sfitTrim` | 313 | в | Cut of the pipe end i (0 or last) at its fitting, mm |
+| `sfitSplits` | 315 | в | Splits of the run of the segment k: [{ t (from the start of the segment), h }] sorted by t |
+| `sfitBuild` | 321 | — | Builds all sites (see sfitSites) |
+| `sfitRegister` | 490 | — | Puts a site into the tables: owner, trims of the ends, splits of the host |
+| `sfitClassify` | 513 | — | Classifies the meeting of legs (the unit directions from the point into each pipe) at the point c: returns the site { kind, c, legs, d, row… |
+| `sfitCornerCross` | 662 | — | Corner cross of POLO-KAL NG at the meeting of four legs: a run (the collinear pair) and two branches at 87.5° / 90° to it and to each other |
+| `sfStubRows` | 689 | — | Names of the elbow rows at the vertical stubs of the ends at the ports of fixtures (87.5° at the outlet) |
+| `sfitRows` | 699 | в | Specification rows { key, name } of the sites the pipe owns (every fitting is counted once, by its owner) and of the elbows at the outlets |
+| `sfitKey` | 707 | в | Key of the 3D / plan cache part: the sites that touch the pipe, their kinds and places |
+| `sfitChecks` | 735 | в | Checks of a sewer pipe by its sites: [{ lvl, msg, p }] (every site is reported by its owner) |
+| `sfCutPoly` | 758 | — | Cuts a polyline (3D points) by the arc-length ranges [[s0, s1]] to remove: returns the remaining polylines |
+| `sfNearS` | 791 | — | Arc length of the point of the polyline nearest to c, with the distance to it |
+| `sfitCutPaths` | 807 | в | The 3D paths of a sewer pipe cut at its fittings: the ends (sockets of the fittings) and the runs at the tees |
+| `sfCollar` | 838 | — | A socket collar: the hub of a fitting at its end point a, the body goes toward the unit vector t |
+| `sfCurve` | 847 | — | Quadratic curve through A, c, B: points |
+| `sfitCorners` | 862 | — | Bends of the pipe e that are separate parts: the turns inside the pipe and the 87.5° elbows at the outlets of fixtures: [{ q (corner), u (i… |
+| `sfitDraw3` | 883 | в | Draws the fittings owned by the pipe e into the mesh builder mb (fcol — the color of the fittings) |
+| `sfitDrawSite3` | 908 | — | Draws one site |
+| `sfitDrawPlan` | 1002 | в | Draws the fittings owned by the pipe e on the plan as outlines (col — the color of the system, dark — the outline) |
+| `sfitPurchase` | 1131 | в | The purchase list of the sewer pipes: how many whole stock pipes of every length to buy when the cut pieces are taken from the offcuts of t… |
 
 ### src/blocks/plumbing/sewer-gen.js (636 строк)
 
@@ -928,15 +942,20 @@ TECEprofil installation modules for wall-hung washbasins / vanity units and for 
 | `teceGeo` | 64 | — | Parameters of a module (with the defaults of its type) |
 | `teceModuleAt` | 199 | э | The TECE module behind a point load on a wall (or null): same wall, same face, inside the frame (building 1) |
 
-### src/blocks/plumbing/viega-traps.js (199 строк)
+### src/blocks/plumbing/viega-traps.js (365 строк)
 
 Viega traps for washing machines and dishwashers
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `vtOf` | 35 | э | (building 1) |
-| `vtPorts` | 36 | — |  |
-| `vtBuild` | 43 | — |  |
+| `vtOf` | 58 | э | (building 1) |
+| `vtGeo` | 65 | в | The geometry of the built-in trap e in its local frame (y = 0 is the structural face of the wall, z of the model is the axis of the hose co… |
+| `vtHoseFor` | 90 | в | The end of the hose [x, y, z] (the local frame of the machine e) that stands on the barb of the elbow of a built-in trap Viega next to the… |
+| `vtRing` | 111 | — | A ring (a torus with the axis y) of the radius R and the thickness r in the plane y at the height z: the thread of the sleeve, the rim of t… |
+| `vtBody` | 122 | — | The body of the trap: a convex profile in the plane x–z (the corners 10 mm, the lower one on the side of the elbow 25 mm, the other lower o… |
+| `vtBuildIn` | 150 | — | Draws the built-in trap Viega by the drawing of the maker (see VT): the body behind the wall, the sleeve through the finish, the rosette on… |
+| `vtPorts` | 224 | — |  |
+| `vtBuild` | 233 | — |  |
 
 ### src/blocks/plumbing/wall-valve.js (54 строк)
 

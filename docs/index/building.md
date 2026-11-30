@@ -788,7 +788,7 @@ GKL sheet layout and stock packing for partitions and ceilings
 | `studStock` | 117 | в |  |
 | `gklSheetsState` | 123 | в | Mutable state of this module that other modules read or change |
 
-### src/blocks/building/walls/profiles.js (168 строк)
+### src/blocks/building/walls/profiles.js (184 строк)
 
 Profiles (sections) for door/window frames, extensions and casings
 
@@ -796,10 +796,13 @@ Profiles (sections) for door/window frames, extensions and casings
 |---|---|---|---|
 | `PK` | 13 | э | Convention: plan section of the LEFT jamb (finishes 1, shell 1) |
 | `defaultProfiles` | 32 | э | (finishes 1, samples 1) |
-| `getProf` | 158 | э | (finishes 2, commands 1, furniture 1) |
-| `profOpts` | 165 | э | (finishes 2) |
-| `profReady` | 166 | э | (shell 1) |
-| `docDefaults.profiles` | 168 | — | → defaultProfiles |
+| `profLibAdd` | 161 | э | Registers a library of read-only profiles ({id, kind, name, pts, an, group, …}); a profile id may then be used as `prof` of an element (finishes 1) |
+| `profLibAll` | 165 | — | All profiles of the manufacturer libraries (of one kind when given) |
+| `profLibGet` | 167 | э | The library profile with this id, or undefined (shell 1) |
+| `getProf` | 169 | э | The profile of a kind by id: the document's own, then a manufacturer library, then the first of the kind (finishes 2, commands 1, furniture 1) |
+| `profOpts` | 178 | э | Options [id, name, group?] of the profiles of a kind: the document's, then the library ones (with the group name as the third item) (finishes 2) |
+| `profReady` | 182 | э | (shell 1) |
+| `docDefaults.profiles` | 184 | — | → defaultProfiles |
 
 ### src/blocks/building/walls/wall-arc.js (175 строк)
 

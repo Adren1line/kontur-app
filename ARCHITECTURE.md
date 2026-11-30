@@ -1129,6 +1129,13 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.118
+
+- `plumbing/sfit` (Poloplast): `tools/gen-polokal.js`, `sewer-fit.js` (`pkEnd`, `pkComp`, `pkTeeP`, `pkCross`), свойство трубы `sser`; тесты 770, 771.
+- `tools/evroplast-profiles.js` → `finishes/evroplast-db.js`, орнамент `tools/evroplast-ornament.js`; правило единого контура и размеров сайта; тесты 780, 781.
+- Примыкание: `trimSideAt` (element-commands.js), `XT.trim.mirror`, фильтр сечений по зоне, Y вверх у плинтусных сечений в молдинге; тест 782.
+- `viega-traps.js`: `vtGeo`, `vtHoseFor`, проверка `fix-vtrap`, ниша по полю `niche`; тесты 790, 791.
+
 ## v59.117 — соосность труб
 
 - `pipes.js`: `pipePortApproach` (вставка max(60, 4·Ø) по оси порта с направлением), `pipeNearestOnPaths` (хомуты на пути).

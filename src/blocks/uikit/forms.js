@@ -13,19 +13,47 @@ import { esc } from './dom.js';
 import { log } from './messages.js';
 
 /* ---------- generic form builder (paths into the element) ---------- */
-// def: [label, path, kind, opts]  kind: n (number) s (select) b (bool) c (colour; opts — the colour shown while the value is empty) t (text) r (read-only html)
+// def: [label, path, kind, opts]  kind: n (number) s (select; an option may carry a group as its third item) sf (select with a search field) b (bool) c (colour; opts — the colour shown while the value is empty) t (text) r (read-only html)
 export function xRows(e, defs) {
   return defs
     .map(d => {
       const [l, p, k, o] = d;
       if (k === 'r') return cR(l, p);
       const v = getPath(e, p);
-      if (k === 's') {
+      if (k === 's' || k === 'sf') {
         // a value that is not in the list (a custom length, an old record) is shown as it is, not as the first item
         const own = v != null && v !== '' && !o.some(([a]) => String(a) === String(v)) ? [[v, v]] : [];
+        const all = [...o, ...own];
+        const opt = ([a, b]) =>
+          `<option value="${esc(a)}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`;
+        // a third item of an option is its group (optgroup); kind «sf» adds a search field over the list
+        const groups = [...new Set(all.filter(x => x[2]).map(x => x[2]))];
+        const body =
+          all
+            .filter(x => !x[2])
+            .map(opt)
+            .join('') +
+          groups
+            .map(
+              g =>
+                `<optgroup label="${esc(g)}">` +
+                all
+                  .filter(x => x[2] === g)
+                  .map(opt)
+                  .join('') +
+                '</optgroup>'
+            )
+            .join('');
+        const sel =
+          `<select data-x="${p}" title="${esc((([...all].find(([a]) => String(a) === String(v)) || [])[1] || '') + '')}">` +
+          body +
+          '</select>';
         return cR(
           l,
-          `<select data-x="${p}" title="${esc((([...o, ...own].find(([a]) => String(a) === String(v)) || [])[1] || '') + '')}">${[...o, ...own].map(([a, b]) => `<option value="${esc(a)}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>`
+          k === 'sf'
+            ? `<input type="search" data-sf class="sfind" placeholder="Поиск по артикулу или названию…" aria-label="Поиск по артикулу или названию" style="width:100%;margin-bottom:4px">` +
+                sel
+            : sel
         );
       }
       if (k === 'b') return cR(l, `<input type="checkbox" data-x="${p}" data-xt="b" ${v ? 'checked' : ''}>`);
@@ -42,7 +70,31 @@ export function getPath(o, p) {
   if (p === 'rotd') return nAng(o.rot || 0) / D2R;
   return p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 }
+/** Wires the search fields (kind «sf») of a form: the list under the field shows only the options that contain the text; Enter picks the only one left. */
+function bindSearch(el) {
+  el.querySelectorAll('input[data-sf]').forEach(inp => {
+    const sel = inp.parentElement.querySelector('select');
+    if (!sel) return;
+    const apply = () => {
+      const q = inp.value.trim().toLowerCase();
+      for (const o of sel.options) o.hidden = !!q && !o.text.toLowerCase().includes(q) && !o.selected;
+      for (const g of sel.querySelectorAll('optgroup')) g.hidden = ![...g.children].some(o => !o.hidden);
+    };
+    inp.addEventListener('input', apply);
+    inp.addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter') return;
+      ev.preventDefault();
+      const q = inp.value.trim().toLowerCase();
+      const hit = [...sel.options].filter(o => q && o.text.toLowerCase().includes(q));
+      const one = hit.find(o => o.text.toLowerCase().split(/\s/).includes(q)) || (hit.length === 1 ? hit[0] : null);
+      if (!one) return;
+      sel.value = one.value;
+      sel.dispatchEvent(new Event('change'));
+    });
+  });
+}
 export function xBindForm(el, e, after) {
+  bindSearch(el);
   el.querySelectorAll('details.cfg').forEach(d =>
     d.addEventListener('toggle', () => {
       d.open ? openGroups.add(d.dataset.g) : openGroups.delete(d.dataset.g);

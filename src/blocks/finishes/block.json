@@ -17,6 +17,8 @@
   "files": [
     "src/blocks/finishes/ceiling-edges.js",
     "src/blocks/finishes/checks-finishes.js",
+    "src/blocks/finishes/evroplast-db.js",
+    "src/blocks/finishes/evroplast.js",
     "src/blocks/finishes/finish-path.js",
     "src/blocks/finishes/finishing.js",
     "src/blocks/finishes/floor-cover.js",

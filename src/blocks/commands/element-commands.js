@@ -485,18 +485,18 @@ function mkGbody() {
   c.onPoint = p => (ask ? undefined : on(p));
   return c;
 }
-export function wallAt(p) {
-  let best = null,
-    bd = Infinity;
+/** The pickable walls whose axis chord is closer to p than reach(w), the nearest first. */
+function wallsNear(p, reach) {
+  const out = [];
   for (const w of query('wall')) {
     if (!pickable(w)) continue;
     const d = dist(segPt(w.a, w.b, p), p);
-    if (d < Math.max(w.th / 2 + 20 / view.k, 24 / view.k) && d < bd) {
-      bd = d;
-      best = w;
-    }
+    if (d < reach(w)) out.push([d, w]);
   }
-  return best;
+  return out.sort((a, b) => a[0] - b[0]).map(x => x[1]);
+}
+export function wallAt(p) {
+  return wallsNear(p, w => Math.max(w.th / 2 + 20 / view.k, 24 / view.k))[0] || null;
 }
 function mkReinf() {
   let kind = mkReinf.k || 'tube',
@@ -1243,21 +1243,51 @@ export function mkFix(kind0) {
     }
   };
 }
+/**
+ * The side of a free trim path where the room is: 'L' or 'R'. The section stands on the left of the path, but a path drawn
+ * clockwise has the room on its right and the section would sink into the walls (and look mirrored): the walls the path runs along
+ * decide — the side where the wall body is (probes 30 mm off the path) is the back, the other one is the room. 'L' when the
+ * walls say nothing (a path in the open, on the axis of a wall, equal votes).
+ */
+function trimSideAt(pts, closed) {
+  // a point is in a wall when it is in the footprint of a wall near it (a curved wall: its chord is farther than the chord of a straight one)
+  const inWall = q => wallsNear(q, w => w.th / 2 + Math.abs(+w.arc || 0) + 40).some(w => inPoly(q, wallInfo(w).poly));
+  const n = pts.length;
+  let left = 0,
+    right = 0;
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const a = pts[i],
+      b = pts[(i + 1) % n];
+    if (dist(a, b) < 60) continue;
+    const u = nrm(sub(b, a));
+    for (const t of [0.25, 0.5, 0.75]) {
+      const m = add(a, mul(sub(b, a), t));
+      const inL = inWall(add(m, mul(P(-u.y, u.x), 30))),
+        inR = inWall(add(m, mul(P(-u.y, u.x), -30)));
+      // the wall body on the left of the path means the room is on its right
+      if (inL && !inR) right++;
+      else if (inR && !inL) left++;
+    }
+  }
+  return right > left ? 'R' : 'L';
+}
 function mkTrim() {
   const pts = [];
   let kind = mkTrim.k || 'plinth';
   const E = (pp, side = 'L', closed = false) => {
     const K = TRIMK[kind];
+    // a section chosen by article (Evroplast) replaces the standard one of the kind while the kind is of its zone (ceiling / floor)
+    const prof = mkTrim.pr && getProf(mkTrim.pr, 'trim').zone === K.zone ? mkTrim.pr : K.prof;
     return {
       type: 'trim',
       kind,
-      prof: K.prof,
+      prof,
       zone: K.zone,
       z: K.zone === 'ceil' ? S.ceil : K.zone === 'wall' ? 900 : 0,
       side,
       closed,
       pts: pp,
-      color: getProf(K.prof, 'trim').color
+      color: getProf(prof, 'trim').color
     };
   };
   // along a wall: the trim keeps its wall and follows its face — straight, curved, around the roundings, on the
@@ -1281,21 +1311,31 @@ function mkTrim() {
       wallMode
         ? `Щёлкните у грани стены (${TRIMK[kind].n}) — Enter закончить:`
         : !pts.length
-          ? `${TRIMK[kind].n}: первая точка пути (помещение слева) или [Стена/Вид]:`
+          ? `${TRIMK[kind].n}${mkTrim.pr ? ' · ' + getProf(mkTrim.pr, 'trim').name : ''}: первая точка пути (сторона помещения — по стенам, без стен слева) или [Стена/Вид/артикул Европласт, например 1.50.162]:`
           : 'Следующая точка, [Замкнуть] или Enter:',
     onInput(s) {
+      const id = 'ev_' + String(s).trim().replace(/f$/i, 'F');
+      const lp = getProf(id, 'trim');
+      if (lp.id === id) {
+        // the section by article: a ceiling cornice with that section
+        if (TRIMK[kind].zone !== lp.zone) kind = mkTrim.k = lp.zone === 'floor' ? 'plinth' : 'cornice';
+        mkTrim.pr = lp.id;
+        log(`Сечение: ${lp.name} (${lp.h} × ${lp.d} мм)`);
+        return true;
+      }
       if (kw(s, 'с', 'стена', 'w')) {
         wallMode = true;
         return true;
       }
       if (kw(s, 'в', 'вид', 'k')) {
         const ks = Object.keys(TRIMK);
+        mkTrim.pr = null;
         kind = mkTrim.k = ks[(ks.indexOf(kind) + 1) % ks.length];
         log('Вид: ' + TRIMK[kind].n);
         return true;
       }
       if (kw(s, 'з', 'замкнуть', 'c') && pts.length > 2) {
-        addEnt({ ...E(pts.slice(), 'L', true), layer: ensureLayer('Переходные элементы') });
+        addEnt({ ...E(pts.slice(), trimSideAt(pts, true), true), layer: ensureLayer('Переходные элементы') });
         return 'end';
       }
       return false;
@@ -1309,7 +1349,8 @@ function mkTrim() {
       pts.push(p);
     },
     onEnter() {
-      if (!wallMode && pts.length >= 2) addEnt({ ...E(pts.slice()), layer: ensureLayer('Переходные элементы') });
+      if (!wallMode && pts.length >= 2)
+        addEnt({ ...E(pts.slice(), trimSideAt(pts, false)), layer: ensureLayer('Переходные элементы') });
       return 'end';
     },
     preview(cur) {

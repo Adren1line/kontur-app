@@ -10,7 +10,9 @@
 import { S, documentState, view, visible } from '../../core/document.js';
 import { D2R, ctx } from '../../core/env.js';
 import { P, dist, segPt } from '../../core/geom.js';
+import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
+import { fitXf } from './pipe-fit.js';
 import {
   V3d,
   V3l,
@@ -28,9 +30,35 @@ import {
 } from './pipes.js';
 
 /** Colors of the sewer parts: the pipe (PP grey, about RAL 7037), the fittings, the sockets (a little darker). */
-export const SF_COL = '#8f9396',
+const SF_COL = '#8f9396',
   SF_FIT = '#868a8d',
   SF_SOCK = '#6e7275';
+/** Colors of the POLO-KAL NG series (RAL 7035 light grey by the manual of Poloplast, p. 19): the pipe, the fittings, the sockets. */
+const PK_COL = '#d3d6d6',
+  PK_FIT = '#cdd0d0',
+  PK_SOCK = '#b9bcbd';
+/** Diameters of the POLO-KAL NG series (DN90 exists only there; the common ruler PD.sewer is not changed). */
+export const PK_DIAMS = [32, 40, 50, 75, 90, 110];
+/** Stock lengths of the POLO-KAL NG pipes by DN, mm (Sortimentsliste 03-2024, p. 11–12; База знаний Контур/10 Производители/Poloplast). */
+const PK_LEN = {
+  32: [2000, 1500, 1000, 500, 250, 150],
+  40: [3000, 2000, 1500, 1000, 750, 500, 250, 150],
+  50: [3000, 2000, 1500, 1000, 750, 500, 250, 150],
+  75: [4000, 3000, 2000, 1500, 1000, 750, 500, 250, 150],
+  90: [4000, 3000, 2000, 1500, 1000, 750, 500, 250, 150],
+  110: [4000, 3000, 2000, 1500, 1000, 750, 500, 250, 150]
+};
+/** Series of a sewer pipe: 'pp' (the standard parametric parts, the default and the old projects) or 'polokal' (Poloplast POLO-KAL NG: models where the library has them). */
+export const sfitSer = e => (e && e.sser === 'polokal' ? 'polokal' : 'pp');
+/** Colors of the pipe, the fittings and the sockets of the series of the pipe e. */
+export const sfitCols = e =>
+  sfitSer(e) === 'polokal'
+    ? { pipe: PK_COL, fit: PK_FIT, sock: PK_SOCK }
+    : { pipe: SF_COL, fit: SF_FIT, sock: SF_SOCK };
+/** Stock lengths of the pipe e: of the series (POLO-KAL NG) or the given ones. */
+export const sfitLens = (e, lens) => (sfitSer(e) === 'polokal' && PK_LEN[e.d]) || lens;
+let SOCKC = SF_SOCK,
+  PIPEC = SF_COL;
 
 /** Stock lengths of the sewer pipes, mm (a socket on one end). */
 const SEW_LEN = [3000, 2000, 1500, 1000, 750, 500, 250, 150];
@@ -43,7 +71,14 @@ const sfNum = a => String(a).replace('.', ',');
 /** Is e a sewer pipe handled by the standard fittings. */
 export const sfitOn = e => !!e && e.type === 'pipe' && !!e.pts && e.pts.length > 1 && pkind(e) === 'sewer';
 /** Material tag for the names: ПП / ПП малошумный / ПВХ. */
-const sfTag = e => (e.mat === 'ПВХ' ? 'ПВХ' : e.mat === 'ПП малошумный' ? 'ПП малошумный' : 'ПП');
+const sfTag = e =>
+  sfitSer(e) === 'polokal'
+    ? 'POLO-KAL NG'
+    : e.mat === 'ПВХ'
+      ? 'ПВХ'
+      : e.mat === 'ПП малошумный'
+        ? 'ПП малошумный'
+        : 'ПП';
 /** Turn mode of a sewer pipe: 'x45' (two 45° bends, the default) or 'x87' (one 87.5° bend). */
 const sfitTurnMode = e => (e.sturn === 'x87' ? 'x87' : 'x45');
 /** Length mode of a sewer pipe: 'std' (the stock lengths) or 'one' (one length, 3000, cut to size). */
@@ -100,6 +135,80 @@ const sfRevLen = d => Math.round(d * 1.1 + 30);
 const sfRedLen = (d1, d2) => Math.round(Math.abs(d1 - d2) * 1.2 + 40);
 /** Length of the compensation sleeve. */
 const SF_COMP_L = 300;
+
+/* ---------- POLO-KAL NG: models of the manufacturer (type «sfit» of the library, tools/gen-polokal.js) ---------- */
+
+/** Specification row of a model record: «Poloplast POLO-KAL NG 02347 Ревизия DN90 PKRE» (does not depend on the load of the file). */
+const pkRow = m => `Poloplast POLO-KAL NG ${m.art} ${m.name}`;
+/** The record of a kind (meta.fit) whose meta passes the test (or null). */
+const pkFind = (fit, test) =>
+  libModelsOf('plumbing', 'sfit', 'Poloplast').find(m => m.meta && m.meta.fit === fit && test(m.meta)) || null;
+/** The port of a record by id, with the stop of the pipe from meta.pipe. */
+const pkPort = (m, id) => ({ ...m.ports.find(p => p.id === id), ...(m.meta.pipe || []).find(p => p.id === id) });
+/** Cross product of two 3D vectors. */
+const v3x = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** Second world vector for a model without a second axis: up, or X for a vertical axis (the model one is X). */
+const pkSide = w => (Math.abs(w[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]);
+/**
+ * Cut of a pipe at the port id of the record m, mm: the distance along the pipe from the vertex (the model point c, or meta.cBy[id]) to the
+ * place where the pipe stops (the tip of the port moved inward by the stop).
+ */
+function pkTrim(m, id) {
+  const p = pkPort(m, id),
+    c = (m.meta.cBy && m.meta.cBy[id]) || m.meta.c;
+  const end = [0, 1, 2].map(k => p.p[k] - p.dir[k] * p.stop);
+  return Math.max(0, Math.round(V3d(V3s(end, c), p.dir) * 10) / 10);
+}
+/** Placement of a model: the model point c goes to P, the model vectors (a1, a2) to the world vectors (w1, w2); `c` is the model point of the vertex. */
+function pkJob(m, id, P, a1, a2, w1, w2) {
+  const c = (m.meta.cBy && m.meta.cBy[id]) || m.meta.c;
+  return { m, xf: fitXf(P, c, a1, a2, w1, w2) };
+}
+/**
+ * The model of a free end of the pipe (leg l, the point c): a plug, a condensate collector or an inspection tee of the library with the DN of the pipe,
+ * or null. The inspection tee takes the pipe in its socket at the end of the pipe (the open spigot ends the line) and on its spigot at the start of it.
+ */
+function pkEnd(l, c, fit) {
+  const m = pkFind(fit, mt => mt.dn.a === l.d);
+  if (!m) return null;
+  const id = fit === 'rev' && l.i === 0 ? 'a' : fit === 'rev' ? 'b' : 'a';
+  const job = pkJob(m, id, c, pkPort(m, id).dir, [1, 0, 0], l.dir, pkSide(l.dir));
+  return { ...job, id, trims: [pkTrim(m, id)] };
+}
+/** The long socket (compensation) of the library for the pipe e of DN d at the point c of the run with the flow direction u, or null. */
+function pkComp(d, c, u) {
+  const m = pkFind('comp', mt => mt.dn.a === d && mt.dn.b === d);
+  if (!m) return null;
+  const w1 = [-u[0], -u[1], -u[2]];
+  const job = pkJob(m, 'b', c, pkPort(m, 'b').dir, [1, 0, 0], w1, pkSide(w1));
+  return { ...job, h: Math.max(pkTrim(m, 'a'), pkTrim(m, 'b')) };
+}
+/**
+ * Parallel-inlet tee (45°): the spigot a goes into the pipe A, the two sockets b (straight) and c (the branch, parallel, off the axis) take the pipes B and C.
+ * x, y, z are the legs { dir } with the world points P (the vertex of A), o (the vector from the vertex of B to the vertex of C). Null when the library has no such record.
+ */
+function pkTeeP(x, y, z, P, o) {
+  const m = pkFind('tee45p', mt => mt.dn.a === x.d && mt.dn.b === y.d && mt.dn.c === z.d);
+  if (!m) return null;
+  const pb = pkPort(m, 'b'),
+    pc = pkPort(m, 'c');
+  const job = pkJob(m, 'b', P, pb.dir, [pc.p[0] - pb.p[0], pc.p[1] - pb.p[1], pc.p[2] - pb.p[2]], y.dir, o);
+  return { ...job, trims: [pkTrim(m, 'a'), pkTrim(m, 'b'), pkTrim(m, 'c')] };
+}
+/**
+ * Corner cross (a run and two branches at 87.5° / 90° to it and to each other): the legs run t (upstream, socket) and a (downstream, spigot), the branch x (the wider)
+ * and the branch y (DN50); the record of the hand (the mirror image) is chosen by the order of the branches. Null when there is no record.
+ */
+function pkCross(t, a, x, y, c) {
+  const h = Math.sign(V3d(v3x(t.dir, x.dir), y.dir)) || 1;
+  const m = pkFind(
+    'cross',
+    mt => mt.hand === h && mt.dn.t === t.d && mt.dn.a === a.d && mt.dn.x === x.d && mt.dn.y === y.d
+  );
+  if (!m) return null;
+  const job = pkJob(m, 't', c, pkPort(m, 't').dir, pkPort(m, 'x').dir, t.dir, x.dir);
+  return { ...job, trims: [pkTrim(m, 't'), pkTrim(m, 'a'), pkTrim(m, 'x'), pkTrim(m, 'y')] };
+}
 
 /** The unit direction in 3D of the leg from the end i of the pipe e into the pipe, and the point. */
 function sfEndLeg(e, zs, i) {
@@ -177,7 +286,7 @@ function sfDrawBend(mb, ch, q, u, v, d, col) {
       sfCollar(mb, X, V3n(V3s(Vv, X)), d);
     } else {
       mb.tag('Вставка');
-      mb.tube(sfW(q, u, n, p.A), sfW(q, u, n, p.B), r, SF_COL, 18);
+      mb.tube(sfW(q, u, n, p.A), sfW(q, u, n, p.B), r, PIPEC, 18);
     }
   }
 }
@@ -225,7 +334,66 @@ function sfitBuild() {
       const L = sfEndLeg(e, Z.get(e.id), en.i);
       ends.push({ e, i: en.i, p: en.p, z: L.p[2], dir: L.dir, port: portAt(en.p, 30, 'k') });
     }
-  const free = ends.filter(x => !x.port);
+  let free = ends.filter(x => !x.port);
+  // parallel-inlet tees of POLO-KAL NG: a lone end, a coaxial end opposite to it and a third one beside them, all three pointing the same way
+  const taken = new Set();
+  for (const x of free) {
+    if (taken.has(x) || sfitSer(x.e) !== 'polokal') continue;
+    try {
+      const px = [x.p.x, x.p.y, x.z];
+      const neg = v => [-v[0], -v[1], -v[2]];
+      const y = free.find(
+        q =>
+          q !== x &&
+          !taken.has(q) &&
+          q.e !== x.e &&
+          sfitSer(q.e) === 'polokal' &&
+          dist(q.p, x.p) < 20 &&
+          Math.abs(q.z - x.z) < 100 &&
+          sfAngOf(q.dir, neg(x.dir)) < SF_TOL
+      );
+      if (!y) continue;
+      for (const z of free) {
+        if (
+          z === x ||
+          z === y ||
+          taken.has(z) ||
+          z.e === x.e ||
+          z.e === y.e ||
+          sfitSer(z.e) !== 'polokal' ||
+          sfAngOf(z.dir, y.dir) >= SF_TOL
+        )
+          continue;
+        const o = V3s([z.p.x, z.p.y, z.z], px);
+        const al = V3d(o, y.dir),
+          off = Math.sqrt(Math.max(0, V3d(o, o) - al * al));
+        if (Math.abs(al) > 25 || off < 90 || off > 145) continue;
+        const o2 = V3n(V3s(o, V3m([0, 0, 0], y.dir, al)));
+        const legs = [x, y, z].map(q => ({ e: q.e, i: q.i, d: q.e.d, dir: q.dir }));
+        const pk = pkTeeP(legs[0], legs[1], legs[2], px, o2);
+        if (!pk) continue;
+        const site = {
+          kind: 'teep',
+          c: px,
+          legs,
+          d: x.e.d,
+          rows: [pkRow(pk.m)],
+          trims: legs.map((l, k) => ({ e: l.e, i: l.i, mm: pk.trims[k] })),
+          bad: null,
+          h: 0,
+          mdl: pk,
+          legTrim: legs.map((l, k) => [k, pk.trims[k]]),
+          legP: [px, px, [z.p.x, z.p.y, z.z]]
+        };
+        sfitRegister(site, slot, sites);
+        taken.add(x).add(y).add(z);
+        break;
+      }
+    } catch (err) {
+      console.error('sewer-fit teep', err);
+    }
+  }
+  free = free.filter(q => !taken.has(q));
   // clusters of ends within 20 mm in the plan
   const cl = [];
   for (const x of free) {
@@ -295,16 +463,18 @@ function sfitBuild() {
           const u = V3n(V3s(B, A)),
             L3 = V3l(V3s(B, A));
           const c = V3m(A, u, L3 / 2);
+          const pk = sfitSer(e) === 'polokal' ? pkComp(e.d, c, u) : null;
           const site = {
             kind: 'comp',
             c,
             legs: [{ e, i: -1, d: e.d, dir: u }],
             owner: e.id,
             d: e.d,
-            rows: [`Патрубок компенсационный ${sfTag(e)} DN${e.d}`],
+            rows: [pk ? pkRow(pk.m) : `Патрубок компенсационный ${sfTag(e)} DN${e.d}`],
             trims: [],
             host: { e, k: bk, t: L3 / 2 },
-            h: SF_COMP_L / 2
+            h: pk ? pk.h : SF_COMP_L / 2,
+            ...(pk ? { mdl: pk } : {})
           };
           sfitRegister(site, slot, sites);
         }
@@ -350,6 +520,10 @@ function sfitClassify(legs, c) {
   };
   if (n === 1) {
     const l = legs[0];
+    const pk =
+      sfitSer(l.e) === 'polokal' && !l.host
+        ? pkEnd(l, c, l.e.endfit === 'rev' ? 'rev' : l.e.endfit === 'cond' ? 'cond' : 'cap')
+        : null;
     if (l.e.endfit === 'rev') {
       site.kind = 'rev';
       site.rows = [`Ревизия DN${l.d}`];
@@ -357,6 +531,13 @@ function sfitClassify(legs, c) {
     } else {
       site.kind = 'cap';
       site.rows = [`Заглушка DN${l.d}`];
+    }
+    if (pk) {
+      // a model of POLO-KAL NG: its row and its cut of the pipe (the specification does not wait for the file)
+      site.mdl = pk;
+      site.rows = [pkRow(pk.m)];
+      site.trims = [];
+      endTrim(l, pk.trims[0]);
     }
     return site;
   }
@@ -458,6 +639,15 @@ function sfitClassify(legs, c) {
         return site;
       }
     }
+    const cc =
+      pairs.length === 1 && legs.every(l => !l.host) && legs.every(l => sfitSer(l.e) === 'polokal')
+        ? sfitCornerCross(legs, pairs[0], c, lines)
+        : null;
+    if (cc) {
+      Object.assign(site, cc.site);
+      for (const [i, mm] of cc.trims) endTrim(legs[i], mm);
+      return site;
+    }
     site.bad = 'Нет крестовины для стыка четырёх труб под такими углами';
     return site;
   }
@@ -465,6 +655,36 @@ function sfitClassify(legs, c) {
   return site;
 }
 
+/**
+ * Corner cross of POLO-KAL NG at the meeting of four legs: a run (the collinear pair) and two branches at 87.5° / 90° to it and to each other.
+ * Returns { site (fields), trims: [[leg index, mm]] } or null.
+ */
+function sfitCornerCross(legs, pair, c, lines) {
+  const rest = [0, 1, 2, 3].filter(i => !pair.includes(i));
+  const ang = (i, j) => lines(i, j);
+  const ok =
+    rest.every(k => pair.every(r => Math.abs(ang(k, r) - 90) <= 5.5)) && Math.abs(ang(rest[0], rest[1]) - 90) <= 4;
+  if (!ok) return null;
+  // the run: the upstream leg (the pipe flows into the site) has the socket, otherwise the higher one
+  const up = i => (legs[i].i > 0 ? 2 : 0) + legs[i].dir[2];
+  const [ti, ai] = up(pair[0]) >= up(pair[1]) ? pair : [pair[1], pair[0]];
+  const [xi, yi] = legs[rest[0]].d >= legs[rest[1]].d ? rest : [rest[1], rest[0]];
+  const pk = pkCross(legs[ti], legs[ai], legs[xi], legs[yi], c);
+  if (!pk) return null;
+  const idx = [ti, ai, xi, yi];
+  const dn = legs.map(l => l.d);
+  return {
+    site: {
+      kind: 'ccross',
+      mdl: pk,
+      d: Math.max(...dn),
+      rows: [pkRow(pk.m)],
+      legTrim: idx.map((i, k) => [i, pk.trims[k]]),
+      legP: legs.map(() => c)
+    },
+    trims: idx.map((i, k) => [i, pk.trims[k]])
+  };
+}
 /** Names of the elbow rows at the vertical stubs of the ends at the ports of fixtures (87.5° at the outlet). */
 function sfStubRows(e) {
   const out = [];
@@ -488,11 +708,23 @@ export function sfitKey(e) {
   if (!sfitOn(e)) return '';
   const I = sfitInfo(e);
   return (
-    I.touch.map(s => [s.kind, s.owner, ...s.c.map(Math.round), s.ang || 0, s.rows.length].join(',')).join(';') +
+    I.touch
+      .map(s =>
+        [
+          s.kind,
+          s.owner,
+          ...s.c.map(Math.round),
+          s.ang || 0,
+          s.rows.length,
+          s.mdl ? (libModelReady(s.mdl.m.id) ? 1 : 2) : 0
+        ].join(',')
+      )
+      .join(';') +
     '|' +
     [...I.trims].join(',') +
     '|' +
     e.sturn +
+    e.sser +
     e.slen +
     e.endfit +
     e.comp
@@ -604,7 +836,7 @@ export function sfitCutPaths(e, paths) {
 
 /** A socket collar: the hub of a fitting at its end point a, the body goes toward the unit vector t. */
 function sfCollar(mb, a, t, d) {
-  const col = SF_SOCK;
+  const col = SOCKC;
   const l = Math.max(22, d * 0.6);
   mb.tube(a, V3m(a, t, l), d / 2 + 4, col, 20);
   mb.lod('n');
@@ -650,25 +882,37 @@ function sfitCorners(e) {
 /** Draws the fittings owned by the pipe e into the mesh builder mb (fcol — the color of the fittings). */
 export function sfitDraw3(e, mb, fcol) {
   if (!sfitOn(e)) return;
-  for (const c of sfitCorners(e)) {
-    try {
-      sfDrawBend(mb, c.ch, c.q, c.u, c.v, e.d, fcol);
-    } catch (err) {
-      console.error('sewer-fit bend', err);
+  SOCKC = sfitCols(e).sock;
+  PIPEC = sfitCols(e).pipe;
+  try {
+    for (const c of sfitCorners(e)) {
+      try {
+        sfDrawBend(mb, c.ch, c.q, c.u, c.v, e.d, fcol);
+      } catch (err) {
+        console.error('sewer-fit bend', err);
+      }
     }
-  }
-  for (const s of sfitInfo(e).own) {
-    try {
-      sfitDrawSite3(mb, s, fcol);
-    } catch (err) {
-      console.error('sewer-fit 3D', err);
+    for (const s of sfitInfo(e).own) {
+      try {
+        sfitDrawSite3(mb, s, fcol);
+      } catch (err) {
+        console.error('sewer-fit 3D', err);
+      }
     }
+  } finally {
+    SOCKC = SF_SOCK;
+    PIPEC = SF_COL;
   }
 }
 /** Draws one site. */
 function sfitDrawSite3(mb, s, col) {
   const c = s.c,
     L = s.legs;
+  if (s.mdl) {
+    // the model of the manufacturer where its file is loaded; otherwise the parametric part (and nothing for the kinds that have none)
+    const mod = libModel(s.mdl.m.id);
+    if (mod) return void libModelPut(mb, mod, ['body'], s.mdl.xf);
+  }
   const neg = v => [-v[0], -v[1], -v[2]];
   if (s.kind === 'tee' || s.kind === 'cross') {
     const dm = s.dims;
@@ -847,6 +1091,11 @@ export function sfitDrawPlan(e, col, dark) {
             s.kind === 'comp' ? SF_COMP_L / 2 : L[0].d * 0.5,
             L[0].d / 2 + 5
           );
+      } else if (s.kind === 'teep' || s.kind === 'ccross') {
+        for (const [i, mm] of s.legTrim) {
+          const u = pl(L[i].dir);
+          if (u) rect(P(s.legP[i][0], s.legP[i][1]), u, P(-u.y, u.x), 0, mm, L[i].d / 2 + 4);
+        }
       } else if (s.kind === 'cap' || s.kind === 'rev') {
         const l = L[0];
         const u = pl(l.dir);

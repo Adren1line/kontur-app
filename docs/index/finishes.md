@@ -33,6 +33,30 @@ Checks of the finishes block (docs/validation.js runs them): tile layouts with n
 | `checkRule('mirror')` | 56 | — | the walk over all elements (sweep 'misc', see checks-building.js) |
 | `checkRule('curtain-niche')` | 66 | — | a curtain rail hidden in a ceiling: the niche is cut out of the ceilings it touches (sweep 'misc') |
 
+### src/blocks/finishes/evroplast-db.js (20 строк)
+
+Сечения карнизов Европласт (100 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interior/evroplast/catalog.js…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `EVROPLAST_ROWS` | 10 | в |  |
+| `EVROPLAST_ORN` | 18 | в | Ornament modules of the plinths with a relief (from OBJ, tools/evroplast-ornament.js): article → { period, step, v, f }; v — Int16 xyz (t a… |
+
+### src/blocks/finishes/evroplast.js (192 строк)
+
+Library of cornice sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored in the project — an…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `EVR_PROFILES` | 16 | э | Profiles of the library (objects of the kind «trim» with the fields art, brand, series, h, d, len, mat, flex, url, src) (shell 1) |
+| `evrFind` | 44 | э | Library profiles whose article or name contains the text (case-insensitive); an empty text gives all of them (shell 1) |
+| `evrByArt` | 51 | — | The library profile of an article typed by the user («1.50.162», «1.50.130f»), or undefined |
+| `evrThumb` | 60 | э | SVG miniature of a section (X from the wall to the right, Y from the ceiling down; the wall and the ceiling are drawn as lines); w, h — box… (shell 1) |
+| `evrInfoHtml` | 73 | э | HTML of the data of a library profile (article, series, size, length of a bar, material, link) for the properties panel and the window of p… (shell 1) |
+| `evrOrnament` | 97 | в | The ornament module of a library profile: { period, pos: Float32Array (t, X, Y in mm, three per vertex), idx: Uint16Array } or null; decode… |
+| `clipHalf` | 115 | — | Clips a convex polygon of [x, y, z, u, v…] points by the half-space s(point) ≥ 0 (s — a function of the point), interpolating all the numbe… |
+| `evrOrnamentAdd` | 136 | в | Adds the ornament of a plinth with a relief to the mesh builder: the module is repeated along every straight run of the path (from its star… |
+
 ### src/blocks/finishes/finish-path.js (260 строк)
 
 The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face
@@ -213,29 +237,30 @@ Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue
 | `tileSVG` | 317 | — |  |
 | `tilePanel` | 343 | в |  |
 
-### src/blocks/finishes/trims.js (796 строк)
+### src/blocks/finishes/trims.js (830 строк)
 
 Transition elements: plinths, shadow gaps, cornices
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TRIMK` | 22 | э | (commands 1, furniture 1) |
-| `trimProfiles` | 41 | э | (building 1) |
-| `trimWallPath` | 278 | э | (shell 1) |
-| `trimPts` | 296 | — |  |
-| `trimPath` | 299 | — |  |
-| `trimFree` | 305 | — | Detaches a wall trim (its current path becomes a free polyline) |
-| `trimLen` | 310 | — |  |
-| `trimChain` | 318 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
-| `trimWallAdd` | 348 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1) |
-| `trimSAt` | 387 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
-| `plParam` | 419 | — | Length parameter of the nearest point of a polyline (free trims) |
-| `plSub` | 439 | — |  |
-| `trimRemovePiece` | 461 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
-| `mkTrimGap` | 490 | — |  |
-| `defineTools: trimgap` | 548 | — | Удалить участок плинтуса / профиля между двумя точками |
-| `trimRound` | 556 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
-| `XT.trim` | 562 | — |  |
+| `TRIMK` | 23 | э | (commands 1, furniture 1) |
+| `trimProfOpts` | 46 | — | Sections to choose for a trim: the document's and the built-in ones, and of a manufacturer's library only those of the zone of the trim (a… |
+| `trimProfiles` | 54 | э | (building 1) |
+| `trimWallPath` | 291 | э | (shell 1) |
+| `trimPts` | 309 | — |  |
+| `trimPath` | 312 | — |  |
+| `trimFree` | 318 | — | Detaches a wall trim (its current path becomes a free polyline) |
+| `trimLen` | 323 | — |  |
+| `trimChain` | 331 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
+| `trimWallAdd` | 361 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1) |
+| `trimSAt` | 400 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
+| `plParam` | 432 | — | Length parameter of the nearest point of a polyline (free trims) |
+| `plSub` | 452 | — |  |
+| `trimRemovePiece` | 474 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
+| `mkTrimGap` | 503 | — |  |
+| `defineTools: trimgap` | 561 | — | Удалить участок плинтуса / профиля между двумя точками |
+| `trimRound` | 569 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
+| `XT.trim` | 575 | — |  |
 
 ### src/blocks/finishes/curtains.js (807 строк)
 
@@ -306,7 +331,7 @@ The molding layout editor: an elevation of the wall face with its openings, wher
 | `mlSheetDims` | 1078 | э | Dimensions of a molding for a 3D view on a sheet (an elevation): the chains of offsets and the molding's own dimensions, as 3D dimensions (… (views 1) |
 | `mlFacing` | 1131 | э | Does a molding face the view direction f (looking along f)? (views 1) |
 
-### src/blocks/finishes/moldings.js (919 строк)
+### src/blocks/finishes/moldings.js (921 строк)
 
 Wall moldings: a profile is swept along a geometry drawn on the face of a wall
 
@@ -332,8 +357,8 @@ Wall moldings: a profile is swept along a geometry drawn on the face of a wall
 | `mlLayout` | 332 | в | The layout: [{path:[[s,z]…], closed, len, corners}], skipping frames over openings |
 | `mlDecorMesh` | 463 | — | A stucco element as a low relief: discs, ellipses, plates (mb in the face frame: x along, y up, z off) |
 | `XT.molding` | 554 | — |  |
-| `moldingAt` | 778 | э | A molding entity on the wall face near p (whole wall, or s0…s1) (samples 2) |
-| `mkMolding` | 804 | — |  |
-| `defineTools: molding` | 877 | — | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке |
-| `mlChains` | 888 | в | Chain dimensions of a layout in face coordinates (x from the left end of the face, z from the floor): under every row of frames — from the… |
-| `migrate.step(order 20)` | 917 | — |  |
+| `moldingAt` | 780 | э | A molding entity on the wall face near p (whole wall, or s0…s1) (samples 2) |
+| `mkMolding` | 806 | — |  |
+| `defineTools: molding` | 879 | — | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке |
+| `mlChains` | 890 | в | Chain dimensions of a layout in face coordinates (x from the left end of the face, z from the floor): under every row of frames — from the… |
+| `migrate.step(order 20)` | 919 | — |  |

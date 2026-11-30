@@ -634,8 +634,10 @@ XT.molding = {
     if (!M) return null;
     const pr = mlProf(e.prof);
     const pw = Math.max(...pr.pts.map(p => p[1]));
-    // profile in the sweep frame: X — across the path (centred), Y — off the wall
-    const pts = pr.pts.map(([x, y]) => [y - pw / 2, x + 0.5]);
+    // profile in the sweep frame: X — across the path (centred), Y — off the wall; the section hangs from its top (y goes down),
+    // but a plinth section of a manufacturer's library (y goes up from the floor) stands upright
+    const up = pr.zone === 'floor';
+    const pts = pr.pts.map(([x, y]) => [(up ? pw - y : y) - pw / 2, x + 0.5]);
     const A = M.wi.arc,
       sd = e.side || 1;
     void sd;

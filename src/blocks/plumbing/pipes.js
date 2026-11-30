@@ -47,10 +47,9 @@ import {
   sewerChecks
 } from './pipe-network.js';
 import {
-  SF_COL,
-  SF_FIT,
-  SF_SOCK,
+  PK_DIAMS,
   sfitChain,
+  sfitCols,
   sfitCutName,
   sfitCutPaths,
   sfitDraw3,
@@ -58,10 +57,12 @@ import {
   sfitElbowName,
   sfitInsDef,
   sfitKey,
+  sfitLens,
   sfitOn,
   sfitPieces,
   sfitPipeName,
   sfitRows,
+  sfitSer,
   sfitSplits,
   sfitTrim
 } from './sewer-fit.js';
@@ -89,7 +90,7 @@ migrate.step(() => {
 }, 55);
 export const PD = { water: [16, 20, 25, 32, 40], sewer: [32, 40, 50, 75, 110], heat: [16, 20, 25, 32] };
 // minimal slopes, typical values (SNiP 2.04.01-85 п.18.2 / СП 30.13330): Ø40–50 — 0,03; Ø85–110 — 0,02
-export const SEW_MIN = { 32: 0.03, 40: 0.03, 50: 0.03, 75: 0.02, 110: 0.02 };
+export const SEW_MIN = { 32: 0.03, 40: 0.03, 50: 0.03, 75: 0.02, 90: 0.02, 110: 0.02 };
 export const pkind = e => (PSYS[e.sys] || PSYS.hvs).kind;
 export function pipeZ(e) {
   if (e.lay === 'screed' && pkind(e) !== 'sewer' && typeof floorAt === 'function')
@@ -412,7 +413,7 @@ export function pipeModules(e) {
       };
       if (lib.t === 'sock') {
         if (sewStd) {
-          const R = sfitPieces(run.L, e.slen === 'one', lib.len);
+          const R = sfitPieces(run.L, e.slen === 'one', sfitLens(e, lib.len));
           run.pieces = R.pieces;
           run.joints = R.joints;
         } else {
@@ -890,9 +891,9 @@ XT.pipe = {
     const mb = MB();
     const r = e.d / 2;
     const sew = sfitOn(e);
-    const col = sew ? SF_COL : pipeCol(e, sy);
+    const col = sew ? sfitCols(e).pipe : pipeCol(e, sy);
     const fcol = sew
-      ? SF_SOCK
+      ? sfitCols(e).sock
       : pipeReal()
         ? rgbHex(hex2rgb(col).map(c => c * 0.86))
         : rgbHex(hex2rgb(col).map(c => c * 0.7));
@@ -983,7 +984,7 @@ XT.pipe = {
     }
     drawModuleClips(mb, e);
     FP.put(mb);
-    sfitDraw3(e, mb, SF_FIT);
+    sfitDraw3(e, mb, sfitCols(e).fit);
     for (const t of pipeTeesOf(e)) {
       const o = byId(t.host);
       if (!o || FP.tee(t) || sfitOn(e)) continue;
@@ -1058,7 +1059,12 @@ XT.pipe = {
           [
             ['Система', 'sys', 's', Object.entries(PSYS).map(([a, b]) => [a, `${b.n} · ${b.full}`])],
             ['Материал', 'mat', 's', PMAT[k].map(m => [m, m])],
-            ['Диаметр, мм', 'd', 's', PD[k].map(d => [d, 'Ø' + d])],
+            [
+              'Диаметр, мм',
+              'd',
+              's',
+              (k === 'sewer' && (sfitSer(e) === 'polokal' || e.d === 90) ? PK_DIAMS : PD[k]).map(d => [d, 'Ø' + d])
+            ],
             [
               'Прокладка',
               'lay',
@@ -1078,6 +1084,15 @@ XT.pipe = {
             ...(k === 'sewer' ? [['Уклон (доля, 0,02 = 2 см/м)', 'slope', 'n', '0.001']] : []),
             ...(k === 'sewer'
               ? [
+                  [
+                    'Серия',
+                    'sser',
+                    's',
+                    [
+                      ['pp', 'ПП (стандартные детали)'],
+                      ['polokal', 'Poloplast POLO-KAL NG (модели)']
+                    ]
+                  ],
                   [
                     'Повороты',
                     'sturn',
@@ -1102,7 +1117,8 @@ XT.pipe = {
                     's',
                     [
                       ['cap', 'заглушка'],
-                      ['rev', 'ревизия']
+                      ['rev', 'ревизия'],
+                      ...(sfitSer(e) === 'polokal' ? [['cond', 'конденсатосборник ½″']] : [])
                     ]
                   ],
                   [
@@ -1263,6 +1279,9 @@ XT.pipe = {
       e.layer = ensureLayer(k === 'sewer' ? 'Канализация' : k === 'heat' ? 'Отопление' : 'Водоснабжение');
     }
     if (p === 'd') e.d = +v;
+    // DN90 exists only in the series POLO-KAL NG: back to the standard series the pipe takes the nearest DN of the common ruler
+    if (p === 'sser' && v !== 'polokal' && e.d === 90) e.d = 110;
+    if (p === 'sser' && v !== 'polokal' && e.endfit === 'cond') e.endfit = 'cap';
   },
   spec(e, put) {
     const k = pkind(e),

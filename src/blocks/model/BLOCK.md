@@ -19,7 +19,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 86, electrical 83, hvac 46, plumbing 43, shell 24, samples 20, drafting 19, views 15, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 6, commands 4, heating 4, checks 1, network 1, routing 1, spec 1 | — |
+| `S.ents` | building 86, electrical 83, hvac 46, plumbing 44, shell 24, samples 20, drafting 19, views 15, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 6, commands 4, heating 4, checks 1, network 1, routing 1, spec 1 | — |
 | `S.layers` | shell 17, views 8, drafting 7, io 3, samples 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 23, drafting 13, views 10, commands 9, view3d 5, building 3, electrical 3, view2d 3, io 2 | — |
@@ -68,7 +68,7 @@
 | `OVR` | `src/core/document.js` | shell (1) |
 | `phaseMode` | `src/core/document.js` | drafting (2), shell (2), views (2) |
 | `pickable` | `src/core/document.js` | shell (4), building (2), commands (2), drafting (1), view2d (1), view3d (1) |
-| `S` | `src/core/document.js` | building (33), electrical (25), plumbing (20), shell (20), hvac (15), drafting (13), views (13), finishes (8), furniture (8), io (8), view3d (6), agent (4), network (4), view2d (4), routing (3), samples (3), commands (2), checks (1), heating (1), spec (1), uikit (1) |
+| `S` | `src/core/document.js` | building (33), electrical (25), plumbing (21), shell (20), hvac (15), drafting (13), views (13), finishes (8), furniture (8), io (8), view3d (6), agent (4), network (4), view2d (4), routing (3), samples (3), commands (2), checks (1), heating (1), spec (1), uikit (1) |
 | `scrDimmed` | `src/core/document.js` | view2d (1), view3d (1) |
 | `scrHidden` | `src/core/document.js` | view3d (2) |
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |

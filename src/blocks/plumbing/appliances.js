@@ -20,6 +20,7 @@ import { CHR, FIXK } from './fixtures.js';
 import { hsSolve } from './hose-solver.js';
 import { PCHR, hoseSweep, uHook } from './plumb-parts.js';
 import { sewObstacles } from './sewer-gen.js';
+import { vtHoseFor } from './viega-traps.js';
 import { wvFace, wvValve } from './wall-valve.js';
 import { woutValveFor } from './water-outlet.js';
 
@@ -201,7 +202,11 @@ export function wmBehind(e, w, z) {
 const wmKey = e => {
   const sd = wmSides(e);
   // the build depends on the finished face at the points and on the valves of the outlets that serve them
-  const t = wmSpots(e).map(q => [Math.round(wvFace(e, q.z)), ...(woutValveFor(e, q) || []).map(Math.round)]);
+  const t = wmSpots(e).map(q => [
+    Math.round(wvFace(e, q.z)),
+    ...(woutValveFor(e, q) || []).map(Math.round),
+    ...(vtHoseFor(e, q) || []).map(Math.round)
+  ]);
   return sd.tap + sd.sew + JSON.stringify(t);
 };
 /** The panel rows «Подводы» and «Длина шланга» of a machine that has connection points (none for a dryer with a container). */
@@ -248,6 +253,28 @@ function wmHoses(e, spots, tapOut) {
     } else {
       const kc = q.role === 'kc',
         rr = kc ? 8 : 11;
+      // a built-in trap Viega beside the point: the hose goes down from the barb of its elbow and is pushed on it (no arch, no hook)
+      const vb = kc ? null : vtHoseFor(e, q);
+      if (vb) {
+        const dv = Math.sign(vb[0] - A[0]) || 1;
+        hoses.push({
+          q,
+          A,
+          B: vb,
+          kind: 'in',
+          dx: dv,
+          xe: dv * (w2 + rr + 8),
+          yA,
+          r: rr,
+          R: 40,
+          len,
+          rib: true,
+          col: '#8f979f',
+          kc,
+          vt: true
+        });
+        continue;
+      }
       const B = [q.x, 60, q.z + 70 + 12],
         dx = Math.sign(B[0] - A[0]) || 1;
       const R = 40,
@@ -312,12 +339,15 @@ function wmBuildConn(mb, e) {
       );
     } else {
       const kc = h.kc;
-      mb.tag('Сифон для стиральной машины');
-      mb.box(q.x - 30, wvFace(e, q.z), q.z - 90, q.x + 30, 60, q.z + 30, '#eceff1');
-      mb.tube([q.x, 60, q.z + 30], [q.x, 60, q.z + 70], 12, '#eceff1', 12);
+      if (!h.vt) {
+        mb.tag('Сифон для стиральной машины');
+        mb.box(q.x - 30, wvFace(e, q.z), q.z - 90, q.x + 30, 60, q.z + 30, '#eceff1');
+        mb.tube([q.x, 60, q.z + 30], [q.x, 60, q.z + 70], 12, '#eceff1', 12);
+      }
       mb.tag(kc ? 'Шланг слива конденсата (гофра)' : 'Шланг сливной (гофра)');
       mb.tube([fx, 20, fz], [fx, h.A[1], fz], h.r * 0.5, h.col, 10);
       hoseSweep(mb, pts, h.r, h.col, true);
+      if (h.vt) return;
       // the U-hook holds the arch of the hose over the trap: at the highest point of the end part, across the hose
       let hi = pts.length - 1;
       for (let i = Math.floor(pts.length / 2); i < pts.length; i++) if (pts[i][2] > pts[hi][2]) hi = i;

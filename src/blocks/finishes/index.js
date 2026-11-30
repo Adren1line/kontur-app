@@ -11,6 +11,7 @@ export {
   ceilShadowGaps
 } from './ceiling-edges.js';
 export { curtainAtWindow } from './curtains.js';
+export { EVR_PROFILES, evrFind, evrInfoHtml, evrThumb } from './evroplast.js';
 export { facePath } from './finish-path.js';
 export {
   FACE_BLOCKERS,

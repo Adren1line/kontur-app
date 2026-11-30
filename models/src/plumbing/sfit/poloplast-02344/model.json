@@ -1,0 +1,109 @@
+{
+  "id": "poloplast-02344",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02344",
+  "name": "Ревизия DN110 PKRE",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02344: Ревизия DN110 PKRE",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02344: Ревизия DN110 PKRE",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02344: Ревизия DN110 PKRE",
+      "col": "#e9ebeb"
+    },
+    "mat3": {
+      "tag": "Poloplast POLO-KAL NG 02344: Ревизия DN110 PKRE",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "rev",
+    "dn": {
+      "a": 110,
+      "b": 110
+    },
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "cBy": {
+      "a": [
+        0,
+        0,
+        277.5
+      ],
+      "b": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pipe": [
+      {
+        "id": "a",
+        "d": 110,
+        "kind": "spig",
+        "stop": 51.7
+      },
+      {
+        "id": "b",
+        "d": 110,
+        "kind": "sock",
+        "stop": 66
+      }
+    ],
+    "src": "02344 Ревизия DN110 PKRE POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 110,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø110, гладкий конец: в раструб трубы на 51.7 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 110,
+      "p": [
+        0,
+        0,
+        277.5
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Ø110, раструб: труба упирается на 66 мм"
+    }
+  ]
+}

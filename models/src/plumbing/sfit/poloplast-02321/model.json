@@ -1,0 +1,66 @@
+{
+  "id": "poloplast-02321",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02321",
+  "name": "Заглушка DN40 PKM",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02321: Заглушка DN40 PKM",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02321: Заглушка DN40 PKM",
+      "col": "#d3d6d6"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "cap",
+    "dn": {
+      "a": 40
+    },
+    "c": [
+      0,
+      0,
+      32.5
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 40,
+        "kind": "spig",
+        "stop": 32.5
+      }
+    ],
+    "src": "02321 Заглушка DN40 PKM POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 40,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø40, гладкий конец: в раструб трубы на 32.5 мм"
+    }
+  ]
+}
