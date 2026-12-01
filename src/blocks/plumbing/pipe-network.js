@@ -350,6 +350,25 @@ export function sewerChecks(e) {
         msg: `Труба Ø${e.d} меньше выпуска прибора Ø${q.d} — сужение по ходу стока недопустимо.`,
         p: en.p
       });
+    // the drain bend of an installation frame turned to an angle: the pipe leaves along the axis of the bend (the bend is turned and cut on site)
+    if (q.dirW && q.fix.kind === 'wcinst' && (q.fix.cfg || {}).drainDir === 'angle' && e.pts.length > 1) {
+      const j = en.i === 0 ? 1 : en.i - 1,
+        v = [e.pts[j].x - e.pts[en.i].x, e.pts[j].y - e.pts[en.i].y, zs[j] - zs[en.i]],
+        L = Math.hypot(v[0], v[1], v[2]),
+        dw = q.dirW,
+        Ld = Math.hypot(dw[0], dw[1], dw[2]) || 1;
+      const ang =
+        L > 1
+          ? (Math.acos(Math.max(-1, Math.min(1, (v[0] * dw[0] + v[1] * dw[1] + v[2] * dw[2]) / L / Ld))) * 180) /
+            Math.PI
+          : 0;
+      if (ang > 3)
+        out.push({
+          lvl: 'warn',
+          msg: `Труба уходит от отвода инсталляции под ${fmt(ang)}° к его оси — поверните отвод («Выпуск: под углом») по трубе или поставьте отвод канализации.`,
+          p: en.p
+        });
+    }
     const zo = zs[en.i === 0 ? zs.length - 1 : 0];
     if (!both && zs[en.i] < zo - 2)
       out.push({

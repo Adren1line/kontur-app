@@ -1372,5 +1372,10 @@
   "803-conduit-clips-browser.test.js": [
     "electrical",
     "view3d"
+  ],
+  "804-inst-drain-angle.test.js": [
+    "plumbing",
+    "commands",
+    "catalog"
   ]
 }

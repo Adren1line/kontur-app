@@ -733,15 +733,60 @@ function instModelPort(g, id) {
   const q = ((libModelInfo(g.model) || {}).ports || []).find(p => p.id === id);
   return q ? { x: q.p[0], y: g.yF + q.p[1], z: q.p[2] + g.dz } : null;
 }
+/** The least and the default length of the leg of the drain bend of an installation frame, mm (the leg is cut on site). */
+const INST_LEG_MIN = 120;
+/**
+ * The end of the drain bend of an installation frame in the plane behind the frame (y = g.yB): the bend turns about the axis of the outlet
+ * to any angle and its leg is cut on site (rule of the owner, 2026-12-01). Returns { x, z, dir, A, L, full, cut }: the point of the end,
+ * the unit vector of the flow, the angle from «down» (deg, + to the right), the length of the leg, the uncut length and whether it is cut
+ * (a cut leg is a plain end — the socket of the next pipe goes onto it).
+ */
+function instDrainEnd(g) {
+  const full = g.M.W / 2 + 60,
+    dz = g.drainZ;
+  if (g.dd === 'down') return { x: 0, z: 40, dir: [0, 0, -1], A: 0, L: dz - 40, full: dz - 40, cut: false };
+  if (g.dd !== 'angle') {
+    const s2 = g.dd === 'left' ? -1 : 1;
+    return { x: s2 * full, z: dz, dir: [s2, 0, 0], A: 90 * s2, L: full, full, cut: false };
+  }
+  const A = Math.max(-90, Math.min(90, +g.c.drainA || 0)),
+    sn = Math.sin((A * Math.PI) / 180),
+    cs = Math.cos((A * Math.PI) / 180);
+  // the end does not go below 40 mm of the floor of the frame
+  const room = cs > 1e-6 ? (dz - 40) / cs : Infinity;
+  const L = Math.max(INST_LEG_MIN, Math.min(+g.c.drainL > 0 ? +g.c.drainL : full, full, room));
+  return { x: sn * L, z: dz - cs * L, dir: [sn, 0, -cs], A, L, full, cut: L < full - 0.5 };
+}
+/** The bend of the drain turned to an angle: the tube from the outlet to the end of the (cut) leg and, on an uncut leg, the adapter Ø90/110. */
+function instDrainDraw(mb, g, y1, bc) {
+  const d = instDrainEnd(g),
+    dz = g.drainZ,
+    yB = g.yB;
+  mb.tag('Отвод канализации Ø90');
+  sanPipe(
+    mb,
+    [
+      [0, y1, dz],
+      [0, yB, dz],
+      [d.x, yB, d.z]
+    ],
+    45,
+    bc,
+    70,
+    16
+  );
+  if (!d.cut) {
+    mb.tag('Переходник Ø90/110');
+    mb.tube([d.x - d.dir[0] * 90, yB, d.z - d.dir[2] * 90], [d.x, yB, d.z], 55, bc, 16);
+  }
+}
 function instPorts(e) {
   const g = instGeo(e),
     M = g.M;
+  const de = instDrainEnd(g);
   const mk = g.model ? instModelPort(g, 'sewer110') : null,
     mw = g.model ? instModelPort(g, 'inlet') : null;
-  const kp =
-    g.dd === 'down'
-      ? mk || { x: 0, y: g.yB, z: 40 }
-      : { x: (g.dd === 'left' ? -1 : 1) * (M.W / 2 + 60), y: g.yB, z: g.drainZ };
+  const kp = g.dd === 'down' ? mk || { x: 0, y: g.yB, z: 40 } : { x: de.x, y: g.yB, z: de.z };
   const wp =
     mw && (g.side === 'left' || g.side === 'right')
       ? { ...mw, x: (g.side === 'right' ? 1 : -1) * Math.abs(mw.x) }
@@ -755,7 +800,12 @@ function instPorts(e) {
       s: 'k',
       d: 110,
       ...kp,
-      n: `выпуск DN90 → 90/110, ${g.dd === 'down' ? 'вниз в пол' : g.dd === 'left' ? 'влево' : 'вправо'}`
+      dir: de.dir,
+      ...(de.cut ? { spig: true } : {}),
+      n:
+        g.dd === 'angle'
+          ? `выпуск DN90, отвод под ${fmt(Math.abs(de.A))}° ${de.A < 0 ? 'влево' : de.A > 0 ? 'вправо' : 'вниз'}, ${de.cut ? `подрезан до ${fmt(de.L)} мм (гладкий конец)` : 'не подрезан'}`
+          : `выпуск DN90 → 90/110, ${g.dd === 'down' ? 'вниз в пол' : g.dd === 'left' ? 'влево' : 'вправо'}`
     },
     {
       s: 'hvs',
@@ -897,24 +947,7 @@ function buildInstModel(mb, g, mdl) {
     WH = '#f2f3f5',
     bc = M.bendCol,
     drainZ = g.drainZ;
-  if (g.dd !== 'down') {
-    const s2 = g.dd === 'left' ? -1 : 1;
-    mb.tag('Отвод канализации Ø90');
-    sanPipe(
-      mb,
-      [
-        [0, yF + 12, drainZ],
-        [0, g.yB, drainZ],
-        [s2 * (W / 2 + 60), g.yB, drainZ]
-      ],
-      45,
-      bc,
-      70,
-      16
-    );
-    mb.tag('Переходник Ø90/110');
-    mb.tube([s2 * (W / 2 - 30), g.yB, drainZ], [s2 * (W / 2 + 60), g.yB, drainZ], 55, bc, 16);
-  }
+  if (g.dd !== 'down') instDrainDraw(mb, g, yF + 12, bc);
   const yEnd = y0 + (P ? 70 : 40),
     tip = yF + 50;
   mb.tag('Шпильки M12');
@@ -1049,21 +1082,7 @@ function buildInstFactory(mb, g) {
     mb.tag('Переходник Ø90/110');
     mb.tube([0, yB, 120], [0, yB, 40], 55, bc, 16);
   } else {
-    const s2 = g.dd === 'left' ? -1 : 1;
-    sanPipe(
-      mb,
-      [
-        [0, yF + 5, dz],
-        [0, yB, dz],
-        [s2 * (W / 2 + 60), yB, dz]
-      ],
-      45,
-      bc,
-      70,
-      16
-    );
-    mb.tag('Переходник Ø90/110');
-    mb.tube([s2 * (W / 2 - 30), yB, dz], [s2 * (W / 2 + 60), yB, dz], 55, bc, 16);
+    instDrainDraw(mb, g, yF + 5, bc);
   }
   mb.tag('Рама инсталляции');
   mb.box(-70, yF - 40, dz - 75, 70, yF, dz - 50, fc);
@@ -1260,9 +1279,27 @@ function instPanel(e) {
       [
         ['left', 'влево (отвод повёрнут)'],
         ['right', 'вправо (отвод повёрнут)'],
-        ['down', 'вниз, в пол']
+        ['down', 'вниз, в пол'],
+        ['angle', 'под углом (отвод повёрнут и подрезан)']
       ]
     ],
+    ...(g.dd === 'angle'
+      ? [
+          ['Угол отвода от вертикали, ° (− влево, + вправо)', 'cfg.drainA', 'n'],
+          ['Длина отвода после подрезки, мм (0 — не резать)', 'cfg.drainL', 'n'],
+          [
+            '',
+            esc(
+              (d =>
+                `конец отвода на ${fmt(d.z)} мм от пола рамы, ${fmt(Math.abs(d.x))} мм ${d.x < 0 ? 'влево' : 'вправо'} от оси; ` +
+                (d.cut ? 'гладкий конец входит в раструб следующей детали' : 'на конце переходник Ø90/110'))(
+                instDrainEnd(g)
+              )
+            ),
+            'r'
+          ]
+        ]
+      : []),
     [
       'Монтаж рамы',
       'cfg.mount',

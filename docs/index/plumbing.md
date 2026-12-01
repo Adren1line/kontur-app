@@ -660,7 +660,7 @@ Water pipes that rise from the floor to a connection point on a wall (a wall out
 | `pwSpec` | 392 | в | Specification rows of the in-wall parts of a pipe: chase and its filling (m), a niche (pcs) for a solid wall; a cross-piece (m) and the cut… |
 | `pwIssues` | 439 | в | Issues of the in-wall parts of a pipe: [{ lvl, msg, p }] — a chase in a load-bearing / RC wall (warning), a chase deeper than half of the w… |
 
-### src/blocks/plumbing/pipe-network.js (396 строк)
+### src/blocks/plumbing/pipe-network.js (415 строк)
 
 Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 
@@ -682,10 +682,10 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeHyd` | 296 | в |  |
 | `isRiserF` | 330 | — |  |
 | `sewerChecks` | 331 | в |  |
-| `pipeTeesOf` | 378 | в |  |
-| `initPipeNetwork` | 384 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `pipeTeesOf` | 397 | в |  |
+| `initPipeNetwork` | 403 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1628 строк)
+### src/blocks/plumbing/pipes.js (1630 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -719,17 +719,17 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `pipeBendSave` | 282 | в | What the arcs of the «auto» turns of the pipe save against the sharp corners, mm |
 | `pipeModules` | 285 | в |  |
 | `pipeFittingsBase` | 474 | — |  |
-| `pipeDrawModules` | 587 | — |  |
-| `pipePortApproach` | 690 | — | The straight stub of a pipe end that stands at a port with its own direction (a radiator, a catalogue element, a fan coil: D — the unit vec… |
-| `pipeNearestOnPaths` | 724 | — | The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path |
-| `pipePath3Base` | 740 | — |  |
-| `drawPipePlan` | 793 | — |  |
-| `XT.pipe` | 852 | — |  |
-| `pipePicker` | 1501 | — |  |
-| `pipePath3` | 1593 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeFittings` | 1598 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1604 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1616 | — | Трубопровод ХВС/ГВС/К |
+| `pipeDrawModules` | 589 | — |  |
+| `pipePortApproach` | 692 | — | The straight stub of a pipe end that stands at a port with its own direction (a radiator, a catalogue element, a fan coil: D — the unit vec… |
+| `pipeNearestOnPaths` | 726 | — | The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path |
+| `pipePath3Base` | 742 | — |  |
+| `drawPipePlan` | 795 | — |  |
+| `XT.pipe` | 854 | — |  |
+| `pipePicker` | 1503 | — |  |
+| `pipePath3` | 1595 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeFittings` | 1600 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1606 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1618 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (60 строк)
 
@@ -783,7 +783,7 @@ Risers with inlet nodes (tees, angle taps) and sewer risers
 | `defineTools: riserk` | 567 | — | Стояк канализации Ø110: тройники, ревизия |
 | `defineTools: inst` | 573 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
 
-### src/blocks/plumbing/sanitary-lib.js (2130 строк)
+### src/blocks/plumbing/sanitary-lib.js (2167 строк)
 
 Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 
@@ -819,36 +819,38 @@ Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 | `instReinfPieces` | 720 | — | Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them |
 | `instReinfDims` | 724 | — |  |
 | `instModelPort` | 732 | — | Connection point of a library model by id, in the frame of the item (the model is placed by its drain axis) |
-| `instPorts` | 736 | — |  |
-| `buildPlate` | 770 | — |  |
-| `buildInst` | 804 | — | 3D of the installation: the library model at every distance once it is loaded; the factory graphics only while the file loads (and when it… |
-| `buildInstShaft` | 812 | — | The revision shaft around the flush plate |
-| `instSideBox` | 822 | — | Box between x0..x1 of one side (s = ±1, x0 < x1 are absolute distances from the axis) |
-| `instRectRing` | 826 | — | Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise |
-| `buildInstLegs` | 847 | — | Telescopic legs of a library installation (the «legs» of its model.json): the feet of the model stand on the base (the top of the screed, w… |
-| `buildInstModel` | 878 | — | A library model in place of the factory frame / tank / inlet / bend: the model is shifted so that its drain Ø90 comes to the drain axis of… |
-| `buildInstTail` | 941 | — | The finishing of the installation common to every graphics: the flush plate, the pan, the reinforcement and the box |
-| `buildInstFactory` | 948 | — | The factory (procedural) graphics of the frame, tank, inlet and bend |
-| `buildInstReinf` | 1078 | — |  |
-| `buildInstBox` | 1140 | — |  |
-| `instPlan` | 1172 | — |  |
-| `instPanel` | 1227 | — |  |
-| `sanInfoHTML` | 1390 | в |  |
-| `instInfo` | 1393 | — |  |
-| `instSpec` | 1417 | — |  |
-| `floorOf` | 1467 | в |  |
-| `floorGeo` | 1470 | — |  |
-| `floorPorts` | 1477 | — |  |
-| `buildFloorWC` | 1487 | — |  |
-| `floorPlan` | 1573 | — |  |
-| `floorPanel` | 1596 | — |  |
-| `floorInfo` | 1641 | — |  |
-| `floorSpec` | 1656 | — |  |
-| `SANF` | 1707 | в |  |
-| `sanSideSVG` | 1821 | — |  |
-| `openSanLib` | 1902 | э | (shell 2) |
-| `initSanitaryLib` | 2118 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `bus.on('libmodel') в initSanitaryLib` | 2120 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
+| `instDrainEnd` | 744 | — | The end of the drain bend of an installation frame in the plane behind the frame (y = g.yB): the bend turns about the axis of the outlet to… |
+| `instDrainDraw` | 761 | — | The bend of the drain turned to an angle: the tube from the outlet to the end of the (cut) leg and, on an uncut leg, the adapter Ø90/110 |
+| `instPorts` | 783 | — |  |
+| `buildPlate` | 820 | — |  |
+| `buildInst` | 854 | — | 3D of the installation: the library model at every distance once it is loaded; the factory graphics only while the file loads (and when it… |
+| `buildInstShaft` | 862 | — | The revision shaft around the flush plate |
+| `instSideBox` | 872 | — | Box between x0..x1 of one side (s = ±1, x0 < x1 are absolute distances from the axis) |
+| `instRectRing` | 876 | — | Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise |
+| `buildInstLegs` | 897 | — | Telescopic legs of a library installation (the «legs» of its model.json): the feet of the model stand on the base (the top of the screed, w… |
+| `buildInstModel` | 928 | — | A library model in place of the factory frame / tank / inlet / bend: the model is shifted so that its drain Ø90 comes to the drain axis of… |
+| `buildInstTail` | 974 | — | The finishing of the installation common to every graphics: the flush plate, the pan, the reinforcement and the box |
+| `buildInstFactory` | 981 | — | The factory (procedural) graphics of the frame, tank, inlet and bend |
+| `buildInstReinf` | 1097 | — |  |
+| `buildInstBox` | 1159 | — |  |
+| `instPlan` | 1191 | — |  |
+| `instPanel` | 1246 | — |  |
+| `sanInfoHTML` | 1427 | в |  |
+| `instInfo` | 1430 | — |  |
+| `instSpec` | 1454 | — |  |
+| `floorOf` | 1504 | в |  |
+| `floorGeo` | 1507 | — |  |
+| `floorPorts` | 1514 | — |  |
+| `buildFloorWC` | 1524 | — |  |
+| `floorPlan` | 1610 | — |  |
+| `floorPanel` | 1633 | — |  |
+| `floorInfo` | 1678 | — |  |
+| `floorSpec` | 1693 | — |  |
+| `SANF` | 1744 | в |  |
+| `sanSideSVG` | 1858 | — |  |
+| `openSanLib` | 1939 | э | (shell 2) |
+| `initSanitaryLib` | 2155 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `bus.on('libmodel') в initSanitaryLib` | 2157 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
 
 ### src/blocks/plumbing/sewer-fit.js (1730 строк)
 

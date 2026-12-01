@@ -504,6 +504,8 @@ function pipeFittingsBase(e) {
         out.push({ key: 'mfc' + e.d, name: `Подключение к коллектору (евроконус / фитинг) Ø${e.d}` });
         continue;
       }
+      // a cut drain bend of an installation frame is a plain end: it goes into the socket of the pipe, no collar is bought
+      if (k === 'sewer' && q.spig && q.d === e.d) continue;
       out.push(
         src
           ? {

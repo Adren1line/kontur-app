@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.126 — отвод инсталляции под углом
+
+- `plumbing/sanitary-lib.js`: `instDrainEnd`, `instDrainDraw`, `cfg.drainDir = 'angle'`, `cfg.drainA`, `cfg.drainL`; порт `k` с `dir` и `spig`; проверка оси в `sewerChecks`, без манжеты в `pipes.js`. Тест 804.
+
 ## v59.125 — держатели гофры
 
 - `electrical/conduit-clips.js`: таблица размеров, модель, расстановка, спецификация; `routing.js` `assignLanes` — шаг ряда по держателю, `cable-hops.js` `wireStackPass` — ряд вместо стопки, `wireHopPass` хранит `R.hops`; настройка `S.elec.conduitClips`. Тесты 802, 803. Эталоны квартиры и виллы обновлены.

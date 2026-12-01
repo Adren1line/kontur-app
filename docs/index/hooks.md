@@ -159,7 +159,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:96 | src/blocks/plumbing/manifold-ed.js:1632 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2120 |
+| `libmodel` | src/blocks/catalog/model-lib.js:96 | src/blocks/plumbing/manifold-ed.js:1632 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2157 |
 | `model:ents-changed` | src/core/history.js:391 | — |
 
 ## specSection
