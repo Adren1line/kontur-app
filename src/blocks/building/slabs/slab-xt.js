@@ -18,7 +18,7 @@ import { edgeGrips } from '../../drafting/index.js';
 import { log } from '../../uikit/index.js';
 import { pathPoly, pickAt } from '../../view2d/index.js';
 import { buildSlab3 } from '../../view3d/index.js';
-import { slabHoles, slabOutline } from './railings.js';
+import { slabHoles, slabOutline, slabRiserHoles } from './railings.js';
 import { slabPierce } from './second-light.js';
 
 XT.slab = {
@@ -46,6 +46,7 @@ XT.slab = {
     pathPoly(e.pts);
     ctx.lineWidth = o.hover ? 2 : 1;
     ctx.stroke();
+    slabPassMarks(e);
   },
   k3own: true,
   k3: e => [slabOutline(e), e.th, e.z, slabHoles(e), slabPierce(e)],
@@ -75,6 +76,28 @@ XT.slab = {
   }
 };
 
+/** Plan symbol of the holes that risers and shafts make in the slab: the dashed contour and a cross, like an opening (shole). */
+function slabPassMarks(e) {
+  const hs = slabRiserHoles(e);
+  if (!hs.length) return;
+  ctx.save();
+  ctx.strokeStyle = '#e07a5f';
+  ctx.lineWidth = 1.3;
+  ctx.setLineDash([4, 3]);
+  for (const h of hs) {
+    pathPoly(h);
+    ctx.stroke();
+    const n = h.length,
+      k = n >> 1;
+    ctx.setLineDash([]);
+    pathPoly([h[0], h[k]], false);
+    ctx.stroke();
+    pathPoly([h[n >> 2], h[(3 * n) >> 2]], false);
+    ctx.stroke();
+    ctx.setLineDash([4, 3]);
+  }
+  ctx.restore();
+}
 /** Properties panel of a slab (XT.slab.panel): the area and the button that takes the outline from a polyline. */
 function slabPanel(e) {
   return `<dt>Площадь</dt><dd>${(Math.abs(polyArea(e.pts)) / 1e6).toFixed(2)} м²</dd>`;

@@ -608,7 +608,7 @@ Links of the ventilation risers of neighbouring levels through the slab (the com
 | `ventLinkAction` | 566 | в | The panel buttons of a riser: 'vlup' / 'vldown' link its nearest end to the nearest riser of the level above / below, 'vldel:<id>' removes… |
 | `ventLinkInfo` | 609 | в | Rows of the properties of a duct: the link of floors that it belongs to (a transition it was built by) or its vertical end is joined by |
 
-### src/blocks/hvac/vent-shafts.js (851 строк)
+### src/blocks/hvac/vent-shafts.js (870 строк)
 
 Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes
 
@@ -622,12 +622,12 @@ Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes
 | `vshaftChannel` | 179 | в | The axis of channel i of a shaft in the plan and its section: { x, y, shape, d, w, hh } (a round steel channel — Ø, the others — the width… |
 | `vsPoly` | 189 | — |  |
 | `XT.vshaft` | 198 | — |  |
-| `mkVShaft` | 524 | — |  |
-| `defineTools: vshaft` | 574 | — | Вентканал / шахта |
-| `busJoint3` | 600 | в | The bus-rail joint of two rectangular sections, one drawing for rectangular ducts and shaft sections: two thin L-section flanges (1.5 mm, 2… |
-| `buildGalv` | 707 | — | 3D of a galvanised shaft: shell of bent sheets, partitions, section joints, brackets, insulation, GKL box |
-| `inlets3` | 765 | — |  |
-| `galvSpec` | 797 | — | Specification of a galvanised sheet shaft |
+| `mkVShaft` | 542 | — |  |
+| `defineTools: vshaft` | 593 | — | Вентканал / шахта |
+| `busJoint3` | 619 | в | The bus-rail joint of two rectangular sections, one drawing for rectangular ducts and shaft sections: two thin L-section flanges (1.5 mm, 2… |
+| `buildGalv` | 726 | — | 3D of a galvanised shaft: shell of bent sheets, partitions, section joints, brackets, insulation, GKL box |
+| `inlets3` | 784 | — |  |
+| `galvSpec` | 816 | — | Specification of a galvanised sheet shaft |
 
 ### src/blocks/hvac/vent-terminals.js (260 строк)
 

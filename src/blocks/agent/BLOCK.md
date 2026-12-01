@@ -92,11 +92,11 @@
 |---|---|---|
 | `src/agent/flow.js` | 350 | Two agents and the order of their work |
 | `src/agent/model.js` | 246 | The one door to the model for the agents |
-| `src/agent/ops.js` | 491 | Operations layer of the AI agent: validates and applies a JSON list of operations in ONE undo step, marks every created entity with e.ai (run, source, reason,… |
+| `src/agent/ops.js` | 503 | Operations layer of the AI agent: validates and applies a JSON list of operations in ONE undo step, marks every created entity with e.ai (run, source, reason,… |
 | `src/agent/panel.js` | 329 | Tab «Агент» of the right panel: task → understanding (correct it) → «Верно, строить» → progress → report with «Принять» / «Переделать» / «Отклонить» for the wh… |
 | `src/agent/summary.js` | 113 | Compact JSON description of the current level for the AI agent prompt |
 
-Итого: 5 модулей, 1529 строк.
+Итого: 5 модулей, 1541 строк.
 <!-- auto:end -->
 
 ## Инварианты

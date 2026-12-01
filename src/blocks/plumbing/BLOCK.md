@@ -155,18 +155,18 @@
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 26 / 139 | ок |
-| kernel | 0 | 12 / 28 | ок |
+| kernel | 0 | 13 / 29 | ок |
 | model | 1 | 28 / 95 | ок |
 | catalog | 2 | 11 / 38 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 10 / 21 | ок |
 | io | 2 | 1 / 1 | мимо depends |
-| routing | 2 | 12 / 28 | ок |
+| routing | 2 | 13 / 29 | ок |
 | spec | 2 | 1 / 1 | ок |
 | uikit | 2 | 13 / 30 | ок |
 | view2d | 2 | 5 / 14 | ок |
 | view3d | 2 | 4 / 4 | ок |
-| building | 3a | 15 / 47 | ок |
+| building | 3a | 15 / 48 | ок |
 | electrical | 3b | 2 / 3 | мимо depends, между 3b |
 | finishes | 3b | 2 / 11 | мимо depends, между 3b |
 | shell | 4 | 3 / 7 | мимо depends, выше слоем |
@@ -201,7 +201,7 @@
 | `src/blocks/plumbing/crossings.js` | 291 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
 | `src/blocks/plumbing/drain-tece.js` | 393 | TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainline (channel 700–1500 + the tile base plate II + a siphon + supports), TECEdrai… |
 | `src/blocks/plumbing/drains.js` | 561 | Floor drains (Viega, MCH, point drains) and pipes in the screed |
-| `src/blocks/plumbing/fixtures.js` | 1204 | Plumbing fixtures registry FIXK and the fixture element type |
+| `src/blocks/plumbing/fixtures.js` | 1209 | Plumbing fixtures registry FIXK and the fixture element type |
 | `src/blocks/plumbing/hose-solver.js` | 244 | The routing of flexible hoses (the filling hoses and the drain hose of a washing machine): every hose is a smooth curve from its end A to its end B that keeps… |
 | `src/blocks/plumbing/manifold-3d.js` | 271 | WebGL view of the collector node editor: the camera (orbit, pan, zoom to the cursor), the projection of a point and the ray of the cursor, the GL program and t… |
 | `src/blocks/plumbing/manifold-ed.js` | 1983 | The constructor of the collector node (window «Конструктор коллектора…»): free assembly from separate parts |
@@ -221,7 +221,7 @@
 | `src/blocks/plumbing/pipes.js` | 1571 | Pipes: systems, materials, catalogue fittings, the pipe element type |
 | `src/blocks/plumbing/plumb-cat.js` | 60 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
 | `src/blocks/plumbing/plumb-parts.js` | 561 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
-| `src/blocks/plumbing/risers.js` | 502 | Risers with inlet nodes (tees, angle taps) and sewer risers |
+| `src/blocks/plumbing/risers.js` | 560 | Risers with inlet nodes (tees, angle taps) and sewer risers |
 | `src/blocks/plumbing/sanitary-lib.js` | 2128 | Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor |
 | `src/blocks/plumbing/sewer-fit.js` | 1725 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
 | `src/blocks/plumbing/sewer-gen.js` | 636 | Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser |
@@ -231,7 +231,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 36 модулей, 25707 строк.
+Итого: 36 модулей, 25770 строк.
 <!-- auto:end -->
 
 ## Инварианты

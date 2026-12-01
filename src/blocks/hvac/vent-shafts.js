@@ -276,6 +276,22 @@ XT.vshaft = {
     }
     ctx.restore();
   },
+  /**
+   * The hole the shaft makes in the slabs it crosses (flag e.slabHole): its outline plus the gap e.holeGap (mm per side,
+   * 20 by default) — { polys, z0, z1 } from the floor of its level `lv`, or null.
+   */
+  slabHole(e, lv) {
+    if (!e.slabHole) return null;
+    const g = e.holeGap >= 0 && e.holeGap !== '' && e.holeGap != null ? +e.holeGap : 20;
+    const L = vsLayout(e);
+    const poly = [
+      [-L.W / 2 - g, -g],
+      [L.W / 2 + g, -g],
+      [L.W / 2 + g, L.D + g],
+      [-L.W / 2 - g, L.D + g]
+    ].map(([x, y]) => LP(e, x, y));
+    return { polys: [poly], z0: lv.top - (lv.slab || 200), z1: e.top || lv.h || 3000 };
+  },
   k3: e => [lvCur().h, lvCur().top, lvCur().slab],
   build3(e) {
     const L = vsLayout(e),
@@ -404,7 +420,9 @@ XT.vshaft = {
               ]
             : [['Толщина стенок, мм', 'tw', 'n']]),
           ['Поворот, °', 'rotd', 'n'],
-          ['Верх (0 — до потолка этажа)', 'top', 'n']
+          ['Верх (0 — до потолка этажа)', 'top', 'n'],
+          ['Отверстие в плите (шахта делает само)', 'slabHole', 'b'],
+          ...(e.slabHole ? [['Зазор отверстия, мм на сторону', 'holeGap', 'n']] : [])
         ]
       ],
       [
@@ -529,6 +547,7 @@ function mkVShaft() {
     return {
       type: 'vshaft',
       ...vsDefaults(kind),
+      slabHole: true,
       p: near ? pl.p : p,
       rot: near ? pl.rot : 0,
       host: near ? pl.host : null

@@ -158,10 +158,10 @@
 | `src/blocks/hvac/spec-hvac.js` | 30 | Specification section of the hvac block: the «Вентиляция» table |
 | `src/blocks/hvac/vent-api.js` | 48 | Writes into the key S.vent that the block `hvac` owns, as functions: other blocks call these instead of assigning S.vent themselves |
 | `src/blocks/hvac/vent-links.js` | 626 | Links of the ventilation risers of neighbouring levels through the slab (the common mechanism is blocks/building/slabs/level-links.js; here is what belongs to… |
-| `src/blocks/hvac/vent-shafts.js` | 851 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
+| `src/blocks/hvac/vent-shafts.js` | 870 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 24 модулей, 12998 строк.
+Итого: 24 модулей, 13017 строк.
 <!-- auto:end -->
 
 ## Инварианты

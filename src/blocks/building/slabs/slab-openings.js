@@ -293,7 +293,7 @@ export function slabPassIssues(add_) {
         'Трап с вертикальным выпуском: нужно отверстие в плите под выпуск (Ø110–160) и согласование с нижним этажом.',
         e.p
       );
-    if (e.type === 'fix' && (e.kind === 'riserK' || e.kind === 'riserW')) {
+    if (e.type === 'fix' && (e.kind === 'riserK' || e.kind === 'riserW') && !(e.cfg && e.cfg.slabHole)) {
       const pts = e.kind === 'riserK' ? [LP(e, 0, e.cfg.y)] : [LP(e, -50, e.cfg.y), LP(e, 50, e.cfg.y)];
       if (pts.some(p => !slabHoleAt(p)))
         add_(

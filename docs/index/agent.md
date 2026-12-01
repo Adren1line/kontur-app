@@ -53,7 +53,7 @@ The one door to the model for the agents
 | `agRedact` | 224 | — | Text without the API key (the key never goes into messages, logs or errors) |
 | `agErrText` | 230 | в | A model error → the text shown to the user (codes → plain Russian; the API key is cut out) |
 
-### src/agent/ops.js (491 строк)
+### src/agent/ops.js (503 строк)
 
 Operations layer of the AI agent: validates and applies a JSON list of operations in ONE undo step, marks every created entity with e.ai (run, source, reason,…
 
@@ -66,9 +66,9 @@ Operations layer of the AI agent: validates and applies a JSON list of operation
 | `agHostPos` | 78 | — |  |
 | `agOnWall` | 91 | — | Position of a wall-mounted element at point p on the nearest face of wall w |
 | `agApply` | 112 | э | (shell 1) |
-| `agRunEnts` | 468 | в |  |
-| `agAccept` | 470 | в |  |
-| `agReject` | 483 | в |  |
+| `agRunEnts` | 480 | в |  |
+| `agAccept` | 482 | в |  |
+| `agReject` | 495 | в |  |
 
 ### src/agent/panel.js (329 строк)
 

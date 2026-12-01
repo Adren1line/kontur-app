@@ -1124,6 +1124,11 @@ XT.fix = {
         ctx.fill();
       }
   },
+  /** The hole in the slabs that the fixture makes itself (risers): FIXK[kind].slabHole(e, level) → { polys, z0, z1 } | null. */
+  slabHole: (e, lv) => {
+    const K = FIXK[e.kind];
+    return K && K.slabHole ? K.slabHole(e, lv) : null;
+  },
   k3: e => [
     S.ceil,
     e.kind === 'wcinst'

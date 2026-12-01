@@ -1353,5 +1353,16 @@
     "hvac",
     "building",
     "view3d"
+  ],
+  "798-riser-slab-hole.test.js": [
+    "building",
+    "plumbing",
+    "hvac"
+  ],
+  "799-riser-slab-hole-browser.test.js": [
+    "building",
+    "plumbing",
+    "hvac",
+    "view3d"
   ]
 }

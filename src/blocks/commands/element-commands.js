@@ -1161,7 +1161,7 @@ export function mkFix(kind0) {
       rot: near ? pl.rot : rot,
       host: near ? pl.host : null,
       z: 0,
-      cfg: FIXK[kind].cfg()
+      cfg: Object.assign(FIXK[kind].cfg(), FIXK[kind].cfgNew ? FIXK[kind].cfgNew() : {})
     };
   };
   return {

@@ -470,13 +470,13 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 |---|---|---|---|
 | `LV` | 25 | э | levels (этажи) (views 4, io 3, hvac 2, samples 2, electrical 1, shell 1) |
 | `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 4, samples 3, commands 2, electrical 2, io 2, heating 1, shell 1, view3d 1) |
-| `lvById` | 43 | в |  |
+| `lvById` | 43 | э |  |
 | `lvSorted` | 46 | — |  |
 | `lvBelow` | 51 | в |  |
 | `lvMulti` | 56 | — |  |
 | `lvEnts` | 59 | — |  |
-| `WLV` | 64 | в | run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around) |
-| `WLVKEEP` | 65 | в |  |
+| `WLV` | 64 | э | run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around) |
+| `WLVKEEP` | 65 | э |  |
 | `withLevel` | 67 | э | Runs fn with the entities of level id as the current ones (no history, no events) (io 1) |
 | `withLevelView` | 90 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
 | `levelsState` | 101 | э | Mutable state of this module that other modules read or change (samples 2, io 1) |
@@ -508,7 +508,7 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CUTK` | 15 | э | Cut outlines by type and kind: CUTK['dev:flbox'] = (e, where) => [{x, y}] \| null (plumbing 2, routing 1) |
+| `CUTK` | 15 | э | Cut outlines by type and kind: CUTK['dev:flbox'] = (e, where) => [{x, y}] \| null (plumbing 3, routing 1) |
 | `cutArea` | 16 | — |  |
 | `cutHull` | 26 | — | Convex hull (CCW) of [x, y] points |
 | `planCutters` | 47 | — | Outlines that cut the floor (where 'floor') or the ceiling ('ceil') of the current level: [{ e, poly: [{x,y}], q: [[x,y]] convex CCW, box:… |
@@ -525,19 +525,21 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | `segsOf` | 292 | — |  |
 | `zoneMinusCutters` | 297 | в | A zone outline with the cutters that cross its edge taken out (columns at walls, shafts in corners): { pts, holes } — holes are the cutters… |
 
-### src/blocks/building/slabs/railings.js (287 строк)
+### src/blocks/building/slabs/railings.js (305 строк)
 
 Railings as standalone elements (galleries, openings) and slab holes
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.rail` | 22 | — |  |
-| `offsetPolyline` | 115 | э | (electrical 2) |
-| `railPosts` | 126 | — |  |
-| `mkRail` | 136 | — |  |
-| `slabOutline` | 183 | э | Outline of a slab as it is built: an edge that runs along the inner face of a wall is moved to the far face of that wall — the slab rests o… (commands 1, view3d 1) |
-| `slabHoles` | 247 | э | (view3d 1) |
-| `defineTools: rail` | 281 | — | Ограждение |
+| `XT.rail` | 23 | — |  |
+| `offsetPolyline` | 116 | э | (electrical 2) |
+| `railPosts` | 127 | — |  |
+| `mkRail` | 137 | — |  |
+| `slabOutline` | 184 | э | Outline of a slab as it is built: an edge that runs along the inner face of a wall is moved to the far face of that wall — the slab rests o… (commands 1, view3d 1) |
+| `slabHoles` | 249 | э | All holes of a slab: openings (shole), the stairs of the level below, and the holes the risers and shafts make themselves (slab-pass.js) (view3d 1) |
+| `slabRiserHoles` | 257 | в | Only the holes that the risers and shafts make themselves (for the plan symbol): [[{x,y}]] |
+| `slabHolesOwn` | 265 | — | Holes of a slab that are drawn as separate elements: openings (shole) and the stairs of the level below |
+| `defineTools: rail` | 299 | — | Ограждение |
 
 ### src/blocks/building/slabs/roof.js (378 строк)
 
@@ -582,16 +584,17 @@ Openings in slabs (penetrations) and checks of pipes passing through slabs
 | `slabPassIssues` | 275 | в |  |
 | `defineTools: shole` | 325 | — | Отверстие в плите (проходка) |
 
-### src/blocks/building/slabs/slab-xt.js (110 строк)
+### src/blocks/building/slabs/slab-xt.js (133 строк)
 
 XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.slab` | 24 | — |  |
-| `slabPanel` | 79 | — | Properties panel of a slab (XT.slab.panel): the area and the button that takes the outline from a polyline |
-| `slabPanelAfter` | 83 | — | Button row of a slab under the properties table (XT.slab.panelAfter) |
-| `bindSlabLine` | 87 | — | Binds the slab panel (XT.slab.bind): «outline from a polyline» |
+| `slabPassMarks` | 80 | — | Plan symbol of the holes that risers and shafts make in the slab: the dashed contour and a cross, like an opening (shole) |
+| `slabPanel` | 102 | — | Properties panel of a slab (XT.slab.panel): the area and the button that takes the outline from a polyline |
+| `slabPanelAfter` | 106 | — | Button row of a slab under the properties table (XT.slab.panelAfter) |
+| `bindSlabLine` | 110 | — | Binds the slab panel (XT.slab.bind): «outline from a polyline» |
 
 ### src/blocks/building/spec-building.js (415 строк)
 

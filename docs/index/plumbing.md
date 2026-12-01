@@ -152,7 +152,7 @@ Floor drains (Viega, MCH, point drains) and pipes in the screed
 | `mkDrain` | 531 | — |  |
 | `defineTools: drain` | 537 | — | Трап (Viega, MCH, TECE, точечный) |
 
-### src/blocks/plumbing/fixtures.js (1204 строк)
+### src/blocks/plumbing/fixtures.js (1209 строк)
 
 Plumbing fixtures registry FIXK and the fixture element type
 
@@ -759,20 +759,22 @@ Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with 
 | `uHook` | 541 | в | The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z… |
 | `hoseSweep` | 551 | в | A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smoo… |
 
-### src/blocks/plumbing/risers.js (502 строк)
+### src/blocks/plumbing/risers.js (560 строк)
 
 Risers with inlet nodes (tees, angle taps) and sewer risers
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `riserNodeDef` | 30 | э | (samples 2) |
-| `riserNodes` | 47 | — |  |
-| `riserNodePath` | 53 | — |  |
-| `riserWBuild` | 80 | — |  |
-| `riserWPorts` | 158 | — |  |
-| `defineTools: riserw` | 484 | — | Стояки ХВС/ГВС с узлами ввода |
-| `defineTools: riserk` | 490 | — | Стояк канализации Ø110: тройники, ревизия |
-| `defineTools: inst` | 496 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
+| `riserNodeDef` | 32 | э | (samples 2) |
+| `riserNodes` | 49 | — |  |
+| `riserNodePath` | 55 | — |  |
+| `riserWBuild` | 82 | — |  |
+| `riserWPorts` | 160 | — |  |
+| `holeRows` | 176 | — | Panel rows of a riser: the «Отверстие в плите» flag and, when it is on, the gap |
+| `riserHole` | 185 | — | The hole a riser makes in the slabs it crosses: { polys, z0, z1 } (z from the floor of its level `lv`), or null when the flag cfg.slabHole… |
+| `defineTools: riserw` | 542 | — | Стояки ХВС/ГВС с узлами ввода |
+| `defineTools: riserk` | 548 | — | Стояк канализации Ø110: тройники, ревизия |
+| `defineTools: inst` | 554 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
 
 ### src/blocks/plumbing/sanitary-lib.js (2128 строк)
 

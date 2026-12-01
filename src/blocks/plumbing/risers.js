@@ -3,10 +3,12 @@
  *
  * Risers with inlet nodes (tees, angle taps) and sewer risers.
  */
+import { TAU } from '../../core/env.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { roundPath } from '../../core/mesh.js';
-import { lvCur } from '../building/index.js';
+import { CUTK, lvCur } from '../building/index.js';
 import { defineTools, mkFix } from '../commands/index.js';
+import { LP } from '../routing/index.js';
 import { FIXK } from './fixtures.js';
 import { PSYS } from './pipes.js';
 import { rkBuild, rkKey, rkPorts, rkSer, rkSpec, rkTees } from './riser-sewer.js';
@@ -168,11 +170,62 @@ function riserWPorts(e) {
     };
   });
 }
+/* отверстие в плите, которое стояк делает сам (cfg.slabHole; зазор cfg.holeGap, мм на сторону, по умолчанию 20 — как у проходки связи этажей) */
+const HOLE_GAP = 20;
+/** Panel rows of a riser: the «Отверстие в плите» flag and, when it is on, the gap. */
+const holeRows = e => [
+  ['Отверстие в плите (стояк делает само)', 'cfg.slabHole', 'b'],
+  ...(e.cfg.slabHole ? [['Зазор отверстия, мм на сторону', 'cfg.holeGap', 'n']] : [])
+];
+/**
+ * The hole a riser makes in the slabs it crosses: { polys, z0, z1 } (z from the floor of its level `lv`), or null when
+ * the flag cfg.slabHole is off. Sewer riser — a circle Ø(110 + 2 gaps); water risers — a circle each, or one rectangle
+ * over both when their sleeves are closer than 100 mm.
+ */
+function riserHole(e, lv) {
+  const c = e.cfg;
+  if (!c || !c.slabHole) return null;
+  const g = c.holeGap >= 0 && c.holeGap !== '' && c.holeGap != null ? +c.holeGap : HOLE_GAP;
+  const sz = d => Math.ceil((d + 2 * g) / 10) * 10;
+  const ring = (x, y, d) =>
+    Array.from({ length: 32 }, (_, i) =>
+      LP(e, x + Math.cos((i / 32) * TAU) * (d / 2), y + Math.sin((i / 32) * TAU) * (d / 2))
+    );
+  let polys;
+  if (e.kind === 'riserK') polys = [ring(0, c.y, sz(110))];
+  else {
+    const ds = sz(c.dn || 32),
+      xs = (c.nodes || [{ x: -(c.gap || 100) / 2 }, { x: (c.gap || 100) / 2 }]).map(n => n.x);
+    const x0 = Math.min(...xs),
+      x1 = Math.max(...xs);
+    polys =
+      x1 - x0 < ds + 100
+        ? [
+            [
+              [x0 - ds / 2, c.y - ds / 2],
+              [x1 + ds / 2, c.y - ds / 2],
+              [x1 + ds / 2, c.y + ds / 2],
+              [x0 - ds / 2, c.y + ds / 2]
+            ].map(([x, y]) => LP(e, x, y))
+          ]
+        : xs.map(x => ring(x, c.y, ds));
+  }
+  const z = +e.z || 0;
+  return { polys, z0: z + lv.top - (lv.slab || 200), z1: z + (c.top || lv.h || 3000) };
+}
+for (const k of ['riserK', 'riserW'])
+  CUTK['fix:' + k] = (e, where) => {
+    const h = where === 'floor' ? riserHole(e, lvCur()) : null;
+    return h ? h.polys.flat() : null;
+  };
 FIXK.riserW = {
   cat: 1,
   n: 'Стояки ХВС/ГВС с узлами ввода',
   src: true,
   cfg: () => ({ y: 80, gap: 100, dn: 32, mat: 'steel', top: 0, nodes: null }),
+  /** Added to the config of a NEW riser (a project saved earlier has none of it): the riser makes the hole in the slab itself. */
+  cfgNew: () => ({ slabHole: true }),
+  slabHole: riserHole,
   ports: e => riserWPorts(e),
   plan: e => {
     const c = e.cfg,
@@ -208,6 +261,7 @@ FIXK.riserW = {
     const rows = [
       ['От стены до оси', 'cfg.y', 'n'],
       ['Расстояние между стояками', 'cfg.gap', 'n'],
+      ...holeRows(e),
       [
         'Диаметр стояка',
         'cfg.dn',
@@ -309,6 +363,9 @@ FIXK.riserK = {
   },
   n: 'Стояк канализации Ø110 (тройники, ревизия)',
   cfg: () => ({ y: 80, top: 0, rev: 1000, tees: null }),
+  /** Added to the config of a NEW riser (a project saved earlier has none of it): the riser makes the hole in the slab itself. */
+  cfgNew: () => ({ slabHole: true }),
+  slabHole: riserHole,
   /** The series POLO-KAL NG: the series options of the riser go away with it (they are options of that series only). */
   onSet(e, p) {
     if (p === 'cfg.sser' && rkSer(e) !== 'polokal') {
@@ -380,6 +437,7 @@ FIXK.riserK = {
   panel: e => {
     const rows = [
       ['От стены до оси', 'cfg.y', 'n'],
+      ...holeRows(e),
       ['Ревизия на высоте (0 — нет)', 'cfg.rev', 'n'],
       [
         'Серия',

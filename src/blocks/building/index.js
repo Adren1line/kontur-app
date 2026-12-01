@@ -57,11 +57,14 @@ export {
 } from './slabs/level-links.js';
 export {
   LV,
+  WLV,
+  WLVKEEP,
   addLevel,
   drawLvOverlay,
   drawLvUnderlay,
   initLevels,
   levelsState,
+  lvById,
   lvCur,
   lvEntById,
   lvMark,

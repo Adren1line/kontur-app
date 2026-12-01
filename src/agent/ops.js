@@ -270,7 +270,19 @@ export function agApply(ops, ctx) {
         if (op.rot == null) rot = pl.rot;
         h = pl.host;
       }
-      add_(op, { type: 'fix', kind, p, rot, host: h, z: 0, cfg: FIXK[kind].cfg() }, 'Сантехника');
+      add_(
+        op,
+        {
+          type: 'fix',
+          kind,
+          p,
+          rot,
+          host: h,
+          z: 0,
+          cfg: Object.assign(FIXK[kind].cfg(), FIXK[kind].cfgNew ? FIXK[kind].cfgNew() : {})
+        },
+        'Сантехника'
+      );
     },
     dev(op) {
       const d = DEVK[op.kind];

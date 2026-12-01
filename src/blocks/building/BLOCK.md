@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (215 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (115 из 330) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (218 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (113 из 331) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -162,6 +162,7 @@
 | `initLevels` | `src/blocks/building/slabs/levels.js` | shell (1) |
 | `levelsState` | `src/blocks/building/slabs/levels.js` | samples (2), io (1) |
 | `LV` | `src/blocks/building/slabs/levels.js` | views (4), io (3), hvac (2), samples (2), electrical (1), shell (1) |
+| `lvById` | `src/blocks/building/slabs/levels.js` | — |
 | `lvCur` | `src/blocks/building/slabs/levels.js` | hvac (6), plumbing (4), samples (3), commands (2), electrical (2), io (2), heating (1), shell (1), view3d (1) |
 | `lvEntById` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `lvMark` | `src/blocks/building/slabs/levels.js` | plumbing (1) |
@@ -171,8 +172,10 @@
 | `sync3DLevels` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `withLevel` | `src/blocks/building/slabs/levels.js` | io (1) |
 | `withLevelView` | `src/blocks/building/slabs/levels.js` | views (1) |
+| `WLV` | `src/blocks/building/slabs/levels.js` | — |
+| `WLVKEEP` | `src/blocks/building/slabs/levels.js` | — |
 | `coverCuttersIn` | `src/blocks/building/slabs/plan-cutters.js` | finishes (1) |
-| `CUTK` | `src/blocks/building/slabs/plan-cutters.js` | plumbing (2), routing (1) |
+| `CUTK` | `src/blocks/building/slabs/plan-cutters.js` | plumbing (3), routing (1) |
 | `cutPolys` | `src/blocks/building/slabs/plan-cutters.js` | finishes (1) |
 | `offsetPolyline` | `src/blocks/building/slabs/railings.js` | electrical (2) |
 | `slabHoles` | `src/blocks/building/slabs/railings.js` | view3d (1) |
@@ -356,11 +359,11 @@
 | `src/blocks/building/slabs/level-links.js` | 401 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
-| `src/blocks/building/slabs/railings.js` | 287 | Railings as standalone elements (galleries, openings) and slab holes |
+| `src/blocks/building/slabs/railings.js` | 305 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
 | `src/blocks/building/slabs/second-light.js` | 231 | «Второй свет» (a double-height room) |
 | `src/blocks/building/slabs/slab-openings.js` | 331 | Openings in slabs (penetrations) and checks of pipes passing through slabs |
-| `src/blocks/building/slabs/slab-xt.js` | 110 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
+| `src/blocks/building/slabs/slab-xt.js` | 133 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
 | `src/blocks/building/spec-building.js` | 415 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
 | `src/blocks/building/stairs/stairs.js` | 1935 | Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs |
 | `src/blocks/building/structure/gkl-bodies.js` | 426 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
@@ -383,7 +386,7 @@
 | `src/blocks/building/walls/walls.js` | 1442 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 48 модулей, 24043 строк.
+Итого: 48 модулей, 24084 строк.
 <!-- auto:end -->
 
 ## Инварианты

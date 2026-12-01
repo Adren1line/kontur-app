@@ -17,6 +17,7 @@ import { meshGroup } from '../../view3d/index.js';
 import { RLT, railBuild, stairHole } from '../stairs/stairs.js';
 import { LV, WLV, WLVKEEP, lvBelow, lvById } from './levels.js';
 import { sholePoly } from './slab-openings.js';
+import { slabPassHoles } from './slab-pass.js';
 
 /* ---------- railing entity (galleries, mezzanines, openings) ---------- */
 XT.rail = {
@@ -244,7 +245,24 @@ export function slabOutline(e) {
   }
   return res;
 }
+/** All holes of a slab: openings (shole), the stairs of the level below, and the holes the risers and shafts make themselves (slab-pass.js). */
 export function slabHoles(e) {
+  const out = slabHolesOwn(e);
+  try {
+    for (const h of slabPassHoles(e, out)) out.push(h);
+  } catch (err) {}
+  return out;
+}
+/** Only the holes that the risers and shafts make themselves (for the plan symbol): [[{x,y}]]. */
+export function slabRiserHoles(e) {
+  try {
+    return slabPassHoles(e, slabHolesOwn(e));
+  } catch (err) {
+    return [];
+  }
+}
+/** Holes of a slab that are drawn as separate elements: openings (shole) and the stairs of the level below. */
+function slabHolesOwn(e) {
   const out = [];
   try {
     for (const h of S.ents)
