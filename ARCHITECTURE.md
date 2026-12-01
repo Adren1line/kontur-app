@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.124 — опоры трапов TECE
+
+- `tools/gen-tece-w3.js`: одна ножка из раскладки комплекта (части `sole`, `nut`, `rod`, `clip`, `fix`, `top`; `meta.leg`), порты корпуса `leg1…legN`; `drain-tece.js`: `tdLegSeats`, `tdLegsBuild`, `tdLegDepth`. Тесты 800, 801.
+
 ## v59.123 — хомуты канализации
 
 - `plumbing/clamp-fix.js`: поверхность крепления, шпильки, `sewClampGap(d, {ser, clip})`; свойства `sat`, `sclon`; `S.x.clamps`; команда `ХОМУТЫ`; `clampChecks`. Тесты 796, 797. Эталон villa обновлён.

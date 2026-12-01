@@ -107,7 +107,7 @@ Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, che
 | `addCrossoverHumps` | 220 | в | Inserts the crossover humps into a 3D pipe path (part of pipePath3) |
 | `crossoverFittings` | 276 | в | Crossover fittings (or bends) of a pipe — part of pipeFittings |
 
-### src/blocks/plumbing/drain-tece.js (393 строк)
+### src/blocks/plumbing/drain-tece.js (429 строк)
 
 TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainline (channel 700–1500 + the tile base plate II + a siphon + supports), TECEdrai…
 
@@ -126,31 +126,34 @@ TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainl
 | `tdPlan` | 186 | в | The contours of the plan: [{ poly, dash?, open? |
 | `tdBuild` | 249 | в | Puts the models of the set into the mesh builder: the siphon turned by its quarter turns; false while a model needed is not loaded (the cal… |
 | `tdKey` | 269 | в | Part of the 3D key of the fixture: which models of the set are loaded (the fixture is rebuilt when one arrives) |
-| `tdFoot` | 279 | в | The place of the supports: [x0, x1, y0, y1, drop] around the middle yc; drop — how far under the top of the grate the feet end: the channel… |
-| `tdCut` | 297 | в | The half sizes and the middle of the outline that replaces the covering over the unit (the floor layers are cut around it): [hx, hy, yc] |
-| `tdSpec` | 303 | в | The bill of materials of the set: [[key, name, quantity]] with the TECE articles (the supports — one kit per drain, the hair grate — the ki… |
-| `tdPanel` | 317 | в | The panel rows of a TECE model: [[label, path, type, options]]; the readings are added by the fixture |
-| `tdFacts` | 379 | в | The figures of the manufacturer for the panel and the floor check: { H, Hmax, iMin, iMax, q (text), seal, feet (text) } or null |
+| `tdLegSeats` | 282 | — | The seats of the supports on the body, from the ports leg1…legN of the model of the body (the channel, the profile) or of the siphon (the p… |
+| `tdLegDepth` | 298 | в | How deep under the top of the grate the supports touch the body, mm (the deepest seat; the stack of the set if the model has no seats) |
+| `tdLegsBuild` | 307 | в | Puts the supports of the manufacturer (the model drleg of the set) into the seats of the body: the sole with the red nut stands on the slab… |
+| `tdCut` | 333 | в | The half sizes and the middle of the outline that replaces the covering over the unit (the floor layers are cut around it): [hx, hy, yc] |
+| `tdSpec` | 339 | в | The bill of materials of the set: [[key, name, quantity]] with the TECE articles (the supports — one kit per drain, the hair grate — the ki… |
+| `tdPanel` | 353 | в | The panel rows of a TECE model: [[label, path, type, options]]; the readings are added by the fixture |
+| `tdFacts` | 415 | в | The figures of the manufacturer for the panel and the floor check: { H, Hmax, iMin, iMax, q (text), seal, feet (text) } or null |
 
-### src/blocks/plumbing/drains.js (561 строк)
+### src/blocks/plumbing/drains.js (562 строк)
 
 Floor drains (Viega, MCH, point drains) and pipes in the screed
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `drSq` | 81 | — | True for a point drain (a square grate): the generator one and TECEdrainpoint S |
-| `drainLegGap` | 82 | — |  |
-| `drainLegs` | 94 | — | The adjustable feet under a drain (4 at the corners, 3 for the profile: one at an end, two at the other) |
-| `drainH` | 119 | э | (building 1) |
-| `drainFacts` | 127 | в | The figures of the manufacturer of a TECE drain (mounting height, travel of the supports, slope, flow) or null for the others |
-| `drainName` | 130 | э | (building 1) |
-| `drainY` | 136 | э | (building 1) |
-| `drainZ` | 146 | — |  |
-| `pipeScreedZ` | 478 | в | pipes and conduits in the screed |
-| `pipeInWallZone` | 486 | э | A point of a pipe inside a wall (chase) or a plasterboard box / lining (r — outer radius of the pipe as a margin): there the pipe is chased… (furniture 1, shell 1) |
-| `screedIssues` | 498 | в |  |
-| `mkDrain` | 531 | — |  |
-| `defineTools: drain` | 537 | — | Трап (Viega, MCH, TECE, точечный) |
+| `drSq` | 82 | — | True for a point drain (a square grate): the generator one and TECEdrainpoint S |
+| `drainLegGap` | 83 | — |  |
+| `drainLegs` | 95 | — | The adjustable feet under a drain of the other makers (4 at the corners); the TECE sets stand on the supports of the manufacturer from the… |
+| `drainH` | 113 | э | (building 1) |
+| `drainFacts` | 121 | в | The figures of the manufacturer of a TECE drain (mounting height, travel of the supports, slope, flow) or null for the others |
+| `drainName` | 124 | э | (building 1) |
+| `drainY` | 130 | э | (building 1) |
+| `drainPlate` | 141 | — | The top of the slab under the drain (the feet stand on it) in the axes of the fixture |
+| `drainZ` | 148 | — |  |
+| `pipeScreedZ` | 479 | в | pipes and conduits in the screed |
+| `pipeInWallZone` | 487 | э | A point of a pipe inside a wall (chase) or a plasterboard box / lining (r — outer radius of the pipe as a margin): there the pipe is chased… (furniture 1, shell 1) |
+| `screedIssues` | 499 | в |  |
+| `mkDrain` | 532 | — |  |
+| `defineTools: drain` | 538 | — | Трап (Viega, MCH, TECE, точечный) |
 
 ### src/blocks/plumbing/fixtures.js (1209 строк)
 
@@ -780,7 +783,7 @@ Risers with inlet nodes (tees, angle taps) and sewer risers
 | `defineTools: riserk` | 567 | — | Стояк канализации Ø110: тройники, ревизия |
 | `defineTools: inst` | 573 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
 
-### src/blocks/plumbing/sanitary-lib.js (2128 строк)
+### src/blocks/plumbing/sanitary-lib.js (2130 строк)
 
 Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 
@@ -826,26 +829,26 @@ Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 | `buildInstModel` | 878 | — | A library model in place of the factory frame / tank / inlet / bend: the model is shifted so that its drain Ø90 comes to the drain axis of… |
 | `buildInstTail` | 941 | — | The finishing of the installation common to every graphics: the flush plate, the pan, the reinforcement and the box |
 | `buildInstFactory` | 948 | — | The factory (procedural) graphics of the frame, tank, inlet and bend |
-| `buildInstReinf` | 1076 | — |  |
-| `buildInstBox` | 1138 | — |  |
-| `instPlan` | 1170 | — |  |
-| `instPanel` | 1225 | — |  |
-| `sanInfoHTML` | 1388 | в |  |
-| `instInfo` | 1391 | — |  |
-| `instSpec` | 1415 | — |  |
-| `floorOf` | 1465 | в |  |
-| `floorGeo` | 1468 | — |  |
-| `floorPorts` | 1475 | — |  |
-| `buildFloorWC` | 1485 | — |  |
-| `floorPlan` | 1571 | — |  |
-| `floorPanel` | 1594 | — |  |
-| `floorInfo` | 1639 | — |  |
-| `floorSpec` | 1654 | — |  |
-| `SANF` | 1705 | в |  |
-| `sanSideSVG` | 1819 | — |  |
-| `openSanLib` | 1900 | э | (shell 2) |
-| `initSanitaryLib` | 2116 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `bus.on('libmodel') в initSanitaryLib` | 2118 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
+| `buildInstReinf` | 1078 | — |  |
+| `buildInstBox` | 1140 | — |  |
+| `instPlan` | 1172 | — |  |
+| `instPanel` | 1227 | — |  |
+| `sanInfoHTML` | 1390 | в |  |
+| `instInfo` | 1393 | — |  |
+| `instSpec` | 1417 | — |  |
+| `floorOf` | 1467 | в |  |
+| `floorGeo` | 1470 | — |  |
+| `floorPorts` | 1477 | — |  |
+| `buildFloorWC` | 1487 | — |  |
+| `floorPlan` | 1573 | — |  |
+| `floorPanel` | 1596 | — |  |
+| `floorInfo` | 1641 | — |  |
+| `floorSpec` | 1656 | — |  |
+| `SANF` | 1707 | в |  |
+| `sanSideSVG` | 1821 | — |  |
+| `openSanLib` | 1902 | э | (shell 2) |
+| `initSanitaryLib` | 2118 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `bus.on('libmodel') в initSanitaryLib` | 2120 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
 
 ### src/blocks/plumbing/sewer-fit.js (1730 строк)
 

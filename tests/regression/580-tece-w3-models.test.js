@@ -35,7 +35,7 @@
       const r = libModelInfo('tece-' + art);
       ok(r && r.type === json.type && r.brand === 'TECE' && r.art === art && r.section === 'plumbing', art + ': db record (run node tools/models.js)');
       ok(JSON.stringify(r).length < 9000, art + ': the record has no geometry');
-      ok(r.parts.includes('body') && !r.parts.includes('other'), art + ': parts');
+      ok((json.type === 'drleg' ? ['sole', 'nut', 'rod'].every(x => r.parts.includes(x)) && !r.parts.includes('drop') : r.parts.includes('body')) && !r.parts.includes('other'), art + ': parts');
       ok(r.ports.length === json.ports.length, art + ': ports in the record');
     }
     /** The extreme of the vertices in a window around a port: sel(p) picks the vertices, axis k, sign s (1 max, −1 min). */

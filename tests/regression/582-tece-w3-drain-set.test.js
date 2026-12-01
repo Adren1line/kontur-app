@@ -171,9 +171,9 @@
     // the top of the grate is on the floor level, the bottom of the siphon is under it by the stack
     let zmax = -1e9,
       zmin = 1e9;
-    for (const m of m1.filter(m => !/ножки/.test(m.tag || '')))
+    for (const m of m1)
       for (let i = 2; i < m.pos.length; i += 3) (zmax = Math.max(zmax, m.pos[i]), (zmin = Math.min(zmin, m.pos[i])));
-    ok(m1.some(m => /ножки/.test(m.tag || '')), 'the supports are drawn under the siphon (the floor is thicker than the stack)');
+    ok(!m1.some(m => /ножки|опор/i.test(m.tag || '')), 'no supports while the model 660003 is not loaded (no stand-in legs; the supports of the models are in test 800)');
     const zg = floorAt(c0).ffl - (dl.z || 0);
     near(zmax, zg, 0.5, 'the top of the grate is the floor level');
     near(zg - zmin, tdSet(dl.cfg).stack, 0.5, 'the bottom of the siphon is under the grate by the stack');

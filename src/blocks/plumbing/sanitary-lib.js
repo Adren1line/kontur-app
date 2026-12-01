@@ -959,11 +959,13 @@ function buildInstFactory(mb, g) {
   mb.tag('Рама инсталляции');
   for (const s of [-1, 1]) {
     mb.box(s * ux - 20, yF - 40, 120, s * ux + 20, yF, H, fc);
-    // the feet stand on the base (the top of the screed), the frame keeps its own height
-    mb.tag('Регулируемые ножки');
-    if (150 - g.base > 2) mb.box(s * ux - 13, yF - 33, g.base, s * ux + 13, yF - 7, 150, STEEL);
-    mb.box(s * ux - 45, fb, g.base, s * ux + 45, yF, g.base + 6, fc);
-    if (110 - g.base > 8) mb.box(s * ux - 20, fb, g.base + 6, s * ux + 20, fb + 30, 110, fc);
+    // the feet stand on the base (the top of the screed), the frame keeps its own height; TECE: no stand-in feet, the feet are of the model (parts foot / leg), while it loads there are none
+    if (M.look !== 'tece') {
+      mb.tag('Регулируемые ножки');
+      if (150 - g.base > 2) mb.box(s * ux - 13, yF - 33, g.base, s * ux + 13, yF - 7, 150, STEEL);
+      mb.box(s * ux - 45, fb, g.base, s * ux + 45, yF, g.base + 6, fc);
+      if (110 - g.base > 8) mb.box(s * ux - 20, fb, g.base + 6, s * ux + 20, fb + 30, 110, fc);
+    }
     mb.tag('Настенный кронштейн');
     mb.box(s * ux - 14, fb, H - 150, s * ux + 14, yF - 40, H - 120, STEEL);
     mb.tag('Рама инсталляции');

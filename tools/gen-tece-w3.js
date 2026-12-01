@@ -166,6 +166,52 @@ add('mfair', 13300051, dir => {
 });
 
 /* ---------- drains ---------- */
+// The seats of the supports (ports leg1…legN: the point of the contact of the clip of the leg with the body, dir — where the sole of the leg faces, the axis of the rod is vertical).
+// dl: the file has two U-shaped cradles of the body (20 mm wide across the channel, the underside at z = 0.5 of the file = 66.5 under the top) at x = ±(L/2 − 150) (measured on all
+// five channels: 700 → 200 … 1500 → 600); the clip of the leg is 20 mm wide, so the legs stand under the cradles; across the channel y = ±39 is taken from the scheme (REF 2026-12-01: two
+// legs at every end under the edge of the body), the sole looks outward along the channel.
+const dlLegPorts = L =>
+  [
+    [-1, -1],
+    [-1, 1],
+    [1, -1],
+    [1, 1]
+  ].map(([sx, sy], i) => ({
+    id: 'leg' + (i + 1),
+    s: '',
+    d: 8,
+    p: [sx * (L / 2 - 150), sy * 39, 0.5],
+    dir: [sx, 0, 0],
+    n: `Посадка опоры ${i + 1}: стремя корпуса (x по модели, y по схеме)`
+  }));
+// dp: two flat ears of the file (x = ±290…390, 100 mm long, 51 wide, the underside z = 41.5): one leg in the middle of the left ear, two on the right one (the scheme: 3 legs), by the scheme
+const DP_LEG_PORTS = [
+  [-340, -1, 'на левом ухе'],
+  [315, -1, 'на правом ухе, ближе к центру'],
+  [365, 1, 'на правом ухе, у торца']
+].map(([x, sx, w], i) => ({
+  id: 'leg' + (i + 1),
+  s: '',
+  d: 8,
+  p: [x, 0, 41.5],
+  dir: [sx, 0, 0],
+  n: `Посадка опоры ${i + 1}: ${w} (по схеме)`
+}));
+// pt: the flange of the siphon (the square ±125.3, 20.2 thick, the top = h): the clips grip its edges in the middle of every side (radius 132), the soles look to the centre
+const ptLegPorts = (h, z0) =>
+  [
+    [132, 0, -1, 0],
+    [0, 132, 0, -1],
+    [-132, 0, 1, 0],
+    [0, -132, 0, 1]
+  ].map(([x, y, dx, dy], i) => ({
+    id: 'leg' + (i + 1),
+    s: '',
+    d: 8,
+    p: [x, y, Math.round((h - 20.2 + z0) * 10) / 10],
+    dir: [dx, dy, 0],
+    n: `Посадка опоры ${i + 1}: край фланца сифона (по схеме)`
+  }));
 // the channels TECEdrainline: top of the flange z = 67 (the origin), the outlet collar under the middle, the seat of the siphon at z = 50 of the file
 for (const [art, L] of [
   [600700, 700],
@@ -181,8 +227,8 @@ for (const [art, L] of [
       origin: [0, 0, 67],
       materials: mats(dir, art, name),
       parts: [],
-      meta: { line: 'dl', L, w: 150, vis: 65, seat: -17 },
-      ports: []
+      meta: { line: 'dl', L, w: 150, vis: 65, seat: -17, nLegs: 4 },
+      ports: dlLegPorts(L)
     });
   });
 for (const [art, L] of [
@@ -222,8 +268,8 @@ for (const [art, L, fin] of [
       origin: [0, 0, 50],
       materials: mats(dir, art, name),
       parts: [],
-      meta: { line: 'dp', L, fin, w: 55.4, vis: 55.4, seat: -50 },
-      ports: []
+      meta: { line: 'dp', L, fin, w: 55.4, vis: 55.4, seat: -50, nLegs: 3 },
+      ports: DP_LEG_PORTS
     });
   });
 add('drhair', 674002, dir => {
@@ -289,7 +335,10 @@ add('drsif', 3601400, dir => {
     materials: mats(dir, '3601400', name),
     parts: [],
     meta: { line: 'pt', low: true, h: 74.1, seat: 8.3, dn: 50, legs: '3690007' },
-    ports: [{ id: 'out', s: 'k', d: 50, p: [-166, 0, 25], dir: [-1, 0, 0], n: 'Выпуск сифона DN50 (горизонтальный)' }]
+    ports: [
+      { id: 'out', s: 'k', d: 50, p: [-166, 0, 25], dir: [-1, 0, 0], n: 'Выпуск сифона DN50 (горизонтальный)' },
+      ...ptLegPorts(74.1, -8.3)
+    ]
   });
 });
 add('drsif', 3601500, dir => {
@@ -299,25 +348,90 @@ add('drsif', 3601500, dir => {
     materials: mats(dir, '3601500', name),
     parts: [],
     meta: { line: 'pt', low: false, h: 97.8, seat: 32, dn: 50, legs: '3690007' },
-    ports: [{ id: 'out', s: 'k', d: 50, p: [-166, 0, 34], dir: [-1, 0, 0], n: 'Выпуск сифона DN50 (горизонтальный)' }]
+    ports: [
+      { id: 'out', s: 'k', d: 50, p: [-166, 0, 34], dir: [-1, 0, 0], n: 'Выпуск сифона DN50 (горизонтальный)' },
+      ...ptLegPorts(97.8, 0)
+    ]
   });
 });
-// supports: kits of 4, the range of the height from the slab to the top of the grate
+// supports. The file holds a layout of the kit (4 legs, 3 for 674000): the FIRST leg is taken (the box around its rod, the rest is dropped) and cut into parts:
+//   sole (the black plate on the slab) and nut (the red adjusting nut) stay at the slab; rod (the threaded rod between the nut and the clip) is stretched by the program
+//   to the needed length; clip / fix / top (the clamp on the body, the hex nut under the ear, the upper end of the rod) ride with the seat of the body.
+// origin = the rod axis at the bottom of the sole, so the leg of the model stands at x = y = 0, z = 0 (the sole faces +x: "forward"). meta.leg: rod = [z0, z1] the stretched
+// range, seat = the height of the contact with the body in the model (dl: the max travel of the document − the depth of the cradle of the channel = inside the clip of
+// the file; pt: the underside of the siphon flange rests on the platform of the clip; dp: the ear rests on the hex nut), stick = how far the upper end of the rod may stick
+// out above the seat (dp: the drawing of the owner, 2026-12-01), r — the radius of the rod, sole — the outline of the sole [x0, x1, y0, y1, thickness].
+const LEGBOX = [-30, 36, -25, 25];
+const legBox = (z0, z1) => [...LEGBOX, z0, z1];
+const STEEL = '#bfc3c8';
+const NEVER = { mat: 'none' }; // a part that is only filled by the split of another one (it keeps the colour)
+/** The parts of a dl leg: the rod mat2 up to zr, the clip (mat0 + the washer mat2) above it. */
+const dlParts = zr => [
+  { id: 'nut', select: { mat: 'mat1', box: legBox(-1, 40) } },
+  { id: 'rod', select: { mat: 'mat2', box: legBox(-1, zr + 1) } },
+  { id: 'sole', select: { mat: 'mat0', box: legBox(-1, 14) } },
+  { id: 'clip', select: { box: legBox(zr - 1, zr + 40) } },
+  { id: 'drop', drop: true, select: {} }
+];
+const LEGS = {
+  // dl: rod mat2 z 17–67 (112 for 660004), the clip above it, the seat = the max travel − the depth of the cradle 66.5
+  660003: { z0: 0, rod: [17, 67], seat: 72.5, parts: dlParts(67) },
+  660004: { z0: 0, rod: [17, 112], seat: 117.5, parts: dlParts(112) },
+  // dp: no clip, the rod goes through the ear: nut (red) + stub up to the hex nut (50–56.6), the upper rod above; the ear rests on the hex nut
+  674000: {
+    z0: -1.67,
+    rod: [17.17, 49.97],
+    seat: 56.57,
+    stick: 5,
+    parts: [
+      { id: 'sole', select: { mat: 'mat0', box: legBox(-3, 13) } },
+      { id: 'nut', select: { mat: 'mat1', box: legBox(-3, 49) }, split: { z: 15.5, upper: 'rod' } },
+      { id: 'fix', select: { mat: 'mat2', box: legBox(47, 56) } },
+      { id: 'top', select: { mat: 'mat1', box: legBox(54, 130) }, col: STEEL },
+      { id: 'rod', select: NEVER, col: STEEL },
+      { id: 'drop', drop: true, select: {} }
+    ]
+  },
+  // pt: nut + stub, the clip (the platform z ≈ 90, the flange rests on it), the upper rod
+  3690007: {
+    z0: -1.67,
+    rod: [17.17, 49.97],
+    seat: 91.67,
+    parts: [
+      { id: 'sole', select: { mat: 'mat0', box: legBox(-3, 13) } },
+      { id: 'nut', select: { mat: 'mat1', box: legBox(-3, 49) }, split: { z: 15.5, upper: 'rod' } },
+      { id: 'clip', select: { mat: 'mat0', box: legBox(47, 95) } },
+      { id: 'top', select: { mat: 'mat1', box: legBox(92, 130) }, col: STEEL },
+      { id: 'rod', select: NEVER, col: STEEL },
+      { id: 'drop', drop: true, select: {} }
+    ]
+  }
+};
 for (const [art, line, low, mn, mx, name] of [
   [660003, 'dl', null, 92, 139, 'Комплект опор TECEdrainline, 4 шт, 92–139 мм (сифоны 650000 / 650001)'],
   [660004, 'dl', null, 137, 184, 'Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)'],
   [674000, 'dp', null, 95, 194, 'Опора TECEdrainprofile, комплект 3 шт, 95–194 мм (низкий сифон 65–164 мм)'],
   [3690007, 'pt', null, 64, 165, 'Опора для сифона TECEdrainpoint S, комплект 4 шт, 64–165 мм']
 ])
-  add('drleg', art, dir =>
-    head(String(art), 'drleg', line === 'dl' ? 'TECEdrainline' : line === 'dp' ? 'TECEdrainprofile' : 'TECEdrainpoint S', name, {
+  add('drleg', art, dir => {
+    const LG = LEGS[art];
+    return head(String(art), 'drleg', line === 'dl' ? 'TECEdrainline' : line === 'dp' ? 'TECEdrainprofile' : 'TECEdrainpoint S', name, {
       default: false,
+      origin: [-17, 0, LG.z0],
       materials: mats(dir, art, name),
-      parts: [],
-      meta: { line, low, min: mn, max: mx, kit: art === 674000 ? 3 : 4 },
-      ports: []
-    })
-  );
+      parts: LG.parts,
+      meta: {
+        line,
+        low,
+        min: mn,
+        max: mx,
+        kit: art === 674000 ? 3 : 4,
+        // ONE leg of the kit, in the axes of the model: the rod axis x = y = 0, the bottom of the sole z = 0
+        leg: { rod: LG.rod, seat: LG.seat, ...(LG.stick ? { stick: LG.stick } : {}), r: 4 }
+      },
+      ports: [{ id: 'seat', s: '', d: 8, p: [-17, 0, LG.seat + LG.z0], dir: [0, 0, 1], n: 'Посадка на корпус: ось стержня и контакт опоры с корпусом (подошва вперёд — +X)' }]
+    });
+  });
 // drainpoint S: the body with the mounting element, the top at z = 0 (the origin); the tile base 3660016 is a flat insert over the 100 × 100 body
 for (const [art, size, cover, top, name] of [
   [3660001, 100, 'grate', 100.6, 'Базовая решётка TECEdrainpoint S 100×100 с монтажным элементом, пластик'],

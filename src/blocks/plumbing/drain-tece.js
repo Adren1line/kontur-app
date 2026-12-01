@@ -168,7 +168,7 @@ const turn = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + 
 /** The sewer port of the siphon in the axes of the fixture: { x, y, z (from the top of the grate: dz), d, dir (unit, the plan), n }, y is the place of the unit. */
 export function tdPort(c, yc) {
   const S = tdSet(c),
-    P = S.sif && S.sif.ports[0];
+    P = S.sif && S.sif.ports.find(q => q.id === 'out');
   if (!P) return null;
   const a = rotOf(c);
   const [x, y] = turn(P.p[0], P.p[1], a),
@@ -269,29 +269,65 @@ export function tdBuild(mb, c, yc, zTop) {
 export function tdKey(c) {
   const S = tdSet(c);
   return (
-    [S.unit, S.base, S.tile, S.hair, S.sif].map(r => (r && libModelReady(r.id) ? 1 : 0)).join('') + '|' + (c.sd || 0)
+    [S.unit, S.base, S.tile, S.hair, S.sif, S.leg].map(r => (r && libModelReady(r.id) ? 1 : 0)).join('') +
+    '|' +
+    (c.sd || 0)
   );
 }
 /**
- * The place of the supports: [x0, x1, y0, y1, drop] around the middle yc; drop — how far under the top of the grate the feet end: the channel stands on its feet by its
- * bottom (the depth of the channel body), the profile on the feet under its siphon box (TECE 674000 is screwed to the siphon), the point drain under its siphon.
+ * The seats of the supports on the body, from the ports leg1…legN of the model of the body (the channel, the profile) or of the siphon (the point drain: it carries the flange):
+ * [{ x, y, a (where the sole of the leg faces, rad), dz (the height of the contact under the top of the grate, ≤ 0) }] in the axes of the fixture; yc — the middle of the unit across.
+ * The ports are in the database record, so the seats are known before the geometry is loaded.
  */
-export function tdFoot(c, yc) {
+function tdLegSeats(c, yc) {
   const S = tdSet(c);
-  if (S.line === 'dl') {
-    const bb = S.unit && S.unit.bbox;
-    return [-S.L / 2, S.L / 2, yc - S.M.body / 2, yc + S.M.body / 2, bb ? Math.round(bb[5] - bb[2]) : S.stack];
+  const pt = S.line === 'pt',
+    src = pt ? S.sif : S.unit;
+  if (!src) return [];
+  const a = pt ? rotOf(c) : 0,
+    dz0 = pt ? -S.stack : 0;
+  return src.ports
+    .filter(q => /^leg\d+$/.test(q.id))
+    .map(q => {
+      const [x, y] = turn(q.p[0], q.p[1], a),
+        [dx, dy] = turn(q.dir[0], q.dir[1], a);
+      return { x, y: yc + y, a: Math.atan2(dy, dx), dz: dz0 + q.p[2] };
+    });
+}
+/** How deep under the top of the grate the supports touch the body, mm (the deepest seat; the stack of the set if the model has no seats). */
+export function tdLegDepth(c, yc) {
+  const L = tdLegSeats(c, yc);
+  return L.length ? Math.round(-Math.min(...L.map(q => q.dz)) * 10) / 10 : tdSet(c).stack;
+}
+/**
+ * Puts the supports of the manufacturer (the model drleg of the set) into the seats of the body: the sole with the red nut stands on the slab (zPlate), the clip grips the body
+ * at its seat, the threaded rod between them is stretched to the height (one model for every height: the sole and the nut stay, the rod is longer, the clip rides up).
+ * Returns the number of legs put; 0 while the model is not loaded or when the seat is not above the slab (nothing is drawn instead: there are no stand-in legs).
+ */
+export function tdLegsBuild(mb, c, yc, zTop, zPlate) {
+  const S = tdSet(c),
+    L = S.leg && S.leg.meta && S.leg.meta.leg;
+  const m = S.leg && L ? libModel(S.leg.id) : null;
+  if (!m) return 0;
+  const [r0, r1] = L.rod;
+  let n = 0;
+  mb.tag(S.leg.name);
+  for (const q of tdLegSeats(c, yc)) {
+    const h = zTop + q.dz - zPlate;
+    if (h < 3) continue;
+    const dl = h - L.seat,
+      k = Math.max(0.5, r1 - r0 + dl) / (r1 - r0),
+      ca = Math.cos(q.a),
+      sa = Math.sin(q.a);
+    const put = (ids, fz) =>
+      libModelPut(mb, m, ids, (x, y, z) => [q.x + x * ca - y * sa, q.y + x * sa + y * ca, zPlate + fz(z)], false);
+    put(['sole', 'nut'], z => z);
+    put(['rod'], z => r0 + (z - r0) * k);
+    put(['clip', 'fix'], z => z + dl);
+    put(['top'], z => Math.min(z, L.stick ? L.seat + L.stick : 1e9) + dl);
+    n++;
   }
-  if (S.line === 'dp' && S.sif && S.sif.bbox) {
-    const a = rotOf(c),
-      b = S.sif.bbox;
-    const [ox, oy] = turn((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, a);
-    const hx = (Math.abs((b[3] - b[0]) * Math.cos(a)) + Math.abs((b[4] - b[1]) * Math.sin(a))) / 2,
-      hy = (Math.abs((b[3] - b[0]) * Math.sin(a)) + Math.abs((b[4] - b[1]) * Math.cos(a))) / 2;
-    return [ox - hx, ox + hx, yc + oy - hy, yc + oy + hy, S.stack];
-  }
-  const a = (S.unit ? S.unit.meta.w : 110) / 2;
-  return [-a, a, -a, a, S.stack];
+  return n;
 }
 /** The half sizes and the middle of the outline that replaces the covering over the unit (the floor layers are cut around it): [hx, hy, yc]. */
 export function tdCut(c, yc) {

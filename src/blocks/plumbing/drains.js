@@ -14,9 +14,10 @@ import {
   tdBuild,
   tdCut,
   tdFacts,
-  tdFoot,
   tdIs,
   tdKey,
+  tdLegDepth,
+  tdLegsBuild,
   tdPanel,
   tdPlan,
   tdPort,
@@ -82,7 +83,7 @@ const drSq = c => c.model === 'sq' || c.model === 'tdpt';
 function drainLegGap(e) {
   try {
     const F = floorAt(e.p);
-    const H = tdIs(e.cfg) ? tdFoot(e.cfg, drainY(e))[4] : drainH(e);
+    const H = tdIs(e.cfg) ? tdLegDepth(e.cfg, drainY(e)) : drainH(e);
     const z = F.ffl;
     const zb = z - H + (tdIs(e.cfg) ? 0 : e.cfg.model === 'sq' ? 30 : 25);
     return zb - F.slabTop;
@@ -90,26 +91,19 @@ function drainLegGap(e) {
     return 0;
   }
 }
-/** The adjustable feet under a drain (4 at the corners, 3 for the profile: one at an end, two at the other). */
-function drainLegs(mb, e, x0, x1, y0, y1, zb, n = 4) {
+/** The adjustable feet under a drain of the other makers (4 at the corners); the TECE sets stand on the supports of the manufacturer from the models (drain-tece.js: tdLegsBuild). */
+function drainLegs(mb, e, x0, x1, y0, y1, zb) {
   const F = floorAt(e.p);
   const zs = F.slabTop - (e.z || 0);
   if (zb - zs < 3) return;
   mb.tag('Монтажные ножки (регулируемые)');
   mb.smooth(true);
-  const pts =
-    n === 3
-      ? [
-          [x0 + 15, (y0 + y1) / 2],
-          [x1 - 15, y0 + 15],
-          [x1 - 15, y1 - 15]
-        ]
-      : [
-          [x0 + 15, y0 + 15],
-          [x1 - 15, y0 + 15],
-          [x0 + 15, y1 - 15],
-          [x1 - 15, y1 - 15]
-        ];
+  const pts = [
+    [x0 + 15, y0 + 15],
+    [x1 - 15, y0 + 15],
+    [x0 + 15, y1 - 15],
+    [x1 - 15, y1 - 15]
+  ];
   for (const [x, y] of pts) {
     mb.cyl(x, y, zs, zs + 3, 22, '#7d848c', 16);
     mb.cyl(x, y, zs + 3, zb, 5, '#9aa1a9', 10);
@@ -142,6 +136,14 @@ export function drainY(e) {
     return (M.body || 100) / 2 + 15;
   }
   return c.place === 'wall' ? 20 : (M.body || 100) / 2 + 15;
+}
+/** The top of the slab under the drain (the feet stand on it) in the axes of the fixture. */
+function drainPlate(e) {
+  try {
+    return floorAt(e.p).slabTop - (e.z || 0);
+  } catch (err) {
+    return 0;
+  }
 }
 function drainZ(e) {
   try {
@@ -262,17 +264,16 @@ FIXK.fdrain = {
       }
     ];
   },
-  k3: e => (tdIs(e.cfg) ? [drainZ(e), tdKey(e.cfg)] : drainZ(e)),
+  k3: e => (tdIs(e.cfg) ? [drainZ(e), tdKey(e.cfg), drainPlate(e)] : drainZ(e)),
   build(mb, e) {
     let c = e.cfg,
       H = drainH(e);
     const z = drainZ(e),
       y = drainY(e);
     if (tdIs(c)) {
-      const S = tdSet(c),
-        ft = tdFoot(c, y);
+      const S = tdSet(c);
       if (tdBuild(mb, c, y, z)) {
-        drainLegs(mb, e, ft[0], ft[1], ft[2], ft[3], z - ft[4], S.doc.nFeet);
+        tdLegsBuild(mb, c, y, z, drainPlate(e));
         return;
       }
       // the models are not loaded yet: the plain graphics of the same size
@@ -300,7 +301,7 @@ FIXK.fdrain = {
         mb.box(-a, -a, z - 10, -a + 6, a, z + 0.3, ST);
         mb.box(a - 6, -a, z - 10, a, a, z + 0.3, ST);
       }
-      drainLegs(mb, e, -a - 25, a + 25, -a - 25, a + 25, z - H + 30);
+      if (!tdIs(e.cfg)) drainLegs(mb, e, -a - 25, a + 25, -a - 25, a + 25, z - H + 30); // TECE: no stand-in legs while the models load
       mb.tag('Сифон и выпуск');
       if (c.out === 'v') mb.cyl(0, 0, z - H - 60, z - H + 30, 25, PL, 20);
       else mb.tube([0, 0, z - H + 40], [0, a + 90, z - H + 40], 25, PL, 20);
@@ -319,7 +320,7 @@ FIXK.fdrain = {
     mb.box(-c.L / 2, y + v / 2 - 2, z - 10, c.L / 2, y + v / 2 + 2, z + 0.3, ST);
     mb.tag('Щель стока');
     mb.box(-c.L / 2 + 8, y - 3, z - 8, c.L / 2 - 8, y + 3, z + 0.4, '#2b2f35');
-    drainLegs(mb, e, -L / 2, L / 2, y - bw / 2, y + bw / 2, z - H + 25);
+    if (!tdIs(e.cfg)) drainLegs(mb, e, -L / 2, L / 2, y - bw / 2, y + bw / 2, z - H + 25);
     mb.tag('Сифон и выпуск');
     mb.cyl(0, y, z - H - 10, z - H + 30, 40, PL, 20);
     mb.tube([0, y, z - H + 40], [0, y + bw / 2 + 90, z - H + 40], M.dn / 2, PL, 20);

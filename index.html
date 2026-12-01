@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-2bng1FoxkE5MiUCmkL/ncnNr/MVs5iXHyc7rd4YeJxo=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-myTAAaJdbvx0/OqUPHwsKHK31Wx4EGP6Mtcz5gohz4U=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18487,7 +18487,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.123';
+const APP_VER = '59.124';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -52295,11 +52295,13 @@ function buildInstFactory(mb, g) {
   mb.tag('Рама инсталляции');
   for (const s of [-1, 1]) {
     mb.box(s * ux - 20, yF - 40, 120, s * ux + 20, yF, H, fc);
-    // the feet stand on the base (the top of the screed), the frame keeps its own height
-    mb.tag('Регулируемые ножки');
-    if (150 - g.base > 2) mb.box(s * ux - 13, yF - 33, g.base, s * ux + 13, yF - 7, 150, STEEL);
-    mb.box(s * ux - 45, fb, g.base, s * ux + 45, yF, g.base + 6, fc);
-    if (110 - g.base > 8) mb.box(s * ux - 20, fb, g.base + 6, s * ux + 20, fb + 30, 110, fc);
+    // the feet stand on the base (the top of the screed), the frame keeps its own height; TECE: no stand-in feet, the feet are of the model (parts foot / leg), while it loads there are none
+    if (M.look !== 'tece') {
+      mb.tag('Регулируемые ножки');
+      if (150 - g.base > 2) mb.box(s * ux - 13, yF - 33, g.base, s * ux + 13, yF - 7, 150, STEEL);
+      mb.box(s * ux - 45, fb, g.base, s * ux + 45, yF, g.base + 6, fc);
+      if (110 - g.base > 8) mb.box(s * ux - 20, fb, g.base + 6, s * ux + 20, fb + 30, 110, fc);
+    }
     mb.tag('Настенный кронштейн');
     mb.box(s * ux - 14, fb, H - 150, s * ux + 14, yF - 40, H - 120, STEEL);
     mb.tag('Рама инсталляции');
@@ -79215,7 +79217,7 @@ const turn = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + 
 /** The sewer port of the siphon in the axes of the fixture: { x, y, z (from the top of the grate: dz), d, dir (unit, the plan), n }, y is the place of the unit. */
 function tdPort(c, yc) {
   const S = tdSet(c),
-    P = S.sif && S.sif.ports[0];
+    P = S.sif && S.sif.ports.find(q => q.id === 'out');
   if (!P) return null;
   const a = rotOf(c);
   const [x, y] = turn(P.p[0], P.p[1], a),
@@ -79316,29 +79318,65 @@ function tdBuild(mb, c, yc, zTop) {
 function tdKey(c) {
   const S = tdSet(c);
   return (
-    [S.unit, S.base, S.tile, S.hair, S.sif].map(r => (r && libModelReady(r.id) ? 1 : 0)).join('') + '|' + (c.sd || 0)
+    [S.unit, S.base, S.tile, S.hair, S.sif, S.leg].map(r => (r && libModelReady(r.id) ? 1 : 0)).join('') +
+    '|' +
+    (c.sd || 0)
   );
 }
 /**
- * The place of the supports: [x0, x1, y0, y1, drop] around the middle yc; drop — how far under the top of the grate the feet end: the channel stands on its feet by its
- * bottom (the depth of the channel body), the profile on the feet under its siphon box (TECE 674000 is screwed to the siphon), the point drain under its siphon.
+ * The seats of the supports on the body, from the ports leg1…legN of the model of the body (the channel, the profile) or of the siphon (the point drain: it carries the flange):
+ * [{ x, y, a (where the sole of the leg faces, rad), dz (the height of the contact under the top of the grate, ≤ 0) }] in the axes of the fixture; yc — the middle of the unit across.
+ * The ports are in the database record, so the seats are known before the geometry is loaded.
  */
-function tdFoot(c, yc) {
+function tdLegSeats(c, yc) {
   const S = tdSet(c);
-  if (S.line === 'dl') {
-    const bb = S.unit && S.unit.bbox;
-    return [-S.L / 2, S.L / 2, yc - S.M.body / 2, yc + S.M.body / 2, bb ? Math.round(bb[5] - bb[2]) : S.stack];
+  const pt = S.line === 'pt',
+    src = pt ? S.sif : S.unit;
+  if (!src) return [];
+  const a = pt ? rotOf(c) : 0,
+    dz0 = pt ? -S.stack : 0;
+  return src.ports
+    .filter(q => /^leg\d+$/.test(q.id))
+    .map(q => {
+      const [x, y] = turn(q.p[0], q.p[1], a),
+        [dx, dy] = turn(q.dir[0], q.dir[1], a);
+      return { x, y: yc + y, a: Math.atan2(dy, dx), dz: dz0 + q.p[2] };
+    });
+}
+/** How deep under the top of the grate the supports touch the body, mm (the deepest seat; the stack of the set if the model has no seats). */
+function tdLegDepth(c, yc) {
+  const L = tdLegSeats(c, yc);
+  return L.length ? Math.round(-Math.min(...L.map(q => q.dz)) * 10) / 10 : tdSet(c).stack;
+}
+/**
+ * Puts the supports of the manufacturer (the model drleg of the set) into the seats of the body: the sole with the red nut stands on the slab (zPlate), the clip grips the body
+ * at its seat, the threaded rod between them is stretched to the height (one model for every height: the sole and the nut stay, the rod is longer, the clip rides up).
+ * Returns the number of legs put; 0 while the model is not loaded or when the seat is not above the slab (nothing is drawn instead: there are no stand-in legs).
+ */
+function tdLegsBuild(mb, c, yc, zTop, zPlate) {
+  const S = tdSet(c),
+    L = S.leg && S.leg.meta && S.leg.meta.leg;
+  const m = S.leg && L ? libModel(S.leg.id) : null;
+  if (!m) return 0;
+  const [r0, r1] = L.rod;
+  let n = 0;
+  mb.tag(S.leg.name);
+  for (const q of tdLegSeats(c, yc)) {
+    const h = zTop + q.dz - zPlate;
+    if (h < 3) continue;
+    const dl = h - L.seat,
+      k = Math.max(0.5, r1 - r0 + dl) / (r1 - r0),
+      ca = Math.cos(q.a),
+      sa = Math.sin(q.a);
+    const put = (ids, fz) =>
+      libModelPut(mb, m, ids, (x, y, z) => [q.x + x * ca - y * sa, q.y + x * sa + y * ca, zPlate + fz(z)], false);
+    put(['sole', 'nut'], z => z);
+    put(['rod'], z => r0 + (z - r0) * k);
+    put(['clip', 'fix'], z => z + dl);
+    put(['top'], z => Math.min(z, L.stick ? L.seat + L.stick : 1e9) + dl);
+    n++;
   }
-  if (S.line === 'dp' && S.sif && S.sif.bbox) {
-    const a = rotOf(c),
-      b = S.sif.bbox;
-    const [ox, oy] = turn((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, a);
-    const hx = (Math.abs((b[3] - b[0]) * Math.cos(a)) + Math.abs((b[4] - b[1]) * Math.sin(a))) / 2,
-      hy = (Math.abs((b[3] - b[0]) * Math.sin(a)) + Math.abs((b[4] - b[1]) * Math.cos(a))) / 2;
-    return [ox - hx, ox + hx, yc + oy - hy, yc + oy + hy, S.stack];
-  }
-  const a = (S.unit ? S.unit.meta.w : 110) / 2;
-  return [-a, a, -a, a, S.stack];
+  return n;
 }
 /** The half sizes and the middle of the outline that replaces the covering over the unit (the floor layers are cut around it): [hx, hy, yc]. */
 function tdCut(c, yc) {
@@ -79511,7 +79549,7 @@ const drSq = c => c.model === 'sq' || c.model === 'tdpt';
 function drainLegGap(e) {
   try {
     const F = floorAt(e.p);
-    const H = tdIs(e.cfg) ? tdFoot(e.cfg, drainY(e))[4] : drainH(e);
+    const H = tdIs(e.cfg) ? tdLegDepth(e.cfg, drainY(e)) : drainH(e);
     const z = F.ffl;
     const zb = z - H + (tdIs(e.cfg) ? 0 : e.cfg.model === 'sq' ? 30 : 25);
     return zb - F.slabTop;
@@ -79519,26 +79557,19 @@ function drainLegGap(e) {
     return 0;
   }
 }
-/** The adjustable feet under a drain (4 at the corners, 3 for the profile: one at an end, two at the other). */
-function drainLegs(mb, e, x0, x1, y0, y1, zb, n = 4) {
+/** The adjustable feet under a drain of the other makers (4 at the corners); the TECE sets stand on the supports of the manufacturer from the models (drain-tece.js: tdLegsBuild). */
+function drainLegs(mb, e, x0, x1, y0, y1, zb) {
   const F = floorAt(e.p);
   const zs = F.slabTop - (e.z || 0);
   if (zb - zs < 3) return;
   mb.tag('Монтажные ножки (регулируемые)');
   mb.smooth(true);
-  const pts =
-    n === 3
-      ? [
-          [x0 + 15, (y0 + y1) / 2],
-          [x1 - 15, y0 + 15],
-          [x1 - 15, y1 - 15]
-        ]
-      : [
-          [x0 + 15, y0 + 15],
-          [x1 - 15, y0 + 15],
-          [x0 + 15, y1 - 15],
-          [x1 - 15, y1 - 15]
-        ];
+  const pts = [
+    [x0 + 15, y0 + 15],
+    [x1 - 15, y0 + 15],
+    [x0 + 15, y1 - 15],
+    [x1 - 15, y1 - 15]
+  ];
   for (const [x, y] of pts) {
     mb.cyl(x, y, zs, zs + 3, 22, '#7d848c', 16);
     mb.cyl(x, y, zs + 3, zb, 5, '#9aa1a9', 10);
@@ -79571,6 +79602,14 @@ function drainY(e) {
     return (M.body || 100) / 2 + 15;
   }
   return c.place === 'wall' ? 20 : (M.body || 100) / 2 + 15;
+}
+/** The top of the slab under the drain (the feet stand on it) in the axes of the fixture. */
+function drainPlate(e) {
+  try {
+    return floorAt(e.p).slabTop - (e.z || 0);
+  } catch (err) {
+    return 0;
+  }
 }
 function drainZ(e) {
   try {
@@ -79691,17 +79730,16 @@ FIXK.fdrain = {
       }
     ];
   },
-  k3: e => (tdIs(e.cfg) ? [drainZ(e), tdKey(e.cfg)] : drainZ(e)),
+  k3: e => (tdIs(e.cfg) ? [drainZ(e), tdKey(e.cfg), drainPlate(e)] : drainZ(e)),
   build(mb, e) {
     let c = e.cfg,
       H = drainH(e);
     const z = drainZ(e),
       y = drainY(e);
     if (tdIs(c)) {
-      const S = tdSet(c),
-        ft = tdFoot(c, y);
+      const S = tdSet(c);
       if (tdBuild(mb, c, y, z)) {
-        drainLegs(mb, e, ft[0], ft[1], ft[2], ft[3], z - ft[4], S.doc.nFeet);
+        tdLegsBuild(mb, c, y, z, drainPlate(e));
         return;
       }
       // the models are not loaded yet: the plain graphics of the same size
@@ -79729,7 +79767,7 @@ FIXK.fdrain = {
         mb.box(-a, -a, z - 10, -a + 6, a, z + 0.3, ST);
         mb.box(a - 6, -a, z - 10, a, a, z + 0.3, ST);
       }
-      drainLegs(mb, e, -a - 25, a + 25, -a - 25, a + 25, z - H + 30);
+      if (!tdIs(e.cfg)) drainLegs(mb, e, -a - 25, a + 25, -a - 25, a + 25, z - H + 30); // TECE: no stand-in legs while the models load
       mb.tag('Сифон и выпуск');
       if (c.out === 'v') mb.cyl(0, 0, z - H - 60, z - H + 30, 25, PL, 20);
       else mb.tube([0, 0, z - H + 40], [0, a + 90, z - H + 40], 25, PL, 20);
@@ -79748,7 +79786,7 @@ FIXK.fdrain = {
     mb.box(-c.L / 2, y + v / 2 - 2, z - 10, c.L / 2, y + v / 2 + 2, z + 0.3, ST);
     mb.tag('Щель стока');
     mb.box(-c.L / 2 + 8, y - 3, z - 8, c.L / 2 - 8, y + 3, z + 0.4, '#2b2f35');
-    drainLegs(mb, e, -L / 2, L / 2, y - bw / 2, y + bw / 2, z - H + 25);
+    if (!tdIs(e.cfg)) drainLegs(mb, e, -L / 2, L / 2, y - bw / 2, y + bw / 2, z - H + 25);
     mb.tag('Сифон и выпуск');
     mb.cyl(0, y, z - H - 10, z - H + 30, 40, PL, 20);
     mb.tube([0, y, z - H + 40], [0, y + bw / 2 + 90, z - H + 40], M.dn / 2, PL, 20);
@@ -164449,6 +164487,46 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выпуск сифона DN50 (горизонтальный)'
+      },
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [132, 0, 53.9],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: край фланца сифона (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [0, 132, 53.9],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: край фланца сифона (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [-132, 0, 53.9],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: край фланца сифона (по схеме)'
+      },
+      {
+        id: 'leg4',
+        s: '',
+        d: 8,
+        p: [0, -132, 53.9],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 4: край фланца сифона (по схеме)'
       }
     ]
   },
@@ -164483,6 +164561,46 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выпуск сифона DN50 (горизонтальный)'
+      },
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [132, 0, 77.6],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: край фланца сифона (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [0, 132, 77.6],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: край фланца сифона (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [-132, 0, 77.6],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: край фланца сифона (по схеме)'
+      },
+      {
+        id: 'leg4',
+        s: '',
+        d: 8,
+        p: [0, -132, 77.6],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 4: край фланца сифона (по схеме)'
       }
     ]
   },
@@ -164582,17 +164700,33 @@ const LIBMODELS = [
     name: 'Опора для сифона TECEdrainpoint S, комплект 4 шт, 64–165 мм',
     def: false,
     file: 'tece-3690007.kmb',
-    bbox: [-27.8, -142.7, -1.65, 257.6, 142.7, 127.15],
-    tris: 26045,
-    parts: ['body'],
+    bbox: [-10.8, -20.15, 0, 50.7, 20.15, 128.8],
+    tris: 6567,
+    parts: ['sole', 'nut', 'rod', 'clip', 'top'],
     meta: {
       line: 'pt',
       low: null,
       min: 64,
       max: 165,
-      kit: 4
+      kit: 4,
+      leg: {
+        rod: [17.17, 49.97],
+        seat: 91.67,
+        r: 4
+      }
     },
-    ports: []
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 8,
+        p: [0, 0, 91.67],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка на корпус: ось стержня и контакт опоры с корпусом (подошва вперёд — +X)'
+      }
+    ]
   },
   {
     id: 'tece-600700',
@@ -164612,9 +164746,51 @@ const LIBMODELS = [
       L: 700,
       w: 150,
       vis: 65,
-      seat: -17
+      seat: -17,
+      nLegs: 4
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-200, -39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [-200, 39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [200, -39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg4',
+        s: '',
+        d: 8,
+        p: [200, 39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 4: стремя корпуса (x по модели, y по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-600772',
@@ -164654,9 +164830,51 @@ const LIBMODELS = [
       L: 800,
       w: 150,
       vis: 65,
-      seat: -17
+      seat: -17,
+      nLegs: 4
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-250, -39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [-250, 39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [250, -39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg4',
+        s: '',
+        d: 8,
+        p: [250, 39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 4: стремя корпуса (x по модели, y по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-600872',
@@ -164696,9 +164914,51 @@ const LIBMODELS = [
       L: 900,
       w: 150,
       vis: 65,
-      seat: -17
+      seat: -17,
+      nLegs: 4
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-300, -39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [-300, 39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [300, -39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg4',
+        s: '',
+        d: 8,
+        p: [300, 39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 4: стремя корпуса (x по модели, y по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-600972',
@@ -164758,9 +165018,51 @@ const LIBMODELS = [
       L: 1200,
       w: 150,
       vis: 65,
-      seat: -17
+      seat: -17,
+      nLegs: 4
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-450, -39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [-450, 39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [450, -39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg4',
+        s: '',
+        d: 8,
+        p: [450, 39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 4: стремя корпуса (x по модели, y по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-601272',
@@ -164800,9 +165102,51 @@ const LIBMODELS = [
       L: 1500,
       w: 150,
       vis: 65,
-      seat: -17
+      seat: -17,
+      nLegs: 4
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-600, -39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [-600, 39, -66.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [600, -39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: стремя корпуса (x по модели, y по схеме)'
+      },
+      {
+        id: 'leg4',
+        s: '',
+        d: 8,
+        p: [600, 39, -66.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 4: стремя корпуса (x по модели, y по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-601572',
@@ -164902,17 +165246,33 @@ const LIBMODELS = [
     name: 'Комплект опор TECEdrainline, 4 шт, 92–139 мм (сифоны 650000 / 650001)',
     def: false,
     file: 'tece-660003.kmb',
-    bbox: [-27.8, -106.15, 0, 394.8, 20.15, 80.75],
-    tris: 21480,
-    parts: ['body'],
+    bbox: [-10.8, -20.15, 0, 50.7, 20.15, 80.75],
+    tris: 5370,
+    parts: ['nut', 'rod', 'sole', 'clip'],
     meta: {
       line: 'dl',
       low: null,
       min: 92,
       max: 139,
-      kit: 4
+      kit: 4,
+      leg: {
+        rod: [17, 67],
+        seat: 72.5,
+        r: 4
+      }
     },
-    ports: []
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 8,
+        p: [0, 0, 72.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка на корпус: ось стержня и контакт опоры с корпусом (подошва вперёд — +X)'
+      }
+    ]
   },
   {
     id: 'tece-660004',
@@ -164924,17 +165284,33 @@ const LIBMODELS = [
     name: 'Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)',
     def: false,
     file: 'tece-660004.kmb',
-    bbox: [-27.8, -20.15, 0, 394.8, 106.15, 125.9],
-    tris: 21480,
-    parts: ['body'],
+    bbox: [-10.8, -20.15, 0, 50.7, 20.15, 125.9],
+    tris: 5370,
+    parts: ['nut', 'rod', 'sole', 'clip'],
     meta: {
       line: 'dl',
       low: null,
       min: 137,
       max: 184,
-      kit: 4
+      kit: 4,
+      leg: {
+        rod: [17, 112],
+        seat: 117.5,
+        r: 4
+      }
     },
-    ports: []
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 8,
+        p: [0, 0, 117.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка на корпус: ось стержня и контакт опоры с корпусом (подошва вперёд — +X)'
+      }
+    ]
   },
   {
     id: 'tece-670800',
@@ -164955,9 +165331,41 @@ const LIBMODELS = [
       fin: 'satin',
       w: 55.4,
       vis: 55.4,
-      seat: -50
+      seat: -50,
+      nLegs: 3
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-340, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: на левом ухе (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [315, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: на правом ухе, ближе к центру (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [365, 0, -8.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: на правом ухе, у торца (по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-670810',
@@ -164978,9 +165386,41 @@ const LIBMODELS = [
       fin: 'gloss',
       w: 55.4,
       vis: 55.4,
-      seat: -50
+      seat: -50,
+      nLegs: 3
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-340, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: на левом ухе (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [315, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: на правом ухе, ближе к центру (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [365, 0, -8.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: на правом ухе, у торца (по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-670900',
@@ -165001,9 +165441,41 @@ const LIBMODELS = [
       fin: 'satin',
       w: 55.4,
       vis: 55.4,
-      seat: -50
+      seat: -50,
+      nLegs: 3
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-340, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: на левом ухе (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [315, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: на правом ухе, ближе к центру (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [365, 0, -8.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: на правом ухе, у торца (по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-670910',
@@ -165024,9 +165496,41 @@ const LIBMODELS = [
       fin: 'gloss',
       w: 55.4,
       vis: 55.4,
-      seat: -50
+      seat: -50,
+      nLegs: 3
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-340, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: на левом ухе (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [315, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: на правом ухе, ближе к центру (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [365, 0, -8.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: на правом ухе, у торца (по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-671000',
@@ -165047,9 +165551,41 @@ const LIBMODELS = [
       fin: 'satin',
       w: 55.4,
       vis: 55.4,
-      seat: -50
+      seat: -50,
+      nLegs: 3
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-340, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: на левом ухе (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [315, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: на правом ухе, ближе к центру (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [365, 0, -8.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: на правом ухе, у торца (по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-671010',
@@ -165070,9 +165606,41 @@ const LIBMODELS = [
       fin: 'gloss',
       w: 55.4,
       vis: 55.4,
-      seat: -50
+      seat: -50,
+      nLegs: 3
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-340, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: на левом ухе (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [315, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: на правом ухе, ближе к центру (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [365, 0, -8.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: на правом ухе, у торца (по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-671200',
@@ -165093,9 +165661,41 @@ const LIBMODELS = [
       fin: 'satin',
       w: 55.4,
       vis: 55.4,
-      seat: -50
+      seat: -50,
+      nLegs: 3
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-340, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: на левом ухе (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [315, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: на правом ухе, ближе к центру (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [365, 0, -8.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: на правом ухе, у торца (по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-671210',
@@ -165116,9 +165716,41 @@ const LIBMODELS = [
       fin: 'gloss',
       w: 55.4,
       vis: 55.4,
-      seat: -50
+      seat: -50,
+      nLegs: 3
     },
-    ports: []
+    ports: [
+      {
+        id: 'leg1',
+        s: '',
+        d: 8,
+        p: [-340, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 1: на левом ухе (по схеме)'
+      },
+      {
+        id: 'leg2',
+        s: '',
+        d: 8,
+        p: [315, 0, -8.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 2: на правом ухе, ближе к центру (по схеме)'
+      },
+      {
+        id: 'leg3',
+        s: '',
+        d: 8,
+        p: [365, 0, -8.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка опоры 3: на правом ухе, у торца (по схеме)'
+      }
+    ]
   },
   {
     id: 'tece-673001',
@@ -165198,17 +165830,34 @@ const LIBMODELS = [
     name: 'Опора TECEdrainprofile, комплект 3 шт, 95–194 мм (низкий сифон 65–164 мм)',
     def: false,
     file: 'tece-674000.kmb',
-    bbox: [-410.6, -50.85, -1.65, 33.7, 50.85, 127.15],
-    tris: 17354,
-    parts: ['body'],
+    bbox: [-10.8, -20.15, 0, 50.7, 20.15, 128.8],
+    tris: 5846,
+    parts: ['sole', 'nut', 'rod', 'fix', 'top'],
     meta: {
       line: 'dp',
       low: null,
       min: 95,
       max: 194,
-      kit: 3
+      kit: 3,
+      leg: {
+        rod: [17.17, 49.97],
+        seat: 56.57,
+        stick: 5,
+        r: 4
+      }
     },
-    ports: []
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 8,
+        p: [0, 0, 56.57],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Посадка на корпус: ось стержня и контакт опоры с корпусом (подошва вперёд — +X)'
+      }
+    ]
   },
   {
     id: 'tece-674002',
