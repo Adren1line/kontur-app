@@ -9,6 +9,7 @@
  */
 import { lvCur } from '../building/index.js';
 import { libModel, libModelPut, libModelReady } from '../catalog/index.js';
+import { DIRECT_MAX, clampCfg, clampMode, clampRodRows, clampTop, clampsOn, rodLen, sewClampGap } from './clamp-fix.js';
 import {
   V3d,
   V3m,
@@ -76,7 +77,9 @@ function rkPipe(e) {
     sser: 'polokal',
     ...(c.sclip ? { sclip: c.sclip } : {}),
     ...(c.sfix ? { sfix: c.sfix } : {}),
-    ...(c.sasv ? { sasv: c.sasv } : {})
+    ...(c.sasv ? { sasv: c.sasv } : {}),
+    ...(c.sat ? { sat: c.sat } : {}),
+    ...(c.sclon ? { sclon: c.sclon } : {})
   };
 }
 /** The world point of the model point of a port at its stop (where the pipe stands in a socket / the spigot of the neighbour): the tip moved inward by the stop. */
@@ -389,7 +392,33 @@ function rkLayout(e, tees) {
       for (let i = 0; i <= n; i++) clamps.push(V3m(r.a3, r.u3, Math.min(r.L - 40, Math.max(40, (i * r.L) / n))));
     }
   }
-  return { vp, fits, runs, M: { runs }, clamps, shifts: fits.filter(f => f.shift).map(f => f.shift), over };
+  // the clamps look to the wall (cfg.y — the axis to the wall face), the rod goes to it; far from the wall (the rod over the longest one) — the clamp without a rod
+  const topK = clampTop(RK_D, { ser: 'polokal', clip: vp.sclip }),
+    tw = e.cfg.y || 0,
+    rodW = Math.max(0, tw - topK);
+  const clampFx =
+    clampsOn(vp) && clampMode(vp) !== 'none'
+      ? clamps.map(p => ({
+          p,
+          u: [0, 0, -1],
+          dir: RK_WALL,
+          t: tw,
+          rod: rodW,
+          kind: rodLen(rodW) > clampCfg().maxRod ? 'far' : 'wall',
+          direct: rodW < DIRECT_MAX,
+          thr: vp.sclip === 'm10' ? 'M10' : 'M8'
+        }))
+      : [];
+  return {
+    vp,
+    fits,
+    runs,
+    M: { runs },
+    clamps: clampFx.map(c => c.p),
+    clampFx,
+    shifts: fits.filter(f => f.shift).map(f => f.shift),
+    over
+  };
 }
 
 /** The pieces of the pipes of the risers of POLO-KAL NG among the entities ents: [{ e (the pipe of the riser), runs }] for the purchase list of the pipes (sfitPurchase). */
@@ -425,6 +454,7 @@ export function rkSpec(e, tees) {
   const fx = sfitFixRows(L.vp, L.clamps.length, L.M);
   if (fx.length) for (const r of fx) add(r.key, r.name, r.q);
   else if (L.clamps.length) add('rkcl', 'Хомут стояка с резиновым уплотнением', L.clamps.length);
+  for (const r of clampRodRows(L.clampFx)) add(r.key, r.name, r.q);
   add('rkfire', 'Противопожарная муфта Ø110 (на проходе перекрытия)', 1);
   return [...rows.values()];
 }
@@ -441,6 +471,14 @@ export function rkChecks(e, tees) {
           ? `Ревизия стояка не помещается на заданной высоте (занято врезкой): сдвинута на ${f.shift} мм.`
           : `Детали стояка (${f.rows.map(r => r.name).join(', ')}) не помещаются на заданной высоте: смещены вниз на ${f.shift} мм — разнесите врезки по высоте или поставьте одну крестовину.`
       );
+  if (clampCfg().gap && !(L.vp.sclon === '0') && clampMode(L.vp) !== 'none') {
+    const need = sewClampGap(RK_D, { ser: 'polokal', clip: L.vp.sclip }),
+      y = e.cfg.y || 0;
+    if (y < need - 0.5)
+      out.push(`Стояк К1 Ø${RK_D} в ${Math.round(y)} мм от стены: хомут не помещается, нужно не меньше ${need} мм.`);
+  }
+  if (L.clampFx.some(c => c.kind === 'far') && clampCfg().on)
+    out.push('Стояк К1: далеко до опоры (шпилька длиннее допустимой) — нужна траверса или кронштейн.');
   if (L.over.length) out.push('Детали стояка выходят за его верх или низ — измените высоты врезок и ревизии.');
   return out;
 }
@@ -514,7 +552,7 @@ export function rkBuild(mb, e, tees) {
   }
   if (L.clamps.length) {
     const near = (_, c0) => ({ p: c0, u: [0, 0, -1] });
-    if (!sfitDrawClamps(L.vp, mb, null, L.clamps, near, RK_WALL)) {
+    if (!sfitDrawClamps(L.vp, mb, null, L.clamps, near, RK_WALL, L.clampFx)) {
       mb.tag('Хомуты стояка');
       for (const c of L.clamps) mb.tube(V3m(c, [0, 0, 1], -7), V3m(c, [0, 0, 1], 7), RK_D / 2 + 3.5, '#7d848c', 14);
     }

@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.123 — хомуты канализации
+
+- `plumbing/clamp-fix.js`: поверхность крепления, шпильки, `sewClampGap(d, {ser, clip})`; свойства `sat`, `sclon`; `S.x.clamps`; команда `ХОМУТЫ`; `clampChecks`. Тесты 796, 797. Эталон villa обновлён.
+
 ## v59.122 — отверстия стояков
 
 - `building/slabs/slab-pass.js` (`slabPassHoles`), хук `XT.<тип>.slabHole(e, lv)`; `risers.js`: `riserHole`, `cfgNew`, `CUTK['fix:riserK'|'fix:riserW']`; `vent-shafts.js`: `e.slabHole`. Тесты 798, 799.

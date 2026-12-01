@@ -14,9 +14,10 @@ import { byId, floorAt, lvCur } from '../building/index.js';
 import { hex2rgb, skinAnchors, skinGet, skinsState } from '../catalog/index.js';
 import { defineTools, mkPipe, pipeLen3, startCmd } from '../commands/index.js';
 import { LP, allInstPorts, plen, rgbHex } from '../routing/index.js';
-import { cR, esc, xGroups } from '../uikit/index.js';
+import { cR, esc, log, xGroups } from '../uikit/index.js';
 import { blend, hexA, pathPoly, seg, snapHooks, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { clampCfg, clampRodRows, clampToggle, clampTop, drawClampRod } from './clamp-fix.js';
 import { addCrossoverHumps, crossOf, crossoverFittings, drawPipeCrossings } from './crossings.js';
 import { pipeInWallZone, pipeScreedZ } from './drains.js';
 import { FIXK, FIX_PORT_DIR } from './fixtures.js';
@@ -39,6 +40,7 @@ import {
   VMAX,
   clampStep,
   insTh,
+  pipeClampFix,
   pipeClamps,
   pipeCol,
   pipeHyd,
@@ -996,16 +998,25 @@ XT.pipe = {
       }
     }
     {
-      const CL = pipeClamps(e);
+      const FX = pipeClampFix(e),
+        CL = FX.map(c => c.p);
       // POLO-KAL NG: the clamps POLO-CLIP (and the plates) of the library where the file is loaded
-      if (CL.length && !(sew && sfitDrawClamps(e, mb, PATHS, CL, pipeNearestOnPaths))) {
+      if (CL.length && !(sew && sfitDrawClamps(e, mb, PATHS, CL, pipeNearestOnPaths, undefined, FX))) {
         mb.tag(pkind(e) === 'sewer' ? 'Хомуты с резиновым уплотнением' : 'Клипсы / хомуты крепления');
-        for (const c0 of CL) {
+        const top = clampTop(e.d, { ser: sfitSer(e) });
+        CL.forEach((c0, i) => {
           // the clamp sits on the real 3D path of the pipe (it may leave the drawn line at a port: pipePortApproach, fitAlignPaths)
           const at = pipeNearestOnPaths(PATHS, c0);
-          if (!at) continue;
+          if (!at) return;
           mb.tube(V3m(at.p, at.u, -7), V3m(at.p, at.u, 7), r + 3.5, '#7d848c', 14);
-        }
+          const it = FX[i];
+          if (it && (it.kind === 'wall' || it.kind === 'ceil')) {
+            // the lug with the nut socket looks to the surface; the rod goes on from it
+            const dn = V3n(V3s(it.dir, V3m([0, 0, 0], at.u, V3d(it.dir, at.u))));
+            mb.tube(V3m(at.p, dn, r), V3m(at.p, dn, top), 7, '#7d848c', 8);
+            drawClampRod(mb, at.p, { ...it, dir: dn }, top);
+          }
+        });
       }
     }
     drawModuleClips(mb, e);
@@ -1157,6 +1168,26 @@ XT.pipe = {
                       ['1', 'на длинном участке']
                     ]
                   ],
+                  [
+                    'Хомуты',
+                    'sclon',
+                    's',
+                    [
+                      ['', 'да'],
+                      ['0', 'нет (не рисуются и не считаются)']
+                    ]
+                  ],
+                  [
+                    'Крепление',
+                    'sat',
+                    's',
+                    [
+                      ['', 'авто: к ближайшей стене или потолку (на полу — без хомутов)'],
+                      ['wall', 'к стене'],
+                      ['ceil', 'к потолку (плите)'],
+                      ['none', 'нет']
+                    ]
+                  ],
                   ...(sfitSer(e) === 'polokal'
                     ? [
                         [
@@ -1304,6 +1335,13 @@ XT.pipe = {
               CL.length ? `${CL.length} шт · шаг ≤ ${clampStep(e, false)} мм` : 'в стяжке/штробе — не считаются'
             )
           );
+          if (pkind(e) === 'sewer')
+            rows.push(
+              cR(
+                'Хомуты (все трубы)',
+                `<button class="btn" data-clamps="1">${clampCfg().on ? 'выключить' : 'включить'}</button>`
+              )
+            );
           rows.push(
             cR(
               'Вид в 3D',
@@ -1434,6 +1472,13 @@ XT.pipe = {
           r.q += f.q;
           r.ids.push(e.id);
         });
+      // the rods and the anchors of the clamps of a sewer pipe (by the fixing: to the ceiling / to a wall)
+      if (k === 'sewer')
+        for (const f of clampRodRows(pipeClampFix(e)))
+          put(S_, f.key, { name: f.name, u: f.u }, r => {
+            r.q += f.q;
+            r.ids.push(e.id);
+          });
       if (n && !sfitHasClip(e))
         put(
           S_,
@@ -1556,6 +1601,18 @@ function pipeFittings(e) {
 
 /* ---------- tools ---------- */
 defineTools({
+  clamps: {
+    command: {
+      t: 'ХОМУТЫ',
+      m: () => {
+        log(`Хомуты канализации: ${clampToggle() ? 'включены' : 'выключены (не рисуются и не считаются)'}`);
+        return null;
+      },
+      a: ['clamps', 'хомуты', 'хомут']
+    },
+    title: 'Хомуты канализации: показывать и считать / выключить (при замерах) · ХОМУТЫ',
+    icon: '<circle cx="10" cy="12" r="4.5"/><path d="M10 7.5V2M7.5 2h5"/><path d="M5.5 12h9" class="t"/>'
+  },
   pipe: {
     command: {
       t: 'ТРУБА',

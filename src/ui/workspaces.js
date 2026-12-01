@@ -83,7 +83,7 @@ export const WSDEF = [
     g: [
       ['Трубы', ['pipe', 'sewergen', 'watergen']],
       ['Закладная', ['riserw', 'inst']],
-      ['Канализация', ['riserk', 'drain']],
+      ['Канализация', ['riserk', 'drain', 'clamps']],
       ['Чистовая', ['fix', 'washer', 'drycab', 'towel', 'gshower']],
       ['Оборудование', ['boiler', 'wheater']]
     ],

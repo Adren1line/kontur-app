@@ -35,7 +35,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (108 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (223 из 331) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (108 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (224 из 332) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -163,7 +163,7 @@
 | io | 2 | 1 / 1 | мимо depends |
 | routing | 2 | 13 / 29 | ок |
 | spec | 2 | 1 / 1 | ок |
-| uikit | 2 | 13 / 30 | ок |
+| uikit | 2 | 13 / 31 | ок |
 | view2d | 2 | 5 / 14 | ок |
 | view3d | 2 | 4 / 4 | ок |
 | building | 3a | 15 / 48 | ок |
@@ -217,13 +217,13 @@
 | `src/blocks/plumbing/pipe-fit.js` | 942 | TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t… |
 | `src/blocks/plumbing/pipe-flow.js` | 168 | Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии |
 | `src/blocks/plumbing/pipe-inwall.js` | 458 | Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by d… |
-| `src/blocks/plumbing/pipe-network.js` | 319 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
-| `src/blocks/plumbing/pipes.js` | 1571 | Pipes: systems, materials, catalogue fittings, the pipe element type |
+| `src/blocks/plumbing/pipe-network.js` | 396 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
+| `src/blocks/plumbing/pipes.js` | 1628 | Pipes: systems, materials, catalogue fittings, the pipe element type |
 | `src/blocks/plumbing/plumb-cat.js` | 60 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
 | `src/blocks/plumbing/plumb-parts.js` | 561 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
-| `src/blocks/plumbing/risers.js` | 560 | Risers with inlet nodes (tees, angle taps) and sewer risers |
+| `src/blocks/plumbing/risers.js` | 579 | Risers with inlet nodes (tees, angle taps) and sewer risers |
 | `src/blocks/plumbing/sanitary-lib.js` | 2128 | Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor |
-| `src/blocks/plumbing/sewer-fit.js` | 1725 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
+| `src/blocks/plumbing/sewer-fit.js` | 1730 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
 | `src/blocks/plumbing/sewer-gen.js` | 636 | Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser |
 | `src/blocks/plumbing/spec-plumbing.js` | 45 | Specification sections of the plumbing block: the simple water collector (only when no manifold unit is modelled — that one has its own specification) and the… |
 | `src/blocks/plumbing/tece-modules.js` | 235 | TECEprofil installation modules for wall-hung washbasins / vanity units and for wall mixers |
@@ -231,7 +231,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 36 модулей, 25770 строк.
+Итого: 36 модулей, 25928 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -250,6 +250,7 @@
 
 ## Типовые задачи → куда смотреть
 
+- **крепление канализации: к какой поверхности хомут, куда смотрит гнездо, шпилька, габарит хомута, выключатель «Хомуты»** → src/blocks/plumbing/clamp-fix.js (`clampSurface`, `sewClampGap`, `clampRodRows`, `drawClampRod`, `clampToggle`, настройки `S.x.clamps`), выбор хомутов трубы — `pipeClampFix` / `clampChecks` в pipe-network.js, рисование — `sfitDrawClamps` (sewer-fit.js), стояк — `rkLayout` (`clampFx`) в riser-sewer.js; тесты 796, 797
 - **категория вида сантехприбора** (1 закладная, 2 канализация, 3 чистовая, 4 оборудование) → одна строка `cat: N,` в записи вида `FIXK.<вид>` (рядом с `n:`); вид без `cat` считается чистовым (3); `cat` может быть функцией элемента. Читает `plumbCat(e)`, показ по категориям — `plumbShowSet` (src/blocks/plumbing/plumb-cat.js); разделы спецификации «Сантехника: …» строит `XT.fix.spec` по `PLUMB_CATS[cat].sec`; тесты 600, 601
 - каталог конструктора коллектора по категориям (12 категорий владельца, производитель — метка и фильтр, артикул не в названии) → src/blocks/plumbing/manifold-parts.js (`MP_CATS`, `mpCatOf`, `mpCatalog`), рисует аккордеон `mfeCatalogHTML` (manifold-ed.js); новая деталь получает категорию в `MP_CAT_OF`; тесты 760, 763
 - интерфейс конструктора (вкладки «Конструктор / Схема» `mfModeBar`, одна панель команд, меню «⋮» `mfeMenu`, секции свойств `mfeSec`) → src/blocks/plumbing/manifold-ed.js (`mfeRender`), стили — секция «07 collector constructor» в src/styles/zz-windows-engineering.css; тесты 208, 272, 763

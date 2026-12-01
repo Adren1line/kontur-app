@@ -90,6 +90,8 @@
             pts: pts.map(p => Object.assign(P(p[0], p[1]), p[2] != null ? { z: p[2] } : {})),
             z: 100,
             slope: 0,
+            // the fixing is chosen by the surfaces (a pipe on the floor has no clamps); here the clamps are asked for
+            sat: 'ceil',
             layer: 'Канализация'
           },
           extra || {}

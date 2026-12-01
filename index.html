@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-o9/cDqMJJ/p0t1vpNIz2kVKiaOkdHV1mezWiabXTUVo=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-2bng1FoxkE5MiUCmkL/ncnNr/MVs5iXHyc7rd4YeJxo=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18487,7 +18487,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.122';
+const APP_VER = '59.123';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -41534,7 +41534,7 @@ const WSDEF = [
     g: [
       ['Трубы', ['pipe', 'sewergen', 'watergen']],
       ['Закладная', ['riserw', 'inst']],
-      ['Канализация', ['riserk', 'drain']],
+      ['Канализация', ['riserk', 'drain', 'clamps']],
       ['Чистовая', ['fix', 'washer', 'drycab', 'towel', 'gshower']],
       ['Оборудование', ['boiler', 'wheater']]
     ],
@@ -48592,6 +48592,7 @@ XT.load = {
 
 
 
+
 /* ---------- water supply, sewage, heating pipes ---------- */
 const PSYS = {
   hvs: { n: 'В1', full: 'Холодная вода (ХВС)', col: '#4a8ef0', g: 'hvs', kind: 'water' },
@@ -49514,16 +49515,25 @@ XT.pipe = {
       }
     }
     {
-      const CL = pipeClamps(e);
+      const FX = pipeClampFix(e),
+        CL = FX.map(c => c.p);
       // POLO-KAL NG: the clamps POLO-CLIP (and the plates) of the library where the file is loaded
-      if (CL.length && !(sew && sfitDrawClamps(e, mb, PATHS, CL, pipeNearestOnPaths))) {
+      if (CL.length && !(sew && sfitDrawClamps(e, mb, PATHS, CL, pipeNearestOnPaths, undefined, FX))) {
         mb.tag(pkind(e) === 'sewer' ? 'Хомуты с резиновым уплотнением' : 'Клипсы / хомуты крепления');
-        for (const c0 of CL) {
+        const top = clampTop(e.d, { ser: sfitSer(e) });
+        CL.forEach((c0, i) => {
           // the clamp sits on the real 3D path of the pipe (it may leave the drawn line at a port: pipePortApproach, fitAlignPaths)
           const at = pipeNearestOnPaths(PATHS, c0);
-          if (!at) continue;
+          if (!at) return;
           mb.tube(V3m(at.p, at.u, -7), V3m(at.p, at.u, 7), r + 3.5, '#7d848c', 14);
-        }
+          const it = FX[i];
+          if (it && (it.kind === 'wall' || it.kind === 'ceil')) {
+            // the lug with the nut socket looks to the surface; the rod goes on from it
+            const dn = V3n(V3s(it.dir, V3m([0, 0, 0], at.u, V3d(it.dir, at.u))));
+            mb.tube(V3m(at.p, dn, r), V3m(at.p, dn, top), 7, '#7d848c', 8);
+            drawClampRod(mb, at.p, { ...it, dir: dn }, top);
+          }
+        });
       }
     }
     drawModuleClips(mb, e);
@@ -49675,6 +49685,26 @@ XT.pipe = {
                       ['1', 'на длинном участке']
                     ]
                   ],
+                  [
+                    'Хомуты',
+                    'sclon',
+                    's',
+                    [
+                      ['', 'да'],
+                      ['0', 'нет (не рисуются и не считаются)']
+                    ]
+                  ],
+                  [
+                    'Крепление',
+                    'sat',
+                    's',
+                    [
+                      ['', 'авто: к ближайшей стене или потолку (на полу — без хомутов)'],
+                      ['wall', 'к стене'],
+                      ['ceil', 'к потолку (плите)'],
+                      ['none', 'нет']
+                    ]
+                  ],
                   ...(sfitSer(e) === 'polokal'
                     ? [
                         [
@@ -49822,6 +49852,13 @@ XT.pipe = {
               CL.length ? `${CL.length} шт · шаг ≤ ${clampStep(e, false)} мм` : 'в стяжке/штробе — не считаются'
             )
           );
+          if (pkind(e) === 'sewer')
+            rows.push(
+              cR(
+                'Хомуты (все трубы)',
+                `<button class="btn" data-clamps="1">${clampCfg().on ? 'выключить' : 'включить'}</button>`
+              )
+            );
           rows.push(
             cR(
               'Вид в 3D',
@@ -49952,6 +49989,13 @@ XT.pipe = {
           r.q += f.q;
           r.ids.push(e.id);
         });
+      // the rods and the anchors of the clamps of a sewer pipe (by the fixing: to the ceiling / to a wall)
+      if (k === 'sewer')
+        for (const f of clampRodRows(pipeClampFix(e)))
+          put(S_, f.key, { name: f.name, u: f.u }, r => {
+            r.q += f.q;
+            r.ids.push(e.id);
+          });
       if (n && !sfitHasClip(e))
         put(
           S_,
@@ -50074,6 +50118,18 @@ function pipeFittings(e) {
 
 /* ---------- tools ---------- */
 defineTools({
+  clamps: {
+    command: {
+      t: 'ХОМУТЫ',
+      m: () => {
+        log(`Хомуты канализации: ${clampToggle() ? 'включены' : 'выключены (не рисуются и не считаются)'}`);
+        return null;
+      },
+      a: ['clamps', 'хомуты', 'хомут']
+    },
+    title: 'Хомуты канализации: показывать и считать / выключить (при замерах) · ХОМУТЫ',
+    icon: '<circle cx="10" cy="12" r="4.5"/><path d="M10 7.5V2M7.5 2h5"/><path d="M5.5 12h9" class="t"/>'
+  },
   pipe: {
     command: {
       t: 'ТРУБА',
@@ -60120,6 +60176,7 @@ FIXK.vtrap = {
 
 
 
+
 /* ---- pipes: network, simplified hydraulics (DIN 1988-300), sewer checks, clamps, tees, realistic look ---- */
 // inner diameters, мм — typical for the wall class of each material (verify with the manufacturer)
 const PIPE_DI = {
@@ -60196,7 +60253,8 @@ function sockClampTs(r, s) {
   }
   return out;
 }
-function pipeClamps(e) {
+/** The points of the clamps along the runs of the pipe e (before the choice of the surface): [{ p, u, vertical }]. */
+function rawClamps(e) {
   if ((e.z || 0) < 150 && pkind(e) !== 'sewer') return [];
   const M = pipeModules(e),
     out = [];
@@ -60205,18 +60263,83 @@ function pipeClamps(e) {
     const s = clampStep(e, r.vertical);
     const ts = sockClampTs(r, s);
     if (ts) {
-      for (const t of ts) out.push(V3m(r.a3, r.u3, t));
+      for (const t of ts) out.push({ p: V3m(r.a3, r.u3, t), u: r.u3, vertical: !!r.vertical });
       continue;
     }
     const n = Math.max(1, Math.ceil(r.L / s));
     for (let i = 0; i <= n; i++) {
       const t = Math.min(r.L - 40, Math.max(40, (i * r.L) / n));
-      out.push(V3m(r.a3, r.u3, t));
+      out.push({ p: V3m(r.a3, r.u3, t), u: r.u3, vertical: !!r.vertical });
     }
   }
   // stretches held by modular clips (pipes side by side) have no single clips
   const { cover } = pipeModuleClips(e);
-  return cover.length ? out.filter(c => !clampCovered(cover, c)) : out;
+  return cover.length ? out.filter(c => !clampCovered(cover, c.p)) : out;
+}
+const CFMEMO = new WeakMap();
+/**
+ * The clamps of the pipe e with their fixing: [{ p (the point of the axis), u (the direction of the pipe), kind ('wall' | 'ceil' | 'far' | 'plain'), dir (the unit vector from the axis to the
+ * surface: where the nut socket looks), t (axis → surface), rod (socket → surface), direct (screwed on, no rod), side (to the nearest wall beside the pipe) }]. A sewer pipe lying on the
+ * floor / in the screed or in a wall (or with the fixing «нет») has none; so has a pipe whose clamps are switched off (the document S.x.clamps.on, the property sclon) — unless all is
+ * true (the checks of the size of a clamp). Other pipes: 'plain' clamps as before. Memo by the version of the document.
+ */
+function pipeClampFix(e, all) {
+  const sew = pkind(e) === 'sewer';
+  if (sew && !all && !clampsOn(e)) return [];
+  const key = documentState.docVer + '|' + JSON.stringify([e, S.x && S.x.clamps, S.ceil]);
+  const m = CFMEMO.get(e);
+  if (m && m.key === key) return m.v;
+  const v = [];
+  for (const c of rawClamps(e)) {
+    if (!sew) {
+      v.push({ ...c, kind: 'plain', dir: [0, 0, 1], t: 0, rod: 0, direct: true, side: Infinity });
+      continue;
+    }
+    const f = clampSurface(c.p, c.u, e.d, {
+      top: clampTop(e.d, { ser: sfitSer(e), clip: e.sclip }),
+      mode: clampMode(e)
+    });
+    if (f.kind === 'floor' || f.kind === 'none') continue;
+    v.push({ ...c, ...f, thr: e.sclip === 'm10' ? 'M10' : sfitSer(e) === 'polokal' ? 'M8' : clampCfg().rod });
+  }
+  CFMEMO.set(e, { key, v });
+  return v;
+}
+/** Positions of the clamps of the pipe e (3D points): see pipeClampFix. */
+function pipeClamps(e) {
+  return pipeClampFix(e).map(c => c.p);
+}
+/**
+ * Checks of the fixing of a sewer pipe e: the clamp does not fit by its size (the nut socket goes into the wall: the least distance from the axis is told), the support is far (the rod would be longer
+ * than the longest one). [{ lvl, msg, p }]. The size is checked also with the clamps off if the setting «учитывать габарит» is on.
+ */
+function clampChecks(e) {
+  const cfg = clampCfg();
+  if (pkind(e) !== 'sewer' || (!cfg.on && !cfg.gap) || e.sclon === '0') return [];
+  const name = `Труба ${(PSYS[e.sys] || {}).n || ''} Ø${e.d}`,
+    out = [];
+  const opts = { ser: sfitSer(e), clip: e.sclip };
+  const top = clampTop(e.d, opts),
+    ring = clampRingGap(e.d);
+  const fx = pipeClampFix(e, true);
+  const bad = fx.find(c => (c.kind === 'wall' ? c.t < top - 0.5 : c.side < ring - 0.5));
+  if (bad && cfg.gap) {
+    const need = bad.kind === 'wall' ? sewClampGap(e.d, opts) : ring;
+    const at = bad.kind === 'wall' ? bad.t : bad.side;
+    out.push({
+      lvl: 'warn',
+      msg: `${name} в ${Math.round(at)} мм от стены: хомут не помещается, нужно не меньше ${need} мм.`,
+      p: { x: bad.p[0], y: bad.p[1] }
+    });
+  }
+  const far = cfg.on && fx.find(c => c.kind === 'far');
+  if (far)
+    out.push({
+      lvl: 'warn',
+      msg: `${name}: далеко до опоры (шпилька длиннее ${cfg.maxRod} мм) — нужна траверса или кронштейн.`,
+      p: { x: far.p[0], y: far.p[1] }
+    });
+  return out;
 }
 const PCOL = {
   'PPR PN20 армированный': '#eceeed',
@@ -60397,7 +60520,7 @@ function sewerChecks(e) {
         msg: `Нет отвода на ${Math.round(v.deg)}° — ближайший набор ${v.els.map(x => String(x).replace('.', ',')).join('+')}° (стандартные: 15, 30, 45, 67,5, 87,5°).`,
         p: v.p
       });
-  out.push(...sfitChecks(e));
+  out.push(...sfitChecks(e), ...clampChecks(e));
   for (const v of pipeModules(e).verts)
     if (v.f90)
       out.push({
@@ -60416,6 +60539,7 @@ function pipeTeesOf(e) {
 function initPipeNetwork() {
   try {
     document.addEventListener('click', ev => {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-clamps]')) clampToggle();
       const b = ev.target && ev.target.closest && ev.target.closest('[data-pipelook]');
       if (b) {
         xInit();
@@ -91381,6 +91505,7 @@ defineTools({
 
 
 
+
 /** DN of the riser. */
 const RK_D = 110;
 /** Directions of the branches in the plan of the riser (local: x along the wall, y from the wall). */
@@ -91419,7 +91544,9 @@ function rkPipe(e) {
     sser: 'polokal',
     ...(c.sclip ? { sclip: c.sclip } : {}),
     ...(c.sfix ? { sfix: c.sfix } : {}),
-    ...(c.sasv ? { sasv: c.sasv } : {})
+    ...(c.sasv ? { sasv: c.sasv } : {}),
+    ...(c.sat ? { sat: c.sat } : {}),
+    ...(c.sclon ? { sclon: c.sclon } : {})
   };
 }
 /** The world point of the model point of a port at its stop (where the pipe stands in a socket / the spigot of the neighbour): the tip moved inward by the stop. */
@@ -91732,7 +91859,33 @@ function rkLayout(e, tees) {
       for (let i = 0; i <= n; i++) clamps.push(V3m(r.a3, r.u3, Math.min(r.L - 40, Math.max(40, (i * r.L) / n))));
     }
   }
-  return { vp, fits, runs, M: { runs }, clamps, shifts: fits.filter(f => f.shift).map(f => f.shift), over };
+  // the clamps look to the wall (cfg.y — the axis to the wall face), the rod goes to it; far from the wall (the rod over the longest one) — the clamp without a rod
+  const topK = clampTop(RK_D, { ser: 'polokal', clip: vp.sclip }),
+    tw = e.cfg.y || 0,
+    rodW = Math.max(0, tw - topK);
+  const clampFx =
+    clampsOn(vp) && clampMode(vp) !== 'none'
+      ? clamps.map(p => ({
+          p,
+          u: [0, 0, -1],
+          dir: RK_WALL,
+          t: tw,
+          rod: rodW,
+          kind: rodLen(rodW) > clampCfg().maxRod ? 'far' : 'wall',
+          direct: rodW < DIRECT_MAX,
+          thr: vp.sclip === 'm10' ? 'M10' : 'M8'
+        }))
+      : [];
+  return {
+    vp,
+    fits,
+    runs,
+    M: { runs },
+    clamps: clampFx.map(c => c.p),
+    clampFx,
+    shifts: fits.filter(f => f.shift).map(f => f.shift),
+    over
+  };
 }
 
 /** The pieces of the pipes of the risers of POLO-KAL NG among the entities ents: [{ e (the pipe of the riser), runs }] for the purchase list of the pipes (sfitPurchase). */
@@ -91768,6 +91921,7 @@ function rkSpec(e, tees) {
   const fx = sfitFixRows(L.vp, L.clamps.length, L.M);
   if (fx.length) for (const r of fx) add(r.key, r.name, r.q);
   else if (L.clamps.length) add('rkcl', 'Хомут стояка с резиновым уплотнением', L.clamps.length);
+  for (const r of clampRodRows(L.clampFx)) add(r.key, r.name, r.q);
   add('rkfire', 'Противопожарная муфта Ø110 (на проходе перекрытия)', 1);
   return [...rows.values()];
 }
@@ -91784,6 +91938,14 @@ function rkChecks(e, tees) {
           ? `Ревизия стояка не помещается на заданной высоте (занято врезкой): сдвинута на ${f.shift} мм.`
           : `Детали стояка (${f.rows.map(r => r.name).join(', ')}) не помещаются на заданной высоте: смещены вниз на ${f.shift} мм — разнесите врезки по высоте или поставьте одну крестовину.`
       );
+  if (clampCfg().gap && !(L.vp.sclon === '0') && clampMode(L.vp) !== 'none') {
+    const need = sewClampGap(RK_D, { ser: 'polokal', clip: L.vp.sclip }),
+      y = e.cfg.y || 0;
+    if (y < need - 0.5)
+      out.push(`Стояк К1 Ø${RK_D} в ${Math.round(y)} мм от стены: хомут не помещается, нужно не меньше ${need} мм.`);
+  }
+  if (L.clampFx.some(c => c.kind === 'far') && clampCfg().on)
+    out.push('Стояк К1: далеко до опоры (шпилька длиннее допустимой) — нужна траверса или кронштейн.');
   if (L.over.length) out.push('Детали стояка выходят за его верх или низ — измените высоты врезок и ревизии.');
   return out;
 }
@@ -91857,7 +92019,7 @@ function rkBuild(mb, e, tees) {
   }
   if (L.clamps.length) {
     const near = (_, c0) => ({ p: c0, u: [0, 0, -1] });
-    if (!sfitDrawClamps(L.vp, mb, null, L.clamps, near, RK_WALL)) {
+    if (!sfitDrawClamps(L.vp, mb, null, L.clamps, near, RK_WALL, L.clampFx)) {
       mb.tag('Хомуты стояка');
       for (const c of L.clamps) mb.tube(V3m(c, [0, 0, 1], -7), V3m(c, [0, 0, 1], 7), RK_D / 2 + 3.5, '#7d848c', 14);
     }
@@ -92234,7 +92396,8 @@ FIXK.riserK = {
   n: 'Стояк канализации Ø110 (тройники, ревизия)',
   cfg: () => ({ y: 80, top: 0, rev: 1000, tees: null }),
   /** Added to the config of a NEW riser (a project saved earlier has none of it): the riser makes the hole in the slab itself. */
-  cfgNew: () => ({ slabHole: true }),
+  // a new sewer riser stands 90 mm off the wall: the clamp POLO-CLIP DN110 with its socket needs 90 mm (sewClampGap); old risers keep their 80
+  cfgNew: () => ({ slabHole: true, y: 90 }),
   slabHole: riserHole,
   /** The series POLO-KAL NG: the series options of the riser go away with it (they are options of that series only). */
   onSet(e, p) {
@@ -92316,6 +92479,24 @@ FIXK.riserK = {
         [
           ['pp', 'ПП (стандартные детали)'],
           ['polokal', 'Poloplast POLO-KAL NG (модели)']
+        ]
+      ],
+      [
+        'Хомуты',
+        'cfg.sclon',
+        's',
+        [
+          ['', 'да'],
+          ['0', 'нет (не рисуются и не считаются)']
+        ]
+      ],
+      [
+        'Крепление',
+        'cfg.sat',
+        's',
+        [
+          ['', 'к стене (авто)'],
+          ['none', 'нет']
         ]
       ],
       ...(rkSer(e) === 'polokal'
@@ -133627,6 +133808,297 @@ function libMenu(b) {
       );
     }
   } catch (_) {}
+}
+
+// ===== blocks/plumbing/clamp-fix.js =====
+/**
+ * blocks/plumbing/clamp-fix
+ *
+ * Fixing of the sewer pipes: to what surface a clamp is fixed (a wall / the slab over the pipe / nothing), where the nut socket of the clamp looks, the threaded rod between
+ * the clamp and the surface, the size of the clamp (sewClampGap), the global switch «Хомуты» (S.x.clamps). Pure geometry: it does not know the pipe network.
+ */
+
+
+
+
+
+
+
+/* ---- settings: S.x.clamps = { on, gap, maxRod, floorTol, stock, rod } ---- */
+/** Defaults of the settings of the clamps (the document keeps only what differs). */
+const CLAMP_DEF = { on: true, gap: true, maxRod: 1000, floorTol: 100, stock: 1000, rod: 'M8' };
+/**
+ * The settings of the clamps of the document with the defaults: on (show and count the clamps), gap (the size of a clamp is still checked when they are off), maxRod (the longest rod with its allowance, mm),
+ * floorTol (a pipe whose bottom is lower than this over the floor lies on the floor: no clamps), stock (the length of a rod stock, 1000 / 2000 mm), rod (M8 / M10).
+ */
+function clampCfg() {
+  const c = (S.x && S.x.clamps) || {};
+  return {
+    on: c.on !== false,
+    gap: c.gap !== false,
+    maxRod: c.maxRod > 50 ? +c.maxRod : CLAMP_DEF.maxRod,
+    floorTol: c.floorTol >= 0 ? +c.floorTol : CLAMP_DEF.floorTol,
+    stock: c.stock === 2000 ? 2000 : 1000,
+    rod: c.rod === 'M10' ? 'M10' : 'M8'
+  };
+}
+/**
+ * Switches the clamps of the whole document on / off (S.x.clamps.on): off — the clamps, the rods and the plates are neither drawn nor counted. Returns the new state.
+ * The size of a clamp is still checked while off, if clamps.gap is on.
+ */
+function clampToggle() {
+  xInit();
+  S.x.clamps = { ...(S.x.clamps || {}), on: !clampCfg().on };
+  changed();
+  return S.x.clamps.on;
+}
+/** Are the clamps of the pipe e shown and counted: the switch of the document and the property «Хомуты» of the pipe (sclon = '0' — off). */
+const clampsOn = e => clampCfg().on && !(e && e.sclon === '0');
+/** The way of fixing of a pipe or a riser: 'auto' (default), 'wall', 'ceil' or 'none' (the property sat). */
+const clampMode = e => (e && ['wall', 'ceil', 'none'].includes(e.sat) ? e.sat : 'auto');
+
+/* ---- the size of a clamp ---- */
+// distance from the axis of the pipe to the top of the nut of POLO-CLIP along «up» of the model (the end of the socket), mm, by DN; the data of the models (tools/gen-polokal.js)
+const TOP_PK = { 40: 40.7, 50: 48.3, 90: 78.5, 110: 89.2 };
+const TOP_HS = { 90: 78.5, 110: 77.9 };
+// the parametric clamp «Хомут с резиновым уплотнением»: the collar is r + 3.5 thick, the lug with the nut sticks out 16 mm over it
+const PP_COLLAR = 3.5,
+  PP_LUG = 16;
+/** The distance from the axis of the pipe to the end of the socket of a clamp, mm. opts: ser ('polokal' | 'pp'), clip ('m8' | 'm10' | 'hs'). */
+function clampTop(d, opts) {
+  const o = opts || {};
+  if (o.ser === 'polokal' && TOP_PK[d]) return o.clip === 'hs' && TOP_HS[d] ? TOP_HS[d] : TOP_PK[d];
+  return d / 2 + PP_COLLAR + PP_LUG;
+}
+/**
+ * The least distance from the axis of a pipe Ø d to the surface (a wall, the slab) at which the clamp with its nut socket does not go into the surface, mm (a whole number, up). By the size of the
+ * model POLO-CLIP for the series polokal (opts.ser = 'polokal'; opts.clip 'hs' — the quiet clamp), by the parametric clamp for the series pp. A generator of a sewer keeps a lay at least
+ * this far from a wall that the lay is fixed to.
+ */
+function sewClampGap(d, opts) {
+  return Math.ceil(clampTop(+d, opts) - 1e-6);
+}
+/** The least distance from the axis to a wall beside the pipe at which the ring of the clamp (the socket is turned away) does not touch the wall, mm. */
+const clampRingGap = d => Math.ceil(d / 2 + PP_COLLAR + 0.5);
+
+/* ---- the surfaces ---- */
+/**
+ * The underside of the slab over the current level in its coordinates (the floor of the level is 0), mm: the slab of the upper level, or by the height of this level. With a point
+ * (x, y) a ceiling slab of the level («Плита потолка», role 'ceil') over that point counts: its underside is z − th.
+ */
+function slabUnderside(x, y) {
+  if (x != null)
+    for (const e of query('slab'))
+      if (e.role === 'ceil' && e.pts && e.pts.length > 2 && inPoly({ x, y }, e.pts) && e.z - (e.th || 200) > 0)
+        return e.z - (e.th || 200);
+  const lv = lvCur(),
+    up = lvNeighbour(lv.id, 1);
+  if (up) return rlinkLevels(lv, up).slabBot;
+  return (lv.h || (S.ceil || 2700) + 300) + (lv.top ?? -80) - (lv.slab || 200);
+}
+/** The plan outlines of all walls of the current level (the faces a clamp may be fixed to). */
+const wallPolys = () => {
+  const out = [];
+  for (const w of query('wall')) {
+    const I = wallInfo(w);
+    if (I && I.poly && I.poly.length > 2) out.push(I.poly);
+  }
+  return out;
+};
+let WMEMO = null;
+/** The polygons of the walls of the open level (memo by the version of the document). */
+function walls() {
+  const k = documentState.docVer + '|' + (S.ents && S.ents.length);
+  if (!WMEMO || WMEMO.k !== k) WMEMO = { k, v: wallPolys() };
+  return WMEMO.v;
+}
+/** Distance along the ray from (x, y) in the direction (dx, dy) (a unit vector) to the first edge of the polygons, or Infinity. */
+function wallRayHit(x, y, dx, dy, polys) {
+  let best = Infinity;
+  for (const poly of polys)
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i],
+        b = poly[(i + 1) % poly.length];
+      const ex = b.x - a.x,
+        ey = b.y - a.y;
+      const den = dx * ey - dy * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      const t = ((a.x - x) * ey - (a.y - y) * ex) / den;
+      const s = ((a.x - x) * dy - (a.y - y) * dx) / den;
+      if (t > 0.01 && s >= 0 && s <= 1 && t < best) best = t;
+    }
+  return best;
+}
+/** Distance to the nearest wall in the plan and the unit direction to it: { t, v: [dx, dy] } or null. */
+function nearestWall(x, y, polys) {
+  let best = null;
+  for (const poly of polys)
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i],
+        b = poly[(i + 1) % poly.length];
+      const ex = b.x - a.x,
+        ey = b.y - a.y,
+        l2 = ex * ex + ey * ey;
+      const s = l2 ? Math.max(0, Math.min(1, ((x - a.x) * ex + (y - a.y) * ey) / l2)) : 0;
+      const qx = a.x + ex * s,
+        qy = a.y + ey * s,
+        t = Math.hypot(qx - x, qy - y);
+      if (t > 0.01 && (!best || t < best.t)) best = { t, v: [(qx - x) / t, (qy - y) / t] };
+    }
+  return best;
+}
+/** Is the point in the body of a wall (a pipe in a chase: not clamped). */
+const inWallBody = (x, y) => walls().some(poly => inPoly({ x, y }, poly));
+
+/** Below this distance from the socket to the surface a clamp is screwed straight on, without a rod, mm. */
+const DIRECT_MAX = 20;
+/**
+ * The fixing of one clamp: the point p = [x, y, z] of the axis, the unit direction u of the pipe, d the diameter, o: top (the end of the socket from the axis, clampTop), mode (clampMode).
+ * Returns { kind: 'wall' | 'ceil' | 'floor' | 'none' | 'far', dir (the unit vector from the axis to the surface, where the socket looks), t (axis → surface), rod (socket → surface, mm),
+ * direct (screwed on, no rod), side (distance to the nearest wall beside the pipe, mm, or Infinity) }. 'floor' — the pipe lies on the floor / in the screed or in a wall: no clamps;
+ * 'far' — the surface is beyond the longest rod (the clamp is counted, no rod).
+ */
+function clampSurface(p, u, d, o) {
+  const cfg = clampCfg(),
+    top = o.top,
+    mode = o.mode || 'auto',
+    r = d / 2;
+  const res = { kind: 'none', dir: [0, 0, 1], t: 0, rod: 0, direct: false, side: Infinity };
+  if (mode === 'none') return res;
+  const polys = walls();
+  const vertical = Math.abs(u[2]) >= 0.7;
+  if (polys.some(poly => inPoly({ x: p[0], y: p[1] }, poly)) && mode === 'auto') return { ...res, kind: 'floor' };
+  if (mode === 'auto' && !vertical && p[2] - r <= cfg.floorTol) return { ...res, kind: 'floor' };
+  /** @type {{kind:string,dir:number[],t:number}[]} */
+  const cand = [];
+  if (vertical) {
+    const nw = nearestWall(p[0], p[1], polys);
+    if (nw) {
+      cand.push({ kind: 'wall', dir: [nw.v[0], nw.v[1], 0], t: nw.t });
+      res.side = nw.t;
+    }
+  } else {
+    const l = Math.hypot(u[0], u[1]) || 1;
+    const n = [-u[1] / l, u[0] / l];
+    for (const sg of [1, -1]) {
+      const t = wallRayHit(p[0], p[1], n[0] * sg, n[1] * sg, polys);
+      if (t < Infinity) {
+        cand.push({ kind: 'wall', dir: [n[0] * sg, n[1] * sg, 0], t });
+        res.side = Math.min(res.side, t);
+      }
+    }
+    const sb = slabUnderside(p[0], p[1]);
+    if (sb > p[2]) cand.push({ kind: 'ceil', dir: [0, 0, 1], t: sb - p[2] });
+  }
+  // the axis nearer to a wall face than the radius: the pipe is in a chase of the wall — no clamps
+  if (mode === 'auto' && res.side < r - 0.5) return { ...res, kind: 'floor' };
+  const pool = cand.filter(c => mode === 'auto' || c.kind === mode);
+  if (!pool.length) return { ...res, kind: 'far', dir: vertical ? [1, 0, 0] : [0, 0, 1], t: Infinity, rod: Infinity };
+  pool.sort((a, b) => a.t - b.t);
+  const c = pool[0],
+    rod = c.t - top;
+  const far = rodLen(rod) > cfg.maxRod;
+  return {
+    ...res,
+    kind: far ? 'far' : c.kind,
+    dir: c.dir,
+    t: c.t,
+    rod: far ? rod : Math.max(0, rod),
+    direct: !far && rod < DIRECT_MAX,
+    fixKind: c.kind
+  };
+}
+
+/* ---- the rods ---- */
+/** Allowance of a rod over the distance socket → surface, mm: into the nut socket of the clamp 15 and into the anchor 25 (common practice, no source of a maker). */
+const ROD_ALLOW = 40;
+/** The length of the rod for a distance socket → surface, mm (up to 10 mm). */
+const rodLen = rod => Math.ceil((rod + ROD_ALLOW) / 10) * 10;
+/**
+ * Cutting of rods of the given lengths from stock rods of the length stock (first fit, longest first): the number of stock rods.
+ */
+function rodStocks(lens, stock) {
+  const bins = [];
+  let n = 0;
+  for (const l of lens.slice().sort((a, b) => b - a)) {
+    if (l > stock) {
+      n += Math.ceil(l / stock);
+      continue;
+    }
+    const b = bins.find(x => x >= l);
+    if (b == null) bins.push(stock - l);
+    else bins[bins.indexOf(b)] = b - l;
+  }
+  return bins.length + n;
+}
+
+/* ---- 3D of the rod ---- */
+/**
+ * Draws what joins a clamp to the surface (item of pipeClampFix: dir — to the surface, t — the axis → surface, direct): the threaded rod (M8 / M10) from the nut socket to the anchor
+ * with the nut at the clamp and the anchor sleeve at the surface (the thread is a micro detail: lod 'n'), or, for a short distance (direct), a screw through the socket. p — the point of
+ * the axis, top — the end of the socket from the axis. Nothing for 'far' (no support in reach) and 'plain'.
+ */
+function drawClampRod(mb, p, item, top) {
+  if (!item || (item.kind !== 'wall' && item.kind !== 'ceil')) return;
+  const d = item.dir,
+    at = k => [p[0] + d[0] * k, p[1] + d[1] * k, p[2] + d[2] * k];
+  const m10 = (item.thr || clampCfg().rod) === 'M10',
+    r = m10 ? 5 : 4,
+    col = '#b9c0c6';
+  mb.tag(item.direct ? 'Шурупы крепления хомутов' : `Шпильки ${m10 ? 'M10' : 'M8'}`);
+  if (item.direct) {
+    mb.tube(at(top - 10), at(item.t), r - 0.5, '#8d949b', 10);
+    mb.tube(at(top), at(top + 2), r + 4.5, '#8d949b', 10);
+    return;
+  }
+  mb.tube(at(top - 12), at(item.t), r, col, 10);
+  mb.tube(at(top), at(top + 6.5), r + 3.4, '#98a0a7', 6);
+  mb.tube(at(item.t - 12), at(item.t), r + 1.6, '#8a9299', 10);
+  mb.lod('n');
+  const lo = top + 9,
+    hi = item.t - 14;
+  const step = Math.max(10, (hi - lo) / 90);
+  for (let k = lo; k < hi; k += step) mb.tube(at(k), at(Math.min(hi, k + 2.4)), r + 0.6, '#aab1b7', 8);
+  mb.lod('');
+}
+
+/* ---- specification ---- */
+/**
+ * The specification rows of the rods of the clamps of items fx (pipeClampFix): rods cut from stock rods (the rows «Шпилька резьбовая M8, оцинк., хлыст 1 м», pieces after cutting), the anchors
+ * «Анкер-цанга M8» for the ceiling; to a wall (and where the clamp is screwed straight on) the hanger bolts «Шпилька-шуруп M8×L» by length. The names are common ones (no article of a maker; the
+ * lengths and the allowance are common practice, no source attached). [{ key, name, u, q }].
+ */
+function clampRodRows(fx) {
+  const cfg = clampCfg(),
+    out = [];
+  const bolts = new Map(),
+    cut = new Map(),
+    anch = new Map();
+  for (const c of fx) {
+    if (c.kind !== 'wall' && c.kind !== 'ceil') continue;
+    const thr = c.thr || cfg.rod,
+      L = rodLen(c.rod);
+    if (c.kind === 'wall' || c.direct) {
+      const k = thr + '×' + L;
+      bolts.set(k, (bolts.get(k) || 0) + 1);
+    } else {
+      if (!cut.has(thr)) cut.set(thr, []);
+      cut.get(thr).push(L);
+      anch.set(thr, (anch.get(thr) || 0) + 1);
+    }
+  }
+  for (const [k, q] of bolts)
+    out.push({ key: 'ksbolt' + k, name: `Шпилька-шуруп ${k.replace('×', '×')} мм, оцинк.`, u: 'шт', q });
+  for (const [thr, lens] of cut) {
+    out.push({
+      key: 'ksrod' + thr + cfg.stock,
+      name: `Шпилька резьбовая ${thr}, оцинк., хлыст ${cfg.stock / 1000} м (по раскрою)`,
+      u: 'шт',
+      q: rodStocks(lens, cfg.stock)
+    });
+    out.push({ key: 'ksanc' + thr, name: `Анкер-цанга ${thr}`, u: 'шт', q: anch.get(thr) });
+  }
+  return out;
 }
 
 // ===== blocks/plumbing/manifold-ops.js =====
@@ -200231,6 +200703,7 @@ function hoseSweep(mb, pts, r, col, rib = false) {
 
 
 
+
 /** Colors of the sewer parts: the pipe (PP grey, about RAL 7037), the fittings, the sockets (a little darker). */
 const SF_COL = '#8f9396',
   SF_FIT = '#868a8d',
@@ -201641,11 +202114,12 @@ function sfClampUp(p, u) {
   return best && V3l(best.v) > 1 ? V3n(best.v) : [1, 0, 0];
 }
 /**
- * Draws the clamps POLO-CLIP at the points CL of the pipe e (near(PATHS, c) gives the point of the 3D path and its direction), and with sfix = 'plate' the support plate RBT with the noise
- * insulator on every clamp. Returns false when there is no record for the DN or the file is not loaded (the caller draws the old clamps).
- * upv — the unit direction «up» of the clamps (the sewer riser: to its wall); the default is sfClampUp (up, or to the nearest wall on a vertical pipe).
+ * Draws the clamps POLO-CLIP at the points CL of the pipe e (near(PATHS, c) gives the point of the 3D path and its direction). The nut socket of a clamp looks to the surface it is fixed to
+ * (fx[i].dir, from pipeClampFix; without fx — up, or to the nearest wall on a vertical pipe), the rod goes from the socket to the surface (drawClampRod). With sfix = 'plate' the support
+ * plate RBT with the noise insulator stands on the surface under the rod. Returns false when there is no record for the DN or the file is not loaded (the caller draws the old clamps).
+ * upv — the unit direction of the socket for all clamps (the sewer riser: to its wall).
  */
-function sfitDrawClamps(e, mb, PATHS, CL, near, upv) {
+function sfitDrawClamps(e, mb, PATHS, CL, near, upv, fx) {
   const rec = sfitClipRec(e);
   if (!rec) return false;
   const mod = libModel(rec.id);
@@ -201655,22 +202129,25 @@ function sfitDrawClamps(e, mb, PATHS, CL, near, upv) {
     iso = plate ? pkFind('iso', () => true) : null;
   const pm = plate && libModel(plate.id),
     im = iso && libModel(iso.id);
-  // the top of the ring along «up» of the model (the nut of the clamp), mm: the plate lies on it
-  const top = { 40: 40.7, 50: 48.3, 90: 78.5, 110: rec.meta.thr === 'HS' ? 77.9 : 89.2 }[e.d] || e.d * 0.7;
-  for (const c0 of CL) {
+  const top = clampTop(e.d, { ser: 'polokal', clip: e.sclip });
+  CL.forEach((c0, i) => {
     const at = near(PATHS, c0);
-    if (!at) continue;
-    const up = upv || sfClampUp(at.p, at.u);
+    if (!at) return;
+    const it = fx && fx[i];
+    const up = it ? it.dir : upv || sfClampUp(at.p, at.u);
     libModelPut(mb, mod, ['d' + e.d], fitXf(at.p, ring.c, [0, 0, 1], rec.meta.up, at.u, up));
     const upN = V3n(V3s(up, V3m([0, 0, 0], at.u, V3d(up, at.u))));
-    if (pm) {
-      const side = V3n(v3x(at.u, upN));
-      const t0 = V3m(at.p, upN, top);
+    if (it) drawClampRod(mb, at.p, { ...it, dir: upN }, top);
+    if (pm && it && (it.kind === 'wall' || it.kind === 'ceil')) {
+      // the stack lies on the surface as on the clamp before: the plate, over it the insulator (6 mm of it stands over the plate), its top face is on the surface
+      const side = V3n(v3x(at.u, upN)),
+        up6 = im ? (iso.meta || {}).up || 6 : 0;
+      const t0 = V3m(at.p, upN, it.t - up6 - plate.meta.h);
       libModelPut(mb, pm, ['body'], fitXf(t0, [0, 0, 0], [0, 0, 1], [0, 1, 0], upN, side));
       if (im)
         libModelPut(mb, im, ['body'], fitXf(V3m(t0, upN, plate.meta.h), [0, 0, 0], [0, 0, 1], [1, 0, 0], upN, at.u));
     }
-  }
+  });
   return true;
 }
 /**

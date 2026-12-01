@@ -27,7 +27,7 @@
 | `S.x.lv` | building 9, network 7, view3d 5, hvac 2, electrical 1, view2d 1 | — |
 | `S.x.stages` | views 7, drafting 2 | — |
 | `S.x.vrot` | view2d 4 | — |
-| `S.x` | io 8, building 5, view2d 5, drafting 3, network 2, plumbing 2, view3d 2, views 2, electrical 1, hvac 1 | — |
+| `S.x` | io 8, building 5, view2d 5, drafting 3, plumbing 3, network 2, view3d 2, views 2, electrical 1, hvac 1 | — |
 | `S.x.*` | — | — |
 
 Типов объектов в собственности нет.

@@ -204,7 +204,7 @@
     c = fitsOf([T(1200, 110, 90, 'front'), T(1200, 50, 90, 'left')]);
     ok(c.L.fits.length === 1 && c.L.fits[0].kind === 'cross' && /02291 Угловая крестовина 110×110×50/.test(c.L.fits[0].rows[0].name), 'corner cross 02291: ' + c.L.fits.map(f => f.rows[0].name));
     c = fitsOf([T(1200, 110, 90, 'front'), T(1200, 50, 90, 'right')]);
-    ok(c.L.fits.length === 2 && c.L.fits.every(f => f.kind === 'tee') && rkChecks(c.r, c.r.cfg.tees).length === 1, 'the other hand: two tees: ' + c.L.fits.map(f => f.rows[0].name));
+    ok(c.L.fits.length === 2 && c.L.fits.every(f => f.kind === 'tee') && rkChecks(c.r, c.r.cfg.tees).filter(m => !/хомут не помещается/.test(m)).length === 1, 'the other hand: two tees: ' + c.L.fits.map(f => f.rows[0].name));
     // opposite branches of different DN: no cross in the library → two tees, the lower one is moved down (a message)
     c = fitsOf([T(1200, 110, 90, 'left'), T(1200, 50, 90, 'right')]);
     ok(c.L.fits.length === 2 && c.L.fits.every(f => f.kind === 'tee'), 'two tees');

@@ -13,6 +13,7 @@ import { P, dist, segPt } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import { hexA, pathPoly, w2s } from '../view2d/index.js';
+import { clampTop, drawClampRod } from './clamp-fix.js';
 import { fitXf } from './pipe-fit.js';
 import {
   V3d,
@@ -1440,11 +1441,12 @@ function sfClampUp(p, u) {
   return best && V3l(best.v) > 1 ? V3n(best.v) : [1, 0, 0];
 }
 /**
- * Draws the clamps POLO-CLIP at the points CL of the pipe e (near(PATHS, c) gives the point of the 3D path and its direction), and with sfix = 'plate' the support plate RBT with the noise
- * insulator on every clamp. Returns false when there is no record for the DN or the file is not loaded (the caller draws the old clamps).
- * upv — the unit direction «up» of the clamps (the sewer riser: to its wall); the default is sfClampUp (up, or to the nearest wall on a vertical pipe).
+ * Draws the clamps POLO-CLIP at the points CL of the pipe e (near(PATHS, c) gives the point of the 3D path and its direction). The nut socket of a clamp looks to the surface it is fixed to
+ * (fx[i].dir, from pipeClampFix; without fx — up, or to the nearest wall on a vertical pipe), the rod goes from the socket to the surface (drawClampRod). With sfix = 'plate' the support
+ * plate RBT with the noise insulator stands on the surface under the rod. Returns false when there is no record for the DN or the file is not loaded (the caller draws the old clamps).
+ * upv — the unit direction of the socket for all clamps (the sewer riser: to its wall).
  */
-export function sfitDrawClamps(e, mb, PATHS, CL, near, upv) {
+export function sfitDrawClamps(e, mb, PATHS, CL, near, upv, fx) {
   const rec = sfitClipRec(e);
   if (!rec) return false;
   const mod = libModel(rec.id);
@@ -1454,22 +1456,25 @@ export function sfitDrawClamps(e, mb, PATHS, CL, near, upv) {
     iso = plate ? pkFind('iso', () => true) : null;
   const pm = plate && libModel(plate.id),
     im = iso && libModel(iso.id);
-  // the top of the ring along «up» of the model (the nut of the clamp), mm: the plate lies on it
-  const top = { 40: 40.7, 50: 48.3, 90: 78.5, 110: rec.meta.thr === 'HS' ? 77.9 : 89.2 }[e.d] || e.d * 0.7;
-  for (const c0 of CL) {
+  const top = clampTop(e.d, { ser: 'polokal', clip: e.sclip });
+  CL.forEach((c0, i) => {
     const at = near(PATHS, c0);
-    if (!at) continue;
-    const up = upv || sfClampUp(at.p, at.u);
+    if (!at) return;
+    const it = fx && fx[i];
+    const up = it ? it.dir : upv || sfClampUp(at.p, at.u);
     libModelPut(mb, mod, ['d' + e.d], fitXf(at.p, ring.c, [0, 0, 1], rec.meta.up, at.u, up));
     const upN = V3n(V3s(up, V3m([0, 0, 0], at.u, V3d(up, at.u))));
-    if (pm) {
-      const side = V3n(v3x(at.u, upN));
-      const t0 = V3m(at.p, upN, top);
+    if (it) drawClampRod(mb, at.p, { ...it, dir: upN }, top);
+    if (pm && it && (it.kind === 'wall' || it.kind === 'ceil')) {
+      // the stack lies on the surface as on the clamp before: the plate, over it the insulator (6 mm of it stands over the plate), its top face is on the surface
+      const side = V3n(v3x(at.u, upN)),
+        up6 = im ? (iso.meta || {}).up || 6 : 0;
+      const t0 = V3m(at.p, upN, it.t - up6 - plate.meta.h);
       libModelPut(mb, pm, ['body'], fitXf(t0, [0, 0, 0], [0, 0, 1], [0, 1, 0], upN, side));
       if (im)
         libModelPut(mb, im, ['body'], fitXf(V3m(t0, upN, plate.meta.h), [0, 0, 0], [0, 0, 1], [1, 0, 0], upN, at.u));
     }
-  }
+  });
   return true;
 }
 /**

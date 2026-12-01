@@ -7,6 +7,16 @@ import { S, documentState, visible } from '../../core/document.js';
 import { dist, fmt, segPt } from '../../core/geom.js';
 import { changed } from '../../core/history.js';
 import { xInit } from '../../core/model-api.js';
+import {
+  clampCfg,
+  clampMode,
+  clampRingGap,
+  clampSurface,
+  clampToggle,
+  clampTop,
+  clampsOn,
+  sewClampGap
+} from './clamp-fix.js';
 import { FIXK } from './fixtures.js';
 import { clampCovered, pipeModuleClips } from './pipe-bundles.js';
 import { PD, PSYS, V3m, pipeEnds, pipeModules, pipeZ, pkind, portAt } from './pipes.js';
@@ -88,7 +98,8 @@ export function sockClampTs(r, s) {
   }
   return out;
 }
-export function pipeClamps(e) {
+/** The points of the clamps along the runs of the pipe e (before the choice of the surface): [{ p, u, vertical }]. */
+function rawClamps(e) {
   if ((e.z || 0) < 150 && pkind(e) !== 'sewer') return [];
   const M = pipeModules(e),
     out = [];
@@ -97,18 +108,83 @@ export function pipeClamps(e) {
     const s = clampStep(e, r.vertical);
     const ts = sockClampTs(r, s);
     if (ts) {
-      for (const t of ts) out.push(V3m(r.a3, r.u3, t));
+      for (const t of ts) out.push({ p: V3m(r.a3, r.u3, t), u: r.u3, vertical: !!r.vertical });
       continue;
     }
     const n = Math.max(1, Math.ceil(r.L / s));
     for (let i = 0; i <= n; i++) {
       const t = Math.min(r.L - 40, Math.max(40, (i * r.L) / n));
-      out.push(V3m(r.a3, r.u3, t));
+      out.push({ p: V3m(r.a3, r.u3, t), u: r.u3, vertical: !!r.vertical });
     }
   }
   // stretches held by modular clips (pipes side by side) have no single clips
   const { cover } = pipeModuleClips(e);
-  return cover.length ? out.filter(c => !clampCovered(cover, c)) : out;
+  return cover.length ? out.filter(c => !clampCovered(cover, c.p)) : out;
+}
+const CFMEMO = new WeakMap();
+/**
+ * The clamps of the pipe e with their fixing: [{ p (the point of the axis), u (the direction of the pipe), kind ('wall' | 'ceil' | 'far' | 'plain'), dir (the unit vector from the axis to the
+ * surface: where the nut socket looks), t (axis → surface), rod (socket → surface), direct (screwed on, no rod), side (to the nearest wall beside the pipe) }]. A sewer pipe lying on the
+ * floor / in the screed or in a wall (or with the fixing «нет») has none; so has a pipe whose clamps are switched off (the document S.x.clamps.on, the property sclon) — unless all is
+ * true (the checks of the size of a clamp). Other pipes: 'plain' clamps as before. Memo by the version of the document.
+ */
+export function pipeClampFix(e, all) {
+  const sew = pkind(e) === 'sewer';
+  if (sew && !all && !clampsOn(e)) return [];
+  const key = documentState.docVer + '|' + JSON.stringify([e, S.x && S.x.clamps, S.ceil]);
+  const m = CFMEMO.get(e);
+  if (m && m.key === key) return m.v;
+  const v = [];
+  for (const c of rawClamps(e)) {
+    if (!sew) {
+      v.push({ ...c, kind: 'plain', dir: [0, 0, 1], t: 0, rod: 0, direct: true, side: Infinity });
+      continue;
+    }
+    const f = clampSurface(c.p, c.u, e.d, {
+      top: clampTop(e.d, { ser: sfitSer(e), clip: e.sclip }),
+      mode: clampMode(e)
+    });
+    if (f.kind === 'floor' || f.kind === 'none') continue;
+    v.push({ ...c, ...f, thr: e.sclip === 'm10' ? 'M10' : sfitSer(e) === 'polokal' ? 'M8' : clampCfg().rod });
+  }
+  CFMEMO.set(e, { key, v });
+  return v;
+}
+/** Positions of the clamps of the pipe e (3D points): see pipeClampFix. */
+export function pipeClamps(e) {
+  return pipeClampFix(e).map(c => c.p);
+}
+/**
+ * Checks of the fixing of a sewer pipe e: the clamp does not fit by its size (the nut socket goes into the wall: the least distance from the axis is told), the support is far (the rod would be longer
+ * than the longest one). [{ lvl, msg, p }]. The size is checked also with the clamps off if the setting «учитывать габарит» is on.
+ */
+function clampChecks(e) {
+  const cfg = clampCfg();
+  if (pkind(e) !== 'sewer' || (!cfg.on && !cfg.gap) || e.sclon === '0') return [];
+  const name = `Труба ${(PSYS[e.sys] || {}).n || ''} Ø${e.d}`,
+    out = [];
+  const opts = { ser: sfitSer(e), clip: e.sclip };
+  const top = clampTop(e.d, opts),
+    ring = clampRingGap(e.d);
+  const fx = pipeClampFix(e, true);
+  const bad = fx.find(c => (c.kind === 'wall' ? c.t < top - 0.5 : c.side < ring - 0.5));
+  if (bad && cfg.gap) {
+    const need = bad.kind === 'wall' ? sewClampGap(e.d, opts) : ring;
+    const at = bad.kind === 'wall' ? bad.t : bad.side;
+    out.push({
+      lvl: 'warn',
+      msg: `${name} в ${Math.round(at)} мм от стены: хомут не помещается, нужно не меньше ${need} мм.`,
+      p: { x: bad.p[0], y: bad.p[1] }
+    });
+  }
+  const far = cfg.on && fx.find(c => c.kind === 'far');
+  if (far)
+    out.push({
+      lvl: 'warn',
+      msg: `${name}: далеко до опоры (шпилька длиннее ${cfg.maxRod} мм) — нужна траверса или кронштейн.`,
+      p: { x: far.p[0], y: far.p[1] }
+    });
+  return out;
 }
 const PCOL = {
   'PPR PN20 армированный': '#eceeed',
@@ -289,7 +365,7 @@ export function sewerChecks(e) {
         msg: `Нет отвода на ${Math.round(v.deg)}° — ближайший набор ${v.els.map(x => String(x).replace('.', ',')).join('+')}° (стандартные: 15, 30, 45, 67,5, 87,5°).`,
         p: v.p
       });
-  out.push(...sfitChecks(e));
+  out.push(...sfitChecks(e), ...clampChecks(e));
   for (const v of pipeModules(e).verts)
     if (v.f90)
       out.push({
@@ -308,6 +384,7 @@ export function pipeTeesOf(e) {
 export function initPipeNetwork() {
   try {
     document.addEventListener('click', ev => {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-clamps]')) clampToggle();
       const b = ev.target && ev.target.closest && ev.target.closest('[data-pipelook]');
       if (b) {
         xInit();
