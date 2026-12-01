@@ -1129,7 +1129,8 @@ XT.pipe = {
                     'sser',
                     's',
                     [
-                      ['pp', 'ПП (стандартные детали)'],
+                      // the parametric series stays only where an old project has it
+                      ...(e.sser === 'polokal' ? [] : [['pp', 'ПП (параметрические детали, старые проекты)']]),
                       ['polokal', 'Poloplast POLO-KAL NG (модели)']
                     ]
                   ],

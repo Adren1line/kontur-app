@@ -23,6 +23,7 @@ import { devF } from '../routing/index.js';
 import { log } from '../uikit/index.js';
 import { FIXK, fixHull } from './fixtures.js';
 import { PSYS, SEW_MIN, pipeZ, portsOf } from './pipes.js';
+import { rkSer } from './riser-sewer.js';
 
 const SG_CELL = 50;
 const SG_DIRS = [
@@ -552,6 +553,7 @@ export function sewerGenerate(opts = {}) {
       sys: 'k',
       mat: 'ПП серый (внутренняя)',
       d: r.d,
+      ...(rkSer(riser) === 'polokal' ? { sser: 'polokal' } : {}), // the pipes are of the series of the riser (a new riser is POLO-KAL NG)
       pts,
       z: pts[0].z,
       slope: r.slope,

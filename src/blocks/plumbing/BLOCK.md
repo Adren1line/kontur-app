@@ -218,20 +218,20 @@
 | `src/blocks/plumbing/pipe-flow.js` | 168 | Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии |
 | `src/blocks/plumbing/pipe-inwall.js` | 458 | Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by d… |
 | `src/blocks/plumbing/pipe-network.js` | 415 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
-| `src/blocks/plumbing/pipes.js` | 1630 | Pipes: systems, materials, catalogue fittings, the pipe element type |
+| `src/blocks/plumbing/pipes.js` | 1631 | Pipes: systems, materials, catalogue fittings, the pipe element type |
 | `src/blocks/plumbing/plumb-cat.js` | 60 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
 | `src/blocks/plumbing/plumb-parts.js` | 561 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
-| `src/blocks/plumbing/risers.js` | 579 | Risers with inlet nodes (tees, angle taps) and sewer risers |
+| `src/blocks/plumbing/risers.js` | 580 | Risers with inlet nodes (tees, angle taps) and sewer risers |
 | `src/blocks/plumbing/sanitary-lib.js` | 2167 | Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor |
 | `src/blocks/plumbing/sewer-fit.js` | 1730 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
-| `src/blocks/plumbing/sewer-gen.js` | 636 | Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser |
+| `src/blocks/plumbing/sewer-gen.js` | 638 | Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser |
 | `src/blocks/plumbing/spec-plumbing.js` | 45 | Specification sections of the plumbing block: the simple water collector (only when no manifold unit is modelled — that one has its own specification) and the… |
 | `src/blocks/plumbing/tece-modules.js` | 235 | TECEprofil installation modules for wall-hung washbasins / vanity units and for wall mixers |
 | `src/blocks/plumbing/viega-traps.js` | 439 | Viega traps for washing machines and dishwashers |
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 36 модулей, 26025 строк.
+Итого: 36 модулей, 26029 строк.
 <!-- auto:end -->
 
 ## Инварианты

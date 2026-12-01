@@ -365,7 +365,7 @@ FIXK.riserK = {
   cfg: () => ({ y: 80, top: 0, rev: 1000, tees: null }),
   /** Added to the config of a NEW riser (a project saved earlier has none of it): the riser makes the hole in the slab itself. */
   // a new sewer riser stands 90 mm off the wall: the clamp POLO-CLIP DN110 with its socket needs 90 mm (sewClampGap); old risers keep their 80
-  cfgNew: () => ({ slabHole: true, y: 90 }),
+  cfgNew: () => ({ slabHole: true, y: 90, sser: 'polokal' }),
   slabHole: riserHole,
   /** The series POLO-KAL NG: the series options of the riser go away with it (they are options of that series only). */
   onSet(e, p) {
@@ -445,7 +445,8 @@ FIXK.riserK = {
         'cfg.sser',
         's',
         [
-          ['pp', 'ПП (стандартные детали)'],
+          // the parametric series stays only where an old project has it
+          ...(rkSer(e) === 'polokal' ? [] : [['pp', 'ПП (параметрические детали, старые проекты)']]),
           ['polokal', 'Poloplast POLO-KAL NG (модели)']
         ]
       ],

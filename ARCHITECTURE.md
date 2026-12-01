@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.127 — канализация из моделей
+
+- `risers.js` `cfgNew` (`sser: 'polokal'`), `element-commands.js` (труба К1), `sewer-gen.js` (трубы серии стояка), списки «Серия» в панелях, `INST_LEG_MIN` = 40. Тест 806.
+
 ## v59.126 — отвод инсталляции под углом
 
 - `plumbing/sanitary-lib.js`: `instDrainEnd`, `instDrainDraw`, `cfg.drainDir = 'angle'`, `cfg.drainA`, `cfg.drainL`; порт `k` с `dir` и `spig`; проверка оси в `sewerChecks`, без манжеты в `pipes.js`. Тест 804.

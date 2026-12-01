@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-iEma4EgwldEjcHANZyB7oiny7xb8SeUzVrk6PZQ7cf0=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-TveOdJnxXkCs/8JFCR5wnvMvOgv8BKFRuVsXekJErLg=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18487,7 +18487,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.126';
+const APP_VER = '59.127';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -49650,7 +49650,8 @@ XT.pipe = {
                     'sser',
                     's',
                     [
-                      ['pp', 'ПП (стандартные детали)'],
+                      // the parametric series stays only where an old project has it
+                      ...(e.sser === 'polokal' ? [] : [['pp', 'ПП (параметрические детали, старые проекты)']]),
                       ['polokal', 'Poloplast POLO-KAL NG (модели)']
                     ]
                   ],
@@ -52075,8 +52076,8 @@ function instModelPort(g, id) {
   const q = ((libModelInfo(g.model) || {}).ports || []).find(p => p.id === id);
   return q ? { x: q.p[0], y: g.yF + q.p[1], z: q.p[2] + g.dz } : null;
 }
-/** The least and the default length of the leg of the drain bend of an installation frame, mm (the leg is cut on site). */
-const INST_LEG_MIN = 120;
+/** The least length of the leg of the drain bend of an installation frame left after the cut, mm: the ring of the socket must grip it and a short piece must pass inside (rule of the owner, 2026-12-01: about 40 mm). */
+const INST_LEG_MIN = 40;
 /**
  * The end of the drain bend of an installation frame in the plane behind the frame (y = g.yB): the bend turns about the axis of the outlet
  * to any angle and its leg is cut on site (rule of the owner, 2026-12-01). Returns { x, z, dir, A, L, full, cut }: the point of the end,
@@ -92541,7 +92542,7 @@ FIXK.riserK = {
   cfg: () => ({ y: 80, top: 0, rev: 1000, tees: null }),
   /** Added to the config of a NEW riser (a project saved earlier has none of it): the riser makes the hole in the slab itself. */
   // a new sewer riser stands 90 mm off the wall: the clamp POLO-CLIP DN110 with its socket needs 90 mm (sewClampGap); old risers keep their 80
-  cfgNew: () => ({ slabHole: true, y: 90 }),
+  cfgNew: () => ({ slabHole: true, y: 90, sser: 'polokal' }),
   slabHole: riserHole,
   /** The series POLO-KAL NG: the series options of the riser go away with it (they are options of that series only). */
   onSet(e, p) {
@@ -92621,7 +92622,8 @@ FIXK.riserK = {
         'cfg.sser',
         's',
         [
-          ['pp', 'ПП (стандартные детали)'],
+          // the parametric series stays only where an old project has it
+          ...(rkSer(e) === 'polokal' ? [] : [['pp', 'ПП (параметрические детали, старые проекты)']]),
           ['polokal', 'Poloplast POLO-KAL NG (модели)']
         ]
       ],
@@ -120036,6 +120038,7 @@ function mkPipe(cfg) {
       }),
       z,
       slope: K() === 'sewer' ? slope : 0,
+      ...(K() === 'sewer' ? { sser: 'polokal' } : {}), // the new sewer is of the manufacturer's models (POLO-KAL NG)
       ins: K() !== 'sewer' && sys !== 'hvs' ? 9 : 0,
       ...(K() !== 'sewer' && /^PE-(Xc|MDXc)/.test(M_()) ? { turns: 'auto' } : {}), // PE-Xc: turns by an arc, an elbow where it does not fit (plumbing/pipe-bend.js)
       layer: layer()
@@ -203740,6 +203743,7 @@ function sfitPurchase(ents, extra) {
 
 
 
+
 const SG_CELL = 50;
 const SG_DIRS = [
   [1, 0],
@@ -204268,6 +204272,7 @@ function sewerGenerate(opts = {}) {
       sys: 'k',
       mat: 'ПП серый (внутренняя)',
       d: r.d,
+      ...(rkSer(riser) === 'polokal' ? { sser: 'polokal' } : {}), // the pipes are of the series of the riser (a new riser is POLO-KAL NG)
       pts,
       z: pts[0].z,
       slope: r.slope,

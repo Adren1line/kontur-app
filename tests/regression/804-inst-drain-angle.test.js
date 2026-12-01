@@ -43,7 +43,7 @@ setTimeout(() => {
     const a50 = mk({ drainDir: 'angle', drainA: 50, drainL: 5 }, 15000);
     bump();
     const q50 = kOf(a50);
-    ok(near(Math.hypot(q50.p.x - 15000, q50.z - drainZ), 120), 'the leg is not shorter than 120 mm');
+    ok(near(Math.hypot(q50.p.x - 15000, q50.z - drainZ), 40), 'the leg is not shorter than 40 mm');
     ok(near((Math.atan2(q50.dir[0], -q50.dir[2]) * 180) / Math.PI, 50, 1e-6), 'the angle 50° is kept as it is');
     const a0 = mk({ drainDir: 'angle', drainA: 0, drainL: 0 }, 18000);
     bump();

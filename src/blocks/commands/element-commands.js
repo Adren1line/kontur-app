@@ -832,6 +832,7 @@ export function mkPipe(cfg) {
       }),
       z,
       slope: K() === 'sewer' ? slope : 0,
+      ...(K() === 'sewer' ? { sser: 'polokal' } : {}), // the new sewer is of the manufacturer's models (POLO-KAL NG)
       ins: K() !== 'sewer' && sys !== 'hvs' ? 9 : 0,
       ...(K() !== 'sewer' && /^PE-(Xc|MDXc)/.test(M_()) ? { turns: 'auto' } : {}), // PE-Xc: turns by an arc, an elbow where it does not fit (plumbing/pipe-bend.js)
       layer: layer()

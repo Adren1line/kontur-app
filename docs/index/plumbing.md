@@ -685,7 +685,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 397 | в |  |
 | `initPipeNetwork` | 403 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1630 строк)
+### src/blocks/plumbing/pipes.js (1631 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -725,11 +725,11 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `pipePath3Base` | 742 | — |  |
 | `drawPipePlan` | 795 | — |  |
 | `XT.pipe` | 854 | — |  |
-| `pipePicker` | 1503 | — |  |
-| `pipePath3` | 1595 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeFittings` | 1600 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1606 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1618 | — | Трубопровод ХВС/ГВС/К |
+| `pipePicker` | 1504 | — |  |
+| `pipePath3` | 1596 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeFittings` | 1601 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1607 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1619 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (60 строк)
 
@@ -766,7 +766,7 @@ Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with 
 | `uHook` | 541 | в | The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z… |
 | `hoseSweep` | 551 | в | A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smoo… |
 
-### src/blocks/plumbing/risers.js (579 строк)
+### src/blocks/plumbing/risers.js (580 строк)
 
 Risers with inlet nodes (tees, angle taps) and sewer risers
 
@@ -779,9 +779,9 @@ Risers with inlet nodes (tees, angle taps) and sewer risers
 | `riserWPorts` | 160 | — |  |
 | `holeRows` | 176 | — | Panel rows of a riser: the «Отверстие в плите» flag and, when it is on, the gap |
 | `riserHole` | 185 | — | The hole a riser makes in the slabs it crosses: { polys, z0, z1 } (z from the floor of its level `lv`), or null when the flag cfg.slabHole… |
-| `defineTools: riserw` | 561 | — | Стояки ХВС/ГВС с узлами ввода |
-| `defineTools: riserk` | 567 | — | Стояк канализации Ø110: тройники, ревизия |
-| `defineTools: inst` | 573 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
+| `defineTools: riserw` | 562 | — | Стояки ХВС/ГВС с узлами ввода |
+| `defineTools: riserk` | 568 | — | Стояк канализации Ø110: тройники, ревизия |
+| `defineTools: inst` | 574 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
 
 ### src/blocks/plumbing/sanitary-lib.js (2167 строк)
 
@@ -944,26 +944,26 @@ Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 14
 | `sfitDrawPlan` | 1565 | в | Draws the fittings owned by the pipe e on the plan as outlines (col — the color of the system, dark — the outline) |
 | `sfitPurchase` | 1694 | в | The purchase list of the sewer pipes: how many whole stock pipes of every length to buy when the cut pieces are taken from the offcuts of t… |
 
-### src/blocks/plumbing/sewer-gen.js (636 строк)
+### src/blocks/plumbing/sewer-gen.js (638 строк)
 
 Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `sewObstacles` | 48 | э | Obstacles of the level as polygons: {poly, cls: 'wall' \| 'hard' \| 'soft', e} (electrical 1) |
-| `bboxOf` | 82 | — |  |
-| `sewGrid` | 99 | — | The grid of one search: cost class of each cell (0 free, 1 soft, 2 wall, 3 blocked, 4 pipe) and «along a wall» |
-| `heapPush` | 158 | — | Binary heap of [f, state] |
-| `heapPop` | 168 | — |  |
-| `sewSearch` | 191 | — | A* from start to any goal cell |
-| `sewVerts` | 279 | — | Grid path → plan vertices (only where the direction changes) |
-| `planLen` | 302 | — |  |
-| `posOn` | 304 | — | Distance along a polyline to its point nearest p |
-| `sewOutlets` | 316 | — | Outlets of the fixtures to connect: [{q (port), fix}]; ports already met by a sewer pipe end are skipped |
-| `sewerGenerate` | 342 | э | Lays the sewer of the level (samples 1, shell 1) |
-| `pipeFloorHits` | 573 | в | Pipes at floor level crossing a bath / shower tray / floor WC / washer in plan (checked for every sewer pipe) |
-| `sewerGenCmd` | 608 | — |  |
-| `defineTools: sewergen` | 623 | — | Развести канализацию: трассы от приборов к стояку с уклоном, поворотами 2×45° и в обход ванн, поддонов и мебели |
+| `sewObstacles` | 49 | э | Obstacles of the level as polygons: {poly, cls: 'wall' \| 'hard' \| 'soft', e} (electrical 1) |
+| `bboxOf` | 83 | — |  |
+| `sewGrid` | 100 | — | The grid of one search: cost class of each cell (0 free, 1 soft, 2 wall, 3 blocked, 4 pipe) and «along a wall» |
+| `heapPush` | 159 | — | Binary heap of [f, state] |
+| `heapPop` | 169 | — |  |
+| `sewSearch` | 192 | — | A* from start to any goal cell |
+| `sewVerts` | 280 | — | Grid path → plan vertices (only where the direction changes) |
+| `planLen` | 303 | — |  |
+| `posOn` | 305 | — | Distance along a polyline to its point nearest p |
+| `sewOutlets` | 317 | — | Outlets of the fixtures to connect: [{q (port), fix}]; ports already met by a sewer pipe end are skipped |
+| `sewerGenerate` | 343 | э | Lays the sewer of the level (samples 1, shell 1) |
+| `pipeFloorHits` | 575 | в | Pipes at floor level crossing a bath / shower tray / floor WC / washer in plan (checked for every sewer pipe) |
+| `sewerGenCmd` | 610 | — |  |
+| `defineTools: sewergen` | 625 | — | Развести канализацию: трассы от приборов к стояку с уклоном, поворотами 2×45° и в обход ванн, поддонов и мебели |
 
 ### src/blocks/plumbing/spec-plumbing.js (45 строк)
 

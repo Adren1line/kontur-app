@@ -1377,5 +1377,8 @@
     "plumbing",
     "commands",
     "catalog"
+  ],
+  "806-sewer-models-default.test.js": [
+    "plumbing"
   ]
 }

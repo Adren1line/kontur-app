@@ -733,8 +733,8 @@ function instModelPort(g, id) {
   const q = ((libModelInfo(g.model) || {}).ports || []).find(p => p.id === id);
   return q ? { x: q.p[0], y: g.yF + q.p[1], z: q.p[2] + g.dz } : null;
 }
-/** The least and the default length of the leg of the drain bend of an installation frame, mm (the leg is cut on site). */
-const INST_LEG_MIN = 120;
+/** The least length of the leg of the drain bend of an installation frame left after the cut, mm: the ring of the socket must grip it and a short piece must pass inside (rule of the owner, 2026-12-01: about 40 mm). */
+const INST_LEG_MIN = 40;
 /**
  * The end of the drain bend of an installation frame in the plane behind the frame (y = g.yB): the bend turns about the axis of the outlet
  * to any angle and its leg is cut on site (rule of the owner, 2026-12-01). Returns { x, z, dir, A, L, full, cut }: the point of the end,
