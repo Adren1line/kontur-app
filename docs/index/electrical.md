@@ -15,18 +15,20 @@ Wire to a light as soon as it is assigned to a switch key, merged into the exist
 | `autoKeyWire` | 46 | э | attach light l to the switched line of its key: nearest point of the key's existing tree (switch, lights, any point on their wires) (samples 1, shell 1) |
 | `unKeyWire` | 161 | э | (shell 1) |
 
-### src/blocks/electrical/cable-hops.js (419 строк)
+### src/blocks/electrical/cable-hops.js (516 строк)
 
 Cables crossing other cables or pipes hop over/under them (3D route, specification)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `stPtD` | 16 | — | Distance in plan from point p to segment a–b |
-| `stSegD` | 24 | — | Distance in plan between segments a–b and c–d (0 when they cross) |
-| `wireStackPass` | 40 | в | Routes that share a run only partly, or pass a wall in the same cell, came out on one line: in 3D one cable went through another |
-| `wireHopPass` | 206 | в |  |
-| `wireHopSpec` | 394 | в |  |
-| `wireHopsKey` | 411 | в | Part of the 3D cache key of a wire: its hops (so the tube is rebuilt when a crossing appears/disappears) |
+| `stPtD` | 17 | — | Distance in plan from point p to segment a–b |
+| `stSegD` | 25 | — | Distance in plan between segments a–b and c–d (0 when they cross) |
+| `hopFits` | 39 | — | A crossing of the run sg with the run p that is far from the ends of both (at least two conduit diameters): wireHopPass makes a hop there (… |
+| `stackAside` | 57 | — | Moves the run sg of the route R sideways so that it lies beside the run p (the pitch is the sum of the half-widths of the holders of the tw… |
+| `wireStackPass` | 94 | в | Routes that share a run only partly, or pass a wall in the same cell, came out on one line: in 3D one cable went through another |
+| `wireHopPass` | 301 | в |  |
+| `wireHopSpec` | 491 | в |  |
+| `wireHopsKey` | 508 | в | Part of the 3D cache key of a wire: its hops (so the tube is rebuilt when a crossing appears/disappears) |
 
 ### src/blocks/electrical/cables.js (132 строк)
 
@@ -176,7 +178,7 @@ Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of rea
 | `esc_` | 378 | — |  |
 | `moduleSvg` | 380 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
 
-### src/blocks/electrical/elec-api.js (44 строк)
+### src/blocks/electrical/elec-api.js (48 строк)
 
 Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves
 
@@ -191,6 +193,7 @@ Writes into the key S.elec that the block `electrical` owns, as functions: other
 | `elecDefMethodSet` | 34 | э | S.elec.defMethod = v (shell 1) |
 | `elecCoverSet` | 38 | э | S.elec.cover = v (shell 1) |
 | `elecSockMethodSet` | 42 | э | S.elec.sockMethod = v (samples 1, shell 1) |
+| `elecConduitClipsSet` | 46 | э | S.elec.conduitClips = v: the snap-in holders of the conduit on (not false) / off (shell 1) |
 
 ### src/blocks/electrical/junction-boxes.js (661 строк)
 
@@ -421,47 +424,47 @@ Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-v
 | `psuIssues` | 521 | в |  |
 | `defineTools: eout` | 543 | — | Электровывод 230 / 24 / 48 В |
 
-### src/blocks/electrical/routing.js (1655 строк)
+### src/blocks/electrical/routing.js (1708 строк)
 
 Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `WPEN` | 69 | — |  |
-| `routeGrid` | 76 | — |  |
-| `gridCost` | 219 | — |  |
-| `astarGrid` | 250 | — |  |
-| `hostWallOf` | 336 | — |  |
-| `sideInfo` | 353 | — |  |
-| `chaseFor` | 390 | — |  |
-| `ceilAir` | 431 | — | Cells under a void of the level above (the slab of the next level is missing there or opened by a large hole — a second light, a stair well… |
-| `RTE` | 450 | в |  |
-| `routeZ` | 451 | — |  |
-| `rasterPath` | 457 | — |  |
-| `rtSig` | 471 | — |  |
-| `rtPack` | 488 | — |  |
-| `rtUnpack` | 525 | — |  |
-| `rerouteAll` | 533 | э | (shell 2) |
-| `rtInputSig` | 552 | — |  |
-| `routeAllWires` | 566 | — |  |
-| `wireRoute` | 636 | э | (shell 1) |
-| `filletPath` | 645 | — |  |
-| `assembleRoute` | 670 | — |  |
-| `segPolyT` | 696 | — |  |
-| `zProfile` | 721 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
-| `measureRoute` | 802 | в |  |
-| `assignLanes` | 814 | — |  |
-| `computeRoute` | 925 | — |  |
-| `drawWireEng` | 1195 | э | (view2d 1) |
-| `wireRouteKey` | 1317 | в | Key of the 3D mesh of a wire: changes when its route changes |
-| `ceilBoxLight` | 1331 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
-| `hSegs` | 1343 | — |  |
-| `drawConduitClips` | 1370 | — | Conduit clips of one wire: a dowel clamp on a single conduit, one comb holder across a pack |
-| `wireEng3D` | 1403 | э | (view3d 1, views 1) |
-| `wireRouteIssues` | 1546 | в |  |
-| `elecRouteSpec` | 1567 | — |  |
-| `routeAll` | 1636 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
-| `elecEngSpec` | 1651 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
+| `WPEN` | 79 | — |  |
+| `routeGrid` | 86 | — |  |
+| `gridCost` | 229 | — |  |
+| `astarGrid` | 260 | — |  |
+| `hostWallOf` | 346 | — |  |
+| `sideInfo` | 363 | — |  |
+| `chaseFor` | 400 | — |  |
+| `ceilAir` | 441 | — | Cells under a void of the level above (the slab of the next level is missing there or opened by a large hole — a second light, a stair well… |
+| `RTE` | 460 | в |  |
+| `routeZ` | 461 | — |  |
+| `rasterPath` | 471 | — |  |
+| `rtSig` | 485 | — |  |
+| `rtPack` | 503 | — |  |
+| `rtUnpack` | 540 | — |  |
+| `rerouteAll` | 548 | э | (shell 2) |
+| `rtInputSig` | 567 | — |  |
+| `routeAllWires` | 581 | — |  |
+| `wireRoute` | 651 | э | (shell 1) |
+| `filletPath` | 660 | — |  |
+| `assembleRoute` | 685 | — |  |
+| `segPolyT` | 711 | — |  |
+| `zProfile` | 736 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
+| `measureRoute` | 817 | в |  |
+| `assignLanes` | 829 | — |  |
+| `computeRoute` | 966 | — |  |
+| `drawWireEng` | 1236 | э | (view2d 1) |
+| `wireRouteKey` | 1358 | в | Key of the 3D mesh of a wire: changes when its route changes |
+| `ceilBoxLight` | 1372 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
+| `hSegs` | 1384 | — |  |
+| `drawConduitClips` | 1411 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
+| `wireEng3D` | 1449 | э | (view3d 1, views 1) |
+| `wireRouteIssues` | 1592 | в |  |
+| `elecRouteSpec` | 1613 | — |  |
+| `routeAll` | 1689 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
+| `elecEngSpec` | 1704 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
 ### src/blocks/electrical/spec-electrical.js (115 строк)
 

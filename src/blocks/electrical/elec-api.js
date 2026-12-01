@@ -42,3 +42,7 @@ export function elecCoverSet(v) {
 export function elecSockMethodSet(v) {
   S.elec.sockMethod = v;
 }
+/** S.elec.conduitClips = v: the snap-in holders of the conduit on (not false) / off. */
+export function elecConduitClipsSet(v) {
+  S.elec.conduitClips = v;
+}

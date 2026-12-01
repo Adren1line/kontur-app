@@ -1364,5 +1364,13 @@
     "plumbing",
     "hvac",
     "view3d"
+  ],
+  "802-conduit-clips.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "803-conduit-clips-browser.test.js": [
+    "electrical",
+    "view3d"
   ]
 }

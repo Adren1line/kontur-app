@@ -14,6 +14,7 @@ export { blkBoxes3D, blkMeshes } from './devices-3d.js';
 export { DEF_MODS, MOD2K, MODK, blkPanel, drawBlkPosts, keyName, postMods } from './devices.js';
 export {
   elecColorBySet,
+  elecConduitClipsSet,
   elecCoverSet,
   elecCurSet,
   elecDefMethodSet,

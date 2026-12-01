@@ -92,7 +92,7 @@
 | view3d | 2 | 12 / 53 | ок |
 | building | 3a | 12 / 95 | ок |
 | drafting | 3a | 10 / 28 | ок |
-| electrical | 3b | 7 / 46 | ок |
+| electrical | 3b | 7 / 47 | ок |
 | finishes | 3b | 3 / 12 | ок |
 | furniture | 3b | 1 / 17 | ок |
 | heating | 3b | 1 / 1 | ок |
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 793 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 797 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 346 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
@@ -146,7 +146,7 @@
 | `src/ui/screen-hide.js` | 140 | On-screen visibility of single objects: «Скрыть выделенное», «Скрыть остальное», «Скрыть всё», «Вернуть всё» and «Показать выделенное» (zoom to the selection)… |
 | `src/ui/screen-rotate.js` | 128 | Screen rotation of the 2D plan: the command ПОВОРОТЭКРАНА (angle by number, [Линия] — a wall or a line becomes horizontal, [+90], [−90], [Сброс]), the item of… |
 | `src/ui/short-labels.js` | 282 | Short labels for the interface |
-| `src/ui/side-panel.js` | 501 | Side panel: tools of the workspace, help, issues |
+| `src/ui/side-panel.js` | 510 | Side panel: tools of the workspace, help, issues |
 | `src/ui/skins-panel.js` | 375 | «Свои модели изделий»: the list of factory parts whose graphics can be replaced by a catalogue model (slots of core/skins.js), the assignment of a model to a p… |
 | `src/ui/solid-editor.js` | 1937 | Editor of solid bodies («Тело»), modelled on SketchUp: - draw on any face (or on the floor / a wall around the body): rectangle, line (polygon), circle; - Push… |
 | `src/ui/spec-catalog.js` | 38 | Specification section «Мебель и оборудование из каталога»: the catalog instances (type inst) with article and price; docs/spec.js sorts the rows by layer and t… |
@@ -158,7 +158,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 509 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 34 модулей, 13170 строк.
+Итого: 34 модулей, 13183 строк.
 <!-- auto:end -->
 
 ## Инварианты

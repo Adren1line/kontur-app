@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (793 строк)
+### src/app/boot.js (797 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 288 | — |  |
-| `uiHooks.redraw` | 630 | — |  |
+| `xBoot` | 289 | — |  |
+| `uiHooks.redraw` | 634 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -389,23 +389,23 @@ Short labels for the interface
 | `scan` | 240 | — |  |
 | `initShortLabels` | 247 | в | Watches the page and shortens labels as panels are rebuilt |
 
-### src/ui/side-panel.js (501 строк)
+### src/ui/side-panel.js (510 строк)
 
 Side panel: tools of the workspace, help, issues
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `renderTools` | 49 | в |  |
-| `formOf` | 130 | — | Device form from <html data-form> (desk when not set) |
-| `sideW` | 135 | — | Sets the width of the right panel (px); a width of 0 or less closes the panel |
-| `setSideOpen` | 149 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
-| `initSide` | 160 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
-| `renderWS` | 206 | э | (drafting 1, view3d 1) |
-| `renderHelp` | 423 | в |  |
-| `selectAndShow` | 431 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
-| `showTab` | 446 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
-| `renderIssues` | 458 | э | (checks 1) |
-| `afterChange(order 20)` | 490 | — |  |
+| `renderTools` | 50 | в |  |
+| `formOf` | 131 | — | Device form from <html data-form> (desk when not set) |
+| `sideW` | 136 | — | Sets the width of the right panel (px); a width of 0 or less closes the panel |
+| `setSideOpen` | 150 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
+| `initSide` | 161 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
+| `renderWS` | 207 | э | (drafting 1, view3d 1) |
+| `renderHelp` | 432 | в |  |
+| `selectAndShow` | 440 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
+| `showTab` | 455 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
+| `renderIssues` | 467 | э | (checks 1) |
+| `afterChange(order 20)` | 499 | — |  |
 
 ### src/ui/skins-panel.js (375 строк)
 

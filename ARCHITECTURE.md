@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.125 — держатели гофры
+
+- `electrical/conduit-clips.js`: таблица размеров, модель, расстановка, спецификация; `routing.js` `assignLanes` — шаг ряда по держателю, `cable-hops.js` `wireStackPass` — ряд вместо стопки, `wireHopPass` хранит `R.hops`; настройка `S.elec.conduitClips`. Тесты 802, 803. Эталоны квартиры и виллы обновлены.
+
 ## v59.124 — опоры трапов TECE
 
 - `tools/gen-tece-w3.js`: одна ножка из раскладки комплекта (части `sole`, `nut`, `rod`, `clip`, `fix`, `top`; `meta.leg`), порты корпуса `leg1…legN`; `drain-tece.js`: `tdLegSeats`, `tdLegsBuild`, `tdLegDepth`. Тесты 800, 801.

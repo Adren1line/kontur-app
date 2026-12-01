@@ -61,6 +61,7 @@ import {
 import { issuesNow, validate } from '../blocks/checks/index.js';
 import { CMDS, commandsState, mkDuct, placeOnWall, startCmd } from '../blocks/commands/index.js';
 import { initDynamicInput, modifyState, textEditor } from '../blocks/drafting/index.js';
+import { clipModel, clipStations } from '../blocks/electrical/conduit-clips.js';
 import {
   SER_OWN,
   WCAT,
@@ -527,6 +528,9 @@ function xBoot() {
     changed,
     addEnt,
     wireRoute,
+    clipStations,
+    clipModel,
+    MB,
     w2s,
     openMEP,
     mfDefault,

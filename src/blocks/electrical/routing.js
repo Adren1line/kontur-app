@@ -49,6 +49,16 @@ import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { lazyPart, meshGroup } from '../view3d/index.js';
 import { wireHopPass, wireHopSpec, wireStackPass } from './cable-hops.js';
 import { WKN, cableOD, gofraFor, wireColor, wireKind } from './cables.js';
+import {
+  clipAxisOff,
+  clipModel,
+  clipRowOffsets,
+  clipSize,
+  clipSpec,
+  clipStations,
+  clipUp,
+  clipsOn
+} from './conduit-clips.js';
 import { jbAll, jbAtPoint, jbEntryPt, jbFrame, jbIssues, jbOfDev, jbPorts, jbSpec } from './junction-boxes.js';
 import { panelDims, panelLayout } from './panel.js';
 import {
@@ -449,9 +459,13 @@ function ceilAir(N, fill) {
 /* ---------- engineering route of a wire ---------- */
 export const RTE = { v: -1, m: new Map() };
 function routeZ(method, gof) {
-  if (method === 'floor') return -Math.max(12, (S.x.screed || 0) / 2);
   if (method === 'wall') return S.ceil + METHODS.wall.dz;
-  return S.ceil - 2 - gof / 2;
+  // with holders the base of a holder lies on the slab: the axis is H + Ø/2 from it (conduit-clips.js)
+  if (method === 'floor') {
+    if (clipsOn() && clipSize(gof)) return Math.min(-12, -(S.x.screed > 0 ? S.x.screed : 60) + clipAxisOff(gof));
+    return -Math.max(12, (S.x.screed || 0) / 2);
+  }
+  return S.ceil - clipAxisOff(gof);
 }
 const KORD = { sw: 1, swp: 1, swx: 1, dim: 1, light: 1, sock: 2, sockIP: 2, sockPow: 3, feed: 3, rj45: 4, tv: 4 };
 function rasterPath(G, pts) {
@@ -482,7 +496,8 @@ function rtSig(e) {
     ends,
     S.ceil,
     S.x.screed || 0,
-    S.elec.cover ?? 25
+    S.elec.cover ?? 25,
+    clipsOn()
   ]);
 }
 function rtPack(R) {
@@ -820,7 +835,8 @@ function assignLanes(ws) {
   }
   for (const [m, list] of Object.entries(byM)) {
     const G = list[0][1].G;
-    const edge = new Map();
+    const edge = new Map(),
+      eDir = new Map();
     const kk = (a, b) => (a < b ? a + '_' + b : b + '_' + a);
     for (const [e, R] of list)
       for (let i = 1; i < R.path.length; i++) {
@@ -831,6 +847,12 @@ function assignLanes(ws) {
         if (!edge.has(k)) edge.set(k, []);
         const L = edge.get(k);
         if (!L.includes(e)) L.push(e);
+        // the direction in which this wire goes along the edge (the row keeps its sides at the turns)
+        if (!eDir.has(k + '#' + e.id)) {
+          const ca = G.ctr(a),
+            cb = G.ctr(b);
+          eDir.set(k + '#' + e.id, [Math.sign(cb.x - ca.x), Math.sign(cb.y - ca.y)]);
+        }
       }
     const ord = e => (KORD[wireKind(e)] || 5) * 1e6 + e.id;
     for (const L of edge.values()) L.sort((a, b) => ord(a) - ord(b));
@@ -879,20 +901,39 @@ function assignLanes(ws) {
           i1 = ci[j + 1];
         let o = 0,
           n = 1,
-          half = 0;
+          half = 0,
+          same = false;
         if (i1 > i0) {
           const mI = Math.floor((i0 + i1) / 2);
-          const L = edge.get(kk(R.path[mI], R.path[Math.min(mI + 1, R.path.length - 1)]));
+          const ek = kk(R.path[mI], R.path[Math.min(mI + 1, R.path.length - 1)]);
+          const L = edge.get(ek);
           if (L && L.length > 1) {
+            // all the conduits of the row go the same way: the lanes are counted from the left of the travel, so the row keeps
+            // its order at a turn (the inner stays inner); with opposite flows — as before, in the axes of the plan
+            const me = eDir.get(ek + '#' + e.id);
+            same =
+              !!me &&
+              L.every(w => {
+                const d = eDir.get(ek + '#' + w.id);
+                return d && d[0] === me[0] && d[1] === me[1];
+              });
             n = L.length;
-            const pitch = Math.max(...L.map(x => gofraFor(x.cable))) + 4;
-            o = (L.indexOf(e) - (n - 1) / 2) * pitch;
-            half = ((n - 1) / 2) * pitch;
+            // the conduits of a row lie so that their holders touch dovetail to dovetail: the pitch is the width B
+            const rows = clipsOn() ? clipRowOffsets(L.map(x => gofraFor(x.cable))) : null;
+            if (rows) {
+              o = rows[L.indexOf(e)];
+              half = Math.max(...rows.map(Math.abs));
+            } else {
+              const pitch = Math.max(...L.map(x => gofraFor(x.cable))) + 4;
+              o = (L.indexOf(e) - (n - 1) / 2) * pitch;
+              half = ((n - 1) / 2) * pitch;
+            }
           }
         }
         const dx = P2[j + 1].x - P2[j].x,
           dy = P2[j + 1].y - P2[j].y;
-        offs.push({ o, half, h: Math.abs(dx) >= Math.abs(dy), n });
+        const hz = Math.abs(dx) >= Math.abs(dy);
+        offs.push({ o: same ? o * (hz ? Math.sign(dx) : -Math.sign(dy)) : o, half, h: hz, n });
       }
       const Q = P2.map(p => P(p.x, p.y));
       for (let j = 0; j < Q.length; j++) {
@@ -1366,9 +1407,14 @@ function hSegs(method) {
   }
   return (HSEG.m[method] = out);
 }
-/** Conduit clips of one wire: a dowel clamp on a single conduit, one comb holder across a pack. */
+/** Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and one comb holder across a pack. */
 function drawConduitClips(mb, e, R) {
   if (R.method !== 'ceil' && R.method !== 'floor') return;
+  if (clipsOn()) {
+    // the snap-in holders: one at every station of this wire (a bend of a hop has none)
+    for (const st of clipStations(R)) clipModel(mb, st.p, st.u, R.gof, clipUp(R.method));
+    return;
+  }
   const step = R.method === 'ceil' ? 400 : 600,
     up = R.method === 'ceil' ? 1 : -1;
   const all = hSegs(R.method);
@@ -1603,33 +1649,40 @@ function elecRouteSpec(put) {
       r.ids.push(...lb);
     });
   routeAll();
-  for (const m of ['ceil', 'floor']) {
-    let one = 0,
-      many = 0,
-      mx = 0;
-    for (const e of ws) {
-      const R = wireRoute(e);
-      if (!R || R.method !== m) continue;
-      one += R.c1 ?? R.horiz ?? 0;
-      many += R.cn || 0;
-      mx = Math.max(mx, R.cmax || 0);
+  if (clipsOn())
+    clipSpec(
+      put,
+      ws.map(e => [e, wireRoute(e)]).filter(([, R]) => R && R.pts3 && R.pts3.length),
+      S_
+    );
+  else
+    for (const m of ['ceil', 'floor']) {
+      let one = 0,
+        many = 0,
+        mx = 0;
+      for (const e of ws) {
+        const R = wireRoute(e);
+        if (!R || R.method !== m) continue;
+        one += R.c1 ?? R.horiz ?? 0;
+        many += R.cn || 0;
+        mx = Math.max(mx, R.cmax || 0);
+      }
+      const step = m === 'ceil' ? 400 : 600;
+      const where = m === 'ceil' ? 'по плите перекрытия' : 'по плите под стяжку';
+      if (one)
+        put(S_, 'c1' + m, { name: `Клипса/дюбель-хомут для одиночной гофры ${where}, шаг ${step}`, u: 'шт' }, r => {
+          r.q = Math.ceil(one / step) + 1;
+        });
+      if (many)
+        put(
+          S_,
+          'cn' + m,
+          { name: `Держатель пакета гофр (гребёнка / монтажная лента до ${mx} труб) ${where}, шаг ${step}`, u: 'шт' },
+          r => {
+            r.q = Math.ceil(many / step) + 1;
+          }
+        );
     }
-    const step = m === 'ceil' ? 400 : 600;
-    const where = m === 'ceil' ? 'по плите перекрытия' : 'по плите под стяжку';
-    if (one)
-      put(S_, 'c1' + m, { name: `Клипса/дюбель-хомут для одиночной гофры ${where}, шаг ${step}`, u: 'шт' }, r => {
-        r.q = Math.ceil(one / step) + 1;
-      });
-    if (many)
-      put(
-        S_,
-        'cn' + m,
-        { name: `Держатель пакета гофр (гребёнка / монтажная лента до ${mx} труб) ${where}, шаг ${step}`, u: 'шт' },
-        r => {
-          r.q = Math.ceil(many / step) + 1;
-        }
-      );
-  }
 }
 
 /** Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes. */

@@ -10,6 +10,7 @@ import { NV } from '../../core/xt.js';
 import { lvCur, scrMinAll } from '../building/index.js';
 import { insTh, pipeAxisZ, pipeZ } from '../plumbing/index.js';
 import { segX2 } from './auto-wiring.js';
+import { clipB, clipSize, clipsOn } from './conduit-clips.js';
 import { RTE, measureRoute, routeAll, wireRoute } from './routing.js';
 
 /** Distance in plan from point p to segment a–b. */
@@ -32,6 +33,59 @@ function stSegD(a, b, c, d) {
 }
 /* ---------- cables lying on each other: the later one is laid beside the earlier (stacked by one corrugation) ---------- */
 /**
+ * A crossing of the run sg with the run p that is far from the ends of both (at least two conduit diameters): wireHopPass
+ * makes a hop there (a bend over the other conduit, with the holders before and after it), so the run is not stacked.
+ */
+function hopFits(sg, p, L) {
+  if (!clipsOn()) return false;
+  const X = segX2(
+    P(sg.a[0] + sg.dx, sg.a[1] + sg.dy),
+    P(sg.b[0] + sg.dx, sg.b[1] + sg.dy),
+    P(p.a[0], p.a[1]),
+    P(p.a[0] + p.ux, p.a[1] + p.uy)
+  );
+  const g = sg.gof2 || 20;
+  return (
+    !!X && ((X.t * L >= 2 * g && (1 - X.t) * L >= 2 * g) || (X.u * p.L >= 2 * p.gof && (1 - X.u) * p.L >= 2 * p.gof))
+  );
+}
+/**
+ * Moves the run sg of the route R sideways so that it lies beside the run p (the pitch is the sum of the half-widths of
+ * the holders of the two conduits); the side stays the same while the run meets further conduits of a row. Returns false
+ * when there is no room (a wall, an obstacle or the outside of the building on the way): the run is stacked then.
+ */
+function stackAside(R, sg, p, ux, uy, L) {
+  if (!clipsOn() || R.method === 'wall' || !clipSize(R.gof) || !R.G) return false;
+  const G = R.G,
+    nx = -p.uy / p.L,
+    ny = p.ux / p.L;
+  const need = (clipB(p.gof) + clipB(R.gof)) / 2;
+  const signed = (sg.a[0] + sg.dx - p.a[0]) * nx + (sg.a[1] + sg.dy - p.a[1]) * ny;
+  const side = sg.side ?? (Math.abs(signed) > 0.5 ? Math.sign(signed) : 1);
+  const bad = k => G.wall[k] >= 0 || G.obs[k] || (G.out && G.out[k]);
+  const n = Math.max(2, Math.ceil(L / 100));
+  const cells = (dx, dy) => {
+    const out = new Set();
+    for (let i = 0; i <= n; i++) {
+      const t = (L * i) / n;
+      out.add(G.cell(P(sg.a[0] + dx + (ux / L) * t, sg.a[1] + dy + (uy / L) * t)));
+    }
+    return out;
+  };
+  const orig = cells(0, 0);
+  for (const sd of [side, -side]) {
+    const delta = sd * need - signed;
+    const dx = sg.dx + nx * delta,
+      dy = sg.dy + ny * delta;
+    if ([...cells(dx, dy)].some(k => bad(k) && !orig.has(k))) continue;
+    sg.dx = dx;
+    sg.dy = dy;
+    sg.side = sd;
+    return true;
+  }
+  return false;
+}
+/**
  * Routes that share a run only partly, or pass a wall in the same cell, came out on one line: in 3D one cable went
  * through another. Each run that overlaps a run laid before it moves by one pitch (corrugation + 4 mm): under the
  * ceiling down, in the floor up, in a wall chase lower; drops standing in one point move along their run. Vertical
@@ -53,7 +107,7 @@ export function wireStackPass() {
         b = P3[i + 1];
       const lxy = Math.hypot(b[0] - a[0], b[1] - a[1]);
       const kind = Math.abs(a[2] - b[2]) < 0.5 && lxy > 1 ? 'h' : lxy < 0.5 && Math.abs(a[2] - b[2]) > 1 ? 'v' : 'o';
-      segs.push({ a: a.slice(), b: b.slice(), kind, dz: 0, dx: 0, dy: 0 });
+      segs.push({ a: a.slice(), b: b.slice(), kind, dz: 0, dx: 0, dy: 0, gof2: R.gof || 20 });
     }
     const dir = R.method === 'floor' ? 1 : -1;
     // horizontal runs: up/down by a pitch until free
@@ -64,18 +118,19 @@ export function wireStackPass() {
         L = Math.hypot(ux, uy);
       for (let it = 0; it < 6; it++) {
         const z = sg.a[2] + sg.dz;
-        const hit = placedH.some(p => {
+        const hitP = placedH.find(p => {
           if (p.e === e.id || p.ends.some(id => id === e.from || id === e.to)) return false;
           if (Math.abs(p.z - z) >= (p.gof + (R.gof || 20)) / 2) return false;
           // parallel and on one line
           const cr = (ux * p.uy - uy * p.ux) / (L * p.L);
           if (Math.abs(cr) > 0.02) return false;
-          const perp = Math.abs((sg.a[0] - p.a[0]) * p.uy - (sg.a[1] - p.a[1]) * p.ux) / p.L;
+          const perp = Math.abs((sg.a[0] + sg.dx - p.a[0]) * p.uy - (sg.a[1] + sg.dy - p.a[1]) * p.ux) / p.L;
           if (perp >= (p.gof + (R.gof || 20)) / 2) return false;
-          const t0 = ((sg.a[0] - p.a[0]) * p.ux + (sg.a[1] - p.a[1]) * p.uy) / p.L,
-            t1 = ((sg.b[0] - p.a[0]) * p.ux + (sg.b[1] - p.a[1]) * p.uy) / p.L;
+          const t0 = ((sg.a[0] + sg.dx - p.a[0]) * p.ux + (sg.a[1] + sg.dy - p.a[1]) * p.uy) / p.L,
+            t1 = ((sg.b[0] + sg.dx - p.a[0]) * p.ux + (sg.b[1] + sg.dy - p.a[1]) * p.uy) / p.L;
           return Math.min(Math.max(t0, t1), p.L) - Math.max(Math.min(t0, t1), 0) > 20;
         });
+        const hit = !!hitP;
         // crossing another run at an angle (bends, wall chases) at the same height: the later run also moves a pitch
         const cross =
           !hit &&
@@ -84,10 +139,23 @@ export function wireStackPass() {
               p.e !== e.id &&
               !p.ends.some(id => id === e.from || id === e.to) &&
               Math.abs(p.z - z) < (p.gof + (R.gof || 20)) / 2 &&
-              stSegD(sg.a, sg.b, p.a, [p.a[0] + p.ux, p.a[1] + p.uy]) < (p.gof + (R.gof || 20)) / 2
+              stSegD([sg.a[0] + sg.dx, sg.a[1] + sg.dy], [sg.b[0] + sg.dx, sg.b[1] + sg.dy], p.a, [
+                p.a[0] + p.ux,
+                p.a[1] + p.uy
+              ]) <
+                (p.gof + (R.gof || 20)) / 2 &&
+              !placedH.some(q => q.e === p.e && hopFits(sg, q, L)) &&
+              (sg.zp = [p.e, p.a.map(Math.round), Math.round(p.ux), Math.round(p.uy), Math.round(p.L)])
           );
         if (hit || cross) {
+          // a conduit that lies on another one: first beside it, in the row of holders (the pitch is the sum of the half-widths
+          // of the holders); stacked on it only where there is no room beside (a wall, an obstacle)
+          if (hit && stackAside(R, sg, hitP, ux, uy, L)) {
+            sg.lat = true;
+            continue;
+          }
           sg.dz += dir * pitch;
+          sg.stz = hit ? 'hit' : 'cross';
           continue;
         }
         // a drop of another cable passes through the run: the run goes round it in plan, across its direction
@@ -177,6 +245,30 @@ export function wireStackPass() {
       if (segs[i + 1].kind === 'v' && !(segs[i + 1].dx || segs[i + 1].dy)) S2[i + 1][0] = [B[0], B[1], A[2]];
       else if (segs[i].kind === 'v' && !(segs[i].dx || segs[i].dy)) S2[i][1] = [A[0], A[1], B[2]];
     }
+    // a run moved sideways meets a perpendicular neighbour in the crossing of the two moved lines (no diagonal jog)
+    for (let i = 0; i + 1 < S2.length; i++) {
+      const A = segs[i],
+        B = segs[i + 1];
+      if (A.kind !== 'h' || B.kind !== 'h' || !(A.dx || A.dy || B.dx || B.dy)) continue;
+      const la = Math.hypot(A.b[0] - A.a[0], A.b[1] - A.a[1]),
+        lb = Math.hypot(B.b[0] - B.a[0], B.b[1] - B.a[1]);
+      const ua = [(A.b[0] - A.a[0]) / la, (A.b[1] - A.a[1]) / la],
+        ub = [(B.b[0] - B.a[0]) / lb, (B.b[1] - B.a[1]) / lb];
+      const cr = ua[0] * ub[1] - ua[1] * ub[0];
+      if (Math.abs(cr) < 0.7) continue;
+      const p0 = S2[i][0],
+        q1 = S2[i + 1][1];
+      const t = ((q1[0] - p0[0]) * ub[1] - (q1[1] - p0[1]) * ub[0]) / cr;
+      const X = [p0[0] + ua[0] * t, p0[1] + ua[1] * t];
+      if (
+        t < 1 ||
+        (q1[0] - X[0]) * ub[0] + (q1[1] - X[1]) * ub[1] < 1 ||
+        Math.hypot(X[0] - A.b[0], X[1] - A.b[1]) > 6 * pitch
+      )
+        continue;
+      S2[i][1] = [X[0], X[1], S2[i][1][2]];
+      S2[i + 1][0] = [X[0], X[1], S2[i + 1][0][2]];
+    }
     const out = [P3[0].slice()];
     const push = p => {
       const l = out[out.length - 1];
@@ -197,6 +289,9 @@ export function wireStackPass() {
     push(end.slice());
     R.pts3 = out;
     R.stacked = true;
+    // runs that could not lie beside the others and were stacked on them (nothing holds them to the slab)
+    R.stackedZ = segs.filter(sg => sg.stz).length;
+    R.stackedZWhy = segs.filter(sg => sg.stz).map(sg => [sg.stz, sg.a.map(Math.round), sg.b.map(Math.round), sg.zp]);
     measureRoute(R);
   }
   return moved;
@@ -234,15 +329,12 @@ export function wireHopPass() {
           if (!X) continue;
           const La = dist(sa.a, sa.b),
             Lb = dist(sb.a, sb.b);
-          if (
-            X.t * La < RA.gof * 2 ||
-            (1 - X.t) * La < RA.gof * 2 ||
-            X.u * Lb < RB.gof * 2 ||
-            (1 - X.u) * Lb < RB.gof * 2
-          )
-            continue;
+          // the conduit that goes over needs room for its ramps on its own run; the other one may be crossed at its bend
+          const okA = X.t * La >= RA.gof * 2 && (1 - X.t) * La >= RA.gof * 2,
+            okB = X.u * Lb >= RB.gof * 2 && (1 - X.u) * Lb >= RB.gof * 2;
+          if (!okA && !okB) continue;
           if (Math.abs(sa.z - sb.z) >= (RA.gof + RB.gof) / 2) continue;
-          raw.push({ eA, RA, sa, eB, RB, sb, X, sA: X.t * La, sB: X.u * Lb });
+          raw.push({ eA, RA, sa, eB, RB, sb, X, sA: X.t * La, sB: X.u * Lb, okA, okB });
         }
     }
   const onSeg = new Map();
@@ -272,7 +364,7 @@ export function wireHopPass() {
   raw.forEach((r, n) => {
     const gA = deg.get(r.eA.id + ':' + r.sa.i + '#' + n),
       gB = deg.get(r.eB.id + ':' + r.sb.i + '#' + n);
-    const aHops = gA !== gB ? gA > gB : r.eA.id > r.eB.id;
+    const aHops = r.okA !== r.okB ? r.okA : gA !== gB ? gA > gB : r.eA.id > r.eB.id;
     const [eh, Rh, sh, Ro, sv] = aHops ? [r.eA, r.RA, r.sa, r.RB, r.sA] : [r.eB, r.RB, r.sb, r.RA, r.sB];
     const eo = aHops ? r.eB : r.eA;
     const dz = ((Rh.gof + Ro.gof) / 2 + 2) * (Rh.method === 'ceil' ? -1 : 1);
@@ -361,6 +453,11 @@ export function wireHopPass() {
       const rp = Math.min(h.ramp, room);
       if (rp < 20) continue;
       const half = (h.s1 - h.s0) / 2 + 12;
+      // where the bend begins and ends on the straight (plan points): the holders stand before and after, none inside
+      h.bs0 = h.sm - half - rp;
+      h.bs1 = h.sm + half + rp;
+      h.a0 = [a[0] + dx * h.bs0, a[1] + dy * h.bs0];
+      h.a1 = [a[0] + dx * h.bs1, a[1] + dy * h.bs1];
       const ins = [];
       const N = 6;
       const at = (s, z) => [a[0] + dx * s, a[1] + dy * s, a[2] + z];

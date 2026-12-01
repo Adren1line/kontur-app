@@ -21,7 +21,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.elec` | shell 11, routing 4, commands 2, hvac 1, plumbing 1, uikit 1, view2d 1, view3d 1, views 1 | commands 2, routing 2 |
+| `S.elec` | shell 12, routing 4, commands 2, hvac 1, plumbing 1, uikit 1, view2d 1, view3d 1, views 1 | commands 2, routing 2 |
 | `S.x.panel` | views 5, routing 4 | — |
 | `S.x.led` | — | — |
 | `S.x.ies` | — | — |
@@ -39,7 +39,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/electrical/index.js` (73 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (102 из 175) используются только внутри блока.
+Точка входа блока — `src/blocks/electrical/index.js` (74 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (102 из 176) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -66,6 +66,7 @@
 | `blkBoxes3D` | `src/blocks/electrical/devices-3d.js` | shell (1) |
 | `blkMeshes` | `src/blocks/electrical/devices-3d.js` | shell (1), view3d (1), views (1) |
 | `elecColorBySet` | `src/blocks/electrical/elec-api.js` | shell (1) |
+| `elecConduitClipsSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecCoverSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
 | `elecCurSet` | `src/blocks/electrical/elec-api.js` | samples (1) |
 | `elecDefMethodSet` | `src/blocks/electrical/elec-api.js` | shell (1) |
@@ -164,7 +165,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/electrical/auto-wiring.js` | 175 | Wire to a light as soon as it is assigned to a switch key, merged into the existing line of that key |
-| `src/blocks/electrical/cable-hops.js` | 419 | Cables crossing other cables or pipes hop over/under them (3D route, specification) |
+| `src/blocks/electrical/cable-hops.js` | 516 | Cables crossing other cables or pipes hop over/under them (3D route, specification) |
 | `src/blocks/electrical/cables.js` | 132 | Cables, corrugated conduits, colours by purpose |
 | `src/blocks/electrical/ceiling-lights.js` | 286 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
 | `src/blocks/electrical/checks-electrical.js` | 153 | Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch… |
@@ -174,7 +175,7 @@
 | `src/blocks/electrical/devices-3d.js` | 394 | 3D models of socket/switch blocks: frames with a window per post, mechanisms (Schuko, RJ45, TV, keys) |
 | `src/blocks/electrical/devices.js` | 295 | Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches |
 | `src/blocks/electrical/din-modules.js` | 450 | Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh… |
-| `src/blocks/electrical/elec-api.js` | 44 | Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves |
+| `src/blocks/electrical/elec-api.js` | 48 | Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves |
 | `src/blocks/electrical/junction-boxes.js` | 661 | Junction boxes of the wiring: the size from the number of cables coming in, what is joined to what inside, the load |
 | `src/blocks/electrical/led-lines.js` | 345 | Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —… |
 | `src/blocks/electrical/lights.js` | 959 | Light fittings: kinds, parameters, 3D models, light settings panel |
@@ -185,7 +186,7 @@
 | `src/blocks/electrical/pendants.js` | 735 | Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and canopies, the layout of a fixture (where the shades hang, how deep it reaches)… |
 | `src/blocks/electrical/photometry.js` | 676 | Lighting calculation |
 | `src/blocks/electrical/power-supplies.js` | 549 | Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a… |
-| `src/blocks/electrical/routing.js` | 1655 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
+| `src/blocks/electrical/routing.js` | 1708 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
 | `src/blocks/electrical/spec-electrical.js` | 115 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
 | `src/blocks/electrical/tracks.js` | 947 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
 | `src/blocks/electrical/wire-colors.js` | 212 | Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same… |
@@ -194,7 +195,7 @@
 | `src/blocks/electrical/wire-xt.js` | 166 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 626 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 30 модулей, 13066 строк.
+Итого: 30 модулей, 13220 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -217,6 +218,7 @@
 - подвесной светильник, люстра, подвес, форма плафона, низ над полом → src/blocks/electrical/pendants (данные и раскладка), pendants-3d (сетки), pendants-checks (высота над проходом и столом), lights (подключение, панель)
 - распаячная коробка → src/blocks/electrical/junction-boxes
 - блоки питания 24 и 48 В → src/blocks/electrical/power-supplies
+- держатели гофры (модель, шаг, ряд, перескок, спецификация, выключатель `S.elec.conduitClips`) → src/blocks/electrical/conduit-clips (`clipModel`, `clipStations`, `clipRowOffsets`, `clipSpec`); высота трассы — `routeZ` и шаг ленты — `assignLanes` в routing; границы изгиба перескока (`a0`, `a1` в `R.hops`) — wireHopPass в cable-hops; совпавшие трассы в ряд, а не в стопку — `stackAside` в cable-hops (wireStackPass)
 - какой линией и от какого автомата запитано устройство → src/blocks/electrical/wire-flow (`wireFlowPath`)
 
 ## Тесты

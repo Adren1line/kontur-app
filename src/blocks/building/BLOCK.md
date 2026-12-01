@@ -35,7 +35,7 @@
 | `S.wtypes` | samples 11, shell 11, agent 5, commands 3, io 2, view3d 2, network 1 | — |
 | `S.curWt` | shell 10, commands 1, view3d 1 | — |
 | `S.ceil` | hvac 28, electrical 20, furniture 20, finishes 19, commands 11, views 10, agent 5, network 5, plumbing 5, view3d 4, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
-| `S.x.screed` | electrical 6, shell 2, io 1, plumbing 1 | — |
+| `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
 | `S.x.wniche` | — | — |
 
 Типы объектов (`owns.types`); в колонке — другие блоки, проверяющие литерал типа (`X.type === '…'`, `switch`, `includes`), и число проверок:

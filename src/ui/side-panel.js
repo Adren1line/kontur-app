@@ -14,6 +14,7 @@ import {
   autoWirePanel,
   catSwatch,
   elecColorBySet,
+  elecConduitClipsSet,
   elecCoverSet,
   elecDefMethodSet,
   elecJointsSet,
@@ -280,6 +281,7 @@ export function renderWS() {
         Object.entries(METHODS).map(([k, m]) => [k, m.n]),
         S.elec.sockMethod || 'floor'
       )}</label>`;
+      h += `<label class="fl" title="Держатели с защёлкой Ø16–32 по плите (за потолком, в стяжке): ряд стык в стык, до изгиба перескока на 20 мм, на изгибе нет. Выключено — прежние дюбель-хомуты и гребёнки." style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wsClips" ${S.elec.conduitClips === false ? '' : 'checked'}> Держатели гофры</label>`;
       h += `<p class="hint" style="margin:2px 0">В «Виде сетей» провода показываются по монтажной трассе: гофра, опуски в стене, штробы, подрозетники, проходы через стены; конфликты — во вкладке «Проверки».</p></details>`;
     }
     if (ws.id === 'plumb')
@@ -392,6 +394,13 @@ export function renderWS() {
     cvr.onchange = () => {
       pushUndo();
       elecCoverSet(Math.max(5, parseFloat(cvr.value) || 25));
+      changed();
+    };
+  const wcl = $('#wsClips');
+  if (wcl)
+    wcl.onchange = () => {
+      pushUndo();
+      elecConduitClipsSet(wcl.checked);
       changed();
     };
   const aw = $('#wsAutoW');
