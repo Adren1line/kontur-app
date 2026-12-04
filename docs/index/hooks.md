@@ -141,7 +141,7 @@
 | 40 | (встроена) | src/app/migrate.js:25 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:626 | electrical |
 | 50 | (встроена) | src/blocks/hvac/air-calc.js:1254 | hvac |
-| 55 | (встроена) | src/blocks/plumbing/pipes.js:97 | plumbing |
+| 55 | (встроена) | src/blocks/plumbing/pipes.js:98 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:396 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
@@ -159,7 +159,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:96 | src/blocks/plumbing/manifold-ed.js:1632 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2157 |
+| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/plumbing/manifold-ed.js:1632 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2157 |
 | `model:ents-changed` | src/core/history.js:391 | — |
 
 ## specSection

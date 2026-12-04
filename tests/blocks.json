@@ -790,6 +790,15 @@
     "catalog",
     "view3d"
   ],
+  "232-fit-ppr.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "233-fit-ppr-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
   "240-profile-angle-seat.test.js": [
     "catalog",
     "plumbing",
@@ -1394,5 +1403,24 @@
   "807-plumb-families.test.js": [
     "plumbing",
     "shell"
+  ],
+  "810-library-models-variants.test.js": [
+    "plumbing",
+    "catalog",
+    "furniture"
+  ],
+  "811-library-models-variants-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "furniture",
+    "view3d"
+  ],
+  "812-siphon-models.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "813-siphon-models-browser.test.js": [
+    "plumbing",
+    "catalog"
   ]
 }

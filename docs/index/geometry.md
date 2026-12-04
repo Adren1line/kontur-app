@@ -99,7 +99,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `extrude` | 128 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
 | `mitreRing` | 154 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 189 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
-| `roundPath` | 192 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, furniture 2, catalog 1, view2d 1, view3d 1) |
+| `roundPath` | 192 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
 | `MB` | 264 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, view3d 3, catalog 2, io 2, network 2, shell 2, views 2, commands 1, heating 1, routing 1) |
 
 ### src/core/profile.js (195 строк)

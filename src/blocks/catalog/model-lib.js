@@ -24,6 +24,10 @@ export function libModelInfo(id) {
 export function libModelsOf(section, type, brand) {
   return LIBMODELS.filter(m => m.section === section && m.type === type && (!brand || m.brand === brand));
 }
+/** The default record of a section and type (the one with def, e.g. the kitchen sink 'ksink' or the kitchen mixer 'kmix'), or null. */
+export function libModelDef(section, type) {
+  return libModelsOf(section, type).find(m => m.def) || null;
+}
 /** The default model of a brand within the section and type (the record with def), or null. */
 function libModelDefault(section, type, brand) {
   return libModelsOf(section, type, brand).find(m => m.def) || null;

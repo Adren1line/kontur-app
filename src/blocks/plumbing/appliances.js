@@ -217,6 +217,21 @@ function wmPanel(e) {
     ['Длина шлангов, мм', 'cfg.hose', 'n']
   ];
 }
+/** The record of the built-in siphon of the machine outlets (library type wmsif: Alca APS6) or null. */
+const wmSiphonRec = () => libModelsOf('plumbing', 'wmsif')[0] || null;
+/** The origin of the siphon model (the middle of its plate on the finished face fin, the axis of the nozzles) at the point q of the machine: the barb of its elbow is 82 mm over q.z, where the hose of the old graphics ended. */
+function wmSiphonOrigin(q, fin) {
+  const m = wmSiphonRec().meta.hose;
+  return [q.x, fin, q.z + 58 - m.z];
+}
+/** The end of the hose on the barb of the elbow of the built-in siphon [x, y, z] (local frame of the machine) for the point q, or null when the database has no such siphon. */
+function wmSiphonEnd(q, fin) {
+  const r = wmSiphonRec();
+  if (!r) return null;
+  const O = wmSiphonOrigin(q, fin),
+    m = r.meta.hose;
+  return [O[0] + m.x, O[1] + m.y, O[2] + m.z + 24];
+}
 /** Hose solver data of the machine e: { jobs (the hoses to route), body (the solid of the machine), wall (the least finished face) }; the inlet hoses end at the valve outlets, the drain hose at the trap. */
 function wmHoses(e, spots, tapOut) {
   const c = e.cfg,
@@ -254,7 +269,8 @@ function wmHoses(e, spots, tapOut) {
       const kc = q.role === 'kc',
         rr = kc ? 8 : 11;
       // a built-in trap Viega beside the point: the hose goes down from the barb of its elbow and is pushed on it (no arch, no hook)
-      const vb = kc ? null : vtHoseFor(e, q);
+      const vv = kc ? null : vtHoseFor(e, q),
+        vb = vv || wmSiphonEnd(q, fin);
       if (vb) {
         const dv = Math.sign(vb[0] - A[0]) || 1;
         hoses.push({
@@ -271,7 +287,8 @@ function wmHoses(e, spots, tapOut) {
           rib: true,
           col: '#8f979f',
           kc,
-          vt: true
+          vt: true,
+          al: !vv
         });
         continue;
       }
@@ -339,10 +356,14 @@ function wmBuildConn(mb, e) {
       );
     } else {
       const kc = h.kc;
-      if (!h.vt) {
-        mb.tag('Сифон для стиральной машины');
-        mb.box(q.x - 30, wvFace(e, q.z), q.z - 90, q.x + 30, 60, q.z + 30, '#eceff1');
-        mb.tube([q.x, 60, q.z + 30], [q.x, 60, q.z + 70], 12, '#eceff1', 12);
+      if (h.al) {
+        // the built-in siphon of the model of the manufacturer (nothing is drawn until it is loaded)
+        const r = wmSiphonRec(),
+          M = r && libModel(r.id);
+        if (M) {
+          const O = wmSiphonOrigin(q, wvFace(e, q.z));
+          libModelPut(mb, M, r.parts, (px, py, pz) => [O[0] + px, O[1] + py, O[2] + pz]);
+        }
       }
       mb.tag(kc ? 'Шланг слива конденсата (гофра)' : 'Шланг сливной (гофра)');
       mb.tube([fx, 20, fz], [fx, h.A[1], fz], h.r * 0.5, h.col, 10);
@@ -374,7 +395,12 @@ Object.assign(FIXK.washer, {
     hose: 1500
   }),
   ports: e => wmSpots(e).map(q => ({ s: q.s, d: q.d, x: q.x, y: wvFace(e, q.z), z: q.z, n: q.n })),
-  k3: e => [libModelReady((wmRec('wmach') || {}).id), libModelReady((wmRec('dmach') || {}).id), wmKey(e)],
+  k3: e => [
+    libModelReady((wmRec('wmach') || {}).id),
+    libModelReady((wmRec('dmach') || {}).id),
+    libModelReady((wmSiphonRec() || {}).id),
+    wmKey(e)
+  ],
   plan: e => {
     const c = e.cfg,
       w = c.w / 2;
@@ -557,7 +583,11 @@ FIXK.drycab = {
     hose: 1500
   }),
   ports: e => wmSpots(e).map(q => ({ s: q.s, d: q.d, x: q.x, y: wvFace(e, q.z), z: q.z, n: q.n })),
-  k3: e => [libModelReady((libModelsOf('plumbing', 'dcab').find(m => m.def) || {}).id), wmKey(e)],
+  k3: e => [
+    libModelReady((libModelsOf('plumbing', 'dcab').find(m => m.def) || {}).id),
+    libModelReady((wmSiphonRec() || {}).id),
+    wmKey(e)
+  ],
   plan: e => {
     const c = e.cfg,
       w = c.w / 2;

@@ -8,6 +8,30 @@
 /** @type {Array<{id:string,section:string,type:string,brand:string,series:string,art:string,name:string,def:boolean,file:string,bbox:number[],tris:number,parts:string[],legs?:object,profile?:object,embed?:{part:string,box:number[],depth:number},meta?:object,ports:object[]}>} */
 export const LIBMODELS = [
   {
+    id: 'alca-aps6',
+    section: 'plumbing',
+    type: 'wmsif',
+    brand: 'Alca',
+    series: 'APS6',
+    art: 'уточнить',
+    name: 'Сифон Alca APS6 встраиваемый для стиральной машины',
+    def: true,
+    file: 'alca-aps6.kmb',
+    bbox: [-71, -88.5, -218.2, 71, 55.4, 79.05],
+    tris: 7507,
+    parts: ['mat0', 'mat1', 'mat2', 'mat3', 'mat4', 'mat5'],
+    meta: {
+      mount: 'in',
+      hose: {
+        x: 27.2,
+        y: 43.8,
+        z: -39.5
+      },
+      dn: 40
+    },
+    ports: []
+  },
+  {
     id: 'arm-air-12',
     section: 'plumbing',
     type: 'mfarm',
@@ -543,6 +567,54 @@ export const LIBMODELS = [
     ports: []
   },
   {
+    id: 'carezza-free',
+    section: 'plumbing',
+    type: 'bath',
+    brand: '—',
+    series: 'Free',
+    art: 'уточнить',
+    name: 'Ванна Vasca Free Carezza, отдельностоящая 1800×850×520',
+    def: false,
+    file: 'carezza-free.kmb',
+    bbox: [-900, -425, 0, 900, 425, 520],
+    tris: 9465,
+    parts: ['body'],
+    meta: {
+      kind: 'bath',
+      w: 1800,
+      d: 850,
+      h: 520,
+      drainX: 0,
+      drainY: 0
+    },
+    ports: []
+  },
+  {
+    id: 'grohe-siphon-open',
+    section: 'plumbing',
+    type: 'wsif',
+    brand: 'Grohe',
+    series: 'Siphon',
+    art: 'уточнить',
+    name: 'Сифон Grohe бутылочный для открытого монтажа, выпуск в стену',
+    def: true,
+    file: 'grohe-siphon-open.kmb',
+    bbox: [-40, -250, -263.5, 40, 25, 0],
+    tris: 1298,
+    parts: ['body', 'top', 'arm'],
+    meta: {
+      mount: 'open',
+      cutZ: -73.5,
+      cutY: -60,
+      rv: 16,
+      rh: 16,
+      zOut: -170,
+      yEnd: -250,
+      dn: 32
+    },
+    ports: []
+  },
+  {
     id: 'grohe-smartcontrol-3',
     section: 'plumbing',
     type: 'shs',
@@ -559,6 +631,96 @@ export const LIBMODELS = [
       part: 'box',
       box: [-73, -101.5, -73, 73, -10, 73],
       depth: 101.5
+    },
+    ports: []
+  },
+  {
+    id: 'hansgrohe-tecturis-deck-1',
+    section: 'plumbing',
+    type: 'mix',
+    brand: 'Hansgrohe',
+    series: 'Tecturis',
+    art: 'уточнить',
+    name: 'Hansgrohe Tecturis, смеситель для раковины, прямой излив',
+    def: false,
+    file: 'hansgrohe-tecturis-deck-1.kmb',
+    bbox: [-22.5, -22.5, 0, 22.55, 129.4, 149.9],
+    tris: 1530,
+    parts: ['body'],
+    meta: {
+      kind: 'mix',
+      mount: 'deck',
+      H: 150,
+      reach: 129,
+      spH: 90
+    },
+    ports: []
+  },
+  {
+    id: 'hansgrohe-tecturis-deck-2',
+    section: 'plumbing',
+    type: 'mix',
+    brand: 'Hansgrohe',
+    series: 'Tecturis',
+    art: 'уточнить',
+    name: 'Hansgrohe Tecturis, смеситель для раковины, изогнутый излив',
+    def: false,
+    file: 'hansgrohe-tecturis-deck-2.kmb',
+    bbox: [-22.5, -22.55, 0, 22.5, 119.2, 183.5],
+    tris: 1524,
+    parts: ['body'],
+    meta: {
+      kind: 'mix',
+      mount: 'deck',
+      H: 184,
+      reach: 119,
+      spH: 109
+    },
+    ports: []
+  },
+  {
+    id: 'hansgrohe-tecturis-wall',
+    section: 'plumbing',
+    type: 'mix',
+    brand: 'Hansgrohe',
+    series: 'Tecturis',
+    art: 'уточнить',
+    name: 'Hansgrohe Tecturis, смеситель для раковины настенный, внешняя часть',
+    def: false,
+    file: 'hansgrohe-tecturis-wall.kmb',
+    bbox: [-81.2, 0, -63.45, 81.05, 169.55, 33.25],
+    tris: 1524,
+    parts: ['body'],
+    meta: {
+      kind: 'mix',
+      mount: 'wall',
+      reach: 170,
+      cc: 96
+    },
+    ports: []
+  },
+  {
+    id: 'mcalpine-siphon-closed',
+    section: 'plumbing',
+    type: 'wsif',
+    brand: 'McAlpine',
+    series: 'Siphone',
+    art: 'уточнить',
+    name: 'Сифон McAlpine трубный для закрытого монтажа (в тумбе), выпуск DN40',
+    def: true,
+    file: 'mcalpine-siphon-closed.kmb',
+    bbox: [-28.25, -164.7, -206.3, 28.45, 28.25, 0.05],
+    tris: 9128,
+    parts: ['body', 'top', 'arm'],
+    meta: {
+      mount: 'closed',
+      cutZ: -46.30000000000001,
+      cutY: -121.7,
+      rv: 20,
+      rh: 20,
+      zOut: -100.30000000000001,
+      yEnd: -164.7,
+      dn: 40
     },
     ports: []
   },
@@ -686,6 +848,53 @@ export const LIBMODELS = [
         n: 'Выход, ¾″ внутр. резьба'
       }
     ]
+  },
+  {
+    id: 'omoikiri-kmix',
+    section: 'plumbing',
+    type: 'kmix',
+    brand: 'Omoikiri',
+    series: '',
+    art: 'уточнить',
+    name: 'Omoikiri, кухонный смеситель с гибким изливом (двухвентильный)',
+    def: true,
+    file: 'omoikiri-kmix.kmb',
+    bbox: [-69.4, -24.85, 0, 83.7, 232.55, 496],
+    tris: 35403,
+    parts: ['body'],
+    meta: {
+      kind: 'kmix',
+      H: 496,
+      reach: 232,
+      spH: 187
+    },
+    ports: []
+  },
+  {
+    id: 'omoikiri-ksink-540x440',
+    section: 'plumbing',
+    type: 'ksink',
+    brand: 'Omoikiri',
+    series: '',
+    art: 'уточнить',
+    name: 'Omoikiri, кухонная мойка из нержавеющей стали, одна чаша 540×440×201 (фланец)',
+    def: true,
+    file: 'omoikiri-ksink-540x440.kmb',
+    bbox: [-270, 0, -201, 270, 440, 0],
+    tris: 3892,
+    parts: ['body'],
+    meta: {
+      kind: 'ksink',
+      w: 540,
+      d: 440,
+      depth: 201,
+      bw: 491,
+      bd: 405,
+      by: 15,
+      drainX: 0,
+      drainY: 146
+    },
+    ports: []
   },
   {
     id: 'poloplast-01751',
@@ -6785,6 +6994,1390 @@ export const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø20',
+    def: false,
+    file: 'ppr-coupling-20.kmb',
+    bbox: [-14, -14, -17, 14, 14, 17],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [20, 20],
+      bore: [20, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 16,
+          stop: 1
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 20,
+          depth: 16,
+          stop: 1
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -17],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 17],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø25',
+    def: false,
+    file: 'ppr-coupling-25.kmb',
+    bbox: [-17, -17, -19, 17, 17, 19],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [25, 25],
+      bore: [26, 26],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 26,
+          depth: 18,
+          stop: 1
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 26,
+          depth: 18,
+          stop: 1
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, -19],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 19],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-32',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø32',
+    def: false,
+    file: 'ppr-coupling-32.kmb',
+    bbox: [-21, -21, -20.5, 21, 21, 20.5],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [32, 32],
+      bore: [32, 32],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 32,
+          depth: 20,
+          stop: 0.5
+        },
+        {
+          id: 'b',
+          d: 32,
+          bore: 32,
+          depth: 20,
+          stop: 0.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [0, 0, -20.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 32,
+        p: [0, 0, 20.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-40',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø40',
+    def: false,
+    file: 'ppr-coupling-40.kmb',
+    bbox: [-25.85, -25.85, -23.5, 25.85, 25.85, 23.5],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [40, 40],
+      bore: [40, 40],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          bore: 40,
+          depth: 22,
+          stop: 1.5
+        },
+        {
+          id: 'b',
+          d: 40,
+          bore: 40,
+          depth: 22,
+          stop: 1.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 40,
+        p: [0, 0, -23.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø40'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 40,
+        p: [0, 0, 23.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø40'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-50',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø50',
+    def: false,
+    file: 'ppr-coupling-50.kmb',
+    bbox: [-32, -32, -26.5, 32, 32, 26.5],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [50, 50],
+      bore: [50, 50],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          bore: 50,
+          depth: 25,
+          stop: 1.5
+        },
+        {
+          id: 'b',
+          d: 50,
+          bore: 50,
+          depth: 25,
+          stop: 1.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 50,
+        p: [0, 0, -26.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø50'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 50,
+        p: [0, 0, 26.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø50'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbow-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR 90° Ø20',
+    def: false,
+    file: 'ppr-elbow-20.kmb',
+    bbox: [-14.75, -14.75, -25.5, 14.75, 25.5, 14.75],
+    tris: 2720,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbow',
+      mat: 'ppr',
+      d: [20, 20],
+      bore: [20, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        }
+      ],
+      turn: 90
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -25.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 25.5, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbow-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR 90° Ø25',
+    def: false,
+    file: 'ppr-elbow-25.kmb',
+    bbox: [-18.7, -18.75, -18.7, 18.7, 32.35, 32.35],
+    tris: 2728,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbow',
+      mat: 'ppr',
+      d: [25, 25],
+      bore: [25.39, 25.38],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 25.39,
+          depth: 18.4,
+          stop: 13.96
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 25.38,
+          depth: 18.4,
+          stop: 13.96
+        }
+      ],
+      turn: 90
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 32.36, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 32.37],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbow45-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR 45° Ø20',
+    def: false,
+    file: 'ppr-elbow45-20.kmb',
+    bbox: [-14.75, -14.75, -19.45, 14.75, 23.75, 23.8],
+    tris: 1708,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbow45',
+      mat: 'ppr',
+      d: [20, 20],
+      bore: [20, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 4.95
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 20,
+          depth: 14.41,
+          stop: 5.04
+        }
+      ],
+      turn: 45
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -19.45],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 13.75, 13.75],
+        dir: [0, 0.7071, 0.7071],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbow45-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR 45° Ø25',
+    def: false,
+    file: 'ppr-elbow45-25.kmb',
+    bbox: [-30.9, -30.95, -19.15, 19.15, 25.3, 19.2],
+    tris: 1708,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbow45',
+      mat: 'ppr',
+      d: [25, 25],
+      bore: [26, 26],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 26,
+          depth: 18.85,
+          stop: 6.43
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 26,
+          depth: 18.73,
+          stop: 6.55
+        }
+      ],
+      turn: 45
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 25.28, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [-17.88, -17.88, 0],
+        dir: [-0.7071, -0.7071, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbowf-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR Ø20 с внутренней резьбой ½″',
+    def: false,
+    file: 'ppr-elbowf-20.kmb',
+    bbox: [-14.6, -25.3, -25.3, 14.65, 14.65, 14.65],
+    tris: 3694,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbowf',
+      mat: 'ppr',
+      d: [20],
+      bore: [19.83],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 19.83,
+          depth: 14.38,
+          stop: 10.91
+        }
+      ],
+      turn: 90,
+      thr: '1/2'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -25.28],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 0,
+        p: [0, -25.28, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbowf-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR Ø25 с внутренней резьбой ½″',
+    def: false,
+    file: 'ppr-elbowf-25.kmb',
+    bbox: [-32.35, -18.75, -32.35, 18.75, 18.7, 18.7],
+    tris: 3690,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbowf',
+      mat: 'ppr',
+      d: [25],
+      bore: [25.38],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 25.38,
+          depth: 18.4,
+          stop: 13.96
+        }
+      ],
+      turn: 90,
+      thr: '1/2'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, -32.37],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 0,
+        p: [-32.36, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-25x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø25×Ø20',
+    def: false,
+    file: 'ppr-reducer-25x20.kmb',
+    bbox: [-16, -17, -17, 16, 17, 17],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [25, 20],
+      bore: [26, 21],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 26,
+          depth: 13.5,
+          stop: 2.5
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 18.5,
+          stop: -2.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [16, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [-16, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-32x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø32×Ø20',
+    def: false,
+    file: 'ppr-reducer-32x20.kmb',
+    bbox: [-17, -20.75, -20.75, 17, 20.75, 20.75],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [32, 20],
+      bore: [31, 21],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 31,
+          depth: 14,
+          stop: 3
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 20,
+          stop: -3
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [17, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [-17, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-32x25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø32×Ø25',
+    def: false,
+    file: 'ppr-reducer-32x25.kmb',
+    bbox: [-19.5, -20.75, -20.75, 19.5, 20.75, 20.75],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [32, 25],
+      bore: [31, 26],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 31,
+          depth: 14,
+          stop: 5.5
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 26,
+          depth: 25,
+          stop: -5.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [19.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [-19.5, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-40x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø40×Ø20',
+    def: false,
+    file: 'ppr-reducer-40x20.kmb',
+    bbox: [-19, -25.5, -25.5, 19, 25.5, 25.5],
+    tris: 536,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [40, 20],
+      bore: [38, 21],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          bore: 38,
+          depth: 14,
+          stop: 5
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 24,
+          stop: -5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 40,
+        p: [19, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø40'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [-19, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-40x32',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø40×Ø32',
+    def: false,
+    file: 'ppr-reducer-40x32.kmb',
+    bbox: [-20.5, -25.5, -25.5, 20.5, 25.5, 25.5],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [40, 32],
+      bore: [38, 31],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          bore: 38,
+          depth: 14,
+          stop: 6.5
+        },
+        {
+          id: 'b',
+          d: 32,
+          bore: 31,
+          depth: 27,
+          stop: -6.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 40,
+        p: [20.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø40'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 32,
+        p: [-20.5, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø20',
+    def: false,
+    file: 'ppr-tee-20.kmb',
+    bbox: [-14.75, -14.75, -25.5, 14.75, 25.5, 25.5],
+    tris: 1106,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [20, 20, 20],
+      bore: [20, 20, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        },
+        {
+          id: 'c',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -25.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 25.5, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [0, 0, 25.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø25',
+    def: false,
+    file: 'ppr-tee-25.kmb',
+    bbox: [-29, -18.25, -18.25, 29, 18.25, 29.5],
+    tris: 706,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [25, 25, 25],
+      bore: [25, 25, 25],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 25,
+          depth: 16.5,
+          stop: 12.5,
+          free: true
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 25,
+          depth: 17,
+          stop: 12.5,
+          free: true
+        },
+        {
+          id: 'c',
+          d: 25,
+          bore: 25,
+          depth: 16.5,
+          stop: 12.5,
+          free: true
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-29, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 29.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 25,
+        p: [29, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-25x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø25×Ø20 (переходной)',
+    def: false,
+    file: 'ppr-tee-25x20.kmb',
+    bbox: [-28, -16.75, -16.75, 28, 16.75, 27],
+    tris: 788,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [25, 20, 25],
+      bore: [26, 21, 26],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 26,
+          depth: 15,
+          stop: 13,
+          free: true
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 16.5,
+          stop: 10.5,
+          free: true
+        },
+        {
+          id: 'c',
+          d: 25,
+          bore: 26,
+          depth: 15,
+          stop: 13,
+          free: true
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-28, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 27],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 25,
+        p: [28, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-32x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø32×Ø20 (переходной)',
+    def: false,
+    file: 'ppr-tee-32x20.kmb',
+    bbox: [-28, -20, -20, 28, 20, 30],
+    tris: 780,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [32, 20, 32],
+      bore: [31, 21, 31],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 31,
+          depth: 12.5,
+          stop: 15.5,
+          free: true
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 19.5,
+          stop: 10.5,
+          free: true
+        },
+        {
+          id: 'c',
+          d: 32,
+          bore: 31,
+          depth: 12.5,
+          stop: 15.5,
+          free: true
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [-28, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 30],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 32,
+        p: [28, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-32x25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø32×Ø25 (переходной)',
+    def: false,
+    file: 'ppr-tee-32x25.kmb',
+    bbox: [-31, -20, -20, 31, 20, 30],
+    tris: 788,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [32, 25, 32],
+      bore: [31, 26, 31],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 31,
+          depth: 15.5,
+          stop: 15.5,
+          free: true
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 26,
+          depth: 17,
+          stop: 13,
+          free: true
+        },
+        {
+          id: 'c',
+          d: 32,
+          bore: 31,
+          depth: 15.5,
+          stop: 15.5,
+          free: true
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [-31, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 30],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 32,
+        p: [31, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      }
+    ]
+  },
+  {
+    id: 'ppr-walle-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Водорозетка PPR Ø20 с внутренней резьбой ½″',
+    def: false,
+    file: 'ppr-walle-20.kmb',
+    bbox: [-34.5, -26.5, -15.05, 34.5, 32, 33],
+    tris: 2966,
+    parts: ['body'],
+    meta: {
+      fit: 'pwalle',
+      mat: 'ppr',
+      d: [20],
+      bore: [20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 12
+        }
+      ],
+      turn: 90,
+      thr: '1/2'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, -26.5, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 0,
+        p: [0, 0, 33],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
       }
     ]
   },
@@ -18215,6 +19808,106 @@ export const LIBMODELS = [
     parts: ['body'],
     meta: {
       kind: 'bowlKit'
+    },
+    ports: []
+  },
+  {
+    id: 'viega-multiplex',
+    section: 'plumbing',
+    type: 'bsif',
+    brand: 'Viega',
+    series: 'Multiplex',
+    art: 'уточнить',
+    name: 'Сифон Viega Multiplex для ванны (выпуск + перелив)',
+    def: true,
+    file: 'viega-multiplex.kmb',
+    bbox: [-386.5, -62.4, -148.55, 287.05, 37.9, 570.35],
+    tris: 17942,
+    parts: ['sif', 'head', 'pipe'],
+    meta: {
+      head: {
+        x: -355.1,
+        y: -18.2,
+        z: 531.1,
+        d: 88.7
+      },
+      siphon: {
+        x0: -76.6,
+        x1: 286.7,
+        z0: -148.1
+      },
+      overflow: {
+        dx: -353,
+        dz: 532
+      }
+    },
+    ports: []
+  },
+  {
+    id: 'viega-vario-70',
+    section: 'plumbing',
+    type: 'vdr',
+    brand: 'Viega',
+    series: 'Advantix Vario',
+    art: 'уточнить',
+    name: 'Трап Viega Advantix Vario 70 (профиль, торцы, сифон)',
+    def: true,
+    file: 'viega-vario-70.kmb',
+    bbox: [-646.05, -55.05, -175.4, 555.95, 301, 0.05],
+    tris: 19927,
+    parts: ['sec', 'endl', 'endr', 'sif', 'spout'],
+    profile: {
+      part: 'sec',
+      axis: 'x',
+      len: 1202,
+      w: 109.75,
+      h: 30.15,
+      cu: 0.61,
+      cv: -12.57,
+      A: 935.71,
+      Iu: 31678.16,
+      Iv: 1357766.24
+    },
+    meta: {
+      len: 1202,
+      endLen: 45,
+      legSpan: [505, 215],
+      stack: 175.4,
+      siphon: {
+        z0: -175.4,
+        z1: -35.4,
+        outZ: -125.9,
+        outY: 300.8
+      }
+    },
+    ports: []
+  },
+  {
+    id: 'viega-vario-70-leg',
+    section: 'plumbing',
+    type: 'vleg',
+    brand: 'Viega',
+    series: 'Advantix Vario',
+    art: 'уточнить',
+    name: 'Опора трапа Viega Advantix Vario (одна ножка)',
+    def: true,
+    file: 'viega-vario-70-leg.kmb',
+    bbox: [-14.95, -52.05, 0.8, 14.9, 52.05, 137.8],
+    tris: 4550,
+    parts: ['foot', 'up'],
+    meta: {
+      cutZ: 35,
+      top: 137.8,
+      rods: [
+        {
+          y: -42,
+          r: 3.5
+        },
+        {
+          y: 42,
+          r: 3.5
+        }
+      ]
     },
     ports: []
   }

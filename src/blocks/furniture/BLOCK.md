@@ -77,10 +77,10 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 11 / 74 | ок |
+| geometry | 0 | 11 / 73 | ок |
 | kernel | 0 | 8 / 21 | ок |
 | model | 1 | 11 / 61 | ок |
-| catalog | 2 | — | объявлено, не используется |
+| catalog | 2 | 1 / 4 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 11 | ок |
 | io | 2 | 1 / 6 | мимо depends |
@@ -123,7 +123,7 @@
 | `src/blocks/furniture/kitchen-3d.js` | 92 | 3D view of the kitchen constructor (the shared mini 3D viewer with kitchen picking and selection) |
 | `src/blocks/furniture/kitchen-fronts.js` | 253 | Shaped kitchen fronts and handles: front styles (flat with rounded edges, shaker, slim shaker, ribbed), handles (bar on posts, edge profile, knob), the Gola ch… |
 | `src/blocks/furniture/kitchen-island.js` | 1803 | Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with a seating overhang, two-level (work + raised bar), island-table, T-shaped, L-sha… |
-| `src/blocks/furniture/kitchen.js` | 2286 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
+| `src/blocks/furniture/kitchen.js` | 2302 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
 | `src/blocks/furniture/mini3d.js` | 340 | Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec… |
 | `src/blocks/furniture/parts-editor.js` | 385 | Own parts of furniture: a module of a kitchen or island, or a section of a wardrobe, can be built (or rebuilt) from separate parts — sides, bottom, top, shelve… |
 | `src/blocks/furniture/room-fill.js` | 281 | Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус… |
@@ -131,7 +131,7 @@
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
 | `src/blocks/furniture/tv.js` | 365 | TV sets with stands and wall brackets |
 
-Итого: 16 модулей, 12028 строк.
+Итого: 16 модулей, 12044 строк.
 <!-- auto:end -->
 
 ## Инварианты

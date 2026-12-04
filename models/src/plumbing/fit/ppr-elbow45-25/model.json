@@ -1,0 +1,97 @@
+{
+  "id": "ppr-elbow45-25",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "—",
+  "series": "",
+  "art": "—",
+  "name": "Уголок PPR 45° Ø25",
+  "default": false,
+  "source": "PPR socket fitting of the owner's pack (sheet number 264), mm, axes of the file kept; no brand, no article; ports, point c and stops are found by tools/ppr-fit-gen.js",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    2193.19,
+    150.6,
+    21.17
+  ],
+  "materials": {
+    "mat59": {
+      "tag": "PPR",
+      "ppr": true
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "pelbow45",
+    "mat": "ppr",
+    "d": [
+      25,
+      25
+    ],
+    "bore": [
+      26,
+      26
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 25,
+        "bore": 26,
+        "depth": 18.85,
+        "stop": 6.43
+      },
+      {
+        "id": "b",
+        "d": 25,
+        "bore": 26,
+        "depth": 18.73,
+        "stop": 6.55
+      }
+    ],
+    "turn": 45
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 25,
+      "p": [
+        2193.19,
+        175.88,
+        21.17
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "труба Ø25"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 25,
+      "p": [
+        2175.31,
+        132.72,
+        21.17
+      ],
+      "dir": [
+        -0.7071,
+        -0.7071,
+        0
+      ],
+      "n": "труба Ø25"
+    }
+  ]
+}

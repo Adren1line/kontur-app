@@ -1,0 +1,22 @@
+{
+  "id": "hansgrohe-tecturis-deck-2",
+  "section": "plumbing",
+  "type": "mix",
+  "brand": "Hansgrohe",
+  "series": "Tecturis",
+  "art": "уточнить",
+  "name": "Hansgrohe Tecturis, смеситель для раковины, изогнутый излив",
+  "default": false,
+  "source": "customer OBJ (HANSGROHE TECTURIS Faucet set 01 №1 (the second item of the sheet, X 150..195)), mm, Z up; the spout goes to -Y of the file; the axis of the base is X 172.26, Y 199.79, the deck is Z 0.33; turned by 180° about Z so that the spout goes to +Y of the item (into the basin)",
+  "units": "mm",
+  "axes": ["-x", "-y", "z"],
+  "origin": [172.26, 199.79, 0.33],
+  "materials": {
+    "mat0": { "tag": "Hansgrohe Tecturis, смеситель для раковины, изогнутый излив", "col": "#444444" }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "mix", "mount": "deck", "H": 184, "reach": 119, "spH": 109
+  },
+  "ports": []
+}

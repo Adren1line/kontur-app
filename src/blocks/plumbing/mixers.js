@@ -10,6 +10,7 @@ import { libModel, libModelInfo, libModelPut, libModelReady, skinPut } from '../
 import { commandsState, endCmd } from '../commands/index.js';
 import { esc, hexOk } from '../uikit/index.js';
 import { CHR, FIXK } from './fixtures.js';
+import { mixLibPut, mixLibReady } from './mixers-models.js';
 import { SANDEF, SANF, SANLIB0, SAN_CATS, sanAll, sanInfoHTML, sanM, wallFinishAt } from './sanitary-lib.js';
 
 /* GROHE mixers, shower systems and hygienic showers
@@ -637,12 +638,17 @@ function mixerPortsAt(M, Z, x0, deck, wz) {
 function drawMixerFull(mb, M, Z, x0, y0, deck, wz, col) {
   const own = 'mix.' + M.id;
   if (M.mount === 'wall') {
-    if (!skinPut(mb, own, (x, y, z) => [x0 - x, -y, wz + z], M.n || 'Смеситель', col || CHR))
+    if (M.lib && libModel(M.lib)) {
+      mb.tag('Скрытая часть смесителя');
+      mb.box(x0 - 90, -90, wz - 70, x0 + 90, -12, wz + 70, '#7a828c');
+      mixLibPut(mb, M, (x, y, z) => [x0 + x, y, wz + z]);
+    } else if (!skinPut(mb, own, (x, y, z) => [x0 - x, -y, wz + z], M.n || 'Смеситель', col || CHR))
       drawWallMixer(mb, M, Z, x0, wz, col);
     return;
   }
-  if (!skinPut(mb, own, (x, y, z) => [x0 - x, y0 - y, deck + z], M.n || 'Смеситель', col || CHR))
-    drawDeckMixer(mb, M, Z, x0, y0, deck, col);
+  if (!(M.lib && mixLibPut(mb, M, (x, y, z) => [x0 + x, y0 + y, deck + z])))
+    if (!skinPut(mb, own, (x, y, z) => [x0 - x, y0 - y, deck + z], M.n || 'Смеситель', col || CHR))
+      drawDeckMixer(mb, M, Z, x0, y0, deck, col);
   mb.tag('Угловые вентили и подводка');
   for (const s of [-1, 1]) {
     const vx = x0 + s * 80;
@@ -687,6 +693,7 @@ FIXK.mixer = {
     const { M, Z } = mixerGeo(e);
     return mixerPortsAt(M, Z, 0, e.cfg.deck, e.cfg.z);
   },
+  k3: e => mixLibReady(mixerGeo(e).M.lib ? mixerGeo(e).M : null),
   plan: e => {
     const { M, Z } = mixerGeo(e),
       c = e.cfg;
@@ -756,7 +763,10 @@ FIXK.mixer = {
   spec: e => {
     const { M, Z } = mixerGeo(e);
     return [
-      ['mx:' + Z.art, `Смеситель для раковины ${M.brand} ${M.series} ${Z.k !== '—' ? Z.k + '-size ' : ''}${Z.art}`],
+      // a variant whose article is not known yet (Tecturis) is told apart by its record, not by the article
+      Z.art === 'уточнить'
+        ? ['mx:' + M.id, `Смеситель для раковины ${M.name}, артикул уточнить`]
+        : ['mx:' + Z.art, `Смеситель для раковины ${M.brand} ${M.series} ${Z.k !== '—' ? Z.k + '-size ' : ''}${Z.art}`],
       ...(M.body ? [['mb:' + M.body.art, M.body.n]] : []),
       ...(M.mount !== 'wall' ? [['mav', 'Кран угловой ½″ × 3/8″', 2]] : [])
     ];
@@ -1379,7 +1389,10 @@ Object.assign(FIXK.sink, {
     const { M, Z } = mixerGeo(e, { model: c.mixModel, size: c.mixSize });
     return [
       ...r.filter(x => !/^mx/.test(x[0])),
-      ['mx:' + Z.art, `Смеситель для раковины ${M.brand} ${M.series} ${Z.k !== '—' ? Z.k + '-size ' : ''}${Z.art}`],
+      // a variant whose article is not known yet (Tecturis) is told apart by its record, not by the article
+      Z.art === 'уточнить'
+        ? ['mx:' + M.id, `Смеситель для раковины ${M.name}, артикул уточнить`]
+        : ['mx:' + Z.art, `Смеситель для раковины ${M.brand} ${M.series} ${Z.k !== '—' ? Z.k + '-size ' : ''}${Z.art}`],
       ...(M.body ? [['mb:' + M.body.art, M.body.n]] : [])
     ];
   }

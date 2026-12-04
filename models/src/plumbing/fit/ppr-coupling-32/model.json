@@ -1,0 +1,96 @@
+{
+  "id": "ppr-coupling-32",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "—",
+  "series": "",
+  "art": "—",
+  "name": "Муфта PPR Ø32",
+  "default": false,
+  "source": "PPR socket fitting of the owner's pack (sheet number 311), mm, axes of the file kept; no brand, no article; ports, point c and stops are found by tools/ppr-fit-gen.js",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    2307.8,
+    1575.48,
+    29.19
+  ],
+  "materials": {
+    "mat1": {
+      "tag": "PPR",
+      "ppr": true
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "pcoupling",
+    "mat": "ppr",
+    "d": [
+      32,
+      32
+    ],
+    "bore": [
+      32,
+      32
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 32,
+        "bore": 32,
+        "depth": 20,
+        "stop": 0.5
+      },
+      {
+        "id": "b",
+        "d": 32,
+        "bore": 32,
+        "depth": 20,
+        "stop": 0.5
+      }
+    ]
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 32,
+      "p": [
+        2307.8,
+        1575.48,
+        8.69
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "труба Ø32"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 32,
+      "p": [
+        2307.8,
+        1575.48,
+        49.69
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "труба Ø32"
+    }
+  ]
+}

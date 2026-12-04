@@ -1,0 +1,96 @@
+{
+  "id": "ppr-coupling-50",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "—",
+  "series": "",
+  "art": "—",
+  "name": "Муфта PPR Ø50",
+  "default": false,
+  "source": "PPR socket fitting of the owner's pack (sheet number 307), mm, axes of the file kept; no brand, no article; ports, point c and stops are found by tools/ppr-fit-gen.js",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    2458.7,
+    1577.27,
+    26.5
+  ],
+  "materials": {
+    "mat1": {
+      "tag": "PPR",
+      "ppr": true
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "pcoupling",
+    "mat": "ppr",
+    "d": [
+      50,
+      50
+    ],
+    "bore": [
+      50,
+      50
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 50,
+        "bore": 50,
+        "depth": 25,
+        "stop": 1.5
+      },
+      {
+        "id": "b",
+        "d": 50,
+        "bore": 50,
+        "depth": 25,
+        "stop": 1.5
+      }
+    ]
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 50,
+      "p": [
+        2458.7,
+        1577.27,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "труба Ø50"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 50,
+      "p": [
+        2458.7,
+        1577.27,
+        53
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "труба Ø50"
+    }
+  ]
+}

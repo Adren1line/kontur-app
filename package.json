@@ -1,14 +1,14 @@
 {
   "name": "kontur",
-  "version": "59.129.0",
+  "version": "59.130.0",
   "private": true,
   "description": "Контур — BIM/CAD-редактор для дизайна интерьеров (один HTML-файл в браузере)",
   "scripts": {
     "build": "npm run -s check:blocks && node tools/models.js && node tools/build.js && node tools/build-offline.js",
-    "check": "node tools/models.js --check && node tools/block-docs.js --check && node tools/doc-index.js --check && node tools/imports.js --check && node tools/graph.js && node tools/check.js && node tools/html-lint.js && prettier --check \"src/**/*.{js,css}\"",
+    "check": "node tools/models.js --check && node tools/ppr-fit-gen.js --check && node tools/block-docs.js --check && node tools/doc-index.js --check && node tools/imports.js --check && node tools/graph.js && node tools/check.js && node tools/html-lint.js && prettier --check \"src/**/*.{js,css}\"",
     "imports": "node tools/imports.js",
     "format": "prettier --write \"src/**/*.{js,css}\"",
-    "test": "npm run -s check:blocks && node tools/html-lint.js && node tools/models.js --check && node tools/block-docs.js --check && node tools/doc-index.js --check && node tools/build.js && node tools/test.js dist/app.js",
+    "test": "npm run -s check:blocks && node tools/html-lint.js && node tools/models.js --check && node tools/ppr-fit-gen.js --check && node tools/block-docs.js --check && node tools/doc-index.js --check && node tools/build.js && node tools/test.js dist/app.js",
     "test:browser": "node tools/build.js && python3 tests/browser/smoke.py dist/kontur.html",
     "unused": "node tools/unused.js",
     "docs": "sh tools/docs.sh",

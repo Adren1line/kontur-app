@@ -1,0 +1,100 @@
+{
+  "id": "viega-vario-70",
+  "section": "plumbing",
+  "type": "vdr",
+  "brand": "Viega",
+  "series": "Advantix Vario",
+  "art": "уточнить",
+  "name": "Трап Viega Advantix Vario 70 (профиль, торцы, сифон)",
+  "default": true,
+  "source": "owner model «Advantix Vario 70 без металлического разделителя» (SketchUp), mm, Z up, exploded kit; the siphon is lifted by 152.1 mm (its foot to the level of the feet of the legs), the plug is dropped; origin: middle of the profile, its axis, its top; the profile is the cross-section of the file between the end pieces (len 1202), simplified by tools/gen-siphons.js",
+  "units": "mm",
+  "axes": [
+    "x",
+    "-y",
+    "z"
+  ],
+  "origin": [
+    -150.4,
+    1081.2,
+    175.45
+  ],
+  "meta": {
+    "len": 1202,
+    "endLen": 45,
+    "legSpan": [
+      505,
+      215
+    ],
+    "stack": 175.4,
+    "siphon": {
+      "z0": -175.4,
+      "z1": -35.4,
+      "outZ": -125.9,
+      "outY": 300.8
+    }
+  },
+  "ports": [],
+  "parts": [
+    {
+      "id": "sec",
+      "tag": "Трап Viega Advantix Vario: профиль",
+      "select": {
+        "mat": "sec"
+      },
+      "profile": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "endl",
+      "tag": "Трап Viega Advantix Vario: торец",
+      "select": {
+        "mat": "endl"
+      }
+    },
+    {
+      "id": "endr",
+      "tag": "Трап Viega Advantix Vario: торец",
+      "select": {
+        "mat": "endr"
+      }
+    },
+    {
+      "id": "sif",
+      "tag": "Трап Viega Advantix Vario: сифон",
+      "select": {
+        "mat": "sif"
+      }
+    },
+    {
+      "id": "spout",
+      "tag": "Трап Viega Advantix Vario: выпуск сифона",
+      "select": {
+        "mat": "spout"
+      }
+    }
+  ],
+  "materials": {
+    "sec": {
+      "tag": "Трап Viega Advantix Vario: профиль",
+      "col": "#262626"
+    },
+    "endl": {
+      "tag": "Трап Viega Advantix Vario: торец",
+      "col": "#262626"
+    },
+    "endr": {
+      "tag": "Трап Viega Advantix Vario: торец",
+      "col": "#262626"
+    },
+    "sif": {
+      "tag": "Трап Viega Advantix Vario: сифон",
+      "col": "#aaaaba"
+    },
+    "spout": {
+      "tag": "Трап Viega Advantix Vario: выпуск сифона",
+      "col": "#565656"
+    }
+  }
+}

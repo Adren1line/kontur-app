@@ -35,6 +35,7 @@
     "src/blocks/plumbing/manifold-scheme.js",
     "src/blocks/plumbing/manifold-tece.js",
     "src/blocks/plumbing/manifold.js",
+    "src/blocks/plumbing/mixers-models.js",
     "src/blocks/plumbing/mixers.js",
     "src/blocks/plumbing/pipe-bend.js",
     "src/blocks/plumbing/pipe-bundles.js",

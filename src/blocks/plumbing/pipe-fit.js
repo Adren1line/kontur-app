@@ -7,6 +7,11 @@
  * database (model.json «meta»), so a new size is added by data only. The sites (which fitting stands where) are found once per
  * document version; the pipe cuts its ends and its run at the fittings in build3 (pipes.js) and the specification names the
  * articles. Without the loaded files the pipe keeps its factory graphics (no trims, no models).
+ *
+ * PPR pipes (polypropylene, water and heating) get the same machinery with the models of the owner's pack (kinds pelbow, pelbow45, ptee,
+ * pcoupling, preducer, pelbowf, pwalle; no brand, no article): the choice is by kind and diameters, a diameter that has no model takes the
+ * nearest model of the kind scaled uniformly (pprPick: ports and stops scale together, the scale is `job.k`), the colour of the PPR parts comes from
+ * the system of the pipe, the brass parts keep theirs. The specification rows of PPR stay generic (pipes.js): these jobs only draw and trim.
  */
 import { S, documentState, visible } from '../../core/document.js';
 import { dist, dot, sub } from '../../core/geom.js';
@@ -66,6 +71,52 @@ export function fitEligible(e) {
     !!FIT_SLEEVE[e.mat] &&
     (e.d === 16 || e.d === 20 || e.d === 25)
   );
+}
+/** A PPR (polypropylene) water or heating pipe: it gets the fittings of the PPR models (see the head of the file). */
+function fitPpr(e) {
+  return (
+    e.type === 'pipe' &&
+    !!e.pts &&
+    e.pts.length > 1 &&
+    /^PPR/.test(e.mat || '') &&
+    (pkind(e) === 'water' || pkind(e) === 'heat') &&
+    e.d >= 16 &&
+    e.d <= 63
+  );
+}
+/** The pipes that the sites are built for: TECE (PE-Xc / metal-plastic) and PPR. */
+const fitAny = e => fitEligible(e) || fitPpr(e);
+/** Largest deviation between the ratios target / bore over the ports that a scaled model may have (the ports must still fit the pipes). */
+const PPR_MAXERR = Math.log(1.3);
+/** Limits of the logarithm of the uniform scale of a model (×0,7 … ×2). */
+const PPR_KMIN = Math.log(0.7),
+  PPR_KMAX = Math.log(2);
+/**
+ * The PPR model for a kind and the diameters of the pipes at its ports: { m, k } — the record and the uniform scale (1 when the diameters are in the model),
+ * or null. The scale brings the bores of the ports (meta.bore) to the diameters; of several models the one whose ports fit best wins (a reducer of another ratio is
+ * scaled and its ports are a little off), then the one with the scale nearest to 1.
+ */
+function pprPick(kind, targets) {
+  let best = null;
+  for (const m of fitIndex()[kind] || []) {
+    const bore = m.meta.bore;
+    if (!bore || bore.length !== targets.length) continue;
+    const lr = targets.map((t, i) => Math.log(t / bore[i]));
+    const lk = lr.reduce((x, y) => x + y, 0) / lr.length;
+    const err = Math.max(...lr.map(x => Math.abs(x - lk)));
+    if (err > PPR_MAXERR) continue;
+    if (lk < PPR_KMIN || lk > PPR_KMAX) continue; // a model is not stretched beyond a reasonable size
+    const score = err * 3 + Math.abs(lk);
+    if (!best || score < best.score) best = { m, k: Math.exp(lk), score };
+  }
+  return best && { m: best.m, k: best.k };
+}
+/** Stop of the port id of a record (distance from the point c to the end of the pipe along the axis), scaled by k. */
+const fitStopK = (m, id, k) => fitPipePort(m, id).stop * (k || 1);
+/** fitXf with a uniform scale k about the point c of the model. */
+function fitXfK(P, c, a1, a2, w1, w2, k) {
+  const f = fitXf(P, c, a1, a2, w1, w2);
+  return !k || k === 1 ? f : (x, y, z) => f(c[0] + (x - c[0]) * k, c[1] + (y - c[1]) * k, c[2] + (z - c[2]) * k);
 }
 /** Orthonormal basis from two vectors (the second is made perpendicular to the first). */
 function fitBasis(a, b) {
@@ -154,7 +205,7 @@ function fitSites() {
     if (!S_.has(id)) S_.set(id, { jobs: [], endJob: [null, null], own: [], turn: {} });
     return S_.get(id);
   };
-  const list = S.ents.filter(e => e.type === 'pipe' && visible(e) && fitEligible(e));
+  const list = S.ents.filter(e => e.type === 'pipe' && visible(e) && fitAny(e));
   fitMemo = { ver: documentState.docVer, S: S_ };
   // free ends: not at a fixture port
   const ends = [];
@@ -174,6 +225,7 @@ function fitSites() {
   }
   const add = job => {
     job.owner = job.owner || job.trims[0].id;
+    if (job.m.meta.mat === 'ppr') job.rows = []; // the specification of PPR is counted by pipes.js (generic rows), the models only draw
     // the press sleeves stand on the axes of the ports of the fitting (the pipe ends are brought onto them), not on the drawn pipe line
     if (job.xf && job.m && job.m.meta && job.m.meta.c && job.sleeves && job.sleeves.length) {
       const jp = fitJobPorts(job);
@@ -192,6 +244,7 @@ function fitSites() {
     if (job.turnI != null) site(job.owner).turn[job.turnI] = job;
   };
   const sleeveFor = (e, P, dir, stop) => {
+    if (fitPpr(e)) return { m: null, P: fvAdd(P, dir, stop), dir }; // PPR is welded: no sleeve
     const m = fitSleeve(e.mat, e.d);
     return m ? { m, P: fvAdd(P, dir, stop), dir } : null;
   };
@@ -206,6 +259,7 @@ function fitSites() {
         !used.has(b) &&
         b.e !== a.e &&
         b.g === a.g &&
+        fitPpr(b.e) === fitPpr(a.e) &&
         dist({ x: a.p[0], y: a.p[1] }, { x: b.p[0], y: b.p[1] }) < 20 &&
         Math.abs(a.p[2] - b.p[2]) < 40
       )
@@ -223,7 +277,7 @@ function fitSites() {
   for (const h of list) {
     for (const t of pipeTeesOf(h)) {
       const b = byId(t.branch);
-      if (!b || !fitEligible(b)) continue;
+      if (!b || !fitAny(b) || fitPpr(b) !== fitPpr(h)) continue;
       const en = ends
         .filter(x => x.e === b && !used.has(x))
         .sort((x, y) => dist({ x: x.p[0], y: x.p[1] }, t.p) - dist({ x: y.p[0], y: y.p[1] }, t.p))[0];
@@ -234,17 +288,20 @@ function fitSites() {
   }
   // --- ends at fixture ports: wall elbow, eurocone connector
   for (const { en, q } of portEnds) {
-    const job = fitPortEnd(en, q, sleeveFor);
+    const job = fitPpr(en.e) ? pprPortEnd(en, q, sleeveFor) : fitPortEnd(en, q, sleeveFor);
     if (job) add(job);
   }
   // --- 90° turns of a pipe: the elbow of the library instead of the bend (pipe property «turns», default the elbow)
-  for (const e of list) for (const job of fitTurns(e, sleeveFor, S_.get(e.id))) add(job);
+  for (const e of list)
+    for (const job of fitPpr(e) ? pprTurns(e, sleeveFor, S_.get(e.id)) : fitTurns(e, sleeveFor, S_.get(e.id))) add(job);
   // --- 90° bends of the pipe near the floor: the clip of the bend (only where no elbow stands)
-  for (const e of list) for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) add(job);
+  for (const e of list)
+    if (fitEligible(e)) for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) add(job);
   return S_;
 }
 /** A job of two pipe ends at one point: coupling, reducer or elbow. */
 function fitJoint(a, b, P, sleeveFor) {
+  if (fitPpr(a.e)) return pprJoint(a, b, P);
   const ang = (Math.acos(Math.max(-1, Math.min(1, fv.dot(a.dir, b.dir)))) * 180) / Math.PI;
   const straight = ang > 176,
     elbow = Math.abs(ang - 90) <= 4;
@@ -297,6 +354,23 @@ function fitTee3(grp, P, sleeveFor) {
         br = grp[k];
       if (fv.dot(r1.dir, r2.dir) > -Math.cos((4 * Math.PI) / 180)) continue;
       if (Math.abs(fv.dot(br.dir, r1.dir)) > 0.07) continue;
+      if (fitPpr(r1.e)) {
+        // PPR: the run has one diameter (a tee of the models has equal run sockets), the branch may be smaller
+        const pk = r1.d === r2.d ? pprPick('ptee', [r1.d, br.d, r2.d]) : null;
+        if (!pk) continue;
+        return fitTeeJob(
+          pk.m,
+          P,
+          r1,
+          r2,
+          br,
+          sleeveFor,
+          [r1, r2, br].map(x => ({ id: x.e.id, i: x.i, en: x })),
+          [],
+          undefined,
+          pk.k
+        );
+      }
       const pick = (x, y) => fitFind('tee', m => m.meta.d[0] === x.d && m.meta.d[2] === y.d && m.meta.d[1] === br.d);
       const swap = !pick(r1, r2);
       const [ra, rc] = swap ? [r2, r1] : [r1, r2];
@@ -316,19 +390,20 @@ function fitTee3(grp, P, sleeveFor) {
   return null;
 }
 /** The tee job for given ends (run a, run c, branch) and what to trim / cut. */
-function fitTeeJob(m, P, ra, rc, br, sleeveFor, trims, cuts, owner) {
-  const st = id => fitPipePort(m, id).stop;
+function fitTeeJob(m, P, ra, rc, br, sleeveFor, trims, cuts, owner, k) {
+  const st = id => fitStopK(m, id, k);
   const sl = [
     sleeveFor(ra.e, P, ra.dir, st('a')),
     sleeveFor(br.e, P, br.dir, st('b')),
     sleeveFor(rc.e, P, rc.dir, st('c'))
   ];
   if (sl.some(x => !x)) return null;
-  const xf = fitXf(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, ra.dir, br.dir);
+  const xf = fitXfK(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, ra.dir, br.dir, k);
   const stopOf = { [ra.e.id + ':' + ra.i]: st('a'), [rc.e.id + ':' + rc.i]: st('c'), [br.e.id + ':' + br.i]: st('b') };
   return {
     kind: 'tee',
     m,
+    k: k || 1,
     P,
     xf,
     sleeves: sl,
@@ -337,7 +412,7 @@ function fitTeeJob(m, P, ra, rc, br, sleeveFor, trims, cuts, owner) {
       .filter(t => t.en)
       .map(t => ({ id: t.id, i: t.i, t: stopOf[t.id + ':' + t.i] - fv.dot(fv.sub(t.en.p, P), t.en.dir) })),
     cuts,
-    rows: [fitRow(m), ...sl.map(s => fitRow(s.m))]
+    rows: [fitRow(m), ...sl.filter(s => s.m).map(s => fitRow(s.m))]
   };
 }
 /** A tee on the run of the pipe h where the pipe b ends (t — the tee of the network). */
@@ -354,8 +429,11 @@ function fitTeeRun(h, t, bEnd, sleeveFor) {
   const u = fvN([c.x - a.x, c.y - a.y, zs[t.i + 1] - zs[t.i]]);
   const bd = bEnd.dir;
   if (Math.abs(fv.dot(u, bd)) > 0.07) return null;
-  const m = fitFind('tee', x => x.meta.d[0] === h.d && x.meta.d[2] === h.d && x.meta.d[1] === bEnd.d);
-  if (!m) return null;
+  const pk = fitPpr(h)
+    ? pprPick('ptee', [h.d, bEnd.d, h.d])
+    : { m: fitFind('tee', x => x.meta.d[0] === h.d && x.meta.d[2] === h.d && x.meta.d[1] === bEnd.d), k: 1 };
+  if (!pk || !pk.m) return null;
+  const m = pk.m;
   const ra = { e: h, i: -1, d: h.d, dir: [-u[0], -u[1], -u[2]], p: P },
     rc = { e: h, i: -2, d: h.d, dir: u, p: P };
   const br = { e: bEnd.e, i: bEnd.i, d: bEnd.d, dir: bd, p: bEnd.p };
@@ -367,8 +445,9 @@ function fitTeeRun(h, t, bEnd, sleeveFor) {
     br,
     sleeveFor,
     [{ id: bEnd.e.id, i: bEnd.i, en: bEnd }],
-    [{ id: h.id, P, a: fitPipePort(m, 'a').stop, c: fitPipePort(m, 'c').stop }],
-    h.id
+    [{ id: h.id, P, a: fitStopK(m, 'a', pk.k), c: fitStopK(m, 'c', pk.k) }],
+    h.id,
+    pk.k
   );
   if (job) {
     job.owner = h.id;
@@ -600,8 +679,8 @@ export function fitNoElbowRec(e) {
 }
 /** The elbow job at the vertex i of the pipe (or null): the pipe turns there without a bend; checked against the current point q. */
 export function fitTurnJob(e, i, q) {
-  if (e.turns === 'bend' || !fitEligible(e)) return null;
-  if (e.turns === 'auto') {
+  if (!fitAny(e) || (e.turns === 'bend' && !fitPpr(e))) return null; // a PPR pipe cannot be bent: the turn property does not apply
+  if (e.turns === 'auto' && !fitPpr(e)) {
     const pl = bendPlan(e),
       pv = pl && pl.get(i);
     if (!pv || !pv.elbow) return null;
@@ -671,19 +750,30 @@ export function fitOwnedRows(e) {
 }
 /** Number of the jobs on the pipe and their loaded states: part of the 3D key of the pipe. */
 export function fitKey(e) {
-  if (!fitEligible(e)) return null;
+  if (!fitAny(e)) return null;
   const s = fitSites().get(e.id);
-  return s ? s.jobs.map(j => [j.m.id, fitReady(j), Math.round(j.P[0]), Math.round(j.P[1]), Math.round(j.P[2])]) : null;
+  const jk = fitPpr(e) ? pprJointPick(e) : null;
+  const jobs = s
+    ? s.jobs.map(j => [
+        j.m.id,
+        fitReady(j),
+        Math.round((j.k || 1) * 1000),
+        Math.round(j.P[0]),
+        Math.round(j.P[1]),
+        Math.round(j.P[2])
+      ])
+    : null;
+  return jk ? [jobs, jk.m.id, fitReady({ m: jk.m, sleeves: [] })] : jobs;
 }
 /** All models of the job are loaded (the request of loading is started for the missing ones). */
 export function fitReady(j) {
   let ok = true;
-  for (const id of [j.m.id, ...j.sleeves.map(s => s.m.id)]) if (!libModel(id)) ok = false;
+  for (const id of [j.m.id, ...j.sleeves.filter(s => s.m).map(s => s.m.id)]) if (!libModel(id)) ok = false;
   return ok;
 }
 /** Names of the models that a pipe of the site uses (for tests and the card). */
 function fitModelsOf(e) {
-  const s = fitEligible(e) && fitSites().get(e.id);
+  const s = fitAny(e) && fitSites().get(e.id);
   return s ? s.jobs.map(j => j.m.id) : [];
 }
 /** Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines. */
@@ -741,7 +831,7 @@ function fitJobPorts(j) {
         b = j.xf(p.p[0] + p.dir[0], p.p[1] + p.dir[1], p.p[2] + p.dir[2]);
       const D = fvN(fv.sub(b, a)),
         t = fv.dot(fv.sub(c, a), D);
-      return { id: p.id, Q: fvAdd(fvAdd(a, D, t), D, fitPipePort(j.m, p.id).stop), D };
+      return { id: p.id, Q: fvAdd(fvAdd(a, D, t), D, fitStopK(j.m, p.id, j.k)), D };
     });
 }
 /**
@@ -812,12 +902,14 @@ function fitAlignPaths(paths, jobs) {
  * Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when
  * the tee of the network is made by a model) }. Jobs whose files are not loaded are left out together with their trims.
  */
-export function fitPlan(e, pts) {
-  const none = { paths: [pts], put: () => {}, tee: () => false };
-  if (!fitEligible(e)) return none;
+export function fitPlan(e, pts, M) {
+  const none = { paths: [pts], put: () => {}, tee: () => false, joint: () => false };
+  if (!fitAny(e)) return none;
   const s = fitSites().get(e.id);
-  if (!s || !s.jobs.length) return none;
-  const jobs = s.jobs.filter(fitReady);
+  // PPR: the couplings at the joints of the stock lengths (4 m) of the run, from the modules of the pipe M
+  const stick = fitPpr(e) && M ? pprStickJobs(e, M) : [];
+  if ((!s || !s.jobs.length) && !stick.length) return none;
+  const jobs = [...(s ? s.jobs : []), ...stick].filter(fitReady);
   if (!jobs.length) return none;
   let t0 = 0,
     t1 = 0;
@@ -829,16 +921,19 @@ export function fitPlan(e, pts) {
   const paths = fitAlignPaths(fitCutPath(pts, t0, t1, cuts), jobs);
   return {
     paths,
+    joint: P => jobs.some(j => j.stick && j.owner === e.id && Math.hypot(...fv.sub(j.P, P)) < 1),
     tee: t =>
       jobs.some(
         j => j.kind === 'tee' && j.owner === e.id && j.cuts.some(c => dist({ x: c.P[0], y: c.P[1] }, t.p) < 25)
       ),
-    put(mb) {
+    put(mb, col) {
       for (const j of jobs) {
         if (j.owner !== e.id) continue;
-        if (j.kind !== 'wallown') libModelPut(mb, libModel(j.m.id), ['body'], j.xf);
+        if (j.kind !== 'wallown')
+          libModelPut(mb, j.m.meta.mat === 'ppr' ? pprPaint(libModel(j.m.id), col) : libModel(j.m.id), ['body'], j.xf);
         const jp = fitJobPorts(j);
         for (const sl of j.sleeves) {
+          if (!sl.m) continue;
           const m = libModel(sl.m.id);
           // the sleeve stands on the axis of the port (the pipe is brought onto it), not on the line of the drawn pipe
           const q = jp
@@ -939,4 +1034,175 @@ export function fitFixKey(e) {
   if (e.kind !== 'floorout') return 0;
   const c = e.cfg || {};
   return fitFloorKey(+c.dw || 16, c.top || 'f');
+}
+
+/* ---------- PPR pipes: elbows, tees, couplings, reducers, the threaded elbow of the models of the owner's pack ---------- */
+/** The model with the PPR parts painted in the colour col (the brass parts keep their own): the tag «PPR» of the materials in model.json. */
+function pprPaint(m, col) {
+  return col
+    ? { ...m, parts: { ...m.parts, body: (m.parts.body || []).map(c => (c.tag === 'PPR' ? { ...c, col } : c)) } }
+    : m;
+}
+/** A job of the PPR models: the scaled map, stops and trims of the ends (t — what is cut off the pipe end so that it stands at the stop). */
+function pprJob(kind, pk, P, xf, ends, extra) {
+  return { kind, m: pk.m, k: pk.k, P, xf, sleeves: [], rows: [], cuts: [], ...extra, trims: ends };
+}
+/**
+ * A job of two PPR pipe ends at one point: a coupling (equal diameters), a reducer (the nearest model, scaled), an elbow 90° or 45°
+ * (the angle between the pipes 90° or 135°, equal diameters). Other angles and different diameters at an angle have no model.
+ */
+function pprJoint(a, b, P) {
+  const ang = (Math.acos(Math.max(-1, Math.min(1, fv.dot(a.dir, b.dir)))) * 180) / Math.PI;
+  const straight = ang > 176,
+    e90 = Math.abs(ang - 90) <= 4,
+    e45 = Math.abs(ang - 135) <= 4;
+  if (!straight && !e90 && !e45) return null;
+  let pk,
+    pa = a,
+    pb = b;
+  if (straight) {
+    if (a.d === b.d) pk = pprPick('pcoupling', [a.d, b.d]);
+    else {
+      [pa, pb] = a.d > b.d ? [a, b] : [b, a];
+      pk = pprPick('preducer', [pa.d, pb.d]);
+    }
+  } else if (a.d === b.d) pk = pprPick(e90 ? 'pelbow' : 'pelbow45', [a.d, b.d]);
+  if (!pk) return null;
+  const m = pk.m,
+    da = fitPort(m, 'a').dir,
+    db = fitPort(m, 'b').dir;
+  const xf = straight
+    ? fitXfK(P, m.meta.c, da, fitSideM(da), pa.dir, fitSide(pa.dir), pk.k)
+    : fitXfK(P, m.meta.c, da, db, pa.dir, pb.dir, pk.k);
+  const ends = [pa, pb].map((x, i) => ({
+    id: x.e.id,
+    i: x.i,
+    t: fitStopK(m, ['a', 'b'][i], pk.k) - fv.dot(fv.sub(x.p, P), x.dir)
+  }));
+  return pprJob(straight ? 'joint' : 'elbow', pk, P, xf, ends, { cuts: [] });
+}
+/** The coupling model for the joints of the stock lengths of a PPR pipe: { m, k } or null. */
+function pprJointPick(e) {
+  return pprPick('pcoupling', [e.d, e.d]);
+}
+/** The couplings at the joints of the stock lengths (every 4 m of a run) of a PPR pipe: jobs that cut the pipe at the point (cuts), drawn by the pipe itself. */
+function pprStickJobs(e, M) {
+  const pk = pprJointPick(e),
+    out = [];
+  if (!pk) return out;
+  const m = pk.m,
+    st = fitStopK(m, 'a', pk.k),
+    da = fitPort(m, 'a').dir;
+  for (const run of M.runs)
+    for (const j of run.joints || []) {
+      const P = fvAdd(run.a3, run.u3, j),
+        w = [-run.u3[0], -run.u3[1], -run.u3[2]];
+      out.push(
+        pprJob('joint', pk, P, fitXfK(P, m.meta.c, da, fitSideM(da), w, fitSide(w), pk.k), [], {
+          owner: e.id,
+          stick: true,
+          cuts: [{ id: e.id, P, a: st, c: st }]
+        })
+      );
+    }
+  return out;
+}
+/**
+ * A PPR pipe end at a fixture port (water): the elbow with the inner thread ½″ when the pipe comes at 90° to the direction of the port (the same
+ * test as fitPortStub; the thread looks at the fixture), the wall outlet (water outlet) at a port on a wall; the pipe is cut at the stop of the socket.
+ */
+function pprPortEnd(en, q, sleeveFor) {
+  if (pkind(en.e) !== 'water') return null;
+  const f = q.fix;
+  if (!f) return null;
+  const K = FIXK[f.kind] || {};
+  if (f.kind === 'manifold' || K.fitOwn || K.src) return null;
+  const qd = q.dir ? fitPortDir(f, q.dir) : null;
+  if (qd) {
+    if (Math.abs(fv.dot(en.dir, qd)) > 0.2) return null;
+    const onWall = pwRuns(en.e).some(r => r.i === en.i);
+    const pk = (!onWall && pprPick('pelbowf', [en.d])) || pprPick('pwalle', [en.d]);
+    if (!pk) return null;
+    const m = pk.m,
+      P = fitInWallEnd(en),
+      toFix = [-qd[0], -qd[1], -qd[2]];
+    return pprJob('thrd', pk, P, fitXfK(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, toFix, pk.k), [
+      { id: en.e.id, i: en.i, t: fitStopK(m, 'a', pk.k) }
+    ]);
+  }
+  if (!f.host) return null;
+  const w = byId(f.host);
+  if (!w || !w.th || !w.a) return null;
+  const wi = wallInfo(w),
+    P0 = en.p;
+  const off = dot(sub({ x: P0[0], y: P0[1] }, w.a), wi.n);
+  const run = pwRuns(en.e).find(x => x.i === en.i && x.inWall);
+  const Pw = run
+    ? [P0[0] + run.host.n.x * (run.ax + run.host.off), P0[1] + run.host.n.y * (run.ax + run.host.off), P0[2]]
+    : P0;
+  if (Math.abs(off) < w.th / 2 - 5 || Math.abs(off) > w.th / 2 + 40) return null;
+  const room = [wi.n.x * Math.sign(off), wi.n.y * Math.sign(off), 0];
+  if (Math.abs(fv.dot(en.dir, room)) > 0.2) return null;
+  const pk = pprPick('pwalle', [en.d]);
+  if (!pk) return null;
+  const m = pk.m;
+  return pprJob('wall', pk, Pw, fitXfK(Pw, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, room, pk.k), [
+    { id: en.e.id, i: en.i, t: fitStopK(m, 'a', pk.k) }
+  ]);
+}
+/**
+ * The elbows at the turns of a PPR pipe: 90° (pelbow) and 45° (pelbow45), any plane; the pipe is cut at the stops (a cut of the path at the corner).
+ * A PPR pipe is not bent: the turn property does not apply, a turn of another angle or without room for the stops stays without a model. Jobs carry turnI.
+ */
+function pprTurns(e, sleeveFor, site0) {
+  const out = [];
+  const zs = pipeZ(e),
+    n = e.pts.length;
+  const Q = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
+  const used = new Array(n).fill(0);
+  if (site0)
+    [0, 1].forEach(k => {
+      const j = site0.endJob[k];
+      const t = j && j.trims.find(x => x.id === e.id && (x.i === 0) === (k === 0));
+      if (t) used[k === 0 ? 0 : n - 2] += Math.max(0, t.t);
+    });
+  for (let i = 1; i < n - 1; i++) {
+    const du = fv.sub(Q[i - 1], Q[i]),
+      dv = fv.sub(Q[i + 1], Q[i]);
+    const l1 = Math.hypot(...du),
+      l2 = Math.hypot(...dv);
+    if (l1 < 1 || l2 < 1) continue;
+    const u = fvN(du),
+      v = fvN(dv),
+      c = fv.dot(u, v);
+    const kind = Math.abs(c) <= 0.07 ? 'pelbow' : Math.abs(c + Math.SQRT1_2) <= 0.07 ? 'pelbow45' : null;
+    if (!kind) continue;
+    const pk = pprPick(kind, [e.d, e.d]);
+    if (!pk) continue;
+    const ia = fitStopK(pk.m, 'a', pk.k),
+      ib = fitStopK(pk.m, 'b', pk.k);
+    if (used[i - 1] + ia > l1 - 5 || used[i] + ib > l2 - 5) continue;
+    used[i - 1] += ia;
+    used[i] += ib;
+    out.push({
+      ...pprJob(
+        'elbow',
+        pk,
+        Q[i],
+        fitXfK(Q[i], pk.m.meta.c, fitPort(pk.m, 'a').dir, fitPort(pk.m, 'b').dir, u, v, pk.k),
+        []
+      ),
+      owner: e.id,
+      turnI: i,
+      cuts: [{ id: e.id, P: Q[i], a: ia, c: ib }]
+    });
+  }
+  return out;
+}
+/** The job of a PPR model at the end i of the pipe whose models are loaded (or null): the pipe does not draw its own thread elbow there. */
+export function fitPprEnd(e, i) {
+  if (!fitPpr(e)) return null;
+  const s = fitSites().get(e.id),
+    j = s && s.endJob[i === 0 ? 0 : 1];
+  return j && fitReady(j) ? j : null;
 }

@@ -1,0 +1,30 @@
+{
+  "id": "carezza-free",
+  "section": "plumbing",
+  "type": "bath",
+  "brand": "—",
+  "series": "Free",
+  "art": "уточнить",
+  "name": "Ванна Vasca Free Carezza, отдельностоящая 1800×850×520",
+  "default": false,
+  "source": "customer OBJ (Vasca Free Carezza), mm, Z up; the length of the bath is along Y of the file (1800), the width along X (850); the floor Z = 0, the rim Z = 520; the drain at (425, 900) of the file; the water plane of the file (material mat1, Z 470) is dropped; turned so that the length is along X of the item and the middle of the bath is (0, 0)",
+  "units": "mm",
+  "axes": ["-y", "x", "z"],
+  "origin": [425, 900, 0],
+  "materials": {
+    "mat0": { "tag": "Ванна Vasca Free Carezza", "col": "#f4f5f6" },
+    "mat1": { "tag": "Вода (не строится)" }
+  },
+  "parts": [
+    { "id": "water", "drop": true, "note": "The plane of the water that came with the model: material mat1, Z 470.", "select": { "mat": "mat1" } }
+  ],
+  "meta": {
+    "kind": "bath",
+    "w": 1800,
+    "d": 850,
+    "h": 520,
+    "drainX": 0,
+    "drainY": 0
+  },
+  "ports": []
+}

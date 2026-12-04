@@ -1,0 +1,63 @@
+{
+  "id": "viega-vario-70-leg",
+  "section": "plumbing",
+  "type": "vleg",
+  "brand": "Viega",
+  "series": "Advantix Vario",
+  "art": "уточнить",
+  "name": "Опора трапа Viega Advantix Vario (одна ножка)",
+  "default": true,
+  "source": "owner model «Advantix Vario 70» (SketchUp), mm, Z up; one of the four legs; origin: the axis of the leg on the foot (z = 0); cut at z = 35 (the rods), the upper part rides with the body; simplified by tools/gen-siphons.js",
+  "units": "mm",
+  "axes": [
+    "x",
+    "-y",
+    "z"
+  ],
+  "origin": [
+    64.15,
+    1081.2,
+    0
+  ],
+  "meta": {
+    "cutZ": 35,
+    "top": 137.8,
+    "rods": [
+      {
+        "y": -42,
+        "r": 3.5
+      },
+      {
+        "y": 42,
+        "r": 3.5
+      }
+    ]
+  },
+  "ports": [],
+  "parts": [
+    {
+      "id": "foot",
+      "tag": "Опора Viega Vario: стопа",
+      "select": {
+        "mat": "foot"
+      }
+    },
+    {
+      "id": "up",
+      "tag": "Опора Viega Vario: зажим",
+      "select": {
+        "mat": "up"
+      }
+    }
+  ],
+  "materials": {
+    "foot": {
+      "tag": "Опора Viega Vario: стопа",
+      "col": "#4a4f55"
+    },
+    "up": {
+      "tag": "Опора Viega Vario: зажим",
+      "col": "#4a4f55"
+    }
+  }
+}

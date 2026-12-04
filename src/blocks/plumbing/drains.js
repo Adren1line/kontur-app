@@ -24,6 +24,7 @@ import {
   tdSet,
   tdSpec
 } from './drain-tece.js';
+import { vdBuild, vdInfo, vdIs, vdKey, vdStack } from './drain-vario.js';
 import { FIXK } from './fixtures.js';
 import { insTh } from './pipe-network.js';
 import { pipeZ, pkind } from './pipes.js';
@@ -264,12 +265,22 @@ FIXK.fdrain = {
       }
     ];
   },
-  k3: e => (tdIs(e.cfg) ? [drainZ(e), tdKey(e.cfg), drainPlate(e)] : drainZ(e)),
+  k3: e =>
+    tdIs(e.cfg)
+      ? [drainZ(e), tdKey(e.cfg), drainPlate(e)]
+      : vdIs(e.cfg)
+        ? [drainZ(e), vdKey(), drainPlate(e)]
+        : drainZ(e),
   build(mb, e) {
     let c = e.cfg,
       H = drainH(e);
     const z = drainZ(e),
       y = drainY(e);
+    if (vdIs(c)) {
+      // the Viega Advantix Vario from the models of the manufacturer (drain-vario.js): no stand-in graphics
+      vdBuild(mb, c.L, y, z, drainPlate(e));
+      return;
+    }
     if (tdIs(c)) {
       const S = tdSet(c);
       if (tdBuild(mb, c, y, z)) {
@@ -426,6 +437,15 @@ FIXK.fdrain = {
         ]
       ],
       ['Монтажная высота', `${H} мм от плиты до решётки`, 'r'],
+      ...(vdIs(c) && vdInfo()
+        ? [
+            [
+              'Набор по модели Viega',
+              `${vdStack()} мм от стопы опор до верха профиля (в программе заложено ${H} мм)`,
+              'r'
+            ]
+          ]
+        : []),
       ['Пропускная способность', M.q, 'r'],
       ['Гидрозатвор', typeof M.seal === 'number' ? M.seal + ' мм' : String(M.seal || '50 мм'), 'r'],
       ['Отметка решётки', lvMark(drainZ(e)) + ' (всегда по верху покрытия)', 'r'],

@@ -31,6 +31,7 @@ import {
   fitOwnedRows,
   fitPlan,
   fitPortStub,
+  fitPprEnd,
   fitReady,
   fitStubKey,
   fitTurnJob
@@ -378,7 +379,9 @@ export function pipeModules(e) {
         bad: dc.err > (sew || f90 || vi ? 3 : 1.5),
         f90,
         ok90,
-        occ: z
+        occ: z,
+        // PPR: an elbow of the models stands here (pipe-fit.js): the corner of the path stays sharp, the model is drawn
+        ...(lib.t === 'weld' && fitTurnJob(e, i, Q[i]) ? { elbow: fitTurnJob(e, i, Q[i]) } : {})
       });
     }
   }
@@ -783,6 +786,8 @@ function pipePath3Base(e, M, zs) {
     raw,
     (i, deg, l1, l2) => {
       const v = VV.get(i);
+      // PPR: the elbow of the models (loaded) takes the corner, otherwise the old clearance
+      if (v && v.elbow && !v.flex) return fitReady(v.elbow) ? 0 : v.occ;
       // the elbow model is not loaded yet: the pipe keeps its bend
       if (v && v.elbow && !fitReady(v.elbow))
         return Math.min(v.R * Math.tan((deg * Math.PI) / 360), l1 * 0.5, l2 * 0.5);
@@ -928,14 +933,14 @@ XT.pipe = {
     const PP = pipePath3(e, M, zs),
       flex = M.lib.t === 'flex';
     // TECE fittings of the library replace the procedural ones where the files are loaded (pipe-fit.js)
-    const FP = fitPlan(e, PP.pts);
+    const FP = fitPlan(e, PP.pts, M);
     mb.tag(`Труба Ø${e.d} (${M.lib.n})`);
     const PATHS = sfitCutPaths(e, FP.paths);
     for (const path of PATHS) mb.sweep(path, r, col, 14);
     // a PPR elbow with the thread where the pipe comes to a port at 90° (no TECE model for it)
     for (const i of [0, 1]) {
       const st = fitPortStub(e, i);
-      if (!st) continue;
+      if (!st || fitPprEnd(e, i)) continue; // the model of the threaded elbow stands there (pipe-fit.js), the parametric one is only the fallback
       const T = st.toFix,
         P0 = st.P;
       mb.tag(`Угольник PPR Ø${e.d} × ${st.thr === '3/4' ? '¾' : '½'}″`);
@@ -956,6 +961,7 @@ XT.pipe = {
       if (M.lib.t === 'weld' && run.joints.length) {
         mb.tag('Муфты');
         for (const j of run.joints) {
+          if (FP.joint(V3m(A, u, j))) continue; // the coupling of the models (pipe-fit.js)
           const a0 = Math.max(0, j - e.d),
             a1 = Math.min(run.L, j + e.d);
           mb.tube(V3m(A, u, a0), V3m(A, u, a1), r + 3, fcol, 18);
@@ -969,7 +975,7 @@ XT.pipe = {
     if (!flex)
       for (const b of PP.bends) {
         const seg = PP.pts.slice(b.a, b.b + 1);
-        if (seg.length < 2) continue;
+        if (seg.length < 2 || (b.v && b.v.elbow && fitReady(b.v.elbow))) continue;
         const p0 = seg[0],
           p1 = seg[1],
           q0 = seg[seg.length - 1],
@@ -1022,7 +1028,7 @@ XT.pipe = {
       }
     }
     drawModuleClips(mb, e);
-    FP.put(mb);
+    FP.put(mb, fcol);
     sfitDraw3(e, mb, sfitCols(e).fit);
     if (sew) sfitDrawAsv(e, mb);
     for (const t of pipeTeesOf(e)) {

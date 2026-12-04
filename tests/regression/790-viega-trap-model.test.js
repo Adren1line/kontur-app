@@ -114,7 +114,8 @@
       mbw2 = MB();
     FIXK.washer.build(mbw2, wm);
     for (const m of mbw2.meshes()) hb2.add(m.tag);
-    ok(hb2.has('Сифон для стиральной машины') && hb2.has('U-крюк на сифоне'), 'without the trap the machine has its own trap and the hook');
+    // since 2026-12-05 the siphon of the machine is the model Alca APS6 (test 810): the old box and the U-hook are gone, the hose is pushed on the barb of its elbow
+    ok(!hb2.has('Сифон для стиральной машины') && !hb2.has('U-крюк на сифоне') && hb2.has('Шланг сливной (гофра)'), 'without the Viega trap: no old box and hook, the hose stays');
     // --- 6. the spec and the other models are not changed
     const vt2 = fix('vtrap', 3000, {});
     ok(JSON.stringify(FIXK.vtrap.spec(vt2)) === JSON.stringify([['vt636364', 'Viega сифон встраиваемый для стиральной / посудомоечной машины, арт. 636364', 1, 'шт']]), 'spec');

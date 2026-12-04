@@ -8,6 +8,7 @@ import { ringAt, ringScale, sanLoft, sanStrip, seRing } from '../../core/loft.js
 import { roundPath } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
 import { CUTK, addRH, hatchesNear, rectSub, wallInfo } from '../building/index.js';
+import { libModel, libModelInfo, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import {
   FACE_BLOCKERS,
   FINM,
@@ -46,7 +47,9 @@ const BATHSH = {
   asymL: { n: 'асимметричная угловая, левая', built: true, size: [1600, 1000] },
   asymR: { n: 'асимметричная угловая, правая', built: true, size: [1600, 1000] },
   slipper: { n: 'с поднятым изголовьем (slipper)', free: true, size: [1700, 780] },
-  claw: { n: 'классическая на ножках-лапах', free: true, size: [1700, 760] }
+  claw: { n: 'классическая на ножках-лапах', free: true, size: [1700, 760] },
+  // the library model (models/src/plumbing/bath): length × width × height of the model; the plan outline is the oval one
+  carezza: { n: 'Vasca Free Carezza (овальная)', free: true, size: [1800, 850], h: 520, lib: 'carezza-free' }
 };
 const BN = 72; // ring resolution
 /** Closed 2D polyline resampled to n points evenly by length, starting at the first point. */
@@ -111,7 +114,7 @@ function bathOutline(c, inset, inner) {
     free = c.type === 'free';
   const sh = c.shape || 'rect';
   const se = (n, ax = w / 2 - i, ay = d / 2 - i) => seRing(0, d / 2, ax, ay, n, n, 0, BN).map(p => [p[0], p[1]]);
-  if (sh === 'oval') return free || inner ? se(free ? (inner ? 2.3 : 2.4) : 2.2) : se(8);
+  if (sh === 'oval' || sh === 'carezza') return free || inner ? se(free ? (inner ? 2.3 : 2.4) : 2.2) : se(8);
   if (sh === 'slipper' || sh === 'claw') return se(inner ? 2.2 : 2.3);
   if (sh === 'corner') {
     // quarter circle: straight sides along both walls, the front is an arc around (s, s) from the wall corner
@@ -261,18 +264,60 @@ function bathShell(mb, c, col, free) {
     ];
     sanLoft(mb, shell, col, false, true);
   }
-  mb.tag('Слив-перелив');
   const D = bathDrain(c);
-  mb.cyl(D.x, D.y, h - dep - 1, h - dep + 1.5, 30, '#c7ccd2', 24);
-  if (!free) mb.cyl(D.ox, D.oy, h - 110, h - 80, 28, '#c7ccd2', 20, 1);
+  if (free) {
+    // a free-standing bath has a floor outlet of its own (not the kit for built-in baths): only the plate of the drain
+    mb.tag('Слив-перелив');
+    mb.cyl(D.x, D.y, h - dep - 1, h - dep + 1.5, 30, '#c7ccd2', 24);
+  } else bathSiphonPut(mb, D, h - dep, h - 95);
   mb.smooth(false);
   return { dep, bx };
+}
+/**
+ * Puts the library model of the freestanding bath Vasca Free Carezza in place of the generated bowl, stretched to the length, width and
+ * height of the item (the middle of the bath is (0, d / 2), the floor z = 0); nothing is drawn until the model is loaded. Returns { dep }
+ * as bathShell does (the depth of the bowl is unused for a freestanding bath).
+ */
+function bathCarezza(mb, c) {
+  const rec = libModelInfo(BATHSH.carezza.lib),
+    m = rec ? libModel(rec.id) : null;
+  if (m) {
+    const b = rec.bbox,
+      sx = c.w / (b[3] - b[0]),
+      sy = c.d / (b[4] - b[1]),
+      sz = c.h / (b[5] - b[2]);
+    libModelPut(mb, m, ['body'], (x, y, z) => [x * sx, c.d / 2 + y * sy, z * sz]);
+  }
+  return { dep: 0, bx: 0 };
+}
+/** The record of the siphon kit of the bath (library type bsif: Viega Multiplex) or null. */
+const bathSiphonRec = () => libModelsOf('plumbing', 'bsif')[0] || null;
+/**
+ * The drain and overflow kit of a built-in bath from the model of the manufacturer: the siphon with the strainer under the drain D (the top of the strainer at the bowl bottom zb, the outlet
+ * elbow towards the middle of the bath) and the cover of the overflow on the wall of the bowl at (D.ox, D.oy, zo), its face to the inside of the bath. The model is a rigid kit: its overflow
+ * is 353 mm from the drain and 532 mm over it (meta.overflow), the bath of the program has them closer, so the tube of the model between the siphon and the cover is not drawn. Nothing is drawn until the model is loaded.
+ */
+function bathSiphonPut(mb, D, zb, zo) {
+  const r = bathSiphonRec(),
+    M = r && libModel(r.id);
+  if (!M) return;
+  const sx = D.x < 0 ? 1 : -1; // towards the middle of the bath along x
+  libModelPut(mb, M, ['sif'], (px, py, pz) => [D.x + sx * px, D.y + py, zb + 1.5 + pz], sx < 0);
+  const hd = r.meta.head,
+    xf = r.bbox[0]; // the face of the cover: the least x of the model
+  const sw = D.ox < 0 ? 1 : -1; // the inside of the bath at the overflow
+  libModelPut(mb, M, ['head'], (px, py, pz) => [D.ox - sw * (px - xf), D.oy + py - hd.y, zo + pz - hd.z], sw > 0);
 }
 /** Drain and overflow positions (local). */
 function bathDrain(c) {
   const w = c.w,
     d = c.d,
     free = c.type === 'free';
+  if (c.shape === 'carezza') {
+    // the drain of the model: the middle of the bowl (the record of the model gives the offset)
+    const M = (libModelInfo(BATHSH.carezza.lib) || {}).meta || {};
+    return { x: M.drainX || 0, y: d / 2 + (M.drainY || 0), ox: -w / 2 + 63, oy: d / 2 };
+  }
   if (c.shape === 'corner') {
     const W = Math.min(w, d);
     return { x: -w / 2 + W * 0.42, y: W * 0.42, ox: -w / 2 + W * 0.25, oy: W * 0.25 };
@@ -310,7 +355,7 @@ function bathBuild(mb, e) {
     h = c.h,
     free = c.type === 'free';
   const col = (BATHM[c.mat] || BATHM.acryl).col;
-  const R = bathShell(mb, c, col, free);
+  const R = c.shape === 'carezza' ? bathCarezza(mb, c) : bathShell(mb, c, col, free);
   if (!free) {
     if (c.inst === 'legs' || c.inst === 'screen' || c.inst === 'gkl') {
       mb.tag('Ножки / каркас');
@@ -352,7 +397,7 @@ function bathBuild(mb, e) {
       mb.tag('Плитка по борту');
       mb.box(-w / 2 - 10, d - 10, h - 38, w / 2 + 10, d + 12, h - 30, tc);
     }
-  } else {
+  } else if (c.shape !== 'carezza') {
     mb.tag('Сифон с напольным выпуском');
     mb.cyl(-w / 2 + w * 0.32, d / 2, -40, 10, 24, '#c7ccd2', 18);
   }
@@ -738,8 +783,10 @@ FIXK.bath = {
   },
   // the seal follows the walls the rim meets; the hatches cut the screen finish
   k3: e => [
+    libModelReady(BATHSH.carezza.lib),
     bathWallContacts(e).map(C => [Math.round(C.a.x), Math.round(C.a.y), Math.round(C.b.x), Math.round(C.b.y)]),
-    hatchesNear(e).map(h => [h.lx, h.w, h.h, h.z])
+    hatchesNear(e).map(h => [h.lx, h.w, h.h, h.z]),
+    libModelReady((bathSiphonRec() || {}).id)
   ],
   build(mb, e) {
     bathMigrate(e);
@@ -1086,6 +1133,7 @@ function bathMigrate(e) {
   if (c.sh0 !== c.shape) {
     const sz = (BATHSH[c.shape] || {}).size;
     if (sz && c.sh0 != null) [c.w, c.d] = sz;
+    if (c.sh0 != null && (BATHSH[c.shape] || {}).h) c.h = BATHSH[c.shape].h;
     if (!sz && c.sh0 != null && BATHSH[c.sh0] && BATHSH[c.sh0].size) [c.w, c.d] = [1700, c.type === 'free' ? 800 : 750];
     c.sh0 = c.shape;
   }

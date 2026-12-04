@@ -12,7 +12,7 @@ import { MB } from '../../core/mesh.js';
 import { angleId, profileId, profileReady, profileRowPut } from '../../core/profile.js';
 import { slabCut } from '../../core/solids.js';
 import { NV, XT } from '../../core/xt.js';
-import { libModelReady, skinPut } from '../catalog/index.js';
+import { libModel, libModelDef, libModelPut, libModelReady, skinPut } from '../catalog/index.js';
 import { placeOnWall } from '../commands/index.js';
 import { LP, xfLocal } from '../routing/index.js';
 import { cR, esc, xGroups } from '../uikit/index.js';
@@ -27,6 +27,7 @@ import {
   PCHR,
   PDARK,
   angleValve,
+  basinSiphonId,
   bottleTrap,
   deckMixer,
   gofra,
@@ -38,6 +39,17 @@ import {
 } from './plumb-parts.js';
 import { floorOf, instGeo, instOf, panOf } from './sanitary-lib.js';
 
+/** Back edge of the kitchen sink from the wall (mm): the flange of the sink model starts here. */
+const KS_Y0 = 60;
+/** The axis of the kitchen mixer lies this far behind the back edge of the sink flange (mm). */
+const KS_MIX = 30;
+/** The database record of the kitchen sink (type 'ksink'), or null. */
+const ksRec = () => libModelDef('plumbing', 'ksink');
+/** Footprint { w, d } of the kitchen sink (mm): the flange of the library model, the settings of the item only while the record is missing. */
+function ksSize(e) {
+  const r = ksRec();
+  return r && r.meta ? { w: r.meta.w, d: r.meta.d } : { w: (e && e.cfg.w) || 540, d: (e && e.cfg.d) || 440 };
+}
 /* ---------- plumbing fixtures with connection ports ---------- */
 export const CER = '#f3f4f6',
   CHR = '#c7ccd2',
@@ -201,6 +213,10 @@ export const FIXK = {
       },
       { ell: [0, e.cfg.d * 0.55, e.cfg.w * 0.36, e.cfg.d * 0.33] }
     ],
+    k3: e => {
+      const ty = e.cfg.type;
+      return libModelReady(basinSiphonId(ty === 'cab' ? 'closed' : 'open'));
+    },
     build(mb, e) {
       const c = e.cfg,
         w = c.w,
@@ -340,12 +356,12 @@ export const FIXK = {
       }
       if (!c.mixModel || !FIXK.sink.mixHook || !FIXK.sink.mixHook(mb, e)) {
         if (c.mixer === 'deck') {
-          deckMixer(mb, 0, ty === 'top' ? 40 : 52, h, 'basin', PCHR, ty === 'top' ? 300 : 160);
+          deckMixer(mb, 0, ty === 'top' ? 40 : 52, h, PCHR, ty === 'top' ? 300 : 160);
           for (const sx of [-1, 1])
             angleValve(mb, sx * 60, 550, sx * 8, ty === 'top' ? 40 : 52, h - (ty === 'top' ? 30 : 16), sx);
         } else wallMixer(mb, 0, h + 200);
       }
-      bottleTrap(mb, 0, by, ty === 'top' ? h - 30 : h - 138, 450);
+      bottleTrap(mb, 0, by, ty === 'top' ? h - 30 : h - 138, 450, ty === 'cab' ? 'closed' : 'open');
       mb.smooth(false);
     },
     panel: e => [
@@ -387,78 +403,44 @@ export const FIXK = {
   ksink: {
     n: 'Мойка кухонная',
     cat: 3,
-    cfg: () => ({ w: 780, d: 500, h: 870 }),
+    cfg: () => ({ w: ksSize().w, d: ksSize().d, h: 870 }),
     ports: e => [
       { s: 'hvs', d: 16, x: -80, y: 0, z: 450, n: 'ХВС' },
       { s: 'gvs', d: 16, x: 80, y: 0, z: 450, n: 'ГВС' },
       { s: 'k', d: 50, x: 0, y: 0, z: 350, n: 'канализация Ø50' }
     ],
-    plan: e => [
-      {
-        poly: [
-          [-e.cfg.w / 2, 60],
-          [e.cfg.w / 2, 60],
-          [e.cfg.w / 2, e.cfg.d + 60],
-          [-e.cfg.w / 2, e.cfg.d + 60]
-        ]
-      }
-    ],
+    plan: e => {
+      const { w, d } = ksSize(e);
+      return [
+        {
+          poly: [
+            [-w / 2, KS_Y0],
+            [w / 2, KS_Y0],
+            [w / 2, d + KS_Y0],
+            [-w / 2, d + KS_Y0]
+          ]
+        }
+      ];
+    },
+    k3: e => [libModelReady((ksRec() || {}).id), libModelReady((libModelDef('plumbing', 'kmix') || {}).id)],
     build(mb, e) {
-      const c = e.cfg,
-        w = c.w,
-        d = c.d,
-        h = c.h,
-        y0 = 60,
-        cy = y0 + d / 2 + 12,
-        A = w / 2 - 50,
-        B = d / 2 - 58,
-        st = '#c3c8ce';
+      const h = e.cfg.h,
+        y0 = KS_Y0,
+        rec = ksRec(),
+        top = h + 1.5, // the flange of the sink lies 1.5 mm over the worktop
+        dy = rec && rec.meta ? rec.meta.drainY : 200, // the drain of the model, from the back edge
+        cy = y0 + dy,
+        sm = rec ? libModel(rec.id) : null,
+        mm = libModelDef('plumbing', 'kmix'),
+        mx = mm ? libModel(mm.id) : null,
+        my = y0 - KS_MIX; // the axis of the mixer stands behind the back edge of the flange
       mb.smooth(true);
-      mb.tag('Мойка');
-      const ring = (aa, bb, z, n) => seRing(0, cy, aa, bb, n || 10, n || 10, z, 64);
-      const outer = seRing(0, y0 + d / 2, w / 2, d / 2, 12, 12, 0, 64).map(p => [p[0], p[1]]);
-      slabCut(mb, outer, [ring(A, B, 0).map(p => [p[0], p[1]])], h, h + 1.5, st);
-      sanLoft(
-        mb,
-        [ring(A, B, h), ring(A, B, h - 185), ring(A - 10, B - 10, h - 198), ring(A - 30, B - 30, h - 200)],
-        st,
-        false,
-        false
-      );
-      sanLoft(mb, [ring(A - 30, B - 30, h - 200), ring(46, 46, h - 200, 2)], st, false, false);
-      mb.tag('Корзинчатый вентиль');
-      plathe(
-        mb,
-        [
-          [46, h - 200],
-          [44, h - 202],
-          [36, h - 214],
-          [0.1, h - 214]
-        ],
-        0,
-        cy,
-        '#aeb3b8',
-        40
-      );
-      mb.lod('n');
-      for (const [dx, dy] of [
-        [1, 0],
-        [0, 1]
-      ])
-        mb.box(
-          -dx * 34 - dy * 2,
-          cy - dy * 34 - dx * 2,
-          h - 213,
-          dx * 34 + dy * 2,
-          cy + dy * 34 + dx * 2,
-          h - 211,
-          '#7d8388'
-        );
-      mb.lod('');
-      deckMixer(mb, 0, y0 + 28, h + 1.5, 'kitchen');
-      for (const sx of [-1, 1]) angleValve(mb, sx * 80, 450, sx * 8, y0 + 28, h - 10, sx);
+      // the sink and the mixer are manufacturer models (Omoikiri): nothing is drawn until they are loaded
+      if (sm) libModelPut(mb, sm, ['body'], (x, y, z) => [x, y0 + y, top + z]);
+      if (mx) libModelPut(mb, mx, ['body'], (x, y, z) => [x, my + y, top + z]);
+      for (const sx of [-1, 1]) angleValve(mb, sx * 80, 450, sx * 8, my, h - 10, sx);
       mb.tag('Сифон');
-      const zt = h - 214;
+      const zt = top - (rec && rec.meta ? rec.meta.depth : 200) - 12; // under the bottom of the bowl
       mb.tube([0, cy, zt], [0, cy, zt - 90], 20, '#e9ebee', 24);
       plathe(
         mb,
@@ -490,13 +472,9 @@ export const FIXK = {
       );
       mb.smooth(false);
     },
-    panel: e => [
-      ['Ширина', 'cfg.w', 'n'],
-      ['Глубина', 'cfg.d', 'n'],
-      ['Высота столешницы', 'cfg.h', 'n']
-    ],
+    panel: e => [['Высота столешницы', 'cfg.h', 'n']],
     spec: e => [
-      ['ks' + e.cfg.w, `Мойка кухонная ${e.cfg.w} мм`],
+      ['ks' + ksSize(e).w, `Мойка кухонная ${ksSize(e).w} мм`],
       ['kmx', 'Смеситель кухонный'],
       ['ksf', 'Сифон для мойки']
     ]

@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.130 — модели вместо процедурной графики
+
+- `plumbing/pipe-fit.js` (`pprPick`, виды `pelbow`, `ptee`, `pcoupling`, `preducer`…), `tools/ppr-fit-gen.js`; `plumbing/drain-vario.js`; сифоны `bottleTrap`, `bathSiphonPut`, `wmSiphonOrigin`, `tools/gen-siphons.js`; `plumbing/mixers-models.js`, `BATHSH.carezza`, мойка `omoikiri-ksink`. Тесты 232, 233, 810–813.
+
 ## v59.129 — арматура коллекторного узла
 
 - `plumbing/manifold-arm.js`, тип моделей `plumbing/mfarm` (16 моделей), генератор `tools/gen-mfarm.js`; процедурные ветки `evalve` и перечисленной арматуры удалены. Тесты 808, 809.

@@ -1,0 +1,97 @@
+{
+  "id": "ppr-elbow-20",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "—",
+  "series": "",
+  "art": "—",
+  "name": "Уголок PPR 90° Ø20",
+  "default": false,
+  "source": "PPR socket fitting of the owner's pack (sheet number 48), mm, axes of the file kept; no brand, no article; ports, point c and stops are found by tools/ppr-fit-gen.js",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    7658.65,
+    8649.24,
+    25.5
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "PPR",
+      "ppr": true
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "pelbow",
+    "mat": "ppr",
+    "d": [
+      20,
+      20
+    ],
+    "bore": [
+      20,
+      20
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 20,
+        "bore": 20,
+        "depth": 14.5,
+        "stop": 11
+      },
+      {
+        "id": "b",
+        "d": 20,
+        "bore": 20,
+        "depth": 14.5,
+        "stop": 11
+      }
+    ],
+    "turn": 90
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 20,
+      "p": [
+        7658.65,
+        8649.24,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "труба Ø20"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 20,
+      "p": [
+        7658.65,
+        8674.74,
+        25.5
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "n": "труба Ø20"
+    }
+  ]
+}

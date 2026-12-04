@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-3FAys3PCHaYCwLPrfgKBu2xNcqnSq7/jMyPL6P7ohXA=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-BqQ6ACHw+dlzUHI3/wAr7XujroVqsErd3VFwlho9uOY=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18487,7 +18487,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.129';
+const APP_VER = '59.130';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -48935,7 +48935,9 @@ function pipeModules(e) {
         bad: dc.err > (sew || f90 || vi ? 3 : 1.5),
         f90,
         ok90,
-        occ: z
+        occ: z,
+        // PPR: an elbow of the models stands here (pipe-fit.js): the corner of the path stays sharp, the model is drawn
+        ...(lib.t === 'weld' && fitTurnJob(e, i, Q[i]) ? { elbow: fitTurnJob(e, i, Q[i]) } : {})
       });
     }
   }
@@ -49340,6 +49342,8 @@ function pipePath3Base(e, M, zs) {
     raw,
     (i, deg, l1, l2) => {
       const v = VV.get(i);
+      // PPR: the elbow of the models (loaded) takes the corner, otherwise the old clearance
+      if (v && v.elbow && !v.flex) return fitReady(v.elbow) ? 0 : v.occ;
       // the elbow model is not loaded yet: the pipe keeps its bend
       if (v && v.elbow && !fitReady(v.elbow))
         return Math.min(v.R * Math.tan((deg * Math.PI) / 360), l1 * 0.5, l2 * 0.5);
@@ -49485,14 +49489,14 @@ XT.pipe = {
     const PP = pipePath3(e, M, zs),
       flex = M.lib.t === 'flex';
     // TECE fittings of the library replace the procedural ones where the files are loaded (pipe-fit.js)
-    const FP = fitPlan(e, PP.pts);
+    const FP = fitPlan(e, PP.pts, M);
     mb.tag(`Труба Ø${e.d} (${M.lib.n})`);
     const PATHS = sfitCutPaths(e, FP.paths);
     for (const path of PATHS) mb.sweep(path, r, col, 14);
     // a PPR elbow with the thread where the pipe comes to a port at 90° (no TECE model for it)
     for (const i of [0, 1]) {
       const st = fitPortStub(e, i);
-      if (!st) continue;
+      if (!st || fitPprEnd(e, i)) continue; // the model of the threaded elbow stands there (pipe-fit.js), the parametric one is only the fallback
       const T = st.toFix,
         P0 = st.P;
       mb.tag(`Угольник PPR Ø${e.d} × ${st.thr === '3/4' ? '¾' : '½'}″`);
@@ -49513,6 +49517,7 @@ XT.pipe = {
       if (M.lib.t === 'weld' && run.joints.length) {
         mb.tag('Муфты');
         for (const j of run.joints) {
+          if (FP.joint(V3m(A, u, j))) continue; // the coupling of the models (pipe-fit.js)
           const a0 = Math.max(0, j - e.d),
             a1 = Math.min(run.L, j + e.d);
           mb.tube(V3m(A, u, a0), V3m(A, u, a1), r + 3, fcol, 18);
@@ -49526,7 +49531,7 @@ XT.pipe = {
     if (!flex)
       for (const b of PP.bends) {
         const seg = PP.pts.slice(b.a, b.b + 1);
-        if (seg.length < 2) continue;
+        if (seg.length < 2 || (b.v && b.v.elbow && fitReady(b.v.elbow))) continue;
         const p0 = seg[0],
           p1 = seg[1],
           q0 = seg[seg.length - 1],
@@ -49579,7 +49584,7 @@ XT.pipe = {
       }
     }
     drawModuleClips(mb, e);
-    FP.put(mb);
+    FP.put(mb, fcol);
     sfitDraw3(e, mb, sfitCols(e).fit);
     if (sew) sfitDrawAsv(e, mb);
     for (const t of pipeTeesOf(e)) {
@@ -50216,6 +50221,17 @@ defineTools({
 
 
 
+/** Back edge of the kitchen sink from the wall (mm): the flange of the sink model starts here. */
+const KS_Y0 = 60;
+/** The axis of the kitchen mixer lies this far behind the back edge of the sink flange (mm). */
+const KS_MIX = 30;
+/** The database record of the kitchen sink (type 'ksink'), or null. */
+const ksRec = () => libModelDef('plumbing', 'ksink');
+/** Footprint { w, d } of the kitchen sink (mm): the flange of the library model, the settings of the item only while the record is missing. */
+function ksSize(e) {
+  const r = ksRec();
+  return r && r.meta ? { w: r.meta.w, d: r.meta.d } : { w: (e && e.cfg.w) || 540, d: (e && e.cfg.d) || 440 };
+}
 /* ---------- plumbing fixtures with connection ports ---------- */
 const CER = '#f3f4f6',
   CHR = '#c7ccd2',
@@ -50379,6 +50395,10 @@ const FIXK = {
       },
       { ell: [0, e.cfg.d * 0.55, e.cfg.w * 0.36, e.cfg.d * 0.33] }
     ],
+    k3: e => {
+      const ty = e.cfg.type;
+      return libModelReady(basinSiphonId(ty === 'cab' ? 'closed' : 'open'));
+    },
     build(mb, e) {
       const c = e.cfg,
         w = c.w,
@@ -50518,12 +50538,12 @@ const FIXK = {
       }
       if (!c.mixModel || !FIXK.sink.mixHook || !FIXK.sink.mixHook(mb, e)) {
         if (c.mixer === 'deck') {
-          deckMixer(mb, 0, ty === 'top' ? 40 : 52, h, 'basin', PCHR, ty === 'top' ? 300 : 160);
+          deckMixer(mb, 0, ty === 'top' ? 40 : 52, h, PCHR, ty === 'top' ? 300 : 160);
           for (const sx of [-1, 1])
             angleValve(mb, sx * 60, 550, sx * 8, ty === 'top' ? 40 : 52, h - (ty === 'top' ? 30 : 16), sx);
         } else wallMixer(mb, 0, h + 200);
       }
-      bottleTrap(mb, 0, by, ty === 'top' ? h - 30 : h - 138, 450);
+      bottleTrap(mb, 0, by, ty === 'top' ? h - 30 : h - 138, 450, ty === 'cab' ? 'closed' : 'open');
       mb.smooth(false);
     },
     panel: e => [
@@ -50565,78 +50585,44 @@ const FIXK = {
   ksink: {
     n: 'Мойка кухонная',
     cat: 3,
-    cfg: () => ({ w: 780, d: 500, h: 870 }),
+    cfg: () => ({ w: ksSize().w, d: ksSize().d, h: 870 }),
     ports: e => [
       { s: 'hvs', d: 16, x: -80, y: 0, z: 450, n: 'ХВС' },
       { s: 'gvs', d: 16, x: 80, y: 0, z: 450, n: 'ГВС' },
       { s: 'k', d: 50, x: 0, y: 0, z: 350, n: 'канализация Ø50' }
     ],
-    plan: e => [
-      {
-        poly: [
-          [-e.cfg.w / 2, 60],
-          [e.cfg.w / 2, 60],
-          [e.cfg.w / 2, e.cfg.d + 60],
-          [-e.cfg.w / 2, e.cfg.d + 60]
-        ]
-      }
-    ],
+    plan: e => {
+      const { w, d } = ksSize(e);
+      return [
+        {
+          poly: [
+            [-w / 2, KS_Y0],
+            [w / 2, KS_Y0],
+            [w / 2, d + KS_Y0],
+            [-w / 2, d + KS_Y0]
+          ]
+        }
+      ];
+    },
+    k3: e => [libModelReady((ksRec() || {}).id), libModelReady((libModelDef('plumbing', 'kmix') || {}).id)],
     build(mb, e) {
-      const c = e.cfg,
-        w = c.w,
-        d = c.d,
-        h = c.h,
-        y0 = 60,
-        cy = y0 + d / 2 + 12,
-        A = w / 2 - 50,
-        B = d / 2 - 58,
-        st = '#c3c8ce';
+      const h = e.cfg.h,
+        y0 = KS_Y0,
+        rec = ksRec(),
+        top = h + 1.5, // the flange of the sink lies 1.5 mm over the worktop
+        dy = rec && rec.meta ? rec.meta.drainY : 200, // the drain of the model, from the back edge
+        cy = y0 + dy,
+        sm = rec ? libModel(rec.id) : null,
+        mm = libModelDef('plumbing', 'kmix'),
+        mx = mm ? libModel(mm.id) : null,
+        my = y0 - KS_MIX; // the axis of the mixer stands behind the back edge of the flange
       mb.smooth(true);
-      mb.tag('Мойка');
-      const ring = (aa, bb, z, n) => seRing(0, cy, aa, bb, n || 10, n || 10, z, 64);
-      const outer = seRing(0, y0 + d / 2, w / 2, d / 2, 12, 12, 0, 64).map(p => [p[0], p[1]]);
-      slabCut(mb, outer, [ring(A, B, 0).map(p => [p[0], p[1]])], h, h + 1.5, st);
-      sanLoft(
-        mb,
-        [ring(A, B, h), ring(A, B, h - 185), ring(A - 10, B - 10, h - 198), ring(A - 30, B - 30, h - 200)],
-        st,
-        false,
-        false
-      );
-      sanLoft(mb, [ring(A - 30, B - 30, h - 200), ring(46, 46, h - 200, 2)], st, false, false);
-      mb.tag('Корзинчатый вентиль');
-      plathe(
-        mb,
-        [
-          [46, h - 200],
-          [44, h - 202],
-          [36, h - 214],
-          [0.1, h - 214]
-        ],
-        0,
-        cy,
-        '#aeb3b8',
-        40
-      );
-      mb.lod('n');
-      for (const [dx, dy] of [
-        [1, 0],
-        [0, 1]
-      ])
-        mb.box(
-          -dx * 34 - dy * 2,
-          cy - dy * 34 - dx * 2,
-          h - 213,
-          dx * 34 + dy * 2,
-          cy + dy * 34 + dx * 2,
-          h - 211,
-          '#7d8388'
-        );
-      mb.lod('');
-      deckMixer(mb, 0, y0 + 28, h + 1.5, 'kitchen');
-      for (const sx of [-1, 1]) angleValve(mb, sx * 80, 450, sx * 8, y0 + 28, h - 10, sx);
+      // the sink and the mixer are manufacturer models (Omoikiri): nothing is drawn until they are loaded
+      if (sm) libModelPut(mb, sm, ['body'], (x, y, z) => [x, y0 + y, top + z]);
+      if (mx) libModelPut(mb, mx, ['body'], (x, y, z) => [x, my + y, top + z]);
+      for (const sx of [-1, 1]) angleValve(mb, sx * 80, 450, sx * 8, my, h - 10, sx);
       mb.tag('Сифон');
-      const zt = h - 214;
+      const zt = top - (rec && rec.meta ? rec.meta.depth : 200) - 12; // under the bottom of the bowl
       mb.tube([0, cy, zt], [0, cy, zt - 90], 20, '#e9ebee', 24);
       plathe(
         mb,
@@ -50668,13 +50654,9 @@ const FIXK = {
       );
       mb.smooth(false);
     },
-    panel: e => [
-      ['Ширина', 'cfg.w', 'n'],
-      ['Глубина', 'cfg.d', 'n'],
-      ['Высота столешницы', 'cfg.h', 'n']
-    ],
+    panel: e => [['Высота столешницы', 'cfg.h', 'n']],
     spec: e => [
-      ['ks' + e.cfg.w, `Мойка кухонная ${e.cfg.w} мм`],
+      ['ks' + ksSize(e).w, `Мойка кухонная ${ksSize(e).w} мм`],
       ['kmx', 'Смеситель кухонный'],
       ['ksf', 'Сифон для мойки']
     ]
@@ -53643,6 +53625,7 @@ const sanShade = (c, k) => rgbHex(hex2rgb(c).map(v => v * k));
 
 
 
+
 /* GROHE mixers, shower systems and hygienic showers
    Only real catalogue items: every selectable variant is an existing
    article with its price (KZT, shop.grohe.kz unless noted).
@@ -54268,12 +54251,17 @@ function mixerPortsAt(M, Z, x0, deck, wz) {
 function drawMixerFull(mb, M, Z, x0, y0, deck, wz, col) {
   const own = 'mix.' + M.id;
   if (M.mount === 'wall') {
-    if (!skinPut(mb, own, (x, y, z) => [x0 - x, -y, wz + z], M.n || 'Смеситель', col || CHR))
+    if (M.lib && libModel(M.lib)) {
+      mb.tag('Скрытая часть смесителя');
+      mb.box(x0 - 90, -90, wz - 70, x0 + 90, -12, wz + 70, '#7a828c');
+      mixLibPut(mb, M, (x, y, z) => [x0 + x, y, wz + z]);
+    } else if (!skinPut(mb, own, (x, y, z) => [x0 - x, -y, wz + z], M.n || 'Смеситель', col || CHR))
       drawWallMixer(mb, M, Z, x0, wz, col);
     return;
   }
-  if (!skinPut(mb, own, (x, y, z) => [x0 - x, y0 - y, deck + z], M.n || 'Смеситель', col || CHR))
-    drawDeckMixer(mb, M, Z, x0, y0, deck, col);
+  if (!(M.lib && mixLibPut(mb, M, (x, y, z) => [x0 + x, y0 + y, deck + z])))
+    if (!skinPut(mb, own, (x, y, z) => [x0 - x, y0 - y, deck + z], M.n || 'Смеситель', col || CHR))
+      drawDeckMixer(mb, M, Z, x0, y0, deck, col);
   mb.tag('Угловые вентили и подводка');
   for (const s of [-1, 1]) {
     const vx = x0 + s * 80;
@@ -54318,6 +54306,7 @@ FIXK.mixer = {
     const { M, Z } = mixerGeo(e);
     return mixerPortsAt(M, Z, 0, e.cfg.deck, e.cfg.z);
   },
+  k3: e => mixLibReady(mixerGeo(e).M.lib ? mixerGeo(e).M : null),
   plan: e => {
     const { M, Z } = mixerGeo(e),
       c = e.cfg;
@@ -54387,7 +54376,10 @@ FIXK.mixer = {
   spec: e => {
     const { M, Z } = mixerGeo(e);
     return [
-      ['mx:' + Z.art, `Смеситель для раковины ${M.brand} ${M.series} ${Z.k !== '—' ? Z.k + '-size ' : ''}${Z.art}`],
+      // a variant whose article is not known yet (Tecturis) is told apart by its record, not by the article
+      Z.art === 'уточнить'
+        ? ['mx:' + M.id, `Смеситель для раковины ${M.name}, артикул уточнить`]
+        : ['mx:' + Z.art, `Смеситель для раковины ${M.brand} ${M.series} ${Z.k !== '—' ? Z.k + '-size ' : ''}${Z.art}`],
       ...(M.body ? [['mb:' + M.body.art, M.body.n]] : []),
       ...(M.mount !== 'wall' ? [['mav', 'Кран угловой ½″ × 3/8″', 2]] : [])
     ];
@@ -55010,7 +55002,10 @@ Object.assign(FIXK.sink, {
     const { M, Z } = mixerGeo(e, { model: c.mixModel, size: c.mixSize });
     return [
       ...r.filter(x => !/^mx/.test(x[0])),
-      ['mx:' + Z.art, `Смеситель для раковины ${M.brand} ${M.series} ${Z.k !== '—' ? Z.k + '-size ' : ''}${Z.art}`],
+      // a variant whose article is not known yet (Tecturis) is told apart by its record, not by the article
+      Z.art === 'уточнить'
+        ? ['mx:' + M.id, `Смеситель для раковины ${M.name}, артикул уточнить`]
+        : ['mx:' + Z.art, `Смеситель для раковины ${M.brand} ${M.series} ${Z.k !== '—' ? Z.k + '-size ' : ''}${Z.art}`],
       ...(M.body ? [['mb:' + M.body.art, M.body.n]] : [])
     ];
   }
@@ -79490,6 +79485,7 @@ function tdFacts(c) {
 
 
 
+
 /* ---------- drains (трапы): Viega Advantix Vario / Cleviva, MCH CH, квадратные точечные ---------- */
 var DRN = {
   vario: {
@@ -79726,12 +79722,22 @@ FIXK.fdrain = {
       }
     ];
   },
-  k3: e => (tdIs(e.cfg) ? [drainZ(e), tdKey(e.cfg), drainPlate(e)] : drainZ(e)),
+  k3: e =>
+    tdIs(e.cfg)
+      ? [drainZ(e), tdKey(e.cfg), drainPlate(e)]
+      : vdIs(e.cfg)
+        ? [drainZ(e), vdKey(), drainPlate(e)]
+        : drainZ(e),
   build(mb, e) {
     let c = e.cfg,
       H = drainH(e);
     const z = drainZ(e),
       y = drainY(e);
+    if (vdIs(c)) {
+      // the Viega Advantix Vario from the models of the manufacturer (drain-vario.js): no stand-in graphics
+      vdBuild(mb, c.L, y, z, drainPlate(e));
+      return;
+    }
     if (tdIs(c)) {
       const S = tdSet(c);
       if (tdBuild(mb, c, y, z)) {
@@ -79888,6 +79894,15 @@ FIXK.fdrain = {
         ]
       ],
       ['Монтажная высота', `${H} мм от плиты до решётки`, 'r'],
+      ...(vdIs(c) && vdInfo()
+        ? [
+            [
+              'Набор по модели Viega',
+              `${vdStack()} мм от стопы опор до верха профиля (в программе заложено ${H} мм)`,
+              'r'
+            ]
+          ]
+        : []),
       ['Пропускная способность', M.q, 'r'],
       ['Гидрозатвор', typeof M.seal === 'number' ? M.seal + ' мм' : String(M.seal || '50 мм'), 'r'],
       ['Отметка решётки', lvMark(drainZ(e)) + ' (всегда по верху покрытия)', 'r'],
@@ -80039,6 +80054,7 @@ CUTK['fix:fdrain'] = (e, where) => {
 
 
 
+
 /* baths: встраиваемые (экран / обстройка с плиткой / на ножках) и отдельностоящие (овал / прямоугольная)
    local: x along the length (centre), y from the wall (0) to the front (d), z up from the floor */
 var BATHM = {
@@ -80061,7 +80077,9 @@ const BATHSH = {
   asymL: { n: 'асимметричная угловая, левая', built: true, size: [1600, 1000] },
   asymR: { n: 'асимметричная угловая, правая', built: true, size: [1600, 1000] },
   slipper: { n: 'с поднятым изголовьем (slipper)', free: true, size: [1700, 780] },
-  claw: { n: 'классическая на ножках-лапах', free: true, size: [1700, 760] }
+  claw: { n: 'классическая на ножках-лапах', free: true, size: [1700, 760] },
+  // the library model (models/src/plumbing/bath): length × width × height of the model; the plan outline is the oval one
+  carezza: { n: 'Vasca Free Carezza (овальная)', free: true, size: [1800, 850], h: 520, lib: 'carezza-free' }
 };
 const BN = 72; // ring resolution
 /** Closed 2D polyline resampled to n points evenly by length, starting at the first point. */
@@ -80126,7 +80144,7 @@ function bathOutline(c, inset, inner) {
     free = c.type === 'free';
   const sh = c.shape || 'rect';
   const se = (n, ax = w / 2 - i, ay = d / 2 - i) => seRing(0, d / 2, ax, ay, n, n, 0, BN).map(p => [p[0], p[1]]);
-  if (sh === 'oval') return free || inner ? se(free ? (inner ? 2.3 : 2.4) : 2.2) : se(8);
+  if (sh === 'oval' || sh === 'carezza') return free || inner ? se(free ? (inner ? 2.3 : 2.4) : 2.2) : se(8);
   if (sh === 'slipper' || sh === 'claw') return se(inner ? 2.2 : 2.3);
   if (sh === 'corner') {
     // quarter circle: straight sides along both walls, the front is an arc around (s, s) from the wall corner
@@ -80276,18 +80294,60 @@ function bathShell(mb, c, col, free) {
     ];
     sanLoft(mb, shell, col, false, true);
   }
-  mb.tag('Слив-перелив');
   const D = bathDrain(c);
-  mb.cyl(D.x, D.y, h - dep - 1, h - dep + 1.5, 30, '#c7ccd2', 24);
-  if (!free) mb.cyl(D.ox, D.oy, h - 110, h - 80, 28, '#c7ccd2', 20, 1);
+  if (free) {
+    // a free-standing bath has a floor outlet of its own (not the kit for built-in baths): only the plate of the drain
+    mb.tag('Слив-перелив');
+    mb.cyl(D.x, D.y, h - dep - 1, h - dep + 1.5, 30, '#c7ccd2', 24);
+  } else bathSiphonPut(mb, D, h - dep, h - 95);
   mb.smooth(false);
   return { dep, bx };
+}
+/**
+ * Puts the library model of the freestanding bath Vasca Free Carezza in place of the generated bowl, stretched to the length, width and
+ * height of the item (the middle of the bath is (0, d / 2), the floor z = 0); nothing is drawn until the model is loaded. Returns { dep }
+ * as bathShell does (the depth of the bowl is unused for a freestanding bath).
+ */
+function bathCarezza(mb, c) {
+  const rec = libModelInfo(BATHSH.carezza.lib),
+    m = rec ? libModel(rec.id) : null;
+  if (m) {
+    const b = rec.bbox,
+      sx = c.w / (b[3] - b[0]),
+      sy = c.d / (b[4] - b[1]),
+      sz = c.h / (b[5] - b[2]);
+    libModelPut(mb, m, ['body'], (x, y, z) => [x * sx, c.d / 2 + y * sy, z * sz]);
+  }
+  return { dep: 0, bx: 0 };
+}
+/** The record of the siphon kit of the bath (library type bsif: Viega Multiplex) or null. */
+const bathSiphonRec = () => libModelsOf('plumbing', 'bsif')[0] || null;
+/**
+ * The drain and overflow kit of a built-in bath from the model of the manufacturer: the siphon with the strainer under the drain D (the top of the strainer at the bowl bottom zb, the outlet
+ * elbow towards the middle of the bath) and the cover of the overflow on the wall of the bowl at (D.ox, D.oy, zo), its face to the inside of the bath. The model is a rigid kit: its overflow
+ * is 353 mm from the drain and 532 mm over it (meta.overflow), the bath of the program has them closer, so the tube of the model between the siphon and the cover is not drawn. Nothing is drawn until the model is loaded.
+ */
+function bathSiphonPut(mb, D, zb, zo) {
+  const r = bathSiphonRec(),
+    M = r && libModel(r.id);
+  if (!M) return;
+  const sx = D.x < 0 ? 1 : -1; // towards the middle of the bath along x
+  libModelPut(mb, M, ['sif'], (px, py, pz) => [D.x + sx * px, D.y + py, zb + 1.5 + pz], sx < 0);
+  const hd = r.meta.head,
+    xf = r.bbox[0]; // the face of the cover: the least x of the model
+  const sw = D.ox < 0 ? 1 : -1; // the inside of the bath at the overflow
+  libModelPut(mb, M, ['head'], (px, py, pz) => [D.ox - sw * (px - xf), D.oy + py - hd.y, zo + pz - hd.z], sw > 0);
 }
 /** Drain and overflow positions (local). */
 function bathDrain(c) {
   const w = c.w,
     d = c.d,
     free = c.type === 'free';
+  if (c.shape === 'carezza') {
+    // the drain of the model: the middle of the bowl (the record of the model gives the offset)
+    const M = (libModelInfo(BATHSH.carezza.lib) || {}).meta || {};
+    return { x: M.drainX || 0, y: d / 2 + (M.drainY || 0), ox: -w / 2 + 63, oy: d / 2 };
+  }
   if (c.shape === 'corner') {
     const W = Math.min(w, d);
     return { x: -w / 2 + W * 0.42, y: W * 0.42, ox: -w / 2 + W * 0.25, oy: W * 0.25 };
@@ -80325,7 +80385,7 @@ function bathBuild(mb, e) {
     h = c.h,
     free = c.type === 'free';
   const col = (BATHM[c.mat] || BATHM.acryl).col;
-  const R = bathShell(mb, c, col, free);
+  const R = c.shape === 'carezza' ? bathCarezza(mb, c) : bathShell(mb, c, col, free);
   if (!free) {
     if (c.inst === 'legs' || c.inst === 'screen' || c.inst === 'gkl') {
       mb.tag('Ножки / каркас');
@@ -80367,7 +80427,7 @@ function bathBuild(mb, e) {
       mb.tag('Плитка по борту');
       mb.box(-w / 2 - 10, d - 10, h - 38, w / 2 + 10, d + 12, h - 30, tc);
     }
-  } else {
+  } else if (c.shape !== 'carezza') {
     mb.tag('Сифон с напольным выпуском');
     mb.cyl(-w / 2 + w * 0.32, d / 2, -40, 10, 24, '#c7ccd2', 18);
   }
@@ -80753,8 +80813,10 @@ FIXK.bath = {
   },
   // the seal follows the walls the rim meets; the hatches cut the screen finish
   k3: e => [
+    libModelReady(BATHSH.carezza.lib),
     bathWallContacts(e).map(C => [Math.round(C.a.x), Math.round(C.a.y), Math.round(C.b.x), Math.round(C.b.y)]),
-    hatchesNear(e).map(h => [h.lx, h.w, h.h, h.z])
+    hatchesNear(e).map(h => [h.lx, h.w, h.h, h.z]),
+    libModelReady((bathSiphonRec() || {}).id)
   ],
   build(mb, e) {
     bathMigrate(e);
@@ -81101,6 +81163,7 @@ function bathMigrate(e) {
   if (c.sh0 !== c.shape) {
     const sz = (BATHSH[c.shape] || {}).size;
     if (sz && c.sh0 != null) [c.w, c.d] = sz;
+    if (c.sh0 != null && (BATHSH[c.shape] || {}).h) c.h = BATHSH[c.shape].h;
     if (!sz && c.sh0 != null && BATHSH[c.sh0] && BATHSH[c.sh0].size) [c.w, c.d] = [1700, c.type === 'free' ? 800 : 750];
     c.sh0 = c.shape;
   }
@@ -99437,6 +99500,7 @@ function mini3D(A) {
 
 
 
+
 /* кухня: зона по стенам (прямая, Г, П), модули в отдельном конструкторе — нижние, навесные, пеналы, техника;
    столешница, цоколь, фартук; фурнитура Blum (CLIP top BLUMOTION, LEGRABOX/TANDEMBOX, AVENTOS) и Häfele (опоры, навесы, Gola, LeMans) */
 var KM = {
@@ -99835,6 +99899,12 @@ function kitFrontsOf(e, it) {
   return F;
 }
 const BKc = '#16181b';
+/** The library record of the steel single-bowl sink (Omoikiri) when the sink sk is such a sink, otherwise null. */
+function kitSinkOwn(sk) {
+  return sk.t === 'single' && sk.mat === 'steel' ? libModelDef('plumbing', 'ksink') : null;
+}
+/** Winding flip of a run frame: true when its frame (x along the run, y from the wall) is mirrored. */
+const kitXFlip = r => r.u.x * r.n.y - r.u.y * r.n.x < 0;
 /** Sink of a module: type, mounting, material (the kitchen's material by default). */
 function kitSink(e, m) {
   return {
@@ -99874,12 +99944,21 @@ function kitSinkGeom(e, m, D = e.cfg.depth) {
   }
   const xs = bowls.flatMap(b => (b.r ? [b.cx - b.r, b.cx + b.r] : [b.x0, b.x1])).concat(wing ? [wing.x0, wing.x1] : []);
   const ys = bowls.flatMap(b => (b.r ? [b.cy - b.r, b.cy + b.r] : [b.y0, b.y1]));
-  const R = {
+  let R = {
     x0: Math.min(...xs) - rim,
     x1: Math.max(...xs) + rim,
     y0: Math.min(...ys) - rim,
     y1: Math.max(...ys) + rim
   };
+  // the steel single bowl is the library model: the bowl and the flange take their size from its record
+  const own = kitSinkOwn(sk);
+  if (own) {
+    const M = own.meta,
+      fy = yc - M.d / 2;
+    bowls.length = 0;
+    bowls.push({ x0: w / 2 - M.bw / 2, x1: w / 2 + M.bw / 2, y0: fy + M.by, y1: fy + M.by + M.bd });
+    R = { x0: w / 2 - M.w / 2, x1: w / 2 + M.w / 2, y0: fy, y1: fy + M.d };
+  }
   const circ = (cx, cy, r, n = 36) =>
     Array.from({ length: n }, (_, i) => [cx + Math.cos((i / n) * TAU) * r, cy + Math.sin((i / n) * TAU) * r]);
   const rect = (a, b, c2, d) => [
@@ -99891,9 +99970,10 @@ function kitSinkGeom(e, m, D = e.cfg.depth) {
   // the worktop opening: under-mount — each bowl; over-mount — inside the rim; flush — the whole rim
   let holes;
   if (sk.mo === 'flush') holes = [T.r ? circ(w / 2, yc, T.r + rim) : rect(R.x0, R.y0, R.x1, R.y1)];
-  else if (sk.mo === 'under') holes = bowls.map(b => (b.r ? circ(b.cx, b.cy, b.r) : rect(b.x0, b.y0, b.x1, b.y1)));
+  else if (sk.mo === 'under' || own)
+    holes = bowls.map(b => (b.r ? circ(b.cx, b.cy, b.r) : rect(b.x0, b.y0, b.x1, b.y1)));
   else holes = [T.r ? circ(w / 2, yc, T.r + 8) : rect(R.x0 + 12, R.y0 + 12, R.x1 - 12, R.y1 - 12)];
-  return { sk, T, bowls, wing, rim: R, holes, circ, yc };
+  return { sk, T, bowls, wing, rim: R, holes, circ, yc, own };
 }
 /** Cut-outs of the worktop in the run frame (x from the run start): sinks, and the opening of a vent hob. */
 function kitTopHoles(e, it) {
@@ -100331,8 +100411,17 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
   const zr = G.sk.mo === 'top' ? zs : G.sk.mo === 'flush' ? zs - 1 : zt - 1;
   const depthB = 190;
   mb.tag(`Мойка ${SINK_T[G.sk.t].n} · ${SINK_M[G.sk.mo]} · ${SINK_MAT[G.sk.mat]}`);
-  // the rim (an outline ring around the bowls) and the wing
   const Rr = G.rim;
+  const flip = kitXFlip(it.r);
+  if (G.own) {
+    // the manufacturer model (flange at the top, the back edge at Rr.y0): nothing is drawn until it is loaded
+    const sm = libModel(G.own.id);
+    if (sm) {
+      const zf = zr + (G.sk.mo === 'under' ? 1 : 2);
+      libModelPut(mb, sm, ['body'], (x, y, z) => xf(it.s0 + (Rr.x0 + Rr.x1) / 2 + x, Rr.y0 + y, zf + z), flip);
+    }
+  }
+  // the rim (an outline ring around the bowls) and the wing
   const quad = (pts, z0, z1, col) =>
     prism3(
       mb,
@@ -100340,7 +100429,7 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
       [0, 0, z1 - z0],
       col
     );
-  if (G.sk.mo !== 'under') {
+  if (G.sk.mo !== 'under' && !G.own) {
     if (G.T.r) {
       const n = 36,
         r0 = G.T.r,
@@ -100372,14 +100461,14 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
         if (xs[i + 1] - xs[i] > 1) B(xs[i], Rr.y0 + 25, zr, xs[i + 1], Rr.y1 - 25, zr + 2, sc);
     }
   }
-  if (G.wing) {
+  if (G.wing && !G.own) {
     mb.tag('Крыло мойки (рифлёное)');
     B(G.wing.x0, G.wing.y0, zr - 6, G.wing.x1, G.wing.y1, zr - 4, sc);
     for (let y = G.wing.y0 + 30; y < G.wing.y1 - 20; y += 40)
       B(G.wing.x0 + 20, y, zr - 4, G.wing.x1 - 20, y + 8, zr, sc);
   }
   mb.tag('Чаши мойки');
-  for (const b of G.bowls) {
+  for (const b of G.own ? [] : G.bowls) {
     if (b.r) {
       mb.smooth(true);
       const q = xf(it.s0 + b.cx, b.cy, 0);
@@ -100421,28 +100510,14 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
     mb.smooth(false);
     mb.tag('Чаши мойки');
   }
-  // mixer behind the (first) bowl
-  mb.tag('Смеситель');
-  mb.smooth(true);
-  const bx = G.bowls[0].r ? G.bowls[0].cx : (G.bowls[0].x0 + G.bowls[0].x1) / 2;
-  const by = Rr.y0 - (G.sk.mo === 'under' ? 40 : 0) + 12;
-  const mx = xf(it.s0 + bx, by - 30, zs);
-  mb.cyl(mx[0], mx[1], zs, zs + 260, 18, '#c7ccd2', 16);
-  mb.sweep(
-    roundPath(
-      [
-        [mx[0], mx[1], zs + 240],
-        [mx[0], mx[1], zs + 300],
-        [...xf(it.s0 + bx, by + 120, zs + 300)],
-        [...xf(it.s0 + bx, by + 180, zs + 220)]
-      ],
-      70
-    ).pts,
-    10,
-    '#c7ccd2',
-    14
-  );
-  mb.smooth(false);
+  // the mixer behind the (first) bowl: the manufacturer model (Omoikiri), the spout goes into the bowl
+  const km = libModelDef('plumbing', 'kmix'),
+    kmm = km ? libModel(km.id) : null;
+  if (kmm) {
+    const bx = G.bowls[0].r ? G.bowls[0].cx : (G.bowls[0].x0 + G.bowls[0].x1) / 2;
+    const by = Rr.y0 - (G.sk.mo === 'under' ? 40 : 0) + 12;
+    libModelPut(mb, kmm, ['body'], (x, y, z) => xf(it.s0 + bx + x, by - 30 + y, zs + z), flip);
+  }
 }
 /** Hobs: induction, flex, gas with grates, domino, induction with a built-in hood. */
 function kitHobMesh(mb, e, it, B, xf, zs) {
@@ -100988,7 +101063,11 @@ XT.kitchen = {
   draw(e, color, o, ghost, col) {
     kitDraw(e, ghost ? C.ghost : col, o, ghost);
   },
-  k3: e => [S.ceil],
+  k3: e => [
+    S.ceil,
+    libModelReady((libModelDef('plumbing', 'ksink') || {}).id),
+    libModelReady((libModelDef('plumbing', 'kmix') || {}).id)
+  ],
   build3(e) {
     const mb = MB();
     kitBuild(e, mb);
@@ -120942,6 +121021,21 @@ function wmPanel(e) {
     ['Длина шлангов, мм', 'cfg.hose', 'n']
   ];
 }
+/** The record of the built-in siphon of the machine outlets (library type wmsif: Alca APS6) or null. */
+const wmSiphonRec = () => libModelsOf('plumbing', 'wmsif')[0] || null;
+/** The origin of the siphon model (the middle of its plate on the finished face fin, the axis of the nozzles) at the point q of the machine: the barb of its elbow is 82 mm over q.z, where the hose of the old graphics ended. */
+function wmSiphonOrigin(q, fin) {
+  const m = wmSiphonRec().meta.hose;
+  return [q.x, fin, q.z + 58 - m.z];
+}
+/** The end of the hose on the barb of the elbow of the built-in siphon [x, y, z] (local frame of the machine) for the point q, or null when the database has no such siphon. */
+function wmSiphonEnd(q, fin) {
+  const r = wmSiphonRec();
+  if (!r) return null;
+  const O = wmSiphonOrigin(q, fin),
+    m = r.meta.hose;
+  return [O[0] + m.x, O[1] + m.y, O[2] + m.z + 24];
+}
 /** Hose solver data of the machine e: { jobs (the hoses to route), body (the solid of the machine), wall (the least finished face) }; the inlet hoses end at the valve outlets, the drain hose at the trap. */
 function wmHoses(e, spots, tapOut) {
   const c = e.cfg,
@@ -120979,7 +121073,8 @@ function wmHoses(e, spots, tapOut) {
       const kc = q.role === 'kc',
         rr = kc ? 8 : 11;
       // a built-in trap Viega beside the point: the hose goes down from the barb of its elbow and is pushed on it (no arch, no hook)
-      const vb = kc ? null : vtHoseFor(e, q);
+      const vv = kc ? null : vtHoseFor(e, q),
+        vb = vv || wmSiphonEnd(q, fin);
       if (vb) {
         const dv = Math.sign(vb[0] - A[0]) || 1;
         hoses.push({
@@ -120996,7 +121091,8 @@ function wmHoses(e, spots, tapOut) {
           rib: true,
           col: '#8f979f',
           kc,
-          vt: true
+          vt: true,
+          al: !vv
         });
         continue;
       }
@@ -121064,10 +121160,14 @@ function wmBuildConn(mb, e) {
       );
     } else {
       const kc = h.kc;
-      if (!h.vt) {
-        mb.tag('Сифон для стиральной машины');
-        mb.box(q.x - 30, wvFace(e, q.z), q.z - 90, q.x + 30, 60, q.z + 30, '#eceff1');
-        mb.tube([q.x, 60, q.z + 30], [q.x, 60, q.z + 70], 12, '#eceff1', 12);
+      if (h.al) {
+        // the built-in siphon of the model of the manufacturer (nothing is drawn until it is loaded)
+        const r = wmSiphonRec(),
+          M = r && libModel(r.id);
+        if (M) {
+          const O = wmSiphonOrigin(q, wvFace(e, q.z));
+          libModelPut(mb, M, r.parts, (px, py, pz) => [O[0] + px, O[1] + py, O[2] + pz]);
+        }
       }
       mb.tag(kc ? 'Шланг слива конденсата (гофра)' : 'Шланг сливной (гофра)');
       mb.tube([fx, 20, fz], [fx, h.A[1], fz], h.r * 0.5, h.col, 10);
@@ -121099,7 +121199,12 @@ Object.assign(FIXK.washer, {
     hose: 1500
   }),
   ports: e => wmSpots(e).map(q => ({ s: q.s, d: q.d, x: q.x, y: wvFace(e, q.z), z: q.z, n: q.n })),
-  k3: e => [libModelReady((wmRec('wmach') || {}).id), libModelReady((wmRec('dmach') || {}).id), wmKey(e)],
+  k3: e => [
+    libModelReady((wmRec('wmach') || {}).id),
+    libModelReady((wmRec('dmach') || {}).id),
+    libModelReady((wmSiphonRec() || {}).id),
+    wmKey(e)
+  ],
   plan: e => {
     const c = e.cfg,
       w = c.w / 2;
@@ -121282,7 +121387,11 @@ FIXK.drycab = {
     hose: 1500
   }),
   ports: e => wmSpots(e).map(q => ({ s: q.s, d: q.d, x: q.x, y: wvFace(e, q.z), z: q.z, n: q.n })),
-  k3: e => [libModelReady((libModelsOf('plumbing', 'dcab').find(m => m.def) || {}).id), wmKey(e)],
+  k3: e => [
+    libModelReady((libModelsOf('plumbing', 'dcab').find(m => m.def) || {}).id),
+    libModelReady((wmSiphonRec() || {}).id),
+    wmKey(e)
+  ],
   plan: e => {
     const c = e.cfg,
       w = c.w / 2;
@@ -155593,6 +155702,30 @@ function openConverter(openId) {
 /** @type {Array<{id:string,section:string,type:string,brand:string,series:string,art:string,name:string,def:boolean,file:string,bbox:number[],tris:number,parts:string[],legs?:object,profile?:object,embed?:{part:string,box:number[],depth:number},meta?:object,ports:object[]}>} */
 const LIBMODELS = [
   {
+    id: 'alca-aps6',
+    section: 'plumbing',
+    type: 'wmsif',
+    brand: 'Alca',
+    series: 'APS6',
+    art: 'уточнить',
+    name: 'Сифон Alca APS6 встраиваемый для стиральной машины',
+    def: true,
+    file: 'alca-aps6.kmb',
+    bbox: [-71, -88.5, -218.2, 71, 55.4, 79.05],
+    tris: 7507,
+    parts: ['mat0', 'mat1', 'mat2', 'mat3', 'mat4', 'mat5'],
+    meta: {
+      mount: 'in',
+      hose: {
+        x: 27.2,
+        y: 43.8,
+        z: -39.5
+      },
+      dn: 40
+    },
+    ports: []
+  },
+  {
     id: 'arm-air-12',
     section: 'plumbing',
     type: 'mfarm',
@@ -156128,6 +156261,54 @@ const LIBMODELS = [
     ports: []
   },
   {
+    id: 'carezza-free',
+    section: 'plumbing',
+    type: 'bath',
+    brand: '—',
+    series: 'Free',
+    art: 'уточнить',
+    name: 'Ванна Vasca Free Carezza, отдельностоящая 1800×850×520',
+    def: false,
+    file: 'carezza-free.kmb',
+    bbox: [-900, -425, 0, 900, 425, 520],
+    tris: 9465,
+    parts: ['body'],
+    meta: {
+      kind: 'bath',
+      w: 1800,
+      d: 850,
+      h: 520,
+      drainX: 0,
+      drainY: 0
+    },
+    ports: []
+  },
+  {
+    id: 'grohe-siphon-open',
+    section: 'plumbing',
+    type: 'wsif',
+    brand: 'Grohe',
+    series: 'Siphon',
+    art: 'уточнить',
+    name: 'Сифон Grohe бутылочный для открытого монтажа, выпуск в стену',
+    def: true,
+    file: 'grohe-siphon-open.kmb',
+    bbox: [-40, -250, -263.5, 40, 25, 0],
+    tris: 1298,
+    parts: ['body', 'top', 'arm'],
+    meta: {
+      mount: 'open',
+      cutZ: -73.5,
+      cutY: -60,
+      rv: 16,
+      rh: 16,
+      zOut: -170,
+      yEnd: -250,
+      dn: 32
+    },
+    ports: []
+  },
+  {
     id: 'grohe-smartcontrol-3',
     section: 'plumbing',
     type: 'shs',
@@ -156144,6 +156325,96 @@ const LIBMODELS = [
       part: 'box',
       box: [-73, -101.5, -73, 73, -10, 73],
       depth: 101.5
+    },
+    ports: []
+  },
+  {
+    id: 'hansgrohe-tecturis-deck-1',
+    section: 'plumbing',
+    type: 'mix',
+    brand: 'Hansgrohe',
+    series: 'Tecturis',
+    art: 'уточнить',
+    name: 'Hansgrohe Tecturis, смеситель для раковины, прямой излив',
+    def: false,
+    file: 'hansgrohe-tecturis-deck-1.kmb',
+    bbox: [-22.5, -22.5, 0, 22.55, 129.4, 149.9],
+    tris: 1530,
+    parts: ['body'],
+    meta: {
+      kind: 'mix',
+      mount: 'deck',
+      H: 150,
+      reach: 129,
+      spH: 90
+    },
+    ports: []
+  },
+  {
+    id: 'hansgrohe-tecturis-deck-2',
+    section: 'plumbing',
+    type: 'mix',
+    brand: 'Hansgrohe',
+    series: 'Tecturis',
+    art: 'уточнить',
+    name: 'Hansgrohe Tecturis, смеситель для раковины, изогнутый излив',
+    def: false,
+    file: 'hansgrohe-tecturis-deck-2.kmb',
+    bbox: [-22.5, -22.55, 0, 22.5, 119.2, 183.5],
+    tris: 1524,
+    parts: ['body'],
+    meta: {
+      kind: 'mix',
+      mount: 'deck',
+      H: 184,
+      reach: 119,
+      spH: 109
+    },
+    ports: []
+  },
+  {
+    id: 'hansgrohe-tecturis-wall',
+    section: 'plumbing',
+    type: 'mix',
+    brand: 'Hansgrohe',
+    series: 'Tecturis',
+    art: 'уточнить',
+    name: 'Hansgrohe Tecturis, смеситель для раковины настенный, внешняя часть',
+    def: false,
+    file: 'hansgrohe-tecturis-wall.kmb',
+    bbox: [-81.2, 0, -63.45, 81.05, 169.55, 33.25],
+    tris: 1524,
+    parts: ['body'],
+    meta: {
+      kind: 'mix',
+      mount: 'wall',
+      reach: 170,
+      cc: 96
+    },
+    ports: []
+  },
+  {
+    id: 'mcalpine-siphon-closed',
+    section: 'plumbing',
+    type: 'wsif',
+    brand: 'McAlpine',
+    series: 'Siphone',
+    art: 'уточнить',
+    name: 'Сифон McAlpine трубный для закрытого монтажа (в тумбе), выпуск DN40',
+    def: true,
+    file: 'mcalpine-siphon-closed.kmb',
+    bbox: [-28.25, -164.7, -206.3, 28.45, 28.25, 0.05],
+    tris: 9128,
+    parts: ['body', 'top', 'arm'],
+    meta: {
+      mount: 'closed',
+      cutZ: -46.30000000000001,
+      cutY: -121.7,
+      rv: 20,
+      rh: 20,
+      zOut: -100.30000000000001,
+      yEnd: -164.7,
+      dn: 40
     },
     ports: []
   },
@@ -156271,6 +156542,53 @@ const LIBMODELS = [
         n: 'Выход, ¾″ внутр. резьба'
       }
     ]
+  },
+  {
+    id: 'omoikiri-kmix',
+    section: 'plumbing',
+    type: 'kmix',
+    brand: 'Omoikiri',
+    series: '',
+    art: 'уточнить',
+    name: 'Omoikiri, кухонный смеситель с гибким изливом (двухвентильный)',
+    def: true,
+    file: 'omoikiri-kmix.kmb',
+    bbox: [-69.4, -24.85, 0, 83.7, 232.55, 496],
+    tris: 35403,
+    parts: ['body'],
+    meta: {
+      kind: 'kmix',
+      H: 496,
+      reach: 232,
+      spH: 187
+    },
+    ports: []
+  },
+  {
+    id: 'omoikiri-ksink-540x440',
+    section: 'plumbing',
+    type: 'ksink',
+    brand: 'Omoikiri',
+    series: '',
+    art: 'уточнить',
+    name: 'Omoikiri, кухонная мойка из нержавеющей стали, одна чаша 540×440×201 (фланец)',
+    def: true,
+    file: 'omoikiri-ksink-540x440.kmb',
+    bbox: [-270, 0, -201, 270, 440, 0],
+    tris: 3892,
+    parts: ['body'],
+    meta: {
+      kind: 'ksink',
+      w: 540,
+      d: 440,
+      depth: 201,
+      bw: 491,
+      bd: 405,
+      by: 15,
+      drainX: 0,
+      drainY: 146
+    },
+    ports: []
   },
   {
     id: 'poloplast-01751',
@@ -162370,6 +162688,1390 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Ø90, раструб: труба упирается на 58.2 мм'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø20',
+    def: false,
+    file: 'ppr-coupling-20.kmb',
+    bbox: [-14, -14, -17, 14, 14, 17],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [20, 20],
+      bore: [20, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 16,
+          stop: 1
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 20,
+          depth: 16,
+          stop: 1
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -17],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 17],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø25',
+    def: false,
+    file: 'ppr-coupling-25.kmb',
+    bbox: [-17, -17, -19, 17, 17, 19],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [25, 25],
+      bore: [26, 26],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 26,
+          depth: 18,
+          stop: 1
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 26,
+          depth: 18,
+          stop: 1
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, -19],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 19],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-32',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø32',
+    def: false,
+    file: 'ppr-coupling-32.kmb',
+    bbox: [-21, -21, -20.5, 21, 21, 20.5],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [32, 32],
+      bore: [32, 32],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 32,
+          depth: 20,
+          stop: 0.5
+        },
+        {
+          id: 'b',
+          d: 32,
+          bore: 32,
+          depth: 20,
+          stop: 0.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [0, 0, -20.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 32,
+        p: [0, 0, 20.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-40',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø40',
+    def: false,
+    file: 'ppr-coupling-40.kmb',
+    bbox: [-25.85, -25.85, -23.5, 25.85, 25.85, 23.5],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [40, 40],
+      bore: [40, 40],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          bore: 40,
+          depth: 22,
+          stop: 1.5
+        },
+        {
+          id: 'b',
+          d: 40,
+          bore: 40,
+          depth: 22,
+          stop: 1.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 40,
+        p: [0, 0, -23.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø40'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 40,
+        p: [0, 0, 23.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø40'
+      }
+    ]
+  },
+  {
+    id: 'ppr-coupling-50',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR Ø50',
+    def: false,
+    file: 'ppr-coupling-50.kmb',
+    bbox: [-32, -32, -26.5, 32, 32, 26.5],
+    tris: 384,
+    parts: ['body'],
+    meta: {
+      fit: 'pcoupling',
+      mat: 'ppr',
+      d: [50, 50],
+      bore: [50, 50],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 50,
+          bore: 50,
+          depth: 25,
+          stop: 1.5
+        },
+        {
+          id: 'b',
+          d: 50,
+          bore: 50,
+          depth: 25,
+          stop: 1.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 50,
+        p: [0, 0, -26.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø50'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 50,
+        p: [0, 0, 26.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø50'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbow-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR 90° Ø20',
+    def: false,
+    file: 'ppr-elbow-20.kmb',
+    bbox: [-14.75, -14.75, -25.5, 14.75, 25.5, 14.75],
+    tris: 2720,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbow',
+      mat: 'ppr',
+      d: [20, 20],
+      bore: [20, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        }
+      ],
+      turn: 90
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -25.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 25.5, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbow-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR 90° Ø25',
+    def: false,
+    file: 'ppr-elbow-25.kmb',
+    bbox: [-18.7, -18.75, -18.7, 18.7, 32.35, 32.35],
+    tris: 2728,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbow',
+      mat: 'ppr',
+      d: [25, 25],
+      bore: [25.39, 25.38],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 25.39,
+          depth: 18.4,
+          stop: 13.96
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 25.38,
+          depth: 18.4,
+          stop: 13.96
+        }
+      ],
+      turn: 90
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 32.36, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 32.37],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbow45-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR 45° Ø20',
+    def: false,
+    file: 'ppr-elbow45-20.kmb',
+    bbox: [-14.75, -14.75, -19.45, 14.75, 23.75, 23.8],
+    tris: 1708,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbow45',
+      mat: 'ppr',
+      d: [20, 20],
+      bore: [20, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 4.95
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 20,
+          depth: 14.41,
+          stop: 5.04
+        }
+      ],
+      turn: 45
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -19.45],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 13.75, 13.75],
+        dir: [0, 0.7071, 0.7071],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbow45-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR 45° Ø25',
+    def: false,
+    file: 'ppr-elbow45-25.kmb',
+    bbox: [-30.9, -30.95, -19.15, 19.15, 25.3, 19.2],
+    tris: 1708,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbow45',
+      mat: 'ppr',
+      d: [25, 25],
+      bore: [26, 26],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 26,
+          depth: 18.85,
+          stop: 6.43
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 26,
+          depth: 18.73,
+          stop: 6.55
+        }
+      ],
+      turn: 45
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 25.28, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [-17.88, -17.88, 0],
+        dir: [-0.7071, -0.7071, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbowf-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR Ø20 с внутренней резьбой ½″',
+    def: false,
+    file: 'ppr-elbowf-20.kmb',
+    bbox: [-14.6, -25.3, -25.3, 14.65, 14.65, 14.65],
+    tris: 3694,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbowf',
+      mat: 'ppr',
+      d: [20],
+      bore: [19.83],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 19.83,
+          depth: 14.38,
+          stop: 10.91
+        }
+      ],
+      turn: 90,
+      thr: '1/2'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -25.28],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 0,
+        p: [0, -25.28, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'ppr-elbowf-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Уголок PPR Ø25 с внутренней резьбой ½″',
+    def: false,
+    file: 'ppr-elbowf-25.kmb',
+    bbox: [-32.35, -18.75, -32.35, 18.75, 18.7, 18.7],
+    tris: 3690,
+    parts: ['body'],
+    meta: {
+      fit: 'pelbowf',
+      mat: 'ppr',
+      d: [25],
+      bore: [25.38],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 25.38,
+          depth: 18.4,
+          stop: 13.96
+        }
+      ],
+      turn: 90,
+      thr: '1/2'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, -32.37],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 0,
+        p: [-32.36, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-25x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø25×Ø20',
+    def: false,
+    file: 'ppr-reducer-25x20.kmb',
+    bbox: [-16, -17, -17, 16, 17, 17],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [25, 20],
+      bore: [26, 21],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 26,
+          depth: 13.5,
+          stop: 2.5
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 18.5,
+          stop: -2.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [16, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [-16, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-32x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø32×Ø20',
+    def: false,
+    file: 'ppr-reducer-32x20.kmb',
+    bbox: [-17, -20.75, -20.75, 17, 20.75, 20.75],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [32, 20],
+      bore: [31, 21],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 31,
+          depth: 14,
+          stop: 3
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 20,
+          stop: -3
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [17, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [-17, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-32x25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø32×Ø25',
+    def: false,
+    file: 'ppr-reducer-32x25.kmb',
+    bbox: [-19.5, -20.75, -20.75, 19.5, 20.75, 20.75],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [32, 25],
+      bore: [31, 26],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 31,
+          depth: 14,
+          stop: 5.5
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 26,
+          depth: 25,
+          stop: -5.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [19.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [-19.5, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-40x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø40×Ø20',
+    def: false,
+    file: 'ppr-reducer-40x20.kmb',
+    bbox: [-19, -25.5, -25.5, 19, 25.5, 25.5],
+    tris: 536,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [40, 20],
+      bore: [38, 21],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          bore: 38,
+          depth: 14,
+          stop: 5
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 24,
+          stop: -5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 40,
+        p: [19, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø40'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [-19, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-reducer-40x32',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Муфта PPR переходная Ø40×Ø32',
+    def: false,
+    file: 'ppr-reducer-40x32.kmb',
+    bbox: [-20.5, -25.5, -25.5, 20.5, 25.5, 25.5],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      fit: 'preducer',
+      mat: 'ppr',
+      d: [40, 32],
+      bore: [38, 31],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 40,
+          bore: 38,
+          depth: 14,
+          stop: 6.5
+        },
+        {
+          id: 'b',
+          d: 32,
+          bore: 31,
+          depth: 27,
+          stop: -6.5
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 40,
+        p: [20.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø40'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 32,
+        p: [-20.5, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø20',
+    def: false,
+    file: 'ppr-tee-20.kmb',
+    bbox: [-14.75, -14.75, -25.5, 14.75, 25.5, 25.5],
+    tris: 1106,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [20, 20, 20],
+      bore: [20, 20, 20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        },
+        {
+          id: 'c',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 11
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, -25.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 25.5, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [0, 0, 25.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø25',
+    def: false,
+    file: 'ppr-tee-25.kmb',
+    bbox: [-29, -18.25, -18.25, 29, 18.25, 29.5],
+    tris: 706,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [25, 25, 25],
+      bore: [25, 25, 25],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 25,
+          depth: 16.5,
+          stop: 12.5,
+          free: true
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 25,
+          depth: 17,
+          stop: 12.5,
+          free: true
+        },
+        {
+          id: 'c',
+          d: 25,
+          bore: 25,
+          depth: 16.5,
+          stop: 12.5,
+          free: true
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-29, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 29.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 25,
+        p: [29, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-25x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø25×Ø20 (переходной)',
+    def: false,
+    file: 'ppr-tee-25x20.kmb',
+    bbox: [-28, -16.75, -16.75, 28, 16.75, 27],
+    tris: 788,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [25, 20, 25],
+      bore: [26, 21, 26],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 25,
+          bore: 26,
+          depth: 15,
+          stop: 13,
+          free: true
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 16.5,
+          stop: 10.5,
+          free: true
+        },
+        {
+          id: 'c',
+          d: 25,
+          bore: 26,
+          depth: 15,
+          stop: 13,
+          free: true
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [-28, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 27],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 25,
+        p: [28, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-32x20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø32×Ø20 (переходной)',
+    def: false,
+    file: 'ppr-tee-32x20.kmb',
+    bbox: [-28, -20, -20, 28, 20, 30],
+    tris: 780,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [32, 20, 32],
+      bore: [31, 21, 31],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 31,
+          depth: 12.5,
+          stop: 15.5,
+          free: true
+        },
+        {
+          id: 'b',
+          d: 20,
+          bore: 21,
+          depth: 19.5,
+          stop: 10.5,
+          free: true
+        },
+        {
+          id: 'c',
+          d: 32,
+          bore: 31,
+          depth: 12.5,
+          stop: 15.5,
+          free: true
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [-28, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 30],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 32,
+        p: [28, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      }
+    ]
+  },
+  {
+    id: 'ppr-tee-32x25',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Тройник PPR Ø32×Ø25 (переходной)',
+    def: false,
+    file: 'ppr-tee-32x25.kmb',
+    bbox: [-31, -20, -20, 31, 20, 30],
+    tris: 788,
+    parts: ['body'],
+    meta: {
+      fit: 'ptee',
+      mat: 'ppr',
+      d: [32, 25, 32],
+      bore: [31, 26, 31],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 32,
+          bore: 31,
+          depth: 15.5,
+          stop: 15.5,
+          free: true
+        },
+        {
+          id: 'b',
+          d: 25,
+          bore: 26,
+          depth: 17,
+          stop: 13,
+          free: true
+        },
+        {
+          id: 'c',
+          d: 32,
+          bore: 31,
+          depth: 15.5,
+          stop: 15.5,
+          free: true
+        }
+      ]
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [-31, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 30],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø25'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 32,
+        p: [31, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø32'
+      }
+    ]
+  },
+  {
+    id: 'ppr-walle-20',
+    section: 'plumbing',
+    type: 'fit',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Водорозетка PPR Ø20 с внутренней резьбой ½″',
+    def: false,
+    file: 'ppr-walle-20.kmb',
+    bbox: [-34.5, -26.5, -15.05, 34.5, 32, 33],
+    tris: 2966,
+    parts: ['body'],
+    meta: {
+      fit: 'pwalle',
+      mat: 'ppr',
+      d: [20],
+      bore: [20],
+      c: [0, 0, 0],
+      pipe: [
+        {
+          id: 'a',
+          d: 20,
+          bore: 20,
+          depth: 14.5,
+          stop: 12
+        }
+      ],
+      turn: 90,
+      thr: '1/2'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, -26.5, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'труба Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 0,
+        p: [0, 0, 33],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'резьба ½″'
       }
     ]
   },
@@ -173802,6 +175504,106 @@ const LIBMODELS = [
       kind: 'bowlKit'
     },
     ports: []
+  },
+  {
+    id: 'viega-multiplex',
+    section: 'plumbing',
+    type: 'bsif',
+    brand: 'Viega',
+    series: 'Multiplex',
+    art: 'уточнить',
+    name: 'Сифон Viega Multiplex для ванны (выпуск + перелив)',
+    def: true,
+    file: 'viega-multiplex.kmb',
+    bbox: [-386.5, -62.4, -148.55, 287.05, 37.9, 570.35],
+    tris: 17942,
+    parts: ['sif', 'head', 'pipe'],
+    meta: {
+      head: {
+        x: -355.1,
+        y: -18.2,
+        z: 531.1,
+        d: 88.7
+      },
+      siphon: {
+        x0: -76.6,
+        x1: 286.7,
+        z0: -148.1
+      },
+      overflow: {
+        dx: -353,
+        dz: 532
+      }
+    },
+    ports: []
+  },
+  {
+    id: 'viega-vario-70',
+    section: 'plumbing',
+    type: 'vdr',
+    brand: 'Viega',
+    series: 'Advantix Vario',
+    art: 'уточнить',
+    name: 'Трап Viega Advantix Vario 70 (профиль, торцы, сифон)',
+    def: true,
+    file: 'viega-vario-70.kmb',
+    bbox: [-646.05, -55.05, -175.4, 555.95, 301, 0.05],
+    tris: 19927,
+    parts: ['sec', 'endl', 'endr', 'sif', 'spout'],
+    profile: {
+      part: 'sec',
+      axis: 'x',
+      len: 1202,
+      w: 109.75,
+      h: 30.15,
+      cu: 0.61,
+      cv: -12.57,
+      A: 935.71,
+      Iu: 31678.16,
+      Iv: 1357766.24
+    },
+    meta: {
+      len: 1202,
+      endLen: 45,
+      legSpan: [505, 215],
+      stack: 175.4,
+      siphon: {
+        z0: -175.4,
+        z1: -35.4,
+        outZ: -125.9,
+        outY: 300.8
+      }
+    },
+    ports: []
+  },
+  {
+    id: 'viega-vario-70-leg',
+    section: 'plumbing',
+    type: 'vleg',
+    brand: 'Viega',
+    series: 'Advantix Vario',
+    art: 'уточнить',
+    name: 'Опора трапа Viega Advantix Vario (одна ножка)',
+    def: true,
+    file: 'viega-vario-70-leg.kmb',
+    bbox: [-14.95, -52.05, 0.8, 14.9, 52.05, 137.8],
+    tris: 4550,
+    parts: ['foot', 'up'],
+    meta: {
+      cutZ: 35,
+      top: 137.8,
+      rods: [
+        {
+          y: -42,
+          r: 3.5
+        },
+        {
+          y: 42,
+          r: 3.5
+        }
+      ]
+    },
+    ports: []
   }
 ];
 
@@ -174028,6 +175830,10 @@ function libModelInfo(id) {
 /** Records of a section and type (e.g. 'plumbing', 'inst'), optionally of one brand. */
 function libModelsOf(section, type, brand) {
   return LIBMODELS.filter(m => m.section === section && m.type === type && (!brand || m.brand === brand));
+}
+/** The default record of a section and type (the one with def, e.g. the kitchen sink 'ksink' or the kitchen mixer 'kmix'), or null. */
+function libModelDef(section, type) {
+  return libModelsOf(section, type).find(m => m.def) || null;
 }
 /** The default model of a brand within the section and type (the record with def), or null. */
 function libModelDefault(section, type, brand) {
@@ -199167,6 +200973,85 @@ checkRule('fix-drain-tece', {
   }
 });
 
+// ===== blocks/plumbing/drain-vario.js =====
+/**
+ * blocks/plumbing/drain-vario
+ *
+ * The Viega Advantix Vario channel in the floor drain fixture (FIXK.fdrain, cfg.model 'vario') from the models of the manufacturer: the section of the profile (type vdr, part `sec`) is
+ * extruded to the cut length of the channel, its two end pieces stand at the ends, the siphon with the outlet and the legs (type vleg, one leg of the kit) come from the same files.
+ * The old procedural graphics of the channel are gone: until the models are loaded nothing is drawn. The mounting height, the port, the checks and the bill of materials stay in drains.js.
+ */
+
+
+
+/** The distance of the outer legs from the ends of the section in the model, mm (505 from the middle of the section of 1202 mm: 601 − 505), and the offset of the inner pair. */
+const VD_END = 96,
+  VD_INNER = 215,
+  /** The least distance between two legs of a cut channel, mm (the legs of the model are 215–290 mm apart). */
+  VD_GAP = 100;
+/** True for the Vario channel of the fixture (cfg.model). */
+const vdIs = c => !!c && c.model === 'vario';
+/** The records of the Vario channel and of its leg in the database: { u (channel), g (leg) } (null while the database has none). */
+function vdRecs() {
+  const u = libModelsOf('plumbing', 'vdr')[0] || null,
+    g = libModelsOf('plumbing', 'vleg')[0] || null;
+  return u && g ? { u, g } : null;
+}
+/** The height of the kit by the model, mm: from the feet of the legs (and the foot of the siphon) to the top of the channel, or 0 when the database has no model. */
+function vdStack() {
+  const R = vdRecs();
+  return R ? R.u.meta.stack : 0;
+}
+/** The cache key part of the 3D item: the flags that the models are loaded. */
+function vdKey() {
+  const R = vdRecs();
+  return R ? [libModelReady(R.u.id), libModelReady(R.g.id)] : 0;
+}
+/** The x of the legs of a channel of the cut length L (local frame, the middle of the channel is 0): the two outer ones at the distance of the model from the ends, the inner pair when it fits. */
+function vdLegX(L) {
+  const o = L / 2 - VD_END,
+    xs = [-o, o];
+  if (o - VD_INNER >= VD_GAP) xs.push(-VD_INNER, VD_INNER);
+  return xs.sort((a, b) => a - b);
+}
+/**
+ * Draws the channel: the middle of its section at (0, y), the top of the profile at z, the feet of the legs on the plate zs. L is the cut length (the section between the end pieces).
+ * Returns false while a model is not loaded (the loading starts).
+ */
+function vdBuild(mb, L, y, z, zs) {
+  const R = vdRecs();
+  if (!R) return false;
+  const U = libModel(R.u.id),
+    G = libModel(R.g.id);
+  if (!U || !G) return false;
+  const m = R.u.meta;
+  profileExtrude(mb, R.u.id, (s, u, v) => [s, y + u, z + v], -L / 2, L / 2);
+  const e = (m.len - L) / 2; // the end pieces of the model stand at the ends of the section of 1202 mm
+  libModelPut(mb, U, ['endl'], (px, py, pz) => [px + e, y + py, z + pz]);
+  libModelPut(mb, U, ['endr'], (px, py, pz) => [px - e, y + py, z + pz]);
+  libModelPut(mb, U, ['sif', 'spout'], (px, py, pz) => [px, y + py, z + pz]);
+  // the legs: the foot on the plate, the clamp at the body; the rods between them follow the height of the floor
+  const g = R.g.meta,
+    zt = z - m.stack, // the foot level of the legs of the model under this channel
+    dz = zt - zs,
+    col = '#4a4f55';
+  for (const x of vdLegX(L)) {
+    libModelPut(mb, G, ['foot'], (px, py, pz) => [x + px, y + py, zs + pz]);
+    libModelPut(mb, G, ['up'], (px, py, pz) => [x + px, y + py, zt + pz]);
+    if (dz > 0.5) {
+      mb.tag('Стержни опоры');
+      for (const r of g.rods) mb.tube([x, y + r.y, zs + g.cutZ - 0.5], [x, y + r.y, zt + g.cutZ + 0.5], r.r, col, 10);
+      mb.tag('');
+    }
+  }
+  return true;
+}
+/** The record of the channel for the panel and the notes: { stack, siphon: { outY, outZ } } or null. */
+function vdInfo() {
+  const R = vdRecs();
+  return R ? libModelInfo(R.u.id).meta : null;
+}
+
 // ===== blocks/plumbing/hose-solver.js =====
 /**
  * blocks/plumbing/hose-solver
@@ -199978,6 +201863,83 @@ function mfPutMod(mb, it, ids) {
   return false;
 }
 
+// ===== blocks/plumbing/mixers-models.js =====
+/**
+ * blocks/plumbing/mixers-models
+ *
+ * Hansgrohe Tecturis basin mixers: the records of the catalogue of basin mixers and the placement of the manufacturer model into the mixer.
+ * The records join the GROHE ones of mixers.js (category «mix»); the geometry comes from the library models (models/src/plumbing/mix),
+ * the sizes are taken from the geometry of the models. The article and the price are unknown (not in the archive): «уточнить».
+ */
+
+
+
+const TEC_NOTE = 'Артикул и цена — уточнить (в архиве модели их нет); размеры сняты с 3D-модели';
+SANLIB0.push(
+  {
+    id: 'hansgrohe-tecturis-deck-1',
+    lib: 'hansgrohe-tecturis-deck-1',
+    cat: 'mix',
+    brand: 'Hansgrohe',
+    series: 'Tecturis',
+    mount: 'deck',
+    ctrl: '1',
+    style: 'round',
+    name: 'Hansgrohe Tecturis однорычажный на раковину, прямой излив',
+    sizes: [{ k: '—', art: 'уточнить', price: 0, H: 150, spH: 90, reach: 129, n: 'прямой излив' }],
+    def: '—',
+    feats: ['Однорычажный, прямой излив', TEC_NOTE]
+  },
+  {
+    id: 'hansgrohe-tecturis-deck-2',
+    lib: 'hansgrohe-tecturis-deck-2',
+    cat: 'mix',
+    brand: 'Hansgrohe',
+    series: 'Tecturis',
+    mount: 'deck',
+    ctrl: '1',
+    style: 'round',
+    name: 'Hansgrohe Tecturis однорычажный на раковину, изогнутый излив',
+    sizes: [{ k: '—', art: 'уточнить', price: 0, H: 184, spH: 109, reach: 119, n: 'изогнутый излив' }],
+    def: '—',
+    feats: ['Однорычажный, изогнутый излив', TEC_NOTE]
+  },
+  {
+    id: 'hansgrohe-tecturis-wall',
+    lib: 'hansgrohe-tecturis-wall',
+    cat: 'mix',
+    brand: 'Hansgrohe',
+    series: 'Tecturis',
+    mount: 'wall',
+    ctrl: '1',
+    style: 'round',
+    name: 'Hansgrohe Tecturis настенный (скрытый монтаж)',
+    sizes: [{ k: '—', art: 'уточнить', price: 0, reach: 170, cc: 96, n: 'внешняя часть: излив и рычаг' }],
+    def: '—',
+    body: { art: 'уточнить', price: 0, n: 'Скрытая часть смесителя Hansgrohe Tecturis (артикул уточнить)' },
+    feats: [
+      'Вылет излива 170 мм, межосевое 96 мм',
+      'Нужна скрытая часть (артикул уточнить) — закладывается до отделки',
+      TEC_NOTE
+    ]
+  }
+);
+
+/** True when the record M of a basin mixer has a library model (Tecturis) and it is loaded. */
+function mixLibReady(M) {
+  return !M || !M.lib || libModelReady(M.lib);
+}
+/**
+ * Puts the library model of the mixer M into the mesh: map(x, y, z) places a point of the model (x across, y into the basin, z up from
+ * the deck or from the axis of the wall mixer). Returns false when the mixer has no model or it is not loaded yet.
+ */
+function mixLibPut(mb, M, map) {
+  const m = M && M.lib ? libModel(M.lib) : null;
+  if (!m) return false;
+  libModelPut(mb, m, ['body'], map);
+  return true;
+}
+
 // ===== blocks/plumbing/pipe-bend.js =====
 /**
  * blocks/plumbing/pipe-bend
@@ -200728,6 +202690,11 @@ function snapPipes(list) {
  * database (model.json «meta»), so a new size is added by data only. The sites (which fitting stands where) are found once per
  * document version; the pipe cuts its ends and its run at the fittings in build3 (pipes.js) and the specification names the
  * articles. Without the loaded files the pipe keeps its factory graphics (no trims, no models).
+ *
+ * PPR pipes (polypropylene, water and heating) get the same machinery with the models of the owner's pack (kinds pelbow, pelbow45, ptee,
+ * pcoupling, preducer, pelbowf, pwalle; no brand, no article): the choice is by kind and diameters, a diameter that has no model takes the
+ * nearest model of the kind scaled uniformly (pprPick: ports and stops scale together, the scale is `job.k`), the colour of the PPR parts comes from
+ * the system of the pipe, the brass parts keep theirs. The specification rows of PPR stay generic (pipes.js): these jobs only draw and trim.
  */
 
 
@@ -200787,6 +202754,52 @@ function fitEligible(e) {
     !!FIT_SLEEVE[e.mat] &&
     (e.d === 16 || e.d === 20 || e.d === 25)
   );
+}
+/** A PPR (polypropylene) water or heating pipe: it gets the fittings of the PPR models (see the head of the file). */
+function fitPpr(e) {
+  return (
+    e.type === 'pipe' &&
+    !!e.pts &&
+    e.pts.length > 1 &&
+    /^PPR/.test(e.mat || '') &&
+    (pkind(e) === 'water' || pkind(e) === 'heat') &&
+    e.d >= 16 &&
+    e.d <= 63
+  );
+}
+/** The pipes that the sites are built for: TECE (PE-Xc / metal-plastic) and PPR. */
+const fitAny = e => fitEligible(e) || fitPpr(e);
+/** Largest deviation between the ratios target / bore over the ports that a scaled model may have (the ports must still fit the pipes). */
+const PPR_MAXERR = Math.log(1.3);
+/** Limits of the logarithm of the uniform scale of a model (×0,7 … ×2). */
+const PPR_KMIN = Math.log(0.7),
+  PPR_KMAX = Math.log(2);
+/**
+ * The PPR model for a kind and the diameters of the pipes at its ports: { m, k } — the record and the uniform scale (1 when the diameters are in the model),
+ * or null. The scale brings the bores of the ports (meta.bore) to the diameters; of several models the one whose ports fit best wins (a reducer of another ratio is
+ * scaled and its ports are a little off), then the one with the scale nearest to 1.
+ */
+function pprPick(kind, targets) {
+  let best = null;
+  for (const m of fitIndex()[kind] || []) {
+    const bore = m.meta.bore;
+    if (!bore || bore.length !== targets.length) continue;
+    const lr = targets.map((t, i) => Math.log(t / bore[i]));
+    const lk = lr.reduce((x, y) => x + y, 0) / lr.length;
+    const err = Math.max(...lr.map(x => Math.abs(x - lk)));
+    if (err > PPR_MAXERR) continue;
+    if (lk < PPR_KMIN || lk > PPR_KMAX) continue; // a model is not stretched beyond a reasonable size
+    const score = err * 3 + Math.abs(lk);
+    if (!best || score < best.score) best = { m, k: Math.exp(lk), score };
+  }
+  return best && { m: best.m, k: best.k };
+}
+/** Stop of the port id of a record (distance from the point c to the end of the pipe along the axis), scaled by k. */
+const fitStopK = (m, id, k) => fitPipePort(m, id).stop * (k || 1);
+/** fitXf with a uniform scale k about the point c of the model. */
+function fitXfK(P, c, a1, a2, w1, w2, k) {
+  const f = fitXf(P, c, a1, a2, w1, w2);
+  return !k || k === 1 ? f : (x, y, z) => f(c[0] + (x - c[0]) * k, c[1] + (y - c[1]) * k, c[2] + (z - c[2]) * k);
 }
 /** Orthonormal basis from two vectors (the second is made perpendicular to the first). */
 function fitBasis(a, b) {
@@ -200875,7 +202888,7 @@ function fitSites() {
     if (!S_.has(id)) S_.set(id, { jobs: [], endJob: [null, null], own: [], turn: {} });
     return S_.get(id);
   };
-  const list = S.ents.filter(e => e.type === 'pipe' && visible(e) && fitEligible(e));
+  const list = S.ents.filter(e => e.type === 'pipe' && visible(e) && fitAny(e));
   fitMemo = { ver: documentState.docVer, S: S_ };
   // free ends: not at a fixture port
   const ends = [];
@@ -200895,6 +202908,7 @@ function fitSites() {
   }
   const add = job => {
     job.owner = job.owner || job.trims[0].id;
+    if (job.m.meta.mat === 'ppr') job.rows = []; // the specification of PPR is counted by pipes.js (generic rows), the models only draw
     // the press sleeves stand on the axes of the ports of the fitting (the pipe ends are brought onto them), not on the drawn pipe line
     if (job.xf && job.m && job.m.meta && job.m.meta.c && job.sleeves && job.sleeves.length) {
       const jp = fitJobPorts(job);
@@ -200913,6 +202927,7 @@ function fitSites() {
     if (job.turnI != null) site(job.owner).turn[job.turnI] = job;
   };
   const sleeveFor = (e, P, dir, stop) => {
+    if (fitPpr(e)) return { m: null, P: fvAdd(P, dir, stop), dir }; // PPR is welded: no sleeve
     const m = fitSleeve(e.mat, e.d);
     return m ? { m, P: fvAdd(P, dir, stop), dir } : null;
   };
@@ -200927,6 +202942,7 @@ function fitSites() {
         !used.has(b) &&
         b.e !== a.e &&
         b.g === a.g &&
+        fitPpr(b.e) === fitPpr(a.e) &&
         dist({ x: a.p[0], y: a.p[1] }, { x: b.p[0], y: b.p[1] }) < 20 &&
         Math.abs(a.p[2] - b.p[2]) < 40
       )
@@ -200944,7 +202960,7 @@ function fitSites() {
   for (const h of list) {
     for (const t of pipeTeesOf(h)) {
       const b = byId(t.branch);
-      if (!b || !fitEligible(b)) continue;
+      if (!b || !fitAny(b) || fitPpr(b) !== fitPpr(h)) continue;
       const en = ends
         .filter(x => x.e === b && !used.has(x))
         .sort((x, y) => dist({ x: x.p[0], y: x.p[1] }, t.p) - dist({ x: y.p[0], y: y.p[1] }, t.p))[0];
@@ -200955,17 +202971,20 @@ function fitSites() {
   }
   // --- ends at fixture ports: wall elbow, eurocone connector
   for (const { en, q } of portEnds) {
-    const job = fitPortEnd(en, q, sleeveFor);
+    const job = fitPpr(en.e) ? pprPortEnd(en, q, sleeveFor) : fitPortEnd(en, q, sleeveFor);
     if (job) add(job);
   }
   // --- 90° turns of a pipe: the elbow of the library instead of the bend (pipe property «turns», default the elbow)
-  for (const e of list) for (const job of fitTurns(e, sleeveFor, S_.get(e.id))) add(job);
+  for (const e of list)
+    for (const job of fitPpr(e) ? pprTurns(e, sleeveFor, S_.get(e.id)) : fitTurns(e, sleeveFor, S_.get(e.id))) add(job);
   // --- 90° bends of the pipe near the floor: the clip of the bend (only where no elbow stands)
-  for (const e of list) for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) add(job);
+  for (const e of list)
+    if (fitEligible(e)) for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) add(job);
   return S_;
 }
 /** A job of two pipe ends at one point: coupling, reducer or elbow. */
 function fitJoint(a, b, P, sleeveFor) {
+  if (fitPpr(a.e)) return pprJoint(a, b, P);
   const ang = (Math.acos(Math.max(-1, Math.min(1, fv.dot(a.dir, b.dir)))) * 180) / Math.PI;
   const straight = ang > 176,
     elbow = Math.abs(ang - 90) <= 4;
@@ -201018,6 +203037,23 @@ function fitTee3(grp, P, sleeveFor) {
         br = grp[k];
       if (fv.dot(r1.dir, r2.dir) > -Math.cos((4 * Math.PI) / 180)) continue;
       if (Math.abs(fv.dot(br.dir, r1.dir)) > 0.07) continue;
+      if (fitPpr(r1.e)) {
+        // PPR: the run has one diameter (a tee of the models has equal run sockets), the branch may be smaller
+        const pk = r1.d === r2.d ? pprPick('ptee', [r1.d, br.d, r2.d]) : null;
+        if (!pk) continue;
+        return fitTeeJob(
+          pk.m,
+          P,
+          r1,
+          r2,
+          br,
+          sleeveFor,
+          [r1, r2, br].map(x => ({ id: x.e.id, i: x.i, en: x })),
+          [],
+          undefined,
+          pk.k
+        );
+      }
       const pick = (x, y) => fitFind('tee', m => m.meta.d[0] === x.d && m.meta.d[2] === y.d && m.meta.d[1] === br.d);
       const swap = !pick(r1, r2);
       const [ra, rc] = swap ? [r2, r1] : [r1, r2];
@@ -201037,19 +203073,20 @@ function fitTee3(grp, P, sleeveFor) {
   return null;
 }
 /** The tee job for given ends (run a, run c, branch) and what to trim / cut. */
-function fitTeeJob(m, P, ra, rc, br, sleeveFor, trims, cuts, owner) {
-  const st = id => fitPipePort(m, id).stop;
+function fitTeeJob(m, P, ra, rc, br, sleeveFor, trims, cuts, owner, k) {
+  const st = id => fitStopK(m, id, k);
   const sl = [
     sleeveFor(ra.e, P, ra.dir, st('a')),
     sleeveFor(br.e, P, br.dir, st('b')),
     sleeveFor(rc.e, P, rc.dir, st('c'))
   ];
   if (sl.some(x => !x)) return null;
-  const xf = fitXf(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, ra.dir, br.dir);
+  const xf = fitXfK(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, ra.dir, br.dir, k);
   const stopOf = { [ra.e.id + ':' + ra.i]: st('a'), [rc.e.id + ':' + rc.i]: st('c'), [br.e.id + ':' + br.i]: st('b') };
   return {
     kind: 'tee',
     m,
+    k: k || 1,
     P,
     xf,
     sleeves: sl,
@@ -201058,7 +203095,7 @@ function fitTeeJob(m, P, ra, rc, br, sleeveFor, trims, cuts, owner) {
       .filter(t => t.en)
       .map(t => ({ id: t.id, i: t.i, t: stopOf[t.id + ':' + t.i] - fv.dot(fv.sub(t.en.p, P), t.en.dir) })),
     cuts,
-    rows: [fitRow(m), ...sl.map(s => fitRow(s.m))]
+    rows: [fitRow(m), ...sl.filter(s => s.m).map(s => fitRow(s.m))]
   };
 }
 /** A tee on the run of the pipe h where the pipe b ends (t — the tee of the network). */
@@ -201075,8 +203112,11 @@ function fitTeeRun(h, t, bEnd, sleeveFor) {
   const u = fvN([c.x - a.x, c.y - a.y, zs[t.i + 1] - zs[t.i]]);
   const bd = bEnd.dir;
   if (Math.abs(fv.dot(u, bd)) > 0.07) return null;
-  const m = fitFind('tee', x => x.meta.d[0] === h.d && x.meta.d[2] === h.d && x.meta.d[1] === bEnd.d);
-  if (!m) return null;
+  const pk = fitPpr(h)
+    ? pprPick('ptee', [h.d, bEnd.d, h.d])
+    : { m: fitFind('tee', x => x.meta.d[0] === h.d && x.meta.d[2] === h.d && x.meta.d[1] === bEnd.d), k: 1 };
+  if (!pk || !pk.m) return null;
+  const m = pk.m;
   const ra = { e: h, i: -1, d: h.d, dir: [-u[0], -u[1], -u[2]], p: P },
     rc = { e: h, i: -2, d: h.d, dir: u, p: P };
   const br = { e: bEnd.e, i: bEnd.i, d: bEnd.d, dir: bd, p: bEnd.p };
@@ -201088,8 +203128,9 @@ function fitTeeRun(h, t, bEnd, sleeveFor) {
     br,
     sleeveFor,
     [{ id: bEnd.e.id, i: bEnd.i, en: bEnd }],
-    [{ id: h.id, P, a: fitPipePort(m, 'a').stop, c: fitPipePort(m, 'c').stop }],
-    h.id
+    [{ id: h.id, P, a: fitStopK(m, 'a', pk.k), c: fitStopK(m, 'c', pk.k) }],
+    h.id,
+    pk.k
   );
   if (job) {
     job.owner = h.id;
@@ -201321,8 +203362,8 @@ function fitNoElbowRec(e) {
 }
 /** The elbow job at the vertex i of the pipe (or null): the pipe turns there without a bend; checked against the current point q. */
 function fitTurnJob(e, i, q) {
-  if (e.turns === 'bend' || !fitEligible(e)) return null;
-  if (e.turns === 'auto') {
+  if (!fitAny(e) || (e.turns === 'bend' && !fitPpr(e))) return null; // a PPR pipe cannot be bent: the turn property does not apply
+  if (e.turns === 'auto' && !fitPpr(e)) {
     const pl = bendPlan(e),
       pv = pl && pl.get(i);
     if (!pv || !pv.elbow) return null;
@@ -201392,19 +203433,30 @@ function fitOwnedRows(e) {
 }
 /** Number of the jobs on the pipe and their loaded states: part of the 3D key of the pipe. */
 function fitKey(e) {
-  if (!fitEligible(e)) return null;
+  if (!fitAny(e)) return null;
   const s = fitSites().get(e.id);
-  return s ? s.jobs.map(j => [j.m.id, fitReady(j), Math.round(j.P[0]), Math.round(j.P[1]), Math.round(j.P[2])]) : null;
+  const jk = fitPpr(e) ? pprJointPick(e) : null;
+  const jobs = s
+    ? s.jobs.map(j => [
+        j.m.id,
+        fitReady(j),
+        Math.round((j.k || 1) * 1000),
+        Math.round(j.P[0]),
+        Math.round(j.P[1]),
+        Math.round(j.P[2])
+      ])
+    : null;
+  return jk ? [jobs, jk.m.id, fitReady({ m: jk.m, sleeves: [] })] : jobs;
 }
 /** All models of the job are loaded (the request of loading is started for the missing ones). */
 function fitReady(j) {
   let ok = true;
-  for (const id of [j.m.id, ...j.sleeves.map(s => s.m.id)]) if (!libModel(id)) ok = false;
+  for (const id of [j.m.id, ...j.sleeves.filter(s => s.m).map(s => s.m.id)]) if (!libModel(id)) ok = false;
   return ok;
 }
 /** Names of the models that a pipe of the site uses (for tests and the card). */
 function fitModelsOf(e) {
-  const s = fitEligible(e) && fitSites().get(e.id);
+  const s = fitAny(e) && fitSites().get(e.id);
   return s ? s.jobs.map(j => j.m.id) : [];
 }
 /** Cuts a polyline (3D points) at the ends and at the cuts: returns the list of the remaining polylines. */
@@ -201462,7 +203514,7 @@ function fitJobPorts(j) {
         b = j.xf(p.p[0] + p.dir[0], p.p[1] + p.dir[1], p.p[2] + p.dir[2]);
       const D = fvN(fv.sub(b, a)),
         t = fv.dot(fv.sub(c, a), D);
-      return { id: p.id, Q: fvAdd(fvAdd(a, D, t), D, fitPipePort(j.m, p.id).stop), D };
+      return { id: p.id, Q: fvAdd(fvAdd(a, D, t), D, fitStopK(j.m, p.id, j.k)), D };
     });
 }
 /**
@@ -201533,12 +203585,14 @@ function fitAlignPaths(paths, jobs) {
  * Plan of the 3D of a pipe: { paths (the polylines to sweep instead of the whole path), put(mb) (places the models), tee(t) (true when
  * the tee of the network is made by a model) }. Jobs whose files are not loaded are left out together with their trims.
  */
-function fitPlan(e, pts) {
-  const none = { paths: [pts], put: () => {}, tee: () => false };
-  if (!fitEligible(e)) return none;
+function fitPlan(e, pts, M) {
+  const none = { paths: [pts], put: () => {}, tee: () => false, joint: () => false };
+  if (!fitAny(e)) return none;
   const s = fitSites().get(e.id);
-  if (!s || !s.jobs.length) return none;
-  const jobs = s.jobs.filter(fitReady);
+  // PPR: the couplings at the joints of the stock lengths (4 m) of the run, from the modules of the pipe M
+  const stick = fitPpr(e) && M ? pprStickJobs(e, M) : [];
+  if ((!s || !s.jobs.length) && !stick.length) return none;
+  const jobs = [...(s ? s.jobs : []), ...stick].filter(fitReady);
   if (!jobs.length) return none;
   let t0 = 0,
     t1 = 0;
@@ -201550,16 +203604,19 @@ function fitPlan(e, pts) {
   const paths = fitAlignPaths(fitCutPath(pts, t0, t1, cuts), jobs);
   return {
     paths,
+    joint: P => jobs.some(j => j.stick && j.owner === e.id && Math.hypot(...fv.sub(j.P, P)) < 1),
     tee: t =>
       jobs.some(
         j => j.kind === 'tee' && j.owner === e.id && j.cuts.some(c => dist({ x: c.P[0], y: c.P[1] }, t.p) < 25)
       ),
-    put(mb) {
+    put(mb, col) {
       for (const j of jobs) {
         if (j.owner !== e.id) continue;
-        if (j.kind !== 'wallown') libModelPut(mb, libModel(j.m.id), ['body'], j.xf);
+        if (j.kind !== 'wallown')
+          libModelPut(mb, j.m.meta.mat === 'ppr' ? pprPaint(libModel(j.m.id), col) : libModel(j.m.id), ['body'], j.xf);
         const jp = fitJobPorts(j);
         for (const sl of j.sleeves) {
+          if (!sl.m) continue;
           const m = libModel(sl.m.id);
           // the sleeve stands on the axis of the port (the pipe is brought onto it), not on the line of the drawn pipe
           const q = jp
@@ -201660,6 +203717,177 @@ function fitFixKey(e) {
   if (e.kind !== 'floorout') return 0;
   const c = e.cfg || {};
   return fitFloorKey(+c.dw || 16, c.top || 'f');
+}
+
+/* ---------- PPR pipes: elbows, tees, couplings, reducers, the threaded elbow of the models of the owner's pack ---------- */
+/** The model with the PPR parts painted in the colour col (the brass parts keep their own): the tag «PPR» of the materials in model.json. */
+function pprPaint(m, col) {
+  return col
+    ? { ...m, parts: { ...m.parts, body: (m.parts.body || []).map(c => (c.tag === 'PPR' ? { ...c, col } : c)) } }
+    : m;
+}
+/** A job of the PPR models: the scaled map, stops and trims of the ends (t — what is cut off the pipe end so that it stands at the stop). */
+function pprJob(kind, pk, P, xf, ends, extra) {
+  return { kind, m: pk.m, k: pk.k, P, xf, sleeves: [], rows: [], cuts: [], ...extra, trims: ends };
+}
+/**
+ * A job of two PPR pipe ends at one point: a coupling (equal diameters), a reducer (the nearest model, scaled), an elbow 90° or 45°
+ * (the angle between the pipes 90° or 135°, equal diameters). Other angles and different diameters at an angle have no model.
+ */
+function pprJoint(a, b, P) {
+  const ang = (Math.acos(Math.max(-1, Math.min(1, fv.dot(a.dir, b.dir)))) * 180) / Math.PI;
+  const straight = ang > 176,
+    e90 = Math.abs(ang - 90) <= 4,
+    e45 = Math.abs(ang - 135) <= 4;
+  if (!straight && !e90 && !e45) return null;
+  let pk,
+    pa = a,
+    pb = b;
+  if (straight) {
+    if (a.d === b.d) pk = pprPick('pcoupling', [a.d, b.d]);
+    else {
+      [pa, pb] = a.d > b.d ? [a, b] : [b, a];
+      pk = pprPick('preducer', [pa.d, pb.d]);
+    }
+  } else if (a.d === b.d) pk = pprPick(e90 ? 'pelbow' : 'pelbow45', [a.d, b.d]);
+  if (!pk) return null;
+  const m = pk.m,
+    da = fitPort(m, 'a').dir,
+    db = fitPort(m, 'b').dir;
+  const xf = straight
+    ? fitXfK(P, m.meta.c, da, fitSideM(da), pa.dir, fitSide(pa.dir), pk.k)
+    : fitXfK(P, m.meta.c, da, db, pa.dir, pb.dir, pk.k);
+  const ends = [pa, pb].map((x, i) => ({
+    id: x.e.id,
+    i: x.i,
+    t: fitStopK(m, ['a', 'b'][i], pk.k) - fv.dot(fv.sub(x.p, P), x.dir)
+  }));
+  return pprJob(straight ? 'joint' : 'elbow', pk, P, xf, ends, { cuts: [] });
+}
+/** The coupling model for the joints of the stock lengths of a PPR pipe: { m, k } or null. */
+function pprJointPick(e) {
+  return pprPick('pcoupling', [e.d, e.d]);
+}
+/** The couplings at the joints of the stock lengths (every 4 m of a run) of a PPR pipe: jobs that cut the pipe at the point (cuts), drawn by the pipe itself. */
+function pprStickJobs(e, M) {
+  const pk = pprJointPick(e),
+    out = [];
+  if (!pk) return out;
+  const m = pk.m,
+    st = fitStopK(m, 'a', pk.k),
+    da = fitPort(m, 'a').dir;
+  for (const run of M.runs)
+    for (const j of run.joints || []) {
+      const P = fvAdd(run.a3, run.u3, j),
+        w = [-run.u3[0], -run.u3[1], -run.u3[2]];
+      out.push(
+        pprJob('joint', pk, P, fitXfK(P, m.meta.c, da, fitSideM(da), w, fitSide(w), pk.k), [], {
+          owner: e.id,
+          stick: true,
+          cuts: [{ id: e.id, P, a: st, c: st }]
+        })
+      );
+    }
+  return out;
+}
+/**
+ * A PPR pipe end at a fixture port (water): the elbow with the inner thread ½″ when the pipe comes at 90° to the direction of the port (the same
+ * test as fitPortStub; the thread looks at the fixture), the wall outlet (water outlet) at a port on a wall; the pipe is cut at the stop of the socket.
+ */
+function pprPortEnd(en, q, sleeveFor) {
+  if (pkind(en.e) !== 'water') return null;
+  const f = q.fix;
+  if (!f) return null;
+  const K = FIXK[f.kind] || {};
+  if (f.kind === 'manifold' || K.fitOwn || K.src) return null;
+  const qd = q.dir ? fitPortDir(f, q.dir) : null;
+  if (qd) {
+    if (Math.abs(fv.dot(en.dir, qd)) > 0.2) return null;
+    const onWall = pwRuns(en.e).some(r => r.i === en.i);
+    const pk = (!onWall && pprPick('pelbowf', [en.d])) || pprPick('pwalle', [en.d]);
+    if (!pk) return null;
+    const m = pk.m,
+      P = fitInWallEnd(en),
+      toFix = [-qd[0], -qd[1], -qd[2]];
+    return pprJob('thrd', pk, P, fitXfK(P, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, toFix, pk.k), [
+      { id: en.e.id, i: en.i, t: fitStopK(m, 'a', pk.k) }
+    ]);
+  }
+  if (!f.host) return null;
+  const w = byId(f.host);
+  if (!w || !w.th || !w.a) return null;
+  const wi = wallInfo(w),
+    P0 = en.p;
+  const off = dot(sub({ x: P0[0], y: P0[1] }, w.a), wi.n);
+  const run = pwRuns(en.e).find(x => x.i === en.i && x.inWall);
+  const Pw = run
+    ? [P0[0] + run.host.n.x * (run.ax + run.host.off), P0[1] + run.host.n.y * (run.ax + run.host.off), P0[2]]
+    : P0;
+  if (Math.abs(off) < w.th / 2 - 5 || Math.abs(off) > w.th / 2 + 40) return null;
+  const room = [wi.n.x * Math.sign(off), wi.n.y * Math.sign(off), 0];
+  if (Math.abs(fv.dot(en.dir, room)) > 0.2) return null;
+  const pk = pprPick('pwalle', [en.d]);
+  if (!pk) return null;
+  const m = pk.m;
+  return pprJob('wall', pk, Pw, fitXfK(Pw, m.meta.c, fitPort(m, 'a').dir, fitPort(m, 'b').dir, en.dir, room, pk.k), [
+    { id: en.e.id, i: en.i, t: fitStopK(m, 'a', pk.k) }
+  ]);
+}
+/**
+ * The elbows at the turns of a PPR pipe: 90° (pelbow) and 45° (pelbow45), any plane; the pipe is cut at the stops (a cut of the path at the corner).
+ * A PPR pipe is not bent: the turn property does not apply, a turn of another angle or without room for the stops stays without a model. Jobs carry turnI.
+ */
+function pprTurns(e, sleeveFor, site0) {
+  const out = [];
+  const zs = pipeZ(e),
+    n = e.pts.length;
+  const Q = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
+  const used = new Array(n).fill(0);
+  if (site0)
+    [0, 1].forEach(k => {
+      const j = site0.endJob[k];
+      const t = j && j.trims.find(x => x.id === e.id && (x.i === 0) === (k === 0));
+      if (t) used[k === 0 ? 0 : n - 2] += Math.max(0, t.t);
+    });
+  for (let i = 1; i < n - 1; i++) {
+    const du = fv.sub(Q[i - 1], Q[i]),
+      dv = fv.sub(Q[i + 1], Q[i]);
+    const l1 = Math.hypot(...du),
+      l2 = Math.hypot(...dv);
+    if (l1 < 1 || l2 < 1) continue;
+    const u = fvN(du),
+      v = fvN(dv),
+      c = fv.dot(u, v);
+    const kind = Math.abs(c) <= 0.07 ? 'pelbow' : Math.abs(c + Math.SQRT1_2) <= 0.07 ? 'pelbow45' : null;
+    if (!kind) continue;
+    const pk = pprPick(kind, [e.d, e.d]);
+    if (!pk) continue;
+    const ia = fitStopK(pk.m, 'a', pk.k),
+      ib = fitStopK(pk.m, 'b', pk.k);
+    if (used[i - 1] + ia > l1 - 5 || used[i] + ib > l2 - 5) continue;
+    used[i - 1] += ia;
+    used[i] += ib;
+    out.push({
+      ...pprJob(
+        'elbow',
+        pk,
+        Q[i],
+        fitXfK(Q[i], pk.m.meta.c, fitPort(pk.m, 'a').dir, fitPort(pk.m, 'b').dir, u, v, pk.k),
+        []
+      ),
+      owner: e.id,
+      turnI: i,
+      cuts: [{ id: e.id, P: Q[i], a: ia, c: ib }]
+    });
+  }
+  return out;
+}
+/** The job of a PPR model at the end i of the pipe whose models are loaded (or null): the pipe does not draw its own thread elbow there. */
+function fitPprEnd(e, i) {
+  if (!fitPpr(e)) return null;
+  const s = fitSites().get(e.id),
+    j = s && s.endJob[i === 0 ? 0 : 1];
+  return j && fitReady(j) ? j : null;
 }
 
 // ===== blocks/plumbing/pipe-inwall.js =====
@@ -202135,6 +204363,7 @@ function pwIssues(e) {
 
 
 
+
 const PCHR = '#c9cdd1',
   PDARK = '#1c1d1f',
   PGREY = '#9aa1a9';
@@ -202203,153 +204432,91 @@ function angleValve(mb, x, z, tx, ty, tz, handle) {
   mb.cyl(x, 34, z + 22, z + 40, 7, PCHR, 16);
   mb.lod('');
 }
-/** Chrome bottle trap under a basin: tail from the drain at (x, y, zTop), outlet into the wall at zOut. */
-function bottleTrap(mb, x, y, zTop, zOut) {
-  mb.tag('Сифон бутылочный');
-  mb.tube([x, y, zTop], [x, y, zTop - 120], 15, PCHR, 24);
-  const zb = zTop - 120;
+/** Colour of the first chunk of a part of a library model as '#rrggbb' (for the tubes that fill the gaps between the pieces). */
+function partHex(M, id) {
+  const c = ((M.parts[id] || [])[0] || {}).col || [0.7, 0.7, 0.7];
+  return (
+    '#' +
+    c
+      .map(v =>
+        Math.round(Math.max(0, Math.min(1, v)) * 255)
+          .toString(16)
+          .padStart(2, '0')
+      )
+      .join('')
+  );
+}
+/** The id of the library siphon of a basin by the mounting: 'open' (visible, Grohe) or 'closed' (inside a vanity, McAlpine); null when the database has none. */
+function basinSiphonId(mount) {
+  const r = libModelsOf('plumbing', 'wsif').find(m => m.meta && m.meta.mount === mount);
+  return r ? r.id : null;
+}
+/**
+ * The siphon of a basin from the model of the manufacturer (type wsif: Grohe for the open mounting, McAlpine inside a vanity): the model is put with its drain axis at (x, y) and the
+ * seat at zTop (the underside of the basin drain); the outlet goes into the wall (y = 0, the finished face) at the height zOut. The real tubes telescope, so the model is cut into three
+ * pieces (`top`, `body`, `arm`): the upper piece goes to zTop, the arm to the wall, and the gaps are filled with a tube of the radius of the model. Until the model is loaded nothing is drawn.
+ */
+function bottleTrap(mb, x, y, zTop, zOut, mount = 'open') {
+  const id = basinSiphonId(mount),
+    M = id && libModel(id);
+  if (!M) return;
+  const m = libModelInfo(id).meta;
+  const zb = zOut - m.zOut; // the seat of the body: its outlet axis is at zOut
+  const dyArm = 0 - (y + m.yEnd); // the end of the outlet comes to the wall face
+  const at = (dx, dy, z) => (px, py, pz) => [x + dx + px, y + dy + py, z + pz];
+  libModelPut(mb, M, ['body'], at(0, 0, zb));
+  libModelPut(mb, M, ['top'], at(0, 0, zTop));
+  libModelPut(mb, M, ['arm'], at(0, dyArm, zb));
+  mb.tag('Труба сифона');
+  const col = partHex(M, 'body');
+  if (zTop - zb > 0) mb.tube([x, y, zb + m.cutZ - 0.5], [x, y, zTop + m.cutZ + 0.5], m.rv, col, 20);
+  if (dyArm < 0) mb.tube([x, y + m.cutY + dyArm - 0.5, zOut], [x, y + m.cutY + 0.5, zOut], m.rh, col, 20);
+  mb.tag('');
+}
+/** Deck mixer for a basin: round body on the deck at (x, y, z) with a short spout forward and a lever; H — height of the body (default 160). */
+function deckMixer(mb, x, y, z, col = PCHR, H) {
+  mb.tag('Смеситель');
+  const h = H || 160,
+    reach = 115;
   plathe(
     mb,
     [
-      [0.1, zb - 140],
-      [24, zb - 140],
-      [30, zb - 132],
-      [30, zb - 20],
-      [24, zb],
-      [16, zb + 4]
+      [0.1, z],
+      [26, z],
+      [26, z + 3],
+      [23, z + 7],
+      [22, h * 0.75 + z],
+      [22, z + h - 12],
+      [20, z + h - 4],
+      [14, z + h]
     ],
     x,
     y,
-    PCHR,
+    col,
     40
   );
-  mb.lod('n');
-  plathe(
-    mb,
-    [
-      [30.5, zb - 70],
-      [31.5, zb - 66],
-      [31.5, zb - 58],
-      [30.5, zb - 54]
-    ],
-    x,
-    y,
-    PCHR,
-    40
-  );
-  mb.lod('');
-  mb.tube([x, y, zb - 40], [x, y - 20, zb - 40], 15, PCHR, 20);
+  mb.tag('Излив');
   mb.sweep(
     roundPath(
       [
-        [x, y - 20, zb - 40],
-        [x, 26, zb - 40],
-        [x, 26, zOut],
-        [x, 0, zOut]
+        [x, y, z + h - 35],
+        [x, y + reach - 18, z + h - 35],
+        [x, y + reach, z + h - 50]
       ],
-      30
+      18
     ).pts,
-    16,
-    PCHR,
+    10,
+    col,
     20
   );
-  mb.tag('Отражатель на стене');
-  mb.sweep(
-    [
-      [x, 0, zOut],
-      [x, 6, zOut]
-    ],
-    34,
-    PCHR,
-    32
-  );
-}
-/**
- * Deck mixer: round body on the deck at (x, y, z). kind 'basin' — a short spout forward; 'kitchen' — a tall body
- * with a U-spout and a side lever.
- */
-function deckMixer(mb, x, y, z, kind, col = PCHR, H) {
-  mb.tag('Смеситель');
-  if (kind === 'kitchen') {
-    const h = H || 330,
-      reach = 220;
-    plathe(
-      mb,
-      [
-        [0.1, z],
-        [30, z],
-        [30, z + 4],
-        [26, z + 8],
-        [24, z + 140],
-        [20, z + 150],
-        [12, z + 155]
-      ],
-      x,
-      y,
-      col,
-      40
-    );
-    const P = roundPath(
-      [
-        [x, y, z + 150],
-        [x, y, z + h],
-        [x, y + reach, z + h],
-        [x, y + reach, z + h - 70]
-      ],
-      70
-    ).pts;
-    mb.sweep(P, 11, col, 24);
-    mb.lod('n');
-    mb.tag('Аэратор');
-    mb.cyl(x, y + reach, z + h - 76, z + h - 70, 10.5, PCHR, 24);
-    mb.cyl(x, y + reach, z + h - 77, z + h - 76, 8, PDARK, 20);
-    mb.lod('');
-    mb.tag('Рычаг');
-    mb.tube([x + 24, y, z + 95], [x + 40, y, z + 95], 12, col, 24);
-    mb.rbox(x + 36, y - 6, z + 90, x + 46, y + 6, z + 170, 4, col, 3);
-  } else {
-    const h = H || 160,
-      reach = 115;
-    plathe(
-      mb,
-      [
-        [0.1, z],
-        [26, z],
-        [26, z + 3],
-        [23, z + 7],
-        [22, h * 0.75 + z],
-        [22, z + h - 12],
-        [20, z + h - 4],
-        [14, z + h]
-      ],
-      x,
-      y,
-      col,
-      40
-    );
-    mb.tag('Излив');
-    mb.sweep(
-      roundPath(
-        [
-          [x, y, z + h - 35],
-          [x, y + reach - 18, z + h - 35],
-          [x, y + reach, z + h - 50]
-        ],
-        18
-      ).pts,
-      10,
-      col,
-      20
-    );
-    mb.lod('n');
-    mb.tag('Аэратор');
-    mb.cyl(x, y + reach, z + h - 57, z + h - 50, 10, PCHR, 20);
-    mb.cyl(x, y + reach, z + h - 58, z + h - 57, 7.5, PDARK, 20);
-    mb.lod('');
-    mb.tag('Рычаг');
-    mb.cyl(x, y, z + h, z + h + 10, 14, col, 28);
-    mb.rbox(x - 7, y - 85, z + h + 4, x + 7, y + 4, z + h + 13, 4, col, 3);
-  }
+  mb.lod('n');
+  mb.tag('Аэратор');
+  mb.cyl(x, y + reach, z + h - 57, z + h - 50, 10, PCHR, 20);
+  mb.cyl(x, y + reach, z + h - 58, z + h - 57, 7.5, PDARK, 20);
+  mb.lod('');
+  mb.tag('Рычаг');
+  mb.cyl(x, y, z + h, z + h + 10, 14, col, 28);
+  mb.rbox(x - 7, y - 85, z + h + 4, x + 7, y + 4, z + h + 13, 4, col, 3);
 }
 /** Wall mixer for a basin: round plate, lever on top, spout. */
 function wallMixer(mb, x, z, col = PCHR) {

@@ -82,7 +82,7 @@
 | `mitreRing` | `src/core/mesh.js` | building (2) |
 | `ribSweep` | `src/core/mesh.js` | electrical (1), plumbing (1) |
 | `ringBand` | `src/core/mesh.js` | hvac (1) |
-| `roundPath` | `src/core/mesh.js` | plumbing (5), hvac (3), building (2), electrical (2), furniture (2), catalog (1), view2d (1), view3d (1) |
+| `roundPath` | `src/core/mesh.js` | plumbing (5), hvac (3), building (2), electrical (2), catalog (1), furniture (1), view2d (1), view3d (1) |
 | `segQ` | `src/core/mesh.js` | plumbing (1) |
 | `angleId` | `src/core/profile.js` | plumbing (3), building (1) |
 | `profileAngle` | `src/core/profile.js` | plumbing (2), building (1) |

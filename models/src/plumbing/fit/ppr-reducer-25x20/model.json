@@ -1,0 +1,96 @@
+{
+  "id": "ppr-reducer-25x20",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "—",
+  "series": "",
+  "art": "—",
+  "name": "Муфта PPR переходная Ø25×Ø20",
+  "default": false,
+  "source": "PPR socket fitting of the owner's pack (sheet number 202), mm, axes of the file kept; no brand, no article; ports, point c and stops are found by tools/ppr-fit-gen.js",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    1091,
+    317,
+    17
+  ],
+  "materials": {
+    "mat9": {
+      "tag": "PPR",
+      "ppr": true
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "preducer",
+    "mat": "ppr",
+    "d": [
+      25,
+      20
+    ],
+    "bore": [
+      26,
+      21
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 25,
+        "bore": 26,
+        "depth": 13.5,
+        "stop": 2.5
+      },
+      {
+        "id": "b",
+        "d": 20,
+        "bore": 21,
+        "depth": 18.5,
+        "stop": -2.5
+      }
+    ]
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 25,
+      "p": [
+        1107,
+        317,
+        17
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "n": "труба Ø25"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 20,
+      "p": [
+        1075,
+        317,
+        17
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "труба Ø20"
+    }
+  ]
+}

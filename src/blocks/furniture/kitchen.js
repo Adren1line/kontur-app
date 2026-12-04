@@ -7,11 +7,12 @@ import { S, ensureLayer, view } from '../../core/document.js';
 import { $, C, TAU, ctx } from '../../core/env.js';
 import { P, add, dist, dot, inPoly, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
-import { MB, roundPath } from '../../core/mesh.js';
+import { MB } from '../../core/mesh.js';
 import { query, queryAny } from '../../core/query.js';
 import { prism3, slabCut } from '../../core/solids.js';
 import { XT } from '../../core/xt.js';
 import { byId, wallInfo } from '../building/index.js';
+import { libModel, libModelDef, libModelPut, libModelReady } from '../catalog/index.js';
 import { defineTools } from '../commands/index.js';
 import { pipeInWallZone } from '../plumbing/index.js';
 import { DEVK } from '../routing/index.js';
@@ -422,6 +423,12 @@ export function kitFrontsOf(e, it) {
   return F;
 }
 const BKc = '#16181b';
+/** The library record of the steel single-bowl sink (Omoikiri) when the sink sk is such a sink, otherwise null. */
+function kitSinkOwn(sk) {
+  return sk.t === 'single' && sk.mat === 'steel' ? libModelDef('plumbing', 'ksink') : null;
+}
+/** Winding flip of a run frame: true when its frame (x along the run, y from the wall) is mirrored. */
+const kitXFlip = r => r.u.x * r.n.y - r.u.y * r.n.x < 0;
 /** Sink of a module: type, mounting, material (the kitchen's material by default). */
 function kitSink(e, m) {
   return {
@@ -461,12 +468,21 @@ function kitSinkGeom(e, m, D = e.cfg.depth) {
   }
   const xs = bowls.flatMap(b => (b.r ? [b.cx - b.r, b.cx + b.r] : [b.x0, b.x1])).concat(wing ? [wing.x0, wing.x1] : []);
   const ys = bowls.flatMap(b => (b.r ? [b.cy - b.r, b.cy + b.r] : [b.y0, b.y1]));
-  const R = {
+  let R = {
     x0: Math.min(...xs) - rim,
     x1: Math.max(...xs) + rim,
     y0: Math.min(...ys) - rim,
     y1: Math.max(...ys) + rim
   };
+  // the steel single bowl is the library model: the bowl and the flange take their size from its record
+  const own = kitSinkOwn(sk);
+  if (own) {
+    const M = own.meta,
+      fy = yc - M.d / 2;
+    bowls.length = 0;
+    bowls.push({ x0: w / 2 - M.bw / 2, x1: w / 2 + M.bw / 2, y0: fy + M.by, y1: fy + M.by + M.bd });
+    R = { x0: w / 2 - M.w / 2, x1: w / 2 + M.w / 2, y0: fy, y1: fy + M.d };
+  }
   const circ = (cx, cy, r, n = 36) =>
     Array.from({ length: n }, (_, i) => [cx + Math.cos((i / n) * TAU) * r, cy + Math.sin((i / n) * TAU) * r]);
   const rect = (a, b, c2, d) => [
@@ -478,9 +494,10 @@ function kitSinkGeom(e, m, D = e.cfg.depth) {
   // the worktop opening: under-mount — each bowl; over-mount — inside the rim; flush — the whole rim
   let holes;
   if (sk.mo === 'flush') holes = [T.r ? circ(w / 2, yc, T.r + rim) : rect(R.x0, R.y0, R.x1, R.y1)];
-  else if (sk.mo === 'under') holes = bowls.map(b => (b.r ? circ(b.cx, b.cy, b.r) : rect(b.x0, b.y0, b.x1, b.y1)));
+  else if (sk.mo === 'under' || own)
+    holes = bowls.map(b => (b.r ? circ(b.cx, b.cy, b.r) : rect(b.x0, b.y0, b.x1, b.y1)));
   else holes = [T.r ? circ(w / 2, yc, T.r + 8) : rect(R.x0 + 12, R.y0 + 12, R.x1 - 12, R.y1 - 12)];
-  return { sk, T, bowls, wing, rim: R, holes, circ, yc };
+  return { sk, T, bowls, wing, rim: R, holes, circ, yc, own };
 }
 /** Cut-outs of the worktop in the run frame (x from the run start): sinks, and the opening of a vent hob. */
 export function kitTopHoles(e, it) {
@@ -918,8 +935,17 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
   const zr = G.sk.mo === 'top' ? zs : G.sk.mo === 'flush' ? zs - 1 : zt - 1;
   const depthB = 190;
   mb.tag(`Мойка ${SINK_T[G.sk.t].n} · ${SINK_M[G.sk.mo]} · ${SINK_MAT[G.sk.mat]}`);
-  // the rim (an outline ring around the bowls) and the wing
   const Rr = G.rim;
+  const flip = kitXFlip(it.r);
+  if (G.own) {
+    // the manufacturer model (flange at the top, the back edge at Rr.y0): nothing is drawn until it is loaded
+    const sm = libModel(G.own.id);
+    if (sm) {
+      const zf = zr + (G.sk.mo === 'under' ? 1 : 2);
+      libModelPut(mb, sm, ['body'], (x, y, z) => xf(it.s0 + (Rr.x0 + Rr.x1) / 2 + x, Rr.y0 + y, zf + z), flip);
+    }
+  }
+  // the rim (an outline ring around the bowls) and the wing
   const quad = (pts, z0, z1, col) =>
     prism3(
       mb,
@@ -927,7 +953,7 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
       [0, 0, z1 - z0],
       col
     );
-  if (G.sk.mo !== 'under') {
+  if (G.sk.mo !== 'under' && !G.own) {
     if (G.T.r) {
       const n = 36,
         r0 = G.T.r,
@@ -959,14 +985,14 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
         if (xs[i + 1] - xs[i] > 1) B(xs[i], Rr.y0 + 25, zr, xs[i + 1], Rr.y1 - 25, zr + 2, sc);
     }
   }
-  if (G.wing) {
+  if (G.wing && !G.own) {
     mb.tag('Крыло мойки (рифлёное)');
     B(G.wing.x0, G.wing.y0, zr - 6, G.wing.x1, G.wing.y1, zr - 4, sc);
     for (let y = G.wing.y0 + 30; y < G.wing.y1 - 20; y += 40)
       B(G.wing.x0 + 20, y, zr - 4, G.wing.x1 - 20, y + 8, zr, sc);
   }
   mb.tag('Чаши мойки');
-  for (const b of G.bowls) {
+  for (const b of G.own ? [] : G.bowls) {
     if (b.r) {
       mb.smooth(true);
       const q = xf(it.s0 + b.cx, b.cy, 0);
@@ -1008,28 +1034,14 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
     mb.smooth(false);
     mb.tag('Чаши мойки');
   }
-  // mixer behind the (first) bowl
-  mb.tag('Смеситель');
-  mb.smooth(true);
-  const bx = G.bowls[0].r ? G.bowls[0].cx : (G.bowls[0].x0 + G.bowls[0].x1) / 2;
-  const by = Rr.y0 - (G.sk.mo === 'under' ? 40 : 0) + 12;
-  const mx = xf(it.s0 + bx, by - 30, zs);
-  mb.cyl(mx[0], mx[1], zs, zs + 260, 18, '#c7ccd2', 16);
-  mb.sweep(
-    roundPath(
-      [
-        [mx[0], mx[1], zs + 240],
-        [mx[0], mx[1], zs + 300],
-        [...xf(it.s0 + bx, by + 120, zs + 300)],
-        [...xf(it.s0 + bx, by + 180, zs + 220)]
-      ],
-      70
-    ).pts,
-    10,
-    '#c7ccd2',
-    14
-  );
-  mb.smooth(false);
+  // the mixer behind the (first) bowl: the manufacturer model (Omoikiri), the spout goes into the bowl
+  const km = libModelDef('plumbing', 'kmix'),
+    kmm = km ? libModel(km.id) : null;
+  if (kmm) {
+    const bx = G.bowls[0].r ? G.bowls[0].cx : (G.bowls[0].x0 + G.bowls[0].x1) / 2;
+    const by = Rr.y0 - (G.sk.mo === 'under' ? 40 : 0) + 12;
+    libModelPut(mb, kmm, ['body'], (x, y, z) => xf(it.s0 + bx + x, by - 30 + y, zs + z), flip);
+  }
 }
 /** Hobs: induction, flex, gas with grates, domino, induction with a built-in hood. */
 function kitHobMesh(mb, e, it, B, xf, zs) {
@@ -1575,7 +1587,11 @@ XT.kitchen = {
   draw(e, color, o, ghost, col) {
     kitDraw(e, ghost ? C.ghost : col, o, ghost);
   },
-  k3: e => [S.ceil],
+  k3: e => [
+    S.ceil,
+    libModelReady((libModelDef('plumbing', 'ksink') || {}).id),
+    libModelReady((libModelDef('plumbing', 'kmix') || {}).id)
+  ],
   build3(e) {
     const mb = MB();
     kitBuild(e, mb);

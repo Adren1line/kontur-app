@@ -9,6 +9,7 @@
 import { TAU } from '../../core/env.js';
 import { sanLoft, seRing } from '../../core/loft.js';
 import { ribSweep, roundPath } from '../../core/mesh.js';
+import { libModel, libModelInfo, libModelPut, libModelsOf } from '../catalog/index.js';
 
 export const PCHR = '#c9cdd1',
   PDARK = '#1c1d1f',
@@ -78,153 +79,91 @@ export function angleValve(mb, x, z, tx, ty, tz, handle) {
   mb.cyl(x, 34, z + 22, z + 40, 7, PCHR, 16);
   mb.lod('');
 }
-/** Chrome bottle trap under a basin: tail from the drain at (x, y, zTop), outlet into the wall at zOut. */
-export function bottleTrap(mb, x, y, zTop, zOut) {
-  mb.tag('Сифон бутылочный');
-  mb.tube([x, y, zTop], [x, y, zTop - 120], 15, PCHR, 24);
-  const zb = zTop - 120;
+/** Colour of the first chunk of a part of a library model as '#rrggbb' (for the tubes that fill the gaps between the pieces). */
+function partHex(M, id) {
+  const c = ((M.parts[id] || [])[0] || {}).col || [0.7, 0.7, 0.7];
+  return (
+    '#' +
+    c
+      .map(v =>
+        Math.round(Math.max(0, Math.min(1, v)) * 255)
+          .toString(16)
+          .padStart(2, '0')
+      )
+      .join('')
+  );
+}
+/** The id of the library siphon of a basin by the mounting: 'open' (visible, Grohe) or 'closed' (inside a vanity, McAlpine); null when the database has none. */
+export function basinSiphonId(mount) {
+  const r = libModelsOf('plumbing', 'wsif').find(m => m.meta && m.meta.mount === mount);
+  return r ? r.id : null;
+}
+/**
+ * The siphon of a basin from the model of the manufacturer (type wsif: Grohe for the open mounting, McAlpine inside a vanity): the model is put with its drain axis at (x, y) and the
+ * seat at zTop (the underside of the basin drain); the outlet goes into the wall (y = 0, the finished face) at the height zOut. The real tubes telescope, so the model is cut into three
+ * pieces (`top`, `body`, `arm`): the upper piece goes to zTop, the arm to the wall, and the gaps are filled with a tube of the radius of the model. Until the model is loaded nothing is drawn.
+ */
+export function bottleTrap(mb, x, y, zTop, zOut, mount = 'open') {
+  const id = basinSiphonId(mount),
+    M = id && libModel(id);
+  if (!M) return;
+  const m = libModelInfo(id).meta;
+  const zb = zOut - m.zOut; // the seat of the body: its outlet axis is at zOut
+  const dyArm = 0 - (y + m.yEnd); // the end of the outlet comes to the wall face
+  const at = (dx, dy, z) => (px, py, pz) => [x + dx + px, y + dy + py, z + pz];
+  libModelPut(mb, M, ['body'], at(0, 0, zb));
+  libModelPut(mb, M, ['top'], at(0, 0, zTop));
+  libModelPut(mb, M, ['arm'], at(0, dyArm, zb));
+  mb.tag('Труба сифона');
+  const col = partHex(M, 'body');
+  if (zTop - zb > 0) mb.tube([x, y, zb + m.cutZ - 0.5], [x, y, zTop + m.cutZ + 0.5], m.rv, col, 20);
+  if (dyArm < 0) mb.tube([x, y + m.cutY + dyArm - 0.5, zOut], [x, y + m.cutY + 0.5, zOut], m.rh, col, 20);
+  mb.tag('');
+}
+/** Deck mixer for a basin: round body on the deck at (x, y, z) with a short spout forward and a lever; H — height of the body (default 160). */
+export function deckMixer(mb, x, y, z, col = PCHR, H) {
+  mb.tag('Смеситель');
+  const h = H || 160,
+    reach = 115;
   plathe(
     mb,
     [
-      [0.1, zb - 140],
-      [24, zb - 140],
-      [30, zb - 132],
-      [30, zb - 20],
-      [24, zb],
-      [16, zb + 4]
+      [0.1, z],
+      [26, z],
+      [26, z + 3],
+      [23, z + 7],
+      [22, h * 0.75 + z],
+      [22, z + h - 12],
+      [20, z + h - 4],
+      [14, z + h]
     ],
     x,
     y,
-    PCHR,
+    col,
     40
   );
-  mb.lod('n');
-  plathe(
-    mb,
-    [
-      [30.5, zb - 70],
-      [31.5, zb - 66],
-      [31.5, zb - 58],
-      [30.5, zb - 54]
-    ],
-    x,
-    y,
-    PCHR,
-    40
-  );
-  mb.lod('');
-  mb.tube([x, y, zb - 40], [x, y - 20, zb - 40], 15, PCHR, 20);
+  mb.tag('Излив');
   mb.sweep(
     roundPath(
       [
-        [x, y - 20, zb - 40],
-        [x, 26, zb - 40],
-        [x, 26, zOut],
-        [x, 0, zOut]
+        [x, y, z + h - 35],
+        [x, y + reach - 18, z + h - 35],
+        [x, y + reach, z + h - 50]
       ],
-      30
+      18
     ).pts,
-    16,
-    PCHR,
+    10,
+    col,
     20
   );
-  mb.tag('Отражатель на стене');
-  mb.sweep(
-    [
-      [x, 0, zOut],
-      [x, 6, zOut]
-    ],
-    34,
-    PCHR,
-    32
-  );
-}
-/**
- * Deck mixer: round body on the deck at (x, y, z). kind 'basin' — a short spout forward; 'kitchen' — a tall body
- * with a U-spout and a side lever.
- */
-export function deckMixer(mb, x, y, z, kind, col = PCHR, H) {
-  mb.tag('Смеситель');
-  if (kind === 'kitchen') {
-    const h = H || 330,
-      reach = 220;
-    plathe(
-      mb,
-      [
-        [0.1, z],
-        [30, z],
-        [30, z + 4],
-        [26, z + 8],
-        [24, z + 140],
-        [20, z + 150],
-        [12, z + 155]
-      ],
-      x,
-      y,
-      col,
-      40
-    );
-    const P = roundPath(
-      [
-        [x, y, z + 150],
-        [x, y, z + h],
-        [x, y + reach, z + h],
-        [x, y + reach, z + h - 70]
-      ],
-      70
-    ).pts;
-    mb.sweep(P, 11, col, 24);
-    mb.lod('n');
-    mb.tag('Аэратор');
-    mb.cyl(x, y + reach, z + h - 76, z + h - 70, 10.5, PCHR, 24);
-    mb.cyl(x, y + reach, z + h - 77, z + h - 76, 8, PDARK, 20);
-    mb.lod('');
-    mb.tag('Рычаг');
-    mb.tube([x + 24, y, z + 95], [x + 40, y, z + 95], 12, col, 24);
-    mb.rbox(x + 36, y - 6, z + 90, x + 46, y + 6, z + 170, 4, col, 3);
-  } else {
-    const h = H || 160,
-      reach = 115;
-    plathe(
-      mb,
-      [
-        [0.1, z],
-        [26, z],
-        [26, z + 3],
-        [23, z + 7],
-        [22, h * 0.75 + z],
-        [22, z + h - 12],
-        [20, z + h - 4],
-        [14, z + h]
-      ],
-      x,
-      y,
-      col,
-      40
-    );
-    mb.tag('Излив');
-    mb.sweep(
-      roundPath(
-        [
-          [x, y, z + h - 35],
-          [x, y + reach - 18, z + h - 35],
-          [x, y + reach, z + h - 50]
-        ],
-        18
-      ).pts,
-      10,
-      col,
-      20
-    );
-    mb.lod('n');
-    mb.tag('Аэратор');
-    mb.cyl(x, y + reach, z + h - 57, z + h - 50, 10, PCHR, 20);
-    mb.cyl(x, y + reach, z + h - 58, z + h - 57, 7.5, PDARK, 20);
-    mb.lod('');
-    mb.tag('Рычаг');
-    mb.cyl(x, y, z + h, z + h + 10, 14, col, 28);
-    mb.rbox(x - 7, y - 85, z + h + 4, x + 7, y + 4, z + h + 13, 4, col, 3);
-  }
+  mb.lod('n');
+  mb.tag('Аэратор');
+  mb.cyl(x, y + reach, z + h - 57, z + h - 50, 10, PCHR, 20);
+  mb.cyl(x, y + reach, z + h - 58, z + h - 57, 7.5, PDARK, 20);
+  mb.lod('');
+  mb.tag('Рычаг');
+  mb.cyl(x, y, z + h, z + h + 10, 14, col, 28);
+  mb.rbox(x - 7, y - 85, z + h + 4, x + 7, y + 4, z + h + 13, 4, col, 3);
 }
 /** Wall mixer for a basin: round plate, lever on top, spout. */
 export function wallMixer(mb, x, z, col = PCHR) {

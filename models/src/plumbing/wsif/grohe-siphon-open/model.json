@@ -1,0 +1,70 @@
+{
+  "id": "grohe-siphon-open",
+  "section": "plumbing",
+  "type": "wsif",
+  "brand": "Grohe",
+  "series": "Siphon",
+  "art": "уточнить",
+  "name": "Сифон Grohe бутылочный для открытого монтажа, выпуск в стену",
+  "default": true,
+  "source": "owner model «Grohe_Siphon сифон для открытых мест» (SketchUp), mm, Z up; drain axis x = y = 0, the seat of the basin drain is the origin, wall rosette at y = -250 (wall at -y); simplified by tools/gen-siphons.js",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    263.5
+  ],
+  "meta": {
+    "mount": "open",
+    "cutZ": -73.5,
+    "cutY": -60,
+    "rv": 16,
+    "rh": 16,
+    "zOut": -170,
+    "yEnd": -250,
+    "dn": 32
+  },
+  "ports": [],
+  "parts": [
+    {
+      "id": "body",
+      "tag": "Сифон Grohe: корпус",
+      "select": {
+        "mat": "body"
+      }
+    },
+    {
+      "id": "top",
+      "tag": "Сифон Grohe: верх",
+      "select": {
+        "mat": "top"
+      }
+    },
+    {
+      "id": "arm",
+      "tag": "Сифон Grohe: выпуск",
+      "select": {
+        "mat": "arm"
+      }
+    }
+  ],
+  "materials": {
+    "body": {
+      "tag": "Сифон Grohe: корпус",
+      "col": "#b4b7ba"
+    },
+    "top": {
+      "tag": "Сифон Grohe: верх",
+      "col": "#b4b7ba"
+    },
+    "arm": {
+      "tag": "Сифон Grohe: выпуск",
+      "col": "#b4b7ba"
+    }
+  }
+}

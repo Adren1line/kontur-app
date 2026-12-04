@@ -177,16 +177,15 @@
         for (const [, o] of window.__kontur.V3.objs)
           o.obj.traverse(m => {
             const p = m.userData && m.userData.part;
-            if (p && /^TECE 7(680|685|34|67)|Угольник PPR/.test(p)) out.add(p.replace(/:.*/, ''));
+            if (p && /^TECE 7(680|685|34|67)|Угольник PPR|^PPR$|^Резьбовая вставка/.test(p)) out.add(p.replace(/:.*/, ''));
           });
         return [...out];
       });
       ok(parts.includes('TECE 768020') && parts.includes('TECE 768016'), 'the threaded elbows are drawn: ' + parts);
       ok(!parts.some(p => /^TECE 7685/.test(p)), 'no lugged wall elbow at the cistern inlets: ' + parts);
-      ok(
-        parts.some(p => /Угольник PPR Ø25/.test(p)),
-        'the PPR elbow is drawn: ' + parts
-      );
+      // the PPR elbow with the thread is the model of the owner's pack (plumbing/pipe-fit.js: part «PPR» and the brass insert), not the parametric one
+      ok(parts.includes('PPR') && parts.includes('Резьбовая вставка, латунь'), 'the PPR elbow model is drawn: ' + parts);
+      ok(!parts.some(p => /Угольник PPR/.test(p)), 'no parametric PPR elbow where the model stands: ' + parts);
       const cam = (x, y, z, dist, az, el) =>
         pg.evaluate(
           ({ x, y, z, dist, az, el }) => {
