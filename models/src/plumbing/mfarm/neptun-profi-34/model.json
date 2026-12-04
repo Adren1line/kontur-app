@@ -1,0 +1,82 @@
+{
+  "id": "neptun-profi-34",
+  "section": "plumbing",
+  "type": "mfarm",
+  "brand": "Neptun",
+  "series": "Neptun PROFI",
+  "art": "уточнить",
+  "name": "Электрокран Neptun PROFI ¾″ (шаровой кран с электроприводом, защита от протечек)",
+  "default": true,
+  "source": "owner's archive: Neptun_PROFI_3_4, mm, Z up (tools/gen-mfarm.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    33,
+    20.08
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Neptun PROFI ¾″: электрокран"
+    },
+    "mat1": {
+      "tag": "Neptun PROFI ¾″: электрокран"
+    },
+    "mat2": {
+      "tag": "Neptun PROFI ¾″: электрокран"
+    },
+    "mat3": {
+      "tag": "Neptun PROFI ¾″: электрокран"
+    },
+    "mat4": {
+      "tag": "Neptun PROFI ¾″: электрокран"
+    },
+    "mat5": {
+      "tag": "Neptun PROFI ¾″: электрокран"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "evalve",
+    "thr": "3/4″",
+    "len": 76
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 20,
+      "p": [
+        0,
+        33,
+        20.08
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "Вход, ¾″ внутр. резьба"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 20,
+      "p": [
+        76,
+        33,
+        20.08
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "n": "Выход, ¾″ внутр. резьба"
+    }
+  ]
+}

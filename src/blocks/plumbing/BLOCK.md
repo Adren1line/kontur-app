@@ -35,7 +35,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (108 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (226 из 334) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (108 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (232 из 340) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -157,7 +157,7 @@
 | geometry | 0 | 26 / 139 | ок |
 | kernel | 0 | 13 / 29 | ок |
 | model | 1 | 28 / 95 | ок |
-| catalog | 2 | 11 / 38 | ок |
+| catalog | 2 | 12 / 42 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 10 / 21 | ок |
 | io | 2 | 1 / 1 | мимо depends |
@@ -204,13 +204,14 @@
 | `src/blocks/plumbing/fixtures.js` | 1214 | Plumbing fixtures registry FIXK and the fixture element type |
 | `src/blocks/plumbing/hose-solver.js` | 244 | The routing of flexible hoses (the filling hoses and the drain hose of a washing machine): every hose is a smooth curve from its end A to its end B that keeps… |
 | `src/blocks/plumbing/manifold-3d.js` | 271 | WebGL view of the collector node editor: the camera (orbit, pan, zoom to the cursor), the projection of a point and the ray of the cursor, the GL program and t… |
+| `src/blocks/plumbing/manifold-arm.js` | 125 | Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun, a… |
 | `src/blocks/plumbing/manifold-ed.js` | 1983 | The constructor of the collector node (window «Конструктор коллектора…»): free assembly from separate parts |
 | `src/blocks/plumbing/manifold-iso.js` | 186 | The model of the output graphic of a collector node (the isometric sheet): the meshes of the node cut by parts, the part groups that are taken out in the explo… |
 | `src/blocks/plumbing/manifold-ops.js` | 505 | Operations on the parts of a collector node of version 2: the migration of a node of the old format into parts, the templates, insert, move, copy, rotate, mirr… |
-| `src/blocks/plumbing/manifold-parts.js` | 1153 | Free assembly of the collector node (version 2 of the node record): the catalogue of parts, the part frame, the ports, the layout of the parts into the items t… |
+| `src/blocks/plumbing/manifold-parts.js` | 1152 | Free assembly of the collector node (version 2 of the node record): the catalogue of parts, the part frame, the ports, the layout of the parts into the items t… |
 | `src/blocks/plumbing/manifold-scheme.js` | 172 | The scheme, the tab and the property panel of a collector node of version 2 (parts): a front-view diagram of the parts for the sheets and the «Схема» mode of t… |
 | `src/blocks/plumbing/manifold-tece.js` | 262 | TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend of the model library): the wall cabinet chosen by the width of the node, the a… |
-| `src/blocks/plumbing/manifold.js` | 3253 | Manifold node constructor (water / heating / underfloor): components, layout, ports, checks |
+| `src/blocks/plumbing/manifold.js` | 3101 | Manifold node constructor (water / heating / underfloor): components, layout, ports, checks |
 | `src/blocks/plumbing/mixers.js` | 1496 | GROHE mixers, shower systems and hygienic showers |
 | `src/blocks/plumbing/pipe-bend.js` | 430 | Bend plan of the PE-Xc (and multilayer) pipes with the turns mode «auto»: every turn is a circular arc of the largest radius that fits, or a 90° elbow where th… |
 | `src/blocks/plumbing/pipe-bundles.js` | 306 | Pipes running side by side on one level are fastened by modular (stackable) clips: each pipe sits in its own module, the modules lock into each other along the… |
@@ -231,7 +232,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 36 модулей, 26107 строк.
+Итого: 37 модулей, 26079 строк.
 <!-- auto:end -->
 
 ## Инварианты

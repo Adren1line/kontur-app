@@ -27,6 +27,7 @@
     "src/blocks/plumbing/fixtures.js",
     "src/blocks/plumbing/hose-solver.js",
     "src/blocks/plumbing/manifold-3d.js",
+    "src/blocks/plumbing/manifold-arm.js",
     "src/blocks/plumbing/manifold-ed.js",
     "src/blocks/plumbing/manifold-iso.js",
     "src/blocks/plumbing/manifold-ops.js",

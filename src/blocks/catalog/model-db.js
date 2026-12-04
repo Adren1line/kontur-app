@@ -8,6 +8,480 @@
 /** @type {Array<{id:string,section:string,type:string,brand:string,series:string,art:string,name:string,def:boolean,file:string,bbox:number[],tris:number,parts:string[],legs?:object,profile?:object,embed?:{part:string,box:number[],depth:number},meta?:object,ports:object[]}>} */
 export const LIBMODELS = [
   {
+    id: 'arm-air-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Воздухоотводчик автоматический ½″',
+    def: true,
+    file: 'arm-air-12.kmb',
+    bbox: [-20, -20, 0, 31.5, 20, 64],
+    tris: 1154,
+    parts: ['body'],
+    meta: {
+      kind: 'air',
+      thr: '1/2″'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение ½″ (наружная резьба)'
+      }
+    ]
+  },
+  {
+    id: 'arm-check-1',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Обратный клапан муфтовый 1″, латунь',
+    def: true,
+    file: 'arm-check-1.kmb',
+    bbox: [0, -22.75, -22.75, 54.5, 22.75, 22.75],
+    tris: 476,
+    parts: ['body'],
+    meta: {
+      kind: 'check',
+      thr: '1″',
+      len: 54.5
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [54.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-check-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Обратный клапан муфтовый ½″, латунь',
+    def: true,
+    file: 'arm-check-12.kmb',
+    bbox: [0, -16.75, -16.75, 45, 16.75, 16.75],
+    tris: 524,
+    parts: ['body'],
+    meta: {
+      kind: 'check',
+      thr: '1/2″',
+      len: 45
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [45, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-check-34',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Обратный клапан муфтовый ¾″, латунь',
+    def: true,
+    file: 'arm-check-34.kmb',
+    bbox: [0, -21.25, -21.25, 49, 21.25, 21.25],
+    tris: 476,
+    parts: ['body'],
+    meta: {
+      kind: 'check',
+      thr: '3/4″',
+      len: 49
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [49, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-filter-1',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Фильтр сетчатый косой муфтовый 1″',
+    def: true,
+    file: 'arm-filter-1.kmb',
+    bbox: [0, -23, -58.7, 89, 23, 23],
+    tris: 979,
+    parts: ['body'],
+    meta: {
+      kind: 'filter',
+      thr: '1″',
+      len: 89,
+      hang: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [89, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-filter-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Фильтр сетчатый косой муфтовый ½″',
+    def: true,
+    file: 'arm-filter-12.kmb',
+    bbox: [0, -14.1, -42.35, 59.85, 14.1, 13],
+    tris: 963,
+    parts: ['body'],
+    meta: {
+      kind: 'filter',
+      thr: '1/2″',
+      len: 59.86,
+      hang: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [59.86, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-filter-34',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Фильтр сетчатый косой муфтовый ¾″',
+    def: true,
+    file: 'arm-filter-34.kmb',
+    bbox: [0, -18, -52.3, 72.55, 18, 18],
+    tris: 982,
+    parts: ['body'],
+    meta: {
+      kind: 'filter',
+      thr: '3/4″',
+      len: 72.56,
+      hang: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [72.56, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-flush-34',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Фильтр механической очистки с манометром и сливным краном ¾″',
+    def: true,
+    file: 'arm-flush-34.kmb',
+    bbox: [0, -25, -159, 66, 25, 82.5],
+    tris: 2261,
+    parts: ['body'],
+    meta: {
+      kind: 'flush',
+      thr: '3/4″',
+      len: 66,
+      hang: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [66, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-gauge',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Манометр радиальный',
+    def: true,
+    file: 'arm-gauge.kmb',
+    bbox: [-25.5, -10, 0, 25.5, 16, 71],
+    tris: 838,
+    parts: ['body'],
+    meta: {
+      kind: 'gauge'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 8,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, штуцер снизу'
+      }
+    ]
+  },
+  {
+    id: 'arm-meter-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Счётчик воды крыльчатый ½″ со штуцерами',
+    def: true,
+    file: 'arm-meter-12.kmb',
+    bbox: [0, -48, -36.5, 262, 48, 57.5],
+    tris: 2028,
+    parts: ['body'],
+    meta: {
+      kind: 'meter',
+      thr: '1/2″',
+      len: 262,
+      fixed: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, штуцер ½″'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [262, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, штуцер ½″'
+      }
+    ]
+  },
+  {
+    id: 'arm-pump-1',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Насос циркуляционный с накидными гайками 1″',
+    def: true,
+    file: 'arm-pump-1.kmb',
+    bbox: [0, -54, -33.65, 220, 45.95, 98],
+    tris: 3458,
+    parts: ['body'],
+    meta: {
+      kind: 'pump',
+      thr: '1″',
+      len: 220
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Всасывание, накидная гайка 1″'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [220, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Нагнетание, накидная гайка 1″'
+      }
+    ]
+  },
+  {
+    id: 'arm-safety-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Клапан предохранительный ½″ (красный колпак)',
+    def: true,
+    file: 'arm-safety-12.kmb',
+    bbox: [-16, -16, 0, 31, 16, 83],
+    tris: 988,
+    parts: ['body'],
+    meta: {
+      kind: 'safety',
+      thr: '1/2″',
+      out: 'x'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ (снизу)'
+      },
+      {
+        id: 'o',
+        s: '',
+        d: 16,
+        p: [31, 0, 30.27],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Сброс, ½″ внутр. резьба'
+      }
+    ]
+  },
+  {
     id: 'base-dcab',
     section: 'plumbing',
     type: 'dcab',
@@ -87,6 +561,131 @@ export const LIBMODELS = [
       depth: 101.5
     },
     ports: []
+  },
+  {
+    id: 'neptun-base-ctrl',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: 'Neptun',
+    series: 'Neptun Base',
+    art: 'уточнить',
+    name: 'Модуль управления Neptun Base (защита от протечек, настенный)',
+    def: true,
+    file: 'neptun-base-ctrl.kmb',
+    bbox: [-57.5, 0, 0, 57.5, 40, 107.95],
+    tris: 1913,
+    parts: ['body'],
+    meta: {
+      kind: 'ctrl',
+      ck: 'leak',
+      w: 115,
+      h: 108,
+      d: 40
+    },
+    ports: []
+  },
+  {
+    id: 'neptun-base-sens',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: 'Neptun',
+    series: 'Neptun Base',
+    art: 'уточнить',
+    name: 'Датчик протечки воды Neptun (проводной, лежит на полу)',
+    def: true,
+    file: 'neptun-base-sens.kmb',
+    bbox: [-22.5, -26, 0, 22.5, 26, 14],
+    tris: 780,
+    parts: ['body'],
+    meta: {
+      kind: 'leaksens',
+      w: 45,
+      d: 52,
+      h: 14
+    },
+    ports: []
+  },
+  {
+    id: 'neptun-profi-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: 'Neptun',
+    series: 'Neptun PROFI',
+    art: 'уточнить',
+    name: 'Электрокран Neptun PROFI ½″ (шаровой кран с электроприводом, защита от протечек)',
+    def: true,
+    file: 'neptun-profi-12.kmb',
+    bbox: [0, -33, -17.5, 110.7, 33, 106.8],
+    tris: 5174,
+    parts: ['body'],
+    meta: {
+      kind: 'evalve',
+      thr: '1/2″',
+      len: 67.5
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [67.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'neptun-profi-34',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: 'Neptun',
+    series: 'Neptun PROFI',
+    art: 'уточнить',
+    name: 'Электрокран Neptun PROFI ¾″ (шаровой кран с электроприводом, защита от протечек)',
+    def: true,
+    file: 'neptun-profi-34.kmb',
+    bbox: [0, -33, -20.1, 115.7, 33, 109.2],
+    tris: 5086,
+    parts: ['body'],
+    meta: {
+      kind: 'evalve',
+      thr: '3/4″',
+      len: 76
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [76, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ внутр. резьба'
+      }
+    ]
   },
   {
     id: 'poloplast-01751',

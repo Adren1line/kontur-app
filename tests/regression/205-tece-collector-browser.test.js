@@ -152,7 +152,9 @@
           'the model part is in the scene: ' + t
         );
       ok(
-        hits.length === IDS.length && IDS.every(id => hits.includes(id + '.kmb')),
+        // the armature models of the chain (the pump of the node, arm-* / neptun-*) are not TECE: they are counted apart
+        hits.filter(h => !/^(arm|neptun)-/.test(h)).length === IDS.length &&
+          IDS.every(id => hits.includes(id + '.kmb')),
         'each model is requested once: ' + hits.join(',')
       );
       // the cabinet 500 × 618 × ~130 and the procedural translucent box is gone
@@ -170,7 +172,10 @@
       near(dims.max[1] - dims.min[1], 126.2, 0.5, 'cabinet depth without the door');
       // the groups: the corner of the angle valve of each inlet (the nut axis under the arm)
       const gp = await pg.evaluate(() =>
-        window.__kontur.mfLay(window.__e).items.filter(i => i.k && i.k.k === 'tgrp').map(i => ({ A: i.A, d: i.d, sys: i.sys }))
+        window.__kontur
+          .mfLay(window.__e)
+          .items.filter(i => i.k && i.k.k === 'tgrp')
+          .map(i => ({ A: i.A, d: i.d, sys: i.sys }))
       );
       ok(gp.length === 2, 'two angle groups in the layout');
       await cam(pg, 330, 0.6, 0.3, gp[0].A[0], gp[0].A[2] + 40);
@@ -191,7 +196,7 @@
       );
       await cam(pg, 6000, 0.4, 0.3);
       await shot(pg, 'far');
-      ok(hits.length === IDS.length, 'the cache: still one request per model');
+      ok(hits.filter(h => !/^(arm|neptun)-/.test(h)).length === IDS.length, 'the cache: still one request per model');
       ok(!pg.__errs.length, 'page errors: ' + pg.__errs.join('; '));
       ok(!pg.__warns.length, 'no message when the models are loaded');
       await pg.context().close();

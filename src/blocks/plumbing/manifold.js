@@ -21,6 +21,7 @@ import { DEVK, FAMS, LP } from '../routing/index.js';
 import { esc, log } from '../uikit/index.js';
 import { FIXK } from './fixtures.js';
 import { v3dot, v3mul, v3sub } from './manifold-3d.js';
+import { mfArmGeo, mfArmKey, mfCtrlSize, mfPutArm, mfPutCtrl, mfPutSens } from './manifold-arm.js';
 import { mpClash, mpCompKs, mpExtPorts, mpLay, mpNoArt, mpSpec } from './manifold-parts.js';
 import { mpPanel, mpSchemeTab, mpSvg } from './manifold-scheme.js';
 import {
@@ -556,12 +557,13 @@ MFC.tvalve.top = true;
 MFC.balance.top = true;
 export const MF_DNR = { '1/2″': 10.6, '3/4″': 13.4, '1″': 16.9, '1 1/4″': 21.2 };
 export const mfNum = (v, d) => (v === '' || v == null || !isFinite(+v) ? d : +v);
+/** Length of a part along the run: a pipe piece by its setting, a turn by its radius, a part with a model by the ports of the model, the others by the nominal length scaled to the thread. */
 const mfLen = (k, r) =>
   k.k === 'pipe'
     ? Math.max(20, +k.len || 150)
     : (MFC[k.k] || {}).turn
       ? mfElbR(r)
-      : Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
+      : (mfArmGeo(k.k, r, MF_DNR) || {}).len || Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
 export const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
 /** Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector). */
 export const mfLenS = (k, r, sys) => (k.k === 'tgrp' ? (mfGrpGeo(k, sys) || { len: 100 }).len : mfLen(k, r));
@@ -900,6 +902,21 @@ function mfPart(mb, it, hot, name) {
     const sc = f && f.size[0] > 1 ? len / (f.size[0] * (+ownS.scale > 0 ? +ownS.scale : 1)) : 1;
     if (skinPut(mb, own, (x, y, z) => at(x * sc, z * sc, y * sc), name || M.n, M.col || BR)) return;
   }
+  // the armature model (electric valve, meter, pump, filters, check valve, gauge, air vent, safety valve); the plain stub below while it is not loaded
+  if (
+    mfPutArm(mb, it, top, fr, vert, MF_DNR, () =>
+      R(
+        0,
+        [
+          [0, r + 4],
+          [len, r + 4]
+        ],
+        BR,
+        20
+      )
+    )
+  )
+    return;
   switch (k.k) {
     case 'ball':
     case 'ballam':
@@ -972,41 +989,6 @@ function mfPart(mb, it, hot, name) {
       mb.tag('Ручка-бабочка');
       mb.obox(at(mid, r + 12, -21), at(mid, r + 12, 21), 13, 5, lever);
       break;
-    case 'evalve': {
-      nuts(13);
-      body(11, len - 11, r + 6, NI);
-      up(mid, r + 10, 8, DK, 12);
-      mb.tag('Сервопривод электрокрана');
-      const B0 = at(mid, r + 10);
-      mb.box(B0[0] - 36, B0[1] - 30, B0[2], B0[0] + 36, B0[1] + 34, B0[2] + 64, WH);
-      mb.box(B0[0] - 30, B0[1] + 34, B0[2] + 44, B0[0] + 30, B0[1] + 35, B0[2] + 50, BLUE);
-      mb.tag('Кабель');
-      mfRev(
-        mb,
-        [B0[0] + 36, B0[1], B0[2] + 20],
-        [1, 0, 0],
-        [
-          [0, 4],
-          [40, 4]
-        ],
-        DK,
-        8
-      );
-      break;
-    }
-    case 'check':
-      nuts(12);
-      body(10, len - 10, r + 6, BR);
-      R(
-        mid - 6,
-        [
-          [0, r + 7.5],
-          [12, r + 7.5]
-        ],
-        BRD,
-        24
-      );
-      break;
     case 'reducer': {
       nuts(14);
       body(12, len - 12, r + 8, BR);
@@ -1027,24 +1009,6 @@ function mfPart(mb, it, hot, name) {
       mfDial(mb, at(mid, 0, r + 6), side, 14, 24, fr);
       break;
     }
-    case 'safety':
-      nuts(12);
-      body(10, len - 10, r + 5, BR);
-      up(mid, r + 18, r + 1, BR, 20);
-      mb.tag('Колпачок клапана');
-      mfRev(
-        mb,
-        at(mid, r + 18),
-        top,
-        [
-          [0, r + 4],
-          [30, r + 4],
-          [36, r]
-        ],
-        RED,
-        20
-      );
-      break;
     case 'balance':
       nuts(12);
       body(10, len - 10, r + 6, BR);
@@ -1192,37 +1156,6 @@ function mfPart(mb, it, hot, name) {
       );
       break;
     }
-    case 'filter': {
-      nuts(13);
-      body(11, len - 11, r + 6, BR);
-      mb.tag('Отстойник фильтра');
-      const P = at(mid - 8);
-      const dd = norm3([down[0] - d[0] * 0.6, down[1] - d[1] * 0.6, down[2] - d[2] * 0.6]);
-      mfRev(
-        mb,
-        P,
-        dd,
-        [
-          [0, r + 2],
-          [r + 40, r + 4]
-        ],
-        BR,
-        20
-      );
-      mfRev(
-        mb,
-        mfA(P, dd, r + 40),
-        dd,
-        [
-          [0, (r + 7) / 0.866],
-          [14, (r + 7) / 0.866]
-        ],
-        BRD,
-        6
-      );
-      break;
-    }
-    case 'flush':
     case 'cart': {
       const f = k.k === 'flush';
       nuts(14);
@@ -1313,55 +1246,11 @@ function mfPart(mb, it, hot, name) {
       }
       break;
     }
-    case 'meter': {
-      mb.tag('Американки счётчика');
-      hx(0, 16, r + 6, NI);
-      hx(len - 16, 16, r + 6, NI);
-      body(14, len - 14, r + 4, BR);
-      up(mid, r + 6, r + 8, BR, 24);
-      mb.tag('Счётный механизм');
-      mfRev(
-        mb,
-        at(mid, r + 6),
-        top,
-        [
-          [0, 30],
-          [18, 30]
-        ],
-        DK,
-        32
-      );
-      mfRev(
-        mb,
-        at(mid, r + 24),
-        top,
-        [
-          [0, 27],
-          [1, 27]
-        ],
-        WH,
-        32
-      );
-      mfRev(
-        mb,
-        at(mid, r + 25),
-        top,
-        [
-          [0, 27],
-          [3, 27]
-        ],
-        GL,
-        32,
-        0.4
-      );
-      break;
-    }
-    case 'gauge':
     case 'thermo':
       nuts(10, r + 4);
       body(8, len - 8, r + 4, BR);
-      mb.tag(k.k === 'gauge' ? 'Манометр' : 'Термометр');
-      mfDial(mb, at(mid, r + 4), top, 14, k.k === 'gauge' ? 25 : 22, fr);
+      mb.tag('Термометр');
+      mfDial(mb, at(mid, r + 4), top, 14, 22, fr);
       break;
     case 'flowm': {
       mb.tag('Расходомер');
@@ -1414,43 +1303,6 @@ function mfPart(mb, it, hot, name) {
       );
       break;
     }
-    case 'pump': {
-      mb.tag('Американки насоса');
-      hx(0, 18, r + 8, NI);
-      hx(len - 18, 18, r + 8, NI);
-      body(16, len - 16, r + 6, DK);
-      mb.tag('Корпус насоса');
-      const C0 = at(mid);
-      mfRev(
-        mb,
-        mfA(C0, fr, -r - 6),
-        fr,
-        [
-          [0, r + 26],
-          [r * 2 + 28, r + 26]
-        ],
-        DK,
-        32
-      );
-      mb.tag('Электродвигатель насоса');
-      mfRev(
-        mb,
-        mfA(C0, fr, r + 22),
-        fr,
-        [
-          [0, 44],
-          [100, 44],
-          [108, 34],
-          [110, 0]
-        ],
-        '#3c6e9e',
-        32
-      );
-      mb.tag('Клеммная коробка');
-      const Bx = mfA(mfA(C0, fr, r + 40), top, 44);
-      mb.obox(Bx, mfA(Bx, top, 26), 56, 50, '#1d3f63');
-      break;
-    }
     case 'tank': {
       nuts(10, r + 4);
       body(8, len - 8, r + 5, BR);
@@ -1501,25 +1353,6 @@ function mfPart(mb, it, hot, name) {
       );
       break;
     }
-    case 'air':
-      nuts(10, r + 4);
-      body(8, len - 8, r + 4, BR);
-      mb.tag('Воздухоотводчик');
-      up(mid, r + 6, r - 2, BR, 20);
-      mfRev(
-        mb,
-        at(mid, r + 6),
-        top,
-        [
-          [0, 17],
-          [42, 17],
-          [48, 8],
-          [56, 5]
-        ],
-        NI,
-        24
-      );
-      break;
     case 'sgroup': {
       nuts(12);
       body(10, len - 10, r + 5, BR);
@@ -2183,9 +2016,7 @@ export function mfLayLegacy(e) {
   }
   const ck = c.ctrl && c.ctrl.k && c.ctrl.k !== 'none' ? c.ctrl.k : null;
   if (ck) {
-    const W = ck === 'leak' ? 170 : ck === 'wc' ? 260 : 300,
-      H = ck === 'leak' ? 120 : 90,
-      D = 55;
+    const [W, H, D] = mfCtrlSize(ck);
     const wy = Math.max(0, mfNum(c.ctrl.wy, 0));
     const C = [
       mfNum(c.ctrl.wx, (isFinite(xMax) ? xMax : 0) + 90 + W / 2),
@@ -2812,7 +2643,19 @@ export function mfBuild(mb, e, opt) {
       const w = W('ctrl'),
         { C, W: Wd, H, D } = it;
       w.tag(MFCTRL[it.ck]);
-      mb.box(C[0] - Wd / 2, C[1] - D / 2, C[2] - H / 2, C[0] + Wd / 2, C[1] + D / 2, C[2] + H / 2, '#eef0f2');
+      // the leak module is the model of Neptun Base (while it loads, the box of its size); the other controllers are plain boxes
+      if (it.ck === 'leak' && mfPutCtrl(w, it)) continue;
+      mb.box(
+        C[0] - Wd / 2,
+        C[1] - D / 2,
+        C[2] - H / 2,
+        C[0] + Wd / 2,
+        C[1] + D / 2,
+        C[2] + H / 2,
+        '#eef0f2',
+        it.ck === 'leak' ? 0.3 : 1
+      );
+      if (it.ck === 'leak') continue;
       w.tag('Панель контроллера');
       mb.box(
         C[0] - Wd / 2 + 10,
@@ -2860,6 +2703,11 @@ export function mfBuild(mb, e, opt) {
         8
       );
     }
+  // the leak sensor lies on the floor under the node (the model of Neptun Base, the sensor part)
+  if (g.items.some(q => q.kind === 'ctrl' && q.ck === 'leak')) {
+    mb.tag('Датчик протечки воды');
+    mfPutSens(opt.ids ? Object.assign(Object.create(mb), { tag: t => mb.tag(`${t}@sens`) }) : mb, g);
+  }
   if (c.cab === 'cab' && !opt.nocab) {
     const x0 = g.xMin - 60,
       x1 = g.xMax + 60;
@@ -3068,7 +2916,7 @@ FIXK.manifold = {
   ports: mfPorts,
   plan: mfPlan,
   build: mfBuild,
-  k3: () => mfModelsKey(),
+  k3: () => mfModelsKey() + mfArmKey(),
   panel: e => {
     const c = mfCfg(e);
     if (c.v === 2) return mpPanel(e);

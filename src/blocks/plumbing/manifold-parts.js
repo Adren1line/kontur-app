@@ -7,6 +7,7 @@
  * manifold-ops.js, the editor in manifold-ed.js.
  */
 import { v3mul, v3sub } from './manifold-3d.js';
+import { mfCtrlSize } from './manifold-arm.js';
 import {
   mfCabFit,
   mfCovRec,
@@ -798,9 +799,7 @@ export function mpLay(e) {
   }
   const ck = c.ctrl && c.ctrl.k && c.ctrl.k !== 'none' ? c.ctrl.k : null;
   if (ck) {
-    const W = ck === 'leak' ? 170 : ck === 'wc' ? 260 : 300,
-      H = ck === 'leak' ? 120 : 90,
-      D = 55;
+    const [W, H, D] = mfCtrlSize(ck);
     const wy = Math.max(0, mfNum(c.ctrl.wy, 0));
     const C = [
       mfNum(c.ctrl.wx, (isFinite(xMax) ? xMax : 0) + 90 + W / 2),

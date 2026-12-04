@@ -1286,6 +1286,16 @@
   "761-manifold-iso-model.test.js": [
     "plumbing"
   ],
+  "808-manifold-arm-models.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "809-manifold-arm-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
   "762-manifold-iso-sheet-browser.test.js": [
     "plumbing",
     "views"

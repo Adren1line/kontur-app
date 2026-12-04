@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-6KwVdyWc8GfGmnm6N/kqGoCQ/9KQCAo6FrU2JVktvLs=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-3FAys3PCHaYCwLPrfgKBu2xNcqnSq7/jMyPL6P7ohXA=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18487,7 +18487,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.128';
+const APP_VER = '59.129';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -56598,6 +56598,7 @@ function tilePanel(w, z, i) {
 
 
 
+
 /* manifold node constructor (water / heating / underfloor):
    chains of real components on inlets and outlets, plumber or owner-friendly
    valves, auto-build from fixtures, 3D block with connection points */
@@ -57111,12 +57112,13 @@ MFC.tvalve.top = true;
 MFC.balance.top = true;
 const MF_DNR = { '1/2″': 10.6, '3/4″': 13.4, '1″': 16.9, '1 1/4″': 21.2 };
 const mfNum = (v, d) => (v === '' || v == null || !isFinite(+v) ? d : +v);
+/** Length of a part along the run: a pipe piece by its setting, a turn by its radius, a part with a model by the ports of the model, the others by the nominal length scaled to the thread. */
 const mfLen = (k, r) =>
   k.k === 'pipe'
     ? Math.max(20, +k.len || 150)
     : (MFC[k.k] || {}).turn
       ? mfElbR(r)
-      : Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
+      : (mfArmGeo(k.k, r, MF_DNR) || {}).len || Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
 const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
 /** Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector). */
 const mfLenS = (k, r, sys) => (k.k === 'tgrp' ? (mfGrpGeo(k, sys) || { len: 100 }).len : mfLen(k, r));
@@ -57455,6 +57457,21 @@ function mfPart(mb, it, hot, name) {
     const sc = f && f.size[0] > 1 ? len / (f.size[0] * (+ownS.scale > 0 ? +ownS.scale : 1)) : 1;
     if (skinPut(mb, own, (x, y, z) => at(x * sc, z * sc, y * sc), name || M.n, M.col || BR)) return;
   }
+  // the armature model (electric valve, meter, pump, filters, check valve, gauge, air vent, safety valve); the plain stub below while it is not loaded
+  if (
+    mfPutArm(mb, it, top, fr, vert, MF_DNR, () =>
+      R(
+        0,
+        [
+          [0, r + 4],
+          [len, r + 4]
+        ],
+        BR,
+        20
+      )
+    )
+  )
+    return;
   switch (k.k) {
     case 'ball':
     case 'ballam':
@@ -57527,41 +57544,6 @@ function mfPart(mb, it, hot, name) {
       mb.tag('Ручка-бабочка');
       mb.obox(at(mid, r + 12, -21), at(mid, r + 12, 21), 13, 5, lever);
       break;
-    case 'evalve': {
-      nuts(13);
-      body(11, len - 11, r + 6, NI);
-      up(mid, r + 10, 8, DK, 12);
-      mb.tag('Сервопривод электрокрана');
-      const B0 = at(mid, r + 10);
-      mb.box(B0[0] - 36, B0[1] - 30, B0[2], B0[0] + 36, B0[1] + 34, B0[2] + 64, WH);
-      mb.box(B0[0] - 30, B0[1] + 34, B0[2] + 44, B0[0] + 30, B0[1] + 35, B0[2] + 50, BLUE);
-      mb.tag('Кабель');
-      mfRev(
-        mb,
-        [B0[0] + 36, B0[1], B0[2] + 20],
-        [1, 0, 0],
-        [
-          [0, 4],
-          [40, 4]
-        ],
-        DK,
-        8
-      );
-      break;
-    }
-    case 'check':
-      nuts(12);
-      body(10, len - 10, r + 6, BR);
-      R(
-        mid - 6,
-        [
-          [0, r + 7.5],
-          [12, r + 7.5]
-        ],
-        BRD,
-        24
-      );
-      break;
     case 'reducer': {
       nuts(14);
       body(12, len - 12, r + 8, BR);
@@ -57582,24 +57564,6 @@ function mfPart(mb, it, hot, name) {
       mfDial(mb, at(mid, 0, r + 6), side, 14, 24, fr);
       break;
     }
-    case 'safety':
-      nuts(12);
-      body(10, len - 10, r + 5, BR);
-      up(mid, r + 18, r + 1, BR, 20);
-      mb.tag('Колпачок клапана');
-      mfRev(
-        mb,
-        at(mid, r + 18),
-        top,
-        [
-          [0, r + 4],
-          [30, r + 4],
-          [36, r]
-        ],
-        RED,
-        20
-      );
-      break;
     case 'balance':
       nuts(12);
       body(10, len - 10, r + 6, BR);
@@ -57747,37 +57711,6 @@ function mfPart(mb, it, hot, name) {
       );
       break;
     }
-    case 'filter': {
-      nuts(13);
-      body(11, len - 11, r + 6, BR);
-      mb.tag('Отстойник фильтра');
-      const P = at(mid - 8);
-      const dd = norm3([down[0] - d[0] * 0.6, down[1] - d[1] * 0.6, down[2] - d[2] * 0.6]);
-      mfRev(
-        mb,
-        P,
-        dd,
-        [
-          [0, r + 2],
-          [r + 40, r + 4]
-        ],
-        BR,
-        20
-      );
-      mfRev(
-        mb,
-        mfA(P, dd, r + 40),
-        dd,
-        [
-          [0, (r + 7) / 0.866],
-          [14, (r + 7) / 0.866]
-        ],
-        BRD,
-        6
-      );
-      break;
-    }
-    case 'flush':
     case 'cart': {
       const f = k.k === 'flush';
       nuts(14);
@@ -57868,55 +57801,11 @@ function mfPart(mb, it, hot, name) {
       }
       break;
     }
-    case 'meter': {
-      mb.tag('Американки счётчика');
-      hx(0, 16, r + 6, NI);
-      hx(len - 16, 16, r + 6, NI);
-      body(14, len - 14, r + 4, BR);
-      up(mid, r + 6, r + 8, BR, 24);
-      mb.tag('Счётный механизм');
-      mfRev(
-        mb,
-        at(mid, r + 6),
-        top,
-        [
-          [0, 30],
-          [18, 30]
-        ],
-        DK,
-        32
-      );
-      mfRev(
-        mb,
-        at(mid, r + 24),
-        top,
-        [
-          [0, 27],
-          [1, 27]
-        ],
-        WH,
-        32
-      );
-      mfRev(
-        mb,
-        at(mid, r + 25),
-        top,
-        [
-          [0, 27],
-          [3, 27]
-        ],
-        GL,
-        32,
-        0.4
-      );
-      break;
-    }
-    case 'gauge':
     case 'thermo':
       nuts(10, r + 4);
       body(8, len - 8, r + 4, BR);
-      mb.tag(k.k === 'gauge' ? 'Манометр' : 'Термометр');
-      mfDial(mb, at(mid, r + 4), top, 14, k.k === 'gauge' ? 25 : 22, fr);
+      mb.tag('Термометр');
+      mfDial(mb, at(mid, r + 4), top, 14, 22, fr);
       break;
     case 'flowm': {
       mb.tag('Расходомер');
@@ -57969,43 +57858,6 @@ function mfPart(mb, it, hot, name) {
       );
       break;
     }
-    case 'pump': {
-      mb.tag('Американки насоса');
-      hx(0, 18, r + 8, NI);
-      hx(len - 18, 18, r + 8, NI);
-      body(16, len - 16, r + 6, DK);
-      mb.tag('Корпус насоса');
-      const C0 = at(mid);
-      mfRev(
-        mb,
-        mfA(C0, fr, -r - 6),
-        fr,
-        [
-          [0, r + 26],
-          [r * 2 + 28, r + 26]
-        ],
-        DK,
-        32
-      );
-      mb.tag('Электродвигатель насоса');
-      mfRev(
-        mb,
-        mfA(C0, fr, r + 22),
-        fr,
-        [
-          [0, 44],
-          [100, 44],
-          [108, 34],
-          [110, 0]
-        ],
-        '#3c6e9e',
-        32
-      );
-      mb.tag('Клеммная коробка');
-      const Bx = mfA(mfA(C0, fr, r + 40), top, 44);
-      mb.obox(Bx, mfA(Bx, top, 26), 56, 50, '#1d3f63');
-      break;
-    }
     case 'tank': {
       nuts(10, r + 4);
       body(8, len - 8, r + 5, BR);
@@ -58056,25 +57908,6 @@ function mfPart(mb, it, hot, name) {
       );
       break;
     }
-    case 'air':
-      nuts(10, r + 4);
-      body(8, len - 8, r + 4, BR);
-      mb.tag('Воздухоотводчик');
-      up(mid, r + 6, r - 2, BR, 20);
-      mfRev(
-        mb,
-        at(mid, r + 6),
-        top,
-        [
-          [0, 17],
-          [42, 17],
-          [48, 8],
-          [56, 5]
-        ],
-        NI,
-        24
-      );
-      break;
     case 'sgroup': {
       nuts(12);
       body(10, len - 10, r + 5, BR);
@@ -58738,9 +58571,7 @@ function mfLayLegacy(e) {
   }
   const ck = c.ctrl && c.ctrl.k && c.ctrl.k !== 'none' ? c.ctrl.k : null;
   if (ck) {
-    const W = ck === 'leak' ? 170 : ck === 'wc' ? 260 : 300,
-      H = ck === 'leak' ? 120 : 90,
-      D = 55;
+    const [W, H, D] = mfCtrlSize(ck);
     const wy = Math.max(0, mfNum(c.ctrl.wy, 0));
     const C = [
       mfNum(c.ctrl.wx, (isFinite(xMax) ? xMax : 0) + 90 + W / 2),
@@ -59367,7 +59198,19 @@ function mfBuild(mb, e, opt) {
       const w = W('ctrl'),
         { C, W: Wd, H, D } = it;
       w.tag(MFCTRL[it.ck]);
-      mb.box(C[0] - Wd / 2, C[1] - D / 2, C[2] - H / 2, C[0] + Wd / 2, C[1] + D / 2, C[2] + H / 2, '#eef0f2');
+      // the leak module is the model of Neptun Base (while it loads, the box of its size); the other controllers are plain boxes
+      if (it.ck === 'leak' && mfPutCtrl(w, it)) continue;
+      mb.box(
+        C[0] - Wd / 2,
+        C[1] - D / 2,
+        C[2] - H / 2,
+        C[0] + Wd / 2,
+        C[1] + D / 2,
+        C[2] + H / 2,
+        '#eef0f2',
+        it.ck === 'leak' ? 0.3 : 1
+      );
+      if (it.ck === 'leak') continue;
       w.tag('Панель контроллера');
       mb.box(
         C[0] - Wd / 2 + 10,
@@ -59415,6 +59258,11 @@ function mfBuild(mb, e, opt) {
         8
       );
     }
+  // the leak sensor lies on the floor under the node (the model of Neptun Base, the sensor part)
+  if (g.items.some(q => q.kind === 'ctrl' && q.ck === 'leak')) {
+    mb.tag('Датчик протечки воды');
+    mfPutSens(opt.ids ? Object.assign(Object.create(mb), { tag: t => mb.tag(`${t}@sens`) }) : mb, g);
+  }
   if (c.cab === 'cab' && !opt.nocab) {
     const x0 = g.xMin - 60,
       x1 = g.xMax + 60;
@@ -59623,7 +59471,7 @@ FIXK.manifold = {
   ports: mfPorts,
   plan: mfPlan,
   build: mfBuild,
-  k3: () => mfModelsKey(),
+  k3: () => mfModelsKey() + mfArmKey(),
   panel: e => {
     const c = mfCfg(e);
     if (c.v === 2) return mpPanel(e);
@@ -134979,6 +134827,7 @@ function mpAddPipe(c, pts, sys, d, a, b) {
 
 
 
+
 /** Thread name → outer pipe diameter that fits it, mm (for the connection data of a free port). */
 const MP_THRD = { '1/2″': 16, '3/4″': 20, '1″': 25, '1 1/4″': 32 };
 /** Part frame: three directions in the node axes — the flow axis, the branch (side) and the top (handle). Not required to be orthogonal in migrated parts. */
@@ -135742,9 +135591,7 @@ function mpLay(e) {
   }
   const ck = c.ctrl && c.ctrl.k && c.ctrl.k !== 'none' ? c.ctrl.k : null;
   if (ck) {
-    const W = ck === 'leak' ? 170 : ck === 'wc' ? 260 : 300,
-      H = ck === 'leak' ? 120 : 90,
-      D = 55;
+    const [W, H, D] = mfCtrlSize(ck);
     const wy = Math.max(0, mfNum(c.ctrl.wy, 0));
     const C = [
       mfNum(c.ctrl.wx, (isFinite(xMax) ? xMax : 0) + 90 + W / 2),
@@ -155746,6 +155593,480 @@ function openConverter(openId) {
 /** @type {Array<{id:string,section:string,type:string,brand:string,series:string,art:string,name:string,def:boolean,file:string,bbox:number[],tris:number,parts:string[],legs?:object,profile?:object,embed?:{part:string,box:number[],depth:number},meta?:object,ports:object[]}>} */
 const LIBMODELS = [
   {
+    id: 'arm-air-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Воздухоотводчик автоматический ½″',
+    def: true,
+    file: 'arm-air-12.kmb',
+    bbox: [-20, -20, 0, 31.5, 20, 64],
+    tris: 1154,
+    parts: ['body'],
+    meta: {
+      kind: 'air',
+      thr: '1/2″'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение ½″ (наружная резьба)'
+      }
+    ]
+  },
+  {
+    id: 'arm-check-1',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Обратный клапан муфтовый 1″, латунь',
+    def: true,
+    file: 'arm-check-1.kmb',
+    bbox: [0, -22.75, -22.75, 54.5, 22.75, 22.75],
+    tris: 476,
+    parts: ['body'],
+    meta: {
+      kind: 'check',
+      thr: '1″',
+      len: 54.5
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [54.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-check-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Обратный клапан муфтовый ½″, латунь',
+    def: true,
+    file: 'arm-check-12.kmb',
+    bbox: [0, -16.75, -16.75, 45, 16.75, 16.75],
+    tris: 524,
+    parts: ['body'],
+    meta: {
+      kind: 'check',
+      thr: '1/2″',
+      len: 45
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [45, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-check-34',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Обратный клапан муфтовый ¾″, латунь',
+    def: true,
+    file: 'arm-check-34.kmb',
+    bbox: [0, -21.25, -21.25, 49, 21.25, 21.25],
+    tris: 476,
+    parts: ['body'],
+    meta: {
+      kind: 'check',
+      thr: '3/4″',
+      len: 49
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [49, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-filter-1',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Фильтр сетчатый косой муфтовый 1″',
+    def: true,
+    file: 'arm-filter-1.kmb',
+    bbox: [0, -23, -58.7, 89, 23, 23],
+    tris: 979,
+    parts: ['body'],
+    meta: {
+      kind: 'filter',
+      thr: '1″',
+      len: 89,
+      hang: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [89, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-filter-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Фильтр сетчатый косой муфтовый ½″',
+    def: true,
+    file: 'arm-filter-12.kmb',
+    bbox: [0, -14.1, -42.35, 59.85, 14.1, 13],
+    tris: 963,
+    parts: ['body'],
+    meta: {
+      kind: 'filter',
+      thr: '1/2″',
+      len: 59.86,
+      hang: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [59.86, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-filter-34',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Фильтр сетчатый косой муфтовый ¾″',
+    def: true,
+    file: 'arm-filter-34.kmb',
+    bbox: [0, -18, -52.3, 72.55, 18, 18],
+    tris: 982,
+    parts: ['body'],
+    meta: {
+      kind: 'filter',
+      thr: '3/4″',
+      len: 72.56,
+      hang: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [72.56, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-flush-34',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Фильтр механической очистки с манометром и сливным краном ¾″',
+    def: true,
+    file: 'arm-flush-34.kmb',
+    bbox: [0, -25, -159, 66, 25, 82.5],
+    tris: 2261,
+    parts: ['body'],
+    meta: {
+      kind: 'flush',
+      thr: '3/4″',
+      len: 66,
+      hang: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [66, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'arm-gauge',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Манометр радиальный',
+    def: true,
+    file: 'arm-gauge.kmb',
+    bbox: [-25.5, -10, 0, 25.5, 16, 71],
+    tris: 838,
+    parts: ['body'],
+    meta: {
+      kind: 'gauge'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 8,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, штуцер снизу'
+      }
+    ]
+  },
+  {
+    id: 'arm-meter-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Счётчик воды крыльчатый ½″ со штуцерами',
+    def: true,
+    file: 'arm-meter-12.kmb',
+    bbox: [0, -48, -36.5, 262, 48, 57.5],
+    tris: 2028,
+    parts: ['body'],
+    meta: {
+      kind: 'meter',
+      thr: '1/2″',
+      len: 262,
+      fixed: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, штуцер ½″'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [262, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, штуцер ½″'
+      }
+    ]
+  },
+  {
+    id: 'arm-pump-1',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Насос циркуляционный с накидными гайками 1″',
+    def: true,
+    file: 'arm-pump-1.kmb',
+    bbox: [0, -54, -33.65, 220, 45.95, 98],
+    tris: 3458,
+    parts: ['body'],
+    meta: {
+      kind: 'pump',
+      thr: '1″',
+      len: 220
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Всасывание, накидная гайка 1″'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [220, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Нагнетание, накидная гайка 1″'
+      }
+    ]
+  },
+  {
+    id: 'arm-safety-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Клапан предохранительный ½″ (красный колпак)',
+    def: true,
+    file: 'arm-safety-12.kmb',
+    bbox: [-16, -16, 0, 31, 16, 83],
+    tris: 988,
+    parts: ['body'],
+    meta: {
+      kind: 'safety',
+      thr: '1/2″',
+      out: 'x'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ (снизу)'
+      },
+      {
+        id: 'o',
+        s: '',
+        d: 16,
+        p: [31, 0, 30.27],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Сброс, ½″ внутр. резьба'
+      }
+    ]
+  },
+  {
     id: 'base-dcab',
     section: 'plumbing',
     type: 'dcab',
@@ -155825,6 +156146,131 @@ const LIBMODELS = [
       depth: 101.5
     },
     ports: []
+  },
+  {
+    id: 'neptun-base-ctrl',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: 'Neptun',
+    series: 'Neptun Base',
+    art: 'уточнить',
+    name: 'Модуль управления Neptun Base (защита от протечек, настенный)',
+    def: true,
+    file: 'neptun-base-ctrl.kmb',
+    bbox: [-57.5, 0, 0, 57.5, 40, 107.95],
+    tris: 1913,
+    parts: ['body'],
+    meta: {
+      kind: 'ctrl',
+      ck: 'leak',
+      w: 115,
+      h: 108,
+      d: 40
+    },
+    ports: []
+  },
+  {
+    id: 'neptun-base-sens',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: 'Neptun',
+    series: 'Neptun Base',
+    art: 'уточнить',
+    name: 'Датчик протечки воды Neptun (проводной, лежит на полу)',
+    def: true,
+    file: 'neptun-base-sens.kmb',
+    bbox: [-22.5, -26, 0, 22.5, 26, 14],
+    tris: 780,
+    parts: ['body'],
+    meta: {
+      kind: 'leaksens',
+      w: 45,
+      d: 52,
+      h: 14
+    },
+    ports: []
+  },
+  {
+    id: 'neptun-profi-12',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: 'Neptun',
+    series: 'Neptun PROFI',
+    art: 'уточнить',
+    name: 'Электрокран Neptun PROFI ½″ (шаровой кран с электроприводом, защита от протечек)',
+    def: true,
+    file: 'neptun-profi-12.kmb',
+    bbox: [0, -33, -17.5, 110.7, 33, 106.8],
+    tris: 5174,
+    parts: ['body'],
+    meta: {
+      kind: 'evalve',
+      thr: '1/2″',
+      len: 67.5
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [67.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ внутр. резьба'
+      }
+    ]
+  },
+  {
+    id: 'neptun-profi-34',
+    section: 'plumbing',
+    type: 'mfarm',
+    brand: 'Neptun',
+    series: 'Neptun PROFI',
+    art: 'уточнить',
+    name: 'Электрокран Neptun PROFI ¾″ (шаровой кран с электроприводом, защита от протечек)',
+    def: true,
+    file: 'neptun-profi-34.kmb',
+    bbox: [0, -33, -20.1, 115.7, 33, 109.2],
+    tris: 5086,
+    parts: ['body'],
+    meta: {
+      kind: 'evalve',
+      thr: '3/4″',
+      len: 76
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ внутр. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [76, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ внутр. резьба'
+      }
+    ]
   },
   {
     id: 'poloplast-01751',
@@ -198965,6 +199411,133 @@ function hsSolve(hoses, env) {
   }
   for (let k = 0; k < H.length; k++) for (let i = 0; i < H[k].pts.length; i++) project(k, i);
   return H.map(x => ({ pts: x.pts, r: x.h.r, minR: hsMinRadius(x.pts), slack: x.sl }));
+}
+
+// ===== blocks/plumbing/manifold-arm.js =====
+/**
+ * blocks/plumbing/manifold-arm
+ *
+ * Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun,
+ * and the parts of the inlet chain (check valve, strainers, water meter, pump, pressure gauge, air vent, safety valve). A model replaces the procedural graphics of
+ * the part; the layout, ports, checks and the bill of materials stay in manifold.js and do not depend on the model being loaded: the length of an in-line part comes
+ * from the record of the database (meta.len), not from the geometry.
+ */
+
+
+
+/** Kinds that sit in the run with two ports (the model is as long as the part, its flow along the run). */
+const MFARM_2 = ['evalve', 'meter', 'pump', 'flush', 'filter', 'check'];
+/** Kinds that stand on a branch of the run with one port (a plain pipe piece carries the model). */
+const MFARM_1 = ['gauge', 'air', 'safety'];
+/** The smallest and the largest stretch of a model to the thread of the line. */
+const MFARM_SC = [0.6, 1.7];
+/** Records of the models of one kind of armature. */
+const armRecsOf = kind => libModelsOf('plumbing', 'mfarm').filter(r => r.meta && r.meta.kind === kind);
+
+/** Part of the 3D key of the node: which armature models are loaded (the node is rebuilt when one arrives). */
+function mfArmKey() {
+  return libModelsOf('plumbing', 'mfarm')
+    .map(r => (libModelReady(r.id) ? 1 : 0))
+    .join('');
+}
+/**
+ * The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm) } or null.
+ * The record with the thread nearest to the line is taken (dnr — radius by thread), a model of another thread is stretched evenly to the radius of the line.
+ */
+function mfArmGeo(kind, r, dnr) {
+  if (!MFARM_2.includes(kind)) return null;
+  let best = null,
+    bd = 1e9;
+  for (const rec of armRecsOf(kind)) {
+    const rm = dnr[rec.meta.thr] || r;
+    if (Math.abs(rm - r) < bd) {
+      bd = Math.abs(rm - r);
+      best = { rec, rm };
+    }
+  }
+  if (!best || !(best.rec.meta.len > 0)) return null;
+  const s = best.rec.meta.fixed ? 1 : Math.max(MFARM_SC[0], Math.min(MFARM_SC[1], r / best.rm));
+  return { rec: best.rec, s, len: Math.round(best.rec.meta.len * s * 10) / 10 };
+}
+/** The record of the model of a one-port kind (pressure gauge, air vent, safety valve) or null. */
+function armOne(kind) {
+  return MFARM_1.includes(kind) ? armRecsOf(kind)[0] || null : null;
+}
+/**
+ * Puts the model of the part of the item it of the chain (it.k.k, the start A, the direction d, the length, the radius, the top it.tp, the front it.br); returns
+ * false when the kind has no model or it is not loaded (the plain stub is drawn then). carrier() draws the piece of the run that carries a one-port part.
+ * up — the direction of the top of the part in the node frame; vert — the run is vertical.
+ */
+function mfPutArm(mb, it, up, front, vert, dnr, carrier) {
+  const kind = it.k.k;
+  const A = it.A,
+    d = it.d;
+  const G2 = mfArmGeo(kind, it.r, dnr);
+  if (G2) {
+    const m = libModel(G2.rec.id);
+    if (!m) return false;
+    // a strainer hangs from the run: on a vertical run its top is turned away from the room, so that it hangs towards the room
+    const Z = G2.rec.meta.hang && vert ? [-up[0], -up[1], -up[2]] : up,
+      X = d,
+      Y = cross3(Z, X),
+      s = G2.s;
+    libModelPut(mb, m, ['body'], (x, y, z) => [0, 1, 2].map(i => A[i] + (X[i] * x + Y[i] * y + Z[i] * z) * s));
+    return true;
+  }
+  const rec = armOne(kind);
+  if (!rec) return false;
+  const m = libModel(rec.id);
+  if (!m) return false;
+  // one port at the middle of the piece, the stem along the top, the face (or the outlet) to the room, a vertical run — along it
+  const Z = up,
+    R = vert ? d : front;
+  const k = R[0] * Z[0] + R[1] * Z[1] + R[2] * Z[2];
+  const Y = norm3([R[0] - Z[0] * k, R[1] - Z[1] * k, R[2] - Z[2] * k]),
+    X = cross3(Y, Z),
+    P = [0, 1, 2].map(i => A[i] + d[i] * (it.len / 2));
+  carrier();
+  libModelPut(mb, m, ['body'], (x, y, z) => [0, 1, 2].map(i => P[i] + X[i] * x + Y[i] * y + Z[i] * z));
+  return true;
+}
+/** Record of the leak-protection controller (the module of Neptun Base): { rec, w, h, d } or null. */
+function mfCtrlRec() {
+  const rec = libModelsOf('plumbing', 'mfarm').find(r => r.meta && r.meta.kind === 'ctrl');
+  return rec ? { rec, w: rec.meta.w, h: rec.meta.h, d: rec.meta.d } : null;
+}
+/** Size of the controller of a kind ck for the layout (width, height, depth, mm): the model of the leak module, the plain box sizes otherwise. */
+function mfCtrlSize(ck) {
+  const c = ck === 'leak' ? mfCtrlRec() : null;
+  return c ? [c.w, c.h, c.d] : [ck === 'leak' ? 170 : ck === 'wc' ? 260 : 300, ck === 'leak' ? 120 : 90, 55];
+}
+/**
+ * Puts the leak module on the wall: the model with the back plane on y = wy, the middle of the back at C[0], the box of the module centred at C[2]; false while
+ * it is not loaded.
+ */
+function mfPutCtrl(mb, it) {
+  const c = mfCtrlRec(),
+    m = c && libModel(c.rec.id);
+  if (!m) return false;
+  libModelPut(mb, m, ['body'], (x, y, z) => [it.C[0] + x, it.wy + y, it.C[2] - it.H / 2 + z]);
+  return true;
+}
+/** Record of the leak sensor (lies on the floor) or null. */
+function armSensRec() {
+  return libModelsOf('plumbing', 'mfarm').find(r => r.meta && r.meta.kind === 'leaksens') || null;
+}
+/** Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of the wall; null without a record. */
+function mfSensAt(g) {
+  const r = armSensRec();
+  if (!r) return null;
+  return { p: [(g.xMin + g.xMax) / 2, 70 + r.meta.d / 2, 0], w: r.meta.w, d: r.meta.d };
+}
+/** Puts the leak sensor on the floor (false while not loaded). */
+function mfPutSens(mb, g) {
+  const a = mfSensAt(g),
+    r = armSensRec(),
+    m = a && libModel(r.id);
+  if (!m) return false;
+  libModelPut(mb, m, ['body'], (x, y, z) => [a.p[0] + x, a.p[1] + y, a.p[2] + z]);
+  return true;
 }
 
 // ===== blocks/plumbing/manifold-scheme.js =====
