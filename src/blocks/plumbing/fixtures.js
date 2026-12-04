@@ -1114,6 +1114,7 @@ XT.fix = {
           instOf(e),
           panOf(e),
           libModelReady(instOf(e).model),
+          libModelReady((instOf(e).plate || {}).model),
           instGeo(e).base,
           profileReady(profileId()),
           profileReady(angleId())

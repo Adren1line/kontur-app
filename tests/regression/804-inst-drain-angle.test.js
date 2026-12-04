@@ -31,7 +31,8 @@ setTimeout(() => {
     const q90 = kOf(a90);
     ok(near(q90.p.x - 9000, full) && near(q90.z, drainZ) && !q90.spig, 'angle 90 uncut = «вправо»');
     // 45° to the left, cut to 200 mm
-    const a45 = mk({ drainDir: 'angle', drainA: -45, drainL: 200 }, 12000);
+    // the water inlet on the right: the left inlet of the model of the maker lies in the plan under the far end of the pipe below (portAt looks at the plan)
+    const a45 = mk({ drainDir: 'angle', drainA: -45, drainL: 200, inSide: 'right' }, 12000);
     bump();
     const q45 = kOf(a45),
       c = Math.SQRT1_2;

@@ -136,11 +136,11 @@
 | `src/blocks/drafting/phases.js` | 233 | Фазы элементов и упрощённое отображение |
 | `src/blocks/drafting/polyline.js` | 282 | Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command |
 | `src/blocks/drafting/prims-xt.js` | 218 | XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the registry of element types: plan primitives, snap points, sample points, mapping (mo… |
-| `src/blocks/drafting/stages.js` | 445 | Стадии черчения (раздел «Черчение») |
+| `src/blocks/drafting/stages.js` | 489 | Стадии черчения (раздел «Черчение») |
 | `src/blocks/drafting/text.js` | 234 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
 | `src/blocks/drafting/vertex-edit.js` | 101 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
 
-Итого: 17 модулей, 5872 строк.
+Итого: 17 модулей, 5916 строк.
 <!-- auto:end -->
 
 ## Инварианты

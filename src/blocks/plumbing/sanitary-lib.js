@@ -52,6 +52,7 @@ export const SANLIB0 = [
     series: 'Rapid SL',
     art: '38340001',
     name: 'GROHE Rapid SL для WC, 1,13 м',
+    model: 'grohe-rapid-sl-113',
     H: 1130,
     W: 500,
     D: 140,
@@ -61,15 +62,24 @@ export const SANLIB0 = [
     cistCol: '#eef0f2',
     cist: { w: 380, d: 95, top: 1080, bot: 560, kind: 'GD 2, 6–9 л' },
     flush: '6 / 3 л (заводская), 4,5 л — адаптер 42333000',
-    drainZ: 220,
-    flushZ: 320,
+    drainZ: 230.5,
+    flushZ: 366,
+    boltZ: 326.3,
+    bendY: 108.3,
     bolts: [180, 230],
     inlet: {
       sides: ['left', 'right', 'back'],
       z: 1040,
       valve: 'угловой вентиль ½″ встроен, быстроразъёмное подключение шланга'
     },
-    plate: { w: 156, h: 197, z: 1000, style: 'grohe', name: 'GROHE Skate Cosmopolitan 38732000' },
+    plate: {
+      w: 156,
+      h: 197,
+      z: 1000,
+      style: 'grohe',
+      model: 'grohe-plaque-wc-2',
+      name: 'GROHE Skate Cosmopolitan 38732000'
+    },
     plateIncl: false,
     feats: [
       'Пневматический клапан: двойной смыв, старт-стоп или одинарный',
@@ -102,7 +112,14 @@ export const SANLIB0 = [
     flushZ: 320,
     bolts: [180, 230],
     inlet: { sides: ['left', 'right', 'back'], z: 760, valve: 'угловой вентиль ½″ встроен' },
-    plate: { w: 156, h: 197, z: 690, style: 'grohe', name: 'GROHE Skate Cosmopolitan 38732000' },
+    plate: {
+      w: 156,
+      h: 197,
+      z: 690,
+      style: 'grohe',
+      model: 'grohe-plaque-wc-2',
+      name: 'GROHE Skate Cosmopolitan 38732000'
+    },
     plateIncl: false,
     feats: [
       'Пониженная рама — под окном, под скатом, у низкой перегородки',
@@ -366,6 +383,9 @@ function sanFill(m) {
   if (!t) return m;
   const o = { ...JSON.parse(JSON.stringify(t)), ...m };
   for (const k of ['cist', 'inlet', 'plate', 'tank']) if (t[k]) o[k] = { ...t[k], ...(m[k] || {}) };
+  // what belongs to the file of one maker's model is not inherited from the template: a record without its own model is drawn by the generator
+  for (const k of ['model', 'boltZ', 'bendY']) if (!(k in m)) delete o[k];
+  if (o.plate && !(m.plate && m.plate.model)) delete o.plate.model;
   if (!Array.isArray(o.bolts))
     o.bolts = String(o.bolts || '180')
       .split(/[,; ]+/)
@@ -817,8 +837,20 @@ function instPorts(e) {
     }
   ];
 }
+/** The default colour of the flush plate (cfg.btnCol): the model of a plate keeps its own colours until the owner picks another one. */
+const PLATE_COL0 = '#c7ccd2';
+/**
+ * The flush plate: the model of the maker (pl.model, back at y0, centred on the axis and on the height pl.z) when it is loaded, else
+ * the generator's plate of the style pl.style (the user's records and the time while the file loads).
+ */
 function buildPlate(mb, pl, y0, col) {
-  const c = hexOk(col) ? col : '#c7ccd2',
+  const mdl = pl.model ? libModel(pl.model) : null;
+  if (mdl) {
+    const tint = hexOk(col) && String(col).toLowerCase() !== PLATE_COL0 ? col : undefined;
+    libModelPut(mb, mdl, ['body'], (x, y, z) => [x, y0 + y, pl.z + z], false, tint, true);
+    return;
+  }
+  const c = hexOk(col) ? col : PLATE_COL0,
     w = pl.w,
     h = pl.h,
     z = pl.z,

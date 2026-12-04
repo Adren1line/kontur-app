@@ -95,7 +95,7 @@
 | `uiHooks.phaseCol3` | (встроена) | src/blocks/drafting/phases.js:224 | drafting | views 1 |
 | `uiHooks.phaseDraw` | (встроена) | src/blocks/drafting/phases.js:32 | drafting | view2d 1 |
 | `uiHooks.phaseMat3` | (встроена) | src/blocks/drafting/phases.js:115 | drafting | view3d 1 |
-| `uiHooks.phaseOpen` | (встроена) | src/blocks/drafting/stages.js:442 | drafting | shell 1 |
+| `uiHooks.phaseOpen` | (встроена) | src/blocks/drafting/stages.js:486 | drafting | shell 1 |
 | `uiHooks.phaseProps` | (встроена) | src/blocks/drafting/phases.js:141 | drafting | shell 1 |
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
@@ -111,10 +111,10 @@
 | `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:567 | views | shell 1 |
 | `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:474 | views | shell 1 |
 | `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:538 | views | shell 1 |
-| `uiHooks.stageBind` | stageBind (src/blocks/drafting/stages.js:230) | src/blocks/drafting/stages.js:320 | drafting | shell 1 |
-| `uiHooks.stageBtn` | stageBtn (src/blocks/drafting/stages.js:323) | src/blocks/drafting/stages.js:423 | drafting | shell 1 |
+| `uiHooks.stageBind` | stageBind (src/blocks/drafting/stages.js:241) | src/blocks/drafting/stages.js:328 | drafting | shell 1 |
+| `uiHooks.stageBtn` | stageBtn (src/blocks/drafting/stages.js:331) | src/blocks/drafting/stages.js:467 | drafting | shell 1 |
 | `uiHooks.stageCapture` | stageCapture (src/blocks/drafting/stages.js:53) | src/blocks/drafting/stages.js:58 | drafting | views 1 |
-| `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:196) | src/blocks/drafting/stages.js:319 | drafting | shell 1 |
+| `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:207) | src/blocks/drafting/stages.js:327 | drafting | shell 1 |
 | `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:70 | shell | model 1 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
@@ -143,7 +143,7 @@
 | 50 | (встроена) | src/blocks/hvac/air-calc.js:1254 | hvac |
 | 55 | (встроена) | src/blocks/plumbing/pipes.js:98 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
-| 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:396 | plumbing |
+| 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:675 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
@@ -159,7 +159,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/plumbing/manifold-ed.js:1632 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2157 |
+| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/plumbing/manifold-ed.js:1632 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189 |
 | `model:ents-changed` | src/core/history.js:391 | — |
 
 ## specSection

@@ -201,7 +201,7 @@
 | `src/blocks/plumbing/crossings.js` | 291 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
 | `src/blocks/plumbing/drain-tece.js` | 429 | TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainline (channel 700–1500 + the tile base plate II + a siphon + supports), TECEdrai… |
 | `src/blocks/plumbing/drains.js` | 582 | Floor drains (Viega, MCH, point drains) and pipes in the screed |
-| `src/blocks/plumbing/fixtures.js` | 1192 | Plumbing fixtures registry FIXK and the fixture element type |
+| `src/blocks/plumbing/fixtures.js` | 1193 | Plumbing fixtures registry FIXK and the fixture element type |
 | `src/blocks/plumbing/hose-solver.js` | 244 | The routing of flexible hoses (the filling hoses and the drain hose of a washing machine): every hose is a smooth curve from its end A to its end B that keeps… |
 | `src/blocks/plumbing/manifold-3d.js` | 271 | WebGL view of the collector node editor: the camera (orbit, pan, zoom to the cursor), the projection of a point and the ray of the cursor, the GL program and t… |
 | `src/blocks/plumbing/manifold-arm.js` | 125 | Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun, a… |
@@ -213,7 +213,7 @@
 | `src/blocks/plumbing/manifold-tece.js` | 262 | TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend of the model library): the wall cabinet chosen by the width of the node, the a… |
 | `src/blocks/plumbing/manifold.js` | 3101 | Manifold node constructor (water / heating / underfloor): components, layout, ports, checks |
 | `src/blocks/plumbing/mixers-models.js` | 75 | Hansgrohe Tecturis basin mixers: the records of the catalogue of basin mixers and the placement of the manufacturer model into the mixer |
-| `src/blocks/plumbing/mixers.js` | 1509 | GROHE mixers, shower systems and hygienic showers |
+| `src/blocks/plumbing/mixers.js` | 1529 | GROHE mixers, shower systems and hygienic showers |
 | `src/blocks/plumbing/pipe-bend.js` | 430 | Bend plan of the PE-Xc (and multilayer) pipes with the turns mode «auto»: every turn is a circular arc of the largest radius that fits, or a 90° elbow where th… |
 | `src/blocks/plumbing/pipe-bundles.js` | 306 | Pipes running side by side on one level are fastened by modular (stackable) clips: each pipe sits in its own module, the modules lock into each other along the… |
 | `src/blocks/plumbing/pipe-fit.js` | 1208 | TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t… |
@@ -224,7 +224,7 @@
 | `src/blocks/plumbing/plumb-cat.js` | 87 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
 | `src/blocks/plumbing/plumb-parts.js` | 500 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
 | `src/blocks/plumbing/risers.js` | 626 | Risers with inlet nodes (tees, angle taps) and sewer risers |
-| `src/blocks/plumbing/sanitary-lib.js` | 2167 | Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor |
+| `src/blocks/plumbing/sanitary-lib.js` | 2199 | Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor |
 | `src/blocks/plumbing/sewer-fit.js` | 1730 | Standard fittings of the inner sewer (grey PP, socket joints, GOST 32414 / EN 1451; DN32 … DN110): the places where sewer pipes meet (couplings, reducers, elbo… |
 | `src/blocks/plumbing/sewer-gen.js` | 638 | Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser |
 | `src/blocks/plumbing/spec-plumbing.js` | 45 | Specification sections of the plumbing block: the simple water collector (only when no manifold unit is modelled — that one has its own specification) and the… |
@@ -233,7 +233,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 38 модулей, 26454 строк.
+Итого: 38 модулей, 26507 строк.
 <!-- auto:end -->
 
 ## Инварианты

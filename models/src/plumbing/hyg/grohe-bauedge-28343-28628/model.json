@@ -1,0 +1,23 @@
+{
+  "id": "grohe-bauedge-28343-28628",
+  "section": "plumbing",
+  "type": "hyg",
+  "brand": "GROHE",
+  "series": "BauEdge",
+  "art": "уточнить",
+  "name": "BauEdge: гигиенический душ с настенным держателем-выводом и шлангом (модель)",
+  "source": "owner model (SketchUp, folder «Смеситель Grohe bauedge 28343-28628»), mm, Z up; the wall is at Y = 104.7 of the file (the back face of the round flange), the room is at −Y; the centre of the flange is X = 6.55, Z = 737.45; the file has no mixer: the spray, the holder with the hose outlet and the hose",
+  "units": "mm",
+  "axes": ["x", "-y", "z"],
+  "origin": [6.55, 104.7, 737.45],
+  "materials": {
+    "mat0": { "tag": "Гигиенический душ и держатель" },
+    "mat1": { "tag": "Гигиенический душ (кнопка)" },
+    "mat2": { "tag": "Шланг" },
+    "mat3": { "tag": "Уплотнения" },
+    "mat4": { "tag": "Гигиенический душ (корпус)" }
+  },
+  "parts": [],
+  "ports": [],
+  "meta": { "purpose": "hyg" }
+}

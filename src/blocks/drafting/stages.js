@@ -154,6 +154,17 @@ function stageAdd(name, preset) {
   stageOpen(st.id);
   return st;
 }
+/** Renames a stage (an empty or unchanged name leaves it as it is); returns true when the name was changed. */
+function stageRename(id, name) {
+  const st = stageById(id);
+  const n = String(name == null ? '' : name).trim();
+  if (!st || !n || n === st.n) return false;
+  pushUndo();
+  st.n = n;
+  changed();
+  refresh();
+  return true;
+}
 function stageDel(id) {
   const g = stg();
   const st = stageById(id);
@@ -293,10 +304,7 @@ function stageBind(el) {
   const nm = $('#stgName');
   if (nm)
     nm.onchange = () => {
-      pushUndo();
-      st.n = nm.value.trim() || st.n;
-      changed();
-      refresh();
+      if (!stageRename(st.id, nm.value)) nm.value = st.n;
     };
   const sc = $('#stgScale');
   if (sc)
@@ -370,9 +378,12 @@ function stageMenu(b) {
     body:
       `<button class="btn" data-o="">Вся модель</button>` +
       g.list
-        .map(s => `<button class="btn" data-o="${esc(s.id)}">${esc(s.n)}${g.cur === s.id ? ' ✓' : ''}</button>`)
+        .map(
+          s =>
+            `<div class="stgmrow"><button class="btn" data-o="${esc(s.id)}">${esc(s.n)}${g.cur === s.id ? ' ✓' : ''}</button><button class="btn ic" data-ren="${esc(s.id)}" title="Переименовать стадию" aria-label="Переименовать «${esc(s.n)}»">✎</button></div>`
+        )
         .join('') +
-      `<div class="mh">Новая</div><button class="btn" data-o="new">Новая стадия…</button><button class="btn" data-o="pdemo">Стадия «План демонтажа»</button><button class="btn" data-o="pmount">Стадия «План монтажа»</button>` +
+      `<div class="mh">Новая</div><div class="stgmrow"><input type="text" id="stgNewName" placeholder="Название новой стадии" aria-label="Название новой стадии"><button class="btn" data-o="new" title="Создать стадию с этим названием">+ Создать</button></div><button class="btn" data-o="pdemo">Стадия «План демонтажа»</button><button class="btn" data-o="pmount">Стадия «План монтажа»</button>` +
       `<div class="mh">Высота плана, мм</div><label class="fl" title="Что лежит выше — на плане не показывается. 0 — показывать всё (воздуховоды и кондиционеры за потолком тоже)"><input type="number" id="planZIn" step="100" min="0" value="${+S.x.planZ || 0}"></label>` +
       `<div class="mh">Показ фаз на этом чертеже</div>` +
       Object.entries(PHM)
@@ -395,16 +406,48 @@ function stageMenu(b) {
       changed();
       log(S.x.planZ ? `План: показывается всё не выше ${S.x.planZ} мм` : 'План: показывается всё по высоте');
     };
+  const nn = m.querySelector('#stgNewName');
+  if (nn)
+    nn.onkeydown = ev => {
+      if (ev.key !== 'Enter') return;
+      win.close();
+      stageAdd(nn.value.trim() || null);
+    };
   win.body.onclick = ev => {
     const x = ev.target.closest('button');
     if (!x) return;
+    if (x.dataset.ren) {
+      // the name of the row turns into a field: Enter or leaving it renames, Esc cancels
+      const st = stageById(+x.dataset.ren);
+      const row = x.closest('.stgmrow');
+      if (!st || !row) return;
+      row.innerHTML = `<input type="text" value="${esc(st.n)}" aria-label="Название стадии">`;
+      const inp = row.firstChild;
+      let done = false;
+      const commit = ok => {
+        if (done) return;
+        done = true;
+        const v = inp.value;
+        win.close();
+        if (ok) stageRename(st.id, v);
+      };
+      inp.onkeydown = e => {
+        e.stopPropagation();
+        if (e.key === 'Enter') commit(true);
+        if (e.key === 'Escape') commit(false);
+      };
+      inp.onblur = () => commit(true);
+      inp.focus();
+      inp.select();
+      return;
+    }
     win.close();
     if (x.dataset.ph) {
       setPhaseMode(x.dataset.ph);
       refresh();
       return;
     }
-    if (x.dataset.o === 'new') stageAdd();
+    if (x.dataset.o === 'new') stageAdd((nn && nn.value.trim()) || null);
     else if (x.dataset.o === 'pdemo' || x.dataset.o === 'pmount') {
       const st = phaseStage(x.dataset.o === 'pdemo' ? 'demo' : 'new');
       stageOpen(st.id);
@@ -413,7 +456,8 @@ function stageMenu(b) {
   setTimeout(
     () =>
       document.addEventListener('pointerdown', function off(e) {
-        if (!m.contains(e.target) && !b.contains(e.target)) m.hidden = true;
+        if (m.contains(e.target)) return; // a press inside (the name field) keeps the menu and the listener
+        if (!b.contains(e.target)) m.hidden = true;
         document.removeEventListener('pointerdown', off);
       }),
     0

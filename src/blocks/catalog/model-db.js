@@ -590,6 +590,164 @@ export const LIBMODELS = [
     ports: []
   },
   {
+    id: 'daniel-oasis-douche',
+    section: 'plumbing',
+    type: 'hyg',
+    brand: 'Daniel',
+    series: 'Oasis',
+    art: 'уточнить',
+    name: 'Гигиенический душ: лейка с держателем, настенный вывод и шланг (модель)',
+    def: false,
+    file: 'daniel-oasis-douche.kmb',
+    bbox: [-96.9, 0.05, -386.5, 20.05, 36.65, 97.65],
+    tris: 21424,
+    parts: ['body'],
+    meta: {
+      purpose: 'hyg'
+    },
+    ports: []
+  },
+  {
+    id: 'grohe-bauedge-28343-28628',
+    section: 'plumbing',
+    type: 'hyg',
+    brand: 'GROHE',
+    series: 'BauEdge',
+    art: 'уточнить',
+    name: 'BauEdge: гигиенический душ с настенным держателем-выводом и шлангом (модель)',
+    def: false,
+    file: 'grohe-bauedge-28343-28628.kmb',
+    bbox: [-94.45, -16.4, -667.45, 90.45, 88, 182],
+    tris: 6037,
+    parts: ['body'],
+    meta: {
+      purpose: 'hyg'
+    },
+    ports: []
+  },
+  {
+    id: 'grohe-plaque-wc-2',
+    section: 'plumbing',
+    type: 'inst',
+    brand: 'GROHE',
+    series: 'клавиша смыва',
+    art: 'уточнить',
+    name: 'Клавиша смыва GROHE, две клавиши друг над другом, 155×196 мм (модель)',
+    def: false,
+    file: 'grohe-plaque-wc-2.kmb',
+    bbox: [-77.5, 0, -98, 77.5, 9, 98],
+    tris: 12109,
+    parts: ['body'],
+    meta: {
+      purpose: 'plate',
+      w: 155,
+      h: 196,
+      t: 9
+    },
+    ports: []
+  },
+  {
+    id: 'grohe-rapid-sl-113',
+    section: 'plumbing',
+    type: 'inst',
+    brand: 'GROHE',
+    series: 'Rapid SL',
+    art: 'уточнить',
+    name: 'Инсталляция GROHE Rapid SL для WC, 1,13 м (модель)',
+    def: true,
+    file: 'grohe-rapid-sl-113.kmb',
+    bbox: [-250, -232.7, -1.2, 250, 0, 1130],
+    tris: 41496,
+    parts: ['foot', 'leg', 'drainBend', 'body'],
+    legs: {
+      travel: [0, 200],
+      sole: 0,
+      frameBot: 55,
+      foot: 'foot',
+      leg: 'leg',
+      footTop: 100,
+      overlap: 45,
+      tubes: [
+        {
+          x: [221.5, 246.5],
+          y: [-47.5, -2.5],
+          r: 0
+        },
+        {
+          x: [-246.5, -224.5],
+          y: [-47.5, -4.5],
+          r: 0
+        }
+      ]
+    },
+    meta: {
+      purpose: 'wc',
+      H: 1130
+    },
+    ports: [
+      {
+        id: 'drain90',
+        s: 'k',
+        d: 90,
+        p: [0, -0.4, 230.5],
+        dir: [0, 1, 0],
+        align: true,
+        mirrorX: false,
+        n: 'выпуск к унитазу Ø90'
+      },
+      {
+        id: 'flush45',
+        s: '',
+        d: 45,
+        p: [0, 0, 366],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'смыв к унитазу Ø45'
+      },
+      {
+        id: 'studL',
+        s: '',
+        d: 12,
+        p: [-90, 50, 326.3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'шпилька M12 слева'
+      },
+      {
+        id: 'studR',
+        s: '',
+        d: 12,
+        p: [90, 50, 326.3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'шпилька M12 справа'
+      },
+      {
+        id: 'inlet',
+        s: 'hvs',
+        d: 20,
+        p: [-221.5, -92.5, 958.1],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: true,
+        n: 'подвод воды ½″'
+      },
+      {
+        id: 'sewer110',
+        s: 'k',
+        d: 110,
+        p: [0, -108.3, 0.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'выпуск в стояк Ø110, вниз'
+      }
+    ]
+  },
+  {
     id: 'grohe-siphon-open',
     section: 'plumbing',
     type: 'wsif',

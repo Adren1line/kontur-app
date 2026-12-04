@@ -120,9 +120,13 @@ export function libModel(id) {
 export function libModelReady(id) {
   return libCache.has(id);
 }
-/** Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror). */
-export function libModelPut(mb, m, ids, map, flip) {
-  mb.smooth(true);
+/**
+ * Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror),
+ * col (#rrggbb, optional) replaces the colour of every chunk, flat (optional) keeps the faces flat instead of smoothing the normals
+ * (a plate with big flat faces: smoothing would smear the shade over the long triangles).
+ */
+export function libModelPut(mb, m, ids, map, flip, col, flat) {
+  mb.smooth(!flat);
   for (const id of ids)
     for (const c of m.parts[id] || []) {
       mb.tag(c.tag);
@@ -133,8 +137,8 @@ export function libModelPut(mb, m, ids, map, flip) {
         const a = pts[c.i[t]],
           b = pts[c.i[t + 1]],
           d = pts[c.i[t + 2]];
-        if (flip) mb.tri3(c.col, a, d, b, c.op);
-        else mb.tri3(c.col, a, b, d, c.op);
+        if (flip) mb.tri3(col || c.col, a, d, b, c.op);
+        else mb.tri3(col || c.col, a, b, d, c.op);
       }
     }
   mb.smooth(false);

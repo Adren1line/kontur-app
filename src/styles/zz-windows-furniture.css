@@ -418,6 +418,24 @@ html #arChk.modal.win {
 .stgmenu .win-body > .btn:hover {
   background: var(--panel2);
 }
+.stgmenu .stgmrow {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.stgmenu .stgmrow > .btn {
+  border-color: transparent;
+  background: none;
+}
+.stgmenu .stgmrow > .btn:hover {
+  background: var(--panel2);
+}
+.stgmenu .stgmrow > .btn:first-child,
+.stgmenu .stgmrow > input {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
 .stgmenu .mh {
   font-size: 10.5px;
   text-transform: uppercase;

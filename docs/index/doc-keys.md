@@ -22,7 +22,7 @@
 | `S.x.agRuns` | agent | — | agRuns (src/agent/flow.js:65) | — | agent 2 |
 | `S.x.ar` | views | — | arCfg (src/blocks/views/ar/ar.js:53) | — | views 6 |
 | `S.x.arNotes` | views | — | arNotes (src/blocks/views/ar/ar-notes.js:34); arNoteDel (src/blocks/views/ar/ar-notes.js:85) | — | views 2 |
-| `S.x.ascale` | views | ascaleSet (src/blocks/views/views-api.js:10) | drawPlanVp (src/blocks/views/sheet-render.js:290); (код модуля) (src/blocks/views/sheet-ui.js:1043); enterMS (src/blocks/views/sheet-ui.js:167); exitMS (src/blocks/views/sheet-ui.js:200) | drafting: stageBind (src/blocks/drafting/stages.js:230); drafting: stageOpen (src/blocks/drafting/stages.js:67) | drafting 7, shell 4, views 3, io 2 |
+| `S.x.ascale` | views | ascaleSet (src/blocks/views/views-api.js:10) | drawPlanVp (src/blocks/views/sheet-render.js:290); (код модуля) (src/blocks/views/sheet-ui.js:1043); enterMS (src/blocks/views/sheet-ui.js:167); exitMS (src/blocks/views/sheet-ui.js:200) | drafting: stageBind (src/blocks/drafting/stages.js:241); drafting: stageOpen (src/blocks/drafting/stages.js:67) | drafting 7, shell 4, views 3, io 2 |
 | `S.x.brush` | finishes | — | brush (src/blocks/finishes/finishing.js:577) | — | finishes 2 |
 | `S.x.cats3` | view3d | — | renderCats3 (src/blocks/view3d/build.js:137) | — | view3d 4 |
 | `S.x.clamps` | — | — | clampToggle (src/blocks/plumbing/clamp-fix.js:36) | — | ? 3, plumbing 1 |
@@ -41,12 +41,12 @@
 | `S.x.phaseMode` | drafting | — | setPhaseMode (src/blocks/drafting/phases.js:125) | — | — |
 | `S.x.pipeLook` | plumbing | — | initPipeNetwork (src/blocks/plumbing/pipe-network.js:403) | — | plumbing 3 |
 | `S.x.planView` | views | — | vwOf (src/blocks/views/views.js:98) | — | views 2 |
-| `S.x.planZ` | drafting | — | stageMenu (src/blocks/drafting/stages.js:357) | — | drafting 3, view2d 1 |
+| `S.x.planZ` | drafting | — | stageMenu (src/blocks/drafting/stages.js:365) | — | drafting 3, view2d 1 |
 | `S.x.proj` | views | — | — | — | drafting 2, views 2 |
 | `S.x.quarantine` | — | — | dropBadEnts (src/core/history.js:189); restore (src/core/history.js:61) | — | model 2 |
 | `S.x.rl` | — | — | — | — | building 2 |
 | `S.x.roomFill` | furniture | — | rfCfg (src/blocks/furniture/room-fill.js:22) | — | furniture 2 |
-| `S.x.sanlib` | catalog | — | — | plumbing: sanUser (src/blocks/plumbing/sanitary-lib.js:340) | plumbing 2 |
+| `S.x.sanlib` | catalog | — | — | plumbing: sanUser (src/blocks/plumbing/sanitary-lib.js:357) | plumbing 2 |
 | `S.x.screed` | building | screedSet (src/blocks/building/doc-api.js:27) | — | — | electrical 8, building 2, shell 2, io 1, plumbing 1 |
 | `S.x.stages` | model | — | — | — | views 7, drafting 2 |
 | `S.x.title` | — | — | — | — | io 5, views 1 |

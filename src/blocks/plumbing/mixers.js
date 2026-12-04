@@ -401,7 +401,8 @@ SANLIB0.push(
         price: 76100,
         src: SRC_KZ,
         hose: 1000,
-        head: 'tempesta'
+        head: 'tempesta',
+        model: 'daniel-oasis-douche'
       },
       {
         k: '26840000',
@@ -410,7 +411,8 @@ SANLIB0.push(
         price: 124700,
         src: SRC_KZ,
         hose: 1000,
-        head: 'aqua'
+        head: 'aqua',
+        model: 'daniel-oasis-douche'
       },
       {
         k: '26841000',
@@ -419,7 +421,8 @@ SANLIB0.push(
         price: 126800,
         src: SRC_KZ,
         hose: 1250,
-        head: 'aqua'
+        head: 'aqua',
+        model: 'daniel-oasis-douche'
       },
       {
         k: '26332000',
@@ -428,7 +431,8 @@ SANLIB0.push(
         price: 125400,
         src: SRC_KZ,
         hose: 1250,
-        head: 'sena'
+        head: 'sena',
+        model: 'daniel-oasis-douche'
       },
       {
         k: '231242433',
@@ -447,7 +451,8 @@ SANLIB0.push(
         price: 110000,
         src: SRC_RU,
         hose: 1250,
-        head: 'tempesta'
+        head: 'tempesta',
+        model: 'grohe-bauedge-28343-28628'
       }
     ],
     feats: [
@@ -1181,11 +1186,23 @@ function hygSpray(mb, base, kind, col) {
     );
   }
 }
+/**
+ * The model of the maker of a hygienic shower variant (V.model) put at (x0, z0): its origin is the centre of the wall outlet / of the
+ * holder flange on the face of the wall; the colour only when the owner picked one («Цвет», cfg.col). Returns false while the file loads.
+ */
+function hygModelPut(mb, g, x0, z0) {
+  const mdl = g.V.model ? libModel(g.V.model) : null;
+  if (!mdl) return false;
+  libModelPut(mb, mdl, ['body'], (x, y, z) => [x0 + x, y, z0 + z], false, hexOk(g.c.col) ? g.c.col : undefined);
+  return true;
+}
 function buildHyg(mb, e) {
   const g = hygGeo(e),
     V = g.V,
     col = g.col,
     z = g.z;
+  // the model replaces the whole spray set of a valve variant (wall outlet, holder, spray, hose)
+  if (V.type === 'valve' && hygModelPut(mb, g, 0, z)) return;
   if (V.type === 'valve') {
     mb.tag(V.head === 'aqua' ? 'Угловой вентиль' : 'Запорный вентиль');
     discY(mb, 0, 0, 8, z, 26, col);
@@ -1214,8 +1231,10 @@ function buildHyg(mb, e) {
     discY(mb, 0, 0, 8, z, 62, col, 36);
     discY(mb, 0, 8, 36, z, 14, col);
     mb.obox([0, 30, z + 8], [0, 30, z + 70], 16, 9, col);
-    mb.tag('Держатель с выводом шланга');
     const hx = 170;
+    // the model brings the holder with the hose outlet, the spray and the hose; the mixer part above stays the generator's
+    if (hygModelPut(mb, g, hx, z)) return;
+    mb.tag('Держатель с выводом шланга');
     mb.box(hx - 22, 0, z - 25, hx + 22, 46, z + 25, col);
     hygSpray(mb, [hx, 40, z - 15], V.head, col);
     mb.tag('Шланг');
@@ -1242,6 +1261,7 @@ FIXK.hyg = {
   cat: 3,
   cfg: () => ({ model: SANDEF.hyg, v: '', z: 600, deck: 850, col: '' }),
   ports: hygPorts,
+  k3: e => [libModelReady(hygGeo(e).V.model)],
   plan: e => {
     const V = hygGeo(e).V;
     return V.type === 'combo'

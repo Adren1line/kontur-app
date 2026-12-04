@@ -1,0 +1,17 @@
+{
+  "id": "grohe-plaque-wc-2",
+  "section": "plumbing",
+  "type": "inst",
+  "brand": "GROHE",
+  "series": "клавиша смыва",
+  "art": "уточнить",
+  "name": "Клавиша смыва GROHE, две клавиши друг над другом, 155×196 мм (модель)",
+  "source": "owner model (SketchUp, folder «plaque wc grohe 2»), mm, Z up, X along the plate, the back of the plate is Y = 0, the front (the room) is Y = 9",
+  "units": "mm",
+  "axes": ["x", "y", "z"],
+  "origin": [77.5, 0, 98],
+  "materials": { "mat0": { "tag": "Клавиша смыва" } },
+  "parts": [],
+  "ports": [],
+  "meta": { "purpose": "plate", "w": 155, "h": 196, "t": 9 }
+}

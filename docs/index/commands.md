@@ -146,7 +146,7 @@
 | `СОСТЫКОВАТЬ` | joinwalls, состыковать, стыковка, соединить стены | joinwalls | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) | Архитектура → Стены и проёмы → «Стыковка» | `joinWallsCmd()` | src/blocks/building/walls/wall-autojoin.js:119 | building | src/blocks/building/walls/wall-autojoin.js:130 |
 | `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1026 | view3d | src/blocks/commands/commands.js:1739 |
 | `СПЛАЙН` | spl, spline, спл, сплайн | spline | Сплайн | — | `mkSpline` | src/blocks/drafting/draw-commands.js:256 | drafting | src/blocks/drafting/draw-commands.js:552 |
-| `СТАДИЯ` | stage, стадия | stage | Новая стадия черчения: своя видимость, размеры и тексты | — | `stageAdd()` | src/blocks/drafting/stages.js:126 | drafting | src/blocks/drafting/stages.js:428 |
+| `СТАДИЯ` | stage, стадия | stage | Новая стадия черчения: своя видимость, размеры и тексты | — | `stageAdd()` | src/blocks/drafting/stages.js:126 | drafting | src/blocks/drafting/stages.js:472 |
 | `СТЕНА` | wa, wall, ст, стена | wall | Стена | Архитектура → Стены и проёмы → «Стена» | `mkWall` | src/blocks/commands/commands.js:488 | commands | src/blocks/commands/commands.js:1705 |
 | `СТЕРЕТЬ` | e, erase, сотри, стереть | erase | Стереть | — | `mkErase` | src/blocks/commands/commands.js:435 | commands | src/blocks/commands/commands.js:1679 |
 | `СТИРАЛКА` | washer, стиралка, стиральная | washer | Стиральная и сушильная машины (в т. ч. колонна), подвод ХВС или ХВС + ГВС | Сантехника → Оборудование → «Стиралка» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/appliances.js:1108 |

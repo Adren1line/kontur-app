@@ -1,0 +1,17 @@
+{
+  "id": "daniel-oasis-douche",
+  "section": "plumbing",
+  "type": "hyg",
+  "brand": "Daniel",
+  "series": "Oasis",
+  "art": "уточнить",
+  "name": "Гигиенический душ: лейка с держателем, настенный вывод и шланг (модель)",
+  "source": "owner model (SketchUp, folder «гигдуш, только ручка и выход daniel_oasis_douche»), mm, Z up; the wall is at X = 14.2 of the file (the flat backs of the wall outlet and of the holder), the room is at −X; the centre of the wall outlet is Y = 11.2, Z = 385",
+  "units": "mm",
+  "axes": ["y", "-x", "z"],
+  "origin": [14.2, 11.2, 385],
+  "materials": { "mat0": { "tag": "Гигиенический душ" } },
+  "parts": [],
+  "ports": [],
+  "meta": { "purpose": "hyg" }
+}

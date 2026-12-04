@@ -2,7 +2,7 @@
 // the page: dist/models/<id>.kmb), the TECE 9300000 installation gets its model on the first 3D build — a mesh of the model appears in the
 // scene and is drawn at every distance, near and far (there is no far factory graphics); the model is requested once.
 // The feet of the model stand on the top of the screed of the floor (seat 400 and 480: the frame goes up, the feet stay), the procedural
-// installation (GROHE) has its feet there too.
+// installation (GROHE Rapid SL 0,82 m, the 1,13 m record has its model since 2026-12-05) has its feet there too.
 // Opened as a file (file://, the offline build) the model cannot be loaded: the factory graphics stays, one console message, no page errors.
 // Writes the pictures tests/out/b-*.png: near and far, drain down / left / right, inlet left / right; tests/out/c-*.png: the feet on the screed.
 (async () => {
@@ -28,7 +28,7 @@
     let noKmb = false; // host that serves only text types: the .kmb is not there, the base64 copy .kmb.txt is
     const srv = http.createServer((q, r) => {
       const f = path.join(DIST, decodeURIComponent(q.url.split('?')[0]));
-      if (/\.kmb$/.test(f)) hits.push(q.url);
+      if (/tece-9300000\.kmb$/.test(f)) hits.push(q.url); // the plate model of the GROHE 0,82 m scene is a file of its own
       if ((noKmb && /\.kmb$/.test(f)) || !f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
         r.statusCode = 404;
         return r.end();
@@ -281,7 +281,7 @@
       for (const [n, cfg, az] of [
         ['tece-seat400', { drainDir: 'down', seat: 400 }, 0.95],
         ['tece-seat480', { drainDir: 'down', seat: 480 }, 0.95],
-        ['grohe', { inst: 'grohe-38340001', drainDir: 'down', seat: 400 }, 0.95]
+        ['grohe', { inst: 'grohe-rapid-sl-082', drainDir: 'down', seat: 400 }, 0.95]
       ]) {
         await scene(pg, cfg, null, fl);
         await idle(pg);

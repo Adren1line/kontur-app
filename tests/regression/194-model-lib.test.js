@@ -460,10 +460,11 @@
       kind: 'wcinst',
       p: P(2800, -th / 2),
       rot: 0,
-      cfg: { ...FIXK.wcinst.cfg(), mount: 'wall', box: false, reinf: 'off', drainDir: 'down' },
+      cfg: { ...FIXK.wcinst.cfg(), inst: 'grohe-rapid-sl-082', mount: 'wall', box: false, reinf: 'off', drainDir: 'down' },
       layer: 'Сантехника'
     });
-    ok(!instGeo(eG).model, 'GROHE: no model');
+    // the GROHE 1,13 m record has its model since 2026-12-05 (test 870); the 0,82 m record has none and keeps the generator's graphics
+    ok(!instGeo(eG).model, 'GROHE 0,82: no model');
     const feetOf = ms => bnd(ms, 'Регулируемые ножки').lo[2];
     const frameG = ms => bnd(ms, 'Рама инсталляции').lo[2];
     clearZones();
@@ -508,7 +509,10 @@
       cfg: { mount: 'wall' },
       layer: 'Сантехника'
     });
-    ok(instOf(eOld).id === 'grohe-38340001' && !instGeo(eOld).model, 'items without a model are not touched');
+    ok(
+      instOf(eOld).id === 'grohe-38340001' && instGeo(eOld).model === 'grohe-rapid-sl-113',
+      'an old item without cfg.inst gets the default record, which now has the model of the maker'
+    );
     // the specification
     const sp = FIXK.wcinst.spec(e0);
     ok(

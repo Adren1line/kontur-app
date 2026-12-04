@@ -1422,5 +1422,18 @@
   "813-siphon-models-browser.test.js": [
     "plumbing",
     "catalog"
+  ],
+  "814-stage-menu-rename-browser.test.js": [
+    "drafting",
+    "shell"
+  ],
+  "870-owner-models-replace-generated.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "871-owner-models-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
   ]
 }

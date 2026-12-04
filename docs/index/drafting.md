@@ -275,7 +275,7 @@ XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the re
 | `XT.circle` | 145 | — |  |
 | `XT.arc` | 171 | — |  |
 
-### src/blocks/drafting/stages.js (445 строк)
+### src/blocks/drafting/stages.js (489 строк)
 
 Стадии черчения (раздел «Черчение»)
 
@@ -293,18 +293,19 @@ XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the re
 | `phaseStage` | 121 | — | The demolition / mounting plan stage (made if there is none) |
 | `uiHooks.phaseStage` | 125 | — | → phaseStage |
 | `stageAdd` | 126 | — |  |
-| `stageDel` | 157 | — |  |
-| `stageDup` | 171 | — |  |
-| `annCount` | 193 | — |  |
-| `stageHtml` | 196 | — |  |
-| `stageBind` | 230 | — |  |
-| `uiHooks.stageHtml` | 319 | — | → stageHtml |
-| `uiHooks.stageBind` | 320 | — | → stageBind |
-| `stageBtn` | 323 | — |  |
-| `stageMenu` | 357 | — | The stage menu (stages, plan height, phase display): a floating window (openWindow float; a bottom sheet on a phone) under the stage button… |
-| `uiHooks.stageBtn` | 423 | — | → stageBtn |
-| `defineTools: stage` | 427 | — | Новая стадия черчения: своя видимость, размеры и тексты |
-| `uiHooks.phaseOpen` | 442 | — | «Вид» → план демонтажа / монтажа: opens (or makes) that stage; null — back to the whole model |
+| `stageRename` | 158 | — | Renames a stage (an empty or unchanged name leaves it as it is); returns true when the name was changed |
+| `stageDel` | 168 | — |  |
+| `stageDup` | 182 | — |  |
+| `annCount` | 204 | — |  |
+| `stageHtml` | 207 | — |  |
+| `stageBind` | 241 | — |  |
+| `uiHooks.stageHtml` | 327 | — | → stageHtml |
+| `uiHooks.stageBind` | 328 | — | → stageBind |
+| `stageBtn` | 331 | — |  |
+| `stageMenu` | 365 | — | The stage menu (stages, plan height, phase display): a floating window (openWindow float; a bottom sheet on a phone) under the stage button… |
+| `uiHooks.stageBtn` | 467 | — | → stageBtn |
+| `defineTools: stage` | 471 | — | Новая стадия черчения: своя видимость, размеры и тексты |
+| `uiHooks.phaseOpen` | 486 | — | «Вид» → план демонтажа / монтажа: opens (or makes) that stage; null — back to the whole model |
 
 ### src/blocks/drafting/text.js (234 строк)
 

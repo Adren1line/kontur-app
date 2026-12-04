@@ -161,7 +161,7 @@ Floor drains (Viega, MCH, point drains) and pipes in the screed
 | `mkDrain` | 552 | — |  |
 | `defineTools: drain` | 558 | — | Трап (Viega, MCH, TECE, точечный) |
 
-### src/blocks/plumbing/fixtures.js (1192 строк)
+### src/blocks/plumbing/fixtures.js (1193 строк)
 
 Plumbing fixtures registry FIXK and the fixture element type
 
@@ -533,7 +533,7 @@ Hansgrohe Tecturis basin mixers: the records of the catalogue of basin mixers an
 | `mixLibReady` | 63 | в | True when the record M of a basin mixer has a library model (Tecturis) and it is loaded |
 | `mixLibPut` | 70 | в | Puts the library model of the mixer M into the mesh: map(x, y, z) places a point of the model (x across, y into the basin, z up from the de… |
 
-### src/blocks/plumbing/mixers.js (1509 строк)
+### src/blocks/plumbing/mixers.js (1529 строк)
 
 GROHE mixers, shower systems and hygienic showers
 
@@ -541,36 +541,37 @@ GROHE mixers, shower systems and hygienic showers
 |---|---|---|---|
 | `MIX_NOTE` | 22 | в |  |
 | `SHS_NOTE` | 24 | в |  |
-| `ringPlane` | 463 | — |  |
-| `discY` | 473 | — |  |
-| `discX` | 478 | — |  |
-| `showerHead` | 483 | — |  |
-| `handShower` | 495 | — |  |
-| `cross3` | 525 | в |  |
-| `norm3` | 526 | в |  |
-| `hoseLoop` | 530 | — |  |
-| `priceTxt` | 541 | — |  |
-| `mixSize` | 546 | — |  |
-| `drawDeckMixer` | 549 | — |  |
-| `drawWallMixer` | 606 | — |  |
-| `mixerGeo` | 621 | э | (building 1) |
-| `mixerPortsAt` | 627 | — |  |
-| `drawMixerFull` | 638 | — |  |
-| `mixRows` | 671 | — |  |
-| `mixSizeOpts` | 682 | — |  |
-| `vArt` | 778 | — | The article shown for a set variant: V.art (e.g. «уточнить» while the article is unknown) or its key V.k |
-| `shsBox` | 786 | — | Hidden body (Rapido SmartBox) of a concealed set in the local axes of the item: { hw (half width), lo / hi (z from the axis of the mixer),… |
-| `shsGeo` | 792 | э | Geometry of a shower system item: model M, variant V, heights, shape and the hidden body bx (concealed sets) (building 1) |
-| `buildShsExposed` | 820 | — |  |
-| `buildShsConcealed` | 905 | — |  |
-| `shsPorts` | 978 | — |  |
-| `hygGeo` | 1138 | э | (building 1) |
-| `hygSpray` | 1144 | — |  |
-| `buildHyg` | 1184 | — |  |
-| `hygPorts` | 1225 | — |  |
-| `ensurePopX` | 1469 | — |  |
-| `fixModelKey` | 1487 | в |  |
-| `initMixers` | 1498 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `ringPlane` | 468 | — |  |
+| `discY` | 478 | — |  |
+| `discX` | 483 | — |  |
+| `showerHead` | 488 | — |  |
+| `handShower` | 500 | — |  |
+| `cross3` | 530 | в |  |
+| `norm3` | 531 | в |  |
+| `hoseLoop` | 535 | — |  |
+| `priceTxt` | 546 | — |  |
+| `mixSize` | 551 | — |  |
+| `drawDeckMixer` | 554 | — |  |
+| `drawWallMixer` | 611 | — |  |
+| `mixerGeo` | 626 | э | (building 1) |
+| `mixerPortsAt` | 632 | — |  |
+| `drawMixerFull` | 643 | — |  |
+| `mixRows` | 676 | — |  |
+| `mixSizeOpts` | 687 | — |  |
+| `vArt` | 783 | — | The article shown for a set variant: V.art (e.g. «уточнить» while the article is unknown) or its key V.k |
+| `shsBox` | 791 | — | Hidden body (Rapido SmartBox) of a concealed set in the local axes of the item: { hw (half width), lo / hi (z from the axis of the mixer),… |
+| `shsGeo` | 797 | э | Geometry of a shower system item: model M, variant V, heights, shape and the hidden body bx (concealed sets) (building 1) |
+| `buildShsExposed` | 825 | — |  |
+| `buildShsConcealed` | 910 | — |  |
+| `shsPorts` | 983 | — |  |
+| `hygGeo` | 1143 | э | (building 1) |
+| `hygSpray` | 1149 | — |  |
+| `hygModelPut` | 1193 | — | The model of the maker of a hygienic shower variant (V.model) put at (x0, z0): its origin is the centre of the wall outlet / of the holder… |
+| `buildHyg` | 1199 | — |  |
+| `hygPorts` | 1244 | — |  |
+| `ensurePopX` | 1489 | — |  |
+| `fixModelKey` | 1507 | в |  |
+| `initMixers` | 1518 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
 ### src/blocks/plumbing/pipe-bend.js (430 строк)
 
@@ -841,7 +842,7 @@ Risers with inlet nodes (tees, angle taps) and sewer risers
 | `defineTools: riserk` | 614 | — | Стояк канализации Ø110: тройники, ревизия |
 | `defineTools: inst` | 620 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
 
-### src/blocks/plumbing/sanitary-lib.js (2167 строк)
+### src/blocks/plumbing/sanitary-lib.js (2199 строк)
 
 Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 
@@ -849,66 +850,66 @@ Sanitary model library: GROHE/TECE installations, WC pans, catalogue editor
 |---|---|---|---|
 | `SAN_CATS` | 45 | в |  |
 | `SANLIB0` | 46 | в |  |
-| `SANDEF` | 338 | в | Default model of each catalogue category; tece — the default installation of the TECE brand (the model of the library) |
-| `sanUser` | 340 | — |  |
-| `sanLS` | 344 | — |  |
-| `sanWriteLS` | 351 | — |  |
-| `sanAll` | 356 | э | (shell 1) |
-| `sanFill` | 363 | — |  |
-| `SAN_RETIRED` | 389 | в | The installation records that left the catalog (TECE modules that the program drew itself, without a file of the maker) and the loaded reco… |
-| `sanM` | 390 | в |  |
-| `migrate.step(order 56)` | 396 | — | a project with a retired TECE installation: the element gets the loaded record (cfg.inst) and remembers the old id (cfg.migFrom — the remar… |
-| `sanStore` | 403 | — |  |
-| `sanDelete` | 414 | — |  |
-| `sanBowlTop` | 424 | — | opening of the bowl and seat/lid for both wall-hung and floor pans; yb — back line, yEnd — front |
-| `buildWallPan` | 469 | — |  |
-| `instOf` | 514 | в |  |
-| `panOf` | 517 | в |  |
-| `finTh` | 524 | э | (finishes 1) |
-| `faceSheetsTh` | 530 | — | thickness of the layers between a face of a framed wall and its cavity |
-| `backBoards` | 544 | — | Are there boards between the frame and the face of the wall on this side? |
-| `instHost` | 552 | — |  |
-| `wallFinishAt` | 557 | в | Thickness (mm) of the finish of the host wall in front of a wall item at the height zz (tiles, panels, paint: the finished surface over the… |
-| `wallFinishZoneAt` | 568 | в | The finish zone (a drawn layer of the wall: tile, panels, paint) that stands in front of a wall item e at the height zz and the shift dx al… |
-| `wallFaceCol` | 578 | в | The colour of the finished face of the host wall in front of a wall item e (the finish of its side: the paint, the plaster; '' without a ho… |
-| `instGeo` | 585 | э | (building 1) |
-| `instSupport` | 695 | — | what carries the frame: a solid wall (brackets/anchors) or nothing / only GKL |
-| `teceSize` | 716 | — | Side of the TECEprofil section, mm (from the model of the profile; 33 until the record is known) |
-| `instReinfPieces` | 720 | — | Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them |
-| `instReinfDims` | 724 | — |  |
-| `instModelPort` | 732 | — | Connection point of a library model by id, in the frame of the item (the model is placed by its drain axis) |
-| `instDrainEnd` | 744 | — | The end of the drain bend of an installation frame in the plane behind the frame (y = g.yB): the bend turns about the axis of the outlet to… |
-| `instDrainDraw` | 761 | — | The bend of the drain turned to an angle: the tube from the outlet to the end of the (cut) leg and, on an uncut leg, the adapter Ø90/110 |
-| `instPorts` | 783 | — |  |
-| `buildPlate` | 820 | — |  |
-| `buildInst` | 854 | — | 3D of the installation: the library model at every distance once it is loaded; the factory graphics only while the file loads (and when it… |
-| `buildInstShaft` | 862 | — | The revision shaft around the flush plate |
-| `instSideBox` | 872 | — | Box between x0..x1 of one side (s = ±1, x0 < x1 are absolute distances from the axis) |
-| `instRectRing` | 876 | — | Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise |
-| `buildInstLegs` | 897 | — | Telescopic legs of a library installation (the «legs» of its model.json): the feet of the model stand on the base (the top of the screed, w… |
-| `buildInstModel` | 928 | — | A library model in place of the factory frame / tank / inlet / bend: the model is shifted so that its drain Ø90 comes to the drain axis of… |
-| `buildInstTail` | 974 | — | The finishing of the installation common to every graphics: the flush plate, the pan, the reinforcement and the box |
-| `buildInstFactory` | 981 | — | The factory (procedural) graphics of the frame, tank, inlet and bend |
-| `buildInstReinf` | 1097 | — |  |
-| `buildInstBox` | 1159 | — |  |
-| `instPlan` | 1191 | — |  |
-| `instPanel` | 1246 | — |  |
-| `sanInfoHTML` | 1427 | в |  |
-| `instInfo` | 1430 | — |  |
-| `instSpec` | 1454 | — |  |
-| `floorOf` | 1504 | в |  |
-| `floorGeo` | 1507 | — |  |
-| `floorPorts` | 1514 | — |  |
-| `buildFloorWC` | 1524 | — |  |
-| `floorPlan` | 1610 | — |  |
-| `floorPanel` | 1633 | — |  |
-| `floorInfo` | 1678 | — |  |
-| `floorSpec` | 1693 | — |  |
-| `SANF` | 1744 | в |  |
-| `sanSideSVG` | 1858 | — |  |
-| `openSanLib` | 1939 | э | (shell 2) |
-| `initSanitaryLib` | 2155 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `bus.on('libmodel') в initSanitaryLib` | 2157 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
+| `SANDEF` | 355 | в | Default model of each catalogue category; tece — the default installation of the TECE brand (the model of the library) |
+| `sanUser` | 357 | — |  |
+| `sanLS` | 361 | — |  |
+| `sanWriteLS` | 368 | — |  |
+| `sanAll` | 373 | э | (shell 1) |
+| `sanFill` | 380 | — |  |
+| `SAN_RETIRED` | 409 | в | The installation records that left the catalog (TECE modules that the program drew itself, without a file of the maker) and the loaded reco… |
+| `sanM` | 410 | в |  |
+| `migrate.step(order 56)` | 416 | — | a project with a retired TECE installation: the element gets the loaded record (cfg.inst) and remembers the old id (cfg.migFrom — the remar… |
+| `sanStore` | 423 | — |  |
+| `sanDelete` | 434 | — |  |
+| `sanBowlTop` | 444 | — | opening of the bowl and seat/lid for both wall-hung and floor pans; yb — back line, yEnd — front |
+| `buildWallPan` | 489 | — |  |
+| `instOf` | 534 | в |  |
+| `panOf` | 537 | в |  |
+| `finTh` | 544 | э | (finishes 1) |
+| `faceSheetsTh` | 550 | — | thickness of the layers between a face of a framed wall and its cavity |
+| `backBoards` | 564 | — | Are there boards between the frame and the face of the wall on this side? |
+| `instHost` | 572 | — |  |
+| `wallFinishAt` | 577 | в | Thickness (mm) of the finish of the host wall in front of a wall item at the height zz (tiles, panels, paint: the finished surface over the… |
+| `wallFinishZoneAt` | 588 | в | The finish zone (a drawn layer of the wall: tile, panels, paint) that stands in front of a wall item e at the height zz and the shift dx al… |
+| `wallFaceCol` | 598 | в | The colour of the finished face of the host wall in front of a wall item e (the finish of its side: the paint, the plaster; '' without a ho… |
+| `instGeo` | 605 | э | (building 1) |
+| `instSupport` | 715 | — | what carries the frame: a solid wall (brackets/anchors) or nothing / only GKL |
+| `teceSize` | 736 | — | Side of the TECEprofil section, mm (from the model of the profile; 33 until the record is known) |
+| `instReinfPieces` | 740 | — | Lengths (mm) of the TECEprofil pieces of the installation reinforcement: two posts floor–ceiling and the rail between them |
+| `instReinfDims` | 744 | — |  |
+| `instModelPort` | 752 | — | Connection point of a library model by id, in the frame of the item (the model is placed by its drain axis) |
+| `instDrainEnd` | 764 | — | The end of the drain bend of an installation frame in the plane behind the frame (y = g.yB): the bend turns about the axis of the outlet to… |
+| `instDrainDraw` | 781 | — | The bend of the drain turned to an angle: the tube from the outlet to the end of the (cut) leg and, on an uncut leg, the adapter Ø90/110 |
+| `instPorts` | 803 | — |  |
+| `buildPlate` | 846 | — | The flush plate: the model of the maker (pl.model, back at y0, centred on the axis and on the height pl.z) when it is loaded, else the gene… |
+| `buildInst` | 886 | — | 3D of the installation: the library model at every distance once it is loaded; the factory graphics only while the file loads (and when it… |
+| `buildInstShaft` | 894 | — | The revision shaft around the flush plate |
+| `instSideBox` | 904 | — | Box between x0..x1 of one side (s = ±1, x0 < x1 are absolute distances from the axis) |
+| `instRectRing` | 908 | — | Ring of a rounded rectangle (x0..x1, y0..y1, corner radius r) at height z, counter-clockwise |
+| `buildInstLegs` | 929 | — | Telescopic legs of a library installation (the «legs» of its model.json): the feet of the model stand on the base (the top of the screed, w… |
+| `buildInstModel` | 960 | — | A library model in place of the factory frame / tank / inlet / bend: the model is shifted so that its drain Ø90 comes to the drain axis of… |
+| `buildInstTail` | 1006 | — | The finishing of the installation common to every graphics: the flush plate, the pan, the reinforcement and the box |
+| `buildInstFactory` | 1013 | — | The factory (procedural) graphics of the frame, tank, inlet and bend |
+| `buildInstReinf` | 1129 | — |  |
+| `buildInstBox` | 1191 | — |  |
+| `instPlan` | 1223 | — |  |
+| `instPanel` | 1278 | — |  |
+| `sanInfoHTML` | 1459 | в |  |
+| `instInfo` | 1462 | — |  |
+| `instSpec` | 1486 | — |  |
+| `floorOf` | 1536 | в |  |
+| `floorGeo` | 1539 | — |  |
+| `floorPorts` | 1546 | — |  |
+| `buildFloorWC` | 1556 | — |  |
+| `floorPlan` | 1642 | — |  |
+| `floorPanel` | 1665 | — |  |
+| `floorInfo` | 1710 | — |  |
+| `floorSpec` | 1725 | — |  |
+| `SANF` | 1776 | в |  |
+| `sanSideSVG` | 1890 | — |  |
+| `openSanLib` | 1971 | э | (shell 2) |
+| `initSanitaryLib` | 2187 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `bus.on('libmodel') в initSanitaryLib` | 2189 | — | a library model came from the network: only the items of that model are rebuilt (their 3D key includes the flag) |
 
 ### src/blocks/plumbing/sewer-fit.js (1730 строк)
 

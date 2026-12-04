@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-BqQ6ACHw+dlzUHI3/wAr7XujroVqsErd3VFwlho9uOY=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-v7hQGwB5SFq6CjfUwLxXk5c0jUs8VUfj0nkSw7Q5kac=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -8840,6 +8840,24 @@ html #arChk.modal.win {
 }
 .stgmenu .win-body > .btn:hover {
   background: var(--panel2);
+}
+.stgmenu .stgmrow {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.stgmenu .stgmrow > .btn {
+  border-color: transparent;
+  background: none;
+}
+.stgmenu .stgmrow > .btn:hover {
+  background: var(--panel2);
+}
+.stgmenu .stgmrow > .btn:first-child,
+.stgmenu .stgmrow > input {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
 }
 .stgmenu .mh {
   font-size: 10.5px;
@@ -18487,7 +18505,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.130';
+const APP_VER = '59.131';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -51296,6 +51314,7 @@ XT.fix = {
           instOf(e),
           panOf(e),
           libModelReady(instOf(e).model),
+          libModelReady((instOf(e).plate || {}).model),
           instGeo(e).base,
           profileReady(profileId()),
           profileReady(angleId())
@@ -51418,6 +51437,7 @@ const SANLIB0 = [
     series: 'Rapid SL',
     art: '38340001',
     name: 'GROHE Rapid SL для WC, 1,13 м',
+    model: 'grohe-rapid-sl-113',
     H: 1130,
     W: 500,
     D: 140,
@@ -51427,15 +51447,24 @@ const SANLIB0 = [
     cistCol: '#eef0f2',
     cist: { w: 380, d: 95, top: 1080, bot: 560, kind: 'GD 2, 6–9 л' },
     flush: '6 / 3 л (заводская), 4,5 л — адаптер 42333000',
-    drainZ: 220,
-    flushZ: 320,
+    drainZ: 230.5,
+    flushZ: 366,
+    boltZ: 326.3,
+    bendY: 108.3,
     bolts: [180, 230],
     inlet: {
       sides: ['left', 'right', 'back'],
       z: 1040,
       valve: 'угловой вентиль ½″ встроен, быстроразъёмное подключение шланга'
     },
-    plate: { w: 156, h: 197, z: 1000, style: 'grohe', name: 'GROHE Skate Cosmopolitan 38732000' },
+    plate: {
+      w: 156,
+      h: 197,
+      z: 1000,
+      style: 'grohe',
+      model: 'grohe-plaque-wc-2',
+      name: 'GROHE Skate Cosmopolitan 38732000'
+    },
     plateIncl: false,
     feats: [
       'Пневматический клапан: двойной смыв, старт-стоп или одинарный',
@@ -51468,7 +51497,14 @@ const SANLIB0 = [
     flushZ: 320,
     bolts: [180, 230],
     inlet: { sides: ['left', 'right', 'back'], z: 760, valve: 'угловой вентиль ½″ встроен' },
-    plate: { w: 156, h: 197, z: 690, style: 'grohe', name: 'GROHE Skate Cosmopolitan 38732000' },
+    plate: {
+      w: 156,
+      h: 197,
+      z: 690,
+      style: 'grohe',
+      model: 'grohe-plaque-wc-2',
+      name: 'GROHE Skate Cosmopolitan 38732000'
+    },
     plateIncl: false,
     feats: [
       'Пониженная рама — под окном, под скатом, у низкой перегородки',
@@ -51732,6 +51768,9 @@ function sanFill(m) {
   if (!t) return m;
   const o = { ...JSON.parse(JSON.stringify(t)), ...m };
   for (const k of ['cist', 'inlet', 'plate', 'tank']) if (t[k]) o[k] = { ...t[k], ...(m[k] || {}) };
+  // what belongs to the file of one maker's model is not inherited from the template: a record without its own model is drawn by the generator
+  for (const k of ['model', 'boltZ', 'bendY']) if (!(k in m)) delete o[k];
+  if (o.plate && !(m.plate && m.plate.model)) delete o.plate.model;
   if (!Array.isArray(o.bolts))
     o.bolts = String(o.bolts || '180')
       .split(/[,; ]+/)
@@ -52183,8 +52222,20 @@ function instPorts(e) {
     }
   ];
 }
+/** The default colour of the flush plate (cfg.btnCol): the model of a plate keeps its own colours until the owner picks another one. */
+const PLATE_COL0 = '#c7ccd2';
+/**
+ * The flush plate: the model of the maker (pl.model, back at y0, centred on the axis and on the height pl.z) when it is loaded, else
+ * the generator's plate of the style pl.style (the user's records and the time while the file loads).
+ */
 function buildPlate(mb, pl, y0, col) {
-  const c = hexOk(col) ? col : '#c7ccd2',
+  const mdl = pl.model ? libModel(pl.model) : null;
+  if (mdl) {
+    const tint = hexOk(col) && String(col).toLowerCase() !== PLATE_COL0 ? col : undefined;
+    libModelPut(mb, mdl, ['body'], (x, y, z) => [x, y0 + y, pl.z + z], false, tint, true);
+    return;
+  }
+  const c = hexOk(col) ? col : PLATE_COL0,
     w = pl.w,
     h = pl.h,
     z = pl.z,
@@ -54014,7 +54065,8 @@ SANLIB0.push(
         price: 76100,
         src: SRC_KZ,
         hose: 1000,
-        head: 'tempesta'
+        head: 'tempesta',
+        model: 'daniel-oasis-douche'
       },
       {
         k: '26840000',
@@ -54023,7 +54075,8 @@ SANLIB0.push(
         price: 124700,
         src: SRC_KZ,
         hose: 1000,
-        head: 'aqua'
+        head: 'aqua',
+        model: 'daniel-oasis-douche'
       },
       {
         k: '26841000',
@@ -54032,7 +54085,8 @@ SANLIB0.push(
         price: 126800,
         src: SRC_KZ,
         hose: 1250,
-        head: 'aqua'
+        head: 'aqua',
+        model: 'daniel-oasis-douche'
       },
       {
         k: '26332000',
@@ -54041,7 +54095,8 @@ SANLIB0.push(
         price: 125400,
         src: SRC_KZ,
         hose: 1250,
-        head: 'sena'
+        head: 'sena',
+        model: 'daniel-oasis-douche'
       },
       {
         k: '231242433',
@@ -54060,7 +54115,8 @@ SANLIB0.push(
         price: 110000,
         src: SRC_RU,
         hose: 1250,
-        head: 'tempesta'
+        head: 'tempesta',
+        model: 'grohe-bauedge-28343-28628'
       }
     ],
     feats: [
@@ -54794,11 +54850,23 @@ function hygSpray(mb, base, kind, col) {
     );
   }
 }
+/**
+ * The model of the maker of a hygienic shower variant (V.model) put at (x0, z0): its origin is the centre of the wall outlet / of the
+ * holder flange on the face of the wall; the colour only when the owner picked one («Цвет», cfg.col). Returns false while the file loads.
+ */
+function hygModelPut(mb, g, x0, z0) {
+  const mdl = g.V.model ? libModel(g.V.model) : null;
+  if (!mdl) return false;
+  libModelPut(mb, mdl, ['body'], (x, y, z) => [x0 + x, y, z0 + z], false, hexOk(g.c.col) ? g.c.col : undefined);
+  return true;
+}
 function buildHyg(mb, e) {
   const g = hygGeo(e),
     V = g.V,
     col = g.col,
     z = g.z;
+  // the model replaces the whole spray set of a valve variant (wall outlet, holder, spray, hose)
+  if (V.type === 'valve' && hygModelPut(mb, g, 0, z)) return;
   if (V.type === 'valve') {
     mb.tag(V.head === 'aqua' ? 'Угловой вентиль' : 'Запорный вентиль');
     discY(mb, 0, 0, 8, z, 26, col);
@@ -54827,8 +54895,10 @@ function buildHyg(mb, e) {
     discY(mb, 0, 0, 8, z, 62, col, 36);
     discY(mb, 0, 8, 36, z, 14, col);
     mb.obox([0, 30, z + 8], [0, 30, z + 70], 16, 9, col);
-    mb.tag('Держатель с выводом шланга');
     const hx = 170;
+    // the model brings the holder with the hose outlet, the spray and the hose; the mixer part above stays the generator's
+    if (hygModelPut(mb, g, hx, z)) return;
+    mb.tag('Держатель с выводом шланга');
     mb.box(hx - 22, 0, z - 25, hx + 22, 46, z + 25, col);
     hygSpray(mb, [hx, 40, z - 15], V.head, col);
     mb.tag('Шланг');
@@ -54855,6 +54925,7 @@ FIXK.hyg = {
   cat: 3,
   cfg: () => ({ model: SANDEF.hyg, v: '', z: 600, deck: 850, col: '' }),
   ports: hygPorts,
+  k3: e => [libModelReady(hygGeo(e).V.model)],
   plan: e => {
     const V = hygGeo(e).V;
     return V.type === 'combo'
@@ -118181,6 +118252,17 @@ function stageAdd(name, preset) {
   stageOpen(st.id);
   return st;
 }
+/** Renames a stage (an empty or unchanged name leaves it as it is); returns true when the name was changed. */
+function stageRename(id, name) {
+  const st = stageById(id);
+  const n = String(name == null ? '' : name).trim();
+  if (!st || !n || n === st.n) return false;
+  pushUndo();
+  st.n = n;
+  changed();
+  refresh();
+  return true;
+}
 function stageDel(id) {
   const g = stg();
   const st = stageById(id);
@@ -118320,10 +118402,7 @@ function stageBind(el) {
   const nm = $('#stgName');
   if (nm)
     nm.onchange = () => {
-      pushUndo();
-      st.n = nm.value.trim() || st.n;
-      changed();
-      refresh();
+      if (!stageRename(st.id, nm.value)) nm.value = st.n;
     };
   const sc = $('#stgScale');
   if (sc)
@@ -118397,9 +118476,12 @@ function stageMenu(b) {
     body:
       `<button class="btn" data-o="">Вся модель</button>` +
       g.list
-        .map(s => `<button class="btn" data-o="${esc(s.id)}">${esc(s.n)}${g.cur === s.id ? ' ✓' : ''}</button>`)
+        .map(
+          s =>
+            `<div class="stgmrow"><button class="btn" data-o="${esc(s.id)}">${esc(s.n)}${g.cur === s.id ? ' ✓' : ''}</button><button class="btn ic" data-ren="${esc(s.id)}" title="Переименовать стадию" aria-label="Переименовать «${esc(s.n)}»">✎</button></div>`
+        )
         .join('') +
-      `<div class="mh">Новая</div><button class="btn" data-o="new">Новая стадия…</button><button class="btn" data-o="pdemo">Стадия «План демонтажа»</button><button class="btn" data-o="pmount">Стадия «План монтажа»</button>` +
+      `<div class="mh">Новая</div><div class="stgmrow"><input type="text" id="stgNewName" placeholder="Название новой стадии" aria-label="Название новой стадии"><button class="btn" data-o="new" title="Создать стадию с этим названием">+ Создать</button></div><button class="btn" data-o="pdemo">Стадия «План демонтажа»</button><button class="btn" data-o="pmount">Стадия «План монтажа»</button>` +
       `<div class="mh">Высота плана, мм</div><label class="fl" title="Что лежит выше — на плане не показывается. 0 — показывать всё (воздуховоды и кондиционеры за потолком тоже)"><input type="number" id="planZIn" step="100" min="0" value="${+S.x.planZ || 0}"></label>` +
       `<div class="mh">Показ фаз на этом чертеже</div>` +
       Object.entries(PHM)
@@ -118422,16 +118504,48 @@ function stageMenu(b) {
       changed();
       log(S.x.planZ ? `План: показывается всё не выше ${S.x.planZ} мм` : 'План: показывается всё по высоте');
     };
+  const nn = m.querySelector('#stgNewName');
+  if (nn)
+    nn.onkeydown = ev => {
+      if (ev.key !== 'Enter') return;
+      win.close();
+      stageAdd(nn.value.trim() || null);
+    };
   win.body.onclick = ev => {
     const x = ev.target.closest('button');
     if (!x) return;
+    if (x.dataset.ren) {
+      // the name of the row turns into a field: Enter or leaving it renames, Esc cancels
+      const st = stageById(+x.dataset.ren);
+      const row = x.closest('.stgmrow');
+      if (!st || !row) return;
+      row.innerHTML = `<input type="text" value="${esc(st.n)}" aria-label="Название стадии">`;
+      const inp = row.firstChild;
+      let done = false;
+      const commit = ok => {
+        if (done) return;
+        done = true;
+        const v = inp.value;
+        win.close();
+        if (ok) stageRename(st.id, v);
+      };
+      inp.onkeydown = e => {
+        e.stopPropagation();
+        if (e.key === 'Enter') commit(true);
+        if (e.key === 'Escape') commit(false);
+      };
+      inp.onblur = () => commit(true);
+      inp.focus();
+      inp.select();
+      return;
+    }
     win.close();
     if (x.dataset.ph) {
       setPhaseMode(x.dataset.ph);
       refresh();
       return;
     }
-    if (x.dataset.o === 'new') stageAdd();
+    if (x.dataset.o === 'new') stageAdd((nn && nn.value.trim()) || null);
     else if (x.dataset.o === 'pdemo' || x.dataset.o === 'pmount') {
       const st = phaseStage(x.dataset.o === 'pdemo' ? 'demo' : 'new');
       stageOpen(st.id);
@@ -118440,7 +118554,8 @@ function stageMenu(b) {
   setTimeout(
     () =>
       document.addEventListener('pointerdown', function off(e) {
-        if (!m.contains(e.target) && !b.contains(e.target)) m.hidden = true;
+        if (m.contains(e.target)) return; // a press inside (the name field) keeps the menu and the listener
+        if (!b.contains(e.target)) m.hidden = true;
         document.removeEventListener('pointerdown', off);
       }),
     0
@@ -156284,6 +156399,164 @@ const LIBMODELS = [
     ports: []
   },
   {
+    id: 'daniel-oasis-douche',
+    section: 'plumbing',
+    type: 'hyg',
+    brand: 'Daniel',
+    series: 'Oasis',
+    art: 'уточнить',
+    name: 'Гигиенический душ: лейка с держателем, настенный вывод и шланг (модель)',
+    def: false,
+    file: 'daniel-oasis-douche.kmb',
+    bbox: [-96.9, 0.05, -386.5, 20.05, 36.65, 97.65],
+    tris: 21424,
+    parts: ['body'],
+    meta: {
+      purpose: 'hyg'
+    },
+    ports: []
+  },
+  {
+    id: 'grohe-bauedge-28343-28628',
+    section: 'plumbing',
+    type: 'hyg',
+    brand: 'GROHE',
+    series: 'BauEdge',
+    art: 'уточнить',
+    name: 'BauEdge: гигиенический душ с настенным держателем-выводом и шлангом (модель)',
+    def: false,
+    file: 'grohe-bauedge-28343-28628.kmb',
+    bbox: [-94.45, -16.4, -667.45, 90.45, 88, 182],
+    tris: 6037,
+    parts: ['body'],
+    meta: {
+      purpose: 'hyg'
+    },
+    ports: []
+  },
+  {
+    id: 'grohe-plaque-wc-2',
+    section: 'plumbing',
+    type: 'inst',
+    brand: 'GROHE',
+    series: 'клавиша смыва',
+    art: 'уточнить',
+    name: 'Клавиша смыва GROHE, две клавиши друг над другом, 155×196 мм (модель)',
+    def: false,
+    file: 'grohe-plaque-wc-2.kmb',
+    bbox: [-77.5, 0, -98, 77.5, 9, 98],
+    tris: 12109,
+    parts: ['body'],
+    meta: {
+      purpose: 'plate',
+      w: 155,
+      h: 196,
+      t: 9
+    },
+    ports: []
+  },
+  {
+    id: 'grohe-rapid-sl-113',
+    section: 'plumbing',
+    type: 'inst',
+    brand: 'GROHE',
+    series: 'Rapid SL',
+    art: 'уточнить',
+    name: 'Инсталляция GROHE Rapid SL для WC, 1,13 м (модель)',
+    def: true,
+    file: 'grohe-rapid-sl-113.kmb',
+    bbox: [-250, -232.7, -1.2, 250, 0, 1130],
+    tris: 41496,
+    parts: ['foot', 'leg', 'drainBend', 'body'],
+    legs: {
+      travel: [0, 200],
+      sole: 0,
+      frameBot: 55,
+      foot: 'foot',
+      leg: 'leg',
+      footTop: 100,
+      overlap: 45,
+      tubes: [
+        {
+          x: [221.5, 246.5],
+          y: [-47.5, -2.5],
+          r: 0
+        },
+        {
+          x: [-246.5, -224.5],
+          y: [-47.5, -4.5],
+          r: 0
+        }
+      ]
+    },
+    meta: {
+      purpose: 'wc',
+      H: 1130
+    },
+    ports: [
+      {
+        id: 'drain90',
+        s: 'k',
+        d: 90,
+        p: [0, -0.4, 230.5],
+        dir: [0, 1, 0],
+        align: true,
+        mirrorX: false,
+        n: 'выпуск к унитазу Ø90'
+      },
+      {
+        id: 'flush45',
+        s: '',
+        d: 45,
+        p: [0, 0, 366],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'смыв к унитазу Ø45'
+      },
+      {
+        id: 'studL',
+        s: '',
+        d: 12,
+        p: [-90, 50, 326.3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'шпилька M12 слева'
+      },
+      {
+        id: 'studR',
+        s: '',
+        d: 12,
+        p: [90, 50, 326.3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'шпилька M12 справа'
+      },
+      {
+        id: 'inlet',
+        s: 'hvs',
+        d: 20,
+        p: [-221.5, -92.5, 958.1],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: true,
+        n: 'подвод воды ½″'
+      },
+      {
+        id: 'sewer110',
+        s: 'k',
+        d: 110,
+        p: [0, -108.3, 0.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'выпуск в стояк Ø110, вниз'
+      }
+    ]
+  },
+  {
     id: 'grohe-siphon-open',
     section: 'plumbing',
     type: 'wsif',
@@ -175927,9 +176200,13 @@ function libModel(id) {
 function libModelReady(id) {
   return libCache.has(id);
 }
-/** Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror). */
-function libModelPut(mb, m, ids, map, flip) {
-  mb.smooth(true);
+/**
+ * Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror),
+ * col (#rrggbb, optional) replaces the colour of every chunk, flat (optional) keeps the faces flat instead of smoothing the normals
+ * (a plate with big flat faces: smoothing would smear the shade over the long triangles).
+ */
+function libModelPut(mb, m, ids, map, flip, col, flat) {
+  mb.smooth(!flat);
   for (const id of ids)
     for (const c of m.parts[id] || []) {
       mb.tag(c.tag);
@@ -175940,8 +176217,8 @@ function libModelPut(mb, m, ids, map, flip) {
         const a = pts[c.i[t]],
           b = pts[c.i[t + 1]],
           d = pts[c.i[t + 2]];
-        if (flip) mb.tri3(c.col, a, d, b, c.op);
-        else mb.tri3(c.col, a, b, d, c.op);
+        if (flip) mb.tri3(col || c.col, a, d, b, c.op);
+        else mb.tri3(col || c.col, a, b, d, c.op);
       }
     }
   mb.smooth(false);
