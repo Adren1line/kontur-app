@@ -1151,7 +1151,34 @@ export function mkFix(kind0) {
   let kind = kind0 || mkFix.k || 'wcinst',
     rot = mkFix.rot || 0,
     ask = null;
-  const kinds = Object.keys(FIXK);
+  // the options of the command: only the kinds of the family of the tool (the tools of the palette do not cross); the typed command
+  // САНТЕХПРИБОР without a kind offers every word
+  const fam = kind0 && XT.fix.family ? XT.fix.family(kind0) : null;
+  const WORD = {
+    wcinst: 'Инсталляция',
+    wcfloor: 'Унитаз',
+    sink: 'Раковина',
+    ksink: 'Мойка',
+    mixer: 'Смеситель',
+    mixhid: 'СкрытыйДуш',
+    shsys: 'ДушеваяСистема',
+    hyg: 'Гигиенический',
+    wout: 'Вывод',
+    floorout: 'ИзПола',
+    shower: 'Душ',
+    bath: 'Ванна',
+    washer: 'Стиралка',
+    drycab: 'Сушкаб',
+    boiler: 'Бойлер',
+    wheater: 'Проточный',
+    towel: 'Сушитель',
+    riserK: 'СтоякК',
+    riserW: 'СтоякВ',
+    manifold: 'Коллектор',
+    vtrap: 'Гидрозатвор',
+    fdrain: 'Трап'
+  };
+  const opts = () => (fam || Object.keys(WORD)).filter(k => k !== kind && FIXK[k] && WORD[k]).map(k => WORD[k]);
   const mk = p => {
     const pl = placeOnWall(p, 'wall');
     const near = pl.host && dist(pl.p, p) < 400;
@@ -1169,9 +1196,7 @@ export function mkFix(kind0) {
     name: 'fix',
     base: () => null,
     prompt: () =>
-      ask
-        ? 'Угол поворота:'
-        : `${FIXK[kind].n}: точка у стены или [${['Инсталляция', 'Унитаз', 'Раковина', 'Мойка', 'Смеситель', 'Вывод', 'Душ', 'Ванна', 'Стиралка', 'Бойлер', 'Проточный', 'Сушитель', 'СтоякК', 'СтоякВ'].join('/')}/Поворот]:`,
+      ask ? 'Угол поворота:' : `${FIXK[kind].n}: точка у стены или [${[...opts(), 'Поворот'].join('/')}]:`,
     hasValue: () => ask,
     onValue(v) {
       rot = mkFix.rot = v * D2R;
@@ -1213,8 +1238,10 @@ export function mkFix(kind0) {
         стояквв: 'riserW',
         стоякв: 'riserW'
       };
+      map.изпола = 'floorout';
+      map.сушкаб = 'drycab';
       const k = map[s.trim().toLowerCase()];
-      if (k) {
+      if (k && FIXK[k] && (!fam || fam.includes(k))) {
         kind = mkFix.k = k;
         return true;
       }

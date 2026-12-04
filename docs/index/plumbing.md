@@ -155,7 +155,7 @@ Floor drains (Viega, MCH, point drains) and pipes in the screed
 | `mkDrain` | 532 | — |  |
 | `defineTools: drain` | 538 | — | Трап (Viega, MCH, TECE, точечный) |
 
-### src/blocks/plumbing/fixtures.js (1209 строк)
+### src/blocks/plumbing/fixtures.js (1214 строк)
 
 Plumbing fixtures registry FIXK and the fixture element type
 
@@ -731,17 +731,18 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `defineTools: clamps` | 1607 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
 | `defineTools: pipe` | 1619 | — | Трубопровод ХВС/ГВС/К |
 
-### src/blocks/plumbing/plumb-cat.js (60 строк)
+### src/blocks/plumbing/plumb-cat.js (87 строк)
 
 Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `PLUMB_CATS` | 13 | э | The categories: short caption (palette, chips), full name (hints) and the section title of the specification (shell 2) |
-| `plumbShow` | 40 | э | Display state: which categories are shown (true) (shell 2) |
-| `plumbCat` | 43 | в | Category 1..4 of a plumbing fixture by the field `cat` of its kind (default 3); 0 for an element that is not a fixture (a pipe) |
-| `plumbCatHidden` | 51 | — | Hidden by the category switches: true for a fixture of a category that is switched off |
-| `plumbShowSet` | 56 | э | Switches the display of a category on or off (the plan and 3D redraw by the caller); returns the state (shell 2) |
+| `plumbFamily` | 62 | в | The kinds a fixture of the kind may be switched to (its family, the kind itself first); only the kinds that exist |
+| `plumbShow` | 67 | э | Display state: which categories are shown (true) (shell 2) |
+| `plumbCat` | 70 | в | Category 1..4 of a plumbing fixture by the field `cat` of its kind (default 3); 0 for an element that is not a fixture (a pipe) |
+| `plumbCatHidden` | 78 | — | Hidden by the category switches: true for a fixture of a category that is switched off |
+| `plumbShowSet` | 83 | э | Switches the display of a category on or off (the plan and 3D redraw by the caller); returns the state (shell 2) |
 
 ### src/blocks/plumbing/plumb-parts.js (561 строк)
 
@@ -766,7 +767,7 @@ Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with 
 | `uHook` | 541 | в | The plastic U-hook that holds the end of a drain hose on a trap or a standpipe: an inverted U over the pipe at (x, y), the arc springs at z… |
 | `hoseSweep` | 551 | в | A hose given by a dense smooth path (the result of the hose solver): a corrugated one (ribs near the camera) when `rib` is set, else a smoo… |
 
-### src/blocks/plumbing/risers.js (580 строк)
+### src/blocks/plumbing/risers.js (626 строк)
 
 Risers with inlet nodes (tees, angle taps) and sewer risers
 
@@ -779,9 +780,16 @@ Risers with inlet nodes (tees, angle taps) and sewer risers
 | `riserWPorts` | 160 | — |  |
 | `holeRows` | 176 | — | Panel rows of a riser: the «Отверстие в плите» flag and, when it is on, the gap |
 | `riserHole` | 185 | — | The hole a riser makes in the slabs it crosses: { polys, z0, z1 } (z from the floor of its level `lv`), or null when the flag cfg.slabHole… |
-| `defineTools: riserw` | 562 | — | Стояки ХВС/ГВС с узлами ввода |
-| `defineTools: riserk` | 568 | — | Стояк канализации Ø110: тройники, ревизия |
-| `defineTools: inst` | 574 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
+| `defineTools: manifold` | 562 | — | Коллекторный узел: гребёнки, краны, шкаф |
+| `defineTools: wout` | 572 | — | Вывод воды со стены: водорозетки на планке или в модуле, выпуск канализации |
+| `defineTools: vtrap` | 578 | — | Гидрозатвор встраиваемый для стиральной и посудомоечной машины |
+| `defineTools: wcfloor` | 584 | — | Унитаз напольный |
+| `defineTools: sink` | 590 | — | Раковина (в т |
+| `defineTools: bath` | 596 | — | Ванна; [Душ] — душевая зона, поддон |
+| `defineTools: mixer` | 602 | — | Смеситель; [СкрытыйДуш], [ДушеваяСистема], [Гигиенический] |
+| `defineTools: riserw` | 608 | — | Стояки ХВС/ГВС с узлами ввода |
+| `defineTools: riserk` | 614 | — | Стояк канализации Ø110: тройники, ревизия |
+| `defineTools: inst` | 620 | — | Инсталляция для подвесного унитаза: рама, бачок, клавиша |
 
 ### src/blocks/plumbing/sanitary-lib.js (2167 строк)
 

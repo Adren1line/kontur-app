@@ -22,7 +22,7 @@ import { mfCabOf } from './manifold.js';
 import { fixModelKey } from './mixers.js';
 import { fitFixKey, fitFixRows, fitFloorTop } from './pipe-fit.js';
 import { PSYS, portsOf } from './pipes.js';
-import { PLUMB_CATS, plumbCat } from './plumb-cat.js';
+import { PLUMB_CATS, plumbCat, plumbFamily } from './plumb-cat.js';
 import {
   PCHR,
   PDARK,
@@ -1165,7 +1165,10 @@ XT.fix = {
         'Прибор',
         K.n,
         [
-          ['Тип', 'kind', 's', Object.entries(FIXK).map(([k, v]) => [k, v.n])],
+          // the type changes only inside the family of the kind (a riser does not turn into a frame)
+          ...(plumbFamily(e.kind).length > 1
+            ? [['Тип', 'kind', 's', plumbFamily(e.kind).map(k => [k, FIXK[k].n])]]
+            : []),
           ['Поворот, °', 'rotd', 'n'],
           ['Отметка', 'z', 'n'],
           ...K.panel(e)
@@ -1188,6 +1191,8 @@ XT.fix = {
       ]
     ]);
   },
+  /** The kinds a fixture of the kind may be switched to (its family): read by the command of the fixture. */
+  family: plumbFamily,
   onSet(e, p, v) {
     if (p === 'kind') {
       e.cfg = FIXK[v].cfg();

@@ -1,8 +1,8 @@
 setTimeout(()=>{try{window.__legacySample=false;S.ents.length=0;documentState.docVer++;
  // palette: groups by category, short captions, full names in hints, every tool exists
  const ws=WSDEF.find(w=>w.id==='plumb');const caps=ws.g.map(g=>g[0]);
- if(caps.join()!=='Трубы,Закладная,Канализация,Чистовая,Оборудование')throw new Error('groups '+caps);
- for(const c of ['Закладная','Канализация','Чистовая','Оборудование'])if(!ws.gt[c])throw new Error('hint '+c);
+ if(caps.join()!=='Трубы,Стояки и ввод,Инсталляции,Канализация,Чистовая,Оборудование')throw new Error('groups '+caps);
+ for(const c of ['Стояки и ввод','Инсталляции','Канализация','Чистовая','Оборудование'])if(!ws.gt[c])throw new Error('hint '+c);
  for(const [,l] of ws.g)for(const t of l)if(!TT[t]||!CMDS[t]&&!TLBL[t])throw new Error('tool '+t);
  for(const t of ['riserw','riserk','inst'])if(!CMDS[t])throw new Error('no command '+t);
  // properties: the category line

@@ -1380,5 +1380,9 @@
   ],
   "806-sewer-models-default.test.js": [
     "plumbing"
+  ],
+  "807-plumb-families.test.js": [
+    "plumbing",
+    "shell"
   ]
 }

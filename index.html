@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-TveOdJnxXkCs/8JFCR5wnvMvOgv8BKFRuVsXekJErLg=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-6KwVdyWc8GfGmnm6N/kqGoCQ/9KQCAo6FrU2JVktvLs=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18487,7 +18487,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.127';
+const APP_VER = '59.128';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -37342,6 +37342,33 @@ const PLUMB_CATS = {
     col: '#e8584f'
   }
 };
+/**
+ * Families of the fixture kinds (rule of the owner, 2026-12-05: «категории не пересекаются»): a fixture is placed by the tool of its own
+ * family and its «Тип» can be changed only inside the family — a riser never turns into an installation frame, a bath into a mixer.
+ * A kind that is in no family is alone in its own one.
+ */
+const PLUMB_FAMILIES = [
+  ['riserW'],
+  ['riserK'],
+  ['manifold'],
+  ['wout', 'floorout'],
+  ['wcinst'],
+  ['tecemod'],
+  ['fdrain'],
+  ['vtrap'],
+  ['wcfloor'],
+  ['sink', 'ksink'],
+  ['bath', 'shower'],
+  ['mixer', 'mixhid', 'shsys', 'hyg'],
+  ['washer', 'drycab'],
+  ['towel'],
+  ['boiler', 'wheater']
+];
+/** The kinds a fixture of the kind may be switched to (its family, the kind itself first); only the kinds that exist. */
+function plumbFamily(kind) {
+  const f = PLUMB_FAMILIES.find(x => x.includes(kind)) || [kind];
+  return [kind, ...f.filter(k => k !== kind && FIXK[k])];
+}
 /** Display state: which categories are shown (true). Not saved in the project. */
 const plumbShow = { 1: true, 2: true, 3: true, 4: true };
 
@@ -41537,17 +41564,19 @@ const WSDEF = [
     ab: 'Сант.',
     g: [
       ['Трубы', ['pipe', 'sewergen', 'watergen']],
-      ['Закладная', ['riserw', 'inst']],
-      ['Канализация', ['riserk', 'drain', 'clamps']],
-      ['Чистовая', ['fix', 'washer', 'drycab', 'towel', 'gshower']],
-      ['Оборудование', ['boiler', 'wheater']]
+      ['Стояки и ввод', ['riserw', 'riserk', 'manifold', 'wout']],
+      ['Инсталляции', ['inst']],
+      ['Канализация', ['drain', 'vtrap', 'clamps']],
+      ['Чистовая', ['wcfloor', 'sink', 'bath', 'mixer', 'towel', 'gshower']],
+      ['Оборудование', ['washer', 'drycab', 'boiler', 'wheater']]
     ],
     // full names of the groups (hints of the captions)
     gt: {
-      Закладная: 'Закладная арматура (тип 1): стояки, коллекторы, инсталляции, выводы, краны, фильтры, счётчики',
-      Канализация: 'Канализационные приборы (тип 2): стояк, выпуски, трапы, сифоны, ревизии',
+      'Стояки и ввод': 'Стояки воды и канализации, коллекторный узел, выводы воды со стены и из пола',
+      Инсталляции: 'Инсталляции для подвесного унитаза (закладная арматура, тип 1)',
+      Канализация: 'Канализационные приборы (тип 2): трапы, гидрозатворы, хомуты',
       Чистовая: 'Чистовая сантехника (тип 3): ванна, поддон, раковина, унитаз, смесители',
-      Оборудование: 'Инженерные сантехприборы (тип 4): бойлер, насос, гидроаккумулятор, водоподготовка'
+      Оборудование: 'Оборудование: стиральная и сушильная машины, сушильный шкаф, водонагреватели'
     }
   },
   {
@@ -41679,6 +41708,13 @@ const TLBL = {
   sewergen: 'Канализация авто',
   watergen: 'Водоснабжение авто',
   fix: 'Прибор',
+  manifold: 'Коллектор',
+  wout: 'Вывод воды',
+  vtrap: 'Гидрозатвор',
+  wcfloor: 'Унитаз',
+  sink: 'Раковина',
+  bath: 'Ванна',
+  mixer: 'Смеситель',
   washer: 'Стиралка',
   drycab: 'Сушкаб',
   towel: 'Сушитель',
@@ -51307,7 +51343,10 @@ XT.fix = {
         'Прибор',
         K.n,
         [
-          ['Тип', 'kind', 's', Object.entries(FIXK).map(([k, v]) => [k, v.n])],
+          // the type changes only inside the family of the kind (a riser does not turn into a frame)
+          ...(plumbFamily(e.kind).length > 1
+            ? [['Тип', 'kind', 's', plumbFamily(e.kind).map(k => [k, FIXK[k].n])]]
+            : []),
           ['Поворот, °', 'rotd', 'n'],
           ['Отметка', 'z', 'n'],
           ...K.panel(e)
@@ -51330,6 +51369,8 @@ XT.fix = {
       ]
     ]);
   },
+  /** The kinds a fixture of the kind may be switched to (its family): read by the command of the fixture. */
+  family: plumbFamily,
   onSet(e, p, v) {
     if (p === 'kind') {
       e.cfg = FIXK[v].cfg();
@@ -92736,6 +92777,52 @@ FIXK.riserK = {
 
 /* ---------- tools: the rough-in group of the palette ---------- */
 defineTools({
+  manifold: {
+    command: {
+      t: 'КОЛЛЕКТОРНЫЙУЗЕЛ',
+      m: () => mkFix('manifold'),
+      a: ['manifold', 'коллекторныйузел']
+    },
+    title: 'Коллекторный узел: гребёнки, краны, шкаф · КОЛЛЕКТОРНЫЙУЗЕЛ',
+    icon: '<path d="M3 6h14M3 12h14"/><path d="M6 6v4M10 6v4M14 6v4M6 12v4M10 12v4M14 12v4"/>',
+    help: 'Коллекторный узел: точка у стены. Состав узла — «Коллектор…» в свойствах.'
+  },
+  wout: {
+    command: { t: 'ВЫВОДВОДЫ', m: () => mkFix('wout'), a: ['wout', 'выводводы', 'водорозетка', 'водорозетки'] },
+    title: 'Вывод воды со стены: водорозетки на планке или в модуле, выпуск канализации · ВЫВОДВОДЫ',
+    icon: '<rect x="3" y="7" width="14" height="6" rx="1"/><circle cx="7" cy="10" r="1.6"/><circle cx="13" cy="10" r="1.6"/>',
+    help: 'Вывод воды со стены: точка у стены. Назначение, исполнение и подводка — в свойствах. [ИзПола] — выводы из пола.'
+  },
+  vtrap: {
+    command: { t: 'ГИДРОЗАТВОР', m: () => mkFix('vtrap'), a: ['vtrap', 'гидрозатвор'] },
+    title: 'Гидрозатвор встраиваемый для стиральной и посудомоечной машины · ГИДРОЗАТВОР',
+    icon: '<rect x="5" y="4" width="10" height="12" rx="1.5"/><path d="M8 8h4M10 8v5"/><circle cx="10" cy="13" r="1.2"/>',
+    help: 'Гидрозатвор: точка у стены. Модель, высота и назначение — в свойствах.'
+  },
+  wcfloor: {
+    command: { t: 'УНИТАЗ', m: () => mkFix('wcfloor'), a: ['wcfloor', 'унитаз'] },
+    title: 'Унитаз напольный · УНИТАЗ',
+    icon: '<rect x="6" y="2.5" width="8" height="4" rx="1"/><path d="M6.5 8.5h7a0 0 0 0 1 0 0v2a3.5 5 0 0 1-7 0z"/><path d="M8.5 16v1.5h3V16"/>',
+    help: 'Унитаз напольный: точка у стены. Подвесной ставится инструментом «Инсталляция».'
+  },
+  sink: {
+    command: { t: 'РАКОВИНА', m: () => mkFix('sink'), a: ['sink', 'раковина', 'умывальник'] },
+    title: 'Раковина (в т. ч. с тумбой); [Мойка] — кухонная мойка · РАКОВИНА',
+    icon: '<path d="M3 9h14v1.5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M10 9V5.5a1.8 1.8 0 0 1 3.5 0"/>',
+    help: 'Раковина: точка у стены. Форма, размер и тумба — в свойствах. [Мойка] — кухонная мойка.'
+  },
+  bath: {
+    command: { t: 'ВАННА', m: () => mkFix('bath'), a: ['bath', 'ванна'] },
+    title: 'Ванна; [Душ] — душевая зона, поддон · ВАННА',
+    icon: '<path d="M2.5 9.5h15v2a4 4 0 0 1-4 4h-7a4 4 0 0 1-4-4z"/><path d="M5 9.5V5a1.6 1.6 0 0 1 3.2 0"/><path d="M6 15.5l-.8 2M14 15.5l.8 2"/>',
+    help: 'Ванна: точка у стены. Размер, экран и слив — в свойствах. [Душ] — душевая зона или поддон.'
+  },
+  mixer: {
+    command: { t: 'СМЕСИТЕЛЬ', m: () => mkFix('mixer'), a: ['mixer', 'смеситель', 'кран'] },
+    title: 'Смеситель; [СкрытыйДуш], [ДушеваяСистема], [Гигиенический] · СМЕСИТЕЛЬ',
+    icon: '<path d="M6 16v-6a4 4 0 0 1 8 0v1.5"/><path d="M4.5 16h4"/><path d="M12.5 11.5h3"/><path d="M6 6.5L4.5 4.5"/>',
+    help: 'Смеситель: точка у стены или у прибора. Модель — в свойствах. Опции: скрытый душ, душевая система, гигиенический душ.'
+  },
   riserw: {
     command: { t: 'СТОЯКВОДЫ', m: () => mkFix('riserW'), a: ['riserw', 'стояквод', 'стояквв', 'стоякводы'] },
     title: 'Стояки ХВС/ГВС с узлами ввода · СТОЯКВОДЫ',
@@ -120357,7 +120444,34 @@ function mkFix(kind0) {
   let kind = kind0 || mkFix.k || 'wcinst',
     rot = mkFix.rot || 0,
     ask = null;
-  const kinds = Object.keys(FIXK);
+  // the options of the command: only the kinds of the family of the tool (the tools of the palette do not cross); the typed command
+  // САНТЕХПРИБОР without a kind offers every word
+  const fam = kind0 && XT.fix.family ? XT.fix.family(kind0) : null;
+  const WORD = {
+    wcinst: 'Инсталляция',
+    wcfloor: 'Унитаз',
+    sink: 'Раковина',
+    ksink: 'Мойка',
+    mixer: 'Смеситель',
+    mixhid: 'СкрытыйДуш',
+    shsys: 'ДушеваяСистема',
+    hyg: 'Гигиенический',
+    wout: 'Вывод',
+    floorout: 'ИзПола',
+    shower: 'Душ',
+    bath: 'Ванна',
+    washer: 'Стиралка',
+    drycab: 'Сушкаб',
+    boiler: 'Бойлер',
+    wheater: 'Проточный',
+    towel: 'Сушитель',
+    riserK: 'СтоякК',
+    riserW: 'СтоякВ',
+    manifold: 'Коллектор',
+    vtrap: 'Гидрозатвор',
+    fdrain: 'Трап'
+  };
+  const opts = () => (fam || Object.keys(WORD)).filter(k => k !== kind && FIXK[k] && WORD[k]).map(k => WORD[k]);
   const mk = p => {
     const pl = placeOnWall(p, 'wall');
     const near = pl.host && dist(pl.p, p) < 400;
@@ -120375,9 +120489,7 @@ function mkFix(kind0) {
     name: 'fix',
     base: () => null,
     prompt: () =>
-      ask
-        ? 'Угол поворота:'
-        : `${FIXK[kind].n}: точка у стены или [${['Инсталляция', 'Унитаз', 'Раковина', 'Мойка', 'Смеситель', 'Вывод', 'Душ', 'Ванна', 'Стиралка', 'Бойлер', 'Проточный', 'Сушитель', 'СтоякК', 'СтоякВ'].join('/')}/Поворот]:`,
+      ask ? 'Угол поворота:' : `${FIXK[kind].n}: точка у стены или [${[...opts(), 'Поворот'].join('/')}]:`,
     hasValue: () => ask,
     onValue(v) {
       rot = mkFix.rot = v * D2R;
@@ -120419,8 +120531,10 @@ function mkFix(kind0) {
         стояквв: 'riserW',
         стоякв: 'riserW'
       };
+      map.изпола = 'floorout';
+      map.сушкаб = 'drycab';
       const k = map[s.trim().toLowerCase()];
-      if (k) {
+      if (k && FIXK[k] && (!fam || fam.includes(k))) {
         kind = mkFix.k = k;
         return true;
       }

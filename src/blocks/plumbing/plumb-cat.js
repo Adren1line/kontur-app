@@ -36,6 +36,33 @@ export const PLUMB_CATS = {
     col: '#e8584f'
   }
 };
+/**
+ * Families of the fixture kinds (rule of the owner, 2026-12-05: «категории не пересекаются»): a fixture is placed by the tool of its own
+ * family and its «Тип» can be changed only inside the family — a riser never turns into an installation frame, a bath into a mixer.
+ * A kind that is in no family is alone in its own one.
+ */
+const PLUMB_FAMILIES = [
+  ['riserW'],
+  ['riserK'],
+  ['manifold'],
+  ['wout', 'floorout'],
+  ['wcinst'],
+  ['tecemod'],
+  ['fdrain'],
+  ['vtrap'],
+  ['wcfloor'],
+  ['sink', 'ksink'],
+  ['bath', 'shower'],
+  ['mixer', 'mixhid', 'shsys', 'hyg'],
+  ['washer', 'drycab'],
+  ['towel'],
+  ['boiler', 'wheater']
+];
+/** The kinds a fixture of the kind may be switched to (its family, the kind itself first); only the kinds that exist. */
+export function plumbFamily(kind) {
+  const f = PLUMB_FAMILIES.find(x => x.includes(kind)) || [kind];
+  return [kind, ...f.filter(k => k !== kind && FIXK[k])];
+}
 /** Display state: which categories are shown (true). Not saved in the project. */
 export const plumbShow = { 1: true, 2: true, 3: true, 4: true };
 

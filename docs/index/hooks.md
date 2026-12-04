@@ -73,7 +73,7 @@
 | `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1679 | views | views 1 |
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:118) | src/ui/layout.js:128 | shell | shell 1 |
 | `uiHooks.dimStyle` | openDimStyle (src/blocks/views/sheet-ui.js:1985) | src/blocks/views/sheet-ui.js:2034 | views | shell 2 |
-| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:416 | shell | model 1 |
+| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:425 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:93) | src/ui/layout.js:110 | shell | view2d 1 |
 | `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:57) | src/blocks/view3d/flow-fx.js:736 | view3d | view3d 1 |
 | `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:445 | view3d | view3d 1 |
@@ -305,6 +305,7 @@
 | `cutFrame` | 1 | нет |  |
 | `dialogPanel` | 1 | да | HTML of the form in the object dialog when it differs from `panel` (default: panel) |
 | `dir` | 1 | нет |  |
+| `family` | 1 | нет |  |
 | `geo` | 1 | нет |  |
 | `get` | 1 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `hasCabinet` | 1 | да | the fixture has its own service cabinet, so a concealed one needs no hatch (a manifold node) |
