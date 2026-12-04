@@ -35,7 +35,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (108 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (236 из 344) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (108 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (238 из 346) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -205,12 +205,12 @@
 | `src/blocks/plumbing/hose-solver.js` | 244 | The routing of flexible hoses (the filling hoses and the drain hose of a washing machine): every hose is a smooth curve from its end A to its end B that keeps… |
 | `src/blocks/plumbing/manifold-3d.js` | 271 | WebGL view of the collector node editor: the camera (orbit, pan, zoom to the cursor), the projection of a point and the ray of the cursor, the GL program and t… |
 | `src/blocks/plumbing/manifold-arm.js` | 125 | Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun, a… |
-| `src/blocks/plumbing/manifold-ed.js` | 1983 | The constructor of the collector node (window «Конструктор коллектора…»): free assembly from separate parts |
+| `src/blocks/plumbing/manifold-ed.js` | 1995 | The constructor of the collector node (window «Конструктор коллектора…»): free assembly from separate parts |
 | `src/blocks/plumbing/manifold-iso.js` | 186 | The model of the output graphic of a collector node (the isometric sheet): the meshes of the node cut by parts, the part groups that are taken out in the explo… |
 | `src/blocks/plumbing/manifold-ops.js` | 505 | Operations on the parts of a collector node of version 2: the migration of a node of the old format into parts, the templates, insert, move, copy, rotate, mirr… |
-| `src/blocks/plumbing/manifold-parts.js` | 1152 | Free assembly of the collector node (version 2 of the node record): the catalogue of parts, the part frame, the ports, the layout of the parts into the items t… |
+| `src/blocks/plumbing/manifold-parts.js` | 1230 | Free assembly of the collector node (version 2 of the node record): the catalogue of parts, the part frame, the ports, the layout of the parts into the items t… |
 | `src/blocks/plumbing/manifold-scheme.js` | 172 | The scheme, the tab and the property panel of a collector node of version 2 (parts): a front-view diagram of the parts for the sheets and the «Схема» mode of t… |
-| `src/blocks/plumbing/manifold-tece.js` | 262 | TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend of the model library): the wall cabinet chosen by the width of the node, the a… |
+| `src/blocks/plumbing/manifold-tece.js` | 267 | TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend of the model library): the wall cabinet chosen by the width of the node, the a… |
 | `src/blocks/plumbing/manifold.js` | 3101 | Manifold node constructor (water / heating / underfloor): components, layout, ports, checks |
 | `src/blocks/plumbing/mixers-models.js` | 75 | Hansgrohe Tecturis basin mixers: the records of the catalogue of basin mixers and the placement of the manufacturer model into the mixer |
 | `src/blocks/plumbing/mixers.js` | 1529 | GROHE mixers, shower systems and hygienic showers |
@@ -233,7 +233,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 38 модулей, 26507 строк.
+Итого: 38 модулей, 26602 строк.
 <!-- auto:end -->
 
 ## Инварианты

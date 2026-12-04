@@ -608,6 +608,48 @@ export const LIBMODELS = [
     ports: []
   },
   {
+    id: 'flat-421',
+    section: 'furniture',
+    type: 'tvfix',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Кронштейн плоский настенный, малый 421×231 (без производителя)',
+    def: false,
+    file: 'flat-421.kmb',
+    bbox: [-210.65, 0.05, -115.35, 210.6, 33.45, 115.35],
+    tris: 6260,
+    parts: ['body'],
+    meta: {
+      kind: 'tvfix',
+      w: 421.3,
+      h: 230.7,
+      d: 33.4
+    },
+    ports: []
+  },
+  {
+    id: 'flat-843',
+    section: 'furniture',
+    type: 'tvfix',
+    brand: '—',
+    series: '',
+    art: '—',
+    name: 'Кронштейн плоский настенный, большой 843×461 (без производителя)',
+    def: false,
+    file: 'flat-843.kmb',
+    bbox: [-421.25, 0.05, -230.7, 421.25, 66.85, 230.7],
+    tris: 6256,
+    parts: ['body'],
+    meta: {
+      kind: 'tvfix',
+      w: 842.5,
+      h: 461.4,
+      d: 66.8
+    },
+    ports: []
+  },
+  {
     id: 'grohe-bauedge-28343-28628',
     section: 'plumbing',
     type: 'hyg',
@@ -858,6 +900,228 @@ export const LIBMODELS = [
     ports: []
   },
   {
+    id: 'knauf-hanger-u',
+    section: 'building',
+    type: 'hanger',
+    brand: 'Knauf',
+    series: 'Подвес прямой',
+    art: 'уточнить',
+    name: 'Подвес прямой П-образный перфорированный',
+    def: false,
+    file: 'knauf-hanger-u.kmb',
+    bbox: [-53.05, -15, -0.05, 52.95, 15, 101],
+    tris: 1992,
+    parts: ['hanger'],
+    meta: {
+      base: 106,
+      inner: 104,
+      w: 30,
+      h: 101,
+      t: 1,
+      blank: 304
+    },
+    ports: []
+  },
+  {
+    id: 'knauf-pn-50x40',
+    section: 'building',
+    type: 'profile',
+    brand: 'Knauf',
+    series: 'ПН (UW) 50/40',
+    art: 'уточнить',
+    name: 'Профиль направляющий ПН 50/40',
+    def: false,
+    file: 'knauf-pn-50x40.kmb',
+    bbox: [0, -24.95, -0.05, 3000, 25.05, 39.95],
+    tris: 22,
+    parts: ['section'],
+    profile: {
+      part: 'section',
+      axis: 'x',
+      len: 3000,
+      w: 50,
+      h: 40,
+      cu: 0.05,
+      cv: 12.28,
+      A: 99.38,
+      Iu: 16913.21,
+      Iv: 43984.25
+    },
+    meta: {
+      kind: 'pn',
+      web: 50,
+      flange: 40,
+      nominal: '50/40',
+      bar: 3000
+    },
+    ports: []
+  },
+  {
+    id: 'knauf-pnp-28x27',
+    section: 'building',
+    type: 'profile',
+    brand: 'Knauf',
+    series: 'ПНП (UD)',
+    art: 'уточнить',
+    name: 'Профиль направляющий потолочный ПНП 28/27',
+    def: false,
+    file: 'knauf-pnp-28x27.kmb',
+    bbox: [-0.05, -13.95, 0, 2999.95, 14.05, 27],
+    tris: 45,
+    parts: ['section'],
+    profile: {
+      part: 'section',
+      axis: 'x',
+      len: 3000,
+      w: 28,
+      h: 27,
+      cu: 0.46,
+      cv: 9.11,
+      A: 42.91,
+      Iu: 3339.07,
+      Iv: 6198.9
+    },
+    meta: {
+      kind: 'pnp',
+      web: 28,
+      flange: 27,
+      nominal: '28/27',
+      bar: 3000
+    },
+    ports: []
+  },
+  {
+    id: 'knauf-pp-60x27',
+    section: 'building',
+    type: 'profile',
+    brand: 'Knauf',
+    series: 'ПП (CD)',
+    art: 'уточнить',
+    name: 'Профиль потолочный ПП 60/27',
+    def: false,
+    file: 'knauf-pp-60x27.kmb',
+    bbox: [0, -30, 0, 3000, 30, 27],
+    tris: 194,
+    parts: ['section'],
+    profile: {
+      part: 'section',
+      axis: 'x',
+      len: 3000,
+      w: 60,
+      h: 27,
+      cu: 0,
+      cv: 8.88,
+      A: 78.41,
+      Iu: 7595.3,
+      Iv: 45829.84
+    },
+    meta: {
+      kind: 'pp',
+      web: 60,
+      flange: 27,
+      nominal: '60/27',
+      bar: 3000
+    },
+    ports: []
+  },
+  {
+    id: 'knauf-ps-50x50',
+    section: 'building',
+    type: 'profile',
+    brand: 'Knauf',
+    series: 'ПС (CW) 50/50',
+    art: 'уточнить',
+    name: 'Профиль стоечный ПС 50/50',
+    def: false,
+    file: 'knauf-ps-50x50.kmb',
+    bbox: [0, -24.3, -0.05, 3000, 24.2, 48.45],
+    tris: 57,
+    parts: ['section'],
+    profile: {
+      part: 'section',
+      axis: 'x',
+      len: 3000,
+      w: 48.5,
+      h: 48.5,
+      cu: -0.08,
+      cv: 18.39,
+      A: 163.47,
+      Iu: 47493.92,
+      Iv: 70856.32
+    },
+    meta: {
+      kind: 'ps',
+      web: 48.5,
+      flange: 48.5,
+      nominal: '50/50',
+      bar: 3000
+    },
+    ports: []
+  },
+  {
+    id: 'lg-1way-1100',
+    section: 'hvac',
+    type: 'accas',
+    brand: 'LG',
+    series: '1 Way Cassette',
+    art: 'уточнить',
+    name: 'LG, кассетный однопоточный внутренний блок 1100×500',
+    def: false,
+    file: 'lg-1way-1100.kmb',
+    bbox: [-550, -250, 0.1, 550, 250, 240.1],
+    tris: 1293,
+    parts: ['body'],
+    meta: {
+      kind: 'cas1',
+      w: 1100,
+      d: 500,
+      h: 240
+    },
+    ports: []
+  },
+  {
+    id: 'lg-1way-1420',
+    section: 'hvac',
+    type: 'accas',
+    brand: 'LG',
+    series: '1 Way Cassette',
+    art: 'уточнить',
+    name: 'LG, кассетный однопоточный внутренний блок 1420×500',
+    def: true,
+    file: 'lg-1way-1420.kmb',
+    bbox: [-710, -250, 0, 710, 250, 252.1],
+    tris: 1356,
+    parts: ['body'],
+    meta: {
+      kind: 'cas1',
+      w: 1420,
+      d: 500,
+      h: 252.1
+    },
+    ports: []
+  },
+  {
+    id: 'lg-dual-inverter-voice',
+    section: 'hvac',
+    type: 'ac',
+    brand: 'LG',
+    series: 'Dual Inverter Voice',
+    art: 'уточнить',
+    name: 'LG Dual Inverter Voice, настенный внутренний блок',
+    def: true,
+    file: 'lg-dual-inverter-voice.kmb',
+    bbox: [-499, -0.05, 0, 499, 209.95, 330],
+    tris: 11974,
+    parts: ['body'],
+    meta: {
+      kind: 'split',
+      w: 998,
+      d: 210,
+      h: 330
+    },
+    ports: []
+  },
+  {
     id: 'mcalpine-siphon-closed',
     section: 'plumbing',
     type: 'wsif',
@@ -879,6 +1143,7505 @@ export const LIBMODELS = [
       zOut: -100.30000000000001,
       yEnd: -164.7,
       dn: 40
+    },
+    ports: []
+  },
+  {
+    id: 'mfcol-blk-02',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 2 выхода 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-02.kmb',
+    bbox: [-38.5, -64, -29, 138.5, 23, 328.5],
+    tris: 12564,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 2 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '2 вых.',
+      comb: 'pair',
+      n: 2,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 172,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [136, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [136, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-03',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 3 выхода 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-03.kmb',
+    bbox: [-38.5, -64, -29, 188.5, 23, 328.5],
+    tris: 15920,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 3 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '3 вых.',
+      comb: 'pair',
+      n: 3,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 222,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [186, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [186, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-04',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 4 выхода 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-04.kmb',
+    bbox: [-38.5, -64, -29, 238.5, 23, 328.5],
+    tris: 18652,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 4 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '4 вых.',
+      comb: 'pair',
+      n: 4,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 272,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [236, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [236, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-05',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 5 выходов 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-05.kmb',
+    bbox: [-38.5, -64, -29, 288.5, 23, 328.5],
+    tris: 21384,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 5 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '5 вых.',
+      comb: 'pair',
+      n: 5,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 322,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [286, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [286, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-05p',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 5 выходов 1″×¾″ EK, подача без расходомеров, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-05p.kmb',
+    bbox: [-38.5, -64, -29, 288.5, 23, 328.5],
+    tris: 19824,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 5 вых. без расходомеров',
+      card: 'Коллектор блочный без расходомеров',
+      var: '5 вых.',
+      comb: 'pair',
+      n: 5,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 322,
+      gap: 195,
+      flowm: false
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [286, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [286, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-06',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 6 выходов 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-06.kmb',
+    bbox: [-38.5, -64, -29, 338.5, 23, 328.5],
+    tris: 24116,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 6 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '6 вых.',
+      comb: 'pair',
+      n: 6,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 372,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [336, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 's5',
+        s: 'ot',
+        d: 20,
+        p: [250, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [336, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'r5',
+        s: 'otr',
+        d: 20,
+        p: [250, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 6, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-07',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 7 выходов 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-07.kmb',
+    bbox: [-38.5, -64, -29, 388.5, 23, 328.5],
+    tris: 26848,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 7 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '7 вых.',
+      comb: 'pair',
+      n: 7,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 422,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [386, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 's5',
+        s: 'ot',
+        d: 20,
+        p: [250, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 's6',
+        s: 'ot',
+        d: 20,
+        p: [300, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [386, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'r5',
+        s: 'otr',
+        d: 20,
+        p: [250, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 'r6',
+        s: 'otr',
+        d: 20,
+        p: [300, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 7, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-08',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 8 выходов 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-08.kmb',
+    bbox: [-38.5, -64, -29, 438.5, 23, 328.5],
+    tris: 29580,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 8 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '8 вых.',
+      comb: 'pair',
+      n: 8,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 472,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [436, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 's5',
+        s: 'ot',
+        d: 20,
+        p: [250, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 's6',
+        s: 'ot',
+        d: 20,
+        p: [300, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 's7',
+        s: 'ot',
+        d: 20,
+        p: [350, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [436, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'r5',
+        s: 'otr',
+        d: 20,
+        p: [250, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 'r6',
+        s: 'otr',
+        d: 20,
+        p: [300, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 'r7',
+        s: 'otr',
+        d: 20,
+        p: [350, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 8, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-08p',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 8 выходов 1″×¾″ EK, подача без расходомеров, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-08p.kmb',
+    bbox: [-38.5, -64, -29, 438.5, 23, 328.5],
+    tris: 27084,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 8 вых. без расходомеров',
+      card: 'Коллектор блочный без расходомеров',
+      var: '8 вых.',
+      comb: 'pair',
+      n: 8,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 472,
+      gap: 195,
+      flowm: false
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-35.97, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [436.03, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 's5',
+        s: 'ot',
+        d: 20,
+        p: [250, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 's6',
+        s: 'ot',
+        d: 20,
+        p: [300, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 's7',
+        s: 'ot',
+        d: 20,
+        p: [350, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-35.97, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [436.03, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'r5',
+        s: 'otr',
+        d: 20,
+        p: [250, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 'r6',
+        s: 'otr',
+        d: 20,
+        p: [300, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 'r7',
+        s: 'otr',
+        d: 20,
+        p: [350, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 8, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-09',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 9 выходов 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-09.kmb',
+    bbox: [-38.5, -64, -29, 488.5, 23, 328.5],
+    tris: 32312,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 9 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '9 вых.',
+      comb: 'pair',
+      n: 9,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 522,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [486, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 's5',
+        s: 'ot',
+        d: 20,
+        p: [250, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 's6',
+        s: 'ot',
+        d: 20,
+        p: [300, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 's7',
+        s: 'ot',
+        d: 20,
+        p: [350, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 's8',
+        s: 'ot',
+        d: 20,
+        p: [400, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 9, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [486, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'r5',
+        s: 'otr',
+        d: 20,
+        p: [250, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 'r6',
+        s: 'otr',
+        d: 20,
+        p: [300, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 'r7',
+        s: 'otr',
+        d: 20,
+        p: [350, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 'r8',
+        s: 'otr',
+        d: 20,
+        p: [400, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 9, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-10',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 10 выходов 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-10.kmb',
+    bbox: [-38.5, -64, -29, 538.5, 23, 328.5],
+    tris: 35044,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 10 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '10 вых.',
+      comb: 'pair',
+      n: 10,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 572,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [536, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 's5',
+        s: 'ot',
+        d: 20,
+        p: [250, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 's6',
+        s: 'ot',
+        d: 20,
+        p: [300, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 's7',
+        s: 'ot',
+        d: 20,
+        p: [350, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 's8',
+        s: 'ot',
+        d: 20,
+        p: [400, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 9, ¾″ евроконус'
+      },
+      {
+        id: 's9',
+        s: 'ot',
+        d: 20,
+        p: [450, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 10, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [536, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'r5',
+        s: 'otr',
+        d: 20,
+        p: [250, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 'r6',
+        s: 'otr',
+        d: 20,
+        p: [300, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 'r7',
+        s: 'otr',
+        d: 20,
+        p: [350, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 'r8',
+        s: 'otr',
+        d: 20,
+        p: [400, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 9, ¾″ евроконус'
+      },
+      {
+        id: 'r9',
+        s: 'otr',
+        d: 20,
+        p: [450, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 10, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-11',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 11 выходов 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-11.kmb',
+    bbox: [-38.5, -64, -29, 588.5, 23, 328.5],
+    tris: 37776,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 11 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '11 вых.',
+      comb: 'pair',
+      n: 11,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 622,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [586, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 's5',
+        s: 'ot',
+        d: 20,
+        p: [250, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 's6',
+        s: 'ot',
+        d: 20,
+        p: [300, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 's7',
+        s: 'ot',
+        d: 20,
+        p: [350, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 's8',
+        s: 'ot',
+        d: 20,
+        p: [400, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 9, ¾″ евроконус'
+      },
+      {
+        id: 's9',
+        s: 'ot',
+        d: 20,
+        p: [450, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 10, ¾″ евроконус'
+      },
+      {
+        id: 's10',
+        s: 'ot',
+        d: 20,
+        p: [500, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 11, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [586, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'r5',
+        s: 'otr',
+        d: 20,
+        p: [250, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 'r6',
+        s: 'otr',
+        d: 20,
+        p: [300, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 'r7',
+        s: 'otr',
+        d: 20,
+        p: [350, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 'r8',
+        s: 'otr',
+        d: 20,
+        p: [400, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 9, ¾″ евроконус'
+      },
+      {
+        id: 'r9',
+        s: 'otr',
+        d: 20,
+        p: [450, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 10, ¾″ евроконус'
+      },
+      {
+        id: 'r10',
+        s: 'otr',
+        d: 20,
+        p: [500, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 11, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-blk-12',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторные блоки',
+    art: '—',
+    name: 'Коллектор блочный 12 выходов 1″×¾″ EK, расходомеры на подаче, сервоприводы на обратке',
+    def: false,
+    file: 'mfcol-blk-12.kmb',
+    bbox: [-38.5, -64, -29, 638.5, 23, 328.5],
+    tris: 40508,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор 12 вых.',
+      card: 'Коллектор блочный с расходомерами',
+      var: '12 вых.',
+      comb: 'pair',
+      n: 12,
+      pitch: 50,
+      thrIn: '1″',
+      thrOut: '3/4″',
+      closed: ['sF', 'rF'],
+      w: 672,
+      gap: 195,
+      flowm: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-36, -29, 243],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [636, -29, 243],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 20,
+        p: [0, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 20,
+        p: [50, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 20,
+        p: [100, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 's3',
+        s: 'ot',
+        d: 20,
+        p: [150, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 's4',
+        s: 'ot',
+        d: 20,
+        p: [200, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 's5',
+        s: 'ot',
+        d: 20,
+        p: [250, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 's6',
+        s: 'ot',
+        d: 20,
+        p: [300, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 's7',
+        s: 'ot',
+        d: 20,
+        p: [350, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 's8',
+        s: 'ot',
+        d: 20,
+        p: [400, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 9, ¾″ евроконус'
+      },
+      {
+        id: 's9',
+        s: 'ot',
+        d: 20,
+        p: [450, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 10, ¾″ евроконус'
+      },
+      {
+        id: 's10',
+        s: 'ot',
+        d: 20,
+        p: [500, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 11, ¾″ евроконус'
+      },
+      {
+        id: 's11',
+        s: 'ot',
+        d: 20,
+        p: [550, -29, 195],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача: выход 12, ¾″ евроконус'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-36, 0, 48],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: ввод 1″ (внутр. резьба)'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [636, 0, 48],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: торец 1″ (воздухоотводчик и спуск рядом)'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 1, ¾″ евроконус'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 20,
+        p: [50, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 2, ¾″ евроконус'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 3, ¾″ евроконус'
+      },
+      {
+        id: 'r3',
+        s: 'otr',
+        d: 20,
+        p: [150, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 4, ¾″ евроконус'
+      },
+      {
+        id: 'r4',
+        s: 'otr',
+        d: 20,
+        p: [200, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 5, ¾″ евроконус'
+      },
+      {
+        id: 'r5',
+        s: 'otr',
+        d: 20,
+        p: [250, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 6, ¾″ евроконус'
+      },
+      {
+        id: 'r6',
+        s: 'otr',
+        d: 20,
+        p: [300, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 7, ¾″ евроконус'
+      },
+      {
+        id: 'r7',
+        s: 'otr',
+        d: 20,
+        p: [350, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 8, ¾″ евроконус'
+      },
+      {
+        id: 'r8',
+        s: 'otr',
+        d: 20,
+        p: [400, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 9, ¾″ евроконус'
+      },
+      {
+        id: 'r9',
+        s: 'otr',
+        d: 20,
+        p: [450, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 10, ¾″ евроконус'
+      },
+      {
+        id: 'r10',
+        s: 'otr',
+        d: 20,
+        p: [500, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 11, ¾″ евроконус'
+      },
+      {
+        id: 'r11',
+        s: 'otr',
+        d: 20,
+        p: [550, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка: выход 12, ¾″ евроконус'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-comb-1-2',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Гребёнки с вентилями',
+    art: '—',
+    name: 'Гребёнка с вентилями 2 выхода 1″×¾″, латунь',
+    def: false,
+    file: 'mfcol-comb-1-2.kmb',
+    bbox: [0, -20, -20, 112, 34, 63.55],
+    tris: 2108,
+    parts: ['body'],
+    meta: {
+      label: 'Гребёнка 2 вых. 1″×¾″',
+      card: 'Гребёнка с вентилями 1″×¾″',
+      var: '2 вых.',
+      n: 2,
+      pitch: 45,
+      tp: {
+        S: '1″',
+        F: '1″',
+        o0: '3/4″',
+        o1: '3/4″'
+      },
+      valves: true
+    },
+    ports: [
+      {
+        id: 'S',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ввод, 1″ нар. резьба'
+      },
+      {
+        id: 'F',
+        s: '',
+        d: 25,
+        p: [112, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Торец, 1″ вн. резьба'
+      },
+      {
+        id: 'o0',
+        s: '',
+        d: 20,
+        p: [32.5, 34, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 1, ¾″ нар. резьба'
+      },
+      {
+        id: 'o1',
+        s: '',
+        d: 20,
+        p: [77.5, 34, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 2, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-comb-1-3',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Гребёнки с вентилями',
+    art: '—',
+    name: 'Гребёнка с вентилями 3 выхода 1″×¾″, латунь',
+    def: false,
+    file: 'mfcol-comb-1-3.kmb',
+    bbox: [0, -20, -20, 157, 34, 63.55],
+    tris: 2833,
+    parts: ['body'],
+    meta: {
+      label: 'Гребёнка 3 вых. 1″×¾″',
+      card: 'Гребёнка с вентилями 1″×¾″',
+      var: '3 вых.',
+      n: 3,
+      pitch: 45,
+      tp: {
+        S: '1″',
+        F: '1″',
+        o0: '3/4″',
+        o1: '3/4″',
+        o2: '3/4″'
+      },
+      valves: true
+    },
+    ports: [
+      {
+        id: 'S',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ввод, 1″ нар. резьба'
+      },
+      {
+        id: 'F',
+        s: '',
+        d: 25,
+        p: [157, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Торец, 1″ вн. резьба'
+      },
+      {
+        id: 'o0',
+        s: '',
+        d: 20,
+        p: [32.5, 34, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 1, ¾″ нар. резьба'
+      },
+      {
+        id: 'o1',
+        s: '',
+        d: 20,
+        p: [77.5, 34, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 2, ¾″ нар. резьба'
+      },
+      {
+        id: 'o2',
+        s: '',
+        d: 20,
+        p: [122.5, 34, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 3, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-comb-1-4',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Гребёнки с вентилями',
+    art: '—',
+    name: 'Гребёнка с вентилями 4 выхода 1″×¾″, латунь',
+    def: false,
+    file: 'mfcol-comb-1-4.kmb',
+    bbox: [0, -20, -20, 202, 34, 63.55],
+    tris: 3556,
+    parts: ['body'],
+    meta: {
+      label: 'Гребёнка 4 вых. 1″×¾″',
+      card: 'Гребёнка с вентилями 1″×¾″',
+      var: '4 вых.',
+      n: 4,
+      pitch: 45,
+      tp: {
+        S: '1″',
+        F: '1″',
+        o0: '3/4″',
+        o1: '3/4″',
+        o2: '3/4″',
+        o3: '3/4″'
+      },
+      valves: true
+    },
+    ports: [
+      {
+        id: 'S',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ввод, 1″ нар. резьба'
+      },
+      {
+        id: 'F',
+        s: '',
+        d: 25,
+        p: [202, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Торец, 1″ вн. резьба'
+      },
+      {
+        id: 'o0',
+        s: '',
+        d: 20,
+        p: [32.5, 34, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 1, ¾″ нар. резьба'
+      },
+      {
+        id: 'o1',
+        s: '',
+        d: 20,
+        p: [77.5, 34, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 2, ¾″ нар. резьба'
+      },
+      {
+        id: 'o2',
+        s: '',
+        d: 20,
+        p: [122.5, 34, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 3, ¾″ нар. резьба'
+      },
+      {
+        id: 'o3',
+        s: '',
+        d: 20,
+        p: [167.5, 34, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 4, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-comb-34-2',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Гребёнки с вентилями',
+    art: '—',
+    name: 'Гребёнка с вентилями 2 выхода ¾″×½″, латунь',
+    def: false,
+    file: 'mfcol-comb-34-2.kmb',
+    bbox: [0, -17.25, -17, 104, 31, 59.55],
+    tris: 2122,
+    parts: ['body'],
+    meta: {
+      label: 'Гребёнка 2 вых. ¾″×½″',
+      card: 'Гребёнка с вентилями ¾″×½″',
+      var: '2 вых.',
+      n: 2,
+      pitch: 45,
+      tp: {
+        S: '3/4″',
+        F: '3/4″',
+        o0: '1/2″',
+        o1: '1/2″'
+      },
+      valves: true
+    },
+    ports: [
+      {
+        id: 'S',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ввод, ¾″ нар. резьба'
+      },
+      {
+        id: 'F',
+        s: '',
+        d: 20,
+        p: [104, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Торец, ¾″ вн. резьба'
+      },
+      {
+        id: 'o0',
+        s: '',
+        d: 16,
+        p: [27.5, 31, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 1, ½″ нар. резьба'
+      },
+      {
+        id: 'o1',
+        s: '',
+        d: 16,
+        p: [72.5, 31, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 2, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-comb-34-3',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Гребёнки с вентилями',
+    art: '—',
+    name: 'Гребёнка с вентилями 3 выхода ¾″×½″, латунь',
+    def: false,
+    file: 'mfcol-comb-34-3.kmb',
+    bbox: [0, -17.25, -17, 149, 31, 59.55],
+    tris: 2850,
+    parts: ['body'],
+    meta: {
+      label: 'Гребёнка 3 вых. ¾″×½″',
+      card: 'Гребёнка с вентилями ¾″×½″',
+      var: '3 вых.',
+      n: 3,
+      pitch: 45,
+      tp: {
+        S: '3/4″',
+        F: '3/4″',
+        o0: '1/2″',
+        o1: '1/2″',
+        o2: '1/2″'
+      },
+      valves: true
+    },
+    ports: [
+      {
+        id: 'S',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ввод, ¾″ нар. резьба'
+      },
+      {
+        id: 'F',
+        s: '',
+        d: 20,
+        p: [149, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Торец, ¾″ вн. резьба'
+      },
+      {
+        id: 'o0',
+        s: '',
+        d: 16,
+        p: [27.5, 31, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 1, ½″ нар. резьба'
+      },
+      {
+        id: 'o1',
+        s: '',
+        d: 16,
+        p: [72.5, 31, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 2, ½″ нар. резьба'
+      },
+      {
+        id: 'o2',
+        s: '',
+        d: 16,
+        p: [117.5, 31, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 3, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-comb-34-4',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Гребёнки с вентилями',
+    art: '—',
+    name: 'Гребёнка с вентилями 4 выхода ¾″×½″, латунь',
+    def: false,
+    file: 'mfcol-comb-34-4.kmb',
+    bbox: [0, -17.25, -17, 194, 31, 59.55],
+    tris: 3579,
+    parts: ['body'],
+    meta: {
+      label: 'Гребёнка 4 вых. ¾″×½″',
+      card: 'Гребёнка с вентилями ¾″×½″',
+      var: '4 вых.',
+      n: 4,
+      pitch: 45,
+      tp: {
+        S: '3/4″',
+        F: '3/4″',
+        o0: '1/2″',
+        o1: '1/2″',
+        o2: '1/2″',
+        o3: '1/2″'
+      },
+      valves: true
+    },
+    ports: [
+      {
+        id: 'S',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ввод, ¾″ нар. резьба'
+      },
+      {
+        id: 'F',
+        s: '',
+        d: 20,
+        p: [194, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Торец, ¾″ вн. резьба'
+      },
+      {
+        id: 'o0',
+        s: '',
+        d: 16,
+        p: [27.5, 31, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 1, ½″ нар. резьба'
+      },
+      {
+        id: 'o1',
+        s: '',
+        d: 16,
+        p: [72.5, 31, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 2, ½″ нар. резьба'
+      },
+      {
+        id: 'o2',
+        s: '',
+        d: 16,
+        p: [117.5, 31, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 3, ½″ нар. резьба'
+      },
+      {
+        id: 'o3',
+        s: '',
+        d: 16,
+        p: [162.5, 31, 11.5],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 4, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-hydro-3',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Гидравлические коллекторы',
+    art: '—',
+    name: 'Коллектор гидравлический на 3 контура, 1″ (чёрный, сталь), две гребёнки: подача и обратка',
+    def: false,
+    file: 'mfcol-hydro-3.kmb',
+    bbox: [-190, -40, -18, 785, 93, 282],
+    tris: 4926,
+    parts: ['body'],
+    meta: {
+      label: 'Гидравлический коллектор 3 контура',
+      card: 'Коллектор гидравлический',
+      var: '3 контура',
+      comb: 'pair',
+      n: 3,
+      pitch: 250,
+      thrIn: '1″',
+      thrOut: '1″',
+      closed: ['sF', 'rF'],
+      hydro: true
+    },
+    ports: [
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-190, 0, 212],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача (верхняя гребёнка): присоединение сепаратора слева, 1″ вн. резьба'
+      },
+      {
+        id: 'sF',
+        s: 'ot',
+        d: 25,
+        p: [785, 0, 194.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Подача (верхняя гребёнка): торец справа, 1″ нар. резьба'
+      },
+      {
+        id: 's0',
+        s: 'ot',
+        d: 25,
+        p: [125, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача (верхняя гребёнка): выход 1, 1″ нар. резьба'
+      },
+      {
+        id: 's1',
+        s: 'ot',
+        d: 25,
+        p: [375, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача (верхняя гребёнка): выход 2, 1″ нар. резьба'
+      },
+      {
+        id: 's2',
+        s: 'ot',
+        d: 25,
+        p: [625, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Подача (верхняя гребёнка): выход 3, 1″ нар. резьба'
+      },
+      {
+        id: 'rS',
+        s: 'otr',
+        d: 25,
+        p: [-190, 0, 52],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка (нижняя гребёнка): присоединение сепаратора слева, 1″ вн. резьба'
+      },
+      {
+        id: 'rF',
+        s: 'otr',
+        d: 25,
+        p: [785, 0, 69.5],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка (нижняя гребёнка): торец справа, 1″ нар. резьба'
+      },
+      {
+        id: 'r0',
+        s: 'otr',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка (нижняя гребёнка): выход 1, 1″ нар. резьба'
+      },
+      {
+        id: 'r1',
+        s: 'otr',
+        d: 25,
+        p: [250, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка (нижняя гребёнка): выход 2, 1″ нар. резьба'
+      },
+      {
+        id: 'r2',
+        s: 'otr',
+        d: 25,
+        p: [500, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Обратка (нижняя гребёнка): выход 3, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffil-flask-big-1',
+    section: 'plumbing',
+    type: 'mffil',
+    brand: '—',
+    series: 'Фильтры-колбы',
+    art: '—',
+    name: 'Фильтр-колба большая 1″, синяя, с настенным кронштейном (184×196×679)',
+    def: false,
+    file: 'mffil-flask-big-1.kmb',
+    bbox: [0, -93, -565, 184, 103, 114],
+    tris: 1698,
+    parts: ['body'],
+    meta: {
+      label: 'Колба большая 1″',
+      card: 'Фильтр-колба',
+      var: 'большая 1″',
+      kind: 'flask',
+      len: 184,
+      flow: 'x',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [184, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffil-flask-black-12',
+    section: 'plumbing',
+    type: 'mffil',
+    brand: '—',
+    series: 'Фильтры-колбы',
+    art: '—',
+    name: 'Фильтр-колба для воды ½″, чёрная (Ø131×313)',
+    def: false,
+    file: 'mffil-flask-black-12.kmb',
+    bbox: [0, -65.55, -290.95, 130, 65.65, 22],
+    tris: 2878,
+    parts: ['body'],
+    meta: {
+      label: 'Колба чёрная ½″',
+      card: 'Фильтр-колба',
+      var: 'чёрная ½″',
+      kind: 'flask',
+      len: 130,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [130, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffil-flask-blue-12',
+    section: 'plumbing',
+    type: 'mffil',
+    brand: '—',
+    series: 'Фильтры-колбы',
+    art: '—',
+    name: 'Фильтр-колба для воды ½″, синяя (Ø131×313)',
+    def: false,
+    file: 'mffil-flask-blue-12.kmb',
+    bbox: [-0.6, -65.55, -290.95, 130.6, 65.65, 22],
+    tris: 2878,
+    parts: ['body'],
+    meta: {
+      label: 'Колба синяя ½″',
+      card: 'Фильтр-колба',
+      var: 'синяя ½″',
+      kind: 'flask',
+      len: 130,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [130, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffil-flask-blue-34',
+    section: 'plumbing',
+    type: 'mffil',
+    brand: '—',
+    series: 'Фильтры-колбы',
+    art: '—',
+    name: 'Фильтр-колба для воды ¾″, синяя (Ø133×319)',
+    def: false,
+    file: 'mffil-flask-blue-34.kmb',
+    bbox: [-3.1, -66.6, -284.15, 130.15, 66.6, 34.95],
+    tris: 6427,
+    parts: ['body'],
+    meta: {
+      label: 'Колба синяя ¾″',
+      card: 'Фильтр-колба',
+      var: 'синяя ¾″',
+      kind: 'flask',
+      len: 127,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [127, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffil-flask-white-12',
+    section: 'plumbing',
+    type: 'mffil',
+    brand: '—',
+    series: 'Фильтры-колбы',
+    art: '—',
+    name: 'Фильтр-колба белая ½″ (200×200×582)',
+    def: false,
+    file: 'mffil-flask-white-12.kmb',
+    bbox: [-101.85, -3.9, -559.75, 98.15, 196.6, 22],
+    tris: 3892,
+    parts: ['body'],
+    meta: {
+      label: 'Колба белая ½″',
+      card: 'Фильтр-колба',
+      var: 'белая ½″',
+      kind: 'flask',
+      len: 193.2,
+      flow: 'y',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [-0.33, 193.2, 0.24],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffil-geyser-bb20',
+    section: 'plumbing',
+    type: 'mffil',
+    brand: 'Гейзер',
+    series: 'Гейзер',
+    art: '—',
+    name: 'Фильтр магистральный Гейзер BB20, 1″ (184×187×611)',
+    def: false,
+    file: 'mffil-geyser-bb20.kmb',
+    bbox: [0, -93.5, -571, 184, 93.5, 40],
+    tris: 11207,
+    parts: ['body'],
+    meta: {
+      label: 'Гейзер BB20 1″',
+      card: 'Фильтр магистральный',
+      var: 'Гейзер BB20',
+      src: 'https://www.21vek.by/sanitary_filter_accessories/2320_gejzer_9040299.html',
+      kind: 'flask',
+      len: 184,
+      flow: 'x',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [184, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffil-valtec-389-04',
+    section: 'plumbing',
+    type: 'mffil',
+    brand: 'Valtec',
+    series: 'Valtec',
+    art: 'VT.389.N.04',
+    name: 'Фильтр механической очистки промывной Valtec VT.389.N.04, ½″, с манометром и дренажным краном',
+    def: false,
+    file: 'mffil-valtec-389-04.kmb',
+    bbox: [0, -19.5, -124.05, 54.9, 19.5, 77.45],
+    tris: 4438,
+    parts: ['body'],
+    meta: {
+      label: 'Valtec VT.389.N.04 ½″',
+      card: 'Фильтр промывной с манометром',
+      var: 'Valtec VT.389.N.04 ½″',
+      src: 'https://valtec.ru/document/technical/VT.389-0916.pdf',
+      kind: 'flush',
+      len: 54.9,
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      hang: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [54.9, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-100',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ¾″ вн. × 1″ вн., длина 39 мм',
+    def: false,
+    file: 'mffit-adapter-100.kmb',
+    bbox: [0, -20.75, -20.75, 39, 20.75, 20.75],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ¾″ вн. × 1″ вн.',
+      card: 'Переход резьбовой',
+      var: '¾″ вн. × 1″ вн.',
+      kind: 'adapter',
+      len: 39,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [39, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-101',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ¾″ нар. × 1″ вн., длина 27 мм',
+    def: false,
+    file: 'mffit-adapter-101.kmb',
+    bbox: [0, -20.55, -18.25, 27, 20.6, 18.25],
+    tris: 336,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ¾″ нар. × 1″ вн.',
+      card: 'Переход резьбовой',
+      var: '¾″ нар. × 1″ вн.',
+      kind: 'adapter',
+      len: 27,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [27, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-106',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ½″ нар. × 1″ вн., длина 26 мм',
+    def: false,
+    file: 'mffit-adapter-106.kmb',
+    bbox: [0, -20.55, -18.25, 26, 20.6, 18.25],
+    tris: 344,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ½″ нар. × 1″ вн.',
+      card: 'Переход резьбовой',
+      var: '½″ нар. × 1″ вн.',
+      kind: 'adapter',
+      len: 26,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [26, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-118',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ½″ нар. × ¾″ вн., длина 26 мм',
+    def: false,
+    file: 'mffit-adapter-118.kmb',
+    bbox: [0, -15.45, -17.35, 26, 15.45, 17.35],
+    tris: 336,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ½″ нар. × ¾″ вн.',
+      card: 'Переход резьбовой',
+      var: '½″ нар. × ¾″ вн.',
+      kind: 'adapter',
+      len: 26,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [26, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-119',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ½″ вн. × ¾″ вн., длина 32 мм',
+    def: false,
+    file: 'mffit-adapter-119.kmb',
+    bbox: [0, -17, -17, 32, 17, 17],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ½″ вн. × ¾″ вн.',
+      card: 'Переход резьбовой',
+      var: '½″ вн. × ¾″ вн.',
+      kind: 'adapter',
+      len: 32,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [32, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-99',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ½″ вн. × 1″ вн., длина 34 мм',
+    def: false,
+    file: 'mffit-adapter-99.kmb',
+    bbox: [0, -20.75, -20.75, 34, 20.75, 20.75],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ½″ вн. × 1″ вн.',
+      card: 'Переход резьбовой',
+      var: '½″ вн. × 1″ вн.',
+      kind: 'adapter',
+      len: 34,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [34, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-cross-1',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Крестовина резьбовая 1″ вн., четыре выхода',
+    def: false,
+    file: 'mffit-cross-1.kmb',
+    bbox: [0, -20, -34.5, 69, 20, 34.5],
+    tris: 1048,
+    parts: ['body'],
+    meta: {
+      label: 'Крестовина 1″',
+      card: 'Крестовина резьбовая',
+      var: '1″',
+      kind: 'cross',
+      tp: {
+        a: '1″',
+        b: '1″',
+        c: '1″',
+        undefined: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [69, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, 1″ вн. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 25,
+        p: [34.5, 0, -34.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C, 1″ вн. резьба'
+      },
+      {
+        s: '',
+        d: 25,
+        p: [34.5, 0, 34.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт D, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-cross-12',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Крестовина резьбовая ½″ вн., четыре выхода',
+    def: false,
+    file: 'mffit-cross-12.kmb',
+    bbox: [0, -13.5, -23, 46, 13.5, 23],
+    tris: 1068,
+    parts: ['body'],
+    meta: {
+      label: 'Крестовина ½″',
+      card: 'Крестовина резьбовая',
+      var: '½″',
+      kind: 'cross',
+      tp: {
+        a: '1/2″',
+        b: '1/2″',
+        c: '1/2″',
+        undefined: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [46, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, ½″ вн. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 16,
+        p: [23, 0, -23],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C, ½″ вн. резьба'
+      },
+      {
+        s: '',
+        d: 16,
+        p: [23, 0, 23],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт D, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-cross-34',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Крестовина резьбовая ¾″ вн., четыре выхода',
+    def: false,
+    file: 'mffit-cross-34.kmb',
+    bbox: [0, -16.75, -26.5, 53, 16.75, 26.5],
+    tris: 1048,
+    parts: ['body'],
+    meta: {
+      label: 'Крестовина ¾″',
+      card: 'Крестовина резьбовая',
+      var: '¾″',
+      kind: 'cross',
+      tp: {
+        a: '3/4″',
+        b: '3/4″',
+        c: '3/4″',
+        undefined: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [53, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, ¾″ вн. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [26.5, 0, -26.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C, ¾″ вн. резьба'
+      },
+      {
+        s: '',
+        d: 20,
+        p: [26.5, 0, 26.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт D, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-019',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 113 мм',
+    def: false,
+    file: 'mffit-ext-1-019.kmb',
+    bbox: [-20, -20, 0, 20, 20, 113],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 113 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '113 мм',
+      kind: 'ext',
+      len: 113,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 113],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-031',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 93 мм',
+    def: false,
+    file: 'mffit-ext-1-031.kmb',
+    bbox: [-20, -20, 0, 20, 20, 93],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 93 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '93 мм',
+      kind: 'ext',
+      len: 93,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 93],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-037',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 83 мм',
+    def: false,
+    file: 'mffit-ext-1-037.kmb',
+    bbox: [-20, -20, 0, 20, 20, 83],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 83 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '83 мм',
+      kind: 'ext',
+      len: 83,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 83],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-049',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 73 мм',
+    def: false,
+    file: 'mffit-ext-1-049.kmb',
+    bbox: [-20, -20, 0, 20, 20, 73],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 73 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '73 мм',
+      kind: 'ext',
+      len: 73,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 73],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-061',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 63 мм',
+    def: false,
+    file: 'mffit-ext-1-061.kmb',
+    bbox: [-20, -20, 0, 20, 20, 63],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 63 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '63 мм',
+      kind: 'ext',
+      len: 63,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 63],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-074',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 53 мм',
+    def: false,
+    file: 'mffit-ext-1-074.kmb',
+    bbox: [-20, -20, 0, 20, 20, 53],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 53 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '53 мм',
+      kind: 'ext',
+      len: 53,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 53],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-097',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 43 мм',
+    def: false,
+    file: 'mffit-ext-1-097.kmb',
+    bbox: [-20, -20, 0, 20, 20, 43],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 43 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '43 мм',
+      kind: 'ext',
+      len: 43,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 43],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-107',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 38 мм',
+    def: false,
+    file: 'mffit-ext-1-107.kmb',
+    bbox: [-20, -20, 0, 20, 20, 38],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 38 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '38 мм',
+      kind: 'ext',
+      len: 38,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 38],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-109',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 28 мм',
+    def: false,
+    file: 'mffit-ext-1-109.kmb',
+    bbox: [-20, -20, 0, 20, 20, 28],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 28 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '28 мм',
+      kind: 'ext',
+      len: 28,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 28],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-1-110',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой 1″ вн./нар., длина 33 мм',
+    def: false,
+    file: 'mffit-ext-1-110.kmb',
+    bbox: [-20, -20, 0, 20, 20, 33],
+    tris: 333,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель 1″ вн./нар. 33 мм',
+      card: 'Удлинитель 1″ вн./нар.',
+      var: '33 мм',
+      kind: 'ext',
+      len: 33,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 33],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-022',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 110 мм',
+    def: false,
+    file: 'mffit-ext-12-022.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 110],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 110 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '110 мм',
+      kind: 'ext',
+      len: 110,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 110],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-033',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 90 мм',
+    def: false,
+    file: 'mffit-ext-12-033.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 90],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 90 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '90 мм',
+      kind: 'ext',
+      len: 90,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 90],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-041',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 80 мм',
+    def: false,
+    file: 'mffit-ext-12-041.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 80],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 80 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '80 мм',
+      kind: 'ext',
+      len: 80,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 80],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-042',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ нар./нар., длина 80 мм',
+    def: false,
+    file: 'mffit-ext-12-042.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 80],
+    tris: 456,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ нар./нар. 80 мм',
+      card: 'Удлинитель ½″ нар./нар.',
+      var: '80 мм',
+      kind: 'ext',
+      len: 80,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 80],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-053',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ нар./нар., длина 70 мм',
+    def: false,
+    file: 'mffit-ext-12-053.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 70],
+    tris: 456,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ нар./нар. 70 мм',
+      card: 'Удлинитель ½″ нар./нар.',
+      var: '70 мм',
+      kind: 'ext',
+      len: 70,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 70],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-054',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 70 мм',
+    def: false,
+    file: 'mffit-ext-12-054.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 70],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 70 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '70 мм',
+      kind: 'ext',
+      len: 70,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 70],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-065',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ нар./нар., длина 60 мм',
+    def: false,
+    file: 'mffit-ext-12-065.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 60],
+    tris: 456,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ нар./нар. 60 мм',
+      card: 'Удлинитель ½″ нар./нар.',
+      var: '60 мм',
+      kind: 'ext',
+      len: 60,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 60],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-066',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 60 мм',
+    def: false,
+    file: 'mffit-ext-12-066.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 60],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 60 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '60 мм',
+      kind: 'ext',
+      len: 60,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 60],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-089',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 50 мм',
+    def: false,
+    file: 'mffit-ext-12-089.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 50],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 50 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '50 мм',
+      kind: 'ext',
+      len: 50,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 50],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-108',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 40 мм',
+    def: false,
+    file: 'mffit-ext-12-108.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 40],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 40 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '40 мм',
+      kind: 'ext',
+      len: 40,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 40],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-117',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 35 мм',
+    def: false,
+    file: 'mffit-ext-12-117.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 35],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 35 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '35 мм',
+      kind: 'ext',
+      len: 35,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 35],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-127',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 30 мм',
+    def: false,
+    file: 'mffit-ext-12-127.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 30],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 30 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '30 мм',
+      kind: 'ext',
+      len: 30,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 30],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-131',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 20 мм',
+    def: false,
+    file: 'mffit-ext-12-131.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 20],
+    tris: 366,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 20 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '20 мм',
+      kind: 'ext',
+      len: 20,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 20],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-12-132',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ вн./нар., длина 25 мм',
+    def: false,
+    file: 'mffit-ext-12-132.kmb',
+    bbox: [-12.5, -12.5, 0, 12.5, 12.5, 25],
+    tris: 359,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ вн./нар. 25 мм',
+      card: 'Удлинитель ½″ вн./нар.',
+      var: '25 мм',
+      kind: 'ext',
+      len: 25,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 25],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-020',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 112 мм',
+    def: false,
+    file: 'mffit-ext-34-020.kmb',
+    bbox: [-16, -16, 0, 16, 16, 112],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 112 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '112 мм',
+      kind: 'ext',
+      len: 112,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 112],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-032',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 92 мм',
+    def: false,
+    file: 'mffit-ext-34-032.kmb',
+    bbox: [-16, -16, 0, 16, 16, 92],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 92 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '92 мм',
+      kind: 'ext',
+      len: 92,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 92],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-039',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 82 мм',
+    def: false,
+    file: 'mffit-ext-34-039.kmb',
+    bbox: [-16, -16, 0, 16, 16, 82],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 82 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '82 мм',
+      kind: 'ext',
+      len: 82,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 82],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-051',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 72 мм',
+    def: false,
+    file: 'mffit-ext-34-051.kmb',
+    bbox: [-16, -16, 0, 16, 16, 72],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 72 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '72 мм',
+      kind: 'ext',
+      len: 72,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 72],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-063',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 62 мм',
+    def: false,
+    file: 'mffit-ext-34-063.kmb',
+    bbox: [-16, -16, 0, 16, 16, 62],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 62 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '62 мм',
+      kind: 'ext',
+      len: 62,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 62],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-081',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 52 мм',
+    def: false,
+    file: 'mffit-ext-34-081.kmb',
+    bbox: [-16, -16, 0, 16, 16, 52],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 52 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '52 мм',
+      kind: 'ext',
+      len: 52,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 52],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-098',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 42 мм',
+    def: false,
+    file: 'mffit-ext-34-098.kmb',
+    bbox: [-16, -16, 0, 16, 16, 42],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 42 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '42 мм',
+      kind: 'ext',
+      len: 42,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 42],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-116',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 37 мм',
+    def: false,
+    file: 'mffit-ext-34-116.kmb',
+    bbox: [-16, -16, 0, 16, 16, 37],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 37 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '37 мм',
+      kind: 'ext',
+      len: 37,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 37],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-123',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 32 мм',
+    def: false,
+    file: 'mffit-ext-34-123.kmb',
+    bbox: [-16, -16, 0, 16, 16, 32],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 32 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '32 мм',
+      kind: 'ext',
+      len: 32,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 32],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-124',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ вн./нар., длина 27 мм',
+    def: false,
+    file: 'mffit-ext-34-124.kmb',
+    bbox: [-16, -16, 0, 16, 16, 27],
+    tris: 407,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ вн./нар. 27 мм',
+      card: 'Удлинитель ¾″ вн./нар.',
+      var: '27 мм',
+      kind: 'ext',
+      len: 27,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 27],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-tee-1-1-12',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Тройник резьбовой 1″×1″×½″ вн., латунь',
+    def: false,
+    file: 'mffit-tee-1-1-12.kmb',
+    bbox: [0, -20, -20, 56, 20, 30],
+    tris: 780,
+    parts: ['body'],
+    meta: {
+      label: 'Тройник 1″×1″×½″',
+      card: 'Тройник резьбовой',
+      var: '1″×1″×½″',
+      kind: 'tee',
+      tp: {
+        a: '1″',
+        b: '1″',
+        c: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A (проход), 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [56, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B (проход), 1″ вн. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 16,
+        p: [28, 0, 30],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C (ответвление), ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-tee-1-1-34',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Тройник резьбовой 1″×1″×¾″ вн., латунь',
+    def: false,
+    file: 'mffit-tee-1-1-34.kmb',
+    bbox: [0, -20, -20, 62, 20, 30],
+    tris: 788,
+    parts: ['body'],
+    meta: {
+      label: 'Тройник 1″×1″×¾″',
+      card: 'Тройник резьбовой',
+      var: '1″×1″×¾″',
+      kind: 'tee',
+      tp: {
+        a: '1″',
+        b: '1″',
+        c: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A (проход), 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [62, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B (проход), 1″ вн. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [31, 0, 30],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C (ответвление), ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-tee-12',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Тройник резьбовой ½″ вн., латунь',
+    def: false,
+    file: 'mffit-tee-12.kmb',
+    bbox: [0, -13.5, -13.5, 46, 13.5, 23],
+    tris: 786,
+    parts: ['body'],
+    meta: {
+      label: 'Тройник ½″',
+      card: 'Тройник резьбовой',
+      var: '½″',
+      kind: 'tee',
+      tp: {
+        a: '1/2″',
+        b: '1/2″',
+        c: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A (проход), ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [46, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B (проход), ½″ вн. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 16,
+        p: [23, 0, 23],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C (ответвление), ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-tee-34',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Тройник резьбовой ¾″ вн., латунь',
+    def: false,
+    file: 'mffit-tee-34.kmb',
+    bbox: [0, -16.75, -16.75, 53, 16.75, 26.5],
+    tris: 770,
+    parts: ['body'],
+    meta: {
+      label: 'Тройник ¾″',
+      card: 'Тройник резьбовой',
+      var: '¾″',
+      kind: 'tee',
+      tp: {
+        a: '3/4″',
+        b: '3/4″',
+        c: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A (проход), ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [53, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B (проход), ¾″ вн. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [26.5, 0, 26.55],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C (ответвление), ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-tee-34-34-12',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Тройник резьбовой ¾″×¾″×½″ вн., латунь',
+    def: false,
+    file: 'mffit-tee-34-34-12.kmb',
+    bbox: [0, -16.75, -16.75, 56, 16.75, 27],
+    tris: 788,
+    parts: ['body'],
+    meta: {
+      label: 'Тройник ¾″×¾″×½″',
+      card: 'Тройник резьбовой',
+      var: '¾″×¾″×½″',
+      kind: 'tee',
+      tp: {
+        a: '3/4″',
+        b: '3/4″',
+        c: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A (проход), ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [56, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B (проход), ¾″ вн. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 16,
+        p: [28, 0, 27.05],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C (ответвление), ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-union-1',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Американка (разъёмное соединение) 1″ нар./вн., длина 60 мм',
+    def: false,
+    file: 'mffit-union-1.kmb',
+    bbox: [-23, -23, 0, 23, 23, 60],
+    tris: 493,
+    parts: ['body'],
+    meta: {
+      label: 'Американка 1″',
+      card: 'Американка',
+      var: '1″',
+      kind: 'union',
+      len: 60,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 60],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-union-12',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Американка (разъёмное соединение) ½″ нар./вн., длина 44 мм',
+    def: false,
+    file: 'mffit-union-12.kmb',
+    bbox: [-15, -15, 0, 15, 15, 44],
+    tris: 496,
+    parts: ['body'],
+    meta: {
+      label: 'Американка ½″',
+      card: 'Американка',
+      var: '½″',
+      kind: 'union',
+      len: 44,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 44],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-union-34',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Американка (разъёмное соединение) ¾″ нар./вн., длина 50 мм',
+    def: false,
+    file: 'mffit-union-34.kmb',
+    bbox: [-18, -18, 0, 18, 18, 50],
+    tris: 496,
+    parts: ['body'],
+    meta: {
+      label: 'Американка ¾″',
+      card: 'Американка',
+      var: '¾″',
+      kind: 'union',
+      len: 50,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 50],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfmtr-meter-red',
+    section: 'plumbing',
+    type: 'mfmtr',
+    brand: '—',
+    series: 'Счётчики воды',
+    art: '—',
+    name: 'Счётчик воды крыльчатый, красный корпус, патрубки Ø24 мм, длина 110 мм',
+    def: false,
+    file: 'mfmtr-meter-red.kmb',
+    bbox: [0.05, -36.5, -16.3, 110.05, 36.5, 49.4],
+    tris: 1678,
+    parts: ['body'],
+    meta: {
+      label: 'Счётчик красный',
+      card: 'Счётчик воды',
+      var: 'крыльчатый, красный',
+      kind: 'meter',
+      len: 110,
+      flow: 'x',
+      tp: {}
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [110, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, Ø20'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-blue-1',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Насосы',
+    art: '—',
+    name: 'Насос циркуляционный 1″, сине-жёлтый',
+    def: false,
+    file: 'mfpmp-blue-1.kmb',
+    bbox: [0.05, -119.95, -56.5, 277.25, 39.8, 68.1],
+    tris: 4004,
+    parts: ['body'],
+    meta: {
+      label: 'Насос сине-жёлтый 1″',
+      card: 'Насос циркуляционный',
+      var: 'сине-жёлтый',
+      kind: 'pump',
+      len: 277.3,
+      flow: 'x',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [277.3, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-green-34',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Насосы',
+    art: '—',
+    name: 'Насос циркуляционный с накидными гайками, зелёный',
+    def: false,
+    file: 'mfpmp-green-34.kmb',
+    bbox: [0, -162.65, -40.3, 223.65, 35.15, 90.95],
+    tris: 65079,
+    parts: ['body'],
+    meta: {
+      label: 'Насос зелёный',
+      card: 'Насос циркуляционный',
+      var: 'зелёный',
+      kind: 'pump',
+      len: 223.7,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [223.7, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-mix-1',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Смесительные узлы',
+    art: '—',
+    name: 'Клапан смесительный термостатический 1″, три порта (нар. резьба), ручка настройки сверху',
+    def: false,
+    file: 'mfpmp-mix-1.kmb',
+    bbox: [0, -19.5, -42, 70, 19.5, 57.5],
+    tris: 1230,
+    parts: ['body'],
+    meta: {
+      label: 'Смесительный клапан термостатический 1″',
+      card: 'Клапан смесительный термостатический',
+      var: '1″',
+      kind: 'mix',
+      tp: {
+        a: '1″',
+        b: '1″',
+        c: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, 1″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [70, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, 1″ нар. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 25,
+        p: [35, 0, -42],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-red-34',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Насосы',
+    art: '—',
+    name: 'Насос циркуляционный ¾″, красный (226×138×217)',
+    def: false,
+    file: 'mfpmp-red-34.kmb',
+    bbox: [-3.1, -65.15, -57.95, 222.4, 72.85, 159.3],
+    tris: 8824,
+    parts: ['body'],
+    meta: {
+      label: 'Насос красный ¾″',
+      card: 'Насос циркуляционный',
+      var: 'красный ¾″',
+      kind: 'pump',
+      len: 219.3,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [219.3, 0.13, 1.43],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-red-union',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Насосы',
+    art: '—',
+    name: 'Насос циркуляционный с накидными гайками, красный',
+    def: false,
+    file: 'mfpmp-red-union.kmb',
+    bbox: [0.05, -47.1, -26.7, 186.05, 48.9, 104.5],
+    tris: 6020,
+    parts: ['body'],
+    meta: {
+      label: 'Насос красный с гайками',
+      card: 'Насос циркуляционный',
+      var: 'красный с гайками',
+      kind: 'pump',
+      len: 186,
+      flow: 'x',
+      tp: {}
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 30,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, Ø30'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 30,
+        p: [186, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, Ø30'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-red-vert',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Насосы',
+    art: '—',
+    name: 'Насос циркуляционный фланцевый, красный, вертикальный двигатель',
+    def: false,
+    file: 'mfpmp-red-vert.kmb',
+    bbox: [0, -131.8, -68.65, 446.1, 71.85, 332.35],
+    tris: 13530,
+    parts: ['body'],
+    meta: {
+      label: 'Насос фланцевый красный',
+      card: 'Насос циркуляционный',
+      var: 'фланцевый красный',
+      kind: 'pump',
+      len: 446.1,
+      flow: 'x',
+      tp: {}
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 44,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, Ø44'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 44,
+        p: [446.1, -1.59, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, Ø44'
+      }
+    ]
+  },
+  {
+    id: 'mfrdc-reducer-34',
+    section: 'plumbing',
+    type: 'mfrdc',
+    brand: '—',
+    series: 'Редукторы давления',
+    art: '—',
+    name: 'Редуктор давления ¾″ вн./вн., длина 72 мм',
+    def: false,
+    file: 'mfrdc-reducer-34.kmb',
+    bbox: [0, -23, -22.6, 73.65, 23, 74.85],
+    tris: 1661,
+    parts: ['body'],
+    meta: {
+      label: 'Редуктор давления ¾″',
+      card: 'Редуктор давления',
+      var: '¾″ вн./вн.',
+      kind: 'reducer',
+      len: 72,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [72, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mftnk-grey-8',
+    section: 'plumbing',
+    type: 'mftnk',
+    brand: '—',
+    series: 'Расширительные баки',
+    art: '—',
+    name: 'Бак расширительный серый Ø241×318, штуцер сверху',
+    def: false,
+    file: 'mftnk-grey-8.kmb',
+    bbox: [-120.4, -120.4, -318.35, 120.35, 120.4, -0.05],
+    tris: 8431,
+    parts: ['body'],
+    meta: {
+      label: 'Бак серый Ø241×318',
+      card: 'Бак расширительный',
+      var: 'серый Ø241×318',
+      kind: 'tank',
+      tp: {
+        a: '1/2″'
+      },
+      thrBy: 'наружный диаметр штуцера 19 мм'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ½″ резьба'
+      }
+    ]
+  },
+  {
+    id: 'mftnk-red-18',
+    section: 'plumbing',
+    type: 'mftnk',
+    brand: '—',
+    series: 'Расширительные баки',
+    art: '—',
+    name: 'Бак расширительный красный Ø280×402, соединение ¾″ нар. на фланце сверху',
+    def: false,
+    file: 'mftnk-red-18.kmb',
+    bbox: [-140, -140, -402, 140, 140, 0],
+    tris: 1628,
+    parts: ['body'],
+    meta: {
+      label: 'Бак красный Ø280×402',
+      card: 'Бак расширительный',
+      var: 'красный Ø280×402',
+      kind: 'tank',
+      tp: {
+        a: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mftnk-red-24',
+    section: 'plumbing',
+    type: 'mftnk',
+    brand: '—',
+    series: 'Расширительные баки',
+    art: '—',
+    name: 'Бак расширительный красный Ø280×503, соединение ¾″ нар. на фланце сверху',
+    def: false,
+    file: 'mftnk-red-24.kmb',
+    bbox: [-140, -140, -503, 140, 140, 0],
+    tris: 1724,
+    parts: ['body'],
+    meta: {
+      label: 'Бак красный Ø280×503',
+      card: 'Бак расширительный',
+      var: 'красный Ø280×503',
+      kind: 'tank',
+      tp: {
+        a: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mftnk-red-35',
+    section: 'plumbing',
+    type: 'mftnk',
+    brand: '—',
+    series: 'Расширительные баки',
+    art: '—',
+    name: 'Бак расширительный красный Ø365×452, соединение ¾″ нар. на фланце сверху',
+    def: false,
+    file: 'mftnk-red-35.kmb',
+    bbox: [-182.5, -182.5, -452, 182.5, 182.5, 0],
+    tris: 1760,
+    parts: ['body'],
+    meta: {
+      label: 'Бак красный Ø365×452',
+      card: 'Бак расширительный',
+      var: 'красный Ø365×452',
+      kind: 'tank',
+      tp: {
+        a: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mftnk-red-8',
+    section: 'plumbing',
+    type: 'mftnk',
+    brand: '—',
+    series: 'Расширительные баки',
+    art: '—',
+    name: 'Бак расширительный красный Ø204×297, штуцер снизу',
+    def: false,
+    file: 'mftnk-red-8.kmb',
+    bbox: [-101.75, -102.4, 0, 102.25, 101.6, 297],
+    tris: 3257,
+    parts: ['body'],
+    meta: {
+      label: 'Бак красный Ø204×297',
+      card: 'Бак расширительный',
+      var: 'красный Ø204×297',
+      kind: 'tank',
+      tp: {
+        a: '1/2″'
+      },
+      thrBy: 'наружный диаметр штуцера 19 мм'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ½″ резьба'
+      }
+    ]
+  },
+  {
+    id: 'mftnk-white-18',
+    section: 'plumbing',
+    type: 'mftnk',
+    brand: '—',
+    series: 'Расширительные баки',
+    art: '—',
+    name: 'Бак расширительный белый Ø280×402, соединение ¾″ нар. на фланце сверху',
+    def: false,
+    file: 'mftnk-white-18.kmb',
+    bbox: [-140, -140, -402, 140, 140, 0],
+    tris: 1628,
+    parts: ['body'],
+    meta: {
+      label: 'Бак белый Ø280×402',
+      card: 'Бак расширительный',
+      var: 'белый Ø280×402',
+      kind: 'tank',
+      tp: {
+        a: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-butterfly-1',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой 1″ вн./нар. с «бабочкой», длина 98 мм',
+    def: false,
+    file: 'mfvlv-butterfly-1.kmb',
+    bbox: [0, -23, -23, 98, 23, 44.7],
+    tris: 1351,
+    parts: ['body'],
+    meta: {
+      label: 'Кран 1″ «бабочка» 98 мм',
+      card: 'Кран шаровой с «бабочкой»',
+      var: '1″ · 98 мм',
+      kind: 'ball',
+      len: 98,
+      flow: 'x',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [98, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-butterfly-12',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ½″ вн./нар. с «бабочкой», длина 74 мм',
+    def: false,
+    file: 'mfvlv-butterfly-12.kmb',
+    bbox: [-3, -15, -15, 73.5, 15, 38],
+    tris: 1354,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ½″ «бабочка» 74 мм',
+      card: 'Кран шаровой с «бабочкой»',
+      var: '½″ · 74 мм',
+      kind: 'ball',
+      len: 73.5,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [73.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-butterfly-12s',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ½″ вн./нар. с «бабочкой», длина 57 мм',
+    def: false,
+    file: 'mfvlv-butterfly-12s.kmb',
+    bbox: [-3, -15, -15, 56.5, 15, 38],
+    tris: 1306,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ½″ «бабочка» 57 мм',
+      card: 'Кран шаровой с «бабочкой»',
+      var: '½″ · 57 мм',
+      kind: 'ball',
+      len: 56.5,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [56.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-butterfly-1s',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой 1″ вн./нар. с «бабочкой», длина 68 мм',
+    def: false,
+    file: 'mfvlv-butterfly-1s.kmb',
+    bbox: [0, -22, -22, 68, 22, 44.7],
+    tris: 1348,
+    parts: ['body'],
+    meta: {
+      label: 'Кран 1″ «бабочка» 68 мм',
+      card: 'Кран шаровой с «бабочкой»',
+      var: '1″ · 68 мм',
+      kind: 'ball',
+      len: 68,
+      flow: 'x',
+      tp: {
+        a: '1″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [68, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-butterfly-34',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ¾″ вн./нар. с «бабочкой», длина 81 мм',
+    def: false,
+    file: 'mfvlv-butterfly-34.kmb',
+    bbox: [0, -18, -18, 80.5, 18, 40.7],
+    tris: 1344,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ¾″ «бабочка» 81 мм',
+      card: 'Кран шаровой с «бабочкой»',
+      var: '¾″ · 81 мм',
+      kind: 'ball',
+      len: 80.5,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [80.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-butterfly-34s',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ¾″ вн./нар. с «бабочкой», длина 62 мм',
+    def: false,
+    file: 'mfvlv-butterfly-34s.kmb',
+    bbox: [0, -18, -18, 62, 18, 40.7],
+    tris: 1344,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ¾″ «бабочка» 62 мм',
+      card: 'Кран шаровой с «бабочкой»',
+      var: '¾″ · 62 мм',
+      kind: 'ball',
+      len: 62,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [62, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-el-blue',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ¾″ с электроприводом (синий привод), длина 80 мм',
+    def: false,
+    file: 'mfvlv-el-blue.kmb',
+    bbox: [0, -33.2, -19, 110.1, 33.2, 118.05],
+    tris: 1095,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ¾″ с электроприводом (синий)',
+      card: 'Кран шаровой с электроприводом',
+      var: '¾″ синий',
+      kind: 'evalve',
+      len: 80.2,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [80.2, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-el-green',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ½″ с электроприводом (зелёный привод), длина 80 мм',
+    def: false,
+    file: 'mfvlv-el-green.kmb',
+    bbox: [0, -39.5, -12.25, 102, 39.5, 98.75],
+    tris: 1001,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ½″ с электроприводом (зелёный)',
+      card: 'Кран шаровой с электроприводом',
+      var: '½″ зелёный',
+      kind: 'evalve',
+      len: 80,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [80, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-lever-12-ff',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ½″ вн./вн. с рычагом, длина 57 мм',
+    def: false,
+    file: 'mfvlv-lever-12-ff.kmb',
+    bbox: [0, -15, -15, 119.4, 15, 42.8],
+    tris: 905,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ½″ с рычагом вн./вн.',
+      card: 'Кран шаровой с рычагом',
+      var: '½″ вн./вн.',
+      kind: 'ball',
+      len: 57,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [57, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-lever-12-nf',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ½″ нар./вн. с рычагом, длина 66 мм',
+    def: false,
+    file: 'mfvlv-lever-12-nf.kmb',
+    bbox: [0, -15, -15, 127.9, 15, 42.8],
+    tris: 1001,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ½″ с рычагом нар./вн.',
+      card: 'Кран шаровой с рычагом',
+      var: '½″ нар./вн.',
+      kind: 'ball',
+      len: 65.5,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [65.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-lever-34-ff',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ¾″ вн./вн. с рычагом, длина 70 мм',
+    def: false,
+    file: 'mfvlv-lever-34-ff.kmb',
+    bbox: [0, -18, -18, 124.65, 18, 45.5],
+    tris: 943,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ¾″ с рычагом вн./вн.',
+      card: 'Кран шаровой с рычагом',
+      var: '¾″ вн./вн.',
+      kind: 'ball',
+      len: 69.5,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [69.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-lever-34-nf',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ¾″ нар./вн. с рычагом, длина 78 мм',
+    def: false,
+    file: 'mfvlv-lever-34-nf.kmb',
+    bbox: [0, -18, -18, 128.9, 18, 45.5],
+    tris: 1087,
+    parts: ['body'],
+    meta: {
+      label: 'Кран ¾″ с рычагом нар./вн.',
+      card: 'Кран шаровой с рычагом',
+      var: '¾″ нар./вн.',
+      kind: 'ball',
+      len: 77.5,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [77.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-rad-angle',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Вентиль радиаторный угловой ¾″ с термостатической головкой',
+    def: false,
+    file: 'mfvlv-rad-angle.kmb',
+    bbox: [-26, -26, 0, 62.05, 26, 131.55],
+    tris: 1332,
+    parts: ['body'],
+    meta: {
+      label: 'Вентиль радиатора угловой ¾″',
+      card: 'Вентиль радиаторный с термоголовкой',
+      var: 'угловой ¾″',
+      kind: 'rad',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход снизу, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [62.11, 0, 32.51],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход сбоку, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-rad-straight',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Вентиль радиаторный прямой ¾″ с термостатической головкой, длина 101 мм',
+    def: false,
+    file: 'mfvlv-rad-straight.kmb',
+    bbox: [0, -26, -19.5, 101.05, 26, 99.05],
+    tris: 1428,
+    parts: ['body'],
+    meta: {
+      label: 'Вентиль радиатора прямой ¾″',
+      card: 'Вентиль радиаторный с термоголовкой',
+      var: 'прямой ¾″',
+      kind: 'rad',
+      len: 101.1,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [101.1, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'midea-wall-controller',
+    section: 'hvac',
+    type: 'acpanel',
+    brand: 'Midea',
+    series: '',
+    art: 'уточнить',
+    name: 'Midea, проводной настенный пульт 120×120',
+    def: true,
+    file: 'midea-wall-controller.kmb',
+    bbox: [-59.95, -19.95, -60, 60.05, 0.05, 60],
+    tris: 2036,
+    parts: ['body'],
+    meta: {
+      kind: 'w120',
+      w: 120,
+      h: 120,
+      d: 20
     },
     ports: []
   },
@@ -1051,6 +8814,32 @@ export const LIBMODELS = [
       by: 15,
       drainX: 0,
       drainY: 146
+    },
+    ports: []
+  },
+  {
+    id: 'peerless-sf640',
+    section: 'furniture',
+    type: 'tvfix',
+    brand: 'Peerless-AV',
+    series: '',
+    art: 'SF640',
+    name: 'Peerless-AV SF640, плоский настенный кронштейн для ТВ 32–50″',
+    def: false,
+    file: 'peerless-sf640.kmb',
+    bbox: [-246.85, 0, -214.5, 246.9, 30.9, 214.5],
+    tris: 20269,
+    parts: ['body'],
+    meta: {
+      kind: 'tvfix',
+      w: 493.7,
+      h: 429,
+      d: 30.9,
+      vesaMin: [200, 100],
+      vesaMax: [450, 405],
+      diagMin: 32,
+      diagMax: 50,
+      lb: 150
     },
     ports: []
   },
@@ -19966,6 +27755,35 @@ export const LIBMODELS = [
     parts: ['body'],
     meta: {
       kind: 'bowlKit'
+    },
+    ports: []
+  },
+  {
+    id: 'tramontina-94754221',
+    section: 'furniture',
+    type: 'kitchob',
+    brand: 'Tramontina',
+    series: '',
+    art: '94754221',
+    name: 'Tramontina 94754221, индукционная варочная панель со встроенной вытяжкой (downdraft) 770×520',
+    def: true,
+    file: 'tramontina-94754221.kmb',
+    bbox: [-384.9, -6.7, -281.1, 384.9, 519.85, 9.95],
+    tris: 19638,
+    parts: ['body'],
+    meta: {
+      kind: 'hobvent',
+      w: 770,
+      d: 520,
+      depth: 291,
+      duct: {
+        x: 0,
+        y: 80,
+        z: -281.1,
+        dir: [0, 0, -1],
+        w: 170,
+        d: 170
+      }
     },
     ports: []
   },

@@ -46,7 +46,7 @@
 | `КОЛЛЕКТОР` | coll, коллектор | coll |  | — | `openMEP()` | src/ui/mep-dialog.js:76 | shell | src/ui/mep-dialog.js:325 |
 | `КОЛЛЕКТОРНЫЙУЗЕЛ` | manifold, коллекторныйузел | manifold | Коллекторный узел: гребёнки, краны, шкаф | Сантехника → Стояки и ввод → «Коллектор» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:563 |
 | `КОЛОННА` | col, column, кол, колонна | col | Колонна | Конструкции → Несущие → «Колонна» | `mkCol` | src/blocks/commands/element-commands.js:216 | commands | src/blocks/commands/element-commands.js:1527 |
-| `КОНДИЦИОНЕР` | ac, кондиционер, кондей, сплит | ac | Кондиционер | Климат → Кондиционеры → «Кондиционер» | `mkAC` | src/blocks/hvac/air-conditioners.js:1181 | hvac | src/blocks/hvac/air-conditioners.js:1262 |
+| `КОНДИЦИОНЕР` | ac, кондиционер, кондей, сплит | ac | Кондиционер | Климат → Кондиционеры → «Кондиционер» | `mkAC` | src/blocks/hvac/air-conditioners.js:1229 | hvac | src/blocks/hvac/air-conditioners.js:1310 |
 | `КООРДИНАТЫ` | id, координаты, коорд | idpt |  | — | `mkId` | src/blocks/drafting/inquiry-commands.js:90 | drafting | src/blocks/drafting/inquiry-commands.js:118 |
 | `КОПИРОВАТЬ` | co, cp, copy, ко, копировать | copy | Копировать | — | `mkMove()` | src/blocks/commands/commands.js:319 | commands | src/blocks/commands/commands.js:1677 |
 | `КОПСВ` | ma, matchprop, копсв, копироватьсв | matchprop | Копировать свойства | Черчение → Изменение → «По образцу» | `mkMatchProp` | src/blocks/drafting/modify-commands.js:481 | drafting | src/blocks/drafting/modify-commands.js:543 |
@@ -73,7 +73,7 @@
 | `ОБЪЕДИНИТЬ` | zmerge, объединить, объединитьпол | zmerge | Объединить полы или потолки в один, вместе с проёмами между ними | Интерьер → Помещение → «Объединить» | `mkZoneMerge` | src/blocks/building/walls/zone-tools.js:246 | building | src/blocks/building/walls/zone-tools.js:292 |
 | `ОГРАЖДЕНИЕ` | rail, огр, ограждение, перила | rail | Ограждение | Архитектура → Лестницы → «Ограждение» | `mkRail` | src/blocks/building/slabs/railings.js:137 | building | src/blocks/building/slabs/railings.js:300 |
 | `ОКНО` | win, window, ок, окно | window | Окно | Архитектура → Стены и проёмы → «Окно» | `mkOpening()` | src/blocks/commands/commands.js:1401 | commands | src/blocks/commands/commands.js:1707 |
-| `ОСТРОВ` | остров, island, полуостров | island | Кухонный остров | Интерьер → Мебель → «Остров» | `mkIsland()` | src/blocks/furniture/kitchen-island.js:1703 | furniture | src/blocks/furniture/kitchen-island.js:1792 |
+| `ОСТРОВ` | остров, island, полуостров | island | Кухонный остров | Интерьер → Мебель → «Остров» | `mkIsland()` | src/blocks/furniture/kitchen-island.js:1704 | furniture | src/blocks/furniture/kitchen-island.js:1793 |
 | `ОТВЕРСТИЕ В ПЛИТЕ` | shole, проходка, отверстие, гильза | shole | Отверстие в плите (проходка) | Архитектура → Этажи и плиты → «Отверстие» | `mkSHole` | src/blocks/building/slabs/slab-openings.js:200 | building | src/blocks/building/slabs/slab-openings.js:326 |
 | `ОТВОДПРЯМ` | отводпрямоугольный, отводпрям, колено, rectbend | rbend | Отвод прямоугольный 90°/45° | Климат → Прямоугольные детали → «Отвод прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2226 | hvac | src/blocks/hvac/rect-parts.js:32 |
 | `ОТДЕЛКА` | otd, finish, отд, отделка, покраска, краска, панели | finish | Отделка стен: покраска, плитка, панели — на сторону стены или зоной | Интерьер → Отделка → «Отделка» | `mkFinish()` | src/blocks/finishes/finishing.js:641 | finishes | src/blocks/commands/commands.js:1755 |
@@ -150,7 +150,7 @@
 | `СТЕНА` | wa, wall, ст, стена | wall | Стена | Архитектура → Стены и проёмы → «Стена» | `mkWall` | src/blocks/commands/commands.js:488 | commands | src/blocks/commands/commands.js:1705 |
 | `СТЕРЕТЬ` | e, erase, сотри, стереть | erase | Стереть | — | `mkErase` | src/blocks/commands/commands.js:435 | commands | src/blocks/commands/commands.js:1679 |
 | `СТИРАЛКА` | washer, стиралка, стиральная | washer | Стиральная и сушильная машины (в т. ч. колонна), подвод ХВС или ХВС + ГВС | Сантехника → Оборудование → «Стиралка» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/appliances.js:1108 |
-| `СТОЙКА` | стойка, барная, бар, bar | barcounter | Барная стойка | Интерьер → Мебель → «Бар» | `mkIsland()` | src/blocks/furniture/kitchen-island.js:1703 | furniture | src/blocks/furniture/kitchen-island.js:1798 |
+| `СТОЙКА` | стойка, барная, бар, bar | barcounter | Барная стойка | Интерьер → Мебель → «Бар» | `mkIsland()` | src/blocks/furniture/kitchen-island.js:1704 | furniture | src/blocks/furniture/kitchen-island.js:1799 |
 | `СТОЯКВОДЫ` | riserw, стояквод, стояквв, стоякводы | riserw | Стояки ХВС/ГВС с узлами ввода | Сантехника → Стояки и ввод → «Стояк воды» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:609 |
 | `СТОЯККАН` | riserk, стояккан, стоякканализации | riserk | Стояк канализации Ø110: тройники, ревизия | Сантехника → Стояки и ввод → «Стояк канализ.» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:615 |
 | `СУШИТЕЛЬ` | towel, сушитель, полотенцесушитель | towel | Полотенцесушитель водяной или электрический | Сантехника → Чистовая → «Сушитель» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/appliances.js:1118 |
@@ -158,7 +158,7 @@
 | `СХЕМАВЕНТИЛЯЦИИ` | схемавентиляции, аксонометрия, аксонометрическая схема, схема вентиляции | ventsheet | Листы вентиляции: план, аксонометрия, 3D | Климат → Схемы → «Листы схем» | `ventAlbum()` | src/blocks/hvac/air-units.js:2599 | hvac | src/blocks/hvac/air-units.js:2647 |
 | `ТЁПЛЫЙПОЛ` | ufh, теплыйпол, тёплыйпол, тп | ufh | Тёплый пол (водяной / электрический) | Климат → Отопление → «Тёплый пол» | `mkUfh` | src/blocks/heating/heating.js:977 | heating | src/blocks/heating/heating.js:1483 |
 | `ТЕКСТ` | t, dt, text, те, текст | text | Текст | Черчение → Оформление → «Текст» | `mkText` | src/blocks/drafting/text.js:209 | drafting | src/blocks/commands/commands.js:1674 |
-| `ТЕЛЕВИЗОР` | tvset, телевизор, тв | tv | Телевизор и кронштейн | Интерьер → Мебель → «Телевизор» | `mkTV` | src/blocks/furniture/tv.js:304 | furniture | src/blocks/furniture/tv.js:360 |
+| `ТЕЛЕВИЗОР` | tvset, телевизор, тв | tv | Телевизор и кронштейн | Интерьер → Мебель → «Телевизор» | `mkTV` | src/blocks/furniture/tv.js:312 | furniture | src/blocks/furniture/tv.js:368 |
 | `ТЕЛО` | gb, gbody, гклт, короб, камин, тело, solid | gbody | Тело — сложная геометрия: короб, подиум, ниша, камин (выдавливание, вырезы, материалы) | Конструкции → ГКЛ и тела → «Тело» | `mkGbody` | src/blocks/commands/element-commands.js:439 | commands | src/blocks/commands/element-commands.js:1537 |
 | `ТЕЧЕНИЕ` | flow, течение, поток | flow | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) | — | `flowFxToggle()` | src/blocks/view3d/flow-fx.js:731 | views | src/blocks/views/ar/ar.js:1689 |
 | `ТИПЫ СТЕН` | wt, типы, типстен | walltypes |  | — | `openWT()` | src/ui/wall-types-dialog.js:51 | shell | src/blocks/commands/commands.js:1767 |

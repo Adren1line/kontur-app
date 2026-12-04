@@ -368,32 +368,32 @@ Window configurator model
 | `hingeAtHigh` | 244 | э | (view2d 1, view3d 1) |
 | `migrate.step(order 31)` | 246 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (832 строк)
+### src/blocks/building/slabs/ceilings.js (855 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CEILK` | 50 | э | (commands 1) |
-| `ceilPts` | 65 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
-| `ceilBase` | 69 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
-| `ceilOutline` | 73 | э | (finishes 1, hvac 1) |
-| `ceilCut` | 79 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
-| `ceilCurvedLen` | 103 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
-| `frameEdgesOf` | 110 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
-| `ceilFrameEdges` | 164 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
-| `ceilJoins` | 178 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
-| `ceilRot` | 216 | — |  |
-| `polyHits` | 222 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
-| `swapXY` | 235 | — |  |
-| `ceilLayout` | 241 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
-| `drawCeilPlan` | 346 | — |  |
-| `buildCeil3` | 403 | — |  |
-| `clipRect` | 435 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `buildCeilParts3` | 459 | — |  |
-| `ceilBoardQ` | 567 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 591 | — |  |
-| `stretchLights` | 827 | — |  |
+| `CEILK` | 51 | э | (commands 1) |
+| `ceilPts` | 66 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
+| `ceilBase` | 70 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
+| `ceilOutline` | 74 | э | (finishes 1, hvac 1) |
+| `ceilCut` | 80 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
+| `ceilCurvedLen` | 104 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
+| `frameEdgesOf` | 111 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
+| `ceilFrameEdges` | 165 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
+| `ceilJoins` | 179 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
+| `ceilRot` | 217 | — |  |
+| `polyHits` | 223 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
+| `swapXY` | 236 | — |  |
+| `ceilLayout` | 242 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
+| `drawCeilPlan` | 349 | — |  |
+| `buildCeil3` | 406 | — |  |
+| `clipRect` | 438 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `buildCeilParts3` | 462 | — |  |
+| `ceilBoardQ` | 590 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 614 | — |  |
+| `stretchLights` | 850 | — |  |
 
 ### src/blocks/building/slabs/floors.js (1213 строк)
 
@@ -807,6 +807,21 @@ Load-bearing structure: columns and beams
 | `structSpan` | 677 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
 | `structBox` | 682 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
 
+### src/blocks/building/walls/frame-parts.js (90 строк)
+
+Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `frameModelsKey` | 20 | — | Cache key part of the frame drawings: which of the models are loaded (the drawing changes when one arrives) |
+| `studPut` | 27 | э | Stud ПС: web on the plane x (flanges go to dir = ±1), across the cavity y0…y1 (web outer width = the inner width of the track), along z fro… (views 1) |
+| `trackPut` | 38 | э | Track ПН: web on the plane z (up — flanges upwards from z, otherwise downwards), the cavity y0…y1 across (web outer width = y1 − y0), along… (views 1) |
+| `ceilProfPut` | 47 | в | Ceiling profile ПП 60/27 along a line: web at z, flanges up, the axis at (x, y) → (x2, y2), tag — name of the part |
+| `ceilTrackPut` | 59 | в | Edge track ПНП 28/27 of a ceiling in the frame of the edge (x along the edge, y into the room): the web stands on the wall (y = 0), the fla… |
+| `hangerPut` | 67 | э | Direct hanger (U): the base lies on the plane of the fixing (the slab, the base wall), the legs go from it along the unit vector `up`, the… (views 1) |
+| `liningProfPut` | 84 | э | Lining profile ПП 60/27 standing in a cavity (the wall build-up sample): the web (60 wide along x, centre xc) lies on the plane y0, the fla… (views 1) |
+| `liningTrackPut` | 88 | э | Lining track ПНП 28/27 on the floor: the web (28 wide across, centre yc) on the plane z, the flanges 27 mm up, along x from x0 to x1 (views 1) |
+
 ### src/blocks/building/walls/gkl-sheets.js (126 строк)
 
 GKL sheet layout and stock packing for partitions and ceilings
@@ -970,53 +985,53 @@ XT.wall — the element type «wall» in the registry of element types: plan pri
 | `XT.wall` | 38 | — |  |
 | `wallCoreCol` | 363 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
-### src/blocks/building/walls/walls.js (1442 строк)
+### src/blocks/building/walls/walls.js (1465 строк)
 
 Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rebuildW` | 37 | — |  |
-| `byId` | 50 | э | (electrical 16, plumbing 7, shell 6, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
-| `hosted` | 60 | э | (shell 2, heating 1, hvac 1, io 1) |
-| `JMODES` | 66 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
-| `WLOC` | 73 | э | (shell 2, commands 1) |
-| `RFK` | 74 | э | (shell 1) |
-| `RFLIM` | 80 | э | (shell 1) |
-| `coreRangeT` | 81 | — |  |
-| `locOffT` | 95 | э | (commands 1, shell 1, view3d 1) |
-| `wEndDir` | 115 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
-| `wBasis` | 124 | — |  |
-| `lineX` | 130 | э | (commands 1, drafting 1, heating 1) |
-| `joinsAll` | 139 | э | (finishes 2, view2d 1, views 1) |
-| `endCut` | 201 | — |  |
-| `wallPolyLocal` | 299 | — |  |
-| `clipHP` | 328 | — |  |
-| `clipX` | 343 | э | (view3d 1, views 1) |
-| `clipY` | 348 | э | (view3d 1, views 1) |
-| `xRangeAt` | 353 | — |  |
-| `prismL` | 359 | э | (finishes 1, view3d 1, views 1) |
-| `wallPieces` | 408 | э | (view3d 1, views 1) |
-| `wallInfo` | 422 | э | (finishes 11, plumbing 9, furniture 4, electrical 3, commands 2, hvac 2, samples 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
-| `syncWalls` | 462 | э | (shell 4) |
-| `doorMass` | 526 | э | (shell 1) |
-| `rfOf` | 530 | — |  |
-| `rectSub` | 537 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
-| `wallOpeningNiches` | 558 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
-| `nicheBands` | 705 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
-| `nicheHoles` | 718 | э | (view3d 1, views 1) |
-| `gklWall` | 727 | э | (plumbing 1, shell 1, views 1) |
-| `profC` | 1029 | — |  |
-| `profU` | 1042 | — |  |
-| `bandXZ` | 1051 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
-| `gklFrame3D` | 1074 | э | (shell 1, views 1) |
-| `drawStudsPlan` | 1266 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
-| `opInfo` | 1376 | э | (hvac 3, furniture 2, shell 2, finishes 1, heating 1, io 1, view2d 1) |
-| `wallNiches` | 1398 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
-| `userNiches` | 1402 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
-| `wallFrame` | 1422 | э | (view3d 1, views 1) |
-| `migrate.step(order 90)` | 1435 | — | → syncWalls |
-| `afterAdd(order 5)` | 1437 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
+| `rebuildW` | 38 | — |  |
+| `byId` | 51 | э | (electrical 16, plumbing 7, shell 6, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
+| `hosted` | 61 | э | (shell 2, heating 1, hvac 1, io 1) |
+| `JMODES` | 67 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
+| `WLOC` | 74 | э | (shell 2, commands 1) |
+| `RFK` | 75 | э | (shell 1) |
+| `RFLIM` | 81 | э | (shell 1) |
+| `coreRangeT` | 82 | — |  |
+| `locOffT` | 96 | э | (commands 1, shell 1, view3d 1) |
+| `wEndDir` | 116 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
+| `wBasis` | 125 | — |  |
+| `lineX` | 131 | э | (commands 1, drafting 1, heating 1) |
+| `joinsAll` | 140 | э | (finishes 2, view2d 1, views 1) |
+| `endCut` | 202 | — |  |
+| `wallPolyLocal` | 300 | — |  |
+| `clipHP` | 329 | — |  |
+| `clipX` | 344 | э | (view3d 1, views 1) |
+| `clipY` | 349 | э | (view3d 1, views 1) |
+| `xRangeAt` | 354 | — |  |
+| `prismL` | 360 | э | (finishes 1, view3d 1, views 1) |
+| `wallPieces` | 409 | э | (view3d 1, views 1) |
+| `wallInfo` | 423 | э | (finishes 11, plumbing 9, furniture 4, electrical 3, commands 2, hvac 2, samples 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
+| `syncWalls` | 463 | э | (shell 4) |
+| `doorMass` | 527 | э | (shell 1) |
+| `rfOf` | 531 | — |  |
+| `rectSub` | 538 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
+| `wallOpeningNiches` | 559 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
+| `nicheBands` | 706 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
+| `nicheHoles` | 719 | э | (view3d 1, views 1) |
+| `gklWall` | 728 | э | (plumbing 1, shell 1, views 1) |
+| `profC` | 1030 | — |  |
+| `profU` | 1043 | — |  |
+| `bandXZ` | 1052 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
+| `gklFrame3D` | 1075 | э | (shell 2, views 1) |
+| `drawStudsPlan` | 1289 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
+| `opInfo` | 1399 | э | (hvac 3, furniture 2, shell 2, finishes 1, heating 1, io 1, view2d 1) |
+| `wallNiches` | 1421 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
+| `userNiches` | 1425 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
+| `wallFrame` | 1445 | э | (view3d 1, views 1) |
+| `migrate.step(order 90)` | 1458 | — | → syncWalls |
+| `afterAdd(order 5)` | 1460 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
 ### src/blocks/building/walls/zone-tools.js (296 строк)
 

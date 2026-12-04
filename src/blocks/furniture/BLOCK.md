@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/furniture/index.js` (33 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (67 из 100) используются только внутри блока.
+Точка входа блока — `src/blocks/furniture/index.js` (33 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (68 из 101) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -80,7 +80,7 @@
 | geometry | 0 | 11 / 73 | ок |
 | kernel | 0 | 8 / 21 | ок |
 | model | 1 | 11 / 61 | ок |
-| catalog | 2 | 1 / 4 | ок |
+| catalog | 2 | 2 / 8 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 11 | ок |
 | io | 2 | 1 / 6 | мимо depends |
@@ -122,16 +122,16 @@
 | `src/blocks/furniture/furniture-drawings.js` | 1531 | Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification |
 | `src/blocks/furniture/kitchen-3d.js` | 92 | 3D view of the kitchen constructor (the shared mini 3D viewer with kitchen picking and selection) |
 | `src/blocks/furniture/kitchen-fronts.js` | 253 | Shaped kitchen fronts and handles: front styles (flat with rounded edges, shaker, slim shaker, ribbed), handles (bar on posts, edge profile, knob), the Gola ch… |
-| `src/blocks/furniture/kitchen-island.js` | 1803 | Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with a seating overhang, two-level (work + raised bar), island-table, T-shaped, L-sha… |
+| `src/blocks/furniture/kitchen-island.js` | 1804 | Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with a seating overhang, two-level (work + raised bar), island-table, T-shaped, L-sha… |
 | `src/blocks/furniture/kitchen.js` | 2302 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
 | `src/blocks/furniture/mini3d.js` | 340 | Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec… |
 | `src/blocks/furniture/parts-editor.js` | 385 | Own parts of furniture: a module of a kitchen or island, or a section of a wardrobe, can be built (or rebuilt) from separate parts — sides, bottom, top, shelve… |
 | `src/blocks/furniture/room-fill.js` | 281 | Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус… |
 | `src/blocks/furniture/sheet-furniture.js` | 379 | Own furniture from sheets: a corpus item (cab) whose parts are edited one by one — panels of LDSP, MDF, plywood, HDF, doors with their hinges, drawer fronts, d… |
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
-| `src/blocks/furniture/tv.js` | 365 | TV sets with stands and wall brackets |
+| `src/blocks/furniture/tv.js` | 373 | TV sets with stands and wall brackets |
 
-Итого: 16 модулей, 12044 строк.
+Итого: 16 модулей, 12053 строк.
 <!-- auto:end -->
 
 ## Инварианты

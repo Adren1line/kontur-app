@@ -34,6 +34,7 @@ import {
   kitHardware,
   kitHooks,
   kitLayout,
+  kitModelsReady,
   kitTopHoles,
   kitXF,
   openKitchen
@@ -1378,7 +1379,7 @@ XT.kisland = {
     }
   ],
   draw: islandDraw,
-  k3: e => [icfg(e), islandMods(e), S.ceil, (kitOf(e) || {}).cfg],
+  k3: e => [icfg(e), islandMods(e), S.ceil, (kitOf(e) || {}).cfg, ...kitModelsReady()],
   build3: islandBuild,
   group: e => (ISK[e.kind] ? ISK[e.kind].n : 'Остров'),
   panel(e) {

@@ -90,7 +90,7 @@
 | uikit | 2 | 28 / 73 | ок |
 | view2d | 2 | 21 / 73 | ок |
 | view3d | 2 | 12 / 53 | ок |
-| building | 3a | 12 / 95 | ок |
+| building | 3a | 12 / 96 | ок |
 | drafting | 3a | 10 / 28 | ок |
 | electrical | 3b | 7 / 47 | ок |
 | finishes | 3b | 3 / 12 | ок |
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 797 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 799 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 346 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
@@ -158,7 +158,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 518 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 34 модулей, 13192 строк.
+Итого: 34 модулей, 13194 строк.
 <!-- auto:end -->
 
 ## Инварианты

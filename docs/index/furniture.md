@@ -206,41 +206,41 @@ Shaped kitchen fronts and handles: front styles (flat with rounded edges, shaker
 | `kitGola` | 154 | в | Gola channel (C-section) along a base module at the top of its fronts |
 | `kitApplianceShape` | 163 | в | Built-in appliance front: oven / steam with a glazed door and knobs, microwave, coffee machine, warming drawer |
 
-### src/blocks/furniture/kitchen-island.js (1803 строк)
+### src/blocks/furniture/kitchen-island.js (1804 строк)
 
 Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with a seating overhang, two-level (work + raised bar), island-table, T-shaped, L-sha…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `knee` | 316 | — | seating height → recommended knee overhang (mm) and seat height |
-| `icfg` | 322 | — |  |
-| `kitOf` | 351 | — |  |
-| `defMods` | 352 | — |  |
-| `islandMods` | 399 | — |  |
-| `W2` | 404 | — | local frame: x along the length, y across; the working side (cabinet fronts) faces −y |
-| `wv` | 405 | — |  |
-| `arcPoly` | 410 | — |  |
-| `freeMods` | 419 | — | Modules of a free island by side: 0 — the working side, 1 — the back side |
-| `endExt` | 429 | — | Width an end piece adds to the island |
-| `freeIsland` | 434 | — | A free island: cabinets on the working side and (optionally) on the back side, any ends, any overhangs — assembled from kitchen modules (th… |
-| `seatsAlong` | 531 | — | Stools along the seating edges |
-| `islandKit` | 549 | — | The free island as a kitchen for the kitchen constructor (the same modules and parameters, edited in place) |
-| `islandModel` | 576 | — | Geometry of the island in local coords: tops (polygons at heights), cabinet runs, panels, supports, seats |
-| `seatOverhangs` | 855 | — | Overhang of a seating edge: distance from the edge to the nearest supporting body |
-| `islandFoot` | 870 | — | Footprint of the island in world coords (tops, cabinet bodies) |
-| `rayHit` | 874 | — |  |
-| `islandChecks` | 883 | — |  |
-| `islandKitAll` | 1019 | — | The cabinets of the island as one kitchen with a run per side (for the drawings): the free island itself, otherwise the virtual kitchens me… |
-| `virtKits` | 1032 | — |  |
-| `islandDraw` | 1078 | — |  |
-| `railX` | 1141 | — |  |
-| `railY` | 1142 | — |  |
-| `islandBuild` | 1150 | — |  |
-| `XT.kisland` | 1329 | — |  |
-| `nearestDir` | 1681 | — |  |
-| `mkIsland` | 1703 | — |  |
-| `defineTools: island` | 1791 | — | Кухонный остров |
-| `defineTools: barcounter` | 1797 | — | Барная стойка |
+| `knee` | 317 | — | seating height → recommended knee overhang (mm) and seat height |
+| `icfg` | 323 | — |  |
+| `kitOf` | 352 | — |  |
+| `defMods` | 353 | — |  |
+| `islandMods` | 400 | — |  |
+| `W2` | 405 | — | local frame: x along the length, y across; the working side (cabinet fronts) faces −y |
+| `wv` | 406 | — |  |
+| `arcPoly` | 411 | — |  |
+| `freeMods` | 420 | — | Modules of a free island by side: 0 — the working side, 1 — the back side |
+| `endExt` | 430 | — | Width an end piece adds to the island |
+| `freeIsland` | 435 | — | A free island: cabinets on the working side and (optionally) on the back side, any ends, any overhangs — assembled from kitchen modules (th… |
+| `seatsAlong` | 532 | — | Stools along the seating edges |
+| `islandKit` | 550 | — | The free island as a kitchen for the kitchen constructor (the same modules and parameters, edited in place) |
+| `islandModel` | 577 | — | Geometry of the island in local coords: tops (polygons at heights), cabinet runs, panels, supports, seats |
+| `seatOverhangs` | 856 | — | Overhang of a seating edge: distance from the edge to the nearest supporting body |
+| `islandFoot` | 871 | — | Footprint of the island in world coords (tops, cabinet bodies) |
+| `rayHit` | 875 | — |  |
+| `islandChecks` | 884 | — |  |
+| `islandKitAll` | 1020 | — | The cabinets of the island as one kitchen with a run per side (for the drawings): the free island itself, otherwise the virtual kitchens me… |
+| `virtKits` | 1033 | — |  |
+| `islandDraw` | 1079 | — |  |
+| `railX` | 1142 | — |  |
+| `railY` | 1143 | — |  |
+| `islandBuild` | 1151 | — |  |
+| `XT.kisland` | 1330 | — |  |
+| `nearestDir` | 1682 | — |  |
+| `mkIsland` | 1704 | — |  |
+| `defineTools: island` | 1792 | — | Кухонный остров |
+| `defineTools: barcounter` | 1798 | — | Барная стойка |
 
 ### src/blocks/furniture/kitchen.js (2302 строк)
 
@@ -272,20 +272,21 @@ Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the
 | `kitEndParts` | 769 | в | End panels as parts of the drawings (one unit) |
 | `kitFreeUnit` | 815 | — | Freestanding appliances: fridges (single, side-by-side, French door), a cooker, a washing machine |
 | `kitSinkMesh` | 929 | — | The sink: bowls, a drainer wing, the rim at the mounting height, the mixer |
-| `kitHobMesh` | 1047 | — | Hobs: induction, flex, gas with grates, domino, induction with a built-in hood |
-| `kitHoodOpen` | 1117 | — | Open hoods: dome (chimney), inclined, built into the ceiling |
-| `r_n` | 1156 | — |  |
-| `kitHoodNorm` | 1166 | — | Height of the hood over the worktop by the norm: gas 750, electric 650 mm |
-| `kitHoodZ` | 1168 | — | Bottom of the hood (its cabinet) above the floor |
-| `kitHobGas` | 1178 | — |  |
-| `kitHoodCab` | 1180 | — | Bottom of the cabinet of a hood module (raised over the hob so that the hood is high enough) |
-| `kitHoodBottom` | 1185 | — | Height of the hood's underside above the floor (for the check over the hob); null — none / in the ceiling |
-| `kitDraw` | 1192 | в |  |
-| `kitHardware` | 1304 | в |  |
-| `kitWorktopLen` | 1362 | — |  |
-| `kitChecks` | 1368 | э | (shell 1) |
-| `kitchenPanelForm` | 1511 | — |  |
-| `XT.kitchen` | 1551 | — |  |
+| `kitModelsReady` | 1047 | в | Which of the manufacturer models of a kitchen (sink, mixer, hob with the hood) are loaded: part of the 3D cache key |
+| `kitHobMesh` | 1053 | — | Hobs: induction, flex, gas with grates, domino, induction with a built-in hood |
+| `kitHoodOpen` | 1121 | — | Open hoods: dome (chimney), inclined, built into the ceiling |
+| `r_n` | 1160 | — |  |
+| `kitHoodNorm` | 1170 | — | Height of the hood over the worktop by the norm: gas 750, electric 650 mm |
+| `kitHoodZ` | 1172 | — | Bottom of the hood (its cabinet) above the floor |
+| `kitHobGas` | 1182 | — |  |
+| `kitHoodCab` | 1184 | — | Bottom of the cabinet of a hood module (raised over the hob so that the hood is high enough) |
+| `kitHoodBottom` | 1189 | — | Height of the hood's underside above the floor (for the check over the hob); null — none / in the ceiling |
+| `kitDraw` | 1196 | в |  |
+| `kitHardware` | 1308 | в |  |
+| `kitWorktopLen` | 1366 | — |  |
+| `kitChecks` | 1372 | э | (shell 1) |
+| `kitchenPanelForm` | 1515 | — |  |
+| `XT.kitchen` | 1555 | — |  |
 | `kitNormal` | 1725 | в |  |
 | `mkKitchen` | 1734 | — |  |
 | `kitModU` | 1767 | — | The frame of a module for its parts: width, carcass depth, bottom and top heights |
@@ -364,17 +365,18 @@ The drawing sheet of an island or a bar counter without cabinets: the plan of th
 | `polySvg` | 11 | — | SVG polygon of the points pts ([x, y] in plan mm) mapped by X, Y to the sheet |
 | `fdGeneralPlan` | 14 | в | Sheet: the plan of an island / bar counter without cabinets — tops, panels, supports, the overall sizes; returns { body, scale } |
 
-### src/blocks/furniture/tv.js (365 строк)
+### src/blocks/furniture/tv.js (373 строк)
 
 TV sets with stands and wall brackets
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `tvDims` | 29 | — |  |
-| `tvOff` | 48 | — |  |
-| `tvBuild` | 52 | — |  |
-| `tvChecks` | 123 | в |  |
-| `XT.tv` | 150 | — |  |
-| `tvPoly` | 294 | — |  |
-| `mkTV` | 304 | — |  |
-| `defineTools: tv` | 359 | — | Телевизор и кронштейн |
+| `tvDims` | 30 | — |  |
+| `tvFixId` | 50 | — | The model of the flat fixed bracket by the screen: up to 32″ the small one (421×231), up to 55″ Peerless-AV SF640 (32–50″, VESA to 450×405)… |
+| `tvOff` | 52 | — | Distance from the wall to the rear of the TV: a fixed bracket stands off as deep as its model (30,9 / 33,4 / 66,8 mm) |
+| `tvBuild` | 60 | — |  |
+| `tvChecks` | 131 | в |  |
+| `XT.tv` | 158 | — |  |
+| `tvPoly` | 302 | — |  |
+| `mkTV` | 312 | — |  |
+| `defineTools: tv` | 367 | — | Телевизор и кронштейн |

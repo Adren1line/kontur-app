@@ -13,6 +13,7 @@ import { query, queryAny } from '../../core/query.js';
 import { prism3 } from '../../core/solids.js';
 import { XT } from '../../core/xt.js';
 import { byId, isKnauf } from '../building/index.js';
+import { libModel, libModelInfo, libModelPut, libModelReady } from '../catalog/index.js';
 import { defineTools, placeOnWall } from '../commands/index.js';
 import { DEVK, LP, xfLocal } from '../routing/index.js';
 import { cR, esc, xGroups } from '../uikit/index.js';
@@ -45,9 +46,16 @@ function tvDims(e) {
     kg: Math.round(0.006 * Math.pow(e.diag, 2) + 2)
   };
 }
+/** The model of the flat fixed bracket by the screen: up to 32″ the small one (421×231), up to 55″ Peerless-AV SF640 (32–50″, VESA to 450×405), larger — the big one (843×461). */
+const tvFixId = e => ((+e.diag || 55) <= 32 ? 'flat-421' : (+e.diag || 55) <= 55 ? 'peerless-sf640' : 'flat-843');
+/** Distance from the wall to the rear of the TV: a fixed bracket stands off as deep as its model (30,9 / 33,4 / 66,8 mm). */
 function tvOff(e) {
   if (e.mount !== 'wall') return 0;
-  return e.bracket === 'fixed' ? 25 : e.bracket === 'tilt' ? 60 : 70 + (+e.ext || 0);
+  if (e.bracket === 'fixed') {
+    const r = libModelInfo(tvFixId(e));
+    return r ? Math.ceil(r.meta.d) : 25;
+  }
+  return e.bracket === 'tilt' ? 60 : 70 + (+e.ext || 0);
 }
 function tvBuild(e, mb) {
   const D = tvDims(e);
@@ -74,9 +82,9 @@ function tvBuild(e, mb) {
   if (e.mount === 'wall') {
     const [vw, vh] = D.VESA;
     if (e.bracket === 'fixed') {
-      mb.tag('Кронштейн стационарный');
-      mb.box(-vw / 2 - 50, 0, zc - vh / 2 - 30, vw / 2 + 50, 8, zc + vh / 2 + 30, '#3d4248');
-      for (const x of [-vw / 2, vw / 2]) mb.box(x - 15, 8, zc - vh / 2 - 40, x + 15, off, zc + vh / 2 + 40, '#3d4248');
+      // the flat bracket is a model of the manufacturer (nothing is drawn until it is loaded); its wall plane is y = 0, the middle of the VESA field is zc
+      const fm = libModel(tvFixId(e));
+      if (fm) libModelPut(mb, fm, ['body'], (x, y, z) => [x, y, zc + z]);
     } else if (e.bracket === 'tilt') {
       mb.tag('Кронштейн наклонный');
       mb.box(-vw / 2 - 50, 0, zc - vh / 2 - 30, vw / 2 + 50, 10, zc + vh / 2 + 30, '#3d4248');
@@ -195,7 +203,7 @@ XT.tv = {
     }
     ctx.restore();
   },
-  k3: e => 0,
+  k3: e => (e.mount === 'wall' && e.bracket === 'fixed' ? libModelReady(tvFixId(e)) : 0),
   build3(e) {
     const mb = MB(xfLocal(e, 0));
     tvBuild(e, mb);

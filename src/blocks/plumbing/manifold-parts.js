@@ -186,6 +186,9 @@ function mpKinds() {
     tece: 'mfair',
     col: '#c9a640'
   });
+  // the parts of the owner's archive (models with their own ports, any manufacturer), one kind per category of the catalogue
+  for (const [id, type, n, col] of MFX_KINDS)
+    put(id, { n, s: mpShort(n), cat: 'x', fam: 'tmod', tece: type, col, x: true });
   put('cab', { n: 'Шкаф коллекторный TECE', s: 'Шкаф', cat: 'TECE', fam: 'cab', tece: 'mfcab', col: '#d7dbe0' });
   for (const k of Object.values(K)) k.cat = mpCatOf(k.id);
   MP_KINDS = K;
@@ -200,8 +203,26 @@ export function mpRec(pt) {
   if (!K.tece) return null;
   if (pt.k === 'grp') return mfGrpRec({ v: pt.prm.v });
   const rs = mfTeceRecs(K.tece);
+  if (K.x) {
+    const xs = mpXRecs(K);
+    return xs.find(r => r.id === pt.prm.mid) || xs[0] || null;
+  }
   return rs.find(r => r.art === pt.prm.art) || rs.find(r => r.def) || rs[0] || null;
 }
+/** The kinds of the parts that come from the archive of the owner: [kind id, model type, name, colour]; their category is in MP_CAT_OF. */
+const MFX_KINDS = [
+  ['xcol', 'mfcol', 'Коллектор, гребёнка (модель)', '#b8902f'],
+  ['xvlv', 'mfvlv', 'Кран, вентиль (модель)', '#d03030'],
+  ['xfil', 'mffil', 'Фильтр (модель)', '#2a6fd0'],
+  ['xrdc', 'mfrdc', 'Редуктор, манометр, термометр, клапан (модель)', '#9aa3ad'],
+  ['xmtr', 'mfmtr', 'Счётчик воды (модель)', '#2a6fd0'],
+  ['xpmp', 'mfpmp', 'Насос, смесительный узел (модель)', '#2f8f5f'],
+  ['xtnk', 'mftnk', 'Бак расширительный, гидроаккумулятор (модель)', '#c03030'],
+  ['xfit', 'mffit', 'Фитинг резьбовой (модель)', '#c9a640'],
+  ['xbrk', 'mfbrk', 'Хомут, кронштейн (модель)', '#9aa3ad']
+];
+/** The records of the archive that belong to a kind of the catalogue. */
+export const mpXRecs = K => mfTeceRecs(K.tece);
 /** The categories of the catalogue of the constructor, in the order of the list. */
 export const MP_CATS = [
   'Коллекторы и гребёнки',
@@ -248,12 +269,33 @@ const MP_CAT_OF = {
   tmix: 6,
   pipe: 8,
   cab: 9,
-  drain: 11
+  drain: 11,
+  xcol: 0,
+  xvlv: 1,
+  xfil: 3,
+  xrdc: 4,
+  xmtr: 5,
+  xpmp: 6,
+  xtnk: 6,
+  xfit: 7,
+  xbrk: 9
 };
 /** The category name of a kind id. */
 const mpCatOf = id => MP_CATS[MP_CAT_OF[id] ?? 7];
 /** The manufacturer label of a kind: «TECE» for the models of the library, «Универсальные» for the parametric parts. */
-const mpMfrOf = K => (K.tece ? 'TECE' : 'Универсальные');
+const mpMfrOf = K => (K.tece && !K.x ? 'TECE' : 'Универсальные');
+/** The manufacturer label of a record of the archive: the brand when it is known (it is in the name of the folder), «Универсальные» otherwise. */
+const mpBrandOf = r => (!r.brand || r.brand === '—' ? 'Универсальные' : r.brand);
+/** The label, the card and the size of a record of the archive in the catalogue: meta.label / card / var (the label is the name up to the first comma without them). */
+function mpXInfo(r) {
+  const m = r.meta || {};
+  const label = m.label || r.name.replace(/,.*$/, '').replace(/\s*\(.*$/, '');
+  return { label, card: m.card || '', var: m.var || label };
+}
+/** The name of a record of the archive for the list of the models in the property panel. */
+export const mpXLabel = r => mpXInfo(r).label;
+/** The article of a record of the archive for the lists: empty while it is not known. */
+const mpArtOf = r => (!r.art || r.art === '—' || r.art === 'уточнить' ? '' : String(r.art));
 /**
  * The parts of the catalogue for the constructor: [{ cat, items: [{ kind, prm, label, title, art, mfr, cat }] }] by the categories of MP_CATS (empty ones are left out).
  * The label is the short name without the article and the manufacturer; the full name with the article is in the title, the article is also in `art` (the search looks in all of them).
@@ -302,6 +344,23 @@ export function mpCatalog() {
         cat
       });
     }
+  // the models of the archive: every record is an item of the category of its kind (meta.label — the short name, meta.card / meta.var — the card of the series and the size in it)
+  for (const k of Object.values(K).filter(x => x.x))
+    for (const r of mpXRecs(k)) {
+      const m = mpXInfo(r),
+        art = mpArtOf(r);
+      by.get(k.cat).push({
+        kind: k.id,
+        prm: { mid: r.id },
+        label: m.label,
+        title: r.name + (art ? ` · арт. ${art}` : ''),
+        art,
+        mfr: mpBrandOf(r),
+        cat: k.cat,
+        card: m.card,
+        var: m.var
+      });
+    }
   // models of the same label (sizes that differ only by the article) are told apart by the name of the record
   for (const items of by.values()) {
     const n = new Map();
@@ -316,9 +375,21 @@ export function mpCatalog() {
 }
 /** The series of a catalogue item: [name of the card, label of the size in the card] or null when the item is a card of its own. */
 function mpSeriesOf(i) {
+  if (i.card) return [i.card, i.var || i.label];
   const n = (i.label.match(/(\d+)/) || [])[1];
   const a = String(i.art || '');
   switch (i.kind) {
+    // the parametric parts are the first size of the card of their series (the models of the archive are the other sizes)
+    case 'pump':
+      return ['Насос циркуляционный', 'по линии узла'];
+    case 'meter':
+      return ['Счётчик воды', 'по линии узла'];
+    case 'ball':
+      return ['Кран шаровой с рычагом', 'по линии узла'];
+    case 'ballbf':
+      return ['Кран шаровой с «бабочкой»', 'по линии узла'];
+    case 'vessel':
+      return ['Бак расширительный', 'на стене или сверху узла'];
     case 'tcomb':
       return a.startsWith('3401')
         ? ['Коллектор TECE (EK) с клапанами', `${n} вых.`]
@@ -537,7 +608,8 @@ export function mpPorts(pt) {
         m = (rec && rec.meta) || {};
       const shut = new Set(pr.closed || m.closed || []);
       return (rec ? rec.ports : []).map(q => {
-        const thr = m.thr || (/^[sr]?[SF]$/.test(q.id) ? m.thrIn : m.thrOut) || null;
+        // m.tp — the thread of a port by its id (models of the archive); then the thread of the whole part, then the inlet / outlet threads of a collector
+        const thr = (m.tp && m.tp[q.id]) || m.thr || (/^[sr]?[SF]$/.test(q.id) ? m.thrIn : m.thrOut) || null;
         return o(q.id, mpPt(pt, ...q.p), mpDir(pt, ...q.dir), {
           thr,
           pd: MP_THRD[thr] || q.d,
@@ -894,7 +966,13 @@ export function mpSpec(e) {
     const M = MFC[k.k] || { n: k.k };
     return `${M.n}${dn ? ' ' + dn : ''}${k.k === 'tank' ? ` ${k.vol || 12} л` : ''}${(k.k === 'tvalve' || k.k === 'tvbal') && k.servo ? ` + привод M30×1,5 ${k.volt || 230} В ${k.nc || 'NC'}` : ''}`;
   };
-  const tece = (r, q = 1) => add(`${r.name}, арт. TECE ${r.art}`, q);
+  const tece = (r, q = 1) =>
+    add(
+      MFX_KINDS.some(x => x[1] === r.type)
+        ? `${r.name}${r.brand && r.brand !== '—' ? ', ' + r.brand : ''}${mpArtOf(r) ? ', арт. ' + mpArtOf(r) : ''}`
+        : `${r.name}, арт. TECE ${r.art}`,
+      q
+    );
   const grp = new Map(),
     pipes = new Map();
   const parts = c.parts || [];

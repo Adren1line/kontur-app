@@ -1435,5 +1435,32 @@
     "plumbing",
     "catalog",
     "view3d"
+  ],
+  "822-mi1-models.test.js": [
+    "hvac",
+    "catalog"
+  ],
+  "823-mi1-models-browser.test.js": [
+    "hvac",
+    "catalog",
+    "view3d"
+  ],
+  "830-knauf-frame-models.test.js": [
+    "building",
+    "catalog"
+  ],
+  "831-knauf-frame-browser.test.js": [
+    "building",
+    "catalog"
+  ],
+  "832-collector-models.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "833-collector-models-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
   ]
 }

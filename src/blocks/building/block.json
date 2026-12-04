@@ -51,6 +51,7 @@
     "src/blocks/building/structure/steel-profiles.js",
     "src/blocks/building/structure/struct-clash.js",
     "src/blocks/building/structure/structure.js",
+    "src/blocks/building/walls/frame-parts.js",
     "src/blocks/building/walls/gkl-sheets.js",
     "src/blocks/building/walls/profiles.js",
     "src/blocks/building/walls/wall-arc.js",

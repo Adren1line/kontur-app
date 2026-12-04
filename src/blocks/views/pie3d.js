@@ -19,13 +19,18 @@ import {
   computeType,
   cornerArcs,
   gklFrame3D,
+  hangerPut,
   isFramedType,
   joinsAll,
+  liningProfPut,
+  liningTrackPut,
   mortarFill,
   nicheBands,
   nicheHoles,
   prismL,
   rectSub,
+  studPut,
+  trackPut,
   typeOf,
   wallFrame,
   wallNiches,
@@ -252,17 +257,28 @@ function wallPie3D(t) {
       if (c.step) step = c.step;
       const pn = c.prof ? c.prof.n.split(' + ')[0] : isPP ? 'Профиль ПП 60/27' : `Профиль стоечный ПС ${pr}/50`;
       tag(pn);
+      // Knauf sections (frame-parts.js: ПС on the stud pitch, ПП 60/27 for linings); the boxes are the stand-in until the models load
+      const wallSide = Math.sign(sec[sec.length - 1].y0 - y0) || 1;
       for (let x = 120; x < Lw - 40; x += step) {
+        if (
+          isPP
+            ? liningProfPut(mb, x + 30, wallSide > 0 ? y0 : y1, wallSide > 0 ? 1 : -1, 8, H, pn)
+            : studPut(mb, x, 1, y0, y1, 8, H, pn)
+        )
+          continue;
         mb.box(x, y0, 8, x + 2, y1, H, stl);
         mb.box(x, y0, 8, x + 50, y0 + 2, H, stl);
         mb.box(x, y1 - 2, 8, x + 50, y1, H, stl);
         mb.box(x + 48, y0, 8, x + 50, y0 + 8, H, stl);
         mb.box(x + 48, y1 - 8, 8, x + 50, y1, H, stl);
       }
-      tag(c.prof ? c.prof.track : isPP ? 'Профиль ПН 28/27' : `Профиль направляющий ПН ${pr}/40`);
-      mb.box(0, y0, 4, Lw, y1, 6, st2);
-      mb.box(0, y0, 4, Lw, y0 + 2, 44, st2);
-      mb.box(0, y1 - 2, 4, Lw, y1, 44, st2);
+      const trn = c.prof ? c.prof.track : isPP ? 'Профиль ПН 28/27' : `Профиль направляющий ПН ${pr}/40`;
+      tag(trn);
+      if (!(isPP ? liningTrackPut(mb, 0, Lw, (y0 + y1) / 2, 4, trn) : trackPut(mb, 0, Lw, y0, y1, 4, true, trn))) {
+        mb.box(0, y0, 4, Lw, y1, 6, st2);
+        mb.box(0, y0, 4, Lw, y0 + 2, 44, st2);
+        mb.box(0, y1 - 2, 4, Lw, y1, 44, st2);
+      }
       tag('Лента уплотнительная');
       mb.box(0, y0 + 4, 0, Lw, y1 - 4, 4, '#3a3f45');
       tag('Дюбель К 6/35');
@@ -272,7 +288,17 @@ function wallPie3D(t) {
         for (let x = 120; x < Lw; x += step)
           for (let z = 300; z < H; z += 600) {
             const yw = sec[sec.length - 1].y0;
-            mb.box(x - 10, yw, z, x + 60, y0, z + 3, '#9aa1a9');
+            const gap = Math.abs(y0 - yw) || 1;
+            // the U strap: the base on the base wall, the legs along the flanges of the profile (60 wide)
+            hangerPut(
+              mb,
+              [x + 30, yw, z],
+              [1, 0, 0],
+              [0, 0, 1],
+              [0, Math.sign(y0 - yw) || 1, 0],
+              62 / 104,
+              Math.min(1.3, Math.max(0.3, gap / 101))
+            ) || mb.box(x - 10, yw, z, x + 60, y0, z + 3, '#9aa1a9');
           }
       }
     }

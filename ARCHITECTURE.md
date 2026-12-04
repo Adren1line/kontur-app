@@ -1129,6 +1129,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.132 — модели: каталог коллектора, профили Knauf, климат, кухня, ТВ
+
+- Типы `plumbing/mfcol`, `mfvlv`, `mffil`, `mfrdc`, `mfmtr`, `mfpmp`, `mftnk`, `mffit` (`tools/gen-mfx.js`, `tools/mfx-measure.js`); тесты 832, 833.
+- `building/walls/frame-parts.js`, `core/profile.js` (`profileExtrude`: `tag`, `widen`; `modelPlace`), модели `building/profile/knauf-*`, `building/hanger/knauf-hanger-u`; тесты 830, 831.
+- `hvac/ac`, `hvac/accas`, `hvac/acpanel`, `furniture/kitchob`, `furniture/tvfix`; блок hvac зависит от catalog; тесты 822, 823.
+
 ## v59.131 — модели Grohe Rapid SL и гигиенического душа; переименование стадий
 
 - Модели `inst/grohe-rapid-sl-113`, `grohe-plaque-wc-2`, `hyg/*`; порты инсталляции из модели (эталон `villa` обновлён с согласия владельца). Тесты 870, 871.

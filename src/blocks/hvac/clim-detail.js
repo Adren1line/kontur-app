@@ -8,7 +8,7 @@
  * The stubs of all pipes stand at the ports of `clim-ports`, so what is seen is what the pipes connect to.
  */
 import { sysOf } from '../routing/index.js';
-import { ACD, acCap, acDim, acOutF } from './air-conditioners.js';
+import { ACD, acCap, acDim, acOutF, acYRange } from './air-conditioners.js';
 import { hvDim } from './air-units.js';
 import { climCtl, climPorts, fcCircuits } from './clim-ports.js';
 
@@ -117,8 +117,7 @@ function fcPiping(e, mb) {
 export function acDetail(e, mb, box, L_, z) {
   const [w, d, h] = acDim(e);
   const fc = e.fc === 'water';
-  const y0 = e.kind === 'cassette' ? -w / 2 + d / 2 : 0,
-    y1 = e.kind === 'cassette' ? w / 2 + d / 2 : d;
+  const [y0, y1] = acYRange(e);
   const zb = e.kind === 'split' ? z + 40 : z;
   const yc = (y0 + y1) / 2;
   mb.tag('Щиток управления (клеммник)');
@@ -138,8 +137,6 @@ export function acDetail(e, mb, box, L_, z) {
     mb.lod('');
   }
   if (e.kind === 'split' && e.mnt !== 'floor') {
-    mb.tag('Нижняя решётка');
-    box(-w / 2 + 30, d - 70, z + 36, w / 2 - 30, d - 36, z + 42, CL_DARK);
     mb.tag('Выход трассы (проходка в стене)');
     box(-w / 2 + 40, -6, zb + 30, -w / 2 + 130, 0, zb + 100, CL_STEEL);
   }

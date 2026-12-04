@@ -21,7 +21,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (0 из 81) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (0 из 82) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -85,12 +85,13 @@
 | `roundPath` | `src/core/mesh.js` | plumbing (5), hvac (3), building (2), electrical (2), catalog (1), furniture (1), view2d (1), view3d (1) |
 | `segQ` | `src/core/mesh.js` | plumbing (1) |
 | `angleId` | `src/core/profile.js` | plumbing (3), building (1) |
+| `modelPlace` | `src/core/profile.js` | building (1) |
 | `profileAngle` | `src/core/profile.js` | plumbing (2), building (1) |
-| `profileExtrude` | `src/core/profile.js` | plumbing (2), building (1) |
+| `profileExtrude` | `src/core/profile.js` | building (2), plumbing (2) |
 | `profileId` | `src/core/profile.js` | plumbing (3), building (1) |
 | `profileInfo` | `src/core/profile.js` | plumbing (2) |
 | `profileProps` | `src/core/profile.js` | building (1) |
-| `profileReady` | `src/core/profile.js` | plumbing (2), building (1) |
+| `profileReady` | `src/core/profile.js` | building (2), plumbing (2) |
 | `profileRowPut` | `src/core/profile.js` | building (1), plumbing (1) |
 | `profileSource` | `src/core/profile.js` | catalog (1) |
 | `profileSpecRows` | `src/core/profile.js` | plumbing (2), building (1) |
@@ -141,11 +142,11 @@
 | `src/core/geom.js` | 282 | 2D vector math and geometric predicates (points, segments, arcs, polygons) |
 | `src/core/loft.js` | 76 | Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes |
 | `src/core/mesh.js` | 596 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
-| `src/core/profile.js` | 195 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
+| `src/core/profile.js` | 213 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
 | `src/core/sanity.js` | 91 | Limits of numbers and the checks of a project's shape: coordinates and sizes are bounded (no Infinity, NaN or 1e300 gets into the document), and a project that… |
 | `src/core/solids.js` | 165 | Generic solids: prisms from polygons, slabs, rounded treads |
 
-Итого: 7 модулей, 1741 строк.
+Итого: 7 модулей, 1759 строк.
 <!-- auto:end -->
 
 ## Инварианты

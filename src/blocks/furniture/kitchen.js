@@ -1043,6 +1043,12 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
     libModelPut(mb, kmm, ['body'], (x, y, z) => xf(it.s0 + bx + x, by - 30 + y, zs + z), flip);
   }
 }
+/** Which of the manufacturer models of a kitchen (sink, mixer, hob with the hood) are loaded: part of the 3D cache key. */
+export const kitModelsReady = () => [
+  libModelReady((libModelDef('plumbing', 'ksink') || {}).id),
+  libModelReady((libModelDef('plumbing', 'kmix') || {}).id),
+  libModelReady((libModelDef('furniture', 'kitchob') || {}).id)
+];
 /** Hobs: induction, flex, gas with grates, domino, induction with a built-in hood. */
 function kitHobMesh(mb, e, it, B, xf, zs) {
   const c = e.cfg,
@@ -1054,6 +1060,19 @@ function kitHobMesh(mb, e, it, B, xf, zs) {
   const x0 = (w - hw) / 2,
     y0 = (kdep(e, it.r) - hd) / 2;
   mb.tag(`Варочная панель: ${HOB_T[t]}`);
+  if (t === 'vent') {
+    // the induction hob with the built-in hood is the model of the manufacturer (Tramontina 94754221, 770×520, the duct box under the top);
+    // narrower than the model — scaled evenly to the width of the hob; nothing is drawn until the model is loaded
+    const vr = libModelDef('furniture', 'kitchob'),
+      vm = vr ? libModel(vr.id) : null;
+    if (vm) {
+      const k = Math.min(1, hw / vr.meta.w),
+        cx = it.s0 + w / 2,
+        yb = y0 + (hd - vr.meta.d * k) / 2;
+      libModelPut(mb, vm, ['body'], (x, y, z) => xf(cx + x * k, yb + y * k, zs + 5 + z * k), kitXFlip(it.r));
+    }
+    return;
+  }
   if (t === 'domino') {
     B(x0, y0, zs, x0 + hw / 2 - 2, y0 + hd, zs + 5, BKc);
     B(x0 + hw / 2 + 2, y0, zs, x0 + hw, y0 + hd, zs + 5, BKc);
@@ -1065,25 +1084,18 @@ function kitHobMesh(mb, e, it, B, xf, zs) {
     return;
   }
   const zones =
-    t === 'vent'
+    t === 'domino'
       ? [
-          [0.2, 0.28, 90],
-          [0.2, 0.72, 90],
-          [0.8, 0.28, 90],
-          [0.8, 0.72, 90]
+          [0.25, 0.3, 80],
+          [0.25, 0.72, 80],
+          [0.75, 0.5, 110]
         ]
-      : t === 'domino'
-        ? [
-            [0.25, 0.3, 80],
-            [0.25, 0.72, 80],
-            [0.75, 0.5, 110]
-          ]
-        : [
-            [0.27, 0.3, 90],
-            [0.73, 0.3, 70],
-            [0.27, 0.72, 70],
-            [0.73, 0.72, 100]
-          ];
+      : [
+          [0.27, 0.3, 90],
+          [0.73, 0.3, 70],
+          [0.27, 0.72, 70],
+          [0.73, 0.72, 100]
+        ];
   mb.tag(t === 'gas' ? 'Конфорки и решётки' : 'Конфорки');
   mb.smooth(true);
   for (const [dx, dy, rr] of zones) {
@@ -1103,14 +1115,6 @@ function kitHobMesh(mb, e, it, B, xf, zs) {
       B(x0 + 10, y0 + hd * dy - 6, zs + 30, x0 + hw - 10, y0 + hd * dy + 6, zs + 40, '#16181b');
     for (const dx of [0.04, 0.5, 0.96])
       B(x0 + hw * dx - 6, y0 + 10, zs + 30, x0 + hw * dx + 6, y0 + hd - 10, zs + 40, '#16181b');
-  }
-  if (t === 'vent') {
-    mb.tag('Встроенная вытяжка: решётка в центре варочной');
-    B(x0 + hw / 2 - 70, y0 + 40, zs + 5, x0 + hw / 2 + 70, y0 + hd - 40, zs + 5.6, '#5d646c');
-    for (let y = y0 + 60; y < y0 + hd - 50; y += 24)
-      B(x0 + hw / 2 - 60, y, zs + 5.6, x0 + hw / 2 + 60, y + 8, zs + 6, '#2b2f35');
-    mb.tag('Встроенная вытяжка: мотор и короб (в шкафу)');
-    B(x0 + hw / 2 - 150, 120, c.legs + 40, x0 + hw / 2 + 150, kdep(e, it.r) - 120, zs - 2, '#5d646c');
   }
 }
 /** Open hoods: dome (chimney), inclined, built into the ceiling. */
@@ -1587,11 +1591,7 @@ XT.kitchen = {
   draw(e, color, o, ghost, col) {
     kitDraw(e, ghost ? C.ghost : col, o, ghost);
   },
-  k3: e => [
-    S.ceil,
-    libModelReady((libModelDef('plumbing', 'ksink') || {}).id),
-    libModelReady((libModelDef('plumbing', 'kmix') || {}).id)
-  ],
+  k3: e => [S.ceil, ...kitModelsReady()],
   build3(e) {
     const mb = MB();
     kitBuild(e, mb);

@@ -16,13 +16,14 @@ import { P, dist } from '../../core/geom.js';
 import { addEnt, eraseIds } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
+import { libModel, libModelDef, libModelPut, libModelReady } from '../catalog/index.js';
 import { placeOnWall } from '../commands/index.js';
 import { CABLE_MAXA, DEVK, FAMS, LP, climHooks, portHooks } from '../routing/index.js';
 import { cR, esc, xRows } from '../uikit/index.js';
 import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { acPorts } from './ac-lines.js';
-import { ACD, ACP, acCap, acDim, acOutF, acZ } from './air-conditioners.js';
+import { ACD, ACP, acCap, acDim, acOutF, acYRange, acZ } from './air-conditioners.js';
 import { hvDim, hvZ, powerNear, unitPower } from './air-units.js';
 
 /** Pipe system → group of the system (a pipe connects to a port of its own group). */
@@ -74,14 +75,9 @@ function acBox(e) {
   const D = acDim(e),
     z = acZ(e),
     [w, d, h] = D;
-  let y0 = 0,
-    y1 = d,
-    z0 = z;
+  const [y0, y1] = acYRange(e);
+  let z0 = z;
   if (e.kind === 'split') z0 = z + 40;
-  if (e.kind === 'cassette') {
-    y0 = -w / 2 + d / 2;
-    y1 = w / 2 + d / 2;
-  }
   const z1 = z + h;
   return { w, d, h, y0, y1, z0, z1, at: (fy, fz) => [y0 + (y1 - y0) * fy, z0 + (z1 - z0) * fz] };
 }
@@ -491,6 +487,20 @@ function climPanelMesh(e) {
     w = m.w,
     z = +e.z || 1500;
   const mb = MB();
+  const rec = e.mdl === 'w120' ? libModelDef('hvac', 'acpanel') : null,
+    pm = rec ? libModel(rec.id) : null;
+  if (e.mdl === 'w120') {
+    // the 120×120 panel is the model (Midea wall controller): the wall at y = 0, the face 20 mm into the room; the display
+    // and the button field of its decal (not carried by the baker) are drawn flat on the face, proportions from the texture of the model
+    if (pm) {
+      mb.tag(`Пульт: ${m.n}`);
+      libModelPut(mb, pm, ['body'], (x, y, zz) => [x, y, z + zz]);
+      mb.tag('Пульт: дисплей');
+      mb.box(-w * 0.47, -20.6, z - w * 0.13, w * 0.47, -20, z + w * 0.47, '#15181b');
+      mb.box(-w * 0.4, -20.9, z - w * 0.065, w * 0.39, -20.6, z + w * 0.385, '#c9cdc6');
+    }
+    return meshGroup(mb.meshes(), { edges: true });
+  }
   mb.tag('Пульт: подрозетник');
   mb.rbox(-w / 2 - 4, -8, z - w / 2 - 4, w / 2 + 4, 0, z + w / 2 + 4, 3, '#e9ebed');
   mb.tag(`Пульт: ${m.n}`);
@@ -538,5 +548,5 @@ DEVK.acrc = {
   specName: e => `${panelName(e)}, подрозетник`,
   mesh: climPanelMesh,
   draw: panelDraw,
-  k3: e => [e.mdl, e.z]
+  k3: e => [e.mdl, e.z, e.mdl === 'w120' ? libModelReady((libModelDef('hvac', 'acpanel') || {}).id) : null]
 };

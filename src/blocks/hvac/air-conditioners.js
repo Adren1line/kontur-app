@@ -13,6 +13,7 @@ import { query, queryAny } from '../../core/query.js';
 import { prism3 } from '../../core/solids.js';
 import { XT } from '../../core/xt.js';
 import { lvCur } from '../building/index.js';
+import { libModel, libModelDef, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import { defineTools, placeOnWall } from '../commands/index.js';
 import { LP, VKCOL, sysOf } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
@@ -37,6 +38,18 @@ export var ACD = {
   duct: { 2.5: [700, 450, 200], 3.5: [900, 450, 200], 5: [1000, 500, 250], 7: [1200, 550, 270] },
   cassette: { 2.5: [570, 570, 260], 3.5: [570, 570, 260], 5: [570, 570, 260], 7: [840, 840, 250] },
   out: { 2.5: [720, 270, 540], 3.5: [780, 290, 550], 5: [860, 310, 650], 7: [950, 340, 800] }
+};
+/** One-way cassette units (variants of the type «Кассетный»): key of the property `cas` → body W × D × H, mm (the sizes of the LG models). */
+var ACCAS = { 1420: [1420, 500, 252], 1100: [1100, 500, 240] };
+/** The model of the split indoor unit (the database record) or null. */
+const acSplitRec = () => libModelDef('hvac', 'ac');
+/** The model of the one-way cassette of the unit (record by the length of the casing) or null. */
+const acCasRec = e =>
+  ACCAS[e.cas] ? libModelsOf('hvac', 'accas').find(m => m.meta && m.meta.w === ACCAS[e.cas][0]) || null : null;
+/** Whether the geometry of the model of the unit (split, one-way cassette) is loaded: part of the 3D cache key. */
+const acModelReady = e => {
+  const r = e.kind === 'split' ? acSplitRec() : e.kind === 'cassette' ? acCasRec(e) : null;
+  return r ? libModelReady(r.id) : null;
 };
 export var ACP = {
   2.5: ['1/4″', '3/8″', 6.35, 9.52],
@@ -190,7 +203,17 @@ export function acMachine(e) {
   const q = m ? m.q : Math.round(((+e.cap || 3.5) * 160) / 10) * 10;
   return { q, pa: Math.max(20, m ? m.esp : 50), qmax: 0, curve: m && m.curve, setQ: +e.flow || q };
 }
-export const acDim = e => (acModel(e) ? acModel(e).dim : ACD[e.kind][acCap(e)] || ACD.split[3.5]);
+export const acDim = e =>
+  acModel(e)
+    ? acModel(e).dim
+    : e.kind === 'cassette' && ACCAS[e.cas]
+      ? ACCAS[e.cas]
+      : ACD[e.kind][acCap(e)] || ACD.split[3.5];
+/** Range of the unit along its depth [y0, y1] in the local frame: a four-way cassette is centred on its square, the others stand on y = 0. */
+export const acYRange = e => {
+  const [w, d] = acDim(e);
+  return e.kind === 'cassette' && !ACCAS[e.cas] ? [-w / 2 + d / 2, w / 2 + d / 2] : [0, d];
+};
 /**
  * Chambers of a ducted unit with round spigots (supply in front, return behind), in the local frame of the unit:
  * [{ x, y, z, dir, d, role, sys, n }]; empty when the unit keeps the built-in plenum and grille.
@@ -416,17 +439,18 @@ function acBuild(e, mb) {
   };
   if (e.kind === 'split') {
     const [w, d, h] = D;
-    mb.tag(`Внутренний блок ${cap} кВт`);
-    box(-w / 2, 0, z + 40, w / 2, d, z + h, W);
-    mb.smooth(true);
-    const a = L_(-w / 2, d - 40, z + 40),
-      b = L_(w / 2, d - 40, z + 40);
-    mb.tube(a, b, 40, W, 24);
-    mb.smooth(false);
-    mb.tag('Жалюзи');
-    box(-w / 2 + 40, d - 30, z + 8, w / 2 - 40, d - 4, z + 30, '#dfe2e6');
-    mb.tag('Дисплей');
-    box(w / 2 - 120, d, z + h - 70, w / 2 - 60, d + 1, z + h - 60, '#3b82f6');
+    // the LG model, scaled evenly by the width of the unit of this power (k = w / 998); the top of the casing stays where it was
+    const rec = acSplitRec(),
+      sm = rec ? libModel(rec.id) : null,
+      k = rec ? w / rec.meta.w : 1,
+      zt = z + h - (rec ? rec.meta.h : 0) * k;
+    if (sm) {
+      mb.tag(`Внутренний блок ${cap} кВт`);
+      libModelPut(mb, sm, ['body'], (x, y, zz) => {
+        const q = L_(x * k, y * k, 0);
+        return [q[0], q[1], zt + zz * k];
+      });
+    }
   } else if (e.kind === 'duct') {
     const [w, d, h] = D;
     mb.tag(`Канальный блок ${cap} кВт`);
@@ -488,20 +512,33 @@ function acBuild(e, mb) {
   } else {
     const [w, d, h] = D;
     const pn = cap >= 7 ? 950 : 620;
-    mb.tag(`Кассетный блок ${cap} кВт`);
-    box(-w / 2, -w / 2 + d / 2, z, w / 2, w / 2 + d / 2, z + h, '#c7ccd2');
-    mb.tag(`Декоративная панель ${pn}×${pn}`);
-    box(-pn / 2, -pn / 2 + d / 2, z - 20, pn / 2, pn / 2 + d / 2, z, W);
-    mb.tag('Выходы воздуха');
-    for (const [x0, y0, x1, y1] of [
-      [-pn / 2 + 40, -pn / 2 + d / 2 + 20, pn / 2 - 40, -pn / 2 + d / 2 + 70],
-      [-pn / 2 + 40, pn / 2 + d / 2 - 70, pn / 2 - 40, pn / 2 + d / 2 - 20],
-      [-pn / 2 + 20, -pn / 2 + d / 2 + 90, -pn / 2 + 70, pn / 2 + d / 2 - 90],
-      [pn / 2 - 70, -pn / 2 + d / 2 + 90, pn / 2 - 20, pn / 2 + d / 2 - 90]
-    ])
-      box(x0, y0, z - 21, x1, y1, z - 20, GR);
-    mb.tag('Решётка забора с фильтром');
-    box(-pn * 0.28, -pn * 0.28 + d / 2, z - 21, pn * 0.28, pn * 0.28 + d / 2, z - 20.5, '#e4e6e9');
+    const crec = acCasRec(e);
+    if (crec) {
+      // one-way cassette (LG model): the panel bottom of the model is 20 mm under the plane of the unit, as the panel of the four-way one
+      const cm = libModel(crec.id);
+      if (cm) {
+        mb.tag(`Кассетный однопоточный блок ${w}×${d}`);
+        libModelPut(mb, cm, ['body'], (x, y, zz) => {
+          const q = L_(x, d / 2 + y, 0);
+          return [q[0], q[1], z - 20 + zz];
+        });
+      }
+    } else {
+      mb.tag(`Кассетный блок ${cap} кВт`);
+      box(-w / 2, -w / 2 + d / 2, z, w / 2, w / 2 + d / 2, z + h, '#c7ccd2');
+      mb.tag(`Декоративная панель ${pn}×${pn}`);
+      box(-pn / 2, -pn / 2 + d / 2, z - 20, pn / 2, pn / 2 + d / 2, z, W);
+      mb.tag('Выходы воздуха');
+      for (const [x0, y0, x1, y1] of [
+        [-pn / 2 + 40, -pn / 2 + d / 2 + 20, pn / 2 - 40, -pn / 2 + d / 2 + 70],
+        [-pn / 2 + 40, pn / 2 + d / 2 - 70, pn / 2 - 40, pn / 2 + d / 2 - 20],
+        [-pn / 2 + 20, -pn / 2 + d / 2 + 90, -pn / 2 + 70, pn / 2 + d / 2 - 90],
+        [pn / 2 - 70, -pn / 2 + d / 2 + 90, pn / 2 - 20, pn / 2 + d / 2 - 90]
+      ])
+        box(x0, y0, z - 21, x1, y1, z - 20, GR);
+      mb.tag('Решётка забора с фильтром');
+      box(-pn * 0.28, -pn * 0.28 + d / 2, z - 21, pn * 0.28, pn * 0.28 + d / 2, z - 20.5, '#e4e6e9');
+    }
   }
   acDetail(e, mb, box, L_, z);
   // outdoor unit
@@ -775,7 +812,7 @@ XT.ac = {
     ctx.restore();
     climDrawPorts(e, ghost);
   },
-  k3: e => [S.ceil, lvCur().h],
+  k3: e => [S.ceil, lvCur().h, acModelReady(e)],
   build3(e) {
     const mb = MB();
     acBuild(e, mb);
@@ -832,6 +869,20 @@ XT.ac = {
                         ]
                       ]
                     ])
+              ]
+            : []),
+          ...(e.kind === 'cassette'
+            ? [
+                [
+                  'Кассета',
+                  'cas',
+                  's',
+                  [
+                    ['', 'четырёхпоточная (панель по мощности)'],
+                    ['1420', 'однопоточная 1420×500×252'],
+                    ['1100', 'однопоточная 1100×500×240']
+                  ]
+                ]
               ]
             : []),
           ['Мощность охлаждения', 'cap', 's', ACCAP.map(c => [c, String(c).replace('.', ',') + ' кВт'])],
@@ -1146,7 +1197,12 @@ XT.ac = {
       put(
         S_,
         'accp',
-        { name: `Декоративная панель кассетного блока ${cap >= 7 ? '950×950' : '620×620'}`, u: 'шт' },
+        {
+          name: ACCAS[e.cas]
+            ? `Декоративная панель однопоточного кассетного блока ${ACCAS[e.cas][0]}×${ACCAS[e.cas][1]}`
+            : `Декоративная панель кассетного блока ${cap >= 7 ? '950×950' : '620×620'}`,
+          u: 'шт'
+        },
         r => {
           r.q++;
           r.ids.push(e.id);
@@ -1155,21 +1211,13 @@ XT.ac = {
   }
 };
 function acPoly(e) {
-  const D = acDim(e);
-  if (e.kind === 'cassette') {
-    const w = D[0];
-    return [
-      [-w / 2, -w / 2 + D[1] / 2],
-      [w / 2, -w / 2 + D[1] / 2],
-      [w / 2, w / 2 + D[1] / 2],
-      [-w / 2, w / 2 + D[1] / 2]
-    ].map(([x, y]) => LP(e, x, y));
-  }
+  const D = acDim(e),
+    [y0, y1] = acYRange(e);
   return [
-    [-D[0] / 2, 0],
-    [D[0] / 2, 0],
-    [D[0] / 2, D[1]],
-    [-D[0] / 2, D[1]]
+    [-D[0] / 2, y0],
+    [D[0] / 2, y0],
+    [D[0] / 2, y1],
+    [-D[0] / 2, y1]
   ].map(([x, y]) => LP(e, x, y));
 }
 function acName() {

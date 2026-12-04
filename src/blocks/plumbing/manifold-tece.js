@@ -17,18 +17,23 @@ const TECE = [
   ['plumbing', 'mfball'],
   ['plumbing', 'mfair']
 ];
+/**
+ * Types of the models of the owner's archive that are items of the catalogue of the constructor (parts with their own ports, any brand): the collector blocks,
+ * the valves, the filters, the gauges and reducers, the meters, the pumps, the tanks, the fittings, the brackets.
+ */
+const MFX_TYPES = ['mfcol', 'mfvlv', 'mffil', 'mfrdc', 'mfmtr', 'mfpmp', 'mftnk', 'mffit', 'mfbrk'];
 /** Overlap of a union nut over the nipple in front of it, mm. */
 const OV = 9;
 /** Thread length of a splitter leg that the nut of the end covers, mm. */
 const THS = 5;
 /** Records of the TECE models of one type of the collector family. */
-const recs = type => libModelsOf('plumbing', type, 'TECE');
+const recs = type => (MFX_TYPES.includes(type) ? libModelsOf('plumbing', type) : libModelsOf('plumbing', type, 'TECE'));
 /** True for the supply side (hot water, heating supply). */
 const hotSys = s => s === 'gvs' || s === 'gvc' || s === 'ot';
 
 /** 3D key part of a collector node: which TECE models are loaded (the node is rebuilt when one arrives). */
 export function mfModelsKey() {
-  return TECE.flatMap(([s, t]) => recs(t).map(r => (libModelReady(r.id) ? 1 : 0))).join('');
+  return [...TECE.map(x => x[1]), ...MFX_TYPES].flatMap(t => recs(t).map(r => (libModelReady(r.id) ? 1 : 0))).join('');
 }
 /** The cabinet of the series that holds a node of this inner width (the smallest), or the largest one; null without records. */
 function mfCabPick(nodeW) {

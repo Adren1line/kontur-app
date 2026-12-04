@@ -28,7 +28,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:1437 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:1460 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:440 | hvac |
 
@@ -100,7 +100,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:634 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:636 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -149,7 +149,7 @@
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:462) | src/blocks/building/walls/walls.js:1435 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:463) | src/blocks/building/walls/walls.js:1458 | building |
 | 95 | (встроена) | src/app/migrate.js:51 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 
@@ -159,7 +159,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/plumbing/manifold-ed.js:1632 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189 |
+| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/plumbing/manifold-ed.js:1644 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189 |
 | `model:ents-changed` | src/core/history.js:391 | — |
 
 ## specSection

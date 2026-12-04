@@ -64,7 +64,9 @@ import {
   mpNew,
   mpNoArt,
   mpPorts,
-  mpRec
+  mpRec,
+  mpXLabel,
+  mpXRecs
 } from './manifold-parts.js';
 import { mfCabFit, mfTeceRecs } from './manifold-tece.js';
 import {
@@ -1040,6 +1042,16 @@ function mfeFields(pt) {
         )
       ]
     );
+  } else if (K.x) {
+    // the models of the archive have no article: a model is chosen by its id among the models of the kind
+    out.push([
+      'Модель',
+      F.sel(
+        'mid',
+        mpXRecs(K).map(r => [r.id, mpXLabel(r).slice(0, 48)]),
+        (mpRec(pt) || {}).id
+      )
+    ]);
   } else if (K.fam === 'trec' || K.fam === 'tmod') {
     const rs = mfTeceRecs(K.tece);
     out.push([

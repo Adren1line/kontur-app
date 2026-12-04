@@ -1,0 +1,49 @@
+{
+  "id": "knauf-ps-50x50",
+  "section": "building",
+  "type": "profile",
+  "brand": "Knauf",
+  "series": "ПС (CW) 50/50",
+  "art": "уточнить",
+  "name": "Профиль стоечный ПС 50/50",
+  "source": "model «Knauf №5» (owner archive, mm), material mat4 (the stud, 48.5 x 48.5 in the model), 3000 mm along X, web on Z=178.3; only the cross-section is taken",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    49,
+    1187.55,
+    178.3
+  ],
+  "materials": {
+    "mat4": {
+      "tag": "Профиль стоечный ПС 50/50 (оцинк.)"
+    }
+  },
+  "parts": [
+    {
+      "id": "section",
+      "col": "#b9c0c7",
+      "tag": "Профиль стоечный ПС 50/50 (оцинк.)",
+      "select": {
+        "mat": [
+          "mat4"
+        ]
+      },
+      "profile": {
+        "axis": "x"
+      }
+    }
+  ],
+  "meta": {
+    "kind": "ps",
+    "web": 48.5,
+    "flange": 48.5,
+    "nominal": "50/50",
+    "bar": 3000
+  },
+  "ports": []
+}

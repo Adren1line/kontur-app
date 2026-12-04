@@ -18,6 +18,7 @@ import { meshGroup } from '../../view3d/index.js';
 import { BRK } from '../build-catalog.js';
 import { opFrame, prismXZ } from '../openings/openings.js';
 import { hatchWallNiches } from '../structure/revision-hatches.js';
+import { hangerPut, studPut, trackPut } from './frame-parts.js';
 import { SH_W, chooseOff, gklSheetsState, pack1D, packSheets, sheetLen, studStock, surfPieces } from './gkl-sheets.js';
 import { arcBendPoly, arcLocal, arcOf, wArcTan } from './wall-arc.js';
 import {
@@ -1097,8 +1098,11 @@ export function gklFrame3D(w, exp = 0) {
         }
         continue;
       }
-      mb.tag(st.kind === 'join' ? `Стойки примыкания ${G.studName}` : `Стойки ${G.studName}`);
-      profC(mb, st.x, st.dir, y0, y1, st.z0, st.z1, st.kind === 'join' ? '#c6ccd3' : steel);
+      const stTag = st.kind === 'join' ? `Стойки примыкания ${G.studName}` : `Стойки ${G.studName}`;
+      mb.tag(stTag);
+      // the section of the Knauf stud (model); the box C-section is the stand-in while the model is not loaded
+      studPut(mb, st.x, st.dir, y0, y1, st.z0, st.z1, stTag) ||
+        profC(mb, st.x, st.dir, y0, y1, st.z0, st.z1, st.kind === 'join' ? '#c6ccd3' : steel);
       if (st.kind === 'door' && st.rf === 'wood') {
         mb.tag(`Брус усиления проёма ${G.brusSec}`);
         const bw = G.t.drw || 40;
@@ -1107,19 +1111,23 @@ export function gklFrame3D(w, exp = 0) {
       }
       if (st.kind === 'door' && st.rf === 'ps2') {
         mb.tag(`Стойки ${G.studName}`);
-        profC(mb, st.x + st.dir * 50, -st.dir, y0 + PTH, y1 - PTH, st.z0, st.z1, steel);
+        studPut(mb, st.x + st.dir * 48.5, -st.dir, y0, y1, st.z0, st.z1, `Стойки ${G.studName}`, 2) ||
+          profC(mb, st.x + st.dir * 50, -st.dir, y0 + PTH, y1 - PTH, st.z0, st.z1, steel);
       }
     }
-  mb.tag(`Направляющие ${G.trackName}`);
+  const trTag = `Направляющие ${G.trackName}`;
+  mb.tag(trTag);
   for (const tr of G.tracks)
     for (const c of dy) {
       const y0 = c.y0 + 0.5,
         y1 = c.y1 - 0.5;
-      if (tr.kind === 'top') profU(mb, tr.x0, tr.x1, y0, y1, tr.z, false, steel2);
-      else if (tr.kind === 'bot') profU(mb, tr.x0, tr.x1, y0, y1, tr.z, true, steel2);
-      else {
-        profU(mb, tr.x0 - 150, tr.x1 + 150, y0, y1, tr.z, tr.z < 1 ? true : true, steel2);
-      }
+      if (tr.kind === 'top')
+        trackPut(mb, tr.x0, tr.x1, y0, y1, tr.z, false, trTag) || profU(mb, tr.x0, tr.x1, y0, y1, tr.z, false, steel2);
+      else if (tr.kind === 'bot')
+        trackPut(mb, tr.x0, tr.x1, y0, y1, tr.z, true, trTag) || profU(mb, tr.x0, tr.x1, y0, y1, tr.z, true, steel2);
+      else
+        trackPut(mb, tr.x0 - 150, tr.x1 + 150, y0, y1, tr.z, true, trTag) ||
+          profU(mb, tr.x0 - 150, tr.x1 + 150, y0, y1, tr.z, true, steel2);
     }
   if (G.brackets.length) {
     for (const b of G.brackets) {
@@ -1130,10 +1138,25 @@ export function gklFrame3D(w, exp = 0) {
         wallY = b.yb,
         sg = Math.sign(b.yb - b.ya) || -1;
       const col = b.kind === 'vibro' ? '#3a3f45' : '#c3c9d0';
-      // plate on the base wall + legs to the stud (one leg for the L-shaped director)
-      mb.box(b.x - 32, wallY - (sg > 0 ? 2 : 0), b.z - 60, b.x + 32, wallY + (sg < 0 ? 2 : 0), b.z + 60, col);
-      mb.box(b.x - 30, y0, b.z - 55, b.x - 28.5, y1, b.z + 55, col);
-      if (b.kind !== 'director') mb.box(b.x + 28.5, y0, b.z - 55, b.x + 30, y1, b.z + 55, col);
+      // the direct hanger is the model (U strap, legs on both sides of the stud); the other kinds: plate on the base wall + legs to the stud
+      // (one leg for the L-shaped director)
+      const gap = y1 - y0;
+      const model =
+        K === BRK.direct &&
+        hangerPut(
+          mb,
+          [b.x, wallY, b.z],
+          [1, 0, 0],
+          [0, 0, 1],
+          [0, -sg, 0],
+          59 / 104,
+          Math.min(1.3, Math.max(0.3, gap / 101))
+        );
+      if (!model) {
+        mb.box(b.x - 32, wallY - (sg > 0 ? 2 : 0), b.z - 60, b.x + 32, wallY + (sg < 0 ? 2 : 0), b.z + 60, col);
+        mb.box(b.x - 30, y0, b.z - 55, b.x - 28.5, y1, b.z + 55, col);
+        if (b.kind !== 'director') mb.box(b.x + 28.5, y0, b.z - 55, b.x + 30, y1, b.z + 55, col);
+      }
       mb.tag('Анкер кронштейна');
       mb.cyl(b.x, wallY, b.z + 30, b.z + 32, 4, '#5d646c', 8);
     }

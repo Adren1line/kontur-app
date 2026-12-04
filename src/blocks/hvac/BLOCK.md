@@ -34,7 +34,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/hvac/index.js` (52 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (133 из 185) используются только внутри блока.
+Точка входа блока — `src/blocks/hvac/index.js` (52 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (134 из 186) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -93,13 +93,14 @@
 
 ## Зависимости
 
-Слой: 3b. Объявлено в `depends`: kernel, geometry, model, uikit, commands, view2d, view3d, routing, building, spec, checks. Колонка «Импортов» — модулей блока / имён.
+Слой: 3b. Объявлено в `depends`: kernel, geometry, model, uikit, commands, view2d, view3d, routing, building, catalog, spec, checks. Колонка «Импортов» — модулей блока / имён.
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 17 / 86 | ок |
 | kernel | 0 | 6 / 21 | ок |
 | model | 1 | 17 / 100 | ок |
+| catalog | 2 | 2 / 9 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 9 / 17 | ок |
 | routing | 2 | 16 / 68 | ок |
@@ -138,14 +139,14 @@
 |---|---|---|
 | `src/blocks/hvac/ac-lines.js` | 694 | Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can… |
 | `src/blocks/hvac/air-calc.js` | 1260 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
-| `src/blocks/hvac/air-conditioners.js` | 1267 | Air conditioners: split, ducted, cassette; routes, grilles, checks |
+| `src/blocks/hvac/air-conditioners.js` | 1315 | Air conditioners: split, ducted, cassette; routes, grilles, checks |
 | `src/blocks/hvac/air-flow.js` | 245 | Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an… |
 | `src/blocks/hvac/air-panel.js` | 346 | Window «Расчёт климата»: air exchange by rooms, cooling loads and air conditioners, duct networks (flows, sections, pressure, dampers), noise, collisions, quan… |
 | `src/blocks/hvac/air-room.js` | 937 | Air of a room (type 'acalc', a calculation zone over a room, like the lighting calculation): - what the room needs by the norms: air exchange (supply / extract… |
 | `src/blocks/hvac/air-units.js` | 2715 | Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery air handling unit: body, four spigots (outdoor air, exhaust, supply, extract) with… |
 | `src/blocks/hvac/checks-hvac.js` | 78 | Checks of the hvac block (docs/validation.js runs them): clashes of the ducts with the structure, air exchange and the climate design (avIssues), air condition… |
-| `src/blocks/hvac/clim-detail.js` | 265 | Details of the 3D models of the climate machines (to the catalogue sizes, few polygons; small parts are drawn only near the camera, `mb.lod('n')`): an air cond… |
-| `src/blocks/hvac/clim-ports.js` | 542 | Connection points of the climate machines and their control: ports (water supply / return of a fan coil — heating T1/T2 and cooling T11/T21, freon liquid / gas… |
+| `src/blocks/hvac/clim-detail.js` | 262 | Details of the 3D models of the climate machines (to the catalogue sizes, few polygons; small parts are drawn only near the camera, `mb.lod('n')`): an air cond… |
+| `src/blocks/hvac/clim-ports.js` | 552 | Connection points of the climate machines and their control: ports (water supply / return of a fan coil — heating T1/T2 and cooling T11/T21, freon liquid / gas… |
 | `src/blocks/hvac/dist-box.js` | 289 | Distribution box (распределительный короб): a rectangular sheet-metal box with one inlet and any number of outlets, each round (Ø) or rectangular (W×H), on any… |
 | `src/blocks/hvac/duct-fittings.js` | 489 | Real duct fittings: every material has its catalogue of elbows, and a turn of a duct is made only of them (like the sewer pipes): the duct command snaps the ne… |
 | `src/blocks/hvac/duct-joints.js` | 260 | Joints of a flexible duct (and the saddle of a rigid tap) with what it is joined to, so that nothing is left open: the hose slips over a spigot with an overlap… |
@@ -161,7 +162,7 @@
 | `src/blocks/hvac/vent-shafts.js` | 870 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 24 модулей, 13017 строк.
+Итого: 24 модулей, 13072 строк.
 <!-- auto:end -->
 
 ## Инварианты

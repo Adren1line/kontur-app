@@ -59,8 +59,11 @@ export function profileProps(id) {
  * Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s;
  * the bar runs from s0 to s1; both ends are closed with the cap of the model. Returns false while the model is not loaded
  * (the caller draws the procedural stand-in and the load is started) — true when the profile is built.
+ * opt.tag — name of the part instead of the one in the model (the parts list, e.g. «Стойки ПС 75/50»); opt.widen — mm added to the
+ * width of the section across (x): the two halves of the section move apart by half of it each, the shape of the edges (flanges,
+ * grooves) stays — the same profile family at another web width (ПС 50 → 75 / 100, ПН 50/40 → 75/40).
  */
-export function profileExtrude(mb, id, map, s0, s1) {
+export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
   const m = id && SRC.model(id);
   const pr = m && m.profile;
   if (!pr) return false;
@@ -79,9 +82,13 @@ export function profileExtrude(mb, id, map, s0, s1) {
     (eu[0] * ev[1] - eu[1] * ev[0]) * es[2];
   const flip = trip < 0 !== s1 < s0; // a mirrored map or a reversed run turns the faces inside out
   const T = (a, b, c) => (flip ? mb.tri3(ch.col, a, c, b, ch.op) : mb.tri3(ch.col, a, b, c, ch.op));
-  const uv = i => [ch.v[i * 3 + iu], ch.v[i * 3 + iv]];
+  const wd = (+opt.widen || 0) / 2;
+  const uv = i => {
+    const a = ch.v[i * 3 + iu];
+    return [wd ? a + (a > 0 ? wd : -wd) : a, ch.v[i * 3 + iv]];
+  };
   mb.smooth(true);
-  mb.tag(ch.tag);
+  mb.tag(opt.tag || ch.tag);
   for (const L of pr.loops)
     for (let k = 0; k < L.length; k++) {
       const a = uv(L[k]),
@@ -140,6 +147,17 @@ export function profileAngle(mb, id, P, ey, ez) {
   SRC.put(mb, m, Object.keys(m.parts), (x, y, z) =>
     [0, 1, 2].map(k => P[k] + (x - c.c[0]) * ex[k] + (y - c.c[1]) * ey[k] + (z - c.c[2]) * ez[k])
   );
+  return true;
+}
+/**
+ * Puts a whole model (all its parts) of the library into a mesh builder: map(x, y, z) places a point of the model (axes of the model
+ * after its origin), flip reverses the winding (a mirroring map). For a fitting that is drawn by the building blocks (the direct
+ * hanger of a frame). Returns false while the model is not loaded (the load starts).
+ */
+export function modelPlace(mb, id, map, flip = false) {
+  const m = id && SRC.model(id);
+  if (!m) return false;
+  SRC.put(mb, m, Object.keys(m.parts), map, flip);
   return true;
 }
 /** Cutting plan: the pieces (mm) go into stock bars of the given length (first fit decreasing, 3 mm per cut); pieces longer than a bar are split. Returns [[lengths of a bar]]. */

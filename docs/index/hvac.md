@@ -107,41 +107,45 @@ Aerodynamic formulas of the duct networks: section area, equivalent diameter, ve
 | `afParallel` | 181 | — | Resistance of branches in parallel: 1 / (Σ 1/√k)² |
 | `afBalance` | 196 | в | Balancing of a tree of pieces without dampers: the flow splits at every node ∝ 1/√k of the branches (equal pressure at the node), the machi… |
 
-### src/blocks/hvac/air-conditioners.js (1267 строк)
+### src/blocks/hvac/air-conditioners.js (1315 строк)
 
 Air conditioners: split, ducted, cassette; routes, grilles, checks
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ACK` | 29 | в | кондиционеры: настенный сплит, канальный (с камерой статического давления, щелевыми решётками, возвратом с фильтром, помпой), кассетный; на… |
-| `ACD` | 35 | в |  |
-| `ACP` | 41 | в |  |
-| `acModel` | 181 | — |  |
-| `acCap` | 182 | в |  |
-| `acMachine` | 188 | в | Characteristic of a ducted unit: { q, pa, qmax, curve, setQ } — flow and external static pressure of the model (at least 20 Pa: a unit with… |
-| `acDim` | 193 | э | (views 1) |
-| `acCams` | 206 | — | The unit was set up with chambers (their count, Ø or depth is in the project): it keeps them; a new unit has none |
-| `acSup` | 208 | — | The spigot of a side: the flange of the unit as the model has it (rect) unless chambers were chosen or set up |
-| `acRet` | 209 | — |  |
-| `acSysOf` | 211 | — | The system of a side of the unit: its own, else the project's system of that kind (made when the project has none) |
-| `acCH` | 226 | — | Depth of the chamber of a side |
-| `acFlange` | 228 | — | Size of the rectangular flange of a side, mm [W, H]: set in the project, else the model's catalogue figure, else by the body |
-| `acSpigotsL` | 236 | в |  |
-| `acSpigots` | 277 | э | (shell 1) |
-| `acLabel` | 293 | — | `short` is the drawing form: the mark and the figures; the catalogue model stays in the properties |
-| `acZ` | 305 | э | (views 1) |
-| `acRoute` | 313 | — | route: indoor exit → user points → outdoor unit, all at the route height |
-| `acLen` | 325 | — |  |
-| `acOutF` | 331 | в |  |
-| `acHasLine` | 342 | — | Separate freon / drain lines drawn for this unit (blocks/hvac/ac-lines) replace the built-in line set |
-| `acChambers` | 344 | — | Supply and return chambers with spigots or flanges, a flow arrow on the body |
-| `acBuild` | 402 | — |  |
-| `acChecks` | 572 | в |  |
-| `XT.ac` | 619 | — |  |
-| `acPoly` | 1157 | — |  |
-| `acName` | 1175 | — |  |
-| `mkAC` | 1181 | — |  |
-| `defineTools: ac` | 1261 | — | Кондиционер |
+| `ACK` | 30 | в | кондиционеры: настенный сплит, канальный (с камерой статического давления, щелевыми решётками, возвратом с фильтром, помпой), кассетный; на… |
+| `ACD` | 36 | в |  |
+| `acSplitRec` | 45 | — | The model of the split indoor unit (the database record) or null |
+| `acCasRec` | 47 | — | The model of the one-way cassette of the unit (record by the length of the casing) or null |
+| `acModelReady` | 50 | — | Whether the geometry of the model of the unit (split, one-way cassette) is loaded: part of the 3D cache key |
+| `ACP` | 54 | в |  |
+| `acModel` | 194 | — |  |
+| `acCap` | 195 | в |  |
+| `acMachine` | 201 | в | Characteristic of a ducted unit: { q, pa, qmax, curve, setQ } — flow and external static pressure of the model (at least 20 Pa: a unit with… |
+| `acDim` | 206 | э | (views 1) |
+| `acYRange` | 213 | в | Range of the unit along its depth [y0, y1] in the local frame: a four-way cassette is centred on its square, the others stand on y = 0. |
+| `acCams` | 229 | — | The unit was set up with chambers (their count, Ø or depth is in the project): it keeps them; a new unit has none |
+| `acSup` | 231 | — | The spigot of a side: the flange of the unit as the model has it (rect) unless chambers were chosen or set up |
+| `acRet` | 232 | — |  |
+| `acSysOf` | 234 | — | The system of a side of the unit: its own, else the project's system of that kind (made when the project has none) |
+| `acCH` | 249 | — | Depth of the chamber of a side |
+| `acFlange` | 251 | — | Size of the rectangular flange of a side, mm [W, H]: set in the project, else the model's catalogue figure, else by the body |
+| `acSpigotsL` | 259 | в |  |
+| `acSpigots` | 300 | э | (shell 1) |
+| `acLabel` | 316 | — | `short` is the drawing form: the mark and the figures; the catalogue model stays in the properties |
+| `acZ` | 328 | э | (views 1) |
+| `acRoute` | 336 | — | route: indoor exit → user points → outdoor unit, all at the route height |
+| `acLen` | 348 | — |  |
+| `acOutF` | 354 | в |  |
+| `acHasLine` | 365 | — | Separate freon / drain lines drawn for this unit (blocks/hvac/ac-lines) replace the built-in line set |
+| `acChambers` | 367 | — | Supply and return chambers with spigots or flanges, a flow arrow on the body |
+| `acBuild` | 425 | — |  |
+| `acChecks` | 609 | в |  |
+| `XT.ac` | 656 | — |  |
+| `acPoly` | 1213 | — |  |
+| `acName` | 1223 | — |  |
+| `mkAC` | 1229 | — |  |
+| `defineTools: ac` | 1309 | — | Кондиционер |
 
 ### src/blocks/hvac/air-panel.js (346 строк)
 
@@ -312,7 +316,7 @@ Checks of the hvac block (docs/validation.js runs them): clashes of the ducts wi
 | `checkRule('air-conditioners')` | 25 | — | порядок 94 |
 | `checkRule('hvu-ducts')` | 32 | — | порядок 96 |
 
-### src/blocks/hvac/clim-detail.js (265 строк)
+### src/blocks/hvac/clim-detail.js (262 строк)
 
 Details of the 3D models of the climate machines (to the catalogue sizes, few polygons; small parts are drawn only near the camera, `mb.lod('n')`): an air cond…
 
@@ -323,43 +327,43 @@ Details of the 3D models of the climate machines (to the catalogue sizes, few po
 | `stubs` | 36 | — | Stubs of the pipes at the ports of a machine (a short pipe with a nut): the indoor ones, or with `outer` the service valves of the outdoor… |
 | `fcPiping` | 64 | — | Piping of a fan coil: for every circuit — ball valve, strainer on the supply, balancing valve and the 3-way valve with the actuator on the… |
 | `acDetail` | 117 | в | Details of an indoor machine (air conditioner or fan coil) in the local frame helpers of acBuild: `box(x0,y0,z0,x1,y1,z1,col)`, `L_(x,y,z)` |
-| `acOutDetail` | 178 | в | Details of the outdoor unit: grille wires, service valves with caps, the terminal cover |
-| `ahuDetail` | 200 | в | Details of an air handling unit in its local frame (x along the length, the service side at y = −W/2): panels, handles, locks, hinges, mark… |
+| `acOutDetail` | 175 | в | Details of the outdoor unit: grille wires, service valves with caps, the terminal cover |
+| `ahuDetail` | 197 | в | Details of an air handling unit in its local frame (x along the length, the service side at y = −W/2): panels, handles, locks, hinges, mark… |
 
-### src/blocks/hvac/clim-ports.js (542 строк)
+### src/blocks/hvac/clim-ports.js (552 строк)
 
 Connection points of the climate machines and their control: ports (water supply / return of a fan coil — heating T1/T2 and cooling T11/T21, freon liquid / gas…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `climCtl` | 51 | в | Flags of the control of a machine: { wired, ir, wifi, bms, model } (empty object — nothing chosen) |
-| `isFc` | 53 | — | Whether the air conditioner entity is a fan coil (water) |
-| `fcCircuits` | 55 | в | Number of water circuits of a fan coil: 4-pipe — heating and cooling, otherwise one |
-| `fcD` | 58 | — | Nominal pipe Ø of the water connections of a fan coil by its cooling power |
-| `climSupply` | 60 | — | Breaker and cable of a unit by its power: { A, brk: 'C10', cab: 'ВВГнг(А)-LS 3×1,5' } (breaker ≥ 1,25 × current, cable holds the breaker) |
-| `acBox` | 73 | — | Box of an indoor machine in its local frame with a helper to take the point at fractions along y and z |
-| `dirW` | 89 | — | World direction of a local direction (dx, dy) of a unit, with the vertical part dz |
-| `mkPort` | 95 | — | One port: kind, system of pipe, Ø, point, height, direction, label |
-| `fcPorts` | 114 | — | Water, drain, power and control ports of a fan coil, in the world |
-| `acIndoorPorts` | 165 | — | Freon, drain, inter-unit cable, power and control ports of an indoor air conditioner and the valves of the outdoor unit |
-| `ahuPorts` | 232 | — | Power, control, sensor and condensate ports of an air handling unit (service side of the body) |
-| `climPorts` | 262 | в | The ports of a climate machine (a fan coil, an air conditioner with its outdoor unit, an air handling unit): [{ k, n, s, d, p, z, dir, req,… |
-| `pipeAt` | 272 | — | Whether a point is at an end of a pipe of the group: returns { pipe } for an exact system, { wrong } for a pipe of another system of the sa… |
-| `aclAt` | 285 | — | Whether a line (freon, drain) of the air conditioner `acl` type ends at the port |
-| `climPanelOf` | 293 | — | The wired panel of a machine (a device of kind acrc), or undefined |
-| `climPortStatus` | 298 | — | Status of every port: [{ port, ok, why }] — ok where something is connected (a pipe of its system, a line of the machine, a built-in line s… |
-| `allClimPorts` | 326 | — | Ports of every visible climate machine for the routing block (snaps, pipe command) |
-| `climDrawPorts` | 336 | в | Marks of the ports on the plan: a dot of the colour of the port (red ring where a required one is not connected) and the label when close |
-| `wifiLevel` | 359 | — | Wi-Fi level at the machine for the phone module: { v } or null when the network block is not asked |
-| `climChecks` | 365 | в | Checks of the ports and of the control of a machine: [[level, text]] — not connected water / drain / freon / control ports and the Wi-Fi co… |
-| `climCtlSummary` | 385 | в | Short text of the chosen ways of control for the head of the group |
-| `climCtlRows` | 391 | в | Rows of the «Управление» group: wired panel, IR remote, phone, BMS, the model of the panel, the state of the panel and the cable |
-| `climCtlCable` | 415 | — | Length of the control cable between the machine and its wired panel, m (with 15 % and 1 m for the ends) |
-| `climSync` | 421 | в | After the «Управление» flags changed: puts the wired panel on the nearest wall (a device `acrc` bound to the machine) or removes it; return… |
-| `climSpec` | 450 | в | Rows of the climate machine's specification that come from its ports and control (the piping of a fan coil, breaker and cable, remotes, mod… |
-| `panelName` | 487 | — | Name of a wired panel by its model |
-| `climPanelMesh` | 489 | — | 3D model of the wired panel in the local frame of a wall device (the wall at y = 0, the face towards −y) |
-| `panelDraw` | 516 | — | Plan symbol of the wired panel: a small square with «ПУ» |
+| `climCtl` | 52 | в | Flags of the control of a machine: { wired, ir, wifi, bms, model } (empty object — nothing chosen) |
+| `isFc` | 54 | — | Whether the air conditioner entity is a fan coil (water) |
+| `fcCircuits` | 56 | в | Number of water circuits of a fan coil: 4-pipe — heating and cooling, otherwise one |
+| `fcD` | 59 | — | Nominal pipe Ø of the water connections of a fan coil by its cooling power |
+| `climSupply` | 61 | — | Breaker and cable of a unit by its power: { A, brk: 'C10', cab: 'ВВГнг(А)-LS 3×1,5' } (breaker ≥ 1,25 × current, cable holds the breaker) |
+| `acBox` | 74 | — | Box of an indoor machine in its local frame with a helper to take the point at fractions along y and z |
+| `dirW` | 85 | — | World direction of a local direction (dx, dy) of a unit, with the vertical part dz |
+| `mkPort` | 91 | — | One port: kind, system of pipe, Ø, point, height, direction, label |
+| `fcPorts` | 110 | — | Water, drain, power and control ports of a fan coil, in the world |
+| `acIndoorPorts` | 161 | — | Freon, drain, inter-unit cable, power and control ports of an indoor air conditioner and the valves of the outdoor unit |
+| `ahuPorts` | 228 | — | Power, control, sensor and condensate ports of an air handling unit (service side of the body) |
+| `climPorts` | 258 | в | The ports of a climate machine (a fan coil, an air conditioner with its outdoor unit, an air handling unit): [{ k, n, s, d, p, z, dir, req,… |
+| `pipeAt` | 268 | — | Whether a point is at an end of a pipe of the group: returns { pipe } for an exact system, { wrong } for a pipe of another system of the sa… |
+| `aclAt` | 281 | — | Whether a line (freon, drain) of the air conditioner `acl` type ends at the port |
+| `climPanelOf` | 289 | — | The wired panel of a machine (a device of kind acrc), or undefined |
+| `climPortStatus` | 294 | — | Status of every port: [{ port, ok, why }] — ok where something is connected (a pipe of its system, a line of the machine, a built-in line s… |
+| `allClimPorts` | 322 | — | Ports of every visible climate machine for the routing block (snaps, pipe command) |
+| `climDrawPorts` | 332 | в | Marks of the ports on the plan: a dot of the colour of the port (red ring where a required one is not connected) and the label when close |
+| `wifiLevel` | 355 | — | Wi-Fi level at the machine for the phone module: { v } or null when the network block is not asked |
+| `climChecks` | 361 | в | Checks of the ports and of the control of a machine: [[level, text]] — not connected water / drain / freon / control ports and the Wi-Fi co… |
+| `climCtlSummary` | 381 | в | Short text of the chosen ways of control for the head of the group |
+| `climCtlRows` | 387 | в | Rows of the «Управление» group: wired panel, IR remote, phone, BMS, the model of the panel, the state of the panel and the cable |
+| `climCtlCable` | 411 | — | Length of the control cable between the machine and its wired panel, m (with 15 % and 1 m for the ends) |
+| `climSync` | 417 | в | After the «Управление» flags changed: puts the wired panel on the nearest wall (a device `acrc` bound to the machine) or removes it; return… |
+| `climSpec` | 446 | в | Rows of the climate machine's specification that come from its ports and control (the piping of a fan coil, breaker and cable, remotes, mod… |
+| `panelName` | 483 | — | Name of a wired panel by its model |
+| `climPanelMesh` | 485 | — | 3D model of the wired panel in the local frame of a wall device (the wall at y = 0, the face towards −y) |
+| `panelDraw` | 526 | — | Plan symbol of the wired panel: a small square with «ПУ» |
 
 ### src/blocks/hvac/dist-box.js (289 строк)
 

@@ -12,6 +12,7 @@
     "view3d",
     "routing",
     "building",
+    "catalog",
     "spec",
     "checks"
   ],

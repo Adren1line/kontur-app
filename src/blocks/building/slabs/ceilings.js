@@ -41,6 +41,7 @@ import { DEVK } from '../../routing/index.js';
 import { cR, xGroups } from '../../uikit/index.js';
 import { hexA, pathPoly, w2s } from '../../view2d/index.js';
 import { V3, edgeMat, groupAddMesh, matFor, meshGroup } from '../../view3d/index.js';
+import { ceilProfPut, ceilTrackPut, hangerPut } from '../walls/frame-parts.js';
 import { SH_T, SH_W } from '../walls/gkl-sheets.js';
 import { SHEETS } from '../walls/wall-types.js';
 import { prismL } from '../walls/walls.js';
@@ -334,7 +335,9 @@ export function ceilLayout(e) {
     const k = Math.max(1, Math.ceil(f.len / 600));
     for (let i = 0; i <= k; i++) {
       const t = 40 + ((f.len - 80) * i) / k;
-      r.hang.push(add(f.ra, mul(nrm(sub(f.rb, f.ra)), t)));
+      const q = add(f.ra, mul(nrm(sub(f.rb, f.ra)), t));
+      q.d = nrm(sub(f.rb, f.ra)); // the direction of the track the hanger sits on
+      r.hang.push(q);
       r.hangTrack++;
     }
   }
@@ -484,14 +487,34 @@ function buildCeilParts3(e) {
       );
       if (q.length >= 3) prismL(mb, q, z, z + th, scol);
     }
+    // the profiles and the hangers are the sections / the model of Knauf (frame-parts.js); the boxes are the stand-in until they load
     mb.tag('ПП 60/27 несущий');
-    for (const [a, b] of r.bear) mb.box(a.x - 30, a.y, z + th, a.x + 30, b.y, z + th + 27, '#b9c0c8');
+    for (const [a, b] of r.bear)
+      ceilProfPut(mb, a.x, a.y, a.x, b.y, z + th, 'ПП 60/27 несущий') ||
+        mb.box(a.x - 30, a.y, z + th, a.x + 30, b.y, z + th + 27, '#b9c0c8');
     mb.tag('ПП 60/27 основной');
     const zb = e.sys === 'П112' ? z + th + 27 : z + th;
-    for (const [a, b] of r.base) mb.box(a.x, a.y - 30, zb, b.x, a.y + 30, zb + 27, '#a7afb8');
+    for (const [a, b] of r.base)
+      ceilProfPut(mb, a.x, a.y, b.x, a.y, zb, 'ПП 60/27 основной') ||
+        mb.box(a.x, a.y - 30, zb, b.x, a.y + 30, zb + 27, '#a7afb8');
     mb.tag('Подвесы');
     const ztop = z + (e.gap || 100);
-    for (const h of r.hang) mb.box(h.x - 15, h.y - 15, zb + 27, h.x + 15, h.y + 15, ztop, '#6f7883');
+    for (const h of r.hang) {
+      // U hanger: the base on the slab, the legs down along the flanges of the profile; a rod when the gap is longer than the legs
+      const d = h.d || P(1, 0),
+        w = h.d ? 30 : 62,
+        len = Math.max(1, ztop - zb),
+        ky = Math.min(1, len / 101);
+      if (hangerPut(mb, [h.x, h.y, ztop], [-d.y, d.x, 0], [d.x, d.y, 0], [0, 0, -1], w / 104, ky)) {
+        if (len > 101 + 1) {
+          mb.tag('Тяга подвеса');
+          mb.tube([h.x, h.y, zb + 27], [h.x, h.y, ztop - 101], 2, '#9aa1a9', 8);
+        }
+      } else {
+        mb.tag('Подвесы');
+        mb.box(h.x - 15, h.y - 15, zb + 27, h.x + 15, h.y + 15, ztop, '#6f7883');
+      }
+    }
     mb.tag('ПН 28/27 по периметру');
     for (const pts of [r.poly, ...r.holes])
       for (let i = 0; i < pts.length; i++) {
@@ -506,7 +529,7 @@ function buildCeilParts3(e) {
         };
         const m2 = MB(xf2);
         m2.tag('ПН 28/27 по периметру');
-        m2.box(0, 0, z + th, L, 28, z + th + 27, '#8f98a2');
+        ceilTrackPut(m2, L, z + th, 'ПН 28/27 по периметру') || m2.box(0, 0, z + th, L, 28, z + th + 27, '#8f98a2');
         m2.meshes().forEach(m => {
           mb.tag(m.tag);
           mb.raw(m.color, m.op, m.pos);

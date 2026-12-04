@@ -1,0 +1,17 @@
+{
+  "id": "knauf-hanger-u",
+  "section": "building",
+  "type": "hanger",
+  "brand": "Knauf",
+  "series": "Подвес прямой",
+  "art": "уточнить",
+  "name": "Подвес прямой П-образный перфорированный",
+  "source": "model «Knauf №2» (owner archive, mm): the U-shaped hanger (base 106 x 30 x 1, legs 101 high, 104 between the legs; the flat blank 304 x 30 x 1 lying beside it is not taken); simplified to 2000 faces by tools/mesh-simplify.js, holes of the perforation kept",
+  "units": "mm",
+  "axes": ["x", "y", "z"],
+  "origin": [53.2, 153.2, 178.3],
+  "materials": { "mat1": { "tag": "Подвес прямой П-образный" } },
+  "parts": [{ "id": "hanger", "col": "#c3c9d0", "tag": "Подвес прямой П-образный" }],
+  "meta": { "base": 106, "inner": 104, "w": 30, "h": 101, "t": 1, "blank": 304 },
+  "ports": []
+}

@@ -443,21 +443,21 @@ Node views: wall build-up at large scale
 | `defineTools: elev` | 123 | — | Развёртка стены |
 | `nodeState` | 130 | э | Mutable state of this module that other modules read or change (view2d 1) |
 
-### src/blocks/views/pie3d.js (537 строк)
+### src/blocks/views/pie3d.js (563 строк)
 
 Wall "pie" in 3D and layered walls for views
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `make3View` | 50 | в | A small orbit 3D view in `host` (wall pie, section box) on its own renderer taken from the GL pool: when the host is hidden for long the co… |
-| `partsList` | 146 | в |  |
-| `explodeGroup` | 161 | — |  |
-| `wallPie3D` | 180 | — |  |
-| `renderPie3D` | 302 | э | (shell 1) |
-| `pieVis` | 339 | — |  |
-| `wallLayers3D` | 376 | в |  |
-| `partsOf` | 492 | в |  |
-| `clipKeep` | 518 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
+| `make3View` | 55 | в | A small orbit 3D view in `host` (wall pie, section box) on its own renderer taken from the GL pool: when the host is hidden for long the co… |
+| `partsList` | 151 | в |  |
+| `explodeGroup` | 166 | — |  |
+| `wallPie3D` | 185 | — |  |
+| `renderPie3D` | 328 | э | (shell 1) |
+| `pieVis` | 365 | — |  |
+| `wallLayers3D` | 402 | в |  |
+| `partsOf` | 518 | в |  |
+| `clipKeep` | 544 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
 
 ### src/blocks/views/view3-entities.js (367 строк)
 
