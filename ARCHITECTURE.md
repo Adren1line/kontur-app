@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.135 — держатели труб PPR и PEX
+
+- `plumbing/pipe-holders.js`: `PPR_CLIP`, `PEX_HOLD`, `holderKind`, `holderPitch`, `pipeHolders`, `holderRows`, `drawHolders`; `pipe-bundles.js`: шаг ряда через `holderPitch`, поля `nb`, `k`, `mate` у модулей. Эталон `villa` обновлён (строки клипс). Тесты 836, 837.
+
 ## v59.134 — переход PPR четырьмя угольниками 45°
 
 - `plumbing/crossings.js`: переход `e45` для сварных труб (`top`, `room`), четыре угла в `addCrossoverHumps`; `plumbing/pipe-fit.js`: `pprElbow45Legs`, `pprCrossJobs`, учёт в `fitPlan` и `fitKey`. Тесты 834, 835.

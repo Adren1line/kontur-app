@@ -9,10 +9,10 @@ export { mfMigrate, mpApplyTemplate, mpConnect, mpDo, mpInsertAt, mpMove, mpRota
 export { mpCatalog, mpCatalogCards, mpNew, mpPorts } from './manifold-parts.js';
 export { MFC, initManifold, manifoldState, mfDefault, mfLay, mfSvg, mfTemplateCfg } from './manifold.js';
 export { hygGeo, initMixers, mixerGeo, shsGeo } from './mixers.js';
-export { bundleSnap, snapPipes } from './pipe-bundles.js';
+export { bundleSnap, pipeModuleClips, snapPipes } from './pipe-bundles.js';
 export { fitFind, fitPort, fitRow, fitSleeve, fitXf } from './pipe-fit.js';
 export { pwRuns } from './pipe-inwall.js';
-export { clampStep, initPipeNetwork, insTh, sockClampTs } from './pipe-network.js';
+export { clampStep, initPipeNetwork, insTh, pipeClampFix, sockClampTs } from './pipe-network.js';
 export {
   PD,
   PLIB,

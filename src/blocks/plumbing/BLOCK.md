@@ -35,7 +35,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (108 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (239 из 347) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (110 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (237 из 347) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -83,6 +83,7 @@
 | `mixerGeo` | `src/blocks/plumbing/mixers.js` | building (1) |
 | `shsGeo` | `src/blocks/plumbing/mixers.js` | building (1) |
 | `bundleSnap` | `src/blocks/plumbing/pipe-bundles.js` | commands (2), shell (1) |
+| `pipeModuleClips` | `src/blocks/plumbing/pipe-bundles.js` | — |
 | `snapPipes` | `src/blocks/plumbing/pipe-bundles.js` | commands (1), shell (1) |
 | `fitFind` | `src/blocks/plumbing/pipe-fit.js` | — |
 | `fitPort` | `src/blocks/plumbing/pipe-fit.js` | — |
@@ -93,6 +94,7 @@
 | `clampStep` | `src/blocks/plumbing/pipe-network.js` | — |
 | `initPipeNetwork` | `src/blocks/plumbing/pipe-network.js` | shell (1) |
 | `insTh` | `src/blocks/plumbing/pipe-network.js` | building (1), electrical (1) |
+| `pipeClampFix` | `src/blocks/plumbing/pipe-network.js` | — |
 | `sockClampTs` | `src/blocks/plumbing/pipe-network.js` | — |
 | `decompose` | `src/blocks/plumbing/pipes.js` | commands (1), hvac (1) |
 | `PD` | `src/blocks/plumbing/pipes.js` | commands (1) |
@@ -215,12 +217,12 @@
 | `src/blocks/plumbing/mixers-models.js` | 75 | Hansgrohe Tecturis basin mixers: the records of the catalogue of basin mixers and the placement of the manufacturer model into the mixer |
 | `src/blocks/plumbing/mixers.js` | 1529 | GROHE mixers, shower systems and hygienic showers |
 | `src/blocks/plumbing/pipe-bend.js` | 430 | Bend plan of the PE-Xc (and multilayer) pipes with the turns mode «auto»: every turn is a circular arc of the largest radius that fits, or a 90° elbow where th… |
-| `src/blocks/plumbing/pipe-bundles.js` | 306 | Pipes running side by side on one level are fastened by modular (stackable) clips: each pipe sits in its own module, the modules lock into each other along the… |
+| `src/blocks/plumbing/pipe-bundles.js` | 314 | Pipes running side by side on one level are fastened by modular (stackable) clips: each pipe sits in its own module, the modules lock into each other along the… |
 | `src/blocks/plumbing/pipe-fit.js` | 1270 | TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t… |
 | `src/blocks/plumbing/pipe-flow.js` | 168 | Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии |
 | `src/blocks/plumbing/pipe-inwall.js` | 458 | Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by d… |
 | `src/blocks/plumbing/pipe-network.js` | 415 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
-| `src/blocks/plumbing/pipes.js` | 1637 | Pipes: systems, materials, catalogue fittings, the pipe element type |
+| `src/blocks/plumbing/pipes.js` | 1646 | Pipes: systems, materials, catalogue fittings, the pipe element type |
 | `src/blocks/plumbing/plumb-cat.js` | 87 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
 | `src/blocks/plumbing/plumb-parts.js` | 500 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
 | `src/blocks/plumbing/risers.js` | 626 | Risers with inlet nodes (tees, angle taps) and sewer risers |
@@ -233,7 +235,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 38 модулей, 26718 строк.
+Итого: 38 модулей, 26735 строк.
 <!-- auto:end -->
 
 ## Инварианты

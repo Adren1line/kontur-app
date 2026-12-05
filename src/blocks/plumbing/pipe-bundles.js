@@ -8,6 +8,7 @@
  */
 import { S, documentState, visible } from '../../core/document.js';
 import { P, dist } from '../../core/geom.js';
+import { holderKind, holderPitch } from './pipe-holders.js';
 import { clampStep, insTh } from './pipe-network.js';
 import { pipeZ, pkind } from './pipes.js';
 
@@ -107,7 +108,10 @@ export function pipeModuleClips(e) {
         r,
         down,
         first: !prev,
-        last: !next
+        last: !next,
+        nb: B.items.length,
+        k,
+        mate: B.items.length === 2 ? { e: (prev || next).e, off: (prev || next).off - it.off } : null
       });
     const a = e.pts[it.i],
       b = e.pts[it.i + 1];
@@ -129,6 +133,7 @@ export function clampCovered(cover, c) {
 }
 /** Modular clips of a pipe in 3D: a base block per pipe (blocks of a bundle touch and lock), a clip around the pipe. */
 export function drawModuleClips(mb, e) {
+  if (holderKind(e)) return; // PPR clips and PEX combs are drawn by pipe-holders.js
   const { mods } = pipeModuleClips(e);
   if (!mods.length) return;
   mb.tag('Клипсы модульные (сцепляемые)');
@@ -247,15 +252,18 @@ export function bundleSnap(e) {
           s1 = s0 + F.L * (F.u.x * E.u.x + F.u.y * E.u.y);
         return sm >= Math.min(s0, s1) && sm <= Math.max(s0, s1);
       })
-      .map(F => ({ c: (F.a.x - E.a.x) * E.n.x + (F.a.y - E.a.y) * E.n.y, D: F.D }));
+      .map(F => ({ c: (F.a.x - E.a.x) * E.n.x + (F.a.y - E.a.y) * E.n.y, D: F.D, o: F.o }));
     let tg = 0,
-      prevD = E.D;
+      prevD = E.D,
+      prevO = E.o;
     for (let k = 0; k < 40; k++) {
-      tg += sg * ((Dn + prevD) / 2 + 6);
+      // PPR clips and PEX combs set their own pitch (pipe-holders.js); other pipes: 6 mm between the surfaces
+      tg += sg * (holderPitch(e, prevO, taken.length) || (Dn + prevD) / 2 + 6);
       const hit = taken.find(t => Math.abs(t.c - tg) < (Dn + t.D) / 2 + 2 && Math.abs(t.c) > 1);
       if (!hit) break;
       tg = hit.c;
       prevD = hit.D;
+      prevO = hit.o;
     }
     const Q = s => {
       const q = P(E.a.x + E.u.x * s + E.n.x * tg, E.a.y + E.u.y * s + E.n.y * tg);

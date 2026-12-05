@@ -36,6 +36,7 @@ import {
   fitStubKey,
   fitTurnJob
 } from './pipe-fit.js';
+import { drawHolders, holderClampCount, holderKind, holderRows, holderTakesClamp } from './pipe-holders.js';
 import { pwBuild3, pwDraw, pwKey, pwPath, pwRows, pwSpec } from './pipe-inwall.js';
 import {
   VMAX,
@@ -1016,8 +1017,9 @@ XT.pipe = {
           // the clamp sits on the real 3D path of the pipe (it may leave the drawn line at a port: pipePortApproach, fitAlignPaths)
           const at = pipeNearestOnPaths(PATHS, c0);
           if (!at) return;
-          mb.tube(V3m(at.p, at.u, -7), V3m(at.p, at.u, 7), r + 3.5, '#7d848c', 14);
           const it = FX[i];
+          if (it && holderTakesClamp(e, it)) return; // a PPR clip / a PEX comb section stands there (drawHolders)
+          mb.tube(V3m(at.p, at.u, -7), V3m(at.p, at.u, 7), r + 3.5, '#7d848c', 14);
           if (it && (it.kind === 'wall' || it.kind === 'ceil')) {
             // the lug with the nut socket looks to the surface; the rod goes on from it
             const dn = V3n(V3s(it.dir, V3m([0, 0, 0], at.u, V3d(it.dir, at.u))));
@@ -1028,6 +1030,7 @@ XT.pipe = {
       }
     }
     drawModuleClips(mb, e);
+    drawHolders(mb, e, c0 => pipeNearestOnPaths(PATHS, c0));
     FP.put(mb, fcol);
     sfitDraw3(e, mb, sfitCols(e).fit);
     if (sew) sfitDrawAsv(e, mb);
@@ -1469,7 +1472,12 @@ XT.pipe = {
         }
       );
     {
-      const nm = pipeModuleClips(e).mods.length;
+      const nm = holderKind(e) ? 0 : pipeModuleClips(e).mods.length;
+      for (const f of holderRows(e))
+        put(S_, f.key, { name: f.name, u: 'шт' }, r => {
+          r.q += f.q;
+          r.ids.push(e.id);
+        });
       if (nm)
         put(S_, 'clm' + e.d, { name: `Клипса модульная (сцепляемая) Ø${e.d}`, u: 'шт' }, r => {
           r.q += nm;
@@ -1488,7 +1496,8 @@ XT.pipe = {
             r.q += f.q;
             r.ids.push(e.id);
           });
-      if (n && !sfitHasClip(e))
+      const nGen = n - holderClampCount(e);
+      if (nGen > 0 && !sfitHasClip(e))
         put(
           S_,
           'cl' + k + e.d,
@@ -1497,7 +1506,7 @@ XT.pipe = {
             u: 'шт'
           },
           r => {
-            r.q += n;
+            r.q += nGen;
             r.ids.push(e.id);
           }
         );

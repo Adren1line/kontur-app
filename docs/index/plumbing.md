@@ -604,18 +604,18 @@ Bend plan of the PE-Xc (and multilayer) pipes with the turns mode «auto»: ever
 | `bendPlan` | 413 | в | The bend plan of an auto pipe: Map vertex index → { R, elbow, rmin, th, t }, or null (not an auto pipe, or not in the document) |
 | `bendKey` | 427 | в | Part of the 3D key of a pipe: the radii and elbows of its «auto» turns (they depend on the neighbours, not only on the pipe) |
 
-### src/blocks/plumbing/pipe-bundles.js (306 строк)
+### src/blocks/plumbing/pipe-bundles.js (314 строк)
 
 Pipes running side by side on one level are fastened by modular (stackable) clips: each pipe sits in its own module, the modules lock into each other along the…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `pipeBundles` | 16 | — | Bundles of the level: [{ O, u, n, z, S0, S1, items: [{e, i, off}], stations: [s] }] |
-| `pipeModuleClips` | 87 | в | The modules of a pipe: [{p:[x,y,z], u, n, wL, wR, r, down}] and the covered stretches of its segments |
-| `clampCovered` | 120 | в | True when a clamp point of the pipe lies on a stretch held by modular clips |
-| `drawModuleClips` | 131 | в | Modular clips of a pipe in 3D: a base block per pipe (blocks of a bundle touch and lock), a clip around the pipe |
-| `bundleSnap` | 169 | э | Snaps a newly drawn pipe to the pipes running next to it, so that they sit in one row of modular clips: - a piece running along an existing… (commands 2, shell 1) |
-| `snapPipes` | 302 | э | After a move / copy / paste: the moved or new pipes join the rows next to them (one by one, so they stack) (commands 1, shell 1) |
+| `pipeBundles` | 17 | — | Bundles of the level: [{ O, u, n, z, S0, S1, items: [{e, i, off}], stations: [s] }] |
+| `pipeModuleClips` | 88 | э | The modules of a pipe: [{p:[x,y,z], u, n, wL, wR, r, down}] and the covered stretches of its segments |
+| `clampCovered` | 124 | в | True when a clamp point of the pipe lies on a stretch held by modular clips |
+| `drawModuleClips` | 135 | в | Modular clips of a pipe in 3D: a base block per pipe (blocks of a bundle touch and lock), a clip around the pipe |
+| `bundleSnap` | 174 | э | Snaps a newly drawn pipe to the pipes running next to it, so that they sit in one row of modular clips: - a piece running along an existing… (commands 2, shell 1) |
+| `snapPipes` | 310 | э | After a move / copy / paste: the moved or new pipes join the rows next to them (one by one, so they stack) (commands 1, shell 1) |
 
 ### src/blocks/plumbing/pipe-fit.js (1270 строк)
 
@@ -727,7 +727,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `clampStep` | 64 | э |  |
 | `sockClampTs` | 77 | э | Positions of the clamps along a run whose pieces have the sockets of the library (POLO-KAL NG): the clamps stand on the pipe, not on a sock… |
 | `rawClamps` | 102 | — | The points of the clamps along the runs of the pipe e (before the choice of the surface): [{ p, u, vertical }] |
-| `pipeClampFix` | 131 | в | The clamps of the pipe e with their fixing: [{ p (the point of the axis), u (the direction of the pipe), kind ('wall' \| 'ceil' \| 'far' \| 'p… |
+| `pipeClampFix` | 131 | э | The clamps of the pipe e with their fixing: [{ p (the point of the axis), u (the direction of the pipe), kind ('wall' \| 'ceil' \| 'far' \| 'p… |
 | `pipeClamps` | 154 | в | Positions of the clamps of the pipe e (3D points): see pipeClampFix |
 | `clampChecks` | 161 | — | Checks of the fixing of a sewer pipe e: the clamp does not fit by its size (the nut socket goes into the wall: the least distance from the… |
 | `insTh` | 200 | э | (building 1, electrical 1) |
@@ -741,51 +741,51 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 397 | в |  |
 | `initPipeNetwork` | 403 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1637 строк)
+### src/blocks/plumbing/pipes.js (1646 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PSYS` | 81 | э | (building 1, commands 1, hvac 1) |
-| `PMAT` | 91 | э | (commands 1) |
-| `migrate.step(order 55)` | 98 | — |  |
-| `PD` | 101 | э | (commands 1) |
-| `SEW_MIN` | 103 | э | minimal slopes, typical values (SNiP 2.04.01-85 п.18.2 / СП 30.13330): Ø40–50 — 0,03; Ø85–110 — 0,02 (commands 1) |
-| `pkind` | 104 | в |  |
-| `pipeZ` | 105 | э | (building 2, commands 1, electrical 1, hvac 1) |
-| `portsOf` | 119 | э | (building 1, commands 1, shell 1) |
-| `portsOf0` | 127 | — |  |
-| `portAt` | 164 | э | The port nearest to the point p in the plan within tol (mm; g — the group of the system), or null (building 1, commands 1) |
-| `pipeEnds` | 192 | в |  |
-| `PLIB` | 200 | э | Fitting dimensions are approximate (center-to-end); verify with the chosen manufacturer's catalogue (commands 1) |
-| `plib` | 221 | э | (commands 1) |
-| `elbowZ` | 224 | в | Center-to-end size of an elbow of angle a, mm |
-| `elbowOcc` | 228 | — | Length of the run occupied by a set of elbows c (angles) of DN d, mm |
-| `angCombos` | 233 | — |  |
-| `decompose` | 246 | э | (commands 1, hvac 1) |
-| `snapTurn` | 255 | э | (commands 1, hvac 1) |
-| `sAng` | 269 | э | (drafting 2, commands 1) |
-| `V3s` | 270 | э |  |
-| `V3l` | 271 | в |  |
-| `V3n` | 272 | э |  |
-| `V3d` | 276 | э |  |
-| `V3m` | 277 | э |  |
-| `pipeBendLen` | 279 | — | Length of the pipe along its axis, mm: the polyline less what the arcs of the «auto» turns save (R·(2·tan(θ/2) − θ) each) |
-| `pipeBendSave` | 283 | в | What the arcs of the «auto» turns of the pipe save against the sharp corners, mm |
-| `pipeModules` | 286 | в |  |
-| `pipeFittingsBase` | 477 | — |  |
-| `pipeDrawModules` | 592 | — |  |
-| `pipePortApproach` | 695 | — | The straight stub of a pipe end that stands at a port with its own direction (a radiator, a catalogue element, a fan coil: D — the unit vec… |
-| `pipeNearestOnPaths` | 729 | — | The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path |
-| `pipePath3Base` | 745 | — |  |
-| `drawPipePlan` | 800 | — |  |
-| `XT.pipe` | 859 | — |  |
-| `pipePicker` | 1510 | — |  |
-| `pipePath3` | 1602 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeFittings` | 1607 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1613 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1625 | — | Трубопровод ХВС/ГВС/К |
+| `PSYS` | 82 | э | (building 1, commands 1, hvac 1) |
+| `PMAT` | 92 | э | (commands 1) |
+| `migrate.step(order 55)` | 99 | — |  |
+| `PD` | 102 | э | (commands 1) |
+| `SEW_MIN` | 104 | э | minimal slopes, typical values (SNiP 2.04.01-85 п.18.2 / СП 30.13330): Ø40–50 — 0,03; Ø85–110 — 0,02 (commands 1) |
+| `pkind` | 105 | в |  |
+| `pipeZ` | 106 | э | (building 2, commands 1, electrical 1, hvac 1) |
+| `portsOf` | 120 | э | (building 1, commands 1, shell 1) |
+| `portsOf0` | 128 | — |  |
+| `portAt` | 165 | э | The port nearest to the point p in the plan within tol (mm; g — the group of the system), or null (building 1, commands 1) |
+| `pipeEnds` | 193 | в |  |
+| `PLIB` | 201 | э | Fitting dimensions are approximate (center-to-end); verify with the chosen manufacturer's catalogue (commands 1) |
+| `plib` | 222 | э | (commands 1) |
+| `elbowZ` | 225 | в | Center-to-end size of an elbow of angle a, mm |
+| `elbowOcc` | 229 | — | Length of the run occupied by a set of elbows c (angles) of DN d, mm |
+| `angCombos` | 234 | — |  |
+| `decompose` | 247 | э | (commands 1, hvac 1) |
+| `snapTurn` | 256 | э | (commands 1, hvac 1) |
+| `sAng` | 270 | э | (drafting 2, commands 1) |
+| `V3s` | 271 | э |  |
+| `V3l` | 272 | в |  |
+| `V3n` | 273 | э |  |
+| `V3d` | 277 | э |  |
+| `V3m` | 278 | э |  |
+| `pipeBendLen` | 280 | — | Length of the pipe along its axis, mm: the polyline less what the arcs of the «auto» turns save (R·(2·tan(θ/2) − θ) each) |
+| `pipeBendSave` | 284 | в | What the arcs of the «auto» turns of the pipe save against the sharp corners, mm |
+| `pipeModules` | 287 | в |  |
+| `pipeFittingsBase` | 478 | — |  |
+| `pipeDrawModules` | 593 | — |  |
+| `pipePortApproach` | 696 | — | The straight stub of a pipe end that stands at a port with its own direction (a radiator, a catalogue element, a fan coil: D — the unit vec… |
+| `pipeNearestOnPaths` | 730 | — | The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path |
+| `pipePath3Base` | 746 | — |  |
+| `drawPipePlan` | 801 | — |  |
+| `XT.pipe` | 860 | — |  |
+| `pipePicker` | 1519 | — |  |
+| `pipePath3` | 1611 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeFittings` | 1616 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1622 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1634 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (87 строк)
 
