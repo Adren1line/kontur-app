@@ -35,7 +35,8 @@
       await pg.waitForTimeout(300);
       ok(await pg.evaluate(() => document.documentElement.classList.contains('mopen')), 'the drawer is open');
       await pg.keyboard.press('Escape');
-      await pg.waitForTimeout(200);
+      // the drawer shrinks as a circle for 340 ms before the class goes (ue1)
+      await pg.waitForTimeout(500);
       ok(!(await pg.evaluate(() => document.documentElement.classList.contains('mopen'))), 'Esc closes the drawer');
       await pg.context().close();
       // tablet

@@ -106,7 +106,18 @@ Generic property forms bound to paths in an element; notes and attached data
 | `metaPanel` | 13 | в |  |
 | `bindMeta` | 22 | в |  |
 
-### src/ui/hscroll.js (141 строк)
+### src/ui/hover-pill.js (103 строк)
+
+One shared highlight pill per group of buttons (docs/UI-LAYOUT.md, «Движение и материал»): an absolutely positioned element that is inside the group, under its…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `pillOf` | 27 | — | The pill of a host: found, or made and put first in the host (the owner of the host may have rebuilt its content) |
+| `pillTo` | 46 | — | Moves the pill of `host` to `item`: the position and size relative to the host (with its scroll), animated unless the pill was hidden (then… |
+| `pillOff` | 67 | — | Fades the pill of `host` (the pointer left the group) |
+| `initHoverPill` | 72 | в | Wires the shared pills to every group (once) |
+
+### src/ui/hscroll.js (201 строк)
 
 Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk
 
@@ -114,6 +125,19 @@ Scrolling of strips that do not fit: the sheet tabs and the common tools of the 
 |---|---|---|---|
 | `scrollState` | 13 | — | The scroll state of an element on one axis: `{ pos, max }` (max is 0 when everything fits) |
 | `initHScroll` | 26 | в | Makes a strip scrollable and marks its edges |
+| `initDrum` | 158 | в | The «drum» of the common tools on a phone: the row snaps (`scroll-snap`, CSS class `drum` of the host), the tool in the middle is large and… |
+
+### src/ui/motion.js (134 строк)
+
+Small movements of the frame (docs/UI-LAYOUT.md, «Движение и материал»): the caption plaque beside a button of the tool column (it replaces the system `title`…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `splitTip` | 16 | — | Splits a caption «Name · command» into the name and the rest (the rest is shown as a small chip, as a shortcut in a menu) |
+| `initTips` | 26 | — | Wires the caption plaque `#ktip` for the buttons of the tool column: a mouse or a pen shows it at once (no delay of the system tip), to the… |
+| `initFlash` | 79 | — | A press by a finger flashes the button for a moment (class `kflash`, CSS animation); there is no sticky hover on a touch screen |
+| `initBusy` | 100 | — | While the field is being panned, zoomed or rotated (a pressed button on the stage, the wheel) the html element carries the class `k-busy` (… |
+| `initMotion` | 127 | в | Starts the small movements of the frame (call once at start) |
 
 ### src/ui/keyboard.js (231 строк)
 
@@ -157,76 +181,77 @@ Layers panel
 | `setLayerOn` | 102 | в |  |
 | `initLayersPanel` | 110 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/layout.js (574 строк)
+### src/ui/layout.js (584 строк)
 
 Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `curLayer` | 34 | — | The record of the current layer (S.cur), or the first layer, or null when the project has no layers |
-| `renderLayerChip` | 39 | — | Paints the «Слои» chip: colour, eye, lock and name of the current layer |
-| `uiHooks.layerChip` | 59 | — | → renderLayerChip |
-| `layerChipToggle` | 62 | — | The eye or the lock of the layer chip: switches the visibility / the lock of the current layer |
-| `layerChipPick` | 70 | — | Makes the layer with this name the current one (the chip's list); returns true when it exists |
-| `checksChipText` | 78 | — | Text of the «Проверки» chip: the count of errors and warnings |
-| `fbarState` | 86 | — | Which controls of the panel over the field work in the given view: layers always; «Показать всё» in the plan too; walls cut, ceiling and di… |
-| `fitInsets` | 95 | — | Space of the plan canvas taken by the panels floating over it (the panel over the field on top, the dock below, the right panel on a deskto… |
-| `uiHooks.fitInsets` | 113 | — | → fitInsets |
-| `placeUnder` | 117 | — | Places a floating element under (or above) its anchor, aligned to the anchor's left or right edge, with scroll when it does not fit the win… |
-| `closeDropdowns` | 121 | — | Closes every drop-down of the frame (items menu, checks, layers) |
-| `uiHooks.closeDropdowns` | 131 | — | → closeDropdowns |
-| `popMenu` | 137 | — | Opens a drop-down list under the anchor |
-| `popPanel` | 165 | — | Opens a panel (checks or layers) under the anchor; a second press closes it |
-| `openIssuesPop` | 178 | — | Opens the checks list under its chip (also from «Сервис → Проверки проекта») |
-| `uiHooks.openDropdown` | 186 | — |  |
-| `openLayersPop` | 188 | — | Opens the full list of layers and categories under the layer chip |
-| `catalogMoreItems` | 198 | — | Items of the «⋮» menu of the catalogue chip: catalogues, the converter, own models |
-| `stageMoreItems` | 214 | — | Items of the «⋮» menu of the stage chip: demolition and installation plans, dimension style, annotation scale |
-| `modesMoreItems` | 241 | — | Items of the «⋮» menu of the modes chip: all sections on the plan, phase display |
-| `layerListItems` | 254 | — | Items of the layer list under the chip: every layer, the current one ticked |
-| `dockMoreItems` | 258 | — | Items of the «⋮» menu of the bottom panel: the tools of «Модель», history size, the mode strip (collapsing has its own button) |
-| `tabItems` | 266 | — | Items of the sheet list of the collapsed bottom panel: the tabs «Модель» and the sheets, the open one ticked |
-| `newSheet` | 273 | — | Adds a sheet through the hidden «+» tab of the tab strip (the one handler of the new sheet) |
-| `formNow` | 280 | — | The form of the device now: phone, tablet or desk (from <html data-form>) |
-| `setDock` | 284 | — | Collapses or expands the bottom dock; the choice is kept per device form |
-| `toolsOn` | 304 | — | True while the common tools of «Модель» are shown in the bottom panel |
-| `setTools` | 309 | — | Shows or hides the common tools of «Модель» (button «Модель» of the tab strip, item of the lists); the choice is kept |
-| `dockDefault` | 321 | — | Sets the bottom panel to the state stored for the current form (collapsed by default on a tablet and a phone) |
-| `typeInCmd` | 329 | — | Opens the command line of the collapsed bottom panel and gives it the keyboard focus |
-| `toggleHist` | 336 | — | Switches the command history between the short and the tall view |
-| `toggleStrip` | 341 | — | Shows or hides the mode strip at the bottom edge and remembers the choice |
-| `syncDockCur` | 349 | — | Writes the name of the open sheet tab into the collapsed bottom panel |
-| `syncFbar` | 357 | — | Greys the controls of the panel over the field that do not apply to the current view |
-| `placeV3Menus` | 381 | — | Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet) |
-| `buildPhoneViews` | 396 | — | Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden |
-| `syncSideTog` | 424 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
-| `initLayout` | 436 | в | Wires the frame to the page |
+| `curLayer` | 36 | — | The record of the current layer (S.cur), or the first layer, or null when the project has no layers |
+| `renderLayerChip` | 41 | — | Paints the «Слои» chip: colour, eye, lock and name of the current layer |
+| `uiHooks.layerChip` | 61 | — | → renderLayerChip |
+| `layerChipToggle` | 64 | — | The eye or the lock of the layer chip: switches the visibility / the lock of the current layer |
+| `layerChipPick` | 72 | — | Makes the layer with this name the current one (the chip's list); returns true when it exists |
+| `checksChipText` | 80 | — | Text of the «Проверки» chip: the count of errors and warnings |
+| `fbarState` | 88 | — | Which controls of the panel over the field work in the given view: layers always; «Показать всё» in the plan too; walls cut, ceiling and di… |
+| `fitInsets` | 97 | — | Space of the plan canvas taken by the panels floating over it (the panel over the field on top, the dock below, the right panel on a deskto… |
+| `uiHooks.fitInsets` | 115 | — | → fitInsets |
+| `placeUnder` | 119 | — | Places a floating element under (or above) its anchor, aligned to the anchor's left or right edge, with scroll when it does not fit the win… |
+| `closeDropdowns` | 123 | — | Closes every drop-down of the frame (items menu, checks, layers) |
+| `uiHooks.closeDropdowns` | 133 | — | → closeDropdowns |
+| `popMenu` | 139 | — | Opens a drop-down list under the anchor |
+| `popPanel` | 167 | — | Opens a panel (checks or layers) under the anchor; a second press closes it |
+| `openIssuesPop` | 180 | — | Opens the checks list under its chip (also from «Сервис → Проверки проекта») |
+| `uiHooks.openDropdown` | 188 | — |  |
+| `openLayersPop` | 190 | — | Opens the full list of layers and categories under the layer chip |
+| `catalogMoreItems` | 200 | — | Items of the «⋮» menu of the catalogue chip: catalogues, the converter, own models |
+| `stageMoreItems` | 216 | — | Items of the «⋮» menu of the stage chip: demolition and installation plans, dimension style, annotation scale |
+| `modesMoreItems` | 243 | — | Items of the «⋮» menu of the modes chip: all sections on the plan, phase display |
+| `layerListItems` | 256 | — | Items of the layer list under the chip: every layer, the current one ticked |
+| `dockMoreItems` | 260 | — | Items of the «⋮» menu of the bottom panel: the tools of «Модель», history size, the mode strip (collapsing has its own button) |
+| `tabItems` | 268 | — | Items of the sheet list of the collapsed bottom panel: the tabs «Модель» and the sheets, the open one ticked |
+| `newSheet` | 275 | — | Adds a sheet through the hidden «+» tab of the tab strip (the one handler of the new sheet) |
+| `formNow` | 282 | — | The form of the device now: phone, tablet or desk (from <html data-form>) |
+| `setDock` | 286 | — | Collapses or expands the bottom dock; the choice is kept per device form |
+| `toolsOn` | 311 | — | True while the common tools of «Модель» are shown in the bottom panel |
+| `setTools` | 316 | — | Shows or hides the common tools of «Модель» (button «Модель» of the tab strip, item of the lists); the choice is kept |
+| `dockDefault` | 329 | — | Sets the bottom panel to the state stored for the current form (collapsed by default on a tablet and a phone) |
+| `typeInCmd` | 337 | — | Opens the command line of the collapsed bottom panel and gives it the keyboard focus |
+| `toggleHist` | 344 | — | Switches the command history between the short and the tall view |
+| `toggleStrip` | 349 | — | Shows or hides the mode strip at the bottom edge and remembers the choice |
+| `syncDockCur` | 357 | — | Writes the name of the open sheet tab into the collapsed bottom panel |
+| `syncFbar` | 365 | — | Greys the controls of the panel over the field that do not apply to the current view |
+| `placeV3Menus` | 389 | — | Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet) |
+| `buildPhoneViews` | 404 | — | Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden |
+| `syncSideTog` | 432 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
+| `initLayout` | 444 | в | Wires the frame to the page |
 
-### src/ui/menubar.js (751 строк)
+### src/ui/menubar.js (778 строк)
 
 Menu bar and small dialogs
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `run` | 47 | э | (plumbing 1, view3d 1) |
-| `clickId` | 51 | — |  |
-| `drawModeItems` | 56 | — | «Настройки → Черчение»: the toggles of the mode strip (grid, step, ortho, angles, snap, tracking, …) as menu items |
-| `MENUS` | 75 | в |  |
-| `insertMenu` | 395 | — |  |
-| `fileAct` | 436 | — |  |
-| `menubarState` | 441 | в | Mutable state of this module that other modules read or change |
-| `syncBurger` | 445 | в | Sets the state of the burger button: «open» while its menu (or the phone drawer) is open; the CSS turns the burger into the logo |
-| `renderMbar` | 453 | в |  |
-| `isPhoneForm` | 464 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
-| `mbarFit` | 470 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
-| `mbarMore` | 489 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
-| `openMenu` | 510 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
-| `closeMenu` | 535 | — |  |
-| `miniDlg` | 543 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
-| `openUI` | 546 | — |  |
-| `openHelp` | 660 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
-| `openAbout` | 682 | — |  |
-| `initMenubar` | 695 | в | Wires this module to the page (DOM events, initial UI state) |
+| `run` | 48 | э | (plumbing 1, view3d 1) |
+| `clickId` | 52 | — |  |
+| `drawModeItems` | 57 | — | «Настройки → Черчение»: the toggles of the mode strip (grid, step, ortho, angles, snap, tracking, …) as menu items |
+| `MENUS` | 76 | в |  |
+| `insertMenu` | 396 | — |  |
+| `fileAct` | 437 | — |  |
+| `menubarState` | 442 | в | Mutable state of this module that other modules read or change |
+| `syncBurger` | 446 | в | Sets the state of the burger button: «open» while its menu (or the phone drawer) is open; the CSS turns the burger into the logo |
+| `renderMbar` | 455 | в |  |
+| `isPhoneForm` | 466 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
+| `mbarFit` | 472 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
+| `mbarMore` | 491 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
+| `openMenu` | 512 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
+| `hideMbmenu` | 549 | в | Hides the list of the menu bar: it shrinks into the circle it grew from (ui/reveal.js); with no motion it hides at once |
+| `closeMenu` | 563 | — |  |
+| `miniDlg` | 570 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
+| `openUI` | 573 | — |  |
+| `openHelp` | 687 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
+| `openAbout` | 709 | — |  |
+| `initMenubar` | 722 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/mep-dialog.js (340 строк)
 
@@ -354,19 +379,35 @@ Questions about the saved project: what to do after a start that did not finish 
 | `uiHooks.tabConflict в initRecovery` | 70 | — |  |
 | `uiHooks.saveStatus в initRecovery` | 86 | — |  |
 
-### src/ui/responsive.js (370 строк)
+### src/ui/responsive.js (397 строк)
 
 Phones, tablets and laptops with a touchpad
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `respDetect` | 31 | — | Phone / tablet / desktop from the size and the pointer |
-| `wheelIsPad` | 54 | э | Is this wheel event a touchpad (two fingers) and not a mouse wheel? (view3d 1) |
-| `pad3` | 73 | э | Two fingers on a touchpad in 3D: orbit around the target (Shift — pan) (view3d 1) |
-| `initResponsive` | 106 | в | Wires the layout to the device |
-| `labelTables` | 334 | — | Phone: the cells of dialog tables get the names of their columns (data-l), so a table can be shown as cards — one card per row, «Автомат: C… |
-| `watchTables` | 345 | — |  |
-| `wheelModeMenu` | 359 | в | «Настройки» menu: wheel behaviour |
+| `respDetect` | 32 | — | Phone / tablet / desktop from the size and the pointer |
+| `wheelIsPad` | 55 | э | Is this wheel event a touchpad (two fingers) and not a mouse wheel? (view3d 1) |
+| `pad3` | 74 | э | Two fingers on a touchpad in 3D: orbit around the target (Shift — pan) (view3d 1) |
+| `initResponsive` | 107 | в | Wires the layout to the device |
+| `labelTables` | 361 | — | Phone: the cells of dialog tables get the names of their columns (data-l), so a table can be shown as cards — one card per row, «Автомат: C… |
+| `watchTables` | 372 | — |  |
+| `wheelModeMenu` | 386 | в | «Настройки» menu: wheel behaviour |
+
+### src/ui/reveal.js (214 строк)
+
+The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `reducedMotion` | 13 | — | True when the user asked for no motion (`prefers-reduced-motion: reduce`) |
+| `revealMs` | 22 | — | The length of the reveal in ms, from the CSS token `--t-reveal` (340 when the token is missing) |
+| `revealEase` | 32 | — | The easing of the reveal, from the CSS token `--e-reveal` |
+| `revealCircle` | 47 | в | Animates `el` as a circle that grows (`opening`) or shrinks (not `opening`) around the centre of `anchor` (an element, a rect or anything w… |
+| `popMs` | 87 | в | The length of the reveal of a drop-down list in ms (`--t-pop`, 280 by default) |
+| `pressAnchor` | 99 | — | The rect a list grows from: the button that was pressed a moment ago, else the point of the press, else null (the caller uses the list's co… |
+| `popReveal` | 116 | — | Makes a drop-down list open and close as the circular reveal (docs/UI-LAYOUT.md, «Движение и материал») without changing the code that show… |
+| `initPopReveal` | 160 | в | Wires the reveal into every drop-down list of the page (the lists that exist and the ones added later) and tracks the presses |
+| `morphBox` | 189 | в | Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one while its content fades in (t… |
 
 ### src/ui/rot-widget.js (148 строк)
 
@@ -431,23 +472,23 @@ Short labels for the interface
 | `scan` | 240 | — |  |
 | `initShortLabels` | 247 | в | Watches the page and shortens labels as panels are rebuilt |
 
-### src/ui/side-panel.js (526 строк)
+### src/ui/side-panel.js (540 строк)
 
 Side panel: tools of the workspace, help, issues
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `renderTools` | 50 | в |  |
-| `formOf` | 140 | — | Device form from <html data-form> (desk when not set) |
-| `sideW` | 145 | — | Sets the width of the right panel (px); a width of 0 or less closes the panel |
-| `setSideOpen` | 159 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
-| `initSide` | 171 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
-| `renderWS` | 217 | э | (drafting 1, view3d 1) |
-| `renderHelp` | 448 | в |  |
-| `selectAndShow` | 456 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
-| `showTab` | 471 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
-| `renderIssues` | 483 | э | (checks 1) |
-| `afterChange(order 20)` | 515 | — |  |
+| `renderTools` | 51 | в |  |
+| `formOf` | 141 | — | Device form from <html data-form> (desk when not set) |
+| `sideW` | 146 | — | Sets the width of the right panel (px); a width of 0 or less closes the panel |
+| `setSideOpen` | 160 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
+| `initSide` | 172 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
+| `renderWS` | 231 | э | (drafting 1, view3d 1) |
+| `renderHelp` | 462 | в |  |
+| `selectAndShow` | 470 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
+| `showTab` | 485 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
+| `renderIssues` | 497 | э | (checks 1) |
+| `afterChange(order 20)` | 529 | — |  |
 
 ### src/ui/skins-panel.js (375 строк)
 
@@ -642,7 +683,7 @@ Split-button tool groups and repeat of the last tool
 | `LASTRUN` | 201 | в | repeat the last tool with the same settings (Space / Enter on an empty command line) |
 | `noteRun` | 215 | э | (commands 1) |
 
-### src/ui/toolbar.js (357 строк)
+### src/ui/toolbar.js (356 строк)
 
 Toolbar: icons, buttons, snap popup
 
@@ -655,10 +696,10 @@ Toolbar: icons, buttons, snap popup
 | `syncModes` | 112 | в |  |
 | `renderOsPop` | 137 | — |  |
 | `hideMenus` | 148 | э | (building 2, electrical 1, hvac 1, plumbing 1) |
-| `placePop` | 171 | э | Shows a floating list at the point (x, y), moved and limited so that it stays inside the window (uikit/popfit.js) (building 2, electrical 1, hvac 1, plumbing 1) |
-| `showSnapMenu` | 174 | в |  |
-| `newProject` | 186 | — | «Новый чертёж»: the empty document (emptyDocument, as at a start without the example) in one undo step; leaves a sheet for the model plan |
-| `initToolbar` | 201 | в | Wires this module to the page (DOM events, initial UI state) |
+| `placePop` | 170 | э | Shows a floating list at the point (x, y), moved and limited so that it stays inside the window (uikit/popfit.js) (building 2, electrical 1, hvac 1, plumbing 1) |
+| `showSnapMenu` | 173 | в |  |
+| `newProject` | 185 | — | «Новый чертёж»: the empty document (emptyDocument, as at a start without the example) in one undo step; leaves a sheet for the model plan |
+| `initToolbar` | 200 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/vault-ui.js (237 строк)
 

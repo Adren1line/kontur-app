@@ -40,7 +40,7 @@ async function stop() {
   if (br) await br.close();
   if (srv) srv.close();
 }
-/** Opens the program in a window of w×h with a theme; touch = a touch screen (the form follows the width). */
+/** Opens the program in a window of w×h with a theme; touch = a touch screen (the form follows the width); reduced = prefers-reduced-motion. */
 async function open(w, h, o) {
   const opt = o || {};
   const touch = !!opt.touch;
@@ -48,7 +48,8 @@ async function open(w, h, o) {
     viewport: { width: w, height: h },
     hasTouch: touch,
     isMobile: touch && w < 800,
-    deviceScaleFactor: 1
+    deviceScaleFactor: 1,
+    reducedMotion: opt.reduced ? 'reduce' : 'no-preference'
   });
   await ctx.addInitScript(
     t => {

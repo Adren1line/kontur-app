@@ -9,7 +9,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 10 | (встроена) | src/blocks/view2d/render.js:2335 | view2d |
-| 20 | (встроена) | src/ui/side-panel.js:515 | shell |
+| 20 | (встроена) | src/ui/side-panel.js:529 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1224 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
@@ -71,10 +71,10 @@
 | `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1674 | views | views 1 |
 | `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1684 | views | shell 1 |
 | `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1679 | views | views 1 |
-| `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:121) | src/ui/layout.js:131 | shell | shell 1 |
+| `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:123) | src/ui/layout.js:133 | shell | shell 1 |
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
 | `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:426 | shell | model 1 |
-| `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:95) | src/ui/layout.js:113 | shell | view2d 1 |
+| `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:97) | src/ui/layout.js:115 | shell | view2d 1 |
 | `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:57) | src/blocks/view3d/flow-fx.js:736 | view3d | view3d 1 |
 | `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:445 | view3d | view3d 1 |
 | `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:472) | src/blocks/view3d/flow-fx.js:737 | view3d | view3d 1 |
@@ -83,11 +83,11 @@
 | `uiHooks.issuesFresh` | issuesFresh (src/blocks/checks/validation.js:106) | src/blocks/checks/validation.js:111 | checks | view3d 1 |
 | `uiHooks.issuesNow` | issuesNow (src/blocks/checks/validation.js:102) | src/blocks/checks/validation.js:110 | checks | view3d 1 |
 | `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:59 | building | model 1 |
-| `uiHooks.layerChip` | renderLayerChip (src/ui/layout.js:39) | src/ui/layout.js:59 | shell | shell 1 |
+| `uiHooks.layerChip` | renderLayerChip (src/ui/layout.js:41) | src/ui/layout.js:61 | shell | shell 1 |
 | `uiHooks.log` | log (src/blocks/uikit/messages.js:11) | src/ui/command-line.js:235 | shell | model 1, view2d 1, view3d 1 |
 | `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:111 | electrical | model 1, shell 1 |
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
-| `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:186 | shell | shell 2 |
+| `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:188 | shell | shell 2 |
 | `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1284) | src/blocks/furniture/furniture-drawings.js:1335 | furniture | building 1 |
 | `uiHooks.openProfiles` | openProfiles (src/ui/profiles-dialog.js:192) | src/ui/profiles-dialog.js:589 | shell | building 1 |
 | `uiHooks.phaseBind` | (встроена) | src/blocks/drafting/phases.js:166 | drafting | shell 1 |

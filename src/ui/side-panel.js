@@ -43,6 +43,7 @@ import { openMEP } from './mep-dialog.js';
 import { OD, odRefresh } from './object-dialog.js';
 import { openProfiles } from './profiles-dialog.js';
 import { updateProps } from './properties.js';
+import { revealCircle } from './reveal.js';
 import { hideMenus, placePop, syncTools, tb } from './toolbar.js';
 import { openWT } from './wall-types-dialog.js';
 import { CMDHELP, HELP, TT, WS, curWS, toolBtn } from './workspaces.js';
@@ -184,6 +185,19 @@ export function initSide() {
   side.classList.toggle('open', open);
   $('#app').classList.toggle('sidehide', !open);
   $('#sideTog').textContent = open ? '›' : '‹';
+  // the panel opens as a circle from its button and closes back into it (ui/reveal.js); the phone sheet slides from below
+  let wasOpen = open;
+  if (typeof MutationObserver !== 'undefined')
+    new MutationObserver(() => {
+      const on = side.classList.contains('open');
+      if (on === wasOpen) return;
+      wasOpen = on;
+      if (formOf() === 'phone') return;
+      const tog = $('#sideTog'),
+        alt = $('#bPanel');
+      const btn = tog && tog.getClientRects().length ? tog : alt;
+      revealCircle(side, btn, on, null);
+    }).observe(side, { attributes: true, attributeFilter: ['class'] });
   const g = $('#sideGrip');
   let drag = false;
   const margin = () => parseFloat(getComputedStyle($('#app')).getPropertyValue('--mR')) || 0;

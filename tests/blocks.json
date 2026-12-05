@@ -1555,6 +1555,12 @@
     "catalog",
     "view3d"
   ],
+  "951-ue1-lists-dock-pill-browser.test.js": [
+    "shell"
+  ],
+  "950-ue1-glass-reveal-drum-browser.test.js": [
+    "shell"
+  ],
   "920-uc1-side-burger-compact-browser.test.js": [
     "shell"
   ],

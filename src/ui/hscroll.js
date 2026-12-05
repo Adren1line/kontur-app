@@ -123,7 +123,12 @@ export function initHScroll(host, sel = '', axis = 'x', events = host) {
   if (typeof MutationObserver !== 'undefined')
     new MutationObserver(recs => {
       mark();
-      if (recs.every(r => r.target === host || r.target === events)) return;
+      // the shared highlight pill (ui/hover-pill.js) comes, goes and changes its class all the time: not a change of the strip
+      const pillOnly = r =>
+        r.type === 'attributes'
+          ? r.target.classList.contains('k-pill') || r.target.classList.contains('k-pill-host')
+          : [...r.addedNodes, ...r.removedNodes].every(n => n.classList && n.classList.contains('k-pill'));
+      if (recs.every(r => r.target === host || r.target === events || pillOnly(r))) return;
       if (x) {
         // the open tab stays in view
         const sc = find();
@@ -138,4 +143,59 @@ export function initHScroll(host, sel = '', axis = 'x', events = host) {
     }).observe(events, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   mark();
   return api;
+}
+
+/** Scale and brightness of the tool in the centre of the drum and at its edge (the CSS reads `--ds`, `--do` of every tool). */
+const DRUM = { scaleMid: 1.3, scaleEdge: 0.72, opMid: 1, opEdge: 0.38 };
+
+/**
+ * The «drum» of the common tools on a phone: the row snaps (`scroll-snap`, CSS class `drum` of the host), the tool in the
+ * middle is large and bright, the ones beside it get smaller and dimmer the farther they are from the middle. The scale and the
+ * brightness are written as `--ds` / `--do` on each `.tool` in a requestAnimationFrame after every scroll (the CSS scales the icon, not
+ * the button: the touch area keeps its size and a press on any visible tool works at once). Off a phone the class is removed
+ * and the variables are cleared. `host` is the strip's host, `sel` finds the scroller inside it. Returns `{ update }`.
+ */
+export function initDrum(host, sel) {
+  if (!host || host.__drum) return host && host.__drum;
+  const sc = () => host.querySelector(sel);
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    const s = sc();
+    const on = document.documentElement.dataset.form === 'phone';
+    host.classList.toggle('drum', on);
+    if (!s) return;
+    const tools = s.querySelectorAll('.tool');
+    if (!on) {
+      tools.forEach(t => {
+        t.style.removeProperty('--ds');
+        t.style.removeProperty('--do');
+      });
+      return;
+    }
+    const sr = s.getBoundingClientRect();
+    const mid = sr.left + sr.width / 2;
+    const half = Math.max(1, sr.width / 2);
+    tools.forEach(t => {
+      const r = t.getBoundingClientRect();
+      const d = Math.min(1, Math.abs(r.left + r.width / 2 - mid) / half);
+      const k = 1 - d; // linear falloff from the middle (1) to the edge (0)
+      t.style.setProperty('--ds', (DRUM.scaleEdge + (DRUM.scaleMid - DRUM.scaleEdge) * k).toFixed(3));
+      t.style.setProperty('--do', (DRUM.opEdge + (DRUM.opMid - DRUM.opEdge) * k).toFixed(3));
+    });
+  };
+  const ask = () => {
+    if (!raf) raf = requestAnimationFrame(run);
+  };
+  host.__drum = { update: run };
+  host.addEventListener('scroll', ask, true);
+  window.addEventListener('resize', ask);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(ask).observe(host);
+  if (typeof MutationObserver !== 'undefined') {
+    const mo = new MutationObserver(ask);
+    mo.observe(sc() || host, { childList: true, subtree: true });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-form'] });
+  }
+  run();
+  return host.__drum;
 }

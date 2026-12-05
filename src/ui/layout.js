@@ -19,9 +19,11 @@ import { $ } from '../core/env.js';
 import { changed, pushUndo } from '../core/history.js';
 import { curSet } from '../core/model-api.js';
 import { NV } from '../core/xt.js';
-import { initHScroll } from './hscroll.js';
+import { initDrum, initHScroll } from './hscroll.js';
 import { ICON, renderLayers, setLayerOn, toggleLayerLock } from './layers-panel.js';
 import { MENUS } from './menubar.js';
+import { initMotion } from './motion.js';
+import { morphBox } from './reveal.js';
 import { renderIssues } from './side-panel.js';
 import { themeState } from './theme.js';
 import { hideMenus } from './toolbar.js';
@@ -284,8 +286,13 @@ function formNow() {
 function setDock(collapsed, save = true) {
   const dock = $('#dock');
   if (!dock) return;
-  dock.classList.toggle('collapsed', collapsed);
-  dock.classList.toggle('expanded', !collapsed);
+  const flip = () => {
+    dock.classList.toggle('collapsed', collapsed);
+    dock.classList.toggle('expanded', !collapsed);
+  };
+  // a user's choice unfolds and folds the panel smoothly; the restore at the start and at a resize just sets it
+  if (save && dock.classList.contains('collapsed') !== collapsed) morphBox(dock, flip);
+  else flip();
   dock.classList.remove('typing');
   const t = $('#dockTog');
   if (t) {
@@ -309,7 +316,8 @@ function toolsOn() {
 function setTools(on, save = true) {
   const d = $('#dock');
   if (!d) return;
-  d.classList.toggle('tools-on', on);
+  if (save && d.classList.contains('tools-on') !== on) morphBox(d, () => d.classList.toggle('tools-on', on));
+  else d.classList.toggle('tools-on', on);
   const m = document.querySelector('#tabs [data-tab="m"]');
   if (m) m.setAttribute('aria-pressed', on ? 'true' : 'false');
   if (save)
@@ -505,6 +513,8 @@ export function initLayout() {
   setTools(tl !== '0', false);
   initHScroll($('#tabsWrap'), '#tabs');
   initHScroll($('#toolsWrap'), '#sceneTools');
+  initDrum($('#toolsWrap'), '#sceneTools');
+  initMotion();
   // the palette: a column on the desk (the tool group scrolls), a strip on a phone (the strip itself scrolls)
   const tl_ = $('#tools');
   if (tl_)

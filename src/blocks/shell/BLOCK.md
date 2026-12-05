@@ -23,7 +23,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (103 из 147) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (111 из 155) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -130,25 +130,28 @@
 | `src/ui/compact.js` | 73 | Compact mode of the interface: one button («Компактно» in the first row, then the small round button in the corner), the key F4 and the command КОМПАКТ hide ev… |
 | `src/ui/context-menu.js` | 232 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
-| `src/ui/hscroll.js` | 141 | Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk |
+| `src/ui/hover-pill.js` | 103 | One shared highlight pill per group of buttons (docs/UI-LAYOUT.md, «Движение и материал»): an absolutely positioned element that is inside the group, under its… |
+| `src/ui/hscroll.js` | 201 | Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk |
 | `src/ui/keyboard.js` | 231 | Keyboard shortcuts and mode toggles |
 | `src/ui/layer-switch.js` | 217 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
 | `src/ui/layers-panel.js` | 120 | Layers panel |
-| `src/ui/layout.js` | 574 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
-| `src/ui/menubar.js` | 751 | Menu bar and small dialogs |
+| `src/ui/layout.js` | 584 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
+| `src/ui/menubar.js` | 778 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 340 | Engineering dialog (groups, panel, collector) |
+| `src/ui/motion.js` | 134 | Small movements of the frame (docs/UI-LAYOUT.md, «Движение и материал»): the caption plaque beside a button of the tool column (it replaces the system `title`… |
 | `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 515 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
 | `src/ui/properties.js` | 748 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 93 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
-| `src/ui/responsive.js` | 370 | Phones, tablets and laptops with a touchpad |
+| `src/ui/responsive.js` | 397 | Phones, tablets and laptops with a touchpad |
+| `src/ui/reveal.js` | 214 | The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re… |
 | `src/ui/rot-widget.js` | 148 | Corner widget of the screen rotation: a compact plaque in the bottom-right corner of the plan field (and of the active viewport window of a sheet) with the com… |
 | `src/ui/screen-hide.js` | 140 | On-screen visibility of single objects: «Скрыть выделенное», «Скрыть остальное», «Скрыть всё», «Вернуть всё» and «Показать выделенное» (zoom to the selection)… |
 | `src/ui/screen-rotate.js` | 128 | Screen rotation of the 2D plan: the command ПОВОРОТЭКРАНА (angle by number, [Линия] — a wall or a line becomes horizontal, [+90], [−90], [Сброс]), the item of… |
 | `src/ui/short-labels.js` | 282 | Short labels for the interface |
-| `src/ui/side-panel.js` | 526 | Side panel: tools of the workspace, help, issues |
+| `src/ui/side-panel.js` | 540 | Side panel: tools of the workspace, help, issues |
 | `src/ui/skins-panel.js` | 375 | «Свои модели изделий»: the list of factory parts whose graphics can be replaced by a catalogue model (slots of core/skins.js), the assignment of a model to a p… |
 | `src/ui/solid-editor.js` | 1937 | Editor of solid bodies («Тело»), modelled on SketchUp: - draw on any face (or on the floor / a wall around the body): rectangle, line (polygon), circle; - Push… |
 | `src/ui/spec-catalog.js` | 38 | Specification section «Мебель и оборудование из каталога»: the catalog instances (type inst) with article and price; docs/spec.js sorts the rows by layer and t… |
@@ -157,12 +160,12 @@
 | `src/ui/text-styles-dialog.js` | 264 | The window «Стили текста и размеров» (Настройки → Текст и размеры; also from the sheet menu and the panel of the dimension): the default style of new texts (S.… |
 | `src/ui/theme.js` | 307 | UI settings and themes |
 | `src/ui/tool-groups.js` | 225 | Split-button tool groups and repeat of the last tool |
-| `src/ui/toolbar.js` | 357 | Toolbar: icons, buttons, snap popup |
+| `src/ui/toolbar.js` | 356 | Toolbar: icons, buttons, snap popup |
 | `src/ui/vault-ui.js` | 237 | The windows of the vault (core/vault.js): the password question at start, the password of an encrypted file, «Защита паролем» — set, change or remove the proje… |
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 519 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 38 модулей, 14284 строк.
+Итого: 41 модулей, 14872 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -35,6 +35,7 @@ import { toggleMode } from './keyboard.js';
 import { openMEP } from './mep-dialog.js';
 import { openProfiles } from './profiles-dialog.js';
 import { wheelModeMenu } from './responsive.js';
+import { popMs, revealCircle } from './reveal.js';
 import { renderWS } from './side-panel.js';
 import { openSkins } from './skins-panel.js';
 import { CANV_LIGHT, ICONS, THEMES, UI_DEF, applyUI, saveUI, themeState } from './theme.js';
@@ -446,7 +447,8 @@ export function syncBurger() {
   const b = $('#bMenu');
   if (!b) return;
   const de = document.documentElement;
-  const open = menubarState.MB_OPEN === 0 || !!(de && de.classList && de.classList.contains('mopen'));
+  const open =
+    menubarState.MB_OPEN === 0 || !!(de && de.classList && de.classList.contains('mopen') && !de.__drawerClosing);
   b.classList.toggle('open', open);
   b.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
@@ -526,16 +528,41 @@ export function openMenu(i, anchor) {
           : `<button data-mj="${j}" ${x.d && x.d() ? 'disabled' : ''}><span>${x.c ? (x.c() ? '✓ ' : '<i style="display:inline-block;width:1em"></i>') : ''}${esc(x.n)}</span>${x.k ? `<kbd>${esc(x.k)}</kbd>` : ''}</button>`
     )
     .join('');
+  const busy = !!p.__rv;
+  if (busy) {
+    p.__rv.cancel();
+    p.__rv = null;
+  }
+  const was = !p.hidden && !busy;
   p.hidden = false;
   p.style.left = Math.round(r.left) + 'px';
   p.style.top = Math.round(r.bottom + 2) + 'px';
   // the phone shows the list as a drawer (CSS); elsewhere it opens under the button inside the window
   if (!isPhoneForm()) fitPop(p, { anchor: r, gap: 2 });
+  // a closed list grows as a circle from the button that opened it; a list that is open just changes its content
+  p.__rvAnchor = r;
+  // the burger's menu is the side menu (340 ms); the lists of the menu bar open a little faster, like every drop-down list
+  p.__rvMs = anchor && anchor.id === 'bMenu' ? 0 : popMs();
+  if (!was) revealCircle(p, r, true, null, p.__rvMs);
+}
+/** Hides the list of the menu bar: it shrinks into the circle it grew from (ui/reveal.js); with no motion it hides at once. */
+export function hideMbmenu() {
+  const p = $('#mbmenu');
+  if (!p || p.hidden) return;
+  revealCircle(
+    p,
+    p.__rvAnchor,
+    false,
+    () => {
+      // opened again while it was shrinking: the new menu stays
+      if (menubarState.MB_OPEN < 0) p.hidden = true;
+    },
+    p.__rvMs
+  );
 }
 function closeMenu() {
   menubarState.MB_OPEN = -1;
-  const p = $('#mbmenu');
-  if (p) p.hidden = true;
+  hideMbmenu();
   renderMbar();
 }
 /* ---------- dialogs ---------- */

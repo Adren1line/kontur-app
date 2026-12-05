@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.147 — круговое раскрытие меню и списков, бегущая подсветка, стекло, «барабан» на телефоне
+
+`ui/reveal.js` — `clip-path: circle()` от кнопки-источника (`popReveal`, `initPopReveal`: свойство `hidden` у списков подменено — атрибут ставится в конце сжатия); `ui/motion.js` — `initBusy` (`html.k-busy` на время движения поля), подписи палитры, `morphBox` нижней панели; `ui/hover-pill.js` — общая подсветка группы; `initDrum` в `ui/hscroll.js`. Все числа — в `:root` файла `src/styles/zzzzz-motion.css`.
+
 ## v59.146 — сетка панели свойств
 
 `src/styles/zzzzz-props-grid.css` — сетка строк свойств (последний файл стилей; `--pg-h`, `@container` для узкой панели); `fitLongLabels` в `ui/properties.js` помечает подписи длиннее двух строк классом `long`; группы `.pgrp`, пары `.pgpair`, ряды кнопок `.btnrow`.

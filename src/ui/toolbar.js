@@ -25,7 +25,7 @@ import { emptyDocument, sample } from '../samples/sample.js';
 import { openCatalog } from './catalog.js';
 import { applyOverride } from './command-line.js';
 import { toggleMode } from './keyboard.js';
-import { menubarState, renderMbar } from './menubar.js';
+import { hideMbmenu, menubarState, renderMbar } from './menubar.js';
 import { renderHelp, showTab } from './side-panel.js';
 import { saveUI, themeState } from './theme.js';
 
@@ -148,8 +148,7 @@ function renderOsPop() {
 export function hideMenus() {
   if (typeof menubarState.MB_OPEN !== 'undefined' && menubarState.MB_OPEN >= 0) {
     menubarState.MB_OPEN = -1;
-    const mm = $('#mbmenu');
-    if (mm) mm.hidden = true;
+    hideMbmenu();
     try {
       renderMbar();
     } catch (_) {}

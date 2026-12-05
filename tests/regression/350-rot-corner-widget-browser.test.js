@@ -153,7 +153,7 @@
       await pg.evaluate(() => {
         if (document.getElementById('app').classList.contains('sidehide')) document.getElementById('sideTog').click();
       });
-      await pg.waitForTimeout(500);
+      await pg.waitForTimeout(1200);
       w = await rect(pg, '#rotw');
       const sd = await rect(pg, '#side');
       ok(w && sd && !hit(w, sd), 'the open right panel is not covered: ' + JSON.stringify([w, sd]));

@@ -64,7 +64,8 @@
           }
           if (k === 'dock-more') await pg.screenshot({ path: path.join(A.OUT, `popups-${tag}.png`) });
           await pg.keyboard.press('Escape');
-          await pg.waitForTimeout(150);
+          // the menu of the burger and the phone drawer shrink as a circle for 340 ms (ue1), the lists hide at once
+          await pg.waitForTimeout(450);
           const left = await pg.evaluate(s => [...document.querySelectorAll(s)].filter(e => !e.hidden && e.getBoundingClientRect().width > 1 && getComputedStyle(e).display !== 'none').map(e => e.id || e.className), POPS);
           if (left.length) {
             // the phone drawer is closed by its own toggle, the lists by Esc

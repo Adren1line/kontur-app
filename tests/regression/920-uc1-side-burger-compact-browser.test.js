@@ -1,5 +1,6 @@
 // uc1 in a real browser (playwright): the right panel opens and closes smoothly (a finite width, no jump of the field, no animation with
-// prefers-reduced-motion), it holds no blocks of checks and layers (they are the drop-downs of the header) but keeps the hints and keys;
+// prefers-reduced-motion; since ue1 the movement is the circular reveal of the panel: a clip-path circle that grows from the button, 300–380 ms,
+// not a shift with a fade of 180–240 ms — test 950 checks the circle itself, here only that there is a finite animation and that the panel ends whole), it holds no blocks of checks and layers (they are the drop-downs of the header) but keeps the hints and keys;
 // the burger turns into the logo of the program (the corner, the dashed diagonal, the marker) while the menu is open; the compact mode (F4, the button) hides the panels and brings them back.
 // Pictures: tests/out/uc1-after-*.png. No page errors.
 // @timeout 300
@@ -47,11 +48,20 @@
         const s = document.querySelector('#side'),
           cs = getComputedStyle(s),
           r = s.getBoundingClientRect();
-        return { w: r.width, op: +cs.opacity, vis: cs.visibility, open: s.classList.contains('open'), tr: cs.transitionDuration };
+        const an = s.getAnimations().find(a => a.effect && a.effect.getKeyframes().some(k => k.clipPath));
+        return {
+          w: r.width,
+          op: +cs.opacity,
+          vis: cs.visibility,
+          open: s.classList.contains('open'),
+          tr: cs.transitionDuration,
+          dur: an ? an.effect.getTiming().duration : 0,
+          clip: cs.clipPath
+        };
       });
     // 1. closed: out of reach and invisible, but with a width (it does not jump)
     let s0 = await side();
-    ok(!s0.open && s0.vis === 'hidden' && s0.op === 0 && s0.w > 200, 'closed: ' + JSON.stringify(s0));
+    ok(!s0.open && s0.vis === 'hidden' && s0.w > 200, 'closed: ' + JSON.stringify(s0));
     await pg.screenshot({ path: path.join(OUT, 'uc1-after-closed.png') });
     // 2. opening: in the middle of the animation the panel is half there, then it is fully shown
     await pg.click('#sideTog');
@@ -63,10 +73,10 @@
     // the list of categories is filled as soon as the panel opens, without waiting for the first edit
     ok((await pg.evaluate(() => document.querySelectorAll('#browser .bcat').length)) > 0, 'categories are listed in a freshly opened panel');
     await pg.screenshot({ path: path.join(OUT, 'uc1-after-open.png') });
-    ok(mid.op > 0 && mid.op < 1, 'the opening is not animated: ' + JSON.stringify(mid));
+    ok(mid.dur > 0 && /^circle\(/.test(mid.clip), 'the opening is not animated: ' + JSON.stringify(mid));
     ok(s1.open && s1.vis === 'visible' && s1.op === 1 && isFinite(s1.w) && s1.w >= 240 && s1.w <= 720, 'opened: ' + JSON.stringify(s1));
-    const dur = parseFloat(s1.tr.split(',')[0]) * 1000;
-    ok(dur >= 180 && dur <= 240, 'duration ' + s1.tr);
+    ok(mid.dur >= 300 && mid.dur <= 380, 'duration of the reveal ' + mid.dur);
+    ok(s1.clip === 'none', 'the clip-path stays after the opening: ' + s1.clip);
     // 3. no duplicates of the header drop-downs, the hints and keys are in place
     const inside = await pg.evaluate(() => {
       const s = document.querySelector('#side');
@@ -85,7 +95,7 @@
     await pg.click('#sideTog');
     await pg.waitForTimeout(500);
     const s2 = await side();
-    ok(!s2.open && s2.vis === 'hidden' && s2.op === 0 && Math.abs(s2.w - s1.w) < 1, 'closed again: ' + JSON.stringify(s2));
+    ok(!s2.open && s2.vis === 'hidden' && Math.abs(s2.w - s1.w) < 1, 'closed again: ' + JSON.stringify(s2));
     // 5. prefers-reduced-motion: no animation
     const pr = await ctx.newPage();
     await pr.emulateMedia({ reducedMotion: 'reduce' });

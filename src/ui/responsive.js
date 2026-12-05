@@ -22,6 +22,7 @@ import { selClear } from '../core/model-api.js';
 import { submit } from './command-line.js';
 import { escape } from './keyboard.js';
 import { menubarState, openMenu, syncBurger } from './menubar.js';
+import { revealCircle } from './reveal.js';
 import { saveUI, themeState } from './theme.js';
 import { hideMenus } from './toolbar.js';
 
@@ -133,7 +134,31 @@ export function initResponsive() {
     .map(([id, n]) => `<button data-q="${id}">${n}</button>`)
     .join('');
   document.body.appendChild(quick);
-  const closeMenu = () => document.documentElement.classList.remove('mopen');
+  /** Opens or closes the drawer of the phone: a circle grows from the burger and shrinks back into it (ui/reveal.js). */
+  const setDrawer = open => {
+    const de = document.documentElement;
+    const has = de.classList.contains('mopen');
+    if (open ? has && !de.__drawerClosing : !has || de.__drawerClosing) return;
+    const parts = () => ['#mbar', '#mquick'].map(q => document.querySelector(q)).filter(Boolean);
+    if (open) {
+      de.__drawerClosing = false;
+      parts().forEach(e => e.__rv && e.__rv.cancel());
+      de.classList.add('mopen');
+      parts().forEach(e => revealCircle(e, bm, true));
+    } else {
+      de.__drawerClosing = true;
+      bm.classList.remove('open');
+      const fin = () => {
+        if (!de.__drawerClosing) return;
+        de.__drawerClosing = false;
+        de.classList.remove('mopen');
+      };
+      const ps = parts();
+      ps.forEach((e, i) => revealCircle(e, bm, false, i === 0 ? fin : null));
+      if (!ps.length) fin();
+    }
+  };
+  const closeMenu = () => setDrawer(false);
   // the drawer of the phone: the burger follows the «mopen» class of <html>
   if (typeof MutationObserver !== 'undefined')
     new MutationObserver(syncBurger).observe(document.documentElement, {
@@ -142,8 +167,10 @@ export function initResponsive() {
     });
   bm.onclick = ev => {
     ev.stopPropagation();
-    if (RESP.form === 'phone') document.documentElement.classList.toggle('mopen');
-    else if (menubarState.MB_OPEN === 0) hideMenus();
+    if (RESP.form === 'phone') {
+      const de = document.documentElement;
+      setDrawer(!(de.classList.contains('mopen') && !de.__drawerClosing));
+    } else if (menubarState.MB_OPEN === 0) hideMenus();
     else openMenu(0, bm);
   };
   quick.onclick = ev => {
