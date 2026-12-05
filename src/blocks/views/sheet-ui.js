@@ -9,7 +9,7 @@
  * the sheets, adds viewports, drawings and tables and edits the selected item; the template dialog sets the format,
  * title block and its fields; sheets are printed / saved as PDF (through printing), PNG or an HTML set.
  */
-import { S, dimStyle, docView, stageById, uiHooks, view, visible } from '../../core/document.js';
+import { S, docView, stageById, uiHooks, view, visible } from '../../core/document.js';
 import { samplePts } from '../../core/entity-geometry.js';
 import { $, ctx, swapCtx } from '../../core/env.js';
 import { fmt } from '../../core/geom.js';
@@ -25,7 +25,7 @@ import { SCALES } from '../drafting/index.js';
 import { mlFacing, mlSheetDims } from '../finishes/index.js';
 import { fdBlobSave, furnModel, furnSheets } from '../furniture/index.js';
 import { renderSpec } from '../spec/index.js';
-import { esc, escNum, log, openWindow } from '../uikit/index.js';
+import { esc, log, openWindow } from '../uikit/index.js';
 import {
   H,
   W,
@@ -1674,7 +1674,7 @@ function bindPanel(el) {
         const a = b.dataset.sa;
         if (a.startsWith('tool:')) return startCmd(a.slice(5), a === 'tool:shvp' ? mkVpRect('plan') : mkVpRect('cam'));
         if (a === 'tpl') return openTpl();
-        if (a === 'dimst') return openDimStyle();
+        if (a === 'dimst') return uiHooks.dimStyle && uiHooks.dimStyle();
         if (a === 'print') return sheetsPrint();
         if (a === 'png') return sh && sheetPNG(sh);
         if (a === 'html') return sheetsHTML();
@@ -1994,58 +1994,7 @@ uiHooks.wsSet = id => {
   renderTabs();
 };
 
-/* ---------- dimension style ---------- */
-/** Opens the «Стиль размеров» window: sizes of the dimension text, ticks and extension lines on a sheet, arrow type, rounding and units. */
-function openDimStyle() {
-  const st = dimStyle();
-  const num = (k, n, step = '0.1') =>
-    `<label class="fl">${esc(n)}<input type="number" step="${step}" data-ds="${k}" value="${escNum(st[k], '')}"></label>`;
-  const win = openWindow({
-    id: 'dimStDlg',
-    title: 'Стиль размеров',
-    size: 'm',
-    over: true,
-    closeId: 'dsX',
-    body: `<div class="win-form two">
-  ${num('th', 'Высота текста на листе, мм')}${num('tgap', 'Отступ текста от линии, мм')}
-  ${num('tick', 'Засечка / стрелка, мм')}${num('gap', 'Отступ выносной от объекта, мм')}
-  ${num('ext', 'Выход выносной за размерную, мм')}${num('dle', 'Выход размерной за выносную, мм')}
-  <label class="fl">Окончание<select data-ds="arrow"><option value="" ${st.arrow ? '' : 'selected'}>засечка 45° (архитектурная)</option><option value="1" ${st.arrow ? 'selected' : ''}>стрелка</option></select></label>
-  <label class="fl">Округление<select data-ds="round">${[1, 5, 10, 50].map(r => `<option value="${r}" ${+st.round === r ? 'selected' : ''}>${r} мм</option>`).join('')}</select></label>
-  <label class="fl">Единицы<select data-ds="unit">${['мм', 'см', 'м'].map(u => `<option ${st.unit === u ? 'selected' : ''}>${u}</option>`).join('')}</select></label>
-  <p class="hint">Размеры задаются в миллиметрах листа: в модели и в видах они умножаются на масштаб аннотаций (у вида — его масштаб или свой), поэтому на любом листе выглядят одинаково. Размер, поставленный прямо на лист поверх вида, привязывается к плану (или к 3D) и переходит в этот вид.</p>
-  </div>`,
-    footer: [
-      {
-        n: 'По умолчанию',
-        id: 'dsReset',
-        a: () => {
-          pushUndo();
-          delete S.x.dimStyle;
-          SHT.ras.clear();
-          changed();
-          openDimStyle();
-        }
-      },
-      { n: 'Готово', id: 'dsOk', pri: true, a: w => w.close() }
-    ]
-  });
-  const d = win.el;
-  d.querySelectorAll('[data-ds]').forEach(
-    i =>
-      (i.onchange = () => {
-        pushUndo();
-        const k = i.dataset.ds;
-        S.x.dimStyle = S.x.dimStyle || {};
-        S.x.dimStyle[k] =
-          k === 'arrow' ? !!i.value : k === 'unit' ? i.value : parseFloat(String(i.value).replace(',', '.')) || 0;
-        SHT.ras.clear();
-        changed();
-        dirty();
-      })
-  );
-}
-uiHooks.dimStyle = openDimStyle;
+/* the style of dimensions and texts is edited in ui/text-styles-dialog.js (uiHooks.dimStyle) */
 
 /** Short tab label of a sheet: «План расстановки мебели» → «Мебель»; the full name is in the tooltip and the stamp. */
 const SHEET_SHORT = [

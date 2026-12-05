@@ -3,7 +3,7 @@
  *
  * Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level,
  * stage, modes, current layer), drop-downs that open from them, the panel over the field, the right panel toggle and
- * the bottom dock («Сцена», sheet tabs, command line). The markup is in index.html and the placement in
+ * the bottom dock (sheet tabs, the common tools of «Модель», command line). The markup is in index.html and the placement in
  * styles/zzz-layout.css; this module only wires it: it moves no logic of the elements, each old button keeps its id
  * and its handler and the chips here call the same functions. Chip state (checks count, current layer) is rendered
  * by pure-ish functions that tests call without a browser.
@@ -19,6 +19,7 @@ import { $ } from '../core/env.js';
 import { changed, pushUndo } from '../core/history.js';
 import { curSet } from '../core/model-api.js';
 import { NV } from '../core/xt.js';
+import { initHScroll } from './hscroll.js';
 import { ICON, renderLayers, setLayerOn, toggleLayerLock } from './layers-panel.js';
 import { MENUS } from './menubar.js';
 import { renderIssues } from './side-panel.js';
@@ -27,6 +28,7 @@ import { hideMenus } from './toolbar.js';
 
 const POP = { anchor: null, downFor: null };
 const KEY_DOCK = 'kontur-dock-';
+const KEY_TOOLS = 'kontur-dock-tools';
 
 /** The record of the current layer (S.cur), or the first layer, or null when the project has no layers. */
 function curLayer() {
@@ -222,7 +224,7 @@ function stageMoreItems() {
   return [
     { n: '+ План демонтажа', k: 'красным — что сносится', a: viaMenu('pdemo') },
     { n: '+ План монтажа', k: 'зелёным — новое', a: viaMenu('pmount') },
-    { n: 'Стиль размеров…', a: () => uiHooks.dimStyle && uiHooks.dimStyle() },
+    { n: 'Стили текста и размеров…', a: () => uiHooks.dimStyle && uiHooks.dimStyle() },
     { h: 'Масштаб аннотаций' },
     ...SCALES.map(x => ({
       n: '1:' + x,
@@ -252,13 +254,10 @@ function modesMoreItems() {
 function layerListItems() {
   return S.layers.map(L => ({ n: L.name, c: () => L.name === S.cur, a: () => layerChipPick(L.name) }));
 }
-/** Items of the «⋮» menu of the bottom panel: collapse or expand it, history size, the mode strip. */
+/** Items of the «⋮» menu of the bottom panel: the tools of «Модель», history size, the mode strip (collapsing has its own button). */
 function dockMoreItems() {
-  const dock = $('#dock');
-  const col = dock && dock.classList.contains('collapsed');
   return [
-    { n: col ? 'Развернуть панель' : 'Свернуть панель', a: () => setDock(!col) },
-    { n: 'Командная строка', k: 'ввод с клавиатуры', a: () => typeInCmd() },
+    { n: 'Инструменты «Модель»', c: () => toolsOn(), a: () => setTools(!toolsOn()) },
     { n: 'Журнал команд: развернуть / свернуть', a: () => toggleHist() },
     { n: 'Полоска режимов', c: () => !document.documentElement.classList.contains('nostrip'), a: () => toggleStrip() }
   ];
@@ -267,7 +266,13 @@ function dockMoreItems() {
 function tabItems() {
   return [...document.querySelectorAll('#tabs [data-tab]')]
     .filter(b => b.dataset.tab !== 'new')
-    .map(b => ({ n: b.textContent, c: () => b.classList.contains('on'), a: () => b.click() }));
+    .map(b => ({ n: b.textContent, c: () => b.classList.contains('on'), a: () => b.click() }))
+    .concat([{ n: '+ Новый лист', a: () => newSheet() }]);
+}
+/** Adds a sheet through the hidden «+» tab of the tab strip (the one handler of the new sheet). */
+function newSheet() {
+  const n = document.querySelector('#tabs [data-tab="new"]');
+  if (n) n.click();
 }
 
 /* ---------- dock ---------- */
@@ -284,12 +289,32 @@ function setDock(collapsed, save = true) {
   dock.classList.remove('typing');
   const t = $('#dockTog');
   if (t) {
+    const nm = collapsed ? 'Развернуть нижнюю панель' : 'Свернуть нижнюю панель';
     t.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    t.title = nm;
+    t.setAttribute('aria-label', nm);
     t.textContent = collapsed ? '▴' : '▾';
   }
   if (save)
     try {
       localStorage.setItem(KEY_DOCK + formNow(), collapsed ? '1' : '0');
+    } catch (_) {}
+}
+/** True while the common tools of «Модель» are shown in the bottom panel. */
+function toolsOn() {
+  const d = $('#dock');
+  return !!d && d.classList.contains('tools-on');
+}
+/** Shows or hides the common tools of «Модель» (button «Модель» of the tab strip, item of the lists); the choice is kept. */
+function setTools(on, save = true) {
+  const d = $('#dock');
+  if (!d) return;
+  d.classList.toggle('tools-on', on);
+  const m = document.querySelector('#tabs [data-tab="m"]');
+  if (m) m.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (save)
+    try {
+      localStorage.setItem(KEY_TOOLS, on ? '1' : '0');
     } catch (_) {}
 }
 /** Sets the bottom panel to the state stored for the current form (collapsed by default on a tablet and a phone). */
@@ -462,10 +487,28 @@ export function initLayout() {
   bind('#dockTog', () => setDock(!$('#dock').classList.contains('collapsed')));
   bind('#dockMore', () => popMenu($('#dockMore'), dockMoreItems(), 'right'));
   bind('#dockCur', () => popMenu($('#dockCur'), tabItems()));
-  bind('#dockAdd', () => {
-    const n = document.querySelector('#tabs [data-tab="new"]');
-    if (n) n.click();
-  });
+  // «Модель» of the tab strip: a press on the open tab shows or hides the common tools, on another tab opens them
+  const tabsEl = $('#tabs');
+  if (tabsEl)
+    tabsEl.addEventListener(
+      'click',
+      ev => {
+        const m = ev.target.closest && ev.target.closest('[data-tab="m"]');
+        if (m) setTools(m.classList.contains('on') ? !toolsOn() : true);
+      },
+      true
+    );
+  let tl = '1';
+  try {
+    tl = localStorage.getItem(KEY_TOOLS) || '1';
+  } catch (_) {}
+  setTools(tl !== '0', false);
+  initHScroll($('#tabsWrap'), '#tabs');
+  initHScroll($('#toolsWrap'), '#sceneTools');
+  // the palette: a column on the desk (the tool group scrolls), a strip on a phone (the strip itself scrolls)
+  const tl_ = $('#tools');
+  if (tl_)
+    initHScroll($('#toolsHs'), () => (formNow() === 'phone' ? tl_ : tl_.querySelector('.tmain') || tl_), 'xy', tl_);
   bind('#dockKb', () => typeInCmd());
   bind('#histTog', () => toggleHist());
   dockDefault();

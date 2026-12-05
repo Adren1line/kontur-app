@@ -71,14 +71,15 @@ Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the 
 | `cadxGo` | 885 | — | Reads the options of the export window, closes it and saves the chosen drawing as DWG or DXF |
 | `openCadImport` | 915 | в |  |
 
-### src/blocks/io/cad-graph.js (91 строк)
+### src/blocks/io/cad-graph.js (121 строк)
 
 Object graph of a drawing database built from a neutral CAD document (io/cad-doc.js): every table, record, dictionary, layout and entity gets a handle and an o…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `cadGraph` | 9 | в | Builds the graph |
-| `hx` | 91 | в | Handle as upper-case hex (DXF) |
+| `cadFontFile` | 118 | — | File name of a font family for the table of text styles |
+| `hx` | 121 | в | Handle as upper-case hex (DXF) |
 
 ### src/blocks/io/cad-import.js (685 строк)
 
@@ -103,7 +104,7 @@ Import of DWG and DXF drawings onto the plan
 | `wallsFromLines` | 605 | — | Selected lines / polylines of an imported plan → walls |
 | `wallsFromSelection` | 657 | э | Command «Стены по линиям»: the selected lines of an imported plan become walls of the matching thickness (shell 1) |
 
-### src/blocks/io/cad-record.js (661 строк)
+### src/blocks/io/cad-record.js (678 строк)
 
 A stand-in for CanvasRenderingContext2D that records vector geometry into a CAD document
 
@@ -120,7 +121,7 @@ A stand-in for CanvasRenderingContext2D that records vector geometry into a CAD 
 | `lum` | 178 | — |  |
 | `cdist` | 179 | — |  |
 | `cadRecorder` | 182 | в | Creates the recording context |
-| `invert` | 654 | — |  |
+| `invert` | 671 | — |  |
 
 ### src/blocks/io/dwg-bits.js (425 строк)
 
@@ -178,7 +179,7 @@ DXF reader (R12…2018, ASCII): layers, blocks and the model-space entities in a
 | `dxfHatch` | 328 | — | HATCH groups → { t:'HATCH', solid, loops } |
 | `arcFromBulge` | 412 | в | Points of a bulge arc between a and b (end excluded), appended to out |
 
-### src/blocks/io/dxf-write.js (485 строк)
+### src/blocks/io/dxf-write.js (491 строк)
 
 DXF writer, AutoCAD 2000 (AC1015) with the full set of tables, dictionaries and layouts, so the file opens without repair in AutoCAD, nanoCAD, BricsCAD, Компас…
 

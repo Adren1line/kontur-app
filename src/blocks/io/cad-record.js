@@ -304,6 +304,11 @@ export function cadRecorder(cad, opt) {
     const m = String(st.font).match(/(\d+(?:\.\d+)?)px/);
     return m ? +m[1] : 10;
   };
+  /** Family name of the canvas font (the first of the list): it goes into the file as the font of the text. */
+  const fontFamily = () => {
+    const m = String(st.font).match(/px\s+(?:"([^"]+)"|'([^']+)'|([^,"']+))/);
+    return m ? (m[1] || m[2] || m[3] || '').trim() : '';
+  };
   const doText = (s, x, y, maxW, fillS) => {
     s = String(s ?? '');
     if (!s.trim()) return;
@@ -329,7 +334,19 @@ export function cadRecorder(cad, opt) {
       const tw = mctx.measureText(s).width;
       if (tw > maxW && tw > 0) wf = Math.max(0.3, maxW / tw);
     }
-    cadAdd(cad, { t: 'text', p, s, h: em * 0.7, rot: Math.abs(rot) < 1e-6 ? 0 : rot, ha, va, wf, ...props(c) });
+    const font = fontFamily();
+    cadAdd(cad, {
+      t: 'text',
+      p,
+      s,
+      h: em * 0.7,
+      rot: Math.abs(rot) < 1e-6 ? 0 : rot,
+      ha,
+      va,
+      wf,
+      ...(font ? { font } : {}),
+      ...props(c)
+    });
   };
   const arcW = (x, y, r, a0, a1, ccw) => {
     const TAU = Math.PI * 2;

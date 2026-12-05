@@ -21,6 +21,9 @@
 |---|---|---|
 | `S.x.phaseMode` | — | — |
 | `S.x.planZ` | view2d 1 | — |
+| `S.x.dimStyle` | — | — |
+| `S.x.fv` | — | — |
+| `S.x.textStyle` | — | — |
 
 Типы объектов (`owns.types`); в колонке — другие блоки, проверяющие литерал типа (`X.type === '…'`, `switch`, `includes`), и число проверок:
 
@@ -45,7 +48,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/drafting/index.js` (30 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (32 из 62) используются только внутри блока.
+Точка входа блока — `src/blocks/drafting/index.js` (36 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (33 из 69) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -68,10 +71,16 @@
 | `PHM` | `src/blocks/drafting/phases.js` | shell (1) |
 | `setPhaseMode` | `src/blocks/drafting/phases.js` | shell (1), views (1) |
 | `mkPline` | `src/blocks/drafting/polyline.js` | commands (1) |
+| `fontOptions` | `src/blocks/drafting/text.js` | shell (1) |
 | `mkText` | `src/blocks/drafting/text.js` | commands (1) |
 | `SCALES` | `src/blocks/drafting/text.js` | views (3), shell (2) |
 | `textEditor` | `src/blocks/drafting/text.js` | shell (1) |
+| `tFont` | `src/blocks/drafting/text.js` | shell (1) |
 | `tH` | `src/blocks/drafting/text.js` | shell (1) |
+| `weightOptions` | `src/blocks/drafting/text.js` | shell (1) |
+| `projectFontSet` | `src/blocks/drafting/text-styles.js` | shell (1) |
+| `styleSet` | `src/blocks/drafting/text-styles.js` | shell (1) |
+| `stylesReset` | `src/blocks/drafting/text-styles.js` | shell (1) |
 | `addVertex` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
 | `canRemoveVertex` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
 | `deleteHoveredVertex` | `src/blocks/drafting/vertex-edit.js` | shell (1) |
@@ -86,13 +95,13 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 15 / 161 | ок |
-| kernel | 0 | 14 / 40 | ок |
-| model | 1 | 15 / 101 | ок |
+| geometry | 0 | 15 / 158 | ок |
+| kernel | 0 | 14 / 49 | ок |
+| model | 1 | 16 / 109 | ок |
 | commands | 2 | 10 / 25 | ок |
 | routing | 2 | 1 / 1 | мимо depends |
-| uikit | 2 | 13 / 18 | ок |
-| view2d | 2 | 15 / 51 | ок |
+| uikit | 2 | 13 / 19 | ок |
+| view2d | 2 | 15 / 53 | ок |
 | view3d | 2 | 2 / 6 | мимо depends |
 | building | 3a | 4 / 4 | мимо depends |
 | hvac | 3b | 1 / 1 | мимо depends, выше слоем |
@@ -122,7 +131,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/drafting/annot-xt.js` | 138 | XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m… |
+| `src/blocks/drafting/annot-xt.js` | 225 | XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m… |
 | `src/blocks/drafting/annotations.js` | 319 | Annotations: callouts (notes), section marks, node marks |
 | `src/blocks/drafting/arcs.js` | 188 | Arc command variants (3 points, start-centre-end, tangent…) |
 | `src/blocks/drafting/dim-commands.js` | 266 | Dimension commands: aligned, angular, radius, diameter, chain, baseline |
@@ -137,10 +146,11 @@
 | `src/blocks/drafting/polyline.js` | 282 | Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command |
 | `src/blocks/drafting/prims-xt.js` | 218 | XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the registry of element types: plan primitives, snap points, sample points, mapping (mo… |
 | `src/blocks/drafting/stages.js` | 489 | Стадии черчения (раздел «Черчение») |
-| `src/blocks/drafting/text.js` | 234 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
+| `src/blocks/drafting/text-styles.js` | 41 | Owner of the styles of text and dimensions in the document: S.x.textStyle (default style of new texts), S.x.dimStyle (style of dimensions) and S.x.fv (version… |
+| `src/blocks/drafting/text.js` | 257 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
 | `src/blocks/drafting/vertex-edit.js` | 101 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
 
-Итого: 17 модулей, 5916 строк.
+Итого: 18 модулей, 6067 строк.
 <!-- auto:end -->
 
 ## Инварианты

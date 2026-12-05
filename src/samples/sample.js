@@ -33,7 +33,7 @@ function defaultLayers() {
   ].map(([name, color]) => ({ name, color, on: true, lock: false }));
 }
 /** Puts the empty document: the default layers, wall types, engineering data and settings, no elements, no levels, sheets or stages. Used by the start of the program and by «Новый чертёж». */
-export function emptyDocument() {
+export function emptyDocument(fv = 2) {
   hideReset();
   layersSet(defaultLayers());
   curSet('Стены');
@@ -46,14 +46,14 @@ export function emptyDocument() {
   ceilSet(2700);
   curWtSet('wt_gb');
   profilesSet(defaultProfiles());
-  xSet(defaultX());
+  xSet(defaultX(fv));
 }
 /** Builds a demo project: the house with the second light (default) or the two-level flat ('flat'). */
 export function sample(kind) {
   // the regression tests start from their own fixture project
   if (typeof window !== 'undefined' && window.__legacySample && typeof window.__sampleFixture === 'function')
     return window.__sampleFixture();
-  emptyDocument();
+  emptyDocument(1); // the demo projects keep the font they were drawn with (the new default Montserrat is for new projects)
   const E = (layer, o) => {
     o.id = newId();
     o.layer = layer;

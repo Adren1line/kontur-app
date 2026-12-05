@@ -61,7 +61,7 @@ import {
 } from '../blocks/catalog/index.js';
 import { issuesNow, validate } from '../blocks/checks/index.js';
 import { CMDS, commandsState, mkDuct, placeOnWall, startCmd } from '../blocks/commands/index.js';
-import { initDynamicInput, modifyState, textEditor } from '../blocks/drafting/index.js';
+import { initDynamicInput, modifyState, tFont, textEditor } from '../blocks/drafting/index.js';
 import { clipModel, clipStations } from '../blocks/electrical/conduit-clips.js';
 import {
   SER_OWN,
@@ -225,6 +225,8 @@ import {
   addSpec,
   addStarterSet,
   addViewVp,
+  albDocHTML,
+  albumData,
   albumSheetsDoc,
   arStart,
   arState,
@@ -250,9 +252,31 @@ import {
   viewsList
 } from '../blocks/views/index.js';
 import { assetSanitize } from '../core/doc-sanitize.js';
-import { S, docView, documentState, in2d, uiHooks, view, visible, wsView } from '../core/document.js';
+import {
+  S,
+  dimStyle,
+  docView,
+  documentState,
+  ensureLayer,
+  in2d,
+  textStyle,
+  uiHooks,
+  view,
+  visible,
+  wsView
+} from '../core/document.js';
 import { samplePts } from '../core/entity-geometry.js';
 import { $, cin, cv } from '../core/env.js';
+import {
+  FONT_DEFAULT,
+  FONT_REG,
+  ensureFont,
+  fontCss,
+  fontFaceCss,
+  fontHooks,
+  fontInstalled,
+  fontStack
+} from '../core/fonts.js';
 import { P, polyCentroid } from '../core/geom.js';
 import { KEY, addEnt, changed, pushUndo, restore, save, saveBoot, snapshot } from '../core/history.js';
 import { MB, meshState } from '../core/mesh.js';
@@ -289,6 +313,7 @@ import {
   solidPushFace,
   solidPushRect
 } from '../ui/solid-editor.js';
+import { dimSampleSvg, openTextStyles, textSampleHtml } from '../ui/text-styles-dialog.js';
 import { GRP, GRPL } from '../ui/tool-groups.js';
 import { TOOL_SVG, initToolbar, syncModes } from '../ui/toolbar.js';
 import { openVault, vaultLockScreen, vaultUpgrade } from '../ui/vault-ui.js';
@@ -306,8 +331,7 @@ function xBoot() {
   $('#wsmenu').innerHTML =
     '<div class="mh">Раздел</div>' +
     WS.map(
-      w =>
-        `<button data-ws="${esc(w.id)}"><b style="width:32px;color:var(--accent);font-size:11px">${esc(w.ab)}</b>${esc(w.n)}</button>`
+      w => `<button data-ws="${esc(w.id)}"><b class="wab">${esc(w.ab)}</b><span class="wnm">${esc(w.n)}</span></button>`
     ).join('');
   $('#wsmenu').onclick = ev => {
     const b = ev.target.closest('button');
@@ -482,6 +506,8 @@ function xBoot() {
     specThumbsBatch,
     specThumbsForget,
     albumSheetsDoc,
+    albDocHTML,
+    albumData,
     openSpecAlbum,
     openAlbumEditor,
     enterMS,
@@ -531,6 +557,15 @@ function xBoot() {
     pwRuns,
     openCatalog,
     openProfiles,
+    openTextStyles,
+    updateProps,
+    ensureLayer,
+    tFont,
+    dimStyle,
+    textStyle,
+    dimSampleSvg,
+    textSampleHtml,
+    fonts: { FONT_REG, ensureFont, fontInstalled, fontFaceCss, fontCss, fontStack },
     openSanLib,
     openLevels,
     openFurnDraw_: openFurnDraw,
@@ -803,6 +838,10 @@ try {
   log(
     'Разделы — в шапке. Инструменты раздела — слева, по группам; любую команду можно ввести здесь (Справка → Горячие клавиши и команды)'
   );
+  // the built-in font: the canvas does not load it by itself — the weights of the owner (Light, Regular) and the rest at the start, the plan redraws itself when they arrive
+  fontHooks.onLoad = dirty;
+  for (const w of [300, 400, 500, 600, 700]) ensureFont(FONT_DEFAULT, w, false);
+  ensureFont(FONT_DEFAULT, 400, true);
   document.fonts && document.fonts.ready.then(dirty);
   cin.focus({ preventScroll: true });
   loop();

@@ -60,6 +60,8 @@
     await pg.screenshot({ path: path.join(OUT, 'uc1-after-open-mid.png') });
     await pg.waitForTimeout(450);
     const s1 = await side();
+    // the list of categories is filled as soon as the panel opens, without waiting for the first edit
+    ok((await pg.evaluate(() => document.querySelectorAll('#browser .bcat').length)) > 0, 'categories are listed in a freshly opened panel');
     await pg.screenshot({ path: path.join(OUT, 'uc1-after-open.png') });
     ok(mid.op > 0 && mid.op < 1, 'the opening is not animated: ' + JSON.stringify(mid));
     ok(s1.open && s1.vis === 'visible' && s1.op === 1 && isFinite(s1.w) && s1.w >= 240 && s1.w <= 720, 'opened: ' + JSON.stringify(s1));

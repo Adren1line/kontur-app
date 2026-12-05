@@ -21,7 +21,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (0 из 14) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (0 из 28) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -33,12 +33,26 @@
 | `ctx` | `src/core/env.js` | building (21), drafting (10), electrical (7), finishes (6), hvac (6), plumbing (6), views (6), furniture (5), network (3), commands (2), routing (2), view2d (2), heating (1), view3d (1) |
 | `cv` | `src/core/env.js` | shell (5), io (1), view2d (1), views (1) |
 | `D2R` | `src/core/env.js` | building (8), drafting (8), plumbing (5), shell (5), furniture (3), commands (2), electrical (2), hvac (2), io (2), view2d (2), view3d (2), views (2), routing (1), uikit (1) |
-| `DS` | `src/core/env.js` | drafting (4), model (2), views (1) |
+| `DS` | `src/core/env.js` | drafting (3), model (1), views (1) |
 | `HAS3` | `src/core/env.js` | shell (2), view3d (2), views (2), io (1) |
 | `INPUT` | `src/core/env.js` | view2d (2), model (1), shell (1) |
 | `swapCtx` | `src/core/env.js` | views (2), io (1) |
-| `TAU` | `src/core/env.js` | plumbing (9), electrical (8), drafting (7), building (6), furniture (4), geometry (4), hvac (4), catalog (2), io (2), routing (2), view2d (2), views (2), finishes (1), network (1), shell (1), view3d (1) |
-| `TFONT` | `src/core/env.js` | building (8), views (7), electrical (4), finishes (3), drafting (2), hvac (2), network (2), routing (2), commands (1), model (1), view2d (1), view3d (1) |
+| `TAU` | `src/core/env.js` | plumbing (9), drafting (8), electrical (8), building (6), furniture (4), geometry (4), hvac (4), catalog (2), io (2), routing (2), view2d (2), views (2), finishes (1), network (1), shell (1), view3d (1) |
+| `TFONT` | `src/core/env.js` | building (8), views (7), electrical (4), finishes (3), hvac (2), network (2), routing (2), commands (1), drafting (1), model (1), view2d (1), view3d (1) |
+| `ensureFont` | `src/core/fonts.js` | drafting (1), shell (1), view2d (1) |
+| `FONT_ARCH_PENDING` | `src/core/fonts.js` | shell (1) |
+| `FONT_DEFAULT` | `src/core/fonts.js` | shell (2), model (1) |
+| `FONT_GROUPS` | `src/core/fonts.js` | drafting (1), shell (1) |
+| `FONT_LEGACY` | `src/core/fonts.js` | model (1) |
+| `FONT_REG` | `src/core/fonts.js` | shell (2), drafting (1) |
+| `FONT_WEIGHTS` | `src/core/fonts.js` | drafting (2) |
+| `fontCss` | `src/core/fonts.js` | shell (2), drafting (1), model (1), view2d (1) |
+| `fontFaceCss` | `src/core/fonts.js` | shell (1), views (1) |
+| `fontHooks` | `src/core/fonts.js` | shell (1) |
+| `fontInstalled` | `src/core/fonts.js` | shell (2), drafting (1) |
+| `fontKeepsLook` | `src/core/fonts.js` | drafting (1), view2d (1) |
+| `fontStack` | `src/core/fonts.js` | shell (1) |
+| `fontWeight` | `src/core/fonts.js` | drafting (2), view2d (1) |
 
 ## Зависимости
 
@@ -62,8 +76,9 @@
 |---|---|---|
 | `src/core/bus.js` | 69 | bus — the event bus of the kernel: blocks announce what happened (emit) and other blocks react (on) without importing each other |
 | `src/core/env.js` | 45 | Environment: DOM handles of the main canvas and command input, colour constants, math constants |
+| `src/core/fonts.js` | 143 | Fonts of the drawing text and dimensions: the register (built-in, Windows by name, old ones), the CSS stack with a fallback for every font, the weight of a tex… |
 
-Итого: 2 модулей, 114 строк.
+Итого: 3 модулей, 257 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -76,7 +76,10 @@
         'it sits in the bottom-right corner: ' + JSON.stringify(w)
       );
       ok(w.r - w.l <= 280, 'compact: ' + (w.r - w.l) + ' px');
-      for (const s of ['#dock', '#v3bar', '#status', '#side']) ok(!hit(w, await rect(pg, s)), 'does not cover ' + s);
+      // the closed right panel keeps its box (it is animated by opacity), so only a visible one counts
+      const sideShown = await pg.evaluate(() => getComputedStyle(document.querySelector('#side')).visibility !== 'hidden');
+      for (const s of ['#dock', '#v3bar', '#status', '#side'])
+        if (s !== '#side' || sideShown) ok(!hit(w, await rect(pg, s)), 'does not cover ' + s);
       const tips = await pg.evaluate(() =>
         ['rotCcw', 'rotCompass', 'rotVal', 'rotCw', 'rotLine'].map(i => document.getElementById(i).title)
       );

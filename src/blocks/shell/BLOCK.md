@@ -23,7 +23,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (99 из 143) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (103 из 147) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -79,26 +79,26 @@
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 17 / 52 | ок |
-| kernel | 0 | 30 / 56 | ок |
-| model | 1 | 29 / 185 | ок |
+| kernel | 0 | 31 / 70 | ок |
+| model | 1 | 30 / 198 | ок |
 | catalog | 2 | 11 / 58 | ок |
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 23 / 70 | ок |
 | io | 2 | 5 / 25 | ок |
 | routing | 2 | 5 / 26 | ок |
 | spec | 2 | 7 / 12 | ок |
-| uikit | 2 | 29 / 74 | ок |
-| view2d | 2 | 22 / 74 | ок |
+| uikit | 2 | 30 / 77 | ок |
+| view2d | 2 | 23 / 75 | ок |
 | view3d | 2 | 13 / 55 | ок |
 | building | 3a | 13 / 97 | ок |
-| drafting | 3a | 10 / 28 | ок |
+| drafting | 3a | 11 / 34 | ок |
 | electrical | 3b | 7 / 47 | ок |
 | finishes | 3b | 3 / 12 | ок |
 | furniture | 3b | 1 / 17 | ок |
 | heating | 3b | 1 / 1 | ок |
 | hvac | 3b | 3 / 29 | ок |
 | plumbing | 3b | 8 / 57 | ок |
-| views | 3b | 7 / 41 | ок |
+| views | 3b | 8 / 44 | ок |
 | agent | 4 | 3 / 15 | мимо depends |
 | samples | 5 | 2 / 3 | мимо depends, выше слоем |
 
@@ -123,36 +123,38 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 819 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 858 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
 | `src/ui/compact.js` | 73 | Compact mode of the interface: one button («Компактно» in the first row, then the small round button in the corner), the key F4 and the command КОМПАКТ hide ev… |
 | `src/ui/context-menu.js` | 232 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
+| `src/ui/hscroll.js` | 141 | Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk |
 | `src/ui/keyboard.js` | 231 | Keyboard shortcuts and mode toggles |
 | `src/ui/layer-switch.js` | 217 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
 | `src/ui/layers-panel.js` | 120 | Layers panel |
-| `src/ui/layout.js` | 531 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
-| `src/ui/menubar.js` | 750 | Menu bar and small dialogs |
+| `src/ui/layout.js` | 574 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
+| `src/ui/menubar.js` | 751 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 340 | Engineering dialog (groups, panel, collector) |
 | `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 515 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
-| `src/ui/properties.js` | 728 | Properties panel of the selection |
+| `src/ui/properties.js` | 729 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 93 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
 | `src/ui/responsive.js` | 370 | Phones, tablets and laptops with a touchpad |
 | `src/ui/rot-widget.js` | 148 | Corner widget of the screen rotation: a compact plaque in the bottom-right corner of the plan field (and of the active viewport window of a sheet) with the com… |
 | `src/ui/screen-hide.js` | 140 | On-screen visibility of single objects: «Скрыть выделенное», «Скрыть остальное», «Скрыть всё», «Вернуть всё» and «Показать выделенное» (zoom to the selection)… |
 | `src/ui/screen-rotate.js` | 128 | Screen rotation of the 2D plan: the command ПОВОРОТЭКРАНА (angle by number, [Линия] — a wall or a line becomes horizontal, [+90], [−90], [Сброс]), the item of… |
 | `src/ui/short-labels.js` | 282 | Short labels for the interface |
-| `src/ui/side-panel.js` | 520 | Side panel: tools of the workspace, help, issues |
+| `src/ui/side-panel.js` | 530 | Side panel: tools of the workspace, help, issues |
 | `src/ui/skins-panel.js` | 375 | «Свои модели изделий»: the list of factory parts whose graphics can be replaced by a catalogue model (slots of core/skins.js), the assignment of a model to a p… |
 | `src/ui/solid-editor.js` | 1937 | Editor of solid bodies («Тело»), modelled on SketchUp: - draw on any face (or on the floor / a wall around the body): rectangle, line (polygon), circle; - Push… |
 | `src/ui/spec-catalog.js` | 38 | Specification section «Мебель и оборудование из каталога»: the catalog instances (type inst) with article and price; docs/spec.js sorts the rows by layer and t… |
 | `src/ui/spec-colors.js` | 61 | Specification section «Цвета и покрытия (RAL Classic / NCS)»: the colours of the elements (RAL Classic and NCS for paint colours, the name for metals), summed… |
 | `src/ui/spec-thumbs.js` | 400 | Miniatures of the specification rows, rendered from models (owner 2026-12-05: «миниатюры снимаются с моделей») |
+| `src/ui/text-styles-dialog.js` | 264 | The window «Стили текста и размеров» (Настройки → Текст и размеры; also from the sheet menu and the panel of the dimension): the default style of new texts (S.… |
 | `src/ui/theme.js` | 307 | UI settings and themes |
 | `src/ui/tool-groups.js` | 225 | Split-button tool groups and repeat of the last tool |
 | `src/ui/toolbar.js` | 357 | Toolbar: icons, buttons, snap popup |
@@ -160,7 +162,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 519 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 36 модулей, 13770 строк.
+Итого: 38 модулей, 14269 строк.
 <!-- auto:end -->
 
 ## Инварианты

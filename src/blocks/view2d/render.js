@@ -6,6 +6,7 @@
 import {
   OSN,
   S,
+  dimStyle,
   docView,
   documentState,
   hasLeader,
@@ -21,6 +22,7 @@ import {
 } from '../../core/document.js';
 import { flatCat, instHull, samplePts, textW } from '../../core/entity-geometry.js';
 import { C, D2R, TAU, TFONT, cin, ctx } from '../../core/env.js';
+import { ensureFont, fontCss, fontKeepsLook, fontWeight } from '../../core/fonts.js';
 import {
   P,
   add,
@@ -152,22 +154,27 @@ export function strokePrims(pr) {
   ctx.stroke();
 }
 export const seg = (a, b) => strokePrims([{ t: 's', a, b }]);
-export function drawTextW(p, s, h, rot, color, align) {
+/** Draws a label in world units; f — font { font, wt, ital } (by default the font of the dimension style: the labels of notes, sections and angular dimensions follow it). */
+export function drawTextW(p, s, h, rot, color, align, f) {
   const px = h * view.k,
     a = w2s(p);
+  const fo = f || dimStyle();
   ctx.save();
   ctx.translate(a.x, a.y);
   ctx.rotate(-rot);
   ctx.fillStyle = color;
   if (px < 4) {
-    const w = textW(s, h) * view.k;
+    const w = textW(s, h, fo) * view.k;
     ctx.globalAlpha *= 0.45;
     ctx.fillRect(align === 'center' ? -w / 2 : 0, -px, Math.max(1, w), Math.max(1, px * 0.7));
   } else {
-    ctx.font = `${px}px ${TFONT}`;
+    ensureFont(fo.font, fontWeight(fo), !!fo.ital);
+    cadKeep.on = fontKeepsLook(fo.font);
+    ctx.font = fontCss(fo, px);
     ctx.textAlign = align;
     ctx.textBaseline = 'alphabetic';
     ctx.fillText(s, 0, 0);
+    cadKeep.on = false;
   }
   ctx.restore();
 }
@@ -1537,6 +1544,8 @@ const CAD_PEN = {
   vbox: 0.25,
   sbox: 0.25
 };
+/** While a text of a chosen font (built-in or Windows by name) is drawn, the CAD display keeps its font and slant: the owner's choice shows on the plan. The fonts of old projects (IBM Plex Sans) keep the CAD look. */
+export const cadKeep = { on: false };
 const CAD_FONT = '"Roboto Condensed","Arial Narrow","PT Sans Narrow",sans-serif';
 const CAD_SLANT = Math.tan((15 * Math.PI) / 180);
 /** Mutable state of this module that other modules read or change. */
@@ -2172,7 +2181,7 @@ export function installCadShim(c) {
     const fillText = P2.fillText,
       fill = P2.fill,
       strokeText = P2.strokeText;
-    const live = () => CAD.world && !CAD.ui && cadOn();
+    const live = () => CAD.world && !CAD.ui && cadOn() && !cadKeep.on;
     Object.defineProperty(c, 'lineWidth', {
       configurable: true,
       get() {

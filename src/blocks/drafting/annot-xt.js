@@ -9,13 +9,33 @@
  * Entities: dim { kind: 'al' | …, a, b, loc }, text { p, s, h | ph (anno), rot, font, align, … } — see
  * dim-commands.js, text.js.
  */
-import { dimStyle } from '../../core/document.js';
-import { closedSegs, dimGeom } from '../../core/entity-geometry.js';
-import { DS, ctx } from '../../core/env.js';
-import { P, add, inPoly, mul, nrm, sub } from '../../core/geom.js';
+import { DIM_ENDS, dimOwn, docFont, view } from '../../core/document.js';
+import { closedSegs, dimEndPrims, dimGeom } from '../../core/entity-geometry.js';
+import { TAU, ctx } from '../../core/env.js';
+import { FONT_WEIGHTS, fontWeight } from '../../core/fonts.js';
+import { add, inPoly, sub } from '../../core/geom.js';
 import { XT } from '../../core/xt.js';
-import { drawTextW, pathPoly, strokePrims } from '../view2d/index.js';
-import { FONTS, drawTextE, textBoxE, textEditor, textPanel } from './text.js';
+import { drawTextW, pathPoly, strokePrims, w2s } from '../view2d/index.js';
+import { FONTS, drawTextE, fontLabel, textBoxE, textEditor, textPanel } from './text.js';
+
+/** Draws the endings of a dimension line: lines, filled arrows and dots (dimEndPrims). */
+function drawDimEnds(g, col) {
+  const pr = dimEndPrims(g);
+  const lines = pr.filter(q => q.t === 's');
+  if (lines.length) strokePrims(lines);
+  ctx.fillStyle = col;
+  for (const q of pr) {
+    if (q.t === 'poly') {
+      pathPoly(q.pts);
+      ctx.fill();
+    } else if (q.t === 'dot') {
+      const c = w2s(q.c);
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, Math.max(1, q.r * view.k), 0, TAU);
+      ctx.fill();
+    }
+  }
+}
 
 XT.dim = {
   prims: e => {
@@ -51,23 +71,70 @@ XT.dim = {
     strokePrims(g.segs.map(([a, b]) => ({ t: 's', a, b })));
     ctx.setLineDash([]);
     ctx.lineWidth = o.hover ? 2.6 : 1.8;
-    if (dimStyle().arrow && g.p1 && g.p2) {
-      // filled arrows pointing out to the extension lines
-      const u = nrm(sub(g.p2, g.p1)),
-        n = P(-u.y, u.x),
-        L = DS.tick * 2.2,
-        hw = DS.tick * 0.45;
-      ctx.fillStyle = col;
-      for (const [p, d] of [
-        [g.p1, 1],
-        [g.p2, -1]
-      ]) {
-        const b = add(p, mul(u, L * d));
-        pathPoly([p, add(b, mul(n, hw)), sub(b, mul(n, hw))]);
-        ctx.fill();
-      }
-    } else strokePrims(g.ticks.map(([a, b]) => ({ t: 's', a, b })));
-    drawTextW(g.tp, g.txt, DS.th, g.rot, col, 'center');
+    drawDimEnds(g, col);
+    drawTextW(g.tp, g.txt, g.D.th, g.rot, col, 'center', g.D.st);
+  },
+  fields: e => {
+    const own = [['def', 'как в стиле']];
+    return [
+      { l: 'Окончание', k: 'dend', sel: own.concat(Object.entries(DIM_ENDS)) },
+      { l: 'Размер окончания, мм', k: 'dtick', num: true },
+      { l: 'Шрифт', k: 'dfont', sel: own.concat(FONTS.map(f => [f, fontLabel(f)])) },
+      { l: 'Начертание', k: 'dwt', sel: own.concat(FONT_WEIGHTS.map(([w, n]) => [String(w), n])) },
+      { l: 'Высота текста на листе, мм', k: 'dth', num: true },
+      {
+        l: 'Положение текста',
+        k: 'dpos',
+        sel: own.concat([
+          ['above', 'над линией'],
+          ['break', 'в разрыве линии']
+        ])
+      },
+      { l: 'Вернуть стиль размеров', k: 'dreset', bool: true, tip: e.ds ? 'есть свои параметры' : '' }
+    ];
+  },
+  /** Values of the fields of a dimension: its own override, else (numbers) the value of the style. */
+  get: (e, k) => {
+    const o = e.ds || {},
+      st = dimOwn(e);
+    return k === 'dend'
+      ? o.end || 'def'
+      : k === 'dfont'
+        ? o.font || 'def'
+        : k === 'dwt'
+          ? o.wt
+            ? String(o.wt)
+            : 'def'
+          : k === 'dpos'
+            ? o.pos || 'def'
+            : k === 'dtick'
+              ? st.tick
+              : k === 'dth'
+                ? st.th
+                : k === 'dreset'
+                  ? false
+                  : undefined;
+  },
+  /** Writes a field of a dimension into its own style e.ds ('def' removes the override; «Вернуть стиль» removes all); true — handled. */
+  set: (e, k, raw) => {
+    const K = { dend: 'end', dtick: 'tick', dfont: 'font', dwt: 'wt', dth: 'th', dpos: 'pos' }[k];
+    if (k === 'dreset') {
+      if (raw) delete e.ds;
+      return true;
+    }
+    if (!K) return false;
+    const o = { ...(e.ds || {}) };
+    if (raw === 'def' || raw === '') delete o[K];
+    else if (K === 'tick' || K === 'th' || K === 'wt') {
+      const v = parseFloat(String(raw).replace(',', '.'));
+      if (!(v > 0)) return true;
+      o[K] = v;
+    } else if (K === 'end') {
+      if (DIM_ENDS[raw]) o.end = raw;
+    } else o[K] = String(raw);
+    if (Object.keys(o).length) e.ds = o;
+    else delete e.ds;
+    return true;
   },
   panel: e => `<dt>Значение</dt><dd>${dimGeom(e).txt}</dd>`
 };
@@ -97,9 +164,10 @@ XT.text = {
     }
   },
   fields: e => [
-    { l: 'Шрифт', k: 'font', sel: FONTS.map(f => [f, f]) },
+    { l: 'Шрифт', k: 'font', sel: FONTS.map(f => [f, fontLabel(f)]) },
     { l: 'Аннотативный (мм на листе)', k: 'anno', bool: true },
     e.anno ? { l: 'Высота на листе, мм', k: 'ph', num: true } : { l: 'Высота в модели, мм', k: 'h', num: true },
+    { l: 'Начертание', k: 'wt', sel: FONT_WEIGHTS.map(([w, n]) => [String(w), n]) },
     { l: 'Жирный', k: 'bold', bool: true },
     { l: 'Курсив', k: 'ital', bool: true },
     {
@@ -120,15 +188,34 @@ XT.text = {
   get: (e, k) =>
     k === 'wf'
       ? e.wf || 1
-      : k === 'ls'
-        ? e.ls || 1.35
-        : k === 'font'
-          ? e.font || 'IBM Plex Sans'
-          : k === 'align'
-            ? e.align || 'left'
-            : k === 'ph'
-              ? e.ph || 3.5
-              : undefined,
+      : k === 'wt'
+        ? String(fontWeight(e))
+        : k === 'ls'
+          ? e.ls || 1.35
+          : k === 'font'
+            ? e.font || docFont()
+            : k === 'align'
+              ? e.align || 'left'
+              : k === 'ph'
+                ? e.ph || 3.5
+                : undefined,
+  /** Weight and bold of a text go together: wt is the weight, bold = wt >= 600 (true — handled). */
+  set: (e, k, raw) => {
+    if (k === 'wt') {
+      const v = parseFloat(raw);
+      if (v >= 100 && v <= 900) {
+        e.wt = v;
+        e.bold = v >= 600;
+      }
+      return true;
+    }
+    if (k === 'bold') {
+      e.bold = !!raw;
+      e.wt = raw ? 700 : 400;
+      return true;
+    }
+    return false;
+  },
   panel: textPanel,
   panelAfter: () => `<div class="btnrow"><button class="btn pri" id="pTextEd">Редактировать текст…</button></div>`,
   bind: (el, e) => {

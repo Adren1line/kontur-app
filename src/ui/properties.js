@@ -161,6 +161,7 @@ function fieldGet(e, k) {
   return e[k] ?? '';
 }
 export function fieldSet(e, k, raw) {
+  if (XT[e.type] && XT[e.type].set && XT[e.type].set(e, k, raw)) return; // the type handles its own fields
   const v = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
   switch (k) {
     case 'len':

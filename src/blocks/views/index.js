@@ -1,4 +1,6 @@
 // Публичный API блока views; генерируется tools/imports.js — не править вручную.
+export { albumData } from './album-model.js';
+export { albDocHTML } from './album-render.js';
 export { albumSheetsDoc, openAlbumEditor, openSpecAlbum, specAlbumDoc } from './album-ui.js';
 export { arStart, arState } from './ar/ar.js';
 export { mfIsoDrawing, mfIsoState } from './mf-iso.js';

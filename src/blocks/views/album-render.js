@@ -6,6 +6,7 @@
  * the same everywhere (albumGeo of album-model): the user changes the content and the colours, not the geometry. Every text goes through esc().
  */
 import { safeCol } from '../../core/doc-sanitize.js';
+import { fontFaceCss } from '../../core/fonts.js';
 import { esc, escNum } from '../uikit/index.js';
 import { ALB_FONT, albDate, albMix, albMoney, albPad, albQty, albumGeo, albumPaginate } from './album-model.js';
 
@@ -316,5 +317,5 @@ export function albDocHTML(a, pages, title) {
         : `<div class="${esc(c)}" style="page-break-after:always;width:${albMm(p.W)};height:${albMm(p.H)}">${albRaw(p.html)}</div>`;
     })
     .join('\n');
-  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${albRaw(pg)}body{margin:0;background:#888}${albRaw(ALB_CSS)}.alb-page{margin:0 auto 8mm}@media print{body{background:#fff}.alb-page{margin:0}}</style></head><body>${albRaw(body)}</body></html>`;
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${albRaw(fontFaceCss())}${albRaw(pg)}body{margin:0;background:#888}${albRaw(ALB_CSS)}.alb-page{margin:0 auto 8mm}@media print{body{background:#fff}.alb-page{margin:0}}</style></head><body>${albRaw(body)}</body></html>`;
 }

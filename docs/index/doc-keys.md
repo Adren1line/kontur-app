@@ -17,12 +17,12 @@
 | `S.sel` | model | selSet (src/core/model-api.js:16); selAssign (src/core/model-api.js:20); selClear (src/core/model-api.js:24); selAdd (src/core/model-api.js:28); selDel (src/core/model-api.js:32) | tx (src/core/history.js:399); eraseIds (src/core/history.js:486); restore (src/core/history.js:61) | — | shell 23, drafting 13, views 10, commands 9, view3d 5, building 3, electrical 3, view2d 3, io 2, model 1 |
 | `S.vent` | hvac | ventSet (src/blocks/hvac/vent-api.js:10); ventCurSet (src/blocks/hvac/vent-api.js:14); ventSystemsPush (src/blocks/hvac/vent-api.js:18); ventSystemsSplice (src/blocks/hvac/vent-api.js:22); ventOffSet (src/blocks/hvac/vent-api.js:26); ventOffPut (src/blocks/hvac/vent-api.js:30); ventOffDel (src/blocks/hvac/vent-api.js:34); ventFlexMaxSet (src/blocks/hvac/vent-api.js:38); … ещё 2 | (код модуля) (src/blocks/hvac/air-calc.js:1258); acSysOf (src/blocks/hvac/air-conditioners.js:234); avClick (src/blocks/hvac/air-panel.js:248); avChange (src/blocks/hvac/air-panel.js:281) | commands: mkDuct (src/blocks/commands/commands.js:1109); commands: mkDevice (src/blocks/commands/commands.js:791); model: restore (src/core/history.js:61) | hvac 43, shell 13, agent 8, commands 8, model 3, view2d 3, routing 1, uikit 1 |
 | `S.wtypes` | building | wtypesSet (src/blocks/building/doc-api.js:11); wtypesPush (src/blocks/building/doc-api.js:15) | findOrMakeType (src/blocks/building/walls/wall-types.js:265); (код модуля) (src/blocks/building/walls/wall-types.js:418) | model: restore (src/core/history.js:61) | building 11, samples 11, shell 11, agent 5, commands 3, model 3, io 2, view3d 2, network 1 |
-| `S.x` | model | xInit (src/core/model-api.js:72); xSet (src/core/model-api.js:76) | (код модуля) (src/app/migrate.js:26); restore (src/core/history.js:61) | — | io 8, model 6, building 5, view2d 5, views 4, drafting 3, plumbing 3, spec 3, network 2, view3d 2, electrical 1, hvac 1, ? 1 |
+| `S.x` | model | xInit (src/core/model-api.js:72); xSet (src/core/model-api.js:76) | (код модуля) (src/app/migrate.js:26); restore (src/core/history.js:61) | — | io 8, model 6, building 5, view2d 5, drafting 4, views 4, plumbing 3, spec 3, network 2, view3d 2, electrical 1, hvac 1, ? 1, shell 1 |
 | `S.x.*` | model | — | (код модуля) (src/app/migrate.js:28) | — | model 1 |
 | `S.x.agRuns` | agent | — | agRuns (src/agent/flow.js:65) | — | agent 2 |
 | `S.x.ar` | views | — | arCfg (src/blocks/views/ar/ar.js:53) | — | views 6 |
 | `S.x.arNotes` | views | — | arNotes (src/blocks/views/ar/ar-notes.js:34); arNoteDel (src/blocks/views/ar/ar-notes.js:85) | — | views 2 |
-| `S.x.ascale` | views | ascaleSet (src/blocks/views/views-api.js:10) | drawPlanVp (src/blocks/views/sheet-render.js:373); (код модуля) (src/blocks/views/sheet-ui.js:1045); enterMS (src/blocks/views/sheet-ui.js:169); exitMS (src/blocks/views/sheet-ui.js:202) | drafting: stageBind (src/blocks/drafting/stages.js:241); drafting: stageOpen (src/blocks/drafting/stages.js:67) | drafting 7, shell 4, views 3, io 2 |
+| `S.x.ascale` | views | ascaleSet (src/blocks/views/views-api.js:10) | drawPlanVp (src/blocks/views/sheet-render.js:373); (код модуля) (src/blocks/views/sheet-ui.js:1045); enterMS (src/blocks/views/sheet-ui.js:169); exitMS (src/blocks/views/sheet-ui.js:202) | drafting: stageBind (src/blocks/drafting/stages.js:241); drafting: stageOpen (src/blocks/drafting/stages.js:67) | drafting 7, shell 5, views 3, io 2 |
 | `S.x.brush` | finishes | — | brush (src/blocks/finishes/finishing.js:577) | — | finishes 2 |
 | `S.x.cats3` | view3d | — | renderCats3 (src/blocks/view3d/build.js:137) | — | view3d 4 |
 | `S.x.clamps` | — | — | clampToggle (src/blocks/plumbing/clamp-fix.js:36) | — | ? 3, plumbing 1 |
@@ -30,7 +30,8 @@
 | `S.x.coll` | plumbing | — | — | — | plumbing 4 |
 | `S.x.created` | io | — | konBuild (src/blocks/io/kontur-format.js:127) | — | io 2 |
 | `S.x.cut` | view3d | — | cutCfg (src/blocks/view3d/cutaway.js:41) | — | building 3, view3d 2 |
-| `S.x.dimStyle` | views | — | openDimStyle (src/blocks/views/sheet-ui.js:1999) | — | views 1 |
+| `S.x.dimStyle` | drafting | — | styleSet (src/blocks/drafting/text-styles.js:25); stylesReset (src/blocks/drafting/text-styles.js:34) | — | drafting 1 |
+| `S.x.fv` | drafting | — | (код модуля) (src/blocks/drafting/text-styles.js:15); projectFontSet (src/blocks/drafting/text-styles.js:39) | — | drafting 1 |
 | `S.x.geo` | — | — | — | — | hvac 2 |
 | `S.x.heat` | heating | — | heatInput (src/blocks/heating/heating.js:1495) | — | heating 1 |
 | `S.x.ies` | electrical | — | addIES (src/blocks/electrical/photometry.js:154) | — | electrical 5 |
@@ -50,6 +51,7 @@
 | `S.x.sanlib` | catalog | — | — | plumbing: sanUser (src/blocks/plumbing/sanitary-lib.js:357) | plumbing 2 |
 | `S.x.screed` | building | screedSet (src/blocks/building/doc-api.js:27) | — | — | electrical 8, building 2, shell 2, io 1, plumbing 1 |
 | `S.x.stages` | model | — | — | — | views 7, drafting 2 |
+| `S.x.textStyle` | drafting | — | styleSet (src/blocks/drafting/text-styles.js:25); stylesReset (src/blocks/drafting/text-styles.js:34) | — | drafting 1 |
 | `S.x.title` | — | — | — | — | io 5, views 5 |
 | `S.x.top` | view3d | — | topCfg (src/blocks/view3d/cutaway.js:63) | — | view3d 2 |
 | `S.x.uid` | — | — | — | — | io 1 |

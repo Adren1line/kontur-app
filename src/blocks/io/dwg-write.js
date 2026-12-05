@@ -460,7 +460,7 @@ export function writeDWG(cad) {
           if (ha) w.BS(ha);
           if (va) w.BS(va);
         };
-        o.refs = [[5, H.styleStd]];
+        o.refs = [[5, e.sty || H.styleStd]];
         break;
       }
       case 'hatch':

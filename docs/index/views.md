@@ -2,6 +2,112 @@
 
 Паспорт блока: `src/blocks/views/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
+### src/blocks/views/album-model.js (400 строк)
+
+Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album type line…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `ALB_FONT` | 14 | в | Fonts of the album: key → [name, CSS stack] |
+| `ALB_LOGO_POS` | 21 | в | Place of the logo: head — the top band on the left, center — the top band in the middle, title — the title page above the lines |
+| `ALB_FIT` | 23 | в | Fit of the title background: cover fills the field between the bands, contain fits the whole picture |
+| `ALB_FMT` | 35 | в | Sheet formats of an album: only A4 and A3, both orientations |
+| `albCol` | 44 | — | A colour as #rrggbb (also from #rgb); anything else gives the fallback |
+| `albImg` | 50 | — | A picture as a data URL of png / jpeg / webp within the size limit, otherwise an empty string |
+| `albTxtC` | 54 | — | A text field: a string without control characters, cut to n characters |
+| `albDef` | 57 | — | Default design of an album (the object is taken from the project title) |
+| `albNorm` | 79 | — | The design brought to the valid form: missing and wrong fields get the defaults, text is cut, colours / pictures checked |
+| `albumData` | 104 | э | The design of the project for reading: stored one (without writing anything into the project) or the default (shell 1) |
+| `album` | 109 | в | The design of the project for editing: created in the project on the first call |
+| `albumSet` | 115 | в | Changes fields of the design (a patch of the fields), keeps the result valid; returns the design |
+| `albDate` | 122 | в | The text of the date line: today (auto) as DD/MM/YYYY or the typed one |
+| `albPad` | 128 | в | Two-digit number of a sheet («07») |
+| `albMix` | 130 | в | The mix of two #rrggbb colours (t of the second) |
+| `albumGeo` | 150 | в | Geometry of an album sheet, mm: the top band (top), the bottom band (bot), the row of the stamp labels above it (row), the margin (m), the… |
+| `albumOf` | 161 | — | The album (block) of a sheet; an empty string — the sheet belongs to no album |
+| `albumNames` | 163 | в | The names of the albums: the default blocks, the own ones of the project, then the names the sheets use |
+| `albumAdd` | 172 | в | Adds an own album (block) to the project; returns its name |
+| `albumSheets` | 181 | в | The sheets of an album in the order of the project ('' — the sheets without an album) |
+| `albumNo` | 185 | в | The place of a sheet in its album: { no (from 1), tot }; the numbering runs inside the album |
+| `albumToc` | 190 | в | The contents of an album: [{ no, name }] for the sheets of the album |
+| `albTplPick` | 196 | — | The fields of a design that belong to a template |
+| `albTplAll` | 203 | в | The saved templates of the design: { name: design fields } |
+| `albTplWrite` | 215 | — | Writes the set of templates into the browser storage; false when it refuses |
+| `albTplSave` | 224 | в | Saves the design of the project as a template under the name; false when the storage refuses |
+| `albTplDel` | 232 | в | Deletes a template |
+| `albTplApply` | 238 | в | Applies a template to the project design (the object, title, revision and date stay); false when there is no such template |
+| `albTplExport` | 245 | в | The templates as the text of a .json file (all of them, or the one named) |
+| `albTplImport` | 251 | в | Reads the text of a .json file with templates into the browser storage; returns the number of templates taken (0 — not a file of templates) |
+| `albNormRow` | 272 | — | A row of the specification album with every field of the common form (empty price and sum stay null) |
+| `albumSpecRows` | 295 | в | The rows of the specification for the album: [{ sec, name, art, unit, q, price\|null, sum\|null, cur, src, thumb\|null, ids }] — the priced ro… |
+| `albumSpecRowsThumbs` | 303 | в | The rows of the specification for the album with the big miniatures (192 px, taken from the models: spec-table.specThumbsBatch): the pictur… |
+| `albumTotals` | 312 | — | Totals by currency: [{ cur, sum, n }] over the rows that have a price; rows without a price are not summed |
+| `albNum` | 324 | — | A number for the table: spaces between thousands, a decimal comma, at most two decimals |
+| `albQty` | 326 | в | The quantity of a row: whole for pieces, two decimals for the rest (as in the specification tab) |
+| `albMoney` | 331 | в | The price / sum cell: empty when there is no price (never «0») |
+| `albumPaginate` | 341 | в | Splits the rows into the pages of the table: every section starts on a new page, a long section runs over the next pages with the table hea… |
+
+### src/blocks/views/album-render.js (321 строк)
+
+Markup of the album pages (HTML, millimetres): the title page (background picture between two bands, three centred lines, programs and revision / date in the b…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `ALB_CSS` | 14 | в | CSS of the album pages (once per document or preview) |
+| `albRaw` | 19 | в | Marks a string that is ready, escaped markup (for the template lint) |
+| `albMm` | 21 | — | A length in millimetres as a CSS value |
+| `albSty` | 23 | — | A style attribute value from an object of properties |
+| `albLines` | 28 | — | Lines of a text split by line breaks, commas and semicolons, without empty ones |
+| `albUnit` | 34 | — | The unit of the type size of a page of the width W×H (A4 = 1) |
+| `albCss` | 36 | — | The style of a page box: size and the font of the design |
+| `albTx` | 39 | — | A text box at (x, y) mm: font size fs mm, options col, w, ls, up, al, mw, lh, shadow |
+| `albImgTag` | 42 | — | A picture in a box [x, y, w, h] mm with the fit (cover / contain), or an empty string without a picture |
+| `albBands` | 51 | — | The bands of a page: the top band (type of the album and object on the left, studio in the middle or the logo, the logo on the left) and th… |
+| `albTitleHTML` | 85 | в | The title page: s = { title (the name of the album) } |
+| `albTocHTML` | 139 | в | The contents page: items [{ no, name, page? |
+| `albSheetHTML` | 153 | в | A drawing sheet of the album for the preview of the editor: the bands and a light placeholder of a plan in the field |
+| `albPageHTML` | 175 | в | A page of the document: the box of the sheet with the markup inside; kind — the class for the page break |
+| `albSpecCols` | 180 | — | The column widths of the table of the specification album (albMm) for the width w: picture, name, article, qty, unit, price, sum |
+| `albCellH` | 187 | — | A table cell with the alignment and extra style; txt is ready markup |
+| `albSpecTable` | 191 | — | The table of one page of the specification album: items of albumPaginate |
+| `albSpecPages` | 265 | в | The pages of the specification album (A4, portrait): title, contents (the sections with the sheet of their start) and the table pages with… |
+| `albDocHTML` | 304 | э | The whole document for printing / PDF: pages [{ W, H, html } \| { W, H, img, alt }]; the sheets of one size go under one @page (shell 1) |
+
+### src/blocks/views/album-ui.js (434 строк)
+
+Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `albumImgLoad` | 54 | — | Reads a picture file to a data URL no larger than max px on the long side: JPEG (PNG stays PNG when keepAlpha), and smaller until it fits i… |
+| `albSave` | 88 | — | Saves a blob as a file (a link with the download attribute) |
+| `albumPrint` | 99 | — | Print of the markup through a hidden frame (the browser's own «save as PDF» is in its print window) |
+| `albFile` | 119 | — | The file name of an album output |
+| `albPrev` | 121 | — | Pages scaled to a preview: markup of boxes of the width px (the page is scaled by CSS, the layout stays in mm) |
+| `albOpts` | 131 | — | The options of a select from an object (value → name or [name, …]) |
+| `albPrevSize` | 139 | — | The size of the preview page: [W, H] mm of the chosen format and orientation |
+| `albPrevPages` | 144 | — | The three preview pages of the design: title, contents, a drawing sheet |
+| `openAlbumEditor` | 165 | э | Opens the editor of the design of the album (the fields of S.x.proj.album, the templates, the live preview of three sheets) (shell 1) |
+| `albumSheetsDoc` | 306 | э | The markup of the album of the sheets of one block: the title page, the contents, the sheets as pictures (getCanvas(sheet, px per mm) → can… (shell 1) |
+| `openAlbumExport` | 325 | в | Opens the window of the output of one album by blocks: the choice of the album, printing / PDF and saving as HTML |
+| `specAlbumDoc` | 359 | э | The document of the specification album (A4 portrait) from the rows of the specification: { html, n (pages), pages (markup for the preview)… (shell 1) |
+| `specAlbumRowsReady` | 373 | — | The rows of the album with the miniatures: a small window shows the progress («картинки 12 из 118») with the button «Без картинок» and a li… |
+| `openSpecAlbum` | 405 | э | Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design (shell 1) |
+| `uiHooks.specAlbum` | 429 | — | → openSpecAlbum |
+| `albumAskNew` | 431 | в | Adds an own album (block) by a name asked from the user; returns the name or an empty string |
+
+### src/blocks/views/ar/ar-focus.js (181 строк)
+
+Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `arFocusInfo` | 33 | — | Key data of an element for the card: { title, sub, lines: [html strings] (the summary of the path), rows: [[name, value, 'bad'?]] (the data… |
+| `cardHtml` | 71 | — | HTML of the card: the icon and the title, the data tiles by the viewing mode, the faults, the summary of the path, the buttons |
+| `plaque` | 108 | — | The card at the bottom of the AR screen: the object under the crosshair (or the selected one) and the buttons |
+| `arFocusTick` | 152 | в | One step of the crosshair focus (call it from the frame loop): about six times a second casts a ray from the screen centre, highlights the… |
+| `arSelectFocus` | 174 | в | Selects the element under the crosshair (or clears the selection when there is none); returns it |
+
 ### src/blocks/views/ar/ar-notes.js (425 строк)
 
 Заметки с объекта
@@ -110,6 +216,50 @@
 | `defineTools: arpt` | 1700 | — | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру |
 | `defineTools: ar` | 1705 | — | Дополненная реальность: модель поверх камеры телефона |
 
+### src/blocks/views/mf-iso.js (313 строк)
+
+The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `mfIsoState` | 23 | э | Hooks set by the shell: build(e, mode) — the model of the node (plumbing: mfIsoModel) (shell 1) |
+| `mfIsoMarkup` | 25 | — | Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint |
+| `mfIsoHash` | 28 | — | A short hash of a string (the key of the picture cache) |
+| `mfIsoRaw` | 34 | — | Triangles of the parts as raw meshes of soft3d, the parts of the group `exp` shifted by the vector d in the world (the copies of the arrays) |
+| `mfIsoBox` | 56 | — | The screen box [x0, y0, x1, y1] (mm of the paper at the scale 1, from the target) of the meshes of the parts (a filter on the part), by the… |
+| `mfIsoAnchor` | 80 | — | The anchor of the callout of a part (screen mm at the scale 1): a point of its surface nearest to the viewer, in the middle of the near thi… |
+| `mfIsoWrap` | 111 | — | The words of a text wrapped to lines of at most n characters |
+| `mfIsoBubbles` | 124 | — | The bubbles of the callouts moved apart (anchors a: [{ x, y, ax, ay, no }] in mm of the picture box) and kept inside the box |
+| `mfIsoDrawing` | 170 | э | The drawing of a collector node (a node of version 2) as { svg, w, h } in mm, or null without the browser canvas (shell 1) |
+| `mfIsoTable` | 281 | — | The table of positions in `cols` columns of the width cw mm (the rows go down the columns): { h (height, mm), svg(x, y) (the markup at the… |
+
+### src/blocks/views/node.js (132 строк)
+
+Node views: wall build-up at large scale
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `nodePieLabels` | 16 | в |  |
+| `mkElev` | 83 | — |  |
+| `defineTools: elev` | 123 | — | Развёртка стены |
+| `nodeState` | 130 | э | Mutable state of this module that other modules read or change (view2d 1) |
+
+### src/blocks/views/pie3d.js (563 строк)
+
+Wall "pie" in 3D and layered walls for views
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `make3View` | 55 | в | A small orbit 3D view in `host` (wall pie, section box) on its own renderer taken from the GL pool: when the host is hidden for long the co… |
+| `partsList` | 151 | в |  |
+| `explodeGroup` | 166 | — |  |
+| `wallPie3D` | 185 | — |  |
+| `renderPie3D` | 328 | э | (shell 1) |
+| `pieVis` | 365 | — |  |
+| `wallLayers3D` | 402 | в |  |
+| `partsOf` | 518 | в |  |
+| `clipKeep` | 544 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
+
 ### src/blocks/views/sbox-view.js (361 строк)
 
 «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»…
@@ -184,30 +334,13 @@ Project sheets (раздел «Проект»): the template (format, orientatio
 | `VP_PRESET` | 244 | э | (drafting 1) |
 | `VP_PRESET_N` | 254 | э | (drafting 1) |
 
-### src/blocks/views/mf-iso.js (313 строк)
-
-The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi…
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `mfIsoState` | 23 | э | Hooks set by the shell: build(e, mode) — the model of the node (plumbing: mfIsoModel) (shell 1) |
-| `mfIsoMarkup` | 25 | — | Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint |
-| `mfIsoHash` | 28 | — | A short hash of a string (the key of the picture cache) |
-| `mfIsoRaw` | 34 | — | Triangles of the parts as raw meshes of soft3d, the parts of the group `exp` shifted by the vector d in the world (the copies of the arrays) |
-| `mfIsoBox` | 56 | — | The screen box [x0, y0, x1, y1] (mm of the paper at the scale 1, from the target) of the meshes of the parts (a filter on the part), by the… |
-| `mfIsoAnchor` | 80 | — | The anchor of the callout of a part (screen mm at the scale 1): a point of its surface nearest to the viewer, in the middle of the near thi… |
-| `mfIsoWrap` | 111 | — | The words of a text wrapped to lines of at most n characters |
-| `mfIsoBubbles` | 124 | — | The bubbles of the callouts moved apart (anchors a: [{ x, y, ax, ay, no }] in mm of the picture box) and kept inside the box |
-| `mfIsoDrawing` | 170 | э | The drawing of a collector node (a node of version 2) as { svg, w, h } in mm, or null without the browser canvas (shell 1) |
-| `mfIsoTable` | 281 | — | The table of positions in `cols` columns of the width cw mm (the rows go down the columns): { h (height, mm), svg(x, y) (the markup at the… |
-
 ### src/blocks/views/sheet-render.js (1110 строк)
 
 Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SHT` | 48 | э | Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window entered by a double click:… (io 1, shell 1) |
+| `SHT` | 48 | э | Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window entered by a double click:… (shell 2, io 1) |
 | `sp` | 60 | — |  |
 | `px` | 61 | — |  |
 | `L` | 62 | — |  |
@@ -256,7 +389,7 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `drawSheet` | 1046 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
 | `drawSheet0` | 1056 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
 
-### src/blocks/views/sheet-ui.js (2099 строк)
+### src/blocks/views/sheet-ui.js (2048 строк)
 
 Раздел «Проект»: sheet mode in the main canvas
 
@@ -323,10 +456,25 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `uiHooks.wsPanel` | 1914 | — |  |
 | `openTpl` | 1920 | — |  |
 | `uiHooks.wsSet` | 1990 | — | Workspace switch: sheet mode follows the «Проект» workspace |
-| `openDimStyle` | 1999 | — | Opens the «Стиль размеров» window: sizes of the dimension text, ticks and extension lines on a sheet, arrow type, rounding and units |
-| `uiHooks.dimStyle` | 2048 | — | → openDimStyle |
-| `shortHead` | 2080 | — |  |
-| `sheetShort` | 2086 | — |  |
+| `shortHead` | 2029 | — |  |
+| `sheetShort` | 2035 | — |  |
+
+### src/blocks/views/sheet-win-ui.js (212 строк)
+
+Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `opts` | 22 | — | HTML of one select: options [value, label], the selected value, extra attributes |
+| `scaleOf` | 29 | — | The scale N (1:N) of the content of a viewport's window, null when it has none (a lost source) |
+| `winPanelHTML` | 37 | в | Rows of the view panel for a viewport or a drawing: the scale (from the list or a free number, without a scale for a perspective camera), t… |
+| `winPanelBind` | 60 | в | Binds the rows of winPanelHTML inside el |
+| `winUi` | 96 | в | Hooks that sheet-ui registers: redraw of the side panel |
+| `viewAt` | 100 | — | The view (viewport or drawing) under a paper point |
+| `closedAt` | 107 | — | A closed polyline-like element of the sheet (≥ 3 points) picked at a paper point, else null |
+| `mkVpClip` | 115 | — | Command ВИДКОНТУР: the window of a view gets a complex shape |
+| `mkVpClipFor` | 194 | в | The command for the panel button «Контур»: the viewport it is given (or the selected one) is the target |
+| `defineTools: shclip` | 198 | — | Контур вида: окно сложной формы по замкнутой полилинии листа или по точкам |
 
 ### src/blocks/views/sheet-win.js (380 строк)
 
@@ -376,23 +524,6 @@ Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan,
 | `winRect` | 367 | в | Returns the usual rectangular window (the frame stays as the box of the contour was) |
 | `polyHandles` | 371 | в | Vertices (and the mid-edge points for adding a vertex) of the contour as handles: [x, y, key] |
 
-### src/blocks/views/sheet-win-ui.js (212 строк)
-
-Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг…
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `opts` | 22 | — | HTML of one select: options [value, label], the selected value, extra attributes |
-| `scaleOf` | 29 | — | The scale N (1:N) of the content of a viewport's window, null when it has none (a lost source) |
-| `winPanelHTML` | 37 | в | Rows of the view panel for a viewport or a drawing: the scale (from the list or a free number, without a scale for a perspective camera), t… |
-| `winPanelBind` | 60 | в | Binds the rows of winPanelHTML inside el |
-| `winUi` | 96 | в | Hooks that sheet-ui registers: redraw of the side panel |
-| `viewAt` | 100 | — | The view (viewport or drawing) under a paper point |
-| `closedAt` | 107 | — | A closed polyline-like element of the sheet (≥ 3 points) picked at a paper point, else null |
-| `mkVpClip` | 115 | — | Command ВИДКОНТУР: the window of a view gets a complex shape |
-| `mkVpClipFor` | 194 | в | The command for the panel button «Контур»: the viewport it is given (or the selected one) is the target |
-| `defineTools: shclip` | 198 | — | Контур вида: окно сложной формы по замкнутой полилинии листа или по точкам |
-
 ### src/blocks/views/soft3d.js (1453 строк)
 
 Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/…
@@ -434,33 +565,6 @@ User-made title block (штамп): a set of cells {x, y, w, h, t, sz, al, b, lw
 | `customStamp` | 114 | в |  |
 | `stampSvg` | 121 | — |  |
 | `openStampEditor` | 142 | в |  |
-
-### src/blocks/views/node.js (132 строк)
-
-Node views: wall build-up at large scale
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `nodePieLabels` | 16 | в |  |
-| `mkElev` | 83 | — |  |
-| `defineTools: elev` | 123 | — | Развёртка стены |
-| `nodeState` | 130 | э | Mutable state of this module that other modules read or change (view2d 1) |
-
-### src/blocks/views/pie3d.js (563 строк)
-
-Wall "pie" in 3D and layered walls for views
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `make3View` | 55 | в | A small orbit 3D view in `host` (wall pie, section box) on its own renderer taken from the GL pool: when the host is hidden for long the co… |
-| `partsList` | 151 | в |  |
-| `explodeGroup` | 166 | — |  |
-| `wallPie3D` | 185 | — |  |
-| `renderPie3D` | 328 | э | (shell 1) |
-| `pieVis` | 365 | — |  |
-| `wallLayers3D` | 402 | в |  |
-| `partsOf` | 518 | в |  |
-| `clipKeep` | 544 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
 
 ### src/blocks/views/view3-entities.js (367 строк)
 
@@ -553,109 +657,3 @@ Project views (plans, sections, elevations, nodes) and visibility of components
 | `bindCats` | 971 | э | (view3d 1) |
 | `renderViews` | 1002 | — | Views dialog + the hatch specification sheet attached to the selected view |
 | `defineTools: views` | 1015 | — | Менеджер проектных видов |
-
-### src/blocks/views/ar/ar-focus.js (181 строк)
-
-Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название…
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `arFocusInfo` | 33 | — | Key data of an element for the card: { title, sub, lines: [html strings] (the summary of the path), rows: [[name, value, 'bad'?]] (the data… |
-| `cardHtml` | 71 | — | HTML of the card: the icon and the title, the data tiles by the viewing mode, the faults, the summary of the path, the buttons |
-| `plaque` | 108 | — | The card at the bottom of the AR screen: the object under the crosshair (or the selected one) and the buttons |
-| `arFocusTick` | 152 | в | One step of the crosshair focus (call it from the frame loop): about six times a second casts a ray from the screen centre, highlights the… |
-| `arSelectFocus` | 174 | в | Selects the element under the crosshair (or clears the selection when there is none); returns it |
-
-### src/blocks/views/album-model.js (400 строк)
-
-Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album type line…
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `ALB_FONT` | 14 | в | Fonts of the album: key → [name, CSS stack] |
-| `ALB_LOGO_POS` | 21 | в | Place of the logo: head — the top band on the left, center — the top band in the middle, title — the title page above the lines |
-| `ALB_FIT` | 23 | в | Fit of the title background: cover fills the field between the bands, contain fits the whole picture |
-| `ALB_FMT` | 35 | в | Sheet formats of an album: only A4 and A3, both orientations |
-| `albCol` | 44 | — | A colour as #rrggbb (also from #rgb); anything else gives the fallback |
-| `albImg` | 50 | — | A picture as a data URL of png / jpeg / webp within the size limit, otherwise an empty string |
-| `albTxtC` | 54 | — | A text field: a string without control characters, cut to n characters |
-| `albDef` | 57 | — | Default design of an album (the object is taken from the project title) |
-| `albNorm` | 79 | — | The design brought to the valid form: missing and wrong fields get the defaults, text is cut, colours / pictures checked |
-| `albumData` | 104 | в | The design of the project for reading: stored one (without writing anything into the project) or the default |
-| `album` | 109 | в | The design of the project for editing: created in the project on the first call |
-| `albumSet` | 115 | в | Changes fields of the design (a patch of the fields), keeps the result valid; returns the design |
-| `albDate` | 122 | в | The text of the date line: today (auto) as DD/MM/YYYY or the typed one |
-| `albPad` | 128 | в | Two-digit number of a sheet («07») |
-| `albMix` | 130 | в | The mix of two #rrggbb colours (t of the second) |
-| `albumGeo` | 150 | в | Geometry of an album sheet, mm: the top band (top), the bottom band (bot), the row of the stamp labels above it (row), the margin (m), the… |
-| `albumOf` | 161 | — | The album (block) of a sheet; an empty string — the sheet belongs to no album |
-| `albumNames` | 163 | в | The names of the albums: the default blocks, the own ones of the project, then the names the sheets use |
-| `albumAdd` | 172 | в | Adds an own album (block) to the project; returns its name |
-| `albumSheets` | 181 | в | The sheets of an album in the order of the project ('' — the sheets without an album) |
-| `albumNo` | 185 | в | The place of a sheet in its album: { no (from 1), tot }; the numbering runs inside the album |
-| `albumToc` | 190 | в | The contents of an album: [{ no, name }] for the sheets of the album |
-| `albTplPick` | 196 | — | The fields of a design that belong to a template |
-| `albTplAll` | 203 | в | The saved templates of the design: { name: design fields } |
-| `albTplWrite` | 215 | — | Writes the set of templates into the browser storage; false when it refuses |
-| `albTplSave` | 224 | в | Saves the design of the project as a template under the name; false when the storage refuses |
-| `albTplDel` | 232 | в | Deletes a template |
-| `albTplApply` | 238 | в | Applies a template to the project design (the object, title, revision and date stay); false when there is no such template |
-| `albTplExport` | 245 | в | The templates as the text of a .json file (all of them, or the one named) |
-| `albTplImport` | 251 | в | Reads the text of a .json file with templates into the browser storage; returns the number of templates taken (0 — not a file of templates) |
-| `albNormRow` | 272 | — | A row of the specification album with every field of the common form (empty price and sum stay null) |
-| `albumSpecRows` | 295 | в | The rows of the specification for the album: [{ sec, name, art, unit, q, price\|null, sum\|null, cur, src, thumb\|null, ids }] — the priced ro… |
-| `albumSpecRowsThumbs` | 303 | в | The rows of the specification for the album with the big miniatures (192 px, taken from the models: spec-table.specThumbsBatch): the pictur… |
-| `albumTotals` | 312 | — | Totals by currency: [{ cur, sum, n }] over the rows that have a price; rows without a price are not summed |
-| `albNum` | 324 | — | A number for the table: spaces between thousands, a decimal comma, at most two decimals |
-| `albQty` | 326 | в | The quantity of a row: whole for pieces, two decimals for the rest (as in the specification tab) |
-| `albMoney` | 331 | в | The price / sum cell: empty when there is no price (never «0») |
-| `albumPaginate` | 341 | в | Splits the rows into the pages of the table: every section starts on a new page, a long section runs over the next pages with the table hea… |
-
-### src/blocks/views/album-render.js (320 строк)
-
-Markup of the album pages (HTML, millimetres): the title page (background picture between two bands, three centred lines, programs and revision / date in the b…
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `ALB_CSS` | 13 | в | CSS of the album pages (once per document or preview) |
-| `albRaw` | 18 | в | Marks a string that is ready, escaped markup (for the template lint) |
-| `albMm` | 20 | — | A length in millimetres as a CSS value |
-| `albSty` | 22 | — | A style attribute value from an object of properties |
-| `albLines` | 27 | — | Lines of a text split by line breaks, commas and semicolons, without empty ones |
-| `albUnit` | 33 | — | The unit of the type size of a page of the width W×H (A4 = 1) |
-| `albCss` | 35 | — | The style of a page box: size and the font of the design |
-| `albTx` | 38 | — | A text box at (x, y) mm: font size fs mm, options col, w, ls, up, al, mw, lh, shadow |
-| `albImgTag` | 41 | — | A picture in a box [x, y, w, h] mm with the fit (cover / contain), or an empty string without a picture |
-| `albBands` | 50 | — | The bands of a page: the top band (type of the album and object on the left, studio in the middle or the logo, the logo on the left) and th… |
-| `albTitleHTML` | 84 | в | The title page: s = { title (the name of the album) } |
-| `albTocHTML` | 138 | в | The contents page: items [{ no, name, page? |
-| `albSheetHTML` | 152 | в | A drawing sheet of the album for the preview of the editor: the bands and a light placeholder of a plan in the field |
-| `albPageHTML` | 174 | в | A page of the document: the box of the sheet with the markup inside; kind — the class for the page break |
-| `albSpecCols` | 179 | — | The column widths of the table of the specification album (albMm) for the width w: picture, name, article, qty, unit, price, sum |
-| `albCellH` | 186 | — | A table cell with the alignment and extra style; txt is ready markup |
-| `albSpecTable` | 190 | — | The table of one page of the specification album: items of albumPaginate |
-| `albSpecPages` | 264 | в | The pages of the specification album (A4, portrait): title, contents (the sections with the sheet of their start) and the table pages with… |
-| `albDocHTML` | 303 | в | The whole document for printing / PDF: pages [{ W, H, html } \| { W, H, img, alt }]; the sheets of one size go under one @page |
-
-### src/blocks/views/album-ui.js (434 строк)
-
-Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b…
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `albumImgLoad` | 54 | — | Reads a picture file to a data URL no larger than max px on the long side: JPEG (PNG stays PNG when keepAlpha), and smaller until it fits i… |
-| `albSave` | 88 | — | Saves a blob as a file (a link with the download attribute) |
-| `albumPrint` | 99 | — | Print of the markup through a hidden frame (the browser's own «save as PDF» is in its print window) |
-| `albFile` | 119 | — | The file name of an album output |
-| `albPrev` | 121 | — | Pages scaled to a preview: markup of boxes of the width px (the page is scaled by CSS, the layout stays in mm) |
-| `albOpts` | 131 | — | The options of a select from an object (value → name or [name, …]) |
-| `albPrevSize` | 139 | — | The size of the preview page: [W, H] mm of the chosen format and orientation |
-| `albPrevPages` | 144 | — | The three preview pages of the design: title, contents, a drawing sheet |
-| `openAlbumEditor` | 165 | э | Opens the editor of the design of the album (the fields of S.x.proj.album, the templates, the live preview of three sheets) (shell 1) |
-| `albumSheetsDoc` | 306 | э | The markup of the album of the sheets of one block: the title page, the contents, the sheets as pictures (getCanvas(sheet, px per mm) → can… (shell 1) |
-| `openAlbumExport` | 325 | в | Opens the window of the output of one album by blocks: the choice of the album, printing / PDF and saving as HTML |
-| `specAlbumDoc` | 359 | э | The document of the specification album (A4 portrait) from the rows of the specification: { html, n (pages), pages (markup for the preview)… (shell 1) |
-| `specAlbumRowsReady` | 373 | — | The rows of the album with the miniatures: a small window shows the progress («картинки 12 из 118») with the button «Без картинок» and a li… |
-| `openSpecAlbum` | 405 | э | Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design (shell 1) |
-| `uiHooks.specAlbum` | 429 | — | → openSpecAlbum |
-| `albumAskNew` | 431 | в | Adds an own album (block) by a name asked from the user; returns the name or an empty string |

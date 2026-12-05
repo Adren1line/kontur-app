@@ -66,6 +66,7 @@ export function renderTools() {
   wb.title = 'Раздел: ' + ws.n;
   wb.setAttribute('aria-label', 'Раздел: ' + ws.n);
   wb.textContent = ws.n + ' ▾';
+  wb.dataset.ab = ws.ab;
   wb.onclick = ev => {
     ev.stopPropagation();
     const m = $('#wsmenu');
@@ -74,7 +75,15 @@ export function renderTools() {
     m.hidden = true;
     if (!was) {
       const r = wb.getBoundingClientRect();
-      placePop(m, r.right + 6, r.top);
+      if (formOf() === 'phone') placePop(m, r.right + 6, r.top);
+      else {
+        // desk and tablet: the list hangs under the plaque inside the left block (its width, its height; it scrolls inside)
+        const col = tb.getBoundingClientRect();
+        placePop(m, col.left + 4, r.bottom + 4);
+        m.style.left = col.left + 4 + 'px';
+        m.style.maxHeight =
+          Math.max(120, Math.min(parseFloat(m.style.maxHeight) || 9999, col.bottom - r.bottom - 8)) + 'px';
+      }
     }
   };
   top.appendChild(wb);
@@ -153,6 +162,7 @@ function setSideOpen(on) {
   side.classList.toggle('open', on);
   $('#app').classList.toggle('sidehide', !on);
   $('#sideTog').textContent = on ? '›' : '‹';
+  if (on) renderBrowser(); // the list is filled after edits only: a freshly opened project had it empty
   try {
     localStorage.setItem('kontur-side-open', on ? '1' : '0');
   } catch (_) {}
@@ -291,7 +301,7 @@ export function renderWS() {
   }
   if (ws.id === 'draft' || ws.id === 'views') {
     h += `<label class="fl" style="flex-direction:row;align-items:center;gap:8px">Масштаб аннотаций<select id="wsScale" style="background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:3px 6px;color:var(--fg)">${SCALES.map(x => `<option value="${x}" ${(S.x.ascale || 50) === x ? 'selected' : ''}>1:${x}</option>`).join('')}</select></label>`;
-    h += `<div class="btnrow" style="margin-top:0"><button class="btn" data-wa="dimst">Стиль размеров…</button></div>`;
+    h += `<div class="btnrow" style="margin-top:0"><button class="btn" data-wa="dimst">Стили текста и размеров…</button></div>`;
   }
   if (ws.id === 'views') {
     const L = viewsList();

@@ -85,8 +85,10 @@ export const TN = {
   sect: 'Разрез',
   node: 'Узел'
 };
-export function defaultX() {
+/** Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no fv and keeps IBM Plex Sans, see docFont). */
+export function defaultX(fv = 2) {
   return {
+    fv,
     ascale: 50,
     panel: { auto: true, mods: [], box: 0, head: { relay: true, surge: false, uzoF: true, meter: false } },
     coll: {

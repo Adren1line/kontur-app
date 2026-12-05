@@ -23,7 +23,7 @@ export function xMigrate() {
 }
 
 migrate.step(() => {
-  S.x = S.x || defaultX();
+  S.x = S.x || defaultX(1); // a project without S.x is older than the font version: it keeps the former font
   const dx = defaultX();
   for (const k of Object.keys(dx)) if (S.x[k] == null) S.x[k] = dx[k];
 }, 40);

@@ -1557,5 +1557,29 @@
   ],
   "920-uc1-side-burger-compact-browser.test.js": [
     "shell"
+  ],
+  "910-dock-scroll-model-browser.test.js": [
+    "shell"
+  ],
+  "911-dock-phone-reach-browser.test.js": [
+    "shell"
+  ],
+  "912-left-panel-inside-browser.test.js": [
+    "shell"
+  ],
+  "913-phone-section-row-scroll-browser.test.js": [
+    "shell"
+  ],
+  "930-text-dim-styles.test.js": [
+    "drafting",
+    "kernel"
+  ],
+  "931-text-dim-export.test.js": [
+    "drafting",
+    "io"
+  ],
+  "932-text-dim-styles-browser.test.js": [
+    "drafting",
+    "shell"
   ]
 }

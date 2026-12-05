@@ -7,8 +7,9 @@
  */
 import { distToPoly } from '../blocks/building/index.js';
 import { ASSETS } from '../blocks/catalog/index.js';
-import { dimTxt, view } from './document.js';
-import { DS, INPUT, TFONT } from './env.js';
+import { dimMetrics, dimTxt, view } from './document.js';
+import { INPUT, TFONT } from './env.js';
+import { fontCss } from './fonts.js';
 import {
   P,
   add,
@@ -50,81 +51,121 @@ export function instHull(e) {
 export const flatCat = c => c === 'Перекрытия' || c === 'Отделка';
 
 export let measureCtx = document.createElement('canvas').getContext('2d');
-export function textW(s, h) {
-  measureCtx.font = `100px ${TFONT}`;
+/** Width of a line of text at height h (mm) in the font f ({ font, wt, ital }; by default the font of the dimension style). */
+export function textW(s, h, f) {
+  measureCtx.font = f ? fontCss(f, 100) : `100px ${TFONT}`;
   return (measureCtx.measureText(s).width * h) / 100;
 }
+/**
+ * Geometry of a dimension: segs — extension lines and the dimension line (in two parts when the text sits in a break of
+ * it), ticks — the slanted ticks (always, for picking), ends — the points of the endings with the direction into the
+ * line ({ p, u }), tp — the base point of the text, txt, rot, val, p1 / p2 — ends of the dimension line, D — sizes of this
+ * dimension in mm (the style with its own overrides e.ds, times the annotation scale).
+ */
 export function dimGeom(e) {
   const { a, b, loc } = e;
+  const D = dimMetrics(e);
+  let p1, p2, val, rot, u, n;
+  const segs = [];
+  const ex = (o, p) => {
+    const dd = sub(p, o),
+      LL = len(dd);
+    if (LL < 1e-6) return;
+    const uu = mul(dd, 1 / LL);
+    segs.push([add(o, mul(uu, Math.min(D.gap, LL))), add(p, mul(uu, D.ext))]);
+  };
+  let lo, hi;
   if (e.kind === 'al') {
     const d = sub(b, a),
       L = len(d) || 1,
-      u = mul(d, 1 / L),
-      nn = P(-u.y, u.x);
+      nn = P(-d.y / L, d.x / L);
+    u = mul(d, 1 / L);
     const off = dot(sub(loc, a), nn);
-    const p1 = add(a, mul(nn, off)),
-      p2 = add(b, mul(nn, off));
-    const segs = [];
-    const ex = (o, p) => {
-      const dd = sub(p, o),
-        LL = len(dd);
-      if (LL < 1e-6) return;
-      const uu = mul(dd, 1 / LL);
-      segs.push([add(o, mul(uu, Math.min(DS.gap, LL))), add(p, mul(uu, DS.ext))]);
-    };
+    p1 = add(a, mul(nn, off));
+    p2 = add(b, mul(nn, off));
+    val = L;
+    rot = ang(u);
+    if (Math.cos(rot) < -1e-6 || (Math.abs(Math.cos(rot)) <= 1e-6 && Math.sin(rot) < 0)) rot += Math.PI;
+    n = P(-Math.sin(rot), Math.cos(rot));
+    lo = p1;
+    hi = p2;
     ex(a, p1);
     ex(b, p2);
-    segs.push([sub(p1, mul(u, DS.dle)), add(p2, mul(u, DS.dle))]);
-    const t = nrm(add(u, nn));
-    const ticks = [
-      [sub(p1, mul(t, DS.tick)), add(p1, mul(t, DS.tick))],
-      [sub(p2, mul(t, DS.tick)), add(p2, mul(t, DS.tick))]
-    ];
-    let rot = ang(u);
-    if (Math.cos(rot) < -1e-6 || (Math.abs(Math.cos(rot)) <= 1e-6 && Math.sin(rot) < 0)) rot += Math.PI;
-    const tn = P(-Math.sin(rot), Math.cos(rot));
-    return { segs, ticks, val: L, rot, txt: dimTxt(L), tp: add(mid(p1, p2), mul(tn, DS.tgap)), p1, p2 };
-  }
-  const minx = Math.min(a.x, b.x),
-    maxx = Math.max(a.x, b.x),
-    miny = Math.min(a.y, b.y),
-    maxy = Math.max(a.y, b.y);
-  const inX = loc.x > minx && loc.x < maxx,
-    inY = loc.y > miny && loc.y < maxy;
-  const hor = inX ? true : inY ? false : Math.abs(b.x - a.x) >= Math.abs(b.y - a.y);
-  let p1, p2, val, rot;
-  if (hor) {
-    p1 = P(a.x, loc.y);
-    p2 = P(b.x, loc.y);
-    val = Math.abs(b.x - a.x);
-    rot = 0;
   } else {
-    p1 = P(loc.x, a.y);
-    p2 = P(loc.x, b.y);
-    val = Math.abs(b.y - a.y);
-    rot = Math.PI / 2;
-  }
-  const segs = [];
-  const ext = (o, p) => {
-    const d = sub(p, o),
-      L = len(d);
-    if (L < 1e-6) return;
-    const u = mul(d, 1 / L);
-    segs.push([add(o, mul(u, Math.min(DS.gap, L))), add(p, mul(u, DS.ext))]);
-  };
-  ext(a, p1);
-  ext(b, p2);
-  const u = hor ? P(1, 0) : P(0, 1);
-  const lo = hor ? (p1.x < p2.x ? p1 : p2) : p1.y < p2.y ? p1 : p2,
+    const minx = Math.min(a.x, b.x),
+      maxx = Math.max(a.x, b.x),
+      miny = Math.min(a.y, b.y),
+      maxy = Math.max(a.y, b.y);
+    const inX = loc.x > minx && loc.x < maxx,
+      inY = loc.y > miny && loc.y < maxy;
+    const hor = inX ? true : inY ? false : Math.abs(b.x - a.x) >= Math.abs(b.y - a.y);
+    if (hor) {
+      p1 = P(a.x, loc.y);
+      p2 = P(b.x, loc.y);
+      val = Math.abs(b.x - a.x);
+      rot = 0;
+    } else {
+      p1 = P(loc.x, a.y);
+      p2 = P(loc.x, b.y);
+      val = Math.abs(b.y - a.y);
+      rot = Math.PI / 2;
+    }
+    ex(a, p1);
+    ex(b, p2);
+    u = hor ? P(1, 0) : P(0, 1);
+    lo = hor ? (p1.x < p2.x ? p1 : p2) : p1.y < p2.y ? p1 : p2;
     hi = lo === p1 ? p2 : p1;
-  segs.push([sub(lo, mul(u, DS.dle)), add(hi, mul(u, DS.dle))]);
+    n = hor ? P(0, 1) : P(-1, 0);
+  }
+  const txt = dimTxt(val, D.st);
+  const m = mid(p1, p2);
+  let tp = add(m, mul(n, D.tgap));
+  // the text in a break of the dimension line: the line is cut around the text, the text is centred on it
+  const tw = D.st.pos === 'break' ? textW(txt, D.th, D.st) + D.th * 0.8 : 0;
+  if (tw > 0 && tw < len(sub(hi, lo)) - D.th * 0.5) {
+    segs.push([sub(lo, mul(u, D.dle)), sub(m, mul(u, tw / 2))], [add(m, mul(u, tw / 2)), add(hi, mul(u, D.dle))]);
+    tp = sub(m, mul(n, D.th * 0.35));
+  } else segs.push([sub(lo, mul(u, D.dle)), add(hi, mul(u, D.dle))]);
   const t = nrm(add(u, P(-u.y, u.x)));
   const ticks = [
-    [sub(p1, mul(t, DS.tick)), add(p1, mul(t, DS.tick))],
-    [sub(p2, mul(t, DS.tick)), add(p2, mul(t, DS.tick))]
+    [sub(p1, mul(t, D.tick)), add(p1, mul(t, D.tick))],
+    [sub(p2, mul(t, D.tick)), add(p2, mul(t, D.tick))]
   ];
-  const n = hor ? P(0, 1) : P(-1, 0);
-  return { segs, ticks, val, rot, txt: dimTxt(val), tp: add(mid(p1, p2), mul(n, DS.tgap)), p1, p2 };
+  const w = nrm(sub(p2, p1));
+  const ends = [
+    { p: p1, u: w },
+    { p: p2, u: mul(w, -1) }
+  ];
+  return { segs, ticks, ends, val, rot, txt, tp, p1, p2, D };
+}
+/**
+ * Primitives of the two endings of a dimension by its style: { t: 's', a, b } a line, { t: 'poly', pts } a filled
+ * polygon, { t: 'dot', c, r } a filled dot. 'tick' — the slanted tick, 'arrow' — closed, 'arrowo' — open (two lines),
+ * 'dot', 'none' — nothing. The size is D.tick (the arrow is 2.2 times as long as it).
+ * @param {object} g result of dimGeom
+ * @returns {object[]}
+ */
+export function dimEndPrims(g) {
+  const k = g.D.st.end,
+    T = g.D.tick,
+    out = [];
+  if (k === 'none') return out;
+  if (k === 'tick') return g.ticks.map(([a, b]) => ({ t: 's', a, b }));
+  for (const { p, u } of g.ends) {
+    if (k === 'dot') {
+      out.push({ t: 'dot', c: p, r: T * 0.5 });
+      continue;
+    }
+    const nn = P(-u.y, u.x),
+      L = T * 2.2,
+      hw = T * 0.45,
+      bb = add(p, mul(u, L));
+    if (k === 'arrow') out.push({ t: 'poly', pts: [p, add(bb, mul(nn, hw)), sub(bb, mul(nn, hw))] });
+    else {
+      out.push({ t: 's', a: p, b: add(bb, mul(nn, hw)) }, { t: 's', a: p, b: sub(bb, mul(nn, hw)) });
+    }
+  }
+  return out;
 }
 export const closedSegs = pts => pts.map((p, i) => ({ t: 's', a: p, b: pts[(i + 1) % pts.length] }));
 /** True when the segment a–b crosses the closed polygon or lies inside it (used by the checks). */

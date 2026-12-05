@@ -2,14 +2,15 @@
 
 Паспорт блока: `src/blocks/drafting/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/drafting/annot-xt.js (138 строк)
+### src/blocks/drafting/annot-xt.js (225 строк)
 
 XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.dim` | 20 | — |  |
-| `XT.text` | 75 | — |  |
+| `drawDimEnds` | 22 | — | Draws the endings of a dimension line: lines, filled arrows and dots (dimEndPrims) |
+| `XT.dim` | 40 | — |  |
+| `XT.text` | 142 | — |  |
 
 ### src/blocks/drafting/annotations.js (319 строк)
 
@@ -307,24 +308,37 @@ XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the re
 | `defineTools: stage` | 471 | — | Новая стадия черчения: своя видимость, размеры и тексты |
 | `uiHooks.phaseOpen` | 486 | — | «Вид» → план демонтажа / монтажа: opens (or makes) that stage; null — back to the whole model |
 
-### src/blocks/drafting/text.js (234 строк)
+### src/blocks/drafting/text-styles.js (41 строк)
+
+Owner of the styles of text and dimensions in the document: S.x.textStyle (default style of new texts), S.x.dimStyle (style of dimensions) and S.x.fv (version…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `migrate.step(order 35)` | 14 | — | a project from before the styles has no font version: it keeps its former font (IBM Plex Sans) |
+| `styleSet` | 25 | э | Sets one property of the style of text ('text') or dimensions ('dim'); a null value removes it (back to the default) (shell 1) |
+| `stylesReset` | 34 | э | Removes both styles (text and dimensions): the defaults of the project's font version come back (shell 1) |
+| `projectFontSet` | 39 | э | Sets the font version of the project: 2 — Montserrat is the default font of texts and dimensions that name none (shell 1) |
+
+### src/blocks/drafting/text.js (257 строк)
 
 Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FONTS` | 16 | в |  |
-| `SCALES` | 26 | э | (views 3, shell 2) |
-| `tH` | 27 | э | (shell 1) |
-| `tFont` | 28 | — |  |
-| `tLines` | 31 | — |  |
-| `tMeasure` | 32 | — |  |
-| `textPanel` | 39 | в | Properties panel of a text (XT.text.panel): its string |
-| `textBoxE` | 42 | в |  |
-| `drawTextE` | 49 | в |  |
-| `textStyle` | 77 | — |  |
-| `textEditor` | 94 | э | (shell 1) |
-| `mkText` | 209 | э | (commands 1) |
+| `FONTS` | 27 | в | Names of all fonts that a text may use: the built-in one, the standard Windows ones, the older ones (core/fonts.js) |
+| `fontLabel` | 29 | в | Name of a font for a list: with a note when the browser does not find it in the system |
+| `fontOptions` | 31 | э | Options of a font select (grouped by the register); cur — the chosen font (shell 1) |
+| `weightOptions` | 43 | э | Options of a weight select; cur — the chosen weight (shell 1) |
+| `SCALES` | 47 | э | (views 3, shell 2) |
+| `tH` | 48 | э | (shell 1) |
+| `tFont` | 50 | э | CSS font of a text at px pixels: its font (else the font of the document), weight (wt, else bold) and slant (shell 1) |
+| `tLines` | 55 | — |  |
+| `tMeasure` | 56 | — |  |
+| `textPanel` | 63 | в | Properties panel of a text (XT.text.panel): its string |
+| `textBoxE` | 66 | в |  |
+| `drawTextE` | 73 | в |  |
+| `textEditor` | 103 | э | (shell 1) |
+| `mkText` | 232 | э | (commands 1) |
 
 ### src/blocks/drafting/vertex-edit.js (101 строк)
 

@@ -4,6 +4,7 @@
  * The document model S (entities, layers, settings), categories, view state, snap modes and document-wide flags.
  */
 import { DS } from './env.js';
+import { FONT_DEFAULT, FONT_LEGACY } from './fonts.js';
 
 /* categories & document */
 export const CATS = [
@@ -169,8 +170,34 @@ const stVis = e => {
   return true;
 };
 /**
+ * Font of the drawing text of the document: Montserrat in a project made after the styles of text and dimensions
+ * (S.x.fv >= 2), the former IBM Plex Sans in an older one (S.x.fv is 1 or absent) — an old project keeps its look until
+ * the owner chooses another font in «Стили текста и размеров».
+ */
+export const docFont = () => (((S && S.x && S.x.fv) || 1) >= 2 ? FONT_DEFAULT : FONT_LEGACY);
+const TEXTSTYLE_DEF = { anno: true, ph: 3.5, h: 200, wt: 400, ital: false, wf: 1, ls: 1.35, align: 'left', bg: false };
+/**
+ * The default style of a new text (S.x.textStyle over the defaults): { font, anno, ph (mm on paper) | h (mm in the model),
+ * wt (weight 100–900), ital, wf (width factor), ls (line spacing), align, bg }. A single text may differ (its own fields).
+ */
+export function textStyle() {
+  const x = (S && S.x) || {};
+  return { ...TEXTSTYLE_DEF, font: docFont(), ...(x.textStyle || {}) };
+}
+/** The endings of a dimension line: key → name. 'arrow' is the closed (filled) arrow, 'tick' the slanted architectural tick. */
+export const DIM_ENDS = {
+  tick: 'Засечка (наклонная)',
+  arrow: 'Стрелка закрытая',
+  arrowo: 'Стрелка открытая',
+  dot: 'Точка',
+  none: 'Без окончания'
+};
+/**
  * Dimension style in paper millimetres (S.x.dimStyle); in the model it is multiplied by the annotation scale
  * (S.x.ascale, in a viewport — the viewport scale), on a sheet's paper it is used as is. DS reads it live.
+ * Keys: th text height, tgap text gap, tick size of the ending, gap / ext extension line (offset from the object / overrun),
+ * dle overrun of the dimension line, end ending (DIM_ENDS; old projects have arrow: true), font / wt / ital of the text,
+ * pos 'above' | 'break' (text above the line or in a break of it), round precision (mm), unit, sep decimal separator.
  */
 const DIMSTYLE_DEF = {
   th: 3.2,
@@ -181,23 +208,50 @@ const DIMSTYLE_DEF = {
   tgap: 1.2,
   arrow: false,
   round: 1,
-  unit: 'мм'
+  unit: 'мм',
+  wt: 400,
+  ital: false,
+  pos: 'above',
+  sep: ','
 };
 export function dimStyle() {
   const x = (S && S.x) || {};
-  return { ...DIMSTYLE_DEF, ...(x.dimStyle || {}) };
+  const st = { ...DIMSTYLE_DEF, ...(x.dimStyle || {}) };
+  if (!DIM_ENDS[st.end]) st.end = st.arrow ? 'arrow' : 'tick';
+  if (!st.font) st.font = docFont();
+  return st;
 }
 const annK = () => (typeof docView.vp === 'string' ? 1 : (S && S.x && S.x.ascale) || 50);
 for (const k of ['th', 'gap', 'ext', 'dle', 'tick', 'tgap'])
   Object.defineProperty(DS, k, { configurable: true, enumerable: true, get: () => (+dimStyle()[k] || 0) * annK() });
-/** Text of a dimension value by the style: rounding step and units. */
-export function dimTxt(v) {
+/** Style of one dimension: the document style with the dimension's own overrides (e.ds). */
+export function dimOwn(e) {
   const st = dimStyle();
+  const o = (e && e.ds) || null;
+  if (!o) return st;
+  const r = { ...st, ...o };
+  if (!DIM_ENDS[r.end]) r.end = st.end;
+  return r;
+}
+/** Sizes of one dimension in model units (mm): the style (with e.ds) times the annotation scale; .st is the style itself. */
+export function dimMetrics(e) {
+  const st = dimOwn(e),
+    k = annK(),
+    m = { st };
+  for (const n of ['th', 'gap', 'ext', 'dle', 'tick', 'tgap']) m[n] = (+st[n] || 0) * k;
+  return m;
+}
+/** Text of a dimension value by the style: precision, units, decimal separator. */
+export function dimTxt(v, st) {
+  st = st || dimStyle();
   const r = +st.round || 1;
   const q = Math.round(v / r) * r;
-  if (st.unit === 'см') return String(Math.round(q) / 10).replace('.', ',');
-  if (st.unit === 'м') return (q / 1000).toFixed(r >= 10 ? 2 : 3).replace('.', ',');
-  return String(Math.round(q));
+  const sep = st.sep === '.' ? '.' : ',';
+  const fix = (n, d) => String(+n.toFixed(d)).replace('.', sep);
+  const dec = r < 1 ? 1 : 0;
+  if (st.unit === 'см') return fix(q / 10, dec + 1);
+  if (st.unit === 'м') return (q / 1000).toFixed(r >= 10 ? 2 : 3).replace('.', sep);
+  return dec ? fix(q, dec) : String(Math.round(q));
 }
 /** Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers. */
 export const uiHooks = {};

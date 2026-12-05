@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.145 — нижняя панель, прокрутка на телефоне, стили текста и размеров, Montserrat
+
+`ui/hscroll.js` — горизонтальная прокрутка рядов со стрелками и тенями; нижняя панель без плитки «Сцена» (`setTools`, `toolsOn` в `ui/layout.js`). `core/fonts.js` (`FONT_REG`, `fontCss`), `src/fonts/` (подмножества Montserrat, `fonts.json`; встраиваются `tools/build.js` в `<style id="kfonts">`), `tools/font-subset.py`. `drafting/text-styles.js` — `S.x.textStyle`, `S.x.dimStyle`, версия шрифтов `S.x.fv` (1 — прежний вид, 2 — Montserrat), миграция; свой стиль размера `e.ds`, вес текста `e.wt`; хук `XT.<тип>.set`. `ui/text-styles-dialog.js` — окно. В плане флаг `cadKeep` отключает принудительный «CAD-вид» шрифта для выбранных шрифтов.
+
 ## v59.144 — петли с шарниром, плавная правая панель, компактный режим
 
 `furniture/hw-models.js`: `hwHingePose`, `hwDoorMotion`, `hwCupPockets`; части и оси петли — `meta.kin` (`tools/gen-blum.js`, `splitHinge`). `core/mesh.js`: `MB.pockets` — круглое гнездо в грани следующего `box` / `rbox`. `ui/compact.js` — компактный режим (`themeState.UI.compact`); `syncBurger` в `ui/menubar.js`; закрытая правая панель остаётся в раскладке (прозрачная, `visibility: hidden`), отступ справа в `fitInsets` — только у открытой.

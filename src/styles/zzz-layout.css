@@ -853,6 +853,8 @@ html body .pop.dd .sec {
 }
 
 /* ---------- bottom dock ---------- */
+/* One bar: «▾ collapse» at the left edge, «⋮» at the right edge (the same size and inset), between them the sheet tabs
+   («Модель» opens the common tools). Collapsed, the same buttons stand in one line: «▴ · sheet ▾ · ⌨ · ⋮». */
 html #app #dock {
   position: absolute;
   left: 50%;
@@ -863,7 +865,8 @@ html #app #dock {
   background: var(--dock);
   border-radius: var(--r-xl);
   color: var(--fg);
-  display: grid;
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
   box-sizing: border-box;
   border: 0;
@@ -879,66 +882,16 @@ html #app #dock button,
 html #app #dock input,
 html #app #dock select,
 html #app #dock a,
-html #app #dock #tabs,
-html #app #dock .dsh,
+html #app #dock .hs,
 html #app #dock #hist,
 html #app #dock #prompt,
 html #app #dock #coords {
   pointer-events: auto;
 }
-html #app #dock.expanded {
-  height: 150px;
-  grid-template-columns: 128px minmax(0, 1fr);
-}
-html #app #dock.expanded.histbig {
-  height: auto;
-  min-height: 150px;
-}
 html #app #dock.expanded.histbig #hist {
+  height: auto;
   max-height: 40vh;
   min-height: 120px;
-}
-html #app #dockScene {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-2) var(--sp-2) var(--sp-3);
-  background: color-mix(in srgb, var(--dock) 70%, var(--chip2));
-  border-radius: var(--r-xl) 0 0 var(--r-xl);
-  min-width: 0;
-}
-html #app .dsh {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-2);
-  color: var(--fg);
-  white-space: nowrap;
-}
-html #app .dsh .dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--muted);
-}
-html #app #sceneTools .tgrid {
-  display: grid;
-  grid-template-columns: repeat(4, 24px);
-  gap: var(--sp-1);
-  padding: 0;
-  border: 0;
-  margin: 0;
-}
-html #app #sceneTools .tool {
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-}
-html #app #sceneTools .tool .tl,
-html #app #sceneTools .tlab {
-  display: none;
 }
 html #app #dockMain {
   display: flex;
@@ -952,8 +905,94 @@ html #app #dockBar {
   align-items: center;
   gap: var(--sp-1);
   height: calc(var(--h-ctl) + var(--sp-1));
-  padding: var(--sp-1) 44px 0 var(--sp-2);
+  padding: var(--sp-1) var(--sp-2) 0;
   flex: none;
+}
+/* a strip that scrolls: the wheel, the mouse drag and a finger move it; shadows and arrows show where there is more (ui/hscroll.js) */
+html #app .hs {
+  position: relative;
+  min-width: 0;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+html #app .hs-in {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+html #app .hs-in::-webkit-scrollbar {
+  display: none;
+}
+html #app .hs.hs-drag .hs-in {
+  cursor: grabbing;
+  user-select: none;
+}
+html #app .hs::before,
+html #app .hs::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+html #app .hs::before {
+  left: 0;
+  background: linear-gradient(to right, var(--dock), transparent);
+}
+html #app .hs::after {
+  right: 0;
+  background: linear-gradient(to left, var(--dock), transparent);
+}
+html #app .hs.can-l::before,
+html #app .hs.can-r::after {
+  opacity: 1;
+}
+html #app .hs-a {
+  display: none;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--dock);
+  color: var(--fg);
+  font-size: var(--fs-3);
+  font-weight: 700;
+  line-height: 1;
+}
+html #app .hs-a.l {
+  order: -1;
+}
+html #app .hs.can-l > .hs-a.l,
+html #app .hs.can-r > .hs-a.r {
+  display: grid;
+}
+html #app .hs.can-l::before {
+  left: 24px;
+}
+html #app .hs.can-r::after {
+  right: 24px;
+}
+html #app #tabs {
+  gap: 2px;
+  background: none;
+  border-radius: 0;
+  max-width: none;
+  padding: 0 var(--sp-1);
 }
 html #app #tabs button {
   padding: var(--sp-1) var(--sp-2);
@@ -970,6 +1009,11 @@ html #app #tabs button.on {
   background: none;
   border-bottom-color: var(--muted);
 }
+/* «Модель» with the common tools open is marked */
+html #app #dock.tools-on #tabs button[data-tab='m'].on {
+  border-bottom-color: var(--accent);
+}
+/* the round «+» is the last item of the strip */
 html #app #tabs button[data-tab='new'] {
   padding: 3px 7px;
   border: 1px solid var(--muted);
@@ -978,10 +1022,6 @@ html #app #tabs button[data-tab='new'] {
   line-height: 1;
   align-self: center;
   margin-left: var(--sp-2);
-}
-html #app #tabs {
-  flex: 1;
-  min-width: 0;
 }
 html #app .dmini {
   width: var(--h-ctl-s);
@@ -1002,49 +1042,38 @@ html #app .dmini.more {
   font-weight: 700;
 }
 html #app #dock.expanded #dockKb,
-html #app #dock.expanded #dockTog {
+html #app #dockCur {
   display: none;
 }
-/* the round «+» and the «▾» list of all tabs sit after the tabs; the old «+» tab inside the strip stays out of sight */
-html #app #tabs button[data-tab='new'] {
+/* the common tools of «Модель»: one scrolling row */
+html #app #toolsWrap {
   display: none;
+  flex: none;
+  margin: 0 var(--sp-2);
+  padding: var(--sp-1) 0;
 }
-html #app #dock.expanded #dockCur {
-  order: 5;
+html #app #dock.tools-on #toolsWrap {
+  display: flex;
+}
+html #app #sceneTools .tgrid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--sp-1);
+  width: max-content;
+  padding: 0 var(--sp-1);
+  border: 0;
+  margin: 0;
+}
+html #app #sceneTools .tool {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  padding: 0;
   display: grid;
   place-items: center;
-  width: var(--h-ctl-s);
-  height: var(--h-ctl-s);
-  padding: 0;
-  font-size: 0;
 }
-html #app #dock.expanded #dockCur .car {
-  font-size: var(--fs-3);
-}
-html #app #dock.expanded #tabs {
-  /* the tabs that do not fit fade out before the round «+» instead of running into it */
-  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
-  /* the last tab can be scrolled clear of the fade */
-  padding-right: var(--sp-4);
-}
-html #app #dock.expanded #dockAdd {
-  flex: none;
-  margin-left: var(--sp-2);
-  border: var(--sep-w) solid var(--muted);
-  width: var(--h-ctl-s);
-  height: var(--h-ctl-s);
-  align-self: center;
-  font-size: var(--fs-3);
-  line-height: 1;
-}
-html #app #dock.expanded #dockMore {
-  position: absolute;
-  right: 10px;
-  bottom: 8px;
-  z-index: 2;
-}
-html #app #dockCur {
+html #app #sceneTools .tool .tl,
+html #app #sceneTools .tlab {
   display: none;
 }
 html #app #cmdline {
@@ -1058,13 +1087,14 @@ html #app #cmdline {
   grid-area: auto;
 }
 html #app #dock #hist {
-  flex: 1;
+  flex: none;
+  height: 3.6em;
   min-height: 0;
   max-height: none;
   padding: var(--sp-1) var(--sp-4) 0;
 }
 html #app #dock .row {
-  padding: var(--sp-1) 76px var(--sp-2) var(--sp-4);
+  padding: var(--sp-1) var(--sp-2) var(--sp-2) var(--sp-4);
   gap: var(--sp-2);
 }
 html #app #dock #coords {
@@ -1082,62 +1112,36 @@ html #app #dock #prompt {
   max-width: 60%;
 }
 html #app #histTog {
-  position: absolute;
-  right: 40px;
-  bottom: var(--sp-2);
-  width: var(--h-ctl-s);
-  height: var(--h-ctl-s);
+  position: static;
 }
 html #app #dock.expanded.histbig #histTog {
   transform: rotate(180deg);
 }
-/* collapsed dock: «● Сцена · tab + ▴ ⋮» above a row of the common tools */
+/* collapsed dock: one line «▴ · sheet ▾ · ⌨ · ⋮», under it the common tools */
 html #app #dock.collapsed {
   width: 284px;
-  height: auto;
-  padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: 'dsh bar' 'tools tools';
-  row-gap: var(--sp-1);
-  border-radius: var(--r-xl);
+  padding: 0 0 var(--sp-1);
 }
-html #app #dock.collapsed #dockScene,
-html #app #dock.collapsed #dockMain {
-  display: contents;
-}
-html #app #dock.collapsed .dsh {
-  grid-area: dsh;
-}
-html #app #dock.collapsed #sceneTools {
-  grid-area: tools;
-}
-html #app #dock.collapsed #sceneTools .tgrid {
-  grid-template-columns: repeat(6, 32px);
-  justify-content: start;
+html #app #dock.collapsed #tabsWrap {
+  display: none;
 }
 html #app #dock.collapsed #dockBar {
-  grid-area: bar;
   height: var(--h-ctl);
-  padding: 0;
-  justify-content: flex-end;
-}
-html #app #dock.collapsed #tabs {
-  display: none;
+  padding: var(--sp-1) var(--sp-2) 0;
 }
 html #app #dock.collapsed #dockCur {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
   gap: var(--sp-2);
-  max-width: 120px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: var(--fs-2);
   color: var(--fg);
   padding: 0 var(--sp-1);
-}
-html #app #dock.collapsed #dockMore {
-  position: static;
 }
 html #app #dock.collapsed #histTog {
   display: none;
@@ -1160,6 +1164,7 @@ html.cmdon #app #dock.collapsed #cmdline {
 html #app #dock.collapsed #hist {
   min-height: 0;
   max-height: 3.2em;
+  height: auto;
   flex: none;
 }
 html #app #dock.collapsed .row {
@@ -1262,7 +1267,7 @@ html[data-form='tablet'][data-skin][data-tlab] #app {
   --r2: 48px;
   --mR: 12px;
   --sideW: 300px;
-  --dockW: min(720px, calc(100vw - 24px));
+  --dockW: min(720px, calc(100vw - var(--colW) - 24px));
   --stripH: 36px;
   --dockB: 44px;
 }
@@ -1368,30 +1373,10 @@ html[data-form='tablet'] #app #sceneTools .tool {
   width: 44px;
   height: 44px;
 }
-html[data-form='tablet'] #app #dock.collapsed #sceneTools .tgrid {
-  grid-template-columns: repeat(6, 44px);
-  gap: 0;
-}
-html[data-form='tablet'] #app #dock.expanded {
-  height: 170px;
-  grid-template-columns: 150px minmax(0, 1fr);
-}
-html[data-form='tablet'] #app #dock.expanded #sceneTools .tgrid {
-  grid-template-columns: repeat(3, 44px);
-  gap: 0;
-}
 html[data-form='tablet'] #app .dmini {
   width: 44px;
   height: 36px;
   border-radius: 18px;
-}
-html[data-form='tablet'] #app #dock.expanded #dockMore {
-  right: 4px;
-  bottom: 4px;
-}
-html[data-form='tablet'] #app #histTog {
-  right: 48px;
-  bottom: 4px;
 }
 html[data-form='tablet'] #app #status {
   height: var(--stripH);
@@ -1532,11 +1517,11 @@ html[data-form='phone'] #app #mbar {
 }
 html[data-form='phone'] #app #tools {
   position: absolute;
-  left: 0;
+  left: 128px;
   right: 0;
   bottom: calc(var(--dockH, 82px) + var(--dockB) + 6px);
   height: 58px;
-  padding: 6px 8px 6px 128px;
+  padding: 6px 8px 6px 4px;
   grid-area: auto;
   z-index: 23;
   border-radius: 0;
@@ -1552,8 +1537,13 @@ html[data-form='phone'] #app #wsPlaque .wsbtn {
   width: 112px;
   height: var(--h-bar);
   border-radius: var(--r-xl);
-  padding: 0 var(--sp-3) 0 var(--sp-4);
-  font-size: var(--fs-3);
+  padding: 0 var(--sp-2);
+  gap: 2px;
+  justify-content: center;
+  font-size: var(--fs-2);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
   background: var(--chip);
 }
 html[data-form='phone'] #app #v3bar {
@@ -1659,9 +1649,8 @@ html[data-form='phone'] #app #dock {
 html[data-form='phone'] #app #dock.collapsed {
   width: 300px;
 }
-html[data-form='phone'] #app #dock.collapsed #sceneTools .tgrid {
-  grid-template-columns: repeat(6, 44px);
-  gap: 0;
+html[data-form='phone'] #app #dock.expanded {
+  width: calc(100vw - 16px);
 }
 html[data-form='phone'] #app #sceneTools .tool {
   width: 44px;
@@ -1670,14 +1659,6 @@ html[data-form='phone'] #app #sceneTools .tool {
 html[data-form='phone'] #app .dmini {
   width: 36px;
   height: 36px;
-}
-html[data-form='phone'] #app #dock.collapsed #dockCur {
-  max-width: 96px;
-}
-html[data-form='phone'] #app #dock.expanded {
-  width: calc(100vw - 16px);
-  height: auto;
-  min-height: 150px;
 }
 html[data-form='phone'] #app #status {
   display: none;
@@ -2012,4 +1993,187 @@ html #app #bCompact[aria-pressed='true'] {
    the sheet keeps the properties, the section buttons, the tabs «Проект / Агент», the hint and the keys. Desktop and tablet keep the list. */
 html[data-form='phone'] #app #side #secBrowser {
   display: none !important;
+}
+/* ---------- scrolling strips: palette column (desk) and palette strip (phone) ---------- */
+html #app #toolsHs {
+  grid-area: tools;
+  position: relative;
+  pointer-events: none;
+  z-index: 24;
+  min-width: 0;
+  min-height: 0;
+}
+html #app #toolsHs::before,
+html #app #toolsHs::after {
+  content: '';
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+/* desk and tablet: the column (the shadows are above and below the groups) */
+html:not([data-form='phone']) #app #toolsHs::before {
+  left: 0;
+  right: 0;
+  top: calc(var(--sp-4) + var(--h-bar) + var(--sp-3));
+  height: 22px;
+  background: linear-gradient(to bottom, var(--col), transparent);
+}
+html:not([data-form='phone']) #app #toolsHs::after {
+  left: 0;
+  right: 0;
+  bottom: calc(var(--stripH) + var(--sp-1) + var(--sp-2));
+  height: 22px;
+  background: linear-gradient(to top, var(--col), transparent);
+}
+html #app #toolsHs.can-u::before,
+html #app #toolsHs.can-d::after {
+  opacity: 1;
+}
+html:not([data-form='phone']) #app #toolsHs .hs-a {
+  display: none !important;
+}
+/* phone: the strip over the dock; it scrolls sideways with a finger, the wheel or the mouse */
+html[data-form='phone'] #app #tools {
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+html[data-form='phone'] #app #tools::-webkit-scrollbar {
+  display: none;
+}
+html[data-form='phone'] #app #toolsHs {
+  grid-area: auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--dockH, 82px) + var(--dockB) + 6px);
+  height: 58px;
+}
+/* portrait: the plaque column (0–128) has the colour of the strip, the row scrolls in its own area to the right of it */
+html[data-form='phone']:not([data-orient='land']) #app #toolsHs {
+  box-sizing: content-box;
+  padding: 6px 0;
+  left: 0;
+  background: linear-gradient(to right, var(--col) 128px, transparent 128px);
+}
+html[data-form='phone']:not([data-orient='land']) #app #toolsHs::before {
+  left: 128px;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  background: linear-gradient(to right, var(--col), transparent);
+}
+html[data-form='phone']:not([data-orient='land']) #app #toolsHs::after {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  background: linear-gradient(to left, var(--col), transparent);
+}
+html[data-form='phone']:not([data-orient='land']) #app #toolsHs.can-l::before,
+html[data-form='phone']:not([data-orient='land']) #app #toolsHs.can-r::after {
+  opacity: 1;
+}
+/* landscape: the column on the left, the shadows above and below */
+html[data-form='phone'][data-orient='land'] #app #toolsHs {
+  right: auto;
+  top: 48px;
+  bottom: 0;
+  height: auto;
+  width: var(--colW);
+}
+html[data-form='phone'][data-orient='land'] #app #toolsHs::before {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22px;
+  background: linear-gradient(to bottom, var(--col), transparent);
+}
+html[data-form='phone'][data-orient='land'] #app #toolsHs::after {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background: linear-gradient(to top, var(--col), transparent);
+}
+html #app #toolsHs .hs-a {
+  display: none !important;
+}
+
+/* ---------- the section plaque and the section list stay inside the left block ---------- */
+html #wsmenu .wab {
+  display: inline-block;
+  width: 32px;
+  color: var(--accent);
+  font-size: var(--fs-1);
+  font-weight: 700;
+}
+html:not([data-form='phone']) #app #wsPlaque {
+  left: 4px;
+}
+html:not([data-form='phone']) #app #wsPlaque .wsbtn {
+  width: calc(var(--colW) - 8px);
+  padding: 0 var(--sp-1);
+  gap: 2px;
+  justify-content: center;
+  border-radius: var(--r-xl);
+  font-size: var(--fs-1);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+}
+html:not([data-form='phone']) #wsmenu {
+  width: calc(var(--colW) - 8px);
+  min-width: 0;
+  padding: var(--sp-1);
+  overflow-x: hidden;
+}
+html:not([data-form='phone']) #wsmenu .mh {
+  display: none;
+}
+html:not([data-form='phone']) #wsmenu button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 6px var(--sp-2);
+  text-align: left;
+  font-size: var(--fs-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html:not([data-form='phone']) #wsmenu .wab {
+  display: none;
+}
+/* a tablet column is narrow: the short names (Арх., Эл., Сант.) stand in the plaque and in the list */
+html[data-form='tablet'] #app #wsPlaque .wsbtn {
+  width: calc(var(--colW) - 8px);
+  padding: 0;
+  font-size: 0;
+}
+html[data-form='tablet'] #app #wsPlaque .wsbtn::before {
+  content: attr(data-ab) ' ▾';
+  font-size: var(--fs-1);
+}
+html[data-form='tablet'] #wsmenu .wab {
+  display: inline;
+  width: auto;
+}
+html[data-form='tablet'] #wsmenu .wnm {
+  display: none;
+}
+html[data-form='tablet'] #wsmenu {
+  padding: 2px;
+}
+html[data-form='tablet'] #wsmenu button {
+  padding: 6px 2px;
+  text-align: center;
+}
+
+/* a tablet: the bottom panel stands over the field, not over the palette column */
+html[data-form='tablet'] #app #dock {
+  left: calc(50% + var(--colW) / 2);
 }

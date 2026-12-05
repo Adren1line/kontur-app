@@ -8,8 +8,8 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 10 | (встроена) | src/blocks/view2d/render.js:2326 | view2d |
-| 20 | (встроена) | src/ui/side-panel.js:509 | shell |
+| 10 | (встроена) | src/blocks/view2d/render.js:2335 | view2d |
+| 20 | (встроена) | src/ui/side-panel.js:519 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1224 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
@@ -71,10 +71,10 @@
 | `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1674 | views | views 1 |
 | `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1684 | views | shell 1 |
 | `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1679 | views | views 1 |
-| `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:119) | src/ui/layout.js:129 | shell | shell 1 |
-| `uiHooks.dimStyle` | openDimStyle (src/blocks/views/sheet-ui.js:1999) | src/blocks/views/sheet-ui.js:2048 | views | shell 2 |
+| `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:121) | src/ui/layout.js:131 | shell | shell 1 |
+| `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
 | `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:426 | shell | model 1 |
-| `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:93) | src/ui/layout.js:111 | shell | view2d 1 |
+| `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:95) | src/ui/layout.js:113 | shell | view2d 1 |
 | `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:57) | src/blocks/view3d/flow-fx.js:736 | view3d | view3d 1 |
 | `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:445 | view3d | view3d 1 |
 | `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:472) | src/blocks/view3d/flow-fx.js:737 | view3d | view3d 1 |
@@ -83,11 +83,11 @@
 | `uiHooks.issuesFresh` | issuesFresh (src/blocks/checks/validation.js:106) | src/blocks/checks/validation.js:111 | checks | view3d 1 |
 | `uiHooks.issuesNow` | issuesNow (src/blocks/checks/validation.js:102) | src/blocks/checks/validation.js:110 | checks | view3d 1 |
 | `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:59 | building | model 1 |
-| `uiHooks.layerChip` | renderLayerChip (src/ui/layout.js:37) | src/ui/layout.js:57 | shell | shell 1 |
+| `uiHooks.layerChip` | renderLayerChip (src/ui/layout.js:39) | src/ui/layout.js:59 | shell | shell 1 |
 | `uiHooks.log` | log (src/blocks/uikit/messages.js:11) | src/ui/command-line.js:235 | shell | model 1, view2d 1, view3d 1 |
 | `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:111 | electrical | model 1, shell 1 |
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
-| `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:184 | shell | shell 2 |
+| `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:186 | shell | shell 2 |
 | `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1284) | src/blocks/furniture/furniture-drawings.js:1335 | furniture | building 1 |
 | `uiHooks.openProfiles` | openProfiles (src/ui/profiles-dialog.js:192) | src/ui/profiles-dialog.js:589 | shell | building 1 |
 | `uiHooks.phaseBind` | (встроена) | src/blocks/drafting/phases.js:166 | drafting | shell 1 |
@@ -100,7 +100,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:655 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:690 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -117,6 +117,7 @@
 | `uiHooks.stageCapture` | stageCapture (src/blocks/drafting/stages.js:53) | src/blocks/drafting/stages.js:58 | drafting | views 1 |
 | `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:207) | src/blocks/drafting/stages.js:327 | drafting | shell 1 |
 | `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:70 | shell | model 1 |
+| `uiHooks.textStyles` | openTextStyles (src/ui/text-styles-dialog.js:180) | src/ui/text-styles-dialog.js:264 | shell | shell 1 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
@@ -139,6 +140,7 @@
 | 20 | (встроена) | src/blocks/finishes/moldings.js:973 | finishes |
 | 30 | (встроена) | src/blocks/building/openings/doors.js:397 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
+| 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
 | 40 | (встроена) | src/app/migrate.js:25 | model |
 | 41 | (встроена) | src/blocks/electrical/wiring.js:626 | electrical |
 | 50 | (встроена) | src/blocks/hvac/air-calc.js:1254 | hvac |
@@ -275,7 +277,7 @@
 | `layer` | 56 | да | default layer of new elements of this type |
 | `dist` | 50 | да | distance from point p to the element (negative = inside), null = not hit |
 | `build3` | 49 | да | 3D model (usually MB → meshGroup) |
-| `fields` | 34 | да | simple fields for the generic properties table |
+| `fields` | 35 | да | simple fields for the generic properties table |
 | `onSet` | 32 | да | called after a form field changed (derived values, normalisation) |
 | `action` | 23 | да | buttons with data-xa="action" in the panel |
 | `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
@@ -299,9 +301,11 @@
 | `checks` | 2 | нет |  |
 | `cutSpan` | 2 | нет |  |
 | `furn` | 2 | нет |  |
+| `get` | 2 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `k3tail` | 2 | да | string appended to the cache key (what the model depends on besides k3: cables ending in a box, hops of a wire); '' = nothing |
 | `ledSegs` | 2 | нет |  |
 | `needsAccess` | 2 | да | why the element needs a revision hatch (blocks/building/structure/revision-hatches.js) |
+| `set` | 2 | нет |  |
 | `slabHole` | 2 | нет |  |
 | `surf` | 2 | да | surfaces that things can be placed over (tables, counters): plan polygon and height of the top above the floor, mm (the height checks of pe… |
 | `calc` | 1 | нет |  |
@@ -310,7 +314,6 @@
 | `dir` | 1 | нет |  |
 | `family` | 1 | нет |  |
 | `geo` | 1 | нет |  |
-| `get` | 1 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `hasCabinet` | 1 | да | the fixture has its own service cabinet, so a concealed one needs no hatch (a manifold node) |
 | `label` | 1 | нет |  |
 | `lazyDefaults` | 1 | нет |  |

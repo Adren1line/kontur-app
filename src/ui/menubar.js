@@ -322,6 +322,7 @@ export const MENUS = [
     it: [
       { n: 'Интерфейс…', a: () => openUI() },
       { n: 'Объектная привязка…', k: 'F3', a: () => setTimeout(() => clickId('bOs'), 0) },
+      { n: 'Стили текста и размеров…', k: 'шрифты, окончания', a: () => uiHooks.textStyles && uiHooks.textStyles() },
       { h: 'Черчение' },
       ...drawModeItems(),
       '-',

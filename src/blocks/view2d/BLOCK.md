@@ -21,7 +21,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view2d/index.js` (67 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (6 из 73) используются только внутри блока.
+Точка входа блока — `src/blocks/view2d/index.js` (68 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (6 из 74) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -37,9 +37,10 @@
 | `selChanged` | `src/blocks/view2d/picking.js` | shell (9), commands (1), spec (1), view3d (1), views (1) |
 | `blend` | `src/blocks/view2d/render.js` | building (1), plumbing (1) |
 | `CAD` | `src/blocks/view2d/render.js` | drafting (1), io (1) |
+| `cadKeep` | `src/blocks/view2d/render.js` | drafting (1) |
 | `cur` | `src/blocks/view2d/render.js` | shell (4), view3d (2), commands (1), drafting (1) |
 | `devTag` | `src/blocks/view2d/render.js` | electrical (1) |
-| `dirty` | `src/blocks/view2d/render.js` | shell (11), views (9), drafting (3), view3d (3), commands (2), building (1), checks (1), io (1), network (1) |
+| `dirty` | `src/blocks/view2d/render.js` | shell (12), views (9), drafting (3), view3d (3), commands (2), building (1), checks (1), io (1), network (1) |
 | `drawDev` | `src/blocks/view2d/render.js` | commands (1), electrical (1) |
 | `drawDuct` | `src/blocks/view2d/render.js` | commands (1), hvac (1) |
 | `drawEnt` | `src/blocks/view2d/render.js` | building (8), drafting (6), furniture (4), hvac (4), network (3), commands (2), electrical (2), heating (1), shell (1), views (1) |
@@ -87,7 +88,7 @@
 | `viewRotSet` | `src/blocks/view2d/viewport.js` | shell (1) |
 | `viewRotSync` | `src/blocks/view2d/viewport.js` | building (1), shell (1) |
 | `W` | `src/blocks/view2d/viewport.js` | views (2), drafting (1) |
-| `w2s` | `src/blocks/view2d/viewport.js` | building (16), drafting (7), electrical (7), hvac (6), views (6), finishes (5), furniture (5), plumbing (4), network (3), commands (2), routing (2), heating (1), shell (1), view3d (1) |
+| `w2s` | `src/blocks/view2d/viewport.js` | building (16), drafting (8), electrical (7), hvac (6), views (6), finishes (5), furniture (5), plumbing (4), network (3), commands (2), routing (2), heating (1), shell (1), view3d (1) |
 | `winAngSet` | `src/blocks/view2d/viewport.js` | views (3) |
 | `zoomAt` | `src/blocks/view2d/viewport.js` | shell (1) |
 | `zoomExtents` | `src/blocks/view2d/viewport.js` | shell (5), io (3), commands (1) |
@@ -100,8 +101,8 @@
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 4 / 41 | ок |
-| kernel | 0 | 4 / 12 | ок |
-| model | 1 | 4 / 57 | ок |
+| kernel | 0 | 4 / 16 | ок |
+| model | 1 | 4 / 58 | ок |
 | catalog | 2 | 2 / 3 | мимо depends |
 | commands | 2 | 3 / 8 | мимо depends |
 | routing | 2 | 1 / 12 | мимо depends |
@@ -136,14 +137,14 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/view2d/index.js` | 66 | Публичный API блока view2d; генерируется tools/imports.js — не править вручную |
+| `src/blocks/view2d/index.js` | 67 | Публичный API блока view2d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view2d/model-lines.js` | 342 | Models drawn on the plan as a drawing, not as an outline: the visible edges of the 3D geometry seen from above (creases, open edges and the silhouette), with h… |
 | `src/blocks/view2d/picking.js` | 188 | Picking and selection on the plan, grips, box selection |
-| `src/blocks/view2d/render.js` | 2326 | 2D renderer of the plan: entities, pens (lineweights), grid, cursor |
+| `src/blocks/view2d/render.js` | 2335 | 2D renderer of the plan: entities, pens (lineweights), grid, cursor |
 | `src/blocks/view2d/snapping.js` | 354 | Object snaps and tracking |
 | `src/blocks/view2d/viewport.js` | 257 | Plan viewport: world ↔ screen, zoom, resize |
 
-Итого: 6 модулей, 3533 строк.
+Итого: 6 модулей, 3543 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -6,7 +6,8 @@ export { DYN, drawDyn, dynOn, dynPt, edgeGrips, initDynamicInput } from './dynam
 export { addEntNoUndo, arrayPopup, drawArrayPreview, mkArray, modifyState } from './modify.js';
 export { PHM, setPhaseMode } from './phases.js';
 export { mkPline } from './polyline.js';
-export { SCALES, mkText, tH, textEditor } from './text.js';
+export { projectFontSet, styleSet, stylesReset } from './text-styles.js';
+export { SCALES, fontOptions, mkText, tFont, tH, textEditor, weightOptions } from './text.js';
 export {
   addVertex,
   canRemoveVertex,

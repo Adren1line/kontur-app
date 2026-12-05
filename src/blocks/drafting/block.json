@@ -26,6 +26,7 @@
     "src/blocks/drafting/polyline.js",
     "src/blocks/drafting/prims-xt.js",
     "src/blocks/drafting/stages.js",
+    "src/blocks/drafting/text-styles.js",
     "src/blocks/drafting/text.js",
     "src/blocks/drafting/vertex-edit.js"
   ],
@@ -50,7 +51,10 @@
     ],
     "doc": [
       "x.phaseMode",
-      "x.planZ"
+      "x.planZ",
+      "x.dimStyle",
+      "x.fv",
+      "x.textStyle"
     ]
   },
   "emits": [],

@@ -4,6 +4,7 @@ export { entCross, finishBox, hitGrip, pickAt, pickEnt, pickingState, selChanged
 export {
   CAD,
   blend,
+  cadKeep,
   cur,
   devTag,
   dirty,

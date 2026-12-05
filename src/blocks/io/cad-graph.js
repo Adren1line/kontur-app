@@ -64,6 +64,16 @@ export function cadGraph(cad) {
     return L ? L.h : layers[0].h;
   };
   const styles = [{ h: H.styleStd, name: 'Standard', font: 'arial.ttf', wf: 1 }];
+  /** The text style of a font family (made on first use): the name of the font goes into the file. */
+  const styOf = fam => {
+    if (!fam || /^(arial|sans-serif|system-ui|ibm plex sans)$/i.test(fam)) return styles[0];
+    const nm = String(fam)
+      .replace(/[^\w\u0400-\u04FF -]/g, '_')
+      .slice(0, 60);
+    let s = styles.find(x => x.family === fam);
+    if (!s) styles.push((s = { h: nh(), name: nm, font: cadFontFile(fam), family: fam, wf: 1 }));
+    return s;
+  };
   // user blocks
   const blocks = [];
   for (const b of cad.blocks.values())
@@ -78,7 +88,8 @@ export function cadGraph(cad) {
     owner,
     lay: layH(e.layer),
     lth: e.lt && e.lt !== 'ByLayer' ? ltH(e.lt) : 0,
-    blockBr: e.t === 'insert' ? brOf(e.name) : 0
+    blockBr: e.t === 'insert' ? brOf(e.name) : 0,
+    ...(e.t === 'text' ? { sty: styOf(e.font).h, styName: styOf(e.font).name } : {})
   });
   for (const b of blocks) b.ents = b.src.map(e => wrap(e, b.br));
   const ents = cad.ents.map(e => wrap(e, H.brModel));
@@ -86,6 +97,25 @@ export function cadGraph(cad) {
   const ext = E.x0 <= E.x1 ? E : { x0: 0, y0: 0, x1: 420, y1: 297 };
   return { H, ltypes, layers, styles, blocks, ents, ext, seed: next, ltscale: cad.ltscale || 1 };
 }
+
+/** File names of the TrueType fonts that AutoCAD looks for by the style of a text (Windows fonts; others by the family name). */
+const CAD_FONT_FILES = {
+  Arial: 'arial.ttf',
+  'Arial Narrow': 'arialn.ttf',
+  Calibri: 'calibri.ttf',
+  Cambria: 'cambria.ttc',
+  Consolas: 'consola.ttf',
+  'Courier New': 'cour.ttf',
+  Georgia: 'georgia.ttf',
+  'Segoe UI': 'segoeui.ttf',
+  Tahoma: 'tahoma.ttf',
+  'Times New Roman': 'times.ttf',
+  'Trebuchet MS': 'trebuc.ttf',
+  Verdana: 'verdana.ttf',
+  Montserrat: 'Montserrat-Regular.ttf'
+};
+/** File name of a font family for the table of text styles. */
+const cadFontFile = fam => CAD_FONT_FILES[fam] || `${fam}.ttf`;
 
 /** Handle as upper-case hex (DXF). */
 export const hx = h => (h >>> 0).toString(16).toUpperCase();

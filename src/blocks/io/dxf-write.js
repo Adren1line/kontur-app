@@ -200,6 +200,12 @@ export function writeDXF(cad) {
       w(42, '2.5');
       w(3, s.font);
       w(4, '');
+      // the family of a TrueType font (AutoCAD finds the font by it even without the file name)
+      if (s.family) {
+        w(1001, 'ACAD');
+        w(1000, s.family);
+        w(1071, '34');
+      }
     }
   });
   table('VIEW', H.viewCtl, 0, () => {});
@@ -294,7 +300,7 @@ export function writeDXF(cad) {
         w(1, str(cadSym(e.s)));
         if (e.rot) w(50, n(e.rot));
         if (e.wf && e.wf !== 1) w(41, n(e.wf));
-        w(7, 'Standard');
+        w(7, e.styName || 'Standard');
         const ha = e.ha || 0,
           va = e.va || 0;
         if (ha) w(72, String(ha));

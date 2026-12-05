@@ -29,10 +29,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 |---|---|---|
 | `S.x.proj` | drafting 2 | — |
 | `S.x.clip` | view3d 8, drafting 5 | drafting 1 |
-| `S.x.ascale` | drafting 7, shell 4, io 2 | drafting 3 |
+| `S.x.ascale` | drafting 7, shell 5, io 2 | drafting 3 |
 | `S.x.arNotes` | — | — |
 | `S.x.ar` | — | — |
-| `S.x.dimStyle` | — | — |
 | `S.x.planView` | — | — |
 
 Типы объектов (`owns.types`); в колонке — другие блоки, проверяющие литерал типа (`X.type === '…'`, `switch`, `includes`), и число проверок:
@@ -44,10 +43,12 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (50 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (122 из 172) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (52 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (120 из 172) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
+| `albumData` | `src/blocks/views/album-model.js` | shell (1) |
+| `albDocHTML` | `src/blocks/views/album-render.js` | shell (1) |
 | `albumSheetsDoc` | `src/blocks/views/album-ui.js` | shell (1) |
 | `openAlbumEditor` | `src/blocks/views/album-ui.js` | shell (1) |
 | `openSpecAlbum` | `src/blocks/views/album-ui.js` | shell (1) |
@@ -71,7 +72,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `camRasterX` | `src/blocks/views/sheet-render.js` | shell (1) |
 | `camSnaps` | `src/blocks/views/sheet-render.js` | shell (1) |
 | `drawSheet` | `src/blocks/views/sheet-render.js` | io (1) |
-| `SHT` | `src/blocks/views/sheet-render.js` | io (1), shell (1) |
+| `SHT` | `src/blocks/views/sheet-render.js` | shell (2), io (1) |
 | `addCamVp` | `src/blocks/views/sheet-ui.js` | hvac (1), shell (1) |
 | `addImg` | `src/blocks/views/sheet-ui.js` | samples (2), shell (1) |
 | `addMfIsoSheet` | `src/blocks/views/sheet-ui.js` | shell (1) |
@@ -106,13 +107,13 @@ AR (подблок views/ar): перекрестие в центре экран�
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 9 / 34 | ок |
-| kernel | 0 | 11 / 27 | ок |
-| model | 1 | 21 / 101 | ок |
+| kernel | 0 | 12 / 28 | ок |
+| model | 1 | 21 / 100 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | commands | 2 | 6 / 14 | ок |
 | routing | 2 | 1 / 2 | ок |
 | spec | 2 | 3 / 5 | ок |
-| uikit | 2 | 14 / 33 | ок |
+| uikit | 2 | 14 / 32 | ок |
 | view2d | 2 | 11 / 46 | ок |
 | view3d | 2 | 7 / 43 | ок |
 | building | 3a | 10 / 47 | ок |
@@ -148,7 +149,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/views/album-model.js` | 400 | Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album type line… |
-| `src/blocks/views/album-render.js` | 320 | Markup of the album pages (HTML, millimetres): the title page (background picture between two bands, three centred lines, programs and revision / date in the b… |
+| `src/blocks/views/album-render.js` | 321 | Markup of the album pages (HTML, millimetres): the title page (background picture between two bands, three centred lines, programs and revision / date in the b… |
 | `src/blocks/views/album-ui.js` | 434 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
 | `src/blocks/views/ar/ar-focus.js` | 181 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
@@ -160,7 +161,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/schemes.js` | 150 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
 | `src/blocks/views/sheet-model.js` | 264 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
 | `src/blocks/views/sheet-render.js` | 1110 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
-| `src/blocks/views/sheet-ui.js` | 2099 | Раздел «Проект»: sheet mode in the main canvas |
+| `src/blocks/views/sheet-ui.js` | 2048 | Раздел «Проект»: sheet mode in the main canvas |
 | `src/blocks/views/sheet-win-ui.js` | 212 | Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг… |
 | `src/blocks/views/sheet-win.js` | 380 | Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan, a camera view, an inserted drawing) has a centre, a scale and an angle that are… |
 | `src/blocks/views/soft3d.js` | 1453 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
@@ -171,7 +172,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1027 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 23 модулей, 12684 строк.
+Итого: 23 модулей, 12634 строк.
 <!-- auto:end -->
 
 ## Инварианты

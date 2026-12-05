@@ -1,0 +1,14 @@
+{
+  "_": "Встроенные шрифты: данные для tools/build.js (встраивает файлы в страницу как @font-face с data:-адресами). Чтобы добавить шрифт — положить подмножество (tools/font-subset.py) и лицензию в эту папку, дописать запись здесь и в реестр src/core/fonts.js (FONT_REG, kind 'embedded'). Тест 930 сверяет оба списка.",
+  "fonts": [
+    {
+      "family": "Montserrat",
+      "license": "OFL-Montserrat.txt",
+      "source": "Google Fonts, SIL Open Font License 1.1; подмножество: латиница, кириллица, знаки чертежа; ось насыщенности 100–900 сохранена",
+      "faces": [
+        { "file": "Montserrat-VF.woff", "style": "normal", "weight": "100 900" },
+        { "file": "Montserrat-Italic-VF.woff", "style": "italic", "weight": "100 900" }
+      ]
+    }
+  ]
+}

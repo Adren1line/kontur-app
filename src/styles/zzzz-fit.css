@@ -188,15 +188,19 @@ html[data-form='phone'][data-orient='land'] #app #dock {
 /* a wide landscape phone: the collapsed bottom panel is one row (title, tab, tools), the field keeps the height */
 @media (min-width: 720px) {
   html[data-form='phone'][data-orient='land'] #app #dock.collapsed {
-    width: auto;
-    max-width: calc(100vw - var(--colW) - var(--sp-4));
-    grid-template-columns: auto auto auto;
-    grid-template-areas: 'dsh bar tools';
-    align-items: center;
-    column-gap: var(--sp-3);
+    width: min(640px, calc(100vw - var(--colW) - var(--sp-4)));
   }
-  html[data-form='phone'][data-orient='land'] #app #dock.collapsed #sceneTools .tgrid {
-    grid-template-columns: repeat(11, var(--tap, 36px));
+  html[data-form='phone'][data-orient='land'] #app #dock.collapsed #dockMain {
+    flex-direction: row;
+    align-items: center;
+  }
+  html[data-form='phone'][data-orient='land'] #app #dock.collapsed #dockBar {
+    flex: none;
+    width: 200px;
+  }
+  html[data-form='phone'][data-orient='land'] #app #dock.collapsed #toolsWrap {
+    flex: 1 1 0;
+    padding: 0;
   }
   html[data-form='phone'][data-orient='land'] #app #sceneTools .tool {
     width: var(--tap, 36px);
@@ -265,16 +269,16 @@ html[data-touch='1'] #app #dock #tabs button {
   min-width: var(--tap);
   min-height: var(--tap);
 }
-html[data-touch='1'] #app #dock.expanded #dockAdd {
-  width: var(--tap);
-  height: var(--tap);
-}
 html[data-touch='1'] #app #dock #dockBar {
   height: calc(var(--tap) + var(--sp-1));
 }
 html[data-touch='1'] #app #dock #tabs button {
   display: inline-flex;
   align-items: center;
+}
+html[data-touch='1'] #app .hs-a {
+  min-width: var(--tap);
+  min-height: var(--tap);
 }
 /* mode strip */
 html[data-touch='1'] #app {
@@ -290,7 +294,7 @@ html[data-touch='1'] #app #status select {
   min-height: var(--tap);
   height: var(--tap);
 }
-/* palette and the «Сцена» tools */
+/* palette and the common tools of «Модель» */
 html[data-touch='1'] #app #tools .tool,
 html[data-touch='1'] #app #sceneTools .tool,
 html[data-touch='1'] #app #wsPlaque .wsbtn,

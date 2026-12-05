@@ -5,7 +5,8 @@
   "depends": [],
   "files": [
     "src/core/bus.js",
-    "src/core/env.js"
+    "src/core/env.js",
+    "src/core/fonts.js"
   ],
   "owns": {
     "types": [],
