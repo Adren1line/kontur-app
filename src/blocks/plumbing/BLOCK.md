@@ -162,7 +162,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 27 / 142 | ок |
+| geometry | 0 | 27 / 143 | ок |
 | kernel | 0 | 14 / 31 | ок |
 | model | 1 | 29 / 98 | ок |
 | catalog | 2 | 16 / 61 | ок |
@@ -206,7 +206,7 @@
 | `src/blocks/plumbing/baths.js` | 1146 | Baths: built-in (screen/podium) and freestanding |
 | `src/blocks/plumbing/checks-plumbing.js` | 403 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
 | `src/blocks/plumbing/collector-legacy.js` | 66 | Simple water collector (older collector tab, still used by the specification) |
-| `src/blocks/plumbing/crossings.js` | 345 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
+| `src/blocks/plumbing/crossings.js` | 396 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
 | `src/blocks/plumbing/drain-tece.js` | 429 | TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainline (channel 700–1500 + the tile base plate II + a siphon + supports), TECEdrai… |
 | `src/blocks/plumbing/drains.js` | 581 | Floor drains (Viega, MCH, point drains) and pipes in the screed |
 | `src/blocks/plumbing/fixtures.js` | 1211 | Plumbing fixtures registry FIXK and the fixture element type |
@@ -242,7 +242,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 39 модулей, 26912 строк.
+Итого: 39 модулей, 26963 строк.
 <!-- auto:end -->
 
 ## Инварианты

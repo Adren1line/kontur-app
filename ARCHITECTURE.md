@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.153 — труба, пересекающая сама себя, огибает свой объём
+
+`plumbing/crossings.js`: проход «1b» в `pipeCross` (пары несмежных участков одной трубы, запись с флагом `self`), `selfJoins`, `TEE_TOL`; дальше общая логика переходов. `tools/merge-resolve.sh` — объединение `tests/blocks.json` по ключам, перенумерация «Журнала базы знаний».
+
 ## v59.152 — вилочные наконечники на шинах, встраиваемый магнитный трек из модели
 
 `electrical/wire-lugs.js`: `forkContour`, `FORK_OVERLAP`, `BUS_PITCH`, `busLugLayer`; `extrudeLoops` (`core/mesh.js`) принимает разомкнутый контур без отверстия (`earClip`). `core/profile.js`: `profileFind`, `profileLoad`, `opt.col`, `opt.open0/open1`; `electrical/tracks.js`: `trackModelId`, `trackProfilePut` (запись профиля ищется по `meta { kind: 'track', mount, systems }`).

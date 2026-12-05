@@ -5,7 +5,7 @@
  */
 import { S, documentState, view, visible } from '../../core/document.js';
 import { C, TAU, ctx } from '../../core/env.js';
-import { P, add, dist, fmt, mul, nrm, sub } from '../../core/geom.js';
+import { P, add, dist, fmt, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { byId, lvCur, scrMinAll } from '../building/index.js';
 import { segX2 } from '../electrical/index.js';
 import { pathPoly, seg } from '../view2d/index.js';
@@ -18,6 +18,17 @@ import { PSYS, pipeModules, pipeZ, pkind } from './pipes.js';
 const PXC = { v: -1, list: [] };
 export function pipeAxisZ(e, zs, i, t) {
   return zs[i] + (zs[i + 1] - zs[i]) * t;
+}
+/** Tolerance of «lies on the body»: an end of a pipe within it of a segment of another pipe makes a tee (pipeNet), here — a joining to itself. */
+const TEE_TOL = 20;
+/**
+ * True when the segments i and j (not neighbours) of one pipe are joined on purpose: a vertex of one lies on the body of the other
+ * (a ring, a branch into itself, a point set with a snap to the own line) — then no crossover is made.
+ * @param {{x:number,y:number}[]} pts vertices of the pipe
+ */
+function selfJoins(pts, i, j) {
+  const on = (p, k) => dist(segPt(pts[k], pts[k + 1], p), p) < TEE_TOL;
+  return on(pts[i], j) || on(pts[i + 1], j) || on(pts[j], i) || on(pts[j + 1], i);
 }
 export function pipeCross() {
   if (PXC.v === documentState.docVer) return PXC.list;
@@ -48,6 +59,27 @@ export function pipeCross() {
           raw.push({ A, B, i, j, X, zA, zB, rA, rB });
         }
     }
+  // 1b) a pipe that crosses itself (a loop): the later segment (by the order of the vertices) goes round the earlier one
+  // exactly as it would go round another pipe of the same diameter. Not crossings: neighbouring segments (a shared vertex),
+  // and a deliberate joining to itself — a vertex (an end of the pipe among them) within TEE_TOL of the body of another segment
+  // (the same 20 mm that makes a branch a tee on a foreign pipe, see pipeNet), and parallel segments (the axes do not cross).
+  for (const A of ps) {
+    const za = Z.get(A.id),
+      rA = A.d / 2 + insTh(A);
+    for (let i = 0; i + 1 < A.pts.length; i++)
+      for (let j = i + 2; j + 1 < A.pts.length; j++) {
+        if (selfJoins(A.pts, i, j)) continue;
+        const X = segX2(A.pts[i], A.pts[i + 1], A.pts[j], A.pts[j + 1]);
+        if (!X) continue;
+        const La = dist(A.pts[i], A.pts[i + 1]),
+          Lb = dist(A.pts[j], A.pts[j + 1]);
+        if (X.t * La < 40 || (1 - X.t) * La < 40 || X.u * Lb < 40 || (1 - X.u) * Lb < 40) continue;
+        const zA = pipeAxisZ(A, za, i, X.t),
+          zB = pipeAxisZ(A, za, j, X.u);
+        if (Math.abs(zA - zB) >= 2 * rA + 6) continue;
+        raw.push({ A, B: A, i, j, X, zA, zB, rA, rB: rA, self: true });
+      }
+  }
   // 2) a pipe segment that crosses a bundle (several pipes side by side) makes the crossover over the whole bundle;
   // single crossings: the smaller pipe goes over the bigger one
   const dk = (e, i) => e.id + ':' + i;
@@ -58,7 +90,7 @@ export function pipeCross() {
     onSeg.get(k).push({ s: t * dist(e.pts[i], e.pts[i + 1]), r, key });
   };
   raw.forEach((r, n) => {
-    note(r.A, r.i, r.X.t, r.rA + r.rB, n);
+    if (!r.self) note(r.A, r.i, r.X.t, r.rA + r.rB, n); // the earlier segment of a loop does not give way, so it is not counted
     note(r.B, r.j, r.X.u, r.rA + r.rB, n);
   });
   const deg = new Map();
@@ -81,12 +113,12 @@ export function pipeCross() {
     const sA = pkind(A) === 'sewer',
       sB = pkind(B) === 'sewer';
     if (sA && sB) {
-      L.push({ bad: true, a: A.id, b: B.id, p: r.X.p });
+      L.push({ bad: true, a: A.id, b: B.id, p: r.X.p, self: !!r.self });
       return;
     }
     const gA = deg.get(dk(A, r.i) + '#' + n),
       gB = deg.get(dk(B, r.j) + '#' + n);
-    const pickA = sB || (!sA && (gA !== gB ? gA > gB : A.d < B.d || (A.d === B.d && A.id > B.id)));
+    const pickA = !r.self && (sB || (!sA && (gA !== gB ? gA > gB : A.d < B.d || (A.d === B.d && A.id > B.id))));
     const it = pickA
       ? { by: A, ot: B, ib: r.i, tb: r.X.t, zb: r.zA, zo: r.zB, rb: r.rA, ro: r.rB, p: r.X.p }
       : { by: B, ot: A, ib: r.j, tb: r.X.u, zb: r.zB, zo: r.zA, rb: r.rB, ro: r.rA, p: r.X.p };
@@ -139,6 +171,7 @@ export function pipeCross() {
           by: by.id,
           ot: cl[0].ot.id,
           ots: cl.map(it => it.ot.id),
+          self: cl.every(it => it.ot === by),
           n: cl.length,
           i: ib,
           t: sm / Ls,
@@ -161,6 +194,7 @@ export function pipeCross() {
         by: by.id,
         ot: cl[0].ot.id,
         ots: cl.map(it => it.ot.id),
+        self: cl.every(it => it.ot === by),
         n: cl.length,
         i: ib,
         t: sm / Ls,
@@ -217,19 +251,31 @@ export function pipeCrossIssues(add_) {
       add_(
         byId(c.a),
         'bad',
-        `Пересечение канализационных труб №${c.a} и №${c.b} на одной отметке — обвод на самотечной канализации невозможен, разведите по высоте/в плане.`,
+        c.self
+          ? `Канализационная труба №${c.a} пересекает сама себя на одной отметке — обвод на самотечной канализации невозможен, разведите участки по высоте/в плане.`
+          : `Пересечение канализационных труб №${c.a} и №${c.b} на одной отметке — обвод на самотечной канализации невозможен, разведите по высоте/в плане.`,
         c.p
       );
       continue;
     }
     const e = byId(c.by),
       o = byId(c.ot);
-    if (c.e45)
+    const who = id => (id === c.by ? 'своим участком' : '№' + id);
+    if (c.self && c.n === 1)
+      add_(
+        e,
+        'info',
+        c.e45
+          ? `Труба №${e.id} пересекает сама себя (Ø${e.d}): переход четырьмя угольниками 45° ${c.dz > 0 ? 'над' : 'под'} более ранним участком, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
+          : `Труба №${e.id} пересекает сама себя (Ø${e.d}): ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} более ранним участком, Δ${Math.round(Math.abs(c.dz))} мм.`,
+        c.p
+      );
+    else if (c.e45)
       add_(
         e,
         'info',
         c.n > 1
-          ? `Переход через ${c.n} трубы (№${c.ots.join(', №')}): четыре угольника 45° ${c.dz > 0 ? 'над' : 'под'} ними, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
+          ? `Переход через ${c.n} трубы (${c.ots.map(who).join(', ')}): четыре угольника 45° ${c.dz > 0 ? 'над' : 'под'} ними, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
           : `Пересечение с трубой №${c.ot} (Ø${o.d}): переход четырьмя угольниками 45° ${c.dz > 0 ? 'над' : 'под'} ней, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`,
         c.p
       );
@@ -238,7 +284,7 @@ export function pipeCrossIssues(add_) {
         e,
         'info',
         c.n > 1
-          ? `Переход через ${c.n} трубы (№${c.ots.join(', №')}): один ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ними длиной ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
+          ? `Переход через ${c.n} трубы (${c.ots.map(who).join(', ')}): один ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ними длиной ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
           : `Пересечение с трубой №${c.ot} (Ø${o.d}): ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ней, Δ${Math.round(Math.abs(c.dz))} мм.`,
         c.p
       );
@@ -264,11 +310,16 @@ export function addCrossoverHumps(e, PP) {
   for (const c of cs) {
     const X = [c.p.x, c.p.y];
     let j = -1;
+    const sa = e.pts[c.i],
+      sb = e.pts[c.i + 1],
+      sL = dist(sa, sb) || 1;
     for (let k = 0; k + 1 < pts.length; k++) {
       const a = pts[k],
         b = pts[k + 1];
       const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (L < c.Lh + 10 + 2 * (c.room || 0)) continue;
+      // a self-crossing point lies on two segments of the path: the hump is made on the one that runs along the segment c.i
+      if (c.self && ((b[0] - a[0]) * (sb.x - sa.x) + (b[1] - a[1]) * (sb.y - sa.y)) / (L * sL) < 0.99) continue;
       const t = ((X[0] - a[0]) * (b[0] - a[0]) + (X[1] - a[1]) * (b[1] - a[1])) / (L * L);
       if (t <= 0 || t >= 1) continue;
       const px = a[0] + (b[0] - a[0]) * t,

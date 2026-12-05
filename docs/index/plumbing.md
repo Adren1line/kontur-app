@@ -99,19 +99,20 @@ Simple water collector (older collector tab, still used by the specification)
 | `buildColl` | 12 | в | The outlets of the simple collector computed from the fixtures: { outs, auto, gvsFrom } (reads the document, writes nothing) |
 | `collItems` | 31 | в | Specification lines of the simple collector; C_ — the settings of the project joined with buildColl() when they are automatic |
 
-### src/blocks/plumbing/crossings.js (345 строк)
+### src/blocks/plumbing/crossings.js (396 строк)
 
 Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `pipeAxisZ` | 19 | э | (electrical 1) |
-| `pipeCross` | 22 | э | (shell 1) |
-| `crossOf` | 180 | в |  |
-| `drawPipeCrossings` | 182 | в | Plan symbol of a crossover (arc over the other pipe) — called from XT.pipe.draw |
-| `pipeCrossIssues` | 214 | в |  |
-| `addCrossoverHumps` | 259 | в | Inserts the crossover humps into a 3D pipe path (part of pipePath3) |
-| `crossoverFittings` | 327 | в | Crossover fittings (or bends) of a pipe — part of pipeFittings |
+| `selfJoins` | 29 | — | True when the segments i and j (not neighbours) of one pipe are joined on purpose: a vertex of one lies on the body of the other (a ring, a… |
+| `pipeCross` | 33 | э | (shell 1) |
+| `crossOf` | 214 | в |  |
+| `drawPipeCrossings` | 216 | в | Plan symbol of a crossover (arc over the other pipe) — called from XT.pipe.draw |
+| `pipeCrossIssues` | 248 | в |  |
+| `addCrossoverHumps` | 305 | в | Inserts the crossover humps into a 3D pipe path (part of pipePath3) |
+| `crossoverFittings` | 378 | в | Crossover fittings (or bends) of a pipe — part of pipeFittings |
 
 ### src/blocks/plumbing/drain-tece.js (429 строк)
 

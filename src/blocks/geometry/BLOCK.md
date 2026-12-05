@@ -60,7 +60,7 @@
 | `polyCentroid` | `src/core/geom.js` | building (7), electrical (2), network (2), shell (2), commands (1), drafting (1), finishes (1), furniture (1), heating (1), hvac (1), model (1), plumbing (1), view2d (1) |
 | `rotP` | `src/core/geom.js` | drafting (4), building (1), commands (1), model (1) |
 | `segCirc` | `src/core/geom.js` | model (1), view2d (1) |
-| `segPt` | `src/core/geom.js` | building (11), electrical (8), plumbing (8), hvac (5), finishes (4), drafting (3), furniture (3), commands (2), network (2), io (1), model (1), shell (1), view2d (1), views (1) |
+| `segPt` | `src/core/geom.js` | building (11), plumbing (9), electrical (8), hvac (5), finishes (4), drafting (3), furniture (3), commands (2), network (2), io (1), model (1), shell (1), view2d (1), views (1) |
 | `segSeg` | `src/core/geom.js` | hvac (3), electrical (1), model (1), plumbing (1), view2d (1) |
 | `sub` | `src/core/geom.js` | building (21), drafting (12), plumbing (10), furniture (8), finishes (7), electrical (6), hvac (4), shell (4), views (4), io (3), view2d (3), commands (2), samples (2), agent (1), heating (1), model (1), network (1), routing (1), view3d (1) |
 | `sweepOf` | `src/core/geom.js` | drafting (6), io (1) |

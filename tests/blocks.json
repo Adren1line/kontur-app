@@ -1679,5 +1679,14 @@
     "electrical",
     "catalog",
     "view3d"
+  ],
+  "1016-pipe-self-crossing.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "1017-pipe-self-crossing-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
   ]
 }
