@@ -5,4 +5,7 @@ work/
 node_modules
 tests/out
 tests/visual/
-.claude/
+.claude/worktrees/
+pwtmp/
+TASK-*.md
+NOTES-*.md

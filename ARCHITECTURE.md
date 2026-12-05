@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.143 — процедуры проекта в репозитории
+
+Код программы не менялся. В репозитории отслеживаются `.claude/skills/` и `.claude/agents/` (рабочие папки `.claude/worktrees/` — нет); скрипты выпуска и приёма — `tools/release.sh`, `tools/release-notes.py`, `tools/merge-resolve.sh`, `tools/quick-check.sh`; заметки выпуска пишутся в неотслеживаемую `work/rel/`.
+
 ## v59.142 — каталог коллектора: ориентация, баки, новые модели
 
 - `tools/gen-mfx.js`: флаг `my`, `meta.cat`; записи `mfpmp-sgroup-1`, `mfrdc-flowm-1`, `mffit-endgrp-1`, `mfpmp-green-union`; `manifold-parts.js` — категория баков, `mfPumpSizes()`; удалены ветки `flowm`, `sgroup`, `endgrp`, `adapter` в `manifold.js`. Эталон `villa` обновлён. Тесты 890, 891.
