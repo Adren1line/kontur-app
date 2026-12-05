@@ -223,32 +223,33 @@ WebGL view of the collector node editor: the camera (orbit, pan, zoom to the cur
 | `mf3Pick` | 248 | э | The mesh under the cursor: { t, addr, p } for the nearest hit of a mesh with an address, or null (shell 1) |
 | `mf3AxisT` | 264 | в | The parameter along the line P0 + t·d that is nearest to the ray of the cursor (null when the line is along the ray) |
 
-### src/blocks/plumbing/manifold-arm.js (311 строк)
+### src/blocks/plumbing/manifold-arm.js (349 строк)
 
 Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun, a…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `armRecsOf` | 42 | — | Records of the models of one kind of armature (any type of the library that names the kind: meta.as, for mfarm also meta.kind) |
-| `armThr` | 50 | — | The thread of a record (the thread of the whole part, else of its first port) |
-| `mfArmCard` | 55 | в | True when a kind of the node has a card of its own in the catalogue of the constructor: a model of the library (not of the chain-only type… |
-| `mfArmKey` | 61 | в | Part of the 3D key of the node: which armature models are loaded (the node is rebuilt when one arrives) |
-| `armPick` | 71 | — | The record of a kind for a line of the pipe radius r: the one with the thread nearest to the line (dnr — radius by thread); a record that i… |
-| `mfArmGeo` | 89 | в | The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm) } or null |
-| `mfTeeArm` | 102 | в | The distance of the branch end of the tee model of the line from the axis of the run (the arm of the branch), mm, or 0 without a model |
-| `armDir` | 114 | — | The unit vector of a record port (the direction it looks out) in the frame of the model |
-| `armMap2` | 119 | — | The map of the model of a two-port part into the node: the flow of the model (from its port a to b) goes along d from A, its top (meta.top,… |
-| `armMap1` | 143 | — | The map of a one-port model that stands on its port at P: the body goes along T (the way from the port), the face (local +y, or meta.face)… |
-| `mfPutArm` | 171 | в | Puts the model of the part of the item it of the chain (it.k.k, the start A, the direction d, the length, the radius, the top it.tp, the fr… |
-| `mfPutVessel` | 219 | в | Puts the model of an expansion vessel (the tank of the library with the volume nearest to the wanted one) into the builder: the body about… |
-| `mfA2` | 243 | — | The point at s along d and h along h from A |
-| `mfPutElbow` | 248 | в | Puts the model of a 90° elbow (the turn fitting) into the item it of the chain (the start A, the direction d, the direction after the turn… |
-| `mfCtrlRec` | 273 | — | Record of the leak-protection controller (the module of Neptun Base): { rec, w, h, d } or null |
-| `mfCtrlSize` | 278 | в | Size of the controller of a kind ck for the layout (width, height, depth, mm): the model of the leak module, the plain box sizes otherwise |
-| `mfPutCtrl` | 286 | в | Puts the leak module on the wall: the model with the back plane on y = wy, the middle of the back at C[0], the box of the module centred at… |
-| `armSensRec` | 294 | — | Record of the leak sensor (lies on the floor) or null |
-| `mfSensAt` | 298 | — | Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of… |
-| `mfPutSens` | 304 | в | Puts the leak sensor on the floor (false while not loaded) |
+| `armRecsOf` | 45 | — | Records of the models of one kind of armature (any type of the library that names the kind: meta.as, for mfarm also meta.kind) |
+| `armThr` | 53 | — | The thread of a record (the thread of the whole part, else of its first port) |
+| `mfArmCard` | 58 | в | True when a kind of the node has a card of its own in the catalogue of the constructor: a model of the library (not of the chain-only type… |
+| `mfArmKey` | 64 | в | Part of the 3D key of the node: which armature models are loaded (the node is rebuilt when one arrives) |
+| `armPick` | 75 | — | The record of a kind for a line of the pipe radius r: the one with the thread nearest to the line (dnr — radius by thread); a record that i… |
+| `mfArmGeo` | 107 | в | The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm), flip } or null (r2 — th… |
+| `mfTeeArm` | 120 | в | The distance of the branch end of the tee model of the line from the axis of the run (the arm of the branch), mm, or 0 without a model |
+| `armDir` | 132 | — | The unit vector of a record port (the direction it looks out) in the frame of the model |
+| `armMap2` | 137 | — | The map of the model of a two-port part into the node: the flow of the model (from its port a to b) goes along d from A, its top (meta.top,… |
+| `armMap1` | 161 | — | The map of a one-port model that stands on its port at P: the body goes along T (the way from the port), the face (local +y, or meta.face)… |
+| `mfPutArm` | 189 | в | Puts the model of the part of the item it of the chain (it.k.k, the start A, the direction d, the length, the radius, the top it.tp, the fr… |
+| `mfPutVessel` | 238 | в | Puts the model of an expansion vessel (the tank of the library with the volume nearest to the wanted one) into the builder: the body about… |
+| `mfA2` | 262 | — | The point at s along d and h along h from A |
+| `mfPutElbow` | 267 | в | Puts the model of a 90° elbow (the turn fitting) into the item it of the chain (the start A, the direction d, the direction after the turn… |
+| `mfPutTeeTurn` | 296 | в | Puts the tee that takes the flow into its branch (the turn part «Тройник с поворотом»): the ready tee of the thread of the line with its ru… |
+| `mfCtrlRec` | 311 | — | Record of the leak-protection controller (the module of Neptun Base): { rec, w, h, d } or null |
+| `mfCtrlSize` | 316 | в | Size of the controller of a kind ck for the layout (width, height, depth, mm): the model of the leak module, the plain box sizes otherwise |
+| `mfPutCtrl` | 324 | в | Puts the leak module on the wall: the model with the back plane on y = wy, the middle of the back at C[0], the box of the module centred at… |
+| `armSensRec` | 332 | — | Record of the leak sensor (lies on the floor) or null |
+| `mfSensAt` | 336 | — | Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of… |
+| `mfPutSens` | 342 | в | Puts the leak sensor on the floor (false while not loaded) |
 
 ### src/blocks/plumbing/manifold-ed.js (1995 строк)
 
@@ -460,83 +461,83 @@ TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend
 | `mfEndLen` | 229 | в | Length of a euro-cone end model (the nut mouth → the pipe side), mm; 21.55 without a record |
 | `mfPutMod` | 238 | в | A TECE model that has its own ports (a collector pair of bars, a ball valve, the air vent): the model is placed by the frame of the part —… |
 
-### src/blocks/plumbing/manifold.js (2614 строк)
+### src/blocks/plumbing/manifold.js (2562 строк)
 
 Manifold node constructor (water / heating / underfloor): components, layout, ports, checks
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MFC` | 60 | э | L — length along the pipe, мм (ориентировочно); cat — group in the palette (shell 1) |
-| `mfElbR` | 114 | — | Bend radius of a turn fitting on a pipe of radius r (press elbow, centre line) |
-| `mfTurnDir` | 116 | — | Direction after a turn: the one asked; one along the pipe (no turn possible) falls back to up, or forward on a riser |
-| `mfTailRoute` | 126 | — | The pipe from the end of a chain that turned (E, going along dE) to the start of the bar S, entering it along its axis ax: straight pieces… |
-| `MFT` | 152 | в |  |
-| `MF_DN` | 157 | в |  |
-| `mfId` | 158 | — |  |
-| `mfc` | 159 | — |  |
-| `mfOutChain` | 160 | — |  |
-| `mfInChain` | 190 | — |  |
-| `mfDefault` | 207 | э | The default configuration (version 1, lines of chains) of a node of the type (water / heat / ufh) and the mode (plumber / owner) (samples 1, shell 1) |
-| `mfAutoWater` | 238 | в | one outlet per consumer port (radial layout) |
-| `mfSetMode` | 265 | — |  |
-| `MFP` | 287 | в |  |
-| `MFCTRL` | 305 | в |  |
-| `mfPresetOf` | 311 | — |  |
-| `mfApplyPreset` | 321 | — |  |
-| `mfTemplateCfg` | 341 | э | Old-format configuration of a template: the node of a type with the chains of a mode and a version (preset), without touching the document… (shell 1) |
-| `mfOutFix` | 353 | в | The fixture id assigned to the outlet number k (1-based) of the line of the system sys, or undefined: for the water generator |
-| `mfPower` | 363 | в | electrical consumers of the node (typical ratings; check the chosen models) |
-| `mfSock` | 392 | в |  |
-| `mfEnsureSocket` | 399 | в | Adds the 230 V socket next to the node when its parts need power and no socket is near yet; returns the new socket or undefined |
-| `mfAddSocket` | 402 | — |  |
-| `mfPowerHTML` | 425 | в |  |
-| `MF_UFH` | 432 | в | Type of a collector node whose bars are underfloor-heating combs |
-| `manifoldState` | 434 | э | Mutable state of this module that other modules read or change; render / show are the window hooks set by initManifold (redraw of the windo… (shell 1) |
-| `mfCfg` | 442 | в |  |
-| `mfNewLine` | 449 | — | a new collector (bar) of any water / heating system inside the node |
-| `MF_LSYS` | 468 | в |  |
-| `mfFlipLine` | 474 | — | rotation of a part about its own pipe axis mirror one collector (inlet from the other end) or the whole node about its centre line |
-| `mfMirror` | 481 | — |  |
-| `mfRotP` | 498 | в |  |
-| `mfMerge` | 510 | — |  |
-| `MF_DNR` | 567 | в |  |
-| `mfNum` | 568 | в |  |
-| `mfLen` | 570 | — | Length of a part along the run: a pipe piece by its setting, a turn by its radius, a part with a model by the ports of the model, the other… |
-| `mfA` | 578 | в |  |
-| `mfLenS` | 580 | в | Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector) |
-| `mfChainLen` | 581 | — |  |
-| `mfHang` | 582 | в |  |
-| `mfTankR` | 584 | в | one layout shared by the 3D block, the 3D editor, ports, plan and clash checks |
-| `mfRev` | 588 | — |  |
-| `mfDial` | 634 | — |  |
-| `mfTurnPart` | 689 | — | A turn fitting: a press elbow, or a tee taking the flow into its branch with a gauge or a plug on the run |
-| `mfPart` | 744 | — |  |
-| `mfHot` | 1131 | — |  |
-| `mfIsWall` | 1149 | в |  |
-| `mfLineOpt` | 1150 | — |  |
-| `mfCabOf` | 1168 | в | The cabinet of a node of either format: { art } (art — the TECE article of the cabinet part, null for the old record or an unknown article)… |
-| `mfInletGroups` | 1180 | в | The TECE connection groups at the inlets of a node of either format: [{ dn }], dn — the thread of the collector bar the group feeds (an old… |
-| `mfLay` | 1224 | э | Layout of a collector node: items, connection points and bounds (shell 1) |
-| `mfLayLegacy` | 1228 | в | Layout of a node of the old format (lines with chains of components): the base of the migration to parts |
-| `mfPlate` | 1629 | — | A plate on the wall (y 0..t): half-sizes a along u (a direction in the wall plane) and b across it |
-| `mfAng` | 1664 | — | Angles of a collector: ang — turn in the wall plane (about the wall normal, through the bar centre), 45° steps; tilt — the outlets turned a… |
-| `mfTilt` | 1665 | — |  |
-| `mfTurnLine` | 1670 | — |  |
-| `mfWallItem` | 1727 | в | a wall-hung device: own position on the wall, bracket, connection pipe from the tee in the chain |
-| `mfPorts` | 1767 | — |  |
-| `mfBuildVessel` | 1793 | — | An expansion vessel of the free assembly: the body about its axis it.ax, the connection nipple on the side it.nd, the wall bracket when it.… |
-| `mfBuild` | 1840 | в |  |
-| `mfPlan` | 2232 | — |  |
-| `mfPipeLen` | 2254 | в |  |
-| `mfBoxes` | 2266 | в |  |
-| `mfClash` | 2288 | в |  |
-| `mfClash0` | 2297 | — |  |
-| `mfItems` | 2355 | в | bill of materials |
-| `mfNodes` | 2482 | в |  |
-| `mfChain` | 2485 | — |  |
-| `mfSvg` | 2494 | э | (views 1) |
-| `mfSchemeTab` | 2555 | в | Draws the scheme mode of the «Коллектор» tab into `el` |
-| `initManifold` | 2576 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `MFC` | 62 | э | L — length along the pipe, мм (ориентировочно); cat — group in the palette (shell 1) |
+| `mfElbR` | 116 | — | Bend radius of a turn fitting on a pipe of radius r (press elbow, centre line) |
+| `mfTurnDir` | 118 | — | Direction after a turn: the one asked; one along the pipe (no turn possible) falls back to up, or forward on a riser |
+| `mfTailRoute` | 128 | — | The pipe from the end of a chain that turned (E, going along dE) to the start of the bar S, entering it along its axis ax: straight pieces… |
+| `MFT` | 154 | в |  |
+| `MF_DN` | 159 | в |  |
+| `mfId` | 160 | — |  |
+| `mfc` | 161 | — |  |
+| `mfOutChain` | 162 | — |  |
+| `mfInChain` | 192 | — |  |
+| `mfDefault` | 209 | э | The default configuration (version 1, lines of chains) of a node of the type (water / heat / ufh) and the mode (plumber / owner) (samples 1, shell 1) |
+| `mfAutoWater` | 240 | в | one outlet per consumer port (radial layout) |
+| `mfSetMode` | 267 | — |  |
+| `MFP` | 289 | в |  |
+| `MFCTRL` | 307 | в |  |
+| `mfPresetOf` | 313 | — |  |
+| `mfApplyPreset` | 323 | — |  |
+| `mfTemplateCfg` | 343 | э | Old-format configuration of a template: the node of a type with the chains of a mode and a version (preset), without touching the document… (shell 1) |
+| `mfOutFix` | 355 | в | The fixture id assigned to the outlet number k (1-based) of the line of the system sys, or undefined: for the water generator |
+| `mfPower` | 365 | в | electrical consumers of the node (typical ratings; check the chosen models) |
+| `mfSock` | 394 | в |  |
+| `mfEnsureSocket` | 401 | в | Adds the 230 V socket next to the node when its parts need power and no socket is near yet; returns the new socket or undefined |
+| `mfAddSocket` | 404 | — |  |
+| `mfPowerHTML` | 427 | в |  |
+| `MF_UFH` | 434 | в | Type of a collector node whose bars are underfloor-heating combs |
+| `manifoldState` | 436 | э | Mutable state of this module that other modules read or change; render / show are the window hooks set by initManifold (redraw of the windo… (shell 1) |
+| `mfCfg` | 444 | в |  |
+| `mfNewLine` | 451 | — | a new collector (bar) of any water / heating system inside the node |
+| `MF_LSYS` | 470 | в |  |
+| `mfFlipLine` | 476 | — | rotation of a part about its own pipe axis mirror one collector (inlet from the other end) or the whole node about its centre line |
+| `mfMirror` | 483 | — |  |
+| `mfRotP` | 500 | в |  |
+| `mfMerge` | 512 | — |  |
+| `MF_DNR` | 569 | в |  |
+| `mfNum` | 570 | в |  |
+| `mfLen` | 572 | — | Length of a part along the run: a pipe piece by its setting, a turn by its radius, a part with a model by the ports of the model, the other… |
+| `mfA` | 581 | в |  |
+| `mfLenS` | 583 | в | Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector) |
+| `mfChainLen` | 584 | — |  |
+| `mfHang` | 585 | в |  |
+| `mfTankR` | 587 | в | one layout shared by the 3D block, the 3D editor, ports, plan and clash checks |
+| `mfRev` | 591 | — |  |
+| `mfDial` | 637 | — |  |
+| `mfTurnPart` | 692 | — | A turn fitting: a press elbow, or a tee taking the flow into its branch with a gauge or a plug on the run |
+| `mfPart` | 706 | — |  |
+| `mfHot` | 1079 | — |  |
+| `mfIsWall` | 1097 | в |  |
+| `mfLineOpt` | 1098 | — |  |
+| `mfCabOf` | 1116 | в | The cabinet of a node of either format: { art } (art — the TECE article of the cabinet part, null for the old record or an unknown article)… |
+| `mfInletGroups` | 1128 | в | The TECE connection groups at the inlets of a node of either format: [{ dn }], dn — the thread of the collector bar the group feeds (an old… |
+| `mfLay` | 1172 | э | Layout of a collector node: items, connection points and bounds (shell 1) |
+| `mfLayLegacy` | 1176 | в | Layout of a node of the old format (lines with chains of components): the base of the migration to parts |
+| `mfPlate` | 1577 | — | A plate on the wall (y 0..t): half-sizes a along u (a direction in the wall plane) and b across it |
+| `mfAng` | 1612 | — | Angles of a collector: ang — turn in the wall plane (about the wall normal, through the bar centre), 45° steps; tilt — the outlets turned a… |
+| `mfTilt` | 1613 | — |  |
+| `mfTurnLine` | 1618 | — |  |
+| `mfWallItem` | 1675 | в | a wall-hung device: own position on the wall, bracket, connection pipe from the tee in the chain |
+| `mfPorts` | 1715 | — |  |
+| `mfBuildVessel` | 1741 | — | An expansion vessel of the free assembly: the body about its axis it.ax, the connection nipple on the side it.nd, the wall bracket when it.… |
+| `mfBuild` | 1788 | в |  |
+| `mfPlan` | 2180 | — |  |
+| `mfPipeLen` | 2202 | в |  |
+| `mfBoxes` | 2214 | в |  |
+| `mfClash` | 2236 | в |  |
+| `mfClash0` | 2245 | — |  |
+| `mfItems` | 2303 | в | bill of materials |
+| `mfNodes` | 2430 | в |  |
+| `mfChain` | 2433 | — |  |
+| `mfSvg` | 2442 | э | (views 1) |
+| `mfSchemeTab` | 2503 | в | Draws the scheme mode of the «Коллектор» tab into `el` |
+| `initManifold` | 2524 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
 ### src/blocks/plumbing/mixers-models.js (75 строк)
 

@@ -29,7 +29,9 @@ import {
   mfPutCtrl,
   mfPutElbow,
   mfPutSens,
-  mfPutVessel
+  mfPutTeeTurn,
+  mfPutVessel,
+  mfTeeArm
 } from './manifold-arm.js';
 import { mpClash, mpCompKs, mpExtPorts, mpLay, mpNoArt, mpSpec } from './manifold-parts.js';
 import { mpPanel, mpSchemeTab, mpSvg } from './manifold-scheme.js';
@@ -573,8 +575,9 @@ const mfLen = (k, r) =>
     : (MFC[k.k] || {}).turn
       ? k.k === 'elbow'
         ? (mfArmGeo('elbow', r, MF_DNR) || {}).len || mfElbR(r)
-        : mfElbR(r)
-      : (mfArmGeo(k.k, r, MF_DNR) || {}).len || Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
+        : mfTeeArm(r, MF_DNR) || mfElbR(r)
+      : (mfArmGeo(k.k, r, MF_DNR, undefined, MF_DNR[k.dn2]) || {}).len ||
+        Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
 export const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
 /** Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector). */
 export const mfLenS = (k, r, sys) => (k.k === 'tgrp' ? (mfGrpGeo(k, sys) || { len: 100 }).len : mfLen(k, r));
@@ -687,7 +690,7 @@ function mfDial(mb, P0, stem, len, R, face, needle) {
 /* ---- one detailed part on a straight run (A, d, len, r) ---- */
 /** A turn fitting: a press elbow, or a tee taking the flow into its branch with a gauge or a plug on the run. */
 function mfTurnPart(mb, it) {
-  const { BR, BRD, NI } = MFK;
+  const { NI } = MFK;
   const k = it.k,
     r = it.r,
     R0 = it.len;
@@ -695,50 +698,9 @@ function mfTurnPart(mb, it) {
   if (k.k === 'elbow') {
     // the model of the elbow; a plain bend of the pipe while it is not loaded
     if (!mfPutElbow(mb, it, MF_DNR)) sanPipe(mb, [it.A, it.corner, it.B], r + 2, NI, R0 * 0.9, 18);
-  } else {
-    // the run goes on past the corner and ends with a gauge or a plug; the branch carries the flow on
-    const runEnd = mfA(it.corner, it.d, R0 * 0.8);
-    mfRev(
-      mb,
-      it.A,
-      it.d,
-      [
-        [0, r + 4],
-        [R0 * 1.8, r + 4]
-      ],
-      BR,
-      20
-    );
-    mfRev(
-      mb,
-      it.corner,
-      it.d2,
-      [
-        [r, r + 4],
-        [R0, r + 4]
-      ],
-      BR,
-      20
-    );
-    if (k.run === 'cap')
-      mfRev(
-        mb,
-        runEnd,
-        it.d,
-        [
-          [0, (r + 5) / 0.866],
-          [8, (r + 5) / 0.866],
-          [9, 0.1]
-        ],
-        BRD,
-        6
-      );
-    else {
-      const up = Math.abs(it.d[2]) > 0.9 ? [0, 1, 0] : [0, 0, 1];
-      const face = Math.abs(it.d[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0];
-      mfDial(mb, runEnd, it.d, 12, 24, Math.abs(v3dot(it.d, face)) > 0.9 ? up : face);
-    }
-  }
+  } else if (!mfPutTeeTurn(mb, it, MF_DNR, [0, 1, 0]))
+    // the tee with the plug or the gauge on the run is a model; a plain bend of the pipe while the tee is not loaded
+    sanPipe(mb, [it.A, it.corner, it.B], r + 2, NI, R0 * 0.9, 18);
   mb.smooth(false);
 }
 function mfPart(mb, it, hot, name) {
@@ -1103,20 +1065,6 @@ function mfPart(mb, it, hot, name) {
         [
           [0, r + 1],
           [len - 14, r + 1]
-        ],
-        BR,
-        20
-      );
-      break;
-    case 'cap':
-      hx(0, len * 0.6, r + 5, BRD);
-      R(
-        len * 0.6,
-        [
-          [0, r + 3],
-          [len * 0.3, r + 2],
-          [len * 0.4, r * 0.6],
-          [len * 0.42, 0.1]
         ],
         BR,
         20

@@ -1512,5 +1512,14 @@
     "plumbing",
     "catalog",
     "view3d"
+  ],
+  "880-mn1-collectors-bushings.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "881-mn1-collectors-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
   ]
 }

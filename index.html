@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-INLpFcFbieqFUXL5XyFjibN0U2qH7PVhSa3ejIFr/ak=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-HFqIAakb+MsZNqhmreRM1LKTXDTb9Ril5vWCg06LDI8=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18578,7 +18578,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.138';
+const APP_VER = '59.139';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -57361,8 +57361,9 @@ const mfLen = (k, r) =>
     : (MFC[k.k] || {}).turn
       ? k.k === 'elbow'
         ? (mfArmGeo('elbow', r, MF_DNR) || {}).len || mfElbR(r)
-        : mfElbR(r)
-      : (mfArmGeo(k.k, r, MF_DNR) || {}).len || Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
+        : mfTeeArm(r, MF_DNR) || mfElbR(r)
+      : (mfArmGeo(k.k, r, MF_DNR, undefined, MF_DNR[k.dn2]) || {}).len ||
+        Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
 const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
 /** Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector). */
 const mfLenS = (k, r, sys) => (k.k === 'tgrp' ? (mfGrpGeo(k, sys) || { len: 100 }).len : mfLen(k, r));
@@ -57475,7 +57476,7 @@ function mfDial(mb, P0, stem, len, R, face, needle) {
 /* ---- one detailed part on a straight run (A, d, len, r) ---- */
 /** A turn fitting: a press elbow, or a tee taking the flow into its branch with a gauge or a plug on the run. */
 function mfTurnPart(mb, it) {
-  const { BR, BRD, NI } = MFK;
+  const { NI } = MFK;
   const k = it.k,
     r = it.r,
     R0 = it.len;
@@ -57483,50 +57484,9 @@ function mfTurnPart(mb, it) {
   if (k.k === 'elbow') {
     // the model of the elbow; a plain bend of the pipe while it is not loaded
     if (!mfPutElbow(mb, it, MF_DNR)) sanPipe(mb, [it.A, it.corner, it.B], r + 2, NI, R0 * 0.9, 18);
-  } else {
-    // the run goes on past the corner and ends with a gauge or a plug; the branch carries the flow on
-    const runEnd = mfA(it.corner, it.d, R0 * 0.8);
-    mfRev(
-      mb,
-      it.A,
-      it.d,
-      [
-        [0, r + 4],
-        [R0 * 1.8, r + 4]
-      ],
-      BR,
-      20
-    );
-    mfRev(
-      mb,
-      it.corner,
-      it.d2,
-      [
-        [r, r + 4],
-        [R0, r + 4]
-      ],
-      BR,
-      20
-    );
-    if (k.run === 'cap')
-      mfRev(
-        mb,
-        runEnd,
-        it.d,
-        [
-          [0, (r + 5) / 0.866],
-          [8, (r + 5) / 0.866],
-          [9, 0.1]
-        ],
-        BRD,
-        6
-      );
-    else {
-      const up = Math.abs(it.d[2]) > 0.9 ? [0, 1, 0] : [0, 0, 1];
-      const face = Math.abs(it.d[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0];
-      mfDial(mb, runEnd, it.d, 12, 24, Math.abs(v3dot(it.d, face)) > 0.9 ? up : face);
-    }
-  }
+  } else if (!mfPutTeeTurn(mb, it, MF_DNR, [0, 1, 0]))
+    // the tee with the plug or the gauge on the run is a model; a plain bend of the pipe while the tee is not loaded
+    sanPipe(mb, [it.A, it.corner, it.B], r + 2, NI, R0 * 0.9, 18);
   mb.smooth(false);
 }
 function mfPart(mb, it, hot, name) {
@@ -57891,20 +57851,6 @@ function mfPart(mb, it, hot, name) {
         [
           [0, r + 1],
           [len - 14, r + 1]
-        ],
-        BR,
-        20
-      );
-      break;
-    case 'cap':
-      hx(0, len * 0.6, r + 5, BRD);
-      R(
-        len * 0.6,
-        [
-          [0, r + 3],
-          [len * 0.3, r + 2],
-          [len * 0.4, r * 0.6],
-          [len * 0.42, 0.1]
         ],
         BR,
         20
@@ -163840,6 +163786,127 @@ const LIBMODELS = [
     ]
   },
   {
+    id: 'mfcol-brass-7',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Гребёнки латунные',
+    art: '—',
+    name: 'Гребёнка латунная на 7 отводов Ø16 (труба Ø38), вход 1¼″ вн., конец ¾″ вн.',
+    def: false,
+    file: 'mfcol-brass-7.kmb',
+    bbox: [-34.55, -21.5, -84.3, 329.1, 22.5, 0],
+    tris: 870,
+    parts: ['body'],
+    meta: {
+      label: 'Гребёнка латунная 7 отводов',
+      card: 'Гребёнка латунная',
+      var: '7 отводов Ø16',
+      comb: 'single',
+      thrIn: '1 1/4″',
+      thrOut: '1/2″',
+      n: 7,
+      pitch: 50,
+      w: 364,
+      tp: {
+        S: '1 1/4″',
+        F: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'S',
+        s: 'ot',
+        d: 32,
+        p: [-34.6, 0.5, -62.3],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Ввод слева, 1¼″ вн. резьба (гнездо накидной гайки)'
+      },
+      {
+        id: 'F',
+        s: 'ot',
+        d: 20,
+        p: [329.1, -0.3, -61],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Торец справа, ¾″ вн. резьба'
+      },
+      {
+        id: 'o0',
+        s: 'ot',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 1, труба Ø16 (конец под пайку или обжим)'
+      },
+      {
+        id: 'o1',
+        s: 'ot',
+        d: 16,
+        p: [50, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 2, труба Ø16 (конец под пайку или обжим)'
+      },
+      {
+        id: 'o2',
+        s: 'ot',
+        d: 16,
+        p: [100, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 3, труба Ø16 (конец под пайку или обжим)'
+      },
+      {
+        id: 'o3',
+        s: 'ot',
+        d: 16,
+        p: [150, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 4, труба Ø16 (конец под пайку или обжим)'
+      },
+      {
+        id: 'o4',
+        s: 'ot',
+        d: 16,
+        p: [200, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 5, труба Ø16 (конец под пайку или обжим)'
+      },
+      {
+        id: 'o5',
+        s: 'ot',
+        d: 16,
+        p: [250, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 6, труба Ø16 (конец под пайку или обжим)'
+      },
+      {
+        id: 'o6',
+        s: 'ot',
+        d: 16,
+        p: [300, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 7, труба Ø16 (конец под пайку или обжим)'
+      }
+    ]
+  },
+  {
     id: 'mfcol-comb-1-2',
     section: 'plumbing',
     type: 'mfcol',
@@ -164454,6 +164521,242 @@ const LIBMODELS = [
     ]
   },
   {
+    id: 'mfcol-ppr-4',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Коллекторы ППР',
+    art: '—',
+    name: 'Коллектор ППР вертикальный на 4 выхода с вентилями (корпус белый, маховики зелёные), выходы ½″ вн.',
+    def: false,
+    file: 'mfcol-ppr-4.kmb',
+    bbox: [-18.2, -18.15, -189.75, 41.3, 44.9, -0.05],
+    tris: 7371,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор ППР 4 выхода',
+      card: 'Коллектор ППР с вентилями',
+      var: '4 выхода',
+      comb: 'single',
+      thrIn: '1″',
+      thrOut: '1/2″',
+      n: 4,
+      pitch: 45,
+      w: 190,
+      vertical: true,
+      tp: {
+        S: '1″',
+        F: '3/4″',
+        o0: '1/2″',
+        o1: '1/2″',
+        o2: '1/2″',
+        o3: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'S',
+        s: 'hvs',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Ввод сверху, 1″ вн. резьба'
+      },
+      {
+        id: 'F',
+        s: 'hvs',
+        d: 20,
+        p: [0, 0.2, -189.7],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Торец снизу, ¾″ нар. резьба'
+      },
+      {
+        id: 'o0',
+        s: 'hvs',
+        d: 16,
+        p: [4.7, 44.9, -32.3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 1, ½″ вн. резьба'
+      },
+      {
+        id: 'o1',
+        s: 'hvs',
+        d: 16,
+        p: [4.7, 44.9, -77.3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 2, ½″ вн. резьба'
+      },
+      {
+        id: 'o2',
+        s: 'hvs',
+        d: 16,
+        p: [4.7, 44.9, -122.3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 3, ½″ вн. резьба'
+      },
+      {
+        id: 'o3',
+        s: 'hvs',
+        d: 16,
+        p: [4.7, 44.9, -167.3],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход 4, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfcol-sep-6',
+    section: 'plumbing',
+    type: 'mfcol',
+    brand: '—',
+    series: 'Гидравлические коллекторы',
+    art: '—',
+    name: 'Коллектор распределительный чёрный (сталь), 6 отводов 1″ сверху, 2 присоединения 1″ снизу, на торце два 1″ вн.',
+    def: false,
+    file: 'mfcol-sep-6.kmb',
+    bbox: [-107.55, -39.95, -247.45, 700.45, 40.05, 70.55],
+    tris: 2617,
+    parts: ['body'],
+    meta: {
+      label: 'Коллектор чёрный 6 отводов',
+      card: 'Коллектор чёрный (котельная)',
+      var: '6 + 2 + 2',
+      comb: 'pair',
+      thrIn: '1″',
+      thrOut: '1″',
+      n: 6,
+      pitch: 125,
+      w: 808,
+      black: true,
+      tp: {
+        o0: '1″',
+        o1: '1″',
+        o2: '1″',
+        o3: '1″',
+        o4: '1″',
+        o5: '1″',
+        u0: '1″',
+        u1: '1″',
+        sS: '1″',
+        sC: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'o0',
+        s: 'ot',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 1 (сверху), 1″ накидная гайка'
+      },
+      {
+        id: 'o1',
+        s: 'ot',
+        d: 25,
+        p: [125, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 2 (сверху), 1″ накидная гайка'
+      },
+      {
+        id: 'o2',
+        s: 'ot',
+        d: 25,
+        p: [250, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 3 (сверху), 1″ накидная гайка'
+      },
+      {
+        id: 'o3',
+        s: 'ot',
+        d: 25,
+        p: [375, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 4 (сверху), 1″ накидная гайка'
+      },
+      {
+        id: 'o4',
+        s: 'ot',
+        d: 25,
+        p: [500, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 5 (сверху), 1″ накидная гайка'
+      },
+      {
+        id: 'o5',
+        s: 'ot',
+        d: 25,
+        p: [625, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Отвод 6 (сверху), 1″ накидная гайка'
+      },
+      {
+        id: 'u0',
+        s: 'otr',
+        d: 25,
+        p: [516, 0, -247.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение 1 (снизу), 1″ накидная гайка'
+      },
+      {
+        id: 'u1',
+        s: 'otr',
+        d: 25,
+        p: [641, 0, -247.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение 2 (снизу), 1″ накидная гайка'
+      },
+      {
+        id: 'sS',
+        s: 'ot',
+        d: 25,
+        p: [-107.5, 0, -86.8],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Торец слева, 1″ вн. резьба'
+      },
+      {
+        id: 'sC',
+        s: 'otr',
+        d: 25,
+        p: [-107.5, 0, -160.6],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Торец слева (нижний), 1″ вн. резьба'
+      }
+    ]
+  },
+  {
     id: 'mffil-flask-big-1',
     section: 'plumbing',
     type: 'mffil',
@@ -164792,6 +165095,150 @@ const LIBMODELS = [
     ]
   },
   {
+    id: 'mffit-adapter-1-102',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход 1″ нар. × ¾″ нар., удлинённый, длина 34 мм',
+    def: false,
+    file: 'mffit-adapter-1-102.kmb',
+    bbox: [0, -20.5, -18.2, 33.5, 20.5, 18.2],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      label: 'Переход 1″ нар. × ¾″ нар. длинный',
+      card: 'Переход резьбовой',
+      var: '1″ нар. × ¾″ нар. длинный',
+      kind: 'adapter',
+      len: 33.5,
+      flow: 'x',
+      tp: {
+        a: '1″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [33.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-1-120',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход 1″ нар. × ¾″ нар., втулка, длина 10 мм',
+    def: false,
+    file: 'mffit-adapter-1-120.kmb',
+    bbox: [-15, -16.8, -5.5, 15, 16.8, 9.5],
+    tris: 236,
+    parts: ['body'],
+    meta: {
+      label: 'Переход 1″ нар. × ¾″ нар. втулка',
+      card: 'Переход резьбовой',
+      var: '1″ нар. × ¾″ нар. втулка',
+      kind: 'adapter',
+      len: 9.5,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 9.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-1-73',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход 1″ нар. × ¾″ нар., длина 24 мм',
+    def: false,
+    file: 'mffit-adapter-1-73.kmb',
+    bbox: [0, -26.5, -26.5, 37.5, 26.5, 26.5],
+    tris: 352,
+    parts: ['body'],
+    meta: {
+      label: 'Переход 1″ нар. × ¾″ нар.',
+      card: 'Переход резьбовой',
+      var: '1″ нар. × ¾″ нар.',
+      kind: 'adapter',
+      len: 23.5,
+      flow: 'x',
+      tp: {
+        a: '1″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [23.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
     id: 'mffit-adapter-100',
     section: 'plumbing',
     type: 'mffit',
@@ -164814,7 +165261,9 @@ const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '1″'
-      }
+      },
+      as: 'reduce',
+      fixed: true
     },
     ports: [
       {
@@ -164936,6 +165385,56 @@ const LIBMODELS = [
     ]
   },
   {
+    id: 'mffit-adapter-114-105',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход 1¼″ нар. × 1″ нар., длина 11 мм',
+    def: false,
+    file: 'mffit-adapter-114-105.kmb',
+    bbox: [-18.2, -20.5, -6.5, 18.2, 20.5, 10.5],
+    tris: 236,
+    parts: ['body'],
+    meta: {
+      label: 'Переход 1¼″ нар. × 1″ нар.',
+      card: 'Переход резьбовой',
+      var: '1¼″ нар. × 1″ нар.',
+      kind: 'adapter',
+      len: 10.5,
+      flow: 'z',
+      tp: {
+        a: '1 1/4″',
+        b: '1″'
+      },
+      as: 'reduce',
+      fixed: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 32,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1¼″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 10.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
     id: 'mffit-adapter-118',
     section: 'plumbing',
     type: 'mffit',
@@ -165006,7 +165505,9 @@ const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '3/4″'
-      }
+      },
+      as: 'reduce',
+      fixed: true
     },
     ports: [
       {
@@ -165028,6 +165529,198 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-12-111',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ½″ нар. × ¾″ вн., удлинённый, длина 40 мм',
+    def: false,
+    file: 'mffit-adapter-12-111.kmb',
+    bbox: [-15.6, -15.6, 0, 15.6, 15.6, 39.5],
+    tris: 492,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ½″ нар. × ¾″ вн. длинный',
+      card: 'Переход резьбовой',
+      var: '½″ нар. × ¾″ вн. длинный',
+      kind: 'adapter',
+      len: 39.5,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 39.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-34-121',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ¾″ нар. × ½″ нар., длина 26 мм',
+    def: false,
+    file: 'mffit-adapter-34-121.kmb',
+    bbox: [0, -15, -16.8, 25.5, 15, 16.8],
+    tris: 528,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ¾″ нар. × ½″ нар.',
+      card: 'Переход резьбовой',
+      var: '¾″ нар. × ½″ нар.',
+      kind: 'adapter',
+      len: 25.5,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [25.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-34-129',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ¾″ нар. × ½″ нар., втулка, длина 9 мм',
+    def: false,
+    file: 'mffit-adapter-34-129.kmb',
+    bbox: [-12.25, -13.65, -5, 12.25, 13.65, 9],
+    tris: 236,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ¾″ нар. × ½″ нар. втулка',
+      card: 'Переход резьбовой',
+      var: '¾″ нар. × ½″ нар. втулка',
+      kind: 'adapter',
+      len: 9,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 9],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-adapter-34-91',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Переход ¾″ нар. × 1″ вн., длина 48 мм',
+    def: false,
+    file: 'mffit-adapter-34-91.kmb',
+    bbox: [-18.5, -18.5, 0, 18.5, 18.5, 48],
+    tris: 448,
+    parts: ['body'],
+    meta: {
+      label: 'Переход ¾″ нар. × 1″ вн.',
+      card: 'Переход резьбовой',
+      var: '¾″ нар. × 1″ вн.',
+      kind: 'adapter',
+      len: 48,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '1″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 48],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ вн. резьба'
       }
     ]
   },
@@ -165054,7 +165747,9 @@ const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '1″'
-      }
+      },
+      as: 'reduce',
+      fixed: true
     },
     ports: [
       {
@@ -165076,6 +165771,227 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-cap-12-135',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Заглушка-колпачок ½″ вн., с квадратом под ключ, высота 20 мм',
+    def: false,
+    file: 'mffit-cap-12-135.kmb',
+    bbox: [-12, -12, 0, 12, 12, 20.3],
+    tris: 735,
+    parts: ['body'],
+    meta: {
+      label: 'Заглушка ½″ вн. (с квадратом под ключ)',
+      card: 'Заглушка резьбовая',
+      var: '½″ вн. с квадратом под ключ',
+      kind: 'cap',
+      len: 20.3,
+      tp: {
+        a: '1/2″'
+      },
+      as: 'cap',
+      fixed: true
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-cap-12-136',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Заглушка-колпачок ½″ вн., гладкая, высота 15 мм',
+    def: false,
+    file: 'mffit-cap-12-136.kmb',
+    bbox: [-12, -12, 0, 12, 12, 15.3],
+    tris: 579,
+    parts: ['body'],
+    meta: {
+      label: 'Заглушка ½″ вн. (гладкая)',
+      card: 'Заглушка резьбовая',
+      var: '½″ вн. гладкая',
+      kind: 'cap',
+      len: 15.3,
+      tp: {
+        a: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-coupling-1-72',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Муфта резьбовая 1″ вн./вн., латунь, шестигранная, длина 55 мм',
+    def: false,
+    file: 'mffit-coupling-1-72.kmb',
+    bbox: [0, -22.75, -22.75, 54.5, 22.75, 22.75],
+    tris: 476,
+    parts: ['body'],
+    meta: {
+      label: 'Муфта 1″',
+      card: 'Муфта резьбовая',
+      var: '1″ вн./вн.',
+      kind: 'coupling',
+      len: 54.5,
+      flow: 'x',
+      tp: {
+        a: '1″',
+        b: '1″'
+      },
+      as: 'coupling'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [54.5, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-coupling-12-95',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Муфта резьбовая ½″ вн./вн., шестигранная, длина 45 мм',
+    def: false,
+    file: 'mffit-coupling-12-95.kmb',
+    bbox: [0, -16.75, -16.75, 45, 16.75, 16.75],
+    tris: 524,
+    parts: ['body'],
+    meta: {
+      label: 'Муфта ½″',
+      card: 'Муфта резьбовая',
+      var: '½″ вн./вн.',
+      kind: 'coupling',
+      len: 45,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      as: 'coupling'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [45, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-coupling-34-90',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Муфта резьбовая ¾″ вн./вн., латунь, шестигранная, длина 49 мм',
+    def: false,
+    file: 'mffit-coupling-34-90.kmb',
+    bbox: [0, -21.25, -21.25, 49, 21.25, 21.25],
+    tris: 476,
+    parts: ['body'],
+    meta: {
+      label: 'Муфта ¾″',
+      card: 'Муфта резьбовая',
+      var: '¾″ вн./вн.',
+      kind: 'coupling',
+      len: 49,
+      flow: 'x',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      },
+      as: 'coupling'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [49, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
       }
     ]
   },
@@ -165442,8 +166358,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 113 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '113 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 113 мм',
       kind: 'ext',
       len: 113,
       flow: 'z',
@@ -165490,8 +166406,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 93 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '93 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 93 мм',
       kind: 'ext',
       len: 93,
       flow: 'z',
@@ -165538,8 +166454,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 83 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '83 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 83 мм',
       kind: 'ext',
       len: 83,
       flow: 'z',
@@ -165586,8 +166502,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 73 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '73 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 73 мм',
       kind: 'ext',
       len: 73,
       flow: 'z',
@@ -165634,8 +166550,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 63 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '63 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 63 мм',
       kind: 'ext',
       len: 63,
       flow: 'z',
@@ -165682,8 +166598,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 53 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '53 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 53 мм',
       kind: 'ext',
       len: 53,
       flow: 'z',
@@ -165730,8 +166646,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 43 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '43 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 43 мм',
       kind: 'ext',
       len: 43,
       flow: 'z',
@@ -165778,8 +166694,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 38 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '38 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 38 мм',
       kind: 'ext',
       len: 38,
       flow: 'z',
@@ -165826,8 +166742,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 28 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '28 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 28 мм',
       kind: 'ext',
       len: 28,
       flow: 'z',
@@ -165874,8 +166790,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель 1″ вн./нар. 33 мм',
-      card: 'Удлинитель 1″ вн./нар.',
-      var: '33 мм',
+      card: 'Удлинитель резьбовой',
+      var: '1″ вн./нар. · 33 мм',
       kind: 'ext',
       len: 33,
       flow: 'z',
@@ -165922,8 +166838,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 110 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '110 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 110 мм',
       kind: 'ext',
       len: 110,
       flow: 'z',
@@ -165970,8 +166886,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 90 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '90 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 90 мм',
       kind: 'ext',
       len: 90,
       flow: 'z',
@@ -166018,8 +166934,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 80 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '80 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 80 мм',
       kind: 'ext',
       len: 80,
       flow: 'z',
@@ -166058,17 +166974,17 @@ const LIBMODELS = [
     brand: '—',
     series: 'Резьбовые фитинги',
     art: '—',
-    name: 'Удлинитель резьбовой ½″ нар./нар., длина 80 мм',
+    name: 'Ниппель удлинённый ½″ нар./нар., длина 80 мм',
     def: false,
     file: 'mffit-ext-12-042.kmb',
     bbox: [-12.5, -12.5, 0, 12.5, 12.5, 80],
     tris: 456,
     parts: ['body'],
     meta: {
-      label: 'Удлинитель ½″ нар./нар. 80 мм',
-      card: 'Удлинитель ½″ нар./нар.',
-      var: '80 мм',
-      kind: 'ext',
+      label: 'Ниппель ½″ нар./нар. 80 мм',
+      card: 'Ниппель резьбовой',
+      var: '½″ нар./нар. · 80 мм',
+      kind: 'nipple',
       len: 80,
       flow: 'z',
       tp: {
@@ -166106,17 +167022,17 @@ const LIBMODELS = [
     brand: '—',
     series: 'Резьбовые фитинги',
     art: '—',
-    name: 'Удлинитель резьбовой ½″ нар./нар., длина 70 мм',
+    name: 'Ниппель удлинённый ½″ нар./нар., длина 70 мм',
     def: false,
     file: 'mffit-ext-12-053.kmb',
     bbox: [-12.5, -12.5, 0, 12.5, 12.5, 70],
     tris: 456,
     parts: ['body'],
     meta: {
-      label: 'Удлинитель ½″ нар./нар. 70 мм',
-      card: 'Удлинитель ½″ нар./нар.',
-      var: '70 мм',
-      kind: 'ext',
+      label: 'Ниппель ½″ нар./нар. 70 мм',
+      card: 'Ниппель резьбовой',
+      var: '½″ нар./нар. · 70 мм',
+      kind: 'nipple',
       len: 70,
       flow: 'z',
       tp: {
@@ -166162,8 +167078,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 70 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '70 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 70 мм',
       kind: 'ext',
       len: 70,
       flow: 'z',
@@ -166202,17 +167118,17 @@ const LIBMODELS = [
     brand: '—',
     series: 'Резьбовые фитинги',
     art: '—',
-    name: 'Удлинитель резьбовой ½″ нар./нар., длина 60 мм',
+    name: 'Ниппель удлинённый ½″ нар./нар., длина 60 мм',
     def: false,
     file: 'mffit-ext-12-065.kmb',
     bbox: [-12.5, -12.5, 0, 12.5, 12.5, 60],
     tris: 456,
     parts: ['body'],
     meta: {
-      label: 'Удлинитель ½″ нар./нар. 60 мм',
-      card: 'Удлинитель ½″ нар./нар.',
-      var: '60 мм',
-      kind: 'ext',
+      label: 'Ниппель ½″ нар./нар. 60 мм',
+      card: 'Ниппель резьбовой',
+      var: '½″ нар./нар. · 60 мм',
+      kind: 'nipple',
       len: 60,
       flow: 'z',
       tp: {
@@ -166258,8 +167174,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 60 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '60 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 60 мм',
       kind: 'ext',
       len: 60,
       flow: 'z',
@@ -166306,8 +167222,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 50 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '50 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 50 мм',
       kind: 'ext',
       len: 50,
       flow: 'z',
@@ -166354,8 +167270,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 40 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '40 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 40 мм',
       kind: 'ext',
       len: 40,
       flow: 'z',
@@ -166388,6 +167304,54 @@ const LIBMODELS = [
     ]
   },
   {
+    id: 'mffit-ext-12-113',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ½″ нар./вн., никель, длина 39 мм',
+    def: false,
+    file: 'mffit-ext-12-113.kmb',
+    bbox: [-13.35, -13.35, 0, 13.35, 13.35, 38.5],
+    tris: 700,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ½″ нар./вн.',
+      card: 'Удлинитель резьбовой',
+      var: '½″ нар./вн. · 39 мм, никель',
+      kind: 'ext',
+      len: 38.5,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 38.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
     id: 'mffit-ext-12-117',
     section: 'plumbing',
     type: 'mffit',
@@ -166402,8 +167366,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 35 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '35 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 35 мм',
       kind: 'ext',
       len: 35,
       flow: 'z',
@@ -166450,8 +167414,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 30 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '30 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 30 мм',
       kind: 'ext',
       len: 30,
       flow: 'z',
@@ -166498,8 +167462,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 20 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '20 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 20 мм',
       kind: 'ext',
       len: 20,
       flow: 'z',
@@ -166546,8 +167510,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ½″ вн./нар. 25 мм',
-      card: 'Удлинитель ½″ вн./нар.',
-      var: '25 мм',
+      card: 'Удлинитель резьбовой',
+      var: '½″ вн./нар. · 25 мм',
       kind: 'ext',
       len: 25,
       flow: 'z',
@@ -166594,8 +167558,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 112 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '112 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 112 мм',
       kind: 'ext',
       len: 112,
       flow: 'z',
@@ -166642,8 +167606,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 92 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '92 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 92 мм',
       kind: 'ext',
       len: 92,
       flow: 'z',
@@ -166690,8 +167654,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 82 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '82 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 82 мм',
       kind: 'ext',
       len: 82,
       flow: 'z',
@@ -166738,8 +167702,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 72 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '72 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 72 мм',
       kind: 'ext',
       len: 72,
       flow: 'z',
@@ -166786,8 +167750,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 62 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '62 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 62 мм',
       kind: 'ext',
       len: 62,
       flow: 'z',
@@ -166834,8 +167798,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 52 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '52 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 52 мм',
       kind: 'ext',
       len: 52,
       flow: 'z',
@@ -166882,8 +167846,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 42 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '42 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 42 мм',
       kind: 'ext',
       len: 42,
       flow: 'z',
@@ -166930,8 +167894,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 37 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '37 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 37 мм',
       kind: 'ext',
       len: 37,
       flow: 'z',
@@ -166978,8 +167942,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 32 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '32 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 32 мм',
       kind: 'ext',
       len: 32,
       flow: 'z',
@@ -167026,8 +167990,8 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Удлинитель ¾″ вн./нар. 27 мм',
-      card: 'Удлинитель ¾″ вн./нар.',
-      var: '27 мм',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ вн./нар. · 27 мм',
       kind: 'ext',
       len: 27,
       flow: 'z',
@@ -167052,6 +168016,249 @@ const LIBMODELS = [
         s: '',
         d: 20,
         p: [0, 0, 27],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-ext-34-92',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Удлинитель резьбовой ¾″ нар./вн., никель, длина 47 мм',
+    def: false,
+    file: 'mffit-ext-34-92.kmb',
+    bbox: [-15.6, -15.6, 0, 15.6, 15.6, 47],
+    tris: 700,
+    parts: ['body'],
+    meta: {
+      label: 'Удлинитель ¾″ нар./вн.',
+      card: 'Удлинитель резьбовой',
+      var: '¾″ нар./вн. · 47 мм, никель',
+      kind: 'ext',
+      len: 47,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 47],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-nipple-1-115',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Ниппель (бочонок) 1″ нар./нар., латунь, длина 30 мм',
+    def: false,
+    file: 'mffit-nipple-1-115.kmb',
+    bbox: [-19.05, -16.5, 0, 19.05, 16.5, 30],
+    tris: 312,
+    parts: ['body'],
+    meta: {
+      label: 'Ниппель 1″',
+      card: 'Ниппель резьбовой',
+      var: '1″ нар./нар.',
+      kind: 'nipple',
+      len: 30,
+      flow: 'z',
+      tp: {
+        a: '1″',
+        b: '1″'
+      },
+      as: 'nipple'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, 1″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [0, 0, 30],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-nipple-12-134',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Ниппель (бочонок) ½″ нар./нар., латунь, длина 23 мм',
+    def: false,
+    file: 'mffit-nipple-12-134.kmb',
+    bbox: [-12.1, -10.5, 0, 12.15, 10.5, 23],
+    tris: 310,
+    parts: ['body'],
+    meta: {
+      label: 'Ниппель ½″',
+      card: 'Ниппель резьбовой',
+      var: '½″ нар./нар.',
+      kind: 'nipple',
+      len: 23,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      as: 'nipple'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 23],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-nipple-12-82',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Ниппель-бочонок ½″ нар./нар., длинный, латунь, длина 52 мм',
+    def: false,
+    file: 'mffit-nipple-12-82.kmb',
+    bbox: [-11.05, 0, -12.15, 11, 51.5, 12.15],
+    tris: 814,
+    parts: ['body'],
+    meta: {
+      label: 'Бочонок ½″ длинный',
+      card: 'Ниппель резьбовой',
+      var: '½″ нар./нар. · бочонок 52 мм',
+      kind: 'nipple',
+      len: 51.5,
+      flow: 'y',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, -1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 51.5, 0],
+        dir: [0, 1, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-nipple-34-126',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Ниппель (бочонок) ¾″ нар./нар., латунь, длина 29 мм',
+    def: false,
+    file: 'mffit-nipple-34-126.kmb',
+    bbox: [-15, -13, 0, 15, 13, 29],
+    tris: 310,
+    parts: ['body'],
+    meta: {
+      label: 'Ниппель ¾″',
+      card: 'Ниппель резьбовой',
+      var: '¾″ нар./нар.',
+      kind: 'nipple',
+      len: 29,
+      flow: 'z',
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      },
+      as: 'nipple'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 29],
         dir: [0, 0, 1],
         align: false,
         mirrorX: false,
@@ -214313,12 +215520,15 @@ const MFARM_2 = [
   'tmix',
   'reducer',
   'american',
+  'nipple',
+  'coupling',
+  'reduce',
   'pipe'
 ];
 /** Kinds that stand on a branch of the run with one port: a ready tee of the thread of the line carries the model (gauge, thermometer, air vent), a tee3 kind (drain) is the tee with the model on its branch. */
 const MFARM_1 = ['gauge', 'air', 'thermo', 'drain'];
 /** Kinds that end the run with one model: the inlet is at the start of the part, the outlet looks aside (the safety valve). */
-const MFARM_E = ['safety'];
+const MFARM_E = ['safety', 'cap'];
 /** Types of the records of the library that draw the kinds of the node (the record names the kind in meta.as; the records of mfarm in meta.kind). */
 const MFARM_TYPES = ['mfarm', 'mfvlv', 'mfrdc', 'mfpmp', 'mftnk', 'mffit', 'mffil', 'mfmtr'];
 /** The smallest and the largest stretch of a model to the thread of the line. */
@@ -214351,13 +215561,28 @@ function mfArmKey() {
 }
 /**
  * The record of a kind for a line of the pipe radius r: the one with the thread nearest to the line (dnr — radius by thread); a record that is told for the hot or
- * the cold line only (meta.hot) is taken by hot.
+ * the cold line only (meta.hot) is taken by hot. A reducer (r2 — the radius of its second thread) is taken by the pair of the threads of its ends, either way round
+ * (flip — the record is turned end for end); a pair that is further than 4 mm from the wanted one has no model.
  */
-function armPick(kind, r, dnr, hot) {
+function armPick(kind, r, dnr, hot, r2) {
   let best = null,
     bd = 1e9;
   for (const rec of armRecsOf(kind)) {
     if (rec.meta.hot != null && !!rec.meta.hot !== !!hot) continue;
+    if (kind === 'reduce') {
+      const ta = rec.meta.tp || {},
+        ra = dnr[ta.a],
+        rb = dnr[ta.b];
+      if (!ra || !rb || !r2) continue;
+      const d1 = Math.abs(ra - r) + Math.abs(rb - r2),
+        d2 = Math.abs(rb - r) + Math.abs(ra - r2);
+      const d = Math.min(d1, d2);
+      if (d < bd && d <= 4) {
+        bd = d;
+        best = { rec, rm: r, flip: d2 < d1 };
+      }
+      continue;
+    }
     const rm = dnr[armThr(rec)] || r;
     if (Math.abs(rm - r) < bd) {
       bd = Math.abs(rm - r);
@@ -214367,21 +215592,21 @@ function armPick(kind, r, dnr, hot) {
   return best;
 }
 /**
- * The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm) } or null.
+ * The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm), flip } or null (r2 — the radius of the second thread of a reducer).
  * The record with the thread nearest to the line is taken, a model of another thread is stretched evenly to the radius of the line.
  * A branch kind (gauge, air vent, thermometer, drain) takes the length of the ready tee that carries its model; an elbow gives its arm.
  */
-function mfArmGeo(kind, r, dnr, hot) {
+function mfArmGeo(kind, r, dnr, hot, r2) {
   const k2 = MFARM_2.includes(kind),
     k1 = MFARM_1.includes(kind) || MFARM_E.includes(kind);
   if (!k2 && !k1 && kind !== 'elbow' && kind !== 'tee') return null;
-  const best = armPick(kind === 'tee' || kind === 'drain' || MFARM_1.includes(kind) ? 'tee' : kind, r, dnr, hot);
+  const best = armPick(kind === 'tee' || kind === 'drain' || MFARM_1.includes(kind) ? 'tee' : kind, r, dnr, hot, r2);
   if (!best) return null;
   const m = best.rec.meta,
     len = kind === 'elbow' ? m.arm : m.len;
   if (!(len > 0)) return null;
   const s = m.fixed || kind === 'pipe' ? 1 : Math.max(MFARM_SC[0], Math.min(MFARM_SC[1], r / best.rm));
-  return { rec: best.rec, s, len: Math.round(len * s * 10) / 10 };
+  return { rec: best.rec, s, len: Math.round(len * s * 10) / 10, flip: !!best.flip };
 }
 /** The distance of the branch end of the tee model of the line from the axis of the run (the arm of the branch), mm, or 0 without a model. */
 function mfTeeArm(r, dnr) {
@@ -214401,9 +215626,9 @@ const armDir = q => q.dir;
  * The map of the model of a two-port part into the node: the flow of the model (from its port a to b) goes along d from A, its top (meta.top, else +z; +x when the flow
  * is along z) goes along up, the third axis across; s is the stretch of the model, sl the stretch along the flow only (a piece of pipe).
  */
-function armMap2(rec, A, d, up, s, sl) {
-  const pa = rec.ports[0].p,
-    pb = rec.ports[1].p;
+function armMap2(rec, A, d, up, s, sl, flip) {
+  const pa = rec.ports[flip ? 1 : 0].p,
+    pb = rec.ports[flip ? 0 : 1].p;
   const f = norm3([pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]]);
   let t = rec.meta.top || [0, 0, 1];
   if (Math.abs(t[0] * f[0] + t[1] * f[1] + t[2] * f[2]) > 0.9) t = Math.abs(f[0]) > 0.9 ? [0, 0, 1] : [1, 0, 0];
@@ -214457,7 +215682,7 @@ function mfPutArm(mb, it, up, front, vert, dnr, hot) {
   const kind = it.k.k;
   const A = it.A,
     d = it.d;
-  const G2 = MFARM_2.includes(kind) ? mfArmGeo(kind, it.r, dnr, hot) : null;
+  const G2 = MFARM_2.includes(kind) ? mfArmGeo(kind, it.r, dnr, hot, dnr[it.k.dn2]) : null;
   if (G2) {
     const m = libModel(G2.rec.id);
     if (!m) return false;
@@ -214465,11 +215690,12 @@ function mfPutArm(mb, it, up, front, vert, dnr, hot) {
     const Z = G2.rec.meta.hang && vert ? [-up[0], -up[1], -up[2]] : up;
     // a piece of pipe is stretched along the run to its length, the others keep their length (the layout is by the length of the model)
     const sl = kind === 'pipe' ? it.len / G2.rec.meta.len : 0;
-    libModelPut(mb, m, ['body'], armMap2(G2.rec, A, d, Z, G2.s, sl));
+    libModelPut(mb, m, ['body'], armMap2(G2.rec, A, d, Z, G2.s, sl, G2.flip));
     return true;
   }
   if (MFARM_E.includes(kind)) {
-    const rec = armRecsOf(kind)[0],
+    const pk = armPick(kind, it.r, dnr, hot),
+      rec = pk ? pk.rec : armRecsOf(kind)[0],
       m = rec && libModel(rec.id);
     if (!m) return false;
     // the inlet at the start of the part looking back along the run, the cap forward, the outlet down (the room side on a vertical run)
@@ -214552,6 +215778,25 @@ function mfPutElbow(mb, it, dnr) {
       qz = a * z[0] + b * z[1] + c * z[2];
     return [0, 1, 2].map(i => it.A[i] + (-d[i] * qx + n[i] * qy + d2[i] * qz) * s);
   });
+  return true;
+}
+/**
+ * Puts the tee that takes the flow into its branch (the turn part «Тройник с поворотом»): the ready tee of the thread of the line with its run along d from the start A and
+ * its branch along d2, and on the end of the run the model of a plug (it.k.run = 'cap') or of a pressure gauge; false while the tee has no model or it is not loaded.
+ * The branch arm of the tee is half of its run, so the part is as long as that arm (mfTeeArm) and the ports of the node are the ports of the tee.
+ */
+function mfPutTeeTurn(mb, it, dnr, front) {
+  const G = mfArmGeo('tee', it.r, dnr);
+  const m = G && libModel(G.rec.id);
+  if (!m) return false;
+  const tmap = armMap2({ ...G.rec, meta: { ...G.rec.meta, top: [0, 0, 1] } }, it.A, it.d, it.d2, G.s, 0);
+  libModelPut(mb, m, ['body'], tmap);
+  const b = G.rec.ports.find(q => q.id === 'b');
+  const P = b ? tmap(...b.p) : mfA2(it.A, it.d, G.len, it.d2, 0);
+  const pk = it.k.run === 'cap' ? armPick('cap', it.r, dnr, false) : null;
+  const rec = it.k.run === 'cap' ? pk && pk.rec : armRecsOf('gauge')[0],
+    me = rec && libModel(rec.id);
+  if (me) libModelPut(mb, me, ['body'], armMap1(rec, P, it.d, front || [0, 0, 1], 1));
   return true;
 }
 /** Record of the leak-protection controller (the module of Neptun Base): { rec, w, h, d } or null. */

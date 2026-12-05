@@ -35,7 +35,9 @@
     "tp": {
       "a": "1/2″",
       "b": "1″"
-    }
+    },
+    "as": "reduce",
+    "fixed": true
   },
   "ports": [
     {

@@ -473,16 +473,18 @@ const EXT = [
 for (const [t, list] of EXT)
   for (const [nn, gg] of list) {
     const gl = gg === 'FM' ? 'вн./нар.' : 'нар./нар.';
+    // mn1: a bushing with a male thread at both ends is a nipple (the long one: a nipple-extension), with a female and a male thread — an extension
+    const nip = gg === 'MM';
     FIT(`ext-${t.replace(/\D/g, '')}-${String(nn).padStart(3, '0')}`, nn, {
       rec: 'inline',
       axes: [2],
-      kind: 'ext',
+      kind: nip ? 'nipple' : 'ext',
       thr: [t, t],
       g: gg.split(''),
-      name: m => `Удлинитель резьбовой ${FR[t]} ${gl}, длина ${mm(m)} мм`,
-      label: m => `Удлинитель ${FR[t]} ${gl} ${mm(m)} мм`,
-      card: `Удлинитель ${FR[t]} ${gl}`,
-      var: m => `${mm(m)} мм`
+      name: m => (nip ? `Ниппель удлинённый ${FR[t]} нар./нар., длина ${mm(m)} мм` : `Удлинитель резьбовой ${FR[t]} ${gl}, длина ${mm(m)} мм`),
+      label: m => (nip ? `Ниппель ${FR[t]} нар./нар. ${mm(m)} мм` : `Удлинитель ${FR[t]} ${gl} ${mm(m)} мм`),
+      card: nip ? 'Ниппель резьбовой' : 'Удлинитель резьбовой',
+      var: m => `${FR[t]} ${nip ? 'нар./нар.' : gl} · ${mm(m)} мм`
     });
   }
 for (const [id, nn, t, tn] of [
@@ -561,6 +563,123 @@ for (const [nn, tag] of [
     card: 'Переход резьбовой',
     var: tag.replace('Переход ', '')
   });
+
+/* ---------- mn1: the bushings and the fittings of the archive that were not entered (sheets 164–219: СН 006 ~72…~136); the thread and the gender of every end are
+   told by the ring of the opening (tools/mfx-measure.js) and checked by the picture: an end with a male thread is a hollow spigot, an end with a female one is a bore ---------- */
+// [part ~NN, axis, [thread a, thread b], [gender a, gender b], kind, name, label, card, var]
+const MN1_FIT = [
+  [134, 2, ['1/2″', '1/2″'], ['M', 'M'], 'nipple', 'Ниппель (бочонок) ½″ нар./нар., латунь', 'Ниппель ½″', 'Ниппель резьбовой', '½″ нар./нар.'],
+  [126, 2, ['3/4″', '3/4″'], ['M', 'M'], 'nipple', 'Ниппель (бочонок) ¾″ нар./нар., латунь', 'Ниппель ¾″', 'Ниппель резьбовой', '¾″ нар./нар.'],
+  [115, 2, ['1″', '1″'], ['M', 'M'], 'nipple', 'Ниппель (бочонок) 1″ нар./нар., латунь', 'Ниппель 1″', 'Ниппель резьбовой', '1″ нар./нар.'],
+  [82, 1, ['1/2″', '1/2″'], ['M', 'M'], 'nipple', 'Ниппель-бочонок ½″ нар./нар., длинный, латунь', 'Бочонок ½″ длинный', 'Ниппель резьбовой', '½″ нар./нар. · бочонок 52 мм'],
+  [95, 0, ['1/2″', '1/2″'], ['F', 'F'], 'coupling', 'Муфта резьбовая ½″ вн./вн., шестигранная', 'Муфта ½″', 'Муфта резьбовая', '½″ вн./вн.'],
+  [90, 0, ['3/4″', '3/4″'], ['F', 'F'], 'coupling', 'Муфта резьбовая ¾″ вн./вн., латунь, шестигранная', 'Муфта ¾″', 'Муфта резьбовая', '¾″ вн./вн.'],
+  [72, 0, ['1″', '1″'], ['F', 'F'], 'coupling', 'Муфта резьбовая 1″ вн./вн., латунь, шестигранная', 'Муфта 1″', 'Муфта резьбовая', '1″ вн./вн.'],
+  [113, 2, ['1/2″', '1/2″'], ['M', 'F'], 'ext', 'Удлинитель резьбовой ½″ нар./вн., никель', 'Удлинитель ½″ нар./вн.', 'Удлинитель резьбовой', '½″ нар./вн. · 39 мм, никель'],
+  [92, 2, ['3/4″', '3/4″'], ['M', 'F'], 'ext', 'Удлинитель резьбовой ¾″ нар./вн., никель', 'Удлинитель ¾″ нар./вн.', 'Удлинитель резьбовой', '¾″ нар./вн. · 47 мм, никель'],
+  [73, 0, ['1″', '3/4″'], ['M', 'M'], 'adapter', 'Переход 1″ нар. × ¾″ нар.', 'Переход 1″ нар. × ¾″ нар.', 'Переход резьбовой', '1″ нар. × ¾″ нар.'],
+  [102, 0, ['1″', '3/4″'], ['M', 'M'], 'adapter', 'Переход 1″ нар. × ¾″ нар., удлинённый', 'Переход 1″ нар. × ¾″ нар. длинный', 'Переход резьбовой', '1″ нар. × ¾″ нар. длинный'],
+  [120, 2, ['1″', '3/4″'], ['M', 'M'], 'adapter', 'Переход 1″ нар. × ¾″ нар., втулка', 'Переход 1″ нар. × ¾″ нар. втулка', 'Переход резьбовой', '1″ нар. × ¾″ нар. втулка'],
+  [105, 2, ['1 1/4″', '1″'], ['M', 'M'], 'adapter', 'Переход 1¼″ нар. × 1″ нар.', 'Переход 1¼″ нар. × 1″ нар.', 'Переход резьбовой', '1¼″ нар. × 1″ нар.'],
+  [121, 0, ['3/4″', '1/2″'], ['M', 'M'], 'adapter', 'Переход ¾″ нар. × ½″ нар.', 'Переход ¾″ нар. × ½″ нар.', 'Переход резьбовой', '¾″ нар. × ½″ нар.'],
+  [129, 2, ['3/4″', '1/2″'], ['M', 'M'], 'adapter', 'Переход ¾″ нар. × ½″ нар., втулка', 'Переход ¾″ нар. × ½″ нар. втулка', 'Переход резьбовой', '¾″ нар. × ½″ нар. втулка'],
+  [91, 2, ['3/4″', '1″'], ['M', 'F'], 'adapter', 'Переход ¾″ нар. × 1″ вн.', 'Переход ¾″ нар. × 1″ вн.', 'Переход резьбовой', '¾″ нар. × 1″ вн.'],
+  [111, 2, ['1/2″', '3/4″'], ['M', 'F'], 'adapter', 'Переход ½″ нар. × ¾″ вн., удлинённый', 'Переход ½″ нар. × ¾″ вн. длинный', 'Переход резьбовой', '½″ нар. × ¾″ вн. длинный']
+];
+for (const [nn, ax, thr, g, kind, name, label, card, vr] of MN1_FIT)
+  FIT(`${kind}-${thr[0].replace(/\D/g, '')}-${nn}`, nn, {
+    rec: 'inline',
+    axes: [ax],
+    kind,
+    thr,
+    g,
+    name: m => `${name}, длина ${mm(m)} мм`,
+    label,
+    card,
+    var: vr
+  });
+// closed female caps ½″ (a cap with a groove for an O-ring: sheets 218, 219)
+for (const [nn, hh, sq] of [
+  [135, 20, 'с квадратом под ключ'],
+  [136, 15, 'гладкая']
+])
+  FIT('cap-12-' + nn, nn, {
+    rec: 'stand',
+    kind: 'cap',
+    endLen: true,
+    ax: 2,
+    side: 'lo',
+    pick: 0,
+    thr: ['1/2″'],
+    g: ['F'],
+    name: `Заглушка-колпачок ½″ вн., ${sq}, высота ${hh} мм`,
+    label: `Заглушка ½″ вн. (${sq})`,
+    card: 'Заглушка резьбовая',
+    var: `½″ вн. ${sq}`
+  });
+
+/* ---------- mn1: the collectors that the first pass did not find (cut from the scenes of the boiler room, docs/MODELS.md «Нарезка сцен») ---------- */
+const SCENE = 'sel/Котельная_модели';
+// a black steel box with the openings on three sides (the hydraulic separator / collector of a boiler room)
+add({
+  id: 'mfcol-sep-6',
+  type: 'mfcol',
+  src: 'cut/mfcol-sep-6',
+  crop: { scene: SCENE, box: [2466, 3300, 1500, 1620, 730, 1070], note: 'чёрный коллектор котельной (сцена Котельная_модели, X 2466…3274 в файле)' },
+  rec: 'ports',
+  series: 'Гидравлические коллекторы',
+  name: 'Коллектор распределительный чёрный (сталь), 6 отводов 1″ сверху, 2 присоединения 1″ снизу, на торце два 1″ вн.',
+  label: 'Коллектор чёрный 6 отводов',
+  card: 'Коллектор чёрный (котельная)',
+  var: '6 + 2 + 2',
+  origin: [2573.7, 1575, 989.8],
+  meta: { comb: 'pair', thrIn: '1″', thrOut: '1″', n: 6, pitch: 125, w: 808, black: true },
+  ports: [
+    ...[2573.7, 2698.7, 2823.7, 2948.7, 3073.7, 3198.7].map((x, k) => ({ id: 'o' + k, s: 'ot', d: 25, p: [x, 1575, 989.8], dir: [0, 0, 1], thr: '1″', n: `Отвод ${k + 1} (сверху), 1″ накидная гайка` })),
+    ...[3089.7, 3214.7].map((x, k) => ({ id: 'u' + k, s: 'otr', d: 25, p: [x, 1575, 742.3], dir: [0, 0, -1], thr: '1″', n: `Присоединение ${k + 1} (снизу), 1″ накидная гайка` })),
+    { id: 'sS', s: 'ot', d: 25, p: [2466.2, 1575, 903], dir: [-1, 0, 0], thr: '1″', n: 'Торец слева, 1″ вн. резьба' },
+    { id: 'sC', s: 'otr', d: 25, p: [2466.2, 1575, 829.2], dir: [-1, 0, 0], thr: '1″', n: 'Торец слева (нижний), 1″ вн. резьба' }
+  ]
+});
+// a brass comb: a tube Ø38 with seven outlets Ø16 on the top, a female 1¼″ socket at one end and a female ¾″ cap at the other
+add({
+  id: 'mfcol-brass-7',
+  type: 'mfcol',
+  src: 'cut/mfcol-brass-7',
+  crop: { scene: SCENE, box: [3800, 4190, 1500, 1580, 170, 270], note: 'латунная гребёнка на 7 отводов (сцена Котельная_модели, X 3807…4187 в файле)' },
+  rec: 'ports',
+  series: 'Гребёнки латунные',
+  name: 'Гребёнка латунная на 7 отводов Ø16 (труба Ø38), вход 1¼″ вн., конец ¾″ вн.',
+  label: 'Гребёнка латунная 7 отводов',
+  card: 'Гребёнка латунная',
+  var: '7 отводов Ø16',
+  origin: [3857.7, 1542.4, 260.1],
+  meta: { comb: 'single', thrIn: '1 1/4″', thrOut: '1/2″', n: 7, pitch: 50, w: 364 },
+  ports: [
+    { id: 'S', s: 'ot', d: 32, p: [3823.1, 1542.9, 197.8], dir: [-1, 0, 0], thr: '1 1/4″', n: 'Ввод слева, 1¼″ вн. резьба (гнездо накидной гайки)' },
+    { id: 'F', s: 'ot', d: 20, p: [4186.8, 1542.1, 199.1], dir: [1, 0, 0], thr: '3/4″', n: 'Торец справа, ¾″ вн. резьба' },
+    ...[3857.7, 3907.7, 3957.7, 4007.7, 4057.7, 4107.7, 4157.7].map((x, k) => ({ id: 'o' + k, s: 'ot', d: 16, p: [x, 1542.4, 260.1], dir: [0, 0, 1], thr: null, n: `Отвод ${k + 1}, труба Ø16 (конец под пайку или обжим)` }))
+  ]
+});
+// a PPR collector with four valves (the white body, the green handwheels)
+add({
+  id: 'mfcol-ppr-4',
+  type: 'mfcol',
+  src: 'sel/Котельная_модели_биметал_пп_фитинги__002',
+  rec: 'ports',
+  series: 'Коллекторы ППР',
+  name: 'Коллектор ППР вертикальный на 4 выхода с вентилями (корпус белый, маховики зелёные), выходы ½″ вн.',
+  label: 'Коллектор ППР 4 выхода',
+  card: 'Коллектор ППР с вентилями',
+  var: '4 выхода',
+  origin: [6483.3, 5213.2, 962.7],
+  meta: { comb: 'single', thrIn: '1″', thrOut: '1/2″', n: 4, pitch: 45, w: 190, vertical: true },
+  ports: [
+    { id: 'S', s: 'hvs', d: 25, p: [6483.3, 5213.2, 962.7], dir: [0, 0, 1], thr: '1″', n: 'Ввод сверху, 1″ вн. резьба' },
+    { id: 'F', s: 'hvs', d: 20, p: [6483.3, 5213.4, 773], dir: [0, 0, -1], thr: '3/4″', n: 'Торец снизу, ¾″ нар. резьба' },
+    ...[930.4, 885.4, 840.4, 795.4].map((z, k) => ({ id: 'o' + k, s: 'hvs', d: 16, p: [6488, 5258.1, z], dir: [0, 1, 0], thr: '1/2″', n: `Выход ${k + 1}, ½″ вн. резьба` }))
+  ]
+});
 
 /* ---------- mj1: the models replace the generated parts of the node (meta.as — the old kind of the part that the model draws; docs/MODELS.md, «Модель вместо генерации») ---------- */
 // safety valves (the inlet at the bottom, the outlet at the side; both are ½″ female)
@@ -741,7 +860,19 @@ const AS = {
   'mfrdc-safety-118': 'safety',
   'mffit-elbow-12': 'elbow',
   'mffit-elbow-34': 'elbow',
-  'mffit-elbow-1': 'elbow'
+  'mffit-elbow-1': 'elbow',
+  // mn1: the bushings and the fittings that draw the generated nipple, coupling, reducer and plug
+  'mffit-nipple-12-134': 'nipple',
+  'mffit-nipple-34-126': 'nipple',
+  'mffit-nipple-1-115': 'nipple',
+  'mffit-coupling-12-95': 'coupling',
+  'mffit-coupling-34-90': 'coupling',
+  'mffit-coupling-1-72': 'coupling',
+  'mffit-adapter-99': 'reduce',
+  'mffit-adapter-100': 'reduce',
+  'mffit-adapter-119': 'reduce',
+  'mffit-adapter-114-105': 'reduce',
+  'mffit-cap-12-135': 'cap'
 };
 const VOL = {
   'mftnk-red-8': 8,
@@ -752,13 +883,14 @@ const VOL = {
   'mftnk-red-35': 35
 };
 for (const e of TABLE) {
-  if (AS[e.id]) e.meta = { ...(e.meta || {}), as: AS[e.id] };
+  if (AS[e.id]) e.meta = { ...(e.meta || {}), as: AS[e.id], ...(AS[e.id] === 'reduce' || AS[e.id] === 'cap' ? { fixed: true } : {}) };
   if (VOL[e.id]) e.meta = { ...(e.meta || {}), vol: VOL[e.id] };
 }
 
 /* ---------- measuring (--measure) ---------- */
 function measureEntry(e, inbox) {
   const M = require('./mfx-measure.js');
+  if (e.rec === 'ports') return {};
   const V = M.readV(path.join(inbox, e.src));
   const bb = M.bbox(V);
   const out = { bb: [bb.mn.map(r2), bb.mx.map(r2)] };
@@ -987,7 +1119,12 @@ function buildStand(e, m) {
   return {
     axes: ['x', 'y', 'z'],
     origin: p,
-    meta: { kind: e.kind, tp, ...(e.meta || {}) },
+    meta: {
+      kind: e.kind,
+      ...(e.endLen ? { len: r2(m.bb[1][m.ax] - m.ring.pos) } : {}),
+      tp,
+      ...(e.meta || {})
+    },
     ports: [
       {
         id: 'a',
@@ -1042,6 +1179,15 @@ function buildValtec(e) {
       { id: 'b', s: '', d: 16, p: [54, 20, 0], dir: [1, 0, 0], n: 'Выход, ½″ вн. резьба' }
     ]
   };
+}
+/** A part whose ports are written in the table (measured by hand on the rings of the file, see docs/MODELS.md): the origin and the ports are as in the entry. */
+function buildPorts(e) {
+  const tp = {};
+  const ports = e.ports.map(q => {
+    if (q.thr) tp[q.id] = q.thr;
+    return { id: q.id, s: q.s, d: q.d, p: q.p, dir: q.dir, n: q.n };
+  });
+  return { axes: ['x', 'y', 'z'], origin: e.origin, meta: { ...(e.meta || {}), tp }, ports };
 }
 /** The hydraulic collector: the two bars (the upper — supply) with the openings of the separator on the left, the ends on the right and 3 + 3 outlets down; the numbers are measured by the rings of the file. */
 function buildHydro() {
@@ -1102,6 +1248,7 @@ function json(e, dir, m) {
     stand: buildStand,
     comb: buildComb,
     manual: buildHydro,
+    ports: buildPorts,
     two: buildTwo,
     valtec: buildValtec
   }[e.rec](e, m);
@@ -1114,7 +1261,7 @@ function json(e, dir, m) {
     art: e.art,
     name: nm(e.name),
     default: false,
-    source: `owner's archive: ${e.src.replace(/^(sel|sp)\//, '')}, mm, Z up (tools/gen-mfx.js)`,
+    source: `owner's archive: ${(e.crop ? e.crop.scene : e.src).replace(/^(sel|sp)\//, '')}${e.crop ? ' (cut out of the scene)' : ''}, mm, Z up (tools/gen-mfx.js)`,
     units: 'mm',
     axes: b.axes,
     origin: b.origin,
@@ -1123,6 +1270,60 @@ function json(e, dir, m) {
     meta: { label: nm(e.label), card: e.card, var: nm(e.var), ...(e.websrc ? { src: e.websrc } : {}), ...b.meta },
     ports: b.ports
   };
+}
+
+/** The faces of an OBJ whose centre is inside the box [x0, x1, y0, y1, z0, z1] (a product cut out of a scene of the archive): { obj, mtl } text. */
+function cropObj(dir, box) {
+  const txt = fs.readFileSync(path.join(dir, 'model.obj'), 'utf8');
+  const V = [],
+    F = [];
+  let mat = '';
+  for (const l of txt.split('\n')) {
+    if (l.startsWith('v ')) V.push(l.split(/\s+/).slice(1, 4).map(Number));
+    else if (l.startsWith('usemtl')) mat = l.trim();
+    else if (l.startsWith('f ')) F.push({ mat, ix: l.split(/\s+/).slice(1).map(t => parseInt(t, 10) - 1) });
+  }
+  // the shells of the mesh (vertices closer than 0.02 mm are one vertex): a shell is kept when its whole box is inside the box (a pipe that crosses the box is not)
+  const key = new Map(),
+    W = V.map((v, i) => {
+      const k = v.map(x => Math.round(x / 0.02)).join(',');
+      if (!key.has(k)) key.set(k, i);
+      return key.get(k);
+    });
+  const par = V.map((_, i) => i);
+  const find = i => {
+    while (par[i] !== i) i = par[i] = par[par[i]];
+    return i;
+  };
+  for (const f of F) for (let j = 1; j < f.ix.length; j++) par[find(W[f.ix[j]])] = find(W[f.ix[0]]);
+  const bb = new Map();
+  for (const f of F)
+    for (const i of f.ix) {
+      const r = find(W[i]),
+        b = bb.get(r) || bb.set(r, [1e9, -1e9, 1e9, -1e9, 1e9, -1e9]).get(r);
+      for (let k = 0; k < 3; k++) {
+        b[2 * k] = Math.min(b[2 * k], V[i][k]);
+        b[2 * k + 1] = Math.max(b[2 * k + 1], V[i][k]);
+      }
+    }
+  const inside = b => b.every((v, k) => (k % 2 ? v <= box[k] + 0.5 : v >= box[k] - 0.5));
+  const keep = F.filter(f => inside(bb.get(find(W[f.ix[0]]))));
+  const used = [...new Set(keep.flatMap(f => f.ix))].sort((a, b) => a - b),
+    map = new Map(used.map((o, n) => [o, n + 1]));
+  const out = ['mtllib model.mtl'];
+  for (const i of used) out.push('v ' + V[i].map(v => v.toFixed(3)).join(' '));
+  let cm = '';
+  for (const f of keep) {
+    if (f.mat !== cm) out.push((cm = f.mat));
+    out.push('f ' + f.ix.map(i => map.get(i)).join(' '));
+  }
+  const names = new Set(keep.map(f => f.mat.replace(/^usemtl\s+/, '')));
+  const mtl = fs
+    .readFileSync(path.join(dir, 'model.mtl'), 'utf8')
+    .split(/^(?=newmtl )/m)
+    .filter(b => !b.startsWith('newmtl ') || names.has(b.split(/\s+/)[1]))
+    .join('');
+  return { obj: out.join('\n') + '\n', mtl };
 }
 
 const args = process.argv.slice(2);
@@ -1146,17 +1347,25 @@ let bad = 0;
 for (const e of TABLE) {
   const dir = path.join(ROOT, 'models', 'src', 'plumbing', e.type, e.id);
   if (pack && !check) {
-    const from = path.join(pack, e.src);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(
-      path.join(dir, 'model.obj.gz'),
-      zlib.gzipSync(fs.readFileSync(path.join(from, 'model.obj')), { level: 9 })
-    );
-    fs.writeFileSync(
-      path.join(dir, 'model.mtl'),
-      fs.readFileSync(path.join(from, 'model.mtl'), 'utf8').replace(/^map_Kd.*\r?\n/gm, '')
-    );
-    fs.copyFileSync(path.join(from, 'NAME.txt'), path.join(dir, 'NAME.txt'));
+    if (e.crop) {
+      // a product cut out of a scene: the faces inside the box (tools/gen-mfx.js, e.crop), the scene is in the archive
+      const c = cropObj(path.join(pack, e.crop.scene), e.crop.box);
+      fs.writeFileSync(path.join(dir, 'model.obj.gz'), zlib.gzipSync(Buffer.from(c.obj), { level: 9 }));
+      fs.writeFileSync(path.join(dir, 'model.mtl'), c.mtl.replace(/^map_Kd.*\r?\n/gm, ''));
+      fs.writeFileSync(path.join(dir, 'NAME.txt'), `${e.crop.scene.replace(/^sel\//, '')}: ${e.crop.note}; рамка в файле сцены (мм): ${e.crop.box.join(', ')}\n`);
+    } else {
+      const from = path.join(pack, e.src);
+      fs.writeFileSync(
+        path.join(dir, 'model.obj.gz'),
+        zlib.gzipSync(fs.readFileSync(path.join(from, 'model.obj')), { level: 9 })
+      );
+      fs.writeFileSync(
+        path.join(dir, 'model.mtl'),
+        fs.readFileSync(path.join(from, 'model.mtl'), 'utf8').replace(/^map_Kd.*\r?\n/gm, '')
+      );
+      fs.copyFileSync(path.join(from, 'NAME.txt'), path.join(dir, 'NAME.txt'));
+    }
   }
   const txt = JSON.stringify(json(e, dir, MS[e.id]), null, 2) + '\n';
   const f = path.join(dir, 'model.json');
