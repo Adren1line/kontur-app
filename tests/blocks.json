@@ -1661,5 +1661,23 @@
   "982-ew1-lugs-browser.test.js": [
     "electrical",
     "view3d"
+  ],
+  "983-ew2-fork-lug.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "984-ew2-fork-browser.test.js": [
+    "electrical",
+    "view3d"
+  ],
+  "990-track-models.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "991-track-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
   ]
 }

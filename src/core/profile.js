@@ -14,7 +14,8 @@ const SRC = {
   model: () => null,
   ready: () => false,
   put: () => {},
-  def: () => null
+  def: () => null,
+  list: () => []
 };
 /** Registers the source of the models (called by the library of models when it loads). */
 export function profileSource(o) {
@@ -28,9 +29,22 @@ export function profileId(brand = 'TECE') {
 export function angleId(brand = 'TECE') {
   return SRC.def('bracket', brand);
 }
+/**
+ * Record of the first model of a section and type whose `meta` matches: every key of `match` equals the value in the meta, or (when the
+ * meta value is an array) contains it. Models of one family are chosen by data this way (e.g. the track profile by `{ kind: 'track', mount,
+ * systems: kind }`), the generator holds no ids. null when there is none.
+ */
+export function profileFind(section, type, match) {
+  const eq = (v, w) => (Array.isArray(v) ? v.includes(w) : v === w);
+  return SRC.list(section, type).find(r => Object.entries(match).every(([k, w]) => r.meta && eq(r.meta[k], w))) || null;
+}
 /** Database record of a profile or fitting model (article, name, section size, inertia …) or null. */
 export function profileInfo(id) {
   return (id && SRC.info(id)) || null;
+}
+/** Starts the load of the geometry of a model (once) and tells whether it is ready: the generator that waits for a model asks with this. */
+export function profileLoad(id) {
+  return !!id && !!SRC.model(id);
 }
 /** True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started). */
 export function profileReady(id) {
@@ -61,7 +75,9 @@ export function profileProps(id) {
  * (the caller draws the procedural stand-in and the load is started) — true when the profile is built.
  * opt.tag — name of the part instead of the one in the model (the parts list, e.g. «Стойки ПС 75/50»); opt.widen — mm added to the
  * width of the section across (x): the two halves of the section move apart by half of it each, the shape of the edges (flanges,
- * grooves) stays — the same profile family at another web width (ПС 50 → 75 / 100, ПН 50/40 → 75/40).
+ * grooves) stays — the same profile family at another web width (ПС 50 → 75 / 100, ПН 50/40 → 75/40). opt.col — colour instead of the
+ * one of the model (a white track); opt.open0 / opt.open1 — no cap at the start / end of the bar (a joint with the next bar: the
+ * channel goes on). map may shift the ends along the run by the section coordinate (a mitre joint): it is called with s0 and s1 only.
  */
 export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
   const m = id && SRC.model(id);
@@ -81,7 +97,8 @@ export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
     (eu[2] * ev[0] - eu[0] * ev[2]) * es[1] +
     (eu[0] * ev[1] - eu[1] * ev[0]) * es[2];
   const flip = trip < 0 !== s1 < s0; // a mirrored map or a reversed run turns the faces inside out
-  const T = (a, b, c) => (flip ? mb.tri3(ch.col, a, c, b, ch.op) : mb.tri3(ch.col, a, b, c, ch.op));
+  const col = opt.col || ch.col;
+  const T = (a, b, c) => (flip ? mb.tri3(col, a, c, b, ch.op) : mb.tri3(col, a, b, c, ch.op));
   const wd = (+opt.widen || 0) / 2;
   const uv = i => {
     const a = ch.v[i * 3 + iu];
@@ -110,11 +127,11 @@ export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
     const n0 = p.map(q => map(s0, q[0], q[1])),
       n1 = p.map(q => map(s1, q[0], q[1]));
     if (sgn > 0) {
-      T(n0[0], n0[2], n0[1]);
-      T(n1[0], n1[1], n1[2]);
+      if (!opt.open0) T(n0[0], n0[2], n0[1]);
+      if (!opt.open1) T(n1[0], n1[1], n1[2]);
     } else {
-      T(n0[0], n0[1], n0[2]);
-      T(n1[0], n1[2], n1[1]);
+      if (!opt.open0) T(n0[0], n0[1], n0[2]);
+      if (!opt.open1) T(n1[0], n1[2], n1[1]);
     }
   }
   mb.smooth(false);

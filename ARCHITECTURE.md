@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.152 — вилочные наконечники на шинах, встраиваемый магнитный трек из модели
+
+`electrical/wire-lugs.js`: `forkContour`, `FORK_OVERLAP`, `BUS_PITCH`, `busLugLayer`; `extrudeLoops` (`core/mesh.js`) принимает разомкнутый контур без отверстия (`earClip`). `core/profile.js`: `profileFind`, `profileLoad`, `opt.col`, `opt.open0/open1`; `electrical/tracks.js`: `trackModelId`, `trackProfilePut` (запись профиля ищется по `meta { kind: 'track', mount, systems }`).
+
 ## v59.151 — провода щита входят в клеммы моделей, наконечники проводов
 
 `tools/din-terminals.js` — окна клемм по карте глубин грани (порты `s: "terminal"` с `size`, `depth`, `pole`; семена `terminalSeeds` в `model.json`); `dinTerminals` в `electrical/din-modules.js`, ввод провода — `termEnds3D`, `wires3D` в `panel-wiring.js`; `electrical/wire-lugs.js` — выбор и графика наконечников, `lugsSpec` (флаг `LUGS.spec`, по умолчанию выключен); `extrudeLoops` в `core/mesh.js` — пластина по замкнутому контуру с отверстиями.

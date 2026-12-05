@@ -147,13 +147,39 @@ export function extrude(mb, map, sec, s0, s1, col, caps = true, op) {
     mb.tri3(col, map(s1, cx, cy), map(s1, a[0], a[1]), map(s1, b[0], b[1]), op);
   }
 }
+/** Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping. */
+function earClip(poly) {
+  const idx = poly.map((_, i) => i),
+    out = [];
+  const cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const inside = (p, a, b, c) => cr(a, b, p) >= -1e-9 && cr(b, c, p) >= -1e-9 && cr(c, a, p) >= -1e-9;
+  let guard = idx.length * idx.length;
+  while (idx.length > 3 && guard-- > 0) {
+    let cut = false;
+    for (let m = 0; m < idx.length; m++) {
+      const i = idx[(m + idx.length - 1) % idx.length],
+        j = idx[m],
+        k = idx[(m + 1) % idx.length];
+      if (cr(poly[i], poly[j], poly[k]) <= 1e-12) continue;
+      if (idx.some(q => q !== i && q !== j && q !== k && inside(poly[q], poly[i], poly[j], poly[k]))) continue;
+      out.push([i, j, k]);
+      idx.splice(m, 1);
+      cut = true;
+      break;
+    }
+    if (!cut) break;
+  }
+  if (idx.length === 3) out.push([idx[0], idx[1], idx[2]]);
+  return out;
+}
 /**
  * A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and
  * the hole are closed polygons [[x, y], …] that go round the centre c (star-shaped about it: the angle grows along the loop) and
  * lie one inside the other. map(s, x, y) gives the 3D point. The faces look outwards whatever the handedness of map: the two caps
  * are flat (the strip between the outline and the hole is cut by the angle round c), the walls — the outer one and the one of the
  * hole (its normals point into the hole) — are smooth round the loop and sharp at the edges to the caps. Without hole the cap is
- * a fan from c.
+ * a fan from c. With c = null (and no hole) the outline is any simple closed polygon (a fork lug: its slot is open): the caps are
+ * cut by ear clipping.
  */
 export function extrudeLoops(mb, map, outer, hole, c, s0, s1, col, op) {
   const ccw = L => {
@@ -174,8 +200,8 @@ export function extrudeLoops(mb, map, outer, hole, c, s0, s1, col, op) {
     for (let i = 1; i < L.length; i++) if (ang(L[i]) < ang(L[k])) k = i;
     return L.slice(k).concat(L.slice(0, k));
   };
-  const O = start(ccw(outer)),
-    Hl = hole && hole.length ? start(ccw(hole)) : null;
+  const O = c ? start(ccw(outer)) : ccw(outer),
+    Hl = c && hole && hole.length ? start(ccw(hole)) : null;
   // handedness of map: +1 when (x, y, s) is a right-handed system
   const o0 = map(0, 0, 0),
     px = map(0, 1, 0),
@@ -205,6 +231,10 @@ export function extrudeLoops(mb, map, outer, hole, c, s0, s1, col, op) {
   mb.smooth(false);
   const cap = (s, up) => {
     const F = (p, q, r) => (up ? T(col, p, q, r) : T(col, p, r, q));
+    if (!c) {
+      for (const [i, j, k] of earClip(O)) F(P(O, i, s), P(O, j, s), P(O, k, s));
+      return;
+    }
     if (!Hl) {
       for (let i = 0; i < O.length; i++) F(map(s, c[0], c[1]), P(O, i, s), P(O, i + 1, s));
       return;

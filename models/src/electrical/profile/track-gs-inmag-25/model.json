@@ -1,0 +1,33 @@
+{
+  "id": "track-gs-inmag-25",
+  "section": "electrical",
+  "type": "profile",
+  "brand": "уточнить",
+  "series": "GS-inMAG-25 Ver 2",
+  "art": "уточнить",
+  "name": "Трек магнитный встраиваемый GS-inMAG-25",
+  "source": "model «Track_GS-inMAG-25-Ver_2» (owner archive, mm): the flat cross-section of the body (material mat0, at Z=0; the copper bars and contacts are not taken) of the 3000 mm stick of the file, bar along Z, the open side at Y=0; only the cross-section is taken (docs/MODELS.md, card «Профиль-сечение», «Трек»)",
+  "units": "mm",
+  "axes": ["x", "y", "z"],
+  "origin": [13.15, 0, 0],
+  "materials": {
+    "mat0": { "tag": "Шинопровод встроенный (рамка)" }
+  },
+  "parts": [
+    {
+      "id": "section",
+      "col": "#3a3a3a",
+      "tag": "Шинопровод встроенный (рамка)",
+      "select": { "mat": ["mat0"] },
+      "profile": { "axis": "z" }
+    }
+  ],
+  "meta": {
+    "kind": "track",
+    "mount": "recessed",
+    "systems": ["mag48"],
+    "bar": 3000,
+    "note": "Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: bound to the magnetic 48 V system of the program."
+  },
+  "ports": []
+}

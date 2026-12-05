@@ -84,7 +84,7 @@ Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes
 | `sanPipe` | 71 | э | polyline pipe with real bends (quadratic arcs at corners) (plumbing 4) |
 | `sanShade` | 76 | э | (electrical 1, plumbing 1) |
 
-### src/core/mesh.js (775 строк)
+### src/core/mesh.js (805 строк)
 
 MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK)
 
@@ -97,31 +97,34 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `ringBand` | 68 | э | A thin ring on a round pipe (a bead, a tape): a surface of revolution about the axis through c along the unit vector u with the profile pro… (hvac 1) |
 | `helixRidge` | 97 | э | A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit u), one turn per pitch, n… (hvac 1) |
 | `extrude` | 128 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
-| `extrudeLoops` | 158 | в | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
-| `mitreRing` | 236 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
-| `flexRoundR` | 271 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
-| `roundPath` | 274 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
-| `MB` | 346 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
+| `earClip` | 151 | — | Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping |
+| `extrudeLoops` | 184 | в | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
+| `mitreRing` | 266 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
+| `flexRoundR` | 301 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
+| `roundPath` | 304 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
+| `MB` | 376 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
 
-### src/core/profile.js (215 строк)
+### src/core/profile.js (232 строк)
 
 Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `profileSource` | 20 | э | Registers the source of the models (called by the library of models when it loads) (catalog 1) |
-| `profileId` | 24 | э | Id of the default profile model of a brand (e.g. 'tece-9000000') or null (plumbing 3, building 1) |
-| `angleId` | 28 | э | Id of the default connecting angle model of a brand (e.g. 'tece-9010002') or null (plumbing 3, building 1) |
-| `profileInfo` | 32 | э | Database record of a profile or fitting model (article, name, section size, inertia …) or null (plumbing 2) |
-| `profileReady` | 36 | э | True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started) (building 2, plumbing 2) |
-| `profileProps` | 44 | э | Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and along v, an equivalen… (building 1) |
-| `profileExtrude` | 66 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (building 2, plumbing 2, furniture 1) |
-| `angleSeat` | 130 | — | Seat of the connecting angle in the model's own axes, from the ports of the model: { c: [x, y, z] } — the point where the face of the profi… |
-| `profileAngle` | 142 | э | Puts the connecting angle into a joint: P — the point where the face of the profile A meets the face of the profile B, ey — the unit vector… (plumbing 2, building 1) |
-| `modelPlace` | 157 | э | Puts a whole model (all its parts) of the library into a mesh builder: map(x, y, z) places a point of the model (axes of the model after it… (building 1) |
-| `profileBars` | 164 | — | Cutting plan: the pieces (mm) go into stock bars of the given length (first fit decreasing, 3 mm per cut); pieces longer than a bar are spl… |
-| `profileSpecRows` | 186 | э | Specification rows of the profile parts of one element: [[key, name, q, unit, extra]] — metres of the profile, the stock bars (the quantity… (plumbing 2, building 1) |
-| `profileRowPut` | 205 | э | Puts one row of profileSpecRows (or an ordinary [key, name, q, unit] row) through put(section, key, {name, u}, f); the rows with pieces acc… (building 1, plumbing 1) |
+| `profileSource` | 21 | э | Registers the source of the models (called by the library of models when it loads) (catalog 1) |
+| `profileId` | 25 | э | Id of the default profile model of a brand (e.g. 'tece-9000000') or null (plumbing 3, building 1) |
+| `angleId` | 29 | э | Id of the default connecting angle model of a brand (e.g. 'tece-9010002') or null (plumbing 3, building 1) |
+| `profileFind` | 37 | э | Record of the first model of a section and type whose `meta` matches: every key of `match` equals the value in the meta, or (when the meta… (electrical 1) |
+| `profileInfo` | 42 | э | Database record of a profile or fitting model (article, name, section size, inertia …) or null (plumbing 2, electrical 1) |
+| `profileLoad` | 46 | э | Starts the load of the geometry of a model (once) and tells whether it is ready: the generator that waits for a model asks with this (electrical 1) |
+| `profileReady` | 50 | э | True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started) (building 2, plumbing 2, electrical 1) |
+| `profileProps` | 58 | э | Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and along v, an equivalen… (building 1) |
+| `profileExtrude` | 82 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (building 2, plumbing 2, electrical 1, furniture 1) |
+| `angleSeat` | 147 | — | Seat of the connecting angle in the model's own axes, from the ports of the model: { c: [x, y, z] } — the point where the face of the profi… |
+| `profileAngle` | 159 | э | Puts the connecting angle into a joint: P — the point where the face of the profile A meets the face of the profile B, ey — the unit vector… (plumbing 2, building 1) |
+| `modelPlace` | 174 | э | Puts a whole model (all its parts) of the library into a mesh builder: map(x, y, z) places a point of the model (axes of the model after it… (building 1) |
+| `profileBars` | 181 | — | Cutting plan: the pieces (mm) go into stock bars of the given length (first fit decreasing, 3 mm per cut); pieces longer than a bar are spl… |
+| `profileSpecRows` | 203 | э | Specification rows of the profile parts of one element: [[key, name, q, unit, extra]] — metres of the profile, the stock bars (the quantity… (plumbing 2, building 1) |
+| `profileRowPut` | 222 | э | Puts one row of profileSpecRows (or an ordinary [key, name, q, unit] row) through put(section, key, {name, u}, f); the rows with pieces acc… (building 1, plumbing 1) |
 
 ### src/core/sanity.js (91 строк)
 

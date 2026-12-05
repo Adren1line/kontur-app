@@ -18,7 +18,7 @@ import { brkA, cableMm, groupOf } from '../routing/index.js';
 import { esc } from '../uikit/index.js';
 import { dinTerminals, modPoles } from './din-modules.js';
 import { MODL, panelLayout } from './panel.js';
-import { ferrule3D, lugKindOf, lugOf, ringLug3D } from './wire-lugs.js';
+import { BUS_LAYER, BUS_PITCH, busLugKinds, busLugLayer, ferrule3D, lugKindOf, lugOf, ringLug3D } from './wire-lugs.js';
 
 const PWCOL = { L: '#7a4a24', N: '#2b62c4', PE: '#b4c430', X: '#1e1f22' };
 export const PWNAME = {
@@ -41,7 +41,7 @@ function panelTerms(L = panelLayout()) {
         w = it.w * PW_MODW;
       if (m.k === 'nbus' || m.k === 'pebus') {
         let k = 0;
-        for (let x = X + 5; x < X + w - 2; x += 7)
+        for (let x = X + 5; x < X + w - 2; x += BUS_PITCH)
           T.set(`${m.id}|${k++}|bus`, { x, y: R.y, g: k % 2 ? -1 : 1, row: ri, bus: m.k, m });
         continue;
       }
@@ -249,14 +249,44 @@ function termEnds3D(L = panelLayout()) {
   }
   return out;
 }
+/**
+ * The screw lugs of the bus bars: key of the screw → { kind: 'ring'|'fork', k (the number of the screw along the bar), row }. The
+ * section of the lug is the largest of the wires on the screw; the kind is chosen along the bar (busLugKinds: a ring that overlaps
+ * its neighbour by FORK_OVERLAP of the width or more becomes a fork).
+ */
+function busLugPlan(L, T, W) {
+  const sec = new Map();
+  for (const w of W) {
+    const mm = wireSection(w, T);
+    for (const e of [w.a, w.b])
+      if (typeof e === 'string' && T.get(e) && T.get(e).bus) sec.set(e, Math.max(sec.get(e) || 0, mm));
+  }
+  const bars = new Map();
+  for (const [key, mm] of sec) {
+    const [id, k] = key.split('|');
+    if (!bars.has(id)) bars.set(id, []);
+    bars.get(id)[+k] = { key, row: lugOf('ring', mm).row };
+  }
+  const plan = new Map();
+  for (const list of bars.values()) {
+    const kinds = busLugKinds(Array.from(list, q => (q && q.row) || null));
+    list.forEach((q, k) => q && plan.set(q.key, { kind: kinds[k] || 'ring', k, row: q.row }));
+  }
+  return plan;
+}
 /** Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw. */
 export function panelLugs(L = panelLayout()) {
   const T = panelTerms(L),
-    res = [];
-  panelWires(L).forEach(w => {
+    W = panelWires(L),
+    res = [],
+    plan = busLugPlan(L, T, W);
+  W.forEach(w => {
     const mm = wireSection(w, T);
     for (const e of [w.a, w.b])
-      if (typeof e === 'string' && T.get(e)) res.push({ ...lugOf(lugKindOf(T.get(e)), mm), key: e });
+      if (typeof e === 'string' && T.get(e)) {
+        const pk = plan.get(e);
+        res.push({ ...lugOf(pk ? pk.kind : lugKindOf(T.get(e)), mm), key: e });
+      }
   });
   return res;
 }
@@ -269,7 +299,9 @@ export function wires3D(mb, L, z0, yM, yB) {
     E = termEnds3D(L);
   const used = new Map();
   const lugs = [];
-  panelWires(L).forEach((w, i) => {
+  const W_ = panelWires(L),
+    plan = busLugPlan(L, T, W_);
+  W_.forEach((w, i) => {
     const P = wireRoute2D(L, w, i);
     if (!P) return;
     const c = PWCOL[w.c] || PWCOL.X;
@@ -291,16 +323,17 @@ export function wires3D(mb, L, z0, yM, yB) {
     const fix = (k, t, key, k2) => {
       if (!t) return;
       const e = E.get(key);
-      const lug = lugOf(lugKindOf(t), mm);
+      const pk = plan.get(key);
+      const lug = lugOf(pk ? pk.kind : lugKindOf(t), mm);
       let q;
       if (t.bus) {
         // the ring lies on the bar (the plane of the front face of the bar yM + 22), the neighbour screws take the next layer
         const n = used.get(key) || 0;
         used.set(key, n + 1);
-        const lay = ((+key.split('|')[1] || 0) % 2) * 0.9 + n * 0.9;
+        const lay = busLugLayer(+key.split('|')[1] || 0) + n * BUS_LAYER;
         const c0 = [e.x, yM + 22 - 0.4 - lay, z0 + e.z];
         const up = -t.g > 0 ? 1 : -1;
-        if (lug.row) lugs.push({ f: false, c0, up, row: lug.row });
+        if (lug.row) lugs.push({ f: false, c0, up, row: lug.row, fork: lug.kind === 'fork' });
         q = [c0[0], c0[1], c0[2] + up * (lug.row ? lug.row.L - lug.row.B / 2 : 12)];
         pts[k] = q;
         pts.splice(k2, 0, [q[0], q[1], q[2] + up * 10]);
@@ -341,7 +374,7 @@ export function wires3D(mb, L, z0, yM, yB) {
   mb.lod('n');
   for (const l of lugs) {
     if (l.f) ferrule3D(mb, l.tip, l.up, l.row);
-    else ringLug3D(mb, l.c0, l.up, l.row);
+    else ringLug3D(mb, l.c0, l.up, l.row, l.fork);
   }
   mb.lod('');
 }

@@ -82,7 +82,7 @@
     const L = panelLayout();
     const lugs = panelLugs(L);
     const fer = lugs.filter(l => l.kind === 'ferrule'),
-      ring = lugs.filter(l => l.kind === 'ring');
+      ring = lugs.filter(l => l.kind === 'ring' || l.kind === 'fork'); // ew2: neighbouring rings that overlap on the bar become forks (test 983)
     ok(fer.length > 0 && ring.length > 0, 'both kinds: ' + fer.length + ' / ' + ring.length);
     ok(ring.every(l => /\|bus$/.test(l.key)) && fer.every(l => /\|[tb]$/.test(l.key)), 'rings on the buses only');
     ok(fer.some(l => l.row.mm2 === 1.5) && fer.some(l => l.row.mm2 === 2.5), 'the section by the group cable: 1,5 and 2,5');
@@ -93,7 +93,7 @@
     LUGS.spec = true;
     const R = rows();
     ok(R.some(r => /Наконечник втулочный изолированный 2,5 мм²/.test(r.name) && r.u === 'шт'), 'ferrule row: ' + R.map(r => r.name).join(' | '));
-    ok(R.some(r => /Наконечник кольцевой изолированный 2,5–6 мм², под винт M5 \(KYK-506\)/.test(r.name) || /Наконечник кольцевой изолированный/.test(r.name)), 'ring row');
+    ok(R.some(r => /Наконечник кольцевой изолированный 2,5–6 мм², под винт M5 \(KYK-506\)/.test(r.name) || /Наконечник (кольцевой|вилочный) изолированный/.test(r.name)), 'screw lug row');
     ok(R.reduce((a, r) => a + r.q, 0) === lugs.length, 'the count = the number of the wire ends at terminals: ' + lugs.length);
     LUGS.spec = false;
     ok(rows().length === 0, 'switched off by the flag');

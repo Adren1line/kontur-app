@@ -264,7 +264,7 @@ Light fittings: kinds, parameters, 3D models, light settings panel
 | `lightMesh` | 126 | э | (view3d 1) |
 | `devCfgPanel` | 767 | э | light options panel (shell 1) |
 
-### src/blocks/electrical/panel-wiring.js (347 строк)
+### src/blocks/electrical/panel-wiring.js (380 строк)
 
 Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h…
 
@@ -281,8 +281,9 @@ Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and 
 | `modSection` | 213 | — | Section of the wire at a module, mm²: the cable of its groups, else by the rating (PW_IDOP); 0 — unknown (a bus bar, a terminal block) |
 | `wireSection` | 221 | — | Section of a wire, mm²: the larger of the two ends; 2.5 (assumption) when neither end tells |
 | `termEnds3D` | 232 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
-| `panelLugs` | 253 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw |
-| `wires3D` | 264 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
+| `busLugPlan` | 257 | — | The screw lugs of the bus bars: key of the screw → { kind: 'ring'\|'fork', k (the number of the screw along the bar), row } |
+| `panelLugs` | 278 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw |
+| `wires3D` | 294 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
 
 ### src/blocks/electrical/panel.js (1001 строк)
 
@@ -491,28 +492,30 @@ Specification sections of the electrical block: the «Электрика» table
 | `specSection('electrical-fittings')` | 98 | — | the table is filled by the device types (devices-3d.js) |
 | `specSection('panel')` | 99 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
 
-### src/blocks/electrical/tracks.js (947 строк)
+### src/blocks/electrical/tracks.js (1028 строк)
 
 Track lighting: track geometry, stock cutting, connectors, drivers, track modules
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TRK` | 23 | в | трековое освещение: встроенный / накладной / подвесной шинопровод, магнитный 48 В или однофазный 230 В |
-| `TMK` | 44 | э | (samples 2) |
-| `trackPath` | 53 | в |  |
-| `trackAt` | 64 | — |  |
-| `trackZ` | 76 | в |  |
-| `trackMods` | 84 | в |  |
-| `trackCut` | 88 | — | cutting: whole sticks first, remainders packed best-fit into 2 м / 3 м (and 1 м if allowed) |
-| `trackChecks` | 167 | в |  |
-| `XT.track` | 218 | — |  |
-| `mkTrack` | 458 | — |  |
-| `tmodPos` | 505 | в | track modules |
-| `XT.tmod` | 510 | — |  |
-| `mkTMod` | 779 | — |  |
-| `buildTrack3` | 838 | — | 3D model of a track: profile segments, corner/straight connectors and end caps strictly within the profile section |
-| `defineTools: track` | 935 | — | Трековое освещение |
-| `defineTools: tmod` | 941 | — | Модуль трека |
+| `TRK` | 24 | в | трековое освещение: встроенный / накладной / подвесной шинопровод, магнитный 48 В или однофазный 230 В |
+| `TMK` | 45 | э | (samples 2) |
+| `trackPath` | 54 | в |  |
+| `trackAt` | 65 | — |  |
+| `trackZ` | 77 | в |  |
+| `trackMods` | 85 | в |  |
+| `trackCut` | 89 | — | cutting: whole sticks first, remainders packed best-fit into 2 м / 3 м (and 1 м if allowed) |
+| `trackChecks` | 168 | в |  |
+| `XT.track` | 219 | — |  |
+| `mkTrack` | 459 | — |  |
+| `tmodPos` | 506 | в | track modules |
+| `XT.tmod` | 511 | — |  |
+| `mkTMod` | 780 | — |  |
+| `trackModelId` | 843 | — | Id of the profile model of a track from the library, or null when the version of the track (system, mount) has no model and is drawn by the… |
+| `trackProfilePut` | 855 | — | Draws the track from the section of its model (profileExtrude along every stick of the cutting plan) |
+| `buildTrack3` | 908 | — | 3D model of a track: profile segments, corner/straight connectors and end caps strictly within the profile section |
+| `defineTools: track` | 1016 | — | Трековое освещение |
+| `defineTools: tmod` | 1022 | — | Модуль трека |
 
 ### src/blocks/electrical/wire-colors.js (212 строк)
 

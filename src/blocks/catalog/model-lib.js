@@ -159,5 +159,6 @@ profileSource({
   model: libModel,
   ready: libModelReady,
   put: libModelPut,
-  def: (type, brand) => (libModelDefault('plumbing', type, brand) || {}).id || null
+  def: (type, brand) => (libModelDefault('plumbing', type, brand) || {}).id || null,
+  list: libModelsOf
 });

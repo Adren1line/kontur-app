@@ -35779,6 +35779,40 @@ export const LIBMODELS = [
     ports: []
   },
   {
+    id: 'track-gs-inmag-25',
+    section: 'electrical',
+    type: 'profile',
+    brand: 'уточнить',
+    series: 'GS-inMAG-25 Ver 2',
+    art: 'уточнить',
+    name: 'Трек магнитный встраиваемый GS-inMAG-25',
+    def: false,
+    file: 'track-gs-inmag-25.kmb',
+    bbox: [-36.15, 0, 0, 36.15, 46.9, 0],
+    tris: 94,
+    parts: ['section'],
+    profile: {
+      part: 'section',
+      axis: 'z',
+      len: 0,
+      w: 72.3,
+      h: 46.9,
+      cu: 0,
+      cv: 26.21,
+      A: 311.9,
+      Iu: 62311.35,
+      Iv: 75818.79
+    },
+    meta: {
+      kind: 'track',
+      mount: 'recessed',
+      systems: ['mag48'],
+      bar: 3000,
+      note: 'Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: bound to the magnetic 48 V system of the program.'
+    },
+    ports: []
+  },
+  {
     id: 'tramontina-94754221',
     section: 'furniture',
     type: 'kitchob',

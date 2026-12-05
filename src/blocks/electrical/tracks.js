@@ -9,6 +9,7 @@ import { P, add, clamp, dist, dot, mul, nrm, segPt, sub } from '../../core/geom.
 import { addEnt } from '../../core/history.js';
 import { sanLoft, seRing } from '../../core/loft.js';
 import { MB } from '../../core/mesh.js';
+import { profileExtrude, profileFind, profileInfo, profileLoad, profileReady } from '../../core/profile.js';
 import { XT } from '../../core/xt.js';
 import { byId, offsetPolyline } from '../building/index.js';
 import { defineTools } from '../commands/index.js';
@@ -288,7 +289,7 @@ XT.track = {
     }
     ctx.restore();
   },
-  k3: e => [trackZ(e), ceilKindAt(e.pts[0]) ? ceilKindAt(e.pts[0]).kind : 0],
+  k3: e => [trackZ(e), ceilKindAt(e.pts[0]) ? ceilKindAt(e.pts[0]).kind : 0, profileReady(trackModelId(e))],
   build3: e => buildTrack3(e),
   group: e => `Трек ${(TRK[e.kind] || TRK.mag48).n}, ${TRM[e.mount]}`,
   panel(e) {
@@ -833,6 +834,75 @@ function mkTMod() {
     }
   };
 }
+/* ---------- трек из модели производителя ---------- */
+/**
+ * Id of the profile model of a track from the library, or null when the version of the track (system, mount) has no model and is drawn
+ * by the program. The record is chosen by data (docs/MODELS.md, card «Трек»): section electrical, type profile, meta { kind: 'track',
+ * mount, systems } — a model of the surface or suspended track is added by data alone.
+ */
+function trackModelId(e) {
+  const r = profileFind('electrical', 'profile', { kind: 'track', mount: e.mount, systems: e.kind });
+  return r ? r.id : null;
+}
+/**
+ * Draws the track from the section of its model (profileExtrude along every stick of the cutting plan). Corners (any turn up to 150°) and
+ * the joints of the sticks are mitred, so the channel goes on without gaps and overlaps; the section closes the open ends (the cap at the
+ * power input and at the far end). Returns false while the model is not loaded (the caller draws the stand-in by the size).
+ * The recessed profile stands with its open side flush with the underside of the ceiling z; a surface or suspended one hangs with its closed side at z.
+ * @param {object} mb mesh builder; @param {object} e track; @param {string} id model id; @param {number} z underside of the ceiling (or of the hanger)
+ * @param {object} T trackPath(e); @param {object} C_ trackCut(e); @param {boolean} closed the route is a ring
+ */
+function trackProfilePut(mb, e, id, z, T, C_, closed) {
+  if (!profileLoad(id)) return false;
+  const n = T.segs.length;
+  const zb = e.mount === 'recessed' ? z : z - profileInfo(id).profile.h;
+  const turn = (a, b) => {
+    const t = Math.atan2(a.x * b.y - a.y * b.x, dot(a, b));
+    return Math.abs(t) > 150 * D2R ? 0 : Math.tan(t / 2);
+  };
+  const dir = s => nrm(sub(s.b, s.a));
+  const kA = i =>
+    i > 0 ? turn(dir(T.segs[i - 1]), dir(T.segs[i])) : closed && n > 1 ? turn(dir(T.segs[n - 1]), dir(T.segs[0])) : 0;
+  const kB = i =>
+    i < n - 1
+      ? turn(dir(T.segs[i]), dir(T.segs[i + 1]))
+      : closed && n > 1
+        ? turn(dir(T.segs[n - 1]), dir(T.segs[0]))
+        : 0;
+  const opt = { col: e.col === 'white' ? '#f4f8f4' : undefined, tag: 'Шинопровод встроенный (рамка)' };
+  T.segs.forEach((sg, i) => {
+    const u = dir(sg),
+      nx = -u.y,
+      ny = u.x;
+    const edges = [0];
+    let acc = 0;
+    for (const L of C_.segPieces[i]) edges.push((acc += L));
+    edges[edges.length - 1] = sg.L;
+    for (let k = 0; k + 1 < edges.length; k++) {
+      const s0 = edges[k],
+        s1 = edges[k + 1];
+      if (s1 - s0 < 0.3) continue;
+      const k0 = k === 0 ? kA(i) : 0,
+        k1 = k + 2 === edges.length ? kB(i) : 0;
+      profileExtrude(
+        mb,
+        id,
+        (s, q, v) => {
+          const ss = s === s0 ? s + k0 * q : s === s1 ? s - k1 * q : s;
+          return [sg.a.x + u.x * ss + nx * q, sg.a.y + u.y * ss + ny * q, zb + v];
+        },
+        s0,
+        s1,
+        {
+          ...opt,
+          open0: k > 0 || !!k0 || (closed && n > 1 && i === 0),
+          open1: k + 2 < edges.length || !!k1 || (closed && n > 1 && i === n - 1)
+        }
+      );
+    }
+  });
+  return true;
+}
 /* ---------- трек: угловые/прямые соединители и заглушки строго в габарите профиля ---------- */
 /** 3D model of a track: profile segments, corner/straight connectors and end caps strictly within the profile section. */
 function buildTrack3(e) {
@@ -851,6 +921,7 @@ function buildTrack3(e) {
     jCol = e.col === 'white' ? '#c9cdd2' : '#4a5057';
   const rec = e.mount === 'recessed';
   const FL = rec ? W_ + 12 : W_; // recessed: flange width = outer limit
+  const mid = trackModelId(e);
   const sec = (a, b, c1, tag, alsoBus) => {
     if (dist(a, b) < 0.3) return;
     if (rec) {
@@ -874,37 +945,45 @@ function buildTrack3(e) {
     return Math.acos(clamp(dot(a, b), -1, 1)) / D2R;
   };
   const half = FL / 2;
-  T.segs.forEach((s, i) => {
-    const u = nrm(sub(s.b, s.a));
-    const angA = ang(i),
-      angB = ang(i + 1);
-    // trim at corners (90° → квадрат угла W×W), at open ends → место под заглушку
-    const tA = i === 0 ? (closed ? 0 : CAP) : Math.abs(angA - 90) < 2 ? half : 0,
-      tB = i === n - 1 ? (closed ? 0 : CAP) : Math.abs(angB - 90) < 2 ? half : 0;
-    const a = add(s.a, mul(u, tA)),
-      b = sub(s.b, mul(u, tB));
-    // joints between sticks inside the segment
-    const cuts = [];
-    let acc = 0;
-    for (const L of C_.segPieces[i].slice(0, -1)) {
-      acc += L;
-      cuts.push(acc);
-    }
-    let prev = a;
-    const J = 1.6;
-    for (const c of cuts) {
-      const q = add(s.a, mul(u, c));
-      const q0 = sub(q, mul(u, J / 2)),
-        q1 = add(q, mul(u, J / 2));
-      sec(prev, q0, col, null, true);
-      sec(q0, q1, jCol, 'Соединитель прямой (внутренний)');
-      prev = q1;
-    }
-    sec(prev, b, col, null, true);
-    if (i === 0 && !closed) sec(s.a, a, '#3a3f45', 'Ввод питания (торцевой)');
-    if (i === n - 1 && !closed) sec(b, s.b, capCol, 'Заглушка торцевая');
-  });
-  for (let i = 1; i < e.pts.length - 1; i++) {
+  const placed = mid && trackProfilePut(mb, e, mid, z, T, C_, closed);
+  if (mid && !placed) {
+    // the model is loading: a plain box of the size of the program, nothing else
+    mb.tag('Шинопровод (заглушка по габариту)');
+    for (const s of T.segs)
+      mb.obox([s.a.x, s.a.y, z + (rec ? H_ / 2 : -H_ / 2)], [s.b.x, s.b.y, z + (rec ? H_ / 2 : -H_ / 2)], W_, H_, col);
+  }
+  if (!mid)
+    T.segs.forEach((s, i) => {
+      const u = nrm(sub(s.b, s.a));
+      const angA = ang(i),
+        angB = ang(i + 1);
+      // trim at corners (90° → квадрат угла W×W), at open ends → место под заглушку
+      const tA = i === 0 ? (closed ? 0 : CAP) : Math.abs(angA - 90) < 2 ? half : 0,
+        tB = i === n - 1 ? (closed ? 0 : CAP) : Math.abs(angB - 90) < 2 ? half : 0;
+      const a = add(s.a, mul(u, tA)),
+        b = sub(s.b, mul(u, tB));
+      // joints between sticks inside the segment
+      const cuts = [];
+      let acc = 0;
+      for (const L of C_.segPieces[i].slice(0, -1)) {
+        acc += L;
+        cuts.push(acc);
+      }
+      let prev = a;
+      const J = 1.6;
+      for (const c of cuts) {
+        const q = add(s.a, mul(u, c));
+        const q0 = sub(q, mul(u, J / 2)),
+          q1 = add(q, mul(u, J / 2));
+        sec(prev, q0, col, null, true);
+        sec(q0, q1, jCol, 'Соединитель прямой (внутренний)');
+        prev = q1;
+      }
+      sec(prev, b, col, null, true);
+      if (i === 0 && !closed) sec(s.a, a, '#3a3f45', 'Ввод питания (торцевой)');
+      if (i === n - 1 && !closed) sec(b, s.b, capCol, 'Заглушка торцевая');
+    });
+  for (let i = 1; i < e.pts.length - 1 && !mid; i++) {
     const d = ang(i);
     if (d < 1) continue;
     const q = e.pts[i];
@@ -914,7 +993,9 @@ function buildTrack3(e) {
     } else sec(sub(q, mul(u1, 0.8)), add(q, mul(u1, 0.8)), jCol, 'Соединитель гибкий');
   }
   mb.tag('Ввод питания: кабель в потолок');
-  mb.cyl(e.pts[0].x, e.pts[0].y, z, z + (rec ? H_ + 40 : 40), 3, '#2b2f35', 8);
+  // from the top of the profile model the cable goes up (the open channel below it is empty); from the box stand-in — as before
+  const cz0 = placed ? z + profileInfo(mid).profile.h : z;
+  mb.cyl(e.pts[0].x, e.pts[0].y, cz0, Math.max(cz0 + 40, z + (rec ? H_ + 40 : 40)), 3, '#2b2f35', 8);
   if (e.mount === 'susp') {
     mb.tag('Тросовые подвесы');
     for (let t = 150; t < T.L; t += Math.min(1200, T.L / Math.max(1, Math.ceil(T.L / 1200)))) {
