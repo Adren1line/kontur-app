@@ -27,7 +27,7 @@
 | `S.x.lv` | building 9, network 7, view3d 5, hvac 2, electrical 1, view2d 1 | — |
 | `S.x.stages` | views 7, drafting 2 | — |
 | `S.x.vrot` | view2d 4 | — |
-| `S.x` | io 8, building 5, view2d 5, drafting 3, plumbing 3, network 2, view3d 2, views 2, electrical 1, hvac 1 | — |
+| `S.x` | io 8, building 5, view2d 5, views 4, drafting 3, plumbing 3, spec 3, network 2, view3d 2, electrical 1, hvac 1 | — |
 | `S.x.*` | — | — |
 
 Типов объектов в собственности нет.
@@ -41,7 +41,7 @@
 | `migrate` | `src/app/migrate.js` | building (4), plumbing (4), electrical (3), finishes (1), furniture (1), hvac (1) |
 | `xMigrate` | `src/app/migrate.js` | samples (1) |
 | `assetSanitize` | `src/core/doc-sanitize.js` | io (2), shell (1) |
-| `safeCol` | `src/core/doc-sanitize.js` | shell (9), views (1) |
+| `safeCol` | `src/core/doc-sanitize.js` | shell (9), views (2) |
 | `safeImg` | `src/core/doc-sanitize.js` | views (1) |
 | `ANN_TYPES` | `src/core/document.js` | drafting (1) |
 | `catColor` | `src/core/document.js` | samples (1), shell (1) |
@@ -68,12 +68,12 @@
 | `OVR` | `src/core/document.js` | shell (1) |
 | `phaseMode` | `src/core/document.js` | drafting (2), shell (2), views (2) |
 | `pickable` | `src/core/document.js` | shell (4), building (2), commands (2), drafting (1), view2d (1), view3d (1) |
-| `S` | `src/core/document.js` | building (34), electrical (25), plumbing (21), shell (20), hvac (16), drafting (13), views (13), finishes (8), furniture (8), io (8), view3d (6), agent (4), network (4), view2d (4), routing (3), samples (3), commands (2), checks (1), heating (1), spec (1), uikit (1) |
+| `S` | `src/core/document.js` | building (34), electrical (25), plumbing (21), shell (20), hvac (16), views (15), drafting (13), finishes (8), furniture (8), io (8), view3d (6), agent (4), network (4), view2d (4), routing (3), samples (3), spec (3), commands (2), checks (1), heating (1), uikit (1) |
 | `scrDimmed` | `src/core/document.js` | view2d (1), view3d (1) |
 | `scrHidden` | `src/core/document.js` | view3d (2) |
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
-| `uiHooks` | `src/core/document.js` | shell (15), views (9), building (5), view3d (3), drafting (2), furniture (2), view2d (2), agent (1), checks (1), electrical (1), routing (1) |
+| `uiHooks` | `src/core/document.js` | shell (15), views (10), building (5), view3d (3), drafting (2), furniture (2), view2d (2), agent (1), checks (1), electrical (1), routing (1), spec (1) |
 | `view` | `src/core/document.js` | building (15), electrical (7), hvac (7), views (7), finishes (6), furniture (5), drafting (4), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
 | `visible` | `src/core/document.js` | electrical (13), plumbing (13), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), io (2), routing (2), checks (1), commands (1), furniture (1), heating (1), shell (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |
@@ -100,13 +100,13 @@
 | `afterAdd` | `src/core/history.js` | building (1), checks (1), hvac (1) |
 | `afterChange` | `src/core/history.js` | shell (2), checks (1), view2d (1), view3d (1) |
 | `afterRestore` | `src/core/history.js` | building (1), view2d (1), views (1) |
-| `changed` | `src/core/history.js` | shell (13), building (12), hvac (8), plumbing (8), views (8), drafting (7), furniture (6), electrical (5), finishes (4), io (3), agent (2), commands (2), heating (1), uikit (1), view3d (1) |
+| `changed` | `src/core/history.js` | shell (13), building (12), views (9), hvac (8), plumbing (8), drafting (7), furniture (6), electrical (5), finishes (4), io (3), agent (2), commands (2), heating (1), spec (1), uikit (1), view3d (1) |
 | `docDefaults` | `src/core/history.js` | building (2), routing (1) |
 | `dropBadEnts` | `src/core/history.js` | io (1) |
 | `eraseIds` | `src/core/history.js` | agent (1), commands (1), hvac (1) |
 | `guardChange` | `src/core/history.js` | building (1) |
 | `KEY` | `src/core/history.js` | shell (1) |
-| `pushUndo` | `src/core/history.js` | shell (13), building (11), hvac (8), furniture (7), plumbing (7), views (7), drafting (6), electrical (6), finishes (4), io (3), agent (2), commands (1), heating (1), routing (1), uikit (1), view3d (1) |
+| `pushUndo` | `src/core/history.js` | shell (13), building (11), hvac (8), views (8), furniture (7), plumbing (7), drafting (6), electrical (6), finishes (4), io (3), agent (2), commands (1), heating (1), routing (1), spec (1), uikit (1), view3d (1) |
 | `redo` | `src/core/history.js` | shell (4), commands (1), plumbing (1) |
 | `restore` | `src/core/history.js` | io (1), shell (1) |
 | `restoreState` | `src/core/history.js` | view2d (1) |

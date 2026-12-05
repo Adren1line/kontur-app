@@ -10,6 +10,7 @@
 import { S, documentState, stageById } from '../../core/document.js';
 import { LSW_GROUPS } from '../../ui/layer-switch.js';
 import { LV, withLevelView } from '../building/index.js';
+import { albumGeo } from './album-model.js';
 
 export const SH_FMT = {
   A4: [210, 297],
@@ -23,6 +24,7 @@ export const SH_STAMP = {
   gost3s: 'Форма 3 на первом листе, сокращённая (185×15) на остальных',
   studio: 'Студийная полоса (без граф подписей)',
   custom: 'Свой штамп (редактор)',
+  album: 'Альбом (полосы сверху и снизу, без рамки ГОСТ)',
   none: 'Без штампа'
 };
 export const SH_STAGE = ['П', 'Р', 'РП', 'ЭП'];
@@ -103,6 +105,7 @@ export function newItemId() {
 /** The drawable area inside the frame: [x0, y0, x1, y1] (ГОСТ: 20 mm on the left, 5 elsewhere). */
 export function shInner(sh) {
   const [W, H] = shSize(sh);
+  if (((sh && sh.stamp) || proj().tpl.stamp) === 'album') return albumGeo(W, H).inner;
   return [20, 5, W - 5, H - 5];
 }
 

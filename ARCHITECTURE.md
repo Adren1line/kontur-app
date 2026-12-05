@@ -1129,6 +1129,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.138 — цены, таблица и альбом спецификации
+
+- `spec/spec-prices.js`, `spec-xlsx.js`, `spec-table.js`; `specRowsPriced()`, `specTotals()`; `S.x.prices`; `tools/imports.js` — поле `export` в `block.json`. Тесты 850, 851.
+- `views/album-model.js`, `album-render.js`, `album-ui.js`; `S.x.proj.album`; штамп «Альбом» в `SH_STAMP`. Тесты 860, 861.
+
 ## v59.137 — коллекторный узел: модели вместо генерации
 
 - `plumbing/manifold-arm.js` (`mfArmCard`, `meta.as`), `manifold.js`, `manifold-parts.js`; новые записи `mfvlv-union-12`, `mfvlv-drain-12`, `mfvlv-balance-12`, `mfpmp-mix3-34`, `mfrdc-safety-118/128`, `mfrdc-thermo-12`, `mffit-elbow-*`, отрезок PPR; `arm-safety-12` удалён. Эталон `villa` обновлён. Тесты 840, 841; предел карточек в категории (760) поднят до 18.

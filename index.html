@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-Kh700Yb8f426cEHCquGCXmK0L+JWgr+HcJrbpa6MqpU=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-INLpFcFbieqFUXL5XyFjibN0U2qH7PVhSa3ejIFr/ak=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -667,6 +667,7 @@ table.sp td {
 }
 table.sp td.n {
   text-align: right;
+  white-space: nowrap;
   font-family: var(--f-mono);
   font-size: 12px;
 }
@@ -693,6 +694,78 @@ table.sp tbody tr:not(.cat):not(.tot) {
 }
 table.sp tbody tr:not(.cat):not(.tot):hover td {
   background: color-mix(in srgb, var(--accent) 12%, var(--panel2));
+}
+
+#spec .spbar,
+#spPrices .spbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 14px;
+}
+#spec .spfind {
+  min-width: 160px;
+  flex: 0 1 220px;
+}
+#spec .spsum {
+  color: var(--muted);
+  margin-left: auto;
+}
+#spec .spsum b,
+#spec .sptot b {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+#spec .sptot {
+  margin: 14px 0 0;
+  font-size: 14px;
+  text-align: right;
+}
+#spec .spsec {
+  cursor: pointer;
+  user-select: none;
+}
+#spec .spsec h3::before {
+  content: '▾';
+  display: inline-block;
+  width: 1.2em;
+  color: var(--muted);
+}
+#spec .spsec.fold h3::before {
+  content: '▸';
+}
+table.sp th.spth,
+table.sp td.spth {
+  width: 52px;
+  padding: 3px 6px 3px 12px;
+}
+table.sp .spimg {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+table.sp .spimg img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+#spPrices .spl {
+  margin: 4px 0 10px;
+  padding-left: 18px;
+  max-height: 220px;
+  overflow: auto;
+}
+#spPrices .spnote {
+  margin: 6px 0;
+}
+#spPrices table.sp {
+  min-width: 0;
+}
+#spPrices td.r {
+  text-align: right;
+  white-space: nowrap;
 }
 
 #side {
@@ -18505,7 +18578,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.137';
+const APP_VER = '59.138';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -37468,6 +37541,7 @@ function plumbShowSet(cat, on) {
 
 
 
+
 /* ---------- menu bar ---------- */
 const run = n => {
   if (CMDS[n]) startCmd(n);
@@ -37527,6 +37601,9 @@ const MENUS = [
       { n: 'Импорт модели…', k: 'IFC, IFCZIP, GLB, OBJ', a: () => pickFile('.ifc,.ifczip,.glb,.gltf,.obj') },
       { n: 'Импорт чертежа…', k: 'DWG, DXF', a: () => pickFile('.dwg,.dxf') },
       { n: 'Экспорт в DWG / DXF…', k: 'план, листы, 3D', a: () => openCadExport() },
+      { n: 'Спецификация в Excel…', k: '.xlsx, с ценами', a: () => specSave('xlsx') },
+      { n: 'Спецификация в CSV…', k: '.csv, с ценами', a: () => specSave('csv') },
+      { n: 'Цены спецификации…', k: 'файлы цен .xlsx / .csv', a: () => openPrices() },
       { n: 'Экспорт в IFC…', k: 'IFC4, все этажи', a: () => saveIFC() },
       { n: 'Экспорт в IFC (сжатый)…', k: '.ifczip, в 4–5 раз меньше', a: () => saveIFC(true) },
       {
@@ -39660,7 +39737,11 @@ function catalogItems() {
   return [...ASSETS.values()].filter(a => a.inCatalog);
 }
 const TH = {};
-function makeThumb(a) {
+/**
+ * Renders a picture of an item (`a.meshes`, `a.bbox`): 320×240 by default, or a square of `sq` pixels (the picture 4:3 in the middle, transparent margins) — miniatures of the specification.
+ * Returns a PNG data URL or null (no WebGL, the render failed).
+ */
+function makeThumb(a, sq) {
   if (!HAS3()) return null;
   try {
     if (!TH.r) {
@@ -39701,11 +39782,12 @@ function makeThumb(a) {
     TH.cam.lookAt(c);
     TH.r.render(TH.scene, TH.cam);
     const small = document.createElement('canvas');
-    small.width = 320;
-    small.height = 240;
+    small.width = sq || 320;
+    small.height = sq || 240;
     const sc = small.getContext('2d');
     sc.imageSmoothingQuality = 'high';
-    sc.drawImage(TH.r.domElement, 0, 0, 320, 240);
+    if (sq) sc.drawImage(TH.r.domElement, 0, Math.round(sq / 8), sq, Math.round((sq * 3) / 4));
+    else sc.drawImage(TH.r.domElement, 0, 0, 320, 240);
     const url = small.toDataURL('image/png');
     TH.scene.remove(g);
     disposeObj(g);
@@ -40007,6 +40089,7 @@ function wireCatalog() {
 
 
 
+
 /** Order from which the rows put by the element types (XT[type].spec) are collected. */
 const XT_ORDER = 100;
 /** Position of a filled table whose title no section has fixed. */
@@ -40103,39 +40186,77 @@ function xSpec() {
   return gather(true).xs;
 }
 
-/* specification */
-function renderSpecLevel() {
+/**
+ * Flat rows of the tables of the current level set, in the display order: { sec (title), tbl (table number), name, art, u, unit, q, ids,
+ * price / cur (the price the row carries from the catalogue of the program, or null), asset, lib, legacyPriced }.
+ */
+function levelRows() {
   const { T, priced: pricedTables } = gather(false);
-  const tbl = (title, rs, priced) => {
-    let total = 0;
-    if (priced)
-      rs.forEach(r => {
-        if (r.price != null) total += r.price * r.q;
+  const out = [];
+  let n = 0;
+  const add = (sec, rs, legacy) => {
+    n++;
+    for (const r of rs)
+      out.push({
+        ...r,
+        sec,
+        tbl: n,
+        name: r.name,
+        art: r.art ? String(r.art) : '',
+        u: r.u,
+        unit: r.u,
+        q: Number(r.q) || 0,
+        ids: r.ids || [],
+        price: r.price != null ? r.price : null,
+        legacyPriced: !!legacy
       });
-    return rs.length
-      ? `<h3>${esc(title)}</h3><div class="tblwrap"><table class="sp"><thead><tr><th>Наименование</th>${priced ? '<th>Артикул</th>' : ''}<th style="text-align:right">Кол-во</th><th>Ед.</th>${priced ? '<th style="text-align:right">Цена</th><th style="text-align:right">Сумма</th>' : ''}</tr></thead><tbody>${rs.map(r => `<tr data-ids="${esc((r.ids || []).join(','))}"><td>${esc(r.name)}</td>${priced ? `<td data-l="Артикул">${esc(r.art)}</td>` : ''}<td class="n">${['шт', 'уп', 'л', 'компл'].includes(r.u) ? Math.round(r.q) : q2(r.q).toFixed(2)}</td><td>${esc(r.u)}</td>${priced ? `<td class="n" data-l="Цена">${r.price != null ? fmtMoney(r.price) : '—'}</td><td class="n" data-l="Сумма">${r.price != null ? fmtMoney(r.price * r.q) : '—'}</td>` : ''}</tr>`).join('')}${priced ? `<tr class="tot"><td colspan="5">Итого по позициям с ценой</td><td class="n">${fmtMoney(total)}</td></tr>` : ''}</tbody></table></div>`
-      : '';
   };
-  $('#spec').innerHTML =
-    `<h2>Спецификация проекта</h2><p class="sub">Собирается из модели автоматически. Площади стен — за вычетом проёмов; материалы Кнауф — по нормам расхода на 1 м²; кабель — с опусками к устройствам и запасом на подключение; воздуховоды — с опусками к решёткам. Щелчок по строке выделяет элементы на плане.</p>` +
-      T.map(([t, r]) => tbl(t, r, false)).join('') +
-      pricedTables.map(t => tbl(t.s.title, t.rows, true)).join('') || '<p>В проекте пока нет элементов.</p>';
+  for (const [t, rs] of T) if (rs.length) add(t, rs, false);
+  for (const t of pricedTables) if (t.rows.length) add(t.s.title, t.rows, true);
+  return out;
+}
+
+/**
+ * Rows of the specification of the whole project (all levels) with prices:
+ * `[{ sec (section), name, art, unit, u, q, price (number or null), sum (number or null), cur, src (source of the price), thumb (data URL or null), ids }]`.
+ * A row without a price has price = sum = null, cur = src = ''. `opt.thumbs === false` leaves thumb null without drawing (the view draws them lazily).
+ * @param {{thumbs?:boolean}} [opt]
+ */
+function specRowsPriced(opt) {
+  return specAllLevels(() => pricedLevelRows(opt));
+}
+/** Rows of the current level set with prices (and the miniatures unless opt.thumbs === false). */
+function pricedLevelRows(opt) {
+  const rows = priceApply(levelRows());
+  const th = !opt || opt.thumbs !== false;
+  for (const r of rows) r.thumb = th && hasThumb(r) ? specThumb(r) : null;
+  return rows;
 }
 
 /** Specification tab: all levels of the project. */
 function renderSpec() {
-  return specAllLevels(() => renderSpecLevel());
+  return specAllLevels(() => {
+    const rows = pricedLevelRows({ thumbs: false });
+    $('#spec').innerHTML = specTableHtml(rows);
+    specTableAfter($('#spec'));
+  });
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
 function initSpec() {
   $('#spec').addEventListener('click', e => {
+    if (e.target.closest('#specAlbumBtn')) return uiHooks.specAlbum ? uiHooks.specAlbum() : undefined;
     const tr = e.target.closest('tr[data-ids]');
     if (!tr || !tr.dataset.ids) return;
     selSet(tr.dataset.ids.split(',').map(Number));
     selChanged();
     setView('plan');
     log('Элементы строки выделены на плане');
+  });
+  initSpecTable({ rows: () => specRowsPriced({ thumbs: false }), rerender: () => renderSpec() });
+  // the saved price lists are read once; the view is redrawn when they are ready
+  priceLoad().then(() => {
+    if (priceState.lists.length && $('#stage') && $('#stage').classList.contains('v-spec')) renderSpec();
   });
 }
 
@@ -111751,6 +111872,7 @@ function initLayerSwitch() {
 
 
 
+
 const SH_FMT = {
   A4: [210, 297],
   A3: [297, 420],
@@ -111763,6 +111885,7 @@ const SH_STAMP = {
   gost3s: 'Форма 3 на первом листе, сокращённая (185×15) на остальных',
   studio: 'Студийная полоса (без граф подписей)',
   custom: 'Свой штамп (редактор)',
+  album: 'Альбом (полосы сверху и снизу, без рамки ГОСТ)',
   none: 'Без штампа'
 };
 const SH_STAGE = ['П', 'Р', 'РП', 'ЭП'];
@@ -111843,6 +111966,7 @@ function newItemId() {
 /** The drawable area inside the frame: [x0, y0, x1, y1] (ГОСТ: 20 mm on the left, 5 elsewhere). */
 function shInner(sh) {
   const [W, H] = shSize(sh);
+  if (((sh && sh.stamp) || proj().tpl.stamp) === 'album') return albumGeo(W, H).inner;
   return [20, 5, W - 5, H - 5];
 }
 
@@ -113907,6 +114031,7 @@ function elecSchemeSvg() {
 
 
 
+
 /**
  * Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window
  * entered by a double click: win), the selected item.
@@ -113946,7 +114071,8 @@ function T(x, y, s, h = 2.5, al = 'left', o = {}) {
   if (sz < 2.2) return;
   ctx.save();
   ctx.fillStyle = o.col || '#111';
-  ctx.font = `${o.b ? 'bold ' : ''}${o.i ? 'italic ' : ''}${sz.toFixed(2)}px "Arial Narrow", "Roboto Condensed", Arial, sans-serif`;
+  ctx.font = `${o.b ? 'bold ' : ''}${o.i ? 'italic ' : ''}${o.w ? o.w + ' ' : ''}${sz.toFixed(2)}px ${o.ff || '"Arial Narrow", "Roboto Condensed", Arial, sans-serif'}`;
+  if (o.ls && 'letterSpacing' in ctx) ctx.letterSpacing = px(o.ls).toFixed(2) + 'px';
   ctx.textAlign = al;
   ctx.textBaseline = 'alphabetic';
   if (o.rot) {
@@ -113972,6 +114098,11 @@ function drawFrame(sh, idx, tot) {
   ctx.save();
   ctx.strokeStyle = '#111';
   if (sh.frame === false) {
+    ctx.restore();
+    return;
+  }
+  if (st === 'album') {
+    drawAlbumFrame(sh);
     ctx.restore();
     return;
   }
@@ -114001,6 +114132,82 @@ function drawFrame(sh, idx, tot) {
     drawCustomStamp(cs, x1 - cs.w, y0, sh, idx, tot);
   }
   ctx.restore();
+}
+/** The pictures of the album design (logo) as images: a picture is used when it is loaded, the sheet is redrawn when it arrives. */
+const albPics = new Map();
+/** The loaded image of a picture of the design, or null while it loads (the sheet is redrawn when it arrives). */
+function albumPic(src) {
+  if (!src) return null;
+  let i = albPics.get(src);
+  if (!i) {
+    if (albPics.size > 6) albPics.clear();
+    i = new Image();
+    i.onload = () => dirty();
+    i.src = src;
+    albPics.set(src, i);
+  }
+  return i.complete && i.naturalWidth ? i : null;
+}
+/** Resolves when the logo of the album design is loaded (or after 3 s): the export draws the sheets only after it. */
+function albumPicWait() {
+  const src = albumData().logo.image;
+  return new Promise(res => {
+    if (!src || albumPic(src)) return res();
+    const i = albPics.get(src);
+    i.addEventListener('load', () => res());
+    i.addEventListener('error', () => res());
+    setTimeout(res, 3000);
+  });
+}
+/** Draws the frame of the «Альбом» template: the top band (album type and object, studio or logo), the row of the stamp labels, the bottom band with the values and «Лист / Листов» inside the album. */
+function drawAlbumFrame(sh) {
+  const a = albumData(),
+    [W, H] = shSize(sh),
+    g = albumGeo(W, H);
+  const { no, tot } = albumNo(sh, proj().sheets);
+  const u = g.k / 210,
+    ff = ALB_FONT[a.font][1],
+    c = a.textCol;
+  const fillR = (x0, y0, x1, y1, col) => {
+    const p = sp(x0, y1),
+      q = sp(x1, y0);
+    ctx.fillStyle = col;
+    ctx.fillRect(p.x, p.y, q.x - p.x, q.y - p.y);
+  };
+  fillR(0, H - g.top, W, H, a.bandCol);
+  fillR(0, 0, W, g.bot, a.bandCol);
+  const o = (col, extra = {}) => ({ col, ff, ...extra });
+  let x0 = g.m;
+  const logo = a.logoPos !== 'title' ? albumPic(a.logo.image) : null;
+  const lh = g.top * 0.55;
+  if (logo && a.logoPos === 'head') {
+    const k = Math.min((lh * 2.2) / logo.naturalWidth, lh / logo.naturalHeight);
+    const w = logo.naturalWidth * k,
+      h = logo.naturalHeight * k,
+      p = sp(g.m, H - (g.top - h) / 2);
+    ctx.drawImage(logo, p.x, p.y, px(w), px(h));
+    x0 = g.m + lh * 2.2 + 3 * u;
+  }
+  T(x0, H - g.top / 2 + 0.6 * u, a.head1.toUpperCase(), 2.6 * u, 'left', o(c, { ls: 0.45 * u }));
+  T(x0, H - g.top / 2 - 3.2 * u, a.object.toUpperCase(), 2.6 * u, 'left', o(c, { ls: 0.45 * u }));
+  if (logo && a.logoPos === 'center') {
+    const k = Math.min((lh * 3) / logo.naturalWidth, lh / logo.naturalHeight);
+    const w = logo.naturalWidth * k,
+      h = logo.naturalHeight * k,
+      p = sp(W / 2 - w / 2, H - (g.top - h) / 2);
+    ctx.drawImage(logo, p.x, p.y, px(w), px(h));
+  } else T(W / 2, H - g.top / 2 - 1 * u, a.studio.toUpperCase(), 2.8 * u, 'center', o(c, { ls: 0.5 * u }));
+  const nx = W * (W > H ? 0.3 : 0.34),
+    ly = g.bot + g.row * 0.3,
+    vy = g.bot / 2 - 1.4 * u;
+  T(g.m, ly, 'Разработал:', 3.4 * u, 'left', o('#1d1d1d'));
+  T(nx, ly, 'Наименование:', 3.4 * u, 'left', o('#1d1d1d'));
+  T(W - g.m - 14 * u, ly, 'Лист:', 3.4 * u, 'right', o('#1d1d1d'));
+  T(W - g.m, ly, albPad(no), 3.4 * u, 'right', o('#1d1d1d'));
+  T(g.m + 2 * u, vy, a.dev, 4.4 * u, 'left', o(c, { mw: nx - g.m - 6 }));
+  T(nx, vy, sh.name || '', 4.4 * u, 'left', o(c, { mw: W - nx - 50 * u }));
+  T(W - g.m - 14 * u, vy, 'Листов:', 3.4 * u, 'right', o(albMix(a.bandCol, '#ffffff', 0.65)));
+  T(W - g.m, vy, albPad(tot), 3.4 * u, 'right', o(c));
 }
 /** User-made title block (blocks/views/stamp-editor). */
 function drawCustomStamp(cs, x, y, sh, idx, tot) {
@@ -115527,6 +115734,8 @@ defineTools({
 
 
 
+
+
 const MS = { keepLayers: null, keepAs: null, keepLv: null, keepSel: null };
 winUi.panel = () => renderPanel();
 winLink.levelBox = lv => levelBox(lv);
@@ -116981,7 +117190,7 @@ function sheetPanel() {
   const P_ = proj(),
     sh = shCur();
   let h = `<div class="sech">Листы проекта<span class="cnt">${P_.sheets.length}</span></div>`;
-  h += `<div class="btnrow" style="margin-top:0"><button class="btn pri" data-sa="add">+ Лист</button><button class="btn" data-sa="tpl">Шаблон…</button><button class="btn" data-sa="dimst">Стиль размеров…</button><button class="btn" data-sa="print">Печать / PDF</button><button class="btn" data-sa="png">PNG листа</button><button class="btn" data-sa="html">Комплект HTML</button>${P_.sheets.length <= 1 ? '<button class="btn" data-sa="starter">Типовой комплект</button>' : ''}</div>`;
+  h += `<div class="btnrow" style="margin-top:0"><button class="btn pri" data-sa="add">+ Лист</button><button class="btn" data-sa="tpl">Шаблон…</button><button class="btn" data-sa="dimst">Стиль размеров…</button><button class="btn" data-sa="print">Печать / PDF</button><button class="btn" data-sa="png">PNG листа</button><button class="btn" data-sa="html">Комплект HTML</button><button class="btn" data-sa="albumEd" title="Титул, полосы, штамп, логотип, цвета — для основной надписи «Альбом»">Оформление альбома…</button><button class="btn" data-sa="albumOut" title="Один альбом (блок): титул, содержание, листы">Альбом (PDF)…</button>${P_.sheets.length <= 1 ? '<button class="btn" data-sa="starter">Типовой комплект</button>' : ''}</div>`;
   h += `<div class="shlist">${P_.sheets
     .map(
       (s, i) =>
@@ -117012,6 +117221,14 @@ function sheetPanel() {
     sh.orient || ''
   )}</div>`;
   h += fl('Штамп', selS('data-shp="stamp"', [['', 'Как в шаблоне'], ...Object.entries(SH_STAMP)], sh.stamp || ''));
+  h += fl(
+    'Альбом (блок)',
+    selS(
+      'data-shp="album"',
+      [['', 'Без альбома'], ...albumNames().map(n => [n, n]), ['__new', 'Новый альбом…']],
+      sh.album || ''
+    )
+  );
   h += `<div class="sech">Добавить на лист</div>`;
   h += `<div class="shadd">${selS(
     'id="shLv" aria-label="Этаж"',
@@ -117072,6 +117289,7 @@ function bindPanel(el) {
       (i.onchange = () => {
         pushUndo();
         const k = i.dataset.shp;
+        if (k === 'album' && i.value === '__new') i.value = albumAskNew();
         if (i.value === '' && k !== 'name') delete sh[k];
         else sh[k] = i.value;
         changed();
@@ -117089,6 +117307,8 @@ function bindPanel(el) {
         if (a === 'print') return sheetsPrint();
         if (a === 'png') return sh && sheetPNG(sh);
         if (a === 'html') return sheetsHTML();
+        if (a === 'albumEd') return openAlbumEditor();
+        if (a === 'albumOut') return openAlbumExport(sheetCanvas);
         if (a === 'exitms') return exitMS();
         if (a === 'dim') return startCmd('dim');
         if (a === 'note') return startCmd('note');
@@ -117356,7 +117576,7 @@ function openTpl() {
     ],
     T.orient
   )}</label>
-  <label class="fl span2">Основная надпись${selS('data-tt="stamp"', Object.entries(SH_STAMP), T.stamp)}</label><div class="span2"><button class="btn" id="shStampEd">Редактор своего штампа…</button></div>
+  <label class="fl span2">Основная надпись${selS('data-tt="stamp"', Object.entries(SH_STAMP), T.stamp)}</label><div class="span2"><button class="btn" id="shStampEd">Редактор своего штампа…</button> <button class="btn" id="shAlbumEd">Оформление альбома…</button></div>
   <label class="radio span2"><input type="checkbox" data-tt="addCols" ${T.addCols ? 'checked' : ''}> Дополнительные графы на поле подшивки</label>
   <label class="radio span2"><input type="checkbox" data-tt="vpTitles" ${T.vpTitles ? 'checked' : ''}> Заголовки видов с масштабом</label>
   <div class="sech span2">Объект</div>
@@ -117374,6 +117594,7 @@ function openTpl() {
   });
   const d = win.el;
   d.querySelector('#shStampEd').onclick = () => openStampEditor();
+  d.querySelector('#shAlbumEd').onclick = () => openAlbumEditor();
   d.querySelectorAll('[data-tt]').forEach(
     i =>
       (i.onchange = () => {
@@ -138140,6 +138361,945 @@ function mfIsoModel(e, mode) {
   };
 }
 
+// ===== blocks/spec/spec-prices.js =====
+/**
+ * blocks/spec/spec-prices
+ *
+ * Prices of the specification outside the program code: price files (.xlsx / .csv) loaded into the browser, matching of the
+ * specification rows with them (by the article, then by the exact name), the order of priority of several lists, the snapshot of
+ * the used prices in the project (S.x.prices), the totals by sections and currencies.
+ *
+ * The price of a row comes from, in this order: the loaded lists (the first list with the position wins) → the snapshot kept in
+ * the project → the program catalogue (the «Цена» property of a catalogue item; the source is «справочник программы»). A row
+ * without a price has price = sum = null and is printed empty — never as 0.
+ *
+ * Price file: first row — headers (case does not matter; «Артикул / art», «Название / name», «Ед.», «Цена / price», «Валюта»,
+ * «Поставщик», «Дата»); the price and at least one of the article / the name are required. Price 0 or empty means «no price».
+ */
+
+
+
+
+/** Currency of a price without a currency (the program prints money in tenge: core/geom.js fmtMoney). */
+const PRICE_CUR = '₸';
+/** Largest price file, bytes. */
+const FILE_MAX = 25 * 1024 * 1024;
+
+/** Loaded price lists in the order of priority (the first one is asked first): [{id, file, loaded, items, skipped, supplier}]. */
+const priceState = { lists: [], ready: false, error: '', backend: null };
+
+const PRICE_HEAD = {
+  art: ['артикул', 'арт', 'art', 'article', 'sku', 'код', 'кодтовара'],
+  name: ['название', 'наименование', 'name', 'товар', 'позиция', 'номенклатура'],
+  unit: ['ед', 'едизм', 'единица', 'единицаизмерения', 'unit', 'uom'],
+  price: ['цена', 'price', 'стоимость', 'ценазаед', 'ценаруб'],
+  cur: ['валюта', 'currency', 'cur'],
+  supplier: ['поставщик', 'supplier', 'vendor', 'продавец'],
+  date: ['дата', 'date', 'датаактуальности', 'датацены']
+};
+/** Header of a column for comparison: lower case, no spaces, dots and brackets. */
+const headKey = s =>
+  String(s == null ? '' : s)
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/\(.*?\)/g, '')
+    .replace(/[\s.,:;_\-/\\]/g, '');
+
+/** Name of a position for matching: lower case, «ё» = «е», one space between words. */
+function priceNorm(s) {
+  return String(s == null ? '' : s)
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+/** Article for matching: no spaces, lower case («ABC 123» = «abc123»); '' for an empty or «уточнить» article. */
+function priceArt(s) {
+  const a = String(s == null ? '' : s)
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/\s+/g, '');
+  return a === 'уточнить' || a === '—' || a === '-' ? '' : a;
+}
+
+/**
+ * A price from a cell: a number, «1 234,50», «1,234.50», «109500 ₸». Returns a number > 0 or null (empty, text, zero, negative).
+ * @param {string|number} v
+ */
+function priceNum(v) {
+  if (typeof v === 'number') return isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : null;
+  let s = String(v == null ? '' : v)
+    .replace(/[\s  ]/g, '')
+    .replace(/[^\d.,-]/g, '');
+  if (!/\d/.test(s) || s.startsWith('-')) return null;
+  const c = s.lastIndexOf(','),
+    d = s.lastIndexOf('.');
+  if (c >= 0 && d >= 0) s = c > d ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  else if (c >= 0) s = /^\d+,\d{1,2}$/.test(s) ? s.replace(',', '.') : s.replace(/,/g, '');
+  else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
+  const n = parseFloat(s);
+  return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
+}
+
+/** Currency sign of a code or a word: KZT / тенге / тг → ₸, RUB / руб → ₽, USD → $, EUR → €; another text stays as it is; '' → ₸. */
+function priceCur(s) {
+  const t = String(s == null ? '' : s)
+    .trim()
+    .toLowerCase()
+    .replace(/\./g, '');
+  if (!t) return PRICE_CUR;
+  if (['kzt', 'тенге', 'тг', '₸', 'tenge'].includes(t)) return '₸';
+  if (['rub', 'rur', 'руб', 'рубль', 'рублей', '₽', 'р'].includes(t)) return '₽';
+  if (['usd', '$', 'доллар', 'долларов'].includes(t)) return '$';
+  if (['eur', '€', 'евро'].includes(t)) return '€';
+  return String(s).trim().toUpperCase().slice(0, 8);
+}
+
+/** A date cell as text: an Excel serial number becomes YYYY-MM-DD. */
+const isoDate = v => {
+  if (typeof v === 'number' && v > 20000 && v < 80000)
+    return new Date(Date.UTC(1899, 11, 30) + v * 864e5).toISOString().slice(0, 10);
+  return String(v == null ? '' : v).trim();
+};
+
+/**
+ * Rows of a table (the first row or one of the first ten holds the headers) → the positions of a price list.
+ * Returns { items: [{art, name, unit, price, cur, supplier, date, line}], skipped: [{line, why}], error? }; `skipped` — rows with
+ * a name or article but without a usable price (they are not positions of the list).
+ * @param {Array<Array<string|number>>} rows
+ */
+function priceTableParse(rows) {
+  let hi = -1,
+    col = null;
+  for (let i = 0; i < Math.min(rows.length, 10) && hi < 0; i++) {
+    const c = {};
+    (rows[i] || []).forEach((h, j) => {
+      const k = headKey(h);
+      for (const f of Object.keys(PRICE_HEAD)) if (c[f] == null && PRICE_HEAD[f].includes(k)) c[f] = j;
+    });
+    if (c.price != null && (c.art != null || c.name != null)) {
+      hi = i;
+      col = c;
+    }
+  }
+  if (hi < 0)
+    return { items: [], skipped: [], error: 'В первой строке нужны заголовки: «Цена» и «Артикул» или «Название»' };
+  const items = [],
+    skipped = [];
+  const get = (r, f) => (col[f] == null ? '' : r[col[f]] == null ? '' : r[col[f]]);
+  for (let i = hi + 1; i < rows.length; i++) {
+    const r = rows[i] || [];
+    const art = String(get(r, 'art')).trim(),
+      name = String(get(r, 'name')).trim();
+    if (!art && !name) continue;
+    const price = priceNum(get(r, 'price'));
+    if (price == null) {
+      skipped.push({ line: i + 1, why: 'нет цены', art, name });
+      continue;
+    }
+    items.push({
+      art,
+      name,
+      unit: String(get(r, 'unit')).trim(),
+      price,
+      cur: priceCur(get(r, 'cur')),
+      supplier: String(get(r, 'supplier')).trim(),
+      date: isoDate(get(r, 'date')),
+      line: i + 1
+    });
+  }
+  return { items, skipped };
+}
+
+/** Decodes text bytes: UTF-8, and when that fails (an old Excel «CSV») windows-1251. */
+function decodeText(u8) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(u8);
+  } catch (e) {
+    return new TextDecoder('windows-1251').decode(u8);
+  }
+}
+
+/**
+ * Reads a price file (.xlsx by the «PK» signature, otherwise text .csv) into the rows of a table.
+ * @param {Uint8Array} u8
+ */
+async function priceFileRows(u8) {
+  if (u8.length > FILE_MAX) throw new Error('Файл цен больше 25 МБ');
+  if (u8[0] === 0x50 && u8[1] === 0x4b) return xlsxRead(u8);
+  return csvParse(decodeText(u8));
+}
+
+let idSeq = 0;
+/**
+ * Makes a price list from the rows of a table: { id, file, loaded (ISO time), items, skipped, supplier }. Throws on a table
+ * without the price column or without positions.
+ */
+function priceListMake(file, rows, now) {
+  const r = priceTableParse(rows);
+  if (r.error) throw new Error(r.error);
+  if (!r.items.length) throw new Error('В файле нет ни одной позиции с ценой');
+  const sup = [...new Set(r.items.map(x => x.supplier).filter(Boolean))];
+  return {
+    id: 'pl' + Date.now().toString(36) + ++idSeq,
+    file: String(file || 'прайс'),
+    loaded: now || new Date().toISOString(),
+    items: r.items,
+    skipped: r.skipped,
+    supplier: sup.length === 1 ? sup[0] : sup.length ? sup.length + ' поставщ.' : ''
+  };
+}
+
+/**
+ * Loads a price file into the list of prices (a file of the same name replaces the earlier one in its place), saves the lists in the
+ * browser. Returns the list. Throws a readable error when the file cannot be used.
+ * @param {string} file name of the file
+ * @param {Uint8Array} u8
+ */
+async function priceAddFile(file, u8) {
+  const list = priceListMake(file, await priceFileRows(u8));
+  const i = priceState.lists.findIndex(l => l.file === list.file);
+  if (i >= 0) priceState.lists.splice(i, 1, list);
+  else priceState.lists.push(list);
+  priceIndexDrop();
+  await priceSave();
+  return list;
+}
+/** Removes a list. */
+async function priceRemove(id) {
+  priceState.lists = priceState.lists.filter(l => l.id !== id);
+  priceIndexDrop();
+  await priceSave();
+}
+/** Moves a list in the order of priority: d = -1 earlier (asked first), +1 later. */
+async function priceMove(id, d) {
+  const L = priceState.lists,
+    i = L.findIndex(l => l.id === id),
+    j = i + d;
+  if (i < 0 || j < 0 || j >= L.length) return;
+  [L[i], L[j]] = [L[j], L[i]];
+  priceIndexDrop();
+  await priceSave();
+}
+
+/* ---- storage in the browser: IndexedDB, in its absence localStorage (with a check of the size) ---- */
+const DB = 'kontur-prices',
+  LS = 'kontur.prices';
+const LS_MAX = 4.5e6;
+/** Opens the IndexedDB of the prices. */
+const idbDb = () =>
+  new Promise((res, rej) => {
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+/** Runs f(store) in a transaction of the IndexedDB of the prices; resolves with its request result. */
+const idbDo = (mode, f) =>
+  idbDb().then(
+    db =>
+      new Promise((res, rej) => {
+        const t = db.transaction('kv', mode),
+          q = f(t.objectStore('kv'));
+        t.oncomplete = () => {
+          db.close();
+          res(q && q.result);
+        };
+        t.onerror = t.onabort = () => {
+          db.close();
+          rej(t.error);
+        };
+      })
+  );
+/** The default backend: { get() → lists | null, set(lists) } over IndexedDB or localStorage; null when the browser has neither. */
+function priceBackendAuto() {
+  if (typeof indexedDB !== 'undefined' && indexedDB && typeof indexedDB.open === 'function')
+    return {
+      name: 'IndexedDB',
+      get: () => idbDo('readonly', s => s.get('lists')).then(v => v || null),
+      set: v => idbDo('readwrite', s => s.put(v, 'lists'))
+    };
+  let ls = null;
+  try {
+    ls = typeof localStorage !== 'undefined' ? localStorage : null;
+  } catch (e) {
+    ls = null;
+  }
+  if (!ls) return null;
+  return {
+    name: 'localStorage',
+    get: async () => {
+      const t = ls.getItem(LS);
+      return t ? JSON.parse(t) : null;
+    },
+    set: async v => {
+      const t = JSON.stringify(v);
+      if (t.length > LS_MAX) throw new Error('Прайс слишком большой для хранилища браузера (нужен IndexedDB)');
+      ls.setItem(LS, t);
+    }
+  };
+}
+/** Replaces the backend of the storage (tests): { get(), set(lists) } or null for none. */
+function priceStoreUse(b) {
+  priceState.backend = b;
+}
+/** Saves the lists in the browser; on a failure keeps them in memory and puts the reason in priceState.error. */
+async function priceSave() {
+  priceState.error = '';
+  try {
+    const b = priceState.backend || (priceState.backend = priceBackendAuto());
+    if (b) await b.set(JSON.parse(JSON.stringify(priceState.lists)));
+    else priceState.error = 'Браузер не хранит файлы: прайс останется только до закрытия страницы';
+  } catch (e) {
+    priceState.error = 'Прайс не сохранён в браузере: ' + (e && e.message ? e.message : e);
+  }
+}
+/** Reads the saved lists (once; a broken record is ignored). Returns the lists. */
+async function priceLoad() {
+  try {
+    const b = priceState.backend || (priceState.backend = priceBackendAuto());
+    const v = b ? await b.get() : null;
+    if (Array.isArray(v))
+      priceState.lists = v
+        .filter(l => l && Array.isArray(l.items) && typeof l.file === 'string')
+        .map(l => ({ skipped: [], supplier: '', ...l }));
+  } catch (e) {
+    priceState.error = 'Не удалось прочитать сохранённые цены: ' + (e && e.message ? e.message : e);
+  }
+  priceState.ready = true;
+  priceIndexDrop();
+  return priceState.lists;
+}
+
+/* ---- matching ---- */
+let IDX = new WeakMap();
+/** Forgets the indexes of the lists (after the lists or their order changed). */
+const priceIndexDrop = () => {
+  IDX = new WeakMap();
+};
+/** Indexes of a list: article → position, name → position (the first of equal ones wins). */
+function idxOf(l) {
+  let x = IDX.get(l);
+  if (!x) {
+    x = { art: new Map(), name: new Map() };
+    for (const it of l.items) {
+      const a = priceArt(it.art),
+        n = priceNorm(it.name);
+      if (a && !x.art.has(a)) x.art.set(a, it);
+      if (n && !x.name.has(n)) x.name.set(n, it);
+    }
+    IDX.set(l, x);
+  }
+  return x;
+}
+/** Article of a specification row: the field `art`, or «арт. …» written in the name; '' when there is none. */
+function rowArt(r) {
+  if (r.art && priceArt(r.art)) return String(r.art).trim();
+  const m = String(r.name || '').match(/арт\.?\s*:?\s*([A-Za-z0-9А-Яа-я][A-Za-z0-9А-Яа-я.\-/]*[A-Za-z0-9А-Яа-я])/);
+  return m ? m[1] : '';
+}
+/** Names of a row for matching: the whole name and without the area added by the specification («… · 12.5 м²»). */
+const rowNames = r => {
+  const n = priceNorm(r.name);
+  const s = n.replace(/ · [\d.,]+ м²$/, '');
+  return s === n ? [n] : [n, s];
+};
+/** Key of a position in the project snapshot: the article or «n:» + the normalised name. */
+function priceKey(r) {
+  const a = priceArt(rowArt(r));
+  return a || 'n:' + rowNames(r).pop();
+}
+/** The position of the first list (in the order of priority) that has the row: by article, otherwise by name. Returns {item, list} or null. */
+function listHit(r) {
+  const a = priceArt(rowArt(r)),
+    ns = rowNames(r);
+  for (const l of priceState.lists) {
+    const x = idxOf(l);
+    let it = a ? x.art.get(a) : null;
+    for (let k = 0; !it && k < ns.length; k++) it = x.name.get(ns[k]);
+    if (it) return { item: it, list: l };
+  }
+  return null;
+}
+/**
+ * Price of a specification row: { price, cur, src } or null. Sources: «<file>» of the list, «снимок в проекте», «справочник программы»
+ * (the price the row already carries from the catalogue of the program).
+ */
+function priceLookup(r) {
+  const h = listHit(r);
+  if (h) return { price: h.item.price, cur: h.item.cur || PRICE_CUR, src: h.list.file };
+  const snap = S.x && S.x.prices && S.x.prices.items && S.x.prices.items[priceKey(r)];
+  if (snap && snap.price > 0) return { price: snap.price, cur: snap.cur || PRICE_CUR, src: 'снимок в проекте' };
+  if (r.price != null && r.price > 0) return { price: r.price, cur: r.cur || PRICE_CUR, src: 'справочник программы' };
+  return null;
+}
+
+/**
+ * Puts the prices into the rows: price, sum (rounded to kopecks), cur, src; null instead of a price when there is none.
+ * Returns new rows, the originals stay as they are.
+ */
+function priceApply(rows) {
+  return rows.map(r => {
+    const p = priceLookup(r);
+    const q = Number(r.q) || 0;
+    return {
+      ...r,
+      price: p ? p.price : null,
+      sum: p ? Math.round(p.price * q * 100) / 100 : null,
+      cur: p ? p.cur : '',
+      src: p ? p.src : ''
+    };
+  });
+}
+
+/**
+ * Totals of the rows with prices. Returns { secs: [{sec, n, priced, unpriced, sums: {currency: sum}}] in the order of the first row of
+ * the section, all: {n, priced, unpriced, sums} }. A row without a price is not summed, only counted in `unpriced`.
+ * @param {Array<{sec:string,price:number|null,sum:number|null,cur:string}>} rows
+ */
+function specTotals(rows) {
+  const mk = sec => ({ sec, n: 0, priced: 0, unpriced: 0, sums: {} });
+  const all = mk('Всего'),
+    by = new Map();
+  for (const r of rows) {
+    if (!by.has(r.sec)) by.set(r.sec, mk(r.sec));
+    for (const t of [by.get(r.sec), all]) {
+      t.n++;
+      if (r.price != null && r.sum != null) {
+        t.priced++;
+        const c = r.cur || PRICE_CUR;
+        t.sums[c] = Math.round(((t.sums[c] || 0) + r.sum) * 100) / 100;
+      } else t.unpriced++;
+    }
+  }
+  delete all.sec;
+  return { secs: [...by.values()], all };
+}
+
+/**
+ * What did not match: { file: [{list, items}] — positions of every loaded list that no row of the specification asks for;
+ * unpriced: [row] — rows without a price }.
+ * @param {Array<object>} rows rows with prices (priceApply)
+ */
+function priceReport(rows) {
+  const arts = new Set(),
+    names = new Set();
+  for (const r of rows) {
+    const a = priceArt(rowArt(r));
+    if (a) arts.add(a);
+    for (const n of rowNames(r)) names.add(n);
+  }
+  const file = priceState.lists.map(l => ({
+    list: l,
+    items: l.items.filter(
+      it => !((priceArt(it.art) && arts.has(priceArt(it.art))) || (priceNorm(it.name) && names.has(priceNorm(it.name))))
+    )
+  }));
+  return { file, unpriced: rows.filter(r => r.price == null) };
+}
+
+/**
+ * Writes the snapshot of the prices of the rows that took them from a list into the project (S.x.prices = { at, items: { key: {price, cur, src, name} } }),
+ * so that the project opens with the prices on another computer. The earlier snapshot is replaced. Returns the number of positions.
+ */
+function priceSnapshotSave(rows) {
+  const items = {};
+  for (const r of rows)
+    if (r.price != null && r.src && r.src !== 'справочник программы')
+      items[priceKey(r)] = { price: r.price, cur: r.cur, src: r.src, name: r.name };
+  pushUndo();
+  if (Object.keys(items).length) S.x.prices = { at: new Date().toISOString(), items };
+  else delete S.x.prices;
+  changed();
+  return Object.keys(items).length;
+}
+
+/**
+ * The template of a price file for the rows of the specification: .xlsx with the columns Артикул, Название, Ед., Количество
+ * (for reference), Цена (empty), Валюта, Поставщик, Дата; one line per position (equal positions of different sections are summed).
+ * @param {Array<{name:string,art?:string,u?:string,unit?:string,q:number}>} rows
+ */
+function priceTemplate(rows) {
+  const by = new Map();
+  for (const r of rows) {
+    const k = priceKey(r);
+    if (!by.has(k)) by.set(k, { art: rowArt(r), name: r.name, unit: r.unit || r.u || '', q: 0 });
+    by.get(k).q += Number(r.q) || 0;
+  }
+  const head = ['Артикул', 'Название', 'Ед.', 'Количество (справочно)', 'Цена', 'Валюта', 'Поставщик', 'Дата'].map(
+    v => ({ v, s: 'h' })
+  );
+  return xlsxWrite({
+    name: 'Цены',
+    cols: [16, 60, 8, 14, 14, 10, 18, 12],
+    freeze: true,
+    rows: [
+      head,
+      ...[...by.values()].map(x => [
+        x.art,
+        x.name,
+        x.unit,
+        { v: Math.round(x.q * 100) / 100, s: 'q' },
+        null,
+        null,
+        null,
+        null
+      ])
+    ]
+  });
+}
+
+// ===== blocks/spec/spec-table.js =====
+/**
+ * blocks/spec/spec-table
+ *
+ * The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum,
+ * foldable sections with totals, the bar (prices window, template, Excel, CSV, search), the window of the price lists, the files.
+ * Rows come from spec.js (specRowsPriced); the prices — from spec-prices.js. No price → the price and the sum cells are empty.
+ */
+
+
+
+
+
+
+/** Rounds to hundredths. */
+const rnd2 = v => Math.round(v * 100) / 100;
+/** Units that are counted in pieces: the quantity is printed as an integer. */
+const PIECE = ['шт', 'уп', 'л', 'компл'];
+/** Hooks of the host: rows() → priced rows (all levels), rerender() redraws the view. Set by initSpecTable. */
+const host = { rows: () => [], rerender: () => {} };
+/** Titles of the sections folded by the person (kept between redraws). */
+const folded = new Set();
+/** Rows of the last drawing (the miniatures are filled lazily by the index of a row). */
+let tblShown = [];
+
+/** Money with the currency: «389 000 ₸», «12,50 $» (no kopecks for a whole sum). */
+function fmtPrice(n, cur) {
+  return (
+    n.toLocaleString('ru-RU', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) +
+    ' ' +
+    cur
+  );
+}
+/** Quantity as the table prints it. */
+const fmtQ = r => (PIECE.includes(r.u) ? String(Math.round(r.q)) : rnd2(r.q).toFixed(2));
+/** «1 позиция», «2 позиции», «5 позиций». */
+function plPos(n) {
+  const a = n % 100,
+    b = n % 10;
+  return `${n} ${a >= 11 && a <= 14 ? 'позиций' : b === 1 ? 'позиция' : b >= 2 && b <= 4 ? 'позиции' : 'позиций'}`;
+}
+/** Sums by currency as text: «1 000 ₸ · 5 $». */
+const sumsText = sums =>
+  Object.entries(sums)
+    .map(([c, v]) => fmtPrice(v, c))
+    .join(' · ');
+
+/* ------------------------------------------------------------------ miniatures */
+
+/** Source of the miniatures: fn(row) → a data URL of a small picture (PNG / JPEG / WebP) or null. Registered by the interface (ui/spec-thumbs.js). */
+let thumbSource = null;
+/** Registers the source of the miniatures of the rows (a row with `asset` — a catalogue item, `lib` — a library model). */
+function specThumbProvider(fn) {
+  thumbSource = fn;
+}
+const THUMBS = new Map();
+/** True for a PNG / JPEG / WebP data URL (anything else from a file is not shown). */
+const thumbOk = t => typeof t === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(t);
+/** Does the row have anything to draw a miniature from. */
+const hasThumb = r => !!(r.thumb || r.asset || r.lib);
+/** The miniature of a row (cached by the model): data URL or null. Renders on the first call. */
+function specThumb(r) {
+  if (r.thumb) return thumbOk(r.thumb) ? r.thumb : null;
+  const k = r.asset ? 'a:' + r.asset : r.lib ? 'l:' + r.lib : '';
+  if (!k || !thumbSource) return null;
+  if (THUMBS.has(k)) return THUMBS.get(k);
+  let u = null;
+  try {
+    u = thumbSource(r);
+  } catch (e) {
+    u = null;
+  }
+  u = thumbOk(u) ? u : null;
+  // a miniature that could not be drawn now (the model is still loading) is not remembered
+  if (u) THUMBS.set(k, u);
+  return u;
+}
+/** Draws the miniatures of the visible rows one after another (a few per frame): nothing is rendered for rows outside the screen. */
+function fillThumbs(root) {
+  const els = [...root.querySelectorAll('.spimg[data-ri]')];
+  if (!els.length) return;
+  const queue = [];
+  let busy = false;
+  const pump = () => {
+    busy = true;
+    const t0 = Date.now();
+    while (queue.length && Date.now() - t0 < 24) {
+      const el = queue.shift(),
+        r = tblShown[+el.dataset.ri];
+      const u = r && specThumb(r);
+      if (u) el.innerHTML = `<img src="${esc(u)}" alt="" width="40" height="40">`;
+    }
+    if (queue.length) setTimeout(pump, 0);
+    else busy = false;
+  };
+  const add = el => {
+    queue.push(el);
+    if (!busy) setTimeout(pump, 0);
+  };
+  if (typeof IntersectionObserver === 'function') {
+    const io = new IntersectionObserver(
+      es =>
+        es.forEach(x => {
+          if (x.isIntersecting) {
+            io.unobserve(x.target);
+            add(x.target);
+          }
+        }),
+      { root: null, rootMargin: '200px' }
+    );
+    els.forEach(el => io.observe(el));
+  } else els.slice(0, 60).forEach(add);
+}
+
+/* ------------------------------------------------------------------ table */
+
+/** HTML of one section (title, table, totals). `rows` are the priced rows of the section, `i0` the index of the first one in `tblShown`. */
+function sectionHtml(sec, rows, i0, legacyPriced) {
+  const T = specTotals(rows).all;
+  const body = rows
+    .map((r, k) => {
+      const i = i0 + k;
+      return `<tr data-ids="${esc((r.ids || []).join(','))}" data-ri="${escNum(i)}"><td class="spth" data-l="">${hasThumb(r) ? `<span class="spimg" data-ri="${escNum(i)}"></span>` : ''}</td><td data-l="Наименование">${esc(r.name)}</td><td data-l="Артикул">${esc(r.art)}</td><td class="n" data-l="Кол-во">${esc(fmtQ(r))}</td><td data-l="Ед.">${esc(r.u)}</td><td class="n" data-l="Цена"${r.price != null ? ` title="Источник цены: ${esc(r.src)}"` : ''}>${r.price != null ? esc(fmtPrice(r.price, r.cur)) : ''}</td><td class="n" data-l="Сумма">${r.sum != null ? esc(fmtPrice(r.sum, r.cur)) : ''}</td></tr>`;
+    })
+    .join('');
+  let tot = '';
+  if (T.priced) {
+    const cs = Object.entries(T.sums);
+    tot = cs
+      .map(
+        ([c, v], k) =>
+          `<tr class="tot"><td colspan="6">${k ? '' : `Итого по разделу${T.unpriced ? ` · без цены: ${esc(plPos(T.unpriced))}` : ''}`}</td><td class="n">${esc(fmtPrice(v, c))}</td></tr>`
+      )
+      .join('');
+  }
+  const f = folded.has(sec);
+  return (
+    `<div class="spsec${f ? ' fold' : ''}" data-sec="${esc(sec)}" role="button" tabindex="0" aria-expanded="${!f}"><h3>${esc(sec)}</h3></div><div class="tblwrap"${f ? ' hidden' : ''}><table class="sp"${legacyPriced ? ' data-priced="1"' : ''}><thead><tr><th class="spth"></th><th>Наименование</th><th>Артикул</th><th style="text-align:right">Кол-во</th><th>Ед.</th><th style="text-align:right">Цена</th><th style="text-align:right">Сумма</th></tr></thead><tbody>` +
+    body +
+    tot +
+    '</tbody></table></div>'
+  );
+}
+
+/**
+ * HTML of the whole view: the bar, the sections of the priced rows, the grand total. Rows of one section follow one another.
+ * Remembers the rows for the lazy miniatures.
+ * @param {Array<object>} rows rows with prices (specRowsPriced)
+ */
+function specTableHtml(rows) {
+  tblShown = rows;
+  if (!rows.length) return '<h2>Спецификация проекта</h2><p>В проекте пока нет элементов.</p>';
+  const T = specTotals(rows);
+  const priced = T.all.priced > 0;
+  const snap = S.x && S.x.prices && S.x.prices.items ? Object.keys(S.x.prices.items).length : 0;
+  let h = `<h2>Спецификация проекта</h2><p class="sub">Собирается из модели автоматически. Площади стен — за вычетом проёмов; материалы Кнауф — по нормам расхода на 1 м²; кабель — с опусками к устройствам и запасом на подключение; воздуховоды — с опусками к решёткам. Щелчок по строке выделяет элементы на плане. Цены берутся из файла цен («Цены…»); где цены нет, цена и сумма не показываются.</p>`;
+  h += `<div class="spbar"><button class="btn pri" data-spa="prices">Цены…</button><button class="btn" data-spa="template">Скачать шаблон цен</button><button class="btn" data-spa="xlsx">Excel</button><button class="btn" id="specAlbumBtn" title="Альбом спецификации: A4 вертикально, титул, содержание, таблицы с ценами — печать / PDF">Альбом (PDF)</button><button class="btn" data-spa="csv">CSV</button><input type="search" id="spFind" class="spfind" placeholder="Найти позицию" aria-label="Найти позицию"><span class="spsum">${
+    priced
+      ? `Итого: <b>${esc(sumsText(T.all.sums))}</b>${T.all.unpriced ? ` · без цены: ${plPos(T.all.unpriced)} из ${T.all.n}` : ''}`
+      : `Цены не заданы: ${plPos(T.all.n)} без цены${priceState.lists.length ? '' : ' — загрузите файл цен'}`
+  }${snap ? ` · в проекте сохранено цен: ${escNum(snap)}` : ''}</span></div>`;
+  // a table is a run of rows with the same `tbl`; two tables may carry the same title (the base rows and the filled ones)
+  for (let i = 0; i < rows.length; ) {
+    let j = i;
+    while (j < rows.length && rows[j].tbl === rows[i].tbl) j++;
+    h += sectionHtml(rows[i].sec, rows.slice(i, j), i, !!rows[i].legacyPriced);
+    i = j;
+  }
+  if (priced) {
+    h += `<div class="sptot">Общий итог${T.all.unpriced ? ` (без цены: ${plPos(T.all.unpriced)})` : ''}: <b>${esc(sumsText(T.all.sums))}</b></div>`;
+  }
+  return h;
+}
+
+/** After the view is put into the page: the miniatures are drawn lazily. */
+function specTableAfter(root) {
+  fillThumbs(root);
+}
+
+/* ------------------------------------------------------------------ files */
+
+/** Today as YYYY-MM-DD (the date in the names of the files). */
+const today = () => new Date().toISOString().slice(0, 10);
+/** Hands the bytes to the browser as a file to save. Returns true on success. */
+function downloadBytes(name, bytes, mime) {
+  try {
+    const u = URL.createObjectURL(new Blob([bytes], { type: mime }));
+    const a = document.createElement('a');
+    a.href = u;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 4000);
+    log(`Сохранено: ${name}`);
+    return true;
+  } catch (e) {
+    log('Сохранение файлов недоступно в этом окне', true);
+    return false;
+  }
+}
+const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+/**
+ * The specification as a sheet of .xlsx: header, sections with their positions (numbers are numbers) and totals by currency,
+ * the grand total at the end. `rows` — priced rows.
+ * @param {Array<object>} rows
+ */
+function specXlsx(rows) {
+  const H = ['Наименование', 'Артикул', 'Кол-во', 'Ед.', 'Цена', 'Валюта', 'Сумма', 'Источник цены'].map(v => ({
+    v,
+    s: 'h'
+  }));
+  const out = [H];
+  const T = specTotals(rows);
+  const tot = (label, t, bold) => {
+    const cs = Object.entries(t.sums);
+    const note = t.unpriced ? `без цены: ${plPos(t.unpriced)}` : '';
+    if (!cs.length) {
+      if (note) out.push([{ v: label, s: 'b' }, null, null, null, null, null, null, note]);
+      return;
+    }
+    cs.forEach(([c, v], k) =>
+      out.push([{ v: label, s: 'b' }, null, null, null, null, c, { v, s: bold ? 'bm' : 'm' }, k ? '' : note])
+    );
+  };
+  for (const t of T.secs) {
+    out.push([{ v: t.sec, s: 'b' }]);
+    for (const r of rows.filter(x => x.sec === t.sec))
+      out.push([
+        r.name,
+        r.art || null,
+        { v: PIECE.includes(r.u) ? Math.round(r.q) : rnd2(r.q), s: 'q' },
+        r.u,
+        r.price != null ? { v: r.price, s: 'm' } : null,
+        r.price != null ? r.cur : null,
+        r.sum != null ? { v: r.sum, s: 'm' } : null,
+        r.price != null ? r.src : null
+      ]);
+    tot('Итого по разделу', t, false);
+  }
+  tot('ВСЕГО', T.all, true);
+  return xlsxWrite({ name: 'Спецификация', cols: [64, 16, 10, 8, 14, 9, 16, 24], freeze: true, rows: out });
+}
+/** The specification as the text of .csv: one line per position with the section, the totals by currency at the end. */
+function specCsv(rows) {
+  const out = [['Раздел', 'Наименование', 'Артикул', 'Кол-во', 'Ед.', 'Цена', 'Валюта', 'Сумма', 'Источник цены']];
+  for (const r of rows)
+    out.push([
+      r.sec,
+      r.name,
+      r.art || '',
+      PIECE.includes(r.u) ? Math.round(r.q) : rnd2(r.q),
+      r.u,
+      r.price != null ? r.price : '',
+      r.price != null ? r.cur : '',
+      r.sum != null ? r.sum : '',
+      r.price != null ? r.src : ''
+    ]);
+  const T = specTotals(rows).all;
+  for (const [c, v] of Object.entries(T.sums))
+    out.push(['ИТОГО', '', '', '', '', '', c, v, T.unpriced ? `без цены: ${plPos(T.unpriced)}` : '']);
+  return csvWrite(out);
+}
+
+/** Saves the specification of the whole project as a file: kind 'xlsx' (Excel) or 'csv'. Returns true when the file was handed over. */
+function specSave(kind) {
+  const rows = host.rows();
+  if (!rows.length) {
+    log('В проекте пока нет позиций', true);
+    return false;
+  }
+  if (kind === 'csv')
+    return downloadBytes(
+      `спецификация_${today()}.csv`,
+      new TextEncoder().encode(specCsv(rows)),
+      'text/csv;charset=utf-8'
+    );
+  return downloadBytes(`спецификация_${today()}.xlsx`, specXlsx(rows), XLSX_MIME);
+}
+
+/* ------------------------------------------------------------------ window of the prices */
+
+let pwin = null,
+  pnote = '';
+/** The date part of an ISO time. */
+const fmtDate = s => (s ? String(s).slice(0, 10) : '');
+
+/** HTML of the window of the price files: the bar, the lists in the order of priority, the unmatched positions. */
+function pricesHtml() {
+  const rows = host.rows();
+  const R = priceReport(rows);
+  const T = specTotals(rows).all;
+  const L = priceState.lists;
+  const snap = S.x && S.x.prices && S.x.prices.items ? Object.keys(S.x.prices.items).length : 0;
+  let h = `<p class="hint">Файл цен — <b>.xlsx</b> или <b>.csv</b> (UTF-8, разделитель «;» или «,»), в первой строке заголовки: <b>Артикул</b>, <b>Название</b>, <b>Ед.</b>, <b>Цена</b>, <b>Валюта</b>, <b>Поставщик</b>, <b>Дата</b>. Обязательны «Цена» и «Артикул» или «Название». Позиция ищется по артикулу, иначе по точному названию. Без валюты цена считается в ₸. Прайс хранится в этом браузере, в проект не записывается (кнопка «Сохранить цены в проект» кладёт цены использованных позиций).</p>`;
+  h += `<div class="spbar"><button class="btn pri" data-pa="load">Загрузить файл…</button><button class="btn" data-pa="template">Скачать шаблон цен</button><button class="btn" data-pa="save"${T.priced ? '' : ' disabled'}>Сохранить цены в проект</button>${snap ? `<button class="btn" data-pa="unsave">Убрать цены из проекта (${escNum(snap)})</button>` : ''}</div>`;
+  if (pnote) h += `<p class="spnote" role="status">${esc(pnote)}</p>`;
+  if (priceState.error) h += `<p class="spnote warn" role="alert">${esc(priceState.error)}</p>`;
+  if (!L.length) h += '<p>Файлы цен не загружены.</p>';
+  else {
+    h += `<p class="hint">Порядок — приоритет: позиция берётся из первого файла, где она есть. Затем — цены, сохранённые в проекте, затем — справочник программы.</p><table class="sp spprices"><thead><tr><th>№</th><th>Файл</th><th style="text-align:right">Позиций</th><th>Поставщик</th><th>Загружен</th><th></th></tr></thead><tbody>`;
+    h += L.map(
+      (l, i) =>
+        `<tr data-id="${esc(l.id)}"><td>${escNum(i + 1)}</td><td>${esc(l.file)}</td><td class="n">${l.items.length}${l.skipped && l.skipped.length ? ` <span class="hint" title="Строки без цены в файле не учитываются">(пропущено ${l.skipped.length})</span>` : ''}</td><td>${esc(l.supplier)}</td><td>${esc(fmtDate(l.loaded))}</td><td class="r"><button class="btn" data-pa="up" aria-label="Выше"${i ? '' : ' disabled'}>↑</button> <button class="btn" data-pa="down" aria-label="Ниже"${i < L.length - 1 ? '' : ' disabled'}>↓</button> <button class="btn danger" data-pa="del" aria-label="Удалить файл">Удалить</button></td></tr>`
+    ).join('');
+    h += '</tbody></table>';
+  }
+  h += `<p class="spnote">В спецификации ${esc(plPos(T.n))}: с ценой — ${escNum(T.priced)}, без цены — ${escNum(T.unpriced)}.</p>`;
+  const un = R.file.filter(f => f.items.length);
+  if (un.length)
+    h += `<details><summary>Строки файлов, которых нет в спецификации (${escNum(un.reduce((n, f) => n + f.items.length, 0))})</summary>${un
+      .map(
+        f =>
+          `<p class="hint">${esc(f.list.file)}</p><ul class="spl">${f.items
+            .slice(0, 100)
+            .map(it => `<li>${esc(it.art ? it.art + ' · ' : '')}${esc(it.name)}</li>`)
+            .join('')}${f.items.length > 100 ? `<li>… ещё ${f.items.length - 100}</li>` : ''}</ul>`
+      )
+      .join('')}</details>`;
+  if (R.unpriced.length)
+    h += `<details><summary>Позиции спецификации без цены (${R.unpriced.length})</summary><ul class="spl">${R.unpriced
+      .slice(0, 200)
+      .map(r => `<li>${esc(r.art ? r.art + ' · ' : '')}${esc(r.name)} <span class="hint">${esc(r.sec)}</span></li>`)
+      .join('')}${R.unpriced.length > 200 ? `<li>… ещё ${R.unpriced.length - 200}</li>` : ''}</ul></details>`;
+  return h;
+}
+/** Redraws the window of the prices when it is open. */
+function refreshWin() {
+  if (pwin && !pwin.el.hidden) pwin.setBody(pricesHtml());
+}
+/** Opens the window of the price lists: load, order, delete, unmatched positions, the snapshot in the project. */
+function openPrices() {
+  pnote = '';
+  if (!pwin) {
+    pwin = openWindow({
+      id: 'spPrices',
+      title: 'Цены спецификации',
+      sub: 'файлы цен · приоритет · несопоставленные позиции',
+      size: 'l',
+      body: ''
+    });
+    pwin.body.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-pa]');
+      if (!b) return;
+      const id = (b.closest('tr[data-id]') || { dataset: {} }).dataset.id;
+      priceAction(b.dataset.pa, id);
+    });
+  }
+  pwin.el.hidden = false;
+  pwin.setBody(pricesHtml());
+}
+/** Action of a button of the window of the prices: load, template, save in the project, move, delete. */
+async function priceAction(a, id) {
+  if (a === 'load') return $('#spPriceIn').click();
+  if (a === 'template') return downloadTemplate();
+  if (a === 'save') {
+    const n = priceSnapshotSave(host.rows());
+    pnote = n ? `В проект сохранены цены ${plPos(n)}` : 'Нет цен из файлов для сохранения';
+    log(pnote);
+  } else if (a === 'unsave') {
+    priceSnapshotSave([]);
+    pnote = 'Цены убраны из проекта';
+  } else if (a === 'up') await priceMove(id, -1);
+  else if (a === 'down') await priceMove(id, 1);
+  else if (a === 'del') await priceRemove(id);
+  else return;
+  host.rerender();
+  refreshWin();
+}
+/** Saves the template of a price file for the positions of the specification. */
+function downloadTemplate() {
+  const rows = host.rows();
+  if (!rows.length) return log('В проекте пока нет позиций для шаблона', true);
+  downloadBytes(`шаблон-цен_${today()}.xlsx`, priceTemplate(rows), XLSX_MIME);
+}
+/** Reads the chosen price file(s). */
+async function onPriceFile(files) {
+  for (const f of files) {
+    try {
+      const l = await priceAddFile(f.name, new Uint8Array(await f.arrayBuffer()));
+      pnote = `Загружен файл «${f.name}»: ${plPos(l.items.length)} с ценой${l.skipped.length ? `, пропущено строк без цены: ${l.skipped.length}` : ''}`;
+      log(pnote);
+    } catch (e) {
+      pnote = `Файл «${f.name}» не загружен: ${e && e.message ? e.message : e}`;
+      log(pnote, true);
+    }
+  }
+  host.rerender();
+  openPrices();
+}
+
+/**
+ * Wires the bar and the sections of the view (a click on a section title folds it, the search) and the price file input.
+ * @param {{rows:()=>object[], rerender:()=>void}} h
+ */
+function initSpecTable(h) {
+  host.rows = h.rows;
+  host.rerender = h.rerender;
+  if (!$('#spPriceIn')) {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.id = 'spPriceIn';
+    inp.hidden = true;
+    inp.accept = '.xlsx,.csv,.tsv,.txt';
+    inp.multiple = true;
+    inp.addEventListener('change', () => {
+      const fs = [...inp.files];
+      inp.value = '';
+      if (fs.length) onPriceFile(fs);
+    });
+    document.body.appendChild(inp);
+  }
+  const root = $('#spec');
+  const fold = h3 => {
+    const sec = h3.dataset.sec,
+      on = !folded.has(sec);
+    if (on) folded.add(sec);
+    else folded.delete(sec);
+    h3.classList.toggle('fold', on);
+    h3.setAttribute('aria-expanded', String(!on));
+    const w = h3.nextElementSibling;
+    if (w) w.hidden = on;
+  };
+  root.addEventListener('click', e => {
+    const h3 = e.target.closest('.spsec');
+    if (h3) return fold(h3);
+    const b = e.target.closest('[data-spa]');
+    if (!b) return;
+    e.stopPropagation();
+    const a = b.dataset.spa;
+    if (a === 'prices') openPrices();
+    else if (a === 'template') downloadTemplate();
+    else if (a === 'xlsx' || a === 'csv') specSave(a);
+  });
+  root.addEventListener('keydown', e => {
+    const h3 = e.target.closest && e.target.closest('.spsec');
+    if (h3 && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      fold(h3);
+    }
+  });
+  root.addEventListener('input', e => {
+    if (!e.target.matches || !e.target.matches('#spFind')) return;
+    const q = e.target.value.trim().toLowerCase();
+    root.querySelectorAll('table.sp tbody tr[data-ri]').forEach(tr => {
+      tr.hidden = !!q && !tr.textContent.toLowerCase().includes(q);
+    });
+  });
+}
+
 // ===== blocks/views/mf-iso.js =====
 /**
  * blocks/views/mf-iso
@@ -144012,6 +145172,10 @@ function xBoot() {
     commandsState,
     mkDim3,
     sheetsHTML,
+    specAlbumDoc,
+    albumSheetsDoc,
+    openSpecAlbum,
+    openAlbumEditor,
     enterMS,
     exitMS,
     sheetCanvas,
@@ -187510,6 +188674,8 @@ function profileRowPut(put, section, [k, n, q, u, x], id) {
       r.pcs = (r.pcs || []).concat(x.pcs);
       r.q = profileBars(r.pcs, x.stock).length;
     } else r.q += q ?? 1;
+    // x.lib — the id of the library model of the row: the specification draws its miniature from the geometry of that model
+    if (x && x.lib) r.lib = x.lib;
     r.ids.push(id);
   });
 }
@@ -221162,6 +222328,409 @@ function panelDesignations() {
   return { byMod, byGroup, kind };
 }
 
+// ===== blocks/spec/spec-xlsx.js =====
+/**
+ * blocks/spec/spec-xlsx
+ *
+ * Tables as files without outside packages: ZIP (stored on writing, stored or deflated on reading), the minimal .xlsx (one sheet,
+ * numbers as numbers, column widths, header row, bold rows) and .csv. Pure functions, no DOM: the price list reads .xlsx / .csv
+ * through them (spec-prices.js) and the specification is written through them (spec-table.js).
+ */
+/** Limit of what one file of an archive may unpack into, bytes (the price list is a table, not a picture archive). */
+const ZIP_MAX = 64 * 1024 * 1024;
+const TD = new TextDecoder(),
+  TE = new TextEncoder();
+
+let XCRC_T = null;
+/** CRC-32 of bytes (the checksum of a zip entry). */
+function xcrc32(u8) {
+  if (!XCRC_T) {
+    XCRC_T = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      XCRC_T[n] = c >>> 0;
+    }
+  }
+  let c = 0xffffffff;
+  for (let i = 0; i < u8.length; i++) c = XCRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+/**
+ * ZIP archive (stored, UTF-8 names) of [name, Uint8Array | string] pairs → Uint8Array.
+ * @param {Array<[string, Uint8Array|string]>} files
+ */
+function zipWrite(files) {
+  const parts = [],
+    cen = [];
+  let off = 0;
+  for (const [name, data0] of files) {
+    const data = typeof data0 === 'string' ? TE.encode(data0) : data0,
+      nm = TE.encode(name),
+      crc = xcrc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true);
+    lh.setUint16(4, 20, true);
+    lh.setUint16(6, 0x0800, true);
+    lh.setUint32(14, crc, true);
+    lh.setUint32(18, data.length, true);
+    lh.setUint32(22, data.length, true);
+    lh.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(lh.buffer), nm, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true);
+    ch.setUint16(4, 20, true);
+    ch.setUint16(6, 20, true);
+    ch.setUint16(8, 0x0800, true);
+    ch.setUint32(16, crc, true);
+    ch.setUint32(20, data.length, true);
+    ch.setUint32(24, data.length, true);
+    ch.setUint16(28, nm.length, true);
+    ch.setUint32(42, off, true);
+    cen.push(new Uint8Array(ch.buffer), nm);
+    off += 30 + nm.length + data.length;
+  }
+  const csize = cen.reduce((n, p) => n + p.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, csize, true);
+  end.setUint32(16, off, true);
+  const all = [...parts, ...cen, new Uint8Array(end.buffer)];
+  const out = new Uint8Array(all.reduce((n, p) => n + p.length, 0));
+  let o = 0;
+  for (const p of all) {
+    out.set(p, o);
+    o += p.length;
+  }
+  return out;
+}
+
+/** Unpacks deflate-raw bytes by streaming; throws when the output passes `want` (declared length) or the common limit. */
+async function inflateRaw(u8, want) {
+  if (typeof DecompressionStream !== 'function') throw new Error('В этом браузере нет распаковки .xlsx');
+  const lim = Math.min(ZIP_MAX, want);
+  const rd = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  const parts = [];
+  let n = 0;
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    n += value.length;
+    if (n > lim) {
+      rd.cancel().catch(() => {});
+      throw new Error('Файл повреждён: размер данных в архиве не совпадает');
+    }
+    parts.push(value);
+  }
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) {
+    out.set(p, o);
+    o += p.length;
+  }
+  return out;
+}
+
+/**
+ * Files of a ZIP archive → Map name → Uint8Array (found by the central directory; stored and deflated entries).
+ * Throws a readable error when the bytes are not a zip, use ZIP64 / encryption or unpack beyond the declared size.
+ * @param {Uint8Array} u8
+ * @returns {Promise<Map<string,Uint8Array>>}
+ */
+async function zipRead(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  let e = u8.length - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('Это не архив zip (файл .xlsx должен быть zip-архивом)');
+  const n = dv.getUint16(e + 10, true);
+  let p = dv.getUint32(e + 16, true);
+  if (n === 0xffff || p === 0xffffffff) throw new Error('Архив ZIP64 не поддерживается');
+  const out = new Map();
+  for (let i = 0; i < n; i++) {
+    if (p + 46 > u8.length || dv.getUint32(p, true) !== 0x02014b50) throw new Error('Повреждено оглавление архива');
+    const flag = dv.getUint16(p + 8, true),
+      method = dv.getUint16(p + 10, true),
+      csz = dv.getUint32(p + 20, true),
+      usz = dv.getUint32(p + 24, true),
+      nl = dv.getUint16(p + 28, true),
+      xl = dv.getUint16(p + 30, true),
+      cl = dv.getUint16(p + 32, true),
+      lh = dv.getUint32(p + 42, true);
+    const name = TD.decode(u8.subarray(p + 46, p + 46 + nl));
+    p += 46 + nl + xl + cl;
+    if (name.endsWith('/')) continue;
+    if (flag & 1) throw new Error('Файл зашифрован паролем: снимите защиту и загрузите снова');
+    if (usz > ZIP_MAX) throw new Error('В архиве слишком большой файл: ' + name);
+    if (lh + 30 > u8.length || dv.getUint32(lh, true) !== 0x04034b50) throw new Error('Повреждён архив: ' + name);
+    const st = lh + 30 + dv.getUint16(lh + 26, true) + dv.getUint16(lh + 28, true);
+    const body = u8.subarray(st, st + csz);
+    if (method === 0) out.set(name, body.slice());
+    else if (method === 8) {
+      const r = await inflateRaw(body, usz);
+      if (r.length !== usz) throw new Error('Файл повреждён: размер данных в архиве не совпадает');
+      out.set(name, r);
+    } else throw new Error('Архив сжат способом, который здесь не читается');
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------- CSV */
+
+/**
+ * Text of CSV → array of rows (arrays of strings). The delimiter (`;`, `,` or tab) is found by the first line; quotes, doubled
+ * quotes and line breaks inside quotes are understood; a BOM is dropped; empty lines are skipped.
+ * @param {string} text
+ * @returns {string[][]}
+ */
+function csvParse(text) {
+  text = String(text || '').replace(/^﻿/, '');
+  const first = text.split(/\r?\n/, 1)[0] || '';
+  let q = false;
+  const cnt = { ';': 0, ',': 0, '\t': 0 };
+  for (const ch of first) {
+    if (ch === '"') q = !q;
+    else if (!q && ch in cnt) cnt[ch]++;
+  }
+  const d = cnt[';'] >= cnt[','] && cnt[';'] >= cnt['\t'] && cnt[';'] > 0 ? ';' : cnt['\t'] > cnt[','] ? '\t' : ',';
+  const rows = [];
+  let row = [],
+    cur = '',
+    inq = false;
+  const endRow = () => {
+    row.push(cur);
+    cur = '';
+    if (row.some(c => c.trim() !== '')) rows.push(row);
+    row = [];
+  };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inq) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else inq = false;
+      } else cur += ch;
+    } else if (ch === '"' && cur === '') inq = true;
+    else if (ch === d) {
+      row.push(cur);
+      cur = '';
+    } else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      endRow();
+    } else cur += ch;
+  }
+  if (cur !== '' || row.length) endRow();
+  return rows;
+}
+
+/**
+ * Array of rows → text of CSV (`;` delimiter as Excel with a Russian locale expects it, quotes where needed, BOM first so that
+ * Excel reads UTF-8). A number is written with a comma decimal separator.
+ * @param {Array<Array<string|number|null>>} rows
+ * @param {string} [d]
+ */
+function csvWrite(rows, d = ';') {
+  const cell = v => {
+    if (v == null) return '';
+    let s = typeof v === 'number' ? String(v).replace('.', ',') : String(v);
+    if (/["\r\n]/.test(s) || s.includes(d)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  };
+  return '﻿' + rows.map(r => r.map(cell).join(d)).join('\r\n') + '\r\n';
+}
+
+/* ---------------------------------------------------------------- XLSX */
+
+/** Text for XML: characters XML 1.0 forbids are dropped, & < > " are escaped. */
+const xe = s =>
+  String(s)
+    // characters that XML 1.0 does not allow are dropped
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+/** Text from XML: the five named and the numeric character references are decoded. */
+const xu = s =>
+  s.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (m, g) => {
+    if (g === 'amp') return '&';
+    if (g === 'lt') return '<';
+    if (g === 'gt') return '>';
+    if (g === 'quot') return '"';
+    if (g === 'apos') return "'";
+    const c = g[1] === 'x' ? parseInt(g.slice(2), 16) : parseInt(g.slice(1), 10);
+    return c > 0 && c < 0x110000 ? String.fromCodePoint(c) : '';
+  });
+
+/** Column letters of a 0-based index: 0 → A, 26 → AA. */
+function xlsxCol(i) {
+  let s = '';
+  for (i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s;
+  return s;
+}
+
+/** Style keys of a cell for xlsxWrite: h — header, b — bold, m — money 0.00, bm — bold money, q — quantity, bq — bold quantity. */
+const XF = { h: 1, b: 2, m: 3, bm: 4, q: 5, bq: 6 };
+
+const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="#,##0.###"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8EEF4"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+
+/**
+ * One-sheet .xlsx → Uint8Array. Cell: string (text), number (a number in the file), null (empty) or { v, s } with the style key
+ * (h, b, m, bm, q, bq). `cols` — widths in characters; the first row is frozen when `freeze` is set.
+ * @param {{name?:string, cols?:number[], rows:Array<Array<string|number|null|{v:string|number|null,s?:string}>>, freeze?:boolean}} sheet
+ */
+function xlsxWrite(sheet) {
+  const name = String(sheet.name || 'Лист1')
+    .replace(/[\\/?*[\]:]/g, ' ')
+    .slice(0, 31);
+  let data = '';
+  sheet.rows.forEach((r, ri) => {
+    let cs = '';
+    r.forEach((c0, ci) => {
+      const c = c0 != null && typeof c0 === 'object' ? c0 : { v: c0 };
+      if (c.v == null || c.v === '') return;
+      const ref = xlsxCol(ci) + (ri + 1),
+        st = c.s && XF[c.s] ? ' s="' + XF[c.s] + '"' : '';
+      // the XML is put together by concatenation: every text goes through xe(), numbers are written as they are
+      if (typeof c.v === 'number' && isFinite(c.v)) cs += '<c r="' + ref + '"' + st + '><v>' + c.v + '</v></c>';
+      else cs += '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + xe(c.v) + '</t></is></c>';
+    });
+    data += '<row r="' + (ri + 1) + '">' + cs + '</row>';
+  });
+  const cols = (sheet.cols || []).length
+    ? '<cols>' +
+      sheet.cols
+        .map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + Number(w) + '" customWidth="1"/>')
+        .join('') +
+      '</cols>'
+    : '';
+  const view = sheet.freeze
+    ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+    : '';
+  const X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  return zipWrite([
+    [
+      '[Content_Types].xml',
+      X +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'
+    ],
+    [
+      '_rels/.rels',
+      X +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'
+    ],
+    [
+      'xl/workbook.xml',
+      X +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' +
+        xe(name) +
+        '" sheetId="1" r:id="rId1"/></sheets></workbook>'
+    ],
+    [
+      'xl/_rels/workbook.xml.rels',
+      X +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'
+    ],
+    ['xl/styles.xml', STYLES],
+    [
+      'xl/worksheets/sheet1.xml',
+      X +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        view +
+        cols +
+        '<sheetData>' +
+        data +
+        '</sheetData></worksheet>'
+    ]
+  ]);
+}
+
+/** Column index (0-based) of a cell reference like «C12». */
+function refCol(ref) {
+  let n = 0;
+  for (const ch of ref) {
+    const c = ch.charCodeAt(0);
+    if (c < 65 || c > 90) break;
+    n = n * 26 + (c - 64);
+  }
+  return n - 1;
+}
+
+/**
+ * First sheet of an .xlsx → array of rows (strings; numbers are kept as numbers). Shared strings, inline strings, numbers,
+ * booleans and formula results (the cached value) are read; merged cells and styles are ignored; the row length is the last
+ * filled cell. Throws a readable error when the file is not a workbook.
+ * @param {Uint8Array} u8
+ * @returns {Promise<Array<Array<string|number>>>}
+ */
+async function xlsxRead(u8) {
+  const z = await zipRead(u8);
+  const txt = n => (z.has(n) ? TD.decode(z.get(n)) : null);
+  const wb = txt('xl/workbook.xml');
+  if (wb == null) throw new Error('Это не книга Excel (нет xl/workbook.xml)');
+  // the first sheet of the workbook: its relation id → the target file
+  let path = 'xl/worksheets/sheet1.xml';
+  const sh = wb.match(/<sheet\b[^>]*>/);
+  const rid = sh && (sh[0].match(/r:id="([^"]+)"/) || [])[1];
+  const rels = txt('xl/_rels/workbook.xml.rels');
+  if (rid && rels) {
+    for (const r of rels.match(/<Relationship\b[^>]*>/g) || []) {
+      if ((r.match(/\bId="([^"]+)"/) || [])[1] === rid) {
+        const t = (r.match(/\bTarget="([^"]+)"/) || [])[1];
+        if (t) path = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, '');
+      }
+    }
+  }
+  if (!z.has(path)) {
+    const any = [...z.keys()].find(k => /^xl\/worksheets\/[^/]+\.xml$/.test(k));
+    if (!any) throw new Error('В книге нет листов');
+    path = any;
+  }
+  const sst = [];
+  const ss = txt('xl/sharedStrings.xml');
+  if (ss)
+    for (const si of ss.match(/<si\b[\s\S]*?<\/si>|<si\s*\/>/g) || []) {
+      const plain = si.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '');
+      let s = '';
+      for (const t of plain.match(/<t\b[^>]*>[\s\S]*?<\/t>/g) || []) s += xu(t.replace(/^<t\b[^>]*>|<\/t>$/g, ''));
+      sst.push(s);
+    }
+  const sheet = txt(path);
+  const rows = [];
+  const MAXR = 200000;
+  for (const rm of sheet.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)) {
+    const rn = +((rm[1].match(/\br="(\d+)"/) || [])[1] || rows.length + 1) - 1;
+    if (rn >= MAXR) break;
+    const cells = [];
+    for (const cm of (rm[2] || '').matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const at = cm[1],
+        ref = (at.match(/\br="([A-Z]+)\d+"/) || [])[1],
+        ci = ref ? refCol(ref) : cells.length,
+        t = (at.match(/\bt="([^"]+)"/) || [])[1] || 'n',
+        body = cm[2] || '';
+      const v = (body.match(/<v>([\s\S]*?)<\/v>/) || [])[1];
+      let val = '';
+      if (t === 'inlineStr') {
+        for (const x of body.match(/<t\b[^>]*>[\s\S]*?<\/t>/g) || []) val += xu(x.replace(/^<t\b[^>]*>|<\/t>$/g, ''));
+      } else if (v == null) val = '';
+      else if (t === 's') val = sst[+v] != null ? sst[+v] : '';
+      else if (t === 'str' || t === 'e') val = xu(v);
+      else if (t === 'b') val = v === '1' ? 'истина' : 'ложь';
+      else val = isFinite(+v) ? +v : xu(v);
+      if (ci >= 0 && ci < 200) cells[ci] = val;
+    }
+    for (let i = 0; i < cells.length; i++) if (cells[i] === undefined) cells[i] = '';
+    while (rows.length < rn) rows.push([]);
+    rows[rn] = cells;
+  }
+  return rows;
+}
+
 // ===== blocks/uikit/popfit.js =====
 /**
  * uikit/popfit.js
@@ -222360,6 +223929,1088 @@ function renderScene(r, scene, cam, o = {}) {
   return renderCapped(r, scene, cam, pl, o);
 }
 
+// ===== blocks/views/album-model.js =====
+/**
+ * blocks/views/album-model
+ *
+ * Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album
+ * type line, developer, programs, revision, date, band and text colours, font, logo, title background) kept in S.x.proj.album; the geometry of the bands;
+ * the albums by blocks (a sheet has the field «album», the numbering «Лист / Листов» runs inside an album); the templates of the design kept in the
+ * browser (localStorage) and exchanged as a .json file; the rows of the specification album (thin layer over the specification rows, prices may be empty),
+ * the split of the table over the pages of an A4 sheet. No markup here (album-render.js), no drawing (sheet-render.js), no windows (album-ui.js).
+ */
+
+
+
+/** Fonts of the album: key → [name, CSS stack]. Only the fonts that are in the program or in the system (nothing is loaded from outside). */
+const ALB_FONT = {
+  sans: ['Гротеск (Montserrat)', "Montserrat, 'Segoe UI', 'Helvetica Neue', Arial, 'DejaVu Sans', sans-serif"],
+  narrow: ['Узкий (как на листах)', "'Arial Narrow', 'Roboto Condensed', Arial, 'DejaVu Sans Condensed', sans-serif"],
+  serif: ['С засечками', "Georgia, 'Times New Roman', 'DejaVu Serif', serif"],
+  mono: ['Моноширинный', "'DejaVu Sans Mono', Consolas, 'Courier New', monospace"]
+};
+/** Place of the logo: head — the top band on the left, center — the top band in the middle, title — the title page above the lines. */
+const ALB_LOGO_POS = { head: 'Шапка слева', center: 'Шапка по центру', title: 'Только титул' };
+/** Fit of the title background: cover fills the field between the bands, contain fits the whole picture. */
+const ALB_FIT = { cover: 'Заполнить', contain: 'Вписать' };
+/** Albums (blocks) offered by default; own ones are added to S.x.proj.albums. */
+const ALB_BLOCKS = [
+  'Архитектура и конструктив',
+  'Дизайн',
+  'Электрика',
+  'Сантехника',
+  'Отопление',
+  'Вентиляция',
+  'Кондиционирование'
+];
+/** Sheet formats of an album: only A4 and A3, both orientations. */
+const ALB_FMT = { A4: [210, 297], A3: [297, 420] };
+/** The fields of the design that go into a template (the object, the title, the revision and the date belong to the project). */
+const ALB_TPL_KEYS = ['studio', 'head1', 'dev', 'soft', 'bandCol', 'textCol', 'font', 'logo', 'logoPos', 'bg', 'bgFit'];
+const ALB_TPL_STORE = 'kontur.albumTpl';
+const ALB_IMG_MAX = 6000000;
+const ALB_IMG_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]*$/;
+const ALB_HEX_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+
+/** A colour as #rrggbb (also from #rgb); anything else gives the fallback. */
+function albCol(v, fb) {
+  const s = String(v == null ? '' : v).trim();
+  if (!ALB_HEX_RE.test(s)) return fb;
+  return s.length === 4 ? '#' + [...s.slice(1)].map(c => c + c).join('') : s.toLowerCase();
+}
+/** A picture as a data URL of png / jpeg / webp within the size limit, otherwise an empty string. */
+function albImg(v) {
+  return typeof v === 'string' && v.length <= ALB_IMG_MAX && ALB_IMG_RE.test(v) ? v : '';
+}
+/** A text field: a string without control characters, cut to n characters. */
+const albTxtC = (v, n = 200) =>
+  (typeof v === 'string' ? v : '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n);
+/** Default design of an album (the object is taken from the project title). */
+function albDef() {
+  return {
+    v: 1,
+    studio: '',
+    object: (S.x && S.x.title) || '',
+    head1: 'Альбом чертежей',
+    title: '',
+    dev: '',
+    soft: 'Контур',
+    rev: '1.0',
+    dateMode: 'auto',
+    date: '',
+    bandCol: '#7a6239',
+    textCol: '#ffffff',
+    font: 'sans',
+    logo: { image: '' },
+    logoPos: 'head',
+    bg: { image: '' },
+    bgFit: 'cover'
+  };
+}
+/** The design brought to the valid form: missing and wrong fields get the defaults, text is cut, colours / pictures checked. */
+function albNorm(a) {
+  const d = albDef(),
+    s = a && typeof a === 'object' ? a : {};
+  const img = k => albImg(s[k] && typeof s[k] === 'object' ? s[k].image : '');
+  return {
+    v: 1,
+    studio: albTxtC(s.studio ?? d.studio, 120),
+    object: albTxtC(s.object ?? d.object, 120),
+    head1: albTxtC(s.head1 ?? d.head1, 120),
+    title: albTxtC(s.title ?? d.title, 160),
+    dev: albTxtC(s.dev ?? d.dev, 120),
+    soft: albTxtC(s.soft ?? d.soft, 200),
+    rev: albTxtC(s.rev ?? d.rev, 30),
+    dateMode: s.dateMode === 'manual' ? 'manual' : 'auto',
+    date: albTxtC(s.date ?? d.date, 30),
+    bandCol: albCol(s.bandCol, d.bandCol),
+    textCol: albCol(s.textCol, d.textCol),
+    font: ALB_FONT[s.font] ? s.font : d.font,
+    logo: { image: img('logo') },
+    logoPos: ALB_LOGO_POS[s.logoPos] ? s.logoPos : d.logoPos,
+    bg: { image: img('bg') },
+    bgFit: ALB_FIT[s.bgFit] ? s.bgFit : d.bgFit
+  };
+}
+/** The design of the project for reading: stored one (without writing anything into the project) or the default. */
+function albumData() {
+  const p = S.x && S.x.proj;
+  return albNorm(p && p.album);
+}
+/** The design of the project for editing: created in the project on the first call. */
+function album() {
+  const p = S.x.proj || (S.x.proj = { tpl: null, sheets: [], cur: null, nid: 1 });
+  p.album = albNorm(p.album);
+  return p.album;
+}
+/** Changes fields of the design (a patch of the fields), keeps the result valid; returns the design. */
+function albumSet(patch) {
+  const a = album();
+  const n = albNorm({ ...a, ...patch });
+  for (const k of Object.keys(n)) a[k] = n[k];
+  return a;
+}
+/** The text of the date line: today (auto) as DD/MM/YYYY or the typed one. */
+function albDate(a, now = new Date()) {
+  if (a.dateMode === 'manual') return a.date;
+  const p = n => String(n).padStart(2, '0');
+  return `${p(now.getDate())}/${p(now.getMonth() + 1)}/${now.getFullYear()}`;
+}
+/** Two-digit number of a sheet («07»). */
+const albPad = n => String(n).padStart(2, '0');
+/** The mix of two #rrggbb colours (t of the second). */
+function albMix(c1, c2, t) {
+  const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const a = h(albCol(c1, '#000000')),
+    b = h(albCol(c2, '#000000'));
+  return (
+    '#' +
+    a
+      .map((v, i) =>
+        Math.round(v + (b[i] - v) * t)
+          .toString(16)
+          .padStart(2, '0')
+      )
+      .join('')
+  );
+}
+
+/**
+ * Geometry of an album sheet, mm: the top band (top), the bottom band (bot), the row of the stamp labels above it (row), the margin (m), the paper
+ * box of the drawable area inside (inner, y up from the lower-left corner, as sheet-model).
+ */
+function albumGeo(W, H) {
+  const k = Math.min(W, H);
+  const top = Math.round(k * 0.07),
+    bot = Math.round(k * 0.06),
+    row = Math.round(k * 0.035),
+    m = Math.round(k * 0.04);
+  return { W, H, k, top, bot, row, m, inner: [m, bot + row + m / 2, W - m, H - top - m / 2] };
+}
+
+/* ---------- albums by blocks ---------- */
+/** The album (block) of a sheet; an empty string — the sheet belongs to no album. */
+const albumOf = sh => (sh && typeof sh.album === 'string' ? sh.album : '');
+/** The names of the albums: the default blocks, the own ones of the project, then the names the sheets use. */
+function albumNames(sheets = (S.x.proj && S.x.proj.sheets) || []) {
+  const own = (S.x.proj && Array.isArray(S.x.proj.albums) ? S.x.proj.albums : []).filter(
+    n => typeof n === 'string' && n
+  );
+  const out = [...ALB_BLOCKS];
+  for (const n of [...own, ...sheets.map(albumOf)]) if (n && !out.includes(n)) out.push(n);
+  return out;
+}
+/** Adds an own album (block) to the project; returns its name. */
+function albumAdd(name) {
+  const n = albTxtC(name, 80).trim();
+  if (!n) return '';
+  const p = S.x.proj;
+  if (!Array.isArray(p.albums)) p.albums = [];
+  if (!ALB_BLOCKS.includes(n) && !p.albums.includes(n)) p.albums.push(n);
+  return n;
+}
+/** The sheets of an album in the order of the project ('' — the sheets without an album). */
+function albumSheets(name, sheets = (S.x.proj && S.x.proj.sheets) || []) {
+  return sheets.filter(s => albumOf(s) === name);
+}
+/** The place of a sheet in its album: { no (from 1), tot }; the numbering runs inside the album. */
+function albumNo(sh, sheets = (S.x.proj && S.x.proj.sheets) || []) {
+  const g = albumSheets(albumOf(sh), sheets);
+  return { no: Math.max(0, g.indexOf(sh)) + 1, tot: g.length };
+}
+/** The contents of an album: [{ no, name }] for the sheets of the album. */
+function albumToc(name, sheets) {
+  return albumSheets(name, sheets).map((s, i) => ({ no: i + 1, name: s.name || `Лист ${i + 1}` }));
+}
+
+/* ---------- templates of the design (browser storage, file) ---------- */
+/** The fields of a design that belong to a template. */
+const albTplPick = a => {
+  const n = albNorm(a),
+    o = {};
+  for (const k of ALB_TPL_KEYS) o[k] = n[k];
+  return o;
+};
+/** The saved templates of the design: { name: design fields }. Storage that is unavailable or damaged gives an empty set. */
+function albTplAll() {
+  try {
+    const t = JSON.parse(localStorage.getItem(ALB_TPL_STORE) || '{}');
+    const out = {};
+    if (t && typeof t === 'object' && !Array.isArray(t))
+      for (const k of Object.keys(t).slice(0, 50)) out[albTxtC(k, 60)] = albTplPick(t[k]);
+    return out;
+  } catch (e) {
+    return {};
+  }
+}
+/** Writes the set of templates into the browser storage; false when it refuses. */
+function albTplWrite(t) {
+  try {
+    localStorage.setItem(ALB_TPL_STORE, JSON.stringify(t));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+/** Saves the design of the project as a template under the name; false when the storage refuses. */
+function albTplSave(name, a = albumData()) {
+  const n = albTxtC(name, 60).trim();
+  if (!n) return false;
+  const t = albTplAll();
+  t[n] = albTplPick(a);
+  return albTplWrite(t);
+}
+/** Deletes a template. */
+function albTplDel(name) {
+  const t = albTplAll();
+  delete t[name];
+  return albTplWrite(t);
+}
+/** Applies a template to the project design (the object, title, revision and date stay); false when there is no such template. */
+function albTplApply(name) {
+  const t = albTplAll()[name];
+  if (!t) return false;
+  albumSet(t);
+  return true;
+}
+/** The templates as the text of a .json file (all of them, or the one named). */
+function albTplExport(name) {
+  const all = albTplAll();
+  const t = name ? (all[name] ? { [name]: all[name] } : {}) : all;
+  return JSON.stringify({ kontur: 'album-templates', v: 1, templates: t }, null, 1);
+}
+/** Reads the text of a .json file with templates into the browser storage; returns the number of templates taken (0 — not a file of templates). */
+function albTplImport(text) {
+  let j;
+  try {
+    j = JSON.parse(String(text));
+  } catch (e) {
+    return 0;
+  }
+  if (!j || j.kontur !== 'album-templates' || !j.templates || typeof j.templates !== 'object') return 0;
+  const t = albTplAll();
+  let n = 0;
+  for (const k of Object.keys(j.templates).slice(0, 50)) {
+    const nm = albTxtC(k, 60).trim();
+    if (!nm || !j.templates[k] || typeof j.templates[k] !== 'object') continue;
+    t[nm] = albTplPick(j.templates[k]);
+    n++;
+  }
+  return n && albTplWrite(t) ? n : 0;
+}
+
+/* ---------- specification album: rows, totals, pages ---------- */
+/** A row of the specification album with every field of the common form (empty price and sum stay null). */
+function albNormRow(r) {
+  const num = v => (v == null || v === '' || !Number.isFinite(+v) ? null : +v);
+  const price = num(r.price);
+  const q = num(r.q) || 0;
+  const sum = num(r.sum) != null ? num(r.sum) : price != null ? price * q : null;
+  return {
+    sec: String(r.sec || ''),
+    name: String(r.name || ''),
+    art: r.art == null ? '' : String(r.art),
+    unit: String(r.unit || r.u || ''),
+    q,
+    price,
+    sum: price == null && num(r.sum) == null ? null : sum,
+    cur: String(r.cur || ''),
+    src: String(r.src || ''),
+    thumb: albImg(r.thumb),
+    ids: Array.isArray(r.ids) ? r.ids : []
+  };
+}
+/**
+ * The rows of the specification for the album: [{ sec, name, art, unit, q, price|null, sum|null, cur, src, thumb|null, ids }] — the priced rows of
+ * blocks/spec (specRowsPriced: the prices of the price files, of the snapshot in the project and of the catalogue; the pictures of the positions).
+ */
+function albumSpecRows() {
+  return (specRowsPriced() || []).map(albNormRow);
+}
+/** Totals by currency: [{ cur, sum, n }] over the rows that have a price; rows without a price are not summed. */
+function albumTotals(rows) {
+  const m = new Map();
+  for (const r of rows) {
+    if (r.sum == null) continue;
+    const o = m.get(r.cur) || { cur: r.cur, sum: 0, n: 0 };
+    o.sum += r.sum;
+    o.n++;
+    m.set(r.cur, o);
+  }
+  return [...m.values()];
+}
+/** A number for the table: spaces between thousands, a decimal comma, at most two decimals. */
+const albNum = n => (+n).toLocaleString('ru-RU', { maximumFractionDigits: 2 }).replace(/ /g, ' ');
+/** The quantity of a row: whole for pieces, two decimals for the rest (as in the specification tab). */
+const albQty = r =>
+  ['шт', 'уп', 'л', 'компл'].includes(r.unit)
+    ? String(Math.round(r.q))
+    : (Math.round(r.q * 100) / 100).toFixed(2).replace('.', ',');
+/** The price / sum cell: empty when there is no price (never «0»). */
+const albMoney = (v, cur) => (v == null ? '' : albNum(v) + (cur ? ' ' + cur : ''));
+
+/** Default heights of the table of the specification album, mm (a row with a picture, a row without, the table head, the section title, a total line). */
+const ALB_TBL = { rowImg: 14, row: 7.5, head: 8, sec: 10, tot: 7 };
+/**
+ * Splits the rows into the pages of the table: every section starts on a new page, a long section runs over the next pages with the table head repeated,
+ * the total of the section stays with at least one row, the grand total follows the last section (on a page of its own when it does not fit).
+ * h — the height of the field of the table on a page (mm). Returns { pages: [{ sec, cont, items }], secs: [{ name, page, n, totals }], grand, thumbs }.
+ * An item is { t: 'head' } | { t: 'sec', name, cont } | { t: 'row', r } | { t: 'sub', totals, n } | { t: 'grand', totals, n, free }.
+ */
+function albumPaginate(rows, h, o = {}) {
+  const T = { ...ALB_TBL, ...o };
+  const thumbs = rows.some(r => r.thumb);
+  const rh = thumbs ? T.rowImg : T.row;
+  const order = [],
+    by = new Map();
+  for (const r of rows) {
+    if (!by.has(r.sec)) {
+      by.set(r.sec, []);
+      order.push(r.sec);
+    }
+    by.get(r.sec).push(r);
+  }
+  const pages = [],
+    secs = [];
+  const subH = totals => T.tot * Math.max(1, totals.length);
+  for (const name of order) {
+    const list = by.get(name);
+    const totals = albumTotals(list);
+    const sub = { t: 'sub', totals, n: list.length };
+    const secNo = secs.length;
+    secs.push({ name, page: pages.length + 1, n: list.length, totals });
+    let i = 0,
+      cont = false;
+    while (i < list.length) {
+      const items = [{ t: 'sec', name, cont }, { t: 'head' }];
+      let used = T.sec + T.head;
+      const start = i;
+      while (i < list.length && used + rh <= h) {
+        items.push({ t: 'row', r: list[i++] });
+        used += rh;
+      }
+      if (i === start && i < list.length) items.push({ t: 'row', r: list[i++] }); // a page too small for one row: still one
+      if (i >= list.length) {
+        // the total of the section stays with the last row: when it does not fit, the last row goes to the next page with it
+        if (used + subH(totals) > h && items.filter(x => x.t === 'row').length > 1) {
+          items.pop();
+          i--;
+        } else items.push(sub);
+      }
+      pages.push({ sec: name, secNo, cont, items });
+      cont = true;
+    }
+  }
+  const grandTotals = albumTotals(rows);
+  const free = rows.filter(r => r.sum == null).length;
+  const grand = { t: 'grand', totals: grandTotals, n: rows.length, free };
+  if (pages.length) {
+    const last = pages[pages.length - 1];
+    const used = last.items.reduce(
+      (s, x) =>
+        s + (x.t === 'row' ? rh : x.t === 'head' ? T.head : x.t === 'sec' ? T.sec : x.t === 'sub' ? subH(x.totals) : 0),
+      0
+    );
+    const gh = subH(grandTotals) + T.tot + (free ? T.tot : 0);
+    if (used + gh <= h) last.items.push(grand);
+    else pages.push({ sec: 'Итого', secNo: -1, cont: false, items: [grand] });
+  }
+  return { pages, secs, grand, thumbs };
+}
+
+// ===== blocks/views/album-render.js =====
+/**
+ * blocks/views/album-render
+ *
+ * Markup of the album pages (HTML, millimetres): the title page (background picture between two bands, three centred lines, programs and revision / date in
+ * the bands), the contents, a drawing sheet for the preview, the tables of the specification album, and the whole document for printing / PDF. The frame is
+ * the same everywhere (albumGeo of album-model): the user changes the content and the colours, not the geometry. Every text goes through esc().
+ */
+
+
+
+
+/** CSS of the album pages (once per document or preview). */
+const ALB_CSS =
+  '.alb-page{position:relative;overflow:hidden;background:#fff;color:#1d1d1d;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}' +
+  '.alb-page *{box-sizing:border-box}.alb-a{position:absolute;white-space:nowrap}.alb-page img{display:block}' +
+  '.alb-page table{border-collapse:collapse;table-layout:fixed;width:100%}.alb-page td,.alb-page th{overflow:hidden;text-overflow:ellipsis;padding:0 1mm}';
+/** Marks a string that is ready, escaped markup (for the template lint). */
+const albRaw = h => h;
+/** A length in millimetres as a CSS value. */
+const albMm = v => `${Math.round(v * 100) / 100}mm`;
+/** A style attribute value from an object of properties. */
+const albSty = o =>
+  Object.entries(o)
+    .map(([k, v]) => `${k}:${v}`)
+    .join(';');
+/** Lines of a text split by line breaks, commas and semicolons, without empty ones. */
+const albLines = s =>
+  String(s || '')
+    .split(/[\n,;]+/)
+    .map(x => x.trim())
+    .filter(Boolean);
+/** The unit of the type size of a page of the width W×H (A4 = 1). */
+const albUnit = (W, H) => Math.min(W, H) / 210;
+/** The style of a page box: size and the font of the design. */
+const albCss = (a, W, H, extra = '') =>
+  `width:${albMm(W)};height:${albMm(H)};font-family:${ALB_FONT[a.font][1]};${extra}`;
+/** A text box at (x, y) mm: font size fs mm, options col, w, ls, up, al, mw, lh, shadow. */
+const albTx = (a, x, y, text, fs, o = {}) =>
+  `<div class="alb-a" style="${albSty({ left: albMm(x), top: albMm(y), 'font-size': albMm(fs), color: o.col || '#1d1d1d', 'font-weight': o.w || 400, 'letter-spacing': o.ls ? albMm(o.ls) : 'normal', 'text-transform': o.up ? 'uppercase' : 'none', 'text-align': o.al || 'left', transform: o.al === 'center' ? 'translateX(-50%)' : o.al === 'right' ? 'translateX(-100%)' : 'none', 'line-height': o.lh || 1.2, 'max-width': o.mw ? albMm(o.mw) : 'none', overflow: 'hidden', 'text-overflow': 'ellipsis', 'text-shadow': o.shadow || 'none' })}">${albRaw(text)}</div>`;
+/** A picture in a box [x, y, w, h] mm with the fit (cover / contain), or an empty string without a picture. */
+const albImgTag = (src, box, fit) =>
+  src
+    ? `<img alt="" src="${esc(src)}" style="${albSty({ position: 'absolute', left: albMm(box[0]), top: albMm(box[1]), width: albMm(box[2]), height: albMm(box[3]), 'object-fit': fit })}">`
+    : '';
+
+/**
+ * The bands of a page: the top band (type of the album and object on the left, studio in the middle or the logo, the logo on the left) and the bottom band with
+ * the row of the stamp labels above it. s = { dev, name, no, tot } (strings), the numbers are printed as «07».
+ */
+function albBands(a, W, H, s = {}) {
+  const g = albumGeo(W, H),
+    u = albUnit(W, H),
+    c = a.textCol;
+  const soft = c => albMix(a.bandCol, c, 0.65);
+  let h = `<div class="alb-a" style="left:0;top:0;width:${albMm(W)};height:${albMm(g.top)};background:${safeCol(a.bandCol)}"></div>`;
+  h += `<div class="alb-a" style="left:0;top:${albMm(H - g.bot)};width:${albMm(W)};height:${albMm(g.bot)};background:${safeCol(a.bandCol)}"></div>`;
+  const lh = g.top * 0.55,
+    logo = a.logo.image;
+  let x0 = g.m;
+  if (logo && a.logoPos === 'head') {
+    h += albImgTag(logo, [g.m, (g.top - lh) / 2, lh * 2.2, lh], 'contain');
+    x0 = g.m + lh * 2.2 + 3 * u;
+  }
+  h += albTx(a, x0, g.top / 2 - 3.4 * u, esc(a.head1), 2.6 * u, { col: c, ls: 0.45 * u, up: true });
+  h += albTx(a, x0, g.top / 2 + 0.4 * u, esc(a.object), 2.6 * u, { col: c, ls: 0.45 * u, up: true });
+  if (logo && a.logoPos === 'center') h += albImgTag(logo, [W / 2 - lh * 1.5, (g.top - lh) / 2, lh * 3, lh], 'contain');
+  else
+    h += albTx(a, W / 2, g.top / 2 - 1.7 * u, esc(a.studio), 2.8 * u, { col: c, ls: 0.5 * u, up: true, al: 'center' });
+  const ry = H - g.bot - g.row;
+  const nx = W * (W > H ? 0.3 : 0.34);
+  h += albTx(a, g.m, ry + g.row * 0.18, 'Разработал:', 3.4 * u, { mw: nx - g.m - 2 });
+  h += albTx(a, nx, ry + g.row * 0.18, 'Наименование:', 3.4 * u);
+  h += albTx(a, W - g.m - 14 * u, ry + g.row * 0.18, 'Лист:', 3.4 * u, { al: 'right' });
+  h += albTx(a, W - g.m, ry + g.row * 0.18, esc(s.no == null ? '' : albPad(s.no)), 3.4 * u, { al: 'right' });
+  const vy = H - g.bot / 2 - 2.2 * u;
+  h += albTx(a, g.m + 2 * u, vy, esc(s.dev == null ? a.dev : s.dev), 4.4 * u, { col: c, mw: nx - g.m - 6 });
+  h += albTx(a, nx, vy, esc(s.name || ''), 4.4 * u, { col: c, mw: W - nx - 50 * u });
+  h += albTx(a, W - g.m - 14 * u, vy, 'Листов:', 3.4 * u, { col: soft('#ffffff'), al: 'right' });
+  h += albTx(a, W - g.m, vy, esc(s.tot == null ? '' : albPad(s.tot)), 3.4 * u, { col: c, al: 'right' });
+  return h;
+}
+
+/** The title page: s = { title (the name of the album) }. */
+function albTitleHTML(a, W, H, s = {}) {
+  const g = albumGeo(W, H),
+    u = albUnit(W, H),
+    c = a.textCol;
+  const fh = H - g.top - g.bot;
+  const bgc = albMix(a.bandCol, '#000000', 0.35);
+  let h = `<div class="alb-a" style="left:0;top:${albMm(g.top)};width:${albMm(W)};height:${albMm(fh)};background:${safeCol(bgc)}"></div>`;
+  h += albImgTag(a.bg.image, [0, g.top, W, fh], a.bgFit);
+  h += `<div class="alb-a" style="left:0;top:0;width:${albMm(W)};height:${albMm(g.top)};background:${safeCol(a.bandCol)}"></div>`;
+  h += `<div class="alb-a" style="left:0;top:${albMm(H - g.bot)};width:${albMm(W)};height:${albMm(g.bot)};background:${safeCol(a.bandCol)}"></div>`;
+  const prog = albLines(a.soft);
+  const sx = W * 0.77;
+  h += albTx(a, sx, g.top * 0.3, 'Soft:', 2 * u, { col: albMix(a.bandCol, c, 0.6) });
+  prog.forEach(
+    (p, i) => (h += albTx(a, sx, g.top * 0.3 + (2.8 + i * 3.4) * u, esc(p), 3.2 * u, { col: c, mw: W - sx - g.m }))
+  );
+  h += albTx(a, sx, H - g.bot + g.bot * 0.18, 'Rev:', 2 * u, { col: albMix(a.bandCol, c, 0.6) });
+  h += albTx(a, sx, H - g.bot + g.bot * 0.18 + 2.8 * u, esc(a.rev), 3.2 * u, { col: c });
+  h += albTx(a, W - g.m, H - g.bot + g.bot * 0.18, 'Date', 2 * u, { col: albMix(a.bandCol, c, 0.6), al: 'right' });
+  h += albTx(a, W - g.m, H - g.bot + g.bot * 0.18 + 2.8 * u, esc(albDate(a)), 3.2 * u, { col: c, al: 'right' });
+  const cy = g.top + fh / 2;
+  const obj = a.object || '';
+  const fo = Math.min(34 * u, (W * 0.86) / (Math.max(5, obj.length) * 0.78));
+  const sh = '0 0 ' + albMm(2 * u) + ' rgba(0,0,0,.45)';
+  const lg = a.logo.image && a.logoPos === 'title';
+  if (lg) h += albImgTag(a.logo.image, [W / 2 - 25 * u, cy - fo * 1.15 - 22 * u, 50 * u, 16 * u], 'contain');
+  h += albTx(a, W / 2, cy - fo * 1.05, esc(a.studio), 5 * u, {
+    col: c,
+    shadow: sh,
+    ls: 1.2 * u,
+    up: true,
+    al: 'center',
+    w: 300
+  });
+  h += albTx(a, W / 2, cy - fo * 0.62, esc(obj), fo, {
+    col: c,
+    shadow: sh,
+    ls: 0.6 * u,
+    al: 'center',
+    w: 200,
+    lh: 1.1
+  });
+  h += albTx(a, W / 2, cy + fo * 0.62, esc(s.title || a.title), 6.5 * u, {
+    col: c,
+    shadow: sh,
+    ls: 1.2 * u,
+    up: true,
+    al: 'center',
+    w: 300
+  });
+  return h;
+}
+
+/** The contents page: items [{ no, name, page? }]. */
+function albTocHTML(a, W, H, items, s = {}) {
+  const g = albumGeo(W, H),
+    u = albUnit(W, H);
+  let h = albBands(a, W, H, { name: 'Содержание', no: 0, tot: s.tot });
+  const x = g.m * 2;
+  items.forEach((it, i) => {
+    const y = g.top + g.m * 1.6 + i * 9.5 * u;
+    h += albTx(a, x, y, `${esc(it.no)}. ${esc(it.name)}`, 4 * u, { mw: W - x * 2 - 30 * u });
+    if (it.page != null) h += albTx(a, W - x, y, esc(albPad(it.page)), 4 * u, { al: 'right' });
+  });
+  return h;
+}
+
+/** A drawing sheet of the album for the preview of the editor: the bands and a light placeholder of a plan in the field. */
+function albSheetHTML(a, W, H, s = {}) {
+  const g = albumGeo(W, H),
+    u = albUnit(W, H);
+  const [x0, y0, x1, y1] = g.inner;
+  const bx = x0 + 6 * u,
+    bw = x1 - x0 - 12 * u,
+    by = H - y1 + 6 * u,
+    bh = y1 - y0 - 12 * u;
+  const pw = Math.min(bw, bh * 1.3) * 0.8,
+    ph = pw * 0.7;
+  const px = bx + (bw - pw) / 2,
+    py = by + (bh - ph) / 2;
+  let h = albBands(a, W, H, {
+    name: s.name || 'План этажа',
+    no: s.no == null ? 1 : s.no,
+    tot: s.tot == null ? 8 : s.tot
+  });
+  h += `<svg class="alb-a" style="left:0;top:0" width="${albMm(W)}" height="${albMm(H)}" viewBox="0 0 ${escNum(W)} ${escNum(H)}" aria-hidden="true"><g fill="none" stroke="#9a9a9a" stroke-width="${escNum(0.5 * u)}"><rect x="${escNum(px)}" y="${escNum(py)}" width="${escNum(pw)}" height="${escNum(ph)}"/><rect x="${escNum(px + pw * 0.08)}" y="${escNum(py + ph * 0.1)}" width="${escNum(pw * 0.4)}" height="${escNum(ph * 0.45)}"/><rect x="${escNum(px + pw * 0.52)}" y="${escNum(py + ph * 0.1)}" width="${escNum(pw * 0.4)}" height="${escNum(ph * 0.8)}"/><path d="M${escNum(px + pw * 0.08)} ${escNum(py + ph * 0.7)}h${escNum(pw * 0.4)}"/></g></svg>`;
+  return h;
+}
+
+/** A page of the document: the box of the sheet with the markup inside; kind — the class for the page break. */
+function albPageHTML(a, W, H, inner, extra = '') {
+  return `<div class="alb-page" style="${albCss(a, W, H, extra)}">${albRaw(inner)}</div>`;
+}
+
+/** The column widths of the table of the specification album (albMm) for the width w: picture, name, article, qty, unit, price, sum. */
+function albSpecCols(w, thumbs) {
+  const fx = [thumbs ? 16 : 0, 0, 27, 15, 10, 23, 26];
+  const rest = w - fx.reduce((s, v) => s + v, 0);
+  fx[1] = rest;
+  return fx;
+}
+/** A table cell with the alignment and extra style; txt is ready markup. */
+function albCellH(txt, al = 'left', extra = '') {
+  return `<td style="text-align:${esc(al)};${esc(extra)}">${albRaw(txt)}</td>`;
+}
+/** The table of one page of the specification album: items of albumPaginate. */
+function albSpecTable(a, items, w, o = {}) {
+  const u = o.u || 1,
+    T = o.T || { rowImg: 14, row: 7.5, head: 8, sec: 10, tot: 7 };
+  const cols = albSpecCols(w, o.thumbs);
+  const colg = `<colgroup>${cols.map((c, i) => (c || i === 0 ? `<col style="width:${albMm(c)}">` : '')).join('')}</colgroup>`;
+  const rh = o.thumbs ? T.rowImg : T.row;
+  const albRow = (t, h) => `<tr style="height:${albMm(h)}">${albRaw(t)}</tr>`;
+  const n = o.thumbs ? 7 : 6;
+  const bd = `border-bottom:${albMm(0.2)} solid #b8b8b8;`;
+  let h = '',
+    open = false;
+  const sepc = a.bandCol;
+  const tbl = () => {
+    if (open) return '';
+    open = true;
+    return `<table style="font-size:${albMm(3 * u)}">${albRaw(colg)}<tbody>`;
+  };
+  for (const it of items) {
+    if (it.t === 'sec') {
+      h += `<div style="${albSty({ height: albMm(T.sec), 'font-size': albMm(4.6 * u), 'font-weight': 600, color: sepc, 'line-height': albMm(T.sec), 'white-space': 'nowrap', overflow: 'hidden', 'text-overflow': 'ellipsis' })}">${esc(it.name)}${it.cont ? ' <span style="font-weight:400;font-size:' + albMm(3 * u) + '">(продолжение)</span>' : ''}</div>`;
+    } else if (it.t === 'head') {
+      const th = (t, al) =>
+        `<th style="text-align:${esc(al)};font-weight:600;border-top:${albMm(0.4)} solid ${safeCol(sepc)};border-bottom:${albMm(0.4)} solid ${safeCol(sepc)};font-size:${albMm(3 * u)}">${albRaw(t)}</th>`;
+      open = true;
+      h += `<table style="font-size:${albMm(3 * u)}">${albRaw(colg)}<thead>${albRow((o.thumbs ? th('', 'left') : '') + th('Название', 'left') + th('Артикул', 'left') + th('Кол-во', 'right') + th('Ед.', 'center') + th('Цена', 'right') + th('Сумма', 'right'), T.head)}</thead><tbody>`;
+    } else if (it.t === 'row') {
+      h += tbl();
+      const r = it.r;
+      const im = o.thumbs
+        ? albCellH(
+            r.thumb
+              ? `<img alt="" src="${esc(r.thumb)}" style="width:${albMm(T.rowImg - 3)};height:${albMm(T.rowImg - 3)};object-fit:contain;margin:0 auto">`
+              : '',
+            'center',
+            bd
+          )
+        : '';
+      h += albRow(
+        im +
+          albCellH(esc(r.name), 'left', bd + 'white-space:normal;line-height:1.15;') +
+          albCellH(esc(r.art), 'left', bd) +
+          albCellH(esc(albQty(r)), 'right', bd) +
+          albCellH(esc(r.unit), 'center', bd) +
+          albCellH(esc(albMoney(r.price, r.cur)), 'right', bd) +
+          albCellH(esc(albMoney(r.sum, r.cur)), 'right', bd),
+        rh
+      );
+    } else if (it.t === 'sub' || it.t === 'grand') {
+      h += tbl();
+      const grand = it.t === 'grand';
+      const label = grand ? 'Итого по спецификации' : 'Итого по разделу';
+      const tt = it.totals.length ? it.totals : [];
+      const lines2 = tt.length ? tt : [{ cur: '', sum: null }];
+      lines2.forEach((t, i) => {
+        const bt = i === 0 ? 'border-top:' + albMm(0.4) + ' solid ' + safeCol(sepc) : '';
+        h += albRow(
+          `<td colspan="${escNum(n - 2)}" style="text-align:right;font-weight:${grand ? 700 : 600};${esc(bt)}">${esc(i === 0 ? label : '')}</td><td colspan="2" style="text-align:right;font-weight:${grand ? 700 : 600};${esc(bt)}">${esc(albMoney(t.sum, t.cur))}</td>`,
+          T.tot
+        );
+      });
+      if (grand && it.free)
+        h += albRow(
+          `<td colspan="${escNum(n)}" style="text-align:right;color:#777;font-size:${albMm(2.8 * u)}">Без цены (не в сумме): ${esc(it.free)} поз.</td>`,
+          T.tot
+        );
+    }
+  }
+  return h + (open ? '</tbody></table>' : '');
+}
+
+/**
+ * The pages of the specification album (A4, portrait): title, contents (the sections with the sheet of their start) and the table pages with the stamp
+ * of the section. Returns { W, H, pages: [markup of a page], pag } where pag is the split of albumPaginate. a — the design (title and type line are set here).
+ */
+function albSpecPages(a0, rows) {
+  const a = { ...a0, head1: 'Альбом спецификации', title: 'Спецификация' };
+  const W = 210,
+    H = 297,
+    g = albumGeo(W, H),
+    u = 1;
+  const field = H - g.top - g.bot - g.row - g.m * 1.6;
+  const pag = albumPaginate(rows, field);
+  const tot = pag.pages.length;
+  const pages = [albPageHTML(a, W, H, albTitleHTML(a, W, H, { title: a.title }))];
+  const toc = pag.secs.map((s, i) => ({ no: i + 1, name: s.name, page: s.page }));
+  pages.push(albPageHTML(a, W, H, albTocHTML(a, W, H, toc, { tot })));
+  pag.pages.forEach((p, i) => {
+    const tbl = albSpecTable(a, p.items, W - g.m * 2, { u, thumbs: pag.thumbs });
+    const nm = p.sec + (p.cont ? ' (продолжение)' : '');
+    pages.push(
+      albPageHTML(
+        a,
+        W,
+        H,
+        albBands(a, W, H, { name: nm, no: i + 1, tot }) +
+          `<div class="alb-a" style="left:${albMm(g.m)};top:${albMm(g.top + g.m * 0.8)};width:${albMm(W - g.m * 2)};height:${albMm(field)}">${albRaw(tbl)}</div>`
+      )
+    );
+  });
+  if (!tot)
+    pages.push(
+      albPageHTML(
+        a,
+        W,
+        H,
+        albBands(a, W, H, { name: 'Спецификация', no: 1, tot: 1 }) +
+          albTx(a, g.m, g.top + g.m, 'В проекте нет позиций спецификации.', 4)
+      )
+    );
+  return { W, H, pages, pag };
+}
+
+/** The whole document for printing / PDF: pages [{ W, H, html } | { W, H, img, alt }]; the sheets of one size go under one @page. */
+function albDocHTML(a, pages, title) {
+  const sizes = [...new Set(pages.map(p => `${p.W}x${p.H}`))];
+  const pg = sizes
+    .map(
+      s =>
+        `@page ${'p' + s.replace('x', '_')}{size:${s.split('x')[0]}mm ${s.split('x')[1]}mm;margin:0}.p${s.replace('x', '_')}{page:p${s.replace('x', '_')};}`
+    )
+    .join('');
+  const body = pages
+    .map(p => {
+      const c = 'p' + `${p.W}x${p.H}`.replace('x', '_');
+      return p.img
+        ? `<img class="${esc(c)}" style="display:block;width:${albMm(p.W)};height:${albMm(p.H)};page-break-after:always;background:#fff" src="${esc(p.img)}" alt="${esc(p.alt || '')}">`
+        : `<div class="${esc(c)}" style="page-break-after:always;width:${albMm(p.W)};height:${albMm(p.H)}">${albRaw(p.html)}</div>`;
+    })
+    .join('\n');
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${albRaw(pg)}body{margin:0;background:#888}${albRaw(ALB_CSS)}.alb-page{margin:0 auto 8mm}@media print{body{background:#fff}.alb-page{margin:0}}</style></head><body>${albRaw(body)}</body></html>`;
+}
+
+// ===== blocks/views/album-ui.js =====
+/**
+ * blocks/views/album-ui
+ *
+ * Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures
+ * by a button or by dragging, templates in the browser and in a .json file), the output of one album by blocks (title, contents, its sheets) and the specification
+ * album (A4, portrait) with the preview of its pages; printing / PDF goes through the print of the browser as the sheet set does.
+ */
+
+
+
+
+
+
+
+
+
+/** The state of the editor that is not saved: the format and the orientation of the preview. */
+const ALB_UI = { fmt: 'A4', orient: 'land' };
+const PX = 96 / 25.4;
+
+/**
+ * Reads a picture file to a data URL no larger than max px on the long side: JPEG (PNG stays PNG when keepAlpha), and smaller until it fits in 3 MB.
+ * Resolves with the data URL, rejects when the file is not a picture.
+ */
+function albumImgLoad(file, max = 2000, keepAlpha = false) {
+  return new Promise((ok, no) => {
+    if (!file || !/^image\/(png|jpeg|webp|gif|bmp)$/.test(file.type || '')) return no(new Error('Не картинка'));
+    const fr = new FileReader();
+    fr.onerror = () => no(new Error('Файл не читается'));
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = () => no(new Error('Файл не читается как картинка'));
+      im.onload = () => {
+        let k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)),
+          out = '';
+        const png = keepAlpha && file.type === 'image/png';
+        for (let t = 0; t < 6; t++) {
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.naturalWidth * k));
+          c.height = Math.max(1, Math.round(im.naturalHeight * k));
+          const x = c.getContext('2d');
+          if (!png) {
+            x.fillStyle = '#fff';
+            x.fillRect(0, 0, c.width, c.height);
+          }
+          x.drawImage(im, 0, 0, c.width, c.height);
+          out = c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.85);
+          if (out.length < 3000000) break;
+          k *= 0.7;
+        }
+        ok(out);
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+/** Saves a blob as a file (a link with the download attribute). */
+function albSave(name, blob) {
+  const u = URL.createObjectURL(blob),
+    a = document.createElement('a');
+  a.href = u;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 2000);
+}
+/** Print of the markup through a hidden frame (the browser's own «save as PDF» is in its print window). */
+function albumPrint(html) {
+  let f = document.getElementById('albPrintFrame');
+  if (f) f.remove();
+  f = document.createElement('iframe');
+  f.id = 'albPrintFrame';
+  f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+  document.body.appendChild(f);
+  f.contentDocument.open();
+  f.contentDocument.write(html);
+  f.contentDocument.close();
+  setTimeout(() => {
+    try {
+      f.contentWindow.focus();
+      f.contentWindow.print();
+    } catch (e) {
+      log('Печать недоступна в этом окне — сохраните HTML и распечатайте его в браузере', true);
+    }
+  }, 500);
+}
+/** The file name of an album output. */
+const albFile = (n, ext) => `${(S.x.title || 'Проект').replace(/[\\/:*?"<>|]+/g, ' ')} — ${n}.${ext}`;
+/** Pages scaled to a preview: markup of boxes of the width px (the page is scaled by CSS, the layout stays in mm). */
+function albPrev(pages, W, H, px) {
+  const s = px / (W * PX);
+  return pages
+    .map(
+      h =>
+        `<div class="albpv" style="width:${Math.round(W * PX * s)}px;height:${Math.round(H * PX * s)}px"><div style="transform:scale(${escNum(s)});transform-origin:0 0;width:${escNum(W)}mm;height:${escNum(H)}mm">${albRaw(h)}</div></div>`
+    )
+    .join('');
+}
+/** The options of a select from an object (value → name or [name, …]). */
+const albOpts = (o, v) =>
+  Object.entries(o)
+    .map(
+      ([k, n]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(Array.isArray(n) ? n[0] : n)}</option>`
+    )
+    .join('');
+
+/** The size of the preview page: [W, H] mm of the chosen format and orientation. */
+function albPrevSize() {
+  const [a, b] = ALB_FMT[ALB_UI.fmt];
+  return ALB_UI.orient === 'port' ? [a, b] : [b, a];
+}
+/** The three preview pages of the design: title, contents, a drawing sheet. */
+function albPrevPages() {
+  const a = albumData(),
+    [W, H] = albPrevSize();
+  return [
+    albPageHTML(a, W, H, albTitleHTML(a, W, H, { title: a.title || 'Название альбома' })),
+    albPageHTML(
+      a,
+      W,
+      H,
+      albTocHTML(
+        a,
+        W,
+        H,
+        [1, 2, 3, 4].map(n => ({ no: n, name: ['Планы', 'Развёртки', 'Разрезы', '3D-виды'][n - 1], page: n })),
+        { tot: 8 }
+      )
+    ),
+    albPageHTML(a, W, H, albSheetHTML(a, W, H, { name: 'План этажа', no: 1, tot: 8 }))
+  ];
+}
+/** Opens the editor of the design of the album (the fields of S.x.proj.album, the templates, the live preview of three sheets). */
+function openAlbumEditor() {
+  const a = albumData();
+  const tpls = Object.keys(albTplAll());
+  const fld = (k, n, v, ph = '') =>
+    `<label class="fl">${esc(n)}<input type="text" data-af="${esc(k)}" value="${esc(v)}" placeholder="${esc(ph)}"></label>`;
+  const pic = (k, n, img) =>
+    `<div class="fl">${esc(n)}<div class="albdrop" data-drop="${esc(k)}" tabindex="0">${img ? `<img alt="" src="${esc(img)}">` : '<span class="hint">Перетащите картинку сюда</span>'}</div><div class="btnrow"><button class="btn" data-up="${esc(k)}">Загрузить…</button><button class="btn" data-clr="${esc(k)}" ${img ? '' : 'disabled'}>Убрать</button><input type="file" accept="image/*" hidden data-file="${esc(k)}"></div></div>`;
+  const left = `<div class="win-form">
+  <div class="sech">Тексты</div>
+  ${fld('studio', 'Студия', a.studio, 'OMNI DSG')}${fld('object', 'Объект', a.object, 'HOUSE/370')}
+  ${fld('head1', 'Тип альбома (строка шапки)', a.head1)}${fld('title', 'Название альбома (титул)', a.title, 'по умолчанию — название блока')}
+  ${fld('dev', 'Разработал', a.dev)}<label class="fl">Программы (через запятую или с новой строки)<textarea data-af="soft" rows="2">${esc(a.soft)}</textarea></label>
+  ${fld('rev', 'Ревизия', a.rev)}
+  <div class="shrow2"><label class="fl">Дата<select data-af="dateMode">${albOpts({ auto: 'сегодня', manual: 'вручную' }, a.dateMode)}</select></label>${fld('date', 'Дата вручную', a.date, '29/06/2026')}</div>
+  <div class="sech">Цвета и шрифт</div>
+  <div class="shrow2"><label class="fl">Цвет полос<input type="color" data-af="bandCol" value="${esc(a.bandCol)}"></label><label class="fl">Цвет текста на полосах<input type="color" data-af="textCol" value="${esc(a.textCol)}"></label></div>
+  <label class="fl">Шрифт<select data-af="font">${albOpts(ALB_FONT, a.font)}</select></label>
+  <div class="sech">Картинки</div>
+  ${pic('logo', 'Логотип', a.logo.image)}<label class="fl">Место логотипа<select data-af="logoPos">${albOpts(ALB_LOGO_POS, a.logoPos)}</select></label>
+  ${pic('bg', 'Фон титула', a.bg.image)}<label class="fl">Подгонка фона<select data-af="bgFit">${albOpts(ALB_FIT, a.bgFit)}</select></label>
+  <div class="sech">Шаблоны оформления (общие для проектов)</div>
+  <div class="shrow2"><select id="albTplSel" aria-label="Шаблон">${tpls.length ? tpls.map(n => `<option>${esc(n)}</option>`).join('') : '<option value="">— нет сохранённых —</option>'}</select><button class="btn" id="albTplApply" ${tpls.length ? '' : 'disabled'}>Применить</button></div>
+  <div class="btnrow"><button class="btn" id="albTplSave">Сохранить как шаблон…</button><button class="btn" id="albTplDel" ${tpls.length ? '' : 'disabled'}>Удалить</button><button class="btn" id="albTplOut">Выгрузить .json</button><button class="btn" id="albTplIn">Загрузить .json…</button><input type="file" accept=".json,application/json" hidden id="albTplFile"></div>
+  </div>`;
+  const [pw, ph] = albPrevSize();
+  const body = `<style>${albRaw(ALB_CSS)}.albpv{overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.35);margin:0 auto 10px;background:#fff}.albdrop{border:1px dashed #888;min-height:56px;display:flex;align-items:center;justify-content:center;padding:4px;border-radius:6px}.albdrop.on{background:rgba(47,125,225,.15)}.albdrop img{max-width:100%;max-height:80px}</style>
+  <div class="shrow2"><label class="fl">Формат<select id="albFmt">${albOpts({ A4: 'A4', A3: 'A3' }, ALB_UI.fmt)}</select></label><label class="fl">Ориентация<select id="albOr">${albOpts({ land: 'Альбомная', port: 'Книжная' }, ALB_UI.orient)}</select></label></div>
+  <div id="albPrevBox">${albPrev(albPrevPages(), pw, ph, ph > pw ? 230 : 320)}</div>
+  <p class="hint">Каркас (полосы, поля, штамп) стандартный: меняются тексты, цвета, шрифт и картинки. Применяется к листам с основной надписью «Альбом» и к титулу и содержанию альбома.</p>`;
+  const win = openWindow({
+    id: 'albEdDlg',
+    title: 'Оформление альбома',
+    sub: 'титул, полосы, штамп',
+    size: 'xl',
+    over: true,
+    closeId: 'albEdX',
+    left,
+    body,
+    footer: [{ n: 'Готово', id: 'albEdOk', pri: true, a: w => w.close() }]
+  });
+  const d = win.el;
+  const refresh = () => {
+    const [w, h] = albPrevSize();
+    d.querySelector('#albPrevBox').innerHTML = albPrev(albPrevPages(), w, h, h > w ? 230 : 320);
+    dirty();
+  };
+  let pushed = false;
+  const edit = patch => {
+    if (!pushed) {
+      pushUndo();
+      pushed = true;
+    }
+    album();
+    albumSet(patch);
+  };
+  d.querySelectorAll('[data-af]').forEach(i => {
+    i.oninput = () => {
+      edit({ [i.dataset.af]: i.value });
+      refresh();
+    };
+    i.onchange = () => {
+      changed();
+      pushed = false;
+      dirty();
+    };
+  });
+  d.querySelector('#albFmt').onchange = e => ((ALB_UI.fmt = e.target.value), refresh());
+  d.querySelector('#albOr').onchange = e => ((ALB_UI.orient = e.target.value), refresh());
+  const again = () => {
+    changed();
+    pushed = false;
+    openAlbumEditor();
+    dirty();
+  };
+  const take = async (k, f) => {
+    try {
+      const url = await albumImgLoad(f, k === 'logo' ? 800 : 2000, k === 'logo');
+      edit({ [k]: { image: url } });
+      again();
+    } catch (err) {
+      log(err.message, true);
+    }
+  };
+  d.querySelectorAll('[data-up]').forEach(
+    b => (b.onclick = () => d.querySelector('[data-file="' + b.dataset.up + '"]').click())
+  );
+  d.querySelectorAll('[data-file]').forEach(i => (i.onchange = () => i.files[0] && take(i.dataset.file, i.files[0])));
+  d.querySelectorAll('[data-clr]').forEach(
+    b =>
+      (b.onclick = () => {
+        edit({ [b.dataset.clr]: { image: '' } });
+        again();
+      })
+  );
+  d.querySelectorAll('[data-drop]').forEach(z => {
+    z.ondragover = e => (e.preventDefault(), z.classList.add('on'));
+    z.ondragleave = () => z.classList.remove('on');
+    z.ondrop = e => {
+      e.preventDefault();
+      z.classList.remove('on');
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) take(z.dataset.drop, f);
+    };
+  });
+  d.querySelector('#albTplSave').onclick = () => {
+    const n = (window.prompt('Название шаблона оформления') || '').trim();
+    if (!n) return;
+    if (albTplSave(n)) log(`Шаблон «${n}» сохранён в браузере`);
+    else log('Браузер не дал сохранить шаблон — выгрузите его файлом .json', true);
+    openAlbumEditor();
+  };
+  d.querySelector('#albTplApply').onclick = () => {
+    const n = d.querySelector('#albTplSel').value;
+    if (!n) return;
+    pushUndo();
+    if (albTplApply(n)) again();
+  };
+  d.querySelector('#albTplDel').onclick = () => {
+    const n = d.querySelector('#albTplSel').value;
+    if (n && confirm(`Удалить шаблон «${n}»?`)) {
+      albTplDel(n);
+      openAlbumEditor();
+    }
+  };
+  d.querySelector('#albTplOut').onclick = () =>
+    albSave('Шаблоны оформления альбома.json', new Blob([albTplExport()], { type: 'application/json' }));
+  d.querySelector('#albTplIn').onclick = () => d.querySelector('#albTplFile').click();
+  d.querySelector('#albTplFile').onchange = e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      const n = albTplImport(fr.result);
+      log(n ? `Загружено шаблонов: ${n}` : 'В файле нет шаблонов оформления альбома', !n);
+      openAlbumEditor();
+    };
+    fr.readAsText(f);
+  };
+}
+
+/** The markup of the album of the sheets of one block: the title page, the contents, the sheets as pictures (getCanvas(sheet, px per mm) → canvas). */
+async function albumSheetsDoc(name, getCanvas, o = {}) {
+  const a = albumData(),
+    list = albumSheets(name);
+  if (!list.length) return '';
+  await albumPicWait();
+  const [W, H] = shSize(list[0]);
+  const pages = [];
+  if (o.front !== false) {
+    pages.push({ W, H, html: albPageHTML(a, W, H, albTitleHTML(a, W, H, { title: name || a.title })) });
+    const toc = albumToc(name).map(t => ({ ...t, page: t.no }));
+    pages.push({ W, H, html: albPageHTML(a, W, H, albTocHTML(a, W, H, toc, { tot: list.length })) });
+  }
+  for (const sh of list) {
+    const [w, h] = shSize(sh);
+    pages.push({ W: w, H: h, img: getCanvas(sh, o.px || 6).toDataURL('image/png'), alt: sh.name });
+  }
+  return albDocHTML(a, pages, `${S.x.title || 'Проект'} — ${name || 'листы'}`);
+}
+/** Opens the window of the output of one album by blocks: the choice of the album, printing / PDF and saving as HTML. */
+function openAlbumExport(getCanvas) {
+  const names = albumNames();
+  const cnt = n => albumSheets(n).length;
+  const used = ['', ...names].filter(n => cnt(n));
+  const cur = used.includes(ALB_UI.out) ? ALB_UI.out : used[0] || '';
+  const win = openWindow({
+    id: 'albOutDlg',
+    title: 'Альбом (PDF)',
+    sub: 'один альбом: титул, содержание, листы',
+    size: 'm',
+    over: true,
+    closeId: 'albOutX',
+    body: `<div class="win-form">
+  <label class="fl">Альбом (блок)<select id="albOut">${used.length ? used.map(n => `<option value="${esc(n)}" ${n === cur ? 'selected' : ''}>${esc(n || 'Листы без альбома')} · листов: ${escNum(cnt(n))}</option>`).join('') : '<option value="">— нет листов —</option>'}</select></label>
+  <label class="radio"><input type="checkbox" id="albFront" checked> Титул и содержание</label>
+  <p class="hint">Нумерация «Лист / Листов» идёт внутри альбома. Листы попадают в альбом по полю «Альбом» в свойствах листа; основная надпись «Альбом» задаётся в шаблоне листов или у листа.</p>
+  <div class="btnrow"><button class="btn pri" id="albPrint" ${used.length ? '' : 'disabled'}>Печать / PDF</button><button class="btn" id="albHtml" ${used.length ? '' : 'disabled'}>Скачать HTML</button><button class="btn" id="albEd">Оформление…</button></div></div>`,
+    footer: [{ n: 'Закрыть', id: 'albOutOk', a: w => w.close() }]
+  });
+  const d = win.el;
+  const build = async () => {
+    ALB_UI.out = d.querySelector('#albOut').value;
+    log('Готовлю альбом…');
+    return albumSheetsDoc(ALB_UI.out, getCanvas, { front: d.querySelector('#albFront').checked });
+  };
+  d.querySelector('#albPrint').onclick = async () => albumPrint(await build());
+  d.querySelector('#albHtml').onclick = async () => {
+    const h = await build();
+    if (h) albSave(albFile(ALB_UI.out || 'листы', 'html'), new Blob([h], { type: 'text/html' }));
+  };
+  d.querySelector('#albEd').onclick = () => openAlbumEditor();
+}
+
+/** The document of the specification album (A4 portrait) from the rows of the specification: { html, n (pages), pages (markup for the preview) }. */
+function specAlbumDoc(rows = albumSpecRows()) {
+  const a = albumData();
+  const r = albSpecPages(a, rows);
+  const html = albDocHTML(
+    a,
+    r.pages.map(h => ({ W: r.W, H: r.H, html: h })),
+    `${S.x.title || 'Проект'} — альбом спецификации`
+  );
+  return { html, n: r.pages.length, pages: r.pages, W: r.W, H: r.H, pag: r.pag };
+}
+/** Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design. */
+function openSpecAlbum() {
+  const doc = specAlbumDoc();
+  const win = openWindow({
+    id: 'albSpecDlg',
+    title: 'Альбом спецификации',
+    sub: `A4 вертикально · страниц: ${doc.n}`,
+    size: 'xl',
+    over: true,
+    closeId: 'albSpecX',
+    body: `<style>${albRaw(ALB_CSS)}.albpv{overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.35);margin:0 8px 10px;background:#fff;display:inline-block}</style><div id="albSpecPrev" style="text-align:center">${albPrev(doc.pages, doc.W, doc.H, 340)}</div>`,
+    footer: [
+      { n: 'Печать / PDF', id: 'albSpecPrint', pri: true, a: () => albumPrint(doc.html) },
+      {
+        n: 'Скачать HTML',
+        id: 'albSpecHtml',
+        a: () => albSave(albFile('альбом спецификации', 'html'), new Blob([doc.html], { type: 'text/html' }))
+      },
+      { n: 'Оформление…', id: 'albSpecEd', a: () => openAlbumEditor() },
+      { n: 'Закрыть', id: 'albSpecOk', a: w => w.close() }
+    ]
+  });
+  return win;
+}
+uiHooks.specAlbum = openSpecAlbum;
+/** Adds an own album (block) by a name asked from the user; returns the name or an empty string. */
+function albumAskNew() {
+  const n = window.prompt('Название альбома (блока), например «Освещение»');
+  return n ? albumAdd(n) : '';
+}
+
 // ===== core/csg.js =====
 /**
  * core/csg.js
@@ -222727,7 +225378,7 @@ specSection('catalog', {
       put(
         insts,
         e.layer + '|' + (a.ifc ? nm : a.id + '|' + (e.name || '') + '|' + price),
-        { name: nm, u: 'шт', art: pr['Артикул'] || '', price, cat: e.layer },
+        { name: nm, u: 'шт', art: pr['Артикул'] || '', price, cat: e.layer, asset: a.id },
         r => {
           r.q++;
           r.ids.push(e.id);
@@ -222799,6 +225450,44 @@ specSection('colors', {
       });
     }
   }
+});
+
+// ===== ui/spec-thumbs.js =====
+/**
+ * ui/spec-thumbs.js
+ *
+ * Miniatures of the specification rows: a row of a catalogue item (`asset`) or of a library model (`lib`) gets a 96×96 picture
+ * rendered from the geometry of the model (the same renderer as the catalogue cards, makeThumb). The picture is cached by the
+ * view of the specification. A model that is not loaded yet gives nothing now and is drawn on the next redraw.
+ */
+
+
+
+
+
+/** Edge of a miniature, pixels. */
+const SIZE = 96;
+
+/** A picture of a library model by its id: null while the geometry is not loaded. */
+function libThumb(id) {
+  if (!libModelInfo(id)) return null;
+  const m = libModel(id);
+  if (!m || !m.bbox) return null;
+  const mb = MB();
+  libModelPut(mb, m, Object.keys(m.parts), (x, y, z) => [x, y, z]);
+  const b = m.bbox;
+  return makeThumb(
+    { meshes: mb.meshes(), bbox: { min: [b[0], b[1], b[2]], max: [b[3], b[4], b[5]] }, tris: m.tris || 0 },
+    SIZE
+  );
+}
+
+specThumbProvider(r => {
+  if (r.asset) {
+    const a = ASSETS.get(r.asset);
+    return a && a.meshes && a.bbox ? makeThumb(a, SIZE) : null;
+  }
+  return r.lib ? libThumb(r.lib) : null;
 });
 
 })();

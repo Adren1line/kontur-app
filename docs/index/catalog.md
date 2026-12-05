@@ -8,7 +8,7 @@ Asset store (IndexedDB) for imported 3D models and thumbnails, built-in procedur
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ASSETS` | 10 | э | asset store (shell 7, io 5, samples 3, view2d 2, commands 1, model 1, routing 1, view3d 1) |
+| `ASSETS` | 10 | э | asset store (shell 8, io 5, samples 3, view2d 2, commands 1, model 1, routing 1, view3d 1) |
 | `idb` | 11 | э | (io 3, shell 3, model 1) |
 | `hex2rgb` | 74 | э | (building 2, geometry 2, view3d 2, electrical 1, finishes 1, io 1, plumbing 1, shell 1, view2d 1, views 1) |
 | `assetGeomInfo` | 78 | э | (io 1, shell 1) |
@@ -149,7 +149,7 @@ Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `libModelInfo` | 20 | э | The database record of a model (no geometry) or null (plumbing 4, furniture 1, heating 1) |
+| `libModelInfo` | 20 | э | The database record of a model (no geometry) or null (plumbing 4, furniture 1, heating 1, shell 1) |
 | `libModelsOf` | 24 | э | Records of a section and type (e.g. 'plumbing', 'inst'), optionally of one brand (plumbing 8, hvac 1) |
 | `libModelDef` | 28 | э | The default record of a section and type (the one with def, e.g. the kitchen sink 'ksink' or the kitchen mixer 'kmix'), or null (hvac 2, furniture 1, plumbing 1) |
 | `libModelDefault` | 32 | — | The default model of a brand within the section and type (the record with def), or null |
@@ -157,9 +157,9 @@ Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into
 | `libInflate` | 57 | — | Unpacks a downloaded file (gzip or plain KMB1) into an ArrayBuffer; gzip needs DecompressionStream |
 | `libFetchTxt` | 65 | — | Fallback for hosts that serve only text types: the same file as base64 (<id>.kmb.txt); resolves with an ArrayBuffer |
 | `libModelLoad` | 79 | — | Starts the load of a model (once); resolves with the decoded model or null |
-| `libModel` | 113 | э | The decoded model if it is ready, otherwise null (the load is started on the first call) (plumbing 13, furniture 2, hvac 2, heating 1) |
+| `libModel` | 113 | э | The decoded model if it is ready, otherwise null (the load is started on the first call) (plumbing 13, furniture 2, hvac 2, heating 1, shell 1) |
 | `libModelReady` | 120 | э | True when the geometry of the model is loaded (cheap: no load is started) (plumbing 9, furniture 2, hvac 2, heating 1) |
-| `libModelPut` | 128 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 13, furniture 2, hvac 2, heating 1) |
+| `libModelPut` | 128 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 13, furniture 2, hvac 2, heating 1, shell 1) |
 | `libModelInject` | 148 | — | Test hook: puts a decoded model into the cache without a download |
 
 ### src/blocks/catalog/skins.js (234 строк)

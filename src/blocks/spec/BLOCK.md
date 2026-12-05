@@ -8,6 +8,8 @@
 
 Блок не знает устройства типов и дисциплин: строки приходят через протокол put(раздел, ключ, {name, u}, row => …) из XT[тип].spec(e, put) и из разделов блоков.
 
+Кнопка «Альбом спецификации (PDF)» в заголовке вкладки вызывает `uiHooks.specAlbum` (реализация — blocks/views/album-ui); строки для альбома отдаёт `specRowsPlain()` (раздел, название, артикул, ед., кол-во, цена, сумма, миниатюра — цены и картинки пусты, пока нет файла цен).
+
 Один файл, src/blocks/spec/spec.js, около 150 строк. Блок зависит от ядра, геометрии и модели.
 
 ### Расширение: specSection(id, { order, title, collect, priced, sort })
@@ -25,19 +27,28 @@
 
 ## Данные
 
-Ключей документа `S` в собственности нет.
+Ключи документа `S` (`owns.doc`); в колонках — другие блоки и число обращений к ключу:
+
+| Ключ | Читают | Пишут |
+|---|---|---|
+| `S.x.prices` | — | — |
 
 Типов объектов в собственности нет.
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/spec/index.js` (3 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 3) используются только внутри блока.
+Точка входа блока — `src/blocks/spec/index.js` (8 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (18 из 26) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `initSpec` | `src/blocks/spec/spec.js` | shell (1) |
 | `renderSpec` | `src/blocks/spec/spec.js` | shell (2), views (2), view3d (1) |
+| `specRowsPriced` | `src/blocks/spec/spec.js` | views (1) |
 | `specSection` | `src/blocks/spec/spec.js` | shell (2), building (1), electrical (1), finishes (1), hvac (1), network (1), plumbing (1) |
+| `specTotals` | `src/blocks/spec/spec-prices.js` | — |
+| `openPrices` | `src/blocks/spec/spec-table.js` | shell (1) |
+| `specSave` | `src/blocks/spec/spec-table.js` | shell (1) |
+| `specThumbProvider` | `src/blocks/spec/spec-table.js` | shell (1) |
 
 ## Зависимости
 
@@ -45,10 +56,10 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 1 / 1 | ок |
-| kernel | 0 | 1 / 1 | ок |
-| model | 1 | 1 / 4 | ок |
-| uikit | 2 | 1 / 2 | ок |
+| geometry | 0 | — | объявлено, не используется |
+| kernel | 0 | 2 / 2 | ок |
+| model | 1 | 3 / 9 | ок |
+| uikit | 2 | 2 / 5 | ок |
 | view2d | 2 | 1 / 1 | мимо depends |
 | view3d | 2 | 1 / 1 | мимо depends |
 | building | 3a | 1 / 1 | мимо depends, выше слоем |
@@ -73,10 +84,13 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/spec/index.js` | 2 | Публичный API блока spec; генерируется tools/imports.js — не править вручную |
-| `src/blocks/spec/spec.js` | 159 | Specification (bill of quantities) of the whole project, across levels; the Specification tab |
+| `src/blocks/spec/index.js` | 4 | Публичный API блока spec; генерируется tools/imports.js — не править вручную |
+| `src/blocks/spec/spec-prices.js` | 486 | Prices of the specification outside the program code: price files (.xlsx / .csv) loaded into the browser, matching of the specification rows with them (by the… |
+| `src/blocks/spec/spec-table.js` | 458 | The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t… |
+| `src/blocks/spec/spec-xlsx.js` | 401 | Tables as files without outside packages: ZIP (stored on writing, stored or deflated on reading), the minimal .xlsx (one sheet, numbers as numbers, column widt… |
+| `src/blocks/spec/spec.js` | 198 | Specification (bill of quantities) of the whole project, across levels; the Specification tab |
 
-Итого: 2 модулей, 161 строк.
+Итого: 5 модулей, 1547 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -19,6 +19,7 @@ import {
   wallsFromSelection
 } from '../blocks/io/index.js';
 import { PLUMB_CATS, openSanLib, plumbShow, plumbShowSet } from '../blocks/plumbing/index.js';
+import { openPrices, specSave } from '../blocks/spec/index.js';
 import { esc, escNum, fitPop, hexOk, log, openWindow } from '../blocks/uikit/index.js';
 import { cur, dirty, selChanged, zoomExtents } from '../blocks/view2d/index.js';
 import { V3, sceneState, setNV, setView, sync3D } from '../blocks/view3d/index.js';
@@ -101,6 +102,9 @@ export const MENUS = [
       { n: 'Импорт модели…', k: 'IFC, IFCZIP, GLB, OBJ', a: () => pickFile('.ifc,.ifczip,.glb,.gltf,.obj') },
       { n: 'Импорт чертежа…', k: 'DWG, DXF', a: () => pickFile('.dwg,.dxf') },
       { n: 'Экспорт в DWG / DXF…', k: 'план, листы, 3D', a: () => openCadExport() },
+      { n: 'Спецификация в Excel…', k: '.xlsx, с ценами', a: () => specSave('xlsx') },
+      { n: 'Спецификация в CSV…', k: '.csv, с ценами', a: () => specSave('csv') },
+      { n: 'Цены спецификации…', k: 'файлы цен .xlsx / .csv', a: () => openPrices() },
       { n: 'Экспорт в IFC…', k: 'IFC4, все этажи', a: () => saveIFC() },
       { n: 'Экспорт в IFC (сжатый)…', k: '.ifczip, в 4–5 раз меньше', a: () => saveIFC(true) },
       {

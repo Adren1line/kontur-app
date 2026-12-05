@@ -45,7 +45,7 @@
 | `dot` | `src/core/geom.js` | building (15), plumbing (9), drafting (7), finishes (6), electrical (5), furniture (4), views (3), commands (2), hvac (2), samples (2), view2d (2), agent (1), heating (1), io (1), model (1), network (1), routing (1) |
 | `filletPoly` | `src/core/geom.js` | building (1) |
 | `fmt` | `src/core/geom.js` | building (18), shell (12), views (8), drafting (7), finishes (6), hvac (6), plumbing (5), electrical (3), commands (2), network (2), routing (2), furniture (1), uikit (1), view2d (1), view3d (1) |
-| `fmtMoney` | `src/core/geom.js` | shell (1), spec (1) |
+| `fmtMoney` | `src/core/geom.js` | shell (1) |
 | `inPoly` | `src/core/geom.js` | building (16), electrical (7), plumbing (7), furniture (6), hvac (6), drafting (4), finishes (3), commands (1), heating (1), model (1), network (1) |
 | `len` | `src/core/geom.js` | drafting (4), building (2), commands (2), io (1), model (1), plumbing (1) |
 | `lineLine` | `src/core/geom.js` | drafting (1), view2d (1) |
@@ -77,7 +77,7 @@
 | `extrude` | `src/core/mesh.js` | building (1), electrical (1), finishes (1) |
 | `flexRoundR` | `src/core/mesh.js` | hvac (1), view2d (1) |
 | `helixRidge` | `src/core/mesh.js` | hvac (1) |
-| `MB` | `src/core/mesh.js` | building (17), electrical (11), furniture (7), hvac (6), finishes (5), plumbing (5), view3d (3), catalog (2), io (2), network (2), shell (2), views (2), commands (1), heating (1), routing (1) |
+| `MB` | `src/core/mesh.js` | building (17), electrical (11), furniture (7), hvac (6), finishes (5), plumbing (5), shell (3), view3d (3), catalog (2), io (2), network (2), views (2), commands (1), heating (1), routing (1) |
 | `meshState` | `src/core/mesh.js` | view3d (3), furniture (2), plumbing (2), catalog (1), hvac (1), shell (1) |
 | `mitreRing` | `src/core/mesh.js` | building (2) |
 | `ribSweep` | `src/core/mesh.js` | electrical (1), plumbing (1) |
@@ -142,11 +142,11 @@
 | `src/core/geom.js` | 282 | 2D vector math and geometric predicates (points, segments, arcs, polygons) |
 | `src/core/loft.js` | 76 | Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes |
 | `src/core/mesh.js` | 596 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
-| `src/core/profile.js` | 213 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
+| `src/core/profile.js` | 215 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
 | `src/core/sanity.js` | 91 | Limits of numbers and the checks of a project's shape: coordinates and sizes are bounded (no Infinity, NaN or 1e300 gets into the document), and a project that… |
 | `src/core/solids.js` | 165 | Generic solids: prisms from polygons, slabs, rounded treads |
 
-Итого: 7 модулей, 1759 строк.
+Итого: 7 модулей, 1761 строк.
 <!-- auto:end -->
 
 ## Инварианты

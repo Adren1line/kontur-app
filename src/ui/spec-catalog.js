@@ -26,7 +26,7 @@ specSection('catalog', {
       put(
         insts,
         e.layer + '|' + (a.ifc ? nm : a.id + '|' + (e.name || '') + '|' + price),
-        { name: nm, u: 'шт', art: pr['Артикул'] || '', price, cat: e.layer },
+        { name: nm, u: 'шт', art: pr['Артикул'] || '', price, cat: e.layer, asset: a.id },
         r => {
           r.q++;
           r.ids.push(e.id);

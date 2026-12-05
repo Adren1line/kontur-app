@@ -27,7 +27,11 @@ export function catalogItems() {
   return [...ASSETS.values()].filter(a => a.inCatalog);
 }
 const TH = {};
-export function makeThumb(a) {
+/**
+ * Renders a picture of an item (`a.meshes`, `a.bbox`): 320×240 by default, or a square of `sq` pixels (the picture 4:3 in the middle, transparent margins) — miniatures of the specification.
+ * Returns a PNG data URL or null (no WebGL, the render failed).
+ */
+export function makeThumb(a, sq) {
   if (!HAS3()) return null;
   try {
     if (!TH.r) {
@@ -68,11 +72,12 @@ export function makeThumb(a) {
     TH.cam.lookAt(c);
     TH.r.render(TH.scene, TH.cam);
     const small = document.createElement('canvas');
-    small.width = 320;
-    small.height = 240;
+    small.width = sq || 320;
+    small.height = sq || 240;
     const sc = small.getContext('2d');
     sc.imageSmoothingQuality = 'high';
-    sc.drawImage(TH.r.domElement, 0, 0, 320, 240);
+    if (sq) sc.drawImage(TH.r.domElement, 0, Math.round(sq / 8), sq, Math.round((sq * 3) / 4));
+    else sc.drawImage(TH.r.domElement, 0, 0, 320, 240);
     const url = small.toDataURL('image/png');
     TH.scene.remove(g);
     disposeObj(g);

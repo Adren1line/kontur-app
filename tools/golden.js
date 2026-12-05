@@ -39,11 +39,13 @@ function parseSpec(html) {
   const out = [];
   for (const part of html.split('<h3>').slice(1)) {
     const section = unesc(part.slice(0, part.indexOf('</h3>')));
-    const priced = /<th>Артикул<\/th>/.test(part);
+    // columns of the table: miniature · name · article · quantity · unit · price · sum. The goldens keep the old shape: name, quantity, unit
+    // for the ordinary tables and article, price, sum only for the table of the catalogue (data-priced); no price is «—» as before.
+    const priced = /<table class="sp" data-priced="1"/.test(part);
     const rows = [];
     for (const tr of part.match(/<tr data-ids=[\s\S]*?<\/tr>/g) || []) {
       const c = (tr.match(/<td[^>]*>[\s\S]*?<\/td>/g) || []).map(unesc);
-      const r = priced ? { name: c[0], art: c[1], q: num(c[2]), u: c[3], price: c[4], sum: c[5] } : { name: c[0], q: num(c[1]), u: c[2] };
+      const r = priced ? { name: c[1], art: c[2], q: num(c[3]), u: c[4], price: c[5] || '—', sum: c[6] || '—' } : { name: c[1], q: num(c[3]), u: c[4] };
       rows.push(r);
     }
     rows.sort((a, b) => cmp(a.name + '|' + a.u, b.name + '|' + b.u) || cmp(String(a.q), String(b.q)));

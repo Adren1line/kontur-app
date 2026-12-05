@@ -208,6 +208,8 @@ export function profileRowPut(put, section, [k, n, q, u, x], id) {
       r.pcs = (r.pcs || []).concat(x.pcs);
       r.q = profileBars(r.pcs, x.stock).length;
     } else r.q += q ?? 1;
+    // x.lib — the id of the library model of the row: the specification draws its miniature from the geometry of that model
+    if (x && x.lib) r.lib = x.lib;
     r.ids.push(id);
   });
 }

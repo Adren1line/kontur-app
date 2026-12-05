@@ -10,13 +10,26 @@
   ],
   "files": [
     "src/blocks/spec/index.js",
+    "src/blocks/spec/spec-prices.js",
+    "src/blocks/spec/spec-table.js",
+    "src/blocks/spec/spec-xlsx.js",
     "src/blocks/spec/spec.js"
   ],
   "owns": {
     "types": [],
-    "doc": []
+    "doc": [
+      "x.prices"
+    ]
   },
   "emits": [],
   "listens": [],
-  "notes": ""
+  "notes": "",
+  "export": {
+    "./spec.js": [
+      "specRowsPriced"
+    ],
+    "./spec-prices.js": [
+      "specTotals"
+    ]
+  }
 }

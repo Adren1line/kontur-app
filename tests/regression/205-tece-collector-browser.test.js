@@ -152,8 +152,8 @@
           'the model part is in the scene: ' + t
         );
       ok(
-        // the armature models of the chain (the pump of the node, arm-* / neptun-*) are not TECE: they are counted apart
-        hits.filter(h => !/^(arm|neptun)-/.test(h)).length === IDS.length &&
+        // the armature models of the chain (arm-* / neptun-* and the models of the owner's archive mf*-) are not TECE: they are counted apart
+        hits.filter(h => !/^(arm|neptun|mf[a-z]+)-/.test(h)).length === IDS.length &&
           IDS.every(id => hits.includes(id + '.kmb')),
         'each model is requested once: ' + hits.join(',')
       );
@@ -196,7 +196,7 @@
       );
       await cam(pg, 6000, 0.4, 0.3);
       await shot(pg, 'far');
-      ok(hits.filter(h => !/^(arm|neptun)-/.test(h)).length === IDS.length, 'the cache: still one request per model');
+      ok(hits.filter(h => !/^(arm|neptun|mf[a-z]+)-/.test(h)).length === IDS.length, 'the cache: still one request per model');
       ok(!pg.__errs.length, 'page errors: ' + pg.__errs.join('; '));
       ok(!pg.__warns.length, 'no message when the models are loaded');
       await pg.context().close();

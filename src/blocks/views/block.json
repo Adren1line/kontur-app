@@ -35,7 +35,10 @@
     "src/blocks/views/viewcube3d.js",
     "src/blocks/views/views-api.js",
     "src/blocks/views/views.js",
-    "src/blocks/views/ar/ar-focus.js"
+    "src/blocks/views/ar/ar-focus.js",
+    "src/blocks/views/album-model.js",
+    "src/blocks/views/album-render.js",
+    "src/blocks/views/album-ui.js"
   ],
   "owns": {
     "types": [

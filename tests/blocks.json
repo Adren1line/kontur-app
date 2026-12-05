@@ -1427,6 +1427,22 @@
     "drafting",
     "shell"
   ],
+  "860-album-design.test.js": [
+    "views",
+    "spec"
+  ],
+  "861-album-browser.test.js": [
+    "views",
+    "spec"
+  ],
+  "850-spec-prices.test.js": [
+    "spec",
+    "io"
+  ],
+  "851-spec-prices-browser.test.js": [
+    "spec",
+    "io"
+  ],
   "870-owner-models-replace-generated.test.js": [
     "plumbing",
     "catalog"

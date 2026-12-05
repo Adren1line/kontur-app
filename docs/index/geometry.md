@@ -51,7 +51,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `sweepOf` | 32 | э | (drafting 6, io 1) |
 | `angIn` | 36 | э | (drafting 3, model 1, view2d 1) |
 | `fmt` | 37 | э | (building 18, shell 12, views 8, drafting 7, finishes 6, hvac 6, plumbing 5, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
-| `fmtMoney` | 41 | э | (shell 1, spec 1) |
+| `fmtMoney` | 41 | э | (shell 1) |
 | `clamp` | 42 | э | (building 8, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
 | `segPt` | 43 | э | (building 11, electrical 8, plumbing 8, hvac 5, finishes 4, drafting 3, furniture 3, commands 2, network 2, io 1, model 1, shell 1, view2d 1, views 1) |
 | `segSeg` | 50 | э | (hvac 3, electrical 1, model 1, plumbing 1, view2d 1) |
@@ -100,9 +100,9 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `mitreRing` | 154 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 189 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
 | `roundPath` | 192 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
-| `MB` | 264 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, view3d 3, catalog 2, io 2, network 2, shell 2, views 2, commands 1, heating 1, routing 1) |
+| `MB` | 264 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
 
-### src/core/profile.js (213 строк)
+### src/core/profile.js (215 строк)
 
 Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e…
 

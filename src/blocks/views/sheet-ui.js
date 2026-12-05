@@ -42,6 +42,8 @@ import {
   w2s,
   winAngSet
 } from '../view2d/index.js';
+import { albumNames } from './album-model.js';
+import { albumAskNew, openAlbumEditor, openAlbumExport } from './album-ui.js';
 import {
   SH_CAM,
   SH_FMT,
@@ -1559,7 +1561,7 @@ function sheetPanel() {
   const P_ = proj(),
     sh = shCur();
   let h = `<div class="sech">Листы проекта<span class="cnt">${P_.sheets.length}</span></div>`;
-  h += `<div class="btnrow" style="margin-top:0"><button class="btn pri" data-sa="add">+ Лист</button><button class="btn" data-sa="tpl">Шаблон…</button><button class="btn" data-sa="dimst">Стиль размеров…</button><button class="btn" data-sa="print">Печать / PDF</button><button class="btn" data-sa="png">PNG листа</button><button class="btn" data-sa="html">Комплект HTML</button>${P_.sheets.length <= 1 ? '<button class="btn" data-sa="starter">Типовой комплект</button>' : ''}</div>`;
+  h += `<div class="btnrow" style="margin-top:0"><button class="btn pri" data-sa="add">+ Лист</button><button class="btn" data-sa="tpl">Шаблон…</button><button class="btn" data-sa="dimst">Стиль размеров…</button><button class="btn" data-sa="print">Печать / PDF</button><button class="btn" data-sa="png">PNG листа</button><button class="btn" data-sa="html">Комплект HTML</button><button class="btn" data-sa="albumEd" title="Титул, полосы, штамп, логотип, цвета — для основной надписи «Альбом»">Оформление альбома…</button><button class="btn" data-sa="albumOut" title="Один альбом (блок): титул, содержание, листы">Альбом (PDF)…</button>${P_.sheets.length <= 1 ? '<button class="btn" data-sa="starter">Типовой комплект</button>' : ''}</div>`;
   h += `<div class="shlist">${P_.sheets
     .map(
       (s, i) =>
@@ -1590,6 +1592,14 @@ function sheetPanel() {
     sh.orient || ''
   )}</div>`;
   h += fl('Штамп', selS('data-shp="stamp"', [['', 'Как в шаблоне'], ...Object.entries(SH_STAMP)], sh.stamp || ''));
+  h += fl(
+    'Альбом (блок)',
+    selS(
+      'data-shp="album"',
+      [['', 'Без альбома'], ...albumNames().map(n => [n, n]), ['__new', 'Новый альбом…']],
+      sh.album || ''
+    )
+  );
   h += `<div class="sech">Добавить на лист</div>`;
   h += `<div class="shadd">${selS(
     'id="shLv" aria-label="Этаж"',
@@ -1650,6 +1660,7 @@ function bindPanel(el) {
       (i.onchange = () => {
         pushUndo();
         const k = i.dataset.shp;
+        if (k === 'album' && i.value === '__new') i.value = albumAskNew();
         if (i.value === '' && k !== 'name') delete sh[k];
         else sh[k] = i.value;
         changed();
@@ -1667,6 +1678,8 @@ function bindPanel(el) {
         if (a === 'print') return sheetsPrint();
         if (a === 'png') return sh && sheetPNG(sh);
         if (a === 'html') return sheetsHTML();
+        if (a === 'albumEd') return openAlbumEditor();
+        if (a === 'albumOut') return openAlbumExport(sheetCanvas);
         if (a === 'exitms') return exitMS();
         if (a === 'dim') return startCmd('dim');
         if (a === 'note') return startCmd('note');
@@ -1934,7 +1947,7 @@ function openTpl() {
     ],
     T.orient
   )}</label>
-  <label class="fl span2">Основная надпись${selS('data-tt="stamp"', Object.entries(SH_STAMP), T.stamp)}</label><div class="span2"><button class="btn" id="shStampEd">Редактор своего штампа…</button></div>
+  <label class="fl span2">Основная надпись${selS('data-tt="stamp"', Object.entries(SH_STAMP), T.stamp)}</label><div class="span2"><button class="btn" id="shStampEd">Редактор своего штампа…</button> <button class="btn" id="shAlbumEd">Оформление альбома…</button></div>
   <label class="radio span2"><input type="checkbox" data-tt="addCols" ${T.addCols ? 'checked' : ''}> Дополнительные графы на поле подшивки</label>
   <label class="radio span2"><input type="checkbox" data-tt="vpTitles" ${T.vpTitles ? 'checked' : ''}> Заголовки видов с масштабом</label>
   <div class="sech span2">Объект</div>
@@ -1952,6 +1965,7 @@ function openTpl() {
   });
   const d = win.el;
   d.querySelector('#shStampEd').onclick = () => openStampEditor();
+  d.querySelector('#shAlbumEd').onclick = () => openAlbumEditor();
   d.querySelectorAll('[data-tt]').forEach(
     i =>
       (i.onchange = () => {

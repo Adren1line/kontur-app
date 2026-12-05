@@ -53,6 +53,7 @@
     "src/ui/solid-editor.js",
     "src/ui/spec-catalog.js",
     "src/ui/spec-colors.js",
+    "src/ui/spec-thumbs.js",
     "src/ui/theme.js",
     "src/ui/tool-groups.js",
     "src/ui/toolbar.js",

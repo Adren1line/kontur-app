@@ -8,6 +8,8 @@
 
 Листы проекта с рамкой и штампом по ГОСТ Р 21.101: модель листа (sheet-model.js), интерфейс листа (sheet-ui.js), отрисовка (sheet-render.js), редактор штампа (stamp-editor.js).
 
+Оформление альбома (album-model.js, album-render.js, album-ui.js): шаблон листа «Альбом» (полосы сверху и снизу вместо рамки ГОСТ, `S.x.proj.album`, поле листа `album` — блок), окно «Оформление альбома…», шаблоны оформления (localStorage и файл .json), титул и содержание, выгрузка одного альбома, альбом спецификации A4 вертикально (`specAlbumDoc`, `openSpecAlbum`; вызывается кнопкой вкладки «Спецификация» через `uiHooks.specAlbum`). Старые листы со штампом ГОСТ не меняются: данные оформления читаются без записи в проект (`albumData`).
+
 Окна видов листа «как в AutoCAD» (sheet-win.js, sheet-win-ui.js): вход двойным щелчком в план, разрез, развёртку, узел, 3D-вид и вставленный чертёж; колесо — масштаб в точке курсора, СКМ — сдвиг, у 3D левая кнопка — орбита; масштаб из списка и свой, поворот содержимого, замок вида, окно сложной формы (контур), правка рамки ручками без сдвига содержимого.
 
 Программный 3D для видовых экранов листа (soft3d.js, sbox-view.js), генерируемые схемы щита (schemes.js), заметки с объекта и режим AR (blocks/views/ar/ar, blocks/views/ar/ar-notes). AR — подблок views/ar.
@@ -42,10 +44,14 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (46 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (84 из 130) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (50 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (121 из 171) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
+| `albumSheetsDoc` | `src/blocks/views/album-ui.js` | shell (1) |
+| `openAlbumEditor` | `src/blocks/views/album-ui.js` | shell (1) |
+| `openSpecAlbum` | `src/blocks/views/album-ui.js` | shell (1) |
+| `specAlbumDoc` | `src/blocks/views/album-ui.js` | shell (1) |
 | `arStart` | `src/blocks/views/ar/ar.js` | shell (1) |
 | `arState` | `src/blocks/views/ar/ar.js` | shell (1) |
 | `mfIsoDrawing` | `src/blocks/views/mf-iso.js` | shell (1) |
@@ -101,13 +107,13 @@ AR (подблок views/ar): перекрестие в центре экран�
 |---|---|---|---|
 | geometry | 0 | 9 / 34 | ок |
 | kernel | 0 | 11 / 27 | ок |
-| model | 1 | 18 / 95 | ок |
+| model | 1 | 21 / 101 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | commands | 2 | 6 / 14 | ок |
 | routing | 2 | 1 / 2 | ок |
-| spec | 2 | 2 / 2 | ок |
-| uikit | 2 | 12 / 27 | ок |
-| view2d | 2 | 10 / 45 | ок |
+| spec | 2 | 3 / 3 | ок |
+| uikit | 2 | 14 / 33 | ок |
+| view2d | 2 | 11 / 46 | ок |
 | view3d | 2 | 7 / 43 | ок |
 | building | 3a | 10 / 47 | ок |
 | drafting | 3a | 4 / 4 | ок |
@@ -141,6 +147,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
+| `src/blocks/views/album-model.js` | 387 | Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album type line… |
+| `src/blocks/views/album-render.js` | 320 | Markup of the album pages (HTML, millimetres): the title page (background picture between two bands, three centred lines, programs and revision / date in the b… |
+| `src/blocks/views/album-ui.js` | 397 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
 | `src/blocks/views/ar/ar-focus.js` | 181 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
 | `src/blocks/views/ar/ar.js` | 1730 | Дополненная реальность в браузере телефона, без приложений и сервера |
@@ -149,9 +158,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/pie3d.js` | 563 | Wall "pie" in 3D and layered walls for views |
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
 | `src/blocks/views/schemes.js` | 150 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
-| `src/blocks/views/sheet-model.js` | 261 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
-| `src/blocks/views/sheet-render.js` | 1027 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
-| `src/blocks/views/sheet-ui.js` | 2085 | Раздел «Проект»: sheet mode in the main canvas |
+| `src/blocks/views/sheet-model.js` | 264 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
+| `src/blocks/views/sheet-render.js` | 1110 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
+| `src/blocks/views/sheet-ui.js` | 2099 | Раздел «Проект»: sheet mode in the main canvas |
 | `src/blocks/views/sheet-win-ui.js` | 212 | Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг… |
 | `src/blocks/views/sheet-win.js` | 380 | Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan, a camera view, an inserted drawing) has a centre, a scale and an angle that are… |
 | `src/blocks/views/soft3d.js` | 1453 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
@@ -162,7 +171,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1027 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 20 модулей, 11430 строк.
+Итого: 23 модулей, 12634 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -187,6 +196,8 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 - рисунок коллекторного узла на листе (изометрия на белом, цвета деталей, выноски, таблица позиций; источники листа `mfiso:asm:ID` / `mfiso:exp:ID`) → src/blocks/views/mf-iso.js (`mfIsoDrawing`, `mfIsoTable`), модель приходит хуком `mfIsoState.build` (plumbing/manifold-iso.js), лист — `addMfIsoSheet` / `mfIsoToSheet` в sheet-ui.js; тесты 761, 762
 - лист, рамка и штамп → src/blocks/views/sheet-model, src/blocks/views/stamp-editor
+- оформление альбома (данные, геометрия полос, шаблоны, нумерация внутри альбома, разбиение таблицы по страницам) → src/blocks/views/album-model; разметка титула, содержания, листа и таблиц → album-render; окна (редактор, выгрузка альбома, альбом спецификации) → album-ui; полосы на листе-холсте → `drawAlbumFrame` в sheet-render; тесты 860, 861
+- строки спецификации для альбома → `albumSpecRows` (album-model) поверх `specRowsPlain` блока spec; после слияния с файлом цен переключить одну строку на `specRowsPriced`
 - отрисовка листа и печать → src/blocks/views/sheet-render, src/blocks/views/sheet-ui
 - вид плана, разреза, фасада, узла и видовой домик → src/blocks/views/views, src/blocks/views/node, src/blocks/views/viewcube
 - заливка сечения вида («Заливка сечения»: по умолчанию / чёрная / по материалам) → cfg.fill в views.js (WebGL-виды: renderScene из view3d), camFill в sheet-render.js (программный soft3d: листы и 3D-вид с секущим кубом)

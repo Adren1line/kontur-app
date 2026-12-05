@@ -16,15 +16,16 @@
  * A row {name, u, q, ids, base?, A?}: ids are the elements to select on the plan; base: true joins the row to the base table of
  * the same title (a slab — «Конструкции», a duct — «Вентиляция»); A adds the area to the name.
  */
-import { S, visible } from '../../core/document.js';
+import { S, uiHooks, visible } from '../../core/document.js';
 import { $ } from '../../core/env.js';
-import { fmtMoney } from '../../core/geom.js';
 import { selSet } from '../../core/model-api.js';
 import { XT } from '../../core/xt.js';
 import { specAllLevels } from '../building/index.js';
-import { esc, log } from '../uikit/index.js';
+import { log } from '../uikit/index.js';
 import { selChanged } from '../view2d/index.js';
 import { setView } from '../view3d/index.js';
+import { priceApply, priceLoad, priceState } from './spec-prices.js';
+import { hasThumb, initSpecTable, specTableAfter, specTableHtml, specThumb } from './spec-table.js';
 
 /** Order from which the rows put by the element types (XT[type].spec) are collected. */
 const XT_ORDER = 100;
@@ -122,38 +123,76 @@ function xSpec() {
   return gather(true).xs;
 }
 
-/* specification */
-function renderSpecLevel() {
+/**
+ * Flat rows of the tables of the current level set, in the display order: { sec (title), tbl (table number), name, art, u, unit, q, ids,
+ * price / cur (the price the row carries from the catalogue of the program, or null), asset, lib, legacyPriced }.
+ */
+function levelRows() {
   const { T, priced: pricedTables } = gather(false);
-  const tbl = (title, rs, priced) => {
-    let total = 0;
-    if (priced)
-      rs.forEach(r => {
-        if (r.price != null) total += r.price * r.q;
+  const out = [];
+  let n = 0;
+  const add = (sec, rs, legacy) => {
+    n++;
+    for (const r of rs)
+      out.push({
+        ...r,
+        sec,
+        tbl: n,
+        name: r.name,
+        art: r.art ? String(r.art) : '',
+        u: r.u,
+        unit: r.u,
+        q: Number(r.q) || 0,
+        ids: r.ids || [],
+        price: r.price != null ? r.price : null,
+        legacyPriced: !!legacy
       });
-    return rs.length
-      ? `<h3>${esc(title)}</h3><div class="tblwrap"><table class="sp"><thead><tr><th>Наименование</th>${priced ? '<th>Артикул</th>' : ''}<th style="text-align:right">Кол-во</th><th>Ед.</th>${priced ? '<th style="text-align:right">Цена</th><th style="text-align:right">Сумма</th>' : ''}</tr></thead><tbody>${rs.map(r => `<tr data-ids="${esc((r.ids || []).join(','))}"><td>${esc(r.name)}</td>${priced ? `<td data-l="Артикул">${esc(r.art)}</td>` : ''}<td class="n">${['шт', 'уп', 'л', 'компл'].includes(r.u) ? Math.round(r.q) : q2(r.q).toFixed(2)}</td><td>${esc(r.u)}</td>${priced ? `<td class="n" data-l="Цена">${r.price != null ? fmtMoney(r.price) : '—'}</td><td class="n" data-l="Сумма">${r.price != null ? fmtMoney(r.price * r.q) : '—'}</td>` : ''}</tr>`).join('')}${priced ? `<tr class="tot"><td colspan="5">Итого по позициям с ценой</td><td class="n">${fmtMoney(total)}</td></tr>` : ''}</tbody></table></div>`
-      : '';
   };
-  $('#spec').innerHTML =
-    `<h2>Спецификация проекта</h2><p class="sub">Собирается из модели автоматически. Площади стен — за вычетом проёмов; материалы Кнауф — по нормам расхода на 1 м²; кабель — с опусками к устройствам и запасом на подключение; воздуховоды — с опусками к решёткам. Щелчок по строке выделяет элементы на плане.</p>` +
-      T.map(([t, r]) => tbl(t, r, false)).join('') +
-      pricedTables.map(t => tbl(t.s.title, t.rows, true)).join('') || '<p>В проекте пока нет элементов.</p>';
+  for (const [t, rs] of T) if (rs.length) add(t, rs, false);
+  for (const t of pricedTables) if (t.rows.length) add(t.s.title, t.rows, true);
+  return out;
+}
+
+/**
+ * Rows of the specification of the whole project (all levels) with prices:
+ * `[{ sec (section), name, art, unit, u, q, price (number or null), sum (number or null), cur, src (source of the price), thumb (data URL or null), ids }]`.
+ * A row without a price has price = sum = null, cur = src = ''. `opt.thumbs === false` leaves thumb null without drawing (the view draws them lazily).
+ * @param {{thumbs?:boolean}} [opt]
+ */
+export function specRowsPriced(opt) {
+  return specAllLevels(() => pricedLevelRows(opt));
+}
+/** Rows of the current level set with prices (and the miniatures unless opt.thumbs === false). */
+function pricedLevelRows(opt) {
+  const rows = priceApply(levelRows());
+  const th = !opt || opt.thumbs !== false;
+  for (const r of rows) r.thumb = th && hasThumb(r) ? specThumb(r) : null;
+  return rows;
 }
 
 /** Specification tab: all levels of the project. */
 export function renderSpec() {
-  return specAllLevels(() => renderSpecLevel());
+  return specAllLevels(() => {
+    const rows = pricedLevelRows({ thumbs: false });
+    $('#spec').innerHTML = specTableHtml(rows);
+    specTableAfter($('#spec'));
+  });
 }
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
 export function initSpec() {
   $('#spec').addEventListener('click', e => {
+    if (e.target.closest('#specAlbumBtn')) return uiHooks.specAlbum ? uiHooks.specAlbum() : undefined;
     const tr = e.target.closest('tr[data-ids]');
     if (!tr || !tr.dataset.ids) return;
     selSet(tr.dataset.ids.split(',').map(Number));
     selChanged();
     setView('plan');
     log('Элементы строки выделены на плане');
+  });
+  initSpecTable({ rows: () => specRowsPriced({ thumbs: false }), rerender: () => renderSpec() });
+  // the saved price lists are read once; the view is redrawn when they are ready
+  priceLoad().then(() => {
+    if (priceState.lists.length && $('#stage') && $('#stage').classList.contains('v-spec')) renderSpec();
   });
 }

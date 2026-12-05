@@ -78,15 +78,15 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 16 / 51 | ок |
+| geometry | 0 | 17 / 52 | ок |
 | kernel | 0 | 29 / 55 | ок |
 | model | 1 | 28 / 183 | ок |
-| catalog | 2 | 10 / 52 | ок |
+| catalog | 2 | 11 / 56 | ок |
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 22 / 69 | ок |
 | io | 2 | 5 / 25 | ок |
 | routing | 2 | 5 / 26 | ок |
-| spec | 2 | 5 / 5 | ок |
+| spec | 2 | 7 / 8 | ок |
 | uikit | 2 | 28 / 73 | ок |
 | view2d | 2 | 21 / 73 | ок |
 | view3d | 2 | 12 / 53 | ок |
@@ -98,7 +98,7 @@
 | heating | 3b | 1 / 1 | ок |
 | hvac | 3b | 3 / 29 | ок |
 | plumbing | 3b | 8 / 50 | ок |
-| views | 3b | 7 / 37 | ок |
+| views | 3b | 7 / 41 | ок |
 | agent | 4 | 3 / 15 | мимо depends |
 | samples | 5 | 2 / 3 | мимо depends, выше слоем |
 
@@ -123,9 +123,9 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 799 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 807 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
-| `src/ui/catalog.js` | 346 | Catalogue dialog: items, thumbnails, prices, insertion |
+| `src/ui/catalog.js` | 351 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
 | `src/ui/context-menu.js` | 232 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
@@ -133,7 +133,7 @@
 | `src/ui/layer-switch.js` | 217 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
 | `src/ui/layers-panel.js` | 120 | Layers panel |
 | `src/ui/layout.js` | 530 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
-| `src/ui/menubar.js` | 727 | Menu bar and small dialogs |
+| `src/ui/menubar.js` | 731 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 340 | Engineering dialog (groups, panel, collector) |
 | `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
@@ -151,6 +151,7 @@
 | `src/ui/solid-editor.js` | 1937 | Editor of solid bodies («Тело»), modelled on SketchUp: - draw on any face (or on the floor / a wall around the body): rectangle, line (polygon), circle; - Push… |
 | `src/ui/spec-catalog.js` | 38 | Specification section «Мебель и оборудование из каталога»: the catalog instances (type inst) with article and price; docs/spec.js sorts the rows by layer and t… |
 | `src/ui/spec-colors.js` | 61 | Specification section «Цвета и покрытия (RAL Classic / NCS)»: the colours of the elements (RAL Classic and NCS for paint colours, the name for metals), summed… |
+| `src/ui/spec-thumbs.js` | 36 | Miniatures of the specification rows: a row of a catalogue item (`asset`) or of a library model (`lib`) gets a 96×96 picture rendered from the geometry of the… |
 | `src/ui/theme.js` | 307 | UI settings and themes |
 | `src/ui/tool-groups.js` | 225 | Split-button tool groups and repeat of the last tool |
 | `src/ui/toolbar.js` | 357 | Toolbar: icons, buttons, snap popup |
@@ -158,7 +159,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 518 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 34 модулей, 13194 строк.
+Итого: 35 модулей, 13247 строк.
 <!-- auto:end -->
 
 ## Инварианты

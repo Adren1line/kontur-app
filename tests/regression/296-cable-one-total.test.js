@@ -8,7 +8,8 @@ setTimeout(() => {
     };
     const parts = () => $('#spec').innerHTML.split('<h3>').slice(1);
     const rowsOf = p =>
-      (p.match(/<tr data-ids=[\s\S]*?<\/tr>/g) || []).map(tr => (tr.match(/<td[^>]*>[\s\S]*?<\/td>/g) || []).map(c => c.replace(/<[^>]*>/g, '')));
+      (p.match(/<tr data-ids=[\s\S]*?<\/tr>/g) || []).map(tr => (tr.match(/<td[^>]*>[\s\S]*?<\/td>/g) || []).slice(1).map(c => c.replace(/<[^>]*>/g, '')));
+    // the first cell of a row is the miniature (the table: miniature · name · article · quantity · unit · price · sum): rows here are name, article, quantity …
     // a small project: a panel, a socket and two cables; the cable row is the route with the drops and the reserve
     S.ents.length = 0;
     documentState.docVer++;
@@ -28,7 +29,7 @@ setTimeout(() => {
     const el = parts().find(p => /^Электрика</.test(p));
     const row = rowsOf(el).find(r => /^Кабель ВВГнг\(А\)-LS 3×2,5$/.test(r[0]));
     ok(row, 'the cable row');
-    const q = parseFloat(row[1].replace(/\s/g, '').replace(',', '.'));
+    const q = parseFloat(row[2].replace(/\s/g, '').replace(',', '.'));
     ok(Math.abs(q - want) < 0.15, 'cable ' + q + ' vs the route model ' + want.toFixed(2));
     for (const p of parts()) if (/^Электромонтаж: трассы/.test(p)) ok(!rowsOf(p).some(r => /^Кабель /.test(r[0])), 'no cable row in the routes table');
     // the demo projects: the routes table has no cable row either

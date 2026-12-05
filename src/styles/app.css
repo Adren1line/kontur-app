@@ -663,6 +663,7 @@ table.sp td {
 }
 table.sp td.n {
   text-align: right;
+  white-space: nowrap;
   font-family: var(--f-mono);
   font-size: 12px;
 }
@@ -689,6 +690,78 @@ table.sp tbody tr:not(.cat):not(.tot) {
 }
 table.sp tbody tr:not(.cat):not(.tot):hover td {
   background: color-mix(in srgb, var(--accent) 12%, var(--panel2));
+}
+
+#spec .spbar,
+#spPrices .spbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 14px;
+}
+#spec .spfind {
+  min-width: 160px;
+  flex: 0 1 220px;
+}
+#spec .spsum {
+  color: var(--muted);
+  margin-left: auto;
+}
+#spec .spsum b,
+#spec .sptot b {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+#spec .sptot {
+  margin: 14px 0 0;
+  font-size: 14px;
+  text-align: right;
+}
+#spec .spsec {
+  cursor: pointer;
+  user-select: none;
+}
+#spec .spsec h3::before {
+  content: '▾';
+  display: inline-block;
+  width: 1.2em;
+  color: var(--muted);
+}
+#spec .spsec.fold h3::before {
+  content: '▸';
+}
+table.sp th.spth,
+table.sp td.spth {
+  width: 52px;
+  padding: 3px 6px 3px 12px;
+}
+table.sp .spimg {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+table.sp .spimg img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+#spPrices .spl {
+  margin: 4px 0 10px;
+  padding-left: 18px;
+  max-height: 220px;
+  overflow: auto;
+}
+#spPrices .spnote {
+  margin: 6px 0;
+}
+#spPrices table.sp {
+  min-width: 0;
+}
+#spPrices td.r {
+  text-align: right;
+  white-space: nowrap;
 }
 
 #side {

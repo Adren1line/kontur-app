@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (799 строк)
+### src/app/boot.js (807 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 290 | — |  |
-| `uiHooks.redraw` | 636 | — |  |
+| `xBoot` | 294 | — |  |
+| `uiHooks.redraw` | 644 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -21,7 +21,7 @@ Project browser panel
 | `renderBrowser` | 29 | в |  |
 | `initBrowserPanel` | 55 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/catalog.js (346 строк)
+### src/ui/catalog.js (351 строк)
 
 Catalogue dialog: items, thumbnails, prices, insertion
 
@@ -29,18 +29,18 @@ Catalogue dialog: items, thumbnails, prices, insertion
 |---|---|---|---|
 | `catSubOf` | 23 | — | Subcategory of a catalogue item: from its classification or the «Подкатегория» property ('' when it has none) |
 | `catalogItems` | 26 | э | (io 1) |
-| `makeThumb` | 30 | э | (io 1) |
-| `ensureThumbs` | 84 | — |  |
-| `openCatalog` | 101 | э | (io 3, catalog 1, commands 1) |
-| `subRank` | 114 | — | Order of a subcategory in the list: the café set keeps its own order, the rest follow alphabetically |
-| `thumbHtml` | 118 | — |  |
-| `priceOf` | 122 | в |  |
-| `renderCatalog` | 127 | — |  |
-| `renderCatDetail` | 181 | — |  |
-| `renderCatalogGridOnly` | 277 | — |  |
-| `insertAsset` | 282 | — |  |
-| `catWindow` | 289 | — | Builds the catalogue window on the first call (hidden): header buttons, search, categories, grid and the details pane, and wires its events |
-| `wireCatalog` | 324 | — | Wires the events of the catalogue window (the list, the cards, the search) |
+| `makeThumb` | 34 | э | Renders a picture of an item (`a.meshes`, `a.bbox`): 320×240 by default, or a square of `sq` pixels (the picture 4:3 in the middle, transpa… (io 1) |
+| `ensureThumbs` | 89 | — |  |
+| `openCatalog` | 106 | э | (io 3, catalog 1, commands 1) |
+| `subRank` | 119 | — | Order of a subcategory in the list: the café set keeps its own order, the rest follow alphabetically |
+| `thumbHtml` | 123 | — |  |
+| `priceOf` | 127 | в |  |
+| `renderCatalog` | 132 | — |  |
+| `renderCatDetail` | 186 | — |  |
+| `renderCatalogGridOnly` | 282 | — |  |
+| `insertAsset` | 287 | — |  |
+| `catWindow` | 294 | — | Builds the catalogue window on the first call (hidden): header buttons, search, categories, grid and the details pane, and wires its events |
+| `wireCatalog` | 329 | — | Wires the events of the catalogue window (the list, the cards, the search) |
 
 ### src/ui/command-line.js (235 строк)
 
@@ -175,30 +175,30 @@ Frame of the application window (docs/UI-LAYOUT.md): the burger and the header c
 | `syncSideTog` | 398 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
 | `initLayout` | 410 | в | Wires the frame to the page |
 
-### src/ui/menubar.js (727 строк)
+### src/ui/menubar.js (731 строк)
 
 Menu bar and small dialogs
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `run` | 46 | э | (plumbing 1, view3d 1) |
-| `clickId` | 50 | — |  |
-| `drawModeItems` | 55 | — | «Настройки → Черчение»: the toggles of the mode strip (grid, step, ortho, angles, snap, tracking, …) as menu items |
-| `MENUS` | 74 | в |  |
-| `insertMenu` | 381 | — |  |
-| `fileAct` | 422 | — |  |
-| `menubarState` | 427 | в | Mutable state of this module that other modules read or change |
-| `renderMbar` | 430 | в |  |
-| `isPhoneForm` | 440 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
-| `mbarFit` | 446 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
-| `mbarMore` | 465 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
-| `openMenu` | 486 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
-| `closeMenu` | 511 | — |  |
-| `miniDlg` | 519 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
-| `openUI` | 522 | — |  |
-| `openHelp` | 636 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
-| `openAbout` | 658 | — |  |
-| `initMenubar` | 671 | в | Wires this module to the page (DOM events, initial UI state) |
+| `run` | 47 | э | (plumbing 1, view3d 1) |
+| `clickId` | 51 | — |  |
+| `drawModeItems` | 56 | — | «Настройки → Черчение»: the toggles of the mode strip (grid, step, ortho, angles, snap, tracking, …) as menu items |
+| `MENUS` | 75 | в |  |
+| `insertMenu` | 385 | — |  |
+| `fileAct` | 426 | — |  |
+| `menubarState` | 431 | в | Mutable state of this module that other modules read or change |
+| `renderMbar` | 434 | в |  |
+| `isPhoneForm` | 444 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
+| `mbarFit` | 450 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
+| `mbarMore` | 469 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
+| `openMenu` | 490 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
+| `closeMenu` | 515 | — |  |
+| `miniDlg` | 523 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
+| `openUI` | 526 | — |  |
+| `openHelp` | 640 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
+| `openAbout` | 662 | — |  |
+| `initMenubar` | 675 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/mep-dialog.js (340 строк)
 
@@ -517,6 +517,14 @@ Specification section «Цвета и покрытия (RAL Classic / NCS)»: th
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `specSection('colors')` | 10 | — | порядок 9000, «Цвета и покрытия (RAL Classic / NCS)» |
+
+### src/ui/spec-thumbs.js (36 строк)
+
+Miniatures of the specification rows: a row of a catalogue item (`asset`) or of a library model (`lib`) gets a 96×96 picture rendered from the geometry of the…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `libThumb` | 17 | — | A picture of a library model by its id: null while the geometry is not loaded |
 
 ### src/ui/theme.js (307 строк)
 

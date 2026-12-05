@@ -222,6 +222,7 @@ import {
   addSpec,
   addStarterSet,
   addViewVp,
+  albumSheetsDoc,
   arStart,
   arState,
   camGeo,
@@ -235,11 +236,14 @@ import {
   mfIsoState,
   mfIsoToSheet,
   mkDim3,
+  openAlbumEditor,
+  openSpecAlbum,
   openViews,
   proj,
   shCur,
   sheetCanvas,
   sheetsHTML,
+  specAlbumDoc,
   viewsList
 } from '../blocks/views/index.js';
 import { assetSanitize } from '../core/doc-sanitize.js';
@@ -468,6 +472,10 @@ function xBoot() {
     commandsState,
     mkDim3,
     sheetsHTML,
+    specAlbumDoc,
+    albumSheetsDoc,
+    openSpecAlbum,
+    openAlbumEditor,
     enterMS,
     exitMS,
     sheetCanvas,

@@ -144,45 +144,45 @@ Generated schemes for sheets: the single-line diagram of the apartment panel (in
 | `rcd` | 29 | — |  |
 | `elecSchemeSvg` | 33 | э | Single-line diagram of the panel as SVG (mm) (electrical 1) |
 
-### src/blocks/views/sheet-model.js (261 строк)
+### src/blocks/views/sheet-model.js (264 строк)
 
 Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SH_FMT` | 14 | в |  |
-| `SH_STAMP` | 21 | в |  |
-| `SH_STAGE` | 28 | в |  |
-| `SH_STYLE` | 29 | в |  |
-| `SH_CAM` | 36 | в |  |
-| `defTpl` | 48 | — | Default template of the project |
-| `proj` | 69 | э | (samples 3, io 2, shell 1) |
-| `shById` | 79 | — |  |
-| `shCur` | 80 | э | (shell 1) |
-| `shSize` | 82 | э | Sheet size, mm [w, h] (landscape: the long side horizontal) (io 1) |
-| `shIndex` | 88 | в |  |
-| `addSheet` | 89 | э | (samples 3, hvac 1) |
-| `itemById` | 96 | в |  |
-| `newItemId` | 99 | в |  |
-| `shInner` | 104 | э | The drawable area inside the frame: [x0, y0, x1, y1] (ГОСТ: 20 mm on the left, 5 elsewhere) (hvac 1) |
-| `vpN` | 110 | в |  |
-| `vpAng` | 112 | в | The window angle of a viewport (rad): the content turned counter-clockwise on the paper about the window centre; 0 — none |
-| `vpPC` | 114 | в | Centre of the window of a viewport on the paper (the centre of its box) |
-| `turnP` | 118 | в | The vector p turned counter-clockwise by the angle a (rad) about the origin |
-| `m2p` | 125 | в | model → paper for a plan viewport |
-| `p2m` | 131 | в |  |
-| `vpModelView` | 141 | в | The model view (x, y, k) that shows the viewport where it is on the paper view pv: the view point is the model point that lies under the ce… |
-| `paperFromModelView` | 148 | — | The paper view that shows the model view mv through the viewport (the inverse of vpModelView) |
-| `vpPoly` | 157 | в | The contour of a viewport (points on the paper, mm) or null for the usual rectangular window |
-| `polyBox` | 159 | в | Box [x0, y0, x1, y1] of points |
-| `vpHas` | 173 | в | True when the paper point p is inside the window of the viewport (its contour, else its rectangle) |
-| `effVer` | 190 | в | document version without those bumps — the cache key of sheet rasters and 3D geometry |
-| `withLv` | 192 | э | Runs fn on the entities of level id (levels.withLevel), not counting its version bumps as edits (io 2) |
-| `lvName` | 200 | в |  |
-| `groupOfLayer` | 204 | — |  |
-| `applyVpLayers` | 209 | в | Applies the layer states of a viewport (by discipline groups); returns a restore function |
-| `VP_PRESET` | 241 | э | (drafting 1) |
-| `VP_PRESET_N` | 251 | э | (drafting 1) |
+| `SH_FMT` | 15 | в |  |
+| `SH_STAMP` | 22 | в |  |
+| `SH_STAGE` | 30 | в |  |
+| `SH_STYLE` | 31 | в |  |
+| `SH_CAM` | 38 | в |  |
+| `defTpl` | 50 | — | Default template of the project |
+| `proj` | 71 | э | (samples 3, io 2, shell 1) |
+| `shById` | 81 | — |  |
+| `shCur` | 82 | э | (shell 1) |
+| `shSize` | 84 | э | Sheet size, mm [w, h] (landscape: the long side horizontal) (io 1) |
+| `shIndex` | 90 | в |  |
+| `addSheet` | 91 | э | (samples 3, hvac 1) |
+| `itemById` | 98 | в |  |
+| `newItemId` | 101 | в |  |
+| `shInner` | 106 | э | The drawable area inside the frame: [x0, y0, x1, y1] (ГОСТ: 20 mm on the left, 5 elsewhere) (hvac 1) |
+| `vpN` | 113 | в |  |
+| `vpAng` | 115 | в | The window angle of a viewport (rad): the content turned counter-clockwise on the paper about the window centre; 0 — none |
+| `vpPC` | 117 | в | Centre of the window of a viewport on the paper (the centre of its box) |
+| `turnP` | 121 | в | The vector p turned counter-clockwise by the angle a (rad) about the origin |
+| `m2p` | 128 | в | model → paper for a plan viewport |
+| `p2m` | 134 | в |  |
+| `vpModelView` | 144 | в | The model view (x, y, k) that shows the viewport where it is on the paper view pv: the view point is the model point that lies under the ce… |
+| `paperFromModelView` | 151 | — | The paper view that shows the model view mv through the viewport (the inverse of vpModelView) |
+| `vpPoly` | 160 | в | The contour of a viewport (points on the paper, mm) or null for the usual rectangular window |
+| `polyBox` | 162 | в | Box [x0, y0, x1, y1] of points |
+| `vpHas` | 176 | в | True when the paper point p is inside the window of the viewport (its contour, else its rectangle) |
+| `effVer` | 193 | в | document version without those bumps — the cache key of sheet rasters and 3D geometry |
+| `withLv` | 195 | э | Runs fn on the entities of level id (levels.withLevel), not counting its version bumps as edits (io 2) |
+| `lvName` | 203 | в |  |
+| `groupOfLayer` | 207 | — |  |
+| `applyVpLayers` | 212 | в | Applies the layer states of a viewport (by discipline groups); returns a restore function |
+| `VP_PRESET` | 244 | э | (drafting 1) |
+| `VP_PRESET_N` | 254 | э | (drafting 1) |
 
 ### src/blocks/views/mf-iso.js (313 строк)
 
@@ -201,129 +201,132 @@ The output graphic of a collector node on a sheet: an isometric picture of the n
 | `mfIsoDrawing` | 170 | э | The drawing of a collector node (a node of version 2) as { svg, w, h } in mm, or null without the browser canvas (shell 1) |
 | `mfIsoTable` | 281 | — | The table of positions in `cols` columns of the width cw mm (the rows go down the columns): { h (height, mm), svg(x, y) (the markup at the… |
 
-### src/blocks/views/sheet-render.js (1027 строк)
+### src/blocks/views/sheet-render.js (1110 строк)
 
 Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SHT` | 47 | э | Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window entered by a double click:… (io 1, shell 1) |
-| `sp` | 59 | — |  |
-| `px` | 60 | — |  |
-| `L` | 61 | — |  |
-| `R` | 70 | — |  |
-| `T` | 76 | — |  |
-| `drawFrame` | 100 | — |  |
-| `drawCustomStamp` | 139 | — | User-made title block (blocks/views/stamp-editor) |
-| `gost3` | 152 | — |  |
-| `gost3short` | 203 | — |  |
-| `studio` | 224 | — |  |
-| `scalesOf` | 238 | — |  |
-| `vpTitle` | 244 | в |  |
-| `drawTitle` | 251 | — |  |
-| `polyPath` | 266 | — | Path of a closed contour of paper points (mm) in the current context |
-| `screenRect` | 275 | — |  |
-| `layKey` | 280 | — |  |
-| `drawPlanVp` | 290 | — | Draws a plan viewport directly into the current context (clip to its rectangle) |
-| `zoomBusy` | 340 | — | While the paper is being zoomed the cached images are only scaled; they are redrawn after a pause |
-| `planRaster` | 343 | — | Plan viewport cached as an image (null — too big at this zoom: draw directly) |
-| `camFill` | 392 | в | Fill of the section caps of a camera viewport ('black' \| 'mat'): its own setting, else the rule of the source view kind |
-| `camClip` | 401 | в | camera viewports |
-| `camGeo` | 447 | э | (shell 1) |
-| `fitGeo` | 468 | — | What to fit the camera to: the box of a view3 region (not the whole model), else the geometry |
-| `fitExtents` | 491 | — | What an orthographic view cut by planes (a section) really shows: { tgt, ex, ey } of the cut geometry, to fit the camera to it and not to t… |
-| `camFor` | 499 | в | The camera of a camera viewport (fitted to the geometry G first when it is not yet or «fit» is asked) |
-| `camContentSize` | 518 | в | Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one) |
-| `camRasterX` | 531 | э | (shell 1) |
-| `camRaster` | 532 | — |  |
-| `turnedBox` | 570 | — | Size [w, h] (mm) of the box that covers the window of a viewport turned by its angle |
-| `camToPaper` | 577 | в | Projects a world point of a camera viewport to paper coords (the window angle of the viewport is applied) |
-| `dim3Geo` | 585 | в | Geometry of a 3D dimension: points of the dimension line and the value |
-| `drawDims3` | 605 | — |  |
-| `vent3Anchor` | 652 | — | Leaders of the ventilation elements on a 3D / axonometric viewport (it.src.tags): from a point of the element to a shelf with the text take… |
-| `drawVentTags` | 672 | — |  |
-| `drawCamVp` | 724 | — |  |
-| `camSnaps` | 786 | э | Snap points of a camera viewport in paper coords: [{p, w (world), k}] (shell 1) |
-| `imgSvg` | 799 | в |  |
-| `imgOf` | 837 | в | The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, .. |
-| `imgWin` | 861 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
-| `drawImgItem` | 869 | — |  |
-| `specRows` | 900 | — |  |
-| `drawSpec` | 915 | — |  |
-| `drawSheet` | 963 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
-| `drawSheet0` | 973 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
+| `SHT` | 48 | э | Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window entered by a double click:… (io 1, shell 1) |
+| `sp` | 60 | — |  |
+| `px` | 61 | — |  |
+| `L` | 62 | — |  |
+| `R` | 71 | — |  |
+| `T` | 77 | — |  |
+| `drawFrame` | 102 | — |  |
+| `albumPic` | 148 | — | The loaded image of a picture of the design, or null while it loads (the sheet is redrawn when it arrives) |
+| `albumPicWait` | 161 | в | Resolves when the logo of the album design is loaded (or after 3 s): the export draws the sheets only after it |
+| `drawAlbumFrame` | 172 | — | Draws the frame of the «Альбом» template: the top band (album type and object, studio or logo), the row of the stamp labels, the bottom ban… |
+| `drawCustomStamp` | 222 | — | User-made title block (blocks/views/stamp-editor) |
+| `gost3` | 235 | — |  |
+| `gost3short` | 286 | — |  |
+| `studio` | 307 | — |  |
+| `scalesOf` | 321 | — |  |
+| `vpTitle` | 327 | в |  |
+| `drawTitle` | 334 | — |  |
+| `polyPath` | 349 | — | Path of a closed contour of paper points (mm) in the current context |
+| `screenRect` | 358 | — |  |
+| `layKey` | 363 | — |  |
+| `drawPlanVp` | 373 | — | Draws a plan viewport directly into the current context (clip to its rectangle) |
+| `zoomBusy` | 423 | — | While the paper is being zoomed the cached images are only scaled; they are redrawn after a pause |
+| `planRaster` | 426 | — | Plan viewport cached as an image (null — too big at this zoom: draw directly) |
+| `camFill` | 475 | в | Fill of the section caps of a camera viewport ('black' \| 'mat'): its own setting, else the rule of the source view kind |
+| `camClip` | 484 | в | camera viewports |
+| `camGeo` | 530 | э | (shell 1) |
+| `fitGeo` | 551 | — | What to fit the camera to: the box of a view3 region (not the whole model), else the geometry |
+| `fitExtents` | 574 | — | What an orthographic view cut by planes (a section) really shows: { tgt, ex, ey } of the cut geometry, to fit the camera to it and not to t… |
+| `camFor` | 582 | в | The camera of a camera viewport (fitted to the geometry G first when it is not yet or «fit» is asked) |
+| `camContentSize` | 601 | в | Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one) |
+| `camRasterX` | 614 | э | (shell 1) |
+| `camRaster` | 615 | — |  |
+| `turnedBox` | 653 | — | Size [w, h] (mm) of the box that covers the window of a viewport turned by its angle |
+| `camToPaper` | 660 | в | Projects a world point of a camera viewport to paper coords (the window angle of the viewport is applied) |
+| `dim3Geo` | 668 | в | Geometry of a 3D dimension: points of the dimension line and the value |
+| `drawDims3` | 688 | — |  |
+| `vent3Anchor` | 735 | — | Leaders of the ventilation elements on a 3D / axonometric viewport (it.src.tags): from a point of the element to a shelf with the text take… |
+| `drawVentTags` | 755 | — |  |
+| `drawCamVp` | 807 | — |  |
+| `camSnaps` | 869 | э | Snap points of a camera viewport in paper coords: [{p, w (world), k}] (shell 1) |
+| `imgSvg` | 882 | в |  |
+| `imgOf` | 920 | в | The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, .. |
+| `imgWin` | 944 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
+| `drawImgItem` | 952 | — |  |
+| `specRows` | 983 | — |  |
+| `drawSpec` | 998 | — |  |
+| `drawSheet` | 1046 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
+| `drawSheet0` | 1056 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
 
-### src/blocks/views/sheet-ui.js (2085 строк)
+### src/blocks/views/sheet-ui.js (2099 строк)
 
 Раздел «Проект»: sheet mode in the main canvas
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `sheetMode` | 114 | — |  |
-| `fitSheet` | 144 | — |  |
-| `goSheet` | 153 | э | (shell 1) |
-| `enterMS` | 167 | э | Enters the window of a viewport (a double click): a plan — its model space (the model is edited and dimensioned through the viewport); a ca… (shell 1) |
-| `exitMS` | 200 | э | Leaves the active window (the paper view is where it was; the new place of the content is kept in the viewport) (shell 1) |
-| `paperView` | 225 | — |  |
-| `renderTabs` | 232 | — |  |
-| `winPath` | 357 | — | The path of the window of a viewport (its contour or rectangle) in screen px, for strokes and for dimming the rest |
-| `lockMark` | 374 | — | The lock icon of a locked view at its corner s (screen px; it is not printed) |
-| `vpDirOf` | 389 | — | View direction of a camera viewport |
-| `handles` | 391 | — | Handles of a viewport on the paper: the corners and sides of the frame, or the vertices of a contour: [x, y, key] |
-| `itemAt` | 405 | — |  |
-| `uiHooks.sheetDown` | 416 | — |  |
-| `uiHooks.sheetMove` | 474 | — |  |
-| `uiHooks.sheetUp` | 538 | — |  |
-| `uiHooks.sheetDbl` | 548 | — |  |
-| `uiHooks.sheetEsc` | 567 | — |  |
-| `uiHooks.sheetDel` | 581 | — |  |
-| `freeSpot` | 595 | — |  |
-| `levelBox` | 605 | — | Box { x0, y0, x1, y1 } of the building elements of a level (a default box when it has none) |
-| `addPlanVp` | 624 | э | (hvac 1, shell 1) |
-| `arrangePlans` | 660 | — | Plans of a sheet (not locked) in a row or a column at the largest common standard scale that fits |
-| `fitCamFrame` | 713 | — | Sizes the frame of a camera viewport by its content: the smallest standard scale (not below `minN`) at which the whole view fits the sheet,… |
-| `addCamVp` | 735 | э | (hvac 1, shell 1) |
-| `uiHooks.viewToSheet` | 789 | — | «На лист» from the views dialog: onto the current sheet (a new one if there are none), then show it |
-| `addViewVp` | 815 | э | Any project view (менеджер «Проектные виды») onto the sheet: the plan with its scale and layers, a node in a round frame with the wall laye… (shell 1) |
-| `addImg` | 852 | э | (samples 2, shell 1) |
-| `addMfIsoSheet` | 882 | э | A new sheet «Коллекторный узел — изометрия» (A3, landscape) with the output graphic of the collector node id: mode 'asm' (assembly) or 'exp… (shell 1) |
-| `mfIsoToSheet` | 897 | э | «На лист» of a collector node: one undo step (the node must be of version 2: the caller migrates it); goes to the new sheet (shell 1) |
-| `addSpec` | 911 | э | (shell 1) |
-| `addFurnSet` | 930 | — | Furniture / kitchen drawing set: one sheet per page (the pages carry their own frame) |
-| `addStarterSet` | 950 | э | A starter set: general plan, furniture, electrics, plumbing, heating, 3D (samples 3, shell 1) |
-| `dim3Plane` | 968 | — |  |
-| `dim3Off` | 982 | — |  |
-| `dim3Make` | 1001 | — | A 3D dimension from two model points; the measuring mode follows the axis when the points are aligned |
-| `camSnapsCached` | 1017 | — |  |
-| `uiHooks.annAdd` | 1075 | — | Dimensions drawn on paper over a viewport belong to it: plan — in model coordinates, 3D — as a 3D dimension |
-| `vpAnn` | 1108 | — | annotation scale of a viewport (its own or the viewport scale) |
-| `mkDim3` | 1110 | э | (shell 1) |
-| `mkVpRect` | 1252 | — |  |
-| `defineTools: shvp` | 1295 | — | План на лист (рамкой) |
-| `defineTools: sh3d` | 1305 | — | 3D-вид / разрез на лист |
-| `defineTools: dim3` | 1315 | — | Размер в 3D-виде |
-| `sheetCanvas` | 1329 | э | Renders a sheet to a canvas, px per mm (shell 1) |
-| `sheetFileName` | 1365 | — |  |
-| `sheetPNG` | 1369 | — |  |
-| `setHTML` | 1373 | — |  |
-| `sheetsPrint` | 1384 | — |  |
-| `sheetsHTML` | 1408 | э | (shell 1) |
-| `selS` | 1416 | — |  |
-| `fl` | 1418 | — |  |
-| `drawingSources` | 1419 | — |  |
-| `camSources` | 1434 | — |  |
-| `itemPanel` | 1440 | — |  |
-| `specSections` | 1555 | — |  |
-| `sheetPanel` | 1558 | — |  |
-| `bindPanel` | 1615 | — |  |
-| `renderPanel` | 1895 | — |  |
-| `uiHooks.wsPanel` | 1901 | — |  |
-| `openTpl` | 1907 | — |  |
-| `uiHooks.wsSet` | 1976 | — | Workspace switch: sheet mode follows the «Проект» workspace |
-| `openDimStyle` | 1985 | — | Opens the «Стиль размеров» window: sizes of the dimension text, ticks and extension lines on a sheet, arrow type, rounding and units |
-| `uiHooks.dimStyle` | 2034 | — | → openDimStyle |
-| `shortHead` | 2066 | — |  |
-| `sheetShort` | 2072 | — |  |
+| `sheetMode` | 116 | — |  |
+| `fitSheet` | 146 | — |  |
+| `goSheet` | 155 | э | (shell 1) |
+| `enterMS` | 169 | э | Enters the window of a viewport (a double click): a plan — its model space (the model is edited and dimensioned through the viewport); a ca… (shell 1) |
+| `exitMS` | 202 | э | Leaves the active window (the paper view is where it was; the new place of the content is kept in the viewport) (shell 1) |
+| `paperView` | 227 | — |  |
+| `renderTabs` | 234 | — |  |
+| `winPath` | 359 | — | The path of the window of a viewport (its contour or rectangle) in screen px, for strokes and for dimming the rest |
+| `lockMark` | 376 | — | The lock icon of a locked view at its corner s (screen px; it is not printed) |
+| `vpDirOf` | 391 | — | View direction of a camera viewport |
+| `handles` | 393 | — | Handles of a viewport on the paper: the corners and sides of the frame, or the vertices of a contour: [x, y, key] |
+| `itemAt` | 407 | — |  |
+| `uiHooks.sheetDown` | 418 | — |  |
+| `uiHooks.sheetMove` | 476 | — |  |
+| `uiHooks.sheetUp` | 540 | — |  |
+| `uiHooks.sheetDbl` | 550 | — |  |
+| `uiHooks.sheetEsc` | 569 | — |  |
+| `uiHooks.sheetDel` | 583 | — |  |
+| `freeSpot` | 597 | — |  |
+| `levelBox` | 607 | — | Box { x0, y0, x1, y1 } of the building elements of a level (a default box when it has none) |
+| `addPlanVp` | 626 | э | (hvac 1, shell 1) |
+| `arrangePlans` | 662 | — | Plans of a sheet (not locked) in a row or a column at the largest common standard scale that fits |
+| `fitCamFrame` | 715 | — | Sizes the frame of a camera viewport by its content: the smallest standard scale (not below `minN`) at which the whole view fits the sheet,… |
+| `addCamVp` | 737 | э | (hvac 1, shell 1) |
+| `uiHooks.viewToSheet` | 791 | — | «На лист» from the views dialog: onto the current sheet (a new one if there are none), then show it |
+| `addViewVp` | 817 | э | Any project view (менеджер «Проектные виды») onto the sheet: the plan with its scale and layers, a node in a round frame with the wall laye… (shell 1) |
+| `addImg` | 854 | э | (samples 2, shell 1) |
+| `addMfIsoSheet` | 884 | э | A new sheet «Коллекторный узел — изометрия» (A3, landscape) with the output graphic of the collector node id: mode 'asm' (assembly) or 'exp… (shell 1) |
+| `mfIsoToSheet` | 899 | э | «На лист» of a collector node: one undo step (the node must be of version 2: the caller migrates it); goes to the new sheet (shell 1) |
+| `addSpec` | 913 | э | (shell 1) |
+| `addFurnSet` | 932 | — | Furniture / kitchen drawing set: one sheet per page (the pages carry their own frame) |
+| `addStarterSet` | 952 | э | A starter set: general plan, furniture, electrics, plumbing, heating, 3D (samples 3, shell 1) |
+| `dim3Plane` | 970 | — |  |
+| `dim3Off` | 984 | — |  |
+| `dim3Make` | 1003 | — | A 3D dimension from two model points; the measuring mode follows the axis when the points are aligned |
+| `camSnapsCached` | 1019 | — |  |
+| `uiHooks.annAdd` | 1077 | — | Dimensions drawn on paper over a viewport belong to it: plan — in model coordinates, 3D — as a 3D dimension |
+| `vpAnn` | 1110 | — | annotation scale of a viewport (its own or the viewport scale) |
+| `mkDim3` | 1112 | э | (shell 1) |
+| `mkVpRect` | 1254 | — |  |
+| `defineTools: shvp` | 1297 | — | План на лист (рамкой) |
+| `defineTools: sh3d` | 1307 | — | 3D-вид / разрез на лист |
+| `defineTools: dim3` | 1317 | — | Размер в 3D-виде |
+| `sheetCanvas` | 1331 | э | Renders a sheet to a canvas, px per mm (shell 1) |
+| `sheetFileName` | 1367 | — |  |
+| `sheetPNG` | 1371 | — |  |
+| `setHTML` | 1375 | — |  |
+| `sheetsPrint` | 1386 | — |  |
+| `sheetsHTML` | 1410 | э | (shell 1) |
+| `selS` | 1418 | — |  |
+| `fl` | 1420 | — |  |
+| `drawingSources` | 1421 | — |  |
+| `camSources` | 1436 | — |  |
+| `itemPanel` | 1442 | — |  |
+| `specSections` | 1557 | — |  |
+| `sheetPanel` | 1560 | — |  |
+| `bindPanel` | 1625 | — |  |
+| `renderPanel` | 1908 | — |  |
+| `uiHooks.wsPanel` | 1914 | — |  |
+| `openTpl` | 1920 | — |  |
+| `uiHooks.wsSet` | 1990 | — | Workspace switch: sheet mode follows the «Проект» workspace |
+| `openDimStyle` | 1999 | — | Opens the «Стиль размеров» window: sizes of the dimension text, ticks and extension lines on a sheet, arrow type, rounding and units |
+| `uiHooks.dimStyle` | 2048 | — | → openDimStyle |
+| `shortHead` | 2080 | — |  |
+| `sheetShort` | 2086 | — |  |
 
 ### src/blocks/views/sheet-win.js (380 строк)
 
@@ -562,3 +565,95 @@ Project views (plans, sections, elevations, nodes) and visibility of components
 | `plaque` | 108 | — | The card at the bottom of the AR screen: the object under the crosshair (or the selected one) and the buttons |
 | `arFocusTick` | 152 | в | One step of the crosshair focus (call it from the frame loop): about six times a second casts a ray from the screen centre, highlights the… |
 | `arSelectFocus` | 174 | в | Selects the element under the crosshair (or clears the selection when there is none); returns it |
+
+### src/blocks/views/album-model.js (387 строк)
+
+Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album type line…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `ALB_FONT` | 14 | в | Fonts of the album: key → [name, CSS stack] |
+| `ALB_LOGO_POS` | 21 | в | Place of the logo: head — the top band on the left, center — the top band in the middle, title — the title page above the lines |
+| `ALB_FIT` | 23 | в | Fit of the title background: cover fills the field between the bands, contain fits the whole picture |
+| `ALB_FMT` | 35 | в | Sheet formats of an album: only A4 and A3, both orientations |
+| `albCol` | 44 | — | A colour as #rrggbb (also from #rgb); anything else gives the fallback |
+| `albImg` | 50 | — | A picture as a data URL of png / jpeg / webp within the size limit, otherwise an empty string |
+| `albTxtC` | 54 | — | A text field: a string without control characters, cut to n characters |
+| `albDef` | 57 | — | Default design of an album (the object is taken from the project title) |
+| `albNorm` | 79 | — | The design brought to the valid form: missing and wrong fields get the defaults, text is cut, colours / pictures checked |
+| `albumData` | 104 | в | The design of the project for reading: stored one (without writing anything into the project) or the default |
+| `album` | 109 | в | The design of the project for editing: created in the project on the first call |
+| `albumSet` | 115 | в | Changes fields of the design (a patch of the fields), keeps the result valid; returns the design |
+| `albDate` | 122 | в | The text of the date line: today (auto) as DD/MM/YYYY or the typed one |
+| `albPad` | 128 | в | Two-digit number of a sheet («07») |
+| `albMix` | 130 | в | The mix of two #rrggbb colours (t of the second) |
+| `albumGeo` | 150 | в | Geometry of an album sheet, mm: the top band (top), the bottom band (bot), the row of the stamp labels above it (row), the margin (m), the… |
+| `albumOf` | 161 | — | The album (block) of a sheet; an empty string — the sheet belongs to no album |
+| `albumNames` | 163 | в | The names of the albums: the default blocks, the own ones of the project, then the names the sheets use |
+| `albumAdd` | 172 | в | Adds an own album (block) to the project; returns its name |
+| `albumSheets` | 181 | в | The sheets of an album in the order of the project ('' — the sheets without an album) |
+| `albumNo` | 185 | в | The place of a sheet in its album: { no (from 1), tot }; the numbering runs inside the album |
+| `albumToc` | 190 | в | The contents of an album: [{ no, name }] for the sheets of the album |
+| `albTplPick` | 196 | — | The fields of a design that belong to a template |
+| `albTplAll` | 203 | в | The saved templates of the design: { name: design fields } |
+| `albTplWrite` | 215 | — | Writes the set of templates into the browser storage; false when it refuses |
+| `albTplSave` | 224 | в | Saves the design of the project as a template under the name; false when the storage refuses |
+| `albTplDel` | 232 | в | Deletes a template |
+| `albTplApply` | 238 | в | Applies a template to the project design (the object, title, revision and date stay); false when there is no such template |
+| `albTplExport` | 245 | в | The templates as the text of a .json file (all of them, or the one named) |
+| `albTplImport` | 251 | в | Reads the text of a .json file with templates into the browser storage; returns the number of templates taken (0 — not a file of templates) |
+| `albNormRow` | 272 | — | A row of the specification album with every field of the common form (empty price and sum stay null) |
+| `albumSpecRows` | 295 | в | The rows of the specification for the album: [{ sec, name, art, unit, q, price\|null, sum\|null, cur, src, thumb\|null, ids }] — the priced ro… |
+| `albumTotals` | 299 | — | Totals by currency: [{ cur, sum, n }] over the rows that have a price; rows without a price are not summed |
+| `albNum` | 311 | — | A number for the table: spaces between thousands, a decimal comma, at most two decimals |
+| `albQty` | 313 | в | The quantity of a row: whole for pieces, two decimals for the rest (as in the specification tab) |
+| `albMoney` | 318 | в | The price / sum cell: empty when there is no price (never «0») |
+| `albumPaginate` | 328 | в | Splits the rows into the pages of the table: every section starts on a new page, a long section runs over the next pages with the table hea… |
+
+### src/blocks/views/album-render.js (320 строк)
+
+Markup of the album pages (HTML, millimetres): the title page (background picture between two bands, three centred lines, programs and revision / date in the b…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `ALB_CSS` | 13 | в | CSS of the album pages (once per document or preview) |
+| `albRaw` | 18 | в | Marks a string that is ready, escaped markup (for the template lint) |
+| `albMm` | 20 | — | A length in millimetres as a CSS value |
+| `albSty` | 22 | — | A style attribute value from an object of properties |
+| `albLines` | 27 | — | Lines of a text split by line breaks, commas and semicolons, without empty ones |
+| `albUnit` | 33 | — | The unit of the type size of a page of the width W×H (A4 = 1) |
+| `albCss` | 35 | — | The style of a page box: size and the font of the design |
+| `albTx` | 38 | — | A text box at (x, y) mm: font size fs mm, options col, w, ls, up, al, mw, lh, shadow |
+| `albImgTag` | 41 | — | A picture in a box [x, y, w, h] mm with the fit (cover / contain), or an empty string without a picture |
+| `albBands` | 50 | — | The bands of a page: the top band (type of the album and object on the left, studio in the middle or the logo, the logo on the left) and th… |
+| `albTitleHTML` | 84 | в | The title page: s = { title (the name of the album) } |
+| `albTocHTML` | 138 | в | The contents page: items [{ no, name, page? |
+| `albSheetHTML` | 152 | в | A drawing sheet of the album for the preview of the editor: the bands and a light placeholder of a plan in the field |
+| `albPageHTML` | 174 | в | A page of the document: the box of the sheet with the markup inside; kind — the class for the page break |
+| `albSpecCols` | 179 | — | The column widths of the table of the specification album (albMm) for the width w: picture, name, article, qty, unit, price, sum |
+| `albCellH` | 186 | — | A table cell with the alignment and extra style; txt is ready markup |
+| `albSpecTable` | 190 | — | The table of one page of the specification album: items of albumPaginate |
+| `albSpecPages` | 264 | в | The pages of the specification album (A4, portrait): title, contents (the sections with the sheet of their start) and the table pages with… |
+| `albDocHTML` | 303 | в | The whole document for printing / PDF: pages [{ W, H, html } \| { W, H, img, alt }]; the sheets of one size go under one @page |
+
+### src/blocks/views/album-ui.js (397 строк)
+
+Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `albumImgLoad` | 53 | — | Reads a picture file to a data URL no larger than max px on the long side: JPEG (PNG stays PNG when keepAlpha), and smaller until it fits i… |
+| `albSave` | 87 | — | Saves a blob as a file (a link with the download attribute) |
+| `albumPrint` | 98 | — | Print of the markup through a hidden frame (the browser's own «save as PDF» is in its print window) |
+| `albFile` | 118 | — | The file name of an album output |
+| `albPrev` | 120 | — | Pages scaled to a preview: markup of boxes of the width px (the page is scaled by CSS, the layout stays in mm) |
+| `albOpts` | 130 | — | The options of a select from an object (value → name or [name, …]) |
+| `albPrevSize` | 138 | — | The size of the preview page: [W, H] mm of the chosen format and orientation |
+| `albPrevPages` | 143 | — | The three preview pages of the design: title, contents, a drawing sheet |
+| `openAlbumEditor` | 164 | э | Opens the editor of the design of the album (the fields of S.x.proj.album, the templates, the live preview of three sheets) (shell 1) |
+| `albumSheetsDoc` | 305 | э | The markup of the album of the sheets of one block: the title page, the contents, the sheets as pictures (getCanvas(sheet, px per mm) → can… (shell 1) |
+| `openAlbumExport` | 324 | в | Opens the window of the output of one album by blocks: the choice of the album, printing / PDF and saving as HTML |
+| `specAlbumDoc` | 358 | э | The document of the specification album (A4 portrait) from the rows of the specification: { html, n (pages), pages (markup for the preview)… (shell 1) |
+| `openSpecAlbum` | 369 | э | Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design (shell 1) |
+| `uiHooks.specAlbum` | 392 | — | → openSpecAlbum |
+| `albumAskNew` | 394 | в | Adds an own album (block) by a name asked from the user; returns the name or an empty string |

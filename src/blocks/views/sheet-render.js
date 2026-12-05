@@ -18,6 +18,7 @@ import { mfSvg } from '../plumbing/index.js';
 import { renderSpec } from '../spec/index.js';
 import { DPR, dirty, drawModel, installCadShim, rotBegin, rotEnd, swapWH, w2s, winAngSet } from '../view2d/index.js';
 import { capFillRule } from '../view3d/index.js';
+import { ALB_FONT, albMix, albPad, albumData, albumGeo, albumNo } from './album-model.js';
 import { mfIsoDrawing } from './mf-iso.js';
 import { nodeState } from './node.js';
 import { elecSchemeSvg } from './schemes.js';
@@ -79,7 +80,8 @@ function T(x, y, s, h = 2.5, al = 'left', o = {}) {
   if (sz < 2.2) return;
   ctx.save();
   ctx.fillStyle = o.col || '#111';
-  ctx.font = `${o.b ? 'bold ' : ''}${o.i ? 'italic ' : ''}${sz.toFixed(2)}px "Arial Narrow", "Roboto Condensed", Arial, sans-serif`;
+  ctx.font = `${o.b ? 'bold ' : ''}${o.i ? 'italic ' : ''}${o.w ? o.w + ' ' : ''}${sz.toFixed(2)}px ${o.ff || '"Arial Narrow", "Roboto Condensed", Arial, sans-serif'}`;
+  if (o.ls && 'letterSpacing' in ctx) ctx.letterSpacing = px(o.ls).toFixed(2) + 'px';
   ctx.textAlign = al;
   ctx.textBaseline = 'alphabetic';
   if (o.rot) {
@@ -105,6 +107,11 @@ function drawFrame(sh, idx, tot) {
   ctx.save();
   ctx.strokeStyle = '#111';
   if (sh.frame === false) {
+    ctx.restore();
+    return;
+  }
+  if (st === 'album') {
+    drawAlbumFrame(sh);
     ctx.restore();
     return;
   }
@@ -134,6 +141,82 @@ function drawFrame(sh, idx, tot) {
     drawCustomStamp(cs, x1 - cs.w, y0, sh, idx, tot);
   }
   ctx.restore();
+}
+/** The pictures of the album design (logo) as images: a picture is used when it is loaded, the sheet is redrawn when it arrives. */
+const albPics = new Map();
+/** The loaded image of a picture of the design, or null while it loads (the sheet is redrawn when it arrives). */
+function albumPic(src) {
+  if (!src) return null;
+  let i = albPics.get(src);
+  if (!i) {
+    if (albPics.size > 6) albPics.clear();
+    i = new Image();
+    i.onload = () => dirty();
+    i.src = src;
+    albPics.set(src, i);
+  }
+  return i.complete && i.naturalWidth ? i : null;
+}
+/** Resolves when the logo of the album design is loaded (or after 3 s): the export draws the sheets only after it. */
+export function albumPicWait() {
+  const src = albumData().logo.image;
+  return new Promise(res => {
+    if (!src || albumPic(src)) return res();
+    const i = albPics.get(src);
+    i.addEventListener('load', () => res());
+    i.addEventListener('error', () => res());
+    setTimeout(res, 3000);
+  });
+}
+/** Draws the frame of the «Альбом» template: the top band (album type and object, studio or logo), the row of the stamp labels, the bottom band with the values and «Лист / Листов» inside the album. */
+function drawAlbumFrame(sh) {
+  const a = albumData(),
+    [W, H] = shSize(sh),
+    g = albumGeo(W, H);
+  const { no, tot } = albumNo(sh, proj().sheets);
+  const u = g.k / 210,
+    ff = ALB_FONT[a.font][1],
+    c = a.textCol;
+  const fillR = (x0, y0, x1, y1, col) => {
+    const p = sp(x0, y1),
+      q = sp(x1, y0);
+    ctx.fillStyle = col;
+    ctx.fillRect(p.x, p.y, q.x - p.x, q.y - p.y);
+  };
+  fillR(0, H - g.top, W, H, a.bandCol);
+  fillR(0, 0, W, g.bot, a.bandCol);
+  const o = (col, extra = {}) => ({ col, ff, ...extra });
+  let x0 = g.m;
+  const logo = a.logoPos !== 'title' ? albumPic(a.logo.image) : null;
+  const lh = g.top * 0.55;
+  if (logo && a.logoPos === 'head') {
+    const k = Math.min((lh * 2.2) / logo.naturalWidth, lh / logo.naturalHeight);
+    const w = logo.naturalWidth * k,
+      h = logo.naturalHeight * k,
+      p = sp(g.m, H - (g.top - h) / 2);
+    ctx.drawImage(logo, p.x, p.y, px(w), px(h));
+    x0 = g.m + lh * 2.2 + 3 * u;
+  }
+  T(x0, H - g.top / 2 + 0.6 * u, a.head1.toUpperCase(), 2.6 * u, 'left', o(c, { ls: 0.45 * u }));
+  T(x0, H - g.top / 2 - 3.2 * u, a.object.toUpperCase(), 2.6 * u, 'left', o(c, { ls: 0.45 * u }));
+  if (logo && a.logoPos === 'center') {
+    const k = Math.min((lh * 3) / logo.naturalWidth, lh / logo.naturalHeight);
+    const w = logo.naturalWidth * k,
+      h = logo.naturalHeight * k,
+      p = sp(W / 2 - w / 2, H - (g.top - h) / 2);
+    ctx.drawImage(logo, p.x, p.y, px(w), px(h));
+  } else T(W / 2, H - g.top / 2 - 1 * u, a.studio.toUpperCase(), 2.8 * u, 'center', o(c, { ls: 0.5 * u }));
+  const nx = W * (W > H ? 0.3 : 0.34),
+    ly = g.bot + g.row * 0.3,
+    vy = g.bot / 2 - 1.4 * u;
+  T(g.m, ly, 'Разработал:', 3.4 * u, 'left', o('#1d1d1d'));
+  T(nx, ly, 'Наименование:', 3.4 * u, 'left', o('#1d1d1d'));
+  T(W - g.m - 14 * u, ly, 'Лист:', 3.4 * u, 'right', o('#1d1d1d'));
+  T(W - g.m, ly, albPad(no), 3.4 * u, 'right', o('#1d1d1d'));
+  T(g.m + 2 * u, vy, a.dev, 4.4 * u, 'left', o(c, { mw: nx - g.m - 6 }));
+  T(nx, vy, sh.name || '', 4.4 * u, 'left', o(c, { mw: W - nx - 50 * u }));
+  T(W - g.m - 14 * u, vy, 'Листов:', 3.4 * u, 'right', o(albMix(a.bandCol, '#ffffff', 0.65)));
+  T(W - g.m, vy, albPad(tot), 3.4 * u, 'right', o(c));
 }
 /** User-made title block (blocks/views/stamp-editor). */
 function drawCustomStamp(cs, x, y, sh, idx, tot) {

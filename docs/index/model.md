@@ -22,7 +22,7 @@ Checks a project or a catalogue model read from outside (a file, the browser's a
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `plainToken` | 55 | — | True for a string with no markup characters (quotes, angle brackets, &, =, ;, backslash, braces, control codes) |
-| `safeCol` | 58 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, views 1) |
+| `safeCol` | 58 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, views 2) |
 | `docColor` | 60 | — | A colour value of a document: #hex, rgb()/hsl() of numbers or a plain word ('white', 'белый'); otherwise null |
 | `safeImg` | 68 | э | A picture safe as src: a data:image/(png\|jpeg\|webp);base64 URL within the size limit; otherwise null (views 1) |
 | `sanVal` | 73 | — | Generic walk of a value: returns the cleaned value (undefined — drop the field) |
@@ -48,7 +48,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 9 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 37 | э | (samples 1, shell 1) |
-| `S` | 38 | э | (building 34, electrical 25, plumbing 21, shell 20, hvac 16, drafting 13, views 13, finishes 8, furniture 8, io 8, view3d 6, agent 4, network 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, spec 1, uikit 1) |
+| `S` | 38 | э | (building 34, electrical 25, plumbing 21, shell 20, hvac 16, views 15, drafting 13, finishes 8, furniture 8, io 8, view3d 6, agent 4, network 4, view2d 4, routing 3, samples 3, spec 3, commands 2, checks 1, heating 1, uikit 1) |
 | `view` | 52 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 15, electrical 7, hvac 7, views 7, finishes 6, furniture 5, drafting 4, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
 | `newAnnoRot` | 54 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 57 | э | (shell 3, view2d 2, view3d 1, views 1) |
@@ -65,7 +65,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `dimStyle` | 186 | э | (drafting 1, views 1) |
 | `annK` | 190 | — |  |
 | `dimTxt` | 194 | в | Text of a dimension value by the style: rounding step and units |
-| `uiHooks` | 203 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 15, views 9, building 5, view3d 3, drafting 2, furniture 2, view2d 2, agent 1, checks 1, electrical 1, routing 1) |
+| `uiHooks` | 203 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 15, views 10, building 5, view3d 3, drafting 2, furniture 2, view2d 2, agent 1, checks 1, electrical 1, routing 1, spec 1) |
 | `vpVis` | 204 | — |  |
 | `wsView` | 210 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 229 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |
@@ -139,7 +139,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `undoSame` | 167 | э | True when a step equals the current document (shell 1) |
 | `undoPrune` | 175 | — | Drops pooled strings no step refers to any more (cheap: runs when the pool has grown well past the steps) |
 | `dropBadEnts` | 189 | э | Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine… (io 1) |
-| `pushUndo` | 202 | э | (shell 13, building 11, hvac 8, furniture 7, plumbing 7, views 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, uikit 1, view3d 1) |
+| `pushUndo` | 202 | э | (shell 13, building 11, hvac 8, views 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
 | `undo` | 209 | э | (shell 6, commands 1, drafting 1, plumbing 1) |
 | `redo` | 219 | э | (shell 4, commands 1, plumbing 1) |
 | `readMeta` | 241 | — | The record of the last autosave of any tab ({tab, ts}) or null |
@@ -149,7 +149,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `flushSave` | 301 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
 | `save` | 353 | э | (shell 5, finishes 1, view3d 1, views 1) |
 | `savePending` | 358 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
-| `changed` | 371 | э | (shell 13, building 12, hvac 8, plumbing 8, views 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, uikit 1, view3d 1) |
+| `changed` | 371 | э | (shell 13, building 12, views 9, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
 | `tx` | 399 | э | (network 3, drafting 2) |
 | `addEnt` | 469 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, views 2, heating 1, plumbing 1, shell 1) |
 | `eraseIds` | 486 | э | (agent 1, commands 1, hvac 1) |
