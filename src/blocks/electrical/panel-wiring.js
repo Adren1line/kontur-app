@@ -26,7 +26,7 @@ export const PWNAME = {
   X: 'прочее (чёрный)'
 };
 const PW_MODW = 17.5;
-const HEAD = /^(main2|mcb4|meter|meter3|relay|vrel|uzoF)$/;
+const HEAD = /^(main2|mcb4|meter|meter6|meter3|relay|vrel|uzoF)$/;
 const PW_BRK = /^(mcb1|mcb1n|mcb2|mcb3|mcb4|rcbo)$/;
 
 /** All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind}. */

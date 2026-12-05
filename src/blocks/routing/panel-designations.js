@@ -24,6 +24,7 @@ const MODDES = {
   surge4: 'FV',
   meter: 'PI',
   meter3: 'PI',
+  meter6: 'PI',
   cont: 'KM',
   cont4: 'KM',
   imp: 'KK',

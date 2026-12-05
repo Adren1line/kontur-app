@@ -1,0 +1,57 @@
+{
+  "id": "merlin-gerin-meter-6m",
+  "section": "electrical",
+  "type": "din",
+  "brand": "Merlin Gerin",
+  "series": "Multi 9",
+  "art": "уточнить",
+  "name": "Merlin Gerin Multi 9, счётчик электроэнергии однофазный на DIN, 6 модулей",
+  "default": false,
+  "source": "owner OBJ (SketchUp, ImageToStl) of the archive el1, folder «Sans+titre (2)», mm, Z up; 6 модулей, механическое табло kWh; бренд по надписи на модели («MERLIN GERIN multi9», 230 В, 25/90 А); папка «Sans titre (2)» названия не несёт; однофазный по надписи 230 V. Item frame: x across (left edge = 0), the rail seat (rear feet) at y = 0, the front at -y, z = 0 on the axis of the rail (middle of the height).",
+  "units": "mm",
+  "axes": [
+    "y",
+    "-x",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    40.5
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Аппарат щита: Корпус"
+    },
+    "mat1": {
+      "tag": "Аппарат щита: Рычаг и окна"
+    },
+    "mat2": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat3": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat4": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat5": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat6": {
+      "tag": "Аппарат щита: деталь"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kinds": [
+      "meter6"
+    ],
+    "mod": 6,
+    "poles": 2,
+    "w": 105,
+    "from": "Sans+titre (2)",
+    "note": "по решению владельца: добавлен вид счётчика на 6 модулей"
+  },
+  "ports": []
+}

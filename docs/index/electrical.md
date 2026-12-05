@@ -165,7 +165,7 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `drawBlkPosts` | 182 | э | (view2d 1) |
 | `migrate.step(order 62)` | 293 | — |  |
 
-### src/blocks/electrical/din-modules.js (466 строк)
+### src/blocks/electrical/din-modules.js (467 строк)
 
 Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh…
 
@@ -177,10 +177,10 @@ Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of rea
 | `dinModelsKey` | 48 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
 | `modelModule3D` | 58 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
 | `module3D` | 84 | в | A module in 3D: the body, the screws, the front by kind |
-| `comb3D` | 370 | в | A comb bus over a run of breakers of a row: the insulated bar and a tooth at every pole |
-| `duct3D` | 381 | в | The cable duct between rows: the channel with fingers (on the back plate) |
-| `esc_` | 394 | — |  |
-| `moduleSvg` | 396 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
+| `comb3D` | 371 | в | A comb bus over a run of breakers of a row: the insulated bar and a tooth at every pole |
+| `duct3D` | 382 | в | The cable duct between rows: the channel with fingers (on the back plate) |
+| `esc_` | 395 | — |  |
+| `moduleSvg` | 397 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
 
 ### src/blocks/electrical/elec-api.js (48 строк)
 
@@ -279,7 +279,7 @@ Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and 
 | `termsSvg` | 193 | в | Hit circles over the terminals for drawing wires by hand |
 | `wires3D` | 200 | в | The wires in 3D (in the coordinates of panelMeshes) |
 
-### src/blocks/electrical/panel.js (999 строк)
+### src/blocks/electrical/panel.js (1001 строк)
 
 Electrical panel: enclosure, DIN modules layout, drawing and 3D
 
@@ -288,21 +288,21 @@ Electrical panel: enclosure, DIN modules layout, drawing and 3D
 | `MODL` | 24 | в |  |
 | `buildPanel` | 48 | — |  |
 | `panelSize` | 93 | в |  |
-| `panelDims` | 151 | э | (view2d 1) |
-| `panelLayout` | 172 | э | (building 1) |
-| `freezeRows` | 195 | — |  |
-| `MODCOL` | 203 | — |  |
-| `panelDes` | 224 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
-| `BRK_RUN` | 225 | — |  |
-| `panelSvgMM` | 226 | э | (views 1) |
-| `renderPanelAsm` | 307 | — |  |
-| `renderPanelTab` | 596 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
-| `panelChecks` | 622 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
-| `checksHTML` | 734 | — |  |
-| `listHTML` | 743 | — |  |
-| `renderPanel3D` | 764 | — |  |
-| `bus.on('libmodel')` | 821 | — |  |
-| `panelMeshes` | 849 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z (view3d 1) |
+| `panelDims` | 153 | э | (view2d 1) |
+| `panelLayout` | 174 | э | (building 1) |
+| `freezeRows` | 197 | — |  |
+| `MODCOL` | 205 | — |  |
+| `panelDes` | 226 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
+| `BRK_RUN` | 227 | — |  |
+| `panelSvgMM` | 228 | э | (views 1) |
+| `renderPanelAsm` | 309 | — |  |
+| `renderPanelTab` | 598 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
+| `panelChecks` | 624 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
+| `checksHTML` | 736 | — |  |
+| `listHTML` | 745 | — |  |
+| `renderPanel3D` | 766 | — |  |
+| `bus.on('libmodel')` | 823 | — |  |
+| `panelMeshes` | 851 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z (view3d 1) |
 
 ### src/blocks/electrical/pendants-3d.js (839 строк)
 

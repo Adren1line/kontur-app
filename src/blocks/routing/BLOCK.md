@@ -127,9 +127,9 @@ floor-outlets.js: напольные выходы — электрические
 | `src/blocks/routing/floor-outlets.js` | 592 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
 | `src/blocks/routing/flow-path.js` | 293 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
 | `src/blocks/routing/index.js` | 50 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
-| `src/blocks/routing/panel-designations.js` | 102 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
+| `src/blocks/routing/panel-designations.js` | 103 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
 
-Итого: 6 модулей, 1423 строк.
+Итого: 6 модулей, 1424 строк.
 <!-- auto:end -->
 
 ## Инварианты

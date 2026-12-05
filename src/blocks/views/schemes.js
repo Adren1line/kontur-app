@@ -60,7 +60,7 @@ export function elecSchemeSvg() {
     s +=
       r(xi - 5, y, 10, 7, 0.35) +
       t(xi, y + 4.8, 'Wh', 2.5) +
-      t(xi + 7, y + 4.5, `${D.kind.meter || 'PI1'} счётчик`, 2.2, 'start');
+      t(xi + 7, y + 4.5, `${D.kind.meter || D.kind.meter6 || 'PI1'} счётчик`, 2.2, 'start');
     y += 7;
     s += l(xi, y, xi, y + 2, 0.5);
     y += 2;

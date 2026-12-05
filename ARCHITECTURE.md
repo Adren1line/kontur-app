@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.149 — УЗО 2P и счётчик на 6 модулей из моделей владельца
+
+Записи `merlin-gerin-rcd-2p`, `merlin-gerin-meter-6m` (`models/src/electrical/din/`); вид `meter6` в `MODL` (`electrical/panel.js`), обозначение и схема — `routing/panel-designations.js`, `views/schemes.js`; процедурная графика УЗО 2P удалена из `din-modules.js` (осталась у `uzo4`).
+
 ## v59.148 — аппараты электрощита Merlin Gerin Multi 9, роутер, условный Wi-Fi-контроллер
 
 `models/src/electrical/din/` (9 записей), `models/src/network/router/net-router-4ant`; `electrical/din-modules.js` — `module3D` ставит модель по виду аппарата (`MODL` в `panel.js`), процедурная графика заменённых видов удалена; `network/net-3d.js` — роутер из модели. Блоки `electrical` и `network` зависят от `catalog`.

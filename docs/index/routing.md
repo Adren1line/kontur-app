@@ -95,14 +95,14 @@ Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes
 
 Объявлений верхнего уровня нет.
 
-### src/blocks/routing/panel-designations.js (102 строк)
+### src/blocks/routing/panel-designations.js (103 строк)
 
 Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `planMods` | 51 | — | The modules «Собрать щит» puts for the groups, in its order (without power supplies and buses): [{ id, k, g }] |
-| `panelDesignations` | 77 | э | Designations of the panel apparatus, numbered through the panel in the order of the modules: QF1, QF2…, QD1…, FV1… Returns { byMod: Map(mod… (electrical 1, views 1) |
+| `planMods` | 52 | — | The modules «Собрать щит» puts for the groups, in its order (without power supplies and buses): [{ id, k, g }] |
+| `panelDesignations` | 78 | э | Designations of the panel apparatus, numbered through the panel in the order of the modules: QF1, QF2…, QD1…, FV1… Returns { byMod: Map(mod… (electrical 1, views 1) |
 
 ### src/blocks/routing/flow-path.js (293 строк)
 

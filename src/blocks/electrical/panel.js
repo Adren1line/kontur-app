@@ -122,6 +122,8 @@ Object.assign(MODL, {
   uzo4: { n: 'УЗО 4P', w: 4, r: '40 А / 30 мА' },
   surge4: { n: 'УЗИП 3P+N, тип 2', w: 4, r: '' },
   meter3: { n: 'Счётчик трёхфазный на DIN', w: 7, r: '' },
+  // single-phase meter of 6 modules (owner decision 2026-12-06), drawn by the model of the library
+  meter6: { n: 'Счётчик электроэнергии на DIN, 6 модулей', w: 6, r: '' },
   irel: { n: 'Реле промежуточное', w: 1, r: '16 А' },
   vrel: { n: 'Реле контроля напряжения', w: 2, r: '40 А' },
   smart: { n: 'Умное реле (Wi-Fi / Zigbee)', w: 2, r: '16 А' },
@@ -298,7 +300,7 @@ let PSEL = null;
 /** Drawing wires by hand in the assembly: the mode, the first terminal picked, the colour, the selected wire. */
 const PW = { mode: false, pick: null, c: 'L', sel: null };
 const PPAL = [
-  ['Ввод и учёт', ['main2', 'mcb4', 'meter', 'meter3', 'relay', 'vrel', 'surge', 'surge4', 'uzoF']],
+  ['Ввод и учёт', ['main2', 'mcb4', 'meter', 'meter6', 'meter3', 'relay', 'vrel', 'surge', 'surge4', 'uzoF']],
   ['Защита групп', ['mcb1', 'mcb1n', 'mcb2', 'mcb3', 'rcbo', 'uzo', 'uzoA', 'uzo4']],
   ['Управление', ['cont', 'cont4', 'imp', 'irel', 'timer', 'dim', 'ind', 'dinsock']],
   ['Умный дом', ['smart', 'gw', 'rgb', 'wifi', 'psu2', 'psu4']],

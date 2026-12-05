@@ -4679,6 +4679,29 @@ export const LIBMODELS = [
     ports: []
   },
   {
+    id: 'merlin-gerin-meter-6m',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin Multi 9, счётчик электроэнергии однофазный на DIN, 6 модулей',
+    def: false,
+    file: 'merlin-gerin-meter-6m.kmb',
+    bbox: [0, -68.3, -40.5, 105, 0, 40.5],
+    tris: 11519,
+    parts: ['body'],
+    meta: {
+      kinds: ['meter6'],
+      mod: 6,
+      poles: 2,
+      w: 105,
+      from: 'Sans+titre (2)',
+      note: 'по решению владельца: добавлен вид счётчика на 6 модулей'
+    },
+    ports: []
+  },
+  {
     id: 'merlin-gerin-rcbo-dpn-vigi',
     section: 'electrical',
     type: 'din',
@@ -4697,6 +4720,29 @@ export const LIBMODELS = [
       poles: 2,
       w: 36,
       from: 'Composant_5'
+    },
+    ports: []
+  },
+  {
+    id: 'merlin-gerin-rcd-2p',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin Multi 9, УЗО 2P (2 модуля)',
+    def: false,
+    file: 'merlin-gerin-rcd-2p.kmb',
+    bbox: [0, -74.5, -38.5, 36, 0, 38.5],
+    tris: 4270,
+    parts: ['body'],
+    meta: {
+      kinds: ['uzo', 'uzoF', 'uzoA'],
+      mod: 2,
+      poles: 2,
+      w: 36,
+      from: 'Interrupteur+diffrentiel+30A+merlin+grin',
+      note: 'по решению владельца: используется как УЗО; на модели надпись DPN vigi'
     },
     ports: []
   },

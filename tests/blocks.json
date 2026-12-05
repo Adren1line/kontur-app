@@ -1609,5 +1609,19 @@
     "network",
     "catalog",
     "view3d"
+  ],
+  "964-ek2-rcd-model.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "965-ek2-rcd-meter-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "966-ek2-meter6.test.js": [
+    "electrical",
+    "catalog",
+    "routing"
   ]
 }

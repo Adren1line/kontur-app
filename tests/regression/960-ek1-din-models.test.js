@@ -19,18 +19,19 @@
     };
     // records of the database
     const recs = libModelsOf('electrical', 'din');
-    ok(recs.length === 9, 'nine models of the devices: ' + recs.length);
+    ok(recs.length === 11, 'eleven models of the devices: ' + recs.length);
     for (const r of recs) {
       if (r.meta.conditional) continue;
+      if (r.id === 'merlin-gerin-meter-6m' || r.id === 'merlin-gerin-rcd-2p') { ok(r.brand === 'Merlin Gerin' && r.art === 'уточнить', r.id); continue; }
       ok(r.brand === 'Merlin Gerin' && r.series === 'Multi 9', r.id + ': brand and series');
       ok(r.art === 'уточнить', r.id + ': the article is not invented');
       ok(r.parts.join() === 'body', r.id + ': one part body');
     }
     const WANT = { mcb1: 'merlin-gerin-mcb-1p', mcb2: 'merlin-gerin-mcb-2p-c32n', mcb1n: 'merlin-gerin-mcb-2p-c32n', main2: 'merlin-gerin-mcb-2p-c60n', mcb4: 'merlin-gerin-mcb-4p-c60n', rcbo: 'merlin-gerin-rcbo-dpn-vigi', imp: 'merlin-gerin-tl-relay', irel: 'merlin-gerin-ri-relay', ind: 'merlin-gerin-indicator' };
     for (const [k, id] of Object.entries(WANT)) ok((dinModelOf(k) || {}).id === id, `kind ${k} → ${id}`);
-    ok(dinModelKinds().sort().join() === [...Object.keys(WANT), 'wifi'].sort().join(), 'the kinds of the models: ' + dinModelKinds().join());
+    ok(dinModelKinds().sort().join() === [...Object.keys(WANT), 'wifi', 'uzo', 'uzoA', 'uzoF', 'meter6'].sort().join(), 'the kinds of the models: ' + dinModelKinds().join());
     // kinds without a model of the same family stay drawn by the program
-    for (const k of ['mcb3', 'uzo', 'uzoA', 'uzo4', 'uzoF', 'cont', 'cont4', 'dinsock', 'meter', 'meter3', 'surge', 'timer', 'blank', 'term', 'nbus', 'pebus'])
+    for (const k of ['mcb3', 'uzo4', 'cont', 'cont4', 'dinsock', 'meter', 'meter3', 'surge', 'timer', 'blank', 'term', 'nbus', 'pebus'])
       ok(!dinModelOf(k), 'no model for ' + k);
     // width in modules: the place of the kind in the panel = the modules of the model; the model is 17.5–18 mm per module
     for (const r of recs.filter(r => !r.meta.fixed)) {
@@ -70,7 +71,7 @@
     }
     // the old drawing of a kind that has no model stays
     ok(draw('mcb3').tris > 1500, 'the 3P breaker is still drawn by the program: ' + draw('mcb3').tris);
-    ok(draw('uzo').tris > 1500, 'the RCD is still drawn by the program');
+    ok(draw('uzo4').tris > 1500, 'the 4-pole RCD is still drawn by the program');
     // the conditional Wi-Fi controller (owner rule 2026-12-06): no brand, no article, the name is neutral, the antenna lies along the row inside its own place
     const wf = dinModelOf('wifi');
     ok(wf.id === 'conditional-wifi-controller' && wf.brand === '—' && wf.art === 'уточнить' && wf.meta.conditional === true && wf.meta.fixed === true, 'the record of the conditional controller');

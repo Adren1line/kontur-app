@@ -231,7 +231,8 @@ export function module3D(mb, k, x0, w, zr, yM, hc, name) {
     mb.lod('n');
     mb.rbox(x0 + 2, yM - 0.5, zr - 20, x0 + 7, yM + 0.5, zr - 15, 1, '#e44b3c', 1); // on/off indicator
     mb.lod('');
-  } else if (/^uzo/.test(k)) {
+  } else if (k === 'uzo4') {
+    // the 2-pole RCDs (uzo, uzoA, uzoF) are drawn by their model; this is the 4-pole one
     if (w > 20) {
       mb.rbox(x0 + 3, yM - 0.6, zr - 11, x1 - 3, yM + 1, zr + 10, 1, '#d5d7d3', 1);
       mb.rbox(x0 + 4, yM - 9, zr + 1, x1 - 4, yM + 1, zr + 9, 1.5, hc, 2);
