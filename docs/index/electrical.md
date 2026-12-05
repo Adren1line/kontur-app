@@ -394,7 +394,7 @@ Lighting calculation
 | `pickIES` | 645 | — | File picker: loads an IES file into the project and assigns it to the given lights |
 | `initPhotometry` | 668 | э | Wires the «Загрузить IES…» buttons of the light panel (shell 1) |
 
-### src/blocks/electrical/power-supplies.js (549 строк)
+### src/blocks/electrical/power-supplies.js (548 строк)
 
 Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a…
 
@@ -415,14 +415,14 @@ Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-v
 | `psuboxSvg` | 316 | — |  |
 | `targetOptions` | 340 | в |  |
 | `eoutPanel` | 344 | — |  |
-| `psuboxPanel` | 373 | — |  |
-| `drawEout` | 390 | — |  |
-| `drawPsuBox` | 406 | — |  |
-| `eoutMesh` | 420 | — |  |
-| `psuboxMesh` | 440 | — |  |
-| `psuSpec` | 477 | в |  |
-| `psuIssues` | 521 | в |  |
-| `defineTools: eout` | 543 | — | Электровывод 230 / 24 / 48 В |
+| `psuboxPanel` | 372 | — |  |
+| `drawEout` | 389 | — |  |
+| `drawPsuBox` | 405 | — |  |
+| `eoutMesh` | 419 | — |  |
+| `psuboxMesh` | 439 | — |  |
+| `psuSpec` | 476 | в |  |
+| `psuIssues` | 520 | в |  |
+| `defineTools: eout` | 542 | — | Электровывод 230 / 24 / 48 В |
 
 ### src/blocks/electrical/routing.js (1708 строк)
 

@@ -1457,7 +1457,7 @@ function instPanel(e) {
   ];
 }
 export function sanInfoHTML(rows, feats, note) {
-  return `<dd class="sl-info" style="grid-column:1/-1;text-align:left;white-space:normal">${rows.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}${feats.length ? `<ul>${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}<small style="opacity:.65">${esc(note)}</small></dd>`;
+  return `<dd class="sl-info">${rows.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}${feats.length ? `<ul>${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}<small style="opacity:.65">${esc(note)}</small></dd>`;
 }
 function instInfo(e) {
   const g = instGeo(e),

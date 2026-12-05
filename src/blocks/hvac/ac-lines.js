@@ -498,7 +498,7 @@ XT.acl = {
         'Проверки',
         '',
         aclChecks(e)
-          .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+          .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
           .join('') || cR('Нормы', '✓')
       ]
     ]);

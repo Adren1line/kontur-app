@@ -51,7 +51,7 @@ export function xRows(e, defs) {
         return cR(
           l,
           k === 'sf'
-            ? `<input type="search" data-sf class="sfind" placeholder="Поиск по артикулу или названию…" aria-label="Поиск по артикулу или названию" style="width:100%;margin-bottom:4px">` +
+            ? `<input type="search" data-sf class="sfind" placeholder="Поиск по артикулу или названию…" aria-label="Поиск по артикулу или названию">` +
                 sel
             : sel
         );

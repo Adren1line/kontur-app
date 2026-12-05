@@ -367,7 +367,7 @@ function foPanel(e) {
       .join('');
   }
   const ch = foChecks(e)
-    .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+    .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
     .join('');
   return cGrp(
     DEVK[e.kind].n,
@@ -549,7 +549,7 @@ FIXK.floorout = {
     return [
       'Выводы из пола',
       '',
-      `${cR('Состав', [c.hvs && 'В1', c.gvs && 'Т3', c.k && 'К1'].filter(Boolean).join(' + ') || '—')}<dt></dt><dd class="hint" style="text-align:left">Трубы ведутся в стяжке (вода — в гофре/изоляции, канализация — с уклоном ≥ 3 % к стояку). Подключите трассы к точкам выводов.</dd>`
+      `${cR('Состав', [c.hvs && 'В1', c.gvs && 'Т3', c.k && 'К1'].filter(Boolean).join(' + ') || '—')}<dt></dt><dd class="hint">Трубы ведутся в стяжке (вода — в гофре/изоляции, канализация — с уклоном ≥ 3 % к стояку). Подключите трассы к точкам выводов.</dd>`
     ];
   },
   spec: e => {

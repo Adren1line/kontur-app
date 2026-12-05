@@ -1953,7 +1953,7 @@ function cwPanelForm(e) {
       'Проверки',
       '',
       cwChecks(e, G)
-        .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+        .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
         .join('') || cR('Зазоры, открывание, монтаж', '✓')
     ]
   ]);
@@ -2016,7 +2016,7 @@ XT.casework = {
   panel(e) {
     return (
       cwPanelForm(e) +
-      `<div class="btnrow" style="grid-column:1/-1"><button class="btn" data-xa="cwdraw">Чертежи: деталировка, раскрой, сборка</button></div>`
+      `<div class="btnrow"><button class="btn" data-xa="cwdraw">Чертежи: деталировка, раскрой, сборка</button></div>`
     );
   },
   action(e, a) {

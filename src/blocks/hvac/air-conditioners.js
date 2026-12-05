@@ -1002,7 +1002,7 @@ XT.ac = {
               ['Отметка низа, мм', 'out.z', 'n'],
               ['Поворот, °', 'outrotd', 'n']
             ])
-          : `<dt></dt><dd class="hint" style="text-align:left">Укажите место при вставке или командой заново.</dd>`
+          : `<dt></dt><dd class="hint">Укажите место при вставке или командой заново.</dd>`
       ],
       [
         'Трасса',
@@ -1025,7 +1025,7 @@ XT.ac = {
         'Проверки',
         '',
         acChecks(e)
-          .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+          .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
           .join('') || cR('Нормы', '✓')
       ]
     ]);

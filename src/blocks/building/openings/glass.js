@@ -231,11 +231,11 @@ function glassPanelHtml(e) {
         : [])
     );
   }
-  const st = `<dt></dt><dd class="hint" style="text-align:left">Панелей ${R.panels.length}, стекло ${R.area.toFixed(2)} м² · ${R.mass.toFixed(0)} кг (${glassKgM2(c.t)} кг/м²) · кромка ${R.edges.toFixed(1)} м</dd>`;
+  const st = `<dt></dt><dd class="hint">Панелей ${R.panels.length}, стекло ${R.area.toFixed(2)} м² · ${R.mass.toFixed(0)} кг (${glassKgM2(c.t)} кг/м²) · кромка ${R.edges.toFixed(1)} м</dd>`;
   const loads = R.loads.map(([a, b]) => cR(a, b)).join('');
   const iss = R.issues
     .filter(([l]) => l !== 'info')
-    .map(([l, m]) => `<dt></dt><dd class="${l === 'bad' ? 'bad' : 'warn'}" style="text-align:left">${m}</dd>`)
+    .map(([l, m]) => `<dt></dt><dd class="${l === 'bad' ? 'bad' : 'warn'}">${m}</dd>`)
     .join('');
   return (
     xGroups(e, [

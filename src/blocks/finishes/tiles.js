@@ -325,7 +325,7 @@ function tileSVG(w, z) {
     Yv = v => Hd - (v - z.z0) * k;
   const mc = +L.c.minCut || 0;
   const col = hexOk(z.col) ? z.col : '#e8e4dc';
-  let h = `<svg viewBox="0 0 ${Wd} ${Hd}" width="100%" style="background:${hexOk(L.c.jcol) ? L.c.jcol : '#cfd0cc'};border-radius:4px;display:block;margin:4px 0">`;
+  let h = `<svg viewBox="0 0 ${Wd} ${Hd}" width="100%" class="tilesvg" style="background:${hexOk(L.c.jcol) ? L.c.jcol : '#cfd0cc'}">`;
   for (const p of L.pieces) {
     const bad = (p.cx && p.w < mc) || (p.cz && p.h < mc);
     h += `<rect x="${X(p.x0).toFixed(1)}" y="${Yv(p.z1).toFixed(1)}" width="${Math.max(0.5, (p.x1 - p.x0) * kx).toFixed(1)}" height="${Math.max(0.5, (p.z1 - p.z0) * k).toFixed(1)}" fill="${bad ? '#e5655c' : p.full ? col : col}" ${p.full ? '' : `stroke="${bad ? '#a32' : '#e0902f'}" stroke-width="1"`}/>`;
@@ -422,6 +422,6 @@ export function tilePanel(w, z, i) {
       c.miter || 'auto'
     )}
     ${num('kerf', 'пропил, мм', 0.5)}${num('waste', 'запас, %', 1)}${num('minCut', 'мин. подрезка', 5)}</div>${tileSVG(w, z)}
-    <div class="btnrow" style="display:flex;gap:4px;margin:4px 0"><button class="btn" data-lay="view:wall:${esc(w.id)}:${i}" title="Контур, схема с размерами и раскрой каждой плитки: откуда взята деталь и что уходит в выброс">Раскладка детально</button><button class="btn" data-lay="org:wall:${esc(w.id)}:${i}" title="Указать точку начала раскладки на плане (с привязками)">Начало…</button></div>
+    <div class="btnrow"><button class="btn" data-lay="view:wall:${esc(w.id)}:${i}" title="Контур, схема с размерами и раскрой каждой плитки: откуда взята деталь и что уходит в выброс">Раскладка детально</button><button class="btn" data-lay="org:wall:${esc(w.id)}:${i}" title="Указать точку начала раскладки на плане (с привязками)">Начало…</button></div>
     <div class="zc">Плитка ${L.W}×${L.H}: целых ${L.full}, подрезок ${L.cutN} → на подрезки ${L.tilesCut} шт · итого ${L.total}, с запасом ${esc(c.waste)}% — <b>${L.order} шт</b> (${((L.order * L.W * L.H) / 1e6).toFixed(2)} м²) · площадь ${L.net.toFixed(2)} м² · в выброс ${L.wasteA.toFixed(2)} м² (${(L.waste * 100).toFixed(1)}%)${L.mitLen ? ` · запил 45° ${(L.mitLen / 1000).toFixed(2)} м` : ''} · резов ${L.nCuts}, пропил ${L.kerfLoss.toFixed(0)} мм${L.slivers ? ` · <b class="bad">узких подрезок (< ${esc(c.minCut)} мм): ${L.slivers}</b>` : ''} · мин. подрезка ${isFinite(L.minCut) ? Math.round(L.minCut) : '—'} мм · затирка ≈${tileGrout(L).toFixed(1)} кг · клей ≈${tileGlue(L).toFixed(0)} кг</div>`;
 }

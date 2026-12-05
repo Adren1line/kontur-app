@@ -140,7 +140,7 @@ TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainl
 | `tdPanel` | 353 | в | The panel rows of a TECE model: [[label, path, type, options]]; the readings are added by the fixture |
 | `tdFacts` | 415 | в | The figures of the manufacturer for the panel and the floor check: { H, Hmax, iMin, iMax, q (text), seal, feet (text) } or null |
 
-### src/blocks/plumbing/drains.js (582 строк)
+### src/blocks/plumbing/drains.js (581 строк)
 
 Floor drains (Viega, MCH, point drains) and pipes in the screed
 
@@ -155,11 +155,11 @@ Floor drains (Viega, MCH, point drains) and pipes in the screed
 | `drainY` | 131 | э | (building 1) |
 | `drainPlate` | 142 | — | The top of the slab under the drain (the feet stand on it) in the axes of the fixture |
 | `drainZ` | 149 | — |  |
-| `pipeScreedZ` | 499 | в | pipes and conduits in the screed |
-| `pipeInWallZone` | 507 | э | A point of a pipe inside a wall (chase) or a plasterboard box / lining (r — outer radius of the pipe as a margin): there the pipe is chased… (furniture 1, shell 1) |
-| `screedIssues` | 519 | в |  |
-| `mkDrain` | 552 | — |  |
-| `defineTools: drain` | 558 | — | Трап (Viega, MCH, TECE, точечный) |
+| `pipeScreedZ` | 498 | в | pipes and conduits in the screed |
+| `pipeInWallZone` | 506 | э | A point of a pipe inside a wall (chase) or a plasterboard box / lining (r — outer radius of the pipe as a margin): there the pipe is chased… (furniture 1, shell 1) |
+| `screedIssues` | 518 | в |  |
+| `mkDrain` | 551 | — |  |
+| `defineTools: drain` | 557 | — | Трап (Viega, MCH, TECE, точечный) |
 
 ### src/blocks/plumbing/fixtures.js (1211 строк)
 
@@ -782,7 +782,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 418 | э |  |
 | `initPipeNetwork` | 424 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1646 строк)
+### src/blocks/plumbing/pipes.js (1641 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -822,11 +822,11 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `pipePath3Base` | 746 | — |  |
 | `drawPipePlan` | 801 | — |  |
 | `XT.pipe` | 860 | — |  |
-| `pipePicker` | 1519 | — |  |
-| `pipePath3` | 1611 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeFittings` | 1616 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1622 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1634 | — | Трубопровод ХВС/ГВС/К |
+| `pipePicker` | 1514 | — |  |
+| `pipePath3` | 1606 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeFittings` | 1611 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1617 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1629 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (87 строк)
 

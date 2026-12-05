@@ -259,13 +259,13 @@ XT.gbody = {
     let ops = (e.ops || [])
       .map(
         (o, i) =>
-          `<div class="colrow" style="grid-template-columns:18px 52px 52px 52px 52px 52px 22px"><b>${i + 1}</b><select data-x="ops.${i}.face">${faces.map(f => `<option value="${f}" ${f === o.face ? 'selected' : ''}>грань ${f + 1}</option>`).join('')}</select><input type="number" data-x="ops.${i}.w" data-xt="n" value="${fmt(o.w)}" title="Ширина" aria-label="Ширина"><input type="number" data-x="ops.${i}.z0" data-xt="n" value="${fmt(o.z0)}" title="Низ" aria-label="Низ"><input type="number" data-x="ops.${i}.z1" data-xt="n" value="${fmt(o.z1)}" title="Верх" aria-label="Верх"><input type="number" step="0.05" data-x="ops.${i}.c" data-xt="n" value="${esc(o.c)}" title="Положение по грани 0…1" aria-label="Положение"><button class="btn" data-xa="delop" data-i="${i}" style="padding:1px 6px" aria-label="Удалить">×</button></div>`
+          `<div class="colrow colrow-gkl"><b>${i + 1}</b><select data-x="ops.${i}.face">${faces.map(f => `<option value="${f}" ${f === o.face ? 'selected' : ''}>грань ${f + 1}</option>`).join('')}</select><input type="number" data-x="ops.${i}.w" data-xt="n" value="${fmt(o.w)}" title="Ширина" aria-label="Ширина"><input type="number" data-x="ops.${i}.z0" data-xt="n" value="${fmt(o.z0)}" title="Низ" aria-label="Низ"><input type="number" data-x="ops.${i}.z1" data-xt="n" value="${fmt(o.z1)}" title="Верх" aria-label="Верх"><input type="number" step="0.05" data-x="ops.${i}.c" data-xt="n" value="${esc(o.c)}" title="Положение по грани 0…1" aria-label="Положение"><button class="btn" data-xa="delop" data-i="${i}" style="padding:1px 6px" aria-label="Удалить">×</button></div>`
       )
       .join('');
     const ag = faces
       .map(
         f =>
-          `<label style="display:inline-flex;gap:4px;align-items:center;margin-right:8px"><input type="checkbox" data-xa="against" data-i="${f}" ${(e.against || []).includes(f) ? 'checked' : ''}>${f + 1}</label>`
+          `<label class="ck"><input type="checkbox" data-xa="against" data-i="${f}" ${(e.against || []).includes(f) ? 'checked' : ''}>${f + 1}</label>`
       )
       .join('');
     return (
@@ -310,17 +310,17 @@ XT.gbody = {
         [
           'Примыкание к стене',
           (e.against || []).length ? `граней: ${(e.against || []).length}` : 'нет',
-          `<dt>Грани у стены</dt><dd style="text-align:left">${ag}</dd>`
+          `<dt>Грани у стены</dt><dd>${ag}</dd>`
         ],
         [
           'Проёмы и порталы',
           (e.ops || []).length ? `${e.ops.length} шт` : 'нет',
-          `<div class="colrow" style="grid-template-columns:18px 52px 52px 52px 52px 52px 22px;color:var(--muted)"><span>№</span><span>Грань</span><span>Ширина</span><span>Низ</span><span>Верх</span><span>Место</span><span></span></div>${ops}<div class="btnrow" style="grid-column:1/-1"><button class="btn" data-xa="addop">+ Проём (портал камина, ниша)</button></div>`
+          `<div class="colrow colrow-gkl muted"><span>№</span><span>Грань</span><span>Ширина</span><span>Низ</span><span>Верх</span><span>Место</span><span></span></div>${ops}<div class="btnrow"><button class="btn" data-xa="addop">+ Проём (портал камина, ниша)</button></div>`
         ]
       ]) +
-      `<dl class="props" style="grid-column:1/-1">${cR('Листов ГКЛ (раскрой)', R.sheets + ' шт')}${cR('Площадь обшивки', R.area.toFixed(2) + ' м²')}${cR('Стоек ПС', R.psCount + ' шт')}${cR('Масса тела, ≈', Math.round(R.mass) + ' кг')}${cR('Точек крепления', R.fixN)}</dl>` +
+      `<dl class="props">${cR('Листов ГКЛ (раскрой)', R.sheets + ' шт')}${cR('Площадь обшивки', R.area.toFixed(2) + ' м²')}${cR('Стоек ПС', R.psCount + ' шт')}${cR('Масса тела, ≈', Math.round(R.mass) + ' кг')}${cR('Точек крепления', R.fixN)}</dl>` +
       (e.mount !== 'floor'
-        ? `<div class="btnrow" style="grid-column:1/-1"><button class="btn pri" data-xa="gbload">Проверить крепление: нагрузка ${Math.round(R.mass)} кг на стену</button></div>`
+        ? `<div class="btnrow"><button class="btn pri" data-xa="gbload">Проверить крепление: нагрузка ${Math.round(R.mass)} кг на стену</button></div>`
         : '')
     );
   },

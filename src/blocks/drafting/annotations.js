@@ -233,7 +233,7 @@ XT.sect = {
         ]
       ]
     ]) +
-    `<div class="btnrow" style="grid-column:1/-1"><button class="btn ${S.x.clip === e.id ? 'pri' : ''}" data-xa="clip">${S.x.clip === e.id ? 'Снять подрезку 3D' : 'Подрезать 3D по разрезу'}</button></div>`,
+    `<div class="btnrow"><button class="btn ${S.x.clip === e.id ? 'pri' : ''}" data-xa="clip">${S.x.clip === e.id ? 'Снять подрезку 3D' : 'Подрезать 3D по разрезу'}</button></div>`,
   onSet(e, p) {
     if (p === 'capFill') applyClip();
   },
@@ -314,6 +314,6 @@ XT.node = {
         ]
       ]
     ]) +
-    `<p class="hint" style="grid-column:1/-1;margin:4px 0">Узел — точка привязки детального чертежа. Данные, файлы (DXF/PDF узла) и заметки прикрепляются ниже в «Заметка и данные».</p>`,
+    `<p class="hint">Узел — точка привязки детального чертежа. Данные, файлы (DXF/PDF узла) и заметки прикрепляются ниже в «Заметка и данные».</p>`,
   spec() {}
 };

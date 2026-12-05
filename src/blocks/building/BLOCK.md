@@ -345,7 +345,7 @@
 | `src/blocks/building/build-catalog.js` | 347 | Catalogue for custom wall and lining types («Конструктор»): sheet boards, frame profiles, insulation, and the project library of the user's own materials / boa… |
 | `src/blocks/building/checks-building.js` | 271 | Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load… |
 | `src/blocks/building/doc-api.js` | 29 | Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed), as functions: other blocks call these instead of… |
-| `src/blocks/building/openings/curtain-walls.js` | 879 | Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,… |
+| `src/blocks/building/openings/curtain-walls.js` | 878 | Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,… |
 | `src/blocks/building/openings/door-drawings.js` | 1865 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
 | `src/blocks/building/openings/door-hw.js` | 693 | Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,… |
 | `src/blocks/building/openings/doors.js` | 402 | Door configurator model (leaves, frames, hardware), entry doors |
@@ -353,14 +353,14 @@
 | `src/blocks/building/openings/glass-hw.js` | 676 | Glass for bathrooms (shower screens and doors) and interior glass partitions: the catalogue (glass, systems, profiles, hinges, clamps, bars, seals, thresholds,… |
 | `src/blocks/building/openings/glass-view.js` | 156 | «Чертёж стекла» — the order drawing of a glass construction: the plan of the run, every panel with its size, the holes and cut-outs with their distances from t… |
 | `src/blocks/building/openings/glass.js` | 491 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
-| `src/blocks/building/openings/opening-panels.js` | 553 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
+| `src/blocks/building/openings/opening-panels.js` | 551 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
 | `src/blocks/building/openings/opening-place.js` | 124 | Placing a door, a window or an opening on a wall: the wall under a point, a free place beside the neighbours, and the re-hosting of an opening that is moved or… |
 | `src/blocks/building/openings/opening-xt.js` | 182 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
 | `src/blocks/building/openings/openings.js` | 691 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
 | `src/blocks/building/slabs/ceilings.js` | 860 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
-| `src/blocks/building/slabs/floors.js` | 1221 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
+| `src/blocks/building/slabs/floors.js` | 1219 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 401 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
@@ -373,7 +373,7 @@
 | `src/blocks/building/stairs/stairs.js` | 1935 | Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs |
 | `src/blocks/building/structure/gkl-bodies.js` | 426 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
 | `src/blocks/building/structure/reinforcement.js` | 1070 | Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict |
-| `src/blocks/building/structure/revision-hatches.js` | 890 | Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification |
+| `src/blocks/building/structure/revision-hatches.js` | 887 | Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification |
 | `src/blocks/building/structure/solid-body.js` | 810 | Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins |
 | `src/blocks/building/structure/steel-profiles.js` | 269 | Catalogue of rolled and welded steel sections for columns and beams, timber and masonry presets, and section geometry |
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
@@ -392,7 +392,7 @@
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 49 модулей, 24250 строк.
+Итого: 49 модулей, 24242 строк.
 <!-- auto:end -->
 
 ## Инварианты

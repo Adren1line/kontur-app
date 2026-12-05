@@ -706,13 +706,11 @@ XT.floorz = {
     const A = Math.abs(polyArea(e.pts)) / 1e6;
     const rows = L.map(
       (l, i) =>
-        `<div class="colrow" style="grid-template-columns:18px 1fr 64px 22px 22px 22px"><b>${L.length - i}</b><select data-x="layers.${i}.k">${Object.entries(
-          FLK
-        )
+        `<div class="colrow colrow-floor"><b>${L.length - i}</b><select data-x="layers.${i}.k">${Object.entries(FLK)
           .map(([k, v]) => `<option value="${k}" ${k === l.k ? 'selected' : ''}>${esc(v.n)}</option>`)
           .join(
             ''
-          )}</select>${(FLK[l.k] || {}).screed ? `<span class="hint" title="Толщина стяжки считается сама — выравнивание до отметки чистого пола">${Math.round(St.scrMin)}${St.surf.drop > 0.5 ? '–' + Math.round(St.scrMax) : ''}</span>` : `<input type="number" data-x="layers.${i}.th" data-xt="n" value="${fmt(l.th)}" aria-label="Толщина">`}<button class="btn" data-xa="lup" data-i="${i}" style="padding:1px 4px" aria-label="Выше">↑</button><button class="btn" data-xa="ldn" data-i="${i}" style="padding:1px 4px" aria-label="Ниже">↓</button><button class="btn" data-xa="ldel" data-i="${i}" style="padding:1px 4px" aria-label="Удалить">×</button></div>`
+          )}</select>${(FLK[l.k] || {}).screed ? `<span class="hint" title="Толщина стяжки считается сама — выравнивание до отметки чистого пола">${Math.round(St.scrMin)}${St.surf.drop > 0.5 ? '–' + Math.round(St.scrMax) : ''}</span>` : `<input type="number" data-x="layers.${i}.th" data-xt="n" value="${fmt(l.th)}" aria-label="Толщина">`}<button class="btn" data-xa="lup" data-i="${i}" aria-label="Выше">↑</button><button class="btn" data-xa="ldn" data-i="${i}" aria-label="Ниже">↓</button><button class="btn" data-xa="ldel" data-i="${i}" aria-label="Удалить">×</button></div>`
     )
       .reverse()
       .join('');
@@ -732,7 +730,7 @@ XT.floorz = {
       [
         'Слои (сверху вниз)',
         `${L.length}`,
-        `<div style="grid-column:1/-1">${rows}<div class="btnrow"><button class="btn" data-xa="ladd">+ Слой</button></div><p class="hint">Стяжка выравнивает: её толщина = отметка чистого пола − верх плиты − остальные слои (с учётом уклона).</p></div>`
+        `<div class="pgfull">${rows}<div class="btnrow"><button class="btn" data-xa="ladd">+ Слой</button></div><p class="hint">Стяжка выравнивает: её толщина = отметка чистого пола − верх плиты − остальные слои (с учётом уклона).</p></div>`
       ],
       ...coverPanel(e),
       heatPanel(e),
@@ -751,7 +749,7 @@ XT.floorz = {
         'Проверки',
         '',
         floorChecks(e)
-          .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+          .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
           .join('') || cR('Нормы', '✓')
       ]
     ]);

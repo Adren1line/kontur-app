@@ -365,8 +365,7 @@ function eoutPanel(e) {
         'Блок питания',
         `${ps.model.m}-${ps.U} (${ps.model.P} Вт), нагрузка ${Math.round((ps.load / ps.model.P) * 100)} %`
       );
-    for (const i of P.issues.filter(i => i.id === e.id))
-      info += `<dt></dt><dd class="${i.lvl}" style="text-align:left">${esc(i.msg)}</dd>`;
+    for (const i of P.issues.filter(i => i.id === e.id)) info += `<dt></dt><dd class="${i.lvl}">${esc(i.msg)}</dd>`;
   } else info += cR('Питание', `от группы ${e.group ?? '—'} (кабель 230 В как у розеточной линии)`);
   return cGrp('Электровывод', `${EO_VOLT[eo.volt] || ''}`, xRows(e, rows) + info);
 }

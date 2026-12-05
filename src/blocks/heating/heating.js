@@ -627,7 +627,7 @@ export function heatPanel(z) {
       L.parts.map(([n, q]) => cR(esc(n), q + ' Вт')).join('') +
       cR('<b>Теплопотери</b>', `<b>${L.Q} Вт</b>`) +
       (L.srcs.length ? L.srcs.map(([n, q]) => cR(esc(n), q + ' Вт')).join('') : cR('Отопительные приборы', 'нет')) +
-      `<dt></dt><dd class="${ok ? '' : 'warn'}" style="text-align:left">${ok ? `Баланс +${L.balance} Вт — тепла хватает` : `Не хватает ${-L.balance} Вт — добавьте радиатор / конвектор или тёплый пол`} (радиаторы ${H.ts}/${H.tr} °C, тёплый пол ${H.uts}/${H.utr} °C)</dd>`
+      `<dt></dt><dd class="${ok ? '' : 'warn'}">${ok ? `Баланс +${L.balance} Вт — тепла хватает` : `Не хватает ${-L.balance} Вт — добавьте радиатор / конвектор или тёплый пол`} (радиаторы ${H.ts}/${H.tr} °C, тёплый пол ${H.uts}/${H.utr} °C)</dd>`
   ];
 }
 
@@ -887,7 +887,7 @@ XT.ufh = {
           cR('Покрытие сверху', COVER_MAT[ufhCover(e)] ? COVER_MAT[ufhCover(e)].n : '—') +
           cR('Теплоотдача', `${Math.round(q)} Вт/м² · ${Math.round(q * A * ufhActive(e))} Вт`) +
           ufhChecks(e)
-            .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+            .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
             .join('')
       ]
     ]);
@@ -1296,7 +1296,7 @@ XT.rad = {
             ? `<dt></dt><dd><button class="btn" data-xa="radfit">Подобрать по теплопотерям помещения</button></dd>`
             : '') +
           radChecks(e)
-            .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+            .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
             .join('')
       ],
       [
@@ -1313,11 +1313,11 @@ XT.rad = {
         ) +
           cR(
             'Подача / обратка радиаторов, °C',
-            `<input type="number" data-heat="ts" value="${heatCfg().ts}" style="width:60px"> / <input type="number" data-heat="tr" value="${heatCfg().tr}" style="width:60px">`
+            `<span class="pgpair"><input type="number" data-heat="ts" value="${heatCfg().ts}"> / <input type="number" data-heat="tr" value="${heatCfg().tr}"></span>`
           ) +
           cR(
             'Тёплый пол, °C',
-            `<input type="number" data-heat="uts" value="${heatCfg().uts}" style="width:60px"> / <input type="number" data-heat="utr" value="${heatCfg().utr}" style="width:60px">`
+            `<span class="pgpair"><input type="number" data-heat="uts" value="${heatCfg().uts}"> / <input type="number" data-heat="utr" value="${heatCfg().utr}"></span>`
           )
       ]
     ]);

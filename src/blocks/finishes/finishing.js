@@ -872,7 +872,7 @@ function showFinPop(on) {
 export function zonesPanel(w) {
   const zs = w.zones || [];
   if (!zs.length)
-    return `<div class="hint" style="margin:4px 0 8px">Зон нет. Инструмент «Отделка» (команда ОТД) — покраска стороны целиком или зоны: другой цвет, плитка, панели накладные и вровень.</div>`;
+    return `<div class="hint">Зон нет. Инструмент «Отделка» (команда ОТД) — покраска стороны целиком или зоны: другой цвет, плитка, панели накладные и вровень.</div>`;
   return zs
     .map((z, i) => {
       const C = zoneCalc(w, z);
@@ -941,7 +941,7 @@ function panelLayoutHTML(w, z, i) {
     `<label title="${esc(t || '')}">${l}<input type="number" data-zn="${i}:${k}" value="${fmt(v)}"></label>`;
   const P = zonePanels(w, z);
   const bend = zoneBend(z);
-  return `<div class="zh" style="margin-top:4px"><b>Раскладка панелей</b></div><div class="zg">${num('pw', 'ширина', +z.pw > 50 ? +z.pw : D.pw, 'Ширина панели вдоль стены, мм')}${num('ph', 'высота', +z.ph > 50 ? +z.ph : D.ph || 0, 'Высота панели, мм; 0 — на всю высоту зоны')}${num('pg', 'шов', z.pg != null ? +z.pg : D.pg || 0, 'Шов между панелями, мм')}${sel(
+  return `<div class="zh"><b>Раскладка панелей</b></div><div class="zg">${num('pw', 'ширина', +z.pw > 50 ? +z.pw : D.pw, 'Ширина панели вдоль стены, мм')}${num('ph', 'высота', +z.ph > 50 ? +z.ph : D.ph || 0, 'Высота панели, мм; 0 — на всю высоту зоны')}${num('pg', 'шов', z.pg != null ? +z.pg : D.pg || 0, 'Шов между панелями, мм')}${sel(
     'palign',
     [
       ['center', 'от центра'],

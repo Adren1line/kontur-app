@@ -706,7 +706,7 @@ XT.acalc = {
       ) +
       cR('Застой (< 0,05 м/с)', `${Math.round(R.still * 100)} % площади`) +
       arLegend(R.M) +
-      `<dt></dt><dd class="hint" style="text-align:left">Нормы: воздухообмен — СП 54.13330 / СП 60.13330 (как в «Расчёте климата»); скорость в обслуживаемой зоне — ГОСТ 30494-2011: оптимально ${String(R.M.vopt).replace('.', ',')}, допустимо ${String(R.M.vmax).replace('.', ',')} м/с. Струи — инженерная оценка (затухание и изгиб неизотермических струй), не CFD.</dd>`;
+      `<dt></dt><dd class="hint">Нормы: воздухообмен — СП 54.13330 / СП 60.13330 (как в «Расчёте климата»); скорость в обслуживаемой зоне — ГОСТ 30494-2011: оптимально ${String(R.M.vopt).replace('.', ',')}, допустимо ${String(R.M.vmax).replace('.', ',')} м/с. Струи — инженерная оценка (затухание и изгиб неизотермических струй), не CFD.</dd>`;
     const chk = acalcChecks(e);
     return xGroups(e, [
       [
@@ -727,8 +727,7 @@ XT.acalc = {
       [
         'Проверки',
         chk.length ? String(chk.length) : '✓',
-        chk.map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`).join('') ||
-          cR('Нормы', '✓')
+        chk.map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`).join('') || cR('Нормы', '✓')
       ]
     ]);
   },

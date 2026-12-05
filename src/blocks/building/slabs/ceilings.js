@@ -714,7 +714,7 @@ XT.ceil = {
     if (e.kind === 'slab') G.push(['Отделка', '', [['Цвет', 'fin.col', 'c']]]);
     return (
       xGroups(e, G) +
-      `<div class="hd" style="grid-column:1/-1">Расчёт</div><div style="grid-column:1/-1">${info}</div><dl class="props" style="grid-column:1/-1"><dt></dt><dd class="hint" style="text-align:left">Шаги профилей и подвесов — ориентировочные, уточняются по техлисту Кнауф П11 под конкретную нагрузку.</dd></dl>`
+      `<div class="hd">Расчёт</div><div class="pgfull">${info}</div><dl class="props"><dt></dt><dd class="hint">Шаги профилей и подвесов — ориентировочные, уточняются по техлисту Кнауф П11 под конкретную нагрузку.</dd></dl>`
     );
   },
   spec(e, put) {

@@ -258,7 +258,7 @@ FIXK.wout = {
     return [
       'Состав вывода',
       `${WOUT_MODE[g.mode]}, ${g.ppr ? 'PPR' : 'PEX'} Ø${g.d}`,
-      `<p class="hint" style="margin:4px 0">${esc(woutSummary(g))}</p>`
+      `<p class="hint">${esc(woutSummary(g))}</p>`
     ];
   },
   onSet(e, p, v) {

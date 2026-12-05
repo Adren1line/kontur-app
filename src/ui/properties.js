@@ -415,6 +415,24 @@ function titleSelects(root) {
     if (o) s.setAttribute('title', o.getAttribute('title') || o.textContent);
   }
 }
+/**
+ * A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the
+ * class «long»: the grid (zzzzz-props-grid.css) puts it over its field on the whole width, so no label wraps to 3+ lines in a narrow column.
+ * Only the rows that stand directly in a `.props` list are marked.
+ * @param {Element} root the properties panel
+ */
+function fitLongLabels(root) {
+  for (const dt of root.querySelectorAll('.props > dt')) {
+    const nx = dt.nextElementSibling;
+    if (!nx || nx.tagName !== 'DD') continue;
+    dt.classList.remove('long');
+    const h = dt.getBoundingClientRect().height;
+    const lh = parseFloat(getComputedStyle(dt).lineHeight) || 16;
+    const long = h > 0 ? h > lh * 2.3 : (dt.textContent || '').trim().length > LONG_LABEL;
+    if (long) dt.classList.add('long');
+  }
+}
+const LONG_LABEL = 24;
 export function propRow(f, es) {
   if (f.ro != null) return `<dt>${esc(f.l)}</dt><dd title="${esc(f.tip || '')}">${esc(f.ro)}</dd>`; // a calculated value, read only
   const e = es[0],
@@ -577,6 +595,7 @@ export function updateProps() {
   if (uiHooks.phaseProps) after = uiHooks.phaseProps(es) + after;
   el.innerHTML = h + '</dl>' + after;
   titleSelects(el);
+  fitLongLabels(el);
   if (uiHooks.phaseBind) uiHooks.phaseBind(el, es);
   const ls = $('#pLayer');
   ls.onchange = () => {

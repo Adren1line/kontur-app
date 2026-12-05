@@ -1301,11 +1301,9 @@ XT.pipe = {
           [...pieces].map(([n, c]) => cR(esc(n), c)).join('') +
             [...cnt].map(([n, c]) => cR(esc(n), c)).join('') +
             (bad.length
-              ? `<dt></dt><dd class="bad" style="text-align:left">Угол ${bad.map(v => Math.round(v.deg) + '°').join(', ')} не собирается из стандартных отводов</dd>`
+              ? `<dt></dt><dd class="bad">Угол ${bad.map(v => Math.round(v.deg) + '°').join(', ')} не собирается из стандартных отводов</dd>`
               : '') +
-            (short.length
-              ? `<dt></dt><dd class="bad" style="text-align:left">Участок короче, чем нужно под фитинги — сдвиньте точку</dd>`
-              : '')
+            (short.length ? `<dt></dt><dd class="bad">Участок короче, чем нужно под фитинги — сдвиньте точку</dd>` : '')
         ],
         ...(() => {
           const H = pipeHyd(e),
@@ -1320,12 +1318,10 @@ XT.pipe = {
                 'Внутр. Ø / скорость',
                 `${H.di} мм · <span class="${H.v > VMAX ? 'bad' : ''}">${H.v.toFixed(2).replace('.', ',')} м/с</span>`
               ),
-              ...(H.need
-                ? [`<dt></dt><dd class="bad" style="text-align:left">Скорость выше ${VMAX} м/с — нужен Ø${H.need}</dd>`]
-                : []),
+              ...(H.need ? [`<dt></dt><dd class="bad">Скорость выше ${VMAX} м/с — нужен Ø${H.need}</dd>`] : []),
               ...(!H.src && H.n
                 ? [
-                    `<dt></dt><dd class="warn" style="text-align:left">Участок не связан с вводом (стояк / коллектор) — направление потока условное</dd>`
+                    `<dt></dt><dd class="warn">Участок не связан с вводом (стояк / коллектор) — направление потока условное</dd>`
                   ]
                 : [])
             );
@@ -1338,8 +1334,7 @@ XT.pipe = {
                   ((e.slope || 0) + 1e-9 < mn ? ' <span class="bad">— меньше нормы</span>' : ' ✓')
               )
             );
-            for (const c of SC)
-              rows.push(`<dt></dt><dd class="${esc(c.lvl)}" style="text-align:left">${esc(c.msg)}</dd>`);
+            for (const c of SC) rows.push(`<dt></dt><dd class="${esc(c.lvl)}">${esc(c.msg)}</dd>`);
           }
           rows.push(
             cR(
@@ -1375,7 +1370,7 @@ XT.pipe = {
           ];
         })()
       ]) +
-      `<p class="hint" style="grid-column:1/-1;margin:4px 0">Углы при рисовании подстраиваются под отводы выбранного материала (${esc(
+      `<p class="hint">Углы при рисовании подстраиваются под отводы выбранного материала (${esc(
         M.lib.t === 'flex'
           ? e.turns === 'auto'
             ? 'повороты — дугой радиуса не меньше ' + bendRmin(e) / e.d + '×D, где не помещается — уголок TECE'

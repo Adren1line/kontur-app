@@ -613,17 +613,14 @@ XT.rhatch = {
       [
         'Что за люком',
         R.length ? `${R.length}` : 'пусто',
-        R.map(x =>
-          cR(
-            esc(groupName(x)),
-            `<button class="btn" data-xa="go" data-i="${esc(x.id)}" style="padding:1px 6px">→</button>`
-          )
-        ).join('') || cR('Узлов в зоне доступа', 'нет')
+        R.map(x => cR(esc(groupName(x)), `<button class="btn" data-xa="go" data-i="${esc(x.id)}">→</button>`)).join(
+          ''
+        ) || cR('Узлов в зоне доступа', 'нет')
       ],
       [
         'Лист узла',
         v ? v.name : 'нет',
-        `<dt></dt><dd style="text-align:left"><button class="btn pri" data-xa="hview">${v ? 'Открыть вид люка (3D + разнос + спецификация)' : 'Создать вид люка'}</button></dd>`
+        `<dt></dt><dd><button class="btn pri" data-xa="hview">${v ? 'Открыть вид люка (3D + разнос + спецификация)' : 'Создать вид люка'}</button></dd>`
       ]
     ]);
   },
@@ -712,8 +709,8 @@ export function hatchViewExtra(v) {
   const R = hatchReach(h);
   el.insertAdjacentHTML(
     'beforeend',
-    `<div class="sech" style="margin-top:10px">Спецификация узла ${esc(h.name)}</div><table class="mtbl" style="width:100%"><thead><tr><th>№</th><th>Наименование</th><th>Кол.</th><th>Ед.</th></tr></thead><tbody>${rows.map(([n, q, u], i) => `<tr><td>${i + 1}</td><td>${esc(n)}</td><td>${String(q).replace('.', ',')}</td><td>${u}</td></tr>`).join('')}</tbody></table>
-    <div class="sech" style="margin-top:8px">Доступ к узлам за люком</div>${R.length ? `<ul style="margin:4px 0 0 18px;padding:0">${R.map(x => `<li>${esc(groupName(x))}</li>`).join('')}</ul>` : '<p class="hint">В зоне доступа (глубина 800 мм) ничего не найдено.</p>'}<p class="hint">Разнос частей люка — ползунок «Разнос частей»; куб вида можно сдвинуть «Вписать вид». Вид создаётся автоматически при установке люка.</p>`
+    `<div class="sech">Спецификация узла ${esc(h.name)}</div><table class="mtbl pgfull"><thead><tr><th>№</th><th>Наименование</th><th>Кол.</th><th>Ед.</th></tr></thead><tbody>${rows.map(([n, q, u], i) => `<tr><td>${i + 1}</td><td>${esc(n)}</td><td>${String(q).replace('.', ',')}</td><td>${u}</td></tr>`).join('')}</tbody></table>
+    <div class="sech">Доступ к узлам за люком</div>${R.length ? `<ul class="pglist">${R.map(x => `<li>${esc(groupName(x))}</li>`).join('')}</ul>` : '<p class="hint">В зоне доступа (глубина 800 мм) ничего не найдено.</p>'}<p class="hint">Разнос частей люка — ползунок «Разнос частей»; куб вида можно сдвинуть «Вписать вид». Вид создаётся автоматически при установке люка.</p>`
   );
 }
 function mkRHatch() {

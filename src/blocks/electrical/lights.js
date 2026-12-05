@@ -952,7 +952,7 @@ export function devCfgPanel(e) {
     [
       'Светильник',
       `${e.pw || 0} Вт`,
-      xRows({ ...e, lc: c }, R) + (note ? `<dt></dt><dd class="info" style="text-align:left">${esc(note)}</dd>` : '')
+      xRows({ ...e, lc: c }, R) + (note ? `<dt></dt><dd class="info">${esc(note)}</dd>` : '')
     ],
     ['Фотометрия и светорасчёт', lcOf(e).ies ? 'IES' : '', photometryRows(e)]
   ]);

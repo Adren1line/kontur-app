@@ -424,7 +424,7 @@ function cabPanelForm(e) {
     [
       'Деталировка (для раскроя)',
       `${R.parts.reduce((a, p) => a + p.qty, 0)} дет.`,
-      `<table class="mtbl" style="width:100%;grid-column:1/-1"><thead><tr><th>Деталь</th><th>Д×Ш</th><th>т</th><th>Кромка</th><th>шт</th></tr></thead><tbody>${[...det.values()].map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.L)}×${esc(p.W)}</td><td>${esc(p.t)}</td><td>${esc(p.edge || '—')}</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table>`
+      `<table class="mtbl pgfull"><thead><tr><th>Деталь</th><th>Д×Ш</th><th>т</th><th>Кромка</th><th>шт</th></tr></thead><tbody>${[...det.values()].map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.L)}×${esc(p.W)}</td><td>${esc(p.t)}</td><td>${esc(p.edge || '—')}</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table>`
     ]
   ]);
 }
@@ -549,11 +549,11 @@ XT.cab = {
     if (e.cfg.own)
       return (
         cabOwnForm(e) +
-        `<div class="btnrow" style="grid-column:1/-1"><button class="btn pri" data-xa="sheeted">Детали и фурнитура…</button><button class="btn" data-xa="cabdraw">Чертёж, деталировка и раскрой (A3)</button></div>`
+        `<div class="btnrow"><button class="btn pri" data-xa="sheeted">Детали и фурнитура…</button><button class="btn" data-xa="cabdraw">Чертёж, деталировка и раскрой (A3)</button></div>`
       );
     return (
       cabPanelForm(e) +
-      `<div class="btnrow" style="grid-column:1/-1"><button class="btn pri" data-xa="cabdraw">Чертёж, деталировка и раскрой (A3)</button></div>`
+      `<div class="btnrow"><button class="btn pri" data-xa="cabdraw">Чертёж, деталировка и раскрой (A3)</button></div>`
     );
   },
   action(e, a) {

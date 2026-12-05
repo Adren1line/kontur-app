@@ -1610,7 +1610,7 @@ export function coverPanel(z) {
         ]
       : [])
   ];
-  const info = `<dt></dt><dd class="hint" style="text-align:left">${R.tooMany ? 'Слишком мелкий формат для такой площади — раскладка не строится' : `Целых ${st.full}, подрезанных ${st.cut}${st.cutPieces !== st.cut ? ` (деталей на схеме ${st.cutPieces})` : ''}; укладка ${st.net.toFixed(2)} м², плиток по раскрою ${st.tiles} шт, в выброс ${st.wasteA.toFixed(2)} м² (${(st.wastePct * 100).toFixed(1)}%)${st.slopeLen ? `, подрезка под уклон ${(st.slopeLen / 1000).toFixed(2)} м` : ''}; закупка ≈ ${st.buy.toFixed(2)} м² (запас ${st.wasteP}%)${st.packs ? `, ≈ ${st.packs} уп.` : ''}${st.grout ? `; затирка ≈ ${st.grout} кг` : ''}${st.glue ? `; клей ≈ ${st.glue} кг` : ''}${st.pglue ? `; клей для паркета ≈ ${st.pglue} кг` : ''}${st.plySheets ? `; фанера ${st.plySheets} л. 1525×1525 (${st.plyQuarters} квадратов), дюбели ≈ ${st.plyDowels}` : ''}`}</dd>`;
+  const info = `<dt></dt><dd class="hint">${R.tooMany ? 'Слишком мелкий формат для такой площади — раскладка не строится' : `Целых ${st.full}, подрезанных ${st.cut}${st.cutPieces !== st.cut ? ` (деталей на схеме ${st.cutPieces})` : ''}; укладка ${st.net.toFixed(2)} м², плиток по раскрою ${st.tiles} шт, в выброс ${st.wasteA.toFixed(2)} м² (${(st.wastePct * 100).toFixed(1)}%)${st.slopeLen ? `, подрезка под уклон ${(st.slopeLen / 1000).toFixed(2)} м` : ''}; закупка ≈ ${st.buy.toFixed(2)} м² (запас ${st.wasteP}%)${st.packs ? `, ≈ ${st.packs} уп.` : ''}${st.grout ? `; затирка ≈ ${st.grout} кг` : ''}${st.glue ? `; клей ≈ ${st.glue} кг` : ''}${st.pglue ? `; клей для паркета ≈ ${st.pglue} кг` : ''}${st.plySheets ? `; фанера ${st.plySheets} л. 1525×1525 (${st.plyQuarters} квадратов), дюбели ≈ ${st.plyDowels}` : ''}`}</dd>`;
   const T = R.trans;
   const tr = T.length
     ? T.map(
@@ -1624,7 +1624,7 @@ export function coverPanel(z) {
             .join('')}</select></dd>`
       ).join('')
     : cR('Проёмы рядом', 'нет');
-  const btns = `<dt></dt><dd style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn" data-lay="view:floor:${esc(z.id)}" title="Контур, схема с размерами и раскрой каждой плитки: откуда взята деталь и что уходит в выброс">Раскладка детально</button><button class="btn" data-lay="org:floor:${esc(z.id)}" title="Указать точку начала раскладки на плане (с привязками)">Начало…</button></dd>`;
+  const btns = `<dt></dt><dd><div class="btnrow"><button class="btn" data-lay="view:floor:${esc(z.id)}" title="Контур, схема с размерами и раскрой каждой плитки: откуда взята деталь и что уходит в выброс">Раскладка детально</button><button class="btn" data-lay="org:floor:${esc(z.id)}" title="Указать точку начала раскладки на плане (с привязками)">Начало…</button></div></dd>`;
   return [
     [
       'Покрытие и раскладка',

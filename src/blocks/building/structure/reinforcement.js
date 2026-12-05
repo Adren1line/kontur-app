@@ -541,13 +541,13 @@ XT.reinf = {
     }
     let warn = '';
     if (H && e.kind === 'tube' && cav && ts.h > cav && !(C_ && e.fix === 'anchor'))
-      warn = `<p class="bad" style="grid-column:1/-1;margin:4px 0">Труба высотой сечения ${ts.h} мм не помещается в каркас ${cav} мм — возьмите сечение меньше или разверните.</p>`;
+      warn = `<p class="bad">Труба высотой сечения ${ts.h} мм не помещается в каркас ${cav} мм — возьмите сечение меньше или разверните.</p>`;
     if (H && !isKnauf(H.w) && !(C_ && e.fix === 'anchor'))
-      warn += `<p class="warn" style="grid-column:1/-1;margin:4px 0">Стена не каркасная — усиление внутри неё условно.</p>`;
+      warn += `<p class="warn">Стена не каркасная — усиление внутри неё условно.</p>`;
     if (H && C_ && e.fix === 'anchor' && isKnauf(H.w))
-      warn += `<p class="bad" style="grid-column:1/-1;margin:4px 0">Анкеры в каркасную стену не работают — нужна стойка в стене или несущая стена.</p>`;
+      warn += `<p class="bad">Анкеры в каркасную стену не работают — нужна стойка в стене или несущая стена.</p>`;
     if (C_)
-      warn += `<div class="btnrow" style="grid-column:1/-1"><button class="btn pri" data-xa="consload">Нагрузка на консоль (стол)</button></div><p class="hint" style="grid-column:1/-1;margin:4px 0">Консоли одной столешницы (одна стена, одна отметка, в пределах длины столешницы) делят нагрузку поровну.</p>`;
+      warn += `<div class="btnrow"><button class="btn pri" data-xa="consload">Нагрузка на консоль (стол)</button></div><p class="hint">Консоли одной столешницы (одна стена, одна отметка, в пределах длины столешницы) делят нагрузку поровну.</p>`;
     return xGroups(e, G) + warn;
   },
   action(e, a) {
@@ -1060,7 +1060,7 @@ XT.load = {
           ]
         ]
       ]) +
-      `<div class="verd ${c.u > 1 ? 'bad' : c.u > 0.8 ? 'warn' : 'ok'}" style="grid-column:1/-1"><b>${esc(c.verdict)}</b><span>${Math.round(c.u * 100)}% · опора: ${esc(c.support)}</span></div><ul class="calc" style="grid-column:1/-1">${c.lines.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join('')}</ul>`
+      `<div class="verd ${c.u > 1 ? 'bad' : c.u > 0.8 ? 'warn' : 'ok'}"><b>${esc(c.verdict)}</b><span>${Math.round(c.u * 100)}% · опора: ${esc(c.support)}</span></div><ul class="calc">${c.lines.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join('')}</ul>`
     );
   },
   onSet(e, p, v) {

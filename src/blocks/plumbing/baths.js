@@ -905,7 +905,7 @@ FIXK.bath = {
       hs.length ? `люк ${hs.map(h => h.w + '×' + h.h).join(', ')}` : 'нет люка',
       hs.length
         ? cR('Люк', '✓')
-        : `<dt></dt><dd class="warn" style="text-align:left">Сифон закрыт ${c.inst === 'podium' ? 'обстройкой' : c.inst === 'gkl' ? 'щитом' : 'экраном'} — добавьте ревизионный люк у слива.</dd><dt></dt><dd><button class="btn" data-xa="bathHatch">+ Люк к сифону</button></dd>`
+        : `<dt></dt><dd class="warn">Сифон закрыт ${c.inst === 'podium' ? 'обстройкой' : c.inst === 'gkl' ? 'щитом' : 'экраном'} — добавьте ревизионный люк у слива.</dd><dt></dt><dd><button class="btn" data-xa="bathHatch">+ Люк к сифону</button></dd>`
     ];
   },
   spec: e => {

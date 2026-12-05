@@ -464,14 +464,13 @@ FIXK.fdrain = {
       return [
         'Пол',
         `нет зоны пола`,
-        `<dt></dt><dd class="warn" style="text-align:left">Трап вне зоны пола — уклон не построится. Создайте «Пол» в помещении.</dd>`
+        `<dt></dt><dd class="warn">Трап вне зоны пола — уклон не построится. Создайте «Пол» в помещении.</dd>`
       ];
     const ch = floorChecks(z).filter(([l, m]) => /Трап/.test(m));
     return [
       'Пол',
       `${z.name || 'зона'} · уклон ${(z.slope || {}).i ?? 1.5}%`,
-      ch.map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`).join('') ||
-        cR('Высота под корпус', '✓')
+      ch.map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`).join('') || cR('Высота под корпус', '✓')
     ];
   },
   spec: e => {

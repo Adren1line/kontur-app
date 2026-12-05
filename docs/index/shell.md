@@ -324,7 +324,7 @@ Profiles dialog
 | `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
 | `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
-### src/ui/properties.js (729 строк)
+### src/ui/properties.js (748 строк)
 
 Properties panel of the selection
 
@@ -335,10 +335,11 @@ Properties panel of the selection
 | `fieldGet` | 96 | — |  |
 | `fieldSet` | 163 | в |  |
 | `titleSelects` | 411 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
-| `propRow` | 418 | в |  |
-| `finRow` | 432 | — |  |
-| `updateProps` | 443 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
-| `toCatalog` | 687 | — |  |
+| `fitLongLabels` | 424 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
+| `propRow` | 436 | в |  |
+| `finRow` | 450 | — |  |
+| `updateProps` | 461 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
+| `toCatalog` | 706 | — |  |
 
 ### src/ui/recovery-ui.js (93 строк)
 
@@ -430,7 +431,7 @@ Short labels for the interface
 | `scan` | 240 | — |  |
 | `initShortLabels` | 247 | в | Watches the page and shortens labels as panels are rebuilt |
 
-### src/ui/side-panel.js (530 строк)
+### src/ui/side-panel.js (526 строк)
 
 Side panel: tools of the workspace, help, issues
 
@@ -442,11 +443,11 @@ Side panel: tools of the workspace, help, issues
 | `setSideOpen` | 159 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
 | `initSide` | 171 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
 | `renderWS` | 217 | э | (drafting 1, view3d 1) |
-| `renderHelp` | 452 | в |  |
-| `selectAndShow` | 460 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
-| `showTab` | 475 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
-| `renderIssues` | 487 | э | (checks 1) |
-| `afterChange(order 20)` | 519 | — |  |
+| `renderHelp` | 448 | в |  |
+| `selectAndShow` | 456 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
+| `showTab` | 471 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
+| `renderIssues` | 483 | э | (checks 1) |
+| `afterChange(order 20)` | 515 | — |  |
 
 ### src/ui/skins-panel.js (375 строк)
 

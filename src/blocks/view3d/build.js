@@ -143,8 +143,8 @@ function renderCats3() {
     `<div class="v3cats-h"><b>Состав в 3D</b><button class="x" data-close aria-label="Закрыть">×</button></div>` +
     catsUI({ cats: S.x.cats3 }) +
     (e
-      ? `<p class="hint" style="margin:6px 0 0">Включена подрезка по разрезу «${esc(e.name || '')}» — к этим настройкам добавляются настройки состава этого разреза из «Проектных видов».</p>`
-      : '<p class="hint" style="margin:6px 0 0">Стены при фильтре показываются послойно: листы, каркас, утеплитель.</p>');
+      ? `<p class="hint">Включена подрезка по разрезу «${esc(e.name || '')}» — к этим настройкам добавляются настройки состава этого разреза из «Проектных видов».</p>`
+      : '<p class="hint">Стены при фильтре показываются послойно: листы, каркас, утеплитель.</p>');
   p.querySelector('[data-close]').onclick = () => {
     p.hidden = true;
   };

@@ -537,7 +537,7 @@ XT.opening = {
     );
     return (
       xGroups(e, [['Проём', opShapeName(e), rows]]) +
-      `<div class="btnrow" style="grid-column:1/-1"><button class="btn" data-xa="hdoorA" title="Мебельные откосы под петли + полотно вровень с отделкой стороны А">Скрытая мебельная дверь (сторона А)</button><button class="btn" data-xa="hdoorB">… (сторона Б)</button></div>`
+      `<div class="btnrow"><button class="btn" data-xa="hdoorA" title="Мебельные откосы под петли + полотно вровень с отделкой стороны А">Скрытая мебельная дверь (сторона А)</button><button class="btn" data-xa="hdoorB">… (сторона Б)</button></div>`
     );
   },
   action(e, a) {

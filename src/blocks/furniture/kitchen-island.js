@@ -1425,13 +1425,13 @@ XT.kisland = {
           `${F.length} + ${Bk.length}`,
           cR('Рабочая сторона', list(F, 0)) +
             cR('Задняя сторона', list(Bk, 1)) +
-            `<dt></dt><dd><button class="btn pri" data-ixa="kd">Конструктор острова…</button> <button class="btn" data-ixa="dw" title="Деталировка, раскрой, комплект и инструкция по сборке">Чертежи и сборка…</button></dd><dt></dt><dd class="hint" style="text-align:left">В конструкторе — модули обеих сторон из каталога кухни (техника, мойки, свои модули из деталей); торцы, свесы и столешница — здесь.</dd>`
+            `<dt></dt><dd><button class="btn pri" data-ixa="kd">Конструктор острова…</button> <button class="btn" data-ixa="dw" title="Деталировка, раскрой, комплект и инструкция по сборке">Чертежи и сборка…</button></dd><dt></dt><dd class="hint">В конструкторе — модули обеих сторон из каталога кухни (техника, мойки, свои модули из деталей); торцы, свесы и столешница — здесь.</dd>`
         ],
         [
           'Проверки',
           '',
           islandChecks(e)
-            .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+            .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
             .join('')
         ]
       ]);
@@ -1507,7 +1507,7 @@ XT.kisland = {
         'Проверки',
         '',
         islandChecks(e)
-          .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+          .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
           .join('')
       ]
     ]);

@@ -336,7 +336,7 @@ export function winPanel(e) {
             cR('Заполнение', cS('door.panel', Object.entries(WDOOR_PANEL), D.panel)) +
             cR('Балконная защёлка', cB('door.latch', !!D.latch)) +
             cR('Москитная сетка', cB('door.net', !!D.net)) +
-            `<dt></dt><dd class="hint" style="text-align:left">Проём доходит до пола; под оконной частью остаётся стена, подоконник и отлив — только под окном.</dd>`
+            `<dt></dt><dd class="hint">Проём доходит до пола; под оконной частью остаётся стена, подоконник и отлив — только под окном.</dd>`
           : '')
     ) +
     cGrp(
@@ -358,14 +358,12 @@ export function winPanel(e) {
             c.glass
           )
         ) +
-        (over
-          ? `<dt></dt><dd class="bad" style="text-align:left">толще допустимого для профиля (до ${sy.gmax} мм)</dd>`
-          : '') +
+        (over ? `<dt></dt><dd class="bad">толще допустимого для профиля (до ${sy.gmax} мм)</dd>` : '') +
         cR('Монтажная глубина от улицы', `<input type="number" data-c="inset" data-ct="n" value="${fmt(M.inset)}">`) +
         cR('Монтажный шов', cN('gap', c.gap)) +
         cR('Улица с другой стороны', `<input type="checkbox" data-f2="flip" ${e.flip ? 'checked' : ''}>`)
     );
-  let cols = `<div class="colrow" style="color:var(--muted)"><span>№</span><span>Тип открывания</span><span>Петли</span><span>Доля</span><span title="Москитная сетка">Сетка</span><span></span></div>`;
+  let cols = `<div class="colrow muted"><span>№</span><span>Тип открывания</span><span>Петли</span><span>Доля</span><span title="Москитная сетка">Сетка</span><span></span></div>`;
   c.cols.forEach((k, i) => {
     cols += `<div class="colrow"><b>${i + 1}</b>${cS('cols.' + i + '.t', Object.entries(SASH_T), k.t)}${cS(
       'cols.' + i + '.hg',
@@ -388,7 +386,7 @@ export function winPanel(e) {
       )
     ) +
       cols +
-      `<div class="btnrow" style="grid-column:1/-1"><button class="btn" id="bAddCol">+ Створка</button></div>` +
+      `<div class="btnrow"><button class="btn" id="bAddCol">+ Створка</button></div>` +
       cR('Фрамуга сверху, мм', cN('transom', c.transom)) +
       (c.transom > 0
         ? cR(

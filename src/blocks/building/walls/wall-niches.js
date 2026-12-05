@@ -273,7 +273,7 @@ XT.wniche = {
     const framed = F && isFramedType(typeOf(F.w));
     const warn =
       F && +e.d > F.w.th - 12.5
-        ? `<dt></dt><dd class="warn" style="text-align:left">Глубина ${fmt(e.d)} мм больше, чем позволяет стена ${fmt(F.w.th)} мм — ниша прорежет обратную сторону; вырезано ${fmt(F.dIn)} мм.</dd>`
+        ? `<dt></dt><dd class="warn">Глубина ${fmt(e.d)} мм больше, чем позволяет стена ${fmt(F.w.th)} мм — ниша прорежет обратную сторону; вырезано ${fmt(F.dIn)} мм.</dd>`
         : '';
     return (
       xGroups(e, [

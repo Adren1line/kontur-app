@@ -53,7 +53,7 @@ Writes into the keys of the document S that the block `building` owns (S.wtypes,
 | `ceilSet` | 23 | э | S.ceil = h: the ceiling height, mm (samples 2, agent 1, shell 1) |
 | `screedSet` | 27 | э | S.x.screed = v: the screed thickness, mm (samples 1, shell 1) |
 
-### src/blocks/building/openings/curtain-walls.js (879 строк)
+### src/blocks/building/openings/curtain-walls.js (878 строк)
 
 Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,…
 
@@ -74,7 +74,7 @@ Aluminium glazing (витражи): stick curtain walls (стоечно-риге
 | `aluSpec` | 495 | в |  |
 | `aluChecks` | 668 | в |  |
 | `aluPanel` | 737 | в |  |
-| `defineTools: vitrage` | 874 | — | Витраж алюминиевый |
+| `defineTools: vitrage` | 873 | — | Витраж алюминиевый |
 
 ### src/blocks/building/openings/door-drawings.js (1865 строк)
 
@@ -267,7 +267,7 @@ Glass constructions as one element type `glass`: shower screens and doors (use '
 | `defineTools: gshower` | 479 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
 | `defineTools: gpart` | 485 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
 
-### src/blocks/building/openings/opening-panels.js (553 строк)
+### src/blocks/building/openings/opening-panels.js (551 строк)
 
 Properties panels of doors and windows (XT.door / XT.window panel and bind)
 
@@ -275,8 +275,8 @@ Properties panels of doors and windows (XT.door / XT.window panel and bind)
 |---|---|---|---|
 | `doorPanel` | 42 | в |  |
 | `winPanel` | 280 | в |  |
-| `setPath` | 442 | — |  |
-| `bindCfg` | 450 | э | (shell 1) |
+| `setPath` | 440 | — |  |
+| `bindCfg` | 448 | э | (shell 1) |
 
 ### src/blocks/building/openings/opening-place.js (124 строк)
 
@@ -395,7 +395,7 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `XT.ceil` | 614 | — |  |
 | `stretchLights` | 855 | — |  |
 
-### src/blocks/building/slabs/floors.js (1221 строк)
+### src/blocks/building/slabs/floors.js (1219 строк)
 
 Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection
 
@@ -419,15 +419,15 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `floorBuild` | 409 | — |  |
 | `floorChecks` | 499 | э | (plumbing 1) |
 | `XT.floorz` | 549 | — |  |
-| `mkFloorZ` | 855 | — |  |
-| `addFloorZ` | 950 | э | (shell 1) |
-| `roomAt` | 967 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
-| `roomPolyAt` | 971 | э | (commands 2, agent 1, plumbing 1, shell 1) |
-| `rasterLoop` | 1047 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
-| `wallsFootprint` | 1113 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
-| `distToPoly` | 1180 | э | (plumbing 3, model 1) |
-| `dpSimplify` | 1185 | — |  |
-| `defineTools: floorz` | 1215 | — | Пол: пирог, стяжка, наливной, уклоны |
+| `mkFloorZ` | 853 | — |  |
+| `addFloorZ` | 948 | э | (shell 1) |
+| `roomAt` | 965 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
+| `roomPolyAt` | 969 | э | (commands 2, agent 1, plumbing 1, shell 1) |
+| `rasterLoop` | 1045 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
+| `wallsFootprint` | 1111 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
+| `distToPoly` | 1178 | э | (plumbing 3, model 1) |
+| `dpSimplify` | 1183 | — |  |
+| `defineTools: floorz` | 1213 | — | Пол: пирог, стяжка, наливной, уклоны |
 
 ### src/blocks/building/slabs/level-links.js (401 строк)
 
@@ -685,7 +685,7 @@ Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a sim
 | `loadCheck` | 733 | э | (commands 1) |
 | `XT.load` | 932 | — |  |
 
-### src/blocks/building/structure/revision-hatches.js (890 строк)
+### src/blocks/building/structure/revision-hatches.js (887 строк)
 
 Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification
 
@@ -706,15 +706,15 @@ Revision (access) hatches: frames, reach of hatches, which elements need access,
 | `hatchIssues` | 379 | в |  |
 | `hatchSpecRows` | 408 | — |  |
 | `XT.rhatch` | 435 | — |  |
-| `hatchPoly` | 664 | — |  |
-| `hatchView` | 675 | — | default view: 3D box around the hatch with its parts exploded, shows what is behind |
-| `hatchViewExtra` | 701 | э | (views 1) |
-| `mkRHatch` | 719 | — |  |
-| `addRH` | 831 | э | (plumbing 1) |
-| `gbOps` | 838 | в |  |
-| `hatchWallNiches` | 851 | в | Niches cut into a wall by revision hatches (part of wallNiches) |
-| `hatchAxis` | 876 | э | Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling) (shell 1) |
-| `defineTools: rhatch` | 884 | — | Ревизионный люк |
+| `hatchPoly` | 661 | — |  |
+| `hatchView` | 672 | — | default view: 3D box around the hatch with its parts exploded, shows what is behind |
+| `hatchViewExtra` | 698 | э | (views 1) |
+| `mkRHatch` | 716 | — |  |
+| `addRH` | 828 | э | (plumbing 1) |
+| `gbOps` | 835 | в |  |
+| `hatchWallNiches` | 848 | в | Niches cut into a wall by revision hatches (part of wallNiches) |
+| `hatchAxis` | 873 | э | Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling) (shell 1) |
+| `defineTools: rhatch` | 881 | — | Ревизионный люк |
 
 ### src/blocks/building/structure/solid-body.js (810 строк)
 

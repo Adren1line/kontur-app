@@ -390,7 +390,7 @@ export function climCtlRows(e) {
   const mods = Object.entries(CTL_CAT)
     .filter(([, m]) => !m.fc || isFc(e))
     .map(([k, m]) => [k, m.n]);
-  const hint = t => `<dt></dt><dd class="hint" style="text-align:left">${esc(t)}</dd>`;
+  const hint = t => `<dt></dt><dd class="hint">${esc(t)}</dd>`;
   return (
     xRows(e, [
       ['Проводной пульт (настенный)', 'ctl.wired', 'b'],

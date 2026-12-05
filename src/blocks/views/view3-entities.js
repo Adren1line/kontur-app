@@ -110,7 +110,7 @@ XT.view3 = {
   k3: () => null,
   group: e => `${V3K[e.kind]} ${e.name}`,
   panel: e =>
-    `<div class="btnrow" style="grid-column:1/-1"><button class="btn pri" data-xa="openview">Открыть в «Проектных видах»</button></div>`,
+    `<div class="btnrow"><button class="btn pri" data-xa="openview">Открыть в «Проектных видах»</button></div>`,
   action(e, a) {
     if (a === 'openview') openViews(e.id);
   },

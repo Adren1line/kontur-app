@@ -1581,5 +1581,9 @@
   "932-text-dim-styles-browser.test.js": [
     "drafting",
     "shell"
+  ],
+  "940-props-grid-browser.test.js": [
+    "shell",
+    "uikit"
   ]
 }

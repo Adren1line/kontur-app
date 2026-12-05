@@ -144,7 +144,7 @@ uiHooks.phaseProps = es => {
   const ph = new Set(els.map(e => e.phase || 'exist'));
   const cur = ph.size === 1 ? [...ph][0] : '';
   const stages = (S.x.stages && S.x.stages.list) || [];
-  let h = `<div class="sech" style="margin-top:8px">Фаза и стадии${els.length > 1 ? `<span class="cnt">${els.length}</span>` : ''}</div>`;
+  let h = `<div class="pgrp"><div class="sech">Фаза и стадии${els.length > 1 ? `<span class="cnt">${els.length}</span>` : ''}</div>`;
   h += `<label class="fl">Фаза<select id="phSel">${cur ? '' : '<option value="">— разные —</option>'}${Object.entries(
     PHN
   )
@@ -159,9 +159,9 @@ uiHooks.phaseProps = es => {
         return `<button class="chipb ${all ? 'on' : ''}" data-phst="${esc(st.id)}" title="${some ? 'У части выделенного' : ''}">${esc(st.n)}${some ? ' (часть)' : ''}</button>`;
       })
       .join('');
-    h += `</div><p class="hint" style="margin:2px 0">Ничего не отмечено — элемент виден во всех стадиях. Отмечено — только в отмеченных; в «Вся модель» он виден всегда.</p>`;
+    h += `</div><p class="hint">Ничего не отмечено — элемент виден во всех стадиях. Отмечено — только в отмеченных; в «Вся модель» он виден всегда.</p>`;
   }
-  return h;
+  return h + '</div>';
 };
 uiHooks.phaseBind = (el, es) => {
   const els = es.filter(e => !isAnn(e));

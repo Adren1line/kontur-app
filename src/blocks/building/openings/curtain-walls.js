@@ -793,7 +793,7 @@ export function aluPanel(e) {
     `${M.nc}×${M.nr}`,
     row('Ширины колонн, мм (0 — авто)', txt('alu.cols', A.cols)) +
       row('Высоты рядов снизу, мм (0 — авто)', txt('alu.rows', A.rows)) +
-      `<dt></dt><dd class="hint" style="text-align:left">Через запятую, по осям профилей. Сейчас: колонны ${M.xs
+      `<dt></dt><dd class="hint">Через запятую, по осям профилей. Сейчас: колонны ${M.xs
         .slice(1)
         .map((x, i) => Math.round(x - M.xs[i]))
         .join(' · ')}; ряды ${M.zs
@@ -802,7 +802,7 @@ export function aluPanel(e) {
         .join(' · ')}. Двери — только в нижнем ряду.</dd>`
   );
   // field grid, top row first
-  let grid = `<div style="display:grid;grid-template-columns:repeat(${M.nc},minmax(0,1fr));gap:3px;grid-column:1/-1">`;
+  let grid = `<div class="cwgrid" style="--nc:${M.nc}">`;
   for (let j = M.nr - 1; j >= 0; j--)
     for (let i = 0; i < M.nc; i++) {
       const k = aluCell(A, i, j);
@@ -810,7 +810,7 @@ export function aluPanel(e) {
       if (!A.cells[i + ',' + j]) A.cells[i + ',' + j] = { t: 'glass', hg: 'L', open: 'out' };
       const opts = Object.entries(ALU_CELL).filter(([t]) => j === 0 || !t.startsWith('door'));
       const op = k.t === 'door' || k.t === 'door2' || k.t === 'tt' || k.t === 'turn';
-      grid += `<div style="border:1px solid var(--line);border-radius:4px;padding:3px;font-size:11px">${cS_(p + '.t', opts, k.t)}${
+      grid += `<div class="cwcell">${cS_(p + '.t', opts, k.t)}${
         op
           ? (k.t !== 'door2'
               ? cS_(
@@ -864,8 +864,7 @@ export function aluPanel(e) {
   h += grp(
     'Проверки витража',
     ck.length ? ck.length + '' : '✓',
-    ck.map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`).join('') ||
-      row('Пролёт, стекло, двери', '✓')
+    ck.map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`).join('') || row('Пролёт, стекло, двери', '✓')
   );
   return h;
 }

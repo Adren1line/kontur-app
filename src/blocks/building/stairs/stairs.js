@@ -1271,7 +1271,7 @@ XT.stair = {
       G.flights
         .map(
           f =>
-            `<label class="ck" style="margin-right:10px"><input type="checkbox" data-xa="roff" data-k="${k}:${esc(f.idx)}" ${e.railOff[k + ':' + f.idx] ? '' : 'checked'}>марш ${esc(f.idx + 1)}</label>`
+            `<label class="ck"><input type="checkbox" data-xa="roff" data-k="${k}:${esc(f.idx)}" ${e.railOff[k + ':' + f.idx] ? '' : 'checked'}>марш ${esc(f.idx + 1)}</label>`
         )
         .join('');
     return xGroups(e, [
@@ -1409,18 +1409,18 @@ XT.stair = {
       [
         'Ограждение снаружи',
         RC.outer.on ? RLM[RC.outer.mount] : 'нет',
-        `${xRows(e, sideRows('outer'))}${RC.outer.on && e.kind !== 'spiral' ? `<dt>По маршам</dt><dd style="text-align:left">${offRows('outer')}</dd>` : ''}`
+        `${xRows(e, sideRows('outer'))}${RC.outer.on && e.kind !== 'spiral' ? `<dt>По маршам</dt><dd>${offRows('outer')}</dd>` : ''}`
       ],
       [
         'Ограждение / поручень внутри',
         RC.inner.on ? RLM[RC.inner.mount] : 'нет',
-        `${xRows(e, sideRows('inner'))}${RC.inner.on && e.kind !== 'spiral' ? `<dt>По маршам</dt><dd style="text-align:left">${offRows('inner')}</dd>` : ''}`
+        `${xRows(e, sideRows('inner'))}${RC.inner.on && e.kind !== 'spiral' ? `<dt>По маршам</dt><dd>${offRows('inner')}</dd>` : ''}`
       ],
       [
         'Проверки',
         '',
         stairChecks(e)
-          .map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`)
+          .map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`)
           .join('') || cR('Нормы', '✓')
       ]
     ]);

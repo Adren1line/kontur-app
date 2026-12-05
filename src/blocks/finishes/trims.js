@@ -729,7 +729,7 @@ XT.trim = {
         ]
       ]
     ]) +
-    `<div class="btnrow" style="grid-column:1/-1">${e.wall ? '<button class="btn pri" data-xa="trimchain" title="Поставить такой же элемент на соседние стены, соединённые с этой концами (дуги, скругления, углы)">Продолжить по соседним стенам</button>' : ''}<button class="btn" data-xa="trimgap" title="Две точки на элементе — участок между ними удаляется">Удалить участок…</button>${e.wall ? '<button class="btn" data-xa="trimfree" title="Сделать обычной ломаной: правка вершин, как при ручном вводе">Отвязать от стены</button>' : ''}<button class="btn" data-xa="profiles">Сечения (DXF)…</button></div>`,
+    `<div class="btnrow">${e.wall ? '<button class="btn pri" data-xa="trimchain" title="Поставить такой же элемент на соседние стены, соединённые с этой концами (дуги, скругления, углы)">Продолжить по соседним стенам</button>' : ''}<button class="btn" data-xa="trimgap" title="Две точки на элементе — участок между ними удаляется">Удалить участок…</button>${e.wall ? '<button class="btn" data-xa="trimfree" title="Сделать обычной ломаной: правка вершин, как при ручном вводе">Отвязать от стены</button>' : ''}<button class="btn" data-xa="profiles">Сечения (DXF)…</button></div>`,
   action(e, a) {
     if (a === 'trimgap') {
       mkTrimGap.e = e;

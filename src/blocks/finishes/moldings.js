@@ -114,13 +114,13 @@ function mlGallery(e) {
   const L = evrFind('').filter(p => p.zone === 'wall');
   if (!L.length) return '';
   return (
-    `<input type="search" data-mlfind class="sfind" placeholder="Молдинги Европласт: поиск по артикулу…" aria-label="Молдинги Европласт: поиск по артикулу" style="width:100%;margin-bottom:4px">` +
-    `<div data-mlgal style="display:flex;flex-wrap:wrap;gap:4px;max-height:210px;overflow:auto">` +
+    `<input type="search" data-mlfind class="sfind" placeholder="Молдинги Европласт: поиск по артикулу…" aria-label="Молдинги Европласт: поиск по артикулу">` +
+    `<div data-mlgal class="mlgal">` +
     L.map(
       p =>
-        `<button type="button" class="btn${p.id === e.prof ? ' on' : ''}" data-mlpick="${esc(p.id)}" data-q="${esc((p.art + ' ' + p.name).toLowerCase())}" title="${esc(p.name + ' · ' + p.h + ' × ' + p.d + ' мм')}" style="display:flex;flex-direction:column;align-items:center;padding:3px;width:76px">` +
+        `<button type="button" class="btn mlpick${p.id === e.prof ? ' on' : ''}" data-mlpick="${esc(p.id)}" data-q="${esc((p.art + ' ' + p.name).toLowerCase())}" title="${esc(p.name + ' · ' + p.h + ' × ' + p.d + ' мм')}">` +
         evrThumb(p, 68, 44) +
-        `<span style="font-size:10px">${esc(p.art.replace(/^1\.51\./, ''))}</span></button>`
+        `<span class="mlart">${esc(p.art.replace(/^1\.51\./, ''))}</span></button>`
     ).join('') +
     `</div>`
   );

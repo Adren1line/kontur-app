@@ -1043,7 +1043,7 @@ export function powerRows(e) {
     ) +
     (d
       ? cR('Точка питания', esc(DEVK[d.kind].n) + (d.group != null ? ` · группа ${d.group}` : ''))
-      : `<dt></dt><dd class="warn" style="text-align:left">Питания рядом нет</dd><dt></dt><dd><button class="btn" data-xa="unitpwr">Поставить ${e.pwr === 'sock' ? 'розетку' : 'электровывод'}</button></dd>`)
+      : `<dt></dt><dd class="warn">Питания рядом нет</dd><dt></dt><dd><button class="btn" data-xa="unitpwr">Поставить ${e.pwr === 'sock' ? 'розетку' : 'электровывод'}</button></dd>`)
   );
 }
 /* ---------- checks ---------- */
@@ -1277,12 +1277,7 @@ XT.hvu = {
           .join('')
       ],
       ['Выноска', '', `<dt></dt><dd style="text-align:left;white-space:pre-line">${esc(hvLabel(e))}</dd>`],
-      [
-        'Проверки',
-        '',
-        chk.map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`).join('') ||
-          cR('Нормы', '✓')
-      ]
+      ['Проверки', '', chk.map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`).join('') || cR('Нормы', '✓')]
     ]);
   },
   onSet(e, p, v) {
@@ -1491,12 +1486,7 @@ function dbPanel(e, sysOpts) {
         cR('Потери давления (ориентир.)', `≈ ${fmt(Math.round(F.dp))} Па`)
     ],
     ['Выноска', '', `<dt></dt><dd style="text-align:left;white-space:pre-line">${esc(hvLabel(e))}</dd>`],
-    [
-      'Проверки',
-      '',
-      chk.map(([l, m]) => `<dt></dt><dd class="${l}" style="text-align:left">${esc(m)}</dd>`).join('') ||
-        cR('Нормы', '✓')
-    ]
+    ['Проверки', '', chk.map(([l, m]) => `<dt></dt><dd class="${l}">${esc(m)}</dd>`).join('') || cR('Нормы', '✓')]
   ]);
 }
 /** Normalisation after a field of the box changed: sections to their text, an empty offset / flow — automatic. */

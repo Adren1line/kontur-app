@@ -185,7 +185,7 @@
 | `src/blocks/electrical/pendants-checks.js` | 83 | Height checks of the pendant lights of the new model: the lowest point over a passage must be at least 2100 mm above the floor; over a table or a counter (foun… |
 | `src/blocks/electrical/pendants.js` | 735 | Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and canopies, the layout of a fixture (where the shades hang, how deep it reaches)… |
 | `src/blocks/electrical/photometry.js` | 676 | Lighting calculation |
-| `src/blocks/electrical/power-supplies.js` | 549 | Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a… |
+| `src/blocks/electrical/power-supplies.js` | 548 | Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a… |
 | `src/blocks/electrical/routing.js` | 1708 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
 | `src/blocks/electrical/spec-electrical.js` | 115 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
 | `src/blocks/electrical/tracks.js` | 947 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
@@ -195,7 +195,7 @@
 | `src/blocks/electrical/wire-xt.js` | 166 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 626 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 30 модулей, 13223 строк.
+Итого: 30 модулей, 13222 строк.
 <!-- auto:end -->
 
 ## Инварианты

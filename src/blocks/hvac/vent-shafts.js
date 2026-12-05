@@ -432,7 +432,7 @@ XT.vshaft = {
           `<dt></dt><dd><button class="btn" data-xa="vsadd">+ Канал</button> <button class="btn" data-xa="vsdel">− последний</button></dd>`
       ],
       ['Связь с этажами', `${ventLinksOf(lvCur().id, e.id).length}`, ventLinkPanel(e, lvCur().id)],
-      ['Нормы', '', `<dt></dt><dd class="info" style="text-align:left">${VSNORM[e.kind] || VSNORM.def}</dd>`]
+      ['Нормы', '', `<dt></dt><dd class="info">${VSNORM[e.kind] || VSNORM.def}</dd>`]
     ]);
   },
   onSet(e, p, v) {

@@ -1601,7 +1601,7 @@ XT.kitchen = {
   panel(e) {
     return (
       kitchenPanelForm(e) +
-      `<div class="btnrow" style="grid-column:1/-1"><button class="btn" data-xa="kitdraw">Чертежи кухни: деталировка и раскрой</button></div>`
+      `<div class="btnrow"><button class="btn" data-xa="kitdraw">Чертежи кухни: деталировка и раскрой</button></div>`
     );
   },
   action(e, a) {

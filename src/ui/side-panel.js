@@ -237,22 +237,18 @@ export function renderWS() {
   }
   if (ws.id === 'views') a = `<button class="btn pri" data-wa="views">Все виды…</button>`;
   if (ws.id === 'int') a = `<button class="btn" data-wa="prof">Сечения профилей…</button>`;
-  let h = `<div class="sech">${esc(ws.n)}</div>${a ? `<div class="btnrow" style="margin-top:0">${a}</div>` : ''}`;
+  let h = `<div class="sech">${esc(ws.n)}</div>${a ? `<div class="btnrow">${a}</div>` : ''}`;
   if (ws.id === 'draft' && uiHooks.stageHtml) h = uiHooks.stageHtml() + h;
   if (NV.on || MEPW) {
     if (NV.on)
-      h += `<div class="hint" style="margin:2px 0 4px">Системы в «Виде сетей»:</div><div class="chips">${Object.entries(
-        NVN
-      )
+      h += `<div class="hint">Системы в «Виде сетей»:</div><div class="chips">${Object.entries(NVN)
         .map(
           ([k, [n, c]]) =>
             `<button class="chipb ${NV.f[k] ? 'on' : ''}" data-nv="${k}" style="--c:${c}" ${NV.on ? '' : 'disabled title="Включите «Вид сетей»"'}>${n}</button>`
         )
         .join('')}</div>`;
     if (ws.id === 'plumb')
-      h += `<div class="hint" style="margin:2px 0 4px">Показ приборов по категориям:</div><div class="chips">${Object.entries(
-        PLUMB_CATS
-      )
+      h += `<div class="hint">Показ приборов по категориям:</div><div class="chips">${Object.entries(PLUMB_CATS)
         .map(
           ([k, c]) =>
             `<button class="chipb ${plumbShow[k] ? 'on' : ''}" data-pc="${esc(k)}" style="--c:${esc(c.col)}" title="${esc(c.full)}">${esc(c.n)}</button>`
@@ -261,14 +257,14 @@ export function renderWS() {
           ''
         )}<button class="chipb ${leakZones.on ? 'on' : ''}" data-lz="1" style="--c:#2896ff" title="Зона контроля датчиков протечки (радиус — допущение программы, не из паспорта)">Зоны протечек</button></div>`;
     if (ws.id === 'elec')
-      h += `<div class="btnrow"><button class="btn pri" id="wsOptW" title="Пересоздаёт проводку: щит → выключатель → светильники шлейфом по клавишам; розетки — отдельными линиями. Ctrl+Z — вернуть.">Оптимизировать проводку</button><button class="btn" id="wsAutoW">Дотянуть до щита</button><button class="btn" id="wsReroute" title="Трассы зафиксированы: скрытие слоёв и правка архитектуры их не меняют. Пересчитать все по текущей архитектуре.">Перетрассировать все</button></div><details class="wsset"><summary class="sech" style="cursor:pointer">Настройки проводки</summary><label class="fl">Соединения проводов<select id="wsJoints" style="background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:4px 6px;color:var(--fg)">${Object.entries(
+      h += `<div class="btnrow"><button class="btn pri" id="wsOptW" title="Пересоздаёт проводку: щит → выключатель → светильники шлейфом по клавишам; розетки — отдельными линиями. Ctrl+Z — вернуть.">Оптимизировать проводку</button><button class="btn" id="wsAutoW">Дотянуть до щита</button><button class="btn" id="wsReroute" title="Трассы зафиксированы: скрытие слоёв и правка архитектуры их не меняют. Пересчитать все по текущей архитектуре.">Перетрассировать все</button></div><details class="wsset"><summary class="sech">Настройки проводки</summary><label class="fl">Соединения проводов<select id="wsJoints" style="background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:4px 6px;color:var(--fg)">${Object.entries(
         JOINTS
       )
         .map(([k, v]) => `<option value="${k}" ${(S.elec.joints || 'fixture') === k ? 'selected' : ''}>${v}</option>`)
         .join('')}</select></label>`;
     if (ws.id === 'elec') {
       const sel_ = (id, opts, v) =>
-        `<select id="${id}" style="background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:4px 6px;color:var(--fg)">${opts.map(([k, n]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+        `<select id="${id}">${opts.map(([k, n]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
       h += `<label class="fl">Цвет проводов${sel_(
         'wsWcol',
         [
@@ -282,26 +278,26 @@ export function renderWS() {
           WCAT
         )
           .map(([k, c]) => `<span><i style="background:${catSwatch(k)}"></i>${esc(c.n)}</span>`)
-          .join('')}</div><p class="hint" style="margin:2px 0">Светлее — меньше нагрузка, темнее — больше.</p>`;
+          .join('')}</div><p class="hint">Светлее — меньше нагрузка, темнее — больше.</p>`;
       h += `<label class="fl">Прокладка автотрасс${sel_(
         'wsDefM',
         Object.entries(METHODS).map(([k, m]) => [k, m.n]),
         S.elec.defMethod || 'ceil'
-      )}</label><label class="fl" title="Защитный слой арматуры в монолите, мм" style="flex-direction:row;align-items:center;gap:8px">Защитный слой, мм <input type="number" id="wsCover" value="${fmt(S.elec.cover ?? 25)}" style="width:60px;background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:3px 6px"></label>`;
+      )}</label><label class="fl" title="Защитный слой арматуры в монолите, мм">Защитный слой, мм <input type="number" id="wsCover" value="${fmt(S.elec.cover ?? 25)}"></label>`;
       h += `<label class="fl">Розеточные линии${sel_(
         'wsSockM',
         Object.entries(METHODS).map(([k, m]) => [k, m.n]),
         S.elec.sockMethod || 'floor'
       )}</label>`;
-      h += `<label class="fl" title="Держатели с защёлкой Ø16–32 по плите (за потолком, в стяжке): ряд стык в стык, до изгиба перескока на 20 мм, на изгибе нет. Выключено — прежние дюбель-хомуты и гребёнки." style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="wsClips" ${S.elec.conduitClips === false ? '' : 'checked'}> Держатели гофры</label>`;
-      h += `<p class="hint" style="margin:2px 0">В «Виде сетей» провода показываются по монтажной трассе: гофра, опуски в стене, штробы, подрозетники, проходы через стены; конфликты — во вкладке «Проверки».</p></details>`;
+      h += `<label class="fl" title="Держатели с защёлкой Ø16–32 по плите (за потолком, в стяжке): ряд стык в стык, до изгиба перескока на 20 мм, на изгибе нет. Выключено — прежние дюбель-хомуты и гребёнки."><input type="checkbox" id="wsClips" ${S.elec.conduitClips === false ? '' : 'checked'}> Держатели гофры</label>`;
+      h += `<p class="hint">В «Виде сетей» провода показываются по монтажной трассе: гофра, опуски в стене, штробы, подрозетники, проходы через стены; конфликты — во вкладке «Проверки».</p></details>`;
     }
     if (ws.id === 'plumb')
-      h += `<label class="fl" style="flex-direction:row;align-items:center;gap:8px">Стяжка пола над плитой, мм <input type="number" id="wsScreed" value="${fmt(S.x.screed || 0)}" style="width:70px;background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:3px 6px"></label>`;
+      h += `<label class="fl">Стяжка пола над плитой, мм <input type="number" id="wsScreed" value="${fmt(S.x.screed || 0)}"></label>`;
   }
   if (ws.id === 'draft' || ws.id === 'views') {
-    h += `<label class="fl" style="flex-direction:row;align-items:center;gap:8px">Масштаб аннотаций<select id="wsScale" style="background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:3px 6px;color:var(--fg)">${SCALES.map(x => `<option value="${x}" ${(S.x.ascale || 50) === x ? 'selected' : ''}>1:${x}</option>`).join('')}</select></label>`;
-    h += `<div class="btnrow" style="margin-top:0"><button class="btn" data-wa="dimst">Стили текста и размеров…</button></div>`;
+    h += `<label class="fl">Масштаб аннотаций<select id="wsScale">${SCALES.map(x => `<option value="${x}" ${(S.x.ascale || 50) === x ? 'selected' : ''}>1:${x}</option>`).join('')}</select></label>`;
+    h += `<div class="btnrow"><button class="btn" data-wa="dimst">Стили текста и размеров…</button></div>`;
   }
   if (ws.id === 'views') {
     const L = viewsList();
@@ -313,7 +309,7 @@ export function renderWS() {
         ['note', 'sect', 'node'].includes(e.type) ||
         (e.meta && (e.meta.note || (e.meta.data || []).length || (e.meta.files || []).length))
     );
-    h += `<details class="wsnotes"><summary class="sech" style="cursor:pointer">Выноски, узлы и заметки (${L.length})</summary>`;
+    h += `<details class="wsnotes"><summary class="sech">Выноски, узлы и заметки (${L.length})</summary>`;
     h += L.length
       ? `<div class="alist">${L.slice(0, 40)
           .map(
@@ -496,7 +492,7 @@ export function renderIssues() {
   const el = $('#issues');
   if (!el || $('#secIss').hidden) return;
   el.innerHTML = L.length
-    ? `<div class="hint">${esc(n.bad)} ошибок · ${esc(n.warn)} предупреждений · ${esc(n.info)} подсказок</div><label class="fl" style="flex-direction:row;gap:6px;align-items:center"><input type="checkbox" id="issShow" ${networkViewState.showIss ? 'checked' : ''}>Метки на плане</label>` +
+    ? `<div class="hint">${esc(n.bad)} ошибок · ${esc(n.warn)} предупреждений · ${esc(n.info)} подсказок</div><label class="fl"><input type="checkbox" id="issShow" ${networkViewState.showIss ? 'checked' : ''}>Метки на плане</label>` +
       ['bad', 'warn', 'info']
         .flatMap(l => L.filter(i => i.lvl === l))
         .map(i => {
