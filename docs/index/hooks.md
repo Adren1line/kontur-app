@@ -100,7 +100,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:690 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:694 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -148,7 +148,7 @@
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
-| 60 | (встроена) | src/blocks/furniture/cabinets.js:700 | furniture |
+| 60 | (встроена) | src/blocks/furniture/cabinets.js:705 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |

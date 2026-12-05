@@ -1,0 +1,38 @@
+{
+  "id": "blum-175l6600-24",
+  "section": "furniture",
+  "type": "plate",
+  "brand": "Blum",
+  "series": "Ответные планки",
+  "art": "175L6600.24",
+  "name": "Ответная планка 175L6600.24",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum 175L6600.24 ответная планка",
+      "col": "#c4c8cc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      23.5,
+      50,
+      60
+    ],
+    "kind": "plate",
+    "backX": 0,
+    "tipX": -8.5,
+    "height": 23.5,
+    "mount": "back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)"
+  },
+  "ports": [],
+  "note": "подъём по суффиксу не подтверждён источником (…60/…90 — по аналогии 6 / 9 мм); тип крепления по имени не установлен; составная форма (23.5 × 50 × 60 мм): наибольшая плоскость, обращённая к +X, лежит на X = 0 — это не обязательно прилегающая к боковине грань; backX / tipX не проверены, в программе не ставится"
+}

@@ -21,6 +21,7 @@
     "src/blocks/furniture/checks-furniture.js",
     "src/blocks/furniture/drilling.js",
     "src/blocks/furniture/furniture-drawings.js",
+    "src/blocks/furniture/hw-models.js",
     "src/blocks/furniture/kitchen-3d.js",
     "src/blocks/furniture/kitchen-fronts.js",
     "src/blocks/furniture/kitchen-island.js",

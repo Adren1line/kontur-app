@@ -1623,5 +1623,31 @@
     "electrical",
     "catalog",
     "routing"
+  ],
+  "970-blum-blumotion-models.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "971-blum-blumotion-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "972-closet-rod-model.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "973-closet-rod-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "974-hinge-shelf-clash.test.js": [
+    "furniture",
+    "checks"
+  ],
+  "975-hinge-shelf-browser.test.js": [
+    "furniture",
+    "view3d"
   ]
 }

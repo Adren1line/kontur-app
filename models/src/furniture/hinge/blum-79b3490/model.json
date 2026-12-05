@@ -1,0 +1,49 @@
+{
+  "id": "blum-79b3490",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "CLIP top BLUMOTION",
+  "art": "79B3490",
+  "name": "Петля CLIP top BLUMOTION, модель из каталога владельца",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 79B3490 петля",
+      "col": "#cfd3d8"
+    },
+    "Material-4": {
+      "tag": "Blum 79B3490 петля",
+      "col": "#cfd3d8"
+    },
+    "Material-2": {
+      "tag": "Blum 79B3490 петля",
+      "col": "#cfd3d8"
+    },
+    "Material-3": {
+      "tag": "Blum 79B3490 петля",
+      "col": "#cfd3d8"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      31.7,
+      97.4,
+      57
+    ],
+    "kind": "hinge",
+    "cupAxis": "y",
+    "frame": "angled",
+    "hole": "cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange"
+  },
+  "ports": [],
+  "note": "угловая петля (клиновая чашка INSERTA, 79B — угловые и для узких профилей по выписке каталога): плоскость двери не перпендикулярна Y, а в записи поворота двери (hwDoorMotion) плоскость двери задана числом doorY; петля цела, без кинематики, в программе не ставится; положение чашки измерено неоднозначно и в запись не вносится"
+}

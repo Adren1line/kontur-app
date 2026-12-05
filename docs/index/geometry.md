@@ -114,7 +114,7 @@ Parametric linear parts from manufacturer models («профиль-сечени�
 | `profileInfo` | 32 | э | Database record of a profile or fitting model (article, name, section size, inertia …) or null (plumbing 2) |
 | `profileReady` | 36 | э | True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started) (building 2, plumbing 2) |
 | `profileProps` | 44 | э | Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and along v, an equivalen… (building 1) |
-| `profileExtrude` | 66 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (building 2, plumbing 2) |
+| `profileExtrude` | 66 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (building 2, plumbing 2, furniture 1) |
 | `angleSeat` | 130 | — | Seat of the connecting angle in the model's own axes, from the ports of the model: { c: [x, y, z] } — the point where the face of the profi… |
 | `profileAngle` | 142 | э | Puts the connecting angle into a joint: P — the point where the face of the profile A meets the face of the profile B, ey — the unit vector… (plumbing 2, building 1) |
 | `modelPlace` | 157 | э | Puts a whole model (all its parts) of the library into a mesh builder: map(x, y, z) places a point of the model (axes of the model after it… (building 1) |

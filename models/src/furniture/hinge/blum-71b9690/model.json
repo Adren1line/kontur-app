@@ -1,0 +1,217 @@
+{
+  "id": "blum-71b9690",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "CLIP top BLUMOTION",
+  "art": "71B9690",
+  "name": "Петля CLIP top BLUMOTION, модель из каталога владельца",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 71B9690 петля",
+      "col": "#cfd3d8"
+    },
+    "Material-4": {
+      "tag": "Blum 71B9690 петля",
+      "col": "#cfd3d8"
+    },
+    "Material-2": {
+      "tag": "Blum 71B9690 петля",
+      "col": "#cfd3d8"
+    },
+    "Material-3": {
+      "tag": "Blum 71B9690 петля",
+      "col": "#cfd3d8"
+    }
+  },
+  "parts": [
+    {
+      "id": "cup",
+      "tag": "Blum 71B9690 петля",
+      "select": {
+        "mat": "Material-4",
+        "comp": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "cup",
+      "tag": "Blum 71B9690 петля",
+      "select": {
+        "mat": "Material-1",
+        "comp": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "cup",
+      "tag": "Blum 71B9690 петля",
+      "select": {
+        "mat": "Material-2",
+        "comp": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "arm",
+      "tag": "Blum 71B9690 петля",
+      "select": {
+        "mat": "Material-4",
+        "comp": [
+          0,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "arm",
+      "tag": "Blum 71B9690 петля",
+      "select": {
+        "mat": "Material-3",
+        "comp": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "linkA",
+      "tag": "Blum 71B9690 петля",
+      "select": {
+        "mat": "Material-4",
+        "comp": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "linkB",
+      "tag": "Blum 71B9690 петля",
+      "select": {
+        "mat": "Material-3",
+        "comp": [
+          1
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      42.5,
+      80.8,
+      57
+    ],
+    "kind": "hinge",
+    "cupAxis": "y",
+    "cupX": -15.9,
+    "cupD": 33.6,
+    "doorY": -38.5,
+    "cupDepth": 12.8,
+    "frame": "plate",
+    "cupIn": 15.9,
+    "hole": "cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange",
+    "kin": {
+      "type": "4bar",
+      "axis": "z",
+      "pins": [
+        {
+          "id": "armA",
+          "link": "A",
+          "on": "arm",
+          "p": [
+            -26.5,
+            -42.33
+          ],
+          "r": 3.5,
+          "z": [
+            -6,
+            6
+          ]
+        },
+        {
+          "id": "cupA",
+          "link": "A",
+          "on": "cup",
+          "p": [
+            -8.95,
+            -47.43
+          ],
+          "r": 2.82,
+          "z": [
+            -6,
+            6
+          ]
+        },
+        {
+          "id": "armB",
+          "link": "B",
+          "on": "arm",
+          "p": [
+            -12.28,
+            -38.66
+          ],
+          "r": 3.37,
+          "z": [
+            -6,
+            6
+          ]
+        },
+        {
+          "id": "cupB",
+          "link": "B",
+          "on": "cup",
+          "p": [
+            -1.82,
+            -42.5
+          ],
+          "r": 2.9,
+          "z": [
+            -6,
+            6
+          ]
+        }
+      ],
+      "len": {
+        "A": 18.28,
+        "B": 11.14
+      },
+      "door": [
+        "cup"
+      ],
+      "panel": [
+        "arm"
+      ],
+      "links": {
+        "A": "linkA",
+        "B": "linkB"
+      },
+      "note": "оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла по звеньям не определяется (четырёхзвенник по этим размерам проходит до 180°, упоров в модели нет) — угол в meta.angle из каталога; BLUMOTION (демпфер и его детали внутри чашки) едет с дверью — часть cup: Material-1#0, Material-1#1, Material-2#0, Material-2#1, Material-2#2; винты и диски на плече — часть arm"
+    },
+    "overlay": "полунакладная",
+    "overlaySrc": "по положению чашки cupIn (< 12 накладная, 12…20 полунакладная, > 20 вкладная); у петель 71B ряд …5/…6/…7 каталога (стр. 76, 100, 118) даёт то же",
+    "fix": "inserta",
+    "fixSrc": "каталог: …50 на саморезы, …80 под пресс, …90 INSERTA (стр. 76, 78, 118)",
+    "spring": true,
+    "blumotion": true,
+    "angle": 95,
+    "angleSrc": "каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется",
+    "src": "https://publications.blum.com/2024/catalogue/ru/76/"
+  },
+  "ports": []
+}

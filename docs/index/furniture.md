@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/furniture/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/furniture/cabinets.js (708 строк)
+### src/blocks/furniture/cabinets.js (713 строк)
 
 Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 
@@ -19,13 +19,13 @@ Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 | `cabHingeX` | 233 | — | x of the inner face of the panel on the hinge side of a door: the outer wall (t) or the divider between the sections (centre at the gap, th… |
 | `cabHardware` | 238 | в |  |
 | `cabBuild` | 269 | — |  |
-| `cabPoly` | 353 | — |  |
-| `cabPanelForm` | 362 | — |  |
-| `cabOwnForm` | 431 | — |  |
-| `XT.cab` | 463 | — |  |
-| `mkCab` | 613 | — |  |
-| `defineTools: cab` | 691 | — | Шкаф или стеллаж: точка у стены |
-| `migrate.step(order 60)` | 700 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
+| `cabPoly` | 358 | — |  |
+| `cabPanelForm` | 367 | — |  |
+| `cabOwnForm` | 436 | — |  |
+| `XT.cab` | 468 | — |  |
+| `mkCab` | 618 | — |  |
+| `defineTools: cab` | 696 | — | Шкаф или стеллаж: точка у стены |
+| `migrate.step(order 60)` | 705 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
 
 ### src/blocks/furniture/casework-ui.js (1008 строк)
 
@@ -49,62 +49,63 @@ Constructor of the case furniture generator: product templates, sizes and gaps, 
 | `cwGeneral` | 857 | в | General view (A3): fronts of every wall with opening marks and dimensions |
 | `cwGeneralInside` | 932 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
 
-### src/blocks/furniture/casework.js (2232 строк)
+### src/blocks/furniture/casework.js (2271 строк)
 
 Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CW_PR` | 44 | в |  |
-| `CW_FT` | 59 | в | Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m² |
-| `CW_MILL` | 102 | в |  |
-| `CW_GLASS` | 110 | в |  |
-| `CW_HD` | 119 | в | Handles: projection from the front (mm) matters for the opening next to a wall |
-| `CW_HCOL` | 129 | в |  |
-| `CW_HINGE` | 135 | в |  |
-| `CW_SL` | 140 | в |  |
-| `CW_SLF` | 144 | в |  |
-| `CW_ZK` | 150 | в |  |
-| `CW_SP` | 162 | в | Interior presets of a section, zones from the bottom up (h 0 — takes the rest) |
-| `cwDefaults` | 221 | в |  |
-| `cwFT` | 265 | — |  |
-| `cwRuns` | 268 | — |  |
-| `cwXF` | 278 | в |  |
-| `cwGeom` | 288 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
-| `cwSpacers` | 385 | — | Spacers next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), behind sliding d… |
-| `cwItems` | 408 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
-| `cwZones` | 455 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
-| `cwLeaves` | 483 | в |  |
-| `cwHingedFronts` | 487 | — |  |
-| `cwCoupe` | 546 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
-| `cwCoupeJoints` | 579 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
-| `cwRound` | 586 | — |  |
-| `cwUnits` | 591 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
-| `cwHingeName` | 881 | — |  |
-| `cwOverlay` | 890 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
-| `cwHingePick` | 895 | — | Hinge and plate model of a hinged door (by the overlay), or null |
-| `cwHinges` | 899 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
-| `cwFrontKg` | 902 | — |  |
-| `cwHardware` | 905 | в |  |
-| `cwMass` | 1046 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
-| `cwChecks` | 1068 | в |  |
-| `cwLiftGap` | 1226 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
-| `cwApply` | 1234 | в | Applies a product template: settings and sections with interiors for every run |
-| `cwShade` | 1324 | — |  |
-| `cwFrontMesh` | 1330 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
-| `cwHandleMesh` | 1448 | — |  |
-| `cwMeshes` | 1576 | в | Meshes of the whole product in world coordinates |
-| `cwFoot` | 1806 | — |  |
-| `cwDraw` | 1813 | — |  |
-| `cwPanelForm` | 1904 | — |  |
-| `XT.casework` | 1961 | — |  |
-| `cwRaySeg` | 2081 | — |  |
-| `cwRay` | 2090 | — |  |
-| `cwNiche` | 2103 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
-| `cwWallAt` | 2131 | — |  |
-| `cwCreate` | 2135 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
-| `mkCasework` | 2146 | — |  |
-| `defineTools: casework` | 2226 | — | Корпусная мебель по стенам (генератор) |
+| `CW_PR` | 47 | в |  |
+| `CW_FT` | 62 | в | Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m² |
+| `CW_MILL` | 105 | в |  |
+| `CW_GLASS` | 113 | в |  |
+| `CW_HD` | 122 | в | Handles: projection from the front (mm) matters for the opening next to a wall |
+| `CW_HCOL` | 132 | в |  |
+| `CW_HINGE` | 138 | в |  |
+| `CW_SL` | 143 | в |  |
+| `CW_SLF` | 147 | в |  |
+| `CW_ZK` | 153 | в |  |
+| `CW_SP` | 165 | в | Interior presets of a section, zones from the bottom up (h 0 — takes the rest) |
+| `cwDefaults` | 224 | в |  |
+| `cwFT` | 268 | — |  |
+| `cwRuns` | 271 | — |  |
+| `cwXF` | 281 | в |  |
+| `cwGeom` | 291 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
+| `cwSpacers` | 388 | — | Spacers next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), behind sliding d… |
+| `cwItems` | 411 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
+| `cwZones` | 458 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
+| `cwLeaves` | 486 | в |  |
+| `cwHingedFronts` | 490 | — |  |
+| `cwCoupe` | 549 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
+| `cwCoupeJoints` | 582 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
+| `cwRound` | 589 | — |  |
+| `cwUnits` | 594 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
+| `cwHingeName` | 888 | — |  |
+| `cwOverlay` | 897 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
+| `cwHingePick` | 902 | — | Hinge and plate model of a hinged door (by the overlay), or null |
+| `cwHingeBlocks` | 909 | — | Heights beside the hinge plates of a door that are taken (hwHingeBlocks): the parts of the section behind the door (shelves, bottom, top, d… |
+| `cwHinges` | 927 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
+| `cwFrontKg` | 930 | — |  |
+| `cwHardware` | 933 | в |  |
+| `cwMass` | 1074 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
+| `cwChecks` | 1096 | в |  |
+| `cwLiftGap` | 1265 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
+| `cwApply` | 1273 | в | Applies a product template: settings and sections with interiors for every run |
+| `cwShade` | 1363 | — |  |
+| `cwFrontMesh` | 1369 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
+| `cwHandleMesh` | 1487 | — |  |
+| `cwMeshes` | 1615 | в | Meshes of the whole product in world coordinates |
+| `cwFoot` | 1845 | — |  |
+| `cwDraw` | 1852 | — |  |
+| `cwPanelForm` | 1943 | — |  |
+| `XT.casework` | 2000 | — |  |
+| `cwRaySeg` | 2120 | — |  |
+| `cwRay` | 2129 | — |  |
+| `cwNiche` | 2142 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
+| `cwWallAt` | 2170 | — |  |
+| `cwCreate` | 2174 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
+| `mkCasework` | 2185 | — |  |
+| `defineTools: casework` | 2265 | — | Корпусная мебель по стенам (генератор) |
 
 ### src/blocks/furniture/checks-furniture.js (26 строк)
 
@@ -115,26 +116,26 @@ Checks of the furniture block (docs/validation.js runs them): the checklists of 
 | `checkRule('tv')` | 11 | — | порядок 89 |
 | `checkRule('kitchen')` | 19 | — | порядок 90 |
 
-### src/blocks/furniture/drilling.js (368 строк)
+### src/blocks/furniture/drilling.js (374 строк)
 
 Drilling (присадка) of case furniture from the geometry of its parts
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `DR_JOIN` | 18 | в | Connection systems of the carcass |
-| `DR_K` | 23 | э | Kinds of holes: label and colour on the drawings (io 1) |
-| `R1` | 36 | — |  |
-| `pGeo` | 39 | — | Box of a part as lo / hi arrays, thickness axis, length and width axes |
-| `toPart` | 54 | — | Place of a 3D point on a part: x along L, y along W (from the box corner) |
-| `drSpots` | 58 | — | Spots of connectors along a joint of length L: 50 mm from the ends, ≤ 250 mm apart |
-| `isFront` | 66 | — |  |
-| `isInnerFront` | 68 | — |  |
-| `isLooseShelf` | 69 | — |  |
-| `isCarcass` | 71 | — | Parts that take connectors in the carcass |
-| `drillUnit` | 83 | в | Drilling of one unit |
-| `drSig` | 318 | в | Signature of the drilling of a part (identical parts share a position only with identical holes) |
-| `drHardware` | 325 | э | Hardware rows from the drilling counts: [name, qty, unit] |
-| `drCSV` | 344 | в | The drilling of all parts as CSV (one line per hole) for the machine operator |
+| `DR_JOIN` | 19 | в | Connection systems of the carcass |
+| `DR_K` | 24 | э | Kinds of holes: label and colour on the drawings (io 1) |
+| `R1` | 37 | — |  |
+| `pGeo` | 40 | — | Box of a part as lo / hi arrays, thickness axis, length and width axes |
+| `toPart` | 55 | — | Place of a 3D point on a part: x along L, y along W (from the box corner) |
+| `drSpots` | 59 | — | Spots of connectors along a joint of length L: 50 mm from the ends, ≤ 250 mm apart |
+| `isFront` | 67 | — |  |
+| `isInnerFront` | 69 | — |  |
+| `isLooseShelf` | 70 | — |  |
+| `isCarcass` | 72 | — | Parts that take connectors in the carcass |
+| `drillUnit` | 84 | в | Drilling of one unit |
+| `drSig` | 324 | в | Signature of the drilling of a part (identical parts share a position only with identical holes) |
+| `drHardware` | 331 | э | Hardware rows from the drilling counts: [name, qty, unit] |
+| `drCSV` | 350 | в | The drilling of all parts as CSV (one line per hole) for the machine operator |
 
 ### src/blocks/furniture/furniture-drawings.js (1531 строк)
 
@@ -182,6 +183,32 @@ Drawing set (A3) for case furniture and the kitchen: general view, part drawings
 | `fdSave` | 1453 | — |  |
 | `fdCadMenu` | 1470 | — | Small menu of the CAD exports of the furniture item |
 | `fdPrint` | 1509 | — |  |
+
+### src/blocks/furniture/hw-models.js (343 строк)
+
+Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) in the 3D of furniture: hinges with their mounting plates, the TANDEMBOX antaro…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `hwHingeUse` | 24 | э | Limits the choice of hwHingePick to the hinges with the given articles (any fixing, any series), nearest cup position wins; an empty list o… (shell 1) |
+| `hwHingePick` | 32 | в | The hinge and the plate for a door whose edge overhangs the inner face of the panel by ov mm (negative — inset): records or null |
+| `hwHingeAvoid` | 49 | э | Switch of the avoidance of shelves by the hinges (hwHingePlace): false brings back the usual places — for the developer and the «before» pi… (shell 1) |
+| `hwPlateBox` | 55 | — | Size of the mounting plate that sits on the side panel under a hinge: [along Y, along Z], mm (the default plate record, else 173H7100) |
+| `hwHingePlace` | 72 | в | The places of the hinges along a door of height L for n hinges: the rule of drilling.js (70 / 100 mm from the ends, evenly between), then a… |
+| `hwHingeZs` | 103 | в | Heights of the hinges along a door of height L for n hinges (hwHingePlace): 70 / 100 mm from the ends, moved off the shelves by `blocks` |
+| `hwHingeBlocks` | 120 | в | The parts that can stand on the place of a hinge plate, as heights from the bottom of the door for hwHingePlace: the horizontal panels (she… |
+| `kinPin` | 147 | — | Pin [x, y] of the hinge kinematics by id (armA, armB, cupA, cupB), in the frame of the card |
+| `kinSetup` | 152 | — | Constants of the four-bar of a hinge record (link lengths of the closed pose, the branch of the closed pose); cached per record |
+| `hwKinT` | 167 | — | Translation t of the cup for the cup turned by phi (rad) so that both links keep their lengths; sg picks one of the two solutions; null if… |
+| `hwHingePose` | 191 | — | Pose of a CLIP hinge with the door opened by `ang` rad (the frame of the card: X = 0 the side panel, Y from the door into the carcass): the… |
+| `hwDoorMotion` | 217 | в | The motion of a door opened by `ang` rad as the hinge makes it: a function (x, y, z) → [x, y, z] in the frame of the carcass (the same argu… |
+| `hwCupPockets` | 235 | в | The round pockets of the cups in the back of the door for MB.pockets: centre (x, z), radius cupD / 2, depth cupDepth, in the plane y = yD o… |
+| `hwPutHinges` | 253 | в | Puts the hinges of one door into `mbH` (rides with the door: the cup) and `mbP` (stays on the panel: the plate, the arm, the links, which t… |
+| `hwDrawerPick` | 286 | — | The TANDEMBOX antaro record of the nearest length NL (the models are 270 … 500), or null |
+| `hwPutDrawer` | 298 | в | Puts a drawer box into `mb`: the front end at y0 (the inner face of the drawer front), the box goes to −y, the middle is at xc, the outer w… |
+| `hwReady` | 313 | в | Key for the 3D cache of the furniture: how many Blum models are loaded (the 3D is rebuilt when a file arrives) |
+| `hwDrawerModel` | 320 | в | The drawer record for NL when its file is loaded, otherwise null (the caller keeps the old graphics until then) |
+| `hwRodPut` | 331 | в | The clothes rod from the model (tools/gen-closet.js, ClosetMaid): the tube is the extruded section of the profile model, a flange on each s… |
 
 ### src/blocks/furniture/kitchen-3d.js (92 строк)
 

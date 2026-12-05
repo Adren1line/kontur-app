@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.150 — петли не попадают на полки, штанга ClosetMaid, Blum CLIP top BLUMOTION
+
+`furniture/hw-models.js`: `hwHingePlace`, `hwHingeBlocks` (общее правило для 3D, присадки `drilling.js` и проверок `cwChecks`), `hwRodPut`; `tools/gen-closet.js` (штанга — `profile`, держатель — модель с гнездом `seat`); `tools/gen-blum.js --import-add`, `splitHingeMat`; выбор петли ограничен серией петли по умолчанию.
+
 ## v59.149 — УЗО 2P и счётчик на 6 модулей из моделей владельца
 
 Записи `merlin-gerin-rcd-2p`, `merlin-gerin-meter-6m` (`models/src/electrical/din/`); вид `meter6` в `MODL` (`electrical/panel.js`), обозначение и схема — `routing/panel-designations.js`, `views/schemes.js`; процедурная графика УЗО 2P удалена из `din-modules.js` (осталась у `uzo4`).

@@ -13,6 +13,7 @@
  * The same holes give the drawings (part cells, drilling maps), the CSV for the machine and the hardware counts.
  */
 import { hingesFor } from './cabinets.js';
+import { hwHingeBlocks, hwHingeZs } from './hw-models.js';
 
 /** Connection systems of the carcass. */
 export var DR_JOIN = {
@@ -239,9 +240,14 @@ export function drillUnit(U, opts = {}) {
     const yIn = g.lo[1];
     if (door && (f.hinge === 'L' || f.hinge === 'R') && f.L > 150) {
       const n = hingesFor(f.L, f.W, f.kgm2 || (f.mat === 'ldsp' ? 11.5 : 13));
-      const e0 = f.L < 400 ? 70 : 100;
-      const zs = [];
-      for (let i = 0; i < n; i++) zs.push(n === 1 ? f.L / 2 : e0 + ((f.L - 2 * e0) * i) / (n - 1));
+      // the places of the hinges: the usual ones, moved off the shelves, bottoms, drawers and rods beside the plates (hwHingeZs: the same as in 3D)
+      const vMid = vertAt(f.hinge === 'L' ? g.lo[0] + 20 : g.hi[0] - 20, f.hinge, g.lo[2] + f.L / 2, g.lo[1]);
+      const gvM = vMid && G.get(vMid);
+      const zs = hwHingeZs(
+        f.L,
+        n,
+        gvM ? hwHingeBlocks(parts, U.blocks, f.hinge, f.hinge === 'L' ? gvM.hi[0] : gvM.lo[0], yIn, g.lo[2]) : null
+      );
       const xE = f.hinge === 'L' ? g.lo[0] : g.hi[0],
         sg = f.hinge === 'L' ? 1 : -1;
       for (const zz of zs) {

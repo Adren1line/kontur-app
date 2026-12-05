@@ -20,6 +20,7 @@ export {
   svgR,
   svgT
 } from './furniture-drawings.js';
+export { hwHingeAvoid, hwHingeUse } from './hw-models.js';
 export {
   KD,
   kitAutofill,

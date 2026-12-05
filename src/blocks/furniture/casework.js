@@ -31,11 +31,14 @@ import {
   hwCupPockets,
   hwDoorMotion,
   hwDrawerModel,
+  hwHingeBlocks,
   hwHingePick,
+  hwHingePlace,
   hwHingeZs,
   hwPutDrawer,
   hwPutHinges,
-  hwReady
+  hwReady,
+  hwRodPut
 } from './hw-models.js';
 import { kitNormal } from './kitchen.js';
 import { partCol, partsToCut } from './parts-editor.js';
@@ -789,7 +792,11 @@ export function cwUnits(e, G = cwGeom(e)) {
       parts,
       no: S_.gi,
       sec: s.id,
-      S_
+      S_,
+      // boxes that are not parts but stand beside the plates of the hinges (the flanges of the rods), local to the section cell: drillUnit moves the hinges off them
+      blocks: G.items
+        .filter(i => i.kind === 'rod' && i.S_ === S_)
+        .map(i => [i.x0 - S_.b0, G.Dc / 2 - 25.4, i.z - 25.4, i.x1 - S_.b0, G.Dc / 2 + 25.4, i.z + 25.4])
     });
   }
   // fillers, the top strip and the sliding doors — a unit per run
@@ -894,6 +901,27 @@ function cwOverlay(f) {
 /** Hinge and plate model of a hinged door (by the overlay), or null. */
 function cwHingePick(f) {
   return f.hinge === 'L' || f.hinge === 'R' ? hwHingePick(cwOverlay(f)) : null;
+}
+/**
+ * Heights beside the hinge plates of a door that are taken (hwHingeBlocks): the parts of the section behind the door (shelves, bottom, top, drawer boxes)
+ * and its rods, in the frame of the run. `U` — the units of cwUnits.
+ */
+function cwHingeBlocks(f, G, U) {
+  const S_ = f.sec,
+    u = (U || []).find(q => !q.extra && q.S_ === S_);
+  if (!u) return [];
+  const ox = S_.b0,
+    oy = G.yB;
+  const parts = u.parts.map(p => ({
+    name: p.name,
+    grp: p.grp,
+    box: p.box && [ox + p.box[0], oy + p.box[1], p.box[2], ox + p.box[3], oy + p.box[4], p.box[5]]
+  }));
+  const yr = G.yB + G.Dc / 2;
+  const rods = G.items
+    .filter(i => i.kind === 'rod' && i.S_ === S_)
+    .map(i => [i.x0, yr - 25.4, i.z - 25.4, i.x1, yr + 25.4, i.z + 25.4]);
+  return hwHingeBlocks(parts, rods, f.hinge, f.hinge === 'L' ? S_.ix0 : S_.ix1, G.yF, f.z0);
 }
 /** Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg). */
 function cwHinges(f) {
@@ -1068,6 +1096,8 @@ export function cwMass(e, U = cwUnits(e)) {
 export function cwChecks(e, G = cwGeom(e)) {
   const c = e.cfg,
     out = [];
+  let U_ = null;
+  const units = () => U_ || (U_ = cwUnits(e, G));
   const W = (l, m) => out.push([l, m]);
   for (const o of G.over)
     W('bad', `Стена ${o.r.i + 1}: секции не помещаются на ${Math.round(o.d)} мм — уменьшите ширины или число секций.`);
@@ -1147,6 +1177,15 @@ export function cwChecks(e, G = cwGeom(e)) {
           'warn',
           `С${S_.gi}: стекло без рамы высотой ${Math.round(h)} мм — 3+ петли и стекло 8 мм, лучше алюминиевая рамка.`
         );
+      if (f.kind === 'door' && !f.ft.bare && !f.ft.alu && (f.hinge === 'L' || f.hinge === 'R')) {
+        // a hinge plate that has no free place beside the shelves: the hinge stays on the usual place (the shelves of the user are not moved)
+        const pl = hwHingePlace(h, cwHinges(f), cwHingeBlocks(f, G, units()));
+        for (const q of pl.clash)
+          W(
+            'warn',
+            `С${S_.gi}: Петля попадает на полку «${q.block.name}» (высота ${Math.round(f.z0 + q.z)} мм от пола) — рядом нет свободного места для планки, сдвиньте полку или разделите дверь.`
+          );
+      }
       const kg = cwFrontKg(f);
       if (kg > 22)
         W(
@@ -1635,7 +1674,7 @@ export function cwMeshes(e) {
     const R = it.S_.R,
       mb = mbOf(R);
     const y = G.yB;
-    if (it.kind === 'rod') {
+    if (it.kind === 'rod' && !hwRodPut(mb, it.x0, it.x1, y + G.Dc / 2, it.z)) {
       mb.tag('Штанги');
       mb.smooth(true);
       mb.tube([it.x0 + 2, y + G.Dc / 2, it.z], [it.x1 - 2, y + G.Dc / 2, it.z], 12, '#c7ccd2', 16);
@@ -1750,7 +1789,7 @@ export function cwMeshes(e) {
     // the hinges of a door with a model: the door moves as the cup of the hinge does, the cups sit in round pockets of the door
     const hp = f.kind === 'door' && !f.ft.bare && !f.ft.alu ? cwHingePick(f) : null;
     const hxi = f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1;
-    const hzs = hp ? hwHingeZs(f.z1 - f.z0, cwHinges(f)) : null;
+    const hzs = hp ? hwHingeZs(f.z1 - f.z0, cwHinges(f), cwHingeBlocks(f, G, U)) : null;
     const opened = c.showOpen ? ang : 0;
     if (c.showOpen && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
       if (f.kind === 'door') {

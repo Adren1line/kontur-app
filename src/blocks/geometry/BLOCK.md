@@ -87,7 +87,7 @@
 | `angleId` | `src/core/profile.js` | plumbing (3), building (1) |
 | `modelPlace` | `src/core/profile.js` | building (1) |
 | `profileAngle` | `src/core/profile.js` | plumbing (2), building (1) |
-| `profileExtrude` | `src/core/profile.js` | building (2), plumbing (2) |
+| `profileExtrude` | `src/core/profile.js` | building (2), plumbing (2), furniture (1) |
 | `profileId` | `src/core/profile.js` | plumbing (3), building (1) |
 | `profileInfo` | `src/core/profile.js` | plumbing (2) |
 | `profileProps` | `src/core/profile.js` | building (1) |

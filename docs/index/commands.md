@@ -52,7 +52,7 @@
 | `КООРДИНАТЫ` | id, координаты, коорд | idpt |  | — | `mkId` | src/blocks/drafting/inquiry-commands.js:90 | drafting | src/blocks/drafting/inquiry-commands.js:118 |
 | `КОПИРОВАТЬ` | co, cp, copy, ко, копировать | copy | Копировать | — | `mkMove()` | src/blocks/commands/commands.js:319 | commands | src/blocks/commands/commands.js:1677 |
 | `КОПСВ` | ma, matchprop, копсв, копироватьсв | matchprop | Копировать свойства | Черчение → Изменение → «По образцу» | `mkMatchProp` | src/blocks/drafting/modify-commands.js:481 | drafting | src/blocks/drafting/modify-commands.js:543 |
-| `КОРПУСНАЯ МЕБЕЛЬ` | cab, шкаф, корпус | cab | Шкаф или стеллаж: точка у стены | Интерьер → Мебель → «Шкаф» | `mkCab` | src/blocks/furniture/cabinets.js:613 | furniture | src/blocks/furniture/cabinets.js:692 |
+| `КОРПУСНАЯ МЕБЕЛЬ` | cab, шкаф, корпус | cab | Шкаф или стеллаж: точка у стены | Интерьер → Мебель → «Шкаф» | `mkCab` | src/blocks/furniture/cabinets.js:618 | furniture | src/blocks/furniture/cabinets.js:697 |
 | `КРУГ` | c, circle, кр, круг | circle | Круг | Черчение → Рисование → «Круг» | `mkCircle` | src/blocks/commands/commands.js:176 | commands | src/blocks/commands/commands.js:1672 |
 | `КРЫША` | roof, крыша, кровля | roof | Крыша (визуальная): двускатная, вальмовая, односкатная, плоская — по стенам этажа или по точкам | Архитектура → Этажи и плиты → «Крыша» | `mkRoof` | src/blocks/building/slabs/roof.js:294 | building | src/blocks/building/slabs/roof.js:374 |
 | `КУХНЯ` | kitchen, кухня | kitchen | Кухня (конструктор модулей) | Интерьер → Мебель → «Кухня» | `mkKitchen` | src/blocks/furniture/kitchen.js:1734 | furniture | src/blocks/furniture/kitchen.js:2297 |
@@ -62,7 +62,7 @@
 | `ЛЮК` | hatchr, люк, ревизия, rh | rhatch | Ревизионный люк | Конструкции → ГКЛ и тела → «Люк» | `mkRHatch` | src/blocks/building/structure/revision-hatches.js:716 | building | src/blocks/building/structure/revision-hatches.js:882 |
 | `МАССИВ` | array, мас, массив | array | Массив: прямоугольный, круговой, по траектории | Черчение → Изменение → «Массив» | `mkArray()` | src/blocks/drafting/modify.js:432 | drafting | src/blocks/drafting/modify.js:1182 |
 | `МАСШТАБ` | sc, scale, масш, масштаб | scale | Масштаб | Черчение → Изменение → «Масштаб» | `mkScale` | src/blocks/drafting/modify-commands.js:167 | drafting | src/blocks/drafting/modify-commands.js:525 |
-| `МЕБЕЛЬ` | casework, мебель, шкафкупе, гардероб | casework | Корпусная мебель по стенам (генератор) | Интерьер → Мебель → «Мебель по стенам» | `mkCasework` | src/blocks/furniture/casework.js:2146 | furniture | src/blocks/furniture/casework.js:2227 |
+| `МЕБЕЛЬ` | casework, мебель, шкафкупе, гардероб | casework | Корпусная мебель по стенам (генератор) | Интерьер → Мебель → «Мебель по стенам» | `mkCasework` | src/blocks/furniture/casework.js:2185 | furniture | src/blocks/furniture/casework.js:2266 |
 | `МН-УГОЛ` | pol, polygon, мн, мнугол, многоугольник | polygon | Многоугольник | — | `mkPolygon` | src/blocks/drafting/draw-commands.js:22 | drafting | src/blocks/drafting/draw-commands.js:540 |
 | `МОДУЛЬ ТРЕКА` | tmod, модуль, трекмодуль | tmod | Модуль трека | Электрика → Свет → «Модуль» | `mkTMod` | src/blocks/electrical/tracks.js:779 | electrical | src/blocks/electrical/tracks.js:942 |
 | `МОЛДИНГ` | molding, молдинг, молдинги, рамки, буазери | molding | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке | Интерьер → Отделка → «Молдинги» | `mkMolding` | src/blocks/finishes/moldings.js:860 | finishes | src/blocks/finishes/moldings.js:934 |

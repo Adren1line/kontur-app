@@ -25,7 +25,7 @@
     const D = a => (a * Math.PI) / 180;
     const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
     // --- 1. records: seven CLIP hinges with the plate, all split the same way
-    const clip = libModelsOf('furniture', 'hinge').filter(m => m.meta.frame === 'plate');
+    const clip = libModelsOf('furniture', 'hinge').filter(m => m.meta.frame === 'plate' && m.series === 'CLIP');
     ok(clip.length === 7, 'seven CLIP hinges with a plate: ' + clip.length);
     const pin = (r, id) => r.meta.kin.pins.find(p => p.id === id);
     for (const r of clip) {

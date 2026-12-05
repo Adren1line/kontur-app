@@ -5,6 +5,7 @@
 // Usage:
 //   node tools/gen-blum.js --import <папка «Blum OBJ»>   copy the sources (model.obj.gz, model.mtl) once; TandemBox (6 boxes) and
 //                                                         the hanger pair are split into separate items
+//   node tools/gen-blum.js --import-add <папка>          add a later pack (new folders only, series.json merged, nothing replaced)
 //   node tools/gen-blum.js [--check]                      write model.json of every folder (--check: only compare)
 // Frames (docs/MODELS.md, card «Фурнитура Blum»):
 //   hinge CLIP / plate: one common frame — X = 0 is the plane of the side panel (the panel lies at X >= 0, the interior is −X),
@@ -126,6 +127,48 @@ function classify(rel) {
   if (dir === 'Compact') return { type: 'hinge', series: 'COMPACT' };
   if (/^769R|^Tandem\+563|760H2700M/.test(base)) return { type: 'runner', series: '' };
   return null;
+}
+/**
+ * Classification of the files of the later packs (`--import-add`): { type, series } or { skip: reason } for a file that is not
+ * connected. Plates of the «Mounting Plates» pack, CLIP top BLUMOTION hinges (71B / 73B / 79B), shims 171A (angled underlays of the
+ * plate), caps 70.xxxx / 90M. TIP-ON (956A) and the unnamed clips 70T are not connected: the program has no type for them.
+ */
+function classifyAdd(base) {
+  if (/^(173|174|175|177)[HLE]/.test(base)) return { type: 'plate', series: 'Ответные планки' };
+  if (/^171A5/.test(base)) return { type: 'plate', series: 'Угловые подкладки' };
+  if (/^7[0-9]B\d|^79B\d/.test(base)) return { type: 'hinge', series: 'CLIP top BLUMOTION' };
+  if (/^70\.\d/.test(base) || /^90M2/.test(base)) return { type: 'cap', series: 'CLIP' };
+  if (/^956A1/.test(base)) return { skip: 'TIP-ON (толкатель / адаптерная пластина): в программе нет типа изделия TIP-ON, 3D не рисуется — в спецификации только строка' };
+  if (/^70T7553/.test(base)) return { skip: 'скоба-фиксатор неопознанного назначения (артикул 70T7553 в выписке каталога не найден); размеры и форма не соответствуют заглушкам' };
+  return null;
+}
+/**
+ * Adds a later pack to the library without touching what is there: new folders only, `series.json` is merged. A file whose folder
+ * already exists is reported and not replaced. Not connected files are printed with the reason.
+ */
+function importAdd(dir) {
+  const sp = path.join(OUT, 'series.json');
+  const S = JSON.parse(fs.readFileSync(sp, 'utf8'));
+  for (const rel of listPack(dir)) {
+    const base = path.basename(rel, '.obj');
+    const cl = classifyAdd(base);
+    if (!cl) {
+      console.log('не классифицирован:', rel);
+      continue;
+    }
+    if (cl.skip) {
+      console.log('не подключено', base + ':', cl.skip);
+      continue;
+    }
+    if (fs.existsSync(path.join(OUT, cl.type, 'blum-' + slug(base)))) {
+      console.log('уже есть', base, '(' + cl.type + ') — не заменено');
+      continue;
+    }
+    const txt = fs.readFileSync(path.join(dir, rel), 'utf8').replace(/^mtllib .*$/m, 'mtllib model.mtl');
+    put(cl.type, base, txt, fs.readFileSync(path.join(dir, rel.replace(/\.obj$/, '.mtl')), 'utf8'), base);
+    S[base] = cl.series;
+  }
+  fs.writeFileSync(sp, JSON.stringify(S, null, 1) + '\n');
 }
 /** Files taken out of the library, with the reason (they go into the report, not into the program). */
 const SKIPPED = {
@@ -319,13 +362,13 @@ function circleFit(P) {
  * (3 points → circle, the most points within tol), refitted by least squares; the next circle is looked for outside the
  * points of the previous one and at least `sep` mm away. Returns up to `n` circles [cx, cy, r, inliers].
  */
-function endCircles(P, n, rMin, rMax, tol, sep) {
+function endCircles(P, n, rMin, rMax, tol, sep, minM = 8) {
   const rnd = prng(20241205);
   let rest = P.slice();
   const out = [];
   for (let k = 0; k < n; k++) {
     let best = null;
-    for (let it = 0; it < 6000 && rest.length >= 8; it++) {
+    for (let it = 0; it < 6000 && rest.length >= minM; it++) {
       const q = [0, 0, 0].map(() => rest[Math.floor(rnd() * rest.length)]);
       const c = circleFit(q);
       if (!c || c[2] < rMin || c[2] > rMax || out.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < sep)) continue;
@@ -333,7 +376,7 @@ function endCircles(P, n, rMin, rMax, tol, sep) {
       for (const p of rest) if (Math.abs(Math.hypot(p[0] - c[0], p[1] - c[1]) - c[2]) < tol) m++;
       if (!best || m > best.m) best = { c, m };
     }
-    if (!best || best.m < 8) break;
+    if (!best || best.m < minM) break;
     const inl = rest.filter(p => Math.abs(Math.hypot(p[0] - best.c[0], p[1] - best.c[1]) - best.c[2]) < tol);
     const f = circleFit(inl) || best.c;
     out.push([f[0], f[1], f[2], inl.length]);
@@ -400,11 +443,129 @@ function splitHinge(o, J, meta) {
   return true;
 }
 
+/**
+ * Splits a CLIP top BLUMOTION hinge (several materials, the BLUMOTION damper and the springs inside) into the parts of the four-bar
+ * linkage, like splitHinge does for CLIP 71M, and finds the axes. Connected parts are numbered per material as the baker does. Roles:
+ * the cup is the one tall part (Z > 50 mm); the arm is the long part (Y > 60 mm) and the insert beside it (Y 30…arm); the two
+ * links are the thin parts (Z 6…16 mm, centred on Z = 0, X and Y < 30 mm, two round ends r 2.2…4.2 mm found by circles, the arm end
+ * at the smaller X). Every other small part goes to the part it sits in: inside the Y-range of the cup (the damper, its pistons and
+ * springs sit in the cup and ride with the door) → `cup`, the rest (screws, discs on the arm) → `arm`. Adds J.parts and meta.kin and
+ * returns null, or returns the reason why the hinge stays one piece.
+ * @returns {string|null}
+ */
+function splitHingeMat(o, J, meta) {
+  const C = [];
+  for (const m of mats(o)) {
+    const sub = { V: o.V, F: o.F.filter(f => f.m === m) };
+    bakerComps(sub).forEach((c, i) => {
+      const P = new Map();
+      for (const k of c.fi) for (const j of sub.F[k].ix) P.set(o.V[j][0].toFixed(3) + ',' + o.V[j][1].toFixed(3), [o.V[j][0], o.V[j][1]]);
+      C.push({ ...c, m, i, d: c.hi.map((h, k) => h - c.lo[k]), zc: (c.hi[2] + c.lo[2]) / 2, xy: [...P.values()] });
+    });
+  }
+  const cups = C.filter(c => c.d[2] > 50);
+  if (cups.length !== 1) return 'чашка не выделяется: частей выше 50 мм ' + cups.length + ' (нужна одна)';
+  const cup = cups[0];
+  const rest = C.filter(c => c !== cup);
+  const arms = rest.filter(c => c.d[1] > 60 && Math.abs(c.zc) < 1 && c.d[2] <= 50).sort((a, b) => b.nv - a.nv);
+  if (arms.length < 1) return 'плечо не выделяется: нет связной части длиннее 60 мм по Y';
+  const arm = arms[0];
+  const ins = rest.filter(c => c !== arm && c.d[1] > 30 && c.d[1] < arm.d[1] && c.d[0] < 20 && Math.abs(c.zc) < 1).sort((a, b) => b.nv - a.nv)[0];
+  const cand = rest.filter(c => c !== arm && c !== ins && Math.abs(c.zc) < 1 && c.d[2] >= 6 && c.d[2] <= 16 && c.d[0] >= 5 && c.d[1] >= 5 && c.d[0] <= 30 && c.d[1] <= 30);
+  const links = [];
+  for (const c of cand) {
+    let cs = endCircles(c.xy, 2, 2.2, 4.2, 0.08, 8);
+    // coarse links (40 vertices, ends of 5…8 points): looser tolerance and fewer points, the fit stays a least-squares circle
+    if (cs.length !== 2) cs = endCircles(c.xy, 2, 2.2, 4.2, 0.2, 8, 5);
+    if (cs.length !== 2) cs = endCircles(c.xy, 2, 2.2, 4.2, 0.3, 8, 4);
+    if (cs.length === 2) links.push({ c, cs });
+  }
+  if (!ins) return 'вставка плеча не найдена';
+  if (links.length !== 2) return 'звеньев с двумя круглыми концами найдено ' + links.length + ' (нужно два): структура файла отличается от петель CLIP 71M';
+  links.sort((a, b) => a.c.lo[1] - b.c.lo[1]);
+  const pins = [],
+    zr = [];
+  links.forEach(({ c, cs }, k) => {
+    cs.sort((a, b) => a[0] - b[0]);
+    const nm = 'AB'[k];
+    pins.push({ id: 'arm' + nm, link: nm, on: 'arm', p: [r2(cs[0][0]), r2(cs[0][1])], r: r2(cs[0][2]) });
+    pins.push({ id: 'cup' + nm, link: nm, on: 'cup', p: [r2(cs[1][0]), r2(cs[1][1])], r: r2(cs[1][2]) });
+    zr.push([c.lo[2], c.hi[2]]);
+  });
+  const z = [r2(Math.min(...zr.map(v => v[0]))), r2(Math.max(...zr.map(v => v[1])))];
+  for (const p of pins) p.z = z;
+  // who rides with whom: the pins of the arm lie on the arm, the cup pins on the cup; the other small parts by place
+  const role = new Map([[cup, 'cup'], [arm, 'arm'], [ins, 'arm'], [links[0].c, 'linkA'], [links[1].c, 'linkB']]);
+  const damper = [];
+  for (const c of rest) {
+    if (role.has(c)) continue;
+    const inCup = c.lo[1] >= cup.lo[1] - 1 && c.hi[1] <= cup.hi[1] + 2;
+    role.set(c, inCup ? 'cup' : 'arm');
+    if (inCup) damper.push(c.m + '#' + c.i);
+  }
+  const sel = id => {
+    const by = {};
+    for (const [c, r] of role) if (r === id) (by[c.m] = by[c.m] || []).push(c.i);
+    return Object.entries(by).map(([m, comp]) => ({ id, tag: J.materials[m].tag, select: { mat: m, comp: comp.sort((a, b) => a - b) } }));
+  };
+  J.parts = ['cup', 'arm', 'linkA', 'linkB'].flatMap(sel);
+  const len = n => {
+    const a = pins.find(p => p.id === 'arm' + n),
+      c = pins.find(p => p.id === 'cup' + n);
+    return r2(Math.hypot(a.p[0] - c.p[0], a.p[1] - c.p[1]));
+  };
+  meta.kin = {
+    type: '4bar',
+    axis: 'z',
+    pins,
+    len: { A: len('A'), B: len('B') },
+    door: ['cup'],
+    panel: ['arm'],
+    links: { A: 'linkA', B: 'linkB' },
+    note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла по звеньям не определяется (четырёхзвенник по этим размерам проходит до 180°, упоров в модели нет) — угол в meta.angle из каталога; BLUMOTION (демпфер и его детали внутри чашки) едет с дверью — часть cup: ' + (damper.length ? damper.join(', ') : 'нет') + '; винты и диски на плече — часть arm'
+  };
+  return null;
+}
+
 const HINGE_COL = '#cfd3d8',
   RUN_COL = '#b9bec4';
 
 /** Plate suffix → lift, mm: only what the catalogue of Blum states (p.152 / 154: …00 → 0, …30 → 3). */
 const plateLift = art => (/00$/.test(art) ? 0 : /30[EI]?$/.test(art) ? 3 : null);
+
+/**
+ * Angled shim (171A5xxx, an underlay of a mounting plate, catalogue p. 156): the flat face is the plane X = 0 (normal −X), the other
+ * face is tilted about Z by an angle measured on the normals (±5°); the thickness range is measured on the tilted face. The numbers of
+ * the catalogue (0.8 / 3 / 6 mm) are only noted, they do not follow from the file. Which face lies on the panel is not known.
+ * @returns {object} model.json record
+ */
+function shim(o, J, meta, bb, art) {
+  const X = [],
+    ang = [];
+  for (const f of o.F) {
+    const [a, b, c] = f.ix.slice(0, 3).map(i => o.V[i]);
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+      w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    const L = Math.hypot(...n);
+    if (L < 5 || Math.abs(n[0]) / L < 0.99 || Math.abs(n[1]) / L < 0.05 || n[0] < 0) continue;
+    ang.push(Math.round((Math.atan2(n[1], n[0]) * 180) / Math.PI * 10) / 10);
+    for (const i of f.ix) X.push(o.V[i][0]);
+  }
+  delete meta.backX;
+  meta.kind = 'shim';
+  meta.height = r1(bb.hi[0] - bb.lo[0]);
+  meta.flatX = r1(bb.lo[0]);
+  if (ang.length) meta.wedge = ang.sort((a, b) => a - b)[Math.floor(ang.length / 2)] * -1;
+  if (X.length) meta.thick = [r1(Math.min(...X)), r1(Math.max(...X))];
+  meta.src = SRC_CAT + '156/ (угловые подкладки: 171A5010 0,8 мм +5°, 171A5040 3 мм +5°, 171A5070 6 мм +5°, 171A5500 6 мм −5°; цинк; на плоскость ответных планок 173H71X0 / 175H71X0 / 175H91X0)';
+  delete meta.tipX;
+  delete meta.mount;
+  J.name = 'Угловая подкладка ' + J.art;
+  J.series = 'Угловые подкладки';
+  J.note = 'клин ±5° под ответную планку; в каталоге толщина 0,8 / 3 / 6 мм (стр. 156), по файлу высота ' + meta.height + ' мм, толщина тонкого конца ' + (meta.thick ? meta.thick[0] : '?') + ' — числа не сводятся, артикулы по файлу; какая грань прилегает к боковине и как подкладка стыкуется с планкой, по геометрии не определено — в программе не ставится';
+  return J;
+}
 
 /** Builds model.json of one folder. */
 function build(F) {
@@ -454,11 +615,34 @@ function build(F) {
       meta.doorY = py[0].v;
       meta.cupDepth = r1(py[0].v - y0);
     }
-    if (J.series === 'CLIP') {
+    if (J.series === 'CLIP' || J.series === 'CLIP top BLUMOTION') {
       meta.frame = 'plate';
       meta.cupIn = r1(-meta.cupX);
       meta.hole = 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange';
-      if (!splitHinge(o, J, meta)) J.note = 'шарнир не разделён на части: структура файла не как у петель CLIP (пять связных частей)';
+      if (J.series === 'CLIP') {
+        if (!splitHinge(o, J, meta)) J.note = 'шарнир не разделён на части: структура файла не как у петель CLIP (пять связных частей)';
+      } else if (/^79B/.test(art0)) {
+        // angled cups (wedge cup of the corner hinges): the door plane is not normal to Y, the cup measures above are not the ones of a straight cup
+        for (const k of ['cupX', 'cupD', 'doorY', 'cupDepth', 'cupIn']) delete meta[k];
+        meta.frame = 'angled';
+        J.note = 'угловая петля (клиновая чашка INSERTA, 79B — угловые и для узких профилей по выписке каталога): плоскость двери не перпендикулярна Y, а в записи поворота двери (hwDoorMotion) плоскость двери задана числом doorY; петля цела, без кинематики, в программе не ставится; положение чашки измерено неоднозначно и в запись не вносится';
+      } else {
+        const why = splitHingeMat(o, J, meta);
+        if (why) J.note = 'шарнир не разделён на части: ' + why + (/^71B7/.test(art0) ? ' (широкоугольная петля 125° по выписке каталога: плечо из нескольких звеньев, не четырёхзвенник CLIP 71M)' : '');
+        meta.overlay = meta.cupIn < 12 ? 'накладная' : meta.cupIn < 20 ? 'полунакладная' : 'вкладная';
+        meta.overlaySrc = 'по положению чашки cupIn (< 12 накладная, 12…20 полунакладная, > 20 вкладная); у петель 71B ряд …5/…6/…7 каталога (стр. 76, 100, 118) даёт то же';
+        const fx = { 50: 'screw', 80: 'press', 90: 'inserta' }[(/(\d\d)$/.exec(art0) || [])[1]];
+        if (fx) meta.fix = fx;
+        meta.fixSrc = 'каталог: …50 на саморезы, …80 под пресс, …90 INSERTA (стр. 76, 78, 118)';
+        meta.spring = true;
+        meta.blumotion = true;
+        const ang = /^(71|73)B3/.test(art0) ? 110 : /^71B9/.test(art0) ? 95 : /^71B7/.test(art0) ? 125 : 0;
+        if (ang && meta.kin) {
+          meta.angle = ang;
+          meta.angleSrc = 'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется';
+        }
+        meta.src = SRC_CAT + '76/';
+      }
     } else if (art0 === '38C315B3.1') {
       meta.frame = 'own';
       meta.scale = 0.007;
@@ -490,6 +674,7 @@ function build(F) {
     for (const m of mats(o)) J.materials[m] = { tag: 'Blum ' + J.art + ' ответная планка', col: '#c4c8cc' };
     const px = planes(o, 0).filter(p => p.s > 0);
     meta.kind = 'plate';
+    if (/^171A/.test(art0)) return shim(o, J, meta, bb, art0);
     meta.backX = px.length ? px[0].v : bb.hi[0];
     meta.tipX = r1(bb.lo[0]);
     meta.height = r1(bb.hi[0] - bb.lo[0]);
@@ -508,6 +693,8 @@ function build(F) {
     } else J.note = 'подъём по суффиксу не подтверждён источником (…60/…90 — по аналогии 6 / 9 мм); тип крепления по имени не установлен';
     if (/^173H7100$|^173H7130$|^174H71/.test(art0)) meta.src = SRC_CAT + '152/';
     if (/^173L8/.test(art0)) meta.src = SRC_CAT + '154/';
+    if (/^173H9130\.1[48]$|^175L6600\.24$/.test(art0))
+      J.note = (J.note ? J.note + '; ' : '') + 'составная форма (' + size.join(' × ') + ' мм): наибольшая плоскость, обращённая к +X, лежит на X = ' + meta.backX + ' — это не обязательно прилегающая к боковине грань; backX / tipX не проверены, в программе не ставится';
     meta.mount = 'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)';
   }
   if (F.type === 'cap') {
@@ -515,10 +702,15 @@ function build(F) {
     J.name = 'Заглушка ' + J.art;
     for (const m of mats(o)) J.materials[m] = { tag: 'Blum ' + J.art + ' заглушка', col: '#c2c6cb' };
     meta.kind = 'cap';
-    if (/^70\.1503$|^70\.1663$/.test(name)) meta.src = SRC_CAT + '76/ (заглушки на плечо CLIP top 70.1503, 70.1663)';
+    if (/^70\.1503\.BP$/.test(name)) {
+      meta.src = SRC_CAT + '157/ (заглушка на прямое плечо 70.1503, вариант .BP — со штампом Blum)';
+      meta.size = size;
+    } else if (/^90M2103\.01$/.test(name)) {
+      J.note = 'заглушка на плечо по габариту (' + size.join(' × ') + ' мм, планка с круглой бобышкой, как 70.1503) и ряду 90M2503 (заглушка MODUL, стр. 164 каталога); в выписке артикул 90M2103.01 не найден — назначение уточнить';
+    } else if (/^70\.1503$|^70\.1663$/.test(name)) meta.src = SRC_CAT + '76/ (заглушки на плечо CLIP top 70.1503, 70.1663)';
     else if (/^70\.(1553|4503)/.test(name)) J.note = 'заглушка CLIP: размер и порядок артикула из каталога владельца, назначение уточнить';
     else J.note = 'заглушка по габариту (≈ 5…6 × 27…28 × 18…21 мм) и соседству; единицы мм по сравнению с 70.xxxx; назначение уточнить';
-    if (/\.BP$/.test(name)) J.note = (J.note ? J.note + '; ' : '') + 'вариант .BP: смысл суффикса не установлен';
+    if (/\.BP$/.test(name) && !/^70\.1503\.BP$/.test(name)) J.note = (J.note ? J.note + '; ' : '') + 'вариант .BP: смысл суффикса не установлен';
   }
   if (F.type === 'damper') {
     J.art = name;
@@ -595,6 +787,7 @@ function main() {
   const a = process.argv.slice(2);
   if (a[0] === '--import') return importPack(a[1]);
   if (a[0] === '--import-self') return importSelf(a[1]);
+  if (a[0] === '--import-add') return importAdd(a[1]);
   // series of the hinges / caps come from the pack paths: stored in a table next to the sources
   global.__SERIES = JSON.parse(fs.readFileSync(path.join(OUT, 'series.json'), 'utf8'));
   let bad = 0,

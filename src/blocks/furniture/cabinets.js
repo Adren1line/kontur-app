@@ -17,7 +17,7 @@ import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { openFurnDraw } from './furniture-drawings.js';
-import { hwHingePick, hwHingeZs, hwPutHinges, hwReady } from './hw-models.js';
+import { hwHingeBlocks, hwHingePick, hwHingeZs, hwPutHinges, hwReady, hwRodPut } from './hw-models.js';
 import { partsMesh } from './parts-editor.js';
 import { openSheetEditor, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
 
@@ -293,6 +293,7 @@ function cabBuild(c, mb, R) {
   }
   for (const f of R.fronts) {
     if (f.kind === 'rod') {
+      if (hwRodPut(mb, f.x0, f.x1, f.d / 2, f.z)) continue;
       mb.tag('Штанга');
       mb.smooth(true);
       mb.tube([f.x0 + 10, f.d / 2, f.z], [f.x1 - 10, f.d / 2, f.z], 12, '#c7ccd2', 16);
@@ -312,7 +313,11 @@ function cabBuild(c, mb, R) {
           cabHingeX(c, R, f),
           c.d,
           f.z0,
-          hwHingeZs(f.z1 - f.z0, hingesFor(f.z1 - f.z0, f.x1 - f.x0))
+          hwHingeZs(
+            f.z1 - f.z0,
+            hingesFor(f.z1 - f.z0, f.x1 - f.x0),
+            hwHingeBlocks(R.parts, null, f.hinge, cabHingeX(c, R, f), c.d, f.z0)
+          )
         );
     }
     if (c.handle === 'bar') {
