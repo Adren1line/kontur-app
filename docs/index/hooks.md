@@ -71,10 +71,10 @@
 | `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1674 | views | views 1 |
 | `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1684 | views | shell 1 |
 | `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1679 | views | views 1 |
-| `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:118) | src/ui/layout.js:128 | shell | shell 1 |
+| `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:119) | src/ui/layout.js:129 | shell | shell 1 |
 | `uiHooks.dimStyle` | openDimStyle (src/blocks/views/sheet-ui.js:1999) | src/blocks/views/sheet-ui.js:2048 | views | shell 2 |
 | `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:426 | shell | model 1 |
-| `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:93) | src/ui/layout.js:110 | shell | view2d 1 |
+| `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:93) | src/ui/layout.js:111 | shell | view2d 1 |
 | `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:57) | src/blocks/view3d/flow-fx.js:736 | view3d | view3d 1 |
 | `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:445 | view3d | view3d 1 |
 | `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:472) | src/blocks/view3d/flow-fx.js:737 | view3d | view3d 1 |
@@ -87,7 +87,7 @@
 | `uiHooks.log` | log (src/blocks/uikit/messages.js:11) | src/ui/command-line.js:235 | shell | model 1, view2d 1, view3d 1 |
 | `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:111 | electrical | model 1, shell 1 |
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
-| `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:183 | shell | shell 2 |
+| `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:184 | shell | shell 2 |
 | `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1284) | src/blocks/furniture/furniture-drawings.js:1335 | furniture | building 1 |
 | `uiHooks.openProfiles` | openProfiles (src/ui/profiles-dialog.js:192) | src/ui/profiles-dialog.js:589 | shell | building 1 |
 | `uiHooks.phaseBind` | (встроена) | src/blocks/drafting/phases.js:166 | drafting | shell 1 |
@@ -100,7 +100,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:654 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:655 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |

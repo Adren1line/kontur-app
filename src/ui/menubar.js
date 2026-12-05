@@ -440,6 +440,15 @@ function fileAct(f) {
 export const menubarState = {
   MB_OPEN: -1
 };
+/** Sets the state of the burger button: «open» while its menu (or the phone drawer) is open; the CSS turns the burger into the logo. */
+export function syncBurger() {
+  const b = $('#bMenu');
+  if (!b) return;
+  const de = document.documentElement;
+  const open = menubarState.MB_OPEN === 0 || !!(de && de.classList && de.classList.contains('mopen'));
+  b.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
 export function renderMbar() {
   const m = $('#mbar');
   m.innerHTML =
@@ -448,6 +457,7 @@ export function renderMbar() {
     ).join('') +
     `<button class="mbmore" data-mx="1" title="Остальные пункты меню" aria-label="Меню: ещё" aria-haspopup="menu" hidden>⋮</button><span class="mbsp"></span><span class="hint mbproj">${esc(document.querySelector('#top .file') ? document.querySelector('#top .file').textContent : '')}</span>`;
   mbarFit();
+  syncBurger();
 }
 /** Форма «телефон»: безопасно и вне браузера (тесты без DOM). */
 function isPhoneForm() {

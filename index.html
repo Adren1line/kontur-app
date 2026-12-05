@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ktSxjy4cbXi8J3kXKo2nmjzxyNWWiAwimz29Hk1JLqI=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-roupUUnG2i5lzqBKYl6UUtY2Fr/2KiJLt8v7TbZW/Qg=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -9102,6 +9102,56 @@ html #app #bMenu svg {
   width: 44px;
   height: 44px;
 }
+/* the burger turns into the logo of the program (the corner, the dashed diagonal and the marker of .brand) while the menu is open (uc1):
+   the three bars are one path each; they lie as the bars of the burger and turn into the sides of the corner */
+html #app #bMenu svg path {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition:
+    transform 300ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    stroke-dasharray 300ms ease;
+}
+html #app #bMenu .bm-a {
+  transform: translate(3px, 6px);
+}
+html #app #bMenu .bm-b {
+  transform: translate(3px, 10px) scaleX(1);
+  stroke-dasharray: 14 0;
+}
+html #app #bMenu .bm-c {
+  transform: translate(3px, 14px);
+}
+html #app #bMenu .bm-mark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transform: scale(0.3);
+  transition:
+    opacity 140ms ease,
+    transform 220ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+html #app #bMenu.open .bm-a {
+  transform: translate(3px, 3px);
+}
+html #app #bMenu.open .bm-c {
+  transform: translate(3px, 3px) rotate(90deg);
+}
+html #app #bMenu.open .bm-b {
+  transform: translate(3px, 17px) rotate(-45deg) scaleX(1.4142);
+  stroke-dasharray: 1.4142 1.4142;
+  stroke-linecap: butt;
+}
+html #app #bMenu.open .bm-mark {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  html #app #bMenu svg path,
+  html #app #bMenu svg rect {
+    transition: none !important;
+  }
+}
 html #app #bMenu:hover {
   background: color-mix(in srgb, var(--bar1) 88%, var(--fg));
 }
@@ -9662,17 +9712,48 @@ html:not([data-form='phone']) #app #side {
   border-radius: var(--r-xl);
   box-shadow: 0 10px 34px rgba(0, 0, 0, 0.16);
   z-index: 28;
-  display: none;
+  display: flex;
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  transform: none;
-  visibility: visible;
+  /* closed: stays in the layout but is transparent, shifted and out of reach; opening and closing animate (uc1) */
+  transform: translateX(var(--sp-2));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform var(--t-side) cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity var(--t-side) ease,
+    visibility 0s linear var(--t-side);
 }
 html:not([data-form='phone']) #app #side.open {
-  display: flex;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+html #app #side {
+  --t-side: 220ms;
+}
+/* what sits next to the panel follows it smoothly instead of jumping */
+html #app #v3 canvas.vcube3,
+html[data-form='desk'] #app #rotw,
+html #app #sideTog {
+  transition:
+    right var(--t-side, 220ms) cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  html #app #side,
+  html #app #side.open,
+  html #app #v3 canvas.vcube3,
+  html[data-form='desk'] #app #rotw,
+  html #app #sideTog {
+    transition: none !important;
+  }
 }
 html #app #side::before {
   content: '';
@@ -10900,6 +10981,59 @@ html #app #side kbd {
   font-size: var(--fs-1);
 }
 
+/* ---------- compact mode (uc1): only the field and a quiet button to bring the panels back ---------- */
+html.compact #app #bMenu,
+html.compact #app #mbar,
+html.compact #app #top,
+html.compact #app #tools,
+html.compact #app #wsPlaque,
+html.compact #app #v3bar,
+html.compact #app #dock,
+html.compact #app #status,
+html.compact #app #side,
+html.compact #app #sideTog,
+html.compact #app #sideGrip,
+html.compact #app #hideBadge,
+html.compact #app #hr1 > :not(#bCompact) {
+  display: none !important;
+}
+html.compact #app #stage {
+  grid-area: 1 / 1 / -1 / -1;
+}
+html.compact #app #hr1 {
+  position: fixed;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  z-index: 60;
+  padding: 0;
+  background: transparent;
+}
+html.compact #app #hr1 #bCompact {
+  background: var(--chip);
+  color: var(--fg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  opacity: 0.55;
+  transition: opacity 0.18s ease;
+}
+html.compact #app #hr1 #bCompact:hover,
+html.compact #app #hr1 #bCompact:focus-visible {
+  opacity: 1;
+}
+html #app #bCompact[aria-pressed='true'] {
+  background: var(--chip);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.compact #app #hr1 #bCompact {
+    transition: none;
+  }
+}
+
+/* phone (uc1): the list «Элементы по категориям» with the eyes looked like a copy of the layers of the header: it is not in the bottom sheet;
+   the sheet keeps the properties, the section buttons, the tabs «Проект / Агент», the hint and the keys. Desktop and tablet keep the list. */
+html[data-form='phone'] #app #side #secBrowser {
+  display: none !important;
+}
+
 /* ===== Fit pass (docs/UI-LAYOUT.md, «Не перекрываются никогда»): after the layout file, so it only corrects it.
    Rule of the file: nothing of the frame lies over another control at any window size; what does not fit scrolls inside its
    own box or goes behind a «⋮» button, it never runs under a neighbour. ===== */
@@ -11436,11 +11570,12 @@ html[data-form='phone'] .modal .mepb.collmode {
 </style>
 
 <div id="app">
-  <button id="bMenu" class="burger" aria-label="Меню: файл, о программе" aria-haspopup="menu" title="Меню: файл, о программе"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M7 12h26M7 20h26M7 28h26"/></svg></button>
+  <button id="bMenu" class="burger" aria-label="Меню: файл, о программе" aria-haspopup="menu" title="Меню: файл, о программе"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="bm-a" d="M0 0H14"/><path class="bm-b" d="M0 0H14"/><path class="bm-c" d="M0 0H14"/><rect class="bm-mark" x="15.5" y="1.5" width="3" height="3" fill="currentColor" stroke="none"/></svg></button>
   <nav id="mbar" role="menubar" aria-label="Главное меню"></nav>
   <div id="hr1">
     <button id="bUndo" class="ib2" title="Отменить (Ctrl+Z)" aria-label="Отменить">↶</button>
     <button id="bRedo" class="ib2" title="Вернуть (Ctrl+Y)" aria-label="Вернуть">↷</button>
+    <button id="bCompact" class="ib2" title="Компактный режим: убрать панели, оставить поле (F4)" aria-label="Компактный режим" aria-pressed="false"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
     <button id="bIss" class="chip chipb1" title="Проверки проекта: список замечаний" aria-haspopup="true"><span class="cap">Проверки</span><b id="issN" class="cnt">0</b><i class="car">▾</i></button>
     <span class="chip chipb1 split" id="catChip"><button id="bCat" title="Каталог моделей">Каталог<i class="car">▾</i></button><button id="bCatMore" class="more" title="Каталоги, конвертор, свои модели" aria-label="Каталог: ещё" aria-haspopup="true">⋮</button></span>
   </div>
@@ -18578,7 +18713,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.143';
+const APP_VER = '59.144';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -22893,6 +23028,86 @@ function MB(xf) {
   const tri = (a, p, q, r) => {
     a.push(...T(p[0], p[1], p[2]), ...T(q[0], q[1], q[2]), ...T(r[0], r[1], r[2]));
   };
+  /** Round pockets cut into the back face (the plane y = pk.y, the normal −y) of the boxes that follow: [{ x, z, r, d, y }]. */
+  let PK = [];
+  /** The pockets of PK whose circle lies inside the rectangle xa…xb × za…zb of the plane y (a pocket cut across two boxes is not cut). */
+  const pocketsIn = (xa, xb, za, zb, y) =>
+    PK.filter(
+      k =>
+        Math.abs(k.y - y) < 1e-6 &&
+        k.x - k.r > xa + 0.2 &&
+        k.x + k.r < xb - 0.2 &&
+        k.z - k.r > za + 0.2 &&
+        k.z + k.r < zb - 0.2
+    );
+  /** The rectangle xa…xb × za…zb of the plane y, normal −y, as two triangles. */
+  const rectFace = (a, xa, xb, za, zb, y) => {
+    tri(a, [xa, y, za], [xb, y, za], [xb, y, zb]);
+    tri(a, [xa, y, za], [xb, y, zb], [xa, y, zb]);
+  };
+  /**
+   * The rectangle xa…xb × za…zb of the plane y (normal −y) with a round hole pk (the hole lies inside), the wall of the pocket
+   * (normals to the axis) and its floor at the depth dd. The ring between the circle and the rectangle is cut by rays from the
+   * centre through the points of the circle and the corners of the rectangle, so the wall and the face share their vertices.
+   */
+  const pocketCell = (a, wall, floor, pk, xa, xb, za, zb, y, dd) => {
+    const n = segQ(28, pk.r);
+    const A = [];
+    for (let k = 0; k < n; k++) A.push((k / n) * TAU);
+    for (const [px, pz] of [
+      [xa, za],
+      [xb, za],
+      [xb, zb],
+      [xa, zb]
+    ]) {
+      const t = Math.atan2(pz - pk.z, px - pk.x);
+      A.push(t < 0 ? t + TAU : t);
+    }
+    A.sort((p, q) => p - q);
+    const U = A.filter((t, i) => i === 0 || t - A[i - 1] > 1e-6);
+    const P = (t, yy) => [pk.x + pk.r * Math.cos(t), yy, pk.z + pk.r * Math.sin(t)];
+    const Q = t => {
+      const dx = Math.cos(t),
+        dz = Math.sin(t);
+      const tx = dx > 1e-9 ? (xb - pk.x) / dx : dx < -1e-9 ? (xa - pk.x) / dx : 1e9,
+        tz = dz > 1e-9 ? (zb - pk.z) / dz : dz < -1e-9 ? (za - pk.z) / dz : 1e9;
+      const k = Math.min(tx, tz);
+      return [pk.x + k * dx, y, pk.z + k * dz];
+    };
+    const C = [pk.x, y + dd, pk.z];
+    for (let i = 0; i < U.length; i++) {
+      const t0 = U[i],
+        t1 = i + 1 < U.length ? U[i + 1] : U[0] + TAU;
+      tri(a, P(t0, y), Q(t0), Q(t1));
+      tri(a, P(t0, y), Q(t1), P(t1, y));
+      tri(wall, P(t0, y), P(t1, y), P(t1, y + dd));
+      tri(wall, P(t0, y), P(t1, y + dd), P(t0, y + dd));
+      tri(floor, C, P(t0, y + dd), P(t1, y + dd));
+    }
+  };
+  /** The rectangle of the back face with the pockets of PK that lie inside it (one band per pocket); returns false if there is none. */
+  const pocketFace = (a, col, op, xa, xb, za, zb, y, th) => {
+    const ks = pocketsIn(xa, xb, za, zb, y).sort((p, q) => p.z - q.z);
+    const use = ks.filter((k, i) => i === 0 || k.z - ks[i - 1].z > k.r + ks[i - 1].r + 1);
+    if (!use.length) return false;
+    const rgb = Array.isArray(col) ? col : hex2rgb(col);
+    const wall = g(
+        rgb.map(v => v * 0.78),
+        op,
+        true
+      ),
+      floor = g(
+        rgb.map(v => v * 0.62),
+        op
+      );
+    let z = za;
+    use.forEach((k, i) => {
+      const zt = i + 1 < use.length ? (k.z + use[i + 1].z) / 2 : zb;
+      pocketCell(a, wall, floor, k, xa, xb, z, zt, y, Math.max(1, Math.min(k.d, th - 1)));
+      z = zt;
+    });
+    return true;
+  };
   const sweepFn = (pts, r, col, seg, op, caps) => {
     // r: one radius, or one per point (a profile along the path: ribs of a corrugated pipe, a taper)
     const Q = [],
@@ -22995,6 +23210,15 @@ function MB(xf) {
     tag(t) {
       TAG = t || '';
     },
+    /**
+     * Round pockets for the boxes (box, rbox) that follow: [{ x, z, r, d, y }] — the centre (x, z) in the plane y of the back face
+     * (the normal −y), radius r, depth d (limited by the thickness of the box). A pocket is cut into the box whose back face holds
+     * the whole circle (a flat cell of the rounded box), the wall and the floor are darker than the face; empty list — off.
+     * The cups of the hinges sit in such pockets of the door.
+     */
+    pockets(list) {
+      PK = list || [];
+    },
     smooth(v) {
       SM = !!v;
     },
@@ -23020,13 +23244,18 @@ function MB(xf) {
         [x1, y1, z1],
         [x0, y1, z1]
       ];
+      const holed = PK.length > 0 && pocketFace(a, col, op, x0, x1, z0, z1, y0, y1 - y0);
       for (const f of [
         [0, 2, 1],
         [0, 3, 2],
         [4, 5, 6],
         [4, 6, 7],
-        [0, 1, 5],
-        [0, 5, 4],
+        ...(holed
+          ? []
+          : [
+              [0, 1, 5],
+              [0, 5, 4]
+            ]),
         [1, 2, 6],
         [1, 6, 5],
         [2, 3, 7],
@@ -23080,8 +23309,11 @@ function MB(xf) {
           v[ic] = w;
           return proj(v);
         };
+        const back = PK.length > 0 && ia === 1 && !s;
         for (let i = 0; i + 1 < B.length; i++)
           for (let j = 0; j + 1 < C.length; j++) {
+            // the back face (normal −y): B runs along z, C along x
+            if (back && pocketFace(a, col, op, C[j], C[j + 1], B[i], B[i + 1], fix, y1 - y0)) continue;
             const p00 = P_(B[i], C[j]),
               p10 = P_(B[i + 1], C[j]),
               p11 = P_(B[i + 1], C[j + 1]),
@@ -37188,6 +37420,12 @@ function initResponsive() {
     .join('');
   document.body.appendChild(quick);
   const closeMenu = () => document.documentElement.classList.remove('mopen');
+  // the drawer of the phone: the burger follows the «mopen» class of <html>
+  if (typeof MutationObserver !== 'undefined')
+    new MutationObserver(syncBurger).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
   bm.onclick = ev => {
     ev.stopPropagation();
     if (RESP.form === 'phone') document.documentElement.classList.toggle('mopen');
@@ -37939,6 +38177,15 @@ function fileAct(f) {
 const menubarState = {
   MB_OPEN: -1
 };
+/** Sets the state of the burger button: «open» while its menu (or the phone drawer) is open; the CSS turns the burger into the logo. */
+function syncBurger() {
+  const b = $('#bMenu');
+  if (!b) return;
+  const de = document.documentElement;
+  const open = menubarState.MB_OPEN === 0 || !!(de && de.classList && de.classList.contains('mopen'));
+  b.classList.toggle('open', open);
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
 function renderMbar() {
   const m = $('#mbar');
   m.innerHTML =
@@ -37947,6 +38194,7 @@ function renderMbar() {
     ).join('') +
     `<button class="mbmore" data-mx="1" title="Остальные пункты меню" aria-label="Меню: ещё" aria-haspopup="menu" hidden>⋮</button><span class="mbsp"></span><span class="hint mbproj">${esc(document.querySelector('#top .file') ? document.querySelector('#top .file').textContent : '')}</span>`;
   mbarFit();
+  syncBurger();
 }
 /** Форма «телефон»: безопасно и вне браузера (тесты без DOM). */
 function isPhoneForm() {
@@ -103174,7 +103422,8 @@ function cwMeshes(e) {
     }
   }
   // fronts (optionally open)
-  const ang = ((+c.hingeAng || 110) > 100 ? 95 : 90) * (Math.PI / 180);
+  // the angle of the opened doors: 95° for the hinges of 110° and 155°, otherwise 90°; cfg.openAng (degrees, no field in the dialog) sets another one
+  const ang = (c.openAng >= 0 ? +c.openAng : (+c.hingeAng || 110) > 100 ? 95 : 90) * (Math.PI / 180);
   for (const f of G.fronts) {
     const R = f.R;
     const base = cwXF(R);
@@ -103226,14 +103475,27 @@ function cwMeshes(e) {
     }
     let xf = base;
     const y0 = G.yF;
+    // the hinges of a door with a model: the door moves as the cup of the hinge does, the cups sit in round pockets of the door
+    const hp = f.kind === 'door' && !f.ft.bare && !f.ft.alu ? cwHingePick(f) : null;
+    const hxi = f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1;
+    const hzs = hp ? hwHingeZs(f.z1 - f.z0, cwHinges(f)) : null;
+    const opened = c.showOpen ? ang : 0;
     if (c.showOpen && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
       if (f.kind === 'door') {
-        const s = f.hinge === 'L' ? 1 : -1;
-        const px = f.hinge === 'L' ? f.x0 : f.x1,
-          py = y0 + f.ft.t;
-        const ca = Math.cos(ang * s),
-          sa = Math.sin(ang * s);
-        xf = (x, y, z) => base(px + (x - px) * ca - (y - py) * sa, py + (x - px) * sa + (y - py) * ca, z);
+        const mot = hp ? hwDoorMotion(hp, f.hinge, hxi, y0, ang) : null;
+        if (mot) {
+          xf = (x, y, z) => {
+            const q = mot(x, y, z);
+            return base(q[0], q[1], q[2]);
+          };
+        } else {
+          const s = f.hinge === 'L' ? 1 : -1;
+          const px = f.hinge === 'L' ? f.x0 : f.x1,
+            py = y0 + f.ft.t;
+          const ca = Math.cos(ang * s),
+            sa = Math.sin(ang * s);
+          xf = (x, y, z) => base(px + (x - px) * ca - (y - py) * sa, py + (x - px) * sa + (y - py) * ca, z);
+        }
       } else if (f.kind === 'drawer') {
         const d = (f.NL || 450) * 0.7;
         xf = (x, y, z) => base(x, y + d, z);
@@ -103250,22 +103512,11 @@ function cwMeshes(e) {
       }
     }
     const mb = MB(xf);
+    if (hp) mb.pockets(hwCupPockets(hp, f.hinge, hxi, y0, f.z0, hzs));
     cwFrontMesh(mb, c, f.ft, f.x0, f.x1, f.z0, f.z1, y0, {});
+    mb.pockets(null);
     if (f.kind !== 'fixed') cwHandleMesh(mb, c, f, y0, f.kind === 'door' ? 'door' : 'drawer');
-    if (f.kind === 'door' && !f.ft.bare && !f.ft.alu) {
-      const hp = cwHingePick(f);
-      if (hp)
-        hwPutHinges(
-          mb,
-          mbOf(R),
-          hp,
-          f.hinge,
-          f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1,
-          y0,
-          f.z0,
-          hwHingeZs(f.z1 - f.z0, cwHinges(f))
-        );
-    }
+    if (hp) hwPutHinges(mb, mbOf(R), hp, f.hinge, hxi, y0, f.z0, hzs, opened);
     const dbox = f.kind === 'drawer' && tbox ? hwDrawerModel(f.NL || 450) : null;
     if (dbox) hwPutDrawer(mb, dbox, (f.ix0 + f.ix1) / 2, f.ix1 - f.ix0 - 8, y0, f.z0 + 16);
     else if (f.kind === 'drawer' && c.showOpen) {
@@ -127051,7 +127302,8 @@ function fitInsets() {
   if (bar && formNow() !== 'phone') out.top = Math.max(0, bar.bottom + 12 - c.top);
   const dock = over('#dock');
   if (dock && !(formNow() === 'phone')) out.bottom = Math.max(0, c.bottom - dock.top + 12);
-  const side = over('#side');
+  const sd = $('#side');
+  const side = sd && sd.classList && sd.classList.contains && sd.classList.contains('open') ? over('#side') : null;
   if (side && formNow() === 'desk') out.right = Math.max(0, c.right - side.left + 12);
   return out;
 }
@@ -141267,6 +141519,81 @@ function sampleVilla(E) {
   void [wKW, wS1, wS2, wTB, wBB, sk1, dist];
 }
 
+// ===== ui/compact.js =====
+/**
+ * ui/compact.js
+ *
+ * Compact mode of the interface: one button («Компактно» in the first row, then the small round button in the corner),
+ * the key F4 and the command КОМПАКТ hide every panel of the frame and leave the whole window to the field; the same
+ * again brings everything back as it was (the panels keep their own state: the right panel stays open or closed).
+ * The mode is a setting of the user (themeState.UI.compact, localStorage «kontur.ui», like the theme); it is not in
+ * the project S and not in the history. The CSS is under `html.compact` in styles/zzz-layout.css.
+ */
+
+
+
+
+
+
+/** True while the compact mode is on. */
+function isCompact() {
+  return !!themeState.UI.compact;
+}
+/** Puts the class and the button state in line with the setting; the field takes the free room and redraws. */
+function syncCompact() {
+  const on = isCompact();
+  const de = document.documentElement;
+  if (de && de.classList) de.classList.toggle('compact', on);
+  const b = $('#bCompact');
+  if (b) {
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.title = on ? 'Вернуть панели (F4)' : 'Компактный режим: убрать панели, оставить поле (F4)';
+    b.setAttribute('aria-label', on ? 'Вернуть панели' : 'Компактный режим');
+  }
+}
+/**
+ * Turns the compact mode on or off (no argument — switches over), remembers it for the user and redraws the field.
+ * Returns the new state.
+ */
+function setCompact(on) {
+  themeState.UI.compact = on === undefined ? !themeState.UI.compact : !!on;
+  if (!themeState.UI.compact) delete themeState.UI.compact;
+  saveUI();
+  syncCompact();
+  // the field grows or shrinks with the grid: tell the canvases
+  try {
+    window.dispatchEvent(new Event('resize'));
+  } catch (_) {}
+  dirty();
+  return isCompact();
+}
+defineTools({
+  compact: {
+    command: {
+      t: 'КОМПАКТ',
+      a: ['compact', 'компакт', 'компактный', 'поле'],
+      m: () => {
+        log(setCompact() ? '<Компактный режим: панели скрыты, F4 или «⤢» в углу — вернуть>' : '<Панели возвращены>');
+        return null;
+      }
+    },
+    title: 'Компактный режим интерфейса: скрыть панели и оставить поле · КОМПАКТ · F4',
+    icon: '<path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/>',
+    help: 'Компактный режим: скрывает меню, строки шапки, палитру, плавающие панели, нижнюю панель и правую панель — всё окно остаётся полю. Повторное нажатие (F4, команда КОМПАКТ или кнопка в углу) возвращает прежнее состояние панелей. Режим запоминается для пользователя, как тема; на проект и историю не влияет.'
+  }
+});
+/** Wires the button and the key F4; restores the remembered mode. Called once by app/boot.js. */
+function initCompact() {
+  const b = $('#bCompact');
+  if (b) b.onclick = () => setCompact();
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'F4' || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    setCompact();
+  });
+  syncCompact();
+}
+
 // ===== ui/palette.js =====
 /**
  * ui/palette.js
@@ -144980,6 +145307,7 @@ defineTools({
 
 
 
+
 function xBoot() {
   $('#wsbar').innerHTML = WS.map(
     w => `<button data-ws="${esc(w.id)}" class="${w.id === curWS ? 'on' : ''}">${esc(w.n)}</button>`
@@ -145349,6 +145677,7 @@ initHeating();
 initLayerSwitch();
 initScreenHide();
 initScreenRotate();
+initCompact();
 initRotWidget();
 initToolbar();
 initResponsive();
@@ -160053,7 +160382,7 @@ const LIBMODELS = [
     file: 'blum-70m2750-tl.kmb',
     bbox: [-44, -48.7, -28.5, -1.9, 29.5, 28.5],
     tris: 4036,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [42.1, 78.2, 57],
       kind: 'hinge',
@@ -160065,6 +160394,55 @@ const LIBMODELS = [
       frame: 'plate',
       cupIn: 24.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-33.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-15.2, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-24.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-10.7, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'вкладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -160087,7 +160465,7 @@ const LIBMODELS = [
     file: 'blum-70m2780-tl.kmb',
     bbox: [-44, -48.7, -28.5, -1.9, 29.5, 28.5],
     tris: 4281,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [42.1, 78.2, 57],
       kind: 'hinge',
@@ -160099,6 +160477,55 @@ const LIBMODELS = [
       frame: 'plate',
       cupIn: 24.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-33.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-15.2, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-24.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-10.7, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'вкладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -160121,7 +160548,7 @@ const LIBMODELS = [
     file: 'blum-71m2580.kmb',
     bbox: [-26, -48.7, -28.5, 10.95, 29.5, 28.5],
     tris: 3800,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [37, 78.2, 57],
       kind: 'hinge',
@@ -160133,6 +160560,55 @@ const LIBMODELS = [
       frame: 'plate',
       cupIn: 6.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-15.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [2.8, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-6.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [7.3, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'накладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -160155,7 +160631,7 @@ const LIBMODELS = [
     file: 'blum-71m2650.kmb',
     bbox: [-35.5, -48.7, -28.5, 1.5, 29.5, 28.5],
     tris: 4073,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [37, 78.2, 57],
       kind: 'hinge',
@@ -160167,6 +160643,55 @@ const LIBMODELS = [
       frame: 'plate',
       cupIn: 16,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-24.71, -39.4],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-6.7, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-16.15, -29.32],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-2.2, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.32
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'полунакладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -160189,7 +160714,7 @@ const LIBMODELS = [
     file: 'blum-71m2680.kmb',
     bbox: [-35.5, -48.7, -28.5, 1.45, 29.5, 28.5],
     tris: 4318,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [37, 78.2, 57],
       kind: 'hinge',
@@ -160201,6 +160726,55 @@ const LIBMODELS = [
       frame: 'plate',
       cupIn: 16,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-24.71, -39.4],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-6.7, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-16.15, -29.32],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-2.2, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.32
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'полунакладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -160223,7 +160797,7 @@ const LIBMODELS = [
     file: 'blum-71m2750.kmb',
     bbox: [-44, -48.7, -28.5, -1.9, 29.5, 28.5],
     tris: 4036,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [42.1, 78.2, 57],
       kind: 'hinge',
@@ -160235,6 +160809,55 @@ const LIBMODELS = [
       frame: 'plate',
       cupIn: 24.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-33.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-15.2, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-24.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-10.7, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'вкладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -160257,7 +160880,7 @@ const LIBMODELS = [
     file: 'blum-71m2780.kmb',
     bbox: [-44, -48.7, -28.5, -1.9, 29.5, 28.5],
     tris: 4281,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [42.1, 78.2, 57],
       kind: 'hinge',
@@ -160269,6 +160892,55 @@ const LIBMODELS = [
       frame: 'plate',
       cupIn: 24.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-33.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-15.2, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-24.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-10.7, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'вкладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -199327,13 +199999,114 @@ function hwHingeZs(L, n) {
   for (let i = 0; i < n; i++) zs.push(n === 1 ? L / 2 : e0 + ((L - 2 * e0) * i) / (n - 1));
   return zs;
 }
+/** Pin [x, y] of the hinge kinematics by id (armA, armB, cupA, cupB), in the frame of the card. */
+function kinPin(kin, id) {
+  return kin.pins.find(p => p.id === id).p;
+}
+const kinCache = new WeakMap();
+/** Constants of the four-bar of a hinge record (link lengths of the closed pose, the branch of the closed pose); cached per record. */
+function kinSetup(kin) {
+  let k = kinCache.get(kin);
+  if (k) return k;
+  const A = kinPin(kin, 'armA'),
+    B = kinPin(kin, 'armB'),
+    Ca = kinPin(kin, 'cupA'),
+    Cb = kinPin(kin, 'cupB');
+  k = { A, B, Ca, Cb, la: Math.hypot(A[0] - Ca[0], A[1] - Ca[1]), lb: Math.hypot(B[0] - Cb[0], B[1] - Cb[1]), sg: 1 };
+  const t0 = [hwKinT(k, 0, 1), hwKinT(k, 0, -1)];
+  const n = t => (t ? Math.hypot(t[0], t[1]) : 1e9);
+  k.sg = n(t0[0]) <= n(t0[1]) ? 1 : -1;
+  kinCache.set(kin, k);
+  return k;
+}
+/** Translation t of the cup for the cup turned by phi (rad) so that both links keep their lengths; sg picks one of the two solutions; null if there is none. */
+function hwKinT(k, phi, sg) {
+  const c = Math.cos(phi),
+    s = Math.sin(phi);
+  const rot = p => [c * p[0] - s * p[1], s * p[0] + c * p[1]];
+  const ra = rot(k.Ca),
+    rb = rot(k.Cb);
+  const P1 = [k.A[0] - ra[0], k.A[1] - ra[1]],
+    P2 = [k.B[0] - rb[0], k.B[1] - rb[1]];
+  const dx = P2[0] - P1[0],
+    dy = P2[1] - P1[1],
+    d = Math.hypot(dx, dy);
+  if (d > k.la + k.lb || d < Math.abs(k.la - k.lb) || d < 1e-9) return null;
+  const a = (k.la * k.la - k.lb * k.lb + d * d) / (2 * d),
+    h = Math.sqrt(Math.max(0, k.la * k.la - a * a));
+  const ux = dx / d,
+    uy = dy / d;
+  return [P1[0] + a * ux - sg * h * uy, P1[1] + a * uy + sg * h * ux];
+}
 /**
- * Puts the hinges of one door into `mbH` (rides with the door) and their plates into `mbP` (stays on the panel).
+ * Pose of a CLIP hinge with the door opened by `ang` rad (the frame of the card: X = 0 the side panel, Y from the door into the carcass):
+ * the four-bar of meta.kin — the arm stays, the cup turns by ang about Z and shifts by `t`, each link turns about its arm pin
+ * by `th[A|B]` so that its other end stays on the cup pin. The angle is held within [0, meta.angle]. Returns { phi, c, s, t, th }
+ * (a point p of the cup goes to R(phi)·p + t) or null if the record has no kinematics.
+ */
+function hwHingePose(rec, ang) {
+  const kin = rec && rec.meta && rec.meta.kin;
+  if (!kin) return null;
+  const k = kinSetup(kin);
+  const phi = Math.max(0, Math.min(ang, ((rec.meta.angle || 110) * Math.PI) / 180));
+  const t = hwKinT(k, phi, k.sg);
+  if (!t) return null;
+  const c = Math.cos(phi),
+    s = Math.sin(phi);
+  const th = {};
+  for (const [n, A, C] of [
+    ['A', k.A, k.Ca],
+    ['B', k.B, k.Cb]
+  ]) {
+    const X = c * C[0] - s * C[1] + t[0],
+      Y = s * C[0] + c * C[1] + t[1];
+    th[n] = Math.atan2(Y - A[1], X - A[0]) - Math.atan2(C[1] - A[1], C[0] - A[0]);
+  }
+  return { phi, c, s, t, th };
+}
+/**
+ * The motion of a door opened by `ang` rad as the hinge makes it: a function (x, y, z) → [x, y, z] in the frame of the carcass
+ * (the same arguments as hwPutHinges: side 'L' / 'R', xi — the inner face of the panel on the hinge side, yD — the inner face of
+ * the door). The door follows the cup of the four-bar (it turns and slides inwards as the real hinge lets it), not a pin on its
+ * front edge. Without kinematics in the record the pin on the edge of the front face is not known here: returns null.
+ */
+function hwDoorMotion(pick, side, xi, yD, ang) {
+  const P = hwHingePose(pick.hinge, ang);
+  if (!P) return null;
+  const L = side === 'L',
+    dy = pick.hinge.meta.doorY;
+  return (x, y, z) => {
+    const fx = L ? xi - x : x - xi,
+      fy = yD + dy - y;
+    const gx = P.c * fx - P.s * fy + P.t[0],
+      gy = P.s * fx + P.c * fy + P.t[1];
+    return [L ? xi - gx : xi + gx, yD + dy - gy, z];
+  };
+}
+/**
+ * The round pockets of the cups in the back of the door for MB.pockets: centre (x, z), radius cupD / 2, depth cupDepth, in the plane y = yD
+ * of the inner face of the door (arguments as in hwPutHinges). Empty until the model of the hinge is loaded: the pocket is shown with
+ * the cup that sits in it.
+ */
+function hwCupPockets(pick, side, xi, yD, z0, zs) {
+  const m = pick.hinge.meta;
+  if (!libModel(pick.hinge.id)) return [];
+  return zs.map(zz => ({
+    x: side === 'L' ? xi + m.cupIn : xi - m.cupIn,
+    z: z0 + zz,
+    r: m.cupD / 2,
+    d: m.cupDepth,
+    y: yD
+  }));
+}
+/**
+ * Puts the hinges of one door into `mbH` (rides with the door: the cup) and `mbP` (stays on the panel: the plate, the arm, the
+ * links, which turn about the pins of the arm when the door is open by `ang` rad).
  * side 'L' / 'R' — the hinge side, xi — x of the inner face of the panel on that side, yD — y of the inner face of the door
  * (the cups go into the door, y grows to the front), z0 — the bottom of the door, zs — heights of the hinges above it.
  * Returns false while a model is not loaded (nothing is drawn: the caller keeps its graphics).
  */
-function hwPutHinges(mbH, mbP, pick, side, xi, yD, z0, zs) {
+function hwPutHinges(mbH, mbP, pick, side, xi, yD, z0, zs, ang = 0) {
   const hm = libModel(pick.hinge.id),
     pm = libModel(pick.plate.id);
   if (!hm || !pm) return false;
@@ -199341,9 +200114,25 @@ function hwPutHinges(mbH, mbP, pick, side, xi, yD, z0, zs) {
     dy = pick.hinge.meta.doorY,
     bx = pick.plate.meta.backX;
   const flip = !L; // x → −x with y → −y keeps the winding; x → x with y → −y mirrors it
+  const kin = pick.hinge.meta.kin;
+  const P = kin ? hwHingePose(pick.hinge, ang) : null;
+  const at = (fx, fy, fz, z) => [L ? xi - fx : xi + fx, yD - (fy - dy), z + fz];
+  /** a link turned about its arm pin by th */
+  const turned = (n, z) => {
+    const A = kinPin(kin, 'arm' + n),
+      c = Math.cos(P.th[n]),
+      s = Math.sin(P.th[n]);
+    return (fx, fy, fz) =>
+      at(A[0] + c * (fx - A[0]) - s * (fy - A[1]), A[1] + s * (fx - A[0]) + c * (fy - A[1]), fz, z);
+  };
   for (const zz of zs) {
     const z = z0 + zz;
-    libModelPut(mbH, hm, ['body'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - dy), z + fz], flip);
+    if (kin && hm.parts.cup) {
+      libModelPut(mbH, hm, kin.door, (fx, fy, fz) => at(fx, fy, fz, z), flip);
+      libModelPut(mbP, hm, kin.panel, (fx, fy, fz) => at(fx, fy, fz, z), flip);
+      for (const n of ['A', 'B'])
+        libModelPut(mbP, hm, [kin.links[n]], P ? turned(n, z) : (fx, fy, fz) => at(fx, fy, fz, z), flip);
+    } else libModelPut(mbH, hm, ['body'], (fx, fy, fz) => at(fx, fy, fz, z), flip);
     libModelPut(mbP, pm, ['body'], (fx, fy, fz) => [L ? xi - (fx - bx) : xi + (fx - bx), yD - (fy - dy), z + fz], flip);
   }
   return true;

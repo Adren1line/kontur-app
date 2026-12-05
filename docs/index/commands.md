@@ -47,6 +47,7 @@
 | `КОЛЛЕКТОР` | coll, коллектор | coll |  | — | `openMEP()` | src/ui/mep-dialog.js:76 | shell | src/ui/mep-dialog.js:325 |
 | `КОЛЛЕКТОРНЫЙУЗЕЛ` | manifold, коллекторныйузел | manifold | Коллекторный узел: гребёнки, краны, шкаф | Сантехника → Стояки и ввод → «Коллектор» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:563 |
 | `КОЛОННА` | col, column, кол, колонна | col | Колонна | Конструкции → Несущие → «Колонна» | `mkCol` | src/blocks/commands/element-commands.js:216 | commands | src/blocks/commands/element-commands.js:1530 |
+| `КОМПАКТ` | compact, компакт, компактный, поле | compact | Компактный режим интерфейса: скрыть панели и оставить поле · КОМПАКТ | — | `log()` | src/blocks/uikit/messages.js:11 | shell | src/ui/compact.js:50 |
 | `КОНДИЦИОНЕР` | ac, кондиционер, кондей, сплит | ac | Кондиционер | Климат → Кондиционеры → «Кондиционер» | `mkAC` | src/blocks/hvac/air-conditioners.js:1232 | hvac | src/blocks/hvac/air-conditioners.js:1313 |
 | `КООРДИНАТЫ` | id, координаты, коорд | idpt |  | — | `mkId` | src/blocks/drafting/inquiry-commands.js:90 | drafting | src/blocks/drafting/inquiry-commands.js:118 |
 | `КОПИРОВАТЬ` | co, cp, copy, ко, копировать | copy | Копировать | — | `mkMove()` | src/blocks/commands/commands.js:319 | commands | src/blocks/commands/commands.js:1677 |
@@ -61,7 +62,7 @@
 | `ЛЮК` | hatchr, люк, ревизия, rh | rhatch | Ревизионный люк | Конструкции → ГКЛ и тела → «Люк» | `mkRHatch` | src/blocks/building/structure/revision-hatches.js:719 | building | src/blocks/building/structure/revision-hatches.js:885 |
 | `МАССИВ` | array, мас, массив | array | Массив: прямоугольный, круговой, по траектории | Черчение → Изменение → «Массив» | `mkArray()` | src/blocks/drafting/modify.js:432 | drafting | src/blocks/drafting/modify.js:1182 |
 | `МАСШТАБ` | sc, scale, масш, масштаб | scale | Масштаб | Черчение → Изменение → «Масштаб» | `mkScale` | src/blocks/drafting/modify-commands.js:167 | drafting | src/blocks/drafting/modify-commands.js:525 |
-| `МЕБЕЛЬ` | casework, мебель, шкафкупе, гардероб | casework | Корпусная мебель по стенам (генератор) | Интерьер → Мебель → «Мебель по стенам» | `mkCasework` | src/blocks/furniture/casework.js:2134 | furniture | src/blocks/furniture/casework.js:2215 |
+| `МЕБЕЛЬ` | casework, мебель, шкафкупе, гардероб | casework | Корпусная мебель по стенам (генератор) | Интерьер → Мебель → «Мебель по стенам» | `mkCasework` | src/blocks/furniture/casework.js:2146 | furniture | src/blocks/furniture/casework.js:2227 |
 | `МН-УГОЛ` | pol, polygon, мн, мнугол, многоугольник | polygon | Многоугольник | — | `mkPolygon` | src/blocks/drafting/draw-commands.js:22 | drafting | src/blocks/drafting/draw-commands.js:540 |
 | `МОДУЛЬ ТРЕКА` | tmod, модуль, трекмодуль | tmod | Модуль трека | Электрика → Свет → «Модуль» | `mkTMod` | src/blocks/electrical/tracks.js:779 | electrical | src/blocks/electrical/tracks.js:942 |
 | `МОЛДИНГ` | molding, молдинг, молдинги, рамки, буазери | molding | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке | Интерьер → Отделка → «Молдинги» | `mkMolding` | src/blocks/finishes/moldings.js:860 | finishes | src/blocks/finishes/moldings.js:934 |

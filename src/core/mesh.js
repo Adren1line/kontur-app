@@ -279,6 +279,86 @@ export function MB(xf) {
   const tri = (a, p, q, r) => {
     a.push(...T(p[0], p[1], p[2]), ...T(q[0], q[1], q[2]), ...T(r[0], r[1], r[2]));
   };
+  /** Round pockets cut into the back face (the plane y = pk.y, the normal −y) of the boxes that follow: [{ x, z, r, d, y }]. */
+  let PK = [];
+  /** The pockets of PK whose circle lies inside the rectangle xa…xb × za…zb of the plane y (a pocket cut across two boxes is not cut). */
+  const pocketsIn = (xa, xb, za, zb, y) =>
+    PK.filter(
+      k =>
+        Math.abs(k.y - y) < 1e-6 &&
+        k.x - k.r > xa + 0.2 &&
+        k.x + k.r < xb - 0.2 &&
+        k.z - k.r > za + 0.2 &&
+        k.z + k.r < zb - 0.2
+    );
+  /** The rectangle xa…xb × za…zb of the plane y, normal −y, as two triangles. */
+  const rectFace = (a, xa, xb, za, zb, y) => {
+    tri(a, [xa, y, za], [xb, y, za], [xb, y, zb]);
+    tri(a, [xa, y, za], [xb, y, zb], [xa, y, zb]);
+  };
+  /**
+   * The rectangle xa…xb × za…zb of the plane y (normal −y) with a round hole pk (the hole lies inside), the wall of the pocket
+   * (normals to the axis) and its floor at the depth dd. The ring between the circle and the rectangle is cut by rays from the
+   * centre through the points of the circle and the corners of the rectangle, so the wall and the face share their vertices.
+   */
+  const pocketCell = (a, wall, floor, pk, xa, xb, za, zb, y, dd) => {
+    const n = segQ(28, pk.r);
+    const A = [];
+    for (let k = 0; k < n; k++) A.push((k / n) * TAU);
+    for (const [px, pz] of [
+      [xa, za],
+      [xb, za],
+      [xb, zb],
+      [xa, zb]
+    ]) {
+      const t = Math.atan2(pz - pk.z, px - pk.x);
+      A.push(t < 0 ? t + TAU : t);
+    }
+    A.sort((p, q) => p - q);
+    const U = A.filter((t, i) => i === 0 || t - A[i - 1] > 1e-6);
+    const P = (t, yy) => [pk.x + pk.r * Math.cos(t), yy, pk.z + pk.r * Math.sin(t)];
+    const Q = t => {
+      const dx = Math.cos(t),
+        dz = Math.sin(t);
+      const tx = dx > 1e-9 ? (xb - pk.x) / dx : dx < -1e-9 ? (xa - pk.x) / dx : 1e9,
+        tz = dz > 1e-9 ? (zb - pk.z) / dz : dz < -1e-9 ? (za - pk.z) / dz : 1e9;
+      const k = Math.min(tx, tz);
+      return [pk.x + k * dx, y, pk.z + k * dz];
+    };
+    const C = [pk.x, y + dd, pk.z];
+    for (let i = 0; i < U.length; i++) {
+      const t0 = U[i],
+        t1 = i + 1 < U.length ? U[i + 1] : U[0] + TAU;
+      tri(a, P(t0, y), Q(t0), Q(t1));
+      tri(a, P(t0, y), Q(t1), P(t1, y));
+      tri(wall, P(t0, y), P(t1, y), P(t1, y + dd));
+      tri(wall, P(t0, y), P(t1, y + dd), P(t0, y + dd));
+      tri(floor, C, P(t0, y + dd), P(t1, y + dd));
+    }
+  };
+  /** The rectangle of the back face with the pockets of PK that lie inside it (one band per pocket); returns false if there is none. */
+  const pocketFace = (a, col, op, xa, xb, za, zb, y, th) => {
+    const ks = pocketsIn(xa, xb, za, zb, y).sort((p, q) => p.z - q.z);
+    const use = ks.filter((k, i) => i === 0 || k.z - ks[i - 1].z > k.r + ks[i - 1].r + 1);
+    if (!use.length) return false;
+    const rgb = Array.isArray(col) ? col : hex2rgb(col);
+    const wall = g(
+        rgb.map(v => v * 0.78),
+        op,
+        true
+      ),
+      floor = g(
+        rgb.map(v => v * 0.62),
+        op
+      );
+    let z = za;
+    use.forEach((k, i) => {
+      const zt = i + 1 < use.length ? (k.z + use[i + 1].z) / 2 : zb;
+      pocketCell(a, wall, floor, k, xa, xb, z, zt, y, Math.max(1, Math.min(k.d, th - 1)));
+      z = zt;
+    });
+    return true;
+  };
   const sweepFn = (pts, r, col, seg, op, caps) => {
     // r: one radius, or one per point (a profile along the path: ribs of a corrugated pipe, a taper)
     const Q = [],
@@ -381,6 +461,15 @@ export function MB(xf) {
     tag(t) {
       TAG = t || '';
     },
+    /**
+     * Round pockets for the boxes (box, rbox) that follow: [{ x, z, r, d, y }] — the centre (x, z) in the plane y of the back face
+     * (the normal −y), radius r, depth d (limited by the thickness of the box). A pocket is cut into the box whose back face holds
+     * the whole circle (a flat cell of the rounded box), the wall and the floor are darker than the face; empty list — off.
+     * The cups of the hinges sit in such pockets of the door.
+     */
+    pockets(list) {
+      PK = list || [];
+    },
     smooth(v) {
       SM = !!v;
     },
@@ -406,13 +495,18 @@ export function MB(xf) {
         [x1, y1, z1],
         [x0, y1, z1]
       ];
+      const holed = PK.length > 0 && pocketFace(a, col, op, x0, x1, z0, z1, y0, y1 - y0);
       for (const f of [
         [0, 2, 1],
         [0, 3, 2],
         [4, 5, 6],
         [4, 6, 7],
-        [0, 1, 5],
-        [0, 5, 4],
+        ...(holed
+          ? []
+          : [
+              [0, 1, 5],
+              [0, 5, 4]
+            ]),
         [1, 2, 6],
         [1, 6, 5],
         [2, 3, 7],
@@ -466,8 +560,11 @@ export function MB(xf) {
           v[ic] = w;
           return proj(v);
         };
+        const back = PK.length > 0 && ia === 1 && !s;
         for (let i = 0; i + 1 < B.length; i++)
           for (let j = 0; j + 1 < C.length; j++) {
+            // the back face (normal −y): B runs along z, C along x
+            if (back && pocketFace(a, col, op, C[j], C[j + 1], B[i], B[i + 1], fix, y1 - y0)) continue;
             const p00 = P_(B[i], C[j]),
               p10 = P_(B[i + 1], C[j]),
               p11 = P_(B[i + 1], C[j + 1]),

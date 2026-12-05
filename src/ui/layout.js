@@ -103,7 +103,8 @@ function fitInsets() {
   if (bar && formNow() !== 'phone') out.top = Math.max(0, bar.bottom + 12 - c.top);
   const dock = over('#dock');
   if (dock && !(formNow() === 'phone')) out.bottom = Math.max(0, c.bottom - dock.top + 12);
-  const side = over('#side');
+  const sd = $('#side');
+  const side = sd && sd.classList && sd.classList.contains && sd.classList.contains('open') ? over('#side') : null;
   if (side && formNow() === 'desk') out.right = Math.max(0, c.right - side.left + 12);
   return out;
 }

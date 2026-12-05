@@ -49,7 +49,7 @@ Messages to the user: the command-line log (last three lines)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `log` | 11 | э | (shell 21, building 17, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, views 6, furniture 5, hvac 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
+| `log` | 11 | э | (shell 22, building 17, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, views 6, furniture 5, hvac 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
 
 ### src/blocks/uikit/popfit.js (67 строк)
 

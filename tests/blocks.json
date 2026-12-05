@@ -1545,5 +1545,17 @@
     "plumbing",
     "catalog",
     "view3d"
+  ],
+  "900-furniture-hinge-kinematics.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "901-furniture-hinge-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "920-uc1-side-burger-compact-browser.test.js": [
+    "shell"
   ]
 }

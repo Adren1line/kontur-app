@@ -23,7 +23,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (97 из 141) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (99 из 143) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -79,16 +79,16 @@
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 17 / 52 | ок |
-| kernel | 0 | 29 / 55 | ок |
+| kernel | 0 | 30 / 56 | ок |
 | model | 1 | 29 / 185 | ок |
 | catalog | 2 | 11 / 58 | ок |
 | checks | 2 | 4 / 7 | ок |
-| commands | 2 | 22 / 69 | ок |
+| commands | 2 | 23 / 70 | ок |
 | io | 2 | 5 / 25 | ок |
 | routing | 2 | 5 / 26 | ок |
 | spec | 2 | 7 / 12 | ок |
-| uikit | 2 | 28 / 73 | ок |
-| view2d | 2 | 21 / 73 | ок |
+| uikit | 2 | 29 / 74 | ок |
+| view2d | 2 | 22 / 74 | ок |
 | view3d | 2 | 13 / 55 | ок |
 | building | 3a | 13 / 97 | ок |
 | drafting | 3a | 10 / 28 | ок |
@@ -123,17 +123,18 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 817 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 819 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
+| `src/ui/compact.js` | 73 | Compact mode of the interface: one button («Компактно» in the first row, then the small round button in the corner), the key F4 and the command КОМПАКТ hide ev… |
 | `src/ui/context-menu.js` | 232 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
 | `src/ui/keyboard.js` | 231 | Keyboard shortcuts and mode toggles |
 | `src/ui/layer-switch.js` | 217 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
 | `src/ui/layers-panel.js` | 120 | Layers panel |
-| `src/ui/layout.js` | 530 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
-| `src/ui/menubar.js` | 740 | Menu bar and small dialogs |
+| `src/ui/layout.js` | 531 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
+| `src/ui/menubar.js` | 750 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 340 | Engineering dialog (groups, panel, collector) |
 | `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
@@ -141,7 +142,7 @@
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
 | `src/ui/properties.js` | 728 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 93 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
-| `src/ui/responsive.js` | 364 | Phones, tablets and laptops with a touchpad |
+| `src/ui/responsive.js` | 370 | Phones, tablets and laptops with a touchpad |
 | `src/ui/rot-widget.js` | 148 | Corner widget of the screen rotation: a compact plaque in the bottom-right corner of the plan field (and of the active viewport window of a sheet) with the com… |
 | `src/ui/screen-hide.js` | 140 | On-screen visibility of single objects: «Скрыть выделенное», «Скрыть остальное», «Скрыть всё», «Вернуть всё» and «Показать выделенное» (zoom to the selection)… |
 | `src/ui/screen-rotate.js` | 128 | Screen rotation of the 2D plan: the command ПОВОРОТЭКРАНА (angle by number, [Линия] — a wall or a line becomes horizontal, [+90], [−90], [Сброс]), the item of… |
@@ -159,7 +160,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 519 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 35 модулей, 13678 строк.
+Итого: 36 модулей, 13770 строк.
 <!-- auto:end -->
 
 ## Инварианты

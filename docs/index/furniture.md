@@ -49,62 +49,62 @@ Constructor of the case furniture generator: product templates, sizes and gaps, 
 | `cwGeneral` | 857 | в | General view (A3): fronts of every wall with opening marks and dimensions |
 | `cwGeneralInside` | 932 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
 
-### src/blocks/furniture/casework.js (2220 строк)
+### src/blocks/furniture/casework.js (2232 строк)
 
 Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CW_PR` | 35 | в |  |
-| `CW_FT` | 50 | в | Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m² |
-| `CW_MILL` | 93 | в |  |
-| `CW_GLASS` | 101 | в |  |
-| `CW_HD` | 110 | в | Handles: projection from the front (mm) matters for the opening next to a wall |
-| `CW_HCOL` | 120 | в |  |
-| `CW_HINGE` | 126 | в |  |
-| `CW_SL` | 131 | в |  |
-| `CW_SLF` | 135 | в |  |
-| `CW_ZK` | 141 | в |  |
-| `CW_SP` | 153 | в | Interior presets of a section, zones from the bottom up (h 0 — takes the rest) |
-| `cwDefaults` | 212 | в |  |
-| `cwFT` | 256 | — |  |
-| `cwRuns` | 259 | — |  |
-| `cwXF` | 269 | в |  |
-| `cwGeom` | 279 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
-| `cwSpacers` | 376 | — | Spacers next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), behind sliding d… |
-| `cwItems` | 399 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
-| `cwZones` | 446 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
-| `cwLeaves` | 474 | в |  |
-| `cwHingedFronts` | 478 | — |  |
-| `cwCoupe` | 537 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
-| `cwCoupeJoints` | 570 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
-| `cwRound` | 577 | — |  |
-| `cwUnits` | 582 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
-| `cwHingeName` | 872 | — |  |
-| `cwOverlay` | 881 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
-| `cwHingePick` | 886 | — | Hinge and plate model of a hinged door (by the overlay), or null |
-| `cwHinges` | 890 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
-| `cwFrontKg` | 893 | — |  |
-| `cwHardware` | 896 | в |  |
-| `cwMass` | 1037 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
-| `cwChecks` | 1059 | в |  |
-| `cwLiftGap` | 1217 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
-| `cwApply` | 1225 | в | Applies a product template: settings and sections with interiors for every run |
-| `cwShade` | 1315 | — |  |
-| `cwFrontMesh` | 1321 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
-| `cwHandleMesh` | 1439 | — |  |
-| `cwMeshes` | 1567 | в | Meshes of the whole product in world coordinates |
-| `cwFoot` | 1794 | — |  |
-| `cwDraw` | 1801 | — |  |
-| `cwPanelForm` | 1892 | — |  |
-| `XT.casework` | 1949 | — |  |
-| `cwRaySeg` | 2069 | — |  |
-| `cwRay` | 2078 | — |  |
-| `cwNiche` | 2091 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
-| `cwWallAt` | 2119 | — |  |
-| `cwCreate` | 2123 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
-| `mkCasework` | 2134 | — |  |
-| `defineTools: casework` | 2214 | — | Корпусная мебель по стенам (генератор) |
+| `CW_PR` | 44 | в |  |
+| `CW_FT` | 59 | в | Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m² |
+| `CW_MILL` | 102 | в |  |
+| `CW_GLASS` | 110 | в |  |
+| `CW_HD` | 119 | в | Handles: projection from the front (mm) matters for the opening next to a wall |
+| `CW_HCOL` | 129 | в |  |
+| `CW_HINGE` | 135 | в |  |
+| `CW_SL` | 140 | в |  |
+| `CW_SLF` | 144 | в |  |
+| `CW_ZK` | 150 | в |  |
+| `CW_SP` | 162 | в | Interior presets of a section, zones from the bottom up (h 0 — takes the rest) |
+| `cwDefaults` | 221 | в |  |
+| `cwFT` | 265 | — |  |
+| `cwRuns` | 268 | — |  |
+| `cwXF` | 278 | в |  |
+| `cwGeom` | 288 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
+| `cwSpacers` | 385 | — | Spacers next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), behind sliding d… |
+| `cwItems` | 408 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
+| `cwZones` | 455 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
+| `cwLeaves` | 483 | в |  |
+| `cwHingedFronts` | 487 | — |  |
+| `cwCoupe` | 546 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
+| `cwCoupeJoints` | 579 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
+| `cwRound` | 586 | — |  |
+| `cwUnits` | 591 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
+| `cwHingeName` | 881 | — |  |
+| `cwOverlay` | 890 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
+| `cwHingePick` | 895 | — | Hinge and plate model of a hinged door (by the overlay), or null |
+| `cwHinges` | 899 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
+| `cwFrontKg` | 902 | — |  |
+| `cwHardware` | 905 | в |  |
+| `cwMass` | 1046 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
+| `cwChecks` | 1068 | в |  |
+| `cwLiftGap` | 1226 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
+| `cwApply` | 1234 | в | Applies a product template: settings and sections with interiors for every run |
+| `cwShade` | 1324 | — |  |
+| `cwFrontMesh` | 1330 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
+| `cwHandleMesh` | 1448 | — |  |
+| `cwMeshes` | 1576 | в | Meshes of the whole product in world coordinates |
+| `cwFoot` | 1806 | — |  |
+| `cwDraw` | 1813 | — |  |
+| `cwPanelForm` | 1904 | — |  |
+| `XT.casework` | 1961 | — |  |
+| `cwRaySeg` | 2081 | — |  |
+| `cwRay` | 2090 | — |  |
+| `cwNiche` | 2103 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
+| `cwWallAt` | 2131 | — |  |
+| `cwCreate` | 2135 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
+| `mkCasework` | 2146 | — |  |
+| `defineTools: casework` | 2226 | — | Корпусная мебель по стенам (генератор) |
 
 ### src/blocks/furniture/checks-furniture.js (26 строк)
 

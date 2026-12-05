@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.144 — петли с шарниром, плавная правая панель, компактный режим
+
+`furniture/hw-models.js`: `hwHingePose`, `hwDoorMotion`, `hwCupPockets`; части и оси петли — `meta.kin` (`tools/gen-blum.js`, `splitHinge`). `core/mesh.js`: `MB.pockets` — круглое гнездо в грани следующего `box` / `rbox`. `ui/compact.js` — компактный режим (`themeState.UI.compact`); `syncBurger` в `ui/menubar.js`; закрытая правая панель остаётся в раскладке (прозрачная, `visibility: hidden`), отступ справа в `fitInsets` — только у открытой.
+
 ## v59.143 — процедуры проекта в репозитории
 
 Код программы не менялся. В репозитории отслеживаются `.claude/skills/` и `.claude/agents/` (рабочие папки `.claude/worktrees/` — нет); скрипты выпуска и приёма — `tools/release.sh`, `tools/release-notes.py`, `tools/merge-resolve.sh`, `tools/quick-check.sh`; заметки выпуска пишутся в неотслеживаемую `work/rel/`.

@@ -20,7 +20,49 @@
       "col": "#cfd3d8"
     }
   },
-  "parts": [],
+  "parts": [
+    {
+      "id": "cup",
+      "tag": "Blum 71M2650 петля",
+      "select": {
+        "mat": "mat0",
+        "comp": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "arm",
+      "tag": "Blum 71M2650 петля",
+      "select": {
+        "mat": "mat0",
+        "comp": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "linkA",
+      "tag": "Blum 71M2650 петля",
+      "select": {
+        "mat": "mat0",
+        "comp": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "linkB",
+      "tag": "Blum 71M2650 петля",
+      "select": {
+        "mat": "mat0",
+        "comp": [
+          3
+        ]
+      }
+    }
+  ],
   "meta": {
     "size": [
       37,
@@ -36,6 +78,83 @@
     "frame": "plate",
     "cupIn": 16,
     "hole": "cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange",
+    "kin": {
+      "type": "4bar",
+      "axis": "z",
+      "pins": [
+        {
+          "id": "armA",
+          "link": "A",
+          "on": "arm",
+          "p": [
+            -24.71,
+            -39.4
+          ],
+          "r": 2.91,
+          "z": [
+            -5.47,
+            5.47
+          ]
+        },
+        {
+          "id": "cupA",
+          "link": "A",
+          "on": "cup",
+          "p": [
+            -6.7,
+            -45.3
+          ],
+          "r": 3,
+          "z": [
+            -5.47,
+            5.47
+          ]
+        },
+        {
+          "id": "armB",
+          "link": "B",
+          "on": "arm",
+          "p": [
+            -16.15,
+            -29.32
+          ],
+          "r": 2.94,
+          "z": [
+            -5.47,
+            5.47
+          ]
+        },
+        {
+          "id": "cupB",
+          "link": "B",
+          "on": "cup",
+          "p": [
+            -2.2,
+            -41.2
+          ],
+          "r": 2.55,
+          "z": [
+            -5.47,
+            5.47
+          ]
+        }
+      ],
+      "len": {
+        "A": 18.95,
+        "B": 18.32
+      },
+      "door": [
+        "cup"
+      ],
+      "panel": [
+        "arm"
+      ],
+      "links": {
+        "A": "linkA",
+        "B": "linkB"
+      },
+      "note": "оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle"
+    },
     "overlay": "полунакладная",
     "overlaySrc": "https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)",
     "angle": 100,

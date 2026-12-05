@@ -39,7 +39,7 @@
 | `CAD` | `src/blocks/view2d/render.js` | drafting (1), io (1) |
 | `cur` | `src/blocks/view2d/render.js` | shell (4), view3d (2), commands (1), drafting (1) |
 | `devTag` | `src/blocks/view2d/render.js` | electrical (1) |
-| `dirty` | `src/blocks/view2d/render.js` | shell (10), views (9), drafting (3), view3d (3), commands (2), building (1), checks (1), io (1), network (1) |
+| `dirty` | `src/blocks/view2d/render.js` | shell (11), views (9), drafting (3), view3d (3), commands (2), building (1), checks (1), io (1), network (1) |
 | `drawDev` | `src/blocks/view2d/render.js` | commands (1), electrical (1) |
 | `drawDuct` | `src/blocks/view2d/render.js` | commands (1), hvac (1) |
 | `drawEnt` | `src/blocks/view2d/render.js` | building (8), drafting (6), furniture (4), hvac (4), network (3), commands (2), electrical (2), heating (1), shell (1), views (1) |

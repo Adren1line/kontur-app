@@ -26,7 +26,7 @@
 | Имя | Модуль | Используют |
 |---|---|---|
 | `bus` | `src/core/bus.js` | plumbing (2), catalog (1), model (1) |
-| `$` | `src/core/env.js` | shell (27), view3d (7), plumbing (5), building (4), furniture (4), drafting (3), views (3), finishes (2), io (2), spec (2), uikit (2), electrical (1), hvac (1) |
+| `$` | `src/core/env.js` | shell (28), view3d (7), plumbing (5), building (4), furniture (4), drafting (3), views (3), finishes (2), io (2), spec (2), uikit (2), electrical (1), hvac (1) |
 | `APP_VER` | `src/core/env.js` | io (1), shell (1) |
 | `C` | `src/core/env.js` | building (11), drafting (5), furniture (5), hvac (5), electrical (3), network (3), plumbing (2), commands (1), finishes (1), heating (1), io (1), shell (1), view2d (1), views (1) |
 | `cin` | `src/core/env.js` | shell (12), building (2), plumbing (2), commands (1), drafting (1), electrical (1), hvac (1), io (1), uikit (1), view2d (1), view3d (1) |

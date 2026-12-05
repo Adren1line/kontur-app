@@ -46,9 +46,10 @@
       return d;
     };
     const pts = () => {
-      const o = { P: [], vol: 0, smooth() {}, tag() {} };
+      const o = { P: [], T: [], cur: '', vol: 0, smooth() {}, tag(t) { o.cur = t; } };
       o.tri3 = (col, a, b, c) => {
         o.P.push(a, b, c);
+        o.T.push(o.cur, o.cur, o.cur);
         o.vol += (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
       };
       return o;
@@ -93,10 +94,12 @@
       const cx = (Math.min(...cb.map(p => p[0])) + Math.max(...cb.map(p => p[0]))) / 2;
       near(cx, 100 + sg * pk.hinge.meta.cupIn, 0.6, 'cup centre ' + side + ov);
       // the plate: the back plane lies on the panel, the body goes into the interior, the middle is 38.2 mm behind the door face
-      const xs = mp.P.map(p => p[0]);
+      const PP = mp.P.filter((p, i) => /ответная планка/.test(mp.T[i])); // the arm and the links of the hinge go to the same builder
+      ok(PP.length > 0 && PP.length < mp.P.length, 'the builder of the panel holds the plate and the arm of the hinge');
+      const xs = PP.map(p => p[0]);
       near(sg > 0 ? Math.min(...xs) : Math.max(...xs), 100, 0.1, 'plate back on the panel face');
       near(sg > 0 ? Math.max(...xs) : Math.min(...xs), 100 + sg * 8.5, 0.2, 'plate 8.5 into the interior');
-      near((Math.min(...mp.P.map(p => p[1])) + Math.max(...mp.P.map(p => p[1]))) / 2, 500 - 38.2, 0.7, 'plate middle behind the door');
+      near((Math.min(...PP.map(p => p[1])) + Math.max(...PP.map(p => p[1]))) / 2, 500 - 38.2, 0.7, 'plate middle behind the door');
       // the winding of the mirror image stays outward (the volume keeps the sign)
       ok(mh.vol > 0 && mp.vol > 0, `volumes positive ${side}${ov}: ${mh.vol} ${mp.vol}`);
       // the arm reaches the plate: the nearest points of the hinge to the plate back plane are within 4 mm of the plate interface

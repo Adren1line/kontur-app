@@ -21,7 +21,7 @@ import { undo } from '../core/history.js';
 import { selClear } from '../core/model-api.js';
 import { submit } from './command-line.js';
 import { escape } from './keyboard.js';
-import { menubarState, openMenu } from './menubar.js';
+import { menubarState, openMenu, syncBurger } from './menubar.js';
 import { saveUI, themeState } from './theme.js';
 import { hideMenus } from './toolbar.js';
 
@@ -134,6 +134,12 @@ export function initResponsive() {
     .join('');
   document.body.appendChild(quick);
   const closeMenu = () => document.documentElement.classList.remove('mopen');
+  // the drawer of the phone: the burger follows the «mopen» class of <html>
+  if (typeof MutationObserver !== 'undefined')
+    new MutationObserver(syncBurger).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
   bm.onclick = ev => {
     ev.stopPropagation();
     if (RESP.form === 'phone') document.documentElement.classList.toggle('mopen');

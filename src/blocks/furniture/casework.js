@@ -27,7 +27,16 @@ import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openCasework } from './casework-ui.js';
 import { openFurnDraw } from './furniture-drawings.js';
-import { hwDrawerModel, hwHingePick, hwHingeZs, hwPutDrawer, hwPutHinges, hwReady } from './hw-models.js';
+import {
+  hwCupPockets,
+  hwDoorMotion,
+  hwDrawerModel,
+  hwHingePick,
+  hwHingeZs,
+  hwPutDrawer,
+  hwPutHinges,
+  hwReady
+} from './hw-models.js';
 import { kitNormal } from './kitchen.js';
 import { partCol, partsToCut } from './parts-editor.js';
 
@@ -1685,7 +1694,8 @@ export function cwMeshes(e) {
     }
   }
   // fronts (optionally open)
-  const ang = ((+c.hingeAng || 110) > 100 ? 95 : 90) * (Math.PI / 180);
+  // the angle of the opened doors: 95° for the hinges of 110° and 155°, otherwise 90°; cfg.openAng (degrees, no field in the dialog) sets another one
+  const ang = (c.openAng >= 0 ? +c.openAng : (+c.hingeAng || 110) > 100 ? 95 : 90) * (Math.PI / 180);
   for (const f of G.fronts) {
     const R = f.R;
     const base = cwXF(R);
@@ -1737,14 +1747,27 @@ export function cwMeshes(e) {
     }
     let xf = base;
     const y0 = G.yF;
+    // the hinges of a door with a model: the door moves as the cup of the hinge does, the cups sit in round pockets of the door
+    const hp = f.kind === 'door' && !f.ft.bare && !f.ft.alu ? cwHingePick(f) : null;
+    const hxi = f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1;
+    const hzs = hp ? hwHingeZs(f.z1 - f.z0, cwHinges(f)) : null;
+    const opened = c.showOpen ? ang : 0;
     if (c.showOpen && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
       if (f.kind === 'door') {
-        const s = f.hinge === 'L' ? 1 : -1;
-        const px = f.hinge === 'L' ? f.x0 : f.x1,
-          py = y0 + f.ft.t;
-        const ca = Math.cos(ang * s),
-          sa = Math.sin(ang * s);
-        xf = (x, y, z) => base(px + (x - px) * ca - (y - py) * sa, py + (x - px) * sa + (y - py) * ca, z);
+        const mot = hp ? hwDoorMotion(hp, f.hinge, hxi, y0, ang) : null;
+        if (mot) {
+          xf = (x, y, z) => {
+            const q = mot(x, y, z);
+            return base(q[0], q[1], q[2]);
+          };
+        } else {
+          const s = f.hinge === 'L' ? 1 : -1;
+          const px = f.hinge === 'L' ? f.x0 : f.x1,
+            py = y0 + f.ft.t;
+          const ca = Math.cos(ang * s),
+            sa = Math.sin(ang * s);
+          xf = (x, y, z) => base(px + (x - px) * ca - (y - py) * sa, py + (x - px) * sa + (y - py) * ca, z);
+        }
       } else if (f.kind === 'drawer') {
         const d = (f.NL || 450) * 0.7;
         xf = (x, y, z) => base(x, y + d, z);
@@ -1761,22 +1784,11 @@ export function cwMeshes(e) {
       }
     }
     const mb = MB(xf);
+    if (hp) mb.pockets(hwCupPockets(hp, f.hinge, hxi, y0, f.z0, hzs));
     cwFrontMesh(mb, c, f.ft, f.x0, f.x1, f.z0, f.z1, y0, {});
+    mb.pockets(null);
     if (f.kind !== 'fixed') cwHandleMesh(mb, c, f, y0, f.kind === 'door' ? 'door' : 'drawer');
-    if (f.kind === 'door' && !f.ft.bare && !f.ft.alu) {
-      const hp = cwHingePick(f);
-      if (hp)
-        hwPutHinges(
-          mb,
-          mbOf(R),
-          hp,
-          f.hinge,
-          f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1,
-          y0,
-          f.z0,
-          hwHingeZs(f.z1 - f.z0, cwHinges(f))
-        );
-    }
+    if (hp) hwPutHinges(mb, mbOf(R), hp, f.hinge, hxi, y0, f.z0, hzs, opened);
     const dbox = f.kind === 'drawer' && tbox ? hwDrawerModel(f.NL || 450) : null;
     if (dbox) hwPutDrawer(mb, dbox, (f.ix0 + f.ix1) / 2, f.ix1 - f.ix0 - 8, y0, f.z0 + 16);
     else if (f.kind === 'drawer' && c.showOpen) {

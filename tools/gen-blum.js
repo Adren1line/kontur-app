@@ -49,6 +49,7 @@ function bbox(P) {
   return { lo, hi };
 }
 const r1 = x => Math.round(x * 10) / 10;
+const r2 = x => Math.round(x * 100) / 100;
 /** Planes normal to an axis: [{ v, s (normal sign), area }] by area descending. */
 function planes(o, ax) {
   const d = new Map();
@@ -230,6 +231,175 @@ function folders() {
   return out;
 }
 const mats = o => [...new Set(o.F.map(f => f.m))];
+
+/**
+ * Connected parts of the OBJ numbered as the baker numbers them (tools/models.js `components`: welded by 0.05 mm, sorted by the
+ * number of welded vertices, then by the lower corner): the index is what `parts[].select.comp` of model.json means.
+ * @returns {{ fi: number[], nv: number, lo: number[], hi: number[] }[]}
+ */
+function bakerComps(o) {
+  const key = v => v.map(x => Math.round(x / 0.05)).join();
+  const wid = new Map(),
+    par = [];
+  const id = i => {
+    const k = key(o.V[i]);
+    if (!wid.has(k)) (wid.set(k, par.length), par.push(par.length));
+    return wid.get(k);
+  };
+  const find = x => {
+    while (par[x] !== x) x = par[x] = par[par[x]];
+    return x;
+  };
+  const w = o.F.map(f => f.ix.map(id));
+  for (const q of w) for (const a of q) par[find(a)] = find(q[0]);
+  const g = new Map();
+  o.F.forEach((f, i) => {
+    const r = find(w[i][0]);
+    if (!g.has(r)) g.set(r, { fi: [], vs: new Set(), lo: [1e9, 1e9, 1e9], hi: [-1e9, -1e9, -1e9] });
+    const c = g.get(r);
+    c.fi.push(i);
+    for (const q of w[i]) c.vs.add(q);
+    for (const j of f.ix) for (let k = 0; k < 3; k++) ((c.lo[k] = Math.min(c.lo[k], o.V[j][k])), (c.hi[k] = Math.max(c.hi[k], o.V[j][k])));
+  });
+  return [...g.values()]
+    .map(c => ({ fi: c.fi, nv: c.vs.size, lo: c.lo, hi: c.hi }))
+    .sort((a, b) => b.nv - a.nv || a.lo[0] - b.lo[0] || a.lo[1] - b.lo[1] || a.lo[2] - b.lo[2]);
+}
+/** Seeded generator (mulberry32): the fits below must give the same numbers on every run. */
+function prng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+/** Least squares circle through the points (x, y): [cx, cy, r] (algebraic fit), or null. */
+function circleFit(P) {
+  // x² + y² = 2·cx·x + 2·cy·y + c  →  3×3 normal equations
+  const A = [
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0]
+    ],
+    b = [0, 0, 0];
+  for (const [x, y] of P) {
+    const r = [2 * x, 2 * y, 1],
+      t = x * x + y * y;
+    for (let i = 0; i < 3; i++) {
+      b[i] += r[i] * t;
+      for (let j = 0; j < 3; j++) A[i][j] += r[i] * r[j];
+    }
+  }
+  for (let i = 0; i < 3; i++) {
+    let m = i;
+    for (let k = i + 1; k < 3; k++) if (Math.abs(A[k][i]) > Math.abs(A[m][i])) m = k;
+    if (Math.abs(A[m][i]) < 1e-9) return null;
+    [A[i], A[m]] = [A[m], A[i]];
+    [b[i], b[m]] = [b[m], b[i]];
+    for (let k = i + 1; k < 3; k++) {
+      const f = A[k][i] / A[i][i];
+      for (let j = i; j < 3; j++) A[k][j] -= f * A[i][j];
+      b[k] -= f * b[i];
+    }
+  }
+  const s = [0, 0, 0];
+  for (let i = 2; i >= 0; i--) {
+    let v = b[i];
+    for (let j = i + 1; j < 3; j++) v -= A[i][j] * s[j];
+    s[i] = v / A[i][i];
+  }
+  const r2 = s[2] + s[0] * s[0] + s[1] * s[1];
+  return r2 > 0 ? [s[0], s[1], Math.sqrt(r2)] : null;
+}
+/**
+ * The round ends of a plate (a hinge link) seen along Z: circles of radius rMin…rMax found among the vertices by RANSAC
+ * (3 points → circle, the most points within tol), refitted by least squares; the next circle is looked for outside the
+ * points of the previous one and at least `sep` mm away. Returns up to `n` circles [cx, cy, r, inliers].
+ */
+function endCircles(P, n, rMin, rMax, tol, sep) {
+  const rnd = prng(20241205);
+  let rest = P.slice();
+  const out = [];
+  for (let k = 0; k < n; k++) {
+    let best = null;
+    for (let it = 0; it < 6000 && rest.length >= 8; it++) {
+      const q = [0, 0, 0].map(() => rest[Math.floor(rnd() * rest.length)]);
+      const c = circleFit(q);
+      if (!c || c[2] < rMin || c[2] > rMax || out.some(o => Math.hypot(o[0] - c[0], o[1] - c[1]) < sep)) continue;
+      let m = 0;
+      for (const p of rest) if (Math.abs(Math.hypot(p[0] - c[0], p[1] - c[1]) - c[2]) < tol) m++;
+      if (!best || m > best.m) best = { c, m };
+    }
+    if (!best || best.m < 8) break;
+    const inl = rest.filter(p => Math.abs(Math.hypot(p[0] - best.c[0], p[1] - best.c[1]) - best.c[2]) < tol);
+    const f = circleFit(inl) || best.c;
+    out.push([f[0], f[1], f[2], inl.length]);
+    rest = rest.filter(p => Math.abs(Math.hypot(p[0] - f[0], p[1] - f[1]) - f[2]) > tol);
+  }
+  return out;
+}
+/**
+ * Splits a CLIP hinge (one material, five connected parts) into the parts of its four-bar linkage and finds the axes of the hinge:
+ * `cup` (rides with the door), `arm` (the arm and its insert, stays on the plate), `linkA` and `linkB` (the two links). The pins
+ * are the round ends of the links (cylinders along Z, circles fitted to the vertices); the arm ends lie at the smaller X. Adds
+ * `J.parts` and `meta.kin` (pins [x, y] in the frame of the card, radii, the z-range of the pin, the link lengths); returns false
+ * (the hinge stays one piece) when the file does not have the expected structure.
+ */
+function splitHinge(o, J, meta) {
+  const mt = mats(o);
+  if (mt.length !== 1) return false;
+  const C = bakerComps(o).map((c, i) => ({ ...c, i, d: c.hi.map((h, k) => h - c.lo[k]) }));
+  if (C.length !== 5) return false;
+  const cup = C.filter(c => c.d[2] > 50);
+  const rest = C.filter(c => c.d[2] <= 50).sort((a, b) => b.d[2] - a.d[2]);
+  if (cup.length !== 1) return false;
+  const [arm, inner, l1, l2] = rest;
+  if (!(arm.d[1] > 60 && inner.d[1] > 30 && inner.d[1] < arm.d[1] && l1.d[1] < 30 && l2.d[1] < 30 && Math.abs(l1.d[2] - l2.d[2]) < 0.2)) return false;
+  const links = [l1, l2].sort((a, b) => a.lo[1] - b.lo[1]); // A: the one that goes lower (to the door)
+  const pins = [];
+  const zr = [];
+  links.forEach((l, k) => {
+    const P = new Map();
+    for (const i of l.fi) for (const j of o.F[i].ix) P.set(o.V[j][0].toFixed(3) + ',' + o.V[j][1].toFixed(3), [o.V[j][0], o.V[j][1]]);
+    const cs = endCircles([...P.values()], 2, 2.2, 4.2, 0.08, 8);
+    if (cs.length !== 2) throw new Error(J.id + ': link ' + 'AB'[k] + ': ' + cs.length + ' round ends instead of 2');
+    cs.sort((a, b) => a[0] - b[0]); // the arm end has the smaller X
+    const nm = 'AB'[k];
+    pins.push({ id: 'arm' + nm, link: nm, on: 'arm', p: [r2(cs[0][0]), r2(cs[0][1])], r: r2(cs[0][2]) });
+    pins.push({ id: 'cup' + nm, link: nm, on: 'cup', p: [r2(cs[1][0]), r2(cs[1][1])], r: r2(cs[1][2]) });
+    zr.push([l.lo[2], l.hi[2]]);
+  });
+  const z = [r2(Math.min(...zr.map(v => v[0]))), r2(Math.max(...zr.map(v => v[1])))];
+  for (const p of pins) p.z = z;
+  const len = n => {
+    const a = pins.find(p => p.id === 'arm' + n),
+      c = pins.find(p => p.id === 'cup' + n);
+    return r2(Math.hypot(a.p[0] - c.p[0], a.p[1] - c.p[1]));
+  };
+  const mat = mt[0],
+    tag = J.materials[mat].tag;
+  J.parts = [
+    { id: 'cup', tag, select: { mat, comp: [cup[0].i] } },
+    { id: 'arm', tag, select: { mat, comp: [arm.i, inner.i] } },
+    { id: 'linkA', tag, select: { mat, comp: [links[0].i] } },
+    { id: 'linkB', tag, select: { mat, comp: [links[1].i] } }
+  ];
+  meta.kin = {
+    type: '4bar',
+    axis: 'z',
+    pins,
+    len: { A: len('A'), B: len('B') },
+    door: ['cup'],
+    panel: ['arm'],
+    links: { A: 'linkA', B: 'linkB' },
+    note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+  };
+  return true;
+}
+
 const HINGE_COL = '#cfd3d8',
   RUN_COL = '#b9bec4';
 
@@ -288,6 +458,7 @@ function build(F) {
       meta.frame = 'plate';
       meta.cupIn = r1(-meta.cupX);
       meta.hole = 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange';
+      if (!splitHinge(o, J, meta)) J.note = 'шарнир не разделён на части: структура файла не как у петель CLIP (пять связных частей)';
     } else if (art0 === '38C315B3.1') {
       meta.frame = 'own';
       meta.scale = 0.007;

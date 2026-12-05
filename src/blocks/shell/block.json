@@ -29,6 +29,7 @@
     "src/app/boot.js",
     "src/ui/browser-panel.js",
     "src/ui/catalog.js",
+    "src/ui/compact.js",
     "src/ui/command-line.js",
     "src/ui/context-menu.js",
     "src/ui/forms.js",

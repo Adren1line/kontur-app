@@ -5,11 +5,12 @@
 <style>/*__CSS__*/</style>
 
 <div id="app">
-  <button id="bMenu" class="burger" aria-label="Меню: файл, о программе" aria-haspopup="menu" title="Меню: файл, о программе"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M7 12h26M7 20h26M7 28h26"/></svg></button>
+  <button id="bMenu" class="burger" aria-label="Меню: файл, о программе" aria-haspopup="menu" title="Меню: файл, о программе"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="bm-a" d="M0 0H14"/><path class="bm-b" d="M0 0H14"/><path class="bm-c" d="M0 0H14"/><rect class="bm-mark" x="15.5" y="1.5" width="3" height="3" fill="currentColor" stroke="none"/></svg></button>
   <nav id="mbar" role="menubar" aria-label="Главное меню"></nav>
   <div id="hr1">
     <button id="bUndo" class="ib2" title="Отменить (Ctrl+Z)" aria-label="Отменить">↶</button>
     <button id="bRedo" class="ib2" title="Вернуть (Ctrl+Y)" aria-label="Вернуть">↷</button>
+    <button id="bCompact" class="ib2" title="Компактный режим: убрать панели, оставить поле (F4)" aria-label="Компактный режим" aria-pressed="false"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
     <button id="bIss" class="chip chipb1" title="Проверки проекта: список замечаний" aria-haspopup="true"><span class="cap">Проверки</span><b id="issN" class="cnt">0</b><i class="car">▾</i></button>
     <span class="chip chipb1 split" id="catChip"><button id="bCat" title="Каталог моделей">Каталог<i class="car">▾</i></button><button id="bCatMore" class="more" title="Каталоги, конвертор, свои модели" aria-label="Каталог: ещё" aria-haspopup="true">⋮</button></span>
   </div>

@@ -3112,7 +3112,7 @@ export const LIBMODELS = [
     file: 'blum-70m2750-tl.kmb',
     bbox: [-44, -48.7, -28.5, -1.9, 29.5, 28.5],
     tris: 4036,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [42.1, 78.2, 57],
       kind: 'hinge',
@@ -3124,6 +3124,55 @@ export const LIBMODELS = [
       frame: 'plate',
       cupIn: 24.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-33.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-15.2, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-24.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-10.7, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'вкладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -3146,7 +3195,7 @@ export const LIBMODELS = [
     file: 'blum-70m2780-tl.kmb',
     bbox: [-44, -48.7, -28.5, -1.9, 29.5, 28.5],
     tris: 4281,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [42.1, 78.2, 57],
       kind: 'hinge',
@@ -3158,6 +3207,55 @@ export const LIBMODELS = [
       frame: 'plate',
       cupIn: 24.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-33.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-15.2, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-24.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-10.7, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'вкладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -3180,7 +3278,7 @@ export const LIBMODELS = [
     file: 'blum-71m2580.kmb',
     bbox: [-26, -48.7, -28.5, 10.95, 29.5, 28.5],
     tris: 3800,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [37, 78.2, 57],
       kind: 'hinge',
@@ -3192,6 +3290,55 @@ export const LIBMODELS = [
       frame: 'plate',
       cupIn: 6.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-15.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [2.8, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-6.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [7.3, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'накладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -3214,7 +3361,7 @@ export const LIBMODELS = [
     file: 'blum-71m2650.kmb',
     bbox: [-35.5, -48.7, -28.5, 1.5, 29.5, 28.5],
     tris: 4073,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [37, 78.2, 57],
       kind: 'hinge',
@@ -3226,6 +3373,55 @@ export const LIBMODELS = [
       frame: 'plate',
       cupIn: 16,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-24.71, -39.4],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-6.7, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-16.15, -29.32],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-2.2, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.32
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'полунакладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -3248,7 +3444,7 @@ export const LIBMODELS = [
     file: 'blum-71m2680.kmb',
     bbox: [-35.5, -48.7, -28.5, 1.45, 29.5, 28.5],
     tris: 4318,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [37, 78.2, 57],
       kind: 'hinge',
@@ -3260,6 +3456,55 @@ export const LIBMODELS = [
       frame: 'plate',
       cupIn: 16,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-24.71, -39.4],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-6.7, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-16.15, -29.32],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-2.2, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.32
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'полунакладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -3282,7 +3527,7 @@ export const LIBMODELS = [
     file: 'blum-71m2750.kmb',
     bbox: [-44, -48.7, -28.5, -1.9, 29.5, 28.5],
     tris: 4036,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [42.1, 78.2, 57],
       kind: 'hinge',
@@ -3294,6 +3539,55 @@ export const LIBMODELS = [
       frame: 'plate',
       cupIn: 24.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-33.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-15.2, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-24.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-10.7, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'вкладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
@@ -3316,7 +3610,7 @@ export const LIBMODELS = [
     file: 'blum-71m2780.kmb',
     bbox: [-44, -48.7, -28.5, -1.9, 29.5, 28.5],
     tris: 4281,
-    parts: ['body'],
+    parts: ['cup', 'arm', 'linkA', 'linkB'],
     meta: {
       size: [42.1, 78.2, 57],
       kind: 'hinge',
@@ -3328,6 +3622,55 @@ export const LIBMODELS = [
       frame: 'plate',
       cupIn: 24.5,
       hole: 'cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange',
+      kin: {
+        type: '4bar',
+        axis: 'z',
+        pins: [
+          {
+            id: 'armA',
+            link: 'A',
+            on: 'arm',
+            p: [-33.21, -39.39],
+            r: 2.91,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupA',
+            link: 'A',
+            on: 'cup',
+            p: [-15.2, -45.3],
+            r: 3,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'armB',
+            link: 'B',
+            on: 'arm',
+            p: [-24.64, -29.3],
+            r: 2.94,
+            z: [-5.47, 5.47]
+          },
+          {
+            id: 'cupB',
+            link: 'B',
+            on: 'cup',
+            p: [-10.7, -41.2],
+            r: 2.55,
+            z: [-5.47, 5.47]
+          }
+        ],
+        len: {
+          A: 18.95,
+          B: 18.33
+        },
+        door: ['cup'],
+        panel: ['arm'],
+        links: {
+          A: 'linkA',
+          B: 'linkB'
+        },
+        note: 'оси — цилиндры по Z (круглые концы звеньев, окружности по вершинам); чашка на двух осях cupA / cupB, плечо на armA / armB; длины звеньев — расстояние между осями закрытого положения; предел угла — meta.angle'
+      },
       overlay: 'вкладная',
       overlaySrc:
         'https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)',
