@@ -56,7 +56,7 @@
 | `leafColor` | `src/blocks/view2d/render.js` | view3d (1) |
 | `loop` | `src/blocks/view2d/render.js` | shell (1) |
 | `offsetLine` | `src/blocks/view2d/render.js` | drafting (1), finishes (1), view3d (1), views (1) |
-| `pathPoly` | `src/blocks/view2d/render.js` | building (16), electrical (6), hvac (6), drafting (5), finishes (5), furniture (5), plumbing (4), commands (1), heating (1), network (1), routing (1), view3d (1), views (1) |
+| `pathPoly` | `src/blocks/view2d/render.js` | building (16), electrical (6), hvac (6), drafting (5), finishes (5), furniture (5), plumbing (5), commands (1), heating (1), network (1), routing (1), view3d (1), views (1) |
 | `render` | `src/blocks/view2d/render.js` | shell (2), views (1) |
 | `renderHooks` | `src/blocks/view2d/render.js` | shell (2), views (1) |
 | `renderState` | `src/blocks/view2d/render.js` | shell (3), io (1) |

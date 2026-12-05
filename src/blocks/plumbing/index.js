@@ -2,6 +2,7 @@
 export { pipeAxisZ, pipeCross } from './crossings.js';
 export { drainH, drainName, drainY, pipeInWallZone } from './drains.js';
 export { FIXK, FIX_ACT, FIX_INFO } from './fixtures.js';
+export { leakRoute, leakZone, leakZones, leakZonesSet } from './leak-sensors.js';
 export { MF3, mf3GL, mf3Normals, mf3Pick, mf3Proj } from './manifold-3d.js';
 export { MFE, mf3Esc, mfeCmd, mfeOpen3D, mfeSelect, renderCollTab } from './manifold-ed.js';
 export { mfIsoModel } from './manifold-iso.js';

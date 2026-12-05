@@ -1045,8 +1045,11 @@ XT.fix = {
   map: (n, e, f, dA) => {
     n.p = f(e.p);
     n.rot = (e.rot || 0) + dA;
+    const K = FIXK[e.kind];
+    if (K && K.map) K.map(n, e, f, dA);
   },
   grips: (e, set) => [
+    ...((FIXK[e.kind] || {}).grips ? FIXK[e.kind].grips(e, set) : []),
     {
       p: e.p,
       apply: set((n, p) => {
@@ -1093,6 +1096,7 @@ XT.fix = {
       }
     }
     ctx.setLineDash([]);
+    if (K.draw2) K.draw2(e, o, ghost);
     if (!ghost && (NV.on || o.sel || o.hover || view.k > 0.12))
       for (const q of portsOf(e)) {
         const s = w2s(q.p);

@@ -1176,11 +1176,13 @@ export function mkFix(kind0) {
     riserW: 'СтоякВ',
     manifold: 'Коллектор',
     vtrap: 'Гидрозатвор',
-    fdrain: 'Трап'
+    fdrain: 'Трап',
+    leaksens: 'Датчик'
   };
   const opts = () => (fam || Object.keys(WORD)).filter(k => k !== kind && FIXK[k] && WORD[k]).map(k => WORD[k]);
   const mk = p => {
-    const pl = placeOnWall(p, 'wall');
+    // a fixture of the floor (a leak sensor, FIXK.<kind>.floor) stands where the point is, not at a wall
+    const pl = FIXK[kind].floor ? { host: null } : placeOnWall(p, 'wall');
     const near = pl.host && dist(pl.p, p) < 400;
     return {
       type: 'fix',
@@ -1228,6 +1230,7 @@ export function mkFix(kind0) {
         душ: 'shower',
         ванна: 'bath',
         трап: 'fdrain',
+        датчик: 'leaksens',
         лоток: 'fdrain',
         стиралка: 'washer',
         бойлер: 'boiler',

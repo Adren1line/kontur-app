@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.140 — датчики протечки
+
+- `plumbing/leak-sensors.js`: `FIXK.leaksens`, зона (`leakZone`), трасса (`leakRoute`), правило проверок `leak-sensors`; хуки `draw2`, `grips`, `map` в `XT.fix`. Тесты 892, 893.
+
 ## v59.139 — ревизия сантехники архива
 
 - `tools/gen-mfx.js`: рецепт `ports`, нарезка сцен `cropObj`; записи `mfcol-sep-6`, `mfcol-brass-7`, `mfcol-ppr-4`, 18 записей `mffit-*`; `manifold-arm.js` `armPick`, `mfPutTeeTurn`. Тесты 880, 881.

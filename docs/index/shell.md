@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (807 строк)
+### src/app/boot.js (813 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 294 | — |  |
-| `uiHooks.redraw` | 644 | — |  |
+| `xBoot` | 297 | — |  |
+| `uiHooks.redraw` | 650 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -175,7 +175,7 @@ Frame of the application window (docs/UI-LAYOUT.md): the burger and the header c
 | `syncSideTog` | 398 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
 | `initLayout` | 410 | в | Wires the frame to the page |
 
-### src/ui/menubar.js (731 строк)
+### src/ui/menubar.js (740 строк)
 
 Menu bar and small dialogs
 
@@ -185,20 +185,20 @@ Menu bar and small dialogs
 | `clickId` | 51 | — |  |
 | `drawModeItems` | 56 | — | «Настройки → Черчение»: the toggles of the mode strip (grid, step, ortho, angles, snap, tracking, …) as menu items |
 | `MENUS` | 75 | в |  |
-| `insertMenu` | 385 | — |  |
-| `fileAct` | 426 | — |  |
-| `menubarState` | 431 | в | Mutable state of this module that other modules read or change |
-| `renderMbar` | 434 | в |  |
-| `isPhoneForm` | 444 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
-| `mbarFit` | 450 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
-| `mbarMore` | 469 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
-| `openMenu` | 490 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
-| `closeMenu` | 515 | — |  |
-| `miniDlg` | 523 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
-| `openUI` | 526 | — |  |
-| `openHelp` | 640 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
-| `openAbout` | 662 | — |  |
-| `initMenubar` | 675 | в | Wires this module to the page (DOM events, initial UI state) |
+| `insertMenu` | 394 | — |  |
+| `fileAct` | 435 | — |  |
+| `menubarState` | 440 | в | Mutable state of this module that other modules read or change |
+| `renderMbar` | 443 | в |  |
+| `isPhoneForm` | 453 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
+| `mbarFit` | 459 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
+| `mbarMore` | 478 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
+| `openMenu` | 499 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
+| `closeMenu` | 524 | — |  |
+| `miniDlg` | 532 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
+| `openUI` | 535 | — |  |
+| `openHelp` | 649 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
+| `openAbout` | 671 | — |  |
+| `initMenubar` | 684 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/mep-dialog.js (340 строк)
 
@@ -389,7 +389,7 @@ Short labels for the interface
 | `scan` | 240 | — |  |
 | `initShortLabels` | 247 | в | Watches the page and shortens labels as panels are rebuilt |
 
-### src/ui/side-panel.js (510 строк)
+### src/ui/side-panel.js (520 строк)
 
 Side panel: tools of the workspace, help, issues
 
@@ -401,11 +401,11 @@ Side panel: tools of the workspace, help, issues
 | `setSideOpen` | 150 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
 | `initSide` | 161 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
 | `renderWS` | 207 | э | (drafting 1, view3d 1) |
-| `renderHelp` | 432 | в |  |
-| `selectAndShow` | 440 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
-| `showTab` | 455 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
-| `renderIssues` | 467 | э | (checks 1) |
-| `afterChange(order 20)` | 499 | — |  |
+| `renderHelp` | 442 | в |  |
+| `selectAndShow` | 450 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
+| `showTab` | 465 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
+| `renderIssues` | 477 | э | (checks 1) |
+| `afterChange(order 20)` | 509 | — |  |
 
 ### src/ui/skins-panel.js (375 строк)
 
@@ -636,7 +636,7 @@ Wall types dialog
 | `ctConsHTML` | 628 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
 | `ctBind` | 659 | — |  |
 
-### src/ui/workspaces.js (518 строк)
+### src/ui/workspaces.js (519 строк)
 
 Workspaces (which tools are shown), tooltips, help texts, flyouts
 
@@ -646,17 +646,17 @@ Workspaces (which tools are shown), tooltips, help texts, flyouts
 | `WSDEF` | 26 | в | Workspaces |
 | `WS` | 137 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
 | `TLBL` | 144 | в | Short names of the toolbar buttons (shown next to the icons) |
-| `HELP` | 300 | в |  |
-| `CMDHELP` | 314 | э | (commands 1) |
-| `curWS` | 394 | э | (views 1) |
-| `setWS` | 400 | э | (electrical 1, hvac 1, views 1) |
-| `wsApply` | 415 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
-| `uiHooks.entAdded` | 425 | — |  |
-| `initWsView` | 431 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
-| `toolBtn` | 446 | в |  |
-| `FLY` | 468 | э | (commands 1) |
-| `flyMenu` | 483 | — |  |
-| `defineTools: finish` | 504 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
-| `defineTools: joinwalls` | 508 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
-| `defineTools: pline` | 512 | — | Полилиния: отрезки, дуги, скругление |
-| `defineTools: arc` | 515 | — | Дуга (варианты построения) |
+| `HELP` | 301 | в |  |
+| `CMDHELP` | 315 | э | (commands 1) |
+| `curWS` | 395 | э | (views 1) |
+| `setWS` | 401 | э | (electrical 1, hvac 1, views 1) |
+| `wsApply` | 416 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
+| `uiHooks.entAdded` | 426 | — |  |
+| `initWsView` | 432 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
+| `toolBtn` | 447 | в |  |
+| `FLY` | 469 | э | (commands 1) |
+| `flyMenu` | 484 | — |  |
+| `defineTools: finish` | 505 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
+| `defineTools: joinwalls` | 509 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
+| `defineTools: pline` | 513 | — | Полилиния: отрезки, дуги, скругление |
+| `defineTools: arc` | 516 | — | Дуга (варианты построения) |

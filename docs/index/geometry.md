@@ -41,7 +41,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `dot` | 13 | э | (building 15, plumbing 9, drafting 7, finishes 6, electrical 5, furniture 4, views 3, commands 2, hvac 2, samples 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
 | `cross` | 14 | э | (drafting 3, building 2, io 2, view2d 2, commands 1, heating 1, hvac 1, plumbing 1) |
 | `len` | 15 | э | (drafting 4, building 2, commands 2, io 1, model 1, plumbing 1) |
-| `dist` | 16 | э | (building 20, drafting 13, plumbing 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, shell 3, view2d 3, views 3, commands 2, io 2, samples 2, agent 1, heating 1, model 1, routing 1, view3d 1) |
+| `dist` | 16 | э | (building 20, plumbing 14, drafting 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, shell 3, view2d 3, views 3, commands 2, io 2, samples 2, agent 1, heating 1, model 1, routing 1, view3d 1) |
 | `nrm` | 17 | э | (building 10, drafting 10, electrical 5, furniture 4, finishes 3, hvac 3, commands 2, plumbing 2, shell 2, view2d 2, views 2, heating 1, io 1, model 1, routing 1, view3d 1) |
 | `ang` | 21 | э | (drafting 11, building 5, finishes 3, electrical 2, view2d 2, commands 1, furniture 1, io 1, model 1, plumbing 1, shell 1) |
 | `polar` | 22 | э | (drafting 9, view2d 2, building 1, furniture 1, io 1, model 1, shell 1) |
@@ -50,7 +50,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `nAng` | 31 | э | (drafting 7, io 1, shell 1, uikit 1, view2d 1) |
 | `sweepOf` | 32 | э | (drafting 6, io 1) |
 | `angIn` | 36 | э | (drafting 3, model 1, view2d 1) |
-| `fmt` | 37 | э | (building 18, shell 12, views 8, drafting 7, finishes 6, hvac 6, plumbing 5, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
+| `fmt` | 37 | э | (building 18, shell 12, views 8, drafting 7, finishes 6, hvac 6, plumbing 6, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
 | `fmtMoney` | 41 | э | (shell 1) |
 | `clamp` | 42 | э | (building 8, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
 | `segPt` | 43 | э | (building 11, electrical 8, plumbing 8, hvac 5, finishes 4, drafting 3, furniture 3, commands 2, network 2, io 1, model 1, shell 1, view2d 1, views 1) |
@@ -62,7 +62,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `onArc` | 111 | э | (view2d 2, model 1) |
 | `polyArea` | 112 | э | (building 7, drafting 5, electrical 2, furniture 2, hvac 2, agent 1, commands 1, finishes 1, heating 1, io 1, network 1) |
 | `polyCentroid` | 121 | э | (building 7, electrical 2, network 2, shell 2, commands 1, drafting 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
-| `inPoly` | 143 | э | (building 16, electrical 7, plumbing 7, furniture 6, hvac 6, drafting 4, finishes 3, commands 1, heating 1, model 1, network 1) |
+| `inPoly` | 143 | э | (building 16, plumbing 8, electrical 7, furniture 6, hvac 6, drafting 4, finishes 3, commands 1, heating 1, model 1, network 1) |
 | `convexHull` | 152 | э | (building 1, catalog 1, plumbing 1) |
 | `filletPoly` | 179 | э | Rounds the corners of a closed polygon (building 1) |
 | `arcPts` | 228 | э | Points of the short arc around C from P1 to P2 (both on the circle), including the ends (building 1) |

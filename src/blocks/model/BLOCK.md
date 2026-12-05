@@ -47,7 +47,7 @@
 | `catColor` | `src/core/document.js` | samples (1), shell (1) |
 | `CATS` | `src/core/document.js` | io (1), samples (1), shell (1) |
 | `dimStyle` | `src/core/document.js` | drafting (1), views (1) |
-| `documentState` | `src/core/document.js` | plumbing (10), electrical (7), building (6), hvac (6), shell (6), finishes (5), view3d (5), samples (4), agent (2), io (2), view2d (2), views (2), checks (1), network (1), routing (1) |
+| `documentState` | `src/core/document.js` | plumbing (11), electrical (7), building (6), hvac (6), shell (6), finishes (5), view3d (5), samples (4), agent (2), io (2), view2d (2), views (2), checks (1), network (1), routing (1) |
 | `docView` | `src/core/document.js` | shell (3), views (3), view2d (2), drafting (1), io (1) |
 | `elemVis` | `src/core/document.js` | view3d (1) |
 | `ensureLayer` | `src/core/document.js` | building (13), hvac (7), furniture (6), electrical (4), finishes (4), drafting (3), io (3), network (3), samples (3), views (3), commands (2), plumbing (2), agent (1), heating (1) |
@@ -75,7 +75,7 @@
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
 | `uiHooks` | `src/core/document.js` | shell (15), views (10), building (5), view3d (3), drafting (2), furniture (2), view2d (2), agent (1), checks (1), electrical (1), routing (1), spec (1) |
 | `view` | `src/core/document.js` | building (15), electrical (7), hvac (7), views (7), finishes (6), furniture (5), drafting (4), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
-| `visible` | `src/core/document.js` | electrical (13), plumbing (13), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), io (2), routing (2), checks (1), commands (1), furniture (1), heating (1), shell (1), spec (1) |
+| `visible` | `src/core/document.js` | plumbing (14), electrical (13), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), io (2), routing (2), checks (1), commands (1), furniture (1), heating (1), shell (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |
 | `wsView` | `src/core/document.js` | shell (3), view2d (1) |
 | `areaPickDist` | `src/core/entity-geometry.js` | building (1), electrical (1), heating (1), hvac (1), network (1) |
@@ -132,7 +132,7 @@
 | `vrotSet` | `src/core/model-api.js` | view2d (1) |
 | `xInit` | `src/core/model-api.js` | agent (1), building (1), heating (1), io (1), plumbing (1) |
 | `xSet` | `src/core/model-api.js` | samples (1) |
-| `query` | `src/core/query.js` | hvac (8), finishes (7), electrical (6), network (6), plumbing (6), furniture (5), shell (5), building (3), views (3), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), view3d (1) |
+| `query` | `src/core/query.js` | hvac (8), finishes (7), plumbing (7), electrical (6), network (6), furniture (5), shell (5), building (3), views (3), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), view3d (1) |
 | `queryAny` | `src/core/query.js` | furniture (5), hvac (5), commands (1), finishes (1), views (1) |
 | `queryFirst` | `src/core/query.js` | building (1), electrical (1), finishes (1), heating (1), hvac (1), plumbing (1) |
 | `defaultX` | `src/core/xt.js` | samples (1) |

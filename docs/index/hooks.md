@@ -9,7 +9,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 10 | (встроена) | src/blocks/view2d/render.js:2326 | view2d |
-| 20 | (встроена) | src/ui/side-panel.js:499 | shell |
+| 20 | (встроена) | src/ui/side-panel.js:509 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1224 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
@@ -73,7 +73,7 @@
 | `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1679 | views | views 1 |
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:118) | src/ui/layout.js:128 | shell | shell 1 |
 | `uiHooks.dimStyle` | openDimStyle (src/blocks/views/sheet-ui.js:1999) | src/blocks/views/sheet-ui.js:2048 | views | shell 2 |
-| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:425 | shell | model 1 |
+| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:426 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:93) | src/ui/layout.js:110 | shell | view2d 1 |
 | `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:57) | src/blocks/view3d/flow-fx.js:736 | view3d | view3d 1 |
 | `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:445 | view3d | view3d 1 |
@@ -100,7 +100,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:644 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:650 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -233,6 +233,7 @@
 | 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:142 | electrical |
 | 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:374 | plumbing |
 | 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:375 | plumbing |
+| 73 | `leak-sensors` |  | src/blocks/plumbing/leak-sensors.js:537 | plumbing |
 | 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:143 | electrical |
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:243 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |

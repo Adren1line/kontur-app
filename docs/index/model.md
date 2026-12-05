@@ -80,13 +80,13 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `wsHide` | 304 | э | (io 1, shell 1) |
 | `in2d` | 310 | э | Drawn / picked / snapped in the current 2D context (in paper space the model is not there) (view2d 2, io 1, shell 1) |
 | `sysOff` | 313 | — | A ventilation system switched off in the list of systems hides its ducts and units |
-| `visible` | 320 | э | (electrical 13, plumbing 13, hvac 7, building 6, views 5, drafting 4, network 4, view3d 4, finishes 3, view2d 3, io 2, routing 2, checks 1, commands 1, furniture 1, heating 1, shell 1, spec 1) |
+| `visible` | 320 | э | (plumbing 14, electrical 13, hvac 7, building 6, views 5, drafting 4, network 4, view3d 4, finishes 3, view2d 3, io 2, routing 2, checks 1, commands 1, furniture 1, heating 1, shell 1, spec 1) |
 | `hasLeader` | 325 | э | A shown leader points at this element: its own caption would only double that text on the drawing (hvac 1, view2d 1) |
 | `pickable` | 326 | э | (shell 4, building 2, commands 2, drafting 1, view2d 1, view3d 1) |
 | `ANN_TYPES` | 331 | э | drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) (drafting 1) |
 | `ensureLayer` | 352 | э | Makes sure the layer n exists and returns its name (building 13, hvac 7, furniture 6, electrical 4, finishes 4, drafting 3, io 3, network 3, samples 3, views 3, commands 2, plumbing 2, agent 1, heating 1) |
 | `uid` | 359 | э | (shell 2, electrical 1, io 1) |
-| `documentState` | 361 | э | Mutable state of this module that other modules read or change (plumbing 10, electrical 7, building 6, hvac 6, shell 6, finishes 5, view3d 5, samples 4, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1) |
+| `documentState` | 361 | э | Mutable state of this module that other modules read or change (plumbing 11, electrical 7, building 6, hvac 6, shell 6, finishes 5, view3d 5, samples 4, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1) |
 
 ### src/core/entity-geometry.js (266 строк)
 
@@ -184,7 +184,7 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `matcher` | 13 | — |  |
-| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, finishes 7, electrical 6, network 6, plumbing 6, furniture 5, shell 5, building 3, views 3, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, view3d 1) |
+| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, finishes 7, plumbing 7, electrical 6, network 6, furniture 5, shell 5, building 3, views 3, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, view3d 1) |
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 

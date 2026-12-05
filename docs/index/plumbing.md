@@ -161,7 +161,7 @@ Floor drains (Viega, MCH, point drains) and pipes in the screed
 | `mkDrain` | 552 | — |  |
 | `defineTools: drain` | 558 | — | Трап (Viega, MCH, TECE, точечный) |
 
-### src/blocks/plumbing/fixtures.js (1193 строк)
+### src/blocks/plumbing/fixtures.js (1197 строк)
 
 Plumbing fixtures registry FIXK and the fixture element type
 
@@ -198,6 +198,36 @@ The routing of flexible hoses (the filling hoses and the drain hose of a washing
 | `hsOut` | 120 | — | Pushes the point p of a hose with the radius r out of the box when it is inside (along the axis of the least penetration); returns true whe… |
 | `hsGap` | 138 | — | True when the point p is behind the body (inside the footprint of the box in x and z, in front of the wall): the depth there is limited, on… |
 | `hsSolve` | 146 | в | Routes the hoses |
+
+### src/blocks/plumbing/leak-sensors.js (608 строк)
+
+Leak sensors of the Neptun system as separate plan objects (fixture kind `leaksens`, category 4): put on the floor where water appears first, wired (SW005, the…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `leakZones` | 52 | э | Display of the zones on the plan (a view state, not saved): the button «Зоны протечек» (shell 2) |
+| `leakZonesSet` | 54 | э | Switches the display of the zones; returns the state (shell 3) |
+| `leakWired` | 70 | — | A wired sensor? |
+| `leakSensors` | 72 | — | The sensors of the project |
+| `leakNodes` | 74 | — | The collector nodes with the leak module |
+| `leakCtrlItem` | 77 | — | The controller item of the layout of a node (leak module) or null |
+| `leakModule` | 89 | — | The module of control of a sensor: { node, p (the point of the module on the wall, plan), z (the bottom of the module, mm), top (its centre… |
+| `leakRoom` | 103 | — | The room of a point: its contour (pts {x, y}) or null; cached by the version of the document |
+| `leakRayHit` | 121 | — | Where the ray from p along (cx, cy) meets the contour first (mm), or Infinity |
+| `leakZone` | 143 | э | The control zone of a sensor: the polygon [{x, y}] — a circle of the radius cfg.r clipped by the walls of the room of the sensor (water doe… (shell 1) |
+| `leakZoneArea` | 159 | — | Area of a polygon, m² |
+| `leakCovers` | 169 | — | Does the zone of the sensor cover the point p (inside the clipped circle)? |
+| `leakToContour` | 177 | — | Distance from p to the contour, mm |
+| `leakStraighten` | 191 | — | Removes the middle points of straight runs |
+| `leakGridRoute` | 207 | — | The orthogonal way over the floor of the room from a to b (A* on a grid of 100 mm, a turn costs more, cells near the walls are cheaper — th… |
+| `leakRoute` | 276 | э | The route of the cable of a wired sensor in plan: { pts [{x, y}] (from the sensor to the module), module, len (mm: along the plan + the ris… (shell 1) |
+| `leakParts` | 321 | — | What the sensor takes from the specification: { hose (m of the hose), ext (m of the extension cable beyond the standard cable), box (the ju… |
+| `leakSensRec` | 329 | — | The record of the model of the wired sensor (library, type mfarm, meta.kind leaksens) or null |
+| `leakBaseZ` | 333 | — | Height of the sensor body above the floor, mm (z of its bottom): on the floor 0, flush — the body sunk so that FLUSH_UP stands out |
+| `leakToLocal` | 335 | — | The point of the world in the frame of the sensor (x along its width, y along its depth) |
+| `defineTools: leaksens` | 529 | — | Датчик протечки Neptun: точка на пол, зона контроля и кабель в гофре |
+| `checkRule('leak-sensors')` | 537 | — | порядок 73 |
+| `leakThin` | 605 | — | The screed is thinner than the hose needs (the same rule as for pipes in the screed: diameter + 15 mm) |
 
 ### src/blocks/plumbing/manifold-3d.js (271 строк)
 

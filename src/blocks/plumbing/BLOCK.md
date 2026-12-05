@@ -35,7 +35,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (112 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (240 из 352) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (116 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (240 из 356) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -48,6 +48,10 @@
 | `FIX_ACT` | `src/blocks/plumbing/fixtures.js` | — |
 | `FIX_INFO` | `src/blocks/plumbing/fixtures.js` | — |
 | `FIXK` | `src/blocks/plumbing/fixtures.js` | samples (3), agent (2), shell (2), commands (1), routing (1) |
+| `leakRoute` | `src/blocks/plumbing/leak-sensors.js` | shell (1) |
+| `leakZone` | `src/blocks/plumbing/leak-sensors.js` | shell (1) |
+| `leakZones` | `src/blocks/plumbing/leak-sensors.js` | shell (2) |
+| `leakZonesSet` | `src/blocks/plumbing/leak-sensors.js` | shell (3) |
 | `initManifold` | `src/blocks/plumbing/manifold.js` | shell (1) |
 | `manifoldState` | `src/blocks/plumbing/manifold.js` | shell (1) |
 | `MFC` | `src/blocks/plumbing/manifold.js` | shell (1) |
@@ -158,19 +162,19 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 26 / 139 | ок |
-| kernel | 0 | 13 / 29 | ок |
-| model | 1 | 28 / 95 | ок |
-| catalog | 2 | 15 / 57 | ок |
-| checks | 2 | 1 / 1 | ок |
-| commands | 2 | 10 / 21 | ок |
+| geometry | 0 | 27 / 142 | ок |
+| kernel | 0 | 14 / 31 | ок |
+| model | 1 | 29 / 98 | ок |
+| catalog | 2 | 16 / 61 | ок |
+| checks | 2 | 2 / 2 | ок |
+| commands | 2 | 11 / 23 | ок |
 | io | 2 | 1 / 1 | мимо depends |
-| routing | 2 | 13 / 29 | ок |
+| routing | 2 | 14 / 32 | ок |
 | spec | 2 | 1 / 1 | ок |
 | uikit | 2 | 13 / 31 | ок |
-| view2d | 2 | 5 / 14 | ок |
+| view2d | 2 | 6 / 15 | ок |
 | view3d | 2 | 4 / 4 | ок |
-| building | 3a | 15 / 48 | ок |
+| building | 3a | 16 / 50 | ок |
 | electrical | 3b | 2 / 3 | мимо depends, между 3b |
 | finishes | 3b | 2 / 11 | мимо depends, между 3b |
 | shell | 4 | 3 / 7 | мимо depends, выше слоем |
@@ -205,8 +209,9 @@
 | `src/blocks/plumbing/crossings.js` | 345 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
 | `src/blocks/plumbing/drain-tece.js` | 429 | TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainline (channel 700–1500 + the tile base plate II + a siphon + supports), TECEdrai… |
 | `src/blocks/plumbing/drains.js` | 582 | Floor drains (Viega, MCH, point drains) and pipes in the screed |
-| `src/blocks/plumbing/fixtures.js` | 1193 | Plumbing fixtures registry FIXK and the fixture element type |
+| `src/blocks/plumbing/fixtures.js` | 1197 | Plumbing fixtures registry FIXK and the fixture element type |
 | `src/blocks/plumbing/hose-solver.js` | 244 | The routing of flexible hoses (the filling hoses and the drain hose of a washing machine): every hose is a smooth curve from its end A to its end B that keeps… |
+| `src/blocks/plumbing/leak-sensors.js` | 608 | Leak sensors of the Neptun system as separate plan objects (fixture kind `leaksens`, category 4): put on the floor where water appears first, wired (SW005, the… |
 | `src/blocks/plumbing/manifold-3d.js` | 271 | WebGL view of the collector node editor: the camera (orbit, pan, zoom to the cursor), the projection of a point and the ray of the cursor, the GL program and t… |
 | `src/blocks/plumbing/manifold-arm.js` | 349 | Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun, a… |
 | `src/blocks/plumbing/manifold-ed.js` | 1995 | The constructor of the collector node (window «Конструктор коллектора…»): free assembly from separate parts |
@@ -237,7 +242,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 38 модулей, 26466 строк.
+Итого: 39 модулей, 27078 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -263,6 +268,7 @@
 - выходная графика узла на листе (изометрия, «Сборка» / «С выносом», выноски и таблица позиций) → модель и состав позиций — src/blocks/plumbing/manifold-iso.js (`mfIsoModel`), рисунок — src/blocks/views/mf-iso.js (`mfIsoDrawing`), хуки `mfIsoState.build` и `manifoldState.toSheet` ставит boot.js; тесты 761, 762
 - профиль TECEprofil и уголки 9010002 в усилении инсталляции и модулях → src/blocks/plumbing/sanitary-lib.js (`buildInstReinf`, `instReinfPieces`), src/blocks/plumbing/tece-modules.js (`build`, `teceParts`); строки спецификации — `profileSpecRows` (src/core/profile.js)
 - угловой фитинг у входа бачка инсталляции (порт с `dir`: резьбовой уголок без креплений TECE 768016/768020/768025 (`elbowf`, внутренняя резьба на наружную резьбу входа) на PEX и металлопластике; настенный 7685xx с ушами только у порта на стене, угольник PPR с резьбой `fitPortStub` на PPR) → src/blocks/plumbing/pipe-fit.js (`fitSites` — конец у порта, `fitLiftEnd` — конец над портом по плану, но ниже по высоте: уголок на высоте порта, `fitInWallEnd` — уголок на реальном конце трубы при подъёме в стене, `fitPortIssues` — замечание «Подвод к бачку без углового фитинга»); вертикальный подъём к порту при щелчке по порту рисует команда ТРУБА (`mkPipe`, `riseToPort`); подъём в стене — `pwRuns` (pipe-inwall.js); тесты 700–703
+- **датчики протечки Neptun** (зона контроля, обрезка стенами, трасса кабеля в гофре Ø16 в стяжке, подъём к модулю, спецификация, проверки «leak-sensors», показ «Зоны протечек») → src/blocks/plumbing/leak-sensors.js (`FIXK.leaksens`, `leakZone`, `leakRoute`, `leakParts`, `leakModule`, `leakZonesSet`; рисование зоны и трассы — хук `draw2` вида, ручки ручной трассы — `grips`/`map`); радиус по умолчанию `LEAK.R_DEF` — допущение, не паспорт; тесты 892, 893
 - трубы, системы и материалы → src/blocks/plumbing/pipes
 - повороты 90° труб водоснабжения (уголок TECE вместо изгиба, свойство `turns`) → src/blocks/plumbing/pipe-fit.js (`fitTurns`, `fitTurnJob`, `fitBends`), использование — `pipeModules` / `pipePath3Base` в pipes.js; тесты 230, 231
 - повороты PE-Xc дугой (режим `turns: 'auto'`, радиус не меньше 5·D / 8·D, концентрические радиусы пакета, одиночная труба — наибольший радиус, уголок только где дуга не помещается) → src/blocks/plumbing/pipe-bend.js (`bendPlan` — план всего документа на версию, `BEND_K` — таблица радиусов, `bendKey`), потребители — `pipeModules` (вершина `arc`, `save`, `tight`), `pipeBendLen`, `fitTurns` / `fitTurnJob` (уголок только по плану), `roundPath(…, circ)` (src/core/mesh.js); тесты 640, 641

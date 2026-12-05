@@ -150,16 +150,16 @@ Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `libModelInfo` | 20 | э | The database record of a model (no geometry) or null (plumbing 4, furniture 1, heating 1, shell 1) |
-| `libModelsOf` | 24 | э | Records of a section and type (e.g. 'plumbing', 'inst'), optionally of one brand (plumbing 8, hvac 1) |
+| `libModelsOf` | 24 | э | Records of a section and type (e.g. 'plumbing', 'inst'), optionally of one brand (plumbing 9, hvac 1) |
 | `libModelDef` | 28 | э | The default record of a section and type (the one with def, e.g. the kitchen sink 'ksink' or the kitchen mixer 'kmix'), or null (hvac 2, furniture 1, plumbing 1) |
 | `libModelDefault` | 32 | — | The default model of a brand within the section and type (the record with def), or null |
 | `kmbDecode` | 36 | — | Decodes an uncompressed KMB1 buffer: { id, bbox, ports, tris, profile?, parts: { id: [{ v: Float32Array, i: Uint16Array, col, op, tag }] } } |
 | `libInflate` | 57 | — | Unpacks a downloaded file (gzip or plain KMB1) into an ArrayBuffer; gzip needs DecompressionStream |
 | `libFetchTxt` | 65 | — | Fallback for hosts that serve only text types: the same file as base64 (<id>.kmb.txt); resolves with an ArrayBuffer |
 | `libModelLoad` | 79 | — | Starts the load of a model (once); resolves with the decoded model or null |
-| `libModel` | 113 | э | The decoded model if it is ready, otherwise null (the load is started on the first call) (plumbing 13, furniture 2, hvac 2, heating 1, shell 1) |
-| `libModelReady` | 120 | э | True when the geometry of the model is loaded (cheap: no load is started) (plumbing 9, furniture 2, hvac 2, heating 1) |
-| `libModelPut` | 128 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 13, furniture 2, hvac 2, heating 1, shell 1) |
+| `libModel` | 113 | э | The decoded model if it is ready, otherwise null (the load is started on the first call) (plumbing 14, furniture 2, hvac 2, heating 1, shell 1) |
+| `libModelReady` | 120 | э | True when the geometry of the model is loaded (cheap: no load is started) (plumbing 10, furniture 2, hvac 2, heating 1) |
+| `libModelPut` | 128 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 14, furniture 2, hvac 2, heating 1, shell 1) |
 | `libModelInject` | 148 | — | Test hook: puts a decoded model into the cache without a download |
 
 ### src/blocks/catalog/skins.js (234 строк)

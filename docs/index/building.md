@@ -410,7 +410,7 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `zoneStack` | 196 | — |  |
 | `zoneLayerFns` | 210 | — | z-functions per layer: returns [{k,th,bot(x,y),top(x,y)}] |
 | `floorZoneAt` | 237 | э | (heating 1, plumbing 1) |
-| `floorAt` | 255 | э | The floor build-up at a point: { zone, ffl (finished floor), slabTop, above (layers over the screed), scr (screed thickness), base } where… (plumbing 4, heating 1, routing 1, shell 1) |
+| `floorAt` | 255 | э | The floor build-up at a point: { zone, ffl (finished floor), slabTop, above (layers over the screed), scr (screed thickness), base } where… (plumbing 5, heating 1, routing 1, shell 1) |
 | `scrMinAll` | 270 | э | (electrical 2, plumbing 1) |
 | `zoneTris` | 279 | — |  |
 | `cutTris` | 338 | — | Triangles minus the outlines of what cuts the floor (convectors, columns, shafts, floor boxes, drains) |
@@ -422,7 +422,7 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `mkFloorZ` | 847 | — |  |
 | `addFloorZ` | 942 | э | (shell 1) |
 | `roomAt` | 959 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
-| `roomPolyAt` | 963 | э | (commands 2, agent 1, shell 1) |
+| `roomPolyAt` | 963 | э | (commands 2, agent 1, plumbing 1, shell 1) |
 | `rasterLoop` | 1039 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
 | `wallsFootprint` | 1105 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
 | `distToPoly` | 1172 | э | (plumbing 3, model 1) |

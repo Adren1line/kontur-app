@@ -14,7 +14,7 @@ Model checks ("fool-proofing"): the framework that collects the issues for the C
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `checkRule` | 35 | э | Registers a rule of the checks (see the header) (building 2, electrical 1, finishes 1, furniture 1, hvac 1, network 1, plumbing 1) |
+| `checkRule` | 35 | э | Registers a rule of the checks (see the header) (building 2, plumbing 2, electrical 1, finishes 1, furniture 1, hvac 1, network 1) |
 | `safely` | 41 | — |  |
 | `sweep` | 49 | — | One walk over the elements for the sweep rules of one key: per element the rules of its type, in the order of the rules |
 | `validate` | 65 | э | (agent 1, shell 1) |

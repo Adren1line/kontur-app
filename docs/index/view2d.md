@@ -52,7 +52,7 @@ Picking and selection on the plan, grips, box selection
 | `dirty` | 111 | э | (shell 10, views 9, drafting 3, view3d 3, commands 2, building 1, checks 1, io 1, network 1) |
 | `hexA` | 114 | э | (building 9, electrical 2, finishes 2, hvac 2, plumbing 2, shell 2, drafting 1, heating 1, view3d 1) |
 | `blend` | 118 | э | (building 1, plumbing 1) |
-| `pathPoly` | 123 | э | (building 16, electrical 6, hvac 6, drafting 5, finishes 5, furniture 5, plumbing 4, commands 1, heating 1, network 1, routing 1, view3d 1, views 1) |
+| `pathPoly` | 123 | э | (building 16, electrical 6, hvac 6, drafting 5, finishes 5, furniture 5, plumbing 5, commands 1, heating 1, network 1, routing 1, view3d 1, views 1) |
 | `strokePrims` | 131 | э | (drafting 4, building 1) |
 | `seg` | 154 | э | (building 6, drafting 2, electrical 2, plumbing 2, commands 1, views 1) |
 | `drawTextW` | 155 | э | (drafting 3, views 1) |

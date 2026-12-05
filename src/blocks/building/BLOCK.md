@@ -127,14 +127,14 @@
 | `ceilOutline` | `src/blocks/building/slabs/ceilings.js` | finishes (1), hvac (1) |
 | `addFloorZ` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `distToPoly` | `src/blocks/building/slabs/floors.js` | plumbing (3), model (1) |
-| `floorAt` | `src/blocks/building/slabs/floors.js` | plumbing (4), heating (1), routing (1), shell (1) |
+| `floorAt` | `src/blocks/building/slabs/floors.js` | plumbing (5), heating (1), routing (1), shell (1) |
 | `floorChecks` | `src/blocks/building/slabs/floors.js` | plumbing (1) |
 | `floorLayer` | `src/blocks/building/slabs/floors.js` | samples (3) |
 | `floorLayersOf` | `src/blocks/building/slabs/floors.js` | samples (3), agent (1), furniture (1) |
 | `floorsState` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `floorZoneAt` | `src/blocks/building/slabs/floors.js` | heating (1), plumbing (1) |
 | `roomAt` | `src/blocks/building/slabs/floors.js` | electrical (2), drafting (1), furniture (1), heating (1), hvac (1), network (1) |
-| `roomPolyAt` | `src/blocks/building/slabs/floors.js` | commands (2), agent (1), shell (1) |
+| `roomPolyAt` | `src/blocks/building/slabs/floors.js` | commands (2), agent (1), plumbing (1), shell (1) |
 | `scrMinAll` | `src/blocks/building/slabs/floors.js` | electrical (2), plumbing (1) |
 | `wallsFootprint` | `src/blocks/building/slabs/floors.js` | commands (1), network (1) |
 | `zoneSurf` | `src/blocks/building/slabs/floors.js` | finishes (1) |

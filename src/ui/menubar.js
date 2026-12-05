@@ -18,7 +18,7 @@ import {
   saveKontur,
   wallsFromSelection
 } from '../blocks/io/index.js';
-import { PLUMB_CATS, openSanLib, plumbShow, plumbShowSet } from '../blocks/plumbing/index.js';
+import { PLUMB_CATS, leakZones, leakZonesSet, openSanLib, plumbShow, plumbShowSet } from '../blocks/plumbing/index.js';
 import { openPrices, specSave } from '../blocks/spec/index.js';
 import { esc, escNum, fitPop, hexOk, log, openWindow } from '../blocks/uikit/index.js';
 import { cur, dirty, selChanged, zoomExtents } from '../blocks/view2d/index.js';
@@ -184,6 +184,15 @@ export const MENUS = [
         },
         c: () => plumbShow[k]
       })),
+      {
+        n: 'Зоны протечек',
+        a: () => {
+          leakZonesSet(!leakZones.on);
+          renderWS();
+          dirty();
+        },
+        c: () => leakZones.on
+      },
       { n: 'Правая панель', a: () => clickId('sideTog'), c: () => !$('#app').classList.contains('sidehide') },
       '-',
       { h: 'Виды и объект' },

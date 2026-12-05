@@ -47,12 +47,12 @@
 | `cafeBind` | `src/blocks/catalog/cafe-lib.js` | shell (1) |
 | `converterForget` | `src/blocks/catalog/converter-host.js` | shell (1) |
 | `openConverter` | `src/blocks/catalog/converter-host.js` | shell (2) |
-| `libModel` | `src/blocks/catalog/model-lib.js` | plumbing (13), furniture (2), hvac (2), heating (1), shell (1) |
+| `libModel` | `src/blocks/catalog/model-lib.js` | plumbing (14), furniture (2), hvac (2), heating (1), shell (1) |
 | `libModelDef` | `src/blocks/catalog/model-lib.js` | hvac (2), furniture (1), plumbing (1) |
 | `libModelInfo` | `src/blocks/catalog/model-lib.js` | plumbing (4), furniture (1), heating (1), shell (1) |
-| `libModelPut` | `src/blocks/catalog/model-lib.js` | plumbing (13), furniture (2), hvac (2), heating (1), shell (1) |
-| `libModelReady` | `src/blocks/catalog/model-lib.js` | plumbing (9), furniture (2), hvac (2), heating (1) |
-| `libModelsOf` | `src/blocks/catalog/model-lib.js` | plumbing (8), hvac (1) |
+| `libModelPut` | `src/blocks/catalog/model-lib.js` | plumbing (14), furniture (2), hvac (2), heating (1), shell (1) |
+| `libModelReady` | `src/blocks/catalog/model-lib.js` | plumbing (10), furniture (2), hvac (2), heating (1) |
+| `libModelsOf` | `src/blocks/catalog/model-lib.js` | plumbing (9), hvac (1) |
 | `SKIN_SLOTS` | `src/blocks/catalog/skins.js` | shell (2) |
 | `skinAnchors` | `src/blocks/catalog/skins.js` | plumbing (1), shell (1) |
 | `skinFit` | `src/blocks/catalog/skins.js` | plumbing (1), shell (1) |

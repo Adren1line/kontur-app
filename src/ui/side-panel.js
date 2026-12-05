@@ -22,7 +22,7 @@ import {
   optimizeWiring,
   rerouteAll
 } from '../blocks/electrical/index.js';
-import { PLUMB_CATS, plumbShow, plumbShowSet } from '../blocks/plumbing/index.js';
+import { PLUMB_CATS, leakZones, leakZonesSet, plumbShow, plumbShowSet } from '../blocks/plumbing/index.js';
 import { METHODS } from '../blocks/routing/index.js';
 import { renderSpec } from '../blocks/spec/index.js';
 import { esc, log } from '../blocks/uikit/index.js';
@@ -247,7 +247,9 @@ export function renderWS() {
           ([k, c]) =>
             `<button class="chipb ${plumbShow[k] ? 'on' : ''}" data-pc="${esc(k)}" style="--c:${esc(c.col)}" title="${esc(c.full)}">${esc(c.n)}</button>`
         )
-        .join('')}</div>`;
+        .join(
+          ''
+        )}<button class="chipb ${leakZones.on ? 'on' : ''}" data-lz="1" style="--c:#2896ff" title="Зона контроля датчиков протечки (радиус — допущение программы, не из паспорта)">Зоны протечек</button></div>`;
     if (ws.id === 'elec')
       h += `<div class="btnrow"><button class="btn pri" id="wsOptW" title="Пересоздаёт проводку: щит → выключатель → светильники шлейфом по клавишам; розетки — отдельными линиями. Ctrl+Z — вернуть.">Оптимизировать проводку</button><button class="btn" id="wsAutoW">Дотянуть до щита</button><button class="btn" id="wsReroute" title="Трассы зафиксированы: скрытие слоёв и правка архитектуры их не меняют. Пересчитать все по текущей архитектуре.">Перетрассировать все</button></div><details class="wsset"><summary class="sech" style="cursor:pointer">Настройки проводки</summary><label class="fl">Соединения проводов<select id="wsJoints" style="background:var(--canvas);border:1px solid var(--line);border-radius:4px;padding:4px 6px;color:var(--fg)">${Object.entries(
         JOINTS
@@ -343,6 +345,14 @@ export function renderWS() {
         plumbShowSet(b.dataset.pc, !plumbShow[b.dataset.pc]);
         renderWS();
         if (V3.inited) sync3D();
+        dirty();
+      })
+  );
+  el.querySelectorAll('[data-lz]').forEach(
+    b =>
+      (b.onclick = () => {
+        leakZonesSet(!leakZones.on);
+        renderWS();
         dirty();
       })
   );
