@@ -35,7 +35,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (108 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (238 из 346) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (108 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (239 из 347) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -198,7 +198,7 @@
 | `src/blocks/plumbing/baths.js` | 1146 | Baths: built-in (screen/podium) and freestanding |
 | `src/blocks/plumbing/checks-plumbing.js` | 403 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
 | `src/blocks/plumbing/collector-legacy.js` | 66 | Simple water collector (older collector tab, still used by the specification) |
-| `src/blocks/plumbing/crossings.js` | 291 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
+| `src/blocks/plumbing/crossings.js` | 345 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
 | `src/blocks/plumbing/drain-tece.js` | 429 | TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainline (channel 700–1500 + the tile base plate II + a siphon + supports), TECEdrai… |
 | `src/blocks/plumbing/drains.js` | 582 | Floor drains (Viega, MCH, point drains) and pipes in the screed |
 | `src/blocks/plumbing/fixtures.js` | 1193 | Plumbing fixtures registry FIXK and the fixture element type |
@@ -216,7 +216,7 @@
 | `src/blocks/plumbing/mixers.js` | 1529 | GROHE mixers, shower systems and hygienic showers |
 | `src/blocks/plumbing/pipe-bend.js` | 430 | Bend plan of the PE-Xc (and multilayer) pipes with the turns mode «auto»: every turn is a circular arc of the largest radius that fits, or a 90° elbow where th… |
 | `src/blocks/plumbing/pipe-bundles.js` | 306 | Pipes running side by side on one level are fastened by modular (stackable) clips: each pipe sits in its own module, the modules lock into each other along the… |
-| `src/blocks/plumbing/pipe-fit.js` | 1208 | TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t… |
+| `src/blocks/plumbing/pipe-fit.js` | 1270 | TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 25): the model of the manufacturer (type «fit» of the model library) replaces t… |
 | `src/blocks/plumbing/pipe-flow.js` | 168 | Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии |
 | `src/blocks/plumbing/pipe-inwall.js` | 458 | Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by d… |
 | `src/blocks/plumbing/pipe-network.js` | 415 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
@@ -233,7 +233,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 38 модулей, 26602 строк.
+Итого: 38 модулей, 26718 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -1471,5 +1471,14 @@
   "821-furniture-blum-models.test.js": [
     "furniture",
     "catalog"
+  ],
+  "834-ppr-crossover-45.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "835-ppr-crossover-45-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
   ]
 }

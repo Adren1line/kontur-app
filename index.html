@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-pE93oDSLOVWR6sdiermVVMU9ghlizvqaUf5SceCEL2s=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-fLoPcI1UHoec282f/9HFnJsFX+JQWREuSxeQt1V4vPg=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18505,7 +18505,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.133';
+const APP_VER = '59.134';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -105715,7 +105715,8 @@ function unKeyWire(l) {
 
 
 
-/* ---------- pipe × pipe crossings: обвод (PPR / медь) или обход изгибом (PEX, м/пласт) ---------- */
+
+/* ---------- pipe × pipe crossings: четыре угольника 45° (PPR), обвод (медь) или обход изгибом (PEX, м/пласт) ---------- */
 const PXC = { v: -1, list: [] };
 function pipeAxisZ(e, zs, i, t) {
   return zs[i] + (zs[i + 1] - zs[i]) * t;
@@ -105825,12 +105826,39 @@ function pipeCross() {
       const screed = by.lay === 'screed';
       const dz = screed || Math.abs(up) <= Math.abs(dn) ? up : dn;
       const lib = pipeModules(by).lib;
-      const L1 = Math.max(160, 4 * Math.abs(dz) + 2 * by.d + dmax),
-        ramp = L1 * 0.25,
-        s0 = cl[0].s,
+      const s0 = cl[0].s,
         s1 = cl[cl.length - 1].s,
         span = s1 - s0;
       const sm = (s0 + s1) / 2;
+      // a welded (PPR) pipe is not bent: the crossover is made of four 45° elbows — up at 45°, straight over the pipes, down at 45°
+      // (owner 2026-12-05); the rise is not less than two elbows standing socket to socket on the slope allow
+      const el = lib.t === 'weld' ? pprElbow45Legs(by.d) : null;
+      if (el) {
+        const leg = el.ea + el.eb + 4; // two sockets mouth to mouth with a gap
+        const rise = Math.sign(dz || 1) * Math.max(Math.abs(dz), Math.ceil(leg / Math.SQRT2));
+        const top = span + Math.max(Math.abs(dz), leg);
+        L.push({
+          by: by.id,
+          ot: cl[0].ot.id,
+          ots: cl.map(it => it.ot.id),
+          n: cl.length,
+          i: ib,
+          t: sm / Ls,
+          p: P(a.x + ((b.x - a.x) * sm) / Ls, a.y + ((b.y - a.y) * sm) / Ls),
+          dz: rise,
+          Lh: top + 2 * Math.abs(rise),
+          ramp: Math.abs(rise),
+          e45: true,
+          top,
+          room: Math.max(el.ea, el.eb) + 5,
+          flex: false,
+          screed,
+          zTop: zb_ + rise + rb
+        });
+        continue;
+      }
+      const L1 = Math.max(160, 4 * Math.abs(dz) + 2 * by.d + dmax),
+        ramp = L1 * 0.25;
       L.push({
         by: by.id,
         ot: cl[0].ot.id,
@@ -105865,14 +105893,15 @@ function drawPipeCrossings(e, o) {
       b = e.pts[c.i + 1];
     const u = nrm(sub(b, a)),
       n_ = P(-u.y, u.x);
-    const r = c.n > 1 ? c.Lh / 2 - (c.ramp || 0) * 0.4 : Math.max(c.Lh * 0.32, 7 / view.k);
-    const hh = c.n > 1 ? Math.max(6 / view.k, (c.ramp || 40) * 0.9) : r * 0.75;
+    const trap = c.n > 1 || c.e45; // a flat-topped crossover (a bundle, or the 45° elbows of a welded pipe)
+    const r = trap ? c.Lh / 2 - (c.ramp || 0) * 0.4 : Math.max(c.Lh * 0.32, 7 / view.k);
+    const hh = trap ? Math.max(6 / view.k, (c.ramp || 40) * 0.9) : r * 0.75;
     const s0 = sub(c.p, mul(u, r));
     const pts = [];
     for (let k = 0; k <= 10; k++) {
       const t = (k / 10) * Math.PI;
-      const sx = c.n > 1 ? -Math.sign(Math.cos(t)) * Math.min(1, Math.abs(Math.cos(t)) * 3) : -Math.cos(t);
-      pts.push(add(add(c.p, mul(u, sx * r)), mul(n_, (c.n > 1 ? Math.min(1, Math.sin(t) * 3) : Math.sin(t)) * hh)));
+      const sx = trap ? -Math.sign(Math.cos(t)) * Math.min(1, Math.abs(Math.cos(t)) * 3) : -Math.cos(t);
+      pts.push(add(add(c.p, mul(u, sx * r)), mul(n_, (trap ? Math.min(1, Math.sin(t) * 3) : Math.sin(t)) * hh)));
     }
     ctx.strokeStyle = C.canvas;
     ctx.lineWidth = Math.max(2.4, e.d * view.k * 1.3);
@@ -105897,14 +105926,24 @@ function pipeCrossIssues(add_) {
     }
     const e = byId(c.by),
       o = byId(c.ot);
-    add_(
-      e,
-      'info',
-      c.n > 1
-        ? `Переход через ${c.n} трубы (№${c.ots.join(', №')}): один ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ними длиной ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
-        : `Пересечение с трубой №${c.ot} (Ø${o.d}): ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ней, Δ${Math.round(Math.abs(c.dz))} мм.`,
-      c.p
-    );
+    if (c.e45)
+      add_(
+        e,
+        'info',
+        c.n > 1
+          ? `Переход через ${c.n} трубы (№${c.ots.join(', №')}): четыре угольника 45° ${c.dz > 0 ? 'над' : 'под'} ними, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
+          : `Пересечение с трубой №${c.ot} (Ø${o.d}): переход четырьмя угольниками 45° ${c.dz > 0 ? 'над' : 'под'} ней, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`,
+        c.p
+      );
+    else
+      add_(
+        e,
+        'info',
+        c.n > 1
+          ? `Переход через ${c.n} трубы (№${c.ots.join(', №')}): один ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ними длиной ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
+          : `Пересечение с трубой №${c.ot} (Ø${o.d}): ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ней, Δ${Math.round(Math.abs(c.dz))} мм.`,
+        c.p
+      );
     if (c.screed && !pipeInWallZone(c.p, e.d / 2 + 10)) {
       const top = lvCur().top + (typeof scrMinAll === 'function' ? scrMinAll() : 0);
       if (c.zTop > top - 15)
@@ -105931,7 +105970,7 @@ function addCrossoverHumps(e, PP) {
       const a = pts[k],
         b = pts[k + 1];
       const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (L < c.Lh + 10) continue;
+      if (L < c.Lh + 10 + 2 * (c.room || 0)) continue;
       const t = ((X[0] - a[0]) * (b[0] - a[0]) + (X[1] - a[1]) * (b[1] - a[1])) / (L * L);
       if (t <= 0 || t >= 1) continue;
       const px = a[0] + (b[0] - a[0]) * t,
@@ -105950,21 +105989,33 @@ function addCrossoverHumps(e, PP) {
     const s0 = (X[0] - a[0]) * dx + (X[1] - a[1]) * dy;
     const ins = [];
     const N = c.n > 1 ? 24 : 12;
-    for (let k = 0; k <= N; k++) {
-      const s = s0 - c.Lh / 2 + (c.Lh * k) / N;
-      const f = k / N,
-        rf = Math.min(0.5, (c.ramp || c.Lh * 0.25) / c.Lh);
-      const h =
-        c.flex && !(c.n > 1)
-          ? (1 - Math.cos(f * TAU)) / 2
-          : f < rf
-            ? (1 - Math.cos((f / rf) * Math.PI)) / 2
-            : f > 1 - rf
-              ? (1 - Math.cos(((1 - f) / rf) * Math.PI)) / 2
-              : 1;
-      const zl = a[2] + (b[2] - a[2]) * (s / L);
-      ins.push([a[0] + dx * s, a[1] + dy * s, zl + c.dz * h]);
-    }
+    if (c.e45) {
+      // four corners: the base, the top over the crossed pipes, the base again (the elbows stand at them, see pprCrossJobs)
+      for (const [ds, h] of [
+        [-c.Lh / 2, 0],
+        [-c.top / 2, 1],
+        [c.top / 2, 1],
+        [c.Lh / 2, 0]
+      ]) {
+        const s = s0 + ds;
+        ins.push([a[0] + dx * s, a[1] + dy * s, a[2] + (b[2] - a[2]) * (s / L) + c.dz * h]);
+      }
+    } else
+      for (let k = 0; k <= N; k++) {
+        const s = s0 - c.Lh / 2 + (c.Lh * k) / N;
+        const f = k / N,
+          rf = Math.min(0.5, (c.ramp || c.Lh * 0.25) / c.Lh);
+        const h =
+          c.flex && !(c.n > 1)
+            ? (1 - Math.cos(f * TAU)) / 2
+            : f < rf
+              ? (1 - Math.cos((f / rf) * Math.PI)) / 2
+              : f > 1 - rf
+                ? (1 - Math.cos(((1 - f) / rf) * Math.PI)) / 2
+                : 1;
+        const zl = a[2] + (b[2] - a[2]) * (s / L);
+        ins.push([a[0] + dx * s, a[1] + dy * s, zl + c.dz * h]);
+      }
     pts.splice(j + 1, 0, ...ins);
     for (const B of bends) {
       if (B.a > j) B.a += ins.length;
@@ -105978,7 +106029,10 @@ function addCrossoverHumps(e, PP) {
 function crossoverFittings(e) {
   const out = [];
   for (const c of crossOf(e)) {
-    const o = byId(c.ot);
+    if (c.e45) {
+      for (let k = 0; k < 4; k++) out.push({ key: 'b45', name: `Угольник 45° Ø${e.d}` });
+      continue;
+    }
     if (c.n > 1 && !c.flex)
       out.push({ key: 'ovn' + e.d, name: `Переход через пучок труб: отводы 45° Ø${e.d} (4 шт на переход)` });
     else if (c.flex) out.push({ key: 'ovf' + e.d, name: `Обход пересечения изгибом трубы Ø${e.d} (без фитинга)` });
@@ -214390,6 +214444,7 @@ function snapPipes(list) {
 
 
 
+
 /** Press-sleeve article by pipe material family. */
 const FIT_SLEEVE = { 'PE-Xc (PEX) сшитый полиэтилен': 'xc', 'Металлопластик PE-Al-PE': 'ml' };
 const fv = {
@@ -215129,7 +215184,10 @@ function fitKey(e) {
         Math.round(j.P[2])
       ])
     : null;
-  return jk ? [jobs, jk.m.id, fitReady({ m: jk.m, sleeves: [] })] : jobs;
+  const x45 = jk && crossOf(e).some(c => c.e45) ? pprPick('pelbow45', [e.d, e.d]) : null;
+  return jk
+    ? [jobs, jk.m.id, fitReady({ m: jk.m, sleeves: [] }), x45 && [x45.m.id, fitReady({ m: x45.m, sleeves: [] })]]
+    : jobs;
 }
 /** All models of the job are loaded (the request of loading is started for the missing ones). */
 function fitReady(j) {
@@ -215274,8 +215332,9 @@ function fitPlan(e, pts, M) {
   const s = fitSites().get(e.id);
   // PPR: the couplings at the joints of the stock lengths (4 m) of the run, from the modules of the pipe M
   const stick = fitPpr(e) && M ? pprStickJobs(e, M) : [];
-  if ((!s || !s.jobs.length) && !stick.length) return none;
-  const jobs = [...(s ? s.jobs : []), ...stick].filter(fitReady);
+  const cross = fitPpr(e) ? pprCrossJobs(e, pts) : [];
+  if ((!s || !s.jobs.length) && !stick.length && !cross.length) return none;
+  const jobs = [...(s ? s.jobs : []), ...stick, ...cross].filter(fitReady);
   if (!jobs.length) return none;
   let t0 = 0,
     t1 = 0;
@@ -215562,6 +215621,63 @@ function pprTurns(e, sleeveFor, site0) {
       turnI: i,
       cuts: [{ id: e.id, P: Q[i], a: ia, c: ib }]
     });
+  }
+  return out;
+}
+/**
+ * Legs of the PPR 45° elbow for a pipe Ø d (or null: no record): a, b — from the corner to the ends of the pipes at its two ports (the stops),
+ * ea, eb — to the mouths of the sockets (stop + seating depth: what the body of the elbow takes along each axis).
+ */
+function pprElbow45Legs(d) {
+  const pk = pprPick('pelbow45', [d, d]);
+  if (!pk) return null;
+  const leg = id => {
+    const q = fitPipePort(pk.m, id);
+    return [q.stop * pk.k, (q.stop + (q.depth || 0)) * pk.k];
+  };
+  const [a, ea] = leg('a'),
+    [b, eb] = leg('b');
+  return { a, b, ea, eb };
+}
+/**
+ * The 45° elbows of the crossovers of a welded (PPR) pipe over other pipes (crossings.js, e45): four elbows at the corners of the hump
+ * found in the 3D path pts; the pipe is cut at the stops. A crossover whose corners are not in the path (no room in the segment) gets none.
+ */
+function pprCrossJobs(e, pts) {
+  const out = [];
+  const cs = crossOf(e).filter(c => c.e45);
+  if (!cs.length) return out;
+  const pk = pprPick('pelbow45', [e.d, e.d]);
+  if (!pk) return out;
+  const ia = fitStopK(pk.m, 'a', pk.k),
+    ib = fitStopK(pk.m, 'b', pk.k);
+  for (const c of cs) {
+    const A = e.pts[c.i],
+      B = e.pts[c.i + 1],
+      L = dist(A, B) || 1,
+      ux = (B.x - A.x) / L,
+      uy = (B.y - A.y) / L;
+    const idx = [-c.Lh / 2, -c.top / 2, c.top / 2, c.Lh / 2].map(ds =>
+      pts.findIndex(q => Math.hypot(q[0] - (c.p.x + ux * ds), q[1] - (c.p.y + uy * ds)) < 0.5)
+    );
+    if (idx.some(k => k < 1 || k > pts.length - 2)) continue;
+    for (const k of idx) {
+      const Q = pts[k],
+        u = fvN(fv.sub(pts[k - 1], Q)),
+        v = fvN(fv.sub(pts[k + 1], Q));
+      out.push({
+        ...pprJob(
+          'elbow',
+          pk,
+          Q,
+          fitXfK(Q, pk.m.meta.c, fitPort(pk.m, 'a').dir, fitPort(pk.m, 'b').dir, u, v, pk.k),
+          []
+        ),
+        owner: e.id,
+        cross: true,
+        cuts: [{ id: e.id, P: Q, a: ia, c: ib }]
+      });
+    }
   }
   return out;
 }

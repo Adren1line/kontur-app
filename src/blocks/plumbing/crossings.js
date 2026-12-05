@@ -10,10 +10,11 @@ import { byId, lvCur, scrMinAll } from '../building/index.js';
 import { segX2 } from '../electrical/index.js';
 import { pathPoly, seg } from '../view2d/index.js';
 import { pipeInWallZone } from './drains.js';
+import { pprElbow45Legs } from './pipe-fit.js';
 import { insTh } from './pipe-network.js';
 import { PSYS, pipeModules, pipeZ, pkind } from './pipes.js';
 
-/* ---------- pipe × pipe crossings: обвод (PPR / медь) или обход изгибом (PEX, м/пласт) ---------- */
+/* ---------- pipe × pipe crossings: четыре угольника 45° (PPR), обвод (медь) или обход изгибом (PEX, м/пласт) ---------- */
 const PXC = { v: -1, list: [] };
 export function pipeAxisZ(e, zs, i, t) {
   return zs[i] + (zs[i + 1] - zs[i]) * t;
@@ -123,12 +124,39 @@ export function pipeCross() {
       const screed = by.lay === 'screed';
       const dz = screed || Math.abs(up) <= Math.abs(dn) ? up : dn;
       const lib = pipeModules(by).lib;
-      const L1 = Math.max(160, 4 * Math.abs(dz) + 2 * by.d + dmax),
-        ramp = L1 * 0.25,
-        s0 = cl[0].s,
+      const s0 = cl[0].s,
         s1 = cl[cl.length - 1].s,
         span = s1 - s0;
       const sm = (s0 + s1) / 2;
+      // a welded (PPR) pipe is not bent: the crossover is made of four 45° elbows — up at 45°, straight over the pipes, down at 45°
+      // (owner 2026-12-05); the rise is not less than two elbows standing socket to socket on the slope allow
+      const el = lib.t === 'weld' ? pprElbow45Legs(by.d) : null;
+      if (el) {
+        const leg = el.ea + el.eb + 4; // two sockets mouth to mouth with a gap
+        const rise = Math.sign(dz || 1) * Math.max(Math.abs(dz), Math.ceil(leg / Math.SQRT2));
+        const top = span + Math.max(Math.abs(dz), leg);
+        L.push({
+          by: by.id,
+          ot: cl[0].ot.id,
+          ots: cl.map(it => it.ot.id),
+          n: cl.length,
+          i: ib,
+          t: sm / Ls,
+          p: P(a.x + ((b.x - a.x) * sm) / Ls, a.y + ((b.y - a.y) * sm) / Ls),
+          dz: rise,
+          Lh: top + 2 * Math.abs(rise),
+          ramp: Math.abs(rise),
+          e45: true,
+          top,
+          room: Math.max(el.ea, el.eb) + 5,
+          flex: false,
+          screed,
+          zTop: zb_ + rise + rb
+        });
+        continue;
+      }
+      const L1 = Math.max(160, 4 * Math.abs(dz) + 2 * by.d + dmax),
+        ramp = L1 * 0.25;
       L.push({
         by: by.id,
         ot: cl[0].ot.id,
@@ -163,14 +191,15 @@ export function drawPipeCrossings(e, o) {
       b = e.pts[c.i + 1];
     const u = nrm(sub(b, a)),
       n_ = P(-u.y, u.x);
-    const r = c.n > 1 ? c.Lh / 2 - (c.ramp || 0) * 0.4 : Math.max(c.Lh * 0.32, 7 / view.k);
-    const hh = c.n > 1 ? Math.max(6 / view.k, (c.ramp || 40) * 0.9) : r * 0.75;
+    const trap = c.n > 1 || c.e45; // a flat-topped crossover (a bundle, or the 45° elbows of a welded pipe)
+    const r = trap ? c.Lh / 2 - (c.ramp || 0) * 0.4 : Math.max(c.Lh * 0.32, 7 / view.k);
+    const hh = trap ? Math.max(6 / view.k, (c.ramp || 40) * 0.9) : r * 0.75;
     const s0 = sub(c.p, mul(u, r));
     const pts = [];
     for (let k = 0; k <= 10; k++) {
       const t = (k / 10) * Math.PI;
-      const sx = c.n > 1 ? -Math.sign(Math.cos(t)) * Math.min(1, Math.abs(Math.cos(t)) * 3) : -Math.cos(t);
-      pts.push(add(add(c.p, mul(u, sx * r)), mul(n_, (c.n > 1 ? Math.min(1, Math.sin(t) * 3) : Math.sin(t)) * hh)));
+      const sx = trap ? -Math.sign(Math.cos(t)) * Math.min(1, Math.abs(Math.cos(t)) * 3) : -Math.cos(t);
+      pts.push(add(add(c.p, mul(u, sx * r)), mul(n_, (trap ? Math.min(1, Math.sin(t) * 3) : Math.sin(t)) * hh)));
     }
     ctx.strokeStyle = C.canvas;
     ctx.lineWidth = Math.max(2.4, e.d * view.k * 1.3);
@@ -195,14 +224,24 @@ export function pipeCrossIssues(add_) {
     }
     const e = byId(c.by),
       o = byId(c.ot);
-    add_(
-      e,
-      'info',
-      c.n > 1
-        ? `Переход через ${c.n} трубы (№${c.ots.join(', №')}): один ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ними длиной ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
-        : `Пересечение с трубой №${c.ot} (Ø${o.d}): ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ней, Δ${Math.round(Math.abs(c.dz))} мм.`,
-      c.p
-    );
+    if (c.e45)
+      add_(
+        e,
+        'info',
+        c.n > 1
+          ? `Переход через ${c.n} трубы (№${c.ots.join(', №')}): четыре угольника 45° ${c.dz > 0 ? 'над' : 'под'} ними, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
+          : `Пересечение с трубой №${c.ot} (Ø${o.d}): переход четырьмя угольниками 45° ${c.dz > 0 ? 'над' : 'под'} ней, длина ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`,
+        c.p
+      );
+    else
+      add_(
+        e,
+        'info',
+        c.n > 1
+          ? `Переход через ${c.n} трубы (№${c.ots.join(', №')}): один ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ними длиной ${Math.round(c.Lh)} мм, Δ${Math.round(Math.abs(c.dz))} мм.`
+          : `Пересечение с трубой №${c.ot} (Ø${o.d}): ${c.flex ? 'обход изгибом' : 'обвод'} ${c.dz > 0 ? 'над' : 'под'} ней, Δ${Math.round(Math.abs(c.dz))} мм.`,
+        c.p
+      );
     if (c.screed && !pipeInWallZone(c.p, e.d / 2 + 10)) {
       const top = lvCur().top + (typeof scrMinAll === 'function' ? scrMinAll() : 0);
       if (c.zTop > top - 15)
@@ -229,7 +268,7 @@ export function addCrossoverHumps(e, PP) {
       const a = pts[k],
         b = pts[k + 1];
       const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (L < c.Lh + 10) continue;
+      if (L < c.Lh + 10 + 2 * (c.room || 0)) continue;
       const t = ((X[0] - a[0]) * (b[0] - a[0]) + (X[1] - a[1]) * (b[1] - a[1])) / (L * L);
       if (t <= 0 || t >= 1) continue;
       const px = a[0] + (b[0] - a[0]) * t,
@@ -248,21 +287,33 @@ export function addCrossoverHumps(e, PP) {
     const s0 = (X[0] - a[0]) * dx + (X[1] - a[1]) * dy;
     const ins = [];
     const N = c.n > 1 ? 24 : 12;
-    for (let k = 0; k <= N; k++) {
-      const s = s0 - c.Lh / 2 + (c.Lh * k) / N;
-      const f = k / N,
-        rf = Math.min(0.5, (c.ramp || c.Lh * 0.25) / c.Lh);
-      const h =
-        c.flex && !(c.n > 1)
-          ? (1 - Math.cos(f * TAU)) / 2
-          : f < rf
-            ? (1 - Math.cos((f / rf) * Math.PI)) / 2
-            : f > 1 - rf
-              ? (1 - Math.cos(((1 - f) / rf) * Math.PI)) / 2
-              : 1;
-      const zl = a[2] + (b[2] - a[2]) * (s / L);
-      ins.push([a[0] + dx * s, a[1] + dy * s, zl + c.dz * h]);
-    }
+    if (c.e45) {
+      // four corners: the base, the top over the crossed pipes, the base again (the elbows stand at them, see pprCrossJobs)
+      for (const [ds, h] of [
+        [-c.Lh / 2, 0],
+        [-c.top / 2, 1],
+        [c.top / 2, 1],
+        [c.Lh / 2, 0]
+      ]) {
+        const s = s0 + ds;
+        ins.push([a[0] + dx * s, a[1] + dy * s, a[2] + (b[2] - a[2]) * (s / L) + c.dz * h]);
+      }
+    } else
+      for (let k = 0; k <= N; k++) {
+        const s = s0 - c.Lh / 2 + (c.Lh * k) / N;
+        const f = k / N,
+          rf = Math.min(0.5, (c.ramp || c.Lh * 0.25) / c.Lh);
+        const h =
+          c.flex && !(c.n > 1)
+            ? (1 - Math.cos(f * TAU)) / 2
+            : f < rf
+              ? (1 - Math.cos((f / rf) * Math.PI)) / 2
+              : f > 1 - rf
+                ? (1 - Math.cos(((1 - f) / rf) * Math.PI)) / 2
+                : 1;
+        const zl = a[2] + (b[2] - a[2]) * (s / L);
+        ins.push([a[0] + dx * s, a[1] + dy * s, zl + c.dz * h]);
+      }
     pts.splice(j + 1, 0, ...ins);
     for (const B of bends) {
       if (B.a > j) B.a += ins.length;
@@ -276,7 +327,10 @@ export function addCrossoverHumps(e, PP) {
 export function crossoverFittings(e) {
   const out = [];
   for (const c of crossOf(e)) {
-    const o = byId(c.ot);
+    if (c.e45) {
+      for (let k = 0; k < 4; k++) out.push({ key: 'b45', name: `Угольник 45° Ø${e.d}` });
+      continue;
+    }
     if (c.n > 1 && !c.flex)
       out.push({ key: 'ovn' + e.d, name: `Переход через пучок труб: отводы 45° Ø${e.d} (4 шт на переход)` });
     else if (c.flex) out.push({ key: 'ovf' + e.d, name: `Обход пересечения изгибом трубы Ø${e.d} (без фитинга)` });

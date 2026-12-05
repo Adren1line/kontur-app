@@ -18,6 +18,7 @@ import { dist, dot, sub } from '../../core/geom.js';
 import { byId, wallInfo } from '../building/index.js';
 import { libModel, libModelPut, libModelsOf } from '../catalog/index.js';
 import { LP } from '../routing/index.js';
+import { crossOf } from './crossings.js';
 import { FIXK } from './fixtures.js';
 import { bendPlan } from './pipe-bend.js';
 import { pwRuns } from './pipe-inwall.js';
@@ -763,7 +764,10 @@ export function fitKey(e) {
         Math.round(j.P[2])
       ])
     : null;
-  return jk ? [jobs, jk.m.id, fitReady({ m: jk.m, sleeves: [] })] : jobs;
+  const x45 = jk && crossOf(e).some(c => c.e45) ? pprPick('pelbow45', [e.d, e.d]) : null;
+  return jk
+    ? [jobs, jk.m.id, fitReady({ m: jk.m, sleeves: [] }), x45 && [x45.m.id, fitReady({ m: x45.m, sleeves: [] })]]
+    : jobs;
 }
 /** All models of the job are loaded (the request of loading is started for the missing ones). */
 export function fitReady(j) {
@@ -908,8 +912,9 @@ export function fitPlan(e, pts, M) {
   const s = fitSites().get(e.id);
   // PPR: the couplings at the joints of the stock lengths (4 m) of the run, from the modules of the pipe M
   const stick = fitPpr(e) && M ? pprStickJobs(e, M) : [];
-  if ((!s || !s.jobs.length) && !stick.length) return none;
-  const jobs = [...(s ? s.jobs : []), ...stick].filter(fitReady);
+  const cross = fitPpr(e) ? pprCrossJobs(e, pts) : [];
+  if ((!s || !s.jobs.length) && !stick.length && !cross.length) return none;
+  const jobs = [...(s ? s.jobs : []), ...stick, ...cross].filter(fitReady);
   if (!jobs.length) return none;
   let t0 = 0,
     t1 = 0;
@@ -1196,6 +1201,63 @@ function pprTurns(e, sleeveFor, site0) {
       turnI: i,
       cuts: [{ id: e.id, P: Q[i], a: ia, c: ib }]
     });
+  }
+  return out;
+}
+/**
+ * Legs of the PPR 45° elbow for a pipe Ø d (or null: no record): a, b — from the corner to the ends of the pipes at its two ports (the stops),
+ * ea, eb — to the mouths of the sockets (stop + seating depth: what the body of the elbow takes along each axis).
+ */
+export function pprElbow45Legs(d) {
+  const pk = pprPick('pelbow45', [d, d]);
+  if (!pk) return null;
+  const leg = id => {
+    const q = fitPipePort(pk.m, id);
+    return [q.stop * pk.k, (q.stop + (q.depth || 0)) * pk.k];
+  };
+  const [a, ea] = leg('a'),
+    [b, eb] = leg('b');
+  return { a, b, ea, eb };
+}
+/**
+ * The 45° elbows of the crossovers of a welded (PPR) pipe over other pipes (crossings.js, e45): four elbows at the corners of the hump
+ * found in the 3D path pts; the pipe is cut at the stops. A crossover whose corners are not in the path (no room in the segment) gets none.
+ */
+function pprCrossJobs(e, pts) {
+  const out = [];
+  const cs = crossOf(e).filter(c => c.e45);
+  if (!cs.length) return out;
+  const pk = pprPick('pelbow45', [e.d, e.d]);
+  if (!pk) return out;
+  const ia = fitStopK(pk.m, 'a', pk.k),
+    ib = fitStopK(pk.m, 'b', pk.k);
+  for (const c of cs) {
+    const A = e.pts[c.i],
+      B = e.pts[c.i + 1],
+      L = dist(A, B) || 1,
+      ux = (B.x - A.x) / L,
+      uy = (B.y - A.y) / L;
+    const idx = [-c.Lh / 2, -c.top / 2, c.top / 2, c.Lh / 2].map(ds =>
+      pts.findIndex(q => Math.hypot(q[0] - (c.p.x + ux * ds), q[1] - (c.p.y + uy * ds)) < 0.5)
+    );
+    if (idx.some(k => k < 1 || k > pts.length - 2)) continue;
+    for (const k of idx) {
+      const Q = pts[k],
+        u = fvN(fv.sub(pts[k - 1], Q)),
+        v = fvN(fv.sub(pts[k + 1], Q));
+      out.push({
+        ...pprJob(
+          'elbow',
+          pk,
+          Q,
+          fitXfK(Q, pk.m.meta.c, fitPort(pk.m, 'a').dir, fitPort(pk.m, 'b').dir, u, v, pk.k),
+          []
+        ),
+        owner: e.id,
+        cross: true,
+        cuts: [{ id: e.id, P: Q, a: ia, c: ib }]
+      });
+    }
   }
   return out;
 }

@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.134 — переход PPR четырьмя угольниками 45°
+
+- `plumbing/crossings.js`: переход `e45` для сварных труб (`top`, `room`), четыре угла в `addCrossoverHumps`; `plumbing/pipe-fit.js`: `pprElbow45Legs`, `pprCrossJobs`, учёт в `fitPlan` и `fitKey`. Тесты 834, 835.
+
 ## v59.133 — фурнитура Blum: библиотека и постановка в мебели
 
 - `furniture/hw-models.js` (`hwHingePick`, `hwPutHinges`, `hwPutDrawer`), `tools/gen-blum.js`, модели `models/src/furniture/{hinge,plate,cap,drawer,runner,damper,hanger}/blum-*`; тесты 820, 821.
