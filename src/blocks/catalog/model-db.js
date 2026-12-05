@@ -7526,7 +7526,7 @@ export const LIBMODELS = [
     name: 'Коллектор гидравлический на 3 контура, 1″ (чёрный, сталь), две гребёнки: подача и обратка',
     def: false,
     file: 'mfcol-hydro-3.kmb',
-    bbox: [-190, -40, -18, 785, 93, 282],
+    bbox: [-190, -93, -18, 785, 40, 282],
     tris: 4926,
     parts: ['body'],
     meta: {
@@ -7890,7 +7890,7 @@ export const LIBMODELS = [
     name: 'Фильтр-колба большая 1″, синяя, с настенным кронштейном (184×196×679)',
     def: false,
     file: 'mffil-flask-big-1.kmb',
-    bbox: [0, -93, -565, 184, 103, 114],
+    bbox: [0, -103, -565, 184, 93, 114],
     tris: 1698,
     parts: ['body'],
     meta: {
@@ -9464,6 +9464,41 @@ export const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Порт B, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-endgrp-1',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Концевая группа',
+    art: '—',
+    name: 'Концевая группа коллектора: воздухоотводчик сверху и дренажный кран снизу на конце балки',
+    def: false,
+    file: 'mffit-endgrp-1.kmb',
+    bbox: [-21, -61.95, 0, 21, 85.5, 62.45],
+    tris: 2400,
+    parts: ['body'],
+    meta: {
+      label: 'Концевая группа (воздухоотводчик + дренаж)',
+      card: 'Воздухоотводчик и концевая группа',
+      var: 'Концевая группа (воздухоотводчик + дренаж)',
+      kind: 'endgrp',
+      len: 62.5,
+      as: 'endgrp',
+      tp: {}
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение к балке (торец обрезка)'
       }
     ]
   },
@@ -11975,7 +12010,7 @@ export const LIBMODELS = [
     name: 'Насос циркуляционный 1″, сине-жёлтый',
     def: false,
     file: 'mfpmp-blue-1.kmb',
-    bbox: [0.05, -119.95, -56.5, 277.25, 39.8, 68.1],
+    bbox: [0.05, -39.8, -56.5, 277.25, 119.95, 68.1],
     tris: 4004,
     parts: ['body'],
     meta: {
@@ -11988,7 +12023,8 @@ export const LIBMODELS = [
       tp: {
         a: '1″',
         b: '1″'
-      }
+      },
+      sz: '1″ · 277.3 мм'
     },
     ports: [
       {
@@ -12020,23 +12056,24 @@ export const LIBMODELS = [
     brand: '—',
     series: 'Насосы',
     art: '—',
-    name: 'Насос циркуляционный с накидными гайками, зелёный',
+    name: 'Насос циркуляционный ¾″ нар., тёмный с красными колпаками, дисплей сверху',
     def: false,
     file: 'mfpmp-green-34.kmb',
-    bbox: [0, -162.65, -40.3, 223.65, 35.15, 90.95],
-    tris: 65079,
+    bbox: [0, -35.15, -29, 223.65, 35.15, 80.4],
+    tris: 59058,
     parts: ['body'],
     meta: {
-      label: 'Насос зелёный',
+      label: 'Насос тёмный ¾″',
       card: 'Насос циркуляционный',
-      var: 'зелёный',
+      var: 'тёмный ¾″',
       kind: 'pump',
       len: 223.7,
       flow: 'x',
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      sz: '¾″ · 223.7 мм'
     },
     ports: [
       {
@@ -12058,6 +12095,52 @@ export const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-green-union',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Насосы',
+    art: '—',
+    name: 'Насос циркуляционный с накидными гайками, зелёный, чёрная клеммная коробка',
+    def: false,
+    file: 'mfpmp-green-union.kmb',
+    bbox: [0, -48, -27.6, 186, 48, 103.65],
+    tris: 6022,
+    parts: ['body'],
+    meta: {
+      label: 'Насос зелёный с коробкой',
+      card: 'Насос циркуляционный',
+      var: 'зелёный с клеммной коробкой',
+      kind: 'pump',
+      flow: 'x',
+      len: 186,
+      tp: {},
+      sz: 'Ø30 · 186 мм'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 30,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, Ø30 (накидная гайка, по форме)'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 30,
+        p: [186, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, Ø30 (накидная гайка, по форме)'
       }
     ]
   },
@@ -12202,7 +12285,8 @@ export const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      sz: '¾″ · 219.3 мм'
     },
     ports: [
       {
@@ -12247,7 +12331,8 @@ export const LIBMODELS = [
       kind: 'pump',
       len: 186,
       flow: 'x',
-      tp: {}
+      tp: {},
+      sz: 'Ø30 · 186 мм'
     },
     ports: [
       {
@@ -12292,7 +12377,8 @@ export const LIBMODELS = [
       kind: 'pump',
       len: 446.1,
       flow: 'x',
-      tp: {}
+      tp: {},
+      sz: 'Ø44 · 446.1 мм'
     },
     ports: [
       {
@@ -12314,6 +12400,91 @@ export const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, Ø44'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-sgroup-1',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Группа безопасности',
+    art: '—',
+    name: 'Группа безопасности котла: консоль с манометром, воздухоотводчиком и предохранительным клапаном, одно присоединение снизу',
+    def: false,
+    file: 'mfpmp-sgroup-1.kmb',
+    bbox: [-25.95, -48, 0, 26.05, 93, 117],
+    tris: 7630,
+    parts: ['body'],
+    meta: {
+      label: 'Группа безопасности',
+      card: 'Группа безопасности',
+      var: 'манометр + воздухоотводчик + клапан',
+      kind: 'sgroup',
+      face: [0, 1, 0],
+      note: 'сброс клапана и боковой патрубок — не порты системы',
+      as: 'sgroup',
+      tp: {
+        a: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение снизу, ¾″ (по наружному радиусу резьбы 13,5 мм — по форме)'
+      }
+    ]
+  },
+  {
+    id: 'mfrdc-flowm-1',
+    section: 'plumbing',
+    type: 'mfrdc',
+    brand: '—',
+    series: 'Расходомеры',
+    art: '—',
+    name: 'Расходомер (ротаметр) коллекторный: красная манжета и колба, вертикальный, Ø28×53',
+    def: false,
+    file: 'mfrdc-flowm-1.kmb',
+    bbox: [-13.75, -13.75, 0, 13.75, 13.75, 53.5],
+    tris: 478,
+    parts: ['body'],
+    meta: {
+      label: 'Расходомер (ротаметр)',
+      card: 'Расходомер (ротаметр)',
+      var: 'Ø28 × 53 мм',
+      kind: 'flowm',
+      len: 53.5,
+      flow: 'z',
+      fixed: true,
+      as: 'flowm',
+      tp: {}
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход (снизу, в патрубок балки)'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 53.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Колба сверху'
       }
     ]
   },
@@ -12502,7 +12673,7 @@ export const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный серый Ø241×318, штуцер сверху',
     def: false,
@@ -12513,12 +12684,13 @@ export const LIBMODELS = [
     meta: {
       label: 'Бак серый Ø241×318',
       card: 'Бак расширительный',
-      var: 'серый Ø241×318',
+      var: 'серый · 8 л · водоснабжение',
       kind: 'tank',
       tp: {
         a: '1/2″'
       },
       thrBy: 'наружный диаметр штуцера 19 мм',
+      use: 'water',
       vol: 8
     },
     ports: [
@@ -12539,7 +12711,7 @@ export const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный красный Ø280×402, соединение ¾″ нар. на фланце сверху',
     def: false,
@@ -12550,11 +12722,12 @@ export const LIBMODELS = [
     meta: {
       label: 'Бак красный Ø280×402',
       card: 'Бак расширительный',
-      var: 'красный Ø280×402',
+      var: 'красный · 18 л · отопление',
       kind: 'tank',
       tp: {
         a: '3/4″'
       },
+      use: 'heat',
       vol: 18
     },
     ports: [
@@ -12575,7 +12748,7 @@ export const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный красный Ø280×503, соединение ¾″ нар. на фланце сверху',
     def: false,
@@ -12586,11 +12759,12 @@ export const LIBMODELS = [
     meta: {
       label: 'Бак красный Ø280×503',
       card: 'Бак расширительный',
-      var: 'красный Ø280×503',
+      var: 'красный · 24 л · отопление',
       kind: 'tank',
       tp: {
         a: '3/4″'
       },
+      use: 'heat',
       vol: 24
     },
     ports: [
@@ -12611,7 +12785,7 @@ export const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный красный Ø365×452, соединение ¾″ нар. на фланце сверху',
     def: false,
@@ -12622,11 +12796,12 @@ export const LIBMODELS = [
     meta: {
       label: 'Бак красный Ø365×452',
       card: 'Бак расширительный',
-      var: 'красный Ø365×452',
+      var: 'красный · 35 л · отопление',
       kind: 'tank',
       tp: {
         a: '3/4″'
       },
+      use: 'heat',
       vol: 35
     },
     ports: [
@@ -12647,7 +12822,7 @@ export const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный красный Ø204×297, штуцер снизу',
     def: false,
@@ -12658,12 +12833,13 @@ export const LIBMODELS = [
     meta: {
       label: 'Бак красный Ø204×297',
       card: 'Бак расширительный',
-      var: 'красный Ø204×297',
+      var: 'красный · 8 л · отопление',
       kind: 'tank',
       tp: {
         a: '1/2″'
       },
       thrBy: 'наружный диаметр штуцера 19 мм',
+      use: 'heat',
       vol: 8
     },
     ports: [
@@ -12684,7 +12860,7 @@ export const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный белый Ø280×402, соединение ¾″ нар. на фланце сверху',
     def: false,
@@ -12695,11 +12871,12 @@ export const LIBMODELS = [
     meta: {
       label: 'Бак белый Ø280×402',
       card: 'Бак расширительный',
-      var: 'белый Ø280×402',
+      var: 'белый · 18 л',
       kind: 'tank',
       tp: {
         a: '3/4″'
       },
+      use: 'unknown',
       vol: 18
     },
     ports: [
@@ -13110,15 +13287,16 @@ export const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Кран ¾″ с электроприводом (синий)',
-      card: 'Кран шаровой с электроприводом',
-      var: '¾″ синий',
+      card: 'Электрокран защиты от протечек',
+      var: '¾″ синий привод',
       kind: 'evalve',
       len: 80.2,
       flow: 'x',
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      cat: 'Защита от протечек'
     },
     ports: [
       {
@@ -13158,15 +13336,16 @@ export const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Кран ½″ с электроприводом (зелёный)',
-      card: 'Кран шаровой с электроприводом',
-      var: '½″ зелёный',
+      card: 'Электрокран защиты от протечек',
+      var: '½″ зелёный привод',
       kind: 'evalve',
       len: 80,
       flow: 'x',
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      cat: 'Защита от протечек'
     },
     ports: [
       {
@@ -27954,7 +28133,11 @@ export const LIBMODELS = [
       d: 20,
       pipe: 'x',
       thread: '3/4″ EK',
-      pipeName: 'PE-Xc и PE-MDXс'
+      pipeName: 'PE-Xc и PE-MDXс',
+      as: 'adapter',
+      len: 21.6,
+      thr: '3/4″',
+      fixed: true
     },
     ports: [
       {

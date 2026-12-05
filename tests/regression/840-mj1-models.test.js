@@ -46,7 +46,8 @@
       'vessel'
     ])
       ok(!kinds.has(k), 'the generated kind is not offered: ' + k);
-    for (const k of ['sgroup', 'flowm', 'teeturn']) ok(kinds.has(k), 'no model yet, still offered: ' + k);
+    for (const k of ['teeturn']) ok(kinds.has(k), 'no model yet, still offered: ' + k);
+    for (const k of ['sgroup', 'flowm', 'endgrp', 'adapter']) ok(!kinds.has(k), 'mo1: the model replaced the generated kind: ' + k);
     const cards = mpCatalogCards().flatMap(g => g.cards.map(c => c.label));
     for (const c of [
       'Клапан предохранительный',
@@ -82,7 +83,7 @@
     ok(mfArmGeo('american', MF_DNR['1/2″'], MF_DNR).rec.id === 'mffit-union-12', 'union ½″');
     ok(mfArmGeo('elbow', MF_DNR['3/4″'], MF_DNR).len === 28.5, 'elbow arm');
     ok(mfArmGeo('tvbal', 16.9, MF_DNR).rec.id === 'mfvlv-rad-straight', 'tvbal is drawn by the thermostatic valve');
-    ok(mfArmGeo('flowm', 16.9, MF_DNR) === null && mfArmGeo('sgroup', 16.9, MF_DNR) === null, 'no model: generated');
+    ok(mfArmGeo('flowm', 16.9, MF_DNR).rec.id === 'mfrdc-flowm-1' && mfArmGeo('sgroup', 16.9, MF_DNR) !== null, 'mo1: the flow meter and the safety group are models');
     // 4. an old node: kinds stay, ports and the bill do not depend on the load
     const e = { type: 'fix', kind: 'manifold', p: P(0, 0), rot: 0, z: 0, cfg: mfDefault('water', 'plumber') };
     const n = k => ({ id: 'q' + k, k });

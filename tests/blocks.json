@@ -1536,5 +1536,14 @@
   "893-leak-sensors-browser.test.js": [
     "plumbing",
     "view3d"
+  ],
+  "890-mo1-orientation-catalog.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "891-mo1-node-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
   ]
 }

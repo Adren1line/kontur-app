@@ -27,7 +27,8 @@
         .map(i => i.kind)
     );
     for (const k of ['nipple', 'coupling', 'reduce', 'cap']) ok(!kinds.has(k), 'the generated kind is not offered: ' + k);
-    for (const k of ['sgroup', 'flowm', 'teeturn', 'adapter']) ok(kinds.has(k), 'still offered: ' + k);
+    for (const k of ['teeturn']) ok(kinds.has(k), 'still offered: ' + k);
+    for (const k of ['sgroup', 'flowm', 'adapter']) ok(!kinds.has(k), 'mo1: replaced by a model: ' + k);
     const cg = mpCatalogCards();
     const cards = cg.flatMap(g => g.cards);
     for (const c of ['Коллектор чёрный (котельная)', 'Гребёнка латунная', 'Коллектор ППР с вентилями', 'Ниппель резьбовой', 'Муфта резьбовая', 'Заглушка резьбовая', 'Переход резьбовой'])

@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ZZCwzmhamsXVx0yCB3+hqSCIGJ5FMByq/Qm6sPQJ4ds=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-HBQz45YVrS+F+3iJQ0Vp3hIcbOU4Cnq8+YCcLb2rDQE=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18578,7 +18578,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.141';
+const APP_VER = '59.142';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -57435,7 +57435,7 @@ const mfLen = (k, r) =>
       ? k.k === 'elbow'
         ? (mfArmGeo('elbow', r, MF_DNR) || {}).len || mfElbR(r)
         : mfTeeArm(r, MF_DNR) || mfElbR(r)
-      : (mfArmGeo(k.k, r, MF_DNR, undefined, MF_DNR[k.dn2]) || {}).len ||
+      : (mfArmGeo(k.k, r, MF_DNR, undefined, MF_DNR[k.dn2], k.mid) || {}).len ||
         Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
 const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
 /** Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector). */
@@ -57724,211 +57724,6 @@ function mfPart(mb, it, hot, name) {
       }
       break;
     }
-    case 'flowm': {
-      mb.tag('Расходомер');
-      hx(0, 12, r + 5, NI);
-      mfRev(
-        mb,
-        at(12),
-        d,
-        [
-          [0, r + 2],
-          [len - 30, r + 2]
-        ],
-        GL,
-        20,
-        0.5
-      );
-      mfRev(
-        mb,
-        at(14),
-        d,
-        [
-          [0, r - 5],
-          [len - 34, r - 5]
-        ],
-        '#e8ecef',
-        12
-      );
-      mfRev(
-        mb,
-        at(len * 0.45),
-        d,
-        [
-          [0, r - 2],
-          [6, r - 2]
-        ],
-        RED,
-        16
-      );
-      mfRev(
-        mb,
-        at(len - 18),
-        d,
-        [
-          [0, r + 5],
-          [18, r + 5],
-          [22, r]
-        ],
-        RED,
-        20
-      );
-      break;
-    }
-    case 'tank': {
-      nuts(10, r + 4);
-      body(8, len - 8, r + 5, BR);
-      const [RR, H] = mfTankR(k);
-      mb.tag('Подводка бака');
-      const S0 = at(mid);
-      mfRev(
-        mb,
-        S0,
-        fr,
-        [
-          [r, 8],
-          [60, 8]
-        ],
-        BR,
-        12
-      );
-      const Ct = mfA(S0, fr, 60 + RR);
-      mb.tag(`Бак расширительный ${k.vol || 12} л`);
-      mfRev(
-        mb,
-        mfA(Ct, [0, 0, 1], -H / 2),
-        [0, 0, 1],
-        [
-          [0, 0.1],
-          [6, RR * 0.45],
-          [18, RR * 0.82],
-          [40, RR],
-          [H - 40, RR],
-          [H - 18, RR * 0.82],
-          [H - 6, RR * 0.45],
-          [H, 0.1]
-        ],
-        M.col || RED,
-        36
-      );
-      mb.tag('Ниппель подкачки');
-      mfRev(
-        mb,
-        mfA(Ct, [0, 0, 1], H / 2),
-        [0, 0, 1],
-        [
-          [0, 7],
-          [14, 7]
-        ],
-        DK,
-        10
-      );
-      break;
-    }
-    case 'sgroup': {
-      nuts(12);
-      body(10, len - 10, r + 5, BR);
-      up(mid, r + 30, 9, BR, 16);
-      const T = at(mid, r + 30);
-      mb.tag('Коллектор группы безопасности');
-      mfRev(
-        mb,
-        mfA(T, d, -50),
-        d,
-        [
-          [0, 10],
-          [100, 10]
-        ],
-        BR,
-        16
-      );
-      mb.tag('Манометр');
-      mfDial(mb, mfA(T, d, -40), top, 10, 22, fr);
-      mb.tag('Клапан предохранительный');
-      mfRev(
-        mb,
-        mfA(T, top, 10),
-        top,
-        [
-          [0, 13],
-          [30, 13],
-          [42, 9]
-        ],
-        RED,
-        20
-      );
-      mb.tag('Воздухоотводчик');
-      mfRev(
-        mb,
-        mfA(mfA(T, d, 40), top, 10),
-        top,
-        [
-          [0, 13],
-          [36, 13],
-          [44, 5]
-        ],
-        NI,
-        20
-      );
-      break;
-    }
-    case 'endgrp': {
-      nuts(10, r + 4);
-      body(8, len - 8, r + 5, BR);
-      mb.tag('Воздухоотводчик');
-      up(mid, r + 6, r - 3, BR, 20);
-      mfRev(
-        mb,
-        at(mid, r + 6),
-        top,
-        [
-          [0, 15],
-          [36, 15],
-          [42, 5]
-        ],
-        NI,
-        20
-      );
-      mb.tag('Кран дренажный');
-      mfRev(
-        mb,
-        at(mid),
-        down,
-        [
-          [r, 9],
-          [r + 34, 9]
-        ],
-        BR,
-        14
-      );
-      mfRev(
-        mb,
-        mfA(at(mid), down, r + 34),
-        down,
-        [
-          [0, 6],
-          [16, 6],
-          [18, 8],
-          [22, 4]
-        ],
-        BR,
-        12
-      );
-      mb.obox(mfA(at(mid), down, r + 14), mfA(mfA(at(mid), down, r + 14), side, 30), 10, 4, RED);
-      break;
-    }
-    case 'adapter':
-      hx(0, 14, r + 5, BRD);
-      R(
-        14,
-        [
-          [0, r + 1],
-          [len - 14, r + 1]
-        ],
-        BR,
-        20
-      );
-      break;
     default:
       nuts(10);
       body(8, len - 8, r + 5, M.col || BR);
@@ -135176,7 +134971,8 @@ function mpKinds() {
   for (const [k, M] of Object.entries(MFC)) {
     if (['tgrp', 'pipe', 'elbow', 'teeturn'].includes(k)) continue;
     put(k, {
-      n: M.n,
+      // mo1: the catalogue names the strainer by both words the owner searches by; the bill of materials keeps the old name (MFC.filter.n)
+      n: k === 'filter' ? 'Фильтр грубой очистки (сетчатый косой)' : M.n,
       cat: M.cat,
       fam: k === 'tee' || k === 'drain' ? 'tee3' : 'comp',
       mfk: k,
@@ -135198,7 +134994,7 @@ function mpKinds() {
   put('vessel', {
     n: 'Бак расширительный (на стене или сверху узла)',
     s: 'Бак',
-    cat: 'Насосы и баки',
+    cat: 'Расширительные баки и гидроаккумуляторы',
     fam: 'vessel',
     col: MFC.tank.col
   });
@@ -135298,6 +135094,7 @@ const MP_CATS = [
   'Редукторы, манометры, термометры',
   'Счётчики',
   'Насосы и смесительные узлы',
+  'Расширительные баки и гидроаккумуляторы',
   'Фитинги и переходы',
   'Трубы',
   'Шкафы и рамы',
@@ -135328,26 +135125,26 @@ const MP_CAT_OF = {
   flowm: 4,
   meter: 5,
   pump: 6,
-  tank: 6,
-  vessel: 6,
+  tank: 7,
+  vessel: 7,
   sgroup: 6,
   mix3: 6,
   tmix: 6,
-  pipe: 8,
-  cab: 9,
-  drain: 11,
+  pipe: 9,
+  cab: 10,
+  drain: 12,
   xcol: 0,
   xvlv: 1,
   xfil: 3,
   xrdc: 4,
   xmtr: 5,
   xpmp: 6,
-  xtnk: 6,
-  xfit: 7,
-  xbrk: 9
+  xtnk: 7,
+  xfit: 8,
+  xbrk: 10
 };
 /** The category name of a kind id. */
-const mpCatOf = id => MP_CATS[MP_CAT_OF[id] ?? 7];
+const mpCatOf = id => MP_CATS[MP_CAT_OF[id] ?? 8];
 /** The manufacturer label of a kind: «TECE» for the models of the library, «Универсальные» for the parametric parts. */
 const mpMfrOf = K => (K.tece && !K.x ? 'TECE' : 'Универсальные');
 /** The manufacturer label of a record of the archive: the brand when it is known (it is in the name of the folder), «Универсальные» otherwise. */
@@ -135414,15 +135211,16 @@ function mpCatalog() {
   for (const k of Object.values(K).filter(x => x.x))
     for (const r of mpXRecs(k)) {
       const m = mpXInfo(r),
-        art = mpArtOf(r);
-      by.get(k.cat).push({
+        art = mpArtOf(r),
+        cat = by.has(r.meta && r.meta.cat) ? r.meta.cat : k.cat;
+      by.get(cat).push({
         kind: k.id,
         prm: { mid: r.id },
         label: m.label,
         title: r.name + (art ? ` · арт. ${art}` : ''),
         art,
         mfr: mpBrandOf(r),
-        cat: k.cat,
+        cat,
         card: m.card,
         var: m.var
       });
@@ -135446,6 +135244,8 @@ function mpSeriesOf(i) {
   const a = String(i.art || '');
   switch (i.kind) {
     // the parametric parts are the first size of the card of their series (the models of the archive are the other sizes)
+    case 'evalve':
+      return ['Электрокран защиты от протечек', 'Neptun Profi, по линии узла'];
     case 'pump':
       return ['Насос циркуляционный', 'по линии узла'];
     case 'meter':
@@ -136307,6 +136107,7 @@ function mfNodeChecks(e) {
  * the base point → a point or a number. Nothing is dragged along an axis and nothing is joined by itself: parts meet only by the command «Соединить» or by
  * inserting a part at a free port. Every operation is one step of undo.
  */
+
 
 
 
@@ -137309,6 +137110,16 @@ function mfeFields(pt) {
     out.push(['Резьба / DN', F.sel('dn', dnOpts, pr.dn)]);
     if (pt.k === 'reduce') out.push(['Резьба на выходе', F.sel('dn2', dnOpts, pr.dn2)]);
     if (pt.k === 'seg') out.push(['Длина, мм', F.num('len', pr.len || 100, 5, 10)]);
+    // mo1: the size of a pump: a model of the library (the thread / bore and the length from port to port are read from it); «по линии» — the pump of the chain
+    if (pt.k === 'pump')
+      out.push([
+        'Типоразмер',
+        F.sel(
+          'mid',
+          [['', 'по линии узла']].concat(mfPumpSizes().map(s => [s.id, `${s.sz} — ${s.label}`.slice(0, 48)])),
+          pr.mid || ''
+        )
+      ]);
     if (pt.k === 'tvalve' || pt.k === 'tvbal')
       out.push(['', F.chk('servo', pr.servo, 'привод (умный дом / термостат)')]);
     if (pt.k === 'reducer' || pt.k === 'safety') out.push(['Настройка, бар', F.txt('bar', pr.bar || '3')]);
@@ -164656,7 +164467,7 @@ const LIBMODELS = [
     name: 'Коллектор гидравлический на 3 контура, 1″ (чёрный, сталь), две гребёнки: подача и обратка',
     def: false,
     file: 'mfcol-hydro-3.kmb',
-    bbox: [-190, -40, -18, 785, 93, 282],
+    bbox: [-190, -93, -18, 785, 40, 282],
     tris: 4926,
     parts: ['body'],
     meta: {
@@ -165020,7 +164831,7 @@ const LIBMODELS = [
     name: 'Фильтр-колба большая 1″, синяя, с настенным кронштейном (184×196×679)',
     def: false,
     file: 'mffil-flask-big-1.kmb',
-    bbox: [0, -93, -565, 184, 103, 114],
+    bbox: [0, -103, -565, 184, 93, 114],
     tris: 1698,
     parts: ['body'],
     meta: {
@@ -166594,6 +166405,41 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Порт B, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-endgrp-1',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Концевая группа',
+    art: '—',
+    name: 'Концевая группа коллектора: воздухоотводчик сверху и дренажный кран снизу на конце балки',
+    def: false,
+    file: 'mffit-endgrp-1.kmb',
+    bbox: [-21, -61.95, 0, 21, 85.5, 62.45],
+    tris: 2400,
+    parts: ['body'],
+    meta: {
+      label: 'Концевая группа (воздухоотводчик + дренаж)',
+      card: 'Воздухоотводчик и концевая группа',
+      var: 'Концевая группа (воздухоотводчик + дренаж)',
+      kind: 'endgrp',
+      len: 62.5,
+      as: 'endgrp',
+      tp: {}
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение к балке (торец обрезка)'
       }
     ]
   },
@@ -169105,7 +168951,7 @@ const LIBMODELS = [
     name: 'Насос циркуляционный 1″, сине-жёлтый',
     def: false,
     file: 'mfpmp-blue-1.kmb',
-    bbox: [0.05, -119.95, -56.5, 277.25, 39.8, 68.1],
+    bbox: [0.05, -39.8, -56.5, 277.25, 119.95, 68.1],
     tris: 4004,
     parts: ['body'],
     meta: {
@@ -169118,7 +168964,8 @@ const LIBMODELS = [
       tp: {
         a: '1″',
         b: '1″'
-      }
+      },
+      sz: '1″ · 277.3 мм'
     },
     ports: [
       {
@@ -169150,23 +168997,24 @@ const LIBMODELS = [
     brand: '—',
     series: 'Насосы',
     art: '—',
-    name: 'Насос циркуляционный с накидными гайками, зелёный',
+    name: 'Насос циркуляционный ¾″ нар., тёмный с красными колпаками, дисплей сверху',
     def: false,
     file: 'mfpmp-green-34.kmb',
-    bbox: [0, -162.65, -40.3, 223.65, 35.15, 90.95],
-    tris: 65079,
+    bbox: [0, -35.15, -29, 223.65, 35.15, 80.4],
+    tris: 59058,
     parts: ['body'],
     meta: {
-      label: 'Насос зелёный',
+      label: 'Насос тёмный ¾″',
       card: 'Насос циркуляционный',
-      var: 'зелёный',
+      var: 'тёмный ¾″',
       kind: 'pump',
       len: 223.7,
       flow: 'x',
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      sz: '¾″ · 223.7 мм'
     },
     ports: [
       {
@@ -169188,6 +169036,52 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-green-union',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Насосы',
+    art: '—',
+    name: 'Насос циркуляционный с накидными гайками, зелёный, чёрная клеммная коробка',
+    def: false,
+    file: 'mfpmp-green-union.kmb',
+    bbox: [0, -48, -27.6, 186, 48, 103.65],
+    tris: 6022,
+    parts: ['body'],
+    meta: {
+      label: 'Насос зелёный с коробкой',
+      card: 'Насос циркуляционный',
+      var: 'зелёный с клеммной коробкой',
+      kind: 'pump',
+      flow: 'x',
+      len: 186,
+      tp: {},
+      sz: 'Ø30 · 186 мм'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 30,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, Ø30 (накидная гайка, по форме)'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 30,
+        p: [186, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, Ø30 (накидная гайка, по форме)'
       }
     ]
   },
@@ -169332,7 +169226,8 @@ const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      sz: '¾″ · 219.3 мм'
     },
     ports: [
       {
@@ -169377,7 +169272,8 @@ const LIBMODELS = [
       kind: 'pump',
       len: 186,
       flow: 'x',
-      tp: {}
+      tp: {},
+      sz: 'Ø30 · 186 мм'
     },
     ports: [
       {
@@ -169422,7 +169318,8 @@ const LIBMODELS = [
       kind: 'pump',
       len: 446.1,
       flow: 'x',
-      tp: {}
+      tp: {},
+      sz: 'Ø44 · 446.1 мм'
     },
     ports: [
       {
@@ -169444,6 +169341,91 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, Ø44'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-sgroup-1',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Группа безопасности',
+    art: '—',
+    name: 'Группа безопасности котла: консоль с манометром, воздухоотводчиком и предохранительным клапаном, одно присоединение снизу',
+    def: false,
+    file: 'mfpmp-sgroup-1.kmb',
+    bbox: [-25.95, -48, 0, 26.05, 93, 117],
+    tris: 7630,
+    parts: ['body'],
+    meta: {
+      label: 'Группа безопасности',
+      card: 'Группа безопасности',
+      var: 'манометр + воздухоотводчик + клапан',
+      kind: 'sgroup',
+      face: [0, 1, 0],
+      note: 'сброс клапана и боковой патрубок — не порты системы',
+      as: 'sgroup',
+      tp: {
+        a: '3/4″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение снизу, ¾″ (по наружному радиусу резьбы 13,5 мм — по форме)'
+      }
+    ]
+  },
+  {
+    id: 'mfrdc-flowm-1',
+    section: 'plumbing',
+    type: 'mfrdc',
+    brand: '—',
+    series: 'Расходомеры',
+    art: '—',
+    name: 'Расходомер (ротаметр) коллекторный: красная манжета и колба, вертикальный, Ø28×53',
+    def: false,
+    file: 'mfrdc-flowm-1.kmb',
+    bbox: [-13.75, -13.75, 0, 13.75, 13.75, 53.5],
+    tris: 478,
+    parts: ['body'],
+    meta: {
+      label: 'Расходомер (ротаметр)',
+      card: 'Расходомер (ротаметр)',
+      var: 'Ø28 × 53 мм',
+      kind: 'flowm',
+      len: 53.5,
+      flow: 'z',
+      fixed: true,
+      as: 'flowm',
+      tp: {}
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход (снизу, в патрубок балки)'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [0, 0, 53.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Колба сверху'
       }
     ]
   },
@@ -169632,7 +169614,7 @@ const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный серый Ø241×318, штуцер сверху',
     def: false,
@@ -169643,12 +169625,13 @@ const LIBMODELS = [
     meta: {
       label: 'Бак серый Ø241×318',
       card: 'Бак расширительный',
-      var: 'серый Ø241×318',
+      var: 'серый · 8 л · водоснабжение',
       kind: 'tank',
       tp: {
         a: '1/2″'
       },
       thrBy: 'наружный диаметр штуцера 19 мм',
+      use: 'water',
       vol: 8
     },
     ports: [
@@ -169669,7 +169652,7 @@ const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный красный Ø280×402, соединение ¾″ нар. на фланце сверху',
     def: false,
@@ -169680,11 +169663,12 @@ const LIBMODELS = [
     meta: {
       label: 'Бак красный Ø280×402',
       card: 'Бак расширительный',
-      var: 'красный Ø280×402',
+      var: 'красный · 18 л · отопление',
       kind: 'tank',
       tp: {
         a: '3/4″'
       },
+      use: 'heat',
       vol: 18
     },
     ports: [
@@ -169705,7 +169689,7 @@ const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный красный Ø280×503, соединение ¾″ нар. на фланце сверху',
     def: false,
@@ -169716,11 +169700,12 @@ const LIBMODELS = [
     meta: {
       label: 'Бак красный Ø280×503',
       card: 'Бак расширительный',
-      var: 'красный Ø280×503',
+      var: 'красный · 24 л · отопление',
       kind: 'tank',
       tp: {
         a: '3/4″'
       },
+      use: 'heat',
       vol: 24
     },
     ports: [
@@ -169741,7 +169726,7 @@ const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный красный Ø365×452, соединение ¾″ нар. на фланце сверху',
     def: false,
@@ -169752,11 +169737,12 @@ const LIBMODELS = [
     meta: {
       label: 'Бак красный Ø365×452',
       card: 'Бак расширительный',
-      var: 'красный Ø365×452',
+      var: 'красный · 35 л · отопление',
       kind: 'tank',
       tp: {
         a: '3/4″'
       },
+      use: 'heat',
       vol: 35
     },
     ports: [
@@ -169777,7 +169763,7 @@ const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный красный Ø204×297, штуцер снизу',
     def: false,
@@ -169788,12 +169774,13 @@ const LIBMODELS = [
     meta: {
       label: 'Бак красный Ø204×297',
       card: 'Бак расширительный',
-      var: 'красный Ø204×297',
+      var: 'красный · 8 л · отопление',
       kind: 'tank',
       tp: {
         a: '1/2″'
       },
       thrBy: 'наружный диаметр штуцера 19 мм',
+      use: 'heat',
       vol: 8
     },
     ports: [
@@ -169814,7 +169801,7 @@ const LIBMODELS = [
     section: 'plumbing',
     type: 'mftnk',
     brand: '—',
-    series: 'Расширительные баки',
+    series: 'Расширительные баки и гидроаккумуляторы',
     art: '—',
     name: 'Бак расширительный белый Ø280×402, соединение ¾″ нар. на фланце сверху',
     def: false,
@@ -169825,11 +169812,12 @@ const LIBMODELS = [
     meta: {
       label: 'Бак белый Ø280×402',
       card: 'Бак расширительный',
-      var: 'белый Ø280×402',
+      var: 'белый · 18 л',
       kind: 'tank',
       tp: {
         a: '3/4″'
       },
+      use: 'unknown',
       vol: 18
     },
     ports: [
@@ -170240,15 +170228,16 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Кран ¾″ с электроприводом (синий)',
-      card: 'Кран шаровой с электроприводом',
-      var: '¾″ синий',
+      card: 'Электрокран защиты от протечек',
+      var: '¾″ синий привод',
       kind: 'evalve',
       len: 80.2,
       flow: 'x',
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      cat: 'Защита от протечек'
     },
     ports: [
       {
@@ -170288,15 +170277,16 @@ const LIBMODELS = [
     parts: ['body'],
     meta: {
       label: 'Кран ½″ с электроприводом (зелёный)',
-      card: 'Кран шаровой с электроприводом',
-      var: '½″ зелёный',
+      card: 'Электрокран защиты от протечек',
+      var: '½″ зелёный привод',
       kind: 'evalve',
       len: 80,
       flow: 'x',
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      cat: 'Защита от протечек'
     },
     ports: [
       {
@@ -185084,7 +185074,11 @@ const LIBMODELS = [
       d: 20,
       pipe: 'x',
       thread: '3/4″ EK',
-      pipeName: 'PE-Xc и PE-MDXс'
+      pipeName: 'PE-Xc и PE-MDXс',
+      as: 'adapter',
+      len: 21.6,
+      thr: '3/4″',
+      fixed: true
     },
     ports: [
       {
@@ -216470,14 +216464,16 @@ const MFARM_2 = [
   'nipple',
   'coupling',
   'reduce',
+  'adapter',
+  'flowm',
   'pipe'
 ];
 /** Kinds that stand on a branch of the run with one port: a ready tee of the thread of the line carries the model (gauge, thermometer, air vent), a tee3 kind (drain) is the tee with the model on its branch. */
-const MFARM_1 = ['gauge', 'air', 'thermo', 'drain'];
+const MFARM_1 = ['gauge', 'air', 'thermo', 'drain', 'sgroup'];
 /** Kinds that end the run with one model: the inlet is at the start of the part, the outlet looks aside (the safety valve). */
-const MFARM_E = ['safety', 'cap'];
+const MFARM_E = ['safety', 'cap', 'endgrp'];
 /** Types of the records of the library that draw the kinds of the node (the record names the kind in meta.as; the records of mfarm in meta.kind). */
-const MFARM_TYPES = ['mfarm', 'mfvlv', 'mfrdc', 'mfpmp', 'mftnk', 'mffit', 'mffil', 'mfmtr'];
+const MFARM_TYPES = ['mfarm', 'mfvlv', 'mfrdc', 'mfpmp', 'mftnk', 'mffit', 'mffil', 'mfmtr', 'mfend'];
 /** The smallest and the largest stretch of a model to the thread of the line. */
 const MFARM_SC = [0.6, 1.7];
 /** Records of the models of one kind of armature (any type of the library that names the kind: meta.as, for mfarm also meta.kind). */
@@ -216543,7 +216539,12 @@ function armPick(kind, r, dnr, hot, r2) {
  * The record with the thread nearest to the line is taken, a model of another thread is stretched evenly to the radius of the line.
  * A branch kind (gauge, air vent, thermometer, drain) takes the length of the ready tee that carries its model; an elbow gives its arm.
  */
-function mfArmGeo(kind, r, dnr, hot, r2) {
+function mfArmGeo(kind, r, dnr, hot, r2, mid) {
+  // mo1: a pump of the chosen size (the property «Типоразмер»: the id of the record of the library) is drawn by its own model, as it is (not stretched to the line)
+  if (kind === 'pump' && mid) {
+    const rec = libModelsOf('plumbing', 'mfpmp').find(q => q.id === mid && q.meta && q.meta.kind === 'pump');
+    if (rec && rec.meta.len > 0) return { rec, s: 1, len: rec.meta.len, flip: false };
+  }
   const k2 = MFARM_2.includes(kind),
     k1 = MFARM_1.includes(kind) || MFARM_E.includes(kind);
   if (!k2 && !k1 && kind !== 'elbow' && kind !== 'tee') return null;
@@ -216566,6 +216567,13 @@ function mfTeeArm(r, dnr) {
     v = [c.p[0] - a[0], c.p[1] - a[1], c.p[2] - a[2]],
     k = v[0] * f[0] + v[1] * f[1] + v[2] * f[2];
   return Math.round(Math.hypot(v[0] - f[0] * k, v[1] - f[1] * k, v[2] - f[2] * k) * G.s * 10) / 10;
+}
+/** The pumps of the library for the property «Типоразмер» of a pump: [{ id, sz (thread or bore · length from port to port), label }], by the length. */
+function mfPumpSizes() {
+  return libModelsOf('plumbing', 'mfpmp')
+    .filter(r => r.meta && r.meta.kind === 'pump' && r.meta.sz)
+    .map(r => ({ id: r.id, sz: r.meta.sz, label: r.meta.var || r.name, len: r.meta.len }))
+    .sort((a, b) => a.len - b.len);
 }
 /** The unit vector of a record port (the direction it looks out) in the frame of the model. */
 const armDir = q => q.dir;
@@ -216629,7 +216637,7 @@ function mfPutArm(mb, it, up, front, vert, dnr, hot) {
   const kind = it.k.k;
   const A = it.A,
     d = it.d;
-  const G2 = MFARM_2.includes(kind) ? mfArmGeo(kind, it.r, dnr, hot, dnr[it.k.dn2]) : null;
+  const G2 = MFARM_2.includes(kind) ? mfArmGeo(kind, it.r, dnr, hot, dnr[it.k.dn2], it.k.mid) : null;
   if (G2) {
     const m = libModel(G2.rec.id);
     if (!m) return false;
@@ -216656,7 +216664,8 @@ function mfPutArm(mb, it, up, front, vert, dnr, hot) {
     const mt = tee && libModel(tee.rec.id);
     if (!mt) return false;
     // the tee: the branch goes towards the room for the tee kinds, towards the top for the gauge, the thermometer and the air vent
-    const br = kind === 'tee' || kind === 'drain' ? front : up;
+    // mo1: the thermometer of the library has the dial along the stem (a rear-entry one): its tee branch goes towards the room, so that the dial looks at the room and the stem is in the flow
+    const br = kind === 'tee' || kind === 'drain' || kind === 'thermo' ? front : up;
     const tmap = armMap2({ ...tee.rec, meta: { ...tee.rec.meta, top: [0, 0, 1] } }, A, d, br, tee.s, 0);
     libModelPut(mb, mt, ['body'], tmap);
     if (kind === 'tee') return true;
@@ -216665,7 +216674,7 @@ function mfPutArm(mb, it, up, front, vert, dnr, hot) {
     if (!m) return true;
     const c = tee.rec.ports.find(q => q.id === 'c');
     const P = c ? tmap(...c.p) : mfA2(A, d, it.len / 2, br, tee.rec.meta.len / 2);
-    libModelPut(mb, m, ['body'], armMap1(rec, P, br, kind === 'drain' ? up : front, 1));
+    libModelPut(mb, m, ['body'], armMap1(rec, P, br, kind === 'drain' || kind === 'thermo' ? up : front, 1));
     return true;
   }
   return false;

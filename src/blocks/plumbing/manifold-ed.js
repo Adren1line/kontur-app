@@ -33,6 +33,7 @@ import {
   v3mul,
   v3sub
 } from './manifold-3d.js';
+import { mfPumpSizes } from './manifold-arm.js';
 import {
   mfMigrate,
   mpAddPipe,
@@ -1075,6 +1076,16 @@ function mfeFields(pt) {
     out.push(['Резьба / DN', F.sel('dn', dnOpts, pr.dn)]);
     if (pt.k === 'reduce') out.push(['Резьба на выходе', F.sel('dn2', dnOpts, pr.dn2)]);
     if (pt.k === 'seg') out.push(['Длина, мм', F.num('len', pr.len || 100, 5, 10)]);
+    // mo1: the size of a pump: a model of the library (the thread / bore and the length from port to port are read from it); «по линии» — the pump of the chain
+    if (pt.k === 'pump')
+      out.push([
+        'Типоразмер',
+        F.sel(
+          'mid',
+          [['', 'по линии узла']].concat(mfPumpSizes().map(s => [s.id, `${s.sz} — ${s.label}`.slice(0, 48)])),
+          pr.mid || ''
+        )
+      ]);
     if (pt.k === 'tvalve' || pt.k === 'tvbal')
       out.push(['', F.chk('servo', pr.servo, 'привод (умный дом / термостат)')]);
     if (pt.k === 'reducer' || pt.k === 'safety') out.push(['Настройка, бар', F.txt('bar', pr.bar || '3')]);

@@ -124,7 +124,7 @@
         ok(await pg.locator('[data-mfvars]').filter({ has: pg.locator('option', { hasText: '12 вых.' }) }).count(), 'the card of the blocks lists 2…12');
       }
       if (key === 'filters') ok(/Фильтр-колба/.test(txt) && /Фильтр промывной/.test(txt) && /Фильтр магистральный/.test(txt), 'filters: flasks, flushing, mains');
-      if (key === 'pumps-tanks') ok(/Бак расширительный/.test(txt) && /Насос циркуляционный/.test(txt), 'pumps and tanks');
+      if (key === 'pumps-tanks') ok(/Насос циркуляционный/.test(txt), 'pumps (the tanks have their own category since v59.142)');
     }
     // a size chosen in the list arms the insertion; a click in the 3D puts the part with the model id
     if (!(await pg.locator('[data-mfvars]').count()) || (await pg.evaluate(() => window.__kontur.MFE.cat)) !== 'Коллекторы и гребёнки') await pg.locator(`[data-mfcat="Коллекторы и гребёнки"]`).first().click();

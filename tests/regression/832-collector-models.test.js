@@ -25,7 +25,7 @@
     // --- 1. the catalogue: the existing categories, the cards of the series
     const cat = mpCatalog();
     const all = cat.flatMap(g => g.items);
-    ok(cat.every(g => MP_CATS.includes(g.cat)) && MP_CATS.length === 12, 'no new categories');
+    ok(cat.every(g => MP_CATS.includes(g.cat)) && MP_CATS.length === 13, 'one new category (mo1: the expansion vessels)');
     const X = all.filter(i => i.prm && i.prm.mid);
     ok(X.length >= 60, 'the archive parts are in the catalogue: ' + X.length);
     ok(X.every(i => i.mfr !== 'TECE' && !/\d{5,}/.test(i.label)), 'not TECE, no articles in labels');
@@ -45,8 +45,8 @@
     ok(card('Фильтры и водоподготовка', 'Фильтр-колба').variants.length >= 5, 'flasks');
     ok(card('Фильтры и водоподготовка', 'Фильтр магистральный').variants[0].mfr === 'Гейзер', 'Гейзер BB20');
     ok(card('Фильтры и водоподготовка', 'Фильтр промывной с манометром').variants[0].art === 'VT.389.N.04', 'Valtec article from the datasheet');
-    ok(card('Насосы и смесительные узлы', 'Бак расширительный').variants.length === 6, 'tanks: 6 models (the generated wall tank is not offered)');
-    ok(card('Насосы и смесительные узлы', 'Насос циркуляционный').variants.length === 6, 'pumps: the parametric one + 5 models');
+    ok(card('Расширительные баки и гидроаккумуляторы', 'Бак расширительный').variants.length === 6, 'tanks: 6 models (the generated wall tank is not offered)');
+    ok(card('Насосы и смесительные узлы', 'Насос циркуляционный').variants.length === 7, 'pumps: the parametric one + 6 models (green-34 is split in two)');
     ok(card('Краны и вентили', 'Кран шаровой с «бабочкой»').variants.length === 6, 'butterfly valves: 3 sizes × 2');
     ok(card('Краны и вентили', 'Кран шаровой с рычагом').variants.length === 4, 'lever valves: 4 models');
     ok(card('Редукторы, манометры, термометры', 'Редуктор давления'), 'reducer');

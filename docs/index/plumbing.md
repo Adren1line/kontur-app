@@ -253,107 +253,108 @@ WebGL view of the collector node editor: the camera (orbit, pan, zoom to the cur
 | `mf3Pick` | 248 | э | The mesh under the cursor: { t, addr, p } for the nearest hit of a mesh with an address, or null (shell 1) |
 | `mf3AxisT` | 264 | в | The parameter along the line P0 + t·d that is nearest to the ray of the cursor (null when the line is along the ray) |
 
-### src/blocks/plumbing/manifold-arm.js (349 строк)
+### src/blocks/plumbing/manifold-arm.js (364 строк)
 
 Models of the armature of the collector node (type mfarm of the model library): the leak-protection electric ball valve and the controller and sensor Neptun, a…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `armRecsOf` | 45 | — | Records of the models of one kind of armature (any type of the library that names the kind: meta.as, for mfarm also meta.kind) |
-| `armThr` | 53 | — | The thread of a record (the thread of the whole part, else of its first port) |
-| `mfArmCard` | 58 | в | True when a kind of the node has a card of its own in the catalogue of the constructor: a model of the library (not of the chain-only type… |
-| `mfArmKey` | 64 | в | Part of the 3D key of the node: which armature models are loaded (the node is rebuilt when one arrives) |
-| `armPick` | 75 | — | The record of a kind for a line of the pipe radius r: the one with the thread nearest to the line (dnr — radius by thread); a record that i… |
-| `mfArmGeo` | 107 | в | The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm), flip } or null (r2 — th… |
-| `mfTeeArm` | 120 | в | The distance of the branch end of the tee model of the line from the axis of the run (the arm of the branch), mm, or 0 without a model |
-| `armDir` | 132 | — | The unit vector of a record port (the direction it looks out) in the frame of the model |
-| `armMap2` | 137 | — | The map of the model of a two-port part into the node: the flow of the model (from its port a to b) goes along d from A, its top (meta.top,… |
-| `armMap1` | 161 | — | The map of a one-port model that stands on its port at P: the body goes along T (the way from the port), the face (local +y, or meta.face)… |
-| `mfPutArm` | 189 | в | Puts the model of the part of the item it of the chain (it.k.k, the start A, the direction d, the length, the radius, the top it.tp, the fr… |
-| `mfPutVessel` | 238 | в | Puts the model of an expansion vessel (the tank of the library with the volume nearest to the wanted one) into the builder: the body about… |
-| `mfA2` | 262 | — | The point at s along d and h along h from A |
-| `mfPutElbow` | 267 | в | Puts the model of a 90° elbow (the turn fitting) into the item it of the chain (the start A, the direction d, the direction after the turn… |
-| `mfPutTeeTurn` | 296 | в | Puts the tee that takes the flow into its branch (the turn part «Тройник с поворотом»): the ready tee of the thread of the line with its ru… |
-| `mfCtrlRec` | 311 | — | Record of the leak-protection controller (the module of Neptun Base): { rec, w, h, d } or null |
-| `mfCtrlSize` | 316 | в | Size of the controller of a kind ck for the layout (width, height, depth, mm): the model of the leak module, the plain box sizes otherwise |
-| `mfPutCtrl` | 324 | в | Puts the leak module on the wall: the model with the back plane on y = wy, the middle of the back at C[0], the box of the module centred at… |
-| `armSensRec` | 332 | — | Record of the leak sensor (lies on the floor) or null |
-| `mfSensAt` | 336 | — | Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of… |
-| `mfPutSens` | 342 | в | Puts the leak sensor on the floor (false while not loaded) |
+| `armRecsOf` | 47 | — | Records of the models of one kind of armature (any type of the library that names the kind: meta.as, for mfarm also meta.kind) |
+| `armThr` | 55 | — | The thread of a record (the thread of the whole part, else of its first port) |
+| `mfArmCard` | 60 | в | True when a kind of the node has a card of its own in the catalogue of the constructor: a model of the library (not of the chain-only type… |
+| `mfArmKey` | 66 | в | Part of the 3D key of the node: which armature models are loaded (the node is rebuilt when one arrives) |
+| `armPick` | 77 | — | The record of a kind for a line of the pipe radius r: the one with the thread nearest to the line (dnr — radius by thread); a record that i… |
+| `mfArmGeo` | 109 | в | The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm), flip } or null (r2 — th… |
+| `mfTeeArm` | 127 | в | The distance of the branch end of the tee model of the line from the axis of the run (the arm of the branch), mm, or 0 without a model |
+| `mfPumpSizes` | 139 | в | The pumps of the library for the property «Типоразмер» of a pump: [{ id, sz (thread or bore · length from port to port), label }], by the l… |
+| `armDir` | 146 | — | The unit vector of a record port (the direction it looks out) in the frame of the model |
+| `armMap2` | 151 | — | The map of the model of a two-port part into the node: the flow of the model (from its port a to b) goes along d from A, its top (meta.top,… |
+| `armMap1` | 175 | — | The map of a one-port model that stands on its port at P: the body goes along T (the way from the port), the face (local +y, or meta.face)… |
+| `mfPutArm` | 203 | в | Puts the model of the part of the item it of the chain (it.k.k, the start A, the direction d, the length, the radius, the top it.tp, the fr… |
+| `mfPutVessel` | 253 | в | Puts the model of an expansion vessel (the tank of the library with the volume nearest to the wanted one) into the builder: the body about… |
+| `mfA2` | 277 | — | The point at s along d and h along h from A |
+| `mfPutElbow` | 282 | в | Puts the model of a 90° elbow (the turn fitting) into the item it of the chain (the start A, the direction d, the direction after the turn… |
+| `mfPutTeeTurn` | 311 | в | Puts the tee that takes the flow into its branch (the turn part «Тройник с поворотом»): the ready tee of the thread of the line with its ru… |
+| `mfCtrlRec` | 326 | — | Record of the leak-protection controller (the module of Neptun Base): { rec, w, h, d } or null |
+| `mfCtrlSize` | 331 | в | Size of the controller of a kind ck for the layout (width, height, depth, mm): the model of the leak module, the plain box sizes otherwise |
+| `mfPutCtrl` | 339 | в | Puts the leak module on the wall: the model with the back plane on y = wy, the middle of the back at C[0], the box of the module centred at… |
+| `armSensRec` | 347 | — | Record of the leak sensor (lies on the floor) or null |
+| `mfSensAt` | 351 | — | Place of the leak sensor of a node with the leak module: { p (the middle of the bottom on the floor), w, d } — under the node, in front of… |
+| `mfPutSens` | 357 | в | Puts the leak sensor on the floor (false while not loaded) |
 
-### src/blocks/plumbing/manifold-ed.js (1995 строк)
+### src/blocks/plumbing/manifold-ed.js (2006 строк)
 
 The constructor of the collector node (window «Конструктор коллектора…»): free assembly from separate parts
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mfeOnModel` | 93 | — | Rebuilds the open constructor when a model of the library arrives (the cabinet, the group, the splitter, the ends are drawn by their models) |
-| `MFE` | 106 | э | State of the constructor: the node id, the selection (part ids), the active command, the working plane, the snap step and the cursor data (shell 1) |
-| `pid` | 129 | — | The part id of a mesh address «id\|…» |
-| `mfeNode` | 131 | — | The node being edited (re-read by id: undo replaces the entities) |
-| `near` | 133 | — | True when two points are less than 1.5 mm apart |
-| `rnd` | 135 | — | The value rounded to the step s (as is when s is 0) |
-| `rnd1` | 137 | — | The value rounded to 0.1 |
-| `mfeMesh` | 142 | — | A GL mesh record (position / normal buffers, colour, opacity, box, address, name) of a mesh of the mesh builder |
-| `mfeFree` | 172 | — | Frees the GL buffers of a list of mesh records |
-| `mfeGhostMeshes` | 181 | — | Builds the meshes of a list of parts as a scratch node of the node e (for the ghost of a command): returns GL mesh records |
-| `mfePorts` | 197 | — | The ports of all the parts of the node with their state, for the picking and the overlay: [{ part, port, p, d, q, state }] |
-| `mfeBuild` | 219 | — | Rebuilds the meshes, the layout, the ports and the clashes of the node being edited |
-| `mfeDraw` | 264 | — | Draws the 3D view: the meshes (selected and hovered parts tinted, the clashing ones red), the wall, the grid, the ghost of the command; the… |
-| `mfeOverlay` | 329 | — | The 2D overlay over the view: ports (a free one — the colour of its system, a connected one — a green dot, a mismatch — red), the labels an… |
-| `mfePlanePt` | 436 | — | The point of the ray of the event on the working plane: the wall plane (parallel to the wall, y = y0) or the floor plane (z = z0); null whe… |
-| `mfeSc` | 451 | — | The distance in pixels from the cursor of the event to the screen image of the point p |
-| `mfePortAt` | 460 | — | The port under the cursor (within 14 px, the nearest) or null: { part, port, p, d, state } |
-| `mfeSnap` | 480 | — | The snap point under the cursor: { p, kind ('port' \| 'center' \| 'end' \| 'plane'), ref } |
-| `mfeOrtho` | 515 | — | The direction and the length of the move from the base to the point p: the dominant axis when the orthogonal mode is on; { p, d (unit), len… |
-| `mfeHint` | 540 | — | Sets the hint of the command line and the status of the view |
-| `mfeTool` | 546 | — | Starts a command (or ends the active one when tool is null) and shows its hint |
-| `mfeSelect` | 563 | э | Selects the parts ids (replacing the selection) and refreshes the panels (shell 1) |
-| `mfeRefresh` | 570 | — | Rebuilds everything after the node changed (an operation or an undo): re-reads the node, drops selected ids that are gone, redraws and refr… |
-| `mfeOp` | 581 | — | Runs an operation on the node as one undo step, shows its messages, rebuilds the view |
-| `mfeArm` | 596 | — | The kind the insert command is armed with and its default parameters (current system / thread of the last part) |
-| `mfeFreePart` | 600 | — | The frame of a new part placed free on the working plane: the default one turned by R (90° steps) about the normal of the plane |
-| `mfeGhostIns` | 615 | — | Hover / ghost update of the insert command: the part that would be placed at the cursor, drawn translucent |
-| `mfeInsertClick` | 644 | — | Applies the insert command at the point of the event |
-| `mfeMovedParts` | 667 | — | The selected parts as they would stand after the move by d (clones), for the ghost of «Перенести» / «Копировать» |
-| `mfeApplyMove` | 675 | — | Moves or copies the selection by d as one step (the number or the second point) |
-| `mfeClick` | 693 | — | A click on the view with the active command (or a plain selection when there is none) |
-| `mfePipeClick` | 770 | — | A click of the pipe command: a point (snapped to a port, a centre, an end or the plane), the runs are orthogonal |
-| `mfeLegs` | 794 | — | Orthogonal legs from a to b: x, then y, then z (the points after a) |
-| `mfePipeFinish` | 805 | — | Finishes the pipe: a part «pipe» by the points, joined to the ports at its ends (one step) |
-| `mfeParseNums` | 829 | — | The numbers of a typed text: the comma is the decimal separator («10,5» is 10.5), several numbers are separated by a space or «;» («10,5;0;… |
-| `mfeTyped` | 838 | — | The number typed in the dynamic field: the length (along the direction of the cursor), or dx dy dz (three numbers separated by a space or «… |
-| `mfeDynOpen` | 865 | — | Opens the dynamic input with the first typed character when a command is waiting for a number |
-| `mfeWantsNumber` | 898 | — | True when a number can be typed now (a command waits for a length) |
-| `mf3Esc` | 903 | э | Closes what Esc closes first: the dynamic field, the command (phase), the selection; true when something was closed (for the keyboard handl… (shell 1) |
-| `mfeFields` | 951 | — | The parameter fields of a part for the property panel: [[label, html]] by its kind |
-| `mfeSide` | 1096 | — | Fills the property panel for the selection: the node (nothing selected), a part (fields, position, rotation, ports) or several parts |
-| `mfeHtml` | 1122 | — | Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint |
-| `mfeSec` | 1124 | — | A collapsible section of the property panel; its state is kept by the key between redraws (MFE.secs) |
-| `mfeRotHTML` | 1129 | — | The rotation controls (buttons ±90° about each axis and an angle) |
-| `mfeSideOne` | 1158 | — | The panel of one part: the name, the parameters, then the collapsed position, rotation and ports |
-| `mfeNodeHTML` | 1188 | — | The panel of the node (nothing selected): the composition and checks first; the template and the parameters of the node are collapsed |
-| `mfeSetField` | 1221 | — | Changes a field of a part from the property panel (one step); keeps the inlet end of a bar when its size changes; cuts the links torn |
-| `mfeSideBind` | 1243 | — | Wires the controls of the property panel |
-| `mfeRotate` | 1342 | — | Rotates the selection by deg degrees about the node axis a ('x', 'y', 'z'): one step |
-| `mfeCmd` | 1351 | э | A command of the command bar or of the panel by its name (shell 1) |
-| `mfeNodeList` | 1483 | — | Rewrites the names in the node list of the window (the type of a node changes with a template) |
-| `mfeFitCab` | 1493 | — | Chooses the cabinet by the bars of the node and puts it around them (the middle of the bars, the back on the wall) |
-| `mfFitFor` | 1501 | — | The cabinet chosen for the layout g (the record and the box), or null |
-| `mfModeBar` | 1505 | — | HTML of the «Конструктор / Схема» mode tabs of the collector tab (the common sub-tabs of the windows) |
-| `mfeToolbar` | 1511 | — | Marks the active command button and the toggles in the command bar |
-| `mfeCatalogHTML` | 1530 | — | The catalogue of the parts (left): the categories (the one used last is open), a filter by the text (name, article, manufacturer) and by th… |
-| `mfeMfrs` | 1561 | — | The manufacturers of the catalogue for the filter list: [name, …] (empty when there is only one) |
-| `mfeMenu` | 1567 | — | Opens or closes the menu «⋮» / «На лист»: items [[label, action, checked]] (null — a separator); the action is a command of mfeCmd or 'view… |
-| `mfeView` | 1605 | — | Sets a standard camera of the view by its name (front, side, top, iso, fit) |
-| `mfeRender` | 1627 | — | Draws the constructor of the node e into el: the mode tabs, one command bar (the rest in the menu «⋮»), the catalogue, the 3D view with the… |
-| `bus.on('libmodel')` | 1644 | — | → mfeOnModel |
-| `mfeCatBind` | 1747 | — | Wires the catalogue: the category headers (one open at a time, the last used stays open) and the buttons of the parts (insert command) |
-| `mfeInput` | 1782 | — | The pointer and keyboard of the view: the camera as in the main 3D (wheel — to the cursor, MMB / RMB — pan, Ctrl + LMB — orbit), a click wi… |
-| `mfeDocKey` | 1892 | — | The keys of the constructor from the whole page, not only from the canvas: while the 3D editor is open and the focus is not in a field (a b… |
-| `mfeKey` | 1902 | — | Keys of the view: a digit opens the numeric field when a command waits for a number; X / Y / Z lock the axis; R, Tab, Delete, Enter, Backsp… |
-| `mfeOpen3D` | 1960 | э | Opens the 3D constructor on the node id (the mode and the node of the collector tab); the caller opens the window (openMEP('coll')) (shell 1) |
-| `renderCollTab` | 1965 | э | The collector tab of the window: for the node being edited the scheme or the 3D constructor; a node of the old format is moved to parts whe… (shell 1) |
+| `mfeOnModel` | 94 | — | Rebuilds the open constructor when a model of the library arrives (the cabinet, the group, the splitter, the ends are drawn by their models) |
+| `MFE` | 107 | э | State of the constructor: the node id, the selection (part ids), the active command, the working plane, the snap step and the cursor data (shell 1) |
+| `pid` | 130 | — | The part id of a mesh address «id\|…» |
+| `mfeNode` | 132 | — | The node being edited (re-read by id: undo replaces the entities) |
+| `near` | 134 | — | True when two points are less than 1.5 mm apart |
+| `rnd` | 136 | — | The value rounded to the step s (as is when s is 0) |
+| `rnd1` | 138 | — | The value rounded to 0.1 |
+| `mfeMesh` | 143 | — | A GL mesh record (position / normal buffers, colour, opacity, box, address, name) of a mesh of the mesh builder |
+| `mfeFree` | 173 | — | Frees the GL buffers of a list of mesh records |
+| `mfeGhostMeshes` | 182 | — | Builds the meshes of a list of parts as a scratch node of the node e (for the ghost of a command): returns GL mesh records |
+| `mfePorts` | 198 | — | The ports of all the parts of the node with their state, for the picking and the overlay: [{ part, port, p, d, q, state }] |
+| `mfeBuild` | 220 | — | Rebuilds the meshes, the layout, the ports and the clashes of the node being edited |
+| `mfeDraw` | 265 | — | Draws the 3D view: the meshes (selected and hovered parts tinted, the clashing ones red), the wall, the grid, the ghost of the command; the… |
+| `mfeOverlay` | 330 | — | The 2D overlay over the view: ports (a free one — the colour of its system, a connected one — a green dot, a mismatch — red), the labels an… |
+| `mfePlanePt` | 437 | — | The point of the ray of the event on the working plane: the wall plane (parallel to the wall, y = y0) or the floor plane (z = z0); null whe… |
+| `mfeSc` | 452 | — | The distance in pixels from the cursor of the event to the screen image of the point p |
+| `mfePortAt` | 461 | — | The port under the cursor (within 14 px, the nearest) or null: { part, port, p, d, state } |
+| `mfeSnap` | 481 | — | The snap point under the cursor: { p, kind ('port' \| 'center' \| 'end' \| 'plane'), ref } |
+| `mfeOrtho` | 516 | — | The direction and the length of the move from the base to the point p: the dominant axis when the orthogonal mode is on; { p, d (unit), len… |
+| `mfeHint` | 541 | — | Sets the hint of the command line and the status of the view |
+| `mfeTool` | 547 | — | Starts a command (or ends the active one when tool is null) and shows its hint |
+| `mfeSelect` | 564 | э | Selects the parts ids (replacing the selection) and refreshes the panels (shell 1) |
+| `mfeRefresh` | 571 | — | Rebuilds everything after the node changed (an operation or an undo): re-reads the node, drops selected ids that are gone, redraws and refr… |
+| `mfeOp` | 582 | — | Runs an operation on the node as one undo step, shows its messages, rebuilds the view |
+| `mfeArm` | 597 | — | The kind the insert command is armed with and its default parameters (current system / thread of the last part) |
+| `mfeFreePart` | 601 | — | The frame of a new part placed free on the working plane: the default one turned by R (90° steps) about the normal of the plane |
+| `mfeGhostIns` | 616 | — | Hover / ghost update of the insert command: the part that would be placed at the cursor, drawn translucent |
+| `mfeInsertClick` | 645 | — | Applies the insert command at the point of the event |
+| `mfeMovedParts` | 668 | — | The selected parts as they would stand after the move by d (clones), for the ghost of «Перенести» / «Копировать» |
+| `mfeApplyMove` | 676 | — | Moves or copies the selection by d as one step (the number or the second point) |
+| `mfeClick` | 694 | — | A click on the view with the active command (or a plain selection when there is none) |
+| `mfePipeClick` | 771 | — | A click of the pipe command: a point (snapped to a port, a centre, an end or the plane), the runs are orthogonal |
+| `mfeLegs` | 795 | — | Orthogonal legs from a to b: x, then y, then z (the points after a) |
+| `mfePipeFinish` | 806 | — | Finishes the pipe: a part «pipe» by the points, joined to the ports at its ends (one step) |
+| `mfeParseNums` | 830 | — | The numbers of a typed text: the comma is the decimal separator («10,5» is 10.5), several numbers are separated by a space or «;» («10,5;0;… |
+| `mfeTyped` | 839 | — | The number typed in the dynamic field: the length (along the direction of the cursor), or dx dy dz (three numbers separated by a space or «… |
+| `mfeDynOpen` | 866 | — | Opens the dynamic input with the first typed character when a command is waiting for a number |
+| `mfeWantsNumber` | 899 | — | True when a number can be typed now (a command waits for a length) |
+| `mf3Esc` | 904 | э | Closes what Esc closes first: the dynamic field, the command (phase), the selection; true when something was closed (for the keyboard handl… (shell 1) |
+| `mfeFields` | 952 | — | The parameter fields of a part for the property panel: [[label, html]] by its kind |
+| `mfeSide` | 1107 | — | Fills the property panel for the selection: the node (nothing selected), a part (fields, position, rotation, ports) or several parts |
+| `mfeHtml` | 1133 | — | Marks a string that is ready markup (its pieces are escaped where it is built), for the HTML lint |
+| `mfeSec` | 1135 | — | A collapsible section of the property panel; its state is kept by the key between redraws (MFE.secs) |
+| `mfeRotHTML` | 1140 | — | The rotation controls (buttons ±90° about each axis and an angle) |
+| `mfeSideOne` | 1169 | — | The panel of one part: the name, the parameters, then the collapsed position, rotation and ports |
+| `mfeNodeHTML` | 1199 | — | The panel of the node (nothing selected): the composition and checks first; the template and the parameters of the node are collapsed |
+| `mfeSetField` | 1232 | — | Changes a field of a part from the property panel (one step); keeps the inlet end of a bar when its size changes; cuts the links torn |
+| `mfeSideBind` | 1254 | — | Wires the controls of the property panel |
+| `mfeRotate` | 1353 | — | Rotates the selection by deg degrees about the node axis a ('x', 'y', 'z'): one step |
+| `mfeCmd` | 1362 | э | A command of the command bar or of the panel by its name (shell 1) |
+| `mfeNodeList` | 1494 | — | Rewrites the names in the node list of the window (the type of a node changes with a template) |
+| `mfeFitCab` | 1504 | — | Chooses the cabinet by the bars of the node and puts it around them (the middle of the bars, the back on the wall) |
+| `mfFitFor` | 1512 | — | The cabinet chosen for the layout g (the record and the box), or null |
+| `mfModeBar` | 1516 | — | HTML of the «Конструктор / Схема» mode tabs of the collector tab (the common sub-tabs of the windows) |
+| `mfeToolbar` | 1522 | — | Marks the active command button and the toggles in the command bar |
+| `mfeCatalogHTML` | 1541 | — | The catalogue of the parts (left): the categories (the one used last is open), a filter by the text (name, article, manufacturer) and by th… |
+| `mfeMfrs` | 1572 | — | The manufacturers of the catalogue for the filter list: [name, …] (empty when there is only one) |
+| `mfeMenu` | 1578 | — | Opens or closes the menu «⋮» / «На лист»: items [[label, action, checked]] (null — a separator); the action is a command of mfeCmd or 'view… |
+| `mfeView` | 1616 | — | Sets a standard camera of the view by its name (front, side, top, iso, fit) |
+| `mfeRender` | 1638 | — | Draws the constructor of the node e into el: the mode tabs, one command bar (the rest in the menu «⋮»), the catalogue, the 3D view with the… |
+| `bus.on('libmodel')` | 1655 | — | → mfeOnModel |
+| `mfeCatBind` | 1758 | — | Wires the catalogue: the category headers (one open at a time, the last used stays open) and the buttons of the parts (insert command) |
+| `mfeInput` | 1793 | — | The pointer and keyboard of the view: the camera as in the main 3D (wheel — to the cursor, MMB / RMB — pan, Ctrl + LMB — orbit), a click wi… |
+| `mfeDocKey` | 1903 | — | The keys of the constructor from the whole page, not only from the canvas: while the 3D editor is open and the focus is not in a field (a b… |
+| `mfeKey` | 1913 | — | Keys of the view: a digit opens the numeric field when a command waits for a number; X / Y / Z lock the axis; R, Tab, Delete, Enter, Backsp… |
+| `mfeOpen3D` | 1971 | э | Opens the 3D constructor on the node id (the mode and the node of the collector tab); the caller opens the window (openMEP('coll')) (shell 1) |
+| `renderCollTab` | 1976 | э | The collector tab of the window: for the node being edited the scheme or the 3D constructor; a node of the old format is moved to parts whe… (shell 1) |
 
 ### src/blocks/plumbing/manifold-iso.js (186 строк)
 
@@ -403,7 +404,7 @@ Operations on the parts of a collector node of version 2: the migration of a nod
 | `mpInsertFree` | 482 | в | Puts a new part of the kind at a point (free in space) with the frame r; returns it |
 | `mpAddPipe` | 491 | в | A pipe by the points pts (orthogonal runs): a part «pipe» of the Ø d in the system sys; its ends are joined to the ports a / b (refs, or nu… |
 
-### src/blocks/plumbing/manifold-parts.js (1232 строк)
+### src/blocks/plumbing/manifold-parts.js (1237 строк)
 
 Free assembly of the collector node (version 2 of the node record): the catalogue of parts, the part frame, the ports, the layout of the parts into the items t…
 
@@ -417,41 +418,41 @@ Free assembly of the collector node (version 2 of the node record): the catalogu
 | `mpShort` | 64 | — | A short label from a full name: the part before a bracket, comma or dash, whole words up to 22 characters, no trailing preposition |
 | `mpTeceLabel` | 77 | — | Catalogue label of a TECE record: the kind and its size (the cabinet width, the group threads, the end Ø and pipe) |
 | `mpKinds` | 98 | — | The kinds of the parts: { id, n (name), s (short label), cat (group of the catalogue), fam (family: comp, tee3, turn, grp, pipe, bar, oend,… |
-| `mpKind` | 198 | в | The kind record of a part (or of a kind id); an unknown kind falls back to a plain two-port component |
-| `mpRec` | 201 | в | The TECE record of a part (cabinet, group, splitter, end) by its article, or the default one of the type (null without records) |
-| `mpXRecs` | 225 | в | The records of the archive that belong to a kind of the catalogue |
-| `MP_CATS` | 227 | в | The categories of the catalogue of the constructor, in the order of the list |
-| `mpCatOf` | 284 | — | The category name of a kind id |
-| `mpMfrOf` | 286 | — | The manufacturer label of a kind: «TECE» for the models of the library, «Универсальные» for the parametric parts |
-| `mpBrandOf` | 288 | — | The manufacturer label of a record of the archive: the brand when it is known (it is in the name of the folder), «Универсальные» otherwise |
-| `mpXInfo` | 290 | — | The label, the card and the size of a record of the archive in the catalogue: meta.label / card / var (the label is the name up to the firs… |
-| `mpXLabel` | 296 | в | The name of a record of the archive for the list of the models in the property panel |
-| `mpArtOf` | 298 | — | The article of a record of the archive for the lists: empty while it is not known |
-| `mpCatalog` | 303 | э | The parts of the catalogue for the constructor: [{ cat, items: [{ kind, prm, label, title, art, mfr, cat }] }] by the categories of MP_CATS… (shell 1) |
-| `mpSeriesOf` | 377 | — | The series of a catalogue item: [name of the card, label of the size in the card] or null when the item is a card of its own |
-| `mpCatalogCards` | 421 | э | The catalogue of the constructor as cards: the sizes of one series (the 2…12 outlets of a collector, the thread of a ball valve, the width… (shell 1) |
-| `mpNew` | 444 | э | A new part of a kind with the default parameters; o: { sys, dn, p, r, prm } (shell 1) |
-| `mpId` | 490 | в | A new part id: unique within the node (time + counter + random) |
-| `mpLen` | 494 | — | Length of an inline component along its axis (the elbow radius for the turn fittings, the arm of a connection group), mm |
-| `mpBar` | 501 | в | Geometry of a collector bar: { S, F (the ends), ax, od (the outlet direction), pos (the outlets on the axis), op (the outlet ports), tp (th… |
-| `mpVessel` | 531 | — | The wall vessel numbers of a vessel part: { R, H, ax (the body axis), nd (the nipple side), C (the centre), N (the nipple end) } |
-| `mpOutEnd` | 538 | — | The end of the pipe of an outlet part: { E, E2 (the second end of a splitter), cv, spl }, the points where the pipes attach |
-| `mpPorts` | 556 | э | The ports of a part in the node axes: [{ id, p, d (outward direction), thr (thread), pd (pipe diameter), sys, closed }] (shell 1) |
-| `mpKey` | 656 | — | The key of a port reference { part, port } as a string |
-| `mpLinked` | 658 | — | The set of the keys of the ports that are connected by a link |
-| `mpPortPos` | 667 | в | The point where a link joins: the position of the port on the part a, or null when a part or a port is missing |
-| `mpPartItems` | 675 | — | Items of one part for the 3D build / plan: pushes to items (and to lines for a bar); returns nothing |
-| `mpLay` | 809 | в | The layout of a node of version 2, in the shape of the old layout: { c, lines (one per bar), items, conns (external ports), xMin…yMax, outA… |
-| `mpPortName` | 897 | — | The name of a port for the lists of ports of the node: the inlet «ввод …», the outlet «… вых |
-| `mpOutNo` | 915 | — | The number of an outlet end among the ends of its system: pr.no, else the ordinal in the list of parts (from 1) |
-| `mpExtPorts` | 924 | в | The external ports of a node: its free (not connected and not blind) ports — the connections to the pipes of the building, to the generated… |
-| `mpCompKs` | 950 | в | The component keys of the node ({k, servo, volt, nc, …}), for the electrical consumers and the power of the node |
-| `mpNoArt` | 958 | в | The name of a position without the article («…, арт |
-| `mpSpec` | 963 | в | The bill of materials of a node of version 2: [[name, quantity]] by the parts (TECE articles for the TECE parts, the pipes in metres, the f… |
-| `mpCabBox` | 1084 | в | Box of a cabinet part in the node axes: { x0, x1, z0, z1, d } or null without a record |
-| `mpChecks` | 1100 | в | Checks of the assembly of a node of version 2: an open port without a plug, a thread / DN that does not match in a link, a link whose ports… |
-| `mpClash` | 1176 | в | The intersections of the parts of a node of version 2 (the parts joined by a link and the pipes of the user are not counted), in the form o… |
-| `mfNodeChecks` | 1230 | в | The checks of a node of version 2 for the project check rule: [{ sev, msg }] (empty for a node of the old format) |
+| `mpKind` | 199 | в | The kind record of a part (or of a kind id); an unknown kind falls back to a plain two-port component |
+| `mpRec` | 202 | в | The TECE record of a part (cabinet, group, splitter, end) by its article, or the default one of the type (null without records) |
+| `mpXRecs` | 226 | в | The records of the archive that belong to a kind of the catalogue |
+| `MP_CATS` | 228 | в | The categories of the catalogue of the constructor, in the order of the list |
+| `mpCatOf` | 286 | — | The category name of a kind id |
+| `mpMfrOf` | 288 | — | The manufacturer label of a kind: «TECE» for the models of the library, «Универсальные» for the parametric parts |
+| `mpBrandOf` | 290 | — | The manufacturer label of a record of the archive: the brand when it is known (it is in the name of the folder), «Универсальные» otherwise |
+| `mpXInfo` | 292 | — | The label, the card and the size of a record of the archive in the catalogue: meta.label / card / var (the label is the name up to the firs… |
+| `mpXLabel` | 298 | в | The name of a record of the archive for the list of the models in the property panel |
+| `mpArtOf` | 300 | — | The article of a record of the archive for the lists: empty while it is not known |
+| `mpCatalog` | 305 | э | The parts of the catalogue for the constructor: [{ cat, items: [{ kind, prm, label, title, art, mfr, cat }] }] by the categories of MP_CATS… (shell 1) |
+| `mpSeriesOf` | 380 | — | The series of a catalogue item: [name of the card, label of the size in the card] or null when the item is a card of its own |
+| `mpCatalogCards` | 426 | э | The catalogue of the constructor as cards: the sizes of one series (the 2…12 outlets of a collector, the thread of a ball valve, the width… (shell 1) |
+| `mpNew` | 449 | э | A new part of a kind with the default parameters; o: { sys, dn, p, r, prm } (shell 1) |
+| `mpId` | 495 | в | A new part id: unique within the node (time + counter + random) |
+| `mpLen` | 499 | — | Length of an inline component along its axis (the elbow radius for the turn fittings, the arm of a connection group), mm |
+| `mpBar` | 506 | в | Geometry of a collector bar: { S, F (the ends), ax, od (the outlet direction), pos (the outlets on the axis), op (the outlet ports), tp (th… |
+| `mpVessel` | 536 | — | The wall vessel numbers of a vessel part: { R, H, ax (the body axis), nd (the nipple side), C (the centre), N (the nipple end) } |
+| `mpOutEnd` | 543 | — | The end of the pipe of an outlet part: { E, E2 (the second end of a splitter), cv, spl }, the points where the pipes attach |
+| `mpPorts` | 561 | э | The ports of a part in the node axes: [{ id, p, d (outward direction), thr (thread), pd (pipe diameter), sys, closed }] (shell 1) |
+| `mpKey` | 661 | — | The key of a port reference { part, port } as a string |
+| `mpLinked` | 663 | — | The set of the keys of the ports that are connected by a link |
+| `mpPortPos` | 672 | в | The point where a link joins: the position of the port on the part a, or null when a part or a port is missing |
+| `mpPartItems` | 680 | — | Items of one part for the 3D build / plan: pushes to items (and to lines for a bar); returns nothing |
+| `mpLay` | 814 | в | The layout of a node of version 2, in the shape of the old layout: { c, lines (one per bar), items, conns (external ports), xMin…yMax, outA… |
+| `mpPortName` | 902 | — | The name of a port for the lists of ports of the node: the inlet «ввод …», the outlet «… вых |
+| `mpOutNo` | 920 | — | The number of an outlet end among the ends of its system: pr.no, else the ordinal in the list of parts (from 1) |
+| `mpExtPorts` | 929 | в | The external ports of a node: its free (not connected and not blind) ports — the connections to the pipes of the building, to the generated… |
+| `mpCompKs` | 955 | в | The component keys of the node ({k, servo, volt, nc, …}), for the electrical consumers and the power of the node |
+| `mpNoArt` | 963 | в | The name of a position without the article («…, арт |
+| `mpSpec` | 968 | в | The bill of materials of a node of version 2: [[name, quantity]] by the parts (TECE articles for the TECE parts, the pipes in metres, the f… |
+| `mpCabBox` | 1089 | в | Box of a cabinet part in the node axes: { x0, x1, z0, z1, d } or null without a record |
+| `mpChecks` | 1105 | в | Checks of the assembly of a node of version 2: an open port without a plug, a thread / DN that does not match in a link, a link whose ports… |
+| `mpClash` | 1181 | в | The intersections of the parts of a node of version 2 (the parts joined by a link and the pipes of the user are not counted), in the form o… |
+| `mfNodeChecks` | 1235 | в | The checks of a node of version 2 for the project check rule: [{ sev, msg }] (empty for a node of the old format) |
 
 ### src/blocks/plumbing/manifold-scheme.js (172 строк)
 
@@ -491,7 +492,7 @@ TECE manufacturer models of the collector node (types mfcab, mfgrp, mfspl, mfend
 | `mfEndLen` | 229 | в | Length of a euro-cone end model (the nut mouth → the pipe side), mm; 21.55 without a record |
 | `mfPutMod` | 238 | в | A TECE model that has its own ports (a collector pair of bars, a ball valve, the air vent): the model is placed by the frame of the part —… |
 
-### src/blocks/plumbing/manifold.js (2562 строк)
+### src/blocks/plumbing/manifold.js (2357 строк)
 
 Manifold node constructor (water / heating / underfloor): components, layout, ports, checks
 
@@ -542,32 +543,32 @@ Manifold node constructor (water / heating / underfloor): components, layout, po
 | `mfDial` | 637 | — |  |
 | `mfTurnPart` | 692 | — | A turn fitting: a press elbow, or a tee taking the flow into its branch with a gauge or a plug on the run |
 | `mfPart` | 706 | — |  |
-| `mfHot` | 1079 | — |  |
-| `mfIsWall` | 1097 | в |  |
-| `mfLineOpt` | 1098 | — |  |
-| `mfCabOf` | 1116 | в | The cabinet of a node of either format: { art } (art — the TECE article of the cabinet part, null for the old record or an unknown article)… |
-| `mfInletGroups` | 1128 | в | The TECE connection groups at the inlets of a node of either format: [{ dn }], dn — the thread of the collector bar the group feeds (an old… |
-| `mfLay` | 1172 | э | Layout of a collector node: items, connection points and bounds (shell 1) |
-| `mfLayLegacy` | 1176 | в | Layout of a node of the old format (lines with chains of components): the base of the migration to parts |
-| `mfPlate` | 1577 | — | A plate on the wall (y 0..t): half-sizes a along u (a direction in the wall plane) and b across it |
-| `mfAng` | 1612 | — | Angles of a collector: ang — turn in the wall plane (about the wall normal, through the bar centre), 45° steps; tilt — the outlets turned a… |
-| `mfTilt` | 1613 | — |  |
-| `mfTurnLine` | 1618 | — |  |
-| `mfWallItem` | 1675 | в | a wall-hung device: own position on the wall, bracket, connection pipe from the tee in the chain |
-| `mfPorts` | 1715 | — |  |
-| `mfBuildVessel` | 1741 | — | An expansion vessel of the free assembly: the body about its axis it.ax, the connection nipple on the side it.nd, the wall bracket when it.… |
-| `mfBuild` | 1788 | в |  |
-| `mfPlan` | 2180 | — |  |
-| `mfPipeLen` | 2202 | в |  |
-| `mfBoxes` | 2214 | в |  |
-| `mfClash` | 2236 | в |  |
-| `mfClash0` | 2245 | — |  |
-| `mfItems` | 2303 | в | bill of materials |
-| `mfNodes` | 2430 | в |  |
-| `mfChain` | 2433 | — |  |
-| `mfSvg` | 2442 | э | (views 1) |
-| `mfSchemeTab` | 2503 | в | Draws the scheme mode of the «Коллектор» tab into `el` |
-| `initManifold` | 2524 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `mfHot` | 874 | — |  |
+| `mfIsWall` | 892 | в |  |
+| `mfLineOpt` | 893 | — |  |
+| `mfCabOf` | 911 | в | The cabinet of a node of either format: { art } (art — the TECE article of the cabinet part, null for the old record or an unknown article)… |
+| `mfInletGroups` | 923 | в | The TECE connection groups at the inlets of a node of either format: [{ dn }], dn — the thread of the collector bar the group feeds (an old… |
+| `mfLay` | 967 | э | Layout of a collector node: items, connection points and bounds (shell 1) |
+| `mfLayLegacy` | 971 | в | Layout of a node of the old format (lines with chains of components): the base of the migration to parts |
+| `mfPlate` | 1372 | — | A plate on the wall (y 0..t): half-sizes a along u (a direction in the wall plane) and b across it |
+| `mfAng` | 1407 | — | Angles of a collector: ang — turn in the wall plane (about the wall normal, through the bar centre), 45° steps; tilt — the outlets turned a… |
+| `mfTilt` | 1408 | — |  |
+| `mfTurnLine` | 1413 | — |  |
+| `mfWallItem` | 1470 | в | a wall-hung device: own position on the wall, bracket, connection pipe from the tee in the chain |
+| `mfPorts` | 1510 | — |  |
+| `mfBuildVessel` | 1536 | — | An expansion vessel of the free assembly: the body about its axis it.ax, the connection nipple on the side it.nd, the wall bracket when it.… |
+| `mfBuild` | 1583 | в |  |
+| `mfPlan` | 1975 | — |  |
+| `mfPipeLen` | 1997 | в |  |
+| `mfBoxes` | 2009 | в |  |
+| `mfClash` | 2031 | в |  |
+| `mfClash0` | 2040 | — |  |
+| `mfItems` | 2098 | в | bill of materials |
+| `mfNodes` | 2225 | в |  |
+| `mfChain` | 2228 | — |  |
+| `mfSvg` | 2237 | э | (views 1) |
+| `mfSchemeTab` | 2298 | в | Draws the scheme mode of the «Коллектор» tab into `el` |
+| `initManifold` | 2319 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
 ### src/blocks/plumbing/mixers-models.js (75 строк)
 

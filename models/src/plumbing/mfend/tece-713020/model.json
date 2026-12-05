@@ -38,7 +38,11 @@
     "d": 20,
     "pipe": "x",
     "thread": "3/4″ EK",
-    "pipeName": "PE-Xc и PE-MDXс"
+    "pipeName": "PE-Xc и PE-MDXс",
+    "as": "adapter",
+    "len": 21.6,
+    "thr": "3/4″",
+    "fixed": true
   },
   "ports": [
     {

@@ -110,7 +110,8 @@ function mpKinds() {
   for (const [k, M] of Object.entries(MFC)) {
     if (['tgrp', 'pipe', 'elbow', 'teeturn'].includes(k)) continue;
     put(k, {
-      n: M.n,
+      // mo1: the catalogue names the strainer by both words the owner searches by; the bill of materials keeps the old name (MFC.filter.n)
+      n: k === 'filter' ? 'Фильтр грубой очистки (сетчатый косой)' : M.n,
       cat: M.cat,
       fam: k === 'tee' || k === 'drain' ? 'tee3' : 'comp',
       mfk: k,
@@ -132,7 +133,7 @@ function mpKinds() {
   put('vessel', {
     n: 'Бак расширительный (на стене или сверху узла)',
     s: 'Бак',
-    cat: 'Насосы и баки',
+    cat: 'Расширительные баки и гидроаккумуляторы',
     fam: 'vessel',
     col: MFC.tank.col
   });
@@ -232,6 +233,7 @@ export const MP_CATS = [
   'Редукторы, манометры, термометры',
   'Счётчики',
   'Насосы и смесительные узлы',
+  'Расширительные баки и гидроаккумуляторы',
   'Фитинги и переходы',
   'Трубы',
   'Шкафы и рамы',
@@ -262,26 +264,26 @@ const MP_CAT_OF = {
   flowm: 4,
   meter: 5,
   pump: 6,
-  tank: 6,
-  vessel: 6,
+  tank: 7,
+  vessel: 7,
   sgroup: 6,
   mix3: 6,
   tmix: 6,
-  pipe: 8,
-  cab: 9,
-  drain: 11,
+  pipe: 9,
+  cab: 10,
+  drain: 12,
   xcol: 0,
   xvlv: 1,
   xfil: 3,
   xrdc: 4,
   xmtr: 5,
   xpmp: 6,
-  xtnk: 6,
-  xfit: 7,
-  xbrk: 9
+  xtnk: 7,
+  xfit: 8,
+  xbrk: 10
 };
 /** The category name of a kind id. */
-const mpCatOf = id => MP_CATS[MP_CAT_OF[id] ?? 7];
+const mpCatOf = id => MP_CATS[MP_CAT_OF[id] ?? 8];
 /** The manufacturer label of a kind: «TECE» for the models of the library, «Универсальные» for the parametric parts. */
 const mpMfrOf = K => (K.tece && !K.x ? 'TECE' : 'Универсальные');
 /** The manufacturer label of a record of the archive: the brand when it is known (it is in the name of the folder), «Универсальные» otherwise. */
@@ -348,15 +350,16 @@ export function mpCatalog() {
   for (const k of Object.values(K).filter(x => x.x))
     for (const r of mpXRecs(k)) {
       const m = mpXInfo(r),
-        art = mpArtOf(r);
-      by.get(k.cat).push({
+        art = mpArtOf(r),
+        cat = by.has(r.meta && r.meta.cat) ? r.meta.cat : k.cat;
+      by.get(cat).push({
         kind: k.id,
         prm: { mid: r.id },
         label: m.label,
         title: r.name + (art ? ` · арт. ${art}` : ''),
         art,
         mfr: mpBrandOf(r),
-        cat: k.cat,
+        cat,
         card: m.card,
         var: m.var
       });
@@ -380,6 +383,8 @@ function mpSeriesOf(i) {
   const a = String(i.art || '');
   switch (i.kind) {
     // the parametric parts are the first size of the card of their series (the models of the archive are the other sizes)
+    case 'evalve':
+      return ['Электрокран защиты от протечек', 'Neptun Profi, по линии узла'];
     case 'pump':
       return ['Насос циркуляционный', 'по линии узла'];
     case 'meter':

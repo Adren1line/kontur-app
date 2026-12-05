@@ -31,14 +31,16 @@ const MFARM_2 = [
   'nipple',
   'coupling',
   'reduce',
+  'adapter',
+  'flowm',
   'pipe'
 ];
 /** Kinds that stand on a branch of the run with one port: a ready tee of the thread of the line carries the model (gauge, thermometer, air vent), a tee3 kind (drain) is the tee with the model on its branch. */
-const MFARM_1 = ['gauge', 'air', 'thermo', 'drain'];
+const MFARM_1 = ['gauge', 'air', 'thermo', 'drain', 'sgroup'];
 /** Kinds that end the run with one model: the inlet is at the start of the part, the outlet looks aside (the safety valve). */
-const MFARM_E = ['safety', 'cap'];
+const MFARM_E = ['safety', 'cap', 'endgrp'];
 /** Types of the records of the library that draw the kinds of the node (the record names the kind in meta.as; the records of mfarm in meta.kind). */
-const MFARM_TYPES = ['mfarm', 'mfvlv', 'mfrdc', 'mfpmp', 'mftnk', 'mffit', 'mffil', 'mfmtr'];
+const MFARM_TYPES = ['mfarm', 'mfvlv', 'mfrdc', 'mfpmp', 'mftnk', 'mffit', 'mffil', 'mfmtr', 'mfend'];
 /** The smallest and the largest stretch of a model to the thread of the line. */
 const MFARM_SC = [0.6, 1.7];
 /** Records of the models of one kind of armature (any type of the library that names the kind: meta.as, for mfarm also meta.kind). */
@@ -104,7 +106,12 @@ function armPick(kind, r, dnr, hot, r2) {
  * The record with the thread nearest to the line is taken, a model of another thread is stretched evenly to the radius of the line.
  * A branch kind (gauge, air vent, thermometer, drain) takes the length of the ready tee that carries its model; an elbow gives its arm.
  */
-export function mfArmGeo(kind, r, dnr, hot, r2) {
+export function mfArmGeo(kind, r, dnr, hot, r2, mid) {
+  // mo1: a pump of the chosen size (the property «Типоразмер»: the id of the record of the library) is drawn by its own model, as it is (not stretched to the line)
+  if (kind === 'pump' && mid) {
+    const rec = libModelsOf('plumbing', 'mfpmp').find(q => q.id === mid && q.meta && q.meta.kind === 'pump');
+    if (rec && rec.meta.len > 0) return { rec, s: 1, len: rec.meta.len, flip: false };
+  }
   const k2 = MFARM_2.includes(kind),
     k1 = MFARM_1.includes(kind) || MFARM_E.includes(kind);
   if (!k2 && !k1 && kind !== 'elbow' && kind !== 'tee') return null;
@@ -127,6 +134,13 @@ export function mfTeeArm(r, dnr) {
     v = [c.p[0] - a[0], c.p[1] - a[1], c.p[2] - a[2]],
     k = v[0] * f[0] + v[1] * f[1] + v[2] * f[2];
   return Math.round(Math.hypot(v[0] - f[0] * k, v[1] - f[1] * k, v[2] - f[2] * k) * G.s * 10) / 10;
+}
+/** The pumps of the library for the property «Типоразмер» of a pump: [{ id, sz (thread or bore · length from port to port), label }], by the length. */
+export function mfPumpSizes() {
+  return libModelsOf('plumbing', 'mfpmp')
+    .filter(r => r.meta && r.meta.kind === 'pump' && r.meta.sz)
+    .map(r => ({ id: r.id, sz: r.meta.sz, label: r.meta.var || r.name, len: r.meta.len }))
+    .sort((a, b) => a.len - b.len);
 }
 /** The unit vector of a record port (the direction it looks out) in the frame of the model. */
 const armDir = q => q.dir;
@@ -190,7 +204,7 @@ export function mfPutArm(mb, it, up, front, vert, dnr, hot) {
   const kind = it.k.k;
   const A = it.A,
     d = it.d;
-  const G2 = MFARM_2.includes(kind) ? mfArmGeo(kind, it.r, dnr, hot, dnr[it.k.dn2]) : null;
+  const G2 = MFARM_2.includes(kind) ? mfArmGeo(kind, it.r, dnr, hot, dnr[it.k.dn2], it.k.mid) : null;
   if (G2) {
     const m = libModel(G2.rec.id);
     if (!m) return false;
@@ -217,7 +231,8 @@ export function mfPutArm(mb, it, up, front, vert, dnr, hot) {
     const mt = tee && libModel(tee.rec.id);
     if (!mt) return false;
     // the tee: the branch goes towards the room for the tee kinds, towards the top for the gauge, the thermometer and the air vent
-    const br = kind === 'tee' || kind === 'drain' ? front : up;
+    // mo1: the thermometer of the library has the dial along the stem (a rear-entry one): its tee branch goes towards the room, so that the dial looks at the room and the stem is in the flow
+    const br = kind === 'tee' || kind === 'drain' || kind === 'thermo' ? front : up;
     const tmap = armMap2({ ...tee.rec, meta: { ...tee.rec.meta, top: [0, 0, 1] } }, A, d, br, tee.s, 0);
     libModelPut(mb, mt, ['body'], tmap);
     if (kind === 'tee') return true;
@@ -226,7 +241,7 @@ export function mfPutArm(mb, it, up, front, vert, dnr, hot) {
     if (!m) return true;
     const c = tee.rec.ports.find(q => q.id === 'c');
     const P = c ? tmap(...c.p) : mfA2(A, d, it.len / 2, br, tee.rec.meta.len / 2);
-    libModelPut(mb, m, ['body'], armMap1(rec, P, br, kind === 'drain' ? up : front, 1));
+    libModelPut(mb, m, ['body'], armMap1(rec, P, br, kind === 'drain' || kind === 'thermo' ? up : front, 1));
     return true;
   }
   return false;

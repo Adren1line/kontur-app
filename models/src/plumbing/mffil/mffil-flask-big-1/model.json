@@ -11,7 +11,7 @@
   "units": "mm",
   "axes": [
     "x",
-    "y",
+    "-y",
     "z"
   ],
   "origin": [

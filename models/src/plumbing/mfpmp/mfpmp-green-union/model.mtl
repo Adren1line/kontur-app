@@ -1,0 +1,70 @@
+newmtl mat17
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 0.22745 0.22745 0.22745
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
+newmtl mat27
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 1 1 0.39608
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
+newmtl mat28
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
+newmtl mat29
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
+newmtl mat30
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 0.66667 0.66667 0.66667
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
+newmtl mat31
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 0.11765 0.11765 0.11765
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
+newmtl mat84
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 0.23922 0.4 0.07843
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+

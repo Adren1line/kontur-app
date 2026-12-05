@@ -110,12 +110,13 @@
       'the meter has one size and is not stretched'
     );
     ok(
-      mfArmGeo('flowm', 16.9, MF_DNR) === null && mfArmGeo('sgroup', 16.9, MF_DNR) === null,
-      'kinds without a model have no in-line geometry'
+      mfArmGeo('flowm', 16.9, MF_DNR) !== null && mfArmGeo('nonexistent', 16.9, MF_DNR) === null,
+      'mo1: the flow meter has a model (in-line geometry), an unknown kind has none'
     );
     near(mfLenS({ k: 'evalve' }, MF_DNR['1/2″'], 'hvs'), 67.5, 0.01, 'mfLenS takes the length from the model');
     near(mfLenS({ k: 'ball' }, 16.9, 'hvs'), 97.7, 0.15, 'the ball valve of the 1″ line: the length of the ¾″ model stretched to the line');
-    ok(mfLenS({ k: 'flowm' }, 16.9, 'hvs') === MFC.flowm.L, 'a kind without a model keeps its nominal length');
+    near(mfLenS({ k: 'flowm' }, 16.9, 'hvs'), 53.5, 0.01, 'mo1: the flow meter takes the length from its model');
+    ok(mfLenS({ k: 'cart' }, 16.9, 'hvs') === Math.round(MFC.cart.L * (0.55 + (0.45 * 16.9) / 16.9)), 'a kind without a model keeps its nominal length');
     // --- 3. the node of the leak variant before and after the load: the layout does not depend on the load
     const mk = () => {
       const e = { type: 'fix', kind: 'manifold', p: P(0, 0), rot: 0, z: 0, cfg: mfDefault('water', 'owner') };

@@ -88,6 +88,7 @@ add({
   type: 'mfcol',
   src: SP(SPN + '012', 1),
   rec: 'manual',
+  my: true,
   series: 'Гидравлические коллекторы',
   name: 'Коллектор гидравлический на 3 контура, 1″ (чёрный, сталь), две гребёнки: подача и обратка',
   label: 'Гидравлический коллектор 3 контура',
@@ -124,7 +125,7 @@ FLASK(
   'sel/' + SPN + '035',
   'Фильтр-колба большая 1″, синяя, с настенным кронштейном (184×196×679)',
   'Колба большая 1″',
-  { var: 'большая 1″' }
+  { var: 'большая 1″', my: true }
 );
 FLASK('flask-white-12', 'sel/' + TOP + '023', 'Фильтр-колба белая ½″ (200×200×582)', 'Колба белая ½″', {
   var: 'белая ½″',
@@ -149,7 +150,8 @@ const TANK = (id, src, name, label, extra) =>
     rec: 'stand',
     kind: 'tank',
     ax: 2,
-    series: 'Расширительные баки',
+    // mo1: the volume is by the size of the body (the table VOL below, an assumption, not a datasheet); the purpose is by the colour: red — heating, blue / grey — water supply (an assumption of the owner)
+    series: 'Расширительные баки и гидроаккумуляторы',
     name,
     label,
     card: 'Бак расширительный',
@@ -160,40 +162,40 @@ TANK(
   'sel/' + SPN + '025',
   'Бак расширительный красный Ø280×402, соединение ¾″ нар. на фланце сверху',
   'Бак красный Ø280×402',
-  { side: 'hi', var: 'красный Ø280×402' }
+  { side: 'hi', var: 'красный · 18 л · отопление', meta: { use: 'heat' } }
 );
 TANK(
   'white-18',
   'sel/' + SPN + '022',
   'Бак расширительный белый Ø280×402, соединение ¾″ нар. на фланце сверху',
   'Бак белый Ø280×402',
-  { side: 'hi', var: 'белый Ø280×402' }
+  { side: 'hi', var: 'белый · 18 л', meta: { use: 'unknown' } }
 );
 TANK(
   'red-24',
   'sel/' + SPN + '028',
   'Бак расширительный красный Ø280×503, соединение ¾″ нар. на фланце сверху',
   'Бак красный Ø280×503',
-  { side: 'hi', var: 'красный Ø280×503' }
+  { side: 'hi', var: 'красный · 24 л · отопление', meta: { use: 'heat' } }
 );
 TANK(
   'red-35',
   'sel/' + SPN + '029',
   'Бак расширительный красный Ø365×452, соединение ¾″ нар. на фланце сверху',
   'Бак красный Ø365×452',
-  { side: 'hi', var: 'красный Ø365×452' }
+  { side: 'hi', var: 'красный · 35 л · отопление', meta: { use: 'heat' } }
 );
 TANK('red-8', 'sel/' + TOP + '014', 'Бак расширительный красный Ø204×297, штуцер снизу', 'Бак красный Ø204×297', {
   side: 'lo',
   thr: ['1/2″'],
-  var: 'красный Ø204×297',
-  meta: { thrBy: 'наружный диаметр штуцера 19 мм' }
+  var: 'красный · 8 л · отопление',
+  meta: { thrBy: 'наружный диаметр штуцера 19 мм', use: 'heat' }
 });
 TANK('grey-8', 'sel/' + TOP + '024', 'Бак расширительный серый Ø241×318, штуцер сверху', 'Бак серый Ø241×318', {
   side: 'hi',
   thr: ['1/2″'],
-  var: 'серый Ø241×318',
-  meta: { thrBy: 'наружный диаметр штуцера 19 мм' }
+  var: 'серый · 8 л · водоснабжение',
+  meta: { thrBy: 'наружный диаметр штуцера 19 мм', use: 'water' }
 });
 
 /* ---------- pumps (the flow is along the axis of the file with the two largest rings) ---------- */
@@ -211,11 +213,14 @@ const PUMP = (id, src, name, label, extra) =>
     card: 'Насос циркуляционный',
     ...extra
   });
-PUMP('green-34', 'sel/' + TOP + '002', 'Насос циркуляционный с накидными гайками, зелёный', 'Насос зелёный', {
-  var: 'зелёный'
+PUMP('green-34', 'sel/' + TOP + '002', 'Насос циркуляционный ¾″ нар., тёмный с красными колпаками, дисплей сверху', 'Насос тёмный ¾″', {
+  var: 'тёмный ¾″',
+  // mo1: the file holds two pumps: this one (the ports are measured on it) and the green one (mfpmp-green-union); the other is cut off
+  crop: { scene: 'sel/' + TOP + '002', box: [615, 875, 223, 343, -50, 140], note: 'первый насос файла 002 (с дисплеем); второй — mfpmp-green-union' }
 });
 PUMP('blue-1', 'sel/' + TOP + '015', 'Насос циркуляционный 1″, сине-жёлтый', 'Насос сине-жёлтый 1″', {
-  var: 'сине-жёлтый'
+  var: 'сине-жёлтый',
+  my: true
 });
 PUMP(
   'red-union',
@@ -323,8 +328,9 @@ for (const [nn, id, col, nm2] of [
     'evalve',
     m => `Кран шаровой ${FR[m.lo.thr]} с электроприводом (${col} привод), длина ${mm(m)} мм`,
     m => `Кран ${FR[m.lo.thr]} с электроприводом (${col})`,
-    'Кран шаровой с электроприводом',
-    { var: m => `${FR[m.lo.thr]} ${col}` }
+    'Электрокран защиты от протечек',
+    // mo1: an electric ball valve is the executive part of the protection against leaks: the card is in its category, next to Neptun, with the valve of the chain as a variant
+    { var: m => `${FR[m.lo.thr]} ${col} привод`, meta: { cat: 'Защита от протечек' } }
   );
 VAL(
   'rad-straight',
@@ -405,6 +411,7 @@ add({
   type: 'mffil',
   src: 'sel/Valtec_VT.389.N.04_фильтр',
   rec: 'valtec',
+  my: true,
   brand: 'Valtec',
   art: 'VT.389.N.04',
   series: 'Valtec',
@@ -834,7 +841,89 @@ for (const [id, src, col] of [
     var: id === 'cold' ? 'синий' : 'красный'
   });
 // the old kinds that the existing models draw (the choice by the thread of the line: the first record of the thread wins)
+/* ---------- mo1: the safety group, the flow meter and the end group of the collector are cut out of the archive (they replace the generated sgroup / flowm / endgrp) ---------- */
+// the safety group of the boiler room (the scene Котельная_модели, the fine cut ~15): a brass console with a pressure gauge, an air vent and a safety valve; one connection (the thread at the bottom),
+// the pipe stub at the side is not a port (the pipe is cut off)
+add({
+  id: 'mfpmp-sgroup-1',
+  type: 'mfpmp',
+  src: 'cut/mfpmp-sgroup-1',
+  crop: { scene: 'sel/Котельная_модели', box: [2476, 2529, 1312, 1455, 631, 781], note: 'группа безопасности котельной (сцена Котельная_модели, мелкая нарезка ~15; манометр, воздухоотводчик, предохранительный клапан)' },
+  rec: 'ports',
+  my: true,
+  series: 'Группа безопасности',
+  name: 'Группа безопасности котла: консоль с манометром, воздухоотводчиком и предохранительным клапаном, одно присоединение снизу',
+  label: 'Группа безопасности',
+  card: 'Группа безопасности',
+  var: 'манометр + воздухоотводчик + клапан',
+  origin: [2502.14, 1405.92, 663.4],
+  meta: { kind: 'sgroup', face: [0, 1, 0], note: 'сброс клапана и боковой патрубок — не порты системы' },
+  ports: [{ id: 'a', s: '', d: 20, p: [2502.14, 1405.92, 663.4], dir: [0, 0, -1], thr: '3/4″', n: 'Присоединение снизу, ¾″ (по наружному радиусу резьбы 13,5 мм — по форме)' }]
+});
+// the rotameter of a block collector (the red collar with the clear tube on the supply bar): the vertical part cut off the block of 3 outlets
+add({
+  id: 'mfrdc-flowm-1',
+  type: 'mfrdc',
+  src: 'cut/mfrdc-flowm-1',
+  crop: { scene: SP(SPN + '012', 3), box: [523.5, 553.5, 1437, 1468, 291, 347], tri: true, mats: ['mat8', 'mat14', 'mat17'], note: 'ротаметр блочного коллектора (красная манжета и прозрачная колба на подающей балке)' },
+  rec: 'ports',
+  my: true,
+  series: 'Расходомеры',
+  name: 'Расходомер (ротаметр) коллекторный: красная манжета и колба, вертикальный, Ø28×53',
+  label: 'Расходомер (ротаметр)',
+  card: 'Расходомер (ротаметр)',
+  var: 'Ø28 × 53 мм',
+  origin: [538.5, 1452, 292],
+  meta: { kind: 'flowm', len: 53.5, flow: 'z', fixed: true },
+  ports: [
+    { id: 'a', s: '', d: 20, p: [538.5, 1452, 292], dir: [0, 0, -1], n: 'Вход (снизу, в патрубок балки)' },
+    { id: 'b', s: '', d: 20, p: [538.5, 1452, 345.5], dir: [0, 0, 1], n: 'Колба сверху' }
+  ]
+});
+// the end group of a block collector: the end of the bar with the air vent on the top and the drain cock below (cut across the bar of the block of 3 outlets)
+add({
+  id: 'mffit-endgrp-1',
+  type: 'mffit',
+  src: 'cut/mffit-endgrp-1',
+  crop: { scene: SP(SPN + '012', 3), box: [672.5, 728.5, 1431, 1473, 209, 359], tri: true, mats: ['mat4', 'mat8', 'mat9', 'mat22'], note: 'концевая группа балки блочного коллектора: воздухоотводчик сверху, дренажный кран снизу, обрезок балки' },
+  rec: 'ports',
+  series: 'Концевая группа',
+  name: 'Концевая группа коллектора: воздухоотводчик сверху и дренажный кран снизу на конце балки',
+  label: 'Концевая группа (воздухоотводчик + дренаж)',
+  card: 'Воздухоотводчик и концевая группа',
+  var: 'Концевая группа (воздухоотводчик + дренаж)',
+  // frame of a one-port part that ends the run: the body from the port along +z, the top of the vent along +y (the face): the file axes y, z, x
+  ax3: ['y', 'z', 'x'],
+  origin: [663.5, 1452, 272],
+  meta: { kind: 'endgrp', len: 62.5 },
+  ports: [{ id: 'a', s: '', d: 25, p: [663.5, 1452, 272], dir: [-1, 0, 0], n: 'Присоединение к балке (торец обрезка)' }]
+});
+
+// mo1: the second pump of the file Труби_опалення…002 (green motor, black terminal box, union nuts), 120 mm beside the first one (it is cut off by the box in the file)
+add({
+  id: 'mfpmp-green-union',
+  type: 'mfpmp',
+  src: 'cut/mfpmp-green-union',
+  crop: { scene: 'sel/' + TOP + '002', box: [640, 850, 110, 225, -50, 140], note: 'второй насос файла 002 (зелёный, чёрная клеммная коробка), правее и дальше от первого' },
+  rec: 'ports',
+  kind: 'pump',
+  series: 'Насосы',
+  name: 'Насос циркуляционный с накидными гайками, зелёный, чёрная клеммная коробка',
+  label: 'Насос зелёный с коробкой',
+  card: 'Насос циркуляционный',
+  var: 'зелёный с клеммной коробкой',
+  origin: [651.4, 168.8, 27.59],
+  meta: { kind: 'pump', flow: 'x', len: 186 },
+  ports: [
+    { id: 'a', s: '', d: 30, p: [651.4, 168.8, 27.59], dir: [-1, 0, 0], n: 'Вход, Ø30 (накидная гайка, по форме)' },
+    { id: 'b', s: '', d: 30, p: [837.4, 168.8, 27.59], dir: [1, 0, 0], n: 'Выход, Ø30 (накидная гайка, по форме)' }
+  ]
+});
+
 const AS = {
+  'mfpmp-sgroup-1': 'sgroup',
+  'mfrdc-flowm-1': 'flowm',
+  'mffit-endgrp-1': 'endgrp',
   'mfvlv-lever-12-nf': 'ball',
   'mfvlv-lever-34-nf': 'ball',
   'mfvlv-butterfly-12s': 'ballbf',
@@ -1240,6 +1329,14 @@ function mats(dir, tag) {
   if (fs.existsSync(f)) for (const x of fs.readFileSync(f, 'utf8').matchAll(/^newmtl\s+(\S+)/gm)) out[x[1]] = { tag };
   return out;
 }
+/** mo1: the size of a pump for the property «Типоразмер»: the thread (or the bore of the union) and the length from port to port, both are read from the model. */
+function pumpSize(e, b) {
+  if (e.type !== 'mfpmp' || e.kind !== 'pump') return {};
+  const q = b.ports[0],
+    L = b.meta.len != null ? b.meta.len : Math.round(Math.hypot(...q.p.map((v, i) => v - b.ports[1].p[i])));
+  const tp = (b.meta.tp && b.meta.tp.a) || null;
+  return { sz: `${tp ? FR[tp] || tp : 'Ø' + q.d} · ${L} мм` };
+}
 function json(e, dir, m) {
   const nm = x => (typeof x === 'function' ? x(m) : x);
   const b = {
@@ -1263,17 +1360,18 @@ function json(e, dir, m) {
     default: false,
     source: `owner's archive: ${(e.crop ? e.crop.scene : e.src).replace(/^(sel|sp)\//, '')}${e.crop ? ' (cut out of the scene)' : ''}, mm, Z up (tools/gen-mfx.js)`,
     units: 'mm',
-    axes: b.axes,
+    // mo1: my — the model stands with its wall side to the room in the file: the y axis is mirrored (the brackets / the back of the gauge / the motor go to the wall, −y)
+    axes: e.ax3 || (e.my ? b.axes.map(a => (a === 'y' ? '-y' : a)) : b.axes),
     origin: b.origin,
     materials: mats(dir, nm(e.name)),
     parts: e.parts || [],
-    meta: { label: nm(e.label), card: e.card, var: nm(e.var), ...(e.websrc ? { src: e.websrc } : {}), ...b.meta },
+    meta: { label: nm(e.label), card: e.card, var: nm(e.var), ...(e.websrc ? { src: e.websrc } : {}), ...b.meta, ...pumpSize(e, b) },
     ports: b.ports
   };
 }
 
 /** The faces of an OBJ whose centre is inside the box [x0, x1, y0, y1, z0, z1] (a product cut out of a scene of the archive): { obj, mtl } text. */
-function cropObj(dir, box) {
+function cropObj(dir, box, opt = {}) {
   const txt = fs.readFileSync(path.join(dir, 'model.obj'), 'utf8');
   const V = [],
     F = [];
@@ -1307,7 +1405,14 @@ function cropObj(dir, box) {
       }
     }
   const inside = b => b.every((v, k) => (k % 2 ? v <= box[k] + 0.5 : v >= box[k] - 0.5));
-  const keep = F.filter(f => inside(bb.get(find(W[f.ix[0]]))));
+  // opt.tri: the faces whose centre is in the box (a long bar is cut across), opt.mats: only the faces of these materials (mo1: the end group of a block collector)
+  const cin = f => {
+    const c = [0, 1, 2].map(k => f.ix.reduce((a, i) => a + V[i][k], 0) / f.ix.length);
+    return c.every((v, k) => v >= box[2 * k] && v <= box[2 * k + 1]);
+  };
+  const keep = opt.tri
+    ? F.filter(f => cin(f) && (!opt.mats || opt.mats.includes(f.mat.replace(/^usemtl\s+/, ''))))
+    : F.filter(f => inside(bb.get(find(W[f.ix[0]]))) && (!opt.mats || opt.mats.includes(f.mat.replace(/^usemtl\s+/, ''))));
   const used = [...new Set(keep.flatMap(f => f.ix))].sort((a, b) => a - b),
     map = new Map(used.map((o, n) => [o, n + 1]));
   const out = ['mtllib model.mtl'];
@@ -1350,7 +1455,7 @@ for (const e of TABLE) {
     fs.mkdirSync(dir, { recursive: true });
     if (e.crop) {
       // a product cut out of a scene: the faces inside the box (tools/gen-mfx.js, e.crop), the scene is in the archive
-      const c = cropObj(path.join(pack, e.crop.scene), e.crop.box);
+      const c = cropObj(path.join(pack, e.crop.scene), e.crop.box, e.crop);
       fs.writeFileSync(path.join(dir, 'model.obj.gz'), zlib.gzipSync(Buffer.from(c.obj), { level: 9 }));
       fs.writeFileSync(path.join(dir, 'model.mtl'), c.mtl.replace(/^map_Kd.*\r?\n/gm, ''));
       fs.writeFileSync(path.join(dir, 'NAME.txt'), `${e.crop.scene.replace(/^sel\//, '')}: ${e.crop.note}; рамка в файле сцены (мм): ${e.crop.box.join(', ')}\n`);

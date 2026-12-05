@@ -10,7 +10,7 @@ setTimeout(() => {
     const names = cat.map(g => g.cat);
     ok(names.every(n => MP_CATS.includes(n)), 'only the categories of the list: ' + names);
     ok(names.join('|') === MP_CATS.filter(n => names.includes(n)).join('|'), 'the order of the list: ' + names);
-    ok(MP_CATS.length === 12 && MP_CATS[0] === 'Коллекторы и гребёнки' && MP_CATS.includes('Защита от протечек') && MP_CATS.includes('Счётчики') && MP_CATS.includes('Слив'), 'the twelve categories of the owner');
+    ok(MP_CATS.length === 13 && MP_CATS.includes('Расширительные баки и гидроаккумуляторы') && MP_CATS[0] === 'Коллекторы и гребёнки' && MP_CATS.includes('Защита от протечек') && MP_CATS.includes('Счётчики') && MP_CATS.includes('Слив'), 'the thirteen categories of the owner (mo1: + the expansion vessels)');
     ok(!names.includes('TECE'), 'the manufacturer is not a category');
     const all = cat.flatMap(g => g.items);
     ok(all.every(i => i.cat && cat.find(g => g.cat === i.cat).items.includes(i)), 'every item knows its category');

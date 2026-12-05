@@ -4,7 +4,7 @@
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-export const APP_VER = '59.141';
+export const APP_VER = '59.142';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 export const INPUT = { k: 1 };
 export const TAU = Math.PI * 2,

@@ -152,7 +152,8 @@ const FAMILY = {
         mat2: { tag: 'Концовка: корпус' },
         mat3: { tag: 'Концовка: зажимное кольцо', col: '#f4a93b' }
       },
-      meta: { d: +m[1], pipe: ml ? 'ml' : 'x', thread: '3/4″ EK', pipeName: m[2] },
+      // mo1: the end 20 × ¾″ EK (713020) draws the generated «Переходник / евроконус» of the chain of a node (meta.as; the length from the nut mouth to the pipe side, 19,9 + 1,7 mm)
+      meta: { d: +m[1], pipe: ml ? 'ml' : 'x', thread: '3/4″ EK', pipeName: m[2], ...(art === '713020' ? { as: 'adapter', len: 21.6, thr: '3/4″', fixed: true } : {}) },
       ports: [
         { id: 'in', s: '', d: 20, p: [0, 0, 19.9], dir: [0, 0, 1], n: 'гайка ¾″ EK (к коллектору)' },
         { id: 'pipe', s: '', d: +m[1], p: [0, 0, -1.7], dir: [0, 0, -1], n: `труба Ø${m[1]}` }
