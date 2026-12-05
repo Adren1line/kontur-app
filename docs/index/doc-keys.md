@@ -33,7 +33,7 @@
 | `S.x.dimStyle` | drafting | — | styleSet (src/blocks/drafting/text-styles.js:25); stylesReset (src/blocks/drafting/text-styles.js:34) | — | drafting 1 |
 | `S.x.fv` | drafting | — | (код модуля) (src/blocks/drafting/text-styles.js:15); projectFontSet (src/blocks/drafting/text-styles.js:39) | — | drafting 1 |
 | `S.x.geo` | — | — | — | — | hvac 2 |
-| `S.x.heat` | heating | — | heatInput (src/blocks/heating/heating.js:1495) | — | heating 1 |
+| `S.x.heat` | heating | — | heatInput (src/blocks/heating/heating.js:1496) | — | heating 1 |
 | `S.x.ies` | electrical | — | addIES (src/blocks/electrical/photometry.js:154) | — | electrical 5 |
 | `S.x.led` | electrical | — | mkLedLine (src/blocks/electrical/led-lines.js:225) | — | electrical 1 |
 | `S.x.lib` | catalog | — | — | building: lib (src/blocks/building/build-catalog.js:206) | building 2 |

@@ -41,6 +41,7 @@ import { LP, plen, portHooks, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, hexA, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { convBuild, convPorts, convReady } from './conv-model.js';
 import { HOOKS, hkAvailable, hkBuild, hkLayout, hkOptions, hkReady, hkRows, hkScheme, hkTubes } from './rad-hookup.js';
 
 /* ---------- climate and system ---------- */
@@ -248,18 +249,12 @@ function radBuild(e, mb) {
     B(-W / 2, y0, z0, W / 2, y0 + D, z0 + 32, col);
     B(-W / 2, y0, z0 + H - 32, W / 2, y0 + D, z0 + H, col);
   } else if (k === 'conv') {
-    // trench in the floor with a roll-up grille at the floor level
-    B(-W / 2, y0, -H, W / 2, y0 + D, -H + 2, '#3a3f45');
-    B(-W / 2, y0, -H, -W / 2 + 2, y0 + D, 0, '#3a3f45');
-    B(W / 2 - 2, y0, -H, W / 2, y0 + D, 0, '#3a3f45');
-    B(-W / 2, y0, -H, W / 2, y0 + 2, 0, '#3a3f45');
-    B(-W / 2, y0 + D - 2, -H, W / 2, y0 + D, 0, '#3a3f45');
-    B(-W / 2 + 30, y0 + D * 0.55, -H + 10, W / 2 - 30, y0 + D - 15, -20, '#b9905a');
-    mb.tag('Решётка конвектора');
-    for (let y = y0 + 8; y < y0 + D - 6; y += 14) B(-W / 2 + 4, y, -6, W / 2 - 4, y + 9, 0, c.grille || '#9a9182');
+    // trench in the floor: the model of the library (Aquilo FMK) stretched to the size; until it is loaded, a box by the size
+    if (!convBuild(mb, M, y0)) B(-W / 2, y0, -H, W / 2, y0 + D, 0, '#3a3f45');
     if (c.fan) {
+      // no model of a convector with a fan yet: a dark box of the fan under the exchanger
       mb.tag('Вентилятор конвектора');
-      B(-W / 2 + 40, y0 + 10, -H + 10, W / 2 - 40, y0 + D * 0.45, -40, '#2b2f35');
+      B(-W / 2 + 40, y0 + 25, -H + 3, W / 2 - 260, y0 + D - 25, -H + 13, '#2b2f35');
     }
   } else if (k === 'wconv') {
     B(-W / 2, y0, z0, W / 2, y0 + D, z0 + H, col);
@@ -1040,7 +1035,9 @@ function radFactoryT(e, M) {
     H = M.H,
     z0 = M.z0;
   if (e.kind === 'conv') {
-    // in-floor convector: the heat exchanger connections at the right end of the trough, the pipes come from the screed
+    // in-floor convector: the ends of the exchanger stubs of the model (on the axes of the openings of the end wall), out through the end
+    const mp = convPorts(M, 120);
+    if (mp) return mp;
     const y = 120 + M.D / 2;
     return [
       { p: [W / 2 - 60, y, z0 + 20], dir: [0, 0, -1], line: 0, n: 'Т1 подача (конвектор)' },
@@ -1155,7 +1152,11 @@ XT.rad = {
     if (!ghost && (NV.on || o.sel || o.hover || view.k > 0.12)) radDrawPorts(e);
     ctx.restore();
   },
-  k3: e => [JSON.stringify(heatCfg()), hasHook(e) ? hkReady(e, radModel(e)) : ''],
+  k3: e => [
+    JSON.stringify(heatCfg()),
+    hasHook(e) ? hkReady(e, radModel(e)) : '',
+    e.kind === 'conv' ? convReady(radModel(e)) : ''
+  ],
   build3(e) {
     const mb = MB(xfLocal(e));
     radBuild(e, mb);

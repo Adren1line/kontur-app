@@ -113,7 +113,7 @@
 | `ПРОФИЛЬ` | trim, проф, плинтус | trim | Плинтус, теневой профиль, карниз | Интерьер → Отделка → «Плинтус» | `mkTrim` | src/blocks/commands/element-commands.js:1303 | commands | src/blocks/commands/element-commands.js:1560 |
 | `ПРЯМАЯ` | xl, xline, прямая, пр | xline | Прямая и луч | Черчение → Рисование → «Прямая» | `mkXline()` | src/blocks/drafting/draw-commands.js:174 | drafting | src/blocks/drafting/draw-commands.js:558 |
 | `ПРЯМОУГ` | rec, rect, rectang, пря, прямоуг | rect | Прямоугольник | Черчение → Рисование → «Прямоугольник» | `mkRect` | src/blocks/commands/commands.js:155 | commands | src/blocks/commands/commands.js:1671 |
-| `РАДИАТОР` | rad, радиатор, конвектор, батарея | rad | Радиатор / конвектор | Климат → Отопление → «Радиатор» | `mkRad` | src/blocks/heating/heating.js:1427 | heating | src/blocks/heating/heating.js:1479 |
+| `РАДИАТОР` | rad, радиатор, конвектор, батарея | rad | Радиатор / конвектор | Климат → Отопление → «Радиатор» | `mkRad` | src/blocks/heating/heating.js:1428 | heating | src/blocks/heating/heating.js:1480 |
 | `РАЗВЁРТКА` | elev, развертка, развёртка | elev | Развёртка стены | Виды → Разрезы и узлы → «Развёртка» | `mkElev` | src/blocks/views/node.js:83 | views | src/blocks/views/node.js:124 |
 | `РАЗМЕР3D` | размер3d, dim3d, 3dразмер | dim3 | Размер в 3D-виде | Листы → На лист → «Размер 3D» | `mkDim3()` | src/blocks/views/sheet-ui.js:1112 | views | src/blocks/views/sheet-ui.js:1318 |
 | `РАЗМЕТИТЬ` | me, measure, разметить | measure |  | — | `mkDivide()` | src/blocks/drafting/draw-commands.js:472 | drafting | src/blocks/drafting/draw-commands.js:599 |
@@ -158,7 +158,7 @@
 | `СУШИТЕЛЬ` | towel, сушитель, полотенцесушитель | towel | Полотенцесушитель водяной или электрический | Сантехника → Чистовая → «Сушитель» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/appliances.js:1118 |
 | `СУШКАБ` | drycab, сушкаб, сушильныйшкаф | drycab | Сушильный шкаф для одежды: слив конденсата, питание | Сантехника → Оборудование → «Сушкаб» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/appliances.js:1113 |
 | `СХЕМАВЕНТИЛЯЦИИ` | схемавентиляции, аксонометрия, аксонометрическая схема, схема вентиляции | ventsheet | Листы вентиляции: план, аксонометрия, 3D | Климат → Схемы → «Листы схем» | `ventAlbum()` | src/blocks/hvac/air-units.js:2591 | hvac | src/blocks/hvac/air-units.js:2639 |
-| `ТЁПЛЫЙПОЛ` | ufh, теплыйпол, тёплыйпол, тп | ufh | Тёплый пол (водяной / электрический) | Климат → Отопление → «Тёплый пол» | `mkUfh` | src/blocks/heating/heating.js:977 | heating | src/blocks/heating/heating.js:1485 |
+| `ТЁПЛЫЙПОЛ` | ufh, теплыйпол, тёплыйпол, тп | ufh | Тёплый пол (водяной / электрический) | Климат → Отопление → «Тёплый пол» | `mkUfh` | src/blocks/heating/heating.js:972 | heating | src/blocks/heating/heating.js:1486 |
 | `ТЕКСТ` | t, dt, text, те, текст | text | Текст | Черчение → Оформление → «Текст» | `mkText` | src/blocks/drafting/text.js:232 | drafting | src/blocks/commands/commands.js:1674 |
 | `ТЕЛЕВИЗОР` | tvset, телевизор, тв | tv | Телевизор и кронштейн | Интерьер → Мебель → «Телевизор» | `mkTV` | src/blocks/furniture/tv.js:314 | furniture | src/blocks/furniture/tv.js:370 |
 | `ТЕЛО` | gb, gbody, гклт, короб, камин, тело, solid | gbody | Тело — сложная геометрия: короб, подиум, ниша, камин (выдавливание, вырезы, материалы) | Конструкции → ГКЛ и тела → «Тело» | `mkGbody` | src/blocks/commands/element-commands.js:439 | commands | src/blocks/commands/element-commands.js:1540 |

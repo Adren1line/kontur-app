@@ -32,6 +32,702 @@ export const LIBMODELS = [
     ports: []
   },
   {
+    id: 'aquilo-fmk-180x110',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 18, ширина 180, высота 110, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-180x110.kmb',
+    bbox: [0, 0, 0, 1000, 180, 110],
+    tris: 1047,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 180,
+      h: 110,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 65,
+          z: 54,
+          d: 30
+        },
+        {
+          y: 115,
+          z: 54,
+          d: 30
+        }
+      ],
+      yr: [45, 135],
+      zr: 34,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 127.5],
+        z: [14, 74]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 54
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 177,
+        z0: 90,
+        z1: 110
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-180x140',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 18, ширина 180, высота 140, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-180x140.kmb',
+    bbox: [0, 0, 0, 1000, 180, 140],
+    tris: 1047,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 180,
+      h: 140,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 65,
+          z: 84,
+          d: 30
+        },
+        {
+          y: 115,
+          z: 84,
+          d: 30
+        }
+      ],
+      yr: [45, 135],
+      zr: 64,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 127.5],
+        z: [14, 104]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 84
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 177,
+        z0: 120,
+        z1: 140
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-180x90',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 18, ширина 180, высота 90, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-180x90.kmb',
+    bbox: [0, 0, 0, 1000, 180, 90],
+    tris: 1047,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 180,
+      h: 90,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 65,
+          z: 34,
+          d: 30
+        },
+        {
+          y: 115,
+          z: 34,
+          d: 30
+        }
+      ],
+      yr: [45, 135],
+      zr: 14,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 127.5],
+        z: [14, 54]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 34
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 177,
+        z0: 70,
+        z1: 90
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-260x110',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 26, ширина 260, высота 110, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-260x110.kmb',
+    bbox: [0, 0, 0, 1000, 260, 110],
+    tris: 1244,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 260,
+      h: 110,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 105,
+          z: 54,
+          d: 30
+        },
+        {
+          y: 155,
+          z: 54,
+          d: 30
+        }
+      ],
+      yr: [85, 175],
+      zr: 34,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 207.5],
+        z: [14, 74]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 54
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 257,
+        z0: 90,
+        z1: 110
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-260x140',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 26, ширина 260, высота 140, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-260x140.kmb',
+    bbox: [0, 0, 0, 1000, 260, 140],
+    tris: 1244,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 260,
+      h: 140,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 105,
+          z: 84,
+          d: 30
+        },
+        {
+          y: 155,
+          z: 84,
+          d: 30
+        }
+      ],
+      yr: [85, 175],
+      zr: 64,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 207.5],
+        z: [14, 104]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 84
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 257,
+        z0: 120,
+        z1: 140
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-260x90',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 26, ширина 260, высота 90, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-260x90.kmb',
+    bbox: [0, 0, 0, 1000, 260, 90],
+    tris: 1244,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 260,
+      h: 90,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 105,
+          z: 34,
+          d: 30
+        },
+        {
+          y: 155,
+          z: 34,
+          d: 30
+        }
+      ],
+      yr: [85, 175],
+      zr: 14,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 207.5],
+        z: [14, 54]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 34
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 257,
+        z0: 70,
+        z1: 90
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-290x110',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 29, ширина 290, высота 110, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-290x110.kmb',
+    bbox: [0, 0, 0, 1000, 290, 110],
+    tris: 1244,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 290,
+      h: 110,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 120,
+          z: 54,
+          d: 30
+        },
+        {
+          y: 170,
+          z: 54,
+          d: 30
+        }
+      ],
+      yr: [100, 190],
+      zr: 34,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 237.5],
+        z: [14, 74]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 54
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 287,
+        z0: 90,
+        z1: 110
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-290x140',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 29, ширина 290, высота 140, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-290x140.kmb',
+    bbox: [0, 0, 0, 1000, 290, 140],
+    tris: 1244,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 290,
+      h: 140,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 120,
+          z: 84,
+          d: 30
+        },
+        {
+          y: 170,
+          z: 84,
+          d: 30
+        }
+      ],
+      yr: [100, 190],
+      zr: 64,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 237.5],
+        z: [14, 104]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 84
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 287,
+        z0: 120,
+        z1: 140
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-340x110',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 34, ширина 340, высота 110, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-340x110.kmb',
+    bbox: [0, 0, 0, 1000, 340, 110],
+    tris: 1244,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 340,
+      h: 110,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 110,
+          z: 54,
+          d: 30
+        },
+        {
+          y: 230,
+          z: 54,
+          d: 30
+        }
+      ],
+      yr: [90, 250],
+      zr: 34,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 287.5],
+        z: [14, 74]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 54
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 337,
+        z0: 90,
+        z1: 110
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-420x110',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 42, ширина 420, высота 110, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-420x110.kmb',
+    bbox: [0, 0, 0, 1000, 420, 110],
+    tris: 1244,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 420,
+      h: 110,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 135,
+          z: 54,
+          d: 30
+        },
+        {
+          y: 285,
+          z: 54,
+          d: 30
+        }
+      ],
+      yr: [115, 305],
+      zr: 34,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 367.5],
+        z: [14, 74]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 54
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 417,
+        z0: 90,
+        z1: 110
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-420x140',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 42, ширина 420, высота 140, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-420x140.kmb',
+    bbox: [0, 0, 0, 1000, 420, 140],
+    tris: 1244,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 420,
+      h: 140,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 185,
+          z: 84,
+          d: 30
+        },
+        {
+          y: 235,
+          z: 84,
+          d: 30
+        }
+      ],
+      yr: [165, 255],
+      zr: 64,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 367.5],
+        z: [14, 104]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 84
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 417,
+        z0: 120,
+        z1: 140
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
+    id: 'aquilo-fmk-420x90',
+    section: 'heating',
+    type: 'conv',
+    brand: 'Aquilo',
+    series: 'FMK',
+    art: 'уточнить',
+    name: 'Внутрипольный конвектор Aquilo FMK 42, ширина 420, высота 90, длина 1000 мм',
+    def: false,
+    file: 'aquilo-fmk-420x90.kmb',
+    bbox: [0, 0, 0, 1000, 420, 90],
+    tris: 1244,
+    parts: ['bar', 'body'],
+    meta: {
+      w: 420,
+      h: 90,
+      len: 1000,
+      cut: 455,
+      free: [75, 835],
+      holes: [
+        {
+          y: 135,
+          z: 34,
+          d: 30
+        },
+        {
+          y: 285,
+          z: 34,
+          d: 30
+        }
+      ],
+      yr: [115, 305],
+      zr: 14,
+      exch: {
+        x: [75, 835],
+        y: [52.5, 367.5],
+        z: [14, 54]
+      },
+      stub: {
+        x: [835, 885],
+        d: 24,
+        z: 34
+      },
+      bar: {
+        x0: 5,
+        w: 5,
+        pitch: 20,
+        n: 50,
+        rm: 10,
+        y0: 3,
+        y1: 417,
+        z0: 70,
+        z1: 90
+      },
+      thread: 'G½″ внутренняя (каталог Purmo Aquilo, 09.2017)'
+    },
+    ports: []
+  },
+  {
     id: 'arm-air-12',
     section: 'plumbing',
     type: 'mfarm',

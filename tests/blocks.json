@@ -1697,5 +1697,14 @@
     "plumbing",
     "catalog",
     "view3d"
+  ],
+  "1004-conv-model.test.js": [
+    "heating",
+    "catalog"
+  ],
+  "1005-conv-model-browser.test.js": [
+    "heating",
+    "catalog",
+    "view3d"
   ]
 }

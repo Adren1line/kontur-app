@@ -30,7 +30,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/heating/index.js` (9 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (9 из 18) используются только внутри блока.
+Точка входа блока — `src/blocks/heating/index.js` (9 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (12 из 21) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -53,7 +53,7 @@
 | geometry | 0 | 1 / 13 | ок |
 | kernel | 0 | 1 / 2 | ок |
 | model | 1 | 1 / 14 | ок |
-| catalog | 2 | 1 / 4 | ок |
+| catalog | 2 | 2 / 8 | ок |
 | commands | 2 | 1 / 2 | ок |
 | routing | 2 | 1 / 4 | ок |
 | uikit | 2 | 1 / 5 | ок |
@@ -85,10 +85,11 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/heating/heating.js` | 1506 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
+| `src/blocks/heating/conv-model.js` | 112 | The in-floor convector from the models of the library (Aquilo FMK, `heating/conv`, tools/gen-aquilo-fmk.js): the model of the nearest size is stretched to the… |
+| `src/blocks/heating/heating.js` | 1507 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
 | `src/blocks/heating/rad-hookup.js` | 286 | Hook-up fittings of a radiator from the models of TECE (section «heating», type «radconn» of the model library): the schemes of the connection (side valves, bo… |
 
-Итого: 2 модулей, 1792 строк.
+Итого: 3 модулей, 1905 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -15,6 +15,7 @@
     "catalog"
   ],
   "files": [
+    "src/blocks/heating/conv-model.js",
     "src/blocks/heating/heating.js",
     "src/blocks/heating/rad-hookup.js"
   ],
