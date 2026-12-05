@@ -140,8 +140,8 @@
     // the insert by the catalogue: arm a part, click the work plane (one part more, one undo step)
     const n0 = (await cnt()).p;
     await pg.locator('#mfcat [data-mfcat="Краны и вентили"]').click();
-    if (!(await pg.locator('#mfcat [data-mfk="ball"]').first().isVisible())) await pg.locator('#mfcat [data-mfcat="Краны и вентили"]').click();
-    await pg.locator('#mfcat [data-mfk="ball"]').first().click();
+    if (!(await pg.locator('#mfcat [data-mfk="check"]').first().isVisible())) await pg.locator('#mfcat [data-mfcat="Краны и вентили"]').click();
+    await pg.locator('#mfcat [data-mfk="check"]').first().click();
     const bb2 = await pg.locator('#mf3cv').boundingBox();
     await pg.mouse.move(bb2.x + bb2.width * 0.2, bb2.y + bb2.height * 0.7);
     await pg.mouse.move(bb2.x + bb2.width * 0.2 + 2, bb2.y + bb2.height * 0.7 + 2);

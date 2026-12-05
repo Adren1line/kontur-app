@@ -97,12 +97,39 @@ add({
 
 /* ---------- filters ---------- */
 const FLASK = (id, src, name, label, extra) =>
-  add({ id: 'mffil-' + id, type: 'mffil', src, rec: 'inline', kind: 'flask', axes: [0, 1], series: 'Фильтры-колбы', name, label, card: 'Фильтр-колба', ...extra });
-FLASK('flask-blue-12', SP(TOP + '013', 1), 'Фильтр-колба для воды ½″, синяя (Ø131×313)', 'Колба синяя ½″', { var: 'синяя ½″' });
-FLASK('flask-black-12', SP(TOP + '013', 2), 'Фильтр-колба для воды ½″, чёрная (Ø131×313)', 'Колба чёрная ½″', { var: 'чёрная ½″' });
-FLASK('flask-blue-34', 'sel/' + TOP + '018', 'Фильтр-колба для воды ¾″, синяя (Ø133×319)', 'Колба синяя ¾″', { var: 'синяя ¾″' });
-FLASK('flask-big-1', 'sel/' + SPN + '035', 'Фильтр-колба большая 1″, синяя, с настенным кронштейном (184×196×679)', 'Колба большая 1″', { var: 'большая 1″' });
-FLASK('flask-white-12', 'sel/' + TOP + '023', 'Фильтр-колба белая ½″ (200×200×582)', 'Колба белая ½″', { var: 'белая ½″', axes: [1] });
+  add({
+    id: 'mffil-' + id,
+    type: 'mffil',
+    src,
+    rec: 'inline',
+    kind: 'flask',
+    axes: [0, 1],
+    series: 'Фильтры-колбы',
+    name,
+    label,
+    card: 'Фильтр-колба',
+    ...extra
+  });
+FLASK('flask-blue-12', SP(TOP + '013', 1), 'Фильтр-колба для воды ½″, синяя (Ø131×313)', 'Колба синяя ½″', {
+  var: 'синяя ½″'
+});
+FLASK('flask-black-12', SP(TOP + '013', 2), 'Фильтр-колба для воды ½″, чёрная (Ø131×313)', 'Колба чёрная ½″', {
+  var: 'чёрная ½″'
+});
+FLASK('flask-blue-34', 'sel/' + TOP + '018', 'Фильтр-колба для воды ¾″, синяя (Ø133×319)', 'Колба синяя ¾″', {
+  var: 'синяя ¾″'
+});
+FLASK(
+  'flask-big-1',
+  'sel/' + SPN + '035',
+  'Фильтр-колба большая 1″, синяя, с настенным кронштейном (184×196×679)',
+  'Колба большая 1″',
+  { var: 'большая 1″' }
+);
+FLASK('flask-white-12', 'sel/' + TOP + '023', 'Фильтр-колба белая ½″ (200×200×582)', 'Колба белая ½″', {
+  var: 'белая ½″',
+  axes: [1]
+});
 FLASK('geyser-bb20', 'sel/Фильтр_Гейзер_BB20', 'Фильтр магистральный Гейзер BB20, 1″ (184×187×611)', 'Гейзер BB20 1″', {
   brand: 'Гейзер',
   series: 'Гейзер',
@@ -115,36 +142,156 @@ FLASK('geyser-bb20', 'sel/Фильтр_Гейзер_BB20', 'Фильтр маг�
 
 /* ---------- tanks (the port is the opening of the connection nipple: measured) ---------- */
 const TANK = (id, src, name, label, extra) =>
-  add({ id: 'mftnk-' + id, type: 'mftnk', src, rec: 'stand', kind: 'tank', ax: 2, series: 'Расширительные баки', name, label, card: 'Бак расширительный', ...extra });
-TANK('red-18', 'sel/' + SPN + '025', 'Бак расширительный красный Ø280×402, соединение ¾″ нар. на фланце сверху', 'Бак красный Ø280×402', { side: 'hi', var: 'красный Ø280×402' });
-TANK('white-18', 'sel/' + SPN + '022', 'Бак расширительный белый Ø280×402, соединение ¾″ нар. на фланце сверху', 'Бак белый Ø280×402', { side: 'hi', var: 'белый Ø280×402' });
-TANK('red-24', 'sel/' + SPN + '028', 'Бак расширительный красный Ø280×503, соединение ¾″ нар. на фланце сверху', 'Бак красный Ø280×503', { side: 'hi', var: 'красный Ø280×503' });
-TANK('red-35', 'sel/' + SPN + '029', 'Бак расширительный красный Ø365×452, соединение ¾″ нар. на фланце сверху', 'Бак красный Ø365×452', { side: 'hi', var: 'красный Ø365×452' });
-TANK('red-8', 'sel/' + TOP + '014', 'Бак расширительный красный Ø204×297, штуцер снизу', 'Бак красный Ø204×297', { side: 'lo', thr: ['1/2″'], var: 'красный Ø204×297', meta: { thrBy: 'наружный диаметр штуцера 19 мм' } });
-TANK('grey-8', 'sel/' + TOP + '024', 'Бак расширительный серый Ø241×318, штуцер сверху', 'Бак серый Ø241×318', { side: 'hi', thr: ['1/2″'], var: 'серый Ø241×318', meta: { thrBy: 'наружный диаметр штуцера 19 мм' } });
+  add({
+    id: 'mftnk-' + id,
+    type: 'mftnk',
+    src,
+    rec: 'stand',
+    kind: 'tank',
+    ax: 2,
+    series: 'Расширительные баки',
+    name,
+    label,
+    card: 'Бак расширительный',
+    ...extra
+  });
+TANK(
+  'red-18',
+  'sel/' + SPN + '025',
+  'Бак расширительный красный Ø280×402, соединение ¾″ нар. на фланце сверху',
+  'Бак красный Ø280×402',
+  { side: 'hi', var: 'красный Ø280×402' }
+);
+TANK(
+  'white-18',
+  'sel/' + SPN + '022',
+  'Бак расширительный белый Ø280×402, соединение ¾″ нар. на фланце сверху',
+  'Бак белый Ø280×402',
+  { side: 'hi', var: 'белый Ø280×402' }
+);
+TANK(
+  'red-24',
+  'sel/' + SPN + '028',
+  'Бак расширительный красный Ø280×503, соединение ¾″ нар. на фланце сверху',
+  'Бак красный Ø280×503',
+  { side: 'hi', var: 'красный Ø280×503' }
+);
+TANK(
+  'red-35',
+  'sel/' + SPN + '029',
+  'Бак расширительный красный Ø365×452, соединение ¾″ нар. на фланце сверху',
+  'Бак красный Ø365×452',
+  { side: 'hi', var: 'красный Ø365×452' }
+);
+TANK('red-8', 'sel/' + TOP + '014', 'Бак расширительный красный Ø204×297, штуцер снизу', 'Бак красный Ø204×297', {
+  side: 'lo',
+  thr: ['1/2″'],
+  var: 'красный Ø204×297',
+  meta: { thrBy: 'наружный диаметр штуцера 19 мм' }
+});
+TANK('grey-8', 'sel/' + TOP + '024', 'Бак расширительный серый Ø241×318, штуцер сверху', 'Бак серый Ø241×318', {
+  side: 'hi',
+  thr: ['1/2″'],
+  var: 'серый Ø241×318',
+  meta: { thrBy: 'наружный диаметр штуцера 19 мм' }
+});
 
 /* ---------- pumps (the flow is along the axis of the file with the two largest rings) ---------- */
 const PUMP = (id, src, name, label, extra) =>
-  add({ id: 'mfpmp-' + id, type: 'mfpmp', src, rec: 'inline', kind: 'pump', axes: [0], series: 'Насосы', name, label, card: 'Насос циркуляционный', ...extra });
-PUMP('green-34', 'sel/' + TOP + '002', 'Насос циркуляционный с накидными гайками, зелёный', 'Насос зелёный', { var: 'зелёный' });
-PUMP('blue-1', 'sel/' + TOP + '015', 'Насос циркуляционный 1″, сине-жёлтый', 'Насос сине-жёлтый 1″', { var: 'сине-жёлтый' });
-PUMP('red-union', 'sel/' + TOP + '016', 'Насос циркуляционный с накидными гайками, красный', 'Насос красный с гайками', { var: 'красный с гайками' });
-PUMP('red-34', 'sel/' + TOP + '020', 'Насос циркуляционный ¾″, красный (226×138×217)', 'Насос красный ¾″', { var: 'красный ¾″' });
-PUMP('red-vert', 'sel/' + TOP + '025', 'Насос циркуляционный фланцевый, красный, вертикальный двигатель', 'Насос фланцевый красный', { var: 'фланцевый красный' });
+  add({
+    id: 'mfpmp-' + id,
+    type: 'mfpmp',
+    src,
+    rec: 'inline',
+    kind: 'pump',
+    axes: [0],
+    series: 'Насосы',
+    name,
+    label,
+    card: 'Насос циркуляционный',
+    ...extra
+  });
+PUMP('green-34', 'sel/' + TOP + '002', 'Насос циркуляционный с накидными гайками, зелёный', 'Насос зелёный', {
+  var: 'зелёный'
+});
+PUMP('blue-1', 'sel/' + TOP + '015', 'Насос циркуляционный 1″, сине-жёлтый', 'Насос сине-жёлтый 1″', {
+  var: 'сине-жёлтый'
+});
+PUMP(
+  'red-union',
+  'sel/' + TOP + '016',
+  'Насос циркуляционный с накидными гайками, красный',
+  'Насос красный с гайками',
+  { var: 'красный с гайками' }
+);
+PUMP('red-34', 'sel/' + TOP + '020', 'Насос циркуляционный ¾″, красный (226×138×217)', 'Насос красный ¾″', {
+  var: 'красный ¾″'
+});
+PUMP(
+  'red-vert',
+  'sel/' + TOP + '025',
+  'Насос циркуляционный фланцевый, красный, вертикальный двигатель',
+  'Насос фланцевый красный',
+  { var: 'фланцевый красный' }
+);
 
 /* ---------- valves ---------- */
 /** The length from thread to thread of a measured two-port part, mm. */
 const mm = m => Math.round(m.hi.pos - m.lo.pos);
 const VAL = (id, src, kind, name, label, card, extra) =>
-  add({ id: 'mfvlv-' + id, type: 'mfvlv', src, rec: 'inline', kind, axes: [0], series: 'Краны и вентили', name, label, card, ...extra });
+  add({
+    id: 'mfvlv-' + id,
+    type: 'mfvlv',
+    src,
+    rec: 'inline',
+    kind,
+    axes: [0],
+    series: 'Краны и вентили',
+    name,
+    label,
+    card,
+    ...extra
+  });
 const LEV = 'Кран шаровой с рычагом';
 const BUT = 'Кран шаровой с «бабочкой»';
 const GG = m => `${GEN[m.lo.g]}/${GEN[m.hi.g]}`;
 // the thread and the gender of the ends are read from the rings of the file, the length is from thread to thread (the lever / handle is not counted)
-VAL('lever-34-nf', SP(SPN + '006', 8), 'ball', m => `Кран шаровой ¾″ ${GG(m)} с рычагом, длина ${mm(m)} мм`, m => `Кран ¾″ с рычагом ${GG(m)}`, LEV, { var: m => `¾″ ${GG(m)}` });
-VAL('lever-34-ff', SP(SPN + '006', 11), 'ball', m => `Кран шаровой ¾″ вн./вн. с рычагом, длина ${mm(m)} мм`, 'Кран ¾″ с рычагом вн./вн.', LEV, { var: '¾″ вн./вн.', thr: ['3/4″', '3/4″'], g: ['F', 'F'] });
-VAL('lever-12-nf', SP(SPN + '006', 12), 'ball', m => `Кран шаровой ½″ нар./вн. с рычагом, длина ${mm(m)} мм`, 'Кран ½″ с рычагом нар./вн.', LEV, { var: '½″ нар./вн.' });
-VAL('lever-12-ff', SP(SPN + '006', 15), 'ball', m => `Кран шаровой ½″ вн./вн. с рычагом, длина ${mm(m)} мм`, 'Кран ½″ с рычагом вн./вн.', LEV, { var: '½″ вн./вн.' });
+VAL(
+  'lever-34-nf',
+  SP(SPN + '006', 8),
+  'ball',
+  m => `Кран шаровой ¾″ ${GG(m)} с рычагом, длина ${mm(m)} мм`,
+  m => `Кран ¾″ с рычагом ${GG(m)}`,
+  LEV,
+  { var: m => `¾″ ${GG(m)}` }
+);
+VAL(
+  'lever-34-ff',
+  SP(SPN + '006', 11),
+  'ball',
+  m => `Кран шаровой ¾″ вн./вн. с рычагом, длина ${mm(m)} мм`,
+  'Кран ¾″ с рычагом вн./вн.',
+  LEV,
+  { var: '¾″ вн./вн.', thr: ['3/4″', '3/4″'], g: ['F', 'F'] }
+);
+VAL(
+  'lever-12-nf',
+  SP(SPN + '006', 12),
+  'ball',
+  m => `Кран шаровой ½″ нар./вн. с рычагом, длина ${mm(m)} мм`,
+  'Кран ½″ с рычагом нар./вн.',
+  LEV,
+  { var: '½″ нар./вн.' }
+);
+VAL(
+  'lever-12-ff',
+  SP(SPN + '006', 15),
+  'ball',
+  m => `Кран шаровой ½″ вн./вн. с рычагом, длина ${mm(m)} мм`,
+  'Кран ½″ с рычагом вн./вн.',
+  LEV,
+  { var: '½″ вн./вн.' }
+);
 for (const [nn, t, tt] of [
   [24, '1″', '1'],
   [38, '1″', '1s'],
@@ -153,17 +300,41 @@ for (const [nn, t, tt] of [
   [34, '1/2″', '12'],
   [46, '1/2″', '12s']
 ])
-  VAL('butterfly-' + tt, SP(SPN + '006', nn), 'ball', m => `Кран шаровой ${FR[t]} вн./нар. с «бабочкой», длина ${mm(m)} мм`, m => `Кран ${FR[t]} «бабочка» ${mm(m)} мм`, BUT, {
-    var: m => `${FR[t]} · ${mm(m)} мм`,
-    thr: [t, t],
-    g: ['F', 'M']
-  });
+  VAL(
+    'butterfly-' + tt,
+    SP(SPN + '006', nn),
+    'ball',
+    m => `Кран шаровой ${FR[t]} вн./нар. с «бабочкой», длина ${mm(m)} мм`,
+    m => `Кран ${FR[t]} «бабочка» ${mm(m)} мм`,
+    BUT,
+    {
+      var: m => `${FR[t]} · ${mm(m)} мм`,
+      thr: [t, t],
+      g: ['F', 'M']
+    }
+  );
 for (const [nn, id, col, nm2] of [
   [9, 'el-green', 'зелёный', ''],
   [10, 'el-blue', 'синий', '']
 ])
-  VAL(id, SP(SPN + '006', nn), 'evalve', m => `Кран шаровой ${FR[m.lo.thr]} с электроприводом (${col} привод), длина ${mm(m)} мм`, m => `Кран ${FR[m.lo.thr]} с электроприводом (${col})`, 'Кран шаровой с электроприводом', { var: m => `${FR[m.lo.thr]} ${col}` });
-VAL('rad-straight', SP(SPN + '006', 16), 'rad', m => `Вентиль радиаторный прямой ¾″ с термостатической головкой, длина ${mm(m)} мм`, 'Вентиль радиатора прямой ¾″', 'Вентиль радиаторный с термоголовкой', { var: 'прямой ¾″' });
+  VAL(
+    id,
+    SP(SPN + '006', nn),
+    'evalve',
+    m => `Кран шаровой ${FR[m.lo.thr]} с электроприводом (${col} привод), длина ${mm(m)} мм`,
+    m => `Кран ${FR[m.lo.thr]} с электроприводом (${col})`,
+    'Кран шаровой с электроприводом',
+    { var: m => `${FR[m.lo.thr]} ${col}` }
+  );
+VAL(
+  'rad-straight',
+  SP(SPN + '006', 16),
+  'rad',
+  m => `Вентиль радиаторный прямой ¾″ с термостатической головкой, длина ${mm(m)} мм`,
+  'Вентиль радиатора прямой ¾″',
+  'Вентиль радиаторный с термоголовкой',
+  { var: 'прямой ¾″' }
+);
 add({
   id: 'mfvlv-rad-angle',
   type: 'mfvlv',
@@ -245,12 +416,59 @@ add({
 });
 
 /* ---------- threaded fittings (sheets 100–220: СН 006 ~17…~137; the thread and the gender of an end are read from its ring, the extensions are told by the width of the body) ---------- */
-const FIT = (id, nn, e) => add({ id: 'mffit-' + id, type: 'mffit', src: SP(SPN + '006', nn), kind: 'fit', series: 'Резьбовые фитинги', ...e });
+const FIT = (id, nn, e) =>
+  add({ id: 'mffit-' + id, type: 'mffit', src: SP(SPN + '006', nn), kind: 'fit', series: 'Резьбовые фитинги', ...e });
 const EXT = [
   // [thread, body width, [sheet part ~NN, gender of the ends] …] — the length is measured from thread to thread
-  ['1/2″', [[22, 'FM'], [33, 'FM'], [41, 'FM'], [54, 'FM'], [66, 'FM'], [89, 'FM'], [108, 'FM'], [117, 'FM'], [127, 'FM'], [132, 'FM'], [131, 'FM'], [42, 'MM'], [53, 'MM'], [65, 'MM']]],
-  ['3/4″', [[20, 'FM'], [32, 'FM'], [39, 'FM'], [51, 'FM'], [63, 'FM'], [81, 'FM'], [98, 'FM'], [116, 'FM'], [123, 'FM'], [124, 'FM']]],
-  ['1″', [[19, 'FM'], [31, 'FM'], [37, 'FM'], [49, 'FM'], [61, 'FM'], [74, 'FM'], [97, 'FM'], [107, 'FM'], [110, 'FM'], [109, 'FM']]]
+  [
+    '1/2″',
+    [
+      [22, 'FM'],
+      [33, 'FM'],
+      [41, 'FM'],
+      [54, 'FM'],
+      [66, 'FM'],
+      [89, 'FM'],
+      [108, 'FM'],
+      [117, 'FM'],
+      [127, 'FM'],
+      [132, 'FM'],
+      [131, 'FM'],
+      [42, 'MM'],
+      [53, 'MM'],
+      [65, 'MM']
+    ]
+  ],
+  [
+    '3/4″',
+    [
+      [20, 'FM'],
+      [32, 'FM'],
+      [39, 'FM'],
+      [51, 'FM'],
+      [63, 'FM'],
+      [81, 'FM'],
+      [98, 'FM'],
+      [116, 'FM'],
+      [123, 'FM'],
+      [124, 'FM']
+    ]
+  ],
+  [
+    '1″',
+    [
+      [19, 'FM'],
+      [31, 'FM'],
+      [37, 'FM'],
+      [49, 'FM'],
+      [61, 'FM'],
+      [74, 'FM'],
+      [97, 'FM'],
+      [107, 'FM'],
+      [110, 'FM'],
+      [109, 'FM']
+    ]
+  ]
 ];
 for (const [t, list] of EXT)
   for (const [nn, gg] of list) {
@@ -276,7 +494,11 @@ for (const [id, nn, t, tn] of [
 ])
   FIT(id, nn, {
     rec: 'two',
-    pp: [[0, 'lo'], [0, 'hi'], [2, 'hi']],
+    pp: [
+      [0, 'lo'],
+      [0, 'hi'],
+      [2, 'hi']
+    ],
     pn: ['Порт A (проход)', 'Порт B (проход)', 'Порт C (ответвление)'],
     thr: t,
     g: ['F', 'F', 'F'],
@@ -293,7 +515,12 @@ for (const [id, nn, t, tn] of [
 ])
   FIT(id, nn, {
     rec: 'two',
-    pp: [[0, 'lo'], [0, 'hi'], [2, 'lo'], [2, 'hi']],
+    pp: [
+      [0, 'lo'],
+      [0, 'hi'],
+      [2, 'lo'],
+      [2, 'hi']
+    ],
     pn: ['Порт A', 'Порт B', 'Порт C', 'Порт D'],
     thr: [t, t, t, t],
     g: ['F', 'F', 'F', 'F'],
@@ -335,6 +562,200 @@ for (const [nn, tag] of [
     var: tag.replace('Переход ', '')
   });
 
+/* ---------- mj1: the models replace the generated parts of the node (meta.as — the old kind of the part that the model draws; docs/MODELS.md, «Модель вместо генерации») ---------- */
+// safety valves (the inlet at the bottom, the outlet at the side; both are ½″ female)
+for (const [nn, id, hh] of [
+  [35, '118', 'высота 83 мм'],
+  [45, '128', 'высота 70 мм']
+])
+  add({
+    id: 'mfrdc-safety-' + id,
+    type: 'mfrdc',
+    src: SP(SPN + '006', nn),
+    rec: 'two',
+    kind: 'safety',
+    endLen: true,
+    pp: [
+      [2, 'lo'],
+      [0, 'hi']
+    ],
+    pn: ['Вход (снизу)', 'Выход (сбоку)'],
+    thr: ['1/2″', '1/2″'],
+    series: 'Клапаны предохранительные',
+    name: m => `Клапан предохранительный ½″ ${GEN[m.pp[0].g]}/${GEN[m.pp[1].g]}, красный колпак, ${hh}`,
+    label: `Клапан предохранительный ½″ (${hh.replace('высота ', '')})`,
+    card: 'Клапан предохранительный',
+    var: `½″ · ${hh.replace('высота ', '')}`
+  });
+// 90° elbows with female threads (the arm is read from the file)
+for (const [nn, t, tn, ti] of [
+  [78, '1/2″', '½″', '12'],
+  [60, '3/4″', '¾″', '34'],
+  [40, '1″', '1″', '1']
+])
+  add({
+    id: 'mffit-elbow-' + ti,
+    type: 'mffit',
+    src: SP(SPN + '006', nn),
+    rec: 'two',
+    kind: 'elbow',
+    arm: true,
+    pp: [
+      [0, 'hi'],
+      [2, 'hi']
+    ],
+    pn: ['Порт A', 'Порт B'],
+    thr: [t, t],
+    g: ['F', 'F'],
+    series: 'Резьбовые фитинги',
+    name: `Угольник 90° ${tn} вн./вн., латунь`,
+    label: `Угольник 90° ${tn}`,
+    card: 'Угольник 90° резьбовой',
+    var: tn
+  });
+add({
+  id: 'mfvlv-balance-12',
+  type: 'mfvlv',
+  src: SP(TOP + '001', 8),
+  rec: 'inline',
+  axes: [0],
+  kind: 'balance',
+  series: 'Краны и вентили',
+  name: m => `Клапан запорно-балансировочный ½″ вн./вн., красный маховик, длина ${mm(m)} мм`,
+  label: 'Клапан балансировочный ½″',
+  card: 'Клапан балансировочный',
+  var: '½″ вн./вн.',
+  thr: ['1/2″', '1/2″'],
+  g: ['F', 'F'],
+  meta: { top: [0, 0, 1] }
+});
+add({
+  id: 'mfpmp-mix3-34',
+  type: 'mfpmp',
+  src: SP(SPN + '006', 14),
+  rec: 'two',
+  kind: 'mix3',
+  pp: [
+    [0, 'lo'],
+    [0, 'hi'],
+    [2, 'lo']
+  ],
+  pn: ['Порт A', 'Порт B', 'Порт C (снизу)'],
+  thr: ['3/4″', '3/4″', '3/4″'],
+  g: ['M', 'M', 'M'],
+  series: 'Смесительные узлы',
+  name: 'Клапан трёхходовой смесительный ¾″, ручка сверху, накидные гайки на проходе',
+  label: 'Клапан трёхходовой ¾″',
+  card: 'Клапан трёхходовой смесительный',
+  var: '¾″'
+});
+add({
+  id: 'mfvlv-drain-12',
+  type: 'mfvlv',
+  src: SP(SPN + '006', 50),
+  rec: 'stand',
+  kind: 'drain',
+  ax: 2,
+  side: 'lo',
+  series: 'Краны и вентили',
+  name: 'Кран дренажный ½″ нар., штуцер под шланг, чёрная ручка',
+  label: 'Кран дренажный ½″',
+  card: 'Кран дренажный',
+  var: '½″ нар.'
+});
+add({
+  id: 'mfrdc-thermo-12',
+  type: 'mfrdc',
+  src: SP(SPN + '006', 28),
+  rec: 'stand',
+  kind: 'thermo',
+  ax: 2,
+  side: 'lo',
+  pick: 1,
+  series: 'Манометры и термометры',
+  name: 'Термометр биметаллический Ø100 мм, погружной щуп, штуцер ½″ нар.',
+  label: 'Термометр Ø100',
+  card: 'Термометр',
+  var: 'Ø100 · ½″'
+});
+add({
+  id: 'mfvlv-union-12',
+  type: 'mfvlv',
+  src: SP(TOP + '001', 4),
+  rec: 'inline',
+  axes: [2],
+  kind: 'ballam',
+  thr: ['1/2″', '1/2″'],
+  g: ['F', 'M'],
+  series: 'Краны и вентили',
+  name: m => `Кран шаровой ½″ с американкой, красная ручка, длина ${mm(m)} мм`,
+  label: 'Кран с американкой ½″',
+  card: 'Кран шаровой с американкой',
+  var: '½″'
+});
+// PPR pipe pieces (the part «Отрезок»): the model is stretched along the pipe
+for (const [id, src, col] of [
+  ['cold', SP(TOP + '003', 3), 'синяя (холодная вода)'],
+  ['hot', SP(TOP + '005', 3), 'красная (горячая вода)']
+])
+  add({
+    id: 'mffit-pipe-' + id,
+    type: 'mffit',
+    src,
+    rec: 'inline',
+    axes: [0],
+    kind: 'pipe',
+    thr: [null, null],
+    g: ['?', '?'],
+    dia: 20,
+    series: 'Трубы PPR',
+    name: m => `Отрезок трубы PPR Ø20, ${col}, длина ${mm(m)} мм`,
+    label: `Отрезок трубы PPR Ø20 ${id === 'cold' ? 'синий' : 'красный'}`,
+    card: 'Отрезок трубы PPR',
+    var: id === 'cold' ? 'синий' : 'красный'
+  });
+// the old kinds that the existing models draw (the choice by the thread of the line: the first record of the thread wins)
+const AS = {
+  'mfvlv-lever-12-nf': 'ball',
+  'mfvlv-lever-34-nf': 'ball',
+  'mfvlv-butterfly-12s': 'ballbf',
+  'mfvlv-butterfly-34s': 'ballbf',
+  'mfvlv-butterfly-1s': 'ballbf',
+  'mfvlv-butterfly-12': 'flag',
+  'mfvlv-butterfly-34': 'flag',
+  'mfvlv-butterfly-1': 'flag',
+  'mfvlv-rad-straight': 'tvalve',
+  'mfrdc-reducer-34': 'reducer',
+  'mfpmp-mix-1': 'tmix',
+  'mffit-union-12': 'american',
+  'mffit-union-34': 'american',
+  'mffit-union-1': 'american',
+  'mffit-tee-12': 'tee',
+  'mffit-tee-34': 'tee',
+  'mfvlv-balance-12': 'balance',
+  'mfpmp-mix3-34': 'mix3',
+  'mfvlv-drain-12': 'drain',
+  'mfrdc-thermo-12': 'thermo',
+  'mfvlv-union-12': 'ballam',
+  'mffit-pipe-cold': 'pipe',
+  'mfrdc-safety-118': 'safety',
+  'mffit-elbow-12': 'elbow',
+  'mffit-elbow-34': 'elbow',
+  'mffit-elbow-1': 'elbow'
+};
+const VOL = {
+  'mftnk-red-8': 8,
+  'mftnk-grey-8': 8,
+  'mftnk-red-18': 18,
+  'mftnk-white-18': 18,
+  'mftnk-red-24': 24,
+  'mftnk-red-35': 35
+};
+for (const e of TABLE) {
+  if (AS[e.id]) e.meta = { ...(e.meta || {}), as: AS[e.id] };
+  if (VOL[e.id]) e.meta = { ...(e.meta || {}), vol: VOL[e.id] };
+}
+
 /* ---------- measuring (--measure) ---------- */
 function measureEntry(e, inbox) {
   const M = require('./mfx-measure.js');
@@ -346,7 +767,9 @@ function measureEntry(e, inbox) {
     // bar ends: the rings of the 1″ mouth (r 15.5 / 19) across x; the outlets: the rings of the euro-cone end (r 8.5 / 13.7) across z
     const px = M.rings(V, 0).filter(p => p.n >= 100 && near(p.rin, 15.5, 0.3) && near(p.rout, 19, 0.3));
     const pz = M.rings(V, 2).filter(p => p.n >= 100 && near(p.rin, 8.5, 0.3) && near(p.rout, 13.67, 0.3));
-    const bars = [...new Set(px.map(p => p.c.join(',')))].map(k => k.split(',').map(Number)).sort((a, b) => a[1] - b[1]);
+    const bars = [...new Set(px.map(p => p.c.join(',')))]
+      .map(k => k.split(',').map(Number))
+      .sort((a, b) => a[1] - b[1]);
     if (bars.length !== 2) throw new Error(e.id + ': bars found ' + bars.length);
     out.x0 = Math.min(...px.map(p => p.pos));
     out.x1 = Math.max(...px.map(p => p.pos));
@@ -358,7 +781,8 @@ function measureEntry(e, inbox) {
         .sort((a, b) => a - b);
       return { y, z, zo, xs };
     });
-    if (out.bars[0].xs.length !== e.n || out.bars[1].xs.length !== e.n) throw new Error(e.id + ': outlets ' + out.bars.map(b => b.xs.length));
+    if (out.bars[0].xs.length !== e.n || out.bars[1].xs.length !== e.n)
+      throw new Error(e.id + ': outlets ' + out.bars.map(b => b.xs.length));
   }
   if (e.rec === 'inline') {
     // the openings along the axis of the flow: given (e.ax) or the axis of the longest pair of rings among e.axes
@@ -385,7 +809,7 @@ function measureEntry(e, inbox) {
   if (e.rec === 'stand') {
     // a one-port part: the ring of the opening at the low or the high end of the axis e.ax
     const R = M.rings(V, e.ax).filter(r => r.rin > (e.minr || 2.5));
-    const r = e.side === 'hi' ? R[R.length - 1] : R[0];
+    const r = e.pick != null ? R[e.pick] : e.side === 'hi' ? R[R.length - 1] : R[0];
     if (!r) throw new Error(e.id + ': no ring');
     out.ax = e.ax;
     out.ring = { ...r, ...M.endKind(r) };
@@ -409,9 +833,32 @@ function buildBlock(e, m) {
   const [low, up] = m.bars;
   const ports = [];
   const bar = (pre, sys, b, who) => {
-    ports.push({ id: pre + 'S', s: sys, d: 25, p: [m.x0, b.y, b.z], dir: [-1, 0, 0], n: `${who}: ввод 1″ (внутр. резьба)` });
-    ports.push({ id: pre + 'F', s: sys, d: 25, p: [m.x1, b.y, b.z], dir: [1, 0, 0], n: `${who}: торец 1″ (воздухоотводчик и спуск рядом)` });
-    b.xs.forEach((x, k) => ports.push({ id: pre + k, s: sys, d: 20, p: [x, b.y, b.zo], dir: [0, 0, -1], n: `${who}: выход ${k + 1}, ¾″ евроконус` }));
+    ports.push({
+      id: pre + 'S',
+      s: sys,
+      d: 25,
+      p: [m.x0, b.y, b.z],
+      dir: [-1, 0, 0],
+      n: `${who}: ввод 1″ (внутр. резьба)`
+    });
+    ports.push({
+      id: pre + 'F',
+      s: sys,
+      d: 25,
+      p: [m.x1, b.y, b.z],
+      dir: [1, 0, 0],
+      n: `${who}: торец 1″ (воздухоотводчик и спуск рядом)`
+    });
+    b.xs.forEach((x, k) =>
+      ports.push({
+        id: pre + k,
+        s: sys,
+        d: 20,
+        p: [x, b.y, b.zo],
+        dir: [0, 0, -1],
+        n: `${who}: выход ${k + 1}, ¾″ евроконус`
+      })
+    );
   };
   bar('s', 'ot', up, 'Подача');
   bar('r', 'otr', low, 'Обратка');
@@ -458,7 +905,7 @@ function buildInline(e, m) {
     B = kindOf(e, 1, m.hi);
   const a = P3(m.ax, m.lo.pos, m.lo.c),
     b = P3(m.ax, m.hi.pos, m.hi.c);
-  const dia = (k, r) => (k.thr ? PD[k.thr] : Math.round(2 * r.rin));
+  const dia = (k, r) => (k.thr ? PD[k.thr] : e.dia || Math.round(2 * r.rin));
   const tp = {};
   if (A.thr) tp.a = A.thr;
   if (B.thr) tp.b = B.thr;
@@ -467,8 +914,22 @@ function buildInline(e, m) {
     origin: a,
     meta: { kind: e.kind, len: r2(m.hi.pos - m.lo.pos), flow: 'xyz'[m.ax], tp, ...(e.meta || {}) },
     ports: [
-      { id: 'a', s: '', d: dia(A, m.lo), p: a, dir: dirOf(m.ax, -1), n: portName(e.pa || 'Вход', A.thr, A.g, dia(A, m.lo)) },
-      { id: 'b', s: '', d: dia(B, m.hi), p: b, dir: dirOf(m.ax, 1), n: portName(e.pb || 'Выход', B.thr, B.g, dia(B, m.hi)) }
+      {
+        id: 'a',
+        s: '',
+        d: dia(A, m.lo),
+        p: a,
+        dir: dirOf(m.ax, -1),
+        n: portName(e.pa || 'Вход', A.thr, A.g, dia(A, m.lo))
+      },
+      {
+        id: 'b',
+        s: '',
+        d: dia(B, m.hi),
+        p: b,
+        dir: dirOf(m.ax, 1),
+        n: portName(e.pb || 'Выход', B.thr, B.g, dia(B, m.hi))
+      }
     ]
   };
 }
@@ -490,7 +951,33 @@ function buildTwo(e, m) {
       n: portName((e.pn || ['Вход', 'Выход', 'Порт C'])[k], kd.thr, kd.g, d)
     });
   });
-  return { axes: ['x', 'y', 'z'], origin: ports[0].p, meta: { kind: e.kind, tp, ...(e.meta || {}) }, ports };
+  // the length a → b when both ports look out along one axis; the arm of the corner (the distance of the ports from the crossing of the axes) of an elbow / tee
+  const len =
+    ports.length > 1 &&
+    ports[0].dir[0] === -ports[1].dir[0] &&
+    ports[0].dir[1] === -ports[1].dir[1] &&
+    ports[0].dir[2] === -ports[1].dir[2]
+      ? r2(Math.hypot(...ports[1].p.map((v, i) => v - ports[0].p[i])))
+      : undefined;
+  // two ports on different axes: the arm of the corner (a → the crossing of the axes); the length of a part that ends the run: from the inlet to the far end of the body
+  const arm =
+    ports.length === 2 && !len
+      ? r2(Math.abs([0, 1, 2].reduce((t, i) => t + (ports[1].p[i] - ports[0].p[i]) * ports[0].dir[i], 0)))
+      : undefined;
+  const endLen = e.endLen ? r2(m.bb[1][m.pp[0].ax] - m.pp[0].pos) : undefined;
+  return {
+    axes: ['x', 'y', 'z'],
+    origin: ports[0].p,
+    meta: {
+      kind: e.kind,
+      ...(len ? { len } : {}),
+      ...(e.endLen ? { len: endLen } : {}),
+      ...(e.arm ? { arm } : {}),
+      tp,
+      ...(e.meta || {})
+    },
+    ports
+  };
 }
 /** One-port part standing on its opening: the port at the ring, looking out along the axis (low end −, high end +). */
 function buildStand(e, m) {
@@ -525,7 +1012,14 @@ function buildComb(e, m) {
   ];
   m.outs.forEach((o, k) => {
     tp['o' + k] = o.thr;
-    ports.push({ id: 'o' + k, s: '', d: PD[o.thr], p: [o.x, o.y, o.z], dir: [0, -1, 0], n: portName(`Выход ${k + 1}`, o.thr, o.g) });
+    ports.push({
+      id: 'o' + k,
+      s: '',
+      d: PD[o.thr],
+      p: [o.x, o.y, o.z],
+      dir: [0, -1, 0],
+      n: portName(`Выход ${k + 1}`, o.thr, o.g)
+    });
   });
   const pitch = r2((m.outs[m.outs.length - 1].x - o0.x) / Math.max(1, m.outs.length - 1));
   return {
@@ -556,9 +1050,32 @@ function buildHydro() {
     ze = { u: 212.5, d: 87.5 };
   const ports = [];
   const side = (pre, sys, who, u) => {
-    ports.push({ id: pre + 'S', s: sys, d: 25, p: [250, Y, u ? zs.u : zs.d], dir: [-1, 0, 0], n: `${who}: присоединение сепаратора слева, 1″ вн. резьба` });
-    ports.push({ id: pre + 'F', s: sys, d: 25, p: [1225, Y, u ? ze.u : ze.d], dir: [1, 0, 0], n: `${who}: торец справа, 1″ нар. резьба` });
-    (u ? [565, 815, 1065] : [440, 690, 940]).forEach((x, k) => ports.push({ id: pre + k, s: sys, d: 25, p: [x, Y, 18], dir: [0, 0, -1], n: `${who}: выход ${k + 1}, 1″ нар. резьба` }));
+    ports.push({
+      id: pre + 'S',
+      s: sys,
+      d: 25,
+      p: [250, Y, u ? zs.u : zs.d],
+      dir: [-1, 0, 0],
+      n: `${who}: присоединение сепаратора слева, 1″ вн. резьба`
+    });
+    ports.push({
+      id: pre + 'F',
+      s: sys,
+      d: 25,
+      p: [1225, Y, u ? ze.u : ze.d],
+      dir: [1, 0, 0],
+      n: `${who}: торец справа, 1″ нар. резьба`
+    });
+    (u ? [565, 815, 1065] : [440, 690, 940]).forEach((x, k) =>
+      ports.push({
+        id: pre + k,
+        s: sys,
+        d: 25,
+        p: [x, Y, 18],
+        dir: [0, 0, -1],
+        n: `${who}: выход ${k + 1}, 1″ нар. резьба`
+      })
+    );
   };
   side('s', 'ot', 'Подача (верхняя гребёнка)', true);
   side('r', 'otr', 'Обратка (нижняя гребёнка)', false);
@@ -579,7 +1096,15 @@ function mats(dir, tag) {
 }
 function json(e, dir, m) {
   const nm = x => (typeof x === 'function' ? x(m) : x);
-  const b = { block: buildBlock, inline: buildInline, stand: buildStand, comb: buildComb, manual: buildHydro, two: buildTwo, valtec: buildValtec }[e.rec](e, m);
+  const b = {
+    block: buildBlock,
+    inline: buildInline,
+    stand: buildStand,
+    comb: buildComb,
+    manual: buildHydro,
+    two: buildTwo,
+    valtec: buildValtec
+  }[e.rec](e, m);
   return {
     id: e.id,
     section: 'plumbing',
@@ -623,8 +1148,14 @@ for (const e of TABLE) {
   if (pack && !check) {
     const from = path.join(pack, e.src);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'model.obj.gz'), zlib.gzipSync(fs.readFileSync(path.join(from, 'model.obj')), { level: 9 }));
-    fs.writeFileSync(path.join(dir, 'model.mtl'), fs.readFileSync(path.join(from, 'model.mtl'), 'utf8').replace(/^map_Kd.*\r?\n/gm, ''));
+    fs.writeFileSync(
+      path.join(dir, 'model.obj.gz'),
+      zlib.gzipSync(fs.readFileSync(path.join(from, 'model.obj')), { level: 9 })
+    );
+    fs.writeFileSync(
+      path.join(dir, 'model.mtl'),
+      fs.readFileSync(path.join(from, 'model.mtl'), 'utf8').replace(/^map_Kd.*\r?\n/gm, '')
+    );
     fs.copyFileSync(path.join(from, 'NAME.txt'), path.join(dir, 'NAME.txt'));
   }
   const txt = JSON.stringify(json(e, dir, MS[e.id]), null, 2) + '\n';

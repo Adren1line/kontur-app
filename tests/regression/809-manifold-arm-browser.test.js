@@ -31,7 +31,7 @@
       'arm-pump-1',
       'arm-gauge',
       'arm-air-12',
-      'arm-safety-12'
+      'mfrdc-safety-118'
     ];
     for (const id of need)
       ok(
@@ -173,7 +173,7 @@
       'arm-pump-1',
       'arm-gauge',
       'arm-air-12',
-      'arm-safety-12',
+      'mfrdc-safety-118',
       'arm-flush-34',
       'arm-filter-1'
     ])

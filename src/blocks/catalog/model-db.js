@@ -465,47 +465,6 @@ export const LIBMODELS = [
     ]
   },
   {
-    id: 'arm-safety-12',
-    section: 'plumbing',
-    type: 'mfarm',
-    brand: '—',
-    series: '',
-    art: '—',
-    name: 'Клапан предохранительный ½″ (красный колпак)',
-    def: true,
-    file: 'arm-safety-12.kmb',
-    bbox: [-16, -16, 0, 31, 16, 83],
-    tris: 988,
-    parts: ['body'],
-    meta: {
-      kind: 'safety',
-      thr: '1/2″',
-      out: 'x'
-    },
-    ports: [
-      {
-        id: 'a',
-        s: '',
-        d: 16,
-        p: [0, 0, 0],
-        dir: [0, 0, -1],
-        align: false,
-        mirrorX: false,
-        n: 'Вход, ½″ (снизу)'
-      },
-      {
-        id: 'o',
-        s: '',
-        d: 16,
-        p: [31, 0, 30.27],
-        dir: [1, 0, 0],
-        align: false,
-        mirrorX: false,
-        n: 'Сброс, ½″ внутр. резьба'
-      }
-    ]
-  },
-  {
     id: 'base-dcab',
     section: 'plumbing',
     type: 'dcab',
@@ -8208,6 +8167,7 @@ export const LIBMODELS = [
       card: 'Крестовина резьбовая',
       var: '1″',
       kind: 'cross',
+      len: 69,
       tp: {
         a: '1″',
         b: '1″',
@@ -8275,6 +8235,7 @@ export const LIBMODELS = [
       card: 'Крестовина резьбовая',
       var: '½″',
       kind: 'cross',
+      len: 46,
       tp: {
         a: '1/2″',
         b: '1/2″',
@@ -8342,6 +8303,7 @@ export const LIBMODELS = [
       card: 'Крестовина резьбовая',
       var: '¾″',
       kind: 'cross',
+      len: 53,
       tp: {
         a: '3/4″',
         b: '3/4″',
@@ -8388,6 +8350,150 @@ export const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Порт D, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-elbow-1',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Угольник 90° 1″ вн./вн., латунь',
+    def: false,
+    file: 'mffit-elbow-1.kmb',
+    bbox: [-57, -20.5, -20.5, 0, 20.5, 36.5],
+    tris: 626,
+    parts: ['body'],
+    meta: {
+      label: 'Угольник 90° 1″',
+      card: 'Угольник 90° резьбовой',
+      var: '1″',
+      kind: 'elbow',
+      arm: 36.5,
+      tp: {
+        a: '1″',
+        b: '1″'
+      },
+      as: 'elbow'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [-36.5, 0, 36.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-elbow-12',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Угольник 90° ½″ вн./вн., латунь',
+    def: false,
+    file: 'mffit-elbow-12.kmb',
+    bbox: [-37, -14, -14, 0, 14, 23],
+    tris: 645,
+    parts: ['body'],
+    meta: {
+      label: 'Угольник 90° ½″',
+      card: 'Угольник 90° резьбовой',
+      var: '½″',
+      kind: 'elbow',
+      arm: 23,
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      as: 'elbow'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [-23, 0, 23],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-elbow-34',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Угольник 90° ¾″ вн./вн., латунь',
+    def: false,
+    file: 'mffit-elbow-34.kmb',
+    bbox: [-45, -16.5, -16.5, 0, 16.5, 28.5],
+    tris: 628,
+    parts: ['body'],
+    meta: {
+      label: 'Угольник 90° ¾″',
+      card: 'Угольник 90° резьбовой',
+      var: '¾″',
+      kind: 'elbow',
+      arm: 28.5,
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      },
+      as: 'elbow'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [-28.5, 0, 28.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, ¾″ вн. резьба'
       }
     ]
   },
@@ -10024,6 +10130,97 @@ export const LIBMODELS = [
     ]
   },
   {
+    id: 'mffit-pipe-cold',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Трубы PPR',
+    art: '—',
+    name: 'Отрезок трубы PPR Ø20, синяя (холодная вода), длина 100 мм',
+    def: false,
+    file: 'mffit-pipe-cold.kmb',
+    bbox: [0, -10, -10, 100, 10, 10],
+    tris: 192,
+    parts: ['body'],
+    meta: {
+      label: 'Отрезок трубы PPR Ø20 синий',
+      card: 'Отрезок трубы PPR',
+      var: 'синий',
+      kind: 'pipe',
+      len: 100,
+      flow: 'x',
+      tp: {},
+      as: 'pipe'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, Ø20'
+      }
+    ]
+  },
+  {
+    id: 'mffit-pipe-hot',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Трубы PPR',
+    art: '—',
+    name: 'Отрезок трубы PPR Ø20, красная (горячая вода), длина 100 мм',
+    def: false,
+    file: 'mffit-pipe-hot.kmb',
+    bbox: [0, -10, -10, 100, 10, 10],
+    tris: 192,
+    parts: ['body'],
+    meta: {
+      label: 'Отрезок трубы PPR Ø20 красный',
+      card: 'Отрезок трубы PPR',
+      var: 'красный',
+      kind: 'pipe',
+      len: 100,
+      flow: 'x',
+      tp: {}
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, Ø20'
+      }
+    ]
+  },
+  {
     id: 'mffit-tee-1-1-12',
     section: 'plumbing',
     type: 'mffit',
@@ -10041,6 +10238,7 @@ export const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '1″×1″×½″',
       kind: 'tee',
+      len: 56,
       tp: {
         a: '1″',
         b: '1″',
@@ -10098,6 +10296,7 @@ export const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '1″×1″×¾″',
       kind: 'tee',
+      len: 62,
       tp: {
         a: '1″',
         b: '1″',
@@ -10155,11 +10354,13 @@ export const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '½″',
       kind: 'tee',
+      len: 46,
       tp: {
         a: '1/2″',
         b: '1/2″',
         c: '1/2″'
-      }
+      },
+      as: 'tee'
     },
     ports: [
       {
@@ -10212,11 +10413,13 @@ export const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '¾″',
       kind: 'tee',
+      len: 53,
       tp: {
         a: '3/4″',
         b: '3/4″',
         c: '3/4″'
-      }
+      },
+      as: 'tee'
     },
     ports: [
       {
@@ -10269,6 +10472,7 @@ export const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '¾″×¾″×½″',
       kind: 'tee',
+      len: 56,
       tp: {
         a: '3/4″',
         b: '3/4″',
@@ -10331,7 +10535,8 @@ export const LIBMODELS = [
       tp: {
         a: '1″',
         b: '1″'
-      }
+      },
+      as: 'american'
     },
     ports: [
       {
@@ -10379,7 +10584,8 @@ export const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      as: 'american'
     },
     ports: [
       {
@@ -10427,7 +10633,8 @@ export const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'american'
     },
     ports: [
       {
@@ -10611,11 +10818,13 @@ export const LIBMODELS = [
       card: 'Клапан смесительный термостатический',
       var: '1″',
       kind: 'mix',
+      len: 70,
       tp: {
         a: '1″',
         b: '1″',
         c: '1″'
-      }
+      },
+      as: 'tmix'
     },
     ports: [
       {
@@ -10647,6 +10856,65 @@ export const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Порт C, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-mix3-34',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Смесительные узлы',
+    art: '—',
+    name: 'Клапан трёхходовой смесительный ¾″, ручка сверху, накидные гайки на проходе',
+    def: false,
+    file: 'mfpmp-mix3-34.kmb',
+    bbox: [0, -18, -82, 134, 18, 44.25],
+    tris: 1864,
+    parts: ['body'],
+    meta: {
+      label: 'Клапан трёхходовой ¾″',
+      card: 'Клапан трёхходовой смесительный',
+      var: '¾″',
+      kind: 'mix3',
+      len: 134,
+      tp: {
+        a: '3/4″',
+        b: '3/4″',
+        c: '3/4″'
+      },
+      as: 'mix3'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [134, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, ¾″ нар. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [67, 0, -82],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C (снизу), ¾″ нар. резьба'
       }
     ]
   },
@@ -10811,7 +11079,8 @@ export const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'reducer'
     },
     ports: [
       {
@@ -10837,6 +11106,137 @@ export const LIBMODELS = [
     ]
   },
   {
+    id: 'mfrdc-safety-118',
+    section: 'plumbing',
+    type: 'mfrdc',
+    brand: '—',
+    series: 'Клапаны предохранительные',
+    art: '—',
+    name: 'Клапан предохранительный ½″ нар./вн., красный колпак, высота 83 мм',
+    def: false,
+    file: 'mfrdc-safety-118.kmb',
+    bbox: [-16, -16, 0, 31, 16, 83],
+    tris: 988,
+    parts: ['body'],
+    meta: {
+      label: 'Клапан предохранительный ½″ (83 мм)',
+      card: 'Клапан предохранительный',
+      var: '½″ · 83 мм',
+      kind: 'safety',
+      len: 83,
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      as: 'safety'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход (снизу), ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [31, 0, 30.27],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход (сбоку), ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfrdc-safety-128',
+    section: 'plumbing',
+    type: 'mfrdc',
+    brand: '—',
+    series: 'Клапаны предохранительные',
+    art: '—',
+    name: 'Клапан предохранительный ½″ вн./вн., красный колпак, высота 70 мм',
+    def: false,
+    file: 'mfrdc-safety-128.kmb',
+    bbox: [-16, -16, 0, 31, 16, 70],
+    tris: 938,
+    parts: ['body'],
+    meta: {
+      label: 'Клапан предохранительный ½″ (70 мм)',
+      card: 'Клапан предохранительный',
+      var: '½″ · 70 мм',
+      kind: 'safety',
+      len: 70,
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход (снизу), ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [31, 0, 17.27],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход (сбоку), ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfrdc-thermo-12',
+    section: 'plumbing',
+    type: 'mfrdc',
+    brand: '—',
+    series: 'Манометры и термометры',
+    art: '—',
+    name: 'Термометр биметаллический Ø100 мм, погружной щуп, штуцер ½″ нар.',
+    def: false,
+    file: 'mfrdc-thermo-12.kmb',
+    bbox: [-50, -50, -34.5, 50, 50, 34.6],
+    tris: 548,
+    parts: ['body'],
+    meta: {
+      label: 'Термометр Ø100',
+      card: 'Термометр',
+      var: 'Ø100 · ½″',
+      kind: 'thermo',
+      tp: {
+        a: '1/2″'
+      },
+      as: 'thermo'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
     id: 'mftnk-grey-8',
     section: 'plumbing',
     type: 'mftnk',
@@ -10857,7 +11257,8 @@ export const LIBMODELS = [
       tp: {
         a: '1/2″'
       },
-      thrBy: 'наружный диаметр штуцера 19 мм'
+      thrBy: 'наружный диаметр штуцера 19 мм',
+      vol: 8
     },
     ports: [
       {
@@ -10892,7 +11293,8 @@ export const LIBMODELS = [
       kind: 'tank',
       tp: {
         a: '3/4″'
-      }
+      },
+      vol: 18
     },
     ports: [
       {
@@ -10927,7 +11329,8 @@ export const LIBMODELS = [
       kind: 'tank',
       tp: {
         a: '3/4″'
-      }
+      },
+      vol: 24
     },
     ports: [
       {
@@ -10962,7 +11365,8 @@ export const LIBMODELS = [
       kind: 'tank',
       tp: {
         a: '3/4″'
-      }
+      },
+      vol: 35
     },
     ports: [
       {
@@ -10998,7 +11402,8 @@ export const LIBMODELS = [
       tp: {
         a: '1/2″'
       },
-      thrBy: 'наружный диаметр штуцера 19 мм'
+      thrBy: 'наружный диаметр штуцера 19 мм',
+      vol: 8
     },
     ports: [
       {
@@ -11033,7 +11438,8 @@ export const LIBMODELS = [
       kind: 'tank',
       tp: {
         a: '3/4″'
-      }
+      },
+      vol: 18
     },
     ports: [
       {
@@ -11045,6 +11451,56 @@ export const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Присоединение, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-balance-12',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Клапан запорно-балансировочный ½″ вн./вн., красный маховик, длина 49 мм',
+    def: false,
+    file: 'mfvlv-balance-12.kmb',
+    bbox: [-6.25, -29.35, -16, 53.75, 29.35, 63],
+    tris: 5731,
+    parts: ['body'],
+    meta: {
+      label: 'Клапан балансировочный ½″',
+      card: 'Клапан балансировочный',
+      var: '½″ вн./вн.',
+      kind: 'balance',
+      len: 49.3,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      top: [0, 0, 1],
+      as: 'balance'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [49.3, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
       }
     ]
   },
@@ -11071,7 +11527,8 @@ export const LIBMODELS = [
       tp: {
         a: '1″',
         b: '1″'
-      }
+      },
+      as: 'flag'
     },
     ports: [
       {
@@ -11119,7 +11576,8 @@ export const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      as: 'flag'
     },
     ports: [
       {
@@ -11167,7 +11625,8 @@ export const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      as: 'ballbf'
     },
     ports: [
       {
@@ -11215,7 +11674,8 @@ export const LIBMODELS = [
       tp: {
         a: '1″',
         b: '1″'
-      }
+      },
+      as: 'ballbf'
     },
     ports: [
       {
@@ -11263,7 +11723,8 @@ export const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'flag'
     },
     ports: [
       {
@@ -11311,7 +11772,8 @@ export const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'ballbf'
     },
     ports: [
       {
@@ -11333,6 +11795,42 @@ export const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-drain-12',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран дренажный ½″ нар., штуцер под шланг, чёрная ручка',
+    def: false,
+    file: 'mfvlv-drain-12.kmb',
+    bbox: [-23, -33.65, 0, 15, 15, 70.5],
+    tris: 1397,
+    parts: ['body'],
+    meta: {
+      label: 'Кран дренажный ½″',
+      card: 'Кран дренажный',
+      var: '½″ нар.',
+      kind: 'drain',
+      tp: {
+        a: '1/2″'
+      },
+      as: 'drain'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ½″ нар. резьба'
       }
     ]
   },
@@ -11503,7 +12001,8 @@ export const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      as: 'ball'
     },
     ports: [
       {
@@ -11599,7 +12098,8 @@ export const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'ball'
     },
     ports: [
       {
@@ -11693,7 +12193,8 @@ export const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'tvalve'
     },
     ports: [
       {
@@ -11715,6 +12216,55 @@ export const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-union-12',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ½″ с американкой, красная ручка, длина 58 мм',
+    def: false,
+    file: 'mfvlv-union-12.kmb',
+    bbox: [-17.35, -17.35, 0.05, 36.75, 17.35, 109],
+    tris: 2752,
+    parts: ['body'],
+    meta: {
+      label: 'Кран с американкой ½″',
+      card: 'Кран шаровой с американкой',
+      var: '½″',
+      kind: 'ballam',
+      len: 58.1,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      as: 'ballam'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 58.1],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
       }
     ]
   },

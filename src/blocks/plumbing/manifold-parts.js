@@ -7,7 +7,7 @@
  * manifold-ops.js, the editor in manifold-ed.js.
  */
 import { v3mul, v3sub } from './manifold-3d.js';
-import { mfCtrlSize } from './manifold-arm.js';
+import { mfArmCard, mfCtrlSize, mfTeeArm } from './manifold-arm.js';
 import {
   mfCabFit,
   mfCovRec,
@@ -304,7 +304,7 @@ export function mpCatalog() {
   const K = mpKinds(),
     by = new Map(MP_CATS.map(c => [c, []]));
   for (const k of Object.values(K))
-    if (!k.hide && !k.tece)
+    if (!k.hide && !k.tece && !mfArmCard(k.mfk || (k.id === 'vessel' ? 'vessel' : '')))
       by.get(k.cat).push({
         kind: k.id,
         prm: {},
@@ -571,7 +571,9 @@ export function mpPorts(pt) {
       if (K.fam === 'tee3') {
         const C = mfA(pt.p, ax, len / 2),
           br = pt.r[1];
-        out.push(o('c', mfA(C, br, mpRad(pt) + (pt.k === 'tee' ? 33 : 34)), br, { pd: 16 }));
+        out.push(
+          o('c', mfA(C, br, mfTeeArm(mpRad(pt), MF_DNR) || mpRad(pt) + (pt.k === 'tee' ? 33 : 34)), br, { pd: 16 })
+        );
       }
       return out;
     }

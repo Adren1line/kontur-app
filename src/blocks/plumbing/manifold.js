@@ -21,7 +21,16 @@ import { DEVK, FAMS, LP } from '../routing/index.js';
 import { esc, log } from '../uikit/index.js';
 import { FIXK } from './fixtures.js';
 import { v3dot, v3mul, v3sub } from './manifold-3d.js';
-import { mfArmGeo, mfArmKey, mfCtrlSize, mfPutArm, mfPutCtrl, mfPutSens } from './manifold-arm.js';
+import {
+  mfArmGeo,
+  mfArmKey,
+  mfCtrlSize,
+  mfPutArm,
+  mfPutCtrl,
+  mfPutElbow,
+  mfPutSens,
+  mfPutVessel
+} from './manifold-arm.js';
 import { mpClash, mpCompKs, mpExtPorts, mpLay, mpNoArt, mpSpec } from './manifold-parts.js';
 import { mpPanel, mpSchemeTab, mpSvg } from './manifold-scheme.js';
 import {
@@ -562,7 +571,9 @@ const mfLen = (k, r) =>
   k.k === 'pipe'
     ? Math.max(20, +k.len || 150)
     : (MFC[k.k] || {}).turn
-      ? mfElbR(r)
+      ? k.k === 'elbow'
+        ? (mfArmGeo('elbow', r, MF_DNR) || {}).len || mfElbR(r)
+        : mfElbR(r)
       : (mfArmGeo(k.k, r, MF_DNR) || {}).len || Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
 export const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
 /** Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector). */
@@ -682,23 +693,8 @@ function mfTurnPart(mb, it) {
     R0 = it.len;
   mb.smooth(true);
   if (k.k === 'elbow') {
-    sanPipe(mb, [it.A, it.corner, it.B], r + 2, NI, R0 * 0.9, 18);
-    // press collars at both ends
-    for (const [P, dd] of [
-      [it.A, it.d],
-      [it.B, v3mul(it.d2, -1)]
-    ])
-      mfRev(
-        mb,
-        P,
-        dd,
-        [
-          [0, r + 4],
-          [Math.min(14, R0 * 0.5), r + 4]
-        ],
-        NI,
-        20
-      );
+    // the model of the elbow; a plain bend of the pipe while it is not loaded
+    if (!mfPutElbow(mb, it, MF_DNR)) sanPipe(mb, [it.A, it.corner, it.B], r + 2, NI, R0 * 0.9, 18);
   } else {
     // the run goes on past the corner and ends with a gauge or a plug; the branch carries the flow on
     const runEnd = mfA(it.corner, it.d, R0 * 0.8);
@@ -754,7 +750,7 @@ function mfPart(mb, it, hot, name) {
     len = it.len,
     r = it.r,
     A = it.A;
-  const { BR, BRD, NI, WH, DK, RED, BLUE, GL } = MFK;
+  const { BR, BRD, NI, DK, RED, BLUE, GL } = MFK;
   // the parts of version 2 carry their own frame: the branch (it.br) and the top (it.tp)
   const vert = Math.abs(d[2]) > 0.9,
     fr = it.br || [0, 1, 0],
@@ -792,9 +788,7 @@ function mfPart(mb, it, hot, name) {
     hx(0, l, rr);
     hx(len - l, l, rr);
   };
-  const lever = hot ? RED : BLUE;
-  const mid = len / 2,
-    C = at(mid);
+  const mid = len / 2;
   const up = (s, h, rr, col, seg) =>
     mfRev(
       mb,
@@ -808,92 +802,6 @@ function mfPart(mb, it, hot, name) {
       seg || 16
     );
   mb.smooth(true);
-  if (it.top && (k.k === 'tvalve' || k.k === 'tvbal' || k.k === 'balance')) {
-    hx(0, 10, r + 4);
-    R(
-      10,
-      [
-        [0, r - 1],
-        [16, r - 1]
-      ],
-      NI,
-      20
-    );
-    if (k.k === 'tvbal') {
-      mb.tag('Кольцо преднастройки');
-      R(
-        18,
-        [
-          [0, r + 1],
-          [6, r + 1]
-        ],
-        RED,
-        20
-      );
-    }
-    if (k.k !== 'balance' && k.servo) {
-      mb.tag(`Привод ${k.volt || 230} В ${k.nc || 'NC'}`);
-      R(
-        26,
-        [
-          [0, 20],
-          [48, 20],
-          [54, 15],
-          [55, 0.1]
-        ],
-        WH,
-        28
-      );
-      mb.tag('Индикатор');
-      R(
-        81,
-        [
-          [0, 5],
-          [6, 5]
-        ],
-        BLUE,
-        12
-      );
-      mb.tag('Кабель привода');
-      mfRev(
-        mb,
-        mfA(at(50), fr, 18),
-        fr,
-        [
-          [0, 2.5],
-          [30, 2.5]
-        ],
-        DK,
-        6
-      );
-    } else if (k.k !== 'balance') {
-      mb.tag('Колпачок');
-      R(
-        26,
-        [
-          [0, 13],
-          [20, 13],
-          [22, 0.1]
-        ],
-        WH,
-        20
-      );
-    } else {
-      mb.tag('Рукоятка настройки');
-      R(
-        26,
-        [
-          [0, r + 4],
-          [24, r + 4],
-          [28, r]
-        ],
-        DK,
-        20
-      );
-    }
-    mb.smooth(false);
-    return;
-  }
   // the user's own model of this part kind: laid along the run and stretched to its length
   const own = 'mf.' + k.k,
     ownS = skinGet(own);
@@ -902,260 +810,9 @@ function mfPart(mb, it, hot, name) {
     const sc = f && f.size[0] > 1 ? len / (f.size[0] * (+ownS.scale > 0 ? +ownS.scale : 1)) : 1;
     if (skinPut(mb, own, (x, y, z) => at(x * sc, z * sc, y * sc), name || M.n, M.col || BR)) return;
   }
-  // the armature model (electric valve, meter, pump, filters, check valve, gauge, air vent, safety valve); the plain stub below while it is not loaded
-  if (
-    mfPutArm(mb, it, top, fr, vert, MF_DNR, () =>
-      R(
-        0,
-        [
-          [0, r + 4],
-          [len, r + 4]
-        ],
-        BR,
-        20
-      )
-    )
-  )
-    return;
+  // the armature model of the library (valves, taps, meter, pump, filters, gauge, thermometer, air vent, safety valve, tee, elbow, pipe); the plain stub below while it is not loaded
+  if (mfPutArm(mb, it, top, fr, vert, MF_DNR, hot)) return;
   switch (k.k) {
-    case 'ball':
-    case 'ballam':
-    case 'flag': {
-      nuts(13);
-      body(11, len - 11, r + 5, BR);
-      R(
-        mid - r * 0.9,
-        [
-          [0, r + 3],
-          [r * 0.9, r + 8],
-          [r * 1.8, r + 3]
-        ],
-        BR,
-        24
-      );
-      up(mid, r + 8, 6, NI, 12);
-      mfRev(
-        mb,
-        at(mid, r + 8),
-        top,
-        [
-          [0, 8],
-          [6, 8]
-        ],
-        BRD,
-        6
-      );
-      if (k.k === 'flag') {
-        mb.tag('Флажок с биркой');
-        const fs = vert ? 38 : -38;
-        mb.obox(at(mid, r + 16), at(mid + fs, r + 16), 18, 6, lever);
-        mb.obox(at(mid + fs, r + 19), at(mid + fs, r + 20), 40, 30, lever);
-        mb.obox(at(mid + fs, r + 20), at(mid + fs, r + 20.6), 34, 22, WH);
-      } else {
-        const ls = vert ? 80 : -80;
-        mb.tag('Рычаг');
-        mb.obox(at(mid, r + 16), at(mid + ls, r + 20), 20, 5, lever);
-        mfRev(
-          mb,
-          at(mid + ls, r + 20),
-          d,
-          [
-            [-4, 9],
-            [4, 9]
-          ],
-          lever,
-          12
-        );
-      }
-      if (k.k === 'ballam') {
-        mb.tag('Американка');
-        hx(len - 28, 16, r + 9, NI);
-        R(
-          len - 12,
-          [
-            [0, r + 6],
-            [12, r + 6]
-          ],
-          BRD,
-          24
-        );
-      }
-      break;
-    }
-    case 'ballbf':
-      nuts(12);
-      body(10, len - 10, r + 5, BR);
-      up(mid, r + 8, 6, NI, 12);
-      mb.tag('Ручка-бабочка');
-      mb.obox(at(mid, r + 12, -21), at(mid, r + 12, 21), 13, 5, lever);
-      break;
-    case 'reducer': {
-      nuts(14);
-      body(12, len - 12, r + 8, BR);
-      up(mid, r + 30, r + 2, BR, 24);
-      mfRev(
-        mb,
-        at(mid, r + 30),
-        top,
-        [
-          [0, r + 6],
-          [18, r + 6],
-          [24, r]
-        ],
-        NI,
-        24
-      );
-      mb.tag('Манометр редуктора');
-      mfDial(mb, at(mid, 0, r + 6), side, 14, 24, fr);
-      break;
-    }
-    case 'balance':
-      nuts(12);
-      body(10, len - 10, r + 6, BR);
-      up(mid, r + 22, r, BR, 20);
-      mb.tag('Рукоятка настройки');
-      mfRev(
-        mb,
-        at(mid, r + 22),
-        top,
-        [
-          [0, r + 5],
-          [26, r + 5],
-          [30, r + 2]
-        ],
-        DK,
-        20
-      );
-      break;
-    case 'tvalve':
-    case 'tvbal': {
-      nuts(12);
-      body(10, len - 10, r + 5, NI);
-      up(mid, r + 16, r - 1, NI, 20);
-      if (k.k === 'tvbal') {
-        mb.tag('Кольцо преднастройки');
-        mfRev(
-          mb,
-          at(mid, r + 10),
-          top,
-          [
-            [0, r + 2],
-            [6, r + 2]
-          ],
-          RED,
-          20
-        );
-      }
-      if (k.servo) {
-        mb.tag(`Привод ${k.volt || 230} В ${k.nc || 'NC'}`);
-        mfRev(
-          mb,
-          at(mid, r + 16),
-          top,
-          [
-            [0, 20],
-            [50, 20],
-            [56, 15],
-            [57, 0]
-          ],
-          WH,
-          24
-        );
-        mb.tag('Индикатор');
-        mfRev(
-          mb,
-          at(mid, r + 66),
-          top,
-          [
-            [0, 5],
-            [8, 5]
-          ],
-          BLUE,
-          12
-        );
-      } else {
-        mb.tag('Колпачок');
-        mfRev(
-          mb,
-          at(mid, r + 16),
-          top,
-          [
-            [0, 13],
-            [22, 13],
-            [24, 0]
-          ],
-          WH,
-          20
-        );
-      }
-      break;
-    }
-    case 'mix3':
-    case 'tmix': {
-      nuts(14);
-      body(12, len - 12, r + 9, k.k === 'tmix' ? NI : BR);
-      mfRev(
-        mb,
-        at(mid),
-        fr,
-        [
-          [r, r],
-          [r + 18, r + 3]
-        ],
-        BR,
-        16
-      );
-      mb.tag(k.k === 'tmix' ? 'Рукоятка термосмесителя' : 'Привод клапана');
-      mfRev(
-        mb,
-        mfA(at(mid), fr, r + 18),
-        fr,
-        [
-          [0, 22],
-          [24, 22],
-          [28, 18]
-        ],
-        k.k === 'tmix' ? WH : DK,
-        28
-      );
-      if (k.k === 'tmix') {
-        mfRev(
-          mb,
-          mfA(at(mid), fr, r + 30),
-          fr,
-          [
-            [0, 22.6],
-            [5, 22.6]
-          ],
-          RED,
-          28
-        );
-      }
-      mb.tag('Третий патрубок');
-      mfRev(
-        mb,
-        at(mid),
-        down,
-        [
-          [r, r + 3],
-          [r + 30, r + 3]
-        ],
-        BR,
-        20
-      );
-      mfRev(
-        mb,
-        mfA(at(mid), down, r + 30),
-        down,
-        [
-          [0, (r + 6) / 0.866],
-          [12, (r + 6) / 0.866]
-        ],
-        BRD,
-        6
-      );
-      break;
-    }
     case 'cart': {
       const f = k.k === 'flush';
       nuts(14);
@@ -1246,12 +903,6 @@ function mfPart(mb, it, hot, name) {
       }
       break;
     }
-    case 'thermo':
-      nuts(10, r + 4);
-      body(8, len - 8, r + 4, BR);
-      mb.tag('Термометр');
-      mfDial(mb, at(mid, r + 4), top, 14, 22, fr);
-      break;
     case 'flowm': {
       mb.tag('Расходомер');
       hx(0, 12, r + 5, NI);
@@ -1445,38 +1096,6 @@ function mfPart(mb, it, hot, name) {
       mb.obox(mfA(at(mid), down, r + 14), mfA(mfA(at(mid), down, r + 14), side, 30), 10, 4, RED);
       break;
     }
-    case 'drain':
-      nuts(10, r + 3);
-      body(8, len - 8, r + 4, BR);
-      mb.tag('Штуцер шланга');
-      mfRev(
-        mb,
-        at(mid),
-        fr,
-        [
-          [r, 8],
-          [r + 26, 8],
-          [r + 28, 10],
-          [r + 34, 5]
-        ],
-        BR,
-        12
-      );
-      mb.obox(at(mid, r + 6), at(mid, r + 6, 28), 10, 4, RED);
-      break;
-    case 'american':
-      hx(0, 18, r + 7, NI);
-      R(
-        18,
-        [
-          [0, r + 5],
-          [len - 36, r + 5]
-        ],
-        BRD,
-        24
-      );
-      hx(len - 18, 18, r + 5, BRD);
-      break;
     case 'adapter':
       hx(0, 14, r + 5, BRD);
       R(
@@ -1487,32 +1106,6 @@ function mfPart(mb, it, hot, name) {
         ],
         BR,
         20
-      );
-      break;
-    case 'tee':
-      body(0, len, r + 5, BR);
-      mfRev(
-        mb,
-        at(mid),
-        fr,
-        [
-          [r, r + 4],
-          [r + 24, r + 4]
-        ],
-        BR,
-        20
-      );
-      mfRev(
-        mb,
-        mfA(at(mid), fr, r + 24),
-        fr,
-        [
-          [0, (r + 6) / 0.866],
-          [8, (r + 6) / 0.866],
-          [9, 0.1]
-        ],
-        BRD,
-        6
       );
       break;
     case 'cap':
@@ -2198,63 +1791,24 @@ function mfPorts(e) {
 }
 /** An expansion vessel of the free assembly: the body about its axis it.ax, the connection nipple on the side it.nd, the wall bracket when it.brk. */
 function mfBuildVessel(mb, it, w) {
-  const { BR, BRD, DK } = MFK;
+  const { DK } = MFK;
   const k = it.k,
     { C, R, H, ax, nd } = it;
   mb.smooth(true);
   w.tag(`Бак расширительный ${k.vol || 12} л`);
-  mfRev(
-    w,
-    mfA(C, ax, -H / 2),
-    ax,
-    [
-      [0, 0.1],
-      [6, R * 0.45],
-      [18, R * 0.82],
-      [40, R],
-      [H - 40, R],
-      [H - 18, R * 0.82],
-      [H - 6, R * 0.45],
-      [H, 0.1]
-    ],
-    (MFC.tank || {}).col || '#c94b4b',
-    36
-  );
-  w.tag('Патрубок бака');
-  mfRev(
-    w,
-    mfA(C, nd, H / 2 - 4),
-    nd,
-    [
-      [0, 12],
-      [16, 12]
-    ],
-    BR,
-    16
-  );
-  mfRev(
-    w,
-    mfA(C, nd, H / 2 + 8),
-    nd,
-    [
-      [0, 15 / 0.866],
-      [12, 15 / 0.866]
-    ],
-    BRD,
-    6
-  );
-  w.tag('Ниппель подкачки');
-  mfRev(
-    w,
-    mfA(C, nd, -H / 2),
-    v3mul(nd, -1),
-    [
-      [0, 7],
-      [14, 7]
-    ],
-    DK,
-    10
-  );
+  // the model of the library by the volume; a plain body while it is not loaded
+  if (!mfPutVessel(w, +k.vol || 12, C, H, nd))
+    mfRev(
+      w,
+      mfA(C, ax, -H / 2),
+      ax,
+      [
+        [0, R],
+        [H, R]
+      ],
+      (MFC.tank || {}).col || '#c94b4b',
+      36
+    );
   if (it.brk) {
     w.tag('Кронштейн бака');
     mb.box(C[0] - 40, 0, C[2] - 60, C[0] + 40, 4, C[2] + 60, '#5a626b');
@@ -2536,59 +2090,18 @@ export function mfBuild(mb, e, opt) {
       mb.smooth(true);
       w.tag(`Бак расширительный ${k.vol || 12} л (на стене)`);
       const { C, R, H } = it;
-      mfRev(
-        w,
-        [C[0], C[1], C[2] - H / 2],
-        [0, 0, 1],
-        [
-          [0, 0.1],
-          [6, R * 0.45],
-          [18, R * 0.82],
-          [40, R],
-          [H - 40, R],
-          [H - 18, R * 0.82],
-          [H - 6, R * 0.45],
-          [H, 0.1]
-        ],
-        (MFC.tank || {}).col || '#c94b4b',
-        36
-      );
-      w.tag('Патрубок бака');
-      const nd = it.up ? [0, 0, 1] : [0, 0, -1];
-      mfRev(
-        w,
-        mfA(C, nd, H / 2 - 4),
-        nd,
-        [
-          [0, 12],
-          [16, 12]
-        ],
-        BR,
-        16
-      );
-      mfRev(
-        w,
-        mfA(C, nd, H / 2 + 8),
-        nd,
-        [
-          [0, 15 / 0.866],
-          [12, 15 / 0.866]
-        ],
-        BRD,
-        6
-      );
-      w.tag('Ниппель подкачки');
-      mfRev(
-        w,
-        mfA(C, nd, -H / 2),
-        v3mul(nd, -1),
-        [
-          [0, 7],
-          [14, 7]
-        ],
-        DK,
-        10
-      );
+      if (!mfPutVessel(w, +k.vol || 12, C, H, it.up ? [0, 0, 1] : [0, 0, -1]))
+        mfRev(
+          w,
+          [C[0], C[1], C[2] - H / 2],
+          [0, 0, 1],
+          [
+            [0, R],
+            [H, R]
+          ],
+          (MFC.tank || {}).col || '#c94b4b',
+          36
+        );
       w.tag('Кронштейн бака');
       mb.box(C[0] - 40, 0, C[2] - 60, C[0] + 40, 4, C[2] + 60, '#5a626b');
       mfRev(

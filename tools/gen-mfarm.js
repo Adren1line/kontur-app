@@ -234,23 +234,6 @@ G(
   }),
   { kind: 'air' }
 );
-G(
-  '35',
-  '1/2″',
-  'Клапан предохранительный ½″ (красный колпак)',
-  'Клапан предохранительный ½″',
-  stand({
-    kind: 'safety',
-    cx: 616,
-    cy: 816,
-    z0: 1.5,
-    d: 16,
-    meta: { thr: '1/2″', out: 'x' },
-    in: 'Вход, ½″ (снизу)',
-    extra: [{ id: 'o', s: '', d: 16, p: [647, 816, 31.77], dir: [1, 0, 0], n: 'Сброс, ½″ внутр. резьба' }]
-  }),
-  { kind: 'safety' }
-);
 // the ids of the sizes: the gauge and the air vent have one size each
 const FIX_ID = { 'arm-gauge-': 'arm-gauge', 'arm-air-12': 'arm-air-12' };
 for (const t of TABLE) if (FIX_ID[t.id]) t.id = FIX_ID[t.id];

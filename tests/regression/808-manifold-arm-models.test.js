@@ -16,7 +16,7 @@
     const baker = require(path.join(ROOT, 'tools', 'models.js'));
     const ab = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
     const recs = libModelsOf('plumbing', 'mfarm');
-    ok(recs.length === 16, 'sixteen records of the armature: ' + recs.length);
+    ok(recs.length === 15, 'fifteen records of the armature (the safety valve is a record of mfrdc now): ' + recs.length);
     const R = id => recs.find(r => r.id === id);
     // --- 1. the records
     const kinds = {};
@@ -30,7 +30,6 @@
         kinds.flush === 1 &&
         kinds.gauge === 1 &&
         kinds.air === 1 &&
-        kinds.safety === 1 &&
         kinds.ctrl === 1 &&
         kinds.leaksens === 1,
       'kinds: ' + JSON.stringify(kinds)
@@ -66,7 +65,7 @@
     }
     near(R('neptun-profi-12').meta.len, 67.5, 0.01, 'PROFI ½″ length');
     near(R('neptun-profi-34').meta.len, 76, 0.01, 'PROFI ¾″ length');
-    for (const id of ['arm-gauge', 'arm-air-12', 'arm-safety-12'])
+    for (const id of ['arm-gauge', 'arm-air-12'])
       ok(
         R(id).ports[0].id === 'a' && R(id).ports[0].dir[2] === -1 && R(id).ports[0].p.every(v => Math.abs(v) < 0.01),
         id + ': one port at the origin, down'
@@ -111,11 +110,12 @@
       'the meter has one size and is not stretched'
     );
     ok(
-      mfArmGeo('gauge', 16.9, MF_DNR) === null && mfArmGeo('ball', 16.9, MF_DNR) === null,
-      'one-port kinds and kinds without a model have no in-line geometry'
+      mfArmGeo('flowm', 16.9, MF_DNR) === null && mfArmGeo('sgroup', 16.9, MF_DNR) === null,
+      'kinds without a model have no in-line geometry'
     );
     near(mfLenS({ k: 'evalve' }, MF_DNR['1/2″'], 'hvs'), 67.5, 0.01, 'mfLenS takes the length from the model');
-    ok(mfLenS({ k: 'ball' }, 16.9, 'hvs') === 85, 'a kind without a model keeps its nominal length');
+    near(mfLenS({ k: 'ball' }, 16.9, 'hvs'), 97.7, 0.15, 'the ball valve of the 1″ line: the length of the ¾″ model stretched to the line');
+    ok(mfLenS({ k: 'flowm' }, 16.9, 'hvs') === MFC.flowm.L, 'a kind without a model keeps its nominal length');
     // --- 3. the node of the leak variant before and after the load: the layout does not depend on the load
     const mk = () => {
       const e = { type: 'fix', kind: 'manifold', p: P(0, 0), rot: 0, z: 0, cfg: mfDefault('water', 'owner') };

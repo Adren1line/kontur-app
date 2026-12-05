@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-W9ppj5LqjTSzr1+wBZv4PNcsC9i6Db9zDNl98U1nsz4=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-Kh700Yb8f426cEHCquGCXmK0L+JWgr+HcJrbpa6MqpU=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18505,7 +18505,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.136';
+const APP_VER = '59.137';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -57238,7 +57238,9 @@ const mfLen = (k, r) =>
   k.k === 'pipe'
     ? Math.max(20, +k.len || 150)
     : (MFC[k.k] || {}).turn
-      ? mfElbR(r)
+      ? k.k === 'elbow'
+        ? (mfArmGeo('elbow', r, MF_DNR) || {}).len || mfElbR(r)
+        : mfElbR(r)
       : (mfArmGeo(k.k, r, MF_DNR) || {}).len || Math.round((MFC[k.k] || { L: 40 }).L * (0.55 + (0.45 * r) / 16.9));
 const mfA = (A, d, s) => [A[0] + d[0] * s, A[1] + d[1] * s, A[2] + d[2] * s];
 /** Length of a chain part on a line of the system sys: a connection group is as long as its arm (nut axis → thread of the collector). */
@@ -57358,23 +57360,8 @@ function mfTurnPart(mb, it) {
     R0 = it.len;
   mb.smooth(true);
   if (k.k === 'elbow') {
-    sanPipe(mb, [it.A, it.corner, it.B], r + 2, NI, R0 * 0.9, 18);
-    // press collars at both ends
-    for (const [P, dd] of [
-      [it.A, it.d],
-      [it.B, v3mul(it.d2, -1)]
-    ])
-      mfRev(
-        mb,
-        P,
-        dd,
-        [
-          [0, r + 4],
-          [Math.min(14, R0 * 0.5), r + 4]
-        ],
-        NI,
-        20
-      );
+    // the model of the elbow; a plain bend of the pipe while it is not loaded
+    if (!mfPutElbow(mb, it, MF_DNR)) sanPipe(mb, [it.A, it.corner, it.B], r + 2, NI, R0 * 0.9, 18);
   } else {
     // the run goes on past the corner and ends with a gauge or a plug; the branch carries the flow on
     const runEnd = mfA(it.corner, it.d, R0 * 0.8);
@@ -57430,7 +57417,7 @@ function mfPart(mb, it, hot, name) {
     len = it.len,
     r = it.r,
     A = it.A;
-  const { BR, BRD, NI, WH, DK, RED, BLUE, GL } = MFK;
+  const { BR, BRD, NI, DK, RED, BLUE, GL } = MFK;
   // the parts of version 2 carry their own frame: the branch (it.br) and the top (it.tp)
   const vert = Math.abs(d[2]) > 0.9,
     fr = it.br || [0, 1, 0],
@@ -57468,9 +57455,7 @@ function mfPart(mb, it, hot, name) {
     hx(0, l, rr);
     hx(len - l, l, rr);
   };
-  const lever = hot ? RED : BLUE;
-  const mid = len / 2,
-    C = at(mid);
+  const mid = len / 2;
   const up = (s, h, rr, col, seg) =>
     mfRev(
       mb,
@@ -57484,92 +57469,6 @@ function mfPart(mb, it, hot, name) {
       seg || 16
     );
   mb.smooth(true);
-  if (it.top && (k.k === 'tvalve' || k.k === 'tvbal' || k.k === 'balance')) {
-    hx(0, 10, r + 4);
-    R(
-      10,
-      [
-        [0, r - 1],
-        [16, r - 1]
-      ],
-      NI,
-      20
-    );
-    if (k.k === 'tvbal') {
-      mb.tag('Кольцо преднастройки');
-      R(
-        18,
-        [
-          [0, r + 1],
-          [6, r + 1]
-        ],
-        RED,
-        20
-      );
-    }
-    if (k.k !== 'balance' && k.servo) {
-      mb.tag(`Привод ${k.volt || 230} В ${k.nc || 'NC'}`);
-      R(
-        26,
-        [
-          [0, 20],
-          [48, 20],
-          [54, 15],
-          [55, 0.1]
-        ],
-        WH,
-        28
-      );
-      mb.tag('Индикатор');
-      R(
-        81,
-        [
-          [0, 5],
-          [6, 5]
-        ],
-        BLUE,
-        12
-      );
-      mb.tag('Кабель привода');
-      mfRev(
-        mb,
-        mfA(at(50), fr, 18),
-        fr,
-        [
-          [0, 2.5],
-          [30, 2.5]
-        ],
-        DK,
-        6
-      );
-    } else if (k.k !== 'balance') {
-      mb.tag('Колпачок');
-      R(
-        26,
-        [
-          [0, 13],
-          [20, 13],
-          [22, 0.1]
-        ],
-        WH,
-        20
-      );
-    } else {
-      mb.tag('Рукоятка настройки');
-      R(
-        26,
-        [
-          [0, r + 4],
-          [24, r + 4],
-          [28, r]
-        ],
-        DK,
-        20
-      );
-    }
-    mb.smooth(false);
-    return;
-  }
   // the user's own model of this part kind: laid along the run and stretched to its length
   const own = 'mf.' + k.k,
     ownS = skinGet(own);
@@ -57578,260 +57477,9 @@ function mfPart(mb, it, hot, name) {
     const sc = f && f.size[0] > 1 ? len / (f.size[0] * (+ownS.scale > 0 ? +ownS.scale : 1)) : 1;
     if (skinPut(mb, own, (x, y, z) => at(x * sc, z * sc, y * sc), name || M.n, M.col || BR)) return;
   }
-  // the armature model (electric valve, meter, pump, filters, check valve, gauge, air vent, safety valve); the plain stub below while it is not loaded
-  if (
-    mfPutArm(mb, it, top, fr, vert, MF_DNR, () =>
-      R(
-        0,
-        [
-          [0, r + 4],
-          [len, r + 4]
-        ],
-        BR,
-        20
-      )
-    )
-  )
-    return;
+  // the armature model of the library (valves, taps, meter, pump, filters, gauge, thermometer, air vent, safety valve, tee, elbow, pipe); the plain stub below while it is not loaded
+  if (mfPutArm(mb, it, top, fr, vert, MF_DNR, hot)) return;
   switch (k.k) {
-    case 'ball':
-    case 'ballam':
-    case 'flag': {
-      nuts(13);
-      body(11, len - 11, r + 5, BR);
-      R(
-        mid - r * 0.9,
-        [
-          [0, r + 3],
-          [r * 0.9, r + 8],
-          [r * 1.8, r + 3]
-        ],
-        BR,
-        24
-      );
-      up(mid, r + 8, 6, NI, 12);
-      mfRev(
-        mb,
-        at(mid, r + 8),
-        top,
-        [
-          [0, 8],
-          [6, 8]
-        ],
-        BRD,
-        6
-      );
-      if (k.k === 'flag') {
-        mb.tag('Флажок с биркой');
-        const fs = vert ? 38 : -38;
-        mb.obox(at(mid, r + 16), at(mid + fs, r + 16), 18, 6, lever);
-        mb.obox(at(mid + fs, r + 19), at(mid + fs, r + 20), 40, 30, lever);
-        mb.obox(at(mid + fs, r + 20), at(mid + fs, r + 20.6), 34, 22, WH);
-      } else {
-        const ls = vert ? 80 : -80;
-        mb.tag('Рычаг');
-        mb.obox(at(mid, r + 16), at(mid + ls, r + 20), 20, 5, lever);
-        mfRev(
-          mb,
-          at(mid + ls, r + 20),
-          d,
-          [
-            [-4, 9],
-            [4, 9]
-          ],
-          lever,
-          12
-        );
-      }
-      if (k.k === 'ballam') {
-        mb.tag('Американка');
-        hx(len - 28, 16, r + 9, NI);
-        R(
-          len - 12,
-          [
-            [0, r + 6],
-            [12, r + 6]
-          ],
-          BRD,
-          24
-        );
-      }
-      break;
-    }
-    case 'ballbf':
-      nuts(12);
-      body(10, len - 10, r + 5, BR);
-      up(mid, r + 8, 6, NI, 12);
-      mb.tag('Ручка-бабочка');
-      mb.obox(at(mid, r + 12, -21), at(mid, r + 12, 21), 13, 5, lever);
-      break;
-    case 'reducer': {
-      nuts(14);
-      body(12, len - 12, r + 8, BR);
-      up(mid, r + 30, r + 2, BR, 24);
-      mfRev(
-        mb,
-        at(mid, r + 30),
-        top,
-        [
-          [0, r + 6],
-          [18, r + 6],
-          [24, r]
-        ],
-        NI,
-        24
-      );
-      mb.tag('Манометр редуктора');
-      mfDial(mb, at(mid, 0, r + 6), side, 14, 24, fr);
-      break;
-    }
-    case 'balance':
-      nuts(12);
-      body(10, len - 10, r + 6, BR);
-      up(mid, r + 22, r, BR, 20);
-      mb.tag('Рукоятка настройки');
-      mfRev(
-        mb,
-        at(mid, r + 22),
-        top,
-        [
-          [0, r + 5],
-          [26, r + 5],
-          [30, r + 2]
-        ],
-        DK,
-        20
-      );
-      break;
-    case 'tvalve':
-    case 'tvbal': {
-      nuts(12);
-      body(10, len - 10, r + 5, NI);
-      up(mid, r + 16, r - 1, NI, 20);
-      if (k.k === 'tvbal') {
-        mb.tag('Кольцо преднастройки');
-        mfRev(
-          mb,
-          at(mid, r + 10),
-          top,
-          [
-            [0, r + 2],
-            [6, r + 2]
-          ],
-          RED,
-          20
-        );
-      }
-      if (k.servo) {
-        mb.tag(`Привод ${k.volt || 230} В ${k.nc || 'NC'}`);
-        mfRev(
-          mb,
-          at(mid, r + 16),
-          top,
-          [
-            [0, 20],
-            [50, 20],
-            [56, 15],
-            [57, 0]
-          ],
-          WH,
-          24
-        );
-        mb.tag('Индикатор');
-        mfRev(
-          mb,
-          at(mid, r + 66),
-          top,
-          [
-            [0, 5],
-            [8, 5]
-          ],
-          BLUE,
-          12
-        );
-      } else {
-        mb.tag('Колпачок');
-        mfRev(
-          mb,
-          at(mid, r + 16),
-          top,
-          [
-            [0, 13],
-            [22, 13],
-            [24, 0]
-          ],
-          WH,
-          20
-        );
-      }
-      break;
-    }
-    case 'mix3':
-    case 'tmix': {
-      nuts(14);
-      body(12, len - 12, r + 9, k.k === 'tmix' ? NI : BR);
-      mfRev(
-        mb,
-        at(mid),
-        fr,
-        [
-          [r, r],
-          [r + 18, r + 3]
-        ],
-        BR,
-        16
-      );
-      mb.tag(k.k === 'tmix' ? 'Рукоятка термосмесителя' : 'Привод клапана');
-      mfRev(
-        mb,
-        mfA(at(mid), fr, r + 18),
-        fr,
-        [
-          [0, 22],
-          [24, 22],
-          [28, 18]
-        ],
-        k.k === 'tmix' ? WH : DK,
-        28
-      );
-      if (k.k === 'tmix') {
-        mfRev(
-          mb,
-          mfA(at(mid), fr, r + 30),
-          fr,
-          [
-            [0, 22.6],
-            [5, 22.6]
-          ],
-          RED,
-          28
-        );
-      }
-      mb.tag('Третий патрубок');
-      mfRev(
-        mb,
-        at(mid),
-        down,
-        [
-          [r, r + 3],
-          [r + 30, r + 3]
-        ],
-        BR,
-        20
-      );
-      mfRev(
-        mb,
-        mfA(at(mid), down, r + 30),
-        down,
-        [
-          [0, (r + 6) / 0.866],
-          [12, (r + 6) / 0.866]
-        ],
-        BRD,
-        6
-      );
-      break;
-    }
     case 'cart': {
       const f = k.k === 'flush';
       nuts(14);
@@ -57922,12 +57570,6 @@ function mfPart(mb, it, hot, name) {
       }
       break;
     }
-    case 'thermo':
-      nuts(10, r + 4);
-      body(8, len - 8, r + 4, BR);
-      mb.tag('Термометр');
-      mfDial(mb, at(mid, r + 4), top, 14, 22, fr);
-      break;
     case 'flowm': {
       mb.tag('Расходомер');
       hx(0, 12, r + 5, NI);
@@ -58121,38 +57763,6 @@ function mfPart(mb, it, hot, name) {
       mb.obox(mfA(at(mid), down, r + 14), mfA(mfA(at(mid), down, r + 14), side, 30), 10, 4, RED);
       break;
     }
-    case 'drain':
-      nuts(10, r + 3);
-      body(8, len - 8, r + 4, BR);
-      mb.tag('Штуцер шланга');
-      mfRev(
-        mb,
-        at(mid),
-        fr,
-        [
-          [r, 8],
-          [r + 26, 8],
-          [r + 28, 10],
-          [r + 34, 5]
-        ],
-        BR,
-        12
-      );
-      mb.obox(at(mid, r + 6), at(mid, r + 6, 28), 10, 4, RED);
-      break;
-    case 'american':
-      hx(0, 18, r + 7, NI);
-      R(
-        18,
-        [
-          [0, r + 5],
-          [len - 36, r + 5]
-        ],
-        BRD,
-        24
-      );
-      hx(len - 18, 18, r + 5, BRD);
-      break;
     case 'adapter':
       hx(0, 14, r + 5, BRD);
       R(
@@ -58163,32 +57773,6 @@ function mfPart(mb, it, hot, name) {
         ],
         BR,
         20
-      );
-      break;
-    case 'tee':
-      body(0, len, r + 5, BR);
-      mfRev(
-        mb,
-        at(mid),
-        fr,
-        [
-          [r, r + 4],
-          [r + 24, r + 4]
-        ],
-        BR,
-        20
-      );
-      mfRev(
-        mb,
-        mfA(at(mid), fr, r + 24),
-        fr,
-        [
-          [0, (r + 6) / 0.866],
-          [8, (r + 6) / 0.866],
-          [9, 0.1]
-        ],
-        BRD,
-        6
       );
       break;
     case 'cap':
@@ -58874,63 +58458,24 @@ function mfPorts(e) {
 }
 /** An expansion vessel of the free assembly: the body about its axis it.ax, the connection nipple on the side it.nd, the wall bracket when it.brk. */
 function mfBuildVessel(mb, it, w) {
-  const { BR, BRD, DK } = MFK;
+  const { DK } = MFK;
   const k = it.k,
     { C, R, H, ax, nd } = it;
   mb.smooth(true);
   w.tag(`Бак расширительный ${k.vol || 12} л`);
-  mfRev(
-    w,
-    mfA(C, ax, -H / 2),
-    ax,
-    [
-      [0, 0.1],
-      [6, R * 0.45],
-      [18, R * 0.82],
-      [40, R],
-      [H - 40, R],
-      [H - 18, R * 0.82],
-      [H - 6, R * 0.45],
-      [H, 0.1]
-    ],
-    (MFC.tank || {}).col || '#c94b4b',
-    36
-  );
-  w.tag('Патрубок бака');
-  mfRev(
-    w,
-    mfA(C, nd, H / 2 - 4),
-    nd,
-    [
-      [0, 12],
-      [16, 12]
-    ],
-    BR,
-    16
-  );
-  mfRev(
-    w,
-    mfA(C, nd, H / 2 + 8),
-    nd,
-    [
-      [0, 15 / 0.866],
-      [12, 15 / 0.866]
-    ],
-    BRD,
-    6
-  );
-  w.tag('Ниппель подкачки');
-  mfRev(
-    w,
-    mfA(C, nd, -H / 2),
-    v3mul(nd, -1),
-    [
-      [0, 7],
-      [14, 7]
-    ],
-    DK,
-    10
-  );
+  // the model of the library by the volume; a plain body while it is not loaded
+  if (!mfPutVessel(w, +k.vol || 12, C, H, nd))
+    mfRev(
+      w,
+      mfA(C, ax, -H / 2),
+      ax,
+      [
+        [0, R],
+        [H, R]
+      ],
+      (MFC.tank || {}).col || '#c94b4b',
+      36
+    );
   if (it.brk) {
     w.tag('Кронштейн бака');
     mb.box(C[0] - 40, 0, C[2] - 60, C[0] + 40, 4, C[2] + 60, '#5a626b');
@@ -59212,59 +58757,18 @@ function mfBuild(mb, e, opt) {
       mb.smooth(true);
       w.tag(`Бак расширительный ${k.vol || 12} л (на стене)`);
       const { C, R, H } = it;
-      mfRev(
-        w,
-        [C[0], C[1], C[2] - H / 2],
-        [0, 0, 1],
-        [
-          [0, 0.1],
-          [6, R * 0.45],
-          [18, R * 0.82],
-          [40, R],
-          [H - 40, R],
-          [H - 18, R * 0.82],
-          [H - 6, R * 0.45],
-          [H, 0.1]
-        ],
-        (MFC.tank || {}).col || '#c94b4b',
-        36
-      );
-      w.tag('Патрубок бака');
-      const nd = it.up ? [0, 0, 1] : [0, 0, -1];
-      mfRev(
-        w,
-        mfA(C, nd, H / 2 - 4),
-        nd,
-        [
-          [0, 12],
-          [16, 12]
-        ],
-        BR,
-        16
-      );
-      mfRev(
-        w,
-        mfA(C, nd, H / 2 + 8),
-        nd,
-        [
-          [0, 15 / 0.866],
-          [12, 15 / 0.866]
-        ],
-        BRD,
-        6
-      );
-      w.tag('Ниппель подкачки');
-      mfRev(
-        w,
-        mfA(C, nd, -H / 2),
-        v3mul(nd, -1),
-        [
-          [0, 7],
-          [14, 7]
-        ],
-        DK,
-        10
-      );
+      if (!mfPutVessel(w, +k.vol || 12, C, H, it.up ? [0, 0, 1] : [0, 0, -1]))
+        mfRev(
+          w,
+          [C[0], C[1], C[2] - H / 2],
+          [0, 0, 1],
+          [
+            [0, R],
+            [H, R]
+          ],
+          (MFC.tank || {}).col || '#c94b4b',
+          36
+        );
       w.tag('Кронштейн бака');
       mb.box(C[0] - 40, 0, C[2] - 60, C[0] + 40, 4, C[2] + 60, '#5a626b');
       mfRev(
@@ -135590,7 +135094,7 @@ function mpCatalog() {
   const K = mpKinds(),
     by = new Map(MP_CATS.map(c => [c, []]));
   for (const k of Object.values(K))
-    if (!k.hide && !k.tece)
+    if (!k.hide && !k.tece && !mfArmCard(k.mfk || (k.id === 'vessel' ? 'vessel' : '')))
       by.get(k.cat).push({
         kind: k.id,
         prm: {},
@@ -135857,7 +135361,9 @@ function mpPorts(pt) {
       if (K.fam === 'tee3') {
         const C = mfA(pt.p, ax, len / 2),
           br = pt.r[1];
-        out.push(o('c', mfA(C, br, mpRad(pt) + (pt.k === 'tee' ? 33 : 34)), br, { pd: 16 }));
+        out.push(
+          o('c', mfA(C, br, mfTeeArm(mpRad(pt), MF_DNR) || mpRad(pt) + (pt.k === 'tee' ? 33 : 34)), br, { pd: 16 })
+        );
       }
       return out;
     }
@@ -156725,47 +156231,6 @@ const LIBMODELS = [
     ]
   },
   {
-    id: 'arm-safety-12',
-    section: 'plumbing',
-    type: 'mfarm',
-    brand: '—',
-    series: '',
-    art: '—',
-    name: 'Клапан предохранительный ½″ (красный колпак)',
-    def: true,
-    file: 'arm-safety-12.kmb',
-    bbox: [-16, -16, 0, 31, 16, 83],
-    tris: 988,
-    parts: ['body'],
-    meta: {
-      kind: 'safety',
-      thr: '1/2″',
-      out: 'x'
-    },
-    ports: [
-      {
-        id: 'a',
-        s: '',
-        d: 16,
-        p: [0, 0, 0],
-        dir: [0, 0, -1],
-        align: false,
-        mirrorX: false,
-        n: 'Вход, ½″ (снизу)'
-      },
-      {
-        id: 'o',
-        s: '',
-        d: 16,
-        p: [31, 0, 30.27],
-        dir: [1, 0, 0],
-        align: false,
-        mirrorX: false,
-        n: 'Сброс, ½″ внутр. резьба'
-      }
-    ]
-  },
-  {
     id: 'base-dcab',
     section: 'plumbing',
     type: 'dcab',
@@ -164468,6 +163933,7 @@ const LIBMODELS = [
       card: 'Крестовина резьбовая',
       var: '1″',
       kind: 'cross',
+      len: 69,
       tp: {
         a: '1″',
         b: '1″',
@@ -164535,6 +164001,7 @@ const LIBMODELS = [
       card: 'Крестовина резьбовая',
       var: '½″',
       kind: 'cross',
+      len: 46,
       tp: {
         a: '1/2″',
         b: '1/2″',
@@ -164602,6 +164069,7 @@ const LIBMODELS = [
       card: 'Крестовина резьбовая',
       var: '¾″',
       kind: 'cross',
+      len: 53,
       tp: {
         a: '3/4″',
         b: '3/4″',
@@ -164648,6 +164116,150 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Порт D, ¾″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-elbow-1',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Угольник 90° 1″ вн./вн., латунь',
+    def: false,
+    file: 'mffit-elbow-1.kmb',
+    bbox: [-57, -20.5, -20.5, 0, 20.5, 36.5],
+    tris: 626,
+    parts: ['body'],
+    meta: {
+      label: 'Угольник 90° 1″',
+      card: 'Угольник 90° резьбовой',
+      var: '1″',
+      kind: 'elbow',
+      arm: 36.5,
+      tp: {
+        a: '1″',
+        b: '1″'
+      },
+      as: 'elbow'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 25,
+        p: [0, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, 1″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 25,
+        p: [-36.5, 0, 36.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, 1″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-elbow-12',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Угольник 90° ½″ вн./вн., латунь',
+    def: false,
+    file: 'mffit-elbow-12.kmb',
+    bbox: [-37, -14, -14, 0, 14, 23],
+    tris: 645,
+    parts: ['body'],
+    meta: {
+      label: 'Угольник 90° ½″',
+      card: 'Угольник 90° резьбовой',
+      var: '½″',
+      kind: 'elbow',
+      arm: 23,
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      as: 'elbow'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [-23, 0, 23],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mffit-elbow-34',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Резьбовые фитинги',
+    art: '—',
+    name: 'Угольник 90° ¾″ вн./вн., латунь',
+    def: false,
+    file: 'mffit-elbow-34.kmb',
+    bbox: [-45, -16.5, -16.5, 0, 16.5, 28.5],
+    tris: 628,
+    parts: ['body'],
+    meta: {
+      label: 'Угольник 90° ¾″',
+      card: 'Угольник 90° резьбовой',
+      var: '¾″',
+      kind: 'elbow',
+      arm: 28.5,
+      tp: {
+        a: '3/4″',
+        b: '3/4″'
+      },
+      as: 'elbow'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, ¾″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [-28.5, 0, 28.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, ¾″ вн. резьба'
       }
     ]
   },
@@ -166284,6 +165896,97 @@ const LIBMODELS = [
     ]
   },
   {
+    id: 'mffit-pipe-cold',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Трубы PPR',
+    art: '—',
+    name: 'Отрезок трубы PPR Ø20, синяя (холодная вода), длина 100 мм',
+    def: false,
+    file: 'mffit-pipe-cold.kmb',
+    bbox: [0, -10, -10, 100, 10, 10],
+    tris: 192,
+    parts: ['body'],
+    meta: {
+      label: 'Отрезок трубы PPR Ø20 синий',
+      card: 'Отрезок трубы PPR',
+      var: 'синий',
+      kind: 'pipe',
+      len: 100,
+      flow: 'x',
+      tp: {},
+      as: 'pipe'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, Ø20'
+      }
+    ]
+  },
+  {
+    id: 'mffit-pipe-hot',
+    section: 'plumbing',
+    type: 'mffit',
+    brand: '—',
+    series: 'Трубы PPR',
+    art: '—',
+    name: 'Отрезок трубы PPR Ø20, красная (горячая вода), длина 100 мм',
+    def: false,
+    file: 'mffit-pipe-hot.kmb',
+    bbox: [0, -10, -10, 100, 10, 10],
+    tris: 192,
+    parts: ['body'],
+    meta: {
+      label: 'Отрезок трубы PPR Ø20 красный',
+      card: 'Отрезок трубы PPR',
+      var: 'красный',
+      kind: 'pipe',
+      len: 100,
+      flow: 'x',
+      tp: {}
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, Ø20'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [100, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, Ø20'
+      }
+    ]
+  },
+  {
     id: 'mffit-tee-1-1-12',
     section: 'plumbing',
     type: 'mffit',
@@ -166301,6 +166004,7 @@ const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '1″×1″×½″',
       kind: 'tee',
+      len: 56,
       tp: {
         a: '1″',
         b: '1″',
@@ -166358,6 +166062,7 @@ const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '1″×1″×¾″',
       kind: 'tee',
+      len: 62,
       tp: {
         a: '1″',
         b: '1″',
@@ -166415,11 +166120,13 @@ const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '½″',
       kind: 'tee',
+      len: 46,
       tp: {
         a: '1/2″',
         b: '1/2″',
         c: '1/2″'
-      }
+      },
+      as: 'tee'
     },
     ports: [
       {
@@ -166472,11 +166179,13 @@ const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '¾″',
       kind: 'tee',
+      len: 53,
       tp: {
         a: '3/4″',
         b: '3/4″',
         c: '3/4″'
-      }
+      },
+      as: 'tee'
     },
     ports: [
       {
@@ -166529,6 +166238,7 @@ const LIBMODELS = [
       card: 'Тройник резьбовой',
       var: '¾″×¾″×½″',
       kind: 'tee',
+      len: 56,
       tp: {
         a: '3/4″',
         b: '3/4″',
@@ -166591,7 +166301,8 @@ const LIBMODELS = [
       tp: {
         a: '1″',
         b: '1″'
-      }
+      },
+      as: 'american'
     },
     ports: [
       {
@@ -166639,7 +166350,8 @@ const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      as: 'american'
     },
     ports: [
       {
@@ -166687,7 +166399,8 @@ const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'american'
     },
     ports: [
       {
@@ -166871,11 +166584,13 @@ const LIBMODELS = [
       card: 'Клапан смесительный термостатический',
       var: '1″',
       kind: 'mix',
+      len: 70,
       tp: {
         a: '1″',
         b: '1″',
         c: '1″'
-      }
+      },
+      as: 'tmix'
     },
     ports: [
       {
@@ -166907,6 +166622,65 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Порт C, 1″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfpmp-mix3-34',
+    section: 'plumbing',
+    type: 'mfpmp',
+    brand: '—',
+    series: 'Смесительные узлы',
+    art: '—',
+    name: 'Клапан трёхходовой смесительный ¾″, ручка сверху, накидные гайки на проходе',
+    def: false,
+    file: 'mfpmp-mix3-34.kmb',
+    bbox: [0, -18, -82, 134, 18, 44.25],
+    tris: 1864,
+    parts: ['body'],
+    meta: {
+      label: 'Клапан трёхходовой ¾″',
+      card: 'Клапан трёхходовой смесительный',
+      var: '¾″',
+      kind: 'mix3',
+      len: 134,
+      tp: {
+        a: '3/4″',
+        b: '3/4″',
+        c: '3/4″'
+      },
+      as: 'mix3'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт A, ¾″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 20,
+        p: [134, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Порт B, ¾″ нар. резьба'
+      },
+      {
+        id: 'c',
+        s: '',
+        d: 20,
+        p: [67, 0, -82],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Порт C (снизу), ¾″ нар. резьба'
       }
     ]
   },
@@ -167071,7 +166845,8 @@ const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'reducer'
     },
     ports: [
       {
@@ -167097,6 +166872,137 @@ const LIBMODELS = [
     ]
   },
   {
+    id: 'mfrdc-safety-118',
+    section: 'plumbing',
+    type: 'mfrdc',
+    brand: '—',
+    series: 'Клапаны предохранительные',
+    art: '—',
+    name: 'Клапан предохранительный ½″ нар./вн., красный колпак, высота 83 мм',
+    def: false,
+    file: 'mfrdc-safety-118.kmb',
+    bbox: [-16, -16, 0, 31, 16, 83],
+    tris: 988,
+    parts: ['body'],
+    meta: {
+      label: 'Клапан предохранительный ½″ (83 мм)',
+      card: 'Клапан предохранительный',
+      var: '½″ · 83 мм',
+      kind: 'safety',
+      len: 83,
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      as: 'safety'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход (снизу), ½″ нар. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [31, 0, 30.27],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход (сбоку), ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfrdc-safety-128',
+    section: 'plumbing',
+    type: 'mfrdc',
+    brand: '—',
+    series: 'Клапаны предохранительные',
+    art: '—',
+    name: 'Клапан предохранительный ½″ вн./вн., красный колпак, высота 70 мм',
+    def: false,
+    file: 'mfrdc-safety-128.kmb',
+    bbox: [-16, -16, 0, 31, 16, 70],
+    tris: 938,
+    parts: ['body'],
+    meta: {
+      label: 'Клапан предохранительный ½″ (70 мм)',
+      card: 'Клапан предохранительный',
+      var: '½″ · 70 мм',
+      kind: 'safety',
+      len: 70,
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      }
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход (снизу), ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [31, 0, 17.27],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход (сбоку), ½″ вн. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfrdc-thermo-12',
+    section: 'plumbing',
+    type: 'mfrdc',
+    brand: '—',
+    series: 'Манометры и термометры',
+    art: '—',
+    name: 'Термометр биметаллический Ø100 мм, погружной щуп, штуцер ½″ нар.',
+    def: false,
+    file: 'mfrdc-thermo-12.kmb',
+    bbox: [-50, -50, -34.5, 50, 50, 34.6],
+    tris: 548,
+    parts: ['body'],
+    meta: {
+      label: 'Термометр Ø100',
+      card: 'Термометр',
+      var: 'Ø100 · ½″',
+      kind: 'thermo',
+      tp: {
+        a: '1/2″'
+      },
+      as: 'thermo'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ½″ нар. резьба'
+      }
+    ]
+  },
+  {
     id: 'mftnk-grey-8',
     section: 'plumbing',
     type: 'mftnk',
@@ -167117,7 +167023,8 @@ const LIBMODELS = [
       tp: {
         a: '1/2″'
       },
-      thrBy: 'наружный диаметр штуцера 19 мм'
+      thrBy: 'наружный диаметр штуцера 19 мм',
+      vol: 8
     },
     ports: [
       {
@@ -167152,7 +167059,8 @@ const LIBMODELS = [
       kind: 'tank',
       tp: {
         a: '3/4″'
-      }
+      },
+      vol: 18
     },
     ports: [
       {
@@ -167187,7 +167095,8 @@ const LIBMODELS = [
       kind: 'tank',
       tp: {
         a: '3/4″'
-      }
+      },
+      vol: 24
     },
     ports: [
       {
@@ -167222,7 +167131,8 @@ const LIBMODELS = [
       kind: 'tank',
       tp: {
         a: '3/4″'
-      }
+      },
+      vol: 35
     },
     ports: [
       {
@@ -167258,7 +167168,8 @@ const LIBMODELS = [
       tp: {
         a: '1/2″'
       },
-      thrBy: 'наружный диаметр штуцера 19 мм'
+      thrBy: 'наружный диаметр штуцера 19 мм',
+      vol: 8
     },
     ports: [
       {
@@ -167293,7 +167204,8 @@ const LIBMODELS = [
       kind: 'tank',
       tp: {
         a: '3/4″'
-      }
+      },
+      vol: 18
     },
     ports: [
       {
@@ -167305,6 +167217,56 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Присоединение, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-balance-12',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Клапан запорно-балансировочный ½″ вн./вн., красный маховик, длина 49 мм',
+    def: false,
+    file: 'mfvlv-balance-12.kmb',
+    bbox: [-6.25, -29.35, -16, 53.75, 29.35, 63],
+    tris: 5731,
+    parts: ['body'],
+    meta: {
+      label: 'Клапан балансировочный ½″',
+      card: 'Клапан балансировочный',
+      var: '½″ вн./вн.',
+      kind: 'balance',
+      len: 49.3,
+      flow: 'x',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      top: [0, 0, 1],
+      as: 'balance'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [49.3, 0, 0],
+        dir: [1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ вн. резьба'
       }
     ]
   },
@@ -167331,7 +167293,8 @@ const LIBMODELS = [
       tp: {
         a: '1″',
         b: '1″'
-      }
+      },
+      as: 'flag'
     },
     ports: [
       {
@@ -167379,7 +167342,8 @@ const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      as: 'flag'
     },
     ports: [
       {
@@ -167427,7 +167391,8 @@ const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      as: 'ballbf'
     },
     ports: [
       {
@@ -167475,7 +167440,8 @@ const LIBMODELS = [
       tp: {
         a: '1″',
         b: '1″'
-      }
+      },
+      as: 'ballbf'
     },
     ports: [
       {
@@ -167523,7 +167489,8 @@ const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'flag'
     },
     ports: [
       {
@@ -167571,7 +167538,8 @@ const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'ballbf'
     },
     ports: [
       {
@@ -167593,6 +167561,42 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-drain-12',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран дренажный ½″ нар., штуцер под шланг, чёрная ручка',
+    def: false,
+    file: 'mfvlv-drain-12.kmb',
+    bbox: [-23, -33.65, 0, 15, 15, 70.5],
+    tris: 1397,
+    parts: ['body'],
+    meta: {
+      label: 'Кран дренажный ½″',
+      card: 'Кран дренажный',
+      var: '½″ нар.',
+      kind: 'drain',
+      tp: {
+        a: '1/2″'
+      },
+      as: 'drain'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Присоединение, ½″ нар. резьба'
       }
     ]
   },
@@ -167763,7 +167767,8 @@ const LIBMODELS = [
       tp: {
         a: '1/2″',
         b: '1/2″'
-      }
+      },
+      as: 'ball'
     },
     ports: [
       {
@@ -167859,7 +167864,8 @@ const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'ball'
     },
     ports: [
       {
@@ -167953,7 +167959,8 @@ const LIBMODELS = [
       tp: {
         a: '3/4″',
         b: '3/4″'
-      }
+      },
+      as: 'tvalve'
     },
     ports: [
       {
@@ -167975,6 +167982,55 @@ const LIBMODELS = [
         align: false,
         mirrorX: false,
         n: 'Выход, ¾″ нар. резьба'
+      }
+    ]
+  },
+  {
+    id: 'mfvlv-union-12',
+    section: 'plumbing',
+    type: 'mfvlv',
+    brand: '—',
+    series: 'Краны и вентили',
+    art: '—',
+    name: 'Кран шаровой ½″ с американкой, красная ручка, длина 58 мм',
+    def: false,
+    file: 'mfvlv-union-12.kmb',
+    bbox: [-17.35, -17.35, 0.05, 36.75, 17.35, 109],
+    tris: 2752,
+    parts: ['body'],
+    meta: {
+      label: 'Кран с американкой ½″',
+      card: 'Кран шаровой с американкой',
+      var: '½″',
+      kind: 'ballam',
+      len: 58.1,
+      flow: 'z',
+      tp: {
+        a: '1/2″',
+        b: '1/2″'
+      },
+      as: 'ballam'
+    },
+    ports: [
+      {
+        id: 'a',
+        s: '',
+        d: 16,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'Вход, ½″ вн. резьба'
+      },
+      {
+        id: 'b',
+        s: '',
+        d: 16,
+        p: [0, 0, 58.1],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'Выход, ½″ нар. резьба'
       }
     ]
   },
@@ -213073,77 +213129,263 @@ function hsSolve(hoses, env) {
 
 
 /** Kinds that sit in the run with two ports (the model is as long as the part, its flow along the run). */
-const MFARM_2 = ['evalve', 'meter', 'pump', 'flush', 'filter', 'check'];
-/** Kinds that stand on a branch of the run with one port (a plain pipe piece carries the model). */
-const MFARM_1 = ['gauge', 'air', 'safety'];
+const MFARM_2 = [
+  'evalve',
+  'meter',
+  'pump',
+  'flush',
+  'filter',
+  'check',
+  'ball',
+  'ballbf',
+  'flag',
+  'ballam',
+  'balance',
+  'tvalve',
+  'tvbal',
+  'mix3',
+  'tmix',
+  'reducer',
+  'american',
+  'pipe'
+];
+/** Kinds that stand on a branch of the run with one port: a ready tee of the thread of the line carries the model (gauge, thermometer, air vent), a tee3 kind (drain) is the tee with the model on its branch. */
+const MFARM_1 = ['gauge', 'air', 'thermo', 'drain'];
+/** Kinds that end the run with one model: the inlet is at the start of the part, the outlet looks aside (the safety valve). */
+const MFARM_E = ['safety'];
+/** Types of the records of the library that draw the kinds of the node (the record names the kind in meta.as; the records of mfarm in meta.kind). */
+const MFARM_TYPES = ['mfarm', 'mfvlv', 'mfrdc', 'mfpmp', 'mftnk', 'mffit', 'mffil', 'mfmtr'];
 /** The smallest and the largest stretch of a model to the thread of the line. */
 const MFARM_SC = [0.6, 1.7];
-/** Records of the models of one kind of armature. */
-const armRecsOf = kind => libModelsOf('plumbing', 'mfarm').filter(r => r.meta && r.meta.kind === kind);
+/** Records of the models of one kind of armature (any type of the library that names the kind: meta.as, for mfarm also meta.kind). */
+const armRecsOf = kind0 => {
+  // the thermostatic valve with a preset is drawn by the model of the thermostatic valve
+  const kind = kind0 === 'tvbal' ? 'tvalve' : kind0;
+  return MFARM_TYPES.flatMap(t => libModelsOf('plumbing', t)).filter(
+    r => r.meta && (r.meta.as === kind || (r.type === 'mfarm' && r.meta.kind === kind))
+  );
+};
+/** The thread of a record (the thread of the whole part, else of its first port). */
+const armThr = r => r.meta.thr || (r.meta.tp && r.meta.tp.a) || null;
+/**
+ * True when a kind of the node has a card of its own in the catalogue of the constructor: a model of the library (not of the chain-only type mfarm) names it, so the
+ * generated position of the kind is not offered any more (the old projects keep the kind, its graphics is the model).
+ */
+const mfArmCard = kind =>
+  kind === 'vessel' || kind === 'tank'
+    ? libModelsOf('plumbing', 'mftnk').some(r => r.meta && r.meta.vol)
+    : armRecsOf(kind).some(r => r.type !== 'mfarm');
 
 /** Part of the 3D key of the node: which armature models are loaded (the node is rebuilt when one arrives). */
 function mfArmKey() {
-  return libModelsOf('plumbing', 'mfarm')
+  return MFARM_TYPES.flatMap(t => libModelsOf('plumbing', t))
+    .filter(r => r.meta && (r.meta.as || r.type === 'mfarm'))
     .map(r => (libModelReady(r.id) ? 1 : 0))
     .join('');
 }
 /**
- * The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm) } or null.
- * The record with the thread nearest to the line is taken (dnr — radius by thread), a model of another thread is stretched evenly to the radius of the line.
+ * The record of a kind for a line of the pipe radius r: the one with the thread nearest to the line (dnr — radius by thread); a record that is told for the hot or
+ * the cold line only (meta.hot) is taken by hot.
  */
-function mfArmGeo(kind, r, dnr) {
-  if (!MFARM_2.includes(kind)) return null;
+function armPick(kind, r, dnr, hot) {
   let best = null,
     bd = 1e9;
   for (const rec of armRecsOf(kind)) {
-    const rm = dnr[rec.meta.thr] || r;
+    if (rec.meta.hot != null && !!rec.meta.hot !== !!hot) continue;
+    const rm = dnr[armThr(rec)] || r;
     if (Math.abs(rm - r) < bd) {
       bd = Math.abs(rm - r);
       best = { rec, rm };
     }
   }
-  if (!best || !(best.rec.meta.len > 0)) return null;
-  const s = best.rec.meta.fixed ? 1 : Math.max(MFARM_SC[0], Math.min(MFARM_SC[1], r / best.rm));
-  return { rec: best.rec, s, len: Math.round(best.rec.meta.len * s * 10) / 10 };
+  return best;
 }
-/** The record of the model of a one-port kind (pressure gauge, air vent, safety valve) or null. */
-function armOne(kind) {
-  return MFARM_1.includes(kind) ? armRecsOf(kind)[0] || null : null;
+/**
+ * The model of an in-line part of a kind for a line of the pipe radius r: { rec, s (stretch), len (port to port, mm) } or null.
+ * The record with the thread nearest to the line is taken, a model of another thread is stretched evenly to the radius of the line.
+ * A branch kind (gauge, air vent, thermometer, drain) takes the length of the ready tee that carries its model; an elbow gives its arm.
+ */
+function mfArmGeo(kind, r, dnr, hot) {
+  const k2 = MFARM_2.includes(kind),
+    k1 = MFARM_1.includes(kind) || MFARM_E.includes(kind);
+  if (!k2 && !k1 && kind !== 'elbow' && kind !== 'tee') return null;
+  const best = armPick(kind === 'tee' || kind === 'drain' || MFARM_1.includes(kind) ? 'tee' : kind, r, dnr, hot);
+  if (!best) return null;
+  const m = best.rec.meta,
+    len = kind === 'elbow' ? m.arm : m.len;
+  if (!(len > 0)) return null;
+  const s = m.fixed || kind === 'pipe' ? 1 : Math.max(MFARM_SC[0], Math.min(MFARM_SC[1], r / best.rm));
+  return { rec: best.rec, s, len: Math.round(len * s * 10) / 10 };
+}
+/** The distance of the branch end of the tee model of the line from the axis of the run (the arm of the branch), mm, or 0 without a model. */
+function mfTeeArm(r, dnr) {
+  const G = mfArmGeo('tee', r, dnr);
+  const c = G && G.rec.ports.find(q => q.id === 'c');
+  if (!c) return 0;
+  const a = G.rec.ports[0].p,
+    b = G.rec.ports[1].p;
+  const f = norm3([b[0] - a[0], b[1] - a[1], b[2] - a[2]]),
+    v = [c.p[0] - a[0], c.p[1] - a[1], c.p[2] - a[2]],
+    k = v[0] * f[0] + v[1] * f[1] + v[2] * f[2];
+  return Math.round(Math.hypot(v[0] - f[0] * k, v[1] - f[1] * k, v[2] - f[2] * k) * G.s * 10) / 10;
+}
+/** The unit vector of a record port (the direction it looks out) in the frame of the model. */
+const armDir = q => q.dir;
+/**
+ * The map of the model of a two-port part into the node: the flow of the model (from its port a to b) goes along d from A, its top (meta.top, else +z; +x when the flow
+ * is along z) goes along up, the third axis across; s is the stretch of the model, sl the stretch along the flow only (a piece of pipe).
+ */
+function armMap2(rec, A, d, up, s, sl) {
+  const pa = rec.ports[0].p,
+    pb = rec.ports[1].p;
+  const f = norm3([pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]]);
+  let t = rec.meta.top || [0, 0, 1];
+  if (Math.abs(t[0] * f[0] + t[1] * f[1] + t[2] * f[2]) > 0.9) t = Math.abs(f[0]) > 0.9 ? [0, 0, 1] : [1, 0, 0];
+  const k = t[0] * f[0] + t[1] * f[1] + t[2] * f[2];
+  t = norm3([t[0] - f[0] * k, t[1] - f[1] * k, t[2] - f[2] * k]);
+  const sl2 = cross3(t, f),
+    Y = cross3(up, d),
+    sf = sl || s;
+  return (x, y, z) => {
+    const a = x - pa[0],
+      b = y - pa[1],
+      c = z - pa[2];
+    const qf = a * f[0] + b * f[1] + c * f[2],
+      qs = a * sl2[0] + b * sl2[1] + c * sl2[2],
+      qt = a * t[0] + b * t[1] + c * t[2];
+    return [0, 1, 2].map(i => A[i] + d[i] * qf * sf + Y[i] * qs * s + up[i] * qt * s);
+  };
+}
+/**
+ * The map of a one-port model that stands on its port at P: the body goes along T (the way from the port), the face (local +y, or meta.face) to Fr, the third axis across.
+ */
+function armMap1(rec, P, T, Fr, s) {
+  const q = rec.ports[0],
+    pa = q.p;
+  const t = norm3(armDir(q).map(v => -v));
+  let y = rec.meta.face || [0, 1, 0];
+  if (Math.abs(y[0] * t[0] + y[1] * t[1] + y[2] * t[2]) > 0.9) y = [1, 0, 0];
+  const k = y[0] * t[0] + y[1] * t[1] + y[2] * t[2];
+  y = norm3([y[0] - t[0] * k, y[1] - t[1] * k, y[2] - t[2] * k]);
+  const x = cross3(y, t);
+  const kk = Fr[0] * T[0] + Fr[1] * T[1] + Fr[2] * T[2];
+  const F = norm3([Fr[0] - T[0] * kk, Fr[1] - T[1] * kk, Fr[2] - T[2] * kk]),
+    S = cross3(F, T);
+  return (u, v, w) => {
+    const a = u - pa[0],
+      b = v - pa[1],
+      c = w - pa[2];
+    const qx = a * x[0] + b * x[1] + c * x[2],
+      qy = a * y[0] + b * y[1] + c * y[2],
+      qt = a * t[0] + b * t[1] + c * t[2];
+    return [0, 1, 2].map(i => P[i] + (S[i] * qx + F[i] * qy + T[i] * qt) * s);
+  };
 }
 /**
  * Puts the model of the part of the item it of the chain (it.k.k, the start A, the direction d, the length, the radius, the top it.tp, the front it.br); returns
- * false when the kind has no model or it is not loaded (the plain stub is drawn then). carrier() draws the piece of the run that carries a one-port part.
- * up — the direction of the top of the part in the node frame; vert — the run is vertical.
+ * false when the kind has no model or it is not loaded (the plain stub is drawn then). up — the direction of the top of the part in the node frame; vert — the run
+ * is vertical; hot — the line of the hot water (the colour of a piece of pipe). A one-port kind stands on the branch of a ready tee that is put on the run (the model
+ * of the tee is the carrier), the tee kind and the drain are the tee with the model on the branch (towards front), the safety valve is one model that ends the run.
  */
-function mfPutArm(mb, it, up, front, vert, dnr, carrier) {
+function mfPutArm(mb, it, up, front, vert, dnr, hot) {
   const kind = it.k.k;
   const A = it.A,
     d = it.d;
-  const G2 = mfArmGeo(kind, it.r, dnr);
+  const G2 = MFARM_2.includes(kind) ? mfArmGeo(kind, it.r, dnr, hot) : null;
   if (G2) {
     const m = libModel(G2.rec.id);
     if (!m) return false;
     // a strainer hangs from the run: on a vertical run its top is turned away from the room, so that it hangs towards the room
-    const Z = G2.rec.meta.hang && vert ? [-up[0], -up[1], -up[2]] : up,
-      X = d,
-      Y = cross3(Z, X),
-      s = G2.s;
-    libModelPut(mb, m, ['body'], (x, y, z) => [0, 1, 2].map(i => A[i] + (X[i] * x + Y[i] * y + Z[i] * z) * s));
+    const Z = G2.rec.meta.hang && vert ? [-up[0], -up[1], -up[2]] : up;
+    // a piece of pipe is stretched along the run to its length, the others keep their length (the layout is by the length of the model)
+    const sl = kind === 'pipe' ? it.len / G2.rec.meta.len : 0;
+    libModelPut(mb, m, ['body'], armMap2(G2.rec, A, d, Z, G2.s, sl));
     return true;
   }
-  const rec = armOne(kind);
-  if (!rec) return false;
-  const m = libModel(rec.id);
+  if (MFARM_E.includes(kind)) {
+    const rec = armRecsOf(kind)[0],
+      m = rec && libModel(rec.id);
+    if (!m) return false;
+    // the inlet at the start of the part looking back along the run, the cap forward, the outlet down (the room side on a vertical run)
+    const T = d,
+      Fr = vert ? front : [-up[0], -up[1], -up[2]];
+    libModelPut(mb, m, ['body'], armMap1(rec, A, T, [-Fr[0], -Fr[1], -Fr[2]], 1));
+    return true;
+  }
+  if (kind === 'tee' || MFARM_1.includes(kind)) {
+    const tee = mfArmGeo('tee', it.r, dnr, hot);
+    const mt = tee && libModel(tee.rec.id);
+    if (!mt) return false;
+    // the tee: the branch goes towards the room for the tee kinds, towards the top for the gauge, the thermometer and the air vent
+    const br = kind === 'tee' || kind === 'drain' ? front : up;
+    const tmap = armMap2({ ...tee.rec, meta: { ...tee.rec.meta, top: [0, 0, 1] } }, A, d, br, tee.s, 0);
+    libModelPut(mb, mt, ['body'], tmap);
+    if (kind === 'tee') return true;
+    const rec = armRecsOf(kind)[0],
+      m = rec && libModel(rec.id);
+    if (!m) return true;
+    const c = tee.rec.ports.find(q => q.id === 'c');
+    const P = c ? tmap(...c.p) : mfA2(A, d, it.len / 2, br, tee.rec.meta.len / 2);
+    libModelPut(mb, m, ['body'], armMap1(rec, P, br, kind === 'drain' ? up : front, 1));
+    return true;
+  }
+  return false;
+}
+/**
+ * Puts the model of an expansion vessel (the tank of the library with the volume nearest to the wanted one) into the builder: the body about its axis, the nipple on the
+ * side nd, the body centred at C and stretched evenly to the height H of the vessel; false while there is no model or it is not loaded.
+ */
+function mfPutVessel(mb, vol, C, H, nd) {
+  let rec = null,
+    bd = 1e9;
+  for (const r of libModelsOf('plumbing', 'mftnk'))
+    if (r.meta && r.meta.vol && Math.abs(r.meta.vol - vol) < bd) {
+      bd = Math.abs(r.meta.vol - vol);
+      rec = r;
+    }
+  const m = rec && libModel(rec.id);
   if (!m) return false;
-  // one port at the middle of the piece, the stem along the top, the face (or the outlet) to the room, a vertical run — along it
-  const Z = up,
-    R = vert ? d : front;
-  const k = R[0] * Z[0] + R[1] * Z[1] + R[2] * Z[2];
-  const Y = norm3([R[0] - Z[0] * k, R[1] - Z[1] * k, R[2] - Z[2] * k]),
-    X = cross3(Y, Z),
-    P = [0, 1, 2].map(i => A[i] + d[i] * (it.len / 2));
-  carrier();
-  libModelPut(mb, m, ['body'], (x, y, z) => [0, 1, 2].map(i => P[i] + X[i] * x + Y[i] * y + Z[i] * z));
+  const q = rec.ports[0],
+    t = norm3(q.dir.map(v => -v));
+  const bb = m.bbox,
+    lo = Array.isArray(bb[0]) ? bb[0] : bb.slice(0, 3),
+    hi = Array.isArray(bb[0]) ? bb[1] : bb.slice(3, 6);
+  const ext = [0, 1, 2].reduce((a, i) => a + Math.abs(t[i]) * (hi[i] - lo[i]), 0),
+    qc = [0, 1, 2].reduce((a, i) => a + ((lo[i] + hi[i]) / 2 - q.p[i]) * t[i], 0);
+  const s = ext > 1 ? H / ext : 1,
+    T = [-nd[0], -nd[1], -nd[2]];
+  const P = [0, 1, 2].map(i => C[i] - T[i] * qc * s);
+  libModelPut(mb, m, ['body'], armMap1(rec, P, T, [0, 1, 0], s));
+  return true;
+}
+/** The point at s along d and h along h from A. */
+const mfA2 = (A, d, s, h, hh) => [0, 1, 2].map(i => A[i] + d[i] * s + h[i] * hh);
+/**
+ * Puts the model of a 90° elbow (the turn fitting) into the item it of the chain (the start A, the direction d, the direction after the turn d2, the arm it.len);
+ * false while there is no model or it is not loaded. The port a of the model is at A looking back along the run, the port b looks out along d2.
+ */
+function mfPutElbow(mb, it, dnr) {
+  const G = mfArmGeo('elbow', it.r, dnr);
+  const m = G && libModel(G.rec.id);
+  if (!m) return false;
+  const pa = G.rec.ports[0].p,
+    x = norm3(G.rec.ports[0].dir.map(v => v)),
+    z = norm3(G.rec.ports[1].dir),
+    y = cross3(z, x);
+  const d = it.d,
+    d2 = it.d2,
+    n = cross3(d, d2),
+    s = G.s;
+  // the local x (out of the port a) goes along −d, the local z (out of the port b) along d2
+  libModelPut(mb, m, ['body'], (u, v, w) => {
+    const a = u - pa[0],
+      b = v - pa[1],
+      c = w - pa[2];
+    const qx = a * x[0] + b * x[1] + c * x[2],
+      qy = a * y[0] + b * y[1] + c * y[2],
+      qz = a * z[0] + b * z[1] + c * z[2];
+    return [0, 1, 2].map(i => it.A[i] + (-d[i] * qx + n[i] * qy + d2[i] * qz) * s);
+  });
   return true;
 }
 /** Record of the leak-protection controller (the module of Neptun Base): { rec, w, h, d } or null. */

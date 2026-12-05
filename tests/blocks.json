@@ -1487,5 +1487,14 @@
   "837-pipe-holders-browser.test.js": [
     "plumbing",
     "view3d"
+  ],
+  "840-mj1-models.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "841-mj1-models-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
   ]
 }

@@ -45,10 +45,10 @@
     ok(card('Фильтры и водоподготовка', 'Фильтр-колба').variants.length >= 5, 'flasks');
     ok(card('Фильтры и водоподготовка', 'Фильтр магистральный').variants[0].mfr === 'Гейзер', 'Гейзер BB20');
     ok(card('Фильтры и водоподготовка', 'Фильтр промывной с манометром').variants[0].art === 'VT.389.N.04', 'Valtec article from the datasheet');
-    ok(card('Насосы и смесительные узлы', 'Бак расширительный').variants.length === 7, 'tanks: the wall tank + 6 models');
+    ok(card('Насосы и смесительные узлы', 'Бак расширительный').variants.length === 6, 'tanks: 6 models (the generated wall tank is not offered)');
     ok(card('Насосы и смесительные узлы', 'Насос циркуляционный').variants.length === 6, 'pumps: the parametric one + 5 models');
-    ok(card('Краны и вентили', 'Кран шаровой с «бабочкой»').variants.length === 7, 'butterfly valves: the parametric one + 3 sizes × 2');
-    ok(card('Краны и вентили', 'Кран шаровой с рычагом').variants.length === 5, 'lever valves: the parametric one + 4');
+    ok(card('Краны и вентили', 'Кран шаровой с «бабочкой»').variants.length === 6, 'butterfly valves: 3 sizes × 2');
+    ok(card('Краны и вентили', 'Кран шаровой с рычагом').variants.length === 4, 'lever valves: 4 models');
     ok(card('Редукторы, манометры, термометры', 'Редуктор давления'), 'reducer');
     ok(card('Счётчики', 'Счётчик воды').variants.length === 2, 'meters: the parametric one + the model');
     // --- 2. the node and the ports of a block

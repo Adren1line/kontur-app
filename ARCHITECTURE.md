@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.137 — коллекторный узел: модели вместо генерации
+
+- `plumbing/manifold-arm.js` (`mfArmCard`, `meta.as`), `manifold.js`, `manifold-parts.js`; новые записи `mfvlv-union-12`, `mfvlv-drain-12`, `mfvlv-balance-12`, `mfpmp-mix3-34`, `mfrdc-safety-118/128`, `mfrdc-thermo-12`, `mffit-elbow-*`, отрезок PPR; `arm-safety-12` удалён. Эталон `villa` обновлён. Тесты 840, 841; предел карточек в категории (760) поднят до 18.
+
 ## v59.136 — держатели труб: профиль, семейство PE, отступ от фитингов
 
 - `plumbing/pipe-holders.js`: `bandExtrude`, `fanExtrude`, `triOut`, `pexSection`; `holdOff`, `holderKeepOut`, `holderClear`; `pipe-bundles.js` — станции пакета сдвигаются с фитингов; `pipe-network.js` `rawClamps` — то же для одиночных хомутов. Эталон `villa` обновлён. Тесты 836, 837.

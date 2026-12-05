@@ -1,0 +1,40 @@
+newmtl mat1
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 1 1 1
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
+newmtl mat8
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 0.8 0.8 0.8
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
+newmtl mat9
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 0.87059 0.72157 0.52941
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
+newmtl mat11
+Ns 250
+Ka 1.0 1.0 1.0
+Kd 0.72157 0.21961 0.21176
+Ks 0 0 0
+Ke 0.0 0.0 0.0
+Ni 1.0
+d 1
+illum 1
+
