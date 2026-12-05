@@ -5,6 +5,7 @@
  * low-voltage cabinet. The local frame of a device: origin on the mounting surface (the wall face, the ceiling), +y into the room, z absolute (element's z is the centre).
  */
 import { MB } from '../../core/mesh.js';
+import { libModel, libModelPut, libModelsOf } from '../catalog/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { netModel } from './net-data.js';
 
@@ -13,7 +14,35 @@ const N3_WHITE = '#eef0f2',
   N3_DARK = '#1d2024',
   N3_LED = '#6fe08a',
   N3_METAL = '#b9bec4';
-/** Builds the meshes of a device into mb (local frame); returns nothing. */
+
+/** The library record of the model that draws a router with this number of antennas (section `network`, type `router`, `meta.ant`), or null. */
+function netRouterModel(m) {
+  return libModelsOf('network', 'router').find(r => (r.meta || {}).ant === (m.ant || 4)) || null;
+}
+/** Which router models are loaded: part of the 3D key of a net device (a loaded model replaces the stub). */
+export function netModelsKey() {
+  return libModelsOf('network', 'router')
+    .map(r => (libModel(r.id) ? 1 : 0))
+    .join('');
+}
+/**
+ * A router of the library model: stretched evenly so that the long side of the body is the catalogue width of the router, the body
+ * is centred (on a shelf) or the tips of the back antennas touch the wall (on the wall), the feet stand on the bottom of the catalogue box.
+ * Until the model is loaded a plain block of the catalogue size stands in its place.
+ */
+function routerModelParts(mb, rec, m, z, yc, wallish) {
+  const h = m.h;
+  const mdl = libModel(rec.id);
+  mb.tag('Корпус роутера');
+  if (!mdl) {
+    mb.box(-m.w / 2, yc - m.d / 2, z - h / 2, m.w / 2, yc + m.d / 2, z + h / 2, N3_WHITE);
+    return;
+  }
+  const k = m.w / rec.meta.w;
+  const y0 = wallish ? -rec.meta.backY * k : 0;
+  libModelPut(mb, mdl, ['body'], (x, y, zz) => [x * k, y0 + y * k, z - h / 2 + zz * k]);
+}
+/** Builds the meshes of a device into mb (local frame: the mounting surface at y = 0, +y into the room, z absolute); returns nothing. */
 function netParts(mb, e) {
   const m = netModel(e);
   const z = +e.z || 0;
@@ -24,6 +53,11 @@ function netParts(mb, e) {
     h = m.h;
   switch (e.kind) {
     case 'router': {
+      const rec = netRouterModel(m);
+      if (rec) {
+        routerModelParts(mb, rec, m, z, yc, wallish);
+        break;
+      }
       mb.tag('Корпус роутера');
       mb.rbox(-w / 2, yc - d / 2, z - h / 2, w / 2, yc + d / 2, z + h / 2, 6, N3_WHITE);
       mb.tag('Индикаторы');

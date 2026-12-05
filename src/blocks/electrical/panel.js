@@ -3,6 +3,7 @@
  *
  * Electrical panel: enclosure, DIN modules layout, drawing and 3D.
  */
+import { bus } from '../../core/bus.js';
 import { S, uid } from '../../core/document.js';
 import { clamp } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
@@ -12,9 +13,12 @@ import { DEVK, brkA, cableMm, groupOf, panelDesignations } from '../routing/inde
 import { esc, escNum } from '../uikit/index.js';
 import { glCreate, meshGroup } from '../view3d/index.js';
 import { elecSchemeSvg } from '../views/index.js';
-import { comb3D, duct3D, modPoles, module3D, moduleSvg } from './din-modules.js';
+import { comb3D, dinModelsKey, duct3D, modPoles, module3D, moduleSvg } from './din-modules.js';
 import { PWNAME, termsSvg, wires3D, wiresSvg } from './panel-wiring.js';
 import { panelPsuModules } from './power-supplies.js';
+
+// the 3D of the panel depends on which library models of the devices are loaded (a loaded model replaces the stub)
+DEVK.panel.k3 = () => dinModelsKey();
 
 /* ---------- electrical panel (simplified, editable module list) ---------- */
 export const MODL = {
@@ -125,7 +129,9 @@ Object.assign(MODL, {
   rgb: { n: 'RGB-контроллер LED на DIN', w: 4, r: '' },
   gw: { n: 'Шлюз умного дома (Zigbee / KNX)', w: 4, r: '' },
   term: { n: 'Клеммы на DIN (3 шт)', w: 1, r: '4 мм²' },
-  cont4: { n: 'Контактор модульный 4P', w: 3, r: '40 А' }
+  cont4: { n: 'Контактор модульный 4P', w: 3, r: '40 А' },
+  // a conditional Wi-Fi controller (owner rule 2026-12-06): a box on its ears with an antenna lying along the row, the place is the box and the antenna
+  wifi: { n: 'Wi-Fi-контроллер (условная модель)', w: 16, r: '' }
 });
 const PBOX = {
   12: [1, 12, 265, 310],
@@ -295,7 +301,7 @@ const PPAL = [
   ['Ввод и учёт', ['main2', 'mcb4', 'meter', 'meter3', 'relay', 'vrel', 'surge', 'surge4', 'uzoF']],
   ['Защита групп', ['mcb1', 'mcb1n', 'mcb2', 'mcb3', 'rcbo', 'uzo', 'uzoA', 'uzo4']],
   ['Управление', ['cont', 'cont4', 'imp', 'irel', 'timer', 'dim', 'ind', 'dinsock']],
-  ['Умный дом', ['smart', 'gw', 'rgb', 'psu2', 'psu4']],
+  ['Умный дом', ['smart', 'gw', 'rgb', 'wifi', 'psu2', 'psu4']],
   ['Распределение', ['cross', 'nbus', 'pebus', 'term', 'blank']]
 ];
 function renderPanelAsm(el) {
@@ -809,6 +815,17 @@ function renderPanel3D(el) {
   host.appendChild(PV.r.domElement);
   PV.r.domElement.style.width = '100%';
   PV.r.domElement.style.height = '100%';
+  if (!PV.busOn) {
+    // a model of a device came from the network: the 3D of the tab is built again
+    PV.busOn = true;
+    bus.on('libmodel', () => {
+      if (!PV.r || !PV.g || !PV.scene) return;
+      PV.scene.remove(PV.g);
+      PV.g = panelMeshes({ z: panelDims().H / 2 });
+      PV.scene.add(PV.g);
+      PV.r.render(PV.scene, PV.cam);
+    });
+  }
   if (PV.g) PV.scene.remove(PV.g);
   const L = panelDims();
   PV.g = panelMeshes({ z: L.H / 2 });

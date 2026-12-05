@@ -1,0 +1,53 @@
+{
+  "id": "merlin-gerin-rcbo-dpn-vigi",
+  "section": "electrical",
+  "type": "din",
+  "brand": "Merlin Gerin",
+  "series": "Multi 9",
+  "art": "уточнить",
+  "name": "Merlin Gerin Multi 9 DPN Vigi, дифференциальный автомат 1P+N (2 модуля)",
+  "default": false,
+  "source": "owner OBJ (SketchUp, ImageToStl) of the archive el1, folder «Composant_5», mm, Z up; 1P+N с блоком Vigi, 2 модуля, кнопка «тест»; бренд по форме и надписи DPN vigi на модели (папка «Composant_5»). Item frame: x across (left edge = 0), the rail seat (rear feet) at y = 0, the front at -y, z = 0 on the axis of the rail (middle of the height).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    74.5,
+    38.5
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Аппарат щита: Корпус"
+    },
+    "mat1": {
+      "tag": "Аппарат щита: Рычаг и окна"
+    },
+    "mat2": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat3": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat4": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat5": {
+      "tag": "Аппарат щита: Рычаг"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kinds": [
+      "rcbo"
+    ],
+    "mod": 2,
+    "poles": 2,
+    "w": 36,
+    "from": "Composant_5"
+  },
+  "ports": []
+}

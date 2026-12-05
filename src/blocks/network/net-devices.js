@@ -15,7 +15,7 @@ import { TN, XT } from '../../core/xt.js';
 import { defineTools, kw } from '../commands/index.js';
 import { cR, esc, log, xGroups } from '../uikit/index.js';
 import { drawEnt, w2s } from '../view2d/index.js';
-import { netMesh } from './net-3d.js';
+import { netMesh, netModelsKey } from './net-3d.js';
 import {
   BANDS,
   NET_KINDS,
@@ -226,7 +226,7 @@ XT.net = {
     }
     ctx.restore();
   },
-  k3: e => [e.p, e.rot, e.z, e.kind, e.model, e.mount],
+  k3: e => [e.p, e.rot, e.z, e.kind, e.model, e.mount, e.kind === 'router' ? netModelsKey() : 0],
   build3: e => netMesh(e),
   name: e => NET_KINDS[e.kind].n,
   group: e => `${NET_KINDS[e.kind].n}: ${netModel(e).n}`,

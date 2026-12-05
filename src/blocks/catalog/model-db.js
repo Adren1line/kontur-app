@@ -3986,6 +3986,32 @@ export const LIBMODELS = [
     ports: []
   },
   {
+    id: 'conditional-wifi-controller',
+    section: 'electrical',
+    type: 'din',
+    brand: '—',
+    series: '',
+    art: 'уточнить',
+    name: 'Wi-Fi-контроллер (условная модель)',
+    def: false,
+    file: 'conditional-wifi-controller.kmb',
+    bbox: [0, -51.35, -36.35, 262.65, 2, 36.1],
+    tris: 48463,
+    parts: ['body'],
+    meta: {
+      kinds: ['wifi'],
+      mod: 16,
+      w: 262.6,
+      fixed: true,
+      conditional: true,
+      bw: 84.5,
+      bd: 53.4,
+      bh: 72.4,
+      from: 'Tocky+wifi+101V1'
+    },
+    ports: []
+  },
+  {
     id: 'daniel-oasis-douche',
     section: 'plumbing',
     type: 'hyg',
@@ -4539,6 +4565,182 @@ export const LIBMODELS = [
       zOut: -100.30000000000001,
       yEnd: -164.7,
       dn: 40
+    },
+    ports: []
+  },
+  {
+    id: 'merlin-gerin-indicator',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin Multi 9, модуль световой сигнализации (две лампы)',
+    def: false,
+    file: 'merlin-gerin-indicator.kmb',
+    bbox: [0, -72.5, -38.5, 18, 0, 38.5],
+    tris: 3778,
+    parts: ['body'],
+    meta: {
+      kinds: ['ind'],
+      mod: 1,
+      poles: 1,
+      w: 18,
+      from: 'Sans+titre (1)'
+    },
+    ports: []
+  },
+  {
+    id: 'merlin-gerin-mcb-1p',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin Multi 9, автоматический выключатель 1P (1 модуль)',
+    def: true,
+    file: 'merlin-gerin-mcb-1p.kmb',
+    bbox: [0, -71.85, -38.5, 18, 0, 38.5],
+    tris: 1928,
+    parts: ['body'],
+    meta: {
+      kinds: ['mcb1'],
+      mod: 1,
+      poles: 1,
+      w: 18,
+      from: 'Composant_3'
+    },
+    ports: []
+  },
+  {
+    id: 'merlin-gerin-mcb-2p-c32n',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin Multi 9, автоматический выключатель 2P (2 модуля)',
+    def: false,
+    file: 'merlin-gerin-mcb-2p-c32n.kmb',
+    bbox: [0, -74.8, -40, 35, 0, 40],
+    tris: 3821,
+    parts: ['body'],
+    meta: {
+      kinds: ['mcb2', 'mcb1n'],
+      mod: 2,
+      poles: 2,
+      w: 35,
+      from: 'Sans+titre'
+    },
+    ports: []
+  },
+  {
+    id: 'merlin-gerin-mcb-2p-c60n',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin C60N, автоматический выключатель 2P (2 модуля)',
+    def: false,
+    file: 'merlin-gerin-mcb-2p-c60n.kmb',
+    bbox: [0, -75.65, -40.8, 35.5, 0, 40.8],
+    tris: 4808,
+    parts: ['body'],
+    meta: {
+      kinds: ['main2'],
+      mod: 2,
+      poles: 2,
+      w: 35.5,
+      from: 'disjoncteur'
+    },
+    ports: []
+  },
+  {
+    id: 'merlin-gerin-mcb-4p-c60n',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin C60N, автоматический выключатель 4P (4 модуля)',
+    def: false,
+    file: 'merlin-gerin-mcb-4p-c60n.kmb',
+    bbox: [0, -75.65, -40.8, 71, 0, 40.8],
+    tris: 7662,
+    parts: ['body'],
+    meta: {
+      kinds: ['mcb4'],
+      mod: 4,
+      poles: 4,
+      w: 71,
+      from: 'disjoncteur (1)'
+    },
+    ports: []
+  },
+  {
+    id: 'merlin-gerin-rcbo-dpn-vigi',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin Multi 9 DPN Vigi, дифференциальный автомат 1P+N (2 модуля)',
+    def: false,
+    file: 'merlin-gerin-rcbo-dpn-vigi.kmb',
+    bbox: [0, -74.5, -38.5, 36, 0, 38.5],
+    tris: 4175,
+    parts: ['body'],
+    meta: {
+      kinds: ['rcbo'],
+      mod: 2,
+      poles: 2,
+      w: 36,
+      from: 'Composant_5'
+    },
+    ports: []
+  },
+  {
+    id: 'merlin-gerin-ri-relay',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin Multi 9 RI, реле 10 А',
+    def: false,
+    file: 'merlin-gerin-ri-relay.kmb',
+    bbox: [0, -70.5, -40.5, 18, 0, 40.5],
+    tris: 2478,
+    parts: ['body'],
+    meta: {
+      kinds: ['irel'],
+      mod: 1,
+      poles: 1,
+      w: 18,
+      from: 'Relais+inverseur+-+10A+-+24V+50+60Hz+-+1F+1OF+Multi+9-bobine+10A+RI+Merlin+Gérin'
+    },
+    ports: []
+  },
+  {
+    id: 'merlin-gerin-tl-relay',
+    section: 'electrical',
+    type: 'din',
+    brand: 'Merlin Gerin',
+    series: 'Multi 9',
+    art: 'уточнить',
+    name: 'Merlin Gerin Multi 9 TL, импульсное реле (телеруптор) 16 А',
+    def: false,
+    file: 'merlin-gerin-tl-relay.kmb',
+    bbox: [0, -68, -40.5, 18, 0, 40.5],
+    tris: 2701,
+    parts: ['body'],
+    meta: {
+      kinds: ['imp'],
+      mod: 1,
+      poles: 1,
+      w: 18,
+      from: 'Télérupteur+TL+Multi+9-bobine+230+240V+50+60Hz-1+F+16A++Merlin+Gérin'
     },
     ports: []
   },
@@ -14196,6 +14398,30 @@ export const LIBMODELS = [
         n: 'Выход, ¾″ внутр. резьба'
       }
     ]
+  },
+  {
+    id: 'net-router-4ant',
+    section: 'network',
+    type: 'router',
+    brand: '—',
+    series: '',
+    art: 'уточнить',
+    name: 'Wi-Fi роутер с четырьмя внешними антеннами (по форме модели «modem»)',
+    def: true,
+    file: 'net-router-4ant.kmb',
+    bbox: [-171.55, -140.3, 0, 171.45, 100.2, 221.65],
+    tris: 29529,
+    parts: ['body'],
+    meta: {
+      kinds: ['router'],
+      ant: 4,
+      w: 263.3,
+      d: 200.4,
+      h: 48.2,
+      backY: -140.3,
+      from: 'modem'
+    },
+    ports: []
   },
   {
     id: 'omoikiri-kmix',

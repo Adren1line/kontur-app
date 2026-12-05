@@ -27,17 +27,18 @@
 
 ## Публичный API
 
-Другие блоки ничего не импортируют (экспортов: 52, все внутренние).
+Другие блоки ничего не импортируют (экспортов: 53, все внутренние).
 
 ## Зависимости
 
-Слой: 3b. Объявлено в `depends`: kernel, geometry, model, uikit, commands, view2d, view3d, routing, building, spec, checks. Колонка «Импортов» — модулей блока / имён.
+Слой: 3b. Объявлено в `depends`: kernel, geometry, model, uikit, commands, view2d, view3d, routing, building, catalog, spec, checks. Колонка «Импортов» — модулей блока / имён.
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 6 / 23 | ок |
 | kernel | 0 | 3 / 9 | ок |
 | model | 1 | 6 / 33 | ок |
+| catalog | 2 | 1 / 3 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 3 / 6 | ок |
 | routing | 2 | 2 / 2 | ок |
@@ -62,7 +63,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/network/checks-network.js` | 176 | Checks of the network block: the share of a room with a signal below «good» (with a place for an access point or a mesh node), the power of every device (a soc… |
-| `src/blocks/network/net-3d.js` | 141 | 3D models of the network equipment at 1:1: a router with antennas, a ceiling or wall access point, a mesh tower, a plug-in repeater, a modem / ONT, a switch an… |
+| `src/blocks/network/net-3d.js` | 175 | 3D models of the network equipment at 1:1: a router with antennas, a ceiling or wall access point, a mesh tower, a plug-in repeater, a modem / ONT, a switch an… |
 | `src/blocks/network/net-data.js` | 497 | Reference data of the network block: kinds of equipment (modem / ONT, router, access point, mesh node, repeater, switch, low-voltage panel), typical models wit… |
 | `src/blocks/network/net-devices.js` | 444 | Network equipment (type 'net'): modem / ONT, Wi-Fi router, access point, mesh node, repeater, switch, low-voltage panel — one type, the kind in `kind`, the mod… |
 | `src/blocks/network/net-lines.js` | 199 | Network cable (type 'netline', command ЛАН): a polyline of points between the devices — UTP cat.6 / cat.5e / cat.6a or an optical drop |
@@ -71,7 +72,7 @@
 | `src/blocks/network/wifi-calc.js` | 546 | Wi-Fi coverage calculation (type 'wcalc', a zone over a room or the whole floor, like the lighting calculation): a grid of ~250 mm, for every cell the best sig… |
 | `src/blocks/network/wifi-model.js` | 431 | Radio propagation model of the network block |
 
-Итого: 9 модулей, 2519 строк.
+Итого: 9 модулей, 2553 строк.
 <!-- auto:end -->
 
 ## Инварианты

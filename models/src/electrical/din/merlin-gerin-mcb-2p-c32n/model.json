@@ -1,0 +1,51 @@
+{
+  "id": "merlin-gerin-mcb-2p-c32n",
+  "section": "electrical",
+  "type": "din",
+  "brand": "Merlin Gerin",
+  "series": "Multi 9",
+  "art": "уточнить",
+  "name": "Merlin Gerin Multi 9, автоматический выключатель 2P (2 модуля)",
+  "default": false,
+  "source": "owner OBJ (SketchUp, ImageToStl) of the archive el1, folder «Sans+titre», mm, Z up; 2P, 2 модуля, общий рычаг; бренд по форме и надписи на модели (папка «Sans titre» названия не несёт). Item frame: x across (left edge = 0), the rail seat (rear feet) at y = 0, the front at -y, z = 0 on the axis of the rail (middle of the height).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    74.8,
+    40
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Аппарат щита: Корпус"
+    },
+    "mat1": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat2": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat3": {
+      "tag": "Аппарат щита: Рычаг"
+    },
+    "mat4": {
+      "tag": "Аппарат щита: деталь"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kinds": [
+      "mcb2",
+      "mcb1n"
+    ],
+    "mod": 2,
+    "poles": 2,
+    "w": 35,
+    "from": "Sans+titre"
+  },
+  "ports": []
+}

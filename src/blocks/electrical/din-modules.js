@@ -10,10 +10,13 @@
  * - bus bars N and PE on insulators, terminal blocks, the distribution block; the comb bus over the breakers of a
  *   row and the cable duct between the rows;
  * - designations for the documents (QF, QD, QFD, FV, PI, KM, KV, KT, …) and a front view for the 2D drawing.
+ * - the devices that have a manufacturer model (library section «electrical», type «din», `meta.kinds`): the model
+ *   replaces the body, the clamps and the front; until it is loaded a plain block of the module size stands in its place.
  * 3D: local panel coordinates — x across, y depth (the front of the modules at yM, the rail at yM + 70), z up.
  * 2D: millimetres, the module's top-left corner at (X, Y), 90 mm high.
  */
 import { extrude } from '../../core/mesh.js';
+import { libModel, libModelPut, libModelsOf } from '../catalog/index.js';
 
 /** Number of poles (for the levers and the screws). */
 export function modPoles(k, w) {
@@ -28,6 +31,54 @@ const BODY = '#f2f2ef',
   SHADE = '#e2e3df',
   DMK = '#2b2f35',
   SCREW = '#9aa1a9';
+
+/** Depth from the front plane of a module to the rail (the rear feet of the body stand on the rail), mm. */
+const DIN_D = 70;
+/** Height of the place of a module (a row), mm: the stub of a device whose model is not loaded fills it up to this. */
+const DIN_STUB_H = 81;
+/** The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null. */
+function dinModelOf(k) {
+  return libModelsOf('electrical', 'din').find(m => ((m.meta || {}).kinds || []).includes(k)) || null;
+}
+/** Kinds of modules that a library model draws (the same list as `meta.kinds` of the records). */
+function dinModelKinds() {
+  return libModelsOf('electrical', 'din').flatMap(m => (m.meta || {}).kinds || []);
+}
+/** Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel). */
+export function dinModelsKey() {
+  return libModelsOf('electrical', 'din')
+    .map(m => (libModel(m.id) ? 1 : 0))
+    .join('');
+}
+/**
+ * A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module
+ * place (less a seam of 0.2 mm; a model with `meta.fixed` — the conditional Wi-Fi controller with its antenna along the row — keeps its size and stands at the left of its place), stands with the rear feet on the rail (y = yM + DIN_D) and the front towards −y, the axis of the
+ * rail at the middle of the height. Until the model is loaded a plain block stands in its place. Returns false for a kind without model.
+ */
+function modelModule3D(mb, k, x0, w, zr, yM, name) {
+  const rec = dinModelOf(k);
+  if (!rec) return false;
+  const m = libModel(rec.id);
+  mb.tag('Модуль: ' + (name || k));
+  const fixed = !!rec.meta.fixed;
+  if (!m) {
+    if (fixed)
+      mb.box(
+        x0 + 0.1,
+        yM + DIN_D - rec.meta.bd,
+        zr - rec.meta.bh / 2,
+        x0 + 0.1 + rec.meta.bw,
+        yM + DIN_D,
+        zr + rec.meta.bh / 2,
+        BODY
+      );
+    else mb.box(x0 + 0.1, yM, zr - DIN_STUB_H / 2, x0 + w - 0.1, yM + DIN_D, zr + DIN_STUB_H / 2, BODY);
+    return true;
+  }
+  const kx = fixed ? 1 : (w - 0.2) / rec.meta.w;
+  libModelPut(mb, m, ['body'], (x, y, z) => [x0 + 0.1 + x * kx, yM + DIN_D + y, zr + z]);
+  return true;
+}
 
 /** A module in 3D: the body, the screws, the front by kind. hc — the colour of the lever / the accent. */
 export function module3D(mb, k, x0, w, zr, yM, hc, name) {
@@ -59,6 +110,7 @@ export function module3D(mb, k, x0, w, zr, yM, hc, name) {
     mb.smooth(false);
     return;
   }
+  if (modelModule3D(mb, k, x0, w, zr, yM, name)) return;
   mb.tag('Модуль: ' + (name || k));
   // body: the side profile of a modular device (rear block, the terminal shoulders, the sloped front neck)
   // extruded across its width; the joints between modules stay as thin seams
@@ -169,8 +221,8 @@ export function module3D(mb, k, x0, w, zr, yM, hc, name) {
     mb.rbox(xc - wl / 2 - 1.2, yM - 0.6, zr - 11, xc + wl / 2 + 1.2, yM + 1, zr + 10, 1, '#d5d7d3', 1);
     mb.rbox(xc - wl / 2, yM - 9, zr + 1, xc + wl / 2, yM + 1, zr + 9, 1.5, col, 2);
   };
-  if (/^(mcb|main2)/.test(k) || k === 'rcbo') {
-    // levers of all poles joined into one handle
+  if (k === 'mcb3') {
+    // levers of all poles joined into one handle (the other breakers and the RCBO are drawn by their models)
     const wl = Math.max(5, Math.min(10, w - 4));
     if (poles > 1 && w > 20) {
       mb.rbox(x0 + 3, yM - 0.6, zr - 11, x1 - 3, yM + 1, zr + 10, 1, '#d5d7d3', 1);
@@ -178,16 +230,6 @@ export function module3D(mb, k, x0, w, zr, yM, hc, name) {
     } else lever(xm, wl, hc);
     mb.lod('n');
     mb.rbox(x0 + 2, yM - 0.5, zr - 20, x0 + 7, yM + 0.5, zr - 15, 1, '#e44b3c', 1); // on/off indicator
-    if (k === 'rcbo')
-      mb.sweep(
-        [
-          [x1 - 5, yM, zr - 17],
-          [x1 - 5, yM - 2.5, zr - 17]
-        ],
-        2.6,
-        '#f2d15e',
-        10
-      );
     mb.lod('');
   } else if (/^uzo/.test(k)) {
     if (w > 20) {
@@ -277,19 +319,6 @@ export function module3D(mb, k, x0, w, zr, yM, hc, name) {
       DMK,
       20
     );
-  } else if (k === 'imp' || k === 'irel') {
-    lever(xm, 6, k === 'imp' ? '#3a7bd5' : DMK);
-    mb.lod('n');
-    mb.sweep(
-      [
-        [xm, yM, zr - 16],
-        [xm, yM - 1, zr - 16]
-      ],
-      1.4,
-      '#e44b3c',
-      8
-    );
-    mb.lod('');
   } else if (k === 'dinsock') {
     mb.tag('Розетка на DIN');
     mb.sweep(
@@ -313,19 +342,6 @@ export function module3D(mb, k, x0, w, zr, yM, hc, name) {
         10
       );
     mb.lod('');
-  } else if (k === 'ind') {
-    mb.tag('Индикаторы фаз');
-    ['#3fbf6a', '#f2d15e', '#e44b3c'].forEach((c, i) =>
-      mb.sweep(
-        [
-          [xm, yM, zr + 8 - i * 9],
-          [xm, yM - 2, zr + 8 - i * 9]
-        ],
-        2.6,
-        c,
-        10
-      )
-    );
   } else if (/^psu/.test(k)) {
     mb.tag('Блок питания: решётка, светодиод');
     mb.lod('n');

@@ -1591,5 +1591,23 @@
   "940-props-grid-browser.test.js": [
     "shell",
     "uikit"
+  ],
+  "960-ek1-din-models.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "961-ek1-din-models-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "962-ek1-net-router-model.test.js": [
+    "network",
+    "catalog"
+  ],
+  "963-ek1-net-router-browser.test.js": [
+    "network",
+    "catalog",
+    "view3d"
   ]
 }

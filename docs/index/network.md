@@ -12,14 +12,17 @@ Checks of the network block: the share of a room with a signal below «good» (w
 | `checkRule('net-coverage')` | 30 | — | порядок 110, есть stage |
 | `checkRule('net-devices')` | 67 | — | порядок 111 |
 
-### src/blocks/network/net-3d.js (141 строк)
+### src/blocks/network/net-3d.js (175 строк)
 
 3D models of the network equipment at 1:1: a router with antennas, a ceiling or wall access point, a mesh tower, a plug-in repeater, a modem / ONT, a switch an…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `netParts` | 17 | — | Builds the meshes of a device into mb (local frame); returns nothing |
-| `netMesh` | 135 | в | 3D model of a net device (a THREE group in world coordinates) |
+| `netRouterModel` | 19 | — | The library record of the model that draws a router with this number of antennas (section `network`, type `router`, `meta.ant`), or null |
+| `netModelsKey` | 23 | в | Which router models are loaded: part of the 3D key of a net device (a loaded model replaces the stub) |
+| `routerModelParts` | 33 | — | A router of the library model: stretched evenly so that the long side of the body is the catalogue width of the router, the body is centred… |
+| `netParts` | 46 | — | Builds the meshes of a device into mb (local frame: the mounting surface at y = 0, +y into the room, z absolute); returns nothing |
+| `netMesh` | 169 | в | 3D model of a net device (a THREE group in world coordinates) |
 
 ### src/blocks/network/net-data.js (497 строк)
 
