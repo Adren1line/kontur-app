@@ -49,7 +49,7 @@
     const rows = e => holderRows(e);
     // --- 1. the tables
     ok(PPR_CLIP.single[20].L === 30 && PPR_CLIP.single[20].a === 18 && PPR_CLIP.double[20].L1 === 40 && PPR_CLIP.double[25].L === 80, 'the sizes of the picture');
-    ok(holderKind({ mat: PPR }) === 'ppr' && holderKind({ mat: PEX }) === 'pex' && holderKind({ mat: 'Медь' }) === null && holderKind({ mat: 'Металлопластик PE-Al-PE' }) === null, 'families');
+    ok(holderKind({ mat: PPR }) === 'ppr' && holderKind({ mat: PEX }) === 'pex' && holderKind({ mat: 'Медь' }) === null && holderKind({ mat: 'Металлопластик PE-Al-PE' }) === 'pex' && holderKind({ mat: 'Нержавеющая гофра' }) === null, 'families');
     // --- 2. a pair of PPR Ø20 at the pitch of the double clip: one double, owned by the first pipe
     let a1 = pipe(20, [[0, 0], [2000, 0]]),
       a2 = pipe(20, [[0, 40], [2000, 40]]);
@@ -103,10 +103,45 @@
     ok(bundleSnap(p5) === 1 && near(p5.pts[0].y, 98, 0.01), 'a new PEX pipe goes to the pitch of the comb (D + 8.5): ' + p5.pts[0].y);
     // --- 7. other materials keep the modular clips
     S.ents.length = 0;
-    const m1 = pipe(16, [[0, 0], [2000, 0]], { mat: 'Металлопластик PE-Al-PE', z: 20 }),
-      m2 = pipe(16, [[0, 22], [2000, 22]], { mat: 'Металлопластик PE-Al-PE', z: 20 });
+    const m1 = pipe(16, [[0, 0], [2000, 0]], { mat: 'Медь', z: 20 }),
+      m2 = pipe(16, [[0, 22], [2000, 22]], { mat: 'Медь', z: 20 });
     redo();
-    ok(!pipeHolders(m1).length && pipeModuleClips(m1).mods.length > 1 && !holderRows(m2).length, 'metal-plastic: the modular clips');
+    ok(!pipeHolders(m1).length && pipeModuleClips(m1).mods.length > 1 && !holderRows(m2).length, 'copper: the modular clips');
+    // metal-plastic and PEX share the comb (owner: every PE pipe sits in the same holder)
+    S.ents.length = 0;
+    const q1 = pipe(16, [[0, 0], [2000, 0]], { mat: PEX, z: 20 }),
+      q2 = pipe(16, [[0, 24.5], [2000, 24.5]], { mat: 'Металлопластик PE-Al-PE', z: 20 });
+    redo();
+    ok(pipeHolders(q1).every(h => h.t === 'x') && pipeHolders(q2).length > 1 && pipeHolders(q2).every(h => h.t === 'x'), 'PEX + metal-plastic: one comb');
+    ok(/PE \(PEX, металлопластик\)/.test(holderRows(q2)[0].name), 'the row names the PE family');
+
+    // --- 8. the holders keep clear of the fittings: turns, ends, tees, crossovers (holdOff = 50 + d / 2)
+    S.ents.length = 0;
+    const k1 = pipe(20, [[0, 0], [1500, 0], [1500, 1500]]),
+      kb = pipe(20, [[700, 0], [700, 900]]),
+      kc = pipe(25, [[-500, 800], [3000, 800]]);
+    redo();
+    const off = holdOff(20);
+    ok(off === 60, 'the offset for Ø20');
+    const far = (e, list) =>
+      list.every(c => e.pts.every(v => Math.hypot(c[0] - v.x, c[1] - v.y) >= off - 0.5));
+    for (const e of [k1, kb]) ok(pipeClamps(e).length > 0 && far(e, pipeClamps(e)), 'no clamp at a turn or an end of pipe ' + e.id);
+    ok(pipeClamps(k1).every(c => Math.hypot(c[0] - 700, c[1]) >= off - 0.5), 'no clamp on the tee');
+    const cx = pipeCross().filter(c => !c.bad);
+    ok(cx.length >= 2, 'the crossovers exist: ' + cx.length);
+    for (const c of cx) {
+      const by = byId(c.by);
+      ok(pipeClamps(by).every(q => Math.hypot(q[0] - c.p.x, q[1] - c.p.y) >= c.Lh / 2 + holdOff(by.d) - 0.5), 'no clamp on the crossover of pipe ' + by.id);
+      for (const o of c.ots) ok(pipeClamps(byId(o)).every(q => Math.hypot(q[0] - c.p.x, q[1] - c.p.y) >= c.Lh / 2 + 29), 'no clamp under the crossover on pipe ' + o);
+    }
+    // a bundle: the stations move off the turn of one of its pipes
+    S.ents.length = 0;
+    const b1 = pipe(20, [[0, 0], [3000, 0]]),
+      b2 = pipe(20, [[0, 40], [1500, 40], [1500, 900]]);
+    redo();
+    for (const e of [b1, b2])
+      ok(pipeHolders(e).every(h => holderClear(e, h.p[0], h.p[1])), 'every holder of the bundle is clear of the fittings of its pipe ' + e.id);
+    ok(pipeHolders(b1).length + pipeHolders(b2).length > 2, 'the bundle keeps its holders');
     console.log('ALL OK');
   } catch (err) {
     console.log('ERR', err.stack);

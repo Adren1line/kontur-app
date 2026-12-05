@@ -19,6 +19,7 @@ import {
 } from './clamp-fix.js';
 import { FIXK } from './fixtures.js';
 import { clampCovered, pipeModuleClips } from './pipe-bundles.js';
+import { holderClear } from './pipe-holders.js';
 import { PD, PSYS, V3m, pipeEnds, pipeModules, pipeZ, pkind, portAt } from './pipes.js';
 import { sfitChecks, sfitClampStep, sfitSer } from './sewer-fit.js';
 
@@ -112,8 +113,28 @@ function rawClamps(e) {
       continue;
     }
     const n = Math.max(1, Math.ceil(r.L / s));
+    // a clamp of a level run of a supply / heating pipe keeps clear of the fittings (turns, tees, joints, crossovers: holderKeepOut):
+    // it moves along the run to the nearest clear place or is left out
+    const free = !r.vertical && pkind(e) !== 'sewer';
+    const ok = t => holderClear(e, r.a3[0] + r.u3[0] * t, r.a3[1] + r.u3[1] * t);
+    const used = [];
     for (let i = 0; i <= n; i++) {
-      const t = Math.min(r.L - 40, Math.max(40, (i * r.L) / n));
+      let t = Math.min(r.L - 40, Math.max(40, (i * r.L) / n));
+      if (free && !ok(t)) {
+        let f = null;
+        search: for (let d = 20; d <= 300; d += 20)
+          for (const sg of [1, -1]) {
+            const q = t + sg * d;
+            if (q >= 20 && q <= r.L - 20 && ok(q)) {
+              f = q;
+              break search;
+            }
+          }
+        if (f == null) continue;
+        t = f;
+      }
+      if (used.some(x => Math.abs(x - t) < 60)) continue;
+      used.push(t);
       out.push({ p: V3m(r.a3, r.u3, t), u: r.u3, vertical: !!r.vertical });
     }
   }

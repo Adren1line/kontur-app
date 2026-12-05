@@ -39,7 +39,7 @@
 | `S.x.lv` | model | — | — | — | building 9, network 7, view3d 5, hvac 2, electrical 1, view2d 1 |
 | `S.x.panel` | electrical | — | — | — | electrical 18, views 5, routing 4 |
 | `S.x.phaseMode` | drafting | — | setPhaseMode (src/blocks/drafting/phases.js:125) | — | — |
-| `S.x.pipeLook` | plumbing | — | initPipeNetwork (src/blocks/plumbing/pipe-network.js:403) | — | plumbing 3 |
+| `S.x.pipeLook` | plumbing | — | initPipeNetwork (src/blocks/plumbing/pipe-network.js:424) | — | plumbing 3 |
 | `S.x.planView` | views | — | vwOf (src/blocks/views/views.js:98) | — | views 2 |
 | `S.x.planZ` | drafting | — | stageMenu (src/blocks/drafting/stages.js:365) | — | drafting 3, view2d 1 |
 | `S.x.proj` | views | — | — | — | drafting 2, views 2 |

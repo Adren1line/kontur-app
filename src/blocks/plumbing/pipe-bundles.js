@@ -8,7 +8,7 @@
  */
 import { S, documentState, visible } from '../../core/document.js';
 import { P, dist } from '../../core/geom.js';
-import { holderKind, holderPitch } from './pipe-holders.js';
+import { holderClear, holderKind, holderPitch } from './pipe-holders.js';
 import { clampStep, insTh } from './pipe-network.js';
 import { pipeZ, pkind } from './pipes.js';
 
@@ -79,7 +79,26 @@ function pipeBundles() {
     const k = Math.max(1, Math.ceil((S1 - S0 - 80) / step));
     const stations = [];
     for (let j = 0; j <= k; j++) stations.push(S0 + 40 + ((S1 - S0 - 80) * j) / k);
-    out.push({ O, u, n, z: R.z, S0, S1, items, stations });
+    // a station keeps clear of the fittings of every pipe of the bundle (turns, tees, joints, crossovers: holderKeepOut): it moves along
+    // the bundle to the nearest clear place; where there is none, the pipes that are not clear get no module there (pipeModuleClips)
+    const clearAll = s =>
+      items.every(it => holderClear(it.e, O.x + u.x * s + n.x * it.off, O.y + u.y * s + n.y * it.off));
+    const moved = [];
+    for (const s of stations) {
+      let t = s;
+      if (!clearAll(s))
+        search: for (let d = 20; d <= 300; d += 20)
+          for (const sg of [1, -1]) {
+            const q = s + sg * d;
+            if (q >= S0 + 20 && q <= S1 - 20 && clearAll(q)) {
+              t = q;
+              break search;
+            }
+          }
+      if (!moved.some(x => Math.abs(x - t) < 80)) moved.push(t);
+    }
+    moved.sort((p, q) => p - q);
+    out.push({ O, u, n, z: R.z, S0, S1, items, stations: moved });
   }
   PB.list = out;
   return out;
@@ -98,9 +117,12 @@ export function pipeModuleClips(e) {
     const wL = prev ? (it.off - prev.off) / 2 : r + 7,
       wR = next ? (next.off - it.off) / 2 : r + 7;
     const down = it.z < 1500;
-    for (const s of B.stations)
+    for (const s of B.stations) {
+      const x = B.O.x + B.u.x * s + B.n.x * it.off,
+        y = B.O.y + B.u.y * s + B.n.y * it.off;
+      if (!holderClear(e, x, y)) continue;
       mods.push({
-        p: [B.O.x + B.u.x * s + B.n.x * it.off, B.O.y + B.u.y * s + B.n.y * it.off, it.z],
+        p: [x, y, it.z],
         u: B.u,
         n: B.n,
         wL,
@@ -113,6 +135,7 @@ export function pipeModuleClips(e) {
         k,
         mate: B.items.length === 2 ? { e: (prev || next).e, off: (prev || next).off - it.off } : null
       });
+    }
     const a = e.pts[it.i],
       b = e.pts[it.i + 1];
     const toS = p => (p.x - B.O.x) * B.u.x + (p.y - B.O.y) * B.u.y;

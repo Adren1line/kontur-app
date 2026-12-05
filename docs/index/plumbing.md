@@ -604,18 +604,18 @@ Bend plan of the PE-Xc (and multilayer) pipes with the turns mode «auto»: ever
 | `bendPlan` | 413 | в | The bend plan of an auto pipe: Map vertex index → { R, elbow, rmin, th, t }, or null (not an auto pipe, or not in the document) |
 | `bendKey` | 427 | в | Part of the 3D key of a pipe: the radii and elbows of its «auto» turns (they depend on the neighbours, not only on the pipe) |
 
-### src/blocks/plumbing/pipe-bundles.js (314 строк)
+### src/blocks/plumbing/pipe-bundles.js (337 строк)
 
 Pipes running side by side on one level are fastened by modular (stackable) clips: each pipe sits in its own module, the modules lock into each other along the…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `pipeBundles` | 17 | — | Bundles of the level: [{ O, u, n, z, S0, S1, items: [{e, i, off}], stations: [s] }] |
-| `pipeModuleClips` | 88 | э | The modules of a pipe: [{p:[x,y,z], u, n, wL, wR, r, down}] and the covered stretches of its segments |
-| `clampCovered` | 124 | в | True when a clamp point of the pipe lies on a stretch held by modular clips |
-| `drawModuleClips` | 135 | в | Modular clips of a pipe in 3D: a base block per pipe (blocks of a bundle touch and lock), a clip around the pipe |
-| `bundleSnap` | 174 | э | Snaps a newly drawn pipe to the pipes running next to it, so that they sit in one row of modular clips: - a piece running along an existing… (commands 2, shell 1) |
-| `snapPipes` | 310 | э | After a move / copy / paste: the moved or new pipes join the rows next to them (one by one, so they stack) (commands 1, shell 1) |
+| `pipeModuleClips` | 107 | э | The modules of a pipe: [{p:[x,y,z], u, n, wL, wR, r, down}] and the covered stretches of its segments |
+| `clampCovered` | 147 | в | True when a clamp point of the pipe lies on a stretch held by modular clips |
+| `drawModuleClips` | 158 | в | Modular clips of a pipe in 3D: a base block per pipe (blocks of a bundle touch and lock), a clip around the pipe |
+| `bundleSnap` | 197 | э | Snaps a newly drawn pipe to the pipes running next to it, so that they sit in one row of modular clips: - a piece running along an existing… (commands 2, shell 1) |
+| `snapPipes` | 333 | э | After a move / copy / paste: the moved or new pipes join the rows next to them (one by one, so they stack) (commands 1, shell 1) |
 
 ### src/blocks/plumbing/pipe-fit.js (1270 строк)
 
@@ -716,30 +716,30 @@ Water pipes that rise from the floor to a connection point on a wall (a wall out
 | `pwSpec` | 392 | в | Specification rows of the in-wall parts of a pipe: chase and its filling (m), a niche (pcs) for a solid wall; a cross-piece (m) and the cut… |
 | `pwIssues` | 439 | в | Issues of the in-wall parts of a pipe: [{ lvl, msg, p }] — a chase in a load-bearing / RC wall (warning), a chase deeper than half of the w… |
 
-### src/blocks/plumbing/pipe-network.js (415 строк)
+### src/blocks/plumbing/pipe-network.js (436 строк)
 
 Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `VMAX` | 50 | в |  |
-| `peakQ` | 51 | — |  |
-| `clampStep` | 64 | э |  |
-| `sockClampTs` | 77 | э | Positions of the clamps along a run whose pieces have the sockets of the library (POLO-KAL NG): the clamps stand on the pipe, not on a sock… |
-| `rawClamps` | 102 | — | The points of the clamps along the runs of the pipe e (before the choice of the surface): [{ p, u, vertical }] |
-| `pipeClampFix` | 131 | э | The clamps of the pipe e with their fixing: [{ p (the point of the axis), u (the direction of the pipe), kind ('wall' \| 'ceil' \| 'far' \| 'p… |
-| `pipeClamps` | 154 | в | Positions of the clamps of the pipe e (3D points): see pipeClampFix |
-| `clampChecks` | 161 | — | Checks of the fixing of a sewer pipe e: the clamp does not fit by its size (the nut socket goes into the wall: the least distance from the… |
-| `insTh` | 200 | э | (building 1, electrical 1) |
-| `pipeReal` | 201 | в |  |
-| `pipeCol` | 202 | в |  |
-| `pipeNet` | 208 | — |  |
-| `pnSide` | 270 | — |  |
-| `pipeHyd` | 296 | в |  |
-| `isRiserF` | 330 | — |  |
-| `sewerChecks` | 331 | в |  |
-| `pipeTeesOf` | 397 | в |  |
-| `initPipeNetwork` | 403 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `VMAX` | 51 | в |  |
+| `peakQ` | 52 | — |  |
+| `clampStep` | 65 | э |  |
+| `sockClampTs` | 78 | э | Positions of the clamps along a run whose pieces have the sockets of the library (POLO-KAL NG): the clamps stand on the pipe, not on a sock… |
+| `rawClamps` | 103 | — | The points of the clamps along the runs of the pipe e (before the choice of the surface): [{ p, u, vertical }] |
+| `pipeClampFix` | 152 | э | The clamps of the pipe e with their fixing: [{ p (the point of the axis), u (the direction of the pipe), kind ('wall' \| 'ceil' \| 'far' \| 'p… |
+| `pipeClamps` | 175 | в | Positions of the clamps of the pipe e (3D points): see pipeClampFix |
+| `clampChecks` | 182 | — | Checks of the fixing of a sewer pipe e: the clamp does not fit by its size (the nut socket goes into the wall: the least distance from the… |
+| `insTh` | 221 | э | (building 1, electrical 1) |
+| `pipeReal` | 222 | в |  |
+| `pipeCol` | 223 | в |  |
+| `pipeNet` | 229 | — |  |
+| `pnSide` | 291 | — |  |
+| `pipeHyd` | 317 | в |  |
+| `isRiserF` | 351 | — |  |
+| `sewerChecks` | 352 | в |  |
+| `pipeTeesOf` | 418 | э |  |
+| `initPipeNetwork` | 424 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
 ### src/blocks/plumbing/pipes.js (1646 строк)
 
@@ -773,7 +773,7 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `V3m` | 278 | э |  |
 | `pipeBendLen` | 280 | — | Length of the pipe along its axis, mm: the polyline less what the arcs of the «auto» turns save (R·(2·tan(θ/2) − θ) each) |
 | `pipeBendSave` | 284 | в | What the arcs of the «auto» turns of the pipe save against the sharp corners, mm |
-| `pipeModules` | 287 | в |  |
+| `pipeModules` | 287 | э |  |
 | `pipeFittingsBase` | 478 | — |  |
 | `pipeDrawModules` | 593 | — |  |
 | `pipePortApproach` | 696 | — | The straight stub of a pipe end that stands at a port with its own direction (a radiator, a catalogue element, a fan coil: D — the unit vec… |

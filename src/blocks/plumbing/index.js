@@ -12,7 +12,7 @@ export { hygGeo, initMixers, mixerGeo, shsGeo } from './mixers.js';
 export { bundleSnap, pipeModuleClips, snapPipes } from './pipe-bundles.js';
 export { fitFind, fitPort, fitRow, fitSleeve, fitXf } from './pipe-fit.js';
 export { pwRuns } from './pipe-inwall.js';
-export { clampStep, initPipeNetwork, insTh, pipeClampFix, sockClampTs } from './pipe-network.js';
+export { clampStep, initPipeNetwork, insTh, pipeClampFix, pipeTeesOf, sockClampTs } from './pipe-network.js';
 export {
   PD,
   PLIB,
@@ -24,6 +24,7 @@ export {
   V3n,
   V3s,
   decompose,
+  pipeModules,
   pipeZ,
   plib,
   portAt,

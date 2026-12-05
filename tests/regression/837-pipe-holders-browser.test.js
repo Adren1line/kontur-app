@@ -1,5 +1,5 @@
 // Holders of water pipes in a real browser (playwright): a pair of PPR pipes on double clips, three PPR pipes on single clips locked in a row, a single PPR pipe,
-// four PEX pipes on a comb holder and a single PEX pipe. No page errors. Pictures tests/out/hold-ppr-pair.png, hold-ppr-three.png, hold-ppr-one.png, hold-pex-comb.png. @timeout 600
+// four PEX pipes on a comb holder and a single PEX pipe. No page errors. Pictures tests/out/hold-ppr-pair.png, hold-ppr-three.png, hold-ppr-one.png, hold-pex-comb.png, hold-keepout.png (a turn, a tee and a crossover without holders on them). @timeout 600
 (async () => {
   try {
     const fs = require('fs'),
@@ -73,6 +73,10 @@
         pipe('gvc', 20, PPR, [[0, 2070], [1200, 2070]], 300);
         pipe('hvs', 25, PPR, [[0, 4000], [1200, 4000]], 300);
         [0, 24.5, 49, 73.5].forEach((y, i) => pipe(i % 2 ? 'gvs' : 'hvs', 16, PEX, [[0, 6000 + y], [1200, 6000 + y]], 20));
+        // fittings: a turn, a tee and a crossover — the holders keep off them
+        pipe('hvs', 20, PPR, [[0, 8000], [900, 8000], [900, 8900]], 300);
+        pipe('hvs', 20, PPR, [[450, 8000], [450, 8700]], 300);
+        pipe('gvs', 20, PPR, [[-300, 8450], [1300, 8450]], 300);
         K.changed();
         K.setView('3d');
       });
@@ -133,16 +137,18 @@
         return out;
       });
       ok(parts['Опоры-клипсы PPR двойные'] >= 1, 'double clips of the pair: ' + JSON.stringify(parts));
-      ok(parts['Опоры-клипсы PPR'] >= 4 && parts['Держатели-гребёнки PEX'] >= 4, 'singles and comb sections: ' + JSON.stringify(parts));
+      ok(parts['Опоры-клипсы PPR'] >= 4 && parts['Держатели-гребёнки PE'] >= 4, 'singles and comb sections: ' + JSON.stringify(parts));
       ok(!parts['Клипсы модульные (сцепляемые)'], 'no dark modular clips on PPR / PEX: ' + JSON.stringify(parts));
       await cam(pg, 40, 20, 300, 230, 0.35, 0.35);
       await shot(pg, 'ppr-pair');
       await cam(pg, 40, 2035, 300, 260, 0.35, 0.35);
       await shot(pg, 'ppr-three');
-      await cam(pg, 40, 4000, 300, 200, 0.35, 0.3);
+      await cam(pg, 60, 4000, 295, 90, 0.5, 0.35);
       await shot(pg, 'ppr-one');
       await cam(pg, 40, 6037, 22, 230, 0.35, 0.45);
       await shot(pg, 'pex-comb');
+      await cam(pg, 500, 8350, 300, 1500, 0.5, 0.75);
+      await shot(pg, 'keepout');
       // along the pipes: the shapes of the clips in the cross-section
       await cam(pg, 0, 20, 295, 170, -Math.PI / 2, 0.12);
       await shot(pg, 'ppr-pair-end');

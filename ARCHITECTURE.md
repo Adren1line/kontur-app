@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.136 — держатели труб: профиль, семейство PE, отступ от фитингов
+
+- `plumbing/pipe-holders.js`: `bandExtrude`, `fanExtrude`, `triOut`, `pexSection`; `holdOff`, `holderKeepOut`, `holderClear`; `pipe-bundles.js` — станции пакета сдвигаются с фитингов; `pipe-network.js` `rawClamps` — то же для одиночных хомутов. Эталон `villa` обновлён. Тесты 836, 837.
+
 ## v59.135 — держатели труб PPR и PEX
 
 - `plumbing/pipe-holders.js`: `PPR_CLIP`, `PEX_HOLD`, `holderKind`, `holderPitch`, `pipeHolders`, `holderRows`, `drawHolders`; `pipe-bundles.js`: шаг ряда через `holderPitch`, поля `nb`, `k`, `mate` у модулей. Эталон `villa` обновлён (строки клипс). Тесты 836, 837.
