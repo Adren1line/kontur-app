@@ -27,6 +27,7 @@ import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openCasework } from './casework-ui.js';
 import { openFurnDraw } from './furniture-drawings.js';
+import { hwDrawerModel, hwHingePick, hwHingeZs, hwPutDrawer, hwPutHinges, hwReady } from './hw-models.js';
 import { kitNormal } from './kitchen.js';
 import { partCol, partsToCut } from './parts-editor.js';
 
@@ -876,6 +877,15 @@ function cwHingeName(c, FT) {
   if (FT.alu) return `Петля Blum CLIP top для алюминиевых рамок 95°${push ? ', без пружины' : ''}`;
   return `${CW_HINGE[a] || CW_HINGE[110]} ${push ? 'без пружины (под TIP-ON)' : 'BLUMOTION'} + ответная планка`;
 }
+/** Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening). */
+function cwOverlay(f) {
+  const S_ = f.sec;
+  return f.hinge === 'L' ? S_.ix0 - f.x0 : f.x1 - S_.ix1;
+}
+/** Hinge and plate model of a hinged door (by the overlay), or null. */
+function cwHingePick(f) {
+  return f.hinge === 'L' || f.hinge === 'R' ? hwHingePick(cwOverlay(f)) : null;
+}
 /** Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg). */
 function cwHinges(f) {
   return hingesFor(f.z1 - f.z0, f.x1 - f.x0, f.ft ? f.ft.kg : 11.5);
@@ -1560,6 +1570,12 @@ export function cwMeshes(e) {
     U = cwUnits(e, G);
   const out = [];
   const byRun = new Map();
+  // TANDEMBOX antaro: the drawer box is the model of Blum (nl → the nearest length); until it is loaded the old graphics stays
+  const nls = [
+    ...G.fronts.filter(f => f.kind === 'drawer').map(f => f.NL || 450),
+    ...G.items.filter(i => i.kind === 'idrawer').map(i => i.NL)
+  ];
+  const tbox = c.drawer === 'tandembox' && nls.every(n => !!hwDrawerModel(n));
   const mbOf = R => {
     if (!byRun.has(R)) byRun.set(R, MB(cwXF(R)));
     return byRun.get(R);
@@ -1581,6 +1597,8 @@ export function cwMeshes(e) {
       oy = G.yB;
     for (const p of u.parts) {
       if (p.grp === 'Фасады') continue;
+      // the bottom and the back of a TANDEMBOX drawer come with the model of the box (drawn below)
+      if (tbox && /^(Дно ящика|Задняя стенка ящика)/.test(p.name)) continue;
       const b = p.box;
       mb.tag(p.grp === 'Доборы' ? 'Доборы и фальшпланки' : p.name);
       if (p.grp === 'Доборы' && /Фальшпланка|Добор/.test(p.name) && !/Планка крепления/.test(p.name)) {
@@ -1658,8 +1676,12 @@ export function cwMeshes(e) {
     if (it.kind === 'idrawer') {
       mb.tag('Ящики внутренние');
       mb.box(it.x0 + 2, y + G.Dc - 4 - G.t, it.z0, it.x1 - 2, y + G.Dc - 4, it.z1, '#ece8e0');
-      mb.box(it.x0 + 4, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x0 + 18, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
-      mb.box(it.x1 - 18, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x1 - 4, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
+      const rec = tbox ? hwDrawerModel(it.NL) : null;
+      if (rec) hwPutDrawer(mb, rec, (it.x0 + it.x1) / 2, it.x1 - it.x0 - 8, y + G.Dc - 4 - G.t, it.z0 + 14);
+      else {
+        mb.box(it.x0 + 4, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x0 + 18, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
+        mb.box(it.x1 - 18, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x1 - 4, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
+      }
     }
   }
   // fronts (optionally open)
@@ -1741,7 +1763,23 @@ export function cwMeshes(e) {
     const mb = MB(xf);
     cwFrontMesh(mb, c, f.ft, f.x0, f.x1, f.z0, f.z1, y0, {});
     if (f.kind !== 'fixed') cwHandleMesh(mb, c, f, y0, f.kind === 'door' ? 'door' : 'drawer');
-    if (f.kind === 'drawer' && c.showOpen) {
+    if (f.kind === 'door' && !f.ft.bare && !f.ft.alu) {
+      const hp = cwHingePick(f);
+      if (hp)
+        hwPutHinges(
+          mb,
+          mbOf(R),
+          hp,
+          f.hinge,
+          f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1,
+          y0,
+          f.z0,
+          hwHingeZs(f.z1 - f.z0, cwHinges(f))
+        );
+    }
+    const dbox = f.kind === 'drawer' && tbox ? hwDrawerModel(f.NL || 450) : null;
+    if (dbox) hwPutDrawer(mb, dbox, (f.ix0 + f.ix1) / 2, f.ix1 - f.ix0 - 8, y0, f.z0 + 16);
+    else if (f.kind === 'drawer' && c.showOpen) {
       mb.tag('Ящики');
       mb.box(f.ix0 + 4, y0 - (f.NL || 450), f.z0 + 16, f.ix0 + 18, y0, f.z0 + 120, '#c3c7cc');
       mb.box(f.ix1 - 18, y0 - (f.NL || 450), f.z0 + 16, f.ix1 - 4, y0, f.z0 + 120, '#c3c7cc');
@@ -1941,7 +1979,7 @@ XT.casework = {
   draw(e, color, o, ghost, col) {
     cwDraw(e, ghost ? C.ghost : col, o, ghost);
   },
-  k3: () => [S.ceil],
+  k3: () => [S.ceil, hwReady()],
   build3(e) {
     return meshGroup(cwMeshes(e), { edges: true });
   },

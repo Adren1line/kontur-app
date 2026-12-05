@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.133 — фурнитура Blum: библиотека и постановка в мебели
+
+- `furniture/hw-models.js` (`hwHingePick`, `hwPutHinges`, `hwPutDrawer`), `tools/gen-blum.js`, модели `models/src/furniture/{hinge,plate,cap,drawer,runner,damper,hanger}/blum-*`; тесты 820, 821.
+
 ## v59.132 — модели: каталог коллектора, профили Knauf, климат, кухня, ТВ
 
 - Типы `plumbing/mfcol`, `mfvlv`, `mffil`, `mfrdc`, `mfmtr`, `mfpmp`, `mftnk`, `mffit` (`tools/gen-mfx.js`, `tools/mfx-measure.js`); тесты 832, 833.

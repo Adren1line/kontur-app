@@ -1462,5 +1462,14 @@
     "catalog",
     "plumbing",
     "view3d"
+  ],
+  "820-furniture-blum-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "821-furniture-blum-models.test.js": [
+    "furniture",
+    "catalog"
   ]
 }

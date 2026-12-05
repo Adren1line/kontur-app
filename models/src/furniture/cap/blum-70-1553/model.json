@@ -1,0 +1,34 @@
+{
+  "id": "blum-70-1553",
+  "section": "furniture",
+  "type": "cap",
+  "brand": "Blum",
+  "series": "CLIP",
+  "art": "70.1553",
+  "name": "Заглушка 70.1553",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 70.1553 заглушка",
+      "col": "#c2c6cb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      6.8,
+      49.5,
+      15.4
+    ],
+    "kind": "cap"
+  },
+  "ports": [],
+  "note": "заглушка CLIP: размер и порядок артикула из каталога владельца, назначение уточнить"
+}

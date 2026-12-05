@@ -1,0 +1,47 @@
+{
+  "id": "blum-71m2680",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "CLIP",
+  "art": "71M2680",
+  "name": "Петля CLIP, модель из каталога владельца",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 71M2680 петля",
+      "col": "#cfd3d8"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      37,
+      78.2,
+      57
+    ],
+    "kind": "hinge",
+    "cupAxis": "y",
+    "cupX": -16,
+    "cupD": 34.9,
+    "doorY": -38.2,
+    "cupDepth": 10.5,
+    "frame": "plate",
+    "cupIn": 16,
+    "hole": "cup flange holes ≈ ±22.5 mm along Z (45 mm), measured on the vertices of the flange",
+    "overlay": "полунакладная",
+    "overlaySrc": "https://publications.blum.com/2024/catalogue/ru/82/ (заголовки «накладная / полунакладная / вкладная» над таблицей; привязка строк — по порядку, подтверждено геометрией: положение чашки cupIn)",
+    "angle": 100,
+    "fix": "press",
+    "spring": true,
+    "src": "https://publications.blum.com/2024/catalogue/ru/82/"
+  },
+  "ports": []
+}

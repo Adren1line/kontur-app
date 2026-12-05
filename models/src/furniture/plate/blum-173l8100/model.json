@@ -1,0 +1,47 @@
+{
+  "id": "blum-173l8100",
+  "section": "furniture",
+  "type": "plate",
+  "brand": "Blum",
+  "series": "Ответные планки",
+  "art": "173L8100",
+  "name": "Ответная планка 173L8100",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 173L8100 ответная планка",
+      "col": "#c4c8cc"
+    },
+    "mat1": {
+      "tag": "Blum 173L8100 ответная планка",
+      "col": "#c4c8cc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      19.3,
+      41.5,
+      53
+    ],
+    "kind": "plate",
+    "backX": 0,
+    "tipX": -8.5,
+    "height": 19.3,
+    "holeZ": 16,
+    "holeD": 6.2,
+    "holeSpacing": 32,
+    "lift": 0,
+    "liftSrc": "https://publications.blum.com/2024/catalogue/ru/152/ (суффикс …00 → 0 мм, …30 → 3 мм)",
+    "src": "https://publications.blum.com/2024/catalogue/ru/154/",
+    "mount": "back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)"
+  },
+  "ports": []
+}

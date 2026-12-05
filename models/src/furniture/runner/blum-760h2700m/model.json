@@ -1,0 +1,44 @@
+{
+  "id": "blum-760h2700m",
+  "section": "furniture",
+  "type": "runner",
+  "brand": "Blum",
+  "series": "MOVENTO",
+  "art": "760H2700M",
+  "name": "Направляющая MOVENTO 760H, NL 270",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 760H2700M направляющая",
+      "col": "#b9bec4"
+    },
+    "mat1": {
+      "tag": "Blum 760H2700M направляющая",
+      "col": "#b9bec4"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      300,
+      266.7,
+      51
+    ],
+    "kind": "runner",
+    "lenAxis": "x",
+    "len": 300,
+    "nl": 270,
+    "nlSrc": "имя файла (270mm. 760H2700M)",
+    "pair": "файл содержит правую и левую направляющие рядом по Y",
+    "src": "https://www.lincolnsentry.com.au/movento-40kg-760h-2700s-blumotion-s-left-right-270nl/p/7100521 ; https://heimwerkertools.com/en/furniture-fittings/drawer-slides/underfloor-guides/2215/blum-movento-full-extension-760h-with-blumotion-damping-suitable-for-tip-on-extension-system-40-kg",
+    "load": 40
+  },
+  "ports": []
+}

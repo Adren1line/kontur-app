@@ -1,0 +1,42 @@
+{
+  "id": "blum-173h9100-12",
+  "section": "furniture",
+  "type": "plate",
+  "brand": "Blum",
+  "series": "Ответные планки",
+  "art": "173H9100.12",
+  "name": "Ответная планка 173H9100.12",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 173H9100.12 ответная планка",
+      "col": "#c4c8cc"
+    },
+    "mat1": {
+      "tag": "Blum 173H9100.12 ответная планка",
+      "col": "#c4c8cc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      27.5,
+      47.3,
+      51
+    ],
+    "kind": "plate",
+    "backX": 19.1,
+    "tipX": -8.5,
+    "height": 27.5,
+    "mount": "back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)"
+  },
+  "ports": [],
+  "note": "подъём по суффиксу не подтверждён источником (…60/…90 — по аналогии 6 / 9 мм); тип крепления по имени не установлен"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "blum-48n0510-l",
+  "section": "furniture",
+  "type": "hanger",
+  "brand": "Blum",
+  "series": "Навес",
+  "art": "48N0510",
+  "name": "Навес шкафа Blum 48N0510 (левый из пары)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 48N0510 навес",
+      "col": "#d0d3d6"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      31,
+      77,
+      41
+    ],
+    "src": "https://www.heimwerkertools.com/en/cupboard-kitchen-fittings/cupboard-hangers/cupboard-hangers/3093/blum-cabinet-hanger-cabinet-holder-kitchen-wall-cabinets-white-48n051003",
+    "kind": "hanger"
+  },
+  "ports": [],
+  "note": "артикул 48N0510 по имени файла; назначение — навес для навесных шкафов (heimwerkertools.com, карточка 48n051003); цвет по источнику «white» не использован"
+}

@@ -17,6 +17,7 @@ import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { openFurnDraw } from './furniture-drawings.js';
+import { hwHingePick, hwHingeZs, hwPutHinges, hwReady } from './hw-models.js';
 import { partsMesh } from './parts-editor.js';
 import { openSheetEditor, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
 
@@ -223,6 +224,17 @@ export function cabParts(c) {
   }
   return { parts: P_, fronts: fr, t, sw, sec, z0, inH };
 }
+/** Hinge model of a door of a corpus (cab): the overlay over the panel on the hinge side (outer wall t, a divider t / 2), or null. */
+function cabHingePick(c, R, f) {
+  const xi = cabHingeX(c, R, f);
+  return hwHingePick(f.hinge === 'L' ? xi - f.x0 : f.x1 - xi);
+}
+/** x of the inner face of the panel on the hinge side of a door: the outer wall (t) or the divider between the sections (centre at the gap, thickness t). */
+function cabHingeX(c, R, f) {
+  const t = R.t;
+  if (f.hinge === 'L') return f.x0 < 5 ? t : f.x0 - 1.5 + t / 2;
+  return f.x1 > c.w - 5 ? c.w - t : f.x1 + 1.5 - t / 2;
+}
 export function cabHardware(c, R) {
   if (c.own) return sheetHardware(c, R);
   const out = [];
@@ -233,12 +245,11 @@ export function cabHardware(c, R) {
     drw = R.fronts.filter(f => f.kind === 'drawer'),
     rods = R.fronts.filter(f => f.kind === 'rod');
   const hc = doors.reduce((a, f) => a + hingesFor(f.z1 - f.z0, f.x1 - f.x0), 0);
-  add_(
+  const hname =
     c.handle === 'push'
       ? 'Петля Blum CLIP top 110° без пружины (под TIP-ON) + ответная планка'
-      : 'Петля Blum CLIP top BLUMOTION 110° + ответная планка',
-    hc
-  );
+      : 'Петля Blum CLIP top BLUMOTION 110° + ответная планка';
+  add_(hname, hc);
   if (c.handle === 'push') add_('Толкатель Blum TIP-ON для дверей', doors.length);
   for (const f of drw)
     add_(
@@ -290,6 +301,20 @@ function cabBuild(c, mb, R) {
     }
     mb.tag(f.kind === 'door' ? 'Фасады распашные' : 'Фасады ящиков');
     mb.box(f.x0, c.d, f.z0, f.x1, c.d + 18, f.z1, fcol);
+    if (f.kind === 'door') {
+      const hp = cabHingePick(c, R, f);
+      if (hp)
+        hwPutHinges(
+          mb,
+          mb,
+          hp,
+          f.hinge,
+          cabHingeX(c, R, f),
+          c.d,
+          f.z0,
+          hwHingeZs(f.z1 - f.z0, hingesFor(f.z1 - f.z0, f.x1 - f.x0))
+        );
+    }
     if (c.handle === 'bar') {
       mb.tag('Ручки');
       const zc = f.kind === 'door' ? Math.min(f.z1 - 120, f.z0 + (f.z1 - f.z0) * 0.5) : f.z1 - 50;
@@ -507,7 +532,7 @@ XT.cab = {
     }
     ctx.restore();
   },
-  k3: e => 0,
+  k3: e => [hwReady()],
   build3(e) {
     const c = e.cfg;
     const R = cabParts(c);

@@ -1,0 +1,40 @@
+{
+  "id": "blum-31c355bs22",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "COMPACT CLIP",
+  "art": "31C355BS22",
+  "name": "Петля COMPACT CLIP, модель из каталога владельца",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 31C355BS22 петля",
+      "col": "#cfd3d8"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      44.9,
+      50.8,
+      57
+    ],
+    "kind": "hinge",
+    "cupAxis": "y",
+    "cupX": 38.9,
+    "cupD": 12,
+    "doorY": 9.6,
+    "cupDepth": 9.6,
+    "frame": "own"
+  },
+  "ports": [],
+  "note": "ориентация и положение относительно планки не проверены: в программе не ставится; назначение (накладная / вкладная) уточнить"
+}

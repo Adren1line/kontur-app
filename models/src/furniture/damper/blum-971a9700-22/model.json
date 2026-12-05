@@ -1,0 +1,42 @@
+{
+  "id": "blum-971a9700-22",
+  "section": "furniture",
+  "type": "damper",
+  "brand": "Blum",
+  "series": "BLUMOTION",
+  "art": "971A9700.22",
+  "name": "Амортизатор BLUMOTION 971A9700.22",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 971A9700.22 амортизатор",
+      "col": "#9aa0a6"
+    },
+    "mat1": {
+      "tag": "Blum 971A9700.22 амортизатор",
+      "col": "#9aa0a6"
+    },
+    "mat2": {
+      "tag": "Blum 971A9700.22 амортизатор",
+      "col": "#9aa0a6"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      37,
+      88.6,
+      24.8
+    ],
+    "kind": "damper"
+  },
+  "ports": [],
+  "note": "назначение 971A9700 по описанию владельца (амортизатор BLUMOTION); суффикс .22 не расшифрован"
+}
