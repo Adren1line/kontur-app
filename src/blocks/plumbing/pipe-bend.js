@@ -16,7 +16,8 @@ import { S, documentState, visible } from '../../core/document.js';
 import { inPoly, segPt } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { wallInfo } from '../building/index.js';
-import { fitEligible } from './pipe-fit.js';
+import { GOF_MAT, gofRmin, gofSpec } from './gofra-data.js';
+import { fitEligible, fitGof } from './pipe-fit.js';
 import { PSYS, pipeZ, pkind, plib, portAt } from './pipes.js';
 
 /**
@@ -29,10 +30,15 @@ export const BEND_K = {
   'PE-Xc (PEX) сшитый полиэтилен': { tool: 5, hand: 8 },
   'PE-Xc многослойный (PE-Xc/EVOH)': { tool: 5, hand: 8 },
   'PE-MDXc многослойный': { tool: 5, hand: 8 },
-  'Металлопластик PE-Al-PE': { tool: 5, hand: 8 }
+  'Металлопластик PE-Al-PE': { tool: 5, hand: 8 },
+  // corrugated stainless pipe: the upper estimate over DN 15–32 (annealed 80/32 = 2,5·D, not annealed 90/32 = 2,8·D); the exact radius of the size is `gofRmin` (gofra-data.js),
+  // source: the catalogue of Stahlmann (ГК «ССТ»), see the knowledge base «Гофра нержавеющая — размеры»
+  [GOF_MAT]: { tool: 2.5, hand: 2.8 }
 };
 /** The materials whose new pipes get the turns mode «auto» (PE-Xc and the multilayer PE-Xc); metal-plastic and PPR keep «elbow» by default. */
-const BEND_AUTO_DEFAULT = /^PE-(Xc|MDXc)/;
+const BEND_AUTO_DEFAULT = /^PE-(Xc|MDXc)|^Нержавеющая гофра/;
+/** Do the new pipes of the material get the turns mode «auto» (PE-Xc, multilayer PE-Xc, corrugated stainless): arcs by default, an elbow only where an arc does not fit. */
+const bendAutoDefault = mat => BEND_AUTO_DEFAULT.test(mat || '');
 /** Gap from the wall face to the pipe surface that an arc keeps (mm), unless the legs it replaces were nearer. */
 const BEND_WALL_GAP = 50;
 /** Gap between the surfaces of two pipes that an arc keeps (mm), unless the legs it replaces were nearer. */
@@ -57,7 +63,9 @@ function bendAuto(e) {
 }
 /** Minimal bend radius of the pipe, mm: k·D by the material and the way of bending. */
 export const bendRmin = e =>
-  (BEND_K[e.mat] || BEND_K['PE-Xc (PEX) сшитый полиэтилен'])[e.bendTool === 'hand' ? 'hand' : 'tool'] * e.d;
+  e.mat === GOF_MAT
+    ? gofRmin(gofSpec(e.d), e.bendTool === 'hand' ? 'hand' : 'tool')
+    : (BEND_K[e.mat] || BEND_K['PE-Xc (PEX) сшитый полиэтилен'])[e.bendTool === 'hand' ? 'hand' : 'tool'] * e.d;
 
 /** Vector a − b (3D arrays). */
 const bndSub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -216,7 +224,7 @@ function bendSolve() {
     for (let k = 0; k + 1 < n; k++) L.push(bndLen(bndSub(Q[k + 1], Q[k])));
     const rmin = bendRmin(e),
       cap = +e.bendMax > 0 ? +e.bendMax : Infinity,
-      elbowFit = fitEligible(e);
+      elbowFit = fitEligible(e) || fitGof(e);
     const mine = [];
     for (let i = 1; i < n - 1; i++) {
       if (L[i - 1] < 1 || L[i] < 1) continue;

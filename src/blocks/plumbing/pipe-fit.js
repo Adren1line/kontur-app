@@ -20,6 +20,7 @@ import { libModel, libModelPut, libModelsOf } from '../catalog/index.js';
 import { LP } from '../routing/index.js';
 import { crossOf } from './crossings.js';
 import { FIXK } from './fixtures.js';
+import { GOFS_BRASS, GOF_MAT, GOF_THR_D, gofNut, gofSpec } from './gofra-data.js';
 import { bendPlan } from './pipe-bend.js';
 import { pwRuns } from './pipe-inwall.js';
 import { pipeTeesOf } from './pipe-network.js';
@@ -86,7 +87,18 @@ function fitPpr(e) {
   );
 }
 /** The pipes that the sites are built for: TECE (PE-Xc / metal-plastic) and PPR. */
-const fitAny = e => fitEligible(e) || fitPpr(e);
+const fitAny = e => fitEligible(e) || fitPpr(e) || fitGof(e);
+/** Family of the pipe for the sites: 'p' PPR, 'g' corrugated stainless, 't' TECE; only pipes of one family are joined by one fitting. */
+const fitFam = e => (fitPpr(e) ? 'p' : fitGof(e) ? 'g' : 't');
+/**
+ * A corrugated stainless water pipe of a size that has a row in the catalogue (Ø16 / 20 / 25 / 32): it gets the threaded brass fittings of the collector set
+ * (type mffit, not the TECE press fittings) and the union nuts. See `gofra-data.js`, the part «Gofra» below.
+ */
+export function fitGof(e) {
+  return (
+    e.type === 'pipe' && !!e.pts && e.pts.length > 1 && e.mat === GOF_MAT && pkind(e) === 'water' && gofSpec(e.d).fit
+  );
+}
 /** Largest deviation between the ratios target / bore over the ports that a scaled model may have (the ports must still fit the pipes). */
 const PPR_MAXERR = Math.log(1.3);
 /** Limits of the logarithm of the uniform scale of a model (×0,7 … ×2). */
@@ -245,7 +257,7 @@ function fitSites() {
     if (job.turnI != null) site(job.owner).turn[job.turnI] = job;
   };
   const sleeveFor = (e, P, dir, stop) => {
-    if (fitPpr(e)) return { m: null, P: fvAdd(P, dir, stop), dir }; // PPR is welded: no sleeve
+    if (fitPpr(e) || fitGof(e)) return { m: null, P: fvAdd(P, dir, stop), dir }; // PPR is welded, the corrugated pipe has union nuts: no press sleeve
     const m = fitSleeve(e.mat, e.d);
     return m ? { m, P: fvAdd(P, dir, stop), dir } : null;
   };
@@ -260,7 +272,7 @@ function fitSites() {
         !used.has(b) &&
         b.e !== a.e &&
         b.g === a.g &&
-        fitPpr(b.e) === fitPpr(a.e) &&
+        fitFam(b.e) === fitFam(a.e) &&
         dist({ x: a.p[0], y: a.p[1] }, { x: b.p[0], y: b.p[1] }) < 20 &&
         Math.abs(a.p[2] - b.p[2]) < 40
       )
@@ -278,7 +290,7 @@ function fitSites() {
   for (const h of list) {
     for (const t of pipeTeesOf(h)) {
       const b = byId(t.branch);
-      if (!b || !fitAny(b) || fitPpr(b) !== fitPpr(h)) continue;
+      if (!b || !fitAny(b) || fitFam(b) !== fitFam(h)) continue;
       const en = ends
         .filter(x => x.e === b && !used.has(x))
         .sort((x, y) => dist({ x: x.p[0], y: x.p[1] }, t.p) - dist({ x: y.p[0], y: y.p[1] }, t.p))[0];
@@ -289,12 +301,21 @@ function fitSites() {
   }
   // --- ends at fixture ports: wall elbow, eurocone connector
   for (const { en, q } of portEnds) {
-    const job = fitPpr(en.e) ? pprPortEnd(en, q, sleeveFor) : fitPortEnd(en, q, sleeveFor);
+    const job = fitPpr(en.e)
+      ? pprPortEnd(en, q, sleeveFor)
+      : fitGof(en.e)
+        ? gofPortEnd(en, q)
+        : fitPortEnd(en, q, sleeveFor);
     if (job) add(job);
   }
   // --- 90° turns of a pipe: the elbow of the library instead of the bend (pipe property «turns», default the elbow)
   for (const e of list)
-    for (const job of fitPpr(e) ? pprTurns(e, sleeveFor, S_.get(e.id)) : fitTurns(e, sleeveFor, S_.get(e.id))) add(job);
+    for (const job of fitPpr(e)
+      ? pprTurns(e, sleeveFor, S_.get(e.id))
+      : fitGof(e)
+        ? gofTurns(e, S_.get(e.id))
+        : fitTurns(e, sleeveFor, S_.get(e.id)))
+      add(job);
   // --- 90° bends of the pipe near the floor: the clip of the bend (only where no elbow stands)
   for (const e of list)
     if (fitEligible(e)) for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) add(job);
@@ -303,6 +324,7 @@ function fitSites() {
 /** A job of two pipe ends at one point: coupling, reducer or elbow. */
 function fitJoint(a, b, P, sleeveFor) {
   if (fitPpr(a.e)) return pprJoint(a, b, P);
+  if (fitGof(a.e)) return gofJoint(a, b, P);
   const ang = (Math.acos(Math.max(-1, Math.min(1, fv.dot(a.dir, b.dir)))) * 180) / Math.PI;
   const straight = ang > 176,
     elbow = Math.abs(ang - 90) <= 4;
@@ -355,6 +377,11 @@ function fitTee3(grp, P, sleeveFor) {
         br = grp[k];
       if (fv.dot(r1.dir, r2.dir) > -Math.cos((4 * Math.PI) / 180)) continue;
       if (Math.abs(fv.dot(br.dir, r1.dir)) > 0.07) continue;
+      if (fitGof(r1.e)) {
+        const job = r1.d === r2.d ? gofTee(P, r1, r2, br, [r1, r2, br], [], undefined) : null;
+        if (!job) continue;
+        return job;
+      }
       if (fitPpr(r1.e)) {
         // PPR: the run has one diameter (a tee of the models has equal run sockets), the branch may be smaller
         const pk = r1.d === r2.d ? pprPick('ptee', [r1.d, br.d, r2.d]) : null;
@@ -430,6 +457,14 @@ function fitTeeRun(h, t, bEnd, sleeveFor) {
   const u = fvN([c.x - a.x, c.y - a.y, zs[t.i + 1] - zs[t.i]]);
   const bd = bEnd.dir;
   if (Math.abs(fv.dot(u, bd)) > 0.07) return null;
+  if (fitGof(h)) {
+    const ra_ = { e: h, i: -1, d: h.d, dir: [-u[0], -u[1], -u[2]], p: P },
+      rc_ = { e: h, i: -2, d: h.d, dir: u, p: P };
+    const br_ = { e: bEnd.e, i: bEnd.i, d: bEnd.d, dir: bd, p: bEnd.p };
+    const job_ = gofTee(P, ra_, rc_, br_, [br_], [{ id: h.id, P }], h.id);
+    if (job_) job_.trims = job_.trims.filter(x => x.id === bEnd.e.id);
+    return job_;
+  }
   const pk = fitPpr(h)
     ? pprPick('ptee', [h.d, bEnd.d, h.d])
     : { m: fitFind('tee', x => x.meta.d[0] === h.d && x.meta.d[2] === h.d && x.meta.d[1] === bEnd.d), k: 1 };
@@ -566,7 +601,7 @@ function fitPortElbow(en, q, qd, sleeveFor) {
  * or null. The generator draws a parametric PPR elbow with the inner thread there, the specification names it.
  */
 export function fitPortStub(e, i) {
-  if (fitEligible(e) || pkind(e) !== 'water' || !e.pts || e.pts.length < 2) return null;
+  if (fitEligible(e) || fitGof(e) || pkind(e) !== 'water' || !e.pts || e.pts.length < 2) return null;
   const k = i === 0 ? 0 : 1;
   let en = fitEnds(e)[k];
   const q = portAt(fitPlanPt(e, en.i, en.p[2]), 30, (PSYS[e.sys] || {}).g);
@@ -594,13 +629,14 @@ export function fitPortIssues(e) {
   const out = [];
   if (!e.pts || e.pts.length < 2 || pkind(e) !== 'water') return out;
   const g = (PSYS[e.sys] || {}).g;
+  if (fitGof(e)) out.push(...gofThreadIssues(e));
   for (const en0 of fitEnds(e)) {
     const q = portAt(fitPlanPt(e, en0.i, en0.p[2]), 30, g);
     if (!q || !q.fix || q.fix.kind !== 'wcinst' || !q.dir) continue;
     const st = fitPortSite(en0, q);
     if (!st) continue;
     const dot_ = fv.dot(st.en.dir, fitPortDir(q.fix, q.dir));
-    const has = fitEligible(e) ? !!fitEndJob(e, en0.i) : !!fitPortStub(e, en0.i === 0 ? 0 : 1);
+    const has = fitEligible(e) || fitGof(e) ? !!fitEndJob(e, en0.i) : !!fitPortStub(e, en0.i === 0 ? 0 : 1);
     if (has) continue;
     let why = '';
     if (Math.abs(dot_) > 0.94)
@@ -676,6 +712,7 @@ function fitTurns(e, sleeveFor, site0) {
 }
 /** True when the library has no elbow record for the pipe (models not available): an elbow planned there is not a defect of the route. */
 export function fitNoElbowRec(e) {
+  if (fitGof(e)) return !gofPick('elbow', [gofSpec(e.d).thr, gofSpec(e.d).thr]);
   return !fitFind('elbow', x => x.meta.d[0] === e.d && x.meta.d[1] === e.d);
 }
 /** The elbow job at the vertex i of the pipe (or null): the pipe turns there without a bend; checked against the current point q. */
@@ -739,13 +776,13 @@ function fitBends(e, turned) {
 
 /** The job of the site that starts at the pipe end i (or null): the pipe does not count the generic fitting there. */
 export function fitEndJob(e, i) {
-  if (!fitEligible(e)) return null;
+  if (!fitEligible(e) && !fitGof(e)) return null;
   const s = fitSites().get(e.id);
   return s ? s.endJob[i === 0 ? 0 : 1] : null;
 }
 /** Specification rows { key, name } of the jobs that the pipe owns (every fitting is counted once, by its owner). */
 export function fitOwnedRows(e) {
-  if (!fitEligible(e)) return [];
+  if (!fitEligible(e) && !fitGof(e)) return [];
   const s = fitSites().get(e.id);
   return s ? s.own.flatMap(j => j.rows) : [];
 }
@@ -772,7 +809,8 @@ export function fitKey(e) {
 /** All models of the job are loaded (the request of loading is started for the missing ones). */
 export function fitReady(j) {
   let ok = true;
-  for (const id of [j.m.id, ...j.sleeves.filter(s => s.m).map(s => s.m.id)]) if (!libModel(id)) ok = false;
+  for (const id of [...(j.m.virtual ? [] : [j.m.id]), ...j.sleeves.filter(s => s.m).map(s => s.m.id)])
+    if (!libModel(id)) ok = false;
   return ok;
 }
 /** Names of the models that a pipe of the site uses (for tests and the card). */
@@ -934,8 +972,16 @@ export function fitPlan(e, pts, M) {
     put(mb, col) {
       for (const j of jobs) {
         if (j.owner !== e.id) continue;
-        if (j.kind !== 'wallown')
-          libModelPut(mb, j.m.meta.mat === 'ppr' ? pprPaint(libModel(j.m.id), col) : libModel(j.m.id), ['body'], j.xf);
+        if (j.nuts) gofPutNuts(mb, j);
+        if (j.kind !== 'wallown' && !j.m.virtual)
+          libModelPut(
+            mb,
+            j.m.meta.mat === 'ppr' ? pprPaint(libModel(j.m.id), col) : libModel(j.m.id),
+            ['body'],
+            j.xf,
+            false,
+            j.m.meta.mat === 'gof' ? GOFS_BRASS : undefined
+          );
         const jp = fitJobPorts(j);
         for (const sl of j.sleeves) {
           if (!sl.m) continue;
@@ -1267,4 +1313,318 @@ export function fitPprEnd(e, i) {
   const s = fitSites().get(e.id),
     j = s && s.endJob[i === 0 ? 0 : 1];
   return j && fitReady(j) ? j : null;
+}
+
+/* ---------- Corrugated stainless pipe: the threaded brass fittings of the collector set (type mffit) and the union nuts ---------- */
+/** The size of the thread of a pipe port of a fixture (inches, as in `GOF_THR_D`): ¾ when the port is named so or its bore is above 16, else ½. */
+function gofPortThr(q) {
+  return /¾|3\/4/.test(q.n || '') ? '3/4' : q.d && q.d > 16 ? '3/4' : '1/2';
+}
+/** The thread name of an mffit record port («1/2″», «1 1/4″») without the sign of inches. */
+const gofTp = t => String(t || '').replace('″', '');
+/** Records of the threaded fittings of the collector set by the kind (meta.as: tee, elbow, coupling, reduce). */
+const gofRecs = kind =>
+  libModelsOf('plumbing', 'mffit').filter(r => r.meta && (r.meta.as || r.meta.kind) === kind && r.meta.tp);
+/** Uniform scale limits of a threaded fitting taken for a thread it has no record for (×0,7 … ×1,45): the same idea as the PPR models. */
+const GOF_KMIN = Math.log(0.7),
+  GOF_KMAX = Math.log(1.45);
+/**
+ * The threaded fitting of a kind for the threads of the pipe ends (want — thread names of the ports in order: a tee [run, run, branch], two-port kinds [end1, end2]):
+ * { rec, k (uniform scale, 1 when the record has the threads), ids (the record port id for every wanted port) } or null. The record with exactly these threads wins;
+ * else the one whose ports scale together to the threads (nearest to 1, bores of the thread G as the measure).
+ */
+function gofPick(kind, want) {
+  let best = null;
+  const D = want.map(t => GOF_THR_D[t]);
+  if (D.some(x => !x)) return null;
+  for (const rec of gofRecs(kind)) {
+    const tp = rec.meta.tp;
+    const ids = kind === 'tee' ? ['a', 'b', 'c'] : ['a', 'b'];
+    if (ids.length !== want.length) continue;
+    // orders of the record ports for the wanted ports: a tee — the run ends in either order, the branch is c; a two-port kind — either way round
+    const orders =
+      kind === 'tee'
+        ? [
+            ['a', 'b', 'c'],
+            ['b', 'a', 'c']
+          ]
+        : [
+            ['a', 'b'],
+            ['b', 'a']
+          ];
+    for (const o of orders) {
+      const Dr = o.map(id => GOF_THR_D[gofTp(tp[id])]);
+      if (Dr.some(x => !x)) continue;
+      const lr = want.map((_, i) => Math.log(D[i] / Dr[i]));
+      const lk = lr.reduce((x, y) => x + y, 0) / lr.length;
+      const err = Math.max(...lr.map(x => Math.abs(x - lk)));
+      if (err > 1e-6 || lk < GOF_KMIN || lk > GOF_KMAX) continue; // all ports must scale together (equal ratio)
+      const score = Math.abs(lk);
+      if (!best || score < best.score - 1e-9) best = { rec, k: Math.exp(lk), ids: o, score };
+    }
+  }
+  return best && { rec: best.rec, k: best.k, ids: best.ids };
+}
+/** Cache of the records adapted to the job machinery: key → record. */
+const gofMemo = new Map();
+/** The point where the axes of two ports of a record meet (the centre of an elbow). */
+function gofCross(p1, d1, p2, d2) {
+  const w = [p1[0] - p2[0], p1[1] - p2[1], p1[2] - p2[2]];
+  const a = fv.dot(d1, d1),
+    b = fv.dot(d1, d2),
+    c = fv.dot(d2, d2),
+    d = fv.dot(d1, w),
+    e = fv.dot(d2, w);
+  const den = a * c - b * b;
+  const t = Math.abs(den) < 1e-9 ? 0 : (b * e - c * d) / den;
+  return fvAdd(p1, d1, t);
+}
+/**
+ * The mffit record in the form of the job machinery (like the PPR records): meta.c — the centre (the junction of the axes), meta.pipe[id].stop — where the end of the
+ * pipe stands (from the centre along the axis of the port: the mouth of the thread + the union nut − 2 mm of the pipe inside it), divided by the scale k because the
+ * machinery scales the stops; the nut is of the thread of the PIPE (nuts: port id → { G, af, ln }), not of the fitting.
+ */
+function gofRec(pk, nuts) {
+  const key =
+    pk.rec.id +
+    '|' +
+    pk.k.toFixed(4) +
+    '|' +
+    Object.entries(nuts)
+      .map(([i, n]) => i + n.ln)
+      .join(',');
+  if (gofMemo.has(key)) return gofMemo.get(key);
+  const r = pk.rec,
+    P = id => r.ports.find(q => q.id === id);
+  let c;
+  if ((r.meta.as || r.meta.kind) === 'tee') {
+    const a = P('a').p,
+      b = P('b').p;
+    c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+  } else if ((r.meta.as || r.meta.kind) === 'elbow') c = gofCross(P('a').p, P('a').dir, P('b').p, P('b').dir);
+  else {
+    const a = P('a').p,
+      b = P('b').p;
+    c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+  }
+  const pipe = r.ports
+    .filter(q => nuts[q.id])
+    .map(q => {
+      const mouth = fv.dot(fv.sub(q.p, c), q.dir);
+      return { id: q.id, stop: (mouth * pk.k + nuts[q.id].ln - 2) / pk.k, depth: nuts[q.id].ln, mouth };
+    });
+  const m = { id: r.id, name: r.name, meta: { ...r.meta, c, pipe, mat: 'gof' }, ports: r.ports, brand: r.brand };
+  gofMemo.set(key, m);
+  return m;
+}
+/** Specification rows of a job: the fitting (by the name of the record, no brand when it has none) and the union nuts. */
+function gofRows(m, thrs) {
+  const rows = [{ key: 'gof' + m.id, name: m.name }];
+  for (const t of thrs) rows.push(gofNutRow(t));
+  return rows;
+}
+/** The specification row of the union nut for a thread (the DN of the pipe it goes with: the catalogue pairs ½″ with DN 15, ¾″ with 20, 1″ with 25, 1¼″ with 32). */
+function gofNutRow(thr) {
+  const sign = { '1/2': '½', '3/4': '¾', 1: '1', '1 1/4': '1¼' }[thr] || thr;
+  const dn = { '1/2': 15, '3/4': 20, 1: 25, '1 1/4': 32 }[thr];
+  return { key: 'gofnut' + thr, name: `Гайка накидная G${sign}″ с прокладкой (гофрированная труба DN${dn})` };
+}
+/** The job of a threaded fitting for a set of pipe ends: a record adapted by gofRec, the map, the trims. ends — [{ x: end, id: record port id }]. */
+function gofJob(kind, pk, P, xf, ends, extra) {
+  const nuts = {};
+  for (const { x, id } of ends) nuts[id] = gofNut(gofSpec(x.d).thr);
+  const m = gofRec(pk, nuts);
+  const ids = ends.map(en => en.id);
+  return {
+    kind,
+    m,
+    k: pk.k,
+    P,
+    xf: xf(m),
+    sleeves: [],
+    nuts,
+    cuts: [],
+    ...extra,
+    trims: ends
+      .filter(en => en.x.i >= 0)
+      .map(en => ({
+        id: en.x.e.id,
+        i: en.x.i,
+        t: fitStopK(m, en.id, pk.k) - fv.dot(fv.sub(en.x.p, P), en.x.dir)
+      })),
+    rows: gofRows(
+      m,
+      ids.map(i => gofSpec(ends.find(en => en.id === i).x.d).thr)
+    )
+  };
+}
+/** Draws the union nuts of a job: a hexagon over the end of the pipe at every pipe port, a ring of the gasket at its outer end (small details only near). */
+function gofPutNuts(mb, j) {
+  const BR = GOFS_BRASS,
+    BR2 = '#b08a36';
+  const nut = (A, D, nu, rp) => {
+    const rc = nu.af / Math.sqrt(3);
+    mb.tag(`Гайка накидная G${nu.G.toFixed(1)} (гофра)`);
+    mb.tube(A, fvAdd(A, D, nu.ln), rc, BR, 6);
+    mb.tube(fvAdd(A, D, nu.ln), fvAdd(A, D, nu.ln + 2), rp + 1.2, BR2, 14);
+    mb.lod('n');
+    mb.tube(A, fvAdd(A, D, 1.2), rc * 0.94, BR2, 6);
+    mb.lod('');
+  };
+  if (j.nutAt) {
+    nut(j.nutAt.P, j.nutAt.D, j.nutAt.nut, j.nutAt.rp);
+    return;
+  }
+  for (const q of fitJobPorts(j)) {
+    const nu = j.nuts[q.id];
+    if (!nu) continue;
+    nut(fvAdd(q.Q, q.D, -(nu.ln - 2)), q.D, nu, gofSpec(j.rp || 20).od / 2);
+  }
+}
+/** A job of two pipe ends at one point: a coupling or a reducer (straight), an elbow 90° (equal threads). Other angles: no fitting (the pipe bends there). */
+function gofJoint(a, b, P) {
+  const ang = (Math.acos(Math.max(-1, Math.min(1, fv.dot(a.dir, b.dir)))) * 180) / Math.PI;
+  const straight = ang > 176,
+    e90 = Math.abs(ang - 90) <= 4;
+  if (!straight && !e90) return null;
+  const sa = gofSpec(a.d),
+    sb = gofSpec(b.d);
+  if (!sa.fit || !sb.fit) return null;
+  let pk;
+  if (straight) pk = gofPick(a.d === b.d ? 'coupling' : 'reduce', [sa.thr, sb.thr]);
+  else if (a.d === b.d) pk = gofPick('elbow', [sa.thr, sb.thr]);
+  if (!pk) return null;
+  const ends = [
+    { x: a, id: pk.ids[0] },
+    { x: b, id: pk.ids[1] }
+  ];
+  const xf = m => {
+    const da = fitPort(m, pk.ids[0]).dir,
+      db = fitPort(m, pk.ids[1]).dir;
+    return straight
+      ? fitXfK(P, m.meta.c, da, fitSideM(da), a.dir, fitSide(a.dir), pk.k)
+      : fitXfK(P, m.meta.c, da, db, a.dir, b.dir, pk.k);
+  };
+  return { ...gofJob(straight ? 'joint' : 'elbow', pk, P, xf, ends, {}), rp: a.d };
+}
+/** A tee of three pipe ends (run ra, rc, branch br; the ends that are trimmed: trims; cuts of the run pipe: cuts; owner of the job). */
+function gofTee(P, ra, rc, br, trims, cuts, owner) {
+  const sr = gofSpec(ra.d),
+    sb = gofSpec(br.d);
+  if (!sr.fit || !sb.fit || ra.d !== rc.d) return null;
+  const pk = gofPick('tee', [sr.thr, sr.thr, sb.thr]);
+  if (!pk) return null;
+  const ends = [
+    { x: ra, id: pk.ids[0] },
+    { x: rc, id: pk.ids[1] },
+    { x: br, id: 'c' }
+  ];
+  const xf = m => fitXfK(P, m.meta.c, fitPort(m, pk.ids[0]).dir, fitPort(m, 'c').dir, ra.dir, br.dir, pk.k);
+  const job = gofJob('tee', pk, P, xf, ends, { owner, rp: ra.d });
+  // a tee on the run of a pipe: the run is cut at the stops of its two ports; the trims are of the branch end only
+  if (cuts.length) {
+    job.cuts = cuts.map(c => ({
+      id: c.id,
+      P: c.P,
+      a: fitStopK(job.m, pk.ids[0], pk.k),
+      c: fitStopK(job.m, pk.ids[1], pk.k)
+    }));
+    job.trims = job.trims.filter(t => t.id === br.e.id);
+  }
+  return job;
+}
+/**
+ * A pipe end at a port of a fixture: the union nut screwed on the thread of the port (no model of a fitting): the pipe ends at the nut. The thread of the port is taken
+ * from its name / bore (¾ or ½); a pipe whose nut has another thread gets the job too (it is drawn) and the checks report the mismatch (`gofThreadIssues`).
+ */
+function gofPortEnd(en, q) {
+  const f = q.fix;
+  if (!f || pkind(en.e) !== 'water') return null;
+  const K = FIXK[f.kind] || {};
+  if (K.fitOwn || K.src) return null;
+  const sp = gofSpec(en.e.d),
+    nu = gofNut(sp.thr);
+  const m = { id: 'gof-nut', name: '', meta: { c: [0, 0, 0], pipe: [], mat: 'gof' }, ports: [], virtual: true };
+  return {
+    kind: 'nutp',
+    m,
+    k: 1,
+    P: en.p,
+    xf: (x, y, z) => [x, y, z],
+    sleeves: [],
+    cuts: [],
+    nuts: {},
+    nutAt: { P: en.p, D: en.dir, nut: nu, rp: sp.od / 2 },
+    port: gofPortThr(q),
+    thr: sp.thr,
+    trims: [{ id: en.e.id, i: en.i, t: nu.ln - 2 }],
+    rows: [gofNutRow(sp.thr)]
+  };
+}
+/** Remarks of the checks about the ends of a corrugated pipe at fixture ports whose thread is not the thread of the union nut (an adapter is needed). */
+function gofThreadIssues(e) {
+  const out = [];
+  const s = fitSites().get(e.id);
+  if (!s) return out;
+  for (const j of s.jobs)
+    if (j.kind === 'nutp' && j.port !== j.thr && j.trims.some(t => t.id === e.id))
+      out.push({
+        msg: `Гофрированная труба Ø${e.d}: накидная гайка G${j.thr}″, а резьба порта G${j.port}″ — нужен переходник.`,
+        p: e.pts[j.trims[0].i]
+      });
+  return out;
+}
+/**
+ * The elbows at the turns of a corrugated pipe: 90° elbows of the collector set (threaded, with nuts), by the property «Повороты»: «уголок» — at every 90° turn,
+ * «авто» — only where the bend plan puts an elbow (an arc does not fit), «изгиб» — never. The pipe is cut at the stops.
+ */
+function gofTurns(e, site0) {
+  const out = [];
+  if (e.turns === 'bend') return out;
+  const plan = e.turns === 'auto' ? bendPlan(e) : null;
+  if (e.turns === 'auto' && !plan) return out;
+  const sp = gofSpec(e.d);
+  const pk = gofPick('elbow', [sp.thr, sp.thr]);
+  if (!pk) return out;
+  const zs = pipeZ(e),
+    n = e.pts.length;
+  const Q = e.pts.map((p, i) => [p.x, p.y, zs[i]]);
+  const used = new Array(n).fill(0);
+  if (site0)
+    [0, 1].forEach(k => {
+      const j = site0.endJob[k];
+      const t = j && j.trims.find(x => x.id === e.id && (x.i === 0) === (k === 0));
+      if (t) used[k === 0 ? 0 : n - 2] += Math.max(0, t.t);
+    });
+  for (let i = 1; i < n - 1; i++) {
+    const du = fv.sub(Q[i - 1], Q[i]),
+      dv = fv.sub(Q[i + 1], Q[i]);
+    const l1 = Math.hypot(...du),
+      l2 = Math.hypot(...dv);
+    if (l1 < 1 || l2 < 1) continue;
+    if (plan && !(plan.get(i) && plan.get(i).elbow)) continue;
+    const u = fvN(du),
+      v = fvN(dv);
+    if (Math.abs(fv.dot(u, v)) > 0.07) continue;
+    const ends = [
+      { x: { e, i: -1, d: e.d, dir: u, p: Q[i] }, id: pk.ids[0] },
+      { x: { e, i: -1, d: e.d, dir: v, p: Q[i] }, id: pk.ids[1] }
+    ];
+    const job = gofJob(
+      'elbow',
+      pk,
+      Q[i],
+      m => fitXfK(Q[i], m.meta.c, fitPort(m, pk.ids[0]).dir, fitPort(m, pk.ids[1]).dir, u, v, pk.k),
+      ends,
+      { owner: e.id, turnI: i, rp: e.d }
+    );
+    const ia = fitStopK(job.m, pk.ids[0], pk.k),
+      ib = fitStopK(job.m, pk.ids[1], pk.k);
+    if (used[i - 1] + ia > l1 - 5 || used[i] + ib > l2 - 5) continue;
+    used[i - 1] += ia;
+    used[i] += ib;
+    job.cuts = [{ id: e.id, P: Q[i], a: ia, c: ib }];
+    out.push(job);
+  }
+  return out;
 }

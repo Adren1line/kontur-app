@@ -36,6 +36,28 @@ export function gofra(mb, pts, r, col, bend = 40) {
   ribSweep(mb, P, r, r * 0.12, r * 0.55, col, 16);
   mb.lod('');
 }
+/** Longest stretch of a corrugated tube whose crests are built (mm); a longer one gets a coarser pitch (the number of the faces stays bounded). */
+const GOFTUBE_MAX = 6000;
+/**
+ * The corrugated tube of the stainless water pipe along a ready path (it is not rounded here: the bends of the pipe are already arcs): from afar a smooth cylinder of the mean
+ * radius (the same split as `gofra`: the hose from a distance, the crests near the camera), near — a surface of revolution with the wavy profile (crest radius r, depth, pitch)
+ * swept along the path, so the crests follow the bends without breaks (the crests are squeezed on the inner side of a bend by the sweep itself).
+ * A stretch longer than GOFTUBE_MAX gets a proportionally coarser pitch.
+ */
+export function gofraTube(mb, pts, r, depth, pitch, col) {
+  let L = 0;
+  for (let i = 1; i < pts.length; i++)
+    L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
+  mb.lod('f');
+  mb.sweep(pts, r - depth * 0.45, col, 14);
+  mb.lod('n');
+  mb.smooth(true);
+  mb.ribbed(true);
+  ribSweep(mb, pts, r, depth, pitch * Math.max(1, L / GOFTUBE_MAX), col, 14, 4);
+  mb.ribbed(false);
+  mb.smooth(false);
+  mb.lod('');
+}
 /** Angle valve on the wall at (x, z) with a braided hose up to (tx, ty, tz). */
 export function angleValve(mb, x, z, tx, ty, tz, handle) {
   mb.tag('Угловой вентиль');

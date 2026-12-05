@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.154 — нержавеющая гофрированная труба: вид, изгибы, резьбовая фурнитура
+
+`plumbing/gofra-data.js` (таблица размеров с источником, `bendRmin`); `gofraTube` в `plumb-parts.js`; раздел «Gofra» в `pipe-fit.js` (`gofPick` — выбор `mffit` по резьбе, накидные гайки, `gofThreadIssues`); `BEND_K` и флаг `PLIB.auto` в `pipe-bend.js` / `pipes.js`.
+
 ## v59.153 — труба, пересекающая сама себя, огибает свой объём
 
 `plumbing/crossings.js`: проход «1b» в `pipeCross` (пары несмежных участков одной трубы, запись с флагом `self`), `selfJoins`, `TEE_TOL`; дальше общая логика переходов. `tools/merge-resolve.sh` — объединение `tests/blocks.json` по ключам, перенумерация «Журнала базы знаний».

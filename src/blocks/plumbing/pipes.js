@@ -21,11 +21,13 @@ import { clampCfg, clampRodRows, clampToggle, clampTop, drawClampRod } from './c
 import { addCrossoverHumps, crossOf, crossoverFittings, drawPipeCrossings } from './crossings.js';
 import { pipeInWallZone, pipeScreedZ } from './drains.js';
 import { FIXK, FIX_PORT_DIR } from './fixtures.js';
+import { GOFS_COL, GOF_MAT, gofDepth, gofPitch, gofRmin, gofSpec } from './gofra-data.js';
 import { BEND_K, bendKey, bendPlan, bendRmin } from './pipe-bend.js';
 import { drawModuleClips, pipeModuleClips } from './pipe-bundles.js';
 import {
   fitEligible,
   fitEndJob,
+  fitGof,
   fitKey,
   fitNoElbowRec,
   fitOwnedRows,
@@ -50,6 +52,7 @@ import {
   pipeTeesOf,
   sewerChecks
 } from './pipe-network.js';
+import { gofraTube } from './plumb-parts.js';
 import {
   PK_DIAMS,
   sfitChain,
@@ -217,7 +220,7 @@ export const PLIB = {
   Медь: { t: 'weld', n: 'пайка', ang: [45, 90], stick: 5000 },
   'PE-Xc (PEX) сшитый полиэтилен': { t: 'flex', n: 'гибкая, надвижные фитинги', ang: [90], R: 6 },
   'Металлопластик PE-Al-PE': { t: 'flex', n: 'гибкая, пресс-фитинги', ang: [90], R: 5 },
-  'Нержавеющая гофра': { t: 'flex', n: 'гофра, гиб вручную', ang: [90], R: 3 }
+  'Нержавеющая гофра': { t: 'flex', n: 'гофра, резьбовые фитинги с накидными гайками', ang: [90], R: 3, auto: true }
 };
 export const plib = e =>
   PLIB[e.mat] || (pkind(e) === 'sewer' ? PLIB['ПП серый (внутренняя)'] : PLIB['PPR PN20 армированный']);
@@ -327,7 +330,7 @@ export function pipeModules(e) {
         });
         continue;
       }
-      const R = lib.R * d;
+      const R = e.mat === GOF_MAT ? bendRmin(e) : lib.R * d;
       const z = tj ? 0 : R * Math.tan((t * D2R) / 2);
       occ[i] = occI[i] = z;
       verts.push({ ...base, flex: true, R, occ: z, ...(tj ? { elbow: tj } : {}) });
@@ -924,7 +927,9 @@ XT.pipe = {
     const lf = sew ? sfitLift(e) : [0, 0, 0];
     const mb = lf[0] || lf[1] || lf[2] ? MB((x, y, z) => [x + lf[0], y + lf[1], z + lf[2]]) : MB();
     const r = e.d / 2;
-    const col = sew ? sfitCols(e).pipe : pipeCol(e, sy);
+    // the corrugated stainless pipe is drawn as steel with its crests (the system is shown by the marking bands), the others by the colour of the system
+    const GS = e.mat === GOF_MAT && !sew ? gofSpec(e.d) : null;
+    const col = sew ? sfitCols(e).pipe : GS ? GOFS_COL : pipeCol(e, sy);
     const fcol = sew
       ? sfitCols(e).sock
       : pipeReal()
@@ -937,7 +942,8 @@ XT.pipe = {
     const FP = fitPlan(e, PP.pts, M);
     mb.tag(`Труба Ø${e.d} (${M.lib.n})`);
     const PATHS = sfitCutPaths(e, FP.paths);
-    for (const path of PATHS) mb.sweep(path, r, col, 14);
+    if (GS) for (const path of PATHS) gofraTube(mb, path, GS.od / 2, gofDepth(GS), gofPitch(GS), col);
+    else for (const path of PATHS) mb.sweep(path, r, col, 14);
     // a PPR elbow with the thread where the pipe comes to a port at 90° (no TECE model for it)
     for (const i of [0, 1]) {
       const st = fitPortStub(e, i);
@@ -995,15 +1001,21 @@ XT.pipe = {
       const th = insTh(e);
       if (th > 0) {
         mb.tag(`Теплоизоляция ${th} мм`);
-        for (const path of PATHS) mb.sweep(path, r + th, '#9aa1a9', 16, 0.35, true);
+        for (const path of PATHS) mb.sweep(path, (GS ? GS.od / 2 : r) + th, '#9aa1a9', 16, 0.35, true);
       }
     }
-    if (pipeReal()) {
+    if (pipeReal() || GS) {
       mb.tag(`Маркировка ${sy.n}`);
       for (const run of M.runs) {
         if (run.L < 300) continue;
         for (let t = 150; t < run.L - 60; t += 1000)
-          mb.tube(V3m(run.a3, run.u3, t), V3m(run.a3, run.u3, Math.min(run.L, t + 40)), r + 0.8, sy.col, 14);
+          mb.tube(
+            V3m(run.a3, run.u3, t),
+            V3m(run.a3, run.u3, Math.min(run.L, t + 40)),
+            (GS ? GS.od / 2 : r) + 0.8,
+            sy.col,
+            14
+          );
       }
     }
     {
@@ -1260,7 +1272,7 @@ XT.pipe = {
                 ]
               : []),
             ['Соединение', M.lib.n, 'r'],
-            ...(fitEligible(e) || (plib(e).t === 'flex' && BEND_K[e.mat] && k !== 'sewer')
+            ...(fitEligible(e) || fitGof(e) || (plib(e).t === 'flex' && BEND_K[e.mat] && k !== 'sewer')
               ? [
                   [
                     'Повороты',
@@ -1282,8 +1294,12 @@ XT.pipe = {
                           'bendTool',
                           's',
                           [
-                            ['tool', `с оснасткой — ${BEND_K[e.mat].tool}·D`],
-                            ['hand', `вручную — ${BEND_K[e.mat].hand}·D`]
+                            e.mat === GOF_MAT
+                              ? ['tool', `отожжённая — R${gofRmin(gofSpec(e.d), 'tool')} мм`]
+                              : ['tool', `с оснасткой — ${BEND_K[e.mat].tool}·D`],
+                            e.mat === GOF_MAT
+                              ? ['hand', `неотожжённая — R${gofRmin(gofSpec(e.d), 'hand')} мм`]
+                              : ['hand', `вручную — ${BEND_K[e.mat].hand}·D`]
                           ]
                         ],
                         ['Радиус не больше, мм (0 — без предела)', 'bendMax', 'n', '10']

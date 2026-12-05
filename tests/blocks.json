@@ -1688,5 +1688,14 @@
     "plumbing",
     "catalog",
     "view3d"
+  ],
+  "1010-gofra-fit.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "1011-gofra-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
   ]
 }

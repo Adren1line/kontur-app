@@ -10,7 +10,9 @@ import { CUTK, lvCur } from '../building/index.js';
 import { defineTools, mkFix } from '../commands/index.js';
 import { LP } from '../routing/index.js';
 import { FIXK } from './fixtures.js';
+import { GOFS_COL, gofDepth, gofPitch, gofSpec } from './gofra-data.js';
 import { PSYS } from './pipes.js';
+import { gofraTube } from './plumb-parts.js';
 import { rkBuild, rkKey, rkPorts, rkSer, rkSpec, rkTees } from './riser-sewer.js';
 
 /* стояки: узлы ввода (тройник / угловая врезка / седёлка) с регулировкой по высоте, кран, фильтр, редуктор, счётчик, обратный клапан, электрокран;
@@ -87,7 +89,22 @@ function riserWBuild(mb, e) {
   for (const nd of riserNodes(e)) {
     const col = (PSYS[nd.sys] || PSYS.hvs).col;
     mb.tag(`Стояк ${PSYS[nd.sys] ? PSYS[nd.sys].n : ''} Ø${c.dn || 32}`);
-    mb.cyl(nd.x, c.y, lvCur().top - (lvCur().slab || 200), top, r0, c.mat === 'ppr' ? '#e9ecef' : '#9aa1a9', 20);
+    const z0 = lvCur().top - (lvCur().slab || 200);
+    if (c.mat === 'stainless') {
+      // the corrugated stainless riser: the same crests as the pipe of this material (gofra-data.js, plumb-parts.js)
+      const gs = gofSpec(c.dn || 32);
+      gofraTube(
+        mb,
+        [
+          [nd.x, c.y, z0],
+          [nd.x, c.y, top]
+        ],
+        gs.od / 2,
+        gofDepth(gs),
+        gofPitch(gs),
+        GOFS_COL
+      );
+    } else mb.cyl(nd.x, c.y, z0, top, r0, c.mat === 'ppr' ? '#e9ecef' : '#9aa1a9', 20);
     const R = riserNodePath(e, nd);
     mb.tag(nd.tap === 'saddle' ? 'Врезка хомутом (седёлка)' : 'Тройник на стояке');
     if (nd.tap === 'saddle') mb.cyl(nd.x, c.y, nd.z - 40, nd.z + 40, r0 + 6, '#7d848c', 20);
