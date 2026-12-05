@@ -14,9 +14,11 @@
  */
 import { S } from '../../core/document.js';
 import { roundPath } from '../../core/mesh.js';
+import { brkA, cableMm, groupOf } from '../routing/index.js';
 import { esc } from '../uikit/index.js';
-import { modPoles } from './din-modules.js';
+import { dinTerminals, modPoles } from './din-modules.js';
 import { MODL, panelLayout } from './panel.js';
+import { ferrule3D, lugKindOf, lugOf, ringLug3D } from './wire-lugs.js';
 
 const PWCOL = { L: '#7a4a24', N: '#2b62c4', PE: '#b4c430', X: '#1e1f22' };
 export const PWNAME = {
@@ -46,9 +48,12 @@ function panelTerms(L = panelLayout()) {
       if (m.k === 'blank') continue;
       const poles = modPoles(m.k, it.w),
         pw = w / poles;
+      // the wire windows of the loaded model (panel 3D, y from the front plane of the modules, z from the bottom of the panel)
+      const win = dinTerminals(m.k, X - L.W / 2, w, L.H - R.y, 0);
       for (let p = 0; p < poles; p++) {
-        T.set(`${m.id}|${p}|t`, { x: X + pw * (p + 0.5), y: R.y - 37, g: -1, row: ri, m });
-        T.set(`${m.id}|${p}|b`, { x: X + pw * (p + 0.5), y: R.y + 37, g: 1, row: ri, m });
+        const wp = win && win[p];
+        T.set(`${m.id}|${p}|t`, { x: X + pw * (p + 0.5), y: R.y - 37, g: -1, row: ri, m, w3: wp && wp.t });
+        T.set(`${m.id}|${p}|b`, { x: X + pw * (p + 0.5), y: R.y + 37, g: 1, row: ri, m, w3: wp && wp.b });
       }
     }
   });
@@ -196,13 +201,74 @@ export function termsSvg(L, pick) {
     s += `<circle class="pnterm${pick === k ? ' on' : ''}" data-term="${k}" cx="${t.x}" cy="${t.y}" r="4.2"/>`;
   return s;
 }
-/** The wires in 3D (in the coordinates of panelMeshes). */
+/** Smallest section (mm²) of the table of the permissible current of the programme (checks of the panel) for the current A; the largest of the table above it. */
+const PW_IDOP = [
+  [1.5, 17],
+  [2.5, 25],
+  [4, 35],
+  [6, 42],
+  [10, 60]
+];
+/** Section of the wire at a module, mm²: the cable of its groups, else by the rating (PW_IDOP); 0 — unknown (a bus bar, a terminal block). */
+function modSection(m) {
+  const g = (m.g || []).map(n => cableMm(groupOf(n).cable) || 0).filter(Boolean);
+  if (g.length) return Math.max(...g);
+  const A = brkA(String(m.r || ''));
+  if (!A) return 0;
+  return (PW_IDOP.find(r => r[1] >= A) || PW_IDOP[PW_IDOP.length - 1])[0];
+}
+/** Section of a wire, mm²: the larger of the two ends; 2.5 (assumption) when neither end tells. */
+function wireSection(w, T) {
+  const ends = [w.a, w.b].map(e => (typeof e === 'string' && T.get(e) && !T.get(e).bus ? modSection(T.get(e).m) : 0));
+  return Math.max(...ends) || 2.5;
+}
+/** The depth of the wire in a window of a module without a model, mm (assumption: the sleeve of a ferrule goes in fully). */
+const GEN_DEPTH = 8;
+/**
+ * The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from
+ * the front plane of the modules): key → { x, y, z (the face of the clamp / the screw), out (±1: where the wire goes out), w3 (true:
+ * the window of the model) }. The wire enters the window along its axis; before the model is loaded — the old points of the drawing.
+ */
+function termEnds3D(L = panelLayout()) {
+  const out = new Map();
+  for (const [k, t] of panelTerms(L)) {
+    if (t.bus) out.set(k, { x: t.x - L.W / 2, y: 27 - 8, z: L.H - t.y, out: 1, bus: true, k });
+    else if (t.w3)
+      out.set(k, {
+        x: t.w3.x,
+        y: t.w3.y,
+        z: t.w3.z,
+        out: -t.w3.dz,
+        w3: true,
+        depth: t.w3.depth,
+        sx: t.w3.sx,
+        sy: t.w3.sy,
+        k
+      });
+    else out.set(k, { x: t.x - L.W / 2, y: 19, z: L.H - t.y, out: -t.g, depth: GEN_DEPTH, k });
+  }
+  return out;
+}
+/** Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw. */
+export function panelLugs(L = panelLayout()) {
+  const T = panelTerms(L),
+    res = [];
+  panelWires(L).forEach(w => {
+    const mm = wireSection(w, T);
+    for (const e of [w.a, w.b])
+      if (typeof e === 'string' && T.get(e)) res.push({ ...lugOf(lugKindOf(T.get(e)), mm), key: e });
+  });
+  return res;
+}
+/** The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends. */
 export function wires3D(mb, L, z0, yM, yB) {
   const W = L.W,
     H = L.H;
-  const yT = yM + 19,
-    yD = yB - 22;
-  const T = panelTerms(L);
+  const yD = yB - 22;
+  const T = panelTerms(L),
+    E = termEnds3D(L);
+  const used = new Map();
+  const lugs = [];
   panelWires(L).forEach((w, i) => {
     const P = wireRoute2D(L, w, i);
     if (!P) return;
@@ -210,25 +276,47 @@ export function wires3D(mb, L, z0, yM, yB) {
     const end = e => (typeof e === 'string' ? T.get(e) : null);
     const ta = end(w.a),
       tb = end(w.b);
+    const mm = wireSection(w, T);
     const dl = ((i % 7) - 3) * 2.2;
     const pts = P.map((p, k) => {
       const first = k === 0,
         last = k === P.length - 1;
       const t = first ? ta : last ? tb : null;
       let d = yD + dl;
-      if (t) d = t.bus ? yM + 27 : yT;
+      if (t) d = t.bus ? yM + 27 : yM + 19;
       else if ((first && !ta) || (last && !tb)) d = (yM + yB) / 2;
       return [p[0] - W / 2, d, z0 + H - p[1]];
     });
-    // the end at a terminal: straight into the hole for 8 mm before bending
-    const fix = (k, t, k2) => {
+    // the end at a terminal: the lug stands on the axis of the clamp / on the screw, the wire goes out of its collar and bends
+    const fix = (k, t, key, k2) => {
       if (!t) return;
-      const s = t.bus ? -1 : t.g;
-      const q = pts[k];
-      pts.splice(k2, 0, [q[0], q[1], q[2] - s * 10]);
+      const e = E.get(key);
+      const lug = lugOf(lugKindOf(t), mm);
+      let q;
+      if (t.bus) {
+        // the ring lies on the bar (the plane of the front face of the bar yM + 22), the neighbour screws take the next layer
+        const n = used.get(key) || 0;
+        used.set(key, n + 1);
+        const lay = ((+key.split('|')[1] || 0) % 2) * 0.9 + n * 0.9;
+        const c0 = [e.x, yM + 22 - 0.4 - lay, z0 + e.z];
+        const up = -t.g > 0 ? 1 : -1;
+        if (lug.row) lugs.push({ f: false, c0, up, row: lug.row });
+        q = [c0[0], c0[1], c0[2] + up * (lug.row ? lug.row.L - lug.row.B / 2 : 12)];
+        pts[k] = q;
+        pts.splice(k2, 0, [q[0], q[1], q[2] + up * 10]);
+        return;
+      }
+      const up = e.out;
+      const row = lug.row;
+      const tip = [e.x, yM + e.y, z0 + e.z - up * row.l2];
+      lugs.push({ f: true, tip, up, row });
+      const q2 = [tip[0], tip[1], tip[2] + up * row.l1];
+      pts[k] = q2;
+      pts.splice(k2, 0, [q2[0], q2[1], q2[2] + up * 10]);
     };
-    fix(0, ta, 1);
-    fix(pts.length - 1, tb, pts.length - 1);
+    fix(0, ta, w.a, 1);
+    fix(pts.length - 1, tb, w.b, pts.length - 1);
+    // the neighbour of an end runs straight from the lug (the same x), not slanting
     const R = roundPath(pts, 7).pts;
     mb.tag(`Провод ${w.c || ''}${w.man != null ? ' (свой)' : ''}`);
     mb.sweep(R, 1.7, c, 8);
@@ -249,4 +337,11 @@ export function wires3D(mb, L, z0, yM, yB) {
       );
     }
   });
+  // the lugs: small parts, near the camera only
+  mb.lod('n');
+  for (const l of lugs) {
+    if (l.f) ferrule3D(mb, l.tip, l.up, l.row);
+    else ringLug3D(mb, l.c0, l.up, l.row);
+  }
+  mb.lod('');
 }

@@ -46,5 +46,68 @@
     "w": 18,
     "from": "Relais+inverseur+-+10A+-+24V+50+60Hz+-+1F+1OF+Multi+9-bobine+10A+RI+Merlin+Gérin"
   },
-  "ports": []
+  "terminalSeeds": {
+    "t": [
+      [
+        5.25,
+        -32.75
+      ]
+    ],
+    "b": [
+      [
+        4.5,
+        -32.75
+      ]
+    ]
+  },
+  "ports": [
+    {
+      "id": "t0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        5.25,
+        -32.75,
+        81
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма верхняя 1: окно 6×7 мм, глубина 2 мм",
+      "size": [
+        6,
+        7
+      ],
+      "depth": 2,
+      "pole": 0
+    },
+    {
+      "id": "b0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        4.5,
+        -32.75,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма нижняя 1: окно 5.5×7 мм, глубина 3 мм",
+      "size": [
+        5.5,
+        7
+      ],
+      "depth": 3,
+      "pole": 0
+    }
+  ]
 }

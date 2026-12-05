@@ -177,20 +177,20 @@
 | 40 | `wall-finish` | Отделка стен | src/blocks/finishes/spec-finishes.js:12 | finishes |
 | 50 | `knauf` | Материалы Кнауф (по расходу на 1 м² из техлиста С11) | src/blocks/building/spec-building.js:337 | building |
 | 60 | `masonry` | Кладка, бетон, штукатурка | src/blocks/building/spec-building.js:342 | building |
-| 70 | `electrical` | Электрика | src/blocks/electrical/spec-electrical.js:66 | electrical |
+| 70 | `electrical` | Электрика | src/blocks/electrical/spec-electrical.js:68 | electrical |
 | 80 | `hvac` | Вентиляция | src/blocks/hvac/spec-hvac.js:13 | hvac |
-| 100 | `electrical-joints` | Электрика: соединения и перемычки | src/blocks/electrical/spec-electrical.js:78 | electrical |
-| 101 | `electrical-psu` |  | src/blocks/electrical/spec-electrical.js:84 | electrical |
-| 102 | `electrical-routes` |  | src/blocks/electrical/spec-electrical.js:85 | electrical |
+| 100 | `electrical-joints` | Электрика: соединения и перемычки | src/blocks/electrical/spec-electrical.js:80 | electrical |
+| 101 | `electrical-psu` |  | src/blocks/electrical/spec-electrical.js:86 | electrical |
+| 102 | `electrical-routes` |  | src/blocks/electrical/spec-electrical.js:87 | electrical |
 | 110 | `bearing` | Несущие конструкции | src/blocks/building/spec-building.js:349 | building |
 | 120 | `ceilings` | Потолки | src/blocks/building/spec-building.js:350 | building |
 | 130 | `trims` | Переходные элементы | src/blocks/building/spec-building.js:351 | building |
 | 140 | `gkl-layout` | ГКЛ: раскрой и каркас (шт) | src/blocks/building/spec-building.js:352 | building |
 | 150 | `reinforcement` | Усиления | src/blocks/building/spec-building.js:353 | building |
 | 160 | `entry-doors` | Входные двери | src/blocks/building/spec-building.js:354 | building |
-| 170 | `electrical-fittings` | Электроустановочные изделия (модульно) | src/blocks/electrical/spec-electrical.js:96 | electrical |
+| 170 | `electrical-fittings` | Электроустановочные изделия (модульно) | src/blocks/electrical/spec-electrical.js:98 | electrical |
 | 172 | `network` | Сеть и Wi-Fi | src/blocks/network/spec-network.js:8 | network |
-| 180 | `panel` | Щит (по составу из вкладки «Щит») | src/blocks/electrical/spec-electrical.js:97 | electrical |
+| 180 | `panel` | Щит (по составу из вкладки «Щит») | src/blocks/electrical/spec-electrical.js:99 | electrical |
 | 190 | `water` | Водоснабжение | src/blocks/plumbing/spec-plumbing.js:16 | plumbing |
 | 200 | `sewer` | Канализация | src/blocks/plumbing/spec-plumbing.js:17 | plumbing |
 | 205 | `sewerbuy` |  | src/blocks/plumbing/spec-plumbing.js:18 | plumbing |

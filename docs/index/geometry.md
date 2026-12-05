@@ -84,7 +84,7 @@ Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes
 | `sanPipe` | 71 | э | polyline pipe with real bends (quadratic arcs at corners) (plumbing 4) |
 | `sanShade` | 76 | э | (electrical 1, plumbing 1) |
 
-### src/core/mesh.js (693 строк)
+### src/core/mesh.js (775 строк)
 
 MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK)
 
@@ -97,10 +97,11 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `ringBand` | 68 | э | A thin ring on a round pipe (a bead, a tape): a surface of revolution about the axis through c along the unit vector u with the profile pro… (hvac 1) |
 | `helixRidge` | 97 | э | A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit u), one turn per pitch, n… (hvac 1) |
 | `extrude` | 128 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
-| `mitreRing` | 154 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
-| `flexRoundR` | 189 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
-| `roundPath` | 192 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
-| `MB` | 264 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
+| `extrudeLoops` | 158 | в | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
+| `mitreRing` | 236 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
+| `flexRoundR` | 271 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
+| `roundPath` | 274 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
+| `MB` | 346 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
 
 ### src/core/profile.js (215 строк)
 

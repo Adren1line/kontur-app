@@ -6427,7 +6427,34 @@ export const LIBMODELS = [
       w: 18,
       from: 'Sans+titre (1)'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [4.75, -23, 38.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 8×7.5 мм, глубина 9 мм',
+        size: [8, 7.5],
+        depth: 9,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [4.75, -23, -38.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 8×7.5 мм, глубина 9 мм',
+        size: [8, 7.5],
+        depth: 9,
+        pole: 0
+      }
+    ]
   },
   {
     id: 'merlin-gerin-mcb-1p',
@@ -6449,7 +6476,34 @@ export const LIBMODELS = [
       w: 18,
       from: 'Composant_3'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [9, -24.09, 38.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 8.5×11 мм, глубина 3 мм',
+        size: [8.5, 11],
+        depth: 3,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [9, -24.09, -38.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 8.5×11 мм, глубина 3 мм',
+        size: [8.5, 11],
+        depth: 3,
+        pole: 0
+      }
+    ]
   },
   {
     id: 'merlin-gerin-mcb-2p-c32n',
@@ -6471,7 +6525,60 @@ export const LIBMODELS = [
       w: 35,
       from: 'Sans+titre'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [8.75, -19.8, 40],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 6×5.5 мм, глубина 11.5 мм',
+        size: [6, 5.5],
+        depth: 11.5,
+        pole: 0
+      },
+      {
+        id: 't1',
+        s: 'terminal',
+        d: 0,
+        p: [26.25, -19.8, 40],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 2: окно 6×5.5 мм, глубина 11.5 мм',
+        size: [6, 5.5],
+        depth: 11.5,
+        pole: 1
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [8.75, -19.8, -40],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 6×5.5 мм, глубина 11.5 мм',
+        size: [6, 5.5],
+        depth: 11.5,
+        pole: 0
+      },
+      {
+        id: 'b1',
+        s: 'terminal',
+        d: 0,
+        p: [26.25, -19.8, -40],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 2: окно 6×5.5 мм, глубина 11.5 мм',
+        size: [6, 5.5],
+        depth: 11.5,
+        pole: 1
+      }
+    ]
   },
   {
     id: 'merlin-gerin-mcb-2p-c60n',
@@ -6493,7 +6600,60 @@ export const LIBMODELS = [
       w: 35.5,
       from: 'disjoncteur'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [8.75, -23.64, 40.8],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 't1',
+        s: 'terminal',
+        d: 0,
+        p: [26.75, -23.64, 40.8],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 2: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [8.75, -23.64, -40.8],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'b1',
+        s: 'terminal',
+        d: 0,
+        p: [26.75, -23.64, -40.8],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 2: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 1
+      }
+    ]
   },
   {
     id: 'merlin-gerin-mcb-4p-c60n',
@@ -6515,7 +6675,112 @@ export const LIBMODELS = [
       w: 71,
       from: 'disjoncteur (1)'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [8.75, -23.64, 40.8],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 't1',
+        s: 'terminal',
+        d: 0,
+        p: [26.75, -23.64, 40.8],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 2: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 't2',
+        s: 'terminal',
+        d: 0,
+        p: [44.25, -23.64, 40.8],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 3: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 't3',
+        s: 'terminal',
+        d: 0,
+        p: [62.25, -23.64, 40.8],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 4: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 3
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [8.75, -23.64, -40.8],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 0
+      },
+      {
+        id: 'b1',
+        s: 'terminal',
+        d: 0,
+        p: [26.75, -23.64, -40.8],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 2: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 1
+      },
+      {
+        id: 'b2',
+        s: 'terminal',
+        d: 0,
+        p: [44.25, -23.64, -40.8],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 3: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 2
+      },
+      {
+        id: 'b3',
+        s: 'terminal',
+        d: 0,
+        p: [62.25, -23.64, -40.8],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 4: окно 7×5.5 мм, глубина 8 мм',
+        size: [7, 5.5],
+        depth: 8,
+        pole: 3
+      }
+    ]
   },
   {
     id: 'merlin-gerin-meter-6m',
@@ -6538,7 +6803,60 @@ export const LIBMODELS = [
       from: 'Sans+titre (2)',
       note: 'по решению владельца: добавлен вид счётчика на 6 модулей'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [22.5, -20.53, 40.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 9.5×11 мм, глубина 10 мм',
+        size: [9.5, 11],
+        depth: 10,
+        pole: 0
+      },
+      {
+        id: 't1',
+        s: 'terminal',
+        d: 0,
+        p: [52.5, -22.53, 40.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 2: окно 4.5×7 мм, глубина 10 мм',
+        size: [4.5, 7],
+        depth: 10,
+        pole: 1
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [82, -22.53, -40.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 4.5×7 мм, глубина 10 мм',
+        size: [4.5, 7],
+        depth: 10,
+        pole: 0
+      },
+      {
+        id: 'b1',
+        s: 'terminal',
+        d: 0,
+        p: [90, -22.53, -40.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 2: окно 4.5×7 мм, глубина 10 мм',
+        size: [4.5, 7],
+        depth: 10,
+        pole: 1
+      }
+    ]
   },
   {
     id: 'merlin-gerin-rcbo-dpn-vigi',
@@ -6560,7 +6878,60 @@ export const LIBMODELS = [
       w: 36,
       from: 'Composant_5'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [22.5, -19.5, 38.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 5.5×11.5 мм, глубина 1.5 мм',
+        size: [5.5, 11.5],
+        depth: 1.5,
+        pole: 0
+      },
+      {
+        id: 't1',
+        s: 'terminal',
+        d: 0,
+        p: [31.5, -23.5, 38.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 2: окно 5.5×7.5 мм, глубина 11.5 мм',
+        size: [5.5, 7.5],
+        depth: 11.5,
+        pole: 1
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [22.5, -23.5, -38.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 5.5×7.5 мм, глубина 11.5 мм',
+        size: [5.5, 7.5],
+        depth: 11.5,
+        pole: 0
+      },
+      {
+        id: 'b1',
+        s: 'terminal',
+        d: 0,
+        p: [31.5, -23.5, -38.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 2: окно 5.5×7.5 мм, глубина 11.5 мм',
+        size: [5.5, 7.5],
+        depth: 11.5,
+        pole: 1
+      }
+    ]
   },
   {
     id: 'merlin-gerin-rcd-2p',
@@ -6583,7 +6954,60 @@ export const LIBMODELS = [
       from: 'Interrupteur+diffrentiel+30A+merlin+grin',
       note: 'по решению владельца: используется как УЗО; на модели надпись DPN vigi'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [22.5, -16.25, 38.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 5.5×5 мм, глубина 11.5 мм',
+        size: [5.5, 5],
+        depth: 11.5,
+        pole: 0
+      },
+      {
+        id: 't1',
+        s: 'terminal',
+        d: 0,
+        p: [31.5, -23.25, 38.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 2: окно 5.5×7 мм, глубина 11.5 мм',
+        size: [5.5, 7],
+        depth: 11.5,
+        pole: 1
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [22.5, -26.75, -38.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 5.5×14 мм, глубина 11.5 мм',
+        size: [5.5, 14],
+        depth: 11.5,
+        pole: 0
+      },
+      {
+        id: 'b1',
+        s: 'terminal',
+        d: 0,
+        p: [31.5, -26.75, -38.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 2: окно 5.5×14 мм, глубина 11.5 мм',
+        size: [5.5, 14],
+        depth: 11.5,
+        pole: 1
+      }
+    ]
   },
   {
     id: 'merlin-gerin-ri-relay',
@@ -6605,7 +7029,34 @@ export const LIBMODELS = [
       w: 18,
       from: 'Relais+inverseur+-+10A+-+24V+50+60Hz+-+1F+1OF+Multi+9-bobine+10A+RI+Merlin+Gérin'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [5.25, -32.75, 40.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 6×7 мм, глубина 2 мм',
+        size: [6, 7],
+        depth: 2,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [4.5, -32.75, -40.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 5.5×7 мм, глубина 3 мм',
+        size: [5.5, 7],
+        depth: 3,
+        pole: 0
+      }
+    ]
   },
   {
     id: 'merlin-gerin-tl-relay',
@@ -6627,7 +7078,34 @@ export const LIBMODELS = [
       w: 18,
       from: 'Télérupteur+TL+Multi+9-bobine+230+240V+50+60Hz-1+F+16A++Merlin+Gérin'
     },
-    ports: []
+    ports: [
+      {
+        id: 't0',
+        s: 'terminal',
+        d: 0,
+        p: [5.25, -33, 40.5],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма верхняя 1: окно 6×6.5 мм, глубина 2 мм',
+        size: [6, 6.5],
+        depth: 2,
+        pole: 0
+      },
+      {
+        id: 'b0',
+        s: 'terminal',
+        d: 0,
+        p: [4.5, -33, -40.5],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'клемма нижняя 1: окно 5.5×6.5 мм, глубина 2 мм',
+        size: [5.5, 6.5],
+        depth: 2,
+        pole: 0
+      }
+    ]
   },
   {
     id: 'mfcol-blk-02',

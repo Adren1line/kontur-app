@@ -165,22 +165,23 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `drawBlkPosts` | 182 | э | (view2d 1) |
 | `migrate.step(order 62)` | 293 | — |  |
 
-### src/blocks/electrical/din-modules.js (467 строк)
+### src/blocks/electrical/din-modules.js (497 строк)
 
 Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `modPoles` | 22 | в | Number of poles (for the levers and the screws) |
-| `dinModelOf` | 40 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
-| `dinModelKinds` | 44 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
-| `dinModelsKey` | 48 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
-| `modelModule3D` | 58 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
-| `module3D` | 84 | в | A module in 3D: the body, the screws, the front by kind |
-| `comb3D` | 371 | в | A comb bus over a run of breakers of a row: the insulated bar and a tooth at every pole |
-| `duct3D` | 382 | в | The cable duct between rows: the channel with fingers (on the back plate) |
-| `esc_` | 395 | — |  |
-| `moduleSvg` | 397 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
+| `dinModelOf` | 41 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
+| `dinModelKinds` | 45 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
+| `dinModelsKey` | 49 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
+| `modelModule3D` | 59 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
+| `dinTerminals` | 91 | в | The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] per po… |
+| `module3D` | 114 | в | A module in 3D: the body, the screws, the front by kind |
+| `comb3D` | 401 | в | A comb bus over a run of breakers of a row: the insulated bar and a tooth at every pole |
+| `duct3D` | 412 | в | The cable duct between rows: the channel with fingers (on the back plate) |
+| `esc_` | 425 | — |  |
+| `moduleSvg` | 427 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
 
 ### src/blocks/electrical/elec-api.js (48 строк)
 
@@ -263,21 +264,25 @@ Light fittings: kinds, parameters, 3D models, light settings panel
 | `lightMesh` | 126 | э | (view3d 1) |
 | `devCfgPanel` | 767 | э | light options panel (shell 1) |
 
-### src/blocks/electrical/panel-wiring.js (252 строк)
+### src/blocks/electrical/panel-wiring.js (347 строк)
 
 Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PWNAME` | 22 | в |  |
-| `panelTerms` | 33 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
-| `autoWires` | 58 | — | Automatic wiring: [{a, b, c}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
-| `panelWires` | 137 | — | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
-| `gutters` | 143 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
-| `wireRoute2D` | 151 | — | The route of a wire in 2D: [[x, y], …] (first and last — at the terminals / outside the box) |
-| `wiresSvg` | 179 | в | The wires in the assembly drawing (SVG fragment) |
-| `termsSvg` | 193 | в | Hit circles over the terminals for drawing wires by hand |
-| `wires3D` | 200 | в | The wires in 3D (in the coordinates of panelMeshes) |
+| `PWNAME` | 24 | в |  |
+| `panelTerms` | 35 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
+| `autoWires` | 63 | — | Automatic wiring: [{a, b, c}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
+| `panelWires` | 142 | — | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
+| `gutters` | 148 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
+| `wireRoute2D` | 156 | — | The route of a wire in 2D: [[x, y], …] (first and last — at the terminals / outside the box) |
+| `wiresSvg` | 184 | в | The wires in the assembly drawing (SVG fragment) |
+| `termsSvg` | 198 | в | Hit circles over the terminals for drawing wires by hand |
+| `modSection` | 213 | — | Section of the wire at a module, mm²: the cable of its groups, else by the rating (PW_IDOP); 0 — unknown (a bus bar, a terminal block) |
+| `wireSection` | 221 | — | Section of a wire, mm²: the larger of the two ends; 2.5 (assumption) when neither end tells |
+| `termEnds3D` | 232 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
+| `panelLugs` | 253 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw |
+| `wires3D` | 264 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
 
 ### src/blocks/electrical/panel.js (1001 строк)
 
@@ -471,20 +476,20 @@ Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and 
 | `routeAll` | 1689 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
 | `elecEngSpec` | 1704 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
-### src/blocks/electrical/spec-electrical.js (115 строк)
+### src/blocks/electrical/spec-electrical.js (118 строк)
 
 Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `cableToBuy` | 21 | — | Length of a cable to buy, mm: along the real route with the drops to the devices plus the reserve at both ends (the only figure for the cab… |
-| `collectElectrical` | 31 | — | Devices, boxes and cables of the visible elements, in the order of the elements |
-| `specSection('electrical')` | 66 | — | порядок 70, «Электрика» |
-| `specSection('electrical-joints')` | 78 | — | порядок 100, «Электрика: соединения и перемычки» |
-| `specSection('electrical-psu')` | 84 | — | the following tables have no fixed position: they come after the tables of the element types, in the order of their rows |
-| `specSection('electrical-routes')` | 85 | — | порядок 102 |
-| `specSection('electrical-fittings')` | 96 | — | the table is filled by the device types (devices-3d.js) |
-| `specSection('panel')` | 97 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
+| `cableToBuy` | 23 | — | Length of a cable to buy, mm: along the real route with the drops to the devices plus the reserve at both ends (the only figure for the cab… |
+| `collectElectrical` | 33 | — | Devices, boxes and cables of the visible elements, in the order of the elements |
+| `specSection('electrical')` | 68 | — | порядок 70, «Электрика» |
+| `specSection('electrical-joints')` | 80 | — | порядок 100, «Электрика: соединения и перемычки» |
+| `specSection('electrical-psu')` | 86 | — | the following tables have no fixed position: they come after the tables of the element types, in the order of their rows |
+| `specSection('electrical-routes')` | 87 | — | порядок 102 |
+| `specSection('electrical-fittings')` | 98 | — | the table is filled by the device types (devices-3d.js) |
+| `specSection('panel')` | 99 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
 
 ### src/blocks/electrical/tracks.js (947 строк)
 

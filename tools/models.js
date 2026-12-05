@@ -498,7 +498,9 @@ function buildModel(dir, J) {
       dir: p.dir,
       align: !!p.align,
       mirrorX: !!p.mirrorX,
-      n: p.n
+      n: p.n,
+      // the wire window of a DIN device (tools/din-terminals.js): box across x / along y, depth of the pit, pole index
+      ...(p.size ? { size: p.size, depth: p.depth, pole: p.pole } : {})
     }))
   };
   return { kmb, header, rec };

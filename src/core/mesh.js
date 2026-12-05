@@ -148,6 +148,88 @@ export function extrude(mb, map, sec, s0, s1, col, caps = true, op) {
   }
 }
 /**
+ * A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and
+ * the hole are closed polygons [[x, y], …] that go round the centre c (star-shaped about it: the angle grows along the loop) and
+ * lie one inside the other. map(s, x, y) gives the 3D point. The faces look outwards whatever the handedness of map: the two caps
+ * are flat (the strip between the outline and the hole is cut by the angle round c), the walls — the outer one and the one of the
+ * hole (its normals point into the hole) — are smooth round the loop and sharp at the edges to the caps. Without hole the cap is
+ * a fan from c.
+ */
+export function extrudeLoops(mb, map, outer, hole, c, s0, s1, col, op) {
+  const ccw = L => {
+    let a = 0;
+    for (let i = 0; i < L.length; i++) {
+      const p = L[i],
+        q = L[(i + 1) % L.length];
+      a += p[0] * q[1] - q[0] * p[1];
+    }
+    return a > 0 ? L : L.slice().reverse();
+  };
+  const ang = p => {
+    const t = Math.atan2(p[1] - c[1], p[0] - c[0]);
+    return t < 0 ? t + TAU : t;
+  };
+  const start = L => {
+    let k = 0;
+    for (let i = 1; i < L.length; i++) if (ang(L[i]) < ang(L[k])) k = i;
+    return L.slice(k).concat(L.slice(0, k));
+  };
+  const O = start(ccw(outer)),
+    Hl = hole && hole.length ? start(ccw(hole)) : null;
+  // handedness of map: +1 when (x, y, s) is a right-handed system
+  const o0 = map(0, 0, 0),
+    px = map(0, 1, 0),
+    py = map(0, 0, 1),
+    ps = map(1, 0, 0);
+  const a = [px[0] - o0[0], px[1] - o0[1], px[2] - o0[2]],
+    b = [py[0] - o0[0], py[1] - o0[1], py[2] - o0[2]],
+    d = [ps[0] - o0[0], ps[1] - o0[1], ps[2] - o0[2]];
+  const hand =
+    (a[1] * b[2] - a[2] * b[1]) * d[0] + (a[2] * b[0] - a[0] * b[2]) * d[1] + (a[0] * b[1] - a[1] * b[0]) * d[2] >= 0
+      ? 1
+      : -1;
+  const T = (col_, p, q, r) => (hand > 0 ? mb.tri3(col_, p, q, r, op) : mb.tri3(col_, p, r, q, op));
+  const P = (L, i, s) => map(s, L[i % L.length][0], L[i % L.length][1]);
+  // the walls: smooth round the loop
+  mb.smooth(true);
+  for (let i = 0; i < O.length; i++) {
+    T(col, P(O, i, s0), P(O, i + 1, s0), P(O, i + 1, s1));
+    T(col, P(O, i, s0), P(O, i + 1, s1), P(O, i, s1));
+  }
+  if (Hl)
+    for (let i = 0; i < Hl.length; i++) {
+      T(col, P(Hl, i, s0), P(Hl, i + 1, s1), P(Hl, i + 1, s0));
+      T(col, P(Hl, i, s0), P(Hl, i, s1), P(Hl, i + 1, s1));
+    }
+  // the caps: flat; the top one looks to +s, the bottom one to −s
+  mb.smooth(false);
+  const cap = (s, up) => {
+    const F = (p, q, r) => (up ? T(col, p, q, r) : T(col, p, r, q));
+    if (!Hl) {
+      for (let i = 0; i < O.length; i++) F(map(s, c[0], c[1]), P(O, i, s), P(O, i + 1, s));
+      return;
+    }
+    let i = 0,
+      j = 0;
+    const no = O.length,
+      nh = Hl.length;
+    // the angle of the next vertex, counted over the full turn (the loop closes at 2π)
+    const A = (L, k) => (k >= L.length ? ang(L[0]) + TAU : ang(L[k]));
+    while (i < no || j < nh) {
+      const takeO = j >= nh || (i < no && A(O, i + 1) <= A(Hl, j + 1));
+      if (takeO) {
+        F(P(O, i, s), P(O, i + 1, s), P(Hl, j, s));
+        i++;
+      } else {
+        F(P(O, i, s), P(Hl, j + 1, s), P(Hl, j, s));
+        j++;
+      }
+    }
+  };
+  cap(s1, true);
+  cap(s0, false);
+}
+/**
  * A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section
  * points [w, d] — w inwards from the outer edge, d across the plane (depth). map(x, d, z) — to 3D.
  */

@@ -55,7 +55,9 @@
     const dOld = panelDesignations().byMod.get(S.x.panel.mods[1].id);
     build('meter6');
     const wNew = autoWires().map(w => JSON.stringify([typeof w.a === 'string' ? w.a.split('|').slice(1).join('|') : 'in', typeof w.b === 'string' ? w.b.split('|').slice(1).join('|') : 'in', w.c]));
-    ok(wNew.join() === wOld.join() && wNew.length > 3, 'the same wires through the meter: ' + wNew.length);
+    // the single-phase meter has 2 poles (the 2 wire windows of the model), the old one 4: the N terminal has another index, the connections (the number, the colours) are the same
+    const cols = a => a.map(x => JSON.parse(x)[2]).join();
+    ok(cols(wNew) === cols(wOld) && wNew.length === wOld.length && wNew.length > 3, 'the same wires through the meter: ' + wNew.length);
     ok(panelDesignations().byMod.get(S.x.panel.mods[1].id) === dOld && /^PI/.test(dOld), 'the same designation PI: ' + dOld);
     ok(panelLayout().rowsL[0].items.find(i => i.m.k === 'meter6').w === 6, 'the place of 6 modules');
     ok(/Счётчик электроэнергии на DIN, 6 модулей/.test(specRows()), 'the specification row: ' + specRows());

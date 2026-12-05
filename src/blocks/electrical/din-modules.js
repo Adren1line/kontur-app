@@ -16,12 +16,13 @@
  * 2D: millimetres, the module's top-left corner at (X, Y), 90 mm high.
  */
 import { extrude } from '../../core/mesh.js';
-import { libModel, libModelPut, libModelsOf } from '../catalog/index.js';
+import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 
 /** Number of poles (for the levers and the screws). */
 export function modPoles(k, w) {
   if (/^mcb1n$|^rcbo$/.test(k)) return 2;
   if (k === 'mcb1') return 1;
+  if (k === 'meter6') return 2; // single-phase meter: the model has two wire windows on top and two at the bottom
   if (k === 'mcb3') return 3;
   if (/mcb4|uzo4|surge4|cont4/.test(k)) return 4;
   if (/^(main2|mcb2|uzo|uzoA|uzoF|surge)$/.test(k)) return 2;
@@ -78,6 +79,35 @@ function modelModule3D(mb, k, x0, w, zr, yM, name) {
   const kx = fixed ? 1 : (w - 0.2) / rec.meta.w;
   libModelPut(mb, m, ['body'], (x, y, z) => [x0 + 0.1 + x * kx, yM + DIN_D + y, zr + z]);
   return true;
+}
+
+/**
+ * The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up):
+ * [{ t, b }] per pole, left to right, t — the top window, b — the bottom one, each { x, y, z (on the face of the body), dz (the
+ * direction the wire goes into the body: −1 for the top window, +1 for the bottom), depth (of the pit in the model, mm), sx, sy
+ * (the window box across x, along y; sx is stretched with the model) }. null while the model is not loaded or has no windows:
+ * the programme then keeps the clamp points of its own drawing. The ports are measured on the model (tools/din-terminals.js).
+ */
+export function dinTerminals(k, x0, w, zr, yM) {
+  const rec = dinModelOf(k);
+  if (!rec || !libModelReady(rec.id)) return null;
+  const P = (rec.ports || []).filter(p => p.s === 'terminal' && p.size);
+  if (!P.length) return null;
+  const kx = rec.meta.fixed ? 1 : (w - 0.2) / rec.meta.w;
+  const out = [];
+  for (const p of P) {
+    const at = (out[p.pole] = out[p.pole] || {});
+    at[p.id[0]] = {
+      x: x0 + 0.1 + p.p[0] * kx,
+      y: yM + DIN_D + p.p[1],
+      z: zr + p.p[2],
+      dz: p.dir[2] < 0 ? -1 : 1,
+      depth: p.depth,
+      sx: p.size[0] * kx,
+      sy: p.size[1]
+    };
+  }
+  return out;
 }
 
 /** A module in 3D: the body, the screws, the front by kind. hc — the colour of the lever / the accent. */

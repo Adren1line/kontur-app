@@ -9,9 +9,11 @@
 import { S } from '../../core/document.js';
 import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
+import { panelLugs } from './panel-wiring.js';
 import { MODL, panelSize } from './panel.js';
 import { psuSpec } from './power-supplies.js';
 import { elecEngSpec, wireRoute } from './routing.js';
+import { lugsSpec } from './wire-lugs.js';
 import { wireJointsSpec } from './wiring.js';
 
 /**
@@ -110,6 +112,7 @@ specSection('panel', {
       put(S_, 'bus', { name: 'Шины N и PE, гребёнка (комплект)', u: 'шт' }, r => {
         r.q = 1;
       });
+      lugsSpec(put, S_, panelLugs());
     }
   }
 });

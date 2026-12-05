@@ -32,9 +32,9 @@ floor-outlets.js: напольные выходы — электрические
 | `portHooks` | `src/blocks/routing/asset-ports.js` | heating (1), hvac (1) |
 | `ACL_STD` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `BREAKERS` | `src/blocks/routing/engineering-data.js` | shell (1) |
-| `brkA` | `src/blocks/routing/engineering-data.js` | electrical (2), shell (1), views (1) |
+| `brkA` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (1), views (1) |
 | `CABLE_MAXA` | `src/blocks/routing/engineering-data.js` | hvac (1), shell (1) |
-| `cableMm` | `src/blocks/routing/engineering-data.js` | electrical (4), shell (1) |
+| `cableMm` | `src/blocks/routing/engineering-data.js` | electrical (5), shell (1) |
 | `CABLES` | `src/blocks/routing/engineering-data.js` | electrical (2), commands (1), shell (1) |
 | `climHooks` | `src/blocks/routing/engineering-data.js` | hvac (1), network (1) |
 | `defaultElec` | `src/blocks/routing/engineering-data.js` | samples (1) |
@@ -58,7 +58,7 @@ floor-outlets.js: напольные выходы — электрические
 | `FAMS` | `src/blocks/routing/engineering-data.js` | samples (3), hvac (2), agent (1), commands (1), electrical (1), plumbing (1), shell (1) |
 | `flowHooks` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `GPAL` | `src/blocks/routing/engineering-data.js` | shell (1) |
-| `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (5), commands (1), hvac (1), view2d (1) |
+| `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (6), commands (1), hvac (1), view2d (1) |
 | `LP` | `src/blocks/routing/engineering-data.js` | plumbing (10), hvac (7), building (4), furniture (3), heating (1) |
 | `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (4), commands (1), shell (1) |
 | `methodZ` | `src/blocks/routing/engineering-data.js` | electrical (2), shell (2), commands (1) |

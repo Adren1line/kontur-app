@@ -1649,5 +1649,17 @@
   "975-hinge-shelf-browser.test.js": [
     "furniture",
     "view3d"
+  ],
+  "980-ew1-wire-terminals.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "981-ew1-lugs.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "982-ew1-lugs-browser.test.js": [
+    "electrical",
+    "view3d"
   ]
 }
