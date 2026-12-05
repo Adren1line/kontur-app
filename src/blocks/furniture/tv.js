@@ -156,6 +156,8 @@ export function tvChecks(e) {
   return out;
 }
 XT.tv = {
+  /** Miniature of a row: the TV for the row «Телевизор …» (the bracket and the anchors are its parts). */
+  specThumb: (e, row) => /^Телевизор/.test(row.name || ''),
   layer: 'Мебель',
   prims: e => closedSegs(tvPoly(e)),
   dist: (e, p) => (inPoly(p, tvPoly(e)) ? -0.3 : null),

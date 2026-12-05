@@ -161,7 +161,7 @@ Floor drains (Viega, MCH, point drains) and pipes in the screed
 | `mkDrain` | 552 | — |  |
 | `defineTools: drain` | 558 | — | Трап (Viega, MCH, TECE, точечный) |
 
-### src/blocks/plumbing/fixtures.js (1197 строк)
+### src/blocks/plumbing/fixtures.js (1211 строк)
 
 Plumbing fixtures registry FIXK and the fixture element type
 
@@ -179,7 +179,7 @@ Plumbing fixtures registry FIXK and the fixture element type
 | `FIXK` | 80 | э | (samples 3, agent 2, shell 2, commands 1, routing 1) |
 | `fixScreed` | 1012 | в |  |
 | `fixHull` | 1015 | в |  |
-| `XT.fix` | 1034 | — |  |
+| `XT.fix` | 1046 | — |  |
 
 ### src/blocks/plumbing/hose-solver.js (244 строк)
 

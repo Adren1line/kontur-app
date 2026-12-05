@@ -310,6 +310,8 @@ function glassPanelHtml(e) {
 
 /* ---------- element type ---------- */
 XT.glass = {
+  /** Miniature of a row: the glass enclosure for its glass rows (the connectors, the profiles, the drilling are its parts). */
+  specThumb: (e, row) => /^Стекло/.test(row.name || ''),
   layer: 'Стекло',
   prims: e => {
     const r = [];

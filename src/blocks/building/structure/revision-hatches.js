@@ -433,6 +433,8 @@ function hatchSpecRows(h) {
   return r;
 }
 XT.rhatch = {
+  /** Miniature of a row: the hatch itself for the row «Люк …» (the glue, the tile for the door, the cable are its parts). */
+  specThumb: (e, row) => /^Люк/.test(row.name || ''),
   layer: 'Ревизионные люки',
   prims: e => {
     const F = hatchFrame(e);

@@ -37,7 +37,7 @@
 |---|---|---|
 | `applySel3D` | `src/blocks/view3d/build.js` | views (2), drafting (1), view2d (1) |
 | `boxesGroup` | `src/blocks/view3d/build.js` | building (1) |
-| `build3` | `src/blocks/view3d/build.js` | shell (2), views (2), building (1) |
+| `build3` | `src/blocks/view3d/build.js` | shell (3), views (2), building (1) |
 | `buildDev3` | `src/blocks/view3d/build.js` | electrical (1) |
 | `buildDoor3` | `src/blocks/view3d/build.js` | building (1) |
 | `buildDuct3` | `src/blocks/view3d/build.js` | hvac (1) |
@@ -45,7 +45,7 @@
 | `buildWin3` | `src/blocks/view3d/build.js` | building (1) |
 | `buildWire3` | `src/blocks/view3d/build.js` | electrical (1) |
 | `camTo` | `src/blocks/view3d/build.js` | shell (2), io (1) |
-| `disposeObj` | `src/blocks/view3d/build.js` | shell (2), views (2), building (1) |
+| `disposeObj` | `src/blocks/view3d/build.js` | shell (3), views (2), building (1) |
 | `hide3Pause` | `src/blocks/view3d/build.js` | views (1) |
 | `hide3Resume` | `src/blocks/view3d/build.js` | views (1) |
 | `hit3` | `src/blocks/view3d/build.js` | commands (1) |

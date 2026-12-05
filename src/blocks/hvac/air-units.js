@@ -1103,6 +1103,8 @@ export function flexChecks(e) {
 
 /* ---------- element type ---------- */
 XT.hvu = {
+  /** Miniature of a row: the unit itself for its own row (the breaker, the sensor, the flexible inserts, the hanger are its parts; the grille of a plenum is shown with it). */
+  specThumb: (e, row) => /^(Приточно-вытяжная установка|Шумоглушитель|Переход|Адаптер решётки)/.test(row.name || ''),
   net: 'vt',
   layer: 'Вентиляция',
   prims: e => {

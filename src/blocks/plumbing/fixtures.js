@@ -1031,8 +1031,22 @@ export function fixHull(e) {
   }
   return pts.length > 2 ? convexHull(pts) : pts;
 }
+/** The name of the main row of a fixture in the specification, by its kind (the rows of its mixer, siphon, hoses are not the fixture). */
+const FIX_MAIN_ROW = {
+  sink: /^Раковина/,
+  bath: /^Ванна/,
+  shower: /^Поддон/,
+  washer: /^Стиральная машина/,
+  boiler: /^Водонагреватель/,
+  wheater: /^Водонагреватель/,
+  towel: /^Полотенцесушитель/,
+  wcinst: /^Инсталляция/,
+  manifold: /^Коллектор/
+};
 XT.fix = {
   layer: 'Сантехника',
+  /** Miniature of a row: the appliance itself for its own row (the sink for «Раковина …», not for its mixer or siphon); a riser or an outlet is only a part of a node (no picture). */
+  specThumb: (e, row) => !!FIX_MAIN_ROW[e.kind] && FIX_MAIN_ROW[e.kind].test(row.name || ''),
   /** Whether a fixture has its own cabinet (a manifold node of either format): the service hatch is then not required. */
   hasCabinet: e => e.kind === 'manifold' && !!mfCabOf(e),
   prims: e => closedSegs(fixHull(e)),

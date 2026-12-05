@@ -248,7 +248,7 @@ Glass for bathrooms (shower screens and doors) and interior glass partitions: th
 | `renderGlassView` | 109 | — |  |
 | `printGlass` | 137 | — |  |
 
-### src/blocks/building/openings/glass.js (489 строк)
+### src/blocks/building/openings/glass.js (491 строк)
 
 Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system…
 
@@ -262,10 +262,10 @@ Glass constructions as one element type `glass`: shower screens and doors (use '
 | `drawGlass` | 60 | — |  |
 | `glassPanelHtml` | 175 | — |  |
 | `XT.glass` | 312 | — |  |
-| `glassFloorCut` | 415 | — | Floor layout: the line of a bottom profile or threshold is a joint the tiles are cut to |
-| `mkGlass` | 434 | — |  |
-| `defineTools: gshower` | 477 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
-| `defineTools: gpart` | 483 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
+| `glassFloorCut` | 417 | — | Floor layout: the line of a bottom profile or threshold is a joint the tiles are cut to |
+| `mkGlass` | 436 | — |  |
+| `defineTools: gshower` | 479 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
+| `defineTools: gpart` | 485 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
 
 ### src/blocks/building/openings/opening-panels.js (553 строк)
 
@@ -297,14 +297,14 @@ Placing a door, a window or an opening on a wall: the wall under a point, a free
 | `openingOff` | 98 | в | True when the copy n made by mapEnt cannot stand: it has no wall, or its place is taken (the openings in `except` are leaving) |
 | `openingOffGroup` | 108 | в | The openings of a group (pairs [original, copy made by map]) that cannot stand, judged by the final places of the whole group: first every… |
 
-### src/blocks/building/openings/opening-xt.js (178 строк)
+### src/blocks/building/openings/opening-xt.js (182 строк)
 
 XT.door and XT.window — the element types «door» and «window» in the registry of element types
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.door` | 100 | — |  |
-| `XT.window` | 162 | — |  |
+| `XT.window` | 164 | — |  |
 
 ### src/blocks/building/openings/openings.js (691 строк)
 
@@ -368,7 +368,7 @@ Window configurator model
 | `hingeAtHigh` | 244 | э | (view2d 1, view3d 1) |
 | `migrate.step(order 31)` | 246 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (855 строк)
+### src/blocks/building/slabs/ceilings.js (860 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
@@ -393,9 +393,9 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `buildCeilParts3` | 462 | — |  |
 | `ceilBoardQ` | 590 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
 | `XT.ceil` | 614 | — |  |
-| `stretchLights` | 850 | — |  |
+| `stretchLights` | 855 | — |  |
 
-### src/blocks/building/slabs/floors.js (1213 строк)
+### src/blocks/building/slabs/floors.js (1221 строк)
 
 Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection
 
@@ -419,15 +419,15 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `floorBuild` | 409 | — |  |
 | `floorChecks` | 499 | э | (plumbing 1) |
 | `XT.floorz` | 549 | — |  |
-| `mkFloorZ` | 847 | — |  |
-| `addFloorZ` | 942 | э | (shell 1) |
-| `roomAt` | 959 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
-| `roomPolyAt` | 963 | э | (commands 2, agent 1, plumbing 1, shell 1) |
-| `rasterLoop` | 1039 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
-| `wallsFootprint` | 1105 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
-| `distToPoly` | 1172 | э | (plumbing 3, model 1) |
-| `dpSimplify` | 1177 | — |  |
-| `defineTools: floorz` | 1207 | — | Пол: пирог, стяжка, наливной, уклоны |
+| `mkFloorZ` | 855 | — |  |
+| `addFloorZ` | 950 | э | (shell 1) |
+| `roomAt` | 967 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
+| `roomPolyAt` | 971 | э | (commands 2, agent 1, plumbing 1, shell 1) |
+| `rasterLoop` | 1047 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
+| `wallsFootprint` | 1113 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
+| `distToPoly` | 1180 | э | (plumbing 3, model 1) |
+| `dpSimplify` | 1185 | — |  |
+| `defineTools: floorz` | 1215 | — | Пол: пирог, стяжка, наливной, уклоны |
 
 ### src/blocks/building/slabs/level-links.js (401 строк)
 
@@ -685,7 +685,7 @@ Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a sim
 | `loadCheck` | 733 | э | (commands 1) |
 | `XT.load` | 932 | — |  |
 
-### src/blocks/building/structure/revision-hatches.js (888 строк)
+### src/blocks/building/structure/revision-hatches.js (890 строк)
 
 Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification
 
@@ -706,15 +706,15 @@ Revision (access) hatches: frames, reach of hatches, which elements need access,
 | `hatchIssues` | 379 | в |  |
 | `hatchSpecRows` | 408 | — |  |
 | `XT.rhatch` | 435 | — |  |
-| `hatchPoly` | 662 | — |  |
-| `hatchView` | 673 | — | default view: 3D box around the hatch with its parts exploded, shows what is behind |
-| `hatchViewExtra` | 699 | э | (views 1) |
-| `mkRHatch` | 717 | — |  |
-| `addRH` | 829 | э | (plumbing 1) |
-| `gbOps` | 836 | в |  |
-| `hatchWallNiches` | 849 | в | Niches cut into a wall by revision hatches (part of wallNiches) |
-| `hatchAxis` | 874 | э | Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling) (shell 1) |
-| `defineTools: rhatch` | 882 | — | Ревизионный люк |
+| `hatchPoly` | 664 | — |  |
+| `hatchView` | 675 | — | default view: 3D box around the hatch with its parts exploded, shows what is behind |
+| `hatchViewExtra` | 701 | э | (views 1) |
+| `mkRHatch` | 719 | — |  |
+| `addRH` | 831 | э | (plumbing 1) |
+| `gbOps` | 838 | в |  |
+| `hatchWallNiches` | 851 | в | Niches cut into a wall by revision hatches (part of wallNiches) |
+| `hatchAxis` | 876 | э | Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling) (shell 1) |
+| `defineTools: rhatch` | 884 | — | Ревизионный люк |
 
 ### src/blocks/building/structure/solid-body.js (810 строк)
 
@@ -976,14 +976,14 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `docDefaults.wtypes` | 405 | — | → defaultWallTypes |
 | `migrate.step(order 10)` | 407 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (370 строк)
+### src/blocks/building/walls/wall-xt.js (379 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.wall` | 38 | — |  |
-| `wallCoreCol` | 363 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `wallCoreCol` | 372 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
 ### src/blocks/building/walls/walls.js (1465 строк)
 
@@ -992,7 +992,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `rebuildW` | 38 | — |  |
-| `byId` | 51 | э | (electrical 16, plumbing 7, shell 6, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
+| `byId` | 51 | э | (electrical 16, plumbing 7, shell 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
 | `hosted` | 61 | э | (shell 2, heating 1, hvac 1, io 1) |
 | `JMODES` | 67 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
 | `WLOC` | 74 | э | (shell 2, commands 1) |

@@ -85,10 +85,10 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/heating/heating.js` | 1504 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
+| `src/blocks/heating/heating.js` | 1506 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
 | `src/blocks/heating/rad-hookup.js` | 286 | Hook-up fittings of a radiator from the models of TECE (section «heating», type «radconn» of the model library): the schemes of the connection (side valves, bo… |
 
-Итого: 2 модулей, 1790 строк.
+Итого: 2 модулей, 1792 строк.
 <!-- auto:end -->
 
 ## Инварианты

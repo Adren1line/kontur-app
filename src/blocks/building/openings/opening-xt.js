@@ -99,6 +99,8 @@ const hostedOpening = {
 
 XT.door = {
   ...hostedOpening,
+  /** Miniature of a row: the door itself for the rows «Дверь …» (the leaf, the lock, the threshold are its parts). */
+  specThumb: (e, row) => /^Дверь\s/.test(row.name || ''),
   build3: e => buildDoor3(e),
   group: e => `Дверь ${fmt(e.w)}×${fmt(e.h)}`,
   panel: e => {
@@ -160,6 +162,8 @@ XT.door = {
 };
 
 XT.window = {
+  /** Miniature of a row: the window itself for the rows «Окно …» / «Витраж …» (the sill, the fittings, the slopes are its parts). */
+  specThumb: (e, row) => /^(Окно|Витраж|Балконная дверь)/.test(row.name || ''),
   ...hostedOpening,
   build3: e => buildWin3(e),
   group: e =>

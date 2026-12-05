@@ -27,42 +27,51 @@ export function catalogItems() {
   return [...ASSETS.values()].filter(a => a.inCatalog);
 }
 const TH = {};
-/**
- * Renders a picture of an item (`a.meshes`, `a.bbox`): 320×240 by default, or a square of `sq` pixels (the picture 4:3 in the middle, transparent margins) — miniatures of the specification.
- * Returns a PNG data URL or null (no WebGL, the render failed).
- */
-export function makeThumb(a, sq) {
+/** The shared offscreen renderer of the pictures (one WebGL context for all of them); resized for big pictures. Null when there is no WebGL. */
+function thumbRig(big) {
   if (!HAS3()) return null;
-  try {
-    if (!TH.r) {
-      TH.r = glCreate(
-        'thumb',
-        { antialias: true, preserveDrawingBuffer: true, alpha: true },
-        {
-          idle: 5000,
-          onRelease: () => {
-            TH.r = null;
-          }
+  if (!TH.r) {
+    TH.r = glCreate(
+      'thumb',
+      { antialias: true, preserveDrawingBuffer: true, alpha: true },
+      {
+        idle: 5000,
+        onRelease: () => {
+          TH.r = null;
+          TH.big = null;
         }
-      );
-      if (!TH.r) return null;
-      TH.r.setPixelRatio(1);
-      // drawn at twice the size and reduced: smooth edges of thin parts, no moiré on slats and tubes
-      TH.r.setSize(640, 480, false);
-      TH.r.outputEncoding = THREE.sRGBEncoding;
-      TH.scene = new THREE.Scene();
-      TH.scene.add(new THREE.HemisphereLight(0xffffff, 0x40464f, 0.9));
-      const d = new THREE.DirectionalLight(0xffffff, 0.75);
-      d.position.set(-1, -1.6, 2.2);
-      TH.scene.add(d);
-      TH.cam = new THREE.PerspectiveCamera(28, 4 / 3, 1, 1e7);
-      TH.cam.up.set(0, 0, 1);
-    }
-    glTouch(TH.r);
-    const g = meshGroup(a.meshes, { edges: a.tris < 20000 });
-    TH.scene.add(g);
-    const b = a.bbox,
-      c = new THREE.Vector3((b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2);
+      }
+    );
+    if (!TH.r) return null;
+    TH.r.setPixelRatio(1);
+    TH.r.outputEncoding = THREE.sRGBEncoding;
+    TH.scene = new THREE.Scene();
+    TH.scene.add(new THREE.HemisphereLight(0xffffff, 0x40464f, 0.9));
+    const d = new THREE.DirectionalLight(0xffffff, 0.75);
+    d.position.set(-1, -1.6, 2.2);
+    TH.scene.add(d);
+    TH.cam = new THREE.PerspectiveCamera(28, 4 / 3, 1, 1e7);
+    TH.cam.up.set(0, 0, 1);
+    TH.big = null;
+  }
+  // drawn at twice the size (three times for the big pictures of the album) and reduced: smooth edges of thin parts, no moiré on slats and tubes
+  if (TH.big !== !!big) {
+    TH.big = !!big;
+    TH.r.setSize(big ? 960 : 640, big ? 720 : 480, false);
+  }
+  glTouch(TH.r);
+  return TH;
+}
+/**
+ * Draws a group `g` (the geometry in the world axes, Z up) with the bounding box `b` ({min, max}) in the shared renderer from the isometric corner and reduces it
+ * to a PNG data URL: 320×240, or a square of `sq` pixels (the picture 4:3 in the middle, transparent margins). The group is not removed from its owner here.
+ */
+function thumbShoot(g, b, sq) {
+  const R0 = thumbRig(sq > 128);
+  if (!R0) return null;
+  TH.scene.add(g);
+  try {
+    const c = new THREE.Vector3((b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2);
     const R = Math.max(1, Math.hypot(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]) / 2);
     const d = (R / Math.sin((TH.cam.fov * D2R) / 2)) * 1.05;
     TH.cam.position.copy(c).add(new THREE.Vector3(-0.62, -1, 0.62).normalize().multiplyScalar(d));
@@ -78,10 +87,38 @@ export function makeThumb(a, sq) {
     sc.imageSmoothingQuality = 'high';
     if (sq) sc.drawImage(TH.r.domElement, 0, Math.round(sq / 8), sq, Math.round((sq * 3) / 4));
     else sc.drawImage(TH.r.domElement, 0, 0, 320, 240);
-    const url = small.toDataURL('image/png');
+    return small.toDataURL('image/png');
+  } finally {
     TH.scene.remove(g);
-    disposeObj(g);
-    return url;
+  }
+}
+/**
+ * Renders a picture of an item (`a.meshes`, `a.bbox`): 320×240 by default, or a square of `sq` pixels (the picture 4:3 in the middle, transparent margins) — miniatures of the specification.
+ * Returns a PNG data URL or null (no WebGL, the render failed).
+ */
+export function makeThumb(a, sq) {
+  if (!HAS3()) return null;
+  let g = null;
+  try {
+    g = meshGroup(a.meshes, { edges: a.tris < 20000 });
+    return thumbShoot(g, a.bbox, sq);
+  } catch (_) {
+    return null;
+  } finally {
+    if (g) disposeObj(g);
+  }
+}
+/**
+ * The picture of a ready 3D object (the group of an element, built by its `build3`) in the same way as makeThumb: a square of `sq` pixels, transparent background,
+ * the object fitted. The group stays alive for its owner (nothing is disposed: the caller owns it). Null: no WebGL, an empty object, the render failed.
+ */
+export function makeThumbObj(g, sq) {
+  if (!HAS3() || !g) return null;
+  try {
+    g.updateMatrixWorld(true);
+    const bx = new THREE.Box3().setFromObject(g);
+    if (bx.isEmpty() || !isFinite(bx.min.x) || !isFinite(bx.max.x)) return null;
+    return thumbShoot(g, { min: [bx.min.x, bx.min.y, bx.min.z], max: [bx.max.x, bx.max.y, bx.max.z] }, sq);
   } catch (_) {
     return null;
   }

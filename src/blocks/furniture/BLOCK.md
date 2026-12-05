@@ -116,7 +116,7 @@
 |---|---|---|
 | `src/blocks/furniture/cabinets.js` | 708 | Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D |
 | `src/blocks/furniture/casework-ui.js` | 1008 | Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,… |
-| `src/blocks/furniture/casework.js` | 2218 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
+| `src/blocks/furniture/casework.js` | 2220 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
 | `src/blocks/furniture/checks-furniture.js` | 26 | Checks of the furniture block (docs/validation.js runs them): the checklists of the TV and the kitchen |
 | `src/blocks/furniture/drilling.js` | 368 | Drilling (присадка) of case furniture from the geometry of its parts |
 | `src/blocks/furniture/furniture-drawings.js` | 1531 | Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification |
@@ -129,9 +129,9 @@
 | `src/blocks/furniture/room-fill.js` | 281 | Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус… |
 | `src/blocks/furniture/sheet-furniture.js` | 379 | Own furniture from sheets: a corpus item (cab) whose parts are edited one by one — panels of LDSP, MDF, plywood, HDF, doors with their hinges, drawer fronts, d… |
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
-| `src/blocks/furniture/tv.js` | 373 | TV sets with stands and wall brackets |
+| `src/blocks/furniture/tv.js` | 375 | TV sets with stands and wall brackets |
 
-Итого: 16 модулей, 12116 строк.
+Итого: 16 модулей, 12120 строк.
 <!-- auto:end -->
 
 ## Инварианты

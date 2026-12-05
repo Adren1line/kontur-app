@@ -18,6 +18,7 @@
     "src/blocks/catalog/converter-host.js",
     "src/blocks/catalog/index.js",
     "src/blocks/catalog/model-db.js",
+    "src/blocks/catalog/model-find.js",
     "src/blocks/catalog/model-lib.js",
     "src/blocks/catalog/skins.js",
     "src/blocks/catalog/vault.js"

@@ -188,14 +188,14 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (115 строк)
+### src/core/xt.js (116 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 56 | э | (building 20, electrical 9, drafting 6, furniture 6, hvac 6, finishes 5, shell 5, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
-| `TN` | 58 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (network 3, shell 3, building 2, electrical 1) |
-| `defaultX` | 87 | э | (samples 1) |
-| `NV` | 102 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
-| `NVN` | 106 | э | (shell 1) |
+| `XT` | 57 | э | (building 20, electrical 9, drafting 6, furniture 6, hvac 6, shell 6, finishes 5, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
+| `TN` | 59 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 4, network 3, building 2, electrical 1) |
+| `defaultX` | 88 | э | (samples 1) |
+| `NV` | 103 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
+| `NVN` | 107 | э | (shell 1) |

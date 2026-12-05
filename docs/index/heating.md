@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/heating/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/heating/heating.js (1504 строк)
+### src/blocks/heating/heating.js (1506 строк)
 
 Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l…
 
@@ -43,13 +43,13 @@ Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / 
 | `radPorts` | 1059 | — | Connection points T1 / T2 of the radiator in the plan format of the pipe command: [{ k, n, s, d, p, z, dir, inst, port }] |
 | `radDrawPorts` | 1081 | — | Plan marks of the connection points T1 (red) and T2 (blue) of a radiator |
 | `XT.rad` | 1094 | — |  |
-| `radFit` | 1368 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 3) |
-| `radChecks` | 1386 | — |  |
-| `mkRad` | 1425 | — |  |
-| `defineTools: rad` | 1476 | — | Радиатор / конвектор |
-| `defineTools: ufh` | 1482 | — | Тёплый пол (водяной / электрический) |
-| `initHeating` | 1490 | э | Project heating settings edited from the radiator panel (data-heat inputs) (shell 1) |
-| `heatInput` | 1493 | — |  |
+| `radFit` | 1370 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 3) |
+| `radChecks` | 1388 | — |  |
+| `mkRad` | 1427 | — |  |
+| `defineTools: rad` | 1478 | — | Радиатор / конвектор |
+| `defineTools: ufh` | 1484 | — | Тёплый пол (водяной / электрический) |
+| `initHeating` | 1492 | э | Project heating settings edited from the radiator panel (data-heat inputs) (shell 1) |
+| `heatInput` | 1495 | — |  |
 
 ### src/blocks/heating/rad-hookup.js (286 строк)
 

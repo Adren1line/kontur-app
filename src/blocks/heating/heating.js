@@ -1092,6 +1092,8 @@ function radDrawPorts(e) {
 }
 portHooks.ext.push(() => S.ents.filter(e => e.type === 'rad' && visible(e)).flatMap(radPorts));
 XT.rad = {
+  /** Miniature of a row: the heater itself for its own row (the TECE valves, the brackets, the air vent are its parts). */
+  specThumb: (e, row) => /^(Радиатор|Вертикальный радиатор|Внутрипольный конвектор|Конвектор)/.test(row.name || ''),
   layer: 'Отопление',
   name: e => 'Радиатор: ' + (RADK[e.kind] || RADK.panel).n.toLowerCase(),
   // an in-floor convector sits in a trough: it cuts the screed and the covering

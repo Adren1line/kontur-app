@@ -1947,6 +1947,8 @@ function cwPanelForm(e) {
   ]);
 }
 XT.casework = {
+  /** Miniature of a row: the piece of furniture for the row of its name «Шкаф … №…» (the sheets, the edge, the fittings are its parts). */
+  specThumb: (e, row) => /^(Шкаф|Стеллаж|Тумба|Комод|Гардероб|Пенал|Стол|Полка)[^,]*№/.test(row.name || ''),
   layer: 'Мебель',
   prims: e => {
     const r = [];

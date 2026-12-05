@@ -175,7 +175,7 @@ import {
   waterGenerate
 } from '../blocks/plumbing/index.js';
 import { DEVK, FAMS, flowPathOf } from '../blocks/routing/index.js';
-import { initSpec } from '../blocks/spec/index.js';
+import { initSpec, specRowsPriced, specThumb, specThumbsBatch, specThumbsForget } from '../blocks/spec/index.js';
 import { esc, initFormGuard, log, openWindow, placeNear } from '../blocks/uikit/index.js';
 import {
   assetLines,
@@ -476,6 +476,10 @@ function xBoot() {
     mkDim3,
     sheetsHTML,
     specAlbumDoc,
+    specRowsPriced,
+    specThumb,
+    specThumbsBatch,
+    specThumbsForget,
     albumSheetsDoc,
     openSpecAlbum,
     openAlbumEditor,

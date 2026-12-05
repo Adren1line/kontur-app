@@ -109,6 +109,10 @@ function libModelLoad(id) {
   libWait.set(id, p);
   return p;
 }
+/** Promise of the decoded model: starts the load once (a model that is loading or loaded is not asked again); null for an unknown model or a failed load. */
+export function libModelWhen(id) {
+  return libModelLoad(id);
+}
 /** The decoded model if it is ready, otherwise null (the load is started on the first call). */
 export function libModel(id) {
   const m = libCache.get(id);

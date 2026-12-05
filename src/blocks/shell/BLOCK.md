@@ -23,7 +23,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (96 из 140) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (97 из 141) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -80,17 +80,17 @@
 |---|---|---|---|
 | geometry | 0 | 17 / 52 | ок |
 | kernel | 0 | 29 / 55 | ок |
-| model | 1 | 28 / 183 | ок |
-| catalog | 2 | 11 / 56 | ок |
+| model | 1 | 29 / 185 | ок |
+| catalog | 2 | 11 / 58 | ок |
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 22 / 69 | ок |
 | io | 2 | 5 / 25 | ок |
 | routing | 2 | 5 / 26 | ок |
-| spec | 2 | 7 / 8 | ок |
+| spec | 2 | 7 / 12 | ок |
 | uikit | 2 | 28 / 73 | ок |
 | view2d | 2 | 21 / 73 | ок |
-| view3d | 2 | 12 / 53 | ок |
-| building | 3a | 12 / 96 | ок |
+| view3d | 2 | 13 / 55 | ок |
+| building | 3a | 13 / 97 | ок |
 | drafting | 3a | 10 / 28 | ок |
 | electrical | 3b | 7 / 47 | ок |
 | finishes | 3b | 3 / 12 | ок |
@@ -123,9 +123,9 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 813 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 817 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
-| `src/ui/catalog.js` | 351 | Catalogue dialog: items, thumbnails, prices, insertion |
+| `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
 | `src/ui/context-menu.js` | 232 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
@@ -151,7 +151,7 @@
 | `src/ui/solid-editor.js` | 1937 | Editor of solid bodies («Тело»), modelled on SketchUp: - draw on any face (or on the floor / a wall around the body): rectangle, line (polygon), circle; - Push… |
 | `src/ui/spec-catalog.js` | 38 | Specification section «Мебель и оборудование из каталога»: the catalog instances (type inst) with article and price; docs/spec.js sorts the rows by layer and t… |
 | `src/ui/spec-colors.js` | 61 | Specification section «Цвета и покрытия (RAL Classic / NCS)»: the colours of the elements (RAL Classic and NCS for paint colours, the name for metals), summed… |
-| `src/ui/spec-thumbs.js` | 36 | Miniatures of the specification rows: a row of a catalogue item (`asset`) or of a library model (`lib`) gets a 96×96 picture rendered from the geometry of the… |
+| `src/ui/spec-thumbs.js` | 400 | Miniatures of the specification rows, rendered from models (owner 2026-12-05: «миниатюры снимаются с моделей») |
 | `src/ui/theme.js` | 307 | UI settings and themes |
 | `src/ui/tool-groups.js` | 225 | Split-button tool groups and repeat of the last tool |
 | `src/ui/toolbar.js` | 357 | Toolbar: icons, buttons, snap popup |
@@ -159,7 +159,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 519 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 35 модулей, 13273 строк.
+Итого: 35 модулей, 13678 строк.
 <!-- auto:end -->
 
 ## Инварианты

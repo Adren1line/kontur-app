@@ -138,8 +138,8 @@
 | `defaultX` | `src/core/xt.js` | samples (1) |
 | `NV` | `src/core/xt.js` | shell (4), electrical (3), view2d (2), view3d (2), heating (1), io (1), plumbing (1), views (1) |
 | `NVN` | `src/core/xt.js` | shell (1) |
-| `TN` | `src/core/xt.js` | network (3), shell (3), building (2), electrical (1) |
-| `XT` | `src/core/xt.js` | building (20), electrical (9), drafting (6), furniture (6), hvac (6), finishes (5), shell (5), views (5), network (3), plumbing (3), samples (3), view3d (3), commands (2), view2d (2), heating (1), io (1), spec (1), uikit (1) |
+| `TN` | `src/core/xt.js` | shell (4), network (3), building (2), electrical (1) |
+| `XT` | `src/core/xt.js` | building (20), electrical (9), drafting (6), furniture (6), hvac (6), shell (6), finishes (5), views (5), network (3), plumbing (3), samples (3), view3d (3), commands (2), view2d (2), heating (1), io (1), spec (1), uikit (1) |
 
 ## Зависимости
 
@@ -181,9 +181,9 @@
 | `src/core/history.js` | 497 | Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stacks, changed(), addEnt(), eraseIds() |
 | `src/core/model-api.js` | 83 | Writes into the keys of the document S that the block `model` owns, as functions: other blocks call these instead of assigning S.sel / S.ents / S.nextId / S.la… |
 | `src/core/query.js` | 31 | Query of the model by element type: the one way for a block to ask "which elements of type X are there" instead of filtering by the literal type of someone els… |
-| `src/core/xt.js` | 115 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
+| `src/core/xt.js` | 116 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
 
-Итого: 9 модулей, 1805 строк.
+Итого: 9 модулей, 1806 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -18,12 +18,12 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `buildDuct3` | 242 | э | 3D model of a duct (XT.duct.build3): rectangular body or swept round duct, flex, fittings, taps, penetrations (hvac 1) |
 | `buildDev3` | 329 | э | 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model (electrical 1) |
 | `buildWire3` | 336 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
-| `build3` | 360 | э | (shell 2, views 2, building 1) |
+| `build3` | 360 | э | (shell 3, views 2, building 1) |
 | `sweepProfile` | 378 | э | (finishes 2) |
 | `buildDoor3` | 407 | э | (building 1) |
 | `buildWin3` | 471 | э | (building 1) |
 | `devMeshesGeneric` | 639 | — |  |
-| `disposeObj` | 741 | э | (shell 2, views 2, building 1) |
+| `disposeObj` | 741 | э | (shell 3, views 2, building 1) |
 | `sync3DSoon` | 749 | э | (shell 1) |
 | `sync3D` | 761 | э | (shell 4, views 2, building 1, drafting 1, plumbing 1) |
 | `sync3DBusy` | 768 | э | True while a sliced pass is still building (shell 1) |

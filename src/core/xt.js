@@ -38,6 +38,7 @@
  * @property {(e,path,value)=>void} onSet called after a form field changed (derived values, normalisation)
  * @property {(el,e,changed)=>void} bind     binds the controls of the panel after it was rendered (buttons, selects of its own)
  * @property {(e,action,el,button)=>void} action  buttons with data-xa="action" in the panel
+ * @property {(e,row,ctx)=>any} specThumb  miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of the library, { sample: {k:'swatch', col, tile} } — a plate of a finish; undefined — the default rules; ctx = { first, primary } (primary: the row is the first row of every element it lists)
  * @property {(e,put)=>void} spec         specification rows: put(section, key, {name, u}, row => {row.q += …})
  * @property {(e,cat)=>[string,string,string|null]} ifc  IFC export: [class, predefined type, property set]
  * @property {(e)=>null|IfcSolid[]} ifcSolids  IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline), { k:'bar', a, b, w, h, col } (a rectangular bar between two points), { k:'ext', pts:[[x,y]], holes?, z0, depth, col } (a prism over a plan outline); null — use the mesh

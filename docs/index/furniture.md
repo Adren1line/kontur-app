@@ -49,7 +49,7 @@ Constructor of the case furniture generator: product templates, sizes and gaps, 
 | `cwGeneral` | 857 | в | General view (A3): fronts of every wall with opening marks and dimensions |
 | `cwGeneralInside` | 932 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
 
-### src/blocks/furniture/casework.js (2218 строк)
+### src/blocks/furniture/casework.js (2220 строк)
 
 Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish…
 
@@ -98,13 +98,13 @@ Case furniture generator along walls (wardrobes, sliding wardrobes, built-in nic
 | `cwDraw` | 1801 | — |  |
 | `cwPanelForm` | 1892 | — |  |
 | `XT.casework` | 1949 | — |  |
-| `cwRaySeg` | 2067 | — |  |
-| `cwRay` | 2076 | — |  |
-| `cwNiche` | 2089 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
-| `cwWallAt` | 2117 | — |  |
-| `cwCreate` | 2121 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
-| `mkCasework` | 2132 | — |  |
-| `defineTools: casework` | 2212 | — | Корпусная мебель по стенам (генератор) |
+| `cwRaySeg` | 2069 | — |  |
+| `cwRay` | 2078 | — |  |
+| `cwNiche` | 2091 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
+| `cwWallAt` | 2119 | — |  |
+| `cwCreate` | 2123 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
+| `mkCasework` | 2134 | — |  |
+| `defineTools: casework` | 2214 | — | Корпусная мебель по стенам (генератор) |
 
 ### src/blocks/furniture/checks-furniture.js (26 строк)
 
@@ -369,7 +369,7 @@ The drawing sheet of an island or a bar counter without cabinets: the plan of th
 | `polySvg` | 11 | — | SVG polygon of the points pts ([x, y] in plan mm) mapped by X, Y to the sheet |
 | `fdGeneralPlan` | 14 | в | Sheet: the plan of an island / bar counter without cabinets — tops, panels, supports, the overall sizes; returns { body, scale } |
 
-### src/blocks/furniture/tv.js (373 строк)
+### src/blocks/furniture/tv.js (375 строк)
 
 TV sets with stands and wall brackets
 
@@ -381,6 +381,6 @@ TV sets with stands and wall brackets
 | `tvBuild` | 60 | — |  |
 | `tvChecks` | 131 | в |  |
 | `XT.tv` | 158 | — |  |
-| `tvPoly` | 302 | — |  |
-| `mkTV` | 312 | — |  |
-| `defineTools: tv` | 367 | — | Телевизор и кронштейн |
+| `tvPoly` | 304 | — |  |
+| `mkTV` | 314 | — |  |
+| `defineTools: tv` | 369 | — | Телевизор и кронштейн |

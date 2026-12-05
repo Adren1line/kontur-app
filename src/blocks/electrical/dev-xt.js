@@ -30,6 +30,9 @@ import { DEDICATED } from './wire-colors.js';
 import { allKeys, isLight, isSwitch } from './wiring.js';
 
 XT.dev = {
+  /** Miniature of a row: the device itself for the rows «Выключатель …» / «Розетка …» (frames and boxes are its parts); a cable outlet has no picture of its own (a placeholder box). */
+  specThumb: (e, row) =>
+    e.kind === 'eout' ? false : /^(Выключатель|Розетка)\s/.test(row.name || '') ? true : undefined,
   net: e => {
     const d = DEVK[e.kind] || {};
     return d.f === 'vterm' ? 'vt' : d.weak ? 'low' : 'el';

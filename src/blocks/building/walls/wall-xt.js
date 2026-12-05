@@ -37,6 +37,15 @@ import {
 
 XT.wall = {
   layer: 'Стены',
+  /** Miniature of a row of a wall finish (paint, tile, plaster, wallpaper): a plate of the colour of the face. */
+  specThumb(e, row) {
+    const n = String(row.name || '');
+    if (!/^(Покраска|Плитка|Штукатурка|Обои)/.test(n)) return undefined;
+    const hex = /#([0-9a-fA-F]{6})\b/.exec(n);
+    const f = [e.fa, e.fb].find(x => x && x.col && x.k !== 'none');
+    const col = hex ? '#' + hex[1] : f && f.col;
+    return col ? { sample: { k: 'swatch', col, tile: /^Плитка/.test(n) } } : false;
+  },
   prims: e => closedSegs(wallInfo(e).poly),
   /** Inside the outline of the wall: distance 0 (outside — the generic distance to the outline). */
   dist: (e, p) => (inPoly(p, wallInfo(e).poly) ? 0 : null),

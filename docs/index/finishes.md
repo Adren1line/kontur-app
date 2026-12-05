@@ -280,7 +280,7 @@ Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling,
 | `mkCurtain` | 739 | — |  |
 | `defineTools: curtain` | 802 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
 
-### src/blocks/finishes/mirrors.js (529 строк)
+### src/blocks/finishes/mirrors.js (531 строк)
 
 Mirror generator: shapes, frames, lighting, heating, mounting
 
@@ -294,8 +294,8 @@ Mirror generator: shapes, frames, lighting, heating, mounting
 | `mirrorPower` | 247 | — |  |
 | `mirrorChecks` | 250 | в |  |
 | `XT.mirror` | 275 | — |  |
-| `mkMirrorObj` | 482 | — |  |
-| `defineTools: mirrorobj` | 523 | — | Зеркало-предмет (генератор): шаблон, форма, подсветка, сенсор на стене |
+| `mkMirrorObj` | 484 | — |  |
+| `defineTools: mirrorobj` | 525 | — | Зеркало-предмет (генератор): шаблон, форма, подсветка, сенсор на стене |
 
 ### src/blocks/finishes/molding-editor.js (1136 строк)
 

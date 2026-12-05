@@ -44,7 +44,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (50 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (121 из 171) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (50 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (122 из 172) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -111,7 +111,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | catalog | 2 | 1 / 1 | мимо depends |
 | commands | 2 | 6 / 14 | ок |
 | routing | 2 | 1 / 2 | ок |
-| spec | 2 | 3 / 3 | ок |
+| spec | 2 | 3 / 5 | ок |
 | uikit | 2 | 14 / 33 | ок |
 | view2d | 2 | 11 / 46 | ок |
 | view3d | 2 | 7 / 43 | ок |
@@ -147,9 +147,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/views/album-model.js` | 387 | Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album type line… |
+| `src/blocks/views/album-model.js` | 400 | Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album type line… |
 | `src/blocks/views/album-render.js` | 320 | Markup of the album pages (HTML, millimetres): the title page (background picture between two bands, three centred lines, programs and revision / date in the b… |
-| `src/blocks/views/album-ui.js` | 397 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
+| `src/blocks/views/album-ui.js` | 434 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
 | `src/blocks/views/ar/ar-focus.js` | 181 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
 | `src/blocks/views/ar/ar.js` | 1730 | Дополненная реальность в браузере телефона, без приложений и сервера |
@@ -171,7 +171,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1027 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 23 модулей, 12634 строк.
+Итого: 23 модулей, 12684 строк.
 <!-- auto:end -->
 
 ## Инварианты

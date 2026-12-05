@@ -566,7 +566,7 @@ Project views (plans, sections, elevations, nodes) and visibility of components
 | `arFocusTick` | 152 | в | One step of the crosshair focus (call it from the frame loop): about six times a second casts a ray from the screen centre, highlights the… |
 | `arSelectFocus` | 174 | в | Selects the element under the crosshair (or clears the selection when there is none); returns it |
 
-### src/blocks/views/album-model.js (387 строк)
+### src/blocks/views/album-model.js (400 строк)
 
 Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album type line…
 
@@ -604,11 +604,12 @@ Album design (оформление альбома) as data: the brand of the tit
 | `albTplImport` | 251 | в | Reads the text of a .json file with templates into the browser storage; returns the number of templates taken (0 — not a file of templates) |
 | `albNormRow` | 272 | — | A row of the specification album with every field of the common form (empty price and sum stay null) |
 | `albumSpecRows` | 295 | в | The rows of the specification for the album: [{ sec, name, art, unit, q, price\|null, sum\|null, cur, src, thumb\|null, ids }] — the priced ro… |
-| `albumTotals` | 299 | — | Totals by currency: [{ cur, sum, n }] over the rows that have a price; rows without a price are not summed |
-| `albNum` | 311 | — | A number for the table: spaces between thousands, a decimal comma, at most two decimals |
-| `albQty` | 313 | в | The quantity of a row: whole for pieces, two decimals for the rest (as in the specification tab) |
-| `albMoney` | 318 | в | The price / sum cell: empty when there is no price (never «0») |
-| `albumPaginate` | 328 | в | Splits the rows into the pages of the table: every section starts on a new page, a long section runs over the next pages with the table hea… |
+| `albumSpecRowsThumbs` | 303 | в | The rows of the specification for the album with the big miniatures (192 px, taken from the models: spec-table.specThumbsBatch): the pictur… |
+| `albumTotals` | 312 | — | Totals by currency: [{ cur, sum, n }] over the rows that have a price; rows without a price are not summed |
+| `albNum` | 324 | — | A number for the table: spaces between thousands, a decimal comma, at most two decimals |
+| `albQty` | 326 | в | The quantity of a row: whole for pieces, two decimals for the rest (as in the specification tab) |
+| `albMoney` | 331 | в | The price / sum cell: empty when there is no price (never «0») |
+| `albumPaginate` | 341 | в | Splits the rows into the pages of the table: every section starts on a new page, a long section runs over the next pages with the table hea… |
 
 ### src/blocks/views/album-render.js (320 строк)
 
@@ -636,24 +637,25 @@ Markup of the album pages (HTML, millimetres): the title page (background pictur
 | `albSpecPages` | 264 | в | The pages of the specification album (A4, portrait): title, contents (the sections with the sheet of their start) and the table pages with… |
 | `albDocHTML` | 303 | в | The whole document for printing / PDF: pages [{ W, H, html } \| { W, H, img, alt }]; the sheets of one size go under one @page |
 
-### src/blocks/views/album-ui.js (397 строк)
+### src/blocks/views/album-ui.js (434 строк)
 
 Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `albumImgLoad` | 53 | — | Reads a picture file to a data URL no larger than max px on the long side: JPEG (PNG stays PNG when keepAlpha), and smaller until it fits i… |
-| `albSave` | 87 | — | Saves a blob as a file (a link with the download attribute) |
-| `albumPrint` | 98 | — | Print of the markup through a hidden frame (the browser's own «save as PDF» is in its print window) |
-| `albFile` | 118 | — | The file name of an album output |
-| `albPrev` | 120 | — | Pages scaled to a preview: markup of boxes of the width px (the page is scaled by CSS, the layout stays in mm) |
-| `albOpts` | 130 | — | The options of a select from an object (value → name or [name, …]) |
-| `albPrevSize` | 138 | — | The size of the preview page: [W, H] mm of the chosen format and orientation |
-| `albPrevPages` | 143 | — | The three preview pages of the design: title, contents, a drawing sheet |
-| `openAlbumEditor` | 164 | э | Opens the editor of the design of the album (the fields of S.x.proj.album, the templates, the live preview of three sheets) (shell 1) |
-| `albumSheetsDoc` | 305 | э | The markup of the album of the sheets of one block: the title page, the contents, the sheets as pictures (getCanvas(sheet, px per mm) → can… (shell 1) |
-| `openAlbumExport` | 324 | в | Opens the window of the output of one album by blocks: the choice of the album, printing / PDF and saving as HTML |
-| `specAlbumDoc` | 358 | э | The document of the specification album (A4 portrait) from the rows of the specification: { html, n (pages), pages (markup for the preview)… (shell 1) |
-| `openSpecAlbum` | 369 | э | Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design (shell 1) |
-| `uiHooks.specAlbum` | 392 | — | → openSpecAlbum |
-| `albumAskNew` | 394 | в | Adds an own album (block) by a name asked from the user; returns the name or an empty string |
+| `albumImgLoad` | 54 | — | Reads a picture file to a data URL no larger than max px on the long side: JPEG (PNG stays PNG when keepAlpha), and smaller until it fits i… |
+| `albSave` | 88 | — | Saves a blob as a file (a link with the download attribute) |
+| `albumPrint` | 99 | — | Print of the markup through a hidden frame (the browser's own «save as PDF» is in its print window) |
+| `albFile` | 119 | — | The file name of an album output |
+| `albPrev` | 121 | — | Pages scaled to a preview: markup of boxes of the width px (the page is scaled by CSS, the layout stays in mm) |
+| `albOpts` | 131 | — | The options of a select from an object (value → name or [name, …]) |
+| `albPrevSize` | 139 | — | The size of the preview page: [W, H] mm of the chosen format and orientation |
+| `albPrevPages` | 144 | — | The three preview pages of the design: title, contents, a drawing sheet |
+| `openAlbumEditor` | 165 | э | Opens the editor of the design of the album (the fields of S.x.proj.album, the templates, the live preview of three sheets) (shell 1) |
+| `albumSheetsDoc` | 306 | э | The markup of the album of the sheets of one block: the title page, the contents, the sheets as pictures (getCanvas(sheet, px per mm) → can… (shell 1) |
+| `openAlbumExport` | 325 | в | Opens the window of the output of one album by blocks: the choice of the album, printing / PDF and saving as HTML |
+| `specAlbumDoc` | 359 | э | The document of the specification album (A4 portrait) from the rows of the specification: { html, n (pages), pages (markup for the preview)… (shell 1) |
+| `specAlbumRowsReady` | 373 | — | The rows of the album with the miniatures: a small window shows the progress («картинки 12 из 118») with the button «Без картинок» and a li… |
+| `openSpecAlbum` | 405 | э | Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design (shell 1) |
+| `uiHooks.specAlbum` | 429 | — | → openSpecAlbum |
+| `albumAskNew` | 431 | в | Adds an own album (block) by a name asked from the user; returns the name or an empty string |

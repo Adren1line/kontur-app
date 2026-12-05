@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/spec/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/spec/index.js (4 строк)
+### src/blocks/spec/index.js (12 строк)
 
 Публичный API блока spec; генерируется tools/imports.js — не править вручную
 
@@ -47,7 +47,7 @@ Prices of the specification outside the program code: price files (.xlsx / .csv)
 | `priceSnapshotSave` | 441 | в | Writes the snapshot of the prices of the rows that took them from a list into the project (S.x.prices = { at, items: { key: {price, cur, sr… |
 | `priceTemplate` | 458 | в | The template of a price file for the rows of the specification: .xlsx with the columns Артикул, Название, Ед., Количество (for reference),… |
 
-### src/blocks/spec/spec-table.js (458 строк)
+### src/blocks/spec/spec-table.js (581 строк)
 
 The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t…
 
@@ -58,27 +58,36 @@ The table of the «Спецификация» view and what hangs on it: columns
 | `fmtQ` | 43 | — | Quantity as the table prints it |
 | `plPos` | 45 | — | «1 позиция», «2 позиции», «5 позиций» |
 | `sumsText` | 51 | — | Sums by currency as text: «1 000 ₸ · 5 $» |
-| `specThumbProvider` | 61 | э | Registers the source of the miniatures of the rows (a row with `asset` — a catalogue item, `lib` — a library model) (shell 1) |
-| `thumbOk` | 66 | — | True for a PNG / JPEG / WebP data URL (anything else from a file is not shown) |
-| `hasThumb` | 68 | в | Does the row have anything to draw a miniature from |
-| `specThumb` | 70 | в | The miniature of a row (cached by the model): data URL or null |
-| `fillThumbs` | 87 | — | Draws the miniatures of the visible rows one after another (a few per frame): nothing is rendered for rows outside the screen |
-| `sectionHtml` | 126 | — | HTML of one section (title, table, totals) |
-| `specTableHtml` | 158 | в | HTML of the whole view: the bar, the sections of the priced rows, the grand total |
-| `specTableAfter` | 184 | в | After the view is put into the page: the miniatures are drawn lazily |
-| `today` | 191 | — | Today as YYYY-MM-DD (the date in the names of the files) |
-| `downloadBytes` | 193 | — | Hands the bytes to the browser as a file to save |
-| `specXlsx` | 217 | — | The specification as a sheet of .xlsx: header, sections with their positions (numbers are numbers) and totals by currency, the grand total… |
-| `specCsv` | 254 | — | The specification as the text of .csv: one line per position with the section, the totals by currency at the end |
-| `specSave` | 275 | э | Saves the specification of the whole project as a file: kind 'xlsx' (Excel) or 'csv' (shell 1) |
-| `fmtDate` | 295 | — | The date part of an ISO time |
-| `pricesHtml` | 298 | — | HTML of the window of the price files: the bar, the lists in the order of priority, the unmatched positions |
-| `refreshWin` | 337 | — | Redraws the window of the prices when it is open |
-| `openPrices` | 341 | э | Opens the window of the price lists: load, order, delete, unmatched positions, the snapshot in the project (shell 1) |
-| `priceAction` | 362 | — | Action of a button of the window of the prices: load, template, save in the project, move, delete |
-| `downloadTemplate` | 380 | — | Saves the template of a price file for the positions of the specification |
-| `onPriceFile` | 386 | — | Reads the chosen price file(s) |
-| `initSpecTable` | 405 | в | Wires the bar and the sections of the view (a click on a section title folds it, the search) and the price file input |
+| `thumbLevels` | 68 | — | Runs a function inside the pass over all levels (set by spec.js): the elements of the other levels are found by id only there |
+| `specThumbProvider` | 70 | э | Registers the source of the miniatures of the rows (ui/spec-thumbs.js) (shell 1) |
+| `specThumbLevels` | 74 | в | Sets the runner of a function over all levels of the project (specAllLevels), used while a miniature of an object of another level is drawn |
+| `THUMB_TABLE` | 78 | в | Edge of a miniature in the table, pixels, and of a miniature for the printed album |
+| `THUMB_PRINT` | 79 | э | (views 1) |
+| `thumbOk` | 82 | — | True for a PNG / JPEG / WebP data URL (anything else from a file is not shown) |
+| `hasThumb` | 84 | в | Does the row have anything to draw a miniature from |
+| `specThumbPlans` | 89 | в | Puts the plans of the miniatures into the rows (the field `tplan`, not enumerable: it never reaches a file) |
+| `specThumbKey` | 103 | — | The cache key of a miniature of the size: the plan (model or view + parameters + colour) and the edge |
+| `specThumb` | 108 | э | The miniature of a row (cached by the plan key and the size, in memory only): a data URL, null (nothing to draw), undefined (the model is s… (shell 1) |
+| `specThumbsForget` | 126 | э | Forgets the drawn miniatures (the tests; a changed library) (shell 1) |
+| `specThumbPrepare` | 130 | — | Loads the geometry the rows need for their miniatures (library models); resolves when it is done |
+| `specThumbsBatch` | 143 | э | Draws the miniatures of many rows for the printed album or the file: the geometry first (with the progress), then the pictures in slices th… (shell 1, views 1) |
+| `fillThumbs` | 191 | — | Draws the miniatures of the visible rows one after another (a few per frame): nothing is rendered for rows outside the screen |
+| `sectionHtml` | 249 | — | HTML of one section (title, table, totals) |
+| `specTableHtml` | 281 | в | HTML of the whole view: the bar, the sections of the priced rows, the grand total |
+| `specTableAfter` | 307 | в | After the view is put into the page: the miniatures are drawn lazily |
+| `today` | 314 | — | Today as YYYY-MM-DD (the date in the names of the files) |
+| `downloadBytes` | 316 | — | Hands the bytes to the browser as a file to save |
+| `specXlsx` | 340 | — | The specification as a sheet of .xlsx: header, sections with their positions (numbers are numbers) and totals by currency, the grand total… |
+| `specCsv` | 377 | — | The specification as the text of .csv: one line per position with the section, the totals by currency at the end |
+| `specSave` | 398 | э | Saves the specification of the whole project as a file: kind 'xlsx' (Excel) or 'csv' (shell 1) |
+| `fmtDate` | 418 | — | The date part of an ISO time |
+| `pricesHtml` | 421 | — | HTML of the window of the price files: the bar, the lists in the order of priority, the unmatched positions |
+| `refreshWin` | 460 | — | Redraws the window of the prices when it is open |
+| `openPrices` | 464 | э | Opens the window of the price lists: load, order, delete, unmatched positions, the snapshot in the project (shell 1) |
+| `priceAction` | 485 | — | Action of a button of the window of the prices: load, template, save in the project, move, delete |
+| `downloadTemplate` | 503 | — | Saves the template of a price file for the positions of the specification |
+| `onPriceFile` | 509 | — | Reads the chosen price file(s) |
+| `initSpecTable` | 528 | в | Wires the bar and the sections of the view (a click on a section title folds it, the search) and the price file input |
 
 ### src/blocks/spec/spec-xlsx.js (401 строк)
 
@@ -99,18 +108,18 @@ Tables as files without outside packages: ZIP (stored on writing, stored or defl
 | `refCol` | 323 | — | Column index (0-based) of a cell reference like «C12» |
 | `xlsxRead` | 340 | в | First sheet of an .xlsx → array of rows (strings; numbers are kept as numbers) |
 
-### src/blocks/spec/spec.js (198 строк)
+### src/blocks/spec/spec.js (208 строк)
 
 Specification (bill of quantities) of the whole project, across levels; the Specification tab
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `specSection` | 41 | э | Registers a section of the specification (see the header) (shell 2, building 1, electrical 1, finishes 1, hvac 1, network 1, plumbing 1) |
-| `q2` | 48 | — |  |
-| `gather` | 55 | — | Runs the sections over the visible elements and assembles the tables: { T: base tables [title, rows] with the base rows joined in and the f… |
-| `xSpec` | 122 | — | The tables filled through put() (rows of the element types, panel, collector, colours …): [title, rows], in the display order |
-| `levelRows` | 130 | — | Flat rows of the tables of the current level set, in the display order: { sec (title), tbl (table number), name, art, u, unit, q, ids, pric… |
-| `specRowsPriced` | 162 | э | Rows of the specification of the whole project (all levels) with prices: `[{ sec (section), name, art, unit, u, q, price (number or null),… (views 1) |
-| `pricedLevelRows` | 166 | — | Rows of the current level set with prices (and the miniatures unless opt.thumbs === false) |
-| `renderSpec` | 174 | э | Specification tab: all levels of the project (shell 2, views 2, view3d 1) |
-| `initSpec` | 183 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `specSection` | 49 | э | Registers a section of the specification (see the header) (shell 2, building 1, electrical 1, finishes 1, hvac 1, network 1, plumbing 1) |
+| `q2` | 56 | — |  |
+| `gather` | 63 | — | Runs the sections over the visible elements and assembles the tables: { T: base tables [title, rows] with the base rows joined in and the f… |
+| `xSpec` | 130 | — | The tables filled through put() (rows of the element types, panel, collector, colours …): [title, rows], in the display order |
+| `levelRows` | 138 | — | Flat rows of the tables of the current level set, in the display order: { sec (title), tbl (table number), name, art, u, unit, q, ids, pric… |
+| `specRowsPriced` | 170 | э | Rows of the specification of the whole project (all levels) with prices: `[{ sec (section), name, art, unit, u, q, price (number or null),… (shell 1, views 1) |
+| `pricedLevelRows` | 174 | — | Rows of the current level set with prices (and the miniatures unless opt.thumbs === false) |
+| `renderSpec` | 183 | э | Specification tab: all levels of the project (shell 2, views 2, view3d 1) |
+| `initSpec` | 192 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |

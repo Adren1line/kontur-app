@@ -548,6 +548,14 @@ export function floorChecks(z) {
 }
 XT.floorz = {
   layer: 'Полы',
+  /** Miniature of the row of a covering (tile, parquet, stone …): a plate of the colour of the covering. */
+  specThumb: (e, row) =>
+    /^(Керамогранит|Плитка|Паркет|Ламинат|Инженерная|Доска|Камень)/.test(row.name || '') &&
+    !/упаковок|выброс/.test(row.name || '') &&
+    e.cover &&
+    e.cover.col
+      ? { sample: { k: 'swatch', col: e.cover.col, tile: /^(Керамогранит|Плитка|Камень)/.test(row.name) } }
+      : undefined,
   lazyDefaults: true, // the covering defaults feed the colour spec: written by the panel, not on open
   prims: e => closedSegs(e.pts),
   dist: (e, p) => areaPickDist(e.pts, p),

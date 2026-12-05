@@ -100,7 +100,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:650 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:654 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -111,7 +111,7 @@
 | `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:569 | views | shell 1 |
 | `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:476 | views | shell 1 |
 | `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:540 | views | shell 1 |
-| `uiHooks.specAlbum` | openSpecAlbum (src/blocks/views/album-ui.js:369) | src/blocks/views/album-ui.js:392 | views | spec 1 |
+| `uiHooks.specAlbum` | openSpecAlbum (src/blocks/views/album-ui.js:405) | src/blocks/views/album-ui.js:429 | views | spec 1 |
 | `uiHooks.stageBind` | stageBind (src/blocks/drafting/stages.js:241) | src/blocks/drafting/stages.js:328 | drafting | shell 1 |
 | `uiHooks.stageBtn` | stageBtn (src/blocks/drafting/stages.js:331) | src/blocks/drafting/stages.js:467 | drafting | shell 1 |
 | `uiHooks.stageCapture` | stageCapture (src/blocks/drafting/stages.js:53) | src/blocks/drafting/stages.js:58 | drafting | views 1 |
@@ -278,6 +278,7 @@
 | `fields` | 34 | да | simple fields for the generic properties table |
 | `onSet` | 32 | да | called after a form field changed (derived values, normalisation) |
 | `action` | 23 | да | buttons with data-xa="action" in the panel |
+| `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
 | `net` | 14 | да | engineering network for the network view ('el', 'water', …) |
 | `inside` | 13 | да | point-in-element test for window/crossing selection |
 | `anno` | 10 | да | annotation (not part of the model) |

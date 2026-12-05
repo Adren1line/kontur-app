@@ -273,6 +273,8 @@ export function mirrorChecks(e) {
   return out;
 }
 XT.mirror = {
+  /** Miniature of a row: the mirror itself for the row «Зеркало …» (the LED strip, the power unit, the fixing are its parts). */
+  specThumb: (e, row) => /^Зеркало/.test(row.name || ''),
   layer: 'Отделка',
   prims: e => {
     const F = mirrorFrame(e);

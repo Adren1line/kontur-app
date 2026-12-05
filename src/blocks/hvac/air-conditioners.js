@@ -654,6 +654,9 @@ export function acChecks(e) {
   return out;
 }
 XT.ac = {
+  /** Miniature of a row: the unit itself for its own rows «… кондиционер / сплит-система»; the flexible insert, the chambers, the breaker are its parts. */
+  specThumb: (e, row) =>
+    /^(Канальный|Настенная|Кассетный|Напольный|Колонный) (кондиционер|сплит)/i.test(row.name || ''),
   /** concealed units (ducted, cassette in a GKL ceiling) need a service hatch — see revision-hatches.js */
   needsAccess: e =>
     e.kind !== 'split' ? `${ACK[e.kind]} за потолком — нужен сервисный люк ≥ 600×600 (фильтр, помпа, плата)` : null,

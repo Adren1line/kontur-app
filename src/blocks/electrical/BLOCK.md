@@ -170,7 +170,7 @@
 | `src/blocks/electrical/ceiling-lights.js` | 286 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
 | `src/blocks/electrical/checks-electrical.js` | 153 | Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch… |
 | `src/blocks/electrical/dev-host.js` | 140 | Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the face of their wall |
-| `src/blocks/electrical/dev-xt.js` | 187 | XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry… |
+| `src/blocks/electrical/dev-xt.js` | 190 | XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry… |
 | `src/blocks/electrical/device-series.js` | 141 | Wiring-device series (Schneider AtlasDesign / ArtGallery / flush): palettes, frame materials, block defaults and panel rows |
 | `src/blocks/electrical/devices-3d.js` | 394 | 3D models of socket/switch blocks: frames with a window per post, mechanisms (Schuko, RJ45, TV, keys) |
 | `src/blocks/electrical/devices.js` | 295 | Modular wiring devices: mechanisms, back boxes, the block panel, keys of switches |
@@ -195,7 +195,7 @@
 | `src/blocks/electrical/wire-xt.js` | 166 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 626 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 30 модулей, 13220 строк.
+Итого: 30 модулей, 13223 строк.
 <!-- auto:end -->
 
 ## Инварианты

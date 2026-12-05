@@ -1443,6 +1443,14 @@
     "spec",
     "io"
   ],
+  "852-spec-thumbs.test.js": [
+    "spec",
+    "catalog"
+  ],
+  "853-spec-thumbs-browser.test.js": [
+    "spec",
+    "views"
+  ],
   "870-owner-models-replace-generated.test.js": [
     "plumbing",
     "catalog"

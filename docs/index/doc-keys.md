@@ -32,7 +32,7 @@
 | `S.x.cut` | view3d | — | cutCfg (src/blocks/view3d/cutaway.js:41) | — | building 3, view3d 2 |
 | `S.x.dimStyle` | views | — | openDimStyle (src/blocks/views/sheet-ui.js:1999) | — | views 1 |
 | `S.x.geo` | — | — | — | — | hvac 2 |
-| `S.x.heat` | heating | — | heatInput (src/blocks/heating/heating.js:1493) | — | heating 1 |
+| `S.x.heat` | heating | — | heatInput (src/blocks/heating/heating.js:1495) | — | heating 1 |
 | `S.x.ies` | electrical | — | addIES (src/blocks/electrical/photometry.js:154) | — | electrical 5 |
 | `S.x.led` | electrical | — | mkLedLine (src/blocks/electrical/led-lines.js:225) | — | electrical 1 |
 | `S.x.lib` | catalog | — | — | building: lib (src/blocks/building/build-catalog.js:206) | building 2 |

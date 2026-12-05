@@ -613,6 +613,11 @@ function ceilBoardQ(e) {
 }
 XT.ceil = {
   layer: 'Потолки',
+  /** Miniature of the row «Полотно натяжное»: a plate of the colour of the film. */
+  specThumb: (e, row) =>
+    /^Полотно натяжное/.test(row.name || '') && e.str && e.str.col
+      ? { sample: { k: 'swatch', col: e.str.col, tile: false } }
+      : undefined,
   prims: e => closedSegs(ceilPts(e)),
   dist: e => null,
   keys: e => [...e.pts.map(p => ({ p, k: 'end' })), ...closedSegs(e.pts).map(s => ({ p: mid(s.a, s.b), k: 'mid' }))],

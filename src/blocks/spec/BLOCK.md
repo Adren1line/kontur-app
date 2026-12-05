@@ -10,6 +10,8 @@
 
 Кнопка «Альбом спецификации (PDF)» в заголовке вкладки вызывает `uiHooks.specAlbum` (реализация — blocks/views/album-ui); строки для альбома отдаёт `specRowsPlain()` (раздел, название, артикул, ед., кол-во, цена, сумма, миниатюра — цены и картинки пусты, пока нет файла цен).
 
+Миниатюры строк (`spec-table.js`, источник — `ui/spec-thumbs.js`, регистрируется через `specThumbProvider({ plans, render, prepare })`): план миниатюры (`row.tplan`, не перечисляемое поле, ключ кэша = модель или вид + параметры + цвет) считается в проходе по всем этажам (`specThumbPlans` из `pricedLevelRows`), картинка рисуется лениво для видимых строк таблицы (96 px) или пакетом `specThumbsBatch(rows, { size: 192, ms, progress, stop })` для альбома PDF (с ходом, пределом по времени и кнопкой «без картинок»); кэш — в памяти, в проект не пишется. Тип элемента сам решает, что рисовать для строки: `XT.<тип>.specThumb(e, row, ctx)` → `true` (сам объект), `false` (ничего), `{ lib }`, `{ sample }`, `undefined` (правила по умолчанию в `ui/spec-thumbs.js`).
+
 Один файл, src/blocks/spec/spec.js, около 150 строк. Блок зависит от ядра, геометрии и модели.
 
 ### Расширение: specSection(id, { order, title, collect, priced, sort })
@@ -37,18 +39,22 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/spec/index.js` (8 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (18 из 26) используются только внутри блока.
+Точка входа блока — `src/blocks/spec/index.js` (12 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (20 из 32) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
 | `initSpec` | `src/blocks/spec/spec.js` | shell (1) |
 | `renderSpec` | `src/blocks/spec/spec.js` | shell (2), views (2), view3d (1) |
-| `specRowsPriced` | `src/blocks/spec/spec.js` | views (1) |
+| `specRowsPriced` | `src/blocks/spec/spec.js` | shell (1), views (1) |
 | `specSection` | `src/blocks/spec/spec.js` | shell (2), building (1), electrical (1), finishes (1), hvac (1), network (1), plumbing (1) |
 | `specTotals` | `src/blocks/spec/spec-prices.js` | — |
 | `openPrices` | `src/blocks/spec/spec-table.js` | shell (1) |
 | `specSave` | `src/blocks/spec/spec-table.js` | shell (1) |
+| `specThumb` | `src/blocks/spec/spec-table.js` | shell (1) |
 | `specThumbProvider` | `src/blocks/spec/spec-table.js` | shell (1) |
+| `specThumbsBatch` | `src/blocks/spec/spec-table.js` | shell (1), views (1) |
+| `specThumbsForget` | `src/blocks/spec/spec-table.js` | shell (1) |
+| `THUMB_PRINT` | `src/blocks/spec/spec-table.js` | views (1) |
 
 ## Зависимости
 
@@ -84,13 +90,13 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/spec/index.js` | 4 | Публичный API блока spec; генерируется tools/imports.js — не править вручную |
+| `src/blocks/spec/index.js` | 12 | Публичный API блока spec; генерируется tools/imports.js — не править вручную |
 | `src/blocks/spec/spec-prices.js` | 486 | Prices of the specification outside the program code: price files (.xlsx / .csv) loaded into the browser, matching of the specification rows with them (by the… |
-| `src/blocks/spec/spec-table.js` | 458 | The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t… |
+| `src/blocks/spec/spec-table.js` | 581 | The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t… |
 | `src/blocks/spec/spec-xlsx.js` | 401 | Tables as files without outside packages: ZIP (stored on writing, stored or deflated on reading), the minimal .xlsx (one sheet, numbers as numbers, column widt… |
-| `src/blocks/spec/spec.js` | 198 | Specification (bill of quantities) of the whole project, across levels; the Specification tab |
+| `src/blocks/spec/spec.js` | 208 | Specification (bill of quantities) of the whole project, across levels; the Specification tab |
 
-Итого: 5 модулей, 1547 строк.
+Итого: 5 модулей, 1688 строк.
 <!-- auto:end -->
 
 ## Инварианты

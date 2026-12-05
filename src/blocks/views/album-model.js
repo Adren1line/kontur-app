@@ -8,7 +8,7 @@
  * the split of the table over the pages of an A4 sheet. No markup here (album-render.js), no drawing (sheet-render.js), no windows (album-ui.js).
  */
 import { S } from '../../core/document.js';
-import { specRowsPriced } from '../spec/index.js';
+import { THUMB_PRINT, specRowsPriced, specThumbsBatch } from '../spec/index.js';
 
 /** Fonts of the album: key → [name, CSS stack]. Only the fonts that are in the program or in the system (nothing is loaded from outside). */
 export const ALB_FONT = {
@@ -294,6 +294,19 @@ function albNormRow(r) {
  */
 export function albumSpecRows() {
   return (specRowsPriced() || []).map(albNormRow);
+}
+/**
+ * The rows of the specification for the album with the big miniatures (192 px, taken from the models: spec-table.specThumbsBatch): the pictures are made in slices
+ * with the progress and may be stopped (`opt.stop`, `opt.ms`); what was not drawn stays empty. Resolves with { rows (as albumSpecRows), info (the result of the batch) }.
+ * @param {{progress?:Function, stop?:()=>boolean, ms?:number, thumbs?:boolean}} [opt] thumbs: false — no pictures at all
+ */
+export async function albumSpecRowsThumbs(opt = {}) {
+  const rows = specRowsPriced({ thumbs: false }) || [];
+  const info =
+    opt.thumbs === false
+      ? { n: 0, total: 0, drawn: 0, ms: 0, stopped: false }
+      : await specThumbsBatch(rows, { size: THUMB_PRINT, ...opt });
+  return { rows: rows.map(albNormRow), info };
 }
 /** Totals by currency: [{ cur, sum, n }] over the rows that have a price; rows without a price are not summed. */
 function albumTotals(rows) {

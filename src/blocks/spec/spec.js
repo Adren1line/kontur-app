@@ -25,7 +25,15 @@ import { log } from '../uikit/index.js';
 import { selChanged } from '../view2d/index.js';
 import { setView } from '../view3d/index.js';
 import { priceApply, priceLoad, priceState } from './spec-prices.js';
-import { hasThumb, initSpecTable, specTableAfter, specTableHtml, specThumb } from './spec-table.js';
+import {
+  hasThumb,
+  initSpecTable,
+  specTableAfter,
+  specTableHtml,
+  specThumb,
+  specThumbLevels,
+  specThumbPlans
+} from './spec-table.js';
 
 /** Order from which the rows put by the element types (XT[type].spec) are collected. */
 const XT_ORDER = 100;
@@ -166,7 +174,8 @@ export function specRowsPriced(opt) {
 function pricedLevelRows(opt) {
   const rows = priceApply(levelRows());
   const th = !opt || opt.thumbs !== false;
-  for (const r of rows) r.thumb = th && hasThumb(r) ? specThumb(r) : null;
+  specThumbPlans(rows);
+  for (const r of rows) r.thumb = th && hasThumb(r) ? specThumb(r) || null : null;
   return rows;
 }
 
@@ -181,6 +190,7 @@ export function renderSpec() {
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
 export function initSpec() {
+  specThumbLevels(specAllLevels);
   $('#spec').addEventListener('click', e => {
     if (e.target.closest('#specAlbumBtn')) return uiHooks.specAlbum ? uiHooks.specAlbum() : undefined;
     const tr = e.target.closest('tr[data-ids]');

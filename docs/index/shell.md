@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (813 строк)
+### src/app/boot.js (817 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `xBoot` | 297 | — |  |
-| `uiHooks.redraw` | 650 | — |  |
+| `uiHooks.redraw` | 654 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -21,7 +21,7 @@ Project browser panel
 | `renderBrowser` | 29 | в |  |
 | `initBrowserPanel` | 55 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/catalog.js (351 строк)
+### src/ui/catalog.js (388 строк)
 
 Catalogue dialog: items, thumbnails, prices, insertion
 
@@ -29,18 +29,21 @@ Catalogue dialog: items, thumbnails, prices, insertion
 |---|---|---|---|
 | `catSubOf` | 23 | — | Subcategory of a catalogue item: from its classification or the «Подкатегория» property ('' when it has none) |
 | `catalogItems` | 26 | э | (io 1) |
-| `makeThumb` | 34 | э | Renders a picture of an item (`a.meshes`, `a.bbox`): 320×240 by default, or a square of `sq` pixels (the picture 4:3 in the middle, transpa… (io 1) |
-| `ensureThumbs` | 89 | — |  |
-| `openCatalog` | 106 | э | (io 3, catalog 1, commands 1) |
-| `subRank` | 119 | — | Order of a subcategory in the list: the café set keeps its own order, the rest follow alphabetically |
-| `thumbHtml` | 123 | — |  |
-| `priceOf` | 127 | в |  |
-| `renderCatalog` | 132 | — |  |
-| `renderCatDetail` | 186 | — |  |
-| `renderCatalogGridOnly` | 282 | — |  |
-| `insertAsset` | 287 | — |  |
-| `catWindow` | 294 | — | Builds the catalogue window on the first call (hidden): header buttons, search, categories, grid and the details pane, and wires its events |
-| `wireCatalog` | 329 | — | Wires the events of the catalogue window (the list, the cards, the search) |
+| `thumbRig` | 31 | — | The shared offscreen renderer of the pictures (one WebGL context for all of them); resized for big pictures |
+| `thumbShoot` | 69 | — | Draws a group `g` (the geometry in the world axes, Z up) with the bounding box `b` ({min, max}) in the shared renderer from the isometric c… |
+| `makeThumb` | 99 | э | Renders a picture of an item (`a.meshes`, `a.bbox`): 320×240 by default, or a square of `sq` pixels (the picture 4:3 in the middle, transpa… (io 1) |
+| `makeThumbObj` | 115 | в | The picture of a ready 3D object (the group of an element, built by its `build3`) in the same way as makeThumb: a square of `sq` pixels, tr… |
+| `ensureThumbs` | 126 | — |  |
+| `openCatalog` | 143 | э | (io 3, catalog 1, commands 1) |
+| `subRank` | 156 | — | Order of a subcategory in the list: the café set keeps its own order, the rest follow alphabetically |
+| `thumbHtml` | 160 | — |  |
+| `priceOf` | 164 | в |  |
+| `renderCatalog` | 169 | — |  |
+| `renderCatDetail` | 223 | — |  |
+| `renderCatalogGridOnly` | 319 | — |  |
+| `insertAsset` | 324 | — |  |
+| `catWindow` | 331 | — | Builds the catalogue window on the first call (hidden): header buttons, search, categories, grid and the details pane, and wires its events |
+| `wireCatalog` | 366 | — | Wires the events of the catalogue window (the list, the cards, the search) |
 
 ### src/ui/command-line.js (235 строк)
 
@@ -518,13 +521,24 @@ Specification section «Цвета и покрытия (RAL Classic / NCS)»: th
 |---|---|---|---|
 | `specSection('colors')` | 10 | — | порядок 9000, «Цвета и покрытия (RAL Classic / NCS)» |
 
-### src/ui/spec-thumbs.js (36 строк)
+### src/ui/spec-thumbs.js (400 строк)
 
-Miniatures of the specification rows: a row of a catalogue item (`asset`) or of a library model (`lib`) gets a 96×96 picture rendered from the geometry of the…
+Miniatures of the specification rows, rendered from models (owner 2026-12-05: «миниатюры снимаются с моделей»)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `libThumb` | 17 | — | A picture of a library model by its id: null while the geometry is not loaded |
+| `stNorm` | 25 | — | A name for comparison: lower case, «ё» = «е», one space |
+| `stHash` | 32 | — | Small string stHash (the cache key of an object: the same parameters give the same picture) |
+| `thumbObjKey` | 66 | — | The cache key of the picture of an element: its type and everything but the place |
+| `stNameOf` | 70 | — | The name of an element as its type gives it (the line «Выбрано»), '' when the type has none |
+| `stNameMatch` | 79 | — | The row names the element itself: the name starts with the name of the element (or the other way round, up to « · ») |
+| `stDia` | 95 | — | Fields of a number from a name: «Ø250», «DN110», «Ø16×2»; null when none |
+| `stSample` | 100 | — | The sample of a running material for a row (a pipe, a cable, a corrugated tube, a duct, a bend, a profile, a sheet, a plate of a finish), o… |
+| `stPipeColor` | 151 | — | Colour of a pipe by its system |
+| `stPlan` | 158 | — | The plan of one row (see ui/spec-thumbs.js, head): { key, kind: 'asset' \| 'lib' \| 'obj' \| 'sample', … } or null |
+| `sampleModel` | 202 | — | The meshes of a sample of a running material (along X, Z up), with the box: { meshes, bbox, tris } or null |
+| `stLibThumb` | 326 | — | A picture of a model of the library by its id: null when it cannot be drawn, undefined while the geometry is not loaded |
+| `stObjThumb` | 340 | — | A picture of an element of the project alone: its build3 in a scene without the surroundings (the elements of other levels are found by the… |
 
 ### src/ui/theme.js (307 строк)
 

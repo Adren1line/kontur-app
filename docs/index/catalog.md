@@ -129,7 +129,7 @@ Recipes of the café tables (round, square, rectangular, communal), bar and high
 | `catalogShown` | 106 | — | True while the catalogue window is open (it is built on its first opening, so it may not exist yet) |
 | `openConverter` | 111 | э | Opens the converter (and the element `openId` in it) (shell 2) |
 
-### src/blocks/catalog/index.js (37 строк)
+### src/blocks/catalog/index.js (46 строк)
 
 Публичный API блока catalog; генерируется tools/imports.js — не править вручную
 
@@ -143,7 +143,19 @@ Database of the manufacturer models (records without geometry: section › type 
 |---|---|---|---|
 | `LIBMODELS` | 9 | в |  |
 
-### src/blocks/catalog/model-lib.js (159 строк)
+### src/blocks/catalog/model-find.js (74 строк)
+
+«Row of the specification → record of the model library»: by the article (the field `art` of the row, or a token of its name such as «TECE 760020 …», «Poloplas…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `libNameNorm` | 11 | — | A name for matching: lower case, «ё» = «е», no quotes, one space between words |
+| `libArtNorm` | 20 | — | An article for matching: lower case, no spaces; '' for an empty or «уточнить» / «—» article |
+| `libFindIndex` | 28 | — | The indexes of the database: { art: article → record, name: name → record }; a record with `def` wins among equal keys, then the first one |
+| `libArtTokens` | 46 | — | The words of a row name that can be an article: at least 4 characters with a digit («763616», «173H9130.10», «POLO-KAL»), no trailing punct… |
+| `libModelFind` | 59 | э | The record of the model library for a row of the specification: by the article, by an article inside the name, by the exact name; null when… (shell 1) |
+
+### src/blocks/catalog/model-lib.js (163 строк)
 
 Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into dist/models/<id>.kmb): the records of the database (model-db.js: section › typ…
 
@@ -157,10 +169,11 @@ Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into
 | `libInflate` | 57 | — | Unpacks a downloaded file (gzip or plain KMB1) into an ArrayBuffer; gzip needs DecompressionStream |
 | `libFetchTxt` | 65 | — | Fallback for hosts that serve only text types: the same file as base64 (<id>.kmb.txt); resolves with an ArrayBuffer |
 | `libModelLoad` | 79 | — | Starts the load of a model (once); resolves with the decoded model or null |
-| `libModel` | 113 | э | The decoded model if it is ready, otherwise null (the load is started on the first call) (plumbing 14, furniture 2, hvac 2, heating 1, shell 1) |
-| `libModelReady` | 120 | э | True when the geometry of the model is loaded (cheap: no load is started) (plumbing 10, furniture 2, hvac 2, heating 1) |
-| `libModelPut` | 128 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 14, furniture 2, hvac 2, heating 1, shell 1) |
-| `libModelInject` | 148 | — | Test hook: puts a decoded model into the cache without a download |
+| `libModelWhen` | 113 | э | Promise of the decoded model: starts the load once (a model that is loading or loaded is not asked again); null for an unknown model or a f… (shell 1) |
+| `libModel` | 117 | э | The decoded model if it is ready, otherwise null (the load is started on the first call) (plumbing 14, furniture 2, hvac 2, heating 1, shell 1) |
+| `libModelReady` | 124 | э | True when the geometry of the model is loaded (cheap: no load is started) (plumbing 10, furniture 2, hvac 2, heating 1) |
+| `libModelPut` | 132 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 14, furniture 2, hvac 2, heating 1, shell 1) |
+| `libModelInject` | 152 | — | Test hook: puts a decoded model into the cache without a download |
 
 ### src/blocks/catalog/skins.js (234 строк)
 

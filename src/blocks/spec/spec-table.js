@@ -55,51 +55,174 @@ const sumsText = sums =>
 
 /* ------------------------------------------------------------------ miniatures */
 
-/** Source of the miniatures: fn(row) → a data URL of a small picture (PNG / JPEG / WebP) or null. Registered by the interface (ui/spec-thumbs.js). */
+/**
+ * The source of the miniatures, registered by the interface (ui/spec-thumbs.js):
+ * `plans(rows)` → a plan for every row (or null: nothing to draw) — { key (cache key: model, view, parameters, colour), kind, … }, called inside the pass over all levels;
+ * `render(plan, size)` → a data URL of a square PNG, null (nothing can be drawn), undefined (not ready now: the model is loading);
+ * `prepare(plans)` → a promise that is kept when the geometry the plans need is loaded.
+ * @typedef {{plans:(rows:object[])=>Array<object|null>, render:(plan:object,size:number)=>(string|null|undefined), prepare:(plans:object[])=>Promise<any>}} ThumbSource
+ */
+/** @type {ThumbSource|null} */
 let thumbSource = null;
-/** Registers the source of the miniatures of the rows (a row with `asset` — a catalogue item, `lib` — a library model). */
-export function specThumbProvider(fn) {
-  thumbSource = fn;
+/** Runs a function inside the pass over all levels (set by spec.js): the elements of the other levels are found by id only there. */
+let thumbLevels = fn => fn();
+/** Registers the source of the miniatures of the rows (ui/spec-thumbs.js). */
+export function specThumbProvider(src) {
+  thumbSource = src && typeof src === 'object' ? src : null;
 }
+/** Sets the runner of a function over all levels of the project (specAllLevels), used while a miniature of an object of another level is drawn. */
+export function specThumbLevels(fn) {
+  thumbLevels = typeof fn === 'function' ? fn : f => f();
+}
+/** Edge of a miniature in the table, pixels, and of a miniature for the printed album. */
+export const THUMB_TABLE = 96,
+  THUMB_PRINT = 192;
 const THUMBS = new Map();
 /** True for a PNG / JPEG / WebP data URL (anything else from a file is not shown). */
 const thumbOk = t => typeof t === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(t);
 /** Does the row have anything to draw a miniature from. */
-export const hasThumb = r => !!(r.thumb || r.asset || r.lib);
-/** The miniature of a row (cached by the model): data URL or null. Renders on the first call. */
-export function specThumb(r) {
+export const hasThumb = r => !!(r.thumb || r.tplan);
+/**
+ * Puts the plans of the miniatures into the rows (the field `tplan`, not enumerable: it never reaches a file). Called inside the pass over all levels.
+ * @param {object[]} rows
+ */
+export function specThumbPlans(rows) {
+  if (!thumbSource) return;
+  let ps = [];
+  try {
+    ps = thumbSource.plans(rows) || [];
+  } catch (e) {
+    ps = [];
+  }
+  rows.forEach((r, i) => {
+    if (ps[i] && ps[i].key)
+      Object.defineProperty(r, 'tplan', { value: ps[i], enumerable: false, writable: true, configurable: true });
+  });
+}
+/** The cache key of a miniature of the size: the plan (model or view + parameters + colour) and the edge. */
+const specThumbKey = (r, size = THUMB_TABLE) => (r.tplan ? r.tplan.key + '@' + size : '');
+/**
+ * The miniature of a row (cached by the plan key and the size, in memory only): a data URL, null (nothing to draw), undefined (the model is still loading: ask again
+ * after `specThumbPrepare`). Renders on the first call.
+ */
+export function specThumb(r, size = THUMB_TABLE) {
   if (r.thumb) return thumbOk(r.thumb) ? r.thumb : null;
-  const k = r.asset ? 'a:' + r.asset : r.lib ? 'l:' + r.lib : '';
-  if (!k || !thumbSource) return null;
+  const p = r.tplan;
+  if (!p || !thumbSource) return null;
+  const k = p.key + '@' + size;
   if (THUMBS.has(k)) return THUMBS.get(k);
   let u = null;
   try {
-    u = thumbSource(r);
+    u = thumbSource.render(p, size);
   } catch (e) {
     u = null;
   }
+  if (u === undefined) return undefined;
   u = thumbOk(u) ? u : null;
-  // a miniature that could not be drawn now (the model is still loading) is not remembered
-  if (u) THUMBS.set(k, u);
+  THUMBS.set(k, u);
   return u;
+}
+/** Forgets the drawn miniatures (the tests; a changed library). */
+export function specThumbsForget() {
+  THUMBS.clear();
+}
+/** Loads the geometry the rows need for their miniatures (library models); resolves when it is done. */
+function specThumbPrepare(rows) {
+  const ps = rows.map(r => r.tplan).filter(Boolean);
+  return thumbSource && thumbSource.prepare && ps.length
+    ? Promise.resolve(thumbSource.prepare(ps)).catch(() => null)
+    : Promise.resolve();
+}
+/**
+ * Draws the miniatures of many rows for the printed album or the file: the geometry first (with the progress), then the pictures in slices that leave the page alive
+ * (the table is not frozen). The same picture is drawn once. Stops by `opt.stop()` (the button «без картинок») or after `opt.ms` milliseconds (what is drawn stays).
+ * Puts the pictures into `row.thumb`; resolves with { n (rows with a picture), total (rows with a plan), drawn (pictures made now), ms, stopped }.
+ * @param {object[]} rows rows of specRowsPriced({ thumbs: false })
+ * @param {{size?:number, ms?:number, progress?:(done:number,total:number,phase:string)=>void, stop?:()=>boolean}} [opt]
+ */
+export async function specThumbsBatch(rows, opt = {}) {
+  const size = opt.size || THUMB_PRINT,
+    limit = opt.ms || 90000,
+    t0 = Date.now();
+  const list = rows.filter(r => !r.thumb && r.tplan);
+  const uniq = new Map();
+  for (const r of list) if (!uniq.has(r.tplan.key)) uniq.set(r.tplan.key, r);
+  const total = uniq.size;
+  const prog = (d, ph) => opt.progress && opt.progress(d, total, ph);
+  const over = () => (opt.stop && opt.stop()) || Date.now() - t0 > limit;
+  prog(0, 'load');
+  await Promise.race([
+    specThumbPrepare([...uniq.values()]),
+    new Promise(r => setTimeout(r, Math.max(1000, limit / 2)))
+  ]);
+  let done = 0,
+    drawn = 0,
+    stopped = false;
+  const todo = [...uniq.values()];
+  while (todo.length) {
+    if (over()) {
+      stopped = true;
+      break;
+    }
+    const t1 = Date.now();
+    thumbLevels(() => {
+      while (todo.length && Date.now() - t1 < 40) {
+        const r = todo.shift();
+        const had = THUMBS.has(specThumbKey(r, size));
+        const u = specThumb(r, size);
+        if (u && !had) drawn++;
+        done++;
+      }
+    });
+    prog(done, 'draw');
+    await new Promise(r => setTimeout(r, 0));
+  }
+  let n = 0;
+  for (const r of list) {
+    const u = THUMBS.get(specThumbKey(r, size));
+    if (u) {
+      r.thumb = u;
+      n++;
+    }
+  }
+  return { n, total, drawn, ms: Date.now() - t0, stopped };
 }
 /** Draws the miniatures of the visible rows one after another (a few per frame): nothing is rendered for rows outside the screen. */
 function fillThumbs(root) {
   const els = [...root.querySelectorAll('.spimg[data-ri]')];
   if (!els.length) return;
   const queue = [];
+  const wait = [];
   let busy = false;
   const pump = () => {
     busy = true;
     const t0 = Date.now();
-    while (queue.length && Date.now() - t0 < 24) {
-      const el = queue.shift(),
-        r = tblShown[+el.dataset.ri];
-      const u = r && specThumb(r);
-      if (u) el.innerHTML = `<img src="${esc(u)}" alt="" width="40" height="40">`;
-    }
+    thumbLevels(() => {
+      while (queue.length && Date.now() - t0 < 24) {
+        const el = queue.shift(),
+          r = tblShown[+el.dataset.ri];
+        const u = r && specThumb(r);
+        if (u) el.innerHTML = `<img src="${esc(u)}" alt="" width="40" height="40">`;
+        else if (u === undefined) wait.push(el);
+      }
+    });
     if (queue.length) setTimeout(pump, 0);
-    else busy = false;
+    else {
+      busy = false;
+      // the models of the library were not loaded: ask for them once and draw again
+      if (wait.length) {
+        const els2 = wait.splice(0);
+        specThumbPrepare(els2.map(el => tblShown[+el.dataset.ri]).filter(Boolean)).then(() => {
+          for (const el of els2) if (el.isConnected) add2(el);
+        });
+      }
+    }
+  };
+  const add2 = el => {
+    const r = tblShown[+el.dataset.ri];
+    if (r && specThumb(r) === undefined) return;
+    queue.push(el);
+    if (!busy) setTimeout(pump, 0);
   };
   const add = el => {
     queue.push(el);

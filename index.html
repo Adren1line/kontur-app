@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-odT2YHe19ngmqlZbJDD6C0MMEjiizb8SuvxzjtdAHvE=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ZZCwzmhamsXVx0yCB3+hqSCIGJ5FMByq/Qm6sPQJ4ds=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style>/* Layout: tool rail | stage (plan / 3D / split / spec) | layers-project-properties; command line + status bar. Single dark "model space" look by choice. */
 :root {
   --canvas: #16191d;
@@ -18578,7 +18578,7 @@ html[data-form='phone'] .modal .mepb.collmode {
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.140';
+const APP_VER = '59.141';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -39746,42 +39746,51 @@ function catalogItems() {
   return [...ASSETS.values()].filter(a => a.inCatalog);
 }
 const TH = {};
-/**
- * Renders a picture of an item (`a.meshes`, `a.bbox`): 320×240 by default, or a square of `sq` pixels (the picture 4:3 in the middle, transparent margins) — miniatures of the specification.
- * Returns a PNG data URL or null (no WebGL, the render failed).
- */
-function makeThumb(a, sq) {
+/** The shared offscreen renderer of the pictures (one WebGL context for all of them); resized for big pictures. Null when there is no WebGL. */
+function thumbRig(big) {
   if (!HAS3()) return null;
-  try {
-    if (!TH.r) {
-      TH.r = glCreate(
-        'thumb',
-        { antialias: true, preserveDrawingBuffer: true, alpha: true },
-        {
-          idle: 5000,
-          onRelease: () => {
-            TH.r = null;
-          }
+  if (!TH.r) {
+    TH.r = glCreate(
+      'thumb',
+      { antialias: true, preserveDrawingBuffer: true, alpha: true },
+      {
+        idle: 5000,
+        onRelease: () => {
+          TH.r = null;
+          TH.big = null;
         }
-      );
-      if (!TH.r) return null;
-      TH.r.setPixelRatio(1);
-      // drawn at twice the size and reduced: smooth edges of thin parts, no moiré on slats and tubes
-      TH.r.setSize(640, 480, false);
-      TH.r.outputEncoding = THREE.sRGBEncoding;
-      TH.scene = new THREE.Scene();
-      TH.scene.add(new THREE.HemisphereLight(0xffffff, 0x40464f, 0.9));
-      const d = new THREE.DirectionalLight(0xffffff, 0.75);
-      d.position.set(-1, -1.6, 2.2);
-      TH.scene.add(d);
-      TH.cam = new THREE.PerspectiveCamera(28, 4 / 3, 1, 1e7);
-      TH.cam.up.set(0, 0, 1);
-    }
-    glTouch(TH.r);
-    const g = meshGroup(a.meshes, { edges: a.tris < 20000 });
-    TH.scene.add(g);
-    const b = a.bbox,
-      c = new THREE.Vector3((b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2);
+      }
+    );
+    if (!TH.r) return null;
+    TH.r.setPixelRatio(1);
+    TH.r.outputEncoding = THREE.sRGBEncoding;
+    TH.scene = new THREE.Scene();
+    TH.scene.add(new THREE.HemisphereLight(0xffffff, 0x40464f, 0.9));
+    const d = new THREE.DirectionalLight(0xffffff, 0.75);
+    d.position.set(-1, -1.6, 2.2);
+    TH.scene.add(d);
+    TH.cam = new THREE.PerspectiveCamera(28, 4 / 3, 1, 1e7);
+    TH.cam.up.set(0, 0, 1);
+    TH.big = null;
+  }
+  // drawn at twice the size (three times for the big pictures of the album) and reduced: smooth edges of thin parts, no moiré on slats and tubes
+  if (TH.big !== !!big) {
+    TH.big = !!big;
+    TH.r.setSize(big ? 960 : 640, big ? 720 : 480, false);
+  }
+  glTouch(TH.r);
+  return TH;
+}
+/**
+ * Draws a group `g` (the geometry in the world axes, Z up) with the bounding box `b` ({min, max}) in the shared renderer from the isometric corner and reduces it
+ * to a PNG data URL: 320×240, or a square of `sq` pixels (the picture 4:3 in the middle, transparent margins). The group is not removed from its owner here.
+ */
+function thumbShoot(g, b, sq) {
+  const R0 = thumbRig(sq > 128);
+  if (!R0) return null;
+  TH.scene.add(g);
+  try {
+    const c = new THREE.Vector3((b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2);
     const R = Math.max(1, Math.hypot(b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]) / 2);
     const d = (R / Math.sin((TH.cam.fov * D2R) / 2)) * 1.05;
     TH.cam.position.copy(c).add(new THREE.Vector3(-0.62, -1, 0.62).normalize().multiplyScalar(d));
@@ -39797,10 +39806,38 @@ function makeThumb(a, sq) {
     sc.imageSmoothingQuality = 'high';
     if (sq) sc.drawImage(TH.r.domElement, 0, Math.round(sq / 8), sq, Math.round((sq * 3) / 4));
     else sc.drawImage(TH.r.domElement, 0, 0, 320, 240);
-    const url = small.toDataURL('image/png');
+    return small.toDataURL('image/png');
+  } finally {
     TH.scene.remove(g);
-    disposeObj(g);
-    return url;
+  }
+}
+/**
+ * Renders a picture of an item (`a.meshes`, `a.bbox`): 320×240 by default, or a square of `sq` pixels (the picture 4:3 in the middle, transparent margins) — miniatures of the specification.
+ * Returns a PNG data URL or null (no WebGL, the render failed).
+ */
+function makeThumb(a, sq) {
+  if (!HAS3()) return null;
+  let g = null;
+  try {
+    g = meshGroup(a.meshes, { edges: a.tris < 20000 });
+    return thumbShoot(g, a.bbox, sq);
+  } catch (_) {
+    return null;
+  } finally {
+    if (g) disposeObj(g);
+  }
+}
+/**
+ * The picture of a ready 3D object (the group of an element, built by its `build3`) in the same way as makeThumb: a square of `sq` pixels, transparent background,
+ * the object fitted. The group stays alive for its owner (nothing is disposed: the caller owns it). Null: no WebGL, an empty object, the render failed.
+ */
+function makeThumbObj(g, sq) {
+  if (!HAS3() || !g) return null;
+  try {
+    g.updateMatrixWorld(true);
+    const bx = new THREE.Box3().setFromObject(g);
+    if (bx.isEmpty() || !isFinite(bx.min.x) || !isFinite(bx.max.x)) return null;
+    return thumbShoot(g, { min: [bx.min.x, bx.min.y, bx.min.z], max: [bx.max.x, bx.max.y, bx.max.z] }, sq);
   } catch (_) {
     return null;
   }
@@ -40238,7 +40275,8 @@ function specRowsPriced(opt) {
 function pricedLevelRows(opt) {
   const rows = priceApply(levelRows());
   const th = !opt || opt.thumbs !== false;
-  for (const r of rows) r.thumb = th && hasThumb(r) ? specThumb(r) : null;
+  specThumbPlans(rows);
+  for (const r of rows) r.thumb = th && hasThumb(r) ? specThumb(r) || null : null;
   return rows;
 }
 
@@ -40253,6 +40291,7 @@ function renderSpec() {
 
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
 function initSpec() {
+  specThumbLevels(specAllLevels);
   $('#spec').addEventListener('click', e => {
     if (e.target.closest('#specAlbumBtn')) return uiHooks.specAlbum ? uiHooks.specAlbum() : undefined;
     const tr = e.target.closest('tr[data-ids]');
@@ -44432,6 +44471,7 @@ async function openJson(f) {
  * @property {(e,path,value)=>void} onSet called after a form field changed (derived values, normalisation)
  * @property {(el,e,changed)=>void} bind     binds the controls of the panel after it was rendered (buttons, selects of its own)
  * @property {(e,action,el,button)=>void} action  buttons with data-xa="action" in the panel
+ * @property {(e,row,ctx)=>any} specThumb  miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of the library, { sample: {k:'swatch', col, tile} } — a plate of a finish; undefined — the default rules; ctx = { first, primary } (primary: the row is the first row of every element it lists)
  * @property {(e,put)=>void} spec         specification rows: put(section, key, {name, u}, row => {row.q += …})
  * @property {(e,cat)=>[string,string,string|null]} ifc  IFC export: [class, predefined type, property set]
  * @property {(e)=>null|IfcSolid[]} ifcSolids  IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline), { k:'bar', a, b, w, h, col } (a rectangular bar between two points), { k:'ext', pts:[[x,y]], holes?, z0, depth, col } (a prism over a plan outline); null — use the mesh
@@ -46247,6 +46287,11 @@ function ceilBoardQ(e) {
 }
 XT.ceil = {
   layer: 'Потолки',
+  /** Miniature of the row «Полотно натяжное»: a plate of the colour of the film. */
+  specThumb: (e, row) =>
+    /^Полотно натяжное/.test(row.name || '') && e.str && e.str.col
+      ? { sample: { k: 'swatch', col: e.str.col, tile: false } }
+      : undefined,
   prims: e => closedSegs(ceilPts(e)),
   dist: e => null,
   keys: e => [...e.pts.map(p => ({ p, k: 'end' })), ...closedSegs(e.pts).map(s => ({ p: mid(s.a, s.b), k: 'mid' }))],
@@ -51417,8 +51462,22 @@ function fixHull(e) {
   }
   return pts.length > 2 ? convexHull(pts) : pts;
 }
+/** The name of the main row of a fixture in the specification, by its kind (the rows of its mixer, siphon, hoses are not the fixture). */
+const FIX_MAIN_ROW = {
+  sink: /^Раковина/,
+  bath: /^Ванна/,
+  shower: /^Поддон/,
+  washer: /^Стиральная машина/,
+  boiler: /^Водонагреватель/,
+  wheater: /^Водонагреватель/,
+  towel: /^Полотенцесушитель/,
+  wcinst: /^Инсталляция/,
+  manifold: /^Коллектор/
+};
 XT.fix = {
   layer: 'Сантехника',
+  /** Miniature of a row: the appliance itself for its own row (the sink for «Раковина …», not for its mixer or siphon); a riser or an outlet is only a part of a node (no picture). */
+  specThumb: (e, row) => !!FIX_MAIN_ROW[e.kind] && FIX_MAIN_ROW[e.kind].test(row.name || ''),
   /** Whether a fixture has its own cabinet (a manifold node of either format): the service hatch is then not required. */
   hasCabinet: e => e.kind === 'manifold' && !!mfCabOf(e),
   prims: e => closedSegs(fixHull(e)),
@@ -76362,6 +76421,14 @@ function floorChecks(z) {
 }
 XT.floorz = {
   layer: 'Полы',
+  /** Miniature of the row of a covering (tile, parquet, stone …): a plate of the colour of the covering. */
+  specThumb: (e, row) =>
+    /^(Керамогранит|Плитка|Паркет|Ламинат|Инженерная|Доска|Камень)/.test(row.name || '') &&
+    !/упаковок|выброс/.test(row.name || '') &&
+    e.cover &&
+    e.cover.col
+      ? { sample: { k: 'swatch', col: e.cover.col, tile: /^(Керамогранит|Плитка|Камень)/.test(row.name) } }
+      : undefined,
   lazyDefaults: true, // the covering defaults feed the colour spec: written by the panel, not on open
   prims: e => closedSegs(e.pts),
   dist: (e, p) => areaPickDist(e.pts, p),
@@ -85300,6 +85367,8 @@ function flexChecks(e) {
 
 /* ---------- element type ---------- */
 XT.hvu = {
+  /** Miniature of a row: the unit itself for its own row (the breaker, the sensor, the flexible inserts, the hanger are its parts; the grille of a plenum is shown with it). */
+  specThumb: (e, row) => /^(Приточно-вытяжная установка|Шумоглушитель|Переход|Адаптер решётки)/.test(row.name || ''),
   net: 'vt',
   layer: 'Вентиляция',
   prims: e => {
@@ -87568,6 +87637,9 @@ function acChecks(e) {
   return out;
 }
 XT.ac = {
+  /** Miniature of a row: the unit itself for its own rows «… кондиционер / сплит-система»; the flexible insert, the chambers, the breaker are its parts. */
+  specThumb: (e, row) =>
+    /^(Канальный|Настенная|Кассетный|Напольный|Колонный) (кондиционер|сплит)/i.test(row.name || ''),
   /** concealed units (ducted, cassette in a GKL ceiling) need a service hatch — see revision-hatches.js */
   needsAccess: e =>
     e.kind !== 'split' ? `${ACK[e.kind]} за потолком — нужен сервисный люк ≥ 600×600 (фильтр, помпа, плата)` : null,
@@ -90088,6 +90160,8 @@ function radDrawPorts(e) {
 }
 portHooks.ext.push(() => S.ents.filter(e => e.type === 'rad' && visible(e)).flatMap(radPorts));
 XT.rad = {
+  /** Miniature of a row: the heater itself for its own row (the TECE valves, the brackets, the air vent are its parts). */
+  specThumb: (e, row) => /^(Радиатор|Вертикальный радиатор|Внутрипольный конвектор|Конвектор)/.test(row.name || ''),
   layer: 'Отопление',
   name: e => 'Радиатор: ' + (RADK[e.kind] || RADK.panel).n.toLowerCase(),
   // an in-floor convector sits in a trough: it cuts the screed and the covering
@@ -90935,6 +91009,8 @@ function hatchSpecRows(h) {
   return r;
 }
 XT.rhatch = {
+  /** Miniature of a row: the hatch itself for the row «Люк …» (the glue, the tile for the door, the cable are its parts). */
+  specThumb: (e, row) => /^Люк/.test(row.name || ''),
   layer: 'Ревизионные люки',
   prims: e => {
     const F = hatchFrame(e);
@@ -97625,6 +97701,8 @@ function mirrorChecks(e) {
   return out;
 }
 XT.mirror = {
+  /** Miniature of a row: the mirror itself for the row «Зеркало …» (the LED strip, the power unit, the fixing are its parts). */
+  specThumb: (e, row) => /^Зеркало/.test(row.name || ''),
   layer: 'Отделка',
   prims: e => {
     const F = mirrorFrame(e);
@@ -98749,6 +98827,8 @@ function tvChecks(e) {
   return out;
 }
 XT.tv = {
+  /** Miniature of a row: the TV for the row «Телевизор …» (the bracket and the anchors are its parts). */
+  specThumb: (e, row) => /^Телевизор/.test(row.name || ''),
   layer: 'Мебель',
   prims: e => closedSegs(tvPoly(e)),
   dist: (e, p) => (inPoly(p, tvPoly(e)) ? -0.3 : null),
@@ -103561,6 +103641,8 @@ function cwPanelForm(e) {
   ]);
 }
 XT.casework = {
+  /** Miniature of a row: the piece of furniture for the row of its name «Шкаф … №…» (the sheets, the edge, the fittings are its parts). */
+  specThumb: (e, row) => /^(Шкаф|Стеллаж|Тумба|Комод|Гардероб|Пенал|Стол|Полка)[^,]*№/.test(row.name || ''),
   layer: 'Мебель',
   prims: e => {
     const r = [];
@@ -138871,51 +138953,174 @@ const sumsText = sums =>
 
 /* ------------------------------------------------------------------ miniatures */
 
-/** Source of the miniatures: fn(row) → a data URL of a small picture (PNG / JPEG / WebP) or null. Registered by the interface (ui/spec-thumbs.js). */
+/**
+ * The source of the miniatures, registered by the interface (ui/spec-thumbs.js):
+ * `plans(rows)` → a plan for every row (or null: nothing to draw) — { key (cache key: model, view, parameters, colour), kind, … }, called inside the pass over all levels;
+ * `render(plan, size)` → a data URL of a square PNG, null (nothing can be drawn), undefined (not ready now: the model is loading);
+ * `prepare(plans)` → a promise that is kept when the geometry the plans need is loaded.
+ * @typedef {{plans:(rows:object[])=>Array<object|null>, render:(plan:object,size:number)=>(string|null|undefined), prepare:(plans:object[])=>Promise<any>}} ThumbSource
+ */
+/** @type {ThumbSource|null} */
 let thumbSource = null;
-/** Registers the source of the miniatures of the rows (a row with `asset` — a catalogue item, `lib` — a library model). */
-function specThumbProvider(fn) {
-  thumbSource = fn;
+/** Runs a function inside the pass over all levels (set by spec.js): the elements of the other levels are found by id only there. */
+let thumbLevels = fn => fn();
+/** Registers the source of the miniatures of the rows (ui/spec-thumbs.js). */
+function specThumbProvider(src) {
+  thumbSource = src && typeof src === 'object' ? src : null;
 }
+/** Sets the runner of a function over all levels of the project (specAllLevels), used while a miniature of an object of another level is drawn. */
+function specThumbLevels(fn) {
+  thumbLevels = typeof fn === 'function' ? fn : f => f();
+}
+/** Edge of a miniature in the table, pixels, and of a miniature for the printed album. */
+const THUMB_TABLE = 96,
+  THUMB_PRINT = 192;
 const THUMBS = new Map();
 /** True for a PNG / JPEG / WebP data URL (anything else from a file is not shown). */
 const thumbOk = t => typeof t === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(t);
 /** Does the row have anything to draw a miniature from. */
-const hasThumb = r => !!(r.thumb || r.asset || r.lib);
-/** The miniature of a row (cached by the model): data URL or null. Renders on the first call. */
-function specThumb(r) {
+const hasThumb = r => !!(r.thumb || r.tplan);
+/**
+ * Puts the plans of the miniatures into the rows (the field `tplan`, not enumerable: it never reaches a file). Called inside the pass over all levels.
+ * @param {object[]} rows
+ */
+function specThumbPlans(rows) {
+  if (!thumbSource) return;
+  let ps = [];
+  try {
+    ps = thumbSource.plans(rows) || [];
+  } catch (e) {
+    ps = [];
+  }
+  rows.forEach((r, i) => {
+    if (ps[i] && ps[i].key)
+      Object.defineProperty(r, 'tplan', { value: ps[i], enumerable: false, writable: true, configurable: true });
+  });
+}
+/** The cache key of a miniature of the size: the plan (model or view + parameters + colour) and the edge. */
+const specThumbKey = (r, size = THUMB_TABLE) => (r.tplan ? r.tplan.key + '@' + size : '');
+/**
+ * The miniature of a row (cached by the plan key and the size, in memory only): a data URL, null (nothing to draw), undefined (the model is still loading: ask again
+ * after `specThumbPrepare`). Renders on the first call.
+ */
+function specThumb(r, size = THUMB_TABLE) {
   if (r.thumb) return thumbOk(r.thumb) ? r.thumb : null;
-  const k = r.asset ? 'a:' + r.asset : r.lib ? 'l:' + r.lib : '';
-  if (!k || !thumbSource) return null;
+  const p = r.tplan;
+  if (!p || !thumbSource) return null;
+  const k = p.key + '@' + size;
   if (THUMBS.has(k)) return THUMBS.get(k);
   let u = null;
   try {
-    u = thumbSource(r);
+    u = thumbSource.render(p, size);
   } catch (e) {
     u = null;
   }
+  if (u === undefined) return undefined;
   u = thumbOk(u) ? u : null;
-  // a miniature that could not be drawn now (the model is still loading) is not remembered
-  if (u) THUMBS.set(k, u);
+  THUMBS.set(k, u);
   return u;
+}
+/** Forgets the drawn miniatures (the tests; a changed library). */
+function specThumbsForget() {
+  THUMBS.clear();
+}
+/** Loads the geometry the rows need for their miniatures (library models); resolves when it is done. */
+function specThumbPrepare(rows) {
+  const ps = rows.map(r => r.tplan).filter(Boolean);
+  return thumbSource && thumbSource.prepare && ps.length
+    ? Promise.resolve(thumbSource.prepare(ps)).catch(() => null)
+    : Promise.resolve();
+}
+/**
+ * Draws the miniatures of many rows for the printed album or the file: the geometry first (with the progress), then the pictures in slices that leave the page alive
+ * (the table is not frozen). The same picture is drawn once. Stops by `opt.stop()` (the button «без картинок») or after `opt.ms` milliseconds (what is drawn stays).
+ * Puts the pictures into `row.thumb`; resolves with { n (rows with a picture), total (rows with a plan), drawn (pictures made now), ms, stopped }.
+ * @param {object[]} rows rows of specRowsPriced({ thumbs: false })
+ * @param {{size?:number, ms?:number, progress?:(done:number,total:number,phase:string)=>void, stop?:()=>boolean}} [opt]
+ */
+async function specThumbsBatch(rows, opt = {}) {
+  const size = opt.size || THUMB_PRINT,
+    limit = opt.ms || 90000,
+    t0 = Date.now();
+  const list = rows.filter(r => !r.thumb && r.tplan);
+  const uniq = new Map();
+  for (const r of list) if (!uniq.has(r.tplan.key)) uniq.set(r.tplan.key, r);
+  const total = uniq.size;
+  const prog = (d, ph) => opt.progress && opt.progress(d, total, ph);
+  const over = () => (opt.stop && opt.stop()) || Date.now() - t0 > limit;
+  prog(0, 'load');
+  await Promise.race([
+    specThumbPrepare([...uniq.values()]),
+    new Promise(r => setTimeout(r, Math.max(1000, limit / 2)))
+  ]);
+  let done = 0,
+    drawn = 0,
+    stopped = false;
+  const todo = [...uniq.values()];
+  while (todo.length) {
+    if (over()) {
+      stopped = true;
+      break;
+    }
+    const t1 = Date.now();
+    thumbLevels(() => {
+      while (todo.length && Date.now() - t1 < 40) {
+        const r = todo.shift();
+        const had = THUMBS.has(specThumbKey(r, size));
+        const u = specThumb(r, size);
+        if (u && !had) drawn++;
+        done++;
+      }
+    });
+    prog(done, 'draw');
+    await new Promise(r => setTimeout(r, 0));
+  }
+  let n = 0;
+  for (const r of list) {
+    const u = THUMBS.get(specThumbKey(r, size));
+    if (u) {
+      r.thumb = u;
+      n++;
+    }
+  }
+  return { n, total, drawn, ms: Date.now() - t0, stopped };
 }
 /** Draws the miniatures of the visible rows one after another (a few per frame): nothing is rendered for rows outside the screen. */
 function fillThumbs(root) {
   const els = [...root.querySelectorAll('.spimg[data-ri]')];
   if (!els.length) return;
   const queue = [];
+  const wait = [];
   let busy = false;
   const pump = () => {
     busy = true;
     const t0 = Date.now();
-    while (queue.length && Date.now() - t0 < 24) {
-      const el = queue.shift(),
-        r = tblShown[+el.dataset.ri];
-      const u = r && specThumb(r);
-      if (u) el.innerHTML = `<img src="${esc(u)}" alt="" width="40" height="40">`;
-    }
+    thumbLevels(() => {
+      while (queue.length && Date.now() - t0 < 24) {
+        const el = queue.shift(),
+          r = tblShown[+el.dataset.ri];
+        const u = r && specThumb(r);
+        if (u) el.innerHTML = `<img src="${esc(u)}" alt="" width="40" height="40">`;
+        else if (u === undefined) wait.push(el);
+      }
+    });
     if (queue.length) setTimeout(pump, 0);
-    else busy = false;
+    else {
+      busy = false;
+      // the models of the library were not loaded: ask for them once and draw again
+      if (wait.length) {
+        const els2 = wait.splice(0);
+        specThumbPrepare(els2.map(el => tblShown[+el.dataset.ri]).filter(Boolean)).then(() => {
+          for (const el of els2) if (el.isConnected) add2(el);
+        });
+      }
+    }
+  };
+  const add2 = el => {
+    const r = tblShown[+el.dataset.ri];
+    if (r && specThumb(r) === undefined) return;
+    queue.push(el);
+    if (!busy) setTimeout(pump, 0);
   };
   const add = el => {
     queue.push(el);
@@ -145146,6 +145351,10 @@ function xBoot() {
     mkDim3,
     sheetsHTML,
     specAlbumDoc,
+    specRowsPriced,
+    specThumb,
+    specThumbsBatch,
+    specThumbsForget,
     albumSheetsDoc,
     openSpecAlbum,
     openAlbumEditor,
@@ -149575,6 +149784,8 @@ function glassPanelHtml(e) {
 
 /* ---------- element type ---------- */
 XT.glass = {
+  /** Miniature of a row: the glass enclosure for its glass rows (the connectors, the profiles, the drilling are its parts). */
+  specThumb: (e, row) => /^Стекло/.test(row.name || ''),
   layer: 'Стекло',
   prims: e => {
     const r = [];
@@ -151923,6 +152134,8 @@ const hostedOpening = {
 
 XT.door = {
   ...hostedOpening,
+  /** Miniature of a row: the door itself for the rows «Дверь …» (the leaf, the lock, the threshold are its parts). */
+  specThumb: (e, row) => /^Дверь\s/.test(row.name || ''),
   build3: e => buildDoor3(e),
   group: e => `Дверь ${fmt(e.w)}×${fmt(e.h)}`,
   panel: e => {
@@ -151984,6 +152197,8 @@ XT.door = {
 };
 
 XT.window = {
+  /** Miniature of a row: the window itself for the rows «Окно …» / «Витраж …» (the sill, the fittings, the slopes are its parts). */
+  specThumb: (e, row) => /^(Окно|Витраж|Балконная дверь)/.test(row.name || ''),
   ...hostedOpening,
   build3: e => buildWin3(e),
   group: e =>
@@ -156420,6 +156635,15 @@ function wallTie(e) {
 
 XT.wall = {
   layer: 'Стены',
+  /** Miniature of a row of a wall finish (paint, tile, plaster, wallpaper): a plate of the colour of the face. */
+  specThumb(e, row) {
+    const n = String(row.name || '');
+    if (!/^(Покраска|Плитка|Штукатурка|Обои)/.test(n)) return undefined;
+    const hex = /#([0-9a-fA-F]{6})\b/.exec(n);
+    const f = [e.fa, e.fb].find(x => x && x.col && x.k !== 'none');
+    const col = hex ? '#' + hex[1] : f && f.col;
+    return col ? { sample: { k: 'swatch', col, tile: /^Плитка/.test(n) } } : false;
+  },
   prims: e => closedSegs(wallInfo(e).poly),
   /** Inside the outline of the wall: distance 0 (outside — the generic distance to the outline). */
   dist: (e, p) => (inPoly(p, wallInfo(e).poly) ? 0 : null),
@@ -189700,6 +189924,82 @@ const LIBMODELS = [
   }
 ];
 
+// ===== blocks/catalog/model-find.js =====
+/**
+ * blocks/catalog/model-find
+ *
+ * «Row of the specification → record of the model library»: by the article (the field `art` of the row, or a token of its name such as
+ * «TECE 760020 …», «Poloplast POLO-KAL NG 02347 …», «арт. 173H9130.10») and by the exact name of the record. The indexes are built once for a
+ * version of the database (LIBMODELS); nothing is read from the geometry files. The generators of the rows in the discipline blocks are not touched.
+ */
+
+
+/** A name for matching: lower case, «ё» = «е», no quotes, one space between words. */
+function libNameNorm(s) {
+  return String(s == null ? '' : s)
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/[«»"“”„]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+/** An article for matching: lower case, no spaces; '' for an empty or «уточнить» / «—» article. */
+function libArtNorm(s) {
+  const t = String(s == null ? '' : s)
+    .toLowerCase()
+    .replace(/[\s_]/g, '');
+  return /^(уточнить|—|–|-|n\/a)?$/.test(t) ? '' : t;
+}
+let idx = null;
+/** The indexes of the database: { art: article → record, name: name → record }; a record with `def` wins among equal keys, then the first one. */
+function libFindIndex() {
+  if (idx && idx.src === LIBMODELS && idx.n === LIBMODELS.length) return idx;
+  const art = new Map(),
+    name = new Map();
+  const put = (m, k, r) => {
+    if (!k) return;
+    const o = m.get(k);
+    if (!o || (r.def && !o.def)) m.set(k, r);
+  };
+  for (const r of LIBMODELS) {
+    const a = libArtNorm(r.art);
+    if (a.length >= 4) put(art, a, r);
+    put(name, libNameNorm(r.name), r);
+  }
+  idx = { src: LIBMODELS, n: LIBMODELS.length, art, name };
+  return idx;
+}
+/** The words of a row name that can be an article: at least 4 characters with a digit («763616», «173H9130.10», «POLO-KAL»), no trailing punctuation. */
+function libArtTokens(name) {
+  const out = [];
+  for (const t of String(name || '').match(/[0-9A-Za-zА-Яа-я][0-9A-Za-zА-Яа-я.\-/]*/g) || []) {
+    const w = t.replace(/[.\-/]+$/, '');
+    if (w.length >= 4 && /\d/.test(w)) out.push(w);
+  }
+  return out;
+}
+/**
+ * The record of the model library for a row of the specification: by the article, by an article inside the name, by the exact name; null when nothing fits.
+ * @param {{art?:string, name?:string}} row
+ * @returns {object|null}
+ */
+function libModelFind(row) {
+  if (!row) return null;
+  const I = libFindIndex();
+  const a = libArtNorm(row.art);
+  if (a && I.art.has(a)) return I.art.get(a);
+  const name = String(row.name || '');
+  for (const w of libArtTokens(name)) {
+    const r = I.art.get(libArtNorm(w));
+    if (r) return r;
+  }
+  const n1 = libNameNorm(name);
+  if (I.name.has(n1)) return I.name.get(n1);
+  // the name of the specification adds the area or the place after « · »: «… · 12.5 м²»
+  const n2 = libNameNorm(name.split(' · ')[0]);
+  return n2 !== n1 && I.name.has(n2) ? I.name.get(n2) : null;
+}
+
 // ===== core/profile.js =====
 /**
  * core/profile
@@ -190028,6 +190328,10 @@ function libModelLoad(id) {
     .finally(() => libWait.delete(id));
   libWait.set(id, p);
   return p;
+}
+/** Promise of the decoded model: starts the load once (a model that is loading or loaded is not asked again); null for an unknown model or a failed load. */
+function libModelWhen(id) {
+  return libModelLoad(id);
 }
 /** The decoded model if it is ready, otherwise null (the load is started on the first call). */
 function libModel(id) {
@@ -191233,6 +191537,9 @@ function clipSpec(put, routes, section) {
 
 
 XT.dev = {
+  /** Miniature of a row: the device itself for the rows «Выключатель …» / «Розетка …» (frames and boxes are its parts); a cable outlet has no picture of its own (a placeholder box). */
+  specThumb: (e, row) =>
+    e.kind === 'eout' ? false : /^(Выключатель|Розетка)\s/.test(row.name || '') ? true : undefined,
   net: e => {
     const d = DEVK[e.kind] || {};
     return d.f === 'vterm' ? 'vt' : d.weak ? 'low' : 'el';
@@ -226112,6 +226419,19 @@ function albNormRow(r) {
 function albumSpecRows() {
   return (specRowsPriced() || []).map(albNormRow);
 }
+/**
+ * The rows of the specification for the album with the big miniatures (192 px, taken from the models: spec-table.specThumbsBatch): the pictures are made in slices
+ * with the progress and may be stopped (`opt.stop`, `opt.ms`); what was not drawn stays empty. Resolves with { rows (as albumSpecRows), info (the result of the batch) }.
+ * @param {{progress?:Function, stop?:()=>boolean, ms?:number, thumbs?:boolean}} [opt] thumbs: false — no pictures at all
+ */
+async function albumSpecRowsThumbs(opt = {}) {
+  const rows = specRowsPriced({ thumbs: false }) || [];
+  const info =
+    opt.thumbs === false
+      ? { n: 0, total: 0, drawn: 0, ms: 0, stopped: false }
+      : await specThumbsBatch(rows, { size: THUMB_PRINT, ...opt });
+  return { rows: rows.map(albNormRow), info };
+}
 /** Totals by currency: [{ cur, sum, n }] over the rows that have a price; rows without a price are not summed. */
 function albumTotals(rows) {
   const m = new Map();
@@ -226865,9 +227185,45 @@ function specAlbumDoc(rows = albumSpecRows()) {
   );
   return { html, n: r.pages.length, pages: r.pages, W: r.W, H: r.H, pag: r.pag };
 }
+/**
+ * The rows of the album with the miniatures: a small window shows the progress («картинки 12 из 118») with the button «Без картинок» and a limit of time (`opt.ms`, 90 s);
+ * the album is made with what is drawn by then. `opt.thumbs === false` — at once, no pictures.
+ */
+async function specAlbumRowsReady(opt) {
+  if (opt.thumbs === false) return (await albumSpecRowsThumbs({ thumbs: false })).rows;
+  let skip = false,
+    win = null,
+    timer = null;
+  const set = (d, t, ph) => {
+    const el = win && win.el && win.el.querySelector('#albThMsg');
+    if (el) el.textContent = ph === 'load' ? 'Загружаю модели…' : `Снимаю картинки с моделей: ${d} из ${t}`;
+    const pr = win && win.el && win.el.querySelector('#albThBar');
+    if (pr && t) pr.value = d / t;
+  };
+  // the window is shown only when the work is not instant
+  timer = setTimeout(() => {
+    win = openWindow({
+      id: 'albThDlg',
+      title: 'Альбом спецификации',
+      sub: 'Картинки для таблицы',
+      size: 'sm',
+      over: true,
+      body: '<p id="albThMsg">Снимаю картинки с моделей…</p><progress id="albThBar" max="1" value="0" style="width:100%"></progress>',
+      footer: [{ n: 'Без картинок', id: 'albThSkip', a: () => (skip = true) }]
+    });
+  }, 400);
+  try {
+    const r = await albumSpecRowsThumbs({ progress: set, stop: () => skip, ms: opt.ms });
+    return r.rows;
+  } finally {
+    clearTimeout(timer);
+    if (win) win.close();
+  }
+}
 /** Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design. */
-function openSpecAlbum() {
-  const doc = specAlbumDoc();
+async function openSpecAlbum(opt = {}) {
+  const rows = await specAlbumRowsReady(opt);
+  const doc = specAlbumDoc(rows);
   const win = openWindow({
     id: 'albSpecDlg',
     title: 'Альбом спецификации',
@@ -227341,38 +227697,402 @@ specSection('colors', {
 /**
  * ui/spec-thumbs.js
  *
- * Miniatures of the specification rows: a row of a catalogue item (`asset`) or of a library model (`lib`) gets a 96×96 picture
- * rendered from the geometry of the model (the same renderer as the catalogue cards, makeThumb). The picture is cached by the
- * view of the specification. A model that is not loaded yet gives nothing now and is drawn on the next redraw.
+ * Miniatures of the specification rows, rendered from models (owner 2026-12-05: «миниатюры снимаются с моделей»). The source of a row is chosen in order:
+ *  1. a model of the library or an item of the catalogue: the row knows it (`lib`, `asset`) or it is found by the article / the exact name
+ *     (blocks/catalog/model-find: «TECE 760020 …», «Poloplast POLO-KAL NG 02347 …»), the geometry of the .kmb file;
+ *  2. the object of the project itself: a row that is the whole object (a fixture, a radiator, a socket, a door, a window, a unit) shows its `build3`
+ *     alone in a scene without the surroundings; a row of a part of the object (a mixer of a sink, a frame of a socket) does not;
+ *  3. a sample of a running material: a piece of a pipe / cable / corrugated tube / duct of its diameter and colour, a bend, a profile section, a sheet,
+ *     a plate of a finish with its colour. A row without a reasonable sample has no miniature (nothing is drawn instead).
+ * One shared WebGL context renders all of them (ui/catalog.js: thumbShoot); the pictures are cached by the key (model or view + parameters + colour) in memory.
+ * A type can decide for itself: `XT.<type>.specThumb(e, row, ctx)` → true (the object itself), false / null (nothing), { lib: id } or { sample: {…} }.
  */
 
 
 
 
 
-/** Edge of a miniature, pixels. */
-const SIZE = 96;
 
-/** A picture of a library model by its id: null while the geometry is not loaded. */
-function libThumb(id) {
+
+
+/* ------------------------------------------------------------------ plans */
+
+/** A name for comparison: lower case, «ё» = «е», one space. */
+const stNorm = s =>
+  String(s == null ? '' : s)
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/\s+/g, ' ')
+    .trim();
+/** Small string stHash (the cache key of an object: the same parameters give the same picture). */
+function stHash(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+/** Fields of an element that only place it (the picture does not depend on them). */
+const ST_PLACE = new Set([
+  'id',
+  'p',
+  'pts',
+  'a',
+  'b',
+  'rot',
+  'host',
+  'layer',
+  'group',
+  'rt',
+  'fid',
+  't',
+  's',
+  's0',
+  's1',
+  'x',
+  'y',
+  'from',
+  'to',
+  '_ha',
+  '_hb',
+  '_hp',
+  '__lv',
+  'ht',
+  'hs'
+]);
+/** The cache key of the picture of an element: its type and everything but the place. */
+function thumbObjKey(e) {
+  return 'o:' + e.type + ':' + stHash(JSON.stringify(e, (k, v) => (ST_PLACE.has(k) ? undefined : v)));
+}
+/** The name of an element as its type gives it (the line «Выбрано»), '' when the type has none. */
+function stNameOf(e) {
+  const X = XT[e.type];
+  try {
+    return (X && X.name ? X.name(e) : TN[e.type]) || '';
+  } catch (_) {
+    return '';
+  }
+}
+/** The row names the element itself: the name starts with the name of the element (or the other way round, up to « · »). */
+function stNameMatch(e, row) {
+  const a = stNorm(stNameOf(e)),
+    b = stNorm(String(row.name || '').split(' · ')[0]);
+  return !!a && !!b && (b.startsWith(a) || a.startsWith(b));
+}
+/**
+ * The default rules for the types that have no `specThumb` of their own (or whose hook has no opinion): how the row proves it is the whole object —
+ * 'primary' the first row of the element in the table, 'name' the name of the row is the name of the element (lights, panels). The types with a hook decide themselves.
+ */
+const ST_WHOLE = {
+  dev: 'name',
+  tmod: 'primary'
+};
+/** Sections that only repeat objects (colours and coatings): no object picture. */
+const ST_NOT_OBJ_SEC = /^Цвета и покрытия/;
+/** Fields of a number from a name: «Ø250», «DN110», «Ø16×2»; null when none. */
+function stDia(name) {
+  const m = /(?:Ø|ø|DN|Ду)\s*(\d+(?:[.,]\d+)?)/.exec(name || '');
+  return m ? parseFloat(m[1].replace(',', '.')) : null;
+}
+/** The sample of a running material for a row (a pipe, a cable, a corrugated tube, a duct, a bend, a profile, a sheet, a plate of a finish), or null. */
+function stSample(e, row) {
+  const n = String(row.name || '');
+  const t = e && e.type;
+  if (/^Кабель /.test(n) && t === 'wire') {
+    const od =
+      e.rt && e.rt.od
+        ? e.rt.od
+        : /×\s*([\d,]+)/.test(n)
+          ? 7 + 1.2 * parseFloat(/×\s*([\d,]+)/.exec(n)[1].replace(',', '.'))
+          : 9;
+    return { k: 'cable', d: Math.round(od * 10) / 10, col: '#dedbd2' };
+  }
+  if (/^Труба гофрированная/.test(n)) {
+    const d = stDia(n);
+    return d ? { k: 'corr', d, col: '#8d939b' } : null;
+  }
+  if (/^Воздуховод гибкий/.test(n)) {
+    const d = stDia(n);
+    return d ? { k: 'flex', d, col: '#b9bec4' } : null;
+  }
+  if (/^Воздуховод спирально-навивной/.test(n)) {
+    const d = stDia(n);
+    return d ? { k: 'duct', d, col: '#b4bac0' } : null;
+  }
+  if (/^Воздуховод /.test(n) && t === 'duct') {
+    if (e.shape === 'rect') return { k: 'rduct', w: e.w || 300, h: e.hh || 200, col: '#b4bac0' };
+    const d = e.d || stDia(n);
+    return d ? { k: 'duct', d, col: '#b4bac0' } : null;
+  }
+  if (/^Труба (PE|PP|ПП|PPR|ППР)|^Труба ПП|^Обрезка из трубы/.test(n) && t === 'pipe') {
+    const d = e.sys && /^(k|sew|dr|bt)/i.test(e.sys) ? stDia(n) || e.d : e.d || stDia(n);
+    if (!d) return null;
+    const sew = /канализац|ПП DN|Обрезка/.test(n);
+    return { k: 'pipe', d, col: sew ? '#9ea3a8' : stPipeColor(e) };
+  }
+  if (/^Отвод ПП/.test(n)) {
+    const d = stDia(n),
+      a = /(\d+(?:[.,]\d+)?)\s*°/.exec(n);
+    return d ? { k: 'elbow', d, a: a ? parseFloat(a[1].replace(',', '.')) : 90, col: '#9ea3a8' } : null;
+  }
+  if (/^Отвод \d+°/.test(n)) {
+    const d = stDia(n),
+      a = /(\d+)°/.exec(n);
+    return d ? { k: 'elbow', d, a: a ? +a[1] : 90, col: '#b4bac0' } : null;
+  }
+  const pf = /^Профиль (П[СНП])\s*(\d+)\/(\d+)/.exec(n);
+  if (pf) return { k: 'prof', w: +pf[2], h: +pf[3], u: pf[1] === 'ПН', col: '#c3c8cd' };
+  if (/^(КНАУФ-лист|Лист ГКЛ|Лист ГКЛВ)/.test(n)) return { k: 'sheet', col: /ГКЛВ/.test(n) ? '#a9c3a3' : '#cdcfcb' };
+  return null;
+}
+/** Colour of a pipe by its system. */
+function stPipeColor(e) {
+  const s = String(e.sys || '');
+  if (/gvs|hot|Т3|t3/i.test(s)) return '#d4574f';
+  if (/hvs|cold|В1|b1/i.test(s)) return '#3f86c9';
+  return '#c9ccd0';
+}
+/** The plan of one row (see ui/spec-thumbs.js, head): { key, kind: 'asset' | 'lib' | 'obj' | 'sample', … } or null. `first` — the first row of every element. */
+function stPlan(row, i, first, byIdFn) {
+  if (row.asset) {
+    const a = ASSETS.get(row.asset);
+    return a && a.meshes && a.bbox ? { key: 'a:' + row.asset, kind: 'asset', id: row.asset } : null;
+  }
+  if (row.lib) return libModelInfo(row.lib) ? { key: 'l:' + row.lib, kind: 'lib', id: row.lib } : null;
+  const m = libModelFind(row);
+  if (m) return { key: 'l:' + m.id, kind: 'lib', id: m.id };
+  const ids = Array.isArray(row.ids) ? row.ids : [];
+  if (!ids.length || ST_NOT_OBJ_SEC.test(row.sec || '')) return null;
+  const es = ids.map(byIdFn).filter(Boolean);
+  if (!es.length) return null;
+  const e = es[0];
+  // a type decides for itself
+  const X = XT[e.type];
+  if (X && X.specThumb) {
+    let r;
+    try {
+      r = X.specThumb(e, row, { first: i, primary: ids.every(id => first.get(id) === i) });
+    } catch (_) {
+      r = false;
+    }
+    if (r === true) return { key: thumbObjKey(e), kind: 'obj', id: e.id };
+    if (r && r.lib && libModelInfo(r.lib)) return { key: 'l:' + r.lib, kind: 'lib', id: r.lib };
+    if (r && r.sample) return { key: 's:' + JSON.stringify(r.sample), kind: 'sample', s: r.sample };
+    if (r === false || r === null || (r && (r.lib || r.sample))) return null;
+    // undefined: the default rules below
+  }
+  // running material and finishes: one kind of element in the row
+  const sm = stSample(e, row);
+  if (sm) return { key: 's:' + JSON.stringify(sm), kind: 'sample', s: sm };
+  // the whole object
+  const mode = ST_WHOLE[e.type];
+  if (!mode) return null;
+  const prim = ids.every(id => first.get(id) === i);
+  const ok = mode === 'primary' ? prim && es.length === ids.length : es.some(x => stNameMatch(x, row));
+  if (!ok) return null;
+  const pick = mode === 'name' ? es.find(x => stNameMatch(x, row)) : e;
+  return { key: thumbObjKey(pick), kind: 'obj', id: pick.id };
+}
+
+/* ------------------------------------------------------------------ renders */
+
+/** The meshes of a sample of a running material (along X, Z up), with the box: { meshes, bbox, tris } or null. */
+function sampleModel(s) {
+  const mb = MB();
+  const col = s.col || '#c9ccd0';
+  let b = null;
+  if (s.k === 'pipe' || s.k === 'cable' || s.k === 'duct' || s.k === 'corr' || s.k === 'flex') {
+    const d = Math.max(2, s.d || 16),
+      r = d / 2;
+    const L = s.k === 'cable' ? Math.max(d * 9, 70) : Math.max(d * 4, 90);
+    mb.smooth(true);
+    if (s.k === 'corr' || s.k === 'flex') {
+      mb.ribbed(true);
+      const st = s.k === 'flex' ? d * 0.16 : d * 0.22,
+        n = Math.floor(L / st);
+      for (let i = 0; i < n; i++) {
+        mb.sweep(
+          [
+            [i * st, 0, 0],
+            [(i + 0.55) * st, 0, 0]
+          ],
+          r,
+          col,
+          20,
+          1,
+          true
+        );
+        mb.sweep(
+          [
+            [(i + 0.55) * st, 0, 0],
+            [(i + 1) * st, 0, 0]
+          ],
+          r * 0.86,
+          col,
+          20,
+          1,
+          true
+        );
+      }
+    } else
+      mb.sweep(
+        [
+          [0, 0, 0],
+          [L, 0, 0]
+        ],
+        r,
+        col,
+        24,
+        1,
+        true
+      );
+    if (s.k === 'duct') {
+      // the seams of a spiral duct: two rings
+      for (const x of [L * 0.33, L * 0.66])
+        mb.sweep(
+          [
+            [x, 0, 0],
+            [x + d * 0.04, 0, 0]
+          ],
+          r * 1.03,
+          '#8f959b',
+          24,
+          1,
+          true
+        );
+    }
+    b = { min: [0, -r, -r], max: [L, r, r] };
+  } else if (s.k === 'rduct') {
+    const w = s.w || 300,
+      h = s.h || 200,
+      L = Math.max(w, h) * 2;
+    mb.box(0, -w / 2, -h / 2, L, w / 2, h / 2, col);
+    b = { min: [0, -w / 2, -h / 2], max: [L, w / 2, h / 2] };
+  } else if (s.k === 'elbow') {
+    const d = Math.max(2, s.d || 50),
+      r = d / 2,
+      R = d * 1.6,
+      a = ((s.a || 90) * Math.PI) / 180,
+      n = 14;
+    const pts = [[-d * 1.2, 0, 0]];
+    for (let i = 0; i <= n; i++) pts.push([R * Math.sin((a * i) / n), R * (1 - Math.cos((a * i) / n)), 0]);
+    const end = pts[pts.length - 1];
+    pts.push([end[0] + d * 1.2 * Math.cos(a), end[1] + d * 1.2 * Math.sin(a), 0]);
+    mb.smooth(true);
+    mb.sweep(pts, r, col, 20, 1, true);
+    const xs = pts.map(p => p[0]),
+      ys = pts.map(p => p[1]);
+    b = { min: [Math.min(...xs), Math.min(...ys) - r, -r], max: [Math.max(...xs), Math.max(...ys) + r, r] };
+  } else if (s.k === 'prof') {
+    const w = s.w || 50,
+      h = s.h || 50,
+      t = Math.max(0.6, w / 40),
+      L = w * 3.2,
+      lip = Math.min(10, h / 4);
+    // the section lies in the plane Y–Z: the web along Z, the flanges along Y
+    mb.box(0, 0, 0, L, t, w, col);
+    mb.box(0, 0, 0, L, h, t, col);
+    mb.box(0, 0, w - t, L, h, w, col);
+    if (!s.u) {
+      mb.box(0, h - t, t, L, h, t + lip, col);
+      mb.box(0, h - t, w - t - lip, L, h, w - t, col);
+    }
+    b = { min: [0, 0, 0], max: [L, h, w] };
+  } else if (s.k === 'sheet') {
+    const w = 1200,
+      l = 1500,
+      t = 70;
+    mb.box(0, 0, 0, l, w, t, col);
+    mb.box(0, 0, t - 8, l, w, t, '#e8e6df');
+    b = { min: [0, 0, 0], max: [l, w, t] };
+  } else if (s.k === 'swatch') {
+    const w = 600,
+      t = 60;
+    if (s.tile) {
+      const g = 14,
+        c = (w - g) / 2;
+      mb.box(0, 0, 0, w, w, t * 0.45, '#9a9a96');
+      for (let i = 0; i < 2; i++)
+        for (let j = 0; j < 2; j++) mb.box(i * (c + g), j * (c + g), 0, i * (c + g) + c, j * (c + g) + c, t, col);
+    } else mb.box(0, 0, 0, w, w, t, col);
+    b = { min: [0, 0, 0], max: [w, w, t] };
+  }
+  const meshes = mb.meshes();
+  return b && meshes.length ? { meshes, bbox: b, tris: 0 } : null;
+}
+/** A picture of a model of the library by its id: null when it cannot be drawn, undefined while the geometry is not loaded. */
+function stLibThumb(id, size) {
   if (!libModelInfo(id)) return null;
   const m = libModel(id);
-  if (!m || !m.bbox) return null;
+  if (!m) return undefined;
+  if (!m.bbox) return null;
   const mb = MB();
   libModelPut(mb, m, Object.keys(m.parts), (x, y, z) => [x, y, z]);
   const b = m.bbox;
   return makeThumb(
     { meshes: mb.meshes(), bbox: { min: [b[0], b[1], b[2]], max: [b[3], b[4], b[5]] }, tris: m.tris || 0 },
-    SIZE
+    size
   );
 }
-
-specThumbProvider(r => {
-  if (r.asset) {
-    const a = ASSETS.get(r.asset);
-    return a && a.meshes && a.bbox ? makeThumb(a, SIZE) : null;
+/** A picture of an element of the project alone: its build3 in a scene without the surroundings (the elements of other levels are found by the pass over all levels). */
+function stObjThumb(id, size) {
+  const e = byId(id);
+  const X = e && XT[e.type];
+  if (!X || !X.build3) return null;
+  let g = null;
+  try {
+    g = build3(e);
+  } catch (_) {
+    g = null;
   }
-  return r.lib ? libThumb(r.lib) : null;
+  if (!g) return null;
+  // an element on a wall is turned so that the wall runs along X: the picture shows it from the room, not edge-on
+  const h = e.host != null ? byId(e.host) : null;
+  const ang = h && h.a && h.b ? Math.atan2(h.b.y - h.a.y, h.b.x - h.a.x) : 0;
+  const w = new THREE.Group();
+  w.add(g);
+  w.rotation.z = -ang;
+  try {
+    return makeThumbObj(w, size);
+  } finally {
+    disposeObj(g);
+  }
+}
+
+specThumbProvider({
+  plans(rows) {
+    const first = new Map();
+    rows.forEach((r, i) => {
+      for (const id of r.ids || []) if (!first.has(id)) first.set(id, i);
+    });
+    return rows.map((r, i) => {
+      try {
+        return stPlan(r, i, first, byId);
+      } catch (_) {
+        return null;
+      }
+    });
+  },
+  render(p, size) {
+    switch (p.kind) {
+      case 'asset': {
+        const a = ASSETS.get(p.id);
+        return a && a.meshes && a.bbox ? makeThumb(a, size) : null;
+      }
+      case 'lib':
+        return stLibThumb(p.id, size);
+      case 'obj':
+        return stObjThumb(p.id, size);
+      case 'sample': {
+        const m = sampleModel(p.s);
+        return m ? makeThumb(m, size) : null;
+      }
+      default:
+        return null;
+    }
+  },
+  prepare(ps) {
+    const ids = [...new Set(ps.filter(p => p.kind === 'lib').map(p => p.id))];
+    return Promise.all(ids.map(libModelWhen));
+  }
 });
 
 })();

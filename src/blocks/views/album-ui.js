@@ -27,6 +27,7 @@ import {
   albumSet,
   albumSheets,
   albumSpecRows,
+  albumSpecRowsThumbs,
   albumToc
 } from './album-model.js';
 import {
@@ -365,9 +366,45 @@ export function specAlbumDoc(rows = albumSpecRows()) {
   );
   return { html, n: r.pages.length, pages: r.pages, W: r.W, H: r.H, pag: r.pag };
 }
+/**
+ * The rows of the album with the miniatures: a small window shows the progress («картинки 12 из 118») with the button «Без картинок» and a limit of time (`opt.ms`, 90 s);
+ * the album is made with what is drawn by then. `opt.thumbs === false` — at once, no pictures.
+ */
+async function specAlbumRowsReady(opt) {
+  if (opt.thumbs === false) return (await albumSpecRowsThumbs({ thumbs: false })).rows;
+  let skip = false,
+    win = null,
+    timer = null;
+  const set = (d, t, ph) => {
+    const el = win && win.el && win.el.querySelector('#albThMsg');
+    if (el) el.textContent = ph === 'load' ? 'Загружаю модели…' : `Снимаю картинки с моделей: ${d} из ${t}`;
+    const pr = win && win.el && win.el.querySelector('#albThBar');
+    if (pr && t) pr.value = d / t;
+  };
+  // the window is shown only when the work is not instant
+  timer = setTimeout(() => {
+    win = openWindow({
+      id: 'albThDlg',
+      title: 'Альбом спецификации',
+      sub: 'Картинки для таблицы',
+      size: 'sm',
+      over: true,
+      body: '<p id="albThMsg">Снимаю картинки с моделей…</p><progress id="albThBar" max="1" value="0" style="width:100%"></progress>',
+      footer: [{ n: 'Без картинок', id: 'albThSkip', a: () => (skip = true) }]
+    });
+  }, 400);
+  try {
+    const r = await albumSpecRowsThumbs({ progress: set, stop: () => skip, ms: opt.ms });
+    return r.rows;
+  } finally {
+    clearTimeout(timer);
+    if (win) win.close();
+  }
+}
 /** Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design. */
-export function openSpecAlbum() {
-  const doc = specAlbumDoc();
+export async function openSpecAlbum(opt = {}) {
+  const rows = await specAlbumRowsReady(opt);
+  const doc = specAlbumDoc(rows);
   const win = openWindow({
     id: 'albSpecDlg',
     title: 'Альбом спецификации',
