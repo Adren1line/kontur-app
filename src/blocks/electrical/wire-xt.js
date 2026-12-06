@@ -134,6 +134,12 @@ function wireSet(e, k, raw) {
     delete e.zu;
     return true;
   }
+  if (k === 'wc') {
+    // the colour of the route itself: '' — as the group (the generic setter reads numbers only and dropped the colour)
+    if (/^#[0-9a-f]{6}$/i.test(String(raw || ''))) e.wc = String(raw).toLowerCase();
+    else delete e.wc;
+    return true;
+  }
   if (k !== 'z') return false;
   const v = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
   if (!isFinite(v)) return true;

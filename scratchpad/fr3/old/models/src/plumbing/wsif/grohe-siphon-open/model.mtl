@@ -1,0 +1,11 @@
+newmtl body
+Kd 0.7059 0.7176 0.7294
+d 1
+
+newmtl top
+Kd 0.7059 0.7176 0.7294
+d 1
+
+newmtl arm
+Kd 0.7059 0.7176 0.7294
+d 1

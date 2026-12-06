@@ -1,0 +1,37 @@
+{
+  "name": "agent",
+  "title": "ИИ-агент",
+  "layer": 4,
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit",
+    "checks",
+    "spec",
+    "building",
+    "drafting",
+    "finishes",
+    "furniture",
+    "electrical",
+    "plumbing",
+    "heating",
+    "hvac"
+  ],
+  "files": [
+    "src/agent/flow.js",
+    "src/agent/model.js",
+    "src/agent/ops.js",
+    "src/agent/panel.js",
+    "src/agent/summary.js"
+  ],
+  "owns": {
+    "types": [],
+    "doc": [
+      "x.agRuns"
+    ]
+  },
+  "emits": [],
+  "listens": [],
+  "notes": ""
+}

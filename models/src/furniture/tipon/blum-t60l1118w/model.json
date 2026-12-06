@@ -1,0 +1,37 @@
+{
+  "id": "blum-t60l1118w",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON BLUMOTION",
+  "art": "T60L1118W",
+  "name": "Вал синхронизации TIP-ON BLUMOTION T60L1118W (1118 мм)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum T60L1118W синхронизации TIP-ON BLUMOTION T60L1118W",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1118,
+      6,
+      6
+    ],
+    "kind": "tipon-sync-rod",
+    "form": "sync-rod",
+    "src": "https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "длина 1118 мм по модели; назначение — по форме (квадратный вал 6 × 6), в выписке артикула нет"
+}

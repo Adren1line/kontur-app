@@ -1,0 +1,44 @@
+{
+  "id": "blum-973a0600",
+  "section": "furniture",
+  "type": "damper",
+  "brand": "Blum",
+  "series": "BLUMOTION для дверей",
+  "art": "973A0600",
+  "name": "BLUMOTION 973A на плечо петли (0600)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum 973A0600 973A на плечо петли (0600)",
+      "col": "#c7ccd1"
+    },
+    "<auto>2": {
+      "tag": "Blum 973A0600 973A на плечо петли (0600)",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      29,
+      79.6,
+      18.3
+    ],
+    "kind": "damper",
+    "form": "arm",
+    "place": "arm",
+    "src": "https://publications.blum.com/2024/catalogue/ru/180/ (BLUMOTION 973A на плечо петли: 973A0500.01 / 0600 / 0700, цинк 973A6000 для петли 170°)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "hinge",
+    "tipY": -49.6,
+    "mount": "в системе координат петли CLIP (X = 0 плоскость боковины, Y = 0 середина планки, Z вверх): модель выгружена в той же системе, что и петля (плечо Z ±8,6, демпфер Z ±9,1) и надевается на плечо без сдвига"
+  },
+  "ports": []
+}

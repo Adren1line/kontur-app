@@ -1,0 +1,53 @@
+{
+  "id": "tece-8740430",
+  "section": "heating",
+  "type": "radconn",
+  "brand": "TECE",
+  "series": "Подключение радиаторов",
+  "art": "8740430",
+  "name": "Термостат с резьбой M30×1,5 белый",
+  "default": false,
+  "source": "official TECE model (SketchUp via ImageToStl), inches, Z up; ports measured on the geometry (tools/gen-tece-radconn.js)",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 8740430"
+    },
+    "mat1": {
+      "tag": "TECE 8740430"
+    },
+    "mat2": {
+      "tag": "TECE 8740430"
+    },
+    "mat3": {
+      "tag": "TECE 8740430"
+    },
+    "mat4": {
+      "tag": "TECE 8740430"
+    }
+  },
+  "parts": [],
+  "ports": [
+    {
+      "id": "seat",
+      "s": "",
+      "d": 30,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "M30×1,5"
+    }
+  ]
+}

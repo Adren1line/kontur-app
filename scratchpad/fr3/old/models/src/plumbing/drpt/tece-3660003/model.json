@@ -1,0 +1,45 @@
+{
+  "id": "tece-3660003",
+  "section": "plumbing",
+  "type": "drpt",
+  "brand": "TECE",
+  "series": "TECEdrainpoint S",
+  "art": "3660003",
+  "name": "Базовая решётка TECEdrainpoint S 150×150 с монтажным элементом, пластик",
+  "default": true,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    100.5
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 3660003: Базовая решётка TECEdrainpoint S 150×150 с монтажным элементом, пластик"
+    },
+    "mat1": {
+      "tag": "TECE 3660003: Базовая решётка TECEdrainpoint S 150×150 с монтажным элементом, пластик"
+    },
+    "mat2": {
+      "tag": "TECE 3660003: Базовая решётка TECEdrainpoint S 150×150 с монтажным элементом, пластик"
+    },
+    "mat3": {
+      "tag": "TECE 3660003: Базовая решётка TECEdrainpoint S 150×150 с монтажным элементом, пластик"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "pt",
+    "size": 150,
+    "cover": "grate",
+    "seat": -100.5,
+    "w": 146.8
+  },
+  "ports": []
+}

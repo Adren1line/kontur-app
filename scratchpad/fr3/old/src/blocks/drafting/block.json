@@ -1,0 +1,63 @@
+{
+  "name": "drafting",
+  "title": "Черчение",
+  "layer": "3a",
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit",
+    "commands",
+    "view2d"
+  ],
+  "files": [
+    "src/blocks/drafting/annot-xt.js",
+    "src/blocks/drafting/annotations.js",
+    "src/blocks/drafting/arcs.js",
+    "src/blocks/drafting/dim-commands.js",
+    "src/blocks/drafting/draw-commands.js",
+    "src/blocks/drafting/dynamic-input.js",
+    "src/blocks/drafting/entities.js",
+    "src/blocks/drafting/inquiry-commands.js",
+    "src/blocks/drafting/modify-commands.js",
+    "src/blocks/drafting/modify.js",
+    "src/blocks/drafting/path-objects.js",
+    "src/blocks/drafting/phases.js",
+    "src/blocks/drafting/polyline.js",
+    "src/blocks/drafting/prims-xt.js",
+    "src/blocks/drafting/stages.js",
+    "src/blocks/drafting/text-styles.js",
+    "src/blocks/drafting/text.js",
+    "src/blocks/drafting/vertex-edit.js"
+  ],
+  "owns": {
+    "types": [
+      "line",
+      "pline",
+      "circle",
+      "arc",
+      "ellipse",
+      "spline",
+      "xline",
+      "point",
+      "hatch",
+      "dim",
+      "adim",
+      "rdim",
+      "text",
+      "note",
+      "sect",
+      "node"
+    ],
+    "doc": [
+      "x.phaseMode",
+      "x.planZ",
+      "x.dimStyle",
+      "x.fv",
+      "x.textStyle"
+    ]
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "Типы sect и node зарегистрированы в drafting/annotations.js: по решению аудита (п. 4) остаются в drafting, views их читает. Типы line, pline, circle, arc зарегистрированы в XT (prims-xt.js), dim, text — в annot-xt.js."
+}

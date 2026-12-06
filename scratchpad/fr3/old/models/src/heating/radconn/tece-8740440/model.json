@@ -1,0 +1,63 @@
+{
+  "id": "tece-8740440",
+  "section": "heating",
+  "type": "radconn",
+  "brand": "TECE",
+  "series": "Подключение радиаторов",
+  "art": "8740440",
+  "name": "Ниппель редукционный 1/2″x3/4″ EK",
+  "default": false,
+  "source": "official TECE model (SketchUp via ImageToStl), inches, Z up; ports measured on the geometry (tools/gen-tece-radconn.js)",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 8740440"
+    },
+    "mat1": {
+      "tag": "TECE 8740440"
+    },
+    "mat2": {
+      "tag": "TECE 8740440"
+    }
+  },
+  "parts": [],
+  "ports": [
+    {
+      "id": "r",
+      "s": "",
+      "d": 15,
+      "p": [
+        0,
+        0,
+        22.7
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "НР ½″"
+    },
+    {
+      "id": "eu",
+      "s": "",
+      "d": 20,
+      "p": [
+        0,
+        0,
+        10
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "НР ¾″ EK"
+    }
+  ]
+}

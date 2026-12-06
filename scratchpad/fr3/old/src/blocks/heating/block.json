@@ -1,0 +1,36 @@
+{
+  "name": "heating",
+  "title": "Отопление",
+  "layer": "3b",
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit",
+    "commands",
+    "view2d",
+    "view3d",
+    "routing",
+    "building",
+    "catalog",
+    "spec"
+  ],
+  "files": [
+    "src/blocks/heating/conv-model.js",
+    "src/blocks/heating/heating.js",
+    "src/blocks/heating/rad-hookup.js",
+    "src/blocks/heating/ved-heating.js"
+  ],
+  "owns": {
+    "types": [
+      "rad",
+      "ufh"
+    ],
+    "doc": [
+      "x.heat"
+    ]
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "catalog: модели арматуры подключения радиатора (libModel, libModelInfo, libModelPut) — слой 2, ниже 3b (R12)."
+}

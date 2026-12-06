@@ -504,7 +504,7 @@ function initPointerRest() {
       }
     } else if (a === 'copyc') clipCopy(false);
     else if (a === 'cut') clipCopy(true);
-    else if (a === 'paste') clipPaste(at);
+    else if (a === 'paste') clipPaste(at, true);
     else if (a === 'dup') dupSel();
     else if (['move', 'copy', 'rotate', 'array', 'matchprop'].includes(a)) startCmd(a);
     else if (a === 'similar') selectSimilar();

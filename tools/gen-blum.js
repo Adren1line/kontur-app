@@ -1,4 +1,5 @@
-// Blum furniture hardware library: models/src/furniture/<type>/blum-<art>/ (types: hinge, plate, cap, runner, drawer, damper, hanger).
+// Blum furniture hardware library: models/src/furniture/<type>/blum-<art>/ (types: hinge, plate, cap, runner, drawer, damper, hanger,
+// tipon (TIP-ON for doors, TIP-ON BLUMOTION sets), servo (SERVO-DRIVE: drive, power supply, profiles, holders, cables)).
 // The article is the file name of the owner's catalogue («Blum OBJ»); everything else is measured on the geometry of the model
 // (axes of the file are kept, mm). Nothing is guessed: what is not known from the name, the geometry or a cited source stays
 // «уточнить» / absent (note). Facts from outside the files carry their source in `src`.
@@ -138,9 +139,96 @@ function classifyAdd(base) {
   if (/^171A5/.test(base)) return { type: 'plate', series: 'Угловые подкладки' };
   if (/^7[0-9]B\d|^79B\d/.test(base)) return { type: 'hinge', series: 'CLIP top BLUMOTION' };
   if (/^70\.\d/.test(base) || /^90M2/.test(base)) return { type: 'cap', series: 'CLIP' };
-  if (/^956A1/.test(base)) return { skip: 'TIP-ON (толкатель / адаптерная пластина): в программе нет типа изделия TIP-ON, 3D не рисуется — в спецификации только строка' };
+  // fm3 (2026-12-07): BLUMOTION for doors, TIP-ON for doors, TIP-ON BLUMOTION for drawers, SERVO-DRIVE (docs/MODELS.md, card «Фурнитура Blum»)
+  if (/^956[.A]1[25]01$/.test(base)) return { type: 'plate', series: 'Адаптеры TIP-ON' };
+  if (/^956A1\d{3}$/.test(base)) return { type: 'tipon', series: 'TIP-ON для дверей' };
+  if (/^97[013]\.?[A0-9]/.test(base) && !/^971A9700/.test(base)) return { type: 'damper', series: 'BLUMOTION для дверей' };
+  if (/^971A9700/.test(base)) return { type: 'damper', series: 'BLUMOTION' };
+  if (/^(T60|TIP-ON\+BM\+|W_R\+T60)/.test(base)) return { type: 'tipon', series: 'TIP-ON BLUMOTION' };
+  if (/^(Z10|SD\+Z10|993\.0531|cad\d+_)/.test(base)) return { type: 'servo', series: 'SERVO-DRIVE' };
   if (/^70T7553/.test(base)) return { skip: 'скоба-фиксатор неопознанного назначения (артикул 70T7553 в выписке каталога не найден); размеры и форма не соответствуют заглушкам' };
   return null;
+}
+/** Folder id of a file of the later packs: «TIP-ON+BM+T60L7140» → «t60l7140», «W_R+T60L7570.B» → «wr-t60l7570-b», «SD+Z10K0009» → «z10k0009». */
+function idOf(base) {
+  if (/^cad\d+_/.test(base)) return /^cad(\d+)_/.exec(base)[1];
+  return slug(base.replace(/^TIP-ON\+BM\+/, '').replace(/^SD\+/, '').replace(/^W_R\+/, 'wr-'));
+}
+/** The TIP-ON BLUMOTION sets and pairs are exported turned about the Y axis (the plate of the unit is slanted ≈ 30°): their frame is baked at import. */
+const TIPBM_ROT = /^(TIP-ON\+BM\+|W_R\+)/;
+/**
+ * Frame of a TIP-ON BLUMOTION set: the unit is a flat plate with a runner along Y. Axes: X' = the dominant normal of the faces (area weighted,
+ * sign: the bulk of the vertices lies at −X'), Z' = the dominant normal ⟂ X' (up, the sign keeps Z ≈ +Z of the file), Y' = Z' × X'; then the
+ * model is moved so that max X' = 0 (the plate rests on the side panel, the interior is −X'), min Y' = 0 (the front end), min Z' = 0.
+ * The matrix and the shift go to `meta.bake` (tools/gen-blum.js writes them there from the file, not from a table).
+ * @param {string} txt OBJ text
+ * @returns {string} OBJ text with the vertices turned and moved (the `# bake` comment line carries the matrix)
+ */
+function bakeFrame(txt) {
+  const L = txt.split('\n'),
+    V = [],
+    vi = [];
+  L.forEach((l, i) => {
+    if (l.startsWith('v ')) (V.push(l.split(/\s+/).slice(1, 4).map(Number)), vi.push(i));
+  });
+  const o = { V, F: [] };
+  let m = '';
+  for (const l of L) {
+    if (l.startsWith('usemtl')) m = l.split(/\s+/)[1];
+    else if (l.startsWith('f ')) o.F.push({ m, ix: l.split(/\s+/).slice(1).map(s => parseInt(s, 10) - 1) });
+  }
+  const nrm = [];
+  for (const f of o.F)
+    for (let k = 1; k + 1 < f.ix.length; k++) {
+      const a = V[f.ix[0]], b = V[f.ix[k]], c = V[f.ix[k + 1]];
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      const A = Math.hypot(...n);
+      if (A > 1e-9) nrm.push({ n: n.map(x => x / A), A: A / 2 });
+    }
+  const dom = pick => {
+    const bins = new Map();
+    for (const q of nrm) {
+      if (!pick(q.n)) continue;
+      let n = q.n;
+      if (n[0] < 0 || (n[0] === 0 && n[1] < 0)) n = n.map(x => -x);
+      const key = n.map(x => Math.round(x * 25)).join();
+      const b = bins.get(key) || { s: [0, 0, 0], A: 0 };
+      for (let k = 0; k < 3; k++) b.s[k] += n[k] * q.A;
+      b.A += q.A;
+      bins.set(key, b);
+    }
+    const best = [...bins.values()].sort((a, b) => b.A - a.A)[0];
+    const l = Math.hypot(...best.s);
+    return best.s.map(x => x / l);
+  };
+  const a = dom(() => true);
+  let c = dom(n => Math.abs(n[0] * a[0] + n[1] * a[1] + n[2] * a[2]) < 0.2);
+  const d = c[0] * a[0] + c[1] * a[1] + c[2] * a[2];
+  c = c.map((x, k) => x - d * a[k]);
+  const lc = Math.hypot(...c);
+  c = c.map(x => x / lc);
+  let b = [c[1] * a[2] - c[2] * a[1], c[2] * a[0] - c[0] * a[2], c[0] * a[1] - c[1] * a[0]];
+  let ax = a, az = c;
+  if (b[1] < 0) ((ax = ax.map(x => -x)), (b = b.map(x => -x)));
+  if (az[2] < 0) ((az = az.map(x => -x)), (b = b.map(x => -x)));
+  // mass side: the bulk of the vertices lies at −X'
+  const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  const mean = V.reduce((s, v) => s + dot(v, ax), 0) / V.length;
+  const mx = Math.max(...V.map(v => dot(v, ax)));
+  if (mx - mean > mean - Math.min(...V.map(v => dot(v, ax)))) {
+    // the plate (the thin side) is at the larger X' already
+  } else {
+    ax = ax.map(x => -x);
+    b = b.map(x => -x); // keeps the turn proper (rotation by 180° about Z')
+  }
+  const R = [ax, b, az];
+  const P = V.map(v => R.map(r => dot(r, v)));
+  const lo = [Math.min(...P.map(p => p[1])), Math.min(...P.map(p => p[2]))];
+  const sh = [-Math.max(...P.map(p => p[0])), -lo[0], -lo[1]];
+  vi.forEach((i, k) => (L[i] = 'v ' + P[k].map((x, j) => Math.round((x + sh[j]) * 1000) / 1000).join(' ')));
+  L.unshift('# bake ' + JSON.stringify({ R: R.map(r => r.map(x => Math.round(x * 1e5) / 1e5)), shift: sh.map(x => Math.round(x * 1000) / 1000) }));
+  return L.join('\n');
 }
 /**
  * Adds a later pack to the library without touching what is there: new folders only, `series.json` is merged. A file whose folder
@@ -160,12 +248,13 @@ function importAdd(dir) {
       console.log('не подключено', base + ':', cl.skip);
       continue;
     }
-    if (fs.existsSync(path.join(OUT, cl.type, 'blum-' + slug(base)))) {
+    if (fs.existsSync(path.join(OUT, cl.type, 'blum-' + idOf(base)))) {
       console.log('уже есть', base, '(' + cl.type + ') — не заменено');
       continue;
     }
-    const txt = fs.readFileSync(path.join(dir, rel), 'utf8').replace(/^mtllib .*$/m, 'mtllib model.mtl');
-    put(cl.type, base, txt, fs.readFileSync(path.join(dir, rel.replace(/\.obj$/, '.mtl')), 'utf8'), base);
+    let txt = fs.readFileSync(path.join(dir, rel), 'utf8').replace(/^mtllib .*$/m, 'mtllib model.mtl');
+    if (TIPBM_ROT.test(base)) txt = bakeFrame(txt);
+    put(cl.type, idOf(base), txt, fs.readFileSync(path.join(dir, rel.replace(/\.obj$/, '.mtl')), 'utf8'), base);
     S[base] = cl.series;
   }
   fs.writeFileSync(sp, JSON.stringify(S, null, 1) + '\n');
@@ -192,7 +281,7 @@ function listPack(dir) {
   return out.sort();
 }
 function put(type, art, objTxt, mtlTxt, name) {
-  const d = path.join(OUT, type, 'blum-' + slug(art));
+  const d = path.join(OUT, type, 'blum-' + (/^[a-z0-9-]+$/.test(art) ? art : slug(art)));
   fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, 'model.obj.gz'), zlib.gzipSync(objTxt, { level: 9 }));
   fs.writeFileSync(path.join(d, 'model.mtl'), mtlTxt);
@@ -567,6 +656,165 @@ function shim(o, J, meta, bb, art) {
   return J;
 }
 
+
+/** Catalogue pages of the owner's catalogue (Blum 2024–2025, ru) for the fm3 pack: sources of `meta.src`. */
+const SRC_FM3 = {
+  bm973: SRC_CAT + '180/ (BLUMOTION 973A на плечо петли: 973A0500.01 / 0600 / 0700, цинк 973A6000 для петли 170°)',
+  bm971: SRC_CAT + '182/ (BLUMOTION 971A в крестообразном держателе для накладных петель: 971A0500 — 37/32, 971A0700 — 9.5/32, высота 25 мм)',
+  bm970: SRC_CAT + '188/ (держатели BLUMOTION 970.: 970.5701 крестообразный 9.5/32 цинк, 970.6701 двойной 9.5/32 цинк; BLUMOTION 970A1002 врезной со стороны петли, 970.1002 — со стороны ручки)',
+  tip: SRC_CAT + '192/ (TIP-ON 956. короткий и 956A длинный с магнитом / с амортизатором; путь выталкивания 17 / 38 мм, смещение фиксирующей пластины 3 мм)',
+  tipAcc: SRC_CAT + '193/ (принадлежности TIP-ON: держатели 956.1201 / 956A1201, 956A1501)',
+  tipbm: SRC_CAT + '504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+  servo: SRC_CAT + '468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+  servoPs: SRC_CAT + '385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)'
+};
+/**
+ * Records of the later pack fm3 (BLUMOTION for doors, TIP-ON, TIP-ON BLUMOTION, SERVO-DRIVE): { name, kind, series, … }. Everything is by the file
+ * name and the geometry; what the catalogue does not say stays in `note` («уточнить»). The key is the file name without the extension.
+ */
+const BM = {
+  '973A0600': { kind: 'damper', form: 'arm', name: 'BLUMOTION 973A на плечо петли (0600)', src: 'bm973', place: 'arm' },
+  '973A0700': { kind: 'damper', form: 'arm', name: 'BLUMOTION 973A на плечо петли (0700)', src: 'bm973', place: 'arm' },
+  '973A6000': { kind: 'damper', form: 'arm170', name: 'BLUMOTION 973A6000 на плечо петли 170°', src: 'bm973', place: null, note: 'для петли 170° (каталог, стр. 88 / 180); в программе нет петли 170°, в 3D не ставится' },
+  '971A0500': { kind: 'damper-holder', form: 'holder', name: 'BLUMOTION 971A в крестообразном держателе 37/32 (0500)', src: 'bm971', place: 'holder' },
+  '971A0700': { kind: 'damper-holder', form: 'holder', name: 'BLUMOTION 971A в крестообразном держателе 9.5/32 (0700)', src: 'bm971', place: 'holder' },
+  '970.5701': { kind: 'holder', form: 'holder', name: 'Держатель BLUMOTION 970. крестообразный 9.5/32 (цинк)', src: 'bm970', place: null, note: 'держатель под врезной BLUMOTION 970.1002 (каталог, стр. 188–189); присадка и положение врезного демпфера в выписке не определены, в 3D не ставится' },
+  '970.6701': { kind: 'holder', form: 'holder', name: 'Держатель BLUMOTION 970. двойной крестообразный 9.5/32 (цинк)', src: 'bm970', place: null, note: 'держатель под два BLUMOTION 970.1002 (стр. 188–189), «для распашных дверей»; в 3D не ставится' },
+  '970.1002': { kind: 'damper-bored', form: 'bored', name: 'BLUMOTION 970.1002 врезной (со стороны ручки)', src: 'bm970', place: null, note: 'врезной демпфер со стороны ручки (стр. 186–187: от петли не дальше 600 мм); размеры сверления в выписке не определены, в 3D не ставится' },
+  '970A1002': { kind: 'damper-bored', form: 'bored', name: 'BLUMOTION 970A1002 врезной (со стороны петли)', src: 'bm970', place: null, note: 'врезной демпфер со стороны петли (стр. 184–185: расстояние BA зависит от подъёма планки — ячейки таблицы не восстановлены); в 3D не ставится' },
+  '956A1004': { kind: 'tipon-unit', form: 'long-magnet', name: 'Толкатель TIP-ON 956A длинный, с магнитом', src: 'tip', place: 'unit' },
+  '956A1006': { kind: 'tipon-unit', form: 'long-bumper', name: 'Толкатель TIP-ON 956A длинный, с амортизатором', src: 'tip', place: 'unit' },
+  '956.1201': { kind: 'tipon-adapter', form: 'inline-short', name: 'Адаптер TIP-ON 956.1201 (короткий толкатель 956.1004, в линию)', src: 'tipAcc', place: null, note: 'держатель короткого толкателя; модели короткого толкателя 956.1004 нет, в 3D не ставится' },
+  '956A1201': { kind: 'tipon-adapter', form: 'inline-long', name: 'Адаптер TIP-ON 956A1201 (длинный толкатель, в линию)', src: 'tipAcc', place: 'adapter' },
+  '956A1501': { kind: 'tipon-adapter', form: 'wing', name: 'Адаптер TIP-ON 956A1501 (крестообразный)', src: 'tipAcc', place: 'adapter', note: 'в выписке каталога 956A1501 назван «фиксирующая пластина FA», по форме модели и по магазинам — крестообразный адаптер длинного толкателя; расхождение не снято' },
+  'T60.000D': { kind: 'tipon-sync-adapter', form: 'sync-adapter', name: 'Адаптер синхронизации TIP-ON BLUMOTION T60.000D (симметричный)', src: 'tipbm', place: null, note: 'по каталогу (стр. 504): «2 × T60.000D», внутренняя ширина корпуса LW ≥ 314 мм' },
+  'T60.300D.22': { kind: 'tipon-sync-rod', form: 'sync-rod', name: 'Вал синхронизации TIP-ON BLUMOTION T60.300D (квадратный, под резку)', src: 'tipbm', place: null, note: 'T60.300D — «для резки по месту», длина LW − 241 мм (стр. 504); модель .22 — отрезок 64 мм, суффикс .22 не расшифрован' },
+  'T60L1118W': { kind: 'tipon-sync-rod', form: 'sync-rod', name: 'Вал синхронизации TIP-ON BLUMOTION T60L1118W (1118 мм)', src: 'tipbm', place: null, note: 'длина 1118 мм по модели; назначение — по форме (квадратный вал 6 × 6), в выписке артикула нет' },
+  'TIP-ON+BM+T60L7140': { kind: 'tipon-set', form: 'set', name: 'Набор TIP-ON BLUMOTION T60L7140', src: 'tipbm', place: 'set', nl: [270, 320], load: [10, 20], run: 'S1' },
+  'TIP-ON+BM+T60L7540': { kind: 'tipon-set', form: 'set', name: 'Набор TIP-ON BLUMOTION T60L7540', src: 'tipbm', place: 'set', nl: [350, 600], load: [15, 40], run: 'L3', note: 'только с профилем корпуса 40 кг (каталог, стр. 504)' },
+  'TIP-ON+BM+T60L7570': { kind: 'tipon-set', form: 'set', name: 'Набор TIP-ON BLUMOTION T60L7570', src: 'tipbm', place: 'set', nl: [450, 750], load: [35, 70], run: 'L5', note: 'только с направляющими 60 | 70 кг (стр. 504)' },
+  'W_R+T60L7570.B': { kind: 'tipon-pair', form: 'pair', name: 'Пара TIP-ON BLUMOTION T60L7570 с валом синхронизации (вариант B)', src: 'tipbm', place: null, note: 'имя файла W_R+T60L7570.B; смысл суффикса B / D / F и «W_R» в каталоге не найден; по геометрии — левый и правый блоки и вал между ними (ширина по модели)' },
+  'W_R+T60L7570.D': { kind: 'tipon-pair', form: 'pair', name: 'Пара TIP-ON BLUMOTION T60L7570 с валом синхронизации (вариант D)', src: 'tipbm', place: null, note: 'см. вариант B' },
+  'W_R+T60L7570.F': { kind: 'tipon-pair', form: 'pair', name: 'Пара TIP-ON BLUMOTION T60L7570 с валом синхронизации (вариант F)', src: 'tipbm', place: null, note: 'см. вариант B' },
+  'Z10A3000.04': { kind: 'servo-drive', name: 'Привод SERVO-DRIVE Z10A3000.04', src: 'servo', place: 'drive', note: 'каталог (стр. 468): привод, пластмасса TGR, с предустановленным удлинителем рычага' },
+  'Z10D01E0.01': { kind: 'servo-holder', name: 'Держатель SERVO-DRIVE Z10D01E0.01 (верх / низ, горизонтальная рейка)', src: 'servo', place: 'holder', note: 'каталог (стр. 468): держатель 3a, верх / низ, горизонтальная рейка, пластмасса TGR' },
+  'Z10D01EA.01': { kind: 'servo-holder', name: 'Держатель SERVO-DRIVE Z10D01EA.01 (низ / зад, вертикальная рейка)', src: 'servo', place: null, note: 'каталог (стр. 468): держатель 3b, низ / зад, вертикальная рейка, пластмасса TGR' },
+  'Z10D6252': { kind: 'servo-bracket', name: 'Верхний уголок-держатель SERVO-DRIVE Z10D6252 с адаптером привода', src: 'servo', place: null, note: 'каталог (стр. 384, 478): сталь TGR, с предустановленным адаптером привода' },
+  'Z10D5800.US': { kind: 'servo-bracket', name: 'Комплект креплений SERVO-DRIVE Z10D5800.US', src: 'servo', place: null, note: 'в выписке каталога артикул не найден; по форме — две боковые пластины и планка (крепление привода); суффикс .US — исполнение для США; назначение уточнить' },
+  'Z10T1170A': { kind: 'servo-profile', name: 'Несущий профиль SERVO-DRIVE Z10T1170A (1170 мм, без кабеля)', src: 'servo', place: 'profile', len: 1170, note: 'каталог (стр. 468): алюминий, 1170 мм, без кабеля' },
+  'Z10T720AB': { kind: 'servo-profile', name: 'Несущий профиль SERVO-DRIVE Z10T720AB', src: 'servo', place: null, note: 'в каталоге 2024–2025 профили 650 / 700 / 710 / 750 / 800 (…AA, с кабелем); Z10T720AB в выписке не найден, длина по модели 770 мм — уточнить' },
+  'Z10T1143B': { kind: 'servo-rail', name: 'Горизонтальный несущий профиль SERVO-DRIVE Z10T1143B (1143 мм)', src: 'servo', place: null, len: 1143, note: 'каталог (стр. 478): горизонтальный профиль 1143 мм, алюминий, «под раскрой», для корпусов шириной 275–1200 мм' },
+  'Z10K008S': { kind: 'servo-cable', name: 'Кабель синхронизации SERVO-DRIVE Z10K008S (80 мм)', src: 'servoPs', place: null, cableMm: 80, note: 'каталог (стр. 464): кабель синхронизации 80 мм (нужен при двух и более приводах); модель вместе с разъёмами 96 мм' },
+  'Z10K120S': { kind: 'servo-cable', name: 'Кабель синхронизации SERVO-DRIVE Z10K120S (1200 мм)', src: 'servoPs', place: null, cableMm: 1200, note: 'каталог (стр. 464): кабель синхронизации 1200 мм; модель вместе с разъёмами 1216 мм' },
+  'Z10NE04UG': { kind: 'servo-psu', name: 'Блок питания SERVO-DRIVE Z10NE04UG (США / Канада)', src: 'servoPs', place: 'psu', note: 'исполнение с вилкой США (каталог, стр. 464–468: Z10NE04UG — US/CA); для России каталог называет Z10NE04EF (BG/ET/LT/LV/RO/RU/UK), моделей нет' },
+  'Z10NG120': { kind: 'servo-psu-holder', name: 'Держатель блока питания SERVO-DRIVE Z10NG120 (к стене)', src: 'servoPs', place: 'psuHolder', note: 'каталог (стр. 464, 468): держатель блока питания «к стене», WGR (Z10NG000 — «к полу», модели нет)' },
+  'SD+Z10K0009': { kind: 'servo-cable-holder', name: 'Держатель кабеля SERVO-DRIVE Z10K0009', src: 'servoPs', place: null, note: 'каталог (стр. 464): держатель кабеля SERVO-DRIVE, WS' },
+  'SD+Z10K0008': { kind: 'servo-part', name: 'Деталь SERVO-DRIVE Z10K0008', src: 'servoPs', place: null, note: 'в выписке каталога артикул не найден (есть Z10K008S — кабель и Z10K0009 — держатель кабеля); по форме — колпачок / гнездо 14,9 × 10 × 12 мм; назначение уточнить' },
+  'SD+Z10V1000.01': { kind: 'servo-node', name: 'Соединительный узел SERVO-DRIVE Z10V1000.01', src: 'servo', place: null, note: 'каталог (стр. 468): соединительный узел Z10V100E.01 (в имени файла «0» вместо «E» — вероятно тот же узел), SZ; уточнить' },
+  '993.0531': { kind: 'servo-bumper', name: 'Буфер-упор Blum 993.0531', src: 'servo', place: null, note: 'каталог (стр. 468 / 470): упоры 993.0530 (Ø 5,0) и 993.0830.01 (Ø 8,0); 993.0531 в выписке не найден; по форме — упор с головкой Ø 7,25 мм; назначение уточнить' }
+};
+const BM_CAD = {
+  brackproco: ['servo-bracket', 'Кронштейн SERVO-DRIVE (brackproco)', 'профильный кронштейн 25,5 × 20 × 85 мм'],
+  fixbracket: ['servo-bracket', 'Крепёжный кронштейн SERVO-DRIVE (fixbracket)', 'фиксирующий кронштейн 173 × 16 × 57 мм'],
+  bumper: ['servo-bumper', 'Буфер SERVO-DRIVE (bumper)', 'пластина-буфер с двумя отверстиями 4 × 31 × 42 мм'],
+  attachbrck: ['servo-bracket', 'Монтажный уголок SERVO-DRIVE (attachbrck)', 'монтажный уголок 161 × 110 × 166 мм']
+};
+/**
+ * Fills the record of a file of the fm3 pack (BM): kind, name, `meta` from the geometry (frames, tips, backX), the source, the note.
+ * @returns {boolean} true when the file belongs to the pack (the caller returns J)
+ */
+function buildBm(F, J, o, bb, size, base) {
+  const cad = /^cad(\d+)_([a-z]+)_/.exec(base);
+  const R = cad ? { kind: BM_CAD[cad[2]][0], name: BM_CAD[cad[2]][1], src: 'servo', place: null, note: 'файл «' + base + '» из каталога САПР Blum (номер ' + cad[1] + '): артикул Blum в имени не указан; ' + BM_CAD[cad[2]][2] + '; назначение по имени файла и форме, уточнить' } : BM[base];
+  if (!R) return false;
+  const meta = J.meta;
+  J.art = cad ? 'уточнить' : base.replace(/^TIP-ON\+BM\+/, '').replace(/^SD\+/, '').replace(/^W_R\+/, '');
+  J.series = (global.__SERIES && global.__SERIES[base]) || '';
+  J.name = R.name;
+  J.units = 'mm';
+  const col = /^servo-psu$/.test(R.kind) ? '#d9dcdf' : /^damper|holder|tipon-unit|tipon-adapter/.test(R.kind) ? '#c7ccd1' : '#d4d7da';
+  for (const m of mats(o)) J.materials[m] = { tag: 'Blum ' + (cad ? base.split('_')[1] : J.art) + ' ' + R.name.replace(/^[^ ]+ /, '').slice(0, 40), col };
+  meta.kind = R.kind;
+  if (R.form) meta.form = R.form;
+  if (R.place) meta.place = R.place;
+  meta.src = SRC_FM3[R.src];
+  if (R.note) J.note = R.note;
+  meta.catalogueArt = cad ? 'нет' : 'есть (имя файла = артикул)';
+  const front = r1(bb.lo[1]);
+  const backPlane = () => {
+    const px = planes(o, 0).filter(p => p.s > 0);
+    return px.length ? px[0].v : r1(bb.hi[0]);
+  };
+  if (R.kind === 'damper' && R.place === 'arm') {
+    meta.frame = 'hinge';
+    meta.tipY = front;
+    meta.mount = 'в системе координат петли CLIP (X = 0 плоскость боковины, Y = 0 середина планки, Z вверх): модель выгружена в той же системе, что и петля (плечо Z ±8,6, демпфер Z ±9,1) и надевается на плечо без сдвига';
+  }
+  if (R.kind === 'damper-holder' || R.kind === 'holder') {
+    meta.frame = 'plate';
+    meta.backX = backPlane();
+    meta.tipY = front;
+    meta.mount = 'X = backX — задняя плоскость на внутренней грани боковины (боковина при X ≥ backX), толкатель демпфера смотрит в −Y (на дверь)';
+  }
+  if (R.kind === 'tipon-unit') {
+    // the body sits in the tube of the inline adapter 956A1201 (axis at X = −7.25 from the panel), the front face of the body is 0.6 mm from the front of the adapter
+    meta.frame = 'plate';
+    meta.axis = 'y';
+    meta.stroke = 38;
+    meta.strokeSrc = 'каталог, стр. 192: путь выталкивания 17 мм (накладные двери до 1300 мм, петли без пружины) или 38 мм (от 1300 мм и петли с пружиной); модель — выдвинутый толкатель';
+    J.origin = [7.25, 34.8, 0];
+    meta.tipY = base === '956A1004' ? -73.4 : r1(bb.lo[1] - 34.8); // the tip of the plunger (the plate of 956A1004 is not counted)
+    if (base === '956A1004') {
+      J.parts = [
+        // `select.box` is [x0, x1, y0, y1, z0, z1] in the axes of the FILE (before origin): the plates are at Y −50 … −49.5 and −65 … −64
+        { id: 'plate', tag: 'Blum 956A1004 пластина на саморезы', select: { box: [-9, 9, -50.5, -49, -9.5, 9.5] } },
+        { id: 'plateAdh', tag: 'Blum 956A1004 пластина самоклеящаяся', drop: true, select: { box: [-9, 9, -65.5, -63.5, -9.5, 9.5] } }
+      ];
+      meta.plateY = [-50, -49.5];
+      meta.plateNote = 'пластина «на саморезы» 13 × 18 × 0,5 мм (Y −50 … −49,5 файла); вторая (самоклеящаяся 15 × 15) убрана: в комплекте они альтернативны';
+    }
+  }
+  if (R.kind === 'tipon-adapter') {
+    meta.frame = 'plate';
+    if (base === '956.1201') {
+      J.origin = [-2.3, 37.3, 6.95];
+      meta.originNote = 'файл выгружен в угловой системе: начало перенесено так, чтобы задняя плоскость лежала на X = 0 (боковина), передний торец на Y = −35,4 как у 956A1201, ось по Z = 0';
+    }
+    meta.backX = 0;
+    meta.holeAxis = 'y';
+    meta.holeX = -7.25;
+    meta.mount = 'X = 0 — плоскость боковины, интерьер в −X; отверстие корпуса толкателя вдоль Y на X = −7,25; Y = −35,4 — передний торец; с шагом 32 мм по системе 32';
+  }
+  if (R.kind === 'tipon-set') {
+    meta.frame = 'plate';
+    meta.nl = R.nl;
+    meta.load = R.load;
+    meta.runnerUnit = R.run;
+    meta.catalogue = 'каталог 2024–2025, стр. 504: NL ' + R.nl.join('–') + ' мм, нагрузка ' + R.load.join('–') + ' кг, блок ' + R.run;
+    meta.mount = 'выгружен повёрнутым вокруг Y на ≈ 30° — поворот снят при импорте (meta.bake): X = 0 — плоскость боковины, интерьер в −X, Y = 0 — передний торец блока, Z = 0 — низ';
+  }
+  if (R.kind === 'tipon-pair') {
+    meta.frame = 'plate';
+    meta.mount = 'пара блоков с валом синхронизации между ними; поворот снят при импорте (meta.bake)';
+  }
+  if (TIPBM_ROT.test(base)) {
+    const first = zlib.gunzipSync(fs.readFileSync(path.join(F.dir, 'model.obj.gz'))).toString('utf8').split('\n', 1)[0];
+    if (first.startsWith('# bake ')) meta.bake = JSON.parse(first.slice(7));
+  }
+  if (R.kind === 'servo-psu') {
+    meta.elec = { w: 72, wSrc: 'Blum d2.blum.com (BEC003, «72 watt power supply»), Würth / Blum spec sheet BZ10NE04UG2: «rated output 72 W», «nominal voltage 100–240 V», 50/60 Hz, «power cord length 2 m»; в каталоге Blum 2024–2025 (стр. 385) напряжение, мощность и ток не указаны', vin: '100–240 В', hz: '50/60', cord: 2.0, cordSrc: 'каталог, стр. 385: «output flex 2 m», сетевой шнур 1,5–1,8 м с вилкой', locatesIn: 'в шкафу (держатель к стене Z10NG120 или к полу Z10NG000), не на DIN-рейке; питание — от розетки' };
+  }
+  if (R.kind === 'servo-psu-holder') meta.mount = 'держатель блока питания к стене (WGR): монтаж на заднюю стенку / боковину корпуса';
+  if (R.kind === 'servo-profile' || R.kind === 'servo-rail') meta.len = R.len;
+  if (R.kind === 'servo-cable') meta.cableMm = R.cableMm;
+  if (R.kind === 'servo-drive' || R.kind === 'servo-holder' || R.kind === 'servo-profile') {
+    meta.frame = 'wall';
+    meta.wallY = 14;
+    meta.mount = 'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх';
+  }
+  return true;
+}
+
 /** Builds model.json of one folder. */
 function build(F) {
   const o = readObj(path.join(F.dir, 'model.obj.gz'));
@@ -593,6 +841,10 @@ function build(F) {
   };
   const meta = J.meta;
   meta.size = size;
+  {
+    const base0 = name;
+    if (buildBm(F, J, o, bb, size, base0)) return J;
+  }
   const art0 = name.replace(/ BLUM$/, '');
   if (F.type === 'hinge' || F.type === 'cap' || F.type === 'damper') {
     J.art = name;

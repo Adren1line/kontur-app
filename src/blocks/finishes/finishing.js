@@ -192,13 +192,21 @@ function sideObstacles0(w, side) {
     return xs.length >= 2 ? [Math.min(...xs), Math.max(...xs)] : null;
   };
   const out = [];
-  const push = (r, z0, z1, by, e) => {
+  const push = (r, z0, z1, by, e, r2) => {
     if (!r) return;
     const x0 = Math.max(r[0], -w.th),
       x1 = Math.min(r[1], L + w.th);
     const a = Math.max(z0, wz0) - wz0,
       b = Math.min(z1, wz1) - wz0;
-    if (x1 - x0 > 1 && b - a > 1) out.push({ x0, x1, z0: a, z1: b, by, e });
+    if (x1 - x0 <= 1 || b - a <= 1) return;
+    const o = { x0, x1, z0: a, z1: b, by, e };
+    // a slanted face of an abutting wall: shift of its edges per mm of depth (the panel end follows it)
+    if (r2 && x0 === r[0] && x1 === r[1]) {
+      const k = (p, q) => (Math.abs((q - p) / 40) <= 5 ? (q - p) / 40 : 0);
+      o.k0 = k(r[0], r2[0]);
+      o.k1 = k(r[1], r2[1]);
+    }
+    out.push(o);
   };
   for (const o of S.ents) {
     if (o === w) continue;
@@ -212,7 +220,7 @@ function sideObstacles0(w, side) {
       }
       if (!poly || poly.length < 3) continue;
       const oz = +o.z || 0;
-      push(band(poly), oz, oz + (+o.h || 0), 'wall', o);
+      push(band(poly), oz, oz + (+o.h || 0), 'wall', o, band(poly, 42));
       continue;
     }
     // a niche in this side: the face is not there (the niche has its own finish inside)
@@ -247,8 +255,50 @@ export function sideObstArea(w, side) {
   for (const r of sideObstacles(w, side)) A += Math.max(0, Math.min(L, r.x1) - Math.max(0, r.x0)) * (r.z1 - r.z0);
   return A / 1e6;
 }
+/**
+ * The x range (wall frame) a zone really covers: a zone that starts or ends at the wall end (x ≤ 5 mm from it) runs
+ * to the ridge of an outer corner (the face is longer than the axis there); an inner corner is cut by the abutting
+ * wall (sideObstacles). A zone set by hand (x0 / x1 inside the wall) is kept as is. Plan, 3D and specification read it.
+ */
+function zoneX(w, z) {
+  if (isTileK(z.k) || ((z.x0 > 5 || z.x0 == null) && z.x1 < wallInfo(w).L - 5)) return [z.x0, z.x1];
+  let F = null;
+  try {
+    F = facePath(w, z.side, { ends: 'out' });
+  } catch (err) {
+    F = null;
+  }
+  if (!F || F.curved) return [z.x0, z.x1];
+  return [z.x0 <= 5 ? Math.min(z.x0, F.xa) : z.x0, z.x1 >= F.L - 5 ? Math.max(z.x1, F.xb) : z.x1];
+}
+/**
+ * Pieces cut by the abutting walls get their ends along the slanted face of the wall: `x1` / `x0` is moved to the
+ * structural face line and ka / kb is the shift of the end per mm of depth (see panelMesh), so the finish ends
+ * exactly on the face of the neighbour at any depth and never goes into it.
+ */
+function bevelRects(w, z, rs) {
+  const ob = sideObstacles(w, z.side).filter(o => o.by === 'wall' && (o.k0 || o.k1));
+  if (!ob.length) return rs;
+  return rs.map(r => {
+    let q = r;
+    for (const o of ob) {
+      if (o.z0 >= r.z1 - 1 || o.z1 <= r.z0 + 1) continue;
+      if (o.k0 && Math.abs(r.x1 - o.x0) < 0.5) q = { ...q, x1: q.x1 - 2 * o.k0, kb: o.k0 };
+      if (o.k1 && Math.abs(r.x0 - o.x1) < 0.5) q = { ...q, x0: q.x0 - 2 * o.k1, ka: o.k1 };
+    }
+    return q;
+  });
+}
+/** Pieces of the columns [a, b] seen from above (the walls that cover the whole height of the zone cut them). */
+function planPieces(w, z, cols) {
+  const holes = sideObstacles(w, z.side).filter(o => o.by === 'wall' && o.z0 <= z.z0 + 1 && o.z1 >= z.z1 - 1);
+  const out = [];
+  for (const [a, b] of cols) out.push(...bevelRects(w, z, rectSub({ x0: a, x1: b, z0: z.z0, z1: z.z1 }, holes)));
+  return out;
+}
 export function zoneRects(w, z) {
-  return rectSub({ x0: z.x0, x1: z.x1, z0: z.z0, z1: z.z1 }, zoneCuts(w, z.side));
+  const [x0, x1] = zoneX(w, z);
+  return rectSub({ x0, x1, z0: z.z0, z1: z.z1 }, zoneCuts(w, z.side));
 }
 function zoneArea(w, z) {
   return zoneRects(w, z).reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0) / 1e6;
@@ -290,6 +340,40 @@ export function withZones(w, G) {
   }
   return G;
 }
+/** A box whose ends are slanted: the end x moves by ka / kb per mm of depth from the face (wall frame, y — across). */
+function bevelBox(mb, r, y0, y1, face, s, col) {
+  const xa = y => r.x0 + (r.ka || 0) * s * (y - face),
+    xb = y => r.x1 + (r.kb || 0) * s * (y - face);
+  const v = [
+    [xa(y0), y0, r.z0],
+    [xb(y0), y0, r.z0],
+    [xb(y1), y1, r.z0],
+    [xa(y1), y1, r.z0],
+    [xa(y0), y0, r.z1],
+    [xb(y0), y0, r.z1],
+    [xb(y1), y1, r.z1],
+    [xa(y1), y1, r.z1]
+  ];
+  const cx = v.reduce((a, p) => a + p[0], 0) / 8,
+    cy = v.reduce((a, p) => a + p[1], 0) / 8,
+    cz = v.reduce((a, p) => a + p[2], 0) / 8;
+  for (const f of [
+    [0, 3, 2, 1],
+    [4, 5, 6, 7],
+    [0, 1, 5, 4],
+    [2, 3, 7, 6],
+    [1, 2, 6, 5],
+    [3, 0, 4, 7]
+  ]) {
+    const [p, q, t, u] = f.map(i => v[i]);
+    const nx = (q[1] - p[1]) * (t[2] - p[2]) - (q[2] - p[2]) * (t[1] - p[1]),
+      ny = (q[2] - p[2]) * (t[0] - p[0]) - (q[0] - p[0]) * (t[2] - p[2]),
+      nz = (q[0] - p[0]) * (t[1] - p[1]) - (q[1] - p[1]) * (t[0] - p[0]);
+    const out = nx * (p[0] - cx) + ny * (p[1] - cy) + nz * (p[2] - cz) > 0;
+    if (out) (mb.tri3(col, p, q, t), mb.tri3(col, p, t, u));
+    else (mb.tri3(col, p, t, q), mb.tri3(col, p, u, t));
+  }
+}
 function zonesGroup(w) {
   if (!w.zones || !w.zones.length) return null;
   const wi = wallInfo(w),
@@ -306,7 +390,7 @@ function zonesGroup(w) {
       C = zoneCalc(w, z),
       col = hexOk(z.col) ? z.col : C.M.col || '#e0ddd6';
     const Y = (a, b) => [face + s * a, face + s * b].sort((p, q) => p - q);
-    const rs = zoneRects(w, z);
+    const rs = bevelRects(w, z, zoneRects(w, z));
     // the face path: curved walls, rounded corners and panel layouts are built along it, in world coordinates
     const FP = zoneFollows(w, z);
     const slab = (a, b, c, tag, panels) => {
@@ -314,12 +398,15 @@ function zonesGroup(w) {
         mb2.tag(tag);
         const seg = zoneBend(z) === 'seg';
         for (const r of zonePieces(w, z, FP, panels))
-          panelMesh(mb2, FP.F, r.x0, r.x1, r.z0, r.z1, a, b, c, seg && panels, z0w);
+          panelMesh(mb2, FP.F, r.x0, r.x1, r.z0, r.z1, a, b, c, seg && panels, z0w, { ka: r.ka, kb: r.kb });
         return;
       }
       mb.tag(tag);
       const [y0, y1] = Y(a, b);
-      for (const r of rs) mb.box(r.x0, y0, r.z0, r.x1, y1, r.z1, c);
+      for (const r of rs) {
+        if (!r.ka && !r.kb) mb.box(r.x0, y0, r.z0, r.x1, y1, r.z1, c);
+        else bevelBox(mb, r, y0, y1, face, s, c);
+      }
     };
     if (isTileK(z.k)) tileMeshes(mb, w, z, face, s, col);
     else if (!C.M.panel) slab(z.k === 'paint' ? 0.4 : 0, z.k === 'paint' ? 1.2 : C.P, col, `Отделка: ${C.M.n}`);
@@ -356,10 +443,11 @@ function zonesGroup(w) {
 /** The face path of a zone, or null when the plain straight build is exact (straight wall, no rounding, no layout). */
 function zoneFollows(w, z) {
   if (isTileK(z.k)) return null;
-  const F = facePath(w, z.side);
+  const F = facePath(w, z.side, { ends: 'out' });
   const [sa, sb] = zoneSpan(F, z);
   const M = FINM[z.k] || FINM.paint;
-  if (!F.curved && !M.panel && Math.abs(sa - z.x0) < 1 && Math.abs(sb - z.x1) < 1 && F.xa < 1 && F.xb > F.L - 1)
+  const [zx0, zx1] = zoneX(w, z);
+  if (!F.curved && !M.panel && Math.abs(sa - zx0) < 1 && Math.abs(sb - zx1) < 1 && F.xa < 1 && F.xb > F.L - 1)
     return null;
   return { F, sa, sb };
 }
@@ -374,11 +462,15 @@ function zonePieces(w, z, FP, panels) {
       for (const [a, b] of seg ? segSplit(FP.F, a0, b0, zoneSegW(z)) : [[a0, b0]])
         for (const [c, d] of G.rows) out.push(...rectSub({ x0: a, x1: b, z0: c, z1: d }, ops));
   } else out.push(...rectSub({ x0: FP.sa, x1: FP.sb, z0: z.z0, z1: z.z1 }, ops));
-  return out.filter(r => r.x1 - r.x0 > 1 && r.z1 - r.z0 > 1);
+  return bevelRects(
+    w,
+    z,
+    out.filter(r => r.x1 - r.x0 > 1 && r.z1 - r.z0 > 1)
+  );
 }
 /** Panels of a zone for the specification: full panels and cut ones (by area), with the layout. */
 function zonePanels(w, z) {
-  const FP = zoneFollows(w, z) || { F: facePath(w, z.side), sa: z.x0, sb: z.x1 };
+  const FP = zoneFollows(w, z) || { F: facePath(w, z.side, { ends: 'out' }), sa: zoneX(w, z)[0], sb: zoneX(w, z)[1] };
   const G = panelGrid(z, FP.sa, FP.sb);
   let full = 0,
     cut = 0;
@@ -411,26 +503,34 @@ export function drawZonesPlan(w) {
         db = s * (band[1] - face);
       const seg = zoneBend(z) === 'seg';
       const panels = !!C.M.panel;
-      const G = panels
+      const cols = panels
         ? panelGrid(z, FP.sa, FP.sb).cols.flatMap(c => (seg ? segSplit(FP.F, c[0], c[1], zoneSegW(z)) : [c]))
         : [[FP.sa, FP.sb]];
       ctx.fillStyle = hexA(col, 0.85);
       ctx.strokeStyle = col;
       ctx.lineWidth = 1;
-      for (const [a, b] of G) {
-        pathPoly(panelPlan(FP.F, a, b, Math.min(da, db), Math.max(da, db), seg && panels));
+      for (const r of planPieces(w, z, cols)) {
+        pathPoly(panelPlan(FP.F, r.x0, r.x1, Math.min(da, db), Math.max(da, db), seg && panels, r));
         ctx.fill();
         if (panels) ctx.stroke();
       }
       continue;
     }
+    const [zx0, zx1] = zoneX(w, z);
+    const pcs = planPieces(w, z, [[zx0, zx1]]);
+    const Wd = (x, y, k) => W(x + (k || 0) * s * (y - face), y);
     ctx.fillStyle = hexA(col, 0.85);
-    pathPoly([W(z.x0, band[0]), W(z.x1, band[0]), W(z.x1, band[1]), W(z.x0, band[1])]);
-    ctx.fill();
+    for (const r of pcs) {
+      pathPoly([Wd(r.x0, band[0], r.ka), Wd(r.x1, band[0], r.kb), Wd(r.x1, band[1], r.kb), Wd(r.x0, band[1], r.ka)]);
+      ctx.fill();
+    }
     ctx.strokeStyle = col;
     ctx.lineWidth = 2.6;
-    pathPoly([W(z.x0, face + s * (C.outer + 0.5 / view.k)), W(z.x1, face + s * (C.outer + 0.5 / view.k))], false);
-    ctx.stroke();
+    const yo = face + s * (C.outer + 0.5 / view.k);
+    for (const r of pcs) {
+      pathPoly([Wd(r.x0, yo, r.ka), Wd(r.x1, yo, r.kb)], false);
+      ctx.stroke();
+    }
     if (z.joint && z.joint !== 'none') {
       ctx.strokeStyle = z.joint === 'shadow' ? '#111' : '#c3c8ce';
       ctx.lineWidth = 2;

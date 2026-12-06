@@ -1,0 +1,79 @@
+{
+  "id": "blum-wr-t60l7570-b",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON BLUMOTION",
+  "art": "T60L7570.B",
+  "name": "Пара TIP-ON BLUMOTION T60L7570 с валом синхронизации (вариант B)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum T60L7570.B TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    },
+    "<auto>2": {
+      "tag": "Blum T60L7570.B TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    },
+    "<auto>3": {
+      "tag": "Blum T60L7570.B TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    },
+    "<auto>6": {
+      "tag": "Blum T60L7570.B TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    },
+    "<auto>7": {
+      "tag": "Blum T60L7570.B TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      18.4,
+      199.7,
+      276
+    ],
+    "kind": "tipon-pair",
+    "form": "pair",
+    "src": "https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "plate",
+    "mount": "пара блоков с валом синхронизации между ними; поворот снят при импорте (meta.bake)",
+    "bake": {
+      "R": [
+        [
+          -0.40674,
+          0,
+          -0.91355
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          -0.91355,
+          0,
+          0.40674
+        ]
+      ],
+      "shift": [
+        3.076,
+        206.591,
+        -12.784
+      ]
+    }
+  },
+  "ports": [],
+  "note": "имя файла W_R+T60L7570.B; смысл суффикса B / D / F и «W_R» в каталоге не найден; по геометрии — левый и правый блоки и вал между ними (ширина по модели)"
+}

@@ -8,7 +8,7 @@
  * specification tables. Paper coordinates are millimetres from the lower-left corner of the sheet, y up.
  */
 import { S, documentState, ovState, stageById } from '../../core/document.js';
-import { OVERLAYS, OV_GROUPS, OV_LABEL, OV_STATES } from '../../core/overlays.js';
+import { OVERLAYS, OV_GROUPS, OV_LABEL, OV_STATES, ovResolve } from '../../core/overlays.js';
 import { LSW_GROUPS } from '../../ui/layer-switch.js';
 import { LV, withLevelView } from '../building/index.js';
 import { albumGeo } from './album-model.js';
@@ -246,6 +246,27 @@ export function applyVpLayers(it) {
     }
   };
 }
+/**
+ * A new plan viewport gets its OWN visibility: a snapshot of the model's section states (it.layers, by discipline groups, only
+ * where the model's layers of the group agree or have any visible) and of every overlay (it.ovl) — not a live link to the model.
+ * Later changes of the model do not move it, and its own changes do not move the model or the same view on another sheet.
+ * Where the viewport already has its own sections (a preset), they are kept.
+ */
+export function vpSnapshot(it) {
+  if (!it.layers) {
+    const lay = {};
+    for (const [g] of LSW_GROUPS) {
+      const L = S.layers.filter(l => groupOfLayer(l.name) === g);
+      if (!L.length) continue;
+      lay[g] = L.some(l => l.on && !l.dim) ? 'on' : L.some(l => l.on) ? 'dim' : 'off';
+    }
+    it.layers = lay;
+  }
+  const ov = {};
+  for (const o of OVERLAYS) ov[o.id] = ovResolve(o.id, null, S.x);
+  it.ovl = { ...ov, ...(it.ovl || {}) };
+  return it;
+}
 /** The state of an overlay in a viewport as it is set there: 'on' | 'dim' | 'off' | 'model' («как в модели», the default). */
 const vpOvlState = (it, id) => (it && it.ovl && OV_STATES.includes(it.ovl[id]) ? it.ovl[id] : 'model');
 /**
@@ -262,12 +283,15 @@ export function vpOvlSet(it, id, st) {
   }
   if (it.ovl && !Object.keys(it.ovl).length) it.ovl = null;
 }
-/** HTML of the section «Расчёты и подписи» of the properties of a plan viewport (esc — the escaping of the caller). */
-export function vpOvlHTML(it, esc) {
+/**
+ * HTML of the section «Расчёты и подписи» of the properties of a plan viewport (esc — the escaping of the caller).
+ * The states are stored in this viewport only (it.ovl), never in the view or on the other sheets; `where` — «<лист> / <вид>» for the title.
+ */
+export function vpOvlHTML(it, esc, where) {
   const ovBtn = (id, st, cur) =>
     `<button class="${cur === st ? 'on' : ''}" data-iov="${esc(id)}" data-iovs="${esc(st)}">${esc(OV_LABEL[st])}</button>`;
   return (
-    `<div class="shlayh"><b>Расчёты и подписи</b></div>` +
+    `<div class="shlayh"><b>${where ? 'Видимость: ' + esc(where) : 'Расчёты и подписи'}</b></div>` +
     `<div class="btnrow"><button class="btn" data-iova="off">Всё скрыть</button><button class="btn" data-iova="model">Как в модели</button></div>` +
     OV_GROUPS.map(
       ([g, n]) =>

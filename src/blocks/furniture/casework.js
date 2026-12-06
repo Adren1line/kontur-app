@@ -30,16 +30,31 @@ import { openCasework } from './casework-ui.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
   hwCupPockets,
+  hwDoorDamperRows,
   hwDoorMotion,
+  hwDrawerExtra,
+  hwDrawerLabel,
   hwDrawerModel,
+  hwDrawerOpen,
+  hwDrawerOpenRows,
   hwHingeBlocks,
   hwHingePick,
   hwHingePlace,
   hwHingeZs,
+  hwLegsPut,
+  hwPutDamper,
   hwPutDrawer,
   hwPutHinges,
+  hwPutServoBase,
+  hwPutServoDrive,
+  hwPutTipBm,
+  hwPutTipOn,
   hwReady,
-  hwRodPut
+  hwRodPut,
+  hwServoWatts,
+  hwTipBmPick,
+  hwTipOnAdapterRow,
+  hwTipOnOn
 } from './hw-models.js';
 import { kitNormal } from './kitchen.js';
 import { partCol, partsToCut } from './parts-editor.js';
@@ -905,9 +920,10 @@ function cwHingePick(f) {
 }
 /**
  * Heights beside the hinge plates of a door that are taken (hwHingeBlocks): the parts of the section behind the door (shelves, bottom, top, drawer boxes)
- * and its rods, in the frame of the run. `U` — the units of cwUnits.
+ * and its rods, in the frame of the run. `U` — the units of cwUnits. `side` — the panel to look at ('L' / 'R'), by default the hinge side
+ * (the TIP-ON pusher sits on the opposite panel).
  */
-function cwHingeBlocks(f, G, U) {
+function cwHingeBlocks(f, G, U, side) {
   const S_ = f.sec,
     u = (U || []).find(q => !q.extra && q.S_ === S_);
   if (!u) return [];
@@ -922,7 +938,8 @@ function cwHingeBlocks(f, G, U) {
   const rods = G.items
     .filter(i => i.kind === 'rod' && i.S_ === S_)
     .map(i => [i.x0, yr - 25.4, i.z - 25.4, i.x1, yr + 25.4, i.z + 25.4]);
-  return hwHingeBlocks(parts, rods, f.hinge, f.hinge === 'L' ? S_.ix0 : S_.ix1, G.yF, f.z0);
+  const sd = side || f.hinge;
+  return hwHingeBlocks(parts, rods, sd, sd === 'L' ? S_.ix0 : S_.ix1, G.yF, f.z0);
 }
 /** Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg). */
 function cwHinges(f) {
@@ -941,11 +958,14 @@ export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
   const doors = G.fronts.filter(f => f.kind === 'door');
   for (const f of doors) {
     add_(cwHingeName(c, f.ft), cwHinges(f));
-    if (c.handle === 'push')
+    for (const [n, q] of hwDoorDamperRows(c, cwHinges(f))) add_(n, q);
+    if (c.handle === 'push') {
       add_(
         f.z1 - f.z0 > 1500 ? 'Толкатель Blum TIP-ON для высоких дверей (длинный)' : 'Толкатель Blum TIP-ON',
         f.z1 - f.z0 > 1800 ? 2 : 1
       );
+      if (hwTipOnOn(c)) add_(hwTipOnAdapterRow(f.z1 - f.z0 > 1500), f.z1 - f.z0 > 1800 ? 2 : 1);
+    }
     if (f.z1 - f.z0 > 1900 && !f.ft.glass && !f.ft.mirror) add_('Выпрямитель фасада Häfele (дверь выше 1900 мм)', 1);
     if (f.ft.glass && !f.ft.bare)
       add_('Уплотнитель / штапик для стекла в рамке, м', Math.round((2 * (f.x1 - f.x0 + f.z1 - f.z0)) / 100) / 10, 'м');
@@ -953,11 +973,13 @@ export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
   for (const f of G.fronts.filter(f => f.kind === 'flap'))
     add_(f.z1 - f.z0 > 450 ? 'Blum AVENTOS HF (складной подъёмник)' : 'Blum AVENTOS HK top (подъёмник антресоли)', 1);
   const dr = BLUM_DR[c.drawer] || BLUM_DR.legrabox;
-  for (const f of G.fronts.filter(f => f.kind === 'drawer'))
-    add_(
-      `${dr}, NL ${f.NL || BLUM_NL(G.Dc - 10)} мм, ${c.handle === 'push' ? 'TIP-ON BLUMOTION' : 'BLUMOTION'} — комплект`,
-      1
-    );
+  const drw = G.fronts.filter(f => f.kind === 'drawer');
+  for (const f of drw) add_(`${dr}, NL ${f.NL || BLUM_NL(G.Dc - 10)} мм, ${hwDrawerLabel(c)} — комплект`, 1);
+  for (const [n, q] of hwDrawerOpenRows(
+    c,
+    drw.map(f => ({ NL: f.NL || BLUM_NL(G.Dc - 10), sec: f.sec }))
+  ))
+    add_(n, q);
   for (const it of G.items) {
     if (it.kind === 'idrawer') add_(`${dr}, NL ${it.NL} мм, BLUMOTION — внутренний ящик, комплект`, 1);
     if (it.kind === 'rod') add_(`Штанга Häfele овальная 30×15, L=${Math.round(it.x1 - it.x0)} + 2 держателя`, 1);
@@ -1670,6 +1692,13 @@ export function cwMeshes(e) {
       mb.box(ox + b[0], oy + b[1], b[2], ox + b[3], oy + b[4], b[5], bodyCol(p));
     }
   }
+  // the adjustable legs of a carcass on legs: the model under the bottom of every section (4 legs, from 900 mm wide 6 — as in the bill); the front ones behind the plinth
+  if (c.base === 'legs' && G.zb > 3)
+    for (const S_ of G.secs)
+      hwLegsPut(mbOf(S_.R), [S_.b0, G.yB, S_.b0 + S_.w, G.yB + G.Dc], 0, G.zb, {
+        yb: (+c.plR || 0) + G.t + 30,
+        mid: S_.w > 900
+      });
   // interior items
   for (const it of G.items) {
     const R = it.S_.R,
@@ -1736,6 +1765,7 @@ export function cwMeshes(e) {
   // fronts (optionally open)
   // the angle of the opened doors: 95° for the hinges of 110° and 155°, otherwise 90°; cfg.openAng (degrees, no field in the dialog) sets another one
   const ang = (c.openAng >= 0 ? +c.openAng : (+c.hingeAng || 110) > 100 ? 95 : 90) * (Math.PI / 180);
+  const servoDone = new Set();
   for (const f of G.fronts) {
     const R = f.R;
     const base = cwXF(R);
@@ -1829,6 +1859,41 @@ export function cwMeshes(e) {
     mb.pockets(null);
     if (f.kind !== 'fixed') cwHandleMesh(mb, c, f, y0, f.kind === 'door' ? 'door' : 'drawer');
     if (hp) hwPutHinges(mb, mbOf(R), hp, f.hinge, hxi, y0, f.z0, hzs, opened);
+    if (hp && c.dmp) hwPutDamper(mbOf(R), c.dmp, hp, f.hinge, hxi, y0, f.z0, hzs, cwHingeBlocks(f, G, U));
+    if (f.kind === 'door' && hwTipOnOn(c) && (f.hinge === 'L' || f.hinge === 'R')) {
+      // TIP-ON pusher on the panel opposite to the hinges (tools/gen-blum.js, 956A1004 + adapter 956A1201), the catch plate rides with the door
+      const ts = f.hinge === 'L' ? 'R' : 'L',
+        txi = ts === 'L' ? f.sec.ix0 : f.sec.ix1;
+      const tz = hwHingeZs(f.z1 - f.z0, f.z1 - f.z0 > 1800 ? 2 : 1, cwHingeBlocks(f, G, U, ts));
+      for (const zz of tz) hwPutTipOn(mbOf(R), mb, ts, txi, y0, f.z0 + zz);
+    }
+    if (f.kind === 'drawer' && hwDrawerExtra(c) === 'tipbm') {
+      // TIP-ON BLUMOTION set of the drawer on both panels of the section: the rear end at the back wall, the bottom at the drawer box bottom
+      const rec = hwTipBmPick(f.NL || 450);
+      if (rec)
+        for (const sd of ['L', 'R']) hwPutTipBm(mbOf(R), rec, sd, sd === 'L' ? f.ix0 : f.ix1, G.yB + 12, f.z0 + 16);
+    }
+    if (f.kind === 'drawer' && hwDrawerExtra(c) === 'servo') {
+      // SERVO-DRIVE: drive on the carrier profile at the back wall behind the drawer; the power supply on its wall holder above the drawers of the section
+      const xc = (f.ix0 + f.ix1) / 2;
+      hwPutServoDrive(mbOf(R), xc, G.yB + 12, f.z0 + 16 + 20);
+      if (!servoDone.has(f.sec)) {
+        servoDone.add(f.sec);
+        const ds = G.fronts.filter(q => q.kind === 'drawer' && q.sec === f.sec);
+        const zLo = Math.min(...ds.map(q => q.z0)) + 16,
+          zHi = Math.max(...ds.map(q => q.z1));
+        // the profile covers the drawers (cut from 1170), the power supply stands beside it on the back wall, at the top of the drawers
+        hwPutServoBase(
+          mbOf(R),
+          xc,
+          G.yB + 12,
+          zLo,
+          Math.min(1170, zHi - zLo),
+          Math.max(zLo, zHi - 330),
+          Math.min(200, Math.max(0, (f.ix1 - f.ix0) / 2 - 90))
+        );
+      }
+    }
     const dbox = f.kind === 'drawer' && tbox ? hwDrawerModel(f.NL || 450) : null;
     if (dbox) hwPutDrawer(mb, dbox, (f.ix0 + f.ix1) / 2, f.ix1 - f.ix0 - 8, y0, f.z0 + 16);
     else if (f.kind === 'drawer' && c.showOpen) {
@@ -1999,6 +2064,10 @@ function cwPanelForm(e) {
   ]);
 }
 XT.casework = {
+  elecLoad: e =>
+    hwDrawerOpen(e.cfg) === 'servo' && cwGeom(e).fronts.some(f => f.kind === 'drawer')
+      ? { W: hwServoWatts(), V: 230, name: 'SERVO-DRIVE (блок питания Blum)' }
+      : null,
   /** The height of the product (`cfg.H`, 0 — to the ceiling): the top not above the underside of the finished ceiling. */
   zLim: (e, k) =>
     e.p && k === 'cfg.H'

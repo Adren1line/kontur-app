@@ -1,0 +1,30 @@
+{
+  "section": "plumbing",
+  "type": "wcone",
+  "brand": "TECE",
+  "series": "TECEone",
+  "name": "TECEone монтажный комплект для установки в застенные модули TECEprofil",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up; two plates that carry the bowl on the studs",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Монтажный комплект TECEone"
+    },
+    "mat1": {
+      "tag": "Монтажный комплект TECEone"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "bowlKit"
+  },
+  "ports": [],
+  "id": "tece-9880046",
+  "art": "9880046"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "flat-843",
+  "section": "furniture",
+  "type": "tvfix",
+  "brand": "—",
+  "series": "",
+  "art": "—",
+  "name": "Кронштейн плоский настенный, большой 843×461 (без производителя)",
+  "default": false,
+  "source": "customer OBJ «BRACKET TV», mm, Z up (the file sits far from the origin); the wall plates at the minimum Y (the wall plane), the rails towards +Y; the middle of the width and of the height is 0. The same shape as «bracket mounting LED tv» at the scale 2:1 (842.5/421.3, 66.8/33.4, 461.4/230.7)",
+  "units": "mm",
+  "axes": ["x", "y", "z"],
+  "origin": [-10285.0, 5558.8, 29395.55],
+  "materials": { "mat0": { "tag": "Кронштейн стационарный" } },
+  "parts": [],
+  "meta": { "kind": "tvfix", "w": 842.5, "h": 461.4, "d": 66.8 },
+  "ports": []
+}

@@ -25,6 +25,7 @@ export {
   elecSet,
   elecSockMethodSet
 } from './elec-api.js';
+export { furnSocketW } from './furn-load.js';
 export { initJunctionBoxes, jbAll, jbPortAt, jbPorts, jbSeries } from './junction-boxes.js';
 export { LCD, ceilAt, devCfgPanel, lightMesh } from './lights.js';
 export { panelDims, panelLayout, panelMeshes, panelSvgMM, renderPanelTab } from './panel.js';

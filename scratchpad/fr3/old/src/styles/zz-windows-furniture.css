@@ -1,0 +1,523 @@
+/* ===== Windows of the groups «Мебель» and «Прочее» on the common frame (uikit/window.js): the kitchen / island and case furniture constructors
+   (#kitdlg, #cwdlg), furniture drawings (#fddlg, #fdCadMenu), the sheet item (#shdlg), object parameters (#objdlg), the solid editor (#soldlg),
+   the stamp editor (#stampDlg), the sensor check (#arChk) and the floating panels: field notes (#arnDlg), the stage menu (#stageMenu), the array (#arraymenu).
+   Colours — only theme variables; 3D scenes — --scene. The drawing tables of the builders (#f4f2ee / #eeece6), the grey sheet bed (#8f949a)
+   and the white paper stay as they are. Loaded after zz-windows-finishes.css. ===== */
+
+/* ---- 12–14 kitchen, island and case furniture constructors: list | view | catalogue ---- */
+html .modal.win > .bldwin.win-dlg,
+html .modal.win > .fdwin.win-dlg {
+  height: min(900px, 100%);
+}
+.kitwin .win-cols > .win-left,
+.kitwin .win-cols > .win-right {
+  width: 250px;
+}
+.cwwin .win-cols > .win-left {
+  width: 270px;
+}
+.cwwin .win-cols > .win-right {
+  width: 290px;
+}
+.bldwin .win-cols > .win-main {
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.bld-side {
+  padding: 12px;
+}
+.bld-view {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.bld-cv2,
+.bld-cv3 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* the drafting table of the builders: the same in every theme */
+.bld-cv2 {
+  background: #f4f2ee;
+  cursor: pointer;
+}
+.bld-cv3 {
+  background: #eeece6;
+  cursor: grab;
+}
+.bld-hint {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+.bld-bottom {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  max-height: 250px;
+  overflow: auto;
+}
+.cwwin .bld-bottom {
+  padding: 8px 12px;
+  max-height: 190px;
+}
+.cwwin .fl input,
+.cwwin .fl select {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.cwwin .fl {
+  min-width: 0;
+}
+.bld-grid {
+  display: grid;
+  gap: 6px;
+}
+.bld-gtop {
+  margin-top: 6px;
+}
+.bld-sech {
+  margin-top: 10px;
+}
+.bld-item {
+  display: block;
+  width: 100%;
+  margin: 3px 0;
+  text-align: left;
+}
+.bld-wrap {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.bld-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.cwwin .bld-row {
+  gap: 14px;
+  align-items: baseline;
+}
+.bld-ttl {
+  align-self: center;
+}
+.bld-w {
+  width: 80px;
+}
+.bld-chk {
+  font-size: 11.5px;
+  margin: 4px 0;
+}
+.bld-det {
+  margin: 6px 0;
+}
+.bld-det > summary {
+  cursor: pointer;
+}
+.bld-hw {
+  font-size: 11.5px;
+  margin: 2px 0;
+  display: flex;
+  gap: 6px;
+}
+.bld-hw > span {
+  flex: 1;
+}
+.bld-z2 {
+  display: grid;
+  grid-template-columns: 1fr 70px;
+  gap: 4px;
+}
+.bld-zone {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+  margin: 4px 0;
+}
+.bld-zone.on {
+  outline: 2px solid var(--accent);
+}
+.bld-zrow {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+}
+.bld-n {
+  width: 70px;
+}
+.bld-gap {
+  flex: 1;
+}
+.bld-full {
+  width: 100%;
+}
+.bld-left {
+  text-align: left;
+}
+/* ---- 17 item from sheets ---- */
+.shwin .win-body {
+  padding: 10px;
+}
+.bld-bar {
+  margin-bottom: 8px;
+}
+.bld-tbl {
+  width: 100%;
+}
+.bld-qty {
+  width: 90px;
+}
+.bld-hx {
+  display: flex;
+  gap: 6px;
+  margin: 3px 0;
+}
+.bld-hx input:first-child {
+  flex: 1;
+}
+.bld-hx input[type='number'] {
+  width: 70px;
+}
+.shwin .peadd::before {
+  content: 'Добавить деталь:';
+  align-self: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+/* ---- 15 furniture drawings: sheets list | toolbar + sheet bed ---- */
+.fdwin .win-cols > .win-left {
+  width: 220px;
+}
+.fd-list {
+  padding: 10px;
+}
+.fdwin .win-cols > .win-main {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.fd-bar {
+  flex: none;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.fd-join {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+/* the bed under the paper sheet: the same grey in every theme */
+.fd-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: #8f949a;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.fd-sheet {
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  width: min(100%, 1300px);
+  aspect-ratio: 420/297;
+}
+
+/* ---- 11 object parameters: sections | form | preview with view tabs ---- */
+html .modal.win > .odwin.win-dlg {
+  height: min(820px, 100%);
+}
+.odwin .win-cols {
+  grid-template-columns: 170px minmax(300px, 390px) minmax(0, 1fr);
+}
+.odwin .win-cols > .win-left {
+  width: auto;
+}
+.odwin .win-cols > .win-main {
+  padding: 0;
+  border-right: 1px solid var(--line);
+}
+.odwin .win-cols > .win-right {
+  width: auto;
+  min-width: 0;
+  border-left: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.od-views {
+  padding-top: 6px;
+}
+.od-views:empty {
+  display: none;
+}
+.odwin #odPrev {
+  flex: 1 1 auto;
+}
+.od-none {
+  padding: 12px;
+}
+
+/* ---- 25 solid editor: tools | view toolbar + stage | side panel ---- */
+html .modal.win > .solwin.win-dlg {
+  height: min(940px, 100%);
+}
+.solwin .win-cols > .win-left {
+  width: 112px;
+}
+.solwin .win-cols > .win-right {
+  width: 300px;
+}
+.solwin .soltools {
+  border-right: 0;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.solwin .win-cols > .win-main {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sol-bar {
+  display: flex;
+  gap: 14px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.solwin .solstage {
+  flex: 1 1 auto;
+}
+.solwin .solside {
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* ---- 29 stamp editor: sketch | cell form ---- */
+#stampDlg .win-cols > .win-right {
+  width: 360px;
+}
+.stwin-side {
+  padding: 12px 14px;
+  min-width: 0;
+}
+.stwin-side .shrow2 > .fl {
+  flex: 1;
+  min-width: 0;
+}
+.stwin-side input,
+.stwin-side select,
+.stwin-side textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* ---- 35 field notes (floating panel) ---- */
+.arnrow {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.arnrow.on {
+  background: var(--panel2);
+}
+.arn-head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.arn-chip {
+  color: #fff;
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+.arn-text {
+  margin: 4px 0;
+}
+.arn-photo {
+  width: 100%;
+  border-radius: 6px;
+  margin: 4px 0;
+}
+.arn-btns {
+  margin-top: 4px;
+}
+
+/* ---- 36 sensor check: above the AR view (z-index 200) ---- */
+html #arChk.modal.win {
+  z-index: 210;
+}
+.archk .r {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.archk .r i {
+  font-style: normal;
+  width: 18px;
+  flex: none;
+  font-weight: 700;
+}
+.archk .r.ok i {
+  color: var(--ok);
+}
+.archk .r.no i {
+  color: var(--danger);
+}
+.archk .r.na i {
+  color: var(--muted);
+}
+.archk .fix {
+  background: var(--panel2);
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.archk .fix b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ---- 38 stage menu (floating panel) ---- */
+#stageMenu.win-float {
+  width: min(300px, calc(100vw - 24px));
+}
+.stgmenu .win-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+}
+.stgmenu .win-body > .btn {
+  text-align: left;
+  border-color: transparent;
+  background: none;
+}
+.stgmenu .win-body > .btn:hover {
+  background: var(--panel2);
+}
+.stgmenu .stgmrow {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.stgmenu .stgmrow > .btn {
+  border-color: transparent;
+  background: none;
+}
+.stgmenu .stgmrow > .btn:hover {
+  background: var(--panel2);
+}
+.stgmenu .stgmrow > .btn:first-child,
+.stgmenu .stgmrow > input {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.stgmenu .mh {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 8px 8px 2px;
+}
+.stgmenu .fl {
+  padding: 2px 8px 6px;
+}
+.stgmenu input[type='number'] {
+  width: 110px;
+}
+
+/* ---- phone: the columns go one under another, the drawing / 3D first with a real height ---- */
+@media (max-width: 760px) {
+  .bldwin .win-cols,
+  .odwin .win-cols,
+  .solwin .win-cols {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .bldwin .win-cols > *,
+  .odwin .win-cols > *,
+  .solwin .win-cols > * {
+    flex: none;
+    min-width: 0;
+  }
+  .bldwin .win-cols > .win-left,
+  .bldwin .win-cols > .win-right,
+  .odwin .win-cols > .win-left,
+  .odwin .win-cols > .win-right,
+  .solwin .win-cols > .win-left,
+  .solwin .win-cols > .win-right {
+    width: auto;
+    max-height: none;
+  }
+  .bldwin .win-cols > .win-main,
+  .solwin .win-cols > .win-main {
+    order: -1;
+    height: 62vh;
+    min-height: 320px;
+  }
+  .bld-bottom {
+    max-height: 30vh;
+  }
+  .odwin .win-cols > .win-left {
+    order: 0;
+  }
+  .odwin .win-cols > .win-right {
+    order: 1;
+    height: 46vh;
+  }
+  .odwin .win-cols > .win-main {
+    order: 2;
+    overflow: visible;
+    border-right: 0;
+  }
+  #odNav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  #odNav button {
+    white-space: nowrap;
+  }
+  .solwin .soltools {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 0;
+  }
+  .fdwin .win-cols > .win-main {
+    overflow: visible;
+  }
+  .fd-view {
+    min-height: 60vh;
+  }
+  .fdwin .win-cols > .win-left {
+    width: auto;
+  }
+  #stampDlg .win-cols > .win-right {
+    width: auto;
+  }
+}

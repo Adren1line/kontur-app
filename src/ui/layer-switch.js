@@ -10,9 +10,9 @@ import { selEnts } from '../blocks/commands/index.js';
 import { esc, log } from '../blocks/uikit/index.js';
 import { dirty } from '../blocks/view2d/index.js';
 import { V3, sync3D } from '../blocks/view3d/index.js';
-import { S, documentState } from '../core/document.js';
+import { S, documentState, lswCtx } from '../core/document.js';
 import { $ } from '../core/env.js';
-import { OVERLAYS, OV_GROUPS, OV_LABEL, OV_STATES } from '../core/overlays.js';
+import { OVERLAYS, OV_GROUPS, OV_LABEL, OV_STATES, ovResolve } from '../core/overlays.js';
 import { renderLayers } from './layers-panel.js';
 
 export const LSW_GROUPS = [
@@ -61,8 +61,17 @@ const LSW_PRESETS = {
   ]
 };
 const LSW = { saved: null, open: false };
+/** The viewport the popup edits now, or null (the model). */
+const lswVp = () => (lswCtx.vp ? lswCtx.vp() : null);
+/** Section state to show: the viewport's own, else what it takes from the model. */
+const lswShown = (g, it) => (it && it.layers && it.layers[g]) || lswState(g);
 /** Sets the state of a calculation overlay of the model (S.x.ovl; 'on' is not stored); `null` id — all of them. */
 function ovlSet(id, st) {
+  const it = lswVp();
+  if (it) {
+    lswCtx.ovSet(it, id, id ? st : st === 'on' ? 'on' : 'off');
+    return lswCtx.commit(it);
+  }
   const x = S.x;
   const ids = id ? [id] : OVERLAYS.map(o => o.id);
   if (st === 'on') {
@@ -76,7 +85,9 @@ function ovlSet(id, st) {
 }
 /** HTML of the section «Расчёты и подписи» of the layer popup: every overlay of the registry with «видно / тускло / нет». */
 function ovlHTML() {
-  const cur = id => (S.x && S.x.ovl && OV_STATES.includes(S.x.ovl[id]) ? S.x.ovl[id] : 'on');
+  const vp = lswVp();
+  const cur = id =>
+    vp ? ovResolve(id, vp, S.x) : S.x && S.x.ovl && OV_STATES.includes(S.x.ovl[id]) ? S.x.ovl[id] : 'on';
   return (
     `<div class="lswh"><b>Расчёты и подписи</b></div>` +
     `<div class="lswp"><button class="btn" data-ovall="off">Всё скрыть</button><button class="btn" data-ovall="on">Всё показать</button></div>` +
@@ -112,17 +123,34 @@ function lswState(gid) {
   return 'mix';
 }
 function lswSet(gid, st) {
+  const it = lswVp();
+  if (it) {
+    it.layers = it.layers || {};
+    it.layers[gid] = st;
+    it.preset = '';
+    return;
+  }
   for (const l of lswLayers(gid)) {
     l.on = st !== 'off';
     l.dim = st === 'dim';
   }
 }
-const lswSnap = () => S.layers.map(l => [l.name, l.on, !!l.dim]);
+const lswSnap = () => {
+  const it = lswVp();
+  return it ? JSON.stringify(it.layers || null) : S.layers.map(l => [l.name, l.on, !!l.dim]);
+};
+/** Ends an edit of the sheet viewport: redraw (the model is not touched). */
+const lswVpDone = it => {
+  lswCtx.commit(it);
+  lswRender();
+};
 /** Applies a preset: groups not mentioned are switched on. */
 function lswPreset(k) {
   const P_ = (LSW_PRESETS[k] || LSW_PRESETS.all)[1];
   LSW.saved = LSW.saved || lswSnap();
   for (const [gid] of [...LSW_GROUPS, ['other']]) lswSet(gid, P_[gid] || 'on');
+  const it = lswVp();
+  if (it) return lswVpDone(it);
   lswApply();
 }
 /** Isolates the layers of the selection: they stay on, the rest is dimmed. */
@@ -130,6 +158,12 @@ function lswIsolate() {
   const names = new Set(selEnts().map(e => e.layer));
   if (!names.size) return log('Сначала выберите объекты', true);
   LSW.saved = LSW.saved || lswSnap();
+  const it = lswVp();
+  if (it) {
+    const gs = new Set([...names].map(lswGroupOf));
+    for (const [gid] of [...LSW_GROUPS, ['other']]) lswSet(gid, gs.has(gid) ? 'on' : 'dim');
+    return lswVpDone(it);
+  }
   for (const l of S.layers) {
     l.on = true;
     l.dim = !names.has(l.name);
@@ -137,6 +171,14 @@ function lswIsolate() {
   lswApply();
 }
 function lswRestore() {
+  const it = lswVp();
+  if (it) {
+    it.layers = typeof LSW.saved === 'string' ? JSON.parse(LSW.saved) : null;
+    it.preset = '';
+    LSW.saved = null;
+    return lswVpDone(it);
+  }
+  if (typeof LSW.saved === 'string') LSW.saved = null;
   if (!LSW.saved) {
     for (const l of S.layers) {
       l.on = true;
@@ -166,15 +208,16 @@ export function lswRender() {
   const pop = $('#lswPop');
   if (!pop) return;
   const lab = { on: 'вкл', dim: 'тускло', off: 'выкл' };
+  const vp = lswVp();
   const groups = [...LSW_GROUPS.map(([g, n]) => [g, n]), ['other', 'Прочее']].filter(([g]) => lswLayers(g).length);
   pop.innerHTML =
-    `<div class="lswh"><b>Видимость по разделам</b><button class="btn" data-lsw="close" aria-label="Закрыть">×</button></div>` +
+    `<div class="lswh"><b>${vp && lswCtx.title ? 'Видимость: ' + esc(lswCtx.title(vp)) : 'Видимость по разделам'}</b><button class="btn" data-lsw="close" aria-label="Закрыть">×</button></div>` +
     `<div class="lswp">${Object.entries(LSW_PRESETS)
       .map(([k, [n]]) => `<button class="btn" data-lswp="${k}">${esc(n)}</button>`)
       .join('')}</div>` +
     groups
       .map(([g, n]) => {
-        const st = lswState(g);
+        const st = lswShown(g, vp);
         return `<div class="lswr"><span title="${esc(
           lswLayers(g)
             .map(l => l.name)
@@ -184,7 +227,7 @@ export function lswRender() {
           .join('')}</span></div>`;
       })
       .join('') +
-    `<div class="lswp"><button class="btn" data-lsw="iso">Изолировать выделенное</button><button class="btn" data-lsw="back">Вернуть как было</button></div><p class="hint">«Тускло» — слой виден полупрозрачным (в 3D — рентген): ориентир, не мешающий работать.</p>` +
+    `<div class="lswp"><button class="btn" data-lsw="iso">Изолировать выделенное</button><button class="btn" data-lsw="back">Вернуть как было</button>${vp ? '<button class="btn" data-lsw="model">Как в модели</button>' : ''}</div><p class="hint">«Тускло» — слой виден полупрозрачным (в 3D — рентген): ориентир, не мешающий работать.</p>` +
     ovlHTML();
   pop.querySelectorAll('[data-ovid]').forEach(b => (b.onclick = () => ovlSet(b.dataset.ovid, b.dataset.ovs)));
   pop.querySelectorAll('[data-ovall]').forEach(b => (b.onclick = () => ovlSet(null, b.dataset.ovall)));
@@ -194,6 +237,7 @@ export function lswRender() {
       (b.onclick = () => {
         LSW.saved = LSW.saved || lswSnap();
         lswSet(b.dataset.lswg, b.dataset.lsws);
+        if (vp) return lswVpDone(vp);
         lswApply();
       })
   );
@@ -204,6 +248,12 @@ export function lswRender() {
         if (a === 'close') lswToggle(false);
         if (a === 'iso') lswIsolate();
         if (a === 'back') lswRestore();
+        if (a === 'model' && vp) {
+          vp.layers = null;
+          vp.preset = '';
+          vp.ovl = null;
+          lswVpDone(vp);
+        }
       })
   );
   const n = S.layers.filter(l => !l.on || l.dim).length + Object.keys((S.x && S.x.ovl) || {}).length;

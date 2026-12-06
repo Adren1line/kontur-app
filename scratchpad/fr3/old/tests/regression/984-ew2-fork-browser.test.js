@@ -1,0 +1,129 @@
+// ew2 in a real browser (playwright): the N bar with the fork lugs where the rings would overlap; pictures tests/out/ew2-*.png (KONTUR_BEFORE=1 + KONTUR_DIST=<old dist>: tests/out/ew2-before-*.png); no page errors.
+// @timeout 600
+(async () => {
+  try {
+    const fs = require('fs'),
+      path = require('path'),
+      http = require('http');
+    const { chromium } = require('/opt/node-tools/node_modules/playwright');
+    const ok = (c, m) => {
+      if (!c) throw new Error(m);
+    };
+    const ROOT = path.join(__dirname, '..', '..');
+    const BEFORE = !!process.env.KONTUR_BEFORE;
+    const DIST = process.env.KONTUR_DIST || path.join(ROOT, 'dist');
+    const OUT = path.join(ROOT, 'tests', 'out');
+    const PRE = BEFORE ? 'ew2-before-' : 'ew2-';
+    fs.mkdirSync(OUT, { recursive: true });
+    const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
+    const IDS = ['merlin-gerin-mcb-2p-c60n', 'merlin-gerin-mcb-1p', 'merlin-gerin-rcbo-dpn-vigi'];
+    if (!BEFORE) for (const id of IDS) ok(fs.existsSync(path.join(DIST, 'models', id + '.kmb')), id + ' is not built (npm run build)');
+    const hits = [];
+    const srv = http.createServer((q, r) => {
+      const f = path.join(DIST, decodeURIComponent(q.url.split('?')[0]));
+      if (/\.kmb$/.test(f)) hits.push(path.basename(f));
+      if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
+        r.statusCode = 404;
+        return r.end();
+      }
+      r.setHeader('content-type', f.endsWith('.html') ? 'text/html' : 'application/octet-stream');
+      r.end(fs.readFileSync(f));
+    });
+    await new Promise(r => srv.listen(0, '127.0.0.1', r));
+    const port = srv.address().port;
+    const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+    try {
+      const pg = await (await b.newContext({ viewport: { width: 1000, height: 760 } })).newPage();
+      const errs = [];
+      pg.on('pageerror', e => errs.push(e.message));
+      await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => {
+        const m = r
+          .request()
+          .url()
+          .match(/three@0\.128\.0\/(.*)$/);
+        if (m && fs.existsSync(path.join(THREE_DIR, m[1])))
+          return r.fulfill({ body: fs.readFileSync(path.join(THREE_DIR, m[1])), contentType: 'application/javascript' });
+        return r.abort();
+      });
+      await pg.goto(`http://127.0.0.1:${port}/kontur.html`);
+      await pg.waitForFunction(() => window.__kontur && window.__kontur.sample, null, { timeout: 60000 });
+      const idle = () =>
+        pg.waitForFunction(
+          () => {
+            const K = window.__kontur;
+            return K.V3.objs && K.V3.objs.size > 0 && !(K.perf.sync3DBusy && K.perf.sync3DBusy());
+          },
+          null,
+          { timeout: 300000 }
+        );
+      const cam = (x, y, z, dist, az, el) =>
+        pg.evaluate(
+          ({ x, y, z, dist, az, el }) => {
+            const K = window.__kontur,
+              V3 = K.V3;
+            const t = new THREE.Vector3(x, y, z);
+            const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el));
+            V3.ctl.target.copy(t);
+            V3.cam.position.copy(t).addScaledVector(dir, dist);
+            V3.cam.lookAt(t);
+            V3.ctl.update();
+            V3.ctl.dispatchEvent({ type: 'change' });
+            K.req3 && K.req3();
+          },
+          { x, y, z, dist, az, el }
+        );
+      const shot = async name => {
+        await pg.waitForTimeout(900);
+        await pg.evaluate(() => window.__kontur.V3.ctl.domElement.setAttribute('data-visual3d', ''));
+        await pg.locator('[data-visual3d]').screenshot({ path: path.join(OUT, PRE + name + '.png'), timeout: 180000 });
+      };
+      await pg.evaluate(() => {
+        window.__kontur.sample('flat');
+        window.__kontur.setView('3d');
+      });
+      await idle();
+      await pg.waitForTimeout(3000);
+      // a panel on a wall: row 1 — the input, RCD, breakers with groups, the N and PE buses; row 2 — the relays, the indicator, a 4-pole breaker
+      await pg.evaluate(() => {
+        const K = window.__kontur;
+        K.S.ents.length = 0;
+        K.addEnt({ type: 'wall', a: K.P(-500, 100), b: K.P(6500, 100), th: 200, h: 2700, z: 0, wt: K.S.curWt, layer: 'Стены' });
+        const P_ = K.S.x.panel;
+        P_.auto = true;
+        P_.box = 54;
+        P_.cover = false;
+        P_.door = 'none';
+        const row1 = ['main2', 'mcb1', 'mcb1', 'rcbo', 'mcb2', 'nbus', 'pebus'];
+        const row2 = ['uzo', 'mcb4', 'imp', 'irel', 'ind', 'meter6'];
+        let n = 1,
+          g = 1;
+        P_.mods = [];
+        for (const [ri, row] of [row1, row2].entries())
+          for (const k of row) P_.mods.push({ id: 'm' + n++, k, r: '', g: /^(mcb|rcbo)/.test(k) ? [g++] : [], label: '', row: ri });
+        K.addEnt({ type: 'dev', kind: 'panel', p: K.P(1500, 0), rot: 0, z: 1700, layer: 'Электрика' });
+        K.changed();
+        K.setView('3d');
+      });
+      await idle();
+      await pg.waitForTimeout(8000);
+      await cam(1500, -60, 1700, 1000, 0, 0.0);
+      await shot('din-front');
+      await cam(1500, -60, 1700, 900, 0.7, 0.35);
+      await shot('din-wide');
+      // the N bar of the row 1: x = 1482.5 ... 1552, z = 1825, the front face of the bar y = -74
+      await cam(1500, -74, 1830, 110, 0.0, 0.0);
+      await shot('bus-front');
+      await cam(1500, -74, 1830, 120, 0.3, 0.3);
+      await shot('bus-oblique');
+      await cam(1495, -76, 1826, 45, 0.25, 0.15);
+      await shot('fork-macro');
+      ok(!errs.length, 'page errors: ' + errs.join('; '));
+    } finally {
+      await b.close();
+      srv.close();
+    }
+    console.log('ALL OK');
+  } catch (err) {
+    console.log('ERR', err.stack);
+  }
+})();

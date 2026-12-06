@@ -255,6 +255,8 @@ export function dimTxt(v, st) {
   if (st.unit === 'м') return (q / 1000).toFixed(r >= 10 ? 2 : 3).replace('.', sep);
   return dec ? fix(q, dec) : String(Math.round(q));
 }
+/** The program clipboard is one for the model and the sheets: `kind` is where the last copy / cut was made ('model' | 'sheet' | null); the data lie in ui/context-menu.js (model) and views/sheet-ui.js (sheets). */
+export const clipState = { kind: null };
 /** Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers. */
 export const uiHooks = {};
 const vpVis = e => (e.vp == null || e.vp === docView.vp) && stVis(e);
@@ -396,6 +398,13 @@ export function ovDraw(id, fn, c) {
   }
   return true;
 }
+/**
+ * The target of the switcher on a sheet (set by views/sheet-ui.js): while a plan viewport is selected or entered the popup edits
+ * ONLY that viewport (its own it.layers by sections and it.ovl), never the model or the same view on another sheet.
+ * vp() — the viewport item or null (the model); title(it) — «<лист> / <вид>»; ovSet(it, id, st) — sets an overlay of the viewport;
+ * commit(it) — redraws (and re-applies the layers when the viewport is entered).
+ */
+export const lswCtx = { vp: null, title: null, ovSet: null, commit: null };
 /** Pen width w, thinner while a dimmed overlay is drawn. */
 export const ovW = w => (ovState.dim > 0 ? w * OV_DIM.line : w);
 /** The overlay an element is made of (`ovl` of its record XT.<type>), or undefined. */

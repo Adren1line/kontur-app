@@ -1,0 +1,10 @@
+<html><body style="margin:0;background:#fff"><script src="file:///tmp/three/build/three.min.js"></script>
+<script src="file:///tmp/three/examples/js/loaders/OBJLoader.js"></script><script src="file:///tmp/three/examples/js/loaders/MTLLoader.js"></script><script>
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(700,700);r.setClearColor(0xffffff);document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,0.6));const l=new THREE.DirectionalLight(0xffffff,0.6);l.position.set(1,-2,3);sc.add(l);
+const go=m=>{const L=new THREE.OBJLoader();if(m)L.setMaterials(m);L.load("file:///home/claude/kontur-src/.claude/worktrees/fk3/models/src/furniture/leg/kleg-100/model.obj",o=>{o.traverse(c=>{if(c.material)(Array.isArray(c.material)?c.material:[c.material]).forEach(x=>x.side=THREE.DoubleSide)});sc.add(o);window.obj=o;window.ready=1})};
+const mtl="model.mtl";
+if(mtl){const M=new THREE.MTLLoader();M.setPath("file:///home/claude/kontur-src/.claude/worktrees/fk3/models/src/furniture/leg/kleg-100/");M.load(mtl,m=>{m.preload();go(m)},undefined,()=>go())}else go();
+window.shot=(d,u)=>{const b=new THREE.Box3().setFromObject(obj),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3()).length()*0.6;
+const cam=new THREE.OrthographicCamera(-s,s,s,-s,-1e6,1e6);cam.up.set(...u);cam.position.copy(c).add(new THREE.Vector3(...d).multiplyScalar(s*4));cam.lookAt(c);r.render(sc,cam);return r.domElement.toDataURL()};
+</script></body></html>

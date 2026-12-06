@@ -1,0 +1,43 @@
+{
+  "id": "blum-174h7130i",
+  "section": "furniture",
+  "type": "plate",
+  "brand": "Blum",
+  "series": "Ответные планки",
+  "art": "174H7130I",
+  "name": "Ответная планка 174H7130I",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 174H7130I ответная планка",
+      "col": "#c4c8cc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      23.1,
+      51.6,
+      56.3
+    ],
+    "kind": "plate",
+    "backX": 3,
+    "tipX": -10.7,
+    "height": 23.1,
+    "holeZ": 16,
+    "holeD": 5,
+    "holeSpacing": 32,
+    "lift": 3,
+    "liftSrc": "https://publications.blum.com/2024/catalogue/ru/152/ (суффикс …00 → 0 мм, …30 → 3 мм)",
+    "src": "https://publications.blum.com/2024/catalogue/ru/152/",
+    "mount": "back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)"
+  },
+  "ports": []
+}

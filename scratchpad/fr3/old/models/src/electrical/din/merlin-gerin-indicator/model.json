@@ -1,0 +1,125 @@
+{
+  "id": "merlin-gerin-indicator",
+  "section": "electrical",
+  "type": "din",
+  "brand": "Merlin Gerin",
+  "series": "Multi 9",
+  "art": "уточнить",
+  "name": "Merlin Gerin Multi 9, модуль световой сигнализации (две лампы)",
+  "default": false,
+  "source": "owner OBJ (SketchUp, ImageToStl) of the archive el1, folder «Sans+titre (1)», mm, Z up; 1 модуль, две зелёные сигнальные линзы; бренд по форме и надписи на модели (папка «Sans titre (1)»). Item frame: x across (left edge = 0), the rail seat (rear feet) at y = 0, the front at -y, z = 0 on the axis of the rail (middle of the height).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    -18,
+    41.5,
+    38.5
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Аппарат щита: Корпус"
+    },
+    "mat1": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat2": {
+      "tag": "Аппарат щита: Рычаг и окна"
+    },
+    "mat3": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat4": {
+      "tag": "Аппарат щита: Рычаг"
+    },
+    "mat5": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat6": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat7": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat8": {
+      "tag": "Аппарат щита: деталь"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kinds": [
+      "ind"
+    ],
+    "mod": 1,
+    "poles": 1,
+    "w": 18,
+    "from": "Sans+titre (1)"
+  },
+  "terminalSeeds": {
+    "t": [
+      [
+        4.75,
+        -23
+      ]
+    ],
+    "b": [
+      [
+        4.75,
+        -23
+      ]
+    ]
+  },
+  "ports": [
+    {
+      "id": "t0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        -13.25,
+        18.5,
+        77
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма верхняя 1: окно 8×7.5 мм, глубина 9 мм",
+      "size": [
+        8,
+        7.5
+      ],
+      "depth": 9,
+      "pole": 0
+    },
+    {
+      "id": "b0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        -13.25,
+        18.5,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма нижняя 1: окно 8×7.5 мм, глубина 9 мм",
+      "size": [
+        8,
+        7.5
+      ],
+      "depth": 9,
+      "pole": 0
+    }
+  ]
+}

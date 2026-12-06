@@ -1,0 +1,40 @@
+{
+  "id": "blum-z10v1000-01",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10V1000.01",
+  "name": "Соединительный узел SERVO-DRIVE Z10V1000.01",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>": {
+      "tag": "Blum Z10V1000.01 узел SERVO-DRIVE Z10V1000.01",
+      "col": "#d4d7da"
+    },
+    "<auto>1": {
+      "tag": "Blum Z10V1000.01 узел SERVO-DRIVE Z10V1000.01",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      15,
+      56,
+      27.3
+    ],
+    "kind": "servo-node",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "каталог (стр. 468): соединительный узел Z10V100E.01 (в имени файла «0» вместо «E» — вероятно тот же узел), SZ; уточнить"
+}

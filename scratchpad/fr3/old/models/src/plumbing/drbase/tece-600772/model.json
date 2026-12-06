@@ -1,0 +1,40 @@
+{
+  "id": "tece-600772",
+  "section": "plumbing",
+  "type": "drbase",
+  "brand": "TECE",
+  "series": "TECEdrainline",
+  "art": "600772",
+  "name": "Основа для плитки TECEdrainline под плитку (plate II) 700",
+  "default": false,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    67
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 600772: Основа для плитки TECEdrainline под плитку (plate II) 700"
+    },
+    "mat1": {
+      "tag": "TECE 600772: Основа для плитки TECEdrainline под плитку (plate II) 700"
+    },
+    "mat2": {
+      "tag": "TECE 600772: Основа для плитки TECEdrainline под плитку (plate II) 700"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "dl",
+    "L": 700,
+    "w": 65
+  },
+  "ports": []
+}

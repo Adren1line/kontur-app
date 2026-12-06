@@ -1,0 +1,375 @@
+/* ===== touch screens (v40.4): selection bar, dialogs, specification ===== */
+
+/* ---------- selection bar: phone and tablet ---------- */
+#selBar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  width: min(440px, calc(100% - 16px));
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--panel);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.14),
+    0 8px 24px rgba(0, 0, 0, 0.18);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#selBar::-webkit-scrollbar {
+  display: none;
+}
+#selBar .sbn {
+  display: none;
+}
+#selBar button {
+  flex: 1 1 0;
+  min-width: 52px;
+  padding: 6px 2px 5px;
+  border-radius: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: var(--fg);
+  font-size: 11px;
+  line-height: 1.1;
+}
+#selBar button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#selBar button:active {
+  background: var(--panel2);
+}
+#selBar button.danger {
+  color: var(--danger, #e5484d);
+}
+#propChip {
+  display: none !important;
+}
+
+/* ---------- dialogs on a phone: full screen, nothing runs off the right edge ---------- */
+html[data-form='phone'] .modal > .dlg,
+html[data-form='phone'] .modal > .dlg.mini {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+html[data-form='phone'] .modal {
+  padding: 0 !important;
+}
+html[data-form='phone'] .modal .dlgh {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  flex: none;
+  padding-top: max(8px, env(safe-area-inset-top, 0px));
+  gap: 8px;
+  flex-wrap: wrap;
+}
+html[data-form='phone'] .modal .dlgh h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 16px;
+}
+/* the close button: always visible, large */
+html[data-form='phone'] .modal .dlgh .x,
+html[data-form='phone'] .modal .dlgh [id$='Close'],
+html[data-form='phone'] .modal .dlgh [id$='X'] {
+  order: -1;
+  flex: none;
+  min-width: 40px;
+  min-height: 40px;
+  font-size: 22px;
+}
+html[data-form='phone'] .modal .dlg > :not(.dlgh) {
+  min-width: 0;
+  max-width: 100%;
+}
+/* the body of a dialog scrolls; wide content (tables, 1:1 drawings) scrolls sideways inside it */
+html[data-form='phone'] .modal .dlg > :not(.dlgh):not(.tabsrow):not(.stabs) {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-form='phone'] .modal .tabsrow,
+html[data-form='phone'] .modal .seg {
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+  flex: none;
+}
+html[data-form='phone'] .modal .tabsrow button,
+html[data-form='phone'] .modal .seg button {
+  flex: none;
+}
+html[data-form='phone'] .modal .tblwrap,
+html[data-form='phone'] .modal .mtblwrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+html[data-form='phone'] .modal table {
+  font-size: 13px;
+}
+html[data-form='phone'] .modal table input,
+html[data-form='phone'] .modal table select {
+  min-width: 64px;
+}
+/* side-by-side columns of builders (palette | drawing | properties) stack on a phone */
+html[data-form='phone'] .modal .cols,
+html[data-form='phone'] .modal .split,
+html[data-form='phone'] .modal [data-phone='stack'] {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+}
+html[data-form='phone'] .modal .cols > *,
+html[data-form='phone'] .modal .split > *,
+html[data-form='phone'] .modal [data-phone='stack'] > * {
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  max-height: none !important;
+}
+html[data-form='phone'] .modal .form {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html[data-form='phone'] .modal .btnrow {
+  flex-wrap: wrap;
+}
+html[data-form='phone'] .modal svg,
+html[data-form='phone'] .modal canvas {
+  max-width: none;
+}
+
+/* ---------- specification on a phone: each row is a card ---------- */
+#stage.v-spec #cvBtns {
+  display: none;
+}
+html[data-form='phone'] #spec {
+  padding: 12px 12px 24px;
+  font-size: 14px;
+}
+html[data-form='phone'] #spec h2 {
+  font-size: 20px;
+  margin-top: 4px;
+}
+html[data-form='phone'] #spec table.sp,
+html[data-form='phone'] #spec table.sp tbody {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+html[data-form='phone'] #spec table.sp thead {
+  display: none;
+}
+html[data-form='phone'] #spec table.sp tr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--line);
+}
+html[data-form='phone'] #spec table.sp td {
+  display: block;
+  padding: 0;
+  border: 0 !important;
+  text-align: left !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: none !important;
+}
+/* first cell — the name across the whole card, the rest in a row under it */
+html[data-form='phone'] #spec table.sp td:first-child {
+  flex: 1 1 100%;
+  font-weight: 500;
+}
+html[data-form='phone'] #spec table.sp td:not(:first-child) {
+  display: inline;
+  color: var(--muted);
+  font-size: 13px;
+}
+html[data-form='phone'] #spec table.sp td[data-l]:not(:first-child)::before {
+  content: attr(data-l) ': ';
+}
+html[data-form='phone'] #spec table.sp tr.cat td,
+html[data-form='phone'] #spec table.sp tr.tot td {
+  font-weight: 600;
+  color: var(--fg);
+}
+html[data-form='phone'] #spec .tblwrap {
+  overflow: visible;
+}
+
+/* ---------- the specification table on a phone ---------- */
+html[data-form='phone'] #spec table.sp {
+  min-width: 0 !important;
+}
+html[data-form='phone'] .pnsvg {
+  overflow-x: auto;
+  max-width: 100%;
+  flex: none;
+}
+html[data-form='phone'] .pnwrap > * {
+  flex: none;
+  min-width: 0;
+}
+html[data-form='phone'] .pnpal {
+  max-height: 40vh;
+}
+html[data-form='phone'] #tools .wsbtn {
+  white-space: nowrap;
+  padding: 0 10px;
+  width: auto;
+}
+
+/* ---------- dialog tables on a phone: one card per row, each value with its column name ---------- */
+html:not([data-form='desk']) .modal table.cards,
+html:not([data-form='desk']) .modal table.cards tbody {
+  display: block;
+  width: 100%;
+  min-width: 0 !important;
+}
+html:not([data-form='desk']) .modal table.cards thead {
+  display: none;
+}
+html:not([data-form='desk']) .modal table.cards tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 10px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+html:not([data-form='desk']) .modal table.cards td {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 !important;
+  border: 0 !important;
+  text-align: left !important;
+  min-width: 0;
+  font-size: 13px;
+}
+html:not([data-form='desk']) .modal table.cards td[data-l]::before {
+  content: attr(data-l);
+  font-size: 11px;
+  color: var(--muted);
+}
+/* the name of a row and its first field span the card; empty cells take no room */
+html:not([data-form='desk']) .modal table.cards td:nth-child(2),
+html:not([data-form='desk']) .modal table.cards td:has(> input:not([type='color']):not([type='checkbox'])) {
+  grid-column: 1/-1;
+}
+html:not([data-form='desk']) .modal table.cards td:empty {
+  display: none;
+}
+html:not([data-form='desk']) .modal table.cards td input:not([type='checkbox']):not([type='color']),
+html:not([data-form='desk']) .modal table.cards td select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap, 40px);
+}
+html:not([data-form='desk']) .modal table.cards td .btn,
+html:not([data-form='desk']) .modal table.cards td button {
+  align-self: flex-start;
+  min-height: var(--tap, 40px);
+}
+html:not([data-form='desk']) .modal .tblwrap:has(table.cards) {
+  overflow: visible;
+  border-radius: 10px;
+}
+
+/* mouse hints over the 3D views mean nothing to a finger */
+html[data-touch='1'] #cw3hint,
+html[data-touch='1'] #kd3hint,
+html[data-touch='1'] .modal .hint[id$='3hint'] {
+  display: none !important;
+}
+
+/* ---------- the panel (щит) on a phone: the board first, then what is selected, the palette last ---------- */
+html[data-form='phone'] .pnwrap {
+  display: flex !important;
+  flex-direction: column;
+  gap: 10px;
+}
+html[data-form='phone'] .pnwrap > .pnsvg {
+  order: -2;
+}
+html[data-form='phone'] .pnwrap > .pnedit {
+  order: -1;
+}
+html[data-form='phone'] .pnpal {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  max-height: none !important;
+  gap: 6px;
+}
+html[data-form='phone'] .pnpal .btn {
+  flex: 1 1 46%;
+  min-height: 40px;
+  font-size: 13px;
+}
+html[data-form='phone'] .pnpal > :not(.btn) {
+  flex: 1 1 100%;
+}
+
+/* ---------- specification on a phone: quantity at the right of the name ---------- */
+html[data-form='phone'] #spec table.sp tr:not(.cat):not(.tot) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+html[data-form='phone'] #spec table.sp tr:not(.cat):not(.tot) td:first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+html[data-form='phone'] #spec table.sp tr:not(.cat):not(.tot) td.n:not([data-l]) {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--fg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right !important;
+  font-family: var(--f-ui);
+}
+html[data-form='phone'] #spec table.sp tr:not(.cat):not(.tot) td.n:not([data-l]) + td {
+  grid-column: 2;
+  grid-row: 2;
+  text-align: right !important;
+}
+html[data-form='phone'] #spec table.sp tr:not(.cat):not(.tot) td[data-l] {
+  grid-column: 1 / -1;
+}
+html[data-form='phone'] #spec h3 {
+  position: sticky;
+  top: -12px;
+  z-index: 2;
+  margin: 18px -12px 4px;
+  padding: 8px 12px;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--line);
+}
+html[data-form='phone'] #spec .sub {
+  font-size: 13px;
+}
+html[data-form='phone'] .modal table.cards td,
+html[data-form='phone'] .modal table.cards td::before {
+  font-family: var(--f-ui);
+}

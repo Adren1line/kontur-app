@@ -1,0 +1,77 @@
+{
+  "id": "viega-multiplex",
+  "section": "plumbing",
+  "type": "bsif",
+  "brand": "Viega",
+  "series": "Multiplex",
+  "art": "уточнить",
+  "name": "Сифон Viega Multiplex для ванны (выпуск + перелив)",
+  "default": true,
+  "source": "owner model «Viega Multiplex сифон для ванной» (SketchUp), mm, Z up, exploded kit (gaps 25-28 mm between the pieces); origin: axis of the strainer, its top; simplified by tools/gen-siphons.js; the overflow tube is cut at z = 470 (the head with the bend is kept)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    288,
+    582,
+    48.2
+  ],
+  "meta": {
+    "head": {
+      "x": -355.1,
+      "y": -18.2,
+      "z": 531.1,
+      "d": 88.7
+    },
+    "siphon": {
+      "x0": -76.6,
+      "x1": 286.7,
+      "z0": -148.1
+    },
+    "overflow": {
+      "dx": -353,
+      "dz": 532
+    }
+  },
+  "ports": [],
+  "parts": [
+    {
+      "id": "sif",
+      "tag": "Сифон Viega Multiplex: корпус и выпуск",
+      "select": {
+        "mat": "sif"
+      }
+    },
+    {
+      "id": "head",
+      "tag": "Сифон Viega Multiplex: накладка перелива",
+      "select": {
+        "mat": "head"
+      }
+    },
+    {
+      "id": "pipe",
+      "tag": "Сифон Viega Multiplex: труба перелива",
+      "select": {
+        "mat": "pipe"
+      }
+    }
+  ],
+  "materials": {
+    "sif": {
+      "tag": "Сифон Viega Multiplex: корпус и выпуск",
+      "col": "#eceff1"
+    },
+    "head": {
+      "tag": "Сифон Viega Multiplex: накладка перелива",
+      "col": "#f2f3f4"
+    },
+    "pipe": {
+      "tag": "Сифон Viega Multiplex: труба перелива",
+      "col": "#bfdfee"
+    }
+  }
+}

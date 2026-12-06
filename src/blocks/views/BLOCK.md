@@ -45,7 +45,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (61 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (124 из 185) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (61 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (125 из 186) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -119,7 +119,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 |---|---|---|---|
 | geometry | 0 | 9 / 34 | ок |
 | kernel | 0 | 12 / 28 | ок |
-| model | 1 | 22 / 112 | ок |
+| model | 1 | 22 / 119 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | commands | 2 | 7 / 15 | ок |
 | routing | 2 | 1 / 2 | ок |
@@ -170,9 +170,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/pie3d.js` | 563 | Wall "pie" in 3D and layered walls for views |
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
 | `src/blocks/views/schemes.js` | 152 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
-| `src/blocks/views/sheet-model.js` | 320 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
+| `src/blocks/views/sheet-model.js` | 344 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
 | `src/blocks/views/sheet-render.js` | 1234 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
-| `src/blocks/views/sheet-ui.js` | 2396 | Раздел «Проект»: sheet mode in the main canvas |
+| `src/blocks/views/sheet-ui.js` | 2677 | Раздел «Проект»: sheet mode in the main canvas |
 | `src/blocks/views/sheet-win-ui.js` | 212 | Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг… |
 | `src/blocks/views/sheet-win.js` | 380 | Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan, a camera view, an inserted drawing) has a centre, a scale and an angle that are… |
 | `src/blocks/views/soft3d.js` | 1453 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
@@ -184,7 +184,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1059 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 24 модулей, 13684 строк.
+Итого: 24 модулей, 13989 строк.
 <!-- auto:end -->
 
 ## Инварианты

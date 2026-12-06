@@ -1325,8 +1325,8 @@ export const LIBMODELS = [
       src: 'https://publications.blum.com/2024/catalogue/ru/156/ (угловые подкладки: 171A5010 0,8 мм +5°, 171A5040 3 мм +5°, 171A5070 6 мм +5°, 171A5500 6 мм −5°; цинк; на плоскость ответных планок 173H71X0 / 175H71X0 / 175H91X0)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 208976,
+    pk: 'furniture-plate',
+    o: 286160,
     n: 5208
   },
   {
@@ -1352,8 +1352,8 @@ export const LIBMODELS = [
       src: 'https://publications.blum.com/2024/catalogue/ru/156/ (угловые подкладки: 171A5010 0,8 мм +5°, 171A5040 3 мм +5°, 171A5070 6 мм +5°, 171A5500 6 мм −5°; цинк; на плоскость ответных планок 173H71X0 / 175H71X0 / 175H91X0)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 214184,
+    pk: 'furniture-plate',
+    o: 291368,
     n: 5196
   },
   {
@@ -1379,8 +1379,8 @@ export const LIBMODELS = [
       src: 'https://publications.blum.com/2024/catalogue/ru/156/ (угловые подкладки: 171A5010 0,8 мм +5°, 171A5040 3 мм +5°, 171A5070 6 мм +5°, 171A5500 6 мм −5°; цинк; на плоскость ответных планок 173H71X0 / 175H71X0 / 175H91X0)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 219380,
+    pk: 'furniture-plate',
+    o: 296564,
     n: 5068
   },
   {
@@ -1406,8 +1406,8 @@ export const LIBMODELS = [
       src: 'https://publications.blum.com/2024/catalogue/ru/156/ (угловые подкладки: 171A5010 0,8 мм +5°, 171A5040 3 мм +5°, 171A5070 6 мм +5°, 171A5500 6 мм −5°; цинк; на плоскость ответных планок 173H71X0 / 175H71X0 / 175H91X0)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 224448,
+    pk: 'furniture-plate',
+    o: 301632,
     n: 5856
   },
   {
@@ -1439,8 +1439,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 0,
+    pk: 'furniture-leg',
+    o: 93336,
     n: 16268
   },
   {
@@ -1472,8 +1472,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 16268,
+    pk: 'furniture-leg',
+    o: 109604,
     n: 15556
   },
   {
@@ -1504,8 +1504,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 31824,
+    pk: 'furniture-leg',
+    o: 125160,
     n: 8564
   },
   {
@@ -1531,8 +1531,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 40388,
+    pk: 'furniture-leg',
+    o: 133724,
     n: 42716
   },
   {
@@ -1558,8 +1558,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 83104,
+    pk: 'furniture-leg',
+    o: 176440,
     n: 42848
   },
   {
@@ -1585,8 +1585,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 125952,
+    pk: 'furniture-leg',
+    o: 219288,
     n: 42576
   },
   {
@@ -1612,8 +1612,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 168528,
+    pk: 'furniture-leg',
+    o: 261864,
     n: 42616
   },
   {
@@ -1644,8 +1644,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 211144,
+    pk: 'furniture-leg',
+    o: 304480,
     n: 8784
   },
   {
@@ -1671,8 +1671,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 219928,
+    pk: 'furniture-leg',
+    o: 313264,
     n: 40136
   },
   {
@@ -1698,8 +1698,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 260064,
+    pk: 'furniture-leg',
+    o: 353400,
     n: 40064
   },
   {
@@ -1725,8 +1725,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 300128,
+    pk: 'furniture-leg',
+    o: 393464,
     n: 40156
   },
   {
@@ -1752,8 +1752,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 340284,
+    pk: 'furniture-leg',
+    o: 433620,
     n: 39888
   },
   {
@@ -1781,8 +1781,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 380172,
+    pk: 'furniture-leg',
+    o: 473508,
     n: 7776
   },
   {
@@ -1810,8 +1810,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 387948,
+    pk: 'furniture-leg',
+    o: 481284,
     n: 7776
   },
   {
@@ -1843,8 +1843,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 395724,
+    pk: 'furniture-leg',
+    o: 489060,
     n: 10080
   },
   {
@@ -1876,8 +1876,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 405804,
+    pk: 'furniture-leg',
+    o: 499140,
     n: 10080
   },
   {
@@ -1906,8 +1906,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate',
-    o: 415884,
+    pk: 'furniture-leg',
+    o: 509220,
     n: 10308
   },
   {
@@ -1937,7 +1937,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 426192,
+    o: 0,
     n: 9704
   },
   {
@@ -1968,7 +1968,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 435896,
+    o: 9704,
     n: 10568
   },
   {
@@ -1999,7 +1999,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 446464,
+    o: 20272,
     n: 10588
   },
   {
@@ -2032,7 +2032,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 457052,
+    o: 30860,
     n: 10592
   },
   {
@@ -2065,7 +2065,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 467644,
+    o: 41452,
     n: 10720
   },
   {
@@ -2094,7 +2094,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 478364,
+    o: 52172,
     n: 25012
   },
   {
@@ -2120,8 +2120,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 0,
+    pk: 'furniture-plate',
+    o: 77184,
     n: 27600
   },
   {
@@ -2152,8 +2152,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 27600,
+    pk: 'furniture-plate',
+    o: 104784,
     n: 10332
   },
   {
@@ -2184,8 +2184,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 37932,
+    pk: 'furniture-plate',
+    o: 115116,
     n: 9604
   },
   {
@@ -2214,8 +2214,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 47536,
+    pk: 'furniture-plate',
+    o: 124720,
     n: 9608
   },
   {
@@ -2246,8 +2246,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 57144,
+    pk: 'furniture-plate',
+    o: 134328,
     n: 8152
   },
   {
@@ -2278,8 +2278,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 65296,
+    pk: 'furniture-plate',
+    o: 142480,
     n: 8152
   },
   {
@@ -2308,8 +2308,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 73448,
+    pk: 'furniture-plate',
+    o: 150632,
     n: 8184
   },
   {
@@ -2340,8 +2340,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 81632,
+    pk: 'furniture-plate',
+    o: 158816,
     n: 7564
   },
   {
@@ -2370,8 +2370,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 89196,
+    pk: 'furniture-plate',
+    o: 166380,
     n: 7528
   },
   {
@@ -2400,8 +2400,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 96724,
+    pk: 'furniture-plate',
+    o: 173908,
     n: 7568
   },
   {
@@ -2430,8 +2430,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 104292,
+    pk: 'furniture-plate',
+    o: 181476,
     n: 7572
   },
   {
@@ -2457,8 +2457,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 111864,
+    pk: 'furniture-plate',
+    o: 189048,
     n: 5696
   },
   {
@@ -2484,8 +2484,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 117560,
+    pk: 'furniture-plate',
+    o: 194744,
     n: 6516
   },
   {
@@ -2511,8 +2511,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 124076,
+    pk: 'furniture-plate',
+    o: 201260,
     n: 7956
   },
   {
@@ -2538,8 +2538,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 132032,
+    pk: 'furniture-plate',
+    o: 209216,
     n: 8440
   },
   {
@@ -2567,8 +2567,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 140472,
+    pk: 'furniture-plate',
+    o: 217656,
     n: 7984
   },
   {
@@ -2594,8 +2594,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 148456,
+    pk: 'furniture-plate',
+    o: 225640,
     n: 7948
   },
   {
@@ -2623,8 +2623,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 156404,
+    pk: 'furniture-plate',
+    o: 233588,
     n: 27284
   },
   {
@@ -2652,8 +2652,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 183688,
+    pk: 'furniture-plate',
+    o: 260872,
     n: 25288
   },
   {
@@ -4298,6 +4298,78 @@ export const LIBMODELS = [
     n: 17808
   },
   {
+    id: 'blum-41076660',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'уточнить',
+    name: 'Кронштейн SERVO-DRIVE (brackproco)',
+    def: false,
+    file: 'blum-41076660.kmb',
+    bbox: [0, -3.3, -25, 25.5, 17, 60],
+    tris: 804,
+    parts: ['body'],
+    meta: {
+      size: [25.5, 20.3, 85],
+      kind: 'servo-bracket',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'нет'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 0,
+    n: 7604
+  },
+  {
+    id: 'blum-42953296',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'уточнить',
+    name: 'Крепёжный кронштейн SERVO-DRIVE (fixbracket)',
+    def: false,
+    file: 'blum-42953296.kmb',
+    bbox: [-152.05, -3.2, -3.2, 21.35, 12.8, 54],
+    tris: 1330,
+    parts: ['body'],
+    meta: {
+      size: [173.4, 16, 57.2],
+      kind: 'servo-bracket',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'нет'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 7604,
+    n: 12412
+  },
+  {
+    id: 'blum-47118007',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'уточнить',
+    name: 'Буфер SERVO-DRIVE (bumper)',
+    def: false,
+    file: 'blum-47118007.kmb',
+    bbox: [-2.65, -12.25, -21, 1.5, 18.5, 21],
+    tris: 924,
+    parts: ['body'],
+    meta: {
+      size: [4.1, 30.8, 42],
+      kind: 'servo-bumper',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'нет'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 20016,
+    n: 8916
+  },
+  {
     id: 'blum-48n0510-l',
     section: 'furniture',
     type: 'hanger',
@@ -4342,6 +4414,30 @@ export const LIBMODELS = [
     pk: 'furniture-drawer',
     o: 492376,
     n: 12412
+  },
+  {
+    id: 'blum-49876182',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'уточнить',
+    name: 'Монтажный уголок SERVO-DRIVE (attachbrck)',
+    def: false,
+    file: 'blum-49876182.kmb',
+    bbox: [-144, -96.45, -60.5, 17, 14, 105.5],
+    tris: 2674,
+    parts: ['body'],
+    meta: {
+      size: [161, 110.5, 166],
+      kind: 'servo-bracket',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'нет'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 28932,
+    n: 24632
   },
   {
     id: 'blum-70-1503',
@@ -6375,8 +6471,8 @@ export const LIBMODELS = [
       load: 40
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 231504,
+    pk: 'furniture-plate',
+    o: 308688,
     n: 59512
   },
   {
@@ -6400,8 +6496,8 @@ export const LIBMODELS = [
       pair: true
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 291016,
+    pk: 'furniture-runner',
+    o: 0,
     n: 205308
   },
   {
@@ -6426,7 +6522,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-runner',
-    o: 0,
+    o: 205308,
     n: 206780
   },
   {
@@ -6802,6 +6898,342 @@ export const LIBMODELS = [
     n: 776
   },
   {
+    id: 'blum-956-1201',
+    section: 'furniture',
+    type: 'plate',
+    brand: 'Blum',
+    series: 'Адаптеры TIP-ON',
+    art: '956.1201',
+    name: 'Адаптер TIP-ON 956.1201 (короткий толкатель 956.1004, в линию)',
+    def: false,
+    file: 'blum-956-1201.kmb',
+    bbox: [-14.05, -35.4, -7.25, -0.05, 16.6, 7.25],
+    tris: 955,
+    parts: ['body'],
+    meta: {
+      size: [14, 52, 14.5],
+      kind: 'tipon-adapter',
+      form: 'inline-short',
+      src: 'https://publications.blum.com/2024/catalogue/ru/193/ (принадлежности TIP-ON: держатели 956.1201 / 956A1201, 956A1501)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      originNote:
+        'файл выгружен в угловой системе: начало перенесено так, чтобы задняя плоскость лежала на X = 0 (боковина), передний торец на Y = −35,4 как у 956A1201, ось по Z = 0',
+      backX: 0,
+      holeAxis: 'y',
+      holeX: -7.25,
+      mount:
+        'X = 0 — плоскость боковины, интерьер в −X; отверстие корпуса толкателя вдоль Y на X = −7,25; Y = −35,4 — передний торец; с шагом 32 мм по системе 32'
+    },
+    ports: [],
+    pk: 'furniture-leg',
+    o: 69208,
+    n: 9000
+  },
+  {
+    id: 'blum-956a1004',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON для дверей',
+    art: '956A1004',
+    name: 'Толкатель TIP-ON 956A длинный, с магнитом',
+    def: false,
+    file: 'blum-956a1004.kmb',
+    bbox: [-13.75, -84.8, -9, -0.75, 41.1, 9],
+    tris: 1010,
+    parts: ['plate', 'body'],
+    meta: {
+      size: [15, 140.9, 18],
+      kind: 'tipon-unit',
+      form: 'long-magnet',
+      place: 'unit',
+      src: 'https://publications.blum.com/2024/catalogue/ru/192/ (TIP-ON 956. короткий и 956A длинный с магнитом / с амортизатором; путь выталкивания 17 / 38 мм, смещение фиксирующей пластины 3 мм)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      axis: 'y',
+      stroke: 38,
+      strokeSrc:
+        'каталог, стр. 192: путь выталкивания 17 мм (накладные двери до 1300 мм, петли без пружины) или 38 мм (от 1300 мм и петли с пружиной); модель — выдвинутый толкатель',
+      tipY: -73.4,
+      plateY: [-50, -49.5],
+      plateNote:
+        'пластина «на саморезы» 13 × 18 × 0,5 мм (Y −50 … −49,5 файла); вторая (самоклеящаяся 15 × 15) убрана: в комплекте они альтернативны'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 403784,
+    n: 10028
+  },
+  {
+    id: 'blum-956a1006',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON для дверей',
+    art: '956A1006',
+    name: 'Толкатель TIP-ON 956A длинный, с амортизатором',
+    def: false,
+    file: 'blum-956a1006.kmb',
+    bbox: [-13.25, -74.4, -6, -1.25, 41.1, 6],
+    tris: 938,
+    parts: ['body'],
+    meta: {
+      size: [12, 115.5, 12],
+      kind: 'tipon-unit',
+      form: 'long-bumper',
+      place: 'unit',
+      src: 'https://publications.blum.com/2024/catalogue/ru/192/ (TIP-ON 956. короткий и 956A длинный с магнитом / с амортизатором; путь выталкивания 17 / 38 мм, смещение фиксирующей пластины 3 мм)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      axis: 'y',
+      stroke: 38,
+      strokeSrc:
+        'каталог, стр. 192: путь выталкивания 17 мм (накладные двери до 1300 мм, петли без пружины) или 38 мм (от 1300 мм и петли с пружиной); модель — выдвинутый толкатель',
+      tipY: -74.4
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 413812,
+    n: 9176
+  },
+  {
+    id: 'blum-956a1201',
+    section: 'furniture',
+    type: 'plate',
+    brand: 'Blum',
+    series: 'Адаптеры TIP-ON',
+    art: '956A1201',
+    name: 'Адаптер TIP-ON 956A1201 (длинный толкатель, в линию)',
+    def: false,
+    file: 'blum-956a1201.kmb',
+    bbox: [-14.5, -35.4, -7, 0, 42.6, 7],
+    tris: 818,
+    parts: ['body'],
+    meta: {
+      size: [14.5, 78, 14],
+      kind: 'tipon-adapter',
+      form: 'inline-long',
+      place: 'adapter',
+      src: 'https://publications.blum.com/2024/catalogue/ru/193/ (принадлежности TIP-ON: держатели 956.1201 / 956A1201, 956A1501)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      backX: 0,
+      holeAxis: 'y',
+      holeX: -7.25,
+      mount:
+        'X = 0 — плоскость боковины, интерьер в −X; отверстие корпуса толкателя вдоль Y на X = −7,25; Y = −35,4 — передний торец; с шагом 32 мм по системе 32'
+    },
+    ports: [],
+    pk: 'furniture-leg',
+    o: 78208,
+    n: 7764
+  },
+  {
+    id: 'blum-956a1501',
+    section: 'furniture',
+    type: 'plate',
+    brand: 'Blum',
+    series: 'Адаптеры TIP-ON',
+    art: '956A1501',
+    name: 'Адаптер TIP-ON 956A1501 (крестообразный)',
+    def: false,
+    file: 'blum-956a1501.kmb',
+    bbox: [-14.45, -34.9, -25, 0, 43.1, 25],
+    tris: 775,
+    parts: ['body'],
+    meta: {
+      size: [14.5, 78, 50],
+      kind: 'tipon-adapter',
+      form: 'wing',
+      place: 'adapter',
+      src: 'https://publications.blum.com/2024/catalogue/ru/193/ (принадлежности TIP-ON: держатели 956.1201 / 956A1201, 956A1501)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      backX: 0,
+      holeAxis: 'y',
+      holeX: -7.25,
+      mount:
+        'X = 0 — плоскость боковины, интерьер в −X; отверстие корпуса толкателя вдоль Y на X = −7,25; Y = −35,4 — передний торец; с шагом 32 мм по системе 32'
+    },
+    ports: [],
+    pk: 'furniture-leg',
+    o: 85972,
+    n: 7364
+  },
+  {
+    id: 'blum-970-1002',
+    section: 'furniture',
+    type: 'damper',
+    brand: 'Blum',
+    series: 'BLUMOTION для дверей',
+    art: '970.1002',
+    name: 'BLUMOTION 970.1002 врезной (со стороны ручки)',
+    def: false,
+    file: 'blum-970-1002.kmb',
+    bbox: [-6, -17.45, -6, 6, 49.9, 6],
+    tris: 443,
+    parts: ['body'],
+    meta: {
+      size: [12, 67.3, 12],
+      kind: 'damper-bored',
+      form: 'bored',
+      src: 'https://publications.blum.com/2024/catalogue/ru/188/ (держатели BLUMOTION 970.: 970.5701 крестообразный 9.5/32 цинк, 970.6701 двойной 9.5/32 цинк; BLUMOTION 970A1002 врезной со стороны петли, 970.1002 — со стороны ручки)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-cap',
+    o: 89924,
+    n: 5188
+  },
+  {
+    id: 'blum-970-5701',
+    section: 'furniture',
+    type: 'damper',
+    brand: 'Blum',
+    series: 'BLUMOTION для дверей',
+    art: '970.5701',
+    name: 'Держатель BLUMOTION 970. крестообразный 9.5/32 (цинк)',
+    def: false,
+    file: 'blum-970-5701.kmb',
+    bbox: [-12.2, -37.8, -23, 1.5, 16, 23],
+    tris: 657,
+    parts: ['body'],
+    meta: {
+      size: [13.7, 53.8, 46],
+      kind: 'holder',
+      form: 'holder',
+      src: 'https://publications.blum.com/2024/catalogue/ru/188/ (держатели BLUMOTION 970.: 970.5701 крестообразный 9.5/32 цинк, 970.6701 двойной 9.5/32 цинк; BLUMOTION 970A1002 врезной со стороны петли, 970.1002 — со стороны ручки)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      backX: 0,
+      tipY: -37.8,
+      mount:
+        'X = backX — задняя плоскость на внутренней грани боковины (боковина при X ≥ backX), толкатель демпфера смотрит в −Y (на дверь)'
+    },
+    ports: [],
+    pk: 'furniture-cap',
+    o: 95112,
+    n: 6344
+  },
+  {
+    id: 'blum-970-6701',
+    section: 'furniture',
+    type: 'damper',
+    brand: 'Blum',
+    series: 'BLUMOTION для дверей',
+    art: '970.6701',
+    name: 'Держатель BLUMOTION 970. двойной крестообразный 9.5/32 (цинк)',
+    def: false,
+    file: 'blum-970-6701.kmb',
+    bbox: [-12.25, -38, -23.1, 1.5, 16, 23.1],
+    tris: 686,
+    parts: ['body'],
+    meta: {
+      size: [13.8, 54, 46.2],
+      kind: 'holder',
+      form: 'holder',
+      src: 'https://publications.blum.com/2024/catalogue/ru/188/ (держатели BLUMOTION 970.: 970.5701 крестообразный 9.5/32 цинк, 970.6701 двойной 9.5/32 цинк; BLUMOTION 970A1002 врезной со стороны петли, 970.1002 — со стороны ручки)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      backX: 0,
+      tipY: -38,
+      mount:
+        'X = backX — задняя плоскость на внутренней грани боковины (боковина при X ≥ backX), толкатель демпфера смотрит в −Y (на дверь)'
+    },
+    ports: [],
+    pk: 'furniture-cap',
+    o: 101456,
+    n: 6608
+  },
+  {
+    id: 'blum-970a1002',
+    section: 'furniture',
+    type: 'damper',
+    brand: 'Blum',
+    series: 'BLUMOTION для дверей',
+    art: '970A1002',
+    name: 'BLUMOTION 970A1002 врезной (со стороны петли)',
+    def: false,
+    file: 'blum-970a1002.kmb',
+    bbox: [-6, -15.7, -6, 6, 49.9, 6],
+    tris: 482,
+    parts: ['body'],
+    meta: {
+      size: [12, 65.6, 12],
+      kind: 'damper-bored',
+      form: 'bored',
+      src: 'https://publications.blum.com/2024/catalogue/ru/188/ (держатели BLUMOTION 970.: 970.5701 крестообразный 9.5/32 цинк, 970.6701 двойной 9.5/32 цинк; BLUMOTION 970A1002 врезной со стороны петли, 970.1002 — со стороны ручки)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-cap',
+    o: 108064,
+    n: 5020
+  },
+  {
+    id: 'blum-971a0500',
+    section: 'furniture',
+    type: 'damper',
+    brand: 'Blum',
+    series: 'BLUMOTION для дверей',
+    art: '971A0500',
+    name: 'BLUMOTION 971A в крестообразном держателе 37/32 (0500)',
+    def: false,
+    file: 'blum-971a0500.kmb',
+    bbox: [-24.8, -54.1, -23, 0, 36.5, 23],
+    tris: 670,
+    parts: ['body'],
+    meta: {
+      size: [24.8, 90.6, 46],
+      kind: 'damper-holder',
+      form: 'holder',
+      place: 'holder',
+      src: 'https://publications.blum.com/2024/catalogue/ru/182/ (BLUMOTION 971A в крестообразном держателе для накладных петель: 971A0500 — 37/32, 971A0700 — 9.5/32, высота 25 мм)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      backX: 0,
+      tipY: -54.1,
+      mount:
+        'X = backX — задняя плоскость на внутренней грани боковины (боковина при X ≥ backX), толкатель демпфера смотрит в −Y (на дверь)'
+    },
+    ports: [],
+    pk: 'furniture-cap',
+    o: 113084,
+    n: 6628
+  },
+  {
+    id: 'blum-971a0700',
+    section: 'furniture',
+    type: 'damper',
+    brand: 'Blum',
+    series: 'BLUMOTION для дверей',
+    art: '971A0700',
+    name: 'BLUMOTION 971A в крестообразном держателе 9.5/32 (0700)',
+    def: false,
+    file: 'blum-971a0700.kmb',
+    bbox: [-24.8, -54.1, -23, 1.5, 36.5, 23],
+    tris: 700,
+    parts: ['body'],
+    meta: {
+      size: [26.3, 90.6, 46],
+      kind: 'damper-holder',
+      form: 'holder',
+      place: 'holder',
+      src: 'https://publications.blum.com/2024/catalogue/ru/182/ (BLUMOTION 971A в крестообразном держателе для накладных петель: 971A0500 — 37/32, 971A0700 — 9.5/32, высота 25 мм)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      backX: 0,
+      tipY: -54.1,
+      mount:
+        'X = backX — задняя плоскость на внутренней грани боковины (боковина при X ≥ backX), толкатель демпфера смотрит в −Y (на дверь)'
+    },
+    ports: [],
+    pk: 'furniture-cap',
+    o: 119712,
+    n: 6900
+  },
+  {
     id: 'blum-971a9700',
     section: 'furniture',
     type: 'damper',
@@ -6846,6 +7278,313 @@ export const LIBMODELS = [
     n: 7324
   },
   {
+    id: 'blum-973a0600',
+    section: 'furniture',
+    type: 'damper',
+    brand: 'Blum',
+    series: 'BLUMOTION для дверей',
+    art: '973A0600',
+    name: 'BLUMOTION 973A на плечо петли (0600)',
+    def: false,
+    file: 'blum-973a0600.kmb',
+    bbox: [-24.9, -49.6, -9.15, 4.1, 29.95, 9.15],
+    tris: 190,
+    parts: ['body'],
+    meta: {
+      size: [29, 79.6, 18.3],
+      kind: 'damper',
+      form: 'arm',
+      place: 'arm',
+      src: 'https://publications.blum.com/2024/catalogue/ru/180/ (BLUMOTION 973A на плечо петли: 973A0500.01 / 0600 / 0700, цинк 973A6000 для петли 170°)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'hinge',
+      tipY: -49.6,
+      mount:
+        'в системе координат петли CLIP (X = 0 плоскость боковины, Y = 0 середина планки, Z вверх): модель выгружена в той же системе, что и петля (плечо Z ±8,6, демпфер Z ±9,1) и надевается на плечо без сдвига'
+    },
+    ports: [],
+    pk: 'furniture-cap',
+    o: 126612,
+    n: 2300
+  },
+  {
+    id: 'blum-973a0700',
+    section: 'furniture',
+    type: 'damper',
+    brand: 'Blum',
+    series: 'BLUMOTION для дверей',
+    art: '973A0700',
+    name: 'BLUMOTION 973A на плечо петли (0700)',
+    def: false,
+    file: 'blum-973a0700.kmb',
+    bbox: [-33.4, -49.6, -9.3, 4.1, 30.55, 9.3],
+    tris: 206,
+    parts: ['body'],
+    meta: {
+      size: [37.5, 80.2, 18.6],
+      kind: 'damper',
+      form: 'arm',
+      place: 'arm',
+      src: 'https://publications.blum.com/2024/catalogue/ru/180/ (BLUMOTION 973A на плечо петли: 973A0500.01 / 0600 / 0700, цинк 973A6000 для петли 170°)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'hinge',
+      tipY: -49.6,
+      mount:
+        'в системе координат петли CLIP (X = 0 плоскость боковины, Y = 0 середина планки, Z вверх): модель выгружена в той же системе, что и петля (плечо Z ±8,6, демпфер Z ±9,1) и надевается на плечо без сдвига'
+    },
+    ports: [],
+    pk: 'furniture-cap',
+    o: 128912,
+    n: 2440
+  },
+  {
+    id: 'blum-973a6000',
+    section: 'furniture',
+    type: 'damper',
+    brand: 'Blum',
+    series: 'BLUMOTION для дверей',
+    art: '973A6000',
+    name: 'BLUMOTION 973A6000 на плечо петли 170°',
+    def: false,
+    file: 'blum-973a6000.kmb',
+    bbox: [-35.9, -45.15, -14.45, -18.7, 29.75, 29.25],
+    tris: 274,
+    parts: ['body'],
+    meta: {
+      size: [17.2, 74.9, 43.7],
+      kind: 'damper',
+      form: 'arm170',
+      src: 'https://publications.blum.com/2024/catalogue/ru/180/ (BLUMOTION 973A на плечо петли: 973A0500.01 / 0600 / 0700, цинк 973A6000 для петли 170°)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-cap',
+    o: 131352,
+    n: 3068
+  },
+  {
+    id: 'blum-993-0531',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: '993.0531',
+    name: 'Буфер-упор Blum 993.0531',
+    def: false,
+    file: 'blum-993-0531.kmb',
+    bbox: [-3.65, -2.6, -3.6, 3.65, 10.05, 3.6],
+    tris: 520,
+    parts: ['body'],
+    meta: {
+      size: [7.3, 12.6, 7.2],
+      kind: 'servo-bumper',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 53564,
+    n: 5356
+  },
+  {
+    id: 'blum-t60-000d',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60.000D',
+    name: 'Адаптер синхронизации TIP-ON BLUMOTION T60.000D (симметричный)',
+    def: false,
+    file: 'blum-t60-000d.kmb',
+    bbox: [-20, -3.65, -3.65, 12.2, 3.65, 3.65],
+    tris: 380,
+    parts: ['body'],
+    meta: {
+      size: [32.2, 7.3, 7.3],
+      kind: 'tipon-sync-adapter',
+      form: 'sync-adapter',
+      src: 'https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 257900,
+    n: 3848
+  },
+  {
+    id: 'blum-t60-300d-22',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60.300D.22',
+    name: 'Вал синхронизации TIP-ON BLUMOTION T60.300D (квадратный, под резку)',
+    def: false,
+    file: 'blum-t60-300d-22.kmb',
+    bbox: [-64, -1.75, -1.75, 0, 1.75, 1.75],
+    tris: 60,
+    parts: ['body'],
+    meta: {
+      size: [64, 3.5, 3.5],
+      kind: 'tipon-sync-rod',
+      form: 'sync-rod',
+      src: 'https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 261748,
+    n: 964
+  },
+  {
+    id: 'blum-t60l1118w',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60L1118W',
+    name: 'Вал синхронизации TIP-ON BLUMOTION T60L1118W (1118 мм)',
+    def: false,
+    file: 'blum-t60l1118w.kmb',
+    bbox: [-1118, -2.95, -3, 0, 3, 3],
+    tris: 72,
+    parts: ['body'],
+    meta: {
+      size: [1118, 6, 6],
+      kind: 'tipon-sync-rod',
+      form: 'sync-rod',
+      src: 'https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 262712,
+    n: 1056
+  },
+  {
+    id: 'blum-t60l7140',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60L7140',
+    name: 'Набор TIP-ON BLUMOTION T60L7140',
+    def: false,
+    file: 'blum-t60l7140.kmb',
+    bbox: [-18.35, 0, 0, 0, 168.9, 123.4],
+    tris: 1573,
+    parts: ['body'],
+    meta: {
+      size: [18.4, 168.9, 123.4],
+      kind: 'tipon-set',
+      form: 'set',
+      place: 'set',
+      src: 'https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      nl: [270, 320],
+      load: [10, 20],
+      runnerUnit: 'S1',
+      catalogue: 'каталог 2024–2025, стр. 504: NL 270–320 мм, нагрузка 10–20 кг, блок S1',
+      mount:
+        'выгружен повёрнутым вокруг Y на ≈ 30° — поворот снят при импорте (meta.bake): X = 0 — плоскость боковины, интерьер в −X, Y = 0 — передний торец блока, Z = 0 — низ',
+      bake: {
+        R: [
+          [-0.23476, 0.42104, -0.87614],
+          [-0.10897, -0.90704, -0.40669],
+          [-0.96593, 0, 0.25882]
+        ],
+        shift: [1.373, 173.922, -5.869]
+      }
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 263768,
+    n: 15080
+  },
+  {
+    id: 'blum-t60l7540',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60L7540',
+    name: 'Набор TIP-ON BLUMOTION T60L7540',
+    def: false,
+    file: 'blum-t60l7540.kmb',
+    bbox: [-18.35, 0, 0, 0, 199.7, 123.4],
+    tris: 1500,
+    parts: ['body'],
+    meta: {
+      size: [18.4, 199.7, 123.4],
+      kind: 'tipon-set',
+      form: 'set',
+      place: 'set',
+      src: 'https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      nl: [350, 600],
+      load: [15, 40],
+      runnerUnit: 'L3',
+      catalogue: 'каталог 2024–2025, стр. 504: NL 350–600 мм, нагрузка 15–40 кг, блок L3',
+      mount:
+        'выгружен повёрнутым вокруг Y на ≈ 30° — поворот снят при импорте (meta.bake): X = 0 — плоскость боковины, интерьер в −X, Y = 0 — передний торец блока, Z = 0 — низ',
+      bake: {
+        R: [
+          [-0.3439, 0.35674, -0.8686],
+          [-0.13132, -0.9342, -0.33169],
+          [-0.92978, -0.00001, 0.36812]
+        ],
+        shift: [2.757, 209.501, -19.183]
+      }
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 278848,
+    n: 14412
+  },
+  {
+    id: 'blum-t60l7570',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60L7570',
+    name: 'Набор TIP-ON BLUMOTION T60L7570',
+    def: false,
+    file: 'blum-t60l7570.kmb',
+    bbox: [-18.35, 0, 0, 0, 199.7, 123.4],
+    tris: 1500,
+    parts: ['body'],
+    meta: {
+      size: [18.4, 199.7, 123.4],
+      kind: 'tipon-set',
+      form: 'set',
+      place: 'set',
+      src: 'https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      nl: [450, 750],
+      load: [35, 70],
+      runnerUnit: 'L5',
+      catalogue: 'каталог 2024–2025, стр. 504: NL 450–750 мм, нагрузка 35–70 кг, блок L5',
+      mount:
+        'выгружен повёрнутым вокруг Y на ≈ 30° — поворот снят при импорте (meta.bake): X = 0 — плоскость боковины, интерьер в −X, Y = 0 — передний торец блока, Z = 0 — низ',
+      bake: {
+        R: [
+          [-0.48586, 0.11806, -0.86603],
+          [-0.03102, -0.99254, -0.11791],
+          [-0.87349, -0.03043, 0.4859]
+        ],
+        shift: [-11.799, 214.379, -23.886]
+      }
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 293260,
+    n: 14412
+  },
+  {
     id: 'blum-tandem563-right-21in',
     section: 'furniture',
     type: 'runner',
@@ -6868,7 +7607,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-runner',
-    o: 206780,
+    o: 412088,
     n: 55012
   },
   {
@@ -7040,6 +7779,510 @@ export const LIBMODELS = [
     n: 85192
   },
   {
+    id: 'blum-wr-t60l7570-b',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60L7570.B',
+    name: 'Пара TIP-ON BLUMOTION T60L7570 с валом синхронизации (вариант B)',
+    def: false,
+    file: 'blum-wr-t60l7570-b.kmb',
+    bbox: [-18.35, 0, 0, 0, 199.7, 276],
+    tris: 3052,
+    parts: ['body'],
+    meta: {
+      size: [18.4, 199.7, 276],
+      kind: 'tipon-pair',
+      form: 'pair',
+      src: 'https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      mount: 'пара блоков с валом синхронизации между ними; поворот снят при импорте (meta.bake)',
+      bake: {
+        R: [
+          [-0.40674, 0, -0.91355],
+          [0, -1, 0],
+          [-0.91355, 0, 0.40674]
+        ],
+        shift: [3.076, 206.591, -12.784]
+      }
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 307672,
+    n: 28844
+  },
+  {
+    id: 'blum-wr-t60l7570-d',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60L7570.D',
+    name: 'Пара TIP-ON BLUMOTION T60L7570 с валом синхронизации (вариант D)',
+    def: false,
+    file: 'blum-wr-t60l7570-d.kmb',
+    bbox: [-18.35, 0, 0, 0, 199.7, 352.2],
+    tris: 3576,
+    parts: ['body'],
+    meta: {
+      size: [18.4, 199.7, 352.2],
+      kind: 'tipon-pair',
+      form: 'pair',
+      src: 'https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      mount: 'пара блоков с валом синхронизации между ними; поворот снят при импорте (meta.bake)',
+      bake: {
+        R: [
+          [-0.5, 0, -0.86603],
+          [0, -1, 0],
+          [-0.86603, 0, 0.5]
+        ],
+        shift: [-12.543, 218.45, -18.648]
+      }
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 336516,
+    n: 33620
+  },
+  {
+    id: 'blum-wr-t60l7570-f',
+    section: 'furniture',
+    type: 'tipon',
+    brand: 'Blum',
+    series: 'TIP-ON BLUMOTION',
+    art: 'T60L7570.F',
+    name: 'Пара TIP-ON BLUMOTION T60L7570 с валом синхронизации (вариант F)',
+    def: false,
+    file: 'blum-wr-t60l7570-f.kmb',
+    bbox: [-18.35, 0, 0, 0, 199.7, 428.55],
+    tris: 3579,
+    parts: ['body'],
+    meta: {
+      size: [18.4, 199.7, 428.5],
+      kind: 'tipon-pair',
+      form: 'pair',
+      src: 'https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'plate',
+      mount: 'пара блоков с валом синхронизации между ними; поворот снят при импорте (meta.bake)',
+      bake: {
+        R: [
+          [-0.43051, 0, -0.90259],
+          [0, -1, 0],
+          [-0.90259, 0, 0.43051]
+        ],
+        shift: [34.374, 205.75, -32.355]
+      }
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 370136,
+    n: 33648
+  },
+  {
+    id: 'blum-z10a3000-04',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10A3000.04',
+    name: 'Привод SERVO-DRIVE Z10A3000.04',
+    def: false,
+    file: 'blum-z10a3000-04.kmb',
+    bbox: [-150.05, -22.2, -3, 63.65, 15.8, 49.2],
+    tris: 1617,
+    parts: ['body'],
+    meta: {
+      size: [213.7, 38, 52.2],
+      kind: 'servo-drive',
+      place: 'drive',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'wall',
+      wallY: 14,
+      mount:
+        'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 58920,
+    n: 15636
+  },
+  {
+    id: 'blum-z10d01e0-01',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10D01E0.01',
+    name: 'Держатель SERVO-DRIVE Z10D01E0.01 (верх / низ, горизонтальная рейка)',
+    def: false,
+    file: 'blum-z10d01e0-01.kmb',
+    bbox: [-142.5, -21, -7, 47.5, 14, 115],
+    tris: 1502,
+    parts: ['body'],
+    meta: {
+      size: [190, 35, 122],
+      kind: 'servo-holder',
+      place: 'holder',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'wall',
+      wallY: 14,
+      mount:
+        'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 74556,
+    n: 13892
+  },
+  {
+    id: 'blum-z10d01ea-01',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10D01EA.01',
+    name: 'Держатель SERVO-DRIVE Z10D01EA.01 (низ / зад, вертикальная рейка)',
+    def: false,
+    file: 'blum-z10d01ea-01.kmb',
+    bbox: [-48.5, 7.2, -7, 185.5, 53.3, 94.1],
+    tris: 1959,
+    parts: ['body'],
+    meta: {
+      size: [234, 46.1, 101.1],
+      kind: 'servo-holder',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'wall',
+      wallY: 14,
+      mount:
+        'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 88448,
+    n: 18232
+  },
+  {
+    id: 'blum-z10d5800-us',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10D5800.US',
+    name: 'Комплект креплений SERVO-DRIVE Z10D5800.US',
+    def: false,
+    file: 'blum-z10d5800-us.kmb',
+    bbox: [-425.5, 446.4, -30.65, 7.5, 542.8, 71.55],
+    tris: 3787,
+    parts: ['body'],
+    meta: {
+      size: [433, 96.4, 102.2],
+      kind: 'servo-bracket',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 106680,
+    n: 34488
+  },
+  {
+    id: 'blum-z10d6252',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10D6252',
+    name: 'Верхний уголок-держатель SERVO-DRIVE Z10D6252 с адаптером привода',
+    def: false,
+    file: 'blum-z10d6252.kmb',
+    bbox: [24.2, -35.75, -2.05, 188.2, 14.25, 167.95],
+    tris: 1156,
+    parts: ['body'],
+    meta: {
+      size: [164, 50, 170],
+      kind: 'servo-bracket',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 141168,
+    n: 10904
+  },
+  {
+    id: 'blum-z10k0008',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10K0008',
+    name: 'Деталь SERVO-DRIVE Z10K0008',
+    def: false,
+    file: 'blum-z10k0008.kmb',
+    bbox: [-15.25, 0.85, 0.15, -0.35, 10.85, 12.15],
+    tris: 754,
+    parts: ['body'],
+    meta: {
+      size: [14.9, 10, 12],
+      kind: 'servo-part',
+      src: 'https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 152072,
+    n: 7196
+  },
+  {
+    id: 'blum-z10k0009',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10K0009',
+    name: 'Держатель кабеля SERVO-DRIVE Z10K0009',
+    def: false,
+    file: 'blum-z10k0009.kmb',
+    bbox: [-22.7, 0.15, 2.95, 2.7, 24.35, 23],
+    tris: 344,
+    parts: ['body'],
+    meta: {
+      size: [25.4, 24.2, 20],
+      kind: 'servo-cable-holder',
+      src: 'https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 159268,
+    n: 3484
+  },
+  {
+    id: 'blum-z10k008s',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10K008S',
+    name: 'Кабель синхронизации SERVO-DRIVE Z10K008S (80 мм)',
+    def: false,
+    file: 'blum-z10k008s.kmb',
+    bbox: [-84.45, 40.2, 29.9, -74.55, 136.05, 40.75],
+    tris: 876,
+    parts: ['body'],
+    meta: {
+      size: [9.9, 95.9, 10.8],
+      kind: 'servo-cable',
+      src: 'https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      cableMm: 80
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 162752,
+    n: 8424
+  },
+  {
+    id: 'blum-z10k120s',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10K120S',
+    name: 'Кабель синхронизации SERVO-DRIVE Z10K120S (1200 мм)',
+    def: false,
+    file: 'blum-z10k120s.kmb',
+    bbox: [-84.45, 40.2, 29.9, -74.55, 1256.05, 40.75],
+    tris: 1114,
+    parts: ['body'],
+    meta: {
+      size: [9.9, 1215.9, 10.8],
+      kind: 'servo-cable',
+      src: 'https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      cableMm: 1200
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 171176,
+    n: 10720
+  },
+  {
+    id: 'blum-z10ne04ug',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10NE04UG',
+    name: 'Блок питания SERVO-DRIVE Z10NE04UG (США / Канада)',
+    def: false,
+    file: 'blum-z10ne04ug.kmb',
+    bbox: [-35, 0, -17.5, 127.25, 281, 16],
+    tris: 3742,
+    parts: ['body'],
+    meta: {
+      size: [162.3, 281, 33.5],
+      kind: 'servo-psu',
+      place: 'psu',
+      src: 'https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      elec: {
+        w: 72,
+        wSrc: 'Blum d2.blum.com (BEC003, «72 watt power supply»), Würth / Blum spec sheet BZ10NE04UG2: «rated output 72 W», «nominal voltage 100–240 V», 50/60 Hz, «power cord length 2 m»; в каталоге Blum 2024–2025 (стр. 385) напряжение, мощность и ток не указаны',
+        vin: '100–240 В',
+        hz: '50/60',
+        cord: 2,
+        cordSrc: 'каталог, стр. 385: «output flex 2 m», сетевой шнур 1,5–1,8 м с вилкой',
+        locatesIn: 'в шкафу (держатель к стене Z10NG120 или к полу Z10NG000), не на DIN-рейке; питание — от розетки'
+      }
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 181896,
+    n: 34732
+  },
+  {
+    id: 'blum-z10ng120',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10NG120',
+    name: 'Держатель блока питания SERVO-DRIVE Z10NG120 (к стене)',
+    def: false,
+    file: 'blum-z10ng120.kmb',
+    bbox: [-105.5, 0, 0, 105.5, 78.5, 37.2],
+    tris: 1174,
+    parts: ['body'],
+    meta: {
+      size: [211, 78.5, 37.2],
+      kind: 'servo-psu-holder',
+      place: 'psuHolder',
+      src: 'https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      mount: 'держатель блока питания к стене (WGR): монтаж на заднюю стенку / боковину корпуса'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 216628,
+    n: 10948
+  },
+  {
+    id: 'blum-z10t1143b',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10T1143B',
+    name: 'Горизонтальный несущий профиль SERVO-DRIVE Z10T1143B (1143 мм)',
+    def: false,
+    file: 'blum-z10t1143b.kmb',
+    bbox: [-1143, -5.3, -14, 0, 17, 60.5],
+    tris: 115,
+    parts: ['body'],
+    meta: {
+      size: [1143, 22.3, 74.5],
+      kind: 'servo-rail',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      len: 1143
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 227576,
+    n: 1460
+  },
+  {
+    id: 'blum-z10t1170a',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10T1170A',
+    name: 'Несущий профиль SERVO-DRIVE Z10T1170A (1170 мм, без кабеля)',
+    def: false,
+    file: 'blum-z10t1170a.kmb',
+    bbox: [-142.5, -3.5, 0, 23.5, 14, 1170],
+    tris: 740,
+    parts: ['body'],
+    meta: {
+      size: [166, 17.5, 1170],
+      kind: 'servo-profile',
+      place: 'profile',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      len: 1170,
+      frame: 'wall',
+      wallY: 14,
+      mount:
+        'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 229036,
+    n: 7104
+  },
+  {
+    id: 'blum-z10t720ab',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10T720AB',
+    name: 'Несущий профиль SERVO-DRIVE Z10T720AB',
+    def: false,
+    file: 'blum-z10t720ab.kmb',
+    bbox: [-142.5, -3.5, 0, 23.5, 14, 770],
+    tris: 1310,
+    parts: ['body'],
+    meta: {
+      size: [166, 17.5, 770],
+      kind: 'servo-profile',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)',
+      frame: 'wall',
+      wallY: 14,
+      mount:
+        'Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 236140,
+    n: 12340
+  },
+  {
+    id: 'blum-z10v1000-01',
+    section: 'furniture',
+    type: 'servo',
+    brand: 'Blum',
+    series: 'SERVO-DRIVE',
+    art: 'Z10V1000.01',
+    name: 'Соединительный узел SERVO-DRIVE Z10V1000.01',
+    def: false,
+    file: 'blum-z10v1000-01.kmb',
+    bbox: [-23.95, 2.1, 0, -8.95, 58.1, 27.3],
+    tris: 967,
+    parts: ['body'],
+    meta: {
+      size: [15, 56, 27.3],
+      kind: 'servo-node',
+      src: 'https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)',
+      catalogueArt: 'есть (имя файла = артикул)'
+    },
+    ports: [],
+    pk: 'furniture-servo',
+    o: 248480,
+    n: 9420
+  },
+  {
     id: 'carezza-free',
     section: 'plumbing',
     type: 'bath',
@@ -7096,8 +8339,8 @@ export const LIBMODELS = [
       note: 'круглая сплошная труба Ø25.4 мм (по модели); строка спецификации называет штангу овальной 30×15 (Häfele) — название не меняется, расхождение записано'
     },
     ports: [],
-    pk: 'furniture-plate-2',
-    o: 230304,
+    pk: 'furniture-plate',
+    o: 307488,
     n: 1200
   },
   {
@@ -7506,6 +8749,37 @@ export const LIBMODELS = [
     pk: 'plumbing-mftnk',
     o: 465124,
     n: 14452
+  },
+  {
+    id: 'kleg-100',
+    section: 'furniture',
+    type: 'leg',
+    brand: 'уточнить',
+    series: 'Опоры кухонные регулируемые',
+    art: 'уточнить',
+    name: 'Ножка кухонная регулируемая 100 мм',
+    def: true,
+    file: 'kleg-100.kmb',
+    bbox: [-29.7, -29.7, 0, 44.3, 29.7, 97.9],
+    tris: 6998,
+    parts: ['rod', 'sole', 'clip'],
+    meta: {
+      kind: 'leg',
+      nominal: 100,
+      leg: {
+        rod: [17.5, 59.5],
+        seat: 97.9,
+        min: 89.4,
+        max: 106.4,
+        plate: [74, 59.4],
+        tab: '+x'
+      },
+      note: 'Номинал 100 мм — по названию файла; в модели от низа пяты до верха площадки 97,9 мм. Ход: вниз до упора втулки в пяту (8,5 мм, по модели); вверх — тот же 8,5 мм по длине видимой резьбы (по модели, не по каталогу). Артикул и производитель не названы.'
+    },
+    ports: [],
+    pk: 'furniture-leg',
+    o: 0,
+    n: 69208
   },
   {
     id: 'knauf-hanger-u',
@@ -38955,8 +40229,8 @@ export const LIBPACKS = {
     h: 'a4b8bae7a03bf899'
   },
   'furniture-cap': {
-    n: 89924,
-    h: '3e520786d92caf6d'
+    n: 134420,
+    h: '2fc997ef562a0912'
   },
   'furniture-drawer': {
     n: 504788,
@@ -38994,17 +40268,21 @@ export const LIBPACKS = {
     n: 516216,
     h: '409a356ca3a1ce9d'
   },
-  'furniture-plate': {
-    n: 503376,
-    h: '171ee5fb28cf2766'
+  'furniture-leg': {
+    n: 519528,
+    h: '71c454dc12eef58d'
   },
-  'furniture-plate-2': {
-    n: 496324,
-    h: '35e2a0c27c66d4f3'
+  'furniture-plate': {
+    n: 368200,
+    h: '5aa18180ce4ee3d7'
   },
   'furniture-runner': {
-    n: 261792,
-    h: 'b81536249e74a076'
+    n: 467100,
+    h: '9ba598957c42fc4f'
+  },
+  'furniture-servo': {
+    n: 422988,
+    h: '7a59aca75d41c9bf'
   },
   'furniture-tvfix': {
     n: 377668,

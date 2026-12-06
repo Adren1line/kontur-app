@@ -12,7 +12,7 @@
  * The same module labels the systems (leaders with text taken from the model) and makes the album sheet with the
  * axonometric scheme and the 3D view with the walls.
  */
-import { S, documentState, ensureLayer, hasLeader, view, visible } from '../../core/document.js';
+import { S, documentState, ensureLayer, hasLeader, ovDraw, view, visible } from '../../core/document.js';
 import { C, TAU, ctx } from '../../core/env.js';
 import { P, add, dist, dot, fmt, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
@@ -889,13 +889,15 @@ function hvDraw(e, color, o, ghost) {
       // inside the box, in front of the spigot: the ducts leaving it keep their own captions clear
       const tp = LP(e, q.x - ux * 125, q.y - uy * 125);
       const s = w2s(tp);
-      ctx.save();
-      ctx.fillStyle = col;
-      ctx.font = '9px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`${q.role === 'in' ? '→' : ''}${fmt(Math.round(qv || 0))}`, s.x, s.y);
-      ctx.restore();
+      ovDraw('ductq', () => {
+        ctx.save();
+        ctx.fillStyle = col;
+        ctx.font = '9px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${q.role === 'in' ? '→' : ''}${fmt(Math.round(qv || 0))}`, s.x, s.y);
+        ctx.restore();
+      });
     }
     if (e.kind === 'ahu' && !ghost && !q.dir[2]) {
       const inward = q.role === 'oda' || q.role === 'eta';
@@ -974,7 +976,7 @@ function hvDraw(e, color, o, ghost) {
                 : e.kind === 'dbox'
                   ? `${e.sys ? e.sys + ' · ' : ''}${fmt(L)}×${fmt(W)}×${fmt(hvDim(e)[2])}`
                   : `${fmt(L)}×${fmt(W)}`;
-    ctx.fillText(t, s.x, s.y);
+    ovDraw('duct', () => ctx.fillText(t, s.x, s.y));
   }
   ctx.restore();
 }

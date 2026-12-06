@@ -1,0 +1,426 @@
+/**
+ * blocks/building/walls/wall-types.js
+ *
+ * Wall types: Knauf systems and layered walls, materials, finishes.
+ */
+import { migrate } from '../../../app/migrate.js';
+import { S } from '../../../core/document.js';
+import { fmt } from '../../../core/geom.js';
+import { docDefaults } from '../../../core/history.js';
+import { boardsAll, frameMaxH, insAll, matRho, profsAll, registerLib } from '../build-catalog.js';
+
+/* wall types: Knauf systems & layered walls */
+export const SHEETS = {
+  ГКЛ: { n: 'ГКЛ (тип A)', col: '#d6d3cc' },
+  ГКЛВ: { n: 'ГКЛВ влагостойкий (H2)', col: '#b9d4b2' },
+  ГКЛО: { n: 'ГКЛО огнестойкий (DF)', col: '#e2bcb7' },
+  ГКЛВО: { n: 'ГКЛВО влаго-огнестойкий (DFH2)', col: '#c8c0d8' }
+};
+const FIRE = s => s === 'ГКЛО' || s === 'ГКЛВО';
+// Technical data: KNAUF technical sheet C11 (02/2025) — consumption per 1 m², Rw ranges, EI, mass;
+// max heights for С111 per profile from KNAUF tech card (step 600). Others: approximate (flagged).
+export const KN = {
+  С111: {
+    n: 'С 111 · одинарный каркас, обшивка в 1 слой',
+    kind: 'part',
+    ly: 1,
+    fr: 1,
+    profs: [50, 75, 100],
+    maxH: { 50: 3000, 75: 4500, 100: 5000 },
+    Rw: { 50: 44, 75: 46, 100: 47 },
+    EI: [45, 60],
+    mass: 28,
+    cons: { sheet: 2, pn: 0.7, ps: 2, tn25: 29, tn35: 0, tn55: 0, dowel: 1.6, seal: 1.2, arm: 1.5, fug: 0.6 }
+  },
+  С112: {
+    n: 'С 112 · одинарный каркас, обшивка в 2 слоя',
+    kind: 'part',
+    ly: 2,
+    fr: 1,
+    profs: [50, 75, 100],
+    maxH: { 50: 4000, 75: 5500, 100: 6500 },
+    approxH: true,
+    Rw: { 50: 51, 75: 53, 100: 55 },
+    EI: [60, 90],
+    mass: 53,
+    cons: { sheet: 4, pn: 0.7, ps: 2, tn25: 13, tn35: 29, tn55: 0, dowel: 1.6, seal: 1.2, arm: 1.5, fug: 1.0 }
+  },
+  С113: {
+    n: 'С 113 · одинарный каркас, обшивка в 3 слоя',
+    kind: 'part',
+    ly: 3,
+    fr: 1,
+    profs: [50, 75, 100],
+    maxH: { 50: 4500, 75: 6000, 100: 7000 },
+    approxH: true,
+    Rw: { 50: 55, 75: 55, 100: 56 },
+    EI: [90, 240],
+    mass: 78,
+    cons: { sheet: 6, pn: 0.7, ps: 2, tn25: 13, tn35: 21, tn55: 29, dowel: 1.6, seal: 1.2, arm: 1.5, fug: 1.4 }
+  },
+  С115: {
+    n: 'С 115 · двойной каркас, обшивка в 2 слоя',
+    kind: 'part',
+    ly: 2,
+    fr: 2,
+    gap: 5,
+    profs: [50, 75, 100],
+    maxH: { 50: 4500, 75: 6000, 100: 6500 },
+    approxH: true,
+    Rw: { 50: 58, 75: 60, 100: 61 },
+    EI: [90, 120],
+    mass: 57,
+    cons: { sheet: 4, pn: 1.4, ps: 4, tn25: 13, tn35: 29, tn55: 0, dowel: 3.2, seal: 2.9, arm: 1.5, fug: 1.0 }
+  },
+  С116: {
+    n: 'С 116 · двойной разнесённый каркас (для коммуникаций)',
+    kind: 'part',
+    ly: 2,
+    fr: 2,
+    gap: 70,
+    profs: [50, 75, 100],
+    maxH: { 50: 4500, 75: 5500, 100: 6500 },
+    approxH: true,
+    Rw: { 50: 58, 75: 60, 100: 62 },
+    EI: [90, 120],
+    mass: 61,
+    cons: { sheet: 4.1, pn: 1.4, ps: 4, tn25: 18, tn35: 29, tn55: 0, dowel: 3.2, seal: 2.4, arm: 1.5, fug: 1.4 }
+  },
+  С623: { n: 'С 623 · облицовка на каркасе ПП 60/27 с прямыми подвесами', kind: 'lin', ly: 1, profs: [27], gap: 10 },
+  С625: {
+    n: 'С 625 · облицовка на каркасе из ПС без крепления к стене',
+    kind: 'lin',
+    ly: 1,
+    profs: [50, 75, 100],
+    gap: 10
+  },
+  С631: { n: 'С 631 · бескаркасная облицовка, лист на клей', kind: 'lin', ly: 1, profs: [0], gap: 10 }
+};
+export const MATS = {
+  'Газобетон D500': { cls: 'aer', col: '#dedad2' },
+  'Кирпич керамический': { cls: 'brick', col: '#b8735a' },
+  'Кирпич силикатный': { cls: 'brick', col: '#dcd7cb' },
+  'ПГП Кнауф': { cls: 'pgp', col: '#e9e5dc' },
+  'Керамзитобетонный блок': { cls: 'block', col: '#a19c93' },
+  Железобетон: { cls: 'conc', col: '#9a9ea4' },
+  'Штукатурка гипсовая': { cls: 'plas', col: '#efece6' },
+  'Штукатурка цементная': { cls: 'plas', col: '#d3d0c9' },
+  Шпаклёвка: { cls: 'plas', col: '#f3f1ec' },
+  'Минеральная вата': { cls: 'ins', col: '#e7d58f' },
+  'Воздушный зазор': { cls: 'air', col: '#3a4048' },
+  'Кладка (обобщённо)': { cls: 'block', col: '#c9c3b8' }
+};
+export const RAL = [
+  ['RAL 9016', 'Транспортный белый', '#f1f0ea'],
+  ['RAL 9010', 'Белый', '#f1ece1'],
+  ['RAL 9003', 'Сигнальный белый', '#ecece7'],
+  ['RAL 9001', 'Кремово-белый', '#e9e0d2'],
+  ['RAL 1013', 'Жемчужно-белый', '#e3d9c6'],
+  ['RAL 1015', 'Светлая слоновая кость', '#e6d2b5'],
+  ['RAL 1019', 'Серо-бежевый', '#a4957d'],
+  ['RAL 7044', 'Шёлково-серый', '#cac4b0'],
+  ['RAL 7035', 'Светло-серый', '#cbd0cc'],
+  ['RAL 7047', 'Телегрей 4', '#d0d0d0'],
+  ['RAL 7037', 'Пыльно-серый', '#7a7b7a'],
+  ['RAL 7016', 'Антрацитово-серый', '#383e42'],
+  ['RAL 6019', 'Пастельно-зелёный', '#bdecb6'],
+  ['RAL 6021', 'Бледно-зелёный', '#89ac76'],
+  ['RAL 5024', 'Пастельно-синий', '#5d9bc6'],
+  ['RAL 3012', 'Бежево-красный', '#c6846d'],
+  ['RAL 8025', 'Бледно-коричневый', '#755c48'],
+  ['RAL 9005', 'Чёрный', '#0e0e10']
+];
+export const FIN = {
+  paint: 'Покраска',
+  wallpaper: 'Обои',
+  tile: 'Плитка',
+  plaster: 'Декор. штукатурка',
+  none: 'Без отделки'
+};
+export const defFin = () => ({ k: 'paint', ral: 'RAL 9016', col: '#f1f0ea' });
+export const tcache = new Map();
+export function computeType(t) {
+  if (!t) return { total: 200, layers: [{ m: 'Кладка (обобщённо)', th: 200, cls: 'block' }], info: {} };
+  const key = JSON.stringify(t);
+  const c = tcache.get(t.id);
+  if (c && c.key === key) return c.r;
+  let layers = [],
+    info = {};
+  if (t.kind === 'knauf') {
+    const s = KN[t.sys] || KN['С111'];
+    const prof = s.profs.includes(t.prof) ? t.prof : s.profs[0];
+    const sh = side => ({ m: t[side] || 'ГКЛ', th: 12.5, cls: 'gkl', sheet: t[side] || 'ГКЛ' });
+    const cav = () => ({
+      m: `Каркас ПС ${prof}/50` + (t.ins ? ' + минвата' : ''),
+      th: prof,
+      cls: t.ins ? 'ins' : 'air',
+      frame: true
+    });
+    if (s.kind === 'part') {
+      for (let i = 0; i < s.ly; i++) layers.push(sh('sa'));
+      layers.push(cav());
+      if (s.fr === 2) {
+        layers.push({
+          m: t.sys === 'С116' ? 'Межкаркасное пространство' : 'Зазор с разделительной лентой',
+          th: t.gap ?? s.gap,
+          cls: 'air'
+        });
+        layers.push(cav());
+      }
+      for (let i = 0; i < s.ly; i++) layers.push(sh('sb'));
+    } else {
+      layers.push(sh('sa'));
+      if (t.sys === 'С623')
+        layers.push({
+          m: 'Каркас ПП 60/27' + (t.ins ? ' + минвата' : ''),
+          th: 27,
+          cls: t.ins ? 'ins' : 'air',
+          frame: true
+        });
+      else if (t.sys === 'С625') layers.push(cav());
+      layers.push({ m: t.sys === 'С631' ? 'Клей Перлфикс' : 'Зазор до стены', th: t.gap ?? s.gap, cls: 'air' });
+    }
+    const fire = s.kind === 'part' ? FIRE(t.sa) && FIRE(t.sb) : FIRE(t.sa);
+    info = {
+      sys: t.sys,
+      prof,
+      lin: s.kind === 'lin',
+      maxH: s.maxH ? s.maxH[prof] : null,
+      approxH: !!s.approxH,
+      Rw: s.Rw ? s.Rw[prof] - (t.ins ? 0 : 6) : null,
+      EI: s.EI ? (fire ? s.EI[1] : s.EI[0]) : null,
+      mass: s.mass || null,
+      cons: s.cons ? { ...s.cons, ps: (s.cons.ps * 600) / (t.step || 600) } : null,
+      step: t.step || 600
+    };
+  } else if (t.kind === 'custom') {
+    const R = customLayers(t);
+    layers = R.layers;
+    info = R.info;
+  } else layers = (t.layers || []).map(l => ({ m: l.m, th: +l.th || 0, cls: (MATS[l.m] || {}).cls || 'block' }));
+  if (info.mass == null && t.kind !== 'knauf')
+    info.mass = Math.round(layers.reduce((a, l) => a + (l.th / 1000) * matRho(l.m), 0));
+  const total = Math.round(layers.reduce((a, l) => a + l.th, 0) * 10) / 10;
+  const r = { total, layers, info };
+  tcache.set(t.id, { key, r });
+  return r;
+}
+export function knName(t) {
+  const s = KN[t.sys];
+  if (!s) return t.name || 'Стена';
+  const pr = t.sys === 'С631' ? '' : t.sys === 'С623' ? 'ПП 60/27' : 'ПС ' + t.prof;
+  const sh = s.kind === 'lin' ? t.sa : `${t.sa}/${t.sb}`;
+  const tot = computeType({ ...t, id: '__n' }).total;
+  return `${t.sys.replace('С', 'С ')} · ${[pr, sh].filter(Boolean).join(' · ')} · ${fmt(tot)} мм`;
+}
+export function defaultWallTypes() {
+  const L = (id, name, layers) => ({ id, name, kind: 'layers', layers: layers.map(([m, th]) => ({ m, th })) });
+  const K = (id, sys, prof, sa, sb, ins = true) => {
+    const t = { id, kind: 'knauf', sys, prof, step: 600, sa, sb, ins, gap: KN[sys].gap, auto: true };
+    t.name = knName(t);
+    return t;
+  };
+  return [
+    L('wt_gb', 'Газобетон D500 180 + штукатурка 10/10', [
+      ['Штукатурка гипсовая', 10],
+      ['Газобетон D500', 180],
+      ['Штукатурка гипсовая', 10]
+    ]),
+    L('wt_gb100', 'Газобетон D500 100 + штукатурка 10/10', [
+      ['Штукатурка гипсовая', 10],
+      ['Газобетон D500', 100],
+      ['Штукатурка гипсовая', 10]
+    ]),
+    L('wt_brick', 'Кирпич керамический 250 + штукатурка 20/20', [
+      ['Штукатурка цементная', 20],
+      ['Кирпич керамический', 250],
+      ['Штукатурка цементная', 20]
+    ]),
+    L('wt_brick120', 'Кирпич керамический 120 + штукатурка 15/15', [
+      ['Штукатурка гипсовая', 15],
+      ['Кирпич керамический', 120],
+      ['Штукатурка гипсовая', 15]
+    ]),
+    L('wt_pgp', 'ПГП Кнауф 100 + шпаклёвка', [
+      ['Шпаклёвка', 2],
+      ['ПГП Кнауф', 100],
+      ['Шпаклёвка', 2]
+    ]),
+    L('wt_rc', 'Монолит ЖБ 200 + штукатурка 10/10', [
+      ['Штукатурка гипсовая', 10],
+      ['Железобетон', 200],
+      ['Штукатурка гипсовая', 10]
+    ]),
+    K('wt_c111', 'С111', 75, 'ГКЛ', 'ГКЛ'),
+    K('wt_c112', 'С112', 75, 'ГКЛ', 'ГКЛ'),
+    K('wt_c112w', 'С112', 50, 'ГКЛ', 'ГКЛВ'),
+    K('wt_c113', 'С113', 100, 'ГКЛО', 'ГКЛО'),
+    K('wt_c115', 'С115', 50, 'ГКЛ', 'ГКЛ'),
+    K('wt_c116', 'С116', 50, 'ГКЛ', 'ГКЛ'),
+    K('wt_c623', 'С623', 27, 'ГКЛ', 'ГКЛ', false),
+    K('wt_c631', 'С631', 0, 'ГКЛ', 'ГКЛ', false)
+  ];
+}
+export const typeOf = w => S.wtypes.find(t => t.id === w.wt) || null;
+export function findOrMakeType(t) {
+  const sig = x => JSON.stringify({ ...x, id: 0, name: 0, auto: 0 });
+  const f = S.wtypes.find(x => sig(x) === sig(t));
+  if (f) return f;
+  t.id = 'wt_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  if (t.kind === 'knauf' && t.auto !== false) t.name = knName(t);
+  S.wtypes.push(t);
+  return t;
+}
+
+/**
+ * Layers of a custom («Конструктор») type in the common layer format of computeType:
+ * boards → cls 'gkl' (sheet layout, screws), frames → frame: true (studs, tracks, insulation inside).
+ */
+function customLayers(t) {
+  registerLib();
+  const B = boardsAll(),
+    PR = profsAll(),
+    IN = insAll();
+  const layers = [];
+  let mass = 0;
+  const frames = [];
+  for (const L of t.layers || []) {
+    if (L.k === 'board') {
+      const b = B[L.b] || B.gkl125;
+      layers.push({ m: b.n, th: b.th, cls: 'gkl', sheet: 'b:' + (B[L.b] ? L.b : 'gkl125'), board: b });
+      mass += b.kgm2;
+    } else if (L.k === 'frame') {
+      const p = PR[L.p] || PR.ps75;
+      const ins = IN[L.ins] && L.ins !== 'none' ? IN[L.ins] : null;
+      const d = p.depth;
+      const iTh = ins ? Math.min(d, +L.insTh || d) : 0;
+      layers.push({
+        m: `Каркас ${p.n}${ins ? ' + ' + ins.n.toLowerCase() : ''}`,
+        th: d,
+        cls: ins ? 'ins' : 'air',
+        frame: true,
+        prof: p,
+        step: +L.step || 600,
+        fix: L.fix || (p.kind === 'furring' ? 'brackets' : 'free'),
+        bstep: +L.bstep || 800,
+        // brackets / direct hangers to the base wall: kind, vertical step, every n-th stud
+        brk: L.brk || (p.kind === 'furring' || L.fix === 'brackets' ? (p.vib ? 'vibro' : 'direct') : 'none'),
+        bz: +L.bz || +L.bstep || 1000,
+        bn: Math.max(1, +L.bn || 1),
+        ins,
+        insTh: iTh
+      });
+      frames.push({ p, step: +L.step || 600, fixed: layers[layers.length - 1].brk !== 'none' });
+      mass += (p.kgm * 1000) / (+L.step || 600) + p.kgm * 0.7 + (ins ? (ins.rho * iTh) / 1000 : 0);
+    } else if (L.k === 'ins') {
+      const i = IN[L.i] || IN.mw37;
+      layers.push({ m: i.n, th: +L.th || 50, cls: 'ins', insu: i });
+      mass += (i.rho * (+L.th || 50)) / 1000;
+    } else if (L.k === 'air') {
+      layers.push({ m: L.n || 'Воздушный зазор', th: +L.th || 0, cls: 'air' });
+    } else {
+      const th = +L.th || 0;
+      layers.push({ m: L.m || 'Кладка (обобщённо)', th, cls: (MATS[L.m] || {}).cls || 'block' });
+      mass += (th / 1000) * matRho(L.m);
+    }
+  }
+  // boards per side of the first frame (for the max height)
+  const fi = layers.findIndex(l => l.frame),
+    li = layers.length - 1 - [...layers].reverse().findIndex(l => l.frame);
+  const nA = fi < 0 ? 0 : layers.slice(0, fi).filter(l => l.cls === 'gkl').length,
+    nB = fi < 0 ? 0 : layers.slice(li + 1).filter(l => l.cls === 'gkl').length;
+  const f0 = frames[0];
+  // a frame fixed to the base wall with brackets has no free-span height limit
+  const maxHs = frames
+    .filter(f => !f.fixed)
+    .map(f => frameMaxH(f.p, f.step, Math.max(nA, nB), frames.length))
+    .filter(v => v != null);
+  const lin = fi >= 0 && (nA === 0 || nB === 0);
+  const info = {
+    sys: f0 ? 'custom' : null,
+    custom: true,
+    prof: f0 ? f0.p.depth : null,
+    profName: f0 ? f0.p.n : null,
+    step: f0 ? f0.step : 600,
+    frames: frames.length,
+    lin: lin && layers.slice(li + 1).some(l => l.cls !== 'gkl' && l.cls !== 'air' && l.cls !== 'ins'),
+    maxH: maxHs.length ? Math.min(...maxHs) : null,
+    approxH: true,
+    furring: !!(f0 && f0.p.kind === 'furring'),
+    mass: Math.round(mass)
+  };
+  return { layers, info };
+}
+/** A custom type from a Knauf system type (to continue editing it freely). */
+export function knaufToCustom(t) {
+  const ct = computeType(t);
+  const bid = sh => ({ ГКЛ: 'gkl125', ГКЛВ: 'gklv125', ГКЛО: 'gklo125', ГКЛВО: 'gklvo125' })[sh] || 'gkl125';
+  const pid = d => ({ 50: 'ps50', 65: 'ps65', 75: 'ps75', 100: 'ps100', 27: 'pp27' })[d] || 'ps75';
+  const layers = ct.layers.map(l =>
+    l.cls === 'gkl'
+      ? { k: 'board', b: bid(l.sheet) }
+      : l.frame
+        ? {
+            k: 'frame',
+            p: t.sys === 'С623' ? 'pp27' : pid(ct.info.prof),
+            step: t.step || 600,
+            ins: t.ins ? 'mw37' : 'none'
+          }
+        : /клей/i.test(l.m)
+          ? { k: 'mat', m: 'Клей гипсовый (Перлфикс)', th: l.th }
+          : { k: 'air', th: l.th, n: l.m }
+  );
+  return { kind: 'custom', name: t.name + ' (конструктор)', layers, dr: t.dr, drw: t.drw };
+}
+export function coreOf(w) {
+  const ct = computeType(typeOf(w));
+  return ct.layers.reduce((a, l) => (l.th > a.th ? l : a), ct.layers[0] || { m: '', th: 0, cls: 'block' });
+}
+/** Framed (dry) construction: a Knauf system or a custom type with a frame layer. */
+export const isFramedType = t =>
+  !!(t && (t.kind === 'knauf' || (t.kind === 'custom' && (t.layers || []).some(l => l.k === 'frame'))));
+export const isKnauf = w => isFramedType(typeOf(w));
+export const isRC = w => coreOf(w).cls === 'conc';
+export function cavityOf(w) {
+  const t = typeOf(w);
+  if (!isFramedType(t)) return 0;
+  const ct = computeType(t);
+  return ct.info.prof || 0;
+}
+export function sheetLayers(w, side) {
+  const t = typeOf(w);
+  if (!isFramedType(t)) return 0;
+  if (t.kind === 'custom') {
+    // boards outside the frames on the requested side (A: before the first frame, B: after the last)
+    const ls = t.layers,
+      fi = ls.findIndex(l => l.k === 'frame'),
+      li = ls.length - 1 - [...ls].reverse().findIndex(l => l.k === 'frame');
+    return (side > 0 ? ls.slice(0, fi) : ls.slice(li + 1)).filter(l => l.k === 'board').length;
+  }
+  const s = KN[t.sys];
+  if (s.kind === 'lin') return side > 0 ? 1 : 0;
+  return s.ly;
+}
+
+docDefaults.wtypes = defaultWallTypes;
+/* migration of older projects: every wall has a type and finishes of both sides */
+migrate.step(() => {
+  if (!S.wtypes.some(t => t.id === S.curWt)) S.curWt = S.wtypes[0].id;
+  for (const e of S.ents)
+    if (e.type === 'wall') {
+      if (!e.wt || !S.wtypes.some(t => t.id === e.wt)) {
+        let t = S.wtypes.find(t => t.kind === 'layers' && Math.abs(computeType(t).total - e.th) < 0.01);
+        if (!t) {
+          const id = 'wt_m' + Math.round(e.th * 10);
+          t = S.wtypes.find(x => x.id === id);
+          if (!t) {
+            t = { id, name: `Стена ${fmt(e.th)} мм`, kind: 'layers', layers: [{ m: 'Кладка (обобщённо)', th: e.th }] };
+            S.wtypes.push(t);
+          }
+        }
+        e.wt = t.id;
+      }
+      if (!e.fa) e.fa = defFin();
+      if (!e.fb) e.fb = defFin();
+    }
+}, 10);

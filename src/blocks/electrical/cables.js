@@ -128,11 +128,10 @@ const wireCat = e => KIND_CAT[wireKind(e)] || 'feed';
 export function wireColor(e) {
   // the colour of the route itself, then the colour assigned to the group («по группам (назначенные цвета)» and «по группам»), then the mode
   if (e.wc) return e.wc;
-  const mode = S.elec.colorBy || 'kind';
-  if (mode === 'assigned') {
-    const g = (S.elec.groups || []).find(x => x.n === e.group);
-    if (g && g.wc) return g.wc;
-  } else if (mode === 'group') return groupOf(e.group).col;
+  // the colour assigned to the group beats every automatic mode (by purpose, by group)
+  const g = (S.elec.groups || []).find(x => x.n === e.group);
+  if (g && g.wc) return g.wc;
+  if ((S.elec.colorBy || 'kind') === 'group') return groupOf(e.group).col;
   const c = wireCat(e);
   return WCAT[c].max ? wcatColor(c, wireLoad(e)) : wcatColor(c, 0);
 }

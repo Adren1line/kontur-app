@@ -791,15 +791,17 @@ function ufhDraw(e, col, o, ghost) {
   }
   if (!ghost && view.k > 0.03) {
     const s = w2s(polyCentroid(e.pts));
-    ctx.fillStyle = K.col;
-    ctx.font = '10.5px "IBM Plex Sans", sans-serif';
-    ctx.textAlign = 'center';
-    const c = ufhCfg(e);
-    ctx.fillText(
-      `Тёплый пол: ${K.n.split(' (')[0].toLowerCase()}${e.kind === 'water' ? `, шаг ${c.step}` : `, ${c.P} Вт/м²`}`,
-      s.x,
-      s.y
-    );
+    ovDraw('ufh', () => {
+      ctx.fillStyle = K.col;
+      ctx.font = '10.5px "IBM Plex Sans", sans-serif';
+      ctx.textAlign = 'center';
+      const c = ufhCfg(e);
+      ctx.fillText(
+        `Тёплый пол: ${K.n.split(' (')[0].toLowerCase()}${e.kind === 'water' ? `, шаг ${c.step}` : `, ${c.P} Вт/м²`}`,
+        s.x,
+        s.y
+      );
+    });
   }
   ctx.restore();
 }

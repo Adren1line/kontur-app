@@ -1,0 +1,86 @@
+{
+  "id": "blum-t60l7540",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON BLUMOTION",
+  "art": "T60L7540",
+  "name": "Набор TIP-ON BLUMOTION T60L7540",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum T60L7540 TIP-ON BLUMOTION T60L7540",
+      "col": "#d4d7da"
+    },
+    "<auto>2": {
+      "tag": "Blum T60L7540 TIP-ON BLUMOTION T60L7540",
+      "col": "#d4d7da"
+    },
+    "<auto>5": {
+      "tag": "Blum T60L7540 TIP-ON BLUMOTION T60L7540",
+      "col": "#d4d7da"
+    },
+    "<auto>6": {
+      "tag": "Blum T60L7540 TIP-ON BLUMOTION T60L7540",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      18.4,
+      199.7,
+      123.4
+    ],
+    "kind": "tipon-set",
+    "form": "set",
+    "place": "set",
+    "src": "https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "plate",
+    "nl": [
+      350,
+      600
+    ],
+    "load": [
+      15,
+      40
+    ],
+    "runnerUnit": "L3",
+    "catalogue": "каталог 2024–2025, стр. 504: NL 350–600 мм, нагрузка 15–40 кг, блок L3",
+    "mount": "выгружен повёрнутым вокруг Y на ≈ 30° — поворот снят при импорте (meta.bake): X = 0 — плоскость боковины, интерьер в −X, Y = 0 — передний торец блока, Z = 0 — низ",
+    "bake": {
+      "R": [
+        [
+          -0.3439,
+          0.35674,
+          -0.8686
+        ],
+        [
+          -0.13132,
+          -0.9342,
+          -0.33169
+        ],
+        [
+          -0.92978,
+          -0.00001,
+          0.36812
+        ]
+      ],
+      "shift": [
+        2.757,
+        209.501,
+        -19.183
+      ]
+    }
+  },
+  "ports": [],
+  "note": "только с профилем корпуса 40 кг (каталог, стр. 504)"
+}

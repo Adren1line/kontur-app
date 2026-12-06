@@ -1,0 +1,37 @@
+{
+  "id": "blum-z10t1143b",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10T1143B",
+  "name": "Горизонтальный несущий профиль SERVO-DRIVE Z10T1143B (1143 мм)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>3": {
+      "tag": "Blum Z10T1143B несущий профиль SERVO-DRIVE Z10T1143B (1",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1143,
+      22.3,
+      74.5
+    ],
+    "kind": "servo-rail",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "len": 1143
+  },
+  "ports": [],
+  "note": "каталог (стр. 478): горизонтальный профиль 1143 мм, алюминий, «под раскрой», для корпусов шириной 275–1200 мм"
+}

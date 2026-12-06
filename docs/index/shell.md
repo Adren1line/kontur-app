@@ -78,24 +78,25 @@ Command line: log, prompt, input parsing, history
 | `initCommandLine` | 224 | в | Wires this module to the page (DOM events, initial UI state) |
 | `uiHooks.log` | 235 | — | → log |
 
-### src/ui/context-menu.js (241 строк)
+### src/ui/context-menu.js (260 строк)
 
 Context menu and clipboard (copy/paste/duplicate/select similar)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CLIPB` | 24 | в |  |
 | `isHostedT` | 25 | — |  |
-| `clipCopy` | 26 | в |  |
-| `clipPaste` | 47 | в |  |
-| `dupSel` | 85 | в |  |
-| `selectSimilar` | 90 | в |  |
-| `cmdOptions` | 112 | — |  |
-| `sendInput` | 121 | в |  |
-| `showCtx` | 126 | э | (view3d 1) |
-| `CTX` | 229 | в |  |
-| `cmdTitle` | 230 | — |  |
-| `initContextMenu` | 237 | в | Wires this module to the page (DOM events, initial UI state) |
+| `clipHas` | 27 | в | True when the program clipboard has something: the model's or the sheets' |
+| `clipSelN` | 30 | в | The number of things Ctrl+C can take now: the selected elements of the model, or of the paper of a sheet (the item and its annotations) |
+| `clipCopy` | 32 | в | Copies (cut: cuts) the selection into the program clipboard: on the paper of a sheet the sheet's items, in the model the elements |
+| `clipPaste` | 56 | в | Pastes the program clipboard; `at` — the point of the pasting; `here` — the point is set by a menu (on a sheet: paste at once, without wait… |
+| `dupSel` | 95 | в |  |
+| `selectSimilar` | 101 | в |  |
+| `cmdOptions` | 123 | — |  |
+| `sendInput` | 132 | в |  |
+| `showCtx` | 137 | э | (view3d 1) |
+| `CTX` | 248 | в |  |
+| `cmdTitle` | 249 | — |  |
+| `initContextMenu` | 256 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/forms.js (118 строк)
 
@@ -158,27 +159,30 @@ Keyboard shortcuts and mode toggles
 | `escape` | 51 | в |  |
 | `initKeyboard` | 73 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/layer-switch.js (261 строк)
+### src/ui/layer-switch.js (311 строк)
 
 Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `LSW_GROUPS` | 18 | э | (views 3, drafting 1) |
-| `ovlSet` | 65 | — | Sets the state of a calculation overlay of the model (S.x.ovl; 'on' is not stored); `null` id — all of them |
-| `ovlHTML` | 78 | — | HTML of the section «Расчёты и подписи» of the layer popup: every overlay of the registry with «видно / тускло / нет» |
-| `lswGroupOf` | 99 | — |  |
-| `lswLayers` | 103 | — |  |
-| `lswState` | 106 | — |  |
-| `lswSet` | 114 | — |  |
-| `lswSnap` | 120 | — |  |
-| `lswPreset` | 122 | — | Applies a preset: groups not mentioned are switched on |
-| `lswIsolate` | 129 | — | Isolates the layers of the selection: they stay on, the rest is dimmed |
-| `lswRestore` | 139 | — |  |
-| `lswApply` | 156 | — |  |
-| `lswRender` | 165 | э | (views 1) |
-| `lswToggle` | 223 | — |  |
-| `initLayerSwitch` | 230 | в | Builds the switcher buttons on the plan and in the 3D bar |
+| `lswVp` | 65 | — | The viewport the popup edits now, or null (the model) |
+| `lswShown` | 67 | — | Section state to show: the viewport's own, else what it takes from the model |
+| `ovlSet` | 69 | — | Sets the state of a calculation overlay of the model (S.x.ovl; 'on' is not stored); `null` id — all of them |
+| `ovlHTML` | 87 | — | HTML of the section «Расчёты и подписи» of the layer popup: every overlay of the registry with «видно / тускло / нет» |
+| `lswGroupOf` | 110 | — |  |
+| `lswLayers` | 114 | — |  |
+| `lswState` | 117 | — |  |
+| `lswSet` | 125 | — |  |
+| `lswSnap` | 138 | — |  |
+| `lswVpDone` | 143 | — | Ends an edit of the sheet viewport: redraw (the model is not touched) |
+| `lswPreset` | 148 | — | Applies a preset: groups not mentioned are switched on |
+| `lswIsolate` | 157 | — | Isolates the layers of the selection: they stay on, the rest is dimmed |
+| `lswRestore` | 173 | — |  |
+| `lswApply` | 198 | — |  |
+| `lswRender` | 207 | э | (views 1) |
+| `lswToggle` | 273 | — |  |
+| `initLayerSwitch` | 280 | в | Builds the switcher buttons on the plan and in the 3D bar |
 
 ### src/ui/layers-panel.js (120 строк)
 
@@ -283,21 +287,21 @@ Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТ
 | `initMatchProps` | 430 | в | Declares the tool: command, palette entry, icon, help (called once by app/boot.js; the tool sits in the common tools of the «Модель» bar) |
 | `defineTools: matchprop в initMatchProps` | 432 | — | Копирование свойств |
 
-### src/ui/mep-dialog.js (380 строк)
+### src/ui/mep-dialog.js (381 строк)
 
 Engineering dialog (groups, panel, collector)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mepWindow` | 66 | — | Builds the «Инженерные системы» window once, on the first call (the frame code loads after the start-up code): one row of tabs, the body is… |
-| `openMEP` | 84 | э | Opens the engineering window on the tab `t` (the last tab when omitted) (commands 1, plumbing 1) |
-| `groupStats` | 90 | э | (electrical 1, views 1) |
-| `groupCheck` | 111 | — |  |
-| `wcCell` | 128 | — | The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly… |
-| `renderMEP` | 140 | э | (electrical 1, plumbing 1) |
-| `defineTools: panel` | 353 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
-| `defineTools: coll` | 364 | — |  |
-| `initMepDialog` | 377 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
+| `mepWindow` | 67 | — | Builds the «Инженерные системы» window once, on the first call (the frame code loads after the start-up code): one row of tabs, the body is… |
+| `openMEP` | 85 | э | Opens the engineering window on the tab `t` (the last tab when omitted) (commands 1, plumbing 1) |
+| `groupStats` | 91 | э | (electrical 1, views 1) |
+| `groupCheck` | 112 | — |  |
+| `wcCell` | 129 | — | The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly… |
+| `renderMEP` | 141 | э | (electrical 1, plumbing 1) |
+| `defineTools: panel` | 354 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
+| `defineTools: coll` | 365 | — |  |
+| `initMepDialog` | 378 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
 ### src/ui/object-dialog.js (573 строк)
 

@@ -1,0 +1,116 @@
+{
+  "id": "poloplast-02294",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02294",
+  "name": "Тройник 110×110×45° с параллельными входами PKPA",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02294: Тройник 110×110×45° с параллельными входами PKPA",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02294: Тройник 110×110×45° с параллельными входами PKPA",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02294: Тройник 110×110×45° с параллельными входами PKPA",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "tee45p",
+    "dn": {
+      "a": 110,
+      "b": 110,
+      "c": 110
+    },
+    "c": [
+      0,
+      0,
+      156.7
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 110,
+        "kind": "spig",
+        "stop": 67
+      },
+      {
+        "id": "b",
+        "d": 110,
+        "kind": "sock",
+        "stop": 66
+      },
+      {
+        "id": "c",
+        "d": 110,
+        "kind": "sock",
+        "stop": 66
+      }
+    ],
+    "src": "02294 Тройник 110x110x45° с параллельными входами PKPA POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 110,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø110, гладкий конец: в раструб трубы на 67 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 110,
+      "p": [
+        0,
+        0,
+        312.47
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Ø110, раструб: труба упирается на 66 мм"
+    },
+    {
+      "id": "c",
+      "s": "k",
+      "d": 110,
+      "p": [
+        141.05,
+        0,
+        332.52
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Ø110, раструб: труба упирается на 66 мм"
+    }
+  ]
+}

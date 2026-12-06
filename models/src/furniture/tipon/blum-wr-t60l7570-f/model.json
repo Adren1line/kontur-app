@@ -1,0 +1,79 @@
+{
+  "id": "blum-wr-t60l7570-f",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON BLUMOTION",
+  "art": "T60L7570.F",
+  "name": "Пара TIP-ON BLUMOTION T60L7570 с валом синхронизации (вариант F)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum T60L7570.F TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    },
+    "<auto>2": {
+      "tag": "Blum T60L7570.F TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    },
+    "<auto>3": {
+      "tag": "Blum T60L7570.F TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    },
+    "<auto>7": {
+      "tag": "Blum T60L7570.F TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    },
+    "<auto>8": {
+      "tag": "Blum T60L7570.F TIP-ON BLUMOTION T60L7570 с валом синхро",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      18.4,
+      199.7,
+      428.5
+    ],
+    "kind": "tipon-pair",
+    "form": "pair",
+    "src": "https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "plate",
+    "mount": "пара блоков с валом синхронизации между ними; поворот снят при импорте (meta.bake)",
+    "bake": {
+      "R": [
+        [
+          -0.43051,
+          0,
+          -0.90259
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          -0.90259,
+          0,
+          0.43051
+        ]
+      ],
+      "shift": [
+        34.374,
+        205.75,
+        -32.355
+      ]
+    }
+  },
+  "ports": [],
+  "note": "см. вариант B"
+}

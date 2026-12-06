@@ -1,0 +1,82 @@
+{
+  "id": "tece-8740432",
+  "section": "heating",
+  "type": "radconn",
+  "brand": "TECE",
+  "series": "Подключение радиаторов",
+  "art": "8740432",
+  "name": "Термостатический вентиль 1/2″ ВР-НР, угловой под термостат",
+  "default": false,
+  "source": "official TECE model (SketchUp via ImageToStl), inches, Z up; ports measured on the geometry (tools/gen-tece-radconn.js)",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 8740432"
+    },
+    "mat1": {
+      "tag": "TECE 8740432"
+    },
+    "mat2": {
+      "tag": "TECE 8740432"
+    },
+    "mat3": {
+      "tag": "TECE 8740432"
+    }
+  },
+  "parts": [],
+  "ports": [
+    {
+      "id": "in",
+      "s": "",
+      "d": 15,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "вход ВР ½″"
+    },
+    {
+      "id": "out",
+      "s": "",
+      "d": 15,
+      "p": [
+        44.2,
+        0,
+        26.5
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "n": "выход НР ½″"
+    },
+    {
+      "id": "head",
+      "s": "",
+      "d": 30,
+      "p": [
+        0,
+        0,
+        42.1
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "посадка термоголовки M30×1,5"
+    }
+  ]
+}

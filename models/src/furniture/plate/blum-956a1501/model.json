@@ -1,0 +1,43 @@
+{
+  "id": "blum-956a1501",
+  "section": "furniture",
+  "type": "plate",
+  "brand": "Blum",
+  "series": "Адаптеры TIP-ON",
+  "art": "956A1501",
+  "name": "Адаптер TIP-ON 956A1501 (крестообразный)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum 956A1501 TIP-ON 956A1501 (крестообразный)",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      14.5,
+      78,
+      50
+    ],
+    "kind": "tipon-adapter",
+    "form": "wing",
+    "place": "adapter",
+    "src": "https://publications.blum.com/2024/catalogue/ru/193/ (принадлежности TIP-ON: держатели 956.1201 / 956A1201, 956A1501)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "plate",
+    "backX": 0,
+    "holeAxis": "y",
+    "holeX": -7.25,
+    "mount": "X = 0 — плоскость боковины, интерьер в −X; отверстие корпуса толкателя вдоль Y на X = −7,25; Y = −35,4 — передний торец; с шагом 32 мм по системе 32"
+  },
+  "ports": [],
+  "note": "в выписке каталога 956A1501 назван «фиксирующая пластина FA», по форме модели и по магазинам — крестообразный адаптер длинного толкателя; расхождение не снято"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "blum-z10k0008",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10K0008",
+  "name": "Деталь SERVO-DRIVE Z10K0008",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>": {
+      "tag": "Blum Z10K0008 SERVO-DRIVE Z10K0008",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      14.9,
+      10,
+      12
+    ],
+    "kind": "servo-part",
+    "src": "https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "в выписке каталога артикул не найден (есть Z10K008S — кабель и Z10K0009 — держатель кабеля); по форме — колпачок / гнездо 14,9 × 10 × 12 мм; назначение уточнить"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "blum-z10d6252",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10D6252",
+  "name": "Верхний уголок-держатель SERVO-DRIVE Z10D6252 с адаптером привода",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "zincplated": {
+      "tag": "Blum Z10D6252 уголок-держатель SERVO-DRIVE Z10D6252 с ",
+      "col": "#d4d7da"
+    },
+    "DeepGrey": {
+      "tag": "Blum Z10D6252 уголок-держатель SERVO-DRIVE Z10D6252 с ",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      164,
+      50,
+      170
+    ],
+    "kind": "servo-bracket",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "каталог (стр. 384, 478): сталь TGR, с предустановленным адаптером привода"
+}

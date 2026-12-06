@@ -1,0 +1,42 @@
+{
+  "id": "blum-173h9130-18",
+  "section": "furniture",
+  "type": "plate",
+  "brand": "Blum",
+  "series": "Ответные планки",
+  "art": "173H9130.18",
+  "name": "Ответная планка 173H9130.18",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum 173H9130.18 ответная планка",
+      "col": "#c4c8cc"
+    },
+    "<auto>2": {
+      "tag": "Blum 173H9130.18 ответная планка",
+      "col": "#c4c8cc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      36.9,
+      50.1,
+      51
+    ],
+    "kind": "plate",
+    "backX": 28.4,
+    "tipX": -8.5,
+    "height": 36.9,
+    "mount": "back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)"
+  },
+  "ports": [],
+  "note": "подъём по суффиксу не подтверждён источником (…60/…90 — по аналогии 6 / 9 мм); тип крепления по имени не установлен; составная форма (36.9 × 50.1 × 51 мм): наибольшая плоскость, обращённая к +X, лежит на X = 28.4 — это не обязательно прилегающая к боковине грань; backX / tipX не проверены, в программе не ставится"
+}

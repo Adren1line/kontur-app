@@ -1,0 +1,40 @@
+{
+  "id": "blum-49876182",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "уточнить",
+  "name": "Монтажный уголок SERVO-DRIVE (attachbrck)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "6-ks-schwarz": {
+      "tag": "Blum attachbrck уголок SERVO-DRIVE (attachbrck)",
+      "col": "#d4d7da"
+    },
+    "deepgrey": {
+      "tag": "Blum attachbrck уголок SERVO-DRIVE (attachbrck)",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      161,
+      110.5,
+      166
+    ],
+    "kind": "servo-bracket",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "нет"
+  },
+  "ports": [],
+  "note": "файл «cad49876182_attachbrck_1_cad_bau_$sall_$acadskp_$v1» из каталога САПР Blum (номер 49876182): артикул Blum в имени не указан; монтажный уголок 161 × 110 × 166 мм; назначение по имени файла и форме, уточнить"
+}

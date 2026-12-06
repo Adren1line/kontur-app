@@ -1,0 +1,61 @@
+{
+  "section": "plumbing",
+  "type": "wkit",
+  "brand": "TECE",
+  "series": "TECEprofil",
+  "name": "Монтажный комплект TECEprofil со встроенным сифоном для раковины",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up, X along the wall; the face plane of the frame is Y = 0 and the room is at -Y of the file; stands in the module at +462 mm in Z; the siphon is built into the plate (the outlet goes down at x = 0)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "-y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Монтажный комплект со встроенным сифоном"
+    },
+    "mat1": {
+      "tag": "Монтажный комплект со встроенным сифоном"
+    },
+    "mat2": {
+      "tag": "Монтажный комплект со встроенным сифоном"
+    },
+    "mat3": {
+      "tag": "Монтажный комплект со встроенным сифоном"
+    },
+    "mat4": {
+      "tag": "Монтажный комплект со встроенным сифоном"
+    },
+    "mat5": {
+      "tag": "Монтажный комплект со встроенным сифоном"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "basinKit",
+    "dz": 462,
+    "siphon": true
+  },
+  "ports": [
+    {
+      "id": "drain",
+      "s": "k",
+      "d": 40,
+      "p": [
+        0,
+        44,
+        -47.2
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "выпуск встроенного сифона Ø40, вниз"
+    }
+  ],
+  "id": "tece-9020034",
+  "art": "9020034"
+}

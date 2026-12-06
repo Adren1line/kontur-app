@@ -1,0 +1,37 @@
+{
+  "id": "blum-t60-300d-22",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON BLUMOTION",
+  "art": "T60.300D.22",
+  "name": "Вал синхронизации TIP-ON BLUMOTION T60.300D (квадратный, под резку)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>2": {
+      "tag": "Blum T60.300D.22 синхронизации TIP-ON BLUMOTION T60.300D ",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      64,
+      3.5,
+      3.5
+    ],
+    "kind": "tipon-sync-rod",
+    "form": "sync-rod",
+    "src": "https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "T60.300D — «для резки по месту», длина LW − 241 мм (стр. 504); модель .22 — отрезок 64 мм, суффикс .22 не расшифрован"
+}

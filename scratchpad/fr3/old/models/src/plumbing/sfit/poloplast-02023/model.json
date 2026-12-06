@@ -1,0 +1,84 @@
+{
+  "id": "poloplast-02023",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02023",
+  "name": "Труба DN50 × 1000 с раструбом PKEM",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    1000
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02023: Труба DN50 × 1000 с раструбом PKEM",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02023: Труба DN50 × 1000 с раструбом PKEM",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02023: Труба DN50 × 1000 с раструбом PKEM",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [
+    {
+      "id": "body",
+      "tag": "Труба DN50 PKEM: раструб",
+      "select": {},
+      "clipZ": 999.7
+    }
+  ],
+  "meta": {
+    "fit": "pipe",
+    "dn": {
+      "b": 50
+    },
+    "len": 1000,
+    "ext": 52,
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "b",
+        "d": 50,
+        "kind": "sock",
+        "stop": 47.5
+      }
+    ],
+    "src": "02023 Труба DN50х1000 с раструбом PKEM POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "b",
+      "s": "k",
+      "d": 50,
+      "p": [
+        0,
+        0,
+        1052
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Ø50, раструб: труба упирается на 47.5 мм"
+    }
+  ]
+}

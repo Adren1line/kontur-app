@@ -1,0 +1,41 @@
+{
+  "id": "blum-970a1002",
+  "section": "furniture",
+  "type": "damper",
+  "brand": "Blum",
+  "series": "BLUMOTION для дверей",
+  "art": "970A1002",
+  "name": "BLUMOTION 970A1002 врезной (со стороны петли)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum 970A1002 970A1002 врезной (со стороны петли)",
+      "col": "#c7ccd1"
+    },
+    "<auto>2": {
+      "tag": "Blum 970A1002 970A1002 врезной (со стороны петли)",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      12,
+      65.6,
+      12
+    ],
+    "kind": "damper-bored",
+    "form": "bored",
+    "src": "https://publications.blum.com/2024/catalogue/ru/188/ (держатели BLUMOTION 970.: 970.5701 крестообразный 9.5/32 цинк, 970.6701 двойной 9.5/32 цинк; BLUMOTION 970A1002 врезной со стороны петли, 970.1002 — со стороны ручки)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "врезной демпфер со стороны петли (стр. 184–185: расстояние BA зависит от подъёма планки — ячейки таблицы не восстановлены); в 3D не ставится"
+}

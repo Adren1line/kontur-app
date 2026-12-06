@@ -8,7 +8,7 @@
  * (tempering limits, hole distances, loads) and a cut-out in the floor layout (the profile or threshold line) come
  * from here; catalogue and calculations — blocks/building/openings/glass-hw.js; the glass order drawing — blocks/building/openings/glass-view.js.
  */
-import { S, ensureLayer, view } from '../../../core/document.js';
+import { S, ensureLayer, ovDraw, view } from '../../../core/document.js';
 import { C, ctx } from '../../../core/env.js';
 import { dist, segPt } from '../../../core/geom.js';
 import { addEnt } from '../../../core/history.js';
@@ -131,21 +131,23 @@ function drawGlass(e, color, o, ghost, col) {
         const s0 = w2s(P0),
           s1 = w2s(open),
           s2 = w2s(P1);
-        ctx.setLineDash([4, 3]);
-        ctx.beginPath();
-        ctx.moveTo(s0.x, s0.y);
-        ctx.lineTo(s1.x, s1.y);
-        ctx.stroke();
-        const R_ = r * view.k;
-        const a0 = Math.atan2(s2.y - s0.y, s2.x - s0.x),
-          a1 = Math.atan2(s1.y - s0.y, s1.x - s0.x);
-        let d = a1 - a0;
-        while (d > Math.PI) d -= 2 * Math.PI;
-        while (d < -Math.PI) d += 2 * Math.PI;
-        ctx.beginPath();
-        ctx.arc(s0.x, s0.y, R_, a0, a0 + d, d < 0);
-        ctx.stroke();
-        ctx.setLineDash([]);
+        ovDraw('swing', () => {
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(s0.x, s0.y);
+          ctx.lineTo(s1.x, s1.y);
+          ctx.stroke();
+          const R_ = r * view.k;
+          const a0 = Math.atan2(s2.y - s0.y, s2.x - s0.x),
+            a1 = Math.atan2(s1.y - s0.y, s1.x - s0.x);
+          let d = a1 - a0;
+          while (d > Math.PI) d -= 2 * Math.PI;
+          while (d < -Math.PI) d += 2 * Math.PI;
+          ctx.beginPath();
+          ctx.arc(s0.x, s0.y, R_, a0, a0 + d, d < 0);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
       }
       // hinges / axis
       const hp = w2s(P0);

@@ -1,0 +1,28 @@
+{
+  "section": "plumbing",
+  "type": "wkit",
+  "brand": "TECE",
+  "series": "TECEprofil",
+  "name": "Крепление двойное",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up; a double clamp (two sockets along X)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Крепление двойное"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "clamp",
+    "len": 138
+  },
+  "ports": [],
+  "id": "tece-9030011",
+  "art": "9030011"
+}

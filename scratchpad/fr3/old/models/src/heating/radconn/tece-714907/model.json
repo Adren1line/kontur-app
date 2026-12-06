@@ -1,0 +1,69 @@
+{
+  "id": "tece-714907",
+  "section": "heating",
+  "type": "radconn",
+  "brand": "TECE",
+  "series": "Подключение радиаторов",
+  "art": "714907",
+  "name": "Узел подключения радиатора «Из стены», универс.труба 16",
+  "default": false,
+  "source": "official TECE model (SketchUp via ImageToStl), inches, Z up; ports measured on the geometry (tools/gen-tece-radconn.js)",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 714907"
+    },
+    "mat1": {
+      "tag": "TECE 714907"
+    },
+    "mat2": {
+      "tag": "TECE 714907"
+    },
+    "mat3": {
+      "tag": "TECE 714907"
+    },
+    "mat4": {
+      "tag": "TECE 714907"
+    }
+  },
+  "parts": [],
+  "ports": [
+    {
+      "id": "eA",
+      "s": "",
+      "d": 16,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "конец трубы Ø16, подача"
+    },
+    {
+      "id": "eB",
+      "s": "",
+      "d": 16,
+      "p": [
+        0,
+        50,
+        0
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "конец трубы Ø16, обратка"
+    }
+  ]
+}

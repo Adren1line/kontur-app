@@ -1,0 +1,805 @@
+/**
+ * core/mesh.js
+ *
+ * MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and
+ * surface quality (TQK).
+ */
+import { hex2rgb } from '../blocks/catalog/index.js';
+import { TAU } from './env.js';
+
+/* smooth CAD surfaces: adaptive tessellation (chordal quality TQK, by camera distance),
+   continuous swept tubes with parallel-transport frames and rounded corners — no slits between segments */
+/** Mutable state of this module that other modules read or change. */
+export const meshState = {
+  TQK: 1.6,
+  /** light build for a phone: near-only micro details (lod 'n') are not built, rib steps are coarser */
+  lite: false
+};
+export function segQ(seg, r) {
+  seg = seg || 12;
+  if (seg <= 6) return seg;
+  const b = Math.max(seg, Math.round(10 + 4 * Math.sqrt(Math.max(0, r || 0))));
+  return Math.max(8, Math.min(meshState.lite ? 28 : 96, Math.round(b * meshState.TQK)));
+}
+/**
+ * A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between
+ * r and r - depth. One mesh strip instead of a ring per rib.
+ */
+export function ribSweep(mb, pts, r, depth, pitch, col, seg = 8, k = 2) {
+  // a phone: twice the pitch, fewer sides, a zigzag instead of a wave (a quarter of the vertices of a hose)
+  if (meshState.lite) {
+    pitch *= 2;
+    seg = Math.min(seg, 10);
+    k = Math.min(k, 2);
+  }
+  // k points per pitch: 2 — a zigzag, 4 and more — a rounded wave
+  const rad = j => (k <= 2 ? (j % 2 ? r - depth : r) : r - (depth * (1 - Math.cos((TAU * j) / k))) / 2);
+  const Q = [pts[0]],
+    R = [rad(0)];
+  let j = 0;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const a = pts[i],
+      b = pts[i + 1],
+      L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]),
+      n = Math.max(1, Math.round(L / (pitch / k)));
+    for (let m = 1; m <= n; m++) {
+      const t = m / n;
+      Q.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
+      R.push(rad(++j));
+    }
+  }
+  mb.sweep(Q, R, col, seg);
+}
+/** A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below. */
+function ringBasis(u) {
+  const w = Math.abs(u[2]) < 0.9 ? [-u[1], u[0], 0] : [1, 0, 0];
+  const k = w[0] * u[0] + w[1] * u[1] + w[2] * u[2];
+  let e1 = [w[0] - u[0] * k, w[1] - u[1] * k, w[2] - u[2] * k];
+  const l = Math.hypot(e1[0], e1[1], e1[2]) || 1;
+  e1 = e1.map(x => x / l);
+  return [e1, [u[1] * e1[2] - u[2] * e1[1], u[2] * e1[0] - u[0] * e1[2], u[0] * e1[1] - u[1] * e1[0]]];
+}
+/**
+ * A thin ring on a round pipe (a bead, a tape): a surface of revolution about the axis through c along the unit
+ * vector u with the profile prof = [[s, radius], …] (s along the axis from c), n sides, no caps. The radii are the
+ * ones of the circle; the polygon is circumscribed so its flats never sink under a round pipe. Smooth shading is the
+ * caller's (mb.smooth).
+ */
+export function ringBand(mb, c, u, prof, col, n = 32) {
+  const [e1, e2] = ringBasis(u);
+  const k = 1 / Math.cos(Math.PI / n);
+  const R = prof.map(([s, r]) => {
+    const ring = [];
+    for (let j = 0; j < n; j++) {
+      const a = (TAU * j) / n,
+        ca = Math.cos(a) * r * k,
+        sa = Math.sin(a) * r * k;
+      ring.push([
+        c[0] + u[0] * s + e1[0] * ca + e2[0] * sa,
+        c[1] + u[1] * s + e1[1] * ca + e2[1] * sa,
+        c[2] + u[2] * s + e1[2] * ca + e2[2] * sa
+      ]);
+    }
+    return ring;
+  });
+  for (let i = 0; i + 1 < R.length; i++)
+    for (let j = 0; j < n; j++) {
+      const j2 = (j + 1) % n;
+      mb.tri3(col, R[i][j], R[i][j2], R[i + 1][j2]);
+      mb.tri3(col, R[i][j], R[i + 1][j2], R[i + 1][j]);
+    }
+}
+/**
+ * A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit
+ * u), one turn per pitch, n steps per turn, a ridge of width w and height h over the radius r (the ends taper to
+ * nothing over 25 mm). Four triangles per step.
+ */
+export function helixRidge(mb, a, u, t0, t1, r, pitch, w, h, col, n = 14) {
+  if (!(t1 - t0 > 1)) return;
+  const [e1, e2] = ringBasis(u);
+  const N = Math.max(2, Math.ceil(((t1 - t0) / pitch) * n));
+  const k = 1 / Math.cos(Math.PI / n);
+  const at = (t, rad, ang) => [
+    a[0] + u[0] * t + (e1[0] * Math.cos(ang) + e2[0] * Math.sin(ang)) * rad,
+    a[1] + u[1] * t + (e1[1] * Math.cos(ang) + e2[1] * Math.sin(ang)) * rad,
+    a[2] + u[2] * t + (e1[2] * Math.cos(ang) + e2[2] * Math.sin(ang)) * rad
+  ];
+  const S = [];
+  for (let i = 0; i <= N; i++) {
+    const t = t0 + ((t1 - t0) * i) / N,
+      ang = (TAU * t) / pitch;
+    const f = Math.min(1, (t - t0) / 25, (t1 - t) / 25);
+    S.push([
+      at(t - w / 2, r - 0.3, ang),
+      at(t, r - 0.3 + ((r + h) * k - r + 0.3) * f, ang),
+      at(t + w / 2, r - 0.3, ang)
+    ]);
+  }
+  for (let i = 0; i < N; i++)
+    for (let m = 0; m < 2; m++) {
+      mb.tri3(col, S[i][m], S[i + 1][m], S[i + 1][m + 1]);
+      mb.tri3(col, S[i][m], S[i + 1][m + 1], S[i][m + 1]);
+    }
+}
+/**
+ * A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at
+ * the distance s; the section is a closed polygon [[x, y], …] (convex or star-shaped around its centroid for the caps).
+ */
+export function extrude(mb, map, sec, s0, s1, col, caps = true, op) {
+  const n = sec.length;
+  for (let i = 0; i < n; i++) {
+    const a = sec[i],
+      b = sec[(i + 1) % n];
+    const A0 = map(s0, a[0], a[1]),
+      B0 = map(s0, b[0], b[1]),
+      A1 = map(s1, a[0], a[1]),
+      B1 = map(s1, b[0], b[1]);
+    mb.tri3(col, A0, B0, B1, op);
+    mb.tri3(col, A0, B1, A1, op);
+  }
+  if (!caps) return;
+  const cx = sec.reduce((t, p) => t + p[0], 0) / n,
+    cy = sec.reduce((t, p) => t + p[1], 0) / n;
+  for (let i = 0; i < n; i++) {
+    const a = sec[i],
+      b = sec[(i + 1) % n];
+    mb.tri3(col, map(s0, cx, cy), map(s0, b[0], b[1]), map(s0, a[0], a[1]), op);
+    mb.tri3(col, map(s1, cx, cy), map(s1, a[0], a[1]), map(s1, b[0], b[1]), op);
+  }
+}
+/** Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping. */
+function earClip(poly) {
+  const idx = poly.map((_, i) => i),
+    out = [];
+  const cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const inside = (p, a, b, c) => cr(a, b, p) >= -1e-9 && cr(b, c, p) >= -1e-9 && cr(c, a, p) >= -1e-9;
+  let guard = idx.length * idx.length;
+  while (idx.length > 3 && guard-- > 0) {
+    let cut = false;
+    for (let m = 0; m < idx.length; m++) {
+      const i = idx[(m + idx.length - 1) % idx.length],
+        j = idx[m],
+        k = idx[(m + 1) % idx.length];
+      if (cr(poly[i], poly[j], poly[k]) <= 1e-12) continue;
+      if (idx.some(q => q !== i && q !== j && q !== k && inside(poly[q], poly[i], poly[j], poly[k]))) continue;
+      out.push([i, j, k]);
+      idx.splice(m, 1);
+      cut = true;
+      break;
+    }
+    if (!cut) break;
+  }
+  if (idx.length === 3) out.push([idx[0], idx[1], idx[2]]);
+  return out;
+}
+/**
+ * A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and
+ * the hole are closed polygons [[x, y], …] that go round the centre c (star-shaped about it: the angle grows along the loop) and
+ * lie one inside the other. map(s, x, y) gives the 3D point. The faces look outwards whatever the handedness of map: the two caps
+ * are flat (the strip between the outline and the hole is cut by the angle round c), the walls — the outer one and the one of the
+ * hole (its normals point into the hole) — are smooth round the loop and sharp at the edges to the caps. Without hole the cap is
+ * a fan from c. With c = null (and no hole) the outline is any simple closed polygon (a fork lug: its slot is open): the caps are
+ * cut by ear clipping.
+ */
+export function extrudeLoops(mb, map, outer, hole, c, s0, s1, col, op) {
+  const ccw = L => {
+    let a = 0;
+    for (let i = 0; i < L.length; i++) {
+      const p = L[i],
+        q = L[(i + 1) % L.length];
+      a += p[0] * q[1] - q[0] * p[1];
+    }
+    return a > 0 ? L : L.slice().reverse();
+  };
+  const ang = p => {
+    const t = Math.atan2(p[1] - c[1], p[0] - c[0]);
+    return t < 0 ? t + TAU : t;
+  };
+  const start = L => {
+    let k = 0;
+    for (let i = 1; i < L.length; i++) if (ang(L[i]) < ang(L[k])) k = i;
+    return L.slice(k).concat(L.slice(0, k));
+  };
+  const O = c ? start(ccw(outer)) : ccw(outer),
+    Hl = c && hole && hole.length ? start(ccw(hole)) : null;
+  // handedness of map: +1 when (x, y, s) is a right-handed system
+  const o0 = map(0, 0, 0),
+    px = map(0, 1, 0),
+    py = map(0, 0, 1),
+    ps = map(1, 0, 0);
+  const a = [px[0] - o0[0], px[1] - o0[1], px[2] - o0[2]],
+    b = [py[0] - o0[0], py[1] - o0[1], py[2] - o0[2]],
+    d = [ps[0] - o0[0], ps[1] - o0[1], ps[2] - o0[2]];
+  const hand =
+    (a[1] * b[2] - a[2] * b[1]) * d[0] + (a[2] * b[0] - a[0] * b[2]) * d[1] + (a[0] * b[1] - a[1] * b[0]) * d[2] >= 0
+      ? 1
+      : -1;
+  const T = (col_, p, q, r) => (hand > 0 ? mb.tri3(col_, p, q, r, op) : mb.tri3(col_, p, r, q, op));
+  const P = (L, i, s) => map(s, L[i % L.length][0], L[i % L.length][1]);
+  // the walls: smooth round the loop
+  mb.smooth(true);
+  for (let i = 0; i < O.length; i++) {
+    T(col, P(O, i, s0), P(O, i + 1, s0), P(O, i + 1, s1));
+    T(col, P(O, i, s0), P(O, i + 1, s1), P(O, i, s1));
+  }
+  if (Hl)
+    for (let i = 0; i < Hl.length; i++) {
+      T(col, P(Hl, i, s0), P(Hl, i + 1, s1), P(Hl, i + 1, s0));
+      T(col, P(Hl, i, s0), P(Hl, i, s1), P(Hl, i + 1, s1));
+    }
+  // the caps: flat; the top one looks to +s, the bottom one to −s
+  mb.smooth(false);
+  const cap = (s, up) => {
+    const F = (p, q, r) => (up ? T(col, p, q, r) : T(col, p, r, q));
+    if (!c) {
+      for (const [i, j, k] of earClip(O)) F(P(O, i, s), P(O, j, s), P(O, k, s));
+      return;
+    }
+    if (!Hl) {
+      for (let i = 0; i < O.length; i++) F(map(s, c[0], c[1]), P(O, i, s), P(O, i + 1, s));
+      return;
+    }
+    let i = 0,
+      j = 0;
+    const no = O.length,
+      nh = Hl.length;
+    // the angle of the next vertex, counted over the full turn (the loop closes at 2π)
+    const A = (L, k) => (k >= L.length ? ang(L[0]) + TAU : ang(L[k]));
+    while (i < no || j < nh) {
+      const takeO = j >= nh || (i < no && A(O, i + 1) <= A(Hl, j + 1));
+      if (takeO) {
+        F(P(O, i, s), P(O, i + 1, s), P(Hl, j, s));
+        i++;
+      } else {
+        F(P(O, i, s), P(Hl, j + 1, s), P(Hl, j, s));
+        j++;
+      }
+    }
+  };
+  cap(s1, true);
+  cap(s0, false);
+}
+/**
+ * A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section
+ * points [w, d] — w inwards from the outer edge, d across the plane (depth). map(x, d, z) — to 3D.
+ */
+export function mitreRing(mb, map, x0, x1, z0, z1, sec, col) {
+  const sides = [
+    w => [
+      [x0 + w, z0 + w],
+      [x1 - w, z0 + w]
+    ],
+    w => [
+      [x1 - w, z0 + w],
+      [x1 - w, z1 - w]
+    ],
+    w => [
+      [x1 - w, z1 - w],
+      [x0 + w, z1 - w]
+    ],
+    w => [
+      [x0 + w, z1 - w],
+      [x0 + w, z0 + w]
+    ]
+  ];
+  const n = sec.length;
+  for (const sd of sides)
+    for (let i = 0; i < n; i++) {
+      const a = sec[i],
+        b = sec[(i + 1) % n];
+      const [a0, a1] = sd(a[0]),
+        [b0, b1] = sd(b[0]);
+      const A0 = map(a0[0], a[1], a0[1]),
+        A1 = map(a1[0], a[1], a1[1]),
+        B0 = map(b0[0], b[1], b0[1]),
+        B1 = map(b1[0], b[1], b1[1]);
+      mb.tri3(col, A0, B0, B1);
+      mb.tri3(col, A0, B1, A1);
+    }
+}
+/** The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views. */
+export const flexRoundR = e => Math.max(((+e.d || 0) / 2 + (+e.ins || 0)) * 2.2, 140);
+// round the corners of a 3D polyline. rad: bend radius (number) or (i,deg,l1,l2)=>tangent length;
+// circ: true (or (i)=>true) makes the bend a circular arc of radius tangent/tan(deg/2) instead of the quadratic curve
+export function roundPath(pts, rad, circ) {
+  const V = (a, b) => {
+    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+      l = Math.hypot(d[0], d[1], d[2]);
+    return [l > 1e-9 ? [d[0] / l, d[1] / l, d[2] / l] : [0, 0, 0], l];
+  };
+  const P = [];
+  for (const p of pts) {
+    const l = P[P.length - 1];
+    if (!l || Math.hypot(p[0] - l[0], p[1] - l[1], p[2] - l[2]) > 1e-4) P.push(p);
+  }
+  const out = [P[0]],
+    bends = [];
+  if (P.length < 3) {
+    for (let i = 1; i < P.length; i++) out.push(P[i]);
+    return { pts: out, bends };
+  }
+  for (let i = 1; i < P.length - 1; i++) {
+    const [u, l1] = V(P[i - 1], P[i]),
+      [w, l2] = V(P[i], P[i + 1]);
+    const deg = (Math.acos(Math.max(-1, Math.min(1, u[0] * w[0] + u[1] * w[1] + u[2] * w[2]))) * 180) / Math.PI;
+    if (deg < 0.8 || deg > 178) {
+      out.push(P[i]);
+      continue;
+    }
+    let k = typeof rad === 'function' ? rad(i, deg, l1, l2) : rad * Math.tan((deg * Math.PI) / 360);
+    const useArc = typeof circ === 'function' ? circ(i) : circ;
+    // a circular arc may use a whole leg (the planner has shared the legs between the turns); the old bend only half
+    k = Math.max(0, useArc ? Math.min(k, l1 - 1e-6, l2 - 1e-6) : Math.min(k, l1 * 0.5, l2 * 0.5));
+    if (k < 1e-3) {
+      out.push(P[i]);
+      continue;
+    }
+    const A = [P[i][0] - u[0] * k, P[i][1] - u[1] * k, P[i][2] - u[2] * k],
+      B = [P[i][0] + w[0] * k, P[i][1] + w[1] * k, P[i][2] + w[2] * k];
+    const ns = Math.max(4, Math.min(48, Math.ceil(deg / (7.5 / meshState.TQK))));
+    const a = out.length;
+    if (useArc) {
+      const th = (deg * Math.PI) / 180,
+        R = k / Math.tan(th / 2),
+        cs = u[0] * w[0] + u[1] * w[1] + u[2] * w[2];
+      const nn = [w[0] - u[0] * cs, w[1] - u[1] * cs, w[2] - u[2] * cs],
+        nl = Math.hypot(nn[0], nn[1], nn[2]) || 1;
+      const n = [nn[0] / nl, nn[1] / nl, nn[2] / nl];
+      const C = [A[0] + n[0] * R, A[1] + n[1] * R, A[2] + n[2] * R];
+      for (let t = 0; t <= ns; t++) {
+        const f = (th * t) / ns;
+        out.push([
+          C[0] - n[0] * R * Math.cos(f) + u[0] * R * Math.sin(f),
+          C[1] - n[1] * R * Math.cos(f) + u[1] * R * Math.sin(f),
+          C[2] - n[2] * R * Math.cos(f) + u[2] * R * Math.sin(f)
+        ]);
+      }
+      bends.push({ i, a, b: out.length - 1, deg });
+      continue;
+    }
+    for (let t = 0; t <= ns; t++) {
+      const s = t / ns,
+        c0 = (1 - s) * (1 - s),
+        c1 = 2 * (1 - s) * s,
+        c2 = s * s;
+      out.push([
+        c0 * A[0] + c1 * P[i][0] + c2 * B[0],
+        c0 * A[1] + c1 * P[i][1] + c2 * B[1],
+        c0 * A[2] + c1 * P[i][2] + c2 * B[2]
+      ]);
+    }
+    bends.push({ i, a, b: out.length - 1, deg });
+  }
+  out.push(P[P.length - 1]);
+  return { pts: out, bends };
+}
+export function MB(xf) {
+  const G = new Map();
+  const T = xf || ((x, y, z) => [x, y, z]);
+  let TAG = '',
+    SM = false,
+    RIB = false,
+    LOD = '';
+  const g = (col, op, sm) => {
+    op = op ?? 1;
+    const S_ = SM || !!sm;
+    const k = col + '|' + op + '|' + TAG + (S_ ? '|s' : '') + (RIB ? '|r' : '') + (LOD ? '|L' + LOD : '');
+    if (!G.has(k))
+      G.set(k, { c: Array.isArray(col) ? col : hex2rgb(col), op, p: [], tag: TAG, sm: S_, lod: LOD, rib: RIB });
+    return G.get(k).p;
+  };
+  const tri = (a, p, q, r) => {
+    a.push(...T(p[0], p[1], p[2]), ...T(q[0], q[1], q[2]), ...T(r[0], r[1], r[2]));
+  };
+  /** Round pockets cut into the back face (the plane y = pk.y, the normal −y) of the boxes that follow: [{ x, z, r, d, y }]. */
+  let PK = [];
+  /** The pockets of PK whose circle lies inside the rectangle xa…xb × za…zb of the plane y (a pocket cut across two boxes is not cut). */
+  const pocketsIn = (xa, xb, za, zb, y) =>
+    PK.filter(
+      k =>
+        Math.abs(k.y - y) < 1e-6 &&
+        k.x - k.r > xa + 0.2 &&
+        k.x + k.r < xb - 0.2 &&
+        k.z - k.r > za + 0.2 &&
+        k.z + k.r < zb - 0.2
+    );
+  /** The rectangle xa…xb × za…zb of the plane y, normal −y, as two triangles. */
+  const rectFace = (a, xa, xb, za, zb, y) => {
+    tri(a, [xa, y, za], [xb, y, za], [xb, y, zb]);
+    tri(a, [xa, y, za], [xb, y, zb], [xa, y, zb]);
+  };
+  /**
+   * The rectangle xa…xb × za…zb of the plane y (normal −y) with a round hole pk (the hole lies inside), the wall of the pocket
+   * (normals to the axis) and its floor at the depth dd. The ring between the circle and the rectangle is cut by rays from the
+   * centre through the points of the circle and the corners of the rectangle, so the wall and the face share their vertices.
+   */
+  const pocketCell = (a, wall, floor, pk, xa, xb, za, zb, y, dd) => {
+    const n = segQ(28, pk.r);
+    const A = [];
+    for (let k = 0; k < n; k++) A.push((k / n) * TAU);
+    for (const [px, pz] of [
+      [xa, za],
+      [xb, za],
+      [xb, zb],
+      [xa, zb]
+    ]) {
+      const t = Math.atan2(pz - pk.z, px - pk.x);
+      A.push(t < 0 ? t + TAU : t);
+    }
+    A.sort((p, q) => p - q);
+    const U = A.filter((t, i) => i === 0 || t - A[i - 1] > 1e-6);
+    const P = (t, yy) => [pk.x + pk.r * Math.cos(t), yy, pk.z + pk.r * Math.sin(t)];
+    const Q = t => {
+      const dx = Math.cos(t),
+        dz = Math.sin(t);
+      const tx = dx > 1e-9 ? (xb - pk.x) / dx : dx < -1e-9 ? (xa - pk.x) / dx : 1e9,
+        tz = dz > 1e-9 ? (zb - pk.z) / dz : dz < -1e-9 ? (za - pk.z) / dz : 1e9;
+      const k = Math.min(tx, tz);
+      return [pk.x + k * dx, y, pk.z + k * dz];
+    };
+    const C = [pk.x, y + dd, pk.z];
+    for (let i = 0; i < U.length; i++) {
+      const t0 = U[i],
+        t1 = i + 1 < U.length ? U[i + 1] : U[0] + TAU;
+      tri(a, P(t0, y), Q(t0), Q(t1));
+      tri(a, P(t0, y), Q(t1), P(t1, y));
+      tri(wall, P(t0, y), P(t1, y), P(t1, y + dd));
+      tri(wall, P(t0, y), P(t1, y + dd), P(t0, y + dd));
+      tri(floor, C, P(t0, y + dd), P(t1, y + dd));
+    }
+  };
+  /** The rectangle of the back face with the pockets of PK that lie inside it (one band per pocket); returns false if there is none. */
+  const pocketFace = (a, col, op, xa, xb, za, zb, y, th) => {
+    const ks = pocketsIn(xa, xb, za, zb, y).sort((p, q) => p.z - q.z);
+    const use = ks.filter((k, i) => i === 0 || k.z - ks[i - 1].z > k.r + ks[i - 1].r + 1);
+    if (!use.length) return false;
+    const rgb = Array.isArray(col) ? col : hex2rgb(col);
+    const wall = g(
+        rgb.map(v => v * 0.78),
+        op,
+        true
+      ),
+      floor = g(
+        rgb.map(v => v * 0.62),
+        op
+      );
+    let z = za;
+    use.forEach((k, i) => {
+      const zt = i + 1 < use.length ? (k.z + use[i + 1].z) / 2 : zb;
+      pocketCell(a, wall, floor, k, xa, xb, z, zt, y, Math.max(1, Math.min(k.d, th - 1)));
+      z = zt;
+    });
+    return true;
+  };
+  const sweepFn = (pts, r, col, seg, op, caps) => {
+    // r: one radius, or one per point (a profile along the path: ribs of a corrugated pipe, a taper)
+    const Q = [],
+      RR = Array.isArray(r) ? [] : null;
+    pts.forEach((p, k) => {
+      const l = Q[Q.length - 1];
+      if (!l || Math.hypot(p[0] - l[0], p[1] - l[1], p[2] - l[2]) > 1e-4) {
+        Q.push(p);
+        if (RR) RR.push(r[k]);
+      }
+    });
+    const n = Q.length;
+    if (RR) r = Math.max(...RR);
+    if (n < 2 || !(r > 0)) return;
+    seg = segQ(seg || 14, r);
+    const ar = g(col, op, true);
+    const nr = v => {
+      const l = Math.hypot(v[0], v[1], v[2]);
+      return l > 1e-12 ? [v[0] / l, v[1] / l, v[2] / l] : null;
+    };
+    const D = [];
+    for (let i = 0; i < n - 1; i++) D.push(nr([Q[i + 1][0] - Q[i][0], Q[i + 1][1] - Q[i][1], Q[i + 1][2] - Q[i][2]]));
+    const Tn = Q.map((_, i) =>
+      i === 0
+        ? D[0]
+        : i === n - 1
+          ? D[n - 2]
+          : nr([D[i - 1][0] + D[i][0], D[i - 1][1] + D[i][1], D[i - 1][2] + D[i][2]]) || D[i]
+    );
+    const perp = d => {
+      const w = Math.abs(d[2]) < 0.9 ? [-d[1], d[0], 0] : [1, 0, 0];
+      const k = w[0] * d[0] + w[1] * d[1] + w[2] * d[2];
+      return nr([w[0] - d[0] * k, w[1] - d[1] * k, w[2] - d[2] * k]);
+    };
+    let u = perp(Tn[0]);
+    const R = [],
+      cs = [],
+      sn = [];
+    for (let j = 0; j < seg; j++) {
+      cs.push(Math.cos((j / seg) * TAU));
+      sn.push(Math.sin((j / seg) * TAU));
+    }
+    for (let i = 0; i < n; i++) {
+      const t = Tn[i];
+      if (i > 0) {
+        const k = u[0] * t[0] + u[1] * t[1] + u[2] * t[2];
+        u = nr([u[0] - t[0] * k, u[1] - t[1] * k, u[2] - t[2] * k]) || perp(t);
+      }
+      const v = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]];
+      let bh = null,
+        s = 1;
+      if (i > 0 && i < n - 1) {
+        const c = D[i - 1][0] * t[0] + D[i - 1][1] * t[1] + D[i - 1][2] * t[2];
+        if (c < 0.9999) {
+          const bb = [D[i][0] - D[i - 1][0], D[i][1] - D[i - 1][1], D[i][2] - D[i - 1][2]];
+          const kk = bb[0] * t[0] + bb[1] * t[1] + bb[2] * t[2];
+          bh = nr([bb[0] - t[0] * kk, bb[1] - t[1] * kk, bb[2] - t[2] * kk]);
+          s = 1 / Math.max(c, 0.3);
+        }
+      }
+      const ring = [],
+        ri = RR ? RR[i] : r;
+      for (let j = 0; j < seg; j++) {
+        let o = [
+          (u[0] * cs[j] + v[0] * sn[j]) * ri,
+          (u[1] * cs[j] + v[1] * sn[j]) * ri,
+          (u[2] * cs[j] + v[2] * sn[j]) * ri
+        ];
+        if (bh) {
+          const ob = (o[0] * bh[0] + o[1] * bh[1] + o[2] * bh[2]) * (s - 1);
+          o = [o[0] + bh[0] * ob, o[1] + bh[1] * ob, o[2] + bh[2] * ob];
+        }
+        ring.push([Q[i][0] + o[0], Q[i][1] + o[1], Q[i][2] + o[2]]);
+      }
+      R.push(ring);
+    }
+    for (let i = 0; i < n - 1; i++) {
+      const A = R[i],
+        B = R[i + 1];
+      for (let j = 0; j < seg; j++) {
+        const j2 = (j + 1) % seg;
+        tri(ar, A[j], A[j2], B[j2]);
+        tri(ar, A[j], B[j2], B[j]);
+      }
+    }
+    if (caps ?? (op == null || op >= 1)) {
+      const A = R[0],
+        B = R[n - 1];
+      for (let j = 0; j < seg; j++) {
+        const j2 = (j + 1) % seg;
+        tri(ar, Q[0], A[j2], A[j]);
+        tri(ar, Q[n - 1], B[j], B[j2]);
+      }
+    }
+  };
+  return {
+    sweep(pts, r, col, seg, op, caps) {
+      sweepFn(pts, r, col, seg, op, caps);
+    },
+    tag(t) {
+      TAG = t || '';
+    },
+    /**
+     * Round pockets for the boxes (box, rbox) that follow: [{ x, z, r, d, y }] — the centre (x, z) in the plane y of the back face
+     * (the normal −y), radius r, depth d (limited by the thickness of the box). A pocket is cut into the box whose back face holds
+     * the whole circle (a flat cell of the rounded box), the wall and the floor are darker than the face; empty list — off.
+     * The cups of the hinges sit in such pockets of the door.
+     */
+    pockets(list) {
+      PK = list || [];
+    },
+    smooth(v) {
+      SM = !!v;
+    },
+    /** Ribbed surface (a corrugated hose): smooth shading keeps the creases between the ribs (what follows). */
+    ribbed(v) {
+      RIB = !!v;
+    },
+    /** Level of detail of what follows: 'n' — only near the camera (small details), 'f' — only from afar (their
+       simple stand-ins), '' — always. */
+    lod(v) {
+      LOD = v || '';
+    },
+    box(x0, y0, z0, x1, y1, z1, col, op) {
+      if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6 || z1 - z0 < 1e-6) return;
+      const a = g(col, op);
+      const v = [
+        [x0, y0, z0],
+        [x1, y0, z0],
+        [x1, y1, z0],
+        [x0, y1, z0],
+        [x0, y0, z1],
+        [x1, y0, z1],
+        [x1, y1, z1],
+        [x0, y1, z1]
+      ];
+      const holed = PK.length > 0 && pocketFace(a, col, op, x0, x1, z0, z1, y0, y1 - y0);
+      for (const f of [
+        [0, 2, 1],
+        [0, 3, 2],
+        [4, 5, 6],
+        [4, 6, 7],
+        ...(holed
+          ? []
+          : [
+              [0, 1, 5],
+              [0, 5, 4]
+            ]),
+        [1, 2, 6],
+        [1, 6, 5],
+        [2, 3, 7],
+        [2, 7, 6],
+        [3, 0, 4],
+        [3, 4, 7]
+      ])
+        tri(a, v[f[0]], v[f[1]], v[f[2]]);
+    },
+    /**
+     * Box with rounded edges and corners (radius r, k segments per quarter): upholstery, worktops, soft shapes.
+     * r up to half of the smallest side gives capsules / ellipsoid-like cushions. Smooth normals.
+     */
+    rbox(x0, y0, z0, x1, y1, z1, r, col, k = 4, op) {
+      r = Math.max(0, Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2));
+      if (r < 0.5) return this.box(x0, y0, z0, x1, y1, z1, col, op);
+      const a = g(col, op, true);
+      const lo = [x0, y0, z0],
+        hi = [x1, y1, z1];
+      // grid lines of one axis: the rounded zones get k divisions, the flat middle one
+      const ax = i => {
+        const L = [];
+        for (let j = 0; j <= k; j++) L.push(lo[i] + (r * j) / k);
+        for (let j = 0; j <= k; j++) L.push(hi[i] - r + (r * j) / k);
+        return L.filter((v, j) => j === 0 || v > L[j - 1] + 1e-6);
+      };
+      const A = [ax(0), ax(1), ax(2)];
+      const proj = v => {
+        const c = v.map((x, i) => Math.min(Math.max(x, lo[i] + r), hi[i] - r));
+        const d = [v[0] - c[0], v[1] - c[1], v[2] - c[2]];
+        const l = Math.hypot(d[0], d[1], d[2]);
+        return l < 1e-9 ? v : [c[0] + (d[0] / l) * r, c[1] + (d[1] / l) * r, c[2] + (d[2] / l) * r];
+      };
+      for (const [ia, s] of [
+        [0, 0],
+        [0, 1],
+        [1, 0],
+        [1, 1],
+        [2, 0],
+        [2, 1]
+      ]) {
+        const ib = (ia + 1) % 3,
+          ic = (ia + 2) % 3;
+        const fix = s ? hi[ia] : lo[ia];
+        const B = A[ib],
+          C = A[ic];
+        const P_ = (u, w) => {
+          const v = [0, 0, 0];
+          v[ia] = fix;
+          v[ib] = u;
+          v[ic] = w;
+          return proj(v);
+        };
+        const back = PK.length > 0 && ia === 1 && !s;
+        for (let i = 0; i + 1 < B.length; i++)
+          for (let j = 0; j + 1 < C.length; j++) {
+            // the back face (normal −y): B runs along z, C along x
+            if (back && pocketFace(a, col, op, C[j], C[j + 1], B[i], B[i + 1], fix, y1 - y0)) continue;
+            const p00 = P_(B[i], C[j]),
+              p10 = P_(B[i + 1], C[j]),
+              p11 = P_(B[i + 1], C[j + 1]),
+              p01 = P_(B[i], C[j + 1]);
+            if (s) {
+              tri(a, p00, p10, p11);
+              tri(a, p00, p11, p01);
+            } else {
+              tri(a, p00, p11, p10);
+              tri(a, p00, p01, p11);
+            }
+          }
+      }
+    },
+    cyl(cx, cy, z0, z1, r, col, seg = 24, op, r2) {
+      r2 = r2 ?? r;
+      seg = segQ(seg, Math.max(r, r2));
+      const a = g(col, op, true);
+      for (let i = 0; i < seg; i++) {
+        const t0 = (i / seg) * TAU,
+          t1 = ((i + 1) / seg) * TAU,
+          c0 = Math.cos(t0),
+          s0 = Math.sin(t0),
+          c1 = Math.cos(t1),
+          s1 = Math.sin(t1);
+        const p0 = [cx + c0 * r, cy + s0 * r, z0],
+          p1 = [cx + c1 * r, cy + s1 * r, z0],
+          q0 = [cx + c0 * r2, cy + s0 * r2, z1],
+          q1 = [cx + c1 * r2, cy + s1 * r2, z1];
+        tri(a, p0, p1, q1);
+        tri(a, p0, q1, q0);
+        tri(a, [cx, cy, z0], p1, p0);
+        tri(a, [cx, cy, z1], q0, q1);
+      }
+    },
+    raw(col, op, arr) {
+      const a = g(col, op);
+      for (let i = 0; i < arr.length; i++) a.push(arr[i]);
+    },
+    tri3(col, a, b, c, op) {
+      tri(g(col, op), a, b, c);
+    },
+    box6(x0, y0, z0, x1, y1, z1, c) {
+      if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6 || z1 - z0 < 1e-6) return;
+      const v = [
+        [x0, y0, z0],
+        [x1, y0, z0],
+        [x1, y1, z0],
+        [x0, y1, z0],
+        [x0, y0, z1],
+        [x1, y0, z1],
+        [x1, y1, z1],
+        [x0, y1, z1]
+      ];
+      for (const [k, f1, f2] of [
+        ['zn', [0, 2, 1], [0, 3, 2]],
+        ['zp', [4, 5, 6], [4, 6, 7]],
+        ['yn', [0, 1, 5], [0, 5, 4]],
+        ['xp', [1, 2, 6], [1, 6, 5]],
+        ['yp', [2, 3, 7], [2, 7, 6]],
+        ['xn', [3, 0, 4], [3, 4, 7]]
+      ]) {
+        const a = g(c[k]);
+        tri(a, v[f1[0]], v[f1[1]], v[f1[2]]);
+        tri(a, v[f2[0]], v[f2[1]], v[f2[2]]);
+      }
+    },
+    tube(A, B, r, col, seg = 10, op) {
+      sweepFn([A, B], r, col, seg, op);
+    },
+    obox(A, B, w, h, col, op, sv) {
+      const d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]];
+      const L = Math.hypot(d[0], d[1], d[2]);
+      if (L < 1e-6) return;
+      for (let i = 0; i < 3; i++) d[i] /= L;
+      // sv: the direction of the width (a vertical leg keeps the width of the level run it turns from)
+      let s = sv ? sv.slice() : Math.abs(d[2]) > 0.9 ? [1, 0, 0] : [-d[1], d[0], 0];
+      const sl = Math.hypot(s[0], s[1], s[2]);
+      s = s.map(x => x / sl);
+      const up = [d[1] * s[2] - d[2] * s[1], d[2] * s[0] - d[0] * s[2], d[0] * s[1] - d[1] * s[0]];
+      const c = (o, i, j) => [
+        o[0] + (s[0] * i * w) / 2 + (up[0] * j * h) / 2,
+        o[1] + (s[1] * i * w) / 2 + (up[1] * j * h) / 2,
+        o[2] + (s[2] * i * w) / 2 + (up[2] * j * h) / 2
+      ];
+      const v = [
+        c(A, -1, -1),
+        c(A, 1, -1),
+        c(A, 1, 1),
+        c(A, -1, 1),
+        c(B, -1, -1),
+        c(B, 1, -1),
+        c(B, 1, 1),
+        c(B, -1, 1)
+      ];
+      const ar = g(col, op);
+      for (const f of [
+        [0, 1, 2],
+        [0, 2, 3],
+        [4, 6, 5],
+        [4, 7, 6],
+        [0, 4, 5],
+        [0, 5, 1],
+        [1, 5, 6],
+        [1, 6, 2],
+        [2, 6, 7],
+        [2, 7, 3],
+        [3, 7, 4],
+        [3, 4, 0]
+      ])
+        tri(ar, v[f[0]], v[f[1]], v[f[2]]);
+    },
+    meshes() {
+      return [...G.values()]
+        .filter(v => v.p.length && !(meshState.lite && v.lod === 'n'))
+        .map(v => {
+          const m = { pos: new Float32Array(v.p), color: v.c, op: v.op };
+          if (v.tag) m.tag = v.tag;
+          if (v.sm) m.smooth = true;
+          if (v.rib) m.crease = 0.9;
+          if (v.lod) m.lod = v.lod;
+          return m;
+        });
+    }
+  };
+}

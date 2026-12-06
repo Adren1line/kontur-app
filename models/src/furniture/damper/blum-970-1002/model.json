@@ -1,0 +1,49 @@
+{
+  "id": "blum-970-1002",
+  "section": "furniture",
+  "type": "damper",
+  "brand": "Blum",
+  "series": "BLUMOTION для дверей",
+  "art": "970.1002",
+  "name": "BLUMOTION 970.1002 врезной (со стороны ручки)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum 970.1002 970.1002 врезной (со стороны ручки)",
+      "col": "#c7ccd1"
+    },
+    "<auto>2": {
+      "tag": "Blum 970.1002 970.1002 врезной (со стороны ручки)",
+      "col": "#c7ccd1"
+    },
+    "<auto>3": {
+      "tag": "Blum 970.1002 970.1002 врезной (со стороны ручки)",
+      "col": "#c7ccd1"
+    },
+    "Default": {
+      "tag": "Blum 970.1002 970.1002 врезной (со стороны ручки)",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      12,
+      67.3,
+      12
+    ],
+    "kind": "damper-bored",
+    "form": "bored",
+    "src": "https://publications.blum.com/2024/catalogue/ru/188/ (держатели BLUMOTION 970.: 970.5701 крестообразный 9.5/32 цинк, 970.6701 двойной 9.5/32 цинк; BLUMOTION 970A1002 врезной со стороны петли, 970.1002 — со стороны ручки)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "врезной демпфер со стороны ручки (стр. 186–187: от петли не дальше 600 мм); размеры сверления в выписке не определены, в 3D не ставится"
+}

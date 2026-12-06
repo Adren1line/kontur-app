@@ -1,0 +1,11 @@
+newmtl sif
+Kd 0.9255 0.9373 0.9451
+d 1
+
+newmtl head
+Kd 0.949 0.9529 0.9569
+d 1
+
+newmtl pipe
+Kd 0.749 0.8745 0.9333
+d 1

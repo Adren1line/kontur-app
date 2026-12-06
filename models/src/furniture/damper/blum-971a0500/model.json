@@ -1,0 +1,45 @@
+{
+  "id": "blum-971a0500",
+  "section": "furniture",
+  "type": "damper",
+  "brand": "Blum",
+  "series": "BLUMOTION для дверей",
+  "art": "971A0500",
+  "name": "BLUMOTION 971A в крестообразном держателе 37/32 (0500)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum 971A0500 971A в крестообразном держателе 37/32 (0",
+      "col": "#c7ccd1"
+    },
+    "<auto>2": {
+      "tag": "Blum 971A0500 971A в крестообразном держателе 37/32 (0",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      24.8,
+      90.6,
+      46
+    ],
+    "kind": "damper-holder",
+    "form": "holder",
+    "place": "holder",
+    "src": "https://publications.blum.com/2024/catalogue/ru/182/ (BLUMOTION 971A в крестообразном держателе для накладных петель: 971A0500 — 37/32, 971A0700 — 9.5/32, высота 25 мм)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "plate",
+    "backX": 0,
+    "tipY": -54.1,
+    "mount": "X = backX — задняя плоскость на внутренней грани боковины (боковина при X ≥ backX), толкатель демпфера смотрит в −Y (на дверь)"
+  },
+  "ports": []
+}

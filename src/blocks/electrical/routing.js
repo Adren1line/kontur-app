@@ -74,7 +74,7 @@ import {
   trimEnd,
   wallBackbox
 } from './wire-parts.js';
-import { wireClass } from './wiring.js';
+import { wireClass, wireGroupIssues } from './wiring.js';
 
 /* ---------- routing grid (orthogonal A*) ---------- */
 const RG = { v: -1, g: {} };
@@ -1670,6 +1670,7 @@ export function wireRouteIssues(add_) {
     for (const it of R.issues) add_(e, it.lvl, it.msg, it.p);
   }
   jbIssues(add_);
+  wireGroupIssues(add_);
   const pd = S.ents.find(e => e.type === 'dev' && e.kind === 'panel');
   if (pd) {
     const L = panelLayout();

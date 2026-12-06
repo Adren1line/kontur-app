@@ -24,6 +24,7 @@ import { DEVK } from '../routing/index.js';
 import { lightCeilIssues } from './ceiling-lights.js';
 import { devHostIssues } from './dev-host.js';
 import { boxType } from './devices.js';
+import { FURN_SOCKET_REACH, furnConsumers } from './furn-load.js';
 import { criseIssues } from './level-risers.js';
 import { pendIssues } from './pendants-checks.js';
 import { lcalcChecks } from './photometry.js';
@@ -120,6 +121,30 @@ checkRule('fix-socket', {
         d => d.type === 'dev' && DEVK[d.kind] && DEVK[d.kind].f === 'socket' && dist(d.p, e.p) < 1500
       );
       if (!ok) add_(e, 'warn', 'Рядом нет розетки (для мокрой зоны — IP44, группа с УЗО 30 мА).', e.p);
+    }
+  }
+});
+/* furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) */
+checkRule('furn-socket', {
+  order: 47,
+  run({ add: add_ }) {
+    for (const c of furnConsumers()) {
+      const X = XT[c.e.type],
+        p = (X.sample && X.sample(c.e)[0]) || c.e.p;
+      if (!c.dev)
+        add_(
+          c.e,
+          'warn',
+          `${c.name}: нет розетки для блока питания (${c.W} Вт, ${c.V} В) — поставьте розетку или электровывод 230 В внутри мебели или не дальше ${FURN_SOCKET_REACH} мм от неё.`,
+          p
+        );
+      else if (c.dev.group == null)
+        add_(
+          c.e,
+          'warn',
+          `${c.name}: розетка питания не подключена к группе щита (нагрузка ${c.W} Вт не учтена в щите).`,
+          c.dev.p
+        );
     }
   }
 });

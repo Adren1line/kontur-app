@@ -305,6 +305,12 @@ function build() {
           lvl: 'warn',
           msg: `Коробка: на вводе №${g.inp.w.id} сращиваются ${wires} кабеля — в одну клемму Wago входит до 5 проводов, нужны две клеммы с перемычкой.`
         });
+      const gset = [...new Set([g.inp.w, ...g.outs.map(o => o.w)].map(w => w.group).filter(n => n != null))];
+      if (gset.length > 1)
+        issues.push({
+          lvl: 'warn',
+          msg: `Коробка: в одном соединении сходятся кабели разных групп (${gset.join(', ')}) — группы не сливаются, разделите соединения: на каждую группу своё.`
+        });
       for (const o of g.outs)
         if (o.mm > g.inp.mm)
           issues.push({

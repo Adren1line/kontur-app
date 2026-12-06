@@ -1,0 +1,84 @@
+{
+  "id": "poloplast-02019",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02019",
+  "name": "Труба DN40 × 750 с раструбом PKEM",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    750
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02019: Труба DN40 × 750 с раструбом PKEM",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02019: Труба DN40 × 750 с раструбом PKEM",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02019: Труба DN40 × 750 с раструбом PKEM",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [
+    {
+      "id": "body",
+      "tag": "Труба DN40 PKEM: раструб",
+      "select": {},
+      "clipZ": 749.7
+    }
+  ],
+  "meta": {
+    "fit": "pipe",
+    "dn": {
+      "b": 40
+    },
+    "len": 750,
+    "ext": 47.7,
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "b",
+        "d": 40,
+        "kind": "sock",
+        "stop": 41.7
+      }
+    ],
+    "src": "02019 Труба DN40х750 с раструбом PKEM POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "b",
+      "s": "k",
+      "d": 40,
+      "p": [
+        0,
+        0,
+        797.7
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Ø40, раструб: труба упирается на 41.7 мм"
+    }
+  ]
+}

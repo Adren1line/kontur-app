@@ -1,0 +1,60 @@
+{
+  "id": "tece-734520",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "734520",
+  "name": "Пресс-втулка для универсал. многослойной трубы 20",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p1), inches, Z up; axes of the model are kept; the pipe ports and the stops are found by tools/tece-fit-gen.js",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 734520: Пресс-втулка для универсал. многослойной трубы 20"
+    },
+    "mat1": {
+      "tag": "TECE 734520: Пресс-втулка для универсал. многослойной трубы 20"
+    },
+    "mat2": {
+      "tag": "TECE 734520: Пресс-втулка для универсал. многослойной трубы 20"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "sleeve",
+    "mat": "ml",
+    "d": [
+      20
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "src": "734520 Пресс-втулка для универсал. многослойной трубы 20"
+  },
+  "ports": [
+    {
+      "id": "open",
+      "s": "",
+      "d": 20,
+      "p": [
+        0,
+        0,
+        17.42
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "открытый торец: сюда заходит труба"
+    }
+  ]
+}

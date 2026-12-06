@@ -1,0 +1,40 @@
+{
+  "id": "tece-3660016",
+  "section": "plumbing",
+  "type": "drptb",
+  "brand": "TECE",
+  "series": "TECEdrainpoint S",
+  "art": "3660016",
+  "name": "Основа для плитки TECEdrainpoint S 100×100 без рамки",
+  "default": true,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    0,
+    2.5
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 3660016: Основа для плитки TECEdrainpoint S 100×100 без рамки"
+    },
+    "mat1": {
+      "tag": "TECE 3660016: Основа для плитки TECEdrainpoint S 100×100 без рамки"
+    },
+    "mat2": {
+      "tag": "TECE 3660016: Основа для плитки TECEdrainpoint S 100×100 без рамки"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "line": "pt",
+    "size": 100,
+    "w": 140
+  },
+  "ports": []
+}

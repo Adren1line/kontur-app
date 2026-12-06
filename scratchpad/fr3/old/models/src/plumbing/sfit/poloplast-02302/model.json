@@ -1,0 +1,93 @@
+{
+  "id": "poloplast-02302",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02302",
+  "name": "Муфта двухраструбная DN50 PKD",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02302: Муфта двухраструбная DN50 PKD",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02302: Муфта двухраструбная DN50 PKD",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02302: Муфта двухраструбная DN50 PKD",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "coupling",
+    "dn": {
+      "a": 50,
+      "b": 50
+    },
+    "c": [
+      0,
+      0,
+      51.97
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 50,
+        "kind": "sock",
+        "stop": 48.9
+      },
+      {
+        "id": "b",
+        "d": 50,
+        "kind": "sock",
+        "stop": 48.9
+      }
+    ],
+    "src": "02302 Двухраструбная муфта 50мм PKD POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 50,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø50, раструб: труба упирается на 48.9 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 50,
+      "p": [
+        0,
+        0,
+        103.94
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Ø50, раструб: труба упирается на 48.9 мм"
+    }
+  ]
+}

@@ -23,7 +23,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (115 из 159) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (116 из 160) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -80,7 +80,7 @@
 |---|---|---|---|
 | geometry | 0 | 17 / 52 | ок |
 | kernel | 0 | 32 / 72 | ок |
-| model | 1 | 31 / 210 | ок |
+| model | 1 | 31 / 214 | ок |
 | catalog | 2 | 11 / 62 | ок |
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 24 / 75 | ок |
@@ -92,7 +92,7 @@
 | view3d | 2 | 13 / 59 | ок |
 | building | 3a | 14 / 99 | ок |
 | drafting | 3a | 11 / 34 | ок |
-| electrical | 3b | 7 / 52 | ок |
+| electrical | 3b | 7 / 53 | ок |
 | finishes | 3b | 3 / 12 | ок |
 | furniture | 3b | 1 / 19 | ок |
 | heating | 3b | 1 / 2 | ок |
@@ -128,18 +128,18 @@
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
 | `src/ui/compact.js` | 73 | Compact mode of the interface: one button («Компактно» in the first row, then the small round button in the corner), the key F4 and the command КОМПАКТ hide ev… |
-| `src/ui/context-menu.js` | 241 | Context menu and clipboard (copy/paste/duplicate/select similar) |
+| `src/ui/context-menu.js` | 260 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/dialog-grid.js` | 72 | The grid of the rows «label — field» in the inner windows (docs/UI-LAYOUT.md, «Сетка диалогов») |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
 | `src/ui/hover-pill.js` | 103 | One shared highlight pill per group of buttons (docs/UI-LAYOUT.md, «Движение и материал»): an absolutely positioned element that is inside the group, under its… |
 | `src/ui/hscroll.js` | 242 | Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk |
 | `src/ui/keyboard.js` | 231 | Keyboard shortcuts and mode toggles |
-| `src/ui/layer-switch.js` | 261 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
+| `src/ui/layer-switch.js` | 311 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
 | `src/ui/layers-panel.js` | 120 | Layers panel |
 | `src/ui/layout.js` | 602 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
 | `src/ui/match-props.js` | 443 | Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТВА / КС / MA): the properties of one object (the source) are written into other objects of the same kind (the recei… |
 | `src/ui/menubar.js` | 779 | Menu bar and small dialogs |
-| `src/ui/mep-dialog.js` | 380 | Engineering dialog (groups, panel, collector) |
+| `src/ui/mep-dialog.js` | 381 | Engineering dialog (groups, panel, collector) |
 | `src/ui/motion.js` | 134 | Small movements of the frame (docs/UI-LAYOUT.md, «Движение и материал»): the caption plaque beside a button of the tool column (it replaces the system `title`… |
 | `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
@@ -167,7 +167,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 518 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 43 модулей, 15809 строк.
+Итого: 43 модулей, 15879 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -1,0 +1,93 @@
+{
+  "id": "poloplast-02334",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02334",
+  "name": "Компенсационный патрубок DN110 PKL (по каталогу — длинный раструб DN110)",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02334: Компенсационный патрубок DN110 PKL (по каталогу — длинный раструб DN110)",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02334: Компенсационный патрубок DN110 PKL (по каталогу — длинный раструб DN110)",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02334: Компенсационный патрубок DN110 PKL (по каталогу — длинный раструб DN110)",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "comp",
+    "dn": {
+      "a": 110,
+      "b": 110
+    },
+    "c": [
+      0,
+      0,
+      106.5
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 110,
+        "kind": "spig",
+        "stop": 80
+      },
+      {
+        "id": "b",
+        "d": 110,
+        "kind": "sock",
+        "stop": 110
+      }
+    ],
+    "src": "02334 Компенсационный патрубок DN 110 PKL POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 110,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø110, гладкий конец: в раструб трубы на 80 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 110,
+      "p": [
+        0,
+        0,
+        243
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Ø110, длинный раструб: труба входит на E = 110 мм (техруководство, стр. 33)"
+    }
+  ]
+}

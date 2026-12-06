@@ -1,0 +1,40 @@
+{
+  "id": "blum-z10d01e0-01",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10D01E0.01",
+  "name": "Держатель SERVO-DRIVE Z10D01E0.01 (верх / низ, горизонтальная рейка)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum Z10D01E0.01 SERVO-DRIVE Z10D01E0.01 (верх / низ, гор",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      190,
+      35,
+      122
+    ],
+    "kind": "servo-holder",
+    "place": "holder",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "wall",
+    "wallY": 14,
+    "mount": "Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх"
+  },
+  "ports": [],
+  "note": "каталог (стр. 468): держатель 3a, верх / низ, горизонтальная рейка, пластмасса TGR"
+}

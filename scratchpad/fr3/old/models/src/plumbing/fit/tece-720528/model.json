@@ -1,0 +1,39 @@
+{
+  "id": "tece-720528",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "720528",
+  "name": "Монтажная пластина для 2-х настенных уголков ½″",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p1), inches, Z up; axes of the model are kept; the pipe ports and the stops are found by tools/tece-fit-gen.js",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 720528: Монтажная пластина для 2-х настенных уголков ½″",
+      "col": "#aeb4ba"
+    },
+    "mat1": {
+      "tag": "TECE 720528: Монтажная пластина для 2-х настенных уголков ½″",
+      "col": "#aeb4ba"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "plate2",
+    "thr": "1/2",
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "src": "720528 Монтажная пластина для 2-х настенных уголков 1_2_"
+  },
+  "ports": []
+}

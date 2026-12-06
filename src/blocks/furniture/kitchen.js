@@ -22,6 +22,7 @@ import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openFurnDraw } from './furniture-drawings.js';
+import { hwLegsPut } from './hw-models.js';
 import { K3, drawKitchen3D, k3Draw } from './kitchen-3d.js';
 import { KFS, KHC, kitApplianceShape, kitFrontPanel, kitGola, kitHandleShape, kitSub } from './kitchen-fronts.js';
 import { partCarcass, partCol, partsEditor, partsMesh } from './parts-editor.js';
@@ -551,6 +552,8 @@ export function kitBuild(e, mb) {
         }
         B(2, -3, c.legs + 2, w - 2, 0, H - 2, '#d8d0c2');
         mb.tag('Опоры Häfele + цоколь');
+        // the legs: the model of the adjustable leg under the bottom (the number as in the bill: 4, from 900 mm wide 6); the front ones stand behind the plinth
+        hwLegsPut(mb, [it.s0, 0, it.s0 + w, cd], 0, c.legs, { yb: 100, mid: w > 900, map: xf, flip: kitXFlip(it.r) });
         B(0, cd - 60, 0, w, cd - 44, c.legs, '#3d4248');
         for (const f of kitFrontsOf(e, it)) {
           if (f.tech) {
@@ -1048,7 +1051,8 @@ function kitSinkMesh(mb, e, it, B, xf, zt) {
 export const kitModelsReady = () => [
   libModelReady((libModelDef('plumbing', 'ksink') || {}).id),
   libModelReady((libModelDef('plumbing', 'kmix') || {}).id),
-  libModelReady((libModelDef('furniture', 'kitchob') || {}).id)
+  libModelReady((libModelDef('furniture', 'kitchob') || {}).id),
+  libModelReady((libModelDef('furniture', 'leg') || {}).id)
 ];
 /** Hobs: induction, flex, gas with grates, domino, induction with a built-in hood. */
 function kitHobMesh(mb, e, it, B, xf, zs) {

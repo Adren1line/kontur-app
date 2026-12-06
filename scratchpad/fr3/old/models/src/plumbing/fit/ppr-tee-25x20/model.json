@@ -1,0 +1,124 @@
+{
+  "id": "ppr-tee-25x20",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "—",
+  "series": "",
+  "art": "—",
+  "name": "Тройник PPR Ø25×Ø20 (переходной)",
+  "default": false,
+  "source": "PPR socket fitting of the owner's pack (sheet number 153), mm, axes of the file kept; no brand, no article; ports, point c and stops are found by tools/ppr-fit-gen.js",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    578,
+    416.75,
+    16.75
+  ],
+  "materials": {
+    "mat9": {
+      "tag": "PPR",
+      "ppr": true
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "ptee",
+    "mat": "ppr",
+    "d": [
+      25,
+      20,
+      25
+    ],
+    "bore": [
+      26,
+      21,
+      26
+    ],
+    "c": [
+      0,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 25,
+        "bore": 26,
+        "depth": 15,
+        "stop": 13,
+        "free": true
+      },
+      {
+        "id": "b",
+        "d": 20,
+        "bore": 21,
+        "depth": 16.5,
+        "stop": 10.5,
+        "free": true
+      },
+      {
+        "id": "c",
+        "d": 25,
+        "bore": 26,
+        "depth": 15,
+        "stop": 13,
+        "free": true
+      }
+    ]
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 25,
+      "p": [
+        550,
+        416.75,
+        16.75
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "труба Ø25"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 20,
+      "p": [
+        578,
+        416.75,
+        43.75
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "труба Ø20"
+    },
+    {
+      "id": "c",
+      "s": "",
+      "d": 25,
+      "p": [
+        606,
+        416.75,
+        16.75
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "n": "труба Ø25"
+    }
+  ]
+}

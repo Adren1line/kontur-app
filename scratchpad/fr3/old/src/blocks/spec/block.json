@@ -1,0 +1,67 @@
+{
+  "name": "spec",
+  "title": "Спецификация",
+  "layer": 2,
+  "depends": [
+    "kernel",
+    "geometry",
+    "model",
+    "uikit"
+  ],
+  "files": [
+    "src/blocks/spec/index.js",
+    "src/blocks/spec/spec-prices.js",
+    "src/blocks/spec/spec-table.js",
+    "src/blocks/spec/spec-xlsx.js",
+    "src/blocks/spec/spec.js",
+    "src/blocks/spec/ved-model.js",
+    "src/blocks/spec/ved-sources.js"
+  ],
+  "owns": {
+    "types": [],
+    "doc": [
+      "x.prices",
+      "x.ved"
+    ]
+  },
+  "emits": [],
+  "listens": [],
+  "notes": "",
+  "export": {
+    "./spec.js": [
+      "specRowsPriced"
+    ],
+    "./spec-prices.js": [
+      "specTotals"
+    ],
+    "./ved-model.js": [
+      "VED_CATS",
+      "VED_FILTERS",
+      "vedSource",
+      "vedSources",
+      "vedSourceById",
+      "vedRows",
+      "vedOptions",
+      "vedList",
+      "vedById",
+      "vedAdd",
+      "vedPatch",
+      "vedDup",
+      "vedDel",
+      "vedReset",
+      "vedCols",
+      "vedFmt",
+      "vedCompute",
+      "vedPartLayout",
+      "vedMatrix",
+      "vedCsv",
+      "vedXlsx",
+      "vedVer",
+      "vedHost",
+      "vedDraft"
+    ],
+    "./spec-table.js": [
+      "vedSave"
+    ]
+  }
+}

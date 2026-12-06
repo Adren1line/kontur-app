@@ -10,6 +10,7 @@ import {
   elecGroupWireColor,
   elecGroupsSet,
   elecReserveSet,
+  furnSocketW,
   isLV,
   renderPanelTab,
   wireColorWarn
@@ -96,7 +97,7 @@ export function groupStats() {
   for (const e of S.ents) {
     if (e.type === 'dev' && e.group != null && DEVK[e.kind] && DEVK[e.kind].f !== 'vterm' && !isLV(e)) {
       const s = g(e.group);
-      s.P += +e.pw || 0;
+      s.P += (+e.pw || 0) + furnSocketW(e);
       s.n++;
       s.ids.push(e.id);
     }

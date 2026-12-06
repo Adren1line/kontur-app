@@ -49,8 +49,10 @@ export function facePath(w, side, opt = {}) {
     if (opt.ends && wi.lp) {
       const xs = wi.lp.filter(q => Math.abs(q[1] - side * h) < 1).map(q => q[0]);
       if (xs.length >= 2) {
-        if (!arcs[0]) xa = Math.min(...xs);
-        if (!arcs[1]) xb = Math.max(...xs);
+        // ends: 'out' — only outward (an outer corner reaches its ridge); an inner corner is cut by the neighbour wall
+        const o = opt.ends === 'out';
+        if (!arcs[0]) xa = o ? Math.min(0, ...xs) : Math.min(...xs);
+        if (!arcs[1]) xb = o ? Math.max(L, ...xs) : Math.max(...xs);
       }
     }
   }
@@ -192,11 +194,20 @@ export function faceSamples(F, sa, sb) {
 }
 
 /**
+ * Point of the face path with the ends of a panel cut along the neighbour wall: bev = { ka, kb } — the shift of the
+ * start (sa) and of the end (sb) per mm of depth d (an end lying on a slanted face of an abutting wall); null — square ends.
+ */
+function bevAt(F, sa, sb, bev) {
+  if (!bev || (!bev.ka && !bev.kb)) return (s, d) => F.at(s, d);
+  return (s, d) => F.at(s === sa ? s + (bev.ka || 0) * d : s === sb ? s + (bev.kb || 0) * d : s, d);
+}
+
+/**
  * Adds a panel (s range sa…sb, height za…zb, depth da…db outward) to a mesh builder in world coordinates (z of the
  * wall base added by the caller's zw). Smooth: a bent strip; seg: one flat box from edge to edge, moved out by the
  * sagitta on a convex face.
  */
-export function panelMesh(mb, F, sa, sb, za, zb, da, db, col, seg, zw = 0) {
+export function panelMesh(mb, F, sa, sb, za, zb, da, db, col, seg, zw = 0, bev = null) {
   const tri = (a, b, c) => mb.tri3(col, a, b, c);
   const quad = (a, b, c, d) => (tri(a, b, c), tri(a, c, d));
   const V = (p, z) => [p.x, p.y, z + zw];
@@ -223,26 +234,27 @@ export function panelMesh(mb, F, sa, sb, za, zb, da, db, col, seg, zw = 0) {
     return;
   }
   const ss = faceSamples(F, sa, sb);
+  const at = bevAt(F, sa, sb, bev);
   for (let i = 0; i < ss.length - 1; i++) {
-    const a0 = F.at(ss[i], da),
-      b0 = F.at(ss[i + 1], da),
-      a1 = F.at(ss[i], db),
-      b1 = F.at(ss[i + 1], db);
+    const a0 = at(ss[i], da),
+      b0 = at(ss[i + 1], da),
+      a1 = at(ss[i], db),
+      b1 = at(ss[i + 1], db);
     quad(V(a1, za), V(b1, za), V(b1, zb), V(a1, zb));
     quad(V(b0, za), V(a0, za), V(a0, zb), V(b0, zb));
     quad(V(a0, zb), V(a1, zb), V(b1, zb), V(b0, zb));
     quad(V(a0, za), V(b0, za), V(b1, za), V(a1, za));
   }
-  const a0 = F.at(sa, da),
-    a1 = F.at(sa, db),
-    b0 = F.at(sb, da),
-    b1 = F.at(sb, db);
+  const a0 = at(sa, da),
+    a1 = at(sa, db),
+    b0 = at(sb, da),
+    b1 = at(sb, db);
   quad(V(a0, za), V(a1, za), V(a1, zb), V(a0, zb));
   quad(V(b1, za), V(b0, za), V(b0, zb), V(b1, zb));
 }
 
 /** Plan outline of a panel band (depth da…db): a closed polygon in world x/y. */
-export function panelPlan(F, sa, sb, da, db, seg) {
+export function panelPlan(F, sa, sb, da, db, seg, bev = null) {
   if (seg && F.bentAt(sa, sb)) {
     const A = F.at(sa, da),
       B = F.at(sb, da);
@@ -256,5 +268,6 @@ export function panelPlan(F, sa, sb, da, db, seg) {
     return [A0, B0, add(B0, mul(n, db - da)), add(A0, mul(n, db - da))];
   }
   const ss = faceSamples(F, sa, sb);
-  return [...ss.map(s => F.at(s, da)), ...ss.reverse().map(s => F.at(s, db))];
+  const at = bevAt(F, sa, sb, bev);
+  return [...ss.map(s => at(s, da)), ...ss.reverse().map(s => at(s, db))];
 }

@@ -1,0 +1,48 @@
+{
+  "id": "blum-956-1201",
+  "section": "furniture",
+  "type": "plate",
+  "brand": "Blum",
+  "series": "Адаптеры TIP-ON",
+  "art": "956.1201",
+  "name": "Адаптер TIP-ON 956.1201 (короткий толкатель 956.1004, в линию)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>5": {
+      "tag": "Blum 956.1201 TIP-ON 956.1201 (короткий толкатель 956.",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      14,
+      52,
+      14.5
+    ],
+    "kind": "tipon-adapter",
+    "form": "inline-short",
+    "src": "https://publications.blum.com/2024/catalogue/ru/193/ (принадлежности TIP-ON: держатели 956.1201 / 956A1201, 956A1501)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "plate",
+    "originNote": "файл выгружен в угловой системе: начало перенесено так, чтобы задняя плоскость лежала на X = 0 (боковина), передний торец на Y = −35,4 как у 956A1201, ось по Z = 0",
+    "backX": 0,
+    "holeAxis": "y",
+    "holeX": -7.25,
+    "mount": "X = 0 — плоскость боковины, интерьер в −X; отверстие корпуса толкателя вдоль Y на X = −7,25; Y = −35,4 — передний торец; с шагом 32 мм по системе 32"
+  },
+  "ports": [],
+  "note": "держатель короткого толкателя; модели короткого толкателя 956.1004 нет, в 3D не ставится",
+  "origin": [
+    -2.3,
+    37.3,
+    6.95
+  ]
+}

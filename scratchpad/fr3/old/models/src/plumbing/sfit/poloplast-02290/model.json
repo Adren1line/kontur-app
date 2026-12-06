@@ -1,0 +1,100 @@
+{
+  "id": "poloplast-02290",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02290",
+  "name": "Переходной патрубок DN110×DN90 короткий PKRK",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02290: Переходной патрубок DN110×DN90 короткий PKRK",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02290: Переходной патрубок DN110×DN90 короткий PKRK",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02290: Переходной патрубок DN110×DN90 короткий PKRK",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "reducer",
+    "dn": {
+      "a": 110,
+      "b": 90
+    },
+    "short": true,
+    "ecc": 7.3,
+    "eccDir": [
+      0,
+      0,
+      1
+    ],
+    "c": [
+      67,
+      0,
+      0
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 110,
+        "kind": "spig",
+        "stop": 67
+      },
+      {
+        "id": "b",
+        "d": 90,
+        "kind": "sock",
+        "stop": 58.2
+      }
+    ],
+    "src": "02290 Переходной патрубок_ DN110xDN90 короткий PKRK POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 110,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        -1,
+        0,
+        0
+      ],
+      "n": "Ø110, гладкий конец: в раструб трубы на 67 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 90,
+      "p": [
+        94.8,
+        0,
+        7.3
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "n": "Ø90, раструб: труба упирается на 58.2 мм"
+    }
+  ]
+}

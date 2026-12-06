@@ -1,0 +1,34 @@
+{
+  "id": "blum-70-1503-bp",
+  "section": "furniture",
+  "type": "cap",
+  "brand": "Blum",
+  "series": "CLIP",
+  "art": "70.1503.BP",
+  "name": "Заглушка 70.1503.BP",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 70.1503.BP заглушка",
+      "col": "#c2c6cb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      6.9,
+      49.5,
+      15.4
+    ],
+    "kind": "cap",
+    "src": "https://publications.blum.com/2024/catalogue/ru/157/ (заглушка на прямое плечо 70.1503, вариант .BP — со штампом Blum)"
+  },
+  "ports": []
+}

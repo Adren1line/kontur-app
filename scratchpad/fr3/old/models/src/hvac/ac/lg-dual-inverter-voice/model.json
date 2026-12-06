@@ -1,0 +1,29 @@
+{
+  "id": "lg-dual-inverter-voice",
+  "section": "hvac",
+  "type": "ac",
+  "brand": "LG",
+  "series": "Dual Inverter Voice",
+  "art": "уточнить",
+  "name": "LG Dual Inverter Voice, настенный внутренний блок",
+  "default": true,
+  "source": "customer OBJ «8075 Ar Condicionado LG Dual Inverter Voice - LG», mm, Z up; X along the unit, the front (logo, white panel) at Y = 0 of the file, the wall side at Y = 210; axes turned: the wall plane is Y = 0 of the item, the front is at Y = 210, the middle of the width is X = 0, the bottom of the casing is Z = 0",
+  "units": "mm",
+  "axes": ["x", "-y", "z"],
+  "origin": [499, 209.9, 0],
+  "materials": {
+    "mat0": { "tag": "Логотип LG", "col": "#d8d8d8" },
+    "mat1": { "tag": "Рамка логотипа", "col": "#111111" },
+    "mat2": { "tag": "Корпус" },
+    "mat3": { "tag": "Индикаторы", "col": "#cfd3d6" },
+    "mat4": { "tag": "Кнопки и крепёж" },
+    "mat5": { "tag": "Решётка и жалюзи" },
+    "mat6": { "tag": "Лицевая панель", "col": "#f2f3f4" },
+    "mat7": { "tag": "Торцевая накладка" },
+    "mat8": { "tag": "Индикатор" },
+    "mat9": { "tag": "Датчик" }
+  },
+  "parts": [],
+  "meta": { "kind": "split", "w": 998, "d": 210, "h": 330 },
+  "ports": []
+}

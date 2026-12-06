@@ -37,6 +37,28 @@ export function lightKeyOf(l) {
   const w = S.ents.find(w => w.type === 'wire' && w.sw && (w.from === l.id || w.to === l.id));
   return w ? { dev: w.sw.dev, key: w.sw.key } : null;
 }
+/** A junction box device (it owns no group of its own). */
+const isJboxDev = d => !!d && d.type === 'dev' && (d.kind === 'jbox' || d.kind === 'jboxc');
+/**
+ * Check «the group of a cable is not the group of its consumer»: a cable of group N leads to a light / socket of group M
+ * (a hand-drawn cable from a junction box used to take the group of the box). Only a note: the data are not changed.
+ * @param {(e:object,lvl:string,msg:string,p:object)=>void} add_ the collector of issues
+ */
+export function wireGroupIssues(add_) {
+  for (const w of S.ents) {
+    if (w.type !== 'wire' || !visible(w) || w.group == null || /UTP|RG/.test(w.cable || '')) continue;
+    const far = [w.from, w.to]
+      .map(id => (id != null ? byId(id) : null))
+      .filter(d => d && d.type === 'dev' && d.kind !== 'panel' && !isJboxDev(d) && !isSwitch(d) && d.group != null);
+    if (!far.length || far.some(d => d.group === w.group)) continue;
+    add_(
+      w,
+      'warn',
+      `Кабель записан в группу ${w.group}, а потребитель на его конце — в группе ${far[0].group}: подпись, сечение и цвет трассы будут чужой группы. Поменяйте группу трассы в свойствах.`,
+      w.pts[0]
+    );
+  }
+}
 /** Distance from a point to a closed polygon (0 inside). */
 function polyDist(poly, p) {
   if (inPoly(p, poly)) return 0;
@@ -142,6 +164,9 @@ export function optimizeWiring() {
     if (a) l.swk = a.dev + '|' + a.key;
   }
   const bound = bindLightsToKeys();
+  // the colour of a route set by hand survives the rebuild: it is carried to the new route between the same ends
+  const wcKey = w => `${w.from}|${w.to}|${w.sw ? w.sw.dev + ':' + w.sw.key : ''}`;
+  const wcKeep = new Map(before.filter(w => w.wc).map(w => [wcKey(w), w.wc]));
   const rm = new Set(before.map(w => w.id));
   entsSet(S.ents.filter(e => !rm.has(e.id)));
   changed();
@@ -174,6 +199,7 @@ export function optimizeWiring() {
       auto: true,
       layer: ensureLayer('Электрика')
     });
+    if (wcKeep.has(wcKey(w))) w.wc = wcKeep.get(wcKey(w));
     if (meth === lightM && meth !== sockM) lightWs.push(w);
     made++;
     lenA += plen(pts);

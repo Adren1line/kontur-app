@@ -34,7 +34,9 @@
     // plates: the eight of the pack (173H9100.16 was in the library already and is not replaced)
     const PL = libModelsOf('furniture', 'plate');
     for (const a of ['173H9130.14', '173H9130.18', '175H6000', '175H6060', '175H7130', '175H9190', '175L6600.24', '173H9100.16']) ok(PL.some(m => m.art === a), 'plate ' + a);
-    ok(PL.length === 35 + 7 + 4, 'plates + shims: ' + PL.length);
+    // fm3 added the three TIP-ON adapters 956 (type plate): they are counted apart
+    ok(PL.filter(m => !/^956/.test(m.art)).length === 35 + 7 + 4, 'plates + shims: ' + PL.length);
+    ok(PL.filter(m => /^956/.test(m.art)).length === 3, 'TIP-ON adapters 956 in plate');
     // shims 171A: wedge ±5° measured on the normals, the thickness range of the tilted face
     const sh = a => PL.find(m => m.art === a);
     ok(['171A5010', '171A5040', '171A5070'].every(a => sh(a).meta.kind === 'shim' && sh(a).meta.wedge === 5), 'shim +5°');

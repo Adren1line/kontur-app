@@ -1,0 +1,1952 @@
+{
+  "05-commands-core.test.js": [
+    "commands",
+    "building"
+  ],
+  "06-drafting-basics.test.js": [
+    "drafting",
+    "commands"
+  ],
+  "07-pipe-tool.test.js": [
+    "plumbing",
+    "commands"
+  ],
+  "08-element-commands.test.js": [
+    "commands",
+    "building"
+  ],
+  "09-modify-commands.test.js": [
+    "drafting",
+    "commands"
+  ],
+  "10-views-wall-pie.test.js": [
+    "views",
+    "building"
+  ],
+  "100-arc-walls.test.js": [
+    "building",
+    "geometry"
+  ],
+  "101-library-roof.test.js": [
+    "catalog",
+    "building"
+  ],
+  "102-agent-ops.test.js": [
+    "agent",
+    "model"
+  ],
+  "103-agent-flow.test.js": [
+    "agent",
+    "model"
+  ],
+  "104-hvac-clash.test.js": [
+    "hvac",
+    "checks"
+  ],
+  "105-air-calc.test.js": [
+    "hvac",
+    "routing"
+  ],
+  "106-glass-3d.test.js": [
+    "building",
+    "view3d"
+  ],
+  "107-skins.test.js": [
+    "catalog",
+    "view3d"
+  ],
+  "108-vault.test.js": [
+    "catalog"
+  ],
+  "109-stair-wall.test.js": [
+    "building"
+  ],
+  "11-views-visibility.test.js": [
+    "views",
+    "view3d"
+  ],
+  "110-stair-wall-saw.test.js": [
+    "building",
+    "view3d"
+  ],
+  "111-glass-corner.test.js": [
+    "building"
+  ],
+  "112-kitchen-apron-hood.test.js": [
+    "furniture"
+  ],
+  "113-manifold-turn.test.js": [
+    "plumbing"
+  ],
+  "114-vent-units.test.js": [
+    "hvac",
+    "routing"
+  ],
+  "115-plan-height.test.js": [
+    "view2d",
+    "routing"
+  ],
+  "116-vent-wall-rigid.test.js": [
+    "hvac",
+    "building"
+  ],
+  "117-vent-spigot-to-spigot.test.js": [
+    "hvac",
+    "routing"
+  ],
+  "118-vent-fittings-power.test.js": [
+    "hvac",
+    "routing"
+  ],
+  "119-vent-ac-systems-heights.test.js": [
+    "hvac",
+    "routing"
+  ],
+  "12-wall-properties.test.js": [
+    "building",
+    "commands"
+  ],
+  "120-vent-vertical.test.js": [
+    "hvac"
+  ],
+  "121-vent-fit-heights.test.js": [
+    "hvac",
+    "routing"
+  ],
+  "122-air-room.test.js": [
+    "hvac"
+  ],
+  "123-vent-album-labels.test.js": [
+    "hvac",
+    "views"
+  ],
+  "124-sample-villa.test.js": [
+    "samples",
+    "building"
+  ],
+  "125-card-hinge-labels.test.js": [
+    "furniture"
+  ],
+  "126-qa-vent-floor-wire.test.js": [
+    "hvac",
+    "electrical"
+  ],
+  "127-door-drawings.test.js": [
+    "building",
+    "drafting"
+  ],
+  "128-tile-constructor.test.js": [
+    "finishes"
+  ],
+  "129-route-no-air.test.js": [
+    "electrical",
+    "hvac"
+  ],
+  "13-clipboard.test.js": [
+    "shell",
+    "commands"
+  ],
+  "130-floor-gap-door.test.js": [
+    "building",
+    "finishes"
+  ],
+  "131-manifold-elbows.test.js": [
+    "plumbing"
+  ],
+  "132-csg-deep.test.js": [
+    "geometry"
+  ],
+  "133-ws-sections-acalc.test.js": [
+    "views",
+    "hvac"
+  ],
+  "134-checks-off-frame.test.js": [
+    "checks",
+    "shell"
+  ],
+  "135-manifold-check-memo.test.js": [
+    "checks",
+    "plumbing"
+  ],
+  "136-normals-edges-fast.test.js": [
+    "geometry",
+    "view3d"
+  ],
+  "137-3d-sliced-build.test.js": [
+    "view3d"
+  ],
+  "138-plan-ports-memo.test.js": [
+    "view2d",
+    "plumbing"
+  ],
+  "139-plan-cull.test.js": [
+    "view2d"
+  ],
+  "14-electrical-panel.test.js": [
+    "electrical"
+  ],
+  "140-model-drawing-snaps.test.js": [
+    "view2d",
+    "view3d"
+  ],
+  "141-ceil-cut-memo.test.js": [
+    "building"
+  ],
+  "142-routes-keep.test.js": [
+    "electrical",
+    "checks"
+  ],
+  "143-checks-staged.test.js": [
+    "checks"
+  ],
+  "144-undo-pooled.test.js": [
+    "kernel",
+    "model"
+  ],
+  "145-finish-follow.test.js": [
+    "finishes"
+  ],
+  "146-casework-products.test.js": [
+    "furniture"
+  ],
+  "147-sheet-furniture.test.js": [
+    "furniture",
+    "views"
+  ],
+  "148-trims-follow.test.js": [
+    "finishes"
+  ],
+  "149-duct-snaps.test.js": [
+    "hvac",
+    "view2d"
+  ],
+  "15-views-render.test.js": [
+    "views"
+  ],
+  "150-trim-chain.test.js": [
+    "finishes"
+  ],
+  "151-pvc-ducts.test.js": [
+    "hvac"
+  ],
+  "152-trim-edit.test.js": [
+    "finishes",
+    "commands"
+  ],
+  "153-duct-real-elbows.test.js": [
+    "hvac",
+    "checks"
+  ],
+  "154-duct-beam-detour.test.js": [
+    "hvac",
+    "building"
+  ],
+  "155-duct-wall-pass.test.js": [
+    "hvac",
+    "building"
+  ],
+  "156-duct-details.test.js": [
+    "hvac",
+    "spec"
+  ],
+  "157-flex-wall-hole.test.js": [
+    "hvac",
+    "building"
+  ],
+  "158-dist-box.test.js": [
+    "hvac"
+  ],
+  "159-dist-box-round-openings.test.js": [
+    "hvac"
+  ],
+  "16-wire-routing.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "160-finish-obstacles.test.js": [
+    "finishes",
+    "building"
+  ],
+  "161-bath-screen-finish.test.js": [
+    "finishes",
+    "plumbing"
+  ],
+  "162-miter-body-zone.test.js": [
+    "finishes",
+    "building"
+  ],
+  "163-bath-seal.test.js": [
+    "plumbing",
+    "finishes"
+  ],
+  "164-solid-frame.test.js": [
+    "building"
+  ],
+  "165-wall-niche.test.js": [
+    "building",
+    "finishes"
+  ],
+  "166-led-lines.test.js": [
+    "electrical"
+  ],
+  "167-shelf-niche-furniture.test.js": [
+    "furniture",
+    "building"
+  ],
+  "168-bus.test.js": [
+    "kernel"
+  ],
+  "169-model-tx.test.js": [
+    "model"
+  ],
+  "170-model-query.test.js": [
+    "model"
+  ],
+  "171-model-api.test.js": [
+    "model"
+  ],
+  "172-owner-api.test.js": [
+    "building",
+    "electrical",
+    "finishes",
+    "hvac",
+    "views"
+  ],
+  "17-lights-and-wiring.test.js": [
+    "electrical"
+  ],
+  "18-switch-keys.test.js": [
+    "electrical"
+  ],
+  "180-duct-joint-mesh.test.js": [
+    "hvac",
+    "geometry"
+  ],
+  "19-snapping.test.js": [
+    "view2d"
+  ],
+  "20-panel-freeze-and-routing.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "21-placing-in-3d.test.js": [
+    "view3d",
+    "commands"
+  ],
+  "22-sanitary-library.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "23-sanitary-mesh-export.test.js": [
+    "plumbing",
+    "io"
+  ],
+  "24-sanitary-catalog.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "25-doors-in-walls.test.js": [
+    "building",
+    "view3d"
+  ],
+  "26-wall-types.test.js": [
+    "building"
+  ],
+  "27-wall-joins.test.js": [
+    "building"
+  ],
+  "28-wc-installations.test.js": [
+    "building",
+    "plumbing"
+  ],
+  "30-build-3d.test.js": [
+    "view3d"
+  ],
+  "31-build-3d-flat.test.js": [
+    "view3d"
+  ],
+  "32-camera.test.js": [
+    "view3d"
+  ],
+  "33-cutaway-scenes.test.js": [
+    "view3d"
+  ],
+  "34-cutaway.test.js": [
+    "view3d"
+  ],
+  "35-wall-finishing.test.js": [
+    "finishes",
+    "building"
+  ],
+  "36-finishing-zones.test.js": [
+    "finishes"
+  ],
+  "37-tiles.test.js": [
+    "finishes"
+  ],
+  "38-manifold-basics.test.js": [
+    "plumbing"
+  ],
+  "39-pipe-network.test.js": [
+    "plumbing",
+    "routing"
+  ],
+  "40-sewer-ports.test.js": [
+    "plumbing",
+    "routing"
+  ],
+  "41-manifold-ports.test.js": [
+    "plumbing",
+    "routing"
+  ],
+  "42-manifold-layout.test.js": [
+    "plumbing"
+  ],
+  "43-manifold-3d.test.js": [
+    "plumbing",
+    "view3d"
+  ],
+  "44-smooth-meshes.test.js": [
+    "geometry",
+    "view3d"
+  ],
+  "45-commands-misc.test.js": [
+    "commands",
+    "plumbing"
+  ],
+  "46-levels-floors-drains.test.js": [
+    "building",
+    "plumbing"
+  ],
+  "47-levels-switching.test.js": [
+    "building"
+  ],
+  "48-stairs.test.js": [
+    "building"
+  ],
+  "49-stairs-risers-shafts.test.js": [
+    "building",
+    "plumbing"
+  ],
+  "50-studio-sample.test.js": [
+    "samples",
+    "furniture"
+  ],
+  "51-v21-sockets-tracks-wiring-crossings.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "52-furniture-drawings.test.js": [
+    "furniture",
+    "drafting"
+  ],
+  "53-openings-and-rounded-corners.test.js": [
+    "building"
+  ],
+  "54-outlets-and-power-supplies.test.js": [
+    "electrical"
+  ],
+  "55-photometry.test.js": [
+    "electrical"
+  ],
+  "56-curved-frames.test.js": [
+    "building"
+  ],
+  "57-steel-structure-and-shafts.test.js": [
+    "building"
+  ],
+  "58-solid-bodies.test.js": [
+    "building"
+  ],
+  "59-custom-wall-types.test.js": [
+    "building"
+  ],
+  "60-lining-brackets-installation.test.js": [
+    "building",
+    "plumbing"
+  ],
+  "61-casework-generator.test.js": [
+    "furniture"
+  ],
+  "62-curtain-walls-balcony.test.js": [
+    "building"
+  ],
+  "63-floor-covers.test.js": [
+    "finishes"
+  ],
+  "64-heating.test.js": [
+    "heating"
+  ],
+  "65-ac-lines.test.js": [
+    "hvac"
+  ],
+  "66-floor-outlets.test.js": [
+    "routing",
+    "electrical"
+  ],
+  "67-kitchen-islands.test.js": [
+    "furniture"
+  ],
+  "68-sheets.test.js": [
+    "views"
+  ],
+  "69-asset-ports.test.js": [
+    "routing",
+    "catalog"
+  ],
+  "70-views-on-sheets.test.js": [
+    "views"
+  ],
+  "71-stages.test.js": [
+    "drafting",
+    "views"
+  ],
+  "72-phases-cutters.test.js": [
+    "drafting",
+    "building"
+  ],
+  "73-room-fill-zones.test.js": [
+    "furniture",
+    "building"
+  ],
+  "740-tece-drain-docs.test.js": [
+    "building",
+    "catalog",
+    "plumbing"
+  ],
+  "741-tece-drain-browser.test.js": [
+    "building",
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "74-ar.test.js": [
+    "views"
+  ],
+  "75-elec-host.test.js": [
+    "electrical",
+    "building"
+  ],
+  "76-rail-wall.test.js": [
+    "building"
+  ],
+  "77-drilling.test.js": [
+    "furniture"
+  ],
+  "78-demo-sanity.test.js": [
+    "samples",
+    "checks"
+  ],
+  "79-slab-walls.test.js": [
+    "building"
+  ],
+  "80-interior-appliances.test.js": [
+    "furniture",
+    "plumbing"
+  ],
+  "81-house-sample.test.js": [
+    "samples",
+    "building"
+  ],
+  "82-touch-trackpad.test.js": [
+    "shell"
+  ],
+  "83-cad-exchange.test.js": [
+    "io"
+  ],
+  "84-ifc.test.js": [
+    "io"
+  ],
+  "85-walls-v39.test.js": [
+    "building"
+  ],
+  "86-floor-cover-clip.test.js": [
+    "finishes"
+  ],
+  "87-ceiling-slab.test.js": [
+    "building"
+  ],
+  "88-wall-autojoin.test.js": [
+    "building"
+  ],
+  "89-wall-current-type.test.js": [
+    "building"
+  ],
+  "90-wall-nodes.test.js": [
+    "building"
+  ],
+  "91-ceiling-edges.test.js": [
+    "finishes"
+  ],
+  "92-floor-contour.test.js": [
+    "building"
+  ],
+  "93-furniture-height.test.js": [
+    "furniture"
+  ],
+  "94-floor-pick.test.js": [
+    "view2d",
+    "building"
+  ],
+  "95-furniture-height-panel.test.js": [
+    "furniture",
+    "shell"
+  ],
+  "96-pipe-in-wall-screed.test.js": [
+    "plumbing",
+    "building"
+  ],
+  "97-sewer-gen.test.js": [
+    "plumbing"
+  ],
+  "98-bath-tece.test.js": [
+    "plumbing"
+  ],
+  "99-port-snap.test.js": [
+    "routing",
+    "view2d"
+  ],
+  "173-flex-rigid-ducts.test.js": [
+    "hvac",
+    "commands",
+    "view2d",
+    "view3d",
+    "routing",
+    "building"
+  ],
+  "174-doc-index.test.js": [
+    "tools"
+  ],
+  "175-flex-clash-joint.test.js": [
+    "hvac",
+    "view3d",
+    "routing",
+    "building"
+  ],
+  "176-wifi-coverage.test.js": [
+    "network",
+    "building"
+  ],
+  "178-galv-ducts.test.js": [
+    "hvac",
+    "commands",
+    "view3d"
+  ],
+  "177-ui-layout.test.js": [
+    "shell"
+  ],
+  "179-airflow-calc.test.js": [
+    "hvac",
+    "routing"
+  ],
+  "183-rect-outlets.test.js": [
+    "hvac"
+  ],
+  "182-section-caps.test.js": [
+    "view3d",
+    "views",
+    "building"
+  ],
+  "181-ceil-curtain-niche.test.js": [
+    "finishes",
+    "building",
+    "view3d"
+  ],
+  "184-hvac-units-detail.test.js": [
+    "hvac",
+    "routing",
+    "plumbing",
+    "view3d"
+  ],
+  "185-cut-columns-beams.test.js": [
+    "view3d",
+    "building"
+  ],
+  "186-hide-objects.test.js": [
+    "shell",
+    "view2d",
+    "view3d",
+    "model"
+  ],
+  "187-window-frame.test.js": [
+    "uikit",
+    "building",
+    "io",
+    "views"
+  ],
+  "188-view-rotation.test.js": [
+    "view2d",
+    "commands",
+    "drafting",
+    "shell",
+    "model"
+  ],
+  "189-windows-catalog.test.js": [
+    "uikit",
+    "catalog",
+    "io",
+    "views",
+    "plumbing"
+  ],
+  "190-sheet-viewports.test.js": [
+    "views",
+    "view2d"
+  ],
+  "191-windows-finishes.test.js": [
+    "uikit",
+    "finishes",
+    "building",
+    "shell"
+  ],
+  "192-windows-mep.test.js": [
+    "uikit",
+    "electrical",
+    "plumbing",
+    "hvac",
+    "shell"
+  ],
+  "193-windows-furniture.test.js": [
+    "uikit",
+    "furniture",
+    "views",
+    "drafting",
+    "shell"
+  ],
+  "194-model-lib.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "195-model-lib-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "196-model-smartcontrol.test.js": [
+    "catalog",
+    "plumbing",
+    "building",
+    "view3d"
+  ],
+  "197-model-smartcontrol-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "198-model-profile.test.js": [
+    "catalog",
+    "plumbing",
+    "building",
+    "geometry"
+  ],
+  "199-model-profile-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "building",
+    "view3d"
+  ],
+  "200-fit-tece.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "201-fit-tece-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "202-rad-hookup.test.js": [
+    "heating",
+    "catalog",
+    "routing"
+  ],
+  "203-rad-hookup-browser.test.js": [
+    "heating",
+    "catalog",
+    "view3d"
+  ],
+  "204-tece-collector.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "205-tece-collector-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "250-rad-ports-browser.test.js": [
+    "heating",
+    "routing",
+    "view2d"
+  ],
+  "230-fit-turns.test.js": [
+    "plumbing",
+    "commands",
+    "catalog"
+  ],
+  "231-fit-turns-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "232-fit-ppr.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "233-fit-ppr-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "240-profile-angle-seat.test.js": [
+    "catalog",
+    "plumbing",
+    "building"
+  ],
+  "241-profile-angle-seat-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "building",
+    "view3d"
+  ],
+  "206-manifold-parts-migrate.test.js": [
+    "plumbing"
+  ],
+  "207-manifold-ops.test.js": [
+    "plumbing"
+  ],
+  "208-manifold-constructor-browser.test.js": [
+    "plumbing"
+  ],
+  "209-manifold-checks.test.js": [
+    "plumbing"
+  ],
+  "260-assembly-steps.test.js": [
+    "furniture"
+  ],
+  "261-assembly-hardware.test.js": [
+    "furniture"
+  ],
+  "262-assembly-sheets.test.js": [
+    "furniture"
+  ],
+  "270-manifold-v2-readers.test.js": [
+    "plumbing",
+    "building"
+  ],
+  "271-manifold-editor-keys-browser.test.js": [
+    "plumbing"
+  ],
+  "272-manifold-scheme-panel-browser.test.js": [
+    "plumbing"
+  ],
+  "273-pex-material-rad-panel.test.js": [
+    "plumbing",
+    "heating",
+    "uikit"
+  ],
+  "330-save-file-fallback.test.js": [
+    "io"
+  ],
+  "331-view-to-sheet-fit.test.js": [
+    "views"
+  ],
+  "332-sheet-no-plan-marks.test.js": [
+    "view2d",
+    "views"
+  ],
+  "333-view-contour-png-browser.test.js": [
+    "views"
+  ],
+  "334-section-cap-coplanar.test.js": [
+    "views",
+    "view3d"
+  ],
+  "335-cube-floor-zfight-browser.test.js": [
+    "views"
+  ],
+  "336-fit-rotated-section.test.js": [
+    "views"
+  ],
+  "337-layout-small-screens-browser.test.js": [
+    "shell"
+  ],
+  "338-ifc-reuse-zip.test.js": [
+    "io"
+  ],
+  "339-ifc-import-responsive.test.js": [
+    "io",
+    "view2d",
+    "catalog"
+  ],
+  "290-jbox-empty-3d.test.js": [
+    "electrical",
+    "view3d"
+  ],
+  "291-lcalc-fine-step.test.js": [
+    "electrical"
+  ],
+  "292-kitchen-autofill-length.test.js": [
+    "furniture"
+  ],
+  "293-wiring-keys-method.test.js": [
+    "electrical"
+  ],
+  "294-device-groups.test.js": [
+    "commands",
+    "routing"
+  ],
+  "295-panel-designations.test.js": [
+    "electrical",
+    "views",
+    "routing"
+  ],
+  "296-cable-one-total.test.js": [
+    "electrical",
+    "spec"
+  ],
+  "297-wall-device-move.test.js": [
+    "electrical",
+    "commands"
+  ],
+  "298-command-aliases.test.js": [
+    "commands",
+    "hvac",
+    "network"
+  ],
+  "299-undo-new-layer.test.js": [
+    "model",
+    "drafting"
+  ],
+  "300-kitchen-default-checks.test.js": [
+    "furniture"
+  ],
+  "301-climate-hint-starter.test.js": [
+    "hvac",
+    "catalog"
+  ],
+  "302-select-title.test.js": [
+    "uikit"
+  ],
+  "310-new-project-empty.test.js": [
+    "shell",
+    "samples",
+    "model"
+  ],
+  "311-opening-copy-rehost.test.js": [
+    "building",
+    "commands",
+    "drafting"
+  ],
+  "312-opening-placing-overlap.test.js": [
+    "building",
+    "commands",
+    "checks"
+  ],
+  "313-layer-undo-with-element.test.js": [
+    "model",
+    "building"
+  ],
+  "314-input-point-clean-level-delete.test.js": [
+    "commands",
+    "building"
+  ],
+  "315-grip-drag-browser.test.js": [
+    "shell",
+    "commands",
+    "view2d"
+  ],
+  "316-dock-passthrough-browser.test.js": [
+    "shell",
+    "view2d"
+  ],
+  "317-axes-rotated-browser.test.js": [
+    "view2d"
+  ],
+  "380-relay-model.test.js": [
+    "network"
+  ],
+  "381-net-ports-poe.test.js": [
+    "network"
+  ],
+  "382-net-levels.test.js": [
+    "network"
+  ],
+  "350-rot-corner-widget-browser.test.js": [
+    "shell",
+    "view2d"
+  ],
+  "351-layout-grid-browser.test.js": [
+    "shell"
+  ],
+  "360-flow-pipes.test.js": [
+    "plumbing",
+    "routing"
+  ],
+  "361-flow-wires.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "362-ar-notes-plan.test.js": [
+    "views"
+  ],
+  "363-ar-crosshair-notes-browser.test.js": [
+    "views",
+    "view3d"
+  ],
+  "364-flow-fx-browser.test.js": [
+    "view3d",
+    "routing"
+  ],
+  "365-ar-flow-browser.test.js": [
+    "views",
+    "view3d"
+  ],
+  "420-pendants.test.js": [
+    "electrical",
+    "furniture",
+    "commands"
+  ],
+  "421-pendants-browser.test.js": [
+    "electrical",
+    "view3d"
+  ],
+  "460-manifold-template-offset.test.js": [
+    "plumbing"
+  ],
+  "461-opening-group-move.test.js": [
+    "building",
+    "commands"
+  ],
+  "462-wifi-suggest-room.test.js": [
+    "network"
+  ],
+  "463-furniture-sheets.test.js": [
+    "furniture"
+  ],
+  "464-lwall-keys.test.js": [
+    "electrical"
+  ],
+  "465-rad-thru-labels.test.js": [
+    "heating"
+  ],
+  "466-ifc-chunked-solids.test.js": [
+    "io"
+  ],
+  "440-panels-html.test.js": [
+    "building",
+    "shell"
+  ],
+  "441-ui-no-overlap-browser.test.js": [
+    "shell"
+  ],
+  "442-popups-inside-window-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "443-text-contrast-browser.test.js": [
+    "shell"
+  ],
+  "444-touch-targets-browser.test.js": [
+    "shell"
+  ],
+  "445-window-fit-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "500-limits-sanity.test.js": [
+    "model",
+    "commands",
+    "io"
+  ],
+  "501-hang-recovery-browser.test.js": [
+    "model",
+    "view2d",
+    "io",
+    "uikit"
+  ],
+  "502-import-bad-shapes-browser.test.js": [
+    "io",
+    "view2d"
+  ],
+  "503-view-no-write-browser.test.js": [
+    "building",
+    "electrical",
+    "plumbing",
+    "views"
+  ],
+  "520-doc-sanitize.test.js": [
+    "model",
+    "io",
+    "catalog",
+    "uikit"
+  ],
+  "521-sec-poc-browser.test.js": [
+    "shell",
+    "model",
+    "io",
+    "catalog",
+    "views"
+  ],
+  "522-sec-poc-csp-browser.test.js": [
+    "shell",
+    "model",
+    "io"
+  ],
+  "523-sec-fuzz-house-browser.test.js": [
+    "shell",
+    "model",
+    "views",
+    "samples"
+  ],
+  "524-sec-fuzz-villa-browser.test.js": [
+    "shell",
+    "model",
+    "views",
+    "samples"
+  ],
+  "525-sec-fuzz-flat-browser.test.js": [
+    "shell",
+    "model",
+    "views",
+    "samples"
+  ],
+  "526-sec-storage-files.test.js": [
+    "agent",
+    "io",
+    "catalog"
+  ],
+  "527-sec-network-browser.test.js": [
+    "shell",
+    "io",
+    "view3d",
+    "views",
+    "agent"
+  ],
+  "480-ar-session-browser.test.js": [
+    "views"
+  ],
+  "481-ar-webgl-browser.test.js": [
+    "views",
+    "view3d"
+  ],
+  "482-ar-layout-browser.test.js": [
+    "views"
+  ],
+  "483-ar-notes-flow-nosource.test.js": [
+    "views",
+    "routing",
+    "electrical",
+    "plumbing"
+  ],
+  "484-ar-start-browser.test.js": [
+    "views"
+  ],
+  "485-flow-size-browser.test.js": [
+    "views",
+    "view3d"
+  ],
+  "486-ar-flow-visual-browser.test.js": [
+    "views",
+    "view3d",
+    "routing",
+    "plumbing",
+    "electrical"
+  ],
+  "540-wall-outlet.test.js": [
+    "plumbing",
+    "commands",
+    "catalog"
+  ],
+  "541-wall-outlet-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "560-sewer-std-fittings.test.js": [
+    "plumbing"
+  ],
+  "561-sewer-std-browser.test.js": [
+    "plumbing"
+  ],
+  "770-polokal.test.js": [
+    "catalog",
+    "plumbing"
+  ],
+  "771-polokal-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "772-polokal-riser.test.js": [
+    "catalog",
+    "plumbing"
+  ],
+  "773-polokal-riser-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "580-tece-w3-models.test.js": [
+    "catalog",
+    "plumbing"
+  ],
+  "581-tece-w3-collector-parts.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "582-tece-w3-drain-set.test.js": [
+    "building",
+    "catalog",
+    "plumbing"
+  ],
+  "583-tece-w3-collector-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "584-tece-w3-drain-browser.test.js": [
+    "building",
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "600-plumb-cats.test.js": [
+    "plumbing",
+    "spec",
+    "model"
+  ],
+  "601-plumb-cats-ui.test.js": [
+    "plumbing",
+    "shell"
+  ],
+  "620-appliances-base.test.js": [
+    "plumbing",
+    "catalog",
+    "electrical"
+  ],
+  "621-appliances-base-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "660-washer-side-connections.test.js": [
+    "plumbing",
+    "building"
+  ],
+  "661-washer-side-browser.test.js": [
+    "plumbing",
+    "view3d"
+  ],
+  "640-pipe-bend-auto.test.js": [
+    "plumbing",
+    "commands",
+    "catalog"
+  ],
+  "641-pipe-bend-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "680-pipe-inwall.test.js": [
+    "plumbing",
+    "building"
+  ],
+  "681-pipe-inwall-browser.test.js": [
+    "plumbing",
+    "building",
+    "view3d"
+  ],
+  "720-wall-valve-hoses.test.js": [
+    "plumbing",
+    "building",
+    "view3d"
+  ],
+  "721-wall-valve-browser.test.js": [
+    "plumbing",
+    "building",
+    "view3d"
+  ],
+  "700-inst-inlet-elbow.test.js": [
+    "plumbing",
+    "commands",
+    "catalog"
+  ],
+  "701-inst-inlet-materials-checks.test.js": [
+    "plumbing",
+    "commands",
+    "catalog"
+  ],
+  "702-inst-inlet-browser.test.js": [
+    "plumbing",
+    "commands",
+    "view3d"
+  ],
+  "703-inst-inlet-demo.test.js": [
+    "plumbing",
+    "samples",
+    "catalog"
+  ],
+  "760-manifold-catalog-categories.test.js": [
+    "plumbing"
+  ],
+  "761-manifold-iso-model.test.js": [
+    "plumbing"
+  ],
+  "808-manifold-arm-models.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "809-manifold-arm-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "762-manifold-iso-sheet-browser.test.js": [
+    "plumbing",
+    "views"
+  ],
+  "763-manifold-ui-browser.test.js": [
+    "plumbing",
+    "uikit"
+  ],
+  "764-ios-memory-browser.test.js": [
+    "view3d",
+    "views",
+    "hvac"
+  ],
+  "780-evroplast-profiles.test.js": [
+    "finishes",
+    "building",
+    "uikit"
+  ],
+  "781-evroplast-profiles-browser.test.js": [
+    "finishes",
+    "building",
+    "uikit",
+    "shell"
+  ],
+  "782-profile-wall-contact.test.js": [
+    "finishes",
+    "commands",
+    "drafting"
+  ],
+  "790-viega-trap-model.test.js": [
+    "plumbing",
+    "building"
+  ],
+  "791-viega-trap-browser.test.js": [
+    "plumbing",
+    "view3d"
+  ],
+  "400-cafe-lib.test.js": [
+    "catalog"
+  ],
+  "401-cafe-insert.test.js": [
+    "catalog",
+    "commands"
+  ],
+  "402-cafe-catalog-browser.test.js": [
+    "catalog",
+    "shell"
+  ],
+  "403-cafe-scene-browser.test.js": [
+    "catalog",
+    "view3d"
+  ],
+  "794-viega-niche-plug.test.js": [
+    "plumbing",
+    "building"
+  ],
+  "795-tece-catalog-loaded.test.js": [
+    "plumbing"
+  ],
+  "792-vent-riser-link.test.js": [
+    "hvac",
+    "building"
+  ],
+  "793-vent-riser-link-browser.test.js": [
+    "hvac",
+    "building",
+    "view3d"
+  ],
+  "798-riser-slab-hole.test.js": [
+    "building",
+    "plumbing",
+    "hvac"
+  ],
+  "799-riser-slab-hole-browser.test.js": [
+    "building",
+    "plumbing",
+    "hvac",
+    "view3d"
+  ],
+  "802-conduit-clips.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "803-conduit-clips-browser.test.js": [
+    "electrical",
+    "view3d"
+  ],
+  "804-inst-drain-angle.test.js": [
+    "plumbing",
+    "commands",
+    "catalog"
+  ],
+  "806-sewer-models-default.test.js": [
+    "plumbing"
+  ],
+  "807-plumb-families.test.js": [
+    "plumbing",
+    "shell"
+  ],
+  "810-library-models-variants.test.js": [
+    "plumbing",
+    "catalog",
+    "furniture"
+  ],
+  "811-library-models-variants-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "furniture",
+    "view3d"
+  ],
+  "812-siphon-models.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "813-siphon-models-browser.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "814-stage-menu-rename-browser.test.js": [
+    "drafting",
+    "shell"
+  ],
+  "860-album-design.test.js": [
+    "views",
+    "spec"
+  ],
+  "861-album-browser.test.js": [
+    "views",
+    "spec"
+  ],
+  "850-spec-prices.test.js": [
+    "spec",
+    "io"
+  ],
+  "851-spec-prices-browser.test.js": [
+    "spec",
+    "io"
+  ],
+  "852-spec-thumbs.test.js": [
+    "spec",
+    "catalog"
+  ],
+  "853-spec-thumbs-browser.test.js": [
+    "spec",
+    "views"
+  ],
+  "870-owner-models-replace-generated.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "871-owner-models-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "822-mi1-models.test.js": [
+    "hvac",
+    "catalog"
+  ],
+  "823-mi1-models-browser.test.js": [
+    "hvac",
+    "catalog",
+    "view3d"
+  ],
+  "830-knauf-frame-models.test.js": [
+    "building",
+    "catalog"
+  ],
+  "831-knauf-frame-browser.test.js": [
+    "building",
+    "catalog"
+  ],
+  "832-collector-models.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "833-collector-models-browser.test.js": [
+    "catalog",
+    "plumbing",
+    "view3d"
+  ],
+  "820-furniture-blum-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "821-furniture-blum-models.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "834-ppr-crossover-45.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "835-ppr-crossover-45-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "836-pipe-holders.test.js": [
+    "plumbing"
+  ],
+  "837-pipe-holders-browser.test.js": [
+    "plumbing",
+    "view3d"
+  ],
+  "840-mj1-models.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "841-mj1-models-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "880-mn1-collectors-bushings.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "881-mn1-collectors-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "892-leak-sensors.test.js": [
+    "plumbing"
+  ],
+  "893-leak-sensors-browser.test.js": [
+    "plumbing",
+    "view3d"
+  ],
+  "890-mo1-orientation-catalog.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "891-mo1-node-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "900-furniture-hinge-kinematics.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "901-furniture-hinge-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "951-ue1-lists-dock-pill-browser.test.js": [
+    "shell"
+  ],
+  "950-ue1-glass-reveal-drum-browser.test.js": [
+    "shell"
+  ],
+  "920-uc1-side-burger-compact-browser.test.js": [
+    "shell"
+  ],
+  "910-dock-scroll-model-browser.test.js": [
+    "shell"
+  ],
+  "911-dock-phone-reach-browser.test.js": [
+    "shell"
+  ],
+  "912-left-panel-inside-browser.test.js": [
+    "shell"
+  ],
+  "913-phone-section-row-scroll-browser.test.js": [
+    "shell"
+  ],
+  "930-text-dim-styles.test.js": [
+    "drafting",
+    "kernel"
+  ],
+  "931-text-dim-export.test.js": [
+    "drafting",
+    "io"
+  ],
+  "932-text-dim-styles-browser.test.js": [
+    "drafting",
+    "shell"
+  ],
+  "940-props-grid-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "960-ek1-din-models.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "961-ek1-din-models-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "962-ek1-net-router-model.test.js": [
+    "network",
+    "catalog"
+  ],
+  "963-ek1-net-router-browser.test.js": [
+    "network",
+    "catalog",
+    "view3d"
+  ],
+  "964-ek2-rcd-model.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "965-ek2-rcd-meter-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "966-ek2-meter6.test.js": [
+    "electrical",
+    "catalog",
+    "routing"
+  ],
+  "970-blum-blumotion-models.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "971-blum-blumotion-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "972-closet-rod-model.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "973-closet-rod-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "974-hinge-shelf-clash.test.js": [
+    "furniture",
+    "checks"
+  ],
+  "975-hinge-shelf-browser.test.js": [
+    "furniture",
+    "view3d"
+  ],
+  "980-ew1-wire-terminals.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "981-ew1-lugs.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "982-ew1-lugs-browser.test.js": [
+    "electrical",
+    "view3d"
+  ],
+  "983-ew2-fork-lug.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "984-ew2-fork-browser.test.js": [
+    "electrical",
+    "view3d"
+  ],
+  "990-track-models.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "991-track-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "1016-pipe-self-crossing.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "1017-pipe-self-crossing-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "1010-gofra-fit.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "1011-gofra-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "1004-conv-model.test.js": [
+    "heating",
+    "catalog"
+  ],
+  "1005-conv-model-browser.test.js": [
+    "heating",
+    "catalog",
+    "view3d"
+  ],
+  "996-flow-glow-geometry.test.js": [
+    "view3d",
+    "routing",
+    "plumbing",
+    "electrical"
+  ],
+  "997-flow-highlight-switch-browser.test.js": [
+    "view3d",
+    "shell"
+  ],
+  "998-flow-switch-command.test.js": [
+    "view3d",
+    "commands",
+    "shell"
+  ],
+  "999-flow-glow-smooth-browser.test.js": [
+    "view3d",
+    "routing",
+    "views"
+  ],
+  "1024-tv-swivel-models.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1025-tv-brackets-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "1030-dim-snap.test.js": [
+    "drafting",
+    "view2d"
+  ],
+  "1031-wire-height.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "1032-wire-height-browser.test.js": [
+    "electrical",
+    "view3d"
+  ],
+  "1085-match-props.test.js": [
+    "shell",
+    "drafting",
+    "electrical",
+    "building"
+  ],
+  "1086-match-props-browser.test.js": [
+    "shell",
+    "view2d"
+  ],
+  "1041-height-audit.test.js": [
+    "electrical",
+    "building",
+    "plumbing",
+    "hvac"
+  ],
+  "1075-height-limit-kinds.test.js": [
+    "building",
+    "hvac",
+    "heating",
+    "furniture",
+    "finishes",
+    "plumbing"
+  ],
+  "1042-junction-box-height.test.js": [
+    "electrical",
+    "building"
+  ],
+  "1076-height-limit-browser.test.js": [
+    "building",
+    "hvac",
+    "heating",
+    "furniture"
+  ],
+  "1043-junction-box-height-browser.test.js": [
+    "electrical",
+    "view3d"
+  ],
+  "1036-top-hide-kinds.test.js": [
+    "view3d",
+    "building"
+  ],
+  "1037-top-menu-layers-browser.test.js": [
+    "view3d",
+    "shell"
+  ],
+  "1018-pipe-bend-clips.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "1019-pipe-bend-clips-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
+  ],
+  "1050-wall-height-slab.test.js": [
+    "building",
+    "finishes",
+    "electrical"
+  ],
+  "1051-top-hide-beams.test.js": [
+    "view3d",
+    "building"
+  ],
+  "1052-wall-slab-beams-browser.test.js": [
+    "building",
+    "view3d"
+  ],
+  "1063-track-size-from-model.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "1064-hinge-plate-by-type.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1065-track-hinge-browser.test.js": [
+    "electrical",
+    "furniture",
+    "catalog",
+    "view3d"
+  ],
+  "1056-wire-height-shown.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "1057-level-risers.test.js": [
+    "electrical",
+    "routing",
+    "building"
+  ],
+  "1058-modl-widths.test.js": [
+    "electrical"
+  ],
+  "1059-fe2-browser.test.js": [
+    "electrical"
+  ],
+  "1069-dialog-grid-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "1070-section-tools-drum-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "1071-menu-phone-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "1072-list-buttons-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "1073-gost-font.test.js": [
+    "shell",
+    "drafting"
+  ],
+  "1074-gost-cap-height-browser.test.js": [
+    "shell",
+    "drafting"
+  ],
+  "1080-model-packs.test.js": [
+    "catalog"
+  ],
+  "1081-model-packs-browser.test.js": [
+    "catalog",
+    "view3d"
+  ],
+  "1090-light-snaps.test.js": [
+    "electrical",
+    "view2d"
+  ],
+  "1091-light-snaps-browser.test.js": [
+    "electrical",
+    "view2d"
+  ],
+  "1094-atlas-data.test.js": [
+    "shell"
+  ],
+  "1095-atlas-browser.test.js": [
+    "shell"
+  ],
+  "1096-ved-model.test.js": [
+    "spec",
+    "building",
+    "electrical",
+    "plumbing"
+  ],
+  "1097-ved-sheet.test.js": [
+    "views",
+    "spec"
+  ],
+  "1098-ved-window-browser.test.js": [
+    "views",
+    "spec",
+    "shell"
+  ],
+  "1104-calc-overlays.test.js": [
+    "model",
+    "views",
+    "view2d",
+    "electrical",
+    "io"
+  ],
+  "1105-calc-overlays-browser.test.js": [
+    "model",
+    "views",
+    "view2d",
+    "electrical",
+    "io"
+  ],
+  "1106-calc-overlays-ui.test.js": [
+    "model",
+    "views",
+    "shell"
+  ],
+  "1099-ved-symbols.test.js": [
+    "views",
+    "spec",
+    "view2d"
+  ],
+  "1103-ved-led.test.js": [
+    "electrical",
+    "spec"
+  ],
+  "1101-wire-colors.test.js": [
+    "electrical",
+    "views",
+    "spec"
+  ],
+  "1100-ved-to-sheet.test.js": [
+    "views",
+    "spec"
+  ],
+  "1102-ved-legend-colors-browser.test.js": [
+    "views",
+    "spec",
+    "electrical",
+    "shell"
+  ]
+}

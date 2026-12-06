@@ -1,0 +1,67 @@
+{
+  "id": "neptun-base-sens",
+  "section": "plumbing",
+  "type": "mfarm",
+  "brand": "Neptun",
+  "series": "Neptun Base",
+  "art": "уточнить",
+  "name": "Датчик протечки воды Neptun (проводной, лежит на полу)",
+  "default": true,
+  "source": "owner's archive: Neptun_Base_с_датчиком, mm, Z up (tools/gen-mfarm.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    22.5,
+    176,
+    0
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Neptun Base: датчик протечки"
+    },
+    "mat1": {
+      "tag": "Neptun Base: датчик протечки"
+    },
+    "mat2": {
+      "tag": "Neptun Base: датчик протечки"
+    },
+    "mat3": {
+      "tag": "Neptun Base: датчик протечки"
+    },
+    "mat4": {
+      "tag": "Neptun Base: датчик протечки"
+    },
+    "mat5": {
+      "tag": "Neptun Base: датчик протечки"
+    }
+  },
+  "parts": [
+    {
+      "id": "mod",
+      "drop": true,
+      "select": {
+        "box": [
+          [
+            -1,
+            116,
+            -1,
+            125,
+            -1,
+            45
+          ]
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "kind": "leaksens",
+    "w": 45,
+    "d": 52,
+    "h": 14
+  },
+  "ports": []
+}

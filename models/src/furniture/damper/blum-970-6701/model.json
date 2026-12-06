@@ -1,0 +1,41 @@
+{
+  "id": "blum-970-6701",
+  "section": "furniture",
+  "type": "damper",
+  "brand": "Blum",
+  "series": "BLUMOTION для дверей",
+  "art": "970.6701",
+  "name": "Держатель BLUMOTION 970. двойной крестообразный 9.5/32 (цинк)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum 970.6701 BLUMOTION 970. двойной крестообразный 9.",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      13.8,
+      54,
+      46.2
+    ],
+    "kind": "holder",
+    "form": "holder",
+    "src": "https://publications.blum.com/2024/catalogue/ru/188/ (держатели BLUMOTION 970.: 970.5701 крестообразный 9.5/32 цинк, 970.6701 двойной 9.5/32 цинк; BLUMOTION 970A1002 врезной со стороны петли, 970.1002 — со стороны ручки)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "plate",
+    "backX": 0,
+    "tipY": -38,
+    "mount": "X = backX — задняя плоскость на внутренней грани боковины (боковина при X ≥ backX), толкатель демпфера смотрит в −Y (на дверь)"
+  },
+  "ports": [],
+  "note": "держатель под два BLUMOTION 970.1002 (стр. 188–189), «для распашных дверей»; в 3D не ставится"
+}

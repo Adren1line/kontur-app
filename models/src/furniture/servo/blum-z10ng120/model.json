@@ -1,0 +1,38 @@
+{
+  "id": "blum-z10ng120",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10NG120",
+  "name": "Держатель блока питания SERVO-DRIVE Z10NG120 (к стене)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>": {
+      "tag": "Blum Z10NG120 блока питания SERVO-DRIVE Z10NG120 (к ст",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      211,
+      78.5,
+      37.2
+    ],
+    "kind": "servo-psu-holder",
+    "place": "psuHolder",
+    "src": "https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "mount": "держатель блока питания к стене (WGR): монтаж на заднюю стенку / боковину корпуса"
+  },
+  "ports": [],
+  "note": "каталог (стр. 464, 468): держатель блока питания «к стене», WGR (Z10NG000 — «к полу», модели нет)"
+}

@@ -38,6 +38,7 @@ import {
   cwXF
 } from './casework.js';
 import { dimS, fdScale, niceK, openFurnDraw, svgL, svgR, svgT } from './furniture-drawings.js';
+import { HW_DMP, HW_DOPEN, HW_TIP } from './hw-models.js';
 import { mini3D } from './mini3d.js';
 import { partsEditor, partsFromCut } from './parts-editor.js';
 
@@ -153,6 +154,21 @@ const cwSel = (lab, k, v, o, num) =>
 const cwCol = (lab, k, v) => `<label class="fl">${lab}<input type="color" data-cw="${k}" value="${v}"></label>`;
 const cwChk = (lab, k, v) =>
   `<label class="ck"><input type="checkbox" data-cw="${k}" data-t="b" ${v ? 'checked' : ''}>${lab}</label>`;
+/** The group «Открывание Blum»: TIP-ON of the doors (only with the handle «без ручек», cfg.tip), the drawer opening (cfg.dopen) and the hint of SERVO-DRIVE. */
+const cwBlumGrp = c =>
+  c.open === 'none'
+    ? ''
+    : cwGrp(
+        'Открывание Blum (TIP-ON, SERVO-DRIVE)',
+        (c.open === 'hinge' && c.handle === 'push'
+          ? cwSel('Толкатель TIP-ON', 'tip', c.tip || '', Object.entries(HW_TIP))
+          : '') +
+          cwSel('Открывание ящика', 'dopen', c.dopen || '', Object.entries(HW_DOPEN)) +
+          (c.dopen === 'servo'
+            ? '<div class="hint">SERVO-DRIVE: блок питания 72 Вт, 230 В, ставится в шкаф. Нужна розетка или электровывод 230 В в шкафу (вкладка «Электрика», раздел «Розетки»): она попадёт в группу щита, а проверка «Нет розетки» следит за ней.</div>'
+            : ''),
+        false
+      );
 const cwGrp = (t, body, open = true) =>
   `<details class="bld-det" ${open ? 'open' : ''}><summary class="sech">${t}</summary><div class="bld-grid bld-gtop">${body}</div></details>`;
 function cwSet(o, path, v) {
@@ -254,6 +270,8 @@ function renderCasework() {
         ['none', 'без дверей'],
         ['fixed', 'глухие панели (короб)']
       ])}${c.open === 'hinge' ? cwSel('Петли', 'hingeAng', c.hingeAng, Object.entries(CW_HINGE), true) : ''}${
+        c.open === 'hinge' ? cwSel('Доводчик двери', 'dmp', c.dmp || '', Object.entries(HW_DMP)) : ''
+      }${
         c.open === 'slide'
           ? cwSel(
               'Система купе',
@@ -311,7 +329,12 @@ function renderCasework() {
           )
         : ''
     }
-    ${cwGrp('Ящики', `${cwSel('Система Blum', 'drawer', c.drawer, Object.entries(BLUM_DR))}${cwNum('Высота наружного ящика', 'drH', c.drH)}`, false)}`;
+    ${cwGrp(
+      'Ящики',
+      `${cwSel('Система Blum', 'drawer', c.drawer, Object.entries(BLUM_DR))}${cwNum('Высота наружного ящика', 'drH', c.drH)}`,
+      false
+    )}
+    ${cwBlumGrp(c)}`;
   cwBind($('#cwLeft'), c, k => {
     if (k === 'build' && c.build === 'built') c.back = 'none';
   });

@@ -1,0 +1,52 @@
+{
+  "id": "blum-z10a3000-04",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10A3000.04",
+  "name": "Привод SERVO-DRIVE Z10A3000.04",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "DeepGrey": {
+      "tag": "Blum Z10A3000.04 SERVO-DRIVE Z10A3000.04",
+      "col": "#d4d7da"
+    },
+    "4-ks-hellgrau": {
+      "tag": "Blum Z10A3000.04 SERVO-DRIVE Z10A3000.04",
+      "col": "#d4d7da"
+    },
+    "NickelPlated": {
+      "tag": "Blum Z10A3000.04 SERVO-DRIVE Z10A3000.04",
+      "col": "#d4d7da"
+    },
+    "8-holz": {
+      "tag": "Blum Z10A3000.04 SERVO-DRIVE Z10A3000.04",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      213.7,
+      38,
+      52.2
+    ],
+    "kind": "servo-drive",
+    "place": "drive",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "wall",
+    "wallY": 14,
+    "mount": "Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх"
+  },
+  "ports": [],
+  "note": "каталог (стр. 468): привод, пластмасса TGR, с предустановленным удлинителем рычага"
+}

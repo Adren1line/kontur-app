@@ -1,0 +1,85 @@
+{
+  "id": "blum-t60l7140",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON BLUMOTION",
+  "art": "T60L7140",
+  "name": "Набор TIP-ON BLUMOTION T60L7140",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum T60L7140 TIP-ON BLUMOTION T60L7140",
+      "col": "#d4d7da"
+    },
+    "<auto>2": {
+      "tag": "Blum T60L7140 TIP-ON BLUMOTION T60L7140",
+      "col": "#d4d7da"
+    },
+    "<auto>5": {
+      "tag": "Blum T60L7140 TIP-ON BLUMOTION T60L7140",
+      "col": "#d4d7da"
+    },
+    "<auto>6": {
+      "tag": "Blum T60L7140 TIP-ON BLUMOTION T60L7140",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      18.4,
+      168.9,
+      123.4
+    ],
+    "kind": "tipon-set",
+    "form": "set",
+    "place": "set",
+    "src": "https://publications.blum.com/2024/catalogue/ru/504/ (TIP-ON BLUMOTION для MOVENTO: наборы T60L7140 / 7540 / 7570, синхронизация T60.000D / T60.300D)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "plate",
+    "nl": [
+      270,
+      320
+    ],
+    "load": [
+      10,
+      20
+    ],
+    "runnerUnit": "S1",
+    "catalogue": "каталог 2024–2025, стр. 504: NL 270–320 мм, нагрузка 10–20 кг, блок S1",
+    "mount": "выгружен повёрнутым вокруг Y на ≈ 30° — поворот снят при импорте (meta.bake): X = 0 — плоскость боковины, интерьер в −X, Y = 0 — передний торец блока, Z = 0 — низ",
+    "bake": {
+      "R": [
+        [
+          -0.23476,
+          0.42104,
+          -0.87614
+        ],
+        [
+          -0.10897,
+          -0.90704,
+          -0.40669
+        ],
+        [
+          -0.96593,
+          0,
+          0.25882
+        ]
+      ],
+      "shift": [
+        1.373,
+        173.922,
+        -5.869
+      ]
+    }
+  },
+  "ports": []
+}

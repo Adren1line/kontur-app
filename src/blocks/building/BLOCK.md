@@ -304,7 +304,7 @@
 |---|---|---|---|
 | geometry | 0 | 39 / 278 | ок |
 | kernel | 0 | 24 / 60 | ок |
-| model | 1 | 39 / 190 | ок |
+| model | 1 | 39 / 191 | ок |
 | catalog | 2 | 5 / 5 | мимо depends |
 | checks | 2 | 2 / 2 | ок |
 | commands | 2 | 14 / 22 | ок |
@@ -355,7 +355,7 @@
 | `src/blocks/building/openings/glass-3d.js` | 581 | The 3D model of glass constructions (shower screens, glass partitions): glass with a polished edge, hinges (wall–glass, glass–glass at any angle, butt hinges o… |
 | `src/blocks/building/openings/glass-hw.js` | 676 | Glass for bathrooms (shower screens and doors) and interior glass partitions: the catalogue (glass, systems, profiles, hinges, clamps, bars, seals, thresholds,… |
 | `src/blocks/building/openings/glass-view.js` | 156 | «Чертёж стекла» — the order drawing of a glass construction: the plan of the run, every panel with its size, the holes and cut-outs with their distances from t… |
-| `src/blocks/building/openings/glass.js` | 491 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
+| `src/blocks/building/openings/glass.js` | 493 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
 | `src/blocks/building/openings/opening-panels.js` | 551 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
 | `src/blocks/building/openings/opening-place.js` | 124 | Placing a door, a window or an opening on a wall: the wall under a point, a free place beside the neighbours, and the re-hosting of an opening that is moved or… |
 | `src/blocks/building/openings/opening-xt.js` | 202 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
@@ -396,7 +396,7 @@
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 50 модулей, 24567 строк.
+Итого: 50 модулей, 24569 строк.
 <!-- auto:end -->
 
 ## Инварианты

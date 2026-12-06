@@ -1,0 +1,40 @@
+{
+  "id": "blum-993-0531",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "993.0531",
+  "name": "Буфер-упор Blum 993.0531",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 993.0531 Blum 993.0531",
+      "col": "#d4d7da"
+    },
+    "Material-2": {
+      "tag": "Blum 993.0531 Blum 993.0531",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      7.3,
+      12.6,
+      7.2
+    ],
+    "kind": "servo-bumper",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "каталог (стр. 468 / 470): упоры 993.0530 (Ø 5,0) и 993.0830.01 (Ø 8,0); 993.0531 в выписке не найден; по форме — упор с головкой Ø 7,25 мм; назначение уточнить"
+}

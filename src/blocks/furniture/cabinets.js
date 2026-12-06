@@ -18,7 +18,32 @@ import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { openFurnDraw } from './furniture-drawings.js';
-import { hwHingeBlocks, hwHingePick, hwHingeZs, hwPutHinges, hwReady, hwRodPut } from './hw-models.js';
+import {
+  HW_DMP,
+  HW_DOPEN,
+  HW_TIP,
+  hwDoorDamperRows,
+  hwDrawerExtra,
+  hwDrawerLabel,
+  hwDrawerOpen,
+  hwDrawerOpenRows,
+  hwHingeBlocks,
+  hwHingePick,
+  hwHingeZs,
+  hwLegsPut,
+  hwPutDamper,
+  hwPutHinges,
+  hwPutServoBase,
+  hwPutServoDrive,
+  hwPutTipBm,
+  hwPutTipOn,
+  hwReady,
+  hwRodPut,
+  hwServoWatts,
+  hwTipBmPick,
+  hwTipOnAdapterRow,
+  hwTipOnOn
+} from './hw-models.js';
 import { partsMesh } from './parts-editor.js';
 import { openSheetEditor, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
 
@@ -236,6 +261,56 @@ function cabHingeX(c, R, f) {
   if (f.hinge === 'L') return f.x0 < 5 ? t : f.x0 - 1.5 + t / 2;
   return f.x1 > c.w - 5 ? c.w - t : f.x1 + 1.5 - t / 2;
 }
+/**
+ * The door damper (cfg.dmp) and the TIP-ON pusher (handle «push») of a door of a corpus, from the Blum models: the damper on the hinge panel, the
+ * pusher on the opposite panel, the catch plate on the back of the door (everything is in the one mesh of the corpus).
+ */
+function cabDoorExtras(c, mb, R, f, hp) {
+  const xi = cabHingeX(c, R, f),
+    L = f.z1 - f.z0;
+  const zs = hwHingeZs(L, hingesFor(L, f.x1 - f.x0), hwHingeBlocks(R.parts, null, f.hinge, xi, c.d, f.z0));
+  if (c.dmp)
+    hwPutDamper(mb, c.dmp, hp, f.hinge, xi, c.d, f.z0, zs, hwHingeBlocks(R.parts, null, f.hinge, xi, c.d, f.z0));
+  if (hwTipOnOn(c)) {
+    const ts = f.hinge === 'L' ? 'R' : 'L',
+      txi = cabHingeX(c, R, { ...f, hinge: ts });
+    for (const zz of hwHingeZs(L, L > 1800 ? 2 : 1, hwHingeBlocks(R.parts, null, ts, txi, c.d, f.z0)))
+      hwPutTipOn(mb, mb, ts, txi, c.d, f.z0 + zz);
+  }
+}
+/**
+ * TIP-ON BLUMOTION (a set on both panels of the section) or SERVO-DRIVE (the drive on the back wall, the profile and the power supply once per
+ * section) of a drawer of a corpus (cfg.dopen, by default by the handle).
+ */
+function cabDrawerExtras(c, mb, R, f, servoDone) {
+  const o = hwDrawerExtra(c),
+    s = f.sec | 0,
+    x0 = R.t + s * (R.sw + R.t),
+    x1 = x0 + R.sw;
+  if (o === 'tipbm') {
+    const rec = hwTipBmPick(f.NL);
+    if (rec) for (const sd of ['L', 'R']) hwPutTipBm(mb, rec, sd, sd === 'L' ? x0 : x1, 12, f.z0 + 30);
+  }
+  if (o === 'servo') {
+    const xc = (x0 + x1) / 2;
+    hwPutServoDrive(mb, xc, 12, f.z0 + 50);
+    if (!servoDone.has(s)) {
+      servoDone.add(s);
+      const ds = R.fronts.filter(q => q.kind === 'drawer' && q.sec === f.sec);
+      const zLo = Math.min(...ds.map(q => q.z0)) + 30,
+        zHi = Math.max(...ds.map(q => q.z1));
+      hwPutServoBase(
+        mb,
+        xc,
+        12,
+        zLo,
+        Math.min(1170, zHi - zLo),
+        Math.max(zLo, zHi - 330),
+        Math.min(200, Math.max(0, (x1 - x0) / 2 - 90))
+      );
+    }
+  }
+}
 export function cabHardware(c, R) {
   if (c.own) return sheetHardware(c, R);
   const out = [];
@@ -251,12 +326,23 @@ export function cabHardware(c, R) {
       ? 'Петля Blum CLIP top 110° без пружины (под TIP-ON) + ответная планка'
       : 'Петля Blum CLIP top BLUMOTION 110° + ответная планка';
   add_(hname, hc);
-  if (c.handle === 'push') add_('Толкатель Blum TIP-ON для дверей', doors.length);
+  for (const f of doors) for (const [n, q] of hwDoorDamperRows(c, hingesFor(f.z1 - f.z0, f.x1 - f.x0))) add_(n, q);
+  if (c.handle === 'push') {
+    add_('Толкатель Blum TIP-ON для дверей', doors.length);
+    if (hwTipOnOn(c)) for (const f of doors) add_(hwTipOnAdapterRow(f.z1 - f.z0 > 1500), 1);
+  }
   for (const f of drw)
     add_(
-      `${BLUM_DR[c.drawer] || 'Blum LEGRABOX'}, NL ${f.NL} мм, BLUMOTION${c.handle === 'push' ? ' / TIP-ON BLUMOTION' : ''} — комплект`,
+      `${BLUM_DR[c.drawer] || 'Blum LEGRABOX'}, NL ${f.NL} мм, ${
+        c.dopen ? hwDrawerLabel(c) : 'BLUMOTION' + (c.handle === 'push' ? ' / TIP-ON BLUMOTION' : '')
+      } — комплект`,
       1
     );
+  for (const [n, q] of hwDrawerOpenRows(
+    c,
+    drw.map(f => ({ NL: f.NL, sec: f.sec }))
+  ))
+    add_(n, q);
   const nsh = R.parts.filter(p => /^Полка/.test(p.name)).reduce((a, p) => a + p.qty, 0);
   add_('Полкодержатель Häfele (4 шт на полку)', nsh * 4);
   for (const r of rods) add_(`Штанга Häfele овальная 30×15, L=${Math.round(r.x1 - r.x0)} + 2 держателя`, 1);
@@ -272,18 +358,7 @@ function cabBuild(c, mb, R) {
     fcol = c.fcol;
   if (c.own) {
     partsMesh(mb, c.parts, c, (x0, y0, z0, x1, y1, z1, cc, op) => mb.box(x0, y0, z0, x1, y1, z1, cc, op));
-    if (c.legs) {
-      mb.tag('Опоры');
-      mb.smooth(true);
-      for (const [x, y] of [
-        [40, 40],
-        [c.w - 40, 40],
-        [40, c.d - 40],
-        [c.w - 40, c.d - 40]
-      ])
-        mb.cyl(x, y, -100, 0, 14, '#3d4248', 12);
-      mb.smooth(false);
-    }
+    if (c.legs) hwLegsPut(mb, [0, 0, c.w, c.d], -100, 0);
     return;
   }
   for (const p of R.parts) {
@@ -292,6 +367,7 @@ function cabBuild(c, mb, R) {
     const b = p.box;
     mb.box(b[0], b[1], b[2], b[3], b[4], b[5], p.mat === 'hdf' ? '#d8d0c2' : p.grp === 'Ящики' ? '#e7e2da' : col);
   }
+  const servoDone = new Set();
   for (const f of R.fronts) {
     if (f.kind === 'rod') {
       if (hwRodPut(mb, f.x0, f.x1, f.d / 2, f.z)) continue;
@@ -320,7 +396,9 @@ function cabBuild(c, mb, R) {
             hwHingeBlocks(R.parts, null, f.hinge, cabHingeX(c, R, f), c.d, f.z0)
           )
         );
+      cabDoorExtras(c, mb, R, f, hp);
     }
+    if (f.kind === 'drawer') cabDrawerExtras(c, mb, R, f, servoDone);
     if (c.handle === 'bar') {
       mb.tag('Ручки');
       const zc = f.kind === 'door' ? Math.min(f.z1 - 120, f.z0 + (f.z1 - f.z0) * 0.5) : f.z1 - 50;
@@ -343,18 +421,8 @@ function cabBuild(c, mb, R) {
       mb.box(f.x0, c.d - 30, f.z1 - 2, f.x1, c.d + 2, f.z1 + 30, '#3d4248');
     }
   }
-  if (c.legs) {
-    mb.tag('Опоры');
-    mb.smooth(true);
-    for (const [x, y] of [
-      [40, 40],
-      [c.w - 40, 40],
-      [40, c.d - 40],
-      [c.w - 40, c.d - 40]
-    ])
-      mb.cyl(x, y, 0, 100, 14, '#3d4248', 12);
-    mb.smooth(false);
-  }
+  // the legs are the model of the adjustable kitchen leg (hw-models.js, hwLegsPut): the sole on the floor, the plate under the bottom
+  if (c.legs) hwLegsPut(mb, [0, 0, c.w, c.d], 0, 100);
 }
 function cabPoly(e) {
   const c = e.cfg;
@@ -421,7 +489,10 @@ function cabPanelForm(e) {
         ['Двери', 'cfg.doors', 'b'],
         ['Цвет фасадов', 'cfg.fcol', 'c'],
         ['Открывание', 'cfg.handle', 's', Object.entries(CBH)],
-        ['Ящики', 'cfg.drawer', 's', Object.entries(BLUM_DR)]
+        ['Доводчик двери', 'cfg.dmp', 's', Object.entries(HW_DMP)],
+        ['Толкатель TIP-ON (при «без ручек»)', 'cfg.tip', 's', Object.entries(HW_TIP)],
+        ['Ящики', 'cfg.drawer', 's', Object.entries(BLUM_DR)],
+        ['Открывание ящика', 'cfg.dopen', 's', Object.entries(HW_DOPEN)]
       ]) +
         cabHardware(c, R)
           .map(([n, q, u]) => cR(esc(n), q + ' ' + u))
@@ -481,6 +552,10 @@ XT.cab = {
   prims: e => closedSegs(cabPoly(e)),
   dist: (e, p) => (inPoly(p, cabPoly(e)) ? -0.3 : null),
   inside: (e, p) => inPoly(p, cabPoly(e)),
+  elecLoad: e =>
+    !e.cfg.own && hwDrawerOpen(e.cfg) === 'servo' && cabParts(e.cfg).fronts.some(f => f.kind === 'drawer')
+      ? { W: hwServoWatts(), V: 230, name: 'SERVO-DRIVE (блок питания Blum)' }
+      : null,
   surf: e => [{ poly: cabPoly(e), top: cabZ(e) + (+e.cfg.h || 0) }],
   keys: e => [{ p: e.p, k: 'ins' }, ...cabPoly(e).map(p => ({ p, k: 'end' }))],
   sample: e => cabPoly(e),

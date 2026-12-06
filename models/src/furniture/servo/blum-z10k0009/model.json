@@ -1,0 +1,36 @@
+{
+  "id": "blum-z10k0009",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10K0009",
+  "name": "Держатель кабеля SERVO-DRIVE Z10K0009",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>": {
+      "tag": "Blum Z10K0009 кабеля SERVO-DRIVE Z10K0009",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      25.4,
+      24.2,
+      20
+    ],
+    "kind": "servo-cable-holder",
+    "src": "https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "каталог (стр. 464): держатель кабеля SERVO-DRIVE, WS"
+}

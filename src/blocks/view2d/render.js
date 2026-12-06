@@ -14,6 +14,7 @@ import {
   in2d,
   layerOf,
   modes,
+  ovDraw,
   ovState,
   overlayVis,
   scrDimmed,
@@ -257,15 +258,17 @@ function drawDoorPlan(o, col, ghost, opt) {
       bq = leafRot(l, free, l.dp, 90),
       b = Wp(bq[0], bq[1]),
       cp = Wp(l.hs, l.dp);
-    ctx.save();
-    ctx.setLineDash([4, 3]);
-    ctx.lineWidth = 0.9;
-    ctx.strokeStyle = col;
-    const a1 = ang(sub(a, cp)),
-      a2 = ang(sub(b, cp)),
-      ccw = cross(sub(a, cp), sub(b, cp)) > 0;
-    strokePrims([{ t: 'a', c: cp, r: dist(a, cp), a0: ccw ? a1 : a2, a1: ccw ? a2 : a1 }]);
-    ctx.restore();
+    ovDraw('swing', () => {
+      ctx.save();
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = col;
+      const a1 = ang(sub(a, cp)),
+        a2 = ang(sub(b, cp)),
+        ccw = cross(sub(a, cp), sub(b, cp)) > 0;
+      strokePrims([{ t: 'a', c: cp, r: dist(a, cp), a0: ccw ? a1 : a2, a1: ccw ? a2 : a1 }]);
+      ctx.restore();
+    });
     if (l.act && c.stop.type === 'floor' && !ghost) {
       const sp = stopPos(M, l);
       ctx.beginPath();
@@ -339,15 +342,17 @@ function drawWinPlan(o, col, ghost, opt) {
         a = Wp(fs, M.dIn),
         w_ = Math.abs(s.x1 - s.x0);
       const b = add(pv, mul(M.nI, w_));
-      ctx.save();
-      ctx.setLineDash([3, 3]);
-      ctx.lineWidth = 0.7;
-      seg(pv, b);
-      const a1 = ang(sub(a, pv)),
-        a2 = ang(sub(b, pv)),
-        ccw = cross(sub(a, pv), sub(b, pv)) > 0;
-      strokePrims([{ t: 'a', c: pv, r: w_, a0: ccw ? a1 : a2, a1: ccw ? a2 : a1 }]);
-      ctx.restore();
+      ovDraw('swing', () => {
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 0.7;
+        seg(pv, b);
+        const a1 = ang(sub(a, pv)),
+          a2 = ang(sub(b, pv)),
+          ccw = cross(sub(a, pv), sub(b, pv)) > 0;
+        strokePrims([{ t: 'a', c: pv, r: w_, a0: ccw ? a1 : a2, a1: ccw ? a2 : a1 }]);
+        ctx.restore();
+      });
     }
   }
 }
@@ -532,14 +537,16 @@ export function devTag(e, L, r, col) {
   const d = DEVK[e.kind];
   const t = d.f === 'vterm' ? e.sys : e.group != null ? String(e.group) : '';
   if (!t) return;
-  const p = w2s(L);
-  ctx.save();
-  ctx.fillStyle = col;
-  ctx.font = `600 ${clamp(r * view.k * 0.38, 9, 12)}px ${TFONT}`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(t, p.x, p.y);
-  ctx.restore();
+  ovDraw('cable', () => {
+    const p = w2s(L);
+    ctx.save();
+    ctx.fillStyle = col;
+    ctx.font = `600 ${clamp(r * view.k * 0.38, 9, 12)}px ${TFONT}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(t, p.x, p.y);
+    ctx.restore();
+  });
 }
 export function drawDev(e, color, o = {}) {
   const d = DEVK[e.kind];
@@ -845,26 +852,27 @@ export function drawWire(e, color, o = {}) {
         bi = i;
       }
     }
-    if (bl * view.k > 110) {
-      const a = e.pts[bi],
-        b = e.pts[bi + 1],
-        m = w2s(mid(a, b));
-      let an = -ang(sub(b, a));
-      if (an > Math.PI / 2) an -= Math.PI;
-      if (an < -Math.PI / 2) an += Math.PI;
-      const L = wireLen(e);
-      ctx.translate(m.x, m.y);
-      ctx.rotate(an);
-      ctx.font = `11px "IBM Plex Mono", monospace`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.fillStyle = col;
-      ctx.fillText(
-        `${wireTopo().jumpers.has(e.id) ? 'перемычка · ' : ''}гр.${e.group}${e.sw ? ' · кл.' + keyLabel(e.sw) : ''} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(L.total / 1000).toFixed(1)} м`,
-        0,
-        -3 - (e.lane || 0) * Math.max(25, 4.5 / view.k) * view.k
-      );
-    }
+    if (bl * view.k > 110)
+      ovDraw('cable', () => {
+        const a = e.pts[bi],
+          b = e.pts[bi + 1],
+          m = w2s(mid(a, b));
+        let an = -ang(sub(b, a));
+        if (an > Math.PI / 2) an -= Math.PI;
+        if (an < -Math.PI / 2) an += Math.PI;
+        const L = wireLen(e);
+        ctx.translate(m.x, m.y);
+        ctx.rotate(an);
+        ctx.font = `11px "IBM Plex Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillStyle = col;
+        ctx.fillText(
+          `${wireTopo().jumpers.has(e.id) ? 'перемычка · ' : ''}гр.${e.group}${e.sw ? ' · кл.' + keyLabel(e.sw) : ''} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(L.total / 1000).toFixed(1)} м`,
+          0,
+          -3 - (e.lane || 0) * Math.max(25, 4.5 / view.k) * view.k
+        );
+      });
   }
   ctx.restore();
 }
@@ -1107,26 +1115,28 @@ export function drawDuct(e, color, o = {}) {
     pathPoly([tipP, add(bk, mul(nn, ah * 0.5)), sub(bk, mul(nn, ah * 0.5))]);
     ctx.fillStyle = col;
     ctx.fill();
-    const cd = ductCalc(e),
-      v = cd ? cd.v : 0,
-      bad = cd ? cd.ratio > 1.1 : v > (S.vent.vmax || 4);
-    const sm = w2s(add(m, mul(P(-u.y, u.x), hw + 16 / view.k)));
-    let an = -ang(u);
-    if (an > Math.PI / 2) an -= Math.PI;
-    if (an < -Math.PI / 2) an += Math.PI;
-    ctx.translate(sm.x, sm.y);
-    ctx.rotate(an);
-    ctx.font = `11px "IBM Plex Mono", monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'bottom';
-    ctx.fillStyle = bad ? '#ef5f5f' : col;
-    ctx.fillText(
-      e.flex
-        ? `${secTxt(e)} гибк.`
-        : `${e.sys} · ${secTxt(e)} · ${fmt(Math.round(cd ? cd.flow : 0))} м³/ч · ${v.toFixed(1)} м/с`,
-      0,
-      0
-    );
+    ovDraw('duct', () => {
+      const cd = ductCalc(e),
+        v = cd ? cd.v : 0,
+        bad = cd ? cd.ratio > 1.1 : v > (S.vent.vmax || 4);
+      const sm = w2s(add(m, mul(P(-u.y, u.x), hw + 16 / view.k)));
+      let an = -ang(u);
+      if (an > Math.PI / 2) an -= Math.PI;
+      if (an < -Math.PI / 2) an += Math.PI;
+      ctx.translate(sm.x, sm.y);
+      ctx.rotate(an);
+      ctx.font = `11px "IBM Plex Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = bad ? '#ef5f5f' : col;
+      ctx.fillText(
+        e.flex
+          ? `${secTxt(e)} гибк.`
+          : `${e.sys} · ${secTxt(e)} · ${fmt(Math.round(cd ? cd.flow : 0))} м³/ч · ${v.toFixed(1)} м/с`,
+        0,
+        0
+      );
+    });
   }
   ctx.restore();
 }

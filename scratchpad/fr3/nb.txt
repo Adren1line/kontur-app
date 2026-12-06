@@ -1,0 +1,57 @@
+ALL OK
+
+ALL OK
+
+ALL OK
+
+ALL OK
+
+w37 ceil dips (3900,2150) z=2390 beam 2400 zs 2700,2682,2680,2674,2667,2658,2414,2405,2397,2392,2390 len 2420 vert 620
+w39 ceil dips (1550,2150) z=2390 beam 2400 zs 900,2682,2680,2674,2667,2658,2414,2405,2397,2392,2390,2700 len 5522 vert 2383
+beam {"x":-100,"y":2150} {"x":6100,"y":2150} 2700 300
+test wire dips 1 pts 800:2682 1991:2682 2000:2680 2008:2674 2013:2667 2015:2658 2015:2414 2017:2405 2022:2397 2030:2392 2039:2390 2261:2390 2270:2392 2278:2397 2283:2405 2285:2414 2285:2658 2287:2667 2292:2674 2300:2680 2309:2682 3500:2682 issues Под ригелем (низ +2400) трасса опускаетс
+ALL OK
+
+lights 29:{"dev":28,"key":"2"} 30:{"dev":28,"key":"1"} 31:{"dev":28,"key":"1"} 32:{"dev":28,"key":"1"} 33:{"dev":28,"key":"1"}
+before wires 13 route m 53.9
+after wires 14 route m 56.6
+panel→rj45/floor/low rj45→tv/floor/low panel→sw2/ceil/light sw2→lspot[кл1]/ceil/light lspot→lspot[кл1]/ceil/light lspot→lspot[кл1]/ceil/light lspot→lspot[кл1]/ceil/light sw2→lpend[кл2]/ceil/light panel→sock1/floor/power sock1→sock2/floor/power sock2→sock1/floor/power sock1→sock2/floor/power sock1→sock1/floor/power sock1→sock2/floor/power
+issues warn:Под ригелем (низ +2400) трасса опускается ниже пот | warn:Под ригелем (низ +2400) трасса опускается ниже пот
+swk field 28|2 Тип,Отметка потолка,Группа,Мощность, Вт,Выключатель (клавиша),Поворот, °
+undo wires 13
+ALL OK
+
+ALL OK
+
+ALL OK
+
+ALL OK
+
+ALL OK
+
+track surface max overhang mm 0.00
+track recessed max overhang mm 0.00
+atlas series Schneider AtlasDesign col белый fmat plastic x -113.5 113.5
+gal series Schneider ArtGallery col белый fmat glass x -113.5 113.5
+flush series Безрамочная (скрытого монтажа) col белый fmat plastic x -108.0 108.0
+spec:
+  Рамка 3-постовая горизонтальная 227 × 85 мм · Schneider ArtGallery · металл, сталь ×1
+  Розетка 2К+З · Schneider ArtGallery, сталь ×1
+  Розетка 2К+З с USB · Schneider ArtGallery, сталь ×1
+  Розетка 2×RJ45 · Schneider ArtGallery, сталь ×1
+  Подрозетник Ø68×45 для кирпича/блоков ×3
+panel ok true true как механизм #f6f6f4 data-x="blk.posts,data-x="blk.orient,data-x="blk.series,data-x="blk.col,data-x="blk.fmat,data-x="blk.fcol,data-x="blk.mods,data-x="blk.mods,data-x="blk.box
+key wires 89->90 k1 3000 | 90->91 k1 1000 | 91->92 k1 1500 | 92->93 k1 1500 | 89->94 k2 3500
+after reassign 89->90 k1 | 92->93 k1 | 89->94 k2 | 94->91 k2 | 90->92 k1
+other crossings [[65,67,110,50,-530,1140]]
+pipe crossings 103 over 102 dz=31 flex=false | 104 over 102 dz=27 flex=true
+fittings p2  p3 Обход пересечения изгибом трубы Ø16 (без фитинга)
+p2 3D top 341.0 (axis 300, other Ø25)
+cross issues info:Пересечение с трубой №102 (Ø25): переход четырьмя угольникам | info:Пересечение с трубой №102 (Ø25): обход изгибом над ней, Δ27 
+hops a [["pipe",10]] hops b [["wire",22]]
+wire zR -39.5 pipe z -51 scr 60 slab -60 gof 20
+ALL OK
+
+ALL OK
+
+all 12 tests passed

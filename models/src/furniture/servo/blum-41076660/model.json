@@ -1,0 +1,36 @@
+{
+  "id": "blum-41076660",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "уточнить",
+  "name": "Кронштейн SERVO-DRIVE (brackproco)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "Ral7037DustGrey": {
+      "tag": "Blum brackproco SERVO-DRIVE (brackproco)",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      25.5,
+      20.3,
+      85
+    ],
+    "kind": "servo-bracket",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "нет"
+  },
+  "ports": [],
+  "note": "файл «cad41076660_brackproco_1_cad_bau_$sall_$acadskp_$v1» из каталога САПР Blum (номер 41076660): артикул Blum в имени не указан; профильный кронштейн 25,5 × 20 × 85 мм; назначение по имени файла и форме, уточнить"
+}

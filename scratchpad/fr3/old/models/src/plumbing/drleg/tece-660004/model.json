@@ -1,0 +1,131 @@
+{
+  "id": "tece-660004",
+  "section": "plumbing",
+  "type": "drleg",
+  "brand": "TECE",
+  "series": "TECEdrainline",
+  "art": "660004",
+  "name": "Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)",
+  "default": false,
+  "source": "official TECE model (SketchUp), mm, Z up (tools/gen-tece-w3.js)",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    -17,
+    0,
+    0
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 660004: Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)"
+    },
+    "mat1": {
+      "tag": "TECE 660004: Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)"
+    },
+    "mat2": {
+      "tag": "TECE 660004: Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)"
+    },
+    "mat3": {
+      "tag": "TECE 660004: Комплект опор TECEdrainline, 4 шт, 137–184 мм (только сифон Max 650002)"
+    }
+  },
+  "parts": [
+    {
+      "id": "nut",
+      "select": {
+        "mat": "mat1",
+        "box": [
+          -30,
+          36,
+          -25,
+          25,
+          -1,
+          40
+        ]
+      }
+    },
+    {
+      "id": "rod",
+      "select": {
+        "mat": "mat2",
+        "box": [
+          -30,
+          36,
+          -25,
+          25,
+          -1,
+          113
+        ]
+      }
+    },
+    {
+      "id": "sole",
+      "select": {
+        "mat": "mat0",
+        "box": [
+          -30,
+          36,
+          -25,
+          25,
+          -1,
+          14
+        ]
+      }
+    },
+    {
+      "id": "clip",
+      "select": {
+        "box": [
+          -30,
+          36,
+          -25,
+          25,
+          111,
+          152
+        ]
+      }
+    },
+    {
+      "id": "drop",
+      "drop": true,
+      "select": {}
+    }
+  ],
+  "meta": {
+    "line": "dl",
+    "low": null,
+    "min": 137,
+    "max": 184,
+    "kit": 4,
+    "leg": {
+      "rod": [
+        17,
+        112
+      ],
+      "seat": 117.5,
+      "r": 4
+    }
+  },
+  "ports": [
+    {
+      "id": "seat",
+      "s": "",
+      "d": 8,
+      "p": [
+        -17,
+        0,
+        117.5
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "Посадка на корпус: ось стержня и контакт опоры с корпусом (подошва вперёд — +X)"
+    }
+  ]
+}

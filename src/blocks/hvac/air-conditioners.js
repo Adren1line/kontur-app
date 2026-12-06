@@ -3,7 +3,7 @@
  *
  * Air conditioners: split, ducted, cassette; routes, grilles, checks.
  */
-import { S, ensureLayer, view } from '../../core/document.js';
+import { S, ensureLayer, ovDraw, view } from '../../core/document.js';
 import { closedSegs } from '../../core/entity-geometry.js';
 import { C, D2R, TAU, ctx } from '../../core/env.js';
 import { P, add, dist, fmt, inPoly, mid, mul } from '../../core/geom.js';
@@ -814,14 +814,16 @@ XT.ac = {
       ctx.setLineDash([]);
     }
     if (!ghost && view.k > 0.05) {
-      const s = w2s(LP(e, 0, acDim(e)[1] + 120));
-      ctx.font = '10px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(
-        `${e.name || 'К'} ${String(acCap(e)).replace('.', ',')} кВт${e.out ? ` · трасса ${(acLen(e) / 1000).toFixed(1)} м` : ''}`,
-        s.x,
-        s.y
-      );
+      ovDraw('ufh', () => {
+        const s = w2s(LP(e, 0, acDim(e)[1] + 120));
+        ctx.font = '10px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          `${e.name || 'К'} ${String(acCap(e)).replace('.', ',')} кВт${e.out ? ` · трасса ${(acLen(e) / 1000).toFixed(1)} м` : ''}`,
+          s.x,
+          s.y
+        );
+      });
     }
     ctx.restore();
     climDrawPorts(e, ghost);

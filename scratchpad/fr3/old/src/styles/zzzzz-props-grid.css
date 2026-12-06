@@ -1,0 +1,367 @@
+/* ===== The grid of the properties panel (docs/UI-LAYOUT.md, «Сетка панели свойств»). One system for #props, #secWS and the rows that
+   the property forms build (uikit/forms.js: cR, cGrp, xRows):
+   - one left and one right edge for everything (the section padding), nothing sticks out;
+   - a row is a label column (2 parts) and a field column (3 parts), the same in every group and in every nested list;
+     in a panel narrower than 260 px the label stands over its field;
+   - one vertical step --pg-row (8 px) between the rows, --pg-block (12 px) between the groups and the button rows;
+   - the fields and the buttons are --h-ctl-s high, a field fills the column, a read-only value starts at the left edge of the column;
+   - a row of buttons is a grid of two equal columns, a lone button (and an odd last one) takes the whole width.
+   The file comes last: it only sets the rules once for all the panels that were set one by one before. ===== */
+html #app #side {
+  --pg-row: var(--sp-2);
+  --pg-block: var(--sp-3);
+  --pg-col: var(--sp-3);
+  --pg-h: var(--h-ctl-s);
+}
+/* a touch screen: the same grid, the fields and buttons as high as a finger (zzzz-fit.css, --tap) */
+html[data-touch='1'] #app #side {
+  --pg-h: var(--tap, 40px);
+}
+html #app #side #props {
+  container-type: inline-size;
+  min-width: 0;
+}
+html #app #side #props > * + * {
+  margin-top: var(--pg-block);
+}
+html #app #side #props > dl.props + dl.props,
+html #app #side #props > .props + .btnrow {
+  margin-top: var(--pg-block);
+}
+
+/* ---- the rows ---- */
+html #app #side .props {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--pg-row) var(--pg-col);
+  align-items: center;
+  margin: 0;
+  min-width: 0;
+}
+html #app #side details.cfg .props,
+html #app #side details.ps .props {
+  margin: var(--pg-row) 0 var(--pg-row);
+}
+html #app #side .props dt {
+  min-width: 0;
+  margin: 0;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+html #app #side .props dt:empty {
+  display: none;
+}
+html #app #side .props dd {
+  min-width: 0;
+  margin: 0;
+  min-height: var(--pg-h);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  text-align: left;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+/* a message or a button row without a label takes the whole line */
+html #app #side .props dt:empty + dd,
+html #app #side .props dd.hint,
+html #app #side .props dd.sl-info {
+  grid-column: 1 / -1;
+  text-align: left;
+  white-space: normal;
+}
+html #app #side .props > :not(dt):not(dd) {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+html #app #side .props .pgfull {
+  grid-column: 1 / -1;
+}
+html #app #side .props dd > select,
+html #app #side .props dd > input:not([type='checkbox']):not([type='radio']),
+html #app #side .props dd > .btnrow,
+html #app #side .props dd > .btn {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+html #app #side .props select,
+html #app #side .props input:not([type='checkbox']):not([type='radio']) {
+  width: 100%;
+  height: var(--pg-h);
+  min-height: var(--pg-h);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-m);
+}
+html #app #side .props input[type='color'] {
+  float: none;
+  padding: 2px;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+}
+html #app #side .props input[type='checkbox'] {
+  margin: 0;
+  flex: 0 0 auto;
+}
+html #app #side .props input.sfind {
+  margin: 0 0 var(--pg-row);
+}
+
+/* ---- group headings: the same rhythm everywhere ---- */
+html #app #side .props .hd,
+html #app #side #props > .hd {
+  grid-column: 1 / -1;
+  margin: var(--pg-row) 0 0;
+  padding-top: var(--pg-row);
+  border-top: 1px solid var(--line);
+}
+html #app #side details.cfg {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: var(--sp-1);
+}
+html #app #side .props > details.cfg + details.cfg {
+  margin-top: var(--pg-row);
+}
+html #app #side details.cfg > summary {
+  min-height: var(--pg-h);
+  padding: 0;
+  box-sizing: border-box;
+}
+html #app #side details.ps {
+  grid-column: 1 / -1;
+  padding: var(--sp-1) var(--sp-2);
+}
+html #app #side .props .hint,
+html #app #side #props > .hint,
+html #app #side .props > p {
+  margin: 0;
+}
+
+/* ---- rows of buttons: two equal columns; a lone or an odd last button takes the whole width ---- */
+html #app #side .btnrow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pg-row);
+  margin: 0;
+  min-width: 0;
+}
+html #app #side .btnrow > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+html #app #side .btnrow > .btn,
+html #app #side .props dd > .btn,
+html #app #side .sec > .btn,
+html #app #side #props > .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--pg-h);
+  height: auto;
+  margin: 0;
+  padding: var(--sp-1) var(--sp-2);
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+}
+html #app #side .btnrow > select,
+html #app #side .btnrow > input {
+  width: 100%;
+  min-width: 0;
+}
+html #app #side #secWS > * + * {
+  margin-top: 0;
+}
+
+/* ---- the lines of the section «Раздел» and the other loose labels: the same two columns ---- */
+html #app #side .fl {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--pg-row) var(--pg-col);
+  align-items: center;
+  color: var(--muted);
+}
+html #app #side .fl > select,
+html #app #side .fl > input:not([type='checkbox']):not([type='range']) {
+  width: 100%;
+  min-width: 0;
+  height: var(--pg-h);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-m);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+html #app #side .fl:has(> input[type='checkbox']) {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--pg-row);
+}
+html #app #side .hint {
+  margin: 0;
+}
+html #app #side .chips {
+  gap: var(--sp-1);
+}
+
+/* ---- finishing rows, zones, layered lists ---- */
+html #app #side .fin {
+  grid-template-columns: var(--sp-5) minmax(0, 1.2fr) minmax(0, 1fr) var(--h-ctl);
+  gap: var(--sp-2);
+  margin: 0;
+}
+html #app #side .fin select,
+html #app #side .fin input {
+  height: var(--pg-h);
+  box-sizing: border-box;
+  padding: 0 var(--sp-1);
+  border-radius: var(--r-m);
+}
+html #app #side .fin input[type='color'] {
+  box-sizing: border-box;
+  width: var(--h-ctl);
+  padding: 2px;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+}
+html #app #side .zone {
+  margin: 0;
+  padding: var(--sp-2);
+  border-radius: var(--r-m);
+}
+html #app #side .colrow {
+  gap: var(--sp-1);
+  min-width: 0;
+}
+html #app #side .colrow.muted {
+  color: var(--muted);
+}
+html #app #side .colrow select,
+html #app #side .colrow input:not([type='checkbox']) {
+  height: var(--pg-h);
+  box-sizing: border-box;
+  border-radius: var(--r-m);
+}
+html #app #side .colrow-gkl {
+  grid-template-columns: var(--sp-5) repeat(5, minmax(0, 1fr)) var(--sp-5);
+}
+html #app #side .colrow-floor {
+  grid-template-columns: var(--sp-5) minmax(0, 1fr) 64px repeat(3, var(--sp-5));
+}
+html #app #side .cwgrid {
+  display: grid;
+  grid-template-columns: repeat(var(--nc, 1), minmax(0, 1fr));
+  gap: var(--sp-1);
+  grid-column: 1 / -1;
+}
+html #app #side .cwcell {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  padding: var(--sp-1);
+  font-size: var(--fs-1);
+}
+html #app #side .cwcell select {
+  padding: 0 2px;
+}
+html #app #side .mlgal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  max-height: 210px;
+  overflow: auto;
+}
+html #app #side .mlgal .mlpick {
+  flex-direction: column;
+  width: 76px;
+  min-height: 0;
+  padding: var(--sp-1);
+}
+html #app #side .mlart {
+  font-size: 10px;
+}
+html #app #side .pglist {
+  margin: var(--sp-1) 0 0 var(--sp-4);
+  padding: 0;
+}
+html #app #side .tilesvg {
+  display: block;
+  width: 100%;
+  border-radius: var(--r-s);
+  margin: 0;
+}
+html #app #side .props .sl-info {
+  white-space: normal;
+}
+html #app #side label.ck {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-right: var(--sp-2);
+}
+html #app #side .props ul.calc {
+  grid-column: 1 / -1;
+}
+
+/* ---- a narrow panel: the label stands over its field ---- */
+@container (max-width: 259px) {
+  html #app #side .props {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  html #app #side .props dt {
+    margin-top: var(--pg-row);
+  }
+  html #app #side .props dt:first-child {
+    margin-top: 0;
+  }
+  html #app #side .props dt:empty + dd {
+    margin-top: var(--pg-row);
+  }
+  html #app #side .props dd {
+    margin-top: var(--sp-1);
+  }
+}
+
+/* a group of loose lines (phase and stages): the lines inside stand at the row step */
+html #app #side .pgrp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pg-row);
+  min-width: 0;
+}
+html #app #side .pgrp > * {
+  margin: 0;
+}
+
+/* two fields in one row («подача / обратка») share the column; a small button in a list row is as high as a field */
+html #app #side .pgpair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--sp-1);
+  align-items: center;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+html #app #side .colrow .btn {
+  min-height: var(--pg-h);
+  padding: 0 var(--sp-1);
+  box-sizing: border-box;
+}
+/* a long label does not squeeze into a third of the row: it stands over its field on the whole width */
+html #app #side .props dt.long {
+  grid-column: 1 / -1;
+}
+html #app #side .props dt.long + dd {
+  grid-column: 1 / -1;
+}

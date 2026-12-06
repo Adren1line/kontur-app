@@ -1930,9 +1930,27 @@
     "spec",
     "view2d"
   ],
+  "1123-sheet-clipboard.test.js": [
+    "views",
+    "spec"
+  ],
+  "1124-sheet-clipboard-browser.test.js": [
+    "views",
+    "spec"
+  ],
   "1103-ved-led.test.js": [
     "electrical",
     "spec"
+  ],
+  "1120-jbox-group-wires.test.js": [
+    "electrical",
+    "commands",
+    "routing"
+  ],
+  "1121-jbox-group-wires-browser.test.js": [
+    "electrical",
+    "commands",
+    "view2d"
   ],
   "1101-wire-colors.test.js": [
     "electrical",
@@ -1948,5 +1966,70 @@
     "spec",
     "electrical",
     "shell"
+  ],
+  "1113-labels-overlays.test.js": [
+    "model",
+    "views",
+    "view2d",
+    "electrical",
+    "hvac",
+    "heating",
+    "io"
+  ],
+  "1114-labels-overlays-browser.test.js": [
+    "model",
+    "views",
+    "view2d",
+    "electrical",
+    "hvac",
+    "heating",
+    "io"
+  ],
+  "1115-vp-own-visibility.test.js": [
+    "model",
+    "views",
+    "view2d",
+    "shell",
+    "io"
+  ],
+  "1116-vp-own-visibility-browser.test.js": [
+    "model",
+    "views",
+    "view2d",
+    "shell",
+    "io"
+  ],
+  "1117-kitchen-leg-model.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1118-kitchen-leg-browser.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1119-kitchen-leg-bill.test.js": [
+    "furniture"
+  ],
+  "1126-finish-panel-ends.test.js": [
+    "finishes",
+    "building",
+    "view2d"
+  ],
+  "1127-finish-panel-ends-browser.test.js": [
+    "finishes",
+    "building",
+    "view2d",
+    "view3d"
+  ],
+  "1107-furniture-blum-tipon-servo.test.js": [
+    "furniture",
+    "electrical",
+    "catalog",
+    "checks"
+  ],
+  "1108-furniture-blum-tipon-servo-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
   ]
 }

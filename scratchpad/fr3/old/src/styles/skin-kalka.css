@@ -1,0 +1,849 @@
+/*
+ * Скин «Калька». Интерфейс как чертёжный лист на кульмане: холодная калька, синие чернила, две толщины линий по
+ * ГОСТ 2.303 — основная (2 px, чернила) для рамок и активного состояния, тонкая (1 px) для деления на ячейки.
+ * Элементы не «карточки» и не «таблетки», а ячейки таблицы: кнопки и вкладки стоят встык и делят общие линии,
+ * поля ввода — строка для записи, как в штампе. Подписи обычным регистром, без разрядки.
+ * Включается атрибутом data-skin="kalka" на <html> (ui/theme.js).
+ */
+:root[data-skin='kalka'] {
+  --canvas: #eef1ec;
+  --panel: #d9dfdb;
+  --panel2: #e5eae6;
+  --line: #a3ada8;
+  --ink: #1c2a4a;
+  --fg: #1c2a4a;
+  --muted: #59626a;
+  --accent: #1c2a4a;
+  --sel: #2d5bd0;
+  --danger: #a52d24;
+  --pencil: #2d5bd0;
+  --main: 2px;
+  --f-ui: 'Golos Text', 'PT Sans', system-ui, sans-serif;
+  --f-mono: 'PT Mono', ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+[data-skin='kalka'] body {
+  font-family: var(--f-ui);
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
+}
+/* ---------- shell: one sheet frame, inner divisions thin ---------- */
+[data-skin='kalka'] #app {
+  grid-template-rows: 26px 40px minmax(0, 1fr) auto auto;
+  border: var(--main) solid var(--ink);
+}
+[data-skin='kalka'] #mbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  gap: 0;
+}
+[data-skin='kalka'] #mbar button {
+  border-radius: 0;
+  padding: 0 12px;
+  height: 100%;
+  font-size: 13px;
+  border-right: 1px solid var(--line);
+}
+[data-skin='kalka'] #mbar button:hover,
+[data-skin='kalka'] #mbar button.on {
+  background: var(--ink);
+  color: var(--panel);
+}
+[data-skin='kalka'] #mbar .mbproj {
+  border-right: 0;
+  padding-right: 12px;
+  color: var(--muted);
+}
+[data-skin='kalka'] #top {
+  background: var(--panel);
+  border-bottom: var(--main) solid var(--ink);
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+}
+/* the brand is the first cell of the title block */
+[data-skin='kalka'] .brand {
+  padding: 0 14px 0 12px;
+  border-right: var(--main) solid var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0;
+  gap: 7px;
+}
+[data-skin='kalka'] .brand svg {
+  color: var(--ink);
+}
+[data-skin='kalka'] .file {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-right: 1px solid var(--line);
+  font-size: 12px;
+}
+/* segmented controls become rows of cells sharing their rules */
+[data-skin='kalka'] .seg {
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  gap: 0;
+}
+[data-skin='kalka'] .seg button {
+  border-radius: 0;
+  padding: 0 8px;
+  height: 100%;
+  font-size: 12.5px;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  position: relative;
+}
+[data-skin='kalka'] .seg button:first-child {
+  border-left: 0;
+}
+[data-skin='kalka'] .seg button:hover {
+  color: var(--ink);
+  background: var(--panel2);
+}
+[data-skin='kalka'] .seg button.on {
+  background: var(--canvas);
+  color: var(--ink);
+  box-shadow: none;
+  font-weight: 600;
+}
+/* the active cell is open to the field below: its main line is cut */
+[data-skin='kalka'] .seg button.on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--main));
+  height: var(--main);
+  background: var(--canvas);
+}
+[data-skin='kalka'] #lvseg button {
+  padding: 0 9px;
+}
+[data-skin='kalka'] #lvseg #lvName {
+  color: var(--ink);
+  font-weight: 600;
+}
+[data-skin='kalka'] .hmenu {
+  gap: 0;
+  align-items: stretch;
+}
+[data-skin='kalka'] .hmenu button {
+  border-radius: 0;
+  padding: 0 9px;
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+}
+[data-skin='kalka'] .hmenu button:hover {
+  background: var(--panel2);
+}
+[data-skin='kalka'] .hmenu .pri {
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: 600;
+}
+[data-skin='kalka'] .hmenu .pri:hover {
+  background: #2b3d66;
+}
+
+/* ---------- tool rail: a stencil of square cells ---------- */
+[data-skin='kalka'] #tools {
+  background: var(--panel);
+  border-right: var(--main) solid var(--ink);
+  padding: 0;
+}
+[data-skin='kalka'] #tools .ttop {
+  padding: 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+[data-skin='kalka'] #tools .tgrid {
+  gap: 0;
+  grid-template-columns: repeat(2, var(--toolS, 34px));
+  border-left: 1px solid var(--line);
+}
+[data-skin='kalka'] #tools .tgrid > .tool {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+[data-skin='kalka'] #tools .tgrid .tsep {
+  height: 6px;
+  margin: 0;
+  background: none;
+  border-bottom: 1px solid var(--line);
+}
+[data-skin='kalka'] #tools .tmain {
+  padding: 6px 0;
+}
+[data-skin='kalka'] #tools .tfix {
+  border-top: var(--main) solid var(--ink);
+  padding: 4px 0 6px;
+}
+[data-skin='kalka'] #tools .tfix .tlab,
+[data-skin='kalka'] .tlabel {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0 0 4px;
+}
+[data-skin='kalka'] #tools .wsbtn,
+[data-skin='kalka'] .wsbtn {
+  width: 100%;
+  height: 32px;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--panel);
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+[data-skin='kalka'] .tool {
+  border-radius: 0;
+  color: var(--ink);
+}
+/* pictograms in two line weights: the first shape is drawn with the main line, the details with the thin one */
+[data-skin='kalka'] .tool svg,
+[data-skin='kalka'] #flymenu.grpm .gi {
+  stroke-width: 1.05;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+[data-skin='kalka'] .tool svg > :first-child,
+[data-skin='kalka'] #flymenu.grpm .gi > :first-child {
+  stroke-width: 2.1;
+}
+[data-skin='kalka'] .tool svg .m {
+  stroke-width: 2.1;
+}
+[data-skin='kalka'] .tool svg .t {
+  stroke-width: 1.05;
+}
+[data-skin='kalka'] .tool svg .f {
+  fill: currentColor;
+  stroke: none;
+}
+[data-skin='kalka'] .tool:hover {
+  background: var(--panel2);
+  color: var(--ink);
+}
+[data-skin='kalka'] .tool.on {
+  background: var(--ink);
+  color: var(--canvas);
+}
+[data-skin='kalka'] .tool.grp::after {
+  right: 1px;
+  bottom: 1px;
+  border-left-width: 6px;
+  border-bottom-width: 6px;
+  opacity: 0.8;
+}
+[data-skin='kalka'] .tsep {
+  background: var(--line);
+}
+
+/* ---------- drawing field and sheet tabs ---------- */
+[data-skin='kalka'] #tabs {
+  background: var(--line);
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+[data-skin='kalka'] #tabs button {
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+}
+[data-skin='kalka'] #tabs button.on {
+  background: var(--canvas);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 calc(-1 * var(--main)) 0 var(--ink);
+}
+[data-skin='kalka'] #v3bar button {
+  border-radius: 0;
+}
+
+/* ---------- side panel: a form sheet ---------- */
+[data-skin='kalka'] #side {
+  background: var(--panel);
+  border-left: var(--main) solid var(--ink);
+}
+[data-skin='kalka'] .stabs {
+  background: var(--panel);
+  border-bottom: var(--main) solid var(--ink);
+  border-top: 1px solid var(--line);
+}
+[data-skin='kalka'] .stabs button {
+  border-radius: 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+  border-bottom: 0;
+  position: relative;
+}
+[data-skin='kalka'] .stabs button:last-child {
+  border-right: 0;
+}
+[data-skin='kalka'] .stabs button.on {
+  background: var(--canvas);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: none;
+}
+[data-skin='kalka'] .stabs button.on::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--main));
+  height: var(--main);
+  background: var(--canvas);
+}
+[data-skin='kalka'] .stabs button[data-n]:not([data-n=''])::after {
+  color: var(--danger);
+}
+[data-skin='kalka'] .sec {
+  border-bottom: 1px solid var(--line);
+}
+[data-skin='kalka'] .sech {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 4px;
+}
+[data-skin='kalka'] .sech button {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  font-weight: 500;
+  border-radius: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+[data-skin='kalka'] .sech button:hover {
+  background: none;
+  text-decoration-thickness: 2px;
+}
+[data-skin='kalka'] .cnt {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  color: var(--muted);
+}
+/* layer list: table rows */
+[data-skin='kalka'] .lrow {
+  border-radius: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  padding: 3px 4px;
+}
+[data-skin='kalka'] .lrow:hover {
+  background: var(--panel2);
+}
+[data-skin='kalka'] .lrow.cur {
+  background: var(--canvas);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+[data-skin='kalka'] .lrow.cur .lname::after {
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+[data-skin='kalka'] .sw {
+  border-radius: 0;
+  border: 1px solid var(--ink);
+}
+[data-skin='kalka'] .ib {
+  border-radius: 0;
+  color: var(--ink);
+}
+[data-skin='kalka'] .ib.off {
+  color: var(--line);
+}
+[data-skin='kalka'] .bgrp:hover,
+[data-skin='kalka'] .bcat:hover {
+  background: var(--panel2);
+}
+
+/* ---------- controls ---------- */
+[data-skin='kalka'] .btn,
+[data-skin='kalka'] .dlg button.btn {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 12.5px;
+  padding: 4px 10px;
+  min-height: 26px;
+}
+[data-skin='kalka'] .btn:hover {
+  background: var(--panel2);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+[data-skin='kalka'] .btn.pri,
+[data-skin='kalka'] .btn.on {
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+[data-skin='kalka'] .btn.pri:hover {
+  background: #2b3d66;
+}
+[data-skin='kalka'] .btn:disabled {
+  border-color: var(--line);
+  color: var(--line);
+  box-shadow: none;
+}
+/* buttons in a row share their borders */
+[data-skin='kalka'] .btnrow {
+  gap: 0;
+}
+[data-skin='kalka'] .btnrow > .btn + .btn {
+  margin-left: -1px;
+}
+/* fields: a line to write on */
+[data-skin='kalka'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+[data-skin='kalka'] select,
+[data-skin='kalka'] textarea {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--muted) !important;
+  color: var(--ink);
+  padding-left: 2px !important;
+}
+[data-skin='kalka'] textarea {
+  border: 1px solid var(--muted) !important;
+  background: var(--canvas) !important;
+}
+[data-skin='kalka'] input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):focus,
+[data-skin='kalka'] select:focus,
+[data-skin='kalka'] textarea:focus {
+  outline: none;
+  border-bottom: 2px solid var(--pencil) !important;
+  margin-bottom: -1px;
+}
+[data-skin='kalka'] select option {
+  background: var(--canvas);
+  color: var(--ink);
+}
+[data-skin='kalka'] input[type='checkbox'],
+[data-skin='kalka'] input[type='radio'] {
+  accent-color: var(--ink);
+}
+[data-skin='kalka'] button:focus-visible,
+[data-skin='kalka'] input:focus-visible {
+  outline: 2px solid var(--pencil);
+  outline-offset: -2px;
+}
+[data-skin='kalka'] .fl,
+[data-skin='kalka'] .props dt,
+[data-skin='kalka'] .form label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+[data-skin='kalka'] .props dd {
+  color: var(--ink);
+}
+[data-skin='kalka'] .hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+[data-skin='kalka'] .hint code,
+[data-skin='kalka'] kbd {
+  font-family: var(--f-mono);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 3px;
+}
+[data-skin='kalka'] .chipb,
+[data-skin='kalka'] .chip {
+  border-radius: 0;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+[data-skin='kalka'] .chipb.on {
+  background: var(--ink);
+  color: var(--canvas);
+}
+[data-skin='kalka'] details.cfg > summary,
+[data-skin='kalka'] details.ps summary {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- command line and status bar ---------- */
+[data-skin='kalka'] #cmdline {
+  background: var(--canvas);
+  border-top: var(--main) solid var(--ink);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--ink);
+}
+[data-skin='kalka'] #hist div {
+  color: var(--muted);
+}
+[data-skin='kalka'] #hist .err {
+  color: var(--danger);
+}
+[data-skin='kalka'] #prompt {
+  color: var(--ink);
+}
+[data-skin='kalka'] #prompt .opt {
+  color: var(--pencil);
+  border-radius: 0;
+  text-decoration: underline;
+}
+[data-skin='kalka'] #status {
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  gap: 0;
+  padding: 0;
+  height: 28px;
+}
+[data-skin='kalka'] #coords {
+  font-family: var(--f-ui);
+  font-variant-numeric: tabular-nums;
+  padding: 0 12px;
+  min-width: 150px;
+  border-right: 1px solid var(--line);
+  color: var(--ink);
+}
+/* modes: a word with a square box — filled when on, like a ticked cell of a form */
+[data-skin='kalka'] .mode {
+  border-radius: 0;
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 10px 0 22px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  color: var(--muted);
+  background: none !important;
+  border-right: 1px solid var(--line);
+  text-transform: none;
+}
+[data-skin='kalka'] .mode::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -5px;
+  border: 1px solid currentColor;
+}
+[data-skin='kalka'] .mode.on {
+  color: var(--ink);
+  font-weight: 600;
+}
+[data-skin='kalka'] .mode.on::before {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+[data-skin='kalka'] .mode:hover {
+  color: var(--ink);
+}
+[data-skin='kalka'] .mode .fk {
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 4px;
+}
+[data-skin='kalka'] #status select {
+  height: 100%;
+  border-bottom: 0 !important;
+  border-right: 1px solid var(--line) !important;
+}
+
+/* ---------- menus, popups, dialogs ---------- */
+[data-skin='kalka'] .pop,
+[data-skin='kalka'] .menu,
+[data-skin='kalka'] #mbmenu,
+[data-skin='kalka'] .ctx,
+[data-skin='kalka'] #flymenu {
+  background: var(--canvas);
+  border: var(--main) solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+[data-skin='kalka'] .menu button,
+[data-skin='kalka'] .ctx button,
+[data-skin='kalka'] #mbmenu button {
+  border-radius: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  color: var(--ink);
+}
+[data-skin='kalka'] .menu button:hover,
+[data-skin='kalka'] .ctx button:hover,
+[data-skin='kalka'] #mbmenu button:hover {
+  background: var(--ink);
+  color: var(--canvas);
+}
+[data-skin='kalka'] .menu button:hover kbd,
+[data-skin='kalka'] #mbmenu button:hover kbd {
+  color: var(--canvas);
+  border-color: var(--canvas);
+}
+[data-skin='kalka'] .menu .mh,
+[data-skin='kalka'] #ospop h4 {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 12.5px;
+}
+[data-skin='kalka'] .menu hr {
+  border: 0;
+  border-top: 1px solid var(--ink);
+  margin: 0;
+}
+[data-skin='kalka'] #flymenu.grpm button.cur {
+  background: var(--panel2);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+[data-skin='kalka'] #flymenu.grpm button.cur .gi {
+  color: var(--ink);
+}
+[data-skin='kalka'] .modal {
+  background: rgba(28, 42, 74, 0.28);
+}
+[data-skin='kalka'] .dlg {
+  background: var(--panel);
+  border: var(--main) solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-skin='kalka'] .dlgh {
+  border-bottom: var(--main) solid var(--ink);
+  padding: 0 0 0 14px;
+  min-height: 44px;
+}
+[data-skin='kalka'] .dlgh h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+[data-skin='kalka'] .x {
+  border-radius: 0;
+  border-left: 1px solid var(--line);
+  align-self: stretch;
+  width: 44px;
+  color: var(--ink);
+}
+[data-skin='kalka'] .x:hover {
+  background: var(--ink);
+  color: var(--canvas);
+}
+/* lists inside dialogs: rows of a register */
+[data-skin='kalka'] #vwList .grp,
+[data-skin='kalka'] #wtlist .grp,
+[data-skin='kalka'] #prlist .grp,
+[data-skin='kalka'] #odNav .grp {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+[data-skin='kalka'] #vwList button,
+[data-skin='kalka'] #wtlist button,
+[data-skin='kalka'] #prlist button,
+[data-skin='kalka'] #catlist button,
+[data-skin='kalka'] #odNav button {
+  border-radius: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+[data-skin='kalka'] #vwList button.on,
+[data-skin='kalka'] #wtlist button.on,
+[data-skin='kalka'] #prlist button.on,
+[data-skin='kalka'] #catlist button.on,
+[data-skin='kalka'] #odNav button.on {
+  background: var(--canvas);
+  box-shadow: inset 3px 0 0 var(--ink);
+  color: var(--ink);
+}
+[data-skin='kalka'] .card {
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  box-shadow: none;
+}
+[data-skin='kalka'] .card:hover {
+  border-color: var(--ink);
+}
+[data-skin='kalka'] .card.on {
+  border: var(--main) solid var(--ink);
+}
+[data-skin='kalka'] .tabsrow button,
+[data-skin='kalka'] .mode2 button,
+[data-skin='kalka'] .shlay .lsws button {
+  border-radius: 0;
+}
+[data-skin='kalka'] .tabsrow button.on,
+[data-skin='kalka'] .mode2 button.on,
+[data-skin='kalka'] .shlay .lsws button.on {
+  background: var(--ink);
+  color: var(--canvas);
+}
+[data-skin='kalka'] table.sp th,
+[data-skin='kalka'] .mtbl th {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  border-bottom: var(--main) solid var(--ink);
+}
+[data-skin='kalka'] .kpi {
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+}
+[data-skin='kalka'] .shrow {
+  border-radius: 0;
+}
+[data-skin='kalka'] .shrow.cur {
+  background: var(--canvas);
+  box-shadow: inset 3px 0 0 var(--ink);
+  border-color: var(--line);
+}
+[data-skin='kalka'] #sideTog {
+  border-radius: 0;
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+[data-skin='kalka'] #sideGrip:hover::after,
+[data-skin='kalka'] #sideGrip.drag::after {
+  background: var(--pencil);
+}
+[data-skin='kalka'] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+[data-skin='kalka'] ::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border: 2px solid var(--panel);
+}
+[data-skin='kalka'] ::-webkit-scrollbar-track {
+  background: var(--panel);
+}
+/* the view switch moved to the status bar */
+#status #views {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+[data-skin='kalka'] #status #views {
+  height: 100%;
+  border-right: 0;
+  border-left: var(--main) solid var(--ink);
+}
+[data-skin='kalka'] #status #views button.on::after {
+  display: none;
+}
+[data-skin='kalka'] #status #views button.on {
+  background: var(--ink);
+  color: var(--canvas);
+}
+[data-skin='kalka'] #status .sgrp {
+  display: inline-flex;
+  align-items: stretch;
+  height: 100%;
+}
+[data-skin='kalka'] #status .caret {
+  border-right: 1px solid var(--line);
+  padding: 0 6px;
+  color: var(--ink);
+}
+[data-skin='kalka'] #top .file,
+[data-skin='kalka'] #lvBtn {
+  display: none;
+}
+/* 3D window: the command strip is a row of cells along the top edge */
+[data-skin='kalka'] #v3bar {
+  top: 0;
+  left: 0;
+  right: 0;
+  max-width: none;
+  background: var(--panel);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  gap: 0;
+}
+[data-skin='kalka'] #v3bar button {
+  border-radius: 0;
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+  padding: 5px 9px;
+}
+[data-skin='kalka'] #v3bar button:hover {
+  background: var(--panel2);
+}
+[data-skin='kalka'] #v3bar button.on {
+  background: var(--ink);
+  color: var(--canvas);
+}
+[data-skin='kalka'] #v3bar .sp {
+  width: var(--main);
+  margin: 0;
+  background: var(--ink);
+}
+[data-skin='kalka'] #v3msg {
+  color: var(--muted);
+}
+[data-skin='kalka'] #v3 canvas.vcube3 {
+  top: 64px;
+  filter: none;
+}
+[data-skin='kalka'] .card .th {
+  background: var(--panel2);
+  border-bottom: 1px solid var(--line);
+}
+[data-skin='kalka'] .card .cn {
+  color: var(--ink);
+}
+[data-skin='kalka'] #v3bar .v3menu {
+  background: var(--panel);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: 0;
+}
+[data-skin='kalka'] #v3bar .v3menu button {
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* v40.4: status colours readable on the light sheet */
+[data-skin='kalka'] .ok,
+[data-skin='kalka'] ul.calc li.ok {
+  color: #17633a;
+}
+[data-skin='kalka'] .warn,
+[data-skin='kalka'] ul.calc li.warn {
+  color: var(--warn);
+}

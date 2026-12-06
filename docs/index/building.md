@@ -248,7 +248,7 @@ Glass for bathrooms (shower screens and doors) and interior glass partitions: th
 | `renderGlassView` | 109 | — |  |
 | `printGlass` | 137 | — |  |
 
-### src/blocks/building/openings/glass.js (491 строк)
+### src/blocks/building/openings/glass.js (493 строк)
 
 Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system…
 
@@ -260,12 +260,12 @@ Glass constructions as one element type `glass`: shower screens and doors (use '
 | `glassChecks` | 56 | в | Checks for the Checks tab: [[lvl, msg]] |
 | `TN.glass` | 57 | — | Стекло |
 | `drawGlass` | 60 | — |  |
-| `glassPanelHtml` | 175 | — |  |
-| `XT.glass` | 312 | — |  |
-| `glassFloorCut` | 417 | — | Floor layout: the line of a bottom profile or threshold is a joint the tiles are cut to |
-| `mkGlass` | 436 | — |  |
-| `defineTools: gshower` | 479 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
-| `defineTools: gpart` | 485 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
+| `glassPanelHtml` | 177 | — |  |
+| `XT.glass` | 314 | — |  |
+| `glassFloorCut` | 419 | — | Floor layout: the line of a bottom profile or threshold is a joint the tiles are cut to |
+| `mkGlass` | 438 | — |  |
+| `defineTools: gshower` | 481 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
+| `defineTools: gpart` | 487 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
 
 ### src/blocks/building/openings/opening-panels.js (551 строк)
 

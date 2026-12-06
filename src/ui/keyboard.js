@@ -23,7 +23,7 @@ import { clamp, fmt } from '../core/geom.js';
 import { redo, undo } from '../core/history.js';
 import { selAdd, selClear } from '../core/model-api.js';
 import { commandLineState, parseNum, recall, refreshPrompt, submit } from './command-line.js';
-import { CLIPB, clipCopy, clipPaste, dupSel } from './context-menu.js';
+import { clipCopy, clipHas, clipPaste, clipSelN, dupSel } from './context-menu.js';
 import { OD } from './object-dialog.js';
 import { updateCursor } from './pointer.js';
 import { saveUI, themeState } from './theme.js';
@@ -158,22 +158,22 @@ export function initKeyboard() {
         return;
       }
       if (!cin.value && !commandsState.cmd) {
-        if (e.code === 'KeyC' && S.sel.size) {
+        if (e.code === 'KeyC' && clipSelN()) {
           e.preventDefault();
           clipCopy(false);
           return;
         }
-        if (e.code === 'KeyX' && S.sel.size) {
+        if (e.code === 'KeyX' && clipSelN()) {
           e.preventDefault();
           clipCopy(true);
           return;
         }
-        if (e.code === 'KeyV' && CLIPB) {
+        if (e.code === 'KeyV' && clipHas()) {
           e.preventDefault();
           clipPaste(cur.in ? cur.r.p : null);
           return;
         }
-        if (e.code === 'KeyD' && S.sel.size) {
+        if (e.code === 'KeyD' && clipSelN()) {
           e.preventDefault();
           dupSel();
           return;

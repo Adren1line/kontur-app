@@ -1,0 +1,43 @@
+{
+  "id": "blum-z10t720ab",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10T720AB",
+  "name": "Несущий профиль SERVO-DRIVE Z10T720AB",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum Z10T720AB профиль SERVO-DRIVE Z10T720AB",
+      "col": "#d4d7da"
+    },
+    "<auto>3": {
+      "tag": "Blum Z10T720AB профиль SERVO-DRIVE Z10T720AB",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      166,
+      17.5,
+      770
+    ],
+    "kind": "servo-profile",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "wall",
+    "wallY": 14,
+    "mount": "Z10-детали выгружены в одной системе: плоскость стены Y = 14 (задняя плоскость профиля и держателей), интерьер корпуса в −Y, X вдоль ширины, Z вверх"
+  },
+  "ports": [],
+  "note": "в каталоге 2024–2025 профили 650 / 700 / 710 / 750 / 800 (…AA, с кабелем); Z10T720AB в выписке не найден, длина по модели 770 мм — уточнить"
+}

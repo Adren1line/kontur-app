@@ -940,13 +940,30 @@ function mkWire() {
     cable = null,
     method = mkWire.m || 'ceil',
     ask = null;
-  // the group of a cable: the one asked for, else the group of the device it starts or ends at (lights — their own)
+  // the group of a cable: the one asked for, else the group of the consumer at its end (lights — their own; a switch
+  // after the consumers). A panel and a junction box own no group: a box only carries the current group of the moment
+  // it was placed, so a cable from a box takes the consumer at the far end, else the group of the cables on the box.
   const grpNow = () => {
     if (gSet || !pts.length) return grp;
-    const d = [devAt(pts[0]), pts.length > 1 ? devAt(pts[pts.length - 1]) : null].find(
-      d => d && d.kind !== 'panel' && d.group != null
-    );
-    return d ? d.group : grp;
+    const endDev = p => devAt(p) || (jbPortAt(p) || {}).dev || null;
+    const ends = [endDev(pts[0]), pts.length > 1 ? endDev(pts[pts.length - 1]) : null].filter(Boolean);
+    const isBox = d => d.kind === 'jbox' || d.kind === 'jboxc';
+    const own = ends.filter(d => d.kind !== 'panel' && !isBox(d) && d.group != null);
+    const c = own.find(d => !(DEVK[d.kind] && DEVK[d.kind].f === 'switch')) || own[0];
+    if (c) return c.group;
+    const cnt = new Map();
+    for (const w of S.ents)
+      if (
+        w.cable &&
+        w.pts &&
+        w.group != null &&
+        ends.some(d => isBox(d) && (w.from === d.id || w.to === d.id)) &&
+        !/UTP|RG/.test(w.cable || '')
+      )
+        cnt.set(w.group, (cnt.get(w.group) || 0) + 1);
+    if (cnt.size) return [...cnt].sort((x, y) => y[1] - x[1] || x[0] - y[0])[0][0];
+    const bx = ends.find(d => isBox(d) && d.group != null);
+    return bx ? bx.group : grp;
   };
   const cab = () => cable || groupOf(grpNow()).cable;
   let kpick = 0;

@@ -1,0 +1,36 @@
+{
+  "id": "blum-z10d5800-us",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10D5800.US",
+  "name": "Комплект креплений SERVO-DRIVE Z10D5800.US",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum Z10D5800.US креплений SERVO-DRIVE Z10D5800.US",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      433,
+      96.4,
+      102.2
+    ],
+    "kind": "servo-bracket",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "есть (имя файла = артикул)"
+  },
+  "ports": [],
+  "note": "в выписке каталога артикул не найден; по форме — две боковые пластины и планка (крепление привода); суффикс .US — исполнение для США; назначение уточнить"
+}

@@ -9,12 +9,12 @@
  * the sheets, adds viewports, drawings and tables and edits the selected item; the template dialog sets the format,
  * title block and its fields; sheets are printed / saved as PDF (through printing), PNG or an HTML set.
  */
-import { S, docView, stageById, textStyle, uiHooks, view, visible } from '../../core/document.js';
-import { samplePts } from '../../core/entity-geometry.js';
+import { S, clipState, docView, lswCtx, stageById, textStyle, uiHooks, view, visible } from '../../core/document.js';
+import { mapEnt, samplePts } from '../../core/entity-geometry.js';
 import { $, ctx, swapCtx } from '../../core/env.js';
 import { fmt } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
-import { entsSet, selAssign, selClear } from '../../core/model-api.js';
+import { entsPush, entsSet, newId, selAssign, selClear, selSet } from '../../core/model-api.js';
 import { query, queryAny } from '../../core/query.js';
 import { LSW_GROUPS, lswRender } from '../../ui/layer-switch.js';
 import { paperColors } from '../../ui/theme.js';
@@ -75,6 +75,7 @@ import {
   vpOvlHTML,
   vpOvlSet,
   vpPoly,
+  vpSnapshot,
   withLv
 } from './sheet-model.js';
 import {
@@ -138,6 +139,7 @@ function sheetMode(on) {
   } else {
     if (SHT.win != null) exitMS();
     if (commandsState.cmd) endCmd();
+    SHT.paste = false;
     SHT.on = false;
     if ($('#cvBtns')) $('#cvBtns').hidden = false;
     SHT.sel = null;
@@ -339,6 +341,7 @@ renderHooks.sheet = {
   ui() {
     const sh = shCur();
     if (!sh || SHT.win != null) return;
+    sheetClipGhost();
     for (const q of sh.items) if (q.vlock) lockMark(w2s({ x: q.x + q.w, y: q.y + q.h }));
     const it = itemById(sh, SHT.sel);
     if (!it) return;
@@ -430,7 +433,15 @@ uiHooks.sheetCtx = (sx, sy, cx, cy) => {
   if (!SHT.on || SHT.win != null || wantsPoint()) return false;
   const sh = shCur();
   const it = sh && itemAt(s2w(sx, sy));
-  if (!it || it.t !== 'spec' || !it.src || !it.src.vid) return false;
+  if (!it || it.t !== 'spec' || !it.src || !it.src.vid) {
+    // the common menu follows: it offers «Копировать / Вырезать / Вставить» for the item under the pointer
+    if (sh && !pickEnt(sx, sy) && SHT.sel !== (it ? it.id : null)) {
+      SHT.sel = it ? it.id : null;
+      renderPanel();
+      dirty();
+    }
+    return false;
+  }
   SHT.sel = it.id;
   renderPanel();
   dirty();
@@ -440,7 +451,9 @@ uiHooks.sheetCtx = (sx, sy, cx, cy) => {
   m.style.left = Math.min(cx, innerWidth - 270) + 'px';
   m.style.top = Math.min(cy, innerHeight - 190) + 'px';
   m.innerHTML =
-    '<button type="button" data-vc="open">Настроить…</button><button type="button" data-vc="sync">Дополнить части</button><button type="button" data-vc="col">Продолжить на этом листе колонкой</button><button type="button" data-vc="new">Продолжить на новом листе</button>';
+    '<button type="button" data-vc="open">Настроить…</button><button type="button" data-vc="sync">Дополнить части</button><button type="button" data-vc="col">Продолжить на этом листе колонкой</button><button type="button" data-vc="new">Продолжить на новом листе</button><button type="button" data-vc="copy">Копировать · Ctrl+C</button><button type="button" data-vc="cut">Вырезать · Ctrl+X</button><button type="button" data-vc="paste"' +
+    (sheetClipHas() ? '' : ' disabled') +
+    '>Вставить · Ctrl+V</button>';
   const off = () => {
     m.remove();
     document.removeEventListener('pointerdown', away, true);
@@ -454,6 +467,7 @@ uiHooks.sheetCtx = (sx, sy, cx, cy) => {
     off();
     const a = b.dataset.vc;
     if (a === 'open') return openVed({ select: it.src.vid });
+    if (a === 'copy' || a === 'cut' || a === 'paste') return sheetClip(a, a === 'paste' ? s2w(sx, sy) : undefined);
     pushUndo();
     if (a === 'sync') {
       const n = vedSheetSync(it.src.vid);
@@ -477,6 +491,15 @@ uiHooks.sheetDown = (sx, sy, ev) => {
   if (!SHT.on) return false;
   // inside an active window of a camera or a drawing the left button orbits / pans its content
   if (SHT.win != null) return winDown(sx, sy);
+  if (SHT.paste) {
+    // the pasting of the clipboard: the click is the point of the top left corner of the pasted set
+    if (wantsPoint()) SHT.paste = false;
+    else {
+      const q = s2w(sx, sy);
+      sheetClipPlace({ x: Math.round(q.x), y: Math.round(q.y) });
+      return true;
+    }
+  }
   if (wantsPoint()) return false;
   const sh = shCur();
   if (!sh) return false;
@@ -533,6 +556,12 @@ uiHooks.sheetDown = (sx, sy, ev) => {
 };
 uiHooks.sheetMove = (sx, sy) => {
   const d = SHT.drag;
+  if (SHT.on && SHT.paste) {
+    SHT.mx = sx;
+    SHT.my = sy;
+    dirty();
+    return true;
+  }
   if (SHT.on && !d && SHT.win == null && uiHooks.sheetCube) {
     const sel = itemById(shCur(), SHT.sel);
     if (sel && !sel.vlock) uiHooks.sheetCube.hover(sel, w2s, vpDirOf, sx, sy);
@@ -627,6 +656,12 @@ uiHooks.sheetDbl = (sx, sy) => {
 };
 uiHooks.sheetEsc = () => {
   if (!SHT.on) return false;
+  if (SHT.paste) {
+    SHT.paste = false;
+    log('Вставка отменена');
+    dirty();
+    return true;
+  }
   if (SHT.win != null && !commandsState.cmd && !S.sel.size) {
     exitMS();
     return true;
@@ -651,6 +686,214 @@ uiHooks.sheetDel = () => {
   renderPanel();
   return true;
 };
+
+/* ---------- clipboard of the sheet: Ctrl+C / X / V / D on the paper, between the sheets ---------- */
+/**
+ * The clipboard of the sheets (in the memory of the session): { items, ents, att, base, n } — copies of the selected item of the sheet
+ * (a viewport, a ведомость with all its settings, a picture …), of the selected paper annotations (texts, lines, dimensions …) and of the
+ * annotations drawn over the copied viewports (att, they keep their link to the viewport); base is the top left corner of the set on the paper.
+ */
+let SCLIP = null;
+/** The box [x0, y0, x1, y1] of an item of the sheet on the paper (mm). */
+const itemBox = i =>
+  Number.isFinite(i.w) && Number.isFinite(i.h)
+    ? [i.x, i.y, i.x + i.w, i.y + i.h]
+    : [Math.min(i.x, i.x2 ?? i.x), Math.min(i.y, i.y2 ?? i.y), Math.max(i.x, i.x2 ?? i.x), Math.max(i.y, i.y2 ?? i.y)];
+/** A deep copy of plain data. */
+const clone = o => JSON.parse(JSON.stringify(o));
+/** Selected paper annotations of the current sheet (S.sel ∩ 'P<id>'). */
+const paperSel = sh => S.ents.filter(e => S.sel.has(e.id) && e.vp === 'P' + sh.id);
+/** True when the sheets have something in the clipboard. */
+const sheetClipHas = () => !!SCLIP;
+/** The number of selected things on the paper of the current sheet (the item and the annotations); 0 outside the paper of a sheet. */
+uiHooks.sheetSel = () => {
+  if (!SHT.on || SHT.win != null) return 0;
+  const sh = shCur();
+  return sh ? (itemById(sh, SHT.sel) ? 1 : 0) + paperSel(sh).length : 0;
+};
+uiHooks.sheetClipHas = sheetClipHas;
+/** The bounding box [x0, y0, x1, y1] of the clipboard set on the paper. */
+function sclipBox(c) {
+  const xs = [],
+    ys = [];
+  for (const i of c.items) {
+    const b = itemBox(i);
+    xs.push(b[0], b[2]);
+    ys.push(b[1], b[3]);
+  }
+  for (const e of c.ents)
+    for (const q of samplePts(e)) {
+      xs.push(q.x);
+      ys.push(q.y);
+    }
+  return xs.length ? [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] : null;
+}
+/**
+ * Ctrl+C / Ctrl+X on the paper of a sheet: copies (cuts) the selected item and the selected annotations into the clipboard of the sheets.
+ * A cut is one step of the undo. Returns false when the sheet paper is not on (the model clipboard works then).
+ */
+function sheetClipCopy(cut) {
+  if (!SHT.on || SHT.win != null) return false;
+  const sh = shCur();
+  if (!sh) return false;
+  const it = itemById(sh, SHT.sel);
+  const es = paperSel(sh);
+  if (!it && !es.length) {
+    log('Ничего не выбрано', true);
+    return true;
+  }
+  if (cut && it && it.lock) {
+    log('Элемент закреплён — сначала снимите «Закрепить»', true);
+    return true;
+  }
+  const items = it ? [clone(it)] : [];
+  const att = it ? S.ents.filter(e => e.vp === it.id).map(clone) : [];
+  const c = { items, ents: es.map(clone), att, base: { x: 0, y: 0 }, n: items.length + es.length };
+  const b = sclipBox(c);
+  if (!b) return true;
+  c.base = { x: b[0], y: b[3] };
+  SCLIP = c;
+  clipState.kind = 'sheet';
+  if (cut) {
+    pushUndo();
+    const gone = new Set([...es.map(e => e.id), ...att.map(e => e.id)]);
+    if (it) sh.items = sh.items.filter(x => x !== it);
+    entsSet(S.ents.filter(e => !gone.has(e.id)));
+    SHT.sel = null;
+    selClear();
+    changed();
+    selChanged();
+    renderPanel();
+    dirty();
+    log(`Вырезано с листа: ${c.n} · Ctrl+V на этом или другом листе — вставить`);
+  } else log(`Скопировано с листа: ${c.n} · Ctrl+V — вставить (на этом или другом листе)`);
+  return true;
+}
+/**
+ * Puts the clipboard of the sheets on the current sheet so that the top left corner of the set is at `at` (paper mm). New ids; the settings of a
+ * ведомость (source, part, columns, filter) stay in its item; the annotations of a viewport follow the new viewport; a ведомость that no longer
+ * exists is not pasted. One step of the undo. Returns the number of pasted things.
+ */
+function sheetClipPlace(at) {
+  SHT.paste = false;
+  const sh = shCur();
+  if (!SCLIP || !sh) return 0;
+  const c = SCLIP;
+  const d = { x: at.x - c.base.x, y: at.y - c.base.y };
+  pushUndo();
+  const idMap = new Map();
+  const made = [];
+  let skip = 0;
+  for (const src of c.items) {
+    if (src.t === 'spec' && src.src && src.src.vid && !vedById(src.src.vid)) {
+      skip++;
+      continue;
+    }
+    const n = clone(src);
+    n.id = newItemId();
+    n.x += d.x;
+    n.y += d.y;
+    if (Number.isFinite(n.x2)) n.x2 += d.x;
+    if (Number.isFinite(n.y2)) n.y2 += d.y;
+    if (Array.isArray(n.poly)) n.poly = n.poly.map(q => ({ ...q, x: q.x + d.x, y: q.y + d.y }));
+    idMap.set(src.id, n.id);
+    sh.items.push(n);
+    made.push(n);
+  }
+  const ents = [];
+  for (const e of c.ents) {
+    const n = mapEnt(e, q => ({ x: q.x + d.x, y: q.y + d.y }), 0);
+    n.id = newId();
+    n.vp = 'P' + sh.id;
+    ents.push(n);
+  }
+  for (const e of c.att) {
+    if (!idMap.has(e.vp)) continue;
+    const n = clone(e);
+    n.id = newId();
+    n.vp = idMap.get(e.vp);
+    ents.push(n);
+  }
+  entsPush(...ents);
+  for (const n of made) SHT.ras.delete(n.id);
+  const paper = ents.filter(e => e.vp === 'P' + sh.id);
+  SHT.sel = made.length ? made[made.length - 1].id : null;
+  if (paper.length && !made.length) selSet(paper.map(e => e.id));
+  else selClear();
+  changed();
+  selChanged();
+  renderPanel();
+  dirty();
+  const k = made.length + ents.length;
+  log(
+    skip ? `Вставлено: ${k} · ведомость удалена из проекта, её не вставили` : `Вставлено на лист «${sh.name}»: ${k}`,
+    !k
+  );
+  return k;
+}
+/** Ctrl+V on the sheet: waits for the click that sets the top left corner of the set (Esc — cancel). */
+function sheetClipPaste(here) {
+  if (!SCLIP || clipState.kind !== 'sheet') {
+    log(
+      clipState.kind === 'model' ? 'В лист нельзя вставить объекты модели: скопируйте элемент листа' : 'Буфер пуст',
+      true
+    );
+    return true;
+  }
+  if (here) {
+    sheetClipPlace({ x: Math.round(here.x), y: Math.round(here.y) });
+    return true;
+  }
+  SHT.paste = true;
+  log('Вставка: щёлкните точку — левый верхний угол набора · Esc — отмена');
+  dirty();
+  return true;
+}
+/** The preview of the pasting: the dashed frames of the items and the box of the annotations at the pointer. */
+function sheetClipGhost() {
+  if (!SHT.paste || !SCLIP || SHT.mx == null) return;
+  const q = s2w(SHT.mx, SHT.my);
+  const d = { x: Math.round(q.x) - SCLIP.base.x, y: Math.round(q.y) - SCLIP.base.y };
+  const boxes = SCLIP.items.map(itemBox);
+  const eb = sclipBox({ items: [], ents: SCLIP.ents });
+  if (eb) boxes.push(eb);
+  ctx.save();
+  ctx.strokeStyle = '#2f7de1';
+  ctx.fillStyle = 'rgba(47,125,225,0.10)';
+  ctx.setLineDash([6, 4]);
+  ctx.lineWidth = 1.4;
+  for (const b of boxes) {
+    const a = w2s({ x: b[0] + d.x, y: b[1] + d.y }),
+      z = w2s({ x: b[2] + d.x, y: b[3] + d.y });
+    ctx.fillRect(Math.min(a.x, z.x), Math.min(a.y, z.y), Math.abs(z.x - a.x), Math.abs(z.y - a.y));
+    ctx.strokeRect(Math.min(a.x, z.x), Math.min(a.y, z.y), Math.abs(z.x - a.x), Math.abs(z.y - a.y));
+  }
+  ctx.restore();
+}
+/**
+ * The entrance of the common clipboard commands (ui/context-menu.js, keyboard, menus) for the sheets: op 'copy' | 'cut' | 'paste' | 'dup'.
+ * `here` — the paper point of «Вставить здесь» (without it the paste waits for a click). Returns true when the command was handled here: on the
+ * paper of a sheet always; in the model only the pasting of a sheet clipboard (it is refused with a message: the spaces are not mixed).
+ */
+function sheetClip(op, here) {
+  const paper = SHT.on && SHT.win == null;
+  if (op === 'paste') {
+    if (paper) return sheetClipPaste(here);
+    if (clipState.kind === 'sheet') {
+      log('Элементы листа нельзя вставить в модель — откройте лист и вставьте там', true);
+      return true;
+    }
+    return false;
+  }
+  if (!paper) return false;
+  if (op === 'dup') {
+    if (!sheetClipCopy(false) || !SCLIP) return true;
+    sheetClipPlace({ x: SCLIP.base.x + 8, y: SCLIP.base.y - 8 });
+    return true;
+  }
+  return sheetClipCopy(op === 'cut');
+}
+uiHooks.sheetClip = sheetClip;
 
 /* ---------- adding items ---------- */
 function freeSpot(sh, w, h) {
@@ -712,6 +955,7 @@ export function addPlanVp(sh, o = {}) {
     preset: o.preset || ''
   };
   if (['el', 'water', 'heat', 'vent'].includes(o.preset)) it.src.nv = true;
+  if (o.snap) vpSnapshot(it);
   sh.items.push(it);
   // no room for it: all plans of the sheet get one common scale and stand side by side
   if (crowded) arrangePlans(sh);
@@ -879,10 +1123,11 @@ export function addViewVp(sh, id, o = {}) {
   const cfg = vwOf(v);
   const layNames = cfg.layers && Object.values(cfg.layers).includes(false) ? { ...cfg.layers } : null;
   let it;
-  if (v.type === 'plan') it = addPlanVp(sh, { scale: cfg.scale || undefined, title: o.title || 'План этажа', ...o });
+  if (v.type === 'plan')
+    it = addPlanVp(sh, { scale: cfg.scale || undefined, title: o.title || 'План этажа', snap: true, ...o });
   else if (v.type === 'stage') {
     if (uiHooks.stageCapture) uiHooks.stageCapture();
-    it = addPlanVp(sh, { scale: v.st.scale || undefined, title: o.title || v.st.n, ...o });
+    it = addPlanVp(sh, { scale: v.st.scale || undefined, title: o.title || v.st.n, snap: true, ...o });
     it.src.stage = v.st.id;
   } else if (v.type === 'node') {
     const e = v.e;
@@ -908,7 +1153,7 @@ export function addViewVp(sh, id, o = {}) {
   }
   it.layNames = v.type === 'stage' ? null : layNames;
   // the calculation overlays set in the view (core/overlays.js); none — «как в модели»
-  it.ovl = cfg.ovl && Object.keys(cfg.ovl).length && (v.type === 'plan' || v.type === 'stage') ? { ...cfg.ovl } : null;
+  it.ovl = v.type === 'plan' || v.type === 'stage' ? { ...(it.ovl || {}), ...(cfg.ovl || {}) } : null;
   it.view = String(v.id);
   return it;
 }
@@ -1532,7 +1777,7 @@ function mkVpRect(kind) {
       const it =
         kind === 'cam'
           ? addCamVp(sh, { ...r, view: SHT.newCam || 'iso' })
-          : addPlanVp(sh, { ...r, preset: SHT.newPreset || '' });
+          : addPlanVp(sh, { ...r, preset: SHT.newPreset || '', snap: true });
       if (kind !== 'cam') {
         // fit the scale to the rectangle
         const b = levelBox(it.src.lv);
@@ -1793,8 +2038,9 @@ function itemPanel(sh, it) {
       )
     );
     h += fl('Слои вида', selS('data-ipp="1"', Object.entries(VP_PRESET_N), it.preset || ''));
+    h += `<div class="shlayh"><b>Видимость по разделам: ${esc(sh.name)} / ${esc(vpTitle(it))}</b></div><div class="btnrow"><button class="btn ${it.layers && Object.keys(it.layers).length ? '' : 'on'}" data-ilm="1">Как в модели</button></div>`;
     h += `<div class="shlay">${LSW_GROUPS.map(([g, n]) => {
-      const st = (it.layers || {})[g] || 'on';
+      const st = (it.layers || {})[g] || '';
       return `<div><span>${esc(n)}</span><span class="lsws">${['on', 'dim', 'off']
         .map(
           s =>
@@ -1803,7 +2049,7 @@ function itemPanel(sh, it) {
         .join('')}</span></div>`;
     }).join('')}</div>`;
     // the calculation overlays of this viewport (light calculation, Wi-Fi, captions, marks): its own «видно / тускло / нет»
-    if (it.src.k === 'plan') h += vpOvlHTML(it, esc);
+    if (it.src.k === 'plan') h += vpOvlHTML(it, esc, `${sh.name} / ${vpTitle(it)}`);
   }
   if (it.t === 'vp' && it.src.k === 'plan') {
     h += fl('Высота плана, мм (0 — всё; выше не показывается)', ip('src.planZ'));
@@ -2015,7 +2261,7 @@ function bindPanel(el) {
         }
         if (a === 'vpPlan') {
           SHT.newPreset = $('#shPre').value;
-          it = addPlanVp(sh, { lv: +$('#shLv').value, preset: SHT.newPreset });
+          it = addPlanVp(sh, { lv: +$('#shLv').value, preset: SHT.newPreset, snap: true });
         }
         if ((a === 'phDemo' || a === 'phMount') && uiHooks.phaseStage) {
           const st = uiHooks.phaseStage(a === 'phDemo' ? 'demo' : 'new');
@@ -2125,6 +2371,15 @@ function bindPanel(el) {
         it.preset = s.value;
         it.layers = s.value ? { ...VP_PRESET[s.value] } : null;
         if (it.src.k === 'plan') it.src.nv = ['el', 'water', 'heat', 'vent'].includes(s.value);
+        after();
+      })
+  );
+  el.querySelectorAll('[data-ilm]').forEach(
+    b =>
+      (b.onclick = () => {
+        pushUndo();
+        it.layers = null;
+        it.preset = '';
         after();
       })
   );
@@ -2253,7 +2508,33 @@ function bindPanel(el) {
       })
   );
 }
+/**
+ * The popup «Слои ▾» on a sheet edits the selected or entered plan viewport only (ui/layer-switch lswCtx); on the model — the model.
+ */
+lswCtx.vp = () => {
+  if (!SHT.on) return null;
+  const sh = shCur();
+  const id = SHT.ms != null ? SHT.ms : SHT.sel;
+  const it = sh && id != null ? sh.items.find(x => x.id === id) : null;
+  return it && it.t === 'vp' && it.src.k === 'plan' ? it : null;
+};
+lswCtx.title = it => `${(shCur() || {}).name || ''} / ${vpTitle(it)}`;
+lswCtx.ovSet = (it, id, st) => vpOvlSet(it, id, st);
+lswCtx.commit = it => {
+  pushUndo();
+  // an entered viewport shows its layers on the model's switches: apply them again
+  if (SHT.ms === it.id && MS.keepLayers) {
+    MS.keepLayers();
+    MS.keepLayers = applyVpLayers(it);
+  }
+  SHT.ras.delete(it.id);
+  SHT.imgs.delete(it.id);
+  changed();
+  renderPanel();
+  dirty();
+};
 function renderPanel() {
+  lswRender();
   const el = $('#secWS');
   if (!el || !SHT.on) return;
   el.innerHTML = sheetPanel();

@@ -29,6 +29,7 @@
     "src/blocks/electrical/devices.js",
     "src/blocks/electrical/din-modules.js",
     "src/blocks/electrical/elec-api.js",
+    "src/blocks/electrical/furn-load.js",
     "src/blocks/electrical/junction-boxes.js",
     "src/blocks/electrical/led-lines.js",
     "src/blocks/electrical/lights.js",

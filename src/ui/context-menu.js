@@ -9,7 +9,7 @@ import { canRemoveVertex, gripEdge, gripVertex } from '../blocks/drafting/index.
 import { snapPipes } from '../blocks/plumbing/index.js';
 import { esc, log } from '../blocks/uikit/index.js';
 import { dirty, renderState, selChanged } from '../blocks/view2d/index.js';
-import { S, documentState, hideState, pickable } from '../core/document.js';
+import { S, clipState, documentState, hideState, pickable, uiHooks } from '../core/document.js';
 import { mapEnt, samplePts } from '../core/entity-geometry.js';
 import { $, cin, cv } from '../core/env.js';
 import { P, add, sub } from '../core/geom.js';
@@ -21,9 +21,16 @@ import { promptText, refreshPrompt, submit } from './command-line.js';
 import { placePop } from './toolbar.js';
 
 /* ---------- context menu (right mouse button), clipboard ---------- */
-export let CLIPB = null;
+let CLIPB = null;
 const isHostedT = e => e.type === 'door' || e.type === 'window' || (XT[e.type] && XT[e.type].hosted);
+/** True when the program clipboard has something: the model's or the sheets'. */
+export const clipHas = () =>
+  clipState.kind === 'sheet' ? !!(uiHooks.sheetClipHas && uiHooks.sheetClipHas()) : !!CLIPB;
+/** The number of things Ctrl+C can take now: the selected elements of the model, or of the paper of a sheet (the item and its annotations). */
+export const clipSelN = () => S.sel.size + (!S.sel.size && uiHooks.sheetSel ? uiHooks.sheetSel() : 0);
+/** Copies (cut: cuts) the selection into the program clipboard: on the paper of a sheet the sheet's items, in the model the elements. */
 export function clipCopy(cut) {
+  if (uiHooks.sheetClip && uiHooks.sheetClip(cut ? 'cut' : 'copy')) return;
   const es = selEnts();
   if (!es.length) {
     log('Ничего не выбрано', true);
@@ -39,12 +46,15 @@ export function clipCopy(cut) {
     ents: JSON.parse(JSON.stringify(list)),
     base: P((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2)
   };
+  clipState.kind = 'model';
   if (cut) {
     eraseSel();
     log(`Вырезано в буфер: ${list.length}`);
   } else log(`Скопировано в буфер: ${list.length} · Ctrl+V — вставить в точку курсора`);
 }
-export function clipPaste(at) {
+/** Pastes the program clipboard; `at` — the point of the pasting; `here` — the point is set by a menu (on a sheet: paste at once, without waiting for a click). */
+export function clipPaste(at, here) {
+  if (uiHooks.sheetClip && uiHooks.sheetClip('paste', here && at ? at : null)) return;
   if (!CLIPB) {
     log('Буфер пуст', true);
     return;
@@ -83,6 +93,7 @@ export function clipPaste(at) {
   log(`Вставлено: ${made.length}` + (sn ? ' · трубы встали в ряд модульных клипс рядом с соседними' : ''));
 }
 export function dupSel() {
+  if (uiHooks.sheetClip && uiHooks.sheetClip('dup')) return;
   if (!S.sel.size) return;
   clipCopy(false);
   clipPaste(add(CLIPB.base, P(500, -500)));
@@ -191,11 +202,19 @@ export function showCtx(x, y, at) {
       HR();
     }
     const n = S.sel.size;
-    if (n) {
+    const sn = !n && uiHooks.sheetSel ? uiHooks.sheetSel() : 0;
+    if (sn) {
+      H('Элемент листа');
+      B('copyc', 'Копировать', 'Ctrl+C');
+      B('cut', 'Вырезать', 'Ctrl+X');
+      B('paste', 'Вставить здесь', 'Ctrl+V', !clipHas());
+      B('dup', 'Дублировать рядом', 'Ctrl+D');
+      HR();
+    } else if (n) {
       H(n === 1 ? esc(groupName(selEnts()[0])) : `Выбрано: ${n}`);
       B('copyc', 'Копировать', 'Ctrl+C');
       B('cut', 'Вырезать', 'Ctrl+X');
-      B('paste', 'Вставить здесь', 'Ctrl+V', !CLIPB);
+      B('paste', 'Вставить здесь', 'Ctrl+V', !clipHas());
       B('dup', 'Дублировать рядом', 'Ctrl+D');
       HR();
       B('move', 'Переместить…', '');
@@ -213,7 +232,7 @@ export function showCtx(x, y, at) {
       B('desel', 'Снять выделение', 'Esc');
       HR();
     } else {
-      B('paste', 'Вставить здесь', 'Ctrl+V', !CLIPB);
+      B('paste', 'Вставить здесь', 'Ctrl+V', !clipHas());
       B('all', 'Выбрать всё', 'Ctrl+A');
       HR();
     }

@@ -30,7 +30,7 @@ import { redo, save, undo } from '../core/history.js';
 import { selAdd, selClear } from '../core/model-api.js';
 import { NV } from '../core/xt.js';
 import { openCatalog } from './catalog.js';
-import { CLIPB, clipCopy, clipPaste, dupSel, selectSimilar } from './context-menu.js';
+import { clipCopy, clipHas, clipPaste, clipSelN, dupSel, selectSimilar } from './context-menu.js';
 import { toggleMode } from './keyboard.js';
 import { openMEP } from './mep-dialog.js';
 import { openProfiles } from './profiles-dialog.js';
@@ -133,10 +133,10 @@ export const MENUS = [
       { n: 'Отменить', k: 'Ctrl+Z', a: () => undo(), d: () => !documentState.undoS.length },
       { n: 'Вернуть', k: 'Ctrl+Y', a: () => redo(), d: () => !documentState.redoS.length },
       '-',
-      { n: 'Вырезать', k: 'Ctrl+X', a: () => clipCopy(true), d: () => !S.sel.size },
-      { n: 'Копировать', k: 'Ctrl+C', a: () => clipCopy(false), d: () => !S.sel.size },
-      { n: 'Вставить', k: 'Ctrl+V', a: () => clipPaste(cur.in ? cur.r.p : null), d: () => !CLIPB },
-      { n: 'Дублировать', k: 'Ctrl+D', a: () => dupSel(), d: () => !S.sel.size },
+      { n: 'Вырезать', k: 'Ctrl+X', a: () => clipCopy(true), d: () => !clipSelN() },
+      { n: 'Копировать', k: 'Ctrl+C', a: () => clipCopy(false), d: () => !clipSelN() },
+      { n: 'Вставить', k: 'Ctrl+V', a: () => clipPaste(cur.in ? cur.r.p : null), d: () => !clipHas() },
+      { n: 'Дублировать', k: 'Ctrl+D', a: () => dupSel(), d: () => !clipSelN() },
       { n: 'Удалить', k: 'Del', a: () => eraseSel(), d: () => !S.sel.size },
       '-',
       {

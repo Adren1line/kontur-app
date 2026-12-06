@@ -1,0 +1,36 @@
+{
+  "id": "blum-42953296",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "уточнить",
+  "name": "Крепёжный кронштейн SERVO-DRIVE (fixbracket)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "colourprimary_hg": {
+      "tag": "Blum fixbracket кронштейн SERVO-DRIVE (fixbracket)",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      173.4,
+      16,
+      57.2
+    ],
+    "kind": "servo-bracket",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "нет"
+  },
+  "ports": [],
+  "note": "файл «cad42953296_fixbracket_1_cad_bau_$sall_$acadskp_$v1» из каталога САПР Blum (номер 42953296): артикул Blum в имени не указан; фиксирующий кронштейн 173 × 16 × 57 мм; назначение по имени файла и форме, уточнить"
+}

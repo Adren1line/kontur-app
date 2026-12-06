@@ -41,7 +41,7 @@ setTimeout(() => {
     const cfg = vwOf(v);
     delete cfg.ovl;
     let it = addViewVp(sh, v.id);
-    ok(it.ovl === null, 'view without overlays: viewport «как в модели»');
+    ok(it.ovl && it.ovl.lux === 'on' && it.layers, 'view without overlays: the new viewport takes a snapshot (own state), not a live link');
     cfg.ovl = { marks: 'off', lux: 'dim' };
     it = addViewVp(sh, v.id);
     ok(

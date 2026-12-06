@@ -1,0 +1,37 @@
+{
+  "id": "blum-z10k008s",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10K008S",
+  "name": "Кабель синхронизации SERVO-DRIVE Z10K008S (80 мм)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>2": {
+      "tag": "Blum Z10K008S синхронизации SERVO-DRIVE Z10K008S (80 м",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      9.9,
+      95.9,
+      10.8
+    ],
+    "kind": "servo-cable",
+    "src": "https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "cableMm": 80
+  },
+  "ports": [],
+  "note": "каталог (стр. 464): кабель синхронизации 80 мм (нужен при двух и более приводах); модель вместе с разъёмами 96 мм"
+}

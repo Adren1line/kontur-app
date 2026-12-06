@@ -1,0 +1,40 @@
+{
+  "id": "blum-47118007",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "уточнить",
+  "name": "Буфер SERVO-DRIVE (bumper)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "05-ks-dunkelgrau": {
+      "tag": "Blum bumper SERVO-DRIVE (bumper)",
+      "col": "#d4d7da"
+    },
+    "colourprimary_hg": {
+      "tag": "Blum bumper SERVO-DRIVE (bumper)",
+      "col": "#d4d7da"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      4.1,
+      30.8,
+      42
+    ],
+    "kind": "servo-bumper",
+    "src": "https://publications.blum.com/2024/catalogue/ru/468/ (SERVO-DRIVE для MOVENTO / TANDEM: несущий профиль, держатели, привод Z10A3000.04, кабели)",
+    "catalogueArt": "нет"
+  },
+  "ports": [],
+  "note": "файл «cad47118007_bumper_1_cad_bau_$sall_$acadskp_$v1» из каталога САПР Blum (номер 47118007): артикул Blum в имени не указан; пластина-буфер с двумя отверстиями 4 × 31 × 42 мм; назначение по имени файла и форме, уточнить"
+}

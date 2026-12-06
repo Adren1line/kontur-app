@@ -1,0 +1,94 @@
+{
+  "id": "poloplast-02170",
+  "section": "plumbing",
+  "type": "sfit",
+  "brand": "Poloplast",
+  "series": "POLO-KAL NG",
+  "art": "02170",
+  "name": "Отвод DN90 15° PKB",
+  "default": false,
+  "source": "Poloplast POLO-KAL NG, model of the customer (ImageToStl, mm, Z up); ports and depths measured on the geometry by tools/gen-polokal.js; colour RAL 7035 by the manual",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Poloplast POLO-KAL NG 02170: Отвод DN90 15° PKB",
+      "col": "#d3d6d6"
+    },
+    "mat1": {
+      "tag": "Poloplast POLO-KAL NG 02170: Отвод DN90 15° PKB",
+      "col": "#1d1e20"
+    },
+    "mat2": {
+      "tag": "Poloplast POLO-KAL NG 02170: Отвод DN90 15° PKB",
+      "col": "#e9ebeb"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "elbow",
+    "dn": {
+      "a": 90,
+      "b": 90
+    },
+    "ang": 15,
+    "c": [
+      0,
+      0,
+      79.19
+    ],
+    "pipe": [
+      {
+        "id": "a",
+        "d": 90,
+        "kind": "spig",
+        "stop": 59.4
+      },
+      {
+        "id": "b",
+        "d": 90,
+        "kind": "sock",
+        "stop": 58.2
+      }
+    ],
+    "src": "02170 Отвод 90x15° PKB POLO-KAL NG"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "k",
+      "d": 90,
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "Ø90, гладкий конец: в раструб трубы на 59.4 мм"
+    },
+    {
+      "id": "b",
+      "s": "k",
+      "d": 90,
+      "p": [
+        17.95,
+        0,
+        146.18
+      ],
+      "dir": [
+        0.258819,
+        0,
+        0.9659258000000001
+      ],
+      "n": "Ø90, раструб: труба упирается на 58.2 мм"
+    }
+  ]
+}

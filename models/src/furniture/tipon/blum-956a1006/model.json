@@ -1,0 +1,51 @@
+{
+  "id": "blum-956a1006",
+  "section": "furniture",
+  "type": "tipon",
+  "brand": "Blum",
+  "series": "TIP-ON для дверей",
+  "art": "956A1006",
+  "name": "Толкатель TIP-ON 956A длинный, с амортизатором",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "<auto>1": {
+      "tag": "Blum 956A1006 TIP-ON 956A длинный, с амортизатором",
+      "col": "#c7ccd1"
+    },
+    "<auto>2": {
+      "tag": "Blum 956A1006 TIP-ON 956A длинный, с амортизатором",
+      "col": "#c7ccd1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      12,
+      115.5,
+      12
+    ],
+    "kind": "tipon-unit",
+    "form": "long-bumper",
+    "place": "unit",
+    "src": "https://publications.blum.com/2024/catalogue/ru/192/ (TIP-ON 956. короткий и 956A длинный с магнитом / с амортизатором; путь выталкивания 17 / 38 мм, смещение фиксирующей пластины 3 мм)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "frame": "plate",
+    "axis": "y",
+    "stroke": 38,
+    "strokeSrc": "каталог, стр. 192: путь выталкивания 17 мм (накладные двери до 1300 мм, петли без пружины) или 38 мм (от 1300 мм и петли с пружиной); модель — выдвинутый толкатель",
+    "tipY": -74.4
+  },
+  "ports": [],
+  "origin": [
+    7.25,
+    34.8,
+    0
+  ]
+}

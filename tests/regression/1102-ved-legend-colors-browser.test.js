@@ -56,7 +56,7 @@
       cv.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.left + c.x, clientY: r.top + c.y }));
       return [...document.querySelectorAll('.vt-ctx button')].map(b => b.textContent);
     });
-    ok(cm.length === 4 && cm.some(t => /колонкой/.test(t)) && cm.some(t => /новом листе/.test(t)), 'context menu: ' + cm);
+    ok(cm.length === 7 && cm.some(t => /Копировать/.test(t)) && cm.some(t => /колонкой/.test(t)) && cm.some(t => /новом листе/.test(t)), 'context menu: ' + cm);
     await K(() => document.querySelectorAll('.vt-ctx').forEach(m => m.remove()));
     const png = await K(() => window.__kontur.sheetCanvas(window.__kontur.shCur(), 3).toDataURL('image/png'));
     fs.writeFileSync(path.join(OUT, 'ved2-sheet-print.png'), Buffer.from(png.split(',')[1], 'base64'));

@@ -17,7 +17,7 @@ The in-floor convector from the models of the library (Aquilo FMK, `heating/conv
 | `convBuild` | 79 | в | Puts the convector into the mesh builder: the model (trough, exchanger with the stubs, end wall with the openings) stretched to the item an… |
 | `convPorts` | 100 | в | Connection points of the convector in the frame of the item: the free ends of the two stubs of the exchanger (G½″ internal, by the catalogu… |
 
-### src/blocks/heating/heating.js (1526 строк)
+### src/blocks/heating/heating.js (1528 строк)
 
 Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l…
 
@@ -50,23 +50,23 @@ Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / 
 | `ufhPath` | 698 | — | Pipe / cable path: snake (scanlines along the longest edge, alternating) or spiral (inset rings — supply and return interleaved) |
 | `ufhSnake` | 721 | — |  |
 | `ufhDraw` | 764 | — |  |
-| `ufhBuild` | 806 | — |  |
-| `XT.ufh` | 822 | — |  |
-| `ufhChecks` | 934 | — |  |
-| `mkUfh` | 981 | — |  |
-| `hasHook` | 1023 | — | Whether the radiator takes the TECE hook-up fittings (every device with pipes: not floor convectors, not electric ones) |
-| `hookRows` | 1028 | — | Rows of the radiator panel for the hook-up: scheme, pipe Ø of the mounting tubes, bypass |
-| `radFactoryT` | 1041 | — | Connection points of the factory valves (no TECE hook-up for this device: sectional, tubular, vertical, low convector without the models, a… |
-| `radPorts` | 1065 | — | Connection points T1 / T2 of the radiator in the plan format of the pipe command: [{ k, n, s, d, p, z, dir, inst, port }] |
-| `radDrawPorts` | 1087 | — | Plan marks of the connection points T1 (red) and T2 (blue) of a radiator |
-| `XT.rad` | 1100 | — |  |
-| `radFit` | 1390 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 3) |
-| `radChecks` | 1408 | — |  |
-| `mkRad` | 1447 | — |  |
-| `defineTools: rad` | 1498 | — | Радиатор / конвектор |
-| `defineTools: ufh` | 1504 | — | Тёплый пол (водяной / электрический) |
-| `initHeating` | 1512 | э | Project heating settings edited from the radiator panel (data-heat inputs) (shell 1) |
-| `heatInput` | 1515 | — |  |
+| `ufhBuild` | 808 | — |  |
+| `XT.ufh` | 824 | — |  |
+| `ufhChecks` | 936 | — |  |
+| `mkUfh` | 983 | — |  |
+| `hasHook` | 1025 | — | Whether the radiator takes the TECE hook-up fittings (every device with pipes: not floor convectors, not electric ones) |
+| `hookRows` | 1030 | — | Rows of the radiator panel for the hook-up: scheme, pipe Ø of the mounting tubes, bypass |
+| `radFactoryT` | 1043 | — | Connection points of the factory valves (no TECE hook-up for this device: sectional, tubular, vertical, low convector without the models, a… |
+| `radPorts` | 1067 | — | Connection points T1 / T2 of the radiator in the plan format of the pipe command: [{ k, n, s, d, p, z, dir, inst, port }] |
+| `radDrawPorts` | 1089 | — | Plan marks of the connection points T1 (red) and T2 (blue) of a radiator |
+| `XT.rad` | 1102 | — |  |
+| `radFit` | 1392 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 3) |
+| `radChecks` | 1410 | — |  |
+| `mkRad` | 1449 | — |  |
+| `defineTools: rad` | 1500 | — | Радиатор / конвектор |
+| `defineTools: ufh` | 1506 | — | Тёплый пол (водяной / электрический) |
+| `initHeating` | 1514 | э | Project heating settings edited from the radiator panel (data-heat inputs) (shell 1) |
+| `heatInput` | 1517 | — |  |
 
 ### src/blocks/heating/rad-hookup.js (286 строк)
 

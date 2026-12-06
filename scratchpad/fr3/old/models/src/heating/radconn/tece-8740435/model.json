@@ -1,0 +1,101 @@
+{
+  "id": "tece-8740435",
+  "section": "heating",
+  "type": "radconn",
+  "brand": "TECE",
+  "series": "Подключение радиаторов",
+  "art": "8740435",
+  "name": "Узел проходной 3/4″ EK, нижнее подключение радиаторов",
+  "default": false,
+  "source": "official TECE model (SketchUp via ImageToStl), inches, Z up; ports measured on the geometry (tools/gen-tece-radconn.js)",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 8740435"
+    },
+    "mat1": {
+      "tag": "TECE 8740435"
+    },
+    "mat2": {
+      "tag": "TECE 8740435"
+    },
+    "mat3": {
+      "tag": "TECE 8740435"
+    },
+    "mat4": {
+      "tag": "TECE 8740435"
+    }
+  },
+  "parts": [],
+  "ports": [
+    {
+      "id": "rA",
+      "s": "",
+      "d": 15,
+      "p": [
+        -25,
+        0,
+        31
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "к радиатору, A"
+    },
+    {
+      "id": "rB",
+      "s": "",
+      "d": 15,
+      "p": [
+        25,
+        0,
+        31
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "к радиатору, B"
+    },
+    {
+      "id": "pA",
+      "s": "",
+      "d": 20,
+      "p": [
+        -25,
+        0,
+        -14
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "к трубе ¾″ EK, A"
+    },
+    {
+      "id": "pB",
+      "s": "",
+      "d": 20,
+      "p": [
+        25,
+        0,
+        -14
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "к трубе ¾″ EK, B"
+    }
+  ]
+}

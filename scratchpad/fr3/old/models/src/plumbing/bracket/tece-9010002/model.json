@@ -1,0 +1,77 @@
+{
+  "id": "tece-9010002",
+  "section": "plumbing",
+  "type": "bracket",
+  "brand": "TECE",
+  "series": "TECEprofil",
+  "art": "9010002",
+  "name": "Соединительный уголок TECEprofil",
+  "default": true,
+  "source": "official TECE model (SketchUp), inches. The angle lies in the plane Y-Z (the plane of the frame), X (24 mm) is across it, i.e. along the depth of the profiles. Sheet metal: two triangular side plates (x 0..1 and 23..24) joined by the hypotenuse plate; the bottom edge of the side plates (z = 4.49) and their edge facing the profile B (y = 49.31) are bent 45 degrees inward into LUGS (ears) 4.49 mm deep: the lugs of the profile A are at z 0..4.49, y 6.84..44.49, tips 15 mm apart (x 4.49 / 19.51); the lugs of the profile B are at y 49.31..53.80, z 9.31..46.88. The lugs go into the corner grooves of the profile 9000000 and clamp its wall. The profile A lies BELOW the plane z = 4.49 (its face is that plane, the lugs sink into it up to z = 0), the profile B lies BEYOND the plane y = 49.31 (lugs up to y = 53.8); the web fills the inside of the corner, the outer corner is chamfered (docs/MODELS.md, card 'Крепёж профиля').",
+  "units": "in",
+  "axes": ["x", "y", "z"],
+  "materials": {
+    "mat0": {
+      "col": "#b9c0c7",
+      "tag": "Уголок TECEprofil (оцинк.)"
+    },
+    "mat1": {
+      "col": "#9aa1a9",
+      "tag": "Уголок TECEprofil: отверстие"
+    },
+    "mat2": {
+      "col": "#6b727a",
+      "tag": "Уголок TECEprofil: отверстие"
+    }
+  },
+  "ports": [
+    {
+      "id": "faceA",
+      "s": "",
+      "d": 0,
+      "p": [12, 25.66, 4.49],
+      "dir": [0, 0, -1],
+      "n": "лицо профиля A: плоскость z = 4,49 под боковыми пластинами; p — середина длины лапок A (y 6,84…44,49), x = 12 — середина ширины; dir — внутрь профиля A (лапки уходят в него до z = 0, на глубину 4,49)"
+    },
+    {
+      "id": "faceB",
+      "s": "",
+      "d": 0,
+      "p": [12, 49.31, 28.09],
+      "dir": [0, 1, 0],
+      "n": "лицо профиля B: плоскость y = 49,31; p — середина длины лапок B (z 9,31…46,88); dir — внутрь профиля B (лапки уходят до y = 53,8, на глубину 4,49)"
+    },
+    {
+      "id": "lugA1",
+      "s": "",
+      "d": 1,
+      "p": [4.85, 25.66, 0.35],
+      "dir": [0, 0, -1],
+      "n": "кончик левой лапки профиля A (d — толщина листа 1 мм): на глубине 4,49 от лица, x = 4,85 (7,15 мм от оси узла); лапка идёт под 45° внутрь, в угловой паз профиля"
+    },
+    {
+      "id": "lugA2",
+      "s": "",
+      "d": 1,
+      "p": [19.15, 25.66, 0.35],
+      "dir": [0, 0, -1],
+      "n": "кончик правой лапки профиля A"
+    },
+    {
+      "id": "lugB1",
+      "s": "",
+      "d": 1,
+      "p": [4.85, 53.45, 28.09],
+      "dir": [0, 1, 0],
+      "n": "кончик левой лапки профиля B: на глубине 4,49 от лица y = 49,31"
+    },
+    {
+      "id": "lugB2",
+      "s": "",
+      "d": 1,
+      "p": [19.15, 53.45, 28.09],
+      "dir": [0, 1, 0],
+      "n": "кончик правой лапки профиля B"
+    }
+  ]
+}

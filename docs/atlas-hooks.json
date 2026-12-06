@@ -3929,11 +3929,13 @@
       "title": "Расчётные наложения на плане: «видно / тускло / нет» (освещённость, Wi-Fi, воздух, подписи, значки проверок), в модели, «Чертёже» и у каждого видового экрана",
       "when": "Расчётные наложения на плане: «видно / тускло / нет» (освещённость, Wi-Fi, воздух, подписи, значки проверок), в модели, «Чертёже» и у каждого видового экрана",
       "where": "src/core/overlays.js (реестр и правило «тускло»), src/core/document.js (overlayVis, ovDraw, ovW, ovHidden); ui/layer-switch.js; views/sheet-model.js (vpOvlSet, vpOvlHTML); io/cad-export.js",
-      "how": "новое наложение — запись `{id,title,group}` в `OVERLAYS` (`core/overlays.js`) и одна проверка там, где оно рисуется: `ovDraw(id, () => …)` для подписи/разметки внутри `draw` или `ovl: '<id>'` в записи `XT.<тип>` для элемента-наложения (в состоянии «нет» его скрывает `in2d`: не рисуется, не выбирается, без привязок, но считается; «тускло» — `drawEnt0`). Состояние: модель `S.x.ovl`, видовой экран `it.ovl` («как в модели» — нет записи); контекст экрана ставит `applyVpLayers`. Все числа приглушения — `OV_DIM`; перо тоньше — `ovW(w)`. DXF: тусклое на слое `OV_DIM.dxf` (`entLayer`, `ovState.dim`). Проектный вид: `cfg.ovl` → `it.ovl` в `addViewVp`. Кэш плана листа — `layKey`. Тесты 1104–1106",
+      "how": "новое наложение — запись `{id,title,group}` в `OVERLAYS` (`core/overlays.js`) и одна проверка там, где оно рисуется: `ovDraw(id, () => …)` для подписи/разметки внутри `draw` или `ovl: '<id>'` в записи `XT.<тип>` для элемента-наложения (в состоянии «нет» его скрывает `in2d`: не рисуется, не выбирается, без привязок, но считается; «тускло» — `drawEnt0`). Состояние: модель `S.x.ovl`, видовой экран `it.ovl` («как в модели» — нет записи); контекст экрана ставит `applyVpLayers`. Все числа приглушения — `OV_DIM`; перо тоньше — `ovW(w)`. DXF: тусклое на слое `OV_DIM.dxf` (`entLayer`, `ovState.dim`). Проектный вид: `cfg.ovl` → `it.ovl` в `addViewVp`. Кэш плана листа — `layKey`. Тесты 1104–1106. Группы реестра: calc «Расчёты», eng «Подписи инженерии» (pipe, cable — подпись трассы и номер группы у устройства, duct, freon «Ф…», ufh — тёплый пол и кондиционеры, len), zone «Зоны» (swing — дуги открывания дверей и створок, окон, стеклянных дверей), room «Подписи помещений» (ceil, roomlbl — подпись пола-помещения, floor — уклоны и отметки), mark. Служебных зон обслуживания и зон ванной в программе не рисуется. Тесты 1113–1114",
       "tests": [
         "1104-calc-overlays",
         "1105-calc-overlays-browser",
-        "1106-calc-overlays-ui"
+        "1106-calc-overlays-ui",
+        "1113-labels-overlays",
+        "1114-labels-overlays-browser"
       ],
       "rules": [],
       "nav": true,
@@ -3983,13 +3985,120 @@
       "title": "Назначенный цвет проводов группы или трассы",
       "when": "Назначенный цвет проводов группы или трассы",
       "where": "electrical/elec-api.js: `elecGroupWireColor(n, цвет)`, `elecWireColor(w, цвет)`; electrical/wire-colors.js: `WIRE_PALETTE`, `wireColorWarn`; electrical/cables.js: `wireColor`; ui/mep-dialog.js: `wcCell`; electrical/wire-xt.js (поле `wc`)",
-      "how": "данные: `S.elec.groups[].wc` и `wire.wc` (пусто — авто); `wireColor(e)`: свой цвет трассы, затем при режиме `colorBy:'assigned'` — цвет группы, далее прежние режимы; режим включается сам при первом назначении; те же цвета берут план, 3D (ключ wire-xt), IFC, поток (`wire-flow.js`), однолинейная схема (`elecSchemeSvg`), образцы линий ведомостей; предупреждение о контрасте — `wireColorWarn`. Тест 1101",
+      "how": "данные: `S.elec.groups[].wc` и `wire.wc` (пусто — авто); `wireColor(e)`: свой цвет трассы, затем цвет группы (в любом режиме: назначенный вручную сильнее автоматического), далее режимы «по группам» и «по назначению»; режим включается сам при первом назначении; те же цвета берут план, 3D (ключ wire-xt), IFC, поток (`wire-flow.js`), однолинейная схема (`elecSchemeSvg`), образцы линий ведомостей; предупреждение о контрасте — `wireColorWarn`. Тест 1101. Поле «Цвет провода» пишет `wireSet` (`wire-xt.js`, общий сеттер строки не принимал); «Собрать проводку» переносит `wc` трассы на новую между теми же концами. Тесты 1120, 1121",
       "tests": [
-        "1101-wire-colors"
+        "1101-wire-colors",
+        "1120-jbox-group-wires",
+        "1121-jbox-group-wires-browser"
       ],
       "rules": [],
       "nav": true,
       "from": "fs2 (легенда, цвет проводов), 2026-12-07"
+    },
+    {
+      "id": "nav-vp-own-visibility",
+      "target": {
+        "kind": "block",
+        "name": "views"
+      },
+      "title": "Видимость разделов и расчётов у экрана листа своя: окно «Слои ▾» и свойства экрана правят только выбранный/активный экран; новый экран получает снимок",
+      "when": "Видимость по разделам («Слои ▾», «Видимость по разделам») и «Расчёты и подписи» у видового экрана на листе; один и тот же вид на разных листах с разными настройками",
+      "where": "src/blocks/views/sheet-model.js (vpSnapshot, applyVpLayers, vpOvlSet), src/blocks/views/sheet-ui.js (lswCtx.vp / title / ovSet / commit, addPlanVp с `snap: true`, панель экрана), src/ui/layer-switch.js (окно правит lswVp() вместо модели), src/core/document.js (lswCtx)",
+      "how": "Состояние — в самом экране: `it.layers` (разделы LSW_GROUPS: on/dim/off) и `it.ovl` (наложения); нет записи — «как в модели» (старые экраны). Новый экран «На лист» (addViewVp, кнопки листа) получает снимок `vpSnapshot` — своё, не живая ссылка. Окно «Слои ▾» при выбранном или активном (двойной клик) плановом экране правит ТОЛЬКО его (`lswCtx.vp()`), заголовок «Видимость: <лист> / <вид>»; у активного экрана после правки слои применяются заново (`lswCtx.commit`). Отрисовка, печать/PDF и DXF берут `applyVpLayers` / `ovState.vp`. Кнопка «Как в модели» сбрасывает. Тесты 1115–1116",
+      "tests": [
+        "1115-vp-own-visibility",
+        "1116-vp-own-visibility-browser"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "fo3"
+    },
+    {
+      "id": "nav-electrical-wire-group",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Группа, сечение и подпись кабеля у распаячной коробки",
+      "when": "Группа, сечение и подпись кабеля у распаячной коробки, кабель не той группы",
+      "where": "commands/commands.js `mkWire` → `grpNow`; electrical/wiring.js `wireGroupIssues`; electrical/junction-boxes.js (проверка «разных групп»); view2d/render.js `drawWire` (подпись `гр.N · сечение`)",
+      "how": "группа нарисованного кабеля — группа потребителя на дальнем конце; щит и распаячная коробка группы не имеют (коробка хранит текущую группу на момент установки), выключатель — после потребителей; кабель между коробками и щитом берёт группу кабелей на коробке. Сечение — `groupOf(group).cable`, цвет — `wireColor`. Старый кабель не своей группы не перекрашивается: замечание проверки `wireGroupIssues`; разные группы в одном соединении коробки — замечание `jbAll`. Тесты 1120, 1121",
+      "tests": [
+        "1120-jbox-group-wires",
+        "1121-jbox-group-wires-browser"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "fr3, 2026-12-07"
+    },
+    {
+      "id": "nav-furniture-leg-model",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "Ножки мебели из модели (кухня, шкаф на опорах, корпусная мебель на ножках)",
+      "when": "Поменять или добавить ножки корпуса, их высоту, места или модель",
+      "where": "furniture/hw-models.js: `hwLegPut(mb, x, y, z0, z1, ang, map, flip)`, `hwLegsPut(mb, [x0,y0,x1,y1], z0, z1, {inset, yb, mid, map, flip})`; вызовы: cabinets.js `cabBuild`, kitchen.js `kitBuild` (нижний модуль), casework.js `cwMeshes` (`base: 'legs'`); данные: models/src/furniture/leg/kleg-100/model.json (`meta.leg`)",
+      "how": "высота = `z1 − z0` (опоры кухни `cfg.legs`, шкаф 100, корпусная мебель `G.zb`); шток (`rod`) растягивается, втулка с площадкой (`clip`) едет, пята (`sole`) на полу; ниже `meta.leg.min` втулка на пяте; пока модель не загружена, ножек нет; ключи кэша 3D: `hwReady`, `kitModelsReady`. Тесты 1117–1119",
+      "tests": [
+        "1117-kitchen-leg-model",
+        "1118-kitchen-leg-browser",
+        "1119-kitchen-leg-bill"
+      ],
+      "nav": true,
+      "rules": []
+    },
+    {
+      "id": "nav-finishes-fp3",
+      "target": {
+        "kind": "block",
+        "name": "finishes"
+      },
+      "title": "Концы панелей отделки у углов и примыканий стен",
+      "when": "Концы панелей отделки у углов и примыканий стен",
+      "where": "finishes/finishing.js (`zoneX`, `bevelRects`, `planPieces`, `sideObstacles`), finishes/finish-path.js (`facePath` ends:'out', `panelMesh`/`panelPlan` bev)",
+      "how": "Зона отделки хранит x0/x1 по оси стены. Концы считает `zoneX(w,z)`: зона от торца (≤5 мм) идёт до ребра внешнего угла по контуру `wallInfo.lp` (`facePath(..., {ends:'out'})`), зона, заданная вручную, не меняется. Внутренний угол, T- и косые примыкания режет `sideObstacles` (контур примыкающей стены `wallInfo(o).poly`); у стены-препятствия есть наклоны граней `k0/k1` (мм сдвига на мм глубины), `bevelRects` сдвигает конец панели на линию грани и ставит `ka/kb`, по ним `panelMesh`/`bevelBox` (3D) и `panelPlan`/`planPieces` (план) ведут торец по грани соседней стены на любой глубине. План и 3D берут концы из одних функций. Тест 1126, 1127",
+      "tests": [],
+      "rules": [],
+      "nav": true,
+      "from": "docs/NAVIGATION.md, «Готовые ответы»"
+    },
+    {
+      "id": "nav-views-clipboard",
+      "target": {
+        "kind": "block",
+        "name": "views"
+      },
+      "title": "Буфер обмена Ctrl+C / X / V / D на листах и между листами",
+      "when": "Буфер обмена Ctrl+C / X / V / D на листах и между листами",
+      "where": "views/sheet-ui.js: `sheetClip(op, here)`, `sheetClipCopy`, `sheetClipPlace`; ui/context-menu.js: `clipCopy` / `clipPaste` / `dupSel` / `clipHas` / `clipSelN`; core/document.js: `clipState.kind`",
+      "how": "один буфер программы: `clipState.kind` = 'model' | 'sheet' (последнее копирование); модельный буфер `CLIPB` в ui/context-menu.js, листовой `SCLIP` в sheet-ui.js. `clipCopy/clipPaste/dupSel` сначала спрашивают `uiHooks.sheetClip`: на бумаге листа он работает (элемент `SHT.sel` + выделенные пометки `e.vp==='P<id>'` + пометки над копируемым видом `e.vp===it.id`), в модели отказывает только на вставку набора листа. Вставка: Ctrl+V включает `SHT.paste` (рамка за курсором, `sheetClipGhost`), щелчок в `sheetDown` вызывает `sheetClipPlace` (новые id, база — левый верхний угол, один `pushUndo`), Esc — `sheetEsc`. Ведомость копируется элементом `src:{vid,part}`, настройки лежат в `S.x.ved`, не пересоздаются; удалённая ведомость не вставляется",
+      "tests": [
+        "1123-sheet-clipboard",
+        "1124-sheet-clipboard-browser"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "fc3, 2026-12-07"
+    },
+    {
+      "id": "nav-furniture-blum-opening",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "Открывание двери и ящика Blum: BLUMOTION, TIP-ON, TIP-ON BLUMOTION, SERVO-DRIVE",
+      "when": "Открывание двери и ящика Blum: BLUMOTION, TIP-ON, TIP-ON BLUMOTION, SERVO-DRIVE (модель, выбор, спецификация, электрика)",
+      "where": "tools/gen-blum.js: `classifyAdd`, `buildBm`, `bakeFrame` (данные моделей); furniture/hw-models.js: `HW_DMP`, `HW_TIP`, `HW_DOPEN`, `hwPutDamper`, `hwPutTipOn`, `hwPutTipBm`, `hwTipBmPick`, `hwPutServoDrive`, `hwPutServoBase`, `hwServoWatts`, `hwDoorDamperRows`, `hwDrawerOpenRows`; furniture/casework.js (`cwMeshes`, `cwHardware`, хук `elecLoad`), furniture/cabinets.js (`cabDoorExtras`, `cabDrawerExtras`); furniture/casework-ui.js (выборы `dmp`, `tip`, `dopen`); electrical/furn-load.js: `furnConsumers`, `furnSocketW`; electrical/checks-electrical.js (`furn-socket`); ui/mep-dialog.js (`groupStats`)",
+      "how": "поля `cfg.dmp` (доводчик двери), `cfg.tip` (TIP-ON с адаптером при ручке «без ручек»), `cfg.dopen` (ящик: plain / bm / tipbm / servo); пусто — как раньше, старые проекты и строки спецификации не меняются; мебель с `dopen:'servo'` отдаёт хук `XT.<тип>.elecLoad` (72 Вт из `meta.elec` блока питания Z10NE04UG), розетка внутри мебели или ближе 300 мм получает эту нагрузку в группу щита; нет розетки или группы — предупреждение `furn-socket`. Блока питания на DIN-рейку у Blum нет. Тесты 1107, 1108",
+      "tests": [
+        "1107-furniture-blum-tipon-servo",
+        "1108-furniture-blum-tipon-servo-browser"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "fm3 (Blum: BLUMOTION, TIP-ON, SERVO-DRIVE), 2026-12-07"
     }
   ]
 }

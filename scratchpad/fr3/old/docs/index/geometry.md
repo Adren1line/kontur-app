@@ -1,0 +1,154 @@
+# Указатель блока geometry — Геометрия
+
+Паспорт блока: `src/blocks/geometry/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
+
+### src/core/csg.js (336 строк)
+
+Constructive solid geometry on polygon meshes with BSP trees (union, subtract, intersect)
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `csgSub` | 15 | — |  |
+| `csgDot` | 16 | — |  |
+| `csgCross` | 17 | — |  |
+| `csgLen` | 18 | — |  |
+| `csgLerp` | 19 | — |  |
+| `csgPlaneOf` | 22 | — | Plane through three points: { n, w } with n·p = w |
+| `csgPoly` | 37 | — |  |
+| `csgFlip` | 41 | — |  |
+| `csgSplit` | 48 | — | Splits polygon p by plane pl into the four lists |
+| `CsgNode` | 90 | — | BSP node |
+| `csgUnion` | 176 | э | A ∪ B (building 1) |
+| `csgSubtract` | 190 | э | A − B (building 2) |
+| `csgIntersect` | 205 | — | A ∩ B |
+| `prismSolid` | 223 | э | Prism: 2D polygon (array points [u, v]) in a plane frame { o, u, v, n } extruded along n from t0 to t1 (building 2, shell 1) |
+| `csgEarClip` | 263 | — | Ear clipping of a simple CCW polygon (array points); returns triangles as point triples |
+| `solidVolume` | 301 | э | Volume of a closed polygon solid, mm³ (divergence theorem) (building 1) |
+| `csgPolyArea` | 307 | э | Area of a planar polygon, mm² (building 1) |
+| `solidBBox` | 316 | э | Bounding box of a polygon solid (building 1) |
+| `csgFrame` | 328 | э | Orthonormal frame of a plane with normal n: u horizontal when possible (for walls: along, v up) (building 1, shell 1) |
+
+### src/core/geom.js (282 строк)
+
+2D vector math and geometric predicates (points, segments, arcs, polygons)
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `P` | 9 | э | geometry (building 22, drafting 13, electrical 11, hvac 11, plumbing 6, finishes 5, furniture 5, io 5, shell 5, network 4, view2d 4, views 4, samples 3, view3d 3, commands 2, routing 2, agent 1, catalog 1, checks 1, heating 1, model 1) |
+| `add` | 10 | э | (building 22, drafting 10, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, view2d 3, commands 2, views 2, agent 1, heating 1, model 1, network 1, routing 1) |
+| `sub` | 11 | э | (building 21, drafting 11, plumbing 10, furniture 8, finishes 7, electrical 6, hvac 4, shell 4, views 4, io 3, view2d 3, commands 2, samples 2, agent 1, heating 1, model 1, network 1, routing 1, view3d 1) |
+| `mul` | 12 | э | (building 23, drafting 9, finishes 9, furniture 7, electrical 6, hvac 5, plumbing 5, io 3, shell 3, views 3, commands 2, view2d 2, agent 1, heating 1, model 1, network 1, routing 1) |
+| `dot` | 13 | э | (building 15, plumbing 9, drafting 7, finishes 6, electrical 5, furniture 4, views 3, commands 2, hvac 2, samples 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
+| `cross` | 14 | э | (drafting 3, building 2, io 2, view2d 2, commands 1, heating 1, hvac 1, plumbing 1) |
+| `len` | 15 | э | (drafting 4, building 2, commands 2, io 1, model 1, plumbing 1) |
+| `dist` | 16 | э | (building 21, plumbing 14, drafting 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, shell 3, view2d 3, views 3, commands 2, io 2, samples 2, agent 1, heating 1, model 1, routing 1, view3d 1) |
+| `nrm` | 17 | э | (building 10, drafting 9, electrical 5, furniture 4, finishes 3, hvac 3, commands 2, plumbing 2, shell 2, view2d 2, views 2, heating 1, io 1, model 1, routing 1, view3d 1) |
+| `ang` | 21 | э | (drafting 11, building 5, finishes 3, electrical 2, view2d 2, commands 1, furniture 1, io 1, model 1, plumbing 1, shell 1) |
+| `polar` | 22 | э | (drafting 9, view2d 2, building 1, furniture 1, io 1, model 1, shell 1) |
+| `mid` | 23 | э | (building 13, drafting 9, hvac 4, electrical 3, finishes 2, plumbing 2, view2d 2, commands 1, furniture 1, heating 1, io 1, model 1, shell 1, views 1) |
+| `rotP` | 24 | э | (drafting 4, building 1, commands 1, model 1) |
+| `nAng` | 31 | э | (drafting 7, io 1, shell 1, uikit 1, view2d 1) |
+| `sweepOf` | 32 | э | (drafting 6, io 1) |
+| `angIn` | 36 | э | (drafting 3, model 1, view2d 1) |
+| `fmt` | 37 | э | (building 18, shell 12, views 8, drafting 7, finishes 6, hvac 6, plumbing 6, electrical 3, commands 2, network 2, routing 2, furniture 1, uikit 1, view2d 1, view3d 1) |
+| `fmtMoney` | 41 | э | (shell 1) |
+| `clamp` | 42 | э | (building 8, electrical 8, drafting 5, plumbing 4, shell 3, commands 2, finishes 2, hvac 2, io 2, view2d 2, furniture 1, routing 1, view3d 1) |
+| `segPt` | 43 | э | (building 11, plumbing 9, electrical 8, hvac 5, finishes 4, drafting 3, furniture 3, commands 2, network 2, io 1, model 1, shell 1, view2d 1, views 1) |
+| `segSeg` | 50 | э | (hvac 3, electrical 1, model 1, plumbing 1, view2d 1) |
+| `lineLine` | 60 | э | (drafting 1, view2d 1) |
+| `segCirc` | 66 | э | (model 1, view2d 1) |
+| `circCirc` | 80 | э | (model 1) |
+| `arc3` | 89 | э | (drafting 1, io 1) |
+| `onArc` | 111 | э | (view2d 2, model 1) |
+| `polyArea` | 112 | э | (building 8, drafting 5, electrical 2, finishes 2, furniture 2, heating 2, hvac 2, agent 1, commands 1, io 1, network 1) |
+| `polyCentroid` | 121 | э | (building 7, electrical 2, network 2, shell 2, commands 1, drafting 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
+| `inPoly` | 143 | э | (building 16, plumbing 8, electrical 7, furniture 6, hvac 6, drafting 4, finishes 3, commands 1, heating 1, model 1, network 1) |
+| `convexHull` | 152 | э | (building 1, catalog 1, plumbing 1) |
+| `filletPoly` | 179 | э | Rounds the corners of a closed polygon (building 1) |
+| `arcPts` | 228 | э | Points of the short arc around C from P1 to P2 (both on the circle), including the ends (building 1) |
+| `triPolyXY` | 238 | э | polygon helpers (building 3, finishes 1) |
+
+### src/core/loft.js (76 строк)
+
+Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `seRing` | 12 | э | (plumbing 5, electrical 4, hvac 1) |
+| `ringAt` | 27 | э | (plumbing 3) |
+| `ringScale` | 30 | э | (plumbing 2) |
+| `sanCap` | 33 | э | (plumbing 2, electrical 1) |
+| `sanStrip` | 47 | э | (electrical 3, plumbing 2, finishes 1) |
+| `sanLoft` | 55 | э | (plumbing 5, electrical 4, hvac 1) |
+| `sanRingSolid` | 60 | э | (plumbing 1) |
+| `sanPipe` | 71 | э | polyline pipe with real bends (quadratic arcs at corners) (plumbing 4) |
+| `sanShade` | 76 | э | (electrical 1, plumbing 1) |
+
+### src/core/mesh.js (805 строк)
+
+MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK)
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `meshState` | 13 | э | Mutable state of this module that other modules read or change (view3d 3, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1) |
+| `segQ` | 18 | э | (plumbing 1) |
+| `ribSweep` | 28 | э | A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between r and r - depth (electrical 1, plumbing 1) |
+| `ringBasis` | 54 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |
+| `ringBand` | 68 | э | A thin ring on a round pipe (a bead, a tape): a surface of revolution about the axis through c along the unit vector u with the profile pro… (hvac 1) |
+| `helixRidge` | 97 | э | A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit u), one turn per pitch, n… (hvac 1) |
+| `extrude` | 128 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
+| `earClip` | 151 | — | Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping |
+| `extrudeLoops` | 184 | в | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
+| `mitreRing` | 266 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
+| `flexRoundR` | 301 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
+| `roundPath` | 304 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
+| `MB` | 376 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
+
+### src/core/profile.js (232 строк)
+
+Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `profileSource` | 21 | э | Registers the source of the models (called by the library of models when it loads) (catalog 1) |
+| `profileId` | 25 | э | Id of the default profile model of a brand (e.g. 'tece-9000000') or null (plumbing 3, building 1) |
+| `angleId` | 29 | э | Id of the default connecting angle model of a brand (e.g. 'tece-9010002') or null (plumbing 3, building 1) |
+| `profileFind` | 37 | э | Record of the first model of a section and type whose `meta` matches: every key of `match` equals the value in the meta, or (when the meta… (electrical 1) |
+| `profileInfo` | 42 | э | Database record of a profile or fitting model (article, name, section size, inertia …) or null (plumbing 2, electrical 1) |
+| `profileLoad` | 46 | э | Starts the load of the geometry of a model (once) and tells whether it is ready: the generator that waits for a model asks with this (electrical 1) |
+| `profileReady` | 50 | э | True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started) (building 2, plumbing 2, electrical 1) |
+| `profileProps` | 58 | э | Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and along v, an equivalen… (building 1) |
+| `profileExtrude` | 82 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (building 2, plumbing 2, electrical 1, furniture 1) |
+| `angleSeat` | 147 | — | Seat of the connecting angle in the model's own axes, from the ports of the model: { c: [x, y, z] } — the point where the face of the profi… |
+| `profileAngle` | 159 | э | Puts the connecting angle into a joint: P — the point where the face of the profile A meets the face of the profile B, ey — the unit vector… (plumbing 2, building 1) |
+| `modelPlace` | 174 | э | Puts a whole model (all its parts) of the library into a mesh builder: map(x, y, z) places a point of the model (axes of the model after it… (building 1) |
+| `profileBars` | 181 | — | Cutting plan: the pieces (mm) go into stock bars of the given length (first fit decreasing, 3 mm per cut); pieces longer than a bar are spl… |
+| `profileSpecRows` | 203 | э | Specification rows of the profile parts of one element: [[key, name, q, unit, extra]] — metres of the profile, the stock bars (the quantity… (plumbing 2, building 1) |
+| `profileRowPut` | 222 | э | Puts one row of profileSpecRows (or an ordinary [key, name, q, unit] row) through put(section, key, {name, u}, f); the rows with pieces acc… (building 1, plumbing 1) |
+
+### src/core/sanity.js (91 строк)
+
+Limits of numbers and the checks of a project's shape: coordinates and sizes are bounded (no Infinity, NaN or 1e300 gets into the document), and a project that…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `COORD_MAX` | 9 | э | Largest \|coordinate\| in millimetres that may be entered or imported (10 km) (io 1, shell 1, uikit 1) |
+| `SIZE_MAX` | 11 | э | Largest \|size\| (thickness, width, height, radius…) in millimetres that a field of the properties panel accepts by default (uikit 1) |
+| `numSane` | 16 | э | True for a finite number with \|v\| <= max (agent 1, drafting 1, io 1, shell 1) |
+| `ptSane` | 18 | э | True for a point {x, y} whose coordinates are finite and within COORD_MAX (commands 1, shell 1) |
+| `entBad` | 21 | э | Why an element of a loaded project cannot be used (null when it can): a non-number or out-of-range coordinate, NaN/Infinity, a missing id/t… (commands 1, drafting 1, io 1, model 1) |
+| `docShapeError` | 58 | э | Checks the form of a parsed project ({ents, layers, …}); returns a message in Russian or null when it is fit to be loaded (io 1, model 1) |
+| `quarantineEnts` | 82 | э | Removes from o.ents the elements entBad() rejects; returns [{id, type, why}] of the removed ones (o.nextId is repaired when it is missing) (model 1) |
+
+### src/core/solids.js (165 строк)
+
+Generic solids: prisms from polygons, slabs, rounded treads
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `prism3` | 10 | э | (furniture 2, building 1, finishes 1, hvac 1) |
+| `slabXY` | 35 | э | (building 1, furniture 1, views 1) |
+| `isConvex2` | 47 | — |  |
+| `prismPoly` | 61 | э | Extrudes any simple 2D polygon (profile coords a, b; either winding) between t0..t1; map(a, b, t) → [x, y, z] (building 1, finishes 1) |
+| `roundTread` | 85 | э | rounded corners of a tread (лучковая ступень): front corners on chosen sides (building 1) |
+| `slabCut` | 121 | э | A horizontal slab z0…z1 over the polygon `outer` ([[x,y]…]) with holes (sink cut-outs and the like) (furniture 2, plumbing 1) |

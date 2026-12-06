@@ -1,0 +1,32 @@
+{
+  "id": "omoikiri-ksink-540x440",
+  "section": "plumbing",
+  "type": "ksink",
+  "brand": "Omoikiri",
+  "series": "",
+  "art": "уточнить",
+  "name": "Omoikiri, кухонная мойка из нержавеющей стали, одна чаша 540×440×201 (фланец)",
+  "default": true,
+  "source": "customer OBJ (detail 1 of the assembly «Мойка, смеситель Omoikiri»), mm, Z up; the flange at Z 199..201, the bowl below it, the overflow slot in the wall at Y 440 (the back); axes turned by 180° about Z: the back of the sink is Y = 0 of the item, the flange top is Z = 0, the middle of the flange is X = 0",
+  "units": "mm",
+  "axes": ["-x", "-y", "z"],
+  "origin": [330.3, 440, 201],
+  "materials": {
+    "mat0": { "tag": "Мойка, нержавеющая сталь" },
+    "mat1": { "tag": "Кромка фланца" },
+    "mat2": { "tag": "Перелив" }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "ksink",
+    "w": 540,
+    "d": 440,
+    "depth": 201,
+    "bw": 491,
+    "bd": 405,
+    "by": 15,
+    "drainX": 0,
+    "drainY": 146
+  },
+  "ports": []
+}

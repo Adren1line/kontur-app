@@ -326,7 +326,8 @@ function aclDraw(e, color, o, ghost) {
           ctx.fillText(`i=${r.s == null ? '—' : (r.s * 100).toFixed(1).replace('.', ',')} %`, s.x, s.y);
         });
         ctx.fillStyle = c;
-      } else if (r.i === 1 || r.L * view.k > 200) ctx.fillText(`Ф ${ACP[capOf(e)][0]}+${ACP[capOf(e)][1]}`, s.x, s.y);
+      } else if (r.i === 1 || r.L * view.k > 200)
+        ovDraw('freon', () => ctx.fillText(`Ф ${ACP[capOf(e)][0]}+${ACP[capOf(e)][1]}`, s.x, s.y));
     }
     if (o.sel || o.hover || view.k > 0.12)
       e.pts.forEach((p, i) => {

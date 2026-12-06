@@ -1,0 +1,175 @@
+{
+  "id": "merlin-gerin-rcd-2p",
+  "section": "electrical",
+  "type": "din",
+  "brand": "Merlin Gerin",
+  "series": "Multi 9",
+  "art": "уточнить",
+  "name": "Merlin Gerin Multi 9, УЗО 2P (2 модуля)",
+  "default": false,
+  "source": "owner OBJ (SketchUp, ImageToStl) of the archive el1, folder «Interrupteur+diffrentiel+30A+merlin+grin», mm, Z up; 2 модуля, рычаг, кнопка «тест»; бренд из имени папки; по решению владельца 2026-12-06 используется как УЗО, на модели надпись DPN vigi. Item frame: x across (left edge = 0), the rail seat (rear feet) at y = 0, the front at -y, z = 0 on the axis of the rail (middle of the height).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    74.5,
+    38.5
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Аппарат щита: Корпус"
+    },
+    "mat1": {
+      "tag": "Аппарат щита: Рычаг и окна"
+    },
+    "mat2": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat3": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat4": {
+      "tag": "Аппарат щита: деталь"
+    },
+    "mat5": {
+      "tag": "Аппарат щита: Рычаг"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kinds": [
+      "uzo",
+      "uzoF",
+      "uzoA"
+    ],
+    "mod": 2,
+    "poles": 2,
+    "w": 36,
+    "from": "Interrupteur+diffrentiel+30A+merlin+grin",
+    "note": "по решению владельца: используется как УЗО; на модели надпись DPN vigi"
+  },
+  "terminalSeeds": {
+    "t": [
+      [
+        22.5,
+        -16.25
+      ],
+      [
+        31.5,
+        -23.25
+      ]
+    ],
+    "b": [
+      [
+        22.5,
+        -26.75
+      ],
+      [
+        31.5,
+        -26.75
+      ]
+    ]
+  },
+  "ports": [
+    {
+      "id": "t0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        22.5,
+        58.25,
+        77
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма верхняя 1: окно 5.5×5 мм, глубина 11.5 мм",
+      "size": [
+        5.5,
+        5
+      ],
+      "depth": 11.5,
+      "pole": 0
+    },
+    {
+      "id": "t1",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        31.5,
+        51.25,
+        77
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма верхняя 2: окно 5.5×7 мм, глубина 11.5 мм",
+      "size": [
+        5.5,
+        7
+      ],
+      "depth": 11.5,
+      "pole": 1
+    },
+    {
+      "id": "b0",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        22.5,
+        47.75,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма нижняя 1: окно 5.5×14 мм, глубина 11.5 мм",
+      "size": [
+        5.5,
+        14
+      ],
+      "depth": 11.5,
+      "pole": 0
+    },
+    {
+      "id": "b1",
+      "s": "terminal",
+      "d": 0,
+      "p": [
+        31.5,
+        47.75,
+        0
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "align": false,
+      "mirrorX": false,
+      "n": "клемма нижняя 2: окно 5.5×14 мм, глубина 11.5 мм",
+      "size": [
+        5.5,
+        14
+      ],
+      "depth": 11.5,
+      "pole": 1
+    }
+  ]
+}

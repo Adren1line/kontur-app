@@ -1,0 +1,105 @@
+{
+  "id": "tece-718005",
+  "section": "plumbing",
+  "type": "fit",
+  "brand": "TECE",
+  "series": "TECEflex",
+  "art": "718005",
+  "name": "Направляющий уголок для трубы 14-16",
+  "default": false,
+  "source": "official TECE model (SketchUp pack tece-p1), inches, Z up; axes of the model are kept; the pipe ports and the stops are found by tools/tece-fit-gen.js",
+  "units": "in",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "TECE 718005: Направляющий уголок для трубы 14-16",
+      "col": "#eceff1"
+    },
+    "mat1": {
+      "tag": "TECE 718005: Направляющий уголок для трубы 14-16",
+      "col": "#eceff1"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "fit": "guide",
+    "d": [
+      16
+    ],
+    "c": [
+      0,
+      0,
+      15
+    ],
+    "bend": {
+      "corner": [
+        0,
+        0,
+        15
+      ],
+      "legA": [
+        1,
+        0,
+        0
+      ],
+      "legB": [
+        0,
+        0,
+        1
+      ],
+      "aVert": false,
+      "R": 95,
+      "lenA": 0,
+      "lenB": 11,
+      "tipA": [
+        95,
+        0,
+        15
+      ],
+      "tipB": [
+        0,
+        0,
+        121
+      ]
+    },
+    "src": "718005 Направляющий уголок для трубы 14-16"
+  },
+  "ports": [
+    {
+      "id": "a",
+      "s": "",
+      "d": 16,
+      "p": [
+        95,
+        0,
+        15
+      ],
+      "dir": [
+        1,
+        0,
+        0
+      ],
+      "n": "труба Ø16, горизонтальный выход"
+    },
+    {
+      "id": "b",
+      "s": "",
+      "d": 16,
+      "p": [
+        0,
+        0,
+        121
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "труба Ø16, вертикальный выход"
+    }
+  ]
+}

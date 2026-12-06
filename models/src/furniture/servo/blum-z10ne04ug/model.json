@@ -1,0 +1,54 @@
+{
+  "id": "blum-z10ne04ug",
+  "section": "furniture",
+  "type": "servo",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "Z10NE04UG",
+  "name": "Блок питания SERVO-DRIVE Z10NE04UG (США / Канада)",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "Black": {
+      "tag": "Blum Z10NE04UG питания SERVO-DRIVE Z10NE04UG (США / Кан",
+      "col": "#d9dcdf"
+    },
+    "NickelPlated": {
+      "tag": "Blum Z10NE04UG питания SERVO-DRIVE Z10NE04UG (США / Кан",
+      "col": "#d9dcdf"
+    },
+    "6-ks-schwarz": {
+      "tag": "Blum Z10NE04UG питания SERVO-DRIVE Z10NE04UG (США / Кан",
+      "col": "#d9dcdf"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      162.3,
+      281,
+      33.5
+    ],
+    "kind": "servo-psu",
+    "place": "psu",
+    "src": "https://publications.blum.com/2024/catalogue/ru/385/ (блок питания Z10NE04.., держатель блока питания Z10NG000 / Z10NG120, кабель Z10K0009, кабель синхронизации Z10K008S / 120S)",
+    "catalogueArt": "есть (имя файла = артикул)",
+    "elec": {
+      "w": 72,
+      "wSrc": "Blum d2.blum.com (BEC003, «72 watt power supply»), Würth / Blum spec sheet BZ10NE04UG2: «rated output 72 W», «nominal voltage 100–240 V», 50/60 Hz, «power cord length 2 m»; в каталоге Blum 2024–2025 (стр. 385) напряжение, мощность и ток не указаны",
+      "vin": "100–240 В",
+      "hz": "50/60",
+      "cord": 2,
+      "cordSrc": "каталог, стр. 385: «output flex 2 m», сетевой шнур 1,5–1,8 м с вилкой",
+      "locatesIn": "в шкафу (держатель к стене Z10NG120 или к полу Z10NG000), не на DIN-рейке; питание — от розетки"
+    }
+  },
+  "ports": [],
+  "note": "исполнение с вилкой США (каталог, стр. 464–468: Z10NE04UG — US/CA); для России каталог называет Z10NE04EF (BG/ET/LT/LV/RO/RU/UK), моделей нет"
+}

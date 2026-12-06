@@ -1,0 +1,45 @@
+{
+  "id": "blum-38c315b3-1",
+  "section": "furniture",
+  "type": "hinge",
+  "brand": "Blum",
+  "series": "COMPACT BLUMOTION",
+  "art": "38C315B3.1",
+  "name": "Петля COMPACT BLUMOTION, модель из каталога владельца",
+  "default": false,
+  "source": "owner catalogue «Blum OBJ» (ImageToStl OBJ), mm, Z up, axes of the file kept; art = file name",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Blum 38C315B3.1 петля",
+      "col": "#cfd3d8"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      39.7,
+      73.6,
+      83.5
+    ],
+    "kind": "hinge",
+    "cupAxis": "y",
+    "cupX": -18.6,
+    "cupD": 36,
+    "doorY": 9.7,
+    "cupDepth": 6.1,
+    "frame": "own",
+    "scale": 0.007,
+    "scaleNote": "масштаб файла неверен; цилиндр чаши = 5000 единиц файла ↔ Ø35 мм → 0,007 (вершины пересчитаны при импорте)",
+    "faceFrame": true,
+    "overlay": "накладная (полное наложение), 107°, глубина чаши 7/16″ — blum.com, COMPACT BLUMOTION 38C (передано владельцем)",
+    "src": "https://www.blum.com/ (COMPACT BLUMOTION, программа)"
+  },
+  "ports": [],
+  "note": "петля для корпусов с лицевой рамкой (face frame); для безрамочных корпусов мебели программы не применяется, в программе не ставится; суффикс 315B3.1 не расшифрован; габарит после масштаба 40×74×84 мм больше соседних 38C (≈38×42×57) — масштаб по чаше Ø35, проверить"
+}

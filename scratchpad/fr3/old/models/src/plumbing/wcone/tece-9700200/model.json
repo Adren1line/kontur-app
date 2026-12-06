@@ -1,0 +1,75 @@
+{
+  "section": "plumbing",
+  "type": "wcone",
+  "brand": "TECE",
+  "series": "TECEone",
+  "name": "Унитаз TECEone с гигиеническим душем",
+  "default": true,
+  "source": "official TECE model (SketchUp pack tece-p2), mm, Z up, X along the wall; the face plane of the frame is Y = 0 and the room is at -Y of the file; Y 0 is the back of the bowl (the wall side), the studs M12 are at Z 20",
+  "units": "mm",
+  "axes": [
+    "x",
+    "-y",
+    "z"
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Унитаз TECEone"
+    },
+    "mat1": {
+      "tag": "Унитаз TECEone"
+    },
+    "mat2": {
+      "tag": "Унитаз TECEone"
+    },
+    "mat3": {
+      "tag": "Унитаз TECEone"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kind": "bowl",
+    "bowlL": 538,
+    "bowlW": 397,
+    "studZ": 20,
+    "rimZ": 50,
+    "seat": "9700600",
+    "kit": "9880046"
+  },
+  "ports": [
+    {
+      "id": "studL",
+      "s": "",
+      "d": 12,
+      "p": [
+        -96,
+        -135,
+        20
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "шпилька M12 слева"
+    },
+    {
+      "id": "studR",
+      "s": "",
+      "d": 12,
+      "p": [
+        96,
+        -135,
+        20
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "шпилька M12 справа"
+    }
+  ],
+  "id": "tece-9700200",
+  "art": "9700200"
+}

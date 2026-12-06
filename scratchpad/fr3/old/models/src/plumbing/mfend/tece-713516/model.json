@@ -1,0 +1,77 @@
+{
+  "id": "tece-713516",
+  "section": "plumbing",
+  "type": "mfend",
+  "brand": "TECE",
+  "series": "TECEfloor",
+  "art": "713516",
+  "name": "Концовка разборная 16×3/4″ EK для PE-Xc и PE-MDXс",
+  "default": true,
+  "source": "official TECE model (SketchUp), inches, Z up; the nut mouth at z = 19.9, the pipe at z = −1.7",
+  "units": "in",
+  "axes": [
+    "x",
+    "-y",
+    "-z"
+  ],
+  "origin": [
+    0,
+    0,
+    19.9
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Концовка: уплотнение"
+    },
+    "mat1": {
+      "tag": "Концовка: накидная гайка"
+    },
+    "mat2": {
+      "tag": "Концовка: корпус"
+    },
+    "mat3": {
+      "tag": "Концовка: зажимное кольцо",
+      "col": "#f4a93b"
+    }
+  },
+  "meta": {
+    "d": 16,
+    "pipe": "x",
+    "thread": "3/4″ EK",
+    "pipeName": "PE-Xc и PE-MDXс"
+  },
+  "ports": [
+    {
+      "id": "in",
+      "s": "",
+      "d": 20,
+      "p": [
+        0,
+        0,
+        19.9
+      ],
+      "dir": [
+        0,
+        0,
+        1
+      ],
+      "n": "гайка ¾″ EK (к коллектору)"
+    },
+    {
+      "id": "pipe",
+      "s": "",
+      "d": 16,
+      "p": [
+        0,
+        0,
+        -1.7
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "n": "труба Ø16"
+    }
+  ]
+}

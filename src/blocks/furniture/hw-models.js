@@ -2,7 +2,8 @@
  * blocks/furniture/hw-models
  *
  * Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) in the 3D of furniture: hinges with their
- * mounting plates, the TANDEMBOX antaro drawer box. The model replaces the generated graphics (there is none for hinges: the cup
+ * mounting plates, the TANDEMBOX antaro drawer box, BLUMOTION dampers of the doors, the TIP-ON pusher of the doors, the TIP-ON BLUMOTION sets
+ * and the SERVO-DRIVE parts of the drawers (fm3). The model replaces the generated graphics (there is none for hinges: the cup
  * and the plate were only drilled, not drawn); until the file is loaded (libModel → null) the old graphics stays. The choice
  * of a model depends only on the database record (the specification does not wait for the geometry).
  * Frame of a hinge and a plate (one frame, mm): X = 0 is the plane of the side panel (the panel at X ≥ backX, the interior is −X),
@@ -324,8 +325,9 @@ export function hwPutDrawer(mb, rec, xc, W, y0, z0) {
 /** Key for the 3D cache of the furniture: how many Blum models are loaded (the 3D is rebuilt when a file arrives). */
 export function hwReady() {
   let n = 0;
-  for (const t of ['hinge', 'plate', 'drawer', 'profile', 'holder'])
-    for (const m of libModelsOf('furniture', t)) if (libModelReady(m.id)) n++;
+  for (const t of ['hinge', 'plate', 'drawer', 'profile', 'holder', 'leg'])
+    for (const t of ['hinge', 'plate', 'drawer', 'profile', 'holder', 'damper', 'tipon', 'servo'])
+      for (const m of libModelsOf('furniture', t)) if (libModelReady(m.id)) n++;
   return n;
 }
 /** The drawer record for NL when its file is loaded, otherwise null (the caller keeps the old graphics until then). */
@@ -352,4 +354,289 @@ export function hwRodPut(mb, xa, xb, y, z) {
   libModelPut(mb, hm, ['body'], (fx, fy, fz) => [xa + fx, y + fy, z + fz], false);
   libModelPut(mb, hm, ['body'], (fx, fy, fz) => [xb - fx, y + fy, z + fz], true);
   return true;
+}
+
+/**
+ * The adjustable kitchen leg from the model (models/src/furniture/leg, the record «leg»): the sole stands on the clean floor z0, the plate
+ * is under the bottom of the carcass z1, the threaded stud is stretched to the height z1 − z0 (the sole stays, the sleeve with the plate rides up
+ * or down). The tab of the plate (+x in the model) looks along the angle `ang` (rad) in the frame of `map`. Above the travel `meta.leg.max`
+ * the model is still drawn (the stud is stretched as it is); below `min` the sleeve rests on the sole (the leg is `min` tall, its top is hidden in the carcass). `map(x, y, z)` puts a point of the leg frame (the axis at x, y; z up) into the mesh.
+ * Returns false while the model is not loaded (nothing is drawn instead: there is no stand-in leg).
+ * @param {object} mb mesh builder
+ * @param {number} x axis of the leg, x
+ * @param {number} y axis of the leg, y
+ * @param {number} z0 floor under the leg
+ * @param {number} z1 underside of the carcass
+ * @param {number} ang direction of the tab of the plate, rad
+ * @param {Function} [map] (x, y, z) → [x, y, z]; default — identity
+ * @param {boolean} [flip] the map mirrors (the winding of the faces is reversed)
+ * @returns {boolean} true when the leg is put
+ */
+function hwLegPut(mb, x, y, z0, z1, ang = 0, map = (a, b, c) => [a, b, c], flip = false) {
+  const rec = libModelDef('furniture', 'leg'),
+    L = rec && rec.meta && rec.meta.leg,
+    m = rec && L ? libModel(rec.id) : null;
+  if (!m || z1 - z0 < 3) return false;
+  const [r0, r1] = L.rod,
+    dl = Math.max(z1 - z0, L.min) - L.seat, // below the travel the sleeve rests on the sole: the leg is then taller than the gap (the top is hidden in the carcass)
+    k = Math.max(0.5, r1 - r0 + dl) / (r1 - r0),
+    ca = Math.cos(ang),
+    sa = Math.sin(ang);
+  const put = (ids, fz) =>
+    libModelPut(mb, m, ids, (px, py, pz) => map(x + px * ca - py * sa, y + px * sa + py * ca, z0 + fz(pz)), flip);
+  put(['sole'], z => z);
+  put(['rod'], z => r0 + (z - r0) * k);
+  put(['clip'], z => z + dl);
+  return true;
+}
+/**
+ * The legs of a rectangular carcass: the corners (inset from the edges) and, when `mid` is set, two more in the middle of the long sides.
+ * The tab of each plate looks to the centre of the carcass. Returns the number of legs put (0 while the model is not loaded).
+ * @param {object} mb mesh builder
+ * @param {number[]} b [x0, y0, x1, y1] outline of the carcass bottom
+ * @param {number} z0 floor
+ * @param {number} z1 underside of the carcass
+ * @param {object} [o] { inset (mm, default 40), mid (two more legs), yb (inset of the legs at y1, default = inset), map, flip }
+ * @returns {number}
+ */
+export function hwLegsPut(mb, b, z0, z1, o = {}) {
+  const ins = o.inset == null ? 40 : o.inset,
+    ib = o.yb == null ? ins : o.yb;
+  const cx = (b[0] + b[2]) / 2,
+    cy = (b[1] + b[3]) / 2;
+  const pts = [
+    [b[0] + ins, b[1] + ins],
+    [b[2] - ins, b[1] + ins],
+    [b[0] + ins, b[3] - ib],
+    [b[2] - ins, b[3] - ib]
+  ];
+  if (o.mid) pts.push([cx, b[1] + ins], [cx, b[3] - ib]);
+  let n = 0;
+  for (const [x, y] of pts) if (hwLegPut(mb, x, y, z0, z1, Math.atan2(cy - y, cx - x), o.map, o.flip)) n++;
+  return n;
+}
+/* ---------- fm3: BLUMOTION and TIP-ON of the doors, TIP-ON BLUMOTION and SERVO-DRIVE of the drawers ---------- */
+/** Door damper (cfg.dmp): '' — none of its own (as before), the others are BLUMOTION for doors by the catalogue (pages 176–189). */
+export const HW_DMP = {
+  '': 'нет отдельного (как раньше)',
+  a973: 'BLUMOTION 973A на плечо петли (по штуке на петлю)',
+  a971: 'BLUMOTION 971A в крестообразном держателе (на боковине, одна на дверь)',
+  a970: 'BLUMOTION 970A врезной со стороны петли (только спецификация)'
+};
+/** Drawer opening (cfg.dopen): '' — by the handle as before (BLUMOTION, with «push» — TIP-ON BLUMOTION). */
+export const HW_DOPEN = {
+  '': 'по ручкам, как раньше (BLUMOTION; «без ручек» — TIP-ON BLUMOTION)',
+  plain: 'обычное (без демпфера)',
+  bm: 'BLUMOTION',
+  tipbm: 'TIP-ON BLUMOTION',
+  servo: 'SERVO-DRIVE (электропривод)'
+};
+/** TIP-ON of the door (cfg.tip, only with the handle «без ручек»): '' — the pusher is a row of the specification only (as before), 'adapter' — with the adapter and the model. */
+export const HW_TIP = {
+  '': 'только строка толкателя в спецификации (как раньше)',
+  adapter: 'с адаптером в линию (модели Blum 956A1004 + 956A1201)'
+};
+/** Catalogue articles of the dampers of the door by cfg.dmp: [damper, holder or null]. */
+const HW_DMP_ART = { a973: ['973A0600', null], a971: ['971A0500', null], a970: ['970A1002', '970.5701'] };
+/** The drawer opening in force for a config: 'plain' | 'bm' | 'tipbm' | 'servo' (cfg.dopen, else by the handle like before). */
+export function hwDrawerOpen(c) {
+  const v = c && c.dopen;
+  return v === 'plain' || v === 'bm' || v === 'tipbm' || v === 'servo' ? v : c && c.handle === 'push' ? 'tipbm' : 'bm';
+}
+/** The drawer opening that brings parts of its own (3D and rows): 'tipbm' or 'servo' only when chosen in cfg.dopen, else '' (an old project does not change). */
+export function hwDrawerExtra(c) {
+  const v = c && c.dopen;
+  return v === 'tipbm' || v === 'servo' ? v : '';
+}
+/** Whether the TIP-ON pusher of the doors is drawn with its adapter (cfg.tip) — only with the handle «без ручек». */
+export function hwTipOnOn(c) {
+  return !!c && c.handle === 'push' && c.tip === 'adapter';
+}
+/** Record of the library by type and article (any series), or null. */
+function hwRec(type, art) {
+  return libModelsOf('furniture', type).find(m => m.art === art) || null;
+}
+/** The record of the door damper for cfg.dmp ('a973' / 'a971' / 'a970'), or null. */
+function hwDmpRec(dmp) {
+  const a = HW_DMP_ART[dmp];
+  return a ? hwRec('damper', a[0]) : null;
+}
+/**
+ * Puts the BLUMOTION of a door: 'a973' — on the arm of every hinge (the model is exported in the frame of the CLIP hinge, so it sits on the arm
+ * without a shift), 'a971' — one cross-shaped holder on the side panel between the hinges, its plunger touches the door. Everything stays on the
+ * panel (mbP). Arguments as hwPutHinges. Returns false while a model is not loaded or for the variants without 3D.
+ * @param {string} dmp cfg.dmp
+ * @param {{hinge:object}} pick the hinge pick (hwHingePick)
+ * @param {number[]} zs heights of the hinges above the bottom of the door
+ * @param {{z0:number,z1:number}[]} [blocks] heights taken by shelves (from the bottom of the door)
+ */
+export function hwPutDamper(mbP, dmp, pick, side, xi, yD, z0, zs, blocks) {
+  const rec = hwDmpRec(dmp);
+  const m = rec && libModel(rec.id);
+  if (!m || !pick) return false;
+  const L = side === 'L',
+    flip = !L;
+  if (dmp === 'a973') {
+    const dy = pick.hinge.meta.doorY;
+    for (const zz of zs)
+      libModelPut(mbP, m, ['body'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - dy), z0 + zz + fz], flip);
+    return true;
+  }
+  if (dmp === 'a971') {
+    const bx = rec.meta.backX,
+      ty = rec.meta.tipY,
+      hz = rec.meta.size[2] / 2 + 10;
+    let zz = zs.length > 1 ? (zs[0] + zs[zs.length > 2 ? 1 : 1]) / 2 : zs[0] + 60;
+    const hit = z => (blocks || []).some(b => z - hz < b.z1 && z + hz > b.z0);
+    for (let k = 0; hit(zz) && k < 12; k++) zz += (k % 2 ? -1 : 1) * 32 * (1 + (k >> 1));
+    if (hit(zz)) return false;
+    libModelPut(
+      mbP,
+      m,
+      ['body'],
+      (fx, fy, fz) => [L ? xi - (fx - bx) : xi + (fx - bx), yD - (fy - ty), z0 + zz + fz],
+      flip
+    );
+    return true;
+  }
+  return false;
+}
+/** Records of the TIP-ON of a door: unit 956A1004 and the inline adapter 956A1201, or null while the library has none. */
+function hwTipOnRecs() {
+  const u = hwRec('tipon', '956A1004'),
+    a = hwRec('plate', '956A1201');
+  return u && a ? { u, a } : null;
+}
+/**
+ * Puts a TIP-ON pusher of a door on the side panel opposite to the hinges: the inline adapter 956A1201 on the panel, the pusher 956A1004 in its
+ * tube, the catch plate on the back of the door (mbD rides with the door). The plunger touches the plate. side — the panel ('L' / 'R'), xi — x of
+ * its inner face, yD — y of the inner face of the door, z — height of the axis. Returns false while a model is not loaded.
+ */
+export function hwPutTipOn(mbP, mbD, side, xi, yD, z) {
+  const r = hwTipOnRecs(),
+    um = r && libModel(r.u.id),
+    am = r && libModel(r.a.id);
+  if (!um || !am) return false;
+  const L = side === 'L',
+    flip = !L,
+    tip = r.u.meta.tipY;
+  const at = (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - tip) - 0.6, z + fz];
+  libModelPut(mbP, um, ['body'], at, flip);
+  libModelPut(mbP, am, ['body'], at, flip);
+  const py = r.u.meta.plateY ? r.u.meta.plateY[1] - 34.8 : tip - 11;
+  if (um.parts.plate)
+    libModelPut(mbD, um, ['plate'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - py), z + fz], flip);
+  return true;
+}
+/** Record of the TIP-ON BLUMOTION set by the nominal length of the drawer (catalogue p. 504: T60L7140 270–320, T60L7540 350–600, T60L7570 450–750). */
+export function hwTipBmPick(nl) {
+  const a = nl <= 320 ? 'T60L7140' : nl <= 600 ? 'T60L7540' : 'T60L7570';
+  return hwRec('tipon', a);
+}
+/**
+ * Puts the TIP-ON BLUMOTION set of one drawer on the side panel `side` ('L' / 'R'), its rear end at y yR (the back wall; y grows to the front), its bottom at z
+ * (the frame of the model: X = 0 the panel, the interior −X, Y from the front end to the rear, Z up). Returns false while the model is not loaded.
+ */
+export function hwPutTipBm(mb, rec, side, xi, yR, z) {
+  const m = rec && libModel(rec.id);
+  if (!m) return false;
+  const L = side === 'L',
+    len = rec.meta.size[1];
+  libModelPut(mb, m, ['body'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yR + len - fy, z + fz], !L);
+  return true;
+}
+/**
+ * Puts a part of the Z10 family (SERVO-DRIVE) by its article; `xf(X, Y, Z)` places a point of the model. Returns 1 when drawn, 0 while the model is not loaded.
+ */
+function hwPutZ10(mb, art, xf, flip) {
+  const rec = hwRec('servo', art),
+    m = rec && libModel(rec.id);
+  if (!m) return 0;
+  libModelPut(mb, m, ['body'], xf, flip);
+  return 1;
+}
+/**
+ * One SERVO-DRIVE drive of a drawer on the back wall (the frame of the Z10 models: the wall at Y = 14, the interior −Y, X across, Z up): the drive
+ * Z10A3000.04 and its holder Z10D01E0.01. xc — middle of the drawer, yW — y of the inner face of the back wall (y grows to the front), zd — height
+ * of the drive. The frame turns about Z by 180° (no mirror). Returns the number of parts drawn (0 while models are not loaded).
+ */
+export function hwPutServoDrive(mb, xc, yW, zd) {
+  const turn = (Xc, zb) => (X, Y, Z) => [xc - (X - Xc), yW + (14 - Y), zb + Z];
+  return hwPutZ10(mb, 'Z10A3000.04', turn(-43, zd), false) + hwPutZ10(mb, 'Z10D01E0.01', turn(-47.5, zd - 10), false);
+}
+/**
+ * The common parts of SERVO-DRIVE of a section: the carrier profile Z10T1170A on the back wall (from z0, cut to hp) and the power supply
+ * Z10NE04UG on its wall holder Z10NG120 at height zp (the holder lies on the wall, its thin side Z is the depth). Arguments as hwPutServoDrive; hp — length of the profile
+ * (cut from 1170), dx — shift of the power supply and its holder along the wall (to stand beside the profile).
+ */
+export function hwPutServoBase(mb, xc, yW, z0, hp, zp, dx = 0) {
+  let n = hwPutZ10(mb, 'Z10T1170A', (X, Y, Z) => [xc - (X + 59.5), yW + (14 - Y), z0 + Math.min(Z, hp)], false);
+  n += hwPutZ10(mb, 'Z10NG120', (X, Y, Z) => [xc + dx + X, yW + Z, zp + Y], true);
+  n += hwPutZ10(mb, 'Z10NE04UG', (X, Y, Z) => [xc + dx + (X - 46), yW + 38 + Z, zp + 40], true);
+  return n;
+}
+
+/**
+ * Specification rows [name, qty] of the door damper (cfg.dmp): 'a973' — one per hinge (`hinges`), 'a971' / 'a970' — one per door. Empty by default
+ * (the rows of an old project do not change).
+ */
+export function hwDoorDamperRows(c, hinges) {
+  if (c.dmp === 'a973') return [['Демпфер Blum BLUMOTION 973A0600 на плечо петли', hinges]];
+  if (c.dmp === 'a971') return [['Демпфер Blum BLUMOTION 971A0500 в крестообразном держателе 37/32', 1]];
+  if (c.dmp === 'a970') return [['Демпфер Blum BLUMOTION 970A1002 врезной (со стороны петли) + держатель 970.5701', 1]];
+  return [];
+}
+/** The adapter row of the TIP-ON pusher: the long unit 956A — inline adapter 956A1201, the short one 956. — 956.1201 (catalogue p. 193). */
+export function hwTipOnAdapterRow(long) {
+  return long
+    ? 'Адаптер Blum TIP-ON 956A1201 (в линию, для длинного толкателя)'
+    : 'Адаптер Blum TIP-ON 956.1201 (в линию, для короткого толкателя)';
+}
+/** The text of the drawer opening in a specification row: as before by the handle, else by cfg.dopen. */
+export function hwDrawerLabel(c) {
+  if (!c || !c.dopen) return c && c.handle === 'push' ? 'TIP-ON BLUMOTION' : 'BLUMOTION';
+  return { plain: 'без демпфера', bm: 'BLUMOTION', tipbm: 'TIP-ON BLUMOTION', servo: 'SERVO-DRIVE' }[hwDrawerOpen(c)];
+}
+/**
+ * Extra specification rows [name, qty] of the drawer opening: TIP-ON BLUMOTION — a set T60L… per drawer by NL (catalogue p. 504); SERVO-DRIVE — drive and
+ * holder per drawer, carrier profile per section, and once per product the distribution cable, the connecting node, the power supply (Russia: Z10NE04EF),
+ * its wall holder, the cable holder, the synchronisation cable (n − 1) for two or more drives. The numbers of pieces per system are the lines of the
+ * catalogue (p. 468), the length of the profile is not chosen by the program.
+ * @param {object} c config
+ * @param {{NL:number, sec:*}[]} drawers the drawers (outer): nominal length and the section
+ */
+export function hwDrawerOpenRows(c, drawers) {
+  const o = hwDrawerExtra(c),
+    out = [];
+  if (!drawers.length) return out;
+  if (o === 'tipbm') {
+    for (const d of drawers) {
+      const a =
+        d.NL <= 320
+          ? 'T60L7140 (NL 270–320, 10–20 кг)'
+          : d.NL <= 600
+            ? 'T60L7540 (NL 350–600, 15–40 кг)'
+            : 'T60L7570 (NL 450–750, 35–70 кг)';
+      out.push(['Набор Blum TIP-ON BLUMOTION ' + a, 1]);
+    }
+  }
+  if (o === 'servo') {
+    const n = drawers.length,
+      secs = new Set(drawers.map(d => d.sec)).size;
+    out.push(['Привод Blum SERVO-DRIVE Z10A3000.04', n]);
+    out.push(['Держатель привода Blum SERVO-DRIVE Z10D01E0.01', n]);
+    out.push(['Несущий профиль Blum SERVO-DRIVE (Z10T…, длина по высоте секции — уточнить)', secs]);
+    out.push(['Распределительный кабель Blum SERVO-DRIVE Z10K800AE (8 м)', 1]);
+    out.push(['Соединительный узел Blum SERVO-DRIVE Z10V100E.01', 1]);
+    out.push(['Блок питания Blum SERVO-DRIVE Z10NE04EF (для РФ), 72 Вт, 230 В', 1]);
+    out.push(['Держатель блока питания Blum SERVO-DRIVE Z10NG120 (к стене)', 1]);
+    out.push(['Держатель кабеля Blum SERVO-DRIVE Z10K0009', 1]);
+    if (n > 1) out.push(['Кабель синхронизации Blum SERVO-DRIVE Z10K008S (80 мм)', n - 1]);
+  }
+  return out;
+}
+/** Power of the SERVO-DRIVE power supply of a product, W: from the record of the model (meta.elec.w, Z10NE04UG), 72 W when the library is not loaded. */
+export function hwServoWatts() {
+  const r = hwRec('servo', 'Z10NE04UG');
+  return (r && r.meta && r.meta.elec && r.meta.elec.w) || 72;
 }

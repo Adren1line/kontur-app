@@ -616,7 +616,7 @@ XT.floorz = {
     const c = polyCentroid(e.pts);
     const big = Math.sqrt(Math.abs(polyArea(e.pts))) * view.k;
     if (big > 70)
-      ovDraw('floor', () => {
+      ovDraw('roomlbl', () => {
         const s = w2s(c);
         ctx.save();
         ctx.fillStyle = col;
