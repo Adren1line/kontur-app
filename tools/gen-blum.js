@@ -807,4 +807,5 @@ function main() {
     console.log('gen-blum: ' + n + ' моделей актуальны');
   } else console.log('gen-blum: записано ' + n);
 }
-main();
+if (require.main === module) main();
+else module.exports = { readObj, bbox, bakerComps, circleFit, endCircles, mats, r1, r2 }; // the helpers are used by tools/gen-tvswivel.js

@@ -132,9 +132,9 @@
 | `src/blocks/furniture/room-fill.js` | 281 | Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус… |
 | `src/blocks/furniture/sheet-furniture.js` | 379 | Own furniture from sheets: a corpus item (cab) whose parts are edited one by one — panels of LDSP, MDF, plywood, HDF, doors with their hinges, drawer fronts, d… |
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
-| `src/blocks/furniture/tv.js` | 375 | TV sets with stands and wall brackets |
+| `src/blocks/furniture/tv.js` | 403 | TV sets with stands and wall brackets |
 
-Итого: 17 модулей, 12525 строк.
+Итого: 17 модулей, 12553 строк.
 <!-- auto:end -->
 
 ## Инварианты

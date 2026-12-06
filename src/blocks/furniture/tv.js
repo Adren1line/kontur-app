@@ -19,6 +19,7 @@ import { DEVK, LP, xfLocal } from '../routing/index.js';
 import { cR, esc, xGroups } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { TVSW, TVSW_ID, tvSwPose, tvSwPut } from './tv-swivel.js';
 
 /* телевизор: на стене (кронштейн стационарный / наклонный / телескопический поворотный), на тумбе (ножки/подставка), на напольной стойке */
 var TVB = {
@@ -55,18 +56,26 @@ function tvOff(e) {
     const r = libModelInfo(tvFixId(e));
     return r ? Math.ceil(r.meta.d) : 25;
   }
+  if (e.bracket === 'swivel') {
+    const R = tvSwPose(e, tvDims(e));
+    return R ? R.off : 70 + (+e.ext || 0);
+  }
   return e.bracket === 'tilt' ? 60 : 70 + (+e.ext || 0);
 }
+/** The pose of the swivel bracket of a TV on a wall (tv-swivel.js), or null for another kind of mounting. */
+const tvPose = e => (e.mount === 'wall' && e.bracket === 'swivel' ? tvSwPose(e, tvDims(e)) : null);
 function tvBuild(e, mb) {
   const D = tvDims(e);
   const zc = +e.zc || 1100;
   const off = tvOff(e);
-  const sw = (e.mount === 'wall' && e.bracket === 'swivel' ? +e.swa || 0 : 0) * D2R;
+  const SP = tvPose(e);
+  // the TV of a swivel bracket hangs on its VESA plate: the position and the turn come from the pose (tv-swivel.js)
+  const sw = SP ? SP.sw : 0;
   const dk = '#16181b',
     scr = '#0e1116';
   // local: x along wall, y from wall, z up; TV centre at (0, off+D/2)
-  const cx = 0,
-    cy = off + D.D / 2;
+  const cx = SP ? SP.foot.bc[0] : 0,
+    cy = SP ? SP.foot.bc[1] : off + D.D / 2;
   const R = (x, y) => [cx + x * Math.cos(sw) - y * Math.sin(sw), cy + x * Math.sin(sw) + y * Math.cos(sw)];
   const pr = (x0, y0, x1, y1, z0, z1, col) => {
     const q = [R(x0, y0), R(x1, y0), R(x1, y1), R(x0, y1)].map(([x, y]) => [x, y, z0]);
@@ -92,24 +101,7 @@ function tvBuild(e, mb) {
         mb.box(x - 12, 10, zc - vh / 2 - 30, x + 12, off - 10, zc + vh / 2 + 30, '#3d4248');
         mb.box(x - 15, off - 10, zc - vh / 2 - 40, x + 15, off, zc + vh / 2 + 40, '#5d646c');
       }
-    } else {
-      mb.tag('Кронштейн телескопический: настенная плита');
-      mb.box(-90, 0, zc - 200, 90, 12, zc + 200, '#3d4248');
-      mb.tag('Рычаги (2 звена)');
-      mb.smooth(true);
-      const L = off - 60;
-      const a1 = [0, 12, zc],
-        m = [L * 0.45 * Math.sin(sw * 0.5 + 0.6), 12 + L * 0.5, zc],
-        b = [R(0, -D.D / 2 - 30)[0], R(0, -D.D / 2 - 30)[1], zc];
-      for (const dz of [-60, 60]) {
-        mb.tube([a1[0], a1[1], a1[2] + dz], [m[0], m[1], m[2] + dz], 14, '#3d4248', 14);
-        mb.tube([m[0], m[1], m[2] + dz], [b[0], b[1], b[2] + dz], 14, '#3d4248', 14);
-      }
-      mb.cyl(m[0], m[1], zc - 80, zc + 80, 18, '#5d646c', 16);
-      mb.smooth(false);
-      mb.tag('Плита VESA');
-      pr(-vw / 2 - 20, -D.D / 2 - 38, vw / 2 + 20, -D.D / 2 - 25, zc - vh / 2 - 20, zc + vh / 2 + 20, '#3d4248');
-    }
+    } else if (SP) tvSwPut(mb, SP, zc); // the swivel bracket is the model of the manufacturer, in the pose of the properties of the TV
   } else if (e.mount === 'stand') {
     mb.tag('Ножки ТВ');
     for (const s of [-1, 1])
@@ -150,8 +142,26 @@ export function tvChecks(e) {
         `ТВ ${D.kg} кг на ГКЛ${e.bracket === 'swivel' ? ' на телескопическом кронштейне (рычаг — большая нагрузка)' : ''}: нужна закладная (ОСП/фанера 18) в каркасе. Добавьте «Усиление» в стене.`
       ]);
   }
-  if (e.mount === 'wall' && e.bracket === 'swivel' && (+e.ext || 0) > 450)
-    out.push(['info', 'Большой вылет кронштейна — проверьте, что поворот не упирается в мебель/окно.']);
+  const SP = tvPose(e);
+  if (SP) {
+    const kin = SP.kin,
+      deg = r => Math.round((r * 180) / Math.PI);
+    if (SP.held.includes('ext'))
+      out.push([
+        'warn',
+        `Кронштейн поворотный: вылет ${SP.req.ext} мм вне пределов ${SP.lim.ext[0]}…${SP.lim.ext[1]} мм (от сложенного положения до суммы плеч ${Math.round(kin.len.arm1)} + ${Math.round(kin.len.arm2)} мм) — принят ${SP.ext} мм.`
+      ]);
+    if (SP.held.includes('sw'))
+      out.push([
+        'warn',
+        `Кронштейн поворотный: поворот экрана ${deg(SP.req.sw)}° вне пределов ${deg(SP.lim.sw[0])}…${deg(SP.lim.sw[1])}° при вылете ${SP.ext} мм (ТВ ${e.diag}″ упирается в стену или в рычаги) — принят ${deg(SP.sw)}°.`
+      ]);
+    if (TVSW.vesaCheck && (D.VESA[0] > kin.head.vesa[0] || D.VESA[1] > kin.head.vesa[1]))
+      out.push([
+        'warn',
+        `Пластина VESA кронштейна по модели — отверстия ${kin.head.vesa.join('×')} мм, у ТВ ${e.diag}″ VESA ${D.VESA.join('×')}: ТВ не встанет на эту пластину, нужен кронштейн с большей пластиной.`
+      ]);
+  }
   if (zc < 900 || zc > 1400) out.push(['info', 'Центр экрана обычно на уровне глаз сидящего: 1000–1200 мм.']);
   return out;
 }
@@ -191,8 +201,9 @@ XT.tv = {
     ctx.stroke();
     if (e.mount === 'wall' && e.bracket === 'swivel') {
       ctx.setLineDash([3, 3]);
-      const D = tvDims(e);
-      pathPoly([LP(e, 0, 0), LP(e, 0, tvOff(e))], false);
+      const SP = tvPose(e);
+      // the arms in their pose: the wall pivot, the elbow, the head pivot
+      pathPoly(SP ? SP.P.map(q => LP(e, q[0], q[1])) : [LP(e, 0, 0), LP(e, 0, tvOff(e))], false);
       ctx.stroke();
       ctx.setLineDash([]);
     }
@@ -205,7 +216,14 @@ XT.tv = {
     }
     ctx.restore();
   },
-  k3: e => (e.mount === 'wall' && e.bracket === 'fixed' ? libModelReady(tvFixId(e)) : 0),
+  k3: e =>
+    e.mount === 'wall'
+      ? e.bracket === 'fixed'
+        ? libModelReady(tvFixId(e))
+        : e.bracket === 'swivel'
+          ? libModelReady(TVSW_ID)
+          : 0
+      : 0,
   build3(e) {
     const mb = MB(xfLocal(e, 0));
     tvBuild(e, mb);
@@ -236,10 +254,7 @@ XT.tv = {
                 ['Тип', 'bracket', 's', Object.entries(TVB)],
                 ...(e.bracket === 'tilt' ? [['Наклон, °', 'tilt', 'n']] : []),
                 ...(e.bracket === 'swivel'
-                  ? [
-                      ['Вылет (выдвинут), мм', 'ext', 'n'],
-                      ['Поворот экрана, °', 'swa', 'n']
-                    ]
+                  ? [['Вылет (выдвинут), мм', 'ext', 'n'], ['Поворот экрана, °', 'swa', 'n'], ...tvSwRows(e)]
                   : []),
                 ['Отступ от стены', tvOff(e) + ' мм', 'r']
               ]
@@ -301,8 +316,21 @@ XT.tv = {
     );
   }
 };
+/** Read-only rows of the panel of a swivel bracket: the limits of the reach and of the turn at this reach, the plate of the bracket. */
+function tvSwRows(e) {
+  const SP = tvPose(e);
+  if (!SP) return [];
+  const deg = r => Math.round((r * 180) / Math.PI);
+  return [
+    ['Пределы вылета', `${SP.lim.ext[0]}…${SP.lim.ext[1]} мм`, 'r'],
+    ['Пределы поворота', `${deg(SP.lim.sw[0])}…${deg(SP.lim.sw[1])}° (при вылете ${SP.ext} мм)`, 'r'],
+    ['Пластина VESA кронштейна', SP.kin.head.vesa.join('×'), 'r']
+  ];
+}
 function tvPoly(e) {
   const D = tvDims(e);
+  const SP = tvPose(e);
+  if (SP) return SP.foot.body.map(([x, y]) => LP(e, x, y));
   const off = tvOff(e);
   return [
     [-D.W / 2, off],

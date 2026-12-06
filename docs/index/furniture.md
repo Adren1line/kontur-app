@@ -396,18 +396,20 @@ The drawing sheet of an island or a bar counter without cabinets: the plan of th
 | `polySvg` | 11 | — | SVG polygon of the points pts ([x, y] in plan mm) mapped by X, Y to the sheet |
 | `fdGeneralPlan` | 14 | в | Sheet: the plan of an island / bar counter without cabinets — tops, panels, supports, the overall sizes; returns { body, scale } |
 
-### src/blocks/furniture/tv.js (375 строк)
+### src/blocks/furniture/tv.js (403 строк)
 
 TV sets with stands and wall brackets
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `tvDims` | 30 | — |  |
-| `tvFixId` | 50 | — | The model of the flat fixed bracket by the screen: up to 32″ the small one (421×231), up to 55″ Peerless-AV SF640 (32–50″, VESA to 450×405)… |
-| `tvOff` | 52 | — | Distance from the wall to the rear of the TV: a fixed bracket stands off as deep as its model (30,9 / 33,4 / 66,8 mm) |
-| `tvBuild` | 60 | — |  |
-| `tvChecks` | 131 | в |  |
-| `XT.tv` | 158 | — |  |
-| `tvPoly` | 304 | — |  |
-| `mkTV` | 314 | — |  |
-| `defineTools: tv` | 369 | — | Телевизор и кронштейн |
+| `tvDims` | 31 | — |  |
+| `tvFixId` | 51 | — | The model of the flat fixed bracket by the screen: up to 32″ the small one (421×231), up to 55″ Peerless-AV SF640 (32–50″, VESA to 450×405)… |
+| `tvOff` | 53 | — | Distance from the wall to the rear of the TV: a fixed bracket stands off as deep as its model (30,9 / 33,4 / 66,8 mm) |
+| `tvPose` | 66 | — | The pose of the swivel bracket of a TV on a wall (tv-swivel.js), or null for another kind of mounting |
+| `tvBuild` | 67 | — |  |
+| `tvChecks` | 123 | в |  |
+| `XT.tv` | 168 | — |  |
+| `tvSwRows` | 320 | — | Read-only rows of the panel of a swivel bracket: the limits of the reach and of the turn at this reach, the plate of the bracket |
+| `tvPoly` | 330 | — |  |
+| `mkTV` | 342 | — |  |
+| `defineTools: tv` | 397 | — | Телевизор и кронштейн |

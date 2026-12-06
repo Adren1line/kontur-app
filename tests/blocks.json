@@ -1726,5 +1726,14 @@
     "view3d",
     "routing",
     "views"
+  ],
+  "1024-tv-swivel-models.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1025-tv-brackets-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
   ]
 }
