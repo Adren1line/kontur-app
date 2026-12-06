@@ -457,6 +457,7 @@ function initPointerRest() {
       return;
     }
     const { sx, sy } = evPos(e);
+    if (!commandsState.cmd && uiHooks.sheetCtx && uiHooks.sheetCtx(sx, sy, e.clientX, e.clientY)) return;
     if (!commandsState.cmd) {
       const ent = pickEnt(sx, sy);
       if (ent && !S.sel.has(ent.id)) {

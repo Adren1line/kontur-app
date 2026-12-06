@@ -8,8 +8,8 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 10 | (встроена) | src/blocks/view2d/render.js:2335 | view2d |
-| 20 | (встроена) | src/ui/side-panel.js:530 | shell |
+| 10 | (встроена) | src/blocks/view2d/render.js:2350 | view2d |
+| 20 | (встроена) | src/ui/side-panel.js:531 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1247 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
@@ -62,7 +62,7 @@
 | Ключ | Значение | Регистрация | Блок | Вызывают |
 |---|---|---|---|---|
 | `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:119 | building | model 1, shell 1 |
-| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1270 | views | model 1 |
+| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1339 | views | model 1 |
 | `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:681) | src/blocks/views/ar/ar.js:697 | views | views 1 |
 | `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1684 | views | views 1 |
 | `uiHooks.arNoteForm` | (встроена) | src/blocks/views/ar/ar-notes.js:132 | views | views 1 |
@@ -104,17 +104,18 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:777 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:775 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
+| `uiHooks.sheetCtx` | (встроена) | src/blocks/views/sheet-ui.js:429 | views | shell 1 |
 | `uiHooks.sheetCube` | (встроена) | src/blocks/views/sbox-view.js:361 | views | views 1 |
-| `uiHooks.sheetDbl` | (встроена) | src/blocks/views/sheet-ui.js:553 | views | shell 1 |
-| `uiHooks.sheetDel` | (встроена) | src/blocks/views/sheet-ui.js:587 | views | shell 1 |
-| `uiHooks.sheetDown` | (встроена) | src/blocks/views/sheet-ui.js:421 | views | shell 1 |
-| `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:573 | views | shell 1 |
-| `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:479 | views | shell 1 |
-| `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:543 | views | shell 1 |
+| `uiHooks.sheetDbl` | (встроена) | src/blocks/views/sheet-ui.js:608 | views | shell 1 |
+| `uiHooks.sheetDel` | (встроена) | src/blocks/views/sheet-ui.js:642 | views | shell 1 |
+| `uiHooks.sheetDown` | (встроена) | src/blocks/views/sheet-ui.js:476 | views | shell 1 |
+| `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:628 | views | shell 1 |
+| `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:534 | views | shell 1 |
+| `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:598 | views | shell 1 |
 | `uiHooks.specAlbum` | openSpecAlbum (src/blocks/views/album-ui.js:405) | src/blocks/views/album-ui.js:429 | views | spec 1 |
 | `uiHooks.stageBind` | stageBind (src/blocks/drafting/stages.js:241) | src/blocks/drafting/stages.js:328 | drafting | shell 1 |
 | `uiHooks.stageBtn` | stageBtn (src/blocks/drafting/stages.js:331) | src/blocks/drafting/stages.js:467 | drafting | shell 1 |
@@ -125,12 +126,12 @@
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
-| `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:795 | views | drafting 1, views 1 |
+| `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:850 | views | drafting 1, views 1 |
 | `uiHooks.vpActive` | (встроена) | src/blocks/views/sheet-win.js:282 | views | shell 1 |
 | `uiHooks.vpFit` | winFitHook (src/blocks/views/sheet-win.js:268) | src/blocks/views/sheet-win.js:281 | views | view2d 1 |
 | `uiHooks.vpView` | winSync (src/blocks/views/sheet-win.js:172) | src/blocks/views/sheet-win.js:280 | views | view2d 1 |
-| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2164 | views | shell 1 |
-| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2240 | views | shell 1 |
+| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2262 | views | shell 1 |
+| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2338 | views | shell 1 |
 | `uiHooks.zoneOps` | ZONE_OP (src/blocks/building/walls/zone-tools.js:21) | src/blocks/building/walls/zone-tools.js:106 | building | building 1, furniture 1 |
 | `uiHooks.zoneOutlineAt` | zoneOutlineAt (src/blocks/building/walls/zone-tools.js:76) | src/blocks/building/walls/zone-tools.js:105 | building | building 1, furniture 1 |
 
@@ -306,6 +307,7 @@
 | `snapOnly` | 4 | да | the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (l… |
 | `followPorts` | 3 | нет |  |
 | `matchExtra` | 3 | да | properties the panel shows by its own controls: [{k, l, g, put(dst)}] — put writes the property of e into dst |
+| `ovl` | 3 | да | the calculation overlay this element is (id of core/overlays.js): in the state «нет» it is not drawn, not picked, gives no snaps (it is sti… |
 | `portsOf` | 3 | нет |  |
 | `struct` | 3 | да | load-bearing structure |
 | `accessPoints` | 2 | да | points a revision hatch must reach |

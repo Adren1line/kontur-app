@@ -5,7 +5,7 @@
  * The tables of the elements (rooms, openings, cable journal, pipes …) are registered by the blocks that own the data (ved-<block>.js).
  */
 import { pricedLevelRows } from './spec.js';
-import { vedPassVer, vedSource } from './ved-model.js';
+import { vedLegendRows, vedPassVer, vedSource } from './ved-model.js';
 
 const VSCOLS = [
   { key: 'name', title: 'Наименование', kind: 't', w: 60 },
@@ -102,3 +102,31 @@ vsDef(
   'Сантехприборы и оборудование',
   /^(Сантехника: (чистовая|оборудование|душевые)|Ревизионные)/
 );
+
+/* ---------- the legend of the project: the symbols of what the blocks draw (the contributors: vedLegend) ---------- */
+const LEG_COLS = [
+  { key: 'sym', title: 'Обозн.', kind: 'sym', w: 12, al: 'c' },
+  { key: 'name', title: 'Наименование', kind: 't', w: 70 },
+  { key: 'sec', title: 'Раздел', kind: 't', w: 24, def: false },
+  { key: 'lv', title: 'Этаж', kind: 't', w: 14, def: false }
+];
+vedSource('legend-el', {
+  cat: 'el',
+  name: 'Условные обозначения (электрика)',
+  hint: 'Легенда листа: знак — как на плане — и наименование; только то, что есть в проекте; без количеств. Отбор по этажу',
+  filters: ['lv', 'sec'],
+  cols: LEG_COLS,
+  unique: ['name'],
+  defaults: { group: { by: '', sub: false }, totals: false, num: false },
+  rows: ctx => vedLegendRows(ctx, ['el'])
+});
+vedSource('legend-all', {
+  cat: 'sum',
+  name: 'Условные обозначения (весь проект)',
+  hint: 'Легенда листа: знаки электрики, сантехники, отопления и вентиляции как на плане и наименования; без количеств. Отбор по этажу и разделу',
+  filters: ['lv', 'sec'],
+  cols: LEG_COLS,
+  unique: ['name'],
+  defaults: { group: { by: 'sec', sub: false }, totals: false, num: false },
+  rows: ctx => vedLegendRows(ctx, null)
+});

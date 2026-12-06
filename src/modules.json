@@ -1,6 +1,8 @@
 [
   "core/env",
   "core/geom",
+  "core/overlays",
+  "core/xt",
   "core/document",
   "blocks/building/walls/wall-types",
   "blocks/routing/engineering-data",
@@ -56,7 +58,6 @@
   "blocks/io/import",
   "blocks/io/files",
   "blocks/io/kontur-format",
-  "core/xt",
   "blocks/uikit/dom",
   "blocks/uikit/messages",
   "blocks/uikit/forms",

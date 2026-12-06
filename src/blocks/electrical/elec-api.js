@@ -30,6 +30,31 @@ export function elecJointsSet(v) {
 export function elecColorBySet(v) {
   S.elec.colorBy = v;
 }
+/**
+ * Assigns the colour of the wires of a group (`wc`; '' — «авто», as before). The first assigned colour of the project switches the colouring of the
+ * wires to «по группам (назначенные цвета)» (the other modes stay a choice). Returns true when the group exists.
+ * @param {number} n number of the group
+ * @param {string} col #rrggbb or ''
+ */
+export function elecGroupWireColor(n, col) {
+  const g = (S.elec.groups || []).find(x => x.n === n);
+  if (!g) return false;
+  if (col && /^#[0-9a-f]{6}$/i.test(col)) {
+    g.wc = col.toLowerCase();
+    if ((S.elec.colorBy || 'kind') !== 'assigned' && (S.elec.colorBy || 'kind') !== 'group')
+      S.elec.colorBy = 'assigned';
+  } else delete g.wc;
+  return true;
+}
+/**
+ * Assigns the colour of one cable route (`wc`; '' — «как у группы»).
+ * @param {object} w element `wire`
+ * @param {string} col #rrggbb or ''
+ */
+function elecWireColor(w, col) {
+  if (col && /^#[0-9a-f]{6}$/i.test(col)) w.wc = col.toLowerCase();
+  else delete w.wc;
+}
 /** S.elec.defMethod = v. */
 export function elecDefMethodSet(v) {
   S.elec.defMethod = v;

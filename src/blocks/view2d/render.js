@@ -14,6 +14,8 @@ import {
   in2d,
   layerOf,
   modes,
+  ovState,
+  overlayVis,
   scrDimmed,
   uiHooks,
   view,
@@ -42,6 +44,7 @@ import {
 } from '../../core/geom.js';
 import { afterChange } from '../../core/history.js';
 import { flexRoundR, roundPath } from '../../core/mesh.js';
+import { OV_DIM } from '../../core/overlays.js';
 import { query } from '../../core/query.js';
 import { NV, XT } from '../../core/xt.js';
 import { inkC, themeState } from '../../ui/theme.js';
@@ -1208,6 +1211,7 @@ function drawEnt0(e, color, o = {}) {
     col = ghost ? C.ghost : color;
   const pen0 = CAD.pen,
     ent0 = CAD.ent;
+  let ovDim = false;
   if (!ghost) CAD.ent = e;
   if (CAD.world) CAD.pen = CAD_PEN[e.type] ?? 0.25;
   try {
@@ -1222,14 +1226,25 @@ function drawEnt0(e, color, o = {}) {
       const Ld = layerOf(e);
       if (Ld && Ld.dim) ctx.globalAlpha *= 0.22;
       if (scrDimmed(e)) ctx.globalAlpha *= 0.22;
+      // an element that is a calculation overlay (XT.<type>.ovl) shown «тускло» here: paler by the one rule of core/overlays.js
+      const ovd = XT[e.type] && XT[e.type].ovl;
+      if (ovd && overlayVis(ovd) === 'dim') {
+        ctx.globalAlpha *= OV_DIM.alpha;
+        ovDim = true;
+      }
     }
     // demolition / mounting plans: the elements of that phase drawn simplified in its colour, the rest faded
     const phx = !ghost && uiHooks.phaseDraw ? uiHooks.phaseDraw(e, o) : null;
     if (phx === 'dim') ctx.globalAlpha *= 0.3;
     if (phx !== 'done') {
       const X = XT[e.type];
-      if (e.type === 'inst') drawInst(e, color, o, ghost);
-      else if (X && X.draw) X.draw(e, color, o, ghost, col);
+      if (ovDim) ovState.dim++;
+      try {
+        if (e.type === 'inst') drawInst(e, color, o, ghost);
+        else if (X && X.draw) X.draw(e, color, o, ghost, col);
+      } finally {
+        if (ovDim) ovState.dim--;
+      }
     }
   } finally {
     CAD.pen = pen0;

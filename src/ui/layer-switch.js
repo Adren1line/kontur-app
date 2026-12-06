@@ -12,6 +12,7 @@ import { dirty } from '../blocks/view2d/index.js';
 import { V3, sync3D } from '../blocks/view3d/index.js';
 import { S, documentState } from '../core/document.js';
 import { $ } from '../core/env.js';
+import { OVERLAYS, OV_GROUPS, OV_LABEL, OV_STATES } from '../core/overlays.js';
 import { renderLayers } from './layers-panel.js';
 
 export const LSW_GROUPS = [
@@ -60,6 +61,41 @@ const LSW_PRESETS = {
   ]
 };
 const LSW = { saved: null, open: false };
+/** Sets the state of a calculation overlay of the model (S.x.ovl; 'on' is not stored); `null` id — all of them. */
+function ovlSet(id, st) {
+  const x = S.x;
+  const ids = id ? [id] : OVERLAYS.map(o => o.id);
+  if (st === 'on') {
+    if (x.ovl) for (const i of ids) delete x.ovl[i];
+    if (x.ovl && !Object.keys(x.ovl).length) delete x.ovl;
+  } else {
+    x.ovl = x.ovl || {};
+    for (const i of ids) x.ovl[i] = st;
+  }
+  lswApply();
+}
+/** HTML of the section «Расчёты и подписи» of the layer popup: every overlay of the registry with «видно / тускло / нет». */
+function ovlHTML() {
+  const cur = id => (S.x && S.x.ovl && OV_STATES.includes(S.x.ovl[id]) ? S.x.ovl[id] : 'on');
+  return (
+    `<div class="lswh"><b>Расчёты и подписи</b></div>` +
+    `<div class="lswp"><button class="btn" data-ovall="off">Всё скрыть</button><button class="btn" data-ovall="on">Всё показать</button></div>` +
+    OV_GROUPS.map(
+      ([g, n]) =>
+        `<div class="lswg">${esc(n)}</div>` +
+        OVERLAYS.filter(o => o.group === g)
+          .map(
+            o =>
+              `<div class="lswr"><span>${esc(o.title)}</span><span class="lsws">${OV_STATES.map(
+                s =>
+                  `<button class="${cur(o.id) === s ? 'on' : ''}" data-ovid="${esc(o.id)}" data-ovs="${esc(s)}">${esc(OV_LABEL[s])}</button>`
+              ).join('')}</span></div>`
+          )
+          .join('')
+    ).join('') +
+    `<p class="hint">Не удаляют расчёт: скрытое продолжает считаться, проверки и ведомости не меняются. На листе у каждого вида своё («Расчёты и подписи» в его свойствах).</p>`
+  );
+}
 function lswGroupOf(name) {
   const g = LSW_GROUPS.find(([, , ls]) => ls.includes(name));
   return g ? g[0] : 'other';
@@ -148,7 +184,10 @@ export function lswRender() {
           .join('')}</span></div>`;
       })
       .join('') +
-    `<div class="lswp"><button class="btn" data-lsw="iso">Изолировать выделенное</button><button class="btn" data-lsw="back">Вернуть как было</button></div><p class="hint">«Тускло» — слой виден полупрозрачным (в 3D — рентген): ориентир, не мешающий работать.</p>`;
+    `<div class="lswp"><button class="btn" data-lsw="iso">Изолировать выделенное</button><button class="btn" data-lsw="back">Вернуть как было</button></div><p class="hint">«Тускло» — слой виден полупрозрачным (в 3D — рентген): ориентир, не мешающий работать.</p>` +
+    ovlHTML();
+  pop.querySelectorAll('[data-ovid]').forEach(b => (b.onclick = () => ovlSet(b.dataset.ovid, b.dataset.ovs)));
+  pop.querySelectorAll('[data-ovall]').forEach(b => (b.onclick = () => ovlSet(null, b.dataset.ovall)));
   pop.querySelectorAll('[data-lswp]').forEach(b => (b.onclick = () => lswPreset(b.dataset.lswp)));
   pop.querySelectorAll('[data-lswg]').forEach(
     b =>
@@ -167,7 +206,7 @@ export function lswRender() {
         if (a === 'back') lswRestore();
       })
   );
-  const n = S.layers.filter(l => !l.on || l.dim).length;
+  const n = S.layers.filter(l => !l.on || l.dim).length + Object.keys((S.x && S.x.ovl) || {}).length;
   document.querySelectorAll('.lswbtn').forEach(b => {
     b.textContent = n ? `Слои: ${n}` : 'Слои';
     const car = document.createElement('i');
@@ -195,6 +234,7 @@ export function initLayerSwitch() {
 #lswPop{position:absolute;left:10px;top:44px;z-index:30;width:330px;max-height:calc(100% - 60px);overflow:auto;background:var(--panel,#20252b);border:1px solid var(--line,#3a4048);border-radius:8px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:12px;color:var(--fg,#d9dde3)}
 #lswPop .lswh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 #lswPop .lswp{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+#lswPop .lswg{margin:8px 0 2px;font-size:11px;opacity:.7;text-transform:uppercase}
 #lswPop .lswr{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-top:1px solid var(--line,#3a4048)}
 #lswPop .lsws{display:flex;border:1px solid var(--line,#3a4048);border-radius:5px;overflow:hidden}
 #lswPop .lsws button{background:none;border:0;color:inherit;padding:3px 8px;cursor:pointer;font-size:11.5px}

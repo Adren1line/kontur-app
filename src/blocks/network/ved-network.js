@@ -4,7 +4,7 @@
  * Source of ведомостей «Слаботочка и сеть»: сетевое оборудование (type net), розетки данных и ТВ, сетевые кабели (type netline).
  */
 import { DEVK } from '../routing/index.js';
-import { vedSource } from '../spec/index.js';
+import { vedSource, vedSymEnt } from '../spec/index.js';
 
 vedSource('low-devices', {
   cat: 'low',
@@ -12,6 +12,7 @@ vedSource('low-devices', {
   hint: 'Розетки RJ45 и ТВ, сетевое оборудование и длина сетевых кабелей',
   filters: ['lv', 'room'],
   cols: [
+    { key: 'sym', title: 'Обозн.', kind: 'sym', w: 9, al: 'c' },
     { key: 'name', title: 'Наименование', kind: 't', w: 50 },
     { key: 'kind', title: 'Вид', kind: 't', w: 20 },
     { key: 'room', title: 'Помещение', kind: 't', w: 26 },
@@ -25,6 +26,7 @@ vedSource('low-devices', {
     for (const e of ctx.q('dev'))
       if (e.kind === 'rj45' || e.kind === 'tv')
         out.push({
+          sym: vedSymEnt(e),
           name: DEVK[e.kind].n,
           kind: 'Точка',
           room: ctx.roomAt(e.p, e),

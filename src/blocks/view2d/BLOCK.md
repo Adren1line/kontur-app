@@ -102,7 +102,7 @@
 |---|---|---|---|
 | geometry | 0 | 4 / 41 | ок |
 | kernel | 0 | 4 / 16 | ок |
-| model | 1 | 4 / 59 | ок |
+| model | 1 | 4 / 62 | ок |
 | catalog | 2 | 2 / 3 | мимо depends |
 | commands | 2 | 3 / 8 | мимо depends |
 | routing | 2 | 1 / 12 | мимо depends |
@@ -140,11 +140,11 @@
 | `src/blocks/view2d/index.js` | 67 | Публичный API блока view2d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view2d/model-lines.js` | 342 | Models drawn on the plan as a drawing, not as an outline: the visible edges of the 3D geometry seen from above (creases, open edges and the silhouette), with h… |
 | `src/blocks/view2d/picking.js` | 198 | Picking and selection on the plan, grips, box selection |
-| `src/blocks/view2d/render.js` | 2335 | 2D renderer of the plan: entities, pens (lineweights), grid, cursor |
+| `src/blocks/view2d/render.js` | 2350 | 2D renderer of the plan: entities, pens (lineweights), grid, cursor |
 | `src/blocks/view2d/snapping.js` | 364 | Object snaps and tracking |
 | `src/blocks/view2d/viewport.js` | 257 | Plan viewport: world ↔ screen, zoom, resize |
 
-Итого: 6 модулей, 3563 строк.
+Итого: 6 модулей, 3578 строк.
 <!-- auto:end -->
 
 ## Инварианты

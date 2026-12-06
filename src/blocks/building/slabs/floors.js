@@ -3,7 +3,7 @@
  *
  * Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection.
  */
-import { S, documentState, ensureLayer, uiHooks, view, visible } from '../../../core/document.js';
+import { S, documentState, ensureLayer, ovDraw, uiHooks, view, visible } from '../../../core/document.js';
 import { areaPickDist, closedSegs } from '../../../core/entity-geometry.js';
 import { C, D2R, TFONT, ctx } from '../../../core/env.js';
 import {
@@ -615,82 +615,84 @@ XT.floorz = {
       S_ = St.surf;
     const c = polyCentroid(e.pts);
     const big = Math.sqrt(Math.abs(polyArea(e.pts))) * view.k;
-    if (big > 70) {
-      const s = w2s(c);
-      ctx.save();
-      ctx.fillStyle = col;
-      ctx.font = `10.5px ${TFONT}`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`${e.name || 'Пол'}: ${fin ? FLK[fin.k].n.split(' /')[0] : '—'}`, s.x, s.y - 8);
-      ctx.font = '10px "IBM Plex Mono", monospace';
-      ctx.fillText(
-        `${lvMark(+e.ffl || 0)} · пирог ${Math.round(St.total)}${St.si >= 0 ? ` · стяжка ${Math.round(St.scrMin)}${S_.drop > 0.5 ? '–' + Math.round(St.scrMax) : ''}` : ''}`,
-        s.x,
-        s.y + 6
-      );
-      ctx.restore();
-    }
+    if (big > 70)
+      ovDraw('floor', () => {
+        const s = w2s(c);
+        ctx.save();
+        ctx.fillStyle = col;
+        ctx.font = `10.5px ${TFONT}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${e.name || 'Пол'}: ${fin ? FLK[fin.k].n.split(' /')[0] : '—'}`, s.x, s.y - 8);
+        ctx.font = '10px "IBM Plex Mono", monospace';
+        ctx.fillText(
+          `${lvMark(+e.ffl || 0)} · пирог ${Math.round(St.total)}${St.si >= 0 ? ` · стяжка ${Math.round(St.scrMin)}${S_.drop > 0.5 ? '–' + Math.round(St.scrMax) : ''}` : ''}`,
+          s.x,
+          s.y + 6
+        );
+        ctx.restore();
+      });
     // slope arrows (ГОСТ: стрелка и i=…)
-    if (S_.mode !== 'none' && big > 50) {
-      ctx.save();
-      ctx.strokeStyle = col;
-      ctx.fillStyle = col;
-      ctx.lineWidth = 1;
-      const arrow = (a, b) => {
-        const A = w2s(a),
-          B = w2s(b);
-        ctx.beginPath();
-        ctx.moveTo(A.x, A.y);
-        ctx.lineTo(B.x, B.y);
-        ctx.stroke();
-        const an = Math.atan2(B.y - A.y, B.x - A.x);
-        ctx.beginPath();
-        ctx.moveTo(B.x, B.y);
-        ctx.lineTo(B.x - 8 * Math.cos(an - 0.4), B.y - 8 * Math.sin(an - 0.4));
-        ctx.lineTo(B.x - 8 * Math.cos(an + 0.4), B.y - 8 * Math.sin(an + 0.4));
-        ctx.closePath();
-        ctx.fill();
-      };
-      const lab = `i=${String(((e.slope || {}).i ?? 1.5) / 100).replace('.', ',')}`;
-      if (S_.mode === 'env')
-        for (const v of S_.envs) {
-          for (const q of e.pts) {
-            const a = add(q, mul(sub(v.c, q), 0.25)),
-              b = add(q, mul(sub(v.c, q), 0.62));
-            arrow(a, b);
+    if (S_.mode !== 'none' && big > 50)
+      ovDraw('floor', () => {
+        ctx.save();
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+        ctx.lineWidth = 1;
+        const arrow = (a, b) => {
+          const A = w2s(a),
+            B = w2s(b);
+          ctx.beginPath();
+          ctx.moveTo(A.x, A.y);
+          ctx.lineTo(B.x, B.y);
+          ctx.stroke();
+          const an = Math.atan2(B.y - A.y, B.x - A.x);
+          ctx.beginPath();
+          ctx.moveTo(B.x, B.y);
+          ctx.lineTo(B.x - 8 * Math.cos(an - 0.4), B.y - 8 * Math.sin(an - 0.4));
+          ctx.lineTo(B.x - 8 * Math.cos(an + 0.4), B.y - 8 * Math.sin(an + 0.4));
+          ctx.closePath();
+          ctx.fill();
+        };
+        const lab = `i=${String(((e.slope || {}).i ?? 1.5) / 100).replace('.', ',')}`;
+        if (S_.mode === 'env')
+          for (const v of S_.envs) {
+            for (const q of e.pts) {
+              const a = add(q, mul(sub(v.c, q), 0.25)),
+                b = add(q, mul(sub(v.c, q), 0.62));
+              arrow(a, b);
+            }
+            const s = w2s(v.c);
+            ctx.font = '10px "IBM Plex Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(`${lab}  ${lvMark(+e.ffl - v.drop)}`, s.x + 10, s.y - 10);
           }
-          const s = w2s(v.c);
+        else if (S_.mode === 'line') {
+          const L = S_.line;
+          const m = mid(L.a, L.b);
+          const u = nrm(sub(L.b, L.a));
+          let nn = P(-u.y, u.x);
+          const far = e.pts.reduce(
+            (a, v) => (Math.abs(dot(sub(v, m), nn)) > Math.abs(dot(sub(a, m), nn)) ? v : a),
+            e.pts[0]
+          );
+          if (dot(sub(far, m), nn) < 0) nn = mul(nn, -1);
+          const d = Math.abs(dot(sub(far, m), nn));
+          arrow(add(m, mul(nn, d * 0.75)), add(m, mul(nn, d * 0.2)));
+          const s = w2s(add(m, mul(nn, d * 0.5)));
           ctx.font = '10px "IBM Plex Mono", monospace';
           ctx.textAlign = 'left';
-          ctx.fillText(`${lab}  ${lvMark(+e.ffl - v.drop)}`, s.x + 10, s.y - 10);
+          ctx.fillText(lab, s.x + 8, s.y);
+        } else if (S_.mode === 'dir') {
+          const u = S_.u;
+          const r = Math.sqrt(Math.abs(polyArea(e.pts))) * 0.3;
+          arrow(sub(c, mul(u, r)), add(c, mul(u, r)));
+          const s = w2s(add(c, mul(P(-u.y, u.x), r * 0.3)));
+          ctx.font = '10px "IBM Plex Mono", monospace';
+          ctx.fillText(lab, s.x, s.y);
         }
-      else if (S_.mode === 'line') {
-        const L = S_.line;
-        const m = mid(L.a, L.b);
-        const u = nrm(sub(L.b, L.a));
-        let nn = P(-u.y, u.x);
-        const far = e.pts.reduce(
-          (a, v) => (Math.abs(dot(sub(v, m), nn)) > Math.abs(dot(sub(a, m), nn)) ? v : a),
-          e.pts[0]
-        );
-        if (dot(sub(far, m), nn) < 0) nn = mul(nn, -1);
-        const d = Math.abs(dot(sub(far, m), nn));
-        arrow(add(m, mul(nn, d * 0.75)), add(m, mul(nn, d * 0.2)));
-        const s = w2s(add(m, mul(nn, d * 0.5)));
-        ctx.font = '10px "IBM Plex Mono", monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText(lab, s.x + 8, s.y);
-      } else if (S_.mode === 'dir') {
-        const u = S_.u;
-        const r = Math.sqrt(Math.abs(polyArea(e.pts))) * 0.3;
-        arrow(sub(c, mul(u, r)), add(c, mul(u, r)));
-        const s = w2s(add(c, mul(P(-u.y, u.x), r * 0.3)));
-        ctx.font = '10px "IBM Plex Mono", monospace';
-        ctx.fillText(lab, s.x, s.y);
-      }
-      ctx.restore();
-    }
+        ctx.restore();
+      });
   },
   k3: e => [lvCur().top, zoneDrains(e).map(d => (d.kind === 'pt' ? [d.c.x, d.c.y] : [d.a.x, d.a.y, d.b.x, d.b.y]))],
   build3(e) {

@@ -284,7 +284,8 @@ export function renderWS() {
         'wsWcol',
         [
           ['kind', 'По назначению'],
-          ['group', 'По группам щита']
+          ['group', 'По группам щита'],
+          ['assigned', 'По группам (назначенные цвета)']
         ],
         S.elec.colorBy || 'kind'
       )}</label>`;

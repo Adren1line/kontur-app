@@ -164,13 +164,13 @@
 |---|---|---|---|
 | geometry | 0 | 27 / 143 | ок |
 | kernel | 0 | 14 / 31 | ок |
-| model | 1 | 29 / 98 | ок |
+| model | 1 | 29 / 99 | ок |
 | catalog | 2 | 16 / 61 | ок |
 | checks | 2 | 2 / 2 | ок |
 | commands | 2 | 12 / 24 | ок |
 | io | 2 | 1 / 1 | мимо depends |
 | routing | 2 | 14 / 33 | ок |
-| spec | 2 | 2 / 2 | ок |
+| spec | 2 | 2 / 5 | ок |
 | uikit | 2 | 13 / 31 | ок |
 | view2d | 2 | 6 / 15 | ок |
 | view3d | 2 | 4 / 4 | ок |
@@ -229,7 +229,7 @@
 | `src/blocks/plumbing/pipe-flow.js` | 177 | Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии |
 | `src/blocks/plumbing/pipe-inwall.js` | 458 | Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by d… |
 | `src/blocks/plumbing/pipe-network.js` | 436 | Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees |
-| `src/blocks/plumbing/pipes.js` | 1716 | Pipes: systems, materials, catalogue fittings, the pipe element type |
+| `src/blocks/plumbing/pipes.js` | 1717 | Pipes: systems, materials, catalogue fittings, the pipe element type |
 | `src/blocks/plumbing/plumb-cat.js` | 87 | Categories of the plumbing fixtures (1 rough-in, 2 sewer, 3 finish, 4 equipment) and the on-screen display switches of them |
 | `src/blocks/plumbing/plumb-parts.js` | 522 | Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with a braided hose, bottle trap, deck and wall mixers (basin / kitchen), a dual flu… |
 | `src/blocks/plumbing/risers.js` | 643 | Risers with inlet nodes (tees, angle taps) and sewer risers |
@@ -238,12 +238,12 @@
 | `src/blocks/plumbing/sewer-gen.js` | 638 | Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser |
 | `src/blocks/plumbing/spec-plumbing.js` | 45 | Specification sections of the plumbing block: the simple water collector (only when no manifold unit is modelled — that one has its own specification) and the… |
 | `src/blocks/plumbing/tece-modules.js` | 235 | TECEprofil installation modules for wall-hung washbasins / vanity units and for wall mixers |
-| `src/blocks/plumbing/ved-plumbing.js` | 85 | Sources of ведомостей of the plumbing block: pipes by system and diameter (water, sewer, heating — the pipe is one type, `pkind` tells the kind) and the sanita… |
+| `src/blocks/plumbing/ved-plumbing.js` | 109 | Sources of ведомостей of the plumbing block: pipes by system and diameter (water, sewer, heating — the pipe is one type, `pkind` tells the kind) and the sanita… |
 | `src/blocks/plumbing/viega-traps.js` | 439 | Viega traps for washing machines and dishwashers |
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 40 модулей, 27696 строк.
+Итого: 40 модулей, 27721 строк.
 <!-- auto:end -->
 
 ## Инварианты

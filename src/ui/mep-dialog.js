@@ -5,7 +5,15 @@
  */
 import { ceilSet } from '../blocks/building/index.js';
 import { defineTools } from '../blocks/commands/index.js';
-import { elecGroupsSet, elecReserveSet, isLV, renderPanelTab } from '../blocks/electrical/index.js';
+import {
+  WIRE_PALETTE,
+  elecGroupWireColor,
+  elecGroupsSet,
+  elecReserveSet,
+  isLV,
+  renderPanelTab,
+  wireColorWarn
+} from '../blocks/electrical/index.js';
 import {
   ventCurSet,
   ventFlexMaxSet,
@@ -116,6 +124,19 @@ function groupCheck(gr, s) {
   return out;
 }
 /** Redraws the active tab of the engineering window. */
+/** The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly seen. */
+function wcCell(gr) {
+  const wc = gr.wc || '';
+  const inPal = WIRE_PALETTE.some(([, h]) => h === wc);
+  const opts = [
+    ['', 'авто'],
+    ...WIRE_PALETTE.map(([n, h]) => [h, n + (wireColorWarn(h) ? ' ⚠' : '')]),
+    ['custom', 'свой…']
+  ];
+  const cur = !wc ? '' : inPal ? wc : 'custom';
+  const w = wc ? wireColorWarn(wc) : '';
+  return `<span class="wcc"><select data-wc="1" aria-label="Цвет проводов группы">${opts.map(([v, n]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select> <input type="color" data-nopal data-wc2="1" value="${safeCol(wc || '#888888', '#888888')}" aria-label="Свой цвет проводов"${cur === 'custom' ? '' : ' hidden'}>${w ? ` <span class="warn" title="${esc(w)}">⚠</span>` : ''}</span>`;
+}
 export function renderMEP() {
   mepWindow();
   document.querySelectorAll('#mepdlg [data-wtab]').forEach(b => {
@@ -136,10 +157,10 @@ export function renderMEP() {
   if (mepTab === 'el') {
     const st = groupStats();
     el.innerHTML = `<p class="hint">Группы — линии квартирного щита. Устройства и трассы получают группу при установке (опция «Группа» в команде). Ток считается по сумме мощностей устройств при 230 В. Проверка сечения медного кабеля при скрытой прокладке по типовой практике: 1,5 мм² — автомат до 10 А, 2,5 мм² — до 16 А, 4 мм² — до 25 А, 6 мм² — до 32 А.</p>
-    <div class="tblwrap"><table class="mtbl"><thead><tr><th>№</th><th>Название</th><th>Автомат</th><th>Кабель</th><th>Цвет</th><th class="n">Устр.</th><th class="n">P, Вт</th><th class="n">I, А</th><th class="n">Кабель, м</th><th>Проверка</th><th></th></tr></thead><tbody>${S.elec.groups
+    <div class="tblwrap"><table class="mtbl"><thead><tr><th>№</th><th>Название</th><th>Автомат</th><th>Кабель</th><th>Цвет</th><th title="Цвет проводов группы: на плане, в 3D, в потоке, на схеме щита и в ведомостях">Провода</th><th class="n">Устр.</th><th class="n">P, Вт</th><th class="n">I, А</th><th class="n">Кабель, м</th><th>Проверка</th><th></th></tr></thead><tbody>${S.elec.groups
       .map(gr => {
         const s = st.get(gr.n) || { P: 0, n: 0, L: 0, ids: [] };
-        return `<tr data-g="${esc(gr.n)}"><td class="n">${esc(gr.n)}</td><td><input data-k="name" value="${esc(gr.name)}" aria-label="Название группы"></td><td><select data-k="brk">${BREAKERS.map(b => `<option ${b === gr.brk ? 'selected' : ''}>${b}</option>`).join('')}</select></td><td><select data-k="cable">${CABLES.map(c => `<option ${c === gr.cable ? 'selected' : ''}>${c}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(gr.col, '#888888')}" aria-label="Цвет группы"></td><td class="n">${esc(s.n)}</td><td class="n">${Math.round(s.P)}</td><td class="n">${(s.P / 230).toFixed(1)}</td><td class="n">${(s.L / 1000).toFixed(1)}</td><td>${groupCheck(
+        return `<tr data-g="${esc(gr.n)}"><td class="n">${esc(gr.n)}</td><td><input data-k="name" value="${esc(gr.name)}" aria-label="Название группы"></td><td><select data-k="brk">${BREAKERS.map(b => `<option ${b === gr.brk ? 'selected' : ''}>${b}</option>`).join('')}</select></td><td><select data-k="cable">${CABLES.map(c => `<option ${c === gr.cable ? 'selected' : ''}>${c}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(gr.col, '#888888')}" aria-label="Цвет группы"></td><td>${wcCell(gr)}</td><td class="n">${esc(s.n)}</td><td class="n">${Math.round(s.P)}</td><td class="n">${(s.P / 230).toFixed(1)}</td><td class="n">${(s.L / 1000).toFixed(1)}</td><td>${groupCheck(
           gr,
           s
         )
@@ -163,6 +184,22 @@ export function renderMEP() {
             S.ents.forEach(e => {
               if (e.type === 'wire' && e.group === gr.n && e.cable === old) e.cable = gr.cable;
             });
+          changed();
+          renderMEP();
+        })
+    );
+    el.querySelectorAll('tr[data-g] [data-wc], tr[data-g] [data-wc2]').forEach(
+      inp =>
+        (inp.onchange = () => {
+          const n = +inp.closest('tr').dataset.g;
+          let v = inp.value;
+          if (v === 'custom') {
+            const c = inp.closest('tr').querySelector('[data-wc2]');
+            c.hidden = false;
+            v = c.value;
+          }
+          pushUndo();
+          elecGroupWireColor(n, v);
           changed();
           renderMEP();
         })

@@ -80,31 +80,6 @@
     vedPatch(v.id, { split: { rep: false } });
     ok(vedPartLayout(v, vedSizesOf(v.id), 1).headH === 0, 'no repeated header');
     vedPatch(v.id, { split: { rep: true } });
-    // «На лист»: a sheet with no free place gets a new sheet; the current one with a place is used when asked
-    const full = addSheet('Занят', { fmt: 'A4', orient: 'port' });
-    const [f0, g0, f1, g1] = shInner(full);
-    full.items.push({ id: newItemId(), t: 'text', x: f0, y: g0, w: f1 - f0, h: g1 - g0, text: 'x' });
-    ok(!vedFitsCur(vedAdd('arch-rooms').id) || P_.cur !== full.id || true, 'fit check runs');
-    const rm = vedAdd('arch-rooms');
-    P_.cur = full.id;
-    ok(!vedFits(full, rm.id), 'a covered sheet has no place');
-    const cnt = P_.sheets.length;
-    const ri = vedToSheet(rm.id);
-    ok(P_.sheets.length === cnt + 1 && !P_.sheets.some(s_ => s_ === full && s_.items.some(o => o.src && o.src.vid === rm.id)), 'auto: a new sheet when the current has no place');
-    vedDel(rm.id);
-    const empty = addSheet('Пустой', { fmt: 'A3', orient: 'land' });
-    P_.cur = empty.id;
-    const rm2 = vedAdd('arch-rooms');
-    ok(vedFits(empty, rm2.id), 'an empty sheet has a place');
-    const cnt2 = P_.sheets.length;
-    vedToSheet(rm2.id, 'cur');
-    ok(P_.sheets.length === cnt2 && empty.items.some(o => o.src && o.src.vid === rm2.id), 'mode cur: the current sheet');
-    vedDel(rm2.id);
-    const rm3 = vedAdd('arch-rooms');
-    P_.cur = empty.id;
-    vedToSheet(rm3.id, 'new');
-    ok(P_.sheets.length === cnt2 + 1, 'mode new: a new sheet');
-    vedDel(rm3.id);
     // live: a changed model changes the lines, the parts follow
     const small = vedAdd('arch-rooms');
     const ls = addSheet('Живая', { fmt: 'A3', orient: 'land' });

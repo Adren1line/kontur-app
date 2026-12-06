@@ -15,6 +15,7 @@
  * @property {(e,p)=>number|null} dist    distance from point p to the element (negative = inside), null = not hit
  * @property {(e,p)=>boolean} inside      point-in-element test for window/crossing selection
  * @property {(e)=>{p,k,area?}[]} keys   snap key points (k: 'end' | 'mid' | 'ins' | 'cen' | 'quad' | …; area — capture radius of a 'cen' around the point, mm)
+ * @property {string} ovl              the calculation overlay this element is (id of core/overlays.js): in the state «нет» it is not drawn, not picked, gives no snaps (it is still calculated); «тускло» — drawn paler
  * @property {(e)=>boolean} snapOnly      the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (lights)
  * @property {(e)=>Point[]} sample        points that represent the element (zoom extents, box selection)
  * @property {(n,e,f,dA)=>void} map       copy geometry of e into n mapped by f (move/rotate/mirror/scale), dA = rotation

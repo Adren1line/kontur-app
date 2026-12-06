@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (946 строк)
+### src/app/boot.js (944 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 366 | — |  |
-| `uiHooks.redraw` | 777 | — |  |
+| `xBoot` | 365 | — |  |
+| `uiHooks.redraw` | 775 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -158,25 +158,27 @@ Keyboard shortcuts and mode toggles
 | `escape` | 51 | в |  |
 | `initKeyboard` | 73 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/layer-switch.js (221 строк)
+### src/ui/layer-switch.js (261 строк)
 
 Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `LSW_GROUPS` | 17 | э | (views 3, drafting 1) |
-| `lswGroupOf` | 63 | — |  |
-| `lswLayers` | 67 | — |  |
-| `lswState` | 70 | — |  |
-| `lswSet` | 78 | — |  |
-| `lswSnap` | 84 | — |  |
-| `lswPreset` | 86 | — | Applies a preset: groups not mentioned are switched on |
-| `lswIsolate` | 93 | — | Isolates the layers of the selection: they stay on, the rest is dimmed |
-| `lswRestore` | 103 | — |  |
-| `lswApply` | 120 | — |  |
-| `lswRender` | 129 | э | (views 1) |
-| `lswToggle` | 184 | — |  |
-| `initLayerSwitch` | 191 | в | Builds the switcher buttons on the plan and in the 3D bar |
+| `LSW_GROUPS` | 18 | э | (views 3, drafting 1) |
+| `ovlSet` | 65 | — | Sets the state of a calculation overlay of the model (S.x.ovl; 'on' is not stored); `null` id — all of them |
+| `ovlHTML` | 78 | — | HTML of the section «Расчёты и подписи» of the layer popup: every overlay of the registry with «видно / тускло / нет» |
+| `lswGroupOf` | 99 | — |  |
+| `lswLayers` | 103 | — |  |
+| `lswState` | 106 | — |  |
+| `lswSet` | 114 | — |  |
+| `lswSnap` | 120 | — |  |
+| `lswPreset` | 122 | — | Applies a preset: groups not mentioned are switched on |
+| `lswIsolate` | 129 | — | Isolates the layers of the selection: they stay on, the rest is dimmed |
+| `lswRestore` | 139 | — |  |
+| `lswApply` | 156 | — |  |
+| `lswRender` | 165 | э | (views 1) |
+| `lswToggle` | 223 | — |  |
+| `initLayerSwitch` | 230 | в | Builds the switcher buttons on the plan and in the 3D bar |
 
 ### src/ui/layers-panel.js (120 строк)
 
@@ -281,20 +283,21 @@ Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТ
 | `initMatchProps` | 430 | в | Declares the tool: command, palette entry, icon, help (called once by app/boot.js; the tool sits in the common tools of the «Модель» bar) |
 | `defineTools: matchprop в initMatchProps` | 432 | — | Копирование свойств |
 
-### src/ui/mep-dialog.js (343 строк)
+### src/ui/mep-dialog.js (380 строк)
 
 Engineering dialog (groups, panel, collector)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mepWindow` | 58 | — | Builds the «Инженерные системы» window once, on the first call (the frame code loads after the start-up code): one row of tabs, the body is… |
-| `openMEP` | 76 | э | Opens the engineering window on the tab `t` (the last tab when omitted) (commands 1, plumbing 1) |
-| `groupStats` | 82 | э | (electrical 1, views 1) |
-| `groupCheck` | 103 | — |  |
-| `renderMEP` | 119 | э | Redraws the active tab of the engineering window (electrical 1, plumbing 1) |
-| `defineTools: panel` | 316 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
-| `defineTools: coll` | 327 | — |  |
-| `initMepDialog` | 340 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
+| `mepWindow` | 66 | — | Builds the «Инженерные системы» window once, on the first call (the frame code loads after the start-up code): one row of tabs, the body is… |
+| `openMEP` | 84 | э | Opens the engineering window on the tab `t` (the last tab when omitted) (commands 1, plumbing 1) |
+| `groupStats` | 90 | э | (electrical 1, views 1) |
+| `groupCheck` | 111 | — |  |
+| `wcCell` | 128 | — | The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly… |
+| `renderMEP` | 140 | э | (electrical 1, plumbing 1) |
+| `defineTools: panel` | 353 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
+| `defineTools: coll` | 364 | — |  |
+| `initMepDialog` | 377 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
 ### src/ui/object-dialog.js (573 строк)
 
@@ -340,7 +343,7 @@ The base palette of the project: 120 RAL Classic colours with the nearest NCS an
 | `initPalette` | 279 | в | Wires the palette to every colour field of the page |
 | `palUsed` | 304 | в | Colours used in the project: hex → [elements]; scans the element, its cfg and their nested objects |
 
-### src/ui/pointer.js (528 строк)
+### src/ui/pointer.js (529 строк)
 
 Pointer input on the plan: pan, zoom, pinch, selection, grips
 
@@ -507,7 +510,7 @@ Short labels for the interface
 | `scan` | 240 | — |  |
 | `initShortLabels` | 247 | в | Watches the page and shortens labels as panels are rebuilt |
 
-### src/ui/side-panel.js (541 строк)
+### src/ui/side-panel.js (542 строк)
 
 Side panel: tools of the workspace, help, issues
 
@@ -519,11 +522,11 @@ Side panel: tools of the workspace, help, issues
 | `setSideOpen` | 161 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
 | `initSide` | 173 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
 | `renderWS` | 232 | э | (drafting 1, view3d 1) |
-| `renderHelp` | 463 | в |  |
-| `selectAndShow` | 471 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
-| `showTab` | 486 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
-| `renderIssues` | 498 | э | (checks 1) |
-| `afterChange(order 20)` | 530 | — |  |
+| `renderHelp` | 464 | в |  |
+| `selectAndShow` | 472 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
+| `showTab` | 487 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
+| `renderIssues` | 499 | э | (checks 1) |
+| `afterChange(order 20)` | 531 | — |  |
 
 ### src/ui/skins-panel.js (375 строк)
 

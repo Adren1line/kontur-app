@@ -339,7 +339,7 @@ Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue
 | `tileSVG` | 317 | — |  |
 | `tilePanel` | 343 | в |  |
 
-### src/blocks/finishes/trims.js (830 строк)
+### src/blocks/finishes/trims.js (831 строк)
 
 Transition elements: plinths, shadow gaps, cornices
 
@@ -364,7 +364,7 @@ Transition elements: plinths, shadow gaps, cornices
 | `trimRound` | 569 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
 | `XT.trim` | 575 | — |  |
 
-### src/blocks/finishes/ved-finishes.js (57 строк)
+### src/blocks/finishes/ved-finishes.js (59 строк)
 
 Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model)
 

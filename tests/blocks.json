@@ -1905,5 +1905,48 @@
     "views",
     "spec",
     "shell"
+  ],
+  "1104-calc-overlays.test.js": [
+    "model",
+    "views",
+    "view2d",
+    "electrical",
+    "io"
+  ],
+  "1105-calc-overlays-browser.test.js": [
+    "model",
+    "views",
+    "view2d",
+    "electrical",
+    "io"
+  ],
+  "1106-calc-overlays-ui.test.js": [
+    "model",
+    "views",
+    "shell"
+  ],
+  "1099-ved-symbols.test.js": [
+    "views",
+    "spec",
+    "view2d"
+  ],
+  "1103-ved-led.test.js": [
+    "electrical",
+    "spec"
+  ],
+  "1101-wire-colors.test.js": [
+    "electrical",
+    "views",
+    "spec"
+  ],
+  "1100-ved-to-sheet.test.js": [
+    "views",
+    "spec"
+  ],
+  "1102-ved-legend-colors-browser.test.js": [
+    "views",
+    "spec",
+    "electrical",
+    "shell"
   ]
 }

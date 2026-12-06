@@ -7,7 +7,8 @@
  * of the model or of chosen objects), inserted drawings (furniture sets, panel, manifold, single-line diagram) and
  * specification tables. Paper coordinates are millimetres from the lower-left corner of the sheet, y up.
  */
-import { S, documentState, stageById } from '../../core/document.js';
+import { S, documentState, ovState, stageById } from '../../core/document.js';
+import { OVERLAYS, OV_GROUPS, OV_LABEL, OV_STATES } from '../../core/overlays.js';
 import { LSW_GROUPS } from '../../ui/layer-switch.js';
 import { LV, withLevelView } from '../building/index.js';
 import { albumGeo } from './album-model.js';
@@ -78,7 +79,7 @@ export function proj() {
   if (!P_.nid) P_.nid = 1;
   return P_;
 }
-const shById = id => proj().sheets.find(s => s.id === id);
+export const shById = id => proj().sheets.find(s => s.id === id);
 export const shCur = () => shById(proj().cur) || proj().sheets[0] || null;
 /** Sheet size, mm [w, h] (landscape: the long side horizontal). */
 export function shSize(sh) {
@@ -234,12 +235,50 @@ export function applyVpLayers(it) {
   // a viewport made from a project view keeps that view's own layer switches (by layer name)
   const ln = it && it.layNames;
   if (ln) for (const l of S.layers) if (ln[l.name] === false) l.on = false;
+  // the calculation overlays of the viewport (it.ovl: «видно / тускло / нет» or «как в модели»; core/overlays.js)
+  const keepOv = ovState.vp;
+  ovState.vp = it && it.ovl ? it : null;
   return () => {
+    ovState.vp = keepOv;
     for (const [l, on, dim] of keep) {
       l.on = on;
       l.dim = dim;
     }
   };
+}
+/** The state of an overlay in a viewport as it is set there: 'on' | 'dim' | 'off' | 'model' («как в модели», the default). */
+const vpOvlState = (it, id) => (it && it.ovl && OV_STATES.includes(it.ovl[id]) ? it.ovl[id] : 'model');
+/**
+ * Sets the state of an overlay of a viewport ('model' removes its own state); id null — all of them. The caller takes the
+ * undo step and redraws.
+ */
+export function vpOvlSet(it, id, st) {
+  const ids = id ? [id] : OVERLAYS.map(o => o.id);
+  if (st === 'model') {
+    if (it.ovl) for (const i of ids) delete it.ovl[i];
+  } else {
+    it.ovl = it.ovl || {};
+    for (const i of ids) it.ovl[i] = st;
+  }
+  if (it.ovl && !Object.keys(it.ovl).length) it.ovl = null;
+}
+/** HTML of the section «Расчёты и подписи» of the properties of a plan viewport (esc — the escaping of the caller). */
+export function vpOvlHTML(it, esc) {
+  const ovBtn = (id, st, cur) =>
+    `<button class="${cur === st ? 'on' : ''}" data-iov="${esc(id)}" data-iovs="${esc(st)}">${esc(OV_LABEL[st])}</button>`;
+  return (
+    `<div class="shlayh"><b>Расчёты и подписи</b></div>` +
+    `<div class="btnrow"><button class="btn" data-iova="off">Всё скрыть</button><button class="btn" data-iova="model">Как в модели</button></div>` +
+    OV_GROUPS.map(
+      ([g, n]) =>
+        `<div class="shlayg">${esc(n)}</div><div class="shlay">${OVERLAYS.filter(o => o.group === g)
+          .map(o => {
+            const cur = vpOvlState(it, o.id);
+            return `<div><span>${esc(o.title)}</span><span class="lsws">${['model', ...OV_STATES].map(st => ovBtn(o.id, st, cur)).join('')}</span></div>`;
+          })
+          .join('')}</div>`
+    ).join('')
+  );
 }
 export const VP_PRESET = {
   plan: { arch: 'on', ann: 'on', fin: 'dim', furn: 'on', el: 'off', water: 'off', heat: 'off', vent: 'off' },

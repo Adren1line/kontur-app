@@ -7,7 +7,7 @@
 import { S } from '../../core/document.js';
 import { polyArea } from '../../core/geom.js';
 import { query } from '../../core/query.js';
-import { vedHost, vedSource } from '../spec/index.js';
+import { vedHost, vedSource, vedSymMark } from '../spec/index.js';
 import { WSYS } from './openings/windows.js';
 import { LV } from './slabs/levels.js';
 import { wallSpecArea } from './spec-building.js';
@@ -60,6 +60,7 @@ vedSource('arch-openings', {
   gost: 'образец ГОСТ 21.101 (ведомость проёмов): марка, размеры, кол.; марок в данных нет — группируйте по «Размер»',
   filters: ['lv', 'sys'],
   cols: [
+    { key: 'sym', title: 'Обозн.', kind: 'sym', w: 9, al: 'c' },
     { key: 'kind', title: 'Вид', kind: 't', w: 12 },
     { key: 'size', title: 'Размер, мм', kind: 't', w: 18, al: 'c' },
     { key: 'w', title: 'Ширина, мм', kind: 'n', dec: 0, w: 12, def: false },
@@ -85,6 +86,7 @@ vedSource('arch-openings', {
         }
         const ws = t === 'window' && e.cfg ? WSYS.find(s => s.id === e.cfg.sys) : null;
         out.push({
+          sym: vedSymMark(t === 'door' ? 'Д' : t === 'window' ? 'О' : 'П'),
           kind: t === 'door' ? 'Дверь' : t === 'window' ? 'Окно' : 'Проём',
           size: `${Math.round(e.w)}×${Math.round(e.h)}`,
           w: e.w,

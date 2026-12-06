@@ -648,6 +648,8 @@ function arLegend(M) {
 }
 XT.acalc = {
   layer: 'Аэрорасчёт',
+  /** the calculation overlay this element is (core/overlays.js): switched off — not drawn, not picked, still calculated */
+  ovl: 'air',
   anno: true,
   prims: e => closedSegs(e.pts),
   dist: (e, p) => areaPickDist(e.pts, p),

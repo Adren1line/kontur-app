@@ -7,7 +7,7 @@
  * component), applies the maintenance factor and compares the average with the norm of the room type
  * (СП 52.13330.2016 / СанПиН 1.2.3685-21). The plan shows a false-colour heat map.
  */
-import { S, documentState, ensureLayer, layerOn, view, visible } from '../../core/document.js';
+import { S, documentState, ensureLayer, layerOn, ovW, view, visible } from '../../core/document.js';
 import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
 import { $, C, TFONT, cin, ctx } from '../../core/env.js';
 import { P, clamp, dist, fmt, inPoly, polyArea, polyCentroid, segPt } from '../../core/geom.js';
@@ -352,6 +352,8 @@ function heatCol(v, En, a = 0.55) {
 
 XT.lcalc = {
   layer: 'Светорасчёт',
+  /** the calculation overlay this element is (core/overlays.js): switched off — not drawn, not picked, still calculated */
+  ovl: 'lux',
   anno: true,
   prims: e => closedSegs(e.pts),
   dist: (e, p) => areaPickDist(e.pts, p),
@@ -399,7 +401,7 @@ XT.lcalc = {
     }
     ctx.strokeStyle = ghost ? C.ghost : o.sel ? C.sel : '#f2d15e';
     ctx.setLineDash([8, 4]);
-    ctx.lineWidth = o.hover ? 2 : 1.2;
+    ctx.lineWidth = ovW(o.hover ? 2 : 1.2);
     pathPoly(e.pts);
     ctx.stroke();
     ctx.restore();

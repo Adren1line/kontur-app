@@ -3,7 +3,7 @@
  *
  * Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings.
  */
-import { documentState, view } from '../../../core/document.js';
+import { documentState, ovDraw, view } from '../../../core/document.js';
 import { closedSegs } from '../../../core/entity-geometry.js';
 import { TFONT, ctx } from '../../../core/env.js';
 import {
@@ -384,25 +384,26 @@ function drawCeilPlan(e, color, o, ghost, col) {
     }
     ctx.restore();
   }
-  if (!ghost) {
-    const s = w2s(P(Math.min(...e.pts.map(p => p.x)), Math.max(...e.pts.map(p => p.y))));
-    s.x += 40;
-    s.y += 22;
-    if (Math.sqrt(Math.abs(polyArea(e.pts))) * view.k > 70) {
-      ctx.font = `11px ${TFONT}`;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = col;
-      const t =
-        e.kind === 'gkl'
-          ? `${e.sys} · ${e.layers}×${e.sheet}`
-          : e.kind === 'stretch'
-            ? `Натяжной · ${STR_FIN[e.str.fin] || ''}`
-            : 'Потолок по плите';
-      ctx.fillText(t, s.x, s.y - 7);
-      ctx.fillText(`низ +${fmt(e.z)}`, s.x, s.y + 7);
-    }
-  }
+  if (!ghost)
+    ovDraw('ceil', () => {
+      const s = w2s(P(Math.min(...e.pts.map(p => p.x)), Math.max(...e.pts.map(p => p.y))));
+      s.x += 40;
+      s.y += 22;
+      if (Math.sqrt(Math.abs(polyArea(e.pts))) * view.k > 70) {
+        ctx.font = `11px ${TFONT}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = col;
+        const t =
+          e.kind === 'gkl'
+            ? `${e.sys} · ${e.layers}×${e.sheet}`
+            : e.kind === 'stretch'
+              ? `Натяжной · ${STR_FIN[e.str.fin] || ''}`
+              : 'Потолок по плите';
+        ctx.fillText(t, s.x, s.y - 7);
+        ctx.fillText(`низ +${fmt(e.z)}`, s.x, s.y + 7);
+      }
+    });
 }
 function buildCeil3(e) {
   if (e.pts.length < 3) return null;
@@ -629,7 +630,7 @@ XT.ceil = {
   grips: (e, set) => e.pts.map((v, i) => ({ p: v, apply: set((n, p) => (n.pts[i] = p)) })),
   draw(e, color, o, ghost, col) {
     drawCeilPlan(e, color, o, ghost, col);
-    if (!ghost) drawCeilLightsOverlay(e, o);
+    if (!ghost) ovDraw('ceilgrid', () => drawCeilLightsOverlay(e, o));
   },
   k3: e => [ceilLightsKey(e), ceilBoards(e).map(b => [b.a, b.b, b.z0, b.z1]), e.sep, e.cOut, e.cIn],
   build3(e) {

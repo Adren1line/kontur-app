@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.173 — легенда в ведомостях, цвет проводов, ведомость подсветки; видимость расчётов на листах
+
+`view2d/symbol-ops.js`, `views/ved-symbol.js`, столбец `kind:'sym'`; цвет провода и группы в `electrical/wire-colors.js`, `wire-xt.js`; `core/overlays.js` (`OVERLAYS`, `OV_DIM`), `overlayVis`, `ovDraw` (`core/document.js`), `S.x.ovl`, `it.ovl` видового экрана.
+
 ## v59.172 — ведомости: окно «Ведомости», 35 источников по категориям, размещение на листах
 
 `spec/ved-model.js`, `spec/ved-sources.js`, `ved-<блок>.js` в блоках дисциплин, `views/ved-ui.js`, `S.x.ved`; на листе — `t:'spec'` с `src:{vid,part}`, `vedFreeSlot`, `drawVed` (`views/sheet-ui.js`, `sheet-render.js`).

@@ -67,7 +67,7 @@
 |---|---|---|---|
 | geometry | 0 | 7 / 37 | ок |
 | kernel | 0 | 6 / 12 | ок |
-| model | 1 | 10 / 48 | ок |
+| model | 1 | 10 / 50 | ок |
 | catalog | 2 | 6 / 17 | мимо depends |
 | commands | 2 | 2 / 3 | мимо depends |
 | uikit | 2 | 8 / 14 | ок |
@@ -102,7 +102,7 @@
 |---|---|---|
 | `src/blocks/io/asset-intake.js` | 56 | Models and attached files that come with a project file (.kontur, .json): they are checked (assetSanitize) and become models of the project only — not the cata… |
 | `src/blocks/io/cad-doc.js` | 376 | Neutral CAD document — the exchange model between Контур and DXF/DWG |
-| `src/blocks/io/cad-export.js` | 960 | Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the sheets, the furniture drawings, the drilling of the parts for CNC machines, the… |
+| `src/blocks/io/cad-export.js` | 964 | Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the sheets, the furniture drawings, the drilling of the parts for CNC machines, the… |
 | `src/blocks/io/cad-graph.js` | 123 | Object graph of a drawing database built from a neutral CAD document (io/cad-doc.js): every table, record, dictionary, layout and entity gets a handle and an o… |
 | `src/blocks/io/cad-import.js` | 685 | Import of DWG and DXF drawings onto the plan |
 | `src/blocks/io/cad-record.js` | 678 | A stand-in for CanvasRenderingContext2D that records vector geometry into a CAD document |
@@ -124,7 +124,7 @@
 | `src/blocks/io/save-contents.js` | 89 | What goes into a project file beyond what is seen on the plan (SEC-13): before «Сохранить проект…» and «Экспорт проекта в JSON…» a window lists it — AR notes w… |
 | `src/blocks/io/svg-cad.js` | 433 | SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in sheet millimetres) → CAD document |
 
-Итого: 23 модулей, 10218 строк.
+Итого: 23 модулей, 10222 строк.
 <!-- auto:end -->
 
 ## Инварианты

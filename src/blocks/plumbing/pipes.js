@@ -4,7 +4,7 @@
  * Pipes: systems, materials, catalogue fittings, the pipe element type.
  */
 import { migrate } from '../../app/migrate.js';
-import { S, documentState, ensureLayer, view, visible } from '../../core/document.js';
+import { S, documentState, ensureLayer, ovDraw, view, visible } from '../../core/document.js';
 import { $, C, D2R, TAU, cin, ctx } from '../../core/env.js';
 import { P, add, ang, clamp, cross, dist, dot, fmt, len, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { MB, roundPath } from '../../core/mesh.js';
@@ -836,36 +836,37 @@ function drawPipePlan(e, color, o, ghost, col0) {
       bi = i;
     }
   }
-  if (bl * view.k > 90) {
-    const a = e.pts[bi],
-      b = e.pts[bi + 1],
-      m = w2s(mid(a, b));
-    let an = -ang(sub(b, a));
-    const flip = an > Math.PI / 2 || an < -Math.PI / 2;
-    if (an > Math.PI / 2) an -= Math.PI;
-    if (an < -Math.PI / 2) an += Math.PI;
-    ctx.save();
-    ctx.translate(m.x, m.y);
-    ctx.rotate(an);
-    ctx.font = `10.5px "IBM Plex Mono", monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText(
-      `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${((plen(e.pts) - pipeBendSave(e)) / 1000).toFixed(1)} м`,
-      0,
-      -Math.max(3, (e.d * view.k) / 2 + 2)
-    );
-    if (sy.kind === 'sewer') {
-      const d = flip ? -1 : 1;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(d * -14, Math.max(8, (e.d * view.k) / 2 + 8));
-      ctx.lineTo(d * 14, Math.max(8, (e.d * view.k) / 2 + 8));
-      ctx.lineTo(d * 8, Math.max(8, (e.d * view.k) / 2 + 8) - 4);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
+  if (bl * view.k > 90)
+    ovDraw('pipe', () => {
+      const a = e.pts[bi],
+        b = e.pts[bi + 1],
+        m = w2s(mid(a, b));
+      let an = -ang(sub(b, a));
+      const flip = an > Math.PI / 2 || an < -Math.PI / 2;
+      if (an > Math.PI / 2) an -= Math.PI;
+      if (an < -Math.PI / 2) an += Math.PI;
+      ctx.save();
+      ctx.translate(m.x, m.y);
+      ctx.rotate(an);
+      ctx.font = `10.5px "IBM Plex Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(
+        `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${((plen(e.pts) - pipeBendSave(e)) / 1000).toFixed(1)} м`,
+        0,
+        -Math.max(3, (e.d * view.k) / 2 + 2)
+      );
+      if (sy.kind === 'sewer') {
+        const d = flip ? -1 : 1;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(d * -14, Math.max(8, (e.d * view.k) / 2 + 8));
+        ctx.lineTo(d * 14, Math.max(8, (e.d * view.k) / 2 + 8));
+        ctx.lineTo(d * 8, Math.max(8, (e.d * view.k) / 2 + 8) - 4);
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
   for (const en of pipeEnds(e)) {
     const q = portAt(en.p, 30);
     if (q) {

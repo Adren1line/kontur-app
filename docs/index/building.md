@@ -369,7 +369,7 @@ Window configurator model
 | `hingeAtHigh` | 244 | э | (view2d 1, view3d 1) |
 | `migrate.step(order 31)` | 246 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (877 строк)
+### src/blocks/building/slabs/ceilings.js (878 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
@@ -389,14 +389,14 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `swapXY` | 237 | — |  |
 | `ceilLayout` | 243 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
 | `drawCeilPlan` | 350 | — |  |
-| `buildCeil3` | 407 | — |  |
-| `clipRect` | 439 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `buildCeilParts3` | 463 | — |  |
-| `ceilBoardQ` | 591 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 615 | — |  |
-| `stretchLights` | 872 | — |  |
+| `buildCeil3` | 408 | — |  |
+| `clipRect` | 440 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `buildCeilParts3` | 464 | — |  |
+| `ceilBoardQ` | 592 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 616 | — |  |
+| `stretchLights` | 873 | — |  |
 
-### src/blocks/building/slabs/floors.js (1219 строк)
+### src/blocks/building/slabs/floors.js (1221 строк)
 
 Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection
 
@@ -420,15 +420,15 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `floorBuild` | 409 | — |  |
 | `floorChecks` | 499 | э | (plumbing 1) |
 | `XT.floorz` | 549 | — |  |
-| `mkFloorZ` | 853 | — |  |
-| `addFloorZ` | 948 | э | (shell 1) |
-| `roomAt` | 965 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
-| `roomPolyAt` | 969 | э | (commands 2, agent 1, plumbing 1, shell 1) |
-| `rasterLoop` | 1045 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
-| `wallsFootprint` | 1111 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
-| `distToPoly` | 1178 | э | (plumbing 3, model 1) |
-| `dpSimplify` | 1183 | — |  |
-| `defineTools: floorz` | 1213 | — | Пол: пирог, стяжка, наливной, уклоны |
+| `mkFloorZ` | 855 | — |  |
+| `addFloorZ` | 950 | э | (shell 1) |
+| `roomAt` | 967 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
+| `roomPolyAt` | 971 | э | (commands 2, agent 1, plumbing 1, shell 1) |
+| `rasterLoop` | 1047 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
+| `wallsFootprint` | 1113 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
+| `distToPoly` | 1180 | э | (plumbing 3, model 1) |
+| `dpSimplify` | 1185 | — |  |
+| `defineTools: floorz` | 1215 | — | Пол: пирог, стяжка, наливной, уклоны |
 
 ### src/blocks/building/slabs/level-links.js (401 строк)
 
@@ -809,7 +809,7 @@ Load-bearing structure: columns and beams
 | `structSpan` | 678 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
 | `structBox` | 683 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
 
-### src/blocks/building/ved-building.js (200 строк)
+### src/blocks/building/ved-building.js (202 строк)
 
 Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,…
 

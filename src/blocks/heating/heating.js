@@ -10,7 +10,7 @@
  *
  * Project settings: S.x.heat = { ts, tr (radiators), uts, utr (underfloor), tOut, n (air changes), city }.
  */
-import { S, ensureLayer, view, visible } from '../../core/document.js';
+import { S, ensureLayer, ovDraw, view, visible } from '../../core/document.js';
 import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
 import { C, ctx } from '../../core/env.js';
 import { P, add, cross, dist, dot, inPoly, mid, mul, nrm, polyArea, polyCentroid, sub } from '../../core/geom.js';
@@ -1158,14 +1158,15 @@ XT.rad = {
       pathPoly([a, b], false);
       ctx.stroke();
     }
-    if (!ghost && view.k > 0.05) {
-      const s = w2s(LP(e, 0, (e.kind === 'conv' ? 120 : 40) + M.D + 140));
-      ctx.fillStyle = ctx.strokeStyle;
-      ctx.font = '10px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'center';
-      const room = floorZoneAt(LP(e, 0, 300));
-      ctx.fillText(`${Math.round(radQ(e, room ? roomTin(room) : 20))} Вт`, s.x, s.y);
-    }
+    if (!ghost && view.k > 0.05)
+      ovDraw('radq', () => {
+        const s = w2s(LP(e, 0, (e.kind === 'conv' ? 120 : 40) + M.D + 140));
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.font = '10px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center';
+        const room = floorZoneAt(LP(e, 0, 300));
+        ctx.fillText(`${Math.round(radQ(e, room ? roomTin(room) : 20))} Вт`, s.x, s.y);
+      });
     if (!ghost && (NV.on || o.sel || o.hover || view.k > 0.12)) radDrawPorts(e);
     ctx.restore();
   },

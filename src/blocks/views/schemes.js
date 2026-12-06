@@ -109,8 +109,10 @@ export function elecSchemeSvg() {
       s += qf(x, yy) + t(x + 4, yy + 6, `${(D.byGroup.get(g.n) || {}).qf || 'QF'} C${A}`, 2, 'start');
       yy += 10;
     }
-    s += l(x, yy, x, 108, 0.5);
-    s += `<path d="M${x - 1.5},105 L${x},108 L${x + 1.5},105" fill="none" stroke="#000" stroke-width="0.35"/>`;
+    // the line of the group is drawn in the colour assigned to the group (black when none)
+    const gc = /^#[0-9a-f]{6}$/i.test(g.wc || '') ? g.wc : '#000';
+    s += `<line x1="${Number(x)}" y1="${Number(yy)}" x2="${Number(x)}" y2="108" stroke="${esc(gc)}" stroke-width="${gc === '#000' ? 0.5 : 0.9}"/>`;
+    s += `<path d="M${x - 1.5},105 L${x},108 L${x + 1.5},105" fill="none" stroke="${esc(gc)}" stroke-width="0.35"/>`;
   });
   // table
   const yt = 112,

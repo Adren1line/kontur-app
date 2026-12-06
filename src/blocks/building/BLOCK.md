@@ -304,12 +304,12 @@
 |---|---|---|---|
 | geometry | 0 | 39 / 278 | ок |
 | kernel | 0 | 24 / 60 | ок |
-| model | 1 | 39 / 188 | ок |
+| model | 1 | 39 / 190 | ок |
 | catalog | 2 | 5 / 5 | мимо depends |
 | checks | 2 | 2 / 2 | ок |
 | commands | 2 | 14 / 22 | ок |
 | routing | 2 | 7 / 11 | ок |
-| spec | 2 | 2 / 3 | ок |
+| spec | 2 | 2 / 4 | ок |
 | uikit | 2 | 25 / 69 | ок |
 | view2d | 2 | 23 / 62 | ок |
 | view3d | 2 | 20 / 35 | ок |
@@ -362,8 +362,8 @@
 | `src/blocks/building/openings/openings.js` | 711 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
-| `src/blocks/building/slabs/ceilings.js` | 877 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
-| `src/blocks/building/slabs/floors.js` | 1219 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
+| `src/blocks/building/slabs/ceilings.js` | 878 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
+| `src/blocks/building/slabs/floors.js` | 1221 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 401 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
@@ -381,7 +381,7 @@
 | `src/blocks/building/structure/steel-profiles.js` | 269 | Catalogue of rolled and welded steel sections for columns and beams, timber and masonry presets, and section geometry |
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
 | `src/blocks/building/structure/structure.js` | 690 | Load-bearing structure: columns and beams |
-| `src/blocks/building/ved-building.js` | 200 | Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,… |
+| `src/blocks/building/ved-building.js` | 202 | Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,… |
 | `src/blocks/building/walls/frame-parts.js` | 90 | Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to… |
 | `src/blocks/building/walls/gkl-sheets.js` | 126 | GKL sheet layout and stock packing for partitions and ceilings |
 | `src/blocks/building/walls/profiles.js` | 184 | Profiles (sections) for door/window frames, extensions and casings |
@@ -396,7 +396,7 @@
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 50 модулей, 24562 строк.
+Итого: 50 модулей, 24567 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -30,7 +30,7 @@ Cables crossing other cables or pipes hop over/under them (3D route, specificati
 | `wireHopSpec` | 491 | в |  |
 | `wireHopsKey` | 508 | в | Part of the 3D cache key of a wire: its hops (so the tube is rebuilt when a crossing appears/disappears) |
 
-### src/blocks/electrical/cables.js (132 строк)
+### src/blocks/electrical/cables.js (138 строк)
 
 Cables, corrugated conduits, colours by purpose
 
@@ -184,7 +184,7 @@ Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of rea
 | `esc_` | 426 | — |  |
 | `moduleSvg` | 428 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
 
-### src/blocks/electrical/elec-api.js (48 строк)
+### src/blocks/electrical/elec-api.js (73 строк)
 
 Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves
 
@@ -196,10 +196,12 @@ Writes into the key S.elec that the block `electrical` owns, as functions: other
 | `elecReserveSet` | 22 | э | S.elec.reserve = v (shell 1) |
 | `elecJointsSet` | 26 | э | S.elec.joints = v (shell 1) |
 | `elecColorBySet` | 30 | э | S.elec.colorBy = v (shell 1) |
-| `elecDefMethodSet` | 34 | э | S.elec.defMethod = v (shell 1) |
-| `elecCoverSet` | 38 | э | S.elec.cover = v (shell 1) |
-| `elecSockMethodSet` | 42 | э | S.elec.sockMethod = v (samples 1, shell 1) |
-| `elecConduitClipsSet` | 46 | э | S.elec.conduitClips = v: the snap-in holders of the conduit on (not false) / off (shell 1) |
+| `elecGroupWireColor` | 39 | э | Assigns the colour of the wires of a group (`wc`; '' — «авто», as before) (shell 1) |
+| `elecWireColor` | 54 | — | Assigns the colour of one cable route (`wc`; '' — «как у группы») |
+| `elecDefMethodSet` | 59 | э | S.elec.defMethod = v (shell 1) |
+| `elecCoverSet` | 63 | э | S.elec.cover = v (shell 1) |
+| `elecSockMethodSet` | 67 | э | S.elec.sockMethod = v (samples 1, shell 1) |
+| `elecConduitClipsSet` | 71 | э | S.elec.conduitClips = v: the snap-in holders of the conduit on (not false) / off (shell 1) |
 
 ### src/blocks/electrical/junction-boxes.js (663 строк)
 
@@ -234,19 +236,20 @@ Junction boxes of the wiring: the size from the number of cables coming in, what
 | `jbWireKey` | 618 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
 | `initJunctionBoxes` | 632 | э | The box devices get the model with their contents and the connection table (shell 1) |
 
-### src/blocks/electrical/led-lines.js (344 строк)
+### src/blocks/electrical/led-lines.js (360 строк)
 
 Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `TN.ledline` | 39 | — | Подсветка (LED-лента) |
-| `ledSegs` | 41 | — | Segments of a line: from its object (src) by the mode, or its own points |
-| `ledLen` | 56 | — |  |
-| `ledCfg` | 57 | — |  |
-| `XT.ledline` | 63 | — |  |
-| `mkLedLine` | 224 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
-| `defineTools: ledline` | 337 | — | Подсветка полок и ниш (LED-лента в профиле) |
+| `ledInfo` | 41 | в | The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point |
+| `ledSegs` | 56 | — | Segments of a line: from its object (src) by the mode, or its own points |
+| `ledLen` | 71 | — |  |
+| `ledCfg` | 72 | — |  |
+| `XT.ledline` | 78 | — |  |
+| `mkLedLine` | 240 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
+| `defineTools: ledline` | 353 | — | Подсветка полок и ниш (LED-лента в профиле) |
 
 ### src/blocks/electrical/lights.js (959 строк)
 
@@ -376,7 +379,7 @@ Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and
 | `pendCmdOptions` | 627 | в | The words and values of the options of the command СВЕТИЛЬНИК: the forms (kind + patch of lc), the suspensions, the arrangements |
 | `pendBox` | 712 | в | The bounding box of the outline of a new-model fixture in local coordinates [x0, x1, y0, y1] when it is wider than a plain board (360 mm);… |
 
-### src/blocks/electrical/photometry.js (676 строк)
+### src/blocks/electrical/photometry.js (678 строк)
 
 Lighting calculation
 
@@ -397,15 +400,15 @@ Lighting calculation
 | `distToPolyEdge` | 330 | — |  |
 | `heatCol` | 336 | — | False colour for E relative to the norm: blue (0) → green (norm) → red (2× norm) |
 | `XT.lcalc` | 353 | — |  |
-| `legendHTML` | 449 | — |  |
-| `lcalcChecks` | 453 | в |  |
-| `photometryRows` | 466 | в |  |
-| `kssSVG` | 482 | — | Polar intensity curve (C0 plane), cd/klm |
-| `mkLcalc` | 506 | — |  |
-| `defineTools: lcalc` | 548 | — | Светорасчёт помещения (тепловая карта, нормы) |
-| `lcalcMenu` | 556 | — | Header button «Светорасчёт»: new zones, list of zones with results, heat maps on/off, IES for selected lights |
-| `pickIES` | 645 | — | File picker: loads an IES file into the project and assigns it to the given lights |
-| `initPhotometry` | 668 | э | Wires the «Загрузить IES…» buttons of the light panel (shell 1) |
+| `legendHTML` | 451 | — |  |
+| `lcalcChecks` | 455 | в |  |
+| `photometryRows` | 468 | в |  |
+| `kssSVG` | 484 | — | Polar intensity curve (C0 plane), cd/klm |
+| `mkLcalc` | 508 | — |  |
+| `defineTools: lcalc` | 550 | — | Светорасчёт помещения (тепловая карта, нормы) |
+| `lcalcMenu` | 558 | — | Header button «Светорасчёт»: new zones, list of zones with results, heat maps on/off, IES for selected lights |
+| `pickIES` | 647 | — | File picker: loads an IES file into the project and assigns it to the given lights |
+| `initPhotometry` | 670 | э | Wires the «Загрузить IES…» buttons of the light panel (shell 1) |
 
 ### src/blocks/electrical/power-supplies.js (548 строк)
 
@@ -526,19 +529,24 @@ Track lighting: track geometry, stock cutting, connectors, drivers, track module
 | `defineTools: track` | 1041 | — | Трековое освещение |
 | `defineTools: tmod` | 1047 | — | Модуль трека |
 
-### src/blocks/electrical/ved-electrical.js (137 строк)
+### src/blocks/electrical/ved-electrical.js (385 строк)
 
 Sources of ведомостей of the electrical block: ведомость групп щита, кабельный журнал, розетки и выключатели, светильники, щитовое оборудование и коробки (regi…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `grpName` | 12 | — | Name of a group by its number |
-| `devName` | 17 | — | Name of a device kind of an element |
-| `devRoom` | 84 | — | The room of a device |
-| `devRows` | 93 | — | One row per device of the listed functions (f of DEVK) |
-| `dsrc` | 115 | — | Registers a source of the device list of the given kinds |
+| `grpName` | 16 | — | Name of a group by its number |
+| `devName` | 21 | — | Name of a device kind of an element |
+| `devRoom` | 92 | — | The room of a device |
+| `devRows` | 101 | — | One row per device of the listed functions (f of DEVK) |
+| `dsrc` | 137 | — | Registers a source of the device list of the given kinds |
+| `specOf` | 195 | — | Runs XT[type].spec of the elements and returns what they put: [{ e, key, name, u, q, sec }] (q of one element) |
+| `LED_SYM` | 219 | — | Sample of an LED line in the legend column (as on the plan: a dashed amber line) |
+| `nameW` | 221 | — | The power of a LED power supply by its name («… 90 Вт …», «…, 60 Вт)»), W |
+| `ledRows` | 223 | — | Rows of the strip lighting: strips and profiles of the lines, the strips of the mirrors and the power supplies, with the room |
+| `TRK_KEEP` | 351 | — | Keeps every captured specification row (tracks) |
 
-### src/blocks/electrical/wire-colors.js (212 строк)
+### src/blocks/electrical/wire-colors.js (245 строк)
 
 Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same…
 
@@ -549,13 +557,15 @@ Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) 
 | `DEDICATED` | 43 | в | What a dedicated socket feeds (the property «Назначение» of a socket) |
 | `DEDICATED_PW` | 56 | э | Typical power of the appliances, W (set on the socket when chosen) (shell 1) |
 | `isDedicated` | 70 | в | True when a group or socket is a dedicated line for one appliance |
-| `hsl` | 86 | — | HSL → #rrggbb (canvas, SVG and three.js all take it) |
-| `wcatColor` | 100 | в | The shade of a category for a load P, W (t 0..1 — pale..deep) |
-| `catSwatch` | 106 | э | A gradient swatch of the category for legends (CSS background) (shell 1) |
-| `wcDevPw` | 111 | — |  |
-| `wcPk` | 113 | — |  |
-| `wireLoad` | 117 | в | Power fed through a wire, W (cached per document version) |
-| `buildLoads` | 129 | — |  |
+| `WIRE_PALETTE` | 86 | э | The palette of the wire colours the owner assigns (12–16 distinguishable colours): [name, #rrggbb] (shell 1) |
+| `wireColorWarn` | 109 | э | The warning for a colour that does not show on the plan: nearly white (white sheet, light plan) or nearly the dark screen background; '' wh… (shell 1) |
+| `hsl` | 119 | — | HSL → #rrggbb (canvas, SVG and three.js all take it) |
+| `wcatColor` | 133 | в | The shade of a category for a load P, W (t 0..1 — pale..deep) |
+| `catSwatch` | 139 | э | A gradient swatch of the category for legends (CSS background) (shell 1) |
+| `wcDevPw` | 144 | — |  |
+| `wcPk` | 146 | — |  |
+| `wireLoad` | 150 | в | Power fed through a wire, W (cached per document version) |
+| `buildLoads` | 162 | — |  |
 
 ### src/blocks/electrical/wire-flow.js (162 строк)
 
@@ -587,17 +597,17 @@ Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from a
 | `coreCols` | 207 | — |  |
 | `drawJunctionBox` | 213 | в | A junction box of the series with what is inside: the body, a see-through lid on four screws, membrane entries on the sides (as many as the… |
 
-### src/blocks/electrical/wire-xt.js (207 строк)
+### src/blocks/electrical/wire-xt.js (214 строк)
 
 XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.wire` | 30 | — |  |
-| `wireSet` | 129 | — | A field of a cable route that has its own rule (XT.wire.set): «Прокладка» takes the default height of the method and drops the typed one; «… |
-| `wireFields` | 154 | — | Simple fields of a cable route for the properties table (XT.wire.fields) |
-| `wirePanel` | 185 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
-| `wirePanelAfter` | 202 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
+| `XT.wire` | 31 | — |  |
+| `wireSet` | 130 | — | A field of a cable route that has its own rule (XT.wire.set): «Прокладка» takes the default height of the method and drops the typed one; «… |
+| `wireFields` | 155 | — | Simple fields of a cable route for the properties table (XT.wire.fields) |
+| `wirePanel` | 192 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
+| `wirePanelAfter` | 209 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
 
 ### src/blocks/electrical/wiring.js (627 строк)
 

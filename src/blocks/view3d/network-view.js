@@ -3,7 +3,7 @@
  *
  * Network view: highlight engineering networks, x-ray other elements, clipping.
  */
-import { S, hideState } from '../../core/document.js';
+import { S, hideState, ovDraw } from '../../core/document.js';
 import { $, TAU, TFONT, ctx } from '../../core/env.js';
 import { NV, XT } from '../../core/xt.js';
 import { renderWS } from '../../ui/side-panel.js';
@@ -126,25 +126,28 @@ export function xRenderOverlay() {
   // never computed here: the marks of the last check, the new one comes after the user pauses
   if (!issuesFresh()) validateSoon(false);
   const L = issuesNow();
-  for (const i of L) {
-    if (i.lvl === 'info') continue;
-    // the mark of an object hidden on the screen is hidden with it (the check itself stays)
-    if (hideState.skip === 0 && hideState.hid.has(i.id)) continue;
-    const s = w2s(i.p);
-    ctx.save();
-    ctx.fillStyle = i.lvl === 'bad' ? '#ef5f5f' : '#f0b45e';
-    ctx.beginPath();
-    ctx.moveTo(s.x + 10, s.y - 16);
-    ctx.lineTo(s.x + 18, s.y - 2);
-    ctx.lineTo(s.x + 2, s.y - 2);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = '#16191d';
-    ctx.font = `700 10px ${TFONT}`;
-    ctx.textAlign = 'center';
-    ctx.fillText('!', s.x + 10, s.y - 4);
-    ctx.restore();
-  }
+  // the marks are an overlay («Значки проверок»): shown / dim / hidden per view and per viewport (core/overlays.js)
+  ovDraw('marks', () => {
+    for (const i of L) {
+      if (i.lvl === 'info') continue;
+      // the mark of an object hidden on the screen is hidden with it (the check itself stays)
+      if (hideState.skip === 0 && hideState.hid.has(i.id)) continue;
+      const s = w2s(i.p);
+      ctx.save();
+      ctx.fillStyle = i.lvl === 'bad' ? '#ef5f5f' : '#f0b45e';
+      ctx.beginPath();
+      ctx.moveTo(s.x + 10, s.y - 16);
+      ctx.lineTo(s.x + 18, s.y - 2);
+      ctx.lineTo(s.x + 2, s.y - 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#16191d';
+      ctx.font = `700 10px ${TFONT}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('!', s.x + 10, s.y - 4);
+      ctx.restore();
+    }
+  });
 }
 /* ---------- tools ---------- */
 defineTools({

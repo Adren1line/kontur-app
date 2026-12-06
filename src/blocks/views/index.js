@@ -37,7 +37,6 @@ export {
   setHTML,
   sheetCanvas,
   sheetsHTML,
-  vedFitsCur,
   vedSheetHtml,
   vedSheetSync,
   vedToSheet

@@ -102,7 +102,7 @@ Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cu
 
 Объявлений верхнего уровня нет.
 
-### src/blocks/view3d/network-view.js (161 строк)
+### src/blocks/view3d/network-view.js (164 строк)
 
 Network view: highlight engineering networks, x-ray other elements, clipping
 
@@ -118,7 +118,7 @@ Network view: highlight engineering networks, x-ray other elements, clipping
 | `xHatch` | 73 | э | (view2d 1) |
 | `networkViewState` | 96 | э | Mutable state of this module that other modules read or change (checks 1, shell 1) |
 | `xRenderOverlay` | 99 | э | (view2d 1) |
-| `defineTools: nv` | 151 | — |  |
+| `defineTools: nv` | 154 | — |  |
 
 ### src/blocks/view3d/placing.js (365 строк)
 

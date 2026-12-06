@@ -66,9 +66,18 @@
     const tp = Date.now();
     await pg.click('#vedWin [data-wa="0"]');
     await pg.waitForSelector('#vtPick [data-vpick="new"]');
-    ok((await pg.$$('#vtPick [data-vpick]')).length === 3, 'the small choice: current sheet / new sheet / cancel');
+    ok((await pg.$$('#vtPick [data-vpick]')).length >= 3, 'the small choice with the model open: the list of sheets, a new sheet, cancel');
     await pg.click('#vtPick [data-vpick="new"]');
     await pg.waitForTimeout(600);
+    // the table does not fit: the first part only, no other sheets; «Дополнить части» adds the rest
+    const one = await K(() => {
+      const K = window.__kontur;
+      const v = K.vedList().find(x => x.src === 'spec-all');
+      return { parts: K.vedItems(v.id).length, id: v.id };
+    });
+    ok(one.parts === 1, 'the first part only: ' + one.parts);
+    await K(id => window.__kontur.vedSheetSync(id), one.id);
+    await pg.waitForTimeout(300);
     ok(Date.now() - tp < 8000, 'to the sheet in ' + (Date.now() - tp) + ' ms');
     const info = await K(() => {
       const K = window.__kontur;
@@ -100,7 +109,8 @@
       const sh = K.addSheet('План и ведомость', { fmt: 'A3', orient: 'land' });
       K.addPlanVp(sh, {});
       const v = K.vedAdd('arch-rooms');
-      K.vedToSheet(v.id, 'cur');
+      K.goSheet(sh.id);
+      K.vedToSheet(v.id);
       window.__planSheet = sh.id;
       K.docView.docVer++;
       K.dirty();

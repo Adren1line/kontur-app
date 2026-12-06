@@ -26,7 +26,9 @@ import {
   vedSources
 } from '../spec/index.js';
 import { esc, log, openWindow } from '../uikit/index.js';
-import { vedFitsCur, vedToSheet } from './sheet-ui.js';
+import { proj } from './sheet-model.js';
+import { vedSheetOpen, vedToSheet } from './sheet-ui.js';
+import { vedSymSvg } from './ved-symbol.js';
 
 /** State of the window (not saved): the selected ведомость or template, the search, the open section of the settings. */
 const VU = { sel: null, q: '', tab: 'cols', win: null, drag: null };
@@ -105,7 +107,8 @@ function vuPreviewHtml(v) {
   h += `<div class="vm-prev"><table class="vedtab"><thead><tr>${R.cols.map(c => `<th${vuAl(c)}>${esc(c.title)}</th>`).join('')}</tr></thead><tbody>`;
   for (const l of R.lines.slice(0, N)) {
     if (l.t === 'g') h += `<tr class="g"><td colspan="${R.cols.length}">${esc(l.text)}</td></tr>`;
-    else h += `<tr class="${esc(l.t)}">${l.cells.map((t, i) => `<td${vuAl(R.cols[i])}>${esc(t)}</td>`).join('')}</tr>`;
+    else
+      h += `<tr class="${esc(l.t)}">${l.cells.map((t, i) => `<td${vuAl(R.cols[i])}>${l.sy && l.sy[i] ? vedSymSvg(l.sy[i], 7, 5.5) : esc(t)}</td>`).join('')}</tr>`;
   }
   h += '</tbody></table>';
   if (R.lines.length > N)
@@ -119,7 +122,7 @@ function vuSettingsHtml(v) {
   const src = vuSrcOf(v);
   if (!src) return '<p class="hint">Источник не найден.</p>';
   let h = `<div class="wtabs sub vs-tabs" role="tablist">${VU_TABS.map(([k, n]) => `<button type="button" role="tab" class="${VU.tab === k ? 'on' : ''}" aria-selected="${VU.tab === k}" data-vtab="${esc(k)}">${esc(n)}</button>`).join('')}</div><div class="vs-body">`;
-  const textCols = src.cols.map(c => [c.key, c.title]);
+  const textCols = src.cols.filter(c => c.kind !== 'sym').map(c => [c.key, c.title]);
   if (VU.tab === 'cols') {
     h +=
       '<p class="hint">Отметьте нужные столбцы, порядок меняется перетаскиванием (или ↑ ↓).</p><ul class="vcols" id="vCols">';
@@ -343,21 +346,24 @@ function vuOnDrag(ev) {
     if (from !== li.dataset.vk) vuMoveCol(from, li.dataset.vk);
   }
 }
-/** The small choice of «На лист…»: the current sheet (the free place) or a new sheet; the default is the new one when the current has no place. */
+/**
+ * «На лист…»: when a sheet is open the ведомость goes to it at once (no check of the place); when the model is open the list of the sheets
+ * and «Новый лист» is offered.
+ */
 function vuPick(vid) {
   const el = VU.win && VU.win.el;
-  if (!el) return vedToSheet(vid);
+  const sheets = proj().sheets;
+  if (!el || vedSheetOpen() || !sheets.length) return vedToSheet(vid, vedSheetOpen() ? undefined : 'new');
   const old = el.querySelector('#vtPick');
   if (old) old.remove();
-  const fits = vedFitsCur(vid);
   const d = document.createElement('div');
   d.id = 'vtPick';
   d.className = 'vt-pick';
   d.dataset.vid = vid;
   d.innerHTML =
-    '<b>Положить ведомость на лист</b>' +
-    `<button type="button" data-vpick="cur"${fits ? ' class="pri"' : ' disabled title="На текущем листе нет свободного места под таблицу"'}>На текущий лист — в свободное место</button>` +
-    `<button type="button" data-vpick="new"${fits ? '' : ' class="pri"'}>На новый лист (листы)</button>` +
+    '<b>На какой лист положить ведомость</b>' +
+    sheets.map(sh => `<button type="button" data-vpick="${esc(sh.id)}">${esc(sh.name)}</button>`).join('') +
+    '<button type="button" data-vpick="new" class="pri">Новый лист</button>' +
     '<button type="button" data-vpick="x" class="ghost">Отмена</button>';
   el.appendChild(d);
 }

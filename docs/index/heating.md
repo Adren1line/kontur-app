@@ -17,7 +17,7 @@ The in-floor convector from the models of the library (Aquilo FMK, `heating/conv
 | `convBuild` | 79 | в | Puts the convector into the mesh builder: the model (trough, exchanger with the stubs, end wall with the openings) stretched to the item an… |
 | `convPorts` | 100 | в | Connection points of the convector in the frame of the item: the free ends of the two stubs of the exchanger (G½″ internal, by the catalogu… |
 
-### src/blocks/heating/heating.js (1525 строк)
+### src/blocks/heating/heating.js (1526 строк)
 
 Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l…
 
@@ -60,13 +60,13 @@ Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / 
 | `radPorts` | 1065 | — | Connection points T1 / T2 of the radiator in the plan format of the pipe command: [{ k, n, s, d, p, z, dir, inst, port }] |
 | `radDrawPorts` | 1087 | — | Plan marks of the connection points T1 (red) and T2 (blue) of a radiator |
 | `XT.rad` | 1100 | — |  |
-| `radFit` | 1389 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 3) |
-| `radChecks` | 1407 | — |  |
-| `mkRad` | 1446 | — |  |
-| `defineTools: rad` | 1497 | — | Радиатор / конвектор |
-| `defineTools: ufh` | 1503 | — | Тёплый пол (водяной / электрический) |
-| `initHeating` | 1511 | э | Project heating settings edited from the radiator panel (data-heat inputs) (shell 1) |
-| `heatInput` | 1514 | — |  |
+| `radFit` | 1390 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 3) |
+| `radChecks` | 1408 | — |  |
+| `mkRad` | 1447 | — |  |
+| `defineTools: rad` | 1498 | — | Радиатор / конвектор |
+| `defineTools: ufh` | 1504 | — | Тёплый пол (водяной / электрический) |
+| `initHeating` | 1512 | э | Project heating settings edited from the radiator panel (data-heat inputs) (shell 1) |
+| `heatInput` | 1515 | — |  |
 
 ### src/blocks/heating/rad-hookup.js (286 строк)
 
@@ -98,7 +98,7 @@ Hook-up fittings of a radiator from the models of TECE (section «heating», typ
 | `hkBuild` | 259 | в | Puts the models of the hook-up into the mesh builder (local frame of the radiator); false while a model is not loaded (the factory valves a… |
 | `hkRows` | 276 | в | Rows of the specification of the hook-up: [{ art, name, q }] (article and name of TECE) |
 
-### src/blocks/heating/ved-heating.js (63 строк)
+### src/blocks/heating/ved-heating.js (78 строк)
 
 Sources of ведомостей «Отопление»: радиаторы и конвекторы (тип, размер, мощность, помещение) и тёплый пол (registry blocks/spec/ved-model)
 

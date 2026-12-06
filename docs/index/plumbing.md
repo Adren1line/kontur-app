@@ -819,7 +819,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 418 | э |  |
 | `initPipeNetwork` | 424 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1716 строк)
+### src/blocks/plumbing/pipes.js (1717 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -858,14 +858,14 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `pipeNearestOnPaths` | 749 | — | The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path |
 | `pipePath3Base` | 765 | — |  |
 | `drawPipePlan` | 820 | — |  |
-| `pipeZRoom` | 886 | в | The room of the axis of a pipe over its start point: between the top of the slab of the floor under it and the underside of the slab over i… |
-| `XT.pipe` | 892 | — |  |
-| `pipePicker` | 1575 | — |  |
-| `pipePath3` | 1667 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeAxis3` | 1677 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
-| `pipeFittings` | 1686 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1692 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1704 | — | Трубопровод ХВС/ГВС/К |
+| `pipeZRoom` | 887 | в | The room of the axis of a pipe over its start point: between the top of the slab of the floor under it and the underside of the slab over i… |
+| `XT.pipe` | 893 | — |  |
+| `pipePicker` | 1576 | — |  |
+| `pipePath3` | 1668 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeAxis3` | 1678 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
+| `pipeFittings` | 1687 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1693 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1705 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (87 строк)
 
@@ -1137,13 +1137,13 @@ TECEprofil installation modules for wall-hung washbasins / vanity units and for 
 | `teceModuleAt` | 200 | э | The TECE module behind a point load on a wall (or null): same wall, same face, inside the frame (building 1) |
 | `migrate.step(order 56)` | 224 | — | The parametric TECEprofil module (kind «tecemod») is not in the catalog any more (the program drew it itself, there is no file of the maker… |
 
-### src/blocks/plumbing/ved-plumbing.js (85 строк)
+### src/blocks/plumbing/ved-plumbing.js (109 строк)
 
 Sources of ведомостей of the plumbing block: pipes by system and diameter (water, sewer, heating — the pipe is one type, `pkind` tells the kind) and the sanita…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `pipeSrc` | 21 | — | Registers a pipe-length source of one system kind |
+| `pipeSrc` | 22 | — | Registers a pipe-length source of one system kind |
 
 ### src/blocks/plumbing/viega-traps.js (439 строк)
 

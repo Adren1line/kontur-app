@@ -3913,12 +3913,83 @@
       },
       "title": "Ведомость на листе: размещение, перенос по высоте, печать текстом",
       "when": "Ведомость на листе: размещение, перенос по высоте, печать текстом",
-      "where": "views/sheet-ui.js: `addVedItem`, `vedFreeSlot` (свободное место: рамка минус штамп минус объекты листа, никогда поверх), `vedSheetSync` (колонки слева направо, потом следующий лист), `vedToSheet(vid, 'cur'|'new')`, `vedSheetHtml`; views/sheet-render.js: `drawVed`; views/sheet-model.js: `vedItems`, `vedSizesOf`; spec/ved-model.js: `vedPartLayout` (ширины столбцов по содержимому, перенос по словам, высота текста не меньше 1,8 мм), `vedNatWidth`, `vedTotalH`, `vedMinH`",
+      "where": "views/sheet-ui.js: `addVedItem`, `vedFreeSlot` (свободное место, если оно есть; иначе левый верхний угол поля, без проверок), `vedContinue(vid, 'col'|'new')` (продолжение колонкой или на новом листе), `vedSheetSync` (колонки слева направо, потом следующий лист), `vedToSheet(vid, лист|'new'|текущий)`, `vedSheetHtml`; views/sheet-render.js: `drawVed`; views/sheet-model.js: `vedItems`, `vedSizesOf`; spec/ved-model.js: `vedPartLayout` (ширины столбцов по содержимому, перенос по словам, высота текста не меньше 1,8 мм), `vedNatWidth`, `vedTotalH`, `vedMinH`",
       "how": "элемент листа `t:'spec'` с `src:{vid,part}` (без `vid` — старая таблица спецификации, рисуется как раньше); раскладка части — `vedPartLayout(v, sizes, k)` (одна на холст и на HTML: строки по высоте окна, шапка повторяется, группа не завершает часть, «Продолжение ведомости …»); `vedSheetSync` добавляет части: колонка справа на том же листе или следующий лист; шрифт — `textStyle()` проекта; печать и комплект HTML — `setHTML` кладёт текст поверх картинки (`drawSheet(…, {noVed:true})`, `vedSheetHtml`), DXF — текстом через `drawVed`. Тесты 1097, 1098",
       "tests": [],
       "rules": [],
       "nav": true,
       "from": "fs2 (ведомости), 2026-12-06"
+    },
+    {
+      "id": "nav-model-overlays",
+      "target": {
+        "kind": "block",
+        "name": "model"
+      },
+      "title": "Расчётные наложения на плане: «видно / тускло / нет» (освещённость, Wi-Fi, воздух, подписи, значки проверок), в модели, «Чертёже» и у каждого видового экрана",
+      "when": "Расчётные наложения на плане: «видно / тускло / нет» (освещённость, Wi-Fi, воздух, подписи, значки проверок), в модели, «Чертёже» и у каждого видового экрана",
+      "where": "src/core/overlays.js (реестр и правило «тускло»), src/core/document.js (overlayVis, ovDraw, ovW, ovHidden); ui/layer-switch.js; views/sheet-model.js (vpOvlSet, vpOvlHTML); io/cad-export.js",
+      "how": "новое наложение — запись `{id,title,group}` в `OVERLAYS` (`core/overlays.js`) и одна проверка там, где оно рисуется: `ovDraw(id, () => …)` для подписи/разметки внутри `draw` или `ovl: '<id>'` в записи `XT.<тип>` для элемента-наложения (в состоянии «нет» его скрывает `in2d`: не рисуется, не выбирается, без привязок, но считается; «тускло» — `drawEnt0`). Состояние: модель `S.x.ovl`, видовой экран `it.ovl` («как в модели» — нет записи); контекст экрана ставит `applyVpLayers`. Все числа приглушения — `OV_DIM`; перо тоньше — `ovW(w)`. DXF: тусклое на слое `OV_DIM.dxf` (`entLayer`, `ovState.dim`). Проектный вид: `cfg.ovl` → `it.ovl` в `addViewVp`. Кэш плана листа — `layKey`. Тесты 1104–1106",
+      "tests": [
+        "1104-calc-overlays",
+        "1105-calc-overlays-browser",
+        "1106-calc-overlays-ui"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "fo2"
+    },
+    {
+      "id": "nav-views-ved-symbol",
+      "target": {
+        "kind": "block",
+        "name": "views"
+      },
+      "title": "Столбец «Обозн.» (знак как на плане) в ведомости и условные обозначения",
+      "when": "Столбец «Обозн.» (знак как на плане) в ведомости и условные обозначения",
+      "where": "view2d/symbol-ops.js: `symbolOps(desc)`; views/ved-symbol.js: `vedSymFit`, `vedSymSvg`; views/sheet-render.js: `drawSymBox`; spec/ved-model.js: `vedSymEnt`, `vedSymLine`, `vedSymSwatch`, `vedSymMark`, `vedLegend`, `vedLegendRows`",
+      "how": "источник даёт столбец `{key:'sym', kind:'sym'}` и в строке — `sy` (описатель: `vedSymEnt(e)` для элемента, `vedSymLine(цвет, штрих)` для линии, `vedSymSwatch`, `vedSymMark`); `symbolOps` один раз гонит `drawEnt` через записывающий контекст (знак тот же, что на плане) и кэширует по описателю; окно и печать — SVG (`vedSymSvg`), лист — холст (`drawSymBox`, DXF получает примитивы), CSV / XLSX столбец пропускают. Шаблоны «Условные обозначения» собирают строки из `vedLegend(раздел, имя, fn)` блоков-владельцев (`ved-electrical`, `ved-plumbing`, `ved-heating`, `ved-hvac`). Тест 1099, снимки 1102",
+      "tests": [
+        "1099-ved-symbols",
+        "1102-ved-legend-colors-browser"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "fs2 (легенда, цвет проводов), 2026-12-07"
+    },
+    {
+      "id": "nav-electrical-ved-led",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Ведомость подсветки (лента, профиль) и трековых систем",
+      "when": "Ведомость подсветки (лента, профиль) и трековых систем",
+      "where": "electrical/ved-electrical.js: `ledRows`, `specOf`, источники `el-led`, `el-tracks`; electrical/led-lines.js: `ledInfo`",
+      "how": "строки берутся из тех же `XT.ledline.spec`, `XT.mirror.spec`, `psuSpec`, `XT.track.spec` / `XT.tmod.spec` через `specOf(ctx, типы)`, поэтому суммы равны строкам `specRowsPriced`; группировка по помещениям с подытогами и итогом в метрах; лента в «Светильники» не входит. Тест 1103",
+      "tests": [
+        "1103-ved-led"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "fs2 (легенда, цвет проводов), 2026-12-07"
+    },
+    {
+      "id": "nav-electrical-wire-color",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Назначенный цвет проводов группы или трассы",
+      "when": "Назначенный цвет проводов группы или трассы",
+      "where": "electrical/elec-api.js: `elecGroupWireColor(n, цвет)`, `elecWireColor(w, цвет)`; electrical/wire-colors.js: `WIRE_PALETTE`, `wireColorWarn`; electrical/cables.js: `wireColor`; ui/mep-dialog.js: `wcCell`; electrical/wire-xt.js (поле `wc`)",
+      "how": "данные: `S.elec.groups[].wc` и `wire.wc` (пусто — авто); `wireColor(e)`: свой цвет трассы, затем при режиме `colorBy:'assigned'` — цвет группы, далее прежние режимы; режим включается сам при первом назначении; те же цвета берут план, 3D (ключ wire-xt), IFC, поток (`wire-flow.js`), однолинейная схема (`elecSchemeSvg`), образцы линий ведомостей; предупреждение о контрасте — `wireColorWarn`. Тест 1101",
+      "tests": [
+        "1101-wire-colors"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "fs2 (легенда, цвет проводов), 2026-12-07"
     }
   ]
 }

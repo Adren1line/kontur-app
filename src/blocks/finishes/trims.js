@@ -3,7 +3,7 @@
  *
  * Transition elements: plinths, shadow gaps, cornices.
  */
-import { S, documentState, ensureLayer, view, visible } from '../../core/document.js';
+import { S, documentState, ensureLayer, ovDraw, view, visible } from '../../core/document.js';
 import { TFONT, ctx } from '../../core/env.js';
 import { ang, dist, fmt, mid, segPt, sub } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
@@ -633,32 +633,33 @@ XT.trim = {
     pathPoly(off, false);
     ctx.stroke();
     ctx.setLineDash([]);
-    if (!ghost && view.k * trimLen(e) > 120) {
-      let bi = 0,
-        bl = 0;
-      for (let i = 0; i < p.length - 1; i++) {
-        const l = dist(p[i], p[i + 1]);
-        if (l > bl) {
-          bl = l;
-          bi = i;
+    if (!ghost && view.k * trimLen(e) > 120)
+      ovDraw('len', () => {
+        let bi = 0,
+          bl = 0;
+        for (let i = 0; i < p.length - 1; i++) {
+          const l = dist(p[i], p[i + 1]);
+          if (l > bl) {
+            bl = l;
+            bi = i;
+          }
         }
-      }
-      const a = p[bi],
-        b = p[bi + 1],
-        m = w2s(mid(a, b));
-      let an = -ang(sub(b, a));
-      if (an > Math.PI / 2) an -= Math.PI;
-      if (an < -Math.PI / 2) an += Math.PI;
-      ctx.save();
-      ctx.translate(m.x, m.y);
-      ctx.rotate(an);
-      ctx.font = `10.5px ${TFONT}`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.fillStyle = col;
-      ctx.fillText(`${(TRIMK[e.kind] || {}).n || ''} · ${(trimLen(e) / 1000).toFixed(2)} м`, 0, -4);
-      ctx.restore();
-    }
+        const a = p[bi],
+          b = p[bi + 1],
+          m = w2s(mid(a, b));
+        let an = -ang(sub(b, a));
+        if (an > Math.PI / 2) an -= Math.PI;
+        if (an < -Math.PI / 2) an += Math.PI;
+        ctx.save();
+        ctx.translate(m.x, m.y);
+        ctx.rotate(an);
+        ctx.font = `10.5px ${TFONT}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillStyle = col;
+        ctx.fillText(`${(TRIMK[e.kind] || {}).n || ''} · ${(trimLen(e) / 1000).toFixed(2)} м`, 0, -4);
+        ctx.restore();
+      });
   },
   k3: e => [getProf(e.prof, 'trim'), e.zone === 'ceil' ? S.ceil : 0, e.wall ? JSON.stringify(trimWallPath(e)) : 0],
   build3(e) {

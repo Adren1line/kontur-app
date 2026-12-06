@@ -99,12 +99,12 @@
 |---|---|---|---|
 | geometry | 0 | 17 / 86 | ок |
 | kernel | 0 | 6 / 21 | ок |
-| model | 1 | 17 / 100 | ок |
+| model | 1 | 17 / 101 | ок |
 | catalog | 2 | 2 / 9 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 9 / 17 | ок |
-| routing | 2 | 16 / 68 | ок |
-| spec | 2 | 2 / 2 | ок |
+| routing | 2 | 17 / 69 | ок |
+| spec | 2 | 2 / 4 | ок |
 | uikit | 2 | 9 / 30 | ок |
 | view2d | 2 | 7 / 19 | ок |
 | view3d | 2 | 8 / 9 | ок |
@@ -137,12 +137,12 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/hvac/ac-lines.js` | 694 | Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can… |
+| `src/blocks/hvac/ac-lines.js` | 696 | Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can… |
 | `src/blocks/hvac/air-calc.js` | 1260 | Design calculations for ventilation and air conditioning (simplified engineering models): - air exchange per room by the norms (per person for living rooms, fi… |
 | `src/blocks/hvac/air-conditioners.js` | 1329 | Air conditioners: split, ducted, cassette; routes, grilles, checks |
 | `src/blocks/hvac/air-flow.js` | 245 | Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an… |
 | `src/blocks/hvac/air-panel.js` | 346 | Window «Расчёт климата»: air exchange by rooms, cooling loads and air conditioners, duct networks (flows, sections, pressure, dampers), noise, collisions, quan… |
-| `src/blocks/hvac/air-room.js` | 936 | Air of a room (type 'acalc', a calculation zone over a room, like the lighting calculation): - what the room needs by the norms: air exchange (supply / extract… |
+| `src/blocks/hvac/air-room.js` | 938 | Air of a room (type 'acalc', a calculation zone over a room, like the lighting calculation): - what the room needs by the norms: air exchange (supply / extract… |
 | `src/blocks/hvac/air-units.js` | 2719 | Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery air handling unit: body, four spigots (outdoor air, exhaust, supply, extract) with… |
 | `src/blocks/hvac/checks-hvac.js` | 78 | Checks of the hvac block (docs/validation.js runs them): clashes of the ducts with the structure, air exchange and the climate design (avIssues), air condition… |
 | `src/blocks/hvac/clim-detail.js` | 262 | Details of the 3D models of the climate machines (to the catalogue sizes, few polygons; small parts are drawn only near the camera, `mb.lod('n')`): an air cond… |
@@ -157,13 +157,13 @@
 | `src/blocks/hvac/rect-fittings.js` | 547 | Fittings of rectangular ducts as separate parts (type 'hvu', kinds rred, rrc, rjog, rbend, rtee, rcap, rflg): a rectangular reducer (concentric or one-sided),… |
 | `src/blocks/hvac/rect-parts.js` | 59 | The commands of the rectangular duct fittings (rect-fittings.js): a reducer, a rectangle–round reducer, a jog, an elbow, a tee / tap, a cap and the flange adap… |
 | `src/blocks/hvac/spec-hvac.js` | 30 | Specification section of the hvac block: the «Вентиляция» table |
-| `src/blocks/hvac/ved-hvac.js` | 38 | Source of ведомостей «Вентиляция»: воздуховоды по системам и сечениям (registry blocks/spec/ved-model) |
+| `src/blocks/hvac/ved-hvac.js` | 55 | Source of ведомостей «Вентиляция»: воздуховоды по системам и сечениям (registry blocks/spec/ved-model) |
 | `src/blocks/hvac/vent-api.js` | 48 | Writes into the key S.vent that the block `hvac` owns, as functions: other blocks call these instead of assigning S.vent themselves |
 | `src/blocks/hvac/vent-links.js` | 626 | Links of the ventilation risers of neighbouring levels through the slab (the common mechanism is blocks/building/slabs/level-links.js; here is what belongs to… |
 | `src/blocks/hvac/vent-shafts.js` | 870 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 25 модулей, 13129 строк.
+Итого: 25 модулей, 13150 строк.
 <!-- auto:end -->
 
 ## Инварианты

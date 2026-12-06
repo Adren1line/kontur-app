@@ -253,11 +253,57 @@ function vedCols(v, src) {
   }
   return out;
 }
+/**
+ * The descriptor of the symbol of an element for the legend column (kind `sym`): a copy of the element without the place and the links, drawn by the code of the
+ * plan at the origin (views/ved-symbol → view2d/symbol-ops). Data only: the row keeps no picture.
+ */
+export function vedSymEnt(e) {
+  const skip = new Set(['id', 'p', 'rot', 'host', 'ht', 'hs', 'z', 'pts', 'from', 'to', 'layer', 'name']);
+  const c = {};
+  for (const [k, v] of Object.entries(e || {}))
+    if (
+      !skip.has(k) &&
+      !k.startsWith('_') &&
+      v != null &&
+      (typeof v !== 'object' || ['lc', 'blk', 'size', 'eo', 'cfg'].includes(k))
+    )
+      c[k] = v;
+  return { k: 'ent', e: c };
+}
+/** The descriptor of the symbol of a line (a sample of the colour and of the dashes of a cable, a pipe or a duct). */
+export const vedSymLine = (col, dash, mm) => ({
+  k: 'line',
+  col: String(col || '#888'),
+  dash: dash || null,
+  mm: mm || 0.6
+});
+/** Contributors of the legend (a block adds the symbols of what it draws): { sec (the key of the section), name (its title), fn(ctx) → rows { name, sym, lv } }. */
+const VLEG = [];
+/**
+ * Registers what a block adds to the legend of the project («Условные обозначения»): fn(ctx) returns the rows { name, sym, lv } — a symbol and its name,
+ * one row for a kind (and a level). The sources `legend-el` (electrical sections) and `legend-all` (all) collect them.
+ */
+export function vedLegend(sec, name, fn) {
+  VLEG.push({ sec, name, fn });
+}
+/** Rows of the legend of the sections (all when `secs` is empty). */
+export function vedLegendRows(ctx, secs) {
+  const out = [];
+  for (const L of VLEG)
+    if (!secs || secs.includes(L.sec))
+      for (const r of L.fn(ctx)) if (r && r.sym) out.push({ ...r, sec: L.name, ids: r.ids || [] });
+  return out;
+}
+/** The descriptor of a colour sample (a finish). */
+export const vedSymSwatch = col => ({ k: 'swatch', col: String(col || '#bbb') });
+/** The descriptor of a mark (a letter or a short text). */
+export const vedSymMark = text => ({ k: 'mark', text: String(text || '') });
 /** A number from a cell text (NaN when none). */
 const vedNum = x =>
   typeof x === 'number' && isFinite(x) ? x : x === '' || x == null ? null : isFinite(+x) ? +x : null;
 /** A value of a cell as text: numbers with the decimal comma and the given decimals; text as is. */
 function vedFmt(val, c) {
+  if (c.kind === 'sym') return '';
   if (val == null || val === '') return '';
   if (c.kind === 'n' || c.kind === 'i') {
     const x = vedNum(val);
@@ -286,17 +332,26 @@ export function vedCompute(v) {
   const key = vedVer() + '|' + JSON.stringify({ ...v, name: 0, id: 0 });
   const hit = VCC.get(v.id);
   if (hit && hit.key === key) return hit.res;
-  const all = vedRows(src.id);
+  let all = vedRows(src.id);
+  if (src.unique) {
+    const seen = new Set();
+    all = all.filter(r => {
+      const k = src.unique.map(c => String(r[c] ?? '')).join('|');
+      return seen.has(k) ? false : (seen.add(k), true);
+    });
+  }
   const F = v.filter || {};
   const q = (F.q || '').trim().toLowerCase();
   let rows = all.filter(r => {
     for (const a of Object.keys(VED_FILTERS)) if (F[a] && String(r[a] ?? '') !== String(F[a])) return false;
     if (
       q &&
-      !src.cols.some(c =>
-        String(r[c.key] ?? '')
-          .toLowerCase()
-          .includes(q)
+      !src.cols.some(
+        c =>
+          c.kind !== 'sym' &&
+          String(r[c.key] ?? '')
+            .toLowerCase()
+            .includes(q)
       )
     )
       return false;
@@ -359,7 +414,9 @@ export function vedCompute(v) {
     addTo(tacc, r);
     const cells = cols.map(c => vedFmt(r[c.key], c));
     if (withNum) cells.unshift(String(pos));
-    lines.push({ t: 'r', cells, raw: cols.map(c => r[c.key]), ids: r.ids || [] });
+    const sy = cols.map(c => (c.kind === 'sym' && r[c.key] ? r[c.key] : null));
+    if (withNum) sy.unshift(null);
+    lines.push({ t: 'r', cells, raw: cols.map(c => r[c.key]), ids: r.ids || [], sy: sy.some(Boolean) ? sy : null });
   }
   closeGroup();
   if (v.totals !== false && rows.length && cols.some(c => c.agg === 'sum'))
@@ -419,6 +476,7 @@ function vedNatural(R, fs) {
   const w = R.cols.map((c, ci) => {
     const num = c.kind === 'n' || c.kind === 'i';
     if (c.fixed) return Math.max(6, (c.w || 20) * 0.9);
+    if (c.kind === 'sym') return Math.max(11, Math.round(fs * 4.6 * 10) / 10);
     const cw = vedCw(fs, num);
     const lens = [];
     let word = 0;
@@ -485,7 +543,14 @@ export function vedPartLayout(v, sizes, k) {
     let x = 0;
     return R.cols.map((c, i) => {
       const cw = (w * nat[i]) / natSum;
-      const o = { x, w: cw, al: c.al || 'l', title: c.title, kind: c.kind, num: c.kind === 'n' || c.kind === 'i' };
+      const o = {
+        x,
+        w: cw,
+        al: c.kind === 'sym' ? 'c' : c.al || 'l',
+        title: c.title,
+        kind: c.kind,
+        num: c.kind === 'n' || c.kind === 'i'
+      };
       o.cap = Math.max(1, Math.floor((cw - VED_PAD * 2) / vedCw(fs, false)));
       o.hl = vedWrap(c.title, Math.max(1, Math.floor((cw - VED_PAD * 2) / (fs * 0.55))));
       x += cw;
@@ -495,9 +560,12 @@ export function vedPartLayout(v, sizes, k) {
   const headOf = cols => (st.head === false ? 0 : Math.max(rh, Math.max(...cols.map(c => c.hl.length), 1) * lh + pad));
   const rowOf = (ln, cols) => {
     if (ln.t === 'g') return { h: rh, wr: null };
-    const wr = ln.cells.map((t, i) => (cols[i].num ? [String(t ?? '')] : vedWrap(t, cols[i].cap).slice(0, 6)));
+    const wr = ln.cells.map((t, i) =>
+      cols[i].num || cols[i].kind === 'sym' ? [String(t ?? '')] : vedWrap(t, cols[i].cap).slice(0, 6)
+    );
     const nl = Math.max(1, ...wr.map(a => a.length));
-    return { h: nl === 1 ? rh : nl * lh + pad, wr };
+    // a row with a symbol is as tall as the symbol needs
+    return { h: Math.max(nl === 1 ? rh : nl * lh + pad, ln.sy ? Math.round(fs * 2.4 * 100) / 100 : 0), wr };
   };
   // the rows of every part up to k (every part has its own width and height)
   let from = 0,
@@ -564,10 +632,18 @@ export function vedPartLayout(v, sizes, k) {
 /** The table as a matrix of text (header, lines): what the CSV carries. */
 function vedMatrix(v) {
   const R = vedCompute(v);
-  const out = [R.cols.map(c => c.title)];
+  const keep = R.cols.map(c => c.kind !== 'sym');
+  const out = [R.cols.filter((c, i) => keep[i]).map(c => c.title)];
   for (const l of R.lines) {
-    if (l.t === 'g') out.push([l.text, ...R.cols.slice(1).map(() => '')]);
-    else out.push(l.cells);
+    if (l.t === 'g')
+      out.push([
+        l.text,
+        ...R.cols
+          .filter((c, i) => keep[i])
+          .slice(1)
+          .map(() => '')
+      ]);
+    else out.push(l.cells.filter((c, i) => keep[i]));
   }
   return out;
 }
@@ -599,5 +675,12 @@ export function vedXlsx(v) {
   const name = String(v.name || 'Ведомость')
     .replace(/[\\/?*[\]:]/g, ' ')
     .slice(0, 31);
-  return xlsxWrite({ name, cols: R.cols.map(c => Math.max(6, Math.round((c.w || 20) * 0.9))), freeze: true, rows });
+  const keep = R.cols.map(c => c.kind !== 'sym');
+  const rows2 = rows.map(r => (r.length === 1 ? r : r.filter((c, i) => keep[i])));
+  return xlsxWrite({
+    name,
+    cols: R.cols.filter((c, i) => keep[i]).map(c => Math.max(6, Math.round((c.w || 20) * 0.9))),
+    freeze: true,
+    rows: rows2
+  });
 }

@@ -68,7 +68,7 @@ floor-outlets.js: напольные выходы — электрические
 | `secParse` | `src/blocks/routing/engineering-data.js` | agent (1), commands (1), shell (1) |
 | `secTxt` | `src/blocks/routing/engineering-data.js` | hvac (5), agent (1), commands (1), shell (1), view2d (1) |
 | `sizeWH` | `src/blocks/routing/engineering-data.js` | hvac (4), electrical (1), view2d (1), view3d (1) |
-| `sysOf` | `src/blocks/routing/engineering-data.js` | hvac (7), electrical (2), view2d (1), view3d (1) |
+| `sysOf` | `src/blocks/routing/engineering-data.js` | hvac (8), electrical (2), view2d (1), view3d (1) |
 | `VKCOL` | `src/blocks/routing/engineering-data.js` | hvac (2), shell (1) |
 | `VKCOL_OLD` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `VKINDS` | `src/blocks/routing/engineering-data.js` | shell (1) |

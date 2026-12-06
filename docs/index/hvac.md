@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/hvac/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/hvac/ac-lines.js (694 строк)
+### src/blocks/hvac/ac-lines.js (696 строк)
 
 Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liquid / gas) in insulation, optionally with the inter-unit cable, any vertex can…
 
@@ -24,12 +24,12 @@ Separate air-conditioner lines (type 'acl'): - freon line: two copper pipes (liq
 | `offPts` | 264 | — |  |
 | `arrowAt` | 272 | — |  |
 | `aclDraw` | 286 | — |  |
-| `aclBuild` | 356 | — |  |
-| `XT.acl` | 410 | — |  |
-| `nearAC` | 562 | — |  |
-| `mkAcl` | 575 | — |  |
-| `defineTools: acfreon` | 682 | — | Трасса фреона |
-| `defineTools: acdrain` | 688 | — | Дренаж конденсата |
+| `aclBuild` | 358 | — |  |
+| `XT.acl` | 412 | — |  |
+| `nearAC` | 564 | — |  |
+| `mkAcl` | 577 | — |  |
+| `defineTools: acfreon` | 684 | — | Трасса фреона |
+| `defineTools: acdrain` | 690 | — | Дренаж конденсата |
 
 ### src/blocks/hvac/air-calc.js (1260 строк)
 
@@ -173,7 +173,7 @@ Window «Расчёт климата»: air exchange by rooms, cooling loads and
 | `avPeopleDef` | 321 | — |  |
 | `avRoomPanel` | 323 | э | Group «Вентиляция и климат» in the Properties of a room (floor zone) (building 1) |
 
-### src/blocks/hvac/air-room.js (936 строк)
+### src/blocks/hvac/air-room.js (938 строк)
 
 Air of a room (type 'acalc', a calculation zone over a room, like the lighting calculation): - what the room needs by the norms: air exchange (supply / extract…
 
@@ -192,13 +192,13 @@ Air of a room (type 'acalc', a calculation zone over a room, like the lighting c
 | `acalcChecks` | 621 | — |  |
 | `arLegend` | 645 | — |  |
 | `XT.acalc` | 649 | — |  |
-| `mkAcalc` | 739 | — |  |
-| `defineTools: acalc` | 807 | — | Воздух помещения: нормы, холод, тепло, карта скоростей |
-| `acalcRemove` | 821 | — | Removes air calculations (one zone or all of them) in one undo step |
-| `acalcAllRooms` | 832 | — | Zones for every room that has none yet |
-| `acalcMenuItems` | 847 | — | Rows of the menu: [text, action, keepOpen, deleteAction] |
-| `acalcMenu` | 905 | — |  |
-| `initAirRoom` | 933 | э | Wires the header button (shell 1) |
+| `mkAcalc` | 741 | — |  |
+| `defineTools: acalc` | 809 | — | Воздух помещения: нормы, холод, тепло, карта скоростей |
+| `acalcRemove` | 823 | — | Removes air calculations (one zone or all of them) in one undo step |
+| `acalcAllRooms` | 834 | — | Zones for every room that has none yet |
+| `acalcMenuItems` | 849 | — | Rows of the menu: [text, action, keepOpen, deleteAction] |
+| `acalcMenu` | 907 | — |  |
+| `initAirRoom` | 935 | э | Wires the header button (shell 1) |
 
 ### src/blocks/hvac/air-units.js (2719 строк)
 
@@ -559,7 +559,7 @@ Specification section of the hvac block: the «Вентиляция» table
 |---|---|---|---|
 | `specSection('hvac')` | 13 | — | порядок 80, «Вентиляция» |
 
-### src/blocks/hvac/ved-hvac.js (38 строк)
+### src/blocks/hvac/ved-hvac.js (55 строк)
 
 Source of ведомостей «Вентиляция»: воздуховоды по системам и сечениям (registry blocks/spec/ved-model)
 

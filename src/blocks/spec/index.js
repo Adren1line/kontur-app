@@ -24,6 +24,7 @@ export {
   vedDup,
   vedFmt,
   vedHost,
+  vedLegend,
   vedList,
   vedMatrix,
   vedMinH,
@@ -36,6 +37,10 @@ export {
   vedSource,
   vedSourceById,
   vedSources,
+  vedSymEnt,
+  vedSymLine,
+  vedSymMark,
+  vedSymSwatch,
   vedTotalH,
   vedVer,
   vedXlsx

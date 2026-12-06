@@ -3,8 +3,10 @@
  *
  * The document model S (entities, layers, settings), categories, view state, snap modes and document-wide flags.
  */
-import { DS } from './env.js';
+import { DS, ctx } from './env.js';
 import { FONT_DEFAULT, FONT_LEGACY } from './fonts.js';
+import { OV_DIM, ovResolve } from './overlays.js';
+import { XT } from './xt.js';
 
 /* categories & document */
 export const CATS = [
@@ -360,9 +362,60 @@ export const wsHide = e => {
   const sec = entSection(e);
   return !!sec && !sec.split(' ').includes(wsView.ws);
 };
+/**
+ * Overlays (core/overlays.js): vp — the viewport whose own states count (set by applyVpLayers while a viewport is drawn,
+ * snapped or entered; null — the model), dim — depth of the dimmed overlay being drawn (the DXF export puts it on its own layer).
+ */
+export const ovState = { vp: null, dim: 0 };
+/**
+ * The one helper of overlay visibility: 'on' | 'dim' | 'off' of the overlay `id` in the current context — the viewport being
+ * drawn (its own state unless «как в модели») or the model (S.x.ovl). c = { vp } asks about a given viewport (null — the model).
+ */
+export function overlayVis(id, c) {
+  return ovResolve(id, c && 'vp' in c ? c.vp : ovState.vp, S && S.x);
+}
+/**
+ * Draws one overlay through fn: 'off' — fn is not called (returns false); 'dim' — the drawing is paler by the one rule OV_DIM
+ * (the pen via ovW), the DXF export puts it on its own layer. Call inside the save / restore of the caller's drawing.
+ */
+export function ovDraw(id, fn, c) {
+  const v = overlayVis(id, c);
+  if (v === 'off') return false;
+  if (v === 'on') {
+    fn();
+    return true;
+  }
+  ctx.save();
+  ctx.globalAlpha *= OV_DIM.alpha;
+  ovState.dim++;
+  try {
+    fn();
+  } finally {
+    ovState.dim--;
+    ctx.restore();
+  }
+  return true;
+}
+/** Pen width w, thinner while a dimmed overlay is drawn. */
+export const ovW = w => (ovState.dim > 0 ? w * OV_DIM.line : w);
+/** The overlay an element is made of (`ovl` of its record XT.<type>), or undefined. */
+const ovOf = e => {
+  const X = XT[e.type];
+  return X && X.ovl;
+};
+/** True for an element that is an overlay switched off here: it is not drawn, not picked, gives no snap points (it is still calculated). */
+const ovHidden = e => {
+  const id = ovOf(e);
+  return !!id && overlayVis(id) === 'off';
+};
+/** True for an element that is a dimmed overlay and is looked at on a sheet: it is not picked there. */
+const ovDimSheet = e => {
+  const id = ovOf(e);
+  return !!id && docView.vp != null && overlayVis(id) === 'dim';
+};
 /** Drawn / picked / snapped in the current 2D context (in paper space the model is not there). */
 export const in2d = e =>
-  typeof docView.vp === 'string' ? e.vp === docView.vp : vpVis(e) && !wsHide(e) && !scrHidden(e);
+  typeof docView.vp === 'string' ? e.vp === docView.vp : vpVis(e) && !wsHide(e) && !scrHidden(e) && !ovHidden(e);
 /** A ventilation system switched off in the list of systems hides its ducts and units. */
 const sysOff = e => {
   const V = S.vent;
@@ -379,7 +432,7 @@ export const visible = e => {
 export const hasLeader = e => S.ents.some(n => n.type === 'note' && n.target === e.id && visible(n));
 export const pickable = e => {
   const L = layerOf(e);
-  return !!(L && L.on && !L.lock) && in2d(e) && !scrDimmed(e);
+  return !!(L && L.on && !L.lock) && in2d(e) && !scrDimmed(e) && !ovDimSheet(e);
 };
 /** drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) */
 export const ANN_TYPES = new Set([

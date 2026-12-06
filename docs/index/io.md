@@ -39,37 +39,37 @@ Neutral CAD document — the exchange model between Контур and DXF/DWG
 | `un1251` | 356 | в | Decodes Windows-1251 bytes |
 | `cadSym` | 372 | в | Ø/°/± in AutoCAD notation for TEXT |
 
-### src/blocks/io/cad-export.js (960 строк)
+### src/blocks/io/cad-export.js (964 строк)
 
 Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the sheets, the furniture drawings, the drilling of the parts for CNC machines, the…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `planBox` | 41 | — | Bounding box of the visible plan entities of the current level |
-| `recordInto` | 69 | — | Runs `draw` with the shared 2D context replaced by a recorder into `cad` |
-| `entLayer` | 103 | — |  |
-| `projLayers` | 109 | — | Layers of the project into a CAD document (paper colours: the ink the plan is printed with) |
-| `planCad` | 114 | — | The plan of the current level → CAD document (world mm) |
-| `levelsCad` | 130 | — | All levels side by side (layers prefixed with the level name) |
-| `sheetsCad` | 157 | — | Sheets of the project → CAD document in paper mm, side by side |
-| `furnLayer` | 196 | — | Layer of an SVG element of a furniture sheet: holes by their kind, texts, the rest |
-| `furnCad` | 207 | э | Furniture drawings (all sheets, or one) → CAD document in sheet mm (furniture 1) |
-| `cadDim` | 224 | — | A linear dimension: extension lines, dimension line with 45° ticks, the value above it |
-| `T11` | 264 | — |  |
-| `furnCad11` | 269 | э | Furniture drawings in real size (1:1, mm) for work in CAD: module fronts, every part with its edging, holes and sizes, and the cutting maps… (furniture 1) |
-| `DR_LAYER` | 597 | — |  |
-| `cncCad` | 607 | — | Drilling of the parts for CNC: every part with holes as a contour L × W from (0,0), the holes of face A as circles (layer DRILL_A_D<Ø>_Z<de… |
-| `model3dCad` | 670 | — | 3D model (all levels at their elevations) → 3D faces, layers of the project, colours of the materials |
-| `trisToFaces` | 699 | — | Triangles (xyz × 3 each) → 3DFACE corner lists: two neighbouring coplanar triangles sharing an edge (a quad of the mesh builder) become one… |
-| `cadBlob` | 743 | — | CAD document → Blob of the format ('dwg' \| 'dxf') |
-| `safeName` | 747 | — |  |
-| `saveCad` | 752 | э | (furniture 1) |
-| `zipStore` | 757 | э | ZIP (stored, UTF-8 names) of [name, Uint8Array] pairs (furniture 1) |
-| `cadBytes` | 848 | — |  |
-| `saveCnc` | 850 | э | CNC files of a furniture item: one layout file, or a ZIP with one file per part (furniture 1) |
-| `openCadExport` | 862 | э | Opens the «Экспорт в DWG / DXF» window: what to export, the format and the annotation scale; «Сохранить» builds and downloads the file (shell 1) |
-| `cadxGo` | 885 | — | Reads the options of the export window, closes it and saves the chosen drawing as DWG or DXF |
-| `openCadImport` | 915 | в |  |
+| `planBox` | 42 | — | Bounding box of the visible plan entities of the current level |
+| `recordInto` | 70 | — | Runs `draw` with the shared 2D context replaced by a recorder into `cad` |
+| `entLayer` | 106 | — |  |
+| `projLayers` | 113 | — | Layers of the project into a CAD document (paper colours: the ink the plan is printed with) |
+| `planCad` | 118 | — | The plan of the current level → CAD document (world mm) |
+| `levelsCad` | 134 | — | All levels side by side (layers prefixed with the level name) |
+| `sheetsCad` | 161 | — | Sheets of the project → CAD document in paper mm, side by side |
+| `furnLayer` | 200 | — | Layer of an SVG element of a furniture sheet: holes by their kind, texts, the rest |
+| `furnCad` | 211 | э | Furniture drawings (all sheets, or one) → CAD document in sheet mm (furniture 1) |
+| `cadDim` | 228 | — | A linear dimension: extension lines, dimension line with 45° ticks, the value above it |
+| `T11` | 268 | — |  |
+| `furnCad11` | 273 | э | Furniture drawings in real size (1:1, mm) for work in CAD: module fronts, every part with its edging, holes and sizes, and the cutting maps… (furniture 1) |
+| `DR_LAYER` | 601 | — |  |
+| `cncCad` | 611 | — | Drilling of the parts for CNC: every part with holes as a contour L × W from (0,0), the holes of face A as circles (layer DRILL_A_D<Ø>_Z<de… |
+| `model3dCad` | 674 | — | 3D model (all levels at their elevations) → 3D faces, layers of the project, colours of the materials |
+| `trisToFaces` | 703 | — | Triangles (xyz × 3 each) → 3DFACE corner lists: two neighbouring coplanar triangles sharing an edge (a quad of the mesh builder) become one… |
+| `cadBlob` | 747 | — | CAD document → Blob of the format ('dwg' \| 'dxf') |
+| `safeName` | 751 | — |  |
+| `saveCad` | 756 | э | (furniture 1) |
+| `zipStore` | 761 | э | ZIP (stored, UTF-8 names) of [name, Uint8Array] pairs (furniture 1) |
+| `cadBytes` | 852 | — |  |
+| `saveCnc` | 854 | э | CNC files of a furniture item: one layout file, or a ZIP with one file per part (furniture 1) |
+| `openCadExport` | 866 | э | Opens the «Экспорт в DWG / DXF» window: what to export, the format and the annotation scale; «Сохранить» builds and downloads the file (shell 1) |
+| `cadxGo` | 889 | — | Reads the options of the export window, closes it and saves the chosen drawing as DWG or DXF |
+| `openCadImport` | 919 | в |  |
 
 ### src/blocks/io/cad-graph.js (123 строк)
 

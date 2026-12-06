@@ -24,6 +24,7 @@ import { devZEff } from './dev-height.js';
 import { MODK } from './devices.js';
 import { jbWireKey } from './junction-boxes.js';
 import { routeZ, wireRoute, wireRouteKey, wireZRange } from './routing.js';
+import { WIRE_PALETTE, wireColorWarn } from './wire-colors.js';
 import { wireRoute3 } from './wire-flow.js';
 import { allKeys } from './wiring.js';
 
@@ -167,6 +168,12 @@ function wireFields(e) {
     },
     { l: 'Группа', k: 'group', sel: grpOpts() },
     { l: 'Кабель', k: 'cable', sel: CABLES.map(c => [c, c]) },
+    {
+      l: 'Цвет провода',
+      k: 'wc',
+      sel: [['', 'как у группы'], ...WIRE_PALETTE.map(([n, h]) => [h, n + (wireColorWarn(h) ? ' ⚠' : '')])],
+      tip: 'Назначенный цвет действует на плане, в 3D и в ведомостях'
+    },
     { l: 'Прокладка', k: 'method', sel: Object.entries(METHODS).map(([k, m]) => [k, m.n]) },
     fixed
       ? { l: 'Отметка трассы', ro: 'в стяжке — по её толщине', tip: 'Высоту трассы в полу задаёт толщина стяжки' }

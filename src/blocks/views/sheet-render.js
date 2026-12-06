@@ -41,6 +41,7 @@ import {
 } from './sheet-model.js';
 import { camExtents, camFit, camOf, geoVer, soft3dGeo, soft3dPaint, soft3dSnaps, v3 } from './soft3d.js';
 import { customStamp, stampText } from './stamp-editor.js';
+import { vedSymFit } from './ved-symbol.js';
 
 /**
  * Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window
@@ -75,13 +76,22 @@ function R(x0, y0, x1, y1, w = 0.25) {
   L(x1, y1, x0, y1, w);
   L(x0, y1, x0, y0, w);
 }
+/**
+ * The CSS font of a sheet text: one weight (bold wins over the weight of the text style), the style, the size in px and the family of the text style
+ * (the same family for every text of a table: the header and the rows).
+ * @param {{b?:boolean,i?:boolean,w?:string|number,ff?:string}} o
+ * @param {number} sz size, px
+ */
+function sheetFontCss(o, sz) {
+  return `${o.i ? 'italic ' : ''}${o.b ? 'bold ' : o.w ? o.w + ' ' : ''}${sz.toFixed(2)}px ${o.ff || '"Arial Narrow", "Roboto Condensed", Arial, sans-serif'}`;
+}
 function T(x, y, s, h = 2.5, al = 'left', o = {}) {
   const p = sp(x, y);
   const sz = px(h);
   if (sz < 2.2) return;
   ctx.save();
   ctx.fillStyle = o.col || '#111';
-  ctx.font = `${o.b ? 'bold ' : ''}${o.i ? 'italic ' : ''}${o.w ? o.w + ' ' : ''}${sz.toFixed(2)}px ${o.ff || '"Arial Narrow", "Roboto Condensed", Arial, sans-serif'}`;
+  ctx.font = sheetFontCss(o, sz);
   if (o.ls && 'letterSpacing' in ctx) ctx.letterSpacing = px(o.ls).toFixed(2) + 'px';
   ctx.textAlign = al;
   ctx.textBaseline = 'alphabetic';
@@ -365,6 +375,8 @@ function layKey(it) {
   return (
     JSON.stringify(it.layers || null) +
     JSON.stringify(it.layNames || null) +
+    JSON.stringify(it.ovl || null) +
+    JSON.stringify((S.x && S.x.ovl) || null) +
     (it.src && it.src.stage != null ? JSON.stringify(stageById(it.src.stage)) : '') +
     '|' +
     S.layers.map(l => (l.on ? 1 : 0) + (l.dim ? 2 : 0)).join('')
@@ -1002,6 +1014,38 @@ function specRows(it) {
  * A part of a ведомость on a sheet (item `spec` with src.vid): the title («Продолжение ведомости …» on the next parts), the header that repeats, the lines
  * with the groups, subtotals and the total. The text is the project text style (font, weight, italic). Coordinates: it.x, it.y (the bottom), paper mm, y up.
  */
+/**
+ * The symbol of a legend column (views/ved-symbol) centred at (cx, cy) of a sheet, fitted into w × h mm: paths on the canvas (DXF gets them as
+ * primitives), the texts as sheet texts.
+ */
+function drawSymBox(sym, cx, cy, w, h) {
+  const F = vedSymFit(sym, Math.max(0.5, w), Math.max(0.5, h));
+  if (!F) return;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const o of F.ops) {
+    if (o.t === 'p') {
+      ctx.beginPath();
+      o.pts.forEach(([x, y], i) => {
+        const p = sp(cx + x, cy - y);
+        i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
+      });
+      if (o.closed) ctx.closePath();
+      if (o.k === 'f') {
+        ctx.fillStyle = o.col;
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = o.col;
+        ctx.lineWidth = Math.max(0.6, px(o.lw));
+        ctx.setLineDash(o.dash ? o.dash.map(d => Math.max(1, px(d))) : []);
+        ctx.stroke();
+      }
+    } else T(cx + o.x, cy - o.y, o.text, o.size, o.al === 'center' ? 'center' : 'left', { col: o.col });
+  }
+  ctx.restore();
+}
+/** Draws a ведомость item of a sheet: the table with the symbols (shared with DXF export). */
 function drawVed(it) {
   const v = vedById(it.src.vid);
   const top = it.y + it.h;
@@ -1046,7 +1090,18 @@ function drawVed(it) {
   for (const ln of Ly.lines) {
     if (ln.t === 'g')
       T(it.x + 0.8, Y(ln.y + (ln.h + lh) / 2 - lh * 0.22), ln.text, fs, 'left', { ...o, b: true, mw: it.w - 2 });
-    else ln.cells.forEach((tx, i) => cell(Ly.cols[i], ln.y, ln.h, ln.wr ? ln.wr[i] : [tx], ln.t !== 'r'));
+    else
+      ln.cells.forEach((tx, i) => {
+        cell(Ly.cols[i], ln.y, ln.h, ln.wr ? ln.wr[i] : [tx], ln.t !== 'r');
+        if (ln.sy && ln.sy[i])
+          drawSymBox(
+            ln.sy[i],
+            it.x + Ly.cols[i].x + Ly.cols[i].w / 2,
+            Y(ln.y + ln.h / 2),
+            Ly.cols[i].w - 1.2,
+            ln.h - 1.2
+          );
+      });
     if (Ly.grid || ln.t === 'T') L(it.x, Y(ln.y + ln.h), it.x + it.w, Y(ln.y + ln.h), ln.t === 'T' ? 0.5 : 0.18);
   }
   if (Ly.grid)
@@ -1056,7 +1111,7 @@ function drawVed(it) {
   else if (Ly.empty)
     T(it.x + 1, it.y + 1.5, 'Часть пуста: удалите её или уменьшите таблицу', 2, 'left', { col: '#a33' });
   else if (Ly.rest > 0 && sizes.length - 1 === part)
-    T(it.x + 1, it.y + 1.5, `… ещё ${Ly.rest} строк: добавьте часть («Дополнить части» в свойствах)`, 2, 'left', {
+    T(it.x + 1, it.y + 1.5, `… ещё ${Ly.rest} строк: «Продолжить…» в свойствах таблицы`, 2, 'left', {
       col: '#a33'
     });
 }

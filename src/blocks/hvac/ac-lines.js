@@ -10,7 +10,7 @@
  * Drawn on the plan (freon — double line, drain — dashed with slope arrows and «i = 2 %»), in 3D and in the
  * specification. A unit with its own lines stops drawing its built-in line set (see air-conditioners.js).
  */
-import { S, ensureLayer, view } from '../../core/document.js';
+import { S, ensureLayer, ovDraw, view } from '../../core/document.js';
 import { C, TAU, ctx } from '../../core/env.js';
 import { P, add, dist, fmt, mid, mul, nrm, segPt, segSeg, sub } from '../../core/geom.js';
 import { addEnt, changed, pushUndo } from '../../core/history.js';
@@ -319,10 +319,12 @@ function aclDraw(e, color, o, ghost) {
         u = nrm(sub(r.b, r.a));
       const s = w2s(add(m, P(-u.y * 160, u.x * 160)));
       if (e.kind === 'drain') {
-        arrowAt(add(m, mul(u, 120)), r.s != null && r.s < 0 ? mul(u, -1) : u, c);
-        const bad = r.s != null && r.s < ACL_IMIN - 1e-6 && e.dest !== 'pump';
-        ctx.fillStyle = bad ? '#e8584f' : c;
-        ctx.fillText(`i=${r.s == null ? '—' : (r.s * 100).toFixed(1).replace('.', ',')} %`, s.x, s.y);
+        ovDraw('slope', () => {
+          arrowAt(add(m, mul(u, 120)), r.s != null && r.s < 0 ? mul(u, -1) : u, c);
+          const bad = r.s != null && r.s < ACL_IMIN - 1e-6 && e.dest !== 'pump';
+          ctx.fillStyle = bad ? '#e8584f' : c;
+          ctx.fillText(`i=${r.s == null ? '—' : (r.s * 100).toFixed(1).replace('.', ',')} %`, s.x, s.y);
+        });
         ctx.fillStyle = c;
       } else if (r.i === 1 || r.L * view.k > 200) ctx.fillText(`Ф ${ACP[capOf(e)][0]}+${ACP[capOf(e)][1]}`, s.x, s.y);
     }

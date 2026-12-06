@@ -115,7 +115,7 @@
 |---|---|---|---|
 | geometry | 0 | 5 / 15 | ок |
 | kernel | 0 | 8 / 15 | ок |
-| model | 1 | 7 / 44 | ок |
+| model | 1 | 7 / 45 | ок |
 | catalog | 2 | 2 / 4 | мимо depends |
 | checks | 2 | 1 / 3 | мимо depends |
 | commands | 2 | 4 / 15 | мимо depends |
@@ -157,13 +157,13 @@
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
 | `src/blocks/view3d/hover-fx.js` | 69 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
 | `src/blocks/view3d/index.js` | 62 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
-| `src/blocks/view3d/network-view.js` | 161 | Network view: highlight engineering networks, x-ray other elements, clipping |
+| `src/blocks/view3d/network-view.js` | 164 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
 | `src/blocks/view3d/scene.js` | 697 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 583 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 
-Итого: 11 модулей, 4694 строк.
+Итого: 11 модулей, 4697 строк.
 <!-- auto:end -->
 
 ## Инварианты

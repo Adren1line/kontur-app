@@ -6,7 +6,7 @@
  * The result is cached by a signature of the inputs (walls, openings, devices, zone parameters), computed in slices (the plan shows what is ready) and never in every frame;
  * wcalcRun() gives the complete answer at once for the panel, the checks and the tests. Entity: { type:'wcalc', pts, band ('2.4'|'5'|'6'), h, step, mode ('rssi'|'ap'|'speed'), show }.
  */
-import { ensureLayer, layerOn, view } from '../../core/document.js';
+import { ensureLayer, layerOn, ovW, view } from '../../core/document.js';
 import { areaPickDist, closedSegs } from '../../core/entity-geometry.js';
 import { C, TFONT, ctx } from '../../core/env.js';
 import { P, dist, fmt, inPoly, polyArea, polyCentroid, segPt } from '../../core/geom.js';
@@ -269,6 +269,8 @@ function drawLegend(e, R, speed) {
 }
 XT.wcalc = {
   layer: 'Покрытие Wi-Fi',
+  /** the calculation overlay this element is (core/overlays.js): switched off — not drawn, not picked, still calculated */
+  ovl: 'wifi',
   anno: true,
   net: 'low',
   prims: e => closedSegs(e.pts),
@@ -351,7 +353,7 @@ XT.wcalc = {
     }
     ctx.strokeStyle = ghost ? C.ghost : o && o.sel ? C.sel : '#62c7f0';
     ctx.setLineDash([8, 4]);
-    ctx.lineWidth = o && o.hover ? 2 : 1.2;
+    ctx.lineWidth = ovW(o && o.hover ? 2 : 1.2);
     pathPoly(e.pts);
     ctx.stroke();
     ctx.restore();

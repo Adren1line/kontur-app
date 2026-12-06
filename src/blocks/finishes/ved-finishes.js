@@ -6,7 +6,7 @@
  */
 import { polyArea } from '../../core/geom.js';
 import { vedRoomRows } from '../building/index.js';
-import { vedSource } from '../spec/index.js';
+import { vedSource, vedSymSwatch } from '../spec/index.js';
 import { COVER_MAT, COVER_PAT } from './floor-cover.js';
 
 vedSource('fin-rooms', {
@@ -15,6 +15,7 @@ vedSource('fin-rooms', {
   hint: 'По помещению: покрытие пола, раскладка, размер, толщина стяжки, потолок, площадь',
   filters: ['lv'],
   cols: [
+    { key: 'sym', title: 'Обозн.', kind: 'sym', w: 9, al: 'c' },
     { key: 'name', title: 'Помещение', kind: 't', w: 34 },
     { key: 'floor', title: 'Покрытие пола', kind: 't', w: 34 },
     { key: 'pat', title: 'Раскладка', kind: 't', w: 28 },
@@ -42,6 +43,7 @@ vedSource('fin-rooms', {
       ];
       const sc = (z.layers || []).find(l => l.k === 'screed');
       return {
+        sym: cv && COVER_MAT[cv.mat] ? vedSymSwatch(COVER_MAT[cv.mat].col) : null,
         name: r.name,
         floor: cv && COVER_MAT[cv.mat] ? COVER_MAT[cv.mat].n : '',
         pat: cv && COVER_PAT[cv.pat] ? COVER_PAT[cv.pat] : '',

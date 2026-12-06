@@ -9,6 +9,7 @@ import { $, HAS3, TFONT, cv } from '../../core/env.js';
 import { P, dist, fmt, mid, mul, nrm, sub } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { selAssign, selSet } from '../../core/model-api.js';
+import { OVERLAYS, OV_LABEL, OV_STATES } from '../../core/overlays.js';
 import { XT } from '../../core/xt.js';
 import { groupName } from '../../ui/browser-panel.js';
 import { selectAndShow } from '../../ui/side-panel.js';
@@ -120,6 +121,22 @@ export function vwOf(v) {
   for (const k in def) if (!(k in vw)) vw[k] = def[k];
   return vw;
 }
+/** Section «Расчёты и подписи» of the dialog of a plan view: the state of each overlay (cfg.ovl) — it goes to the viewport on «На лист». */
+function ovlSection(cfg) {
+  return (
+    `<div class="sech" style="margin-top:6px">Расчёты и подписи</div><div class="lays">` +
+    OVERLAYS.map(
+      o =>
+        `<label class="ck">${esc(o.title)} <select data-vo="${esc(o.id)}">${['model', ...OV_STATES]
+          .map(
+            st =>
+              `<option value="${esc(st)}" ${((cfg.ovl && cfg.ovl[o.id]) || 'model') === st ? 'selected' : ''}>${esc(OV_LABEL[st])}</option>`
+          )
+          .join('')}</select></label>`
+    ).join('') +
+    `</div>`
+  );
+}
 function renderViewsDialog() {
   const L = viewsList();
   if (!L.some(v => String(v.id) === String(VW.sel))) VW.sel = 'plan';
@@ -228,7 +245,7 @@ function renderViewsDialog() {
             .map(([k, n]) => `<option value="${k}" ${(cfg.phase || '') === k ? 'selected' : ''}>${n}</option>`)
             .join('')}</select></label>`
     }${fillSel}${det}</div>
-    ${v.type !== 'plan' && v.type !== 'node' ? catsUI(cfg) : ''}<div class="sech" style="margin-top:6px">Видимые слои</div><div class="lays">${lay}</div>
+    ${v.type !== 'plan' && v.type !== 'node' ? catsUI(cfg) : ''}<div class="sech" style="margin-top:6px">Видимые слои</div><div class="lays">${lay}</div>${v.type === 'plan' || v.type === 'stage' ? ovlSection(cfg) : ''}
     <div class="btnrow">${e ? `<button class="btn" id="vwShow">Показать на плане</button>` : ''}${v.type === 'sect' || v.type === 'elev' ? `<button class="btn ${S.x.clip === v.id ? 'pri' : ''}" id="vwClip">${S.x.clip === v.id ? 'Снять подрезку 3D' : 'Подрезать 3D'}</button>` : ''}${v.type === 'v3box' ? `<button class="btn" id="vwFit">Вписать вид</button>` : ''}${v.type === 'v3sb' ? `<button class="btn" id="vwHome">Домой (изометрия)</button>` : ''}<button class="btn pri" id="vwToSheet" title="Поставить вид на текущий лист раздела «Проект»">На лист</button></div>
     <p class="hint">${{ plan: 'План — общий вид модели со своими видимыми слоями.', node: 'Узел — фрагмент плана в крупном масштабе; стены показываются с пирогом (листы, профили, утеплитель) и выносками слоёв.', sect: 'Вертикальный разрез из 3D-модели в ортогональной проекции.', elev: 'Развёртка стены из 3D-модели.', v3h: 'Горизонтальный разрез: всё ниже секущей плоскости в пределах прямоугольника, вид сверху.', v3c: 'Сложный разрез: вертикальный — участки линии разворачиваются в одну плоскость; горизонтальный — слева и справа от линии разные высоты сечения.', v3box: '3D-куб: видно только то, что внутри куба. Вращайте мышью. «Составные части» раскладывает выбранный объект на элементы.', stage: 'Стадия черчения: план со своими слоями, размерами и текстами, скрытыми элементами. Открывается и настраивается в разделе «Черчение».', v3sb: '3D-вид с секущим кубом: тонировка материалов с кромками, сечения на гранях куба залиты. Видовой домик справа сверху — щелчок по стене, крыше, ребру, углу или букве компаса; кнопка-домик — изометрия.' }[v.type]}</p>`;
   const ch = () => {
@@ -306,6 +323,21 @@ function renderViewsDialog() {
       i =>
         (i.onchange = () => {
           cfg.layers[i.dataset.vl] = i.checked;
+          changed();
+          VW.extraKey = null;
+          vwPreview();
+        })
+    );
+  $('#vwForm')
+    .querySelectorAll('[data-vo]')
+    .forEach(
+      i =>
+        (i.onchange = () => {
+          pushUndo();
+          if (i.value === 'model') {
+            if (cfg.ovl) delete cfg.ovl[i.dataset.vo];
+            if (cfg.ovl && !Object.keys(cfg.ovl).length) delete cfg.ovl;
+          } else (cfg.ovl = cfg.ovl || {})[i.dataset.vo] = i.value;
           changed();
           VW.extraKey = null;
           vwPreview();

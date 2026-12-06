@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/spec/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/spec/index.js (42 строк)
+### src/blocks/spec/index.js (47 строк)
 
 Публичный API блока spec; генерируется tools/imports.js — не править вручную
 
@@ -125,7 +125,7 @@ Specification (bill of quantities) of the whole project, across levels; the Spec
 | `renderSpec` | 186 | э | Specification tab: all levels of the project (shell 2, view3d 1) |
 | `initSpec` | 195 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/spec/ved-model.js (603 строк)
+### src/blocks/spec/ved-model.js (686 строк)
 
 «Ведомость» — the named, configured, LIVE table of the project (S.x.ved)
 
@@ -155,23 +155,29 @@ Specification (bill of quantities) of the whole project, across levels; the Spec
 | `vedDel` | 218 | э | Deletes a ведомость (views 1) |
 | `vedReset` | 227 | э | Returns the settings of a ведомость to the defaults of its source (the name stays) (views 1) |
 | `vedCols` | 239 | — | Resolved columns of a ведомость: the enabled columns of the source in the order of the settings with the overrides (title, width, align, de… |
-| `vedNum` | 257 | — | A number from a cell text (NaN when none) |
-| `vedFmt` | 260 | — | A value of a cell as text: numbers with the decimal comma and the given decimals; text as is |
-| `vedCmp` | 273 | — | Compare two cell values: numbers by value, text by locale |
-| `vedCompute` | 283 | э | The lines of a ведомость: { src, cols (with the positions column first when `num`), lines: [{t:'r'\|'g'\|'s'\|'T', cells:[text], raw, ids, tex… (shell 1, views 1) |
-| `vedCw` | 378 | — | Estimated width of a character, mm, at the text height fs (digits are wider) |
-| `vedWrap` | 380 | — | Splits a text into lines of at most cap characters, by words (a longer word is cut) |
-| `vedStyleOf` | 406 | — | The style of a ведомость on a sheet with the defaults: text height (not less than VED_MIN_FS), line height (1.7 of the text when not set) |
-| `vedNatural` | 416 | — | Natural widths of the columns, mm, at the text height fs: by the content (the longest word of a column and of its header at least; a long t… |
-| `vedNatWidth` | 444 | э | Natural width of the table of a ведомость, mm (the sum of the columns): the width of an item of a part (shell 1, views 1) |
-| `vedTotalH` | 450 | э | Height of the item that holds all the lines of the ведомость in the width w (the title, the header and the rows), mm (views 1) |
-| `vedMinH` | 456 | э | The least height of an item that is worth a part: the title, the header and 10 rows (or all of them when fewer), mm (views 1) |
-| `vedPartLayout` | 472 | э | Layout of the part k of a ведомость in an item of w × h mm (relative coordinates, y down): { title, titleH, headH, rh, fs, cols [{x, w, al,… (views 2, shell 1) |
-| `vedMatrix` | 565 | — | The table as a matrix of text (header, lines): what the CSV carries |
-| `vedCsv` | 575 | э | The text of a CSV file (`;` delimiter, BOM) of a ведомость (shell 1) |
-| `vedXlsx` | 577 | э | The bytes of an .xlsx file of a ведомость: the numbers are numbers, the totals are bold (shell 1) |
+| `vedSymEnt` | 260 | э | The descriptor of the symbol of an element for the legend column (kind `sym`): a copy of the element without the place and the links, drawn… (electrical 1, heating 1, network 1, plumbing 1) |
+| `vedSymLine` | 274 | э | The descriptor of the symbol of a line (a sample of the colour and of the dashes of a cable, a pipe or a duct) (electrical 1, hvac 1, plumbing 1) |
+| `vedLegend` | 286 | э | Registers what a block adds to the legend of the project («Условные обозначения»): fn(ctx) returns the rows { name, sym, lv } — a symbol an… (electrical 1, heating 1, hvac 1, plumbing 1) |
+| `vedLegendRows` | 290 | в | Rows of the legend of the sections (all when `secs` is empty) |
+| `vedSymSwatch` | 298 | э | The descriptor of a colour sample (a finish) (finishes 1) |
+| `vedSymMark` | 300 | э | The descriptor of a mark (a letter or a short text) (building 1) |
+| `vedNum` | 302 | — | A number from a cell text (NaN when none) |
+| `vedFmt` | 305 | — | A value of a cell as text: numbers with the decimal comma and the given decimals; text as is |
+| `vedCmp` | 319 | — | Compare two cell values: numbers by value, text by locale |
+| `vedCompute` | 329 | э | The lines of a ведомость: { src, cols (with the positions column first when `num`), lines: [{t:'r'\|'g'\|'s'\|'T', cells:[text], raw, ids, tex… (shell 1, views 1) |
+| `vedCw` | 435 | — | Estimated width of a character, mm, at the text height fs (digits are wider) |
+| `vedWrap` | 437 | — | Splits a text into lines of at most cap characters, by words (a longer word is cut) |
+| `vedStyleOf` | 463 | — | The style of a ведомость on a sheet with the defaults: text height (not less than VED_MIN_FS), line height (1.7 of the text when not set) |
+| `vedNatural` | 473 | — | Natural widths of the columns, mm, at the text height fs: by the content (the longest word of a column and of its header at least; a long t… |
+| `vedNatWidth` | 502 | э | Natural width of the table of a ведомость, mm (the sum of the columns): the width of an item of a part (shell 1, views 1) |
+| `vedTotalH` | 508 | э | Height of the item that holds all the lines of the ведомость in the width w (the title, the header and the rows), mm (views 1) |
+| `vedMinH` | 514 | э | The least height of an item that is worth a part: the title, the header and 10 rows (or all of them when fewer), mm (views 1) |
+| `vedPartLayout` | 530 | э | Layout of the part k of a ведомость in an item of w × h mm (relative coordinates, y down): { title, titleH, headH, rh, fs, cols [{x, w, al,… (views 2, shell 1) |
+| `vedMatrix` | 633 | — | The table as a matrix of text (header, lines): what the CSV carries |
+| `vedCsv` | 651 | э | The text of a CSV file (`;` delimiter, BOM) of a ведомость (shell 1) |
+| `vedXlsx` | 653 | э | The bytes of an .xlsx file of a ведомость: the numbers are numbers, the totals are bold (shell 1) |
 
-### src/blocks/spec/ved-sources.js (104 строк)
+### src/blocks/spec/ved-sources.js (132 строк)
 
 Sources of ведомостей made of the rows of the specification (the tables of all blocks): a source is a filter of the sections by title
 

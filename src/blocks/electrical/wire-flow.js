@@ -117,7 +117,7 @@ function wireFlowPath(w) {
     kind: 'power',
     sys: 'g' + g,
     title: `Группа ${g}${grp.name ? ' · ' + grp.name : ''}`,
-    col: grp.col || '#f2c94c',
+    col: grp.wc || grp.col || '#f2c94c',
     ids: R.lineIds,
     touch: used.map(d => d.id),
     runs: R.runs.map(r => ({ id: r.id, pts: runAxis(r), known: r.known, from: r.from, to: r.to })),

@@ -4,7 +4,7 @@
  * Sources of ведомостей «Отопление»: радиаторы и конвекторы (тип, размер, мощность, помещение) и тёплый пол (registry blocks/spec/ved-model).
  */
 import { polyArea } from '../../core/geom.js';
-import { vedSource } from '../spec/index.js';
+import { vedLegend, vedSource, vedSymEnt } from '../spec/index.js';
 import { RADK } from './heating.js';
 
 vedSource('heat-rad', {
@@ -13,6 +13,7 @@ vedSource('heat-rad', {
   hint: 'Приборы отопления: вид, размер, мощность, помещение',
   filters: ['lv', 'room'],
   cols: [
+    { key: 'sym', title: 'Обозн.', kind: 'sym', w: 9, al: 'c' },
     { key: 'name', title: 'Прибор', kind: 't', w: 44 },
     { key: 'size', title: 'Размер, мм', kind: 't', w: 18, al: 'c' },
     { key: 'P', title: 'Мощность, Вт', kind: 'n', dec: 0, w: 14, agg: 'sum' },
@@ -25,6 +26,7 @@ vedSource('heat-rad', {
     ctx.q('rad').map(e => {
       const c = e.cfg || {};
       return {
+        sym: vedSymEnt(e),
         name: (RADK[e.kind] || {}).n || String(e.kind || ''),
         size: c.L && c.h ? `${c.L}×${c.h}` : '',
         P: c.P != null ? c.P : null,
@@ -60,4 +62,17 @@ vedSource('heat-ufh', {
         ids: [e.id]
       };
     })
+});
+
+/* legend: the heaters of the project */
+vedLegend('heat', 'Отопление', ctx => {
+  const out = [];
+  const seen = new Set();
+  for (const e of ctx.q('rad')) {
+    const key = e.kind + '|' + ctx.lvOf(e);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ name: (RADK[e.kind] || {}).n || String(e.kind || ''), sym: vedSymEnt(e), lv: ctx.lvOf(e) });
+  }
+  return out;
 });

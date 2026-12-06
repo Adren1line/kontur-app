@@ -82,6 +82,39 @@ export function isDedicated(d, group) {
   return !!(group && DED_RX.test(group.name || ''));
 }
 
+/** The palette of the wire colours the owner assigns (12–16 distinguishable colours): [name, #rrggbb]. */
+export const WIRE_PALETTE = [
+  ['Красный', '#d32f2f'],
+  ['Оранжевый', '#f57c00'],
+  ['Жёлтый', '#fbc02d'],
+  ['Салатовый', '#9ccc3c'],
+  ['Зелёный', '#2e9d4a'],
+  ['Изумрудный', '#00897b'],
+  ['Бирюзовый', '#00acc1'],
+  ['Голубой', '#1e88e5'],
+  ['Синий', '#1a47c8'],
+  ['Индиго', '#5e35b1'],
+  ['Фиолетовый', '#8e24aa'],
+  ['Розовый', '#e91e83'],
+  ['Коричневый', '#6d4c41'],
+  ['Серый', '#8a8f96'],
+  ['Чёрный', '#202124'],
+  ['Белый', '#ffffff']
+];
+/**
+ * The warning for a colour that does not show on the plan: nearly white (white sheet, light plan) or nearly the dark screen background; '' when fine.
+ * Not a ban: the colour is accepted.
+ * @param {string} hex #rrggbb
+ */
+export function wireColorWarn(hex) {
+  const m = /^#([0-9a-f]{6})$/i.exec(String(hex || ''));
+  if (!m) return '';
+  const n = parseInt(m[1], 16);
+  const l = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  if (l > 0.88) return 'Цвет почти белый: на белом листе и светлом плане провод не виден';
+  if (l < 0.1) return 'Цвет почти чёрный: на тёмном плане провод не виден';
+  return '';
+}
 /** HSL → #rrggbb (canvas, SVG and three.js all take it). */
 function hsl([h, s, l]) {
   s /= 100;

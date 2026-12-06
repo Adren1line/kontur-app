@@ -18,6 +18,7 @@ export {
   elecCoverSet,
   elecCurSet,
   elecDefMethodSet,
+  elecGroupWireColor,
   elecGroupsSet,
   elecJointsSet,
   elecReserveSet,
@@ -32,7 +33,7 @@ export { addIES, initPhotometry, lcalcDefaults, lcalcRun } from './photometry.js
 export { isLV, psuPlan } from './power-supplies.js';
 export { drawWireEng, rerouteAll, routeAll, routeZ, wireAxis3, wireEng3D, wireRoute, wireZRange } from './routing.js';
 export { TMK } from './tracks.js';
-export { DEDICATED_PW, WCAT, catSwatch } from './wire-colors.js';
+export { DEDICATED_PW, WCAT, WIRE_PALETTE, catSwatch, wireColorWarn } from './wire-colors.js';
 export {
   JOINTS,
   autoWirePanel,

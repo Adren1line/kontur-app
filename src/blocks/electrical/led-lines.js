@@ -11,7 +11,7 @@
  * strip, the cable by voltage drop. Specification: strip (reels of 5 m), profiles of 2 m, diffuser, end caps,
  * connectors, switch / sensor.
  */
-import { S, view } from '../../core/document.js';
+import { S, ovDraw, view } from '../../core/document.js';
 import { ctx } from '../../core/env.js';
 import { P, dist, fmt, segPt } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
@@ -37,6 +37,21 @@ const LED_MODE = {
   perim: 'по периметру ниши'
 };
 TN.ledline = 'Подсветка (LED-лента)';
+/** The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point. */
+export function ledInfo(e) {
+  const C = ledCfg(e);
+  const sg = ledSegs(e);
+  return {
+    L: ledLen(e) / 1000,
+    W: C.W,
+    U: C.U,
+    ct: C.ct,
+    prof: C.prof,
+    profName: LED_PROF[C.prof],
+    n: sg.length,
+    p: sg.length ? P(sg[0][0][0], sg[0][0][1]) : null
+  };
+}
 /** Segments of a line: from its object (src) by the mode, or its own points. [[x,y,z],[x,y,z]] */
 function ledSegs(e) {
   if (e.src != null) {
@@ -95,15 +110,16 @@ XT.ledline = {
       ctx.stroke();
     }
     ctx.setLineDash([]);
-    if (!ghost && view.k > 0.08) {
-      const [a, b] = sg[0];
-      const s = w2s(P((a[0] + b[0]) / 2, (a[1] + b[1]) / 2));
-      const C = ledCfg(e);
-      ctx.fillStyle = ctx.strokeStyle;
-      ctx.font = '10px "IBM Plex Sans", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`LED ${C.W} Вт/м · ${(ledLen(e) / 1000).toFixed(2)} м`, s.x, s.y - 8);
-    }
+    if (!ghost && view.k > 0.08)
+      ovDraw('len', () => {
+        const [a, b] = sg[0];
+        const s = w2s(P((a[0] + b[0]) / 2, (a[1] + b[1]) / 2));
+        const C = ledCfg(e);
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.font = '10px "IBM Plex Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`LED ${C.W} Вт/м · ${(ledLen(e) / 1000).toFixed(2)} м`, s.x, s.y - 8);
+      });
     ctx.restore();
   },
   k3: e => [ledSegs(e), e.prof, e.ct],

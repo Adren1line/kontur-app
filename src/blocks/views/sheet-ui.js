@@ -60,6 +60,7 @@ import {
   newItemId,
   p2m,
   proj,
+  shById,
   shCur,
   shIndex,
   shInner,
@@ -71,6 +72,8 @@ import {
   vpHas,
   vpModelView,
   vpN,
+  vpOvlHTML,
+  vpOvlSet,
   vpPoly,
   withLv
 } from './sheet-model.js';
@@ -107,6 +110,7 @@ import {
 } from './sheet-win.js';
 import { v3 } from './soft3d.js';
 import { customStamp, openStampEditor } from './stamp-editor.js';
+import { vedSymSvg } from './ved-symbol.js';
 import { openVed } from './ved-ui.js';
 import { viewsList, vwOf } from './views.js';
 
@@ -418,6 +422,57 @@ function itemAt(p) {
 }
 
 /* ---------- pointer / keyboard hooks ---------- */
+/**
+ * The context menu of a ведомость on a sheet: «Настроить…», «Дополнить части», «Продолжить на этом листе колонкой», «Продолжить на новом листе».
+ * Returns true when the menu is shown (the click was on such a table), so that the common menu is not.
+ */
+uiHooks.sheetCtx = (sx, sy, cx, cy) => {
+  if (!SHT.on || SHT.win != null || wantsPoint()) return false;
+  const sh = shCur();
+  const it = sh && itemAt(s2w(sx, sy));
+  if (!it || it.t !== 'spec' || !it.src || !it.src.vid) return false;
+  SHT.sel = it.id;
+  renderPanel();
+  dirty();
+  document.querySelectorAll('.vt-ctx').forEach(m => m.remove());
+  const m = document.createElement('div');
+  m.className = 'vt-pick vt-ctx';
+  m.style.left = Math.min(cx, innerWidth - 270) + 'px';
+  m.style.top = Math.min(cy, innerHeight - 190) + 'px';
+  m.innerHTML =
+    '<button type="button" data-vc="open">Настроить…</button><button type="button" data-vc="sync">Дополнить части</button><button type="button" data-vc="col">Продолжить на этом листе колонкой</button><button type="button" data-vc="new">Продолжить на новом листе</button>';
+  const off = () => {
+    m.remove();
+    document.removeEventListener('pointerdown', away, true);
+  };
+  const away = ev => {
+    if (!m.contains(ev.target)) off();
+  };
+  m.onclick = ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    off();
+    const a = b.dataset.vc;
+    if (a === 'open') return openVed({ select: it.src.vid });
+    pushUndo();
+    if (a === 'sync') {
+      const n = vedSheetSync(it.src.vid);
+      log(n ? `Частей добавлено: ${n}` : 'Все строки помещаются');
+    } else {
+      const n = vedContinue(it.src.vid, a);
+      log(
+        n ? 'Часть добавлена' : a === 'col' ? 'На этом листе справа нет места под колонку' : 'Все строки помещаются',
+        !n
+      );
+    }
+    changed();
+    renderPanel();
+    dirty();
+  };
+  document.body.appendChild(m);
+  setTimeout(() => document.addEventListener('pointerdown', away, true), 0);
+  return true;
+};
 uiHooks.sheetDown = (sx, sy, ev) => {
   if (!SHT.on) return false;
   // inside an active window of a camera or a drawing the left button orbits / pans its content
@@ -852,6 +907,8 @@ export function addViewVp(sh, id, o = {}) {
     if (cfg.phase) it.src.phase = cfg.phase;
   }
   it.layNames = v.type === 'stage' ? null : layNames;
+  // the calculation overlays set in the view (core/overlays.js); none — «как в модели»
+  it.ovl = cfg.ovl && Object.keys(cfg.ovl).length && (v.type === 'plan' || v.type === 'stage') ? { ...cfg.ovl } : null;
   it.view = String(v.id);
   return it;
 }
@@ -997,7 +1054,7 @@ function vedFreeSlot(sh, w, o = {}) {
 /**
  * A part of a ведомость on a sheet: a table item (`t: 'spec'`, src.vid, src.part). The width is the natural width of the columns (not wider than the
  * frame), the height the free height of the place (less when the rest of the table is shorter). Without o.x / o.y the place is found by vedFreeSlot,
- * never over another object; returns null when there is no place. o: { part, minX, x, y, w, h }. The caller does pushUndo / changed.
+ * never over another object; returns null when there is no place (`force`: the top left corner of the field, over other objects). o: { part, minX, x, y, w, h, force }. The caller does pushUndo / changed.
  */
 export function addVedItem(sh, vid, o = {}) {
   const v = vedById(vid);
@@ -1009,10 +1066,17 @@ export function addVedItem(sh, vid, o = {}) {
     h = o.h;
   if (x == null || y == null) {
     const f = vedFreeSlot(sh, w, { minH, need: vedTotalH(v, w), minX: o.minX });
-    if (!f) return null;
-    x = f.x;
-    h = f.h;
-    y = f.y;
+    if (f) {
+      x = f.x;
+      h = f.h;
+      y = f.y;
+    } else if (o.force) {
+      // no free place: the top left corner of the work field (over other objects is allowed; the owner moves it)
+      const [, a0, , a1] = shInner(sh);
+      x = x0 + 2;
+      h = Math.max(30, Math.min(vedTotalH(v, w), a1 - a0 - 4));
+      y = a1 - 2 - h;
+    } else return null;
   }
   const it = {
     id: newItemId(),
@@ -1075,24 +1139,33 @@ export function vedSheetSync(vid) {
   P_.cur = cur;
   return added;
 }
-/** True when the table of a ведомость has a free place on the sheet (a full-height column of its width, 10 rows at least). */
-function vedFits(sh, vid) {
+/**
+ * One more part of a ведомость after the last one: mode 'col' — a column to the right of the last part on its sheet (the free place; null when
+ * there is none), 'new' — on a new sheet from the left. Returns the item or null. The caller does pushUndo / changed.
+ */
+function vedContinue(vid, mode) {
   const v = vedById(vid);
-  if (!v || !sh) return false;
-  const [x0, , x1] = shInner(sh);
-  const w = Math.round(Math.min(x1 - x0 - 4, vedNatWidth(v)));
-  return !!vedFreeSlot(sh, w, { minH: vedMinH(v, w) });
+  const items = vedItems(vid);
+  if (!v || !items.length) return null;
+  const last = items[items.length - 1];
+  if (vedPartLayout(v, vedSizesOf(vid), last.part).rest <= 0) return null;
+  const w = items[0].it.w;
+  if (mode === 'col') return addVedItem(last.sh, vid, { part: last.part + 1, w, minX: last.it.x + last.it.w + 0.5 });
+  const sh = addSheet(`${v.name} (продолжение)`, { fmt: last.sh.fmt, orient: last.sh.orient });
+  return addVedItem(sh, vid, { part: last.part + 1, w, force: true });
 }
-/** True when the current sheet has a free place for the table of a ведомость. */
-export function vedFitsCur(vid) {
-  return vedFits(shCur(), vid);
+/** True when a sheet is open for editing now (the sheets workspace with a current sheet). */
+export function vedSheetOpen() {
+  return curWS === 'proj' && !!shCur();
 }
 /**
- * «На лист» of a ведомость: mode 'cur' — the current sheet in the free place, 'new' — a new sheet, none — the current sheet when it has a place
- * for the table, else a new one. All the parts it needs are added (columns from the left, then the next sheets); a ведомость that is already on a sheet
- * is not placed twice (the missing parts are added). One undo step; goes to the sheet. Returns the item.
+ * «На лист» of a ведомость: puts the first part on the sheet and nothing else is checked: target — a sheet id, 'new' (a new sheet) or none (the
+ * current sheet; a new one when there is no sheet). The place is the free one when there is one, else the top left corner of the field (over other
+ * objects is allowed). No sheets are created for the rest of the lines: when the table does not fit the first part stays and «Продолжить…»
+ * (vedContinue, «Дополнить части») adds the next ones. A ведомость that is already on a sheet is not placed twice. One undo step; goes to the sheet.
+ * Returns the item.
  */
-export function vedToSheet(vid, mode) {
+export function vedToSheet(vid, target) {
   const v = vedById(vid);
   if (!v) return null;
   pushUndo();
@@ -1100,24 +1173,20 @@ export function vedToSheet(vid, mode) {
   let sh = placed.length ? placed[0].sh : null;
   let it = placed.length ? placed[0].it : null;
   if (!it) {
-    const cs = shCur();
-    const useCur = mode === 'new' ? false : cs && vedFits(cs, vid);
-    sh = useCur ? cs : addSheet(v.name, cs ? { fmt: cs.fmt, orient: cs.orient } : undefined);
-    it = addVedItem(sh, vid, { part: 0 });
-    if (!it) {
-      sh = addSheet(v.name);
-      it = addVedItem(sh, vid, { part: 0 });
-    }
+    sh = target === 'new' ? null : (target && shById(target)) || shCur();
+    if (!sh) sh = addSheet(v.name, shCur() ? { fmt: shCur().fmt, orient: shCur().orient } : undefined);
+    it = addVedItem(sh, vid, { part: 0, force: true });
   }
-  const n = vedSheetSync(vid);
   changed();
   setWS('proj');
   goSheet(sh.id);
   SHT.sel = it.id;
   renderPanel();
   dirty();
+  const L0 = vedPartLayout(v, vedSizesOf(vid), 0);
   log(
-    `Ведомость «${v.name}» ${placed.length ? 'уже на листе' : 'на листе'} «${sh.name}»${n ? `; частей добавлено: ${n}` : ''}`
+    `Ведомость «${v.name}» ${placed.length ? 'уже на листе' : 'на листе'} «${sh.name}»` +
+      (L0.rest > 0 && !placed.length ? `; строк не поместилось: ${L0.rest} — «Продолжить…» в свойствах таблицы` : '')
   );
   return it;
 }
@@ -1584,8 +1653,8 @@ export function vedSheetHtml(sh) {
     const own = (v.style || {}).ts === 'own';
     const ff = own ? '"Arial Narrow",Arial,sans-serif' : ts.font;
     const bd = Ly.grid ? '0.18mm solid #111' : 'none';
-    const vedTd = (c, tx, b, cls) =>
-      `<td class="${esc(cls || '')}" style="width:${c.w.toFixed(2)}mm;text-align:${c.al === 'r' ? 'right' : c.al === 'c' ? 'center' : 'left'};${b ? 'font-weight:bold;' : ''}${Ly.grid ? '' : 'border:none;'}">${tx.map(x => esc(x)).join('<br>')}</td>`;
+    const vedTd = (c, tx, b, cls, sy, h) =>
+      `<td class="${esc(cls || '')}" style="width:${c.w.toFixed(2)}mm;text-align:${c.al === 'r' ? 'right' : c.al === 'c' ? 'center' : 'left'};${b ? 'font-weight:bold;' : ''}${Ly.grid ? '' : 'border:none;'}">${sy ? vedSymSvg(sy, c.w - 1.2, Math.max(2, Number(h) - 1.2)) : tx.map(x => esc(x)).join('<br>')}</td>`;
     let t = `<div class="vedt" style="position:absolute;left:${Number(it.x)}mm;top:${H - it.y - it.h}mm;width:${Number(it.w)}mm;height:${Number(it.h)}mm;overflow:hidden;font:${esc(own ? '' : ts.wt + ' ')}${own || !ts.ital ? '' : 'italic '}${Number(Ly.fs)}mm/${Number(Ly.rh)}mm ${esc(ff)};color:#111">`;
     if (Ly.titleH)
       t += `<div style="height:${Number(Ly.titleH)}mm;font-weight:bold;font-size:${Number(Math.max(3, Ly.fs * 1.4))}mm;line-height:${Number(Ly.titleH - 1)}mm;white-space:nowrap;overflow:hidden">${esc(Ly.title)}</div>`;
@@ -1597,7 +1666,7 @@ export function vedSheetHtml(sh) {
       if (ln.t === 'g')
         t += `<tr style="height:${Number(ln.h)}mm"><td colspan="${Ly.cols.length}" style="font-weight:bold;text-align:left">${esc(ln.text)}</td></tr>`;
       else
-        t += `<tr style="height:${Number(ln.h)}mm">${ln.cells.map((tx, i) => vedTd(Ly.cols[i], ln.wr ? ln.wr[i] : [tx], ln.t !== 'r')).join('')}</tr>`;
+        t += `<tr style="height:${Number(ln.h)}mm">${ln.cells.map((tx, i) => vedTd(Ly.cols[i], ln.wr ? ln.wr[i] : [tx], ln.t !== 'r', '', ln.sy && ln.sy[i], ln.h)).join('')}</tr>`;
     }
     t += `</tbody></table></div>`;
     out += t;
@@ -1733,6 +1802,8 @@ function itemPanel(sh, it) {
         )
         .join('')}</span></div>`;
     }).join('')}</div>`;
+    // the calculation overlays of this viewport (light calculation, Wi-Fi, captions, marks): its own «видно / тускло / нет»
+    if (it.src.k === 'plan') h += vpOvlHTML(it, esc);
   }
   if (it.t === 'vp' && it.src.k === 'plan') {
     h += fl('Высота плана, мм (0 — всё; выше не показывается)', ip('src.planZ'));
@@ -1786,7 +1857,7 @@ function itemPanel(sh, it) {
     const v = vedById(it.src.vid);
     const all = vedItems(it.src.vid);
     h += `<p class="hint">Ведомость «${esc(v ? v.name : 'удалена')}», часть ${Number(it.src.part || 0) + 1} из ${all.length}. Содержимое считается из модели и обновляется само; состав столбцов, отбор и группировка — в окне «Ведомости».</p>`;
-    h += `<div class="btnrow"><button class="btn pri" data-ia="vedOpen">Настроить…</button><button class="btn" data-ia="vedSync" title="Добавить части, если строки не помещаются">Дополнить части</button></div>`;
+    h += `<div class="btnrow"><button class="btn pri" data-ia="vedOpen">Настроить…</button><button class="btn" data-ia="vedSync" title="Добавить все части, которых не хватает (при необходимости — новые листы)">Дополнить части</button></div><div class="btnrow"><button class="btn" data-ia="vedCol" title="Следующая часть — колонкой справа на этом листе">Продолжить на этом листе колонкой</button><button class="btn" data-ia="vedNew" title="Следующая часть — на новом листе">Продолжить на новом листе</button></div>`;
   } else if (it.t === 'spec') {
     let secs = [];
     try {
@@ -2067,6 +2138,22 @@ function bindPanel(el) {
         after();
       })
   );
+  el.querySelectorAll('[data-iov]').forEach(
+    b =>
+      (b.onclick = () => {
+        pushUndo();
+        vpOvlSet(it, b.dataset.iov, b.dataset.iovs);
+        after();
+      })
+  );
+  el.querySelectorAll('[data-iova]').forEach(
+    b =>
+      (b.onclick = () => {
+        pushUndo();
+        vpOvlSet(it, null, b.dataset.iova);
+        after();
+      })
+  );
   el.querySelectorAll('[data-icam]').forEach(
     s =>
       (s.onchange = () => {
@@ -2118,6 +2205,17 @@ function bindPanel(el) {
         if (a === 'fit' && it.vlock) return winFit(it);
         if (a === 'vedOpen') return openVed({ select: it.src.vid });
         pushUndo();
+        if (a === 'vedCol' || a === 'vedNew') {
+          const n = vedContinue(it.src.vid, a === 'vedCol' ? 'col' : 'new');
+          log(
+            n
+              ? 'Часть добавлена'
+              : a === 'vedCol'
+                ? 'На этом листе справа нет места под колонку'
+                : 'Все строки помещаются',
+            !n
+          );
+        }
         if (a === 'vedSync') {
           const n = vedSheetSync(it.src.vid);
           log(n ? `Частей добавлено: ${n}` : 'Все строки помещаются');

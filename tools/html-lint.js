@@ -15,8 +15,10 @@ const BASE = path.join(__dirname, 'html-lint-baseline.json');
 const SAFE_CALL = new Set(['esc', 'safeCol', 'escNum', 'safeImg', 'safeThumb', 'fmt', 'fmtMoney', 'Number', 'albMm', 'parseInt', 'parseFloat', 'encodeURIComponent', 'isFinite']);
 // functions that return ready, escaped HTML (their own templates are checked where they are written)
 const HTML_FN = new Set([
-  'cR', 'cS', 'cN', 'cB', 'cC', 'cGrp', 'xRows', 'xGroups', 'thumbHtml', 'agUl', 'agImgStrip', 'agReport', 'agHistory', 'agKeySettings', 'agKeyOpt',
-  'paperCss', 'iconSvg', 'svgIcon', 'toolIcon', 'mfeSec', 'mfModeBar', 'mfIsoMarkup', 'albRaw', 'tsRaw', 'tsX', 'tsY', 'tsFl', 'tsSel', 'tsNum', 'tsChk', 'fontOptions', 'weightOptions', 'fld', 'pic', 'vuSel', 'vuAl', 'vedTd', 'vedSheetHtml', 'albOpts', 'albPrev', 'albRow', 'albSty', 'albCss', 'albImgTag', 'albCellH', 'albTx', 'albBands', 'albTitleHTML', 'albTocHTML', 'albSheetHTML', 'albPageHTML', 'albSpecTable', 'mfeHtml', 'mfModeTab', 'mfeBtn', 'FLD.sel'
+  'wcCell', 'vsRaw',
+  'sel_',
+  'ovBtn', 'ovlSection', 'cR', 'cS', 'cN', 'cB', 'cC', 'cGrp', 'xRows', 'xGroups', 'thumbHtml', 'agUl', 'agImgStrip', 'agReport', 'agHistory', 'agKeySettings', 'agKeyOpt',
+  'paperCss', 'iconSvg', 'svgIcon', 'toolIcon', 'mfeSec', 'mfModeBar', 'mfIsoMarkup', 'albRaw', 'tsRaw', 'tsX', 'tsY', 'tsFl', 'tsSel', 'tsNum', 'tsChk', 'fontOptions', 'weightOptions', 'fld', 'pic', 'vuSel', 'vuAl', 'vedTd', 'vedSymSvg', 'vedSheetHtml', 'albOpts', 'albPrev', 'albRow', 'albSty', 'albCss', 'albImgTag', 'albCellH', 'albTx', 'albBands', 'albTitleHTML', 'albTocHTML', 'albSheetHTML', 'albPageHTML', 'albSpecTable', 'mfeHtml', 'mfModeTab', 'mfeBtn', 'FLD.sel'
 ]);
 const SAFE_ID = new Set(['undefined', 'NaN', 'Infinity']);
 const DATA_RE = /^(S|e|ent|cfg|c|x|it|a|run|r|n|s|l|z|w|o|m|d|g|gr|p|st|v|k|sh|item|f)\b[.[]/;

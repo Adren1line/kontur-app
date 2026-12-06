@@ -6,10 +6,11 @@
  * Plan and sheets are recorded from the renderers themselves (io/cad-record.js), so the file shows
  * exactly what is on the screen — on the layers of the project, with pens as lineweights.
  */
-import { S, docView, hideState, in2d, layerOf, view, visible, wsHide } from '../../core/document.js';
+import { S, docView, hideState, in2d, layerOf, ovState, view, visible, wsHide } from '../../core/document.js';
 import { samplePts } from '../../core/entity-geometry.js';
 import { $, C, swapCtx } from '../../core/env.js';
 import { selAssign, selSet } from '../../core/model-api.js';
+import { OV_DIM } from '../../core/overlays.js';
 import { NV } from '../../core/xt.js';
 import { inkC, paperColors } from '../../ui/theme.js';
 import { LV, lvCur } from '../building/index.js';
@@ -90,6 +91,8 @@ function recordInto(cad, box, k, draw, layer) {
   const old = swapCtx(rec);
   try {
     draw();
+    // the overlays shown «тускло» are on their own layer with a pale colour (core/overlays.js)
+    if (cad.ents.some(e => e.layer === OV_DIM.dxf)) cadLayer(cad, OV_DIM.dxf, { color: OV_DIM.aci }).color = OV_DIM.aci;
   } finally {
     swapCtx(old);
     swapWH(...oldWH);
@@ -101,6 +104,7 @@ function recordInto(cad, box, k, draw, layer) {
   }
 }
 const entLayer = def => () => {
+  if (ovState.dim > 0) return OV_DIM.dxf;
   const e = CAD.ent;
   const L = e && layerOf(e);
   return L ? L.name : def;

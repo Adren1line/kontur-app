@@ -42,7 +42,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/spec/index.js` (40 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (17 из 57) используются только внутри блока.
+Точка входа блока — `src/blocks/spec/index.js` (45 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (18 из 63) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -71,6 +71,7 @@
 | `vedDup` | `src/blocks/spec/ved-model.js` | views (1) |
 | `vedFmt` | `src/blocks/spec/ved-model.js` | — |
 | `vedHost` | `src/blocks/spec/ved-model.js` | building (1) |
+| `vedLegend` | `src/blocks/spec/ved-model.js` | electrical (1), heating (1), hvac (1), plumbing (1) |
 | `vedList` | `src/blocks/spec/ved-model.js` | shell (1), views (1) |
 | `vedMatrix` | `src/blocks/spec/ved-model.js` | — |
 | `vedMinH` | `src/blocks/spec/ved-model.js` | views (1) |
@@ -83,6 +84,10 @@
 | `vedSource` | `src/blocks/spec/ved-model.js` | building (1), electrical (1), finishes (1), heating (1), hvac (1), network (1), plumbing (1) |
 | `vedSourceById` | `src/blocks/spec/ved-model.js` | views (1) |
 | `vedSources` | `src/blocks/spec/ved-model.js` | shell (1), views (1) |
+| `vedSymEnt` | `src/blocks/spec/ved-model.js` | electrical (1), heating (1), network (1), plumbing (1) |
+| `vedSymLine` | `src/blocks/spec/ved-model.js` | electrical (1), hvac (1), plumbing (1) |
+| `vedSymMark` | `src/blocks/spec/ved-model.js` | building (1) |
+| `vedSymSwatch` | `src/blocks/spec/ved-model.js` | finishes (1) |
 | `vedTotalH` | `src/blocks/spec/ved-model.js` | views (1) |
 | `vedVer` | `src/blocks/spec/ved-model.js` | — |
 | `vedXlsx` | `src/blocks/spec/ved-model.js` | shell (1) |
@@ -121,15 +126,15 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/spec/index.js` | 42 | Публичный API блока spec; генерируется tools/imports.js — не править вручную |
+| `src/blocks/spec/index.js` | 47 | Публичный API блока spec; генерируется tools/imports.js — не править вручную |
 | `src/blocks/spec/spec-prices.js` | 486 | Prices of the specification outside the program code: price files (.xlsx / .csv) loaded into the browser, matching of the specification rows with them (by the… |
 | `src/blocks/spec/spec-table.js` | 594 | The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t… |
 | `src/blocks/spec/spec-xlsx.js` | 401 | Tables as files without outside packages: ZIP (stored on writing, stored or deflated on reading), the minimal .xlsx (one sheet, numbers as numbers, column widt… |
 | `src/blocks/spec/spec.js` | 211 | Specification (bill of quantities) of the whole project, across levels; the Specification tab |
-| `src/blocks/spec/ved-model.js` | 603 | «Ведомость» — the named, configured, LIVE table of the project (S.x.ved) |
-| `src/blocks/spec/ved-sources.js` | 104 | Sources of ведомостей made of the rows of the specification (the tables of all blocks): a source is a filter of the sections by title |
+| `src/blocks/spec/ved-model.js` | 686 | «Ведомость» — the named, configured, LIVE table of the project (S.x.ved) |
+| `src/blocks/spec/ved-sources.js` | 132 | Sources of ведомостей made of the rows of the specification (the tables of all blocks): a source is a filter of the sections by title |
 
-Итого: 7 модулей, 2441 строк.
+Итого: 7 модулей, 2557 строк.
 <!-- auto:end -->
 
 ## Инварианты
