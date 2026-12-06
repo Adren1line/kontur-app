@@ -184,7 +184,23 @@ import {
   waterGenerate
 } from '../blocks/plumbing/index.js';
 import { DEVK, FAMS, flowPathOf, flowPathsDrop, methodZ, wireLen } from '../blocks/routing/index.js';
-import { initSpec, specRowsPriced, specThumb, specThumbsBatch, specThumbsForget } from '../blocks/spec/index.js';
+import {
+  initSpec,
+  specRowsPriced,
+  specThumb,
+  specThumbsBatch,
+  specThumbsForget,
+  vedAdd,
+  vedById,
+  vedCompute,
+  vedCsv,
+  vedList,
+  vedNatWidth,
+  vedPartLayout,
+  vedPatch,
+  vedSources,
+  vedXlsx
+} from '../blocks/spec/index.js';
 import { esc, initFormGuard, log, openWindow, placeNear } from '../blocks/uikit/index.js';
 import {
   assetLines,
@@ -230,13 +246,14 @@ import {
   sync3DBusy
 } from '../blocks/view3d/index.js';
 import {
-  SHT,
   addCamVp,
   addImg,
   addMfIsoSheet,
   addPlanVp,
+  addSheet,
   addSpec,
   addStarterSet,
+  addVedItem,
   addViewVp,
   albDocHTML,
   albumData,
@@ -256,12 +273,22 @@ import {
   mkDim3,
   openAlbumEditor,
   openSpecAlbum,
+  openVed,
   openViews,
   proj,
+  setHTML,
   shCur,
+  shSize,
   sheetCanvas,
   sheetsHTML,
   specAlbumDoc,
+  vedFitsCur,
+  vedItems,
+  vedSheetHtml,
+  vedSheetSync,
+  vedSizesOf,
+  vedToSheet,
+  vedUiState,
   viewsList
 } from '../blocks/views/index.js';
 import { assetSanitize } from '../core/doc-sanitize.js';
@@ -501,7 +528,8 @@ function xBoot() {
     },
     meta: () => ({ WSDEF, TT, TLBL, HELP, CMDHELP, CMDS, MENUS, TN, DEVK, FAMS, SHORT, WCAT, XT, GRP, GRPL }),
     CMDS,
-    SHT,
+    proj,
+    shSize,
     renderHooks,
     camGeo,
     camRaster: it => camRasterX(it),
@@ -535,6 +563,27 @@ function xBoot() {
     addCamVp,
     addImg,
     addSpec,
+    openVed,
+    vedUiState,
+    vedToSheet,
+    vedFitsCur,
+    addSheet,
+    addVedItem,
+    vedNatWidth,
+    vedSheetSync,
+    vedAdd,
+    vedPatch,
+    vedCompute,
+    vedSources,
+    vedList,
+    vedById,
+    vedItems,
+    vedSizesOf,
+    vedPartLayout,
+    vedSheetHtml,
+    vedXlsx,
+    vedCsv,
+    setHTML,
     addStarterSet,
     addViewVp,
     TOOL_SVG,

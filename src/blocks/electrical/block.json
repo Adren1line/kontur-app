@@ -42,11 +42,12 @@
     "src/blocks/electrical/routing.js",
     "src/blocks/electrical/spec-electrical.js",
     "src/blocks/electrical/tracks.js",
+    "src/blocks/electrical/ved-electrical.js",
     "src/blocks/electrical/wire-colors.js",
+    "src/blocks/electrical/wire-flow.js",
     "src/blocks/electrical/wire-parts.js",
     "src/blocks/electrical/wire-xt.js",
-    "src/blocks/electrical/wiring.js",
-    "src/blocks/electrical/wire-flow.js"
+    "src/blocks/electrical/wiring.js"
   ],
   "owns": {
     "types": [

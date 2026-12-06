@@ -23,7 +23,7 @@ import { openPrices, specSave } from '../blocks/spec/index.js';
 import { esc, escNum, fitPop, hexOk, log, openWindow } from '../blocks/uikit/index.js';
 import { cur, dirty, selChanged, zoomExtents } from '../blocks/view2d/index.js';
 import { V3, sceneState, setNV, setView, sync3D } from '../blocks/view3d/index.js';
-import { openViews } from '../blocks/views/index.js';
+import { openVed, openViews } from '../blocks/views/index.js';
 import { S, documentState, modes, phaseMode, pickable, uiHooks } from '../core/document.js';
 import { $, APP_VER, cin } from '../core/env.js';
 import { redo, save, undo } from '../core/history.js';
@@ -106,6 +106,7 @@ export const MENUS = [
       { n: 'Спецификация в Excel…', k: '.xlsx, с ценами', a: () => specSave('xlsx') },
       { n: 'Спецификация в CSV…', k: '.csv, с ценами', a: () => specSave('csv') },
       { n: 'Цены спецификации…', k: 'файлы цен .xlsx / .csv', a: () => openPrices() },
+      { n: 'Ведомости…', k: 'таблицы проекта по категориям, на лист', a: () => openVed({}) },
       { n: 'Экспорт в IFC…', k: 'IFC4, все этажи', a: () => saveIFC() },
       { n: 'Экспорт в IFC (сжатый)…', k: '.ifczip, в 4–5 раз меньше', a: () => saveIFC(true) },
       {

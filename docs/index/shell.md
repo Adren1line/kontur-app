@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (897 строк)
+### src/app/boot.js (946 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 339 | — |  |
-| `uiHooks.redraw` | 728 | — |  |
+| `xBoot` | 366 | — |  |
+| `uiHooks.redraw` | 777 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -235,7 +235,7 @@ Frame of the application window (docs/UI-LAYOUT.md): the burger and the header c
 | `syncSideTog` | 448 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
 | `initLayout` | 460 | в | Wires the frame to the page |
 
-### src/ui/menubar.js (778 строк)
+### src/ui/menubar.js (779 строк)
 
 Menu bar and small dialogs
 
@@ -245,22 +245,22 @@ Menu bar and small dialogs
 | `clickId` | 52 | — |  |
 | `drawModeItems` | 57 | — | «Настройки → Черчение»: the toggles of the mode strip (grid, step, ortho, angles, snap, tracking, …) as menu items |
 | `MENUS` | 76 | в |  |
-| `insertMenu` | 396 | — |  |
-| `fileAct` | 437 | — |  |
-| `menubarState` | 442 | в | Mutable state of this module that other modules read or change |
-| `syncBurger` | 446 | в | Sets the state of the burger button: «open» while its menu (or the phone drawer) is open; the CSS turns the burger into the logo |
-| `renderMbar` | 455 | в |  |
-| `isPhoneForm` | 466 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
-| `mbarFit` | 472 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
-| `mbarMore` | 491 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
-| `openMenu` | 512 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
-| `hideMbmenu` | 549 | в | Hides the list of the menu bar: it shrinks into the circle it grew from (ui/reveal.js); with no motion it hides at once |
-| `closeMenu` | 563 | — |  |
-| `miniDlg` | 570 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
-| `openUI` | 573 | — |  |
-| `openHelp` | 687 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
-| `openAbout` | 709 | — |  |
-| `initMenubar` | 722 | в | Wires this module to the page (DOM events, initial UI state) |
+| `insertMenu` | 397 | — |  |
+| `fileAct` | 438 | — |  |
+| `menubarState` | 443 | в | Mutable state of this module that other modules read or change |
+| `syncBurger` | 447 | в | Sets the state of the burger button: «open» while its menu (or the phone drawer) is open; the CSS turns the burger into the logo |
+| `renderMbar` | 456 | в |  |
+| `isPhoneForm` | 467 | — | Форма «телефон»: безопасно и вне браузера (тесты без DOM) |
+| `mbarFit` | 473 | — | The menu bar never runs under its neighbours: the items that do not fit hide behind the «⋮» button (mbarMore lists them) |
+| `mbarMore` | 492 | — | The menus hidden by mbarFit, as a list under the «⋮» button; a press opens that menu under the same button |
+| `openMenu` | 513 | в | Opens the drop-down of a menu bar item under its button, or under another anchor (the burger opens «Файл») |
+| `hideMbmenu` | 550 | в | Hides the list of the menu bar: it shrinks into the circle it grew from (ui/reveal.js); with no motion it hides at once |
+| `closeMenu` | 564 | — |  |
+| `miniDlg` | 571 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
+| `openUI` | 574 | — |  |
+| `openHelp` | 688 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
+| `openAbout` | 710 | — |  |
+| `initMenubar` | 723 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/match-props.js (443 строк)
 

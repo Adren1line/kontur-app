@@ -24,9 +24,9 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `CABLE_MAXA` | 29 | э | (hvac 1, shell 1) |
 | `BREAKERS` | 30 | э | (shell 1) |
 | `brkA` | 43 | э | (electrical 3, shell 1, views 1) |
-| `METHODS` | 47 | э | (electrical 4, commands 1, shell 1) |
+| `METHODS` | 47 | э | (electrical 5, commands 1, shell 1) |
 | `methodZ` | 52 | э | (electrical 3, shell 3, commands 1) |
-| `DEVK` | 53 | э | (electrical 17, hvac 9, samples 3, shell 3, agent 2, furniture 2, plumbing 2, building 1, commands 1, network 1, view2d 1, view3d 1) |
+| `DEVK` | 53 | э | (electrical 18, hvac 9, samples 3, shell 3, agent 2, furniture 2, network 2, plumbing 2, building 1, commands 1, view2d 1, view3d 1) |
 | `FAMS` | 105 | э | (samples 3, hvac 2, agent 1, commands 1, electrical 1, plumbing 1, shell 1) |
 | `DUCT_MATS` | 112 | э | (hvac 2, agent 1, commands 1) |
 | `DUCT_INS` | 119 | э | (hvac 1) |
@@ -52,7 +52,7 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `ductVel` | 215 | э | Calculated air velocity in a duct, m/s (0 outside a network) (hvac 1, shell 1) |
 | `plen` | 216 | э | (building 2, electrical 2, finishes 2, hvac 2, heating 1, plumbing 1) |
 | `linkLen` | 221 | — |  |
-| `wireLen` | 234 | э | (electrical 3, shell 2, view2d 1) |
+| `wireLen` | 234 | э | (electrical 4, shell 2, view2d 1) |
 | `ductLen` | 240 | э | (hvac 2, shell 1) |
 | `ductBends` | 244 | э | (hvac 2) |
 | `devAt` | 254 | э | (agent 1, commands 1) |

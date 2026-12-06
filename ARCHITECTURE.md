@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.172 — ведомости: окно «Ведомости», 35 источников по категориям, размещение на листах
+
+`spec/ved-model.js`, `spec/ved-sources.js`, `ved-<блок>.js` в блоках дисциплин, `views/ved-ui.js`, `S.x.ved`; на листе — `t:'spec'` с `src:{vid,part}`, `vedFreeSlot`, `drawVed` (`views/sheet-ui.js`, `sheet-render.js`).
+
 ## v59.171 — атлас проекта: ядро — звезда, блоки — газовые планеты
 
 `tools/atlas/app.js`: холст `#fxp`, текстуры звезды и планет, `?fx=still`.

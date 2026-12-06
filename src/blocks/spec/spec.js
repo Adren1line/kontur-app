@@ -34,6 +34,9 @@ import {
   specThumbLevels,
   specThumbPlans
 } from './spec-table.js';
+import { vedHost } from './ved-model.js';
+
+vedHost({ all: specAllLevels });
 
 /** Order from which the rows put by the element types (XT[type].spec) are collected. */
 const XT_ORDER = 100;
@@ -171,7 +174,7 @@ export function specRowsPriced(opt) {
   return specAllLevels(() => pricedLevelRows(opt));
 }
 /** Rows of the current level set with prices (and the miniatures unless opt.thumbs === false). */
-function pricedLevelRows(opt) {
+export function pricedLevelRows(opt) {
   const rows = priceApply(levelRows());
   const th = !opt || opt.thumbs !== false;
   specThumbPlans(rows);

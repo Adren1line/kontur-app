@@ -19,6 +19,7 @@ import {
   specTotals
 } from './spec-prices.js';
 import { csvWrite, xlsxWrite } from './spec-xlsx.js';
+import { vedCompute, vedCsv, vedXlsx } from './ved-model.js';
 
 /** Rounds to hundredths. */
 const rnd2 = v => Math.round(v * 100) / 100;
@@ -394,6 +395,18 @@ function specCsv(rows) {
   return csvWrite(out);
 }
 
+/** Saves a ведомость as a file: kind 'xlsx' or 'csv' (the name of the file is the name of the ведомость). Returns true when the file was handed over. */
+export function vedSave(v, kind) {
+  const R = vedCompute(v);
+  if (!R.lines.length) {
+    log('В ведомости нет строк', true);
+    return false;
+  }
+  const base = String(v.name || 'ведомость').replace(/[\\/:*?"<>|]+/g, ' ');
+  if (kind === 'csv')
+    return downloadBytes(`${base}_${today()}.csv`, new TextEncoder().encode(vedCsv(v)), 'text/csv;charset=utf-8');
+  return downloadBytes(`${base}_${today()}.xlsx`, vedXlsx(v), XLSX_MIME);
+}
 /** Saves the specification of the whole project as a file: kind 'xlsx' (Excel) or 'csv'. Returns true when the file was handed over. */
 export function specSave(kind) {
   const rows = host.rows();

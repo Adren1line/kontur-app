@@ -1890,5 +1890,20 @@
   ],
   "1095-atlas-browser.test.js": [
     "shell"
+  ],
+  "1096-ved-model.test.js": [
+    "spec",
+    "building",
+    "electrical",
+    "plumbing"
+  ],
+  "1097-ved-sheet.test.js": [
+    "views",
+    "spec"
+  ],
+  "1098-ved-window-browser.test.js": [
+    "views",
+    "spec",
+    "shell"
   ]
 }

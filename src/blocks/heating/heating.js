@@ -92,7 +92,7 @@ const RAD_Q = {
   33: { 300: 1400, 400: 1800, 500: 2150, 600: 2500, 900: 3400 }
 };
 const SEC_Q = { alu: { 350: 140, 500: 190 }, bimet: { 350: 135, 500: 180 }, ci: { 300: 110, 500: 150 } }; // W per section at ΔT 70
-const RADK = {
+export const RADK = {
   panel: { n: 'Стальной панельный', net: 'ot' },
   sect: { n: 'Секционный (алюминий / биметалл / чугун)', net: 'ot' },
   tube: { n: 'Трубчатый (Zehnder Charleston и т. п.)', net: 'ot' },

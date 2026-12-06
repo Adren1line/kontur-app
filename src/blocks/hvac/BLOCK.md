@@ -104,7 +104,7 @@
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 9 / 17 | ок |
 | routing | 2 | 16 / 68 | ок |
-| spec | 2 | 1 / 1 | ок |
+| spec | 2 | 2 / 2 | ок |
 | uikit | 2 | 9 / 30 | ок |
 | view2d | 2 | 7 / 19 | ок |
 | view3d | 2 | 8 / 9 | ок |
@@ -157,12 +157,13 @@
 | `src/blocks/hvac/rect-fittings.js` | 547 | Fittings of rectangular ducts as separate parts (type 'hvu', kinds rred, rrc, rjog, rbend, rtee, rcap, rflg): a rectangular reducer (concentric or one-sided),… |
 | `src/blocks/hvac/rect-parts.js` | 59 | The commands of the rectangular duct fittings (rect-fittings.js): a reducer, a rectangle–round reducer, a jog, an elbow, a tee / tap, a cap and the flange adap… |
 | `src/blocks/hvac/spec-hvac.js` | 30 | Specification section of the hvac block: the «Вентиляция» table |
+| `src/blocks/hvac/ved-hvac.js` | 38 | Source of ведомостей «Вентиляция»: воздуховоды по системам и сечениям (registry blocks/spec/ved-model) |
 | `src/blocks/hvac/vent-api.js` | 48 | Writes into the key S.vent that the block `hvac` owns, as functions: other blocks call these instead of assigning S.vent themselves |
 | `src/blocks/hvac/vent-links.js` | 626 | Links of the ventilation risers of neighbouring levels through the slab (the common mechanism is blocks/building/slabs/level-links.js; here is what belongs to… |
 | `src/blocks/hvac/vent-shafts.js` | 870 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 24 модулей, 13091 строк.
+Итого: 25 модулей, 13129 строк.
 <!-- auto:end -->
 
 ## Инварианты

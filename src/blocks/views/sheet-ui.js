@@ -9,7 +9,7 @@
  * the sheets, adds viewports, drawings and tables and edits the selected item; the template dialog sets the format,
  * title block and its fields; sheets are printed / saved as PDF (through printing), PNG or an HTML set.
  */
-import { S, docView, stageById, uiHooks, view, visible } from '../../core/document.js';
+import { S, docView, stageById, textStyle, uiHooks, view, visible } from '../../core/document.js';
 import { samplePts } from '../../core/entity-geometry.js';
 import { $, ctx, swapCtx } from '../../core/env.js';
 import { fmt } from '../../core/geom.js';
@@ -24,7 +24,7 @@ import { commandsState, defineTools, endCmd, kw, startCmd, wantsPoint } from '..
 import { SCALES } from '../drafting/index.js';
 import { mlFacing, mlSheetDims } from '../finishes/index.js';
 import { fdBlobSave, furnModel, furnSheets } from '../furniture/index.js';
-import { renderSpec } from '../spec/index.js';
+import { specRowsPriced, vedById, vedMinH, vedNatWidth, vedPartLayout, vedTotalH } from '../spec/index.js';
 import { esc, log, openWindow } from '../uikit/index.js';
 import {
   H,
@@ -65,6 +65,8 @@ import {
   shInner,
   shSize,
   turnP,
+  vedItems,
+  vedSizesOf,
   vpAng,
   vpHas,
   vpModelView,
@@ -104,7 +106,8 @@ import {
   winPaper
 } from './sheet-win.js';
 import { v3 } from './soft3d.js';
-import { openStampEditor } from './stamp-editor.js';
+import { customStamp, openStampEditor } from './stamp-editor.js';
+import { openVed } from './ved-ui.js';
 import { viewsList, vwOf } from './views.js';
 
 const MS = { keepLayers: null, keepAs: null, keepLv: null, keepSel: null };
@@ -564,6 +567,7 @@ uiHooks.sheetDbl = (sx, sy) => {
   const it = itemAt(p);
   if (!it) return false;
   if (winKind(it)) enterMS(it);
+  else if (it.t === 'spec' && it.src && it.src.vid) openVed({ select: it.src.vid });
   return true;
 };
 uiHooks.sheetEsc = () => {
@@ -926,6 +930,195 @@ export function addSpec(sh, o = {}) {
     title: o.title || 'Спецификация'
   };
   sh.items.push(it);
+  return it;
+}
+/** The place the stamp of a sheet takes: [x, y, x2, y2] (paper mm, y up), null when there is none. */
+function vedStampRect(sh) {
+  const [x0, y0, x1] = shInner(sh);
+  const st = sh.stamp || proj().tpl.stamp;
+  const idx = proj().sheets.indexOf(sh);
+  if (sh.frame === false) return null;
+  if (st === 'gost3' || (st === 'gost3s' && idx === 0)) return [x1 - 185, y0, x1, y0 + 55];
+  if (st === 'gost3s') return [x1 - 185, y0, x1, y0 + 15];
+  if (st === 'studio') return [x1 - 180, y0, x1, y0 + 20];
+  if (st === 'custom') {
+    const cs = customStamp();
+    return [x1 - cs.w, y0, x1, y0 + (cs.h || 55)];
+  }
+  return null;
+}
+/** The boxes on a sheet that a table must not cover: the stamp and every object of the sheet (except `skip`), as [x, y, x2, y2]. */
+function vedObstacles(sh, skip) {
+  const out = [];
+  const st = vedStampRect(sh);
+  if (st) out.push(st);
+  for (const i of sh.items) {
+    if (i === skip) continue;
+    if (Number.isFinite(i.w) && Number.isFinite(i.h) && Number.isFinite(i.x) && Number.isFinite(i.y))
+      out.push([i.x, i.y, i.x + i.w, i.y + i.h]);
+    else if (Number.isFinite(i.x2) && Number.isFinite(i.y2) && Number.isFinite(i.x) && Number.isFinite(i.y))
+      out.push([Math.min(i.x, i.x2), Math.min(i.y, i.y2), Math.max(i.x, i.x2), Math.max(i.y, i.y2)]);
+  }
+  return out;
+}
+/**
+ * A free place for a column of the width w on a sheet: the frame minus the stamp and the margins minus the boxes of all the objects (never over one).
+ * The columns go from the left: the leftmost place whose height is enough for the whole table (`need`) or for 60 % of the best one; not less than `minH`.
+ * o: { minH, need, minX }. Returns { x, y (the bottom), h (the free height) } or null.
+ */
+function vedFreeSlot(sh, w, o = {}) {
+  const G = 2;
+  const [x0, y0, x1, y1] = shInner(sh);
+  const obs = vedObstacles(sh);
+  const minX = o.minX != null ? o.minX : x0 + G;
+  const xs = new Set([x0 + G, ...obs.map(b => b[2] + G), x1 - G - w]);
+  const cand = [];
+  for (const x of [...xs].sort((a, b) => a - b)) {
+    if (x < minX - 0.01 || x + w > x1 - G + 0.01) continue;
+    // free intervals of y in [x, x + w]
+    const bl = obs
+      .filter(b => b[0] < x + w + G && b[2] > x - G && b[3] > y0 && b[1] < y1)
+      .map(b => [b[1] - G, b[3] + G])
+      .sort((a, b) => a[0] - b[0]);
+    let best = null,
+      cur = y0 + G;
+    for (const [a, b2] of [...bl, [y1 - G + G, Infinity]]) {
+      const top = Math.min(a, y1 - G);
+      if (top - cur > (best ? best.h : 0)) best = { y: cur, h: top - cur };
+      cur = Math.max(cur, b2);
+    }
+    if (best && best.h >= (o.minH || 30)) cand.push({ x, ...best });
+  }
+  if (!cand.length) return null;
+  const maxH = Math.max(...cand.map(c => c.h));
+  const thr = Math.min(o.need || Infinity, 0.6 * maxH);
+  return cand.find(c => c.h >= thr - 0.01) || cand[0];
+}
+/**
+ * A part of a ведомость on a sheet: a table item (`t: 'spec'`, src.vid, src.part). The width is the natural width of the columns (not wider than the
+ * frame), the height the free height of the place (less when the rest of the table is shorter). Without o.x / o.y the place is found by vedFreeSlot,
+ * never over another object; returns null when there is no place. o: { part, minX, x, y, w, h }. The caller does pushUndo / changed.
+ */
+export function addVedItem(sh, vid, o = {}) {
+  const v = vedById(vid);
+  const [x0, , x1] = shInner(sh);
+  const w = Math.round(o.w || Math.min(x1 - x0 - 4, vedNatWidth(v)));
+  const minH = vedMinH(v, w);
+  let x = o.x,
+    y = o.y,
+    h = o.h;
+  if (x == null || y == null) {
+    const f = vedFreeSlot(sh, w, { minH, need: vedTotalH(v, w), minX: o.minX });
+    if (!f) return null;
+    x = f.x;
+    h = f.h;
+    y = f.y;
+  }
+  const it = {
+    id: newItemId(),
+    t: 'spec',
+    x: Math.floor(x),
+    y: Math.floor(y),
+    w,
+    h: Math.floor(h),
+    src: { vid, part: o.part || 0 },
+    title: v ? v.name : 'Ведомость',
+    showTitle: false
+  };
+  sh.items.push(it);
+  if (o.h == null) {
+    // the last part is not taller than its lines; the table is at the top of the place
+    const sizes = vedSizesOf(vid);
+    sizes[it.src.part] = [it.w, it.h];
+    const Ly = vedPartLayout(v, sizes, it.src.part);
+    if (Ly.rest === 0) {
+      const last = Ly.lines[Ly.lines.length - 1];
+      const nh = Math.max(Math.ceil(minH), Math.ceil((last ? last.y + last.h : Ly.titleH + Ly.headH) + 1));
+      if (nh < it.h) {
+        it.y += it.h - nh;
+        it.h = nh;
+      }
+    }
+  }
+  return it;
+}
+/**
+ * Adds the parts of a ведомость that its lines need: the next column goes to the right of the previous one in the free place of the same sheet
+ * (the columns fill the sheet from the left), then the next sheet (a new one when there is none). Never over another object.
+ * Returns the number of parts added. The caller does pushUndo / changed.
+ */
+export function vedSheetSync(vid) {
+  const v = vedById(vid);
+  if (!v) return 0;
+  let added = 0;
+  const P_ = proj();
+  const cur = P_.cur;
+  for (let g = 0; g < 80; g++) {
+    const items = vedItems(vid);
+    if (!items.length) break;
+    const last = items[items.length - 1];
+    if (vedPartLayout(v, vedSizesOf(vid), last.part).rest <= 0) break;
+    const w = items[0].it.w;
+    if (addVedItem(last.sh, vid, { part: last.part + 1, w, minX: last.it.x + last.it.w + 0.5 })) {
+      added++;
+      continue;
+    }
+    // the next sheet: a column from the left (a sheet of the previous part's format)
+    const i = P_.sheets.indexOf(last.sh);
+    let sh = P_.sheets[i + 1];
+    if (sh && vedItems(vid).some(o => o.sh === sh)) sh = null;
+    if (!sh || !vedFreeSlot(sh, w, { minH: vedMinH(v, w) }))
+      sh = addSheet(`${v.name} (продолжение)`, { fmt: last.sh.fmt, orient: last.sh.orient });
+    if (!addVedItem(sh, vid, { part: last.part + 1, w })) break;
+    added++;
+  }
+  P_.cur = cur;
+  return added;
+}
+/** True when the table of a ведомость has a free place on the sheet (a full-height column of its width, 10 rows at least). */
+function vedFits(sh, vid) {
+  const v = vedById(vid);
+  if (!v || !sh) return false;
+  const [x0, , x1] = shInner(sh);
+  const w = Math.round(Math.min(x1 - x0 - 4, vedNatWidth(v)));
+  return !!vedFreeSlot(sh, w, { minH: vedMinH(v, w) });
+}
+/** True when the current sheet has a free place for the table of a ведомость. */
+export function vedFitsCur(vid) {
+  return vedFits(shCur(), vid);
+}
+/**
+ * «На лист» of a ведомость: mode 'cur' — the current sheet in the free place, 'new' — a new sheet, none — the current sheet when it has a place
+ * for the table, else a new one. All the parts it needs are added (columns from the left, then the next sheets); a ведомость that is already on a sheet
+ * is not placed twice (the missing parts are added). One undo step; goes to the sheet. Returns the item.
+ */
+export function vedToSheet(vid, mode) {
+  const v = vedById(vid);
+  if (!v) return null;
+  pushUndo();
+  const placed = vedItems(vid);
+  let sh = placed.length ? placed[0].sh : null;
+  let it = placed.length ? placed[0].it : null;
+  if (!it) {
+    const cs = shCur();
+    const useCur = mode === 'new' ? false : cs && vedFits(cs, vid);
+    sh = useCur ? cs : addSheet(v.name, cs ? { fmt: cs.fmt, orient: cs.orient } : undefined);
+    it = addVedItem(sh, vid, { part: 0 });
+    if (!it) {
+      sh = addSheet(v.name);
+      it = addVedItem(sh, vid, { part: 0 });
+    }
+  }
+  const n = vedSheetSync(vid);
+  changed();
+  setWS('proj');
+  goSheet(sh.id);
+  SHT.sel = it.id;
+  renderPanel();
+  dirty();
+  log(
+    `Ведомость «${v.name}» ${placed.length ? 'уже на листе' : 'на листе'} «${sh.name}»${n ? `; частей добавлено: ${n}` : ''}`
+  );
   return it;
 }
 /** Furniture / kitchen drawing set: one sheet per page (the pages carry their own frame). */
@@ -1328,7 +1521,7 @@ defineTools({
 
 /* ---------- export ---------- */
 /** Renders a sheet to a canvas, px per mm. */
-export function sheetCanvas(sh, pxmm = 8) {
+export function sheetCanvas(sh, pxmm = 8, opt = {}) {
   const [Wm, Hm] = shSize(sh);
   const k = 4;
   const dpr = pxmm / k;
@@ -1349,7 +1542,7 @@ export function sheetCanvas(sh, pxmm = 8) {
   try {
     c2.setTransform(dpr, 0, 0, dpr, 0, 0);
     Object.assign(view, { x: Wm / 2, y: Hm / 2, k });
-    drawSheet(sh, { direct: true });
+    drawSheet(sh, { direct: true, noVed: !!opt.noVed });
     docView.vp = 'P' + sh.id;
     drawModel({ plain: true, noLv: true });
   } finally {
@@ -1372,16 +1565,62 @@ function sheetPNG(sh) {
   const c = sheetCanvas(sh, 8);
   c.toBlob(b => b && fdBlobSave(sheetFileName(sh, 'png'), b), 'image/png');
 }
-function setHTML(pxmm = 8) {
+/**
+ * HTML of the ведомости of a sheet as text over the picture of the sheet (the print document: the text is real text, not a picture). Positions are paper mm
+ * from the top-left corner of the page; the font is the project text style.
+ */
+export function vedSheetHtml(sh) {
+  const [, H] = shSize(sh);
+  const ts = textStyle();
+  let out = '';
+  for (const it of sh.items) {
+    if (it.t !== 'spec' || !it.src || !it.src.vid) continue;
+    const v = vedById(it.src.vid);
+    if (!v) continue;
+    const part = it.src.part || 0;
+    const sizes = vedSizesOf(v.id);
+    sizes[part] = [it.w, it.h];
+    const Ly = vedPartLayout(v, sizes, part);
+    const own = (v.style || {}).ts === 'own';
+    const ff = own ? '"Arial Narrow",Arial,sans-serif' : ts.font;
+    const bd = Ly.grid ? '0.18mm solid #111' : 'none';
+    const vedTd = (c, tx, b, cls) =>
+      `<td class="${esc(cls || '')}" style="width:${c.w.toFixed(2)}mm;text-align:${c.al === 'r' ? 'right' : c.al === 'c' ? 'center' : 'left'};${b ? 'font-weight:bold;' : ''}${Ly.grid ? '' : 'border:none;'}">${tx.map(x => esc(x)).join('<br>')}</td>`;
+    let t = `<div class="vedt" style="position:absolute;left:${Number(it.x)}mm;top:${H - it.y - it.h}mm;width:${Number(it.w)}mm;height:${Number(it.h)}mm;overflow:hidden;font:${esc(own ? '' : ts.wt + ' ')}${own || !ts.ital ? '' : 'italic '}${Number(Ly.fs)}mm/${Number(Ly.rh)}mm ${esc(ff)};color:#111">`;
+    if (Ly.titleH)
+      t += `<div style="height:${Number(Ly.titleH)}mm;font-weight:bold;font-size:${Number(Math.max(3, Ly.fs * 1.4))}mm;line-height:${Number(Ly.titleH - 1)}mm;white-space:nowrap;overflow:hidden">${esc(Ly.title)}</div>`;
+    t += `<table style="border-collapse:collapse;table-layout:fixed;width:${Number(it.w)}mm;border:0.5mm solid #111;font:inherit"><colgroup>${Ly.cols.map(c => `<col style="width:${c.w.toFixed(2)}mm">`).join('')}</colgroup>`;
+    if (Ly.headH)
+      t += `<thead><tr style="height:${Number(Ly.headH)}mm">${Ly.cols.map(c => vedTd({ ...c, al: 'c' }, c.hl, true, 'h')).join('')}</tr></thead>`;
+    t += '<tbody>';
+    for (const ln of Ly.lines) {
+      if (ln.t === 'g')
+        t += `<tr style="height:${Number(ln.h)}mm"><td colspan="${Ly.cols.length}" style="font-weight:bold;text-align:left">${esc(ln.text)}</td></tr>`;
+      else
+        t += `<tr style="height:${Number(ln.h)}mm">${ln.cells.map((tx, i) => vedTd(Ly.cols[i], ln.wr ? ln.wr[i] : [tx], ln.t !== 'r')).join('')}</tr>`;
+    }
+    t += `</tbody></table></div>`;
+    out += t;
+  }
+  return out;
+}
+/** HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it. */
+export function setHTML(pxmm = 8) {
   const pages = proj().sheets.map(sh => {
     const [w, h] = shSize(sh);
-    return { w, h, src: sheetCanvas(sh, pxmm).toDataURL('image/png'), n: sh.name };
+    return {
+      w,
+      h,
+      src: sheetCanvas(sh, pxmm, { noVed: true }).toDataURL('image/png'),
+      n: sh.name,
+      sh
+    };
   });
   const named = [...new Set(pages.map(p => `${p.w}x${p.h}`))];
   const css = named
     .map(n => `@page p${n.replace('x', '_')}{size:${n.split('x')[0]}mm ${n.split('x')[1]}mm;margin:0}`)
     .join('');
-  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(proj().tpl.fields.object || 'Проект')} — листы</title><style>${css}body{margin:0;background:#888}img{display:block;margin:0 auto 8mm;background:#fff;page-break-after:always}@media print{body{background:#fff}img{margin:0}}${named.map(n => `.p${n.replace('x', '_')}{page:p${n.replace('x', '_')};width:${n.split('x')[0]}mm;height:${n.split('x')[1]}mm}`).join('')}</style></head><body>${pages.map(p => `<img class="p${esc(p.w)}_${esc(p.h)}" src="${esc(p.src)}" alt="${esc(p.n)}">`).join('\n')}</body></html>`;
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(proj().tpl.fields.object || 'Проект')} — листы</title><style>${css}body{margin:0;background:#888}.pg{position:relative;margin:0 auto 8mm;background:#fff;page-break-after:always;overflow:hidden}.pg img{display:block;width:100%;height:100%}.vedt td{border:0.18mm solid #111;padding:0 0.8mm;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:clip;box-sizing:border-box}.vedt td.h{border-bottom:0.5mm solid #111}@media print{body{background:#fff}.pg{margin:0}}${named.map(n => `.p${n.replace('x', '_')}{page:p${n.replace('x', '_')};width:${n.split('x')[0]}mm;height:${n.split('x')[1]}mm}`).join('')}</style></head><body>${pages.map(p => `<div class="pg p${esc(p.w)}_${esc(p.h)}" data-sheet="${esc(p.n)}"><img src="${esc(p.src)}" alt="${esc(p.n)}">${vedSheetHtml(p.sh)}</div>`).join('\n')}</body></html>`;
 }
 function sheetsPrint() {
   if (!proj().sheets.length) return log('Нет листов', true);
@@ -1543,7 +1782,12 @@ function itemPanel(sh, it) {
       );
     }
   }
-  if (it.t === 'spec') {
+  if (it.t === 'spec' && it.src && it.src.vid) {
+    const v = vedById(it.src.vid);
+    const all = vedItems(it.src.vid);
+    h += `<p class="hint">Ведомость «${esc(v ? v.name : 'удалена')}», часть ${Number(it.src.part || 0) + 1} из ${all.length}. Содержимое считается из модели и обновляется само; состав столбцов, отбор и группировка — в окне «Ведомости».</p>`;
+    h += `<div class="btnrow"><button class="btn pri" data-ia="vedOpen">Настроить…</button><button class="btn" data-ia="vedSync" title="Добавить части, если строки не помещаются">Дополнить части</button></div>`;
+  } else if (it.t === 'spec') {
     let secs = [];
     try {
       secs = (specSections() || []).map(s => [s, s]);
@@ -1555,7 +1799,7 @@ function itemPanel(sh, it) {
   return h;
 }
 function specSections() {
-  return (renderSpec() || []).map(([s]) => s);
+  return [...new Set(specRowsPriced({ thumbs: false }).map(r => r.sec))];
 }
 function sheetPanel() {
   const P_ = proj(),
@@ -1615,7 +1859,7 @@ function sheetPanel() {
   h += `<div class="shadd">${selS('id="shCam" aria-label="Вид"', camSources(), 'v:iso')}<button class="btn" data-sa="vpCam">+ Вид / разрез</button></div>`;
   h += `<div class="shadd"><button class="btn" data-sa="vpSel" ${SHT.modelSel && SHT.modelSel.length ? '' : 'disabled title="Выделите объекты в модели до перехода в «Проект»"'}>+ 3D выделенных объектов${SHT.modelSel && SHT.modelSel.length ? ' (' + SHT.modelSel.length + ')' : ''}</button></div>`;
   h += `<div class="shadd">${selS('id="shDr" aria-label="Чертёж"', drawingSources(), 'scheme')}<button class="btn" data-sa="img">+ Чертёж</button><button class="btn" data-sa="furnSet" title="Каждый лист комплекта мебели — отдельный лист проекта">Комплект на листы</button></div>`;
-  h += `<div class="shadd"><button class="btn" data-sa="spec">+ Спецификация</button><button class="btn" data-sa="tool:shvp">План рамкой</button><button class="btn" data-sa="tool:sh3d">3D рамкой</button></div>`;
+  h += `<div class="shadd"><button class="btn" data-sa="spec">+ Спецификация</button><button class="btn pri" data-sa="ved" title="Окно «Ведомости»: настраиваемые таблицы проекта (помещения, проёмы, кабельный журнал, трубы …) и размещение на листе">+ Ведомость…</button><button class="btn" data-sa="tool:shvp">План рамкой</button><button class="btn" data-sa="tool:sh3d">3D рамкой</button></div>`;
   const it = itemById(sh, SHT.sel);
   if (it) h += itemPanel(sh, it);
   else
@@ -1678,6 +1922,7 @@ function bindPanel(el) {
         if (a === 'print') return sheetsPrint();
         if (a === 'png') return sh && sheetPNG(sh);
         if (a === 'html') return sheetsHTML();
+        if (a === 'ved') return openVed({});
         if (a === 'albumEd') return openAlbumEditor();
         if (a === 'albumOut') return openAlbumExport(sheetCanvas);
         if (a === 'exitms') return exitMS();
@@ -1871,7 +2116,12 @@ function bindPanel(el) {
         const a = b.dataset.ia;
         if (a === 'dim3') return startCmd('dim3', mkDim3());
         if (a === 'fit' && it.vlock) return winFit(it);
+        if (a === 'vedOpen') return openVed({ select: it.src.vid });
         pushUndo();
+        if (a === 'vedSync') {
+          const n = vedSheetSync(it.src.vid);
+          log(n ? `Частей добавлено: ${n}` : 'Все строки помещаются');
+        }
         if (a === 'mldim') {
           const f = vpDirOf(it);
           const fl = Math.hypot(...f) || 1;

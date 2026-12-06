@@ -30,7 +30,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/heating/index.js` (9 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (12 из 21) используются только внутри блока.
+Точка входа блока — `src/blocks/heating/index.js` (9 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (13 из 22) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -46,16 +46,17 @@
 
 ## Зависимости
 
-Слой: 3b. Объявлено в `depends`: kernel, geometry, model, uikit, commands, view2d, view3d, routing, building, catalog. Колонка «Импортов» — модулей блока / имён.
+Слой: 3b. Объявлено в `depends`: kernel, geometry, model, uikit, commands, view2d, view3d, routing, building, catalog, spec. Колонка «Импортов» — модулей блока / имён.
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 1 / 13 | ок |
+| geometry | 0 | 2 / 14 | ок |
 | kernel | 0 | 1 / 2 | ок |
 | model | 1 | 1 / 14 | ок |
 | catalog | 2 | 2 / 8 | ок |
 | commands | 2 | 1 / 2 | ок |
 | routing | 2 | 1 / 4 | ок |
+| spec | 2 | 1 / 1 | ок |
 | uikit | 2 | 1 / 5 | ок |
 | view2d | 2 | 1 / 4 | ок |
 | view3d | 2 | 1 / 1 | ок |
@@ -88,8 +89,9 @@
 | `src/blocks/heating/conv-model.js` | 112 | The in-floor convector from the models of the library (Aquilo FMK, `heating/conv`, tools/gen-aquilo-fmk.js): the model of the nearest size is stretched to the… |
 | `src/blocks/heating/heating.js` | 1525 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
 | `src/blocks/heating/rad-hookup.js` | 286 | Hook-up fittings of a radiator from the models of TECE (section «heating», type «radconn» of the model library): the schemes of the connection (side valves, bo… |
+| `src/blocks/heating/ved-heating.js` | 63 | Sources of ведомостей «Отопление»: радиаторы и конвекторы (тип, размер, мощность, помещение) и тёплый пол (registry blocks/spec/ved-model) |
 
-Итого: 3 модулей, 1923 строк.
+Итого: 4 модулей, 1986 строк.
 <!-- auto:end -->
 
 ## Инварианты

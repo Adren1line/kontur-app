@@ -113,6 +113,12 @@ Specification section «Сеть и Wi-Fi»: the position of the table; the rows
 |---|---|---|---|
 | `specSection('network')` | 8 | — | порядок 172, «Сеть и Wi-Fi» |
 
+### src/blocks/network/ved-network.js (62 строк)
+
+Source of ведомостей «Слаботочка и сеть»: сетевое оборудование (type net), розетки данных и ТВ, сетевые кабели (type netline)
+
+Объявлений верхнего уровня нет.
+
 ### src/blocks/network/wifi-calc.js (546 строк)
 
 Wi-Fi coverage calculation (type 'wcalc', a zone over a room or the whole floor, like the lighting calculation): a grid of ~250 mm, for every cell the best sig…

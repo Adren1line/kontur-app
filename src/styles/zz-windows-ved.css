@@ -1,0 +1,295 @@
+/* ===== Window «Ведомости» (#vedWin, blocks/views/ved-ui.js) on the common frame (uikit/window.js): the tree of the categories | the preview | the settings.
+   Colours — only theme variables. Phone: the tree is a drawer opened by the button «Категории». Loaded after zz-window.css. ===== */
+html .modal.win > .vedwin.win-dlg {
+  height: min(860px, 100%);
+}
+.vedwin .win-cols > .win-left {
+  width: 270px;
+  padding: 0;
+}
+.vedwin .win-cols > .win-right {
+  width: 370px;
+  padding: 0;
+}
+.vedwin .win-cols > .win-main {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.vt-q {
+  padding: 10px 10px 6px;
+  position: sticky;
+  top: 0;
+  background: var(--win-bg);
+  z-index: 1;
+}
+.vt-q input {
+  width: 100%;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 9px;
+}
+.vt-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 6px 10px;
+}
+.vt-cat {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 10px 6px 4px;
+  font-weight: 600;
+}
+.vt-cat .cnt {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.vt-it,
+.vt-src {
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  padding: 5px 8px;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.vt-it {
+  font-weight: 600;
+}
+.vt-src {
+  color: var(--muted);
+}
+.vt-src i {
+  font-size: 10px;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+.vt-it:hover,
+.vt-src:hover {
+  background: var(--panel2);
+}
+.vt-it.on,
+.vt-src.on {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: inherit;
+}
+.vm-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 4px;
+  flex: none;
+  flex-wrap: wrap;
+}
+.vm-name {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-weight: 600;
+}
+input.vm-name {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+}
+.vm-treebtn {
+  display: none;
+}
+.vm-hint {
+  margin: 0;
+  padding: 0 14px 6px;
+}
+.vm-empty {
+  padding: 20px 14px;
+}
+.vm-prev {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 14px 14px;
+}
+table.vedtab {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.vedtab th {
+  position: sticky;
+  top: 0;
+  background: var(--win-bg);
+  text-align: left;
+  font-size: 11.5px;
+  border-bottom: 1px solid var(--line);
+  padding: 5px 6px;
+  white-space: nowrap;
+}
+table.vedtab th.n,
+table.vedtab td.n {
+  text-align: right;
+}
+table.vedtab td {
+  padding: 3px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  font-size: 12.5px;
+}
+table.vedtab tr.g td {
+  font-weight: 700;
+  background: var(--panel2);
+}
+table.vedtab tr.s td,
+table.vedtab tr.T td {
+  font-weight: 700;
+}
+table.vedtab tr.T td {
+  border-top: 2px solid var(--line);
+}
+.vs-tabs {
+  position: sticky;
+  top: 0;
+  background: var(--win-bg);
+  flex-wrap: wrap;
+  z-index: 1;
+}
+.vs-body {
+  padding: 10px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vs-body label {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+}
+.vs-body label.fx {
+  display: flex;
+  gap: 8px;
+}
+html .vs-body label.vc-off,
+html .vs-body label.fx {
+  display: flex !important;
+  grid-template-columns: none !important;
+  gap: 8px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.vs-body label.vc-off {
+  color: var(--muted);
+}
+.vcols {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vcols li {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vcols li .vr1,
+.vcols li .vr2 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.vcols li .vr2 {
+  padding-left: 19px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.vcols li .vh {
+  cursor: grab;
+  color: var(--muted);
+  width: 14px;
+}
+.vcols li .vr1 input[type='text'] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.vcols li input[type='number'] {
+  width: 54px;
+}
+.vcols li select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.vcols li input,
+.vcols li select {
+  font-size: 12px;
+  padding: 2px 4px;
+}
+.vcols li .btn {
+  padding: 0;
+  min-width: 26px;
+  height: 24px;
+}
+.vcols-off {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+@media (max-width: 760px) {
+  .vedwin .win-cols {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .vedwin .win-cols > .win-main {
+    overflow: visible;
+    min-height: 50vh;
+  }
+  .vedwin .win-cols > .win-right {
+    width: auto;
+    max-height: none;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .vedwin .win-cols > .win-left {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(86%, 320px);
+    max-height: none;
+    z-index: var(--z-win2, 70);
+    background: var(--win-bg);
+    border-right: 1px solid var(--line);
+    transform: translateX(-104%);
+    transition: transform 0.18s;
+    visibility: hidden;
+  }
+  #vedWin.vt-open .win-cols > .win-left {
+    transform: none;
+    visibility: visible;
+    box-shadow: var(--win-shadow);
+  }
+  .vm-treebtn {
+    display: inline-flex;
+  }
+  .vm-prev {
+    overflow: auto;
+    max-height: 60vh;
+  }
+}
+.vt-pick{position:fixed;left:50%;top:28%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:6px;padding:12px;background:var(--win-bg);border:1px solid var(--line);border-radius:8px;box-shadow:var(--win-shadow);width:min(360px,calc(100vw - 32px))}
+.vt-pick button{text-align:left}

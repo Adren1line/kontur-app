@@ -758,6 +758,18 @@ TECE press fittings on water pipes made of PE-Xc (PEX) / metal-plastic (16, 20, 
 | `gofThreadIssues` | 1673 | — | Remarks of the checks about the ends of a corrugated pipe at fixture ports whose thread is not the thread of the union nut (an adapter is n… |
 | `gofTurns` | 1689 | — | The elbows at the turns of a corrugated pipe: 90° elbows of the collector set (threaded, with nuts), by the property «Повороты»: «уголок» —… |
 
+### src/blocks/plumbing/pipe-flow.js (177 строк)
+
+Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `isSrc` | 18 | — | True for a fixture port that gives the medium to the system (a riser, a boiler, a water inlet) |
+| `ownerName` | 25 | — | Display name of the owner of a port (fixture kind name or catalogue element name) |
+| `pipeFlowPath` | 38 | — | Flow path of the pipe e: the connected network of the same system oriented from the source to the consumers (FlowPath, see routing/flow-pat… |
+| `pfx` | 157 | — | Decimal with a comma, as the program writes numbers |
+| `pipeFlowInfo` | 162 | — | Data of a pipe piece for the card in AR: Ø, material, and — for water — the design flow and velocity of the piece from the hydraulics of th… |
+
 ### src/blocks/plumbing/pipe-inwall.js (458 строк)
 
 Water pipes that rise from the floor to a connection point on a wall (a wall outlet, a washing machine tap, a fixture port at the wall) go INSIDE the wall by d…
@@ -1125,6 +1137,14 @@ TECEprofil installation modules for wall-hung washbasins / vanity units and for 
 | `teceModuleAt` | 200 | э | The TECE module behind a point load on a wall (or null): same wall, same face, inside the frame (building 1) |
 | `migrate.step(order 56)` | 224 | — | The parametric TECEprofil module (kind «tecemod») is not in the catalog any more (the program drew it itself, there is no file of the maker… |
 
+### src/blocks/plumbing/ved-plumbing.js (85 строк)
+
+Sources of ведомостей of the plumbing block: pipes by system and diameter (water, sewer, heating — the pipe is one type, `pkind` tells the kind) and the sanita…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `pipeSrc` | 21 | — | Registers a pipe-length source of one system kind |
+
 ### src/blocks/plumbing/viega-traps.js (439 строк)
 
 Viega traps for washing machines and dishwashers
@@ -1171,15 +1191,3 @@ Water supply generator: radial lines from the outlets of a water manifold to the
 | `waterGenerate` | 369 | э | (samples 1, shell 1) |
 | `waterGenCmd` | 469 | — |  |
 | `defineTools: watergen` | 482 | — | Развести водоснабжение: линии ХВС и ГВС от коллектора к каждому прибору в полу, в обход стен, приборов и мебели, рядом идущие — в общих кор… |
-
-### src/blocks/plumbing/pipe-flow.js (177 строк)
-
-Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `isSrc` | 18 | — | True for a fixture port that gives the medium to the system (a riser, a boiler, a water inlet) |
-| `ownerName` | 25 | — | Display name of the owner of a port (fixture kind name or catalogue element name) |
-| `pipeFlowPath` | 38 | — | Flow path of the pipe e: the connected network of the same system oriented from the source to the consumers (FlowPath, see routing/flow-pat… |
-| `pfx` | 157 | — | Decimal with a comma, as the program writes numbers |
-| `pipeFlowInfo` | 162 | — | Data of a pipe piece for the card in AR: Ø, material, and — for water — the design flow and velocity of the piece from the hydraulics of th… |

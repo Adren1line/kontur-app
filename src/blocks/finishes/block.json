@@ -17,6 +17,7 @@
   "files": [
     "src/blocks/finishes/ceiling-edges.js",
     "src/blocks/finishes/checks-finishes.js",
+    "src/blocks/finishes/curtains.js",
     "src/blocks/finishes/evroplast-db.js",
     "src/blocks/finishes/evroplast.js",
     "src/blocks/finishes/finish-path.js",
@@ -24,14 +25,14 @@
     "src/blocks/finishes/floor-cover.js",
     "src/blocks/finishes/layout-cut.js",
     "src/blocks/finishes/layout-view.js",
+    "src/blocks/finishes/mirrors.js",
+    "src/blocks/finishes/molding-editor.js",
+    "src/blocks/finishes/moldings.js",
     "src/blocks/finishes/profiles-api.js",
     "src/blocks/finishes/spec-finishes.js",
     "src/blocks/finishes/tiles.js",
     "src/blocks/finishes/trims.js",
-    "src/blocks/finishes/curtains.js",
-    "src/blocks/finishes/mirrors.js",
-    "src/blocks/finishes/molding-editor.js",
-    "src/blocks/finishes/moldings.js"
+    "src/blocks/finishes/ved-finishes.js"
   ],
   "owns": {
     "types": [

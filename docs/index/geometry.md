@@ -60,7 +60,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `circCirc` | 80 | э | (model 1) |
 | `arc3` | 89 | э | (drafting 1, io 1) |
 | `onArc` | 111 | э | (view2d 2, model 1) |
-| `polyArea` | 112 | э | (building 7, drafting 5, electrical 2, furniture 2, hvac 2, agent 1, commands 1, finishes 1, heating 1, io 1, network 1) |
+| `polyArea` | 112 | э | (building 8, drafting 5, electrical 2, finishes 2, furniture 2, heating 2, hvac 2, agent 1, commands 1, io 1, network 1) |
 | `polyCentroid` | 121 | э | (building 7, electrical 2, network 2, shell 2, commands 1, drafting 1, finishes 1, furniture 1, heating 1, hvac 1, model 1, plumbing 1, view2d 1) |
 | `inPoly` | 143 | э | (building 16, plumbing 8, electrical 7, furniture 6, hvac 6, drafting 4, finishes 3, commands 1, heating 1, model 1, network 1) |
 | `convexHull` | 152 | э | (building 1, catalog 1, plumbing 1) |

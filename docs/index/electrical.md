@@ -526,6 +526,18 @@ Track lighting: track geometry, stock cutting, connectors, drivers, track module
 | `defineTools: track` | 1041 | — | Трековое освещение |
 | `defineTools: tmod` | 1047 | — | Модуль трека |
 
+### src/blocks/electrical/ved-electrical.js (137 строк)
+
+Sources of ведомостей of the electrical block: ведомость групп щита, кабельный журнал, розетки и выключатели, светильники, щитовое оборудование и коробки (regi…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `grpName` | 12 | — | Name of a group by its number |
+| `devName` | 17 | — | Name of a device kind of an element |
+| `devRoom` | 84 | — | The room of a device |
+| `devRows` | 93 | — | One row per device of the listed functions (f of DEVK) |
+| `dsrc` | 115 | — | Registers a source of the device list of the given kinds |
+
 ### src/blocks/electrical/wire-colors.js (212 строк)
 
 Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same…
@@ -544,6 +556,18 @@ Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) 
 | `wcPk` | 113 | — |  |
 | `wireLoad` | 117 | в | Power fed through a wire, W (cached per document version) |
 | `buildLoads` | 129 | — |  |
+
+### src/blocks/electrical/wire-flow.js (162 строк)
+
+Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `wireRoute3` | 29 | в | Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height |
+| `wireAxes3` | 38 | — | The axes a cable route is drawn along (pieces of 3D polylines): the engineering route with the ends stopped at the boxes, or — with the eng… |
+| `wireFlowPath` | 53 | — | Flow path of the wire w: all the cable routes of its group, oriented from the panel to the devices (FlowPath, see routing/flow-path), or nu… |
+| `wfx` | 134 | — | Decimal with a comma, as the program writes numbers |
+| `wireFlowInfo` | 139 | — | Data of a cable piece for the card in AR: the cable mark and cross-section, the voltage (230 V mains lines), the load of the group (the pow… |
 
 ### src/blocks/electrical/wire-parts.js (330 строк)
 
@@ -603,15 +627,3 @@ Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wa
 | `migrateKeys` | 559 | — |  |
 | `switchIssues` | 591 | в |  |
 | `migrate.step(order 41)` | 627 | — |  |
-
-### src/blocks/electrical/wire-flow.js (162 строк)
-
-Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `wireRoute3` | 29 | в | Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height |
-| `wireAxes3` | 38 | — | The axes a cable route is drawn along (pieces of 3D polylines): the engineering route with the ends stopped at the boxes, or — with the eng… |
-| `wireFlowPath` | 53 | — | Flow path of the wire w: all the cable routes of its group, oriented from the panel to the devices (FlowPath, see routing/flow-path), or nu… |
-| `wfx` | 134 | — | Decimal with a comma, as the program writes numbers |
-| `wireFlowInfo` | 139 | — | Data of a cable piece for the card in AR: the cable mark and cross-section, the voltage (230 V mains lines), the load of the group (the pow… |

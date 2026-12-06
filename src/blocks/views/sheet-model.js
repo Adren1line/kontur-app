@@ -262,3 +262,20 @@ export const VP_PRESET_N = {
   heat: 'Отопление и тёплый пол',
   vent: 'Вентиляция и кондиционеры'
 };
+
+/* ---------- ведомости on sheets (blocks/spec/ved-model) ---------- */
+/** Items of a ведомость (the tables of the sheets with `src.vid`) on all sheets: [{ sh, it, part }] in the order of the parts. */
+export function vedItems(vid) {
+  const out = [];
+  for (const sh of proj().sheets)
+    for (const it of sh.items)
+      if (it.t === 'spec' && it.src && it.src.vid === vid) out.push({ sh, it, part: it.src.part || 0 });
+  return out.sort((a, b) => a.part - b.part);
+}
+/** [w, h] of the items of the parts of a ведомость, by the number of the part (a missing part repeats the size of the previous one). */
+export function vedSizesOf(vid) {
+  const out = [];
+  for (const { it, part } of vedItems(vid)) out[part] = [it.w, it.h];
+  for (let i = 0; i < out.length; i++) if (!out[i]) out[i] = out[i - 1] || [150, 100];
+  return out;
+}

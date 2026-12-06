@@ -41,6 +41,7 @@
     "src/blocks/plumbing/pipe-bend.js",
     "src/blocks/plumbing/pipe-bundles.js",
     "src/blocks/plumbing/pipe-fit.js",
+    "src/blocks/plumbing/pipe-flow.js",
     "src/blocks/plumbing/pipe-inwall.js",
     "src/blocks/plumbing/pipe-network.js",
     "src/blocks/plumbing/pipes.js",
@@ -52,10 +53,10 @@
     "src/blocks/plumbing/sewer-gen.js",
     "src/blocks/plumbing/spec-plumbing.js",
     "src/blocks/plumbing/tece-modules.js",
+    "src/blocks/plumbing/ved-plumbing.js",
     "src/blocks/plumbing/viega-traps.js",
     "src/blocks/plumbing/wall-valve.js",
-    "src/blocks/plumbing/water-gen.js",
-    "src/blocks/plumbing/pipe-flow.js"
+    "src/blocks/plumbing/water-gen.js"
   ],
   "owns": {
     "types": [

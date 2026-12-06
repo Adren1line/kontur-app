@@ -295,7 +295,7 @@ Generated schemes for sheets: the single-line diagram of the apartment panel (in
 | `rcd` | 29 | — |  |
 | `elecSchemeSvg` | 33 | э | Single-line diagram of the panel as SVG (mm) (electrical 1) |
 
-### src/blocks/views/sheet-model.js (264 строк)
+### src/blocks/views/sheet-model.js (281 строк)
 
 Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b…
 
@@ -310,9 +310,9 @@ Project sheets (раздел «Проект»): the template (format, orientatio
 | `proj` | 71 | э | (samples 3, io 2, shell 1) |
 | `shById` | 81 | — |  |
 | `shCur` | 82 | э | (shell 1) |
-| `shSize` | 84 | э | Sheet size, mm [w, h] (landscape: the long side horizontal) (io 1) |
+| `shSize` | 84 | э | Sheet size, mm [w, h] (landscape: the long side horizontal) (io 1, shell 1) |
 | `shIndex` | 90 | в |  |
-| `addSheet` | 91 | э | (samples 3, hvac 1) |
+| `addSheet` | 91 | э | (samples 3, hvac 1, shell 1) |
 | `itemById` | 98 | в |  |
 | `newItemId` | 101 | в |  |
 | `shInner` | 106 | э | The drawable area inside the frame: [x0, y0, x1, y1] (ГОСТ: 20 mm on the left, 5 elsewhere) (hvac 1) |
@@ -334,131 +334,143 @@ Project sheets (раздел «Проект»): the template (format, orientatio
 | `applyVpLayers` | 212 | в | Applies the layer states of a viewport (by discipline groups); returns a restore function |
 | `VP_PRESET` | 244 | э | (drafting 1) |
 | `VP_PRESET_N` | 254 | э | (drafting 1) |
+| `vedItems` | 268 | э | Items of a ведомость (the tables of the sheets with `src.vid`) on all sheets: [{ sh, it, part }] in the order of the parts (shell 1) |
+| `vedSizesOf` | 276 | э | [w, h] of the items of the parts of a ведомость, by the number of the part (a missing part repeats the size of the previous one) (shell 1) |
 
-### src/blocks/views/sheet-render.js (1110 строк)
+### src/blocks/views/sheet-render.js (1179 строк)
 
 Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SHT` | 48 | э | Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window entered by a double click:… (shell 2, io 1) |
-| `sp` | 60 | — |  |
-| `px` | 61 | — |  |
-| `L` | 62 | — |  |
-| `R` | 71 | — |  |
-| `T` | 77 | — |  |
-| `drawFrame` | 102 | — |  |
-| `albumPic` | 148 | — | The loaded image of a picture of the design, or null while it loads (the sheet is redrawn when it arrives) |
-| `albumPicWait` | 161 | в | Resolves when the logo of the album design is loaded (or after 3 s): the export draws the sheets only after it |
-| `drawAlbumFrame` | 172 | — | Draws the frame of the «Альбом» template: the top band (album type and object, studio or logo), the row of the stamp labels, the bottom ban… |
-| `drawCustomStamp` | 222 | — | User-made title block (blocks/views/stamp-editor) |
-| `gost3` | 235 | — |  |
-| `gost3short` | 286 | — |  |
-| `studio` | 307 | — |  |
-| `scalesOf` | 321 | — |  |
-| `vpTitle` | 327 | в |  |
-| `drawTitle` | 334 | — |  |
-| `polyPath` | 349 | — | Path of a closed contour of paper points (mm) in the current context |
-| `screenRect` | 358 | — |  |
-| `layKey` | 363 | — |  |
-| `drawPlanVp` | 373 | — | Draws a plan viewport directly into the current context (clip to its rectangle) |
-| `zoomBusy` | 423 | — | While the paper is being zoomed the cached images are only scaled; they are redrawn after a pause |
-| `planRaster` | 426 | — | Plan viewport cached as an image (null — too big at this zoom: draw directly) |
-| `camFill` | 475 | в | Fill of the section caps of a camera viewport ('black' \| 'mat'): its own setting, else the rule of the source view kind |
-| `camClip` | 484 | в | camera viewports |
-| `camGeo` | 530 | э | (shell 1) |
-| `fitGeo` | 551 | — | What to fit the camera to: the box of a view3 region (not the whole model), else the geometry |
-| `fitExtents` | 574 | — | What an orthographic view cut by planes (a section) really shows: { tgt, ex, ey } of the cut geometry, to fit the camera to it and not to t… |
-| `camFor` | 582 | в | The camera of a camera viewport (fitted to the geometry G first when it is not yet or «fit» is asked) |
-| `camContentSize` | 601 | в | Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one) |
-| `camRasterX` | 614 | э | (shell 1) |
-| `camRaster` | 615 | — |  |
-| `turnedBox` | 653 | — | Size [w, h] (mm) of the box that covers the window of a viewport turned by its angle |
-| `camToPaper` | 660 | в | Projects a world point of a camera viewport to paper coords (the window angle of the viewport is applied) |
-| `dim3Geo` | 668 | в | Geometry of a 3D dimension: points of the dimension line and the value |
-| `drawDims3` | 688 | — |  |
-| `vent3Anchor` | 735 | — | Leaders of the ventilation elements on a 3D / axonometric viewport (it.src.tags): from a point of the element to a shelf with the text take… |
-| `drawVentTags` | 755 | — |  |
-| `drawCamVp` | 807 | — |  |
-| `camSnaps` | 869 | э | Snap points of a camera viewport in paper coords: [{p, w (world), k}] (shell 1) |
-| `imgSvg` | 882 | в |  |
-| `imgOf` | 920 | в | The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, .. |
-| `imgWin` | 944 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
-| `drawImgItem` | 952 | — |  |
-| `specRows` | 983 | — |  |
-| `drawSpec` | 998 | — |  |
-| `drawSheet` | 1046 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
-| `drawSheet0` | 1056 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
+| `SHT` | 49 | э | Sheet runtime state (not saved): on, the paper view, the active viewport (model space of a plan: ms; any window entered by a double click:… (io 1, shell 1) |
+| `sp` | 61 | — |  |
+| `px` | 62 | — |  |
+| `L` | 63 | — |  |
+| `R` | 72 | — |  |
+| `T` | 78 | — |  |
+| `drawFrame` | 103 | — |  |
+| `albumPic` | 149 | — | The loaded image of a picture of the design, or null while it loads (the sheet is redrawn when it arrives) |
+| `albumPicWait` | 162 | в | Resolves when the logo of the album design is loaded (or after 3 s): the export draws the sheets only after it |
+| `drawAlbumFrame` | 173 | — | Draws the frame of the «Альбом» template: the top band (album type and object, studio or logo), the row of the stamp labels, the bottom ban… |
+| `drawCustomStamp` | 223 | — | User-made title block (blocks/views/stamp-editor) |
+| `gost3` | 236 | — |  |
+| `gost3short` | 287 | — |  |
+| `studio` | 308 | — |  |
+| `scalesOf` | 322 | — |  |
+| `vpTitle` | 328 | в |  |
+| `drawTitle` | 335 | — |  |
+| `polyPath` | 350 | — | Path of a closed contour of paper points (mm) in the current context |
+| `screenRect` | 359 | — |  |
+| `layKey` | 364 | — |  |
+| `drawPlanVp` | 374 | — | Draws a plan viewport directly into the current context (clip to its rectangle) |
+| `zoomBusy` | 424 | — | While the paper is being zoomed the cached images are only scaled; they are redrawn after a pause |
+| `planRaster` | 427 | — | Plan viewport cached as an image (null — too big at this zoom: draw directly) |
+| `camFill` | 476 | в | Fill of the section caps of a camera viewport ('black' \| 'mat'): its own setting, else the rule of the source view kind |
+| `camClip` | 485 | в | camera viewports |
+| `camGeo` | 531 | э | (shell 1) |
+| `fitGeo` | 552 | — | What to fit the camera to: the box of a view3 region (not the whole model), else the geometry |
+| `fitExtents` | 575 | — | What an orthographic view cut by planes (a section) really shows: { tgt, ex, ey } of the cut geometry, to fit the camera to it and not to t… |
+| `camFor` | 583 | в | The camera of a camera viewport (fitted to the geometry G first when it is not yet or «fit» is asked) |
+| `camContentSize` | 602 | в | Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one) |
+| `camRasterX` | 615 | э | (shell 1) |
+| `camRaster` | 616 | — |  |
+| `turnedBox` | 654 | — | Size [w, h] (mm) of the box that covers the window of a viewport turned by its angle |
+| `camToPaper` | 661 | в | Projects a world point of a camera viewport to paper coords (the window angle of the viewport is applied) |
+| `dim3Geo` | 669 | в | Geometry of a 3D dimension: points of the dimension line and the value |
+| `drawDims3` | 689 | — |  |
+| `vent3Anchor` | 736 | — | Leaders of the ventilation elements on a 3D / axonometric viewport (it.src.tags): from a point of the element to a shelf with the text take… |
+| `drawVentTags` | 756 | — |  |
+| `drawCamVp` | 808 | — |  |
+| `camSnaps` | 870 | э | Snap points of a camera viewport in paper coords: [{p, w (world), k}] (shell 1) |
+| `imgSvg` | 883 | в |  |
+| `imgOf` | 921 | в | The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, .. |
+| `imgWin` | 945 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
+| `drawImgItem` | 953 | — |  |
+| `specRows` | 984 | — |  |
+| `drawVed` | 1005 | — | A part of a ведомость on a sheet (item `spec` with src.vid): the title («Продолжение ведомости …» on the next parts), the header that repea… |
+| `drawSpec` | 1063 | — |  |
+| `drawSheet` | 1113 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
+| `drawSheet0` | 1123 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
 
-### src/blocks/views/sheet-ui.js (2048 строк)
+### src/blocks/views/sheet-ui.js (2298 строк)
 
 Раздел «Проект»: sheet mode in the main canvas
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `sheetMode` | 116 | — |  |
-| `fitSheet` | 146 | — |  |
-| `goSheet` | 155 | э | (shell 1) |
-| `enterMS` | 169 | э | Enters the window of a viewport (a double click): a plan — its model space (the model is edited and dimensioned through the viewport); a ca… (shell 1) |
-| `exitMS` | 202 | э | Leaves the active window (the paper view is where it was; the new place of the content is kept in the viewport) (shell 1) |
-| `paperView` | 227 | — |  |
-| `renderTabs` | 234 | — |  |
-| `winPath` | 359 | — | The path of the window of a viewport (its contour or rectangle) in screen px, for strokes and for dimming the rest |
-| `lockMark` | 376 | — | The lock icon of a locked view at its corner s (screen px; it is not printed) |
-| `vpDirOf` | 391 | — | View direction of a camera viewport |
-| `handles` | 393 | — | Handles of a viewport on the paper: the corners and sides of the frame, or the vertices of a contour: [x, y, key] |
-| `itemAt` | 407 | — |  |
-| `uiHooks.sheetDown` | 418 | — |  |
-| `uiHooks.sheetMove` | 476 | — |  |
-| `uiHooks.sheetUp` | 540 | — |  |
-| `uiHooks.sheetDbl` | 550 | — |  |
-| `uiHooks.sheetEsc` | 569 | — |  |
-| `uiHooks.sheetDel` | 583 | — |  |
-| `freeSpot` | 597 | — |  |
-| `levelBox` | 607 | — | Box { x0, y0, x1, y1 } of the building elements of a level (a default box when it has none) |
-| `addPlanVp` | 626 | э | (hvac 1, shell 1) |
-| `arrangePlans` | 662 | — | Plans of a sheet (not locked) in a row or a column at the largest common standard scale that fits |
-| `fitCamFrame` | 715 | — | Sizes the frame of a camera viewport by its content: the smallest standard scale (not below `minN`) at which the whole view fits the sheet,… |
-| `addCamVp` | 737 | э | (hvac 1, shell 1) |
-| `uiHooks.viewToSheet` | 791 | — | «На лист» from the views dialog: onto the current sheet (a new one if there are none), then show it |
-| `addViewVp` | 817 | э | Any project view (менеджер «Проектные виды») onto the sheet: the plan with its scale and layers, a node in a round frame with the wall laye… (shell 1) |
-| `addImg` | 854 | э | (samples 2, shell 1) |
-| `addMfIsoSheet` | 884 | э | A new sheet «Коллекторный узел — изометрия» (A3, landscape) with the output graphic of the collector node id: mode 'asm' (assembly) or 'exp… (shell 1) |
-| `mfIsoToSheet` | 899 | э | «На лист» of a collector node: one undo step (the node must be of version 2: the caller migrates it); goes to the new sheet (shell 1) |
-| `addSpec` | 913 | э | (shell 1) |
-| `addFurnSet` | 932 | — | Furniture / kitchen drawing set: one sheet per page (the pages carry their own frame) |
-| `addStarterSet` | 952 | э | A starter set: general plan, furniture, electrics, plumbing, heating, 3D (samples 3, shell 1) |
-| `dim3Plane` | 970 | — |  |
-| `dim3Off` | 984 | — |  |
-| `dim3Make` | 1003 | — | A 3D dimension from two model points; the measuring mode follows the axis when the points are aligned |
-| `camSnapsCached` | 1019 | — |  |
-| `uiHooks.annAdd` | 1077 | — | Dimensions drawn on paper over a viewport belong to it: plan — in model coordinates, 3D — as a 3D dimension |
-| `vpAnn` | 1110 | — | annotation scale of a viewport (its own or the viewport scale) |
-| `mkDim3` | 1112 | э | (shell 1) |
-| `mkVpRect` | 1254 | — |  |
-| `defineTools: shvp` | 1297 | — | План на лист (рамкой) |
-| `defineTools: sh3d` | 1307 | — | 3D-вид / разрез на лист |
-| `defineTools: dim3` | 1317 | — | Размер в 3D-виде |
-| `sheetCanvas` | 1331 | э | Renders a sheet to a canvas, px per mm (shell 1) |
-| `sheetFileName` | 1367 | — |  |
-| `sheetPNG` | 1371 | — |  |
-| `setHTML` | 1375 | — |  |
-| `sheetsPrint` | 1386 | — |  |
-| `sheetsHTML` | 1410 | э | (shell 1) |
-| `selS` | 1418 | — |  |
-| `fl` | 1420 | — |  |
-| `drawingSources` | 1421 | — |  |
-| `camSources` | 1436 | — |  |
-| `itemPanel` | 1442 | — |  |
-| `specSections` | 1557 | — |  |
-| `sheetPanel` | 1560 | — |  |
-| `bindPanel` | 1625 | — |  |
-| `renderPanel` | 1908 | — |  |
-| `uiHooks.wsPanel` | 1914 | — |  |
-| `openTpl` | 1920 | — |  |
-| `uiHooks.wsSet` | 1990 | — | Workspace switch: sheet mode follows the «Проект» workspace |
-| `shortHead` | 2029 | — |  |
-| `sheetShort` | 2035 | — |  |
+| `sheetMode` | 119 | — |  |
+| `fitSheet` | 149 | — |  |
+| `goSheet` | 158 | э | (shell 1) |
+| `enterMS` | 172 | э | Enters the window of a viewport (a double click): a plan — its model space (the model is edited and dimensioned through the viewport); a ca… (shell 1) |
+| `exitMS` | 205 | э | Leaves the active window (the paper view is where it was; the new place of the content is kept in the viewport) (shell 1) |
+| `paperView` | 230 | — |  |
+| `renderTabs` | 237 | — |  |
+| `winPath` | 362 | — | The path of the window of a viewport (its contour or rectangle) in screen px, for strokes and for dimming the rest |
+| `lockMark` | 379 | — | The lock icon of a locked view at its corner s (screen px; it is not printed) |
+| `vpDirOf` | 394 | — | View direction of a camera viewport |
+| `handles` | 396 | — | Handles of a viewport on the paper: the corners and sides of the frame, or the vertices of a contour: [x, y, key] |
+| `itemAt` | 410 | — |  |
+| `uiHooks.sheetDown` | 421 | — |  |
+| `uiHooks.sheetMove` | 479 | — |  |
+| `uiHooks.sheetUp` | 543 | — |  |
+| `uiHooks.sheetDbl` | 553 | — |  |
+| `uiHooks.sheetEsc` | 573 | — |  |
+| `uiHooks.sheetDel` | 587 | — |  |
+| `freeSpot` | 601 | — |  |
+| `levelBox` | 611 | — | Box { x0, y0, x1, y1 } of the building elements of a level (a default box when it has none) |
+| `addPlanVp` | 630 | э | (hvac 1, shell 1) |
+| `arrangePlans` | 666 | — | Plans of a sheet (not locked) in a row or a column at the largest common standard scale that fits |
+| `fitCamFrame` | 719 | — | Sizes the frame of a camera viewport by its content: the smallest standard scale (not below `minN`) at which the whole view fits the sheet,… |
+| `addCamVp` | 741 | э | (hvac 1, shell 1) |
+| `uiHooks.viewToSheet` | 795 | — | «На лист» from the views dialog: onto the current sheet (a new one if there are none), then show it |
+| `addViewVp` | 821 | э | Any project view (менеджер «Проектные виды») onto the sheet: the plan with its scale and layers, a node in a round frame with the wall laye… (shell 1) |
+| `addImg` | 858 | э | (samples 2, shell 1) |
+| `addMfIsoSheet` | 888 | э | A new sheet «Коллекторный узел — изометрия» (A3, landscape) with the output graphic of the collector node id: mode 'asm' (assembly) or 'exp… (shell 1) |
+| `mfIsoToSheet` | 903 | э | «На лист» of a collector node: one undo step (the node must be of version 2: the caller migrates it); goes to the new sheet (shell 1) |
+| `addSpec` | 917 | э | (shell 1) |
+| `vedStampRect` | 936 | — | The place the stamp of a sheet takes: [x, y, x2, y2] (paper mm, y up), null when there is none |
+| `vedObstacles` | 951 | — | The boxes on a sheet that a table must not cover: the stamp and every object of the sheet (except `skip`), as [x, y, x2, y2] |
+| `vedFreeSlot` | 969 | — | A free place for a column of the width w on a sheet: the frame minus the stamp and the margins minus the boxes of all the objects (never ov… |
+| `addVedItem` | 1002 | э | A part of a ведомость on a sheet: a table item (`t: 'spec'`, src.vid, src.part) (shell 1) |
+| `vedSheetSync` | 1050 | э | Adds the parts of a ведомость that its lines need: the next column goes to the right of the previous one in the free place of the same shee… (shell 1) |
+| `vedFits` | 1079 | — | True when the table of a ведомость has a free place on the sheet (a full-height column of its width, 10 rows at least) |
+| `vedFitsCur` | 1087 | э | True when the current sheet has a free place for the table of a ведомость (shell 1) |
+| `vedToSheet` | 1095 | э | «На лист» of a ведомость: mode 'cur' — the current sheet in the free place, 'new' — a new sheet, none — the current sheet when it has a pla… (shell 1) |
+| `addFurnSet` | 1125 | — | Furniture / kitchen drawing set: one sheet per page (the pages carry their own frame) |
+| `addStarterSet` | 1145 | э | A starter set: general plan, furniture, electrics, plumbing, heating, 3D (samples 3, shell 1) |
+| `dim3Plane` | 1163 | — |  |
+| `dim3Off` | 1177 | — |  |
+| `dim3Make` | 1196 | — | A 3D dimension from two model points; the measuring mode follows the axis when the points are aligned |
+| `camSnapsCached` | 1212 | — |  |
+| `uiHooks.annAdd` | 1270 | — | Dimensions drawn on paper over a viewport belong to it: plan — in model coordinates, 3D — as a 3D dimension |
+| `vpAnn` | 1303 | — | annotation scale of a viewport (its own or the viewport scale) |
+| `mkDim3` | 1305 | э | (shell 1) |
+| `mkVpRect` | 1447 | — |  |
+| `defineTools: shvp` | 1490 | — | План на лист (рамкой) |
+| `defineTools: sh3d` | 1500 | — | 3D-вид / разрез на лист |
+| `defineTools: dim3` | 1510 | — | Размер в 3D-виде |
+| `sheetCanvas` | 1524 | э | Renders a sheet to a canvas, px per mm (shell 1) |
+| `sheetFileName` | 1560 | — |  |
+| `sheetPNG` | 1564 | — |  |
+| `vedSheetHtml` | 1572 | э | HTML of the ведомости of a sheet as text over the picture of the sheet (the print document: the text is real text, not a picture) (shell 1) |
+| `setHTML` | 1608 | э | HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it (shell 1) |
+| `sheetsPrint` | 1625 | — |  |
+| `sheetsHTML` | 1649 | э | (shell 1) |
+| `selS` | 1657 | — |  |
+| `fl` | 1659 | — |  |
+| `drawingSources` | 1660 | — |  |
+| `camSources` | 1675 | — |  |
+| `itemPanel` | 1681 | — |  |
+| `specSections` | 1801 | — |  |
+| `sheetPanel` | 1804 | — |  |
+| `bindPanel` | 1869 | — |  |
+| `renderPanel` | 2158 | — |  |
+| `uiHooks.wsPanel` | 2164 | — |  |
+| `openTpl` | 2170 | — |  |
+| `uiHooks.wsSet` | 2240 | — | Workspace switch: sheet mode follows the «Проект» workspace |
+| `shortHead` | 2279 | — |  |
+| `sheetShort` | 2285 | — |  |
 
 ### src/blocks/views/sheet-win-ui.js (212 строк)
 
@@ -566,6 +578,32 @@ User-made title block (штамп): a set of cells {x, y, w, h, t, sz, al, b, lw
 | `customStamp` | 114 | в |  |
 | `stampSvg` | 121 | — |  |
 | `openStampEditor` | 142 | в |  |
+
+### src/blocks/views/ved-ui.js (469 строк)
+
+The window «Ведомости» (command ВЕДОМОСТИ): on the left the tree of the categories with the search (the ready tables of the project and the templates of the so…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `vuIsTpl` | 41 | — | Is the id the one of a template (not stored) |
+| `vuCur` | 43 | — | The selected ведомость: a stored one or the draft of a template (null when nothing is selected) |
+| `vuSrcOf` | 45 | — | The source of a ведомость |
+| `vuSel` | 47 | — | HTML of a list: attr — attributes, opts — [[value, title]], val — chosen |
+| `vuTreeHtml` | 62 | — | HTML of the tree: categories with their ведомостями and templates; the search filters by the name and the hint |
+| `vuPreviewHtml` | 89 | — | HTML of the preview: the table of the lines (at most 1000 are drawn) with the header, groups and totals |
+| `vuSettingsHtml` | 117 | — | HTML of the settings of the chosen section |
+| `vuRefresh` | 200 | — | Redraws the three panes (the scroll of the lists stays) |
+| `vuMaterialize` | 218 | — | Makes a stored ведомость of the selected template (the first edit of a template) |
+| `vuEdit` | 228 | — | One undo step: the change of the settings of the selected ведомость (a template becomes a ведомость first) |
+| `vuMoveCol` | 237 | — | Moves the column key before the column `before` (null — to the end) |
+| `vuOnChange` | 249 | — | A change of a field of the settings (columns, filter, group, sort, style): one undo step through vuEdit |
+| `vuOnClick` | 302 | — | Clicks of the window: choice in the tree, section of the settings, the button «Категории», ↑ ↓ of a column |
+| `vuOnDrag` | 329 | — | Dragging of a column in the list of the columns (HTML drag and drop) |
+| `vuPick` | 347 | — | The small choice of «На лист…»: the current sheet (the free place) or a new sheet; the default is the new one when the current has no place |
+| `vuAct` | 365 | — | An action of the header / menu of the window |
+| `openVed` | 410 | э | Opens the window «Ведомости» (shell 2) |
+| `vedUiState` | 453 | э | State of the window for the tests: { sel, tab, q } (shell 1) |
+| `defineTools: ved` | 456 | — | Ведомости: настраиваемые таблицы проекта |
 
 ### src/blocks/views/view3-entities.js (367 строк)
 

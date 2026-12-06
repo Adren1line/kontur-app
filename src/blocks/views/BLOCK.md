@@ -18,6 +18,8 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 Сеанс AR (ar.js): всё состояние лежит в одном объекте `AR`, `arStart` и `arStop` сбрасывают его целиком (`freshAR` / `resetAR`), поэтому панель, фокус, плашка и привязка прошлого сеанса не переживают выход. Запуск идёт под флагом `starting` (ставится до первого `await`: двойное касание на iOS не открывает второй вид) и под токеном сеанса `SID`: после каждого `await` (разрешение датчиков, камера) проверка, что сеанс тот же, иначе дорожки камеры останавливаются и запуск прекращается. Рендерер AR один на всю жизнь страницы (`arRenderer`) — новый на каждый вход съедал контексты WebGL. «Отмена» привязки возвращает положение камеры и матрицу мира. Скорость джойстика — метры в секунду. Плавающие элементы раскладывает `arLayout` (переменные CSS `--ar-top`, `--ar-bar`, `--ar-bot`, `--ar-msgb` на `#arView`): панели начинаются под кнопками и статусом, заканчиваются над плашкой объекта, подсказка не лежит на перекрестии; в ландшафте панель стоит справа на всю высоту, кнопки идут одной строкой. Касание картинки при открытой панели закрывает панель и больше ничего не делает. Причина, почему камера не включилась, хранится в `AR.camErr` и показывается в статусе и первым сообщением.
 
+Ведомости на листах и окно «Ведомости» (`ved-ui.js`, команда `ВЕДОМОСТИ`; данные и правила — блок spec, `ved-model.js`): дерево категорий с поиском, живой предпросмотр, настройка столбцов / отбора / группировки / сортировки / вида, «На лист…», XLSX, CSV. Ведомость на листе — элемент `spec` с `src.vid` и `src.part` (`addVedItem`, `vedSheetSync`, `vedToSheet` в sheet-ui; `drawVed` в sheet-render; `vedItems`, `vedSizesOf` в sheet-model): перенос по высоте окна с повтором шапки и «Продолжение ведомости …», часть — колонка справа или следующий лист. Печать / PDF и комплект HTML кладут таблицу текстом поверх картинки листа (`vedSheetHtml`, `drawSheet(…, { noVed: true })`), DXF — текстом. Старая таблица спецификации (`spec` без `vid`) рисуется как раньше; её разделы теперь берутся из `specRowsPriced`.
+
 <!-- auto:begin -->
 <!-- Раздел создаётся командой `node tools/block-docs.js`; правьте block.json и код, а не этот текст. -->
 
@@ -43,7 +45,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (52 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (120 из 172) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (62 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (120 из 182) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -60,11 +62,13 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `nodeState` | `src/blocks/views/node.js` | view2d (1) |
 | `renderPie3D` | `src/blocks/views/pie3d.js` | shell (1) |
 | `elecSchemeSvg` | `src/blocks/views/schemes.js` | electrical (1) |
-| `addSheet` | `src/blocks/views/sheet-model.js` | samples (3), hvac (1) |
+| `addSheet` | `src/blocks/views/sheet-model.js` | samples (3), hvac (1), shell (1) |
 | `proj` | `src/blocks/views/sheet-model.js` | samples (3), io (2), shell (1) |
 | `shCur` | `src/blocks/views/sheet-model.js` | shell (1) |
 | `shInner` | `src/blocks/views/sheet-model.js` | hvac (1) |
-| `shSize` | `src/blocks/views/sheet-model.js` | io (1) |
+| `shSize` | `src/blocks/views/sheet-model.js` | io (1), shell (1) |
+| `vedItems` | `src/blocks/views/sheet-model.js` | shell (1) |
+| `vedSizesOf` | `src/blocks/views/sheet-model.js` | shell (1) |
 | `VP_PRESET` | `src/blocks/views/sheet-model.js` | drafting (1) |
 | `VP_PRESET_N` | `src/blocks/views/sheet-model.js` | drafting (1) |
 | `withLv` | `src/blocks/views/sheet-model.js` | io (2) |
@@ -72,25 +76,33 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `camRasterX` | `src/blocks/views/sheet-render.js` | shell (1) |
 | `camSnaps` | `src/blocks/views/sheet-render.js` | shell (1) |
 | `drawSheet` | `src/blocks/views/sheet-render.js` | io (1) |
-| `SHT` | `src/blocks/views/sheet-render.js` | shell (2), io (1) |
+| `SHT` | `src/blocks/views/sheet-render.js` | io (1), shell (1) |
 | `addCamVp` | `src/blocks/views/sheet-ui.js` | hvac (1), shell (1) |
 | `addImg` | `src/blocks/views/sheet-ui.js` | samples (2), shell (1) |
 | `addMfIsoSheet` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `addPlanVp` | `src/blocks/views/sheet-ui.js` | hvac (1), shell (1) |
 | `addSpec` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `addStarterSet` | `src/blocks/views/sheet-ui.js` | samples (3), shell (1) |
+| `addVedItem` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `addViewVp` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `enterMS` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `exitMS` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `goSheet` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `mfIsoToSheet` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `mkDim3` | `src/blocks/views/sheet-ui.js` | shell (1) |
+| `setHTML` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `sheetCanvas` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `sheetsHTML` | `src/blocks/views/sheet-ui.js` | shell (1) |
+| `vedFitsCur` | `src/blocks/views/sheet-ui.js` | shell (1) |
+| `vedSheetHtml` | `src/blocks/views/sheet-ui.js` | shell (1) |
+| `vedSheetSync` | `src/blocks/views/sheet-ui.js` | shell (1) |
+| `vedToSheet` | `src/blocks/views/sheet-ui.js` | shell (1) |
 | `winRotGet` | `src/blocks/views/sheet-win.js` | shell (2) |
 | `winRotSet` | `src/blocks/views/sheet-win.js` | shell (1) |
 | `entTris` | `src/blocks/views/soft3d.js` | io (2), view2d (1) |
 | `geoVer` | `src/blocks/views/soft3d.js` | shell (1) |
+| `openVed` | `src/blocks/views/ved-ui.js` | shell (2) |
+| `vedUiState` | `src/blocks/views/ved-ui.js` | shell (1) |
 | `bindCats` | `src/blocks/views/views.js` | view3d (1) |
 | `catsUI` | `src/blocks/views/views.js` | view3d (1) |
 | `openViews` | `src/blocks/views/views.js` | shell (3), building (1) |
@@ -108,12 +120,12 @@ AR (подблок views/ar): перекрестие в центре экран�
 |---|---|---|---|
 | geometry | 0 | 9 / 34 | ок |
 | kernel | 0 | 12 / 28 | ок |
-| model | 1 | 21 / 100 | ок |
+| model | 1 | 22 / 104 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
-| commands | 2 | 6 / 14 | ок |
+| commands | 2 | 7 / 15 | ок |
 | routing | 2 | 1 / 2 | ок |
-| spec | 2 | 3 / 5 | ок |
-| uikit | 2 | 14 / 32 | ок |
+| spec | 2 | 4 / 27 | ок |
+| uikit | 2 | 15 / 35 | ок |
 | view2d | 2 | 11 / 46 | ок |
 | view3d | 2 | 7 / 44 | ок |
 | building | 3a | 10 / 47 | ок |
@@ -159,20 +171,21 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/pie3d.js` | 563 | Wall "pie" in 3D and layered walls for views |
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
 | `src/blocks/views/schemes.js` | 150 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
-| `src/blocks/views/sheet-model.js` | 264 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
-| `src/blocks/views/sheet-render.js` | 1110 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
-| `src/blocks/views/sheet-ui.js` | 2048 | Раздел «Проект»: sheet mode in the main canvas |
+| `src/blocks/views/sheet-model.js` | 281 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
+| `src/blocks/views/sheet-render.js` | 1179 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
+| `src/blocks/views/sheet-ui.js` | 2298 | Раздел «Проект»: sheet mode in the main canvas |
 | `src/blocks/views/sheet-win-ui.js` | 212 | Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг… |
 | `src/blocks/views/sheet-win.js` | 380 | Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan, a camera view, an inserted drawing) has a centre, a scale and an angle that are… |
 | `src/blocks/views/soft3d.js` | 1453 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
 | `src/blocks/views/stamp-editor.js` | 270 | User-made title block (штамп): a set of cells {x, y, w, h, t, sz, al, b, lw} in millimetres from the lower-left corner of the stamp, with field tokens in the t… |
+| `src/blocks/views/ved-ui.js` | 469 | The window «Ведомости» (command ВЕДОМОСТИ): on the left the tree of the categories with the search (the ready tables of the project and the templates of the so… |
 | `src/blocks/views/view3-entities.js` | 367 | View entities: horizontal and complex sections, 3D boxes |
 | `src/blocks/views/viewcube.js` | 396 | Видовой домик: простой дом с двускатной крышей, подписи стен, кольцо компаса (С/Ю/З/В) и кнопка «Домой» |
 | `src/blocks/views/viewcube3d.js` | 85 | Видовой домик в углу основного 3D-окна: показывает, откуда смотрит камера; щелчок по стене / крыше / ребру / углу / букве компаса плавно поворачивает камеру во… |
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1027 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 23 модулей, 12647 строк.
+Итого: 24 модулей, 13452 строк.
 <!-- auto:end -->
 
 ## Инварианты

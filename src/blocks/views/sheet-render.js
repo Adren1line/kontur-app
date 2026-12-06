@@ -7,7 +7,7 @@
  * (SVG → image) and specification tables, viewport titles. Inactive viewports are cached as images; the active one
  * and exports are drawn directly.
  */
-import { S, docView, phaseMode, stageById, view, visible } from '../../core/document.js';
+import { S, docView, phaseMode, stageById, textStyle, view, visible } from '../../core/document.js';
 import { ctx, swapCtx } from '../../core/env.js';
 import { NV, XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
@@ -15,7 +15,7 @@ import { panelSvgMM } from '../electrical/index.js';
 import { furnModel, furnSheets } from '../furniture/index.js';
 import { acDim, acZ, ductLen3, ductPath3, hvDim, hvZ, ventLabel } from '../hvac/index.js';
 import { mfSvg } from '../plumbing/index.js';
-import { renderSpec } from '../spec/index.js';
+import { specRowsPriced, vedById, vedPartLayout } from '../spec/index.js';
 import { DPR, dirty, drawModel, installCadShim, rotBegin, rotEnd, swapWH, w2s, winAngSet } from '../view2d/index.js';
 import { capFillRule } from '../view3d/index.js';
 import { ALB_FONT, albMix, albPad, albumData, albumGeo, albumNo } from './album-model.js';
@@ -32,6 +32,7 @@ import {
   shInner,
   shSize,
   turnP,
+  vedSizesOf,
   vpAng,
   vpModelView,
   vpN,
@@ -983,7 +984,9 @@ function drawImgItem(it) {
 function specRows(it) {
   let data = [];
   try {
-    data = renderSpec() || [];
+    const m = new Map();
+    for (const r of specRowsPriced({ thumbs: false })) (m.get(r.sec) || m.set(r.sec, []).get(r.sec)).push(r);
+    data = [...m];
   } catch (err) {
     data = [];
   }
@@ -995,7 +998,70 @@ function specRows(it) {
   }
   return rows;
 }
+/**
+ * A part of a ведомость on a sheet (item `spec` with src.vid): the title («Продолжение ведомости …» on the next parts), the header that repeats, the lines
+ * with the groups, subtotals and the total. The text is the project text style (font, weight, italic). Coordinates: it.x, it.y (the bottom), paper mm, y up.
+ */
+function drawVed(it) {
+  const v = vedById(it.src.vid);
+  const top = it.y + it.h;
+  if (!v) {
+    T(it.x + 2, top - 5, 'Ведомость удалена из проекта', 3, 'left', { col: '#a33' });
+    R(it.x, it.y, it.x + it.w, top, 0.25);
+    return;
+  }
+  const part = it.src.part || 0;
+  const sizes = vedSizesOf(v.id);
+  sizes[part] = [it.w, it.h];
+  const Ly = vedPartLayout(v, sizes, part);
+  const ts = textStyle();
+  const o = (v.style || {}).ts === 'own' ? {} : { ff: ts.font, w: ts.wt, i: ts.ital };
+  const Y = r => top - r;
+  const fs = Ly.fs,
+    lh = fs * 1.2;
+  ctx.strokeStyle = '#111';
+  if (Ly.titleH)
+    T(it.x + 1, Y(Ly.titleH - 1.6), Ly.title, Math.max(3, fs * 1.4), 'left', { ...o, b: true, mw: it.w - 2 });
+  const t0 = Ly.titleH;
+  // a cell: its lines (wrapped by words), centred vertically in the row of height h
+  const cell = (c, ry, h, rows, b) => {
+    if (!rows || !rows.length) return;
+    const x = it.x + c.x;
+    const y0 = ry + (h - rows.length * lh) / 2;
+    rows.forEach((txt, j) => {
+      if (!txt) return;
+      const base = Y(y0 + (j + 1) * lh - lh * 0.22);
+      if (c.al === 'r') T(x + c.w - 0.8, base, txt, fs, 'right', { ...o, b, mw: c.w - 1.2 });
+      else if (c.al === 'c') T(x + c.w / 2, base, txt, fs, 'center', { ...o, b, mw: c.w - 1 });
+      else T(x + 0.8, base, txt, fs, 'left', { ...o, b, mw: c.w - 1.2 });
+    });
+  };
+  const lastLn = Ly.lines[Ly.lines.length - 1];
+  const bodyEnd = lastLn ? lastLn.y + lastLn.h : t0 + Ly.headH;
+  if (Ly.headH) {
+    Ly.cols.forEach(c => cell({ ...c, al: 'c' }, t0, Ly.headH, c.hl, true));
+    L(it.x, Y(t0), it.x + it.w, Y(t0), 0.5);
+    L(it.x, Y(t0 + Ly.headH), it.x + it.w, Y(t0 + Ly.headH), 0.5);
+  }
+  for (const ln of Ly.lines) {
+    if (ln.t === 'g')
+      T(it.x + 0.8, Y(ln.y + (ln.h + lh) / 2 - lh * 0.22), ln.text, fs, 'left', { ...o, b: true, mw: it.w - 2 });
+    else ln.cells.forEach((tx, i) => cell(Ly.cols[i], ln.y, ln.h, ln.wr ? ln.wr[i] : [tx], ln.t !== 'r'));
+    if (Ly.grid || ln.t === 'T') L(it.x, Y(ln.y + ln.h), it.x + it.w, Y(ln.y + ln.h), ln.t === 'T' ? 0.5 : 0.18);
+  }
+  if (Ly.grid)
+    for (let i = 1; i < Ly.cols.length; i++) L(it.x + Ly.cols[i].x, Y(t0), it.x + Ly.cols[i].x, Y(bodyEnd), 0.18);
+  R(it.x, Y(t0), it.x + it.w, Y(bodyEnd), 0.5);
+  if (Ly.err) T(it.x + 1, it.y + 1.5, Ly.err, 2, 'left', { col: '#a33' });
+  else if (Ly.empty)
+    T(it.x + 1, it.y + 1.5, 'Часть пуста: удалите её или уменьшите таблицу', 2, 'left', { col: '#a33' });
+  else if (Ly.rest > 0 && sizes.length - 1 === part)
+    T(it.x + 1, it.y + 1.5, `… ещё ${Ly.rest} строк: добавьте часть («Дополнить части» в свойствах)`, 2, 'left', {
+      col: '#a33'
+    });
+}
 function drawSpec(it) {
+  if (it.src && it.src.vid) return drawVed(it);
   const rows = specRows(it);
   const h = it.src.rh || 6;
   const cols = [8, it.w - 8 - 14 - 18, 14, 18];
@@ -1041,7 +1107,8 @@ function drawSpec(it) {
 /* ---------- the whole sheet ---------- */
 /**
  * Draws the sheet into the current context with the current view as the paper view.
- * o.direct — viewports drawn directly (export); o.active — id of the viewport in model space; o.ui — selection marks.
+ * o.direct — viewports drawn directly (export); o.active — id of the viewport in model space; o.ui — selection marks;
+ * o.noVed — the ведомости are not drawn (the print document puts them over the picture as text: vedItemHtml).
  */
 export function drawSheet(sh, o = {}) {
   // the paper is drawn without the angle of an active window (a window turns only its own content)
@@ -1069,6 +1136,8 @@ function drawSheet0(sh, o) {
   ctx.fillRect(a.x, a.y, b.x - a.x, b.y - a.y);
   ctx.restore();
   for (const it of sh.items) {
+    // the ведомости of the print document are text over the picture of the sheet (o.noVed)
+    if (o.noVed && it.t === 'spec' && it.src && it.src.vid) continue;
     // a window of a complex shape: everything of the viewport is cut by its contour (screen, print, PDF)
     const poly = vpPoly(it);
     ctx.save();

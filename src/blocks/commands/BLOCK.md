@@ -50,12 +50,12 @@
 | `mkFix` | `src/blocks/commands/element-commands.js` | plumbing (5), shell (1) |
 | `mkNote` | `src/blocks/commands/element-commands.js` | shell (1) |
 | `mkPipe` | `src/blocks/commands/element-commands.js` | plumbing (1), shell (1) |
-| `pipeLen3` | `src/blocks/commands/element-commands.js` | plumbing (1) |
+| `pipeLen3` | `src/blocks/commands/element-commands.js` | plumbing (2) |
 | `prev3` | `src/blocks/commands/element-commands.js` | view3d (1) |
 | `ray3` | `src/blocks/commands/element-commands.js` | view3d (1) |
 | `wallAt` | `src/blocks/commands/element-commands.js` | views (1) |
 | `zoom3` | `src/blocks/commands/element-commands.js` | view3d (1) |
-| `defineTools` | `src/blocks/commands/tools.js` | building (13), hvac (8), shell (8), plumbing (7), drafting (6), furniture (6), views (6), finishes (5), electrical (4), network (3), heating (1), routing (1), view3d (1) |
+| `defineTools` | `src/blocks/commands/tools.js` | building (13), hvac (8), shell (8), plumbing (7), views (7), drafting (6), furniture (6), finishes (5), electrical (4), network (3), heating (1), routing (1), view3d (1) |
 
 ## Зависимости
 

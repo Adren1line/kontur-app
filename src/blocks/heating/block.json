@@ -12,12 +12,14 @@
     "view3d",
     "routing",
     "building",
-    "catalog"
+    "catalog",
+    "spec"
   ],
   "files": [
     "src/blocks/heating/conv-model.js",
     "src/blocks/heating/heating.js",
-    "src/blocks/heating/rad-hookup.js"
+    "src/blocks/heating/rad-hookup.js",
+    "src/blocks/heating/ved-heating.js"
   ],
   "owns": {
     "types": [

@@ -26,6 +26,7 @@ Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / 
 | `HEAT_CITY` | 49 | э | (hvac 1) |
 | `heatCfg` | 63 | э | (hvac 1) |
 | `roomTin` | 77 | — | Room temperature by its name (ГОСТ 30494 / СП 60 — допустимые значения для жилых помещений) |
+| `RADK` | 95 | в |  |
 | `radDefaults` | 104 | э | (samples 3, shell 1) |
 | `radModel` | 127 | — | Geometry and output of a radiator / convector: { W (length along the wall), H, D, z0, Qn, dTn, n, name } |
 | `radHold` | 192 | — | The typed bottom of a heater held inside its place: the top of the heater not above the top of the wall it hangs on (the slab over it), the… |
@@ -96,3 +97,9 @@ Hook-up fittings of a radiator from the models of TECE (section «heating», typ
 | `hkReady` | 249 | в | Keys of readiness of the models of the hook-up (for the 3D key: the radiator is rebuilt when a model arrives) |
 | `hkBuild` | 259 | в | Puts the models of the hook-up into the mesh builder (local frame of the radiator); false while a model is not loaded (the factory valves a… |
 | `hkRows` | 276 | в | Rows of the specification of the hook-up: [{ art, name, q }] (article and name of TECE) |
+
+### src/blocks/heating/ved-heating.js (63 строк)
+
+Sources of ведомостей «Отопление»: радиаторы и конвекторы (тип, размер, мощность, помещение) и тёплый пол (registry blocks/spec/ved-model)
+
+Объявлений верхнего уровня нет.

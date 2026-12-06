@@ -167,10 +167,10 @@
 | model | 1 | 29 / 98 | ок |
 | catalog | 2 | 16 / 61 | ок |
 | checks | 2 | 2 / 2 | ок |
-| commands | 2 | 11 / 23 | ок |
+| commands | 2 | 12 / 24 | ок |
 | io | 2 | 1 / 1 | мимо depends |
 | routing | 2 | 14 / 33 | ок |
-| spec | 2 | 1 / 1 | ок |
+| spec | 2 | 2 / 2 | ок |
 | uikit | 2 | 13 / 31 | ок |
 | view2d | 2 | 6 / 15 | ок |
 | view3d | 2 | 4 / 4 | ок |
@@ -238,11 +238,12 @@
 | `src/blocks/plumbing/sewer-gen.js` | 638 | Sewer generator: lays the drain pipes from the fixtures of the level to the sewer riser |
 | `src/blocks/plumbing/spec-plumbing.js` | 45 | Specification sections of the plumbing block: the simple water collector (only when no manifold unit is modelled — that one has its own specification) and the… |
 | `src/blocks/plumbing/tece-modules.js` | 235 | TECEprofil installation modules for wall-hung washbasins / vanity units and for wall mixers |
+| `src/blocks/plumbing/ved-plumbing.js` | 85 | Sources of ведомостей of the plumbing block: pipes by system and diameter (water, sewer, heating — the pipe is one type, `pkind` tells the kind) and the sanita… |
 | `src/blocks/plumbing/viega-traps.js` | 439 | Viega traps for washing machines and dishwashers |
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 39 модулей, 27611 строк.
+Итого: 40 модулей, 27696 строк.
 <!-- auto:end -->
 
 ## Инварианты

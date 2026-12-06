@@ -7,6 +7,36 @@ export {
   specThumb,
   specThumbProvider,
   specThumbsBatch,
-  specThumbsForget
+  specThumbsForget,
+  vedSave
 } from './spec-table.js';
 export { initSpec, renderSpec, specRowsPriced, specSection } from './spec.js';
+export {
+  VED_CATS,
+  VED_FILTERS,
+  vedAdd,
+  vedById,
+  vedCols,
+  vedCompute,
+  vedCsv,
+  vedDel,
+  vedDraft,
+  vedDup,
+  vedFmt,
+  vedHost,
+  vedList,
+  vedMatrix,
+  vedMinH,
+  vedNatWidth,
+  vedOptions,
+  vedPartLayout,
+  vedPatch,
+  vedReset,
+  vedRows,
+  vedSource,
+  vedSourceById,
+  vedSources,
+  vedTotalH,
+  vedVer,
+  vedXlsx
+} from './ved-model.js';

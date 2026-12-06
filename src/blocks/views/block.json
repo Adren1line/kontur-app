@@ -34,6 +34,7 @@
     "src/blocks/views/sheet-win.js",
     "src/blocks/views/soft3d.js",
     "src/blocks/views/stamp-editor.js",
+    "src/blocks/views/ved-ui.js",
     "src/blocks/views/view3-entities.js",
     "src/blocks/views/viewcube.js",
     "src/blocks/views/viewcube3d.js",

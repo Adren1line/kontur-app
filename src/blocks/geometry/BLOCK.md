@@ -56,7 +56,7 @@
 | `onArc` | `src/core/geom.js` | view2d (2), model (1) |
 | `P` | `src/core/geom.js` | building (22), drafting (13), electrical (11), hvac (11), plumbing (6), finishes (5), furniture (5), io (5), shell (5), network (4), view2d (4), views (4), samples (3), view3d (3), commands (2), routing (2), agent (1), catalog (1), checks (1), heating (1), model (1) |
 | `polar` | `src/core/geom.js` | drafting (9), view2d (2), building (1), furniture (1), io (1), model (1), shell (1) |
-| `polyArea` | `src/core/geom.js` | building (7), drafting (5), electrical (2), furniture (2), hvac (2), agent (1), commands (1), finishes (1), heating (1), io (1), network (1) |
+| `polyArea` | `src/core/geom.js` | building (8), drafting (5), electrical (2), finishes (2), furniture (2), heating (2), hvac (2), agent (1), commands (1), io (1), network (1) |
 | `polyCentroid` | `src/core/geom.js` | building (7), electrical (2), network (2), shell (2), commands (1), drafting (1), finishes (1), furniture (1), heating (1), hvac (1), model (1), plumbing (1), view2d (1) |
 | `rotP` | `src/core/geom.js` | drafting (4), building (1), commands (1), model (1) |
 | `segCirc` | `src/core/geom.js` | model (1), view2d (1) |

@@ -24,6 +24,7 @@
     "src/blocks/network/net-lines.js",
     "src/blocks/network/net-links.js",
     "src/blocks/network/spec-network.js",
+    "src/blocks/network/ved-network.js",
     "src/blocks/network/wifi-calc.js",
     "src/blocks/network/wifi-model.js"
   ],

@@ -97,18 +97,18 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 12 / 77 | ок |
+| geometry | 0 | 13 / 78 | ок |
 | kernel | 0 | 7 / 13 | ок |
 | model | 1 | 13 / 57 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 10 | ок |
 | routing | 2 | 3 / 3 | мимо depends |
-| spec | 2 | 1 / 1 | ок |
+| spec | 2 | 2 / 2 | ок |
 | uikit | 2 | 10 / 28 | ок |
 | view2d | 2 | 6 / 13 | ок |
 | view3d | 2 | 5 / 8 | ок |
-| building | 3a | 14 / 48 | ок |
+| building | 3a | 15 / 49 | ок |
 | electrical | 3b | 2 / 2 | мимо depends, между 3b |
 | plumbing | 3b | 1 / 1 | мимо depends, между 3b |
 | shell | 4 | 2 / 2 | мимо depends, выше слоем |
@@ -152,8 +152,9 @@
 | `src/blocks/finishes/spec-finishes.js` | 42 | Specification section of the finishes block: the table «Отделка стен» — the surface finishes of the wall faces (paint, plaster, tiles …) and the finishing zone… |
 | `src/blocks/finishes/tiles.js` | 427 | Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue |
 | `src/blocks/finishes/trims.js` | 830 | Transition elements: plinths, shadow gaps, cornices |
+| `src/blocks/finishes/ved-finishes.js` | 57 | Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model) |
 
-Итого: 17 модулей, 9437 строк.
+Итого: 18 модулей, 9494 строк.
 <!-- auto:end -->
 
 ## Инварианты

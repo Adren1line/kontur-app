@@ -19,8 +19,8 @@
   "files": [
     "src/blocks/hvac/ac-lines.js",
     "src/blocks/hvac/air-calc.js",
-    "src/blocks/hvac/air-flow.js",
     "src/blocks/hvac/air-conditioners.js",
+    "src/blocks/hvac/air-flow.js",
     "src/blocks/hvac/air-panel.js",
     "src/blocks/hvac/air-room.js",
     "src/blocks/hvac/air-units.js",
@@ -37,6 +37,7 @@
     "src/blocks/hvac/rect-fittings.js",
     "src/blocks/hvac/rect-parts.js",
     "src/blocks/hvac/spec-hvac.js",
+    "src/blocks/hvac/ved-hvac.js",
     "src/blocks/hvac/vent-api.js",
     "src/blocks/hvac/vent-links.js",
     "src/blocks/hvac/vent-shafts.js",

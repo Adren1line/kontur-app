@@ -78,35 +78,6 @@ Design calculations for ventilation and air conditioning (simplified engineering
 | `avSeparate` | 1219 | э | Resolves duct-to-duct clashes by height: of two crossing ducts the smaller one moves up or down until the gap is 50 mm, staying between the… (agent 1) |
 | `migrate.step(order 50)` | 1254 | — | v59.4: the standard colours of the air systems changed; a system that had a standard colour follows |
 
-### src/blocks/hvac/air-flow.js (245 строк)
-
-Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an…
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `AF_VREC` | 23 | в | Recommended velocities, m/s, by purpose (residential, ABOK / СП 60.13330 practice): a rectangular main above the ceiling ≤ 5, a round main… |
-| `AF_RND` | 25 | в | Standard round sections Ø, mm |
-| `AF_RECT` | 27 | в | Standard rectangular sections [W, H], mm (by growing area) |
-| `afArea` | 46 | в | Area of a round or rectangular section, m² (shape 'rect' — w × hh, else Ø d) |
-| `afDeq` | 48 | — | Equivalent (hydraulic) diameter, m: 2AB/(A+B) for a rectangle, Ø for a circle |
-| `afVel` | 50 | в | Velocity, m/s, of a flow L (m³/h) in the area F (m²): v = L/(3600·F) |
-| `afDyn` | 52 | в | Dynamic pressure, Pa: ρv²/2 |
-| `afKe` | 54 | — | Equivalent roughness of a duct, mm, by its material and kind |
-| `afLambda` | 61 | — | Altshul friction factor λ = 0.11·(kэ/d + 68/Re)^0.25, kэ in mm, d in m |
-| `afSeg` | 63 | в | Section state at a flow: { F, de, v, pd, Re, lam, R } — area, equivalent Ø, velocity, dynamic pressure, Reynolds, λ, friction Pa/m |
-| `afCapacity` | 74 | в | Capacity of a section, m³/h, at the recommended velocity: 3600·v_rec·F |
-| `afZetaBend` | 77 | в | ζ of a bend by the section and the angle (round 90° 0.25, rectangular 90° 0.4, flexible by the radius r/d; scales with the angle) |
-| `afZetaReducer` | 87 | в | ζ of a reducer/expander by the areas (F1 → F2, m²) and its length (m); referred to the smaller section (cone angle softens it) |
-| `afZetaTee` | 96 | в | ζ of a tee for the pass (role 'pass') or the 90° branch ('branch'), by the ratio of the branch flow to the common flow |
-| `afZetaTerm` | 101 | в | Typical ζ of a terminal by its kind, referred to the velocity in its spigot (grille with a plenum); a catalogue ζ (zeta) wins |
-| `afZetaPart` | 112 | в | ζ of an inline part: silencer 2, adapter 0.3; a round reducer / tee are counted by their sections (0 here) |
-| `afRecSection` | 125 | в | Section for a flow at a velocity limit within a height limit, from the standard rows: { shape:'round', d } \| { shape:'rect', w, hh } |
-| `afSecStd` | 136 | — | Value of the section select of a duct: «160» or «400x200» when it is in the standard rows, else '' (own size) |
-| `afFanCurve` | 146 | в | Fan curve of a machine: P(Q) in Pa, Q in m³/h |
-| `afWorkPoint` | 169 | — | Working point: the flow Q where the curve P(Q) meets the network ΔP = k·Q² (bisection); qmax when the network has no resistance |
-| `afParallel` | 181 | — | Resistance of branches in parallel: 1 / (Σ 1/√k)² |
-| `afBalance` | 196 | в | Balancing of a tree of pieces without dampers: the flow splits at every node ∝ 1/√k of the branches (equal pressure at the node), the machi… |
-
 ### src/blocks/hvac/air-conditioners.js (1329 строк)
 
 Air conditioners: split, ducted, cassette; routes, grilles, checks
@@ -146,6 +117,35 @@ Air conditioners: split, ducted, cassette; routes, grilles, checks
 | `acName` | 1237 | — |  |
 | `mkAC` | 1243 | — |  |
 | `defineTools: ac` | 1323 | — | Кондиционер |
+
+### src/blocks/hvac/air-flow.js (245 строк)
+
+Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `AF_VREC` | 23 | в | Recommended velocities, m/s, by purpose (residential, ABOK / СП 60.13330 practice): a rectangular main above the ceiling ≤ 5, a round main… |
+| `AF_RND` | 25 | в | Standard round sections Ø, mm |
+| `AF_RECT` | 27 | в | Standard rectangular sections [W, H], mm (by growing area) |
+| `afArea` | 46 | в | Area of a round or rectangular section, m² (shape 'rect' — w × hh, else Ø d) |
+| `afDeq` | 48 | — | Equivalent (hydraulic) diameter, m: 2AB/(A+B) for a rectangle, Ø for a circle |
+| `afVel` | 50 | в | Velocity, m/s, of a flow L (m³/h) in the area F (m²): v = L/(3600·F) |
+| `afDyn` | 52 | в | Dynamic pressure, Pa: ρv²/2 |
+| `afKe` | 54 | — | Equivalent roughness of a duct, mm, by its material and kind |
+| `afLambda` | 61 | — | Altshul friction factor λ = 0.11·(kэ/d + 68/Re)^0.25, kэ in mm, d in m |
+| `afSeg` | 63 | в | Section state at a flow: { F, de, v, pd, Re, lam, R } — area, equivalent Ø, velocity, dynamic pressure, Reynolds, λ, friction Pa/m |
+| `afCapacity` | 74 | в | Capacity of a section, m³/h, at the recommended velocity: 3600·v_rec·F |
+| `afZetaBend` | 77 | в | ζ of a bend by the section and the angle (round 90° 0.25, rectangular 90° 0.4, flexible by the radius r/d; scales with the angle) |
+| `afZetaReducer` | 87 | в | ζ of a reducer/expander by the areas (F1 → F2, m²) and its length (m); referred to the smaller section (cone angle softens it) |
+| `afZetaTee` | 96 | в | ζ of a tee for the pass (role 'pass') or the 90° branch ('branch'), by the ratio of the branch flow to the common flow |
+| `afZetaTerm` | 101 | в | Typical ζ of a terminal by its kind, referred to the velocity in its spigot (grille with a plenum); a catalogue ζ (zeta) wins |
+| `afZetaPart` | 112 | в | ζ of an inline part: silencer 2, adapter 0.3; a round reducer / tee are counted by their sections (0 here) |
+| `afRecSection` | 125 | в | Section for a flow at a velocity limit within a height limit, from the standard rows: { shape:'round', d } \| { shape:'rect', w, hh } |
+| `afSecStd` | 136 | — | Value of the section select of a duct: «160» or «400x200» when it is in the standard rows, else '' (own size) |
+| `afFanCurve` | 146 | в | Fan curve of a machine: P(Q) in Pa, Q in m³/h |
+| `afWorkPoint` | 169 | — | Working point: the flow Q where the curve P(Q) meets the network ΔP = k·Q² (bisection); qmax when the network has no resistance |
+| `afParallel` | 181 | — | Resistance of branches in parallel: 1 / (Σ 1/√k)² |
+| `afBalance` | 196 | в | Balancing of a tree of pieces without dampers: the flow splits at every node ∝ 1/√k of the branches (equal pressure at the node), the machi… |
 
 ### src/blocks/hvac/air-panel.js (346 строк)
 
@@ -558,6 +558,12 @@ Specification section of the hvac block: the «Вентиляция» table
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `specSection('hvac')` | 13 | — | порядок 80, «Вентиляция» |
+
+### src/blocks/hvac/ved-hvac.js (38 строк)
+
+Source of ведомостей «Вентиляция»: воздуховоды по системам и сечениям (registry blocks/spec/ved-model)
+
+Объявлений верхнего уровня нет.
 
 ### src/blocks/hvac/vent-api.js (48 строк)
 

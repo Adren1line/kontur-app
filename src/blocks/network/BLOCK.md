@@ -41,8 +41,8 @@
 | catalog | 2 | 1 / 3 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 3 / 6 | ок |
-| routing | 2 | 2 / 2 | ок |
-| spec | 2 | 1 / 1 | ок |
+| routing | 2 | 3 / 3 | ок |
+| spec | 2 | 2 / 2 | ок |
 | uikit | 2 | 3 / 11 | ок |
 | view2d | 2 | 3 / 8 | ок |
 | view3d | 2 | 3 / 4 | ок |
@@ -69,10 +69,11 @@
 | `src/blocks/network/net-lines.js` | 199 | Network cable (type 'netline', command ЛАН): a polyline of points between the devices — UTP cat.6 / cat.5e / cat.6a or an optical drop |
 | `src/blocks/network/net-links.js` | 77 | Wired links of the network devices of a level: the link graph (cable ends within LINK_R of a device, devices standing next to each other are joined by a patch… |
 | `src/blocks/network/spec-network.js` | 8 | Specification section «Сеть и Wi-Fi»: the position of the table; the rows (equipment by model, UTP cable in metres, RJ45 connectors and sockets) come from XT.n… |
+| `src/blocks/network/ved-network.js` | 62 | Source of ведомостей «Слаботочка и сеть»: сетевое оборудование (type net), розетки данных и ТВ, сетевые кабели (type netline) |
 | `src/blocks/network/wifi-calc.js` | 546 | Wi-Fi coverage calculation (type 'wcalc', a zone over a room or the whole floor, like the lighting calculation): a grid of ~250 mm, for every cell the best sig… |
 | `src/blocks/network/wifi-model.js` | 431 | Radio propagation model of the network block |
 
-Итого: 9 модулей, 2553 строк.
+Итого: 10 модулей, 2615 строк.
 <!-- auto:end -->
 
 ## Инварианты

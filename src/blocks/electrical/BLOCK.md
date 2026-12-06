@@ -133,12 +133,12 @@
 |---|---|---|---|
 | geometry | 0 | 24 / 119 | ок |
 | kernel | 0 | 12 / 27 | ок |
-| model | 1 | 25 / 105 | ок |
+| model | 1 | 26 / 106 | ок |
 | catalog | 2 | 3 / 7 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 9 | ок |
-| routing | 2 | 19 / 59 | ок |
-| spec | 2 | 1 / 1 | ок |
+| routing | 2 | 20 / 62 | ок |
+| spec | 2 | 2 / 2 | ок |
 | uikit | 2 | 14 / 37 | ок |
 | view2d | 2 | 10 / 23 | ок |
 | view3d | 2 | 12 / 17 | ок |
@@ -196,13 +196,14 @@
 | `src/blocks/electrical/routing.js` | 1781 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
 | `src/blocks/electrical/spec-electrical.js` | 118 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
 | `src/blocks/electrical/tracks.js` | 1053 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
+| `src/blocks/electrical/ved-electrical.js` | 137 | Sources of ведомостей of the electrical block: ведомость групп щита, кабельный журнал, розетки и выключатели, светильники, щитовое оборудование и коробки (regi… |
 | `src/blocks/electrical/wire-colors.js` | 212 | Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same… |
 | `src/blocks/electrical/wire-flow.js` | 162 | Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств |
 | `src/blocks/electrical/wire-parts.js` | 330 | Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from afar, ribbed near the camera); - fixing of the conduit on the slab: a dowel clam… |
 | `src/blocks/electrical/wire-xt.js` | 207 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 627 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 30 модулей, 13733 строк.
+Итого: 31 модулей, 13870 строк.
 <!-- auto:end -->
 
 ## Инварианты

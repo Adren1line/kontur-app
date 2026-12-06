@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (225 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (116 из 341) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (226 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (116 из 342) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -220,6 +220,7 @@
 | `colPoly` | `src/blocks/building/structure/structure.js` | electrical (1) |
 | `placeOnCol` | `src/blocks/building/structure/structure.js` | commands (1) |
 | `structBox` | `src/blocks/building/structure/structure.js` | commands (1), hvac (1) |
+| `vedRoomRows` | `src/blocks/building/ved-building.js` | finishes (1) |
 | `hangerPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `liningProfPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `liningTrackPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
@@ -301,14 +302,14 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 38 / 277 | ок |
+| geometry | 0 | 39 / 278 | ок |
 | kernel | 0 | 24 / 60 | ок |
-| model | 1 | 38 / 186 | ок |
+| model | 1 | 39 / 188 | ок |
 | catalog | 2 | 5 / 5 | мимо depends |
 | checks | 2 | 2 / 2 | ок |
 | commands | 2 | 14 / 22 | ок |
 | routing | 2 | 7 / 11 | ок |
-| spec | 2 | 1 / 1 | ок |
+| spec | 2 | 2 / 3 | ок |
 | uikit | 2 | 25 / 69 | ок |
 | view2d | 2 | 23 / 62 | ок |
 | view3d | 2 | 20 / 35 | ок |
@@ -380,6 +381,7 @@
 | `src/blocks/building/structure/steel-profiles.js` | 269 | Catalogue of rolled and welded steel sections for columns and beams, timber and masonry presets, and section geometry |
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
 | `src/blocks/building/structure/structure.js` | 690 | Load-bearing structure: columns and beams |
+| `src/blocks/building/ved-building.js` | 200 | Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,… |
 | `src/blocks/building/walls/frame-parts.js` | 90 | Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to… |
 | `src/blocks/building/walls/gkl-sheets.js` | 126 | GKL sheet layout and stock packing for partitions and ceilings |
 | `src/blocks/building/walls/profiles.js` | 184 | Profiles (sections) for door/window frames, extensions and casings |
@@ -394,7 +396,7 @@
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 49 модулей, 24362 строк.
+Итого: 50 модулей, 24562 строк.
 <!-- auto:end -->
 
 ## Инварианты

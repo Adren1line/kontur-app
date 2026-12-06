@@ -809,6 +809,15 @@ Load-bearing structure: columns and beams
 | `structSpan` | 678 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
 | `structBox` | 683 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
 
+### src/blocks/building/ved-building.js (200 строк)
+
+Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `perim` | 21 | — | Perimeter of a polygon, m |
+| `vedRoomRows` | 25 | э | Rooms of the project: one row per floor zone — shared by the explication and the finishes statement (finishes/ved-finishes) (finishes 1) |
+
 ### src/blocks/building/walls/frame-parts.js (90 строк)
 
 Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to…

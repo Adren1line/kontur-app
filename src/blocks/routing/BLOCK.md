@@ -42,7 +42,7 @@ floor-outlets.js: напольные выходы — электрические
 | `devAt` | `src/blocks/routing/engineering-data.js` | agent (1), commands (1) |
 | `devCenter` | `src/blocks/routing/engineering-data.js` | electrical (1) |
 | `devF` | `src/blocks/routing/engineering-data.js` | plumbing (6), building (2), furniture (2), hvac (2), electrical (1), shell (1), view2d (1), view3d (1) |
-| `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (17), hvac (9), samples (3), shell (3), agent (2), furniture (2), plumbing (2), building (1), commands (1), network (1), view2d (1), view3d (1) |
+| `DEVK` | `src/blocks/routing/engineering-data.js` | electrical (18), hvac (9), samples (3), shell (3), agent (2), furniture (2), network (2), plumbing (2), building (1), commands (1), view2d (1), view3d (1) |
 | `devR` | `src/blocks/routing/engineering-data.js` | electrical (1), view2d (1) |
 | `devS` | `src/blocks/routing/engineering-data.js` | plumbing (4), hvac (2), building (1), shell (1), view2d (1) |
 | `DUCT_INS` | `src/blocks/routing/engineering-data.js` | hvac (1) |
@@ -60,7 +60,7 @@ floor-outlets.js: напольные выходы — электрические
 | `GPAL` | `src/blocks/routing/engineering-data.js` | shell (1) |
 | `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (6), commands (1), hvac (1), view2d (1) |
 | `LP` | `src/blocks/routing/engineering-data.js` | plumbing (10), hvac (7), building (4), furniture (3), heating (1) |
-| `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (4), commands (1), shell (1) |
+| `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (5), commands (1), shell (1) |
 | `methodZ` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (3), commands (1) |
 | `plen` | `src/blocks/routing/engineering-data.js` | building (2), electrical (2), finishes (2), hvac (2), heating (1), plumbing (1) |
 | `relinkWires` | `src/blocks/routing/engineering-data.js` | commands (1), drafting (1), shell (1) |
@@ -72,7 +72,7 @@ floor-outlets.js: напольные выходы — электрические
 | `VKCOL` | `src/blocks/routing/engineering-data.js` | hvac (2), shell (1) |
 | `VKCOL_OLD` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `VKINDS` | `src/blocks/routing/engineering-data.js` | shell (1) |
-| `wireLen` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (2), view2d (1) |
+| `wireLen` | `src/blocks/routing/engineering-data.js` | electrical (4), shell (2), view2d (1) |
 | `xfLocal` | `src/blocks/routing/engineering-data.js` | furniture (2), hvac (2), building (1), heating (1), plumbing (1) |
 | `flowAxisFit` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
 | `flowInfoProvider` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |

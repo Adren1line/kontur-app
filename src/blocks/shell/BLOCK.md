@@ -86,7 +86,7 @@
 | commands | 2 | 24 / 75 | ок |
 | io | 2 | 5 / 25 | ок |
 | routing | 2 | 5 / 29 | ок |
-| spec | 2 | 7 / 12 | ок |
+| spec | 2 | 7 / 22 | ок |
 | uikit | 2 | 31 / 83 | ок |
 | view2d | 2 | 24 / 77 | ок |
 | view3d | 2 | 13 / 59 | ок |
@@ -98,7 +98,7 @@
 | heating | 3b | 1 / 2 | ок |
 | hvac | 3b | 3 / 29 | ок |
 | plumbing | 3b | 8 / 57 | ок |
-| views | 3b | 8 / 44 | ок |
+| views | 3b | 8 / 56 | ок |
 | agent | 4 | 3 / 15 | мимо depends |
 | samples | 5 | 2 / 3 | мимо depends, выше слоем |
 
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 897 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 946 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
@@ -138,7 +138,7 @@
 | `src/ui/layers-panel.js` | 120 | Layers panel |
 | `src/ui/layout.js` | 602 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
 | `src/ui/match-props.js` | 443 | Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТВА / КС / MA): the properties of one object (the source) are written into other objects of the same kind (the recei… |
-| `src/ui/menubar.js` | 778 | Menu bar and small dialogs |
+| `src/ui/menubar.js` | 779 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 343 | Engineering dialog (groups, panel, collector) |
 | `src/ui/motion.js` | 134 | Small movements of the frame (docs/UI-LAYOUT.md, «Движение и материал»): the caption plaque beside a button of the tool column (it replaces the system `title`… |
 | `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
@@ -167,7 +167,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 518 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 43 модулей, 15682 строк.
+Итого: 43 модулей, 15732 строк.
 <!-- auto:end -->
 
 ## Инварианты

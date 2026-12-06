@@ -33,6 +33,24 @@ Checks of the finishes block (docs/validation.js runs them): tile layouts with n
 | `checkRule('mirror')` | 56 | — | the walk over all elements (sweep 'misc', see checks-building.js) |
 | `checkRule('curtain-niche')` | 66 | — | a curtain rail hidden in a ceiling: the niche is cut out of the ceilings it touches (sweep 'misc') |
 
+### src/blocks/finishes/curtains.js (816 строк)
+
+Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `crU` | 86 | — |  |
+| `crRows` | 92 | — | Axis offsets of the rows from the wall face |
+| `crZ` | 98 | — | Height of the rail top: the ceiling plane, the top of the niche, or the rod axis on the wall |
+| `crNicheW` | 104 | — | Width of the niche (the rails plus 40 mm on the room side) |
+| `crNicheD` | 109 | — | Depth of the niche above the ceiling plane, mm (the board of the niche rises by it) |
+| `crBars` | 113 | — | Bars of rail of one row for length L: [{len, n}], joints |
+| `crFix` | 130 | — | Fasteners: ceiling — every ≤ 500 mm, wall brackets — every ≤ 1200 mm (one bracket carries all rows) |
+| `XT.curtain` | 137 | — |  |
+| `curtainAtWindow` | 711 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 2) |
+| `mkCurtain` | 747 | — |  |
+| `defineTools: curtain` | 810 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
+
 ### src/blocks/finishes/evroplast-db.js (20 строк)
 
 Сечения карнизов, плинтусов и молдингов Европласт (162 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interi…
@@ -196,90 +214,6 @@ Cutting of tiles (wall tiles, floor tiles and porcelain, planks) for a layout: w
 | `defineTools: layorg` | 652 | — | Начало раскладки плитки — точка на стене или на полу, с привязками |
 | `initLayoutView` | 660 | э | Wires the module: the buttons «Раскладка детально» / «Начало…» in Properties (shell 1) |
 
-### src/blocks/finishes/profiles-api.js (16 строк)
-
-Writes into the key S.profiles that the block `finishes` owns, as functions: other blocks call these instead of assigning S.profiles themselves
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `profilesSet` | 10 | э | S.profiles = arr: assigns this very array (samples 1, shell 1) |
-| `profilesPush` | 14 | э | S.profiles.push(p); returns the new length like push (shell 1) |
-
-### src/blocks/finishes/spec-finishes.js (42 строк)
-
-Specification section of the finishes block: the table «Отделка стен» — the surface finishes of the wall faces (paint, plaster, tiles …) and the finishing zone…
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `specSection('wall-finish')` | 12 | — | порядок 40, «Отделка стен» |
-
-### src/blocks/finishes/tiles.js (427 строк)
-
-Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `TILEF` | 17 | э | tile / porcelain generator: formats, joints, patterns, alignment, cutting with kerf, factory-edge-only vs offcut reuse, consumption (plumbing 1) |
-| `isTileK` | 36 | э | (building 1, plumbing 1) |
-| `tileCfg` | 37 | э | (building 1, plumbing 1) |
-| `tileDims` | 57 | — |  |
-| `tileLayoutAt` | 62 | — |  |
-| `tileAnchor` | 116 | — | Tile start for a manual point: the joint, the tile centre or the tile corner lies at v |
-| `tileOrigins` | 119 | — |  |
-| `minCutOf` | 133 | — |  |
-| `tileLayout` | 141 | э | (plumbing 1) |
-| `tilePack` | 178 | — | how many tiles the cut pieces really need: the cutting of every piece (blocks/finishes/layout-cut) |
-| `tileMiterLines` | 210 | — | Lines of the zone that get a 45° mitre (запил): the outer corners of the wall on this side, a free wall end, and the reveals of windows and… |
-| `wallEndOuter` | 242 | — | True when the face of side s turns round an outer corner at the wall end (or the wall ends freely there) |
-| `tileGrout` | 277 | э | (plumbing 1) |
-| `tileGlue` | 281 | э | (plumbing 1) |
-| `tileMeshes` | 284 | в |  |
-| `tileSVG` | 317 | — |  |
-| `tilePanel` | 343 | в |  |
-
-### src/blocks/finishes/trims.js (830 строк)
-
-Transition elements: plinths, shadow gaps, cornices
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `TRIMK` | 23 | э | (commands 1, furniture 1) |
-| `trimProfOpts` | 46 | — | Sections to choose for a trim: the document's and the built-in ones, and of a manufacturer's library only those of the zone of the trim (a… |
-| `trimProfiles` | 54 | э | (building 1) |
-| `trimWallPath` | 291 | э | (shell 1) |
-| `trimPts` | 309 | — |  |
-| `trimPath` | 312 | — |  |
-| `trimFree` | 318 | — | Detaches a wall trim (its current path becomes a free polyline) |
-| `trimLen` | 323 | — |  |
-| `trimChain` | 331 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
-| `trimWallAdd` | 361 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1) |
-| `trimSAt` | 400 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
-| `plParam` | 432 | — | Length parameter of the nearest point of a polyline (free trims) |
-| `plSub` | 452 | — |  |
-| `trimRemovePiece` | 474 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
-| `mkTrimGap` | 503 | — |  |
-| `defineTools: trimgap` | 561 | — | Удалить участок плинтуса / профиля между двумя точками |
-| `trimRound` | 569 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
-| `XT.trim` | 575 | — |  |
-
-### src/blocks/finishes/curtains.js (816 строк)
-
-Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,…
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `crU` | 86 | — |  |
-| `crRows` | 92 | — | Axis offsets of the rows from the wall face |
-| `crZ` | 98 | — | Height of the rail top: the ceiling plane, the top of the niche, or the rod axis on the wall |
-| `crNicheW` | 104 | — | Width of the niche (the rails plus 40 mm on the room side) |
-| `crNicheD` | 109 | — | Depth of the niche above the ceiling plane, mm (the board of the niche rises by it) |
-| `crBars` | 113 | — | Bars of rail of one row for length L: [{len, n}], joints |
-| `crFix` | 130 | — | Fasteners: ceiling — every ≤ 500 mm, wall brackets — every ≤ 1200 mm (one bracket carries all rows) |
-| `XT.curtain` | 137 | — |  |
-| `curtainAtWindow` | 711 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 2) |
-| `mkCurtain` | 747 | — |  |
-| `defineTools: curtain` | 810 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
-
 ### src/blocks/finishes/mirrors.js (542 строк)
 
 Mirror generator: shapes, frames, lighting, heating, mounting
@@ -363,3 +297,75 @@ Wall moldings: a profile is swept along a geometry drawn on the face of a wall
 | `defineTools: molding` | 933 | — | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке |
 | `mlChains` | 944 | в | Chain dimensions of a layout in face coordinates (x from the left end of the face, z from the floor): under every row of frames — from the… |
 | `migrate.step(order 20)` | 973 | — |  |
+
+### src/blocks/finishes/profiles-api.js (16 строк)
+
+Writes into the key S.profiles that the block `finishes` owns, as functions: other blocks call these instead of assigning S.profiles themselves
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `profilesSet` | 10 | э | S.profiles = arr: assigns this very array (samples 1, shell 1) |
+| `profilesPush` | 14 | э | S.profiles.push(p); returns the new length like push (shell 1) |
+
+### src/blocks/finishes/spec-finishes.js (42 строк)
+
+Specification section of the finishes block: the table «Отделка стен» — the surface finishes of the wall faces (paint, plaster, tiles …) and the finishing zone…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `specSection('wall-finish')` | 12 | — | порядок 40, «Отделка стен» |
+
+### src/blocks/finishes/tiles.js (427 строк)
+
+Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `TILEF` | 17 | э | tile / porcelain generator: formats, joints, patterns, alignment, cutting with kerf, factory-edge-only vs offcut reuse, consumption (plumbing 1) |
+| `isTileK` | 36 | э | (building 1, plumbing 1) |
+| `tileCfg` | 37 | э | (building 1, plumbing 1) |
+| `tileDims` | 57 | — |  |
+| `tileLayoutAt` | 62 | — |  |
+| `tileAnchor` | 116 | — | Tile start for a manual point: the joint, the tile centre or the tile corner lies at v |
+| `tileOrigins` | 119 | — |  |
+| `minCutOf` | 133 | — |  |
+| `tileLayout` | 141 | э | (plumbing 1) |
+| `tilePack` | 178 | — | how many tiles the cut pieces really need: the cutting of every piece (blocks/finishes/layout-cut) |
+| `tileMiterLines` | 210 | — | Lines of the zone that get a 45° mitre (запил): the outer corners of the wall on this side, a free wall end, and the reveals of windows and… |
+| `wallEndOuter` | 242 | — | True when the face of side s turns round an outer corner at the wall end (or the wall ends freely there) |
+| `tileGrout` | 277 | э | (plumbing 1) |
+| `tileGlue` | 281 | э | (plumbing 1) |
+| `tileMeshes` | 284 | в |  |
+| `tileSVG` | 317 | — |  |
+| `tilePanel` | 343 | в |  |
+
+### src/blocks/finishes/trims.js (830 строк)
+
+Transition elements: plinths, shadow gaps, cornices
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `TRIMK` | 23 | э | (commands 1, furniture 1) |
+| `trimProfOpts` | 46 | — | Sections to choose for a trim: the document's and the built-in ones, and of a manufacturer's library only those of the zone of the trim (a… |
+| `trimProfiles` | 54 | э | (building 1) |
+| `trimWallPath` | 291 | э | (shell 1) |
+| `trimPts` | 309 | — |  |
+| `trimPath` | 312 | — |  |
+| `trimFree` | 318 | — | Detaches a wall trim (its current path becomes a free polyline) |
+| `trimLen` | 323 | — |  |
+| `trimChain` | 331 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
+| `trimWallAdd` | 361 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1) |
+| `trimSAt` | 400 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
+| `plParam` | 432 | — | Length parameter of the nearest point of a polyline (free trims) |
+| `plSub` | 452 | — |  |
+| `trimRemovePiece` | 474 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
+| `mkTrimGap` | 503 | — |  |
+| `defineTools: trimgap` | 561 | — | Удалить участок плинтуса / профиля между двумя точками |
+| `trimRound` | 569 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
+| `XT.trim` | 575 | — |  |
+
+### src/blocks/finishes/ved-finishes.js (57 строк)
+
+Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model)
+
+Объявлений верхнего уровня нет.
