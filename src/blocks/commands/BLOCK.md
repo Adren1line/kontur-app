@@ -31,11 +31,11 @@
 | `commandsState` | `src/blocks/commands/commands.js` | shell (9), view2d (3), view3d (3), drafting (2), building (1), finishes (1), plumbing (1), views (1) |
 | `deliverPoint` | `src/blocks/commands/commands.js` | shell (2), view3d (1) |
 | `DEV_OPTS` | `src/blocks/commands/commands.js` | electrical (1) |
-| `endCmd` | `src/blocks/commands/commands.js` | shell (2), building (1), drafting (1), finishes (1), plumbing (1), views (1) |
+| `endCmd` | `src/blocks/commands/commands.js` | shell (3), building (1), drafting (1), finishes (1), plumbing (1), views (1) |
 | `eraseSel` | `src/blocks/commands/commands.js` | shell (5) |
-| `finishIf` | `src/blocks/commands/commands.js` | building (1), shell (1), view3d (1) |
+| `finishIf` | `src/blocks/commands/commands.js` | shell (2), building (1), view3d (1) |
 | `getBase` | `src/blocks/commands/commands.js` | shell (2), view2d (2), drafting (1), view3d (1) |
-| `kw` | `src/blocks/commands/commands.js` | building (5), drafting (5), hvac (3), furniture (2), network (2), views (2), electrical (1), finishes (1) |
+| `kw` | `src/blocks/commands/commands.js` | building (5), drafting (5), hvac (3), furniture (2), network (2), views (2), electrical (1), finishes (1), shell (1) |
 | `lastCmd` | `src/blocks/commands/commands.js` | shell (3) |
 | `mkDevice` | `src/blocks/commands/commands.js` | electrical (1), routing (1), view3d (1) |
 | `mkDuct` | `src/blocks/commands/commands.js` | hvac (1), shell (1) |
@@ -44,7 +44,7 @@
 | `mkWall` | `src/blocks/commands/commands.js` | io (1), view3d (1) |
 | `placeOnWall` | `src/blocks/commands/commands.js` | hvac (4), furniture (3), samples (3), plumbing (2), agent (1), electrical (1), heating (1), shell (1) |
 | `resolveCmd` | `src/blocks/commands/commands.js` | shell (2) |
-| `selEnts` | `src/blocks/commands/commands.js` | shell (7), drafting (5), plumbing (4), view2d (1), view3d (1) |
+| `selEnts` | `src/blocks/commands/commands.js` | shell (8), drafting (5), plumbing (4), view2d (1), view3d (1) |
 | `startCmd` | `src/blocks/commands/commands.js` | shell (11), drafting (4), finishes (2), views (2), building (1), electrical (1), hvac (1), io (1), network (1), plumbing (1) |
 | `wantsPoint` | `src/blocks/commands/commands.js` | shell (5), view2d (2), view3d (2), drafting (1), views (1) |
 | `mkFix` | `src/blocks/commands/element-commands.js` | plumbing (5), shell (1) |
@@ -55,7 +55,7 @@
 | `ray3` | `src/blocks/commands/element-commands.js` | view3d (1) |
 | `wallAt` | `src/blocks/commands/element-commands.js` | views (1) |
 | `zoom3` | `src/blocks/commands/element-commands.js` | view3d (1) |
-| `defineTools` | `src/blocks/commands/tools.js` | building (13), hvac (8), plumbing (7), shell (7), drafting (6), furniture (6), views (6), finishes (5), electrical (4), network (3), heating (1), routing (1), view3d (1) |
+| `defineTools` | `src/blocks/commands/tools.js` | building (13), hvac (8), shell (8), plumbing (7), drafting (6), furniture (6), views (6), finishes (5), electrical (4), network (3), heating (1), routing (1), view3d (1) |
 
 ## Зависимости
 

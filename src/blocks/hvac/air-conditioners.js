@@ -13,6 +13,7 @@ import { query, queryAny } from '../../core/query.js';
 import { prism3 } from '../../core/solids.js';
 import { XT } from '../../core/xt.js';
 import { lvCur } from '../building/index.js';
+import { heldZ, spanTop } from '../building/slabs/z-limit.js';
 import { libModel, libModelDef, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 import { defineTools, placeOnWall } from '../commands/index.js';
 import { LP, VKCOL, sysOf } from '../routing/index.js';
@@ -328,8 +329,8 @@ hvHooks.acLabel = acLabel;
 export function acZ(e) {
   const c = lvCur();
   const ceil = S.ceil || 2700;
-  if (e.kind === 'split') return e.z ?? ceil - 200 - acDim(e)[2];
-  if (e.kind === 'duct') return e.z ?? Math.round(Math.min(ceil + 80, avSlabU() - acDim(e)[2] - 20));
+  if (e.kind === 'split') return heldZ(e, 'z', e.z) ?? ceil - 200 - acDim(e)[2];
+  if (e.kind === 'duct') return heldZ(e, 'z', e.z) ?? Math.round(Math.min(ceil + 80, avSlabU() - acDim(e)[2] - 20));
   return ceil;
 }
 // route: indoor exit → user points → outdoor unit, all at the route height
@@ -654,6 +655,16 @@ export function acChecks(e) {
   return out;
 }
 XT.ac = {
+  /** The height of the bottom of the unit (`z`): the top of the body not above the top of the wall (a wall unit) / the underside of the slab (the others). */
+  zLim: (e, k) => {
+    if (k !== 'z' || (e.kind !== 'split' && e.kind !== 'duct')) return null;
+    return {
+      lo: 0,
+      hi: spanTop(e.p) - acDim(e)[2],
+      why: e.kind === 'split' ? 'верха стены (низа плиты)' : 'низа плиты',
+      whyLo: 'пола'
+    };
+  },
   /** Miniature of a row: the unit itself for its own rows «… кондиционер / сплит-система»; the flexible insert, the chambers, the breaker are its parts. */
   specThumb: (e, row) =>
     /^(Канальный|Настенная|Кассетный|Напольный|Колонный) (кондиционер|сплит)/i.test(row.name || ''),
@@ -815,7 +826,7 @@ XT.ac = {
     ctx.restore();
     climDrawPorts(e, ghost);
   },
-  k3: e => [S.ceil, lvCur().h, acModelReady(e)],
+  k3: e => [S.ceil, lvCur().h, acModelReady(e), acZ(e)],
   build3(e) {
     const mb = MB();
     acBuild(e, mb);

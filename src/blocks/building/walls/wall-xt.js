@@ -221,6 +221,21 @@ XT.wall = {
     );
   },
   set: (e, k, raw) => wallSetH(e, k, raw, log),
+  /** «Копирование свойств»: the finish of the sides А and Б (the panel edits it by its own selects). */
+  matchExtra: e => [
+    {
+      k: 'fa',
+      l: 'Отделка, сторона А',
+      g: 'mat',
+      put: dst => (e.fa ? (dst.fa = JSON.parse(JSON.stringify(e.fa))) : delete dst.fa)
+    },
+    {
+      k: 'fb',
+      l: 'Отделка, сторона Б',
+      g: 'mat',
+      put: dst => (e.fb ? (dst.fb = JSON.parse(JSON.stringify(e.fb))) : delete dst.fb)
+    }
+  ],
   group: e => {
     const t = typeOf(e);
     return (t ? t.name : `Стена ${fmt(e.th)} мм`) + `, h ${fmt(e.h)}`;

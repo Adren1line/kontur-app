@@ -13,6 +13,7 @@ import { query, queryAny } from '../../core/query.js';
 import { prism3 } from '../../core/solids.js';
 import { XT } from '../../core/xt.js';
 import { byId, isKnauf } from '../building/index.js';
+import { floorLo, holdBuild, spanTop } from '../building/slabs/z-limit.js';
 import { libModel, libModelInfo, libModelPut, libModelReady } from '../catalog/index.js';
 import { defineTools, placeOnWall } from '../commands/index.js';
 import { DEVK, LP, xfLocal } from '../routing/index.js';
@@ -166,6 +167,17 @@ export function tvChecks(e) {
   return out;
 }
 XT.tv = {
+  /** The height of the centre of the screen of a TV on a bracket (`zc`): the top of the set not above the underside of the finished ceiling, the bottom not under the clean floor. */
+  zLim: (e, k) => {
+    if (k !== 'zc' || e.mount !== 'wall' || !e.p) return null;
+    const H = tvDims(e).H;
+    return {
+      lo: floorLo(e.p) + H / 2,
+      hi: spanTop(e.p, { fin: true, host: e.host }) - H / 2,
+      why: 'чистового потолка',
+      whyLo: 'пола'
+    };
+  },
   /** Miniature of a row: the TV for the row «Телевизор …» (the bracket and the anchors are its parts). */
   specThumb: (e, row) => /^Телевизор/.test(row.name || ''),
   layer: 'Мебель',
@@ -401,3 +413,4 @@ defineTools({
     help: 'Телевизор: точка у стены; кронштейн стационарный, наклонный или телескопический.'
   }
 });
+holdBuild(XT.tv, ['zc']);

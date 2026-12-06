@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/drafting/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/drafting/annot-xt.js (234 строк)
+### src/blocks/drafting/annot-xt.js (239 строк)
 
 XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m…
 
@@ -10,7 +10,7 @@ XT.dim, XT.text — the linear dimension and the text in the registry of element
 |---|---|---|---|
 | `drawDimEnds` | 22 | — | Draws the endings of a dimension line: lines, filled arrows and dots (dimEndPrims) |
 | `XT.dim` | 40 | — |  |
-| `XT.text` | 151 | — |  |
+| `XT.text` | 154 | — |  |
 
 ### src/blocks/drafting/annotations.js (319 строк)
 
@@ -138,27 +138,25 @@ Inquiry commands: distance, area, point coordinates
 | `defineTools: inquiry` | 122 | — | Измерить: расстояние, площадь, координаты |
 | `defineTools: dim` | 131 | — | Размеры: линейный, параллельный, угловой, радиус, диаметр, цепь, базовый |
 
-### src/blocks/drafting/modify-commands.js (548 строк)
+### src/blocks/drafting/modify-commands.js (506 строк)
 
 Modify commands: mirror, scale, stretch, lengthen, match properties
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `reflectFn` | 24 | — |  |
-| `mirrorEnt` | 32 | — |  |
-| `mkMirror` | 42 | — |  |
-| `scaleEnt` | 156 | — |  |
-| `mkScale` | 167 | — |  |
-| `stretchEnt` | 257 | — |  |
-| `stretchEnt0` | 261 | — |  |
-| `mkStretch` | 285 | — |  |
-| `mkLengthen` | 380 | — |  |
-| `mkMatchProp` | 481 | — |  |
-| `defineTools: mirror` | 518 | — | Зеркало |
-| `defineTools: scale` | 524 | — | Масштаб |
-| `defineTools: stretch` | 530 | — | Растянуть |
-| `defineTools: lengthen` | 536 | — | Увеличить (изменить длину) |
-| `defineTools: matchprop` | 542 | — | Копировать свойства |
+| `reflectFn` | 23 | — |  |
+| `mirrorEnt` | 31 | — |  |
+| `mkMirror` | 41 | — |  |
+| `scaleEnt` | 155 | — |  |
+| `mkScale` | 166 | — |  |
+| `stretchEnt` | 256 | — |  |
+| `stretchEnt0` | 260 | — |  |
+| `mkStretch` | 284 | — |  |
+| `mkLengthen` | 379 | — |  |
+| `defineTools: mirror` | 482 | — | Зеркало |
+| `defineTools: scale` | 488 | — | Масштаб |
+| `defineTools: stretch` | 494 | — | Растянуть |
+| `defineTools: lengthen` | 500 | — | Увеличить (изменить длину) |
 
 ### src/blocks/drafting/modify.js (1221 строк)
 

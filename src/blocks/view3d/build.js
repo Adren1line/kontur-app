@@ -186,6 +186,11 @@ export function pick3(ev) {
     return;
   }
   const h = hit3(ev);
+  // a command that takes the clicked objects itself (КОПИРОВАТЬСВОЙСТВА)
+  if (commandsState.cmd && commandsState.cmd.pickEnts) {
+    if (h) finishIf(commandsState.cmd.pickEnts([h.e], 'click'));
+    return;
+  }
   if (!h) {
     if (!ev.shiftKey) selClear();
   } else if (ev.shiftKey) {

@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (225 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (115 из 340) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (225 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (116 из 341) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -114,7 +114,7 @@
 | `winHinges` | `src/blocks/building/openings/window-parts.js` | view3d (1) |
 | `winSashRing` | `src/blocks/building/openings/window-parts.js` | view3d (1) |
 | `winSill` | `src/blocks/building/openings/window-parts.js` | view3d (1) |
-| `defWinCfg` | `src/blocks/building/openings/windows.js` | samples (3), agent (1), commands (1), io (1) |
+| `defWinCfg` | `src/blocks/building/openings/windows.js` | samples (3), agent (1), commands (1), io (1), shell (1) |
 | `hingeAtHigh` | `src/blocks/building/openings/windows.js` | view2d (1), view3d (1) |
 | `SILL_M` | `src/blocks/building/openings/windows.js` | view2d (1), view3d (1) |
 | `winDoorToggle` | `src/blocks/building/openings/windows.js` | samples (1) |
@@ -163,7 +163,7 @@
 | `levelsState` | `src/blocks/building/slabs/levels.js` | samples (2), io (1) |
 | `LV` | `src/blocks/building/slabs/levels.js` | views (4), io (3), hvac (2), samples (2), electrical (1), shell (1) |
 | `lvById` | `src/blocks/building/slabs/levels.js` | — |
-| `lvCur` | `src/blocks/building/slabs/levels.js` | hvac (6), plumbing (4), samples (3), commands (2), electrical (2), io (2), heating (1), shell (1), view3d (1) |
+| `lvCur` | `src/blocks/building/slabs/levels.js` | hvac (6), plumbing (5), samples (3), commands (2), electrical (2), io (2), heating (1), shell (1), view3d (1) |
 | `lvEntById` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `lvMark` | `src/blocks/building/slabs/levels.js` | plumbing (1) |
 | `openLevels` | `src/blocks/building/slabs/levels.js` | shell (2) |
@@ -185,7 +185,7 @@
 | `secondLight` | `src/blocks/building/slabs/second-light.js` | shell (2) |
 | `slabCsgMeshes` | `src/blocks/building/slabs/second-light.js` | view3d (1) |
 | `slabPierce` | `src/blocks/building/slabs/second-light.js` | view3d (1) |
-| `slabUnder` | `src/blocks/building/slabs/second-light.js` | electrical (2), hvac (1) |
+| `slabUnder` | `src/blocks/building/slabs/second-light.js` | electrical (2), plumbing (2), hvac (1) |
 | `sholePoly` | `src/blocks/building/slabs/slab-openings.js` | electrical (1) |
 | `slabHoleAt` | `src/blocks/building/slabs/slab-openings.js` | commands (1) |
 | `wallSpecArea` | `src/blocks/building/spec-building.js` | finishes (1) |
@@ -288,7 +288,7 @@
 | `rectSub` | `src/blocks/building/walls/walls.js` | finishes (2), plumbing (2), view3d (1), views (1) |
 | `RFK` | `src/blocks/building/walls/walls.js` | shell (1) |
 | `RFLIM` | `src/blocks/building/walls/walls.js` | shell (1) |
-| `syncWalls` | `src/blocks/building/walls/walls.js` | shell (4) |
+| `syncWalls` | `src/blocks/building/walls/walls.js` | shell (5) |
 | `wallFrame` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `wallInfo` | `src/blocks/building/walls/walls.js` | finishes (11), plumbing (9), furniture (4), electrical (3), commands (2), hvac (2), samples (2), view3d (2), agent (1), heating (1), io (1), network (1), shell (1), view2d (1), views (1) |
 | `wallNiches` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
@@ -357,8 +357,8 @@
 | `src/blocks/building/openings/glass.js` | 491 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
 | `src/blocks/building/openings/opening-panels.js` | 551 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
 | `src/blocks/building/openings/opening-place.js` | 124 | Placing a door, a window or an opening on a wall: the wall under a point, a free place beside the neighbours, and the re-hosting of an opening that is moved or… |
-| `src/blocks/building/openings/opening-xt.js` | 182 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
-| `src/blocks/building/openings/openings.js` | 691 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
+| `src/blocks/building/openings/opening-xt.js` | 202 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
+| `src/blocks/building/openings/openings.js` | 711 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
 | `src/blocks/building/slabs/ceilings.js` | 877 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
@@ -390,11 +390,11 @@
 | `src/blocks/building/walls/wall-niches.js` | 533 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 426 | Wall types: Knauf systems and layered walls, materials, finishes |
-| `src/blocks/building/walls/wall-xt.js` | 383 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
+| `src/blocks/building/walls/wall-xt.js` | 398 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 49 модулей, 24307 строк.
+Итого: 49 модулей, 24362 строк.
 <!-- auto:end -->
 
 ## Инварианты

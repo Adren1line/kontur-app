@@ -30,7 +30,7 @@ export const WSDEF = [
     ab: 'Черч.',
     g: [
       ['Рисование', ['line', 'pline', 'rect', 'circle', 'arc', 'xline', 'point', 'hatch']],
-      ['Изменение', ['offset', 'mirror', 'array', 'scale', 'trimx', 'fillet', 'break', 'matchprop', 'divide']],
+      ['Изменение', ['offset', 'mirror', 'array', 'scale', 'trimx', 'fillet', 'break', 'divide']],
       ['Оформление', ['dim', 'text', 'note', 'inquiry']]
     ]
   },
@@ -157,7 +157,6 @@ export const TLBL = {
   trimx: 'Обрезать',
   fillet: 'Сопряжение',
   break: 'Разорвать',
-  matchprop: 'По образцу',
   divide: 'Поделить',
   dim: 'Размер',
   text: 'Текст',

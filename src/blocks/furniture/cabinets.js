@@ -11,6 +11,7 @@ import { add, ang, dist, inPoly, mul, polar, sub } from '../../core/geom.js';
 import { addEnt, changed } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { XT } from '../../core/xt.js';
+import { heldZ, spanTop } from '../building/slabs/z-limit.js';
 import { defineTools, placeOnWall } from '../commands/index.js';
 import { LP, devF, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
@@ -465,12 +466,22 @@ function cabOwnForm(e) {
     ]
   ]);
 }
+/** The bottom of a cabinet (`z`, mm from the floor) held under the finished ceiling: a wall cabinet is never drawn above it. */
+const cabZ = e => heldZ(e, 'z', +e.z || 0);
 XT.cab = {
+  /** `z` (a wall cabinet) and `cfg.h`: the top of the cabinet not above the underside of the finished ceiling (the slab where there is no ceiling). */
+  zLim: (e, k) => {
+    if (!e.p || !e.cfg) return null;
+    const fin = spanTop(e.p, { fin: true, host: e.host });
+    if (k === 'z') return { lo: 0, hi: Math.max(0, fin - (+e.cfg.h || 0)), why: 'чистового потолка', whyLo: 'пола' };
+    if (k === 'cfg.h') return { hi: Math.max(0, fin - (+e.z || 0)), why: 'чистового потолка' };
+    return null;
+  },
   layer: 'Мебель',
   prims: e => closedSegs(cabPoly(e)),
   dist: (e, p) => (inPoly(p, cabPoly(e)) ? -0.3 : null),
   inside: (e, p) => inPoly(p, cabPoly(e)),
-  surf: e => [{ poly: cabPoly(e), top: (e.z || 0) + (+e.cfg.h || 0) }],
+  surf: e => [{ poly: cabPoly(e), top: cabZ(e) + (+e.cfg.h || 0) }],
   keys: e => [{ p: e.p, k: 'ins' }, ...cabPoly(e).map(p => ({ p, k: 'end' }))],
   sample: e => cabPoly(e),
   map: (n, e, f, dA) => {
@@ -537,11 +548,11 @@ XT.cab = {
     }
     ctx.restore();
   },
-  k3: e => [hwReady()],
+  k3: e => [hwReady(), cabZ(e)],
   build3(e) {
     const c = e.cfg;
     const R = cabParts(c);
-    const xf0 = xfLocal(e, e.z || 0);
+    const xf0 = xfLocal(e, cabZ(e));
     const mb = MB((x, y, z) => xf0(x - c.w / 2, y, z));
     cabBuild(c, mb, R);
     return meshGroup(mb.meshes(), { edges: true });

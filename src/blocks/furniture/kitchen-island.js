@@ -20,6 +20,7 @@ import { query, queryAny } from '../../core/query.js';
 import { slabCut, slabXY } from '../../core/solids.js';
 import { XT } from '../../core/xt.js';
 import { byId, wallInfo } from '../building/index.js';
+import { spanTop } from '../building/slabs/z-limit.js';
 import { defineTools, kw, placeOnWall } from '../commands/index.js';
 import { LP, devF } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
@@ -1328,6 +1329,11 @@ function islandBuild(e) {
 }
 
 XT.kisland = {
+  /** The height of the worktop / the bar step / the table (`cfg.H`, `cfg.barH`, `cfg.tH`): not above the underside of the finished ceiling. */
+  zLim: (e, k) =>
+    e.p && (k === 'cfg.H' || k === 'cfg.barH' || k === 'cfg.tH')
+      ? { hi: spanTop(e.p, { fin: true }), why: 'чистового потолка' }
+      : null,
   layer: 'Кухня',
   prims: e => {
     const r = [];

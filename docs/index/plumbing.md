@@ -71,7 +71,7 @@ Baths: built-in (screen/podium) and freestanding
 | `bathFinFields` | 1051 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
 | `bathMigrate` | 1114 | — |  |
 
-### src/blocks/plumbing/checks-plumbing.js (403 строк)
+### src/blocks/plumbing/checks-plumbing.js (436 строк)
 
 Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa…
 
@@ -80,15 +80,17 @@ Checks of the plumbing block (docs/validation.js runs them): a socket close to a
 | `checkRule('dev-socket-bath')` | 38 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
 | `checkRule('fix-manifold')` | 65 | — | порядок 40 |
 | `checkRule('pipe')` | 115 | — | порядок 42 |
-| `checkRule('fix-screed')` | 191 | — | порядок 44 |
-| `checkRule('fix-ports')` | 211 | — | порядок 48 |
-| `checkRule('fix-wm-access')` | 275 | — | Access to the water and drain points of a washer / dryer / drying cabinet (order 49): a point behind the body (its width + 30 mm and up to… |
-| `checkRule('fix-migrated')` | 311 | — | A TECE module that left the catalog (order 44): the project had an installation or a module that the program drew itself (no model of the m… |
-| `checkRule('fix-vtrap')` | 335 | — | The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must… |
-| `checkRule('fix-riserk')` | 364 | — | The sewer riser of POLO-KAL NG (order 46): the fittings that do not fit under one another at the given heights are moved down by the layout… |
-| `checkRule('screeds')` | 374 | — | порядок 70 |
-| `checkRule('pipe-crossings')` | 375 | — | порядок 72 |
-| `checkRule('fix-drain-tece')` | 378 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
+| `pipeZIssue` | 192 | — | A pipe whose axis (with the insulation) goes into the slab over it or under it (a riser through the slab and a pipe «в стяжке» are not judg… |
+| `checkRule('pipe-z')` | 217 | — | порядок 43 |
+| `checkRule('fix-screed')` | 224 | — | порядок 44 |
+| `checkRule('fix-ports')` | 244 | — | порядок 48 |
+| `checkRule('fix-wm-access')` | 308 | — | Access to the water and drain points of a washer / dryer / drying cabinet (order 49): a point behind the body (its width + 30 mm and up to… |
+| `checkRule('fix-migrated')` | 344 | — | A TECE module that left the catalog (order 44): the project had an installation or a module that the program drew itself (no model of the m… |
+| `checkRule('fix-vtrap')` | 368 | — | The sleeve of a built-in trap Viega (order 47): its length is 20–60 mm, so the finish in front of the structural face of the host wall must… |
+| `checkRule('fix-riserk')` | 397 | — | The sewer riser of POLO-KAL NG (order 46): the fittings that do not fit under one another at the given heights are moved down by the layout… |
+| `checkRule('screeds')` | 407 | — | порядок 70 |
+| `checkRule('pipe-crossings')` | 408 | — | порядок 72 |
+| `checkRule('fix-drain-tece')` | 411 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
 
 ### src/blocks/plumbing/collector-legacy.js (66 строк)
 
@@ -805,7 +807,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 418 | э |  |
 | `initPipeNetwork` | 424 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1694 строк)
+### src/blocks/plumbing/pipes.js (1716 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -844,13 +846,14 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `pipeNearestOnPaths` | 749 | — | The nearest point of the swept paths of a pipe to the point c: { p (the point), u (unit direction of the piece there) }, or null for no path |
 | `pipePath3Base` | 765 | — |  |
 | `drawPipePlan` | 820 | — |  |
-| `XT.pipe` | 879 | — |  |
-| `pipePicker` | 1553 | — |  |
-| `pipePath3` | 1645 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeAxis3` | 1655 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
-| `pipeFittings` | 1664 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1670 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1682 | — | Трубопровод ХВС/ГВС/К |
+| `pipeZRoom` | 886 | в | The room of the axis of a pipe over its start point: between the top of the slab of the floor under it and the underside of the slab over i… |
+| `XT.pipe` | 892 | — |  |
+| `pipePicker` | 1575 | — |  |
+| `pipePath3` | 1667 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeAxis3` | 1677 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
+| `pipeFittings` | 1686 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1692 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1704 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (87 строк)
 

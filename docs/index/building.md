@@ -297,36 +297,37 @@ Placing a door, a window or an opening on a wall: the wall under a point, a free
 | `openingOff` | 98 | в | True when the copy n made by mapEnt cannot stand: it has no wall, or its place is taken (the openings in `except` are leaving) |
 | `openingOffGroup` | 108 | в | The openings of a group (pairs [original, copy made by map]) that cannot stand, judged by the final places of the whole group: first every… |
 
-### src/blocks/building/openings/opening-xt.js (182 строк)
+### src/blocks/building/openings/opening-xt.js (202 строк)
 
 XT.door and XT.window — the element types «door» and «window» in the registry of element types
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.door` | 100 | — |  |
-| `XT.window` | 164 | — |  |
+| `XT.door` | 102 | — |  |
+| `XT.window` | 175 | — |  |
 
-### src/blocks/building/openings/openings.js (691 строк)
+### src/blocks/building/openings/openings.js (711 строк)
 
 Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `opDefaults` | 65 | э | (agent 1) |
-| `opShapeName` | 83 | — |  |
-| `opOutline` | 89 | в | Outline of the opening in wall-local coordinates: x along the wall from −w/2 to +w/2 (centre at o.t), z from the floor |
-| `parsePolyStr` | 210 | — |  |
-| `isRectOutline` | 217 | — |  |
-| `opArea` | 220 | э | Area of the opening, m² (real outline) (shell 1) |
-| `opReveal` | 225 | — | Perimeter of the opening except the bottom on the floor (= length of reveals), mm; and the curved part of it |
-| `openingFills` | 244 | в | Parts of the bounding box of the opening that are wall again (above an arch, beside rounded corners…): polygons in wall-local (x, z), x mea… |
-| `opChains` | 274 | — | Upper chain (right → left) and lower chain (left → right) of the outline, centred local x, z from the floor |
-| `opFrame` | 304 | в | Frame of a shaped opening in a framed partition (centred local x, z): - runs: parts of the outline that are not on the lintel / sill line —… |
-| `prismXZ` | 353 | в | Extrudes a polygon given in wall-local (x, z) across the wall thickness y0…y1 (for the 3D wall) |
-| `XT.opening` | 370 | — |  |
-| `openingChecks` | 605 | в | Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL |
-| `mkPortal` | 625 | — |  |
-| `defineTools: portal` | 685 | — | Проём (прямоугольный, арка, фигурный) |
+| `opDefaults` | 66 | э | (agent 1) |
+| `opShapeName` | 84 | — |  |
+| `opOutline` | 90 | в | Outline of the opening in wall-local coordinates: x along the wall from −w/2 to +w/2 (centre at o.t), z from the floor |
+| `parsePolyStr` | 211 | — |  |
+| `isRectOutline` | 218 | — |  |
+| `opArea` | 221 | э | Area of the opening, m² (real outline) (shell 1) |
+| `opReveal` | 226 | — | Perimeter of the opening except the bottom on the floor (= length of reveals), mm; and the curved part of it |
+| `openingFills` | 245 | в | Parts of the bounding box of the opening that are wall again (above an arch, beside rounded corners…): polygons in wall-local (x, z), x mea… |
+| `opChains` | 275 | — | Upper chain (right → left) and lower chain (left → right) of the outline, centred local x, z from the floor |
+| `opFrame` | 305 | в | Frame of a shaped opening in a framed partition (centred local x, z): - runs: parts of the outline that are not on the lintel / sill line —… |
+| `prismXZ` | 354 | в | Extrudes a polygon given in wall-local (x, z) across the wall thickness y0…y1 (for the 3D wall) |
+| `XT.opening` | 371 | — |  |
+| `openingZLim` | 615 | в | The limit of the typed height `h` / the bottom `sill` of an opening (`XT.<type>.zLim` of an opening, a window, a door): the top (bottom + h… |
+| `openingChecks` | 625 | в | Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL |
+| `mkPortal` | 645 | — |  |
+| `defineTools: portal` | 705 | — | Проём (прямоугольный, арка, фигурный) |
 
 ### src/blocks/building/openings/window-parts.js (376 строк)
 
@@ -357,7 +358,7 @@ Window configurator model
 | `WPRE` | 39 | в |  |
 | `SILL_M` | 65 | э | (view2d 1, view3d 1) |
 | `SLOPE_T` | 70 | в |  |
-| `defWinCfg` | 71 | э | (samples 3, agent 1, commands 1, io 1) |
+| `defWinCfg` | 71 | э | (samples 3, agent 1, commands 1, io 1, shell 1) |
 | `winDoorDefaults` | 92 | в | Balcony door in a window (балконный блок): the door goes down to the floor, the window part keeps its sill |
 | `WDOOR_PANEL` | 95 | в |  |
 | `winDoorToggle` | 97 | э | Turns the balcony door on / off keeping the window part where it is: the opening grows down to the floor (samples 1) |
@@ -469,7 +470,7 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `LV` | 25 | э | levels (этажи) (views 4, io 3, hvac 2, samples 2, electrical 1, shell 1) |
-| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 4, samples 3, commands 2, electrical 2, io 2, heating 1, shell 1, view3d 1) |
+| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 5, samples 3, commands 2, electrical 2, io 2, heating 1, shell 1, view3d 1) |
 | `lvById` | 43 | э |  |
 | `lvSorted` | 46 | — |  |
 | `lvBelow` | 51 | в |  |
@@ -569,7 +570,7 @@ Roof — a visual element (no layers, no structure): over an outline (by points 
 | `lvWallH` | 136 | — | Height of the walls of a level (the most common one), or its floor-to-floor height less 300. |
 | `secondLight` | 149 | э | Command «Второй свет» on the selected walls of the current level: they rise to the top of the walls of the level above, and the walls of th… (shell 2) |
 | `ceilSlabTop` | 227 | э | Where a ceiling slab over the current level goes: its top (relative to the level floor) at the floor slab top of the level above (or the le… (commands 2) |
-| `slabUnder` | 247 | э | The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of t… (electrical 2, hvac 1) |
+| `slabUnder` | 247 | э | The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of t… (electrical 2, plumbing 2, hvac 1) |
 
 ### src/blocks/building/slabs/slab-openings.js (331 строк)
 
@@ -977,14 +978,14 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `docDefaults.wtypes` | 405 | — | → defaultWallTypes |
 | `migrate.step(order 10)` | 407 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (383 строк)
+### src/blocks/building/walls/wall-xt.js (398 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.wall` | 40 | — |  |
-| `wallCoreCol` | 376 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `wallCoreCol` | 391 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
 ### src/blocks/building/walls/walls.js (1465 строк)
 
@@ -1014,7 +1015,7 @@ Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openin
 | `prismL` | 360 | э | (finishes 1, view3d 1, views 1) |
 | `wallPieces` | 409 | э | (view3d 1, views 1) |
 | `wallInfo` | 423 | э | (finishes 11, plumbing 9, furniture 4, electrical 3, commands 2, hvac 2, samples 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
-| `syncWalls` | 463 | э | (shell 4) |
+| `syncWalls` | 463 | э | (shell 5) |
 | `doorMass` | 527 | э | (shell 1) |
 | `rfOf` | 531 | — |  |
 | `rectSub` | 538 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |

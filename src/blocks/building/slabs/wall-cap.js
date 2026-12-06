@@ -35,7 +35,11 @@ function levelList() {
   const x = S.x && S.x.lv;
   if (!x || !x.list || !x.list.length)
     return [
-      { lv: { id: 0, z: 0, h: (S.ceil || 2700) + 300, top: -(S.x.screed || 80), slab: 200 }, arr: S.ents, up: null }
+      {
+        lv: { id: 0, z: 0, h: (S.ceil || 2700) + 300, top: -((S.x && S.x.screed) || 80), slab: 200 },
+        arr: S.ents,
+        up: null
+      }
     ];
   const s = x.list.slice().sort((a, b) => a.z - b.z);
   return s.map((lv, i) => ({ lv, arr: lvArr(lv.id), up: s[i + 1] || null }));
@@ -43,7 +47,7 @@ function levelList() {
 /** The entry of the level being worked on (the open one, or the one swapped in by `withLevel`). */
 function curEntry() {
   const all = levelList();
-  const id = WLV != null ? WLV : S.x.lv ? S.x.lv.cur : 0;
+  const id = WLV != null ? WLV : S.x && S.x.lv ? S.x.lv.cur : 0;
   return all.find(l => l.lv.id === id) || all[0];
 }
 /**

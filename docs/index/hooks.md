@@ -9,9 +9,9 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 10 | (встроена) | src/blocks/view2d/render.js:2335 | view2d |
-| 20 | (встроена) | src/ui/side-panel.js:529 | shell |
+| 20 | (встроена) | src/ui/side-panel.js:530 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1242 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1247 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 
 ## guardChange
@@ -40,7 +40,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/levels.js:534 | building |
-| 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/wall-cap.js:298 | null |
+| 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/wall-cap.js:302 | null |
 | 50 (по умолчанию) | (встроена) | src/blocks/view2d/viewport.js:165 | view2d |
 | 50 (по умолчанию) | (встроена) | src/blocks/views/sheet-win.js:164 | views |
 
@@ -75,7 +75,7 @@
 | `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1680 | views | views 1 |
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:123) | src/ui/layout.js:133 | shell | shell 1 |
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
-| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:426 | shell | model 1 |
+| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:425 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:97) | src/ui/layout.js:115 | shell | view2d 1 |
 | `uiHooks.flowEpoch` | (встроена) | src/blocks/routing/flow-path.js:181 | routing | view3d 1 |
 | `uiHooks.flowFxBody` | flowFxBody (src/blocks/view3d/flow-fx.js:89) | src/blocks/view3d/flow-fx.js:871 | view3d | view3d 1 |
@@ -104,7 +104,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:715 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:722 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -152,7 +152,7 @@
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
-| 60 | (встроена) | src/blocks/furniture/cabinets.js:705 | furniture |
+| 60 | (встроена) | src/blocks/furniture/cabinets.js:716 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
@@ -220,14 +220,15 @@
 | 39 | `openings-overlap` |  | src/blocks/building/checks-building.js:107 | building |
 | 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:65 | plumbing |
 | 42 | `pipe` |  | src/blocks/plumbing/checks-plumbing.js:115 | plumbing |
-| 44 | `fix-migrated` |  | src/blocks/plumbing/checks-plumbing.js:311 | plumbing |
-| 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:191 | plumbing |
-| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:378 | plumbing |
-| 46 | `fix-riserk` |  | src/blocks/plumbing/checks-plumbing.js:364 | plumbing |
+| 43 | `pipe-z` |  | src/blocks/plumbing/checks-plumbing.js:217 | plumbing |
+| 44 | `fix-migrated` |  | src/blocks/plumbing/checks-plumbing.js:344 | plumbing |
+| 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:224 | plumbing |
+| 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:411 | plumbing |
+| 46 | `fix-riserk` |  | src/blocks/plumbing/checks-plumbing.js:397 | plumbing |
 | 46 | `fix-socket` |  | src/blocks/electrical/checks-electrical.js:112 | electrical |
-| 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:335 | plumbing |
-| 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:211 | plumbing |
-| 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:275 | plumbing |
+| 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:368 | plumbing |
+| 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:244 | plumbing |
+| 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:308 | plumbing |
 | 50 | `wall` |  | src/blocks/building/checks-building.js:148 | building |
 | 52 | `load` |  | src/blocks/building/checks-building.js:195 | building |
 | 54 | `reinf` |  | src/blocks/building/checks-building.js:212 | building |
@@ -238,8 +239,8 @@
 | 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:142 | electrical |
 | 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:143 | electrical |
 | 68 | `level-risers` |  | src/blocks/electrical/checks-electrical.js:144 | electrical |
-| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:374 | plumbing |
-| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:375 | plumbing |
+| 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:407 | plumbing |
+| 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:408 | plumbing |
 | 73 | `leak-sensors` |  | src/blocks/plumbing/leak-sensors.js:537 | plumbing |
 | 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:145 | electrical |
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:243 | building |
@@ -288,6 +289,7 @@
 | `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
 | `net` | 14 | да | engineering network for the network view ('el', 'water', …) |
 | `inside` | 13 | да | point-in-element test for window/crossing selection |
+| `zLim` | 12 | да | the range of the typed value of the height field `key` (v59.164): the form and `fieldSet` hold the value inside it with a note in the log,… |
 | `anno` | 10 | да | annotation (not part of the model) |
 | `k3own` | 9 | да | k3 returns the whole key (the key is JSON(k3)); otherwise the key is JSON([e, k3(e)]) |
 | `mirror` | 7 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
@@ -302,6 +304,7 @@
 | `get` | 4 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `name` | 4 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `followPorts` | 3 | нет |  |
+| `matchExtra` | 3 | да | properties the panel shows by its own controls: [{k, l, g, put(dst)}] — put writes the property of e into dst |
 | `portsOf` | 3 | нет |  |
 | `struct` | 3 | да | load-bearing structure |
 | `accessPoints` | 2 | да | points a revision hatch must reach |
@@ -310,6 +313,8 @@
 | `furn` | 2 | нет |  |
 | `k3tail` | 2 | да | string appended to the cache key (what the model depends on besides k3: cables ending in a box, hops of a wire); '' = nothing |
 | `ledSegs` | 2 | нет |  |
+| `like` | 2 | да | are two elements of this type «alike» for the tool «Копирование свойств» (default: the same `kind`; dim — always, pipe — the same family of… |
+| `matchStyle` | 2 | да | all properties of the type are one group «Стиль текста / размера» for «Копирование свойств» |
 | `needsAccess` | 2 | да | why the element needs a revision hatch (blocks/building/structure/revision-hatches.js) |
 | `slabHole` | 2 | нет |  |
 | `surf` | 2 | да | surfaces that things can be placed over (tables, counters): plan polygon and height of the top above the floor, mm (the height checks of pe… |
@@ -331,3 +336,4 @@
 | `segs` | 1 | нет |  |
 | `topKind` | 1 | да | the switch of «Потолок» in 3D that hides the element ('beam' — «Ригели»; the other kinds are decided by view3d/cutaway.js) |
 | `zMax` | 1 | да | the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are… |
+| `matchSkip` | 0 | да | keys of the panel that «Копирование свойств» never copies for this type (links, a text that belongs to the object) |

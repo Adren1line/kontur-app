@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (884 строк)
+### src/app/boot.js (891 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 334 | — |  |
-| `uiHooks.redraw` | 715 | — |  |
+| `xBoot` | 336 | — |  |
+| `uiHooks.redraw` | 722 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -17,7 +17,7 @@ Project browser panel
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `groupName` | 17 | э | UI: project browser (views 3, drafting 2, building 1) |
+| `groupName` | 17 | э | UI: project browser (views 3, building 1, drafting 1) |
 | `renderBrowser` | 29 | в |  |
 | `initBrowserPanel` | 55 | в | Wires this module to the page (DOM events, initial UI state) |
 
@@ -78,7 +78,7 @@ Command line: log, prompt, input parsing, history
 | `initCommandLine` | 224 | в | Wires this module to the page (DOM events, initial UI state) |
 | `uiHooks.log` | 235 | — | → log |
 
-### src/ui/context-menu.js (232 строк)
+### src/ui/context-menu.js (241 строк)
 
 Context menu and clipboard (copy/paste/duplicate/select similar)
 
@@ -93,9 +93,9 @@ Context menu and clipboard (copy/paste/duplicate/select similar)
 | `cmdOptions` | 112 | — |  |
 | `sendInput` | 121 | в |  |
 | `showCtx` | 126 | э | (view3d 1) |
-| `CTX` | 220 | в |  |
-| `cmdTitle` | 221 | — |  |
-| `initContextMenu` | 228 | в | Wires this module to the page (DOM events, initial UI state) |
+| `CTX` | 229 | в |  |
+| `cmdTitle` | 230 | — |  |
+| `initContextMenu` | 237 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/forms.js (118 строк)
 
@@ -262,6 +262,25 @@ Menu bar and small dialogs
 | `openAbout` | 709 | — |  |
 | `initMenubar` | 722 | в | Wires this module to the page (DOM events, initial UI state) |
 
+### src/ui/match-props.js (443 строк)
+
+Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТВА / КС / MA): the properties of one object (the source) are written into other objects of the same kind (the recei…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `kindName` | 79 | — | The name of the kind of an object, as the panel shows it (device kind, fixture kind, «Стена» …) |
+| `likeEnt` | 90 | — | Are two objects alike — may the properties of a go into b? |
+| `plain` | 98 | — | Text of an HTML piece without tags |
+| `matchGroupOf` | 118 | — | The group of properties a control belongs to (MATCH_GROUPS): a text or a dimension — the style; a height mark — the height; then by the wor… |
+| `panelControls` | 133 | — | Controls of the panel of an element that write a path or a simple field: reads the HTML of XT.<type>.panel (data-x, data-f) |
+| `matchItems` | 176 | — | What of an element the tool can copy: its layer, the simple fields and the path controls of its panel, and the extras of its type (XT.<type… |
+| `matchGroupsOf` | 218 | — | The ids of the groups the source has (the window shows these) |
+| `writeItem` | 229 | — | Writes one item of the source into the receiver by the writer of the panel |
+| `applyMatchProps` | 268 | — | Copies the properties of the source into the receivers (the objects alike to it) as ONE step of the undo: every property of the chosen grou… |
+| `mkMatchProps` | 316 | — | The command «Копирование свойств»: the source (the selected object, or the first click), then clicks and boxes over the receivers; ends by… |
+| `initMatchProps` | 430 | в | Declares the tool: command, palette entry, icon, help (called once by app/boot.js; the tool sits in the common tools of the «Модель» bar) |
+| `defineTools: matchprop в initMatchProps` | 432 | — | Копирование свойств |
+
 ### src/ui/mep-dialog.js (343 строк)
 
 Engineering dialog (groups, panel, collector)
@@ -321,22 +340,22 @@ The base palette of the project: 120 RAL Classic colours with the nearest NCS an
 | `initPalette` | 279 | в | Wires the palette to every colour field of the page |
 | `palUsed` | 304 | в | Colours used in the project: hex → [elements]; scans the element, its cfg and their nested objects |
 
-### src/ui/pointer.js (515 строк)
+### src/ui/pointer.js (528 строк)
 
 Pointer input on the plan: pan, zoom, pinch, selection, grips
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `evPos` | 57 | — |  |
-| `updateCursor` | 61 | э | (view2d 1) |
-| `up` | 78 | — |  |
-| `touchCancel` | 128 | — |  |
-| `touchDown` | 133 | — |  |
-| `touchMove` | 179 | — |  |
-| `touchUp` | 211 | — | Returns true when the touch is fully handled here |
-| `initPointer` | 257 | в | Wires this module to the page (DOM events, initial UI state) |
-| `primaryDown` | 332 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
-| `initPointerRest` | 390 | — |  |
+| `evPos` | 58 | — |  |
+| `updateCursor` | 62 | э | (view2d 1) |
+| `up` | 82 | — |  |
+| `touchCancel` | 132 | — |  |
+| `touchDown` | 137 | — |  |
+| `touchMove` | 183 | — |  |
+| `touchUp` | 215 | — | Returns true when the touch is fully handled here |
+| `initPointer` | 265 | в | Wires this module to the page (DOM events, initial UI state) |
+| `primaryDown` | 340 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
+| `initPointerRest` | 403 | — |  |
 
 ### src/ui/profiles-dialog.js (589 строк)
 
@@ -358,7 +377,7 @@ Profiles dialog
 | `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
 | `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
-### src/ui/properties.js (762 строк)
+### src/ui/properties.js (771 строк)
 
 Properties panel of the selection
 
@@ -366,15 +385,15 @@ Properties panel of the selection
 |---|---|---|---|
 | `devDialogPanel` | 84 | э | Form of a device in the object dialog (XT.dev.dialogPanel): the fields, the block of mechanisms, the light options, the panel of its kind (electrical 1) |
 | `fieldsFor` | 92 | в |  |
-| `fieldGet` | 96 | — |  |
-| `heldUnderSlab` | 169 | — | A typed height held under the slab over the element (XT.<type>.zMax): above it the value is cut and the log says so |
-| `fieldSet` | 176 | в |  |
-| `titleSelects` | 425 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
-| `fitLongLabels` | 438 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
-| `propRow` | 450 | в |  |
-| `finRow` | 464 | — |  |
-| `updateProps` | 475 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
-| `toCatalog` | 720 | — |  |
+| `fieldGet` | 97 | в | The value a simple field of the panel shows (the type's own `get` first, then the generic reading) |
+| `heldUnderSlab` | 170 | — | A typed height held under the slab over the element (XT.<type>.zMax): above it the value is cut and the log says so |
+| `fieldSet` | 177 | в |  |
+| `titleSelects` | 434 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
+| `fitLongLabels` | 447 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
+| `propRow` | 459 | в |  |
+| `finRow` | 473 | — |  |
+| `updateProps` | 484 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
+| `toCatalog` | 729 | — |  |
 
 ### src/ui/recovery-ui.js (93 строк)
 
@@ -488,23 +507,23 @@ Short labels for the interface
 | `scan` | 240 | — |  |
 | `initShortLabels` | 247 | в | Watches the page and shortens labels as panels are rebuilt |
 
-### src/ui/side-panel.js (540 строк)
+### src/ui/side-panel.js (541 строк)
 
 Side panel: tools of the workspace, help, issues
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `renderTools` | 51 | в |  |
-| `formOf` | 141 | — | Device form from <html data-form> (desk when not set) |
-| `sideW` | 146 | — | Sets the width of the right panel (px); a width of 0 or less closes the panel |
-| `setSideOpen` | 160 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
-| `initSide` | 172 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
-| `renderWS` | 231 | э | (drafting 1, view3d 1) |
-| `renderHelp` | 462 | в |  |
-| `selectAndShow` | 470 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
-| `showTab` | 485 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
-| `renderIssues` | 497 | э | (checks 1) |
-| `afterChange(order 20)` | 529 | — |  |
+| `formOf` | 142 | — | Device form from <html data-form> (desk when not set) |
+| `sideW` | 147 | — | Sets the width of the right panel (px); a width of 0 or less closes the panel |
+| `setSideOpen` | 161 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
+| `initSide` | 173 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
+| `renderWS` | 232 | э | (drafting 1, view3d 1) |
+| `renderHelp` | 463 | в |  |
+| `selectAndShow` | 471 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
+| `showTab` | 486 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
+| `renderIssues` | 498 | э | (checks 1) |
+| `afterChange(order 20)` | 530 | — |  |
 
 ### src/ui/skins-panel.js (375 строк)
 
@@ -757,7 +776,7 @@ Wall types dialog
 | `ctConsHTML` | 628 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
 | `ctBind` | 659 | — |  |
 
-### src/ui/workspaces.js (519 строк)
+### src/ui/workspaces.js (518 строк)
 
 Workspaces (which tools are shown), tooltips, help texts, flyouts
 
@@ -767,17 +786,17 @@ Workspaces (which tools are shown), tooltips, help texts, flyouts
 | `WSDEF` | 26 | в | Workspaces |
 | `WS` | 137 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
 | `TLBL` | 144 | в | Short names of the toolbar buttons (shown next to the icons) |
-| `HELP` | 301 | в |  |
-| `CMDHELP` | 315 | э | (commands 1) |
-| `curWS` | 395 | э | (views 1) |
-| `setWS` | 401 | э | (electrical 1, hvac 1, views 1) |
-| `wsApply` | 416 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
-| `uiHooks.entAdded` | 426 | — |  |
-| `initWsView` | 432 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
-| `toolBtn` | 447 | в |  |
-| `FLY` | 469 | э | (commands 1) |
-| `flyMenu` | 484 | — |  |
-| `defineTools: finish` | 505 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
-| `defineTools: joinwalls` | 509 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
-| `defineTools: pline` | 513 | — | Полилиния: отрезки, дуги, скругление |
-| `defineTools: arc` | 516 | — | Дуга (варианты построения) |
+| `HELP` | 300 | в |  |
+| `CMDHELP` | 314 | э | (commands 1) |
+| `curWS` | 394 | э | (views 1) |
+| `setWS` | 400 | э | (electrical 1, hvac 1, views 1) |
+| `wsApply` | 415 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
+| `uiHooks.entAdded` | 425 | — |  |
+| `initWsView` | 431 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
+| `toolBtn` | 446 | в |  |
+| `FLY` | 468 | э | (commands 1) |
+| `flyMenu` | 483 | — |  |
+| `defineTools: finish` | 504 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
+| `defineTools: joinwalls` | 508 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
+| `defineTools: pline` | 512 | — | Полилиния: отрезки, дуги, скругление |
+| `defineTools: arc` | 515 | — | Дуга (варианты построения) |

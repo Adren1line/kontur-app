@@ -93,6 +93,30 @@ function bindSearch(el) {
     });
   });
 }
+/**
+ * A typed height held inside the limit of the type (`XT.<type>.zLim(e, key, value)` → `{lo, hi, why}`): the part over / under the limit is cut
+ * and the log says so. A type without the hook, or a field it does not limit: the value as it is.
+ * @param {object} e element
+ * @param {string} key field key (a path into the element)
+ * @param {number} v typed value, mm
+ * @returns {number} the value to take, mm
+ */
+export function zHold(e, key, v) {
+  const X = XT[e.type];
+  const r = X && X.zLim && typeof v === 'number' && isFinite(v) ? X.zLim(e, key, v) : null;
+  if (!r) return v;
+  if (v > (r.hi ?? Infinity)) {
+    const z = Math.floor(r.hi);
+    log(`${Math.round(v)} мм выше ${r.why || 'допустимого'}: принято ${z} мм`, true);
+    return z;
+  }
+  if (v < (r.lo ?? -Infinity)) {
+    const z = Math.ceil(r.lo);
+    log(`${Math.round(v)} мм ниже ${r.whyLo || 'допустимого'}: принято ${z} мм`, true);
+    return z;
+  }
+  return v;
+}
 export function xBindForm(el, e, after) {
   bindSearch(el);
   el.querySelectorAll('details.cfg').forEach(d =>
@@ -113,17 +137,32 @@ export function xBindForm(el, e, after) {
         if (inp.dataset.xt === 'n' && !isFinite(v)) return;
         if (inp.tagName === 'SELECT' && /^-?\d+(\.\d+)?$/.test(v) && typeof getPath(e, p) === 'number') v = +v;
         pushUndo();
-        const X = XT[e.type];
-        // connected things follow the ports of the element (duct ends at the spigots of a fitting)
-        const tok = X && X.portsOf ? X.portsOf(e) : null;
-        if (p === 'rotd') e.rot = v * D2R;
-        else setPathX(e, p, v);
-        if (X && X.onSet) X.onSet(e, p, v);
-        if (tok && X.followPorts) X.followPorts(e, tok);
-        if (after) after(p, v);
+        writeFormField(e, p, v, after);
         changed();
       })
   );
+}
+/**
+ * Writes one field of a path form into an element the way its panel does: the value into the path, connected things follow the ports of
+ * the element, then onSet of the type (no undo step and no changed() here: the caller owns them).
+ * @param {object} e element
+ * @param {string} p path of the field (the data-x of the control)
+ * @param {*} v value, already of the type the field holds
+ * @param {(p:string,v:*)=>void} [after] called after the write
+ */
+export function writeFormField(e, p, v, after) {
+  const X = XT[e.type];
+  // connected things follow the ports of the element (duct ends at the spigots of a fitting)
+  const tok = X && X.portsOf ? X.portsOf(e) : null;
+  if (p === 'rotd') e.rot = v * D2R;
+  else {
+    // the limit of the type by the slab / wall / floor (zLim) holds a height typed in the panel and one copied by «Копирование свойств» alike
+    v = zHold(e, p, v);
+    setPathX(e, p, v);
+  }
+  if (X && X.onSet) X.onSet(e, p, v);
+  if (tok && X.followPorts) X.followPorts(e, tok);
+  if (after) after(p, v);
 }
 export function setPathX(o, path, v) {
   const ks = path.split('.');

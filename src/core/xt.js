@@ -37,12 +37,17 @@
  * @property {(e,k)=>any} get             value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k]
  * @property {(e,k,raw)=>boolean} set    a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it
  * @property {(e)=>number} zMax           the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are held under it
+ * @property {(e,key,value)=>({lo?:number,hi?:number,why?:string,whyLo?:string}|null)} zLim the range of the typed value of the height field `key` (v59.164): the form and `fieldSet` hold the value inside it with a note in the log, the getter that draws it uses `heldZ` (building/slabs/z-limit.js); null — the field is not limited
  * @property {(e,path,value)=>void} onSet called after a form field changed (derived values, normalisation)
  * @property {(el,e,changed)=>void} bind     binds the controls of the panel after it was rendered (buttons, selects of its own)
  * @property {(e,action,el,button)=>void} action  buttons with data-xa="action" in the panel
  * @property {(e,row,ctx)=>any} specThumb  miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of the library, { sample: {k:'swatch', col, tile} } — a plate of a finish; undefined — the default rules; ctx = { first, primary } (primary: the row is the first row of every element it lists)
  * @property {(e,put)=>void} spec         specification rows: put(section, key, {name, u}, row => {row.q += …})
  * @property {(e,cat)=>[string,string,string|null]} ifc  IFC export: [class, predefined type, property set]
+ * @property {(a,b)=>boolean} like      are two elements of this type «alike» for the tool «Копирование свойств» (default: the same `kind`; dim — always, pipe — the same family of systems)
+ * @property {boolean} matchStyle        all properties of the type are one group «Стиль текста / размера» for «Копирование свойств»
+ * @property {string[]} matchSkip         keys of the panel that «Копирование свойств» never copies for this type (links, a text that belongs to the object)
+ * @property {(e)=>MatchItem[]} matchExtra  properties the panel shows by its own controls: [{k, l, g, put(dst)}] — put writes the property of e into dst
  * @property {(e)=>null|IfcSolid[]} ifcSolids  IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline), { k:'bar', a, b, w, h, col } (a rectangular bar between two points), { k:'ext', pts:[[x,y]], holes?, z0, depth, col } (a prism over a plan outline); null — use the mesh
  * Behaviour flags and hooks
  * @property {boolean} hosted             lives on a host element (e.host): moved/copied/deleted with it

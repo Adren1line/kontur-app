@@ -280,7 +280,7 @@ export const MENUS = [
       { n: 'Разорвать', k: 'BR', a: () => run('break') },
       { n: 'Соединить', k: 'J', a: () => run('join') },
       { n: 'Расчленить', k: 'X', a: () => run('explode') },
-      { n: 'Копировать свойства', k: 'MA', a: () => run('matchprop') },
+      { n: 'Копировать свойства', k: 'КС', a: () => run('matchprop') },
       { h: 'Стены' },
       { n: 'Стены по линиям', k: 'из DWG', a: () => wallsFromSelection(), d: () => !S.sel.size },
       { n: 'Состыковать стены', k: 'углы и примыкания', a: () => joinWallsCmd() },

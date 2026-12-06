@@ -11,7 +11,6 @@ import { changed, pushUndo } from '../../core/history.js';
 import { entsPush, newId } from '../../core/model-api.js';
 import { query } from '../../core/query.js';
 import { XT } from '../../core/xt.js';
-import { groupName } from '../../ui/browser-panel.js';
 import { defineTools, kw, selEnts } from '../commands/index.js';
 import { relinkWires } from '../routing/index.js';
 import { log } from '../uikit/index.js';
@@ -478,41 +477,6 @@ function mkLengthen() {
     }
   };
 }
-function mkMatchProp() {
-  let src = null;
-  return {
-    name: 'matchprop',
-    base: () => null,
-    noDyn: true,
-    prompt: () =>
-      !src
-        ? 'Выберите исходный объект:'
-        : 'Выберите объекты, которым передать свойства (слой; у текстов — высоту, у штриховок — образец) · Enter — готово:',
-    onPoint(p) {
-      const e = pickAt(p, () => true);
-      if (!e) return;
-      if (!src) {
-        src = e;
-        log('Источник: ' + groupName(e) + ' · слой ' + e.layer);
-        return;
-      }
-      pushUndo();
-      e.layer = src.layer;
-      if (src.type === 'text' && e.type === 'text') {
-        for (const k of ['h', 'ph', 'anno', 'font', 'bold', 'ital', 'align', 'wf', 'ls'])
-          if (src[k] !== undefined) e[k] = src[k];
-      }
-      if (src.type === 'hatch' && e.type === 'hatch') {
-        e.pat = src.pat;
-        e.ang = src.ang;
-        e.sc = src.sc;
-      }
-      changed();
-    },
-    onEnter: () => 'end'
-  };
-}
-
 /* ---------- tools ---------- */
 defineTools({
   mirror: {
@@ -538,11 +502,5 @@ defineTools({
     title: 'Увеличить (изменить длину) · УВЕЛИЧИТЬ / LEN',
     icon: '<path d="M3 13h9"/><path d="M12 13h5" stroke-dasharray="1.6 1.6"/><path d="M15 10.5l2.5 2.5-2.5 2.5"/>',
     help: 'Увеличить: щёлкните у изменяемого конца. [Приращение]/[Процент]/[Всего].'
-  },
-  matchprop: {
-    command: { t: 'КОПСВ', m: mkMatchProp, a: ['ma', 'matchprop', 'копсв', 'копироватьсв'] },
-    title: 'Копировать свойства · КОПСВ / MA',
-    icon: '<path d="M3 17l7-7M10 10l2-2 3 3-2 2zM13 5l2-2 3 3-2 2"/>',
-    help: 'Копировать свойства: исходный объект, затем объекты-получатели.'
   }
 });

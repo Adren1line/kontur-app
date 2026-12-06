@@ -19,6 +19,7 @@ import { addEnt, changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query, queryAny, queryFirst } from '../../core/query.js';
 import { XT } from '../../core/xt.js';
+import { heldZ, spanTop } from '../building/slabs/z-limit.js';
 import { defineTools, kw, mkDuct, placeOnWall } from '../commands/index.js';
 import { DEVK, FAMS, LP, devF, devS, ductW, secTxt, sysOf, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
@@ -162,7 +163,7 @@ const ahuVert = e =>
 /** The height of the unit's reference: ahu and plen — the bottom of the body, sil — its axis. */
 export function hvZ(e) {
   const ceil = S.ceil || 2700;
-  if (e.z != null && isFinite(+e.z)) return +e.z;
+  if (e.z != null && isFinite(+e.z)) return heldZ(e, 'z', +e.z);
   // everything hangs under the slab: above the suspended ceiling when there is room, never inside the slab
   const slab = avSlabU();
   const [, , H] = hvDim(e);
@@ -1103,6 +1104,17 @@ export function flexChecks(e) {
 
 /* ---------- element type ---------- */
 XT.hvu = {
+  /** The height of the unit (`z`: the bottom of the body, the axis of a reducer / tee / silencer): the top of the body not above the underside of the slab. */
+  zLim: (e, k) => {
+    if (k !== 'z') return null;
+    const H = hvDim(e)[2];
+    return {
+      lo: 0,
+      hi: spanTop(e.p) - (e.kind === 'red' || e.kind === 'tee' || e.kind === 'sil' ? H / 2 : H),
+      why: 'низа плиты',
+      whyLo: 'пола'
+    };
+  },
   /** Miniature of a row: the unit itself for its own row (the breaker, the sensor, the flexible inserts, the hanger are its parts; the grille of a plenum is shown with it). */
   specThumb: (e, row) => /^(Приточно-вытяжная установка|Шумоглушитель|Переход|Адаптер решётки)/.test(row.name || ''),
   net: 'vt',

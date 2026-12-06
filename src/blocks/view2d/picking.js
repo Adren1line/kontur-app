@@ -171,13 +171,23 @@ export function finishBox(sx, sy, shift) {
     y1: Math.max(a.y, b.y),
     turned
   };
+  const cmd = commandsState.cmd;
+  const got = [];
   for (const e of S.ents) {
     if (!pickable(e)) continue;
     if (win ? entInside(e, r) : entCross(e, r)) {
-      shift ? selDel(e.id) : selAdd(e.id);
+      if (cmd && cmd.pickEnts) got.push(e);
+      else shift ? selDel(e.id) : selAdd(e.id);
     }
   }
   pickingState.box = null;
+  // a command that takes the boxed objects itself (КОПИРОВАТЬСВОЙСТВА): they go to it, the selection stays
+  if (cmd && cmd.pickEnts) {
+    cmd.pickEnts(got, 'box');
+    refreshPrompt();
+    dirty();
+    return;
+  }
   selChanged();
   refreshPrompt();
 }

@@ -1129,6 +1129,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.167 — пределы высоты для окон, климата, радиаторов, мебели, штор и труб; инструмент «Копирование свойств»
+
+`building/slabs/z-limit.js` (`spanTop`, `floorLo`, `heldZ`, `holdBuild`), хук `XT.<тип>.zLim`, `zHold` (`uikit/forms.js`), `fieldSet` (`ui/properties.js`), `pipeZRoom` и проверка `pipe-z` (`plumbing`), `OP_TOP_GAP`.
+`ui/match-props.js` (`likeEnt`), хуки `XT.<тип>.like`, `matchExtra`, `matchSkip`, `writeFormField` (`uikit/forms.js`), `cmd.pickEnts`, `cmd.cursorFor`, `cmd.rightEnds`.
+
 ## v59.166 — сетка в окнах, «барабан» строки разреза, меню на телефоне, кнопки списков, чертёжный шрифт ГОСТ
 
 `ui/dialog-grid.js` (`initDialogGrid`, `fitDialogLabels`), `styles/zzzzzz-ui-rules.css`, `initDrum(el, pad)` и бросок мышью в `initHScroll` (`ui/hscroll.js`), `menuFit` по высоте и `fitInCard` (`ui/reveal.js`), `tools/font-sfd.py`, `src/fonts/KonturGOST-*.woff`, `fontShown` (`core/fonts.js`).

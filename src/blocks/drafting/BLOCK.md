@@ -107,7 +107,7 @@
 | hvac | 3b | 1 / 1 | мимо depends, выше слоем |
 | plumbing | 3b | 2 / 2 | мимо depends, выше слоем |
 | views | 3b | 1 / 2 | мимо depends, выше слоем |
-| shell | 4 | 6 / 8 | мимо depends, выше слоем |
+| shell | 4 | 5 / 7 | мимо depends, выше слоем |
 
 ## Нарушения границ
 
@@ -115,11 +115,11 @@
 
 | Вид | Что | Исходящие | Входящие |
 |---|---|---|---|
-| depends | импорт мимо depends | 17 / 24 | 12 / 21 |
-| layer | импорт из более высокого слоя | 10 / 13 | 6 / 14 |
+| depends | импорт мимо depends | 16 / 23 | 12 / 21 |
+| layer | импорт из более высокого слоя | 9 / 12 | 6 / 14 |
 | state | запись в чужой ключ S | 2 / 4 | — |
 | type | проверка чужого типа | 10 / 28 | 37 / 71 |
-| cycle | обратные рёбра циклов | 14 / 17 | 6 / 14 |
+| cycle | обратные рёбра циклов | 13 / 16 | 6 / 14 |
 
 ## События
 
@@ -131,7 +131,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/drafting/annot-xt.js` | 234 | XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m… |
+| `src/blocks/drafting/annot-xt.js` | 239 | XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m… |
 | `src/blocks/drafting/annotations.js` | 319 | Annotations: callouts (notes), section marks, node marks |
 | `src/blocks/drafting/arcs.js` | 188 | Arc command variants (3 points, start-centre-end, tangent…) |
 | `src/blocks/drafting/dim-commands.js` | 266 | Dimension commands: aligned, angular, radius, diameter, chain, baseline |
@@ -139,7 +139,7 @@
 | `src/blocks/drafting/dynamic-input.js` | 175 | Dynamic input (length/angle next to the cursor) and edge grips of polylines/rectangles/slabs |
 | `src/blocks/drafting/entities.js` | 599 | Drafting entity types: ellipse, spline, xline/ray, point, hatch, aligned/radial dimensions |
 | `src/blocks/drafting/inquiry-commands.js` | 143 | Inquiry commands: distance, area, point coordinates |
-| `src/blocks/drafting/modify-commands.js` | 548 | Modify commands: mirror, scale, stretch, lengthen, match properties |
+| `src/blocks/drafting/modify-commands.js` | 506 | Modify commands: mirror, scale, stretch, lengthen, match properties |
 | `src/blocks/drafting/modify.js` | 1221 | Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join |
 | `src/blocks/drafting/path-objects.js` | 158 | The drafting tools on objects drawn through points (wires, pipes, ducts, profiles, railings, tracks, AC lines, underfloor heating loops): trim, extend, break,… |
 | `src/blocks/drafting/phases.js` | 233 | Фазы элементов и упрощённое отображение |
@@ -150,7 +150,7 @@
 | `src/blocks/drafting/text.js` | 258 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
 | `src/blocks/drafting/vertex-edit.js` | 101 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
 
-Итого: 18 модулей, 6077 строк.
+Итого: 18 модулей, 6040 строк.
 <!-- auto:end -->
 
 ## Инварианты

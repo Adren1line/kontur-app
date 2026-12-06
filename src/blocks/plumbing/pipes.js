@@ -10,7 +10,7 @@ import { P, add, ang, clamp, cross, dist, dot, fmt, len, mid, mul, nrm, segPt, s
 import { MB, roundPath } from '../../core/mesh.js';
 import { XT } from '../../core/xt.js';
 import { hideMenus, placePop } from '../../ui/toolbar.js';
-import { byId, floorAt, lvCur } from '../building/index.js';
+import { byId, floorAt, lvCur, slabUnder } from '../building/index.js';
 import { hex2rgb, skinAnchors, skinGet, skinsState } from '../catalog/index.js';
 import { defineTools, mkPipe, pipeLen3, startCmd } from '../commands/index.js';
 import { LP, allInstPorts, plen, rgbHex } from '../routing/index.js';
@@ -876,7 +876,29 @@ function drawPipePlan(e, color, o, ghost, col0) {
     }
   }
 }
+/**
+ * The room of the axis of a pipe over its start point: between the top of the slab of the floor under it and the underside of the slab over it, the
+ * outer radius (with the insulation) kept clear. A pipe laid «в стяжке» (by the slab), a vertical run (a riser through the slab) and a pipe without
+ * points have none.
+ * @param {object} e pipe
+ * @returns {{lo:number,hi:number}|null} the lowest / highest axis height, mm
+ */
+export function pipeZRoom(e) {
+  if (!e.pts || e.pts.length < 2 || e.lay === 'screed') return null;
+  if (dist(e.pts[0], e.pts[1]) < 5) return null;
+  const r = e.d / 2 + insTh(e);
+  return { lo: lvCur().top + r, hi: slabUnder([e.pts[0]]) - r };
+}
 XT.pipe = {
+  /** «Отметка оси в начале» (`z`): the axis with the insulation between the slab of the floor and the underside of the slab over it. A sloping run is not cut: only the typed mark is held. */
+  zLim: (e, k) => {
+    const R = k === 'z' ? pipeZRoom(e) : null;
+    return R
+      ? { lo: R.lo, hi: R.hi, why: 'низа плиты (с учётом диаметра и изоляции)', whyLo: 'верха плиты пола' }
+      : null;
+  },
+  /** «Копирование свойств»: pipes of one family of systems (water, sewer, heating) — cold water into hot water yes, water into sewer no. */
+  like: (a, b) => (PSYS[a.sys] || PSYS.hvs).kind === (PSYS[b.sys] || PSYS.hvs).kind,
   net: e => (PSYS[e.sys] || PSYS.hvs).g,
   layer: 'Водоснабжение',
   prims: e => {

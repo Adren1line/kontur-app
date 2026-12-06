@@ -145,10 +145,15 @@ XT.dim = {
     else delete e.ds;
     return true;
   },
-  panel: e => `<dt>Значение</dt><dd>${dimGeom(e).txt}</dd>`
+  panel: e => `<dt>Значение</dt><dd>${dimGeom(e).txt}</dd>`,
+  /** All linear and aligned dimensions are one kind for «Копирование свойств» (the kind `al` / `h` / `v` is only how it is drawn). */
+  like: () => true,
+  matchStyle: true
 };
 
 XT.text = {
+  /** «Копирование свойств»: every property of a text is the style of the text. */
+  matchStyle: true,
   prims: e => closedSegs(textBoxE(e)),
   /** Inside the text box: distance 0 (outside — the generic distance to the box). */
   dist: (e, p) => (inPoly(p, textBoxE(e)) ? 0 : null),

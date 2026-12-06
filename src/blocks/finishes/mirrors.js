@@ -13,6 +13,7 @@ import { query, queryAny } from '../../core/query.js';
 import { prismPoly } from '../../core/solids.js';
 import { XT } from '../../core/xt.js';
 import { hatchFrame, isKnauf, wallInfo } from '../building/index.js';
+import { holdBuild, spanTop } from '../building/slabs/z-limit.js';
 import { defineTools } from '../commands/index.js';
 import { cR, esc, log, xGroups } from '../uikit/index.js';
 import { pathPoly, w2s } from '../view2d/index.js';
@@ -273,6 +274,14 @@ export function mirrorChecks(e) {
   return out;
 }
 XT.mirror = {
+  /** The bottom (`z`) and the height (`h`) of a mirror: the top not above the underside of the finished ceiling (the wall it hangs on). */
+  zLim: (e, k) => {
+    if (!e.p || (k !== 'z' && k !== 'h')) return null;
+    const fin = spanTop(e.p, { fin: true, host: e.host });
+    return k === 'z'
+      ? { lo: 0, hi: Math.max(0, fin - (+e.h || 0)), why: 'чистового потолка', whyLo: 'пола' }
+      : { hi: Math.max(0, fin - (+e.z || 0)), why: 'чистового потолка' };
+  },
   /** Miniature of a row: the mirror itself for the row «Зеркало …» (the LED strip, the power unit, the fixing are its parts). */
   specThumb: (e, row) => /^Зеркало/.test(row.name || ''),
   layer: 'Отделка',
@@ -529,3 +538,5 @@ defineTools({
     help: 'Зеркало: щёлкните на стене; шаблон, форма, подсветка, сенсор, подогрев, навеска — в свойствах.'
   }
 });
+// the 3D model of a mirror above the ceiling is drawn under it (a ceiling put in later)
+holdBuild(XT.mirror, ['z']);

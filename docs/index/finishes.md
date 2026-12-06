@@ -262,40 +262,40 @@ Transition elements: plinths, shadow gaps, cornices
 | `trimRound` | 569 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
 | `XT.trim` | 575 | — |  |
 
-### src/blocks/finishes/curtains.js (807 строк)
+### src/blocks/finishes/curtains.js (816 строк)
 
 Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `crU` | 85 | — |  |
-| `crRows` | 91 | — | Axis offsets of the rows from the wall face |
-| `crZ` | 97 | — | Height of the rail top: the ceiling plane, the top of the niche, or the rod axis on the wall |
-| `crNicheW` | 103 | — | Width of the niche (the rails plus 40 mm on the room side) |
-| `crNicheD` | 108 | — | Depth of the niche above the ceiling plane, mm (the board of the niche rises by it) |
-| `crBars` | 112 | — | Bars of rail of one row for length L: [{len, n}], joints |
-| `crFix` | 129 | — | Fasteners: ceiling — every ≤ 500 mm, wall brackets — every ≤ 1200 mm (one bracket carries all rows) |
-| `XT.curtain` | 136 | — |  |
-| `curtainAtWindow` | 703 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 2) |
-| `mkCurtain` | 739 | — |  |
-| `defineTools: curtain` | 802 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
+| `crU` | 86 | — |  |
+| `crRows` | 92 | — | Axis offsets of the rows from the wall face |
+| `crZ` | 98 | — | Height of the rail top: the ceiling plane, the top of the niche, or the rod axis on the wall |
+| `crNicheW` | 104 | — | Width of the niche (the rails plus 40 mm on the room side) |
+| `crNicheD` | 109 | — | Depth of the niche above the ceiling plane, mm (the board of the niche rises by it) |
+| `crBars` | 113 | — | Bars of rail of one row for length L: [{len, n}], joints |
+| `crFix` | 130 | — | Fasteners: ceiling — every ≤ 500 mm, wall brackets — every ≤ 1200 mm (one bracket carries all rows) |
+| `XT.curtain` | 137 | — |  |
+| `curtainAtWindow` | 711 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 2) |
+| `mkCurtain` | 747 | — |  |
+| `defineTools: curtain` | 810 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
 
-### src/blocks/finishes/mirrors.js (531 строк)
+### src/blocks/finishes/mirrors.js (542 строк)
 
 Mirror generator: shapes, frames, lighting, heating, mounting
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MRPRE` | 43 | э | (samples 2) |
-| `mirrorOutline` | 93 | — |  |
-| `mirrorFrame` | 147 | — |  |
-| `mirrorPerim` | 150 | — |  |
-| `mirrorBuild` | 160 | — |  |
-| `mirrorPower` | 247 | — |  |
-| `mirrorChecks` | 250 | в |  |
-| `XT.mirror` | 275 | — |  |
-| `mkMirrorObj` | 484 | — |  |
-| `defineTools: mirrorobj` | 525 | — | Зеркало-предмет (генератор): шаблон, форма, подсветка, сенсор на стене |
+| `MRPRE` | 44 | э | (samples 2) |
+| `mirrorOutline` | 94 | — |  |
+| `mirrorFrame` | 148 | — |  |
+| `mirrorPerim` | 151 | — |  |
+| `mirrorBuild` | 161 | — |  |
+| `mirrorPower` | 248 | — |  |
+| `mirrorChecks` | 251 | в |  |
+| `XT.mirror` | 276 | — |  |
+| `mkMirrorObj` | 493 | — |  |
+| `defineTools: mirrorobj` | 534 | — | Зеркало-предмет (генератор): шаблон, форма, подсветка, сенсор на стене |
 
 ### src/blocks/finishes/molding-editor.js (1136 строк)
 

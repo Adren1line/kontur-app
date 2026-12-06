@@ -17,54 +17,55 @@ The in-floor convector from the models of the library (Aquilo FMK, `heating/conv
 | `convBuild` | 79 | в | Puts the convector into the mesh builder: the model (trough, exchanger with the stubs, end wall with the openings) stretched to the item an… |
 | `convPorts` | 100 | в | Connection points of the convector in the frame of the item: the free ends of the two stubs of the exchanger (G½″ internal, by the catalogu… |
 
-### src/blocks/heating/heating.js (1507 строк)
+### src/blocks/heating/heating.js (1525 строк)
 
 Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `HEAT_CITY` | 48 | э | (hvac 1) |
-| `heatCfg` | 62 | э | (hvac 1) |
-| `roomTin` | 76 | — | Room temperature by its name (ГОСТ 30494 / СП 60 — допустимые значения для жилых помещений) |
-| `radDefaults` | 103 | э | (samples 3) |
-| `radModel` | 126 | — | Geometry and output of a radiator / convector: { W (length along the wall), H, D, z0, Qn, dTn, n, name } |
-| `radQ` | 188 | — | Output at the project temperatures and the room temperature |
-| `radPoly` | 195 | — |  |
-| `radBuild` | 202 | — |  |
-| `radValves` | 281 | — | Factory (procedural) valves of a radiator: used while the models of the fittings are not loaded |
-| `radBrackets` | 345 | — | Wall brackets of a radiator |
-| `radPanelCovers` | 362 | — | Top grille and side covers of a panel radiator |
-| `wallU` | 408 | э | Thermal transmittance of a wall type, W/(m²·K), by its layers (hvac 1) |
-| `winU` | 421 | э | (hvac 1) |
-| `heatLoss` | 435 | э | Heat loss of a room (floor zone): exterior walls (no room on the other side), windows and doors in them, floor / ceiling to the outside, ve… (hvac 1) |
-| `polyOverlapArea` | 567 | — | Overlap area of two polygons by sampling on a grid (mm²) — rooms and heating zones are simple shapes |
-| `heatPanel` | 589 | э | (building 1) |
-| `ufhK` | 636 | — |  |
-| `ufhCfg` | 637 | — |  |
-| `ufhActive` | 646 | — |  |
-| `ufhCover` | 648 | — | Covering on top of the heating zone (from the floor zone under its centre) |
-| `ufhQ` | 653 | — | Specific output, W/m² of the active area: water by the covering and the pipe step (limited by the floor temperature), electric — installed |
-| `polyInset` | 667 | — | Inward offset of a simple polygon (edges moved by d, corners re-intersected) |
-| `ufhPath` | 689 | — | Pipe / cable path: snake (scanlines along the longest edge, alternating) or spiral (inset rings — supply and return interleaved) |
-| `ufhSnake` | 712 | — |  |
-| `ufhDraw` | 755 | — |  |
-| `ufhBuild` | 797 | — |  |
-| `XT.ufh` | 813 | — |  |
-| `ufhChecks` | 925 | — |  |
-| `mkUfh` | 972 | — |  |
-| `hasHook` | 1014 | — | Whether the radiator takes the TECE hook-up fittings (every device with pipes: not floor convectors, not electric ones) |
-| `hookRows` | 1019 | — | Rows of the radiator panel for the hook-up: scheme, pipe Ø of the mounting tubes, bypass |
-| `radFactoryT` | 1032 | — | Connection points of the factory valves (no TECE hook-up for this device: sectional, tubular, vertical, low convector without the models, a… |
-| `radPorts` | 1056 | — | Connection points T1 / T2 of the radiator in the plan format of the pipe command: [{ k, n, s, d, p, z, dir, inst, port }] |
-| `radDrawPorts` | 1078 | — | Plan marks of the connection points T1 (red) and T2 (blue) of a radiator |
-| `XT.rad` | 1091 | — |  |
-| `radFit` | 1371 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 3) |
-| `radChecks` | 1389 | — |  |
-| `mkRad` | 1428 | — |  |
-| `defineTools: rad` | 1479 | — | Радиатор / конвектор |
-| `defineTools: ufh` | 1485 | — | Тёплый пол (водяной / электрический) |
-| `initHeating` | 1493 | э | Project heating settings edited from the radiator panel (data-heat inputs) (shell 1) |
-| `heatInput` | 1496 | — |  |
+| `HEAT_CITY` | 49 | э | (hvac 1) |
+| `heatCfg` | 63 | э | (hvac 1) |
+| `roomTin` | 77 | — | Room temperature by its name (ГОСТ 30494 / СП 60 — допустимые значения для жилых помещений) |
+| `radDefaults` | 104 | э | (samples 3, shell 1) |
+| `radModel` | 127 | — | Geometry and output of a radiator / convector: { W (length along the wall), H, D, z0, Qn, dTn, n, name } |
+| `radHold` | 192 | — | The typed bottom of a heater held inside its place: the top of the heater not above the top of the wall it hangs on (the slab over it), the… |
+| `radQ` | 197 | — | Output at the project temperatures and the room temperature |
+| `radPoly` | 204 | — |  |
+| `radBuild` | 211 | — |  |
+| `radValves` | 290 | — | Factory (procedural) valves of a radiator: used while the models of the fittings are not loaded |
+| `radBrackets` | 354 | — | Wall brackets of a radiator |
+| `radPanelCovers` | 371 | — | Top grille and side covers of a panel radiator |
+| `wallU` | 417 | э | Thermal transmittance of a wall type, W/(m²·K), by its layers (hvac 1) |
+| `winU` | 430 | э | (hvac 1) |
+| `heatLoss` | 444 | э | Heat loss of a room (floor zone): exterior walls (no room on the other side), windows and doors in them, floor / ceiling to the outside, ve… (hvac 1) |
+| `polyOverlapArea` | 576 | — | Overlap area of two polygons by sampling on a grid (mm²) — rooms and heating zones are simple shapes |
+| `heatPanel` | 598 | э | (building 1) |
+| `ufhK` | 645 | — |  |
+| `ufhCfg` | 646 | — |  |
+| `ufhActive` | 655 | — |  |
+| `ufhCover` | 657 | — | Covering on top of the heating zone (from the floor zone under its centre) |
+| `ufhQ` | 662 | — | Specific output, W/m² of the active area: water by the covering and the pipe step (limited by the floor temperature), electric — installed |
+| `polyInset` | 676 | — | Inward offset of a simple polygon (edges moved by d, corners re-intersected) |
+| `ufhPath` | 698 | — | Pipe / cable path: snake (scanlines along the longest edge, alternating) or spiral (inset rings — supply and return interleaved) |
+| `ufhSnake` | 721 | — |  |
+| `ufhDraw` | 764 | — |  |
+| `ufhBuild` | 806 | — |  |
+| `XT.ufh` | 822 | — |  |
+| `ufhChecks` | 934 | — |  |
+| `mkUfh` | 981 | — |  |
+| `hasHook` | 1023 | — | Whether the radiator takes the TECE hook-up fittings (every device with pipes: not floor convectors, not electric ones) |
+| `hookRows` | 1028 | — | Rows of the radiator panel for the hook-up: scheme, pipe Ø of the mounting tubes, bypass |
+| `radFactoryT` | 1041 | — | Connection points of the factory valves (no TECE hook-up for this device: sectional, tubular, vertical, low convector without the models, a… |
+| `radPorts` | 1065 | — | Connection points T1 / T2 of the radiator in the plan format of the pipe command: [{ k, n, s, d, p, z, dir, inst, port }] |
+| `radDrawPorts` | 1087 | — | Plan marks of the connection points T1 (red) and T2 (blue) of a radiator |
+| `XT.rad` | 1100 | — |  |
+| `radFit` | 1389 | э | Sizes the device to cover the heat loss of its room minus the other sources (devices in the room share it) (samples 3) |
+| `radChecks` | 1407 | — |  |
+| `mkRad` | 1446 | — |  |
+| `defineTools: rad` | 1497 | — | Радиатор / конвектор |
+| `defineTools: ufh` | 1503 | — | Тёплый пол (водяной / электрический) |
+| `initHeating` | 1511 | э | Project heating settings edited from the radiator panel (data-heat inputs) (shell 1) |
+| `heatInput` | 1514 | — |  |
 
 ### src/blocks/heating/rad-hookup.js (286 строк)
 

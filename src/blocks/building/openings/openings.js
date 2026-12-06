@@ -34,6 +34,7 @@ import { hiddenDoorFor } from '../../furniture/index.js';
 import { log, xGroups } from '../../uikit/index.js';
 import { drawEnt, pathPoly, seg, w2s } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
+import { floorLo } from '../slabs/z-limit.js';
 import { isKnauf } from '../walls/wall-types.js';
 import { opInfo, wallInfo } from '../walls/walls.js';
 import {
@@ -368,6 +369,7 @@ export function prismXZ(mb, poly, y0, y1, colFace0, colFace1, colSide) {
 /* ---------- element type ---------- */
 const OPCOL = '#c9b48a';
 XT.opening = {
+  zLim: (e, k) => openingZLim(e, k),
   layer: 'Стены',
   hosted: true,
   prims: e => {
@@ -601,13 +603,31 @@ XT.opening = {
   }
 };
 
+/** What the top of an opening keeps free under the top of the wall, mm (the check «Проём выше стены» and the limit of the typed height are the same). */
+const OP_TOP_GAP = 50;
+/**
+ * The limit of the typed height `h` / the bottom `sill` of an opening (`XT.<type>.zLim` of an opening, a window, a door): the top (bottom + height) not
+ * above the top of the wall (`w.h`, already held by the slab over it) less `OP_TOP_GAP`, the bottom not under the clean floor (a door: its threshold as it is).
+ * @param {object} e opening, window or door
+ * @param {string} k field key ('h' or 'sill')
+ * @returns {{lo:number,hi:number,why:string,whyLo:string}|null} the range of the value, null for another field
+ */
+export function openingZLim(e, k) {
+  if (k !== 'h' && k !== 'sill') return null;
+  const I = opInfo(e);
+  if (!I) return null;
+  const top = (+I.w.h || 2700) - OP_TOP_GAP;
+  const lo0 = e.type === 'door' ? 0 : Math.max(0, floorLo(I.c) - (+I.w.z || 0));
+  if (k === 'sill') return { lo: lo0, hi: Math.max(lo0, top - (+e.h || 0)), why: 'верха стены', whyLo: 'чистого пола' };
+  return { hi: Math.max(0, top - (+e.sill || 0)), why: 'верха стены' };
+}
 /** Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL. */
 export function openingChecks(e) {
   const out = [];
   const I = opInfo(e);
   if (!I) return [['bad', 'Проём не привязан к стене.']];
   const H = I.w.h || 2700;
-  if ((+e.sill || 0) + +e.h > H - 50)
+  if ((+e.sill || 0) + +e.h > H - OP_TOP_GAP)
     out.push(['bad', `Проём выше стены: верх ${fmt((+e.sill || 0) + +e.h)} при высоте стены ${fmt(H)} мм.`]);
   if (e.shape === 'arch' && e.h < e.w / 2 + 100)
     out.push(['warn', 'Полуциркульная арка: высота меньше половины ширины — пяты арки почти у пола.']);

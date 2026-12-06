@@ -14,9 +14,11 @@ export {
   openGroups,
   setPathX,
   sysOpts,
+  writeFormField,
   xBindForm,
   xGroups,
-  xRows
+  xRows,
+  zHold
 } from './forms.js';
 export { log } from './messages.js';
 export { fitPop, placeNear } from './popfit.js';

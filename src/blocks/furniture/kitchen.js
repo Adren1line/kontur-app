@@ -12,6 +12,7 @@ import { query, queryAny } from '../../core/query.js';
 import { prism3, slabCut } from '../../core/solids.js';
 import { XT } from '../../core/xt.js';
 import { byId, wallInfo } from '../building/index.js';
+import { spanTop } from '../building/slabs/z-limit.js';
 import { libModel, libModelDef, libModelPut, libModelReady } from '../catalog/index.js';
 import { defineTools } from '../commands/index.js';
 import { pipeInWallZone } from '../plumbing/index.js';
@@ -1369,6 +1370,10 @@ function kitWorktopLen(e) {
   for (const r of L.runs) for (const sg of kitTopSegs(e, L, r)) s += sg.s1 - sg.s0;
   return s;
 }
+/** The underside of the finished ceiling over the runs of a kitchen (the lowest one), mm; Infinity for a kitchen without runs. */
+function kitFinTop(e) {
+  return Math.min(Infinity, ...(e.runs || []).map(r => spanTop(r.a, { fin: true })));
+}
 export function kitChecks(e) {
   const c = e.cfg,
     L = kitLayout(e),
@@ -1454,6 +1459,12 @@ export function kitChecks(e) {
         ]);
     }
   const zt = c.legs + c.baseH + c.top;
+  const fin = kitFinTop(e);
+  if (c.wallZ + c.wallH > fin)
+    out.push([
+      'warn',
+      `Верх навесных шкафов ${c.wallZ + c.wallH} мм выше чистового потолка (${Math.round(fin)} мм) — опустите навесные или уменьшите высоту.`
+    ]);
   if (c.wallZ - zt < 500)
     out.push(['warn', `Между столешницей и навесными ${c.wallZ - zt} мм — мало (обычно 550–650).`]);
   const socks = query(
@@ -1553,6 +1564,14 @@ function kitchenPanelForm(e) {
   ]);
 }
 XT.kitchen = {
+  /** The bottom (`cfg.wallZ`) and the height (`cfg.wallH`) of the wall cabinets: their top not above the underside of the finished ceiling over the runs. */
+  zLim: (e, k) => {
+    if ((k !== 'cfg.wallZ' && k !== 'cfg.wallH') || !e.cfg) return null;
+    const fin = kitFinTop(e);
+    return k === 'cfg.wallZ'
+      ? { lo: 0, hi: Math.max(0, fin - (+e.cfg.wallH || 0)), why: 'чистового потолка', whyLo: 'пола' }
+      : { hi: Math.max(0, fin - (+e.cfg.wallZ || 0)), why: 'чистового потолка' };
+  },
   layer: 'Кухня',
   prims: e => {
     const r = [];

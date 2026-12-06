@@ -27,11 +27,13 @@ import {
   openingRehost,
   openingSlot
 } from './opening-place.js';
+import { openingZLim } from './openings.js';
 import { defWinCfg } from './windows.js';
 
 /** Hooks shared by a door and a window: the opening in the wall. */
 const hostedOpening = {
   hosted: true,
+  zLim: (e, k) => openingZLim(e, k),
   prims: e => {
     const I = opInfo(e);
     return I ? closedSegs(I.rect) : [];
@@ -158,7 +160,16 @@ XT.door = {
       });
     }
   },
-  ifc: () => ['IFCDOOR', 'DOOR', 'Pset_DoorCommon']
+  ifc: () => ['IFCDOOR', 'DOOR', 'Pset_DoorCommon'],
+  /** «Копирование свойств»: the whole configuration (frame, leaf, fittings, entry set) — the panel's own controls are not simple fields. */
+  matchExtra: e => [
+    {
+      k: 'cfg',
+      l: 'Конфигурация двери',
+      g: 'type',
+      put: dst => (dst.cfg = JSON.parse(JSON.stringify(e.cfg || defDoorCfg())))
+    }
+  ]
 };
 
 XT.window = {
@@ -178,5 +189,14 @@ XT.window = {
     { l: 'Низ проёма от пола', k: 'sill', num: true },
     { l: 'Положение по стене', k: 't', num: true }
   ],
-  ifc: () => ['IFCWINDOW', 'WINDOW', 'Pset_WindowCommon']
+  ifc: () => ['IFCWINDOW', 'WINDOW', 'Pset_WindowCommon'],
+  /** «Копирование свойств»: the whole configuration (profile, glazing, leaves, sill, slopes). */
+  matchExtra: e => [
+    {
+      k: 'cfg',
+      l: 'Конфигурация окна',
+      g: 'type',
+      put: dst => (dst.cfg = JSON.parse(JSON.stringify(e.cfg || defWinCfg(e.w))))
+    }
+  ]
 };

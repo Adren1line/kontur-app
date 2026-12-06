@@ -111,6 +111,7 @@ export function renderTools() {
   for (const t of [
     'move',
     'copy',
+    'matchprop',
     'rotate',
     'erase',
     'pan',

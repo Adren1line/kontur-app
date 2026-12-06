@@ -48,7 +48,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 10 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 38 | э | (samples 1, shell 1) |
-| `S` | 39 | э | (building 34, electrical 25, plumbing 21, shell 21, hvac 16, views 15, drafting 14, finishes 8, furniture 8, io 8, view3d 6, agent 4, network 4, view2d 4, routing 3, samples 3, spec 3, commands 2, checks 1, heating 1, uikit 1) |
+| `S` | 39 | э | (building 34, electrical 25, shell 22, plumbing 21, hvac 16, views 15, drafting 14, finishes 8, furniture 8, io 8, view3d 6, agent 4, network 4, view2d 4, routing 3, samples 3, spec 3, commands 2, checks 1, heating 1, uikit 1) |
 | `view` | 53 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 15, electrical 7, hvac 7, views 7, finishes 6, drafting 5, furniture 5, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
 | `newAnnoRot` | 55 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 58 | э | (shell 3, view2d 2, view3d 1, views 1) |
@@ -91,7 +91,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `ANN_TYPES` | 385 | э | drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) (drafting 1) |
 | `ensureLayer` | 406 | э | Makes sure the layer n exists and returns its name (building 13, hvac 7, furniture 6, electrical 4, finishes 4, drafting 3, io 3, network 3, samples 3, views 3, commands 2, plumbing 2, agent 1, heating 1, shell 1) |
 | `uid` | 413 | э | (shell 2, electrical 1, io 1) |
-| `documentState` | 415 | э | Mutable state of this module that other modules read or change (plumbing 11, electrical 7, building 6, hvac 6, shell 6, finishes 5, view3d 5, samples 4, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1) |
+| `documentState` | 415 | э | Mutable state of this module that other modules read or change (plumbing 11, electrical 7, shell 7, building 6, hvac 6, finishes 5, view3d 5, samples 4, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1) |
 
 ### src/core/entity-geometry.js (307 строк)
 
@@ -142,10 +142,10 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `undoEntry` | 135 | — | One undo step of the current document |
 | `snapshotRest` | 141 | — | The document without elements as JSON; beforeNewLayers — without the layers that ensureLayer has just made and no element uses yet (the sta… |
 | `undoJSON` | 162 | — | The document JSON of a step (a step may also be a plain snapshot string) |
-| `undoSame` | 167 | э | True when a step equals the current document (shell 1) |
+| `undoSame` | 167 | э | True when a step equals the current document (shell 2) |
 | `undoPrune` | 175 | — | Drops pooled strings no step refers to any more (cheap: runs when the pool has grown well past the steps) |
 | `dropBadEnts` | 189 | э | Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine… (io 1) |
-| `pushUndo` | 202 | э | (shell 14, building 11, hvac 8, views 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
+| `pushUndo` | 202 | э | (shell 15, building 11, hvac 8, views 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
 | `undo` | 209 | э | (shell 6, commands 1, drafting 1, plumbing 1) |
 | `redo` | 219 | э | (shell 4, commands 1, plumbing 1) |
 | `readMeta` | 241 | — | The record of the last autosave of any tab ({tab, ts}) or null |
@@ -155,7 +155,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `flushSave` | 301 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
 | `save` | 353 | э | (shell 5, finishes 1, view3d 1, views 1) |
 | `savePending` | 358 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
-| `changed` | 371 | э | (shell 14, building 12, views 9, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
+| `changed` | 371 | э | (shell 15, building 12, views 9, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
 | `tx` | 399 | э | (network 3, drafting 2) |
 | `addEnt` | 469 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, views 2, heating 1, plumbing 1, shell 1) |
 | `eraseIds` | 486 | э | (agent 1, commands 1, hvac 1) |
@@ -166,7 +166,7 @@ Writes into the keys of the document S that the block `model` owns, as functions
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `selSet` | 16 | э | S.sel = new Set(ids): a new Set object (whoever held the old one keeps the old one) (shell 5, building 3, views 2, commands 1, io 1, spec 1) |
+| `selSet` | 16 | э | S.sel = new Set(ids): a new Set object (whoever held the old one keeps the old one) (shell 6, building 3, views 2, commands 1, io 1, spec 1) |
 | `selAssign` | 20 | э | S.sel = set: assigns this very Set, no copy (views 2, building 1, io 1) |
 | `selClear` | 24 | э | S.sel.clear(), in place (shell 5, building 2, views 2, commands 1, drafting 1, samples 1, view3d 1) |
 | `selAdd` | 28 | э | S.sel.add(id), in place; returns the Set like add (shell 4, building 1, view2d 1, view3d 1) |
@@ -194,14 +194,14 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (121 строк)
+### src/core/xt.js (126 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 60 | э | (building 20, electrical 9, drafting 6, furniture 6, hvac 6, shell 6, finishes 5, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
-| `TN` | 62 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 4, network 3, building 2, electrical 1) |
-| `defaultX` | 92 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 108 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
-| `NVN` | 112 | э | (shell 1) |
+| `XT` | 65 | э | (building 20, electrical 9, shell 7, drafting 6, furniture 6, hvac 6, finishes 5, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
+| `TN` | 67 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 5, network 3, building 2, electrical 1) |
+| `defaultX` | 97 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 113 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
+| `NVN` | 117 | э | (shell 1) |

@@ -4,11 +4,11 @@
  * Context menu and clipboard (copy/paste/duplicate/select similar).
  */
 import { WLOC, byId } from '../blocks/building/index.js';
-import { CMDS, commandsState, eraseSel, lastCmd, selEnts, wantsPoint } from '../blocks/commands/index.js';
+import { CMDS, commandsState, endCmd, eraseSel, lastCmd, selEnts, wantsPoint } from '../blocks/commands/index.js';
 import { canRemoveVertex, gripEdge, gripVertex } from '../blocks/drafting/index.js';
 import { snapPipes } from '../blocks/plumbing/index.js';
 import { esc, log } from '../blocks/uikit/index.js';
-import { renderState, selChanged } from '../blocks/view2d/index.js';
+import { dirty, renderState, selChanged } from '../blocks/view2d/index.js';
 import { S, documentState, hideState, pickable } from '../core/document.js';
 import { mapEnt, samplePts } from '../core/entity-geometry.js';
 import { $, cin, cv } from '../core/env.js';
@@ -17,7 +17,7 @@ import { changed, pushUndo } from '../core/history.js';
 import { entsPush, newId, selSet } from '../core/model-api.js';
 import { XT } from '../core/xt.js';
 import { groupName } from './browser-panel.js';
-import { promptText, submit } from './command-line.js';
+import { promptText, refreshPrompt, submit } from './command-line.js';
 import { placePop } from './toolbar.js';
 
 /* ---------- context menu (right mouse button), clipboard ---------- */
@@ -124,6 +124,14 @@ export function sendInput(s) {
   cin.focus({ preventScroll: true });
 }
 export function showCtx(x, y, at) {
+  // the right button ends a command that asks for it (КОПИРОВАТЬСВОЙСТВА) instead of opening the menu
+  if (commandsState.cmd && commandsState.cmd.rightEnds) {
+    endCmd();
+    log('Готово');
+    refreshPrompt();
+    dirty();
+    return;
+  }
   const m = $('#ctxmenu');
   const it = [];
   const B = (a, label, key, dis) =>
@@ -192,6 +200,7 @@ export function showCtx(x, y, at) {
       HR();
       B('move', 'Переместить…', '');
       B('copy', 'Копировать с базовой точкой…', '');
+      if (n === 1) B('matchprop', 'Копировать свойства…', 'КС');
       B('rotate', 'Повернуть…', '');
       B('array', 'Массив…', '');
       HR();

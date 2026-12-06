@@ -95,9 +95,16 @@ setTimeout(() => {
       // a field that is empty (the default of the type) is first given a value, then moved
       if (v0 == null || v0 === '') panelSet(E, r.k, 300, r.via);
       const a = snap(E);
-      const dz = 150;
-      panelSet(E, r.k, (+getPath(E, r.k) || 0) + dz, r.via);
-      const b = snap(E);
+      let dz = 150;
+      const base0 = +getPath(E, r.k) || 0;
+      panelSet(E, r.k, base0 + dz, r.via);
+      let b = snap(E);
+      // fh2: a field that sits at its limit (a rail on the ceiling, a fitting under the slab) cannot go up: it is moved down instead
+      if (a.m && b.m && a.m.set.join() === b.m.set.join()) {
+        dz = -150;
+        panelSet(E, r.k, base0 + dz, r.via);
+        b = snap(E);
+      }
       S.ents.splice(S.ents.indexOf(E), 1);
       if (NOT3D.has(tag) || INSIDE.test(tag)) continue;
       checked++;

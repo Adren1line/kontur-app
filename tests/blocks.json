@@ -1748,15 +1748,39 @@
     "electrical",
     "view3d"
   ],
+  "1085-match-props.test.js": [
+    "shell",
+    "drafting",
+    "electrical",
+    "building"
+  ],
+  "1086-match-props-browser.test.js": [
+    "shell",
+    "view2d"
+  ],
   "1041-height-audit.test.js": [
     "electrical",
     "building",
     "plumbing",
     "hvac"
   ],
+  "1075-height-limit-kinds.test.js": [
+    "building",
+    "hvac",
+    "heating",
+    "furniture",
+    "finishes",
+    "plumbing"
+  ],
   "1042-junction-box-height.test.js": [
     "electrical",
     "building"
+  ],
+  "1076-height-limit-browser.test.js": [
+    "building",
+    "hvac",
+    "heating",
+    "furniture"
   ],
   "1043-junction-box-height-browser.test.js": [
     "electrical",

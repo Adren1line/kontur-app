@@ -14,6 +14,7 @@ import { addEnt } from '../../core/history.js';
 import { MB, extrude } from '../../core/mesh.js';
 import { XT } from '../../core/xt.js';
 import { wallInfo } from '../building/index.js';
+import { holdBuild, spanTop } from '../building/slabs/z-limit.js';
 import { defineTools } from '../commands/index.js';
 import { nearestWallFace } from '../electrical/index.js';
 import { log, xGroups } from '../uikit/index.js';
@@ -134,6 +135,13 @@ function crFix(e) {
 }
 
 XT.curtain = {
+  /** The top of a rail / the axis of a rod (`z`): not above the underside of the finished ceiling (a ceiling rail sits on it); the plane of the niche (`ceil`): the niche under the slab. */
+  zLim: (e, k) => {
+    const K = CRK[e.kind] || CRK.ceil_pl;
+    const p = mid(e.a, e.b);
+    if (K.niche) return k === 'ceil' ? { hi: spanTop(p) - CR_NICHE_D, why: 'низа плиты' } : null;
+    return k === 'z' ? { hi: spanTop(p, { fin: true }), why: 'чистового потолка' } : null;
+  },
   layer: 'Отделка',
   // a rail hidden in a niche (plasterboard) or in a stretch ceiling: every ceiling it touches stops at the niche
   cut: (e, where) => {
@@ -805,3 +813,4 @@ defineTools({
     icon: '<path d="M2.5 4.5h15"/><path d="M4 4.5c0 4 1 8 0 12M7 4.5c0 4-1 8 0 12M13 4.5c0 4 1 8 0 12M16 4.5c0 4-1 8 0 12"/>'
   }
 });
+holdBuild(XT.curtain, ['z', 'ceil']);

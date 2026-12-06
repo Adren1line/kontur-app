@@ -8,6 +8,7 @@ import {
   commandsState,
   deliverPoint,
   eraseSel,
+  finishIf,
   lastCmd,
   mkGrip,
   selEnts,
@@ -67,6 +68,9 @@ export function updateCursor(sx, sy) {
   if (!wantsPoint() && !(commandsState.cmd && commandsState.cmd.pan)) {
     renderState.hoverGrip = hitGrip(sx, sy);
     renderState.hoverEnt = renderState.hoverGrip ? null : pickEnt(sx, sy);
+    // a command may forbid some objects: the cursor says so
+    if (commandsState.cmd && commandsState.cmd.cursorFor)
+      cv.style.cursor = commandsState.cmd.cursorFor(renderState.hoverEnt) || '';
   } else {
     renderState.hoverEnt = null;
     renderState.hoverGrip = null;
@@ -246,6 +250,10 @@ function touchUp(e, sx, sy) {
   // a tap
   if (uiHooks.sheetDown && uiHooks.sheetDown(sx, sy, e)) return false;
   const ent = pickEnt(sx, sy);
+  if (ent && commandsState.cmd && commandsState.cmd.pickEnts) {
+    finishIf(commandsState.cmd.pickEnts([ent], 'click'));
+    return true;
+  }
   if (ent) S.sel.has(ent.id) ? selDel(ent.id) : selAdd(ent.id);
   else selClear();
   selChanged();
@@ -378,6 +386,11 @@ function primaryDown(e, sx, sy) {
       }
     }
     const ent = pickEnt(sx, sy);
+    // a command that takes the clicked objects itself (КОПИРОВАТЬСВОЙСТВА): the click goes to it, the selection stays
+    if (ent && commandsState.cmd && commandsState.cmd.pickEnts) {
+      finishIf(commandsState.cmd.pickEnts([ent], 'click'));
+      return;
+    }
     if (ent) {
       e.shiftKey ? selDel(ent.id) : selAdd(ent.id);
       selChanged();
@@ -492,7 +505,7 @@ function initPointerRest() {
     else if (a === 'cut') clipCopy(true);
     else if (a === 'paste') clipPaste(at);
     else if (a === 'dup') dupSel();
-    else if (['move', 'copy', 'rotate', 'array'].includes(a)) startCmd(a);
+    else if (['move', 'copy', 'rotate', 'array', 'matchprop'].includes(a)) startCmd(a);
     else if (a === 'similar') selectSimilar();
     else if (a === 'props') {
       const x = selEnts()[0];

@@ -20,6 +20,7 @@ import { MB, roundPath } from '../../core/mesh.js';
 import { query, queryAny } from '../../core/query.js';
 import { XT } from '../../core/xt.js';
 import { wallInfo } from '../building/index.js';
+import { spanTop } from '../building/slabs/z-limit.js';
 import { defineTools } from '../commands/index.js';
 import { cR, esc, escNum, log, xGroups } from '../uikit/index.js';
 import { pathPoly, w2s } from '../view2d/index.js';
@@ -1998,6 +1999,11 @@ function cwPanelForm(e) {
   ]);
 }
 XT.casework = {
+  /** The height of the product (`cfg.H`, 0 — to the ceiling): the top not above the underside of the finished ceiling. */
+  zLim: (e, k) =>
+    e.p && k === 'cfg.H'
+      ? { hi: Math.max(0, spanTop(e.p, { fin: true, host: e.host }) - (+e.z || 0)), why: 'чистового потолка' }
+      : null,
   /** Miniature of a row: the piece of furniture for the row of its name «Шкаф … №…» (the sheets, the edge, the fittings are its parts). */
   specThumb: (e, row) => /^(Шкаф|Стеллаж|Тумба|Комод|Гардероб|Пенал|Стол|Полка)[^,]*№/.test(row.name || ''),
   layer: 'Мебель',

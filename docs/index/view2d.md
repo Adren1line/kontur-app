@@ -23,7 +23,7 @@ Models drawn on the plan as a drawing, not as an outline: the visible edges of t
 | `M3_T` | 260 | в | Kinds whose 3D is offered for snapping (walls, slabs, wires, pipes, ducts and drafting have their own points) |
 | `entLines` | 289 | э | World lines of an element seen from above (Float64Array [x1, y1, x2, y2 …]) or null (shell 1) |
 
-### src/blocks/view2d/picking.js (188 строк)
+### src/blocks/view2d/picking.js (198 строк)
 
 Picking and selection on the plan, grips, box selection
 
@@ -41,7 +41,7 @@ Picking and selection on the plan, grips, box selection
 | `entCross` | 144 | э | True when the element crosses or lies in the box r ({x0, y0, x1, y1}, plus `turned` for the axes of the turned screen) (drafting 1) |
 | `pickingState` | 156 | э | Mutable state of this module that other modules read or change (shell 2, commands 1) |
 | `finishBox` | 159 | э | (shell 1) |
-| `selChanged` | 184 | э | (shell 9, commands 1, spec 1, view3d 1, views 1) |
+| `selChanged` | 194 | э | (shell 10, commands 1, spec 1, view3d 1, views 1) |
 
 ### src/blocks/view2d/render.js (2335 строк)
 
@@ -49,7 +49,7 @@ Picking and selection on the plan, grips, box selection
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `dirty` | 113 | э | (shell 12, views 9, drafting 3, view3d 3, commands 2, building 1, checks 1, io 1, network 1) |
+| `dirty` | 113 | э | (shell 13, views 9, drafting 3, view3d 3, commands 2, building 1, checks 1, io 1, network 1) |
 | `hexA` | 116 | э | (building 9, electrical 2, finishes 2, hvac 2, plumbing 2, shell 2, drafting 1, heating 1, view3d 1) |
 | `blend` | 120 | э | (building 1, plumbing 1) |
 | `pathPoly` | 125 | э | (building 16, electrical 6, hvac 6, drafting 5, finishes 5, furniture 5, plumbing 5, commands 1, heating 1, network 1, routing 1, view3d 1, views 1) |

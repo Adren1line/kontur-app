@@ -34,6 +34,7 @@ import {
   typeOf,
   wallInfo
 } from '../building/index.js';
+import { floorLo, spanTop } from '../building/slabs/z-limit.js';
 import { defineTools, placeOnWall } from '../commands/index.js';
 import { edgeGrips } from '../drafting/index.js';
 import { COVER_MAT, coverCfg } from '../finishes/index.js';
@@ -181,8 +182,16 @@ function radModel(e) {
     n = 0;
     name = `Электроконвектор ${(+c.P / 1000).toFixed(1).replace('.', ',')} кВт`;
   }
-  const z0 = k === 'conv' ? -H : (e.z ?? (k === 'vert' ? 150 : k === 'wconv' ? 80 : 120));
+  const z0 = k === 'conv' ? -H : e.z != null ? radHold(e, H, +e.z) : k === 'vert' ? 150 : k === 'wconv' ? 80 : 120;
   return { c, W, H, D, Qn, dTn, n, name, z0, el: k === 'elconv' };
+}
+/**
+ * The typed bottom of a heater held inside its place: the top of the heater not above the top of the wall it hangs on (the slab over it), the bottom not under
+ * the clean floor. A heater without a place (the catalogue preview) is not held.
+ */
+function radHold(e, H, z) {
+  if (!e.p || !isFinite(z)) return z;
+  return Math.min(spanTop(e.p, { host: e.host }) - H, Math.max(floorLo(e.p), z));
 }
 /** Output at the project temperatures and the room temperature. */
 function radQ(e, tin = 20) {
@@ -1089,6 +1098,14 @@ function radDrawPorts(e) {
 }
 portHooks.ext.push(() => S.ents.filter(e => e.type === 'rad' && visible(e)).flatMap(radPorts));
 XT.rad = {
+  /** The bottom (`z`) and the height (`cfg.h`) of a heater: the top not above the top of the wall, the bottom not under the clean floor (an in-floor convector is in the floor: no limit). */
+  zLim: (e, k) => {
+    if (e.kind === 'conv' || !e.p) return null;
+    const top = spanTop(e.p, { host: e.host });
+    if (k === 'z') return { lo: floorLo(e.p), hi: top - radModel(e).H, why: 'верха стены', whyLo: 'чистого пола' };
+    if (k === 'cfg.h') return { hi: top - radModel(e).z0, why: 'верха стены' };
+    return null;
+  },
   /** Miniature of a row: the heater itself for its own row (the TECE valves, the brackets, the air vent are its parts). */
   specThumb: (e, row) => /^(Радиатор|Вертикальный радиатор|Внутрипольный конвектор|Конвектор)/.test(row.name || ''),
   layer: 'Отопление',
@@ -1155,7 +1172,8 @@ XT.rad = {
   k3: e => [
     JSON.stringify(heatCfg()),
     hasHook(e) ? hkReady(e, radModel(e)) : '',
-    e.kind === 'conv' ? convReady(radModel(e)) : ''
+    e.kind === 'conv' ? convReady(radModel(e)) : '',
+    radModel(e).z0
   ],
   build3(e) {
     const mb = MB(xfLocal(e));

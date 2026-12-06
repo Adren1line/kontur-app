@@ -41,7 +41,7 @@ import {
 import { bindZones, zonesPanel } from '../blocks/finishes/index.js';
 import { PVC_MAT, PVC_SIZES, ductAxisZ } from '../blocks/hvac/index.js';
 import { DEVK, ensureGroup, methodZ, relinkWires, secParse } from '../blocks/routing/index.js';
-import { cGrp, esc, log, xBindForm, xRows } from '../blocks/uikit/index.js';
+import { cGrp, esc, log, xBindForm, xRows, zHold } from '../blocks/uikit/index.js';
 import { safeCol } from '../core/doc-sanitize.js';
 import { S, documentState, uiHooks, uid } from '../core/document.js';
 import { $, D2R } from '../core/env.js';
@@ -93,7 +93,8 @@ export function fieldsFor(e) {
   if (XT[e.type]) return XT[e.type].fields ? XT[e.type].fields(e) : [];
   return (OLDF[e.type] || []).map(([l, k, kind]) => (kind === 'bool' ? { l, k, bool: true } : { l, k, num: true }));
 }
-function fieldGet(e, k) {
+/** The value a simple field of the panel shows (the type's own `get` first, then the generic reading). */
+export function fieldGet(e, k) {
   const X = XT[e.type];
   if (X && X.get) {
     const v = X.get(e, k);
@@ -175,6 +176,14 @@ function heldUnderSlab(e, v) {
 }
 export function fieldSet(e, k, raw) {
   if (XT[e.type] && XT[e.type].set && XT[e.type].set(e, k, raw)) return; // the type handles its own fields
+  // a height with a limit of its type (XT.<type>.zLim): held inside it, the log tells what was cut
+  if (XT[e.type] && XT[e.type].zLim) {
+    const n = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
+    if (typeof n === 'number' && isFinite(n)) {
+      const h = zHold(e, k, n);
+      if (h !== n) raw = h;
+    }
+  }
   const v = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
   switch (k) {
     case 'len':

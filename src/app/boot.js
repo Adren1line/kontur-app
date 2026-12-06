@@ -23,6 +23,7 @@ import {
   addFloorZ,
   addLevel,
   byId,
+  defWinCfg,
   floorAt,
   gklFrame3D,
   initLevels,
@@ -105,7 +106,7 @@ import {
   renderKitchen,
   sheetPreset
 } from '../blocks/furniture/index.js';
-import { initHeating } from '../blocks/heating/index.js';
+import { initHeating, radDefaults } from '../blocks/heating/index.js';
 import {
   acSpigots,
   attachAtEnd,
@@ -302,13 +303,14 @@ import { initKeyboard } from '../ui/keyboard.js';
 import { initLayerSwitch } from '../ui/layer-switch.js';
 import { initLayersPanel, renderLayers } from '../ui/layers-panel.js';
 import { initLayout } from '../ui/layout.js';
+import { initMatchProps } from '../ui/match-props.js';
 import { MENUS, initMenubar, openHelp } from '../ui/menubar.js';
 import { initMepDialog, openMEP } from '../ui/mep-dialog.js';
 import { OD, openObj } from '../ui/object-dialog.js';
 import { initPalette } from '../ui/palette.js';
 import { initPointer, updateCursor } from '../ui/pointer.js';
 import { initProfilesDialog, openProfiles } from '../ui/profiles-dialog.js';
-import { updateProps } from '../ui/properties.js';
+import { fieldSet, updateProps } from '../ui/properties.js';
 import { crashRecoveryScreen, initRecovery } from '../ui/recovery-ui.js';
 import { initResponsive } from '../ui/responsive.js';
 import { initRotWidget } from '../ui/rot-widget.js';
@@ -575,6 +577,10 @@ function xBoot() {
     openProfiles,
     openTextStyles,
     updateProps,
+    fieldSet,
+    radDefaults,
+    defWinCfg,
+    cbDefaults,
     ensureLayer,
     tFont,
     dimStyle,
@@ -710,6 +716,7 @@ function xBoot() {
     st = $('#status');
   if (vs && st && st.appendChild) st.appendChild(vs);
 }
+initMatchProps();
 initCommandLine();
 initRender();
 uiHooks.redraw = () => render();

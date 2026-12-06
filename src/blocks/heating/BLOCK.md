@@ -39,7 +39,7 @@
 | `heatLoss` | `src/blocks/heating/heating.js` | hvac (1) |
 | `heatPanel` | `src/blocks/heating/heating.js` | building (1) |
 | `initHeating` | `src/blocks/heating/heating.js` | shell (1) |
-| `radDefaults` | `src/blocks/heating/heating.js` | samples (3) |
+| `radDefaults` | `src/blocks/heating/heating.js` | samples (3), shell (1) |
 | `radFit` | `src/blocks/heating/heating.js` | samples (3) |
 | `wallU` | `src/blocks/heating/heating.js` | hvac (1) |
 | `winU` | `src/blocks/heating/heating.js` | hvac (1) |
@@ -86,10 +86,10 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/heating/conv-model.js` | 112 | The in-floor convector from the models of the library (Aquilo FMK, `heating/conv`, tools/gen-aquilo-fmk.js): the model of the nearest size is stretched to the… |
-| `src/blocks/heating/heating.js` | 1507 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
+| `src/blocks/heating/heating.js` | 1525 | Heating: radiators and convectors (steel panel, sectional aluminium / bimetal / cast iron, tubular, vertical design, in-floor convectors with or without fan, l… |
 | `src/blocks/heating/rad-hookup.js` | 286 | Hook-up fittings of a radiator from the models of TECE (section «heating», type «radconn» of the model library): the schemes of the connection (side valves, bo… |
 
-Итого: 3 модулей, 1905 строк.
+Итого: 3 модулей, 1923 строк.
 <!-- auto:end -->
 
 ## Инварианты

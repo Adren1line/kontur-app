@@ -19,11 +19,11 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/uikit/index.js` (24 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 24) используются только внутри блока.
+Точка входа блока — `src/blocks/uikit/index.js` (26 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 26) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `esc` | `src/blocks/uikit/dom.js` | shell (23), building (12), views (12), plumbing (11), furniture (10), electrical (9), finishes (8), hvac (7), drafting (5), io (3), network (2), agent (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
+| `esc` | `src/blocks/uikit/dom.js` | shell (24), building (12), views (12), plumbing (11), furniture (10), electrical (9), finishes (8), hvac (7), drafting (5), io (3), network (2), agent (1), checks (1), heating (1), routing (1), spec (1), view3d (1) |
 | `escNum` | `src/blocks/uikit/dom.js` | views (7), shell (5), furniture (2), agent (1), building (1), drafting (1), electrical (1), hvac (1), plumbing (1), spec (1) |
 | `hexOk` | `src/blocks/uikit/dom.js` | plumbing (3), finishes (2), shell (2), building (1), views (1) |
 | `cB` | `src/blocks/uikit/forms.js` | building (1) |
@@ -32,20 +32,22 @@
 | `cN` | `src/blocks/uikit/forms.js` | building (1) |
 | `cR` | `src/blocks/uikit/forms.js` | building (9), electrical (6), furniture (5), hvac (5), plumbing (4), network (3), finishes (2), heating (1), routing (1), shell (1) |
 | `cS` | `src/blocks/uikit/forms.js` | building (1) |
-| `getPath` | `src/blocks/uikit/forms.js` | plumbing (1) |
+| `getPath` | `src/blocks/uikit/forms.js` | plumbing (1), shell (1) |
 | `grpOpts` | `src/blocks/uikit/forms.js` | electrical (2) |
 | `initFormGuard` | `src/blocks/uikit/forms.js` | shell (1) |
 | `metaOf` | `src/blocks/uikit/forms.js` | commands (1), shell (1) |
 | `openGroups` | `src/blocks/uikit/forms.js` | building (3), shell (2) |
 | `setPathX` | `src/blocks/uikit/forms.js` | building (1), plumbing (1) |
 | `sysOpts` | `src/blocks/uikit/forms.js` | electrical (1), hvac (1) |
+| `writeFormField` | `src/blocks/uikit/forms.js` | shell (1) |
 | `xBindForm` | `src/blocks/uikit/forms.js` | shell (2) |
 | `xGroups` | `src/blocks/uikit/forms.js` | building (13), furniture (5), hvac (5), electrical (4), finishes (4), network (3), drafting (2), plumbing (2), heating (1) |
 | `xRows` | `src/blocks/uikit/forms.js` | electrical (5), hvac (5), building (2), furniture (2), finishes (1), heating (1), routing (1), shell (1) |
-| `log` | `src/blocks/uikit/messages.js` | shell (22), building (18), drafting (9), electrical (7), finishes (7), io (7), plumbing (6), views (6), furniture (5), hvac (5), network (3), view3d (3), commands (2), spec (2), catalog (1), checks (1), heating (1), view2d (1) |
+| `zHold` | `src/blocks/uikit/forms.js` | shell (1) |
+| `log` | `src/blocks/uikit/messages.js` | shell (23), building (18), drafting (9), electrical (7), finishes (7), io (7), plumbing (6), views (6), furniture (5), hvac (5), network (3), view3d (3), commands (2), spec (2), catalog (1), checks (1), heating (1), view2d (1) |
 | `fitPop` | `src/blocks/uikit/popfit.js` | shell (2), plumbing (1) |
 | `placeNear` | `src/blocks/uikit/popfit.js` | shell (2) |
-| `openWindow` | `src/blocks/uikit/window.js` | shell (12), views (6), furniture (4), io (4), finishes (3), building (2), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |
+| `openWindow` | `src/blocks/uikit/window.js` | shell (13), views (6), furniture (4), io (4), finishes (3), building (2), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |
 | `paperCss` | `src/blocks/uikit/window.js` | building (1), finishes (1) |
 
 ## Зависимости
@@ -77,13 +79,13 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/uikit/dom.js` | 20 | Generic DOM and text helpers for property forms: HTML escaping, colour check |
-| `src/blocks/uikit/forms.js` | 184 | Building blocks of property panels: rows and groups, forms bound to paths in an element, option lists |
-| `src/blocks/uikit/index.js` | 23 | Публичный API блока uikit; генерируется tools/imports.js — не править вручную |
+| `src/blocks/uikit/forms.js` | 223 | Building blocks of property panels: rows and groups, forms bound to paths in an element, option lists |
+| `src/blocks/uikit/index.js` | 25 | Публичный API блока uikit; генерируется tools/imports.js — не править вручную |
 | `src/blocks/uikit/messages.js` | 19 | Messages to the user: the command-line log (last three lines) |
 | `src/blocks/uikit/popfit.js` | 67 | One way to put a floating list (drop-down, menu, panel) on the screen so that it never leaves the window: it opens under the anchor or above it (where there is… |
 | `src/blocks/uikit/window.js` | 198 | The common frame of inner windows (docs/UI-LAYOUT.md, «Внутренние окна»): `openWindow` builds the backdrop, the frame, the header (title, subtitle, up to three… |
 
-Итого: 6 модулей, 511 строк.
+Итого: 6 модулей, 552 строк.
 <!-- auto:end -->
 
 ## Инварианты

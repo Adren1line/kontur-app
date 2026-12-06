@@ -42,6 +42,7 @@
     "src/ui/layers-panel.js",
     "src/ui/layout.js",
     "src/ui/menubar.js",
+    "src/ui/match-props.js",
     "src/ui/mep-dialog.js",
     "src/ui/object-dialog.js",
     "src/ui/palette.js",

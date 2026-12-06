@@ -14,7 +14,7 @@ import { S, visible } from '../../core/document.js';
 import { closedSegs, segCrossPoly } from '../../core/entity-geometry.js';
 import { dist, inPoly, mid, segPt } from '../../core/geom.js';
 import { query } from '../../core/query.js';
-import { floorAt, isRC, wallInfo } from '../building/index.js';
+import { floorAt, isRC, lvCur, slabUnder, wallInfo } from '../building/index.js';
 import { checkRule } from '../checks/index.js';
 import { DEVK } from '../routing/index.js';
 import { wmBehind, wmShort } from './appliances.js';
@@ -26,8 +26,8 @@ import { mfCabFit } from './manifold-tece.js';
 import { mfCabOf, mfClash, mfInletGroups, mfLay, mfPower, mfSock } from './manifold.js';
 import { fitPortIssues } from './pipe-fit.js';
 import { pwIssues } from './pipe-inwall.js';
-import { VMAX, pipeHyd, sewerChecks } from './pipe-network.js';
-import { PSYS, SEW_MIN, decompose, pipeEnds, pipeModules, pkind, portsOf } from './pipes.js';
+import { VMAX, insTh, pipeHyd, sewerChecks } from './pipe-network.js';
+import { PSYS, SEW_MIN, decompose, pipeEnds, pipeModules, pipeZ, pipeZRoom, pkind, portsOf } from './pipes.js';
 import { rkChecks, rkTees } from './riser-sewer.js';
 import { SAN_RETIRED, instGeo } from './sanitary-lib.js';
 import { pipeFloorHits } from './sewer-gen.js';
@@ -187,6 +187,39 @@ checkRule('pipe', {
         }
     }
   }
+});
+/** A pipe whose axis (with the insulation) goes into the slab over it or under it (a riser through the slab and a pipe «в стяжке» are not judged). */
+function pipeZIssue(e, add_) {
+  if (!pipeZRoom(e)) return;
+  const zs = pipeZ(e);
+  const r = e.d / 2 + insTh(e);
+  const lo = lvCur().top + r;
+  for (let i = 0; i < e.pts.length; i++) {
+    const near = e.pts[i + 1] || e.pts[i - 1];
+    if (near && dist(e.pts[i], near) < 5) continue;
+    const hi = slabUnder([e.pts[i]]) - r;
+    if (zs[i] > hi + 1)
+      return add_(
+        e,
+        'warn',
+        `Труба Ø${e.d}: ось на ${Math.round(zs[i])} мм (с изоляцией) уходит в плиту над ней — не выше ${Math.round(hi)} мм.`,
+        e.pts[i]
+      );
+    if (zs[i] < lo - 1)
+      return add_(
+        e,
+        'warn',
+        `Труба Ø${e.d}: ось на ${Math.round(zs[i])} мм уходит в плиту пола — не ниже ${Math.round(lo)} мм (или «в стяжке»).`,
+        e.pts[i]
+      );
+  }
+}
+checkRule('pipe-z', {
+  order: 43,
+  sweep: 'ents',
+  types: ['pipe'],
+  visible: true,
+  each: (e, { add: add_ }) => pipeZIssue(e, add_)
 });
 checkRule('fix-screed', {
   order: 44,
