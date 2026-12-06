@@ -21,13 +21,44 @@
     page.on('pageerror', e => errors.push(String(e)));
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('request', r => requests.push(r.url()));
-    await page.goto('file://' + file);
+    // a still frame (dust and glows, no motion) for the pictures and the layout checks
+    const sp = await ctx.newPage();
+    sp.on('pageerror', e => errors.push('still: ' + e));
+    await sp.goto('file://' + file + '?fx=still');
+    await sp.waitForSelector('.nd');
+    await sp.waitForTimeout(600);
+    await sp.screenshot({ path: path.join(out, 'e1095-brain-dark.png') });
+    const lay = await sp.evaluate(() => {
+      const A = window.__atlas, rects = [...document.querySelectorAll('#labels .lb')].filter(g => g.style.display !== 'none').map(g => ({ n: g.textContent, r: g.getBoundingClientRect() }));
+      const hexes = [...document.querySelectorAll('.nd .hex')].map(x => x.getBoundingClientRect());
+      const ix = (a, b, m) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > m && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > m;
+      const bad = [];
+      for (let i = 0; i < rects.length; i++) {
+        for (let j = i + 1; j < rects.length; j++) if (ix(rects[i].r, rects[j].r, 1)) bad.push(rects[i].n + ' × ' + rects[j].n);
+        hexes.forEach(h => { if (ix(rects[i].r, h, 3)) bad.push(rects[i].n + ' × узел'); });
+      }
+      const ring = []; A.nodes.forEach((n, name) => { if (Math.abs(Math.hypot(n.x, n.y) - A.RAD[n.b.layer]) > 0.6) ring.push(name); });
+      return { n: rects.length, bad, ring, canv: document.querySelectorAll('canvas.fxc').length };
+    });
+    ok(lay.n === 25 && lay.bad.length === 0, 'the labels of the blocks do not overlap each other and the nodes: ' + lay.n + ' ' + lay.bad.slice(0, 4).join('; '));
+    ok(lay.ring.length === 0, 'every block stands on the circle of its layer: ' + lay.ring.join(','));
+    const op = await sp.evaluate(() => { const a = document.querySelector('.edge.bad:not(.core)'), b = document.querySelector('.edge:not(.bad):not(.core)'); return [getComputedStyle(a).opacity, getComputedStyle(b).opacity]; });
+    ok(op[0] === op[1], 'violations are as dim as the other edges at rest: ' + op);
+    await sp.click('#hud input[type=checkbox] >> nth=1');
+    await sp.waitForTimeout(500);
+    const op2 = await sp.evaluate(() => getComputedStyle(document.querySelector('.edge.bad:not(.core)')).opacity);
+    ok(+op2 > 0.4, 'the flag «показать нарушения» brightens them: ' + op2);
+    await sp.close();
+    await page.goto('file://' + file + '?fx=on');
     await page.waitForSelector('.nd');
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(1800);
+    const fxi = await page.evaluate(() => window.__atlas.fxInfo());
+    ok(fxi.running && fxi.particles > 100 && fxi.particles <= 1500, 'particles run: ' + JSON.stringify(fxi));
+    ok(fxi.ms < 8, 'the frame of the effects is under 8 ms: ' + fxi.ms.toFixed(2));
+    await page.screenshot({ path: path.join(out, 'e1095-brain-fx-on.png') });
     const D = await page.evaluate(() => ({ nodes: document.querySelectorAll('.nd').length, edges: document.querySelectorAll('.edge').length, core: !!document.querySelector('.corehex'), blocks: window.__atlas.D.blocks.length }));
     ok(D.nodes === D.blocks && D.nodes >= 20, 'a node for every block: ' + D.nodes);
     ok(D.edges > 100 && D.core, 'edges and the core are drawn: ' + D.edges);
-    await page.screenshot({ path: path.join(out, 'e1095-brain-dark.png') });
     // hover: the edges of the block light, the others dim
     await page.hover('.nd[data-b="electrical"] .hex');
     await page.waitForTimeout(300);
@@ -35,6 +66,21 @@
     ok(hv.out > 0 && hv.dim > 50, 'hover lights its edges and dims the rest: ' + JSON.stringify(hv));
     await page.screenshot({ path: path.join(out, 'e1095-brain-hover.png') });
     await page.mouse.move(5, 400);
+    // the switch of the effects: off hides the canvases and is remembered; a hidden tab / another section pauses the loop
+    await page.click('#stage button[data-fx="off"]');
+    const off = await page.evaluate(() => ({ d: [...document.querySelectorAll('canvas.fxc')].map(c => getComputedStyle(c).display), ls: localStorage.getItem('atlas.fx'), run: window.__atlas.fxInfo().running }));
+    ok(off.d.every(x => x === 'none') && off.ls === 'off' && !off.run, 'effects off: ' + JSON.stringify(off));
+    await page.click('#stage button[data-fx="few"]');
+    await page.waitForTimeout(600);
+    const few = await page.evaluate(() => window.__atlas.fxInfo());
+    ok(few.running && few.particles > 0 && few.particles < fxi.particles, 'few effects: ' + JSON.stringify(few));
+    await page.click('#stage button[data-fx="on"]');
+    await page.click('#tabs [data-tab="hooks"]');
+    await page.waitForTimeout(300);
+    ok(!(await page.evaluate(() => window.__atlas.fxInfo().running)), 'the loop is paused outside the brain');
+    await page.click('#tabs [data-tab="brain"]');
+    await page.waitForTimeout(400);
+    ok(await page.evaluate(() => window.__atlas.fxInfo().running), 'the loop resumes');
     // search: a function, lights the block, opens the file with the function
     await page.fill('#q', 'hvFollow');
     await page.waitForTimeout(250);
@@ -124,15 +170,25 @@
     const pp = await ph.newPage();
     pp.on('pageerror', e => errors.push('phone: ' + e));
     pp.on('request', r => requests.push(r.url()));
-    await pp.goto('file://' + file);
+    await pp.goto('file://' + file + '?fx=still');
     await pp.waitForSelector('.nd');
     await pp.waitForTimeout(500);
+    const vis0 = await pp.evaluate(() => [...document.querySelectorAll('#labels .lb')].filter(g => g.style.display !== 'none').length);
+    ok(vis0 === 0, 'phone: no labels at the overview, only for the chosen block and its neighbours: ' + vis0);
     await pp.screenshot({ path: path.join(out, 'e1095-phone.png') });
     await pp.evaluate(() => window.__atlas.selectBlock('hvac'));
     await pp.waitForTimeout(700);
     const sw = await pp.evaluate(() => ({ w: document.documentElement.scrollWidth, panel: document.querySelector('#panel').classList.contains('open') }));
+    const vis1 = await pp.evaluate(() => [...document.querySelectorAll('#labels .lb')].filter(g => g.style.display !== 'none').length);
+    ok(vis1 > 2 && vis1 < 25, 'phone: the labels of the neighbours of the chosen block: ' + vis1);
     ok(sw.w <= 390 && sw.panel, 'phone: no horizontal scroll and the card sheet opens: ' + JSON.stringify(sw));
     await pp.screenshot({ path: path.join(out, 'e1095-phone-card.png') });
+    const rm = await browser.newContext({ viewport: { width: 1000, height: 700 }, reducedMotion: 'reduce' });
+    const rp = await rm.newPage();
+    await rp.goto('file://' + file);
+    await rp.waitForSelector('.nd');
+    const rmode = await rp.evaluate(() => window.__atlas.fxInfo().mode);
+    ok(rmode === 'off', 'reduced motion: effects off by default: ' + rmode);
     await browser.close();
     ok(!errors.length, 'no errors: ' + errors.slice(0, 3).join(' | '));
     ok(requests.every(u => u.startsWith('file:') || u.startsWith('data:') || u.startsWith('blob:')), 'no network requests: ' + requests.filter(u => !/^(file|data|blob):/.test(u)).slice(0, 3).join(' '));

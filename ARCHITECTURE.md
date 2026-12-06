@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.170 — атлас проекта: космос, частицы по связям, разводка подписей
+
+`tools/atlas/app.js`, `app.css`: холсты эффектов, `fxTheme`, `drawBg`, параметр `?fx=`.
+
 ## v59.169 — «Атлас проекта»: локальное веб-приложение с картой блоков, хуками и черновиком изменений
 
 `tools/atlas.js`, `tools/atlas/{index.tpl.html,app.css,app.js}`, `docs/atlas-hooks.json`, `docs/atlas-deliverables.json`, `docs/ATLAS.md`; проверка `atlas.js --check` в `tools/quick-check.sh`.

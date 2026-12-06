@@ -155,7 +155,7 @@
     if (!views[id]) { views[id] = h('section', { class: 'view', id: 'v-' + id }); $('#main').append(views[id]); BUILD[id](views[id]); }
     Object.keys(views).forEach(k => views[k].classList.toggle('on', k === id));
     if (id === 'brain') requestAnimationFrame(() => { if (!view.fitted) fit(false); });
-    lsSet('atlas.tab', id);
+    lsSet('atlas.tab', id); fxCheck();
   }
   const BUILD = {};
 
@@ -188,7 +188,9 @@
   })();
   const view = { x: 0, y: 0, k: 1, fitted: false };
   let sel = null, hover = null, panelTab = 'card', card = null, pathMode = false, pathPick = [], pathRes = null, zoneMode = false;
-  const gEdges = [], gNodes = new Map();
+  const gEdges = [], gNodes = new Map(), labels = new Map(), ringLabels = [];
+  let gLabels = null, gRingLabels = null, focusSet = null;
+  const BAND = 22;
   let svg, vp, stage, panelEl, gFiles = null, filesOf = null, tipEl, hudPath;
 
   function hexPts(r) { const p = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; p.push((Math.cos(a) * r).toFixed(1) + ',' + (Math.sin(a) * r).toFixed(1)); } return p.join(' '); }
@@ -219,11 +221,28 @@
     stage = h('div', { id: 'stage' });
     svg = h('s:svg', { id: 'svg' });
     vp = h('s:g', { id: 'vp' });
-    svg.append(vp);
+    gLabels = h('s:g', { id: 'labels' });
+    gRingLabels = h('s:g', { id: 'ringlabels' });
+    svg.append(vp, gRingLabels, gLabels);
+    fxInit();
     const gRings = h('s:g'), gSpoke = h('s:g'), gE = h('s:g'), gN = h('s:g'), gF = h('s:g');
     vp.append(gRings, gSpoke, gE, gF, gN);
     gFiles = gF;
-    D.layers.forEach(L => gRings.append(h('s:circle', { class: 'ring', r: RAD[L.id], stroke: LAYCOL[L.id] })));
+    const annulus = R => { const a = R + BAND, b = R - BAND; return `M${a} 0A${a} ${a} 0 1 0 ${-a} 0A${a} ${a} 0 1 0 ${a} 0ZM${b} 0A${b} ${b} 0 1 0 ${-b} 0A${b} ${b} 0 1 0 ${b} 0Z`; };
+    D.layers.forEach(L => {
+      gRings.append(h('s:path', { class: 'band', d: annulus(RAD[L.id]), fill: LAYCOL[L.id], 'fill-rule': 'evenodd' }));
+      gRings.append(h('s:circle', { class: 'ring', r: RAD[L.id], stroke: LAYCOL[L.id] }));
+      // подпись слоя — в самом свободном месте кольца
+      let bestA = 0, bestD = -1;
+      for (let a = 0; a < 360; a += 4) {
+        const x = Math.cos(a * Math.PI / 180) * RAD[L.id], y = Math.sin(a * Math.PI / 180) * RAD[L.id];
+        let m = 1e9; nodes.forEach(n => { m = Math.min(m, Math.hypot(n.x - x, n.y - y) - n.b.rad); });
+        if (m > bestD + 1e-6) { bestD = m; bestA = a; }
+      }
+      const t = h('s:text', { class: 'rl', fill: LAYCOL[L.id], text: LAYNAME[L.id] });
+      gRingLabels.append(t);
+      ringLabels.push({ el: t, x: Math.cos(bestA * Math.PI / 180) * RAD[L.id], y: Math.sin(bestA * Math.PI / 180) * RAD[L.id], w: 46, h: 12 });
+    });
     // дорожки от ядра к блокам первых колец
     nodes.forEach(n => { if (n.b.layer === '0' || n.b.layer === '1') gSpoke.append(h('s:line', { class: 'spoke', x1: 0, y1: 0, x2: n.x.toFixed(1), y2: n.y.toFixed(1) })); });
     // связи: пучки по дугам, притянутые к центру
@@ -236,7 +255,7 @@
       const w = Math.min(3.6, 0.8 + 0.45 * Math.log2(1 + e.n));
       const cls = 'edge' + (isBadEdge(e) ? ' bad' : '') + (coreLayer(e.a) || coreLayer(e.b) ? ' core' : '');
       const p = h('s:path', { class: cls, d: `M${A.x.toFixed(1)} ${A.y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${B.x.toFixed(1)} ${B.y.toFixed(1)}`, 'stroke-width': w.toFixed(2) });
-      gEdges.push({ e, el: p, cx, cy });
+      gEdges.push({ e, el: p, cx, cy, g: [A.x, A.y, cx, cy, B.x, B.y], st: '', bad: isBadEdge(e), core: coreLayer(e.a) || coreLayer(e.b) });
       gE.append(p);
     });
     gN.append(coreShape());
@@ -244,11 +263,7 @@
     nodes.forEach(n => {
       const b = n.b, g = h('s:g', { class: 'nd', 'data-b': b.name, transform: `translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})` });
       g.append(h('s:polygon', { class: 'hex', points: hexPts(b.rad), fill: LAYCOL[b.layer] }));
-      const lines = wrap(b.title, 15);
-      const t = h('s:text', { y: b.rad + 6 });
-      lines.forEach((l, i) => t.append(h('s:tspan', { x: 0, dy: i ? '1.08em' : '.95em', text: l })));
-      g.append(t);
-      g.append(h('s:text', { class: 'sub', y: b.rad + 6, x: 0 }, h('s:tspan', { x: 0, dy: (0.95 + 1.08 * lines.length + 0.05).toFixed(2) + 'em', text: `${b.files.length} ф · ${fmtN(b.nfn)} фн · ${b.tests.length} т` })));
+      makeLabel(b);
       if (b.nviol) {
         const v = h('s:g', { transform: `translate(${(b.rad * 0.85).toFixed(1)} ${(-b.rad * 0.85).toFixed(1)})` });
         v.append(h('s:circle', { class: 'vb', r: 9 }), h('s:text', { class: 'vt', y: 4, 'text-anchor': 'middle', text: String(b.nviol) }));
@@ -263,11 +278,12 @@
     tipEl = h('div', { id: 'tip', hidden: true });
     // HUD
     const chkCore = h('input', { type: 'checkbox', onchange: ev => document.body.classList.toggle('showcore', ev.target.checked) });
+    const chkBad = h('input', { type: 'checkbox', onchange: ev => document.body.classList.toggle('showbad', ev.target.checked) });
     const bPath = h('button', { text: 'Путь между блоками', onclick: () => { pathMode = !pathMode; pathPick = []; pathRes = null; zoneMode = false; syncHud(); applyFocus(); } });
     const bDraft = h('button', { text: 'Черновик изменения', onclick: () => { zoneMode = !zoneMode; pathMode = false; panelTab = zoneMode ? 'draft' : 'card'; syncHud(); applyFocus(); renderPanel(); openPanel(); } });
     const bFit = h('button', { text: 'Показать всё', onclick: () => fit(true) });
     hudPath = h('div', { id: 'pathbar', hidden: true });
-    const hud = h('div', { id: 'hud' }, h('div', { class: 'row' }, bDraft, bPath, bFit), h('div', { class: 'box' }, h('label', {}, chkCore, 'связи с ядром (слои 0–1)')));
+    const hud = h('div', { id: 'hud' }, h('div', { class: 'row' }, bDraft, bPath, bFit), h('div', { class: 'box row', style: 'gap:12px' }, h('label', {}, chkCore, 'связи с ядром'), h('label', {}, chkBad, 'показать нарушения')));
     function syncHud() { bPath.classList.toggle('on', pathMode); bDraft.classList.toggle('on', zoneMode); updPathBar(); }
     hud.sync = syncHud; stage.sync = syncHud;
     // легенда
@@ -276,7 +292,7 @@
     D.layers.forEach(L => leg.append(h('div', { class: 'lg' }, h('span', { class: 'sw', style: `background:${LAYCOL[L.id]}` }), h('span', { title: L.role }, h('b', {}, LAYNAME[L.id]), ' — ', clip(L.role.split(/[,;]/)[0].replace(/ — основа для дисциплин/, ''), 30)))));
     leg.append(h('div', { class: 'mut', style: 'margin-top:4px' }, 'ф — файлов, фн — функций, т — тестов; красный значок — ключей нарушений границ; пунктир — нарушенная связь.'));
     const zb = h('div', { id: 'zoomb' }, h('button', { text: '+', title: 'Приблизить', onclick: () => zoomBy(1.35) }), h('button', { text: '−', title: 'Отдалить', onclick: () => zoomBy(1 / 1.35) }));
-    stage.append(svg, hud, hudPath, leg, zb, tipEl);
+    stage.append(fxBack, svg, fxTop, hud, fxBox(), hudPath, leg, zb, tipEl);
     panelEl = h('aside', { id: 'panel' });
     root.append(stage, panelEl);
     // жесты
@@ -296,13 +312,201 @@
     function pinchState() { const a = [...ptrs.values()]; return { cx: (a[0].x + a[1].x) / 2, cy: (a[0].y + a[1].y) / 2, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1 }; }
     stage.addEventListener('wheel', ev => { ev.preventDefault(); const r = stage.getBoundingClientRect(); zoomAt(ev.clientX - r.left, ev.clientY - r.top, view.k * Math.exp(-ev.deltaY * 0.0016), true); }, { passive: false });
     stage.addEventListener('click', ev => { if (dragMoved || ev.target.closest('.nd,.fl,.corehex,#hud,#legend,#zoomb')) return; deselect(); });
-    window.addEventListener('resize', () => { if (curTab === 'brain') { if (!view.userMoved) fit(false); } });
+    const onResize = () => { if (curTab === 'brain') { if (!view.userMoved) fit(false); fxResize(); placeLabels(); updateLabels(); } };
+    window.addEventListener('resize', onResize);
+    if (window.ResizeObserver) new ResizeObserver(onResize).observe(stage);
     syncHud();
     fit(false);
+    fxResize(); placeLabels(); updateLabels();
     renderPanel();
+    fxCheck();
   };
+  // ---------- подписи блоков: вне масштаба графа, с разводкой ----------
+  const LH = 13;
+  let fxS = { kind: 'rest' };
+  /** Перенос названия на две строки целиком (по словам). */
+  function wrap2(t) { for (const w of [16, 20, 26, 40]) { const l = wrap(t, w); if (l.length <= 2) return l; } return wrap(t, 40); }
+  function makeLabel(b) {
+    const lines = wrap2(b.title), sub = `${b.files.length} ф · ${fmtN(b.nfn)} фн · ${b.tests.length} т`;
+    const w = Math.max(...lines.map(l => l.length * 6.3), sub.length * 5.4) + 6, hh = lines.length * LH + 12;
+    const g = h('s:g', { class: 'lb' });
+    lines.forEach((l, i) => g.append(h('s:text', { x: 0, y: -hh / 2 + 11 + i * LH, text: l })));
+    const st = h('s:text', { class: 'sub', x: 0, y: -hh / 2 + lines.length * LH + 10, text: sub });
+    g.append(st); gLabels.append(g);
+    labels.set(b.name, { g, w, h: hh, dx: 0, dy: 1, sub: st });
+  }
+  const fitK = r => Math.min(r.width, r.height) / (735 * 2) * 0.98;
+  /** Разводка подписей на общем виде: для каждой из 16 сторон узла считается штраф за пересечения с узлами, ядром, другими подписями и краями; кольца обходятся по очереди. */
+  function placeLabels() {
+    if (!stage) return; const r = stage.getBoundingClientRect(); if (!r.width) return;
+    const kf = fitK(r), cx = r.width / 2, cy = r.height / 2, names = [...labels.keys()];
+    const circ = [{ x: cx, y: cy, r: 92 * kf }];
+    nodes.forEach(n => circ.push({ name: n.b.name, x: cx + n.x * kf, y: cy + n.y * kf, r: n.b.rad * kf + 3 }));
+    const rects = ringLabels.map(l => ({ x0: cx + l.x * kf - l.w / 2, x1: cx + l.x * kf + l.w / 2, y0: cy + l.y * kf - l.h / 2, y1: cy + l.y * kf + l.h / 2 }));
+    if (r.width > 700) { rects.push({ x0: 0, x1: 470, y0: 0, y1: 92 }); rects.push({ x0: 0, x1: 250, y0: r.height - 175, y1: r.height }); rects.push({ x0: r.width - 330, x1: r.width, y0: r.height - 50, y1: r.height }); }
+    const rectOf = (n, l, a) => { const dx = Math.cos(a), dy = Math.sin(a), d = n.b.rad * kf + 5 + Math.abs(dx) * l.w / 2 + Math.abs(dy) * l.h / 2, x = cx + n.x * kf + dx * d, y = cy + n.y * kf + dy * d; return { x0: x - l.w / 2, x1: x + l.w / 2, y0: y - l.h / 2, y1: y + l.h / 2 }; };
+    const cost = (name, a, mine) => {
+      const n = nodes.get(name), l = labels.get(name), R = rectOf(n, l, a); let c = 0;
+      circ.forEach(o => { if (o.name === name) return; const qx = Math.max(R.x0, Math.min(o.x, R.x1)), qy = Math.max(R.y0, Math.min(o.y, R.y1)), pen = o.r - Math.hypot(o.x - qx, o.y - qy); if (pen > 0) c += pen * pen * 3 + 200; });
+      rects.forEach(q => { const w = Math.min(R.x1, q.x1) - Math.max(R.x0, q.x0), hgt = Math.min(R.y1, q.y1) - Math.max(R.y0, q.y0); if (w > 0 && hgt > 0) c += w * hgt * 2 + 200; });
+      placedR.forEach((q, nm) => { if (nm === name) return; const w = Math.min(R.x1, q.x1) - Math.max(R.x0, q.x0), hgt = Math.min(R.y1, q.y1) - Math.max(R.y0, q.y0); if (w > -3 && hgt > -2) c += (Math.max(w, 0) + 3) * (Math.max(hgt, 0) + 2) * 3 + 300; });
+      const out = Math.max(0, 6 - R.x0) + Math.max(0, R.x1 - r.width + 6) + Math.max(0, 6 - R.y0) + Math.max(0, R.y1 - r.height + 6); c += out * out * 2;
+      const dd = Math.abs(((a - n.a) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); c += dd * 14;
+      return c;
+    };
+    const placedR = new Map();
+    for (let pass = 0; pass < 5; pass++) names.forEach(nm => {
+      let best = 0, bc = Infinity;
+      for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, c = cost(nm, a); if (c < bc) { bc = c; best = a; } }
+      const l = labels.get(nm); l.dx = Math.cos(best); l.dy = Math.sin(best); placedR.set(nm, rectOf(nodes.get(nm), l, best));
+    });
+  }
+  /** Положение подписей и подписей колец на экране при текущем масштабе: смещение от узла считается в пикселях экрана. */
+  function updateLabels() {
+    if (!stage || !labels.size) return;
+    const k = view.k, narrow = stage.clientWidth <= 500;
+    labels.forEach((l, name) => {
+      const n = nodes.get(name), sx = n.x * k + view.x, sy = n.y * k + view.y, d = n.b.rad * k + 5 + Math.abs(l.dx) * l.w / 2 + Math.abs(l.dy) * l.h / 2;
+      l.g.setAttribute('transform', `translate(${(sx + l.dx * d).toFixed(1)} ${(sy + l.dy * d).toFixed(1)})`);
+      const inF = !!(focusSet && focusSet.has(name));
+      const vis = k >= 0.2 && (!narrow || inF || k >= 1.15);
+      l.g.style.display = vis ? '' : 'none';
+      l.sub.style.display = narrow && !inF ? 'none' : '';
+    });
+    ringLabels.forEach(l => { l.el.setAttribute('transform', `translate(${(l.x * view.k + view.x).toFixed(1)} ${(l.y * view.k + view.y).toFixed(1)})`); l.el.style.display = view.k >= 0.2 ? '' : 'none'; });
+  }
+
+  // ---------- эффекты: космос, пыль, блики и частицы по связям ----------
+  const LAYRGB = { '0': '207,212,218', '1': '233,169,79', '2': '91,159,207', '3a': '79,179,165', '3b': '154,151,220', '4': '217,143,125', '5': '189,182,142' };
+  let fxMode = 'on', fxBack = null, fxTop = null, cB = null, cT = null, fxW = 0, fxH = 0, fxRaf = 0, fxStars = null, fxNeb = null, fxView0 = null, fxSparks = [], fxNextSpark = 0, fxStillQ = 0, fxCount = 0, fxMs = 0, fxFrames = 0, fxBtns = [];
+  const isDark = () => document.documentElement.getAttribute('data-theme') !== 'light';
+  function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function fxInit() {
+    fxBack = h('canvas', { class: 'fxc', id: 'fxb' }); fxTop = h('canvas', { class: 'fxc', id: 'fxt' });
+    cB = fxBack.getContext('2d'); cT = fxTop.getContext('2d');
+    let q = null; try { q = new URLSearchParams(location.search).get('fx'); } catch (e) { /* без параметров */ }
+    const saved = lsGet('atlas.fx'), reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    fxMode = ['on', 'few', 'off', 'still'].includes(q) ? q : ['on', 'few', 'off'].includes(saved) ? saved : reduced ? 'off' : 'on';
+    document.addEventListener('visibilitychange', fxCheck);
+  }
+  function fxBox() {
+    const box = h('div', { class: 'box row fxbox' }, h('span', { class: 'mut' }, 'Эффекты:'));
+    [['on', 'вкл'], ['few', 'мало'], ['off', 'выкл']].forEach(([m, t]) => { const b = h('button', { 'data-fx': m, text: t, onclick: () => { fxMode = m; lsSet('atlas.fx', m); fxCheck(); } }); fxBtns.push(b); box.append(b); });
+    return box;
+  }
+  /** Размер холстов по сцене, пыль с фиксированным зерном (одни и те же места при каждой загрузке), туманности один раз на холст. */
+  function fxResize() {
+    if (!stage) return; const W = stage.clientWidth, H = stage.clientHeight; if (!W) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    [fxBack, fxTop].forEach(c => { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
+    cB.setTransform(dpr, 0, 0, dpr, 0, 0); cT.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fxW = W; fxH = H;
+    if (!fxStars) {
+      const r = rng(20261206); fxStars = [];
+      [[150, 0], [110, 1], [70, 2]].forEach(([n, l]) => { for (let i = 0; i < n; i++) { const tint = r(); fxStars.push({ x: r(), y: r(), l, s: [1, 1.4, 2][l] * (0.7 + r() * 0.6), a: [0.35, 0.55, 0.8][l] * (0.5 + r() * 0.5), tw: r() < 0.16, sp: 0.8 + r() * 2.2, ph: r() * 6.28, rgb: tint < 0.12 ? '255,214,170' : tint < 0.3 ? '170,200,255' : '230,238,255' }); } });
+    }
+    fxTheme(); fxTouch();
+  }
+  /** Туманности — только в тёмной теме (3 слабых пятна в цветах слоёв), рисуются в отдельный холст один раз. */
+  function fxTheme() {
+    if (!fxW) return;
+    if (!isDark()) { fxNeb = null; fxTouch(); return; }
+    const c = document.createElement('canvas'); c.width = fxW; c.height = fxH; const x = c.getContext('2d'), m = Math.min(fxW, fxH);
+    [[0.18, 0.3, 0.55, '2', 0.17], [0.82, 0.62, 0.6, '3b', 0.15], [0.45, 0.98, 0.45, '4', 0.11]].forEach(([px, py, rr, ly, a]) => { const g = x.createRadialGradient(px * fxW, py * fxH, 0, px * fxW, py * fxH, rr * m); g.addColorStop(0, `rgba(${LAYRGB[ly]},${a})`); g.addColorStop(0.55, `rgba(${LAYRGB[ly]},${a * 0.35})`); g.addColorStop(1, `rgba(${LAYRGB[ly]},0)`); x.fillStyle = g; x.fillRect(0, 0, fxW, fxH); });
+    fxNeb = c; fxTouch();
+  }
+  const fxRunning = () => (fxMode === 'on' || fxMode === 'few') && curTab === 'brain' && !document.hidden;
+  /** Запрос перерисовки статичной части (пыль, блики), когда цикл анимации не идёт. */
+  function fxTouch() {
+    if (fxMode === 'off' || fxRunning() || fxStillQ || !cB) return;
+    fxStillQ = requestAnimationFrame(() => { fxStillQ = 0; if (fxMode === 'off') return; drawBg(0); cT.clearRect(0, 0, fxW, fxH); });
+  }
+  /** Применяет режим: показ холстов, запуск и остановка цикла (пауза при скрытой вкладке браузера и вне «Мозга»). */
+  function fxCheck() {
+    if (!stage) return;
+    stage.classList.toggle('fx-off', fxMode === 'off');
+    stage.dataset.fx = fxMode;
+    fxBtns.forEach(b => b.classList.toggle('on', b.dataset.fx === fxMode));
+    if (fxMode === 'off') { cancelAnimationFrame(fxRaf); fxRaf = 0; return; }
+    if (fxRunning()) { if (!fxRaf) fxRaf = requestAnimationFrame(fxLoop); } else { cancelAnimationFrame(fxRaf); fxRaf = 0; fxTouch(); }
+  }
+  function fxLoop(now) {
+    fxRaf = 0; if (!fxRunning()) return;
+    const t0 = performance.now(), T = now / 1000;
+    drawBg(T); drawTop(T);
+    fxMs = fxMs ? fxMs * 0.92 + (performance.now() - t0) * 0.08 : performance.now() - t0; fxFrames++;
+    fxRaf = requestAnimationFrame(fxLoop);
+  }
+  function drawBg(T) {
+    const c = cB, W = fxW, H = fxH, dark = isDark(); if (!W) return;
+    c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, W, H);
+    const v0 = fxView0 || view, dx = view.x - v0.x, dy = view.y - v0.y, dz = view.k / v0.k;
+    if (fxNeb) c.drawImage(fxNeb, -0.075 * W + dx * 0.03, -0.075 * H + dy * 0.03, W * 1.15, H * 1.15);
+    const F = [0.025, 0.06, 0.12], mul = dark ? 1 : 0.55;
+    for (let i = 0; i < fxStars.length; i++) {
+      const st = fxStars[i], f = F[st.l], zs = 1 + (dz - 1) * f * 0.5;
+      let x = (((st.x * W + dx * f) % W) + W) % W, y = (((st.y * H + dy * f) % H) + H) % H;
+      x = W / 2 + (x - W / 2) * zs; y = H / 2 + (y - H / 2) * zs;
+      let a = st.a * mul; if (st.tw && fxMode === 'on' && T) a *= 0.5 + 0.5 * Math.sin(T * st.sp + st.ph);
+      c.globalAlpha = a; c.fillStyle = dark ? `rgb(${st.rgb})` : 'rgb(78,98,128)'; c.fillRect(x, y, st.s, st.s);
+    }
+    c.globalAlpha = 1;
+    if (!dark) return;
+    c.globalCompositeOperation = 'lighter';
+    const glow = (x, y, rad, rgb, a) => { const g = c.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.4, `rgba(${rgb},${a * 0.35})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
+    const breath = T ? 1 + 0.07 * Math.sin(T * 1.5) : 1, bl = T ? 0.5 + 0.5 * Math.sin(T * 1.5) : 0.5;
+    glow(view.x, view.y, 170 * view.k * breath, '247,147,30', 0.42 + 0.16 * bl);
+    glow(view.x, view.y, 60 * view.k, '255,196,110', 0.22);
+    const f = hover || sel;
+    nodes.forEach((n, name) => { const big = n.b.rad >= 27, on = name === f; if (!big && !on) return; glow(n.x * view.k + view.x, n.y * view.k + view.y, n.b.rad * view.k * (on ? 4.2 : 3.2), LAYRGB[n.b.layer], on ? 0.34 : 0.16); });
+    c.globalCompositeOperation = 'source-over';
+  }
+  const PCOL = {
+    dark: { rest: '190,215,238', bad: '255,109,90', out: '120,200,255', in: '255,180,90', path: '130,240,175', zone: '255,176,70', spark: '255,190,100' },
+    light: { rest: '70,92,118', bad: '204,51,24', out: '31,111,174', in: '201,106,0', path: '31,154,88', zone: '217,122,0', spark: '224,122,5' },
+  };
+  const bez = (g, t, k, vx, vy) => { const u = 1 - t, x = u * u * g[0] + 2 * u * t * g[2] + t * t * g[4], y = u * u * g[1] + 2 * u * t * g[3] + t * t * g[5]; return [x * k + vx, y * k + vy]; };
+  /** Частицы-импульсы: в покое редкие и тусклые по видимым связям; у выбранного блока яркие (входящие и исходящие разным цветом); цепочкой по пути; волной по зоне влияния; искры из ядра. */
+  function drawTop(T) {
+    const c = cT; c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, fxW, fxH); c.globalAlpha = 1;
+    if (fxMode === 'still' || fxMode === 'off') { fxCount = 0; return; }
+    const dark = isDark(), pc = dark ? PCOL.dark : PCOL.light, k = view.k, vx = view.x, vy = view.y, mult = fxMode === 'few' ? 0.4 : 1, showCore = document.body.classList.contains('showcore');
+    const B = {}; let n = 0;
+    const add = (cat, p, rad, lv) => { if (n >= 1500) return; const key = cat + lv; (B[key] || (B[key] = { cat, lv, v: [] })).v.push(p[0], p[1], rad * (lv ? 0.8 : 1)); n++; };
+    const A = [[1, 0.5, 0.25], [1, 0.45, 0.2]];
+    for (let i = 0; i < gEdges.length; i++) {
+      const o = gEdges[i], st = o.st; if (st === 'dim' || st === 'path' || st === 'zone') continue;
+      if (st === '' && o.core && !showCore) continue;
+      const w = Math.log2(1 + o.e.n), act = st !== '', cnt = Math.max(1, Math.round((act ? 1 + Math.floor(w / 2) : 1 + Math.floor(w / 4)) * (act ? 3 : 1) * mult)), sp = (0.05 + 0.03 * w) * (act ? 1.7 : 1);
+      const cat = o.bad ? (act ? 'bad' : 'badr') : act ? st : 'rest';
+      for (let j = 0; j < cnt; j++) { const t = (T * sp + i * 0.381 + j / cnt) % 1; for (let lv = 0; lv < 3; lv++) { const tt = t - 0.012 * lv; if (tt < 0) continue; add(cat, bez(o.g, tt, k, vx, vy), act ? 2.1 : 1.3, lv); } }
+    }
+    if (fxS.kind === 'path' && fxS.seq.length > 1) {
+      const L = fxS.seq.length - 1;
+      for (let j = 0; j < 6; j++) {
+        const u = ((T * 0.3 + j / 6) % 1) * L, sg = Math.min(L - 1, Math.floor(u)), tt = u - sg, a = fxS.seq[sg], b = fxS.seq[sg + 1];
+        const o = gEdges.find(q => q.e.a === a && q.e.b === b), r = gEdges.find(q => q.e.a === b && q.e.b === a);
+        for (let lv = 0; lv < 3; lv++) { const q = Math.max(0, tt - 0.02 * lv), pos = o ? bez(o.g, q, k, vx, vy) : r ? bez(r.g, 1 - q, k, vx, vy) : null; if (pos) add('path', pos, 3, lv); }
+      }
+    } else if (fxS.kind === 'zone') {
+      const per = fxS.maxD + 1.4;
+      for (let i = 0; i < gEdges.length; i++) { const o = gEdges[i]; if (o.st !== 'zone') continue; for (let j = 0; j < 3; j++) { const t = ((T * 0.55 + j * per / 3) % per) - o.zd; if (t < 0 || t > 1) continue; for (let lv = 0; lv < 3; lv++) { const tt = t - 0.03 * lv; if (tt < 0) continue; add(o.bad ? 'bad' : 'zone', bez(o.g, 1 - tt, k, vx, vy), 2.6, lv); } } }
+    }
+    if (fxMode === 'on') {
+      if (T >= fxNextSpark) { const t3 = [...nodes.values()].filter(q => q.b.layer === '0' || q.b.layer === '1'); const tg = t3[Math.floor(Math.random() * t3.length)]; if (tg) fxSparks.push({ x: tg.x, y: tg.y, t0: T }); fxNextSpark = T + 0.7 + Math.random() * 1.6; }
+      fxSparks = fxSparks.filter(s => T - s.t0 < 1.1);
+      fxSparks.forEach(s => { const u = (T - s.t0) / 1.1; for (let lv = 0; lv < 3; lv++) { const q = Math.max(0, u - 0.04 * lv); add('spark', [(s.x * q) * k + vx, (s.y * q) * k + vy], 2.6, lv); } });
+    }
+    if (dark) c.globalCompositeOperation = 'lighter';
+    const alphaOf = { rest: [0.24, 0.12, 0.06], badr: [0.24, 0.12, 0.06], out: [0.95, 0.5, 0.25], in: [0.95, 0.5, 0.25], bad: [0.95, 0.5, 0.25], path: [1, 0.6, 0.3], zone: [0.95, 0.5, 0.25], spark: [1, 0.6, 0.3] };
+    for (const key in B) {
+      const g = B[key], rgb = pc[g.cat === 'badr' ? 'bad' : g.cat]; c.fillStyle = `rgb(${rgb})`; c.globalAlpha = alphaOf[g.cat][g.lv] * (dark ? 1 : 0.85);
+      c.beginPath(); for (let i = 0; i < g.v.length; i += 3) { c.moveTo(g.v[i] + g.v[i + 2], g.v[i + 1]); c.arc(g.v[i], g.v[i + 1], g.v[i + 2], 0, 6.2832); } c.fill();
+    }
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; fxCount = n;
+  }
   let dragMoved = false;
-  function setView() { vp.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${view.k.toFixed(4)})`); svg.style.setProperty('--lf', Math.max(6, Math.min(25, 11.5 / view.k)).toFixed(2) + 'px'); svg.classList.toggle('zf', view.k > 0.85); }
+  function setView() { vp.setAttribute('transform', `translate(${view.x.toFixed(2)} ${view.y.toFixed(2)}) scale(${view.k.toFixed(4)})`); svg.style.setProperty('--lf', Math.max(6, Math.min(25, 11.5 / view.k)).toFixed(2) + 'px'); svg.classList.toggle('zf', view.k > 0.85); if (labels.size) updateLabels(); fxTouch(); }
   function zoomAt(px, py, k, user) { k = Math.max(0.2, Math.min(5, k)); const f = k / view.k; view.x = px - (px - view.x) * f; view.y = py - (py - view.y) * f; view.k = k; if (user) view.userMoved = true; setView(); }
   function zoomBy(f) { const r = stage.getBoundingClientRect(); animateTo(zoomTarget(r.width / 2, r.height / 2, view.k * f)); }
   function zoomTarget(px, py, k) { k = Math.max(0.2, Math.min(5, k)); const f = k / view.k; return { x: px - (px - view.x) * f, y: py - (py - view.y) * f, k }; }
@@ -314,10 +518,10 @@
   }
   function fit(animate) {
     if (!stage) return; const r = stage.getBoundingClientRect(); if (!r.width) return;
-    const ext = 735, k = Math.min(r.width, r.height) / (ext * 2) * 0.98;
+    const k = fitK(r);
     const phone = r.width < 700;
     const t = { x: r.width / 2, y: r.height / 2, k };
-    view.fitted = true; view.userMoved = false;
+    view.fitted = true; view.userMoved = false; fxView0 = { x: t.x, y: t.y, k: t.k };
     if (animate) animateTo(t); else { Object.assign(view, t); setView(); }
   }
   function focusOn(name, k) {
@@ -341,24 +545,29 @@
   function applyFocus() {
     const f = hover || sel;
     const z = zoneMode || draft.items.length ? zone() : null;
-    gEdges.forEach(o => { o.el.classList.remove('dim', 'in', 'out', 'path', 'zone'); });
+    gEdges.forEach(o => { o.el.classList.remove('dim', 'in', 'out', 'path', 'zone'); o.st = ''; });
     gNodes.forEach(g => g.classList.remove('dim', 'z1', 'z2', 'z3'));
+    fxS = { kind: 'rest' }; focusSet = null;
     if (pathRes) {
-      const set = new Set(pathRes.nodes);
-      gEdges.forEach(o => { if (pathRes.edges.has(o.e.a + '>' + o.e.b)) o.el.classList.add('path'); else o.el.classList.add('dim'); });
+      const set = new Set(pathRes.nodes); focusSet = set;
+      gEdges.forEach(o => { if (pathRes.edges.has(o.e.a + '>' + o.e.b)) { o.el.classList.add('path'); o.st = 'path'; } else { o.el.classList.add('dim'); o.st = 'dim'; } });
       gNodes.forEach((g, n) => { if (!set.has(n)) g.classList.add('dim'); });
-      return;
-    }
-    if (f) {
-      const rel = new Set([f]);
+      fxS = { kind: 'path', seq: pathRes.nodes.slice() };
+    } else if (f) {
+      const rel = new Set([f]); focusSet = rel;
       gEdges.forEach(o => {
-        if (o.e.a === f) { o.el.classList.add('out'); rel.add(o.e.b); } else if (o.e.b === f) { o.el.classList.add('in'); rel.add(o.e.a); } else o.el.classList.add('dim');
+        if (o.e.a === f) { o.el.classList.add('out'); o.st = 'out'; rel.add(o.e.b); } else if (o.e.b === f) { o.el.classList.add('in'); o.st = 'in'; rel.add(o.e.a); } else { o.el.classList.add('dim'); o.st = 'dim'; }
       });
       gNodes.forEach((g, n) => { if (!rel.has(n)) g.classList.add('dim'); });
+      fxS = { kind: 'focus', f };
     } else if (z && z.marked.size) {
-      gEdges.forEach(o => { const da = z.depth.get(o.e.a), db = z.depth.get(o.e.b); if (da != null && db != null && da === db + 1) o.el.classList.add('zone'); else o.el.classList.add('dim'); });
+      let maxD = 0; z.depth.forEach(v => { maxD = Math.max(maxD, v); });
+      gEdges.forEach(o => { const da = z.depth.get(o.e.a), db = z.depth.get(o.e.b); if (da != null && db != null && da === db + 1) { o.el.classList.add('zone'); o.st = 'zone'; o.zd = db; } else { o.el.classList.add('dim'); o.st = 'dim'; } });
       gNodes.forEach((g, n) => { const d = z.depth.get(n); if (d == null) g.classList.add('dim'); else if (d > 0) g.classList.add('z' + Math.min(3, d)); });
+      fxS = { kind: 'zone', maxD };
     }
+    gNodes.forEach((g, n) => { const l = labels.get(n); if (l) l.g.classList.toggle('dim', g.classList.contains('dim')); });
+    updateLabels(); fxTouch();
   }
   function refreshMarks() {
     gNodes.forEach((g, n) => g.classList.toggle('mark', draft.items.some(i => (i.k === 'block' ? i.name : blockOfPath(i.file)) === n)));
@@ -441,7 +650,7 @@
     gNodes.forEach((g, n) => g.classList.toggle('sel', n === name));
     drawFiles(name);
     applyFocus(); renderPanel(); openPanel();
-    if (opts.focus) { focusOn(name, Math.max(view.k, 1.15)); pulse(name); }
+    if (opts.focus) { focusOn(name, Math.max(view.k, 1.15)); pulse(name); } else if (stage && stage.clientWidth <= 500) focusOn(name, Math.max(view.k, 0.9));
   }
   function selectFile(path, fnName) {
     const b = blockOfPath(path);
@@ -763,11 +972,11 @@
 
   // ---------- тема и запуск ----------
   const themeBtn = $('#theme');
-  const setTheme = t => { document.documentElement.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '☀' : '☾'; lsSet('atlas.theme', t); };
+  const setTheme = t => { document.documentElement.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '☀' : '☾'; lsSet('atlas.theme', t); fxTheme(); };
   themeBtn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
   setTheme(lsGet('atlas.theme') === 'light' ? 'light' : 'dark');
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && curTab === 'brain' && !document.querySelector('.modal')) { pathMode = false; pathPick = []; pathRes = null; zoneMode = false; if (stage && stage.sync) stage.sync(); deselect(); } });
-  window.__atlas = { D, selectBlock, selectFile, zone, draftMarkdown, hooksNow, get draft() { return draft; }, showTab, toggleMark, fit };
+  window.__atlas = { nodes, RAD, labels, fxInfo: () => ({ mode: fxMode, particles: fxCount, ms: fxMs, frames: fxFrames, running: !!fxRaf }), D, selectBlock, selectFile, zone, draftMarkdown, hooksNow, get draft() { return draft; }, showTab, toggleMark, fit };
   showTab('brain');
   refreshMarks();
 })();
