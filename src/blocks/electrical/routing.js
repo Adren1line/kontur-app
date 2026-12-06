@@ -458,14 +458,58 @@ function ceilAir(N, fill) {
 }
 /* ---------- engineering route of a wire ---------- */
 export const RTE = { v: -1, m: new Map() };
-function routeZ(method, gof) {
-  if (method === 'wall') return S.ceil + METHODS.wall.dz;
+/**
+ * The underside of the slab over the route, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of the
+ * level («Плита потолка», role 'ceil') covers a point of the route (its underside is z − th). The cable never goes above it.
+ * @param {{x:number,y:number}[]} pts plan points of the route; samples every 300 mm are taken along it
+ * @returns {number} height, mm
+ */
+function slabUnder(pts) {
+  let u = S.ceil;
+  const slabs = query('slab', e => e.role === 'ceil' && e.pts && e.pts.length > 2 && e.z - (e.th || 200) > 0);
+  if (!slabs.length || !pts || !pts.length) return u;
+  const at = p => {
+    for (const sl of slabs) if (inPoly(p, sl.pts)) u = Math.min(u, sl.z - (sl.th || 200));
+  };
+  at(pts[0]);
+  for (let i = 1; i < pts.length; i++) {
+    const n = Math.max(1, Math.ceil(dist(pts[i - 1], pts[i]) / 300));
+    for (let k = 1; k <= n; k++) at(add(pts[i - 1], mul(sub(pts[i], pts[i - 1]), k / n)));
+  }
+  return u;
+}
+/** Default axis height of a route by its method (mm); `under` is the underside of the slab over it (`slabUnder`). */
+function routeZDef(method, gof, under) {
+  if (method === 'wall') return Math.min(S.ceil, under) + METHODS.wall.dz;
   // with holders the base of a holder lies on the slab: the axis is H + Ø/2 from it (conduit-clips.js)
   if (method === 'floor') {
     if (clipsOn() && clipSize(gof)) return Math.min(-12, -(S.x.screed > 0 ? S.x.screed : 60) + clipAxisOff(gof));
     return -Math.max(12, (S.x.screed || 0) / 2);
   }
-  return S.ceil - clipAxisOff(gof);
+  return Math.min(S.ceil, under) - clipAxisOff(gof);
+}
+/**
+ * The heights of the axis of a cable route (the «Отметка трассы» field): `def` — by the method and the room (behind the ceiling: the slab
+ * underside minus the holder), `hi` — the highest allowed (under the slab: a route behind the ceiling lies between the slab and the
+ * ceiling), `lo` — the lowest, `own` — the height typed by hand (`e.z` with `e.zu`) or null. In a screed (method floor) the height is
+ * fixed by the screed: `fixed`, `own` is null.
+ * @param {object} e cable route
+ * @returns {{def:number,hi:number,lo:number,own:number|null,fixed:boolean}}
+ */
+export function wireZRange(e) {
+  const method = e.method || 'ceil',
+    gof = gofraFor(e.cable),
+    under = slabUnder(e.pts);
+  const def = routeZDef(method, gof, under),
+    fixed = method === 'floor';
+  const hi = fixed ? def : under - clipAxisOff(gof),
+    lo = fixed ? def : gof / 2 + 2;
+  return { def, hi, lo, own: !fixed && e.zu && e.z > 0 ? e.z : null, fixed };
+}
+/** The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default. */
+function routeZ(e) {
+  const r = wireZRange(e);
+  return r.own != null ? Math.min(r.hi, Math.max(r.lo, r.own)) : r.def;
 }
 const KORD = { sw: 1, swp: 1, swx: 1, dim: 1, light: 1, sock: 2, sockIP: 2, sockPow: 3, feed: 3, rj45: 4, tv: 4 };
 function rasterPath(G, pts) {
@@ -482,6 +526,11 @@ function rasterPath(G, pts) {
   }
   return out;
 }
+/** The part of the cache key of a route for its height: empty while the height is the default and the slab is the room's. */
+function rtZSig(e) {
+  const r = wireZRange(e);
+  return r.own != null || r.hi < S.ceil - clipAxisOff(gofraFor(e.cable)) - 0.5 ? [r.own, Math.round(r.hi)] : [];
+}
 function rtSig(e) {
   const ends = [e.from, e.to].map(id => {
     const d = id != null ? byId(id) : null;
@@ -497,7 +546,8 @@ function rtSig(e) {
     S.ceil,
     S.x.screed || 0,
     S.elec.cover ?? 25,
-    clipsOn()
+    clipsOn(),
+    ...rtZSig(e)
   ]);
 }
 function rtPack(R) {
@@ -967,7 +1017,8 @@ function computeRoute(e) {
   const method = e.method || 'ceil';
   const gof = gofraFor(e.cable),
     od = cableOD(e.cable);
-  const zR = routeZ(method, gof);
+  const zR = routeZ(e);
+  const zr = wireZRange(e);
   const G = routeGrid(method);
   const R = {
     method,
@@ -986,6 +1037,14 @@ function computeRoute(e) {
     ok: false,
     boxes: []
   };
+  // how far the axis lies below the nominal one (the room height minus the holder): the grid measures the gap over the ceiling from there
+  R.zLow = method === 'ceil' ? Math.max(0, S.ceil - clipAxisOff(gof) - zR) : 0;
+  if (zr.own != null && zr.own > zr.hi + 0.5)
+    R.issues.push({
+      lvl: 'warn',
+      msg: `Отметка трассы ${fmt(zr.own)} мм выше низа плиты: трасса принята на ${fmt(Math.round(zR))} мм (под плитой).`,
+      p: e.pts[0]
+    });
   if (!G || e.pts.length < 2) return R;
   const end = i => {
     const id = i ? e.to : e.from;
@@ -1196,9 +1255,16 @@ function computeRoute(e) {
       }
     }
     if (method === 'ceil' && w < 0) {
+      const gap = G.ceilV[k] - R.zLow;
       if (G.ceilV[k] < 0) noCeil = noCeil || G.ctr(k);
-      else if (G.ceilV[k] < gof + 10)
-        thin = thin || { msg: `Зазор над потолком ${fmt(G.ceilV[k])} мм меньше гофры Ø${gof} + крепёж.`, p: G.ctr(k) };
+      else if (gap < gof + 10)
+        thin = thin || {
+          msg:
+            gap < clipAxisOff(gof)
+              ? `Отметка трассы ниже потолка на ${fmt(Math.round(clipAxisOff(gof) - gap))} мм: кабель окажется открыт.`
+              : `Зазор над потолком ${fmt(gap)} мм меньше гофры Ø${gof} + крепёж.`,
+          p: G.ctr(k)
+        };
     }
   }
   R.noCeil = noCeil || null;

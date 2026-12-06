@@ -85,14 +85,14 @@
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 23 / 70 | ок |
 | io | 2 | 5 / 25 | ок |
-| routing | 2 | 5 / 27 | ок |
+| routing | 2 | 5 / 29 | ок |
 | spec | 2 | 7 / 12 | ок |
 | uikit | 2 | 30 / 77 | ок |
 | view2d | 2 | 23 / 75 | ок |
 | view3d | 2 | 13 / 59 | ок |
 | building | 3a | 13 / 97 | ок |
 | drafting | 3a | 11 / 34 | ок |
-| electrical | 3b | 7 / 47 | ок |
+| electrical | 3b | 7 / 49 | ок |
 | finishes | 3b | 3 / 12 | ок |
 | furniture | 3b | 1 / 19 | ок |
 | heating | 3b | 1 / 1 | ок |
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 873 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 879 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
@@ -137,7 +137,7 @@
 | `src/ui/layers-panel.js` | 120 | Layers panel |
 | `src/ui/layout.js` | 584 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
 | `src/ui/menubar.js` | 778 | Menu bar and small dialogs |
-| `src/ui/mep-dialog.js` | 340 | Engineering dialog (groups, panel, collector) |
+| `src/ui/mep-dialog.js` | 343 | Engineering dialog (groups, panel, collector) |
 | `src/ui/motion.js` | 134 | Small movements of the frame (docs/UI-LAYOUT.md, «Движение и материал»): the caption plaque beside a button of the tool column (it replaces the system `title`… |
 | `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
@@ -165,7 +165,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 519 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 41 модулей, 14887 строк.
+Итого: 41 модулей, 14896 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -39,7 +39,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/electrical/index.js` (74 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (106 из 180) используются только внутри блока.
+Точка входа блока — `src/blocks/electrical/index.js` (76 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (105 из 181) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -98,8 +98,10 @@
 | `drawWireEng` | `src/blocks/electrical/routing.js` | view2d (1) |
 | `rerouteAll` | `src/blocks/electrical/routing.js` | shell (2) |
 | `routeAll` | `src/blocks/electrical/routing.js` | shell (1) |
+| `wireAxis3` | `src/blocks/electrical/routing.js` | shell (1) |
 | `wireEng3D` | `src/blocks/electrical/routing.js` | view3d (1), views (1) |
 | `wireRoute` | `src/blocks/electrical/routing.js` | shell (1) |
+| `wireZRange` | `src/blocks/electrical/routing.js` | shell (1) |
 | `TMK` | `src/blocks/electrical/tracks.js` | samples (2) |
 | `catSwatch` | `src/blocks/electrical/wire-colors.js` | shell (1) |
 | `DEDICATED_PW` | `src/blocks/electrical/wire-colors.js` | shell (1) |
@@ -130,7 +132,7 @@
 | catalog | 2 | 3 / 7 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 9 | ок |
-| routing | 2 | 19 / 58 | ок |
+| routing | 2 | 19 / 59 | ок |
 | spec | 2 | 1 / 1 | ок |
 | uikit | 2 | 14 / 37 | ок |
 | view2d | 2 | 10 / 23 | ок |
@@ -186,16 +188,16 @@
 | `src/blocks/electrical/pendants.js` | 735 | Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and canopies, the layout of a fixture (where the shades hang, how deep it reaches)… |
 | `src/blocks/electrical/photometry.js` | 676 | Lighting calculation |
 | `src/blocks/electrical/power-supplies.js` | 548 | Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a… |
-| `src/blocks/electrical/routing.js` | 1730 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
+| `src/blocks/electrical/routing.js` | 1796 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
 | `src/blocks/electrical/spec-electrical.js` | 118 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
 | `src/blocks/electrical/tracks.js` | 1028 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
 | `src/blocks/electrical/wire-colors.js` | 212 | Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same… |
 | `src/blocks/electrical/wire-flow.js` | 143 | Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств |
 | `src/blocks/electrical/wire-parts.js` | 330 | Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from afar, ribbed near the camera); - fixing of the conduit on the slab: a dowel clam… |
-| `src/blocks/electrical/wire-xt.js` | 166 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
+| `src/blocks/electrical/wire-xt.js` | 203 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 626 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 30 модулей, 13547 строк.
+Итого: 30 модулей, 13650 строк.
 <!-- auto:end -->
 
 ## Инварианты

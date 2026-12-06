@@ -435,7 +435,7 @@ Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-v
 | `psuIssues` | 520 | в |  |
 | `defineTools: eout` | 542 | — | Электровывод 230 / 24 / 48 В |
 
-### src/blocks/electrical/routing.js (1730 строк)
+### src/blocks/electrical/routing.js (1796 строк)
 
 Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification
 
@@ -450,34 +450,38 @@ Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and 
 | `chaseFor` | 400 | — |  |
 | `ceilAir` | 441 | — | Cells under a void of the level above (the slab of the next level is missing there or opened by a large hole — a second light, a stair well… |
 | `RTE` | 460 | в |  |
-| `routeZ` | 461 | — |  |
-| `rasterPath` | 471 | — |  |
-| `rtSig` | 485 | — |  |
-| `rtPack` | 503 | — |  |
-| `rtUnpack` | 540 | — |  |
-| `rerouteAll` | 548 | э | (shell 2) |
-| `rtInputSig` | 567 | — |  |
-| `routeAllWires` | 581 | — |  |
-| `wireRoute` | 651 | э | (shell 1) |
-| `filletPath` | 660 | — |  |
-| `assembleRoute` | 685 | — |  |
-| `segPolyT` | 711 | — |  |
-| `zProfile` | 736 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
-| `measureRoute` | 817 | в |  |
-| `assignLanes` | 829 | — |  |
-| `computeRoute` | 966 | — |  |
-| `drawWireEng` | 1236 | э | (view2d 1) |
-| `wireRouteKey` | 1358 | в | Key of the 3D mesh of a wire: changes when its route changes |
-| `ceilBoxLight` | 1372 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
-| `hSegs` | 1384 | — |  |
-| `drawConduitClips` | 1411 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
-| `wireEngPaths` | 1457 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
-| `wireAxis3` | 1587 | в | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… |
-| `wireEng3D` | 1591 | э | (view3d 1, views 1) |
-| `wireRouteIssues` | 1614 | в |  |
-| `elecRouteSpec` | 1635 | — |  |
-| `routeAll` | 1711 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
-| `elecEngSpec` | 1726 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
+| `slabUnder` | 467 | — | The underside of the slab over the route, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of the lev… |
+| `routeZDef` | 482 | — | Default axis height of a route by its method (mm); `under` is the underside of the slab over it (`slabUnder`) |
+| `wireZRange` | 499 | э | The heights of the axis of a cable route (the «Отметка трассы» field): `def` — by the method and the room (behind the ceiling: the slab und… (shell 1) |
+| `routeZ` | 510 | — | The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default |
+| `rasterPath` | 515 | — |  |
+| `rtZSig` | 530 | — | The part of the cache key of a route for its height: empty while the height is the default and the slab is the room's |
+| `rtSig` | 534 | — |  |
+| `rtPack` | 553 | — |  |
+| `rtUnpack` | 590 | — |  |
+| `rerouteAll` | 598 | э | (shell 2) |
+| `rtInputSig` | 617 | — |  |
+| `routeAllWires` | 631 | — |  |
+| `wireRoute` | 701 | э | (shell 1) |
+| `filletPath` | 710 | — |  |
+| `assembleRoute` | 735 | — |  |
+| `segPolyT` | 761 | — |  |
+| `zProfile` | 786 | — | vertical profile: plan route first, then Z — the gofra hugs the slab, goes straight down the beam face, along its soffit and back up |
+| `measureRoute` | 867 | в |  |
+| `assignLanes` | 879 | — |  |
+| `computeRoute` | 1016 | — |  |
+| `drawWireEng` | 1302 | э | (view2d 1) |
+| `wireRouteKey` | 1424 | в | Key of the 3D mesh of a wire: changes when its route changes |
+| `ceilBoxLight` | 1438 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
+| `hSegs` | 1450 | — |  |
+| `drawConduitClips` | 1477 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
+| `wireEngPaths` | 1523 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
+| `wireAxis3` | 1653 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
+| `wireEng3D` | 1657 | э | (view3d 1, views 1) |
+| `wireRouteIssues` | 1680 | в |  |
+| `elecRouteSpec` | 1701 | — |  |
+| `routeAll` | 1777 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
+| `elecEngSpec` | 1792 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
 ### src/blocks/electrical/spec-electrical.js (118 строк)
 
@@ -556,16 +560,17 @@ Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from a
 | `coreCols` | 207 | — |  |
 | `drawJunctionBox` | 213 | в | A junction box of the series with what is inside: the body, a see-through lid on four screws, membrane entries on the sides (as many as the… |
 
-### src/blocks/electrical/wire-xt.js (166 строк)
+### src/blocks/electrical/wire-xt.js (203 строк)
 
 XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.wire` | 29 | — |  |
-| `wireFields` | 116 | — | Simple fields of a cable route for the properties table (XT.wire.fields) |
-| `wirePanel` | 144 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
-| `wirePanelAfter` | 161 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
+| `wireSet` | 125 | — | A field of a cable route that has its own rule (XT.wire.set): «Прокладка» takes the default height of the method and drops the typed one; «… |
+| `wireFields` | 150 | — | Simple fields of a cable route for the properties table (XT.wire.fields) |
+| `wirePanel` | 181 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
+| `wirePanelAfter` | 198 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
 
 ### src/blocks/electrical/wiring.js (626 строк)
 

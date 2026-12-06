@@ -301,7 +301,10 @@ export function renderMEP() {
       pushUndo();
       for (const e of S.ents) {
         if (e.type === 'dev' && DEVK[e.kind] && DEVK[e.kind].mount === 'ceil') e.z = S.ceil;
-        if (e.type === 'wire') e.z = methodZ(e.method);
+        if (e.type === 'wire') {
+          e.z = methodZ(e.method);
+          delete e.zu;
+        }
       }
       changed();
       log('Отметки обновлены по высоте потолка');

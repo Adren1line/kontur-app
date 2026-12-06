@@ -60,6 +60,7 @@
 | Привязка к точкам подключения приборов, свои источники | `snapHooks.ports`, `snapHooks.extra` (`view2d/snapping.js`) |
 | Ручки элемента (что двигается при перетаскивании) | хук `grips(e, set)` записи `XT.<тип>`: `{ p, apply: set((n, p, o) => …) }` |
 | Размер: линия, концы, текст | `dimGeom(e)` (`core/entity-geometry.js`): `p1`, `p2` — концы размерной линии, `tp` — точка текста, `segs`, `ticks`; запись `XT.dim` — `drafting/annot-xt.js` |
+| Высота кабельной трассы («Отметка трассы»), её предел по плите | `e.z` + флаг `e.zu` (введено вручную); поле пишет `XT.wire.set` (`wire-xt.js`: зажим по `wireZRange(e)`, смена «Прокладки» сбрасывает флаг); ось в 3D — `routeZ(e)` → `computeRoute` (`electrical/routing.js`, ключ кэша `rtZSig`); верх — `slabUnder(pts)` (комнатная высота или низ «Плиты потолка» `role:'ceil'`: `z − th`); длина опусков `wireLen` читает `e.z`; «в стяжке» — высота от стяжки, поле только чтение; без `zu` ось как раньше. Тест 1031, снимки 1032 |
 | Тест в Node | `tests/regression/NNN-имя.test.js`: тело в `setTimeout`, глобальные имена программы доступны (`addEnt`, `P`, `view`, `findSnap`, `XT`…), в конце `console.log('ALL OK')`; запись в `tests/blocks.json`; запуск `node tools/test.js dist/app.js NNN-` |
 
 ## Бюджет чтения

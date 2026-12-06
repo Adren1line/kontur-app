@@ -34,7 +34,7 @@
 |---|---|---|
 | `S.wtypes` | samples 11, shell 11, agent 5, commands 3, io 2, view3d 2, network 1 | — |
 | `S.curWt` | shell 10, commands 1, view3d 1 | — |
-| `S.ceil` | hvac 28, electrical 20, furniture 20, finishes 19, commands 11, views 10, agent 5, network 5, plumbing 5, view3d 4, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
+| `S.ceil` | hvac 28, electrical 23, furniture 20, finishes 19, commands 11, views 10, agent 5, network 5, plumbing 5, view3d 4, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
 | `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
 | `S.x.wniche` | — | — |
 
@@ -47,7 +47,7 @@
 | `window` | drafting 9, shell 7, commands 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
 | `opening` | hvac 3, io 2, agent 1, finishes 1, network 1, shell 1 |
 | `glass` | — |
-| `slab` | drafting 6, view3d 4, views 4, electrical 3, view2d 3, commands 1, io 1, model 1, shell 1 |
+| `slab` | drafting 6, electrical 4, view3d 4, views 4, view2d 3, commands 1, io 1, model 1, shell 1 |
 | `ceil` | electrical 6, hvac 5, views 5, finishes 4, shell 4, view3d 2, furniture 1, io 1, samples 1 |
 | `floorz` | io 2, network 2, views 2, agent 1, electrical 1, finishes 1, furniture 1, heating 1, hvac 1, plumbing 1 |
 | `shole` | electrical 2 |

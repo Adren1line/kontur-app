@@ -14,7 +14,7 @@ import { P, dist, mid, segPt } from '../../core/geom.js';
 import { pushUndo } from '../../core/history.js';
 import { NV, XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
-import { CABLES, DEVK, METHODS, groupOf, sysOf, wireLen } from '../routing/index.js';
+import { CABLES, DEVK, METHODS, groupOf, methodZ, sysOf, wireLen } from '../routing/index.js';
 import { esc, grpOpts, log } from '../uikit/index.js';
 import { drawWire } from '../view2d/index.js';
 import { buildWire3 } from '../view3d/index.js';
@@ -22,7 +22,7 @@ import { wireHopsKey } from './cable-hops.js';
 import { wireColor } from './cables.js';
 import { MODK } from './devices.js';
 import { jbWireKey } from './junction-boxes.js';
-import { wireRoute, wireRouteKey } from './routing.js';
+import { wireRoute, wireRouteKey, wireZRange } from './routing.js';
 import { wireRoute3 } from './wire-flow.js';
 import { allKeys } from './wiring.js';
 
@@ -73,6 +73,7 @@ XT.wire = {
       e.type,
       e.pts,
       e.z,
+      e.zu || 0,
       e.d,
       e.w,
       e.hh,
@@ -98,7 +99,8 @@ XT.wire = {
   group: e => `Трасса гр.${e.group} · ${e.cable}`,
   panel: e => wirePanel(e),
   panelAfter: () => wirePanelAfter(),
-  fields: () => wireFields(),
+  fields: e => wireFields(e),
+  set: (e, k, raw) => wireSet(e, k, raw),
   /** The «re-route» button: drops the fixed route. */
   bind: (el, e, changed) => {
     const b = el.querySelector('#bReroute');
@@ -112,8 +114,41 @@ XT.wire = {
   }
 };
 
+/**
+ * A field of a cable route that has its own rule (XT.wire.set): «Прокладка» takes the default height of the method and drops the typed one;
+ * «Отметка трассы» is the height of the axis — it is held under the slab (`wireZRange`), a route in the screed has none to type.
+ * @param {object} e cable route
+ * @param {string} k field key
+ * @param {string|number} raw typed value
+ * @returns {boolean} true when the field is handled here
+ */
+function wireSet(e, k, raw) {
+  if (k === 'method') {
+    e.method = raw;
+    e.z = methodZ(raw);
+    delete e.zu;
+    return true;
+  }
+  if (k !== 'z') return false;
+  const v = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
+  if (!isFinite(v)) return true;
+  const r = wireZRange(e);
+  if (r.fixed) {
+    log('В стяжке отметку трассы задаёт толщина стяжки — менять её здесь нельзя', true);
+    return true;
+  }
+  let z = Math.round(v);
+  if (z > r.hi) {
+    z = Math.floor(r.hi);
+    log(`Отметка трассы ограничена низом плиты: ${z} мм (выше — сквозь плиту)`, true);
+  } else if (z < r.lo) z = Math.ceil(r.lo);
+  e.z = z;
+  e.zu = 1;
+  return true;
+}
 /** Simple fields of a cable route for the properties table (XT.wire.fields). */
-function wireFields() {
+function wireFields(e) {
+  const fixed = e && (e.method || 'ceil') === 'floor';
   return [
     {
       l: 'Клавиша выключателя',
@@ -129,7 +164,9 @@ function wireFields() {
     { l: 'Группа', k: 'group', sel: grpOpts() },
     { l: 'Кабель', k: 'cable', sel: CABLES.map(c => [c, c]) },
     { l: 'Прокладка', k: 'method', sel: Object.entries(METHODS).map(([k, m]) => [k, m.n]) },
-    { l: 'Отметка трассы', k: 'z', num: true },
+    fixed
+      ? { l: 'Отметка трассы', ro: 'в стяжке — по её толщине', tip: 'Высоту трассы в полу задаёт толщина стяжки' }
+      : { l: 'Отметка трассы', k: 'z', num: true },
     {
       l: 'Монтажная трасса',
       k: 'manual',

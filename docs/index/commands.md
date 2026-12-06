@@ -44,7 +44,7 @@
 | `КАНАЛИЗАЦИЯ` | sewergen, канализация, развести канализацию, автоканализация | sewergen | Развести канализацию: трассы от приборов к стояку с уклоном, поворотами 2×45° и в обход ванн, поддонов и мебели | Сантехника → Трубы → «Канализация авто» | `sewerGenCmd()` | src/blocks/plumbing/sewer-gen.js:610 | plumbing | src/blocks/plumbing/sewer-gen.js:626 |
 | `КАРНИЗ` | curtain, карниз, шторы, гардина | curtain | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро | Интерьер → Отделка → «Карниз» | `mkCurtain` | src/blocks/finishes/curtains.js:739 | finishes | src/blocks/finishes/curtains.js:803 |
 | `КАТАЛОГ` | i, insert, cat, вст, вставить, каталог | catalog | Вставить из каталога | Интерьер → Мебель → «Каталог» | `openCatalog()` | src/ui/catalog.js:143 | shell | src/blocks/commands/commands.js:1715 |
-| `КОЛЛЕКТОР` | coll, коллектор | coll |  | — | `openMEP()` | src/ui/mep-dialog.js:76 | shell | src/ui/mep-dialog.js:325 |
+| `КОЛЛЕКТОР` | coll, коллектор | coll |  | — | `openMEP()` | src/ui/mep-dialog.js:76 | shell | src/ui/mep-dialog.js:328 |
 | `КОЛЛЕКТОРНЫЙУЗЕЛ` | manifold, коллекторныйузел | manifold | Коллекторный узел: гребёнки, краны, шкаф | Сантехника → Стояки и ввод → «Коллектор» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:580 |
 | `КОЛОННА` | col, column, кол, колонна | col | Колонна | Конструкции → Несущие → «Колонна» | `mkCol` | src/blocks/commands/element-commands.js:216 | commands | src/blocks/commands/element-commands.js:1530 |
 | `КОМПАКТ` | compact, компакт, компактный, поле | compact | Компактный режим интерфейса: скрыть панели и оставить поле · КОМПАКТ | — | `log()` | src/blocks/uikit/messages.js:11 | shell | src/ui/compact.js:50 |
@@ -184,7 +184,7 @@
 | `ШТРИХ` | h, bh, hatch, штр, штрих, штриховка | hatch | Штриховка | Черчение → Рисование → «Штриховка» | `mkHatch` | src/blocks/drafting/draw-commands.js:333 | drafting | src/blocks/drafting/draw-commands.js:578 |
 | `ШУМОГЛУШИТЕЛЬ` | шумоглушитель, глушитель, csr, silencer | silencer | Шумоглушитель | Климат → Оборудование → «Глушитель» | `mkHvu()` | src/blocks/hvac/air-units.js:2218 | hvac | src/blocks/hvac/air-units.js:2658 |
 | `ЩИТ / КОРОБКА` | eq, щит, коробка | eq | Щит, распаячная коробка | Электрика → Щит и кабели → «Щит» | `mkDevice()` | src/blocks/commands/commands.js:791 | commands | src/blocks/commands/commands.js:1759 |
-| `ЩИТСБОР` | щитсбор, panelb | panel | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов | — | `openMEP()` | src/ui/mep-dialog.js:76 | shell | src/ui/mep-dialog.js:315 |
+| `ЩИТСБОР` | щитсбор, panelb | panel | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов | — | `openMEP()` | src/ui/mep-dialog.js:76 | shell | src/ui/mep-dialog.js:318 |
 | `ЭЛЕКТРОВЫВОД` | eout, вывод, электровывод | eout | Электровывод 230 / 24 / 48 В | Электрика → Устройства → «Вывод» | `mkDevice()` | src/blocks/commands/commands.js:791 | electrical | src/blocks/electrical/power-supplies.js:543 |
 | `ЭЛЛИПС` | el, ellipse, эл, эллипс | ellipse | Эллипс | — | `mkEllipse` | src/blocks/drafting/draw-commands.js:95 | drafting | src/blocks/drafting/draw-commands.js:546 |
 | `ЭТАЖИ` | level, lv, этаж, этажи | level | Этажи: отметки, добавить, переключить | Архитектура → Этажи и плиты → «Этажи» | `openLevels()` | src/blocks/building/slabs/levels.js:391 | building | src/blocks/building/slabs/levels.js:484 |

@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (873 строк)
+### src/app/boot.js (879 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 329 | — |  |
-| `uiHooks.redraw` | 705 | — |  |
+| `xBoot` | 331 | — |  |
+| `uiHooks.redraw` | 711 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -253,7 +253,7 @@ Menu bar and small dialogs
 | `openAbout` | 709 | — |  |
 | `initMenubar` | 722 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/mep-dialog.js (340 строк)
+### src/ui/mep-dialog.js (343 строк)
 
 Engineering dialog (groups, panel, collector)
 
@@ -264,9 +264,9 @@ Engineering dialog (groups, panel, collector)
 | `groupStats` | 82 | э | (electrical 1, views 1) |
 | `groupCheck` | 103 | — |  |
 | `renderMEP` | 119 | э | Redraws the active tab of the engineering window (electrical 1, plumbing 1) |
-| `defineTools: panel` | 313 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
-| `defineTools: coll` | 324 | — |  |
-| `initMepDialog` | 337 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
+| `defineTools: panel` | 316 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
+| `defineTools: coll` | 327 | — |  |
+| `initMepDialog` | 340 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
 ### src/ui/object-dialog.js (573 строк)
 

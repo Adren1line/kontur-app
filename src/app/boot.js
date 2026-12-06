@@ -78,7 +78,9 @@ import {
   lightKeyOf,
   psuPlan,
   routeAll,
-  wireRoute
+  wireAxis3,
+  wireRoute,
+  wireZRange
 } from '../blocks/electrical/index.js';
 import { facePath, initLayoutView, openMoldingEditor, trimWallPath } from '../blocks/finishes/index.js';
 import {
@@ -176,7 +178,7 @@ import {
   sewerGenerate,
   waterGenerate
 } from '../blocks/plumbing/index.js';
-import { DEVK, FAMS, flowPathOf, flowPathsDrop } from '../blocks/routing/index.js';
+import { DEVK, FAMS, flowPathOf, flowPathsDrop, methodZ, wireLen } from '../blocks/routing/index.js';
 import { initSpec, specRowsPriced, specThumb, specThumbsBatch, specThumbsForget } from '../blocks/spec/index.js';
 import { esc, initFormGuard, log, openWindow, placeNear } from '../blocks/uikit/index.js';
 import {
@@ -590,6 +592,10 @@ function xBoot() {
     changed,
     addEnt,
     wireRoute,
+    wireAxis3,
+    wireZRange,
+    wireLen,
+    methodZ,
     clipStations,
     clipModel,
     MB,

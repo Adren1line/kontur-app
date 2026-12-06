@@ -1739,5 +1739,13 @@
   "1030-dim-snap.test.js": [
     "drafting",
     "view2d"
+  ],
+  "1031-wire-height.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "1032-wire-height-browser.test.js": [
+    "electrical",
+    "view3d"
   ]
 }

@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.160 — «Отметка трассы» кабеля действует; трасса не выше низа плиты
+
+`slabUnder`, `wireZRange`, `routeZ` (`electrical/routing.js`), хук `XT.wire.set` и флаг `e.zu` (`electrical/wire-xt.js`), сброс в `ui/mep-dialog.js`.
+
 ## v59.159 — размерные линии привязываются друг к другу
 
 `XT.dim.keys` и ручка линии в `XT.dim.grips` (`drafting/annot-xt.js`).

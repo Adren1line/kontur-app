@@ -102,7 +102,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:705 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:711 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -298,6 +298,7 @@
 | `name` | 4 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `followPorts` | 3 | нет |  |
 | `portsOf` | 3 | нет |  |
+| `set` | 3 | нет |  |
 | `struct` | 3 | да | load-bearing structure |
 | `accessPoints` | 2 | да | points a revision hatch must reach |
 | `checks` | 2 | нет |  |
@@ -307,7 +308,6 @@
 | `k3tail` | 2 | да | string appended to the cache key (what the model depends on besides k3: cables ending in a box, hops of a wire); '' = nothing |
 | `ledSegs` | 2 | нет |  |
 | `needsAccess` | 2 | да | why the element needs a revision hatch (blocks/building/structure/revision-hatches.js) |
-| `set` | 2 | нет |  |
 | `slabHole` | 2 | нет |  |
 | `surf` | 2 | да | surfaces that things can be placed over (tables, counters): plan polygon and height of the top above the floor, mm (the height checks of pe… |
 | `calc` | 1 | нет |  |

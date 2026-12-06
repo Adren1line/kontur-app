@@ -61,7 +61,7 @@ floor-outlets.js: напольные выходы — электрические
 | `groupOf` | `src/blocks/routing/engineering-data.js` | electrical (6), commands (1), hvac (1), view2d (1) |
 | `LP` | `src/blocks/routing/engineering-data.js` | plumbing (10), hvac (7), building (4), furniture (3), heating (1) |
 | `METHODS` | `src/blocks/routing/engineering-data.js` | electrical (4), commands (1), shell (1) |
-| `methodZ` | `src/blocks/routing/engineering-data.js` | electrical (2), shell (2), commands (1) |
+| `methodZ` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (3), commands (1) |
 | `plen` | `src/blocks/routing/engineering-data.js` | building (2), electrical (2), finishes (2), hvac (2), heating (1), plumbing (1) |
 | `relinkWires` | `src/blocks/routing/engineering-data.js` | commands (1), drafting (1), shell (1) |
 | `rgbHex` | `src/blocks/routing/engineering-data.js` | view3d (2), finishes (1), geometry (1), plumbing (1) |
@@ -72,7 +72,7 @@ floor-outlets.js: напольные выходы — электрические
 | `VKCOL` | `src/blocks/routing/engineering-data.js` | hvac (2), shell (1) |
 | `VKCOL_OLD` | `src/blocks/routing/engineering-data.js` | hvac (1) |
 | `VKINDS` | `src/blocks/routing/engineering-data.js` | shell (1) |
-| `wireLen` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (1), view2d (1) |
+| `wireLen` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (2), view2d (1) |
 | `xfLocal` | `src/blocks/routing/engineering-data.js` | furniture (2), hvac (2), building (1), heating (1), plumbing (1) |
 | `flowAxisFit` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
 | `flowInfoProvider` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
