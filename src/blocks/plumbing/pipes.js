@@ -1295,10 +1295,10 @@ XT.pipe = {
                           's',
                           [
                             e.mat === GOF_MAT
-                              ? ['tool', `отожжённая — R${gofRmin(gofSpec(e.d), 'tool')} мм`]
+                              ? ['hand', `неотожжённая — R${gofRmin(gofSpec(e.d), 'hand')} мм`]
                               : ['tool', `с оснасткой — ${BEND_K[e.mat].tool}·D`],
                             e.mat === GOF_MAT
-                              ? ['hand', `неотожжённая — R${gofRmin(gofSpec(e.d), 'hand')} мм`]
+                              ? ['tool', `отожжённая — R${gofRmin(gofSpec(e.d), 'tool')} мм`]
                               : ['hand', `вручную — ${BEND_K[e.mat].hand}·D`]
                           ]
                         ],

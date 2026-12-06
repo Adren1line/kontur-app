@@ -51,7 +51,9 @@
 
     // --- 2. the bend radius of the pipe: from the table, the way of bending
     const g20 = pipe(20, [[0, 0], [1000, 0], [1000, 1000]], { turns: 'auto' });
-    ok(bendRmin(g20) === 40, 'Rmin DN20 annealed = 40: ' + bendRmin(g20));
+    ok(bendRmin(g20) === 50, 'Rmin DN20 by default (not annealed, owner 2026-12-06) = 50: ' + bendRmin(g20));
+    g20.bendTool = 'tool';
+    ok(bendRmin(g20) === 40, 'Rmin DN20 annealed = 40');
     g20.bendTool = 'hand';
     ok(bendRmin(g20) === 50, 'Rmin DN20 not annealed = 50');
     delete g20.bendTool;

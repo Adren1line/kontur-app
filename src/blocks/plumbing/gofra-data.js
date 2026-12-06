@@ -9,7 +9,8 @@
  * Size rows by the pipe diameter e.d of the program (the nominal 16 / 20 / 25 / 32 mm correspond to DN 15 / 20 / 25 / 32):
  * od — outer diameter over the crests, id — inner, peaks — the least number of crests per 100 mm (pitch = 100 / peaks, derived),
  * rmin — the least bend radius, mm: ann — annealed pipe, raw — not annealed; thr — the thread of the union nut, inches.
- * The thread of DN 15 and DN 20 (½″, ¾″) is in the catalogue; ·1″ for DN 25 and 1¼″ for DN 32 is an assumption (the catalogue lists the fittings ½, ¾, 1, 1¼).
+ * The thread is from the catalogue: the union nuts ½″, ¾″ (DN 15, DN 20) and the fittings «Муфта Stahlmann (F) 25×1 EF», «32×1 1/4 EF» (DN 25 — 1″, DN 32 — 1¼″);
+ * the catalogue lists no separate union nut for 1″ and 1¼″. The pipe is not annealed by default (owner, 2026-12-06): `bendTool` 'tool' means annealed.
  */
 const GOF = {
   16: { dn: 15, od: 18.1, id: 14.1, peaks: 20, rmin: { ann: 30, raw: 40 }, thr: '1/2' },
@@ -50,7 +51,7 @@ export function gofSpec(d) {
 export const gofPitch = s => 100 / s.peaks;
 /** Depth of the corrugation, mm: half of the difference of the outer and inner diameters (an assumption: the catalogue gives no depth; the wall is inside it). */
 export const gofDepth = s => (s.od - s.id) / 2;
-/** Minimal bend radius, mm: 'tool' — annealed (soft) pipe, 'hand' — not annealed (the two ways of the property «Гибка» of the pipe). */
+/** Minimal bend radius, mm: 'tool' — annealed (soft) pipe, 'hand' — not annealed, the default (the two ways of the property «Гибка» of the pipe). */
 export const gofRmin = (s, way) => (way === 'hand' ? s.rmin.raw : s.rmin.ann);
 /** Nut over the pipe end: the hexagon across flats af, length ln (mm), by the thread; geometry proportions are an assumption (1,3·G and 0,6·G). */
 export function gofNut(thr) {

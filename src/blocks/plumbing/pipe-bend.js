@@ -64,7 +64,7 @@ function bendAuto(e) {
 /** Minimal bend radius of the pipe, mm: k·D by the material and the way of bending. */
 export const bendRmin = e =>
   e.mat === GOF_MAT
-    ? gofRmin(gofSpec(e.d), e.bendTool === 'hand' ? 'hand' : 'tool')
+    ? gofRmin(gofSpec(e.d), e.bendTool === 'tool' ? 'tool' : 'hand')
     : (BEND_K[e.mat] || BEND_K['PE-Xc (PEX) сшитый полиэтилен'])[e.bendTool === 'hand' ? 'hand' : 'tool'] * e.d;
 
 /** Vector a − b (3D arrays). */
