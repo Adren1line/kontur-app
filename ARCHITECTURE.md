@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.169 — «Атлас проекта»: локальное веб-приложение с картой блоков, хуками и черновиком изменений
+
+`tools/atlas.js`, `tools/atlas/{index.tpl.html,app.css,app.js}`, `docs/atlas-hooks.json`, `docs/atlas-deliverables.json`, `docs/ATLAS.md`; проверка `atlas.js --check` в `tools/quick-check.sh`.
+
 ## v59.168 — привязки к светильникам: центр и квадранты; модели пакетами для страницы без отдельных файлов
 
 Хук `XT.<тип>.snapOnly`, `electrical/light-snap.js`, поле `area` у ключей привязки (`view2d/snapping.js`); `packModels` и `--check-packs` (`tools/models.js`), `LIBPACKS`, поля `pk`, `o`, `n` записи, режимы `files` / `packs` и `?models=packs` (`catalog/model-lib.js`).

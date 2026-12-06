@@ -12,6 +12,7 @@ if [ "$1" != "--check" ]; then
   run node tools/models.js
   run npm run -s docs:blocks
   run npm run -s docs:index
+  run node tools/atlas.js
 fi
 run node tools/boundaries.js
 run node tools/imports.js --check
@@ -19,6 +20,7 @@ run node tools/block-docs.js --check
 run node tools/doc-index.js --check
 run node tools/models.js --check
 run node tools/models.js --check-packs
+run node tools/atlas.js --check
 run node tools/html-lint.js
 run node tools/golden.js
 for g in ppr-fit-gen gen-mfarm gen-siphons gen-mfx gen-blum gen-tvswivel gen-closet gen-aquilo-fmk; do run node tools/$g.js --check; done

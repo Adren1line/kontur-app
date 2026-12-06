@@ -1,6 +1,6 @@
 {
   "name": "kontur",
-  "version": "59.168.0",
+  "version": "59.169.0",
   "private": true,
   "description": "Контур — BIM/CAD-редактор для дизайна интерьеров (один HTML-файл в браузере)",
   "scripts": {
@@ -18,7 +18,8 @@
     "audit": "node tools/audit-inventory.js && node tools/audit.js",
     "golden": "node tools/build.js && node tools/golden.js",
     "lint:html": "node tools/html-lint.js --report",
-    "docs:schema": "node tools/doc-schema.js"
+    "docs:schema": "node tools/doc-schema.js",
+    "atlas": "node tools/atlas.js"
   },
   "devDependencies": {
     "acorn": "8.18.0",

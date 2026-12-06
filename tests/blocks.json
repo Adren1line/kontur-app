@@ -1884,5 +1884,11 @@
   "1091-light-snaps-browser.test.js": [
     "electrical",
     "view2d"
+  ],
+  "1094-atlas-data.test.js": [
+    "shell"
+  ],
+  "1095-atlas-browser.test.js": [
+    "shell"
   ]
 }
