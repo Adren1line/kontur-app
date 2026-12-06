@@ -250,6 +250,11 @@ export function keyPts(e) {
   if (X && X.keys) X.keys(e).forEach(x => r.push(x));
   return r;
 }
+/** Are the snaps of the element only its key points (XT.<type>.snapOnly): the strokes of its plan symbol and its 3D give none (lights). */
+export function snapOnly(e) {
+  const X = XT[e.type];
+  return !!(X && X.snapOnly && X.snapOnly(e));
+}
 export function gcenOf(e) {
   if ((e.type === 'pline' && e.closed && e.pts.length > 2) || e.type === 'slab') return polyCentroid(e.pts);
   if (e.type === 'inst') return polyCentroid(instHull(e));

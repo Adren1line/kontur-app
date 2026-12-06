@@ -1869,5 +1869,20 @@
   "1074-gost-cap-height-browser.test.js": [
     "shell",
     "drafting"
+  ],
+  "1080-model-packs.test.js": [
+    "catalog"
+  ],
+  "1081-model-packs-browser.test.js": [
+    "catalog",
+    "view3d"
+  ],
+  "1090-light-snaps.test.js": [
+    "electrical",
+    "view2d"
+  ],
+  "1091-light-snaps-browser.test.js": [
+    "electrical",
+    "view2d"
   ]
 }

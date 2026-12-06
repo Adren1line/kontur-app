@@ -93,7 +93,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `uid` | 413 | э | (shell 2, electrical 1, io 1) |
 | `documentState` | 415 | э | Mutable state of this module that other modules read or change (plumbing 11, electrical 7, shell 7, building 6, hvac 6, finishes 5, view3d 5, samples 4, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1) |
 
-### src/core/entity-geometry.js (307 строк)
+### src/core/entity-geometry.js (312 строк)
 
 Geometry protocol of entities: primitives for picking/snapping/trim, key points, distances, sampling, mapping (move/rotate/mirror), dimension geometry
 
@@ -114,11 +114,12 @@ Geometry protocol of entities: primitives for picking/snapping/trim, key points,
 | `entDist` | 220 | э | (view2d 2, view3d 1) |
 | `interPrims` | 233 | э | (drafting 1, view2d 1) |
 | `keyPts` | 242 | э | (view2d 1, view3d 1) |
-| `gcenOf` | 253 | э | (view2d 1) |
-| `samplePts` | 258 | э | (drafting 4, shell 3, view2d 3, views 3, checks 1, electrical 1, io 1) |
-| `mapOff` | 265 | — | Why the copy n made by mapEnt(e, …) cannot stand (XT.<type>.mapOff(n, except): an opening without a wall or on a taken place), '' when it c… |
-| `mapOffGroup` | 273 | э | mapOff for a whole group of pairs [original, copy]: a type with XT.<type>.mapOffGroup judges its pairs together (by the final places of the… (drafting 2, commands 1) |
-| `mapEnt` | 290 | э | (drafting 2, commands 1, shell 1, view2d 1) |
+| `snapOnly` | 254 | э | Are the snaps of the element only its key points (XT.<type>.snapOnly): the strokes of its plan symbol and its 3D give none (lights) (view2d 1) |
+| `gcenOf` | 258 | э | (view2d 1) |
+| `samplePts` | 263 | э | (drafting 4, shell 3, view2d 3, views 3, checks 1, electrical 1, io 1) |
+| `mapOff` | 270 | — | Why the copy n made by mapEnt(e, …) cannot stand (XT.<type>.mapOff(n, except): an opening without a wall or on a taken place), '' when it c… |
+| `mapOffGroup` | 278 | э | mapOff for a whole group of pairs [original, copy]: a type with XT.<type>.mapOffGroup judges its pairs together (by the final places of the… (drafting 2, commands 1) |
+| `mapEnt` | 295 | э | (drafting 2, commands 1, shell 1, view2d 1) |
 
 ### src/core/history.js (497 строк)
 
@@ -194,14 +195,14 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (126 строк)
+### src/core/xt.js (127 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 65 | э | (building 20, electrical 9, shell 7, drafting 6, furniture 6, hvac 6, finishes 5, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
-| `TN` | 67 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 5, network 3, building 2, electrical 1) |
-| `defaultX` | 97 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 113 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
-| `NVN` | 117 | э | (shell 1) |
+| `XT` | 66 | э | (building 20, electrical 9, shell 7, drafting 6, furniture 6, hvac 6, finishes 5, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
+| `TN` | 68 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 5, network 3, building 2, electrical 1) |
+| `defaultX` | 98 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 114 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
+| `NVN` | 118 | э | (shell 1) |

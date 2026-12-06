@@ -16,6 +16,7 @@ import { defineTools } from '../commands/index.js';
 import { cR, esc, log, xGroups } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { headKeys, segKeys } from './light-snap.js';
 import { ceilAt, ceilKindAt } from './lights.js';
 
 /* трековое освещение: встроенный / накладной / подвесной шинопровод, магнитный 48 В или однофазный 230 В.
@@ -249,7 +250,9 @@ XT.track = {
     for (let i = 0; i < e.pts.length - 1; i++) m = Math.min(m, dist(segPt(e.pts[i], e.pts[i + 1], p), p));
     return Math.max(0, m - 20);
   },
-  keys: e => e.pts.map(p => ({ p, k: 'end' })),
+  /** Ends and middles of the segments (no edges of the 3D of the track). */
+  keys: e => segKeys(e.pts.slice(1).map((p, i) => [e.pts[i], p])),
+  snapOnly: () => true,
   sample: e => e.pts,
   map: (n, e, f) => {
     n.pts = e.pts.map(f);
@@ -541,8 +544,9 @@ XT.tmod = {
   },
   keys: e => {
     const q = tmodPos(e);
-    return q ? [{ p: q.p, k: 'ins' }] : [];
+    return q ? headKeys(q.p) : [];
   },
+  snapOnly: () => true,
   sample: e => {
     const q = tmodPos(e);
     return q ? [q.p] : [];

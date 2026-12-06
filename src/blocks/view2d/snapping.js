@@ -4,7 +4,7 @@
  * Object snaps and tracking.
  */
 import { OSN, S, documentState, in2d, modes, osTypes, view, visible } from '../../core/document.js';
-import { entDist, gcenOf, interPrims, keyPts, primNear, prims } from '../../core/entity-geometry.js';
+import { entDist, gcenOf, interPrims, keyPts, primNear, prims, snapOnly } from '../../core/entity-geometry.js';
 import { D2R, INPUT, TAU } from '../../core/env.js';
 import { P, add, ang, angIn, cross, dist, dot, lineLine, mul, nrm, onArc, polar, segPt, sub } from '../../core/geom.js';
 import { query } from '../../core/query.js';
@@ -61,7 +61,14 @@ function findSnap(w, base, only) {
   const allow = k => (only ? k === only : osTypes[k]);
   const cap = k => (only ? Math.max(snapCap(k), 14) : snapCap(k));
   const tolW = Math.max(...Object.keys(OSN).map(cap)) / kpx + snappingState.SNAPREL / kpx;
-  const near = S.ents.filter(e => visible(e) && in2d(e) && entDist(e, w) < tolW * 1.5);
+  // an element whose snaps are only its keys (a light) is near when one of its keys is: its outline is wider than its symbol
+  const keysNear = e =>
+    dist(e.p || w, w) < tolW * 1.5 + 3500 && keyPts(e).some(kp => dist(kp.p, w) < tolW * 1.5 + (kp.area || 0));
+  const near = S.ents.filter(
+    e => visible(e) && in2d(e) && (entDist(e, w) < tolW * 1.5 || (e.p && snapOnly(e) && keysNear(e)))
+  );
+  // «Ближайшая», «Нормаль», «Пересечение» and the edges of the 3D take only elements with a geometry of their own
+  const nearG = near.filter(e => !snapOnly(e));
   let best = null,
     bs = Infinity;
   const consider = (p, k, d, m3) => {
@@ -76,14 +83,17 @@ function findSnap(w, base, only) {
       best = m3 ? { p, k, m3: true } : { p, k };
     }
   };
-  for (const e of near)
+  for (const e of near) {
+    const so = snapOnly(e);
     for (const kp of keyPts(e)) {
-      if (kp.k === 'cen') continue;
-      consider(kp.p, kp.k, dist(kp.p, w));
+      if (kp.k === 'cen' && !so) continue;
+      // the centre of a symbol is caught from its whole area
+      consider(kp.p, kp.k, kp.area ? Math.max(0, dist(kp.p, w) - kp.area) : dist(kp.p, w));
     }
+  }
   if (allow('int')) {
     const ps = [];
-    for (const e of near) if (e.type !== 'text' && e.type !== 'dim') for (const q of prims(e)) ps.push({ q, e });
+    for (const e of nearG) if (e.type !== 'text' && e.type !== 'dim') for (const q of prims(e)) ps.push({ q, e });
     if (ps.length < 400)
       for (let i = 0; i < ps.length; i++)
         for (let j = i + 1; j < ps.length; j++) {
@@ -99,7 +109,7 @@ function findSnap(w, base, only) {
     let md = Infinity;
     // the 3D of equipment reaches past its plan symbol (spigots, flanges, brackets): candidates within 1.5 m
     const near3 = S.ents.filter(
-      e => M3_T.has(e.type) && visible(e) && in2d(e) && entDist(e, w) < Math.max(tolW * 1.5, 1500)
+      e => M3_T.has(e.type) && visible(e) && in2d(e) && !snapOnly(e) && entDist(e, w) < Math.max(tolW * 1.5, 1500)
     );
     for (const e of near3) {
       const L = entLines(e);
@@ -162,7 +172,7 @@ function findSnap(w, base, only) {
       }
     }
   if (base && allow('perp'))
-    for (const e of near) {
+    for (const e of nearG) {
       for (const q of prims(e)) {
         if (q.t === 's') {
           const d = sub(q.b, q.a),
@@ -179,10 +189,10 @@ function findSnap(w, base, only) {
       }
     }
   if (!best && m3near && allow('near')) best = { p: m3near, k: 'near', m3: true };
-  if (!best && allow('near') && near.length) {
+  if (!best && allow('near') && nearG.length) {
     let m = Infinity,
       pt = null;
-    for (const e of near)
+    for (const e of nearG)
       for (const q of prims(e)) {
         const n = primNear(q, w),
           d = dist(n, w);

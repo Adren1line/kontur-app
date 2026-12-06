@@ -18,6 +18,7 @@ run node tools/imports.js --check
 run node tools/block-docs.js --check
 run node tools/doc-index.js --check
 run node tools/models.js --check
+run node tools/models.js --check-packs
 run node tools/html-lint.js
 run node tools/golden.js
 for g in ppr-fit-gen gen-mfarm gen-siphons gen-mfx gen-blum gen-tvswivel gen-closet gen-aquilo-fmk; do run node tools/$g.js --check; done

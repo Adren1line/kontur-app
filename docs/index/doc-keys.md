@@ -35,7 +35,7 @@
 | `S.x.geo` | — | — | — | — | hvac 2 |
 | `S.x.heat` | heating | — | heatInput (src/blocks/heating/heating.js:1514) | — | heating 1 |
 | `S.x.ies` | electrical | — | addIES (src/blocks/electrical/photometry.js:154) | — | electrical 5 |
-| `S.x.led` | electrical | — | mkLedLine (src/blocks/electrical/led-lines.js:225) | — | electrical 1 |
+| `S.x.led` | electrical | — | mkLedLine (src/blocks/electrical/led-lines.js:224) | — | electrical 1 |
 | `S.x.lib` | catalog | — | — | building: lib (src/blocks/building/build-catalog.js:206) | building 2 |
 | `S.x.lv` | model | — | — | — | building 9, view3d 8, network 7, ? 3, hvac 2, electrical 1, view2d 1 |
 | `S.x.panel` | electrical | — | — | — | electrical 18, views 5, routing 4 |

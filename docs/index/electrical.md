@@ -94,16 +94,16 @@ Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the fa
 | `wallGap` | 119 | — | The gap, mm, between a point and the surface of the nearest straight wall (Infinity when there is none) |
 | `devHostIssues` | 124 | в | Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told) |
 
-### src/blocks/electrical/dev-xt.js (213 строк)
+### src/blocks/electrical/dev-xt.js (217 строк)
 
 XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.dev` | 33 | — |  |
-| `devFields` | 140 | — | Simple fields of a device for the properties table (XT.dev.fields) |
-| `devPanel` | 192 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
-| `devPanelAfter` | 210 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
+| `XT.dev` | 34 | — |  |
+| `devFields` | 144 | — | Simple fields of a device for the properties table (XT.dev.fields) |
+| `devPanel` | 196 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
+| `devPanelAfter` | 214 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
 
 ### src/blocks/electrical/device-series.js (141 строк)
 
@@ -234,19 +234,19 @@ Junction boxes of the wiring: the size from the number of cables coming in, what
 | `jbWireKey` | 618 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
 | `initJunctionBoxes` | 632 | э | The box devices get the model with their contents and the connection table (shell 1) |
 
-### src/blocks/electrical/led-lines.js (345 строк)
+### src/blocks/electrical/led-lines.js (344 строк)
 
 Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TN.ledline` | 38 | — | Подсветка (LED-лента) |
-| `ledSegs` | 40 | — | Segments of a line: from its object (src) by the mode, or its own points |
-| `ledLen` | 55 | — |  |
-| `ledCfg` | 56 | — |  |
-| `XT.ledline` | 62 | — |  |
-| `mkLedLine` | 225 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
-| `defineTools: ledline` | 338 | — | Подсветка полок и ниш (LED-лента в профиле) |
+| `TN.ledline` | 39 | — | Подсветка (LED-лента) |
+| `ledSegs` | 41 | — | Segments of a line: from its object (src) by the mode, or its own points |
+| `ledLen` | 56 | — |  |
+| `ledCfg` | 57 | — |  |
+| `XT.ledline` | 63 | — |  |
+| `mkLedLine` | 224 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
+| `defineTools: ledline` | 337 | — | Подсветка полок и ниш (LED-лента в профиле) |
 
 ### src/blocks/electrical/lights.js (959 строк)
 
@@ -356,7 +356,7 @@ Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and
 | `PEND_BASES` | 151 | в | Lamp bases: default power of a lamp, W |
 | `pendFormName` | 154 | — | Name of a form by its id ('' when unknown) |
 | `pendSuspName` | 159 | — | Name of a suspension by its id |
-| `pendIsNew` | 164 | в | Is the light a pendant that uses the new model (a new form or any new parameter is set)? |
+| `pendIsNew` | 164 | э | Is the light a pendant that uses the new model (a new form or any new parameter is set)? |
 | `pendFormId` | 173 | — | The id of the form of a light: the shade of a pendant, the style of a chandelier, 'ringN' of a ring, 'linear' |
 | `pendShadeH` | 181 | в | Height of a shade from the point where the suspension is fixed to its lowest point, mm, for the radius R |
 | `lvl` | 215 | — | Level 0 … 1 of the i-th of n shades of a cluster: a fixed pseudo-random order |
@@ -370,7 +370,7 @@ Pendant lights and chandeliers: the catalogue of shades (forms), suspensions and
 | `pendSpec` | 392 | в | The lamps of a fixture for the specification: put(section key, { name, u }, row => …) |
 | `pendOnSet` | 405 | в | After a field of a new-model light changed: the power of the light follows the lamps (lamp power × number of lamps) |
 | `pendLampColor` | 413 | в | Colour of the light of the lamps by the colour temperature |
-| `pendFoot` | 418 | — | The outline of the fixture in the local plan coordinates: [{ t: 'c', x, y, r } \| { t: 'p', pts }]; empty for old lights |
+| `pendFoot` | 418 | э | The outline of the fixture in the local plan coordinates: [{ t: 'c', x, y, r } \| { t: 'p', pts }]; empty for old lights |
 | `pendPlan` | 455 | в | Draws the outline of a new-model light on the plan: dashed, at the real size (called from drawDev through DEVK[kind].planX) |
 | `pendRows` | 469 | в | Rows of the properties panel of a pendant for the xRows form: [label, path, type, options] |
 | `pendCmdOptions` | 627 | в | The words and values of the options of the command СВЕТИЛЬНИК: the forms (kind + patch of lc), the suspensions, the arrangements |
@@ -499,32 +499,32 @@ Specification sections of the electrical block: the «Электрика» table
 | `specSection('electrical-fittings')` | 98 | — | the table is filled by the device types (devices-3d.js) |
 | `specSection('panel')` | 99 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
 
-### src/blocks/electrical/tracks.js (1049 строк)
+### src/blocks/electrical/tracks.js (1053 строк)
 
 Track lighting: track geometry, stock cutting, connectors, drivers, track modules
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TRK` | 24 | в | трековое освещение: встроенный / накладной / подвесной шинопровод, магнитный 48 В или однофазный 230 В |
-| `trackSize` | 51 | в | Size of the channel of a track in mm: { W, H, FL, OFF } — width and height of the body, width across the flanges (the outer limit of the ni… |
-| `TMK` | 60 | э | (samples 2) |
-| `trackPath` | 69 | в |  |
-| `trackAt` | 80 | — |  |
-| `trackZ` | 97 | в | The height of the plane a track hangs from («Отметка потолка»): the typed one, else the ceiling under it; never above the underside of the… |
-| `trackMods` | 106 | в |  |
-| `trackCut` | 110 | — | cutting: whole sticks first, remainders packed best-fit into 2 м / 3 м (and 1 м if allowed) |
-| `trackChecks` | 189 | в |  |
-| `XT.track` | 240 | — |  |
-| `mkTrack` | 479 | — |  |
-| `tmodPos` | 526 | в | track modules |
-| `XT.tmod` | 531 | — |  |
-| `mkTMod` | 799 | — |  |
-| `trackModelId` | 862 | — | Id of the profile model of a track from the library, or null when the version of the track (system, mount) has no model and is drawn by the… |
-| `trackModelRec` | 867 | — | Database record of the model of a track (by data, see trackModelId) or null; `meta.dim` holds the size of the channel (trackSize) |
-| `trackProfilePut` | 878 | — | Draws the track from the section of its model (profileExtrude along every stick of the cutting plan) |
-| `buildTrack3` | 931 | — | 3D model of a track: profile segments, corner/straight connectors and end caps strictly within the profile section |
-| `defineTools: track` | 1037 | — | Трековое освещение |
-| `defineTools: tmod` | 1043 | — | Модуль трека |
+| `TRK` | 25 | в | трековое освещение: встроенный / накладной / подвесной шинопровод, магнитный 48 В или однофазный 230 В |
+| `trackSize` | 52 | в | Size of the channel of a track in mm: { W, H, FL, OFF } — width and height of the body, width across the flanges (the outer limit of the ni… |
+| `TMK` | 61 | э | (samples 2) |
+| `trackPath` | 70 | в |  |
+| `trackAt` | 81 | — |  |
+| `trackZ` | 98 | в | The height of the plane a track hangs from («Отметка потолка»): the typed one, else the ceiling under it; never above the underside of the… |
+| `trackMods` | 107 | в |  |
+| `trackCut` | 111 | — | cutting: whole sticks first, remainders packed best-fit into 2 м / 3 м (and 1 м if allowed) |
+| `trackChecks` | 190 | в |  |
+| `XT.track` | 241 | — |  |
+| `mkTrack` | 482 | — |  |
+| `tmodPos` | 529 | в | track modules |
+| `XT.tmod` | 534 | — |  |
+| `mkTMod` | 803 | — |  |
+| `trackModelId` | 866 | — | Id of the profile model of a track from the library, or null when the version of the track (system, mount) has no model and is drawn by the… |
+| `trackModelRec` | 871 | — | Database record of the model of a track (by data, see trackModelId) or null; `meta.dim` holds the size of the channel (trackSize) |
+| `trackProfilePut` | 882 | — | Draws the track from the section of its model (profileExtrude along every stick of the cutting plan) |
+| `buildTrack3` | 935 | — | 3D model of a track: profile segments, corner/straight connectors and end caps strictly within the profile section |
+| `defineTools: track` | 1041 | — | Трековое освещение |
+| `defineTools: tmod` | 1047 | — | Модуль трека |
 
 ### src/blocks/electrical/wire-colors.js (212 строк)
 

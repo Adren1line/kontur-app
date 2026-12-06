@@ -1,7 +1,7 @@
 #!/bin/sh
 # Publishes Kontur to GitHub (repository Adren1line/kontur-app, branch main): the whole source tree
 # (everything tracked by git in this repository, at HEAD) plus the built page index.html and the model
-# library models/*.kmb(.txt) next to it. GitHub Pages serves index.html from the root of main.
+# library models/*.kmb next to it. GitHub Pages serves index.html from the root of main.
 # Usage: tools/release-pages.sh "Контур v35.1" — run after `npm run -s build` and a commit.
 set -e
 SRC=$(cd "$(dirname "$0")/.." && pwd)
@@ -13,8 +13,9 @@ git rm -rq --ignore-unmatch . >/dev/null
 git clean -fdq
 (cd "$SRC" && git archive HEAD) | tar -x
 cp "$SRC/dist/kontur-offline.html" index.html
-# the library of manufacturer models: separate files next to the page, loaded on first use (blocks/catalog/model-lib.js)
-mkdir -p models && cp "$SRC"/dist/models/*.kmb "$SRC"/dist/models/*.kmb.txt models/
+# the library of manufacturer models: one file <id>.kmb per model next to the page, loaded on first use (blocks/catalog/model-lib.js).
+# The packs <pack>.pak.txt are for the artifact page only (its limit is 511 files) and are not published here.
+mkdir -p models && cp "$SRC"/dist/models/*.kmb models/
 touch .nojekyll
 git add -A
 git -c user.name="Adren1line" -c user.email="Adren1line@users.noreply.github.com" commit -qm "$1

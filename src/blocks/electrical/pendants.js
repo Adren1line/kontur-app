@@ -415,7 +415,7 @@ export function pendLampColor(c) {
   return t <= 2400 ? '#ffd48a' : t <= 2800 ? '#ffe3ae' : t <= 3200 ? '#fff0c8' : t <= 4200 ? '#fff8e8' : '#eef4ff';
 }
 /** The outline of the fixture in the local plan coordinates: [{ t: 'c', x, y, r } | { t: 'p', pts }]; empty for old lights. */
-function pendFoot(e) {
+export function pendFoot(e) {
   if (!pendIsNew(e)) return [];
   const L = pendLayout(e),
     c = L.c,

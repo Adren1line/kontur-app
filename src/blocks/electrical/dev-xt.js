@@ -26,6 +26,7 @@ import { devSetZ, devZEff } from './dev-height.js';
 import { blkSpec } from './devices-3d.js';
 import { MODK, blkPanel, onBlockFieldSet } from './devices.js';
 import { jbOfDev, jbSig } from './junction-boxes.js';
+import { isLightDev, lightKeys } from './light-snap.js';
 import { devCfgPanel } from './lights.js';
 import { DEDICATED } from './wire-colors.js';
 import { allKeys, isLight, isSwitch } from './wiring.js';
@@ -44,7 +45,10 @@ XT.dev = {
     const d = dist(devCenter(e), p);
     return d < devR() * 1.1 ? -2 : d - devR();
   },
-  keys: e => [{ p: e.p, k: 'ins' }],
+  /** A light: centre, quadrants (a linear one — corners too); the rest of devices: the insertion point. */
+  keys: e => (isLightDev(e) ? lightKeys(e) : [{ p: e.p, k: 'ins' }]),
+  /** The snaps of a light are only its keys (no symbol strokes, no edges of its 3D). */
+  snapOnly: e => isLightDev(e),
   sample: e => {
     const c = devCenter(e),
       r = devR();

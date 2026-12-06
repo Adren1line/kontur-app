@@ -23,6 +23,7 @@ import { defineTools } from '../commands/index.js';
 import { cR, log, xGroups } from '../uikit/index.js';
 import { w2s } from '../view2d/index.js';
 import { W3, meshGroup } from '../view3d/index.js';
+import { segKeys } from './light-snap.js';
 import { targetOptions } from './power-supplies.js';
 
 const LED_W = [4.8, 9.6, 14.4, 19.2];
@@ -63,11 +64,9 @@ XT.ledline = {
   layer: 'Освещение',
   net: 'el',
   prims: e => ledSegs(e).map(([a, b]) => ({ t: 's', a: P(a[0], a[1]), b: P(b[0], b[1]) })),
-  keys: e =>
-    ledSegs(e).flatMap(([a, b]) => [
-      { p: P(a[0], a[1]), k: 'end' },
-      { p: P(b[0], b[1]), k: 'end' }
-    ]),
+  /** Ends and middles of the segments of the strip. */
+  keys: e => segKeys(ledSegs(e).map(([a, b]) => [P(a[0], a[1]), P(b[0], b[1])])),
+  snapOnly: () => true,
   sample: e => ledSegs(e).flatMap(([a, b]) => [P(a[0], a[1]), P(b[0], b[1])]),
   map(n, e, f) {
     if (e.src != null || !e.segs) return;

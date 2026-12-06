@@ -104,7 +104,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:722 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:728 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -166,7 +166,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/electrical/panel.js:843; src/blocks/plumbing/manifold-ed.js:1655 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:843; src/blocks/plumbing/manifold-ed.js:1655 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
 | `model:ents-changed` | src/core/history.js:391 | — |
 
 ## specSection
@@ -271,7 +271,7 @@
 | Хук | Типов | Контракт | Назначение |
 |---|---|---|---|
 | `draw` | 64 | да | draw on the plan (ctx, w2s, view.k); o = {sel, hover} |
-| `keys` | 64 | да | snap key points (k: 'end' \| 'mid' \| 'ins' \| …) |
+| `keys` | 64 | да | snap key points (k: 'end' \| 'mid' \| 'ins' \| 'cen' \| 'quad' \| …; area — capture radius of a 'cen' around the point, mm) |
 | `map` | 64 | да | copy geometry of e into n mapped by f (move/rotate/mirror/scale), dA = rotation |
 | `panel` | 64 | да | HTML of the properties panel (use xGroups / xRows from ui/forms.js) |
 | `prims` | 64 | да | plan primitives ({t:'s',a,b} segments, arcs) for picking, snapping, trim |
@@ -303,6 +303,7 @@
 | `set` | 5 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
 | `get` | 4 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `name` | 4 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
+| `snapOnly` | 4 | да | the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (l… |
 | `followPorts` | 3 | нет |  |
 | `matchExtra` | 3 | да | properties the panel shows by its own controls: [{k, l, g, put(dst)}] — put writes the property of e into dst |
 | `portsOf` | 3 | нет |  |

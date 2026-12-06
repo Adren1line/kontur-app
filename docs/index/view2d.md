@@ -110,7 +110,7 @@ Picking and selection on the plan, grips, box selection
 | `reportRenderError` | 2319 | — | A failure while drawing the plan is reported once in a while instead of silently leaving the plan half-empty |
 | `afterChange(order 10)` | 2335 | — |  |
 
-### src/blocks/view2d/snapping.js (354 строк)
+### src/blocks/view2d/snapping.js (364 строк)
 
 Object snaps and tracking
 
@@ -123,14 +123,14 @@ Object snaps and tracking
 | `snapCap` | 56 | э | (shell 1) |
 | `snapW` | 57 | э | (shell 1) |
 | `findSnap` | 59 | — |  |
-| `snapHooks` | 210 | э | Extra snap sources (sheets register viewport snapping here) (electrical 1, plumbing 1, views 1) |
-| `findSnapAt` | 212 | э | Object snap at a point in the current view (used through sheet viewports) (views 1) |
-| `trackLines` | 216 | — | Tracking lines and polar angles follow the axes of the screen: a screen angle a is the world direction a − screen angle |
-| `trackResolve` | 235 | — |  |
-| `resolvePoint` | 255 | э | (shell 1) |
-| `segDirsAt` | 290 | — |  |
-| `nearSeg` | 304 | — |  |
-| `acquire` | 320 | э | (shell 1) |
+| `snapHooks` | 220 | э | Extra snap sources (sheets register viewport snapping here) (electrical 1, plumbing 1, views 1) |
+| `findSnapAt` | 222 | э | Object snap at a point in the current view (used through sheet viewports) (views 1) |
+| `trackLines` | 226 | — | Tracking lines and polar angles follow the axes of the screen: a screen angle a is the world direction a − screen angle |
+| `trackResolve` | 245 | — |  |
+| `resolvePoint` | 265 | э | (shell 1) |
+| `segDirsAt` | 300 | — |  |
+| `nearSeg` | 314 | — |  |
+| `acquire` | 330 | э | (shell 1) |
 
 ### src/blocks/view2d/viewport.js (257 строк)
 

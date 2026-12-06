@@ -27,6 +27,7 @@ export {
 export { initJunctionBoxes, jbAll, jbPortAt, jbPorts, jbSeries } from './junction-boxes.js';
 export { LCD, ceilAt, devCfgPanel, lightMesh } from './lights.js';
 export { panelDims, panelLayout, panelMeshes, panelSvgMM, renderPanelTab } from './panel.js';
+export { pendFoot, pendIsNew } from './pendants.js';
 export { addIES, initPhotometry, lcalcDefaults, lcalcRun } from './photometry.js';
 export { isLV, psuPlan } from './power-supplies.js';
 export { drawWireEng, rerouteAll, routeAll, routeZ, wireAxis3, wireEng3D, wireRoute, wireZRange } from './routing.js';

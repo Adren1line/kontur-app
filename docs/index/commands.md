@@ -64,7 +64,7 @@
 | `МАСШТАБ` | sc, scale, масш, масштаб | scale | Масштаб | Черчение → Изменение → «Масштаб» | `mkScale` | src/blocks/drafting/modify-commands.js:166 | drafting | src/blocks/drafting/modify-commands.js:489 |
 | `МЕБЕЛЬ` | casework, мебель, шкафкупе, гардероб | casework | Корпусная мебель по стенам (генератор) | Интерьер → Мебель → «Мебель по стенам» | `mkCasework` | src/blocks/furniture/casework.js:2191 | furniture | src/blocks/furniture/casework.js:2272 |
 | `МН-УГОЛ` | pol, polygon, мн, мнугол, многоугольник | polygon | Многоугольник | — | `mkPolygon` | src/blocks/drafting/draw-commands.js:22 | drafting | src/blocks/drafting/draw-commands.js:540 |
-| `МОДУЛЬ ТРЕКА` | tmod, модуль, трекмодуль | tmod | Модуль трека | Электрика → Свет → «Модуль» | `mkTMod` | src/blocks/electrical/tracks.js:799 | electrical | src/blocks/electrical/tracks.js:1044 |
+| `МОДУЛЬ ТРЕКА` | tmod, модуль, трекмодуль | tmod | Модуль трека | Электрика → Свет → «Модуль» | `mkTMod` | src/blocks/electrical/tracks.js:803 | electrical | src/blocks/electrical/tracks.js:1048 |
 | `МОЛДИНГ` | molding, молдинг, молдинги, рамки, буазери | molding | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке | Интерьер → Отделка → «Молдинги» | `mkMolding` | src/blocks/finishes/moldings.js:860 | finishes | src/blocks/finishes/moldings.js:934 |
 | `НАГРУЗКА` | load, нагр, нагрузка | load | Нагрузка с проверкой | Конструкции → Усиления → «Нагрузка» | `mkLoad` | src/blocks/commands/element-commands.js:598 | commands | src/blocks/commands/element-commands.js:1550 |
 | `НАПОЛЬНАЯ` | напольная, лючок, floorbox, вывод из пола | fout | Напольная розетка / лючок / вывод | Электрика → Устройства → «Лючок» | `mkDevice()` | src/blocks/commands/commands.js:791 | routing | src/blocks/routing/floor-outlets.js:573 |
@@ -101,7 +101,7 @@
 | `ПОДОБИЕ` | o, offset, под, подобие, смещ, смещение | offset | Подобие: копия объекта со смещением на расстояние или через точку | Черчение → Изменение → «Подобие» | `mkOffset` | src/blocks/drafting/modify.js:109 | drafting | src/blocks/drafting/modify.js:1177 |
 | `ПОДПИСАТЬСИСТЕМУ` | подписать, подписатьсистему, выноски вентиляции | ventlabel | Подписать системы | Климат → Схемы → «Подписать» | `mkLabels` | src/blocks/hvac/air-units.js:2594 | hvac | src/blocks/hvac/air-units.js:2714 |
 | `ПОДСВЕТКА` | flowhl, подсветка, подсветкатрасс | flowhl | Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) | — | `flowFxHighlight()` | src/blocks/view3d/flow-fx.js:812 | views | src/blocks/views/ar/ar.js:1702 |
-| `ПОДСВЕТКА` | ledline, подсветка, лента, led | ledline | Подсветка полок и ниш (LED-лента в профиле) | Электрика → Свет → «Подсветка» | `mkLedLine` | src/blocks/electrical/led-lines.js:225 | electrical | src/blocks/electrical/led-lines.js:339 |
+| `ПОДСВЕТКА` | ledline, подсветка, лента, led | ledline | Подсветка полок и ниш (LED-лента в профиле) | Электрика → Свет → «Подсветка» | `mkLedLine` | src/blocks/electrical/led-lines.js:224 | electrical | src/blocks/electrical/led-lines.js:338 |
 | `ПОКАЗАТЬ ВСЁ` | z, ze, zoom, показать | zoomext | Показать всё | — | `zoomExtents()` | src/blocks/view2d/viewport.js:226 | view2d | src/blocks/commands/commands.js:1681 |
 | `ПОКРЫТИЕ` | wcalc, wificalc, покрытие, покрытиеwifi | wcalc | Покрытие Wi-Fi: карта сигнала с учётом стен и перекрытий | Электрика → Wi-Fi → «Покрытие» | `mkWcalc` | src/blocks/network/wifi-calc.js:462 | network | src/blocks/network/wifi-calc.js:527 |
 | `ПОЛ` | floor, пол, стяжка, fl | floorz | Пол: пирог, стяжка, наливной, уклоны | Интерьер → Помещение → «Пол» | `mkFloorZ` | src/blocks/building/slabs/floors.js:853 | building | src/blocks/building/slabs/floors.js:1214 |
@@ -167,7 +167,7 @@
 | `ТИПЫ СТЕН` | wt, типы, типстен | walltypes |  | — | `openWT()` | src/ui/wall-types-dialog.js:51 | shell | src/blocks/commands/commands.js:1767 |
 | `ТОЧКА` | po, point, точ, точка | point | Точка | Черчение → Рисование → «Точка» | `mkPoint` | src/blocks/drafting/draw-commands.js:287 | drafting | src/blocks/drafting/draw-commands.js:573 |
 | `ТРАП` | drain, трап, лоток | drain | Трап (Viega, MCH, TECE, точечный) | Сантехника → Канализация → «Трап» | `mkDrain` | src/blocks/plumbing/drains.js:551 | plumbing | src/blocks/plumbing/drains.js:558 |
-| `ТРЕК` | track, трек, шинопровод | track | Трековое освещение | Электрика → Свет → «Трек» | `mkTrack` | src/blocks/electrical/tracks.js:479 | electrical | src/blocks/electrical/tracks.js:1038 |
+| `ТРЕК` | track, трек, шинопровод | track | Трековое освещение | Электрика → Свет → «Трек» | `mkTrack` | src/blocks/electrical/tracks.js:482 | electrical | src/blocks/electrical/tracks.js:1042 |
 | `ТРОЙНИК` | тройник, разветвитель, врезка, крестовина, tee | ductee | Тройник | Климат → Детали → «Тройник» | `mkHvu()` | src/blocks/hvac/air-units.js:2230 | hvac | src/blocks/hvac/air-units.js:2698 |
 | `ТРУБА` | pipe, тр, труба, трубопровод | pipe | Трубопровод ХВС/ГВС/К | Сантехника → Трубы → «Труба» | `pipePicker()` | src/blocks/plumbing/pipes.js:1575 | plumbing | src/blocks/plumbing/pipes.js:1705 |
 | `УВЕЛИЧИТЬ` | len, lengthen, увеличить, увел | lengthen | Увеличить (изменить длину) | — | `mkLengthen` | src/blocks/drafting/modify-commands.js:379 | drafting | src/blocks/drafting/modify-commands.js:501 |
