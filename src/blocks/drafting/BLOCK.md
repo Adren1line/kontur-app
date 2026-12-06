@@ -95,7 +95,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 15 / 158 | ок |
+| geometry | 0 | 15 / 157 | ок |
 | kernel | 0 | 14 / 49 | ок |
 | model | 1 | 16 / 109 | ок |
 | commands | 2 | 10 / 25 | ок |
@@ -131,7 +131,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/drafting/annot-xt.js` | 225 | XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m… |
+| `src/blocks/drafting/annot-xt.js` | 234 | XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m… |
 | `src/blocks/drafting/annotations.js` | 319 | Annotations: callouts (notes), section marks, node marks |
 | `src/blocks/drafting/arcs.js` | 188 | Arc command variants (3 points, start-centre-end, tangent…) |
 | `src/blocks/drafting/dim-commands.js` | 266 | Dimension commands: aligned, angular, radius, diameter, chain, baseline |
@@ -150,7 +150,7 @@
 | `src/blocks/drafting/text.js` | 257 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
 | `src/blocks/drafting/vertex-edit.js` | 101 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
 
-Итого: 18 модулей, 6067 строк.
+Итого: 18 модулей, 6076 строк.
 <!-- auto:end -->
 
 ## Инварианты

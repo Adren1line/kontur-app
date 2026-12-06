@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/drafting/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/drafting/annot-xt.js (225 строк)
+### src/blocks/drafting/annot-xt.js (234 строк)
 
 XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m…
 
@@ -10,7 +10,7 @@ XT.dim, XT.text — the linear dimension and the text in the registry of element
 |---|---|---|---|
 | `drawDimEnds` | 22 | — | Draws the endings of a dimension line: lines, filled arrows and dots (dimEndPrims) |
 | `XT.dim` | 40 | — |  |
-| `XT.text` | 142 | — |  |
+| `XT.text` | 151 | — |  |
 
 ### src/blocks/drafting/annotations.js (319 строк)
 

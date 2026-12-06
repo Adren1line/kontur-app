@@ -1735,5 +1735,9 @@
     "furniture",
     "catalog",
     "view3d"
+  ],
+  "1030-dim-snap.test.js": [
+    "drafting",
+    "view2d"
   ]
 }

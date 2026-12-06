@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.159 — размерные линии привязываются друг к другу
+
+`XT.dim.keys` и ручка линии в `XT.dim.grips` (`drafting/annot-xt.js`).
+
 ## v59.158 — поворотный ТВ-кронштейн из модели, с движением
 
 `furniture/swivel-kin.js` (обратная кинематика), `furniture/tv-swivel.js` (поза, пределы, отрисовка, `TVSW`), `tools/gen-tvswivel.js` (звенья и оси в `meta.kin` записи `furniture/tvfix/soporte-swivel`), проверка генератора в `tools/quick-check.sh`.

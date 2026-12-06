@@ -13,7 +13,7 @@ import { DIM_ENDS, dimOwn, docFont, view } from '../../core/document.js';
 import { closedSegs, dimEndPrims, dimGeom } from '../../core/entity-geometry.js';
 import { TAU, ctx } from '../../core/env.js';
 import { FONT_WEIGHTS, fontWeight } from '../../core/fonts.js';
-import { add, inPoly, sub } from '../../core/geom.js';
+import { P, inPoly } from '../../core/geom.js';
 import { XT } from '../../core/xt.js';
 import { drawTextW, pathPoly, strokePrims, w2s } from '../view2d/index.js';
 import { FONTS, drawTextE, fontLabel, textBoxE, textEditor, textPanel } from './text.js';
@@ -42,10 +42,18 @@ XT.dim = {
     const g = dimGeom(e);
     return g.segs.concat(g.ticks).map(([a, b]) => ({ t: 's', a, b }));
   },
-  keys: e => [
-    { p: e.a, k: 'end' },
-    { p: e.b, k: 'end' }
-  ],
+  // the measured points and the dimension line itself (its two ends and the middle): a new dimension snaps to the
+  // line of another one, so chains and parallel rows line up
+  keys: e => {
+    const g = dimGeom(e);
+    return [
+      { p: e.a, k: 'end' },
+      { p: e.b, k: 'end' },
+      { p: g.p1, k: 'end' },
+      { p: g.p2, k: 'end' },
+      { p: P((g.p1.x + g.p2.x) / 2, (g.p1.y + g.p2.y) / 2), k: 'mid' }
+    ];
+  },
   sample: e => {
     const g = dimGeom(e);
     return g.segs.flat().concat([g.tp]);
@@ -60,8 +68,9 @@ XT.dim = {
     { p: e.b, apply: set((n, p) => (n.b = p)) },
     {
       p: dimGeom(e).tp,
-      apply: set((n, p, o) => {
-        n.loc = add(o.loc, sub(p, dimGeom(o).tp));
+      // the dimension line goes through the point: a snap to the line of another dimension lines them up exactly
+      apply: set((n, p) => {
+        n.loc = p;
       })
     }
   ],
