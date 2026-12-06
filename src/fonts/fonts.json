@@ -9,6 +9,24 @@
         { "file": "Montserrat-VF.woff", "style": "normal", "weight": "100 900" },
         { "file": "Montserrat-Italic-VF.woff", "style": "italic", "weight": "100 900" }
       ]
+    },
+    {
+      "family": "GOST type A",
+      "license": "OFL-OpenGOST.txt",
+      "source": "OpenGOST type A v0.7 (github.com/ingenium-am/open-gost-arm, коммит 4c8aca3, SIL OFL 1.1; автор исходного набора Никита Волченков); собрано tools/font-sfd.py из .sfd: латиница, кириллица, цифры, знаки чертежа; курсив — наклон 75° (ГОСТ 2.304)",
+      "faces": [
+        { "file": "KonturGOST-A.woff", "style": "normal", "weight": "400" },
+        { "file": "KonturGOST-A-Italic.woff", "style": "italic", "weight": "400" }
+      ]
+    },
+    {
+      "family": "GOST type B",
+      "license": "OFL-OpenGOST.txt",
+      "source": "OpenGOST type B v0.7 (там же); тип Б — наклон 75° по ГОСТ 2.304; контуры типа Б (h = 10 единиц) увеличены в 1,4 раза, чтобы прописная была 1400/2200 em, как у типа А (h = 14 единиц)",
+      "faces": [
+        { "file": "KonturGOST-B.woff", "style": "normal", "weight": "400" },
+        { "file": "KonturGOST-B-Italic.woff", "style": "italic", "weight": "400" }
+      ]
     }
   ]
 }

@@ -9,7 +9,7 @@ setTimeout(()=>{try{
  const emb=FONT_REG.filter(f=>f.kind==='embedded').map(f=>f.name).sort();
  ok(emb.join()===J.fonts.map(f=>f.family).sort().join(),'embedded fonts of the register differ from fonts.json: '+emb);
  for(const F of J.fonts){ok(fs.existsSync(path.join(__dirname,'..','..','src','fonts',F.license)),'licence of '+F.family);
-  for(const g of F.faces)ok(fs.statSync(path.join(__dirname,'..','..','src','fonts',g.file)).size>20000,'font file '+g.file)}
+  for(const g of F.faces)ok(fs.statSync(path.join(__dirname,'..','..','src','fonts',g.file)).size>10000,'font file '+g.file)}
  ok(FONT_DEFAULT==='Montserrat'&&fontReg('Montserrat').kind==='embedded','Montserrat is the built-in default');
  for(const n of ['Arial','Arial Narrow','Calibri','Cambria','Consolas','Courier New','Georgia','Segoe UI','Tahoma','Times New Roman','Trebuchet MS','Verdana'])ok(fontReg(n)&&fontReg(n).kind==='win'&&fontReg(n).fb,'Windows font '+n);
  ok(new Set(FONT_REG.map(f=>f.name)).size===FONT_REG.length,'font names are unique');

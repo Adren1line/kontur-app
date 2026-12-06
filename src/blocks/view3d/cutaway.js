@@ -89,7 +89,11 @@ export function topLabels() {
     n = Object.keys(TOPK).filter(k => T[k]).length;
   const b = $('#v3top');
   if (b) {
-    b.textContent = n ? `Потолок: скрыто ${n} из ${Object.keys(TOPK).length} ▾` : 'Потолок ▾';
+    b.textContent = n ? `Потолок: скрыто ${n} из ${Object.keys(TOPK).length}` : 'Потолок';
+    const car = document.createElement('i'); // the caret stands on the line of the label (docs/UI-LAYOUT.md, buttons of lists)
+    car.className = 'car';
+    car.textContent = '▾';
+    b.appendChild(car);
     b.classList.toggle('on', n > 0);
   }
   document

@@ -21,7 +21,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (0 из 28) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (0 из 29) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -51,6 +51,7 @@
 | `fontHooks` | `src/core/fonts.js` | shell (1) |
 | `fontInstalled` | `src/core/fonts.js` | shell (2), drafting (1) |
 | `fontKeepsLook` | `src/core/fonts.js` | drafting (1), view2d (1) |
+| `fontShown` | `src/core/fonts.js` | drafting (1), shell (1) |
 | `fontStack` | `src/core/fonts.js` | shell (1) |
 | `fontWeight` | `src/core/fonts.js` | drafting (2), view2d (1) |
 
@@ -76,9 +77,9 @@
 |---|---|---|
 | `src/core/bus.js` | 69 | bus — the event bus of the kernel: blocks announce what happened (emit) and other blocks react (on) without importing each other |
 | `src/core/env.js` | 45 | Environment: DOM handles of the main canvas and command input, colour constants, math constants |
-| `src/core/fonts.js` | 143 | Fonts of the drawing text and dimensions: the register (built-in, Windows by name, old ones), the CSS stack with a fallback for every font, the weight of a tex… |
+| `src/core/fonts.js` | 148 | Fonts of the drawing text and dimensions: the register (built-in, Windows by name, old ones), the CSS stack with a fallback for every font, the weight of a tex… |
 
-Итого: 3 модулей, 257 строк.
+Итого: 3 модулей, 262 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -71,15 +71,15 @@ Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the 
 | `cadxGo` | 885 | — | Reads the options of the export window, closes it and saves the chosen drawing as DWG or DXF |
 | `openCadImport` | 915 | в |  |
 
-### src/blocks/io/cad-graph.js (121 строк)
+### src/blocks/io/cad-graph.js (123 строк)
 
 Object graph of a drawing database built from a neutral CAD document (io/cad-doc.js): every table, record, dictionary, layout and entity gets a handle and an o…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `cadGraph` | 9 | в | Builds the graph |
-| `cadFontFile` | 118 | — | File name of a font family for the table of text styles |
-| `hx` | 121 | в | Handle as upper-case hex (DXF) |
+| `cadFontFile` | 120 | — | File name of a font family for the table of text styles |
+| `hx` | 123 | в | Handle as upper-case hex (DXF) |
 
 ### src/blocks/io/cad-import.js (685 строк)
 

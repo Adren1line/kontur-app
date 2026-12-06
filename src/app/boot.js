@@ -284,6 +284,7 @@ import {
   fontFaceCss,
   fontHooks,
   fontInstalled,
+  fontShown,
   fontStack
 } from '../core/fonts.js';
 import { P, polyCentroid } from '../core/geom.js';
@@ -296,6 +297,7 @@ import { openCatalog } from '../ui/catalog.js';
 import { initCommandLine, refreshPrompt } from '../ui/command-line.js';
 import { initCompact } from '../ui/compact.js';
 import { initContextMenu } from '../ui/context-menu.js';
+import { initDialogGrid } from '../ui/dialog-grid.js';
 import { initKeyboard } from '../ui/keyboard.js';
 import { initLayerSwitch } from '../ui/layer-switch.js';
 import { initLayersPanel, renderLayers } from '../ui/layers-panel.js';
@@ -579,7 +581,7 @@ function xBoot() {
     textStyle,
     dimSampleSvg,
     textSampleHtml,
-    fonts: { FONT_REG, ensureFont, fontInstalled, fontFaceCss, fontCss, fontStack },
+    fonts: { FONT_REG, ensureFont, fontInstalled, fontFaceCss, fontCss, fontStack, fontShown },
     openSanLib,
     openLevels,
     openFurnDraw_: openFurnDraw,
@@ -727,6 +729,7 @@ initRotWidget();
 initToolbar();
 initResponsive();
 initLayout();
+initDialogGrid();
 initLayersPanel();
 initBrowserPanel();
 initSpec();

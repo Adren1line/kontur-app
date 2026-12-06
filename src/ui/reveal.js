@@ -145,21 +145,38 @@ function menuDrop(el) {
   }
   el.__up = [];
   el.style.translate = '';
+  if (el.__fitMh) {
+    el.style.maxHeight = '';
+    el.style.overflowY = '';
+    el.__fitMh = false;
+  }
 }
 
 /**
- * Keeps an open menu inside the free part of the window: not past the edge and not over a side panel that stands beside the field
- * (the right `#side` or a left one): when it does not fit on its side it is shifted to where there is room (CSS `translate`, so the
- * place the page gave it stays the base). A menu opened inside the panel itself is left where it is.
+ * Keeps an open menu inside the free part of the window: not past the edge, not over a side panel that stands beside the field
+ * (the right `#side` or a left one) and not past the foot of the screen: when it does not fit on its side it is shifted to where there
+ * is room (CSS `translate`, so the place the page gave it stays the base); a menu taller than the free height gets `max-height` and
+ * scrolls inside. A menu opened inside the panel itself is left where it is. A menu in the sheet of the bar over the field on a phone
+ * (`#v3bar.fbopen`, the menu stands in the flow under its button) is limited to the height of the card and the card is scrolled so that
+ * the whole menu is in view; the card never lets it past its own edge.
  * @param {HTMLElement} el an open menu
  */
 export function menuFit(el) {
   el.style.translate = '';
+  if (el.__fitMh) {
+    el.style.maxHeight = '';
+    el.style.overflowY = '';
+    el.__fitMh = false;
+  }
   const r = el.getBoundingClientRect();
   if (r.width < 2) return;
+  const card = el.closest('#v3bar.fbopen');
+  if (card && getComputedStyle(el).position === 'static') return fitInCard(el, card);
   // the left edge has no margin: a list that the page put 4 px from the edge inside the left block stays inside the block (test 912)
   let L = 0,
     R = window.innerWidth - 8;
+  const T = 8,
+    B = window.innerHeight - 8;
   const sd = document.getElementById('side');
   if (sd && !sd.contains(el)) {
     const c = getComputedStyle(sd),
@@ -178,10 +195,43 @@ export function menuFit(el) {
       } else if (r.right > s.right) L = Math.max(L, s.right + 8);
     }
   }
-  let dx = 0;
+  let dx = 0,
+    dy = 0;
   if (r.right > R) dx = R - r.right;
   if (r.left + dx < L) dx = L - r.left;
-  if (Math.abs(dx) >= 1) el.style.translate = Math.round(dx) + 'px 0';
+  if (r.bottom > B) dy = Math.max(T - r.top, B - r.bottom);
+  if (r.top + dy < T) dy = T - r.top;
+  if (r.height > B - T && !el.style.maxHeight) {
+    el.style.maxHeight = B - T + 'px';
+    el.style.overflowY = 'auto';
+    el.__fitMh = true;
+  }
+  if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) el.style.translate = Math.round(dx) + 'px ' + Math.round(dy) + 'px';
+}
+
+/**
+ * A menu in the flow of the phone sheet: its height is limited to what the card shows below its button (it scrolls inside), and the card
+ * is scrolled so that the menu lies in the visible part of the card.
+ * @param {HTMLElement} el the open menu
+ * @param {HTMLElement} card the sheet (`#v3bar.fbopen`)
+ */
+function fitInCard(el, card) {
+  const room = Math.max(160, card.clientHeight - 2 * 44 - 12);
+  el.style.maxHeight = room + 'px';
+  el.style.overflowY = 'auto';
+  el.__fitMh = true;
+  const scrollTo = () => {
+    const c = card.getBoundingClientRect(),
+      r = el.getBoundingClientRect();
+    if (r.bottom > c.bottom - 6) card.scrollTop += r.bottom - c.bottom + 6;
+    else if (r.top < c.top + 6) card.scrollTop -= c.top + 6 - r.top;
+  };
+  scrollTo();
+  // the neighbour menu that was open shrinks after this one opened and moves it: look once more when it is gone
+  clearTimeout(el.__fitT);
+  el.__fitT = setTimeout(() => {
+    if (!el.hidden && el.getBoundingClientRect().width > 2) scrollTo();
+  }, 450);
 }
 
 /** The last press (a pointer or the right button): where the next list that opens grows from. */

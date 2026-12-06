@@ -164,13 +164,13 @@ function tsFontsForm() {
       FONT_REG.filter(f => f.kind === k)
         .map(
           f =>
-            `<tr><td>${esc(f.name)}</td><td class="hint">${f.kind === 'embedded' ? 'встроен, все начертания' : fontInstalled(f.name) ? 'найден в системе' : 'не найден в системе — подставится запасной'}</td><td style="font:400 14px ${esc(fontCss(f, 14).replace(/^.*?px /, ''))}">Аа Бб Ёё Abc 0123 ⌀ 12,5</td></tr>`
+            `<tr><td>${esc(f.label || f.name)}</td><td class="hint">${f.kind === 'embedded' ? 'встроен, все начертания' : fontInstalled(f.name) ? 'найден в системе' : 'не найден в системе — подставится запасной'}</td><td style="font:400 14px ${esc(fontCss(f, 14).replace(/^.*?px /, ''))}">Аа Бб Ёё Abc 0123 ⌀ 12,5</td></tr>`
         )
         .join('')
   ).join('');
   const old = docFont() !== FONT_DEFAULT;
   return `<div class="win-form"><table class="ts-fonts" style="width:100%;border-collapse:collapse">${tsRaw(rows)}</table>
-  ${FONT_ARCH_PENDING ? '<p class="hint">Архитектурный (чертёжный) шрифт: место для второго встроенного шрифта оставлено, шрифт пока не выбран.</p>' : ''}
+  ${FONT_ARCH_PENDING ? '' : '<p class="hint">«ГОСТ тип А / Б» — чертёжный шрифт по ГОСТ 2.304-81 (OpenGOST, лицензия SIL OFL): тип А — толщина линии h/14, тип Б — h/10; «Курсив» даёт наклон 75°, как в стандарте.</p>'}
   <p class="hint">Шрифты Windows не встроены в программу (лицензия): они работают, если установлены на компьютере, иначе берётся запасной шрифт.</p>
   ${old ? `<p class="hint">Шрифт этого проекта по умолчанию — ${esc(docFont())} (так проект выглядел раньше).</p><div class="btnrow"><button class="btn" id="tsMont">Сделать Montserrat шрифтом проекта</button></div>` : `<p class="hint">Шрифт проекта по умолчанию — ${esc(FONT_DEFAULT)}.</p>`}</div>`;
 }

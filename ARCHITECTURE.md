@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.166 — сетка в окнах, «барабан» строки разреза, меню на телефоне, кнопки списков, чертёжный шрифт ГОСТ
+
+`ui/dialog-grid.js` (`initDialogGrid`, `fitDialogLabels`), `styles/zzzzzz-ui-rules.css`, `initDrum(el, pad)` и бросок мышью в `initHScroll` (`ui/hscroll.js`), `menuFit` по высоте и `fitInCard` (`ui/reveal.js`), `tools/font-sfd.py`, `src/fonts/KonturGOST-*.woff`, `fontShown` (`core/fonts.js`).
+
 ## v59.165 — переход кабельной трассы между этажами; фактическая отметка в панели; ширины аппаратов щита; вилочный наконечник с 10 %
 
 `electrical/level-risers.js` (устройство `crise`, `DEVK.crise.noZ`), `XT.wire.get`, экспорт `routeZ`; `slabUnder(pts, ents)`; `modW(m)` и `m.wd` (`panel.js`); `FORK_OVERLAP` 0,1.

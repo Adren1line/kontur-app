@@ -319,26 +319,26 @@ Owner of the styles of text and dimensions in the document: S.x.textStyle (defau
 | `stylesReset` | 34 | э | Removes both styles (text and dimensions): the defaults of the project's font version come back (shell 1) |
 | `projectFontSet` | 39 | э | Sets the font version of the project: 2 — Montserrat is the default font of texts and dimensions that name none (shell 1) |
 
-### src/blocks/drafting/text.js (257 строк)
+### src/blocks/drafting/text.js (258 строк)
 
 Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FONTS` | 27 | в | Names of all fonts that a text may use: the built-in one, the standard Windows ones, the older ones (core/fonts.js) |
-| `fontLabel` | 29 | в | Name of a font for a list: with a note when the browser does not find it in the system |
-| `fontOptions` | 31 | э | Options of a font select (grouped by the register); cur — the chosen font (shell 1) |
-| `weightOptions` | 43 | э | Options of a weight select; cur — the chosen weight (shell 1) |
-| `SCALES` | 47 | э | (views 3, shell 2) |
-| `tH` | 48 | э | (shell 1) |
-| `tFont` | 50 | э | CSS font of a text at px pixels: its font (else the font of the document), weight (wt, else bold) and slant (shell 1) |
-| `tLines` | 55 | — |  |
-| `tMeasure` | 56 | — |  |
-| `textPanel` | 63 | в | Properties panel of a text (XT.text.panel): its string |
-| `textBoxE` | 66 | в |  |
-| `drawTextE` | 73 | в |  |
-| `textEditor` | 103 | э | (shell 1) |
-| `mkText` | 232 | э | (commands 1) |
+| `FONTS` | 28 | в | Names of all fonts that a text may use: the built-in one, the standard Windows ones, the older ones (core/fonts.js) |
+| `fontLabel` | 30 | в | Name of a font for a list: with a note when the browser does not find it in the system |
+| `fontOptions` | 32 | э | Options of a font select (grouped by the register); cur — the chosen font (shell 1) |
+| `weightOptions` | 44 | э | Options of a weight select; cur — the chosen weight (shell 1) |
+| `SCALES` | 48 | э | (views 3, shell 2) |
+| `tH` | 49 | э | (shell 1) |
+| `tFont` | 51 | э | CSS font of a text at px pixels: its font (else the font of the document), weight (wt, else bold) and slant (shell 1) |
+| `tLines` | 56 | — |  |
+| `tMeasure` | 57 | — |  |
+| `textPanel` | 64 | в | Properties panel of a text (XT.text.panel): its string |
+| `textBoxE` | 67 | в |  |
+| `drawTextE` | 74 | в |  |
+| `textEditor` | 104 | э | (shell 1) |
+| `mkText` | 233 | э | (commands 1) |
 
 ### src/blocks/drafting/vertex-edit.js (101 строк)
 

@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (881 строк)
+### src/app/boot.js (884 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 332 | — |  |
-| `uiHooks.redraw` | 713 | — |  |
+| `xBoot` | 334 | — |  |
+| `uiHooks.redraw` | 715 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -117,7 +117,16 @@ One shared highlight pill per group of buttons (docs/UI-LAYOUT.md, «Движе�
 | `pillOff` | 67 | — | Fades the pill of `host` (the pointer left the group) |
 | `initHoverPill` | 72 | в | Wires the shared pills to every group (once) |
 
-### src/ui/hscroll.js (201 строк)
+### src/ui/dialog-grid.js (72 строк)
+
+The grid of the rows «label — field» in the inner windows (docs/UI-LAYOUT.md, «Сетка диалогов»)
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `fitDialogLabels` | 21 | — | Marks the long labels of the windows under `root`: the label text needs more than two lines in its column of the grid |
+| `initDialogGrid` | 47 | в | Wires the grid of the windows: the labels are measured when a window opens, changes its content or the window is resized |
+
+### src/ui/hscroll.js (242 строк)
 
 Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk
 
@@ -125,7 +134,7 @@ Scrolling of strips that do not fit: the sheet tabs and the common tools of the 
 |---|---|---|---|
 | `scrollState` | 13 | — | The scroll state of an element on one axis: `{ pos, max }` (max is 0 when everything fits) |
 | `initHScroll` | 26 | в | Makes a strip scrollable and marks its edges |
-| `initDrum` | 158 | в | The «drum» of the common tools on a phone: the row snaps (`scroll-snap`, CSS class `drum` of the host), the tool in the middle is large and… |
+| `initDrum` | 195 | в | The «drum» of the common tools on a phone: the row snaps (`scroll-snap`, CSS class `drum` of the host), the tool in the middle is large and… |
 
 ### src/ui/motion.js (134 строк)
 
@@ -149,7 +158,7 @@ Keyboard shortcuts and mode toggles
 | `escape` | 51 | в |  |
 | `initKeyboard` | 73 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/layer-switch.js (217 строк)
+### src/ui/layer-switch.js (221 строк)
 
 Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f…
 
@@ -166,8 +175,8 @@ Quick layer switcher over the plan and the 3D view: layers grouped by discipline
 | `lswRestore` | 103 | — |  |
 | `lswApply` | 120 | — |  |
 | `lswRender` | 129 | э | (views 1) |
-| `lswToggle` | 180 | — |  |
-| `initLayerSwitch` | 187 | в | Builds the switcher buttons on the plan and in the 3D bar |
+| `lswToggle` | 184 | — |  |
+| `initLayerSwitch` | 191 | в | Builds the switcher buttons on the plan and in the 3D bar |
 
 ### src/ui/layers-panel.js (120 строк)
 
@@ -181,7 +190,7 @@ Layers panel
 | `setLayerOn` | 102 | в |  |
 | `initLayersPanel` | 110 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/layout.js (600 строк)
+### src/ui/layout.js (602 строк)
 
 Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o…
 
@@ -394,7 +403,7 @@ Phones, tablets and laptops with a touchpad
 | `watchTables` | 372 | — |  |
 | `wheelModeMenu` | 386 | в | «Настройки» menu: wheel behaviour |
 
-### src/ui/reveal.js (309 строк)
+### src/ui/reveal.js (359 строк)
 
 The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re…
 
@@ -409,11 +418,12 @@ The circular reveal of the side menus: a panel opens as a circle that grows from
 | `holdsLayer` | 108 | — | Does the element start its own stacking context that a menu inside cannot leave (a layer number, a transform, a filter, a glass blur)? |
 | `menuLift` | 127 | — | Lifts an open menu above the panels |
 | `menuDrop` | 141 | — | Takes the lift back when the menu is closed (an ancestor keeps it while another open menu needs it) |
-| `menuFit` | 156 | в | Keeps an open menu inside the free part of the window: not past the edge and not over a side panel that stands beside the field (the right… |
-| `pressAnchor` | 191 | — | The rect a list grows from: the button that was pressed a moment ago, else the point of the press, else null (the caller uses the list's co… |
-| `popReveal` | 208 | — | Makes a drop-down list open and close as the circular reveal (docs/UI-LAYOUT.md, «Движение и материал») without changing the code that show… |
-| `initPopReveal` | 255 | в | Wires the reveal into every drop-down list of the page (the lists that exist and the ones added later) and tracks the presses |
-| `morphBox` | 284 | в | Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one while its content fades in (t… |
+| `menuFit` | 164 | в | Keeps an open menu inside the free part of the window: not past the edge, not over a side panel that stands beside the field (the right `#s… |
+| `fitInCard` | 218 | — | A menu in the flow of the phone sheet: its height is limited to what the card shows below its button (it scrolls inside), and the card is s… |
+| `pressAnchor` | 241 | — | The rect a list grows from: the button that was pressed a moment ago, else the point of the press, else null (the caller uses the list's co… |
+| `popReveal` | 258 | — | Makes a drop-down list open and close as the circular reveal (docs/UI-LAYOUT.md, «Движение и материал») without changing the code that show… |
+| `initPopReveal` | 305 | в | Wires the reveal into every drop-down list of the page (the lists that exist and the ones added later) and tracks the presses |
+| `morphBox` | 334 | в | Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one while its content fades in (t… |
 
 ### src/ui/rot-widget.js (148 строк)
 

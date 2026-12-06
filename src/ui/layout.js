@@ -535,6 +535,8 @@ export function initLayout() {
   const tl_ = $('#tools');
   if (tl_)
     initHScroll($('#toolsHs'), () => (formNow() === 'phone' ? tl_ : tl_.querySelector('.tmain') || tl_), 'xy', tl_);
+  // the row of the section tools on a phone is a drum too (the same snap, the large middle tool, the faded edges)
+  if (tl_) initDrum($('#toolsHs'), '#tools', { pad: 22, el: tl_ });
   bind('#dockKb', () => typeInCmd());
   bind('#histTog', () => toggleHist());
   dockDefault();

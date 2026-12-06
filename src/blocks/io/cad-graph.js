@@ -112,7 +112,9 @@ const CAD_FONT_FILES = {
   'Times New Roman': 'times.ttf',
   'Trebuchet MS': 'trebuc.ttf',
   Verdana: 'verdana.ttf',
-  Montserrat: 'Montserrat-Regular.ttf'
+  Montserrat: 'Montserrat-Regular.ttf',
+  'GOST type A': 'gost_a.ttf',
+  'GOST type B': 'gost_b.ttf'
 };
 /** File name of a font family for the table of text styles. */
 const cadFontFile = fam => CAD_FONT_FILES[fam] || `${fam}.ttf`;

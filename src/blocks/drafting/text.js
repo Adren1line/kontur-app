@@ -14,6 +14,7 @@ import {
   fontCss,
   fontInstalled,
   fontKeepsLook,
+  fontShown,
   fontWeight
 } from '../../core/fonts.js';
 import { P, add, clamp, fmt, nAng, rotP } from '../../core/geom.js';
@@ -26,7 +27,7 @@ import { cadKeep, dirty, w2s } from '../view2d/index.js';
 /** Names of all fonts that a text may use: the built-in one, the standard Windows ones, the older ones (core/fonts.js). */
 export const FONTS = FONT_REG.map(f => f.name);
 /** Name of a font for a list: with a note when the browser does not find it in the system. */
-export const fontLabel = f => (fontInstalled(f) ? f : `${f} (не найден в системе)`);
+export const fontLabel = f => (fontInstalled(f) ? fontShown(f) : `${f} (не найден в системе)`);
 /** Options of a font select (grouped by the register); cur — the chosen font. */
 export function fontOptions(cur) {
   return FONT_GROUPS.map(

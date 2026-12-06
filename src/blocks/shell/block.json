@@ -34,6 +34,7 @@
     "src/ui/context-menu.js",
     "src/ui/forms.js",
     "src/ui/hover-pill.js",
+    "src/ui/dialog-grid.js",
     "src/ui/hscroll.js",
     "src/ui/motion.js",
     "src/ui/keyboard.js",

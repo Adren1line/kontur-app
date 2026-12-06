@@ -1821,5 +1821,29 @@
   ],
   "1059-fe2-browser.test.js": [
     "electrical"
+  ],
+  "1069-dialog-grid-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "1070-section-tools-drum-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "1071-menu-phone-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "1072-list-buttons-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "1073-gost-font.test.js": [
+    "shell",
+    "drafting"
+  ],
+  "1074-gost-cap-height-browser.test.js": [
+    "shell",
+    "drafting"
   ]
 }

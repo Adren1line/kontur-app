@@ -18,10 +18,13 @@ const LEG = `"IBM Plex Sans", ${TAIL}`;
 /**
  * Register of fonts. kind: 'embedded' — inside the page (all weights), 'arch' — the place of the drawing (architectural)
  * font, 'win' — standard Windows font by name (works if installed), 'other' — fonts that old projects may name.
- * fb — the fallback stack.
+ * fb — the fallback stack; label — the name in lists when it differs from the family name (the family stays Latin: it goes into
+ * the project, the CSS and the DXF style table).
  */
 export const FONT_REG = [
   { name: 'Montserrat', kind: 'embedded', fb: `"Segoe UI", "Helvetica Neue", Arial, "DejaVu Sans", ${TAIL}` },
+  { name: 'GOST type A', label: 'ГОСТ тип А', kind: 'embedded', fb: `"GOST type B", "Segoe UI", Arial, ${TAIL}` },
+  { name: 'GOST type B', label: 'ГОСТ тип Б', kind: 'embedded', fb: `"GOST type A", "Segoe UI", Arial, ${TAIL}` },
   { name: 'Arial', kind: 'win', fb: `"Liberation Sans", Helvetica, ${TAIL}` },
   { name: 'Arial Narrow', kind: 'win', fb: `"Liberation Sans Narrow", "Roboto Condensed", Arial, ${TAIL}` },
   { name: 'Bahnschrift', kind: 'win', fb: `"Roboto Condensed", "Segoe UI", Arial, ${TAIL}` },
@@ -48,10 +51,12 @@ export const FONT_REG = [
   { name: 'Caveat', kind: 'other', fb: LEG }
 ];
 /**
- * The place of the architectural (drawing) font: the owner has not named it yet. A built-in font is added as data —
- * a record in src/fonts/fonts.json and a line {name, kind: 'embedded', …} in FONT_REG (the list below is where it goes).
+ * The place of the architectural (drawing) font is taken: «ГОСТ тип А / Б» (GOST 2.304, OpenGOST under SIL OFL, src/fonts/OFL-OpenGOST.txt).
+ * Another built-in font is added as data — a record in src/fonts/fonts.json and a line {name, kind: 'embedded', …} in FONT_REG.
  */
-export const FONT_ARCH_PENDING = true;
+export const FONT_ARCH_PENDING = false;
+/** Name of a font for a list (the Russian label of the drawing fonts, else the family name). */
+export const fontShown = name => (fontReg(name) || {}).label || name;
 /** Headings of the groups in the font lists. */
 export const FONT_GROUPS = [
   ['embedded', 'Встроенные в программу'],

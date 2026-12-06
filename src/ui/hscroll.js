@@ -87,6 +87,7 @@ export function initHScroll(host, sel = '', axis = 'x', events = host) {
       if (ev.pointerType !== 'mouse' || ev.button !== 0 || ev.target.closest('.hs-a')) return;
       const sc = find();
       if (!sc || !scrollState(sc).max) return;
+      host.__fling = (host.__fling || 0) + 1; // a new press stops a fling that is still going
       st = { x: ev.clientX, left: sc.scrollLeft, on: false, sc };
     });
     events.addEventListener('pointermove', ev => {
@@ -96,14 +97,24 @@ export function initHScroll(host, sel = '', axis = 'x', events = host) {
       if (!st.on) {
         st.on = true;
         host.classList.add('hs-drag');
+        events.classList.add('hs-drag');
         try {
           events.setPointerCapture(ev.pointerId);
         } catch (_) {}
       }
       st.sc.scrollLeft = st.left - dx;
+      const now = performance.now();
+      st.v = st.v || [];
+      st.v.push([now, ev.clientX]);
+      while (st.v.length > 2 && now - st.v[0][0] > 90) st.v.shift();
     });
+    const dragOff = () => {
+      host.classList.remove('hs-drag');
+      events.classList.remove('hs-drag');
+    };
     const end = () => {
       if (!st) return;
+      const s0 = st;
       if (st.on) {
         const eat = ev => {
           ev.stopPropagation();
@@ -112,8 +123,32 @@ export function initHScroll(host, sel = '', axis = 'x', events = host) {
         events.addEventListener('click', eat, { capture: true, once: true });
         setTimeout(() => events.removeEventListener('click', eat, true), 0);
       }
-      host.classList.remove('hs-drag');
       st = null;
+      if (!s0.on) return dragOff();
+      fling(s0);
+    };
+    /** After a drag with the mouse the strip goes on by inertia (the speed of the last 90 ms fades by 5 % a frame); then the class of the drag is taken off and the snap of a drum settles it. */
+    const fling = s0 => {
+      const v = s0.v || [];
+      let vx = 0;
+      if (v.length > 1 && performance.now() - v[v.length - 1][0] < 80) {
+        const a = v[0],
+          b = v[v.length - 1];
+        vx = (-(b[1] - a[1]) / Math.max(1, b[0] - a[0])) * 16; // px per frame, in the direction of the scroll
+      }
+      host.__fling = (host.__fling || 0) + 1;
+      const id = host.__fling;
+      const step = () => {
+        if (id !== host.__fling) return;
+        const m = scrollState(s0.sc).max;
+        const p0 = s0.sc.scrollLeft;
+        s0.sc.scrollLeft = Math.max(0, Math.min(m, p0 + vx));
+        vx *= 0.95;
+        if (Math.abs(vx) > 0.4 && s0.sc.scrollLeft !== p0) requestAnimationFrame(step);
+        else dragOff();
+      };
+      if (Math.abs(vx) > 1) requestAnimationFrame(step);
+      else dragOff();
     };
     events.addEventListener('pointerup', end);
     events.addEventListener('pointercancel', end);
@@ -153,20 +188,25 @@ const DRUM = { scaleMid: 1.3, scaleEdge: 0.72, opMid: 1, opEdge: 0.38 };
  * middle is large and bright, the ones beside it get smaller and dimmer the farther they are from the middle. The scale and the
  * brightness are written as `--ds` / `--do` on each `.tool` in a requestAnimationFrame after every scroll (the CSS scales the icon, not
  * the button: the touch area keeps its size and a press on any visible tool works at once). Off a phone the class is removed
- * and the variables are cleared. `host` is the strip's host, `sel` finds the scroller inside it. Returns `{ update }`.
+ * and the variables are cleared. `host` is the strip's host, `sel` finds the scroller inside it. `opt.el` is a scroller that stands beside the host (it gets the class `drum` too); `opt.pad` (px of a half tool) makes the strip
+ * write `--dpad` on the host: the padding at both ends that lets the first and the last tool reach the middle (for a strip whose scroller is
+ * not the host itself: the row of the section tools). Returns `{ update }`.
  */
-export function initDrum(host, sel) {
+export function initDrum(host, sel, opt = {}) {
   if (!host || host.__drum) return host && host.__drum;
-  const sc = () => host.querySelector(sel);
+  const sc = () => opt.el || host.querySelector(sel);
+  const ev = opt.el || host; // the scroller may stand beside the host (the section tools)
   let raf = 0;
   const run = () => {
     raf = 0;
     const s = sc();
     const on = document.documentElement.dataset.form === 'phone';
     host.classList.toggle('drum', on);
+    if (opt.el) opt.el.classList.toggle('drum', on);
     if (!s) return;
     const tools = s.querySelectorAll('.tool');
     if (!on) {
+      if (opt.pad) (opt.el || host).style.removeProperty('--dpad');
       tools.forEach(t => {
         t.style.removeProperty('--ds');
         t.style.removeProperty('--do');
@@ -174,6 +214,7 @@ export function initDrum(host, sel) {
       return;
     }
     const sr = s.getBoundingClientRect();
+    if (opt.pad) (opt.el || host).style.setProperty('--dpad', Math.max(0, Math.round(sr.width / 2 - opt.pad)) + 'px');
     const mid = sr.left + sr.width / 2;
     const half = Math.max(1, sr.width / 2);
     tools.forEach(t => {
@@ -188,9 +229,9 @@ export function initDrum(host, sel) {
     if (!raf) raf = requestAnimationFrame(run);
   };
   host.__drum = { update: run };
-  host.addEventListener('scroll', ask, true);
+  ev.addEventListener('scroll', ask, true);
   window.addEventListener('resize', ask);
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(ask).observe(host);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(ask).observe(ev);
   if (typeof MutationObserver !== 'undefined') {
     const mo = new MutationObserver(ask);
     mo.observe(sc() || host, { childList: true, subtree: true });

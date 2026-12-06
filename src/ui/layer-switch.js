@@ -169,7 +169,11 @@ export function lswRender() {
   );
   const n = S.layers.filter(l => !l.on || l.dim).length;
   document.querySelectorAll('.lswbtn').forEach(b => {
-    b.textContent = n ? `Слои: ${n} ▾` : 'Слои ▾';
+    b.textContent = n ? `Слои: ${n}` : 'Слои';
+    const car = document.createElement('i');
+    car.className = 'car';
+    car.textContent = '▾';
+    b.appendChild(car);
     // the short label fits the cell of the panel; what the number means is in the hint
     b.title =
       (n ? `Скрыто или тускло слоёв: ${n}. ` : '') +

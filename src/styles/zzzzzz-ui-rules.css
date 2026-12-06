@@ -1,0 +1,250 @@
+/* ===== The last layer (task fu2): one rule for the buttons of lists and drop-down menus, one grid for the rows «label — field» of every
+   inner window, the sheet of the bar over the field on a phone, the drum of the section tools. Comes after zzzzz-props-grid.css and only sets rules
+   once for what was set one by one before. Documented in docs/UI-LAYOUT.md («Кнопки списков и выпадающих меню»). ===== */
+
+/* ---------- 1. buttons of lists and drop-down menus ----------
+   - the glyph button («▾ ▴ ‹ › ⋮») is a zone --dd-zone wide (28 px; a finger — --tap) and as high as its row; the glyph stands in the middle of
+     the zone both ways (flex centring, the ink of the glyph is checked by tests/regression/1072);
+   - the caret «▾» after a label (i.car) stands on the line of the label: the button is a flex row with the centre line shared by the label and
+     the caret; a label with a caret is centred as one group;
+   - the buttons of one row stand on one line (align-items: center), the first and the last control of a panel have equal margins.
+   A new list button gets the class `dd` (a glyph button) and `i.car` for a caret, or is added to the lists below. */
+:root {
+  --dd-zone: 28px;
+  --dd-glyph: 14px;
+  --dd-nudge: 2px; /* the ink of «▾ ▴ › ⋮» sits about 1 px low in an em box: the padding lifts it so that the ink is in the middle */
+}
+html[data-touch='1'],
+html[data-form='phone'] {
+  --dd-zone: var(--tap, 40px);
+}
+html #app :is(#lvDn, #lvUp, #bCatMore, #stgMore, #modesMore, #lcMore, #sideTog, #dockTog, #dockMore, .dd, .mbmore) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 0 var(--dd-nudge);
+  margin: 0;
+  line-height: 1;
+  text-align: center;
+  text-indent: 0;
+  letter-spacing: 0;
+}
+html #app .chip :is(#lvDn, #lvUp, #bCatMore, #stgMore, #modesMore, #lcMore) {
+  width: var(--dd-zone);
+  min-width: var(--dd-zone);
+  height: 100%;
+  font-size: var(--dd-glyph);
+  font-weight: 400;
+}
+html #app .chip :is(#stgMore, #modesMore, #lcMore, #bCatMore) {
+  font-size: 18px;
+  font-weight: 700;
+}
+html #app .hs-a {
+  place-items: center;
+}
+html #app :is(.dmini, .hs-a) {
+  width: var(--dd-zone);
+  min-width: var(--dd-zone);
+  height: var(--dd-zone);
+  min-height: var(--dd-zone);
+  padding-bottom: var(--dd-nudge);
+  font-size: var(--dd-glyph);
+}
+/* the glyph «▾ ▴» sits lower in the em box than «⋮» and «›»: its own lift */
+html #app :is(#lvDn, #lvUp) {
+  --dd-nudge: 3px;
+}
+html #app #lvseg :is(#lvDn, #lvUp) {
+  padding: 0 0 var(--dd-nudge);
+}
+html #app :is(#bCatMore, #stgMore, #modesMore, #lcMore, #dockMore, .mbmore) {
+  --dd-nudge: 1px;
+}
+html #app .dmini.more {
+  font-size: 18px;
+}
+html #app #sideTog {
+  font-size: 20px;
+}
+/* a caret after a label: the same centre line as the label */
+html #app :is(.chip, .fbpbtn, #v3bar .v3g, #v3bar .lswbtn, #wsBtn, #dockCur) .car {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  height: 1em;
+  line-height: 1;
+  padding: 0 0 var(--dd-nudge);
+  margin: 0;
+  box-sizing: content-box;
+  font-style: normal;
+  font-size: var(--dd-glyph);
+}
+html #app :is(#v3bar .v3g, #v3bar .lswbtn, .fbpbtn, #wsBtn, #dockCur, #bCat, #bModes, #lcName, #bIss) {
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  line-height: 1.2;
+}
+html[data-form='phone'] #app #v3bar.fbopen :is(.v3g, .lswbtn) {
+  justify-content: space-between;
+}
+/* the strips over the field: the controls of one panel on one line */
+html #app #v3bar,
+html #app #dockBar {
+  align-items: center;
+}
+html #app #dockBar {
+  padding-inline: var(--sp-2);
+  box-sizing: border-box;
+}
+/* the chips of the header: equal margins at the left and at the right (the empty colour dot of the common chip took 15 px at the left) */
+html #app :is(#lvseg, #stgChip, #hModes, #layerChip, #catChip)::before {
+  display: none;
+}
+html[data-form] #app :is(#lvseg, #stgChip, #hModes, #layerChip, #catChip) {
+  padding-inline: var(--sp-3);
+  box-sizing: border-box;
+}
+html[data-form='phone'] #app :is(#lvseg, #stgChip, #hModes, #layerChip, #catChip) {
+  padding-inline: var(--sp-1);
+}
+/* a closed sheet of the bar over the field on a phone is only its button: the panel is as wide as the button, not the 300 px of the open sheet */
+html[data-form='phone'] #app #v3bar:not(.fbopen) {
+  width: fit-content;
+}
+/* the «⋮» of a window head: the same zone and the same centre */
+html .win-head .win-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--dd-zone);
+  min-width: var(--dd-zone);
+  padding: 0 0 1px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- 2. the sheet of the bar over the field on a phone: the menus open under their buttons inside the card ----------
+   The card (#v3bar.fbopen) is one column; a menu was a second item of a flex row and stood to the right of its button, past the foot of the card;
+   the class `k-menu-up` that lifts an open menu forced `overflow: visible` on the card, so the card did not scroll either. */
+html[data-form='phone'] #app #v3bar.fbopen .v3grp {
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+html[data-form='phone'] #app #v3bar.fbopen {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+html[data-form='phone'] #app #v3bar.fbopen .v3menu {
+  width: auto;
+  align-self: stretch;
+  left: auto;
+  right: auto;
+  top: auto;
+  translate: none !important;
+}
+
+/* ---------- 3. the grid of the inner windows: «label — field» = 2 : 3, like the properties panel ----------
+   Only the rows that are a label with one field (a select, an input, a colour row): a label over a field in a cell becomes a row of two
+   columns. Radios, labels in tables, in rows of buttons and the windows' own layouts (canvases, the scheme of the panel) are left alone.
+   A label that needs more than two lines gets the class `long` (ui/dialog-grid.js) and stands over its field. */
+.modal.win {
+  --wg-row: var(--sp-2);
+  --wg-col: var(--sp-3);
+  --wg-h: var(--h-ctl-s);
+}
+html[data-touch='1'] .modal.win {
+  --wg-h: var(--tap, 40px);
+}
+.modal.win .win-form {
+  gap: var(--wg-row) var(--sp-5);
+}
+.modal.win
+  :not(
+    :is(
+      .btnrow,
+      table,
+      tr,
+      td,
+      th,
+      .mtbl,
+      .layrow,
+      .colrow,
+      .win-head,
+      .win-foot,
+      .win-tabs,
+      .mep-row,
+      .tbar,
+      .win-menu
+    )
+  )
+  > label:not(.radio):not(.ck):has(> :is(select, textarea, input:not([type='radio']), .colrow):only-child) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: var(--wg-row) var(--wg-col);
+  flex-direction: row;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.modal.win :is(.win-form, .form, .vub, .ts-wrap) > label.long:has(> :only-child),
+.modal.win label.long:has(> :is(select, textarea, input, .colrow):only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.modal.win
+  :not(:is(.btnrow, table, tr, td, th, .mtbl, .layrow, .colrow, .win-head, .win-foot, .win-tabs, .mep-row, .tbar))
+  > label:not(.radio):not(.ck)
+  > :is(
+    select,
+    input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='range']),
+    textarea
+  ):only-child {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: var(--wg-h);
+}
+.modal.win label > input[type='checkbox']:only-child,
+.modal.win label > input[type='radio']:only-child {
+  justify-self: start;
+  margin: 0;
+}
+.modal.win label > .colrow:only-child {
+  min-width: 0;
+}
+.modal.win .win-foot .btn,
+.modal.win .win-form .btnrow > .btn {
+  min-height: var(--wg-h);
+}
+
+/* ---------- 4. the drum of the section tools on a phone (the same rule as the common tools in zzzzz-motion.css) ----------
+   The row #tools scrolls by a finger (inertia is the browser's), by the wheel and by dragging with the mouse (ui/hscroll.js, with a fling);
+   the tools snap by their middle to the middle of the row, the one in the middle is large and bright, the edges fade (the shadows of #toolsHs). */
+html[data-form='phone'] #app #tools.drum {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--dpad, 0px);
+}
+html[data-form='phone'] #app #tools.drum .tmain {
+  padding-inline: var(--dpad, 0px);
+}
+html[data-form='phone'] #app #tools.drum .tool {
+  scroll-snap-align: center;
+}
+html[data-form='phone'] #app #tools.drum .tool svg {
+  transform: scale(var(--ds, 1));
+  opacity: var(--do, 1);
+  will-change: transform, opacity;
+}
+html[data-form='phone'] #app #tools.drum .tool:hover {
+  background: none;
+}
+html[data-form='phone'] #app #tools.drum.hs-drag {
+  scroll-snap-type: none;
+}
