@@ -59,11 +59,10 @@ code{background:var(--panel2);padding:0 4px;border-radius:3px;word-break:break-a
 #stage{background:var(--stagebg);position:relative;flex:1;min-width:0;overflow:hidden;touch-action:none;cursor:grab}
 #stage.drag{cursor:grabbing}
 #svg{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;user-select:none}
-.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#fxb{z-index:0}#fxt{z-index:2}
+.fxc,.bodyc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fxb{z-index:0}#fxp{z-index:1}#svgl{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;display:block}#fxt{z-index:3}
 #stage.fx-off .fxc{display:none}
-.ring{fill:none;stroke-width:1.6;opacity:.55;vector-effect:non-scaling-stroke}
-.band{opacity:.075;pointer-events:none}
+.ring{fill:none;stroke-width:1;opacity:.34;vector-effect:non-scaling-stroke}
 .rl{font-size:11px;font-weight:600;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:var(--lstroke);stroke-width:3px;pointer-events:none;opacity:.95}
 .spoke{stroke:var(--line);stroke-width:1;opacity:.35}
 .edge{vector-effect:non-scaling-stroke;fill:none;stroke:var(--edge);stroke-linecap:round;opacity:.1;transition:opacity .25s,stroke .25s}
@@ -78,12 +77,12 @@ body.showcore .edge.core{display:inline}
 .edge.path{stroke:var(--ok);opacity:1;display:inline;stroke-width:4px!important}
 .edge.zone{stroke:var(--core);opacity:.7;display:inline}
 .nd{cursor:pointer}
-.nd .hex{stroke:var(--nstroke);stroke-width:2.5;transition:filter .2s,opacity .25s}
-.nd:hover .hex,.nd.sel .hex{filter:brightness(1.18)}
-.nd.sel .hex{stroke:var(--ink);stroke-width:3}
+.nd .hex{stroke:none;vector-effect:non-scaling-stroke;transition:opacity .25s}
+.nd:hover .hex{stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-width:4px}
+.nd.sel .hex{stroke:var(--ink);stroke-width:5px}
 .nd.dim{opacity:.18}
-.nd.mark .hex{stroke:var(--core);stroke-width:4}
-.nd.z1 .hex,.nd.z2 .hex,.nd.z3 .hex{stroke:var(--core);stroke-width:3.5}
+.nd.mark .hex{stroke:var(--core);stroke-width:7px}
+.nd.z1 .hex,.nd.z2 .hex,.nd.z3 .hex{stroke:var(--core);stroke-width:6px}
 .nd.z2 .hex{stroke-dasharray:6 3}.nd.z3 .hex{stroke-dasharray:2 3}
 .lb text{pointer-events:none;fill:var(--ink);font-size:11px;paint-order:stroke;stroke:var(--lstroke);stroke-width:3.5px;stroke-linejoin:round;text-anchor:middle;transition:opacity .25s}
 .lb text.sub{fill:var(--mut);font-size:9.5px}
@@ -95,19 +94,19 @@ body.showcore .edge.core{display:inline}
 @keyframes pulse{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.2)}}
 .pulse{transform-box:fill-box;transform-origin:center}
 .fl{cursor:pointer}
-.fl circle{stroke:var(--bg);stroke-width:1}
+.fl circle{stroke:none}
 .fl:hover circle,.fl.sel circle{stroke:var(--ink);stroke-width:1.5}
+.orb{fill:none;stroke-width:1;opacity:.28;stroke-dasharray:2 5;vector-effect:non-scaling-stroke;pointer-events:none}
 .fl.mark circle{stroke:var(--core);stroke-width:2}
 .fl text{fill:var(--ink);font-size:calc(var(--lf,14px)*.72);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
 .fl text{display:none}
-#svg.zf .fl text{display:inline}
-.fl line{stroke:var(--line);stroke-width:1}
+#svg.zf .fl text,.fl:hover text,.fl.sel text{display:inline}
 .fgrow{transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .corehex{cursor:pointer}
-.corehex:hover .ch{filter:brightness(1.1)}
-.trace{fill:none;stroke:#3b2a14;stroke-width:1.6;stroke-linejoin:round;opacity:.75;pointer-events:none}
-.tdot{fill:#3b2a14;pointer-events:none}
-.core-label{fill:#2a1d0a;font-weight:700;text-anchor:middle;pointer-events:none}
+.corelb{pointer-events:none}
+.corelb text{font-size:14px;font-weight:700;text-anchor:middle;dominant-baseline:middle;fill:#fff1d6;paint-order:stroke;stroke:rgba(40,16,0,.85);stroke-width:3.5px;stroke-linejoin:round;letter-spacing:.02em}
+.corelb.in text{fill:#2e1300;stroke:rgba(255,222,150,.55);stroke-width:3px}
+:root[data-theme=light] .corelb:not(.in) text{fill:#3a1c00;stroke:rgba(255,255,255,.9)}
 
 #hud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:5;max-width:80%}
 #hud .box{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:8px;padding:7px 9px}

@@ -48,6 +48,48 @@
     await sp.waitForTimeout(500);
     const op2 = await sp.evaluate(() => getComputedStyle(document.querySelector('.edge.bad:not(.core)')).opacity);
     ok(+op2 > 0.4, 'the flag «показать нарушения» brightens them: ' + op2);
+    // star and gas planets: drawn by code on a canvas above the graph (pixels are read back)
+    const BODY = () => {
+      const A = window.__atlas, I = A.bodyInfo(), c = document.getElementById('fxp'), g = c.getContext('2d'), dpr = I.dpr;
+      const px = (x, y) => { const d = g.getImageData(Math.round(x * dpr) - 1, Math.round(y * dpr) - 1, 3, 3).data; let r = 0, gg = 0, b = 0, al = 0; for (let i = 0; i < 36; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; al += d[i + 3]; } return [r / 9, gg / 9, b / 9, al / 9]; };
+      const lum = p => 0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2];
+      const dirs = new Set(), res = [];
+      I.planets.filter(q => q.r >= 9 && !q.ring).forEach(q => {
+        const l = Math.hypot(q.lx, q.ly), ux = q.lx / l, uy = q.ly / l, quad = (ux > 0 ? 1 : 0) + (uy > 0 ? 2 : 0);
+        if (dirs.has(quad)) return; dirs.add(quad);
+        res.push({ name: q.name, lit: lum(px(q.x + ux * q.r * 0.6, q.y + uy * q.r * 0.6)), dark: lum(px(q.x - ux * q.r * 0.6, q.y - uy * q.r * 0.6)), a: px(q.x, q.y)[3] });
+      });
+      const small = document.createElement('canvas'); small.width = 96; small.height = 54; const sx = small.getContext('2d'); sx.drawImage(c, 0, 0, 96, 54);
+      const dd = sx.getImageData(0, 0, 96, 54).data; let hs = 2166136261, nz = 0; for (let i = 0; i < dd.length; i++) { hs = Math.imul(hs ^ dd[i], 16777619) >>> 0; if (dd[i + 3] && i % 4 === 0) nz++; }
+      return { star: px(I.star.x, I.star.y), res, hash: hs, nz, ms: I.ms, rings: I.planets.filter(q => q.ring).length, spots: I.planets.filter(q => q.spot).length, polys: document.querySelectorAll('.nd polygon, .corehex polygon').length };
+    };
+    const bd = await sp.evaluate(BODY);
+    ok(bd.star[0] > 200 && bd.star[1] > 110 && bd.star[2] < bd.star[0] * 0.8 && bd.star[3] > 250, 'the star in the centre is warm and bright: ' + bd.star.map(Math.round));
+    ok(bd.res.length >= 3 && bd.res.every(q => q.a > 250 && q.lit > q.dark * 1.3), 'the side of a planet towards the star is brighter than the opposite: ' + JSON.stringify(bd.res.map(q => [q.name, Math.round(q.lit), Math.round(q.dark)])));
+    ok(bd.rings === 3 && bd.spots >= 5 && bd.polys === 0, 'rings on three, a vortex on several, no old hexagons: ' + JSON.stringify([bd.rings, bd.spots, bd.polys]));
+    ok(bd.nz > 100, 'the bodies canvas is not empty: ' + bd.nz);
+    const sp2 = await ctx.newPage();
+    await sp2.goto('file://' + file + '?fx=still'); await sp2.waitForSelector('.nd'); await sp2.waitForTimeout(600);
+    const bd2 = await sp2.evaluate(BODY);
+    ok(bd2.hash === bd.hash, 'the look of the planets and the star is the same between loads: ' + bd.hash + ' ' + bd2.hash);
+    // a click on a planet opens its card (the canvas does not catch the pointer)
+    const pc = await sp2.evaluate(() => { const I = window.__atlas.bodyInfo(), q = I.planets.find(p => p.name === 'electrical'), r = document.getElementById('stage').getBoundingClientRect(); return { x: r.left + q.x, y: r.top + q.y }; });
+    await sp2.mouse.click(pc.x, pc.y); await sp2.waitForTimeout(500);
+    const pcl = await sp2.evaluate(() => ({ sel: (document.querySelector('.nd.sel') || {}).dataset && document.querySelector('.nd.sel').dataset.b, h2: (document.querySelector('#panel h2') || {}).textContent }));
+    ok(pcl.sel === 'electrical' && /Электрика/.test(pcl.h2), 'a click on the planet opens the card: ' + JSON.stringify(pcl));
+    await sp2.screenshot({ path: path.join(out, 'e1095-planet-click.png') });
+    await sp2.evaluate(() => window.__atlas.look(null, 3.6)); await sp2.waitForTimeout(500);
+    await sp2.screenshot({ path: path.join(out, 'e1095-star.png') });
+    await sp2.evaluate(() => window.__atlas.look('catalog', 3.2)); await sp2.waitForTimeout(500);
+    await sp2.screenshot({ path: path.join(out, 'e1095-planet-ring.png') });
+    await sp2.evaluate(() => window.__atlas.look('electrical', 4)); await sp2.waitForTimeout(500);
+    await sp2.screenshot({ path: path.join(out, 'e1095-planet-spot.png') });
+    await sp2.evaluate(() => { window.__atlas.fit(false); window.__atlas.selectBlock('hvac'); }); await sp2.waitForTimeout(800);
+    await sp2.evaluate(() => window.__atlas.look('hvac', 2.4)); await sp2.waitForTimeout(600);
+    const moons = await sp2.evaluate(() => ({ fl: document.querySelectorAll('.fl').length, grad: document.querySelectorAll('.fl circle[fill^="url(#mg"]').length, orb: document.querySelectorAll('.orb').length }));
+    ok(moons.fl > 5 && moons.grad === moons.fl && moons.orb >= 1, 'files of the block are moons on orbits: ' + JSON.stringify(moons));
+    await sp2.screenshot({ path: path.join(out, 'e1095-moons.png') });
+    await sp2.close();
     await sp.close();
     await page.goto('file://' + file + '?fx=on');
     await page.waitForSelector('.nd');
@@ -70,6 +112,9 @@
     await page.click('#stage button[data-fx="off"]');
     const off = await page.evaluate(() => ({ d: [...document.querySelectorAll('canvas.fxc')].map(c => getComputedStyle(c).display), ls: localStorage.getItem('atlas.fx'), run: window.__atlas.fxInfo().running }));
     ok(off.d.every(x => x === 'none') && off.ls === 'off' && !off.run, 'effects off: ' + JSON.stringify(off));
+    await page.waitForTimeout(300);
+    const offB = await page.evaluate(BODY);
+    ok(offB.star[3] > 250 && offB.res.length >= 3 && offB.res.every(q => q.a > 250 && q.lit > q.dark * 1.3), 'with the effects off the star and planets stay (static): ' + JSON.stringify(offB.star));
     await page.click('#stage button[data-fx="few"]');
     await page.waitForTimeout(600);
     const few = await page.evaluate(() => window.__atlas.fxInfo());

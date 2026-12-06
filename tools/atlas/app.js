@@ -163,6 +163,9 @@
   const RAD = { '0': 160, '1': 225, '2': 320, '3a': 405, '3b': 500, '4': 585, '5': 650 };
   const GANG = { 'Основа': 195, 'Данные': 170, 'Команды': 225, 'Виды': 270, 'Результат': 315, 'Конструкции': 355, 'Инженерия': 55, 'Интерьер': 125, 'Листы': 95, 'Оболочка': 150, 'Демо': 90 };
   const maxLoc = Math.max(...D.blocks.map(b => b.loc));
+  const byLoc = D.blocks.slice().sort((p, q) => q.loc - p.loc || (p.name < q.name ? -1 : 1));
+  /** Три самых крупных блока получают кольца; восемь самых крупных — вихревое пятно. */
+  const RINGED = new Set(byLoc.slice(0, 3).map(b => b.name)), HASSPOT = new Set(byLoc.slice(0, 8).map(b => b.name));
   const nodes = new Map();
   (function layout() {
     // кольцо за кольцом (от самого населённого): блоки равномерно по кругу в порядке смысловых групп; поворот кольца подбирается
@@ -171,7 +174,7 @@
     const placed = [];
     order.forEach(L => {
       const bs = L.blocks.map(n => BL.get(n)), R = RAD[L.id];
-      bs.forEach(b => { b.rad = 15 + 23 * Math.sqrt(b.loc / maxLoc); });
+      bs.forEach(b => { b.rad = 18 + 26 * Math.sqrt(b.loc / maxLoc); b.er = RINGED.has(b.name) ? b.rad * 1.75 : b.rad; });
       const items = bs.map(b => ({ b, a: (GANG[b.group] || 0) * Math.PI / 180 })).sort((p, q) => p.a - q.a || (p.b.name < q.b.name ? -1 : 1));
       const n = items.length; let best = 0, bestCost = Infinity;
       for (let o = 0; o < 360; o += 1) {
@@ -179,7 +182,7 @@
         items.forEach((it, i) => {
           const a = r0 + 2 * Math.PI * i / n, x = Math.cos(a) * R, y = Math.sin(a) * R;
           const d = Math.abs(((a - it.a) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); cost += d * d * 12;
-          placed.forEach(q => { const dd = Math.hypot(q.x - x, q.y - y), need = q.b.rad + it.b.rad + 125; if (dd < need) cost += (need - dd) * (need - dd); });
+          placed.forEach(q => { const dd = Math.hypot(q.x - x, q.y - y), need = q.b.er + it.b.er + 125; if (dd < need) cost += (need - dd) * (need - dd); });
         });
         if (cost < bestCost) { bestCost = cost; best = r0; }
       }
@@ -190,31 +193,18 @@
   let sel = null, hover = null, panelTab = 'card', card = null, pathMode = false, pathPick = [], pathRes = null, zoneMode = false;
   const gEdges = [], gNodes = new Map(), labels = new Map(), ringLabels = [];
   let gLabels = null, gRingLabels = null, focusSet = null;
-  const BAND = 22;
-  let svg, vp, stage, panelEl, gFiles = null, filesOf = null, tipEl, hudPath;
+  let svg, svgL, vp, stage, panelEl, gFiles = null, filesOf = null, tipEl, hudPath;
 
-  function hexPts(r) { const p = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; p.push((Math.cos(a) * r).toFixed(1) + ',' + (Math.sin(a) * r).toFixed(1)); } return p.join(' '); }
   function wrap(t, w) {
     const words = t.split(/\s+/), lines = []; let cur = '';
     words.forEach(x => { if (cur && (cur + ' ' + x).length > w) { lines.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x; });
     if (cur) lines.push(cur);
     return lines.length > 3 ? [lines[0], lines[1], lines.slice(2).join(' ')] : lines;
   }
-  /** Ядро: семь шестиугольников с дорожками, как на образце. */
+  /** Ядро: прозрачная область нажатия над звездой (сама звезда рисуется на холсте тел). */
   function coreShape() {
-    const g = h('s:g', { class: 'corehex' }), S = 30, dx = S * Math.sqrt(3);
-    const cs = [[0, 0]]; for (let i = 0; i < 6; i++) cs.push([Math.cos(Math.PI / 3 * i) * dx, Math.sin(Math.PI / 3 * i) * dx]);
-    const shade = ['#f7931e', '#f59a2b', '#f58f1a', '#f89b2e', '#f3891a', '#f7961f', '#f49424'];
-    cs.forEach((c, i) => { const p = h('s:polygon', { class: 'ch', points: hexPts(S - 1.5), transform: `translate(${c[0].toFixed(1)} ${c[1].toFixed(1)})`, fill: shade[i], stroke: 'var(--bg)', 'stroke-width': 2 }); g.append(p); });
-    const tr = [
-      'M-62-28L-48-28L-40-18L-22-18', 'M-30 30L-30 12L-12 4L8 4', 'M10-60L10-44L28-36L44-36L50-28', 'M-12 52L-12 40L6 32L26 32L34 40',
-      'M30 8L44 8L52 18L52 34', 'M-54 6L-42 6L-34-4', 'M-6-30L-6-46L-24-52', 'M20-18L36-12L36 0', 'M56-10L70-10L76 2',
-    ];
-    const dots = [[-22, -18], [8, 4], [28, -36], [34, 40], [52, 34], [-34, -4], [-24, -52], [36, 0], [76, 2], [-62, -28], [-12, 52], [10, -60]];
-    tr.forEach(d => g.append(h('s:path', { class: 'trace', d })));
-    dots.forEach(p => g.append(h('s:circle', { class: 'tdot', cx: p[0], cy: p[1], r: 3 })));
-    g.append(h('s:text', { class: 'core-label', y: 5, style: 'font-size:15px', text: 'ЯДРО' }));
-    g.append(h('s:text', { class: 'core-label', y: 21, style: 'font-size:12px', text: 'CAD' }));
+    const g = h('s:g', { class: 'corehex' });
+    g.append(h('s:circle', { r: STAR_R + 8, fill: 'transparent' }));
     return g;
   }
   BUILD.brain = function (root) {
@@ -223,14 +213,13 @@
     vp = h('s:g', { id: 'vp' });
     gLabels = h('s:g', { id: 'labels' });
     gRingLabels = h('s:g', { id: 'ringlabels' });
-    svg.append(vp, gRingLabels, gLabels);
+    svg.append(vp);
+    svgL = h('s:svg', { id: 'svgl' }); svgL.append(gRingLabels, gLabels);
     fxInit();
     const gRings = h('s:g'), gSpoke = h('s:g'), gE = h('s:g'), gN = h('s:g'), gF = h('s:g');
     vp.append(gRings, gSpoke, gE, gF, gN);
     gFiles = gF;
-    const annulus = R => { const a = R + BAND, b = R - BAND; return `M${a} 0A${a} ${a} 0 1 0 ${-a} 0A${a} ${a} 0 1 0 ${a} 0ZM${b} 0A${b} ${b} 0 1 0 ${-b} 0A${b} ${b} 0 1 0 ${b} 0Z`; };
     D.layers.forEach(L => {
-      gRings.append(h('s:path', { class: 'band', d: annulus(RAD[L.id]), fill: LAYCOL[L.id], 'fill-rule': 'evenodd' }));
       gRings.append(h('s:circle', { class: 'ring', r: RAD[L.id], stroke: LAYCOL[L.id] }));
       // подпись слоя — в самом свободном месте кольца
       let bestA = 0, bestD = -1;
@@ -258,14 +247,15 @@
       gEdges.push({ e, el: p, cx, cy, g: [A.x, A.y, cx, cy, B.x, B.y], st: '', bad: isBadEdge(e), core: coreLayer(e.a) || coreLayer(e.b) });
       gE.append(p);
     });
+    coreLb = h('s:g', { class: 'corelb' }); coreLb.append(h('s:text', { text: 'Ядро CAD' })); gLabels.append(coreLb);
     gN.append(coreShape());
     gN.firstChild.addEventListener('click', () => { if (dragMoved) return; selectCore(); });
     nodes.forEach(n => {
       const b = n.b, g = h('s:g', { class: 'nd', 'data-b': b.name, transform: `translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})` });
-      g.append(h('s:polygon', { class: 'hex', points: hexPts(b.rad), fill: LAYCOL[b.layer] }));
+      g.append(h('s:circle', { class: 'hex', r: b.rad, fill: 'transparent' }));
       makeLabel(b);
       if (b.nviol) {
-        const v = h('s:g', { transform: `translate(${(b.rad * 0.85).toFixed(1)} ${(-b.rad * 0.85).toFixed(1)})` });
+        const v = h('s:g', { transform: `translate(${(b.rad * 0.95 + 5).toFixed(1)} ${(-b.rad * 0.95 - 5).toFixed(1)})` });
         v.append(h('s:circle', { class: 'vb', r: 9 }), h('s:text', { class: 'vt', y: 4, 'text-anchor': 'middle', text: String(b.nviol) }));
         g.append(v);
       }
@@ -292,7 +282,7 @@
     D.layers.forEach(L => leg.append(h('div', { class: 'lg' }, h('span', { class: 'sw', style: `background:${LAYCOL[L.id]}` }), h('span', { title: L.role }, h('b', {}, LAYNAME[L.id]), ' — ', clip(L.role.split(/[,;]/)[0].replace(/ — основа для дисциплин/, ''), 30)))));
     leg.append(h('div', { class: 'mut', style: 'margin-top:4px' }, 'ф — файлов, фн — функций, т — тестов; красный значок — ключей нарушений границ; пунктир — нарушенная связь.'));
     const zb = h('div', { id: 'zoomb' }, h('button', { text: '+', title: 'Приблизить', onclick: () => zoomBy(1.35) }), h('button', { text: '−', title: 'Отдалить', onclick: () => zoomBy(1 / 1.35) }));
-    stage.append(fxBack, svg, fxTop, hud, fxBox(), hudPath, leg, zb, tipEl);
+    stage.append(fxBack, svg, fxPl, svgL, fxTop, hud, fxBox(), hudPath, leg, zb, tipEl);
     panelEl = h('aside', { id: 'panel' });
     root.append(stage, panelEl);
     // жесты
@@ -341,10 +331,10 @@
     if (!stage) return; const r = stage.getBoundingClientRect(); if (!r.width) return;
     const kf = fitK(r), cx = r.width / 2, cy = r.height / 2, names = [...labels.keys()];
     const circ = [{ x: cx, y: cy, r: 92 * kf }];
-    nodes.forEach(n => circ.push({ name: n.b.name, x: cx + n.x * kf, y: cy + n.y * kf, r: n.b.rad * kf + 3 }));
+    nodes.forEach(n => circ.push({ name: n.b.name, x: cx + n.x * kf, y: cy + n.y * kf, r: n.b.er * kf + 3 }));
     const rects = ringLabels.map(l => ({ x0: cx + l.x * kf - l.w / 2, x1: cx + l.x * kf + l.w / 2, y0: cy + l.y * kf - l.h / 2, y1: cy + l.y * kf + l.h / 2 }));
     if (r.width > 700) { rects.push({ x0: 0, x1: 470, y0: 0, y1: 92 }); rects.push({ x0: 0, x1: 250, y0: r.height - 175, y1: r.height }); rects.push({ x0: r.width - 330, x1: r.width, y0: r.height - 50, y1: r.height }); }
-    const rectOf = (n, l, a) => { const dx = Math.cos(a), dy = Math.sin(a), d = n.b.rad * kf + 5 + Math.abs(dx) * l.w / 2 + Math.abs(dy) * l.h / 2, x = cx + n.x * kf + dx * d, y = cy + n.y * kf + dy * d; return { x0: x - l.w / 2, x1: x + l.w / 2, y0: y - l.h / 2, y1: y + l.h / 2 }; };
+    const rectOf = (n, l, a) => { const dx = Math.cos(a), dy = Math.sin(a), d = n.b.er * kf + 5 + Math.abs(dx) * l.w / 2 + Math.abs(dy) * l.h / 2, x = cx + n.x * kf + dx * d, y = cy + n.y * kf + dy * d; return { x0: x - l.w / 2, x1: x + l.w / 2, y0: y - l.h / 2, y1: y + l.h / 2 }; };
     const cost = (name, a, mine) => {
       const n = nodes.get(name), l = labels.get(name), R = rectOf(n, l, a); let c = 0;
       circ.forEach(o => { if (o.name === name) return; const qx = Math.max(R.x0, Math.min(o.x, R.x1)), qy = Math.max(R.y0, Math.min(o.y, R.y1)), pen = o.r - Math.hypot(o.x - qx, o.y - qy); if (pen > 0) c += pen * pen * 3 + 200; });
@@ -366,24 +356,25 @@
     if (!stage || !labels.size) return;
     const k = view.k, narrow = stage.clientWidth <= 500;
     labels.forEach((l, name) => {
-      const n = nodes.get(name), sx = n.x * k + view.x, sy = n.y * k + view.y, d = n.b.rad * k + 5 + Math.abs(l.dx) * l.w / 2 + Math.abs(l.dy) * l.h / 2;
+      const n = nodes.get(name), sx = n.x * k + view.x, sy = n.y * k + view.y, d = n.b.er * k + 5 + Math.abs(l.dx) * l.w / 2 + Math.abs(l.dy) * l.h / 2;
       l.g.setAttribute('transform', `translate(${(sx + l.dx * d).toFixed(1)} ${(sy + l.dy * d).toFixed(1)})`);
       const inF = !!(focusSet && focusSet.has(name));
       const vis = k >= 0.2 && (!narrow || inF || k >= 1.15);
       l.g.style.display = vis ? '' : 'none';
       l.sub.style.display = narrow && !inF ? 'none' : '';
     });
+    if (coreLb) { const Rs = STAR_R * k, inn = Rs >= 40; coreLb.setAttribute('transform', `translate(${view.x.toFixed(1)} ${(view.y + (inn ? 0 : Rs + 14)).toFixed(1)})`); coreLb.classList.toggle('in', inn); coreLb.style.display = k >= 0.2 ? '' : 'none'; }
     ringLabels.forEach(l => { l.el.setAttribute('transform', `translate(${(l.x * view.k + view.x).toFixed(1)} ${(l.y * view.k + view.y).toFixed(1)})`); l.el.style.display = view.k >= 0.2 ? '' : 'none'; });
   }
 
   // ---------- эффекты: космос, пыль, блики и частицы по связям ----------
   const LAYRGB = { '0': '207,212,218', '1': '233,169,79', '2': '91,159,207', '3a': '79,179,165', '3b': '154,151,220', '4': '217,143,125', '5': '189,182,142' };
-  let fxMode = 'on', fxBack = null, fxTop = null, cB = null, cT = null, fxW = 0, fxH = 0, fxRaf = 0, fxStars = null, fxNeb = null, fxView0 = null, fxSparks = [], fxNextSpark = 0, fxStillQ = 0, fxCount = 0, fxMs = 0, fxFrames = 0, fxBtns = [];
+  let fxMode = 'on', fxBack = null, fxTop = null, cB = null, cT = null, fxW = 0, fxH = 0, fxRaf = 0, fxStars = null, fxNeb = null, fxView0 = null, fxSparks = [], fxNextSpark = 0, fxStillQ = 0, fxCount = 0, fxMs = 0, fxFrames = 0, fxBtns = [], fxPl = null, cP = null, fxDpr = 1, bodiesDirty = true, coreLb = null;
   const isDark = () => document.documentElement.getAttribute('data-theme') !== 'light';
   function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function fxInit() {
     fxBack = h('canvas', { class: 'fxc', id: 'fxb' }); fxTop = h('canvas', { class: 'fxc', id: 'fxt' });
-    cB = fxBack.getContext('2d'); cT = fxTop.getContext('2d');
+    fxPl = h('canvas', { class: 'bodyc', id: 'fxp' }); cB = fxBack.getContext('2d'); cT = fxTop.getContext('2d'); cP = fxPl.getContext('2d');
     let q = null; try { q = new URLSearchParams(location.search).get('fx'); } catch (e) { /* без параметров */ }
     const saved = lsGet('atlas.fx'), reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     fxMode = ['on', 'few', 'off', 'still'].includes(q) ? q : ['on', 'few', 'off'].includes(saved) ? saved : reduced ? 'off' : 'on';
@@ -398,8 +389,8 @@
   function fxResize() {
     if (!stage) return; const W = stage.clientWidth, H = stage.clientHeight; if (!W) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    [fxBack, fxTop].forEach(c => { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
-    cB.setTransform(dpr, 0, 0, dpr, 0, 0); cT.setTransform(dpr, 0, 0, dpr, 0, 0);
+    [fxBack, fxTop, fxPl].forEach(c => { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
+    cB.setTransform(dpr, 0, 0, dpr, 0, 0); cT.setTransform(dpr, 0, 0, dpr, 0, 0); cP.setTransform(dpr, 0, 0, dpr, 0, 0); fxDpr = dpr; bodiesDirty = true;
     fxW = W; fxH = H;
     if (!fxStars) {
       const r = rng(20261206); fxStars = [];
@@ -415,11 +406,282 @@
     [[0.18, 0.3, 0.55, '2', 0.17], [0.82, 0.62, 0.6, '3b', 0.15], [0.45, 0.98, 0.45, '4', 0.11]].forEach(([px, py, rr, ly, a]) => { const g = x.createRadialGradient(px * fxW, py * fxH, 0, px * fxW, py * fxH, rr * m); g.addColorStop(0, `rgba(${LAYRGB[ly]},${a})`); g.addColorStop(0.55, `rgba(${LAYRGB[ly]},${a * 0.35})`); g.addColorStop(1, `rgba(${LAYRGB[ly]},0)`); x.fillStyle = g; x.fillRect(0, 0, fxW, fxH); });
     fxNeb = c; fxTouch();
   }
+  // ---------- тела: звезда (ядро) и газовые планеты (блоки), всё считается кодом ----------
+  /** Радиус звезды в единицах графа. */
+  const STAR_R = 70;
+  const LAYRGB_L = { '0': [141, 150, 160], '1': [217, 138, 34], '2': [63, 134, 184], '3a': [47, 154, 140], '3b': [123, 119, 196], '4': [196, 112, 92], '5': [155, 148, 104] };
+  const LAYRGB_D = { '0': [207, 212, 218], '1': [233, 169, 79], '2': [91, 159, 207], '3a': [79, 179, 165], '3b': [154, 151, 220], '4': [217, 143, 125], '5': [189, 182, 142] };
+  const CREAM = [244, 232, 208];
+  const hashStr = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; };
+  const cl01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
+  const smooth = (a, b, x) => { const t = cl01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  /** Шум значений на решётке 64x64, периодичный по x с периодом px (чтобы текстура сходилась по долготе). */
+  function mkNoise(seed) {
+    const r = rng(seed), T = new Float32Array(4096); for (let i = 0; i < 4096; i++) T[i] = r();
+    return (x, y, px) => {
+      const ix = Math.floor(x), iy = Math.floor(y); let fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+      const x0 = ((ix % px) + px) % px, x1 = (x0 + 1) % px, y0 = iy & 63, y1 = (iy + 1) & 63;
+      const a = T[y0 * 64 + x0], b = T[y0 * 64 + x1], c = T[y1 * 64 + x0], d = T[y1 * 64 + x1];
+      return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+    };
+  }
+  /** Дробный шум: сумма октав шума N (частоты по x и y удваиваются, амплитуды вдвое меньше). */
+  function fbm(N, u, v, fx, fy, oct) { let s = 0, a = 0.5, t = 0; for (let o = 0; o < oct; o++) { s += a * N(u * fx, v * fy, fx); t += a; a *= 0.5; fx *= 2; fy *= 2; } return s / t; }
+  const PW = 256, PH = 128;
+  let BD = null;
+  const BTEX = {};
+  /** Текстура газового гиганта 256x128 (равнопромежуточная): байт 0..199 — полосы облаков, 200..255 — вихревое пятно. Полосы из синусов с искажением шумом, турбулентность растянута вдоль широты. */
+  function planetTexture(name, spot) {
+    const seed = hashStr(name), N = mkNoise(seed), r = rng(seed ^ 0xA5A5A5), tex = new Uint8Array(PW * PH);
+    const nb = 5 + Math.floor(r() * 5), ph1 = r() * 6.28, ph2 = r() * 6.28, warp = 0.05 + 0.05 * r(), turb = 0.2 + 0.12 * r(), k2 = 2.1 + r() * 0.8;
+    const sp = spot ? { u: r(), v: (r() < 0.5 ? -1 : 1) * (0.28 + 0.2 * r()), ru: 0.05 + 0.025 * r(), rv: 0.075 + 0.03 * r() } : null;
+    for (let y = 0; y < PH; y++) {
+      const v = (y + 0.5) / PH * 2 - 1, vq = v * 0.5 + 0.5, pol = 0.18 * Math.pow(Math.abs(v), 3);
+      for (let x = 0; x < PW; x++) {
+        const u = x / PW;
+        const wv = v + warp * (fbm(N, u, vq, 3, 6, 3) - 0.5) * 2;
+        const s = Math.sin(wv * Math.PI * nb + ph1) + 0.55 * Math.sin(wv * Math.PI * nb * k2 + ph2);
+        let t = 0.5 + 0.36 * Math.tanh(1.5 * s);
+        t += turb * (fbm(N, u, vq, 5, 18, 3) - 0.5) + 0.05 * (N(u * 24, vq * 90, 24) - 0.5) - pol;
+        let val = -1;
+        if (sp) {
+          let dx = u - sp.u; dx -= Math.round(dx); dx /= sp.ru; const dy = (v - sp.v) / sp.rv, d2 = dx * dx + dy * dy;
+          if (d2 < 2.4) {
+            const d = Math.sqrt(d2), sw = Math.sin(Math.atan2(dy, dx) * 2 + d * 7) * 0.5 + 0.5;
+            if (d2 < 1) val = 200 + 55 * cl01((1 - d2) * 1.5 * (0.75 + 0.25 * sw)); else t = t * 0.86 + (sw - 0.5) * 0.12 * (2.4 - d2) / 1.4 + 0.04;
+          }
+        }
+        tex[y * PW + x] = val >= 0 ? val : Math.round(cl01(t) * 199);
+      }
+    }
+    return tex;
+  }
+  /** Палитра планеты из цвета слоя: тёмный — основной — светлый — кремовый; 200..255 — цвет пятна. */
+  function planetPal(c, dark) {
+    const R = new Uint8Array(256), G = new Uint8Array(256), B = new Uint8Array(256), shadow = [34, 24, 22];
+    const st = dark ? [[0, mixc(c, shadow, 0.6)], [0.28, mixc(c, shadow, 0.28)], [0.55, c], [0.82, mixc(c, CREAM, 0.5)], [1, mixc(c, CREAM, 0.8)]]
+      : [[0, mixc(c, shadow, 0.5)], [0.28, mixc(c, shadow, 0.2)], [0.55, c], [0.82, mixc(c, CREAM, 0.4)], [1, mixc(c, CREAM, 0.65)]];
+    const put = (i, col) => { R[i] = col[0]; G[i] = col[1]; B[i] = col[2]; };
+    for (let i = 0; i < 200; i++) { const t = i / 199; let j = 1; while (j < st.length - 1 && t > st[j][0]) j++; const a = st[j - 1], b = st[j]; put(i, mixc(a[1], b[1], cl01((t - a[0]) / (b[0] - a[0])))); }
+    const warm = c[0] > c[2] + 40, core = warm ? mixc(c, CREAM, 0.85) : mixc(c, [184, 70, 44], 0.72), edge = mixc(c, CREAM, 0.5);
+    for (let i = 200; i < 256; i++) put(i, mixc(edge, core, (i - 200) / 55));
+    return { R, G, B };
+  }
+  /** Спрайт планеты: для каждого пикселя диска заранее считаются строка и долгота текстуры, освещённость (звезда в центре графа) и ободок атмосферы; кадр вращения — только выборка и умножение. */
+  function planetBuild(n, dark, spot) {
+    const b = n.b, name = b.name, seed = hashStr(name), r = rng(seed ^ 0x51ED27);
+    const R = Math.max(44, Math.min(96, Math.round(b.rad * 2.4))), S = Math.ceil(R * 2 * 1.14), c0 = S / 2;
+    const tilt = (r() - 0.5) * 0.5, cT = Math.cos(tilt), sT = Math.sin(tilt);
+    const dl = Math.hypot(n.x, n.y) || 1, lz = 0.4, lk = Math.sqrt(1 - lz * lz), lx = -n.x / dl * lk, ly = -n.y / dl * lk;
+    const amb = dark ? 0.07 : 0.5, rimc = dark ? mixc(LAYRGB_D[b.layer], [190, 215, 255], 0.55) : [70, 92, 120];
+    let cnt = 0; const lim = 1 + 0.7 / R, rows = [];
+    for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) { const nx = (px + 0.5 - c0) / R, ny = (py + 0.5 - c0) / R; if (nx * nx + ny * ny <= lim * lim) cnt++; }
+    const pix = new Int32Array(cnt), rowI = new Uint8Array(cnt), rowN = new Uint8Array(cnt), vF = new Uint8Array(cnt), uF = new Int32Array(cnt), sh = new Uint16Array(cnt), rim = new Uint16Array(cnt), al = new Uint8Array(cnt);
+    const cv = document.createElement('canvas'); cv.width = cv.height = S; const cx = cv.getContext('2d'), img = cx.createImageData(S, S), u32 = new Uint32Array(img.data.buffer);
+    const rimP = ((rimc[2] | 0) << 16) | ((rimc[1] | 0) << 8) | (rimc[0] | 0);
+    let i = 0;
+    for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
+      const nx = (px + 0.5 - c0) / R, ny = (py + 0.5 - c0) / R, r2 = nx * nx + ny * ny, rr = Math.sqrt(r2), ndx = (nx * lx + ny * ly) / (rr || 1);
+      if (r2 <= lim * lim) {
+        const q2 = Math.min(r2, 1), z = Math.sqrt(1 - q2), ox = nx * cT + ny * sT, oy = -nx * sT + ny * cT;
+        const ndl = nx * lx + ny * ly + z * lz, lit = smooth(-0.3, 0.8, ndl), s = (amb + (1 - amb) * lit) * (0.68 + 0.32 * z);
+        const lat = Math.asin(Math.max(-1, Math.min(1, oy))), lon = Math.atan2(ox, z);
+        pix[i] = py * S + px; { const fl = Math.max(0, Math.min(PH - 1.001, (lat / Math.PI + 0.5) * PH - 0.5)), r0 = Math.floor(fl); rowI[i] = r0; rowN[i] = r0 + 1; vF[i] = Math.round((fl - r0) * 255); } uF[i] = Math.round(lon / (2 * Math.PI) * PW * 256);
+        sh[i] = Math.round(Math.min(1, s) * 256);
+        const rf = Math.pow(1 - z, 2.6), ra = dark ? rf * (0.1 + 0.7 * lit) + Math.pow(1 - z, 5) * 0.22 + smooth(0.93, 1.02, rr) * (0.15 + 0.3 * lit) : rf * 0.38;
+        rim[i] = Math.round(cl01(ra) * 256); al[i] = Math.round(cl01((1 + 0.5 / R - rr) * R) * 255); i++;
+      } else if (dark && rr < 1.14) {
+        const t = (rr - 1) / 0.14, a = (1 - t) * (1 - t) * (0.1 + 0.8 * smooth(-0.35, 0.8, ndx)) * 0.38;
+        u32[py * S + px] = (Math.round(cl01(a) * 255) << 24) | rimP;
+      }
+    }
+    // ось вращения: наклон и дифференциальное вращение (полосы идут с разной скоростью)
+    const p = { n, b, name, R, S, cv, cx, img, u32, nd: cnt, pix, rowI, rowN, vF, uF, sh, rim, al, pal: planetPal(dark ? LAYRGB_D[b.layer] : LAYRGB_L[b.layer], dark), rimc, tex: BTEX['p:' + name] || (BTEX['p:' + name] = planetTexture(name, spot)),
+      w: 1 / (150 + (seed % 260)), ph0: r(), dr: 0.11, drph: r() * 6.28, drn: 3 + Math.floor(r() * 3), t: -1, al1: 1, lx, ly, ring: null };
+    return p;
+  }
+  /** Один кадр вращения планеты: фаза в долях оборота. */
+  function planetRender(p, phase) {
+    const { tex, nd, pix, rowI, rowN, vF, uF, sh, rim, al, u32, pal } = p, pr = pal.R, pg = pal.G, pb = pal.B, rr = p.rimc[0] | 0, rg = p.rimc[1] | 0, rb = p.rimc[2] | 0, rs = new Int32Array(PH);
+    for (let y = 0; y < PH; y++) rs[y] = Math.round(phase * (1 + p.dr * Math.sin(y / PH * Math.PI * p.drn + p.drph)) * PW * 256);
+    for (let i = 0; i < nd; i++) {
+      const ri = rowI[i], rn = rowN[i], pos = uF[i] + rs[ri], x0 = (pos >> 8) & 255, f = pos & 255, bse = ri << 8, a = tex[bse | x0], d = tex[bse | ((x0 + 1) & 255)] - a, ta = d < 90 && d > -90 ? a + ((d * f) >> 8) : a;
+      const pn = uF[i] + rs[rn], y0 = (pn >> 8) & 255, g = pn & 255, bn = rn << 8, a2 = tex[bn | y0], d2 = tex[bn | ((y0 + 1) & 255)] - a2, tb = d2 < 90 && d2 > -90 ? a2 + ((d2 * g) >> 8) : a2, dv = tb - ta, t = dv < 90 && dv > -90 ? ta + ((dv * vF[i]) >> 8) : ta, s = sh[i], ra = rim[i];
+      let R = (pr[t] * s) >> 8, G = (pg[t] * s) >> 8, B = (pb[t] * s) >> 8;
+      if (ra) { const q = 256 - ra; R = (R * q + rr * ra) >> 8; G = (G * q + rg * ra) >> 8; B = (B * q + rb * ra) >> 8; }
+      u32[pix[i]] = (al[i] << 24) | (B << 16) | (G << 8) | R;
+    }
+    p.cx.putImageData(p.img, 0, 0); p.ph = phase;
+  }
+  /** Кольца (у трёх самых крупных): полосы тонких эллипсов с щелью Кассини, задняя и передняя половины отдельно; на кольце лежит тень планеты. */
+  function ringBuild(p, dark) {
+    const R = p.R, Z = Math.ceil(R * 2 * 2.3), cx0 = Z / 2, ff = 0.3, seed = hashStr(p.name), r = rng(seed ^ 0x77), beta = (r() - 0.5) * 0.9, col = mixc(dark ? LAYRGB_D[p.b.layer] : LAYRGB_L[p.b.layer], CREAM, 0.55);
+    const bands = []; for (let i = 0; i < 80; i++) { const t = i / 79, rad = 1.3 + 0.85 * t; let a = 0.2 + 0.55 * (N1(i * 0.7 + seed % 17)); if (rad > 1.74 && rad < 1.83) a = 0.04; if (rad < 1.44) a *= 0.45; if (rad > 2.08) a *= 0.6; bands.push([rad, a]); }
+    function N1(x) { const i = Math.floor(x), f = x - i, h = k => { const s = Math.sin(k * 127.1 + seed) * 43758.5453; return s - Math.floor(s); }; const t = f * f * (3 - 2 * f); return h(i) * (1 - t) + h(i + 1) * t; }
+    const ang = Math.atan2(-p.ly, -p.lx);   // направление тени: от звезды
+    const mk = back => {
+      const cv = document.createElement('canvas'); cv.width = cv.height = Z; const c = cv.getContext('2d');
+      c.translate(cx0, cx0); c.rotate(beta); c.save(); c.beginPath(); c.rect(-Z, back ? -Z : 0, 2 * Z, Z); c.clip();
+      bands.forEach(([rad, a]) => { c.strokeStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${(a * (dark ? 1 : 0.8)).toFixed(3)})`; c.lineWidth = R * 0.85 / 80 * 1.5 + 0.4; c.beginPath(); c.ellipse(0, 0, rad * R, rad * R * ff, 0, 0, 6.2832); c.stroke(); });
+      c.restore();
+      // тень планеты на кольце: мягкий вытянутый овал в сторону от звезды (одинаков в обеих половинах — шва нет)
+      c.save(); c.rotate(-beta); c.rotate(ang); c.globalCompositeOperation = 'source-atop'; c.translate(1.55 * R, 0); c.scale(1.45, 1);
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, R * 0.98), sc = dark ? '4,5,10' : '40,50,70', sa = dark ? 0.8 : 0.5;
+      g.addColorStop(0, `rgba(${sc},${sa})`); g.addColorStop(0.7, `rgba(${sc},${sa * 0.9})`); g.addColorStop(1, `rgba(${sc},0)`); c.fillStyle = g; c.fillRect(-R, -R, R * 2, R * 2); c.restore();
+      return cv;
+    };
+    p.ring = { Z, back: mk(true), front: mk(false) };
+  }
+  // ----- звезда -----
+  const SW = 512, SH = 256, SR = 84;
+  /** Текстура грануляции звезды 512x256: ячейки Вороного (яркие центры, тёмные межъячеечные дорожки), сходится по долготе. */
+  function worleyTex(seed, gx, gy) {
+    const r = rng(seed), px = new Float32Array(gx * gy * 3), out = new Uint8Array(SW * SH);
+    for (let i = 0; i < gx * gy; i++) { px[i * 3] = r(); px[i * 3 + 1] = r(); px[i * 3 + 2] = r(); }
+    for (let y = 0; y < SH; y++) {
+      const fy = y / SH * gy, cy = Math.floor(fy);
+      for (let x = 0; x < SW; x++) {
+        const fx = x / SW * gx, cx = Math.floor(fx); let f1 = 9, f2 = 9, id = 0;
+        for (let j = -1; j <= 1; j++) {
+          const yy = cy + j; if (yy < 0 || yy >= gy) continue;
+          for (let i = -1; i <= 1; i++) { const xx = ((cx + i) % gx + gx) % gx, k = (yy * gx + xx) * 3, ddx = cx + i + px[k] - fx, ddy = yy + px[k + 1] - fy, d = Math.hypot(ddx, ddy * 1.0); if (d < f1) { f2 = f1; f1 = d; id = px[k + 2]; } else if (d < f2) f2 = d; }
+        }
+        out[y * SW + x] = Math.round(168 + 68 * smooth(0, 0.65, f2 - f1) + 24 * (id - 0.5));
+      }
+    }
+    return out;
+  }
+  /** Текстура тёмных пятен звезды: группы пятен (тень и полутень с нитями) на равнопромежуточной развёртке. */
+  function spotTex(seed) {
+    const r = rng(seed), out = new Uint8Array(SW * SH), grp = [];
+    for (let g = 0; g < 3; g++) { const gu = r(), gv = (r() < 0.5 ? -1 : 1) * (0.12 + 0.25 * r()); for (let s = 0, m = 2 + Math.floor(r() * 2); s < m; s++) grp.push({ u: gu + (r() - 0.5) * 0.06, v: gv + (r() - 0.5) * 0.08, rho: 0.05 + r() * 0.045 }); }
+    for (let y = 0; y < SH; y++) {
+      const v = (y + 0.5) / SH * 2 - 1;
+      for (let x = 0; x < SW; x++) {
+        const u = x / SW; let m = 0;
+        for (let i = 0; i < grp.length; i++) { const q = grp[i]; let du = u - q.u; du -= Math.round(du); du *= 2 * Math.PI; const dv = (v - q.v) * Math.PI / 2, d = Math.hypot(du * Math.cos(v * Math.PI / 2), dv) / q.rho; if (d < 2.4) { const fil = 0.82 + 0.18 * Math.sin(Math.atan2(dv, du) * 13 + q.u * 40); m = Math.max(m, 255 * Math.max(smooth(0.62, 0.34, d), 0.5 * smooth(1.55, 0.7, d) * fil)); } }
+        out[y * SW + x] = m;
+      }
+    }
+    return out;
+  }
+  const STARLUT = [[0, [26, 4, 0]], [40, [104, 20, 0]], [80, [188, 68, 5]], [120, [240, 118, 12]], [160, [255, 162, 34]], [200, [255, 198, 78]], [235, [255, 226, 138]], [255, [255, 243, 198]]];
+  /** Спрайт звезды: карта пикселей диска (строка и долгота текстуры, потемнение к краю), палитра яркости и спрайт короны. */
+  function starBuild() {
+    const S = SR * 2, c0 = SR;
+    const cv = document.createElement('canvas'); cv.width = cv.height = S; const cx = cv.getContext('2d'), img = cx.createImageData(S, S), u32 = new Uint32Array(img.data.buffer);
+    let cnt = 0; const lim = 1 + 0.6 / SR;
+    for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) { const nx = (px + 0.5 - c0) / SR, ny = (py + 0.5 - c0) / SR; if (nx * nx + ny * ny <= lim * lim) cnt++; }
+    const pix = new Int32Array(cnt), rowI = new Uint8Array(cnt), uF = new Int32Array(cnt), limb = new Uint16Array(cnt), al = new Uint8Array(cnt), tilt = 0.2, cT = Math.cos(tilt), sT = Math.sin(tilt);
+    let i = 0;
+    for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
+      const nx = (px + 0.5 - c0) / SR, ny = (py + 0.5 - c0) / SR, r2 = nx * nx + ny * ny;
+      if (r2 > lim * lim) continue;
+      const q2 = Math.min(r2, 1), z = Math.sqrt(1 - q2), ox = nx * cT + ny * sT, oy = -nx * sT + ny * cT;
+      pix[i] = py * S + px; rowI[i] = Math.max(0, Math.min(SH - 1, Math.floor((Math.asin(Math.max(-1, Math.min(1, oy))) / Math.PI + 0.5) * SH))); uF[i] = Math.round(Math.atan2(ox, z) / (2 * Math.PI) * SW * 256);
+      limb[i] = Math.round(256 * (1 - 0.64 * Math.pow(1 - z, 1.1))); al[i] = Math.round(cl01((1 + 0.5 / SR - Math.sqrt(r2)) * SR) * 255); i++;
+    }
+    const lut = new Uint32Array(256); for (let v = 0; v < 256; v++) { let j = 1; while (j < STARLUT.length - 1 && v > STARLUT[j][0]) j++; const a = STARLUT[j - 1], b = STARLUT[j], c = mixc(a[1], b[1], cl01((v - a[0]) / (b[0] - a[0]))); lut[v] = (c[2] << 16) | (c[1] << 8) | c[0]; }
+    // корона: лучи по углу и плавный спад по радиусу; спрайт 320x320, звезда занимает радиус 47 пикселей
+    const CZ = 320, cc = CZ / 2, Rc = cc / 3.4, coro = document.createElement('canvas'); coro.width = coro.height = CZ; const kx = coro.getContext('2d'), kimg = kx.createImageData(CZ, CZ), k32 = new Uint32Array(kimg.data.buffer), N = mkNoise(4242);
+    for (let py = 0; py < CZ; py++) for (let px = 0; px < CZ; px++) {
+      const dx = px + 0.5 - cc, dy = py + 0.5 - cc, rr = Math.hypot(dx, dy) / Rc; if (rr < 0.96 || rr > 3.4) continue;
+      const th = Math.atan2(dy, dx) / (2 * Math.PI) + 0.5, n1 = N(th * 14, 0.3, 14), n2 = N(th * 37, 0.7, 37), ray = Math.pow(n1, 3) * 0.8 + Math.pow(n2, 4) * 0.55;
+      const e = rr - 1, a = (0.6 * Math.exp(-e * 2.6) + 0.2 * Math.exp(-e * 0.95) + 0.95 * ray * Math.exp(-e * 0.62)) * smooth(0.96, 1.05, rr) * smooth(3.4, 2.5, rr);
+      const t = cl01(e / 1.9), col = t < 0.5 ? mixc([255, 238, 176], [255, 168, 70], t * 2) : mixc([255, 168, 70], [226, 84, 28], (t - 0.5) * 2);
+      k32[py * CZ + px] = (Math.round(cl01(a) * 255) << 24) | (col[2] << 16) | (col[1] << 8) | col[0];
+    }
+    kx.putImageData(kimg, 0, 0);
+    return { S, cv, cx, img, u32, nd: cnt, pix, rowI, uF, limb, al, lut, A: worleyTex(11, 84, 42), B: worleyTex(23, 40, 20), Sp: spotTex(5), coro, CZ, Rc, t: -1 };
+  }
+  /** Кадр звезды: два слоя грануляции плывут в разные стороны (кипение), пятна вращаются вместе с диском, потемнение к краю и покраснение берутся из палитры. */
+  function starRender(s, tt) {
+    const { A, B, Sp, nd, pix, rowI, uF, limb, al, u32, lut } = s;
+    const sA = Math.round((0.011 * tt + 0.05) * SW * 256), sB = Math.round((-0.008 * tt + 0.4) * SW * 256), sS = Math.round(0.0072 * tt * SW * 256);
+    for (let i = 0; i < nd; i++) {
+      const b = rowI[i] << 9, u = uF[i];
+      const g = (A[b | (((u + sA) >> 8) & 511)] + B[b | (((u + sB) >> 8) & 511)]) >> 1, sp = Sp[b | (((u + sS) >> 8) & 511)];
+      let v = (g * (256 - ((sp * 205) >> 8))) >> 8; v = (v * limb[i]) >> 8; if (v > 255) v = 255;
+      u32[pix[i]] = (al[i] << 24) | lut[v];
+    }
+    s.cx.putImageData(s.img, 0, 0); s.t = tt;
+  }
+  /** Строит звезду и планеты (один раз; при смене темы пересобираются только освещение и палитры, текстуры остаются). */
+  function bodiesBuild(dark) {
+    const t0 = performance.now(), keep = BD;
+    const star = keep && keep.star ? keep.star : starBuild();
+    BD = { dark, star, planets: [], rr: 0, T0: null, frame: 0, proms: [], flares: [], nextProm: 2.5, nextFlare: 1.5, ms: 0 };
+    nodes.forEach(n => { const p = planetBuild(n, dark, HASSPOT.has(n.b.name)); if (RINGED.has(n.b.name)) ringBuild(p, dark); BD.planets.push(p); });
+    BD.ms = performance.now() - t0;
+  }
+  /** Рисует звезду: широкое свечение, корона с лучами (два слоя вращаются в разные стороны), диск, протуберанцы и вспышки на лимбе. */
+  function drawStar(c, tt, live, dark, k, vx, vy) {
+    const s = BD.star, Rs = STAR_R * k * (1 + (live ? 0.012 * Math.sin(tt * 1.1) : 0)), br = live ? 0.93 + 0.07 * Math.sin(tt * 1.3) : 1, rad0 = STAR_R * k;
+    if (vx + Rs * 4 < 0 || vy + Rs * 4 < 0 || vx - Rs * 4 > fxW || vy - Rs * 4 > fxH) return;
+    if (live ? (s.t < 0 || BD.frame % 4 === 0) : s.t !== 0) starRender(s, live ? tt : 0);
+    c.save(); c.translate(vx, vy);
+    if (dark) c.globalCompositeOperation = 'lighter';
+    const hg = c.createRadialGradient(0, 0, Rs * 0.9, 0, 0, Rs * 5.2);
+    hg.addColorStop(0, `rgba(255,150,40,${dark ? 0.34 * br : 0.22})`); hg.addColorStop(0.3, `rgba(255,120,30,${dark ? 0.12 * br : 0.08})`); hg.addColorStop(1, 'rgba(255,100,20,0)');
+    c.fillStyle = hg; c.fillRect(-Rs * 5.2, -Rs * 5.2, Rs * 10.4, Rs * 10.4);
+    const csz = Rs * 3.4 * 2, rot = live ? tt * 0.012 : 0.4;
+    c.globalAlpha = (dark ? 0.95 : 0.5) * br; c.save(); c.rotate(rot); c.drawImage(s.coro, -csz / 2, -csz / 2, csz, csz); c.restore();
+    c.globalAlpha = (dark ? 0.55 : 0.28) * br; c.save(); c.rotate(-rot * 0.7 + 2.1); c.scale(-1, 1); c.drawImage(s.coro, -csz / 2, -csz / 2, csz, csz); c.restore();
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    // протуберанцы и вспышки на лимбе
+    const arcs = live ? BD.proms : [{ t0: -2, life: 4, ang: -0.9, w: 0.2, h: 0.42 }], fls = live ? BD.flares : [];
+    if (live) {
+      if (tt >= BD.nextProm && BD.proms.length < 2) { BD.proms.push({ t0: tt, life: 7 + Math.random() * 4, ang: Math.random() * 6.28, w: 0.12 + Math.random() * 0.12, h: 0.3 + Math.random() * 0.3 }); BD.nextProm = tt + 6 + Math.random() * 9; }
+      if (tt >= BD.nextFlare) { BD.flares.push({ t0: tt, life: 1.6, ang: Math.random() * 6.28 }); BD.nextFlare = tt + 4 + Math.random() * 8; }
+      BD.proms = BD.proms.filter(p => tt - p.t0 < p.life); BD.flares = BD.flares.filter(p => tt - p.t0 < p.life);
+    }
+    c.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+    arcs.forEach(p => {
+      const u = live ? (tt - p.t0) / p.life : 0.5, g = Math.pow(Math.sin(Math.PI * cl01(u)), 0.7), hh = 1 + p.h * g * 1.35, a0 = p.ang - p.w, a1 = p.ang + p.w, am0 = p.ang - p.w * 0.55, am1 = p.ang + p.w * 0.55, q = Rs / 60;
+      const path = () => { c.beginPath(); c.moveTo(Math.cos(a0) * Rs * 0.97, Math.sin(a0) * Rs * 0.97); c.bezierCurveTo(Math.cos(am0) * Rs * hh, Math.sin(am0) * Rs * hh, Math.cos(am1) * Rs * hh, Math.sin(am1) * Rs * hh, Math.cos(a1) * Rs * 0.97, Math.sin(a1) * Rs * 0.97); };
+      [[10, 'rgba(255,70,20,', 0.1], [4.6, 'rgba(255,120,40,', 0.22], [1.6, 'rgba(255,196,120,', 0.55]].forEach(([w, col, al]) => { c.lineWidth = w * q; c.strokeStyle = col + (al * g * (dark ? 1 : 0.7)).toFixed(3) + ')'; c.lineCap = 'round'; path(); c.stroke(); });
+    });
+    fls.forEach(p => {
+      const u = (tt - p.t0) / p.life, a = Math.sin(Math.PI * u), x = Math.cos(p.ang) * Rs, y = Math.sin(p.ang) * Rs, r = Rs * (0.2 + 0.5 * u), g = c.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(255,248,215,${(0.9 * a).toFixed(3)})`); g.addColorStop(0.35, `rgba(255,190,90,${(0.4 * a).toFixed(3)})`); g.addColorStop(1, 'rgba(255,120,30,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+    });
+    c.globalCompositeOperation = 'source-over';
+    const d = rad0 * (1 + (live ? 0.012 * Math.sin(tt * 1.1) : 0)) * 2; c.drawImage(s.cv, -d / 2, -d / 2, d, d);
+    c.restore();
+  }
+  /** Планеты: обновление кадров вращения по очереди (бюджет пикселей на кадр), затем отрисовка с кольцами и затуханием вне фокуса. */
+  function drawBodies(T, live) {
+    bodiesDirty = false; const c = cP; if (!fxW || !c) return;
+    const dark = isDark(); if (!BD || BD.dark !== dark) bodiesBuild(dark);
+    if (live && BD.T0 == null) BD.T0 = T;
+    const tt = live ? T - BD.T0 : 0, k = view.k, vx = view.x, vy = view.y;
+    c.setTransform(fxDpr, 0, 0, fxDpr, 0, 0); c.clearRect(0, 0, fxW, fxH); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+    BD.frame++;
+    drawStar(c, tt, live, dark, k, vx, vy);
+    const P = BD.planets, np = P.length, on = p => { const sx = p.n.x * k + vx, sy = p.n.y * k + vy, r = p.b.rad * k * 2.4; return sx > -r && sy > -r && sx < fxW + r && sy < fxH + r; };
+    if (!live) P.forEach(p => { if (p.t !== 0) { planetRender(p, p.ph0); p.t = 0; } });
+    else {
+      let budget = 13000, last = -1;
+      for (let j = 0; j < np && budget > 0; j++) { const p = P[(BD.rr + j) % np]; if (p.t >= 0 && tt - p.t < 0.3 && p.t !== 0) continue; if (!on(p)) continue; planetRender(p, p.ph0 + tt * p.w); p.t = tt || 1e-6; budget -= p.nd; last = (BD.rr + j + 1) % np; }
+      if (last >= 0) BD.rr = last;
+    }
+    P.forEach(p => {
+      const n = p.n, sx = n.x * k + vx, sy = n.y * k + vy, Rs = p.b.rad * k, scale = Rs / p.R; if (!on(p)) return;
+      const target = n.dim ? (dark ? 0.2 : 0.28) : 1; p.al1 = live ? p.al1 + (target - p.al1) * 0.25 : target; if (Math.abs(p.al1 - target) < 0.01) p.al1 = target; else if (live) bodiesDirty = true;
+      c.globalAlpha = p.al1;
+      if (p.ring) { const z = p.ring.Z * scale; c.drawImage(p.ring.back, sx - z / 2, sy - z / 2, z, z); }
+      const d = p.S * scale; c.drawImage(p.cv, sx - d / 2, sy - d / 2, d, d);
+      if (p.ring) { const z = p.ring.Z * scale; c.drawImage(p.ring.front, sx - z / 2, sy - z / 2, z, z); }
+    });
+    c.globalAlpha = 1;
+  }
   const fxRunning = () => (fxMode === 'on' || fxMode === 'few') && curTab === 'brain' && !document.hidden;
   /** Запрос перерисовки статичной части (пыль, блики), когда цикл анимации не идёт. */
   function fxTouch() {
-    if (fxMode === 'off' || fxRunning() || fxStillQ || !cB) return;
-    fxStillQ = requestAnimationFrame(() => { fxStillQ = 0; if (fxMode === 'off') return; drawBg(0); cT.clearRect(0, 0, fxW, fxH); });
+    bodiesDirty = true;
+    if ((fxRunning() && fxMode === 'on') || fxStillQ || !cB) return;
+    fxStillQ = requestAnimationFrame(() => { fxStillQ = 0; if (fxRunning() && fxMode === 'few') return; if (fxMode !== 'off') { drawBg(0); cT.clearRect(0, 0, fxW, fxH); } if (curTab === 'brain') drawBodies(0, false); });
   }
   /** Применяет режим: показ холстов, запуск и остановка цикла (пауза при скрытой вкладке браузера и вне «Мозга»). */
   function fxCheck() {
@@ -427,13 +689,14 @@
     stage.classList.toggle('fx-off', fxMode === 'off');
     stage.dataset.fx = fxMode;
     fxBtns.forEach(b => b.classList.toggle('on', b.dataset.fx === fxMode));
-    if (fxMode === 'off') { cancelAnimationFrame(fxRaf); fxRaf = 0; return; }
+    if (fxMode === 'off') { cancelAnimationFrame(fxRaf); fxRaf = 0; fxTouch(); return; }
     if (fxRunning()) { if (!fxRaf) fxRaf = requestAnimationFrame(fxLoop); } else { cancelAnimationFrame(fxRaf); fxRaf = 0; fxTouch(); }
   }
   function fxLoop(now) {
     fxRaf = 0; if (!fxRunning()) return;
     const t0 = performance.now(), T = now / 1000;
     drawBg(T); drawTop(T);
+    if (fxMode === 'on') drawBodies(T, true); else if (bodiesDirty) drawBodies(0, false);
     fxMs = fxMs ? fxMs * 0.92 + (performance.now() - t0) * 0.08 : performance.now() - t0; fxFrames++;
     fxRaf = requestAnimationFrame(fxLoop);
   }
@@ -454,9 +717,6 @@
     if (!dark) return;
     c.globalCompositeOperation = 'lighter';
     const glow = (x, y, rad, rgb, a) => { const g = c.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(0.4, `rgba(${rgb},${a * 0.35})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - rad, y - rad, rad * 2, rad * 2); };
-    const breath = T ? 1 + 0.07 * Math.sin(T * 1.5) : 1, bl = T ? 0.5 + 0.5 * Math.sin(T * 1.5) : 0.5;
-    glow(view.x, view.y, 170 * view.k * breath, '247,147,30', 0.42 + 0.16 * bl);
-    glow(view.x, view.y, 60 * view.k, '255,196,110', 0.22);
     const f = hover || sel;
     nodes.forEach((n, name) => { const big = n.b.rad >= 27, on = name === f; if (!big && !on) return; glow(n.x * view.k + view.x, n.y * view.k + view.y, n.b.rad * view.k * (on ? 4.2 : 3.2), LAYRGB[n.b.layer], on ? 0.34 : 0.16); });
     c.globalCompositeOperation = 'source-over';
@@ -530,8 +790,8 @@
     animateTo({ x: px - n.x * kk, y: py - n.y * kk, k: kk }); view.userMoved = true;
   }
   function pulse(name) {
-    const n = nodes.get(name); const p = h('s:polygon', { class: 'pulse', points: hexPts(n.b.rad + 4), transform: `translate(${n.x} ${n.y})` });
-    vp.append(p); setTimeout(() => p.remove(), 3500);
+    const n = nodes.get(name), g = h('s:g', { transform: `translate(${n.x} ${n.y})` });
+    g.append(h('s:circle', { class: 'pulse', r: n.b.rad + 6 })); vp.append(g); setTimeout(() => g.remove(), 3500);
   }
   function showTip(ev, b) {
     const r = stage.getBoundingClientRect();
@@ -566,7 +826,7 @@
       gNodes.forEach((g, n) => { const d = z.depth.get(n); if (d == null) g.classList.add('dim'); else if (d > 0) g.classList.add('z' + Math.min(3, d)); });
       fxS = { kind: 'zone', maxD };
     }
-    gNodes.forEach((g, n) => { const l = labels.get(n); if (l) l.g.classList.toggle('dim', g.classList.contains('dim')); });
+    gNodes.forEach((g, n) => { const l = labels.get(n), d = g.classList.contains('dim'); if (l) l.g.classList.toggle('dim', d); nodes.get(n).dim = d; });
     updateLabels(); fxTouch();
   }
   function refreshMarks() {
@@ -607,6 +867,7 @@
   }
 
   // ---------- дендриты: файлы блока ----------
+  let gseq = 0;
   function drawFiles(name, quick) {
     gFiles.textContent = ''; filesOf = name; if (!name) return;
     const n = nodes.get(name), b = n.b, files = b.files.slice().sort((p, q) => (p.p < q.p ? -1 : 1));
@@ -615,9 +876,10 @@
     gFiles.append(root);
     let idx = 0, ring = 0;
     const cols = LAYCOL[b.layer];
-    const items = [];
+    const items = [], base = b.er + 30, defs = h('s:defs');
+    root.append(defs);
     while (idx < files.length) {
-      const r = b.rad + 38 + ring * 20, cap = Math.max(3, Math.floor(span * r / 15));
+      const r = base + ring * 20, cap = Math.max(3, Math.floor(span * r / 15));
       const cnt = Math.min(cap, files.length - idx);
       for (let i = 0; i < cnt; i++) {
         const a = out + (cnt === 1 ? 0 : (i / (cnt - 1) - 0.5) * span * Math.min(1, cnt / cap + 0.15));
@@ -625,12 +887,18 @@
       }
       idx += cnt; ring++;
     }
+    for (let q = 0; q < ring; q++) root.append(h('s:circle', { class: 'orb', r: base + q * 20, stroke: cols }));   // орбиты спутников
     items.forEach(it => {
       const f = it.f, base = f.p.split('/').pop();
       const marked = draft.items.some(i => i.k === 'file' && i.file === f.p);
       const g = h('s:g', { 'data-f': f.p, class: 'fl fgrow' + (marked ? ' mark' : '') + (card && card.kind === 'file' && card.path === f.p ? ' sel' : '') });
       const rr = 3.2 + Math.min(6, Math.sqrt(f.loc) / 9);
-      g.append(h('s:line', { x1: 0, y1: 0, x2: 0, y2: 0 }), h('s:circle', { r: rr, fill: cols }), h('s:title', { text: `${f.p}\n${f.loc} строк, ${f.fn.length} функций` }));
+      // спутник: подсвечен стороной к звезде (к центру графа)
+      const gid = 'mg' + (gseq++), lxm = -(n.x + it.x), lym = -(n.y + it.y), ll = Math.hypot(lxm, lym) || 1;
+      const grad = h('s:radialGradient', { id: gid, cx: 0.5, cy: 0.5, r: 0.62, fx: (0.5 + lxm / ll * 0.27).toFixed(2), fy: (0.5 + lym / ll * 0.27).toFixed(2) });
+      [[0, `color-mix(in srgb,${cols} 40%,#fff)`], [0.55, cols], [1, `color-mix(in srgb,${cols} 38%,#000)`]].forEach(([o, c2]) => grad.append(h('s:stop', { offset: o, style: 'stop-color:' + c2 })));
+      defs.append(grad);
+      g.append(h('s:circle', { r: rr, fill: `url(#${gid})` }), h('s:title', { text: `${f.p}\n${f.loc} строк, ${f.fn.length} функций` }));
       const left = Math.cos(it.a) < 0;
       g.append(h('s:text', { x: left ? -rr - 4 : rr + 4, y: 4, 'text-anchor': left ? 'end' : 'start', text: base }));
       g.addEventListener('click', ev => { ev.stopPropagation(); if (dragMoved) return; selectFile(f.p); });
@@ -976,7 +1244,7 @@
   themeBtn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
   setTheme(lsGet('atlas.theme') === 'light' ? 'light' : 'dark');
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && curTab === 'brain' && !document.querySelector('.modal')) { pathMode = false; pathPick = []; pathRes = null; zoneMode = false; if (stage && stage.sync) stage.sync(); deselect(); } });
-  window.__atlas = { nodes, RAD, labels, fxInfo: () => ({ mode: fxMode, particles: fxCount, ms: fxMs, frames: fxFrames, running: !!fxRaf }), D, selectBlock, selectFile, zone, draftMarkdown, hooksNow, get draft() { return draft; }, showTab, toggleMark, fit };
+  window.__atlas = { nodes, RAD, labels, STAR_R, bodyInfo: () => (BD ? { ms: BD.ms, dpr: fxDpr, star: { x: view.x, y: view.y, r: STAR_R * view.k }, planets: BD.planets.map(p => ({ name: p.name, x: p.n.x * view.k + view.x, y: p.n.y * view.k + view.y, r: p.b.rad * view.k, lx: p.lx, ly: p.ly, ring: !!p.ring, spot: HASSPOT.has(p.name) })) } : null), look: (name, k) => { const r = stage.getBoundingClientRect(), n = name ? nodes.get(name) : { x: 0, y: 0 }; view.k = k; view.x = r.width / 2 - n.x * k; view.y = r.height / 2 - n.y * k; view.userMoved = true; setView(); placeLabels(); updateLabels(); }, fxInfo: () => ({ mode: fxMode, particles: fxCount, ms: fxMs, frames: fxFrames, running: !!fxRaf }), D, selectBlock, selectFile, zone, draftMarkdown, hooksNow, get draft() { return draft; }, showTab, toggleMark, fit };
   showTab('brain');
   refreshMarks();
 })();
