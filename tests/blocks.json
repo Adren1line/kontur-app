@@ -1778,5 +1778,18 @@
     "plumbing",
     "catalog",
     "view3d"
+  ],
+  "1050-wall-height-slab.test.js": [
+    "building",
+    "finishes",
+    "electrical"
+  ],
+  "1051-top-hide-beams.test.js": [
+    "view3d",
+    "building"
+  ],
+  "1052-wall-slab-beams-browser.test.js": [
+    "building",
+    "view3d"
   ]
 }

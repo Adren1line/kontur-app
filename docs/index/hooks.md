@@ -39,6 +39,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/levels.js:534 | building |
+| 50 (по умолчанию) | (встроена) | src/blocks/building/slabs/wall-cap.js:298 | null |
 | 50 (по умолчанию) | (встроена) | src/blocks/view2d/viewport.js:165 | view2d |
 | 50 (по умолчанию) | (встроена) | src/blocks/views/sheet-win.js:164 | views |
 
@@ -59,7 +60,7 @@
 
 | Ключ | Значение | Регистрация | Блок | Вызывают |
 |---|---|---|---|---|
-| `uiHooks.afterEdit` | autoJoinAfterEdit (src/blocks/building/walls/wall-autojoin.js:93) | src/blocks/building/walls/wall-autojoin.js:117 | building | model 1, shell 1 |
+| `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:119 | building | model 1, shell 1 |
 | `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1077 | views | model 1 |
 | `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:681) | src/blocks/views/ar/ar.js:697 | views | views 1 |
 | `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1684 | views | views 1 |
@@ -295,8 +296,8 @@
 | `cut` | 5 | нет |  |
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
+| `set` | 5 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
 | `name` | 4 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
-| `set` | 4 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
 | `followPorts` | 3 | нет |  |
 | `get` | 3 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `portsOf` | 3 | нет |  |
@@ -326,4 +327,5 @@
 | `poly` | 1 | нет |  |
 | `pt` | 1 | нет |  |
 | `segs` | 1 | нет |  |
+| `topKind` | 1 | да | the switch of «Потолок» in 3D that hides the element ('beam' — «Ригели»; the other kinds are decided by view3d/cutaway.js) |
 | `zMax` | 1 | да | the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are… |

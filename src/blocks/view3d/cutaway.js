@@ -58,7 +58,7 @@ export function cutSet(obj, k, z0) {
   obj.updateMatrixWorld && obj.updateMatrixWorld(true);
 }
 /* ---------- «Потолок»: what is above the room is hidden by kind — roof, finished ceiling, floor slab above ---------- */
-export const TOPK = { roof: 'Крыша', ceil: 'Чистовой потолок', slab: 'Перекрытие' };
+export const TOPK = { roof: 'Крыша', ceil: 'Чистовой потолок', slab: 'Перекрытие', beam: 'Ригели' };
 /** Hidden kinds of the top of the room in 3D (true = hidden). */
 export function topCfg() {
   if (!S.x.top) S.x.top = {};
@@ -72,8 +72,13 @@ export function topCfg() {
 function slabAbove(e) {
   return e.role === 'ceil' || (+e.z || 0) >= (S.ceil || 2700) - 60;
 }
-/** Kind of an element for the «Потолок» switch: roof, finished ceiling, slab over the level (or null). */
+/**
+ * Kind of an element for the «Потолок» switch: roof, finished ceiling, slab over the level, beam (ригель, балка: the type `beam`
+ * of every material; columns stay, and so do the lintels over openings — they are no elements) or null.
+ */
 function topKind(e) {
+  const xk = XT[e.type] && XT[e.type].topKind; // the type says itself (XT.beam: 'beam')
+  if (xk) return xk;
   if (e.type === 'roof') return 'roof';
   if (e.type === 'ceil') return 'ceil';
   if (e.type === 'slab' && slabAbove(e)) return 'slab';
@@ -84,7 +89,7 @@ export function topLabels() {
     n = Object.keys(TOPK).filter(k => T[k]).length;
   const b = $('#v3top');
   if (b) {
-    b.textContent = n ? `Потолок: скрыто ${n} из 3 ▾` : 'Потолок ▾';
+    b.textContent = n ? `Потолок: скрыто ${n} из ${Object.keys(TOPK).length} ▾` : 'Потолок ▾';
     b.classList.toggle('on', n > 0);
   }
   document
@@ -96,7 +101,7 @@ function cutPlan() {
   const C = cutCfg(),
     res = new Map();
   const TH = topCfg();
-  if (TH.roof || TH.ceil || TH.slab)
+  if (Object.keys(TOPK).some(k => TH[k]))
     for (const e of S.ents) {
       const k = topKind(e);
       if (k && TH[k]) res.set(e.id, 'hide');
@@ -113,6 +118,7 @@ function cutPlan() {
   const sd = p => (p.x - T.x) * dx + (p.y - T.y) * dy;
   const lvz = S.x.lv ? lvCur().z || 0 : 0;
   for (const e of S.ents) {
+    if (res.get(e.id) === 'hide') continue; // hidden by «Потолок»: no cut of its own (a beam is cut like a column otherwise)
     const sb = (XT[e.type] || {}).cutSpan ? XT[e.type].cutSpan(e) : null;
     if (sb) {
       // columns and beams: the part above the cut is clipped and the section is capped by the stencil (renderCut); a body that

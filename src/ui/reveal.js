@@ -157,7 +157,8 @@ export function menuFit(el) {
   el.style.translate = '';
   const r = el.getBoundingClientRect();
   if (r.width < 2) return;
-  let L = 8,
+  // the left edge has no margin: a list that the page put 4 px from the edge inside the left block stays inside the block (test 912)
+  let L = 0,
     R = window.innerWidth - 8;
   const sd = document.getElementById('side');
   if (sd && !sd.contains(el)) {

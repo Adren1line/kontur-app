@@ -1,5 +1,5 @@
 // fv1, in a real browser (playwright): (1) a scene like the owner's — a box with a «Плита потолка» under the level's ceiling mark, a gable roof
-// and a finished ceiling; «Потолок» with all three switches off (counter «скрыто 3 из 3») leaves nothing over the room, the floor stays, a click
+// and a finished ceiling; «Потолок» with all three switches off (counter «скрыто 4 из 4»: since fw1 «Скрыть всё» takes the fourth switch, «Ригели», too) leaves nothing over the room, the floor stays, a click
 // through the place of the hidden slab does not select it; pictures tests/out/fv1-top-before.png (all shown), fv1-top-hidden.png.
 // (2) the drop-down menus of the bar over the 3D («Слои», «Вид», «Потолок», «Показ») with the right panel open at 1366, 1100 and 390 px:
 // every corner and the centre of an open menu hit the menu itself (nothing covers it), the menu lies inside the window and, on a wide
@@ -118,7 +118,7 @@
       const vis = await visibleTypes(pg);
       const label = await pg.evaluate(() => document.querySelector('#v3top').textContent.trim());
       if (CHECK) {
-        ok(/скрыто 3 из 3/.test(label), 'counter: ' + label);
+        ok(/скрыто 4 из 4/.test(label), 'counter: ' + label);
         ok(!vis.roof && !vis.ceil && !vis.slab, 'nothing over the room is visible: ' + JSON.stringify(vis));
         ok(vis.floor, 'the floor slab stays');
         // a click on the place of the hidden slab selects nothing of what is hidden

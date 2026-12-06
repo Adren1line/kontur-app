@@ -42,7 +42,7 @@
 | `xBindForm` | `src/blocks/uikit/forms.js` | shell (2) |
 | `xGroups` | `src/blocks/uikit/forms.js` | building (13), furniture (5), hvac (5), electrical (4), finishes (4), network (3), drafting (2), plumbing (2), heating (1) |
 | `xRows` | `src/blocks/uikit/forms.js` | electrical (5), hvac (5), building (2), furniture (2), finishes (1), heating (1), routing (1), shell (1) |
-| `log` | `src/blocks/uikit/messages.js` | shell (22), building (17), drafting (9), electrical (7), finishes (7), io (7), plumbing (6), views (6), furniture (5), hvac (5), network (3), view3d (3), commands (2), spec (2), catalog (1), checks (1), heating (1), view2d (1) |
+| `log` | `src/blocks/uikit/messages.js` | shell (22), building (18), drafting (9), electrical (7), finishes (7), io (7), plumbing (6), views (6), furniture (5), hvac (5), network (3), view3d (3), commands (2), spec (2), catalog (1), checks (1), heating (1), view2d (1) |
 | `fitPop` | `src/blocks/uikit/popfit.js` | shell (2), plumbing (1) |
 | `placeNear` | `src/blocks/uikit/popfit.js` | shell (2) |
 | `openWindow` | `src/blocks/uikit/window.js` | shell (12), views (6), furniture (4), io (4), finishes (3), building (2), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |

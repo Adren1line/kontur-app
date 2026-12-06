@@ -26,7 +26,7 @@ function lvAbove(lv) {
   return i >= 0 && i + 1 < s.length ? s[i + 1] : null;
 }
 /** Entities of a level (the swapped-in level keeps the current ones in WLVKEEP). */
-function lvArr(id) {
+export function lvArr(id) {
   const L = LV();
   if (id === L.cur) return WLV != null && WLV !== L.cur ? WLVKEEP || S.ents : S.ents;
   if (id === WLV) return S.ents;
@@ -156,7 +156,12 @@ export function secondLight(ws) {
   pushUndo();
   let trimmed = 0,
     removed = 0;
-  for (const w of ws) w.h = Math.round(topAbs - lv.z - (w.z || 0));
+  for (const w of ws) {
+    w.h = Math.round(topAbs - lv.z - (w.z || 0));
+    w.tall = true; // goes through the slab of the level above: the level height and that slab do not hold its top (wall-cap.js)
+    delete w.hu;
+    delete w.hc;
+  }
   withLevel(up.id, () => {
     for (const w of ws) {
       const Lw = Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y) || 1;

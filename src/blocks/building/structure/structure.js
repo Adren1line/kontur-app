@@ -486,6 +486,7 @@ function steelSpec(e, sec, Lmm, put, what) {
 XT.beam = {
   layer: 'Конструкции',
   struct: true,
+  topKind: 'beam',
   cutSpan: e => ({ pts: [e.a, e.b], ...structSpan(e) }),
   poly: e => {
     const u = nrm(sub(e.b, e.a)),

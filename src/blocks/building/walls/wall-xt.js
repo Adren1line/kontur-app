@@ -13,9 +13,11 @@ import { ctx } from '../../../core/env.js';
 import { clamp, fmt, inPoly, mid } from '../../../core/geom.js';
 import { XT } from '../../../core/xt.js';
 import { withZones } from '../../finishes/index.js';
+import { log } from '../../uikit/index.js';
 import { pathPoly, seg } from '../../view2d/index.js';
 import { boxesGroup } from '../../view3d/index.js';
 import { opOutline, openingFills, prismXZ } from '../openings/openings.js';
+import { wallCapSig, wallCapSplit, wallSetH } from '../slabs/wall-cap.js';
 import { stairClampXF, stairSig, stairSplit } from '../stairs/stairs.js';
 import { arcOf, arcPrism, arcPt, sagittaThrough } from './wall-arc.js';
 import { wallTie } from './wall-tie.js';
@@ -116,6 +118,7 @@ XT.wall = {
     } catch (err) {}
     return [
       typeof stairSig === 'function' ? stairSig(e) : 0,
+      wallCapSig(e),
       wallTie(e),
       nk,
       e.zones || 0,
@@ -189,7 +192,7 @@ XT.wall = {
           // fillets of inner wall corners (material added in the corner)
           for (const f of wi.fills || []) prismL(mb, f, 0, e.h, C6);
           if (!nich.length) {
-            for (const pc of stairSplit(e, wi, wallPieces(wi, e.h)))
+            for (const pc of stairSplit(e, wi, wallCapSplit(e, wallPieces(wi, e.h))))
               prismL(mb, clipX(wi.lp, pc.x0, pc.x1), pc.z0, pc.z1, C6);
             return;
           }
@@ -206,7 +209,7 @@ XT.wall = {
             if (y1 - y0 < 0.3) continue;
             const lyr = clipY(wi.lp, y0, y1);
             const hs = nicheHoles(e, nich, y0, y1);
-            for (const pc0 of stairSplit(e, wi, wallPieces(wi, e.h)))
+            for (const pc0 of stairSplit(e, wi, wallCapSplit(e, wallPieces(wi, e.h))))
               for (const pc of rectSub(pc0, hs)) {
                 const q = clipX(lyr, pc.x0, pc.x1);
                 if (q.length >= 3) prismL(mb, q, pc.z0, pc.z1, C6);
@@ -217,6 +220,7 @@ XT.wall = {
       )
     );
   },
+  set: (e, k, raw) => wallSetH(e, k, raw, log),
   group: e => {
     const t = typeOf(e);
     return (t ? t.name : `Стена ${fmt(e.th)} мм`) + `, h ${fmt(e.h)}`;

@@ -394,7 +394,7 @@ Phones, tablets and laptops with a touchpad
 | `watchTables` | 372 | — |  |
 | `wheelModeMenu` | 386 | в | «Настройки» menu: wheel behaviour |
 
-### src/ui/reveal.js (308 строк)
+### src/ui/reveal.js (309 строк)
 
 The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re…
 
@@ -410,10 +410,10 @@ The circular reveal of the side menus: a panel opens as a circle that grows from
 | `menuLift` | 127 | — | Lifts an open menu above the panels |
 | `menuDrop` | 141 | — | Takes the lift back when the menu is closed (an ancestor keeps it while another open menu needs it) |
 | `menuFit` | 156 | в | Keeps an open menu inside the free part of the window: not past the edge and not over a side panel that stands beside the field (the right… |
-| `pressAnchor` | 190 | — | The rect a list grows from: the button that was pressed a moment ago, else the point of the press, else null (the caller uses the list's co… |
-| `popReveal` | 207 | — | Makes a drop-down list open and close as the circular reveal (docs/UI-LAYOUT.md, «Движение и материал») without changing the code that show… |
-| `initPopReveal` | 254 | в | Wires the reveal into every drop-down list of the page (the lists that exist and the ones added later) and tracks the presses |
-| `morphBox` | 283 | в | Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one while its content fades in (t… |
+| `pressAnchor` | 191 | — | The rect a list grows from: the button that was pressed a moment ago, else the point of the press, else null (the caller uses the list's co… |
+| `popReveal` | 208 | — | Makes a drop-down list open and close as the circular reveal (docs/UI-LAYOUT.md, «Движение и материал») without changing the code that show… |
+| `initPopReveal` | 255 | в | Wires the reveal into every drop-down list of the page (the lists that exist and the ones added later) and tracks the presses |
+| `morphBox` | 284 | в | Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one while its content fades in (t… |
 
 ### src/ui/rot-widget.js (148 строк)
 

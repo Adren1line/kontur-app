@@ -27,7 +27,7 @@ setTimeout(() => {
       return { flips, zmin: Math.min(...by.values()), zmax: Math.max(...by.values()) };
     };
     const wall = (a, b, th) => {
-      const w = addEnt({ type: 'wall', a, b, th, h: 2700, z: 0, wt: S.curWt, layer: 'Стены' });
+      const w = addEnt({ type: 'wall', a, b, th, h: 2700, z: 0, wt: S.curWt, tall: true, layer: 'Стены' }); // `tall`: the slab of the level above (underside 2660) does not hold the top — here it is the stair that does
       documentState.docVer++;
       return w;
     };

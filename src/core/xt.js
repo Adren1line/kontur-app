@@ -47,6 +47,7 @@
  * Behaviour flags and hooks
  * @property {boolean} hosted             lives on a host element (e.host): moved/copied/deleted with it
  * @property {string|((e)=>string)} net   engineering network for the network view ('el', 'water', …)
+ * @property {string} topKind            the switch of «Потолок» in 3D that hides the element ('beam' — «Ригели»; the other kinds are decided by view3d/cutaway.js)
  * @property {boolean} struct             load-bearing structure
  * @property {boolean} anno               annotation (not part of the model)
  * @property {(e)=>string|null} needsAccess  why the element needs a revision hatch (blocks/building/structure/revision-hatches.js)

@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (224 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (115 из 339) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (225 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (115 из 340) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -181,6 +181,7 @@
 | `slabHoles` | `src/blocks/building/slabs/railings.js` | view3d (1) |
 | `slabOutline` | `src/blocks/building/slabs/railings.js` | commands (1), view3d (1) |
 | `ceilSlabTop` | `src/blocks/building/slabs/second-light.js` | commands (2) |
+| `lvArr` | `src/blocks/building/slabs/second-light.js` | — |
 | `secondLight` | `src/blocks/building/slabs/second-light.js` | shell (2) |
 | `slabCsgMeshes` | `src/blocks/building/slabs/second-light.js` | view3d (1) |
 | `slabPierce` | `src/blocks/building/slabs/second-light.js` | view3d (1) |
@@ -308,7 +309,7 @@
 | commands | 2 | 14 / 22 | ок |
 | routing | 2 | 7 / 11 | ок |
 | spec | 2 | 1 / 1 | ок |
-| uikit | 2 | 24 / 68 | ок |
+| uikit | 2 | 25 / 69 | ок |
 | view2d | 2 | 23 / 62 | ок |
 | view3d | 2 | 20 / 35 | ок |
 | drafting | 3a | 3 / 4 | мимо depends |
@@ -367,7 +368,7 @@
 | `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
 | `src/blocks/building/slabs/railings.js` | 305 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
-| `src/blocks/building/slabs/second-light.js` | 254 | «Второй свет» (a double-height room) |
+| `src/blocks/building/slabs/second-light.js` | 259 | «Второй свет» (a double-height room) |
 | `src/blocks/building/slabs/slab-openings.js` | 331 | Openings in slabs (penetrations) and checks of pipes passing through slabs |
 | `src/blocks/building/slabs/slab-xt.js` | 133 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
 | `src/blocks/building/spec-building.js` | 415 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
@@ -378,22 +379,22 @@
 | `src/blocks/building/structure/solid-body.js` | 810 | Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins |
 | `src/blocks/building/structure/steel-profiles.js` | 269 | Catalogue of rolled and welded steel sections for columns and beams, timber and masonry presets, and section geometry |
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
-| `src/blocks/building/structure/structure.js` | 689 | Load-bearing structure: columns and beams |
+| `src/blocks/building/structure/structure.js` | 690 | Load-bearing structure: columns and beams |
 | `src/blocks/building/walls/frame-parts.js` | 90 | Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to… |
 | `src/blocks/building/walls/gkl-sheets.js` | 126 | GKL sheet layout and stock packing for partitions and ceilings |
 | `src/blocks/building/walls/profiles.js` | 184 | Profiles (sections) for door/window frames, extensions and casings |
 | `src/blocks/building/walls/wall-arc.js` | 175 | Curved walls: a wall with `arc` — the sagitta (mm) of its axis, positive to the left of a→b (the side of the wall normal n) |
-| `src/blocks/building/walls/wall-autojoin.js` | 139 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
+| `src/blocks/building/walls/wall-autojoin.js` | 144 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
 | `src/blocks/building/walls/wall-corners.js` | 346 | Rounded wall corners |
 | `src/blocks/building/walls/wall-current.js` | 65 | The wall type new walls are drawn with: it follows the last type chosen anywhere — in the wall command, in its right-click menu, in the properties of a wall, i… |
 | `src/blocks/building/walls/wall-niches.js` | 533 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 426 | Wall types: Knauf systems and layered walls, materials, finishes |
-| `src/blocks/building/walls/wall-xt.js` | 379 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
+| `src/blocks/building/walls/wall-xt.js` | 383 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 49 модулей, 24291 строк.
+Итого: 49 модулей, 24306 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -13,6 +13,7 @@ import { P, dist, dot, mul, sub } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { defineTools } from '../../commands/index.js';
 import { log } from '../../uikit/index.js';
+import { wallFitAll } from '../slabs/wall-cap.js';
 
 const AJ_EPS = 2;
 /** Crossing of the axis lines of two walls (null for parallel ones). */
@@ -114,7 +115,11 @@ function autoJoinAfterEdit() {
       if (near) autoJoinEnd(w, k);
     }
 }
-uiHooks.afterEdit = autoJoinAfterEdit;
+// after every edit: the ends are joined, then the heights of the walls are put in force (the level, the slab over a wall: slabs/wall-cap.js)
+uiHooks.afterEdit = () => {
+  autoJoinAfterEdit();
+  wallFitAll();
+};
 /** Command «Состыковать стены»: the selected walls, or all walls of the level. */
 export function joinWallsCmd() {
   const sel = S.ents.filter(e => S.sel.has(e.id) && e.type === 'wall');

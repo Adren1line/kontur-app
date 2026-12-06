@@ -1,7 +1,7 @@
 // fv1: «Потолок» in 3D hides everything over the rooms by its three switches: «Крыша» (roof of every kind), «Чистовой потолок»
 // (every kind of ceiling), «Перекрытие» (every slab over the level: a «Плита потолка» at any height — the room height is not the level
 // one — and any slab at the ceiling mark, of this level and of the levels above); the floor slab of the level is never hidden; the
-// switches are independent; the counter «скрыто N из 3» matches what is hidden; what is hidden is not picked.
+// switches are independent; the counter «скрыто N из 4» (since fw1 the fourth switch is «Ригели»: test 1051) matches what is hidden; what is hidden is not picked.
 setTimeout(() => {
   try {
     window.__legacySample = false;
@@ -68,7 +68,7 @@ setTimeout(() => {
     ok(h.size === roofs.length + ceils.length + slabsTop.length, 'only the three kinds are hidden: ' + h.size);
     topLabels();
     const lab = document.querySelector('#v3top');
-    if (lab) ok(/скрыто 3 из 3/.test(lab.textContent), 'counter: ' + lab.textContent);
+    if (lab) ok(/скрыто 3 из 4/.test(lab.textContent), 'counter: ' + lab.textContent);
     // a switch comes back
     topCfg().slab = false;
     h = hidden();

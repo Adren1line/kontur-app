@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.163 — стена: высота этажа и плита; флажок «Ригели»
+
+`building/slabs/wall-cap.js` (`wallFitAll`, `wallSetH`, `wallCapSplit`; `w.h` — действующая высота, `w.hu` — введённая, `w.hc` — записанная проходом), `XT.wall.set`; `XT.beam.topKind` и четвёртый флажок в `view3d/cutaway.js`; `menuFit` без левого поля (`ui/reveal.js`).
+
 ## v59.162 — трубы идут по фиксаторам поворота
 
 `fitBends`, `fitBendAt`, `fitBendAxis` (`plumbing/pipe-fit.js`), радиус дуги у фиксатора в `pipeModules` (`pipes.js`), `bendWalls`, `bendPolyDist` (`pipe-bend.js`); `meta.bend` (R, lenA, lenB, w) снимается с геометрии в `tools/tece-fit-gen.js`.

@@ -555,21 +555,21 @@ Roof — a visual element (no layers, no structure): over an outline (by points 
 | `mkRoof` | 294 | — |  |
 | `defineTools: roof` | 373 | — | Крыша (визуальная): двускатная, вальмовая, односкатная, плоская — по стенам этажа или по точкам |
 
-### src/blocks/building/slabs/second-light.js (254 строк)
+### src/blocks/building/slabs/second-light.js (259 строк)
 
 «Второй свет» (a double-height room)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `lvAbove` | 21 | — | Level above lv (by elevation) or null |
-| `lvArr` | 29 | — | Entities of a level (the swapped-in level keeps the current ones in WLVKEEP) |
+| `lvArr` | 29 | э | Entities of a level (the swapped-in level keeps the current ones in WLVKEEP) |
 | `wallRect` | 36 | — | Rectangle of a wall (axis a–b, thickness th), extended by `ext` at both ends |
 | `slabPierce` | 49 | э | Cuts of a slab by the level below: [{pts (plan), why}] — footprints of walls reaching the slab top, and across each opening of such walls w… (view3d 1) |
 | `slabCsgMeshes` | 96 | э | Slab mesh with holes and level-below cuts by CSG (z: 0…th, like the extruded slab) (view3d 1) |
 | `lvWallH` | 136 | — | Height of the walls of a level (the most common one), or its floor-to-floor height less 300. |
 | `secondLight` | 149 | э | Command «Второй свет» on the selected walls of the current level: they rise to the top of the walls of the level above, and the walls of th… (shell 2) |
-| `ceilSlabTop` | 222 | э | Where a ceiling slab over the current level goes: its top (relative to the level floor) at the floor slab top of the level above (or the le… (commands 2) |
-| `slabUnder` | 241 | э | The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of t… (electrical 2, hvac 1) |
+| `ceilSlabTop` | 227 | э | Where a ceiling slab over the current level goes: its top (relative to the level floor) at the floor slab top of the level above (or the le… (commands 2) |
+| `slabUnder` | 246 | э | The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of t… (electrical 2, hvac 1) |
 
 ### src/blocks/building/slabs/slab-openings.js (331 строк)
 
@@ -784,7 +784,7 @@ Collisions of load-bearing structure (columns, beams) with openings (doors, wind
 | `structClashIssues` | 138 | в | Model check: clashes left in the project (older files) |
 | `guardChange` | 142 | — | → structGuard |
 
-### src/blocks/building/structure/structure.js (689 строк)
+### src/blocks/building/structure/structure.js (690 строк)
 
 Load-bearing structure: columns and beams
 
@@ -803,10 +803,10 @@ Load-bearing structure: columns and beams
 | `buildSteelCol` | 406 | — |  |
 | `steelSpec` | 445 | — | Specification rows of a steel column / beam: steel by mass, plates, anchors, fire protection |
 | `XT.beam` | 486 | — |  |
-| `beamName` | 663 | — |  |
-| `beamMB` | 669 | — | Mesh builder in the beam frame: x across, y up from the section centre, z along the beam from a |
-| `structSpan` | 677 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
-| `structBox` | 682 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
+| `beamName` | 664 | — |  |
+| `beamMB` | 670 | — | Mesh builder in the beam frame: x across, y up from the section centre, z along the beam from a |
+| `structSpan` | 678 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
+| `structBox` | 683 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
 
 ### src/blocks/building/walls/frame-parts.js (90 строк)
 
@@ -873,19 +873,19 @@ Curved walls: a wall with `arc` — the sagitta (mm) of its axis, positive to th
 | `sagittaThrough` | 156 | э | Sagitta of the arc through a, b and a third point m (signed like `arc`); null when the points are in line (commands 1) |
 | `sagittaOfR` | 172 | э | Sagitta for a radius R (the shorter arc), with the side of the bulge sgn (commands 1, shell 1) |
 
-### src/blocks/building/walls/wall-autojoin.js (139 строк)
+### src/blocks/building/walls/wall-autojoin.js (144 строк)
 
 Walls join (L mitre / butt, T, X) only where their axis ends meet exactly
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `axisCross` | 19 | — | Crossing of the axis lines of two walls (null for parallel ones) |
-| `autoJoinEnd` | 33 | э | Moves the end `k` ('a' \| 'b') of wall w onto the wall it touches (commands 1) |
-| `autoJoinWalls` | 80 | — | Free ends of the given walls (or all walls) joined to their neighbours; returns the count |
-| `autoJoinAfterEdit` | 93 | — | After every edit: free ends of the walls of the level that stop at another wall (drawn separately, moved by a grip, imported) are joined |
-| `uiHooks.afterEdit` | 117 | — | → autoJoinAfterEdit |
-| `joinWallsCmd` | 119 | э | Command «Состыковать стены»: the selected walls, or all walls of the level (shell 1) |
-| `defineTools: joinwalls` | 129 | — |  |
+| `axisCross` | 20 | — | Crossing of the axis lines of two walls (null for parallel ones) |
+| `autoJoinEnd` | 34 | э | Moves the end `k` ('a' \| 'b') of wall w onto the wall it touches (commands 1) |
+| `autoJoinWalls` | 81 | — | Free ends of the given walls (or all walls) joined to their neighbours; returns the count |
+| `autoJoinAfterEdit` | 94 | — | After every edit: free ends of the walls of the level that stop at another wall (drawn separately, moved by a grip, imported) are joined |
+| `uiHooks.afterEdit` | 119 | — | after every edit: the ends are joined, then the heights of the walls are put in force (the level, the slab over a wall: slabs/wall-cap.js) |
+| `joinWallsCmd` | 124 | э | Command «Состыковать стены»: the selected walls, or all walls of the level (shell 1) |
+| `defineTools: joinwalls` | 134 | — |  |
 
 ### src/blocks/building/walls/wall-corners.js (346 строк)
 
@@ -977,14 +977,14 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `docDefaults.wtypes` | 405 | — | → defaultWallTypes |
 | `migrate.step(order 10)` | 407 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (379 строк)
+### src/blocks/building/walls/wall-xt.js (383 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.wall` | 38 | — |  |
-| `wallCoreCol` | 372 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `XT.wall` | 40 | — |  |
+| `wallCoreCol` | 376 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
 ### src/blocks/building/walls/walls.js (1465 строк)
 

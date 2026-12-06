@@ -1164,7 +1164,7 @@ export function initBuild() {
       log(
         hid.length
           ? 'Скрыто в 3D: ' + hid.map(x => TOPK[x].toLowerCase()).join(', ')
-          : 'Крыша, потолок и перекрытие видны'
+          : 'Крыша, потолок, перекрытие и ригели видны'
       );
       return;
     }
