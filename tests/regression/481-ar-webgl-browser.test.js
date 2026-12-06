@@ -37,15 +37,15 @@
       await pg.waitForTimeout(600);
       const n = await pg.evaluate(() => {
         const F = window.__kontur.flowFxState;
-        const geo = F.markers.length && F.markers[0].m.geometry;
-        window.__coneDisposed = 0;
-        if (geo) geo.addEventListener('dispose', () => window.__coneDisposed++);
-        return F.markers.length;
+        const geo = F.glows.length && F.glows[0].pts.geometry;
+        window.__glowDisposed = 0;
+        if (geo) geo.addEventListener('dispose', () => window.__glowDisposed++);
+        return F.glows.length;
       });
       ok(n > 0, 'the path has arrows: ' + n);
       await pg.evaluate(() => { window.__kontur.S.sel.clear(); window.__kontur.flowFxSync(); });
       await pg.waitForTimeout(300);
-      ok(await pg.evaluate(() => window.__coneDisposed >= 1), 'the shared cone geometry of the arrows is disposed with the path');
+      ok(await pg.evaluate(() => window.__glowDisposed >= 1), 'the geometry of the glow is disposed with the path');
     }
     const g0 = await pg.evaluate(() => window.__gl);
     for (let i = 0; i < 20; i++) {

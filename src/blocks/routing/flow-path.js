@@ -11,7 +11,7 @@
  * путь через `uiHooks.flowPathOf` (точка расширения: слои не импортируют друг друга).
  *
  * Формат пути (`FlowPath`): { kind: 'water'|'sewer'|'heat'|'power', sys, title, col, ids: [id элементов],
- * touch: [id приборов на концах], runs: [{ id, pts: [[x, y, z], …] (мм, по ходу потока), known }], hubs: [{ p, name }] (коллекторы по пути), sources: [{ p, name, ent }], sinks: [{ p, name, ent, note }],
+ * touch: [id приборов на концах], runs: [{ id, pts: [[x, y, z], …] (мм, по ходу потока; осевая нарисованного элемента), known, from, to (ключи узлов, по ним строится дерево потока) }], hubs: [{ p, name }] (коллекторы по пути), sources: [{ p, name, ent }], sinks: [{ p, name, ent, note }],
  * len (мм), notes: [строки], noSource, noSourceText (что сказать, когда источника нет),
  * load (необязательно): { q (л/с) | w (Вт), a (А), brk } — расчётная нагрузка линии из расчётов программы,
  * act (необязательно): 0…1 — как сильно загружена линия (скорость и яркость анимации); null — расчёта нет }.
@@ -20,7 +20,134 @@
  * FlowInfo = { rows: [[название, значение, 'bad'?]], tag: короткая подпись для 3D }. В карточку попадают только числа,
  * которые программа считает сама; чего нет — строки нет.
  */
+import { bus } from '../../core/bus.js';
 import { documentState, uiHooks } from '../../core/document.js';
+
+/** Distance between two [x, y, z] points (mm). */
+const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], (a[2] || 0) - (b[2] || 0));
+/** Nearest point of a 3D polyline to p: { s (distance along the line from its start), d (distance to it), i (segment), q (point) }. */
+function nearOnLine(poly, p) {
+  let best = null,
+    cum = 0;
+  for (let i = 0; i + 1 < poly.length; i++) {
+    const a = poly[i],
+      b = poly[i + 1],
+      w = [b[0] - a[0], b[1] - a[1], (b[2] || 0) - (a[2] || 0)],
+      L2 = w[0] * w[0] + w[1] * w[1] + w[2] * w[2],
+      L = Math.sqrt(L2);
+    const t =
+      L2 < 1e-9
+        ? 0
+        : Math.max(
+            0,
+            Math.min(1, ((p[0] - a[0]) * w[0] + (p[1] - a[1]) * w[1] + ((p[2] || 0) - (a[2] || 0)) * w[2]) / L2)
+          );
+    const q = [a[0] + w[0] * t, a[1] + w[1] * t, (a[2] || 0) + w[2] * t];
+    const d = d3(q, p);
+    if (!best || d < best.d - 1e-9) best = { s: cum + L * t, d, i, q };
+    cum += L;
+  }
+  return best;
+}
+/** The part of a 3D polyline between the distances s0 and s1 from its start; runs backwards when s0 > s1. Cut points are interpolated. */
+function lineBetween(poly, s0, s1) {
+  const rev = s0 > s1;
+  const lo = Math.min(s0, s1),
+    hi = Math.max(s0, s1);
+  const out = [];
+  let cum = 0;
+  const at = (a, b, L, s) => {
+    const t = L > 0 ? (s - cum) / L : 0;
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, (a[2] || 0) + ((b[2] || 0) - (a[2] || 0)) * t];
+  };
+  for (let i = 0; i + 1 < poly.length; i++) {
+    const a = poly[i],
+      b = poly[i + 1],
+      L = d3(a, b),
+      e = cum + L;
+    if (e >= lo && cum <= hi && L > 0) {
+      if (!out.length) out.push(cum >= lo ? [a[0], a[1], a[2] || 0] : at(a, b, L, lo));
+      out.push(e <= hi ? [b[0], b[1], b[2] || 0] : at(a, b, L, hi));
+    }
+    cum = e;
+  }
+  if (out.length < 2) {
+    const q = out[0] || (poly[0] ? [poly[0][0], poly[0][1], poly[0][2] || 0] : [0, 0, 0]);
+    return [q, q.slice()];
+  }
+  return rev ? out.reverse() : out;
+}
+/**
+ * Fits a run of the flow path to the drawn axis of its element: the part of the axis between the points nearest to the two ends of the
+ * run (`pts` — the run as the solver cut it: the plan polyline of the line piece). The result goes the way of the run (start at the
+ * start of `pts`). `pieces` — the polylines the element is drawn with (a pipe has one; a cable cut by a junction box has several):
+ * when the ends fall in different pieces, the whole pieces in between are joined in order (the way through the box is a straight link).
+ * @param {number[][]} pts the run, [x, y, z] points, mm
+ * @param {number[][][]} pieces the drawn axes (3D polylines)
+ * @returns {number[][]} the axis polyline of the run (at least two points), or `pts` when there is no axis
+ */
+export function flowAxisFit(pts, pieces) {
+  const P = (pieces || []).filter(x => x && x.length > 1);
+  if (!P.length || !pts || pts.length < 2) return pts;
+  const a = pts[0],
+    b = pts[pts.length - 1];
+  const hit = p => {
+    let best = null;
+    P.forEach((L, k) => {
+      const h = nearOnLine(L, p);
+      if (h && (!best || h.d < best.h.d - 1e-9)) best = { k, h };
+    });
+    return best;
+  };
+  const A = hit(a),
+    B = hit(b);
+  if (A.k === B.k) return lineBetween(P[A.k], A.h.s, B.h.s);
+  // the ends are in different pieces: A's piece to its far end, the pieces in between (by the nearest point to the run), B's piece from its near end
+  const len = L => {
+    let s = 0;
+    for (let i = 1; i < L.length; i++) s += d3(L[i - 1], L[i]);
+    return s;
+  };
+  const out = [];
+  let cur = A.k,
+    from = A.h.s;
+  const used = new Set([A.k]);
+  const join = seg => {
+    if (!out.length) out.push(...seg);
+    else out.push(...seg.slice(d3(out[out.length - 1], seg[0]) < 0.01 ? 1 : 0));
+  };
+  for (let guard = 0; guard < P.length; guard++) {
+    const L = P[cur];
+    // leave the piece by the end that is farther from B (A) / nearest to the target piece
+    if (cur === B.k) {
+      join(lineBetween(L, from, B.h.s));
+      break;
+    }
+    const target = B.k;
+    const ends = [0, len(L)];
+    const tgt = nearOnLine(P[target], out.length ? out[out.length - 1] : a);
+    const eEnd = ends.map(s => lineBetween(L, s, s)[0]).map(q => d3(q, tgt.q));
+    const go = eEnd[0] < eEnd[1] ? 0 : 1;
+    join(lineBetween(L, from, ends[go]));
+    // next piece: the unused one nearest to the end we left by
+    const last = out[out.length - 1];
+    let nk = -1,
+      nd = Infinity;
+    P.forEach((M, k) => {
+      if (used.has(k)) return;
+      const h = nearOnLine(M, last);
+      if (h.d < nd) {
+        nd = h.d;
+        nk = k;
+      }
+    });
+    if (nk < 0) break;
+    used.add(nk);
+    cur = nk;
+    from = nearOnLine(P[nk], last).s;
+  }
+  return out.length > 1 ? out : pts;
+}
 
 /** Registry of the flow tracers by element type: `flowProvider('pipe', e => FlowPath | null)`. */
 const FLOW_PROV = new Map();
@@ -31,7 +158,7 @@ export function flowProvider(type, fn) {
 /** True when the element type has a flow tracer (a pipe, a cable route). */
 const hasFlow = e => !!e && FLOW_PROV.has(e.type);
 
-const memo = { ver: -1, key: '', map: new Map() };
+const memo = { ver: -1, key: '', map: new Map(), epoch: 0 };
 /** Flow path of the element (the whole line it belongs to, oriented), or null; kept per document version (C6). */
 export function flowPathOf(e) {
   if (!e || !FLOW_PROV.has(e.type)) return null;
@@ -51,6 +178,20 @@ export function flowPathOf(e) {
   return p;
 }
 uiHooks.flowPathOf = flowPathOf;
+uiHooks.flowEpoch = () => memo.epoch;
+/**
+ * Drops the memory of the flow paths and of the piece data (they are kept per document version): called when something the drawn axis
+ * depends on changes without the document changing — a model of a fitting has been loaded (the arcs and the stubs of the pipe come from it).
+ */
+export function flowPathsDrop() {
+  memo.key = '';
+  memo.epoch++;
+  infoMemo.key = '';
+}
+bus.on('libmodel', () => {
+  flowPathsDrop();
+  if (uiHooks.flowFxSync) uiHooks.flowFxSync();
+});
 
 /** Registry of the data providers of a line piece by element type: `flowInfoProvider('pipe', e => FlowInfo | null)`. */
 const INFO_PROV = new Map();

@@ -1,5 +1,5 @@
-// The arrows and the labels of a path keep a steady size on the screen: in AR and in the 3D window their size follows the distance to the camera
-// (near the arrow is not huge, far the label is not tiny), within the limits 0.35…3 of the drawn size.
+// The labels of a path keep a steady size on the screen (in AR and in the 3D window their size follows the distance to the camera, within the limits
+// 0.35…3 of the drawn size); the sprites of the glow take their screen size from the camera in the shader (the factor of the renderer is set).
 (async () => {
   try {
     let H;
@@ -17,12 +17,12 @@
       const c = new THREE.Vector3();
       cam.getWorldPosition(c);
       c.applyMatrix4(new THREE.Matrix4().copy(V.root.matrixWorld).invert());
-      const arr = F.markers.map(m => ({ s: m.m.scale.x, d: m.m.position.distanceTo(c), size: m.m.scale.x * m.ah }));
       const lab = F.labels.map(l => ({ s: l.scale.y / l.userData.size[1], d: l.position.distanceTo(c), size: l.scale.y }));
-      return { arr, lab };
+      return { lab, k: F.glows.length ? F.glows[0].pts.material.uniforms.uK.value : 0 };
     };
     const check = (m, what) => {
-      for (const [n, a] of [['arrow', m.arr], ['label', m.lab]]) {
+      ok(m.k > 100 && m.k !== 800, `${what}: the glow sprites got the scale of the screen: ${m.k}`);
+      for (const [n, a] of [['label', m.lab]]) {
         ok(a.length > 0, `${what}: there are ${n}s`);
         for (const x of a) ok(x.s >= 0.349 && x.s <= 3.001, `${what}: ${n} factor within the limits: ${x.s}`);
       }
@@ -34,7 +34,7 @@
     await H.enter(pg);
     await pg.evaluate(id => window.__kontur.selectAndShow(id), pid);
     await pg.waitForTimeout(800);
-    const tgt = await pg.evaluate(() => { const m = window.__kontur.flowFxState.markers[0].m; const p = new THREE.Vector3(); m.getWorldPosition(p); return [p.x, p.y, p.z]; });
+    const tgt = await pg.evaluate(() => { const m = window.__kontur.flowFxState.labels[0]; const p = new THREE.Vector3(); m.getWorldPosition(p); return [p.x, p.y, p.z]; });
     const view = async (dx, dz) => {
       await H.aim(pg, tgt, [tgt[0] + dx, tgt[1] + 0.3, tgt[2] + dz]);
       await pg.waitForTimeout(600);
@@ -44,11 +44,7 @@
     check(near, 'AR near');
     check(far, 'AR far');
     const mean = a => a.reduce((s, x) => s + x.s, 0) / a.length;
-    ok(mean(far.arr) > mean(near.arr) * 1.5, `AR: the arrows are larger (drawn) far than near: ${mean(near.arr).toFixed(2)} → ${mean(far.arr).toFixed(2)}`);
-    // the screen size is steady where the limits do not cut it
-    const ratio = x => x.size / x.d;
-    const free = (n, f) => n.arr.map((x, i) => [x, f.arr[i]]).filter(([a, b]) => a.s > 0.4 && a.s < 2.9 && b.s > 0.4 && b.s < 2.9);
-    for (const [a, b] of free(near, far).slice(0, 3)) ok(Math.abs(ratio(a) / ratio(b) - 1) < 0.35, 'the same screen size near and far: ' + [ratio(a), ratio(b)]);
+    ok(mean(far.lab) > mean(near.lab) * 1.2, `AR: the labels are larger (drawn) far than near: ${mean(near.lab).toFixed(2)} → ${mean(far.lab).toFixed(2)}`);
     await pg.screenshot({ path: require('path').join(H.OUT, 'e485-ar-near.png') });
     await H.click(pg, '[data-ar="exit"]');
     // the 3D window

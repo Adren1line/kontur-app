@@ -21,13 +21,17 @@ export {
   sweepProfile,
   sync3D,
   sync3DBusy,
-  sync3DSoon
+  sync3DSoon,
+  wirePlain3
 } from './build.js';
 export { cutReset, cutSet } from './cutaway.js';
 export {
   flowFxFaultsOf,
+  flowFxFreeze,
+  flowFxHighlight,
   flowFxMode,
   flowFxOverview,
+  flowFxParticles,
   flowFxShow,
   flowFxState,
   flowFxSync,

@@ -85,11 +85,11 @@
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 23 / 70 | ок |
 | io | 2 | 5 / 25 | ок |
-| routing | 2 | 5 / 26 | ок |
+| routing | 2 | 5 / 27 | ок |
 | spec | 2 | 7 / 12 | ок |
 | uikit | 2 | 30 / 77 | ок |
 | view2d | 2 | 23 / 75 | ок |
-| view3d | 2 | 13 / 55 | ок |
+| view3d | 2 | 13 / 59 | ок |
 | building | 3a | 13 / 97 | ок |
 | drafting | 3a | 11 / 34 | ок |
 | electrical | 3b | 7 / 47 | ок |
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 862 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 873 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
@@ -165,7 +165,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 519 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 41 модулей, 14876 строк.
+Итого: 41 модулей, 14887 строк.
 <!-- auto:end -->
 
 ## Инварианты

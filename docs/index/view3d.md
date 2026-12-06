@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/view3d/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/view3d/build.js (1224 строк)
+### src/blocks/view3d/build.js (1242 строк)
 
 Builds three.js objects for entities and keeps the 3D scene in sync with the model
 
@@ -17,31 +17,32 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `buildSlab3` | 214 | э | 3D model of a slab (XT.slab.build3): extruded outline with holes, cut by CSG where walls of the level below rise through it (building 1) |
 | `buildDuct3` | 242 | э | 3D model of a duct (XT.duct.build3): rectangular body or swept round duct, flex, fittings, taps, penetrations (hvac 1) |
 | `buildDev3` | 329 | э | 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model (electrical 1) |
-| `buildWire3` | 336 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
-| `build3` | 360 | э | (shell 3, views 2, building 1) |
-| `sweepProfile` | 378 | э | (finishes 2) |
-| `buildDoor3` | 407 | э | (building 1) |
-| `buildWin3` | 471 | э | (building 1) |
-| `devMeshesGeneric` | 639 | — |  |
-| `disposeObj` | 741 | э | (shell 3, views 2, building 1) |
-| `sync3DSoon` | 749 | э | (shell 1) |
-| `sync3D` | 761 | э | (shell 4, views 2, building 1, drafting 1, plumbing 1) |
-| `sync3DBusy` | 768 | э | True while a sliced pass is still building (shell 1) |
-| `sync3DNext` | 776 | — |  |
-| `s3Stat` | 790 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
-| `sync3DPass` | 791 | — |  |
-| `sync3DPass0` | 812 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
-| `applySel3D` | 917 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 2, drafting 1, view2d 1) |
-| `hide3Pause` | 957 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
-| `hide3Resume` | 967 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
-| `sceneBox` | 971 | — |  |
-| `fitShadow` | 977 | — |  |
-| `camTo` | 992 | э | (shell 2, io 1) |
-| `setView` | 1026 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1) |
-| `devMeshes` | 1063 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
-| `key3` | 1077 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
-| `initBuild` | 1084 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `afterChange(order 40)` | 1224 | — |  |
+| `wirePlain3` | 341 | э | The line a cable route is drawn along when the engineering view is off: the plan points at the cable height, the drops inside the wall to t… (electrical 1) |
+| `buildWire3` | 358 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
+| `build3` | 368 | э | (shell 3, views 2, building 1) |
+| `sweepProfile` | 386 | э | (finishes 2) |
+| `buildDoor3` | 415 | э | (building 1) |
+| `buildWin3` | 479 | э | (building 1) |
+| `devMeshesGeneric` | 647 | — |  |
+| `disposeObj` | 749 | э | (shell 3, views 2, building 1) |
+| `sync3DSoon` | 757 | э | (shell 1) |
+| `sync3D` | 769 | э | (shell 4, views 2, building 1, drafting 1, plumbing 1) |
+| `sync3DBusy` | 776 | э | True while a sliced pass is still building (shell 1) |
+| `sync3DNext` | 784 | — |  |
+| `s3Stat` | 798 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
+| `sync3DPass` | 799 | — |  |
+| `sync3DPass0` | 820 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
+| `applySel3D` | 925 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 2, drafting 1, view2d 1) |
+| `hide3Pause` | 975 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
+| `hide3Resume` | 985 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
+| `sceneBox` | 989 | — |  |
+| `fitShadow` | 995 | — |  |
+| `camTo` | 1010 | э | (shell 2, io 1) |
+| `setView` | 1044 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1) |
+| `devMeshes` | 1081 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
+| `key3` | 1095 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
+| `initBuild` | 1102 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `afterChange(order 40)` | 1242 | — |  |
 
 ### src/blocks/view3d/cutaway.js (337 строк)
 
@@ -93,7 +94,7 @@ Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cu
 | `renderCapped` | 446 | — | Renders the scene clipped by `planes` (THREE.Plane[], keep the side the normals point to) and closes the cuts with section caps |
 | `renderScene` | 575 | э | Renders the scene; when the renderer has clipping planes, the cuts are capped (see renderCapped), otherwise a plain render (views 1) |
 
-### src/blocks/view3d/index.js (58 строк)
+### src/blocks/view3d/index.js (62 строк)
 
 Публичный API блока view3d; генерируется tools/imports.js — не править вручную
 
@@ -198,40 +199,50 @@ Registry of the WebGL renderers of the page
 | `glSweep` | 171 | э | One pass of the pool: an auxiliary renderer that has not been on screen or in use for its idle time is released (shell 1) |
 | `glStats` | 191 | э | The live contexts of the pool, for the diagnostics and the tests (shell 1) |
 
-### src/blocks/view3d/flow-fx.js (737 строк)
+### src/blocks/view3d/flow-fx.js (872 строк)
 
 Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `flowFxState` | 27 | э | State of the effect: `anim` — arrows move; `path` — the path on show; `external` — somebody else calls `flowFxTick` (AR) (views 2, shell 1) |
-| `flowFxDims` | 57 | — | True when the object of the element `id` must be dimmed because a path is on show and the element is not on it |
-| `tube` | 66 | — | Adds a tube piece (a thick segment a–b of radius r, 8 sides) to the arrays of a mesh: positions, ring normals and the uv (u — the distance… |
-| `tubeMat` | 148 | — | Shader material of a line: one per system colour / speed class, shared by the paths of one build (`sh.mats`) |
-| `rrect` | 178 | — | Draws a rounded rectangle path (the canvas of old Safari has no roundRect) |
-| `labelSprite` | 191 | — | Label sprite (two lines) at the point p of the model (mm): dark glass, a thin light frame, a bar of the system colour |
-| `release` | 232 | — | Releases the geometries, materials and textures of the objects under `g` (each once) and takes `g` out of its parent |
-| `flowFxDispose` | 249 | — | Removes the effect objects (geometry, materials, label textures) from the scene |
-| `actOf` | 256 | — | Opaque-ish scalar 0…1 of the load of a path: the program's number (`P.act`) or the middle when it has none |
-| `flowFxBuild` | 264 | — | Builds the effect group of a path: the glass pipe / cable, the arrows, and (not lite) the labels of the sources and the sinks; in the engin… |
-| `pointAt` | 376 | — | The point of a run at the distance s from its start (mm, [x, y, z]) |
-| `flowFxTick` | 386 | э | Puts the arrows in place for the time t (seconds): along the runs by the speed of the flow, still when the animation is off (shell 1, views 1) |
-| `flowFxScale` | 422 | — | Keeps the arrows and the labels at a steady size on the screen: scaled by the distance to the camera (the base size is the drawn one, the f… |
-| `uiHooks.flowFxScale` | 445 | — |  |
-| `flowFxLoop` | 447 | — | Internal frame loop of the 3D window while the arrows move (AR runs its own frames and calls flowFxTick) |
-| `flowFxShow` | 456 | э | Shows the path (null — hides it): the line, arrows and labels over the scene, the rest of the model dimmed (shell 1, views 1) |
-| `flowFxSync` | 472 | э | Takes the path from the selection: exactly one pipe or cable route selected shows its line, anything else hides it (shell 1, views 1) |
-| `seen` | 485 | — | True when the object of the element is on the screen (not hidden, not turned fully transparent by the layers of AR) |
-| `flowFxAll` | 502 | — | Overview of the flows (nothing is selected, the overview and the animation are on): light lines and arrows on every visible network of the… |
-| `flowFxOverview` | 541 | э | Turns the overview of all flows on or off (AR: on while the camera view is open) (views 1) |
-| `flowFxFaultsOf` | 550 | э | Faults of an element from the checks of the project: a pipe or a cable with a remark (warning or error), a «Не подключено» remark of any el… (views 1) |
-| `faultKind` | 557 | — | True when the issue `i` of the element `e` is a fault of a network the effect shows |
-| `faultCanvas` | 563 | — | Canvas of the fault mark: a red disc with a light ring and a warning triangle, a soft red glow round it |
-| `flowFxFaults` | 596 | — | Marks of the faults (AR): a red mark with the warning icon on the place of each fault — a line with no source (from the flow path), a pipe… |
-| `flowFxMode` | 699 | э | Sets the viewing mode: 'view' (no flow, the selected path stays lit), 'run' (the flow runs, all networks on show), 'eng' (the flow runs, th… (views 1) |
-| `flowFxToggle` | 731 | э | Turns the animation of the flow on or off (the path stays shown); returns the new state (shell 1, views 1) |
-| `uiHooks.flowFxDims` | 736 | — | applySel3D (build.js) asks the effect through the hooks: the dimming of the other objects and the path of the selection |
-| `uiHooks.flowFxSync` | 737 | — | → flowFxSync |
+| `flowFxState` | 33 | э | State of the effect: `hl` — the highlight of the path on the selection is on (the master switch: off — no path, no dimming, no glow, no flo… (views 2, shell 1) |
+| `flowFxDims` | 74 | — | True when the object of the element `id` must be dimmed because a path is on show and the element is not on it |
+| `flowFxBody` | 89 | — | Material of the body of a line of the path on show (a pipe or a cable of `P.ids`), or null for any other element |
+| `flowGlowMat` | 140 | — | Shader material of the glow: one per system colour and sprite size, shared by the paths of one build (`sh.mats`) |
+| `flowFxLimits` | 182 | — | Sets the shared uniforms of the glow for the renderer that draws it: the largest sprite is below the point size the device can draw (a spri… |
+| `rrect` | 196 | — | Draws a rounded rectangle path (the canvas of old Safari has no roundRect) |
+| `labelSprite` | 209 | — | Label sprite (two lines) at the point p of the model (mm): dark glass, a thin light frame, a bar of the system colour |
+| `release` | 250 | — | Releases the geometries, materials and textures of the objects under `g` (each once) and takes `g` out of its parent |
+| `flowFxDispose` | 267 | — | Removes the effect objects (geometry, materials, label textures) from the scene |
+| `actOf` | 274 | — | Opaque-ish scalar 0…1 of the load of a path: the program's number (`P.act`) or the middle when it has none |
+| `flowGlowBuild` | 282 | — | Builds the glow of a path: a cloud of particles along the axes of its runs, the colour of the system (`glow` in the list of the state keeps… |
+| `flowFxBuild` | 334 | — | Builds the effect group of a path: the glow cloud, and (not lite) the labels of the sources and the sinks; in the engineering mode also the… |
+| `pointAt` | 375 | — | The point of a run at the distance s from its start (mm, [x, y, z]) |
+| `flowGlowMul` | 388 | — | The particle budget factor of a set of paths: 1 while all fit into the budget of the screen (desktop / phone in AR), more when the lines ar… |
+| `flowFxParticles` | 395 | э | Number of the particles of the glow on the screen now (all the clouds of the effect) (shell 1) |
+| `flowFxTick` | 403 | э | Sets the glow for the time: the bands of light that run along a pipe and the white flashes on a cable (the pulse of a circuit goes from the… (shell 1, views 1) |
+| `flowFxFreeze` | 446 | э | Freezes the time of the effect: the bands of the pipes stand at the time `t` (s) and, when `age` is given, every circuit shows its flash at… (shell 1) |
+| `flowFxScale` | 463 | — | Keeps the arrows and the labels at a steady size on the screen: scaled by the distance to the camera (the base size is the drawn one, the f… |
+| `uiHooks.flowFxScale` | 485 | — |  |
+| `flowFxLoop` | 487 | — | Internal frame loop of the 3D window while the glow moves (AR runs its own frames and calls flowFxTick) |
+| `flowFxShow` | 496 | э | Shows the path (null — hides it): the glow and the labels over the scene, the rest of the model dimmed (shell 1, views 1) |
+| `flowFxSync` | 513 | э | Takes the path from the selection: exactly one pipe or cable route selected shows its line, anything else hides it (shell 1, views 1) |
+| `seen` | 526 | — | True when the object of the element is on the screen (not hidden, not turned fully transparent by the layers of AR) |
+| `flowFxAll` | 543 | — | Overview of the flows (nothing is selected, the highlight, the overview and the animation are on): the light of every visible network of th… |
+| `flowFxOverview` | 590 | э | Turns the overview of all flows on or off (AR: on while the camera view is open) (shell 1, views 1) |
+| `flowFxFaultsOf` | 599 | э | Faults of an element from the checks of the project: a pipe or a cable with a remark (warning or error), a «Не подключено» remark of any el… (views 1) |
+| `faultKind` | 606 | — | True when the issue `i` of the element `e` is a fault of a network the effect shows |
+| `faultCanvas` | 612 | — | Canvas of the fault mark: a red disc with a light ring and a warning triangle, a soft red glow round it |
+| `flowFxFaults` | 645 | — | Marks of the faults (AR): a red mark with the warning icon on the place of each fault — a line with no source (from the flow path), a pipe… |
+| `flowFxMode` | 748 | э | Sets the viewing mode: 'view' (no flow, the selected path stays lit), 'run' (the flow runs, all networks on show), 'eng' (the flow runs, th… (views 1) |
+| `flowFxToggle` | 781 | э | Turns the animation of the flow on or off (the path stays shown); returns the new state (shell 1, views 1) |
+| `flowFxSave` | 788 | — | Saves the switches of the effect for this user (a browser without storage just forgets them) |
+| `flowFxButtons` | 796 | — | The label of the button of the highlight switch: the state is in the text and in `aria-pressed` |
+| `flowFxHighlight` | 812 | э | Turns the highlight of pipes and cables on or off (the master switch; `on` omitted — the other way round) (shell 1, views 1) |
+| `flowFxInit` | 839 | — | Takes the saved choice of the user and the system wish for less motion (called once when the module loads) |
+| `uiHooks.flowFxDims` | 870 | — | applySel3D (build.js) asks the effect through the hooks: the dimming of the other objects and the path of the selection |
+| `uiHooks.flowFxBody` | 871 | — | → flowFxBody |
+| `uiHooks.flowFxSync` | 872 | — | → flowFxSync |
 
 ### src/blocks/view3d/hover-fx.js (69 строк)
 

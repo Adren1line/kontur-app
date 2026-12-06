@@ -115,7 +115,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | spec | 2 | 3 / 5 | ок |
 | uikit | 2 | 14 / 32 | ок |
 | view2d | 2 | 11 / 46 | ок |
-| view3d | 2 | 7 / 43 | ок |
+| view3d | 2 | 7 / 44 | ок |
 | building | 3a | 10 / 47 | ок |
 | drafting | 3a | 4 / 4 | ок |
 | electrical | 3b | 3 / 3 | мимо depends, между 3b |
@@ -153,7 +153,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/album-ui.js` | 434 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
 | `src/blocks/views/ar/ar-focus.js` | 181 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
-| `src/blocks/views/ar/ar.js` | 1730 | Дополненная реальность в браузере телефона, без приложений и сервера |
+| `src/blocks/views/ar/ar.js` | 1743 | Дополненная реальность в браузере телефона, без приложений и сервера |
 | `src/blocks/views/mf-iso.js` | 313 | The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi… |
 | `src/blocks/views/node.js` | 132 | Node views: wall build-up at large scale |
 | `src/blocks/views/pie3d.js` | 563 | Wall "pie" in 3D and layered walls for views |
@@ -172,7 +172,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1027 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 23 модулей, 12634 строк.
+Итого: 23 модулей, 12647 строк.
 <!-- auto:end -->
 
 ## Инварианты

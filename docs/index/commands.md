@@ -4,10 +4,10 @@
 
 | Команда | Псевдонимы | id | Название | Палитра: раздел → группа → «подпись» | Конструктор | Объявление | Блок | Регистрация |
 |---|---|---|---|---|---|---|---|---|
-| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1026 | view3d | src/blocks/commands/commands.js:1723 |
+| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1044 | view3d | src/blocks/commands/commands.js:1723 |
 | `3D-КУБ` | vbox, куб, 3dкуб | vbox | 3D-вид в кубе сечения + составные части объекта | Виды → 3D и инженерные → «3D-куб» | `mkVbox` | src/blocks/views/view3-entities.js:187 | views | src/blocks/views/view3-entities.js:358 |
-| `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:393 | views | src/blocks/views/ar/ar.js:1706 |
-| `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:107 | views | src/blocks/views/ar/ar.js:1701 |
+| `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:394 | views | src/blocks/views/ar/ar.js:1719 |
+| `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:108 | views | src/blocks/views/ar/ar.js:1714 |
 | `АДАПТЕР` | адаптер, пленум, камера, щелевая, plenum | plenum | Адаптер решётки со щелевой решёткой | Климат → Оборудование → «Адаптер» | `mkHvu()` | src/blocks/hvac/air-units.js:2218 | hvac | src/blocks/hvac/air-units.js:2674 |
 | `АДАПТЕРФЛАНЕЦ` | адаптерфланец, фланецпатрубка, rectflange | rflg | Адаптер-фланец патрубка машины | Климат → Прямоугольные детали → «Адаптер-фланец» | `mkHvu()` | src/blocks/hvac/air-units.js:2218 | hvac | src/blocks/hvac/rect-parts.js:54 |
 | `БОЙЛЕР` | boiler, бойлер, водонагреватель, накопительный | boiler | Водонагреватель накопительный: объём → размеры, группа безопасности | Сантехника → Оборудование → «Бойлер» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/appliances.js:1098 |
@@ -90,7 +90,7 @@
 | `ПЕРЕХОДКРУГ` | переходкруг, прямоугольникккругу, rectround | rrc | Переход прямоугольник–круг | Климат → Прямоугольные детали → «Пер. круг» | `mkHvu()` | src/blocks/hvac/air-units.js:2218 | hvac | src/blocks/hvac/rect-parts.js:20 |
 | `ПЕРЕХОДНИК` | переходник, редуктор, reducer | reducer | Переход диаметров | Климат → Детали → «Переход» | `mkHvu()` | src/blocks/hvac/air-units.js:2218 | hvac | src/blocks/hvac/air-units.js:2680 |
 | `ПЕРЕХОДПРЯМ` | переходпрямоугольный, переходпрям, rectreducer | rred | Переход прямоугольный | Климат → Прямоугольные детали → «Пер. прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2218 | hvac | src/blocks/hvac/rect-parts.js:14 |
-| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1026 | view3d | src/blocks/commands/commands.js:1731 |
+| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1044 | view3d | src/blocks/commands/commands.js:1731 |
 | `ПЛИНИЯ` | pl, pline, пл, плиния, полилиния | pline | Полилиния: отрезки, дуги, скругление | Черчение → Рисование → «Полилиния» | `mkPline` | src/blocks/drafting/polyline.js:162 | drafting | src/blocks/commands/commands.js:1670 |
 | `ПЛИТАПОТОЛКА` | ceilslab, плитапотолка, плита потолка, перекрытие сверху, потолочная плита | ceilslab | Плита потолка над этажом | Архитектура → Этажи и плиты → «Плита потолка» | `mkSlab()` | src/blocks/commands/commands.js:1519 | commands | src/blocks/commands/commands.js:1710 |
 | `ПЛОЩАДЬ` | aa, area, площадь, пл2 | area |  | — | `mkArea` | src/blocks/drafting/inquiry-commands.js:36 | drafting | src/blocks/drafting/inquiry-commands.js:112 |
@@ -100,6 +100,7 @@
 | `ПОДЕЛИТЬ` | div, divide, поделить | divide | Поделить / Разметить | Черчение → Изменение → «Поделить» | `mkDivide()` | src/blocks/drafting/draw-commands.js:472 | drafting | src/blocks/drafting/draw-commands.js:589 |
 | `ПОДОБИЕ` | o, offset, под, подобие, смещ, смещение | offset | Подобие: копия объекта со смещением на расстояние или через точку | Черчение → Изменение → «Подобие» | `mkOffset` | src/blocks/drafting/modify.js:109 | drafting | src/blocks/drafting/modify.js:1177 |
 | `ПОДПИСАТЬСИСТЕМУ` | подписать, подписатьсистему, выноски вентиляции | ventlabel | Подписать системы | Климат → Схемы → «Подписать» | `mkLabels` | src/blocks/hvac/air-units.js:2582 | hvac | src/blocks/hvac/air-units.js:2702 |
+| `ПОДСВЕТКА` | flowhl, подсветка, подсветкатрасс | flowhl | Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) | — | `flowFxHighlight()` | src/blocks/view3d/flow-fx.js:812 | views | src/blocks/views/ar/ar.js:1702 |
 | `ПОДСВЕТКА` | ledline, подсветка, лента, led | ledline | Подсветка полок и ниш (LED-лента в профиле) | Электрика → Свет → «Подсветка» | `mkLedLine` | src/blocks/electrical/led-lines.js:225 | electrical | src/blocks/electrical/led-lines.js:339 |
 | `ПОКАЗАТЬ ВСЁ` | z, ze, zoom, показать | zoomext | Показать всё | — | `zoomExtents()` | src/blocks/view2d/viewport.js:226 | view2d | src/blocks/commands/commands.js:1681 |
 | `ПОКРЫТИЕ` | wcalc, wificalc, покрытие, покрытиеwifi | wcalc | Покрытие Wi-Fi: карта сигнала с учётом стен и перекрытий | Электрика → Wi-Fi → «Покрытие» | `mkWcalc` | src/blocks/network/wifi-calc.js:462 | network | src/blocks/network/wifi-calc.js:527 |
@@ -146,7 +147,7 @@
 | `СОЕДИНИТЬСТОЯКИ` | ventlink, соединитьстояки, связьэтажей, стояксвязь | ventlink | Связь вентиляционных стояков соседних этажей | Климат → Вентиляция → «Связь этажей» | `mkVentLink` | src/blocks/hvac/vent-links.js:464 | hvac | src/blocks/hvac/vent-links.js:541 |
 | `СОПРЯЖЕНИЕ` | f, fillet, сопр, сопряжение, скругл | fillet | Сопряжение (скругление) | Черчение → Изменение → «Сопряжение» | `mkFillet()` | src/blocks/drafting/modify.js:775 | drafting | src/blocks/drafting/modify.js:1197 |
 | `СОСТЫКОВАТЬ` | joinwalls, состыковать, стыковка, соединить стены | joinwalls | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) | Архитектура → Стены и проёмы → «Стыковка» | `joinWallsCmd()` | src/blocks/building/walls/wall-autojoin.js:119 | building | src/blocks/building/walls/wall-autojoin.js:130 |
-| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1026 | view3d | src/blocks/commands/commands.js:1739 |
+| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1044 | view3d | src/blocks/commands/commands.js:1739 |
 | `СПЛАЙН` | spl, spline, спл, сплайн | spline | Сплайн | — | `mkSpline` | src/blocks/drafting/draw-commands.js:256 | drafting | src/blocks/drafting/draw-commands.js:552 |
 | `СТАДИЯ` | stage, стадия | stage | Новая стадия черчения: своя видимость, размеры и тексты | — | `stageAdd()` | src/blocks/drafting/stages.js:126 | drafting | src/blocks/drafting/stages.js:472 |
 | `СТЕНА` | wa, wall, ст, стена | wall | Стена | Архитектура → Стены и проёмы → «Стена» | `mkWall` | src/blocks/commands/commands.js:488 | commands | src/blocks/commands/commands.js:1705 |
@@ -162,13 +163,13 @@
 | `ТЕКСТ` | t, dt, text, те, текст | text | Текст | Черчение → Оформление → «Текст» | `mkText` | src/blocks/drafting/text.js:232 | drafting | src/blocks/commands/commands.js:1674 |
 | `ТЕЛЕВИЗОР` | tvset, телевизор, тв | tv | Телевизор и кронштейн | Интерьер → Мебель → «Телевизор» | `mkTV` | src/blocks/furniture/tv.js:314 | furniture | src/blocks/furniture/tv.js:370 |
 | `ТЕЛО` | gb, gbody, гклт, короб, камин, тело, solid | gbody | Тело — сложная геометрия: короб, подиум, ниша, камин (выдавливание, вырезы, материалы) | Конструкции → ГКЛ и тела → «Тело» | `mkGbody` | src/blocks/commands/element-commands.js:439 | commands | src/blocks/commands/element-commands.js:1540 |
-| `ТЕЧЕНИЕ` | flow, течение, поток | flow | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) | — | `flowFxToggle()` | src/blocks/view3d/flow-fx.js:731 | views | src/blocks/views/ar/ar.js:1689 |
+| `ТЕЧЕНИЕ` | flow, течение, поток | flow | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) | — | `flowFxToggle()` | src/blocks/view3d/flow-fx.js:781 | views | src/blocks/views/ar/ar.js:1690 |
 | `ТИПЫ СТЕН` | wt, типы, типстен | walltypes |  | — | `openWT()` | src/ui/wall-types-dialog.js:51 | shell | src/blocks/commands/commands.js:1767 |
 | `ТОЧКА` | po, point, точ, точка | point | Точка | Черчение → Рисование → «Точка» | `mkPoint` | src/blocks/drafting/draw-commands.js:287 | drafting | src/blocks/drafting/draw-commands.js:573 |
 | `ТРАП` | drain, трап, лоток | drain | Трап (Viega, MCH, TECE, точечный) | Сантехника → Канализация → «Трап» | `mkDrain` | src/blocks/plumbing/drains.js:551 | plumbing | src/blocks/plumbing/drains.js:558 |
 | `ТРЕК` | track, трек, шинопровод | track | Трековое освещение | Электрика → Свет → «Трек» | `mkTrack` | src/blocks/electrical/tracks.js:459 | electrical | src/blocks/electrical/tracks.js:1017 |
 | `ТРОЙНИК` | тройник, разветвитель, врезка, крестовина, tee | ductee | Тройник | Климат → Детали → «Тройник» | `mkHvu()` | src/blocks/hvac/air-units.js:2218 | hvac | src/blocks/hvac/air-units.js:2686 |
-| `ТРУБА` | pipe, тр, труба, трубопровод | pipe | Трубопровод ХВС/ГВС/К | Сантехника → Трубы → «Труба» | `pipePicker()` | src/blocks/plumbing/pipes.js:1530 | plumbing | src/blocks/plumbing/pipes.js:1646 |
+| `ТРУБА` | pipe, тр, труба, трубопровод | pipe | Трубопровод ХВС/ГВС/К | Сантехника → Трубы → «Труба» | `pipePicker()` | src/blocks/plumbing/pipes.js:1530 | plumbing | src/blocks/plumbing/pipes.js:1660 |
 | `УВЕЛИЧИТЬ` | len, lengthen, увеличить, увел | lengthen | Увеличить (изменить длину) | — | `mkLengthen` | src/blocks/drafting/modify-commands.js:380 | drafting | src/blocks/drafting/modify-commands.js:537 |
 | `УДАЛИТЬ УЧАСТОК ПРОФИЛЯ` | trimgap, удучасток | trimgap | Удалить участок плинтуса / профиля между двумя точками | — | `mkTrimGap` | src/blocks/finishes/trims.js:503 | finishes | src/blocks/finishes/trims.js:562 |
 | `УДЛИНИТЬ` | ex, extend, удл, удлинить | extend | Удлинить (Shift — обрезать) | — | `mkCut()` | src/blocks/drafting/modify.js:680 | drafting | src/blocks/drafting/modify.js:1192 |
@@ -179,7 +180,7 @@
 | `УТКА` | утка, jog | rjog | Утка прямоугольная (смещение) | Климат → Прямоугольные детали → «Утка» | `mkHvu()` | src/blocks/hvac/air-units.js:2218 | hvac | src/blocks/hvac/rect-parts.js:26 |
 | `ФАСКА` | cha, chamfer, фас, фаска | chamfer | Фаска | — | `mkFillet()` | src/blocks/drafting/modify.js:775 | drafting | src/blocks/drafting/modify.js:1202 |
 | `ФРЕОН` | фреон, фреонопровод, freon, медь | acfreon | Трасса фреона | Климат → Кондиционеры → «Фреон» | `mkAcl()` | src/blocks/hvac/ac-lines.js:575 | hvac | src/blocks/hvac/ac-lines.js:683 |
-| `ХОМУТЫ` | clamps, хомуты, хомут | clamps | Хомуты канализации: показывать и считать / выключить (при замерах) | Сантехника → Канализация → «clamps» | `log()` | src/blocks/uikit/messages.js:11 | plumbing | src/blocks/plumbing/pipes.js:1634 |
+| `ХОМУТЫ` | clamps, хомуты, хомут | clamps | Хомуты канализации: показывать и считать / выключить (при замерах) | Сантехника → Канализация → «clamps» | `log()` | src/blocks/uikit/messages.js:11 | plumbing | src/blocks/plumbing/pipes.js:1648 |
 | `ШТРИХ` | h, bh, hatch, штр, штрих, штриховка | hatch | Штриховка | Черчение → Рисование → «Штриховка» | `mkHatch` | src/blocks/drafting/draw-commands.js:333 | drafting | src/blocks/drafting/draw-commands.js:578 |
 | `ШУМОГЛУШИТЕЛЬ` | шумоглушитель, глушитель, csr, silencer | silencer | Шумоглушитель | Климат → Оборудование → «Глушитель» | `mkHvu()` | src/blocks/hvac/air-units.js:2218 | hvac | src/blocks/hvac/air-units.js:2658 |
 | `ЩИТ / КОРОБКА` | eq, щит, коробка | eq | Щит, распаячная коробка | Электрика → Щит и кабели → «Щит» | `mkDevice()` | src/blocks/commands/commands.js:791 | commands | src/blocks/commands/commands.js:1759 |

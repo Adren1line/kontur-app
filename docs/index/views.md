@@ -139,82 +139,83 @@ Windows of the album design: the editor «Оформление альбома…
 | `renderList` | 337 | — |  |
 | `uiHooks.openArNotes` | 425 | — | → openArNotes |
 
-### src/blocks/views/ar/ar.js (1730 строк)
+### src/blocks/views/ar/ar.js (1743 строк)
 
 Дополненная реальность в браузере телефона, без приложений и сервера
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `arCfg` | 53 | в |  |
-| `arAnchors` | 59 | — | The three anchors of the current level, in order A, B, C (or fewer) |
-| `XT.arpt` | 62 | — |  |
-| `mkArPts` | 107 | — |  |
-| `arSolve` | 139 | — | Best similarity transform F ≈ s·R(φ)·M + t of 2D point pairs (Umeyama): { s, phi, tx, ty, rms } |
-| `arGeoToPlan` | 176 | — | Plan point (mm) in GPS terms: offset in metres east / north from the geo anchor, turned by the plan north |
-| `freshAR` | 189 | — | A clean state of the AR session: every field a session may touch, so that nothing of the previous one survives |
-| `resetAR` | 248 | — | Puts every field of the session back to its initial value (the object itself stays: tests and the focus module hold it) |
-| `Toff` | 254 | — |  |
-| `m3` | 256 | — | Model point (mm, plan) → model in three units (m, Y up), before the calibration |
-| `el` | 258 | — |  |
-| `arCss` | 264 | — |  |
-| `msg` | 348 | — |  |
-| `modeBtns` | 352 | — | Lights the button of the viewing mode in the bar and the «Течение» button of the card |
-| `setBtns` | 358 | — |  |
-| `arCamPause` | 371 | — | Stops the camera of the AR session (the tab is hidden or being left); the session stays open |
-| `arCamVis` | 378 | — | The camera follows the visibility of the tab: off while hidden, on again when the AR view is shown |
-| `arStart` | 393 | э | Opens AR (shell 1) |
-| `noNetsHint` | 570 | — | With the flow on and no network in the project, the arrows have nothing to show: say so (the hint of the free view comes back after a few s… |
-| `camReason` | 581 | — | The reason the camera did not start, in words: the refusal, no https, no camera, no API |
-| `arRenderer` | 593 | — | The one renderer of the AR view, created on the first entry and kept: a lost context drops it so that the next entry makes a new one |
-| `arStop` | 613 | — |  |
-| `onResize` | 660 | — |  |
-| `arLayout` | 680 | — | Places what floats over the picture: the panels start under the button bar and the status, end above the plaque of the object, the hint sta… |
-| `uiHooks.arLayout` | 696 | — | → arLayout |
-| `onOri` | 699 | — |  |
-| `sensorsBack` | 712 | — | The sensors answered after all: the «do not respond» message goes away, the gyro mode is back |
-| `onOriAbs` | 719 | — | Some Android browsers send only the absolute (compass) event: use it if the relative one is silent |
-| `startSensor` | 724 | — | Chrome on Android: the orientation sensor API, if the classic event does not come |
-| `status` | 746 | — | The state of the camera and the sensors, shown in the corner |
-| `askSensors` | 775 | — | Asks the sensors again inside a tap; then waits for the first reading |
-| `sensorProbe` | 807 | — | What the browser gives this page: secure context, frame, policy, permissions, a live reading |
-| `openSensorCheck` | 903 | — | The check dialog (from the AR screen or the menu): a window on the common frame (openWindow, over the AR view), its rules are in zz-windows… |
-| `oriQuat` | 942 | — | Camera quaternion of the phone's back camera from alpha / beta / gamma (Y up, heading arbitrary) |
-| `onMotion` | 959 | — |  |
-| `moveCam` | 975 | — | Moves the camera in the floor plane: right, forward (metres) by the current heading |
-| `startFree` | 992 | — | Starts the free view: the camera stands in the model at the eye height, the joystick walks; picking, notes and the flow work |
-| `cancelCalib` | 1015 | — | Leaves the binding without finishing it: back to the previous binding or to the free view |
-| `startCalib` | 1030 | — |  |
-| `calibText` | 1040 | — |  |
-| `floorAtCenter` | 1047 | — | Floor point under the crosshair: WebXR hit, or the ray from the camera to the floor at the eye height |
-| `markPoint` | 1054 | — |  |
-| `solveCalib` | 1072 | — |  |
-| `setWorld` | 1121 | — |  |
-| `relocate` | 1129 | — | Quick fix of the position by one anchor (keeps the turn): aim at it and press |
-| `startXR` | 1147 | — |  |
-| `toggleGps` | 1197 | — |  |
-| `arLoop` | 1234 | — |  |
-| `arGrpOf` | 1292 | — |  |
-| `applyLayerOps` | 1296 | — |  |
-| `restoreLayerOps` | 1336 | — |  |
-| `layersPanel` | 1346 | — |  |
-| `morePanel` | 1363 | — |  |
-| `infoCard` | 1379 | — |  |
-| `showPanel` | 1405 | — |  |
-| `isFx` | 1423 | — | True for the objects of the path / hover effects (they are not part of the model, a ray passes through) |
-| `arPickAt` | 1427 | — |  |
-| `arPick` | 1461 | — | Selects the element under the crosshair (nothing there — clears the selection), then shows its path and refreshes the layers |
-| `arNoteHere` | 1472 | — | Starts a note at the surface point under the crosshair: the object, the point and the camera frame go into the form |
-| `arShot` | 1483 | — | Snapshot of the camera and the model (JPEG, ≤ 720 px) for a note |
-| `arState` | 1504 | э | The live AR session object (tests and the focus module read it; nothing outside the block writes to it) (shell 1) |
-| `bindUi` | 1507 | — |  |
-| `toggle` | 1665 | — |  |
-| `uiHooks.arRefreshPanel` | 1674 | — |  |
-| `uiHooks.arShowPanel` | 1679 | — |  |
-| `uiHooks.arMsg` | 1683 | — | → msg |
-| `uiHooks.arSensorCheck` | 1684 | — |  |
-| `defineTools: flow` | 1688 | — | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) |
-| `defineTools: arpt` | 1700 | — | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру |
-| `defineTools: ar` | 1705 | — | Дополненная реальность: модель поверх камеры телефона |
+| `arCfg` | 54 | в |  |
+| `arAnchors` | 60 | — | The three anchors of the current level, in order A, B, C (or fewer) |
+| `XT.arpt` | 63 | — |  |
+| `mkArPts` | 108 | — |  |
+| `arSolve` | 140 | — | Best similarity transform F ≈ s·R(φ)·M + t of 2D point pairs (Umeyama): { s, phi, tx, ty, rms } |
+| `arGeoToPlan` | 177 | — | Plan point (mm) in GPS terms: offset in metres east / north from the geo anchor, turned by the plan north |
+| `freshAR` | 190 | — | A clean state of the AR session: every field a session may touch, so that nothing of the previous one survives |
+| `resetAR` | 249 | — | Puts every field of the session back to its initial value (the object itself stays: tests and the focus module hold it) |
+| `Toff` | 255 | — |  |
+| `m3` | 257 | — | Model point (mm, plan) → model in three units (m, Y up), before the calibration |
+| `el` | 259 | — |  |
+| `arCss` | 265 | — |  |
+| `msg` | 349 | — |  |
+| `modeBtns` | 353 | — | Lights the button of the viewing mode in the bar and the «Течение» button of the card |
+| `setBtns` | 359 | — |  |
+| `arCamPause` | 372 | — | Stops the camera of the AR session (the tab is hidden or being left); the session stays open |
+| `arCamVis` | 379 | — | The camera follows the visibility of the tab: off while hidden, on again when the AR view is shown |
+| `arStart` | 394 | э | Opens AR (shell 1) |
+| `noNetsHint` | 571 | — | With the flow on and no network in the project, the arrows have nothing to show: say so (the hint of the free view comes back after a few s… |
+| `camReason` | 582 | — | The reason the camera did not start, in words: the refusal, no https, no camera, no API |
+| `arRenderer` | 594 | — | The one renderer of the AR view, created on the first entry and kept: a lost context drops it so that the next entry makes a new one |
+| `arStop` | 614 | — |  |
+| `onResize` | 661 | — |  |
+| `arLayout` | 681 | — | Places what floats over the picture: the panels start under the button bar and the status, end above the plaque of the object, the hint sta… |
+| `uiHooks.arLayout` | 697 | — | → arLayout |
+| `onOri` | 700 | — |  |
+| `sensorsBack` | 713 | — | The sensors answered after all: the «do not respond» message goes away, the gyro mode is back |
+| `onOriAbs` | 720 | — | Some Android browsers send only the absolute (compass) event: use it if the relative one is silent |
+| `startSensor` | 725 | — | Chrome on Android: the orientation sensor API, if the classic event does not come |
+| `status` | 747 | — | The state of the camera and the sensors, shown in the corner |
+| `askSensors` | 776 | — | Asks the sensors again inside a tap; then waits for the first reading |
+| `sensorProbe` | 808 | — | What the browser gives this page: secure context, frame, policy, permissions, a live reading |
+| `openSensorCheck` | 904 | — | The check dialog (from the AR screen or the menu): a window on the common frame (openWindow, over the AR view), its rules are in zz-windows… |
+| `oriQuat` | 943 | — | Camera quaternion of the phone's back camera from alpha / beta / gamma (Y up, heading arbitrary) |
+| `onMotion` | 960 | — |  |
+| `moveCam` | 976 | — | Moves the camera in the floor plane: right, forward (metres) by the current heading |
+| `startFree` | 993 | — | Starts the free view: the camera stands in the model at the eye height, the joystick walks; picking, notes and the flow work |
+| `cancelCalib` | 1016 | — | Leaves the binding without finishing it: back to the previous binding or to the free view |
+| `startCalib` | 1031 | — |  |
+| `calibText` | 1041 | — |  |
+| `floorAtCenter` | 1048 | — | Floor point under the crosshair: WebXR hit, or the ray from the camera to the floor at the eye height |
+| `markPoint` | 1055 | — |  |
+| `solveCalib` | 1073 | — |  |
+| `setWorld` | 1122 | — |  |
+| `relocate` | 1130 | — | Quick fix of the position by one anchor (keeps the turn): aim at it and press |
+| `startXR` | 1148 | — |  |
+| `toggleGps` | 1198 | — |  |
+| `arLoop` | 1235 | — |  |
+| `arGrpOf` | 1293 | — |  |
+| `applyLayerOps` | 1297 | — |  |
+| `restoreLayerOps` | 1337 | — |  |
+| `layersPanel` | 1347 | — |  |
+| `morePanel` | 1364 | — |  |
+| `infoCard` | 1380 | — |  |
+| `showPanel` | 1406 | — |  |
+| `isFx` | 1424 | — | True for the objects of the path / hover effects (they are not part of the model, a ray passes through) |
+| `arPickAt` | 1428 | — |  |
+| `arPick` | 1462 | — | Selects the element under the crosshair (nothing there — clears the selection), then shows its path and refreshes the layers |
+| `arNoteHere` | 1473 | — | Starts a note at the surface point under the crosshair: the object, the point and the camera frame go into the form |
+| `arShot` | 1484 | — | Snapshot of the camera and the model (JPEG, ≤ 720 px) for a note |
+| `arState` | 1505 | э | The live AR session object (tests and the focus module read it; nothing outside the block writes to it) (shell 1) |
+| `bindUi` | 1508 | — |  |
+| `toggle` | 1666 | — |  |
+| `uiHooks.arRefreshPanel` | 1675 | — |  |
+| `uiHooks.arShowPanel` | 1680 | — |  |
+| `uiHooks.arMsg` | 1684 | — | → msg |
+| `uiHooks.arSensorCheck` | 1685 | — |  |
+| `defineTools: flow` | 1689 | — | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) |
+| `defineTools: flowhl` | 1701 | — | Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) |
+| `defineTools: arpt` | 1713 | — | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру |
+| `defineTools: ar` | 1718 | — | Дополненная реальность: модель поверх камеры телефона |
 
 ### src/blocks/views/mf-iso.js (313 строк)
 

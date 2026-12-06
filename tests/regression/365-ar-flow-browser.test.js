@@ -1,4 +1,4 @@
-// AR with a fake camera: a selected pipe lights its path in the camera picture, the arrows run (the AR loop drives them), the plaque has the summary of the
+// AR with a fake camera: a selected pipe lights its path in the camera picture, the glow runs (the AR loop drives it), the plaque has the summary of the
 // path and the «Течение» button, «Снять» clears the selection and the path, after AR the 3D window drives the animation again. Picture: tests/out/e364-ar-flow.png.
 (async () => {
   try {
@@ -27,8 +27,8 @@
       await pg.goto(`http://127.0.0.1:${srv.address().port}/kontur.html`);
       await pg.waitForFunction(() => window.__kontur && window.__kontur.sample, null, { timeout: 60000 });
       await pg.evaluate(() => window.__kontur.sample('villa'));
-      const pos = () => pg.evaluate(() => window.__kontur.flowFxState.markers.slice(0, 8).map(k => [k.m.position.x, k.m.position.y, k.m.position.z]));
-      const moved = (a, c) => a.some((p, i) => Math.hypot(p[0] - c[i][0], p[1] - c[i][1], p[2] - c[i][2]) > 20);
+      const pos = () => pg.evaluate(() => window.__kontur.flowFxState.t);
+      const moved = (a, c) => Math.abs(c - a) > 0.1;
       // AR: a selected pipe lights its path in the camera picture
       await pg.evaluate(() => {
         const K = window.__kontur;
@@ -47,14 +47,14 @@
         await pg.waitForTimeout(600);
       };
       // free view first (no binding): the overview of the flows runs on every network, nothing is dimmed
-      const ov = await pg.evaluate(() => { const K = window.__kontur, F = K.flowFxState, A = K.arState(); return { calib: !!A.calib, solved: !!A.solved, markers: F.markers.length, path: !!F.path, all: !!F.allKey }; });
+      const ov = await pg.evaluate(() => { const K = window.__kontur, F = K.flowFxState, A = K.arState(); return { calib: !!A.calib, solved: !!A.solved, markers: K.flowFxParticles(), path: !!F.path, all: !!F.allKey }; });
       ok(!ov.calib && !ov.solved, 'AR opens in the free view, the binding is not forced: ' + JSON.stringify(ov));
-      ok(ov.all && ov.markers > 20 && !ov.path, 'the overview: arrows on all networks without a selection: ' + JSON.stringify(ov));
+      ok(ov.all && ov.markers > 200 && !ov.path, 'the overview: the glow on all networks without a selection: ' + JSON.stringify(ov));
       await pg.screenshot({ path: path.join(OUT, 'e365-ar-free-overview.png') });
       await pg.click('[data-ar="flow"]');
-      ok(await pg.evaluate(() => !window.__kontur.flowFxState.allKey && !window.__kontur.flowFxState.markers.length), '«Течение» off hides the overview');
+      ok(await pg.evaluate(() => !window.__kontur.flowFxState.allKey && window.__kontur.flowFxParticles() === 0), '«Течение» off hides the overview');
       await pg.click('[data-ar="flow"]');
-      ok(await pg.evaluate(() => window.__kontur.flowFxState.markers.length > 20), '«Течение» on brings it back');
+      ok(await pg.evaluate(() => window.__kontur.flowFxParticles() > 200), '«Течение» on brings it back');
       // the binding is started by the button and can be cancelled
       await pg.click('[data-ar="calib"]');
       ok(await pg.evaluate(() => !!window.__kontur.arState().calib), '«Привязка» starts the binding');
@@ -68,10 +68,10 @@
       await pg.click('[data-lall="0.4"]');
       await pg.click('[data-ar="layers"]');
       await aim([1.8 - 2, 0.04, -6.8 - 1], [-1.1, 1.7, -7.2]);
-      const AR1 = await pg.evaluate(() => { const K = window.__kontur, F = K.flowFxState; return { path: !!F.path, m: F.markers.length, ext: F.external, loop: F.loop, par: F.group && F.group.parent === K.V3.root, inWorld: K.arState().world.children.includes(K.V3.root) }; });
-      ok(AR1.path && AR1.m > 5 && AR1.ext && AR1.inWorld && AR1.par, 'the path is in the AR picture: ' + JSON.stringify(AR1));
+      const AR1 = await pg.evaluate(() => { const K = window.__kontur, F = K.flowFxState; return { path: !!F.path, m: K.flowFxParticles(), ext: F.external, loop: F.loop, par: F.group && F.group.parent === K.V3.root, inWorld: K.arState().world.children.includes(K.V3.root) }; });
+      ok(AR1.path && AR1.m > 50 && AR1.ext && AR1.inWorld && AR1.par, 'the path is in the AR picture: ' + JSON.stringify(AR1));
       const a1 = await pos(); await pg.waitForTimeout(500); const a2 = await pos();
-      ok(moved(a1, a2), 'the arrows run in AR (the AR loop drives them)');
+      ok(moved(a1, a2), 'the glow runs in AR (the AR loop drives it)');
       await pg.screenshot({ path: path.join(OUT, 'e364-ar-flow.png') });
       // nothing under the crosshair: the plaque keeps the selected pipe
       // (an open panel switches the crosshair search off)

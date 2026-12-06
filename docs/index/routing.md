@@ -89,7 +89,7 @@ Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes
 | `flOf` | 455 | — |  |
 | `defineTools: fout` | 572 | — | Напольная розетка / лючок / вывод |
 
-### src/blocks/routing/index.js (50 строк)
+### src/blocks/routing/index.js (58 строк)
 
 Публичный API блока routing; генерируется tools/imports.js — не править вручную
 
@@ -104,22 +104,29 @@ Position designations of the panel apparatus (ГОСТ 2.710, through numbering 
 | `planMods` | 52 | — | The modules «Собрать щит» puts for the groups, in its order (without power supplies and buses): [{ id, k, g }] |
 | `panelDesignations` | 78 | э | Designations of the panel apparatus, numbered through the panel in the order of the modules: QF1, QF2…, QD1…, FV1… Returns { byMod: Map(mod… (electrical 1, views 1) |
 
-### src/blocks/routing/flow-path.js (293 строк)
+### src/blocks/routing/flow-path.js (434 строк)
 
 «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `flowProvider` | 28 | э | Registers the tracer of the element type `type`: a function (element) → FlowPath or null (the element has no flow) (electrical 1, plumbing 1) |
-| `hasFlow` | 32 | — | True when the element type has a flow tracer (a pipe, a cable route) |
-| `flowPathOf` | 36 | э | Flow path of the element (the whole line it belongs to, oriented), or null; kept per document version (C6) (electrical 1, plumbing 1, shell 1) |
-| `uiHooks.flowPathOf` | 53 | — | → flowPathOf |
-| `flowInfoProvider` | 58 | э | Registers the data provider of the element type `type`: a function (element) → { rows, tag } or null (electrical 1, plumbing 1) |
-| `flowInfoOf` | 63 | — | Data of the line piece for the card: { rows: [[name, value, 'bad'?]], tag } or null; kept per document version (C6) |
-| `uiHooks.flowInfoOf` | 80 | — | → flowInfoOf |
-| `d2` | 83 | — | Distance between two [x, y, …] points in the plan (mm) |
-| `flowPlen` | 85 | э | Length of a polyline of [x, y, z] points in the plan (mm) (electrical 1, plumbing 1) |
-| `segNear` | 91 | — | Nearest point of the segment a–b to p in the plan: { q: [x, y, z], t } (t — the share along the segment, 0…1) |
-| `subLine` | 99 | — | The part of a polyline between the plan-distances s0 and s1 from its start (with the cut points interpolated) |
-| `flowSolve` | 130 | э | Orients the line network that contains the line `start` (electrical 1, plumbing 1) |
-| `nodeKey` | 291 | — | Node key of the end `i` (0 — first, 1 — last point) of the line L as resolved in `ends` |
+| `d3` | 27 | — | Distance between two [x, y, z] points (mm) |
+| `nearOnLine` | 29 | — | Nearest point of a 3D polyline to p: { s (distance along the line from its start), d (distance to it), i (segment), q (point) } |
+| `lineBetween` | 53 | — | The part of a 3D polyline between the distances s0 and s1 from its start; runs backwards when s0 > s1 |
+| `flowAxisFit` | 89 | э | Fits a run of the flow path to the drawn axis of its element: the part of the axis between the points nearest to the two ends of the run (`… (electrical 1, plumbing 1) |
+| `flowProvider` | 155 | э | Registers the tracer of the element type `type`: a function (element) → FlowPath or null (the element has no flow) (electrical 1, plumbing 1) |
+| `hasFlow` | 159 | — | True when the element type has a flow tracer (a pipe, a cable route) |
+| `flowPathOf` | 163 | э | Flow path of the element (the whole line it belongs to, oriented), or null; kept per document version (C6) (electrical 1, plumbing 1, shell 1) |
+| `uiHooks.flowPathOf` | 180 | — | → flowPathOf |
+| `uiHooks.flowEpoch` | 181 | — |  |
+| `flowPathsDrop` | 186 | э | Drops the memory of the flow paths and of the piece data (they are kept per document version): called when something the drawn axis depends… (shell 1) |
+| `bus.on('libmodel')` | 191 | — |  |
+| `flowInfoProvider` | 199 | э | Registers the data provider of the element type `type`: a function (element) → { rows, tag } or null (electrical 1, plumbing 1) |
+| `flowInfoOf` | 204 | — | Data of the line piece for the card: { rows: [[name, value, 'bad'?]], tag } or null; kept per document version (C6) |
+| `uiHooks.flowInfoOf` | 221 | — | → flowInfoOf |
+| `d2` | 224 | — | Distance between two [x, y, …] points in the plan (mm) |
+| `flowPlen` | 226 | э | Length of a polyline of [x, y, z] points in the plan (mm) (electrical 1, plumbing 1) |
+| `segNear` | 232 | — | Nearest point of the segment a–b to p in the plan: { q: [x, y, z], t } (t — the share along the segment, 0…1) |
+| `subLine` | 240 | — | The part of a polyline between the plan-distances s0 and s1 from its start (with the cut points interpolated) |
+| `flowSolve` | 271 | э | Orients the line network that contains the line `start` (electrical 1, plumbing 1) |
+| `nodeKey` | 432 | — | Node key of the end `i` (0 — first, 1 — last point) of the line L as resolved in `ends` |

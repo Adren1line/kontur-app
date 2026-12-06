@@ -12,7 +12,7 @@
 
 Пул WebGL-контекстов (gl-pool.js): основной рендерер 3D — единственный постоянный контекст; вспомогательные (окно объекта, щит, «пирог» стены, листы, миниатюры каталога, AR) создаются через `glCreate` и отдаются (forceContextLoss), когда их холст скрыт дольше 8 с; владелец получает `onRelease` и строит новый при следующем использовании. На телефоне (`data-form="phone"`): pixelRatio ≤ 1,5 (≤ 1,25 при сцене больше 600 тыс. треугольников, ≤ 1 при 1,5 млн), лёгкая сборка (`meshState.lite`: без деталей «только вблизи», TQK 1, до 28 граней, грубые рёбра гофры), одинаковые геометрии общие (`geoRelease` вместо `dispose`). Потеря контекста: сообщение в `#v3msg` и перерисовка при возврате.
 
-Путь и течение (flow-fx.js): подсветка пути выделенной трубы или провода поверх сцены, остальное приглушено, бегущие стрелки по ходу потока и подписи приёмников; кнопка «Течение» / команда ТЕЧЕНИЕ выключает анимацию. Подсветка объекта под перекрестием AR — hover-fx.js.
+Путь и течение (flow-fx.js, расчёт без three.js — flow-glow.js): подсветка пути выделенной трубы или провода поверх сцены облаком частиц (THREE.Points, мягкие спрайты) по осевой нарисованного элемента, остальное приглушено, у проводов вспышка белого света от щита до потребителей и обратно раз в 5–10 с, у труб полосы по ходу потока, подписи приёмников; тело линий пути — сплошное, плоским цветом системы (ядро облака), у выбранной светлее, спрайты не меньше пяти шагов и не больше предела точки устройства, в AR вплотную свет гаснет; кнопка «Течение» / команда ТЕЧЕНИЕ выключает движение, кнопка «Подсветка трасс» / команда ПОДСВЕТКА — весь эффект (выбор запоминается в браузере). Подсветка объекта под перекрестием AR — hover-fx.js.
 
 <!-- auto:begin -->
 <!-- Раздел создаётся командой `node tools/block-docs.js`; правьте block.json и код, а не этот текст. -->
@@ -31,7 +31,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view3d/index.js` (67 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (26 из 93) используются только внутри блока.
+Точка входа блока — `src/blocks/view3d/index.js` (71 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (26 из 97) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -57,11 +57,15 @@
 | `sync3D` | `src/blocks/view3d/build.js` | shell (4), views (2), building (1), drafting (1), plumbing (1) |
 | `sync3DBusy` | `src/blocks/view3d/build.js` | shell (1) |
 | `sync3DSoon` | `src/blocks/view3d/build.js` | shell (1) |
+| `wirePlain3` | `src/blocks/view3d/build.js` | electrical (1) |
 | `cutReset` | `src/blocks/view3d/cutaway.js` | views (1) |
 | `cutSet` | `src/blocks/view3d/cutaway.js` | views (1) |
 | `flowFxFaultsOf` | `src/blocks/view3d/flow-fx.js` | views (1) |
+| `flowFxFreeze` | `src/blocks/view3d/flow-fx.js` | shell (1) |
+| `flowFxHighlight` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
 | `flowFxMode` | `src/blocks/view3d/flow-fx.js` | views (1) |
-| `flowFxOverview` | `src/blocks/view3d/flow-fx.js` | views (1) |
+| `flowFxOverview` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
+| `flowFxParticles` | `src/blocks/view3d/flow-fx.js` | shell (1) |
 | `flowFxShow` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
 | `flowFxState` | `src/blocks/view3d/flow-fx.js` | views (2), shell (1) |
 | `flowFxSync` | `src/blocks/view3d/flow-fx.js` | shell (1), views (1) |
@@ -147,19 +151,19 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/view3d/build.js` | 1224 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
+| `src/blocks/view3d/build.js` | 1242 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 337 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
-| `src/blocks/view3d/flow-fx.js` | 737 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
+| `src/blocks/view3d/flow-fx.js` | 872 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
 | `src/blocks/view3d/hover-fx.js` | 69 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
-| `src/blocks/view3d/index.js` | 58 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
+| `src/blocks/view3d/index.js` | 62 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view3d/network-view.js` | 161 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
 | `src/blocks/view3d/scene.js` | 697 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 583 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 
-Итого: 11 модулей, 4487 строк.
+Итого: 11 модулей, 4644 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -172,7 +176,7 @@
 - Срез стен по высоте (cutaway.js, `renderCut`): стены закрываются послойными заглушками (`cutCaps`), остальные подрезанные элементы (колонны, ригели) — теми же stencil-заглушками `renderScene` (цвет материала; крышку получают типы с хуком `XT.<тип>.cutSpan` — колонна, ригель; стены и прочее пропускаются через `skip`). Ригель целиком выше среза скрыт (в зоне среза и всегда, пока камера над ним), ригель через плоскость среза подрезан, как колонна; потолок и перекрытие над этажом скрыты, пока камера выше них.
 - Качество поверхности автоматическое по расстоянию или фиксированное (view3d/quality.js).
 - В проекте сосуществуют два 3D-подхода: three.js для основной сцены и собственный WebGL для редакторов коллектора и кухни (ARCHITECTURE, раздел 9). Блок относится к первому.
-- Эффект пути живёт в группе `V3.root` с пометкой `userData.fx` (и рёбра подсветки hover-fx): выбор лучом такие объекты пропускает. Приглушение остальных — через `applySel3D` (хуки `uiHooks.flowFxDims`, `uiHooks.flowFxSync`), путь берётся из `uiHooks.flowPathOf` (routing); свой цикл кадров эффект гасит, если стрелки двигает AR (`flowFxState.external`).
+- Эффект пути живёт в группе `V3.root` с пометкой `userData.fx` (и рёбра подсветки hover-fx): выбор лучом такие объекты пропускает. Приглушение остальных — через `applySel3D` (хуки `uiHooks.flowFxDims`, `uiHooks.flowFxSync`), путь берётся из `uiHooks.flowPathOf` (routing); свой цикл кадров эффект гасит, если свечение двигает AR (`flowFxState.external`).
 
 ## Типовые задачи → куда смотреть
 
@@ -184,7 +188,7 @@
 - точки на поверхностях и 3D-привязки → src/blocks/view3d/placing.js
 - сцена, материалы, группы мешей, состояние 3D-вида → src/blocks/view3d/scene.js
 - качество поверхности → src/blocks/view3d/quality.js
-- подсветка пути трубы или провода, бегущие стрелки, подписи приёмников, кнопка «Течение» → src/blocks/view3d/flow-fx (`flowFxShow`, `flowFxSync`, `flowFxToggle`); подсветка объекта под прицелом → src/blocks/view3d/hover-fx (`hoverFxSet`)
+- подсветка пути трубы или провода облаком частиц, вспышка электрики, подписи приёмников, кнопки «Течение» и «Подсветка трасс» → src/blocks/view3d/flow-fx (`flowFxShow`, `flowFxSync`, `flowFxToggle`, `flowFxHighlight`), числа и расписание вспышек — src/blocks/view3d/flow-glow (`GLOW`, `pulseClock`, `glowLayout`); подсветка объекта под прицелом → src/blocks/view3d/hover-fx (`hoverFxSet`)
 
 ## Тесты
 

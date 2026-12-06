@@ -21,15 +21,26 @@
 import { S, documentState, uiHooks, visible } from '../../core/document.js';
 import { $ } from '../../core/env.js';
 import { applySel3D } from './build.js';
+import { GLOW, glowLayout, glowLen, glowStep, pulseClock, pulseGain, pulseLife, pulseSpeed } from './flow-glow.js';
 import { V3, req3 } from './scene.js';
 
-/** State of the effect: `anim` — arrows move; `path` — the path on show; `external` — somebody else calls `flowFxTick` (AR). */
+/**
+ * State of the effect: `hl` — the highlight of the path on the selection is on (the master switch: off — no path, no dimming, no
+ * glow, no flow); `anim` — the glow moves (bands, flashes); `path` — the path on show; `external` — somebody else calls `flowFxTick`
+ * (AR); `glows` — the particle clouds the frame loop drives; `seed` — seed of the flash intervals; `freeze` — a frozen time (tests,
+ * pictures), null when the time runs, `flashAge` — the frozen age of the flash, s; `reduced` — the system asks for less motion: the glow stands still.
+ */
 export const flowFxState = {
+  hl: true,
   anim: true,
   mode: 'run',
   path: null,
   group: null,
-  markers: [],
+  glows: [],
+  seed: GLOW.seed,
+  freeze: null,
+  flashAge: null,
+  reduced: false,
   t: 0,
   loop: 0,
   external: false,
@@ -52,127 +63,134 @@ export const flowFxState = {
 
 /** The time of the shaders, s: one object shared by all the materials of the effect. */
 const FX_T = { value: 0 };
+/** Shared uniforms of the glow: the strength of the light (AR), the smallest and the largest sprite on the screen, px. */
+const FX_AR = { value: 1 };
+const FX_MINPX = { value: 3 };
+const FX_MAXPX = { value: 120 };
+/** Sprite width on the screen (px) from which the light fades towards the camera (the glow of a line seen from very near is not a wall of light). */
+const FX_NEAR = { value: 80 };
 
 /** True when the object of the element `id` must be dimmed because a path is on show and the element is not on it. */
 function flowFxDims(id) {
-  const P = flowFxState.path;
+  const P = flowFxState.hl ? flowFxState.path : null;
   if (!P) return false;
   return !(P.ids.includes(id) || (P.touch || []).includes(id));
 }
+/** Flat materials of the bodies of the path lines, by the colour of the system and the selection. */
+const BODY_MATS = new Map();
 /**
- * Adds a tube piece (a thick segment a–b of radius r, 8 sides) to the arrays of a mesh: positions, ring normals and the uv
- * (u — the distance along the line in mm from `u0`, v — the way round 0…1). Returns the distance at the end of the piece.
+ * Material of the body of a line of the path on show (a pipe or a cable of `P.ids`), or null for any other element. The body stays solid in
+ * the colour of the system, unlit, one colour over all its parts (the dark marking strips and the clips do not show as dark marks) — it is the core of
+ * the glow cloud; the selected line has a lighter core, so the choice is seen on the scene, not only in the card.
+ * @param {number} id element id
+ * @param {boolean} sel the element is selected
+ * @returns {object|null} THREE.MeshBasicMaterial
  */
-function tube(pos, nor, uv, idx, a, b, r, u0) {
-  const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
-  const L = Math.hypot(d[0], d[1], d[2]);
-  if (L < 1) return u0;
-  const u = d.map(x => x / L);
-  const h = Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
-  let n1 = [u[1] * h[2] - u[2] * h[1], u[2] * h[0] - u[0] * h[2], u[0] * h[1] - u[1] * h[0]];
-  const l1 = Math.hypot(...n1);
-  n1 = n1.map(x => x / l1);
-  const n2 = [u[1] * n1[2] - u[2] * n1[1], u[2] * n1[0] - u[0] * n1[2], u[0] * n1[1] - u[1] * n1[0]];
-  const base = pos.length / 3,
-    N = 8;
-  [a, b].forEach((P, k) => {
-    for (let i = 0; i <= N; i++) {
-      const t = (i / N) * Math.PI * 2,
-        c = Math.cos(t),
-        s = Math.sin(t);
-      pos.push(
-        P[0] + (n1[0] * c + n2[0] * s) * r,
-        P[1] + (n1[1] * c + n2[1] * s) * r,
-        P[2] + (n1[2] * c + n2[2] * s) * r
-      );
-      nor.push(n1[0] * c + n2[0] * s, n1[1] * c + n2[1] * s, n1[2] * c + n2[2] * s);
-      uv.push(u0 + (k ? L : 0), i / N);
-    }
-  });
-  const W = N + 1;
-  for (let i = 0; i < N; i++)
-    idx.push(base + i, base + i + 1, base + W + i, base + i + 1, base + W + i + 1, base + W + i);
-  return u0 + L;
+function flowFxBody(id, sel) {
+  const P = flowFxState.hl ? flowFxState.path : null;
+  if (!P || !P.ids.includes(id) || typeof THREE === 'undefined') return null;
+  const key = (P.col || '#4a8ef0') + (sel ? '|s' : '|n');
+  let m = BODY_MATS.get(key);
+  if (!m) {
+    const c = new THREE.Color(P.col || '#4a8ef0');
+    if (sel) c.lerp(new THREE.Color('#ffffff'), 0.55);
+    m = new THREE.MeshBasicMaterial({ color: c.convertSRGBToLinear(), side: THREE.DoubleSide });
+    BODY_MATS.set(key, m);
+  }
+  return m;
 }
-/* The ring of the tube keeps a least width on the screen: the radius grows with the distance (up to four times the drawn one), so a thin
-   pipe far from the camera stays a clear glowing line, near the camera it has its real width */
-const TUBE_VS = `uniform float uR;uniform float uMin;varying vec2 vUv;varying vec3 vN;varying vec3 vV;
-void main(){vUv=uv;
-vec3 c=position-normal*uR;
-float dd=length((modelViewMatrix*vec4(c,1.0)).xyz)/length(modelViewMatrix[0].xyz);
-float rr=min(max(uR,dd*uMin),uR*4.0);
-vec4 mv=modelViewMatrix*vec4(c+normal*rr,1.0);
-vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
-/* Glass pipe: a tinted body, a bright rim (view-dependent), and comet-shaped streaks of the flow inside it (u / period − time · speed) */
-const WATER_FS = `uniform vec3 uCol;uniform float uTime;uniform float uSpeed;uniform float uPer;uniform float uOp;
-varying vec2 vUv;varying vec3 vN;varying vec3 vV;
+/* The glow of a line is a cloud of soft round sprites (THREE.Points) along the axis of the drawn element, added together (no depth,
+   no faces): the size of a sprite follows the distance, so a thin pipe far away stays a clear line and near the camera keeps its width. */
+const GLOW_VS = `uniform float uSize;uniform float uStep;uniform float uK;uniform float uTime;uniform float uPer;uniform float uSpd;uniform float uBand;uniform float uGain;
+uniform float uAR;uniform float uNear;uniform float uMinPx;uniform float uMaxPx;attribute float aS;attribute float aP;varying float vI;varying float vW;
 void main(){
-float nv=abs(dot(normalize(vN),normalize(vV)));
-float rim=pow(1.0-nv,1.4);
-float lane=floor(vUv.y*5.0);
-float h=fract(sin(lane*91.7+3.1)*437.58);
-float x=vUv.x/uPer+h*3.0-uTime*uSpeed*(0.75+0.5*h);
-float s=fract(x);
-float st=exp(-(1.0-s)*3.5)*smoothstep(0.0,0.04,s+0.04-0.0);
-float core=pow(nv,1.1);
-float glow=st*core;
-vec3 hot=mix(uCol,vec3(1.0),0.55);
-float a=clamp((0.66+rim*0.3)*uOp,0.0,1.0);
-vec3 rgb=uCol*0.40*a+uCol*rim*1.1*uOp+hot*glow*1.7*uOp+hot*pow(nv,8.0)*0.12*uOp;
-gl_FragColor=vec4(rgb,a);}`;
-/* Cable: a dim coloured body and amber pulses with a bright head and a tail, the second train is dimmer; uInt — the brightness of the load */
-const WIRE_FS = `uniform vec3 uCol;uniform float uTime;uniform float uSpeed;uniform float uPer;uniform float uOp;uniform float uInt;
-varying vec2 vUv;varying vec3 vV;varying vec3 vN;
+vec4 mv=modelViewMatrix*vec4(position,1.0);
+float sc=length(modelViewMatrix[0].xyz);
+float k=sc*uK/max(-mv.z,1e-3);
+float px=uSize*k;
+float sp=uStep*k;
+float f=min(max(max(px,5.0*sp),uMinPx),uMaxPx);
+float comp=pow(min(1.0,px/f),0.6);
+float joined=clamp(f/(5.0*sp),0.0,1.0);comp*=joined*joined;
+float nearF=clamp(uNear/max(px,1.0),0.0,1.0);comp*=nearF*nearF;
+float band=1.0-uBand+uBand*(0.5+0.5*cos(6.2831853*(aS/uPer-uTime*uSpd)));
+vI=uGain*uAR*band*comp*(1.0+aP*2.2);vW=aP;
+gl_PointSize=min(f*(1.0+0.9*aP),uMaxPx);
+gl_Position=projectionMatrix*mv;}`;
+const GLOW_FS = `uniform vec3 uCol;varying float vI;varying float vW;
 void main(){
-float nv=abs(dot(normalize(vN),normalize(vV)));
-float rim=pow(1.0-nv,2.0);
-float x=vUv.x/uPer-uTime*uSpeed;
-float p=exp(-(1.0-fract(x))*6.0);
-float p2=exp(-(1.0-fract(x*0.5+0.37))*8.0)*0.5;
-float core=pow(nv,0.8);
-vec3 amber=vec3(1.0,0.72,0.2);
-vec3 rgb=uCol*(0.28+rim*0.7)+amber*(p+p2)*(0.6+core*0.8)*uInt+vec3(1.0,0.95,0.8)*pow(p,3.0)*core*0.8*uInt;
-float a=clamp((0.4+rim*0.4+p*0.6)*uOp,0.0,1.0);
-gl_FragColor=vec4(rgb*uOp,a);}`;
+vec2 c=gl_PointCoord-0.5;float r2=dot(c,c)*4.0;if(r2>=1.0)discard;
+float fall=(1.0-r2);fall*=fall;
+float halo=exp(-r2*5.0)*fall;float core=exp(-r2*14.0);
+float a=clamp((halo*0.5+core*0.7)*vI*0.32,0.0,1.0);
+vec3 col=mix(uCol,vec3(1.0,0.93,0.72),clamp(vW,0.0,1.0));
+col=mix(col,vec3(1.0),clamp(core*(0.2+vW*0.8),0.0,1.0));
+gl_FragColor=vec4(col*a*1.25,a*0.85);}`;
 /**
- * Shader material of a line: one per system colour / speed class, shared by the paths of one build (`sh.mats`).
- * @param {object} sh the shared things of one build: { mats: Map, cones: Map }
- * @param {string} kind 'power' for a cable, else a glass pipe
+ * Shader material of the glow: one per system colour and sprite size, shared by the paths of one build (`sh.mats`). The sprites are
+ * soft (a gaussian profile): the light adds up on a dark background and tints a light one, nothing is written to the depth buffer.
+ * @param {object} sh the shared things of one build: { mats: Map }
  * @param {object} col THREE.Color of the system
- * @param {number} speed periods per second
- * @param {number} per length of the period of the pattern, mm
- * @param {number} op opacity factor
- * @param {number} inten brightness of the pulses (cable)
- * @param {number} rad drawn radius of the tube, mm
+ * @param {number} size diameter of a sprite, mm
+ * @param {number} step distance between the particles along the line, mm (the shader keeps the sprites joined: the size on the screen is at least 5 steps)
+ * @param {number} gain brightness of the steady glow
+ * @param {boolean} band true: bands of light run along the line (pipes)
+ * @param {number} speed factor of the speed of the bands (from the load of the line)
  */
-function tubeMat(sh, kind, col, speed, per, op, inten, rad) {
-  const key = [kind, col.getHexString(), speed.toFixed(2), op, inten.toFixed(2), rad].join('|');
+function flowGlowMat(sh, col, size, step, gain, band, speed) {
+  const key = [col.getHexString(), Math.round(size), Math.round(step), gain.toFixed(2), band ? 1 : 0, speed || 1].join(
+    '|'
+  );
   let m = sh.mats.get(key);
   if (!m) {
     m = new THREE.ShaderMaterial({
       uniforms: {
         uCol: { value: col.clone() },
+        uSize: { value: size },
+        uStep: { value: step },
+        uK: { value: 800 },
         uTime: FX_T,
-        uSpeed: { value: speed },
-        uPer: { value: per },
-        uOp: { value: op },
-        uInt: { value: inten },
-        uR: { value: rad },
-        uMin: { value: 0.0045 }
+        uPer: { value: GLOW.bandLen },
+        uSpd: { value: (GLOW.bandSpeed / GLOW.bandLen) * (speed || 1) },
+        uBand: { value: band && !flowFxState.reduced ? GLOW.bandDepth : 0 },
+        uGain: { value: gain },
+        // shared by all the materials: over the camera picture (AR) the light is a little stronger and the sprites are not smaller
+        uAR: FX_AR,
+        uNear: FX_NEAR,
+        uMinPx: FX_MINPX,
+        uMaxPx: FX_MAXPX
       },
-      vertexShader: TUBE_VS,
-      fragmentShader: kind === 'power' ? WIRE_FS : WATER_FS,
+      vertexShader: GLOW_VS,
+      fragmentShader: GLOW_FS,
       transparent: true,
       depthTest: false,
       depthWrite: false,
       blending: THREE.CustomBlending,
+      blendEquation: THREE.AddEquation,
       blendSrc: THREE.OneFactor,
-      blendDst: THREE.OneMinusSrcAlphaFactor,
-      side: THREE.FrontSide
+      blendDst: THREE.OneMinusSrcAlphaFactor
     });
     sh.mats.set(key, m);
   }
   return m;
+}
+/**
+ * Sets the shared uniforms of the glow for the renderer that draws it: the largest sprite is below the point size the device can draw
+ * (a sprite cut by the limit would turn into a square), the strength and the smallest sprite follow the AR mode (`external`).
+ * @param {object} r THREE.WebGLRenderer
+ */
+function flowFxLimits(r) {
+  let lim = 64;
+  try {
+    const gl = r.getContext();
+    lim = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1] || lim;
+  } catch (err) {
+    /* the limit stays small */
+  }
+  FX_MAXPX.value = Math.max(8, Math.min(GLOW.maxPx, lim * 0.98));
+  FX_AR.value = flowFxState.external ? GLOW.arGain : 1;
+  FX_MINPX.value = flowFxState.external ? GLOW.minPxAR : GLOW.minPx;
+  FX_NEAR.value = flowFxState.external ? GLOW.nearPxAR : GLOW.nearPx;
 }
 /** Draws a rounded rectangle path (the canvas of old Safari has no roundRect). */
 function rrect(x, a, b, w, h, r) {
@@ -232,7 +250,7 @@ function labelSprite(p, l1, l2, col, small, into) {
 function release(g) {
   if (!g) return;
   if (g.parent) g.parent.remove(g);
-  // the arrows of a path share one cone geometry and two materials: each is released once
+  // the clouds of the paths share their materials: each is released once
   const geos = new Set(),
     mats = new Set();
   g.traverse(o => {
@@ -249,103 +267,84 @@ function release(g) {
 function flowFxDispose() {
   release(flowFxState.group);
   flowFxState.group = null;
-  flowFxState.markers = [];
+  flowFxState.glows = [];
   flowFxState.labels = [];
 }
 /** Opaque-ish scalar 0…1 of the load of a path: the program's number (`P.act`) or the middle when it has none. */
 const actOf = P => (typeof P.act === 'number' ? P.act : 0.5);
 /**
- * Builds the effect group of a path: the glass pipe / cable, the arrows, and (not lite) the labels of the sources and the sinks;
- * in the engineering mode also the data tags of its pieces.
+ * Builds the glow of a path: a cloud of particles along the axes of its runs, the colour of the system (`glow` in the list of the state
+ * keeps what the frame loop animates). Returns the Points object, or null when the path has no length.
  * @param {object} P the FlowPath
- * @param {boolean} lite the overview of all networks: thinner, fewer arrows, no labels
- * @param {object} sh the shared things of the build: { mats: Map, cones: Map }
+ * @param {boolean} lite the overview of all networks: thinner and dimmer
+ * @param {object} sh the shared things of one build: { mats: Map, mul: factor of the step that keeps the particle budget }
  */
-function flowFxBuild(P, lite, sh) {
-  sh = sh || { mats: new Map(), cones: new Map() };
-  const g = new THREE.Group();
-  g.userData.fx = true;
+function flowGlowBuild(P, lite, sh) {
   const power = P.kind === 'power';
   const col = new THREE.Color(P.col || '#4a8ef0');
   const act = actOf(P);
-  const kspd = 0.55 + 1.2 * act;
-  const pos = [],
-    nor = [],
-    uv = [],
-    idx = [];
-  const r = (power ? 15 : 24) * (lite ? 0.6 : 1);
-  for (const run of P.runs) {
-    let u = 0;
-    for (let i = 0; i + 1 < run.pts.length; i++) u = tube(pos, nor, uv, idx, run.pts[i], run.pts[i + 1], r, u);
-  }
+  const step = (power ? GLOW.stepWire : GLOW.step) * (sh.mul || 1) * (lite ? 1.25 : 1);
+  const L = glowLayout(P, step);
+  if (!L.count) return null;
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  geo.setIndex(idx);
-  const per = power ? 480 : 700;
-  const mat = tubeMat(
-    sh,
-    power ? 'power' : 'glass',
-    col,
-    ((power ? 1.6 : 0.8) * Math.round(kspd * 4)) / 4,
-    per,
-    lite ? 0.7 : 1,
-    0.55 + 0.75 * act,
-    r
-  );
-  const line = new THREE.Mesh(geo, mat);
-  line.renderOrder = 8;
-  line.frustumCulled = false;
-  line.userData.fx = true;
-  g.add(line);
-  // arrows along the flow
-  let allLen = 0;
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(L.pos, 3));
+  geo.setAttribute('aS', new THREE.Float32BufferAttribute(L.s, 1));
+  const aP = new THREE.Float32BufferAttribute(new Float32Array(L.count), 1);
+  aP.setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('aP', aP);
+  const size = step * (power ? 6 : 5);
+  // a dark system colour (sewage) needs more light to read on a light background
+  // the brightness and the speed follow the load of the line (`P.act`): the design flow of water, the current of a group
+  const gain = (power ? 0.65 + 0.6 * act : (0.7 + 0.35 * act) * (P.kind === 'sewer' ? 2.1 : 1)) * (lite ? 0.36 : 1);
+  const speed = Math.round((0.55 + 1.2 * act) * 4) / 4;
+  const mat = flowGlowMat(sh, col, size, step, gain, !power, speed);
+  const pts = new THREE.Points(geo, mat);
+  pts.renderOrder = 8;
+  pts.frustumCulled = false;
+  pts.userData.fx = true;
+  pts.userData.glow = true;
+  // the size of the sprite on the screen comes from the camera and the drawing buffer of the renderer that draws it (3D window or AR)
+  pts.onBeforeRender = (r, sc, cam) => {
+    const h = r.getDrawingBufferSize(new THREE.Vector2()).y;
+    mat.uniforms.uK.value = h / (2 * Math.tan(((cam.fov || 45) * Math.PI) / 360));
+    flowFxLimits(r);
+  };
+  const gl = {
+    pts,
+    aP,
+    L,
+    power,
+    key: P.sys,
+    born: -1,
+    lit: false,
+    v: pulseSpeed(L.dmax),
+    life: pulseLife(L.dmax),
+    clock: power ? pulseClock(flowFxState.seed, P.sys) : null
+  };
+  flowFxState.glows.push(gl);
+  return pts;
+}
+/**
+ * Builds the effect group of a path: the glow cloud, and (not lite) the labels of the sources and the sinks;
+ * in the engineering mode also the data tags of its pieces.
+ * @param {object} P the FlowPath
+ * @param {boolean} lite the overview of all networks: thinner, no labels
+ * @param {object} sh the shared things of the build: { mats: Map, mul }
+ */
+function flowFxBuild(P, lite, sh) {
+  sh = sh || { mats: new Map(), mul: flowGlowMul([P]) };
+  const g = new THREE.Group();
+  g.userData.fx = true;
   for (const run of P.runs) {
     run.cum = [0];
     for (let i = 1; i < run.pts.length; i++)
       run.cum.push(run.cum[i - 1] + Math.hypot(...run.pts[i].map((v, k) => v - run.pts[i - 1][k])));
     run.len = run.cum[run.cum.length - 1];
-    allLen += run.known ? run.len : 0;
   }
-  const space = Math.max(lite ? 800 : 450, allLen / (lite ? 60 : 320));
-  const ah = (power ? 70 : 90) * (lite ? 0.75 : 1);
-  const speed = (power ? 900 : 500) * kspd;
-  const ckey = String(ah);
-  let cone = sh.cones.get(ckey);
-  if (!cone) sh.cones.set(ckey, (cone = new THREE.ConeGeometry(ah * 0.34, ah, 8)));
-  const glow = new THREE.Color(0xffffff).lerp(col, 0.15);
-  const amat = new THREE.MeshBasicMaterial({
-    color: power ? 0xffe9a8 : glow,
-    depthTest: false,
-    depthWrite: false,
-    transparent: true,
-    opacity: 0.7,
-    blending: THREE.AdditiveBlending
-  });
-  const outl = new THREE.MeshBasicMaterial({
-    color: col,
-    depthTest: false,
-    depthWrite: false,
-    transparent: true,
-    opacity: 0.8,
-    blending: THREE.AdditiveBlending
-  });
-  P.runs.forEach(run => {
-    if (!run.known || run.len < 60) return;
-    const n = Math.max(1, Math.round(run.len / space));
-    for (let k = 0; k < n; k++) {
-      const m = new THREE.Mesh(cone, k % 2 ? amat : outl);
-      m.userData.fx = true;
-      m.userData.shared = true;
-      m.renderOrder = 10;
-      m.frustumCulled = false;
-      flowFxState.markers.push({ m, run, speed, off: (k / n) * run.len, n, ah });
-      g.add(m);
-    }
-  });
+  const cloud = flowGlowBuild(P, lite, sh);
+  if (cloud) g.add(cloud);
   if (lite) return g;
-  // a line with no source: the label says so (the arrows are not drawn, the direction is unknown)
+  // a line with no source: the label says so (the glow does not run, the direction is unknown)
   if (P.noSource && P.noSourceText && P.runs.length) {
     const r0 = P.runs[0];
     g.add(labelSprite(r0.pts[0], P.noSourceText, '', '#ff9f0a'));
@@ -382,35 +381,77 @@ function pointAt(run, s) {
     f = Math.max(0, Math.min(1, (s - run.cum[i - 1]) / L));
   return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
 }
-/** Puts the arrows in place for the time t (seconds): along the runs by the speed of the flow, still when the animation is off. */
+/**
+ * The particle budget factor of a set of paths: 1 while all fit into the budget of the screen (desktop / phone in AR), more when the
+ * lines are longer — the particles then stand farther from each other (and are larger), so the picture stays the same.
+ */
+function flowGlowMul(paths) {
+  let tot = 0;
+  for (const P of paths) for (const r of P.runs) tot += glowLen(r.pts);
+  const limit = flowFxState.external ? GLOW.maxPhone : GLOW.maxDesktop;
+  return Math.max(1, glowStep(tot, GLOW.step, limit) / GLOW.step);
+}
+/** Number of the particles of the glow on the screen now (all the clouds of the effect). */
+export function flowFxParticles() {
+  return flowFxState.glows.reduce((n, g) => n + g.L.count, 0);
+}
+/**
+ * Sets the glow for the time: the bands of light that run along a pipe and the white flashes on a cable (the pulse of a circuit goes from
+ * the panel to every consumer and back). With `reduced` (prefers-reduced-motion) or the animation off the glow stands still.
+ * `now` is in ms; with a frozen time (`flowFxFreeze`) the flash of every circuit has that age in s.
+ */
 export function flowFxTick(now, cam) {
   const F = flowFxState;
-  const t = F.anim ? now / 1000 : 0;
+  const still = !F.anim || F.reduced;
+  const t = F.freeze != null ? F.freeze : still ? 0 : now / 1000;
   F.t = t;
   FX_T.value = t % 3600;
   if (F.external) flowFxFaults();
   if (!F.group && !F.fgroup) return;
-  const up = new THREE.Vector3(0, 1, 0),
-    dv = new THREE.Vector3();
-  for (const k of F.markers) {
-    const run = k.run;
-    let s = (k.off + t * k.speed) % run.len;
-    if (s < 0) s += run.len;
-    let i = 1;
-    while (i < run.cum.length - 1 && run.cum[i] < s) i++;
-    const a = run.pts[i - 1],
-      b = run.pts[i],
-      L = run.cum[i] - run.cum[i - 1] || 1,
-      f = (s - run.cum[i - 1]) / L;
-    k.m.position.set(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f);
-    dv.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
-    k.m.quaternion.setFromUnitVectors(up, dv);
+  for (const g of F.glows) {
+    if (!g.power) continue;
+    if (g.born < 0) g.born = t;
+    const tl = F.freeze != null ? F.freeze : t - g.born;
+    const tau =
+      F.flashAge != null
+        ? F.flashAge <= g.life
+          ? F.flashAge
+          : -1
+        : still && F.freeze == null
+          ? -1
+          : g.clock.at(tl, g.life);
+    if (tau < 0) {
+      if (g.lit) {
+        g.aP.array.fill(0);
+        g.aP.needsUpdate = true;
+        g.lit = false;
+      }
+      continue;
+    }
+    const a = g.aP.array;
+    for (const r of g.L.ranges) {
+      for (let k = r.from; k < r.to; k++) a[k] = pulseGain(g.L.s[k], r.leaves, tau, g.v);
+    }
+    g.aP.needsUpdate = true;
+    g.lit = true;
   }
   flowFxScale(cam, now);
 }
-/** Fraction of the view height an arrow / a label / a fault mark takes on the screen, and how far it may differ from its drawn size. */
-const FX_ARROW = 0.022,
-  FX_LABEL = 0.055,
+/**
+ * Freezes the time of the effect: the bands of the pipes stand at the time `t` (s) and, when `age` is given, every circuit shows its
+ * flash at that age (s from its start; 0 — it leaves the panel). `t = null` lets the time run again. For tests and pictures.
+ * @param {number|null} t time of the bands, s
+ * @param {number} [age] age of the flash, s
+ */
+export function flowFxFreeze(t, age) {
+  const F = flowFxState;
+  F.freeze = t == null ? null : +t;
+  F.flashAge = t == null || age == null ? null : +age;
+  flowFxTick(F.freeze != null ? F.freeze * 1000 : performance.now());
+  req3();
+}
+/** Fraction of the view height a label / a fault mark takes on the screen, and how far it may differ from its drawn size. */
+const FX_LABEL = 0.055,
   FX_MARK = 0.075,
   FX_MIN = 0.35,
   FX_MAX = 3;
@@ -431,7 +472,6 @@ function flowFxScale(cam, now) {
   // the camera is taken into the model units (in AR the model sits in a 0.001 scaled group), distances come out in them
   const k = 2 * Math.tan(((cam.fov || 45) * Math.PI) / 360);
   const f = (d, share, base) => Math.max(FX_MIN, Math.min(FX_MAX, (d * k * share) / base));
-  for (const m of F.markers) m.m.scale.setScalar(f(m.m.position.distanceTo(c), FX_ARROW, m.ah));
   for (const sp of F.labels.concat(F.mlabels)) {
     const z = f(sp.position.distanceTo(c), FX_LABEL, sp.userData.size[1]);
     sp.scale.set(sp.userData.size[0] * z, sp.userData.size[1] * z, 1);
@@ -443,18 +483,19 @@ function flowFxScale(cam, now) {
   }
 }
 uiHooks.flowFxScale = () => flowFxScale();
-/** Internal frame loop of the 3D window while the arrows move (AR runs its own frames and calls flowFxTick). */
+/** Internal frame loop of the 3D window while the glow moves (AR runs its own frames and calls flowFxTick). */
 function flowFxLoop() {
   const F = flowFxState;
   F.loop = 0;
-  if (!F.group || !F.anim || F.external) return;
+  if (!F.group || !F.anim || F.reduced || F.external || F.freeze != null) return;
   flowFxTick(performance.now());
   req3();
   F.loop = requestAnimationFrame(flowFxLoop);
 }
-/** Shows the path (null — hides it): the line, arrows and labels over the scene, the rest of the model dimmed. */
+/** Shows the path (null — hides it): the glow and the labels over the scene, the rest of the model dimmed. With the highlight off nothing is shown. */
 export function flowFxShow(P) {
   const F = flowFxState;
+  if (!F.hl) P = null;
   if (F.path === P && !F.allKey) return;
   flowFxDispose();
   F.allKey = '';
@@ -472,7 +513,7 @@ export function flowFxShow(P) {
 export function flowFxSync() {
   if (!V3.inited || !uiHooks.flowPathOf) return;
   let P = null;
-  if (S.sel.size === 1) {
+  if (flowFxState.hl && S.sel.size === 1) {
     const id = [...S.sel][0];
     const e = S.ents.find(x => x.id === id);
     if (e) P = uiHooks.flowPathOf(e);
@@ -496,12 +537,12 @@ function seen(id) {
   return !meshes || any;
 }
 /**
- * Overview of the flows (nothing is selected, the overview and the animation are on): light lines and arrows on every visible
+ * Overview of the flows (nothing is selected, the highlight, the overview and the animation are on): the light of every visible
  * network of the model — each network once, without labels and without dimming; rebuilt when the document or the layers change.
  */
 function flowFxAll() {
   const F = flowFxState;
-  const want = F.overview && F.anim && !F.path && typeof THREE !== 'undefined' && V3.inited;
+  const want = F.hl && F.overview && F.anim && !F.path && typeof THREE !== 'undefined' && V3.inited;
   if (!want) {
     if (F.allKey) {
       flowFxDispose();
@@ -522,15 +563,23 @@ function flowFxAll() {
     if (P.ids.some(seen)) paths.push(P);
   }
   F.nets = nets;
-  const key = documentState.docVer + ':' + F.mode + ':' + paths.map(P => P.ids[0]).join(',');
+  const key =
+    documentState.docVer +
+    ':' +
+    (uiHooks.flowEpoch ? uiHooks.flowEpoch() : 0) +
+    ':' +
+    F.mode +
+    ':' +
+    paths.map(P => P.ids[0]).join(',');
   if (key === F.allKey) return;
   flowFxDispose();
   F.allKey = key;
   if (!paths.length) return;
   const g = new THREE.Group();
   g.userData.fx = true;
-  const sh = { mats: new Map(), cones: new Map() };
-  for (const P of paths.slice(0, 60)) g.add(flowFxBuild(P, true, sh));
+  const shown = paths.slice(0, 60);
+  const sh = { mats: new Map(), mul: flowGlowMul(shown) };
+  for (const P of shown) g.add(flowFxBuild(P, true, sh));
   F.group = g;
   V3.root.add(g);
   flowFxTick(performance.now());
@@ -704,6 +753,7 @@ export function flowFxMode(m) {
   F.anim = m !== 'view';
   const b = $('#bFlow');
   if (b) b.textContent = F.anim ? 'Течение' : 'Течение: выкл';
+  flowFxSave();
   // everything built is built again for the mode (the data tags, the overview, the marks)
   const P = F.path;
   flowFxDispose();
@@ -732,6 +782,91 @@ export function flowFxToggle() {
   flowFxMode(flowFxState.anim ? 'view' : 'run');
   return flowFxState.anim;
 }
+/** Key of the user's choice in the browser (not in the project): { hl, anim }. */
+const FX_PREF = 'kontur.flowfx';
+/** Saves the switches of the effect for this user (a browser without storage just forgets them). */
+function flowFxSave() {
+  try {
+    localStorage.setItem(FX_PREF, JSON.stringify({ hl: flowFxState.hl, anim: flowFxState.mode !== 'view' }));
+  } catch (err) {
+    /* private window, blocked storage: the choice lives until the page is closed */
+  }
+}
+/** The label of the button of the highlight switch: the state is in the text and in `aria-pressed`. */
+function flowFxButtons() {
+  const f = $('#bFlow');
+  if (f) f.textContent = flowFxState.anim ? 'Течение' : 'Течение: выкл';
+  const b = $('#bFlowHl');
+  if (b) {
+    b.textContent = flowFxState.hl ? '◎ Подсветка трасс' : '◎ Подсветка трасс: выкл';
+    b.setAttribute('aria-pressed', flowFxState.hl ? 'true' : 'false');
+  }
+}
+/**
+ * Turns the highlight of pipes and cables on or off (the master switch; `on` omitted — the other way round). Off: the path of the
+ * selection, its glow and flow, the overview of the networks and the dimming of the rest are gone and the selection and the editing work
+ * as without the effect; on: the path of the selection comes back. The choice is kept in the browser. Returns the new state.
+ * @param {boolean} [on]
+ * @returns {boolean}
+ */
+export function flowFxHighlight(on) {
+  const F = flowFxState;
+  const want = on == null ? !F.hl : !!on;
+  if (want === F.hl) {
+    flowFxButtons();
+    return F.hl;
+  }
+  F.hl = want;
+  if (!want) {
+    flowFxDispose();
+    F.path = null;
+    F.allKey = '';
+    applySel3D();
+    req3();
+  } else if (V3.inited) {
+    F.allKey = '';
+    flowFxSync();
+  }
+  flowFxSave();
+  flowFxButtons();
+  if (uiHooks.log)
+    uiHooks.log(
+      want ? 'Подсветка трасс включена' : 'Подсветка трасс выключена: выбор труб и проводов без подсветки пути'
+    );
+  return F.hl;
+}
+/** Takes the saved choice of the user and the system wish for less motion (called once when the module loads). */
+function flowFxInit() {
+  const F = flowFxState;
+  try {
+    const v = JSON.parse(localStorage.getItem(FX_PREF) || 'null');
+    if (v && typeof v === 'object') {
+      if (v.hl === false) F.hl = false;
+      if (v.anim === false) {
+        F.mode = 'view';
+        F.anim = false;
+      }
+    }
+  } catch (err) {
+    /* no storage or a broken record: the defaults stay */
+  }
+  try {
+    const q = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (q) {
+      F.reduced = !!q.matches;
+      const on = ev => {
+        F.reduced = !!ev.matches;
+        flowFxTick(performance.now());
+        req3();
+      };
+      if (q.addEventListener) q.addEventListener('change', on);
+    }
+  } catch (err) {
+    /* no matchMedia (a test host): the motion stays */
+  }
+}
+flowFxInit();
 /* applySel3D (build.js) asks the effect through the hooks: the dimming of the other objects and the path of the selection */
 uiHooks.flowFxDims = flowFxDims;
+uiHooks.flowFxBody = flowFxBody;
 uiHooks.flowFxSync = flowFxSync;

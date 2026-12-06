@@ -1,4 +1,4 @@
-// The look of the flow in AR: water is a glass pipe with a flow inside (colour of the system, speed from the design flow of the program), a cable has
+// The look of the flow in AR: water is a cloud of light particles with bands of light running inside (colour of the system, speed from the design flow of the program), a cable has
 // running amber pulses (brightness from the load of the group); the card of the selected piece has only the numbers the program counts (pipe: Ø, material,
 // design flow and velocity; cable: mark, cross-section, voltage, load, group, breaker; nothing else); three viewing modes «Обзор» / «Работа системы» /
 // «Инженерный» replace the old «Течение» button (the animation stands in «Обзор», the data tags come in «Инженерный»); a line without a source gets a red
@@ -63,11 +63,11 @@
         await sel(pid);
         const W = await pg.evaluate(() => {
           const K = window.__kontur, F = K.flowFxState, line = F.group.children[0], m = line.material, u = m.uniforms;
-          return { shader: !!m.isShaderMaterial, kind: F.path.kind, act: F.path.act, q: F.path.load && F.path.load.q, speed: u.uSpeed.value, col: '#' + u.uCol.value.getHexString(), sys: F.path.col, t: u.uTime.value, markers: F.markers.length, blending: m.blending, dw: m.depthWrite };
+          return { shader: !!m.isShaderMaterial, kind: F.path.kind, act: F.path.act, q: F.path.load && F.path.load.q, speed: (u.uSpd.value * 1600) / 450, points: !!F.group.children[0].isPoints, col: '#' + u.uCol.value.getHexString(), sys: F.path.col, t: u.uTime.value, markers: K.flowFxParticles(), blending: m.blending, dw: m.depthWrite };
         });
-        ok(W.shader && W.kind === 'water' && W.markers > 5, 'the water path is a shader tube: ' + JSON.stringify(W));
+        ok(W.shader && W.points && W.kind === 'water' && W.markers > 50, 'the water path is a cloud of particles: ' + JSON.stringify(W));
         ok(typeof W.q === 'number' && W.q > 0 && W.act >= 0.15 && W.act <= 1, 'the load comes from the hydraulics of the program: ' + JSON.stringify([W.q, W.act]));
-        ok(Math.abs(W.speed - 0.8 * Math.round((0.55 + 1.2 * W.act) * 4) / 4) < 1e-6, 'the speed follows the load: ' + W.speed);
+        ok(Math.abs(W.speed - Math.round((0.55 + 1.2 * W.act) * 4) / 4) < 1e-6, 'the speed follows the load: ' + W.speed);
         ok(W.col === W.sys.toLowerCase(), 'the colour is the one of the system: ' + W.col + ' / ' + W.sys);
         ok(W.blending === 5 && !W.dw, 'glow without a pass over the frame: custom blending, no depth write');
         await frame(1500, 450);
@@ -93,10 +93,10 @@
           // 3) «Обзор»: the animation stands, the path stays lit; «Работа системы» (the old toggle) brings it back
           await H.click(pg, '[data-fm="view"]');
           await pg.waitForTimeout(300);
-          const v1 = await pg.evaluate(() => { const F = window.__kontur.flowFxState; return { mode: F.mode, anim: F.anim, path: !!F.path, t: F.markers.slice(0, 4).map(k => k.m.position.x), on: document.querySelector('.arseg .on').dataset.fm }; });
+          const v1 = await pg.evaluate(() => { const F = window.__kontur.flowFxState; return { mode: F.mode, anim: F.anim, path: !!F.path, t: F.group.children[0].material.uniforms.uTime.value, on: document.querySelector('.arseg .on').dataset.fm }; });
           await pg.waitForTimeout(500);
-          const v2 = await pg.evaluate(() => window.__kontur.flowFxState.markers.slice(0, 4).map(k => k.m.position.x));
-          ok(v1.mode === 'view' && !v1.anim && v1.path && v1.on === 'view' && JSON.stringify(v1.t) === JSON.stringify(v2), 'overview: nothing moves, the path stays: ' + JSON.stringify(v1));
+          const v2 = await pg.evaluate(() => window.__kontur.flowFxState.group.children[0].material.uniforms.uTime.value);
+          ok(v1.mode === 'view' && !v1.anim && v1.path && v1.on === 'view' && v1.t === v2, 'overview: nothing moves, the path stays: ' + JSON.stringify(v1));
           const rowsView = await pg.evaluate(() => document.querySelectorAll('.arhover .arh-cell').length);
           await shot('water-view');
           await H.click(pg, '[data-ar="flow"]');
@@ -117,10 +117,10 @@
         await sel(wid);
         const E = await pg.evaluate(() => {
           const K = window.__kontur, F = K.flowFxState, P = F.path, u = F.group.children[0].material.uniforms;
-          return { kind: P.kind, load: P.load, act: P.act, inten: u.uInt.value, speed: u.uSpeed.value, brk: (K.S.elec.groups.find(g => g.n === 1) || {}).brk, cable: K.S.ents.find(e => e.id === K.S.ents.find(x => x.id === [...K.S.sel][0]).id).cable };
+          return { kind: P.kind, load: P.load, act: P.act, inten: u.uGain.value * u.uAR.value, brk: (K.S.elec.groups.find(g => g.n === 1) || {}).brk, cable: K.S.ents.find(e => e.id === K.S.ents.find(x => x.id === [...K.S.sel][0]).id).cable };
         });
         ok(E.kind === 'power' && E.load && E.load.w > 0 && Math.abs(E.load.a - E.load.w / 230) < 1e-9, 'the load of the group is P / 230 of the panel checks: ' + JSON.stringify(E));
-        ok(Math.abs(E.inten - (0.55 + 0.75 * E.act)) < 1e-6, 'the brightness follows the load: ' + E.inten);
+        ok(Math.abs(E.inten - (0.65 + 0.6 * E.act) * 2.0) < 1e-6, 'the brightness follows the load: ' + E.inten);
         await frame(1500, 500);
         await pg.evaluate(() => (window.__kontur.arState().focusT = 0));
         await pg.waitForFunction(() => /Сечение/.test((document.querySelector('.arhover') || {}).innerText || ''), null, { timeout: 8000 });
@@ -139,7 +139,10 @@
         // 6) a fault: a cable cut from the panel gets a red mark and its text in the card
         const lone = await pg.evaluate(() => {
           const K = window.__kontur, A = K.arState();
-          const x = Math.round(A.pos[0] * 1000) + 600, y = Math.round(-A.pos[2] * 1000) - 2200;
+          let x = Math.round(A.pos[0] * 1000) + 600, y = Math.round(-A.pos[2] * 1000) - 2200;
+          // a place clear of every other line (the camera stands where the path under test is, and the drawn axis moves it)
+          const near = () => K.S.ents.some(w => w.type === 'wire' && w.pts.some(q => Math.abs(q.y - y) < 1500 && q.x > x - 1500 && q.x < x + 3000));
+          for (let i = 0; i < 12 && near(); i++) y -= 1500;
           const e = K.addEnt({ type: 'wire', pts: [{ x, y }, { x: x + 1500, y }], group: 1, cable: 'ВВГнг 3×1,5', method: 'wall', z: 1200, from: null, to: null, layer: 'Электрика' });
           K.S.sel = new Set([e.id]);
           K.flowFxSync();

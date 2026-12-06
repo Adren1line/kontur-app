@@ -1,4 +1,4 @@
-// 3D view: selecting a pipe or a cable lights the whole path (the rest is dimmed), arrows run along the flow (sewage to the riser, current
+// 3D view: selecting a pipe or a cable lights the whole path (the rest is dimmed), the glow (particles) runs along the flow (sewage to the riser, current
 // away from the panel), the sinks get labels, the «Течение» button stops the animation, the path goes out with the selection.
 // Pictures: tests/out/e364-*.png. The AR picture is test 365.
 (async () => {
@@ -46,7 +46,7 @@
         if (!P) return null;
         let sprites = 0;
         F.group.traverse(o => { if (o.isSprite) sprites++; });
-        return { kind: P.kind, ids: P.ids.length, m: F.markers.length, sprites, sinks: P.sinks.length, src: P.sources.length, inRoot: F.group.parent === K.V3.root };
+        return { kind: P.kind, ids: P.ids.length, m: F.glows.reduce((n, g) => n + g.L.count, 0), sprites, sinks: P.sinks.length, src: P.sources.length, inRoot: F.group.parent === K.V3.root };
       });
       // sewage: the path of one pipe is the whole sewer, the arrows go to the riser
       await sel(289);
@@ -57,37 +57,40 @@
         const K = window.__kontur, W = K.S.ents.find(e => e.type === 'wall');
         let wo = 1, po = 0;
         K.V3.objs.get(W.id).obj.traverse(m => { if (m.isMesh && m.material && m.userData.base) wo = Math.min(wo, m.material.opacity); });
-        const onPath = K.V3.objs.get(291);
-        onPath.obj.traverse(m => { if (m.isMesh && m.material) po = Math.max(po, m.material.opacity); });
-        return { wo, po };
+        // the pipes of the path are drawn by the glow (their own bodies are ghosts: the opaque marking strips would show through it as dark squares), the selected one too
+        const onPath = K.V3.objs.get(291), picked = K.V3.objs.get(289);
+        onPath.obj.traverse(m => { if (m.isMesh && m.material && m.userData.base) po = Math.max(po, m.material.opacity); });
+        let so = 0;
+        picked.obj.traverse(m => { if (m.isMesh && m.material && m.userData.base) so = Math.max(so, m.material.opacity); });
+        let flat = true;
+        for (const o of [onPath, picked]) o.obj.traverse(m => { if (m.isMesh && m.userData.base && !m.material.isMeshBasicMaterial) flat = false; });
+        return { wo, po, so, flat };
       });
-      ok(dim.wo < 0.2 && dim.po > 0.5, 'the rest is dimmed, the path is not: ' + JSON.stringify(dim));
-      // the arrows point to the riser: the vector of an arrow against the vector to the sink
-      const toRiser = () => pg.evaluate(() => {
-        const K = window.__kontur, F = K.flowFxState, P = F.path, sk = P.sinks[0].p;
-        let good = 0, n = 0;
-        const up = new THREE.Vector3(0, 1, 0);
-        for (const k of F.markers) {
-          const d = up.clone().applyQuaternion(k.m.quaternion), v = new THREE.Vector3(sk[0] - k.m.position.x, sk[1] - k.m.position.y, 0);
-          const dd = new THREE.Vector3(d.x, d.y, 0);
-          if (dd.length() < 0.3 || v.length() < 300) continue;
-          n++;
-          if (dd.normalize().dot(v.normalize()) > 0) good++;
+      ok(dim.wo < 0.2 && dim.po > 0.5 && dim.so > 0.5 && dim.flat, 'the rest is dimmed, the lines of the path stay solid in a flat colour of the system: ' + JSON.stringify(dim));
+      // the flow coordinate of the glow grows toward the riser: the particle nearest to the riser is the last of the flow
+      const sAt = (pt, which) => pg.evaluate(([pt, which]) => {
+        const F = window.__kontur.flowFxState, P = F.path;
+        let best = 1e18, sv = 0, smax = 0;
+        for (const g of F.glows) for (let i = 0; i < g.L.count; i++) {
+          smax = Math.max(smax, g.L.s[i]);
+          const d = Math.hypot(g.L.pos[3 * i] - pt[0], g.L.pos[3 * i + 1] - pt[1], g.L.pos[3 * i + 2] - pt[2]);
+          if (d < best) { best = d; sv = g.L.s[i]; }
         }
-        return { good, n };
-      });
-      const R1 = await toRiser();
-      ok(R1.n > 10 && R1.good / R1.n > 0.6, 'most arrows point to the riser: ' + JSON.stringify(R1));
+        return { sv, smax, d: best };
+      }, [pt, which]);
+      const sk0 = await pg.evaluate(() => window.__kontur.flowFxState.path.sinks[0].p);
+      const R1 = await sAt(sk0);
+      ok(R1.d < 300 && R1.sv > 0.8 * R1.smax, 'the glow of the sewer ends at the riser: ' + JSON.stringify(R1));
       await pg.screenshot({ path: path.join(OUT, 'e364-sewer-3d.png') });
-      // the arrows move; the button stops them
-      const pos = () => pg.evaluate(() => window.__kontur.flowFxState.markers.slice(0, 8).map(k => [k.m.position.x, k.m.position.y, k.m.position.z]));
-      const moved = (a, c) => a.some((p, i) => Math.hypot(p[0] - c[i][0], p[1] - c[i][1], p[2] - c[i][2]) > 20);
+      // the glow moves (the time of the effect runs); the button stops it
+      const pos = () => pg.evaluate(() => window.__kontur.flowFxState.t);
+      const moved = (a, c) => Math.abs(c - a) > 0.1;
       const p1 = await pos(); await pg.waitForTimeout(500); const p2 = await pos();
-      ok(moved(p1, p2), 'the arrows run');
+      ok(moved(p1, p2), 'the glow runs');
       ok(await pg.evaluate(() => window.__kontur.flowFxToggle() === false), 'the toggle returns off');
       await pg.waitForTimeout(300);
       const p3 = await pos(); await pg.waitForTimeout(500); const p4 = await pos();
-      ok(!moved(p3, p4), 'the animation is off: the arrows stand');
+      ok(!moved(p3, p4), 'the animation is off: the glow stands');
       ok(await pg.evaluate(() => !!window.__kontur.flowFxState.path && !!window.__kontur.flowFxState.group), 'the path stays lit with the animation off');
       await pg.evaluate(() => window.__kontur.flowFxToggle());
       await pg.waitForTimeout(500);
@@ -101,18 +104,9 @@
       await sel(250);
       const E = await S1();
       ok(E.kind === 'power' && E.ids === 18 && E.src === 1 && E.sprites === Math.min(E.sinks, 40) + Math.min(E.src, 6), 'cable path: ' + JSON.stringify(E));
-      const away = await pg.evaluate(() => {
-        const K = window.__kontur, F = K.flowFxState, p0 = F.path.sources[0].p, up = new THREE.Vector3(0, 1, 0);
-        let good = 0, n = 0;
-        for (const k of F.markers) {
-          const d = up.clone().applyQuaternion(k.m.quaternion), v = new THREE.Vector3(k.m.position.x - p0[0], k.m.position.y - p0[1], 0), dd = new THREE.Vector3(d.x, d.y, 0);
-          if (dd.length() < 0.3 || v.length() < 500) continue;
-          n++;
-          if (dd.normalize().dot(v.normalize()) > 0) good++;
-        }
-        return { good, n };
-      });
-      ok(away.n > 5 && away.good / away.n > 0.55, 'most arrows run away from the panel: ' + JSON.stringify(away));
+      const p0 = await pg.evaluate(() => window.__kontur.flowFxState.path.sources[0].p);
+      const R2 = await sAt(p0);
+      ok(R2.d < 300 && R2.sv < 0.1 * R2.smax, 'the glow of the cable starts at the panel: ' + JSON.stringify(R2));
       await pg.screenshot({ path: path.join(OUT, 'e364-wire-3d.png') });
       // the selection of something without a flow (a wall) and the empty selection put the path out
       await pg.evaluate(() => { const K = window.__kontur; K.S.sel = new Set([K.S.ents.find(e => e.type === 'wall').id]); K.flowFxSync(); });

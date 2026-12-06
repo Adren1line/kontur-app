@@ -33,6 +33,7 @@ import { dirty, w2s } from '../../view2d/index.js';
 import {
   V3,
   applySel3D,
+  flowFxHighlight,
   flowFxMode,
   flowFxOverview,
   flowFxShow,
@@ -1696,6 +1697,18 @@ defineTools({
       a: ['flow', 'течение', 'поток']
     },
     title: 'Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) · ТЕЧЕНИЕ'
+  },
+  flowhl: {
+    command: {
+      t: 'ПОДСВЕТКА',
+      m: () => {
+        flowFxHighlight();
+        modeBtns();
+        return null;
+      },
+      a: ['flowhl', 'подсветка', 'подсветкатрасс']
+    },
+    title: 'Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) · ПОДСВЕТКА'
   },
   arpt: {
     command: { t: 'AR-ТОЧКИ', m: mkArPts, a: ['arpt', 'арточки'] },

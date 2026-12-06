@@ -1446,10 +1446,17 @@ function drawConduitClips(mb, e, R) {
     }
   }
 }
-export function wireEng3D(e) {
+/**
+ * The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box,
+ * ceiling box, junction box entry), cut where a junction box stands on the way. Used by the 3D model (`wireEng3D`) and by the flow effect
+ * (`wireAxis3`); `mb` takes the boxes drawn on the way (a throw-away builder when only the axes are wanted).
+ * @param {object} e the cable route
+ * @param {object} mb mesh builder for the boxes at the ends
+ * @returns {{R: object, paths: number[][][]}|null} the route and its pieces, or null for a route without 3D points
+ */
+function wireEngPaths(e, mb) {
   const R = wireRoute(e);
   if (!R.pts3.length) return null;
-  const mb = MB();
   // the path without repeated points; the ends stop at the walls of the boxes
   let pts = R.pts3.filter(
     (p, i) => !i || Math.hypot(p[0] - R.pts3[i - 1][0], p[1] - R.pts3[i - 1][1], p[2] - R.pts3[i - 1][2]) > 0.5
@@ -1571,6 +1578,21 @@ export function wireEng3D(e) {
     }
     paths = next;
   }
+  return { R, paths };
+}
+/**
+ * The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points
+ * (the plain view draws another line: see `wirePlain3` of view3d). The flow effect follows these lines.
+ */
+export function wireAxis3(e) {
+  const T = wireEngPaths(e, MB());
+  return T ? T.paths.map(L => L.map(p => [p[0], p[1], p[2]])) : null;
+}
+export function wireEng3D(e) {
+  const mb = MB();
+  const T = wireEngPaths(e, mb);
+  if (!T) return null;
+  const { R, paths } = T;
   mb.tag(`Гофра ПВХ Ø${R.gof}`);
   // the conduit takes the wire's colour (purpose and load), as on the plan
   const gcol = wireColor(e) || GOF_COL;

@@ -801,7 +801,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 418 | э |  |
 | `initPipeNetwork` | 424 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1657 строк)
+### src/blocks/plumbing/pipes.js (1671 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -843,9 +843,10 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `XT.pipe` | 863 | — |  |
 | `pipePicker` | 1530 | — |  |
 | `pipePath3` | 1622 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeFittings` | 1627 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1633 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1645 | — | Трубопровод ХВС/ГВС/К |
+| `pipeAxis3` | 1632 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
+| `pipeFittings` | 1641 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1647 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1659 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (87 строк)
 
@@ -1164,7 +1165,7 @@ Water supply generator: radial lines from the outlets of a water manifold to the
 | `waterGenCmd` | 469 | — |  |
 | `defineTools: watergen` | 482 | — | Развести водоснабжение: линии ХВС и ГВС от коллектора к каждому прибору в полу, в обход стен, приборов и мебели, рядом идущие — в общих кор… |
 
-### src/blocks/plumbing/pipe-flow.js (168 строк)
+### src/blocks/plumbing/pipe-flow.js (177 строк)
 
 Путь и направление потока трубы: вся связная сеть той же системы и направление по топологии
 
@@ -1173,5 +1174,5 @@ Water supply generator: radial lines from the outlets of a water manifold to the
 | `isSrc` | 18 | — | True for a fixture port that gives the medium to the system (a riser, a boiler, a water inlet) |
 | `ownerName` | 25 | — | Display name of the owner of a port (fixture kind name or catalogue element name) |
 | `pipeFlowPath` | 38 | — | Flow path of the pipe e: the connected network of the same system oriented from the source to the consumers (FlowPath, see routing/flow-pat… |
-| `pfx` | 148 | — | Decimal with a comma, as the program writes numbers |
-| `pipeFlowInfo` | 153 | — | Data of a pipe piece for the card in AR: Ø, material, and — for water — the design flow and velocity of the piece from the hydraulics of th… |
+| `pfx` | 157 | — | Decimal with a comma, as the program writes numbers |
+| `pipeFlowInfo` | 162 | — | Data of a pipe piece for the card in AR: Ø, material, and — for water — the design flow and velocity of the piece from the hydraulics of th… |

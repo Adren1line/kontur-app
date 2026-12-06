@@ -332,16 +332,14 @@ export function buildDev3(e) {
   g.rotation.z = e.rot || 0;
   return g;
 }
-/** 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes. */
-export function buildWire3(e) {
-  // the real route: behind the ceiling / in the screed / in chases, drops inside the wall to the box
-  if (S.elec.eng !== false) {
-    const g = wireEng3D(e);
-    if (g) return g;
-  }
-  const col = wireColor(e),
-    z = e.z || 0,
-    mb = MB(),
+/**
+ * The line a cable route is drawn along when the engineering view is off: the plan points at the cable height, the drops inside the
+ * wall to the boxes at the ends, the corners rounded (R 45). The flow effect follows the same line.
+ * @param {object} e the cable route
+ * @returns {number[][]} points [x, y, z], mm
+ */
+export function wirePlain3(e) {
+  const z = e.z || 0,
     pts = e.pts.map(p => [p.x, p.y, z]);
   const ends = [
     [e.from, 0],
@@ -354,7 +352,17 @@ export function buildWire3(e) {
     pts[i] = [pts[i][0] - f.x * 25, pts[i][1] - f.y * 25, z];
     return [pts[i][0], pts[i][1], d.z];
   });
-  mb.sweep(roundPath([...(ends[0] ? [ends[0]] : []), ...pts, ...(ends[1] ? [ends[1]] : [])], 45).pts, 8, col, 8);
+  return roundPath([...(ends[0] ? [ends[0]] : []), ...pts, ...(ends[1] ? [ends[1]] : [])], 45).pts;
+}
+/** 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes. */
+export function buildWire3(e) {
+  // the real route: behind the ceiling / in the screed / in chases, drops inside the wall to the box
+  if (S.elec.eng !== false) {
+    const g = wireEng3D(e);
+    if (g) return g;
+  }
+  const mb = MB();
+  mb.sweep(wirePlain3(e), 8, wireColor(e), 8);
   return meshGroup(mb.meshes(), {});
 }
 export function build3(e) {
@@ -933,11 +941,21 @@ export function applySel3D() {
       !!(Ld && Ld.dim) ||
       !!(en && scrDimmed(en)) ||
       !!(uiHooks.flowFxDims && uiHooks.flowFxDims(id));
+    // a line of the path on show: a flat body in the colour of the system, the core of the glow (the selected one is lighter)
+    const pathLine = uiHooks.flowFxBody ? uiHooks.flowFxBody(id, sel) : null;
     const ph = en && uiHooks.phaseMat3 ? uiHooks.phaseMat3(en) : null;
     o.obj.traverse(m => {
       if (m.isMesh && m.userData.base)
-        m.material = sel ? m.userData.base.userData.selMat : ph ? ph : gh ? ghostMat() : m.userData.base;
-      if (m.userData.edge) m.visible = V3.edges && !gh && lodOk(m);
+        m.material = pathLine
+          ? pathLine
+          : sel
+            ? m.userData.base.userData.selMat
+            : ph
+              ? ph
+              : gh
+                ? ghostMat()
+                : m.userData.base;
+      if (m.userData.edge) m.visible = V3.edges && !gh && !pathLine && lodOk(m);
     });
   }
   if (unhid && !hideState.skip) sync3D();

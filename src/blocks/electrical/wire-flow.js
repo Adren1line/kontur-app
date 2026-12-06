@@ -13,19 +13,35 @@ import {
   METHODS,
   brkA,
   cableMm,
+  flowAxisFit,
   flowInfoProvider,
   flowPathOf,
   flowPlen,
   flowProvider,
   flowSolve
 } from '../routing/index.js';
+import { wirePlain3 } from '../view3d/index.js';
 import { wireKind } from './cables.js';
+import { wireAxis3 } from './routing.js';
 
 /** Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height. */
 export function wireRoute3(w) {
   const R = w.rt && w.rt.pts3;
   if (R && R.length > 1) return R.map(p => [p[0], p[1], p[2]]);
   return w.pts.map(p => [p.x, p.y, w.z || 0]);
+}
+/**
+ * The axes a cable route is drawn along (pieces of 3D polylines): the engineering route with the ends stopped at the boxes, or — with the
+ * engineering view off — the plain line with the drops. Falls back to the route points when nothing is drawn.
+ */
+function wireAxes3(w) {
+  let A = null;
+  try {
+    A = S.elec.eng !== false ? wireAxis3(w) : [wirePlain3(w)];
+  } catch (err) {
+    console.warn('wireAxes3', err);
+  }
+  return A && A.length ? A : [wireRoute3(w)];
 }
 /** What the plaque and the 3D label say about a line that does not reach the panel. */
 const NO_PANEL = 'Щит не найден: линия не подключена к щиту';
@@ -45,6 +61,15 @@ function wireFlowPath(w) {
   };
   const lines = ws.map(x => ({ id: x.id, pts: wireRoute3(x), a: key(x.from), b: key(x.to) }));
   const R = flowSolve(lines, { start: w.id, root: k => !!dev.get(k) && dev.get(k).kind === 'panel', tol: 80 });
+  // the runs follow the axis the cable is drawn along (the topology above used the route points)
+  const axes = new Map();
+  const runAxis = r => {
+    if (!axes.has(r.id)) {
+      const we = ws.find(x => x.id === r.id);
+      axes.set(r.id, we ? wireAxes3(we) : []);
+    }
+    return flowAxisFit(r.pts, axes.get(r.id));
+  };
   const grp = (S.elec.groups || []).find(x => x.n === g) || {};
   const name = d => (DEVK[d.kind] || {}).n || d.kind;
   const leaves = R.leaves.map(k => ({ k, d: dev.get(k), p: R.nodes.get(k).p }));
@@ -76,7 +101,7 @@ function wireFlowPath(w) {
     col: grp.col || '#f2c94c',
     ids: R.lineIds,
     touch: used.map(d => d.id),
-    runs: R.runs.map(r => ({ id: r.id, pts: r.pts, known: r.known })),
+    runs: R.runs.map(r => ({ id: r.id, pts: runAxis(r), known: r.known, from: r.from, to: r.to })),
     sources: R.roots.map(k => ({ p: R.nodes.get(k).p, name: 'Щит · ' + (grp.brk || 'автомат'), ent: dev.get(k).id })),
     sinks,
     len,

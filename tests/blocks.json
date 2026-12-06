@@ -1706,5 +1706,25 @@
     "heating",
     "catalog",
     "view3d"
+  ],
+  "996-flow-glow-geometry.test.js": [
+    "view3d",
+    "routing",
+    "plumbing",
+    "electrical"
+  ],
+  "997-flow-highlight-switch-browser.test.js": [
+    "view3d",
+    "shell"
+  ],
+  "998-flow-switch-command.test.js": [
+    "view3d",
+    "commands",
+    "shell"
+  ],
+  "999-flow-glow-smooth-browser.test.js": [
+    "view3d",
+    "routing",
+    "views"
   ]
 }

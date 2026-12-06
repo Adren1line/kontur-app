@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.156 — анимация потоков: облако по оси трубы и провода, вспышка, переключатель подсветки
+
+`view3d/flow-glow.js` (`GLOW`, `glowLayout`, `pulseClock`, `pulseGain`, `glowStep`), `view3d/flow-fx.js` (`THREE.Points` + шейдер, `flowFxBody`), `pipeAxis3` (`plumbing/pipes.js`), `wireAxis3` (`electrical/routing.js`), `flowAxisFit` и `flowPathsDrop` (`routing/flow-path.js`, сброс по `libmodel`), команда `ПОДСВЕТКА` (`views/ar/ar.js`), ключ `kontur.flowfx` в `localStorage`.
+
 ## v59.155 — внутрипольные конвекторы Aquilo FMK из моделей
 
 `tools/gen-aquilo-fmk.js` (12 записей `heating/conv/aquilo-fmk-<ш>x<в>` из одного файла), `heating/conv-model.js` (выбор типоразмера, растяжение по длине / ширине / глубине, повтор бруска решётки, `convPorts`); ветка `conv` в `radBuild` и точки в `radFactoryT` (`heating.js`).

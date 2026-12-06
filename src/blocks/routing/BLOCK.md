@@ -23,7 +23,7 @@ floor-outlets.js: напольные выходы — электрические
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/routing/index.js` (53 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 53) используются только внутри блока.
+Точка входа блока — `src/blocks/routing/index.js` (55 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 55) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -74,8 +74,10 @@ floor-outlets.js: напольные выходы — электрические
 | `VKINDS` | `src/blocks/routing/engineering-data.js` | shell (1) |
 | `wireLen` | `src/blocks/routing/engineering-data.js` | electrical (3), shell (1), view2d (1) |
 | `xfLocal` | `src/blocks/routing/engineering-data.js` | furniture (2), hvac (2), building (1), heating (1), plumbing (1) |
+| `flowAxisFit` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
 | `flowInfoProvider` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
 | `flowPathOf` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1), shell (1) |
+| `flowPathsDrop` | `src/blocks/routing/flow-path.js` | shell (1) |
 | `flowPlen` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
 | `flowProvider` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
 | `flowSolve` | `src/blocks/routing/flow-path.js` | electrical (1), plumbing (1) |
@@ -88,7 +90,7 @@ floor-outlets.js: напольные выходы — электрические
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 3 / 12 | ок |
-| kernel | 0 | 3 / 7 | ок |
+| kernel | 0 | 4 / 8 | ок |
 | model | 1 | 5 / 13 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | commands | 2 | 1 / 2 | мимо depends |
@@ -125,11 +127,11 @@ floor-outlets.js: напольные выходы — электрические
 | `src/blocks/routing/asset-ports.js` | 81 | Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate) |
 | `src/blocks/routing/engineering-data.js` | 305 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
 | `src/blocks/routing/floor-outlets.js` | 592 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
-| `src/blocks/routing/flow-path.js` | 293 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
-| `src/blocks/routing/index.js` | 50 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
+| `src/blocks/routing/flow-path.js` | 434 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
+| `src/blocks/routing/index.js` | 58 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
 | `src/blocks/routing/panel-designations.js` | 103 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
 
-Итого: 6 модулей, 1424 строк.
+Итого: 6 модулей, 1573 строк.
 <!-- auto:end -->
 
 ## Инварианты

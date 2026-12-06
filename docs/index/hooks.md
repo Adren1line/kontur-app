@@ -11,7 +11,7 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2335 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:529 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1224 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1242 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 
 ## guardChange
@@ -61,25 +61,27 @@
 |---|---|---|---|---|
 | `uiHooks.afterEdit` | autoJoinAfterEdit (src/blocks/building/walls/wall-autojoin.js:93) | src/blocks/building/walls/wall-autojoin.js:117 | building | model 1, shell 1 |
 | `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1077 | views | model 1 |
-| `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:680) | src/blocks/views/ar/ar.js:696 | views | views 1 |
-| `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:348) | src/blocks/views/ar/ar.js:1683 | views | views 1 |
+| `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:681) | src/blocks/views/ar/ar.js:697 | views | views 1 |
+| `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1684 | views | views 1 |
 | `uiHooks.arNoteForm` | (встроена) | src/blocks/views/ar/ar-notes.js:132 | views | views 1 |
 | `uiHooks.arNotesPanel` | (встроена) | src/blocks/views/ar/ar-notes.js:103 | views | views 2 |
 | `uiHooks.arPanelChange` | (встроена) | src/blocks/views/ar/ar-notes.js:146 | views | views 1 |
 | `uiHooks.arPanelClick` | (встроена) | src/blocks/views/ar/ar-notes.js:151 | views | views 1 |
 | `uiHooks.arPins` | (встроена) | src/blocks/views/ar/ar-notes.js:182 | views | views 1 |
-| `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1674 | views | views 1 |
-| `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1684 | views | shell 1 |
-| `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1679 | views | views 1 |
+| `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1675 | views | views 1 |
+| `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1685 | views | shell 1 |
+| `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1680 | views | views 1 |
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:123) | src/ui/layout.js:133 | shell | shell 1 |
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
 | `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:426 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:97) | src/ui/layout.js:115 | shell | view2d 1 |
-| `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:57) | src/blocks/view3d/flow-fx.js:736 | view3d | view3d 1 |
-| `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:445 | view3d | view3d 1 |
-| `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:472) | src/blocks/view3d/flow-fx.js:737 | view3d | view3d 1 |
-| `uiHooks.flowInfoOf` | flowInfoOf (src/blocks/routing/flow-path.js:63) | src/blocks/routing/flow-path.js:80 | routing | view3d 1, views 1 |
-| `uiHooks.flowPathOf` | flowPathOf (src/blocks/routing/flow-path.js:36) | src/blocks/routing/flow-path.js:53 | routing | view3d 1, views 1 |
+| `uiHooks.flowEpoch` | (встроена) | src/blocks/routing/flow-path.js:181 | routing | view3d 1 |
+| `uiHooks.flowFxBody` | flowFxBody (src/blocks/view3d/flow-fx.js:89) | src/blocks/view3d/flow-fx.js:871 | view3d | view3d 1 |
+| `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:74) | src/blocks/view3d/flow-fx.js:870 | view3d | view3d 1 |
+| `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:485 | view3d | view3d 1 |
+| `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:513) | src/blocks/view3d/flow-fx.js:872 | view3d | routing 1, view3d 1 |
+| `uiHooks.flowInfoOf` | flowInfoOf (src/blocks/routing/flow-path.js:204) | src/blocks/routing/flow-path.js:221 | routing | view3d 1, views 1 |
+| `uiHooks.flowPathOf` | flowPathOf (src/blocks/routing/flow-path.js:163) | src/blocks/routing/flow-path.js:180 | routing | view3d 1, views 1 |
 | `uiHooks.issuesFresh` | issuesFresh (src/blocks/checks/validation.js:106) | src/blocks/checks/validation.js:111 | checks | view3d 1 |
 | `uiHooks.issuesNow` | issuesNow (src/blocks/checks/validation.js:102) | src/blocks/checks/validation.js:110 | checks | view3d 1 |
 | `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:59 | building | model 1 |
@@ -100,7 +102,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:694 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:705 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -162,7 +164,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/electrical/panel.js:823; src/blocks/plumbing/manifold-ed.js:1655 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189 |
+| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/electrical/panel.js:823; src/blocks/plumbing/manifold-ed.js:1655 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
 | `model:ents-changed` | src/core/history.js:391 | — |
 
 ## specSection

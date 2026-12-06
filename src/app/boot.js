@@ -176,7 +176,7 @@ import {
   sewerGenerate,
   waterGenerate
 } from '../blocks/plumbing/index.js';
-import { DEVK, FAMS, flowPathOf } from '../blocks/routing/index.js';
+import { DEVK, FAMS, flowPathOf, flowPathsDrop } from '../blocks/routing/index.js';
 import { initSpec, specRowsPriced, specThumb, specThumbsBatch, specThumbsForget } from '../blocks/spec/index.js';
 import { esc, initFormGuard, log, openWindow, placeNear } from '../blocks/uikit/index.js';
 import {
@@ -201,6 +201,10 @@ import {
   V3,
   build3,
   dedupStats,
+  flowFxFreeze,
+  flowFxHighlight,
+  flowFxOverview,
+  flowFxParticles,
   flowFxShow,
   flowFxState,
   flowFxSync,
@@ -341,6 +345,8 @@ function xBoot() {
   };
   $('#bNV').onclick = () => setNV(!NV.on);
   $('#bFlow').onclick = () => flowFxToggle();
+  $('#bFlowHl').onclick = () => flowFxHighlight();
+  flowFxHighlight(flowFxState.hl);
   // header modes menu: Сети, Светорасчёт, Проверки, AR in one drop-down
   const hm = $('#hModes');
   const pop0 = hm && hm.querySelector ? hm.querySelector('.hpop') : null;
@@ -664,9 +670,14 @@ function xBoot() {
     arState,
     arStart,
     flowPathOf,
+    flowPathsDrop,
     flowFxState,
     flowFxShow,
     flowFxSync,
+    flowFxFreeze,
+    flowFxHighlight,
+    flowFxOverview,
+    flowFxParticles,
     flowFxToggle,
     flowFxTick
   };

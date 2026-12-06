@@ -7,10 +7,10 @@
  * правила: что является узлом, источником и приёмником.
  */
 import { S, visible } from '../../core/document.js';
-import { flowInfoProvider, flowPathOf, flowPlen, flowProvider, flowSolve } from '../routing/index.js';
+import { flowAxisFit, flowInfoProvider, flowPathOf, flowPlen, flowProvider, flowSolve } from '../routing/index.js';
 import { FIXK } from './fixtures.js';
 import { VMAX, pipeHyd } from './pipe-network.js';
-import { PSYS, pipeBendSave, pipeEnds, pipeZ, pkind, portAt } from './pipes.js';
+import { PSYS, pipeAxis3, pipeBendSave, pipeEnds, pipeZ, pkind, portAt } from './pipes.js';
 
 /** Systems where the flow goes TO the root: sewage (to the riser), heating return, circulation. */
 const REVERSE = new Set(['otr', 'chr', 'gvc']);
@@ -79,6 +79,15 @@ function pipeFlowPath(e) {
     : null;
   let R = flowSolve(lines, { start: e.id, root: rootFix, reverse: rev, fallback: lowest });
   if (R.noRoot) R = flowSolve(lines, { start: e.id, root: rootMf, reverse: rev, fallback: lowest });
+  // the runs follow the axis of the drawn pipe (arcs of the bends, port stubs, humps), not the plan polyline the solver used for the topology
+  const axes = new Map();
+  const pipeRunAxis = r => {
+    if (!axes.has(r.id)) {
+      const pe = S.ents.find(x => x.id === r.id);
+      axes.set(r.id, pe ? pipeAxis3(pe) : []);
+    }
+    return flowAxisFit(r.pts, [axes.get(r.id)]);
+  };
   const where = k => R.nodes.get(k);
   const mk = k => {
     const I = info.get(k),
@@ -131,7 +140,7 @@ function pipeFlowPath(e) {
     col: S0.col,
     ids: R.lineIds,
     touch: ends.map(x => x.ent).filter(x => x != null),
-    runs: R.runs.map(r => ({ id: r.id, pts: r.pts, known: r.known })),
+    runs: R.runs.map(r => ({ id: r.id, pts: pipeRunAxis(r), known: r.known, from: r.from, to: r.to })),
     sources: ends.filter(x => (rev ? !x.root : x.root)).map(x => ({ p: x.p, name: x.name, ent: x.ent })),
     sinks: ends.filter(x => (rev ? x.root : !x.root)).map(x => ({ p: x.p, name: x.name, ent: x.ent })),
     hubs: [...R.nodes.values()]

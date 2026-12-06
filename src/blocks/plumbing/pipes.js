@@ -1623,6 +1623,20 @@ function pipePath3(e, M, zs) {
   return addCrossoverHumps(e, pwPath(e, pipePath3Base(e, M, zs)));
 }
 
+/**
+ * The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan,
+ * the stubs and lifts at the ports, the humps over other pipes, the wall pieces). The flow effect (view3d/flow-fx) follows this line.
+ * @param {object} e the pipe
+ * @returns {number[][]} points [x, y, z], mm (at least two), or [] for a pipe without points
+ */
+export function pipeAxis3(e) {
+  if (!e || !e.pts || e.pts.length < 2) return [];
+  const PP = pipePath3(e, pipeModules(e), pipeZ(e));
+  // behind an eccentric reducer of a sewer pipe the whole pipe is drawn shifted onto the axis of its port (as in build3)
+  const lf = sfitOn(e) ? sfitLift(e) : [0, 0, 0];
+  return PP && PP.pts ? PP.pts.map(p => [p[0] + lf[0], p[1] + lf[1], p[2] + lf[2]]) : [];
+}
+
 /** All fittings of a pipe run: elbows, couplings, tees, connections and crossovers. */
 function pipeFittings(e) {
   return [...pipeFittingsBase(e), ...crossoverFittings(e)];

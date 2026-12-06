@@ -435,7 +435,7 @@ Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-v
 | `psuIssues` | 520 | в |  |
 | `defineTools: eout` | 542 | — | Электровывод 230 / 24 / 48 В |
 
-### src/blocks/electrical/routing.js (1708 строк)
+### src/blocks/electrical/routing.js (1730 строк)
 
 Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification
 
@@ -471,11 +471,13 @@ Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and 
 | `ceilBoxLight` | 1372 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
 | `hSegs` | 1384 | — |  |
 | `drawConduitClips` | 1411 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
-| `wireEng3D` | 1449 | э | (view3d 1, views 1) |
-| `wireRouteIssues` | 1592 | в |  |
-| `elecRouteSpec` | 1613 | — |  |
-| `routeAll` | 1689 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
-| `elecEngSpec` | 1704 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
+| `wireEngPaths` | 1457 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
+| `wireAxis3` | 1587 | в | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… |
+| `wireEng3D` | 1591 | э | (view3d 1, views 1) |
+| `wireRouteIssues` | 1614 | в |  |
+| `elecRouteSpec` | 1635 | — |  |
+| `routeAll` | 1711 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
+| `elecEngSpec` | 1726 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
 ### src/blocks/electrical/spec-electrical.js (118 строк)
 
@@ -594,13 +596,14 @@ Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wa
 | `switchIssues` | 590 | в |  |
 | `migrate.step(order 41)` | 626 | — |  |
 
-### src/blocks/electrical/wire-flow.js (118 строк)
+### src/blocks/electrical/wire-flow.js (143 строк)
 
 Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wireRoute3` | 25 | в | Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height |
-| `wireFlowPath` | 36 | — | Flow path of the wire w: all the cable routes of its group, oriented from the panel to the devices (FlowPath, see routing/flow-path), or nu… |
-| `wfx` | 90 | — | Decimal with a comma, as the program writes numbers |
-| `wireFlowInfo` | 95 | — | Data of a cable piece for the card in AR: the cable mark and cross-section, the voltage (230 V mains lines), the load of the group (the pow… |
+| `wireRoute3` | 28 | в | Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height |
+| `wireAxes3` | 37 | — | The axes a cable route is drawn along (pieces of 3D polylines): the engineering route with the ends stopped at the boxes, or — with the eng… |
+| `wireFlowPath` | 52 | — | Flow path of the wire w: all the cable routes of its group, oriented from the panel to the devices (FlowPath, see routing/flow-path), or nu… |
+| `wfx` | 115 | — | Decimal with a comma, as the program writes numbers |
+| `wireFlowInfo` | 120 | — | Data of a cable piece for the card in AR: the cable mark and cross-section, the voltage (230 V mains lines), the load of the group (the pow… |
