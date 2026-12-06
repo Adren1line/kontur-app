@@ -15,7 +15,7 @@ import { hexA, pathPoly, w2s } from '../view2d/index.js';
 import { groupAddMesh, meshGroup } from '../view3d/index.js';
 import { ceilKindAt, lcOf } from './lights.js';
 import { pendBox } from './pendants.js';
-import { TRK, trackChecks, trackPath } from './tracks.js';
+import { trackChecks, trackPath, trackSize } from './tracks.js';
 
 /* свет ↔ потолок: раскладка профиля ГКЛ на плане, споты не должны попадать на профиль (иначе обрамление),
    закладные под споты/люстры/трек в натяжном потолке, ниша встроенного трека в ГКЛ — в 3D, плане и спецификации */
@@ -136,9 +136,7 @@ function ceilExtras(c, mb) {
     }
   }
   for (const t of ceilTracks(c)) {
-    const K = TRK[t.kind] || TRK.mag48;
-    const W_ = K.W[t.mount] || 20,
-      H_ = K.H[t.mount] || 45;
+    const { W: W_, H: H_, FL } = trackSize(t);
     const T = trackPath(t);
     for (const s of T.segs) {
       const u = nrm(sub(s.b, s.a)),
@@ -146,8 +144,8 @@ function ceilExtras(c, mb) {
       if (c.kind === 'gkl' && t.mount === 'recessed') {
         mb.tag('Обрамление ниши трека: ПП 60/27 по двум сторонам');
         for (const sd of [-1, 1]) {
-          const a = add(s.a, mul(n, sd * (W_ / 2 + 30))),
-            b = add(s.b, mul(n, sd * (W_ / 2 + 30)));
+          const a = add(s.a, mul(n, sd * (FL / 2 + 30))),
+            b = add(s.b, mul(n, sd * (FL / 2 + 30)));
           mb.obox([a.x, a.y, z + th + 13.5], [b.x, b.y, z + th + 13.5], 60, 27, '#d9a441');
         }
         mb.tag('Вырез в ГКЛ под трек');

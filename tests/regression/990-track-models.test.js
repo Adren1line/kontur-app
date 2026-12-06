@@ -127,7 +127,8 @@ setTimeout(async () => {
     // --- 7. the spec, the cutting plan, the checks do not depend on the model
     ok(JSON.stringify(trackCut(tr)) === spec0, 'cutting plan the same');
     ok(JSON.stringify(trackChecks(tr)) === chk0, 'checks the same');
-    ok(TRK.mag48.W.recessed === 30 && TRK.mag48.H.recessed === 60, 'numbers of the program are not changed');
+    // (fm2, owner 2026-12-06: «приведи к модели») the recessed size is not in TRK any more: it comes from meta.dim of the model (test 1063)
+    ok(TRK.mag48.W.recessed === undefined && TRK.mag48.W.surface === 20 && TRK.mag24.W.recessed === 22, 'the recessed 48 V size is taken from the model, the others are not changed');
     // --- 8. old project: a track without new fields opens and is drawn
     const old = { type: 'track', kind: 'mag48', mount: 'recessed', pts: L };
     ok(XT.track.build3(old).length > 0, 'old track draws');

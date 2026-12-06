@@ -43,7 +43,7 @@ Cables, corrugated conduits, colours by purpose
 | `wireCat` | 127 | — | Colour category of a wire: sock / light / pow / weak / lv / feed |
 | `wireColor` | 128 | э | (view2d 1, view3d 1) |
 
-### src/blocks/electrical/ceiling-lights.js (286 строк)
+### src/blocks/electrical/ceiling-lights.js (284 строк)
 
 Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement
 
@@ -54,11 +54,11 @@ Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and 
 | `spotCut` | 36 | — |  |
 | `spotHits` | 41 | э | which GKL profiles does a recessed spot hit? (samples 1) |
 | `ceilExtras` | 57 | — |  |
-| `addCeilLightParts` | 177 | э | Exploded / parts view of a ceiling: profile frame, platforms and reinforcement for the lights (added to XT.ceil.parts3) (building 1) |
-| `addCeilSpotHoles` | 188 | э | Cut-outs for recessed spots in a GKL ceiling (added to XT.ceil.build3) (building 1) |
-| `ceilLightsKey` | 200 | э | 3D cache key part: lights and tracks in the ceiling (building 1) |
-| `drawCeilLightsOverlay` | 208 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
-| `lightCeilIssues` | 264 | в |  |
+| `addCeilLightParts` | 175 | э | Exploded / parts view of a ceiling: profile frame, platforms and reinforcement for the lights (added to XT.ceil.parts3) (building 1) |
+| `addCeilSpotHoles` | 186 | э | Cut-outs for recessed spots in a GKL ceiling (added to XT.ceil.build3) (building 1) |
+| `ceilLightsKey` | 198 | э | 3D cache key part: lights and tracks in the ceiling (building 1) |
+| `drawCeilLightsOverlay` | 206 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
+| `lightCeilIssues` | 262 | в |  |
 
 ### src/blocks/electrical/checks-electrical.js (153 строк)
 
@@ -497,30 +497,32 @@ Specification sections of the electrical block: the «Электрика» table
 | `specSection('electrical-fittings')` | 98 | — | the table is filled by the device types (devices-3d.js) |
 | `specSection('panel')` | 99 | — | порядок 180, «Щит (по составу из вкладки «Щит»)» |
 
-### src/blocks/electrical/tracks.js (1034 строк)
+### src/blocks/electrical/tracks.js (1049 строк)
 
 Track lighting: track geometry, stock cutting, connectors, drivers, track modules
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `TRK` | 24 | в | трековое освещение: встроенный / накладной / подвесной шинопровод, магнитный 48 В или однофазный 230 В |
-| `TMK` | 45 | э | (samples 2) |
-| `trackPath` | 54 | в |  |
-| `trackAt` | 65 | — |  |
-| `trackZ` | 82 | в | The height of the plane a track hangs from («Отметка потолка»): the typed one, else the ceiling under it; never above the underside of the… |
-| `trackMods` | 91 | в |  |
-| `trackCut` | 95 | — | cutting: whole sticks first, remainders packed best-fit into 2 м / 3 м (and 1 м if allowed) |
-| `trackChecks` | 174 | в |  |
-| `XT.track` | 225 | — |  |
-| `mkTrack` | 465 | — |  |
-| `tmodPos` | 512 | в | track modules |
-| `XT.tmod` | 517 | — |  |
-| `mkTMod` | 786 | — |  |
-| `trackModelId` | 849 | — | Id of the profile model of a track from the library, or null when the version of the track (system, mount) has no model and is drawn by the… |
-| `trackProfilePut` | 861 | — | Draws the track from the section of its model (profileExtrude along every stick of the cutting plan) |
-| `buildTrack3` | 914 | — | 3D model of a track: profile segments, corner/straight connectors and end caps strictly within the profile section |
-| `defineTools: track` | 1022 | — | Трековое освещение |
-| `defineTools: tmod` | 1028 | — | Модуль трека |
+| `trackSize` | 51 | в | Size of the channel of a track in mm: { W, H, FL, OFF } — width and height of the body, width across the flanges (the outer limit of the ni… |
+| `TMK` | 60 | э | (samples 2) |
+| `trackPath` | 69 | в |  |
+| `trackAt` | 80 | — |  |
+| `trackZ` | 97 | в | The height of the plane a track hangs from («Отметка потолка»): the typed one, else the ceiling under it; never above the underside of the… |
+| `trackMods` | 106 | в |  |
+| `trackCut` | 110 | — | cutting: whole sticks first, remainders packed best-fit into 2 м / 3 м (and 1 м if allowed) |
+| `trackChecks` | 189 | в |  |
+| `XT.track` | 240 | — |  |
+| `mkTrack` | 479 | — |  |
+| `tmodPos` | 526 | в | track modules |
+| `XT.tmod` | 531 | — |  |
+| `mkTMod` | 799 | — |  |
+| `trackModelId` | 862 | — | Id of the profile model of a track from the library, or null when the version of the track (system, mount) has no model and is drawn by the… |
+| `trackModelRec` | 867 | — | Database record of the model of a track (by data, see trackModelId) or null; `meta.dim` holds the size of the channel (trackSize) |
+| `trackProfilePut` | 878 | — | Draws the track from the section of its model (profileExtrude along every stick of the cutting plan) |
+| `buildTrack3` | 931 | — | 3D model of a track: profile segments, corner/straight connectors and end caps strictly within the profile section |
+| `defineTools: track` | 1037 | — | Трековое освещение |
+| `defineTools: tmod` | 1043 | — | Модуль трека |
 
 ### src/blocks/electrical/wire-colors.js (212 строк)
 

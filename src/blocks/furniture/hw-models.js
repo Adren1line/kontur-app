@@ -37,11 +37,19 @@ export function hwHingePick(ov) {
       ? m.meta && m.meta.frame === 'plate' && hwHingeOnly.includes(m.art)
       : m.meta && m.meta.frame === 'plate' && m.meta.fix === 'press' && (!def || m.series === def.series)
   );
-  const pl = libModelDef('furniture', 'plate');
-  if (!hs.length || !pl) return null;
+  if (!hs.length) return null;
   let best = hs[0];
   for (const h of hs) if (Math.abs(h.meta.cupIn - want) < Math.abs(best.meta.cupIn - want)) best = h;
-  return { hinge: best, plate: pl, ov, want };
+  const pl = hwPlateOf(best);
+  return pl ? { hinge: best, plate: pl, ov, want } : null;
+}
+/**
+ * Mounting plate of a hinge by data: the record of the plate whose article is `meta.plate` of the hinge (tools/gen-blum.js: 173H7100 for the
+ * overlay, half overlay and inset hinges of the 110° series — Blum plans all three with the 0 mm plate, the arm crank differs), else the default plate.
+ */
+function hwPlateOf(h) {
+  const a = h && h.meta && h.meta.plate;
+  return (a && libModelsOf('furniture', 'plate').find(m => m.art === a)) || libModelDef('furniture', 'plate');
 }
 /** Whether the hinges are moved off the shelves (hwHingeAvoid): on by default. */
 let hwAvoid = true;
@@ -49,7 +57,11 @@ let hwAvoid = true;
 export function hwHingeAvoid(on) {
   hwAvoid = on !== false;
 }
-/** Spare between the plate of a hinge and the edge of a shelf / bottom / rod beside it, mm (the owner's wish 2026-12-06: 10). */
+/**
+ * Spare between the plate of a hinge and the edge of a shelf / bottom / rod beside it, mm. A rule of the owner (2026-12-06: «в целом да»),
+ * not a number of Blum: the catalogue and technical manual 2024–2025, the CLIP top brochures and the installation guides read for it
+ * (publications.blum.com, d2.blum.com; 2026-12-06) give no minimum distance between a hinge / plate and a shelf, bottom or top.
+ */
 const HW_CLEAR = 10;
 /** Size of the mounting plate that sits on the side panel under a hinge: [along Y, along Z], mm (the default plate record, else 173H7100). */
 function hwPlateBox() {

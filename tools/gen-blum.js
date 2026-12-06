@@ -666,6 +666,13 @@ function build(F) {
         meta.src = SRC_CAT + '82/';
       }
     }
+    // mounting plate of the hinge (hwHingePick): the catalogue gives no separate plate for the overlay / half overlay / inset hinge of the
+    // 110° series — the planning data of all three applications are «based on factory setting, mounting plate spacing = 0 mm», the
+    // crank of the arm (cupIn) makes the difference, not the plate; a 3 mm plate (…30) takes 3 mm off the overlay (docs/MODELS.md, «Фурнитура Blum»)
+    if (/^(71M2|71B3|73B3)[567]/.test(art0) && meta.frame === 'plate') {
+      meta.plate = '173H7100';
+      meta.plateSrc = 'Blum: каталог 2024–2025, стр. «Ответные планки» (' + SRC_CAT + '152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)';
+    }
   }
   if (F.type === 'plate') {
     J.art = name;

@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.164 — встраиваемый трек по размерам модели; ответная планка Blum из данных
+
+`trackSize(e)` и `meta.dim` записи трека (`electrical/tracks.js`, `ceiling-lights.js`); `meta.plate` у петель и `hwPlateOf` (`furniture/hw-models.js`, `tools/gen-blum.js`).
+
 ## v59.163 — стена: высота этажа и плита; флажок «Ригели»
 
 `building/slabs/wall-cap.js` (`wallFitAll`, `wallSetH`, `wallCapSplit`; `w.h` — действующая высота, `w.hu` — введённая, `w.hc` — записанная проходом), `XT.wall.set`; `XT.beam.topKind` и четвёртый флажок в `view3d/cutaway.js`; `menuFit` без левого поля (`ui/reveal.js`).

@@ -1791,5 +1791,20 @@
   "1052-wall-slab-beams-browser.test.js": [
     "building",
     "view3d"
+  ],
+  "1063-track-size-from-model.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "1064-hinge-plate-by-type.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1065-track-hinge-browser.test.js": [
+    "electrical",
+    "furniture",
+    "catalog",
+    "view3d"
   ]
 }

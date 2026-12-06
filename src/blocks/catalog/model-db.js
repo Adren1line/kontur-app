@@ -4345,7 +4345,10 @@ export const LIBMODELS = [
       angle: 110,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -4432,7 +4435,10 @@ export const LIBMODELS = [
       angle: 110,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -5142,7 +5148,10 @@ export const LIBMODELS = [
       angle: 100,
       fix: 'press',
       spring: true,
-      src: 'https://publications.blum.com/2024/catalogue/ru/82/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -5225,7 +5234,10 @@ export const LIBMODELS = [
       angle: 100,
       fix: 'screw',
       spring: true,
-      src: 'https://publications.blum.com/2024/catalogue/ru/82/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -5308,7 +5320,10 @@ export const LIBMODELS = [
       angle: 100,
       fix: 'press',
       spring: true,
-      src: 'https://publications.blum.com/2024/catalogue/ru/82/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -5391,7 +5406,10 @@ export const LIBMODELS = [
       angle: 100,
       fix: 'screw',
       spring: true,
-      src: 'https://publications.blum.com/2024/catalogue/ru/82/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -5474,7 +5492,10 @@ export const LIBMODELS = [
       angle: 100,
       fix: 'press',
       spring: true,
-      src: 'https://publications.blum.com/2024/catalogue/ru/82/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -5561,7 +5582,10 @@ export const LIBMODELS = [
       angle: 110,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -5648,7 +5672,10 @@ export const LIBMODELS = [
       angle: 110,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -5734,7 +5761,10 @@ export const LIBMODELS = [
       angle: 110,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -5821,7 +5851,10 @@ export const LIBMODELS = [
       angle: 110,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      plate: '173H7100',
+      plateSrc:
+        'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
     },
     ports: []
   },
@@ -36710,8 +36743,15 @@ export const LIBMODELS = [
       kind: 'track',
       mount: 'recessed',
       systems: ['mag48'],
+      volts: [12, 24, 48],
+      dim: {
+        w: 26.3,
+        h: 46.9,
+        fl: 72.3,
+        flOff: 12.5
+      },
       bar: 3000,
-      note: 'Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: bound to the magnetic 48 V system of the program.'
+      note: "Brand and article are not in the file name (GS-inMAG-25 Ver 2). Section: body 26.3 wide, 46.9 high, open side down (Y=0), thin flanges 36 mm each side at 12.5 mm from the open side (72.3 mm in all). Voltage is not in the file: by the owner's decision (2026-12-06) the model is the same for the magnetic 12, 24 and 48 V; in the program it is bound to the system mag48. meta.dim (mm): w, h — body, fl — width with the flanges, flOff — flange height above the open side; the program takes the niche size from it."
     },
     ports: []
   },

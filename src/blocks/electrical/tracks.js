@@ -24,8 +24,9 @@ import { ceilAt, ceilKindAt } from './lights.js';
 export var TRK = {
   mag48: {
     n: 'Магнитный 48 В',
-    W: { recessed: 30, surface: 20, susp: 20 },
-    H: { recessed: 60, surface: 45, susp: 45 },
+    // the recessed size is not here: it is taken from the model (meta.dim of the record, see trackSize)
+    W: { surface: 20, susp: 20 },
+    H: { surface: 45, susp: 45 },
     volt: 48
   },
   mag24: {
@@ -41,6 +42,20 @@ export var TRK = {
     volt: 230
   }
 };
+/**
+ * Size of the channel of a track in mm: { W, H, FL, OFF } — width and height of the body, width across the flanges (the outer limit of the
+ * niche), height of the flanges above the open side. A track whose version has a model (trackModelRec) takes the numbers from the
+ * `meta.dim` of the record ({ w, h, fl, flOff }), the others from TRK (the flanges of a recessed one without a model are W + 12).
+ * @param {object} e track { kind, mount }
+ */
+export function trackSize(e) {
+  const K = TRK[e.kind] || TRK.mag48;
+  const r = trackModelRec(e);
+  const d = r && r.meta && r.meta.dim;
+  if (d) return { W: d.w, H: d.h, FL: d.fl, OFF: d.flOff };
+  const W = K.W[e.mount] || 20;
+  return { W, H: K.H[e.mount] || 45, FL: e.mount === 'recessed' ? W + 12 : W, OFF: 0 };
+}
 var TRM = { recessed: 'встроенный в потолок', surface: 'накладной', susp: 'подвесной на тросах' };
 export var TMK = {
   spot: { n: 'Спот поворотный', pw: 10, L: 70 },
@@ -194,10 +209,10 @@ export function trackChecks(e) {
   const ck = ceilKindAt(e.pts[0]);
   if (e.mount === 'recessed' && !ck)
     out.push(['bad', 'Встроенный трек требует подвесного/натяжного потолка — здесь потолок не задан.']);
-  if (ck && ck.kind === 'gkl' && e.mount === 'recessed' && (ck.gap || 0) < (TRK[e.kind] || TRK.mag48).H.recessed + 20)
+  if (ck && ck.kind === 'gkl' && e.mount === 'recessed' && (ck.gap || 0) < trackSize(e).H + 20)
     out.push([
       'bad',
-      `Мало места над ГКЛ: ${ck.gap || 0} мм, нужно ≥ ${(TRK[e.kind] || TRK.mag48).H.recessed + 20} мм под встроенный трек.`
+      `Мало места над ГКЛ: ${ck.gap || 0} мм, нужно ≥ ${Math.round((trackSize(e).H + 20) * 10) / 10} мм под встроенный трек.`
     ]);
   if (ck && ck.kind === 'stretch' && e.mount === 'surface')
     out.push([
@@ -241,8 +256,7 @@ XT.track = {
   },
   grips: (e, set) => e.pts.map((v, i) => ({ p: v, apply: set((n, p) => (n.pts[i] = p)) })),
   draw(e, color, o, ghost, col) {
-    const K = TRK[e.kind] || TRK.mag48;
-    const W_ = K.W[e.mount] || 20;
+    const W_ = trackSize(e).W;
     const c = ghost ? C.ghost : o.sel ? C.sel : '#f2d15e';
     ctx.save();
     ctx.strokeStyle = c;
@@ -590,8 +604,7 @@ XT.tmod = {
     const q = tmodPos(e);
     if (!q) return null;
     const tr = q.tr,
-      K = TRK[tr.kind] || TRK.mag48;
-    const H_ = K.H[tr.mount] || 45;
+      H_ = trackSize(tr).H;
     const z0 = trackZ(tr) - (tr.mount === 'susp' ? +tr.drop || 400 : 0) - (tr.mount === 'recessed' ? 0 : H_);
     const u = q.u,
       n = P(-u.y, u.x),
@@ -847,8 +860,12 @@ function mkTMod() {
  * mount, systems } — a model of the surface or suspended track is added by data alone.
  */
 function trackModelId(e) {
-  const r = profileFind('electrical', 'profile', { kind: 'track', mount: e.mount, systems: e.kind });
+  const r = trackModelRec(e);
   return r ? r.id : null;
+}
+/** Database record of the model of a track (by data, see trackModelId) or null; `meta.dim` holds the size of the channel (trackSize). */
+function trackModelRec(e) {
+  return profileFind('electrical', 'profile', { kind: 'track', mount: e.mount, systems: e.kind });
 }
 /**
  * Draws the track from the section of its model (profileExtrude along every stick of the cutting plan). Corners (any turn up to 150°) and
@@ -913,8 +930,7 @@ function trackProfilePut(mb, e, id, z, T, C_, closed) {
 /** 3D model of a track: profile segments, corner/straight connectors and end caps strictly within the profile section. */
 function buildTrack3(e) {
   const K = TRK[e.kind] || TRK.mag48;
-  const W_ = K.W[e.mount] || 20,
-    H_ = K.H[e.mount] || 45;
+  const { W: W_, H: H_, FL } = trackSize(e);
   const z = trackZ(e) - (e.mount === 'susp' ? +e.drop || 400 : 0);
   const mb = MB();
   const col = e.col === 'white' ? '#f4f8f4' : '#1c1c1c';
@@ -926,7 +942,6 @@ function buildTrack3(e) {
   const capCol = e.col === 'white' ? '#e2e4e6' : '#3a3e43',
     jCol = e.col === 'white' ? '#c9cdd2' : '#4a5057';
   const rec = e.mount === 'recessed';
-  const FL = rec ? W_ + 12 : W_; // recessed: flange width = outer limit
   const mid = trackModelId(e);
   const sec = (a, b, c1, tag, alsoBus) => {
     if (dist(a, b) < 0.3) return;

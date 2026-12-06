@@ -39,7 +39,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/electrical/index.js` (76 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (105 из 181) используются только внутри блока.
+Точка входа блока — `src/blocks/electrical/index.js` (76 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (106 из 182) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -169,7 +169,7 @@
 | `src/blocks/electrical/auto-wiring.js` | 175 | Wire to a light as soon as it is assigned to a switch key, merged into the existing line of that key |
 | `src/blocks/electrical/cable-hops.js` | 516 | Cables crossing other cables or pipes hop over/under them (3D route, specification) |
 | `src/blocks/electrical/cables.js` | 132 | Cables, corrugated conduits, colours by purpose |
-| `src/blocks/electrical/ceiling-lights.js` | 286 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
+| `src/blocks/electrical/ceiling-lights.js` | 284 | Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and reinforcement |
 | `src/blocks/electrical/checks-electrical.js` | 153 | Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch… |
 | `src/blocks/electrical/dev-host.js` | 140 | Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the face of their wall |
 | `src/blocks/electrical/dev-xt.js` | 207 | XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry… |
@@ -190,14 +190,14 @@
 | `src/blocks/electrical/power-supplies.js` | 548 | Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a… |
 | `src/blocks/electrical/routing.js` | 1778 | Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification |
 | `src/blocks/electrical/spec-electrical.js` | 118 | Specification sections of the electrical block: the «Электрика» table (devices, junction / mounting boxes, cables) and the tables that are filled through put()… |
-| `src/blocks/electrical/tracks.js` | 1034 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
+| `src/blocks/electrical/tracks.js` | 1049 | Track lighting: track geometry, stock cutting, connectors, drivers, track modules |
 | `src/blocks/electrical/wire-colors.js` | 212 | Wire colours by purpose, shaded by the load the wire carries: - sockets (230 V) — orange, pale → deep as the load grows; - lighting (230 V) — yellow, the same… |
 | `src/blocks/electrical/wire-flow.js` | 143 | Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств |
 | `src/blocks/electrical/wire-parts.js` | 330 | Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from afar, ribbed near the camera); - fixing of the conduit on the slab: a dowel clam… |
 | `src/blocks/electrical/wire-xt.js` | 204 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 626 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 30 модулей, 13658 строк.
+Итого: 30 модулей, 13671 строк.
 <!-- auto:end -->
 
 ## Инварианты
