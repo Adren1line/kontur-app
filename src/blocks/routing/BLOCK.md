@@ -125,13 +125,13 @@ floor-outlets.js: напольные выходы — электрические
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/routing/asset-ports.js` | 81 | Connection anchors of catalogue elements made in the converter (modelling: water, drain, heating, gas, power, low-current, ventilation, condensate) |
-| `src/blocks/routing/engineering-data.js` | 305 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
+| `src/blocks/routing/engineering-data.js` | 306 | Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts |
 | `src/blocks/routing/floor-outlets.js` | 592 | Floor outlets: - electrical (devices, family 'fout', mount 'floor'): floor boxes for 2…4 posts with any inserts (230 V sockets, RJ45, USB, TV, HDMI), pop-up so… |
 | `src/blocks/routing/flow-path.js` | 434 | «Путь и направление» сети: по выделенной трубе или проводу находит всю связную линию (трасса) и ориентирует её по топологии от источника к потребителям (или на… |
 | `src/blocks/routing/index.js` | 58 | Публичный API блока routing; генерируется tools/imports.js — не править вручную |
 | `src/blocks/routing/panel-designations.js` | 103 | Position designations of the panel apparatus (ГОСТ 2.710, through numbering over the panel): one source for the single-line diagram and the list of the apparat… |
 
-Итого: 6 модулей, 1573 строк.
+Итого: 6 модулей, 1574 строк.
 <!-- auto:end -->
 
 ## Инварианты

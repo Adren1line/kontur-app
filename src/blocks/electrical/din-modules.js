@@ -22,6 +22,7 @@ import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/in
 export function modPoles(k, w) {
   if (/^mcb1n$|^rcbo$/.test(k)) return 2;
   if (k === 'mcb1') return 1;
+  if (k === 'dinsock') return 3; // L, N, PE in 2.5 modules
   if (k === 'meter6') return 2; // single-phase meter: the model has two wire windows on top and two at the bottom
   if (k === 'mcb3') return 3;
   if (/mcb4|uzo4|surge4|cont4/.test(k)) return 4;

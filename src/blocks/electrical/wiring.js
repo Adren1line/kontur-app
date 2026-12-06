@@ -15,6 +15,7 @@ import { DEVK, METHODS, methodZ, plen, wireLen } from '../routing/index.js';
 import { log } from '../uikit/index.js';
 import { wireKind } from './cables.js';
 import { MODK, hasSock } from './devices.js';
+import { criseExtra } from './level-risers.js';
 import { isLV } from './power-supplies.js';
 import { wireRoute } from './routing.js';
 
@@ -419,7 +420,7 @@ export function wireTopo() {
 export function wireExtra(e) {
   if (e.type !== 'wire') return 0;
   try {
-    return wireTopo().extra.get(e.id) || 0;
+    return (wireTopo().extra.get(e.id) || 0) + criseExtra(e);
   } catch (_) {
     return 0;
   }

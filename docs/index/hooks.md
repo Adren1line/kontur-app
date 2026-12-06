@@ -31,6 +31,7 @@
 | 5 | (встроена) | src/blocks/building/walls/walls.js:1460 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:440 | hvac |
+| 62 | (встроена) | src/blocks/electrical/level-risers.js:166 | null |
 
 ## afterRestore
 
@@ -49,9 +50,9 @@
 
 | Ключ | Функция | Регистрация | Блок |
 |---|---|---|---|
-| `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:145) | src/blocks/routing/engineering-data.js:304 | routing |
+| `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:145) | src/blocks/routing/engineering-data.js:305 | routing |
 | `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:184 | building |
-| `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:158) | src/blocks/routing/engineering-data.js:305 | routing |
+| `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:158) | src/blocks/routing/engineering-data.js:306 | routing |
 | `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:216) | src/blocks/building/walls/wall-types.js:405 | building |
 
 ## uiHooks
@@ -145,7 +146,7 @@
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
 | 40 | (встроена) | src/app/migrate.js:25 | model |
-| 41 | (встроена) | src/blocks/electrical/wiring.js:626 | electrical |
+| 41 | (встроена) | src/blocks/electrical/wiring.js:627 | electrical |
 | 50 | (встроена) | src/blocks/hvac/air-calc.js:1254 | hvac |
 | 55 | (встроена) | src/blocks/plumbing/pipes.js:103 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
@@ -165,7 +166,7 @@
 
 | Событие | Излучают | Слушают |
 |---|---|---|
-| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/electrical/panel.js:823; src/blocks/plumbing/manifold-ed.js:1655 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
+| `libmodel` | src/blocks/catalog/model-lib.js:100 | src/blocks/electrical/panel.js:843; src/blocks/plumbing/manifold-ed.js:1655 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
 | `model:ents-changed` | src/core/history.js:391 | — |
 
 ## specSection
@@ -211,10 +212,10 @@
 |---|---|---|---|---|
 | 10 | `finish-zones` |  | src/blocks/finishes/checks-finishes.js:18 | finishes |
 | 20 | `wall-niches` |  | src/blocks/building/checks-building.js:49 | building |
-| 30 | `dev-box` |  | src/blocks/electrical/checks-electrical.js:34 | electrical |
+| 30 | `dev-box` |  | src/blocks/electrical/checks-electrical.js:35 | electrical |
 | 32 | `dev-socket-bath` |  | src/blocks/plumbing/checks-plumbing.js:38 | plumbing |
-| 34 | `dev-beam` |  | src/blocks/electrical/checks-electrical.js:71 | electrical |
-| 36 | `wire-bearing-wall` |  | src/blocks/electrical/checks-electrical.js:84 | electrical |
+| 34 | `dev-beam` |  | src/blocks/electrical/checks-electrical.js:72 | electrical |
+| 36 | `wire-bearing-wall` |  | src/blocks/electrical/checks-electrical.js:85 | electrical |
 | 38 | `door-window` |  | src/blocks/building/checks-building.js:86 | building |
 | 39 | `openings-overlap` |  | src/blocks/building/checks-building.js:107 | building |
 | 40 | `fix-manifold` |  | src/blocks/plumbing/checks-plumbing.js:65 | plumbing |
@@ -223,7 +224,7 @@
 | 44 | `fix-screed` |  | src/blocks/plumbing/checks-plumbing.js:191 | plumbing |
 | 45 | `fix-drain-tece` |  | src/blocks/plumbing/checks-plumbing.js:378 | plumbing |
 | 46 | `fix-riserk` |  | src/blocks/plumbing/checks-plumbing.js:364 | plumbing |
-| 46 | `fix-socket` |  | src/blocks/electrical/checks-electrical.js:111 | electrical |
+| 46 | `fix-socket` |  | src/blocks/electrical/checks-electrical.js:112 | electrical |
 | 47 | `fix-vtrap` |  | src/blocks/plumbing/checks-plumbing.js:335 | plumbing |
 | 48 | `fix-ports` |  | src/blocks/plumbing/checks-plumbing.js:211 | plumbing |
 | 49 | `fix-wm-access` |  | src/blocks/plumbing/checks-plumbing.js:275 | plumbing |
@@ -232,28 +233,29 @@
 | 54 | `reinf` |  | src/blocks/building/checks-building.js:212 | building |
 | 56 | `gbody` |  | src/blocks/building/checks-building.js:226 | building |
 | 57 | `wall-on-wall` |  | src/blocks/building/checks-building.js:131 | building |
-| 60 | `wire-branch` |  | src/blocks/electrical/checks-electrical.js:126 | electrical |
-| 62 | `switches` |  | src/blocks/electrical/checks-electrical.js:140 | electrical |
-| 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:141 | electrical |
-| 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:142 | electrical |
+| 60 | `wire-branch` |  | src/blocks/electrical/checks-electrical.js:127 | electrical |
+| 62 | `switches` |  | src/blocks/electrical/checks-electrical.js:141 | electrical |
+| 64 | `dev-host` |  | src/blocks/electrical/checks-electrical.js:142 | electrical |
+| 66 | `wire-routes` | да | src/blocks/electrical/checks-electrical.js:143 | electrical |
+| 68 | `level-risers` |  | src/blocks/electrical/checks-electrical.js:144 | electrical |
 | 70 | `screeds` |  | src/blocks/plumbing/checks-plumbing.js:374 | plumbing |
 | 72 | `pipe-crossings` |  | src/blocks/plumbing/checks-plumbing.js:375 | plumbing |
 | 73 | `leak-sensors` |  | src/blocks/plumbing/leak-sensors.js:537 | plumbing |
-| 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:143 | electrical |
+| 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:145 | electrical |
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:243 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
 | 80 | `hatches` |  | src/blocks/building/checks-building.js:244 | building |
 | 82 | `slab-passages` |  | src/blocks/building/checks-building.js:245 | building |
 | 83 | `level-links` |  | src/blocks/building/slabs/level-links.js:391 | building |
-| 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:145 | electrical |
-| 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:144 | electrical |
+| 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:147 | electrical |
+| 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:146 | electrical |
 | 86 | `air-exchange` |  | src/blocks/hvac/checks-hvac.js:19 | hvac |
 | 88 | `mirror` |  | src/blocks/finishes/checks-finishes.js:56 | finishes |
 | 89 | `curtain-niche` |  | src/blocks/finishes/checks-finishes.js:66 | finishes |
 | 89 | `tv` |  | src/blocks/furniture/checks-furniture.js:11 | furniture |
 | 90 | `kitchen` |  | src/blocks/furniture/checks-furniture.js:19 | furniture |
 | 91 | `opening` |  | src/blocks/building/checks-building.js:248 | building |
-| 92 | `lcalc` |  | src/blocks/electrical/checks-electrical.js:146 | electrical |
+| 92 | `lcalc` |  | src/blocks/electrical/checks-electrical.js:148 | electrical |
 | 93 | `glass` |  | src/blocks/building/checks-building.js:256 | building |
 | 94 | `air-conditioners` |  | src/blocks/hvac/checks-hvac.js:25 | hvac |
 | 96 | `hvu-ducts` |  | src/blocks/hvac/checks-hvac.js:32 | hvac |
@@ -297,9 +299,9 @@
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
 | `set` | 5 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
+| `get` | 4 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `name` | 4 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `followPorts` | 3 | нет |  |
-| `get` | 3 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `portsOf` | 3 | нет |  |
 | `struct` | 3 | да | load-bearing structure |
 | `accessPoints` | 2 | да | points a revision hatch must reach |

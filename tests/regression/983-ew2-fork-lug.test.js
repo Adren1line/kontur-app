@@ -59,10 +59,10 @@
     const r501 = RINGS.find(r => r.type === 'KYK-501'),
       r502 = RINGS.find(r => r.type === 'KYK-502'),
       r401 = RINGS.find(r => r.type === 'KYK-401');
-    ok(BUS_PITCH === 7 && FORK_OVERLAP === 0.2, 'the pitch and the threshold are in one place');
+    ok(BUS_PITCH === 7 && FORK_OVERLAP === 0.1, 'the pitch and the threshold are in one place');
     ok(Math.abs(ringOverlap(r502, r502) - 2.5 / 9.5) < 1e-9 && Math.abs(ringOverlap(r501, r501) - 1 / 8) < 1e-9 && ringOverlap(r401, r401) === 0, 'the overlap by B and the pitch');
     ok(busLugKinds([r502, r502, r502]).join() === 'fork,fork,fork', 'B 9.5: forks');
-    ok(busLugKinds([r501, r501]).join() === 'ring,ring', 'B 8: 12.5 % stays a ring');
+    ok(busLugKinds([r501, r501]).join() === 'fork,fork', 'B 8: 12.5 % is a fork at the threshold 10 % (owner 2026-12-06)');
     ok(busLugKinds([r401, r401]).join() === 'ring,ring', 'B 6: no overlap');
     ok(busLugKinds([r502, null, r502]).join() === 'ring,,ring' || busLugKinds([r502, null, r502]).join() === 'ring,,ring', 'not neighbours: rings');
     ok(busLugKinds([null, r502]).join() === ',ring', 'a single lug: a ring');

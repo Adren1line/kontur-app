@@ -1806,5 +1806,20 @@
     "furniture",
     "catalog",
     "view3d"
+  ],
+  "1056-wire-height-shown.test.js": [
+    "electrical",
+    "routing"
+  ],
+  "1057-level-risers.test.js": [
+    "electrical",
+    "routing",
+    "building"
+  ],
+  "1058-modl-widths.test.js": [
+    "electrical"
+  ],
+  "1059-fe2-browser.test.js": [
+    "electrical"
   ]
 }

@@ -1,6 +1,6 @@
 // Публичный API блока electrical; генерируется tools/imports.js — не править вручную.
 export { autoKeyWire, segX2, unKeyWire } from './auto-wiring.js';
-export { wireColor } from './cables.js';
+export { cableOD, gofraFor, wireColor } from './cables.js';
 export {
   addCeilLightParts,
   addCeilSpotHoles,
@@ -29,7 +29,7 @@ export { LCD, ceilAt, devCfgPanel, lightMesh } from './lights.js';
 export { panelDims, panelLayout, panelMeshes, panelSvgMM, renderPanelTab } from './panel.js';
 export { addIES, initPhotometry, lcalcDefaults, lcalcRun } from './photometry.js';
 export { isLV, psuPlan } from './power-supplies.js';
-export { drawWireEng, rerouteAll, routeAll, wireAxis3, wireEng3D, wireRoute, wireZRange } from './routing.js';
+export { drawWireEng, rerouteAll, routeAll, routeZ, wireAxis3, wireEng3D, wireRoute, wireZRange } from './routing.js';
 export { TMK } from './tracks.js';
 export { DEDICATED_PW, WCAT, catSwatch } from './wire-colors.js';
 export {

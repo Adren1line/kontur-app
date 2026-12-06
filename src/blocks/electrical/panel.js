@@ -21,6 +21,11 @@ import { panelPsuModules } from './power-supplies.js';
 DEVK.panel.k3 = () => dinModelsKey();
 
 /* ---------- electrical panel (simplified, editable module list) ---------- */
+/**
+ * Kinds of the modules of the panel: n — the name, w — the width in modules of 17.5 mm by default (the standard one of the kind), wv — the
+ * widths a device of the kind comes in when the makers differ (the property «Ширина, модулей» of the device, `m.wd`), r — the rating.
+ * Widths by the makers' documents, see «База знаний Контур/20 Источники/Ширины аппаратов щита.md»; read a device's width by `modW(m)`.
+ */
 export const MODL = {
   main2: { n: 'Вводной автомат 2P', w: 2, r: 'C40' },
   relay: { n: 'Реле напряжения', w: 2, r: '63 А' },
@@ -28,13 +33,13 @@ export const MODL = {
   meter: { n: 'Счётчик электроэнергии на DIN', w: 4, r: '' },
   uzoF: { n: 'УЗО противопожарное 2P', w: 2, r: '63 А / 100 мА' },
   uzo: { n: 'УЗО 2P', w: 2, r: '40 А / 30 мА' },
-  rcbo: { n: 'Дифавтомат 1P+N', w: 2, r: 'C16 / 30 мА' },
+  rcbo: { n: 'Дифавтомат 1P+N', w: 2, wv: [1, 2], r: 'C16 / 30 мА' },
   mcb1: { n: 'Автомат 1P', w: 1, r: 'C16' },
   mcb2: { n: 'Автомат 2P', w: 2, r: 'C16' },
   mcb3: { n: 'Автомат 3P', w: 3, r: 'C25' },
-  cont: { n: 'Контактор модульный', w: 2, r: '25 А' },
+  cont: { n: 'Контактор модульный', w: 1, wv: [1, 2], r: '25 А' },
   imp: { n: 'Импульсное реле', w: 1, r: '16 А' },
-  dinsock: { n: 'Розетка на DIN-рейку', w: 3, r: '16 А' },
+  dinsock: { n: 'Розетка на DIN-рейку', w: 2.5, r: '16 А' },
   timer: { n: 'Таймер / астрореле', w: 2, r: '' },
   blank: { n: 'Резерв (заглушка)', w: 1, r: '' },
   // power supplies on DIN (Mean Well HDR), by width in modules — selected by psuPlan()
@@ -45,6 +50,15 @@ export const MODL = {
   psu6: { n: 'Блок питания на DIN (Mean Well HDR-150)', w: 6, r: '' }
 };
 const BOXES = [12, 18, 24, 36, 48, 54, 72];
+/**
+ * Width of a device of the panel in modules: its own `m.wd` when the kind has that choice (`MODL[k].wv`), else the width of the kind.
+ * @param {{k:string,wd?:number}} m device of the panel (`S.x.panel.mods` item)
+ * @returns {number} width in modules of 17.5 mm
+ */
+export function modW(m) {
+  const M = MODL[m.k] || { w: 1 };
+  return M.wv && M.wv.includes(+m.wd) ? +m.wd : M.w;
+}
 function buildPanel() {
   const P_ = S.x.panel;
   const st = groupStats();
@@ -91,7 +105,7 @@ function buildPanel() {
   P_.auto = true;
 }
 export function panelSize() {
-  const used = S.x.panel.mods.reduce((s, m) => s + (MODL[m.k] || { w: 1 }).w, 0);
+  const used = S.x.panel.mods.reduce((s, m) => s + modW(m), 0);
   const need = Math.ceil(used * 1.2);
   const box = S.x.panel.box || BOXES.find(b => b >= need) || 72;
   return { used, need, box, row: box <= 24 ? 12 : box % 18 === 0 ? 18 : 12 };
@@ -109,7 +123,7 @@ DEVK.swp2 = {
   box: 1
 };
 Object.assign(MODL, {
-  mcb1n: { n: 'Автомат 1P+N', w: 2, r: 'C16' },
+  mcb1n: { n: 'Автомат 1P+N', w: 2, wv: [1, 2], r: 'C16' },
   mcb4: { n: 'Автомат 3P+N', w: 4, r: 'C25' },
   cross: { n: 'Кросс-модуль распределительный', w: 4, r: '100 А' },
   nbus: { n: 'Шина N на DIN-рейку', w: 4, r: '' },
@@ -177,7 +191,7 @@ export function panelLayout() {
   const rows = Array.from({ length: d.rows }, () => ({ items: [], used: 0 }));
   let r = 0;
   for (const m of P_.mods) {
-    const w = (MODL[m.k] || { w: 1 }).w;
+    const w = modW(m);
     let ri;
     if (m.row != null) ri = clamp(m.row, 0, d.rows - 1);
     else {
@@ -336,7 +350,7 @@ function renderPanelAsm(el) {
            .map(([k, v]) => `<option value="${k}" ${k === sel.k ? 'selected' : ''}>${esc(v.n)}</option>`)
            .join(
              ''
-           )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}"></label><label>Группы (через запятую)<input data-pe="g" value="${esc((sel.g || []).join(', '))}"></label><label>Подпись<input data-pe="label" value="${esc(sel.label || '')}"></label><label>Ряд<select data-pe="row">${L.rowsL.map((_, i) => `<option value="${i}" ${(sel.row ?? L.rowsL.findIndex(R => R.items.some(it => it.m === sel))) === i ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>
+           )}</select></label><label>Номинал<input data-pe="r" value="${esc(sel.r || '')}"></label>${MODL[sel.k] && MODL[sel.k].wv ? `<label>Ширина, модулей<select data-pe="wd">${MODL[sel.k].wv.map(v => `<option value="${escNum(v)}" ${v === modW(sel) ? 'selected' : ''}>${escNum(v)}${v === MODL[sel.k].w ? ' (типовая)' : ''}</option>`).join('')}</select></label>` : ''}<label>Группы (через запятую)<input data-pe="g" value="${esc((sel.g || []).join(', '))}"></label><label>Подпись<input data-pe="label" value="${esc(sel.label || '')}"></label><label>Ряд<select data-pe="row">${L.rowsL.map((_, i) => `<option value="${i}" ${(sel.row ?? L.rowsL.findIndex(R => R.items.some(it => it.m === sel))) === i ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></label></div>
      <div class="btnrow"><button class="btn" id="pnL">◀</button><button class="btn" id="pnR">▶</button><button class="btn" id="pnDup">Копия</button><button class="btn" id="pnDel">Удалить</button></div>`
        : '<p class="hint">Выберите аппарат на щите. Перетаскивание — изменить место или ряд.</p>'
    }
@@ -470,8 +484,14 @@ function renderPanelAsm(el) {
           else if (k === 'row') {
             freezeRows();
             sel.row = +inp.value;
+          } else if (k === 'wd') {
+            freezeRows();
+            sel.wd = +inp.value;
           } else sel[k] = inp.value;
-          if (k === 'k') sel.r = MODL[sel.k].r;
+          if (k === 'k') {
+            sel.r = MODL[sel.k].r;
+            delete sel.wd;
+          }
           P_.auto = false;
           re();
         })
@@ -749,7 +769,7 @@ function listHTML() {
   const rows = P_.mods.map((m, i) => {
     const M = MODL[m.k] || { n: m.k, w: 1 };
     const g = m.g && m.g.length ? 'гр. ' + m.g.join(', ') : '';
-    return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(m.r || '')}</td><td>${modPoles(m.k, M.w)}</td><td>${M.w}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
+    return `<tr><td>${i + 1}</td><td><b>${esc(des.get(m.id) || '')}</b></td><td>${esc(M.n)}</td><td>${esc(m.r || '')}</td><td>${escNum(modPoles(m.k, modW(m)))}</td><td>${escNum(modW(m))}</td><td>${esc([g, m.label].filter(Boolean).join(' · '))}</td></tr>`;
   });
   const runs = L.rowsL.reduce((a, R) => a + R.items.filter(it => BRK_RUN(it.m.k) && it.m.k !== 'main2').length, 0);
   return `<p class="hint">Перечень аппаратов щита в порядке установки, с позиционными обозначениями по ГОСТ 2.710 — для схемы и для сборщика.</p>

@@ -22,6 +22,7 @@ import {
 } from '../routing/index.js';
 import { wirePlain3 } from '../view3d/index.js';
 import { wireKind } from './cables.js';
+import { criseFlowPts } from './level-risers.js';
 import { wireAxis3 } from './routing.js';
 
 /** Route of the wire in 3D ([x, y, z] in mm): the fixed route of the cable, else the plan points at the cable height. */
@@ -60,10 +61,28 @@ function wireFlowPath(w) {
     return `d${d.id}`;
   };
   const lines = ws.map(x => ({ id: x.id, pts: wireRoute3(x), a: key(x.from), b: key(x.to) }));
-  const R = flowSolve(lines, { start: w.id, root: k => !!dev.get(k) && dev.get(k).kind === 'panel', tol: 80 });
+  // the transition to another floor: the lower riser continues up through the slab (a vertical piece of this path); on a floor without a
+  // panel the riser of the pair is the source of the line (the cable comes from the panel's floor)
+  const verts = new Map();
+  for (const d of dev.values()) {
+    if (d.kind !== 'crise') continue;
+    const vp = criseFlowPts(d);
+    if (vp && lines.some(l => l.a === `d${d.id}` || l.b === `d${d.id}`)) {
+      lines.push({ id: 'cr' + d.id, pts: vp, a: `d${d.id}`, b: `u${d.id}` });
+      verts.set('cr' + d.id, vp);
+    }
+  }
+  const noPanel = ![...dev.values()].some(d => d.kind === 'panel');
+  const R = flowSolve(lines, {
+    start: w.id,
+    root: k =>
+      !!dev.get(k) && (dev.get(k).kind === 'panel' || (noPanel && dev.get(k).kind === 'crise' && dev.get(k).ud === -1)),
+    tol: 80
+  });
   // the runs follow the axis the cable is drawn along (the topology above used the route points)
   const axes = new Map();
   const runAxis = r => {
+    if (verts.has(r.id)) return r.pts;
     if (!axes.has(r.id)) {
       const we = ws.find(x => x.id === r.id);
       axes.set(r.id, we ? wireAxes3(we) : []);
@@ -76,7 +95,7 @@ function wireFlowPath(w) {
   const sinks = leaves.map(l => ({
     p: l.p,
     ent: l.d ? l.d.id : null,
-    name: l.d ? name(l.d) : 'свободный конец трассы',
+    name: l.d ? name(l.d) : /^u/.test(l.k) ? 'Переход на другой этаж' : 'свободный конец трассы',
     note: l.d && l.d.pw > 0 ? `${l.d.pw} Вт` : ''
   }));
   const used = [...R.nodes.keys()].map(k => dev.get(k)).filter(Boolean);

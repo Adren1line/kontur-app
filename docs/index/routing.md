@@ -13,7 +13,7 @@ Connection anchors of catalogue elements made in the converter (modelling: water
 | `allInstPorts` | 49 | э | Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext` (plumbing 1) |
 | `drawInstPorts` | 60 | э | (view2d 1) |
 
-### src/blocks/routing/engineering-data.js (305 строк)
+### src/blocks/routing/engineering-data.js (306 строк)
 
 Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts
 
@@ -52,21 +52,21 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `ductVel` | 215 | э | Calculated air velocity in a duct, m/s (0 outside a network) (hvac 1, shell 1) |
 | `plen` | 216 | э | (building 2, electrical 2, finishes 2, hvac 2, heating 1, plumbing 1) |
 | `linkLen` | 221 | — |  |
-| `wireLen` | 233 | э | (electrical 3, shell 2, view2d 1) |
-| `ductLen` | 239 | э | (hvac 2, shell 1) |
-| `ductBends` | 243 | э | (hvac 2) |
-| `devAt` | 253 | э | (agent 1, commands 1) |
-| `devF` | 263 | э | (plumbing 6, building 2, furniture 2, hvac 2, electrical 1, shell 1, view2d 1, view3d 1) |
-| `devS` | 264 | э | (plumbing 4, hvac 2, building 1, shell 1, view2d 1) |
-| `devR` | 265 | э | (electrical 1, view2d 1) |
-| `devCenter` | 266 | э | (electrical 1) |
-| `sizeWH` | 271 | э | (hvac 4, electrical 1, view2d 1, view3d 1) |
-| `relinkWires` | 276 | э | (commands 1, drafting 1, shell 1) |
-| `rgbHex` | 284 | э | (view3d 2, finishes 1, geometry 1, plumbing 1) |
-| `LP` | 293 | э | (plumbing 10, hvac 7, building 4, furniture 3, heating 1) |
-| `xfLocal` | 298 | э | (furniture 2, hvac 2, building 1, heating 1, plumbing 1) |
-| `docDefaults.elec` | 304 | — | → defaultElec |
-| `docDefaults.vent` | 305 | — | → defaultVent |
+| `wireLen` | 234 | э | (electrical 3, shell 2, view2d 1) |
+| `ductLen` | 240 | э | (hvac 2, shell 1) |
+| `ductBends` | 244 | э | (hvac 2) |
+| `devAt` | 254 | э | (agent 1, commands 1) |
+| `devF` | 264 | э | (plumbing 6, building 2, furniture 2, hvac 2, electrical 1, shell 1, view2d 1, view3d 1) |
+| `devS` | 265 | э | (plumbing 4, hvac 2, building 1, shell 1, view2d 1) |
+| `devR` | 266 | э | (electrical 1, view2d 1) |
+| `devCenter` | 267 | э | (electrical 1) |
+| `sizeWH` | 272 | э | (hvac 4, electrical 1, view2d 1, view3d 1) |
+| `relinkWires` | 277 | э | (commands 1, drafting 1, shell 1) |
+| `rgbHex` | 285 | э | (view3d 2, finishes 1, geometry 1, plumbing 1) |
+| `LP` | 294 | э | (plumbing 10, hvac 7, building 4, furniture 3, heating 1) |
+| `xfLocal` | 299 | э | (furniture 2, hvac 2, building 1, heating 1, plumbing 1) |
+| `docDefaults.elec` | 305 | — | → defaultElec |
+| `docDefaults.vent` | 306 | — | → defaultVent |
 
 ### src/blocks/routing/floor-outlets.js (592 строк)
 

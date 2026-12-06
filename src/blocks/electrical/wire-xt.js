@@ -23,7 +23,7 @@ import { wireColor } from './cables.js';
 import { devZEff } from './dev-height.js';
 import { MODK } from './devices.js';
 import { jbWireKey } from './junction-boxes.js';
-import { wireRoute, wireRouteKey, wireZRange } from './routing.js';
+import { routeZ, wireRoute, wireRouteKey, wireZRange } from './routing.js';
 import { wireRoute3 } from './wire-flow.js';
 import { allKeys } from './wiring.js';
 
@@ -101,6 +101,9 @@ XT.wire = {
   panel: e => wirePanel(e),
   panelAfter: () => wirePanelAfter(),
   fields: e => wireFields(e),
+  /** «Отметка трассы» shows the height of the axis the 3D draws (not the stored `e.z`, which only feeds the length of the drops). */
+  get: (e, k) =>
+    k === 'z' && (e.method || 'ceil') !== 'floor' && S.elec.eng !== false ? Math.round(routeZ(e)) : undefined,
   set: (e, k, raw) => wireSet(e, k, raw),
   /** The «re-route» button: drops the fixed route. */
   bind: (el, e, changed) => {

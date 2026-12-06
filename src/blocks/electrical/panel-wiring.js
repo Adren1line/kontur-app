@@ -17,7 +17,7 @@ import { roundPath } from '../../core/mesh.js';
 import { brkA, cableMm, groupOf } from '../routing/index.js';
 import { esc } from '../uikit/index.js';
 import { dinTerminals, modPoles } from './din-modules.js';
-import { MODL, panelLayout } from './panel.js';
+import { modW, panelLayout } from './panel.js';
 import { BUS_LAYER, BUS_PITCH, busLugKinds, busLugLayer, ferrule3D, lugKindOf, lugOf, ringLug3D } from './wire-lugs.js';
 
 const PWCOL = { L: '#7a4a24', N: '#2b62c4', PE: '#b4c430', X: '#1e1f22' };
@@ -72,7 +72,7 @@ function autoWires(L = panelLayout()) {
   const busFree = { nbus: [], pebus: [] };
   for (const [k, t] of T) if (t.bus) busFree[t.bus].push(k);
   const bus = kind => busFree[kind].shift() || null;
-  const poles = m => modPoles(m.k, (MODL[m.k] || { w: 1 }).w);
+  const poles = m => modPoles(m.k, modW(m));
   // the input chain
   const heads = [];
   for (const m of mods) {

@@ -368,7 +368,7 @@
 | `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
 | `src/blocks/building/slabs/railings.js` | 305 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
-| `src/blocks/building/slabs/second-light.js` | 259 | «Второй свет» (a double-height room) |
+| `src/blocks/building/slabs/second-light.js` | 260 | «Второй свет» (a double-height room) |
 | `src/blocks/building/slabs/slab-openings.js` | 331 | Openings in slabs (penetrations) and checks of pipes passing through slabs |
 | `src/blocks/building/slabs/slab-xt.js` | 133 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
 | `src/blocks/building/spec-building.js` | 415 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
@@ -394,7 +394,7 @@
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 49 модулей, 24306 строк.
+Итого: 49 модулей, 24307 строк.
 <!-- auto:end -->
 
 ## Инварианты

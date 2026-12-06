@@ -476,21 +476,22 @@ function routeZDef(method, gof, under) {
  * ceiling), `lo` — the lowest, `own` — the height typed by hand (`e.z` with `e.zu`) or null. In a screed (method floor) the height is
  * fixed by the screed: `fixed`, `own` is null.
  * @param {object} e cable route
+ * @param {object[]} [ents] the elements of the level of the route when it is not the open one
  * @returns {{def:number,hi:number,lo:number,own:number|null,fixed:boolean}}
  */
-export function wireZRange(e) {
+export function wireZRange(e, ents) {
   const method = e.method || 'ceil',
     gof = gofraFor(e.cable),
-    under = slabUnder(e.pts);
+    under = slabUnder(e.pts, ents);
   const def = routeZDef(method, gof, under),
     fixed = method === 'floor';
   const hi = fixed ? def : under - clipAxisOff(gof),
     lo = fixed ? def : gof / 2 + 2;
   return { def, hi, lo, own: !fixed && e.zu && e.z > 0 ? e.z : null, fixed };
 }
-/** The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default. */
-function routeZ(e) {
-  const r = wireZRange(e);
+/** The axis height a route is drawn at: the typed one held between `lo` and `hi`, else the default. Shown by the field «Отметка трассы». */
+export function routeZ(e, ents) {
+  const r = wireZRange(e, ents);
   return r.own != null ? Math.min(r.hi, Math.max(r.lo, r.own)) : r.def;
 }
 const KORD = { sw: 1, swp: 1, swx: 1, dim: 1, light: 1, sock: 2, sockIP: 2, sockPow: 3, feed: 3, rj45: 4, tv: 4 };
@@ -1046,6 +1047,8 @@ function computeRoute(e) {
         }
         return { d, p: d.p, pr: d.p, z: zR, ceil: true };
       }
+      // a riser to another floor: the route ends on its own axis (the vertical is the riser's, level-risers.js)
+      if (d.kind === 'crise') return { d, p: d.p, pr: d.p, z: zR, ceil: true };
       if (D.mount === 'ceil') return { d, p: d.p, pr: d.p, z: devZEff(d), ceil: true };
       const w = hostWallOf(d);
       const f = devF(d);

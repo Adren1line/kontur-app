@@ -93,10 +93,10 @@ export const BUS_PITCH = 7;
  * The ring lug is replaced by the fork one (the owner, 2026-12-06: «если они сильно пересекаются, надо использовать его»; the
  * fork lug is for a screw connection and has the same sizes as the ring one, table KYK) when the ring overlaps the ring of the
  * next lug on the same bar by this part of its width B or more. The overlap of two rings of the widths Bi, Bj at the pitch p is
- * (Bi + Bj) / 2 − p. At the pitch 7 mm: B 8 (KYK-501) — 1 mm, 12.5 % → ring; B 9.5 (KYK-502 / 506) — 2.5 mm, 26 % → fork;
- * B 6 (KYK-401) and less do not overlap. 20 % is between: a ring that touches its neighbour by a tenth stays a ring.
+ * (Bi + Bj) / 2 − p. At the pitch 7 mm: B 8 (KYK-501) — 1 mm, 12.5 % → fork (was ring at 20 %); B 9.5 (KYK-502 / 506) — 2.5 mm, 26 % → fork;
+ * B 6 (KYK-401) and less do not overlap. The owner (2026-12-06, «можно даже 10 %») lowered the threshold from 20 to 10 %: B 8 pairs (12.5 %) are forks now, only the pairs that overlap by under a tenth stay rings.
  */
-const FORK_OVERLAP = 0.2;
+const FORK_OVERLAP = 0.1;
 /** Thickness step between the plates of the neighbour lugs of a bar (a plate is RING_T thick: the next one lies 0.1 mm above). */
 export const BUS_LAYER = RING_T + 0.1;
 /** Ferrule for a wire section (mm²): the smallest of the table that is not less than the section (the largest for a bigger one). */

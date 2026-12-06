@@ -223,7 +223,8 @@ function linkLen(e) {
     n = 0;
   for (const id of [e.from, e.to]) {
     const d = id != null ? byId(id) : null;
-    if (d && d.type === 'dev') {
+    // a riser to another floor has no height of its own: the vertical is counted by it (electrical/level-risers)
+    if (d && d.type === 'dev' && d.kind !== 'crise') {
       drops += Math.abs((e.z || 0) - (d.z || 0));
       n++;
     }

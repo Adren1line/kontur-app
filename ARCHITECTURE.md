@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.165 — переход кабельной трассы между этажами; фактическая отметка в панели; ширины аппаратов щита; вилочный наконечник с 10 %
+
+`electrical/level-risers.js` (устройство `crise`, `DEVK.crise.noZ`), `XT.wire.get`, экспорт `routeZ`; `slabUnder(pts, ents)`; `modW(m)` и `m.wd` (`panel.js`); `FORK_OVERLAP` 0,1.
+
 ## v59.164 — встраиваемый трек по размерам модели; ответная планка Blum из данных
 
 `trackSize(e)` и `meta.dim` записи трека (`electrical/tracks.js`, `ceiling-lights.js`); `meta.plate` у петель и `hwPlateOf` (`furniture/hw-models.js`, `tools/gen-blum.js`).

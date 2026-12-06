@@ -241,11 +241,12 @@ export function ceilSlabTop(pts) {
  * level («Плита потолка», role 'ceil') covers one of them (its underside is z − th). The single limit for everything that hangs on or under the
  * slab (a cable route, a junction box on the slab, a light, a diffuser): nothing of them goes above it.
  * @param {{x:number,y:number}[]} pts plan points; along a polyline a sample every 300 mm is taken
+ * @param {object[]} [ents] the elements of another level (default: the open one)
  * @returns {number} height, mm
  */
-export function slabUnder(pts) {
+export function slabUnder(pts, ents) {
   let u = S.ceil;
-  const slabs = query('slab', e => e.role === 'ceil' && e.pts && e.pts.length > 2 && e.z - (e.th || 200) > 0);
+  const slabs = query('slab', e => e.role === 'ceil' && e.pts && e.pts.length > 2 && e.z - (e.th || 200) > 0, ents);
   if (!slabs.length || !pts || !pts.length) return u;
   const at = p => {
     for (const sl of slabs) if (inPoly(p, sl.pts)) u = Math.min(u, sl.z - (sl.th || 200));

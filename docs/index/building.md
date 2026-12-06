@@ -555,7 +555,7 @@ Roof — a visual element (no layers, no structure): over an outline (by points 
 | `mkRoof` | 294 | — |  |
 | `defineTools: roof` | 373 | — | Крыша (визуальная): двускатная, вальмовая, односкатная, плоская — по стенам этажа или по точкам |
 
-### src/blocks/building/slabs/second-light.js (259 строк)
+### src/blocks/building/slabs/second-light.js (260 строк)
 
 «Второй свет» (a double-height room)
 
@@ -569,7 +569,7 @@ Roof — a visual element (no layers, no structure): over an outline (by points 
 | `lvWallH` | 136 | — | Height of the walls of a level (the most common one), or its floor-to-floor height less 300. |
 | `secondLight` | 149 | э | Command «Второй свет» on the selected walls of the current level: they rise to the top of the walls of the level above, and the walls of th… (shell 2) |
 | `ceilSlabTop` | 227 | э | Where a ceiling slab over the current level goes: its top (relative to the level floor) at the floor slab top of the level above (or the le… (commands 2) |
-| `slabUnder` | 246 | э | The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of t… (electrical 2, hvac 1) |
+| `slabUnder` | 247 | э | The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of t… (electrical 2, hvac 1) |
 
 ### src/blocks/building/slabs/slab-openings.js (331 строк)
 

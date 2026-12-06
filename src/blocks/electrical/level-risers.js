@@ -1,0 +1,277 @@
+/**
+ * blocks/electrical/level-risers
+ *
+ * The transition of a cable route between two floors (owner, 2026-12-06: each floor has its own route, and the floors are tied by a vertical
+ * riser when the wiring goes from the panel). A riser is a device of the kind `crise` on each of the two neighbouring levels, in line on the
+ * plan (`RL_TOL`): the lower one has `ud = 1` («up»), the upper one `ud = -1`. A cable route ends in the riser of its own floor (the route
+ * `from` / `to` is the riser, like a box) and goes on from the riser of the other floor. The pair is made by one placement (the other half
+ * is added to the neighbour level together with a sleeve in the slab, `rlinkPierce`).
+ * What the riser gives: the vertical of the cable (the slab and the difference of the heights of the two routes — added to the length of
+ * the cable that comes to the lower riser, `criseExtra`), the pass of the cable through the slab (a sleeve — the check «level-risers»), the
+ * vertical tube in 3D (continuous with the axes of both routes), the way of the flow through the slab (wire-flow.js).
+ * The numbers are read from the elements of the levels without swapping a level in (`criseLevelEnts`): the lengths and the 3D can be asked
+ * from inside the build of another level.
+ */
+import { S, ensureLayer } from '../../core/document.js';
+import { C, ctx } from '../../core/env.js';
+import { P, dist } from '../../core/geom.js';
+import { afterAdd, changed } from '../../core/history.js';
+import { MB } from '../../core/mesh.js';
+import { LV, RL_TOL, WLVKEEP, lvCur, lvNeighbour, lvPush, rlinkLevels, rlinkPierce } from '../building/index.js';
+import { DEVK } from '../routing/index.js';
+import { esc, escNum, log } from '../uikit/index.js';
+import { w2s } from '../view2d/index.js';
+import { meshGroup } from '../view3d/index.js';
+import { clipAxisOff } from './conduit-clips.js';
+import { cableOD, gofraFor, routeZ } from './index.js';
+
+/** The cable the riser is made for when no route comes to it yet: the cable of the first group of the panel, else the usual one. */
+const CRISE_CABLE = '3×2,5';
+
+DEVK.crise = {
+  f: 'eq',
+  n: 'Переход кабельной трассы между этажами',
+  kw: 'Переход этажей',
+  mount: 'ceil',
+  pw: 0,
+  noZ: true
+};
+
+/**
+ * The elements of a level by its id, whatever level is swapped in now: the open one while another level is looked at (the 3D of other
+ * levels, the specification) lives in `WLVKEEP`, the swapped-in one — in `S.ents`.
+ * @param {number} id level id
+ * @returns {object[]} elements (a reference, not a copy)
+ */
+function criseLevelEnts(id) {
+  const L = LV();
+  if (id === lvCur().id) return S.ents;
+  if (id === L.cur) return WLVKEEP || S.ents;
+  return L.ents[id] || [];
+}
+/** The level (a record of `LV().list`) that holds the element, or null. */
+function levelOf(e) {
+  return LV().list.find(l => criseLevelEnts(l.id).includes(e)) || null;
+}
+/** Whether the element is a riser of the cable routes. */
+const isCrise = e => !!e && e.type === 'dev' && e.kind === 'crise';
+/**
+ * The riser on the neighbouring level that makes a pair with the riser `d` (the opposite direction, in line on the plan).
+ * @param {object} d riser
+ * @returns {{lv:object, d:object}|null} the level and the riser, or null
+ */
+function criseMate(d) {
+  const lv = levelOf(d);
+  if (!lv) return null;
+  const nb = lvNeighbour(lv.id, d.ud === -1 ? -1 : 1);
+  if (!nb) return null;
+  const m = criseLevelEnts(nb.id).find(x => isCrise(x) && x.ud === -d.ud && dist(x.p, d.p) <= RL_TOL);
+  return m ? { lv: nb, d: m } : null;
+}
+/**
+ * The pair of a riser: the lower half and the upper half with their levels, or null while there is no neighbour.
+ * @param {object} d riser (either half)
+ * @returns {{lo:{lv:object,d:object}, up:{lv:object,d:object}}|null}
+ */
+function crisePair(d) {
+  const m = criseMate(d),
+    lv = levelOf(d);
+  if (!m || !lv) return null;
+  const me = { lv, d };
+  return d.ud === -1 ? { lo: m, up: me } : { lo: me, up: m };
+}
+/** The routes that end in the riser on its level (the wires `from` / `to` it). */
+function criseWires(side) {
+  return criseLevelEnts(side.lv.id)
+    .filter(w => w.type === 'wire' && (w.from === side.d.id || w.to === side.d.id))
+    .sort((a, b) => a.id - b.id);
+}
+/**
+ * The height of the axis of the cable at the riser, mm in the coordinates of its level: the axis of the route that comes to it (the first
+ * by number), else the default axis behind the ceiling of that level.
+ * @param {{lv:object,d:object}} side one half of the pair
+ * @returns {number}
+ */
+function criseAxisZ(side) {
+  const ents = criseLevelEnts(side.lv.id);
+  const w = criseWires(side)[0];
+  if (w) return routeZ(w, ents);
+  const gof = gofraFor(CRISE_CABLE);
+  const hi = S.ceil - clipAxisOff(gof);
+  return hi;
+}
+/**
+ * The vertical of the cable between the two routes of a pair, mm: from the axis of the lower route up through the slab to the axis of the
+ * upper one (the thickness of the slab is a part of it, `slab`).
+ * @param {{lo:{lv:object,d:object}, up:{lv:object,d:object}}} pr pair
+ * @returns {{zLo:number, zUp:number, k:number, len:number, slab:number, slabBot:number, slabTop:number}} heights in the coordinates of the lower level
+ */
+function criseVertical(pr) {
+  const H = rlinkLevels(pr.lo.lv, pr.up.lv);
+  const zLo = criseAxisZ(pr.lo),
+    zUp = criseAxisZ(pr.up) + H.floorUp;
+  return {
+    zLo,
+    zUp,
+    k: H.floorUp,
+    len: Math.max(0, zUp - zLo),
+    slab: H.slabTop - H.slabBot,
+    slabBot: H.slabBot,
+    slabTop: H.slabTop
+  };
+}
+/**
+ * The length that the vertical adds to a cable route: the route that comes to the lower riser carries it (the first by number, so that the
+ * vertical is counted once). 0 for any other route.
+ * @param {object} w cable route
+ * @returns {number} mm
+ */
+export function criseExtra(w) {
+  if (w.type !== 'wire') return 0;
+  for (const id of [w.to, w.from]) {
+    const d = id != null ? S.ents.find(x => x.id === id) : null;
+    if (!isCrise(d) || d.ud !== 1) continue;
+    const pr = crisePair(d);
+    if (!pr) continue;
+    const first = criseWires(pr.lo)[0];
+    if (first === w) return criseVertical(pr).len;
+  }
+  return 0;
+}
+/** Whether the slab over the lower level has a sleeve (a hole) at the riser. */
+function criseHole(pr) {
+  return criseLevelEnts(pr.up.lv.id).some(
+    e =>
+      e.type === 'shole' &&
+      dist(e.p, pr.up.d.p) <= Math.max(RL_TOL, (e.shape === 'round' ? e.d : Math.min(e.w, e.h)) / 2)
+  );
+}
+/**
+ * The vertical piece of the flow of the lower riser, for the flow path of a group: points of the cable from the axis of the lower route to
+ * the axis of the upper one in the coordinates of the lower level, or null.
+ * @param {object} d lower riser
+ * @returns {number[][]|null}
+ */
+export function criseFlowPts(d) {
+  const pr = d.ud === 1 ? crisePair(d) : null;
+  if (!pr) return null;
+  const v = criseVertical(pr);
+  return [
+    [d.p.x, d.p.y, v.zLo],
+    [d.p.x, d.p.y, v.zUp]
+  ];
+}
+
+/* ---------- the pair is made by one placement ---------- */
+afterAdd(e => {
+  if (!isCrise(e) || e.ud != null) return;
+  const lv = levelOf(e);
+  const up = lv && lvNeighbour(lv.id, 1),
+    dn = lv && lvNeighbour(lv.id, -1);
+  if (!lv || (!up && !dn)) {
+    log('Переход этажей нужен на проекте с несколькими этажами: добавьте этаж', true);
+    return;
+  }
+  e.ud = up ? 1 : -1;
+  const nb = up || dn;
+  const mate = {
+    type: 'dev',
+    kind: 'crise',
+    p: P(e.p.x, e.p.y),
+    rot: 0,
+    ud: -e.ud,
+    layer: e.layer || ensureLayer('Электрика')
+  };
+  lvPush(nb.id, mate);
+  // the sleeve in the slab between the two floors (it belongs to the upper level)
+  rlinkPierce(up ? up.id : lv.id, e.p, { d: gofraFor(CRISE_CABLE) });
+  changed();
+  log(`Переход этажей: пара на этаже «${nb.n}» и гильза в плите`);
+}, 62);
+
+/* ---------- the checks ---------- */
+/**
+ * The issues of the risers of the open level for the check rule «level-risers»: a riser without its pair, a pair without a sleeve in the
+ * slab, a consumer on a floor without a panel and without a riser.
+ * @param {(e:object,lvl:string,msg:string,p?:object)=>void} add the reporter of the checks
+ */
+export function criseIssues(add) {
+  const cur = lvCur();
+  for (const d of S.ents.filter(isCrise)) {
+    const pr = crisePair(d);
+    if (!pr) {
+      add(d, 'warn', 'Переход этажей без пары: на соседнем этаже в этой точке нет второй половины перехода.', d.p);
+      continue;
+    }
+    if (d.ud === 1 && !criseHole(pr))
+      add(d, 'warn', 'Проход кабеля через плиту: в перекрытии над переходом нет гильзы (отверстия).', d.p);
+  }
+  const L = LV();
+  if (L.list.length < 2) return;
+  const hasPanel = id => criseLevelEnts(id).some(e => e.type === 'dev' && e.kind === 'panel');
+  if (hasPanel(cur.id) || S.ents.some(isCrise)) return;
+  if (!L.list.some(l => l.id !== cur.id && hasPanel(l.id))) return;
+  const d = S.ents.find(e => e.type === 'dev' && e.group != null && e.kind !== 'panel');
+  if (d) add(d, 'warn', 'Потребитель на другом этаже: нет перехода трассы между этажами.', d.p);
+}
+
+/* ---------- the plan symbol, the 3D, the property panel ---------- */
+DEVK.crise.draw = (e, { p, col }) => {
+  const s = w2s(p),
+    r = 9;
+  const pr = crisePair(e);
+  ctx.save();
+  ctx.strokeStyle = pr ? col : C.warn || '#d98a00';
+  ctx.fillStyle = col;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.font = '600 11px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  const lv = levelOf(e),
+    nb = lv && lvNeighbour(lv.id, e.ud === -1 ? -1 : 1);
+  ctx.fillText(`${e.ud === -1 ? '↓' : '↑'} ${nb ? nb.n : '?'}`, s.x + r + 3, s.y);
+  ctx.restore();
+};
+/** The cache key of the 3D of a riser: its pair and the heights it joins. */
+DEVK.crise.k3 = e => {
+  const pr = crisePair(e);
+  if (!pr) return 0;
+  const v = criseVertical(pr);
+  return [e.ud, Math.round(v.zLo), Math.round(v.zUp), Math.round(v.k), criseHole(pr) ? 1 : 0];
+};
+DEVK.crise.mesh = e => {
+  const mb = MB();
+  const pr = crisePair(e);
+  const r = cableOD(CRISE_CABLE) / 2;
+  if (pr) {
+    const v = criseVertical(pr);
+    mb.tag('Переход кабеля между этажами');
+    if (e.ud === 1) {
+      mb.cyl(0, 0, v.zLo, v.zUp, r, '#2f6f4f', 16);
+      mb.cyl(0, 0, v.slabBot, v.slabTop, r + 8, '#c9a227', 20, 0.55);
+    } else {
+      // the upper half: the stub from the floor of this level up to the axis of its route (the tube of the lower half passes the slab)
+      const lvU = pr.up.lv,
+        z0 = lvU.top ?? -80;
+      mb.cyl(0, 0, z0, Math.max(z0 + 1, v.zUp - v.k), r * 0.9, '#2f6f4f', 16);
+    }
+  } else mb.cyl(0, 0, 0, 200, r, '#d98a00', 12);
+  return meshGroup(mb.meshes(), { edges: false });
+};
+/**
+ * The property panel of a riser (DEVK.crise.panel): the pair, the vertical of the cable, the sleeve in the slab.
+ * @param {object} e riser
+ * @returns {string} html
+ */
+DEVK.crise.panel = e => {
+  const pr = crisePair(e);
+  if (!pr) return '<div class="hint">Пары на соседнем этаже нет — поставьте переход на этаже выше или ниже.</div>';
+  const v = criseVertical(pr);
+  return `<div class="hint">Нижняя половина — «${esc(pr.lo.lv.n)}», верхняя — «${esc(pr.up.lv.n)}». Вертикаль кабеля ${escNum(Math.round(v.len))} мм (в том числе плита ${escNum(Math.round(v.slab))} мм), трасса нижнего этажа на ${escNum(Math.round(v.zLo))} мм, верхнего — на ${escNum(Math.round(v.zUp - v.k))} мм от пола своего этажа. Гильза в плите: ${criseHole(pr) ? 'есть' : 'нет'}.</div>`;
+};

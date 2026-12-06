@@ -154,6 +154,10 @@ setTimeout(() => {
       checked++;
       const f = fieldsFor(e).find(x => /Отметка потолка|Высота установки/.test(x.l));
       ok(!!f, `B ${kind}: the height field is in the panel`);
+      if (d.noZ) {
+        ok(f && f.ro && !f.k, `B ${kind}: a device without a height of its own: read only`);
+        continue;
+      }
       if (d.mount === 'floor') {
         ok(f && f.ro && !f.k, `B ${kind}: a device in the floor has no height to type (read only with a reason)`);
         const z0 = e.z;
