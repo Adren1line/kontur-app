@@ -439,7 +439,7 @@ Where a duct passes a wall
 | `penetrationRows` | 111 | в | Specification rows of the passes of duct e: [{ k, name, u, q }] |
 | `penetrationMesh` | 140 | э | 3D of the passes: the foam ring in the wall and, in a framed wall, the profile frame (view3d 1) |
 
-### src/blocks/hvac/duct-xt.js (313 строк)
+### src/blocks/hvac/duct-xt.js (315 строк)
 
 XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking…
 
@@ -448,11 +448,11 @@ XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in
 | `ductSides` | 45 | — | The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two end faces |
 | `offsetPts` | 54 | — | A polyline offset by d to the left (mitred joins) |
 | `XT.duct` | 75 | — |  |
-| `ductPanel` | 252 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
-| `ductPanelAfter` | 274 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
-| `secOptions` | 278 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
-| `ductFlowTxt` | 284 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
-| `ductFields` | 291 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
+| `ductPanel` | 254 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
+| `ductPanelAfter` | 276 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
+| `secOptions` | 280 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
+| `ductFlowTxt` | 286 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
+| `ductFields` | 293 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
 
 ### src/blocks/hvac/hvac-clash.js (575 строк)
 

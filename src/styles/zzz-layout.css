@@ -511,7 +511,7 @@ html #app #lswPop {
   left: max(8px, calc(50% - min(500px, 26vw)));
   top: calc(var(--fy) + 46px);
   max-height: calc(100vh - var(--fy) - 120px);
-  z-index: 40;
+  z-index: var(--z-menu, 65);
   background: var(--chip2);
   border-radius: 14px;
 }

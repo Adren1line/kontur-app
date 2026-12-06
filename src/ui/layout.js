@@ -23,7 +23,7 @@ import { initDrum, initHScroll } from './hscroll.js';
 import { ICON, renderLayers, setLayerOn, toggleLayerLock } from './layers-panel.js';
 import { MENUS } from './menubar.js';
 import { initMotion } from './motion.js';
-import { morphBox } from './reveal.js';
+import { menuFit, morphBox } from './reveal.js';
 import { renderIssues } from './side-panel.js';
 import { themeState } from './theme.js';
 import { hideMenus } from './toolbar.js';
@@ -385,19 +385,35 @@ function syncFbar() {
   });
   bar.dataset.view = sceneState.viewMode;
 }
-/** Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet). */
+/**
+ * Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet). The menu is
+ * `position: fixed`, but the bar over the field is centred with `translateX(-50%)` and so becomes the containing block of its fixed
+ * children: coordinates taken from the window put the menu 300 px right and 100 px down of its button. So the menu is placed, then
+ * measured, and moved by the difference — whatever the containing block is.
+ */
 function placeV3Menus() {
   document.querySelectorAll('#v3bar .v3menu').forEach(m => {
     if (m.hidden || formNow() === 'phone') {
       m.style.position = '';
+      m.style.right = '';
       return;
     }
     const b = m.previousElementSibling;
     if (!b) return;
     const r = b.getBoundingClientRect();
+    m.style.right = 'auto'; // the sheet of the skin sets right: 0 too — with `left` it stretched the menu to the edge of the bar
+    const want = {
+      x: Math.max(8, Math.min(r.left, window.innerWidth - (m.offsetWidth || 220) - 8)),
+      y: Math.round(r.bottom + 6)
+    };
     m.style.position = 'fixed';
-    m.style.left = Math.max(8, Math.min(r.left, window.innerWidth - (m.offsetWidth || 220) - 8)) + 'px';
-    m.style.top = Math.round(r.bottom + 6) + 'px';
+    m.style.translate = '';
+    m.style.left = Math.round(want.x) + 'px';
+    m.style.top = want.y + 'px';
+    const g = m.getBoundingClientRect();
+    if (Math.abs(g.left - want.x) > 0.5) m.style.left = Math.round(want.x + (want.x - g.left)) + 'px';
+    if (Math.abs(g.top - want.y) > 0.5) m.style.top = Math.round(want.y + (want.y - g.top)) + 'px';
+    menuFit(m); // not under the side panel, not past the edge of the window
   });
 }
 /** Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden. */

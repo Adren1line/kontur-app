@@ -41,7 +41,7 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `dot` | 13 | э | (building 15, plumbing 9, drafting 7, finishes 6, electrical 5, furniture 4, views 3, commands 2, hvac 2, samples 2, view2d 2, agent 1, heating 1, io 1, model 1, network 1, routing 1) |
 | `cross` | 14 | э | (drafting 3, building 2, io 2, view2d 2, commands 1, heating 1, hvac 1, plumbing 1) |
 | `len` | 15 | э | (drafting 4, building 2, commands 2, io 1, model 1, plumbing 1) |
-| `dist` | 16 | э | (building 20, plumbing 14, drafting 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, shell 3, view2d 3, views 3, commands 2, io 2, samples 2, agent 1, heating 1, model 1, routing 1, view3d 1) |
+| `dist` | 16 | э | (building 21, plumbing 14, drafting 13, electrical 11, hvac 10, finishes 6, furniture 6, network 5, shell 3, view2d 3, views 3, commands 2, io 2, samples 2, agent 1, heating 1, model 1, routing 1, view3d 1) |
 | `nrm` | 17 | э | (building 10, drafting 9, electrical 5, furniture 4, finishes 3, hvac 3, commands 2, plumbing 2, shell 2, view2d 2, views 2, heating 1, io 1, model 1, routing 1, view3d 1) |
 | `ang` | 21 | э | (drafting 11, building 5, finishes 3, electrical 2, view2d 2, commands 1, furniture 1, io 1, model 1, plumbing 1, shell 1) |
 | `polar` | 22 | э | (drafting 9, view2d 2, building 1, furniture 1, io 1, model 1, shell 1) |

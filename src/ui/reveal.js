@@ -92,6 +92,97 @@ export function popMs() {
   return 280;
 }
 
+/** Class of an element that holds an open menu in its stacking context: it is lifted to the layer `--z-menu` (above the side panels). */
+const UP = 'k-menu-up';
+
+/** The layer of the menus (CSS token `--z-menu`, 65 when it is missing). */
+function menuZ() {
+  try {
+    const n = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z-menu'));
+    if (isFinite(n)) return n;
+  } catch (_) {}
+  return 65;
+}
+
+/** Does the element start its own stacking context that a menu inside cannot leave (a layer number, a transform, a filter, a glass blur)? */
+function holdsLayer(a) {
+  const c = getComputedStyle(a);
+  if (c.position === 'static') {
+    const p = a.parentElement && getComputedStyle(a.parentElement).display;
+    return c.zIndex !== 'auto' && /flex|grid/.test(p || '');
+  }
+  if (c.zIndex !== 'auto') return true;
+  const bf = c.backdropFilter || c.webkitBackdropFilter || 'none';
+  return c.transform !== 'none' || c.filter !== 'none' || bf !== 'none' || parseFloat(c.opacity) < 1;
+}
+
+/**
+ * Lifts an open menu above the panels. A menu lives inside the bar that owns it, and the bar is one layer of the page (`#v3bar` 24,
+ * the side panel 28 …): the menu's own z-index only orders it inside the bar. So every ancestor that holds such a layer and lies below
+ * `--z-menu` gets the class `k-menu-up` (z-index: var(--z-menu)) while the menu is open. Order of layers (docs/NAVIGATION.md):
+ * the field and floating bars 23–26, panels 28–50, the buttons of panels 34, windows 40 / 62, **menus --z-menu 65**, the lists in windows and the menu bar 80,
+ * a tooltip 95, the palette 2000.
+ * @param {HTMLElement} el an open menu
+ */
+function menuLift(el) {
+  const z = menuZ();
+  el.__up = el.__up || [];
+  for (let a = el.parentElement; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+    if (el.__up.includes(a) || !holdsLayer(a)) continue;
+    const n = parseFloat(getComputedStyle(a).zIndex);
+    if (isFinite(n) && n >= z) continue;
+    a.__upN = (a.__upN || 0) + 1;
+    a.classList.add(UP);
+    el.__up.push(a);
+  }
+}
+
+/** Takes the lift back when the menu is closed (an ancestor keeps it while another open menu needs it). @param {HTMLElement} el the menu */
+function menuDrop(el) {
+  for (const a of el.__up || []) {
+    a.__upN = Math.max(0, (a.__upN || 1) - 1);
+    if (!a.__upN) a.classList.remove(UP);
+  }
+  el.__up = [];
+  el.style.translate = '';
+}
+
+/**
+ * Keeps an open menu inside the free part of the window: not past the edge and not over a side panel that stands beside the field
+ * (the right `#side` or a left one): when it does not fit on its side it is shifted to where there is room (CSS `translate`, so the
+ * place the page gave it stays the base). A menu opened inside the panel itself is left where it is.
+ * @param {HTMLElement} el an open menu
+ */
+export function menuFit(el) {
+  el.style.translate = '';
+  const r = el.getBoundingClientRect();
+  if (r.width < 2) return;
+  let L = 8,
+    R = window.innerWidth - 8;
+  const sd = document.getElementById('side');
+  if (sd && !sd.contains(el)) {
+    const c = getComputedStyle(sd),
+      s = sd.getBoundingClientRect();
+    if (
+      c.visibility !== 'hidden' &&
+      c.display !== 'none' &&
+      s.width > 40 &&
+      s.width < window.innerWidth * 0.7 &&
+      s.height > window.innerHeight * 0.4 &&
+      s.right > 0 &&
+      s.left < window.innerWidth
+    ) {
+      if (s.left > window.innerWidth / 2) {
+        if (r.left < s.left) R = Math.min(R, s.left - 8);
+      } else if (r.right > s.right) L = Math.max(L, s.right + 8);
+    }
+  }
+  let dx = 0;
+  if (r.right > R) dx = R - r.right;
+  if (r.left + dx < L) dx = L - r.left;
+  if (Math.abs(dx) >= 1) el.style.translate = Math.round(dx) + 'px 0';
+}
+
 /** The last press (a pointer or the right button): where the next list that opens grows from. */
 const press = { t: 0, x: 0, y: 0, el: null };
 
@@ -122,6 +213,7 @@ function popReveal(el) {
     el.__closing = false;
     el.classList.remove('rv-closing');
     d.set.call(el, true);
+    menuDrop(el);
   };
   Object.defineProperty(el, 'hidden', {
     configurable: true,
@@ -131,7 +223,7 @@ function popReveal(el) {
     set(v) {
       if (v) {
         if (el.__closing || d.get.call(el)) return;
-        if (reducedMotion()) return d.set.call(el, true);
+        if (reducedMotion()) return (d.set.call(el, true), menuDrop(el));
         el.__closing = true;
         el.classList.add('rv-closing');
         revealCircle(el, el.__rvA, false, () => el.__closing && finishHide(), popMs());
@@ -148,6 +240,8 @@ function popReveal(el) {
       if (steady) return;
       queueMicrotask(() => {
         if (d.get.call(el) || el.__closing) return;
+        menuLift(el);
+        menuFit(el);
         const r = el.getBoundingClientRect();
         el.__rvA = pressAnchor() || { left: r.left, top: r.top, width: 0, height: 0 };
         revealCircle(el, el.__rvA, true, null, popMs());

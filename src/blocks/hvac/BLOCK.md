@@ -108,7 +108,7 @@
 | uikit | 2 | 9 / 30 | ок |
 | view2d | 2 | 7 / 19 | ок |
 | view3d | 2 | 8 / 9 | ок |
-| building | 3a | 10 / 44 | ок |
+| building | 3a | 10 / 45 | ок |
 | heating | 3b | 2 / 5 | мимо depends, между 3b |
 | plumbing | 3b | 2 / 4 | мимо depends, между 3b |
 | views | 3b | 1 / 4 | мимо depends, между 3b |
@@ -151,7 +151,7 @@
 | `src/blocks/hvac/duct-fittings.js` | 489 | Real duct fittings: every material has its catalogue of elbows, and a turn of a duct is made only of them (like the sewer pipes): the duct command snaps the ne… |
 | `src/blocks/hvac/duct-joints.js` | 260 | Joints of a flexible duct (and the saddle of a rigid tap) with what it is joined to, so that nothing is left open: the hose slips over a spigot with an overlap… |
 | `src/blocks/hvac/duct-penetrations.js` | 160 | Where a duct passes a wall |
-| `src/blocks/hvac/duct-xt.js` | 313 | XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking… |
+| `src/blocks/hvac/duct-xt.js` | 315 | XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking… |
 | `src/blocks/hvac/hvac-clash.js` | 575 | Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and units, ventilation units, beams, columns, the slab, the false ceiling and walls… |
 | `src/blocks/hvac/pvc-ducts.js` | 142 | Flat PVC duct system (plastic rectangular channels): channels of up to 2 m joined by connectors, horizontal and vertical elbows, adapters from rectangular to r… |
 | `src/blocks/hvac/rect-fittings.js` | 547 | Fittings of rectangular ducts as separate parts (type 'hvu', kinds rred, rrc, rjog, rbend, rtee, rcap, rflg): a rectangular reducer (concentric or one-sided),… |
@@ -162,7 +162,7 @@
 | `src/blocks/hvac/vent-shafts.js` | 870 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 24 модулей, 13066 строк.
+Итого: 24 модулей, 13068 строк.
 <!-- auto:end -->
 
 ## Инварианты

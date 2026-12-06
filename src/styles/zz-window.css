@@ -11,6 +11,9 @@
   --z-win: 40;
   --z-win2: 62;
   --z-pop: 80;
+  /* menus of the bars (ui/reveal.js lifts the bar that holds an open one): above the panels (28–50) and the sheet of the bar on a phone (60),
+     below the menu bar's list (80) and the lists in windows (--z-pop) */
+  --z-menu: 65;
 }
 .btn.danger {
   color: var(--danger);
@@ -382,4 +385,11 @@ html[data-form='tablet'] .modal.win > .win-dlg {
   height: 30px;
   padding: 0;
   flex: none;
+}
+
+/* a bar (or any layer) that holds an open menu: the menu must not hide behind a panel */
+.k-menu-up {
+  z-index: var(--z-menu) !important;
+  /* a bar that scrolls sideways (overflow: auto) would cut off its own menu: a fixed child of a bar with a glass blur is clipped by it */
+  overflow: visible !important;
 }

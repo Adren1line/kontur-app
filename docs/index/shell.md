@@ -181,7 +181,7 @@ Layers panel
 | `setLayerOn` | 102 | в |  |
 | `initLayersPanel` | 110 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/layout.js (584 строк)
+### src/ui/layout.js (600 строк)
 
 Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o…
 
@@ -221,10 +221,10 @@ Frame of the application window (docs/UI-LAYOUT.md): the burger and the header c
 | `toggleStrip` | 349 | — | Shows or hides the mode strip at the bottom edge and remembers the choice |
 | `syncDockCur` | 357 | — | Writes the name of the open sheet tab into the collapsed bottom panel |
 | `syncFbar` | 365 | — | Greys the controls of the panel over the field that do not apply to the current view |
-| `placeV3Menus` | 389 | — | Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet) |
-| `buildPhoneViews` | 404 | — | Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden |
-| `syncSideTog` | 432 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
-| `initLayout` | 444 | в | Wires the frame to the page |
+| `placeV3Menus` | 394 | — | Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet) |
+| `buildPhoneViews` | 420 | — | Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden |
+| `syncSideTog` | 448 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
+| `initLayout` | 460 | в | Wires the frame to the page |
 
 ### src/ui/menubar.js (778 строк)
 
@@ -349,7 +349,7 @@ Profiles dialog
 | `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
 | `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
-### src/ui/properties.js (748 строк)
+### src/ui/properties.js (762 строк)
 
 Properties panel of the selection
 
@@ -358,13 +358,14 @@ Properties panel of the selection
 | `devDialogPanel` | 84 | э | Form of a device in the object dialog (XT.dev.dialogPanel): the fields, the block of mechanisms, the light options, the panel of its kind (electrical 1) |
 | `fieldsFor` | 92 | в |  |
 | `fieldGet` | 96 | — |  |
-| `fieldSet` | 163 | в |  |
-| `titleSelects` | 411 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
-| `fitLongLabels` | 424 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
-| `propRow` | 436 | в |  |
-| `finRow` | 450 | — |  |
-| `updateProps` | 461 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
-| `toCatalog` | 706 | — |  |
+| `heldUnderSlab` | 169 | — | A typed height held under the slab over the element (XT.<type>.zMax): above it the value is cut and the log says so |
+| `fieldSet` | 176 | в |  |
+| `titleSelects` | 425 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
+| `fitLongLabels` | 438 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
+| `propRow` | 450 | в |  |
+| `finRow` | 464 | — |  |
+| `updateProps` | 475 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
+| `toCatalog` | 720 | — |  |
 
 ### src/ui/recovery-ui.js (93 строк)
 
@@ -393,7 +394,7 @@ Phones, tablets and laptops with a touchpad
 | `watchTables` | 372 | — |  |
 | `wheelModeMenu` | 386 | в | «Настройки» menu: wheel behaviour |
 
-### src/ui/reveal.js (214 строк)
+### src/ui/reveal.js (308 строк)
 
 The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re…
 
@@ -404,10 +405,15 @@ The circular reveal of the side menus: a panel opens as a circle that grows from
 | `revealEase` | 32 | — | The easing of the reveal, from the CSS token `--e-reveal` |
 | `revealCircle` | 47 | в | Animates `el` as a circle that grows (`opening`) or shrinks (not `opening`) around the centre of `anchor` (an element, a rect or anything w… |
 | `popMs` | 87 | в | The length of the reveal of a drop-down list in ms (`--t-pop`, 280 by default) |
-| `pressAnchor` | 99 | — | The rect a list grows from: the button that was pressed a moment ago, else the point of the press, else null (the caller uses the list's co… |
-| `popReveal` | 116 | — | Makes a drop-down list open and close as the circular reveal (docs/UI-LAYOUT.md, «Движение и материал») without changing the code that show… |
-| `initPopReveal` | 160 | в | Wires the reveal into every drop-down list of the page (the lists that exist and the ones added later) and tracks the presses |
-| `morphBox` | 189 | в | Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one while its content fades in (t… |
+| `menuZ` | 99 | — | The layer of the menus (CSS token `--z-menu`, 65 when it is missing) |
+| `holdsLayer` | 108 | — | Does the element start its own stacking context that a menu inside cannot leave (a layer number, a transform, a filter, a glass blur)? |
+| `menuLift` | 127 | — | Lifts an open menu above the panels |
+| `menuDrop` | 141 | — | Takes the lift back when the menu is closed (an ancestor keeps it while another open menu needs it) |
+| `menuFit` | 156 | в | Keeps an open menu inside the free part of the window: not past the edge and not over a side panel that stands beside the field (the right… |
+| `pressAnchor` | 190 | — | The rect a list grows from: the button that was pressed a moment ago, else the point of the press, else null (the caller uses the list's co… |
+| `popReveal` | 207 | — | Makes a drop-down list open and close as the circular reveal (docs/UI-LAYOUT.md, «Движение и материал») without changing the code that show… |
+| `initPopReveal` | 254 | в | Wires the reveal into every drop-down list of the page (the lists that exist and the ones added later) and tracks the presses |
+| `morphBox` | 283 | в | Changes the state of a box (`change()` toggles the classes) and animates its size from the old to the new one while its content fades in (t… |
 
 ### src/ui/rot-widget.js (148 строк)
 

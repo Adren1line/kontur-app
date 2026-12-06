@@ -9,10 +9,11 @@
  */
 import { csgSubtract, prismSolid } from '../../../core/csg.js';
 import { S } from '../../../core/document.js';
-import { P, add, dot, inPoly, mul, polyCentroid, sub } from '../../../core/geom.js';
+import { P, add, dist, dot, inPoly, mul, polyCentroid, sub } from '../../../core/geom.js';
 import { changed, pushUndo } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
 import { entsPush, entsSplice, newId } from '../../../core/model-api.js';
+import { query } from '../../../core/query.js';
 import { log } from '../../uikit/index.js';
 import { LV, WLV, WLVKEEP, lvBelow, lvById, lvCur, withLevel } from './levels.js';
 
@@ -228,4 +229,26 @@ export function ceilSlabTop(pts) {
     if (s) return { dup: up, z: up.z - lv.z + (+s.z || 0), bot: up.z - lv.z + (+s.z || 0) - (+s.th || 200) };
   }
   return { z, bot: z - (lv.slab || 200) };
+}
+
+/**
+ * The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of the
+ * level («Плита потолка», role 'ceil') covers one of them (its underside is z − th). The single limit for everything that hangs on or under the
+ * slab (a cable route, a junction box on the slab, a light, a diffuser): nothing of them goes above it.
+ * @param {{x:number,y:number}[]} pts plan points; along a polyline a sample every 300 mm is taken
+ * @returns {number} height, mm
+ */
+export function slabUnder(pts) {
+  let u = S.ceil;
+  const slabs = query('slab', e => e.role === 'ceil' && e.pts && e.pts.length > 2 && e.z - (e.th || 200) > 0);
+  if (!slabs.length || !pts || !pts.length) return u;
+  const at = p => {
+    for (const sl of slabs) if (inPoly(p, sl.pts)) u = Math.min(u, sl.z - (sl.th || 200));
+  };
+  at(pts[0]);
+  for (let i = 1; i < pts.length; i++) {
+    const n = Math.max(1, Math.ceil(dist(pts[i - 1], pts[i]) / 300));
+    for (let k = 1; k <= n; k++) at(add(pts[i - 1], mul(sub(pts[i], pts[i - 1]), k / n)));
+  }
+  return u;
 }

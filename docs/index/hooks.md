@@ -280,7 +280,7 @@
 | `dist` | 50 | да | distance from point p to the element (negative = inside), null = not hit |
 | `build3` | 49 | да | 3D model (usually MB → meshGroup) |
 | `fields` | 35 | да | simple fields for the generic properties table |
-| `onSet` | 32 | да | called after a form field changed (derived values, normalisation) |
+| `onSet` | 33 | да | called after a form field changed (derived values, normalisation) |
 | `action` | 23 | да | buttons with data-xa="action" in the panel |
 | `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
 | `net` | 14 | да | engineering network for the network view ('el', 'water', …) |
@@ -296,15 +296,15 @@
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
 | `name` | 4 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
+| `set` | 4 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
 | `followPorts` | 3 | нет |  |
+| `get` | 3 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `portsOf` | 3 | нет |  |
-| `set` | 3 | нет |  |
 | `struct` | 3 | да | load-bearing structure |
 | `accessPoints` | 2 | да | points a revision hatch must reach |
 | `checks` | 2 | нет |  |
 | `cutSpan` | 2 | нет |  |
 | `furn` | 2 | нет |  |
-| `get` | 2 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `k3tail` | 2 | да | string appended to the cache key (what the model depends on besides k3: cables ending in a box, hops of a wire); '' = nothing |
 | `ledSegs` | 2 | нет |  |
 | `needsAccess` | 2 | да | why the element needs a revision hatch (blocks/building/structure/revision-hatches.js) |
@@ -326,3 +326,4 @@
 | `poly` | 1 | нет |  |
 | `pt` | 1 | нет |  |
 | `segs` | 1 | нет |  |
+| `zMax` | 1 | да | the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are… |

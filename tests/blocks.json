@@ -1747,5 +1747,27 @@
   "1032-wire-height-browser.test.js": [
     "electrical",
     "view3d"
+  ],
+  "1041-height-audit.test.js": [
+    "electrical",
+    "building",
+    "plumbing",
+    "hvac"
+  ],
+  "1042-junction-box-height.test.js": [
+    "electrical",
+    "building"
+  ],
+  "1043-junction-box-height-browser.test.js": [
+    "electrical",
+    "view3d"
+  ],
+  "1036-top-hide-kinds.test.js": [
+    "view3d",
+    "building"
+  ],
+  "1037-top-menu-layers-browser.test.js": [
+    "view3d",
+    "shell"
   ]
 }

@@ -38,6 +38,7 @@ import {
   lvCur,
   scrMinAll,
   sholePoly,
+  slabUnder,
   typeOf,
   wallInfo
 } from '../building/index.js';
@@ -59,6 +60,7 @@ import {
   clipUp,
   clipsOn
 } from './conduit-clips.js';
+import { devZEff } from './dev-height.js';
 import { jbAll, jbAtPoint, jbEntryPt, jbFrame, jbIssues, jbOfDev, jbPorts, jbSpec } from './junction-boxes.js';
 import { panelDims, panelLayout } from './panel.js';
 import {
@@ -458,26 +460,6 @@ function ceilAir(N, fill) {
 }
 /* ---------- engineering route of a wire ---------- */
 export const RTE = { v: -1, m: new Map() };
-/**
- * The underside of the slab over the route, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of the
- * level («Плита потолка», role 'ceil') covers a point of the route (its underside is z − th). The cable never goes above it.
- * @param {{x:number,y:number}[]} pts plan points of the route; samples every 300 mm are taken along it
- * @returns {number} height, mm
- */
-function slabUnder(pts) {
-  let u = S.ceil;
-  const slabs = query('slab', e => e.role === 'ceil' && e.pts && e.pts.length > 2 && e.z - (e.th || 200) > 0);
-  if (!slabs.length || !pts || !pts.length) return u;
-  const at = p => {
-    for (const sl of slabs) if (inPoly(p, sl.pts)) u = Math.min(u, sl.z - (sl.th || 200));
-  };
-  at(pts[0]);
-  for (let i = 1; i < pts.length; i++) {
-    const n = Math.max(1, Math.ceil(dist(pts[i - 1], pts[i]) / 300));
-    for (let k = 1; k <= n; k++) at(add(pts[i - 1], mul(sub(pts[i], pts[i - 1]), k / n)));
-  }
-  return u;
-}
 /** Default axis height of a route by its method (mm); `under` is the underside of the slab over it (`slabUnder`). */
 function routeZDef(method, gof, under) {
   if (method === 'wall') return Math.min(S.ceil, under) + METHODS.wall.dz;
@@ -535,7 +517,7 @@ function rtSig(e) {
   const ends = [e.from, e.to].map(id => {
     const d = id != null ? byId(id) : null;
     return d
-      ? [Math.round(d.p.x), Math.round(d.p.y), d.z, Math.round((d.rot || 0) * 1000), d.host ?? null, d.kind]
+      ? [Math.round(d.p.x), Math.round(d.p.y), devZEff(d), Math.round((d.rot || 0) * 1000), d.host ?? null, d.kind]
       : null;
   });
   return JSON.stringify([
@@ -1064,7 +1046,7 @@ function computeRoute(e) {
         }
         return { d, p: d.p, pr: d.p, z: zR, ceil: true };
       }
-      if (D.mount === 'ceil') return { d, p: d.p, pr: d.p, z: d.z, ceil: true };
+      if (D.mount === 'ceil') return { d, p: d.p, pr: d.p, z: devZEff(d), ceil: true };
       const w = hostWallOf(d);
       const f = devF(d);
       let zD = d.z || 0;

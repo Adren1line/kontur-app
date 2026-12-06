@@ -1408,6 +1408,13 @@ XT.pipe = {
       if (k === 'sewer' && !e.slope) e.slope = SEW_MIN[e.d] || 0.02;
       e.layer = ensureLayer(k === 'sewer' ? 'Канализация' : k === 'heat' ? 'Отопление' : 'Водоснабжение');
     }
+    // «Отметка оси в начале»: the points carry their own heights (pipeZ reads the first one), so the typed mark moves the start and the points
+    // that lay at its level (a flat run goes up or down whole; a rise or a slope elsewhere stays)
+    if (p === 'z' && e.pts.length && e.pts[0].z != null && isFinite(+v)) {
+      const z0 = e.pts[0].z;
+      for (const q of e.pts) if (q.z != null && Math.abs(q.z - z0) < 0.5) q.z = +v;
+      e.z = +v;
+    }
     if (p === 'd') e.d = +v;
     // DN90 exists only in the series POLO-KAL NG: back to the standard series the pipe takes the nearest DN of the common ruler
     if (p === 'sser' && v !== 'polokal' && e.d === 90) e.d = 110;

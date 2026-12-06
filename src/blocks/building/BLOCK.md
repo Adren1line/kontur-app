@@ -34,7 +34,7 @@
 |---|---|---|
 | `S.wtypes` | samples 11, shell 11, agent 5, commands 3, io 2, view3d 2, network 1 | — |
 | `S.curWt` | shell 10, commands 1, view3d 1 | — |
-| `S.ceil` | hvac 28, electrical 23, furniture 20, finishes 19, commands 11, views 10, agent 5, network 5, plumbing 5, view3d 4, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
+| `S.ceil` | hvac 28, electrical 20, furniture 20, finishes 19, commands 11, views 10, agent 5, network 5, plumbing 5, view3d 3, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
 | `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
 | `S.x.wniche` | — | — |
 
@@ -47,7 +47,7 @@
 | `window` | drafting 9, shell 7, commands 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
 | `opening` | hvac 3, io 2, agent 1, finishes 1, network 1, shell 1 |
 | `glass` | — |
-| `slab` | drafting 6, electrical 4, view3d 4, views 4, view2d 3, commands 1, io 1, model 1, shell 1 |
+| `slab` | drafting 6, view3d 4, views 4, electrical 3, view2d 3, commands 1, io 1, model 1, shell 1 |
 | `ceil` | electrical 6, hvac 5, views 5, finishes 4, shell 4, view3d 2, furniture 1, io 1, samples 1 |
 | `floorz` | io 2, network 2, views 2, agent 1, electrical 1, finishes 1, furniture 1, heating 1, hvac 1, plumbing 1 |
 | `shole` | electrical 2 |
@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (223 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (115 из 338) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (224 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (115 из 339) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -184,6 +184,7 @@
 | `secondLight` | `src/blocks/building/slabs/second-light.js` | shell (2) |
 | `slabCsgMeshes` | `src/blocks/building/slabs/second-light.js` | view3d (1) |
 | `slabPierce` | `src/blocks/building/slabs/second-light.js` | view3d (1) |
+| `slabUnder` | `src/blocks/building/slabs/second-light.js` | electrical (2), hvac (1) |
 | `sholePoly` | `src/blocks/building/slabs/slab-openings.js` | electrical (1) |
 | `slabHoleAt` | `src/blocks/building/slabs/slab-openings.js` | commands (1) |
 | `wallSpecArea` | `src/blocks/building/spec-building.js` | finishes (1) |
@@ -299,9 +300,9 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 38 / 276 | ок |
+| geometry | 0 | 38 / 277 | ок |
 | kernel | 0 | 24 / 60 | ок |
-| model | 1 | 38 / 185 | ок |
+| model | 1 | 38 / 186 | ок |
 | catalog | 2 | 5 / 5 | мимо depends |
 | checks | 2 | 2 / 2 | ок |
 | commands | 2 | 14 / 22 | ок |
@@ -359,21 +360,21 @@
 | `src/blocks/building/openings/openings.js` | 691 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
-| `src/blocks/building/slabs/ceilings.js` | 860 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
+| `src/blocks/building/slabs/ceilings.js` | 877 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
 | `src/blocks/building/slabs/floors.js` | 1219 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 401 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
 | `src/blocks/building/slabs/railings.js` | 305 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
-| `src/blocks/building/slabs/second-light.js` | 231 | «Второй свет» (a double-height room) |
+| `src/blocks/building/slabs/second-light.js` | 254 | «Второй свет» (a double-height room) |
 | `src/blocks/building/slabs/slab-openings.js` | 331 | Openings in slabs (penetrations) and checks of pipes passing through slabs |
 | `src/blocks/building/slabs/slab-xt.js` | 133 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
 | `src/blocks/building/spec-building.js` | 415 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
 | `src/blocks/building/stairs/stairs.js` | 1935 | Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs |
 | `src/blocks/building/structure/gkl-bodies.js` | 426 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
 | `src/blocks/building/structure/reinforcement.js` | 1070 | Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict |
-| `src/blocks/building/structure/revision-hatches.js` | 887 | Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification |
+| `src/blocks/building/structure/revision-hatches.js` | 896 | Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification |
 | `src/blocks/building/structure/solid-body.js` | 810 | Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins |
 | `src/blocks/building/structure/steel-profiles.js` | 269 | Catalogue of rolled and welded steel sections for columns and beams, timber and masonry presets, and section geometry |
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
@@ -392,7 +393,7 @@
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 49 модулей, 24242 строк.
+Итого: 49 модулей, 24291 строк.
 <!-- auto:end -->
 
 ## Инварианты

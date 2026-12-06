@@ -5,7 +5,7 @@
 | Ключ | Хозяин | Функции записи (API) | Прямая запись в блоке | Чужие записи | Читают |
 |---|---|---|---|---|---|
 | `S.*` | — | — | restore (src/core/history.js:61) | — | shell 1 |
-| `S.ceil` | building | ceilSet (src/blocks/building/doc-api.js:23) | — | model: restore (src/core/history.js:61) | hvac 28, electrical 23, furniture 20, finishes 19, commands 11, views 10, building 8, agent 5, network 5, plumbing 5, view3d 4, model 3, routing 2, shell 2, heating 1, io 1, ? 1, view2d 1 |
+| `S.ceil` | building | ceilSet (src/blocks/building/doc-api.js:23) | — | model: restore (src/core/history.js:61) | hvac 28, electrical 20, furniture 20, finishes 19, commands 11, building 10, views 10, agent 5, network 5, plumbing 5, ? 4, model 3, view3d 3, routing 2, shell 2, heating 1, io 1, view2d 1 |
 | `S.cur` | model | curSet (src/core/model-api.js:67) | restore (src/core/history.js:61) | — | shell 5, model 4, drafting 2 |
 | `S.curWt` | building | curWtSet (src/blocks/building/doc-api.js:19) | setCurWt (src/blocks/building/walls/wall-current.js:18); (код модуля) (src/blocks/building/walls/wall-current.js:64); (код модуля) (src/blocks/building/walls/wall-types.js:408) | model: restore (src/core/history.js:61) | shell 10, building 5, model 3, commands 1, view3d 1 |
 | `S.elec` | electrical | elecSet (src/blocks/electrical/elec-api.js:10); elecGroupsSet (src/blocks/electrical/elec-api.js:14); elecCurSet (src/blocks/electrical/elec-api.js:18); elecReserveSet (src/blocks/electrical/elec-api.js:22); elecJointsSet (src/blocks/electrical/elec-api.js:26); elecColorBySet (src/blocks/electrical/elec-api.js:30); elecDefMethodSet (src/blocks/electrical/elec-api.js:34); elecCoverSet (src/blocks/electrical/elec-api.js:38); … ещё 2 | — | commands: mkDevice (src/blocks/commands/commands.js:791); commands: mkWire (src/blocks/commands/commands.js:936); model: restore (src/core/history.js:61); routing: ensureGroup (src/blocks/routing/engineering-data.js:182) | electrical 28, shell 12, routing 4, model 3, commands 2, ? 2, hvac 1, plumbing 1, uikit 1, view2d 1, view3d 1, views 1 |
@@ -37,7 +37,7 @@
 | `S.x.ies` | electrical | — | addIES (src/blocks/electrical/photometry.js:154) | — | electrical 5 |
 | `S.x.led` | electrical | — | mkLedLine (src/blocks/electrical/led-lines.js:225) | — | electrical 1 |
 | `S.x.lib` | catalog | — | — | building: lib (src/blocks/building/build-catalog.js:206) | building 2 |
-| `S.x.lv` | model | — | — | — | building 9, network 7, view3d 5, hvac 2, electrical 1, view2d 1 |
+| `S.x.lv` | model | — | — | — | building 9, view3d 8, network 7, hvac 2, electrical 1, view2d 1 |
 | `S.x.panel` | electrical | — | — | — | electrical 18, views 5, routing 4 |
 | `S.x.phaseMode` | drafting | — | setPhaseMode (src/blocks/drafting/phases.js:125) | — | — |
 | `S.x.pipeLook` | plumbing | — | initPipeNetwork (src/blocks/plumbing/pipe-network.js:424) | — | plumbing 3 |

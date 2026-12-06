@@ -801,7 +801,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 418 | э |  |
 | `initPipeNetwork` | 424 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1671 строк)
+### src/blocks/plumbing/pipes.js (1678 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -841,12 +841,12 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `pipePath3Base` | 749 | — |  |
 | `drawPipePlan` | 804 | — |  |
 | `XT.pipe` | 863 | — |  |
-| `pipePicker` | 1530 | — |  |
-| `pipePath3` | 1622 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeAxis3` | 1632 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
-| `pipeFittings` | 1641 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1647 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1659 | — | Трубопровод ХВС/ГВС/К |
+| `pipePicker` | 1537 | — |  |
+| `pipePath3` | 1629 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeAxis3` | 1639 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
+| `pipeFittings` | 1648 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1654 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1666 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (87 строк)
 

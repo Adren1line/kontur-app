@@ -160,6 +160,19 @@ function fieldGet(e, k) {
   }
   return e[k] ?? '';
 }
+/**
+ * A typed height held under the slab over the element (XT.<type>.zMax): above it the value is cut and the log says so.
+ * @param {object} e element
+ * @param {number} v typed height, mm
+ * @returns {number} the height to take, mm
+ */
+function heldUnderSlab(e, v) {
+  const X = XT[e.type];
+  const top = X && X.zMax && isFinite(v) ? Math.floor(X.zMax(e)) : Infinity;
+  if (!isFinite(v) || v <= top) return v;
+  log(`Отметка ${Math.round(v)} мм выше низа плиты: принята ${top} мм`, true);
+  return top;
+}
 export function fieldSet(e, k, raw) {
   if (XT[e.type] && XT[e.type].set && XT[e.type].set(e, k, raw)) return; // the type handles its own fields
   const v = typeof raw === 'string' ? parseFloat(raw.replace(',', '.')) : raw;
@@ -330,8 +343,9 @@ export function fieldSet(e, k, raw) {
     case 'z': {
       if (e.type !== 'duct') break;
       // the axis height of a duct: the whole run goes up or down, its vertical steps stay
-      const v2 = parseFloat(String(raw).replace(',', '.'));
+      let v2 = parseFloat(String(raw).replace(',', '.'));
       if (!isFinite(v2)) return;
+      v2 = heldUnderSlab(e, v2);
       const dz = v2 - ductAxisZ(e);
       for (const p of e.pts) if (p.z != null) p.z = Math.round(p.z + dz);
       e.z = Math.round((+e.z || 0) + dz);
@@ -340,7 +354,7 @@ export function fieldSet(e, k, raw) {
     case 'dza':
     case 'dzb': {
       // the height of an end: the run keeps its height, the end comes to the new one by a vertical step
-      const v = parseFloat(String(raw).replace(',', '.'));
+      const v = heldUnderSlab(e, parseFloat(String(raw).replace(',', '.')));
       if (!isFinite(v)) return;
       const z0 = e.z || 0;
       for (const p of e.pts) if (p.z == null) p.z = z0;

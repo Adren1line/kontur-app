@@ -44,7 +44,7 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `initBuild` | 1102 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 | `afterChange(order 40)` | 1242 | — |  |
 
-### src/blocks/view3d/cutaway.js (337 строк)
+### src/blocks/view3d/cutaway.js (372 строк)
 
 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi…
 
@@ -56,15 +56,17 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `cutSet` | 45 | э | (views 1) |
 | `TOPK` | 61 | в |  |
 | `topCfg` | 63 | в | Hidden kinds of the top of the room in 3D (true = hidden) |
-| `topKind` | 68 | — | Kind of an element for the «Потолок» switch: roof, finished ceiling, slab over the level (or null) |
-| `topLabels` | 74 | в |  |
-| `cutPlan` | 87 | — | id → k (height factor) or 'hide' |
-| `applyCut` | 156 | в |  |
-| `cutCaps` | 195 | — | section caps on cut walls (the other cut elements — columns, beams — are capped by the stencil in renderCut): every layer of the wall in it… |
-| `renderCut` | 249 | в | two passes: everything except the cut walls, then only the cut walls clipped at the cut height (+ caps) |
-| `cutAbove` | 305 | в | picking ignores the invisible upper part of cut walls |
-| `cutReset` | 313 | э | (views 1) |
-| `cutLabels` | 325 | в |  |
+| `slabAbove` | 72 | — | Is a slab one over the rooms (not the floor slab of its level): a «Плита потолка» (role 'ceil', whatever its height — it follows the room h… |
+| `topKind` | 76 | — | Kind of an element for the «Потолок» switch: roof, finished ceiling, slab over the level (or null) |
+| `topLabels` | 82 | в |  |
+| `cutPlan` | 95 | — | id → k (height factor) or 'hide' |
+| `hideUpperLevels` | 169 | — | «Потолок» for the levels above the current one (3D «все этажи»): their roof, ceilings and slabs are over the rooms of the current level too… |
+| `applyCut` | 190 | в |  |
+| `cutCaps` | 230 | — | section caps on cut walls (the other cut elements — columns, beams — are capped by the stencil in renderCut): every layer of the wall in it… |
+| `renderCut` | 284 | в | two passes: everything except the cut walls, then only the cut walls clipped at the cut height (+ caps) |
+| `cutAbove` | 340 | в | picking ignores the invisible upper part of cut walls |
+| `cutReset` | 348 | э | (views 1) |
+| `cutLabels` | 360 | в |  |
 
 ### src/blocks/view3d/section-caps.js (583 строк)
 

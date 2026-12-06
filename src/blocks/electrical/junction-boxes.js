@@ -26,6 +26,7 @@ import { DEVK, cableMm } from '../routing/index.js';
 import { snapHooks } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { gofraFor } from './cables.js';
+import { devZEff, jbMark } from './dev-height.js';
 import { wireRoute } from './routing.js';
 import { drawJunctionBox } from './wire-parts.js';
 import { wireClass, wireTopo } from './wiring.js';
@@ -501,17 +502,17 @@ export function jbFrame(box) {
     // on the wall: flush — the lid in the plane of the finish; surface — the body on the finish, the lid out
     w = [Math.sin(r), -Math.cos(r), 0];
     const out = T.flush ? 0 : s.h;
-    c = [e.p.x + w[0] * out, e.p.y + w[1] * out, e.z || 0];
+    c = [e.p.x + w[0] * out, e.p.y + w[1] * out, devZEff(e) || 0];
     d0 = -s.h / 2;
   } else if (T.flush) {
     // in the ceiling: the lid in the plane of the ceiling (the slab or the plasterboard), the body goes up
-    c = [e.p.x, e.p.y, e.z || S.ceil];
+    c = [e.p.x, e.p.y, jbMark(e)];
     w = [0, 0, -1];
     d0 = -s.h / 2;
   } else {
     // on the slab above the ceiling, the lid down; the entries at the height of the routes
     const g = Math.max(16, ...wiresAt(e).map(x => gofraFor(x.cable)));
-    c = [e.p.x, e.p.y, S.ceil - 2 - s.h];
+    c = [e.p.x, e.p.y, jbMark(e) - 2 - s.h];
     w = [0, 0, -1];
     d0 = -s.h + g / 2 + 3;
   }
@@ -656,6 +657,7 @@ export function initJunctionBoxes() {
         return meshGroup(mb.meshes(), { edges: false });
       };
       DEVK[k].panel = jbPanelHTML;
+      if (k === 'jboxc') DEVK[k].k3 = e => jbMark(e);
       DEVK[k].bind = jbBind;
     }
 }

@@ -22,6 +22,7 @@ import { DEVK, devCenter, devR, groupOf, sysOf } from '../routing/index.js';
 import { esc, grpOpts, sysOpts } from '../uikit/index.js';
 import { drawDev } from '../view2d/index.js';
 import { buildDev3 } from '../view3d/index.js';
+import { devSetZ, devZEff } from './dev-height.js';
 import { blkSpec } from './devices-3d.js';
 import { MODK, blkPanel, onBlockFieldSet } from './devices.js';
 import { jbOfDev, jbSig } from './junction-boxes.js';
@@ -75,6 +76,7 @@ XT.dev = {
     e.p,
     e.rot,
     e.z,
+    devZEff(e),
     e.size,
     e.group != null ? groupOf(e.group).col : 0,
     e.sys ? sysOf(e.sys).col : 0,
@@ -85,13 +87,20 @@ XT.dev = {
   ],
   /** A junction box also depends on the cables that end in it. */
   k3tail: e => (e.kind === 'jbox' || e.kind === 'jboxc' ? jbSig(jbOfDev(e)) : ''),
-  build3: e => buildDev3(e),
+  build3: e => {
+    const z = devZEff(e);
+    return buildDev3(z === e.z ? e : { ...e, z });
+  },
   group: e => (DEVK[e.kind] || {}).n || 'Устройство',
   name: e => (DEVK[e.kind] || {}).n || 'Устройство',
   panel: e => devPanel(e),
   panelAfter: e => devPanelAfter(e),
   dialogPanel: e => devDialogPanel(e),
   fields: e => devFields(e),
+  /** «Отметка потолка» / «Высота установки»: held under the slab / inside the wall (dev-height.js). */
+  set: (e, k, raw) => devSetZ(e, k, raw),
+  /** The panel shows the height the device is drawn at (a typed one that the slab above holds lower shows as held). */
+  get: (e, k) => (k === 'z' && e.z > 0 ? Math.round(devZEff(e)) : undefined),
   /** The ventilation tab for a terminal, the electrical one for the rest. */
   mepTab: e => ((DEVK[e.kind] || {}).f === 'vterm' ? 'vt' : 'el'),
   /** The form of the kind (DEVK[kind].bind). */
@@ -101,6 +110,8 @@ XT.dev = {
   onSet: (e, p, v) => {
     if (p.startsWith('blk.')) onBlockFieldSet(e, p, v);
     if (DEVK[e.kind] && DEVK[e.kind].onSet) DEVK[e.kind].onSet(e, p, v);
+    // the height typed in a panel of the kind (a wall light's «Высота, мм») is held like the one of the table
+    if (p === 'z') devSetZ(e, 'z', e.z);
   },
   accessPoints: e => [{ p: e.p, z: e.z || 0 }],
   needsAccess: e => {
@@ -136,7 +147,13 @@ function devFields(e) {
         .filter(k => DEVK[k].f === d.f)
         .map(k => [k, DEVK[k].n])
     },
-    { l: d.mount === 'ceil' ? 'Отметка потолка' : 'Высота установки', k: 'z', num: true }
+    d.mount === 'floor'
+      ? {
+          l: 'Высота установки',
+          ro: 'по уровню пола',
+          tip: 'Устройство в полу: его высоту задаёт покрытие пола, ввести её нельзя'
+        }
+      : { l: d.mount === 'ceil' ? 'Отметка потолка' : 'Высота установки', k: 'z', num: true }
   ];
   if (d.f === 'vterm')
     F.push(

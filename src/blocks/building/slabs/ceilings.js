@@ -46,6 +46,7 @@ import { SH_T, SH_W } from '../walls/gkl-sheets.js';
 import { SHEETS } from '../walls/wall-types.js';
 import { prismL } from '../walls/walls.js';
 import { cuttersIn, zoneMinusCutters } from './plan-cutters.js';
+import { slabUnder } from './second-light.js';
 
 /* ---------- ceilings: slab finish, Knauf frame ceilings, stretch ---------- */
 export const CEILK = { gkl: 'Каркасный из ГКЛ (Кнауф)', stretch: 'Натяжной', slab: 'По плите перекрытия' };
@@ -640,6 +641,22 @@ XT.ceil = {
     const g = buildCeilParts3(e);
     addCeilLightParts(e, g);
     return g;
+  },
+  /**
+   * «Низ потолка, отметка» and «Высота пространства до плиты» are one thing seen from two sides: the slab over the ceiling stays where it is
+   * (`slabUnder`), the ceiling hangs from it. Typing one of them moves the other, so that the top of the ceiling space (z + gap) stays under the slab
+   * and never goes through it.
+   */
+  onSet(e, p) {
+    if (p !== 'z' && p !== 'gap') return;
+    const under = slabUnder(e.pts);
+    if (p === 'z') {
+      e.z = Math.max(0, Math.min(under, Math.round(+e.z || 0)));
+      e.gap = Math.round(under - e.z);
+    } else {
+      e.gap = Math.max(0, Math.min(under, Math.round(+e.gap || 0)));
+      e.z = Math.round(under - e.gap);
+    }
   },
   group: e =>
     e.kind === 'gkl'

@@ -12,7 +12,7 @@ import { S } from '../../core/document.js';
 import { primDist, prims } from '../../core/entity-geometry.js';
 import { P, mid } from '../../core/geom.js';
 import { XT } from '../../core/xt.js';
-import { byId } from '../building/index.js';
+import { byId, slabUnder } from '../building/index.js';
 import {
   DUCT_INS,
   DUCT_MATS,
@@ -113,6 +113,8 @@ XT.duct = {
   portsOf: ductPorts,
   followPorts: ductFollow,
   draw: (e, color, o) => drawDuct(e, color, color === 'ghost' ? o : { ...o, trans: ductTransitions(e) }),
+  /** The highest axis a duct may lie at: under the slab over its run, less its half-height and the insulation. */
+  zMax: e => slabUnder(e.pts) - (e.shape === 'rect' ? +e.hh || 0 : +e.d || 0) / 2 - (+e.ins || 0),
   k3own: true,
   k3: e => {
     const zs = [e.from, e.to].map(id => {

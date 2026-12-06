@@ -368,32 +368,32 @@ Window configurator model
 | `hingeAtHigh` | 244 | э | (view2d 1, view3d 1) |
 | `migrate.step(order 31)` | 246 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (860 строк)
+### src/blocks/building/slabs/ceilings.js (877 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CEILK` | 51 | э | (commands 1) |
-| `ceilPts` | 66 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
-| `ceilBase` | 70 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
-| `ceilOutline` | 74 | э | (finishes 1, hvac 1) |
-| `ceilCut` | 80 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
-| `ceilCurvedLen` | 104 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
-| `frameEdgesOf` | 111 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
-| `ceilFrameEdges` | 165 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
-| `ceilJoins` | 179 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
-| `ceilRot` | 217 | — |  |
-| `polyHits` | 223 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
-| `swapXY` | 236 | — |  |
-| `ceilLayout` | 242 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
-| `drawCeilPlan` | 349 | — |  |
-| `buildCeil3` | 406 | — |  |
-| `clipRect` | 438 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `buildCeilParts3` | 462 | — |  |
-| `ceilBoardQ` | 590 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 614 | — |  |
-| `stretchLights` | 855 | — |  |
+| `CEILK` | 52 | э | (commands 1) |
+| `ceilPts` | 67 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
+| `ceilBase` | 71 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
+| `ceilOutline` | 75 | э | (finishes 1, hvac 1) |
+| `ceilCut` | 81 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
+| `ceilCurvedLen` | 105 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
+| `frameEdgesOf` | 112 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
+| `ceilFrameEdges` | 166 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
+| `ceilJoins` | 180 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
+| `ceilRot` | 218 | — |  |
+| `polyHits` | 224 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
+| `swapXY` | 237 | — |  |
+| `ceilLayout` | 243 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
+| `drawCeilPlan` | 350 | — |  |
+| `buildCeil3` | 407 | — |  |
+| `clipRect` | 439 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `buildCeilParts3` | 463 | — |  |
+| `ceilBoardQ` | 591 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 615 | — |  |
+| `stretchLights` | 872 | — |  |
 
 ### src/blocks/building/slabs/floors.js (1219 строк)
 
@@ -555,20 +555,21 @@ Roof — a visual element (no layers, no structure): over an outline (by points 
 | `mkRoof` | 294 | — |  |
 | `defineTools: roof` | 373 | — | Крыша (визуальная): двускатная, вальмовая, односкатная, плоская — по стенам этажа или по точкам |
 
-### src/blocks/building/slabs/second-light.js (231 строк)
+### src/blocks/building/slabs/second-light.js (254 строк)
 
 «Второй свет» (a double-height room)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `lvAbove` | 20 | — | Level above lv (by elevation) or null |
-| `lvArr` | 28 | — | Entities of a level (the swapped-in level keeps the current ones in WLVKEEP) |
-| `wallRect` | 35 | — | Rectangle of a wall (axis a–b, thickness th), extended by `ext` at both ends |
-| `slabPierce` | 48 | э | Cuts of a slab by the level below: [{pts (plan), why}] — footprints of walls reaching the slab top, and across each opening of such walls w… (view3d 1) |
-| `slabCsgMeshes` | 95 | э | Slab mesh with holes and level-below cuts by CSG (z: 0…th, like the extruded slab) (view3d 1) |
-| `lvWallH` | 135 | — | Height of the walls of a level (the most common one), or its floor-to-floor height less 300. |
-| `secondLight` | 148 | э | Command «Второй свет» on the selected walls of the current level: they rise to the top of the walls of the level above, and the walls of th… (shell 2) |
-| `ceilSlabTop` | 221 | э | Where a ceiling slab over the current level goes: its top (relative to the level floor) at the floor slab top of the level above (or the le… (commands 2) |
+| `lvAbove` | 21 | — | Level above lv (by elevation) or null |
+| `lvArr` | 29 | — | Entities of a level (the swapped-in level keeps the current ones in WLVKEEP) |
+| `wallRect` | 36 | — | Rectangle of a wall (axis a–b, thickness th), extended by `ext` at both ends |
+| `slabPierce` | 49 | э | Cuts of a slab by the level below: [{pts (plan), why}] — footprints of walls reaching the slab top, and across each opening of such walls w… (view3d 1) |
+| `slabCsgMeshes` | 96 | э | Slab mesh with holes and level-below cuts by CSG (z: 0…th, like the extruded slab) (view3d 1) |
+| `lvWallH` | 136 | — | Height of the walls of a level (the most common one), or its floor-to-floor height less 300. |
+| `secondLight` | 149 | э | Command «Второй свет» on the selected walls of the current level: they rise to the top of the walls of the level above, and the walls of th… (shell 2) |
+| `ceilSlabTop` | 222 | э | Where a ceiling slab over the current level goes: its top (relative to the level floor) at the floor slab top of the level above (or the le… (commands 2) |
+| `slabUnder` | 241 | э | The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of t… (electrical 2, hvac 1) |
 
 ### src/blocks/building/slabs/slab-openings.js (331 строк)
 
@@ -685,36 +686,36 @@ Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a sim
 | `loadCheck` | 733 | э | (commands 1) |
 | `XT.load` | 932 | — |  |
 
-### src/blocks/building/structure/revision-hatches.js (887 строк)
+### src/blocks/building/structure/revision-hatches.js (896 строк)
 
 Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `htName` | 58 | — |  |
-| `cladDepth` | 68 | — |  |
-| `hatchFrame` | 83 | э | frame of the hatch: o (centre on the finished face, plan), u along, n outward; z0 bottom (wall) / surface (floor, ceiling) (finishes 1) |
-| `hatchXF` | 128 | — |  |
-| `hatchBuild` | 139 | — |  |
-| `hatchAccessBox` | 293 | — |  |
-| `inHatchReach` | 308 | — |  |
-| `refPts` | 320 | — | Points (plan + height) of an element that a revision hatch must reach |
-| `hatchReach` | 340 | — |  |
-| `hatchesNear` | 349 | э | (plumbing 1) |
-| `inGbody` | 353 | — |  |
-| `needsAccess` | 360 | — | Why an element needs a service hatch (text) or null |
-| `hatchIssues` | 379 | в |  |
-| `hatchSpecRows` | 408 | — |  |
-| `XT.rhatch` | 435 | — |  |
-| `hatchPoly` | 661 | — |  |
-| `hatchView` | 672 | — | default view: 3D box around the hatch with its parts exploded, shows what is behind |
-| `hatchViewExtra` | 698 | э | (views 1) |
-| `mkRHatch` | 716 | — |  |
-| `addRH` | 828 | э | (plumbing 1) |
-| `gbOps` | 835 | в |  |
-| `hatchWallNiches` | 848 | в | Niches cut into a wall by revision hatches (part of wallNiches) |
-| `hatchAxis` | 873 | э | Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling) (shell 1) |
-| `defineTools: rhatch` | 881 | — | Ревизионный люк |
+| `htName` | 59 | — |  |
+| `cladDepth` | 69 | — |  |
+| `hatchFrame` | 84 | э | frame of the hatch: o (centre on the finished face, plan), u along, n outward; z0 bottom (wall) / surface (floor, ceiling) (finishes 1) |
+| `hatchXF` | 129 | — |  |
+| `hatchBuild` | 140 | — |  |
+| `hatchAccessBox` | 294 | — |  |
+| `inHatchReach` | 309 | — |  |
+| `refPts` | 321 | — | Points (plan + height) of an element that a revision hatch must reach |
+| `hatchReach` | 341 | — |  |
+| `hatchesNear` | 350 | э | (plumbing 1) |
+| `inGbody` | 354 | — |  |
+| `needsAccess` | 361 | — | Why an element needs a service hatch (text) or null |
+| `hatchIssues` | 380 | в |  |
+| `hatchSpecRows` | 409 | — |  |
+| `XT.rhatch` | 436 | — |  |
+| `hatchPoly` | 670 | — |  |
+| `hatchView` | 681 | — | default view: 3D box around the hatch with its parts exploded, shows what is behind |
+| `hatchViewExtra` | 707 | э | (views 1) |
+| `mkRHatch` | 725 | — |  |
+| `addRH` | 837 | э | (plumbing 1) |
+| `gbOps` | 844 | в |  |
+| `hatchWallNiches` | 857 | в | Niches cut into a wall by revision hatches (part of wallNiches) |
+| `hatchAxis` | 882 | э | Explode/preview axis of a revision hatch: along its normal (walls) or vertical (floor/ceiling) (shell 1) |
+| `defineTools: rhatch` | 890 | — | Ревизионный люк |
 
 ### src/blocks/building/structure/solid-body.js (810 строк)
 

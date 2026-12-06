@@ -11,7 +11,7 @@ import { sanLoft, seRing } from '../../core/loft.js';
 import { MB } from '../../core/mesh.js';
 import { profileExtrude, profileFind, profileInfo, profileLoad, profileReady } from '../../core/profile.js';
 import { XT } from '../../core/xt.js';
-import { byId, offsetPolyline } from '../building/index.js';
+import { byId, offsetPolyline, slabUnder } from '../building/index.js';
 import { defineTools } from '../commands/index.js';
 import { cR, esc, log, xGroups } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
@@ -74,13 +74,19 @@ function trackAt(e, t) {
   const s = T.segs[T.segs.length - 1];
   return { p: s.b, u: nrm(sub(s.b, s.a)), seg: s };
 }
+/**
+ * The height of the plane a track hangs from («Отметка потолка»): the typed one, else the ceiling under it; never above the underside of the slab over it.
+ * @param {object} e track
+ * @returns {number} height, mm
+ */
 export function trackZ(e) {
-  if (e.z != null && e.z !== '') return +e.z;
+  const under = slabUnder(e.pts);
+  if (e.z != null && e.z !== '') return Math.min(under, +e.z);
   const T = trackPath(e);
   const m = T.segs.length
     ? add(T.segs[0].a, mul(nrm(sub(T.segs[0].b, T.segs[0].a)), Math.min(100, T.segs[0].L / 2)))
     : e.pts[0];
-  return ceilAt(m);
+  return Math.min(under, ceilAt(m));
 }
 export function trackMods(e) {
   return S.ents.filter(m => m.type === 'tmod' && m.track === e.id);

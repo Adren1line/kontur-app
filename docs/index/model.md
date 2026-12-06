@@ -190,18 +190,18 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `matcher` | 13 | — |  |
-| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, finishes 7, plumbing 7, electrical 6, network 6, furniture 5, shell 5, building 3, views 3, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, view3d 1) |
+| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, finishes 7, plumbing 7, electrical 6, network 6, furniture 5, shell 5, building 4, views 3, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, view3d 1) |
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (118 строк)
+### src/core/xt.js (120 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 57 | э | (building 20, electrical 9, drafting 6, furniture 6, hvac 6, shell 6, finishes 5, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
-| `TN` | 59 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 4, network 3, building 2, electrical 1) |
-| `defaultX` | 89 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 105 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
-| `NVN` | 109 | э | (shell 1) |
+| `XT` | 59 | э | (building 20, electrical 9, drafting 6, furniture 6, hvac 6, shell 6, finishes 5, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
+| `TN` | 61 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 4, network 3, building 2, electrical 1) |
+| `defaultX` | 91 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 107 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
+| `NVN` | 111 | э | (shell 1) |

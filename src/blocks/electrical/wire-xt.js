@@ -20,6 +20,7 @@ import { drawWire } from '../view2d/index.js';
 import { buildWire3 } from '../view3d/index.js';
 import { wireHopsKey } from './cable-hops.js';
 import { wireColor } from './cables.js';
+import { devZEff } from './dev-height.js';
 import { MODK } from './devices.js';
 import { jbWireKey } from './junction-boxes.js';
 import { wireRoute, wireRouteKey, wireZRange } from './routing.js';
@@ -67,7 +68,7 @@ XT.wire = {
   k3: e => {
     const zs = [e.from, e.to].map(id => {
       const d = id != null ? byId(id) : null;
-      return d ? d.z : null;
+      return d ? devZEff(d) : null;
     });
     return [
       e.type,

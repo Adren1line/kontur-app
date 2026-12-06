@@ -41,7 +41,7 @@
 | `clamp` | `src/core/geom.js` | building (8), electrical (8), drafting (5), plumbing (4), shell (3), commands (2), finishes (2), hvac (2), io (2), view2d (2), furniture (1), routing (1), view3d (1) |
 | `convexHull` | `src/core/geom.js` | building (1), catalog (1), plumbing (1) |
 | `cross` | `src/core/geom.js` | drafting (3), building (2), io (2), view2d (2), commands (1), heating (1), hvac (1), plumbing (1) |
-| `dist` | `src/core/geom.js` | building (20), plumbing (14), drafting (13), electrical (11), hvac (10), finishes (6), furniture (6), network (5), shell (3), view2d (3), views (3), commands (2), io (2), samples (2), agent (1), heating (1), model (1), routing (1), view3d (1) |
+| `dist` | `src/core/geom.js` | building (21), plumbing (14), drafting (13), electrical (11), hvac (10), finishes (6), furniture (6), network (5), shell (3), view2d (3), views (3), commands (2), io (2), samples (2), agent (1), heating (1), model (1), routing (1), view3d (1) |
 | `dot` | `src/core/geom.js` | building (15), plumbing (9), drafting (7), finishes (6), electrical (5), furniture (4), views (3), commands (2), hvac (2), samples (2), view2d (2), agent (1), heating (1), io (1), model (1), network (1), routing (1) |
 | `filletPoly` | `src/core/geom.js` | building (1) |
 | `fmt` | `src/core/geom.js` | building (18), shell (12), views (8), drafting (7), finishes (6), hvac (6), plumbing (6), electrical (3), commands (2), network (2), routing (2), furniture (1), uikit (1), view2d (1), view3d (1) |

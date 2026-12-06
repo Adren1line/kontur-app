@@ -25,6 +25,7 @@ import { meshGroup } from '../../view3d/index.js';
 import { openViews } from '../../views/index.js';
 import { floorAt } from '../slabs/floors.js';
 import { allEnts, lvMark } from '../slabs/levels.js';
+import { slabUnder } from '../slabs/second-light.js';
 import { computeType, isKnauf, typeOf } from '../walls/wall-types.js';
 import { byId, wallInfo } from '../walls/walls.js';
 
@@ -637,6 +638,14 @@ XT.rhatch = {
       else e.tileTh = 12;
     }
     if (p === 'w' || p === 'h') e.size = '';
+    // a hatch in the ceiling is held under the slab, a wall one inside the wall (the typed mark never puts it through them)
+    if (p === 'z' && isFinite(+e.z)) {
+      const top = e.plane === 'ceil' ? slabUnder([e.p]) : S.ceil - (+e.h || 0);
+      if (e.plane !== 'floor' && e.z > top) {
+        e.z = Math.max(0, Math.floor(top));
+        log(`Отметка выше ${e.plane === 'ceil' ? 'низа плиты' : 'верха стены'}: принята ${e.z} мм`, true);
+      }
+    }
   },
   action(e, a, el, b) {
     if (a === 'go') {

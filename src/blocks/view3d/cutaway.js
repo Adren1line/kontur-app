@@ -30,7 +30,7 @@ import {
 } from '../building/index.js';
 import { hex2rgb } from '../catalog/index.js';
 import { rgbHex } from '../routing/index.js';
-import { disposeObj } from './build.js';
+import { disposeObj, sync3DSoon } from './build.js';
 import { clipFill, netShown } from './network-view.js';
 import { V3, groupAddMesh, meshGroup } from './scene.js';
 import { capFillRule, renderScene } from './section-caps.js';
@@ -64,11 +64,19 @@ export function topCfg() {
   if (!S.x.top) S.x.top = {};
   return S.x.top;
 }
+/**
+ * Is a slab one over the rooms (not the floor slab of its level): a «Плита потолка» (role 'ceil', whatever its height —
+ * it follows the room height, not the level one) or any slab whose top lies at the ceiling mark.
+ * @param {object} e slab
+ */
+function slabAbove(e) {
+  return e.role === 'ceil' || (+e.z || 0) >= (S.ceil || 2700) - 60;
+}
 /** Kind of an element for the «Потолок» switch: roof, finished ceiling, slab over the level (or null). */
 function topKind(e) {
   if (e.type === 'roof') return 'roof';
   if (e.type === 'ceil') return 'ceil';
-  if (e.type === 'slab' && (+e.z || 0) >= (S.ceil || 2700) - 60) return 'slab';
+  if (e.type === 'slab' && slabAbove(e)) return 'slab';
   return null;
 }
 export function topLabels() {
@@ -145,13 +153,39 @@ function cutPlan() {
     } else if (e.type === 'ceil') {
       // ceilings and ceiling slabs hide only while the camera looks from above them; from inside a room they stay
       if (cam.z > lvz + (+e.z || 0)) res.set(e.id, 'hide');
-    } else if (e.type === 'slab' && (+e.z || 0) >= (S.ceil || 2700) - 60) {
+    } else if (e.type === 'slab' && slabAbove(e)) {
       if (cam.z > lvz + (+e.z || 0) - (+e.th || 200)) res.set(e.id, 'hide');
     }
   }
   for (const e of query(['door', 'window']))
     if (typeof res.get(e.host) === 'number' && (e.type === 'door' || (e.sill || 0) + 0 >= 0)) res.set(e.id, 'hide');
   return res;
+}
+/**
+ * «Потолок» for the levels above the current one (3D «все этажи»): their roof, ceilings and slabs are over the rooms of the
+ * current level too, so the same switches hide them. Not a wall cutaway: only the kinds switched off in the menu.
+ * @param {Map} R plan of cutPlan (not changed)
+ */
+function hideUpperLevels(R) {
+  if (!S.x.lv) return;
+  const TH = topCfg(),
+    cur = lvCur();
+  for (const [id, o] of V3.objs) {
+    if (o.lv == null || o.lv === cur.id) continue;
+    const lv = S.x.lv.list.find(l => l.id === o.lv),
+      e = lv && (S.x.lv.ents[o.lv] || []).find(x => x.id === id);
+    if (!e || lv.z <= cur.z + 1) continue;
+    const k = topKind(e);
+    if (k && TH[k]) {
+      if (o.obj.visible) {
+        o.obj.visible = false;
+        o.cutHid = true;
+      }
+    } else if (o.cutHid) {
+      o.cutHid = false;
+      sync3DSoon(); // the sync of levels puts the visibility back: it knows which levels are shown
+    }
+  }
 }
 export function applyCut(X) {
   if (!V3.inited) return;
@@ -175,6 +209,7 @@ export function applyCut(X) {
       o.cutHid = false;
     }
   }
+  hideUpperLevels(R);
   if (X)
     for (const g of X.extra.children) {
       if (g.userData.cut0) cutSet(g, 1, 0);

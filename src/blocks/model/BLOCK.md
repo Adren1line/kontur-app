@@ -24,7 +24,7 @@
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 23, drafting 13, views 10, commands 9, view3d 5, building 3, electrical 3, view2d 3, io 2 | — |
 | `S.nextId` | shell 1 | — |
-| `S.x.lv` | building 9, network 7, view3d 5, hvac 2, electrical 1, view2d 1 | — |
+| `S.x.lv` | building 9, view3d 8, network 7, hvac 2, electrical 1, view2d 1 | — |
 | `S.x.stages` | views 7, drafting 2 | — |
 | `S.x.vrot` | view2d 4 | — |
 | `S.x` | io 8, building 5, view2d 5, drafting 4, views 4, plumbing 3, spec 3, network 2, view3d 2, electrical 1, hvac 1, shell 1 | — |
@@ -137,7 +137,7 @@
 | `vrotSet` | `src/core/model-api.js` | view2d (1) |
 | `xInit` | `src/core/model-api.js` | agent (1), building (1), heating (1), io (1), plumbing (1) |
 | `xSet` | `src/core/model-api.js` | samples (1) |
-| `query` | `src/core/query.js` | hvac (8), finishes (7), plumbing (7), electrical (6), network (6), furniture (5), shell (5), building (3), views (3), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), view3d (1) |
+| `query` | `src/core/query.js` | hvac (8), finishes (7), plumbing (7), electrical (6), network (6), furniture (5), shell (5), building (4), views (3), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), view3d (1) |
 | `queryAny` | `src/core/query.js` | furniture (5), hvac (5), commands (1), finishes (1), views (1) |
 | `queryFirst` | `src/core/query.js` | building (1), electrical (1), finishes (1), heating (1), hvac (1), plumbing (1) |
 | `defaultX` | `src/core/xt.js` | samples (1) |
@@ -186,9 +186,9 @@
 | `src/core/history.js` | 497 | Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stacks, changed(), addEnt(), eraseIds() |
 | `src/core/model-api.js` | 83 | Writes into the keys of the document S that the block `model` owns, as functions: other blocks call these instead of assigning S.sel / S.ents / S.nextId / S.la… |
 | `src/core/query.js` | 31 | Query of the model by element type: the one way for a block to ask "which elements of type X are there" instead of filtering by the literal type of someone els… |
-| `src/core/xt.js` | 118 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
+| `src/core/xt.js` | 120 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
 
-Итого: 9 модулей, 1903 строк.
+Итого: 9 модулей, 1905 строк.
 <!-- auto:end -->
 
 ## Инварианты
