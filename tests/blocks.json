@@ -1769,5 +1769,14 @@
   "1037-top-menu-layers-browser.test.js": [
     "view3d",
     "shell"
+  ],
+  "1018-pipe-bend-clips.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "1019-pipe-bend-clips-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
   ]
 }

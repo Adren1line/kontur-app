@@ -21,7 +21,7 @@ import { LP } from '../routing/index.js';
 import { crossOf } from './crossings.js';
 import { FIXK } from './fixtures.js';
 import { GOFS_BRASS, GOF_MAT, GOF_THR_D, gofNut, gofSpec } from './gofra-data.js';
-import { bendPlan } from './pipe-bend.js';
+import { BEND_K, bendPlan, bendPolyDist, bendWalls } from './pipe-bend.js';
 import { pwRuns } from './pipe-inwall.js';
 import { pipeTeesOf } from './pipe-network.js';
 import { PSYS, pipeZ, pkind, plib, portAt } from './pipes.js';
@@ -215,7 +215,7 @@ function fitSites() {
   if (fitMemo.S && fitMemo.ver === documentState.docVer) return fitMemo.S;
   const S_ = new Map();
   const site = id => {
-    if (!S_.has(id)) S_.set(id, { jobs: [], endJob: [null, null], own: [], turn: {} });
+    if (!S_.has(id)) S_.set(id, { jobs: [], endJob: [null, null], own: [], turn: {}, bend: {} });
     return S_.get(id);
   };
   const list = S.ents.filter(e => e.type === 'pipe' && visible(e) && fitAny(e));
@@ -318,7 +318,11 @@ function fitSites() {
       add(job);
   // --- 90° bends of the pipe near the floor: the clip of the bend (only where no elbow stands)
   for (const e of list)
-    if (fitEligible(e)) for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) add(job);
+    if (fitEligible(e))
+      for (const job of fitBends(e, S_.get(e.id) ? S_.get(e.id).turn : {})) {
+        add(job);
+        site(e.id).bend[job.i] = job;
+      }
   return S_;
 }
 /** A job of two pipe ends at one point: coupling, reducer or elbow. */
@@ -727,41 +731,115 @@ export function fitTurnJob(e, i, q) {
   const j = s && s.turn[i];
   return j && Math.hypot(j.P[0] - q[0], j.P[1] - q[1], j.P[2] - q[2]) < 1 ? j : null;
 }
-/** The clips of the 90° bends of a pipe on the floor: the pipe leaves the screed upward (jobs without trims); turned (vertex → job) are skipped. */
+/** Largest deviation of the right angle between the legs of a clip (cosine, ≈ 0.6°) and of a leg from the plumb / the level (sine, 0.5°): the pipe must lie in the channel within 1 mm. */
+const FIT_BEND_COS = 0.01,
+  FIT_BEND_SIN = 0.0087;
+/** Margin (mm) kept at a free pipe end beyond the tangent point of a clip, and between the body of a clip and the surface of another pipe. */
+const FIT_BEND_END = 20,
+  FIT_BEND_GAP = 1;
+/**
+ * The axis of the channel of a clip of a bend (fixator, guide corner) in the world: the straight stretch of the leg A, the quarter circle of the radius `meta.bend.R`, the
+ * straight stretch of the leg B (the data of the model: `corner`, `legA`, `legB`, `R`, `lenA`, `lenB`), carried by the map of the job `xf`. The pipe that goes through the clip has this axis.
+ * @param {{m: {meta: {bend: object}}, xf: function}} j a job of kind 'bend' (see fitBends)
+ * @param {number} [k] arc segments (default 12)
+ * @returns {number[][]} points [x, y, z], mm, from the end of the leg A to the end of the leg B
+ */
+function fitBendAxis(j, k = 12) {
+  const b = j.m.meta.bend,
+    c = b.corner,
+    R = b.R,
+    A = b.legA,
+    B = b.legB;
+  const at = (u, t) => [c[0] + u[0] * t, c[1] + u[1] * t, c[2] + u[2] * t];
+  const C = [c[0] + (A[0] + B[0]) * R, c[1] + (A[1] + B[1]) * R, c[2] + (A[2] + B[2]) * R];
+  const pts = [at(A, R + b.lenA), at(A, R)];
+  for (let i = 1; i < k; i++) {
+    const f = (Math.PI / 2) * (i / k);
+    pts.push([0, 1, 2].map(q => C[q] - B[q] * R * Math.cos(f) - A[q] * R * Math.sin(f)));
+  }
+  pts.push(at(B, R), at(B, R + b.lenB));
+  return pts.map(p => j.xf(...p));
+}
+/**
+ * The clips of the 90° bends of a pipe where the pipe runs through them (TECE fixator 77910010 / 11 for PEX-a Ø16 / 20, guide corner 718005 for the multilayer Ø16): a vertical piece
+ * turns into a horizontal one, within 300 mm of the floor. The pipe goes ALONG the clip: its axis there is the channel of the model (the arc of the radius `meta.bend.R`, see
+ * pipeModules, which takes the radius from this job), so a clip is placed only where the pipe can follow it, and nowhere else:
+ *  - the legs are at right angles (±0.6°), one is vertical (±0.5°: a sloping descent has no clip), the other is level (±0.5°);
+ *  - no elbow stands at the turn (`turned`), the pipe is not set to bend by hand (`bendTool` 'hand'), the radius of the model is not below 5·D (BEND_K, the tool) and, with the turns mode
+ *    «auto», not above the radius the bend plan allows for this turn;
+ *  - both legs are long enough for the arc (R from the corner) and the neighbour turn / a free end (20 mm);
+ *  - the body of the clip (the tube of the model around the channel) keeps clear of the walls and of the other pipes.
+ * @param {object} e the pipe
+ * @param {Object<number, object>} turned vertex → the elbow job (those vertices are skipped)
+ * @returns {object[]} jobs { kind: 'bend', i (vertex), R, ... }
+ */
 function fitBends(e, turned) {
   const out = [];
-  const bm = e.d === 16 || e.d === 20;
-  if (!bm) return out;
+  if (e.d !== 16 && e.d !== 20) return out;
+  if (e.bendTool === 'hand') return out;
   const m =
     e.mat === 'PE-Xc (PEX) сшитый полиэтилен'
       ? fitFind('fixator', x => x.meta.d[0] === e.d)
       : e.d === 16
         ? fitFind('guide', () => true)
         : null;
-  if (!m) return out;
+  if (!m || !m.meta.bend || !(m.meta.bend.R > 0) || !BEND_K[e.mat]) return out;
+  const b = m.meta.bend,
+    n = e.pts.length;
+  if (b.R < BEND_K[e.mat].tool * e.d - 0.01) return out; // the radius of the clip is below the minimum of the pipe
   const zs = pipeZ(e);
-  for (let i = 1; i < e.pts.length - 1; i++) {
+  const pl = e.turns === 'auto' ? bendPlan(e) : null;
+  const P3 = i => [e.pts[i].x, e.pts[i].y, zs[i]];
+  /** What a neighbour vertex j takes of the leg towards the vertex i: the arc / elbow of its own turn, or a free end margin. */
+  const take = j => {
+    if (j === 0 || j === n - 1) return FIT_BEND_END;
+    if (turned[j]) return 30;
+    const p = P3(j),
+      a = fv.sub(P3(j - 1), p),
+      c = fv.sub(P3(j + 1), p);
+    if (Math.hypot(...a) < 1 || Math.hypot(...c) < 1) return 0;
+    const th = Math.tan((Math.PI - Math.acos(Math.max(-1, Math.min(1, fv.dot(fvN(a), fvN(c)))))) / 2);
+    const pv = pl && pl.get(j);
+    const g = pv ? (pv.elbow ? pv.rmin : pv.R) * pv.th : plib(e).R * e.d * th;
+    const plumb = x => Math.abs(x[2]) / Math.hypot(...x) > 0.999;
+    return Math.max(g, th > 0.9 && th < 1.1 && plumb(a) !== plumb(c) ? b.R : 0); // a vertical ↔ level 90° turn may carry a clip of its own: it takes its radius
+  };
+  const walls = bendWalls();
+  const others = [];
+  for (const o of S.ents) {
+    if (o === e || o.type !== 'pipe' || !visible(o) || !o.pts || o.pts.length < 2) continue;
+    const zo = pipeZ(o);
+    for (let k = 0; k + 1 < o.pts.length; k++)
+      others.push({
+        a: [o.pts[k].x, o.pts[k].y, zo[k]],
+        b: [o.pts[k + 1].x, o.pts[k + 1].y, zo[k + 1]],
+        r: o.d / 2
+      });
+  }
+  for (let i = 1; i < n - 1; i++) {
     if (turned[i]) continue;
-    const Q = [e.pts[i].x, e.pts[i].y, zs[i]];
-    const A = [e.pts[i - 1].x, e.pts[i - 1].y, zs[i - 1]],
-      B = [e.pts[i + 1].x, e.pts[i + 1].y, zs[i + 1]];
+    const Q = P3(i),
+      A = P3(i - 1),
+      B = P3(i + 1);
     const u = fvN(fv.sub(A, Q)),
       v = fvN(fv.sub(B, Q)); // from the corner along both legs
-    if (Math.abs(fv.dot(u, v)) > 0.07) continue;
-    const vu = Math.abs(u[2]) > 0.95,
-      vv = Math.abs(v[2]) > 0.95;
+    if (Math.abs(fv.dot(u, v)) > FIT_BEND_COS) continue;
+    const vu = Math.abs(u[2]) > 1 - FIT_BEND_SIN ** 2 / 2 && Math.abs(v[2]) < FIT_BEND_SIN,
+      vv = Math.abs(v[2]) > 1 - FIT_BEND_SIN ** 2 / 2 && Math.abs(u[2]) < FIT_BEND_SIN;
     if (vu === vv || Q[2] > 300 || Math.min(A[2], B[2], Q[2]) < -500) continue;
-    const pl = e.turns === 'auto' ? bendPlan(e) : null,
-      pv = pl && pl.get(i);
-    const need = pv ? (pv.elbow ? pv.rmin : pv.R) * pv.th : plib(e).R * e.d;
-    if (Math.min(Math.hypot(...fv.sub(A, Q)), Math.hypot(...fv.sub(B, Q))) < need + 20) continue;
+    const pv = pl && pl.get(i);
+    if (pv && (pv.elbow || pv.R < b.R - 0.5)) continue; // the plan has an elbow there, or the arc of the clip does not fit the neighbours
+    const lu = Math.hypot(...fv.sub(A, Q)),
+      lv = Math.hypot(...fv.sub(B, Q));
+    if (lu < b.R + take(i - 1) + FIT_BEND_GAP || lv < b.R + take(i + 1) + FIT_BEND_GAP) continue;
     const [vert, hor] = vu ? [u, v] : [v, u];
-    const b = m.meta.bend;
     const wA = b.aVert ? vert : hor,
       wB = b.aVert ? hor : vert;
-    out.push({
+    const job = {
       kind: 'bend',
       m,
+      i,
+      R: b.R,
       P: Q,
       owner: e.id,
       xf: fitXf(Q, m.meta.c, b.legA, b.legB, wA, wB),
@@ -769,9 +847,39 @@ function fitBends(e, turned) {
       trims: [],
       cuts: [],
       rows: [fitRow(m)]
-    });
+    };
+    // the body of the clip keeps clear of the walls and of the other pipes
+    const ax = fitBendAxis(job),
+      bw = b.w || 12.5;
+    let free = true;
+    for (const p of ax) {
+      for (const W of walls) {
+        if (p[0] < W.bb[0] - bw || p[0] > W.bb[2] + bw || p[1] < W.bb[1] - bw || p[1] > W.bb[3] + bw) continue;
+        if (bendPolyDist(p[0], p[1], W) < bw) free = false;
+      }
+      for (const o of others) {
+        const d = fv.sub(o.b, o.a),
+          L2 = fv.dot(d, d) || 1;
+        const t = Math.max(0, Math.min(1, fv.dot(fv.sub(p, o.a), d) / L2));
+        const q = [o.a[0] + d[0] * t, o.a[1] + d[1] * t, o.a[2] + d[2] * t];
+        if (Math.hypot(...fv.sub(p, q)) < bw + o.r + FIT_BEND_GAP) free = false;
+      }
+      if (!free) break;
+    }
+    if (free) out.push(job);
   }
   return out;
+}
+/**
+ * The clip of a bend that stands at the vertex i of the pipe (or null): the pipe goes through it along its channel, so the arc of this turn has the radius of the clip.
+ * @param {object} e the pipe
+ * @param {number} i the vertex
+ * @returns {{kind: string, R: number, m: object, xf: function}|null} the job of the site (see fitBends)
+ */
+export function fitBendAt(e, i) {
+  if (!fitAny(e) || !fitEligible(e)) return null;
+  const s = fitSites().get(e.id);
+  return (s && s.bend[i]) || null;
 }
 
 /** The job of the site that starts at the pipe end i (or null): the pipe does not count the generic fitting there. */

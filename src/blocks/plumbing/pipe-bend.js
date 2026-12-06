@@ -171,13 +171,11 @@ function bndEndStub(e, idx, pipes) {
   return 0;
 }
 
-/** Builds the plan of the whole document: Map pipe id → Map vertex index → { R, elbow, rmin, th (tan θ/2), t (θ, rad) }. */
-function bendSolve() {
-  const plan = new Map();
-  const pipes = S.ents.filter(e => e.type === 'pipe' && e.pts && e.pts.length > 1 && visible(e));
-  const autos = pipes.filter(bendAuto);
-  if (!autos.length) return plan;
-  // obstacles: the walls (plan polygons) and the segments of the pipes
+/**
+ * Plan polygons of the visible walls, each with the box `bb` = [x0, y0, x1, y1] (an obstacle of the arcs of the bend plan and of the clips of the bends, see pipe-fit.js).
+ * @returns {Array<Array<{x: number, y: number}> & {bb: number[]}>} the polygons (a wall without geometry is skipped)
+ */
+export function bendWalls() {
   const walls = [];
   for (const w of query('wall')) {
     if (!visible(w) || !w.a || !w.b) continue;
@@ -197,6 +195,24 @@ function bendSolve() {
       /* a wall without geometry is not an obstacle */
     }
   }
+  return walls;
+}
+/**
+ * Distance from the plan point (x, y) to a polygon (0 inside), mm.
+ * @param {number} x
+ * @param {number} y
+ * @param {Array<{x: number, y: number}>} poly
+ * @returns {number}
+ */
+export const bendPolyDist = (x, y, poly) => bndPolyDist(x, y, poly);
+/** Builds the plan of the whole document: Map pipe id → Map vertex index → { R, elbow, rmin, th (tan θ/2), t (θ, rad) }. */
+function bendSolve() {
+  const plan = new Map();
+  const pipes = S.ents.filter(e => e.type === 'pipe' && e.pts && e.pts.length > 1 && visible(e));
+  const autos = pipes.filter(bendAuto);
+  if (!autos.length) return plan;
+  // obstacles: the walls (plan polygons) and the segments of the pipes
+  const walls = bendWalls();
   const segs = [];
   for (const e of pipes) {
     const zs = pipeZ(e);

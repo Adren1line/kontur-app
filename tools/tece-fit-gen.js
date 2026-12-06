@@ -232,18 +232,62 @@ function analyze(kind, V, P) {
       break;
     }
     case 'fixator': {
-      // a 90° clip of the pipe bend in the plane XY: the vertical leg starts at y = 0, the horizontal one ends at x = max;
-      // the axes of the legs are the centre lines of the clip (half of the Z width from the sides)
+      // a 90° clip of the pipe bend in the plane XY: the vertical leg starts at y = 0, the horizontal one ends at x = max.
+      // The channel of the pipe is a groove (half-circle, bore ri) in the plane z = 0: a straight stretch along the leg A (x = 0), a quarter circle
+      // of the radius R, a straight stretch along the leg B (y = c.y). R is not taken from a table: it is c.y minus the length of the first straight
+      // stretch (the groove edge x = ri ends there), and the edge points of the arc are checked to lie on that circle (±0.3 mm).
       const w = (hi[2] - lo[2]) / 2;
       out.c = [0, hi[1] - w, 0];
-      out.bend = { corner: out.c.map(r2), legA: [0, -1, 0], legB: [1, 0, 0], aVert: true, R: P.R, w: r2(w) };
+      const z0 = V.filter(v => Math.abs(v[2]) < 0.05 && Math.abs(v[1]) < 0.05 && Math.abs(v[0]) > 1);
+      const ri = Math.min(...z0.map(v => Math.abs(v[0])));
+      const edge = V.filter(v => Math.abs(v[2]) < 0.05 && Math.abs(v[0] - ri) < 0.05);
+      const lenA = Math.max(...edge.map(v => v[1]));
+      const R = out.c[1] - lenA;
+      const lenB = hi[0] - R;
+      const cx = R,
+        cy = lenA;
+      // the points of the groove edge of the arc: |z| = 0, on the circle R − ri (inner edge) or R − w (outer edge of the groove wall)
+      let n = 0,
+        res = 0;
+      for (const v of V) {
+        if (Math.abs(v[2]) > 0.05 || v[1] < lenA + 0.5 || v[0] > R - 0.5 || v[1] > out.c[1] - 0.5) continue;
+        const r = Math.hypot(v[0] - cx, v[1] - cy);
+        const e = Math.min(Math.abs(r - (R - ri)), Math.abs(r - (R - w)));
+        if (e < 1.5) {
+          n++;
+          res = Math.max(res, e);
+        }
+      }
+      if (n < 6 || res > 0.3) throw new Error(`fixator ${P.d[0]}: the channel is not a circle of R ${r2(R)} (points ${n}, residual ${r2(res)})`);
+      out.bend = { corner: out.c.map(r2), legA: [0, -1, 0], legB: [1, 0, 0], aVert: true, R: r2(R), lenA: r2(lenA), lenB: r2(lenB), w: r2(w), bore: r2(ri) };
       break;
     }
     case 'guide': {
+      // a sleeve bent in the plane XZ: the vertical axis x = tipB.x (z up to the top face), the horizontal axis z = tipA.z (to the end face x = max).
+      // The end face is a half ring (the axis lies on its flat side), so the axis height is the height of the widest point of the ring.
       const a = tip(V, 'x', 1),
         b = tip(V, 'z', 1);
+      const ring = V.filter(v => Math.abs(v[0] - a.p[0]) < 0.3);
+      const wy = Math.max(...ring.map(v => Math.abs(v[1])));
+      a.p[2] = ring.find(v => Math.abs(Math.abs(v[1]) - wy) < 0.05)[2];
+      const rs = [...new Set(ring.map(v => r2(Math.hypot(v[1], v[2] - a.p[2]))))];
+      const R = a.p[0] - b.p[0];
       out.c = [b.p[0], a.p[1], a.p[2]];
-      out.bend = { corner: out.c.map(r2), legA: [1, 0, 0], legB: [0, 0, 1], aVert: false, tipA: a.p.map(r2), tipB: b.p.map(r2) };
+      const lenB = b.p[2] - (a.p[2] + R);
+      // the points of the arc in the plane y = 0 lie on circles of R − (radius of the ring) about the centre (tipA.x, tipA.z + R)
+      let n = 0,
+        res = 0;
+      for (const v of V) {
+        if (Math.abs(v[1]) > 0.05 || v[2] < a.p[2] + 17 || v[2] > a.p[2] + R - 5 || v[0] < b.p[0] + 10 || v[0] > a.p[0] - 5) continue;
+        const r = Math.hypot(v[0] - a.p[0], v[2] - (a.p[2] + R));
+        const e = Math.min(...rs.map(q => Math.abs(r - (R - q))));
+        if (e < 1.5) {
+          n++;
+          res = Math.max(res, e);
+        }
+      }
+      if (n < 6 || res > 0.3) throw new Error(`guide: the sleeve is not an arc of R ${r2(R)} (points ${n}, residual ${r2(res)})`);
+      out.bend = { corner: out.c.map(r2), legA: [1, 0, 0], legB: [0, 0, 1], aVert: false, R: r2(R), lenA: 0, lenB: r2(lenB), w: r2(wy), tipA: a.p.map(r2), tipB: b.p.map(r2) };
       out.ports.push(port('a', 16, a, 'труба Ø16, горизонтальный выход'), port('b', 16, b, 'труба Ø16, вертикальный выход'));
       break;
     }
@@ -263,7 +307,6 @@ const MATS = {
 /** The model.json of one folder. */
 function buildJson(id, art, raw, V, mtl) {
   const P = classify(art, raw);
-  if (P.kind === 'fixator') P.R = (P.d[0] <= 16 ? 6 : 6) * P.d[0];
   const A = analyze(P.kind, V, P);
   const name = cleanName(raw);
   const mats = Object.keys(mtl);

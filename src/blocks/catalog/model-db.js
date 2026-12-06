@@ -32448,13 +32448,16 @@ export const LIBMODELS = [
     meta: {
       fit: 'guide',
       d: [16],
-      c: [0, 0, 22.5],
+      c: [0, 0, 15],
       bend: {
-        corner: [0, 0, 22.5],
+        corner: [0, 0, 15],
         legA: [1, 0, 0],
         legB: [0, 0, 1],
         aVert: false,
-        tipA: [95, 0, 22.5],
+        R: 95,
+        lenA: 0,
+        lenB: 11,
+        tipA: [95, 0, 15],
         tipB: [0, 0, 121]
       },
       src: '718005 Направляющий уголок для трубы 14-16'
@@ -32464,7 +32467,7 @@ export const LIBMODELS = [
         id: 'a',
         s: '',
         d: 16,
-        p: [95, 0, 22.5],
+        p: [95, 0, 15],
         dir: [1, 0, 0],
         align: false,
         mirrorX: false,
@@ -35252,8 +35255,11 @@ export const LIBMODELS = [
         legA: [0, -1, 0],
         legB: [1, 0, 0],
         aVert: true,
-        R: 96,
-        w: 12.2
+        R: 85,
+        lenA: 25,
+        lenB: 25,
+        w: 12.2,
+        bore: 8.7
       },
       src: '77910010 Фиксатор поворота трубы_ 16мм'
     },
@@ -35281,8 +35287,11 @@ export const LIBMODELS = [
         legA: [0, -1, 0],
         legB: [1, 0, 0],
         aVert: true,
-        R: 120,
-        w: 15.07
+        R: 105,
+        lenA: 30.88,
+        lenB: 30.88,
+        w: 15.07,
+        bore: 10.75
       },
       src: '77910011 Фиксатор поворота трубы_ 20мм'
     },

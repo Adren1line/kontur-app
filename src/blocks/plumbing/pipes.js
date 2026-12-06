@@ -25,6 +25,7 @@ import { GOFS_COL, GOF_MAT, gofDepth, gofPitch, gofRmin, gofSpec } from './gofra
 import { BEND_K, bendKey, bendPlan, bendRmin } from './pipe-bend.js';
 import { drawModuleClips, pipeModuleClips } from './pipe-bundles.js';
 import {
+  fitBendAt,
   fitEligible,
   fitEndJob,
   fitGof,
@@ -285,7 +286,7 @@ function pipeBendLen(e) {
 }
 /** What the arcs of the «auto» turns of the pipe save against the sharp corners, mm. */
 export function pipeBendSave(e) {
-  return e.turns === 'auto' ? pipeModules(e).verts.reduce((s, v) => s + (v.save || 0), 0) : 0;
+  return pipeModules(e).verts.reduce((s, v) => s + (v.save || 0), 0);
 }
 export function pipeModules(e) {
   const lib = plib(e),
@@ -312,6 +313,21 @@ export function pipeModules(e) {
     if (lib.t === 'flex') {
       const pv = bendPlan(e) && bendPlan(e).get(i); // «auto» turns: the radius (or the elbow) comes from the bend plan
       const tj = fitTurnJob(e, i, Q[i]); // a TECE elbow stands here: the pipe turns sharply, the elbow is drawn by the model
+      const fb = tj ? null : fitBendAt(e, i); // a clip of the bend (fixator, guide) stands here: the pipe goes through its channel, the arc has the radius of the model
+      if (fb) {
+        const th = Math.tan((t * D2R) / 2);
+        occ[i] = occI[i] = fb.R * th;
+        verts.push({
+          ...base,
+          flex: true,
+          arc: true,
+          R: fb.R,
+          occ: fb.R * th,
+          clip: fb.m.id,
+          save: fb.R * (2 * th - t * D2R)
+        });
+        continue;
+      }
       if (pv) {
         // an elbow that cannot stand (no room, no record): the pipe bends with the minimal radius, as far as the legs allow
         const R = pv.elbow ? Math.min(pv.rmin, Math.min(V3l(s1), V3l(s2)) / pv.th) : pv.R;
@@ -835,7 +851,7 @@ function drawPipePlan(e, color, o, ghost, col0) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
     ctx.fillText(
-      `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${((plen(e.pts) - (e.turns === 'auto' ? pipeBendSave(e) : 0)) / 1000).toFixed(1)} м`,
+      `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${((plen(e.pts) - pipeBendSave(e)) / 1000).toFixed(1)} м`,
       0,
       -Math.max(3, (e.d * view.k) / 2 + 2)
     );
