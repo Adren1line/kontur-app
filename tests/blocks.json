@@ -2067,5 +2067,14 @@
     "furniture",
     "view3d",
     "shell"
+  ],
+  "1137-furniture-tipon-parts-anim.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1138-furniture-tipon-anim-browser.test.js": [
+    "furniture",
+    "catalog",
+    "view3d"
   ]
 }

@@ -43,7 +43,8 @@ import {
   hwServoWatts,
   hwTipBmPick,
   hwTipOnAdapterRow,
-  hwTipOnOn
+  hwTipOnOn,
+  hwTipOnPose
 } from './hw-models.js';
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
 import { oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
@@ -268,18 +269,39 @@ function cabHingeX(c, R, f) {
  * The door damper (cfg.dmp) and the TIP-ON pusher (handle «push») of a door of a corpus, from the Blum models: the damper on the hinge panel, the
  * pusher on the opposite panel, the catch plate on the back of the door (everything is in the one mesh of the corpus).
  */
-function cabDoorExtras(c, mb, R, f, hp) {
+function cabDoorExtras(c, mb, R, f, hp, gid) {
   const xi = cabHingeX(c, R, f),
     L = f.z1 - f.z0;
   const zs = hwHingeZs(L, hingesFor(L, f.x1 - f.x0), hwHingeBlocks(R.parts, null, f.hinge, xi, c.d, f.z0));
   if (c.dmp)
     hwPutDamper(mb, c.dmp, hp, f.hinge, xi, c.d, f.z0, zs, hwHingeBlocks(R.parts, null, f.hinge, xi, c.d, f.z0));
-  if (hwTipOnOn(c)) {
-    const ts = f.hinge === 'L' ? 'R' : 'L',
-      txi = cabHingeX(c, R, { ...f, hinge: ts });
-    for (const zz of hwHingeZs(L, L > 1800 ? 2 : 1, hwHingeBlocks(R.parts, null, ts, txi, c.d, f.z0)))
-      hwPutTipOn(mb, mb, ts, txi, c.d, f.z0 + zz);
+  const tip = hwTipOnOn(c) ? cabTipOn(c, R, f, 0) : null;
+  if (tip) {
+    // the housing and the adapter stay on the carcass, the catch plate rides with the door (its group), the plunger is pressed in (built apart in the animation)
+    for (const zz of tip.zs) {
+      hwPutTipOn(mb, mb, tip.ts, tip.txi, c.d, f.z0 + zz, 0, 'housing');
+      if (gid) mb.grp(gid);
+      hwPutTipOn(mb, mb, tip.ts, tip.txi, c.d, f.z0 + zz, 0, 'plate');
+      if (gid) mb.grp('');
+      if (!gid) hwPutTipOn(mb, mb, tip.ts, tip.txi, c.d, f.z0 + zz, 0, 'plunger');
+    }
   }
+}
+/**
+ * The TIP-ON pusher of a door of a corpus: the panel it stands on (opposite to the hinges), x of its inner face, the heights, and the pose by the
+ * progress of the opening (hwTipOnPose; null without a model) for the full angle `ang`.
+ */
+function cabTipOn(c, R, f, ang) {
+  const L = f.z1 - f.z0,
+    ts = f.hinge === 'L' ? 'R' : 'L',
+    txi = cabHingeX(c, R, { ...f, hinge: ts }),
+    xh = cabHingeX(c, R, f);
+  return {
+    ts,
+    txi,
+    zs: hwHingeZs(L, L > 1800 ? 2 : 1, hwHingeBlocks(R.parts, null, ts, txi, c.d, f.z0)),
+    pose: ang ? hwTipOnPose(Math.abs(txi - xh), ang, L) : null
+  };
 }
 /**
  * TIP-ON BLUMOTION (a set on both panels of the section) or SERVO-DRIVE (the drive on the back wall, the profile and the power supply once per
@@ -401,29 +423,43 @@ function cabBuild(c, mb, R, A) {
           )
         : null;
       const ang = ((+c.hingeAng || 110) > 100 ? 95 : 90) * (Math.PI / 180);
+      // TIP-ON (cfg.tip, handle «push»): the plunger pushes the door out first (hwTipOnPose), then the door turns on; the plunger is built apart (group of the links)
+      const tip = hwTipOnOn(c) ? cabTipOn(c, R, f, ang) : null;
+      const pose = u => (tip && tip.pose ? tip.pose(u) : { a: ang * u, e: 0 });
       if (hp && A) {
         // the cup rides with the door, the plate and the arm stay on the panel, the links are rebuilt by the angle
         const mbP = MB(A.xf);
         hwPutHinges(mb, mbP, hp, f.hinge, xi, c.d, f.z0, zs, 0, 'rest');
         A.extra.push(...mbP.meshes());
-        if (hwDoorMotion(hp, f.hinge, xi, c.d, ang)) {
-          mv.local = u => hwDoorMotion(hp, f.hinge, xi, c.d, ang * u);
+      } else if (hp) hwPutHinges(mb, mb, hp, f.hinge, xi, c.d, f.z0, zs);
+      if (mv) {
+        const mot = hp && A && hwDoorMotion(hp, f.hinge, xi, c.d, ang);
+        const sg = f.hinge === 'L' ? 1 : -1;
+        if (mot) mv.local = u => hwDoorMotion(hp, f.hinge, xi, c.d, pose(u).a);
+        else mv.local = u => oaRotZ(f.hinge === 'L' ? f.x0 : f.x1, c.d + 18, pose(u).a * sg);
+        if (mot || (tip && tip.pose)) {
           const build = u => {
-            const lb = MB(A.xf);
+            const lb = MB(A.xf),
+              q = pose(u);
             lb.grp(gid + 'L');
-            hwPutHinges(lb, lb, hp, f.hinge, xi, c.d, f.z0, zs, ang * u, 'links');
+            if (mot) hwPutHinges(lb, lb, hp, f.hinge, xi, c.d, f.z0, zs, q.a, 'links');
+            if (tip && tip.pose)
+              for (const zz of tip.zs) hwPutTipOn(lb, lb, tip.ts, tip.txi, c.d, f.z0 + zz, q.e, 'plunger');
             return lb.meshes();
           };
-          mv.links = { grp: gid + 'L', step: u => oaStep(ang, u), build };
+          mv.links = {
+            grp: gid + 'L',
+            step: u => {
+              const q = pose(u);
+              return oaStep(ang, q.a / ang) * 1000 + Math.round(q.e * 12);
+            },
+            build
+          };
           A.extra.push(...build(0));
         }
-      } else if (hp) hwPutHinges(mb, mb, hp, f.hinge, xi, c.d, f.z0, zs);
-      if (mv && !mv.local) {
-        const sg = f.hinge === 'L' ? 1 : -1;
-        mv.local = u => oaRotZ(f.hinge === 'L' ? f.x0 : f.x1, c.d + 18, ang * sg * u);
       }
       if (gid) mb.grp('');
-      cabDoorExtras(c, mb, R, f, hp);
+      cabDoorExtras(c, mb, R, f, hp, gid);
       if (gid) mb.grp(gid);
     }
     if (f.kind === 'drawer') {

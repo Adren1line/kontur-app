@@ -1,1 +1,0 @@
-setTimeout(()=>{try{for(const id of [65,66,67]){const e=byId(id);console.log(id,JSON.stringify(e.pts.map(p=>[Math.round(p.x),Math.round(p.y),p.z])),e.z,e.slope,pipeZ(e).map(Math.round),pipeEnds(e).map(en=>{const q=portAt(en.p,30,'k');return q?q.fix.kind+':'+q.n+'@'+Math.round(q.z):'-'}).join(' / '))}console.log('ALL OK')}catch(err){console.log('ERR',err.stack)}},80);

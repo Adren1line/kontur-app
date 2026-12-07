@@ -618,25 +618,78 @@ function hwTipOnRecs() {
   return u && a ? { u, a } : null;
 }
 /**
- * Puts a TIP-ON pusher of a door on the side panel opposite to the hinges: the inline adapter 956A1201 on the panel, the pusher 956A1004 in its
- * tube, the catch plate on the back of the door (mbD rides with the door). The plunger touches the plate. side — the panel ('L' / 'R'), xi — x of
- * its inner face, yD — y of the inner face of the door, z — height of the axis. Returns false while a model is not loaded.
+ * Puts a TIP-ON pusher of a door on the side panel opposite to the hinges: the inline adapter 956A1201 and the housing of 956A1004 on the panel (mbP), the
+ * plunger (part `plunger`: the sleeve with the tip) in the housing, the catch plate (part `plate`) on the back of the door (mbD rides with the door).
+ * Closed: the plunger is pressed in (meta.tipIn) and its tip touches the plate; e = 1 — pushed out by the stroke (meta.stroke, tip at meta.tipY: the door is
+ * pushed away). The housing and the adapter stand: the closed door has them behind its inner face, the plate faces the tip.
+ * side — the panel ('L' / 'R'), xi — x of its inner face, yD — y of the inner face of the closed door, z — height of the axis.
+ * @param {number} [e] extension of the plunger as a share of its travel 0…1 (0 — pressed in, the door is closed; 1 — the whole travel of the model, 38 mm; the push-out path is 17 mm for a door up to 1300 mm: hwTipOnPose)
+ * @param {string} [parts] 'all' (default), 'rest' (all but the plunger: the open animation builds the plunger apart), 'plunger', 'housing' (body and adapter) or 'plate' (only the one)
+ * @returns {boolean} false while a model is not loaded
  */
-export function hwPutTipOn(mbP, mbD, side, xi, yD, z) {
+export function hwPutTipOn(mbP, mbD, side, xi, yD, z, e = 0, parts = 'all') {
   const r = hwTipOnRecs(),
     um = r && libModel(r.u.id),
     am = r && libModel(r.a.id);
   if (!um || !am) return false;
   const L = side === 'L',
     flip = !L,
-    tip = r.u.meta.tipY;
-  const at = (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - tip) - 0.6, z + fz];
-  hwModelPut(mbP, um, ['body'], at, flip);
-  hwModelPut(mbP, am, ['body'], at, flip);
-  const py = r.u.meta.plateY ? r.u.meta.plateY[1] - 34.8 : tip - 11;
-  if (um.parts.plate)
-    hwModelPut(mbD, um, ['plate'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - py), z + fz], flip);
+    mt = r.u.meta,
+    tipIn = mt.tipIn !== undefined ? mt.tipIn : mt.tipY + (mt.stroke || 0),
+    st = tipIn - mt.tipY,
+    y0 = yD - 0.5; // the plate is 0.5 mm thick: the tip pressed in touches its face
+  const at = (fx, fy, fz) => [L ? xi - fx : xi + fx, y0 - (fy - tipIn), z + fz];
+  if (parts === 'all' || parts === 'rest' || parts === 'housing') {
+    hwModelPut(mbP, um, ['body'], at, flip);
+    hwModelPut(mbP, am, ['body'], at, flip);
+  }
+  if (parts === 'all' || parts === 'rest' || parts === 'plate') {
+    const py = mt.plateY ? mt.plateY[0] - 34.8 : tipIn - 0.5 - 34.8;
+    if (um.parts.plate)
+      hwModelPut(mbD, um, ['plate'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - py), z + fz], flip);
+  }
+  if ((parts === 'all' || parts === 'plunger') && um.parts.plunger) {
+    const k = (1 - Math.max(0, Math.min(1, e))) * st;
+    hwModelPut(mbP, um, ['plunger'], (fx, fy, fz) => [L ? xi - fx : xi + fx, y0 - (fy - tipIn) - k, z + fz], flip);
+  }
   return true;
+}
+/**
+ * The geometry of the TIP-ON push of a door: the push-out path (mm) and the angle (rad) the door turns by while the plunger pushes it out,
+ * for a door whose pusher is `lever` mm from the hinge axis (the edge moves by the path: sin a = path / lever). The path is by the catalogue
+ * (p. 192, hinges without a spring): 17 mm for an overlay door up to 1300 mm high, 38 mm higher; never above the travel of the model (meta.stroke).
+ * Without a model: zeros. `travel` — the travel of the plunger in the model (38 mm).
+ * @param {number} lever distance from the hinge axis to the pusher, mm
+ * @param {number} [dh] height of the door, mm (default: tall)
+ */
+function hwTipOnPush(lever, dh = 2000) {
+  const r = hwTipOnRecs(),
+    travel = r ? r.u.meta.stroke || 0 : 0,
+    st = Math.min(travel, dh > 1300 ? 38 : 17);
+  if (!st || !(lever > st)) return { stroke: 0, ang: 0, travel };
+  return { stroke: st, ang: Math.asin(Math.min(0.95, st / lever)), travel };
+}
+/** Share of the opening time the plunger needs to push the door out (the rest of the time the door turns on its hinges). */
+const HW_TIP_PUSH_U = 0.18;
+/**
+ * The pose of a door with a TIP-ON pusher by the eased progress u of the opening 0…1: first (up to HW_TIP_PUSH_U) the plunger comes out by the stroke
+ * and pushes the door out by the angle at which its edge at the pusher moves by the stroke, then the door turns on to the full angle `ang` on the hinges;
+ * the plunger stays out while the door is open and is pressed in by the door at the end of the closing (the same law backwards).
+ * @param {number} lever distance from the hinge axis to the pusher, mm
+ * @param {number} ang full opening angle of the door, rad
+ * @param {number} [dh] height of the door, mm (the push-out path: hwTipOnPush)
+ * @returns {null|function(number):{a:number,e:number}} u → door angle a (rad) and extension e (share of the travel of the model, 0…1: hwPutTipOn) of the plunger; null while the model is not loaded
+ */
+export function hwTipOnPose(lever, ang, dh = 2000) {
+  const P = hwTipOnPush(lever, dh),
+    full = P.stroke / P.travel;
+  if (!P.stroke) return null;
+  const a1 = Math.min(P.ang, ang);
+  return u => {
+    const k = Math.max(0, Math.min(1, u));
+    if (k <= HW_TIP_PUSH_U) return { a: a1 * (k / HW_TIP_PUSH_U), e: (k / HW_TIP_PUSH_U) * full };
+    return { a: a1 + (ang - a1) * ((k - HW_TIP_PUSH_U) / (1 - HW_TIP_PUSH_U)), e: full };
+  };
 }
 /** Record of the TIP-ON BLUMOTION set by the nominal length of the drawer (catalogue p. 504: T60L7140 270–320, T60L7540 350–600, T60L7570 450–750). */
 export function hwTipBmPick(nl) {

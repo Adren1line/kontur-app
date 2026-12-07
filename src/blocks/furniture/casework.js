@@ -56,7 +56,8 @@ import {
   hwServoWatts,
   hwTipBmPick,
   hwTipOnAdapterRow,
-  hwTipOnOn
+  hwTipOnOn,
+  hwTipOnPose
 } from './hw-models.js';
 import { kitNormal } from './kitchen.js';
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
@@ -1872,27 +1873,44 @@ export function cwMeshes(e, o = {}) {
     const hxi = f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1;
     const hzs = hp ? hwHingeZs(f.z1 - f.z0, cwHinges(f), cwHingeBlocks(f, G, U)) : null;
     const opened = open ? ang : 0;
+    // the TIP-ON pusher of the door (cfg.tip): on the panel opposite to the hinges, at the heights of the hinge rule
+    let tip = null;
+    if (f.kind === 'door' && hwTipOnOn(c) && (f.hinge === 'L' || f.hinge === 'R')) {
+      const ts = f.hinge === 'L' ? 'R' : 'L';
+      tip = {
+        ts,
+        txi: ts === 'L' ? f.sec.ix0 : f.sec.ix1,
+        tz: hwHingeZs(f.z1 - f.z0, f.z1 - f.z0 > 1800 ? 2 : 1, cwHingeBlocks(f, G, U, ts))
+      };
+    }
     if (A && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
       // animation: the product is built closed, the group of the front moves (open-anim.js); the links of a hinge are rebuilt by the angle
       const mv = { gid, kind: f.kind, base };
       if (f.kind === 'door') {
         const mot = hp ? hwDoorMotion(hp, f.hinge, hxi, y0, ang) : null;
-        if (mot) {
-          mv.local = u => hwDoorMotion(hp, f.hinge, hxi, y0, ang * u);
-          mv.ang = ang;
+        // TIP-ON: the plunger pushes the door out first (hwTipOnPose), the door turns on afterwards; the plunger is in the group of the links
+        const tp = tip ? hwTipOnPose(Math.abs(tip.txi - hxi), ang, f.z1 - f.z0) : null;
+        const pose = u => (tp ? tp(u) : { a: ang * u, e: 0 });
+        const sg = f.hinge === 'L' ? 1 : -1;
+        if (mot) mv.local = u => hwDoorMotion(hp, f.hinge, hxi, y0, pose(u).a);
+        else mv.local = u => oaRotZ(f.hinge === 'L' ? f.x0 : f.x1, y0 + f.ft.t, pose(u).a * sg);
+        if (mot) mv.ang = ang;
+        if (mot || tp) {
           mv.links = {
             grp: gid + 'L',
-            step: u => oaStep(ang, u),
+            step: u => {
+              const q = pose(u);
+              return oaStep(ang, q.a / ang) * 1000 + Math.round(q.e * 12);
+            },
             build: u => {
-              const lb = MB(base);
+              const lb = MB(base),
+                q = pose(u);
               lb.grp(gid + 'L');
-              hwPutHinges(lb, lb, hp, f.hinge, hxi, y0, f.z0, hzs, ang * u, 'links');
+              if (mot) hwPutHinges(lb, lb, hp, f.hinge, hxi, y0, f.z0, hzs, q.a, 'links');
+              if (tp) for (const zz of tip.tz) hwPutTipOn(lb, lb, tip.ts, tip.txi, y0, f.z0 + zz, q.e, 'plunger');
               return lb.meshes();
             }
           };
-        } else {
-          const sg = f.hinge === 'L' ? 1 : -1;
-          mv.local = u => oaRotZ(f.hinge === 'L' ? f.x0 : f.x1, y0 + f.ft.t, ang * sg * u);
         }
       } else if (f.kind === 'drawer') {
         const tr = oaTravel(f.NL || 450);
@@ -1941,17 +1959,16 @@ export function cwMeshes(e, o = {}) {
       mb.hw(false);
     }
     if (hp) hwPutHinges(mb, mbOf(R), hp, f.hinge, hxi, y0, f.z0, hzs, opened, A ? 'rest' : 'all');
-    if (hp && A) {
+    if (A) {
       const mv = A.moves.find(q => q.gid === gid);
       if (mv && mv.links) out.push(...mv.links.build(0));
     }
     if (hp && c.dmp) hwPutDamper(mbOf(R), c.dmp, hp, f.hinge, hxi, y0, f.z0, hzs, cwHingeBlocks(f, G, U));
-    if (f.kind === 'door' && hwTipOnOn(c) && (f.hinge === 'L' || f.hinge === 'R')) {
-      // TIP-ON pusher on the panel opposite to the hinges (tools/gen-blum.js, 956A1004 + adapter 956A1201), the catch plate rides with the door
-      const ts = f.hinge === 'L' ? 'R' : 'L',
-        txi = ts === 'L' ? f.sec.ix0 : f.sec.ix1;
-      const tz = hwHingeZs(f.z1 - f.z0, f.z1 - f.z0 > 1800 ? 2 : 1, cwHingeBlocks(f, G, U, ts));
-      for (const zz of tz) hwPutTipOn(mbOf(R), mb, ts, txi, y0, f.z0 + zz);
+    if (tip) {
+      // TIP-ON (tools/gen-blum.js, 956A1004 + adapter 956A1201): the housing and the adapter on the panel, the catch plate rides with the door, the
+      // plunger is pressed in when closed; in the animation it is built apart (the group of the links), in the static picture it is out when the door is open
+      for (const zz of tip.tz)
+        hwPutTipOn(mbOf(R), mb, tip.ts, tip.txi, y0, f.z0 + zz, open ? 1 : 0, A ? 'rest' : 'all');
     }
     if (f.kind === 'drawer' && hwDrawerExtra(c) === 'tipbm') {
       // TIP-ON BLUMOTION set of the drawer on both panels of the section: the rear end at the back wall, the bottom at the drawer box bottom

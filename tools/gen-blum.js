@@ -764,8 +764,14 @@ function buildBm(F, J, o, bb, size, base) {
     meta.strokeSrc = 'каталог, стр. 192: путь выталкивания 17 мм (накладные двери до 1300 мм, петли без пружины) или 38 мм (от 1300 мм и петли с пружиной); модель — выдвинутый толкатель';
     J.origin = [7.25, 34.8, 0];
     meta.tipY = base === '956A1004' ? -73.4 : r1(bb.lo[1] - 34.8); // the tip of the plunger (the plate of 956A1004 is not counted)
+    // the plunger (sleeve with the tip) is a part of its own: the file has it pushed out by the stroke, the program pulls it into the housing when the door is closed
+    // (tipIn — the tip pressed in) and pushes it out when the door opens; the housing and the adapter stand still
+    meta.tipIn = r1(meta.tipY + meta.stroke);
+    meta.plungerNote = 'толкатель (шток с наконечником) — часть plunger: в файле выдвинут на ход (38 мм = длина штока от торца корпуса); закрыто — утоплен (tipIn), открыто — выдвинут (tipY)';
+    const plunger = { id: 'plunger', tag: 'Blum ' + base + ' толкатель (шток)', select: { box: [-4, 4, -40, -0.55, -4, 4] } };
+    J.parts = [plunger];
     if (base === '956A1004') {
-      J.parts = [
+      J.parts = [plunger,
         // `select.box` is [x0, x1, y0, y1, z0, z1] in the axes of the FILE (before origin): the plates are at Y −50 … −49.5 and −65 … −64
         { id: 'plate', tag: 'Blum 956A1004 пластина на саморезы', select: { box: [-9, 9, -50.5, -49, -9.5, 9.5] } },
         { id: 'plateAdh', tag: 'Blum 956A1004 пластина самоклеящаяся', drop: true, select: { box: [-9, 9, -65.5, -63.5, -9.5, 9.5] } }
