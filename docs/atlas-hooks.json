@@ -131,7 +131,7 @@
       "title": "Ширина аппарата щита",
       "when": "Ширина аппарата щита",
       "where": "electrical/panel.js",
-      "how": "`MODL[k].w` (модулей по 17,5; бывает 2,5) и `MODL[k].wv` (допустимые при выборе), свойство аппарата `m.wd`, читать только через `modW(m)` (`electrical/panel.js`); таблица источников — «База знаний Контур/10 Производители/Ширины аппаратов щита.md»; тест 1058",
+      "how": "`MODL[k].w` (модулей по 17,5; бывает 2,5) и `MODL[k].wv` (допустимые при выборе), свойство аппарата `m.wd`, читать только через `modW(m)` (`electrical/panel.js`); таблица источников — «База знаний Контур/10 Производители/Ширины аппаратов щита.md»; тест 1058; шины N / PE — исключение: ширину места даёт выбранная модель (`busPick` → `busModules`, `electrical/din-modules.js`), `wv` не используется. Тесты 1161, 1163",
       "tests": [],
       "rules": [],
       "nav": true,
@@ -4271,6 +4271,21 @@
       "rules": [],
       "nav": true,
       "from": "vp1, 2026-12-08"
+    },
+    {
+      "id": "nav-electrical-ek3",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Шины N / PE, гребёнка и кросс-модуль щита из моделей",
+      "when": "Шины N и PE на DIN-рейке, число винтов, шаг винтов, гребёнка над автоматами, кросс-модуль щита, модель вместо нарисованного в щите",
+      "where": "src/blocks/electrical/din-modules.js (`busModels`, `busNeed`, `busPick`, `busModules`, `busScrews`, `busModel3D`, `comb3D`, `modelSpecTail`), panel.js (`modW`), panel-wiring.js (`panelTerms`, `termEnds3D`, `wires3D`), models/src/electrical/din/<id>/model.json",
+      "how": "Модель шины — запись `electrical/din` с `meta.kinds` ['nbus','pebus'] (PEN — только 'pebus') и `meta.bus: {n (винтов), pitch, w, face, bd, bh}`; винты — порты `s: \"screw\"` (`p` — центр винта на грани, на которой лежит кольцо наконечника, `dir` — наружу). Выбор: `busPick(kind, mods)` берёт наименьшую по `meta.bus.n` с числом винтов не меньше `busNeed` (PE: ввод + линии групп; N: N каждого УЗО, при отсутствии — один, + одно-полюсные автоматы групп); при равенстве n — по id; ширина места — `busModules` (ceil((w + 0,2) / 17,5)), модель не растягивается. Терминалы шины в `panelTerms` — порты модели (`fy`, `dx` — грань и шаг до соседнего винта; шаг ШНИ и PEN около 6 мм, TDM 8,6 мм), без модели — прежний шаг BUS_PITCH. Гребёнка (`meta.kinds: ['comb']`, части `head` / `mid` / `tail` / `tooth`, нарезка `band` в `tools/models.js`): голова + (n−2) периодов + хвост, зуб в каждом полюсе (шаг модели 18 мм сжат до 17,5), зубья над окнами `t` автомата ряда (`dinTerminals`). Кросс-модуль — обычная модель `meta.kinds: ['cross']`, `meta.mod` = `MODL.cross.w`. Спецификация: хвост названия `modelSpecTail` (артикул изготовителя, если он известен). DIN-реек моделей нет: рейка рисуется программой (`panel.js`, «DIN-рейки»). Тесты 1161, 1162, 1163",
+      "tests": [],
+      "rules": [],
+      "nav": true,
+      "from": "docs/MODELS.md, пачка ek3"
     }
   ]
 }

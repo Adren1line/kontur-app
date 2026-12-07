@@ -13,7 +13,7 @@ import { DEVK, brkA, cableMm, groupOf, panelDesignations } from '../routing/inde
 import { esc, escNum } from '../uikit/index.js';
 import { glCreate, meshGroup } from '../view3d/index.js';
 import { elecSchemeSvg } from '../views/index.js';
-import { comb3D, dinModelsKey, duct3D, modPoles, module3D, moduleSvg } from './din-modules.js';
+import { busModules, busPick, comb3D, dinModelsKey, duct3D, modPoles, module3D, moduleSvg } from './din-modules.js';
 import { PWNAME, termsSvg, wires3D, wiresSvg } from './panel-wiring.js';
 import { panelPsuModules } from './power-supplies.js';
 
@@ -57,6 +57,11 @@ const BOXES = [12, 18, 24, 36, 48, 54, 72];
  */
 export function modW(m) {
   const M = MODL[m.k] || { w: 1 };
+  if (m.k === 'nbus' || m.k === 'pebus') {
+    // a bus bar: the width of the model that has enough screws for the lines of the panel (din-modules.js busPick)
+    const rec = busPick(m.k, S.x.panel.mods);
+    if (rec) return busModules(rec);
+  }
   return M.wv && M.wv.includes(+m.wd) ? +m.wd : M.w;
 }
 function buildPanel() {
@@ -736,7 +741,10 @@ function panelChecks() {
     );
   else {
     const lines = S.elec.groups.filter(g => String(g.brk) !== '—').length;
-    const cap = P_.mods.filter(m => m.k === 'pebus').reduce((a, m) => a + (MODL[m.k].w * 17.5) / 7, 0);
+    const pick = busPick('pebus', P_.mods);
+    const cap = pick
+      ? P_.mods.filter(m => m.k === 'pebus').length * pick.meta.bus.n
+      : P_.mods.filter(m => m.k === 'pebus').reduce((a, m) => a + (MODL[m.k].w * 17.5) / 7, 0);
     if (lines > cap)
       put(
         'warn',
@@ -947,21 +955,31 @@ export function panelMeshes(e) {
     const zr = z0 + H - R.y;
     let run = null;
     const flush = () => {
-      if (run && run.n > 1) comb3D(mb, run.a, run.b, zr, yM);
+      if (run && run.n > 1) comb3D(mb, run.a, run.b, zr, yM, run.k);
       run = null;
     };
     for (const it of R.items) {
       const m = it.m,
         x0 = L.x0 - W / 2 + it.x * MOD_W,
         w = it.w * MOD_W;
-      module3D(mb, m.k, x0, w, zr, yM, MODCOL(m.k), (MODL[m.k] || {}).n);
+      module3D(
+        mb,
+        m.k,
+        x0,
+        w,
+        zr,
+        yM,
+        MODCOL(m.k),
+        (MODL[m.k] || {}).n,
+        /bus$/.test(m.k) ? busPick(m.k, P_.mods) : null
+      );
       if (BRK_RUN(m.k) && m.k !== 'main2') {
         if (run && Math.abs(run.b - x0) < 0.5) {
           run.b = x0 + w;
           run.n++;
         } else {
           flush();
-          run = { a: x0, b: x0 + w, n: 1 };
+          run = { a: x0, b: x0 + w, n: 1, k: m.k };
         }
       } else flush();
     }

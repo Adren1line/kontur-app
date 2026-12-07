@@ -130,13 +130,16 @@ function ringOverlap(a, b, p = BUS_PITCH) {
 }
 /**
  * The kinds of the screw lugs along one bar: list — the table rows (null — no lug) of the screws 0, 1, 2… in order; returns 'ring' or
- * 'fork' for each (null where no lug). A lug is a fork when it overlaps a neighbouring lug (the screw next to it) by FORK_OVERLAP or
+
+ * 'fork' for each (null where no lug); gaps[i] — the distance of the screw i to the next one, mm (the model of the bar; else BUS_PITCH). A lug is a fork when it overlaps a neighbouring lug (the screw next to it) by FORK_OVERLAP or
  * more; the pair is a fork pair: both lugs of the pair take the fork (so the one that lies under the other overlaps just as much).
  */
-export function busLugKinds(list) {
+export function busLugKinds(list, gaps) {
   return list.map((r, i) => {
     if (!r) return null;
-    for (const j of [i - 1, i + 1]) if (list[j] && ringOverlap(r, list[j]) >= FORK_OVERLAP - 1e-9) return 'fork';
+    for (const j of [i - 1, i + 1])
+      if (list[j] && ringOverlap(r, list[j], (gaps && gaps[Math.min(i, j)]) || BUS_PITCH) >= FORK_OVERLAP - 1e-9)
+        return 'fork';
     return 'ring';
   });
 }

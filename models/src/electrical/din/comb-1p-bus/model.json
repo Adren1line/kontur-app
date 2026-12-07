@@ -1,0 +1,137 @@
+{
+  "id": "comb-1p-bus",
+  "section": "electrical",
+  "type": "din",
+  "brand": "уточнить",
+  "series": "Шина подключения автоматов 1P",
+  "art": "уточнить",
+  "name": "Шина-гребёнка подключения автоматов 1P (по модели, шаг зубцов 18 мм)",
+  "source": "owner OBJ (ImageToStl) of the archive ek3, folder «1 POLE BUS», mm, Z up: a comb of 12 poles, 216 × 14.2 × 13.8 mm, the pitch of the teeth 18 mm (teeth at X = 9 + 18 k, hang down to Z = 0, the insulated bar above at Z 9.5…13.8). The programme cuts the file into the head (X 0…18), one period (X 90…108) and the tail (X 198…216) and builds a comb of any number of poles: head + periods + tail (the owner: the bar may be cut or extended). Item frame: x along the row (left end = 0), y = 0 the middle of the teeth across, z = 0 the underside of the bar (the teeth go down to z = -9.5).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    7.15,
+    9.5
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Шина-гребёнка"
+    },
+    "mat2": {
+      "tag": "Шина-гребёнка"
+    },
+    "mat1": {
+      "tag": "Шина-гребёнка"
+    }
+  },
+  "parts": [
+    {
+      "id": "tooth",
+      "select": {
+        "mat": [
+          "mat2"
+        ],
+        "box": [
+          203,
+          211,
+          -1000,
+          1000,
+          -1000,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "dropC",
+      "drop": true,
+      "select": {
+        "mat": [
+          "mat2"
+        ]
+      }
+    },
+    {
+      "id": "dropM",
+      "drop": true,
+      "select": {
+        "mat": [
+          "mat1"
+        ]
+      }
+    },
+    {
+      "id": "dropL",
+      "drop": true,
+      "select": {
+        "mat": [
+          "mat0"
+        ],
+        "comp": 1
+      }
+    },
+    {
+      "id": "head",
+      "select": {
+        "mat": [
+          "mat0"
+        ]
+      },
+      "band": {
+        "axis": "x",
+        "lo": 0,
+        "hi": 18
+      }
+    },
+    {
+      "id": "mid",
+      "select": {
+        "mat": [
+          "mat0"
+        ]
+      },
+      "band": {
+        "axis": "x",
+        "lo": 90,
+        "hi": 108
+      }
+    },
+    {
+      "id": "tail",
+      "select": {
+        "mat": [
+          "mat0"
+        ]
+      },
+      "band": {
+        "axis": "x",
+        "lo": 198,
+        "hi": 216
+      }
+    }
+  ],
+  "meta": {
+    "kinds": [
+      "comb"
+    ],
+    "comb": {
+      "pitch": 18,
+      "tooth": 207,
+      "headW": 18,
+      "tailW": 18,
+      "toothW": 5.5,
+      "toothL": 12.6,
+      "barZ": [
+        0,
+        4.3
+      ],
+      "poles": 12
+    },
+    "from": "1+POLE+BUS"
+  },
+  "ports": []
+}

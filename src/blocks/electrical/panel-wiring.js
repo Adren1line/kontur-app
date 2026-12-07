@@ -16,7 +16,7 @@ import { S } from '../../core/document.js';
 import { roundPath } from '../../core/mesh.js';
 import { brkA, cableMm, groupOf } from '../routing/index.js';
 import { esc } from '../uikit/index.js';
-import { dinTerminals, modPoles } from './din-modules.js';
+import { busPick, busScrews, dinTerminals, modPoles } from './din-modules.js';
 import { modW, panelLayout } from './panel.js';
 import { BUS_LAYER, BUS_PITCH, busLugKinds, busLugLayer, ferrule3D, lugKindOf, lugOf, ringLug3D } from './wire-lugs.js';
 
@@ -40,9 +40,27 @@ function panelTerms(L = panelLayout()) {
         X = L.x0 + it.x * PW_MODW,
         w = it.w * PW_MODW;
       if (m.k === 'nbus' || m.k === 'pebus') {
-        let k = 0;
-        for (let x = X + 5; x < X + w - 2; x += BUS_PITCH)
-          T.set(`${m.id}|${k++}|bus`, { x, y: R.y, g: k % 2 ? -1 : 1, row: ri, bus: m.k, m });
+        // the screws of the bar: of the library model chosen for the panel (the ports `screw`), else the old pitch
+        const rec = busPick(m.k, S.x.panel.mods),
+          sc = rec ? busScrews(rec, X - L.W / 2, 0, 0) : [];
+        if (sc.length)
+          sc.forEach((q, k) =>
+            T.set(`${m.id}|${k}|bus`, {
+              x: q.x + L.W / 2,
+              y: R.y,
+              g: (k + 1) % 2 ? -1 : 1,
+              row: ri,
+              bus: m.k,
+              m,
+              fy: q.y,
+              dx: q.dx
+            })
+          );
+        else {
+          let k = 0;
+          for (let x = X + 5; x < X + w - 2; x += BUS_PITCH)
+            T.set(`${m.id}|${k++}|bus`, { x, y: R.y, g: k % 2 ? -1 : 1, row: ri, bus: m.k, m });
+        }
         continue;
       }
       if (m.k === 'blank') continue;
@@ -232,7 +250,7 @@ const GEN_DEPTH = 8;
 function termEnds3D(L = panelLayout()) {
   const out = new Map();
   for (const [k, t] of panelTerms(L)) {
-    if (t.bus) out.set(k, { x: t.x - L.W / 2, y: 27 - 8, z: L.H - t.y, out: 1, bus: true, k });
+    if (t.bus) out.set(k, { x: t.x - L.W / 2, y: 27 - 8, z: L.H - t.y, out: 1, bus: true, fy: t.fy, k });
     else if (t.w3)
       out.set(k, {
         x: t.w3.x,
@@ -265,11 +283,14 @@ function busLugPlan(L, T, W) {
   for (const [key, mm] of sec) {
     const [id, k] = key.split('|');
     if (!bars.has(id)) bars.set(id, []);
-    bars.get(id)[+k] = { key, row: lugOf('ring', mm).row };
+    bars.get(id)[+k] = { key, row: lugOf('ring', mm).row, dx: T.get(key).dx };
   }
   const plan = new Map();
   for (const list of bars.values()) {
-    const kinds = busLugKinds(Array.from(list, q => (q && q.row) || null));
+    const kinds = busLugKinds(
+      Array.from(list, q => (q && q.row) || null),
+      Array.from(list, q => (q && q.dx) || undefined)
+    );
     list.forEach((q, k) => q && plan.set(q.key, { kind: kinds[k] || 'ring', k, row: q.row }));
   }
   return plan;
@@ -315,7 +336,7 @@ export function wires3D(mb, L, z0, yM, yB) {
         last = k === P.length - 1;
       const t = first ? ta : last ? tb : null;
       let d = yD + dl;
-      if (t) d = t.bus ? yM + 27 : yM + 19;
+      if (t) d = t.bus ? yM + (t.fy === undefined ? 22 : t.fy) + 5 : yM + 19;
       else if ((first && !ta) || (last && !tb)) d = (yM + yB) / 2;
       return [p[0] - W / 2, d, z0 + H - p[1]];
     });
@@ -331,7 +352,7 @@ export function wires3D(mb, L, z0, yM, yB) {
         const n = used.get(key) || 0;
         used.set(key, n + 1);
         const lay = busLugLayer(+key.split('|')[1] || 0) + n * BUS_LAYER;
-        const c0 = [e.x, yM + 22 - 0.4 - lay, z0 + e.z];
+        const c0 = [e.x, yM + (e.fy === undefined ? 22 : e.fy) - 0.4 - lay, z0 + e.z];
         const up = -t.g > 0 ? 1 : -1;
         if (lug.row) lugs.push({ f: false, c0, up, row: lug.row, fork: lug.kind === 'fork' });
         q = [c0[0], c0[1], c0[2] + up * (lug.row ? lug.row.L - lug.row.B / 2 : 12)];

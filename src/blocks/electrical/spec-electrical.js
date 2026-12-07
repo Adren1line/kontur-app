@@ -9,6 +9,7 @@
 import { S } from '../../core/document.js';
 import { DEVK, sizeWH, wireLen } from '../routing/index.js';
 import { specSection } from '../spec/index.js';
+import { modelSpecTail } from './din-modules.js';
 import { panelLugs } from './panel-wiring.js';
 import { MODL, panelSize } from './panel.js';
 import { psuSpec } from './power-supplies.js';
@@ -108,7 +109,12 @@ specSection('panel', {
         r.q = 1;
       });
       for (const m of S.x.panel.mods)
-        put(S_, m.k + m.r, { name: `${(MODL[m.k] || {}).n} ${m.r || ''}`.trim(), u: 'шт' }, r => r.q++);
+        put(
+          S_,
+          m.k + m.r + modelSpecTail(m.k, S.x.panel.mods),
+          { name: `${(MODL[m.k] || {}).n} ${m.r || ''}`.trim() + modelSpecTail(m.k, S.x.panel.mods), u: 'шт' },
+          r => r.q++
+        );
       put(S_, 'bus', { name: 'Шины N и PE, гребёнка (комплект)', u: 'шт' }, r => {
         r.q = 1;
       });

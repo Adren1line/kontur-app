@@ -11,7 +11,7 @@
     const baker = require(path.join(ROOT, 'tools', 'models.js'));
     const meas = require(path.join(ROOT, 'tools', 'din-terminals.js'));
     const ab = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
-    const srcs = baker.findModels(path.join(ROOT, 'models', 'src')).filter(k => k.json.type === 'din' && !(k.json.meta || {}).conditional);
+    const srcs = baker.findModels(path.join(ROOT, 'models', 'src')).filter(k => k.json.type === 'din' && !(k.json.meta || {}).conditional && !(k.json.meta || {}).bus && !(k.json.meta.kinds || []).some(q => q === 'comb' || q === 'cross'));
     ok(srcs.length === 10, 'ten DIN models of Merlin Gerin: ' + srcs.length);
     const mk = (k, g) => ({ id: uid(), k, r: MODL[k].r, g: g || [], label: '' });
     // 1. the number of the points: poles × 2, the order of the poles, the data of a window

@@ -1,0 +1,42 @@
+{
+  "id": "knsh-4x7",
+  "section": "electrical",
+  "type": "din",
+  "brand": "уточнить",
+  "series": "КНШ (кросс-модуль)",
+  "art": "КНШ 4х7",
+  "name": "Кросс-модуль КНШ 4х7 (4 шины)",
+  "source": "owner OBJ (ImageToStl) of the archive ek3, folder «КНШ 4х7», mm, Z up: 65 × 50 × 89.3 mm, four orange bars with screws under a transparent blue cover, the front plate at Y = 0, the foot on the rail at Y = 50. Item frame: x across (left edge = 0), the rail seat at y = 0, the front at -y, z = 0 the middle of the height (assumption: the rail axis at the middle of the height 89.3).",
+  "units": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "origin": [
+    0,
+    50,
+    44.65
+  ],
+  "materials": {
+    "mat0": {
+      "tag": "Кросс-модуль КНШ 4х7"
+    },
+    "mat1": {
+      "tag": "Кросс-модуль КНШ 4х7"
+    },
+    "mat2": {
+      "tag": "Кросс-модуль КНШ 4х7"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "kinds": [
+      "cross"
+    ],
+    "mod": 4,
+    "w": 65,
+    "from": "КНШ+4х7"
+  },
+  "ports": []
+}

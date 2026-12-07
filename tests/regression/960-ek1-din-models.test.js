@@ -18,7 +18,9 @@
       libModelInject(id, kmbDecode(ab(baker.buildModel(x.dir, x.json).kmb)));
     };
     // records of the database
-    const recs = libModelsOf('electrical', 'din');
+    const all = libModelsOf('electrical', 'din');
+    // the buses, the comb and the cross module are the models of the batch ek3 (tests 1161–1163)
+    const recs = all.filter(r => !r.meta.bus && !r.meta.kinds.some(k => k === 'comb' || k === 'cross'));
     ok(recs.length === 11, 'eleven models of the devices: ' + recs.length);
     for (const r of recs) {
       if (r.meta.conditional) continue;
@@ -29,9 +31,9 @@
     }
     const WANT = { mcb1: 'merlin-gerin-mcb-1p', mcb2: 'merlin-gerin-mcb-2p-c32n', mcb1n: 'merlin-gerin-mcb-2p-c32n', main2: 'merlin-gerin-mcb-2p-c60n', mcb4: 'merlin-gerin-mcb-4p-c60n', rcbo: 'merlin-gerin-rcbo-dpn-vigi', imp: 'merlin-gerin-tl-relay', irel: 'merlin-gerin-ri-relay', ind: 'merlin-gerin-indicator' };
     for (const [k, id] of Object.entries(WANT)) ok((dinModelOf(k) || {}).id === id, `kind ${k} → ${id}`);
-    ok(dinModelKinds().sort().join() === [...Object.keys(WANT), 'wifi', 'uzo', 'uzoA', 'uzoF', 'meter6'].sort().join(), 'the kinds of the models: ' + dinModelKinds().join());
+    ok([...new Set(dinModelKinds())].sort().join() === [...Object.keys(WANT), 'wifi', 'uzo', 'uzoA', 'uzoF', 'meter6', 'nbus', 'pebus', 'comb', 'cross'].sort().join(), 'the kinds of the models: ' + dinModelKinds().join());
     // kinds without a model of the same family stay drawn by the program
-    for (const k of ['mcb3', 'uzo4', 'cont', 'cont4', 'dinsock', 'meter', 'meter3', 'surge', 'timer', 'blank', 'term', 'nbus', 'pebus'])
+    for (const k of ['mcb3', 'uzo4', 'cont', 'cont4', 'dinsock', 'meter', 'meter3', 'surge', 'timer', 'blank', 'term'])
       ok(!dinModelOf(k), 'no model for ' + k);
     // width in modules: the place of the kind in the panel = the modules of the model; the model is 17.5–18 mm per module
     for (const r of recs.filter(r => !r.meta.fixed)) {
@@ -46,7 +48,7 @@
     // one device: the stub, then the model
     const draw = (k, x0 = 100, zr = 500, yM = -80) => {
       const mb = MB();
-      module3D(mb, k, x0, MODL[k].w * 17.5, zr, yM, '#d0443a', MODL[k].n);
+      module3D(mb, k, x0, MODL[k].w * 17.5, zr, yM, '#d0443a', MODL[k].n, /bus$/.test(k) ? busPick(k, S.x.panel.mods) : null);
       const lo = [1e9, 1e9, 1e9],
         hi = [-1e9, -1e9, -1e9];
       let tris = 0;
@@ -99,7 +101,7 @@
     const gabs = {};
     load('merlin-gerin-mcb-1p');
     ok(dinModelsKey() !== key0 && /^1+$/.test(dinModelsKey()) === false, 'the 3D key of the panel shows which models are loaded: ' + key0 + ' → ' + dinModelsKey());
-    for (const r of recs) load(r.id);
+    for (const r of all) load(r.id);
     ok(/^1+$/.test(dinModelsKey()), 'all loaded: ' + dinModelsKey());
     for (const k of KEYS) {
       const r = (gabs[k] = draw(k));
@@ -129,7 +131,7 @@
         return [r.lo[0], r.hi[0], it.m.k];
       });
       for (let i = 1; i < spans.length; i++) ok(spans[i][0] >= spans[i - 1][1] - 1e-6, `no overlap: ${spans[i - 1][2]} / ${spans[i][2]}: ${spans[i - 1][1]} vs ${spans[i][0]}`);
-      for (let i = 1; i < spans.length; i++) ok(spans[i][0] - spans[i - 1][1] < 1, 'neighbours stand close: ' + (spans[i][0] - spans[i - 1][1]));
+      for (let i = 1; i < spans.length; i++) ok(spans[i][0] - spans[i - 1][1] < (/bus$/.test(spans[i - 1][2]) ? 17.5 : 1), 'neighbours stand close (a bus bar keeps the size of its model, less than a module of free place): ' + (spans[i][0] - spans[i - 1][1]));
     }
     // the specification, the checks, the layout of the panel did not change after loading
     ok(snap() === before, 'the specification, the checks and the layout do not depend on the models');

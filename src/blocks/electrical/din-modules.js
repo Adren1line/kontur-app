@@ -111,33 +111,87 @@ export function dinTerminals(k, x0, w, zr, yM) {
   return out;
 }
 
-/** A module in 3D: the body, the screws, the front by kind. hc — the colour of the lever / the accent. */
-export function module3D(mb, k, x0, w, zr, yM, hc, name) {
+/** Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws. */
+function busModels(k) {
+  return libModelsOf('electrical', 'din')
+    .filter(r => (r.meta || {}).bus && (r.meta.kinds || []).includes(k))
+    .sort((a, b) => a.meta.bus.n - b.meta.bus.n || a.id.localeCompare(b.id));
+}
+const BUS_BRK = /^(mcb1|mcb1n|mcb2|mcb3|mcb4|rcbo)$/;
+/**
+ * The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per
+ * group breaker; N — the N of every RCD (one when there is no RCD) and a line per single-pole group breaker.
+ */
+function busNeed(mods, k) {
+  const grp = mods.filter(m => BUS_BRK.test(m.k) && (m.g || []).length);
+  if (k === 'pebus') return 1 + grp.length;
+  const rcd = mods.filter(m => /^uzo/.test(m.k) && m.k !== 'uzoF').length;
+  return (rcd || 1) + grp.filter(m => modPoles(m.k, 1) === 1).length;
+}
+/** The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models. */
+export function busPick(k, mods) {
+  const L = busModels(k);
+  if (!L.length) return null;
+  const cnt = Math.max(1, mods.filter(m => m.k === k).length);
+  const need = Math.ceil(busNeed(mods, k) / cnt);
+  return L.find(r => r.meta.bus.n >= need) || L[L.length - 1];
+}
+/** Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm). */
+export function busModules(rec) {
+  return Math.max(1, Math.ceil((rec.meta.w + 0.2) / 17.5));
+}
+/**
+ * The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from
+ * the axis of the rail): [{ x, y (the face the ring lug lies on), z, dx (to the next screw) }], left to right.
+ */
+export function busScrews(rec, x0, zr, yM) {
+  const P = (rec.ports || []).filter(p => p.s === 'screw');
+  return P.map((p, i) => ({
+    x: x0 + 0.1 + p.p[0],
+    y: yM + DIN_D + p.p[1],
+    z: zr + p.p[2],
+    dx: i + 1 < P.length ? P[i + 1].p[0] - p.p[0] : 0
+  }));
+}
+/**
+ * A bus bar N / PE from the library model (the model of `busPick`): at its true size, the left edge of the insulator at the left of
+ * the place; the rail seat at y = yM + 70. A model with `meta.posts` (PEN: the file has no insulators) gets two dark posts under the
+ * bar. Until the model is loaded a plain block of its size stands in its place.
+ */
+function busModel3D(mb, k, rec, x0, zr, yM) {
+  mb.tag(k === 'nbus' ? 'Шина N' : 'Шина PE');
+  if (!rec) {
+    mb.box(x0 + 0.1, yM + 25, zr - 6, x0 + 69.9, yM + DIN_D, zr + 6, BODY);
+    return;
+  }
+  const m = libModel(rec.id);
+  const M = rec.meta;
+  if (M.posts)
+    for (const px of M.posts)
+      mb.box(x0 + 0.1 + px - 3, yM + DIN_D - M.stand, zr - 4, x0 + 0.1 + px + 3, yM + DIN_D, zr + 4, DMK);
+  if (!m) mb.box(x0 + 0.1, yM + DIN_D - M.bd, zr - M.bh / 2, x0 + 0.1 + M.w, yM + DIN_D, zr + M.bh / 2, BODY);
+  else libModelPut(mb, m, ['body'], (x, y, z) => [x0 + 0.1 + x, yM + DIN_D + y, zr + z]);
+}
+
+/**
+ * The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)'
+ * (a bus bar — the model chosen for the panel; the cross module). Empty when there is no model or its article is not known.
+ */
+export function modelSpecTail(k, mods) {
+  const rec = k === 'nbus' || k === 'pebus' ? busPick(k, mods) : k === 'cross' ? dinModelOf(k) : null;
+  if (!rec || !rec.art || rec.art === 'уточнить') return '';
+  const brand = rec.brand && rec.brand !== 'уточнить' ? rec.brand + ' ' : '';
+  return `, ${brand}${rec.art}${rec.meta.bus ? ` (${rec.meta.bus.n} винтов)` : ''}`;
+}
+/** A module in 3D: the body, the screws, the front by kind. hc — the colour of the lever / the accent; rec — the library record of a bus bar (busPick). */
+export function module3D(mb, k, x0, w, zr, yM, hc, name, rec) {
   const x1 = x0 + w,
     xm = (x0 + x1) / 2;
   const poles = modPoles(k, Math.round(w / 17.5));
   const pw = w / poles;
   mb.smooth(true);
   if (k === 'nbus' || k === 'pebus') {
-    // a bus bar on two insulators: brass bar in a coloured cover, screws along it
-    const col = k === 'nbus' ? '#2f6fd6' : '#b9c22e';
-    mb.tag(k === 'nbus' ? 'Шина N' : 'Шина PE');
-    for (const x of [x0 + 6, x1 - 6]) mb.rbox(x - 5, yM + 30, zr - 8, x + 5, yM + 70, zr + 8, 2, DMK, 2);
-    mb.rbox(x0, yM + 22, zr - 6, x1, yM + 32, zr + 6, 2, col, 2);
-    mb.lod('n');
-    for (let x = x0 + 5; x < x1 - 2; x += 7) {
-      mb.sweep(
-        [
-          [x, yM + 22, zr],
-          [x, yM + 20, zr]
-        ],
-        2.4,
-        SCREW,
-        10
-      );
-      mb.obox([x - 1.6, yM + 19.8, zr], [x + 1.6, yM + 19.8, zr], 0.5, 0.6, DMK);
-    }
-    mb.lod('');
+    busModel3D(mb, k, rec, x0, zr, yM);
     mb.smooth(false);
     return;
   }
@@ -388,26 +442,42 @@ export function module3D(mb, k, x0, w, zr, yM, hc, name) {
       8
     );
     mb.lod('');
-  } else if (k === 'cross') {
-    mb.tag('Кросс-модуль: шины L1 L2 L3 N');
-    ['#7a4a24', '#1e1f22', '#8c9095', '#2f6fd6'].forEach((c, i) =>
-      mb.rbox(x0 + 2, yM - 1, zr + 14 - i * 9, x1 - 2, yM + 0.5, zr + 18 - i * 9, 1, c, 1)
-    );
   } else if (k === 'blank') {
     mb.tag('Заглушка');
   }
   mb.smooth(false);
 }
-/** A comb bus over a run of breakers of a row: the insulated bar and a tooth at every pole. */
-export function comb3D(mb, xa, xb, zr, yM) {
-  mb.tag('Шина-гребёнка');
-  mb.smooth(true);
-  mb.rbox(xa + 1, yM + 13.5, zr + 37, xb - 1, yM + 19, zr + 43, 1.5, '#e8b84a', 2);
-  mb.lod('n');
-  for (let x = xa + 8.75; x < xb; x += 17.5)
-    mb.rbox(x - 2.5, yM + 12.6, zr + 30, x + 2.5, yM + 14, zr + 38, 0.8, '#c9a04a', 1);
-  mb.lod('');
-  mb.smooth(false);
+/** Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null. */
+function combModelOf() {
+  return dinModelOf('comb');
+}
+/**
+ * A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model
+ * (a comb of 12 poles at a pitch of 18 mm) is cut into the head, one period and the tail (parts `head`, `mid`, `tail`), so that the bar is
+ * built as head + periods + tail and a tooth `tooth` stands in every pole (the owner: the bar may be cut or extended). The model is
+ * squeezed along the row from 18 to 17.5 mm per pole; the teeth keep their size. The teeth stand over the top terminal windows of
+ * the breaker of the run (kind — the kind of its first module: the window gives the depth y and the face z; without a loaded model of
+ * the breaker — the common values 45.9 and 38.5 mm); the bar lies on the face. Until the model is loaded a plain bar stands in its place.
+ */
+export function comb3D(mb, xa, xb, zr, yM, kind) {
+  const rec = combModelOf();
+  const n = Math.max(2, Math.round((xb - xa) / 17.5));
+  const win = kind ? dinTerminals(kind, xa, 17.5, zr, yM) : null;
+  const wy = win && win[0] ? win[0].t.y : yM + DIN_D - 24.1,
+    wz = win && win[0] ? win[0].t.z : zr + 38.5;
+  const m = rec ? libModel(rec.id) : null;
+  if (!m) {
+    mb.tag('Шина-гребёнка (по габариту)');
+    mb.box(xa + 1, wy - 7.1, wz, xb - 1, wy + 7.1, wz + 4.3, '#f2f2ef');
+    return;
+  }
+  const kx = 17.5 / 18;
+  const at = (X, i, x1) => xa + 17.5 * i + (X - x1) * kx;
+  const put = (id, map) => libModelPut(mb, m, [id], map);
+  put('head', (x, y, z) => [at(x, 0, 0), wy + y, wz + 0.4 + z]);
+  for (let i = 1; i < n - 1; i++) put('mid', (x, y, z) => [at(x, i, 90), wy + y, wz + 0.4 + z]);
+  put('tail', (x, y, z) => [at(x, n - 1, 198), wy + y, wz + 0.4 + z]);
+  for (let i = 0; i < n; i++) put('tooth', (x, y, z) => [xa + 17.5 * (i + 0.5) + (x - 207), wy + y, wz + 0.4 + z]);
 }
 /** The cable duct between rows: the channel with fingers (on the back plate). */
 export function duct3D(mb, xa, xb, zc, yB) {

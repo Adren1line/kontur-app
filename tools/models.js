@@ -369,6 +369,7 @@ function buildModel(dir, J) {
     let part = 'body',
       pdef = null;
     for (const p of parts) {
+      if (p.band) continue; // band parts are handled below (a triangle may fall into several bands)
       const s = p.select || {};
       const ms = [].concat(s.mat || []);
       if (ms.length && !ms.includes(t.m)) continue;
@@ -380,6 +381,43 @@ function buildModel(dir, J) {
       part = p.id;
       pdef = p;
       break;
+    }
+    if (!pdef) {
+      // band parts (model.json «band»: { axis, lo, hi } in the axes of the file): the triangles of the material (and component) that
+      // overlap the band, clipped to it — a repeating bar is cut into its head, one period and its tail; outside every band: dropped
+      const bp = parts.filter(p => {
+        const s = p.select || {};
+        return (
+          p.band &&
+          (!s.mat || [].concat(s.mat).includes(t.m)) &&
+          (s.comp === undefined || [].concat(s.comp).includes(comp[s.mat].get(ti)))
+        );
+      });
+      if (bp.length) {
+        for (const p of bp) {
+          const ai = 'xyz'.indexOf(p.band.axis);
+          const R = v => [v[(ai + 1) % 3], v[(ai + 2) % 3], v[ai]],
+            Ri = v => {
+              const o = [0, 0, 0];
+              o[(ai + 1) % 3] = v[0];
+              o[(ai + 2) % 3] = v[1];
+              o[ai] = v[2];
+              return o;
+            };
+          const q = P.map(R);
+          if (Math.max(...q.map(v => v[2])) <= p.band.lo || Math.min(...q.map(v => v[2])) >= p.band.hi) continue;
+          st.clipped++;
+          emit(
+            p.id,
+            t.m,
+            clipZMax(q, p.band.hi)
+              .flatMap(tr => clipZ(tr, p.band.lo))
+              .map(tr => tr.map(Ri)),
+            false
+          );
+        }
+        return;
+      }
     }
     if (pdef && pdef.drop) return void st.dropped++; // a part marked drop is not built (e.g. a piece of the wall in the model)
     if (pdef && pdef.profile) {

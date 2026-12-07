@@ -2154,5 +2154,18 @@
     "finishes",
     "views",
     "spec"
+  ],
+  "1161-ek3-bus-comb-cross-models.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "1162-ek3-panel-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "1163-ek3-bus-ports.test.js": [
+    "electrical",
+    "catalog"
   ]
 }

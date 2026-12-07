@@ -85,7 +85,8 @@
     const lugs = panelLugs(L);
     const forks = lugs.filter(l => l.kind === 'fork'),
       rings = lugs.filter(l => l.kind === 'ring');
-    ok(forks.length >= 2 && rings.length === 0 && forks.every(l => /\|bus$/.test(l.key)), 'forks on the bar: ' + forks.length + ' rings ' + rings.length);
+    // the bar of the model (ШНИ-6: screws 6–7 mm apart, 12 mm between the two threes): the neighbours are forks, the screw after the 12 mm gap keeps a ring
+    ok(forks.length >= 4 && rings.length <= 2 && forks.concat(rings).every(l => /\|bus$/.test(l.key)), 'forks on the bar: ' + forks.length + ' rings ' + rings.length);
     const T = panelTerms(L);
     const keys = forks.map(l => l.key).filter((k, i, a) => a.indexOf(k) === i);
     const byBar = {};
@@ -122,7 +123,7 @@
     LUGS.spec = false;
     const fr = Rw.filter(r => /^Наконечник вилочный изолированный \d,?\d?–\d,?\d? мм², под винт M5$/.test(r.name) && r.u === 'шт');
     ok(fr.length >= 1 && fr.reduce((q, r) => q + r.q, 0) === forks.length, 'fork rows: ' + Rw.map(r => r.name + ' ' + r.q).join(' | '));
-    ok(!Rw.some(r => /кольцевой/.test(r.name)), 'no ring rows when all are forks');
+    ok(Rw.filter(r => /кольцевой/.test(r.name)).reduce((q, r) => q + r.q, 0) === rings.length, 'ring rows are only the screws after the 12 mm gap of the model');
     console.log('ALL OK');
   } catch (err) {
     console.log('ERR', err.stack);
