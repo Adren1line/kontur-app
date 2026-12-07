@@ -9,7 +9,7 @@
 | `S.cur` | model | curSet (src/core/model-api.js:67) | restore (src/core/history.js:61) | — | shell 5, model 4, drafting 2 |
 | `S.curWt` | building | curWtSet (src/blocks/building/doc-api.js:19) | setCurWt (src/blocks/building/walls/wall-current.js:18); (код модуля) (src/blocks/building/walls/wall-current.js:64); (код модуля) (src/blocks/building/walls/wall-types.js:408) | model: restore (src/core/history.js:61) | shell 10, building 5, model 3, commands 1, view3d 1 |
 | `S.elec` | electrical | elecSet (src/blocks/electrical/elec-api.js:10); elecGroupsSet (src/blocks/electrical/elec-api.js:14); elecCurSet (src/blocks/electrical/elec-api.js:18); elecReserveSet (src/blocks/electrical/elec-api.js:22); elecJointsSet (src/blocks/electrical/elec-api.js:26); elecColorBySet (src/blocks/electrical/elec-api.js:30); elecGroupWireColor (src/blocks/electrical/elec-api.js:39); elecDefMethodSet (src/blocks/electrical/elec-api.js:59); … ещё 3 | — | commands: mkDevice (src/blocks/commands/commands.js:791); commands: mkWire (src/blocks/commands/commands.js:936); model: restore (src/core/history.js:61); routing: ensureGroup (src/blocks/routing/engineering-data.js:182) | electrical 35, shell 12, routing 4, model 3, commands 2, ? 2, hvac 1, plumbing 1, uikit 1, view2d 1, view3d 1, views 1 |
-| `S.ents` | model | entsPush (src/core/model-api.js:46); entsSet (src/core/model-api.js:50); entsSplice (src/core/model-api.js:54) | dropBadEnts (src/core/history.js:189); tx (src/core/history.js:399); addEnt (src/core/history.js:469); eraseIds (src/core/history.js:486); restore (src/core/history.js:61) | — | building 88, electrical 86, plumbing 51, hvac 45, shell 25, samples 20, drafting 19, views 18, model 17, ? 14, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 7, commands 5, heating 4, spec 3, checks 1, network 1, routing 1 |
+| `S.ents` | model | entsPush (src/core/model-api.js:46); entsSet (src/core/model-api.js:50); entsSplice (src/core/model-api.js:54) | dropBadEnts (src/core/history.js:189); tx (src/core/history.js:399); addEnt (src/core/history.js:469); eraseIds (src/core/history.js:486); restore (src/core/history.js:61) | — | building 88, electrical 87, plumbing 51, hvac 45, shell 25, samples 20, drafting 19, views 18, model 17, ? 14, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 7, commands 5, heating 4, spec 3, checks 1, network 1, routing 1 |
 | `S.inst` | catalog | — | — | — | — |
 | `S.layers` | model | layersPush (src/core/model-api.js:59); layersSet (src/core/model-api.js:63) | restore (src/core/history.js:61) | — | shell 17, views 9, drafting 7, model 4, io 3, samples 1 |
 | `S.nextId` | model | newId (src/core/model-api.js:37); setNextId (src/core/model-api.js:41) | tx (src/core/history.js:399); addEnt (src/core/history.js:469); restore (src/core/history.js:61) | — | model 3, shell 1 |
@@ -35,7 +35,7 @@
 | `S.x.geo` | — | — | — | — | hvac 2 |
 | `S.x.heat` | heating | — | heatInput (src/blocks/heating/heating.js:1517) | — | heating 1 |
 | `S.x.ies` | electrical | — | addIES (src/blocks/electrical/photometry.js:154) | — | electrical 5 |
-| `S.x.led` | electrical | — | mkLedLine (src/blocks/electrical/led-lines.js:240) | — | electrical 1 |
+| `S.x.led` | electrical | — | mkLedLine (src/blocks/electrical/led-lines.js:488) | — | electrical 1 |
 | `S.x.lib` | catalog | — | — | building: lib (src/blocks/building/build-catalog.js:206) | building 2 |
 | `S.x.lv` | model | — | — | — | building 9, view3d 8, network 7, spec 4, ? 3, hvac 2, electrical 1, view2d 1 |
 | `S.x.ovl` | — | — | — | — | shell 4, views 1 |

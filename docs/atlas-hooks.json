@@ -3977,6 +3977,24 @@
       "from": "fs2 (легенда, цвет проводов), 2026-12-07"
     },
     {
+      "id": "nav-electrical-led-symbol",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Обозначение LED-ленты на чертеже, подвод питания, порт подвода",
+      "when": "Обозначение LED-ленты на чертеже, подвод питания, порт подвода",
+      "where": "electrical/led-lines.js: `ledGlyph` (перо, штрих-пунктир, засечки, знак подвода — чистая функция в мм плана), `ledFeed` / `ledFeedText` (точка подвода по свойству `feed`: start / end / mid / pt + `feedPt`), `initLedPorts` (привязка плана), `XT.ledline.draw`; наложение `led` в core/overlays.js; колонка `feed` в ved-electrical.js",
+      "how": "перо 3 px, цвет #ff8a00 свой (не `col` слоя), в DXF 0,5 мм (`CAD_PEN.ledline`); подпись `ledCallout` ищет место вне `XT.<тип источника>.labelBox`, шрифт прямой (`cadKeep`); засечки и знак подвода в `ovDraw('led')`, подпись с выноской в `ovDraw('len')`; `lvLoad` берёт точку подвода (кабель БП идёт к ней); точка подвода — `snapHooks.ports` («подвод питания LED»); провод `to` к ленте не подключается (нужен тип конечной точки у `wire`). Тесты 1157–1158",
+      "tests": [
+        "1157-led-symbol",
+        "1158-led-symbol-browser"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "fl11, 2026-12-08"
+    },
+    {
       "id": "nav-electrical-wire-color",
       "target": {
         "kind": "block",

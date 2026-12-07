@@ -37,7 +37,7 @@
 | `selChanged` | `src/blocks/view2d/picking.js` | shell (10), commands (1), spec (1), view3d (1), views (1) |
 | `blend` | `src/blocks/view2d/render.js` | building (1), plumbing (1) |
 | `CAD` | `src/blocks/view2d/render.js` | drafting (1), io (1) |
-| `cadKeep` | `src/blocks/view2d/render.js` | drafting (1) |
+| `cadKeep` | `src/blocks/view2d/render.js` | drafting (1), electrical (1) |
 | `cur` | `src/blocks/view2d/render.js` | shell (4), view3d (2), commands (1), drafting (1) |
 | `devTag` | `src/blocks/view2d/render.js` | electrical (1) |
 | `dirty` | `src/blocks/view2d/render.js` | shell (13), views (9), drafting (3), view3d (3), commands (2), building (1), checks (1), io (1), network (1) |
@@ -50,7 +50,7 @@
 | `drawWire` | `src/blocks/view2d/render.js` | commands (1), electrical (1) |
 | `fillPoly` | `src/blocks/view2d/render.js` | building (1) |
 | `ghostSeg` | `src/blocks/view2d/render.js` | drafting (5), commands (2) |
-| `hexA` | `src/blocks/view2d/render.js` | building (9), electrical (2), finishes (2), hvac (2), plumbing (2), shell (2), drafting (1), heating (1), view3d (1) |
+| `hexA` | `src/blocks/view2d/render.js` | building (9), electrical (3), finishes (2), hvac (2), plumbing (2), shell (2), drafting (1), heating (1), view3d (1) |
 | `infLine` | `src/blocks/view2d/render.js` | drafting (1) |
 | `initRender` | `src/blocks/view2d/render.js` | shell (1) |
 | `installCadShim` | `src/blocks/view2d/render.js` | views (2) |
@@ -70,7 +70,7 @@
 | `resolvePoint` | `src/blocks/view2d/snapping.js` | shell (1) |
 | `saveSnapK` | `src/blocks/view2d/snapping.js` | shell (1) |
 | `snapCap` | `src/blocks/view2d/snapping.js` | shell (1) |
-| `snapHooks` | `src/blocks/view2d/snapping.js` | electrical (1), plumbing (1), views (1) |
+| `snapHooks` | `src/blocks/view2d/snapping.js` | electrical (2), plumbing (1), shell (1), views (1) |
 | `SNAPK_DEF` | `src/blocks/view2d/snapping.js` | shell (1) |
 | `snappingState` | `src/blocks/view2d/snapping.js` | commands (1), shell (1) |
 | `snapW` | `src/blocks/view2d/snapping.js` | shell (1) |
@@ -140,11 +140,11 @@
 | `src/blocks/view2d/index.js` | 67 | Публичный API блока view2d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view2d/model-lines.js` | 342 | Models drawn on the plan as a drawing, not as an outline: the visible edges of the 3D geometry seen from above (creases, open edges and the silhouette), with h… |
 | `src/blocks/view2d/picking.js` | 198 | Picking and selection on the plan, grips, box selection |
-| `src/blocks/view2d/render.js` | 2360 | 2D renderer of the plan: entities, pens (lineweights), grid, cursor |
+| `src/blocks/view2d/render.js` | 2361 | 2D renderer of the plan: entities, pens (lineweights), grid, cursor |
 | `src/blocks/view2d/snapping.js` | 364 | Object snaps and tracking |
 | `src/blocks/view2d/viewport.js` | 257 | Plan viewport: world ↔ screen, zoom, resize |
 
-Итого: 6 модулей, 3588 строк.
+Итого: 6 модулей, 3589 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -248,20 +248,26 @@ Junction boxes of the wiring: the size from the number of cables coming in, what
 | `jbWireKey` | 624 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
 | `initJunctionBoxes` | 638 | э | The box devices get the model with their contents and the connection table (shell 1) |
 
-### src/blocks/electrical/led-lines.js (360 строк)
+### src/blocks/electrical/led-lines.js (608 строк)
 
 Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TN.ledline` | 39 | — | Подсветка (LED-лента) |
-| `ledInfo` | 41 | в | The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point |
-| `ledSegs` | 56 | — | Segments of a line: from its object (src) by the mode, or its own points |
-| `ledLen` | 71 | — |  |
-| `ledCfg` | 72 | — |  |
-| `XT.ledline` | 78 | — |  |
-| `mkLedLine` | 240 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
-| `defineTools: ledline` | 353 | — | Подсветка полок и ниш (LED-лента в профиле) |
+| `TN.ledline` | 47 | — | Подсветка (LED-лента) |
+| `ledFeed` | 54 | э | The point where the power comes to a strip: by the property `feed` (start / end / middle of the length / a point of the strip nearest to `f… (shell 1) |
+| `ledFeedText` | 100 | — | The feed point in words for the ведомость and the callout: «начало · X 1200, Y 340, Z 2200 мм» |
+| `ledCallout` | 115 | э | The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first of the pla… (shell 1) |
+| `ledGlyph` | 164 | — | The drawing of a strip in plan units (mm) for the scale k (px per mm): pen, dash, colour, the ticks across both ends of every segment and t… |
+| `ledInfo` | 188 | в | The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point |
+| `ledSegs` | 204 | — | Segments of a line: from its object (src) by the mode, or its own points |
+| `ledLen` | 219 | — |  |
+| `ledCfg` | 220 | — |  |
+| `feedFields` | 227 | — | Fields of the manual feed point (the point is made from the start of the strip when it is not set yet) |
+| `initLedPorts` | 238 | э | Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to (shell 1) |
+| `XT.ledline` | 251 | — |  |
+| `mkLedLine` | 488 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
+| `defineTools: ledline` | 601 | — | Подсветка полок и ниш (LED-лента в профиле) |
 
 ### src/blocks/electrical/lights.js (959 строк)
 
@@ -541,7 +547,7 @@ Track lighting: track geometry, stock cutting, connectors, drivers, track module
 | `defineTools: track` | 1041 | — | Трековое освещение |
 | `defineTools: tmod` | 1047 | — | Модуль трека |
 
-### src/blocks/electrical/ved-electrical.js (385 строк)
+### src/blocks/electrical/ved-electrical.js (387 строк)
 
 Sources of ведомостей of the electrical block: ведомость групп щита, кабельный журнал, розетки и выключатели, светильники, щитовое оборудование и коробки (regi…
 
@@ -556,7 +562,7 @@ Sources of ведомостей of the electrical block: ведомость гр
 | `LED_SYM` | 219 | — | Sample of an LED line in the legend column (as on the plan: a dashed amber line) |
 | `nameW` | 221 | — | The power of a LED power supply by its name («… 90 Вт …», «…, 60 Вт)»), W |
 | `ledRows` | 223 | — | Rows of the strip lighting: strips and profiles of the lines, the strips of the mirrors and the power supplies, with the room |
-| `TRK_KEEP` | 351 | — | Keeps every captured specification row (tracks) |
+| `TRK_KEEP` | 353 | — | Keeps every captured specification row (tracks) |
 
 ### src/blocks/electrical/wire-colors.js (245 строк)
 

@@ -74,12 +74,15 @@ import {
   addIES,
   defBlk,
   initJunctionBoxes,
+  initLedPorts,
   initPhotometry,
   isLight,
   isSwitch,
   jbAll,
   lcalcDefaults,
   lcalcRun,
+  ledCallout,
+  ledFeed,
   lightKeyOf,
   psuPlan,
   routeAll,
@@ -224,6 +227,7 @@ import {
   renderHooks,
   resize,
   s2w,
+  snapHooks,
   topLines,
   w2s,
   zoomExtents,
@@ -717,6 +721,9 @@ function xBoot() {
     lcalcDefaults,
     lcalcRun,
     psuPlan,
+    ledCallout,
+    ledFeed,
+    snapHooks,
     openSolidEditor,
     solidEditorState,
     solidPushRect,
@@ -821,6 +828,7 @@ initSkins();
 initLayoutView();
 initVentTerminals();
 initJunctionBoxes();
+initLedPorts();
 initMepDialog();
 initImport();
 initSanitaryLib();

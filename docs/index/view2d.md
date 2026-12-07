@@ -43,14 +43,14 @@ Picking and selection on the plan, grips, box selection
 | `finishBox` | 159 | э | (shell 1) |
 | `selChanged` | 194 | э | (shell 10, commands 1, spec 1, view3d 1, views 1) |
 
-### src/blocks/view2d/render.js (2360 строк)
+### src/blocks/view2d/render.js (2361 строк)
 
 2D renderer of the plan: entities, pens (lineweights), grid, cursor
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `dirty` | 117 | э | (shell 13, views 9, drafting 3, view3d 3, commands 2, building 1, checks 1, io 1, network 1) |
-| `hexA` | 120 | э | (building 9, electrical 2, finishes 2, hvac 2, plumbing 2, shell 2, drafting 1, heating 1, view3d 1) |
+| `hexA` | 120 | э | (building 9, electrical 3, finishes 2, hvac 2, plumbing 2, shell 2, drafting 1, heating 1, view3d 1) |
 | `blend` | 124 | э | (building 1, plumbing 1) |
 | `pathPoly` | 129 | э | (building 16, electrical 6, hvac 6, drafting 5, finishes 5, furniture 5, plumbing 5, commands 1, heating 1, network 1, routing 1, view3d 1, views 1) |
 | `strokePrims` | 137 | э | (drafting 4, building 1) |
@@ -93,22 +93,22 @@ Picking and selection on the plan, grips, box selection
 | `cadOn` | 1532 | — |  |
 | `lwtOn` | 1533 | — |  |
 | `lwPx` | 1535 | — | paper lineweight, мм → screen px (model space, like AutoCAD LWDISPLAY: constant on screen) |
-| `cadKeep` | 1573 | э | While a text of a chosen font (built-in or Windows by name) is drawn, the CAD display keeps its font and slant: the owner's choice shows on… (drafting 1) |
-| `renderHooks` | 1578 | э | Sheet mode registers here (blocks/views/sheet-ui): on() — sheet shown; draw() — paper and viewports; ui() — handles (shell 2, views 1) |
-| `renderState` | 1579 | э | (shell 3, io 1) |
-| `planElev` | 1590 | — | The elevation of an element for the plan height filter: its axis / bottom above the floor of its level; null — always shown |
-| `drawModel` | 1601 | э | (views 2, io 1, shell 1) |
-| `entBox` | 1649 | — |  |
-| `cullScreen` | 1675 | — |  |
-| `drawModel0` | 1710 | — |  |
-| `drawHover` | 1941 | — | The highlight of the hovered element (drawn in the turned canvas together with the model) |
-| `render` | 1962 | э | (shell 2, views 1) |
-| `loop` | 2174 | э | (shell 1) |
-| `initRender` | 2183 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `installCadShim` | 2187 | э | CAD display (pens, narrow slanted font, no translucent fills) on a 2D context; also used for off-screen sheets (views 2) |
-| `drawCornerDetail` | 2305 | — | Plan detail of rounded outer corners: GKL segment strips (framed) or the sawn corner with mortar (solid walls) |
-| `reportRenderError` | 2344 | — | A failure while drawing the plan is reported once in a while instead of silently leaving the plan half-empty |
-| `afterChange(order 10)` | 2360 | — |  |
+| `cadKeep` | 1574 | э | While a text of a chosen font (built-in or Windows by name) is drawn, the CAD display keeps its font and slant: the owner's choice shows on… (drafting 1, electrical 1) |
+| `renderHooks` | 1579 | э | Sheet mode registers here (blocks/views/sheet-ui): on() — sheet shown; draw() — paper and viewports; ui() — handles (shell 2, views 1) |
+| `renderState` | 1580 | э | (shell 3, io 1) |
+| `planElev` | 1591 | — | The elevation of an element for the plan height filter: its axis / bottom above the floor of its level; null — always shown |
+| `drawModel` | 1602 | э | (views 2, io 1, shell 1) |
+| `entBox` | 1650 | — |  |
+| `cullScreen` | 1676 | — |  |
+| `drawModel0` | 1711 | — |  |
+| `drawHover` | 1942 | — | The highlight of the hovered element (drawn in the turned canvas together with the model) |
+| `render` | 1963 | э | (shell 2, views 1) |
+| `loop` | 2175 | э | (shell 1) |
+| `initRender` | 2184 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `installCadShim` | 2188 | э | CAD display (pens, narrow slanted font, no translucent fills) on a 2D context; also used for off-screen sheets (views 2) |
+| `drawCornerDetail` | 2306 | — | Plan detail of rounded outer corners: GKL segment strips (framed) or the sawn corner with mortar (solid walls) |
+| `reportRenderError` | 2345 | — | A failure while drawing the plan is reported once in a while instead of silently leaving the plan half-empty |
+| `afterChange(order 10)` | 2361 | — |  |
 
 ### src/blocks/view2d/snapping.js (364 строк)
 
@@ -123,7 +123,7 @@ Object snaps and tracking
 | `snapCap` | 56 | э | (shell 1) |
 | `snapW` | 57 | э | (shell 1) |
 | `findSnap` | 59 | — |  |
-| `snapHooks` | 220 | э | Extra snap sources (sheets register viewport snapping here) (electrical 1, plumbing 1, views 1) |
+| `snapHooks` | 220 | э | Extra snap sources (sheets register viewport snapping here) (electrical 2, plumbing 1, shell 1, views 1) |
 | `findSnapAt` | 222 | э | Object snap at a point in the current view (used through sheet viewports) (views 1) |
 | `trackLines` | 226 | — | Tracking lines and polar angles follow the axes of the screen: a screen angle a is the world direction a − screen angle |
 | `trackResolve` | 245 | — |  |

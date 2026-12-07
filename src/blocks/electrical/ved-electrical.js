@@ -216,7 +216,7 @@ function specOf(ctx, types, keep) {
   return out;
 }
 /** Sample of an LED line in the legend column (as on the plan: a dashed amber line). */
-const LED_SYM = () => vedSymLine('#f0b44c', [6, 2, 1.5, 2], 0.8);
+const LED_SYM = () => vedSymLine('#e8890c', [8, 3, 2, 3], 0.5);
 /** The power of a LED power supply by its name («… 90 Вт …», «…, 60 Вт)»), W. */
 const nameW = n => +((String(n).match(/(\d+)\s*Вт/g) || []).pop() || '').replace(/\D/g, '') || null;
 /** Rows of the strip lighting: strips and profiles of the lines, the strips of the mirrors and the power supplies, with the room. */
@@ -259,6 +259,7 @@ function ledRows(ctx) {
         kind: 'Лента, длина',
         type: L ? `${L.U} В · ${String(L.W).replace('.', ',')} Вт/м · ${L.ct} K` : '10 Вт/м, в профиле',
         tapeM: r.q,
+        feed: L ? L.feed : '',
         pw: Math.round(r.q * W),
         sym: LED_SYM()
       });
@@ -340,6 +341,7 @@ vedSource('el-led', {
     { key: 'tapeM', title: 'Лента, м', kind: 'n', dec: 2, w: 11, agg: 'sum' },
     { key: 'profM', title: 'Профиль, м', kind: 'n', dec: 2, w: 11, agg: 'sum' },
     { key: 'pw', title: 'Мощность, Вт', kind: 'n', dec: 0, w: 11 },
+    { key: 'feed', title: 'Подвод питания', kind: 't', w: 36 },
     { key: 'kind', title: 'Вид', kind: 't', w: 24, def: false },
     { key: 'grp', title: 'Группа', kind: 't', w: 20, def: false },
     { key: 'lv', title: 'Этаж', kind: 't', w: 12, def: false }

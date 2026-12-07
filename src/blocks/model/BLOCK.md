@@ -19,7 +19,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 88, electrical 86, plumbing 51, hvac 45, shell 25, samples 20, drafting 19, views 18, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 7, commands 5, heating 4, spec 3, checks 1, network 1, routing 1 | — |
+| `S.ents` | building 88, electrical 87, plumbing 51, hvac 45, shell 25, samples 20, drafting 19, views 18, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 7, commands 5, heating 4, spec 3, checks 1, network 1, routing 1 | — |
 | `S.layers` | shell 17, views 9, drafting 7, io 3, samples 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 19, drafting 13, views 11, commands 9, view3d 7, building 3, electrical 3, view2d 3, io 2 | — |
@@ -198,11 +198,11 @@
 | `src/core/entity-geometry.js` | 312 | Geometry protocol of entities: primitives for picking/snapping/trim, key points, distances, sampling, mapping (move/rotate/mirror), dimension geometry |
 | `src/core/history.js` | 497 | Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stacks, changed(), addEnt(), eraseIds() |
 | `src/core/model-api.js` | 83 | Writes into the keys of the document S that the block `model` owns, as functions: other blocks call these instead of assigning S.sel / S.ents / S.nextId / S.la… |
-| `src/core/overlays.js` | 64 | Registry of the «расчётные наложения» of the plan: what the program draws over the model as a result of a calculation or as service marking, not as an element… |
+| `src/core/overlays.js` | 65 | Registry of the «расчётные наложения» of the plan: what the program draws over the model as a result of a calculation or as service marking, not as an element… |
 | `src/core/query.js` | 31 | Query of the model by element type: the one way for a block to ask "which elements of type X are there" instead of filtering by the literal type of someone els… |
 | `src/core/xt.js` | 130 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
 
-Итого: 10 модулей, 2046 строк.
+Итого: 10 модулей, 2047 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -1550,6 +1550,7 @@ const CAD_PEN = {
   fix: 0.35,
   dev: 0.35,
   wire: 0.35,
+  ledline: 0.5,
   pipe: 0.5,
   duct: 0.5,
   trim: 0.25,

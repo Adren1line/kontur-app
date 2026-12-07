@@ -162,6 +162,17 @@ XT.wniche = {
     const p = f(F.P2(e.t, F.face));
     n.t = Math.round(clamp(dot(sub(p, F.w.a), F.wi.u), e.w / 2, F.wi.L - e.w / 2));
   },
+  /** Screen box of the caption «ниша …» on the plan ({x0,y0,x1,y1}) or null when it is not drawn (the lighting strip keeps its callout off it). */
+  labelBox(e) {
+    const F = wnFrame(e);
+    if (!F || !(e.w * view.k > 40)) return null;
+    const s = w2s(F.P2(e.t, F.face + e.side * 120));
+    ctx.save();
+    ctx.font = '10px "IBM Plex Sans", sans-serif';
+    const w = ctx.measureText(`ниша ${fmt(e.w)}×${fmt(e.h)}, гл. ${fmt(e.d)}, низ ${fmt(e.z)}`).width;
+    ctx.restore();
+    return { x0: s.x - w / 2, x1: s.x + w / 2, y0: s.y - 7, y1: s.y + 7 };
+  },
   draw(e, color, o, ghost, col) {
     const F = wnFrame(e);
     if (!F) return;

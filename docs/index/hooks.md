@@ -8,7 +8,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 10 | (встроена) | src/blocks/view2d/render.js:2360 | view2d |
+| 10 | (встроена) | src/blocks/view2d/render.js:2361 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:531 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1286 | view3d |
@@ -105,7 +105,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:794 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:801 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -336,6 +336,7 @@
 | `geo` | 1 | нет |  |
 | `hasCabinet` | 1 | да | the fixture has its own service cabinet, so a concealed one needs no hatch (a manifold node) |
 | `label` | 1 | нет |  |
+| `labelBox` | 1 | нет |  |
 | `lazyDefaults` | 1 | нет |  |
 | `lvLoad` | 1 | нет |  |
 | `mapOff` | 1 | нет |  |

@@ -2134,5 +2134,16 @@
   ],
   "1156-sheet-fronts-browser.test.js": [
     "furniture"
+  ],
+  "1157-led-symbol.test.js": [
+    "electrical",
+    "view2d",
+    "spec"
+  ],
+  "1158-led-symbol-browser.test.js": [
+    "electrical",
+    "view2d",
+    "views",
+    "io"
   ]
 }

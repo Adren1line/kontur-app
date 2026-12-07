@@ -34,7 +34,7 @@ function pose(id, now, force) {
       const M = oaMatrix(mv, u);
       const idn = oaIsId(M);
       E.group.traverse(o => {
-        if (o.userData.grp === gid && (o.isMesh || o.isLine)) {
+        if (o.userData.grp === gid && (o.isMesh || o.isLine) && o.matrix) {
           if (idn) {
             o.matrixAutoUpdate = true;
             o.matrix.identity();

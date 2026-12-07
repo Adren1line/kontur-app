@@ -193,7 +193,7 @@ Writes into the keys of the document S that the block `model` owns, as functions
 | `xSet` | 76 | э | S.x = o (samples 1) |
 | `vrotSet` | 81 | э | S.x.vrot[id] = a: the screen angle (rad) of the plan of level id, a view state saved with the project (view2d 1) |
 
-### src/core/overlays.js (64 строк)
+### src/core/overlays.js (65 строк)
 
 Registry of the «расчётные наложения» of the plan: what the program draws over the model as a result of a calculation or as service marking, not as an element…
 
@@ -204,8 +204,8 @@ Registry of the «расчётные наложения» of the plan: what the 
 | `OV_GROUPS` | 18 | э | Groups of the registry: [id, title] (shell 1, views 1) |
 | `OV_DIM` | 30 | э | The one rule of the dim state (numbers are here and nowhere else): alpha — the whole drawing is multiplied by it (paler), line — the pen is… (io 1, view2d 1) |
 | `OVERLAYS` | 32 | э | The registry: { id, title, group } (views 2, shell 1) |
-| `ovFind` | 54 | — | Record of an overlay by id (undefined for an unknown one) |
-| `ovResolve` | 59 | э | The state of an overlay: the viewport's own (when it is not «model»), else the model's, else 'on' (shell 1, views 1) |
+| `ovFind` | 55 | — | Record of an overlay by id (undefined for an unknown one) |
+| `ovResolve` | 60 | э | The state of an overlay: the viewport's own (when it is not «model»), else the model's, else 'on' (shell 1, views 1) |
 
 ### src/core/query.js (31 строк)
 

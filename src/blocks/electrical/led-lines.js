@@ -21,7 +21,7 @@ import { TN, XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
 import { defineTools } from '../commands/index.js';
 import { cR, log, xGroups } from '../uikit/index.js';
-import { w2s } from '../view2d/index.js';
+import { cadKeep, hexA, snapHooks, w2s } from '../view2d/index.js';
 import { W3, meshGroup } from '../view3d/index.js';
 import { segKeys } from './light-snap.js';
 import { targetOptions } from './power-supplies.js';
@@ -36,7 +36,154 @@ const LED_MODE = {
   sides: 'по боковым откосам',
   perim: 'по периметру ниши'
 };
+/** Where the power comes to the strip (property `feed`). */
+const LED_FEED = { start: 'начало', end: 'конец', mid: 'середина', pt: 'точка вручную' };
+/** Colour of the strip on the plan: the electrical amber, stronger than the old pale line. */
+const LED_COL = '#ff8a00';
+/** Pen of the strip on the plan, px: 3 px on the screen at any scale, 0.75 mm on a sheet (4 px per mm), 0.5 mm in DXF (CAD_PEN.ledline). */
+const LED_PEN = 3;
+/** Dash-dot of the strip, px. */
+const LED_DASH = [8, 3, 2, 3];
 TN.ledline = 'Подсветка (LED-лента)';
+/**
+ * The point where the power comes to a strip: by the property `feed` (start / end / middle of the length / a point of the
+ * strip nearest to `feedPt`). dir — the unit direction in the plan along the strip, into it.
+ * @param {object} e ledline
+ * @returns {{p: {x:number,y:number}, z: number, feed: string, dir: {x:number,y:number}}|null}
+ */
+export function ledFeed(e) {
+  const sg = ledSegs(e);
+  if (!sg.length) return null;
+  const unit = (a, b) => {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return { x: (b[0] - a[0]) / l, y: (b[1] - a[1]) / l };
+  };
+  const f = LED_FEED[e.feed] ? e.feed : 'start';
+  const at = (a, b, t) => ({
+    p: P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t),
+    z: a[2] + (b[2] - a[2]) * t,
+    feed: f,
+    dir: unit(a, b)
+  });
+  if (f === 'end') {
+    const [a, b] = sg[sg.length - 1];
+    return at(b, a, 0);
+  }
+  if (f === 'mid') {
+    let h = ledLen(e) / 2;
+    for (let i = 0; i < sg.length; i++) {
+      const [a, b] = sg[i];
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+      if (h <= l || i === sg.length - 1) return at(a, b, l ? Math.min(1, h / l) : 0);
+      h -= l;
+    }
+  }
+  if (f === 'pt' && e.feedPt && isFinite(+e.feedPt.x) && isFinite(+e.feedPt.y)) {
+    const q = P(+e.feedPt.x, +e.feedPt.y);
+    let best = null;
+    for (const [a, b] of sg) {
+      const A = P(a[0], a[1]),
+        B = P(b[0], b[1]);
+      const m = segPt(A, B, q);
+      const d = dist(m, q);
+      if (!best || d < best.d) {
+        const l = dist(A, B);
+        best = { d, ...at(a, b, l ? dist(A, m) / l : 0) };
+      }
+    }
+    if (best) return { p: best.p, z: best.z, feed: f, dir: best.dir };
+  }
+  const [a, b] = sg[0];
+  return { ...at(a, b, 0), feed: 'start' };
+}
+/** The feed point in words for the ведомость and the callout: «начало · X 1200, Y 340, Z 2200 мм». */
+function ledFeedText(e) {
+  const F = ledFeed(e);
+  return F
+    ? `${LED_FEED[F.feed]} · X ${fmt(Math.round(F.p.x))}, Y ${fmt(Math.round(F.p.y))}, Z ${fmt(Math.round(F.z))} мм`
+    : '';
+}
+/** Fonts of the callout: upright bold; on a sheet 4 px = 1 mm, so 15 px = 3.75 mm (cap height 2.6 mm), 11 px = 2.75 mm (1.9 mm). */
+const LED_F1 = 'bold 15px "IBM Plex Sans", Arial, sans-serif';
+const LED_F2 = 'bold 11px "IBM Plex Sans", Arial, sans-serif';
+/**
+ * The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first
+ * of the places where the box does not cover the caption of the object the strip lies in (XT.<type>.labelBox) or the strip itself.
+ * @param {object} e ledline
+ * @returns {{t1:string,t2:string,s:{x:number,y:number},sx:number,sy:number,ey:number,box:{x0:number,y0:number,x1:number,y1:number}}|null}
+ */
+export function ledCallout(e) {
+  const sg = ledSegs(e);
+  if (!sg.length) return null;
+  let [a, b] = sg[0];
+  for (const q of sg)
+    if (Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) > Math.hypot(b[0] - a[0], b[1] - a[1])) [a, b] = q;
+  const C = ledCfg(e);
+  const t1 = `LED ${String(C.W).replace('.', ',')} Вт/м · ${(ledLen(e) / 1000).toFixed(2).replace('.', ',')} м · ${C.U} В`;
+  const t2 = 'подвод: ' + ledFeedText(e);
+  ctx.save();
+  ctx.font = LED_F1;
+  const w1 = ctx.measureText(t1).width;
+  ctx.font = LED_F2;
+  const w = Math.max(w1, ctx.measureText(t2).width);
+  ctx.restore();
+  const o = e.src != null ? byId(e.src) : null;
+  const X = o && XT[o.type];
+  const av = [];
+  try {
+    const lb = X && X.labelBox ? X.labelBox(o) : null;
+    if (lb) av.push(lb);
+  } catch (err) {
+    /* no caption to avoid */
+  }
+  const hit = (r, q) => r.x0 < q.x1 + 4 && q.x0 < r.x1 + 4 && r.y0 < q.y1 + 4 && q.y0 < r.y1 + 4;
+  let first = null;
+  for (const t of [0.5, 0.2, 0.8])
+    for (const [sx, sy] of [
+      [1, -1],
+      [1, 1],
+      [-1, -1],
+      [-1, 1]
+    ])
+      for (const dy of [26, 56]) {
+        const s = w2s(P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t));
+        const ey = s.y + sy * dy;
+        const x0 = sx > 0 ? s.x + 36 : s.x - 36 - w;
+        const r = { t1, t2, s, sx, sy, ey, w1, box: { x0, x1: x0 + w, y0: ey - 14, y1: ey + 16 } };
+        first = first || r;
+        if (!av.some(q => hit(r.box, q))) return r;
+      }
+  return first;
+}
+/**
+ * The drawing of a strip in plan units (mm) for the scale k (px per mm): pen, dash, colour, the ticks across both ends of every
+ * segment and the sign of the feed point (circle with a dot and an arrow into the strip). Pure: draw() and the tests use it.
+ * @param {object} e ledline
+ * @param {number} k px per mm
+ */
+function ledGlyph(e, k) {
+  const sg = ledSegs(e);
+  const h = 5 / k;
+  const ticks = [];
+  for (const [a, b] of sg) {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const nx = -(b[1] - a[1]) / l,
+      ny = (b[0] - a[0]) / l;
+    for (const q of [a, b]) ticks.push({ a: P(q[0] - nx * h, q[1] - ny * h), b: P(q[0] + nx * h, q[1] + ny * h) });
+  }
+  const F = ledFeed(e);
+  const feed = F && {
+    p: F.p,
+    z: F.z,
+    feed: F.feed,
+    r: 7 / k,
+    arrow: {
+      a: P(F.p.x - (F.dir.x * 38) / k, F.p.y - (F.dir.y * 38) / k),
+      b: P(F.p.x - (F.dir.x * 11) / k, F.p.y - (F.dir.y * 11) / k)
+    }
+  };
+  return { pen: LED_PEN, dash: LED_DASH, col: LED_COL, segs: sg, ticks, feed };
+}
 /** The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point. */
 export function ledInfo(e) {
   const C = ledCfg(e);
@@ -49,6 +196,7 @@ export function ledInfo(e) {
     prof: C.prof,
     profName: LED_PROF[C.prof],
     n: sg.length,
+    feed: ledFeedText(e),
     p: sg.length ? P(sg[0][0][0], sg[0][0][1]) : null
   };
 }
@@ -75,6 +223,31 @@ const ledCfg = e => ({
   prof: LED_PROF[e.prof] ? e.prof : 'surf',
   ct: LED_CT[e.ct] ? +e.ct : 3000
 });
+/** Fields of the manual feed point (the point is made from the start of the strip when it is not set yet). */
+function feedFields(e) {
+  if (!e.feedPt) {
+    const F = ledFeed({ ...e, feed: 'start' });
+    if (F) e.feedPt = { x: Math.round(F.p.x), y: Math.round(F.p.y) };
+  }
+  return [
+    ['Подвод X, мм', 'feedPt.x', 'n', 1],
+    ['Подвод Y, мм', 'feedPt.y', 'n', 1]
+  ];
+}
+/** Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to. Called once by app/boot.js. */
+export function initLedPorts() {
+  const prev = snapHooks.ports;
+  snapHooks.ports = (w, R) => {
+    const out = prev ? prev(w, R) : [];
+    for (const e of S.ents)
+      if (e.type === 'ledline') {
+        const F = ledFeed(e);
+        if (F && dist(F.p, w) <= R)
+          out.push({ p: P(F.p.x, F.p.y), z: F.z, n: 'подвод питания LED ' + ledCfg(e).U + ' В' });
+      }
+    return out;
+  };
+}
 XT.ledline = {
   layer: 'Освещение',
   net: 'el',
@@ -95,34 +268,101 @@ XT.ledline = {
     });
   },
   draw(e, color, o, ghost, col) {
-    const sg = ledSegs(e);
-    if (!sg.length) return;
+    const k = view.k;
+    const G = ledGlyph(e, k);
+    if (!G.segs.length) return;
+    const c = o && o.sel ? '#5b8def' : ghost && col ? col : G.col;
     ctx.save();
-    ctx.strokeStyle = o && o.sel ? '#5b8def' : col || '#f0b44c';
-    ctx.lineWidth = 2.2;
-    ctx.setLineDash([6, 2, 1.5, 2]);
-    for (const [a, b] of sg) {
-      const A = w2s(P(a[0], a[1])),
-        B = w2s(P(b[0], b[1]));
-      ctx.beginPath();
-      ctx.moveTo(A.x, A.y);
-      ctx.lineTo(B.x, B.y);
-      ctx.stroke();
+    ctx.lineCap = 'butt';
+    const path = () => {
+      for (const [a, b] of G.segs) {
+        const A = w2s(P(a[0], a[1])),
+          B = w2s(P(b[0], b[1]));
+        ctx.beginPath();
+        ctx.moveTo(A.x, A.y);
+        ctx.lineTo(B.x, B.y);
+        ctx.stroke();
+      }
+    };
+    // a soft wide halo under the line, so that it does not get lost on the walls and the grid
+    if (!ghost) {
+      ctx.strokeStyle = hexA(c, 0.25);
+      ctx.lineWidth = 7;
+      path();
     }
+    ctx.strokeStyle = c;
+    ctx.lineWidth = G.pen;
+    ctx.setLineDash(G.dash);
+    path();
     ctx.setLineDash([]);
-    if (!ghost && view.k > 0.08)
+    if (!ghost)
+      ovDraw('led', () => {
+        ctx.strokeStyle = c;
+        ctx.fillStyle = c;
+        ctx.lineWidth = G.pen;
+        for (const t of G.ticks) {
+          const A = w2s(t.a),
+            B = w2s(t.b);
+          ctx.beginPath();
+          ctx.moveTo(A.x, A.y);
+          ctx.lineTo(B.x, B.y);
+          ctx.stroke();
+        }
+        const F = G.feed;
+        if (F) {
+          const C = w2s(F.p),
+            a = w2s(F.arrow.a),
+            b = w2s(F.arrow.b);
+          // the arrow of the input into the strip, the circle with a dot
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+          const an = Math.atan2(C.y - a.y, C.x - a.x);
+          ctx.beginPath();
+          ctx.moveTo(b.x + Math.cos(an) * 2, b.y + Math.sin(an) * 2);
+          ctx.lineTo(b.x - Math.cos(an - 0.45) * 11, b.y - Math.sin(an - 0.45) * 11);
+          ctx.lineTo(b.x - Math.cos(an + 0.45) * 11, b.y - Math.sin(an + 0.45) * 11);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(C.x, C.y, 11, 0, Math.PI * 2);
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(C.x, C.y, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    if (!ghost && k > 0.08)
       ovDraw('len', () => {
-        const [a, b] = sg[0];
-        const s = w2s(P((a[0] + b[0]) / 2, (a[1] + b[1]) / 2));
-        const C = ledCfg(e);
-        ctx.fillStyle = ctx.strokeStyle;
-        ctx.font = '10px "IBM Plex Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`LED ${C.W} Вт/м · ${(ledLen(e) / 1000).toFixed(2)} м`, s.x, s.y - 8);
+        // the callout: a leader and a bold upright two-line caption (the CAD slant is switched off for it)
+        const L = ledCallout(e);
+        if (!L) return;
+        const x = L.sx > 0 ? L.s.x + 36 : L.s.x - 36;
+        ctx.strokeStyle = c;
+        ctx.fillStyle = '#c25a00';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(L.s.x, L.s.y);
+        ctx.lineTo(L.s.x + L.sx * 10, L.ey);
+        ctx.lineTo(x - L.sx * 2, L.ey);
+        ctx.stroke();
+        ctx.textAlign = L.sx > 0 ? 'left' : 'right';
+        ctx.textBaseline = 'alphabetic';
+        cadKeep.on = true;
+        try {
+          ctx.font = LED_F1;
+          ctx.fillText(L.t1, x, L.ey - 1);
+          ctx.font = LED_F2;
+          ctx.fillText(L.t2, x, L.ey + 13);
+        } finally {
+          cadKeep.on = false;
+        }
       });
     ctx.restore();
   },
-  k3: e => [ledSegs(e), e.prof, e.ct],
+  k3: e => [ledSegs(e), e.prof, e.ct, e.feed, e.feedPt],
   build3(e) {
     const sg = ledSegs(e);
     if (!sg.length) return null;
@@ -136,6 +376,12 @@ XT.ledline = {
       }
       mb.tag(`LED-лента ${C.U} В ${C.W} Вт/м, ${C.ct} K`);
       mb.obox([a[0], a[1], a[2] - 4.5], [b[0], b[1], b[2] - 4.5], 11, 1.5, glow);
+    }
+    // the feed point: a small bright marker on the strip
+    const F = ledFeed(e);
+    if (F) {
+      mb.tag(`Подвод питания LED, X ${Math.round(F.p.x)} Y ${Math.round(F.p.y)} Z ${Math.round(F.z)}`);
+      mb.obox([F.p.x, F.p.y, F.z - 34.5], [F.p.x, F.p.y, F.z + 25.5], 36, 36, '#e8590c');
     }
     return meshGroup(mb.meshes(), { edges: false });
   },
@@ -163,6 +409,8 @@ XT.ledline = {
             ],
             ['Цветовая температура', 'ct', 's', Object.entries(LED_CT)],
             ['Профиль', 'prof', 's', Object.entries(LED_PROF)],
+            ['Подвод питания', 'feed', 's', Object.entries(LED_FEED)],
+            ...(e.feed === 'pt' ? feedFields(e) : []),
             ['Блок питания', 'psu', 's', targetOptions(e)],
             [
               'Управление',
@@ -184,13 +432,13 @@ XT.ledline = {
     const sg = ledSegs(e);
     if (!sg.length) return null;
     const C = ledCfg(e);
-    const [a] = sg[0];
+    const F = ledFeed(e);
     return {
       P: Math.round((ledLen(e) / 1000) * C.W * 10) / 10,
       U: C.U,
       target: e.psu || 'local',
-      p: P(a[0], a[1]),
-      z: a[2],
+      p: F.p,
+      z: F.z,
       du: 5
     };
   },

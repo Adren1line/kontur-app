@@ -929,7 +929,7 @@ The wall type new walls are drawn with: it follows the last type chosen anywhere
 | `wtQuickMenu` | 37 | э | Quick list of wall types at a screen point (the [Тип] option of the wall command) (commands 1) |
 | `uiHooks.lastWt` | 59 | — | → lastWt |
 
-### src/blocks/building/walls/wall-niches.js (533 строк)
+### src/blocks/building/walls/wall-niches.js (544 строк)
 
 Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th…
 
@@ -943,9 +943,9 @@ Niches in walls and partitions («Ниша», НИША): a recess pushed into a 
 | `wnFin` | 86 | — |  |
 | `TN.wniche` | 95 | — | Ниша в стене |
 | `XT.wniche` | 96 | — |  |
-| `wnFurniture` | 379 | — | Built-in furniture in the size of a niche: a run along the back of the niche, the depth of the niche (the fronts flush with the wall face),… |
-| `mkWallNiche` | 398 | — | Command НИША: two points on a wall side along the wall (in 3D — two corners), then the depth into the wall |
-| `defineTools: wniche` | 527 | — | Ниша в стене или перегородке |
+| `wnFurniture` | 390 | — | Built-in furniture in the size of a niche: a run along the back of the niche, the depth of the niche (the fronts flush with the wall face),… |
+| `mkWallNiche` | 409 | — | Command НИША: two points on a wall side along the wall (in 3D — two corners), then the depth into the wall |
+| `defineTools: wniche` | 538 | — | Ниша в стене или перегородке |
 
 ### src/blocks/building/walls/wall-tie.js (89 строк)
 
