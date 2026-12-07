@@ -182,9 +182,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/viewcube.js` | 396 | Видовой домик: простой дом с двускатной крышей, подписи стен, кольцо компаса (С/Ю/З/В) и кнопка «Домой» |
 | `src/blocks/views/viewcube3d.js` | 85 | Видовой домик в углу основного 3D-окна: показывает, откуда смотрит камера; щелчок по стене / крыше / ребру / углу / букве компаса плавно поворачивает камеру во… |
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
-| `src/blocks/views/views.js` | 1059 | Project views (plans, sections, elevations, nodes) and visibility of components |
+| `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 24 модулей, 13989 строк.
+Итого: 24 модулей, 13991 строк.
 <!-- auto:end -->
 
 ## Инварианты

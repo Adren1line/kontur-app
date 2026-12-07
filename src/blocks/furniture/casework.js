@@ -27,6 +27,7 @@ import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openCasework } from './casework-ui.js';
+import { dr3Box, dr3Drill, dr3Screws } from './drill-3d.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
   hwCupPockets,
@@ -48,12 +49,14 @@ import {
   hwPutDamper,
   hwPutDrawer,
   hwPutHinges,
+  hwPutRunners,
   hwPutServoBase,
   hwPutServoDrive,
   hwPutTipBm,
   hwPutTipOn,
   hwReady,
   hwRodPut,
+  hwRunnerModel,
   hwServoWatts,
   hwTipBmPick,
   hwTipOnAdapterRow,
@@ -1762,6 +1765,33 @@ export function cwMeshes(e, o = {}) {
           : p.grp === 'Доборы'
             ? c.fcol
             : c.col;
+  // the drilling in 3D (drill-3d.js): the holes of the parts are cut into the panels, the confirmats stand in them (the same holes as the drawings)
+  const drB = new Map(),
+    drR = new Map();
+  {
+    const byR = new Map();
+    for (const u of U) {
+      const R = u.extra ? u.R : u.S_.R,
+        dx = u.extra ? R.xs0 : u.S_.b0;
+      if (!byR.has(R)) byR.set(R, []);
+      for (const p of u.parts) if (p.box) byR.get(R).push({ p, dx });
+    }
+    for (const [R, L] of byR) {
+      const W = L.map(({ p, dx }) => ({
+        ...p,
+        box: [p.box[0] + dx, p.box[1], p.box[2], p.box[3] + dx, p.box[4], p.box[5]],
+        _src: p
+      }));
+      const bm = dr3Drill(
+        W,
+        { join: c.join === 'minifix' ? 'minifix' : 'conf', shelfFix: c.shelfFix, handle: c.handle, hSize: c.hSize },
+        [0, G.yB, 0]
+      );
+      const mR = new Map();
+      for (const [w, list] of bm) (drB.set(w._src, list), mR.set(w._src, list));
+      drR.set(R, mR);
+    }
+  }
   for (const u of U) {
     const R = u.extra ? u.R : u.S_.R;
     const mb = mbOf(R);
@@ -1792,7 +1822,7 @@ export function cwMeshes(e, o = {}) {
       }
       const dg = drawerOf(u, p);
       if (dg) mb.grp(dg);
-      mb.box(ox + b[0], oy + b[1], b[2], ox + b[3], oy + b[4], b[5], bodyCol(p));
+      dr3Box(mb, [ox + b[0], oy + b[1], b[2], ox + b[3], oy + b[4], b[5]], bodyCol(p), drB.get(p));
       if (dg) mb.grp('');
     }
     // eccentric supports of the loose shelves (cfg.shelfFix): the models in the underside of the shelf and in the side panels
@@ -1801,6 +1831,7 @@ export function cwMeshes(e, o = {}) {
         if (p.name === 'Полка' && p.box)
           sfPut(mb, [ox + p.box[0], oy + p.box[1], p.box[2], ox + p.box[3], oy + p.box[4], p.box[5]], c.shelfFix);
   }
+  for (const [R, mR] of drR) dr3Screws(mbOf(R), mR, c.col);
   // the adjustable legs of a carcass on legs: the model under the bottom of every section (4 legs, from 900 mm wide 6 — as in the bill); the front ones behind the plinth
   if (c.base === 'legs' && G.zb > 3)
     for (const S_ of G.secs)
@@ -1879,6 +1910,17 @@ export function cwMeshes(e, o = {}) {
         mb.box(it.x0 + 4, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x0 + 18, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
         mb.box(it.x1 - 18, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x1 - 4, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
       }
+      const rn = hwRunnerModel();
+      if (rn)
+        hwPutRunners(mb, mb, mb, rn, {
+          xa: it.x0,
+          xb: it.x1,
+          y0: y + G.Dc - 4 - G.t,
+          z0: it.z0 + 6,
+          nl: it.NL || 450,
+          grps: { cab: '', mid: A ? 'i' + iIdx.get(it) + 'M' : '', drw: A ? 'i' + iIdx.get(it) : '' },
+          keep: { C: A ? 'i' + iIdx.get(it) : '', M: A ? 'i' + iIdx.get(it) : '', D: A ? 'i' + iIdx.get(it) : '' }
+        });
       if (A) {
         // the motion of an inner drawer: it comes out after the door is open (the last half of the progress, so that «Открыть / Закрыть» opens the doors
         // first and on closing the drawers go in first), by 0.9·NL; a tap on its front pulls it out alone
@@ -1888,7 +1930,8 @@ export function cwMeshes(e, o = {}) {
           kind: 'drawer',
           inner: true,
           base: cwXF(R),
-          local: u => oaShift(0, tr * oaInnerShare(u), 0)
+          local: u => oaShift(0, tr * oaInnerShare(u), 0),
+          sub: [{ grp: 'i' + iIdx.get(it) + 'M', local: u => oaShift(0, tr * 0.5 * oaInnerShare(u), 0) }]
         });
       }
     }
@@ -1994,6 +2037,8 @@ export function cwMeshes(e, o = {}) {
       } else if (f.kind === 'drawer') {
         const tr = oaTravel(f.NL || 450);
         mv.local = u => oaShift(0, tr * u, 0);
+        // the middle rail of the runner goes half the way (the group gid + 'M', open-anim.js oaSubs)
+        mv.sub = [{ grp: gid + 'M', local: u => oaShift(0, tr * 0.5 * u, 0) }];
       } else mv.local = u => oaRotX(y0 + f.ft.t, f.z1, -1.2 * u);
       A.moves.push(mv);
     } else if (open && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
@@ -2075,6 +2120,21 @@ export function cwMeshes(e, o = {}) {
           Math.min(200, Math.max(0, (f.ix1 - f.ix0) / 2 - 90))
         );
       }
+    }
+    if (f.kind === 'drawer') {
+      // the Blum runners from the model on both panels: the rail stays, the middle rail goes half the way, the carriage with the drawer
+      const rn = hwRunnerModel();
+      if (rn)
+        hwPutRunners(mbOf(R), mbOf(R), mb, rn, {
+          xa: f.ix0,
+          xb: f.ix1,
+          y0,
+          z0: f.z0 + 8,
+          nl: f.NL || 450,
+          dyMid: open && !A ? (f.NL || 450) * 0.35 : 0,
+          grps: { cab: '', mid: A ? gid + 'M' : '', drw: A ? gid : '' },
+          keep: { C: '', M: '', D: A ? gid : '' }
+        });
     }
     const dbox = f.kind === 'drawer' && tbox ? hwDrawerModel(f.NL || 450) : null;
     if (dbox) hwPutDrawer(mb, dbox, (f.ix0 + f.ix1) / 2, f.ix1 - f.ix0 - 8, y0, f.z0 + 16);

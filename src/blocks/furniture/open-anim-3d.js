@@ -8,7 +8,7 @@
  */
 import { S, uiHooks } from '../../core/document.js';
 import { V3, meshGroup, req3, setXray3 } from '../view3d/index.js';
-import { oaIsId, oaMatrix, oaReduced, oaState } from './open-anim.js';
+import { oaIsId, oaMatrix, oaReduced, oaState, oaSubs } from './open-anim.js';
 
 /** Clock of the animation, ms (the tests replace it to freeze the frames). */
 export const OA3 = { now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
@@ -25,8 +25,10 @@ function setMat(o, M) {
 function pose(id, now, force) {
   const E = ENTS.get(id);
   if (!E || !E.group) return;
-  for (const [gid, mv] of E.mv) {
-    const u = E.st.eased(gid, now);
+  const todo = [...E.mv].map(([g, m]) => [g, m, g]);
+  for (const q of E.subs || []) todo.push([q.grp, q.mv, q.owner]);
+  for (const [gid, mv, own] of todo) {
+    const u = E.st.eased(own, now);
     if (force || E.last.get(gid) !== u) {
       E.last.set(gid, u);
       const M = oaMatrix(mv, u);
@@ -41,7 +43,7 @@ function pose(id, now, force) {
         }
       });
     }
-    if (mv.links) {
+    if (mv.links && own === gid) {
       const k = mv.links.step(u);
       if (force || E.last.get(gid + 'L') !== k) {
         E.last.set(gid + 'L', k);
@@ -88,6 +90,7 @@ export function oa3Attach(e, group, moves, initOpen) {
     for (const m of moves) E.st.snap(m.gid, initOpen && !m.inner ? 1 : 0);
   }
   E.mv = new Map(moves.map(m => [m.gid, m]));
+  E.subs = oaSubs(moves);
   E.group = group;
   E.last = new Map();
   E.dyn = new Map();
@@ -164,7 +167,7 @@ export function oa3Pose(id, now) {
 }
 // a tap on a front of the selected product (view3d: pick3) opens or closes it alone
 uiHooks.frontTap = (e, grp) => {
-  const gid = grp && grp.endsWith('L') && !(ENTS.get(e.id) && ENTS.get(e.id).mv.has(grp)) ? grp.slice(0, -1) : grp;
+  const gid = grp && /[LM]$/.test(grp) && !(ENTS.get(e.id) && ENTS.get(e.id).mv.has(grp)) ? grp.slice(0, -1) : grp;
   return oa3One(e.id, gid);
 };
 /** «Рентген» of the furniture of the main 3D (the same switch as in «Показ ▾»). */

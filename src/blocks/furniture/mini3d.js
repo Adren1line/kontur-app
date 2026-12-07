@@ -18,7 +18,7 @@ import { S } from '../../core/document.js';
 import { add, clamp, mul } from '../../core/geom.js';
 import { mf3GL, mf3Normals } from '../plumbing/index.js';
 import { featureEdges, smoothNormals } from '../view3d/index.js';
-import { oaApply, oaApplyDir, oaIsId, oaMatrix, oaReduced, oaState } from './open-anim.js';
+import { oaApply, oaApplyDir, oaIsId, oaMatrix, oaReduced, oaState, oaSubs } from './open-anim.js';
 
 /** Opacity of the translucent shell (carcass, fronts, shelves) in the x-ray view. */
 const XR_OP = 0.15;
@@ -227,7 +227,9 @@ export function mini3D(A) {
       V.oa = oaState();
       V.last = new Map();
     }
-    V.mv = new Map((A.moves ? A.moves(e) : []).map(q => [q.gid, q]));
+    const mvs = A.moves ? A.moves(e) : [];
+    V.mv = new Map(mvs.map(q => [q.gid, q]));
+    V.subs = oaSubs(mvs);
     if (V.id !== e.id && A.initOpen && A.initOpen(e)) for (const [g, m] of V.mv) if (!m.inner) V.oa.snap(g, 1);
     V.last = new Map();
     V.pose(V.nowFn(), true);
@@ -432,7 +434,7 @@ export function mini3D(A) {
       }
     }
     if (!isFinite(best)) return null;
-    V.hitGrp = bestG && bestG.endsWith('L') && !V.mv.has(bestG) ? bestG.slice(0, -1) : bestG;
+    V.hitGrp = bestG && /[LM]$/.test(bestG) && !V.mv.has(bestG) ? bestG.slice(0, -1) : bestG;
     return A.pick(e, [o[0] + d[0] * best, o[1] + d[1] * best, o[2] + d[2] * best]);
   };
   /** Moves the groups to the poses of `now` (ms): a rigid motion of their rest vertices, the links of the hinges rebuilt by the angle. */
@@ -440,8 +442,11 @@ export function mini3D(A) {
     const R = V.gl;
     if (!R) return;
     const gl = R.gl;
-    for (const [gid, mv] of V.mv) {
-      const u = V.oa.eased(gid, now);
+    // the groups of the moves and the secondary groups that follow them (the middle rail of a runner): [group, move, the group whose progress it follows]
+    const todo = [...V.mv].map(([g, m]) => [g, m, g]);
+    for (const q of V.subs || []) todo.push([q.grp, q.mv, q.owner]);
+    for (const [gid, mv, own] of todo) {
+      const u = V.oa.eased(own, now);
       const same = !force && V.last.get(gid) === u;
       if (!same) {
         V.last.set(gid, u);
@@ -468,7 +473,7 @@ export function mini3D(A) {
             }
           }
       }
-      if (mv.links) {
+      if (mv.links && own === gid) {
         const k = mv.links.step(u);
         if (force || V.last.get(gid + 'L') !== k) {
           V.last.set(gid + 'L', k);

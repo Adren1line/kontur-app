@@ -166,6 +166,18 @@ export function oaMatrix(mv, u) {
 }
 
 /**
+ * The secondary groups of the moves (fh6): a move may carry `sub: [{ grp, local }]` — parts that follow the progress of the move by a motion of their own
+ * (the middle rail of a runner goes half the way of the drawer). Returns [{ owner: gid of the move, grp, mv: a move of its own for oaMatrix }].
+ * @param {object[]} moves moves of the builder
+ */
+export function oaSubs(moves) {
+  const r = [];
+  for (const m of moves)
+    for (const s of m.sub || []) r.push({ owner: m.gid, grp: s.grp, mv: { gid: s.grp, base: m.base, local: s.local } });
+  return r;
+}
+
+/**
  * The state of the groups of one product: progress 0…1 of each towards its target, in time. `now` is a time in ms (performance.now()).
  * @returns {object} { set, setAll, toggle, u, eased, target, busy, snap, allOpen, anyOpen }
  */

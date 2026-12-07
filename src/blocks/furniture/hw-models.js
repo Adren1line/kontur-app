@@ -276,14 +276,14 @@ export function hwCupPockets(pick, side, xi, yD, z0, zs) {
  * 'links' — only the two links turned for `ang` (into `mbP`).
  * Returns false while a model is not loaded (nothing is drawn: the caller keeps its graphics).
  */
-export function hwPutHinges(mbH, mbP, pick, side, xi, yD, z0, zs, ang = 0, parts = 'all') {
+export function hwPutHinges(mbH, mbP, pick, side, xi, yD, z0, zs, ang = 0, parts = 'all', mir = false) {
   const hm = libModel(pick.hinge.id),
     pm = libModel(pick.plate.id);
   if (!hm || !pm) return false;
   const L = side === 'L',
     dy = pick.hinge.meta.doorY,
     bx = pick.plate.meta.backX;
-  const flip = !L; // x → −x with y → −y keeps the winding; x → x with y → −y mirrors it
+  const flip = !L !== !!mir; // x → −x with y → −y keeps the winding; x → x with y → −y mirrors it
   const kin = pick.hinge.meta.kin;
   const P = kin ? hwHingePose(pick.hinge, ang) : null;
   const at = (fx, fy, fz, z) => [L ? xi - fx : xi + fx, yD - (fy - dy), z + fz];
@@ -345,10 +345,71 @@ export function hwPutDrawer(mb, rec, xc, W, y0, z0) {
   hwModelPut(mb, m, ['body'], (x, y, z) => [xc + sx(x), y0 + y, z0 + z], false);
   return true;
 }
+/** The runner record that has the moving parts cab / mid / drw (tools/gen-blum.js: Tandem 563), or null. Other runners (760H, the pairs 769R) are one body or a pair: not put. */
+function hwRunnerPick() {
+  return libModelsOf('furniture', 'runner').find(r => r.meta && r.meta.roles && r.meta.backX) || null;
+}
+/** The runner record when its file is loaded, otherwise null (the caller draws nothing: there was no runner graphics before). */
+export function hwRunnerModel() {
+  const r = hwRunnerPick();
+  return r && libModel(r.id) ? r : null;
+}
+/**
+ * The runners of a drawer from the model (fh6, Blum Tandem 563, one on each side panel): the rail `cab` stays on the panel, the carriage `drw` goes with the drawer
+ * (into `mbD`), the middle rail `mid` goes half the way (into `mbM`, a builder with its own group: the caller gives it dyMid = half of the shift of the drawer,
+ * the animation moves the group by the half of the travel). The length of the model (NL 533,4) is brought to nl between 100 and 500 mm of the rail (the front
+ * locking device and the rear hook keep their size: a convention). The panels stand at xa (left, inner face) and xb (right); the front end of the rails at y0,
+ * the rails go to −y; z0 is the underside of the lowest part.
+ * @param {object} mbC builder of the fixed part (the carcass)
+ * @param {object} mbM builder of the middle part
+ * @param {object} mbD builder of the drawer (front)
+ * @param {object} rec record from hwRunnerModel
+ * @param {{xa:number,xb:number,y0:number,z0:number,nl:number,dyMid?:number,grps?:object,keep?:object}} o place
+ * @returns {boolean} false while the model is not loaded
+ */
+export function hwPutRunners(mbC, mbM, mbD, rec, o) {
+  const m = libModel(rec.id);
+  if (!m) return false;
+  const W = rec.meta.backX,
+    [s1, s2] = rec.meta.stretch,
+    dL = o.nl - rec.meta.nlModel;
+  const ys = s => (s <= s1 ? s : s >= s2 ? s + dL : s1 + ((s - s1) * (s2 - s1 + dL)) / (s2 - s1));
+  const yAt = (fy, dy) => o.y0 - ys(-fy) + (dy || 0);
+  for (const sd of ['L', 'R']) {
+    const mapX = sd === 'R' ? fx => o.xb - (W - fx) : fx => o.xa + (W - fx);
+    const put = (mb, id, dy) => {
+      // the moving groups of the animation (open-anim.js): grps = { cab, mid, drw } the group of each part, keep = { C, M, D } the group left on the builders
+      if (o.grps) mb.grp(o.grps[id]);
+      hwModelPut(mb, m, [id], (fx, fy, fz) => [mapX(fx), yAt(fy, dy), o.z0 + fz], sd === 'L');
+    };
+    put(mbC, 'cab', 0);
+    put(mbM, 'mid', o.dyMid || 0);
+    put(mbD, 'drw', 0);
+  }
+  if (o.grps) {
+    mbC.grp(o.keep.C);
+    mbM.grp(o.keep.M);
+    mbD.grp(o.keep.D);
+  }
+  return true;
+}
 /** Key for the 3D cache of the furniture: how many Blum models are loaded (the 3D is rebuilt when a file arrives). */
 export function hwReady() {
   let n = 0;
-  for (const t of ['hinge', 'plate', 'drawer', 'profile', 'holder', 'damper', 'tipon', 'servo', 'leg', 'shelfsup'])
+  for (const t of [
+    'hinge',
+    'plate',
+    'drawer',
+    'runner',
+    'profile',
+    'holder',
+    'damper',
+    'tipon',
+    'servo',
+    'leg',
+    'shelfsup',
+    'screw'
+  ])
     for (const m of libModelsOf('furniture', t)) if (libModelReady(m.id)) n++;
   return n;
 }
@@ -527,7 +588,9 @@ function hwFootPut(mb, x, y, z0, z1, map = (a, b, c) => [a, b, c]) {
  * @returns {number} number of feet put
  */
 export function hwFeetPut(mb, b, z1, ins = 40) {
+  mb.hw(true);
   for (const x of [b[0] + ins, b[2] - ins]) for (const y of [b[1] + ins, b[3] - ins]) hwFootPut(mb, x, y, 0, z1);
+  mb.hw(false);
   return 4;
 }
 /* ---------- fm3: BLUMOTION and TIP-ON of the doors, TIP-ON BLUMOTION and SERVO-DRIVE of the drawers ---------- */

@@ -2085,5 +2085,27 @@
     "furniture",
     "catalog",
     "view3d"
+  ],
+  "1142-furniture-runners-model.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1143-furniture-hw-visible-browser.test.js": [
+    "furniture",
+    "view3d",
+    "views"
+  ],
+  "1144-furniture-bill-same.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1145-confirmat-model.test.js": [
+    "furniture"
+  ],
+  "1146-drill-bores.test.js": [
+    "furniture"
+  ],
+  "1147-drill-bores-browser.test.js": [
+    "furniture"
   ]
 }

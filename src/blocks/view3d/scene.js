@@ -29,6 +29,8 @@ export const V3 = {
   edges: true,
   /** «Рентген» of the furniture: what is not hardware is translucent (applySel3D), the hardware stays solid */
   xray: false,
+  /** Hardware (mesh.hw) on show: the «Фурнитура» switch of «Показ ▾»; hardware stays when the shell is hidden or faded. */
+  hw: true,
   need: false
 };
 /** Mutable state of this module that other modules read or change. */
@@ -260,6 +262,7 @@ const lodBox = new WeakMap();
 export function lodOk(o) {
   const L = o.userData && o.userData.lod;
   if (!L || !o.parent || o.parent.userData.lodNear == null) return true;
+  if (L === 'n' && V3.xray && o.userData.hw) return true;
   return (L === 'n') === !!o.parent.userData.lodNear;
 }
 /** Shows the near or the far parts of every object by its distance to the camera. */
@@ -288,7 +291,8 @@ export function lodApply() {
       for (const m of gg.children) {
         const L = m.userData.lod;
         if (!L) continue;
-        const show = L === 'n' ? near : !near;
+        // the x-ray keeps the small hardware parts at any distance
+        const show = L === 'n' ? near || (V3.xray && !!m.userData.hw) : !near;
         m.visible = m.userData.edge ? show && V3.edges : show;
       }
     }

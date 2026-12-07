@@ -2,7 +2,7 @@
 export { cbDefaults } from './cabinets.js';
 export { cwView, openCasework } from './casework-ui.js';
 export { cwCreate, cwGeom, cwNiche } from './casework.js';
-export { DR_K, drHardware } from './drilling.js';
+export { DR_K, drBores, drHardware, drillUnit } from './drilling.js';
 export {
   FD_KERF,
   FD_SHEET,

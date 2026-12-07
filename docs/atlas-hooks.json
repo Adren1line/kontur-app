@@ -4156,6 +4156,43 @@
       "nav": true,
       "rules": [],
       "from": "fa4, 2026-12-07"
+    },
+    {
+      "id": "nav-furniture-runners-visible",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "Направляющие Blum под ящиками (части cab / mid / drw, анимация) и видимость фурнитуры (рентген, «Показ ▾» → «Фурнитура»)",
+      "when": "Поменять направляющие ящиков, их части и ход; кухня: петли и ящики моделями; почему фурнитура пропадает в рентгене, при скрытом корпусе, на расстоянии",
+      "where": "tools/gen-blum.js (ветка `runner`: parts cab / mid / drw, axes x,-y,z, meta.roles / backX / nlModel / stretch); furniture/hw-models.js: `hwRunnerPick`, `hwRunnerModel`, `hwPutRunners(mbC, mbM, mbD, rec, {xa, xb, y0, z0, nl, dyMid, grps, keep})`; вызовы: casework.js `cwMeshes` (фронты ящиков и `idrawer`), cabinets.js `cabBuild`, kitchen.js `kitBuild` (+ `kitHingesPut`, `kitMove(…, hg)`); анимация: `move.sub = [{grp: gid+'M', local}]`, open-anim.js `oaSubs`, mini3d.js `V.pose`, open-anim-3d.js `pose`; видимость: view3d/scene.js (`V3.hw`, `lodApply`, `lodOk`), views/views.js `sceneVis` (hw не скрывается категориями), view3d/build.js `applySel3D` и кнопка `data-a=\"hw\"` в «Показ ▾» (index.html), core/mesh.js `meshes()` (lite не отбрасывает hw с lod 'n')",
+      "how": "Модель одна (Tandem 563, правая, зеркалится на левую боковину); система ящика (`cfg.drawer`) на выбор не влияет; длина растягивается между 100 и 500 мм шины под NL (условность). Каретка `drw` в группе ящика, средняя `mid` в группе `gid + 'M'` едет на 0,5·ход, `cab` неподвижна; в статике при `showOpen` mid на 0,35·NL. Группа с суффиксом M/L при щелчке отображается на ящик (`/[LM]$/`). Кухня: петли — `hwHingeZs(L, hingesFor)`, угол 95°, планки и звенья в `SBp.F`, чашка в группе двери. Все детали фурнитуры — `mb.hw(true)` (`hwModelPut`, подпятники `hwFeetPut`). Корпус, скрытый целиком (слой, «скрыть»), прячет и свою фурнитуру. Тесты 1142–1144; спецификация не менялась",
+      "tests": [
+        "1142-furniture-runners-model",
+        "1143-furniture-hw-visible-browser",
+        "1144-furniture-bill-same"
+      ],
+      "nav": true,
+      "rules": [],
+      "from": "fh6, 2026-12-07"
+    },
+    {
+      "id": "nav-furniture-drill-3d",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "Булевы вырезы под фурнитуру и конфирматы моделью в 3D мебели (присадка → отверстия в панелях)",
+      "when": "Добавить вид отверстия в 3D деталей мебели, поменять конфирмат / заглушку, показать, что фурнитура сидит в вырезе, а не проваливается в деталь",
+      "where": "core/mesh.js: `mb.bores([{p, a, s, prof | r+d, thru}])` — круглые отверстия с профилем (стенка, конус, ступень) в любой пласти и в торце `box` (`pockets` — частный случай грани −y); furniture/drilling.js: `drBores(parts, off)` (отверстия присадки → вырезы 3D; метка `sd` у отверстия — сторона пласти), `drConfFace()` (зенковка головки из `meta.drill.face` модели); furniture/drill-3d.js: `dr3Drill`, `dr3Box` (вырезанная панель только вблизи, lod 'n'; издали и на телефоне — простой параллелепипед), `dr3Screws` (конфирмат + заглушка в каждом отверстии с головкой); зовут `cwMeshes` (casework.js) и `cabBuild` (cabinets.js; там же чашки петель дверей — `mb.pockets`). Кухня (`kitBuild`, призмы) — не подключена",
+      "how": "одна правда — присадка `drillUnit`: отверстие появилось в присадке → появилось и в 3D (виды `conf bolt dowel cam pin plate run`, фасады режутся своими `pockets`); модель конфирмата — тип `screw` (`tools/gen-confirmat.js`, таблица размеров вверху, `meta.drill`, `meta.fit`); головка стоит заподлицо в пласти противоположной стыку, ось на оси отверстия; число конфирматов в 3D = число отверстий головки в присадке (в спецификации изделия `cwHardware` число своё)",
+      "tests": [
+        "1145-confirmat-model",
+        "1146-drill-bores",
+        "1147-drill-bores-browser"
+      ],
+      "nav": true,
+      "rules": []
     }
   ]
 }

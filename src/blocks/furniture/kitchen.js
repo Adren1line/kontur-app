@@ -22,11 +22,20 @@ import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openFurnDraw } from './furniture-drawings.js';
-import { hwLegNote, hwLegsPut } from './hw-models.js';
+import {
+  hwDoorMotion,
+  hwHingePick,
+  hwHingeZs,
+  hwLegNote,
+  hwLegsPut,
+  hwPutHinges,
+  hwPutRunners,
+  hwRunnerModel
+} from './hw-models.js';
 import { K3, drawKitchen3D, k3Btns, k3Draw } from './kitchen-3d.js';
 import { KFS, KHC, kitApplianceShape, kitFrontPanel, kitGola, kitHandleShape, kitSub } from './kitchen-fronts.js';
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
-import { oaRotX, oaRotZ, oaShift, oaTravel } from './open-anim.js';
+import { oaRotX, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partCarcass, partCol, partsEditor, partsMesh } from './parts-editor.js';
 
 /* кухня: зона по стенам (прямая, Г, П), модули в отдельном конструкторе — нижние, навесные, пеналы, техника;
@@ -513,19 +522,65 @@ export function kitTopHoles(e, it) {
  * Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge
  * edge (95°), a drawer comes out by 0.9·NL, a flap of a lift goes up, a dishwasher door folds down. `xf` takes the run to the world.
  */
-function kitMove(A, gid, f, it, xf, d, ft, nl) {
+function kitMove(A, gid, f, it, xf, d, ft, nl, hg) {
   const base = (x, y, z) => xf(it.s0 + x, y, z);
   const mv = { gid, kind: f.kind, base };
   const py = d + ft;
-  if (f.kind === 'drawer') mv.local = u => oaShift(0, oaTravel(nl) * u, 0);
-  else if (f.kind === 'flap') mv.local = u => oaRotX(py, f.z1, -1.2 * u);
-  else if (f.kind === 'dw') mv.local = u => oaRotX(py, f.z0, -1.5 * u);
-  else {
-    const sg = f.hinge === 'R' ? -1 : 1,
-      ang = (95 * Math.PI) / 180;
-    mv.local = u => oaRotZ(f.hinge === 'R' ? f.x1 : f.x0, py, ang * sg * u);
+  if (f.kind === 'drawer') {
+    mv.local = u => oaShift(0, oaTravel(nl) * u, 0);
+    // the middle rail of the runner goes half the way (group gid + 'M')
+    mv.sub = [{ grp: gid + 'M', local: u => oaShift(0, oaTravel(nl) * 0.5 * u, 0) }];
+  } else if (f.kind === 'door' && hg && hwDoorMotion(hg.hp, f.hinge, hg.xi, d, hg.ang)) {
+    // fh6: the door goes as its CLIP hinges do (the cup rides with the door, the links are rebuilt by the angle)
+    mv.local = u => hwDoorMotion(hg.hp, f.hinge, hg.xi, d, hg.ang * u);
+    mv.ang = hg.ang;
+    mv.links = {
+      grp: gid + 'L',
+      step: u => oaStep(hg.ang, u) * 1000,
+      build: u => {
+        const lb = MB(base);
+        lb.grp(gid + 'L');
+        hwPutHinges(lb, lb, hg.hp, f.hinge, hg.xi, d, f.z0, hg.zs, hg.ang * u, 'links', hg.mir);
+        return lb.meshes();
+      }
+    };
+  }
+  if (!mv.local) {
+    if (f.kind === 'flap') mv.local = u => oaRotX(py, f.z1, -1.2 * u);
+    else if (f.kind === 'dw') mv.local = u => oaRotX(py, f.z0, -1.5 * u);
+    else {
+      const sg = f.hinge === 'R' ? -1 : 1,
+        ang = (95 * Math.PI) / 180;
+      mv.local = u => oaRotZ(f.hinge === 'R' ? f.x1 : f.x0, py, ang * sg * u);
+    }
   }
   A.moves.push(mv);
+}
+/**
+ * CLIP hinges of a kitchen door from the Blum models (fh6), the same places as the corpus (hwHingeZs by hingesFor): the cup into `F` (rides with the door,
+ * the group of F), the plate and the arm into `Fp` (stay on the panel), the links in the closed pose into `Fp` (group gid + 'L' with the animation).
+ * @param {object} F builder of the door (module frame)
+ * @param {object} Fp builder of the carcass (module frame)
+ * @param {object} f front
+ * @param {number} w width of the module
+ * @param {number} d y of the back of the door
+ * @param {boolean} mir the run is mirrored
+ * @param {string} gid group of the door, '' without the animation
+ * @returns {object|null} { hp, xi, zs, ang, mir } for kitMove, or null while the model is not loaded
+ */
+function kitHingesPut(F, Fp, f, w, d, mir, gid) {
+  const xi = f.hinge === 'L' ? (f.x0 < 5 ? 16 : f.x0 - 1.5 + 8) : f.x1 > w - 5 ? w - 16 : f.x1 + 1.5 - 8;
+  const hp = hwHingePick(f.hinge === 'L' ? xi - f.x0 : f.x1 - xi);
+  if (!hp) return null;
+  const L = f.z1 - f.z0;
+  const zs = hwHingeZs(L, hingesFor(L, f.x1 - f.x0), []);
+  if (!hwPutHinges(F, Fp, hp, f.hinge, xi, d, f.z0, zs, 0, gid ? 'rest' : 'all', mir)) return null;
+  if (gid) {
+    Fp.grp(gid + 'L');
+    hwPutHinges(Fp, Fp, hp, f.hinge, xi, d, f.z0, zs, 0, 'links', mir);
+    Fp.grp('');
+  }
+  return { hp, xi, zs, ang: (95 * Math.PI) / 180, mir };
 }
 /**
  * The meshes of the kitchen into `mb`. With `o.anim` the fronts that open are tagged as groups (mesh.grp = 'k' + the module id + '_' + the
@@ -561,6 +616,8 @@ export function kitBuild(e, mb, o) {
       hk = ['bar', 'edge', 'knob'].includes(c.handle) ? c.handle : null,
       hcol = c.hcol || '#1c1c1c';
     SUBS.push(SB);
+    const SBp = kitSub(mb, xf, it.s0); // the parts of the Blum hardware that stay on the carcass (hinge plates, runners)
+    SUBS.push(SBp);
     const custom = !!m.parts;
     if (custom) partsMesh(mb, m.parts, c, B);
     if (it.row === 'low') {
@@ -626,9 +683,27 @@ export function kitBuild(e, mb, o) {
             F.hw(false);
           }
           F.grp('');
+          // fh6: CLIP hinges of the doors and the Blum runners of the drawers from the models (the same places as in the corpus)
+          let hg = null;
+          if (f.kind === 'door') {
+            F.grp(gid);
+            hg = kitHingesPut(F, SBp.F, f, w, cd, kitXFlip(it.r), gid);
+            F.grp('');
+          }
+          const nl = BLUM_NL(cd);
+          const rn = f.kind === 'drawer' ? hwRunnerModel() : null;
+          if (rn)
+            hwPutRunners(SBp.F, SBp.F, SBp.F, rn, {
+              xa: 16,
+              xb: w - 16,
+              y0: cd - 4,
+              z0: f.z0 + 22,
+              nl,
+              grps: { cab: '', mid: gid ? gid + 'M' : '', drw: gid },
+              keep: { C: '', M: '', D: '' }
+            });
           if (gid) {
-            const nl = BLUM_NL(cd);
-            kitMove(A, gid, f, it, xf, cd, ft, nl);
+            kitMove(A, gid, f, it, xf, cd, ft, nl, hg);
             if (f.kind === 'drawer') {
               // the box of the drawer behind its front, it comes out with it (only in the animation: closed it is hidden in the carcass)
               mb.tag('Ящик (корпус выдвижной)');
@@ -734,7 +809,13 @@ export function kitBuild(e, mb, o) {
           F.hw(false);
         }
         F.grp('');
-        if (gid) kitMove(A, gid, f, it, xf, d, ft, 0);
+        let hg = null;
+        if (f.kind === 'door') {
+          F.grp(gid);
+          hg = kitHingesPut(F, SBp.F, f, w, d, kitXFlip(it.r), gid);
+          F.grp('');
+        }
+        if (gid) kitMove(A, gid, f, it, xf, d, ft, 0, hg);
       }
     }
   }

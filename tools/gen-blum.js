@@ -1005,6 +1005,23 @@ function build(F) {
       J.name = 'Направляющая TANDEM 563, правая, 21 in';
       meta.nlInch = 21;
       meta.nlNote = '21 in = 533,4 мм по имени файла; длина по геометрии больше (включает задний кронштейн)';
+      // fh6: the runner is three moving parts (the file has them as separate bodies, numbered as the baker does, per material):
+      // cab — the rail on the side panel (mat0, body 0: 387 mm, the plate at X ≈ 82); mid — the middle rail (mat0, body 3: 444 faces, Y 93…532);
+      // drw — the carriage with the front locking device and the rear hook (the rest). The file is the closed pose, the front at Y = 0,
+      // the panel plane X = backX; axes: the interior goes to −Y as in the drawer models (the front at Y = 0, the back at −545)
+      const tag = k => 'Blum Tandem 563 направляющая, ' + k;
+      J.parts = [
+        { id: 'cab', tag: tag('корпусная часть'), select: { mat: 'mat0', comp: [0] } },
+        { id: 'mid', tag: tag('средняя часть'), select: { mat: 'mat0', comp: [3] } },
+        { id: 'drw', tag: tag('кареточная часть'), select: {} }
+      ];
+      J.axes = ['x', '-y', 'z'];
+      meta.backX = r1(bb.hi[0]);
+      meta.roles = { cab: 'неподвижная, на боковине', mid: 'средняя, ход 1/2', drw: 'кареточная, едет с ящиком, ход полный' };
+      meta.rolesNote = 'роли по геометрии: связные тела файла (корпусная шина 0…387 мм, средняя 93…532, каретка 64…545 с передним фиксатором и задним крючком); каталог Blum не проверялся — условно';
+      meta.nlModel = 533.4;
+      meta.stretch = [100, 500];
+      meta.stretchNote = 'условность: между 100 и 500 мм длины шины растягиваются / сжимаются до нужной NL, передний фиксатор и задний крючок не меняются';
     } else {
       J.art = name;
       J.series = 'TANDEM';

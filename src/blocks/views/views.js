@@ -975,6 +975,8 @@ export function sceneVis(X) {
   const run = (root, e) =>
     undo.push(
       applyVis(root, m => {
+        // hardware stays when the shell is hidden or faded (the «Фурнитура» switch of «Показ ▾» hides it)
+        if (m.userData.hw && V3.hw !== false) return 'on';
         const p = m.userData.part;
         if (p && parts[p] && parts[p] !== 'on') return parts[p];
         return cats[entCat(e, p)];

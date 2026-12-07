@@ -11,7 +11,7 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2360 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:531 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1279 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1286 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 
 ## guardChange
@@ -84,7 +84,7 @@
 | `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:513) | src/blocks/view3d/flow-fx.js:872 | view3d | routing 1, view3d 1 |
 | `uiHooks.flowInfoOf` | flowInfoOf (src/blocks/routing/flow-path.js:204) | src/blocks/routing/flow-path.js:221 | routing | view3d 1, views 1 |
 | `uiHooks.flowPathOf` | flowPathOf (src/blocks/routing/flow-path.js:163) | src/blocks/routing/flow-path.js:180 | routing | view3d 1, views 1 |
-| `uiHooks.frontTap` | (встроена) | src/blocks/furniture/open-anim-3d.js:166 | furniture | view3d 1 |
+| `uiHooks.frontTap` | (встроена) | src/blocks/furniture/open-anim-3d.js:169 | furniture | view3d 1 |
 | `uiHooks.issuesFresh` | issuesFresh (src/blocks/checks/validation.js:106) | src/blocks/checks/validation.js:111 | checks | view3d 1 |
 | `uiHooks.issuesNow` | issuesNow (src/blocks/checks/validation.js:102) | src/blocks/checks/validation.js:110 | checks | view3d 1 |
 | `uiHooks.lastWt` | lastWt (src/blocks/building/walls/wall-current.js:28) | src/blocks/building/walls/wall-current.js:59 | building | model 1 |
@@ -157,7 +157,7 @@
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
-| 60 | (встроена) | src/blocks/furniture/cabinets.js:896 | furniture |
+| 60 | (встроена) | src/blocks/furniture/cabinets.js:958 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |

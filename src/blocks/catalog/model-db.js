@@ -7600,21 +7600,33 @@ export const LIBMODELS = [
     name: 'Направляющая TANDEM 563, правая, 21 in',
     def: false,
     file: 'blum-tandem563-right-21in.kmb',
-    bbox: [0, 0, 0, 82.35, 545, 51.1],
+    bbox: [0, -545, 0, 82.35, 0, 51.1],
     tris: 5796,
-    parts: ['body'],
+    parts: ['cab', 'mid', 'drw'],
     meta: {
       size: [82.3, 545, 51.1],
       kind: 'runner',
       lenAxis: 'y',
       len: 545,
       nlInch: 21,
-      nlNote: '21 in = 533,4 мм по имени файла; длина по геометрии больше (включает задний кронштейн)'
+      nlNote: '21 in = 533,4 мм по имени файла; длина по геометрии больше (включает задний кронштейн)',
+      backX: 82.3,
+      roles: {
+        cab: 'неподвижная, на боковине',
+        mid: 'средняя, ход 1/2',
+        drw: 'кареточная, едет с ящиком, ход полный'
+      },
+      rolesNote:
+        'роли по геометрии: связные тела файла (корпусная шина 0…387 мм, средняя 93…532, каретка 64…545 с передним фиксатором и задним крючком); каталог Blum не проверялся — условно',
+      nlModel: 533.4,
+      stretch: [100, 500],
+      stretchNote:
+        'условность: между 100 и 500 мм длины шины растягиваются / сжимаются до нужной NL, передний фиксатор и задний крючок не меняются'
     },
     ports: [],
     pk: 'furniture-runner',
     o: 412088,
-    n: 55012
+    n: 55596
   },
   {
     id: 'blum-tandembox-antaro-m-nl270',
@@ -8412,6 +8424,109 @@ export const LIBMODELS = [
     pk: 'electrical-din',
     o: 0,
     n: 448440
+  },
+  {
+    id: 'confirmat-7x50',
+    section: 'furniture',
+    type: 'screw',
+    brand: 'уточнить',
+    series: 'Конфирмат (евровинт) 7×50',
+    art: 'уточнить',
+    name: 'Конфирмат 7×50, потайная головка, SW4',
+    def: true,
+    file: 'confirmat-7x50.kmb',
+    bbox: [-5, -5, -50, 5, 5, 0],
+    tris: 4376,
+    parts: ['screw'],
+    meta: {
+      kind: 'confirmat',
+      pair: 'confirmat-cap-12',
+      size: {
+        L: 50,
+        d: 7,
+        headD: 10,
+        headH: 4,
+        neck: 10,
+        thread: 40,
+        sw: 4,
+        socketDepth: 3,
+        root: 4.6,
+        pitch: 2.5
+      },
+      drill: {
+        face: {
+          d: 7,
+          head: 10,
+          rim: 2.5,
+          headH: 4
+        },
+        edge: {
+          d: 5,
+          extra: 2
+        }
+      },
+      fit: {
+        head: [10, 4],
+        neck: [7, 10],
+        root: [4.6, 40]
+      },
+      src: 'Würth 027612750 (eshop.wuerth.ee), Häfele 264.43.160, fastenright.com (confirmat SW4, отверстие Ø5)',
+      note: 'Длина 50, d 7, Ø головки 10, шейка 10, резьба 40, SW4 — страницы Würth и Häfele; высота головки 4 (бортик 2,5 + конус 90°), глубина гнезда 3, Ø сердечника 4,6, шаг 2,5, площадка 0,3 и конец Ø3,8 — оценка по виду (источники их не дают). Резьба — кольцами (профиль вращения). Цилиндрическая головка Ø13 (Häfele 264.43.140) не моделируется. Начало — ось на плоскости пласти, головка заподлицо, +Z наружу, винт идёт в −Z.'
+    },
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 7,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'ось винта в плоскости пласти; винт идёт в −Z'
+      }
+    ],
+    pk: 'furniture-runner',
+    o: 467684,
+    n: 39916
+  },
+  {
+    id: 'confirmat-cap-12',
+    section: 'furniture',
+    type: 'screw',
+    brand: 'уточнить',
+    series: 'Конфирмат (евровинт) 7×50',
+    art: 'уточнить',
+    name: 'Заглушка конфирмата Ø12',
+    def: false,
+    file: 'confirmat-cap-12.kmb',
+    bbox: [-6, -6, 0, 6, 6, 1.3],
+    tris: 256,
+    parts: ['cap'],
+    meta: {
+      kind: 'cap',
+      pair: 'confirmat-7x50',
+      size: {
+        D: 12,
+        h: 1.3
+      },
+      src: 'задание fc6: колпачок Ø12–14',
+      note: 'Ø12 — нижний предел «Ø12–14» из задания, высота и купол — оценка; лежит на пласти над головкой, цвет берётся у плиты. Начало — центр на плоскости пласти, +Z наружу.'
+    },
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 12,
+        p: [0, 0, 0],
+        dir: [0, 0, -1],
+        align: false,
+        mirrorX: false,
+        n: 'центр колпачка на пласти'
+      }
+    ],
+    pk: 'furniture-runner',
+    o: 507600,
+    n: 2792
   },
   {
     id: 'daniel-oasis-douche',
@@ -40495,8 +40610,8 @@ export const LIBPACKS = {
     h: 'c900a76b3b812508'
   },
   'furniture-runner': {
-    n: 467100,
-    h: '9ba598957c42fc4f'
+    n: 510392,
+    h: '71418892e16f9dc5'
   },
   'furniture-servo': {
     n: 488908,

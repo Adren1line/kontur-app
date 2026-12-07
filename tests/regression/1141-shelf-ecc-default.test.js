@@ -1,6 +1,6 @@
 // fe5: the default does not change. A casework item without cfg.shelfFix (an old project) and with shelfFix '' has the same bill, the same drilling (every hole), the same
 // checks and the same 3D (vertex for vertex) as before, with the models of the supports loaded or not; a stored project keeps the choice (JSON); the choice of a view
-// changes only the supports (the carcass meshes are the same).
+// changes only the supports (the carcass meshes are the same; fc6: but for the bored near panels).
 (async () => {
   try {
     const path = require('path');
@@ -41,11 +41,13 @@
     ok(snap() === a0, 'models loaded: the default is the same');
     // the choice only adds the supports: the carcass meshes (everything but the supports) are the same
     const isSup = m => /корпус \(пластик\)|Эксцентрик полкодержателя|Штифт-винт полкодержателя|Шток стяжки/.test(m.tag || '');
-    const base = cwMeshes(w).filter(m => !isSup(m)).length;
+    // (fc6: the panels with the holes of the drilling are near-only meshes, lod 'n': the holes of the eccentrics change them; the plain far panels stay the same)
+    const rest = m => !isSup(m) && m.lod !== 'n';
+    const base = cwMeshes(w).filter(rest).length;
     for (const f of ['housing', 'cam']) {
       w.cfg.shelfFix = f;
       const ms = cwMeshes(w);
-      ok(ms.filter(isSup).length > 0 && ms.filter(m => !isSup(m)).length === base, f + ': only the supports are added');
+      ok(ms.filter(isSup).length > 0 && ms.filter(rest).length === base, f + ': only the supports are added');
     }
     // the project file keeps the choice
     w.cfg.shelfFix = 'cam';

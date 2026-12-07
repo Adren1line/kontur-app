@@ -17,12 +17,14 @@ import { LP, devF, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { dr3Box, dr3Drill, dr3Screws } from './drill-3d.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
   HW_DMP,
   HW_DOPEN,
   HW_TIP,
   HW_TIPPOS,
+  hwCupPockets,
   hwDoorDamperRows,
   hwDoorMotion,
   hwDrawerExtra,
@@ -36,12 +38,14 @@ import {
   hwLegsPut,
   hwPutDamper,
   hwPutHinges,
+  hwPutRunners,
   hwPutServoBase,
   hwPutServoDrive,
   hwPutTipBm,
   hwPutTipOn,
   hwReady,
   hwRodPut,
+  hwRunnerModel,
   hwServoWatts,
   hwTipBmPick,
   hwTipOnAdapterRow,
@@ -416,14 +420,43 @@ function cabBuild(c, mb, R, A) {
     if (c.legs) hwLegsPut(mb, [0, 0, c.w, c.d], -100, 0);
     return;
   }
+  // the drilling in 3D (drill-3d.js): the holes of the parts are cut into the panels, the confirmats stand in them
+  const drW = R.parts.filter(p => p.box).map(p => ({ ...p, _src: p })),
+    drB = new Map();
+  for (const [w, list] of dr3Drill(
+    drW,
+    { join: c.join === 'minifix' ? 'minifix' : 'conf', shelfFix: c.shelfFix, handle: c.handle },
+    [0, 0, 0]
+  ))
+    drB.set(w._src, list);
   for (const p of R.parts) {
     if (p.grp === 'Фасады') continue;
     mb.tag(p.name);
     const b = p.box;
+    // the bottom and the back wall of a drawer go out with its front (the group of the front)
+    if (A && p.grp === 'Ящики') {
+      const fi = R.fronts.findIndex(
+        q =>
+          q.kind === 'drawer' &&
+          b[2] >= q.z0 - 1 &&
+          b[2] <= q.z1 &&
+          (b[0] + b[3]) / 2 >= q.x0 &&
+          (b[0] + b[3]) / 2 <= q.x1
+      );
+      if (fi >= 0) mb.grp('c' + fi);
+    }
     mb.box(b[0], b[1], b[2], b[3], b[4], b[5], p.mat === 'hdf' ? '#d8d0c2' : p.grp === 'Ящики' ? '#e7e2da' : col);
+    if (A) mb.grp('');
+    dr3Box(mb, b, p.mat === 'hdf' ? '#d8d0c2' : p.grp === 'Ящики' ? '#e7e2da' : col, drB.get(p));
     // eccentric supports of the shelves (cfg.shelfFix, shelf-ecc.js)
-    if (sfFix(c) && /^Полка( над штангой)?$/.test(p.name)) sfPut(mb, b, c.shelfFix);
+    if (
+      sfFix(c) &&
+      /^Полка( над штангой)?$/.test(p.name) &&
+      drW.some(w => w._src === p && (w.holes || []).some(h => h.k === 'cam'))
+    )
+      sfPut(mb, b, c.shelfFix); // only where the drilling has the hole
   }
+  dr3Screws(mb, drB, col);
   const servoDone = new Set();
   for (const f of R.fronts) {
     if (f.kind === 'rod') {
@@ -437,7 +470,18 @@ function cabBuild(c, mb, R, A) {
     mb.tag(f.kind === 'door' ? 'Фасады распашные' : 'Фасады ящиков');
     const gid = A ? 'c' + R.fronts.indexOf(f) : '';
     if (gid) mb.grp(gid);
+    // the cups of the hinges sit in round pockets of the door (as in casework.js)
+    const hp0 = f.kind === 'door' ? cabHingePick(c, R, f) : null;
+    if (hp0) {
+      const zs0 = hwHingeZs(
+        f.z1 - f.z0,
+        hingesFor(f.z1 - f.z0, f.x1 - f.x0),
+        hwHingeBlocks(R.parts, null, f.hinge, cabHingeX(c, R, f), c.d, f.z0)
+      );
+      mb.pockets(hwCupPockets(hp0, f.hinge, cabHingeX(c, R, f), c.d, f.z0, zs0));
+    }
     mb.box(f.x0, c.d, f.z0, f.x1, c.d + 18, f.z1, fcol);
+    mb.pockets(null);
     const mv = gid ? { gid, kind: f.kind, base: A.xf } : null;
     if (f.kind === 'door') {
       const hp = cabHingePick(c, R, f);
@@ -493,7 +537,25 @@ function cabBuild(c, mb, R, A) {
       if (gid) mb.grp('');
       cabDrawerExtras(c, mb, R, f, servoDone);
       if (gid) mb.grp(gid);
-      if (mv) mv.local = u => oaShift(0, oaTravel(f.NL || 450) * u, 0);
+      // the Blum runners from the model (fh6): the rail on the panels, the middle rail half the way, the carriage with the drawer
+      const rn = hwRunnerModel();
+      if (rn) {
+        const sx0 = R.t + (f.sec | 0) * (R.sw + R.t);
+        hwPutRunners(mb, mb, mb, rn, {
+          xa: sx0,
+          xb: sx0 + R.sw,
+          y0: c.d - 10,
+          z0: f.z0 + 22,
+          nl: f.NL || 450,
+          grps: { cab: '', mid: gid ? gid + 'M' : '', drw: gid },
+          keep: { C: gid, M: gid, D: gid }
+        });
+      }
+      if (mv) {
+        const tr = oaTravel(f.NL || 450);
+        mv.local = u => oaShift(0, tr * u, 0);
+        mv.sub = [{ grp: gid + 'M', local: u => oaShift(0, tr * 0.5 * u, 0) }];
+      }
     }
     if (mv) A.moves.push(mv);
     mb.hw(true);

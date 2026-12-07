@@ -493,6 +493,190 @@ export function MB(xf) {
     });
     return true;
   };
+  /**
+   * Bores (round holes with a profile) cut into the boxes that follow (mb.bores): [{ p: [x, y, z], a, s, prof, thru }] — `p` the centre of the
+   * hole in the plane of the face it enters, `a` the axis of the hole (0 x, 1 y, 2 z), `s` the outward normal of that face along the axis (±1),
+   * `prof` [[r, depth]…] the profile from the opening inwards (a wall where r stays, a cone where it falls, a floor ring where the depth stays),
+   * `thru` — the hole goes through the whole box (the last point is taken to the opposite face, which gets the opening too).
+   */
+  let BR = [];
+  /** Segments of the circle of a bore of radius r: coarse (a few hundred bores in a wardrobe), the cup of a hinge finer. */
+  const boreSeg = r => (r <= 3.2 ? 10 : r <= 8 ? 14 : r <= 20 ? 24 : 32);
+  /** Triangle (p, q, r) wound so that its normal looks along `hint`. */
+  const triN = (a, p, q, r, hint) => {
+    const u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]],
+      w = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
+    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    if (n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] < 0) tri(a, p, r, q);
+    else tri(a, p, q, r);
+  };
+  /**
+   * The bores of BR (and the pockets of PK, which are bores of the back face) that fall on the faces of the box lo…hi:
+   * a Map 'ia,s' → [{ u, v, r, prof, entry, th }] (the circle of the opening lies inside the face).
+   */
+  const boresOnBox = (lo, hi) => {
+    const all = BR.slice();
+    for (const k of PK)
+      all.push({
+        p: [k.x, k.y, k.z],
+        a: 1,
+        s: -1,
+        prof: [
+          [k.r, 0],
+          [k.r, k.d]
+        ],
+        thru: false,
+        pk: true
+      });
+    const out = new Map();
+    for (const b of all) {
+      const ia = b.a,
+        th = hi[ia] - lo[ia];
+      const ib = (ia + 1) % 3,
+        ic = (ia + 2) % 3;
+      const pr = b.prof.map(q => [q[0], q[1]]);
+      if (b.thru) {
+        pr[pr.length - 1][1] = th;
+        while (pr.length > 2 && pr[pr.length - 2][1] >= th - 1e-6) pr.splice(pr.length - 2, 1);
+      } else {
+        const lim = Math.max(1, th - 1);
+        for (const q of pr) q[1] = Math.min(q[1], lim);
+      }
+      for (const entry of b.thru ? [true, false] : [true]) {
+        const sg = entry ? b.s : -b.s;
+        const plane = sg > 0 ? hi[ia] : lo[ia];
+        const want = entry ? b.p[ia] : b.p[ia] + sg * th;
+        if (Math.abs(plane - want) > 0.3) continue;
+        const sd = sg > 0 ? 1 : 0;
+        const u0 = sg > 0 ? ib : ic,
+          v0 = sg > 0 ? ic : ib;
+        const r = entry ? pr[0][0] : pr[pr.length - 1][0];
+        const cu = b.p[u0],
+          cv = b.p[v0];
+        if (cu - r <= lo[u0] + 0.2 || cu + r >= hi[u0] - 0.2 || cv - r <= lo[v0] + 0.2 || cv + r >= hi[v0] - 0.2)
+          continue;
+        const key = ia + ',' + sd;
+        if (!out.has(key)) out.set(key, []);
+        out.get(key).push({ u: cu, v: cv, r, prof: pr, entry, th, thru: !!b.thru });
+      }
+    }
+    return out;
+  };
+  /**
+   * One cell ua…ub × va…vb of a face with the hole `h` (the circle lies inside it): the face around the circle, the walls and floors of
+   * the profile. (u, v) → xyz by the axes uAx, vAx; the depth runs against the outward normal sg of the axis ia.
+   */
+  const boreCell = (a, wall, floor, h, ia, sg, plane, uAx, vAx, ua, ub, va, vb) => {
+    const n = boreSeg(h.r);
+    const A = [];
+    for (let k = 0; k < n; k++) A.push((k / n) * TAU);
+    for (const [pu, pv] of [
+      [ua, va],
+      [ub, va],
+      [ub, vb],
+      [ua, vb]
+    ]) {
+      const t = Math.atan2(pv - h.v, pu - h.u);
+      A.push(t < 0 ? t + TAU : t);
+    }
+    A.sort((p, q) => p - q);
+    const U = A.filter((t, i) => i === 0 || t - A[i - 1] > 1e-6);
+    const X = (u, v, d) => {
+      const o = [0, 0, 0];
+      o[ia] = plane - sg * d;
+      o[uAx] = u;
+      o[vAx] = v;
+      return o;
+    };
+    const nOut = [0, 0, 0];
+    nOut[ia] = sg;
+    const P = (t, r, d) => X(h.u + r * Math.cos(t), h.v + r * Math.sin(t), d);
+    const Q = t => {
+      const dx = Math.cos(t),
+        dz = Math.sin(t);
+      const tx = dx > 1e-9 ? (ub - h.u) / dx : dx < -1e-9 ? (ua - h.u) / dx : 1e9,
+        tz = dz > 1e-9 ? (vb - h.v) / dz : dz < -1e-9 ? (va - h.v) / dz : 1e9;
+      const k = Math.min(tx, tz);
+      return X(h.u + k * dx, h.v + k * dz, 0);
+    };
+    const pf = h.prof,
+      last = pf[pf.length - 1];
+    for (let i = 0; i < U.length; i++) {
+      const t0 = U[i],
+        t1 = i + 1 < U.length ? U[i + 1] : U[0] + TAU,
+        tm = (t0 + t1) / 2;
+      triN(a, P(t0, h.r, 0), Q(t0), Q(t1), nOut);
+      triN(a, P(t0, h.r, 0), Q(t1), P(t1, h.r, 0), nOut);
+      if (!h.entry) continue;
+      // radial direction at the middle of the segment, in xyz
+      const rad = X(Math.cos(tm), Math.sin(tm), 0);
+      rad[ia] = 0;
+      for (let j = 0; j + 1 < pf.length; j++) {
+        const [r0, d0] = pf[j],
+          [r1, d1] = pf[j + 1];
+        if (Math.abs(r1 - r0) < 1e-9 && Math.abs(d1 - d0) < 1e-9) continue;
+        const nr = -(d1 - d0),
+          nd = r1 - r0;
+        const hint = [rad[0] * nr, rad[1] * nr, rad[2] * nr];
+        hint[ia] += nd * -sg;
+        const sel = Math.abs(d1 - d0) < 1e-9 ? floor : wall;
+        triN(sel, P(t0, r0, d0), P(t1, r0, d0), P(t1, r1, d1), hint);
+        triN(sel, P(t0, r0, d0), P(t1, r1, d1), P(t0, r1, d1), hint);
+      }
+      if (last[0] > 1e-6 && !h.thru)
+        triN(floor, P(t0, 0, last[1]), P(t0, last[0], last[1]), P(t1, last[0], last[1]), nOut);
+    }
+  };
+  /**
+   * The face (axis ia, outward normal sg) of a box with the holes `hs`: rows of the holes (merged by v), the plain strips between them, and
+   * a cell around every hole. Returns nothing; the triangles go to `a`, the walls to `wall`, the floors to `floor`.
+   */
+  const holedFace = (a, wall, floor, ia, sg, plane, lo, hi, hs) => {
+    const ib = (ia + 1) % 3,
+      ic = (ia + 2) % 3;
+    const uAx = sg > 0 ? ib : ic,
+      vAx = sg > 0 ? ic : ib;
+    const nOut = [0, 0, 0];
+    nOut[ia] = sg;
+    const rect = (ua, ub, va, vb) => {
+      if (ub - ua < 1e-6 || vb - va < 1e-6) return;
+      const X = (u, v) => {
+        const o = [0, 0, 0];
+        o[ia] = plane;
+        o[uAx] = u;
+        o[vAx] = v;
+        return o;
+      };
+      triN(a, X(ua, va), X(ub, va), X(ub, vb), nOut);
+      triN(a, X(ua, va), X(ub, vb), X(ua, vb), nOut);
+    };
+    const u0 = lo[uAx],
+      u1 = hi[uAx];
+    let z = lo[vAx];
+    const rows = [];
+    for (const h of hs.slice().sort((p, q) => p.v - q.v)) {
+      const r = rows[rows.length - 1];
+      if (r && h.v - h.r <= r.vb) {
+        r.vb = Math.max(r.vb, h.v + h.r);
+        r.hs.push(h);
+      } else rows.push({ va: h.v - h.r, vb: h.v + h.r, hs: [h] });
+    }
+    for (const r of rows) {
+      rect(u0, u1, z, r.va);
+      let x = u0;
+      let lastEnd = -1e9;
+      for (const h of r.hs.sort((p, q) => p.u - q.u)) {
+        if (h.u - h.r < lastEnd) continue; // two holes in one cell: the second is not cut
+        rect(x, h.u - h.r, r.va, r.vb);
+        boreCell(a, wall, floor, h, ia, sg, plane, uAx, vAx, h.u - h.r, h.u + h.r, r.va, r.vb);
+        x = h.u + h.r;
+        lastEnd = x;
+      }
+      rect(x, u1, r.va, r.vb);
+      z = r.vb;
+    }
+    rect(u0, u1, z, hi[vAx]);
+  };
   const sweepFn = (pts, r, col, seg, op, caps) => {
     // r: one radius, or one per point (a profile along the path: ribs of a corrugated pipe, a taper)
     const Q = [],
@@ -604,6 +788,26 @@ export function MB(xf) {
     pockets(list) {
       PK = list || [];
     },
+    /**
+     * Bores for the boxes (`box`) that follow, in any face of a box and in its end: [{ p: [x, y, z], a, s, prof | r + d, thru }] — the centre `p`
+     * of the hole in the plane of the face it enters, `a` the axis of the hole (0 x, 1 y, 2 z), `s` the outward normal of that face (±1),
+     * `prof` [[r, depth]…] the profile from the opening inwards (a wall, a cone, a floor ring; `r` + `d` is a plain blind hole), `thru` — through
+     * the whole box (the opposite face gets the opening too). A bore whose circle does not lie inside the face is not cut. The meshes of the
+     * walls and floors are darker than the face; the pockets of `pockets` are cut by the same code when bores are present. An empty list — off.
+     */
+    bores(list) {
+      BR = (list || []).map(b =>
+        b.prof
+          ? b
+          : {
+              ...b,
+              prof: [
+                [b.r, 0],
+                [b.r, b.d]
+              ]
+            }
+      );
+    },
     smooth(v) {
       SM = !!v;
     },
@@ -637,6 +841,53 @@ export function MB(xf) {
         [x1, y1, z1],
         [x0, y1, z1]
       ];
+      if (BR.length) {
+        // bores (mb.bores): every face with holes is built cell by cell, the rest as plain rectangles
+        const lo = [x0, y0, z0],
+          hi = [x1, y1, z1];
+        const on = boresOnBox(lo, hi);
+        const rgb = Array.isArray(col) ? col : hex2rgb(col);
+        let wall = null,
+          floor = null;
+        for (let ia = 0; ia < 3; ia++)
+          for (const sd of [0, 1]) {
+            const hs = on.get(ia + ',' + sd);
+            const sg = sd ? 1 : -1;
+            if (!hs) {
+              const ib = (ia + 1) % 3,
+                ic = (ia + 2) % 3;
+              const uA = sg > 0 ? ib : ic,
+                vA = sg > 0 ? ic : ib;
+              const X = (u, w) => {
+                const o = [0, 0, 0];
+                o[ia] = sd ? hi[ia] : lo[ia];
+                o[uA] = u;
+                o[vA] = w;
+                return o;
+              };
+              const nOut = [0, 0, 0];
+              nOut[ia] = sg;
+              triN(a, X(lo[uA], lo[vA]), X(hi[uA], lo[vA]), X(hi[uA], hi[vA]), nOut);
+              triN(a, X(lo[uA], lo[vA]), X(hi[uA], hi[vA]), X(lo[uA], hi[vA]), nOut);
+              continue;
+            }
+            wall =
+              wall ||
+              g(
+                rgb.map(v => v * 0.78),
+                op,
+                true
+              );
+            floor =
+              floor ||
+              g(
+                rgb.map(v => v * 0.62),
+                op
+              );
+            holedFace(a, wall, floor, ia, sg, sd ? hi[ia] : lo[ia], lo, hi, hs);
+          }
+        return;
+      }
       const holed = PK.length > 0 && pocketFace(a, col, op, x0, x1, z0, z1, y0, y1 - y0);
       for (const f of [
         [0, 2, 1],
@@ -821,7 +1072,7 @@ export function MB(xf) {
     },
     meshes() {
       return [...G.values()]
-        .filter(v => v.p.length && !(meshState.lite && v.lod === 'n'))
+        .filter(v => v.p.length && !(meshState.lite && v.lod === 'n' && !v.hw))
         .map(v => {
           const m = { pos: new Float32Array(v.p), color: v.c, op: v.op };
           if (v.tag) m.tag = v.tag;

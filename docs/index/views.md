@@ -686,7 +686,7 @@ Writes into the key S.x.ascale that the block `views` owns, as a function: other
 |---|---|---|---|
 | `ascaleSet` | 10 | э | S.x.ascale = v: the annotation scale (1:v) (shell 2) |
 
-### src/blocks/views/views.js (1059 строк)
+### src/blocks/views/views.js (1061 строк)
 
 Project views (plans, sections, elevations, nodes) and visibility of components
 
@@ -713,7 +713,7 @@ Project views (plans, sections, elevations, nodes) and visibility of components
 | `vGhostMat` | 938 | — |  |
 | `applyVis` | 950 | в |  |
 | `sceneVis` | 969 | э | (view3d 1) |
-| `catsUI` | 989 | э | (view3d 1) |
-| `bindCats` | 1003 | э | (view3d 1) |
-| `renderViews` | 1034 | — | Views dialog + the hatch specification sheet attached to the selected view |
-| `defineTools: views` | 1047 | — | Менеджер проектных видов |
+| `catsUI` | 991 | э | (view3d 1) |
+| `bindCats` | 1005 | э | (view3d 1) |
+| `renderViews` | 1036 | — | Views dialog + the hatch specification sheet attached to the selected view |
+| `defineTools: views` | 1049 | — | Менеджер проектных видов |

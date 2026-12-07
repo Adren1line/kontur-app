@@ -12,6 +12,7 @@
  * with its face: A — the face looking into the unit, B — the opposite face, E — an edge (x0 / x1 / y0 / y1).
  * The same holes give the drawings (part cells, drilling maps), the CSV for the machine and the hardware counts.
  */
+import { libModelsOf } from '../catalog/index.js';
 import { hingesFor } from './cabinets.js';
 import { hwHingeBlocks, hwHingeZs } from './hw-models.js';
 import { sfDrill, sfFix, sfYs } from './shelf-ecc.js';
@@ -154,7 +155,7 @@ export function drillUnit(U, opts = {}) {
       };
       if (join === 'conf') {
         for (const s of sp) {
-          hole(A, ga, pt(s, cB, zA), { f: fA, d: 7, dep: R1(ga.t), thr: true, k: 'conf' });
+          hole(A, ga, pt(s, cB, zA), { f: fA, sd: side, d: 7, dep: R1(ga.t), thr: true, k: 'conf' });
           hole(B, gb, pt(s, cB, zA), { f: 'E', e: edgeB, d: 5, dep: R1(50 - ga.t + 2), k: 'conf', mn: A.name });
           N.conf++;
         }
@@ -181,10 +182,11 @@ export function drillUnit(U, opts = {}) {
           return ctr[bt] >= mid ? 'hi' : 'lo';
         })();
         for (const s of sp) {
-          hole(A, ga, pt(s, cB, zA), { f: fA, d: 5, dep: 11, k: 'bolt' });
+          hole(A, ga, pt(s, cB, zA), { f: fA, sd: side, d: 5, dep: 11, k: 'bolt' });
           hole(B, gb, pt(s, cB, zA), { f: 'E', e: edgeB, d: 8, dep: 32, k: 'bolt', mn: A.name });
           hole(B, gb, pt(s, faceBin === 'hi' ? gb.hi[bt] : gb.lo[bt], camIn), {
             f: faceOf(gb, faceBin),
+            sd: faceBin,
             d: 15,
             dep: R1(Math.min(13, gb.t - 3)),
             k: 'cam',
@@ -193,7 +195,7 @@ export function drillUnit(U, opts = {}) {
           N.cam++;
         }
         for (const v of dw) {
-          hole(A, ga, pt(v, cB, zA), { f: fA, d: 8, dep: R1(Math.min(12, ga.t - 4)), k: 'dowel' });
+          hole(A, ga, pt(v, cB, zA), { f: fA, sd: side, d: 8, dep: R1(Math.min(12, ga.t - 4)), k: 'dowel' });
           hole(B, gb, pt(v, cB, zA), { f: 'E', e: edgeB, d: 8, dep: 20, k: 'dowel', mn: A.name });
           N.dowel++;
         }
@@ -238,6 +240,7 @@ export function drillUnit(U, opts = {}) {
           const xc = side === 'L' ? g.lo[0] + dr.edge : g.hi[0] - dr.edge;
           hole(sh, g, [xc, yy, g.lo[2]], {
             f: faceOf(g, 'lo'),
+            sd: 'lo',
             d: dr.D,
             dep: dr.depth,
             k: 'cam',
@@ -245,6 +248,7 @@ export function drillUnit(U, opts = {}) {
           });
           hole(v, gv, [side === 'L' ? gv.hi[0] : gv.lo[0], yy, zA], {
             f: faceOf(gv, side === 'L' ? 'hi' : 'lo'),
+            sd: side === 'L' ? 'hi' : 'lo',
             d: dr.pinD,
             dep: R1(Math.min(Array.isArray(dr.pinDepth) ? dr.pinDepth[1] : dr.pinDepth, gv.t - 4)),
             k: 'pin'
@@ -265,7 +269,13 @@ export function drillUnit(U, opts = {}) {
       const ys = span >= 64 ? [yF, yF - span] : [yF];
       for (const y of ys) {
         const q = [side === 'L' ? gv.hi[0] : gv.lo[0], y, zH];
-        hole(v, gv, q, { f: faceOf(gv, side === 'L' ? 'hi' : 'lo'), d: 5, dep: R1(Math.min(12, gv.t - 4)), k: 'pin' });
+        hole(v, gv, q, {
+          f: faceOf(gv, side === 'L' ? 'hi' : 'lo'),
+          sd: side === 'L' ? 'hi' : 'lo',
+          d: 5,
+          dep: R1(Math.min(12, gv.t - 4)),
+          k: 'pin'
+        });
         N.pin++;
       }
     }
@@ -307,6 +317,7 @@ export function drillUnit(U, opts = {}) {
           for (const dz of [-16, 16])
             hole(v, gv, [sideV === 'hi' ? gv.hi[0] : gv.lo[0], gv.hi[1] - 37, z + dz], {
               f: faceOf(gv, sideV),
+              sd: sideV,
               d: 5,
               dep: R1(Math.min(12, gv.t - 4)),
               k: 'plate'
@@ -329,6 +340,7 @@ export function drillUnit(U, opts = {}) {
           if (y < gv.lo[1] + 20) break;
           hole(v, gv, [side === 'L' ? gv.hi[0] : gv.lo[0], y, zr], {
             f: faceOf(gv, side === 'L' ? 'hi' : 'lo'),
+            sd: side === 'L' ? 'hi' : 'lo',
             d: 5,
             dep: R1(Math.min(12, gv.t - 4)),
             k: 'run'
@@ -414,4 +426,72 @@ export function drCSV(M) {
       );
   }
   return L.join('\r\n');
+}
+
+/** Numbers of the confirmat bore in the face the head sits in: the data of the model `meta.drill.face` (tools/gen-confirmat.js), the table when it is not loaded. */
+function drConfFace() {
+  const r = libModelsOf('furniture', 'screw').find(m => m.meta && m.meta.kind === 'confirmat');
+  const f = r && r.meta.drill && r.meta.drill.face;
+  return f ? { ...f } : { d: 7, head: 10, rim: 2.5, headH: 4 };
+}
+/** Kinds of holes that are cut into the 3D boxes (the fronts are cut by the pockets of their own). */
+const DR_3D = new Set(['conf', 'bolt', 'dowel', 'cam', 'pin', 'plate', 'run']);
+/**
+ * The 3D bores of the parts of a drilled unit (after drillUnit): the same holes as the drawing and the CSV, as `mb.bores` items in the coordinates of the box of the part
+ * (add the offset of the unit with `dx, dy, dz`). A confirmat hole of the panel the head sits in is entered from the face opposite to the joint, with the countersink of the head
+ * (drConfFace) and goes through; the others are blind holes of the diameter and the depth of the record. Returns Map part → [{ p, a, s, prof, thru, k }]; `heads` of an item marks a confirmat head.
+ * @param {object[]} parts parts with `box` and `holes`
+ * @param {number[]} [off] offset [dx, dy, dz] of the boxes
+ * @returns {Map<object, object[]>}
+ */
+export function drBores(parts, off = [0, 0, 0]) {
+  const out = new Map(),
+    cf = drConfFace();
+  for (const p of parts) {
+    const g = p.box && pGeo(p);
+    if (!g || !p.holes) continue;
+    const list = [];
+    for (const h of p.holes) {
+      if (!DR_3D.has(h.k)) continue;
+      const q = [0, 0, 0];
+      let ia, sg;
+      if (h.f === 'E') {
+        ia = h.e[0] === 'x' ? g.aL : g.aW;
+        sg = h.e[1] === '0' ? -1 : 1;
+        q[ia] = sg < 0 ? g.lo[ia] : g.hi[ia];
+        q[g.at] = (g.lo[g.at] + g.hi[g.at]) / 2;
+        const o = ia === g.aL ? g.aW : g.aL;
+        q[o] = g.lo[o] + (o === g.aL ? h.x : h.y);
+      } else {
+        if (!h.sd) continue;
+        ia = g.at;
+        sg = h.sd === 'lo' ? -1 : 1;
+        const head = h.k === 'conf' && h.thr;
+        if (head) sg = -sg;
+        q[ia] = sg < 0 ? g.lo[ia] : g.hi[ia];
+        q[g.aL] = g.lo[g.aL] + h.x;
+        q[g.aW] = g.lo[g.aW] + h.y;
+      }
+      const b = { p: [q[0] + off[0], q[1] + off[1], q[2] + off[2]], a: ia, s: sg, k: h.k };
+      if (h.k === 'conf' && h.thr) {
+        b.prof = [
+          [cf.head / 2, 0],
+          [cf.head / 2, cf.rim],
+          [cf.d / 2, cf.headH],
+          [cf.d / 2, g.t]
+        ];
+        b.thru = true;
+        b.head = true;
+      } else {
+        b.prof = [
+          [h.d / 2, 0],
+          [h.d / 2, h.dep]
+        ];
+        b.thru = h.dep >= g.t - 0.05;
+      }
+      list.push(b);
+    }
+    if (list.length) out.set(p, list);
+  }
+  return out;
 }

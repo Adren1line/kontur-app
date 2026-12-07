@@ -979,6 +979,7 @@ export function applySel3D() {
                   ? ghostMat()
                   : m.userData.base;
       if (m.userData.edge) m.visible = (V3.edges || xr) && !gh && !pathLine && lodOk(m);
+      else if (m.isMesh && m.userData.hw) m.visible = V3.hw !== false && lodOk(m);
     });
   }
   if (unhid && !hideState.skip) sync3D();
@@ -1257,6 +1258,12 @@ export function initBuild() {
     }
     if (a === 'xray') {
       setXray3(!V3.xray);
+    }
+    if (a === 'hw') {
+      V3.hw = !V3.hw;
+      b.classList.toggle('on', V3.hw);
+      applySel3D();
+      req3();
     }
     if (a === 'edges') {
       V3.edges = !V3.edges;

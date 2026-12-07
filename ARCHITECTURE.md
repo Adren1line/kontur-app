@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.181 — направляющие Blum у всех ящиков с анимацией, фурнитура видна при рентгене и скрытии; конфирматы моделью и вырезы в деталях
+
+`hwPutRunners` / `hwRunnerPick` (части `cab` / `mid` / `drw` у Tandem 563), `V3.hw` и «Показ ▾ → Фурнитура», `kitHingesPut`; `tools/gen-confirmat.js` (`furniture/screw`), `mb.bores`, `furniture/drill-3d.js` (`dr3Drill`, присадка → вырезы и конфирматы).
+
 ## v59.180 — TIP-ON: обход петель, установка сверху / снизу; внутренние ящики выдвигаются
 
 `cwTipOn`, `cabTipOn`, `hwHingeStripAt`, `HW_TIPPOS` / `cfg.tipPos`, группы внутренних ящиков `i<n>` в анимации (`oaInnerShare`).
