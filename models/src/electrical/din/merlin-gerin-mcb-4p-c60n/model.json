@@ -44,7 +44,14 @@
     "mod": 4,
     "poles": 4,
     "w": 71,
-    "from": "disjoncteur (1)"
+    "from": "disjoncteur (1)",
+    "rail": {
+      "z": 0,
+      "y": -5,
+      "w": 35,
+      "h": 5,
+      "plane": 0
+    }
   },
   "terminalSeeds": {
     "t": [

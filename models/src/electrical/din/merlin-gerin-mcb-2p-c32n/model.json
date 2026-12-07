@@ -45,7 +45,14 @@
     "mod": 2,
     "poles": 2,
     "w": 35,
-    "from": "Sans+titre"
+    "from": "Sans+titre",
+    "rail": {
+      "z": 0,
+      "y": -5,
+      "w": 35,
+      "h": 5,
+      "plane": 0
+    }
   },
   "terminalSeeds": {
     "t": [

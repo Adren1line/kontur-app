@@ -167,6 +167,13 @@ const RAIL = 125,
   MOD_W = 17.5,
   MOD_H = 90,
   MOD_D = 70;
+/** Rail TS35×7,5 (EN 60715): width 35, the back 27, the depth 7.5, the wall 1; the rail ends 10 mm short of the outer face of the side walls. */
+const RAIL_END = 10,
+  RAIL_DEPTH = 7.5;
+/** Length of the DIN rail of a panel, mm: the width of the box less 2 × 10 mm (the same number in the 3D and in the list of parts). */
+function railLength(W) {
+  return Math.round(W - 2 * RAIL_END);
+}
 const PMOUNT = { surface: 'Накладной (на стену)', flush: 'Встраиваемый (в нишу)' };
 const PDOOR = { open: 'Дверца открыта', closed: 'Дверца закрыта', none: 'Без дверцы (вид)' };
 export function panelDims() {
@@ -784,7 +791,7 @@ function listHTML() {
   <table class="pntbl"><thead><tr><th>№</th><th>Поз.</th><th>Аппарат</th><th>Номинал</th><th>Полюсов</th><th>Модулей</th><th>Назначение</th></tr></thead><tbody>${rows.join('')}</tbody></table>
   <table class="pntbl mep-mt10"><thead><tr><th colspan="2">Корпус и комплектующие</th></tr></thead><tbody>
   <tr><td>Корпус ${esc(PMOUNT[P_.mount || 'surface'])}, ${escNum(L.box)} модулей (${escNum(L.rows)}×${escNum(L.per)})</td><td>${L.W}×${L.H}×${L.D} мм</td></tr>
-  <tr><td>DIN-рейка TS35</td><td>${L.rows} × ${Math.round(L.per * MOD_W + 24)} мм</td></tr>
+  <tr><td>DIN-рейка TS35</td><td>${L.rows} × ${escNum(railLength(L.W))} мм</td></tr>
   <tr><td>Шина-гребёнка (по рядам автоматов)</td><td>${runs} полюсных мест</td></tr>
   <tr><td>Кабель-канал перфорированный 25×40</td><td>${Math.max(0, L.rows - 1)} × ${Math.round(L.per * MOD_W + 28)} мм</td></tr>
   </tbody></table>`;
@@ -875,7 +882,7 @@ function renderPanel3D(el) {
     PV.r.render(PV.scene, PV.cam);
   });
 }
-/* panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z */
+/* panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z; e.meshes — an array that receives the meshes (tests) */
 export function panelMeshes(e) {
   const L = panelLayout();
   const P_ = S.x.panel;
@@ -932,24 +939,31 @@ export function panelMeshes(e) {
         14
       );
     }
-  const yM = yF + 14; // module front plane
+  // the rail stands on the face of the mounting plate with its back (no gap), the flange faces are 7.5 mm in front of it,
+  // the front plane of the modules is MOD_D in front of the flange faces
+  const yp = yB - t - 2; // face of the mounting plate
+  const yFl = yp - RAIL_DEPTH; // flange faces of the rail
+  const yM = yFl - MOD_D; // module front plane
   mb.tag('DIN-рейки');
+  const ra = -railLength(W) / 2,
+    rb = railLength(W) / 2;
+  // the run of the modules (the ducts and the cover slots follow it)
   const xa = L.x0 - W / 2 - 12,
     xb = L.x0 - W / 2 + L.per * MOD_W + 12;
   for (const R of L.rowsL) {
     const zr = z0 + H - R.y,
-      yr = yM + MOD_D;
-    // top-hat rail TS35: the back web, the walls, the front flanges
-    box(xa, yr + 6.5, zr - 13.5, xb, yr + 7.5, zr + 13.5, '#a9b0b8');
+      yr = yFl;
+    // top-hat rail TS35: the back web on the plate, the walls, the front flanges
+    box(ra, yr + 6.5, zr - 13.5, rb, yr + 7.5, zr + 13.5, '#a9b0b8');
     for (const sg of [-1, 1]) {
-      box(xa, yr, zr + sg * 12.5, xb, yr + 7.5, zr + sg * 13.5, '#a9b0b8');
-      box(xa, yr, zr + sg * 13.5, xb, yr + 1, zr + sg * 17.5, '#a9b0b8');
+      box(ra, yr, zr + sg * 12.5, rb, yr + 7.5, zr + sg * 13.5, '#a9b0b8');
+      box(ra, yr, zr + sg * 13.5, rb, yr + 1, zr + sg * 17.5, '#a9b0b8');
     }
   }
   // cable ducts between the rows (on the back plate)
   L.rowsL.forEach((R, i) => {
     const nx = L.rowsL[i + 1];
-    if (nx) duct3D(mb, xa, xb, z0 + H - (R.y + nx.y) / 2, yB - t);
+    if (nx) duct3D(mb, xa, xb, z0 + H - (R.y + nx.y) / 2, yp + 1);
   });
   for (const R of L.rowsL) {
     const zr = z0 + H - R.y;
@@ -1035,5 +1049,7 @@ export function panelMeshes(e) {
   };
   if (P_.door === 'closed') doorAt(false);
   else if (P_.door === 'open') doorAt(true);
-  return meshGroup(mb.meshes(), { edges: false });
+  const ms = mb.meshes();
+  if (e.meshes) e.meshes.push(...ms); // the tagged meshes for the tests (pos, tag)
+  return meshGroup(ms, { edges: false });
 }

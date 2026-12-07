@@ -9390,7 +9390,15 @@ export const LIBMODELS = [
       w: 92.41,
       bd: 45.4,
       bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-12-Д-С'
+      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-12-Д-С',
+      rail: {
+        axis: 'z',
+        x: 47.66,
+        y: -3.56,
+        w: 29.84,
+        h: 3.54,
+        plane: -0.02
+      }
     },
     ports: [
       {
@@ -9544,7 +9552,15 @@ export const LIBMODELS = [
       w: 103,
       bd: 45.4,
       bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-14-Д-С'
+      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-14-Д-С',
+      rail: {
+        axis: 'z',
+        x: 51.79,
+        y: -3.56,
+        w: 29.76,
+        h: 3.45,
+        plane: -0.11
+      }
     },
     ports: [
       {
@@ -9718,7 +9734,15 @@ export const LIBMODELS = [
       w: 142,
       bd: 45.4,
       bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-20-Д-С'
+      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-20-Д-С',
+      rail: {
+        axis: 'z',
+        x: 71.29,
+        y: -3.56,
+        w: 29.76,
+        h: 3.45,
+        plane: -0.11
+      }
     },
     ports: [
       {
@@ -9952,7 +9976,15 @@ export const LIBMODELS = [
       w: 168,
       bd: 45.4,
       bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-24-Д-С'
+      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-24-Д-С',
+      rail: {
+        axis: 'z',
+        x: 84.29,
+        y: -3.56,
+        w: 29.76,
+        h: 3.45,
+        plane: -0.11
+      }
     },
     ports: [
       {
@@ -10226,7 +10258,15 @@ export const LIBMODELS = [
       w: 88.48,
       bd: 45.4,
       bh: 12,
-      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-6-Д-С'
+      from: 'IEK+Шина+N+на+DIN-изоляторе+ШНИ-6х9-6-Д-С',
+      rail: {
+        axis: 'z',
+        x: 47.66,
+        y: -3.56,
+        w: 29.84,
+        h: 3.54,
+        plane: -0.02
+      }
     },
     ports: [
       {
@@ -10518,7 +10558,14 @@ export const LIBMODELS = [
       kinds: ['cross'],
       mod: 4,
       w: 65,
-      from: 'КНШ+4х7'
+      from: 'КНШ+4х7',
+      rail: {
+        z: 0.45,
+        y: -6.5,
+        w: 35.38,
+        h: 3.64,
+        plane: -2.86
+      }
     },
     ports: [],
     pk: 'electrical-din-5',
@@ -10643,7 +10690,14 @@ export const LIBMODELS = [
       mod: 1,
       poles: 1,
       w: 18,
-      from: 'Sans+titre (1)'
+      from: 'Sans+titre (1)',
+      rail: {
+        z: 0,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -10695,7 +10749,14 @@ export const LIBMODELS = [
       mod: 1,
       poles: 1,
       w: 18,
-      from: 'Composant_3'
+      from: 'Composant_3',
+      rail: {
+        z: -0.5,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -10747,7 +10808,14 @@ export const LIBMODELS = [
       mod: 2,
       poles: 2,
       w: 35,
-      from: 'Sans+titre'
+      from: 'Sans+titre',
+      rail: {
+        z: 0,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -10825,7 +10893,14 @@ export const LIBMODELS = [
       mod: 2,
       poles: 2,
       w: 35.5,
-      from: 'disjoncteur'
+      from: 'disjoncteur',
+      rail: {
+        z: 0,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -10903,7 +10978,14 @@ export const LIBMODELS = [
       mod: 4,
       poles: 4,
       w: 71,
-      from: 'disjoncteur (1)'
+      from: 'disjoncteur (1)',
+      rail: {
+        z: 0,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -11034,7 +11116,14 @@ export const LIBMODELS = [
       poles: 2,
       w: 105,
       from: 'Sans+titre (2)',
-      note: 'по решению владельца: добавлен вид счётчика на 6 модулей'
+      note: 'по решению владельца: добавлен вид счётчика на 6 модулей',
+      rail: {
+        z: 0,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -11112,7 +11201,14 @@ export const LIBMODELS = [
       mod: 2,
       poles: 2,
       w: 36,
-      from: 'Composant_5'
+      from: 'Composant_5',
+      rail: {
+        z: 0,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -11191,7 +11287,14 @@ export const LIBMODELS = [
       poles: 2,
       w: 36,
       from: 'Interrupteur+diffrentiel+30A+merlin+grin',
-      note: 'по решению владельца: используется как УЗО; на модели надпись DPN vigi'
+      note: 'по решению владельца: используется как УЗО; на модели надпись DPN vigi',
+      rail: {
+        z: 0,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -11269,7 +11372,14 @@ export const LIBMODELS = [
       mod: 1,
       poles: 1,
       w: 18,
-      from: 'Relais+inverseur+-+10A+-+24V+50+60Hz+-+1F+1OF+Multi+9-bobine+10A+RI+Merlin+Gérin'
+      from: 'Relais+inverseur+-+10A+-+24V+50+60Hz+-+1F+1OF+Multi+9-bobine+10A+RI+Merlin+Gérin',
+      rail: {
+        z: -0.5,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -11321,7 +11431,14 @@ export const LIBMODELS = [
       mod: 1,
       poles: 1,
       w: 18,
-      from: 'Télérupteur+TL+Multi+9-bobine+230+240V+50+60Hz-1+F+16A++Merlin+Gérin'
+      from: 'Télérupteur+TL+Multi+9-bobine+230+240V+50+60Hz-1+F+16A++Merlin+Gérin',
+      rail: {
+        z: -0.5,
+        y: -5,
+        w: 35,
+        h: 5,
+        plane: 0
+      }
     },
     ports: [
       {
@@ -29881,7 +29998,15 @@ export const LIBMODELS = [
       w: 95,
       bd: 34.8,
       bh: 12.5,
-      from: 'Шина+_N_+нулевая+в+изоляторе+на+DIN-рейку+8x12мм+8+групп+TDM'
+      from: 'Шина+_N_+нулевая+в+изоляторе+на+DIN-рейку+8x12мм+8+групп+TDM',
+      rail: {
+        axis: 'z',
+        x: 67.39,
+        y: -2.03,
+        w: 28.01,
+        h: 2.03,
+        plane: 0
+      }
     },
     ports: [
       {

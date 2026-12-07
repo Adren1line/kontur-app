@@ -2186,5 +2186,14 @@
   ],
   "1168-sheet-pictures-paste-drop-browser.test.js": [
     "views"
+  ],
+  "1169-dr1-din-rail-seat.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "1170-dr1-din-rail-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
   ]
 }

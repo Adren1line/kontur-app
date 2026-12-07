@@ -65,7 +65,7 @@
           const win = (side === 't' ? R.top : R.bot)[p];
           ok(e && e.w3, 'window point ' + m.k + p + side);
           ok(Math.abs(e.x - (X3 + 0.1 + win.x * kx)) <= 1, `${m.k} ${side}${p}: x ${e.x} vs window ${X3 + 0.1 + win.x * kx}`);
-          ok(Math.abs(e.y - (70 + win.y)) <= 1, `${m.k} ${side}${p}: y ${e.y} vs window ${70 + win.y}`);
+          ok(Math.abs(e.y - (70 + win.y - rec.meta.rail.y)) <= 1, `${m.k} ${side}${p}: y ${e.y} vs window ${70 + win.y - rec.meta.rail.y}`);
           ok(e.out === (side === 't' ? 1 : -1), 'the wire goes out of the window upwards for the top one');
           n++;
         }

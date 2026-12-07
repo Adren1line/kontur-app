@@ -96,7 +96,8 @@
       near(r.lo[0], 100.1, 0.2, id + ': left edge of the model at the left of the place');
       near(r.hi[0] - r.lo[0], byId[id].meta.w, 0.5, id + ': true size, not stretched');
       ok(r.hi[0] <= 100 + n * 17.5, id + ': inside its place');
-      ok(r.hi[1] <= -80 + 70 + 0.01 && r.lo[1] > -80 + 70 - 50 && r.lo[1] < -80 + 70 - 9, id + ' stands on the rail seat: ' + r.lo[1] + '…' + r.hi[1]);
+      const ry = (byId[id].meta.rail || { y: 0 }).y; // the groove floor on the flange faces (batch dr1)
+      ok(r.hi[1] <= -80 + 70 - ry + 0.01 && r.lo[1] > -80 + 70 - ry - 50 && r.lo[1] < -80 + 70 - ry - 9, id + ' stands on the rail seat: ' + r.lo[1] + '…' + r.hi[1]);
       ok(r.lo[2] >= 500 - 8 && r.hi[2] <= 500 + 8, id + ' height ' + r.lo[2] + '…' + r.hi[2]);
       ok(r.tris > 1000 && r.tags.every(t => /^Шина /.test(t)), id + ' is the model: ' + r.tris + ' ' + r.tags);
     }
@@ -104,7 +105,7 @@
     // ---- the screws of the model: the terminals of the wires of the panel
     const sc = busScrews(byId['iek-shni-6x9-12'], 100, 500, -80);
     ok(sc.length === 12, 'screws of ШНИ-12');
-    near(sc[0].y, -80 + 70 - 40, 0.2, 'the ring lies on the top face of the bar (40 mm from the seat)');
+    near(sc[0].y, -80 + 70 - 40 - byId['iek-shni-6x9-12'].meta.rail.y, 0.2, 'the ring lies on the top face of the bar (40 mm from the seat)');
     near(sc[1].x - sc[0].x, 7, 0.1, 'pitch 7 mm and 6 mm: the first gap (the model has 7 at the ends)');
     near(sc[0].dx, 7, 0.1, 'dx of the first screw');
     // ---- the comb: head + periods + tail, a tooth per pole
@@ -127,7 +128,7 @@
     // ---- the cross module
     const cr = draw((mb, ...a) => module3D(mb, ...a), 'cross', 100, MODL.cross.w * 17.5, 500, -80, '#fff', MODL.cross.n);
     near(cr.hi[0] - cr.lo[0], MODL.cross.w * 17.5 - 0.2, 0.3, 'cross module fills its place');
-    near(cr.hi[1], -80 + 70, 0.05, 'cross module on the rail');
+    near(cr.hi[1], -80 + 70 - libModelsOf('electrical', 'din').find(r => r.meta.kinds.includes('cross')).meta.rail.y, 0.05, 'cross module on the rail (the groove floor on the flange faces, batch dr1)');
     ok(cr.tris > 5000 && cr.tags.join() === 'Модуль: ' + MODL.cross.n || cr.tags.every(t => /Кросс-модуль/.test(t) || /Модуль/.test(t)), 'cross module is the model: ' + cr.tris + ' ' + cr.tags);
     ok(!cr.tags.includes('Кросс-модуль: шины L1 L2 L3 N'), 'the old drawing is gone');
     // ---- specification: the name stays, the article of the model is added

@@ -50,7 +50,14 @@
     "poles": 2,
     "w": 36,
     "from": "Interrupteur+diffrentiel+30A+merlin+grin",
-    "note": "по решению владельца: используется как УЗО; на модели надпись DPN vigi"
+    "note": "по решению владельца: используется как УЗО; на модели надпись DPN vigi",
+    "rail": {
+      "z": 0,
+      "y": -5,
+      "w": 35,
+      "h": 5,
+      "plane": 0
+    }
   },
   "terminalSeeds": {
     "t": [

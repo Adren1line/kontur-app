@@ -4303,6 +4303,21 @@
       "rules": [],
       "nav": true,
       "from": "docs/MODELS.md, пачка ek3"
+    },
+    {
+        "id": "nav-electrical-dr1",
+        "target": {
+            "kind": "block",
+            "name": "electrical"
+        },
+        "title": "DIN-рейка щита и посадка аппаратов на неё (`meta.rail`)",
+        "when": "Положение DIN-рейки в 3D щита, зазор рейки и монтажной панели, длина рейки, ось рейки и опорная плоскость аппарата или шины, модель аппарата выше / ниже рейки, глубина модулей",
+        "where": "src/blocks/electrical/panel.js (`panelMeshes`: `yp` — лицо монтажной панели, `yFl` — лицо полок, `yM`; `railLength`), din-modules.js (`railSeat`, `modelModule3D`, `dinTerminals`, `busScrews`, `busModel3D`), tools/din-rail.js, models/src/electrical/din/<id>/model.json (`meta.rail`)",
+        "how": "Рейка TS35×7,5: спинка на лице монтажной панели (`yB − t − 2`), полки к аппаратам (`yFl = yp − 7,5`), плоскость лица модулей `yM = yFl − 70`; длина `railLength(W)` = W − 20 (3D и ведомость). Модель аппарата ставится по `meta.rail = { z, y }` (ось рейки и дно паза в кадре модели, `tools/din-rail.js --write` — измеряет по геометрии): `y_мир = yM + 70 + y − rail.y`, `z_мир = zr + z − rail.z` (`railSeat(rec)`); клеммы и винты шин используют ту же посадку. У шин ШНИ и TDM паз поперёк шины (`axis: 'z'`): шина лежит вдоль ряда, по `rail.y` садится на полки, по z — серединой на ось. Без `meta.rail` — z = 0, y = 0 (PEN, Wi-Fi-контроллер). Тесты 1169, 1170; панель для тестов отдаёт сетки через `panelMeshes({ meshes: [] })`",
+        "tests": [],
+        "rules": [],
+        "nav": true,
+        "from": "dr1, 2026-12-08"
     }
   ]
 }

@@ -38,6 +38,19 @@ const BODY = '#f2f2ef',
 const DIN_D = 70;
 /** Height of the place of a module (a row), mm: the stub of a device whose model is not loaded fills it up to this. */
 const DIN_STUB_H = 81;
+/**
+ * The seat of a library model on the rail (`meta.rail`, measured on the geometry by tools/din-rail.js): `z` — the axis of the rail in the
+ * item frame (the middle of the groove on the rear of the device), `y` — the plane the flange faces of the rail touch (the floor of the
+ * groove). The model stands so that this axis is on the axis of the rail and this plane is on the flange faces (y = yM + DIN_D). A bar model
+ * (`axis: 'z'`: its groove is across the bar, the file has the rail along z) keeps its bar on the axis of the row (z = 0). A model without
+ * `meta.rail` (the conditional Wi-Fi controller, the PEN bar on posts) stands as it is: z = 0, y = 0.
+ * @param {{meta?: object}|null} rec library record
+ * @returns {{z: number, y: number}} offsets of the item frame (mm)
+ */
+function railSeat(rec) {
+  const r = (rec && rec.meta && rec.meta.rail) || null;
+  return r ? { z: r.axis === 'z' ? 0 : r.z || 0, y: r.y || 0 } : { z: 0, y: 0 };
+}
 /** The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null. */
 function dinModelOf(k) {
   return libModelsOf('electrical', 'din').find(m => ((m.meta || {}).kinds || []).includes(k)) || null;
@@ -78,7 +91,8 @@ function modelModule3D(mb, k, x0, w, zr, yM, name) {
     return true;
   }
   const kx = fixed ? 1 : (w - 0.2) / rec.meta.w;
-  libModelPut(mb, m, ['body'], (x, y, z) => [x0 + 0.1 + x * kx, yM + DIN_D + y, zr + z]);
+  const sd = railSeat(rec);
+  libModelPut(mb, m, ['body'], (x, y, z) => [x0 + 0.1 + x * kx, yM + DIN_D + y - sd.y, zr + z - sd.z]);
   return true;
 }
 
@@ -96,12 +110,13 @@ export function dinTerminals(k, x0, w, zr, yM) {
   if (!P.length) return null;
   const kx = rec.meta.fixed ? 1 : (w - 0.2) / rec.meta.w;
   const out = [];
+  const sd = railSeat(rec);
   for (const p of P) {
     const at = (out[p.pole] = out[p.pole] || {});
     at[p.id[0]] = {
       x: x0 + 0.1 + p.p[0] * kx,
-      y: yM + DIN_D + p.p[1],
-      z: zr + p.p[2],
+      y: yM + DIN_D + p.p[1] - sd.y,
+      z: zr + p.p[2] - sd.z,
       dz: p.dir[2] < 0 ? -1 : 1,
       depth: p.depth,
       sx: p.size[0] * kx,
@@ -146,10 +161,11 @@ export function busModules(rec) {
  */
 export function busScrews(rec, x0, zr, yM) {
   const P = (rec.ports || []).filter(p => p.s === 'screw');
+  const sd = railSeat(rec);
   return P.map((p, i) => ({
     x: x0 + 0.1 + p.p[0],
-    y: yM + DIN_D + p.p[1],
-    z: zr + p.p[2],
+    y: yM + DIN_D + p.p[1] - sd.y,
+    z: zr + p.p[2] - sd.z,
     dx: i + 1 < P.length ? P[i + 1].p[0] - p.p[0] : 0
   }));
 }
@@ -170,7 +186,10 @@ function busModel3D(mb, k, rec, x0, zr, yM) {
     for (const px of M.posts)
       mb.box(x0 + 0.1 + px - 3, yM + DIN_D - M.stand, zr - 4, x0 + 0.1 + px + 3, yM + DIN_D, zr + 4, DMK);
   if (!m) mb.box(x0 + 0.1, yM + DIN_D - M.bd, zr - M.bh / 2, x0 + 0.1 + M.w, yM + DIN_D, zr + M.bh / 2, BODY);
-  else libModelPut(mb, m, ['body'], (x, y, z) => [x0 + 0.1 + x, yM + DIN_D + y, zr + z]);
+  else {
+    const sd = railSeat(rec);
+    libModelPut(mb, m, ['body'], (x, y, z) => [x0 + 0.1 + x, yM + DIN_D + y - sd.y, zr + z - sd.z]);
+  }
 }
 
 /**

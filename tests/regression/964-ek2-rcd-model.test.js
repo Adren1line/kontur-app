@@ -64,7 +64,7 @@
       const r = draw(k);
       near(r.hi[0] - r.lo[0], 35 - 0.2, 0.3, k + ' fills 2 modules');
       ok(r.lo[0] >= 100 - 1e-6 && r.hi[0] <= 135 + 1e-6, k + ' inside its place');
-      near(r.hi[1], -10, 0.05, k + ' feet on the rail');
+      near(r.hi[1], -10 - rec.meta.rail.y, 0.05, k + ' feet on the rail (the groove floor on the flange faces, batch dr1)');
       ok(r.tris > 800 && r.tags.every(t => /^Аппарат щита: /.test(t)), k + ' is the model');
     }
     // the row: the RCDs and the neighbours do not overlap

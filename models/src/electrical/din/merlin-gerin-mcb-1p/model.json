@@ -44,7 +44,14 @@
     "mod": 1,
     "poles": 1,
     "w": 18,
-    "from": "Composant_3"
+    "from": "Composant_3",
+    "rail": {
+      "z": -0.5,
+      "y": -5,
+      "w": 35,
+      "h": 5,
+      "plane": 0
+    }
   },
   "terminalSeeds": {
     "t": [

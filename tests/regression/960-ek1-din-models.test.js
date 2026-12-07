@@ -108,8 +108,9 @@
       const w = MODL[k].w * 17.5;
       ok(r.lo[0] >= 100 - 1e-6 && r.hi[0] <= 100 + w + 1e-6, `${k}: inside its place across: ${r.lo[0]}…${r.hi[0]}`);
       near(r.hi[0] - r.lo[0], w - 0.2, 0.3, k + ' fills the place (the seam 0.2)');
-      near(r.hi[1], -80 + 70, 0.05, k + ' feet stand on the rail');
-      ok(r.lo[1] < -80 + 5 && r.lo[1] > -80 - 8, k + ' front: ' + r.lo[1]);
+      const rr = libModelsOf('electrical', 'din').find(m => (m.meta.kinds || []).includes(k)).meta.rail; // the floor of the groove (y = rr.y) on the flange faces of the rail (batch dr1)
+      near(r.hi[1], -80 + 70 - rr.y, 0.05, k + ' feet stand on the rail (the rear plane is 5 mm behind the flange faces)');
+      ok(r.lo[1] < -80 + 10 && r.lo[1] > -80 - 8, k + ' front: ' + r.lo[1]);
       ok(r.lo[2] >= 500 - 41.5 && r.hi[2] <= 500 + 41.5, `${k} height ${r.lo[2]}…${r.hi[2]}`);
       ok(r.tris > 800, k + ' is the model: ' + r.tris);
       ok(r.tags.every(t => /^Аппарат щита: /.test(t)), k + ' tags: ' + r.tags.join('|'));

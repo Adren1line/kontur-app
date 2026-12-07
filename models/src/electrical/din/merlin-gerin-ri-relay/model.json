@@ -44,7 +44,14 @@
     "mod": 1,
     "poles": 1,
     "w": 18,
-    "from": "Relais+inverseur+-+10A+-+24V+50+60Hz+-+1F+1OF+Multi+9-bobine+10A+RI+Merlin+Gérin"
+    "from": "Relais+inverseur+-+10A+-+24V+50+60Hz+-+1F+1OF+Multi+9-bobine+10A+RI+Merlin+Gérin",
+    "rail": {
+      "z": -0.5,
+      "y": -5,
+      "w": 35,
+      "h": 5,
+      "plane": 0
+    }
   },
   "terminalSeeds": {
     "t": [

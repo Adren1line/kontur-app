@@ -72,7 +72,7 @@
     load(rec.id);
     r = draw('meter6');
     near(r.hi[0] - r.lo[0], 105 - 0.2, 0.3, 'the model fills 6 modules');
-    near(r.hi[1], -10, 0.05, 'feet on the rail');
+    near(r.hi[1], -10 - rec.meta.rail.y, 0.05, 'feet on the rail (the groove floor on the flange faces, batch dr1)');
     ok(r.lo[1] > -80 - 1 && r.lo[2] >= 500 - 41 && r.hi[2] <= 500 + 41, 'the model is in the place: ' + r.lo[1] + ' ' + r.lo[2] + ' ' + r.hi[2]);
     ok(r.tris > 3000 && r.tags.every(t => /^Аппарат щита: /.test(t)), 'the model: ' + r.tris);
     ok(snap() === before, 'the specification, checks, layout and wires do not depend on the model');

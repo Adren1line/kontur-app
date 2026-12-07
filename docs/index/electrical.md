@@ -167,31 +167,32 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `drawBlkPosts` | 182 | э | (view2d 1) |
 | `migrate.step(order 62)` | 293 | — |  |
 
-### src/blocks/electrical/din-modules.js (568 строк)
+### src/blocks/electrical/din-modules.js (587 строк)
 
 Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `modPoles` | 22 | в | Number of poles (for the levers and the screws) |
-| `dinModelOf` | 42 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
-| `dinModelKinds` | 46 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
-| `dinModelsKey` | 50 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
-| `modelModule3D` | 60 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
-| `dinTerminals` | 92 | в | The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] per po… |
-| `busModels` | 115 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
-| `busNeed` | 125 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
-| `busPick` | 132 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
-| `busModules` | 140 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
-| `busScrews` | 147 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
-| `busModel3D` | 161 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size, the left edge of the insulator at the left of the place… |
-| `modelSpecTail` | 180 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
-| `module3D` | 187 | в | A module in 3D: the body, the screws, the front by kind |
-| `combModelOf` | 451 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
-| `comb3D` | 462 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model (a comb… |
-| `duct3D` | 483 | в | The cable duct between rows: the channel with fingers (on the back plate) |
-| `esc_` | 496 | — |  |
-| `moduleSvg` | 498 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
+| `railSeat` | 50 | — | The seat of a library model on the rail (`meta.rail`, measured on the geometry by tools/din-rail.js): `z` — the axis of the rail in the ite… |
+| `dinModelOf` | 55 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
+| `dinModelKinds` | 59 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
+| `dinModelsKey` | 63 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
+| `modelModule3D` | 73 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
+| `dinTerminals` | 106 | в | The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] per po… |
+| `busModels` | 130 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
+| `busNeed` | 140 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
+| `busPick` | 147 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
+| `busModules` | 155 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
+| `busScrews` | 162 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
+| `busModel3D` | 177 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size, the left edge of the insulator at the left of the place… |
+| `modelSpecTail` | 199 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
+| `module3D` | 206 | в | A module in 3D: the body, the screws, the front by kind |
+| `combModelOf` | 470 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
+| `comb3D` | 481 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model (a comb… |
+| `duct3D` | 502 | в | The cable duct between rows: the channel with fingers (on the back plate) |
+| `esc_` | 515 | — |  |
+| `moduleSvg` | 517 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
 
 ### src/blocks/electrical/elec-api.js (73 строк)
 
@@ -315,7 +316,7 @@ Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and 
 | `panelLugs` | 299 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw |
 | `wires3D` | 315 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
 
-### src/blocks/electrical/panel.js (1039 строк)
+### src/blocks/electrical/panel.js (1055 строк)
 
 Electrical panel: enclosure, DIN modules layout, drawing and 3D
 
@@ -325,21 +326,22 @@ Electrical panel: enclosure, DIN modules layout, drawing and 3D
 | `modW` | 58 | в | Width of a device of the panel in modules: its own `m.wd` when the kind has that choice (`MODL[k].wv`), else the width of the kind |
 | `buildPanel` | 67 | — |  |
 | `panelSize` | 112 | в |  |
-| `panelDims` | 172 | э | (view2d 1) |
-| `panelLayout` | 193 | э | (building 1) |
-| `freezeRows` | 216 | — |  |
-| `MODCOL` | 224 | — |  |
-| `panelDes` | 245 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
-| `BRK_RUN` | 246 | — |  |
-| `panelSvgMM` | 247 | э | (views 1) |
-| `renderPanelAsm` | 328 | — |  |
-| `renderPanelTab` | 623 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
-| `panelChecks` | 649 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
-| `checksHTML` | 764 | — |  |
-| `listHTML` | 773 | — |  |
-| `renderPanel3D` | 794 | — |  |
-| `bus.on('libmodel')` | 851 | — |  |
-| `panelMeshes` | 879 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z (view3d 1) |
+| `railLength` | 174 | — | Length of the DIN rail of a panel, mm: the width of the box less 2 × 10 mm (the same number in the 3D and in the list of parts) |
+| `panelDims` | 179 | э | (view2d 1) |
+| `panelLayout` | 200 | э | (building 1) |
+| `freezeRows` | 223 | — |  |
+| `MODCOL` | 231 | — |  |
+| `panelDes` | 252 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
+| `BRK_RUN` | 253 | — |  |
+| `panelSvgMM` | 254 | э | (views 1) |
+| `renderPanelAsm` | 335 | — |  |
+| `renderPanelTab` | 630 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
+| `panelChecks` | 656 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
+| `checksHTML` | 771 | — |  |
+| `listHTML` | 780 | — |  |
+| `renderPanel3D` | 801 | — |  |
+| `bus.on('libmodel')` | 858 | — |  |
+| `panelMeshes` | 886 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z; e.meshes — an array that receives the meshes (tests) (view3d 1) |
 
 ### src/blocks/electrical/pendants-3d.js (839 строк)
 

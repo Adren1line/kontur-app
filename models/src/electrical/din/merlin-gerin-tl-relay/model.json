@@ -44,7 +44,14 @@
     "mod": 1,
     "poles": 1,
     "w": 18,
-    "from": "Télérupteur+TL+Multi+9-bobine+230+240V+50+60Hz-1+F+16A++Merlin+Gérin"
+    "from": "Télérupteur+TL+Multi+9-bobine+230+240V+50+60Hz-1+F+16A++Merlin+Gérin",
+    "rail": {
+      "z": -0.5,
+      "y": -5,
+      "w": 35,
+      "h": 5,
+      "plane": 0
+    }
   },
   "terminalSeeds": {
     "t": [
