@@ -109,6 +109,133 @@
       ).every(x => x === 0),
       'closed again'
     );
+    // --- ft5b: a wardrobe of three doors with the pusher (the window): the plates ride with the doors, the pushers keep off the hinges, horizontal places, inner drawers
+    const wid = await pg.evaluate(() => {
+      const K = window.__kontur;
+      K.sample('villa');
+      K.S.ents.length = 0;
+      const e = K.cwCreate(
+        [{ a: K.P(500, 300), b: K.P(2300, 300) }],
+        'wardrobe',
+        x => ((x.layer = 'Мебель'), K.addEnt(x))
+      );
+      Object.assign(e.cfg, { handle: 'push', tip: 'adapter' });
+      K.changed();
+      K.openCasework(e.id);
+      return e.id;
+    });
+    await pg.waitForTimeout(3000);
+    await pg.click('[data-cwm="3d"]');
+    await pg.waitForTimeout(3500);
+    const frozen = () =>
+      pg.evaluate(() => {
+        const v = window.__kontur.furnView.cw();
+        window.__T = 1000;
+        v.nowFn = () => window.__T;
+        v.show(document.getElementById('cw3'), window.__kontur.byId(v.id));
+      });
+    await frozen();
+    const xr = async on => {
+      if ((await pg.evaluate(() => !!window.__kontur.furnView.cw().xray)) !== on) await pg.click('[data-cwm="xray"]');
+    };
+    const cam = (t, yaw, pitch, dist) =>
+      pg.evaluate(
+        ({ t, yaw, pitch, dist }) => {
+          const v = window.__kontur.furnView.cw();
+          v.tgt[0] = t[0];
+          v.tgt[1] = t[1];
+          v.tgt[2] = t[2];
+          v.yaw = yaw;
+          v.pitch = pitch;
+          v.dist = dist;
+          v.draw();
+        },
+        { t, yaw, pitch, dist }
+      );
+    const ents = () =>
+      pg.evaluate(() => {
+        const v = window.__kontur.furnView.cw();
+        const bb = en => {
+          const lo = [1e9, 1e9, 1e9],
+            hi = [-1e9, -1e9, -1e9];
+          for (let i = 0; i < en.pos.length; i += 3)
+            for (let k = 0; k < 3; k++)
+              ((lo[k] = Math.min(lo[k], en.pos[i + k])), (hi[k] = Math.max(hi[k], en.pos[i + k])));
+          return [lo, hi];
+        };
+        return (v.meshes || []).filter(en => en.grp).map(en => ({ grp: en.grp, hw: en.hw, n: en.n, bb: bb(en) }));
+      });
+    await pg.evaluate(() => window.__kontur.furnView.cw().draw());
+    await cam([1400, 600, 1150], 1.15, 0.35, 4300);
+    await shot('wardrobe-closed');
+    await pg.click('[data-cwm="open"]');
+    await T(1000);
+    await T(1000 + 400);
+    await T(1000 + 700); // the doors are open, the drawers start
+    await T(1000 + 1500);
+    await cam([1400, 800, 1150], 1.15, 0.45, 4300);
+    await shot('wardrobe-open');
+    const es = await ents();
+    // the plate of every door lies in the box of its door (the plate is a small hw entity of the group of the door; the door is the biggest non-hw entity of it)
+    for (const g of [...new Set(es.map(q => q.grp))].filter(x => /^f\d+$/.test(x))) {
+      const door = es.filter(q => q.grp === g && !q.hw).sort((a, b) => b.n - a.n)[0];
+      const plates = es.filter(q => q.grp === g && q.hw && q.n === 1128);
+      ok(door && plates.length >= 1, 'door and plates of ' + g);
+      for (const pl of plates)
+        for (let k = 0; k < 3; k++)
+          ok(
+            pl.bb[0][k] >= door.bb[0][k] - 2 && pl.bb[1][k] <= door.bb[1][k] + 2,
+            `${g}: the plate is on the open door (axis ${k})`
+          );
+    }
+    // the inner drawers came out: the groups «i…» moved (their fronts are at the front of the carcass line)
+    const ig = [...new Set(es.map(q => q.grp))].filter(x => /^i\d+$/.test(x));
+    ok(ig.length >= 1, 'inner drawers have groups: ' + ig.join(','));
+    await T(1000 + 1500);
+    // the drawer closes first: on the way back (all closed) the state returns
+    await pg.click('[data-cwm="open"]');
+    await T(1000 + 1500 + 800);
+    ok(
+      (
+        await pg.evaluate(() =>
+          window.__kontur.furnView
+            .cw()
+            .groups()
+            .map(g => window.__kontur.furnView.cw().oa.target(g))
+        )
+      ).every(x => x === 0),
+      'the wardrobe is closed again'
+    );
+    await shot('wardrobe-closed-again');
+    // the pushers on the partition between the doors, x-ray close-up from the front
+    await xr(true);
+    await cam([1700, 860, 250], 1.3, 0.3, 500);
+    await shot('partition-hinge-tipon');
+    await xr(false);
+    // horizontal places: under the top and on the bottom (the door at the right edge)
+    for (const pos of ['top', 'bottom']) {
+      await pg.evaluate(
+        ({ id, pos }) => {
+          const K = window.__kontur;
+          K.byId(id).cfg.tipPos = pos;
+          K.changed();
+        },
+        { id: wid, pos }
+      );
+      await pg.waitForTimeout(2500);
+      await frozen();
+      await xr(true);
+      await cam([992, 860, pos === 'top' ? 2330 : 110], 1.3, pos === 'top' ? -0.15 : 0.4, 450);
+      await shot('horizontal-' + pos + '-closed');
+      await pg.click('[data-cwm="open"]');
+      await T(1000);
+      await T(1000 + 130);
+      await shot('horizontal-' + pos + '-push');
+      await T(1000 + 1500);
+      await pg.click('[data-cwm="open"]');
+      await T(1000 + 1500 + 800);
+      await xr(false);
+    }
     // --- the corpus (cabinets.js) in the main 3D view: doors with the pusher open by the same law, no errors
     await pg.evaluate(() => {
       const K = window.__kontur;
@@ -146,6 +273,22 @@
       window.__kontur.furnAnim.toggle(window.__cab.id);
     });
     await pg.waitForTimeout(1500);
+    // the plate of the corpus door in the main 3D lies in the box of the open door (it rides with the door)
+    const onDoor = await pg.evaluate(() => {
+      const o = window.__kontur.V3.objs.get(window.__cab.id).obj;
+      o.updateMatrixWorld(true);
+      let door = null,
+        plate = null;
+      o.traverse(m => {
+        if (!m.isMesh) return;
+        const p = m.userData.part || '';
+        if (/^Фасады/.test(p) && m.userData.grp === 'c0') (door = door || new THREE.Box3()).expandByObject(m);
+        if (/пластина на саморезы/.test(p) && m.userData.grp === 'c0')
+          (plate = plate || new THREE.Box3()).expandByObject(m);
+      });
+      return door && plate ? door.expandByScalar(2).containsBox(plate) : null;
+    });
+    ok(onDoor === true, 'the plate of the corpus door is on the open door: ' + onDoor);
     await pg.keyboard.press('Escape');
     await pg.waitForTimeout(500);
     await pg.screenshot({ path: path.join(OUT, 'ft5-tipon-cab-open.png') });

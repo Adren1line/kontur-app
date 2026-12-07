@@ -38,7 +38,7 @@ import {
   cwXF
 } from './casework.js';
 import { dimS, fdScale, niceK, openFurnDraw, svgL, svgR, svgT } from './furniture-drawings.js';
-import { HW_DMP, HW_DOPEN, HW_TIP, hwReady } from './hw-models.js';
+import { HW_DMP, HW_DOPEN, HW_TIP, HW_TIPPOS, hwReady } from './hw-models.js';
 import { mini3D } from './mini3d.js';
 import { partsEditor, partsFromCut } from './parts-editor.js';
 import { SF_FIX } from './shelf-ecc.js';
@@ -175,7 +175,8 @@ const cwBlumGrp = c =>
     : cwGrp(
         'Открывание Blum (TIP-ON, SERVO-DRIVE)',
         (c.open === 'hinge' && c.handle === 'push'
-          ? cwSel('Толкатель TIP-ON', 'tip', c.tip || '', Object.entries(HW_TIP))
+          ? cwSel('Толкатель TIP-ON', 'tip', c.tip || '', Object.entries(HW_TIP)) +
+            (c.tip === 'adapter' ? cwSel('TIP-ON: место', 'tipPos', c.tipPos || '', Object.entries(HW_TIPPOS)) : '')
           : '') +
           cwSel('Открывание ящика', 'dopen', c.dopen || '', Object.entries(HW_DOPEN)) +
           (c.dopen === 'servo'

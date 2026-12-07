@@ -228,7 +228,7 @@ export function mini3D(A) {
       V.last = new Map();
     }
     V.mv = new Map((A.moves ? A.moves(e) : []).map(q => [q.gid, q]));
-    if (V.id !== e.id && A.initOpen && A.initOpen(e)) for (const g of V.mv.keys()) V.oa.snap(g, 1);
+    if (V.id !== e.id && A.initOpen && A.initOpen(e)) for (const [g, m] of V.mv) if (!m.inner) V.oa.snap(g, 1);
     V.last = new Map();
     V.pose(V.nowFn(), true);
     if (mn[0] > mx[0]) {

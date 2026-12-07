@@ -118,6 +118,11 @@ export function hwHingePlace(L, n, blocks) {
   }
   return out;
 }
+/** The strip of heights a hinge plate takes at height z (mm, as in hwHingePlace): a block for the heights of something that must not stand on it (the TIP-ON of the next door). */
+export function hwHingeStripAt(z, name) {
+  const half = hwPlateBox()[1] / 2;
+  return { z0: z - half, z1: z + half, name: name || 'петля соседней двери' };
+}
 /** Heights of the hinges along a door of height L for n hinges (hwHingePlace): 70 / 100 mm from the ends, moved off the shelves by `blocks`. */
 export function hwHingeZs(L, n, blocks) {
   return hwHingePlace(L, n, blocks).zs;
@@ -546,6 +551,19 @@ export const HW_TIP = {
   '': 'только строка толкателя в спецификации (как раньше)',
   adapter: 'с адаптером в линию (модели Blum 956A1004 + 956A1201)'
 };
+/**
+ * Where the TIP-ON stands (cfg.tipPos): '' / 'side' — on the side panel or the partition opposite to the hinges (the default: the catalogue pages 191–193
+ * give no recommendation by the height of a door), 'top' — under the top panel (roof), 'bottom' — on the bottom panel, at the free corner of the door.
+ */
+export const HW_TIPPOS = {
+  '': 'на боковине / перегородке (как раньше)',
+  top: 'сверху (под крышей)',
+  bottom: 'снизу (на дне)'
+};
+/** The place of the TIP-ON by a config: 'side' | 'top' | 'bottom'. */
+export function hwTipPos(c) {
+  return c && (c.tipPos === 'top' || c.tipPos === 'bottom') ? c.tipPos : 'side';
+}
 /** Catalogue articles of the dampers of the door by cfg.dmp: [damper, holder or null]. */
 const HW_DMP_ART = { a973: ['973A0600', null], a971: ['971A0500', null], a970: ['970A1002', '970.5701'] };
 /** The drawer opening in force for a config: 'plain' | 'bm' | 'tipbm' | 'servo' (cfg.dopen, else by the handle like before). */
@@ -624,10 +642,12 @@ function hwTipOnRecs() {
  * pushed away). The housing and the adapter stand: the closed door has them behind its inner face, the plate faces the tip.
  * side — the panel ('L' / 'R'), xi — x of its inner face, yD — y of the inner face of the closed door, z — height of the axis.
  * @param {number} [e] extension of the plunger as a share of its travel 0…1 (0 — pressed in, the door is closed; 1 — the whole travel of the model, 38 mm; the push-out path is 17 mm for a door up to 1300 mm: hwTipOnPose)
+ * @param {{zi:number,dir:number,x:number}|null} [hz] on a horizontal panel instead of a side one: zi — z of its face the unit stands on, dir −1 under the top
+ *   (the interior is below), +1 on the bottom (above), x — x of the axis of the unit (side, xi and z are not used then)
  * @param {string} [parts] 'all' (default), 'rest' (all but the plunger: the open animation builds the plunger apart), 'plunger', 'housing' (body and adapter) or 'plate' (only the one)
  * @returns {boolean} false while a model is not loaded
  */
-export function hwPutTipOn(mbP, mbD, side, xi, yD, z, e = 0, parts = 'all') {
+export function hwPutTipOn(mbP, mbD, side, xi, yD, z, e = 0, parts = 'all', hz = null) {
   const r = hwTipOnRecs(),
     um = r && libModel(r.u.id),
     am = r && libModel(r.a.id);
@@ -638,19 +658,39 @@ export function hwPutTipOn(mbP, mbD, side, xi, yD, z, e = 0, parts = 'all') {
     tipIn = mt.tipIn !== undefined ? mt.tipIn : mt.tipY + (mt.stroke || 0),
     st = tipIn - mt.tipY,
     y0 = yD - 0.5; // the plate is 0.5 mm thick: the tip pressed in touches its face
-  const at = (fx, fy, fz) => [L ? xi - fx : xi + fx, y0 - (fy - tipIn), z + fz];
+  // the frame of the model: X = 0 the face of the panel, the interior −X, Y along the plunger, Z across; on a horizontal panel X and Z swap (a turn, not a mirror)
+  const P3 = hz
+    ? hz.dir < 0
+      ? (fx, fz) => [hz.x - fz, hz.zi + fx]
+      : (fx, fz) => [hz.x + fz, hz.zi - fx]
+    : (fx, fz) => [L ? xi - fx : xi + fx, z + fz];
+  const fl = hz ? false : flip;
+  const at = (fx, fy, fz) => {
+    const q = P3(fx, fz);
+    return [q[0], y0 - (fy - tipIn), q[1]];
+  };
+  const put = (mb, ids, yOf) =>
+    hwModelPut(
+      mb,
+      um,
+      ids,
+      (fx, fy, fz) => {
+        const q = P3(fx, fz);
+        return [q[0], yOf(fy), q[1]];
+      },
+      fl
+    );
   if (parts === 'all' || parts === 'rest' || parts === 'housing') {
-    hwModelPut(mbP, um, ['body'], at, flip);
-    hwModelPut(mbP, am, ['body'], at, flip);
+    hwModelPut(mbP, um, ['body'], at, fl);
+    hwModelPut(mbP, am, ['body'], at, fl);
   }
   if (parts === 'all' || parts === 'rest' || parts === 'plate') {
     const py = mt.plateY ? mt.plateY[0] - 34.8 : tipIn - 0.5 - 34.8;
-    if (um.parts.plate)
-      hwModelPut(mbD, um, ['plate'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - py), z + fz], flip);
+    if (um.parts.plate) put(mbD, ['plate'], fy => yD - (fy - py));
   }
   if ((parts === 'all' || parts === 'plunger') && um.parts.plunger) {
     const k = (1 - Math.max(0, Math.min(1, e))) * st;
-    hwModelPut(mbP, um, ['plunger'], (fx, fy, fz) => [L ? xi - fx : xi + fx, y0 - (fy - tipIn) - k, z + fz], flip);
+    put(mbP, ['plunger'], fy => y0 - (fy - tipIn) - k);
   }
   return true;
 }

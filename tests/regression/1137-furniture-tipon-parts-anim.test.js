@@ -139,6 +139,123 @@
       Math.abs(Math.max(bo.hi[ax] - bho.hi[ax], bho.lo[ax] - bo.lo[ax])) > 30,
       'static open picture: the plunger is out'
     );
+    // --- 5. ft5b: the plate rides with the door (the pose of the door at the end), the pusher keeps off the hinges of the next door on the partition,
+    // the pusher on the horizontal panels, the inner drawers come out after the doors
+    {
+      const w = cwCreate(
+        [{ a: P(500, 300), b: P(2300, 300) }],
+        'wardrobe',
+        x => ((x.id = S.nextId++), S.ents.push(x), x)
+      );
+      Object.assign(w.cfg, { handle: 'push', tip: 'adapter' });
+      const Gw = cwGeom(w);
+      for (const f of Gw.fronts) if (f.kind === 'door') load(hwHingePick(cwOverlay(f)).hinge.id);
+      load('blum-956a1004');
+      const Uw = cwUnits(w, Gw);
+      const doors = Gw.fronts.filter(f => f.kind === 'door');
+      // the plate on the open door: the points of the plate moved by the pose of the door lie in the box of the door moved by the same pose
+      const Aw = { anim: true };
+      const mw = cwMeshes(w, Aw);
+      const mvOf = g => Aw.moves.find(q => q.gid === g);
+      const move = (M, a) => {
+        const r = [];
+        for (let i = 0; i < a.length; i += 3)
+          r.push([
+            M[0] * a[i] + M[1] * a[i + 1] + M[2] * a[i + 2] + M[3],
+            M[4] * a[i] + M[5] * a[i + 1] + M[6] * a[i + 2] + M[7],
+            M[8] * a[i] + M[9] * a[i + 1] + M[10] * a[i + 2] + M[11]
+          ]);
+        return r;
+      };
+      doors.forEach((f, k) => {
+        const gid = 'f' + Gw.fronts.indexOf(f),
+          mv = mvOf(gid);
+        const M = oaMatrix(mv, 1);
+        const plate = mw.find(m => m.grp === gid && /пластина на саморезы/.test(m.tag || '')),
+          fr = mw.filter(m => m.grp === gid && /^Фасады/.test(m.tag || ''));
+        ok(plate && fr.length, 'plate and the front of ' + gid);
+        const lo = [1e9, 1e9, 1e9],
+          hi = [-1e9, -1e9, -1e9];
+        for (const m of fr)
+          for (const q of move(M, m.pos))
+            for (let j = 0; j < 3; j++) ((lo[j] = Math.min(lo[j], q[j])), (hi[j] = Math.max(hi[j], q[j])));
+        // the plate: where it stands closed, it lies on the closed door (the free edge); open — in the box of the open door
+        for (const q of move(M, plate.pos))
+          for (let j = 0; j < 3; j++)
+            ok(
+              q[j] >= lo[j] - 1.5 && q[j] <= hi[j] + 1.5,
+              `plate of ${gid} is on the open door (axis ${j}: ${q[j]} in ${lo[j]}…${hi[j]})`
+            );
+        ok(
+          Math.hypot(...move(M, plate.pos)[0].map((v, j) => v - plate.pos[j])) > 100,
+          'the plate has moved away from the closed place'
+        );
+      });
+      // the next door: the pusher is off the hinges of the doors on the same partition
+      for (const f of doors) {
+        const t = cwTipOn(w.cfg, f, Gw, Uw);
+        for (const g of doors) {
+          if (g === f || Math.abs((g.hinge === 'L' ? g.sec.ix0 : g.sec.ix1) - t.txi) > 40) continue;
+          for (const hz of hwHingeZs(g.z1 - g.z0, cwHinges(g), cwHingeBlocks(g, Gw, Uw)))
+            for (const sp of t.spots)
+              ok(
+                Math.abs(sp.z - (g.z0 + hz)) >= 56,
+                `TIP-ON at ${Math.round(sp.z)} is off the hinge of the next door at ${Math.round(g.z0 + hz)}`
+              );
+        }
+      }
+      // horizontal: under the top panel and on the bottom — the housing lies under the top (above the bottom), not on the side panel; the plate is on the door
+      for (const pos of ['top', 'bottom']) {
+        w.cfg.tipPos = pos;
+        const t = cwTipOn(w.cfg, doors[0], Gw, Uw);
+        const sp = t.spots[0];
+        ok(sp.hz && sp.hz.dir === (pos === 'top' ? -1 : 1), pos + ': a horizontal place');
+        const A2 = { anim: true },
+          m2 = cwMeshes(w, A2);
+        const hs = m2.filter(m => !m.grp && /956A1004 TIP-ON|956A1201/.test(m.tag || ''));
+        ok(hs.length, pos + ': housing built');
+        let zmin = 1e9,
+          zmax = -1e9;
+        for (const m of hs)
+          for (let i = 2; i < m.pos.length; i += 3)
+            ((zmin = Math.min(zmin, m.pos[i])), (zmax = Math.max(zmax, m.pos[i])));
+        // all the housings: the side ones are absent: the span in z is the thickness of one unit (≈ 20–40 mm) from the panel, per door
+        const near = pos === 'top' ? zmax : zmin;
+        ok(Math.abs(near - sp.hz.zi) < 45, `${pos}: the housing stands on the panel face (${near} vs ${sp.hz.zi})`);
+        ok(
+          m2.some(m => m.grp === 'f0' && /пластина на саморезы/.test(m.tag || '')),
+          pos + ': the plate on the door'
+        );
+        const mv0 = A2.moves.find(q => q.gid === 'f0');
+        ok(
+          mv0.links && mv0.links.build(1).some(m => /толкатель \(шток\)/.test(m.tag || '')),
+          pos + ': the plunger works'
+        );
+      }
+      w.cfg.tipPos = '';
+      // inner drawers: a group each, they come out after the doors (the first half of the progress they stay), the bill has one set per drawer
+      const inner = Gw.items.filter(i => i.kind === 'idrawer');
+      ok(inner.length > 0, 'the wardrobe has inner drawers');
+      {
+        const Ai = { anim: true },
+          mi = cwMeshes(w, Ai);
+        inner.forEach((it, k) => {
+          const gid = 'i' + Gw.items.indexOf(it),
+            mv = Ai.moves.find(q => q.gid === gid);
+          ok(mv && mv.inner, 'move of the inner drawer ' + gid);
+          ok(
+            mi.some(m => m.grp === gid && /внутренние/.test(m.tag || '')),
+            'front of ' + gid + ' in its group'
+          );
+          ok(oaIsId(oaMatrix(mv, 0)) && oaIsId(oaMatrix(mv, 0.5)), gid + ': stays while the door opens');
+          near(oaMatrix(mv, 1)[7], oaTravel(it.NL), 1e-6, gid + ': comes out by the travel');
+        });
+        const n = [...cwHardware(w, Gw, Uw).values()]
+          .filter(h => /внутренний ящик/.test(h.n))
+          .reduce((a, h) => a + h.q, 0);
+        ok(n === inner.length, `bill: ${n} sets for ${inner.length} inner drawers`);
+      }
+    }
     console.log('ALL OK');
   } catch (err) {
     console.log('ERR', err.message);

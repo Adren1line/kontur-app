@@ -81,11 +81,11 @@ export function oa3Attach(e, group, moves, initOpen) {
     E = { st: oaState(), mv: new Map(), group: null, last: new Map(), raf: 0, dyn: new Map() };
     ENTS.set(e.id, E);
     E.init = !!initOpen;
-    if (initOpen) for (const m of moves) E.st.snap(m.gid, 1);
+    if (initOpen) for (const m of moves) if (!m.inner) E.st.snap(m.gid, 1);
   } else if (E.init !== !!initOpen) {
     // the document's «doors open» (cfg.showOpen) was switched: the fronts follow it
     E.init = !!initOpen;
-    for (const m of moves) E.st.snap(m.gid, initOpen ? 1 : 0);
+    for (const m of moves) E.st.snap(m.gid, initOpen && !m.inner ? 1 : 0);
   }
   E.mv = new Map(moves.map(m => [m.gid, m]));
   E.group = group;

@@ -136,6 +136,14 @@ export const oaRotX = (py, pz, a) => {
     s = Math.sin(a);
   return (x, y, z) => [x, py + (y - py) * c - (z - pz) * s, pz + (y - py) * s + (z - pz) * c];
 };
+/**
+ * Share 0…1 of the travel of an inner drawer (behind a hinged door) at the eased progress u: nothing in the first half (the door opens), then the drawer comes out
+ * (smooth), so that the same progress runs the doors first and the drawers after, and backwards on closing.
+ */
+export const oaInnerShare = u => {
+  const k = Math.max(0, Math.min(1, (u - 0.5) / 0.5));
+  return k * k * (3 - 2 * k);
+};
 /** A shift. */
 export const oaShift =
   (dx, dy, dz = 0) =>

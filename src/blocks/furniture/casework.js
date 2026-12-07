@@ -41,6 +41,7 @@ import {
   hwHingeBlocks,
   hwHingePick,
   hwHingePlace,
+  hwHingeStripAt,
   hwHingeZs,
   hwLegNote,
   hwLegsPut,
@@ -57,11 +58,12 @@ import {
   hwTipBmPick,
   hwTipOnAdapterRow,
   hwTipOnOn,
-  hwTipOnPose
+  hwTipOnPose,
+  hwTipPos
 } from './hw-models.js';
 import { kitNormal } from './kitchen.js';
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
-import { oaRotX, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
+import { oaInnerShare, oaRotX, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partCol, partsToCut } from './parts-editor.js';
 import { sfFix, sfPut, sfRows, sfThickNote } from './shelf-ecc.js';
 
@@ -947,6 +949,62 @@ function cwHingeBlocks(f, G, U, side) {
   const sd = side || f.hinge;
   return hwHingeBlocks(parts, rods, sd, sd === 'L' ? S_.ix0 : S_.ix1, G.yF, f.z0);
 }
+/**
+ * The TIP-ON pusher of a door (cfg.tip, handle «push»), or null: on the side panel or the partition opposite to the hinges (cfg.tipPos '' / 'side') at the
+ * heights of the hinge rule, moved off the shelves and off the hinges of the next doors on the same partition (they stand on its other face, but at one
+ * height the two units look as one clash: a rule of the owner, not a number of Blum), or under the top / on the bottom (cfg.tipPos 'top' / 'bottom') at the free
+ * corner of the door, 70 / 100 mm from its edge (as the end hinges, hwHingePlace).
+ * @returns {{ts:string,txi:number,px:number,spots:{z:number,hz:object|null}[]}|null} ts — the panel ('L' / 'R'), txi — its inner face, px — x of the pusher
+ *   (the lever of the push is |px − hinge axis|), spots — places: z of the axis (side) or hz (horizontal: hwPutTipOn)
+ */
+function cwTipOn(c, f, G, U) {
+  if (!(f.kind === 'door' && hwTipOnOn(c) && (f.hinge === 'L' || f.hinge === 'R'))) return null;
+  const ts = f.hinge === 'L' ? 'R' : 'L',
+    txi = ts === 'L' ? f.sec.ix0 : f.sec.ix1,
+    H = f.z1 - f.z0,
+    pos = hwTipPos(c);
+  if (pos !== 'side') {
+    // the faces of the section the unit stands on: the underside of the top, the top of the bottom (parts of the unit)
+    const u = (U || []).find(q => !q.extra && q.S_ === f.sec),
+      pn = u && u.parts.find(p => (pos === 'top' ? /^Крыша/ : /^Дно/).test(p.name || ''));
+    if (pn && pn.box) {
+      const e0 = f.x1 - f.x0 < 400 ? 70 : 100;
+      return {
+        ts,
+        txi,
+        px: f.hinge === 'L' ? f.x1 - e0 : f.x0 + e0,
+        spots: [
+          {
+            z: 0,
+            hz: {
+              zi: pos === 'top' ? pn.box[2] : pn.box[5],
+              dir: pos === 'top' ? -1 : 1,
+              x: f.hinge === 'L' ? f.x1 - e0 : f.x0 + e0
+            }
+          }
+        ]
+      };
+    }
+  }
+  const blocks = cwHingeBlocks(f, G, U, ts);
+  for (const g of G.fronts) {
+    if (
+      g === f ||
+      g.kind !== 'door' ||
+      !g.sec ||
+      !g.ft ||
+      g.ft.bare ||
+      g.ft.alu ||
+      (g.hinge !== 'L' && g.hinge !== 'R')
+    )
+      continue;
+    const gx = g.hinge === 'L' ? g.sec.ix0 : g.sec.ix1;
+    if (Math.abs(gx - txi) > 40) continue;
+    for (const zz of hwHingeZs(g.z1 - g.z0, cwHinges(g), cwHingeBlocks(g, G, U)))
+      blocks.push(hwHingeStripAt(g.z0 + zz - f.z0));
+  }
+  return { ts, txi, px: txi, spots: hwHingeZs(H, H > 1800 ? 2 : 1, blocks).map(zz => ({ z: f.z0 + zz, hz: null })) };
+}
 /** Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg). */
 function cwHinges(f) {
   return hingesFor(f.z1 - f.z0, f.x1 - f.x0, f.ft ? f.ft.kg : 11.5);
@@ -1672,10 +1730,14 @@ export function cwMeshes(e, o = {}) {
   const byRun = new Map();
   const fIdx = new Map(G.fronts.map((f, i) => [f, i]));
   /** The group of the drawer front that a box part of the drawer (bottom, back) moves with, '' for the rest. */
+  const iIdx = new Map(G.items.map((i, k) => [i, k]));
   const drawerOf = (u, p) => {
-    if (!A || u.extra || p.grp !== 'Ящики' || /^Фронт внутреннего/.test(p.name)) return '';
+    if (!A || u.extra || p.grp !== 'Ящики') return '';
     const z = p.box[2];
-    if (G.items.some(i => i.kind === 'idrawer' && i.S_ === u.S_ && z >= i.z0 - 1 && z <= i.z1)) return '';
+    // an inner drawer (behind a hinged door): its front, bottom and back go in the group 'i…' of the item
+    const ii = G.items.find(i => i.kind === 'idrawer' && i.S_ === u.S_ && z >= i.z0 - 1 && z <= i.z1);
+    if (ii) return 'i' + iIdx.get(ii);
+    if (/^Фронт внутреннего/.test(p.name)) return '';
     for (const f of G.fronts)
       if (f.kind === 'drawer' && f.sec === u.S_ && z >= f.z0 - 1 && z <= f.z1) return 'f' + fIdx.get(f);
     return '';
@@ -1760,6 +1822,7 @@ export function cwMeshes(e, o = {}) {
       mb = mbOf(R);
     const y = G.yB;
     mb.hw(['rod', 'rodx', 'lift', 'trousers', 'basket', 'idrawer'].includes(it.kind));
+    if (A && it.kind === 'idrawer') mb.grp('i' + iIdx.get(it));
     if (it.kind === 'rod' && !hwRodPut(mb, it.x0, it.x1, y + G.Dc / 2, it.z)) {
       mb.tag('Штанги');
       mb.smooth(true);
@@ -1816,7 +1879,20 @@ export function cwMeshes(e, o = {}) {
         mb.box(it.x0 + 4, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x0 + 18, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
         mb.box(it.x1 - 18, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x1 - 4, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
       }
+      if (A) {
+        // the motion of an inner drawer: it comes out after the door is open (the last half of the progress, so that «Открыть / Закрыть» opens the doors
+        // first and on closing the drawers go in first), by 0.9·NL; a tap on its front pulls it out alone
+        const tr = oaTravel(it.NL || 450);
+        A.moves.push({
+          gid: 'i' + iIdx.get(it),
+          kind: 'drawer',
+          inner: true,
+          base: cwXF(R),
+          local: u => oaShift(0, tr * oaInnerShare(u), 0)
+        });
+      }
     }
+    if (A) mb.grp('');
     mb.hw(false);
   }
   // fronts (optionally open)
@@ -1885,23 +1961,14 @@ export function cwMeshes(e, o = {}) {
     const hxi = f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1;
     const hzs = hp ? hwHingeZs(f.z1 - f.z0, cwHinges(f), cwHingeBlocks(f, G, U)) : null;
     const opened = open ? ang : 0;
-    // the TIP-ON pusher of the door (cfg.tip): on the panel opposite to the hinges, at the heights of the hinge rule
-    let tip = null;
-    if (f.kind === 'door' && hwTipOnOn(c) && (f.hinge === 'L' || f.hinge === 'R')) {
-      const ts = f.hinge === 'L' ? 'R' : 'L';
-      tip = {
-        ts,
-        txi: ts === 'L' ? f.sec.ix0 : f.sec.ix1,
-        tz: hwHingeZs(f.z1 - f.z0, f.z1 - f.z0 > 1800 ? 2 : 1, cwHingeBlocks(f, G, U, ts))
-      };
-    }
+    const tip = cwTipOn(c, f, G, U);
     if (A && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
       // animation: the product is built closed, the group of the front moves (open-anim.js); the links of a hinge are rebuilt by the angle
       const mv = { gid, kind: f.kind, base };
       if (f.kind === 'door') {
         const mot = hp ? hwDoorMotion(hp, f.hinge, hxi, y0, ang) : null;
         // TIP-ON: the plunger pushes the door out first (hwTipOnPose), the door turns on afterwards; the plunger is in the group of the links
-        const tp = tip ? hwTipOnPose(Math.abs(tip.txi - hxi), ang, f.z1 - f.z0) : null;
+        const tp = tip ? hwTipOnPose(Math.abs(tip.px - hxi), ang, f.z1 - f.z0) : null;
         const pose = u => (tp ? tp(u) : { a: ang * u, e: 0 });
         const sg = f.hinge === 'L' ? 1 : -1;
         if (mot) mv.local = u => hwDoorMotion(hp, f.hinge, hxi, y0, pose(u).a);
@@ -1919,7 +1986,7 @@ export function cwMeshes(e, o = {}) {
                 q = pose(u);
               lb.grp(gid + 'L');
               if (mot) hwPutHinges(lb, lb, hp, f.hinge, hxi, y0, f.z0, hzs, q.a, 'links');
-              if (tp) for (const zz of tip.tz) hwPutTipOn(lb, lb, tip.ts, tip.txi, y0, f.z0 + zz, q.e, 'plunger');
+              if (tp) for (const sp of tip.spots) hwPutTipOn(lb, lb, tip.ts, tip.txi, y0, sp.z, q.e, 'plunger', sp.hz);
               return lb.meshes();
             }
           };
@@ -1979,8 +2046,8 @@ export function cwMeshes(e, o = {}) {
     if (tip) {
       // TIP-ON (tools/gen-blum.js, 956A1004 + adapter 956A1201): the housing and the adapter on the panel, the catch plate rides with the door, the
       // plunger is pressed in when closed; in the animation it is built apart (the group of the links), in the static picture it is out when the door is open
-      for (const zz of tip.tz)
-        hwPutTipOn(mbOf(R), mb, tip.ts, tip.txi, y0, f.z0 + zz, open ? 1 : 0, A ? 'rest' : 'all');
+      for (const sp of tip.spots)
+        hwPutTipOn(mbOf(R), mb, tip.ts, tip.txi, y0, sp.z, open ? 1 : 0, A ? 'rest' : 'all', sp.hz);
     }
     if (f.kind === 'drawer' && hwDrawerExtra(c) === 'tipbm') {
       // TIP-ON BLUMOTION set of the drawer on both panels of the section: the rear end at the back wall, the bottom at the drawer box bottom

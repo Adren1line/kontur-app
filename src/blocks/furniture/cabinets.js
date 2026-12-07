@@ -22,6 +22,7 @@ import {
   HW_DMP,
   HW_DOPEN,
   HW_TIP,
+  HW_TIPPOS,
   hwDoorDamperRows,
   hwDoorMotion,
   hwDrawerExtra,
@@ -30,6 +31,7 @@ import {
   hwDrawerOpenRows,
   hwHingeBlocks,
   hwHingePick,
+  hwHingeStripAt,
   hwHingeZs,
   hwLegsPut,
   hwPutDamper,
@@ -44,7 +46,8 @@ import {
   hwTipBmPick,
   hwTipOnAdapterRow,
   hwTipOnOn,
-  hwTipOnPose
+  hwTipOnPose,
+  hwTipPos
 } from './hw-models.js';
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
 import { oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
@@ -279,12 +282,12 @@ function cabDoorExtras(c, mb, R, f, hp, gid) {
   const tip = hwTipOnOn(c) ? cabTipOn(c, R, f, 0) : null;
   if (tip) {
     // the housing and the adapter stay on the carcass, the catch plate rides with the door (its group), the plunger is pressed in (built apart in the animation)
-    for (const zz of tip.zs) {
-      hwPutTipOn(mb, mb, tip.ts, tip.txi, c.d, f.z0 + zz, 0, 'housing');
+    for (const sp of tip.spots) {
+      hwPutTipOn(mb, mb, tip.ts, tip.txi, c.d, sp.z, 0, 'housing', sp.hz);
       if (gid) mb.grp(gid);
-      hwPutTipOn(mb, mb, tip.ts, tip.txi, c.d, f.z0 + zz, 0, 'plate');
+      hwPutTipOn(mb, mb, tip.ts, tip.txi, c.d, sp.z, 0, 'plate', sp.hz);
       if (gid) mb.grp('');
-      if (!gid) hwPutTipOn(mb, mb, tip.ts, tip.txi, c.d, f.z0 + zz, 0, 'plunger');
+      if (!gid) hwPutTipOn(mb, mb, tip.ts, tip.txi, c.d, sp.z, 0, 'plunger', sp.hz);
     }
   }
 }
@@ -296,13 +299,33 @@ function cabTipOn(c, R, f, ang) {
   const L = f.z1 - f.z0,
     ts = f.hinge === 'L' ? 'R' : 'L',
     txi = cabHingeX(c, R, { ...f, hinge: ts }),
-    xh = cabHingeX(c, R, f);
-  return {
-    ts,
+    xh = cabHingeX(c, R, f),
+    pos = hwTipPos(c);
+  const mk = (px, spots) => ({ ts, txi, px, spots, pose: ang ? hwTipOnPose(Math.abs(px - xh), ang, L) : null });
+  if (pos !== 'side') {
+    const pn = R.parts.find(p => p.name === (pos === 'top' ? 'Крыша' : 'Дно'));
+    if (pn && pn.box) {
+      const e0 = f.x1 - f.x0 < 400 ? 70 : 100,
+        x = f.hinge === 'L' ? f.x1 - e0 : f.x0 + e0;
+      return mk(x, [{ z: 0, hz: { zi: pos === 'top' ? pn.box[2] : pn.box[5], dir: pos === 'top' ? -1 : 1, x } }]);
+    }
+  }
+  const blocks = hwHingeBlocks(R.parts, null, ts, txi, c.d, f.z0);
+  for (const g of R.fronts) {
+    if (g === f || g.kind !== 'door' || (g.hinge !== 'L' && g.hinge !== 'R')) continue;
+    if (Math.abs(cabHingeX(c, R, g) - txi) > 40) continue;
+    const gl = g.z1 - g.z0;
+    const gz = hwHingeZs(
+      gl,
+      hingesFor(gl, g.x1 - g.x0),
+      hwHingeBlocks(R.parts, null, g.hinge, cabHingeX(c, R, g), c.d, g.z0)
+    );
+    for (const zz of gz) blocks.push(hwHingeStripAt(g.z0 + zz - f.z0));
+  }
+  return mk(
     txi,
-    zs: hwHingeZs(L, L > 1800 ? 2 : 1, hwHingeBlocks(R.parts, null, ts, txi, c.d, f.z0)),
-    pose: ang ? hwTipOnPose(Math.abs(txi - xh), ang, L) : null
-  };
+    hwHingeZs(L, L > 1800 ? 2 : 1, blocks).map(zz => ({ z: f.z0 + zz, hz: null }))
+  );
 }
 /**
  * TIP-ON BLUMOTION (a set on both panels of the section) or SERVO-DRIVE (the drive on the back wall, the profile and the power supply once per
@@ -448,7 +471,7 @@ function cabBuild(c, mb, R, A) {
             lb.grp(gid + 'L');
             if (mot) hwPutHinges(lb, lb, hp, f.hinge, xi, c.d, f.z0, zs, q.a, 'links');
             if (tip && tip.pose)
-              for (const zz of tip.zs) hwPutTipOn(lb, lb, tip.ts, tip.txi, c.d, f.z0 + zz, q.e, 'plunger');
+              for (const sp of tip.spots) hwPutTipOn(lb, lb, tip.ts, tip.txi, c.d, sp.z, q.e, 'plunger', sp.hz);
             return lb.meshes();
           };
           mv.links = {
@@ -569,6 +592,7 @@ function cabPanelForm(e) {
         ['Открывание', 'cfg.handle', 's', Object.entries(CBH)],
         ['Доводчик двери', 'cfg.dmp', 's', Object.entries(HW_DMP)],
         ['Толкатель TIP-ON (при «без ручек»)', 'cfg.tip', 's', Object.entries(HW_TIP)],
+        ['TIP-ON: место', 'cfg.tipPos', 's', Object.entries(HW_TIPPOS)],
         ['Ящики', 'cfg.drawer', 's', Object.entries(BLUM_DR)],
         ['Открывание ящика', 'cfg.dopen', 's', Object.entries(HW_DOPEN)]
       ]) +

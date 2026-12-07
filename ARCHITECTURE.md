@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.180 — TIP-ON: обход петель, установка сверху / снизу; внутренние ящики выдвигаются
+
+`cwTipOn`, `cabTipOn`, `hwHingeStripAt`, `HW_TIPPOS` / `cfg.tipPos`, группы внутренних ящиков `i<n>` в анимации (`oaInnerShare`).
+
 ## v59.179 — эксцентриковые полкодержатели (модели и конструктор мебели)
 
 Тип моделей `furniture/shelfsup` (`tools/gen-shelf-ecc.js`), `furniture/shelf-ecc.js`, свойство `cfg.shelfFix`, присадка `k:'cam'` / `k:'pin'`.

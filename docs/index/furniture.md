@@ -2,36 +2,36 @@
 
 Паспорт блока: `src/blocks/furniture/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/furniture/cabinets.js (880 строк)
+### src/blocks/furniture/cabinets.js (904 строк)
 
 Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CBK` | 58 | в | корпусная мебель: корпус из ЛДСП (боковины, крыша/дно, перегородки, полки, задняя стенка, цоколь), фасады, ящики; деталировка с размерами и… |
-| `BLUM_DR` | 69 | в |  |
-| `cbDefaults` | 74 | э | (samples 3, shell 1) |
-| `BLUM_NL` | 108 | в |  |
-| `hingeCount` | 113 | в | Hinges by the door height (Blum chart): up to 900 — 2, 1600 — 3, 2000 — 4, 2400 — 5. |
-| `hingesFor` | 117 | в | Hinges of a door h × w: by height and by mass (≈ 6 kg on a pair, then +1 per 4 kg) — the larger |
-| `cabParts` | 122 | в | parts: every part also carries its box in local coordinates for 3D (so the model is exactly the деталировка) |
-| `cabHingePick` | 259 | — | Hinge model of a door of a corpus (cab): the overlay over the panel on the hinge side (outer wall t, a divider t / 2), or null |
-| `cabHingeX` | 264 | — | x of the inner face of the panel on the hinge side of a door: the outer wall (t) or the divider between the sections (centre at the gap, th… |
-| `cabDoorExtras` | 273 | — | The door damper (cfg.dmp) and the TIP-ON pusher (handle «push») of a door of a corpus, from the Blum models: the damper on the hinge panel,… |
-| `cabTipOn` | 295 | — | The TIP-ON pusher of a door of a corpus: the panel it stands on (opposite to the hinges), x of its inner face, the heights, and the pose by… |
-| `cabDrawerExtras` | 311 | — | TIP-ON BLUMOTION (a set on both panels of the section) or SERVO-DRIVE (the drive on the back wall, the profile and the power supply once pe… |
-| `cabHardware` | 340 | в |  |
-| `cabBuild` | 388 | — | The meshes of a corpus into `mb` |
-| `cabPoly` | 504 | — |  |
-| `cabPanelForm` | 513 | — |  |
-| `cabOwnForm` | 586 | — |  |
-| `cabZ` | 619 | — | The bottom of a cabinet (`z`, mm from the floor) held under the finished ceiling: a wall cabinet is never drawn above it |
-| `XT.cab` | 620 | — |  |
-| `mkCab` | 785 | — |  |
-| `defineTools: cab` | 863 | — | Шкаф или стеллаж: точка у стены |
-| `migrate.step(order 60)` | 872 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
+| `CBK` | 61 | в | корпусная мебель: корпус из ЛДСП (боковины, крыша/дно, перегородки, полки, задняя стенка, цоколь), фасады, ящики; деталировка с размерами и… |
+| `BLUM_DR` | 72 | в |  |
+| `cbDefaults` | 77 | э | (samples 3, shell 1) |
+| `BLUM_NL` | 111 | в |  |
+| `hingeCount` | 116 | в | Hinges by the door height (Blum chart): up to 900 — 2, 1600 — 3, 2000 — 4, 2400 — 5. |
+| `hingesFor` | 120 | в | Hinges of a door h × w: by height and by mass (≈ 6 kg on a pair, then +1 per 4 kg) — the larger |
+| `cabParts` | 125 | в | parts: every part also carries its box in local coordinates for 3D (so the model is exactly the деталировка) |
+| `cabHingePick` | 262 | — | Hinge model of a door of a corpus (cab): the overlay over the panel on the hinge side (outer wall t, a divider t / 2), or null |
+| `cabHingeX` | 267 | — | x of the inner face of the panel on the hinge side of a door: the outer wall (t) or the divider between the sections (centre at the gap, th… |
+| `cabDoorExtras` | 276 | — | The door damper (cfg.dmp) and the TIP-ON pusher (handle «push») of a door of a corpus, from the Blum models: the damper on the hinge panel,… |
+| `cabTipOn` | 298 | — | The TIP-ON pusher of a door of a corpus: the panel it stands on (opposite to the hinges), x of its inner face, the heights, and the pose by… |
+| `cabDrawerExtras` | 334 | — | TIP-ON BLUMOTION (a set on both panels of the section) or SERVO-DRIVE (the drive on the back wall, the profile and the power supply once pe… |
+| `cabHardware` | 363 | в |  |
+| `cabBuild` | 411 | — | The meshes of a corpus into `mb` |
+| `cabPoly` | 527 | — |  |
+| `cabPanelForm` | 536 | — |  |
+| `cabOwnForm` | 610 | — |  |
+| `cabZ` | 643 | — | The bottom of a cabinet (`z`, mm from the floor) held under the finished ceiling: a wall cabinet is never drawn above it |
+| `XT.cab` | 644 | — |  |
+| `mkCab` | 809 | — |  |
+| `defineTools: cab` | 887 | — | Шкаф или стеллаж: точка у стены |
+| `migrate.step(order 60)` | 896 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
 
-### src/blocks/furniture/casework-ui.js (1057 строк)
+### src/blocks/furniture/casework-ui.js (1058 строк)
 
 Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,…
 
@@ -45,75 +45,76 @@ Constructor of the case furniture generator: product templates, sizes and gaps, 
 | `cwCol` | 167 | — |  |
 | `cwChk` | 168 | — |  |
 | `cwBlumGrp` | 171 | — | The group «Открывание Blum»: TIP-ON of the doors (only with the handle «без ручек», cfg.tip), the drawer opening (cfg.dopen) and the hint o… |
-| `cwShelfGrp` | 187 | — | The group «Полки»: the fixing of the loose shelves (cfg.shelfFix, shelf-ecc.js) |
-| `cwGrp` | 189 | — |  |
-| `cwSet` | 191 | — |  |
-| `cwBind` | 197 | — |  |
-| `renderCasework` | 211 | — | Re-renders the constructor panels and the view |
-| `cwDraw2` | 592 | — | Redraws the view area: 3D, or the elevation of the current wall |
-| `cwBtns` | 611 | — | The pressed state of the buttons of the window (the mode, the opened fronts, the x-ray) |
-| `cwElevation` | 622 | — | Elevation of the current wall on a canvas (view: fronts or interior) with dimensions; fills CWD.hits |
-| `cwSheetScale` | 901 | — | The scale of a sheet with the walls of G side by side: the one that fits wMax × hMax sheet mm (the width and the height of the working area) |
-| `cwGeneral` | 906 | в | General view (A3): fronts of every wall with opening marks and dimensions |
-| `cwGeneralInside` | 981 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
+| `cwShelfGrp` | 188 | — | The group «Полки»: the fixing of the loose shelves (cfg.shelfFix, shelf-ecc.js) |
+| `cwGrp` | 190 | — |  |
+| `cwSet` | 192 | — |  |
+| `cwBind` | 198 | — |  |
+| `renderCasework` | 212 | — | Re-renders the constructor panels and the view |
+| `cwDraw2` | 593 | — | Redraws the view area: 3D, or the elevation of the current wall |
+| `cwBtns` | 612 | — | The pressed state of the buttons of the window (the mode, the opened fronts, the x-ray) |
+| `cwElevation` | 623 | — | Elevation of the current wall on a canvas (view: fronts or interior) with dimensions; fills CWD.hits |
+| `cwSheetScale` | 902 | — | The scale of a sheet with the walls of G side by side: the one that fits wMax × hMax sheet mm (the width and the height of the working area) |
+| `cwGeneral` | 907 | в | General view (A3): fronts of every wall with opening marks and dimensions |
+| `cwGeneralInside` | 982 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
 
-### src/blocks/furniture/casework.js (2465 строк)
+### src/blocks/furniture/casework.js (2532 строк)
 
 Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CW_PR` | 69 | в |  |
-| `CW_FT` | 84 | в | Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m² |
-| `CW_MILL` | 127 | в |  |
-| `CW_GLASS` | 135 | в |  |
-| `CW_HD` | 144 | в | Handles: projection from the front (mm) matters for the opening next to a wall |
-| `CW_HCOL` | 154 | в |  |
-| `CW_HINGE` | 160 | в |  |
-| `CW_SL` | 165 | в |  |
-| `CW_SLF` | 169 | в |  |
-| `CW_ZK` | 175 | в |  |
-| `CW_SP` | 187 | в | Interior presets of a section, zones from the bottom up (h 0 — takes the rest) |
-| `cwDefaults` | 246 | в |  |
-| `cwFT` | 290 | — |  |
-| `cwRuns` | 293 | — |  |
-| `cwXF` | 303 | в |  |
-| `cwGeom` | 313 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
-| `cwSpacers` | 410 | — | Spacers next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), behind sliding d… |
-| `cwItems` | 433 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
-| `cwZones` | 480 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
-| `cwLeaves` | 508 | в |  |
-| `cwHingedFronts` | 512 | — |  |
-| `cwCoupe` | 571 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
-| `cwCoupeJoints` | 604 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
-| `cwRound` | 611 | — |  |
-| `cwUnits` | 616 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
-| `cwHingeName` | 910 | — |  |
-| `cwOverlay` | 919 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
-| `cwHingePick` | 924 | — | Hinge and plate model of a hinged door (by the overlay), or null |
-| `cwHingeBlocks` | 932 | — | Heights beside the hinge plates of a door that are taken (hwHingeBlocks): the parts of the section behind the door (shelves, bottom, top, d… |
-| `cwHinges` | 951 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
-| `cwFrontKg` | 954 | — |  |
-| `cwHardware` | 957 | в |  |
-| `cwMass` | 1104 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
-| `cwChecks` | 1126 | в |  |
-| `cwLiftGap` | 1305 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
-| `cwApply` | 1313 | в | Applies a product template: settings and sections with interiors for every run |
-| `cwShade` | 1403 | — |  |
-| `cwFrontMesh` | 1409 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
-| `cwHandleMesh` | 1527 | — |  |
-| `cwMeshes` | 1662 | в | Meshes of the product |
-| `cwFoot` | 2028 | — |  |
-| `cwDraw` | 2035 | — |  |
-| `cwPanelForm` | 2126 | — |  |
-| `XT.casework` | 2183 | — |  |
-| `cwRaySeg` | 2314 | — |  |
-| `cwRay` | 2323 | — |  |
-| `cwNiche` | 2336 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
-| `cwWallAt` | 2364 | — |  |
-| `cwCreate` | 2368 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
-| `mkCasework` | 2379 | — |  |
-| `defineTools: casework` | 2459 | — | Корпусная мебель по стенам (генератор) |
+| `CW_PR` | 71 | в |  |
+| `CW_FT` | 86 | в | Front types: thickness, sheet material for the cutting list (or an order item), mass kg/m² |
+| `CW_MILL` | 129 | в |  |
+| `CW_GLASS` | 137 | в |  |
+| `CW_HD` | 146 | в | Handles: projection from the front (mm) matters for the opening next to a wall |
+| `CW_HCOL` | 156 | в |  |
+| `CW_HINGE` | 162 | в |  |
+| `CW_SL` | 167 | в |  |
+| `CW_SLF` | 171 | в |  |
+| `CW_ZK` | 177 | в |  |
+| `CW_SP` | 189 | в | Interior presets of a section, zones from the bottom up (h 0 — takes the rest) |
+| `cwDefaults` | 248 | в |  |
+| `cwFT` | 292 | — |  |
+| `cwRuns` | 295 | — |  |
+| `cwXF` | 305 | в |  |
+| `cwGeom` | 315 | э | Full geometry of the product: runs with carcass extents, sections with interior zones, fronts (shell 1) |
+| `cwSpacers` | 412 | — | Spacers next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion hinges), behind sliding d… |
+| `cwItems` | 435 | — | Rods, lifts, pull-outs and inner drawers of a section (3D, hardware, parts) |
+| `cwZones` | 482 | — | Interior zones of a section from the bottom up, separated by fixed shelves |
+| `cwLeaves` | 510 | в |  |
+| `cwHingedFronts` | 514 | — |  |
+| `cwCoupe` | 573 | — | Sliding doors of a run: equal doors overlapping by the profile width, alternating tracks |
+| `cwCoupeJoints` | 606 | — | Joint zones of the sliding doors in run-local x (doors overlap there; a drawer behind it hits the profile) |
+| `cwRound` | 613 | — |  |
+| `cwUnits` | 618 | в | Units for the drawings: { name, c: {w,h,d}, parts, no, sec } — boxes local to the section cell: x from the cell start, y from the carcass b… |
+| `cwHingeName` | 912 | — |  |
+| `cwOverlay` | 921 | — | Overhang of a door edge at its hinge side over the inner face of the panel, mm (negative: the door stands inside the opening) |
+| `cwHingePick` | 926 | — | Hinge and plate model of a hinged door (by the overlay), or null |
+| `cwHingeBlocks` | 934 | — | Heights beside the hinge plates of a door that are taken (hwHingeBlocks): the parts of the section behind the door (shelves, bottom, top, d… |
+| `cwTipOn` | 960 | — | The TIP-ON pusher of a door (cfg.tip, handle «push»), or null: on the side panel or the partition opposite to the hinges (cfg.tipPos '' / '… |
+| `cwHinges` | 1009 | — | Hinges per door: by height (Blum chart) and by mass (≈ 6 kg per hinge pair, then +1 per 4 kg) |
+| `cwFrontKg` | 1012 | — |  |
+| `cwHardware` | 1015 | в |  |
+| `cwMass` | 1162 | в | Mass of the product, kg (carcass, fronts, doors), from areas × kg/m² |
+| `cwChecks` | 1184 | в |  |
+| `cwLiftGap` | 1363 | — | Ceiling gap that lets a carcass assembled lying on the floor be raised: the side diagonal must pass under the ceiling (+10 mm) |
+| `cwApply` | 1371 | в | Applies a product template: settings and sections with interiors for every run |
+| `cwShade` | 1461 | — |  |
+| `cwFrontMesh` | 1467 | — | A front panel at y0 (outer face at y0 + th) with the style of its type |
+| `cwHandleMesh` | 1585 | — |  |
+| `cwMeshes` | 1720 | в | Meshes of the product |
+| `cwFoot` | 2095 | — |  |
+| `cwDraw` | 2102 | — |  |
+| `cwPanelForm` | 2193 | — |  |
+| `XT.casework` | 2250 | — |  |
+| `cwRaySeg` | 2381 | — |  |
+| `cwRay` | 2390 | — |  |
+| `cwNiche` | 2403 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
+| `cwWallAt` | 2431 | — |  |
+| `cwCreate` | 2435 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
+| `mkCasework` | 2446 | — |  |
+| `defineTools: casework` | 2526 | — | Корпусная мебель по стенам (генератор) |
 
 ### src/blocks/furniture/checks-furniture.js (26 строк)
 
@@ -192,7 +193,7 @@ Drawing set (A3) for case furniture and the kitchen: general view, part drawings
 | `fdCadMenu` | 1475 | — | Small menu of the CAD exports of the furniture item |
 | `fdPrint` | 1514 | — |  |
 
-### src/blocks/furniture/hw-models.js (805 строк)
+### src/blocks/furniture/hw-models.js (845 строк)
 
 Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) in the 3D of furniture: hinges with their mounting plates, the TANDEMBOX antaro…
 
@@ -205,50 +206,53 @@ Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) i
 | `hwHingeAvoid` | 64 | э | Switch of the avoidance of shelves by the hinges (hwHingePlace): false brings back the usual places — for the developer and the «before» pi… (shell 1) |
 | `hwPlateBox` | 74 | — | Size of the mounting plate that sits on the side panel under a hinge: [along Y, along Z], mm (the default plate record, else 173H7100) |
 | `hwHingePlace` | 91 | в | The places of the hinges along a door of height L for n hinges: the rule of drilling.js (70 / 100 mm from the ends, evenly between), then a… |
-| `hwHingeZs` | 122 | в | Heights of the hinges along a door of height L for n hinges (hwHingePlace): 70 / 100 mm from the ends, moved off the shelves by `blocks` |
-| `hwHingeBlocks` | 139 | в | The parts that can stand on the place of a hinge plate, as heights from the bottom of the door for hwHingePlace: the horizontal panels (she… |
-| `kinPin` | 166 | — | Pin [x, y] of the hinge kinematics by id (armA, armB, cupA, cupB), in the frame of the card |
-| `kinSetup` | 171 | — | Constants of the four-bar of a hinge record (link lengths of the closed pose, the branch of the closed pose); cached per record |
-| `hwKinT` | 186 | — | Translation t of the cup for the cup turned by phi (rad) so that both links keep their lengths; sg picks one of the two solutions; null if… |
-| `hwHingePose` | 210 | — | Pose of a CLIP hinge with the door opened by `ang` rad (the frame of the card: X = 0 the side panel, Y from the door into the carcass): the… |
-| `hwDoorMotion` | 236 | в | The motion of a door opened by `ang` rad as the hinge makes it: a function (x, y, z) → [x, y, z] in the frame of the carcass (the same argu… |
-| `hwCupPockets` | 254 | в | The round pockets of the cups in the back of the door for MB.pockets: centre (x, z), radius cupD / 2, depth cupDepth, in the plane y = yD o… |
-| `hwPutHinges` | 274 | в | Puts the hinges of one door into `mbH` (rides with the door: the cup) and `mbP` (stays on the panel: the plate, the arm, the links, which t… |
-| `hwDrawerPick` | 317 | — | The TANDEMBOX antaro record of the nearest length NL (the models are 270 … 500), or null |
-| `hwPutDrawer` | 329 | в | Puts a drawer box into `mb`: the front end at y0 (the inner face of the drawer front), the box goes to −y, the middle is at xc, the outer w… |
-| `hwReady` | 344 | в | Key for the 3D cache of the furniture: how many Blum models are loaded (the 3D is rebuilt when a file arrives) |
-| `hwDrawerModel` | 351 | в | The drawer record for NL when its file is loaded, otherwise null (the caller keeps the old graphics until then) |
-| `hwRodPut` | 362 | в | The clothes rod from the model (tools/gen-closet.js, ClosetMaid): the tube is the extruded section of the profile model, a flange on each s… |
-| `hwLegPick` | 382 | — | The leg record for a gap height, by data: every record of the type `leg` has `meta.leg.use = [from, to]` (mm of the gap it is used at); the… |
-| `hwLegRange` | 399 | — | Where a gap height stands against the travel of the legs of the library (for the checks of the furniture) |
-| `hwLegNote` | 410 | в | The remark of the check for the height of the plinth on legs, or '' when it is in the travel |
-| `hwLegPut` | 434 | — | The adjustable kitchen leg from the model (models/src/furniture/leg, the record «leg»): the sole stands on the clean floor z0, the plate is… |
-| `hwLegsPut` | 461 | в | The legs of a rectangular carcass: the corners (inset from the edges) and, when `mid` is set, two more in the middle of the long sides |
-| `hwFootPut` | 500 | — | One levelling foot (conventional graphics): the round foot on the floor, the screw up to the underside of the bottom, the nut under the bot… |
-| `hwFeetPut` | 524 | в | The levelling feet of a plinth box: 4 per section (as the bill row «Регулятор (подпятник) для цоколя»), in the corners behind the plinth |
-| `HW_DMP` | 530 | в | Door damper (cfg.dmp): '' — none of its own (as before), the others are BLUMOTION for doors by the catalogue (pages 176–189) |
-| `HW_DOPEN` | 537 | в | Drawer opening (cfg.dopen): '' — by the handle as before (BLUMOTION, with «push» — TIP-ON BLUMOTION) |
-| `HW_TIP` | 545 | в | TIP-ON of the door (cfg.tip, only with the handle «без ручек»): '' — the pusher is a row of the specification only (as before), 'adapter' —… |
-| `hwDrawerOpen` | 552 | в | The drawer opening in force for a config: 'plain' \| 'bm' \| 'tipbm' \| 'servo' (cfg.dopen, else by the handle like before) |
-| `hwDrawerExtra` | 557 | в | The drawer opening that brings parts of its own (3D and rows): 'tipbm' or 'servo' only when chosen in cfg.dopen, else '' (an old project do… |
-| `hwTipOnOn` | 562 | в | Whether the TIP-ON pusher of the doors is drawn with its adapter (cfg.tip) — only with the handle «без ручек» |
-| `hwRec` | 566 | — | Record of the library by type and article (any series), or null |
-| `hwDmpRec` | 570 | — | The record of the door damper for cfg.dmp ('a973' / 'a971' / 'a970'), or null |
-| `hwPutDamper` | 583 | в | Puts the BLUMOTION of a door: 'a973' — on the arm of every hinge (the model is exported in the frame of the CLIP hinge, so it sits on the a… |
-| `hwTipOnRecs` | 615 | — | Records of the TIP-ON of a door: unit 956A1004 and the inline adapter 956A1201, or null while the library has none |
-| `hwPutTipOn` | 630 | в | Puts a TIP-ON pusher of a door on the side panel opposite to the hinges: the inline adapter 956A1201 and the housing of 956A1004 on the pan… |
-| `hwTipOnPush` | 665 | — | The geometry of the TIP-ON push of a door: the push-out path (mm) and the angle (rad) the door turns by while the plunger pushes it out, fo… |
-| `hwTipOnPose` | 683 | в | The pose of a door with a TIP-ON pusher by the eased progress u of the opening 0…1: first (up to HW_TIP_PUSH_U) the plunger comes out by th… |
-| `hwTipBmPick` | 695 | в | Record of the TIP-ON BLUMOTION set by the nominal length of the drawer (catalogue p |
-| `hwPutTipBm` | 703 | в | Puts the TIP-ON BLUMOTION set of one drawer on the side panel `side` ('L' / 'R'), its rear end at y yR (the back wall; y grows to the front… |
-| `hwPutZ10` | 714 | — | Puts a part of the Z10 family (SERVO-DRIVE) by its article; `xf(X, Y, Z)` places a point of the model |
-| `hwPutServoDrive` | 726 | в | One SERVO-DRIVE drive of a drawer on the back wall (the frame of the Z10 models: the wall at Y = 14, the interior −Y, X across, Z up): the… |
-| `hwPutServoBase` | 735 | в | The common parts of SERVO-DRIVE of a section: the carrier profile Z10T1170A on the back wall (from z0, cut to hp) and the power supply Z10N… |
-| `hwDoorDamperRows` | 746 | в | Specification rows [name, qty] of the door damper (cfg.dmp): 'a973' — one per hinge (`hinges`), 'a971' / 'a970' — one per door |
-| `hwTipOnAdapterRow` | 753 | в | The adapter row of the TIP-ON pusher: the long unit 956A — inline adapter 956A1201, the short one 956. — 956.1201 (catalogue p |
-| `hwDrawerLabel` | 759 | в | The text of the drawer opening in a specification row: as before by the handle, else by cfg.dopen |
-| `hwDrawerOpenRows` | 771 | в | Extra specification rows [name, qty] of the drawer opening: TIP-ON BLUMOTION — a set T60L… per drawer by NL (catalogue p |
-| `hwServoWatts` | 802 | в | Power of the SERVO-DRIVE power supply of a product, W: from the record of the model (meta.elec.w, Z10NE04UG), 72 W when the library is not… |
+| `hwHingeStripAt` | 122 | в | The strip of heights a hinge plate takes at height z (mm, as in hwHingePlace): a block for the heights of something that must not stand on… |
+| `hwHingeZs` | 127 | в | Heights of the hinges along a door of height L for n hinges (hwHingePlace): 70 / 100 mm from the ends, moved off the shelves by `blocks` |
+| `hwHingeBlocks` | 144 | в | The parts that can stand on the place of a hinge plate, as heights from the bottom of the door for hwHingePlace: the horizontal panels (she… |
+| `kinPin` | 171 | — | Pin [x, y] of the hinge kinematics by id (armA, armB, cupA, cupB), in the frame of the card |
+| `kinSetup` | 176 | — | Constants of the four-bar of a hinge record (link lengths of the closed pose, the branch of the closed pose); cached per record |
+| `hwKinT` | 191 | — | Translation t of the cup for the cup turned by phi (rad) so that both links keep their lengths; sg picks one of the two solutions; null if… |
+| `hwHingePose` | 215 | — | Pose of a CLIP hinge with the door opened by `ang` rad (the frame of the card: X = 0 the side panel, Y from the door into the carcass): the… |
+| `hwDoorMotion` | 241 | в | The motion of a door opened by `ang` rad as the hinge makes it: a function (x, y, z) → [x, y, z] in the frame of the carcass (the same argu… |
+| `hwCupPockets` | 259 | в | The round pockets of the cups in the back of the door for MB.pockets: centre (x, z), radius cupD / 2, depth cupDepth, in the plane y = yD o… |
+| `hwPutHinges` | 279 | в | Puts the hinges of one door into `mbH` (rides with the door: the cup) and `mbP` (stays on the panel: the plate, the arm, the links, which t… |
+| `hwDrawerPick` | 322 | — | The TANDEMBOX antaro record of the nearest length NL (the models are 270 … 500), or null |
+| `hwPutDrawer` | 334 | в | Puts a drawer box into `mb`: the front end at y0 (the inner face of the drawer front), the box goes to −y, the middle is at xc, the outer w… |
+| `hwReady` | 349 | в | Key for the 3D cache of the furniture: how many Blum models are loaded (the 3D is rebuilt when a file arrives) |
+| `hwDrawerModel` | 356 | в | The drawer record for NL when its file is loaded, otherwise null (the caller keeps the old graphics until then) |
+| `hwRodPut` | 367 | в | The clothes rod from the model (tools/gen-closet.js, ClosetMaid): the tube is the extruded section of the profile model, a flange on each s… |
+| `hwLegPick` | 387 | — | The leg record for a gap height, by data: every record of the type `leg` has `meta.leg.use = [from, to]` (mm of the gap it is used at); the… |
+| `hwLegRange` | 404 | — | Where a gap height stands against the travel of the legs of the library (for the checks of the furniture) |
+| `hwLegNote` | 415 | в | The remark of the check for the height of the plinth on legs, or '' when it is in the travel |
+| `hwLegPut` | 439 | — | The adjustable kitchen leg from the model (models/src/furniture/leg, the record «leg»): the sole stands on the clean floor z0, the plate is… |
+| `hwLegsPut` | 466 | в | The legs of a rectangular carcass: the corners (inset from the edges) and, when `mid` is set, two more in the middle of the long sides |
+| `hwFootPut` | 505 | — | One levelling foot (conventional graphics): the round foot on the floor, the screw up to the underside of the bottom, the nut under the bot… |
+| `hwFeetPut` | 529 | в | The levelling feet of a plinth box: 4 per section (as the bill row «Регулятор (подпятник) для цоколя»), in the corners behind the plinth |
+| `HW_DMP` | 535 | в | Door damper (cfg.dmp): '' — none of its own (as before), the others are BLUMOTION for doors by the catalogue (pages 176–189) |
+| `HW_DOPEN` | 542 | в | Drawer opening (cfg.dopen): '' — by the handle as before (BLUMOTION, with «push» — TIP-ON BLUMOTION) |
+| `HW_TIP` | 550 | в | TIP-ON of the door (cfg.tip, only with the handle «без ручек»): '' — the pusher is a row of the specification only (as before), 'adapter' —… |
+| `HW_TIPPOS` | 558 | в | Where the TIP-ON stands (cfg.tipPos): '' / 'side' — on the side panel or the partition opposite to the hinges (the default: the catalogue p… |
+| `hwTipPos` | 564 | в | The place of the TIP-ON by a config: 'side' \| 'top' \| 'bottom' |
+| `hwDrawerOpen` | 570 | в | The drawer opening in force for a config: 'plain' \| 'bm' \| 'tipbm' \| 'servo' (cfg.dopen, else by the handle like before) |
+| `hwDrawerExtra` | 575 | в | The drawer opening that brings parts of its own (3D and rows): 'tipbm' or 'servo' only when chosen in cfg.dopen, else '' (an old project do… |
+| `hwTipOnOn` | 580 | в | Whether the TIP-ON pusher of the doors is drawn with its adapter (cfg.tip) — only with the handle «без ручек» |
+| `hwRec` | 584 | — | Record of the library by type and article (any series), or null |
+| `hwDmpRec` | 588 | — | The record of the door damper for cfg.dmp ('a973' / 'a971' / 'a970'), or null |
+| `hwPutDamper` | 601 | в | Puts the BLUMOTION of a door: 'a973' — on the arm of every hinge (the model is exported in the frame of the CLIP hinge, so it sits on the a… |
+| `hwTipOnRecs` | 633 | — | Records of the TIP-ON of a door: unit 956A1004 and the inline adapter 956A1201, or null while the library has none |
+| `hwPutTipOn` | 650 | в | Puts a TIP-ON pusher of a door on the side panel opposite to the hinges: the inline adapter 956A1201 and the housing of 956A1004 on the pan… |
+| `hwTipOnPush` | 705 | — | The geometry of the TIP-ON push of a door: the push-out path (mm) and the angle (rad) the door turns by while the plunger pushes it out, fo… |
+| `hwTipOnPose` | 723 | в | The pose of a door with a TIP-ON pusher by the eased progress u of the opening 0…1: first (up to HW_TIP_PUSH_U) the plunger comes out by th… |
+| `hwTipBmPick` | 735 | в | Record of the TIP-ON BLUMOTION set by the nominal length of the drawer (catalogue p |
+| `hwPutTipBm` | 743 | в | Puts the TIP-ON BLUMOTION set of one drawer on the side panel `side` ('L' / 'R'), its rear end at y yR (the back wall; y grows to the front… |
+| `hwPutZ10` | 754 | — | Puts a part of the Z10 family (SERVO-DRIVE) by its article; `xf(X, Y, Z)` places a point of the model |
+| `hwPutServoDrive` | 766 | в | One SERVO-DRIVE drive of a drawer on the back wall (the frame of the Z10 models: the wall at Y = 14, the interior −Y, X across, Z up): the… |
+| `hwPutServoBase` | 775 | в | The common parts of SERVO-DRIVE of a section: the carrier profile Z10T1170A on the back wall (from z0, cut to hp) and the power supply Z10N… |
+| `hwDoorDamperRows` | 786 | в | Specification rows [name, qty] of the door damper (cfg.dmp): 'a973' — one per hinge (`hinges`), 'a971' / 'a970' — one per door |
+| `hwTipOnAdapterRow` | 793 | в | The adapter row of the TIP-ON pusher: the long unit 956A — inline adapter 956A1201, the short one 956. — 956.1201 (catalogue p |
+| `hwDrawerLabel` | 799 | в | The text of the drawer opening in a specification row: as before by the handle, else by cfg.dopen |
+| `hwDrawerOpenRows` | 811 | в | Extra specification rows [name, qty] of the drawer opening: TIP-ON BLUMOTION — a set T60L… per drawer by NL (catalogue p |
+| `hwServoWatts` | 842 | в | Power of the SERVO-DRIVE power supply of a product, W: from the record of the model (meta.elec.w, Z10NE04UG), 72 W when the library is not… |
 
 ### src/blocks/furniture/kitchen-3d.js (104 строк)
 
@@ -405,7 +409,7 @@ The opening animation of furniture in the main 3D view (three.js): the meshes of
 | `oa3Btns` | 176 | в | Buttons of the properties of a product: «Открыть / Закрыть» (all fronts) and «Рентген» (data-xa = oatoggle / oaxray, see oa3Action) |
 | `oa3Action` | 179 | в | Action of the buttons oa3Btns() for element e; true when it was one of them |
 
-### src/blocks/furniture/open-anim.js (227 строк)
+### src/blocks/furniture/open-anim.js (235 строк)
 
 Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document)
 
@@ -423,10 +427,11 @@ Opening animation of the fronts of case furniture and kitchens (show only: nothi
 | `oaApplyDir` | 115 | в | dst = directions src turned by the rotation part of M (the normals of a rigid motion) |
 | `oaRotZ` | 128 | в | A turn by ang (rad) about the vertical axis through (px, py) |
 | `oaRotX` | 134 | в | A turn by a (rad) about the horizontal axis along x through (y = py, z = pz): the flap of a lift (a < 0 opens it up and out) |
-| `oaShift` | 140 | в | A shift |
-| `oaMatrix` | 148 | в | The world motion matrix of a move for the eased progress u: base · local(u) · local(0)⁻¹ · base⁻¹ (the closed pose is the identity, whateve… |
-| `oaState` | 164 | в | The state of the groups of one product: progress 0…1 of each towards its target, in time |
-| `oaStep` | 225 | в | Meshes of the links of a hinge for the progress u, quantized: the key of the pose (the angle in steps of `deg` degrees) so that a viewer re… |
+| `oaInnerShare` | 143 | в | Share 0…1 of the travel of an inner drawer (behind a hinged door) at the eased progress u: nothing in the first half (the door opens), then… |
+| `oaShift` | 148 | в | A shift |
+| `oaMatrix` | 156 | в | The world motion matrix of a move for the eased progress u: base · local(u) · local(0)⁻¹ · base⁻¹ (the closed pose is the identity, whateve… |
+| `oaState` | 172 | в | The state of the groups of one product: progress 0…1 of each towards its target, in time |
+| `oaStep` | 233 | в | Meshes of the links of a hinge for the progress u, quantized: the key of the pose (the angle in steps of `deg` degrees) so that a viewer re… |
 
 ### src/blocks/furniture/parts-editor.js (385 строк)
 
