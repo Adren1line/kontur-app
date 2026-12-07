@@ -135,14 +135,17 @@
     kitBuild(k, mbk, Ak);
     const kms = mbk.meshes();
     const kd = Ak.moves.filter(m => m.kind === 'drawer');
+    const ms_hi = m => kms.some(q => q.grp === m.gid && /TANDEMBOX/.test(q.tag || '')) || !kms.some(q => q.grp === m.gid && /Ящик \(корпус выдвижной\)/.test(q.tag || ''));
     ok(kd.length >= 2 && kd.every(m => m.sub), 'kitchen drawers: middle-rail groups ' + kd.length);
     for (const m of kd) {
       ok(kms.some(q => q.grp === m.gid && RN.test(q.tag || '') && q.hw), 'kitchen carriage ' + m.gid);
       ok(kms.some(q => q.grp === m.gid + 'M' && q.hw), 'kitchen middle rail ' + m.gid);
     }
     ok(kms.some(q => !q.grp && RN.test(q.tag || '') && q.hw), 'kitchen rails on the carcass');
-    ok(!kms.some(q => /Ящик \(корпус выдвижной\)/.test(q.tag || '')), 'the grey boxes are replaced by the model');
-    for (const m of kd) ok(kms.some(q => q.grp === m.gid && /TANDEMBOX/.test(q.tag || '') && q.hw), 'kitchen TANDEMBOX antaro in the group of the drawer ' + m.gid);
+    // fr1: the model box (94,2 mm) stands on the carriage: a front lower than HW_BOX_UP + 94,2 + HW_BOX_GAP keeps the grey box with the height the front allows
+    const lowDr = kitLayout(k).items.reduce((n, it) => n + kitFrontsOf(k, it).filter(f => f.kind === 'drawer' && !hwBoxFits(hwDrawerModel(450), f.z1 - f.z0)).length, 0);
+    ok(kms.filter(q => /Ящик \(корпус выдвижной\)/.test(q.tag || '')).length <= lowDr * 4, 'the grey boxes are replaced by the model (but the low fronts: ' + lowDr + ')');
+    for (const m of kd.filter(m => ms_hi(m))) ok(kms.some(q => q.grp === m.gid && /TANDEMBOX/.test(q.tag || '') && q.hw), 'kitchen TANDEMBOX antaro in the group of the drawer ' + m.gid);
     const kdoors = Ak.moves.filter(m => m.kind === 'door');
     ok(kdoors.length >= 2, 'kitchen doors ' + kdoors.length);
     ok(kdoors.every(m => m.links && m.ang), 'kitchen doors go by their hinges (links by the angle)');

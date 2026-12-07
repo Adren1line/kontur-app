@@ -31,8 +31,11 @@ import { dr3Box, dr3Cut, dr3FrontBores, dr3HandleSpots, dr3Screws } from './dril
 import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
+  HW_BOX_UP,
   HW_FRONT_GAP,
+  HW_RUN_UP,
   HW_SPACER_ADD,
+  hwBoxFits,
   hwCupPockets,
   hwDoorDamperRows,
   hwDoorMotion,
@@ -507,7 +510,8 @@ function cwItems(G, S_) {
           z1: fz0 + hh - 6,
           NL,
           yf,
-          bh: Math.min(186, Math.max(70, hh - 50))
+          // the box height: under the front (the top of the box ≥ HW_BOX_GAP below the top of the front, the front is hh − 6 tall; the box stands HW_BOX_UP − 16 higher than its bottom board)
+          bh: Math.min(186, Math.max(70, hh - 50), hh - 25)
         });
       }
     }
@@ -774,7 +778,7 @@ export function cwUnits(e, G = cwGeom(e)) {
         'Дно ящика ЛДСП 16 (по формуле Blum, уточнить)',
         NL - 10,
         LW - (c.drawer === 'legrabox' ? 35 : c.drawer === 'tandembox' ? 75 : 42),
-        [x0 + 18, it.yf - t - NL + 10, it.z0 + 14, x1 - 18, it.yf - t, it.z0 + 30],
+        [x0 + 18, it.yf - t - NL + 10, it.z0 + HW_BOX_UP, x1 - 18, it.yf - t, it.z0 + HW_BOX_UP + 16],
         '',
         'ldsp',
         1,
@@ -784,7 +788,14 @@ export function cwUnits(e, G = cwGeom(e)) {
         'Задняя стенка ящика ЛДСП 16',
         LW - (c.drawer === 'legrabox' ? 38 : 87),
         it.bh - 30,
-        [x0 + 22, it.yf - t - NL + 10, it.z0 + 30, x1 - 22, it.yf - t - NL + 26, it.z0 + it.bh],
+        [
+          x0 + 22,
+          it.yf - t - NL + 10,
+          it.z0 + HW_BOX_UP + 16,
+          x1 - 22,
+          it.yf - t - NL + 26,
+          it.z0 + HW_BOX_UP + it.bh - 14
+        ],
         '',
         'ldsp',
         1,
@@ -795,12 +806,12 @@ export function cwUnits(e, G = cwGeom(e)) {
     for (const f of G.fronts.filter(f => f.sec === S_ && f.kind === 'drawer')) {
       const NL = BLUM_NL(G.Dc - 10);
       const LW = rx - lx;
-      const bh = Math.min(186, Math.max(70, f.z1 - f.z0 - 60));
+      const bh = Math.min(186, Math.max(70, f.z1 - f.z0 - 60), f.z1 - f.z0 - 19);
       add_(
         'Дно ящика ЛДСП 16 (по формуле Blum, уточнить)',
         NL - 10,
         LW - (c.drawer === 'legrabox' ? 35 : c.drawer === 'tandembox' ? 75 : 42),
-        [lx + 18, G.Dc - NL, f.z0 + 30, rx - 18, G.Dc - 10, f.z0 + 46],
+        [lx + 18, G.Dc - NL, f.z0 + HW_BOX_UP, rx - 18, G.Dc - 10, f.z0 + HW_BOX_UP + 16],
         '',
         'ldsp',
         1,
@@ -810,7 +821,7 @@ export function cwUnits(e, G = cwGeom(e)) {
         'Задняя стенка ящика ЛДСП 16',
         LW - (c.drawer === 'legrabox' ? 38 : 87),
         bh - 30,
-        [lx + 22, G.Dc - NL, f.z0 + 46, rx - 22, G.Dc - NL + 16, f.z0 + 16 + bh],
+        [lx + 22, G.Dc - NL, f.z0 + HW_BOX_UP + 16, rx - 22, G.Dc - NL + 16, f.z0 + 16 + bh],
         '',
         'ldsp',
         1,
@@ -1875,11 +1886,12 @@ export function cwMeshes(e, o = {}) {
     return '';
   };
   // TANDEMBOX antaro: the drawer box is the model of Blum (nl → the nearest length); until it is loaded the old graphics stays
-  const nls = [
-    ...G.fronts.filter(f => f.kind === 'drawer').map(f => f.NL || 450),
-    ...G.items.filter(i => i.kind === 'idrawer').map(i => i.NL)
+  // (the model has one height, M: when a front is too low for it — hwBoxFits — every box of the furniture is the graphics with the height the front allows)
+  const dbs = [
+    ...G.fronts.filter(f => f.kind === 'drawer').map(f => [f.NL || 450, f.z1 - f.z0]),
+    ...G.items.filter(i => i.kind === 'idrawer').map(i => [i.NL, i.z1 - i.z0])
   ];
-  const tbox = c.drawer === 'tandembox' && nls.every(n => !!hwDrawerModel(n));
+  const tbox = c.drawer === 'tandembox' && dbs.every(([n, h]) => hwBoxFits(hwDrawerModel(n), h));
   const mbOf = R => {
     if (!byRun.has(R)) byRun.set(R, MB(cwXF(R)));
     return byRun.get(R);
@@ -2016,10 +2028,26 @@ export function cwMeshes(e, o = {}) {
       mb.tag('Ящики внутренние');
       mb.box(it.x0 + 2, y + it.yf - G.t, it.z0, it.x1 - 2, y + it.yf, it.z1, '#ece8e0');
       const rec = tbox ? hwDrawerModel(it.NL) : null;
-      if (rec) hwPutDrawer(mb, rec, (it.x0 + it.x1) / 2, it.x1 - it.x0 - 8, y + it.yf - G.t, it.z0 + 14);
+      if (rec) hwPutDrawer(mb, rec, (it.x0 + it.x1) / 2, it.x1 - it.x0 - 8, y + it.yf - G.t, it.z0 + HW_BOX_UP);
       else {
-        mb.box(it.x0 + 4, y + it.yf - it.NL, it.z0 + 14, it.x0 + 18, y + it.yf - G.t, it.z0 + it.bh, '#c3c7cc');
-        mb.box(it.x1 - 18, y + it.yf - it.NL, it.z0 + 14, it.x1 - 4, y + it.yf - G.t, it.z0 + it.bh, '#c3c7cc');
+        mb.box(
+          it.x0 + 4,
+          y + it.yf - it.NL,
+          it.z0 + HW_BOX_UP,
+          it.x0 + 18,
+          y + it.yf - G.t,
+          it.z0 + it.bh + 16,
+          '#c3c7cc'
+        );
+        mb.box(
+          it.x1 - 18,
+          y + it.yf - it.NL,
+          it.z0 + HW_BOX_UP,
+          it.x1 - 4,
+          y + it.yf - G.t,
+          it.z0 + it.bh + 16,
+          '#c3c7cc'
+        );
       }
       const rn = hwRunnerModel();
       if (rn)
@@ -2027,7 +2055,7 @@ export function cwMeshes(e, o = {}) {
           xa: it.x0,
           xb: it.x1,
           y0: y + it.yf - G.t,
-          z0: it.z0 + 6,
+          z0: it.z0 + HW_RUN_UP,
           nl: it.NL || 450,
           grps: { cab: '', mid: A ? 'i' + iIdx.get(it) + 'M' : '', drw: A ? 'i' + iIdx.get(it) : '' },
           keep: { C: A ? 'i' + iIdx.get(it) : '', M: A ? 'i' + iIdx.get(it) : '', D: A ? 'i' + iIdx.get(it) : '' }
@@ -2213,16 +2241,17 @@ export function cwMeshes(e, o = {}) {
       // TIP-ON BLUMOTION set of the drawer on both panels of the section: the rear end at the back wall, the bottom at the drawer box bottom
       const rec = hwTipBmPick(f.NL || 450);
       if (rec)
-        for (const sd of ['L', 'R']) hwPutTipBm(mbOf(R), rec, sd, sd === 'L' ? f.ix0 : f.ix1, G.yB + 12, f.z0 + 16);
+        for (const sd of ['L', 'R'])
+          hwPutTipBm(mbOf(R), rec, sd, sd === 'L' ? f.ix0 : f.ix1, G.yB + 12, f.z0 + HW_BOX_UP);
     }
     if (f.kind === 'drawer' && hwDrawerExtra(c) === 'servo') {
       // SERVO-DRIVE: drive on the carrier profile at the back wall behind the drawer; the power supply on its wall holder above the drawers of the section
       const xc = (f.ix0 + f.ix1) / 2;
-      hwPutServoDrive(mbOf(R), xc, G.yB + 12, f.z0 + 16 + 20);
+      hwPutServoDrive(mbOf(R), xc, G.yB + 12, f.z0 + HW_BOX_UP + 20);
       if (!servoDone.has(f.sec)) {
         servoDone.add(f.sec);
         const ds = G.fronts.filter(q => q.kind === 'drawer' && q.sec === f.sec);
-        const zLo = Math.min(...ds.map(q => q.z0)) + 16,
+        const zLo = Math.min(...ds.map(q => q.z0)) + HW_BOX_UP,
           zHi = Math.max(...ds.map(q => q.z1));
         // the profile covers the drawers (cut from 1170), the power supply stands beside it on the back wall, at the top of the drawers
         hwPutServoBase(
@@ -2244,7 +2273,7 @@ export function cwMeshes(e, o = {}) {
           xa: f.ix0,
           xb: f.ix1,
           y0,
-          z0: f.z0 + 8,
+          z0: f.z0 + HW_RUN_UP,
           nl: f.NL || 450,
           dyMid: open && !A ? (f.NL || 450) * 0.35 : 0,
           grps: { cab: '', mid: A ? gid + 'M' : '', drw: A ? gid : '' },
@@ -2252,12 +2281,13 @@ export function cwMeshes(e, o = {}) {
         });
     }
     const dbox = f.kind === 'drawer' && tbox ? hwDrawerModel(f.NL || 450) : null;
-    if (dbox) hwPutDrawer(mb, dbox, (f.ix0 + f.ix1) / 2, f.ix1 - f.ix0 - 8, y0, f.z0 + 16);
+    if (dbox) hwPutDrawer(mb, dbox, (f.ix0 + f.ix1) / 2, f.ix1 - f.ix0 - 8, y0, f.z0 + HW_BOX_UP);
     else if (f.kind === 'drawer' && (open || A)) {
       mb.tag('Ящики');
       mb.hw(true);
-      mb.box(f.ix0 + 4, y0 - (f.NL || 450), f.z0 + 16, f.ix0 + 18, y0, f.z0 + 120, '#c3c7cc');
-      mb.box(f.ix1 - 18, y0 - (f.NL || 450), f.z0 + 16, f.ix1 - 4, y0, f.z0 + 120, '#c3c7cc');
+      const zt = f.z0 + 16 + Math.min(186, Math.max(70, f.z1 - f.z0 - 60), f.z1 - f.z0 - 19); // the top of the box: the same as the back wall of the parts
+      mb.box(f.ix0 + 4, y0 - (f.NL || 450), f.z0 + HW_BOX_UP, f.ix0 + 18, y0, zt, '#c3c7cc');
+      mb.box(f.ix1 - 18, y0 - (f.NL || 450), f.z0 + HW_BOX_UP, f.ix1 - 4, y0, zt, '#c3c7cc');
       mb.hw(false);
     }
     out.push(...mb.meshes());

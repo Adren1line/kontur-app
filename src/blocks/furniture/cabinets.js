@@ -21,8 +21,10 @@ import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } f
 import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
+  HW_BOX_UP,
   HW_DMP,
   HW_DOPEN,
+  HW_RUN_UP,
   HW_TIP,
   HW_TIPPOS,
   hwCupPockets,
@@ -204,12 +206,12 @@ export function cabParts(c) {
           fz1 = fz0 + H_ - 3;
         const NL = BLUM_NL(d - (c.doors ? 0 : 0));
         const LW = sw;
-        const bh = Math.min(186, Math.max(90, H_ - 60));
+        const bh = Math.min(186, Math.max(90, H_ - 60), H_ - 22);
         add_(
           'Дно ящика ЛДСП 16 (размер по формуле Blum, уточнить)',
           NL - 10,
           LW - (c.drawer === 'legrabox' ? 35 : c.drawer === 'tandembox' ? 75 : 42),
-          [x0 + 20, d - NL - 2, fz0 + 30, x1 - 20, d - 12, fz0 + 30 + 16],
+          [x0 + 20, d - NL - 2, fz0 + HW_BOX_UP, x1 - 20, d - 12, fz0 + HW_BOX_UP + 16],
           '',
           null,
           1,
@@ -219,7 +221,7 @@ export function cabParts(c) {
           'Задняя стенка ящика ЛДСП 16',
           LW - (c.drawer === 'legrabox' ? 38 : 87),
           bh - 30,
-          [x0 + 25, d - NL - 2, fz0 + 46, x1 - 25, d - NL + 14, fz0 + 46 + bh - 30],
+          [x0 + 25, d - NL - 2, fz0 + HW_BOX_UP + 16, x1 - 25, d - NL + 14, fz0 + HW_BOX_UP + bh - 14],
           '',
           null,
           1,
@@ -576,7 +578,7 @@ function cabBuild(c, mb, R, A) {
           xa: sx0,
           xb: sx0 + R.sw,
           y0: c.d - 10,
-          z0: f.z0 + 22,
+          z0: f.z0 + HW_RUN_UP,
           nl: f.NL || 450,
           grps: { cab: '', mid: gid ? gid + 'M' : '', drw: gid },
           keep: { C: gid, M: gid, D: gid }

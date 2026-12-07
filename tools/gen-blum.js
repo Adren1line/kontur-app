@@ -1100,6 +1100,14 @@ function build(F) {
       meta.backX = r1(bb.hi[0]);
       meta.roles = { cab: 'неподвижная, на боковине', mid: 'средняя, ход 1/2', drw: 'кареточная, едет с ящиком, ход полный' };
       meta.rolesNote = 'роли по геометрии: связные тела файла (корпусная шина 0…387 мм, средняя 93…532, каретка 64…545 с передним фиксатором и задним крючком); каталог Blum не проверялся — условно';
+      // fr1: the heights of the runner for the drawer box: the box stands on the carriage (the outer underside of the box = the top of the carriage `top.drw`);
+      // the carriage is every body that is neither the rail nor the middle rail, without the rear hook (the bodies that begin behind y = 520: they go into the back wall of the box);
+      // the rail on the panel is the plate against the panel (z 0 … top.cab), the screws of the rail are in the middle of that plate (`holeZ`: the model has no holes, a convention)
+      const comps = bakerComps(readObj(path.join(F.dir, 'model.obj.gz')));
+      const carr = comps.filter((c, i) => i !== 0 && i !== 3 && c.lo[1] < 520);
+      meta.top = { cab: r1(comps[0].hi[2]), mid: r1(comps[3].hi[2]), drw: r1(Math.max(...carr.map(c => c.hi[2]))) };
+      meta.holeZ = r1(comps[0].hi[2] / 2);
+      meta.topNote = 'fr1: верх каретки (drw, без заднего крючка) — опора дна ящика: низ корпуса ящика снаружи стоит на этой высоте над низом шины; винты шины — по середине пластины у боковины (отверстий в модели нет)';
       meta.nlModel = 533.4;
       meta.stretch = [100, 500];
       meta.stretchNote = 'условность: между 100 и 500 мм длины шины растягиваются / сжимаются до нужной NL, передний фиксатор и задний крючок не меняются';

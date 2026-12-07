@@ -14,7 +14,7 @@
  */
 import { libModelsOf } from '../catalog/index.js';
 import { hingesFor } from './cabinets.js';
-import { hwHingeBlocks, hwHingeZs } from './hw-models.js';
+import { hwHingeBlocks, hwHingeZs, hwRunHoleZ } from './hw-models.js';
 import { sfDrill, sfFix, sfYs } from './shelf-ecc.js';
 
 /** Connection systems of the carcass. */
@@ -335,7 +335,8 @@ export function drillUnit(U, opts = {}) {
       }
     }
     if (drawer) {
-      const zr = g.lo[2] + 33;
+      // the screws of the runner (fr1): the same height as the runner of the 3D — HW_RUN_UP over the bottom of the front plus the middle of the rail plate
+      const zr = g.lo[2] + hwRunHoleZ();
       for (const side of ['L', 'R']) {
         const v = vertAt(side === 'L' ? g.lo[0] + 20 : g.hi[0] - 20, side, zr, g.lo[1]);
         if (!v) continue;

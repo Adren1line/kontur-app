@@ -2167,5 +2167,13 @@
   "1163-ek3-bus-ports.test.js": [
     "electrical",
     "catalog"
+  ],
+  "1164-furniture-drawer-on-runner.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1165-furniture-drawer-on-runner-browser.test.js": [
+    "furniture",
+    "view3d"
   ]
 }

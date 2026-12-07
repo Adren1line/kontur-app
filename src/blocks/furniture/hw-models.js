@@ -66,6 +66,40 @@ export const HW_SPACER_ADD = 5;
 /** Spare between the front of an inner drawer and the closed hinge with its plate along the depth, mm. A rule of the owner (2026-12-07, fd9: «зазор до петли где-то 10 мм»). */
 export const HW_FRONT_GAP = 10;
 /**
+ * The height of a drawer box over its runner (fr1, a rule of the owner 2026-12-08: «дно ящика должно быть над направляющей, не внутреннее дно, а наружный корпус»).
+ * The runner stands HW_RUN_UP above the bottom of the front (the gap under the drawer); the outer underside of the box (the sides and the bottom from outside)
+ * stands on the carriage: HW_RUN_TOP above the bottom of the runner (`meta.top.drw` of the Tandem 563 record, measured on the geometry, test 1164 compares them).
+ * So the underside of the box is HW_BOX_UP above the bottom of the front — one number for the 3D (every system: TANDEMBOX model, LEGRABOX / MERIVOBOX / chipboard
+ * graphics), the parts (bottom, back) and the drilling of the runners; the box stays HW_BOX_GAP under the top of the front (the front covers the box).
+ */
+export const HW_RUN_UP = 3;
+/** Top of the carriage over the bottom of the runner, mm: `meta.top.drw` of the runner record (gen-blum.js). */
+const HW_RUN_TOP = 27;
+/** The screws of the runner in the panel over the bottom of the runner, mm: the middle of the rail plate, `meta.holeZ` (a convention: the model has no holes). */
+const HW_RUN_HOLE = 23.4;
+/** Outer underside of a drawer box over the bottom of its front, mm. */
+export const HW_BOX_UP = HW_RUN_UP + HW_RUN_TOP;
+/** The least distance from the top of a drawer box to the top of its front, mm (the front covers the box with a margin). */
+const HW_BOX_GAP = 3;
+/**
+ * Height of the screws of the runner in the side panel over the bottom of the front (drilling.js `drRows` and the 3D are the same).
+ * @returns {number} mm
+ */
+export const hwRunHoleZ = () => HW_RUN_UP + HW_RUN_HOLE;
+/**
+ * Height of a drawer box that the front allows: from the underside of the box (HW_BOX_UP) to HW_BOX_GAP under the top of the front.
+ * @param {number} hFront height of the front, mm
+ * @returns {number} mm (may be ≤ 0 for a very low front)
+ */
+const hwBoxRoom = hFront => hFront - HW_BOX_UP - HW_BOX_GAP;
+/**
+ * Whether the box of the TANDEMBOX model (its height `meta.height`, there is one height of the model: M) fits under the front.
+ * @param {{meta:{height:number}}} rec record of hwDrawerModel
+ * @param {number} hFront height of the front, mm
+ * @returns {boolean} false: the caller draws the box of the graphics with the reduced height (hwBoxRoom)
+ */
+export const hwBoxFits = (rec, hFront) => !!rec && rec.meta.height <= hwBoxRoom(hFront) + 1e-6;
+/**
  * How far a hinge with its mounting plate reaches into the carcass: `reachIn` from the inner face of the side panel (along X) and `back` behind the inner
  * face of the door (along Y, towards the back of the carcass). The hinge: `meta.env` of its record (tools/gen-blum.js, measured on the vertices of the file), the
  * plate: its height `meta.height` and half of its length `meta.size[1]` about Y = 0 of the frame. The record holds the reach over the whole swing 0…95° (the links of the

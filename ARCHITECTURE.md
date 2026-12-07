@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.190 — ящик стоит на направляющей
+
+`hw-models.js`: `HW_RUN_UP` 3, `HW_BOX_UP` 30 (верх каретки Tandem 563 по `meta.top.drw` 27), `hwBoxFits`, `hwBoxRoom`, `hwRunHoleZ` (26,4); одно число для casework, внутренних ящиков, шкафа-модуля, кухни, деталей ящика и присадки (`drilling.js`).
+
 ## v59.189 — модели щита: шины N / PE / PEN, гребёнка 1P, кросс-модуль КНШ 4×7
 
 `electrical/din`: `iek-shni-6x9-{6,12,14,20,24}`, `tdm-bus-n-8x12-8`, `iek-pen-ynn11-24-100`, `comb-1p-bus` (нарезка по полосе `band` в `tools/models.js`), `knsh-4x7`; `busPick` / `busNeed` — наименьшая шина по числу винтов, винты — порты `screw` (провода, кольцо / вилка по реальному шагу); процедурные шины, кросс-модуль и гребёнка удалены (`din-modules.js`).

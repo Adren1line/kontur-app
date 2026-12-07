@@ -25,6 +25,9 @@ import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } f
 import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
+  HW_BOX_UP,
+  HW_RUN_UP,
+  hwBoxFits,
   hwCupPockets,
   hwDoorMotion,
   hwDrawerModel,
@@ -593,7 +596,7 @@ export function kitUnit(e, it, n) {
     if (f.kind === 'drawer') {
       const NL = BLUM_NL(cc.d);
       const LW = cc.w - 2 * cc.t;
-      const bh = Math.min(186, Math.max(90, H_ - 60));
+      const bh = Math.min(186, Math.max(90, H_ - 60), H_ - 22);
       U.parts.push(
         {
           name: 'Дно ящика ЛДСП 16 (по формуле Blum)',
@@ -980,16 +983,16 @@ export function kitBuild(e, mb, o) {
               xa: 16,
               xb: w - 16,
               y0: cd - 4,
-              z0: f.z0 + 8,
+              z0: f.z0 + HW_RUN_UP,
               nl,
               grps: { cab: '', mid: gid ? gid + 'M' : '', drw: gid },
               keep: { C: '', M: '', D: '' }
             });
           // TANDEMBOX antaro M from the library (the nearest NL, stretched between the panels as in the cabinets); until it is loaded the plain box stays (animation only)
-          const dm = f.kind === 'drawer' ? hwDrawerModel(nl) : null;
+          const dm = f.kind === 'drawer' && hwBoxFits(hwDrawerModel(nl), f.z1 - f.z0) ? hwDrawerModel(nl) : null;
           if (dm) {
             F.grp(gid);
-            hwPutDrawer(F, dm, w / 2, w - 32 - 8, cd, f.z0 + 16);
+            hwPutDrawer(F, dm, w / 2, w - 32 - 8, cd, f.z0 + HW_BOX_UP);
             F.grp('');
           }
           if (gid) {
@@ -1001,7 +1004,7 @@ export function kitBuild(e, mb, o) {
               mb.hw(true);
               const x0 = 16 + 13,
                 x1 = w - 16 - 13,
-                z0 = f.z0 + 30,
+                z0 = f.z0 + HW_BOX_UP,
                 z1 = Math.min(f.z1 - 30, z0 + 150),
                 y1 = cd - 4,
                 y0 = Math.max(60, y1 - nl);
