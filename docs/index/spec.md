@@ -177,7 +177,7 @@ Specification (bill of quantities) of the whole project, across levels; the Spec
 | `vedCsv` | 651 | э | The text of a CSV file (`;` delimiter, BOM) of a ведомость (shell 1) |
 | `vedXlsx` | 653 | э | The bytes of an .xlsx file of a ведомость: the numbers are numbers, the totals are bold (shell 1) |
 
-### src/blocks/spec/ved-sources.js (132 строк)
+### src/blocks/spec/ved-sources.js (133 строк)
 
 Sources of ведомостей made of the rows of the specification (the tables of all blocks): a source is a filter of the sections by title
 

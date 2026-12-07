@@ -132,9 +132,9 @@
 | `src/blocks/spec/spec-xlsx.js` | 401 | Tables as files without outside packages: ZIP (stored on writing, stored or deflated on reading), the minimal .xlsx (one sheet, numbers as numbers, column widt… |
 | `src/blocks/spec/spec.js` | 211 | Specification (bill of quantities) of the whole project, across levels; the Specification tab |
 | `src/blocks/spec/ved-model.js` | 686 | «Ведомость» — the named, configured, LIVE table of the project (S.x.ved) |
-| `src/blocks/spec/ved-sources.js` | 132 | Sources of ведомостей made of the rows of the specification (the tables of all blocks): a source is a filter of the sections by title |
+| `src/blocks/spec/ved-sources.js` | 133 | Sources of ведомостей made of the rows of the specification (the tables of all blocks): a source is a filter of the sections by title |
 
-Итого: 7 модулей, 2557 строк.
+Итого: 7 модулей, 2558 строк.
 <!-- auto:end -->
 
 ## Инварианты
