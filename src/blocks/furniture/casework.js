@@ -63,6 +63,7 @@ import { kitNormal } from './kitchen.js';
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
 import { oaRotX, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partCol, partsToCut } from './parts-editor.js';
+import { sfFix, sfPut, sfRows, sfThickNote } from './shelf-ecc.js';
 
 /* ---------- catalogues ---------- */
 export var CW_PR = {
@@ -1008,7 +1009,8 @@ export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
       if (/обувная/.test(p.name)) shoes += p.qty;
       if (p.name === 'Полка стационарная') fixed += p.qty;
     }
-  add_('Полкодержатель Häfele (4 шт. на полку)', sh * 4);
+  if (sfFix(c) && sfRows(c.shelfFix, sh).length) for (const [n, q] of sfRows(c.shelfFix, sh)) add_(n, q);
+  else add_('Полкодержатель Häfele (4 шт. на полку)', sh * 4);
   add_('Полкодержатель наклонный для обувной полки (пара)', shoes * 2);
   const vert = G.secs.length + (c.build === 'modules' ? G.secs.length : G.runs.length);
   add_('Конфирмат 7×50 (+ заглушки)', vert * 8 + fixed * 4);
@@ -1270,6 +1272,11 @@ export function cwChecks(e, G = cwGeom(e)) {
   if (c.base === 'legs' && G.zb > 3) {
     const nt = hwLegNote(G.zb);
     if (nt) W('info', nt);
+  }
+  // eccentric shelf supports: the thickness of the shelf is one the support is made for
+  if (sfFix(c)) {
+    const nt = sfThickNote(c.shelfFix, G.t);
+    if (nt && units().some(u => u.parts.some(p => p.name === 'Полка'))) W('warn', nt);
   }
   // door swings into a wall of the room (narrow corridors)
   for (const f of G.fronts.filter(f => f.kind === 'door')) {
@@ -1726,6 +1733,11 @@ export function cwMeshes(e, o = {}) {
       mb.box(ox + b[0], oy + b[1], b[2], ox + b[3], oy + b[4], b[5], bodyCol(p));
       if (dg) mb.grp('');
     }
+    // eccentric supports of the loose shelves (cfg.shelfFix): the models in the underside of the shelf and in the side panels
+    if (sfFix(c))
+      for (const p of u.parts)
+        if (p.name === 'Полка' && p.box)
+          sfPut(mb, [ox + p.box[0], oy + p.box[1], p.box[2], ox + p.box[3], oy + p.box[4], p.box[5]], c.shelfFix);
   }
   // the adjustable legs of a carcass on legs: the model under the bottom of every section (4 legs, from 900 mm wide 6 — as in the bill); the front ones behind the plinth
   if (c.base === 'legs' && G.zb > 3)

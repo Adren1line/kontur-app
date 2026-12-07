@@ -50,6 +50,7 @@ import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
 import { oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partsMesh } from './parts-editor.js';
 import { openSheetEditor, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
+import { SF_FIX, sfFix, sfPut, sfRows } from './shelf-ecc.js';
 
 /* корпусная мебель: корпус из ЛДСП (боковины, крыша/дно, перегородки, полки, задняя стенка, цоколь), фасады, ящики;
    деталировка с размерами и кромкой — основа для будущего раскроя; фурнитура Blum (CLIP top, TIP-ON, LEGRABOX/TANDEMBOX) и Häfele
@@ -369,7 +370,8 @@ export function cabHardware(c, R) {
   ))
     add_(n, q);
   const nsh = R.parts.filter(p => /^Полка/.test(p.name)).reduce((a, p) => a + p.qty, 0);
-  add_('Полкодержатель Häfele (4 шт на полку)', nsh * 4);
+  if (sfFix(c) && sfRows(c.shelfFix, nsh).length) for (const [n, q] of sfRows(c.shelfFix, nsh)) add_(n, q);
+  else add_('Полкодержатель Häfele (4 шт на полку)', nsh * 4);
   for (const r of rods) add_(`Штанга Häfele овальная 30×15, L=${Math.round(r.x1 - r.x0)} + 2 держателя`, 1);
   if (c.legs || c.kitchen) add_('Опора регулируемая Häfele 100–150 мм', c.kitchen ? (c.w >= 600 ? 4 : 4) : 4);
   if (c.handle === 'bar' || c.handle === 'knob')
@@ -396,6 +398,8 @@ function cabBuild(c, mb, R, A) {
     mb.tag(p.name);
     const b = p.box;
     mb.box(b[0], b[1], b[2], b[3], b[4], b[5], p.mat === 'hdf' ? '#d8d0c2' : p.grp === 'Ящики' ? '#e7e2da' : col);
+    // eccentric supports of the shelves (cfg.shelfFix, shelf-ecc.js)
+    if (sfFix(c) && /^Полка( над штангой)?$/.test(p.name)) sfPut(mb, b, c.shelfFix);
   }
   const servoDone = new Set();
   for (const f of R.fronts) {
@@ -551,6 +555,7 @@ function cabPanelForm(e) {
         ],
         ['Цоколь, мм', 'cfg.plinth', 'n'],
         ['На опорах', 'cfg.legs', 'b'],
+        ['Крепление полок', 'cfg.shelfFix', 's', Object.entries(SF_FIX)],
         ['Поворот, °', 'rotd', 'n']
       ]
     ],

@@ -23,5 +23,5 @@ run node tools/models.js --check-packs
 run node tools/atlas.js --check
 run node tools/html-lint.js
 run node tools/golden.js
-for g in ppr-fit-gen gen-mfarm gen-siphons gen-mfx gen-blum gen-tvswivel gen-closet gen-aquilo-fmk; do run node tools/$g.js --check; done
+for g in ppr-fit-gen gen-mfarm gen-siphons gen-mfx gen-blum gen-tvswivel gen-closet gen-aquilo-fmk gen-shelf-ecc; do run node tools/$g.js --check; done
 [ $bad = 0 ] && echo "быстрые проверки пройдены" || exit 1

@@ -2010,6 +2010,15 @@
   "1119-kitchen-leg-bill.test.js": [
     "furniture"
   ],
+  "1139-shelf-ecc-models.test.js": [
+    "furniture"
+  ],
+  "1140-shelf-ecc-browser.test.js": [
+    "furniture"
+  ],
+  "1141-shelf-ecc-default.test.js": [
+    "furniture"
+  ],
   "1135-furniture-legs-model.test.js": [
     "furniture"
   ],

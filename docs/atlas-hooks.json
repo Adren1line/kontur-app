@@ -4052,6 +4052,24 @@
       "rules": []
     },
     {
+      "id": "nav-furniture-shelf-ecc",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "Эксцентриковые полкодержатели (крепление полки): 3D, присадка, спецификация, проверка",
+      "when": "Поменять или добавить вид крепления переставных полок (не штыри Ø5), места опор, строки спецификации, присадку полки",
+      "where": "furniture/shelf-ecc.js: `sfFix(c)`, `sfRecs(fix)`, `sfPut(mb, box, fix)` (3D, зовёт `cwMeshes` после деталей секции), `sfYs(depth)` (места: 37 мм от передней кромки + кратно 32), `sfRows` (строки в `cwHardware`), `sfThickNote` (замечание в `cwChecks`), `sfDrill`; присадка — `drillUnit` (блок «переставные полки», `opts.shelfFix`, счётчик `N.ecc`); поле `cfg.shelfFix` ('' / housing / cam) — окно casework-ui, группа «Полки»",
+      "how": "числа присадки и толщины — в `meta.drill` / `meta.thick` записи модели типа `shelfsup` (`tools/gen-shelf-ecc.js`, таблица размеров вверху), не в коде; вид A = записи с `meta.view: 'A'` (корпус + штифт), B = `'B'` (эксцентрик + шток); умолчание `cfg.shelfFix` пусто = штыри, ключ в новом изделии не пишется (эталоны не меняются). Модель полки: Z наружу из пласти, X от кромки в интерьер; винт: X из боковины. Ключ `hwReady` считает тип `shelfsup`",
+      "tests": [
+        "1139-shelf-ecc-models",
+        "1140-shelf-ecc-browser",
+        "1141-shelf-ecc-default"
+      ],
+      "nav": true,
+      "rules": []
+    },
+    {
       "id": "nav-finishes-fp3",
       "target": {
         "kind": "block",

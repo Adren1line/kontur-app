@@ -343,7 +343,7 @@ export function hwPutDrawer(mb, rec, xc, W, y0, z0) {
 /** Key for the 3D cache of the furniture: how many Blum models are loaded (the 3D is rebuilt when a file arrives). */
 export function hwReady() {
   let n = 0;
-  for (const t of ['hinge', 'plate', 'drawer', 'profile', 'holder', 'damper', 'tipon', 'servo', 'leg'])
+  for (const t of ['hinge', 'plate', 'drawer', 'profile', 'holder', 'damper', 'tipon', 'servo', 'leg', 'shelfsup'])
     for (const m of libModelsOf('furniture', t)) if (libModelReady(m.id)) n++;
   return n;
 }

@@ -245,7 +245,12 @@ export function furnModel(kind, id) {
   const sumN = N => {
     for (const [k, v] of Object.entries(N)) NT[k] = (NT[k] || 0) + v;
   };
-  const dOpts = { join, handle: cfg.handle, hSize: kind === 'casework' ? cfg.hSize : kind === 'kitchen' ? 160 : 0 };
+  const dOpts = {
+    join,
+    shelfFix: kind === 'casework' || kind === 'cab' ? cfg.shelfFix : '',
+    handle: cfg.handle,
+    hSize: kind === 'casework' ? cfg.hSize : kind === 'kitchen' ? 160 : 0
+  };
   if (kind === 'casework') {
     // one carcass along each run: the sections share partitions, so they are drilled together
     const groups = new Map();

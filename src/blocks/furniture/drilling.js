@@ -14,6 +14,7 @@
  */
 import { hingesFor } from './cabinets.js';
 import { hwHingeBlocks, hwHingeZs } from './hw-models.js';
+import { sfDrill, sfFix, sfYs } from './shelf-ecc.js';
 
 /** Connection systems of the carcass. */
 export var DR_JOIN = {
@@ -101,7 +102,19 @@ export function drillUnit(U, opts = {}) {
     const inHi = ctr[g.at] >= mid;
     return (side === 'hi') === inHi ? 'A' : 'B';
   };
-  const N = { conf: 0, cam: 0, dowel: 0, pin: 0, cups: 0, plates: 0, run: 0, hdlScrews: 0, halfOverlay: 0, joints: 0 };
+  const N = {
+    ecc: 0,
+    conf: 0,
+    cam: 0,
+    dowel: 0,
+    pin: 0,
+    cups: 0,
+    plates: 0,
+    run: 0,
+    hdlScrews: 0,
+    halfOverlay: 0,
+    joints: 0
+  };
   const hole = (p, g, q, o) => p.holes.push({ ...toPart(g, q), ...o });
 
   /* ---------- butt joints ---------- */
@@ -212,6 +225,36 @@ export function drillUnit(U, opts = {}) {
   for (const sh of parts.filter(isLooseShelf)) {
     const g = G.get(sh);
     if (!g || g.at !== 2) continue;
+    const fix = sfFix({ shelfFix: opts.shelfFix }),
+      dr = fix ? sfDrill(fix) : null;
+    if (dr) {
+      // eccentric supports (cfg.shelfFix): the housing / eccentric hole in the underside of the shelf, the screw hole in the side panel at the height of the axis
+      const zA = g.lo[2] + (dr.axis != null ? dr.axis : dr.axisOuter - 1);
+      for (const side of ['L', 'R']) {
+        const v = vertAt(side === 'L' ? g.lo[0] : g.hi[0], side, zA, g.hi[1]);
+        if (!v) continue;
+        const gv = G.get(v);
+        for (const yy of sfYs(g.hi[1] - g.lo[1]).map(q => g.lo[1] + q)) {
+          const xc = side === 'L' ? g.lo[0] + dr.edge : g.hi[0] - dr.edge;
+          hole(sh, g, [xc, yy, g.lo[2]], {
+            f: faceOf(g, 'lo'),
+            d: dr.D,
+            dep: dr.depth,
+            k: 'cam',
+            mn: 'полкодержатель эксцентриковый'
+          });
+          hole(v, gv, [side === 'L' ? gv.hi[0] : gv.lo[0], yy, zA], {
+            f: faceOf(gv, side === 'L' ? 'hi' : 'lo'),
+            d: dr.pinD,
+            dep: R1(Math.min(Array.isArray(dr.pinDepth) ? dr.pinDepth[1] : dr.pinDepth, gv.t - 4)),
+            k: 'pin'
+          });
+          N.pin++;
+          N.ecc++;
+        }
+      }
+      continue;
+    }
     const zH = g.lo[2] - 7; // pin hole centre: 7 mm under the shelf
     for (const side of ['L', 'R']) {
       const v = vertAt(side === 'L' ? g.lo[0] : g.hi[0], side, zH, g.hi[1]);

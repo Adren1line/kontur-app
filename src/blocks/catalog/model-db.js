@@ -6965,7 +6965,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 403784,
+    o: 469160,
     n: 10292
   },
   {
@@ -7000,7 +7000,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 414076,
+    o: 479452,
     n: 9456
   },
   {
@@ -7414,7 +7414,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 257900,
+    o: 323276,
     n: 3848
   },
   {
@@ -7439,7 +7439,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 261748,
+    o: 327124,
     n: 964
   },
   {
@@ -7464,7 +7464,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 262712,
+    o: 328088,
     n: 1056
   },
   {
@@ -7505,7 +7505,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 263768,
+    o: 329144,
     n: 15080
   },
   {
@@ -7546,7 +7546,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 278848,
+    o: 344224,
     n: 14412
   },
   {
@@ -7587,7 +7587,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 293260,
+    o: 358636,
     n: 14412
   },
   {
@@ -7816,7 +7816,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 307672,
+    o: 373048,
     n: 28844
   },
   {
@@ -7851,7 +7851,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 336516,
+    o: 401892,
     n: 33620
   },
   {
@@ -7886,7 +7886,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-servo',
-    o: 370136,
+    o: 435512,
     n: 33648
   },
   {
@@ -27883,6 +27883,216 @@ export const LIBMODELS = [
     n: 28364
   },
   {
+    id: 'shelfecc-a-housing',
+    section: 'furniture',
+    type: 'shelfsup',
+    brand: 'уточнить',
+    series: 'Полкодержатель эксцентриковый, вид А: эксцентрик в пластиковом корпусе',
+    art: 'уточнить',
+    name: 'Полкодержатель эксцентриковый в пластиковом корпусе Ø20',
+    def: true,
+    file: 'shelfecc-a-housing.kmb',
+    bbox: [-9.5, -11, -12.5, 10.5, 11, 1],
+    tris: 3148,
+    parts: ['housing', 'cam'],
+    meta: {
+      kind: 'housing',
+      view: 'A',
+      pair: 'shelfecc-a-pin',
+      thick: [16],
+      drill: {
+        D: 20,
+        depth: 12.5,
+        edge: 9.5,
+        edgeTol: 0.5,
+        axisOuter: 8,
+        axis: 7,
+        pinD: 5,
+        pinDepth: 11
+      },
+      size: {
+        D: 20,
+        H: 12.5,
+        rim: 1,
+        rimLen: 20,
+        rimW: 22,
+        camD: 12
+      },
+      src: 'чертежи владельца 1 (корпус), 6 (присадка); Hettich VB 36 M / VB 35 M: сверление Ø20 и Ø10 (https://shop.hettich.com/ca_EN/pdf/product-data-sheet/9129881)',
+      note: 'Размеры — чертёж владельца: Ø20, посадка 12,5, бортик 1, D-выступ 22 × 20, отверстие Ø20 × 12,5 в полке 16 мм, центр в 9,5 (+0,5) от кромки, ось штифта 8 мм от внешней плоскости бортика (7 мм от пласти полки). Рёбра-ламели, окно и эксцентрик Ø12 с крестом — по виду (оценка по виду, размерами чертежа не заданы). Отверстие под штифт в боковине: Ø5 — допущение (как у Rastex 15 со штифтом 20 мм, Hettich Infosheet), глубина — не менее длины резьбы 11; «Ø12» на чертеже 6 — не расшифровано (уточнить).'
+    },
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 20,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'ось отверстия Ø20 в пласти полки; Z — наружу из пласти, тело корпуса при Z < 0'
+      },
+      {
+        id: 'pin',
+        s: '',
+        d: 5,
+        p: [-9.5, 0, -7],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'ось штифта в боковине: к кромке полки (−X)'
+      }
+    ],
+    pk: 'furniture-servo',
+    o: 257900,
+    n: 29300
+  },
+  {
+    id: 'shelfecc-a-pin',
+    section: 'furniture',
+    type: 'shelfsup',
+    brand: 'уточнить',
+    series: 'Полкодержатель эксцентриковый, вид А: эксцентрик в пластиковом корпусе',
+    art: 'уточнить',
+    name: 'Штифт-винт 20 мм (полкодержатель эксцентриковый вида А)',
+    def: false,
+    file: 'shelfecc-a-pin.kmb',
+    bbox: [-11, -3.55, -3.55, 9, 3.55, 3.55],
+    tris: 1604,
+    parts: ['pin'],
+    meta: {
+      kind: 'pin',
+      view: 'A',
+      pair: 'shelfecc-a-housing',
+      size: {
+        L: 20,
+        thread: 11,
+        major: 6.3
+      },
+      src: 'чертёж владельца 7',
+      note: 'Длина 20, резьба 11, Ø6,3, крест на торце резьбы — чертёж владельца 7; остальное (Ø буртика, шейки, головки, шаг) — оценка по виду. Начало — плоскость боковины на оси, +X — из боковины к эксцентрику; резьба в боковине (X < 0), буртик на плоскости, шейка и головка-грибок выступают на 9 мм.'
+    },
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 6.3,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'ось штифта в плоскости боковины, ввинчивается в −X'
+      }
+    ],
+    pk: 'furniture-servo',
+    o: 287200,
+    n: 15008
+  },
+  {
+    id: 'shelfecc-b-cam',
+    section: 'furniture',
+    type: 'shelfsup',
+    brand: 'уточнить',
+    series: 'Стяжка эксцентриковая, вид Б: эксцентрик Ø15 и шток 44',
+    art: 'уточнить',
+    name: 'Эксцентрик Ø15 × 12 (стяжка эксцентриковая)',
+    def: false,
+    file: 'shelfecc-b-cam.kmb',
+    bbox: [-7.5, -7.5, -12, 7.5, 7.5, 0.35],
+    tris: 684,
+    parts: ['cam'],
+    meta: {
+      kind: 'cam',
+      view: 'B',
+      pair: 'shelfecc-b-rod',
+      thick: [12, 16],
+      drill: {
+        D: 15,
+        depth: 12,
+        edge: 34,
+        axis: 7.5,
+        channelD: [7, 8],
+        pinD: 5,
+        pinDepth: [10, 12]
+      },
+      size: {
+        D: 15,
+        H: 12
+      },
+      src: 'чертежи владельца 2, 3; Häfele Minifix 15: размер сверления 34 мм (https://epicentrk.ua/ua/shop/styazhka-minfix-s-boltom-hafele.html); Hettich Rastex 15',
+      note: 'Эксцентрик Ø15 × 12, расстояние от кромки до оси эксцентрика 34, ось штока 7,5 от пласти (чертёж 2), канал под шток Ø7 / Ø8 (чертежи 2 / 3), отверстие в боковине Ø5, глубина 10 / 12. Для плиты 12 мм ось «посередине» — на чертеже 2 она 7,5 от пласти, не 6; для 16 мм в задании было 8 — принято 7,5 по чертежу (уточнить). Паз-захват, крест и стрелка — по виду.'
+    },
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 15,
+        p: [0, 0, 0],
+        dir: [0, 0, 1],
+        align: false,
+        mirrorX: false,
+        n: 'ось отверстия Ø15 в пласти; Z — наружу, эксцентрик при Z < 0'
+      },
+      {
+        id: 'pin',
+        s: '',
+        d: 5,
+        p: [0, 0, -7.5],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'ось штока: через паз эксцентрика к кромке (−X), 34 мм до боковины'
+      }
+    ],
+    pk: 'furniture-servo',
+    o: 302208,
+    n: 6868
+  },
+  {
+    id: 'shelfecc-b-rod',
+    section: 'furniture',
+    type: 'shelfsup',
+    brand: 'уточнить',
+    series: 'Стяжка эксцентриковая, вид Б: эксцентрик Ø15 и шток 44',
+    art: 'уточнить',
+    name: 'Шток 44 мм (стяжка эксцентриковая)',
+    def: false,
+    file: 'shelfecc-b-rod.kmb',
+    bbox: [-11, -4, -4, 33, 4, 4],
+    tris: 1520,
+    parts: ['rod'],
+    meta: {
+      kind: 'rod',
+      view: 'B',
+      pair: 'shelfecc-b-cam',
+      size: {
+        L: 44,
+        body: 30,
+        thread: 11,
+        bodyD: 7.5,
+        major: 6.1,
+        neckD: 4.4
+      },
+      src: 'чертёж владельца 2',
+      note: 'Длина 44, тело и шейка 30 (тело Ø7,5 — 22 мм, шейка — 8 мм), резьба Ø6,1 × 11, головка-грибок 3 мм — чертёж владельца 2; Ø шейки 4,4, Ø головки 7, буртик Ø8 — оценка по виду. Начало — плоскость боковины на оси, +X — из боковины; резьба в боковине (X < 0).'
+    },
+    ports: [
+      {
+        id: 'seat',
+        s: '',
+        d: 6.1,
+        p: [0, 0, 0],
+        dir: [-1, 0, 0],
+        align: false,
+        mirrorX: false,
+        n: 'ось штока в плоскости боковины, ввинчивается в −X'
+      }
+    ],
+    pk: 'furniture-servo',
+    o: 309076,
+    n: 14200
+  },
+  {
     id: 'soporte-swivel',
     section: 'furniture',
     type: 'tvfix',
@@ -40289,8 +40499,8 @@ export const LIBPACKS = {
     h: '9ba598957c42fc4f'
   },
   'furniture-servo': {
-    n: 423532,
-    h: '100bba9f67074aad'
+    n: 488908,
+    h: '058077e678d1340d'
   },
   'furniture-tvfix': {
     n: 377668,

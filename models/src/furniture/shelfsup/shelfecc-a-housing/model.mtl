@@ -1,0 +1,5 @@
+newmtl plastic
+Kd 0.55 0.57 0.58
+
+newmtl zinc
+Kd 0.75 0.76 0.78

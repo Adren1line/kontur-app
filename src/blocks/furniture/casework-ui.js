@@ -41,6 +41,7 @@ import { dimS, fdScale, niceK, openFurnDraw, svgL, svgR, svgT } from './furnitur
 import { HW_DMP, HW_DOPEN, HW_TIP, hwReady } from './hw-models.js';
 import { mini3D } from './mini3d.js';
 import { partsEditor, partsFromCut } from './parts-editor.js';
+import { SF_FIX } from './shelf-ecc.js';
 
 var CWD = { id: null, run: 0, sel: null, zone: null, view: 'front', hits: [], win: null };
 var CW_A = {};
@@ -168,7 +169,8 @@ const cwChk = (lab, k, v) =>
   `<label class="ck"><input type="checkbox" data-cw="${k}" data-t="b" ${v ? 'checked' : ''}>${lab}</label>`;
 /** The group «Открывание Blum»: TIP-ON of the doors (only with the handle «без ручек», cfg.tip), the drawer opening (cfg.dopen) and the hint of SERVO-DRIVE. */
 const cwBlumGrp = c =>
-  c.open === 'none'
+  cwShelfGrp(c) +
+  (c.open === 'none'
     ? ''
     : cwGrp(
         'Открывание Blum (TIP-ON, SERVO-DRIVE)',
@@ -180,7 +182,10 @@ const cwBlumGrp = c =>
             ? '<div class="hint">SERVO-DRIVE: блок питания 72 Вт, 230 В, ставится в шкаф. Нужна розетка или электровывод 230 В в шкафу (вкладка «Электрика», раздел «Розетки»): она попадёт в группу щита, а проверка «Нет розетки» следит за ней.</div>'
             : ''),
         false
-      );
+      ));
+/** The group «Полки»: the fixing of the loose shelves (cfg.shelfFix, shelf-ecc.js). */
+const cwShelfGrp = c =>
+  cwGrp('Полки', cwSel('Крепление полки', 'shelfFix', c.shelfFix || '', Object.entries(SF_FIX)), false);
 const cwGrp = (t, body, open = true) =>
   `<details class="bld-det" ${open ? 'open' : ''}><summary class="sech">${t}</summary><div class="bld-grid bld-gtop">${body}</div></details>`;
 function cwSet(o, path, v) {
