@@ -12,7 +12,7 @@
     await A.start();
     try {
       for (const [w, h] of [[360, 740], [400, 800], [768, 1024]]) {
-        const pg = await A.open(w, h, { touch: true });
+        const pg = await A.open(w, h, { touch: true, fullDock: true });
         for (const st of ['collapsed', 'expanded']) {
           const tag = `${w}x${h} ${st}`;
           const isCol = await pg.evaluate(() => document.getElementById('dock').classList.contains('collapsed'));

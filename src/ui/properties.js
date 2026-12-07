@@ -456,6 +456,40 @@ function fitLongLabels(root) {
   }
 }
 const LONG_LABEL = 24;
+/** Fields of a type that the panel of a phone always shows when nothing else is said: the first ones and the plain sizes. */
+const BASIC_FIRST = 6;
+const BASIC_SIZE = /^(w|h|d|th|len|l|sill|z|t|px|py|rotd|wt|name|mat|lvl)$/;
+/**
+ * Is the field basic (always shown on a phone) or advanced (folded into «Дополнительно»)? The rule: `f.adv === true` — advanced,
+ * `f.adv === false` — basic; else the list `XT.<тип>.basic` of keys (when the type has one) decides; else the first six fields and the plain
+ * sizes (w, h, th, len, z …) are basic.
+ * @param {string} type element type (XT key)
+ * @param {{k?:string, adv?:boolean}} f field of `XT.<тип>.fields(e)`
+ * @param {number} i position of the field in the list
+ * @returns {boolean}
+ */
+function isBasicField(type, f, i) {
+  if (f.adv === true) return false;
+  if (f.adv === false) return true;
+  const X = XT[type];
+  if (X && Array.isArray(X.basic)) return X.basic.includes(f.k);
+  return i < BASIC_FIRST || BASIC_SIZE.test(f.k || '');
+}
+/** Rows of the fields of one element for the panel: the advanced ones carry class `adv` (hidden on a phone until «Дополнительно» is opened). */
+function propRowsAdv(e, F, es) {
+  let h = '',
+    n = 0;
+  F.forEach((f, i) => {
+    if (isBasicField(e.type, f, i)) return (h += propRow(f, es));
+    n++;
+    h += propRow(f, es)
+      .replace(/<dt>/g, '<dt class="adv">')
+      .replace(/<dd( |>)/g, '<dd class="adv"$1');
+  });
+  if (n)
+    h += `<div class="advbar"><button type="button" class="btn" id="bAdv" aria-expanded="false">Дополнительно (${esc(n)}) ▾</button></div>`;
+  return h;
+}
 export function propRow(f, es) {
   if (f.ro != null) return `<dt>${esc(f.l)}</dt><dd title="${esc(f.tip || '')}">${esc(f.ro)}</dd>`; // a calculated value, read only
   const e = es[0],
@@ -525,7 +559,7 @@ export function updateProps() {
             { l: 'Отметка низа', k: 'z', num: true }
           ]
         : fieldsFor(e);
-    for (const f of F) h += propRow(f, es);
+    h += allWalls && es.length > 1 ? F.map(f => propRow(f, es)).join('') : propRowsAdv(e, F, es);
     if (allWalls) {
       const ct = computeType(typeOf(e));
       h += `<div class="btnrow"><button class="btn" id="bSecondLight" title="Стены поднимаются до верха стен этажа выше, стены над ними там убираются; перекрытие режется по стенам и окнам">Второй свет — стены на два этажа</button></div>`;

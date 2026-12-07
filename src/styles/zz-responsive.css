@@ -547,3 +547,167 @@ html[data-touch='1'] .mf3hud .mf3hv input {
 html[data-touch='1'] #mf3dynw input {
   min-height: 34px;
 }
+
+/* a touch screen: a gesture never scrolls or scales the page (v59.175); the canvases keep touch-action none, the panels scroll inside */
+html[data-touch='1'],
+html[data-touch='1'] body {
+  overscroll-behavior: none;
+}
+html[data-touch='1'] body {
+  touch-action: pan-x pan-y;
+}
+html[data-touch='1'] #app {
+  overflow: hidden;
+}
+
+/* ---------- phone, relief (v59.175): the command line is not on the screen ---------- */
+#cmdHead,
+#cmdShade {
+  display: none;
+}
+/* idle: no command line at all (collapsed, typing, expanded dock) — it opens as a dialog from «Командная строка…» */
+html[data-form='phone'] #app #dock #cmdline,
+html[data-form='phone'] #app #dock.collapsed.typing #cmdline,
+html[data-form='phone'] #app #dock.expanded #cmdline,
+html[data-form='phone'].cmdon #app #dock.collapsed #cmdline {
+  display: none;
+}
+/* a running command: one compact row (prompt, ✓ ✕) so that it can be answered and finished by touch */
+html[data-form='phone'].cmdon:not(.cmddlg) #app #dock.collapsed #cmdline {
+  display: flex;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 8px;
+  right: 8px;
+  width: auto;
+  transform: none;
+  background: var(--dock);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+html[data-form='phone'].cmdon:not(.cmddlg) #cmdline #hist,
+html[data-form='phone'].cmdon:not(.cmddlg) #cmdline #cin,
+html[data-form='phone'].cmdon:not(.cmddlg) #cmdline #coords,
+html[data-form='phone'].cmdon:not(.cmddlg) #cmdline #histTog {
+  display: none;
+}
+/* the dialog */
+html[data-form='phone'].cmddlg #app #dock #cmdline,
+html[data-form='phone'].cmddlg #app #dock.collapsed #cmdline,
+html[data-form='phone'].cmddlg #app #dock.expanded #cmdline {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  bottom: auto;
+  left: 8px;
+  right: 8px;
+  width: auto;
+  max-height: 60vh;
+  transform: none;
+  z-index: 70;
+  background: var(--win-bg, #fff);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+html[data-form='phone'].cmddlg #cmdHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 4px 14px;
+  font-size: 14px;
+}
+html[data-form='phone'].cmddlg #cmdHeadX {
+  width: 40px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+html[data-form='phone'].cmddlg #app #dock #cmdline #hist {
+  display: block;
+  max-height: 28vh;
+  height: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html[data-form='phone'].cmddlg #app #dock #cmdline .row {
+  flex-wrap: wrap;
+}
+html[data-form='phone'].cmddlg #app #dock #cmdline #cin {
+  flex: 1 1 100%;
+  order: 5;
+  min-height: 40px;
+}
+html[data-form='phone'].cmddlg #cmdShade {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 66;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- phone, relief: properties — the basic fields, the rest under «Дополнительно»; the project browser / agent folded ---------- */
+.advbar {
+  display: none;
+}
+html[data-form='phone'] #props .adv {
+  display: none !important; /* the grid of the panel sets display on dd */
+}
+html[data-form='phone'].advopen #props dt.adv {
+  display: block !important;
+}
+html[data-form='phone'].advopen #props dd.adv {
+  display: flex !important;
+}
+html[data-form='phone'] .advbar {
+  display: block;
+  padding: 6px 0;
+  grid-column: 1 / -1;
+}
+html[data-form='phone'] .advbar .btn {
+  width: 100%;
+  min-height: 40px;
+}
+html[data-form='phone'] #secHelp,
+html[data-form='phone'] #secKeys,
+html[data-form='phone'] #side .stabs,
+html[data-form='phone'] #secBrowser,
+html[data-form='phone'] #secAgent {
+  display: none;
+}
+html[data-form='phone'].sidemore #side .stabs,
+html[data-form='phone'].sidemore #secBrowser:not([hidden]),
+html[data-form='phone'].sidemore #secAgent:not([hidden]) {
+  display: revert;
+}
+/* the dialog is fixed to the window: the bottom panel (it has a transform and a blur) must not become its containing block */
+html[data-form='phone'].cmddlg #app #dock {
+  transform: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  transition: none;
+  z-index: 70;
+}
+
+/* ---------- phone, relief: the palette of the drawing tools is hidden until «✎» of the bottom panel opens it ---------- */
+#dockPal {
+  display: none;
+}
+html[data-form='phone'] #dockPal {
+  display: inline-flex;
+}
+html[data-form='phone'] #dockPal[aria-pressed='true'] {
+  color: var(--accent);
+}
+html[data-form='phone']:not(.palopen) #tools,
+html[data-form='phone']:not(.palopen) #toolsHs,
+html[data-form='phone']:not(.palopen) #wsPlaque {
+  display: none;
+}
+html[data-form='phone']:not(.palopen) #app {
+  grid-template-rows: 50px minmax(0, 1fr) auto 0;
+}

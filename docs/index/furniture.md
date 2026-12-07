@@ -360,7 +360,7 @@ Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the
 | `kdDraw` | 2303 | — | Redraws the view area of the kitchen dialog in the current mode (3D, or the 2D elevation as fallback) |
 | `defineTools: kitchen` | 2319 | — | Кухня (конструктор модулей) |
 
-### src/blocks/furniture/mini3d.js (340 строк)
+### src/blocks/furniture/mini3d.js (372 строк)
 
 Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec…
 

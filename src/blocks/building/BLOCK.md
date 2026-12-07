@@ -392,11 +392,11 @@
 | `src/blocks/building/walls/wall-niches.js` | 533 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 426 | Wall types: Knauf systems and layered walls, materials, finishes |
-| `src/blocks/building/walls/wall-xt.js` | 398 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
+| `src/blocks/building/walls/wall-xt.js` | 400 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 50 модулей, 24569 строк.
+Итого: 50 модулей, 24571 строк.
 <!-- auto:end -->
 
 ## Инварианты

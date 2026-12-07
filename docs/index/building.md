@@ -987,14 +987,14 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `docDefaults.wtypes` | 405 | — | → defaultWallTypes |
 | `migrate.step(order 10)` | 407 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (398 строк)
+### src/blocks/building/walls/wall-xt.js (400 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.wall` | 40 | — |  |
-| `wallCoreCol` | 391 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `wallCoreCol` | 393 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
 ### src/blocks/building/walls/walls.js (1465 строк)
 

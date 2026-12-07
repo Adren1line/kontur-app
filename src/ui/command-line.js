@@ -233,3 +233,49 @@ export function initCommandLine() {
 }
 
 uiHooks.log = log;
+/**
+ * The command line of a phone is not on the screen: it opens as a dialog («Командная строка…» of the burger and of «⋮», the ⌨ of the bottom
+ * panel). The same element (#cmdline: input, prompts, history, hints) is shown over a backdrop with a header and ✕; Esc, ✕ and the backdrop
+ * close it; Enter closes it when the command started needs a click on the plan. `html.cmddlg` marks the open state.
+ * @param {boolean} open true — open and focus the input, false — close
+ */
+export function cmdDialog(open) {
+  const de = document.documentElement;
+  if (!de || !de.classList) return;
+  de.classList.toggle('cmddlg', !!open);
+  if (open) {
+    const cin = $('#cin');
+    if (cin) setTimeout(() => HTMLElement.prototype.focus.call(cin), 30);
+  } else {
+    const cin = $('#cin');
+    if (cin && document.activeElement === cin) cin.blur();
+  }
+}
+/** Builds the header (title, ✕) and the backdrop of the command-line dialog; shown by the CSS of the phone only. */
+export function initCmdDialog() {
+  const cl = $('#cmdline');
+  if (!cl || $('#cmdHead')) return;
+  const h = document.createElement('div');
+  h.id = 'cmdHead';
+  h.innerHTML = '<b>Командная строка</b><button type="button" id="cmdHeadX" aria-label="Закрыть">✕</button>';
+  cl.insertBefore(h, cl.firstChild);
+  h.querySelector('button').onclick = () => cmdDialog(false);
+  const sh = document.createElement('div');
+  sh.id = 'cmdShade';
+  document.body.appendChild(sh);
+  sh.addEventListener('pointerdown', ev => {
+    ev.preventDefault();
+    cmdDialog(false);
+  });
+  document.addEventListener(
+    'keydown',
+    ev => {
+      const de = document.documentElement;
+      if (!de.classList.contains('cmddlg')) return;
+      if (ev.key === 'Escape') cmdDialog(false);
+      // a command that waits for a click on the plan: the dialog gets out of the way after Enter
+      else if (ev.key === 'Enter') setTimeout(() => commandsState.cmd && cmdDialog(false), 60);
+    },
+    true
+  );
+}

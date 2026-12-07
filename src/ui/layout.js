@@ -19,6 +19,7 @@ import { $ } from '../core/env.js';
 import { changed, pushUndo } from '../core/history.js';
 import { curSet } from '../core/model-api.js';
 import { NV } from '../core/xt.js';
+import { cmdDialog, initCmdDialog } from './command-line.js';
 import { initDrum, initHScroll } from './hscroll.js';
 import { ICON, renderLayers, setLayerOn, toggleLayerLock } from './layers-panel.js';
 import { MENUS } from './menubar.js';
@@ -31,6 +32,7 @@ import { hideMenus } from './toolbar.js';
 const POP = { anchor: null, downFor: null };
 const KEY_DOCK = 'kontur-dock-';
 const KEY_TOOLS = 'kontur-dock-tools';
+const KEY_PAL = 'kontur-phone-palette';
 
 /** The record of the current layer (S.cur), or the first layer, or null when the project has no layers. */
 function curLayer() {
@@ -260,6 +262,7 @@ function layerListItems() {
 function dockMoreItems() {
   return [
     { n: 'Инструменты «Модель»', c: () => toolsOn(), a: () => setTools(!toolsOn()) },
+    ...(formNow() === 'phone' ? [{ n: 'Командная строка…', a: () => cmdDialog(true) }] : []),
     { n: 'Журнал команд: развернуть / свернуть', a: () => toggleHist() },
     { n: 'Полоска режимов', c: () => !document.documentElement.classList.contains('nostrip'), a: () => toggleStrip() }
   ];
@@ -312,6 +315,20 @@ function toolsOn() {
   const d = $('#dock');
   return !!d && d.classList.contains('tools-on');
 }
+/**
+ * Phone: shows or hides the palette of the drawing tools (the section plaque and the strip of tools); it is hidden by default, the choice is kept.
+ * @param {boolean} on true — show
+ * @param {boolean} [save] keep the choice in the browser (default true)
+ */
+function setPalette(on, save = true) {
+  document.documentElement.classList.toggle('palopen', !!on);
+  const b = $('#dockPal');
+  if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  if (save)
+    try {
+      localStorage.setItem(KEY_PAL, on ? '1' : '0');
+    } catch (_) {}
+}
 /** Shows or hides the common tools of «Модель» (button «Модель» of the tab strip, item of the lists); the choice is kept. */
 function setTools(on, save = true) {
   const d = $('#dock');
@@ -333,8 +350,9 @@ function dockDefault() {
   } catch (_) {}
   setDock(v == null ? formNow() !== 'desk' : v === '1', false);
 }
-/** Opens the command line of the collapsed bottom panel and gives it the keyboard focus. */
+/** Opens the command line of the collapsed bottom panel and gives it the keyboard focus (a dialog on a phone). */
 function typeInCmd() {
+  if (formNow() === 'phone') return cmdDialog(true);
   const dock = $('#dock');
   if (dock && dock.classList.contains('collapsed')) dock.classList.add('typing');
   const cin = $('#cin');
@@ -522,9 +540,9 @@ export function initLayout() {
       },
       true
     );
-  let tl = '1';
+  let tl = formNow() === 'phone' ? '0' : '1'; // a phone is for viewing: the one row of the bottom panel, the common tools on demand
   try {
-    tl = localStorage.getItem(KEY_TOOLS) || '1';
+    tl = localStorage.getItem(KEY_TOOLS) || tl;
   } catch (_) {}
   setTools(tl !== '0', false);
   initHScroll($('#tabsWrap'), '#tabs');
@@ -537,7 +555,12 @@ export function initLayout() {
     initHScroll($('#toolsHs'), () => (formNow() === 'phone' ? tl_ : tl_.querySelector('.tmain') || tl_), 'xy', tl_);
   // the row of the section tools on a phone is a drum too (the same snap, the large middle tool, the faded edges)
   if (tl_) initDrum($('#toolsHs'), '#tools', { pad: 22, el: tl_ });
+  bind('#dockPal', () => setPalette(!document.documentElement.classList.contains('palopen')));
+  try {
+    setPalette(localStorage.getItem(KEY_PAL) === '1', false);
+  } catch (_) {}
   bind('#dockKb', () => typeInCmd());
+  initCmdDialog();
   bind('#histTog', () => toggleHist());
   dockDefault();
   window.addEventListener('resize', dockDefault);

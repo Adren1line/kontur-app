@@ -521,3 +521,75 @@ html #arChk.modal.win {
     width: auto;
   }
 }
+
+/* ---- phone (v59.175): the 3D / drawing of a window is pinned at the top, only the list under it scrolls; a finger on the view turns / pinches
+   the model and moves neither the window nor the page ---- */
+html[data-form='phone'] :is(.bldwin, .solwin) .win-cols,
+html[data-form='phone'] .mepwin .mepb.collmode {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-form='phone'] :is(.bldwin, .solwin) .win-cols > .win-main {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 40vh;
+  height: 40dvh;
+  min-height: 220px;
+  background: var(--win-bg, var(--panel));
+  box-shadow: 0 1px 0 var(--line);
+}
+html[data-form='phone'] .bldwin .bld-bottom {
+  max-height: none;
+  padding: 0 10px;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+/* «Проверки»: one summary line, a tap opens the list (class .open is set by ui/responsive.js) */
+html[data-form='phone'] .bldwin .bld-bottom:has(> .bld-row:first-child) > .bld-row {
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: center;
+  min-height: 34px;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+html[data-form='phone'] .bldwin .bld-bottom:has(> .bld-row:first-child) > .bld-row .hint {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+html[data-form='phone'] .bldwin .bld-bottom:has(> .bld-row:first-child) > .bld-row::after {
+  content: '▾';
+  flex: none;
+}
+html[data-form='phone'] .bldwin .bld-bottom.open > .bld-row::after {
+  content: '▴';
+}
+html[data-form='phone'] .bldwin .bld-bottom:has(> .bld-row:first-child):not(.open) > :not(:first-child) {
+  display: none;
+}
+html[data-form='phone'] .bldwin .bld-bottom.open {
+  max-height: 22dvh;
+  overflow-y: auto;
+}
+html[data-form='phone'] .mepwin .mfx .pnsvg.mf3box {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 44vh;
+  height: 44dvh;
+  min-height: 240px;
+}
+html[data-form='phone'] :is(.bld-cv2, .bld-cv3, #solGL, #solOV, #mf3cv, #mf3ov, #od2, #vwCv, #wtCanvas) {
+  touch-action: none;
+}
+html[data-form='phone'] .modal.win,
+html[data-form='phone'] .win-dlg,
+html[data-form='phone'] .win-body {
+  overscroll-behavior: contain;
+}

@@ -23,7 +23,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (116 из 160) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (118 из 162) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -126,7 +126,7 @@
 | `src/app/boot.js` | 944 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
-| `src/ui/command-line.js` | 235 | Command line: log, prompt, input parsing, history |
+| `src/ui/command-line.js` | 281 | Command line: log, prompt, input parsing, history |
 | `src/ui/compact.js` | 73 | Compact mode of the interface: one button («Компактно» in the first row, then the small round button in the corner), the key F4 and the command КОМПАКТ hide ev… |
 | `src/ui/context-menu.js` | 260 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/dialog-grid.js` | 72 | The grid of the rows «label — field» in the inner windows (docs/UI-LAYOUT.md, «Сетка диалогов») |
@@ -136,7 +136,7 @@
 | `src/ui/keyboard.js` | 231 | Keyboard shortcuts and mode toggles |
 | `src/ui/layer-switch.js` | 311 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
 | `src/ui/layers-panel.js` | 120 | Layers panel |
-| `src/ui/layout.js` | 602 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
+| `src/ui/layout.js` | 625 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
 | `src/ui/match-props.js` | 443 | Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТВА / КС / MA): the properties of one object (the source) are written into other objects of the same kind (the recei… |
 | `src/ui/menubar.js` | 779 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 381 | Engineering dialog (groups, panel, collector) |
@@ -145,9 +145,9 @@
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 529 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
-| `src/ui/properties.js` | 771 | Properties panel of the selection |
+| `src/ui/properties.js` | 805 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 93 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
-| `src/ui/responsive.js` | 397 | Phones, tablets and laptops with a touchpad |
+| `src/ui/responsive.js` | 453 | Phones, tablets and laptops with a touchpad |
 | `src/ui/reveal.js` | 359 | The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re… |
 | `src/ui/rot-widget.js` | 148 | Corner widget of the screen rotation: a compact plaque in the bottom-right corner of the plan field (and of the active viewport window of a sheet) with the com… |
 | `src/ui/screen-hide.js` | 140 | On-screen visibility of single objects: «Скрыть выделенное», «Скрыть остальное», «Скрыть всё», «Вернуть всё» and «Показать выделенное» (zoom to the selection)… |
@@ -167,7 +167,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 518 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 43 модулей, 15879 строк.
+Итого: 43 модулей, 16038 строк.
 <!-- auto:end -->
 
 ## Инварианты

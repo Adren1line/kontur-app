@@ -4099,6 +4099,21 @@
       "rules": [],
       "nav": true,
       "from": "fm3 (Blum: BLUMOTION, TIP-ON, SERVO-DRIVE), 2026-12-07"
+    },
+    {
+      "id": "nav-shell-phone-relief",
+      "target": {
+        "kind": "block",
+        "name": "shell"
+      },
+      "title": "Мобильная версия (телефон): что видно, что спрятано, жесты",
+      "when": "Мобильная версия (телефон): что видно, что спрятано, жесты",
+      "where": "ui/responsive.js (`html[data-form='phone']`); styles/zz-responsive.css, zz-windows-furniture.css; ui/command-line.js (`cmdDialog`); ui/properties.js (`isBasicField`)",
+      "how": "Режим телефона — `<html data-form=\"phone\">` (`respDetect`: ширина < 768 или касание и меньшая сторона ≤ 520). Командная строка на телефоне не на экране: диалог `cmdDialog(true)` (`html.cmddlg`, шапка и ✕ строит `initCmdDialog`; пункты «Командная строка…» — ящик `#mquick`, «⋮» нижней панели, ⌨); у запущенной команды остаётся строка подсказки с ✓ ✕. Палитра инструментов (`#tools`, `#wsPlaque`) скрыта: кнопка `#dockPal` «✎» (`setPalette`, `html.palopen`, ключ `kontur-phone-palette`); ряд «Модель» нижней панели по умолчанию выключен. Строка состояния — всплывающая («Привязки и режимы», `html.stopen`). Свойства: поле базовое по `isBasicField(type, f, i)` — `f.adv` (true/false), `XT.<тип>.basic` (ключи), иначе первые 6 и размеры; не базовые — строки `.adv` под «Дополнительно» (`#bAdv`, `html.advopen`); «Проект / Агент» — `#bSideMore` (`html.sidemore`). Окна с 3D (корпусная мебель, кухня, твёрдое тело, коллектор): `.win-main` / `.mf3box` — `position: sticky; top: 0`, «Проверки» (`.bld-bottom`) — одна строка, нажатие раскрывает (`.open`); список под ним прокручивается (`.win-cols`, `overscroll-behavior: contain`), холсты — `touch-action: none` (щипок в `furniture/mini3d.js`). Страницу жест не двигает: `gesturestart` + `touch-action` у body, viewport `maximum-scale=1`. Тесты 1128–1130",
+      "tests": [],
+      "rules": [],
+      "nav": true,
+      "from": "mv1"
     }
   ]
 }

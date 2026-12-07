@@ -57,7 +57,7 @@ Compact mode of the interface: one button («Компактно» in the first r
 | `defineTools: compact` | 49 | — | Компактный режим интерфейса: скрыть панели и оставить поле · КОМПАКТ |
 | `initCompact` | 64 | в | Wires the button and the key F4; restores the remembered mode |
 
-### src/ui/command-line.js (235 строк)
+### src/ui/command-line.js (281 строк)
 
 Command line: log, prompt, input parsing, history
 
@@ -77,6 +77,8 @@ Command line: log, prompt, input parsing, history
 | `submit` | 152 | в |  |
 | `initCommandLine` | 224 | в | Wires this module to the page (DOM events, initial UI state) |
 | `uiHooks.log` | 235 | — | → log |
+| `cmdDialog` | 242 | в | The command line of a phone is not on the screen: it opens as a dialog («Командная строка…» of the burger and of «⋮», the ⌨ of the bottom p… |
+| `initCmdDialog` | 255 | в | Builds the header (title, ✕) and the backdrop of the command-line dialog; shown by the CSS of the phone only |
 
 ### src/ui/context-menu.js (260 строк)
 
@@ -196,50 +198,51 @@ Layers panel
 | `setLayerOn` | 102 | в |  |
 | `initLayersPanel` | 110 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/layout.js (602 строк)
+### src/ui/layout.js (625 строк)
 
 Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `curLayer` | 36 | — | The record of the current layer (S.cur), or the first layer, or null when the project has no layers |
-| `renderLayerChip` | 41 | — | Paints the «Слои» chip: colour, eye, lock and name of the current layer |
-| `uiHooks.layerChip` | 61 | — | → renderLayerChip |
-| `layerChipToggle` | 64 | — | The eye or the lock of the layer chip: switches the visibility / the lock of the current layer |
-| `layerChipPick` | 72 | — | Makes the layer with this name the current one (the chip's list); returns true when it exists |
-| `checksChipText` | 80 | — | Text of the «Проверки» chip: the count of errors and warnings |
-| `fbarState` | 88 | — | Which controls of the panel over the field work in the given view: layers always; «Показать всё» in the plan too; walls cut, ceiling and di… |
-| `fitInsets` | 97 | — | Space of the plan canvas taken by the panels floating over it (the panel over the field on top, the dock below, the right panel on a deskto… |
-| `uiHooks.fitInsets` | 115 | — | → fitInsets |
-| `placeUnder` | 119 | — | Places a floating element under (or above) its anchor, aligned to the anchor's left or right edge, with scroll when it does not fit the win… |
-| `closeDropdowns` | 123 | — | Closes every drop-down of the frame (items menu, checks, layers) |
-| `uiHooks.closeDropdowns` | 133 | — | → closeDropdowns |
-| `popMenu` | 139 | — | Opens a drop-down list under the anchor |
-| `popPanel` | 167 | — | Opens a panel (checks or layers) under the anchor; a second press closes it |
-| `openIssuesPop` | 180 | — | Opens the checks list under its chip (also from «Сервис → Проверки проекта») |
-| `uiHooks.openDropdown` | 188 | — |  |
-| `openLayersPop` | 190 | — | Opens the full list of layers and categories under the layer chip |
-| `catalogMoreItems` | 200 | — | Items of the «⋮» menu of the catalogue chip: catalogues, the converter, own models |
-| `stageMoreItems` | 216 | — | Items of the «⋮» menu of the stage chip: demolition and installation plans, dimension style, annotation scale |
-| `modesMoreItems` | 243 | — | Items of the «⋮» menu of the modes chip: all sections on the plan, phase display |
-| `layerListItems` | 256 | — | Items of the layer list under the chip: every layer, the current one ticked |
-| `dockMoreItems` | 260 | — | Items of the «⋮» menu of the bottom panel: the tools of «Модель», history size, the mode strip (collapsing has its own button) |
-| `tabItems` | 268 | — | Items of the sheet list of the collapsed bottom panel: the tabs «Модель» and the sheets, the open one ticked |
-| `newSheet` | 275 | — | Adds a sheet through the hidden «+» tab of the tab strip (the one handler of the new sheet) |
-| `formNow` | 282 | — | The form of the device now: phone, tablet or desk (from <html data-form>) |
-| `setDock` | 286 | — | Collapses or expands the bottom dock; the choice is kept per device form |
-| `toolsOn` | 311 | — | True while the common tools of «Модель» are shown in the bottom panel |
-| `setTools` | 316 | — | Shows or hides the common tools of «Модель» (button «Модель» of the tab strip, item of the lists); the choice is kept |
-| `dockDefault` | 329 | — | Sets the bottom panel to the state stored for the current form (collapsed by default on a tablet and a phone) |
-| `typeInCmd` | 337 | — | Opens the command line of the collapsed bottom panel and gives it the keyboard focus |
-| `toggleHist` | 344 | — | Switches the command history between the short and the tall view |
-| `toggleStrip` | 349 | — | Shows or hides the mode strip at the bottom edge and remembers the choice |
-| `syncDockCur` | 357 | — | Writes the name of the open sheet tab into the collapsed bottom panel |
-| `syncFbar` | 365 | — | Greys the controls of the panel over the field that do not apply to the current view |
-| `placeV3Menus` | 394 | — | Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet) |
-| `buildPhoneViews` | 420 | — | Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden |
-| `syncSideTog` | 448 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
-| `initLayout` | 460 | в | Wires the frame to the page |
+| `curLayer` | 38 | — | The record of the current layer (S.cur), or the first layer, or null when the project has no layers |
+| `renderLayerChip` | 43 | — | Paints the «Слои» chip: colour, eye, lock and name of the current layer |
+| `uiHooks.layerChip` | 63 | — | → renderLayerChip |
+| `layerChipToggle` | 66 | — | The eye or the lock of the layer chip: switches the visibility / the lock of the current layer |
+| `layerChipPick` | 74 | — | Makes the layer with this name the current one (the chip's list); returns true when it exists |
+| `checksChipText` | 82 | — | Text of the «Проверки» chip: the count of errors and warnings |
+| `fbarState` | 90 | — | Which controls of the panel over the field work in the given view: layers always; «Показать всё» in the plan too; walls cut, ceiling and di… |
+| `fitInsets` | 99 | — | Space of the plan canvas taken by the panels floating over it (the panel over the field on top, the dock below, the right panel on a deskto… |
+| `uiHooks.fitInsets` | 117 | — | → fitInsets |
+| `placeUnder` | 121 | — | Places a floating element under (or above) its anchor, aligned to the anchor's left or right edge, with scroll when it does not fit the win… |
+| `closeDropdowns` | 125 | — | Closes every drop-down of the frame (items menu, checks, layers) |
+| `uiHooks.closeDropdowns` | 135 | — | → closeDropdowns |
+| `popMenu` | 141 | — | Opens a drop-down list under the anchor |
+| `popPanel` | 169 | — | Opens a panel (checks or layers) under the anchor; a second press closes it |
+| `openIssuesPop` | 182 | — | Opens the checks list under its chip (also from «Сервис → Проверки проекта») |
+| `uiHooks.openDropdown` | 190 | — |  |
+| `openLayersPop` | 192 | — | Opens the full list of layers and categories under the layer chip |
+| `catalogMoreItems` | 202 | — | Items of the «⋮» menu of the catalogue chip: catalogues, the converter, own models |
+| `stageMoreItems` | 218 | — | Items of the «⋮» menu of the stage chip: demolition and installation plans, dimension style, annotation scale |
+| `modesMoreItems` | 245 | — | Items of the «⋮» menu of the modes chip: all sections on the plan, phase display |
+| `layerListItems` | 258 | — | Items of the layer list under the chip: every layer, the current one ticked |
+| `dockMoreItems` | 262 | — | Items of the «⋮» menu of the bottom panel: the tools of «Модель», history size, the mode strip (collapsing has its own button) |
+| `tabItems` | 271 | — | Items of the sheet list of the collapsed bottom panel: the tabs «Модель» and the sheets, the open one ticked |
+| `newSheet` | 278 | — | Adds a sheet through the hidden «+» tab of the tab strip (the one handler of the new sheet) |
+| `formNow` | 285 | — | The form of the device now: phone, tablet or desk (from <html data-form>) |
+| `setDock` | 289 | — | Collapses or expands the bottom dock; the choice is kept per device form |
+| `toolsOn` | 314 | — | True while the common tools of «Модель» are shown in the bottom panel |
+| `setPalette` | 323 | — | Phone: shows or hides the palette of the drawing tools (the section plaque and the strip of tools); it is hidden by default, the choice is… |
+| `setTools` | 333 | — | Shows or hides the common tools of «Модель» (button «Модель» of the tab strip, item of the lists); the choice is kept |
+| `dockDefault` | 346 | — | Sets the bottom panel to the state stored for the current form (collapsed by default on a tablet and a phone) |
+| `typeInCmd` | 354 | — | Opens the command line of the collapsed bottom panel and gives it the keyboard focus (a dialog on a phone) |
+| `toggleHist` | 362 | — | Switches the command history between the short and the tall view |
+| `toggleStrip` | 367 | — | Shows or hides the mode strip at the bottom edge and remembers the choice |
+| `syncDockCur` | 375 | — | Writes the name of the open sheet tab into the collapsed bottom panel |
+| `syncFbar` | 383 | — | Greys the controls of the panel over the field that do not apply to the current view |
+| `placeV3Menus` | 412 | — | Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet) |
+| `buildPhoneViews` | 438 | — | Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden |
+| `syncSideTog` | 466 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
+| `initLayout` | 478 | в | Wires the frame to the page |
 
 ### src/ui/menubar.js (779 строк)
 
@@ -384,7 +387,7 @@ Profiles dialog
 | `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
 | `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
-### src/ui/properties.js (771 строк)
+### src/ui/properties.js (805 строк)
 
 Properties panel of the selection
 
@@ -397,10 +400,12 @@ Properties panel of the selection
 | `fieldSet` | 177 | в |  |
 | `titleSelects` | 434 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
 | `fitLongLabels` | 447 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
-| `propRow` | 459 | в |  |
-| `finRow` | 473 | — |  |
-| `updateProps` | 484 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
-| `toCatalog` | 729 | — |  |
+| `isBasicField` | 471 | — | Is the field basic (always shown on a phone) or advanced (folded into «Дополнительно»)? |
+| `propRowsAdv` | 479 | — | Rows of the fields of one element for the panel: the advanced ones carry class `adv` (hidden on a phone until «Дополнительно» is opened) |
+| `propRow` | 493 | в |  |
+| `finRow` | 507 | — |  |
+| `updateProps` | 518 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
+| `toCatalog` | 763 | — |  |
 
 ### src/ui/recovery-ui.js (93 строк)
 
@@ -415,7 +420,7 @@ Questions about the saved project: what to do after a start that did not finish 
 | `uiHooks.tabConflict в initRecovery` | 70 | — |  |
 | `uiHooks.saveStatus в initRecovery` | 86 | — |  |
 
-### src/ui/responsive.js (397 строк)
+### src/ui/responsive.js (453 строк)
 
 Phones, tablets and laptops with a touchpad
 
@@ -424,10 +429,11 @@ Phones, tablets and laptops with a touchpad
 | `respDetect` | 32 | — | Phone / tablet / desktop from the size and the pointer |
 | `wheelIsPad` | 55 | э | Is this wheel event a touchpad (two fingers) and not a mouse wheel? (view3d 1) |
 | `pad3` | 74 | э | Two fingers on a touchpad in 3D: orbit around the target (Shift — pan) (view3d 1) |
-| `initResponsive` | 107 | в | Wires the layout to the device |
-| `labelTables` | 361 | — | Phone: the cells of dialog tables get the names of their columns (data-l), so a table can be shown as cards — one card per row, «Автомат: C… |
-| `watchTables` | 372 | — |  |
-| `wheelModeMenu` | 386 | в | «Настройки» menu: wheel behaviour |
+| `syncAdvButtons` | 107 | — | Labels and aria of the folding buttons of the phone: «Дополнительно (N)» of the properties and «Проект / Агент» |
+| `initResponsive` | 125 | в | Wires the layout to the device |
+| `labelTables` | 417 | — | Phone: the cells of dialog tables get the names of their columns (data-l), so a table can be shown as cards — one card per row, «Автомат: C… |
+| `watchTables` | 428 | — |  |
+| `wheelModeMenu` | 442 | в | «Настройки» menu: wheel behaviour |
 
 ### src/ui/reveal.js (359 строк)
 

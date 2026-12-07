@@ -19,7 +19,7 @@ import { S } from '../core/document.js';
 import { $, INPUT, cin } from '../core/env.js';
 import { undo } from '../core/history.js';
 import { selClear } from '../core/model-api.js';
-import { submit } from './command-line.js';
+import { cmdDialog, submit } from './command-line.js';
 import { escape } from './keyboard.js';
 import { menubarState, openMenu, syncBurger } from './menubar.js';
 import { revealCircle } from './reveal.js';
@@ -103,6 +103,24 @@ export function pad3(e) {
   req3();
 }
 
+/** Labels and aria of the folding buttons of the phone: «Дополнительно (N)» of the properties and «Проект / Агент». */
+function syncAdvButtons() {
+  const de = document.documentElement;
+  const a = $('#bAdv');
+  if (a) {
+    const open = de.classList.contains('advopen');
+    a.setAttribute('aria-expanded', String(open));
+    const tx = a.textContent.replace(/[▾▴]\s*$/, open ? '▴' : '▾');
+    if (a.textContent !== tx) a.textContent = tx; // the observer of #props watches this button too: no write when nothing changed
+  }
+  const m = $('#bSideMore');
+  if (m) {
+    const open = de.classList.contains('sidemore');
+    m.setAttribute('aria-expanded', String(open));
+    const tm = 'Проект / Агент ' + (open ? '▴' : '▾');
+    if (m.textContent !== tm) m.textContent = tm;
+  }
+}
 /** Wires the layout to the device. Called once by app/boot.js. */
 export function initResponsive() {
   if (typeof document === 'undefined' || !document.documentElement || !document.querySelector) return;
@@ -110,6 +128,15 @@ export function initResponsive() {
   window.addEventListener('resize', respDetect);
   setTimeout(respDetect, 400);
   window.addEventListener('orientationchange', () => setTimeout(respDetect, 120));
+  // a touch screen: the page itself is never scaled or dragged by a gesture (Safari sends the pinch as gesture events); the field,
+  // the 3D views and the panels handle their own gestures
+  document.addEventListener(
+    'gesturestart',
+    e => {
+      if (RESP.touch) e.preventDefault();
+    },
+    { passive: false }
+  );
   // the command line does not take the focus by itself on a touch screen: no keyboard on every tap
   if (cin && cin.focus) {
     const f = cin.focus.bind(cin);
@@ -118,6 +145,30 @@ export function initResponsive() {
       f(o);
     };
   }
+  // phone: «Дополнительно» of the property panel (the advanced fields, rows with class `adv`) and «Проект / Агент» under the properties
+  // phone: «Проверки» under the pinned 3D of a constructor window fold into one line; a tap on it opens the list
+  document.addEventListener('click', ev => {
+    const r = ev.target && ev.target.closest ? ev.target.closest('.bldwin .bld-bottom > .bld-row:first-child') : null;
+    if (r && RESP.form === 'phone') r.parentElement.classList.toggle('open');
+  });
+  document.addEventListener('click', ev => {
+    const t = ev.target && ev.target.closest ? ev.target.closest('#bAdv,#bSideMore') : null;
+    if (!t) return;
+    const de = document.documentElement;
+    de.classList.toggle(t.id === 'bAdv' ? 'advopen' : 'sidemore');
+    syncAdvButtons();
+  });
+  const side0 = $('#side');
+  if (side0 && !$('#bSideMore')) {
+    const m = document.createElement('div');
+    m.className = 'advbar sidemorebar';
+    m.innerHTML = '<button type="button" class="btn" id="bSideMore" aria-expanded="false">Проект / Агент ▾</button>';
+    const st = side0.querySelector('.stabs');
+    if (st) side0.insertBefore(m, st);
+    else side0.appendChild(m);
+  }
+  new MutationObserver(syncAdvButtons).observe($('#props') || document.body, { childList: true, subtree: true });
+  syncAdvButtons();
   // the menu button (the burger of index.html): a drawer on a phone, the «Файл» menu elsewhere
   const bm = $('#bMenu');
   if (!bm) return;
@@ -125,6 +176,7 @@ export function initResponsive() {
   quick.id = 'mquick';
   quick.innerHTML = [
     ['stageBtn', 'Стадия…'],
+    ['cmddlg', 'Командная строка…'],
     ['bModes', 'Режимы…'],
     ['bNV', 'Сети'],
     ['bLC', 'Светорасчёт'],
@@ -178,6 +230,10 @@ export function initResponsive() {
     if (!b) return;
     closeMenu();
     const q = b.dataset.q;
+    if (q === 'cmddlg') {
+      cmdDialog(true);
+      return;
+    }
     if (q === 'sb') {
       document.documentElement.classList.toggle('stopen');
       return;
@@ -218,7 +274,7 @@ export function initResponsive() {
       if (a === 'ok') submit();
       else if (a === 'esc') escape();
       else if (a === 'undo') undo();
-      else if (a === 'kb') HTMLElement.prototype.focus.call(cin);
+      else if (a === 'kb') cmdDialog(true);
     };
   }
   // the side panel as a sheet: a handle to close it, a chip to open it when something is selected

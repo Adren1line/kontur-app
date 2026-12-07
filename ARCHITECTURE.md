@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.175 — мобильная версия: закреплённый 3D в окнах, командная строка в меню, разгрузка экрана
+
+`ui/command-line.js` (`cmdDialog`), `ui/properties.js` (`isBasicField`, `XT.<t>.basic`), `ui/layout.js` (`setPalette`), `furniture/mini3d.js` (щипок), `styles/zz-responsive.css`, `styles/zz-windows-furniture.css`.
+
 ## v59.174 — Blum TIP-ON / SERVO-DRIVE, кухонная ножка из модели, буфер обмена на листах, своя видимость экранов, цвет проводов, панели отделки по грани
 
 `furniture/hw-models.js` (`hwPutTipBm`, `hwPutServoBase`, `hwLegsPut`), `electrical/furn-load.js` (`XT.<t>.elecLoad`), `views/sheet-ui.js` (`SCLIP`, `clipState`), `views/sheet-model.js` (`vpSnapshot`, `it.layers`), `ui/layer-switch.js` (`lswCtx`), `commands/commands.js` (`grpNow`), `electrical/cables.js` (`wireColor`), `finishes/finishing.js` (`zoneX`).

@@ -240,6 +240,8 @@ XT.wall = {
     const t = typeOf(e);
     return (t ? t.name : `Стена ${fmt(e.th)} мм`) + `, h ${fmt(e.h)}`;
   },
+  /** Fields the phone panel always shows (the rest is under «Дополнительно», ui/properties.js `isBasicField`). */
+  basic: ['wt', 'kn_sys', 'kn_prof', 'kn_sa', 'kn_sb', 'thk', 'h', 'z', 'len'],
   fields: e => {
     const ty = typeOf(e);
     const F = [{ l: 'Тип стены', k: 'wt', sel: S.wtypes.map(x => [x.id, x.name]) }];

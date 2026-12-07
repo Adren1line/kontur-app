@@ -59,6 +59,14 @@ async function open(w, h, o) {
     },
     opt.theme || 'mac'
   );
+  // mv1: on a phone the palette and the common tools row are hidden by default; a test of them asks for the full bottom (opt.fullDock)
+  if (opt.fullDock)
+    await ctx.addInitScript(() => {
+      try {
+        localStorage.setItem('kontur-phone-palette', '1');
+        localStorage.setItem('kontur-dock-tools', '1');
+      } catch (e) {}
+    });
   const pg = await ctx.newPage();
   pg.errs = [];
   pg.on('pageerror', e => pg.errs.push(e.message));

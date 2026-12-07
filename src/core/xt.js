@@ -36,6 +36,7 @@
  * @property {(e)=>string} dialogPanel    HTML of the form in the object dialog when it differs from `panel` (default: panel)
  * @property {(e)=>'el'|'vt'} mepTab      tab of the engineering dialog opened by the button #bMEPopen (default: 'vt' when net === 'vt', else 'el')
  * @property {(e)=>Field[]} fields        simple fields for the generic properties table
+ * @property {string[]} basic            keys of `fields` that the phone panel shows at once (the rest — under «Дополнительно»; a field may also carry `adv: true|false`); default: the first six and the plain sizes
  * @property {(e,k)=>any} get             value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k]
  * @property {(e,k,raw)=>boolean} set    a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it
  * @property {(e)=>number} zMax           the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are held under it

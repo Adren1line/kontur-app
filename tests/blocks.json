@@ -2031,5 +2031,18 @@
     "furniture",
     "catalog",
     "view3d"
+  ],
+  "1128-basic-fields-rule.test.js": [
+    "shell",
+    "building"
+  ],
+  "1129-phone-relief-browser.test.js": [
+    "shell",
+    "furniture",
+    "building"
+  ],
+  "1130-desktop-unchanged-browser.test.js": [
+    "shell",
+    "furniture"
   ]
 }

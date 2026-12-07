@@ -67,12 +67,35 @@ export function mini3D(A) {
     V.gl = mf3GL(cv);
     if (!V.gl) return;
     let drag = null;
+    // fingers on a touch screen: one — orbit, two — pinch zoom (the page and the window do not scroll: touch-action none)
+    const fingers = new Map();
+    const span = () => {
+      const [a, b] = [...fingers.values()];
+      return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    };
+    let pinch = 0;
     cv.addEventListener('contextmenu', ev => ev.preventDefault());
     cv.addEventListener('pointerdown', ev => {
+      if (ev.pointerType === 'touch') {
+        fingers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (fingers.size === 2) pinch = span();
+      }
       drag = { x: ev.clientX, y: ev.clientY, b: ev.button, sh: ev.shiftKey, moved: 0 };
       cv.setPointerCapture(ev.pointerId);
     });
     cv.addEventListener('pointermove', ev => {
+      if (fingers.has(ev.pointerId)) {
+        fingers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (fingers.size >= 2) {
+          const sp = span();
+          V.dist = clamp((V.dist * pinch) / sp, 600, 40000);
+          pinch = sp;
+          if (drag) drag.moved = 99;
+          drag && ((drag.x = ev.clientX), (drag.y = ev.clientY));
+          V.draw();
+          return;
+        }
+      }
       if (!drag) return;
       const dx = ev.clientX - drag.x,
         dy = ev.clientY - drag.y;
@@ -92,10 +115,19 @@ export function mini3D(A) {
       }
       V.draw();
     });
-    cv.addEventListener('pointerup', ev => {
-      const d = drag;
+    const lift = ev => {
+      fingers.delete(ev.pointerId);
+    };
+    cv.addEventListener('pointercancel', ev => {
+      lift(ev);
       drag = null;
-      if (d && d.moved < 5 && d.b === 0) A.onPick(pickAt(ev));
+    });
+    cv.addEventListener('pointerup', ev => {
+      const multi = fingers.size > 1;
+      lift(ev);
+      const d = drag;
+      drag = fingers.size ? { x: ev.clientX, y: ev.clientY, b: 0, sh: false, moved: 99 } : null;
+      if (d && !multi && d.moved < 5 && d.b === 0) A.onPick(pickAt(ev));
     });
     cv.addEventListener(
       'wheel',

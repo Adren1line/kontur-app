@@ -14,7 +14,7 @@
     await A.start();
     try {
       for (const [w, h] of [[360, 740], [400, 800], [430, 900]]) {
-        const pg = await A.open(w, h, { touch: true });
+        const pg = await A.open(w, h, { touch: true, fullDock: true });
         const cdp = await pg.context().newCDPSession(pg);
         for (const ws of ['draft', 'arch', 'gkl', 'int', 'elec', 'plumb', 'hvac', 'views', 'proj']) {
           const tag = `${w} ${ws}`;
