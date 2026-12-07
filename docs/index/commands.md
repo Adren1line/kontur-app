@@ -4,7 +4,7 @@
 
 | Команда | Псевдонимы | id | Название | Палитра: раздел → группа → «подпись» | Конструктор | Объявление | Блок | Регистрация |
 |---|---|---|---|---|---|---|---|---|
-| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1049 | view3d | src/blocks/commands/commands.js:1740 |
+| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1078 | view3d | src/blocks/commands/commands.js:1740 |
 | `3D-КУБ` | vbox, куб, 3dкуб | vbox | 3D-вид в кубе сечения + составные части объекта | Виды → 3D и инженерные → «3D-куб» | `mkVbox` | src/blocks/views/view3-entities.js:187 | views | src/blocks/views/view3-entities.js:358 |
 | `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:394 | views | src/blocks/views/ar/ar.js:1719 |
 | `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:108 | views | src/blocks/views/ar/ar.js:1714 |
@@ -53,17 +53,17 @@
 | `КООРДИНАТЫ` | id, координаты, коорд | idpt |  | — | `mkId` | src/blocks/drafting/inquiry-commands.js:90 | drafting | src/blocks/drafting/inquiry-commands.js:118 |
 | `КОПИРОВАТЬ` | co, cp, copy, ко, копировать | copy | Копировать | — | `mkMove()` | src/blocks/commands/commands.js:319 | commands | src/blocks/commands/commands.js:1694 |
 | `КОПИРОВАТЬСВОЙСТВА` | кс, копсв, копироватьсв, matchprop, ma, копироватьсвойства, копировать свойства, кисть | matchprop | Копирование свойств | — | `mkMatchProps` | src/ui/match-props.js:316 | shell | src/ui/match-props.js:433 |
-| `КОРПУСНАЯ МЕБЕЛЬ` | cab, шкаф, корпус | cab | Шкаф или стеллаж: точка у стены | Интерьер → Мебель → «Шкаф» | `mkCab` | src/blocks/furniture/cabinets.js:704 | furniture | src/blocks/furniture/cabinets.js:783 |
+| `КОРПУСНАЯ МЕБЕЛЬ` | cab, шкаф, корпус | cab | Шкаф или стеллаж: точка у стены | Интерьер → Мебель → «Шкаф» | `mkCab` | src/blocks/furniture/cabinets.js:744 | furniture | src/blocks/furniture/cabinets.js:823 |
 | `КРУГ` | c, circle, кр, круг | circle | Круг | Черчение → Рисование → «Круг» | `mkCircle` | src/blocks/commands/commands.js:176 | commands | src/blocks/commands/commands.js:1689 |
 | `КРЫША` | roof, крыша, кровля | roof | Крыша (визуальная): двускатная, вальмовая, односкатная, плоская — по стенам этажа или по точкам | Архитектура → Этажи и плиты → «Крыша» | `mkRoof` | src/blocks/building/slabs/roof.js:294 | building | src/blocks/building/slabs/roof.js:374 |
-| `КУХНЯ` | kitchen, кухня | kitchen | Кухня (конструктор модулей) | Интерьер → Мебель → «Кухня» | `mkKitchen` | src/blocks/furniture/kitchen.js:1757 | furniture | src/blocks/furniture/kitchen.js:2320 |
+| `КУХНЯ` | kitchen, кухня | kitchen | Кухня (конструктор модулей) | Интерьер → Мебель → «Кухня» | `mkKitchen` | src/blocks/furniture/kitchen.js:1829 | furniture | src/blocks/furniture/kitchen.js:2401 |
 | `ЛАН` | netline, utp, лан, витаяпара, кабельсети | netline | Сетевой кабель: UTP между роутером, коммутатором и точками доступа | Электрика → Слаботочка → «Кабель ЛАН» | `mkNetLine` | src/blocks/network/net-lines.js:148 | network | src/blocks/network/net-lines.js:194 |
 | `ЛЕСТНИЦА` | st, stair, лест, лестница | stair | Лестница | Архитектура → Лестницы → «Лестница» | `mkStair` | src/blocks/building/stairs/stairs.js:1584 | building | src/blocks/building/stairs/stairs.js:1930 |
 | `ЛУЧ` | ray, луч | ray |  | — | `mkXline()` | src/blocks/drafting/draw-commands.js:174 | drafting | src/blocks/drafting/draw-commands.js:568 |
 | `ЛЮК` | hatchr, люк, ревизия, rh | rhatch | Ревизионный люк | Конструкции → ГКЛ и тела → «Люк» | `mkRHatch` | src/blocks/building/structure/revision-hatches.js:725 | building | src/blocks/building/structure/revision-hatches.js:891 |
 | `МАССИВ` | array, мас, массив | array | Массив: прямоугольный, круговой, по траектории | Черчение → Изменение → «Массив» | `mkArray()` | src/blocks/drafting/modify.js:432 | drafting | src/blocks/drafting/modify.js:1182 |
 | `МАСШТАБ` | sc, scale, масш, масштаб | scale | Масштаб | Черчение → Изменение → «Масштаб» | `mkScale` | src/blocks/drafting/modify-commands.js:166 | drafting | src/blocks/drafting/modify-commands.js:489 |
-| `МЕБЕЛЬ` | casework, мебель, шкафкупе, гардероб | casework | Корпусная мебель по стенам (генератор) | Интерьер → Мебель → «Мебель по стенам» | `mkCasework` | src/blocks/furniture/casework.js:2260 | furniture | src/blocks/furniture/casework.js:2341 |
+| `МЕБЕЛЬ` | casework, мебель, шкафкупе, гардероб | casework | Корпусная мебель по стенам (генератор) | Интерьер → Мебель → «Мебель по стенам» | `mkCasework` | src/blocks/furniture/casework.js:2335 | furniture | src/blocks/furniture/casework.js:2416 |
 | `МН-УГОЛ` | pol, polygon, мн, мнугол, многоугольник | polygon | Многоугольник | — | `mkPolygon` | src/blocks/drafting/draw-commands.js:22 | drafting | src/blocks/drafting/draw-commands.js:540 |
 | `МОДУЛЬ ТРЕКА` | tmod, модуль, трекмодуль | tmod | Модуль трека | Электрика → Свет → «Модуль» | `mkTMod` | src/blocks/electrical/tracks.js:803 | electrical | src/blocks/electrical/tracks.js:1048 |
 | `МОЛДИНГ` | molding, молдинг, молдинги, рамки, буазери | molding | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке | Интерьер → Отделка → «Молдинги» | `mkMolding` | src/blocks/finishes/moldings.js:860 | finishes | src/blocks/finishes/moldings.js:934 |
@@ -91,7 +91,7 @@
 | `ПЕРЕХОДКРУГ` | переходкруг, прямоугольникккругу, rectround | rrc | Переход прямоугольник–круг | Климат → Прямоугольные детали → «Пер. круг» | `mkHvu()` | src/blocks/hvac/air-units.js:2232 | hvac | src/blocks/hvac/rect-parts.js:20 |
 | `ПЕРЕХОДНИК` | переходник, редуктор, reducer | reducer | Переход диаметров | Климат → Детали → «Переход» | `mkHvu()` | src/blocks/hvac/air-units.js:2232 | hvac | src/blocks/hvac/air-units.js:2694 |
 | `ПЕРЕХОДПРЯМ` | переходпрямоугольный, переходпрям, rectreducer | rred | Переход прямоугольный | Климат → Прямоугольные детали → «Пер. прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2232 | hvac | src/blocks/hvac/rect-parts.js:14 |
-| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1049 | view3d | src/blocks/commands/commands.js:1748 |
+| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1078 | view3d | src/blocks/commands/commands.js:1748 |
 | `ПЛИНИЯ` | pl, pline, пл, плиния, полилиния | pline | Полилиния: отрезки, дуги, скругление | Черчение → Рисование → «Полилиния» | `mkPline` | src/blocks/drafting/polyline.js:162 | drafting | src/blocks/commands/commands.js:1687 |
 | `ПЛИТАПОТОЛКА` | ceilslab, плитапотолка, плита потолка, перекрытие сверху, потолочная плита | ceilslab | Плита потолка над этажом | Архитектура → Этажи и плиты → «Плита потолка» | `mkSlab()` | src/blocks/commands/commands.js:1536 | commands | src/blocks/commands/commands.js:1727 |
 | `ПЛОЩАДЬ` | aa, area, площадь, пл2 | area |  | — | `mkArea` | src/blocks/drafting/inquiry-commands.js:36 | drafting | src/blocks/drafting/inquiry-commands.js:112 |
@@ -148,7 +148,7 @@
 | `СОЕДИНИТЬСТОЯКИ` | ventlink, соединитьстояки, связьэтажей, стояксвязь | ventlink | Связь вентиляционных стояков соседних этажей | Климат → Вентиляция → «Связь этажей» | `mkVentLink` | src/blocks/hvac/vent-links.js:464 | hvac | src/blocks/hvac/vent-links.js:541 |
 | `СОПРЯЖЕНИЕ` | f, fillet, сопр, сопряжение, скругл | fillet | Сопряжение (скругление) | Черчение → Изменение → «Сопряжение» | `mkFillet()` | src/blocks/drafting/modify.js:775 | drafting | src/blocks/drafting/modify.js:1197 |
 | `СОСТЫКОВАТЬ` | joinwalls, состыковать, стыковка, соединить стены | joinwalls | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) | Архитектура → Стены и проёмы → «Стыковка» | `joinWallsCmd()` | src/blocks/building/walls/wall-autojoin.js:124 | building | src/blocks/building/walls/wall-autojoin.js:135 |
-| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1049 | view3d | src/blocks/commands/commands.js:1756 |
+| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1078 | view3d | src/blocks/commands/commands.js:1756 |
 | `СПЛАЙН` | spl, spline, спл, сплайн | spline | Сплайн | — | `mkSpline` | src/blocks/drafting/draw-commands.js:256 | drafting | src/blocks/drafting/draw-commands.js:552 |
 | `СТАДИЯ` | stage, стадия | stage | Новая стадия черчения: своя видимость, размеры и тексты | — | `stageAdd()` | src/blocks/drafting/stages.js:126 | drafting | src/blocks/drafting/stages.js:472 |
 | `СТЕНА` | wa, wall, ст, стена | wall | Стена | Архитектура → Стены и проёмы → «Стена» | `mkWall` | src/blocks/commands/commands.js:488 | commands | src/blocks/commands/commands.js:1722 |

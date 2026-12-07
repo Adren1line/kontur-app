@@ -23,6 +23,7 @@ import {
   HW_DOPEN,
   HW_TIP,
   hwDoorDamperRows,
+  hwDoorMotion,
   hwDrawerExtra,
   hwDrawerLabel,
   hwDrawerOpen,
@@ -44,6 +45,8 @@ import {
   hwTipOnAdapterRow,
   hwTipOnOn
 } from './hw-models.js';
+import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
+import { oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partsMesh } from './parts-editor.js';
 import { openSheetEditor, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
 
@@ -353,7 +356,12 @@ export function cabHardware(c, R) {
   add_('Гвозди/саморезы для ХДФ', Math.ceil(((c.w + c.h) * 2) / 150));
   return out;
 }
-function cabBuild(c, mb, R) {
+/**
+ * The meshes of a corpus into `mb`. With `A` ({ anim, xf, moves, extra }) the doors and drawer fronts are built closed in groups of their own
+ * (mesh.grp = 'c' + the index of the front) and A.moves gets their motions (open-anim.js); `A.xf` is the frame of `mb`, the meshes that
+ * stay on the carcass (plates, arms) go to A.extra.
+ */
+function cabBuild(c, mb, R, A) {
   const col = c.col,
     fcol = c.fcol;
   if (c.own) {
@@ -378,27 +386,54 @@ function cabBuild(c, mb, R) {
       continue;
     }
     mb.tag(f.kind === 'door' ? 'Фасады распашные' : 'Фасады ящиков');
+    const gid = A ? 'c' + R.fronts.indexOf(f) : '';
+    if (gid) mb.grp(gid);
     mb.box(f.x0, c.d, f.z0, f.x1, c.d + 18, f.z1, fcol);
+    const mv = gid ? { gid, kind: f.kind, base: A.xf } : null;
     if (f.kind === 'door') {
       const hp = cabHingePick(c, R, f);
-      if (hp)
-        hwPutHinges(
-          mb,
-          mb,
-          hp,
-          f.hinge,
-          cabHingeX(c, R, f),
-          c.d,
-          f.z0,
-          hwHingeZs(
+      const xi = cabHingeX(c, R, f);
+      const zs = hp
+        ? hwHingeZs(
             f.z1 - f.z0,
             hingesFor(f.z1 - f.z0, f.x1 - f.x0),
-            hwHingeBlocks(R.parts, null, f.hinge, cabHingeX(c, R, f), c.d, f.z0)
+            hwHingeBlocks(R.parts, null, f.hinge, xi, c.d, f.z0)
           )
-        );
+        : null;
+      const ang = ((+c.hingeAng || 110) > 100 ? 95 : 90) * (Math.PI / 180);
+      if (hp && A) {
+        // the cup rides with the door, the plate and the arm stay on the panel, the links are rebuilt by the angle
+        const mbP = MB(A.xf);
+        hwPutHinges(mb, mbP, hp, f.hinge, xi, c.d, f.z0, zs, 0, 'rest');
+        A.extra.push(...mbP.meshes());
+        if (hwDoorMotion(hp, f.hinge, xi, c.d, ang)) {
+          mv.local = u => hwDoorMotion(hp, f.hinge, xi, c.d, ang * u);
+          const build = u => {
+            const lb = MB(A.xf);
+            lb.grp(gid + 'L');
+            hwPutHinges(lb, lb, hp, f.hinge, xi, c.d, f.z0, zs, ang * u, 'links');
+            return lb.meshes();
+          };
+          mv.links = { grp: gid + 'L', step: u => oaStep(ang, u), build };
+          A.extra.push(...build(0));
+        }
+      } else if (hp) hwPutHinges(mb, mb, hp, f.hinge, xi, c.d, f.z0, zs);
+      if (mv && !mv.local) {
+        const sg = f.hinge === 'L' ? 1 : -1;
+        mv.local = u => oaRotZ(f.hinge === 'L' ? f.x0 : f.x1, c.d + 18, ang * sg * u);
+      }
+      if (gid) mb.grp('');
       cabDoorExtras(c, mb, R, f, hp);
+      if (gid) mb.grp(gid);
     }
-    if (f.kind === 'drawer') cabDrawerExtras(c, mb, R, f, servoDone);
+    if (f.kind === 'drawer') {
+      if (gid) mb.grp('');
+      cabDrawerExtras(c, mb, R, f, servoDone);
+      if (gid) mb.grp(gid);
+      if (mv) mv.local = u => oaShift(0, oaTravel(f.NL || 450) * u, 0);
+    }
+    if (mv) A.moves.push(mv);
+    mb.hw(true);
     if (c.handle === 'bar') {
       mb.tag('Ручки');
       const zc = f.kind === 'door' ? Math.min(f.z1 - 120, f.z0 + (f.z1 - f.z0) * 0.5) : f.z1 - 50;
@@ -420,6 +455,8 @@ function cabBuild(c, mb, R) {
       mb.tag('Профиль Gola');
       mb.box(f.x0, c.d - 30, f.z1 - 2, f.x1, c.d + 2, f.z1 + 30, '#3d4248');
     }
+    mb.hw(false);
+    mb.grp('');
   }
   // the legs are the model of the adjustable kitchen leg (hw-models.js, hwLegsPut): the sole on the floor, the plate under the bottom
   if (c.legs) hwLegsPut(mb, [0, 0, c.w, c.d], 0, 100);
@@ -628,9 +665,11 @@ XT.cab = {
     const c = e.cfg;
     const R = cabParts(c);
     const xf0 = xfLocal(e, cabZ(e));
-    const mb = MB((x, y, z) => xf0(x - c.w / 2, y, z));
-    cabBuild(c, mb, R);
-    return meshGroup(mb.meshes(), { edges: true });
+    const xf = (x, y, z) => xf0(x - c.w / 2, y, z);
+    const mb = MB(xf),
+      A = { anim: true, xf, moves: [], extra: [] };
+    cabBuild(c, mb, R, A);
+    return oa3Attach(e, meshGroup([...mb.meshes(), ...A.extra], { edges: true }), A.moves, false);
   },
   parts3(e) {
     return XT.cab.build3(e);
@@ -644,10 +683,11 @@ XT.cab = {
       );
     return (
       cabPanelForm(e) +
-      `<div class="btnrow"><button class="btn pri" data-xa="cabdraw">Чертёж, деталировка и раскрой (A3)</button></div>`
+      `<div class="btnrow">${oa3Btns()}</div><div class="btnrow"><button class="btn pri" data-xa="cabdraw">Чертёж, деталировка и раскрой (A3)</button></div>`
     );
   },
   action(e, a) {
+    if (oa3Action(e, a)) return;
     if (a === 'cabdraw') openFurnDraw('cab', e.id);
     if (a === 'sheeted') openSheetEditor(e, () => changed());
   },

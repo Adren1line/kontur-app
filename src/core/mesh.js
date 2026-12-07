@@ -379,13 +379,35 @@ export function MB(xf) {
   let TAG = '',
     SM = false,
     RIB = false,
-    LOD = '';
+    LOD = '',
+    HW = false,
+    GRP = '';
   const g = (col, op, sm) => {
     op = op ?? 1;
     const S_ = SM || !!sm;
-    const k = col + '|' + op + '|' + TAG + (S_ ? '|s' : '') + (RIB ? '|r' : '') + (LOD ? '|L' + LOD : '');
+    const k =
+      col +
+      '|' +
+      op +
+      '|' +
+      TAG +
+      (S_ ? '|s' : '') +
+      (RIB ? '|r' : '') +
+      (LOD ? '|L' + LOD : '') +
+      (HW ? '|H' : '') +
+      (GRP ? '|G' + GRP : '');
     if (!G.has(k))
-      G.set(k, { c: Array.isArray(col) ? col : hex2rgb(col), op, p: [], tag: TAG, sm: S_, lod: LOD, rib: RIB });
+      G.set(k, {
+        c: Array.isArray(col) ? col : hex2rgb(col),
+        op,
+        p: [],
+        tag: TAG,
+        sm: S_,
+        lod: LOD,
+        rib: RIB,
+        hw: HW,
+        grp: GRP
+      });
     return G.get(k).p;
   };
   const tri = (a, p, q, r) => {
@@ -594,6 +616,14 @@ export function MB(xf) {
     lod(v) {
       LOD = v || '';
     },
+    /** Hardware (hinges, runners, drawer boxes, handles, legs, rods) for what follows: the meshes carry `hw: true` (the «Рентген» view keeps them solid). */
+    hw(v) {
+      HW = !!v;
+    },
+    /** Moving group of what follows (the id of a front, blocks/furniture/open-anim): the meshes carry `grp`; '' — static. */
+    grp(v) {
+      GRP = v || '';
+    },
     box(x0, y0, z0, x1, y1, z1, col, op) {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6 || z1 - z0 < 1e-6) return;
       const a = g(col, op);
@@ -798,6 +828,8 @@ export function MB(xf) {
           if (v.sm) m.smooth = true;
           if (v.rib) m.crease = 0.9;
           if (v.lod) m.lod = v.lod;
+          if (v.hw) m.hw = true;
+          if (v.grp) m.grp = v.grp;
           return m;
         });
     }

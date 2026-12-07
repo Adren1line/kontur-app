@@ -27,6 +27,8 @@ export const V3 = {
   mats: new Map(),
   shadows: true,
   edges: true,
+  /** «Рентген» of the furniture: what is not hardware is translucent (applySel3D), the hardware stays solid */
+  xray: false,
   need: false
 };
 /** Mutable state of this module that other modules read or change. */
@@ -183,7 +185,7 @@ export function smoothNormals(pos, minDot = 0.55) {
  * `deg`, and every edge with one face), as line-segment positions. Same integer grouping as smoothNormals: the
  * three.js version builds string keys and took 1.9 s on the test house.
  */
-function featureEdges(pos, deg = 28) {
+export function featureEdges(pos, deg = 28) {
   const nT = (pos.length / 9) | 0,
     fn = faceNormals(pos),
     cosT = Math.cos((deg * Math.PI) / 180);
@@ -406,6 +408,17 @@ export function dedupStats() {
     }
   return { shared, uses };
 }
+/**
+ * The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write.
+ * @param {number[]} rgb
+ */
+export function xrayMat(rgb) {
+  const t = [0.3, 0.45, 0.62];
+  return matFor(
+    rgb.map((v, i) => v * 0.35 + t[i] * 0.65),
+    0.18
+  );
+}
 export function meshGroup(meshes, opts = {}) {
   if (sceneState.raw) return rawGroup(meshes);
   const g = new THREE.Group();
@@ -421,6 +434,12 @@ export function meshGroup(meshes, opts = {}) {
     }
     const mesh = new THREE.Mesh(geo, matFor(m.color, m.op));
     mesh.userData.part = m.tag;
+    mesh.userData.rgb = m.color;
+    if (m.hw) {
+      mesh.userData.hw = true;
+      g.userData.hasHw = true;
+    }
+    if (m.grp) mesh.userData.grp = m.grp;
     if (m.lod) {
       mesh.userData.lod = m.lod;
       g.userData.hasLod = true;
@@ -440,6 +459,7 @@ export function meshGroup(meshes, opts = {}) {
       const l = new THREE.LineSegments(eg, edgeMat());
       l.userData.edge = true;
       l.userData.part = m.tag;
+      if (m.grp) l.userData.grp = m.grp;
       if (m.lod) l.userData.lod = m.lod;
       if (opts.shared) l.userData.shared = true;
       l.visible = V3.edges;

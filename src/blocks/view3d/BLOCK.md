@@ -31,7 +31,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view3d/index.js` (71 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (26 из 97) используются только внутри блока.
+Точка входа блока — `src/blocks/view3d/index.js` (73 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (27 из 100) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -53,6 +53,7 @@
 | `key3` | `src/blocks/view3d/build.js` | building (1), view2d (1), views (1) |
 | `s3Stat` | `src/blocks/view3d/build.js` | shell (1) |
 | `setView` | `src/blocks/view3d/build.js` | shell (3), commands (1), drafting (1), electrical (1), hvac (1), network (1), spec (1) |
+| `setXray3` | `src/blocks/view3d/build.js` | furniture (1) |
 | `sweepProfile` | `src/blocks/view3d/build.js` | finishes (2) |
 | `sync3D` | `src/blocks/view3d/build.js` | shell (4), views (2), building (1), drafting (1), plumbing (1) |
 | `sync3DBusy` | `src/blocks/view3d/build.js` | shell (1) |
@@ -93,16 +94,17 @@
 | `dedupStats` | `src/blocks/view3d/scene.js` | shell (1) |
 | `edgeMat` | `src/blocks/view3d/scene.js` | building (2) |
 | `faceNormals` | `src/blocks/view3d/scene.js` | view2d (1) |
+| `featureEdges` | `src/blocks/view3d/scene.js` | furniture (1) |
 | `groupAddMesh` | `src/blocks/view3d/scene.js` | building (2), electrical (1) |
 | `init3D` | `src/blocks/view3d/scene.js` | views (2) |
 | `is3D` | `src/blocks/view3d/scene.js` | shell (2), io (1) |
 | `lazyPart` | `src/blocks/view3d/scene.js` | electrical (1) |
 | `matFor` | `src/blocks/view3d/scene.js` | building (2) |
-| `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), hvac (6), finishes (5), furniture (5), network (2), plumbing (2), shell (2), commands (1), heating (1), routing (1), views (1) |
-| `req3` | `src/blocks/view3d/scene.js` | shell (3), views (2), commands (1) |
+| `meshGroup` | `src/blocks/view3d/scene.js` | building (16), electrical (8), furniture (6), hvac (6), finishes (5), network (2), plumbing (2), shell (2), commands (1), heating (1), routing (1), views (1) |
+| `req3` | `src/blocks/view3d/scene.js` | shell (3), views (2), commands (1), furniture (1) |
 | `sceneState` | `src/blocks/view3d/scene.js` | shell (6), commands (1), drafting (1), electrical (1), hvac (1), network (1), view2d (1), views (1) |
 | `smoothNormals` | `src/blocks/view3d/scene.js` | furniture (1), plumbing (1) |
-| `V3` | `src/blocks/view3d/scene.js` | shell (6), building (3), views (3), commands (2), drafting (1) |
+| `V3` | `src/blocks/view3d/scene.js` | shell (6), building (3), views (3), commands (2), drafting (1), furniture (1) |
 | `vertGroups` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `capFillRule` | `src/blocks/view3d/section-caps.js` | views (2) |
 | `renderScene` | `src/blocks/view3d/section-caps.js` | views (1) |
@@ -151,19 +153,19 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/view3d/build.js` | 1247 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
+| `src/blocks/view3d/build.js` | 1279 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 382 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
 | `src/blocks/view3d/flow-fx.js` | 872 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
 | `src/blocks/view3d/hover-fx.js` | 69 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
-| `src/blocks/view3d/index.js` | 62 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
+| `src/blocks/view3d/index.js` | 64 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view3d/network-view.js` | 164 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
-| `src/blocks/view3d/scene.js` | 697 | three.js scene, materials, mesh groups, 3D view state |
+| `src/blocks/view3d/scene.js` | 717 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 583 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 
-Итого: 11 модулей, 4697 строк.
+Итого: 11 модулей, 4751 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -2,47 +2,48 @@
 
 Паспорт блока: `src/blocks/view3d/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/view3d/build.js (1247 строк)
+### src/blocks/view3d/build.js (1279 строк)
 
 Builds three.js objects for entities and keeps the 3D scene in sync with the model
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `render3Main` | 88 | в |  |
-| `renderCats3` | 137 | — |  |
-| `hit3` | 157 | э | (commands 1) |
-| `pick3` | 179 | в |  |
-| `key3Base` | 204 | — |  |
-| `boxesGroup` | 213 | э | (building 1) |
-| `buildSlab3` | 219 | э | 3D model of a slab (XT.slab.build3): extruded outline with holes, cut by CSG where walls of the level below rise through it (building 1) |
-| `buildDuct3` | 247 | э | 3D model of a duct (XT.duct.build3): rectangular body or swept round duct, flex, fittings, taps, penetrations (hvac 1) |
-| `buildDev3` | 334 | э | 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model (electrical 1) |
-| `wirePlain3` | 346 | э | The line a cable route is drawn along when the engineering view is off: the plan points at the cable height, the drops inside the wall to t… (electrical 1) |
-| `buildWire3` | 363 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
-| `build3` | 373 | э | (shell 3, views 2, building 1) |
-| `sweepProfile` | 391 | э | (finishes 2) |
-| `buildDoor3` | 420 | э | (building 1) |
-| `buildWin3` | 484 | э | (building 1) |
-| `devMeshesGeneric` | 652 | — |  |
-| `disposeObj` | 754 | э | (shell 3, views 2, building 1) |
-| `sync3DSoon` | 762 | э | (shell 1) |
-| `sync3D` | 774 | э | (shell 4, views 2, building 1, drafting 1, plumbing 1) |
-| `sync3DBusy` | 781 | э | True while a sliced pass is still building (shell 1) |
-| `sync3DNext` | 789 | — |  |
-| `s3Stat` | 803 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
-| `sync3DPass` | 804 | — |  |
-| `sync3DPass0` | 825 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
-| `applySel3D` | 930 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 2, drafting 1, view2d 1) |
-| `hide3Pause` | 980 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
-| `hide3Resume` | 990 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
-| `sceneBox` | 994 | — |  |
-| `fitShadow` | 1000 | — |  |
-| `camTo` | 1015 | э | (shell 2, io 1) |
-| `setView` | 1049 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1) |
-| `devMeshes` | 1086 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
-| `key3` | 1100 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
-| `initBuild` | 1107 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `afterChange(order 40)` | 1247 | — |  |
+| `render3Main` | 89 | в |  |
+| `renderCats3` | 138 | — |  |
+| `hit3` | 158 | э | (commands 1) |
+| `pick3` | 180 | в |  |
+| `key3Base` | 215 | — |  |
+| `boxesGroup` | 224 | э | (building 1) |
+| `buildSlab3` | 230 | э | 3D model of a slab (XT.slab.build3): extruded outline with holes, cut by CSG where walls of the level below rise through it (building 1) |
+| `buildDuct3` | 258 | э | 3D model of a duct (XT.duct.build3): rectangular body or swept round duct, flex, fittings, taps, penetrations (hvac 1) |
+| `buildDev3` | 345 | э | 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model (electrical 1) |
+| `wirePlain3` | 357 | э | The line a cable route is drawn along when the engineering view is off: the plan points at the cable height, the drops inside the wall to t… (electrical 1) |
+| `buildWire3` | 374 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
+| `build3` | 384 | э | (shell 3, views 2, building 1) |
+| `sweepProfile` | 402 | э | (finishes 2) |
+| `buildDoor3` | 431 | э | (building 1) |
+| `buildWin3` | 495 | э | (building 1) |
+| `devMeshesGeneric` | 663 | — |  |
+| `disposeObj` | 765 | э | (shell 3, views 2, building 1) |
+| `sync3DSoon` | 773 | э | (shell 1) |
+| `sync3D` | 785 | э | (shell 4, views 2, building 1, drafting 1, plumbing 1) |
+| `sync3DBusy` | 792 | э | True while a sliced pass is still building (shell 1) |
+| `sync3DNext` | 800 | — |  |
+| `s3Stat` | 814 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
+| `sync3DPass` | 815 | — |  |
+| `sync3DPass0` | 836 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
+| `applySel3D` | 941 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 2, drafting 1, view2d 1) |
+| `setXray3` | 1002 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (furniture 1) |
+| `hide3Pause` | 1009 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
+| `hide3Resume` | 1019 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
+| `sceneBox` | 1023 | — |  |
+| `fitShadow` | 1029 | — |  |
+| `camTo` | 1044 | э | (shell 2, io 1) |
+| `setView` | 1078 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1) |
+| `devMeshes` | 1115 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
+| `key3` | 1129 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
+| `initBuild` | 1136 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `afterChange(order 40)` | 1279 | — |  |
 
 ### src/blocks/view3d/cutaway.js (382 строк)
 
@@ -96,7 +97,7 @@ Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cu
 | `renderCapped` | 446 | — | Renders the scene clipped by `planes` (THREE.Plane[], keep the side the normals point to) and closes the cuts with section caps |
 | `renderScene` | 575 | э | Renders the scene; when the renderer has clipping planes, the cuts are capped (see renderCapped), otherwise a plain render (views 1) |
 
-### src/blocks/view3d/index.js (62 строк)
+### src/blocks/view3d/index.js (64 строк)
 
 Публичный API блока view3d; генерируется tools/imports.js — не править вручную
 
@@ -152,37 +153,38 @@ Drawing and placing in 3D: points from surfaces or the work plane
 | `tqCycle` | 48 | в |  |
 | `initQuality` | 59 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/view3d/scene.js (697 строк)
+### src/blocks/view3d/scene.js (717 строк)
 
 three.js scene, materials, mesh groups, 3D view state
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `V3` | 23 | э | 3D (shell 6, building 3, views 3, commands 2, drafting 1) |
-| `sceneState` | 33 | э | Mutable state of this module that other modules read or change (shell 6, commands 1, drafting 1, electrical 1, hvac 1, network 1, view2d 1, views 1) |
-| `is3D` | 38 | э | (shell 2, io 1) |
-| `MATC` | 39 | в |  |
-| `matFor` | 47 | э | (building 2) |
-| `edgeMat` | 71 | э | (building 2) |
-| `vertGroups` | 77 | э | Vertices of a triangle soup grouped by position (rounded to 0.1 mm): gid[v] = group of vertex v, n = groups (view2d 1) |
-| `faceNormals` | 112 | э | (view2d 1) |
-| `smoothNormals` | 134 | э | Smooth normals of a triangle soup: faces meeting at a vertex within ~57° are averaged (either winding) (furniture 1, plumbing 1) |
-| `featureEdges` | 186 | — | Feature edges of a triangle soup, as THREE.EdgesGeometry draws them (an edge between faces turned by more than `deg`, and every edge with o… |
-| `v3stub` | 222 | — | A group of raw meshes (no THREE objects): sheets collect the model geometry with it (blocks/views/soft3d) |
-| `rawGroup` | 236 | — |  |
-| `lodOk` | 258 | в | False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden) |
-| `lodApply` | 264 | в | Shows the near or the far parts of every object by its distance to the camera |
-| `lazyApply` | 297 | — |  |
-| `lazyPart` | 322 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
-| `groupAddMesh` | 339 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
-| `dedupGeometry` | 352 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
-| `geoRelease` | 383 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
-| `dedupStats` | 399 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
-| `meshGroup` | 409 | э | (building 16, electrical 8, hvac 6, finishes 5, furniture 5, network 2, plumbing 2, shell 2, commands 1, heating 1, routing 1, views 1) |
-| `fitPixelRatio` | 456 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
-| `init3D` | 469 | э | (views 2) |
-| `req3` | 676 | э | (shell 3, views 2, commands 1) |
-| `cats3` | 691 | в |  |
+| `V3` | 23 | э | 3D (shell 6, building 3, views 3, commands 2, drafting 1, furniture 1) |
+| `sceneState` | 35 | э | Mutable state of this module that other modules read or change (shell 6, commands 1, drafting 1, electrical 1, hvac 1, network 1, view2d 1, views 1) |
+| `is3D` | 40 | э | (shell 2, io 1) |
+| `MATC` | 41 | в |  |
+| `matFor` | 49 | э | (building 2) |
+| `edgeMat` | 73 | э | (building 2) |
+| `vertGroups` | 79 | э | Vertices of a triangle soup grouped by position (rounded to 0.1 mm): gid[v] = group of vertex v, n = groups (view2d 1) |
+| `faceNormals` | 114 | э | (view2d 1) |
+| `smoothNormals` | 136 | э | Smooth normals of a triangle soup: faces meeting at a vertex within ~57° are averaged (either winding) (furniture 1, plumbing 1) |
+| `featureEdges` | 188 | э | Feature edges of a triangle soup, as THREE.EdgesGeometry draws them (an edge between faces turned by more than `deg`, and every edge with o… (furniture 1) |
+| `v3stub` | 224 | — | A group of raw meshes (no THREE objects): sheets collect the model geometry with it (blocks/views/soft3d) |
+| `rawGroup` | 238 | — |  |
+| `lodOk` | 260 | в | False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden) |
+| `lodApply` | 266 | в | Shows the near or the far parts of every object by its distance to the camera |
+| `lazyApply` | 299 | — |  |
+| `lazyPart` | 324 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
+| `groupAddMesh` | 341 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
+| `dedupGeometry` | 354 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
+| `geoRelease` | 385 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
+| `dedupStats` | 401 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
+| `xrayMat` | 415 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
+| `meshGroup` | 422 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, commands 1, heating 1, routing 1, views 1) |
+| `fitPixelRatio` | 476 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
+| `init3D` | 489 | э | (views 2) |
+| `req3` | 696 | э | (shell 3, views 2, commands 1, furniture 1) |
+| `cats3` | 711 | в |  |
 
 ### src/blocks/view3d/gl-pool.js (195 строк)
 

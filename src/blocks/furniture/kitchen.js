@@ -23,8 +23,10 @@ import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import { hwLegsPut } from './hw-models.js';
-import { K3, drawKitchen3D, k3Draw } from './kitchen-3d.js';
+import { K3, drawKitchen3D, k3Btns, k3Draw } from './kitchen-3d.js';
 import { KFS, KHC, kitApplianceShape, kitFrontPanel, kitGola, kitHandleShape, kitSub } from './kitchen-fronts.js';
+import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
+import { oaRotX, oaRotZ, oaShift, oaTravel } from './open-anim.js';
 import { partCarcass, partCol, partsEditor, partsMesh } from './parts-editor.js';
 
 /* кухня: зона по стенам (прямая, Г, П), модули в отдельном конструкторе — нижние, навесные, пеналы, техника;
@@ -507,7 +509,34 @@ export function kitTopHoles(e, it) {
   if (m.kind === 'b_sink') return kitSinkGeom(e, m, kdep(e, it.r)).holes.map(h => h.map(([x, y]) => [it.s0 + x, y]));
   return [];
 }
-export function kitBuild(e, mb) {
+/**
+ * Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge
+ * edge (95°), a drawer comes out by 0.9·NL, a flap of a lift goes up, a dishwasher door folds down. `xf` takes the run to the world.
+ */
+function kitMove(A, gid, f, it, xf, d, ft, nl) {
+  const base = (x, y, z) => xf(it.s0 + x, y, z);
+  const mv = { gid, kind: f.kind, base };
+  const py = d + ft;
+  if (f.kind === 'drawer') mv.local = u => oaShift(0, oaTravel(nl) * u, 0);
+  else if (f.kind === 'flap') mv.local = u => oaRotX(py, f.z1, -1.2 * u);
+  else if (f.kind === 'dw') mv.local = u => oaRotX(py, f.z0, -1.5 * u);
+  else {
+    const sg = f.hinge === 'R' ? -1 : 1,
+      ang = (95 * Math.PI) / 180;
+    mv.local = u => oaRotZ(f.hinge === 'R' ? f.x1 : f.x0, py, ang * sg * u);
+  }
+  A.moves.push(mv);
+}
+/**
+ * The meshes of the kitchen into `mb`. With `o.anim` the fronts that open are tagged as groups (mesh.grp = 'k' + the module id + '_' + the
+ * index of the front), a plain box of the drawer is added behind every drawer front, and `o.moves` gets the motions (kitMove).
+ * @param {object} e kitchen element
+ * @param {object} mb mesh builder
+ * @param {{anim?:boolean, moves?:object[]}} [o]
+ */
+export function kitBuild(e, mb, o) {
+  const A = o && o.anim ? o : null;
+  if (A) A.moves = A.moves || [];
   const c = e.cfg,
     L = kitLayout(e);
   const cd = c.depth - 40,
@@ -555,7 +584,8 @@ export function kitBuild(e, mb) {
         // the legs: the model of the adjustable leg under the bottom (the number as in the bill: 4, from 900 mm wide 6); the front ones stand behind the plinth
         hwLegsPut(mb, [it.s0, 0, it.s0 + w, cd], 0, c.legs, { yb: 100, mid: w > 900, map: xf, flip: kitXFlip(it.r) });
         B(0, cd - 60, 0, w, cd - 44, c.legs, '#3d4248');
-        for (const f of kitFrontsOf(e, it)) {
+        const FR = kitFrontsOf(e, it);
+        for (const f of FR) {
           if (f.tech) {
             mb.tag(AP_N[f.kind] || 'Техника');
             F.tag(AP_N[f.kind] || 'Техника');
@@ -569,8 +599,13 @@ export function kitBuild(e, mb) {
           }
           if (f.kind === 'glass') {
             mb.tag('Дверь стеклянная (винный шкаф)');
+            if (A) {
+              mb.grp('k' + m.id + '_' + FR.indexOf(f));
+              kitMove(A, 'k' + m.id + '_' + FR.indexOf(f), f, it, xf, cd, 6);
+            }
             B(f.x0, cd, f.z0, f.x1, cd + 6, f.z1, '#2b2f35');
             B(f.x0 + 40, cd + 6, f.z0 + 60, f.x1 - 40, cd + 7, f.z1 - 60, '#5b6b78', 0.55);
+            mb.grp('');
             mb.tag('Полки для бутылок');
             for (let z = f.z0 + 120; z < f.z1 - 60; z += 160) B(30, 60, z, w - 30, cd - 20, z + 10, '#8b6a4c');
             continue;
@@ -581,10 +616,38 @@ export function kitBuild(e, mb) {
           F.tag(
             f.kind === 'dw' ? 'Фасад ПММ (на петлях ПММ)' : f.kind === 'drawer' ? 'Фасады ящиков' : 'Фасады распашные'
           );
+          const gid = A ? 'k' + m.id + '_' + FR.indexOf(f) : '';
+          F.grp(gid);
           kitFrontPanel(F, f, cd, ft, c.fcol, c.fstyle);
           if (hk) {
             F.tag('Ручки');
+            F.hw(true);
             kitHandleShape(F, f, cd + ft, hk, hcol, { tall: it.tall });
+            F.hw(false);
+          }
+          F.grp('');
+          if (gid) {
+            const nl = BLUM_NL(cd);
+            kitMove(A, gid, f, it, xf, cd, ft, nl);
+            if (f.kind === 'drawer') {
+              // the box of the drawer behind its front, it comes out with it (only in the animation: closed it is hidden in the carcass)
+              mb.tag('Ящик (корпус выдвижной)');
+              mb.grp(gid);
+              mb.hw(true);
+              const x0 = 16 + 13,
+                x1 = w - 16 - 13,
+                z0 = f.z0 + 30,
+                z1 = Math.min(f.z1 - 30, z0 + 150),
+                y1 = cd - 4,
+                y0 = Math.max(60, y1 - nl);
+              B(x0, y0, z0, x1, y1, z0 + 8, '#c3c7cc');
+              B(x0, y0, z0, x0 + 12, y1, z1, '#c3c7cc');
+              B(x1 - 12, y0, z0, x1, y1, z1, '#c3c7cc');
+              B(x0, y0, z0, x1, y0 + 12, z1, '#c3c7cc');
+              B(x0, y1 - 12, z0, x1, y1, z1, '#c3c7cc');
+              mb.hw(false);
+              mb.grp('');
+            }
           }
         }
         if (c.handle === 'gola' && !it.tall) {
@@ -653,18 +716,25 @@ export function kitBuild(e, mb) {
       }
       mb.tag('Навесы Häfele + монтажная шина');
       B(30, -6, z1 - 80, w - 30, 0, z1 - 50, '#7d848c');
-      for (const f of kitFrontsOf(e, it)) {
+      const FR = kitFrontsOf(e, it);
+      for (const f of FR) {
         if (f.tech) {
           F.tag(AP_N[f.kind] || 'Техника');
           kitApplianceShape(F, f, d, hcol);
           continue;
         }
+        const gid = A ? 'k' + m.id + '_' + FR.indexOf(f) : '';
+        F.grp(gid);
         F.tag(f.kind === 'flap' ? 'Фасад откидной (AVENTOS)' : 'Фасады навесные');
         kitFrontPanel(F, f, d, ft, c.fcol, c.fstyle);
         if (hk) {
           F.tag('Ручки');
+          F.hw(true);
           kitHandleShape(F, f, d + ft, hk, hcol, { up: true });
+          F.hw(false);
         }
+        F.grp('');
+        if (gid) kitMove(A, gid, f, it, xf, d, ft, 0);
       }
     }
   }
@@ -1547,7 +1617,7 @@ function kitchenPanelForm(e) {
     [
       'Кухня',
       `${e.runs.length} ${e.runs.length === 1 ? 'стена' : 'стены'} · ${e.mods.length} мод.`,
-      `<dt></dt><dd><button class="btn pri" data-xa="kitopen">Открыть конструктор кухни</button></dd>` +
+      `<dt></dt><dd><button class="btn pri" data-xa="kitopen">Открыть конструктор кухни</button></dd><dt></dt><dd>${oa3Btns()}</dd>` +
         L.runs
           .map(r =>
             cR(
@@ -1616,9 +1686,10 @@ XT.kitchen = {
   },
   k3: e => [S.ceil, ...kitModelsReady()],
   build3(e) {
-    const mb = MB();
-    kitBuild(e, mb);
-    return meshGroup(mb.meshes(), { edges: true });
+    const mb = MB(),
+      A = { anim: true };
+    kitBuild(e, mb, A);
+    return oa3Attach(e, meshGroup(mb.meshes(), { edges: true }), A.moves, false);
   },
   group: e => `Кухня · ${e.mods.length} модулей`,
   panel(e) {
@@ -1628,6 +1699,7 @@ XT.kitchen = {
     );
   },
   action(e, a) {
+    if (oa3Action(e, a)) return;
     if (a === 'kitopen') openKitchen(e.id);
     if (a === 'kitdraw') openFurnDraw('kitchen', e.id);
   },
@@ -1881,7 +1953,13 @@ export function openKitchen(id) {
   if (!d || !KD.win) {
     const mode = m => () => {
       if (m === 'dw') openFurnDraw('kitchen', KD.id);
-      else {
+      else if (m === 'open' || m === 'xray') {
+        // only a show: nothing is written into the document (blocks/furniture/open-anim)
+        K3.mode = '3d';
+        kdDraw();
+        if (m === 'open') K3.toggleAll();
+        else K3.setXray(!K3.xray);
+      } else {
         K3.mode = m;
         kdDraw();
       }
@@ -1899,9 +1977,10 @@ export function openKitchen(id) {
       ],
       left: '<div id="kdLeft" class="bld-side"></div>',
       right: '<div id="kdRight" class="bld-side"></div>',
-      body: `<div class="bld-view"><canvas id="kdCv" class="bld-cv2"></canvas><canvas id="kd3" class="bld-cv3"></canvas><div class="hint bld-hint" id="kd3hint">3D: щелчок — выбрать модуль · перетаскивание — вращение · колесо — масштаб · правая кнопка / Shift — сдвиг</div></div><div id="kdMod" class="bld-bottom"></div>`
+      body: `<div class="bld-view"><canvas id="kdCv" class="bld-cv2"></canvas><canvas id="kd3" class="bld-cv3"></canvas><div class="bld-tools" id="kd3tools" hidden><button class="btn" data-kdm="open" title="Открыть или закрыть все фасады кухни (только показ, в документ не пишется). Щелчок по фасаду в 3D открывает его одного">Открыть / Закрыть</button><button class="btn" data-kdm="xray" title="Рентген: корпус и фасады полупрозрачные, фурнитура видна поверх">Рентген</button></div><div class="hint bld-hint" id="kd3hint">3D: щелчок — выбрать модуль, по фасаду — открыть · перетаскивание — вращение · колесо — масштаб · правая кнопка / Shift — сдвиг</div></div><div id="kdMod" class="bld-bottom"></div>`
     });
     d = KD.win.el;
+    d.querySelectorAll('.bld-tools [data-kdm]').forEach(b => b.addEventListener('click', mode(b.dataset.kdm)));
     d.querySelector('#kdCv').addEventListener('click', ev => {
       const r = ev.target.getBoundingClientRect();
       const hit = (KD.hits || []).find(
@@ -2310,7 +2389,9 @@ function kdDraw() {
   c3.hidden = !is3;
   c2.style.visibility = is3 ? 'hidden' : 'visible';
   if (hint) hint.hidden = !is3;
-  document.querySelectorAll('#kitdlg [data-kdm]').forEach(b => b.classList.toggle('pri', b.dataset.kdm === K3.mode));
+  const tl = $('#kd3tools');
+  if (tl) tl.hidden = !is3;
+  k3Btns();
   if (!is3) drawKitchenElevation();
 }
 

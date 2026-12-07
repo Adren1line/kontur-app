@@ -81,7 +81,8 @@ import {
   matFor,
   meshGroup,
   req3,
-  sceneState
+  sceneState,
+  xrayMat
 } from './scene.js';
 
 const M3X = { key: null, X: null };
@@ -171,7 +172,7 @@ export function hit3(e) {
     while (o && o.userData.id === undefined) o = o.parent;
     if (o && o.visible) {
       const e = byId(o.userData.id);
-      if (e && pickable(e)) return { e, point: h.point };
+      if (e && pickable(e)) return { e, point: h.point, grp: h.object.userData.grp };
     }
   }
   return null;
@@ -193,6 +194,16 @@ export function pick3(ev) {
   }
   if (!h) {
     if (!ev.shiftKey) selClear();
+  } else if (
+    h.grp &&
+    !ev.shiftKey &&
+    S.sel.size === 1 &&
+    S.sel.has(h.e.id) &&
+    uiHooks.frontTap &&
+    uiHooks.frontTap(h.e, h.grp)
+  ) {
+    // a tap on a front of the selected furniture opens / closes it (blocks/furniture/open-anim-3d), the selection stays
+    return;
   } else if (ev.shiftKey) {
     S.sel.has(h.e.id) ? selDel(h.e.id) : selAdd(h.e.id);
   } else {
@@ -949,18 +960,25 @@ export function applySel3D() {
     // a line of the path on show: a flat body in the colour of the system, the core of the glow (the selected one is lighter)
     const pathLine = uiHooks.flowFxBody ? uiHooks.flowFxBody(id, sel) : null;
     const ph = en && uiHooks.phaseMat3 ? uiHooks.phaseMat3(en) : null;
+    const xr = V3.xray && !!o.obj.userData.hasHw && !pathLine;
     o.obj.traverse(m => {
+      if (m.isMesh && m.userData.base && m.userData.xrOn !== xr && m.userData.rgb) {
+        m.userData.xrOn = xr;
+        m.castShadow = !xr && m.userData.base.opacity >= 1;
+      }
       if (m.isMesh && m.userData.base)
         m.material = pathLine
           ? pathLine
-          : sel
-            ? m.userData.base.userData.selMat
-            : ph
-              ? ph
-              : gh
-                ? ghostMat()
-                : m.userData.base;
-      if (m.userData.edge) m.visible = V3.edges && !gh && !pathLine && lodOk(m);
+          : xr && !m.userData.hw && m.userData.rgb
+            ? xrayMat(m.userData.rgb)
+            : sel
+              ? m.userData.base.userData.selMat
+              : ph
+                ? ph
+                : gh
+                  ? ghostMat()
+                  : m.userData.base;
+      if (m.userData.edge) m.visible = (V3.edges || xr) && !gh && !pathLine && lodOk(m);
     });
   }
   if (unhid && !hideState.skip) sync3D();
@@ -975,6 +993,17 @@ export function applySel3D() {
     V3.tc.showZ = true;
   } else V3.tc.detach();
   req3();
+}
+/**
+ * Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the
+ * hardware (hinges, runners, drawer boxes, handles, legs, rods) solid. Only materials change, nothing is rebuilt.
+ * @param {boolean} on
+ */
+export function setXray3(on) {
+  V3.xray = !!on;
+  const b = document.querySelector('#v3gShow [data-a="xray"]');
+  if (b) b.classList.toggle('on', V3.xray);
+  applySel3D();
 }
 /** Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material. */
 export function hide3Pause() {
@@ -1225,6 +1254,9 @@ export function initBuild() {
       V3.mats.forEach(m => (m.needsUpdate = true));
       fitShadow();
       req3();
+    }
+    if (a === 'xray') {
+      setXray3(!V3.xray);
     }
     if (a === 'edges') {
       V3.edges = !V3.edges;

@@ -56,6 +56,25 @@ html .modal.win > .fdwin.win-dlg {
   pointer-events: none;
   z-index: 2;
 }
+.bld-tools {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+}
+.bld-tools .btn {
+  padding: 6px 10px;
+  min-height: 32px;
+}
+:is(html[data-touch='1'], html[data-form='phone']) .bld-tools {
+  top: auto;
+  bottom: 8px;
+}
 .bld-bottom {
   padding: 10px 12px;
   border-top: 1px solid var(--line);

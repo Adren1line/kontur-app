@@ -9,11 +9,19 @@
  *   selBox(e, sel) → 8 corner points [x, y, z] of the selected part, or null
  *   pick(e, hp)    → id of the part under the 3D point hp, or null
  *   getE(), getSel(), onPick(id)
+ *   moves(e)       → (optional) the moves of the moving groups the meshes were built with (open-anim.js); initOpen(e) → start open
+ *   onState()      → (optional) called when the open state or the x-ray changes (the buttons of the window)
+ * The groups (mesh.grp) are moved per frame by a rigid motion of their vertices, not rebuilt; V.toggleAll / V.toggleOne open and close them,
+ * V.setXray(true) shows the carcass, fronts and shelves translucent with thin edges and the hardware (mesh.hw) solid.
  */
 import { S } from '../../core/document.js';
 import { add, clamp, mul } from '../../core/geom.js';
 import { mf3GL, mf3Normals } from '../plumbing/index.js';
-import { smoothNormals } from '../view3d/index.js';
+import { featureEdges, smoothNormals } from '../view3d/index.js';
+import { oaApply, oaApplyDir, oaIsId, oaMatrix, oaReduced, oaState } from './open-anim.js';
+
+/** Opacity of the translucent shell (carcass, fronts, shelves) in the x-ray view. */
+const XR_OP = 0.15;
 
 export function mini3D(A) {
   const V = {
@@ -28,7 +36,15 @@ export function mini3D(A) {
     key: '',
     id: null,
     mode: '3d',
-    bb: null
+    bb: null,
+    /** moves by group id, the state of the groups, the x-ray flag, the clock (replaced by the tests) */
+    mv: new Map(),
+    oa: oaState(),
+    xray: false,
+    raf: 0,
+    hitGrp: '',
+    last: new Map(),
+    nowFn: () => (typeof performance !== 'undefined' ? performance.now() : Date.now())
   };
   const m4mul = (a, b) => {
     const r = new Array(16).fill(0);
@@ -127,7 +143,13 @@ export function mini3D(A) {
       lift(ev);
       const d = drag;
       drag = fingers.size ? { x: ev.clientX, y: ev.clientY, b: 0, sh: false, moved: 99 } : null;
-      if (d && !multi && d.moved < 5 && d.b === 0) A.onPick(pickAt(ev));
+      if (d && !multi && d.moved < 5 && d.b === 0) {
+        // a tap without a shift: selects the section and opens / closes the front under the finger (turning with a finger does neither)
+        const id = pickAt(ev),
+          g = V.hitGrp;
+        if (g && V.mv.has(g)) V.toggleOne(g);
+        A.onPick(id);
+      }
     });
     cv.addEventListener(
       'wheel',
@@ -139,40 +161,76 @@ export function mini3D(A) {
       { passive: false }
     );
   };
+  /** GL entry of a mesh of the product: rest positions and normals, the current ones (copies for a moving group), buffers. */
+  const addEnt = m => {
+    const gl = V.gl.gl;
+    const nrmA = m.smooth ? smoothNormals(m.pos, m.crease) : mf3Normals(m.pos);
+    const moving = !!m.grp;
+    const en = {
+      pos0: m.pos,
+      pos: moving ? new Float32Array(m.pos) : m.pos,
+      nrm0: nrmA,
+      nrm: moving ? new Float32Array(nrmA) : nrmA,
+      bp: gl.createBuffer(),
+      bn: gl.createBuffer(),
+      n: m.pos.length / 3,
+      col: Array.from(m.color).map(v => Math.min(1, v * 1.16 + 0.03)),
+      op: m.op,
+      hw: !!m.hw,
+      grp: m.grp || '',
+      eb: null,
+      e0: null,
+      e: null
+    };
+    gl.bindBuffer(gl.ARRAY_BUFFER, en.bp);
+    gl.bufferData(gl.ARRAY_BUFFER, en.pos, moving ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, en.bn);
+    gl.bufferData(gl.ARRAY_BUFFER, en.nrm, moving ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+    return en;
+  };
+  const freeEnt = m => {
+    const gl = V.gl.gl;
+    gl.deleteBuffer(m.bp);
+    gl.deleteBuffer(m.bn);
+    if (m.eb) gl.deleteBuffer(m.eb);
+  };
+  /** Thin contour edges of a mesh for the x-ray (feature edges of its rest shape, moved with the group). */
+  const edgesOf = en => {
+    if (en.e0) return;
+    const gl = V.gl.gl;
+    en.e0 = featureEdges(en.pos0, 28);
+    en.e = en.grp ? new Float32Array(en.e0) : en.e0;
+    en.eb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, en.eb);
+    gl.bufferData(gl.ARRAY_BUFFER, en.e, en.grp ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+  };
   const build = e => {
     const R = V.gl;
     if (!R) return;
     const gl = R.gl;
-    for (const m of V.meshes) {
-      gl.deleteBuffer(m.bp);
-      gl.deleteBuffer(m.bn);
-    }
+    for (const m of V.meshes) freeEnt(m);
     V.meshes = [];
     const mn = [1e9, 1e9, 1e9],
       mx = [-1e9, -1e9, -1e9];
     for (const m of A.meshes(e)) {
-      const nrmA = m.smooth ? smoothNormals(m.pos) : mf3Normals(m.pos);
-      const bp = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, bp);
-      gl.bufferData(gl.ARRAY_BUFFER, m.pos, gl.STATIC_DRAW);
-      const bn = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, bn);
-      gl.bufferData(gl.ARRAY_BUFFER, nrmA, gl.STATIC_DRAW);
+      const en = addEnt(m);
       for (let i = 0; i < m.pos.length; i += 3)
         for (let j = 0; j < 3; j++) {
           const v = m.pos[i + j];
           if (v < mn[j]) mn[j] = v;
           if (v > mx[j]) mx[j] = v;
         }
-      V.meshes.push({
-        pos: m.pos,
-        bp,
-        bn,
-        n: m.pos.length / 3,
-        col: Array.from(m.color).map(v => Math.min(1, v * 1.16 + 0.03)),
-        op: m.op
-      });
+      V.meshes.push(en);
     }
+    // the moving groups: a new product starts closed (or open as the document shows it), a rebuilt one keeps its state
+    if (V.id !== e.id) {
+      V.oa = oaState();
+      V.last = new Map();
+    }
+    V.mv = new Map((A.moves ? A.moves(e) : []).map(q => [q.gid, q]));
+    if (V.id !== e.id && A.initOpen && A.initOpen(e)) for (const g of V.mv.keys()) V.oa.snap(g, 1);
+    V.last = new Map();
+    V.pose(V.nowFn(), true);
     if (mn[0] > mx[0]) {
       mn.splice(0, 3, 0, 0, 0);
       mx.splice(0, 3, 1000, 1000, 1000);
@@ -274,10 +332,10 @@ export function mini3D(A) {
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    const draw = m => {
+    const draw = (m, op) => {
       gl.uniform1f(L.flat, 0);
       gl.uniform3fv(L.col, m.col);
-      gl.uniform1f(L.op, m.op);
+      gl.uniform1f(L.op, op ?? m.op);
       gl.bindBuffer(gl.ARRAY_BUFFER, m.bp);
       gl.enableVertexAttribArray(L.p);
       gl.vertexAttribPointer(L.p, 3, gl.FLOAT, false, 0, 0);
@@ -298,7 +356,9 @@ export function mini3D(A) {
       gl.vertexAttrib3f(L.n, 0, 0, 1);
       gl.drawArrays(mode, 0, o.n);
     };
-    for (const m of V.meshes) if (m.op >= 1) draw(m);
+    const xr = V.xray;
+    // x-ray: the hardware is solid (drawn first, writes depth), everything else is translucent over it
+    for (const m of V.meshes) if (xr ? m.hw : m.op >= 1) draw(m, xr ? 1 : m.op);
     if (V.lines) {
       gl.disable(gl.DEPTH_TEST);
       flat(V.lines.sel, [0.88, 0.45, 0.1], 1, gl.LINES);
@@ -307,7 +367,17 @@ export function mini3D(A) {
       flat(V.lines.grid, [0.62, 0.6, 0.56], 0.35, gl.LINES);
       flat(V.lines.wall, [0.8, 0.78, 0.74], 0.35, gl.TRIANGLES);
     }
-    for (const m of V.meshes) if (m.op < 1) draw(m);
+    if (xr) {
+      // the shell: a cold tint of its own colour at 0.15 (no depth write: the hardware behind stays), then the thin edges on top
+      for (const m of V.meshes)
+        if (!m.hw)
+          draw({ ...m, col: m.col.map((v, i) => v * 0.35 + [0.3, 0.45, 0.62][i] * 0.65) }, Math.min(m.op, XR_OP));
+      for (const m of V.meshes)
+        if (!m.hw) {
+          edgesOf(m);
+          if (m.eb) flat({ b: m.eb, n: m.e.length / 3 }, [0.12, 0.2, 0.32], 0.75, gl.LINES);
+        }
+    } else for (const m of V.meshes) if (m.op < 1) draw(m);
     gl.depthMask(true);
   };
   const rayOf = ev => {
@@ -336,6 +406,8 @@ export function mini3D(A) {
     if (!e) return null;
     const { o, d } = rayOf(ev);
     let best = Infinity;
+    V.hitGrp = '';
+    let bestG = '';
     for (const m of V.meshes) {
       if (m.op < 0.5) continue;
       const p = m.pos;
@@ -353,11 +425,101 @@ export function mini3D(A) {
         const v = f * (d[0] * q[0] + d[1] * q[1] + d[2] * q[2]);
         if (v < 0 || u + v > 1) continue;
         const t = f * (e2[0] * q[0] + e2[1] * q[1] + e2[2] * q[2]);
-        if (t > 1 && t < best) best = t;
+        if (t > 1 && t < best) {
+          best = t;
+          bestG = m.grp;
+        }
       }
     }
     if (!isFinite(best)) return null;
+    V.hitGrp = bestG && bestG.endsWith('L') && !V.mv.has(bestG) ? bestG.slice(0, -1) : bestG;
     return A.pick(e, [o[0] + d[0] * best, o[1] + d[1] * best, o[2] + d[2] * best]);
+  };
+  /** Moves the groups to the poses of `now` (ms): a rigid motion of their rest vertices, the links of the hinges rebuilt by the angle. */
+  V.pose = (now, force) => {
+    const R = V.gl;
+    if (!R) return;
+    const gl = R.gl;
+    for (const [gid, mv] of V.mv) {
+      const u = V.oa.eased(gid, now);
+      const same = !force && V.last.get(gid) === u;
+      if (!same) {
+        V.last.set(gid, u);
+        const M = oaMatrix(mv, u);
+        const id = oaIsId(M);
+        for (const en of V.meshes)
+          if (en.grp === gid) {
+            if (id) {
+              en.pos.set(en.pos0);
+              en.nrm.set(en.nrm0);
+            } else {
+              oaApply(M, en.pos0, en.pos);
+              oaApplyDir(M, en.nrm0, en.nrm);
+            }
+            gl.bindBuffer(gl.ARRAY_BUFFER, en.bp);
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, en.pos);
+            gl.bindBuffer(gl.ARRAY_BUFFER, en.bn);
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, en.nrm);
+            if (en.e0) {
+              if (id) en.e.set(en.e0);
+              else oaApply(M, en.e0, en.e);
+              gl.bindBuffer(gl.ARRAY_BUFFER, en.eb);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, en.e);
+            }
+          }
+      }
+      if (mv.links) {
+        const k = mv.links.step(u);
+        if (force || V.last.get(gid + 'L') !== k) {
+          V.last.set(gid + 'L', k);
+          const keep = [];
+          for (const en of V.meshes) {
+            if (en.grp === mv.links.grp) freeEnt(en);
+            else keep.push(en);
+          }
+          V.meshes = keep;
+          for (const m of mv.links.build(u)) V.meshes.push(addEnt(m));
+        }
+      }
+    }
+  };
+  /** The groups of the product that open (ids of its fronts). */
+  V.groups = () => [...V.mv.keys()];
+  const run = () => {
+    V.raf = 0;
+    const now = V.nowFn();
+    V.pose(now);
+    V.draw();
+    if (V.oa.busy(now) && typeof requestAnimationFrame === 'function') V.raf = requestAnimationFrame(run);
+    else if (A.onState) A.onState();
+  };
+  /** Sends the groups to `to` (0 / 1): animated, or at once with prefers-reduced-motion. */
+  V.openSet = (gids, to) => {
+    const now = V.nowFn();
+    if (oaReduced()) for (const g of gids) V.oa.snap(g, to);
+    else V.oa.setAll(gids, to, now);
+    if (V.raf) return;
+    if (oaReduced() || typeof requestAnimationFrame !== 'function') {
+      V.pose(now);
+      V.draw();
+      if (A.onState) A.onState();
+    } else V.raf = requestAnimationFrame(run);
+    if (A.onState) A.onState();
+  };
+  /** «Открыть / Закрыть»: all fronts open, or (when all are open) close. */
+  V.toggleAll = () => {
+    const g = V.groups();
+    V.openSet(g, V.oa.allOpen(g) ? 0 : 1);
+  };
+  /** Opens / closes the front gid. */
+  V.toggleOne = gid => V.openSet([gid], V.oa.target(gid) >= 0.5 ? 0 : 1);
+  /** Whether some front is open (or opening). */
+  V.isOpen = () => V.oa.anyOpen(V.groups());
+  /** Switches the x-ray (no rebuild). */
+  V.setXray = on => {
+    V.xray = !!on;
+    V.draw();
+    if (A.onState) A.onState();
   };
   /** Draws product e in canvas cv; returns false when WebGL is unavailable. */
   V.show = (cv, e) => {

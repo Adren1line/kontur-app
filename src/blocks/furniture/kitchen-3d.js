@@ -5,19 +5,23 @@
  */
 import { P, dot, sub } from '../../core/geom.js';
 import { MB, meshState } from '../../core/mesh.js';
-import { KD, kdE, kitBuild, kitLayout, kitXF, renderKitchen } from './kitchen.js';
+import { KD, kdE, kitBuild, kitLayout, kitModelsReady, kitXF, renderKitchen } from './kitchen.js';
 import { mini3D } from './mini3d.js';
 
 /* конструктор кухни в 3D: лёгкое WebGL-окно (вращение, масштаб, выбор модуля щелчком),
    развёртка 2D остаётся вторым режимом */
+var K3A = {};
 export var K3 = mini3D({
   meshes: e => {
     const mb = MB();
-    kitBuild(e, mb);
+    K3A = { anim: true };
+    kitBuild(e, mb, K3A);
     return mb.meshes();
   },
+  moves: () => K3A.moves || [],
+  onState: () => k3Btns(),
   runs: e => kitLayout(e).runs,
-  sig: e => JSON.stringify([e.cfg, e.mods, e.runs, meshState.TQK]),
+  sig: e => JSON.stringify([e.cfg, e.mods, e.runs, meshState.TQK, kitModelsReady()]),
   getE: () => kdE(),
   getSel: () => KD.sel,
   onPick: id => {
@@ -82,6 +86,14 @@ function k3Pick(e, hp) {
     }
   }
   return hit;
+}
+/** The pressed state of the opening and x-ray buttons of the kitchen window. */
+export function k3Btns() {
+  const is3 = K3.mode === '3d';
+  document.querySelectorAll('#kitdlg [data-kdm]').forEach(b => {
+    const m = b.dataset.kdm;
+    b.classList.toggle('pri', m === 'open' ? is3 && K3.isOpen() : m === 'xray' ? is3 && K3.xray : m === K3.mode);
+  });
 }
 export function k3Draw() {
   K3.draw();

@@ -48,7 +48,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 12 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 40 | э | (samples 1, shell 1) |
-| `S` | 41 | э | (building 35, electrical 27, shell 22, plumbing 21, hvac 16, views 15, drafting 14, finishes 8, furniture 8, io 8, view3d 6, agent 4, network 4, spec 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, uikit 1) |
+| `S` | 41 | э | (building 35, electrical 27, shell 22, plumbing 21, hvac 16, views 15, drafting 14, furniture 9, finishes 8, io 8, view3d 6, agent 4, network 4, spec 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, uikit 1) |
 | `view` | 55 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 15, electrical 7, hvac 7, views 7, finishes 6, drafting 5, furniture 5, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
 | `newAnnoRot` | 57 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 60 | э | (shell 3, view2d 2, view3d 1, views 1) |
@@ -71,7 +71,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `dimMetrics` | 239 | в | Sizes of one dimension in model units (mm): the style (with e.ds) times the annotation scale; .st is the style itself |
 | `dimTxt` | 247 | в | Text of a dimension value by the style: precision, units, decimal separator |
 | `clipState` | 259 | э | The program clipboard is one for the model and the sheets: `kind` is where the last copy / cut was made ('model' \| 'sheet' \| null); the dat… (shell 1, views 1) |
-| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 17, views 10, building 5, view3d 3, drafting 2, furniture 2, view2d 2, agent 1, checks 1, electrical 1, routing 1, spec 1) |
+| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 17, views 10, building 5, furniture 3, view3d 3, drafting 2, view2d 2, agent 1, checks 1, electrical 1, routing 1, spec 1) |
 | `vpVis` | 262 | — |  |
 | `wsView` | 268 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 287 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |

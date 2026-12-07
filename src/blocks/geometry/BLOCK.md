@@ -143,12 +143,12 @@
 | `src/core/csg.js` | 336 | Constructive solid geometry on polygon meshes with BSP trees (union, subtract, intersect) |
 | `src/core/geom.js` | 282 | 2D vector math and geometric predicates (points, segments, arcs, polygons) |
 | `src/core/loft.js` | 76 | Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes |
-| `src/core/mesh.js` | 805 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
+| `src/core/mesh.js` | 837 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
 | `src/core/profile.js` | 232 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
 | `src/core/sanity.js` | 91 | Limits of numbers and the checks of a project's shape: coordinates and sizes are bounded (no Infinity, NaN or 1e300 gets into the document), and a project that… |
 | `src/core/solids.js` | 165 | Generic solids: prisms from polygons, slabs, rounded treads |
 
-Итого: 7 модулей, 1987 строк.
+Итого: 7 модулей, 2019 строк.
 <!-- auto:end -->
 
 ## Инварианты

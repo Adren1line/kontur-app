@@ -27,6 +27,8 @@
     "src/blocks/furniture/kitchen-island.js",
     "src/blocks/furniture/kitchen.js",
     "src/blocks/furniture/mini3d.js",
+    "src/blocks/furniture/open-anim-3d.js",
+    "src/blocks/furniture/open-anim.js",
     "src/blocks/furniture/parts-editor.js",
     "src/blocks/furniture/room-fill.js",
     "src/blocks/furniture/sheet-furniture.js",

@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/furniture/index.js` (35 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (97 из 132) используются только внутри блока.
+Точка входа блока — `src/blocks/furniture/index.js` (44 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (111 из 155) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -41,6 +41,7 @@
 | `cwCreate` | `src/blocks/furniture/casework.js` | samples (3), building (1), shell (1) |
 | `cwGeom` | `src/blocks/furniture/casework.js` | shell (1) |
 | `cwNiche` | `src/blocks/furniture/casework.js` | shell (1) |
+| `cwView` | `src/blocks/furniture/casework-ui.js` | shell (1) |
 | `openCasework` | `src/blocks/furniture/casework-ui.js` | shell (1) |
 | `DR_K` | `src/blocks/furniture/drilling.js` | io (1) |
 | `drHardware` | `src/blocks/furniture/drilling.js` | — |
@@ -69,6 +70,14 @@
 | `kitLayout` | `src/blocks/furniture/kitchen.js` | io (1), shell (1) |
 | `openKitchen` | `src/blocks/furniture/kitchen.js` | shell (1) |
 | `renderKitchen` | `src/blocks/furniture/kitchen.js` | shell (1) |
+| `K3` | `src/blocks/furniture/kitchen-3d.js` | shell (1) |
+| `OA3` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
+| `oa3Groups` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
+| `oa3IsOpen` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
+| `oa3One` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
+| `oa3Pose` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
+| `oa3Toggle` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
+| `oa3Xray` | `src/blocks/furniture/open-anim-3d.js` | shell (1) |
 | `hiddenDoorFor` | `src/blocks/furniture/sheet-furniture.js` | building (1), shell (1) |
 | `openSheetEditor` | `src/blocks/furniture/sheet-furniture.js` | shell (1) |
 | `sheetPreset` | `src/blocks/furniture/sheet-furniture.js` | shell (1) |
@@ -81,7 +90,7 @@
 |---|---|---|---|
 | geometry | 0 | 12 / 74 | ок |
 | kernel | 0 | 8 / 21 | ок |
-| model | 1 | 11 / 61 | ок |
+| model | 1 | 12 / 63 | ок |
 | catalog | 2 | 3 / 13 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 11 | ок |
@@ -89,7 +98,7 @@
 | routing | 2 | 4 / 9 | мимо depends |
 | uikit | 2 | 11 / 33 | ок |
 | view2d | 2 | 6 / 14 | ок |
-| view3d | 2 | 6 / 6 | ок |
+| view3d | 2 | 7 / 11 | ок |
 | building | 3a | 8 / 17 | ок |
 | finishes | 3b | 2 / 5 | мимо depends, между 3b |
 | plumbing | 3b | 2 / 3 | мимо depends, между 3b |
@@ -116,25 +125,27 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/furniture/cabinets.js` | 799 | Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D |
-| `src/blocks/furniture/casework-ui.js` | 1031 | Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,… |
-| `src/blocks/furniture/casework.js` | 2346 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
+| `src/blocks/furniture/cabinets.js` | 839 | Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D |
+| `src/blocks/furniture/casework-ui.js` | 1052 | Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,… |
+| `src/blocks/furniture/casework.js` | 2421 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
 | `src/blocks/furniture/checks-furniture.js` | 26 | Checks of the furniture block (docs/validation.js runs them): the checklists of the TV and the kitchen |
 | `src/blocks/furniture/drilling.js` | 374 | Drilling (присадка) of case furniture from the geometry of its parts |
 | `src/blocks/furniture/furniture-drawings.js` | 1531 | Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification |
-| `src/blocks/furniture/hw-models.js` | 642 | Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) in the 3D of furniture: hinges with their mounting plates, the TANDEMBOX antaro… |
-| `src/blocks/furniture/kitchen-3d.js` | 92 | 3D view of the kitchen constructor (the shared mini 3D viewer with kitchen picking and selection) |
-| `src/blocks/furniture/kitchen-fronts.js` | 253 | Shaped kitchen fronts and handles: front styles (flat with rounded edges, shaker, slim shaker, ribbed), handles (bar on posts, edge profile, knob), the Gola ch… |
+| `src/blocks/furniture/hw-models.js` | 659 | Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) in the 3D of furniture: hinges with their mounting plates, the TANDEMBOX antaro… |
+| `src/blocks/furniture/kitchen-3d.js` | 104 | 3D view of the kitchen constructor (the shared mini 3D viewer with kitchen picking and selection) |
+| `src/blocks/furniture/kitchen-fronts.js` | 257 | Shaped kitchen fronts and handles: front styles (flat with rounded edges, shaker, slim shaker, ribbed), handles (bar on posts, edge profile, knob), the Gola ch… |
 | `src/blocks/furniture/kitchen-island.js` | 1810 | Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with a seating overhang, two-level (work + raised bar), island-table, T-shaped, L-sha… |
-| `src/blocks/furniture/kitchen.js` | 2325 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
-| `src/blocks/furniture/mini3d.js` | 372 | Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec… |
+| `src/blocks/furniture/kitchen.js` | 2406 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
+| `src/blocks/furniture/mini3d.js` | 534 | Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec… |
+| `src/blocks/furniture/open-anim-3d.js` | 182 | The opening animation of furniture in the main 3D view (three.js): the meshes of the moving groups (userData.grp) get a matrix per frame (open-anim.js), the li… |
+| `src/blocks/furniture/open-anim.js` | 227 | Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document) |
 | `src/blocks/furniture/parts-editor.js` | 385 | Own parts of furniture: a module of a kitchen or island, or a section of a wardrobe, can be built (or rebuilt) from separate parts — sides, bottom, top, shelve… |
 | `src/blocks/furniture/room-fill.js` | 281 | Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус… |
 | `src/blocks/furniture/sheet-furniture.js` | 379 | Own furniture from sheets: a corpus item (cab) whose parts are edited one by one — panels of LDSP, MDF, plywood, HDF, doors with their hinges, drawer fronts, d… |
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
 | `src/blocks/furniture/tv.js` | 416 | TV sets with stands and wall brackets |
 
-Итого: 17 модулей, 13110 строк.
+Итого: 19 модулей, 13931 строк.
 <!-- auto:end -->
 
 ## Инварианты

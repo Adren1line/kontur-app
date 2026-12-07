@@ -32,8 +32,12 @@ export function kitSub(mb, xf, s0) {
         mb.tag(m.tag);
         mb.lod(m.lod);
         mb.smooth(!!m.smooth);
+        mb.hw(!!m.hw);
+        mb.grp(m.grp);
         mb.raw(m.color, m.op, m.pos);
       }
+      mb.hw(false);
+      mb.grp('');
       mb.lod('');
       mb.smooth(false);
       mb.tag('');

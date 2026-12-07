@@ -19,10 +19,10 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 88, electrical 86, plumbing 51, hvac 45, shell 25, samples 20, drafting 19, views 18, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 6, commands 5, heating 4, spec 3, checks 1, network 1, routing 1 | — |
+| `S.ents` | building 88, electrical 86, plumbing 51, hvac 45, shell 25, samples 20, drafting 19, views 18, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 7, commands 5, heating 4, spec 3, checks 1, network 1, routing 1 | — |
 | `S.layers` | shell 17, views 9, drafting 7, io 3, samples 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
-| `S.sel` | shell 19, drafting 13, views 11, commands 9, view3d 5, building 3, electrical 3, view2d 3, io 2 | — |
+| `S.sel` | shell 19, drafting 13, views 11, commands 9, view3d 7, building 3, electrical 3, view2d 3, io 2 | — |
 | `S.nextId` | shell 1 | — |
 | `S.x.lv` | building 9, view3d 8, network 7, spec 4, hvac 2, electrical 1, view2d 1 | — |
 | `S.x.stages` | views 7, drafting 2 | — |
@@ -77,13 +77,13 @@
 | `ovW` | `src/core/document.js` | electrical (1), network (1) |
 | `phaseMode` | `src/core/document.js` | drafting (2), shell (2), views (2) |
 | `pickable` | `src/core/document.js` | shell (4), building (2), commands (2), drafting (1), view2d (1), view3d (1) |
-| `S` | `src/core/document.js` | building (35), electrical (27), shell (22), plumbing (21), hvac (16), views (15), drafting (14), finishes (8), furniture (8), io (8), view3d (6), agent (4), network (4), spec (4), view2d (4), routing (3), samples (3), commands (2), checks (1), heating (1), uikit (1) |
+| `S` | `src/core/document.js` | building (35), electrical (27), shell (22), plumbing (21), hvac (16), views (15), drafting (14), furniture (9), finishes (8), io (8), view3d (6), agent (4), network (4), spec (4), view2d (4), routing (3), samples (3), commands (2), checks (1), heating (1), uikit (1) |
 | `scrDimmed` | `src/core/document.js` | view2d (1), view3d (1) |
 | `scrHidden` | `src/core/document.js` | view3d (2) |
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |
 | `textStyle` | `src/core/document.js` | shell (2), views (2), drafting (1) |
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
-| `uiHooks` | `src/core/document.js` | shell (17), views (10), building (5), view3d (3), drafting (2), furniture (2), view2d (2), agent (1), checks (1), electrical (1), routing (1), spec (1) |
+| `uiHooks` | `src/core/document.js` | shell (17), views (10), building (5), furniture (3), view3d (3), drafting (2), view2d (2), agent (1), checks (1), electrical (1), routing (1), spec (1) |
 | `view` | `src/core/document.js` | building (15), electrical (7), hvac (7), views (7), finishes (6), drafting (5), furniture (5), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
 | `visible` | `src/core/document.js` | electrical (14), plumbing (14), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), io (2), routing (2), checks (1), commands (1), furniture (1), heating (1), shell (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |

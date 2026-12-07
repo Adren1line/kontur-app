@@ -12,6 +12,12 @@
 import { profileExtrude } from '../../core/profile.js';
 import { libModel, libModelDef, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
 
+/** libModelPut that marks what it puts as hardware (mesh.hw): the «Рентген» view keeps such meshes solid and in their own colour. */
+function hwModelPut(mb, m, ids, map, flip, col, flat) {
+  if (mb.hw) mb.hw(true);
+  libModelPut(mb, m, ids, map, flip, col, flat);
+  if (mb.hw) mb.hw(false);
+}
 /** Distance from the door edge to the centre of the cup, mm: the same number as the drilling (drilling.js, cup). */
 const HW_CUP_EDGE = 22.5;
 
@@ -261,9 +267,11 @@ export function hwCupPockets(pick, side, xi, yD, z0, zs) {
  * links, which turn about the pins of the arm when the door is open by `ang` rad).
  * side 'L' / 'R' — the hinge side, xi — x of the inner face of the panel on that side, yD — y of the inner face of the door
  * (the cups go into the door, y grows to the front), z0 — the bottom of the door, zs — heights of the hinges above it.
+ * `parts`: 'all' (default) — everything; 'rest' — all but the links (the open animation builds the links apart: they change with the angle);
+ * 'links' — only the two links turned for `ang` (into `mbP`).
  * Returns false while a model is not loaded (nothing is drawn: the caller keeps its graphics).
  */
-export function hwPutHinges(mbH, mbP, pick, side, xi, yD, z0, zs, ang = 0) {
+export function hwPutHinges(mbH, mbP, pick, side, xi, yD, z0, zs, ang = 0, parts = 'all') {
   const hm = libModel(pick.hinge.id),
     pm = libModel(pick.plate.id);
   if (!hm || !pm) return false;
@@ -285,12 +293,22 @@ export function hwPutHinges(mbH, mbP, pick, side, xi, yD, z0, zs, ang = 0) {
   for (const zz of zs) {
     const z = z0 + zz;
     if (kin && hm.parts.cup) {
-      libModelPut(mbH, hm, kin.door, (fx, fy, fz) => at(fx, fy, fz, z), flip);
-      libModelPut(mbP, hm, kin.panel, (fx, fy, fz) => at(fx, fy, fz, z), flip);
-      for (const n of ['A', 'B'])
-        libModelPut(mbP, hm, [kin.links[n]], P ? turned(n, z) : (fx, fy, fz) => at(fx, fy, fz, z), flip);
-    } else libModelPut(mbH, hm, ['body'], (fx, fy, fz) => at(fx, fy, fz, z), flip);
-    libModelPut(mbP, pm, ['body'], (fx, fy, fz) => [L ? xi - (fx - bx) : xi + (fx - bx), yD - (fy - dy), z + fz], flip);
+      if (parts !== 'links') {
+        hwModelPut(mbH, hm, kin.door, (fx, fy, fz) => at(fx, fy, fz, z), flip);
+        hwModelPut(mbP, hm, kin.panel, (fx, fy, fz) => at(fx, fy, fz, z), flip);
+      }
+      if (parts !== 'rest')
+        for (const n of ['A', 'B'])
+          hwModelPut(mbP, hm, [kin.links[n]], P ? turned(n, z) : (fx, fy, fz) => at(fx, fy, fz, z), flip);
+    } else if (parts !== 'links') hwModelPut(mbH, hm, ['body'], (fx, fy, fz) => at(fx, fy, fz, z), flip);
+    if (parts !== 'links')
+      hwModelPut(
+        mbP,
+        pm,
+        ['body'],
+        (fx, fy, fz) => [L ? xi - (fx - bx) : xi + (fx - bx), yD - (fy - dy), z + fz],
+        flip
+      );
   }
   return true;
 }
@@ -319,15 +337,14 @@ export function hwPutDrawer(mb, rec, xc, W, y0, z0) {
       s = x < 0 ? -1 : 1;
     return s * (a <= inner ? (a * (inner + dW)) / inner : a + dW);
   };
-  libModelPut(mb, m, ['body'], (x, y, z) => [xc + sx(x), y0 + y, z0 + z], false);
+  hwModelPut(mb, m, ['body'], (x, y, z) => [xc + sx(x), y0 + y, z0 + z], false);
   return true;
 }
 /** Key for the 3D cache of the furniture: how many Blum models are loaded (the 3D is rebuilt when a file arrives). */
 export function hwReady() {
   let n = 0;
-  for (const t of ['hinge', 'plate', 'drawer', 'profile', 'holder', 'leg'])
-    for (const t of ['hinge', 'plate', 'drawer', 'profile', 'holder', 'damper', 'tipon', 'servo'])
-      for (const m of libModelsOf('furniture', t)) if (libModelReady(m.id)) n++;
+  for (const t of ['hinge', 'plate', 'drawer', 'profile', 'holder', 'damper', 'tipon', 'servo', 'leg'])
+    for (const m of libModelsOf('furniture', t)) if (libModelReady(m.id)) n++;
   return n;
 }
 /** The drawer record for NL when its file is loaded, otherwise null (the caller keeps the old graphics until then). */
@@ -351,8 +368,8 @@ export function hwRodPut(mb, xa, xb, y, z) {
   const t = hd.meta.thickness;
   if (!profileExtrude(mb, pr.id, (s, u, v) => [xa + t + s, y + u, z + v], 0, xb - xa - 2 * t, { tag: 'Штанги' }))
     return false;
-  libModelPut(mb, hm, ['body'], (fx, fy, fz) => [xa + fx, y + fy, z + fz], false);
-  libModelPut(mb, hm, ['body'], (fx, fy, fz) => [xb - fx, y + fy, z + fz], true);
+  hwModelPut(mb, hm, ['body'], (fx, fy, fz) => [xa + fx, y + fy, z + fz], false);
+  hwModelPut(mb, hm, ['body'], (fx, fy, fz) => [xb - fx, y + fy, z + fz], true);
   return true;
 }
 
@@ -383,7 +400,7 @@ function hwLegPut(mb, x, y, z0, z1, ang = 0, map = (a, b, c) => [a, b, c], flip 
     ca = Math.cos(ang),
     sa = Math.sin(ang);
   const put = (ids, fz) =>
-    libModelPut(mb, m, ids, (px, py, pz) => map(x + px * ca - py * sa, y + px * sa + py * ca, z0 + fz(pz)), flip);
+    hwModelPut(mb, m, ids, (px, py, pz) => map(x + px * ca - py * sa, y + px * sa + py * ca, z0 + fz(pz)), flip);
   put(['sole'], z => z);
   put(['rod'], z => r0 + (z - r0) * k);
   put(['clip'], z => z + dl);
@@ -479,7 +496,7 @@ export function hwPutDamper(mbP, dmp, pick, side, xi, yD, z0, zs, blocks) {
   if (dmp === 'a973') {
     const dy = pick.hinge.meta.doorY;
     for (const zz of zs)
-      libModelPut(mbP, m, ['body'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - dy), z0 + zz + fz], flip);
+      hwModelPut(mbP, m, ['body'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - dy), z0 + zz + fz], flip);
     return true;
   }
   if (dmp === 'a971') {
@@ -490,7 +507,7 @@ export function hwPutDamper(mbP, dmp, pick, side, xi, yD, z0, zs, blocks) {
     const hit = z => (blocks || []).some(b => z - hz < b.z1 && z + hz > b.z0);
     for (let k = 0; hit(zz) && k < 12; k++) zz += (k % 2 ? -1 : 1) * 32 * (1 + (k >> 1));
     if (hit(zz)) return false;
-    libModelPut(
+    hwModelPut(
       mbP,
       m,
       ['body'],
@@ -521,11 +538,11 @@ export function hwPutTipOn(mbP, mbD, side, xi, yD, z) {
     flip = !L,
     tip = r.u.meta.tipY;
   const at = (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - tip) - 0.6, z + fz];
-  libModelPut(mbP, um, ['body'], at, flip);
-  libModelPut(mbP, am, ['body'], at, flip);
+  hwModelPut(mbP, um, ['body'], at, flip);
+  hwModelPut(mbP, am, ['body'], at, flip);
   const py = r.u.meta.plateY ? r.u.meta.plateY[1] - 34.8 : tip - 11;
   if (um.parts.plate)
-    libModelPut(mbD, um, ['plate'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - py), z + fz], flip);
+    hwModelPut(mbD, um, ['plate'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yD - (fy - py), z + fz], flip);
   return true;
 }
 /** Record of the TIP-ON BLUMOTION set by the nominal length of the drawer (catalogue p. 504: T60L7140 270–320, T60L7540 350–600, T60L7570 450–750). */
@@ -542,7 +559,7 @@ export function hwPutTipBm(mb, rec, side, xi, yR, z) {
   if (!m) return false;
   const L = side === 'L',
     len = rec.meta.size[1];
-  libModelPut(mb, m, ['body'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yR + len - fy, z + fz], !L);
+  hwModelPut(mb, m, ['body'], (fx, fy, fz) => [L ? xi - fx : xi + fx, yR + len - fy, z + fz], !L);
   return true;
 }
 /**
@@ -552,7 +569,7 @@ function hwPutZ10(mb, art, xf, flip) {
   const rec = hwRec('servo', art),
     m = rec && libModel(rec.id);
   if (!m) return 0;
-  libModelPut(mb, m, ['body'], xf, flip);
+  hwModelPut(mb, m, ['body'], xf, flip);
   return 1;
 }
 /**

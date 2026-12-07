@@ -57,6 +57,8 @@ import {
   hwTipOnOn
 } from './hw-models.js';
 import { kitNormal } from './kitchen.js';
+import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
+import { oaRotX, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partCol, partsToCut } from './parts-editor.js';
 
 /* ---------- catalogues ---------- */
@@ -1635,12 +1637,34 @@ function cwHandleMesh(mb, c, f, y0, kind) {
   mb.smooth(false);
 }
 /** Meshes of the whole product in world coordinates. */
-export function cwMeshes(e) {
+/**
+ * Meshes of the product. With `o.anim` the product is built closed with its moving parts in groups (mesh.grp = 'f' + the index of the
+ * front in G.fronts; the links of a hinge are 'f…L') and `o.moves` gets the motions of the groups (blocks/furniture/open-anim);
+ * `o.initOpen` tells whether the document shows the doors open (cfg.showOpen). Without it the old static picture (cfg.showOpen).
+ * @param {object} e casework element
+ * @param {{anim?:boolean, moves?:object[], initOpen?:boolean}} [o]
+ */
+export function cwMeshes(e, o = {}) {
+  const A = o.anim ? o : null;
+  if (A) {
+    A.moves = A.moves || [];
+    A.initOpen = !!e.cfg.showOpen;
+  }
   const c = e.cfg,
     G = cwGeom(e),
     U = cwUnits(e, G);
   const out = [];
   const byRun = new Map();
+  const fIdx = new Map(G.fronts.map((f, i) => [f, i]));
+  /** The group of the drawer front that a box part of the drawer (bottom, back) moves with, '' for the rest. */
+  const drawerOf = (u, p) => {
+    if (!A || u.extra || p.grp !== 'Ящики' || /^Фронт внутреннего/.test(p.name)) return '';
+    const z = p.box[2];
+    if (G.items.some(i => i.kind === 'idrawer' && i.S_ === u.S_ && z >= i.z0 - 1 && z <= i.z1)) return '';
+    for (const f of G.fronts)
+      if (f.kind === 'drawer' && f.sec === u.S_ && z >= f.z0 - 1 && z <= f.z1) return 'f' + fIdx.get(f);
+    return '';
+  };
   // TANDEMBOX antaro: the drawer box is the model of Blum (nl → the nearest length); until it is loaded the old graphics stays
   const nls = [
     ...G.fronts.filter(f => f.kind === 'drawer').map(f => f.NL || 450),
@@ -1689,7 +1713,10 @@ export function cwMeshes(e) {
         );
         continue;
       }
+      const dg = drawerOf(u, p);
+      if (dg) mb.grp(dg);
       mb.box(ox + b[0], oy + b[1], b[2], ox + b[3], oy + b[4], b[5], bodyCol(p));
+      if (dg) mb.grp('');
     }
   }
   // the adjustable legs of a carcass on legs: the model under the bottom of every section (4 legs, from 900 mm wide 6 — as in the bill); the front ones behind the plinth
@@ -1704,6 +1731,7 @@ export function cwMeshes(e) {
     const R = it.S_.R,
       mb = mbOf(R);
     const y = G.yB;
+    mb.hw(['rod', 'rodx', 'lift', 'trousers', 'basket', 'idrawer'].includes(it.kind));
     if (it.kind === 'rod' && !hwRodPut(mb, it.x0, it.x1, y + G.Dc / 2, it.z)) {
       mb.tag('Штанги');
       mb.smooth(true);
@@ -1761,22 +1789,28 @@ export function cwMeshes(e) {
         mb.box(it.x1 - 18, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x1 - 4, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
       }
     }
+    mb.hw(false);
   }
   // fronts (optionally open)
   // the angle of the opened doors: 95° for the hinges of 110° and 155°, otherwise 90°; cfg.openAng (degrees, no field in the dialog) sets another one
   const ang = (c.openAng >= 0 ? +c.openAng : (+c.hingeAng || 110) > 100 ? 95 : 90) * (Math.PI / 180);
   const servoDone = new Set();
+  const open = !A && c.showOpen;
   for (const f of G.fronts) {
     const R = f.R;
     const base = cwXF(R);
+    const gid = 'f' + fIdx.get(f);
     if (f.kind === 'coupe') {
       const mb = mbOf(R);
+      const slides = !!A && f.k === 0;
+      if (slides) mb.grp(gid);
       const y0 = G.yF + 15 + f.track * 40;
       const sl = c.sl || {},
         pc = sl.pcol || '#c9cdd1';
       let dx = 0;
-      if (c.showOpen && f.k === 0)
-        dx = Math.min(R.coupe.dw * 0.8, (R.doors[1] ? R.doors[1].x1 - R.doors[1].x0 : 600) - 60);
+      const dxFull = Math.min(R.coupe.dw * 0.8, (R.doors[1] ? R.doors[1].x1 - R.doors[1].x0 : 600) - 60);
+      if (open && f.k === 0) dx = dxFull;
+      if (slides) A.moves.push({ gid, kind: 'coupe', base, local: u => oaShift(dxFull * u, 0, 0) });
       const a = f.x0 + dx,
         b = f.x1 + dx;
       mb.tag('Двери-купе: профиль');
@@ -1813,6 +1847,7 @@ export function cwMeshes(e) {
           }
         }
       } else fill(pz0, pz1, f.fill);
+      if (slides) mb.grp('');
       continue;
     }
     let xf = base;
@@ -1821,8 +1856,35 @@ export function cwMeshes(e) {
     const hp = f.kind === 'door' && !f.ft.bare && !f.ft.alu ? cwHingePick(f) : null;
     const hxi = f.hinge === 'L' ? f.sec.ix0 : f.sec.ix1;
     const hzs = hp ? hwHingeZs(f.z1 - f.z0, cwHinges(f), cwHingeBlocks(f, G, U)) : null;
-    const opened = c.showOpen ? ang : 0;
-    if (c.showOpen && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
+    const opened = open ? ang : 0;
+    if (A && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
+      // animation: the product is built closed, the group of the front moves (open-anim.js); the links of a hinge are rebuilt by the angle
+      const mv = { gid, kind: f.kind, base };
+      if (f.kind === 'door') {
+        const mot = hp ? hwDoorMotion(hp, f.hinge, hxi, y0, ang) : null;
+        if (mot) {
+          mv.local = u => hwDoorMotion(hp, f.hinge, hxi, y0, ang * u);
+          mv.ang = ang;
+          mv.links = {
+            grp: gid + 'L',
+            step: u => oaStep(ang, u),
+            build: u => {
+              const lb = MB(base);
+              lb.grp(gid + 'L');
+              hwPutHinges(lb, lb, hp, f.hinge, hxi, y0, f.z0, hzs, ang * u, 'links');
+              return lb.meshes();
+            }
+          };
+        } else {
+          const sg = f.hinge === 'L' ? 1 : -1;
+          mv.local = u => oaRotZ(f.hinge === 'L' ? f.x0 : f.x1, y0 + f.ft.t, ang * sg * u);
+        }
+      } else if (f.kind === 'drawer') {
+        const tr = oaTravel(f.NL || 450);
+        mv.local = u => oaShift(0, tr * u, 0);
+      } else mv.local = u => oaRotX(y0 + f.ft.t, f.z1, -1.2 * u);
+      A.moves.push(mv);
+    } else if (open && (f.kind === 'door' || f.kind === 'flap' || f.kind === 'drawer')) {
       if (f.kind === 'door') {
         const mot = hp ? hwDoorMotion(hp, f.hinge, hxi, y0, ang) : null;
         if (mot) {
@@ -1854,11 +1916,20 @@ export function cwMeshes(e) {
       }
     }
     const mb = MB(xf);
+    if (A && f.kind !== 'fixed') mb.grp(gid);
     if (hp) mb.pockets(hwCupPockets(hp, f.hinge, hxi, y0, f.z0, hzs));
     cwFrontMesh(mb, c, f.ft, f.x0, f.x1, f.z0, f.z1, y0, {});
     mb.pockets(null);
-    if (f.kind !== 'fixed') cwHandleMesh(mb, c, f, y0, f.kind === 'door' ? 'door' : 'drawer');
-    if (hp) hwPutHinges(mb, mbOf(R), hp, f.hinge, hxi, y0, f.z0, hzs, opened);
+    if (f.kind !== 'fixed') {
+      mb.hw(true);
+      cwHandleMesh(mb, c, f, y0, f.kind === 'door' ? 'door' : 'drawer');
+      mb.hw(false);
+    }
+    if (hp) hwPutHinges(mb, mbOf(R), hp, f.hinge, hxi, y0, f.z0, hzs, opened, A ? 'rest' : 'all');
+    if (hp && A) {
+      const mv = A.moves.find(q => q.gid === gid);
+      if (mv && mv.links) out.push(...mv.links.build(0));
+    }
     if (hp && c.dmp) hwPutDamper(mbOf(R), c.dmp, hp, f.hinge, hxi, y0, f.z0, hzs, cwHingeBlocks(f, G, U));
     if (f.kind === 'door' && hwTipOnOn(c) && (f.hinge === 'L' || f.hinge === 'R')) {
       // TIP-ON pusher on the panel opposite to the hinges (tools/gen-blum.js, 956A1004 + adapter 956A1201), the catch plate rides with the door
@@ -1896,10 +1967,12 @@ export function cwMeshes(e) {
     }
     const dbox = f.kind === 'drawer' && tbox ? hwDrawerModel(f.NL || 450) : null;
     if (dbox) hwPutDrawer(mb, dbox, (f.ix0 + f.ix1) / 2, f.ix1 - f.ix0 - 8, y0, f.z0 + 16);
-    else if (f.kind === 'drawer' && c.showOpen) {
+    else if (f.kind === 'drawer' && (open || A)) {
       mb.tag('Ящики');
+      mb.hw(true);
       mb.box(f.ix0 + 4, y0 - (f.NL || 450), f.z0 + 16, f.ix0 + 18, y0, f.z0 + 120, '#c3c7cc');
       mb.box(f.ix1 - 18, y0 - (f.NL || 450), f.z0 + 16, f.ix1 - 4, y0, f.z0 + 120, '#c3c7cc');
+      mb.hw(false);
     }
     out.push(...mb.meshes());
   }
@@ -2109,7 +2182,8 @@ XT.casework = {
   },
   k3: () => [S.ceil, hwReady()],
   build3(e) {
-    return meshGroup(cwMeshes(e), { edges: true });
+    const A = { anim: true };
+    return oa3Attach(e, meshGroup(cwMeshes(e, A), { edges: true }), A.moves, A.initOpen);
   },
   group: e => `${CW_PR[e.cfg.product] || 'Корпусная мебель'} · ${e.secs.length} секц.`,
   /** lighting lines (blocks/electrical/led-lines): under the bottom of hanging furniture and shelves, at the front */
@@ -2130,10 +2204,11 @@ XT.casework = {
   panel(e) {
     return (
       cwPanelForm(e) +
-      `<div class="btnrow"><button class="btn" data-xa="cwdraw">Чертежи: деталировка, раскрой, сборка</button></div>`
+      `<div class="btnrow">${oa3Btns()}</div><div class="btnrow"><button class="btn" data-xa="cwdraw">Чертежи: деталировка, раскрой, сборка</button></div>`
     );
   },
   action(e, a) {
+    if (oa3Action(e, a)) return;
     if (a === 'cwopen') openCasework(e.id);
     if (a === 'cwdraw') openFurnDraw('casework', e.id);
   },

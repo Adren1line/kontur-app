@@ -89,11 +89,14 @@ import {
 } from '../blocks/electrical/index.js';
 import { facePath, initLayoutView, openMoldingEditor, trimWallPath } from '../blocks/finishes/index.js';
 import {
+  K3,
   KD,
+  OA3,
   cbDefaults,
   cwCreate,
   cwGeom,
   cwNiche,
+  cwView,
   furnModel,
   hiddenDoorFor,
   hwHingeAvoid,
@@ -102,6 +105,12 @@ import {
   kitChecks,
   kitDefaults,
   kitLayout,
+  oa3Groups,
+  oa3IsOpen,
+  oa3One,
+  oa3Pose,
+  oa3Toggle,
+  oa3Xray,
   openCasework,
   openFurnDraw,
   openKitchen,
@@ -485,6 +494,16 @@ function xBoot() {
       topLines
     },
     kit: { kitDefaults, kitAutofill, kitChecks },
+    furnView: { cw: cwView, k: () => K3 },
+    furnAnim: {
+      toggle: oa3Toggle,
+      one: oa3One,
+      groups: oa3Groups,
+      isOpen: oa3IsOpen,
+      pose: oa3Pose,
+      clock: OA3,
+      xray: oa3Xray
+    },
     vent: {
       flexConnect,
       insertSilencer,

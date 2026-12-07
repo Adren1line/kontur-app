@@ -38,15 +38,22 @@ import {
   cwXF
 } from './casework.js';
 import { dimS, fdScale, niceK, openFurnDraw, svgL, svgR, svgT } from './furniture-drawings.js';
-import { HW_DMP, HW_DOPEN, HW_TIP } from './hw-models.js';
+import { HW_DMP, HW_DOPEN, HW_TIP, hwReady } from './hw-models.js';
 import { mini3D } from './mini3d.js';
 import { partsEditor, partsFromCut } from './parts-editor.js';
 
 var CWD = { id: null, run: 0, sel: null, zone: null, view: 'front', hits: [], win: null };
+var CW_A = {};
 var CW3 = mini3D({
-  meshes: e => cwMeshes(e),
+  meshes: e => {
+    CW_A = { anim: true };
+    return cwMeshes(e, CW_A);
+  },
+  moves: () => CW_A.moves || [],
+  initOpen: () => !!CW_A.initOpen,
+  onState: () => cwBtns(),
   runs: e => cwGeom(e).runs,
-  sig: e => JSON.stringify([e.cfg, e.secs, e.runs, S.ceil, meshState.TQK]),
+  sig: e => JSON.stringify([e.cfg, e.secs, e.runs, S.ceil, meshState.TQK, hwReady()]),
   fit: 1.7,
   getE: () => cwE(),
   getSel: () => CWD.sel,
@@ -86,6 +93,10 @@ var CW3 = mini3D({
   }
 });
 CW3.mode = '2d';
+/** The 3D viewer of the casework window (for the tests: the clock, the state of the fronts, the x-ray). */
+export function cwView() {
+  return CW3;
+}
 function cwE() {
   return CWD.id != null ? byId(CWD.id) : null;
 }
@@ -100,12 +111,13 @@ export function openCasework(id) {
     const mode = m => () => {
       const e = cwE();
       if (m === 'dw') return openFurnDraw('casework', CWD.id);
-      if (m === 'open') {
-        if (e) {
-          e.cfg.showOpen = !e.cfg.showOpen;
-          changed();
-        }
+      if (m === 'open' || m === 'xray') {
+        // the opening and the x-ray are only a show: nothing is written into the document (blocks/furniture/open-anim)
         if (CW3.mode !== '3d') CW3.mode = '3d';
+        renderCasework();
+        if (m === 'open') CW3.toggleAll();
+        else CW3.setXray(!CW3.xray);
+        return;
       } else if (m === '3d') CW3.mode = '3d';
       else {
         CW3.mode = '2d';
@@ -123,14 +135,14 @@ export function openCasework(id) {
         { n: 'Фасады', data: { cwm: 'front' }, a: mode('front') },
         { n: 'Наполнение', data: { cwm: 'inside' }, a: mode('inside') },
         { n: '3D', data: { cwm: '3d' }, a: mode('3d') },
-        { n: 'Открыть двери', data: { cwm: 'open' }, a: mode('open') },
         { n: 'Чертежи и раскрой', data: { cwm: 'dw' }, a: mode('dw') }
       ],
       left: '<div id="cwLeft" class="bld-side"></div>',
       right: '<div id="cwRight" class="bld-side"></div>',
-      body: `<div class="bld-view"><canvas id="cwCv" class="bld-cv2"></canvas><canvas id="cw3" class="bld-cv3"></canvas><div class="hint bld-hint" id="cw3hint">3D: щелчок — секция · перетаскивание — вращение · колесо — масштаб · правая кнопка / Shift — сдвиг</div></div><div id="cwBottom" class="bld-bottom"></div>`
+      body: `<div class="bld-view"><canvas id="cwCv" class="bld-cv2"></canvas><canvas id="cw3" class="bld-cv3"></canvas><div class="bld-tools" id="cw3tools" hidden><button class="btn" data-cwm="open" title="Открыть или закрыть все фасады (только показ, в документ не пишется). Щелчок по фасаду в 3D открывает его одного">Открыть / Закрыть</button><button class="btn" data-cwm="xray" title="Рентген: корпус и фасады полупрозрачные, фурнитура видна поверх">Рентген</button></div><div class="hint bld-hint" id="cw3hint">3D: щелчок — секция, по фасаду — открыть · перетаскивание — вращение · колесо — масштаб · правая кнопка / Shift — сдвиг</div></div><div id="cwBottom" class="bld-bottom"></div>`
     });
     d = CWD.win.el;
+    d.querySelectorAll('.bld-tools [data-cwm]').forEach(b => b.addEventListener('click', mode(b.dataset.cwm)));
     d.querySelector('#cwCv').addEventListener('click', ev => {
       const r = ev.target.getBoundingClientRect();
       const x = ev.clientX - r.left,
@@ -230,8 +242,8 @@ function renderCasework() {
         'base',
         c.base,
         [
-          ['plinth', 'цоколь ЛДСП'],
-          ['legs', 'регулируемые опоры + декоративный цоколь'],
+          ['plinth', 'цоколь ЛДСП (короб, без ножек)'],
+          ['legs', 'на регулируемых ножках + цокольная планка на клипсах'],
           ['floor', 'на пол без цоколя'],
           ['hang', 'подвесной (над полом)']
         ]
@@ -585,12 +597,21 @@ function cwDraw2() {
   c3.hidden = !is3;
   c2.style.visibility = is3 ? 'hidden' : 'visible';
   if (hint) hint.hidden = !is3;
-  const e = cwE();
+  const tl = $('#cw3tools');
+  if (tl) tl.hidden = !is3;
+  cwBtns();
+  if (!is3) cwElevation(c2);
+}
+/** The pressed state of the buttons of the window (the mode, the opened fronts, the x-ray). */
+function cwBtns() {
+  const is3 = CW3.mode === '3d';
   document.querySelectorAll('#cwdlg [data-cwm]').forEach(b => {
     const m = b.dataset.cwm;
-    b.classList.toggle('pri', m === 'open' ? !!(e && e.cfg.showOpen) : is3 ? m === '3d' : m === CWD.view);
+    b.classList.toggle(
+      'pri',
+      m === 'open' ? is3 && CW3.isOpen() : m === 'xray' ? is3 && CW3.xray : is3 ? m === '3d' : m === CWD.view
+    );
   });
-  if (!is3) cwElevation(c2);
 }
 /** Elevation of the current wall on a canvas (view: fronts or interior) with dimensions; fills CWD.hits. */
 function cwElevation(cv) {

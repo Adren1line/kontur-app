@@ -4040,11 +4040,13 @@
       "title": "Ножки мебели из модели (кухня, шкаф на опорах, корпусная мебель на ножках)",
       "when": "Поменять или добавить ножки корпуса, их высоту, места или модель",
       "where": "furniture/hw-models.js: `hwLegPut(mb, x, y, z0, z1, ang, map, flip)`, `hwLegsPut(mb, [x0,y0,x1,y1], z0, z1, {inset, yb, mid, map, flip})`; вызовы: cabinets.js `cabBuild`, kitchen.js `kitBuild` (нижний модуль), casework.js `cwMeshes` (`base: 'legs'`); данные: models/src/furniture/leg/kleg-100/model.json (`meta.leg`)",
-      "how": "высота = `z1 − z0` (опоры кухни `cfg.legs`, шкаф 100, корпусная мебель `G.zb`); шток (`rod`) растягивается, втулка с площадкой (`clip`) едет, пята (`sole`) на полу; ниже `meta.leg.min` втулка на пяте; пока модель не загружена, ножек нет; ключи кэша 3D: `hwReady`, `kitModelsReady`. Тесты 1117–1119",
+      "how": "высота = `z1 − z0` (опоры кухни `cfg.legs`, шкаф 100, корпусная мебель `G.zb`); шток (`rod`) растягивается, втулка с площадкой (`clip`) едет, пята (`sole`) на полу; ниже `meta.leg.min` втулка на пяте; пока модель не загружена, ножек нет; ключи кэша 3D: `hwReady` (считает и тип `leg`), `kitModelsReady`; те же ключи — в `sig` окон конструкторов (casework-ui.js `CW3`, kitchen-3d.js `K3`). «Генератор шкафов» = окно casework: ножки только при основании `legs` («на регулируемых ножках + цокольная планка»), основание `plinth` (умолчание шаблонов) — короб без ножек. Тесты 1117–1119, 1135, 1136",
       "tests": [
         "1117-kitchen-leg-model",
         "1118-kitchen-leg-browser",
-        "1119-kitchen-leg-bill"
+        "1119-kitchen-leg-bill",
+        "1135-furniture-legs-model",
+        "1136-furniture-legs-browser"
       ],
       "nav": true,
       "rules": []
@@ -4114,6 +4116,26 @@
       "rules": [],
       "nav": true,
       "from": "mv1"
+    },
+    {
+      "id": "nav-furniture-open-anim",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "Анимация открывания фасадов и ящиков, режим «Рентген» (мебель, кухня)",
+      "when": "Изменить или добавить движение фасада (дверь, ящик, подъёмник, створка купе), кнопки «Открыть / Закрыть» и «Рентген», пометку фурнитуры",
+      "where": "furniture/open-anim.js (время 0,7 с, ease-in-out, матрицы `oaMatrix`, движения `oaRotZ/oaRotX/oaShift`, состояние `oaState`), furniture/mini3d.js (окна: `V.toggleAll/toggleOne/setXray`, `V.pose`), furniture/open-anim-3d.js (общий 3D: `oa3Attach`, `oa3Toggle`, `oa3One`, `OA3_BTNS`→`oa3Btns`), сборка в закрытом виде с группами: `cwMeshes(e, {anim:true, moves})` (casework.js), `kitBuild(e, mb, {anim:true, moves})` + `kitMove` (kitchen.js), `cabBuild(c, mb, R, A)` (cabinets.js); «Рентген» в общем 3D — `setXray3` и `applySel3D` (view3d/build.js), материал `xrayMat` (view3d/scene.js)",
+      "how": "мебель строится один раз закрытой: подвижное — в группах `mb.grp(gid)` (поле `grp` у меша), фурнитура помечена `mb.hw(true)` (поле `hw`; модели Blum — через `hwModelPut` в hw-models.js, ручки, штанги, ножки, коробки ящиков); движение — `{gid, kind, base, local(u), links?}`: мировая матрица `base·local(u)·local(0)⁻¹·base⁻¹`, дверь с петлёй Blum идёт по `hwDoorMotion` (угол 95° / 90° по `cfg.hingeAng`), звенья петли пересобираются по углу шагом 4° (`hwPutHinges(..., 'links')`), дверь без модели — вокруг кромки, ящик — на 0,9·NL (хода в данных нет), подъёмник −1,2 рад, купе — сдвиг створки. Кадр = преобразование вершин группы (окна, `bufferSubData`) или матрица меша (three.js), без пересборки. Состояние показа не пишется в документ (`cfg.showOpen` старых проектов только задаёт начальное «открыто»); `prefers-reduced-motion` — сразу конечное положение. Щелчок / тап без сдвига по фасаду — открыть один (окна: `mini3D` pointerup; общий 3D: `pick3` → `uiHooks.frontTap`, только у выделенной мебели). «Рентген»: оболочка (не `hw`) — прозрачность 0,15 (окна) / 0,18 (3D) без записи глубины, рёбра, фурнитура сплошная; смена материалов без пересборки. Кнопки окон — `.bld-tools` над 3D (на телефоне внизу), в свойствах — `data-xa=\"oatoggle\"` / `\"oaxray\"`. Хуки для тестов: `__kontur.furnView.cw()/k()` (часы `nowFn`, `pose`), `__kontur.furnAnim`. Тесты 1131–1134",
+      "tests": [
+        "1131-furniture-open-anim",
+        "1132-furniture-open-anim-browser",
+        "1133-kitchen-open-xray-browser",
+        "1134-xray-phone-browser"
+      ],
+      "nav": true,
+      "rules": [],
+      "from": "fa4, 2026-12-07"
     }
   ]
 }

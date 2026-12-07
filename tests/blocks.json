@@ -2010,6 +2010,12 @@
   "1119-kitchen-leg-bill.test.js": [
     "furniture"
   ],
+  "1135-furniture-legs-model.test.js": [
+    "furniture"
+  ],
+  "1136-furniture-legs-browser.test.js": [
+    "furniture"
+  ],
   "1126-finish-panel-ends.test.js": [
     "finishes",
     "building",
@@ -2044,5 +2050,22 @@
   "1130-desktop-unchanged-browser.test.js": [
     "shell",
     "furniture"
+  ],
+  "1131-furniture-open-anim.test.js": [
+    "furniture",
+    "kernel"
+  ],
+  "1132-furniture-open-anim-browser.test.js": [
+    "furniture",
+    "view3d"
+  ],
+  "1133-kitchen-open-xray-browser.test.js": [
+    "furniture",
+    "view3d"
+  ],
+  "1134-xray-phone-browser.test.js": [
+    "furniture",
+    "view3d",
+    "shell"
   ]
 }

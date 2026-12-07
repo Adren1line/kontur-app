@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.176 — анимация открывания фасадов и ящиков, рентген мебели; ножки в генераторе шкафов
+
+`furniture/open-anim.js`, `open-anim-3d.js` (группы `mb.grp`, фурнитура `mb.hw` в `core/mesh.js`), `hwReady` учитывает ножки, подписи основания в `casework-ui.js`.
+
 ## v59.175 — мобильная версия: закреплённый 3D в окнах, командная строка в меню, разгрузка экрана
 
 `ui/command-line.js` (`cmdDialog`), `ui/properties.js` (`isBasicField`, `XT.<t>.basic`), `ui/layout.js` (`setPalette`), `furniture/mini3d.js` (щипок), `styles/zz-responsive.css`, `styles/zz-windows-furniture.css`.
