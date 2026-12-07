@@ -77,10 +77,10 @@
     const ns = nShelves();
     ok(ns > 0, 'the wardrobe has loose shelves: ' + ns);
     // default: the old row
-    ok(rows().some(r => /Полкодержатель Häfele \(4 шт\. на полку\)/.test(r.n) && r.q === ns * 4), 'default row');
+    ok(rows().some(r => /Полкодержатель Häfele Ø5/.test(r.n) && r.q === ns * 4), 'default row');
     w.cfg.shelfFix = 'housing';
     let r1 = rows();
-    ok(!r1.some(r => /Häfele \(4 шт/.test(r.n)), 'no pins row in view A');
+    ok(!r1.some(r => /Häfele Ø5/.test(r.n)), 'no pins row in view A');
     const a1 = r1.find(r => /Полкодержатель эксцентриковый в пластиковом корпусе Ø20/.test(r.n)),
       a2 = r1.find(r => /Штифт-винт 20 мм/.test(r.n));
     ok(a1 && a1.q === ns * 4 && a2 && a2.q === ns * 4 && /арт\. уточнить/.test(a1.n), 'view A rows ' + JSON.stringify([a1, a2]));
@@ -140,7 +140,7 @@
     w.cfg.shelfFix = '';
     ok(count(cwMeshes(w)) === 0, 'default: no supports');
     delete w.cfg.shelfFix;
-    ok(count(cwMeshes(w)) === 0 && rows().some(r => /Häfele \(4 шт/.test(r.n)), 'old project (no key)');
+    ok(count(cwMeshes(w)) === 0 && rows().some(r => /Häfele Ø5/.test(r.n)), 'old project (no key)');
     // remark: thickness not from meta.thick
     w.cfg.shelfFix = 'housing';
     ok(!cwChecks(w).some(c => /Полкодержатель эксцентриковый/.test(c[1])), 'no remark at 16');
@@ -161,13 +161,13 @@
       nsc = Rc.parts.filter(p => /^Полка/.test(p.name) && !/над штангой|стационарн/.test(p.name)).reduce((a, p) => a + p.qty, 0);
     ok(nsc > 0, 'cab shelves ' + nsc);
     const hc = cabHardware(cab, Rc);
-    ok(hc.some(r => /Полкодержатель эксцентриковый \(стяжка\)/.test(r[0]) && r[1] === nsc * 4) && !hc.some(r => /Häfele \(4 шт/.test(r[0])), 'cab rows ' + JSON.stringify(hc.map(r => r[0])));
+    ok(hc.some(r => /Полкодержатель эксцентриковый \(стяжка\)/.test(r[0]) && r[1] === nsc * 4) && !hc.some(r => /Häfele Ø5/.test(r[0])), 'cab rows ' + JSON.stringify(hc.map(r => r[0])));
     const mbc = MB();
     cabBuild(cab, mbc, Rc);
     ok(mbc.meshes().some(m => /Шток стяжки/.test(m.tag || '')), 'cab: rods drawn');
     const mbd = MB();
     cabBuild({ ...cab, shelfFix: '' }, mbd, Rc);
-    ok(!mbd.meshes().some(m => /Шток стяжки/.test(m.tag || '')) && cabHardware({ ...cab, shelfFix: '' }, Rc).some(r => /Häfele \(4 шт/.test(r[0])), 'cab default');
+    ok(!mbd.meshes().some(m => /Шток стяжки/.test(m.tag || '')) && cabHardware({ ...cab, shelfFix: '' }, Rc).some(r => /Häfele Ø5/.test(r[0])), 'cab default');
     console.log('ALL OK');
   } catch (e) {
     console.log('ERR', e.stack);

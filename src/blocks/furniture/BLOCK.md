@@ -137,7 +137,7 @@
 | `src/blocks/furniture/kitchen-3d.js` | 104 | 3D view of the kitchen constructor (the shared mini 3D viewer with kitchen picking and selection) |
 | `src/blocks/furniture/kitchen-fronts.js` | 257 | Shaped kitchen fronts and handles: front styles (flat with rounded edges, shaker, slim shaker, ribbed), handles (bar on posts, edge profile, knob), the Gola ch… |
 | `src/blocks/furniture/kitchen-island.js` | 1810 | Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with a seating overhang, two-level (work + raised bar), island-table, T-shaped, L-sha… |
-| `src/blocks/furniture/kitchen.js` | 2726 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
+| `src/blocks/furniture/kitchen.js` | 2731 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
 | `src/blocks/furniture/mini3d.js` | 539 | Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec… |
 | `src/blocks/furniture/open-anim-3d.js` | 187 | The opening animation of furniture in the main 3D view (three.js): the meshes of the moving groups (userData.grp) get a matrix per frame (open-anim.js), the li… |
 | `src/blocks/furniture/open-anim.js` | 247 | Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document) |
@@ -147,7 +147,7 @@
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
 | `src/blocks/furniture/tv.js` | 416 | TV sets with stands and wall brackets |
 
-Итого: 19 модулей, 14852 строк.
+Итого: 19 модулей, 14857 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -2116,5 +2116,8 @@
   ],
   "1150-kitchen-drilling-browser.test.js": [
     "furniture"
+  ],
+  "1151-niche-no-shelves.test.js": [
+    "furniture"
   ]
 }

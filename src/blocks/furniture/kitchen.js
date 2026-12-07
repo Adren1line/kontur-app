@@ -342,6 +342,11 @@ export function kitXF(r) {
 const kitHoodT = (e, m) => (m && m.hood) || e.cfg.hood || 'built';
 /** Hob type of a module with a hob. */
 const kitHobT = (e, m) => (m && m.hobT) || e.cfg.hobT || 'ind';
+/**
+ * Modules whose carcass is a niche for built-in appliances (fridge, freezer, ovens, steamer, coffee machine, wine cabinet, the microwave of a wall cabinet): no shelves —
+ * neither in the 3D, nor in the cutting list, the drilling and the bill.
+ */
+const KIT_NICHE = { t_fridge: 1, t_freezer: 1, t_oven: 1, t_oven2: 1, t_steam: 1, t_coffee: 1, t_wine: 1, w_mw: 1 };
 /** Appliance fronts: f.tech — not a front of the carcass (no hinges, not in the cutting list). */
 const TECH_F = { oven: 1, mw: 1, steam: 1, coffee: 1, warm: 1 };
 export function kitFrontsOf(e, it) {
@@ -465,7 +470,7 @@ function kitUnitCfg(e, it) {
       sec: 1,
       doors: false,
       fills: ['shelves'],
-      nf: [/b_door|b_corner|t_store/.test(k) ? 1 : tall ? 3 : 0],
+      nf: [KIT_NICHE[k] ? 0 : /b_door|b_corner|t_store/.test(k) ? 1 : tall ? 3 : 0],
       back: k === 'b_sink' ? 'none' : 'hdf',
       plinth: 0,
       legs: false,
@@ -484,7 +489,7 @@ function kitUnitCfg(e, it) {
     sec: 1,
     doors: false,
     fills: ['shelves'],
-    nf: [k === 'w_hood' ? 0 : 1],
+    nf: [k === 'w_hood' || KIT_NICHE[k] ? 0 : 1],
     back: 'hdf',
     plinth: 0,
     legs: false,

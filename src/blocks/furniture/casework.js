@@ -1100,7 +1100,7 @@ export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
   const pins = D.N.pin - D.N.pinShoe;
   if (sfFix(c) && sfRows(c.shelfFix, pins ? 1 : 0, pins).length)
     for (const [n, q] of sfRows(c.shelfFix, 1, pins)) add_(n, q);
-  else add_('Полкодержатель Häfele (4 шт. на полку)', pins);
+  else add_('Полкодержатель Häfele Ø5', pins);
   add_('Полкодержатель наклонный для обувной полки (пара)', D.N.pinShoe / 2);
   // the connectors, the screws of the plates and the runners, the screws of the handles: the holes of the drilling
   for (const [n, q, u] of drRows([], D.N, D.join)) add_(n, q, u);

@@ -325,7 +325,7 @@ Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with
 | `defineTools: island` | 1798 | — | Кухонный остров |
 | `defineTools: barcounter` | 1804 | — | Барная стойка |
 
-### src/blocks/furniture/kitchen.js (2726 строк)
+### src/blocks/furniture/kitchen.js (2731 строк)
 
 Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog
 
@@ -342,55 +342,55 @@ Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the
 | `kitXF` | 335 | в |  |
 | `kitHoodT` | 342 | — | Hood type of a hood module (its own or the kitchen's) |
 | `kitHobT` | 344 | — | Hob type of a module with a hob |
-| `kitFrontsOf` | 347 | э | (io 1) |
-| `kitSinkOwn` | 446 | — | The library record of the steel single-bowl sink (Omoikiri) when the sink sk is such a sink, otherwise null |
-| `kitXFlip` | 450 | — | Winding flip of a run frame: true when its frame (x along the run, y from the wall) is mirrored |
-| `kitUnitCfg` | 452 | — | Config of the pseudo cabinet of a kitchen module (cabParts): the same carcass for the cutting list, the drawings, the 3D and the drilling |
-| `kitUnit` | 506 | в | The unit of a kitchen module: the carcass (sides, bottom, roof or rails, back, shelves — cabParts), the fronts and the drawer boxes, with t… |
-| `kitDrill` | 625 | — | The drilling of the kitchen (the same holes as the drawings): every module with a carcass of its own is drilled as the unit of kitUnit, the… |
-| `kitCarcassPut` | 649 | — | The carcass of a module into the sub-builder `F` (x along the module): the panels of the unit with the bores of its drilling near the camer… |
-| `kitSink` | 665 | — | Sink of a module: type, mounting, material (the kitchen's material by default) |
-| `kitSinkGeom` | 682 | — | Geometry of a sink in the module frame (x along the run from the module's left edge, y from the wall): bowls (rectangles or a circle), the… |
-| `kitTopHoles` | 735 | в | Cut-outs of the worktop in the run frame (x from the run start): sinks, and the opening of a vent hob |
-| `kitMove` | 744 | — | Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge edge (95°)… |
-| `kitHingeSpec` | 790 | — | CLIP hinges of a kitchen door from the Blum models (fh6), the same places as the corpus (hwHingeZs by hingesFor): the cup into `F` (rides w… |
-| `kitCupPockets` | 798 | — | Round pockets of the hinge cups in the back of a kitchen door (MB.pockets; fh6): set before kitFrontPanel, `null` after |
-| `kitHingesPut` | 803 | — | Blum hinges and mounting plates of a kitchen door (models; the arm on the carcass, the cup moves with the door group gid) |
-| `kitBuild` | 822 | в | The meshes of the kitchen into `mb` |
-| `kitApronCorner` | 1089 | — | The corner joint of the apron at the start ('a') or the end ('b') of a worktop piece: the mitre factor cot(φ/2) of the corner angle φ, or n… |
-| `kitTopSegs` | 1105 | — | Pieces of the worktop of a run (they stop at tall units and freestanding appliances) with their cut-outs |
-| `kitEndPanels` | 1129 | — | Decorative end panels (боковины) at the free ends of a run: the low row and the wall row |
-| `kitEndParts` | 1155 | в | End panels as parts of the drawings (one unit) |
-| `kitFreeUnit` | 1201 | — | Freestanding appliances: fridges (single, side-by-side, French door), a cooker, a washing machine |
-| `kitSinkMesh` | 1315 | — | The sink: bowls, a drainer wing, the rim at the mounting height, the mixer |
-| `kitModelsReady` | 1433 | в | Which of the manufacturer models of a kitchen (sink, mixer, hob with the hood) are loaded: part of the 3D cache key |
-| `kitHobMesh` | 1442 | — | Hobs: induction, flex, gas with grates, domino, induction with a built-in hood |
-| `kitHoodOpen` | 1510 | — | Open hoods: dome (chimney), inclined, built into the ceiling |
-| `r_n` | 1549 | — |  |
-| `kitHoodNorm` | 1559 | — | Height of the hood over the worktop by the norm: gas 750, electric 650 mm |
-| `kitHoodZ` | 1561 | — | Bottom of the hood (its cabinet) above the floor |
-| `kitHobGas` | 1571 | — |  |
-| `kitHoodCab` | 1573 | — | Bottom of the cabinet of a hood module (raised over the hob so that the hood is high enough) |
-| `kitHoodBottom` | 1578 | — | Height of the hood's underside above the floor (for the check over the hob); null — none / in the ceiling |
-| `kitDraw` | 1585 | в |  |
-| `kitHardware` | 1697 | в |  |
-| `kitWorktopLen` | 1759 | — |  |
-| `kitFinTop` | 1766 | — | The underside of the finished ceiling over the runs of a kitchen (the lowest one), mm; Infinity for a kitchen without runs |
-| `kitChecks` | 1769 | э | (shell 1) |
-| `kitchenPanelForm` | 1920 | — |  |
-| `XT.kitchen` | 1960 | — |  |
-| `kitNormal` | 2140 | в |  |
-| `mkKitchen` | 2149 | — |  |
-| `kitModU` | 2182 | — | The frame of a module for its parts: width, carcass depth, bottom and top heights |
-| `kitModToParts` | 2198 | — | A standard module as separate parts (carcass, fronts, appliance envelopes) — to edit them one by one |
-| `KD` | 2266 | э | (shell 1) |
-| `openKitchen` | 2268 | э | Kitchen constructor dialog: 3D view or 2D elevation of the selected wall, module catalogue and settings (shell 1) |
-| `kdE` | 2326 | в |  |
-| `kitHooks` | 2332 | в | Hooks filled by other modules (the island registers its constructor proxy) |
-| `renderKitchen` | 2333 | э | (shell 1) |
-| `drawKitchenElevation` | 2560 | — | 2D elevation of the current wall with clickable modules |
-| `kdDraw` | 2702 | — | Redraws the view area of the kitchen dialog in the current mode (3D, or the 2D elevation as fallback) |
-| `defineTools: kitchen` | 2720 | — | Кухня (конструктор модулей) |
+| `kitFrontsOf` | 352 | э | (io 1) |
+| `kitSinkOwn` | 451 | — | The library record of the steel single-bowl sink (Omoikiri) when the sink sk is such a sink, otherwise null |
+| `kitXFlip` | 455 | — | Winding flip of a run frame: true when its frame (x along the run, y from the wall) is mirrored |
+| `kitUnitCfg` | 457 | — | Config of the pseudo cabinet of a kitchen module (cabParts): the same carcass for the cutting list, the drawings, the 3D and the drilling |
+| `kitUnit` | 511 | в | The unit of a kitchen module: the carcass (sides, bottom, roof or rails, back, shelves — cabParts), the fronts and the drawer boxes, with t… |
+| `kitDrill` | 630 | — | The drilling of the kitchen (the same holes as the drawings): every module with a carcass of its own is drilled as the unit of kitUnit, the… |
+| `kitCarcassPut` | 654 | — | The carcass of a module into the sub-builder `F` (x along the module): the panels of the unit with the bores of its drilling near the camer… |
+| `kitSink` | 670 | — | Sink of a module: type, mounting, material (the kitchen's material by default) |
+| `kitSinkGeom` | 687 | — | Geometry of a sink in the module frame (x along the run from the module's left edge, y from the wall): bowls (rectangles or a circle), the… |
+| `kitTopHoles` | 740 | в | Cut-outs of the worktop in the run frame (x from the run start): sinks, and the opening of a vent hob |
+| `kitMove` | 749 | — | Records the motion of one front of a module for the opening animation (blocks/furniture/open-anim): a door turns about its hinge edge (95°)… |
+| `kitHingeSpec` | 795 | — | CLIP hinges of a kitchen door from the Blum models (fh6), the same places as the corpus (hwHingeZs by hingesFor): the cup into `F` (rides w… |
+| `kitCupPockets` | 803 | — | Round pockets of the hinge cups in the back of a kitchen door (MB.pockets; fh6): set before kitFrontPanel, `null` after |
+| `kitHingesPut` | 808 | — | Blum hinges and mounting plates of a kitchen door (models; the arm on the carcass, the cup moves with the door group gid) |
+| `kitBuild` | 827 | в | The meshes of the kitchen into `mb` |
+| `kitApronCorner` | 1094 | — | The corner joint of the apron at the start ('a') or the end ('b') of a worktop piece: the mitre factor cot(φ/2) of the corner angle φ, or n… |
+| `kitTopSegs` | 1110 | — | Pieces of the worktop of a run (they stop at tall units and freestanding appliances) with their cut-outs |
+| `kitEndPanels` | 1134 | — | Decorative end panels (боковины) at the free ends of a run: the low row and the wall row |
+| `kitEndParts` | 1160 | в | End panels as parts of the drawings (one unit) |
+| `kitFreeUnit` | 1206 | — | Freestanding appliances: fridges (single, side-by-side, French door), a cooker, a washing machine |
+| `kitSinkMesh` | 1320 | — | The sink: bowls, a drainer wing, the rim at the mounting height, the mixer |
+| `kitModelsReady` | 1438 | в | Which of the manufacturer models of a kitchen (sink, mixer, hob with the hood) are loaded: part of the 3D cache key |
+| `kitHobMesh` | 1447 | — | Hobs: induction, flex, gas with grates, domino, induction with a built-in hood |
+| `kitHoodOpen` | 1515 | — | Open hoods: dome (chimney), inclined, built into the ceiling |
+| `r_n` | 1554 | — |  |
+| `kitHoodNorm` | 1564 | — | Height of the hood over the worktop by the norm: gas 750, electric 650 mm |
+| `kitHoodZ` | 1566 | — | Bottom of the hood (its cabinet) above the floor |
+| `kitHobGas` | 1576 | — |  |
+| `kitHoodCab` | 1578 | — | Bottom of the cabinet of a hood module (raised over the hob so that the hood is high enough) |
+| `kitHoodBottom` | 1583 | — | Height of the hood's underside above the floor (for the check over the hob); null — none / in the ceiling |
+| `kitDraw` | 1590 | в |  |
+| `kitHardware` | 1702 | в |  |
+| `kitWorktopLen` | 1764 | — |  |
+| `kitFinTop` | 1771 | — | The underside of the finished ceiling over the runs of a kitchen (the lowest one), mm; Infinity for a kitchen without runs |
+| `kitChecks` | 1774 | э | (shell 1) |
+| `kitchenPanelForm` | 1925 | — |  |
+| `XT.kitchen` | 1965 | — |  |
+| `kitNormal` | 2145 | в |  |
+| `mkKitchen` | 2154 | — |  |
+| `kitModU` | 2187 | — | The frame of a module for its parts: width, carcass depth, bottom and top heights |
+| `kitModToParts` | 2203 | — | A standard module as separate parts (carcass, fronts, appliance envelopes) — to edit them one by one |
+| `KD` | 2271 | э | (shell 1) |
+| `openKitchen` | 2273 | э | Kitchen constructor dialog: 3D view or 2D elevation of the selected wall, module catalogue and settings (shell 1) |
+| `kdE` | 2331 | в |  |
+| `kitHooks` | 2337 | в | Hooks filled by other modules (the island registers its constructor proxy) |
+| `renderKitchen` | 2338 | э | (shell 1) |
+| `drawKitchenElevation` | 2565 | — | 2D elevation of the current wall with clickable modules |
+| `kdDraw` | 2707 | — | Redraws the view area of the kitchen dialog in the current mode (3D, or the 2D elevation as fallback) |
+| `defineTools: kitchen` | 2725 | — | Кухня (конструктор модулей) |
 
 ### src/blocks/furniture/mini3d.js (539 строк)
 

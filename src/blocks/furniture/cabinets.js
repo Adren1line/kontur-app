@@ -415,7 +415,7 @@ export function cabHardware(c, R) {
   // the supports under the loose shelves: the pin holes of the drilling
   const pins = D.N.pin;
   if (sfFix(c) && sfRows(c.shelfFix, 1, pins).length) for (const [n, q] of sfRows(c.shelfFix, 1, pins)) add_(n, q);
-  else add_('Полкодержатель Häfele (4 шт на полку)', pins);
+  else add_('Полкодержатель Häfele Ø5', pins);
   for (const r of rods) add_(`Штанга Häfele овальная 30×15, L=${Math.round(r.x1 - r.x0)} + 2 держателя`, 1);
   if (c.legs || c.kitchen) add_('Опора регулируемая Häfele 100–150 мм', c.kitchen ? (c.w >= 600 ? 4 : 4) : 4);
   if (c.handle === 'bar' || c.handle === 'knob')

@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.184 — «Полкодержатель Häfele Ø5»; без полок в нишах под технику на кухне
+
+`KIT_NICHE` в `kitchen.js` (`nf` = 0 у пеналов и навесного с техникой).
+
 ## v59.183 — спецификация мебели считает крепёж по присадке; корпус кухни из деталей с присадкой
 
 Хук `nav-furniture-bill-by-drilling`: присадка (`drilling.js`) → 3D (`dr3Drill`) → спецификация (`cwHardware`, `cabHardware`, `kitHardware`); `kitUnit`, `kitCarcassPut`.
