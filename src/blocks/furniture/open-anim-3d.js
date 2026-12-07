@@ -74,6 +74,8 @@ function pose(id, now, force) {
  * @param {boolean} initOpen the document shows the fronts open
  */
 export function oa3Attach(e, group, moves, initOpen) {
+  // only a three.js group animates; plain objects (the generator called outside the 3D view, tests) are returned as they are
+  if (!group || typeof group.traverse !== 'function') return group;
   let E = ENTS.get(e.id);
   if (!E) {
     E = { st: oaState(), mv: new Map(), group: null, last: new Map(), raf: 0, dyn: new Map() };

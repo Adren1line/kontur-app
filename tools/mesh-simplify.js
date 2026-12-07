@@ -1,7 +1,7 @@
 // Mesh simplifier for heavy manufacturer models (docs/MODELS.md, «Тяжёлые модели»): reads an OBJ (groups kept), drops groups that are invisible from outside (screws, drum,
 // hoses, inner parts), welds the vertices of every group, removes the tiny faces and decimates the rest by quadric edge collapse (Garland–Heckbert) to the face budget,
 // with the borders of the groups and the open edges held by penalty planes, so that the silhouette, the door, the panel and the feet stay. No packages.
-// Usage: node tools/mesh-simplify.js <in.obj> <out.obj> [--scale 10] [--faces 40000] [--drop 17-20,25] [--keep 0-16] [--mat name=1,2,3;name2=4-6] [--eps 0.001] [--minarea 0] [--keepmat]
+// Usage: node tools/mesh-simplify.js <in.obj> <out.obj> [--scale 10] [--faces 40000] [--drop 17-20,25] [--keep 0-16] [--mat name=1,2,3;name2=4-6] [--eps 0.001] [--minarea 0] [--keepmat] [--fix-winding]
 //   --scale  multiplier of the coordinates (the file is in cm, the library wants mm: 10);  --drop / --keep  group numbers (the trailing number of the group name) or names;
 //   --mat    usemtl names by groups (the default material is "m"; the rest of the groups stay in it);  --faces  target number of triangles of the result.
 'use strict';
@@ -375,6 +375,97 @@ function decimate(M, target, bw = 40) {
   }
   return { P: Float64Array.from(OP), F: Int32Array.from(OF), G: Int32Array.from(OG) };
 }
+/**
+ * Makes the winding of the triangles consistent and outward (`--fix-winding`). Decimation and welding leave the faces of a shell in a random order, and the program
+ * takes the normal of a face from its winding (flat shading), so a flipped face is lit as a back face — it shows as a black spot.
+ * Steps: the vertices are welded by `eps` for the connectivity only; the faces are joined over the edges shared by exactly two faces and every such patch is flipped
+ * as a whole to agree with its seed (BFS); every patch is then turned outward by the sign of the flux of its face normals through the patch about its centre
+ * (volume sign of a closed shell; for a nearly closed one it holds too). Returns { flipped, patches } and changes `M.F` in place.
+ * @param {{P: Float64Array, F: Int32Array}} M mesh (P xyz, F triangles)
+ * @param {number} [eps] welding step for the connectivity, in the units of the mesh
+ * @returns {{flipped: number, patches: number}}
+ */
+function fixWinding(M, eps = 0.001) {
+  const nf = M.F.length / 3,
+    P = M.P;
+  const ids = new Map(),
+    W = new Int32Array(P.length / 3);
+  for (let i = 0; i < W.length; i++) {
+    const k = [0, 1, 2].map(j => Math.round(P[i * 3 + j] / eps)).join(',');
+    if (!ids.has(k)) ids.set(k, ids.size);
+    W[i] = ids.get(k);
+  }
+  const T = f => [W[M.F[f * 3]], W[M.F[f * 3 + 1]], W[M.F[f * 3 + 2]]];
+  const edges = new Map();
+  for (let f = 0; f < nf; f++) {
+    const t = T(f);
+    for (let i = 0; i < 3; i++) {
+      const a = t[i],
+        b = t[(i + 1) % 3];
+      if (a === b) continue;
+      const k = a < b ? a + '_' + b : b + '_' + a;
+      if (!edges.has(k)) edges.set(k, []);
+      edges.get(k).push([f, a < b ? 1 : -1]); // direction of the edge in the face relative to a < b
+    }
+  }
+  const nb = Array.from({ length: nf }, () => []);
+  for (const l of edges.values())
+    if (l.length === 2) {
+      const [[f, d1], [g, d2]] = l;
+      nb[f].push([g, d1 === d2]); // the same direction in both faces → the winding disagrees → g must flip against f
+      nb[g].push([f, d1 === d2]);
+    }
+  const flip = new Int8Array(nf).fill(-1),
+    patch = new Int32Array(nf).fill(-1);
+  let np = 0;
+  for (let s = 0; s < nf; s++) {
+    if (patch[s] >= 0) continue;
+    patch[s] = np;
+    flip[s] = 0;
+    const q = [s];
+    for (let h = 0; h < q.length; h++) {
+      const f = q[h];
+      for (const [g, dis] of nb[f])
+        if (patch[g] < 0) {
+          patch[g] = np;
+          flip[g] = flip[f] ^ (dis ? 1 : 0);
+          q.push(g);
+        }
+    }
+    np++;
+  }
+  // the outward side of every patch: the flux about the patch centre
+  const cx = new Float64Array(np * 3),
+    cn = new Float64Array(np);
+  for (let f = 0; f < nf; f++)
+    for (let j = 0; j < 3; j++) {
+      cn[patch[f]]++;
+      for (let k = 0; k < 3; k++) cx[patch[f] * 3 + k] += P[M.F[f * 3 + j] * 3 + k];
+    }
+  const flux = new Float64Array(np);
+  for (let f = 0; f < nf; f++) {
+    const p = patch[f],
+      a = M.F[f * 3],
+      b = M.F[f * 3 + 1],
+      c = M.F[f * 3 + 2];
+    const u = [0, 1, 2].map(k => P[b * 3 + k] - P[a * 3 + k]),
+      v = [0, 1, 2].map(k => P[c * 3 + k] - P[a * 3 + k]);
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    let d = 0;
+    for (let k = 0; k < 3; k++) d += n[k] * ((P[a * 3 + k] + P[b * 3 + k] + P[c * 3 + k]) / 3 - cx[p * 3 + k] / cn[p]);
+    flux[p] += flip[f] ? -d : d;
+  }
+  let flipped = 0;
+  for (let f = 0; f < nf; f++) {
+    if (flip[f] !== (flux[patch[f]] < 0 ? 1 : 0)) {
+      const t = M.F[f * 3 + 1];
+      M.F[f * 3 + 1] = M.F[f * 3 + 2];
+      M.F[f * 3 + 2] = t;
+      flipped++;
+    }
+  }
+  return { flipped, patches: np };
+}
 /** Writes the OBJ text: groups in the order of `groups`, usemtl by `matOf(group)`, coordinates multiplied by `scale`. */
 function writeObj(M, groups, matOf, scale, mtlName) {
   const out = ['# simplified by tools/mesh-simplify.js'];
@@ -405,6 +496,7 @@ function simplifyObj(text, opts = {}) {
   const eps = (opts.eps || 0.001) * scale;
   const W = weld(src, groups, eps, (opts.minArea || 0) / 1);
   const D = opts.faces && W.F.length / 3 > opts.faces ? decimate(W, opts.faces, opts.bw) : W;
+  const wind = opts.fixWinding ? fixWinding(D, eps) : null;
   const mats = [];
   for (const part of String(opts.mat || '')
     .split(';')
@@ -421,7 +513,8 @@ function simplifyObj(text, opts = {}) {
       facesIn,
       facesWelded: W.F.length / 3,
       facesOut: D.F.length / 3,
-      vertices: D.P.length / 3
+      vertices: D.P.length / 3,
+      winding: wind
     },
     groups: groups.map(g => ({ name: g.name, no: g.no, mat: matOf(g) }))
   };
@@ -439,7 +532,7 @@ if (require.main === module) {
   );
   if (files.length < 2) {
     console.error(
-      'usage: node tools/mesh-simplify.js <in.obj> <out.obj> [--scale 10] [--faces N] [--drop …] [--keep …] [--mat n=1,2;m=3] [--eps 0.001] [--minarea 0]'
+      'usage: node tools/mesh-simplify.js <in.obj> <out.obj> [--scale 10] [--faces N] [--drop …] [--keep …] [--mat n=1,2;m=3] [--eps 0.001] [--minarea 0] [--keepmat] [--fix-winding]'
     );
     process.exit(1);
   }
@@ -450,6 +543,7 @@ if (require.main === module) {
     keep: opt('--keep'),
     mat: opt('--mat'),
     keepMat: a.includes('--keepmat'),
+    fixWinding: a.includes('--fix-winding'),
     eps: +opt('--eps') || 0.001,
     minArea: +opt('--minarea') || 0
   });
@@ -457,4 +551,4 @@ if (require.main === module) {
   fs.writeFileSync(out, out.endsWith('.gz') ? zlib.gzipSync(r.obj, { level: 9 }) : r.obj);
   console.log('mesh-simplify:', JSON.stringify(r.stat));
 }
-module.exports = { readObj, parseSel, weld, decimate, simplifyObj };
+module.exports = { readObj, parseSel, weld, decimate, fixWinding, simplifyObj };

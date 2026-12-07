@@ -25,7 +25,8 @@ setTimeout(()=>{try{meshGroup=(m)=>m;const OX=700000;S.ceil=2700;
  e.cfg.fillL=5;e.cfg.gL=3;let ck=cwChecks(e);console.log('narrow filler:',ck.filter(c=>/добор/.test(c[1])).map(c=>c[1]).join(' | '));
  if(!ck.some(c=>c[0]==='bad'&&/не откроется/.test(c[1])))throw new Error('wall opening check');e.cfg.fillL=50;e.cfg.gL=5;
  // carcass lifted after assembly: diagonal > ceiling
- const g0=e.cfg.gTop;e.cfg.H=0;e.cfg.gTop=5;ck=cwChecks(e);if(!ck.some(c=>/диагональ/.test(c[1])))throw new Error('diagonal check');e.cfg.gTop=g0;e.cfg.H=2400;
+ // (fk4: the templates stand on legs, the sides do not go to the floor — the diagonal of the plinth box is checked with the box)
+const g0=e.cfg.gTop,b0=e.cfg.base;e.cfg.base='plinth';e.cfg.H=0;e.cfg.gTop=5;ck=cwChecks(e);if(!ck.some(c=>/диагональ/.test(c[1])))throw new Error('diagonal check');e.cfg.gTop=g0;e.cfg.base=b0;e.cfg.H=2400;
  // fronts to the floor with 10 mm gap
  e.cfg.frontFloor=true;G=cwGeom(e);if(Math.abs(G.fronts.filter(f=>f.kind==='door')[0].z0-10)>0.01)throw new Error('floor gap');e.cfg.frontFloor=false;
  // antresol with lift-up fronts, external drawers in a section

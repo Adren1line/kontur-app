@@ -132,13 +132,16 @@
         const kit = K.addEnt({ type: 'kitchen', runs: [{ a: K.P(0, 0), b: K.P(2400, 0) }], cfg: K.kit.kitDefaults(), mods: [], layer: 'Кухня' });
         K.kit.kitAutofill && K.kit.kitAutofill(kit);
         const mono = K.addEnt({ type: 'kitchen', runs: [{ a: K.P(4000, 0), b: K.P(4600, 0) }], cfg: K.kit.kitDefaults(), mods: [], layer: 'Кухня' });
-        mono.cfg.legs = 90;
+        mono.cfg.legs = 89;
         mono.mods = [{ id: 1, kind: 'b_door', w: 600, run: 0 }];
         const mono2 = K.addEnt({ type: 'kitchen', runs: [{ a: K.P(5400, 0), b: K.P(6000, 0) }], cfg: K.kit.kitDefaults(), mods: [], layer: 'Кухня' });
-        mono2.cfg.legs = 106;
+        mono2.cfg.legs = 131.4;
         mono2.mods = [{ id: 1, kind: 'b_door', w: 600, run: 0 }];
+        const mono3 = K.addEnt({ type: 'kitchen', runs: [{ a: K.P(8000, 0), b: K.P(8600, 0) }], cfg: K.kit.kitDefaults(), mods: [], layer: 'Кухня' });
+        mono3.cfg.legs = 160;
+        mono3.mods = [{ id: 1, kind: 'b_door', w: 600, run: 0 }];
         const cab = K.addEnt({ type: 'cab', p: K.P(7000, 300), rot: 0, cfg: { ...K.perf.cbDefaults('bedside') }, layer: 'Мебель' });
-        window.__ids = { kit: kit.id, mono: mono.id, mono2: mono2.id, cab: cab.id };
+        window.__ids = { kit: kit.id, mono: mono.id, mono2: mono2.id, mono3: mono3.id, cab: cab.id };
         K.changed();
         K.setView('3d');
       });
@@ -161,8 +164,8 @@
       await shot('kit-below');
       const KB = await legBox(ids.kit);
       console.log('legs of the kitchen', JSON.stringify(KB));
-      // 4. the leg close up: the smallest (90) and the largest (106) height
-      for (const [nm, id] of [['min', ids.mono], ['max', ids.mono2]]) {
+      // 4. the leg close up: the smallest (89), the largest (131.4, the thread end) and above the travel (160: the leg stands at the largest, the gap is open)
+      for (const [nm, id] of [['min', ids.mono], ['max', ids.mono2], ['over', ids.mono3]]) {
         await show([id], FR);
         const B = await legBox(id);
         console.log(nm, JSON.stringify(B));
@@ -176,6 +179,7 @@
         if (!BEFORE) {
           ok(B.n > 0, 'the leg model is in the scene: ' + nm);
           ok(Math.abs(B.min[2]) < 1, 'the sole is on the floor: ' + B.min[2]);
+          ok(Math.abs(B.max[2] - (nm === 'min' ? 89.4 : 131.4)) < 1.5, 'the plate of the leg ' + nm + ': ' + B.max[2]);
         }
       }
       // 5. the cabinet on legs

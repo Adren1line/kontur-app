@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.177 — шаблоны шкафов на ножках, подпятники в цоколе, ножка по высоте цоколя, исправленная модель ножки
+
+`hwLegPick` (выбор ножки по `meta.leg.use`), `hwFeetPut` (условные подпятники, `HW_FOOT`), `cwApply` (основание `legs` у шаблонов), замечания хода ножки в `cwChecks` / `kitChecks`; `oa3Attach` — только для групп three.js.
+
 ## v59.176 — анимация открывания фасадов и ящиков, рентген мебели; ножки в генераторе шкафов
 
 `furniture/open-anim.js`, `open-anim-3d.js` (группы `mb.grp`, фурнитура `mb.hw` в `core/mesh.js`), `hwReady` учитывает ножки, подписи основания в `casework-ui.js`.

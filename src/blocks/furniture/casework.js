@@ -37,10 +37,12 @@ import {
   hwDrawerModel,
   hwDrawerOpen,
   hwDrawerOpenRows,
+  hwFeetPut,
   hwHingeBlocks,
   hwHingePick,
   hwHingePlace,
   hwHingeZs,
+  hwLegNote,
   hwLegsPut,
   hwPutDamper,
   hwPutDrawer,
@@ -1263,6 +1265,11 @@ export function cwChecks(e, G = cwGeom(e)) {
     .flatMap(u => u.parts)
     .find(p => (p.mat === 'ldsp' || p.mat === 'front' || p.mat === 'hdf') && Math.max(p.L, p.W) > 2750);
   if (long) W('bad', `Деталь «${long.name}» ${Math.max(long.L, long.W)} мм длиннее листа (2750 мм) — разделите.`);
+  // the plinth on adjustable legs: the height is inside the travel of the leg of the library (the low leg is to come)
+  if (c.base === 'legs' && G.zb > 3) {
+    const nt = hwLegNote(G.zb);
+    if (nt) W('info', nt);
+  }
   // door swings into a wall of the room (narrow corridors)
   for (const f of G.fronts.filter(f => f.kind === 'door')) {
     const R = f.R,
@@ -1306,13 +1313,13 @@ export function cwApply(e, product) {
       ft: 'mill',
       handle: 'long',
       hSize: 640,
-      base: 'plinth'
+      base: 'legs'
     },
-    coupe: { open: 'slide', build: 'single', D: 640, ft: 'ldsp', base: 'plinth' },
-    niche: { open: 'slide', build: 'built', D: 620, ft: 'ldsp', base: 'plinth', gL: 3, gR: 3 },
-    hall: { open: 'hinge', build: 'modules', D: 450, ft: 'shaker', handle: 'knob', base: 'plinth' },
-    walkin: { open: 'none', build: 'modules', D: 560, base: 'plinth' },
-    library: { open: 'none', build: 'modules', D: 360, base: 'plinth' },
+    coupe: { open: 'slide', build: 'single', D: 640, ft: 'ldsp', base: 'legs' },
+    niche: { open: 'slide', build: 'built', D: 620, ft: 'ldsp', base: 'legs', gL: 3, gR: 3 },
+    hall: { open: 'hinge', build: 'modules', D: 450, ft: 'shaker', handle: 'knob', base: 'legs' },
+    walkin: { open: 'none', build: 'modules', D: 560, base: 'legs' },
+    library: { open: 'none', build: 'modules', D: 360, base: 'legs' },
     rack: { open: 'none', build: 'single', D: 350, base: 'legs', plH: 60, back: 'none', H: 2000 },
     tumba: { open: 'hinge', build: 'single', D: 500, base: 'legs', plH: 100, H: 800, ft: 'mdf', handle: 'push' },
     wallcab: { open: 'hinge', build: 'single', D: 320, base: 'hang', hangZ: 1450, H: 2170, ft: 'mdf', handle: 'push' },
@@ -1726,6 +1733,14 @@ export function cwMeshes(e, o = {}) {
         yb: (+c.plR || 0) + G.t + 30,
         mid: S_.w > 900
       });
+  // the plinth box: the conventional levelling feet inside (4 per section, as the bill row), between the rear rail and the plinth
+  if (c.base === 'plinth' && G.zb > 3)
+    for (const S_ of G.secs)
+      hwFeetPut(
+        mbOf(S_.R),
+        [S_.b0 + G.t, G.yB + 40 + G.t, S_.b0 + S_.w - G.t, G.yB + G.Dc - (+c.plR || 0) - G.t],
+        G.zb
+      );
   // interior items
   for (const it of G.items) {
     const R = it.S_.R,

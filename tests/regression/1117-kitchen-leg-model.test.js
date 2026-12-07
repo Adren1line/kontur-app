@@ -80,7 +80,7 @@
     for (const h of [150, 70, 100]) {
       k.cfg.legs = h;
       const r = legs(kb());
-      near(r.zmax, Math.max(h, L.min), 0.3, 'plate at ' + h + ' (not lower than the travel)');
+      near(r.zmax, Math.min(Math.max(h, L.min), L.max), 0.3, 'plate at ' + h + ' (inside the travel min…max: the stud is not stretched above max)');
       near(r.zmin, 0, 0.01, 'sole at ' + h);
       ok(r.n === expect, 'same number of legs at ' + h);
     }

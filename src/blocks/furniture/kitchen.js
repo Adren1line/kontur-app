@@ -22,7 +22,7 @@ import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openFurnDraw } from './furniture-drawings.js';
-import { hwLegsPut } from './hw-models.js';
+import { hwLegNote, hwLegsPut } from './hw-models.js';
 import { K3, drawKitchen3D, k3Btns, k3Draw } from './kitchen-3d.js';
 import { KFS, KHC, kitApplianceShape, kitFrontPanel, kitGola, kitHandleShape, kitSub } from './kitchen-fronts.js';
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
@@ -1460,6 +1460,8 @@ export function kitChecks(e) {
         : `Стена ${o.r.i + 1}: ${o.row === 'low' ? 'нижний ряд' : 'верхний ряд'} длиннее стены на ${Math.round(o.d)} мм.`
     ]);
   const low = L.items.filter(it => it.row === 'low');
+  const legNote = hwLegNote(+c.legs);
+  if (legNote && low.length) out.push(['info', legNote]);
   const by = k =>
     low.filter(
       it => it.m.kind === k || (k === 'hob' && (it.m.kind === 'b_hob' || (it.m.kind === 'b_oven' && it.m.hob)))

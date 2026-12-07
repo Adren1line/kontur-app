@@ -374,10 +374,52 @@ export function hwRodPut(mb, xa, xb, y, z) {
 }
 
 /**
+ * The leg record for a gap height, by data: every record of the type `leg` has `meta.leg.use = [from, to]` (mm of the gap it is used at); the record whose range
+ * holds `h` is taken, otherwise the one whose range is the nearest (the leg then stands at the end of its travel), on a tie the default record.
+ * @param {number} h height of the gap (plinth), mm
+ * @returns {object|null} record of the library or null when the library has no leg
+ */
+function hwLegPick(h) {
+  const def = libModelDef('furniture', 'leg'),
+    all = libModelsOf('furniture', 'leg').filter(r => r.meta && r.meta.leg);
+  let best = null,
+    bd = Infinity;
+  for (const r of all) {
+    const [a, b] = r.meta.leg.use || [r.meta.leg.min, r.meta.leg.max];
+    const d = h < a ? a - h : h > b ? h - b : 0;
+    if (d < bd - 1e-9 || (Math.abs(d - bd) < 1e-9 && r === def)) ((best = r), (bd = d));
+  }
+  return best || def || null;
+}
+/**
+ * Where a gap height stands against the travel of the legs of the library (for the checks of the furniture).
+ * @param {number} h height of the gap (plinth, legs of a kitchen), mm
+ * @returns {{low: boolean, high: boolean, from: number, to: number}|null} null when there is no leg record
+ */
+function hwLegRange(h) {
+  const r = hwLegPick(h),
+    u = r && r.meta.leg.use;
+  if (!u) return null;
+  return { low: h < u[0] - 1e-9, high: h > u[1] + 1e-9, from: u[0], to: u[1] };
+}
+/**
+ * The remark of the check for the height of the plinth on legs, or '' when it is in the travel.
+ * @param {number} h height of the gap, mm
+ * @returns {string}
+ */
+export function hwLegNote(h) {
+  const q = hwLegRange(h);
+  if (!q || h < 3) return '';
+  const f = v => String(Math.round(v * 10) / 10).replace('.', ',');
+  if (q.low) return `Цоколь ${f(h)} мм ниже хода ножки (${f(q.from)}–${f(q.to)} мм): нужна низкая ножка.`;
+  if (q.high) return `Цоколь ${f(h)} мм выше хода ножки (${f(q.to)} мм): между ножкой и дном остаётся зазор.`;
+  return '';
+}
+/**
  * The adjustable kitchen leg from the model (models/src/furniture/leg, the record «leg»): the sole stands on the clean floor z0, the plate
  * is under the bottom of the carcass z1, the threaded stud is stretched to the height z1 − z0 (the sole stays, the sleeve with the plate rides up
  * or down). The tab of the plate (+x in the model) looks along the angle `ang` (rad) in the frame of `map`. Above the travel `meta.leg.max`
- * the model is still drawn (the stud is stretched as it is); below `min` the sleeve rests on the sole (the leg is `min` tall, its top is hidden in the carcass). `map(x, y, z)` puts a point of the leg frame (the axis at x, y; z up) into the mesh.
+ * the leg stands at `max` (the stud is NOT stretched, the gap to the bottom stays open); below `min` the sleeve rests on the sole (the leg is `min` tall, its top is hidden in the carcass). `map(x, y, z)` puts a point of the leg frame (the axis at x, y; z up) into the mesh.
  * Returns false while the model is not loaded (nothing is drawn instead: there is no stand-in leg).
  * @param {object} mb mesh builder
  * @param {number} x axis of the leg, x
@@ -390,12 +432,12 @@ export function hwRodPut(mb, xa, xb, y, z) {
  * @returns {boolean} true when the leg is put
  */
 function hwLegPut(mb, x, y, z0, z1, ang = 0, map = (a, b, c) => [a, b, c], flip = false) {
-  const rec = libModelDef('furniture', 'leg'),
+  const rec = hwLegPick(z1 - z0),
     L = rec && rec.meta && rec.meta.leg,
     m = rec && L ? libModel(rec.id) : null;
   if (!m || z1 - z0 < 3) return false;
   const [r0, r1] = L.rod,
-    dl = Math.max(z1 - z0, L.min) - L.seat, // below the travel the sleeve rests on the sole: the leg is then taller than the gap (the top is hidden in the carcass)
+    dl = Math.min(Math.max(z1 - z0, L.min), L.max) - L.seat, // below `min` the sleeve rests on the sole (the leg is taller than the gap, its top is hidden in the carcass); above `max` the stud is not stretched: the leg stands at `max`, the gap up to the bottom stays open
     k = Math.max(0.5, r1 - r0 + dl) / (r1 - r0),
     ca = Math.cos(ang),
     sa = Math.sin(ang);
@@ -431,6 +473,57 @@ export function hwLegsPut(mb, b, z0, z1, o = {}) {
   let n = 0;
   for (const [x, y] of pts) if (hwLegPut(mb, x, y, z0, z1, Math.atan2(cy - y, cx - x), o.map, o.flip)) n++;
   return n;
+}
+/**
+ * Conventional graphics of the levelling foot («Регулятор (подпятник)») inside a plinth box. There is no manufacturer's model: the sizes are an
+ * ASSUMPTION (not from a catalogue) — a screw M10 with a round plastic foot under the bottom. To replace by a model, change `hwFootPut` only.
+ */
+const HW_FOOT = {
+  tag: 'Подпятник (условная графика)',
+  screwR: 5,
+  footR: 18,
+  footH: 6,
+  nutR: 8,
+  nutH: 5,
+  col: '#2b2f33',
+  metal: '#aab0b6'
+};
+/**
+ * One levelling foot (conventional graphics): the round foot on the floor, the screw up to the underside of the bottom, the nut under the bottom.
+ * @param {object} mb mesh builder
+ * @param {number} x x of the axis
+ * @param {number} y y of the axis
+ * @param {number} z0 floor
+ * @param {number} z1 underside of the carcass bottom
+ * @param {Function} [map] (x, y, z) → [x, y, z] (not used for the cylinders: the axis is vertical, only the centre is mapped)
+ */
+function hwFootPut(mb, x, y, z0, z1, map = (a, b, c) => [a, b, c]) {
+  const F = HW_FOOT,
+    h = z1 - z0;
+  if (h < 3) return;
+  const at = z => map(x, y, z);
+  mb.tag(F.tag);
+  const fh = Math.min(F.footH, h / 2),
+    nh = Math.min(F.nutH, h / 3);
+  const a = at(z0),
+    b = at(z0 + fh),
+    c = at(z1 - nh),
+    d = at(z1);
+  mb.cyl(a[0], a[1], a[2], b[2], F.footR, F.col, 20);
+  mb.cyl(b[0], b[1], b[2], c[2], F.screwR, F.metal, 12);
+  mb.cyl(c[0], c[1], c[2], d[2], F.nutR, F.metal, 6);
+}
+/**
+ * The levelling feet of a plinth box: 4 per section (as the bill row «Регулятор (подпятник) для цоколя»), in the corners behind the plinth.
+ * @param {object} mb mesh builder
+ * @param {number[]} b [x0, y0, x1, y1] the bottom outline of the section
+ * @param {number} z1 underside of the bottom
+ * @param {number} [ins] inset from the outline, mm (assumption)
+ * @returns {number} number of feet put
+ */
+export function hwFeetPut(mb, b, z1, ins = 40) {
+  for (const x of [b[0] + ins, b[2] - ins]) for (const y of [b[1] + ins, b[3] - ins]) hwFootPut(mb, x, y, 0, z1);
+  return 4;
 }
 /* ---------- fm3: BLUMOTION and TIP-ON of the doors, TIP-ON BLUMOTION and SERVO-DRIVE of the drawers ---------- */
 /** Door damper (cfg.dmp): '' — none of its own (as before), the others are BLUMOTION for doors by the catalogue (pages 176–189). */

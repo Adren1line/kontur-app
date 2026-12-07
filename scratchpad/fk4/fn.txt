@@ -1,0 +1,42 @@
+/**
+ * The leg record for a gap height, by data: every record of the type `leg` has `meta.leg.use = [from, to]` (mm of the gap it is used at); the record whose range
+ * holds `h` is taken, otherwise the one whose range is the nearest (the leg then stands at the end of its travel), on a tie the default record.
+ * @param {number} h height of the gap (plinth), mm
+ * @returns {object|null} record of the library or null when the library has no leg
+ */
+export function hwLegPick(h) {
+  const def = libModelDef('furniture', 'leg'),
+    all = libModelsOf('furniture', 'leg').filter(r => r.meta && r.meta.leg);
+  let best = null,
+    bd = Infinity;
+  for (const r of all) {
+    const [a, b] = r.meta.leg.use || [r.meta.leg.min, r.meta.leg.max];
+    const d = h < a ? a - h : h > b ? h - b : 0;
+    if (d < bd - 1e-9 || (Math.abs(d - bd) < 1e-9 && r === def)) (best = r), (bd = d);
+  }
+  return best || def || null;
+}
+/**
+ * Where a gap height stands against the travel of the legs of the library (for the checks of the furniture).
+ * @param {number} h height of the gap (plinth, legs of a kitchen), mm
+ * @returns {{low: boolean, high: boolean, from: number, to: number}|null} null when there is no leg record
+ */
+export function hwLegRange(h) {
+  const r = hwLegPick(h),
+    u = r && r.meta.leg.use;
+  if (!u) return null;
+  return { low: h < u[0] - 1e-9, high: h > u[1] + 1e-9, from: u[0], to: u[1] };
+}
+/**
+ * The remark of the check for the height of the plinth on legs, or '' when it is in the travel.
+ * @param {number} h height of the gap, mm
+ * @returns {string}
+ */
+export function hwLegNote(h) {
+  const q = hwLegRange(h);
+  if (!q || h < 3) return '';
+  const f = v => String(Math.round(v * 10) / 10).replace('.', ',');
+  if (q.low) return `Цоколь ${f(h)} мм ниже хода ножки (${f(q.from)}–${f(q.to)} мм): нужна низкая ножка.`;
+  if (q.high) return `Цоколь ${f(h)} мм выше хода ножки (${f(q.to)} мм): между ножкой и дном остаётся зазор.`;
+  return '';
+}

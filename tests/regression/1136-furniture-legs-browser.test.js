@@ -131,6 +131,8 @@
         w.cfg.base = 'legs';
         w.cfg.plH = 100;
         const pl = K.cwCreate([{ a: K.P(2800, 300), b: K.P(3800, 300) }], 'wardrobe', e => ((e.id = K.S.nextId++), K.S.ents.push(e), e));
+        pl.cfg.base = 'plinth';
+        pl.cfg.plH = 80;
         const cab = K.addEnt({ type: 'cab', p: K.P(4300, 300), rot: 0, cfg: { ...K.perf.cbDefaults('bedside') }, layer: 'Мебель' });
         window.__ids = { w: w.id, pl: pl.id, cab: cab.id };
         K.changed();
@@ -153,6 +155,25 @@
       const LB = await legBox(ids.w);
       console.log('legs of the wardrobe', JSON.stringify(LB));
       const PB = await legBox(ids.pl);
+      // the plinth box: the conventional levelling feet inside (the plinth and the fronts taken off), from the front and from below
+      const footBox = id =>
+        pg.evaluate(id => {
+          const o = window.__kontur.V3.objs.get(id);
+          o.obj.updateMatrixWorld(true);
+          const bx = new THREE.Box3();
+          let n = 0;
+          o.obj.traverse(m => {
+            if (m.userData && m.userData.part === 'Подпятник (условная графика)' && m.geometry) (bx.expandByObject(m), n++);
+          });
+          return { n, min: bx.min.toArray(), max: bx.max.toArray() };
+        }, id);
+      await show([ids.pl], FR);
+      await cam(3300, 600, 100, 1800, 0.5, 0.12);
+      await shot('plinth-feet');
+      await cam(3300, 600, 0, 1800, 0.5, -0.6);
+      await shot('plinth-feet-below');
+      const FB = await footBox(ids.pl);
+      console.log('feet of the plinth box', JSON.stringify(FB));
       await show([ids.cab], '');
       await cam(4300, 450, 100, 1400, 0.5, 0.05);
       await shot('cab');
@@ -161,6 +182,8 @@
         ok(LB.n > 0, 'wardrobe legs are the model: ' + LB.n);
         ok(Math.abs(LB.min[2]) < 1 && Math.abs(LB.max[2] - 100) < 1.5, 'legs from the floor to the bottom: ' + LB.min[2] + '..' + LB.max[2]);
         ok(CB.n > 0, 'cab legs');
+        ok(PB.n === 0, 'the plinth box has no leg models');
+        ok(FB.n > 0 && Math.abs(FB.min[2]) < 1 && Math.abs(FB.max[2] - 80) < 1, 'the feet of the plinth box: ' + JSON.stringify(FB));
       }
       // the constructor window: the 3D with the legs without rebuilding by hand (the model has arrived while the window is open)
       await pg.evaluate(() => {

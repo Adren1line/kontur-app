@@ -1326,7 +1326,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 286160,
+    o: 332180,
     n: 5208
   },
   {
@@ -1353,7 +1353,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 291368,
+    o: 337388,
     n: 5196
   },
   {
@@ -1380,7 +1380,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 296564,
+    o: 342584,
     n: 5068
   },
   {
@@ -1407,7 +1407,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 301632,
+    o: 347652,
     n: 5856
   },
   {
@@ -1440,7 +1440,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 93336,
+    o: 138752,
     n: 16268
   },
   {
@@ -1473,7 +1473,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 109604,
+    o: 155020,
     n: 15556
   },
   {
@@ -1505,7 +1505,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 125160,
+    o: 170576,
     n: 8564
   },
   {
@@ -1532,7 +1532,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 133724,
+    o: 179140,
     n: 42716
   },
   {
@@ -1559,7 +1559,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 176440,
+    o: 221856,
     n: 42848
   },
   {
@@ -1586,7 +1586,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 219288,
+    o: 264704,
     n: 42576
   },
   {
@@ -1613,7 +1613,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 261864,
+    o: 307280,
     n: 42616
   },
   {
@@ -1645,7 +1645,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 304480,
+    o: 349896,
     n: 8784
   },
   {
@@ -1672,7 +1672,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 313264,
+    o: 358680,
     n: 40136
   },
   {
@@ -1699,7 +1699,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 353400,
+    o: 398816,
     n: 40064
   },
   {
@@ -1726,7 +1726,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 393464,
+    o: 438880,
     n: 40156
   },
   {
@@ -1753,7 +1753,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 433620,
+    o: 479036,
     n: 39888
   },
   {
@@ -1781,8 +1781,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 473508,
+    pk: 'furniture-plate',
+    o: 0,
     n: 7776
   },
   {
@@ -1810,8 +1810,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 481284,
+    pk: 'furniture-plate',
+    o: 7776,
     n: 7776
   },
   {
@@ -1843,8 +1843,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 489060,
+    pk: 'furniture-plate',
+    o: 15552,
     n: 10080
   },
   {
@@ -1876,8 +1876,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 499140,
+    pk: 'furniture-plate',
+    o: 25632,
     n: 10080
   },
   {
@@ -1906,8 +1906,8 @@ export const LIBMODELS = [
         'back plane X = backX lies on the inner face of the side panel (the panel at X >= backX), the interface to the hinge arm is at X = tipX (−X)'
     },
     ports: [],
-    pk: 'furniture-leg',
-    o: 509220,
+    pk: 'furniture-plate',
+    o: 35712,
     n: 10308
   },
   {
@@ -1937,7 +1937,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 0,
+    o: 46020,
     n: 9704
   },
   {
@@ -1968,7 +1968,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 9704,
+    o: 55724,
     n: 10568
   },
   {
@@ -1999,7 +1999,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 20272,
+    o: 66292,
     n: 10588
   },
   {
@@ -2032,7 +2032,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 30860,
+    o: 76880,
     n: 10592
   },
   {
@@ -2065,7 +2065,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 41452,
+    o: 87472,
     n: 10720
   },
   {
@@ -2094,7 +2094,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 52172,
+    o: 98192,
     n: 25012
   },
   {
@@ -2121,7 +2121,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 77184,
+    o: 123204,
     n: 27600
   },
   {
@@ -2153,7 +2153,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 104784,
+    o: 150804,
     n: 10332
   },
   {
@@ -2185,7 +2185,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 115116,
+    o: 161136,
     n: 9604
   },
   {
@@ -2215,7 +2215,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 124720,
+    o: 170740,
     n: 9608
   },
   {
@@ -2247,7 +2247,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 134328,
+    o: 180348,
     n: 8152
   },
   {
@@ -2279,7 +2279,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 142480,
+    o: 188500,
     n: 8152
   },
   {
@@ -2309,7 +2309,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 150632,
+    o: 196652,
     n: 8184
   },
   {
@@ -2341,7 +2341,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 158816,
+    o: 204836,
     n: 7564
   },
   {
@@ -2371,7 +2371,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 166380,
+    o: 212400,
     n: 7528
   },
   {
@@ -2401,7 +2401,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 173908,
+    o: 219928,
     n: 7568
   },
   {
@@ -2431,7 +2431,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 181476,
+    o: 227496,
     n: 7572
   },
   {
@@ -2458,7 +2458,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 189048,
+    o: 235068,
     n: 5696
   },
   {
@@ -2485,7 +2485,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 194744,
+    o: 240764,
     n: 6516
   },
   {
@@ -2512,7 +2512,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 201260,
+    o: 247280,
     n: 7956
   },
   {
@@ -2539,7 +2539,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 209216,
+    o: 255236,
     n: 8440
   },
   {
@@ -2568,7 +2568,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 217656,
+    o: 263676,
     n: 7984
   },
   {
@@ -2595,7 +2595,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 225640,
+    o: 271660,
     n: 7948
   },
   {
@@ -2624,7 +2624,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 233588,
+    o: 279608,
     n: 27284
   },
   {
@@ -2653,7 +2653,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 260872,
+    o: 306892,
     n: 25288
   },
   {
@@ -6472,7 +6472,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 308688,
+    o: 354708,
     n: 59512
   },
   {
@@ -6927,7 +6927,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 69208,
+    o: 114624,
     n: 9000
   },
   {
@@ -7026,7 +7026,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 78208,
+    o: 123624,
     n: 7764
   },
   {
@@ -7058,7 +7058,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-leg',
-    o: 85972,
+    o: 131388,
     n: 7364
   },
   {
@@ -8340,7 +8340,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'furniture-plate',
-    o: 307488,
+    o: 353508,
     n: 1200
   },
   {
@@ -8761,7 +8761,7 @@ export const LIBMODELS = [
     def: true,
     file: 'kleg-100.kmb',
     bbox: [-29.7, -29.7, 0, 44.3, 29.7, 97.9],
-    tris: 6998,
+    tris: 13227,
     parts: ['rod', 'sole', 'clip'],
     meta: {
       kind: 'leg',
@@ -8770,16 +8770,18 @@ export const LIBMODELS = [
         rod: [17.5, 59.5],
         seat: 97.9,
         min: 89.4,
-        max: 106.4,
+        max: 131.4,
+        use: [89, 131.4],
+        thread: [17.5, 59.5],
         plate: [74, 59.4],
         tab: '+x'
       },
-      note: 'Номинал 100 мм — по названию файла; в модели от низа пяты до верха площадки 97,9 мм. Ход: вниз до упора втулки в пяту (8,5 мм, по модели); вверх — тот же 8,5 мм по длине видимой резьбы (по модели, не по каталогу). Артикул и производитель не названы.'
+      note: 'Номинал 100 мм — по названию файла; в модели от низа пяты до верха площадки 97,9 мм. Ход по геометрии: шток — цилиндр Ø24, от 21 до 63 мм файла (42 мм, резьба в модели не нарисована — считается резьбой весь шток); втулка (29,5–79,5 мм файла, Ø30, отверстие Ø26,6) в модели приподнята над пятой на 8,5 мм. Вниз: втулка садится на пяту (низ 21 мм) — min = 97,9 − 8,5 = 89,4. Вверх: втулка выкручивается, пока её низ не дойдёт до верха штока (63 мм) — подъём 42 мм от нижнего положения, max = 89,4 + 42 = 131,4 (= seat + 33,5, где 33,5 — резьба штока внутри втулки в модели). Это геометрический предел до последнего витка; допустимое зацепление и каталожный ход не известны — допущение. use [89, 131,4] — высоты зазора, при которых ставится эта модель (порог 89 мм — слово владельца 2026-12-07; ниже — низкая ножка, модели пока нет). Выше max шток не растягивается: ножка стоит на max. Артикул и производитель не названы.'
     },
     ports: [],
     pk: 'furniture-leg',
     o: 0,
-    n: 69208
+    n: 114624
   },
   {
     id: 'knauf-hanger-u',
@@ -40269,12 +40271,12 @@ export const LIBPACKS = {
     h: '409a356ca3a1ce9d'
   },
   'furniture-leg': {
-    n: 519528,
-    h: '71c454dc12eef58d'
+    n: 518924,
+    h: 'e206d18af46cd3aa'
   },
   'furniture-plate': {
-    n: 368200,
-    h: '5aa18180ce4ee3d7'
+    n: 414220,
+    h: 'c900a76b3b812508'
   },
   'furniture-runner': {
     n: 467100,
