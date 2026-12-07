@@ -21,6 +21,7 @@ import { capFillRule } from '../view3d/index.js';
 import { ALB_FONT, albMix, albPad, albumData, albumGeo, albumNo } from './album-model.js';
 import { mfIsoDrawing } from './mf-iso.js';
 import { nodeState } from './node.js';
+import { picLayout, picOf } from './pic-store.js';
 import { elecSchemeSvg } from './schemes.js';
 import {
   SH_CAM,
@@ -343,6 +344,8 @@ export function vpTitle(it) {
   return '';
 }
 function drawTitle(it) {
+  // the caption of a picture: under the frame
+  if (it.t === 'pic' && it.caption) T(it.x + it.w / 2, it.y - 4, it.caption, 3, 'center', { mw: it.w });
   if (!proj().tpl.vpTitles || it.showTitle === false) return;
   const t = vpTitle(it);
   if (!t) return;
@@ -992,6 +995,35 @@ function drawImgItem(it) {
   ctx.restore();
 }
 
+/** The item «Изображение»: the picture of the store in its frame (fit / fill / crop, turn); the DXF gets only the frame and the title (the picture is a raster). */
+function drawPicItem(it) {
+  const r = screenRect(it);
+  const o = picOf(it);
+  if (ctx.__cadRecorder) {
+    R(it.x, it.y, it.x + it.w, it.y + it.h, 0.25);
+    return;
+  }
+  if (!o) {
+    T(it.x + it.w / 2, it.y + it.h / 2, 'Изображение не найдено', 3, 'center', { col: '#a33' });
+    return;
+  }
+  if (!o.im) {
+    T(it.x + it.w / 2, it.y + it.h / 2, 'Загрузка…', 3, 'center', { col: '#777' });
+    return;
+  }
+  const L_ = picLayout(it, o.d.w, o.d.h),
+    kp = L_.s * view.k;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(r.x, r.y, r.w, r.h);
+  ctx.clip();
+  ctx.imageSmoothingQuality = 'high';
+  ctx.translate(r.x + r.w / 2 - (L_.u - 0.5) * L_.rw * kp, r.y + r.h / 2 - (L_.v - 0.5) * L_.rh * kp);
+  if (L_.rot) ctx.rotate((L_.rot * Math.PI) / 2);
+  ctx.drawImage(o.im, (-o.d.w * kp) / 2, (-o.d.h * kp) / 2, o.d.w * kp, o.d.h * kp);
+  ctx.restore();
+}
+
 /* ---------- specification table ---------- */
 function specRows(it) {
   let data = [];
@@ -1211,6 +1243,7 @@ function drawSheet0(sh, o) {
         }
       } else if (it.t === 'vp' && it.src.k === 'cam') drawCamVp(it, o.direct);
       else if (it.t === 'img') drawImgItem(it);
+      else if (it.t === 'pic') drawPicItem(it);
       else if (it.t === 'spec') drawSpec(it);
     } catch (err) {
       console.error('sheet item', it, err);

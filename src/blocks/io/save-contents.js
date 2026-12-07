@@ -6,7 +6,7 @@
  * fields, whether the file is encrypted — with the option «Без служебных данных» (no agent runs, note photos, geolocation
  * and attached files in the file).
  */
-import { S } from '../../core/document.js';
+import { S, uiHooks } from '../../core/document.js';
 import { snapshot } from '../../core/history.js';
 import { esc, openWindow } from '../uikit/index.js';
 
@@ -34,7 +34,12 @@ function saveContents() {
 }
 /** The project JSON for a file; lean — without the service data: agent runs, AR note photos, geolocation, attached files. */
 export function saveSnapshot(lean) {
-  const js = snapshot();
+  let js = snapshot();
+  // pictures of the sheets that no item uses stay out of the file (the live project keeps them for the undo)
+  if (js.includes('"pics"')) {
+    const o0 = JSON.parse(js);
+    if (uiHooks.docPrune && uiHooks.docPrune(o0.x)) js = JSON.stringify(o0);
+  }
   if (!lean) return js;
   const o = JSON.parse(js);
   const x = o.x || {};

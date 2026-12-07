@@ -62,7 +62,7 @@
 | Ключ | Значение | Регистрация | Блок | Вызывают |
 |---|---|---|---|---|
 | `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:119 | building | model 1, shell 1 |
-| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1584 | views | model 1 |
+| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1622 | views | model 1 |
 | `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:681) | src/blocks/views/ar/ar.js:697 | views | views 1 |
 | `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1684 | views | views 1 |
 | `uiHooks.arNoteForm` | (встроена) | src/blocks/views/ar/ar-notes.js:132 | views | views 1 |
@@ -75,6 +75,7 @@
 | `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1680 | views | views 1 |
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:125) | src/ui/layout.js:135 | shell | shell 1 |
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
+| `uiHooks.docPrune` | picPruneDoc (src/blocks/views/pic-store.js:98) | src/blocks/views/pic-store.js:106 | views | io 1 |
 | `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:425 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:99) | src/ui/layout.js:117 | shell | view2d 1 |
 | `uiHooks.flowEpoch` | (встроена) | src/blocks/routing/flow-path.js:181 | routing | view3d 1 |
@@ -105,21 +106,21 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:801 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:825 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
-| `uiHooks.sheetClip` | sheetClip (src/blocks/views/sheet-ui.js:878) | src/blocks/views/sheet-ui.js:896 | views | shell 1 |
-| `uiHooks.sheetClipHas` | sheetClipHas (src/blocks/views/sheet-ui.js:707) | src/blocks/views/sheet-ui.js:714 | views | shell 1 |
-| `uiHooks.sheetCtx` | (встроена) | src/blocks/views/sheet-ui.js:432 | views | shell 1 |
+| `uiHooks.sheetClip` | sheetClip (src/blocks/views/sheet-ui.js:905) | src/blocks/views/sheet-ui.js:923 | views | shell 1 |
+| `uiHooks.sheetClipHas` | sheetClipHas (src/blocks/views/sheet-ui.js:734) | src/blocks/views/sheet-ui.js:741 | views | shell 1 |
+| `uiHooks.sheetCtx` | (встроена) | src/blocks/views/sheet-ui.js:449 | views | shell 1 |
 | `uiHooks.sheetCube` | (встроена) | src/blocks/views/sbox-view.js:361 | views | views 1 |
-| `uiHooks.sheetDbl` | (встроена) | src/blocks/views/sheet-ui.js:637 | views | shell 1 |
-| `uiHooks.sheetDel` | (встроена) | src/blocks/views/sheet-ui.js:677 | views | shell 1 |
-| `uiHooks.sheetDown` | (встроена) | src/blocks/views/sheet-ui.js:490 | views | shell 1 |
-| `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:657 | views | shell 1 |
-| `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:557 | views | shell 1 |
-| `uiHooks.sheetSel` | (встроена) | src/blocks/views/sheet-ui.js:709 | views | shell 1 |
-| `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:627 | views | shell 1 |
+| `uiHooks.sheetDbl` | (встроена) | src/blocks/views/sheet-ui.js:664 | views | shell 1 |
+| `uiHooks.sheetDel` | (встроена) | src/blocks/views/sheet-ui.js:704 | views | shell 1 |
+| `uiHooks.sheetDown` | (встроена) | src/blocks/views/sheet-ui.js:507 | views | shell 1 |
+| `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:684 | views | shell 1 |
+| `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:581 | views | shell 1 |
+| `uiHooks.sheetSel` | (встроена) | src/blocks/views/sheet-ui.js:736 | views | shell 1 |
+| `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:654 | views | shell 1 |
 | `uiHooks.specAlbum` | openSpecAlbum (src/blocks/views/album-ui.js:405) | src/blocks/views/album-ui.js:429 | views | spec 1 |
 | `uiHooks.stageBind` | stageBind (src/blocks/drafting/stages.js:241) | src/blocks/drafting/stages.js:328 | drafting | shell 1 |
 | `uiHooks.stageBtn` | stageBtn (src/blocks/drafting/stages.js:331) | src/blocks/drafting/stages.js:467 | drafting | shell 1 |
@@ -130,12 +131,12 @@
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
-| `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:1094 | views | drafting 1, views 1 |
+| `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:1132 | views | drafting 1, views 1 |
 | `uiHooks.vpActive` | (встроена) | src/blocks/views/sheet-win.js:282 | views | shell 1 |
 | `uiHooks.vpFit` | winFitHook (src/blocks/views/sheet-win.js:268) | src/blocks/views/sheet-win.js:281 | views | view2d 1 |
 | `uiHooks.vpView` | winSync (src/blocks/views/sheet-win.js:172) | src/blocks/views/sheet-win.js:280 | views | view2d 1 |
-| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2543 | views | shell 1 |
-| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2619 | views | shell 1 |
+| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2591 | views | shell 1 |
+| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2667 | views | shell 1 |
 | `uiHooks.zoneOps` | ZONE_OP (src/blocks/building/walls/zone-tools.js:21) | src/blocks/building/walls/zone-tools.js:106 | building | building 1, furniture 1 |
 | `uiHooks.zoneOutlineAt` | zoneOutlineAt (src/blocks/building/walls/zone-tools.js:76) | src/blocks/building/walls/zone-tools.js:105 | building | building 1, furniture 1 |
 
@@ -172,7 +173,7 @@
 | Событие | Излучают | Слушают |
 |---|---|---|
 | `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:851; src/blocks/plumbing/manifold-ed.js:1655 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
-| `model:ents-changed` | src/core/history.js:391 | — |
+| `model:ents-changed` | src/core/history.js:403 | — |
 
 ## specSection
 

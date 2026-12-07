@@ -329,7 +329,7 @@ The library as a whole: one file with every element of the catalogue (with model
 | `initLibrary` | 140 | э | Wires the library menu of the catalogue window (shell 1) |
 | `libMenu` | 150 | — | Opens (or closes) the menu of the library under the button `b` |
 
-### src/blocks/io/save-contents.js (89 строк)
+### src/blocks/io/save-contents.js (94 строк)
 
 What goes into a project file beyond what is seen on the plan (SEC-13): before «Сохранить проект…» and «Экспорт проекта в JSON…» a window lists it — AR notes w…
 
@@ -337,7 +337,7 @@ What goes into a project file beyond what is seen on the plan (SEC-13): before �
 |---|---|---|---|
 | `saveContents` | 14 | — | What of the current project goes into a file: counts for the list of the save window |
 | `saveSnapshot` | 36 | в | The project JSON for a file; lean — without the service data: agent runs, AR note photos, geolocation, attached files |
-| `saveAsk` | 56 | в | Asks before a project is written to a file: lists what goes in (saveContents) and offers «Без служебных данных» |
+| `saveAsk` | 61 | в | Asks before a project is written to a file: lists what goes in (saveContents) and offers «Без служебных данных» |
 
 ### src/blocks/io/svg-cad.js (433 строк)
 

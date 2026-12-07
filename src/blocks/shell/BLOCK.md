@@ -98,7 +98,7 @@
 | heating | 3b | 1 / 2 | ок |
 | hvac | 3b | 3 / 29 | ок |
 | plumbing | 3b | 8 / 57 | ок |
-| views | 3b | 8 / 55 | ок |
+| views | 3b | 8 / 67 | ок |
 | agent | 4 | 3 / 15 | мимо depends |
 | samples | 5 | 2 / 3 | мимо depends, выше слоем |
 
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 971 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 995 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 281 | Command line: log, prompt, input parsing, history |
@@ -167,7 +167,7 @@
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
 | `src/ui/workspaces.js` | 518 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 43 модулей, 16065 строк.
+Итого: 43 модулей, 16089 строк.
 <!-- auto:end -->
 
 ## Инварианты

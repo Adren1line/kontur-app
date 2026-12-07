@@ -24,10 +24,12 @@
     "src/blocks/views/ar/ar.js",
     "src/blocks/views/mf-iso.js",
     "src/blocks/views/node.js",
+    "src/blocks/views/pic-store.js",
     "src/blocks/views/pie3d.js",
     "src/blocks/views/sbox-view.js",
     "src/blocks/views/schemes.js",
     "src/blocks/views/sheet-model.js",
+    "src/blocks/views/sheet-pic.js",
     "src/blocks/views/sheet-render.js",
     "src/blocks/views/sheet-ui.js",
     "src/blocks/views/sheet-win-ui.js",
@@ -52,7 +54,8 @@
       "x.ascale",
       "x.arNotes",
       "x.ar",
-      "x.planView"
+      "x.planView",
+      "x.pics"
     ]
   },
   "emits": [],

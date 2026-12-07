@@ -177,6 +177,47 @@ function sanEnts(list, depth, ctx) {
   }
   return out;
 }
+/**
+ * The picture store of the sheets (S.x.pics, blocks/views/pic-store) and the items `pic`: only plain references, data:image/(png|jpeg|webp) pictures
+ * (an SVG or any other data URL is dropped), sane sizes; an item whose reference is not plain is dropped.
+ */
+function sanPics(x, ctx) {
+  const REF = /^[A-Za-z0-9_-]{4,48}$/;
+  if (x.pics !== undefined) {
+    const out = {};
+    if (x.pics && typeof x.pics === 'object' && !Array.isArray(x.pics))
+      for (const [k, p] of Object.entries(x.pics)) {
+        const img = p && typeof p === 'object' ? safeImg(p.image) : null;
+        if (REF.test(k) && img) {
+          const w = Math.round(+p.w),
+            h = Math.round(+p.h);
+          out[k] = {
+            image: img,
+            w: w > 0 && w <= 20000 ? w : 1,
+            h: h > 0 && h <= 20000 ? h : 1,
+            n: typeof p.n === 'string' ? p.n.slice(0, 120) : ''
+          };
+        } else ctx.dropped++;
+      }
+    else ctx.dropped++;
+    if (Object.keys(out).length) x.pics = out;
+    else delete x.pics;
+  }
+  if (x.proj && Array.isArray(x.proj.sheets))
+    for (const sh of x.proj.sheets)
+      if (Array.isArray(sh.items))
+        sh.items = sh.items.filter(it => {
+          if (!it || it.t !== 'pic') return true;
+          if (!it.src || typeof it.src !== 'object' || typeof it.src.ref !== 'string' || !REF.test(it.src.ref)) {
+            ctx.dropped++;
+            return false;
+          }
+          it.fit = it.fit === 'fill' || it.fit === 'crop' ? it.fit : 'fit';
+          for (const k of ['cu', 'cv', 'cz']) if (!Number.isFinite(+it[k])) delete it[k];
+          it.rot = [0, 90, 180, 270].includes(+it.rot) ? +it.rot : 0;
+          return true;
+        });
+}
 /** S.x lists with their own rules (after the generic walk): ids and numbers that the interface puts into markup. */
 function sanX(x, ctx) {
   const keep = (arr, ok) => (Array.isArray(arr) ? arr.filter(it => (ok(it) ? true : (ctx.dropped++, false))) : arr);
@@ -185,6 +226,7 @@ function sanX(x, ctx) {
     x.proj.sheets = keep(x.proj.sheets, intId);
     for (const sh of x.proj.sheets) if (Array.isArray(sh.items)) sh.items = keep(sh.items, intId);
   }
+  sanPics(x, ctx);
   if (x.lv && Array.isArray(x.lv.list)) x.lv.list = keep(x.lv.list, intId);
   if (Array.isArray(x.arNotes)) {
     x.arNotes = keep(x.arNotes, n => n && typeof n === 'object' && (Number.isInteger(n.id) || plainToken(n.id)));

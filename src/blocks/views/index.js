@@ -5,6 +5,7 @@ export { albumSheetsDoc, openAlbumEditor, openSpecAlbum, specAlbumDoc } from './
 export { arStart, arState } from './ar/ar.js';
 export { mfIsoDrawing, mfIsoState } from './mf-iso.js';
 export { nodeState } from './node.js';
+export { picAdd, picGet, picPurge, picStats } from './pic-store.js';
 export { renderPie3D } from './pie3d.js';
 export { elecSchemeSvg } from './schemes.js';
 export {
@@ -19,6 +20,16 @@ export {
   vedSizesOf,
   withLv
 } from './sheet-model.js';
+export {
+  addPicItem,
+  pic3dAdd,
+  pic3dUpdate,
+  picFromFile,
+  picImportFiles,
+  picOnDrop,
+  picOnPaste,
+  picReplace
+} from './sheet-pic.js';
 export { SHT, camGeo, camRasterX, camSnaps, drawSheet } from './sheet-render.js';
 export {
   addCamVp,

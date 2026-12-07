@@ -3921,6 +3921,21 @@
       "from": "fs2 (ведомости), 2026-12-06"
     },
     {
+      "id": "nav-views-sheet-pic",
+      "target": {
+        "kind": "block",
+        "name": "views"
+      },
+      "title": "Изображение на листе: загруженная картинка и рендер 3D, хранилище картинок проекта",
+      "when": "Изображение на листе: загруженная картинка и рендер 3D, хранилище картинок проекта",
+      "where": "views/sheet-pic.js: `addPicItem`, `picFromFile` (файл → хранилище, SVG → PNG, пределы), `picImportFiles`, `picOnPaste` / `picOnDrop` (события браузера), `pic3dAdd` / `pic3dRender` / `pic3dUpdate` (рендер камеры через soft3d), `picPanelHTML` / `picPanelBind`, `picKeepRatio`; views/pic-store.js: `S.x.pics`, `picAdd`, `picHash`, `picLayout` (вписать / заполнить / обрезать, поворот), `picPurge`, `picPruneDoc`, `picReady`; отрисовка — `drawPicItem` в sheet-render.js; санитизация — `sanPics` в core/doc-sanitize.js; сохранение без неиспользуемых — `uiHooks.docPrune` в io/save-contents.js; хранилище вне шагов отмены — `UNDO_SKIP` в core/history.js",
+      "how": "элемент `t:'pic'` с `src:{k:'pic',ref,cam?}`, кадр — `fit` ('fit'|'fill'|'crop'), `cz`, `cu`, `cv`, `rot` (0/90/180/270), `free`, `caption`; данные картинки — `S.x.pics[ref] = {image: data:image/png|jpeg|webp, w, h, n}`, ключ — хэш содержимого, одинаковая картинка хранится один раз; в документе допустимы только растровые data URL (`safeImg`); отрисовка ждёт загрузки изображения (`picImage`), экспорт — `await picReady()`; рендер: камера `src.cam` = {src камеры вида, scale, w, h, layers, style}. Тесты 1166, 1167, 1168",
+      "tests": [],
+      "rules": [],
+      "nav": true,
+      "from": "si1 (изображения на листах), 2026-12-08"
+    },
+    {
       "id": "nav-model-overlays",
       "target": {
         "kind": "block",

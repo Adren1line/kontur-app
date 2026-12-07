@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.191 — изображения и рендеры 3D на листах
+
+Элемент листа `pic` (`views/sheet-pic.js`): кадр (вписать / заполнить / обрезать, масштаб, сдвиг), поворот, подпись; хранилище `S.x.pics` по хэшу (`views/pic-store.js`, вне отмены, чистка при сохранении `uiHooks.docPrune`), `sanPics` (`core/doc-sanitize.js`) — только png / jpeg / webp; загрузка, перетаскивание, вставка из буфера, рендер 3D с камерой (`src.cam`, «Обновить рендер»).
+
 ## v59.190 — ящик стоит на направляющей
 
 `hw-models.js`: `HW_RUN_UP` 3, `HW_BOX_UP` 30 (верх каретки Tandem 563 по `meta.top.drw` 27), `hwBoxFits`, `hwBoxRoom`, `hwRunHoleZ` (26,4); одно число для casework, внутренних ящиков, шкафа-модуля, кухни, деталей ящика и присадки (`drilling.js`).

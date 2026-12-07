@@ -15,7 +15,7 @@ Upgrades older project data (fields added in later versions) when a project is l
 | `settleDefaults` | 43 | в | Writes the defaults that the panel of an element fills in lazily (so the project file does not depend on what was looked at) |
 | `migrate.step(order 95)` | 51 | — | a project is opened: every element gets its panel defaults once |
 
-### src/core/doc-sanitize.js (322 строк)
+### src/core/doc-sanitize.js (364 строк)
 
 Checks a project or a catalogue model read from outside (a file, the browser's autosave, a library, the converter) before it becomes the document: the first of…
 
@@ -24,13 +24,14 @@ Checks a project or a catalogue model read from outside (a file, the browser's a
 | `plainToken` | 55 | — | True for a string with no markup characters (quotes, angle brackets, &, =, ;, backslash, braces, control codes) |
 | `safeCol` | 58 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, views 2) |
 | `docColor` | 60 | — | A colour value of a document: #hex, rgb()/hsl() of numbers or a plain word ('white', 'белый'); otherwise null |
-| `safeImg` | 68 | э | A picture safe as src: a data:image/(png\|jpeg\|webp);base64 URL within the size limit; otherwise null (views 1) |
+| `safeImg` | 68 | э | A picture safe as src: a data:image/(png\|jpeg\|webp);base64 URL within the size limit; otherwise null (views 2) |
 | `sanVal` | 73 | — | Generic walk of a value: returns the cleaned value (undefined — drop the field) |
 | `sanEnts` | 156 | — | An element list: elements without an integer id or with a type that is not a plain token are dropped |
-| `sanX` | 181 | — | S.x lists with their own rules (after the generic walk): ids and numbers that the interface puts into markup |
-| `docSanitize` | 228 | — | Cleans a parsed project (the object restore() reads) in place of trust: returns a new object; stats of what was changed are in the non-enum… |
-| `docParse` | 261 | в | Parses a project JSON string with the size limit and cleans it (docSanitize) |
-| `assetSanitize` | 271 | э | Cleans a catalogue model read from outside (project file, library, converter): numbers, colours, thumbnail, meshes and hull of the right ty… (io 2, shell 1) |
+| `sanPics` | 184 | — | The picture store of the sheets (S.x.pics, blocks/views/pic-store) and the items `pic`: only plain references, data:image/(png\|jpeg\|webp) p… |
+| `sanX` | 222 | — | S.x lists with their own rules (after the generic walk): ids and numbers that the interface puts into markup |
+| `docSanitize` | 270 | — | Cleans a parsed project (the object restore() reads) in place of trust: returns a new object; stats of what was changed are in the non-enum… |
+| `docParse` | 303 | в | Parses a project JSON string with the size limit and cleans it (docSanitize) |
+| `assetSanitize` | 313 | э | Cleans a catalogue model read from outside (project file, library, converter): numbers, colours, thumbnail, meshes and hull of the right ty… (io 2, shell 1) |
 
 ### src/core/doc-schema.js (70 строк)
 
@@ -48,7 +49,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 12 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 40 | э | (samples 1, shell 1) |
-| `S` | 41 | э | (building 35, electrical 27, shell 22, plumbing 21, hvac 16, views 15, drafting 14, furniture 9, finishes 8, io 8, view3d 6, agent 4, network 4, spec 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, uikit 1) |
+| `S` | 41 | э | (building 35, electrical 27, shell 22, plumbing 21, hvac 16, views 16, drafting 14, furniture 9, finishes 8, io 8, view3d 6, agent 4, network 4, spec 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, uikit 1) |
 | `view` | 55 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 15, electrical 7, hvac 7, views 7, finishes 6, drafting 5, furniture 5, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
 | `newAnnoRot` | 57 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 60 | э | (shell 3, view2d 2, view3d 1, views 1) |
@@ -71,7 +72,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `dimMetrics` | 239 | в | Sizes of one dimension in model units (mm): the style (with e.ds) times the annotation scale; .st is the style itself |
 | `dimTxt` | 247 | в | Text of a dimension value by the style: precision, units, decimal separator |
 | `clipState` | 259 | э | The program clipboard is one for the model and the sheets: `kind` is where the last copy / cut was made ('model' \| 'sheet' \| null); the dat… (shell 1, views 1) |
-| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 17, views 10, building 5, furniture 3, view3d 3, drafting 2, view2d 2, agent 1, checks 1, electrical 1, routing 1, spec 1) |
+| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 17, views 11, building 5, furniture 3, view3d 3, drafting 2, view2d 2, agent 1, checks 1, electrical 1, io 1, routing 1, spec 1) |
 | `vpVis` | 262 | — |  |
 | `wsView` | 268 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 287 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |
@@ -130,7 +131,7 @@ Geometry protocol of entities: primitives for picking/snapping/trim, key points,
 | `mapOffGroup` | 278 | э | mapOff for a whole group of pairs [original, copy]: a type with XT.<type>.mapOffGroup judges its pairs together (by the final places of the… (drafting 2, commands 1) |
 | `mapEnt` | 295 | э | (drafting 2, commands 1, shell 1, view2d 1, views 1) |
 
-### src/core/history.js (497 строк)
+### src/core/history.js (509 строк)
 
 Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stacks, changed(), addEnt(), eraseIds()
 
@@ -148,27 +149,28 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `snapshot` | 43 | э | (shell 3, io 1) |
 | `restoreState` | 59 | э | True while restore() runs for the same document (undo, redo, rollback): the plan view is kept, not read from the file (view2d 1) |
 | `restore` | 61 | э | Replaces the document by a snapshot; keepView — it is the same document (an undo step), not a project being opened (io 1, shell 1) |
-| `pooled` | 128 | — |  |
-| `undoEntry` | 135 | — | One undo step of the current document |
-| `snapshotRest` | 141 | — | The document without elements as JSON; beforeNewLayers — without the layers that ensureLayer has just made and no element uses yet (the sta… |
-| `undoJSON` | 162 | — | The document JSON of a step (a step may also be a plain snapshot string) |
-| `undoSame` | 167 | э | True when a step equals the current document (shell 2) |
-| `undoPrune` | 175 | — | Drops pooled strings no step refers to any more (cheap: runs when the pool has grown well past the steps) |
-| `dropBadEnts` | 189 | э | Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine… (io 1) |
-| `pushUndo` | 202 | э | (shell 15, building 11, views 9, hvac 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
-| `undo` | 209 | э | (shell 6, commands 1, drafting 1, plumbing 1) |
-| `redo` | 219 | э | (shell 4, commands 1, plumbing 1) |
-| `readMeta` | 241 | — | The record of the last autosave of any tab ({tab, ts}) or null |
-| `saveMark` | 250 | — | Sets the status of the autosave in the interface (a red mark in the status bar when it does not work) |
-| `saveBoot` | 254 | э | Called after a project has been read from the storage at start: remembers which save this tab has seen, and listens to the other tabs (shell 1) |
-| `tabConflict` | 282 | — | Another tab works with the same project: asks once what to do (the interface registers uiHooks.tabConflict) |
-| `flushSave` | 301 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
-| `save` | 353 | э | (shell 5, finishes 1, view3d 1, views 1) |
-| `savePending` | 358 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
-| `changed` | 371 | э | (shell 15, building 12, views 10, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
-| `tx` | 399 | э | (network 3, drafting 2) |
-| `addEnt` | 469 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, views 2, heating 1, plumbing 1, shell 1) |
-| `eraseIds` | 486 | э | (agent 1, commands 1, hvac 1) |
+| `pooled` | 130 | — |  |
+| `undoEntry` | 137 | — | One undo step of the current document |
+| `xForUndo` | 145 | — | S.x for an undo step: without the keys of UNDO_SKIP |
+| `snapshotRest` | 153 | — | The document without elements as JSON; beforeNewLayers — without the layers that ensureLayer has just made and no element uses yet (the sta… |
+| `undoJSON` | 174 | — | The document JSON of a step (a step may also be a plain snapshot string) |
+| `undoSame` | 179 | э | True when a step equals the current document (shell 2) |
+| `undoPrune` | 187 | — | Drops pooled strings no step refers to any more (cheap: runs when the pool has grown well past the steps) |
+| `dropBadEnts` | 201 | э | Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine… (io 1) |
+| `pushUndo` | 214 | э | (shell 15, building 11, views 10, hvac 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
+| `undo` | 221 | э | (shell 6, commands 1, drafting 1, plumbing 1) |
+| `redo` | 231 | э | (shell 4, commands 1, plumbing 1) |
+| `readMeta` | 253 | — | The record of the last autosave of any tab ({tab, ts}) or null |
+| `saveMark` | 262 | — | Sets the status of the autosave in the interface (a red mark in the status bar when it does not work) |
+| `saveBoot` | 266 | э | Called after a project has been read from the storage at start: remembers which save this tab has seen, and listens to the other tabs (shell 1) |
+| `tabConflict` | 294 | — | Another tab works with the same project: asks once what to do (the interface registers uiHooks.tabConflict) |
+| `flushSave` | 313 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
+| `save` | 365 | э | (shell 5, finishes 1, view3d 1, views 1) |
+| `savePending` | 370 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
+| `changed` | 383 | э | (shell 15, building 12, views 11, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
+| `tx` | 411 | э | (network 3, drafting 2) |
+| `addEnt` | 481 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, views 2, heating 1, plumbing 1, shell 1) |
+| `eraseIds` | 498 | э | (agent 1, commands 1, hvac 1) |
 
 ### src/core/model-api.js (83 строк)
 

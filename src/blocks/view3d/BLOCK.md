@@ -104,7 +104,7 @@
 | `req3` | `src/blocks/view3d/scene.js` | shell (3), views (2), commands (1), furniture (1) |
 | `sceneState` | `src/blocks/view3d/scene.js` | shell (6), commands (1), drafting (1), electrical (1), hvac (1), network (1), view2d (1), views (1) |
 | `smoothNormals` | `src/blocks/view3d/scene.js` | furniture (1), plumbing (1) |
-| `V3` | `src/blocks/view3d/scene.js` | shell (6), building (3), views (3), commands (2), drafting (1), furniture (1) |
+| `V3` | `src/blocks/view3d/scene.js` | shell (6), views (4), building (3), commands (2), drafting (1), furniture (1) |
 | `vertGroups` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `capFillRule` | `src/blocks/view3d/section-caps.js` | views (2) |
 | `renderScene` | `src/blocks/view3d/section-caps.js` | views (1) |

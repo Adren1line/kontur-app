@@ -44,6 +44,7 @@ import {
 } from '../view2d/index.js';
 import { albumNames } from './album-model.js';
 import { albumAskNew, openAlbumEditor, openAlbumExport } from './album-ui.js';
+import { picPanBy, picReady } from './pic-store.js';
 import {
   SH_CAM,
   SH_FMT,
@@ -78,6 +79,16 @@ import {
   vpSnapshot,
   withLv
 } from './sheet-model.js';
+import {
+  picHandleSize,
+  picKeepAspect,
+  picKeepRatio,
+  picPanelBind,
+  picPanelHTML,
+  picSheetAction,
+  picSheetHTML,
+  picUi
+} from './sheet-pic.js';
 import {
   SHT,
   camContentSize,
@@ -359,7 +370,13 @@ renderHooks.sheet = {
         ctx.beginPath();
         ctx.arc(s.x, s.y, 3, 0, Math.PI * 2);
         ctx.fill();
-      } else ctx.fillRect(s.x - 4, s.y - 4, 8, 8);
+      } else
+        ctx.fillRect(
+          s.x - picHandleSize().draw / 2,
+          s.y - picHandleSize().draw / 2,
+          picHandleSize().draw,
+          picHandleSize().draw
+        );
     }
     ctx.restore();
     if (uiHooks.sheetCube && !it.vlock) uiHooks.sheetCube.draw(ctx, it, w2s, vpDirOf);
@@ -511,7 +528,7 @@ uiHooks.sheetDown = (sx, sy, ev) => {
   if (sel && !sel.lock)
     for (const [hx, hy, k] of handles(sel)) {
       const s = w2s({ x: hx, y: hy });
-      if (Math.hypot(s.x - sx, s.y - sy) < 7) {
+      if (Math.hypot(s.x - sx, s.y - sy) < picHandleSize().hit) {
         SHT.drag = {
           mode: vpPoly(sel) ? 'vtx' : 'size',
           k,
@@ -536,7 +553,12 @@ uiHooks.sheetDown = (sx, sy, ev) => {
   SHT.sel = it.id;
   if (!it.lock)
     SHT.drag = {
-      mode: ev && ev.altKey && !it.vlock && it.t === 'vp' && it.src.k === 'plan' ? 'pan' : 'move',
+      mode:
+        ev && ev.altKey && !it.vlock && it.t === 'vp' && it.src.k === 'plan'
+          ? 'pan'
+          : ev && ev.altKey && it.t === 'pic' && (it.fit === 'fill' || it.fit === 'crop')
+            ? 'picpan'
+            : 'move',
       it,
       p0: p,
       o: {
@@ -546,6 +568,8 @@ uiHooks.sheetDown = (sx, sy, ev) => {
         h: it.h,
         cx: it.src && it.src.cx,
         cy: it.src && it.src.cy,
+        cu: it.cu,
+        cv: it.cv,
         poly: vpPoly(it) && it.poly.map(q => ({ ...q }))
       },
       moved: false
@@ -583,6 +607,8 @@ uiHooks.sheetMove = (sx, sy) => {
     it.x = r1(o.x + dx);
     it.y = r1(o.y + dy);
     if (o.poly) it.poly = o.poly.map(q => ({ x: q.x + it.x - o.x, y: q.y + it.y - o.y }));
+  } else if (d.mode === 'picpan') {
+    picPanBy(it, { cu: o.cu, cv: o.cv }, dx, dy);
   } else if (d.mode === 'pan') {
     // the content follows the pointer (the window may be turned)
     const N = vpN(it),
@@ -615,6 +641,7 @@ uiHooks.sheetMove = (sx, sy) => {
       h = o.h - (y - o.y);
     }
     if (d.k.includes('n')) h = r1(o.h + dy);
+    if (it.t === 'pic' && !it.free) ({ x, y, w, h } = picKeepRatio(o, d.k, w, h));
     if (w >= 10 && h >= 10) {
       Object.assign(it, { x, y, w, h });
       // the content stays where it is on the paper: only the frame moves over it
@@ -894,6 +921,17 @@ function sheetClip(op, here) {
   return sheetClipCopy(op === 'cut');
 }
 uiHooks.sheetClip = sheetClip;
+picUi.panel = () => renderPanel();
+picUi.dirty = () => dirty();
+picUi.camSources = () => camSources();
+picUi.camItem = o => addCamVp({ items: [] }, o);
+picUi.at = (cx, cy) => {
+  const c = $('#cv');
+  if (!c) return null;
+  const r = c.getBoundingClientRect();
+  const q = s2w(cx - r.left, cy - r.top);
+  return { x: Math.round(q.x), y: Math.round(q.y) };
+};
 
 /* ---------- adding items ---------- */
 function freeSpot(sh, w, h) {
@@ -1875,7 +1913,8 @@ function sheetFileName(sh, ext) {
   const T = proj().tpl.fields;
   return `${(T.code || T.object || 'Проект').replace(/[\\/:*?"<>|]+/g, ' ')} — ${proj().sheets.indexOf(sh) + 1} ${sh.name.replace(/[\\/:*?"<>|]+/g, ' ')}.${ext}`;
 }
-function sheetPNG(sh) {
+async function sheetPNG(sh) {
+  await picReady();
   const c = sheetCanvas(sh, 8);
   c.toBlob(b => b && fdBlobSave(sheetFileName(sh, 'png'), b), 'image/png');
 }
@@ -1939,28 +1978,31 @@ export function setHTML(pxmm = 8) {
 function sheetsPrint() {
   if (!proj().sheets.length) return log('Нет листов', true);
   log('Готовлю листы к печати…');
-  setTimeout(() => {
-    const html = setHTML(6);
-    let f = $('#shPrintFrame');
-    if (f) f.remove();
-    f = document.createElement('iframe');
-    f.id = 'shPrintFrame';
-    f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
-    document.body.appendChild(f);
-    f.contentDocument.open();
-    f.contentDocument.write(html);
-    f.contentDocument.close();
+  picReady().then(() =>
     setTimeout(() => {
-      try {
-        f.contentWindow.focus();
-        f.contentWindow.print();
-      } catch (e) {
-        log('Печать недоступна в этом окне — сохраните комплект HTML', true);
-      }
-    }, 400);
-  }, 30);
+      const html = setHTML(6);
+      let f = $('#shPrintFrame');
+      if (f) f.remove();
+      f = document.createElement('iframe');
+      f.id = 'shPrintFrame';
+      f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+      document.body.appendChild(f);
+      f.contentDocument.open();
+      f.contentDocument.write(html);
+      f.contentDocument.close();
+      setTimeout(() => {
+        try {
+          f.contentWindow.focus();
+          f.contentWindow.print();
+        } catch (e) {
+          log('Печать недоступна в этом окне — сохраните комплект HTML', true);
+        }
+      }, 400);
+    }, 30)
+  );
 }
-export function sheetsHTML() {
+export async function sheetsHTML() {
+  await picReady();
   fdBlobSave(
     `${(proj().tpl.fields.object || 'Проект').replace(/[\\/:*?"<>|]+/g, ' ')} — листы.html`,
     new Blob([setHTML(8)], { type: 'text/html' })
@@ -1999,12 +2041,13 @@ function itemPanel(sh, it) {
     if (t === 't') return `<input type="text" data-ip="${p}" data-ipt="t" value="${esc(v ?? '')}" ${extra}>`;
     return `<input type="number" data-ip="${p}" data-ipt="n" value="${v == null ? '' : fmt(+v)}" style="width:70px" ${extra}>`;
   };
-  let h = `<div class="sech">${it.t === 'vp' ? (it.src.k === 'plan' ? 'План на листе' : '3D-вид / разрез') : it.t === 'img' ? 'Чертёж' : 'Таблица'}<span class="cnt">#${esc(it.id)}</span></div>`;
+  let h = `<div class="sech">${it.t === 'vp' ? (it.src.k === 'plan' ? 'План на листе' : '3D-вид / разрез') : it.t === 'img' ? 'Чертёж' : it.t === 'pic' ? 'Изображение' : 'Таблица'}<span class="cnt">#${esc(it.id)}</span></div>`;
   h += fl('Заголовок', ip('title', 't', `placeholder="${esc(vpTitle(it))}"`));
   const sized = vpPoly(it) ? 'disabled title="Окно сложной формы: правьте вершины ручками на листе"' : '';
   h += `<div class="shrow2">X ${ip('x')} Y ${ip('y')}</div><div class="shrow2">Ш ${ip('w', 'n', sized)} В ${ip('h', 'n', sized)}</div>`;
   h += `<label class="fl fx">${ip('showTitle', 'b')} показывать заголовок</label><label class="fl fx">${ip('frame', 'b')} рамка вокруг</label><label class="fl fx">${ip('lock', 'b')} закрепить</label>`;
   h += winPanelHTML(it);
+  if (it.t === 'pic') h += picPanelHTML(it);
   if (it.t === 'vp') {
     if (it.src.k === 'plan')
       h += fl('Масштаб аннотаций (размеры, тексты), пусто — как у вида', ip('ascale', 'n', `placeholder="${vpN(it)}"`));
@@ -2177,6 +2220,7 @@ function sheetPanel() {
   h += `<div class="shadd"><button class="btn" data-sa="vpSel" ${SHT.modelSel && SHT.modelSel.length ? '' : 'disabled title="Выделите объекты в модели до перехода в «Проект»"'}>+ 3D выделенных объектов${SHT.modelSel && SHT.modelSel.length ? ' (' + SHT.modelSel.length + ')' : ''}</button></div>`;
   h += `<div class="shadd">${selS('id="shDr" aria-label="Чертёж"', drawingSources(), 'scheme')}<button class="btn" data-sa="img">+ Чертёж</button><button class="btn" data-sa="furnSet" title="Каждый лист комплекта мебели — отдельный лист проекта">Комплект на листы</button></div>`;
   h += `<div class="shadd"><button class="btn" data-sa="spec">+ Спецификация</button><button class="btn pri" data-sa="ved" title="Окно «Ведомости»: настраиваемые таблицы проекта (помещения, проёмы, кабельный журнал, трубы …) и размещение на листе">+ Ведомость…</button><button class="btn" data-sa="tool:shvp">План рамкой</button><button class="btn" data-sa="tool:sh3d">3D рамкой</button></div>`;
+  h += picSheetHTML();
   const it = itemById(sh, SHT.sel);
   if (it) h += itemPanel(sh, it);
   else
@@ -2240,6 +2284,7 @@ function bindPanel(el) {
         if (a === 'png') return sh && sheetPNG(sh);
         if (a === 'html') return sheetsHTML();
         if (a === 'ved') return openVed({});
+        if (picSheetAction(a, el)) return;
         if (a === 'albumEd') return openAlbumEditor();
         if (a === 'albumOut') return openAlbumExport(sheetCanvas);
         if (a === 'exitms') return exitMS();
@@ -2340,16 +2385,19 @@ function bindPanel(el) {
         // the size of the frame is edited: the content stays where it is on the paper
         const keep = p === 'w' || p === 'h' ? keepStart(it) : null,
           x0 = it.x,
-          y0 = it.y;
+          y0 = it.y,
+          sz0 = { w: it.w, h: it.h };
         for (let j = 0; j < ks.length - 1; j++) o = o[ks[j]] = o[ks[j]] || {};
         o[ks[ks.length - 1]] = v;
         if (keep) keepEnd(it, keep);
+        if (it.t === 'pic' && (p === 'w' || p === 'h')) picKeepAspect(it, p, sz0);
         if ((p === 'x' || p === 'y') && vpPoly(it))
           it.poly = it.poly.map(q => ({ x: q.x + it.x - x0, y: q.y + it.y - y0 }));
         if (p === 'src.persp' || p === 'src.allLv' || p === 'src.cutZ') it.src.fit = true;
         after();
       })
   );
+  if (it.t === 'pic') picPanelBind(el, it, after);
   winPanelBind(el, it, { after, enter: enterMS, clip: v => startCmd('shclip', mkVpClipFor(v)) });
   el.querySelectorAll('[data-istg]').forEach(
     sel =>

@@ -2175,5 +2175,16 @@
   "1165-furniture-drawer-on-runner-browser.test.js": [
     "furniture",
     "view3d"
+  ],
+  "1166-sheet-pictures.test.js": [
+    "views",
+    "io"
+  ],
+  "1167-sheet-pictures-browser.test.js": [
+    "views",
+    "view3d"
+  ],
+  "1168-sheet-pictures-paste-drop-browser.test.js": [
+    "views"
   ]
 }

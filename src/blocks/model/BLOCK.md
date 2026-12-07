@@ -27,7 +27,7 @@
 | `S.x.lv` | building 9, view3d 8, network 7, spec 4, hvac 2, electrical 1, view2d 1 | — |
 | `S.x.stages` | views 7, drafting 2 | — |
 | `S.x.vrot` | view2d 4 | — |
-| `S.x` | io 8, views 6, building 5, shell 5, spec 5, view2d 5, drafting 4, plumbing 3, network 2, view3d 2, electrical 1, hvac 1 | — |
+| `S.x` | views 12, io 8, building 5, shell 5, spec 5, view2d 5, drafting 4, plumbing 3, network 2, view3d 2, electrical 1, hvac 1 | — |
 | `S.x.*` | — | — |
 
 Типов объектов в собственности нет.
@@ -42,7 +42,7 @@
 | `xMigrate` | `src/app/migrate.js` | samples (1) |
 | `assetSanitize` | `src/core/doc-sanitize.js` | io (2), shell (1) |
 | `safeCol` | `src/core/doc-sanitize.js` | shell (9), views (2) |
-| `safeImg` | `src/core/doc-sanitize.js` | views (1) |
+| `safeImg` | `src/core/doc-sanitize.js` | views (2) |
 | `ANN_TYPES` | `src/core/document.js` | drafting (1) |
 | `catColor` | `src/core/document.js` | samples (1), shell (1) |
 | `CATS` | `src/core/document.js` | io (1), samples (1), shell (1) |
@@ -77,13 +77,13 @@
 | `ovW` | `src/core/document.js` | electrical (1), network (1) |
 | `phaseMode` | `src/core/document.js` | drafting (2), shell (2), views (2) |
 | `pickable` | `src/core/document.js` | shell (4), building (2), commands (2), drafting (1), view2d (1), view3d (1) |
-| `S` | `src/core/document.js` | building (35), electrical (27), shell (22), plumbing (21), hvac (16), views (15), drafting (14), furniture (9), finishes (8), io (8), view3d (6), agent (4), network (4), spec (4), view2d (4), routing (3), samples (3), commands (2), checks (1), heating (1), uikit (1) |
+| `S` | `src/core/document.js` | building (35), electrical (27), shell (22), plumbing (21), hvac (16), views (16), drafting (14), furniture (9), finishes (8), io (8), view3d (6), agent (4), network (4), spec (4), view2d (4), routing (3), samples (3), commands (2), checks (1), heating (1), uikit (1) |
 | `scrDimmed` | `src/core/document.js` | view2d (1), view3d (1) |
 | `scrHidden` | `src/core/document.js` | view3d (2) |
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |
 | `textStyle` | `src/core/document.js` | shell (2), views (2), drafting (1) |
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
-| `uiHooks` | `src/core/document.js` | shell (17), views (10), building (5), furniture (3), view3d (3), drafting (2), view2d (2), agent (1), checks (1), electrical (1), routing (1), spec (1) |
+| `uiHooks` | `src/core/document.js` | shell (17), views (11), building (5), furniture (3), view3d (3), drafting (2), view2d (2), agent (1), checks (1), electrical (1), io (1), routing (1), spec (1) |
 | `view` | `src/core/document.js` | building (15), electrical (7), hvac (7), views (7), finishes (6), drafting (5), furniture (5), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
 | `visible` | `src/core/document.js` | electrical (14), plumbing (14), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), io (2), routing (2), checks (1), commands (1), furniture (1), heating (1), shell (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |
@@ -112,13 +112,13 @@
 | `afterAdd` | `src/core/history.js` | building (1), checks (1), hvac (1) |
 | `afterChange` | `src/core/history.js` | shell (2), checks (1), view2d (1), view3d (1) |
 | `afterRestore` | `src/core/history.js` | building (1), view2d (1), views (1) |
-| `changed` | `src/core/history.js` | shell (15), building (12), views (10), hvac (8), plumbing (8), drafting (7), furniture (6), electrical (5), finishes (4), io (3), agent (2), commands (2), heating (1), spec (1), uikit (1), view3d (1) |
+| `changed` | `src/core/history.js` | shell (15), building (12), views (11), hvac (8), plumbing (8), drafting (7), furniture (6), electrical (5), finishes (4), io (3), agent (2), commands (2), heating (1), spec (1), uikit (1), view3d (1) |
 | `docDefaults` | `src/core/history.js` | building (2), routing (1) |
 | `dropBadEnts` | `src/core/history.js` | io (1) |
 | `eraseIds` | `src/core/history.js` | agent (1), commands (1), hvac (1) |
 | `guardChange` | `src/core/history.js` | building (1) |
 | `KEY` | `src/core/history.js` | shell (1) |
-| `pushUndo` | `src/core/history.js` | shell (15), building (11), views (9), hvac (8), furniture (7), plumbing (7), drafting (6), electrical (6), finishes (4), io (3), agent (2), commands (1), heating (1), routing (1), spec (1), uikit (1), view3d (1) |
+| `pushUndo` | `src/core/history.js` | shell (15), building (11), views (10), hvac (8), furniture (7), plumbing (7), drafting (6), electrical (6), finishes (4), io (3), agent (2), commands (1), heating (1), routing (1), spec (1), uikit (1), view3d (1) |
 | `redo` | `src/core/history.js` | shell (4), commands (1), plumbing (1) |
 | `restore` | `src/core/history.js` | io (1), shell (1) |
 | `restoreState` | `src/core/history.js` | view2d (1) |
@@ -192,17 +192,17 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/app/migrate.js` | 53 | Upgrades older project data (fields added in later versions) when a project is loaded |
-| `src/core/doc-sanitize.js` | 322 | Checks a project or a catalogue model read from outside (a file, the browser's autosave, a library, the converter) before it becomes the document: the first of… |
+| `src/core/doc-sanitize.js` | 364 | Checks a project or a catalogue model read from outside (a file, the browser's autosave, a library, the converter) before it becomes the document: the first of… |
 | `src/core/doc-schema.js` | 70 | Generated by tools/doc-schema.js — do not edit: the document paths that hold numbers in the demo projects, read by the sanitizer of projects from outside (core… |
 | `src/core/document.js` | 484 | The document model S (entities, layers, settings), categories, view state, snap modes and document-wide flags |
 | `src/core/entity-geometry.js` | 312 | Geometry protocol of entities: primitives for picking/snapping/trim, key points, distances, sampling, mapping (move/rotate/mirror), dimension geometry |
-| `src/core/history.js` | 497 | Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stacks, changed(), addEnt(), eraseIds() |
+| `src/core/history.js` | 509 | Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stacks, changed(), addEnt(), eraseIds() |
 | `src/core/model-api.js` | 83 | Writes into the keys of the document S that the block `model` owns, as functions: other blocks call these instead of assigning S.sel / S.ents / S.nextId / S.la… |
 | `src/core/overlays.js` | 65 | Registry of the «расчётные наложения» of the plan: what the program draws over the model as a result of a calculation or as service marking, not as an element… |
 | `src/core/query.js` | 31 | Query of the model by element type: the one way for a block to ask "which elements of type X are there" instead of filtering by the literal type of someone els… |
 | `src/core/xt.js` | 130 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
 
-Итого: 10 модулей, 2047 строк.
+Итого: 10 модулей, 2101 строк.
 <!-- auto:end -->
 
 ## Инварианты

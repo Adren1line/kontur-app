@@ -159,7 +159,7 @@ three.js scene, materials, mesh groups, 3D view state
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `V3` | 23 | э | 3D (shell 6, building 3, views 3, commands 2, drafting 1, furniture 1) |
+| `V3` | 23 | э | 3D (shell 6, views 4, building 3, commands 2, drafting 1, furniture 1) |
 | `sceneState` | 37 | э | Mutable state of this module that other modules read or change (shell 6, commands 1, drafting 1, electrical 1, hvac 1, network 1, view2d 1, views 1) |
 | `is3D` | 42 | э | (shell 2, io 1) |
 | `MATC` | 43 | в |  |

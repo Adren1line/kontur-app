@@ -97,6 +97,8 @@ export function restore(js, keepView = false) {
     S.ceil = o.ceil || 2700;
     S.curWt = o.curWt || (uiHooks.lastWt && uiHooks.lastWt()) || 'wt_gb';
     S.profiles = o.profiles && o.profiles.length ? o.profiles : docDefaults.profiles();
+    // the undo steps do not carry the store of the pictures: the live one stays
+    if (keepView && o.x && prev.x) for (const k of UNDO_SKIP) if (prev.x[k] && !o.x[k]) o.x[k] = prev.x[k];
     S.x = o.x || defaultX();
     // defaults are written once, when a project is opened; an undo step is the document as it was (no fields appear after Ctrl+Z)
     if (!keepView) xMigrate();
@@ -137,6 +139,16 @@ function undoEntry(beforeNewLayers) {
   const rest = pooled(snapshotRest(beforeNewLayers));
   return { u: 1, ents, rest };
 }
+/** Keys of S.x that stay out of the undo steps (the store of the sheet pictures, S.x.pics: megabytes, it only grows until the clean-up or the save). */
+const UNDO_SKIP = ['pics'];
+/** S.x for an undo step: without the keys of UNDO_SKIP. */
+function xForUndo() {
+  const x = S.x;
+  if (!x || !UNDO_SKIP.some(k => k in x)) return x;
+  const r = { ...x };
+  for (const k of UNDO_SKIP) delete r[k];
+  return r;
+}
 /** The document without elements as JSON; beforeNewLayers — without the layers that ensureLayer has just made and no element uses yet (the state before the edit that is about to use them). */
 function snapshotRest(beforeNewLayers) {
   let layers = S.layers;
@@ -155,7 +167,7 @@ function snapshotRest(beforeNewLayers) {
     ceil: S.ceil,
     curWt: S.curWt,
     profiles: S.profiles,
-    x: S.x
+    x: xForUndo()
   });
 }
 /** The document JSON of a step (a step may also be a plain snapshot string). */

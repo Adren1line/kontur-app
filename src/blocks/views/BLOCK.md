@@ -20,6 +20,8 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 Ведомости на листах и окно «Ведомости» (`ved-ui.js`, команда `ВЕДОМОСТИ`; данные и правила — блок spec, `ved-model.js`): дерево категорий с поиском, живой предпросмотр, настройка столбцов / отбора / группировки / сортировки / вида, «На лист…», XLSX, CSV. Ведомость на листе — элемент `spec` с `src.vid` и `src.part` (`addVedItem`, `vedSheetSync`, `vedToSheet` в sheet-ui; `drawVed` в sheet-render; `vedItems`, `vedSizesOf` в sheet-model): перенос по высоте окна с повтором шапки и «Продолжение ведомости …», часть — колонка справа или следующий лист. Печать / PDF и комплект HTML кладут таблицу текстом поверх картинки листа (`vedSheetHtml`, `drawSheet(…, { noVed: true })`), DXF — текстом. Старая таблица спецификации (`spec` без `vid`) рисуется как раньше; её разделы теперь берутся из `specRowsPriced`.
 
+Изображения на листах (`pic-store.js`, `sheet-pic.js`; элемент листа `t: 'pic'`, не путать с чертежом `img`): загруженная картинка (PNG / JPEG / WebP по содержимому, SVG растеризуется; перетаскивание, `paste`, выбор файла, камера телефона) или рендер 3D (`pic3dAdd`, камера `src.cam`, `pic3dUpdate`). Данные — в хранилище проекта `S.x.pics` (ключ — хэш содержимого, одна картинка — одна запись, только data:image/png|jpeg|webp), элемент хранит ссылку `src.ref` и кадр (`fit`, `cz`, `cu`, `cv`, `rot`). Хранилище не входит в шаги отмены (`UNDO_SKIP` в core/history.js) и не попадает в файл, если картинку не использует ни один элемент (`uiHooks.docPrune`). Рисует `drawPicItem` (sheet-render), в DXF — только рамка и подпись; печать и PNG ждут загрузки картинок (`picReady`).
+
 <!-- auto:begin -->
 <!-- Раздел создаётся командой `node tools/block-docs.js`; правьте block.json и код, а не этот текст. -->
 
@@ -35,6 +37,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `S.x.arNotes` | — | — |
 | `S.x.ar` | — | — |
 | `S.x.planView` | — | — |
+| `S.x.pics` | — | — |
 
 Типы объектов (`owns.types`); в колонке — другие блоки, проверяющие литерал типа (`X.type === '…'`, `switch`, `includes`), и число проверок:
 
@@ -45,7 +48,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (61 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (125 из 186) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (73 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (141 из 214) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -60,6 +63,10 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `mfIsoDrawing` | `src/blocks/views/mf-iso.js` | shell (1) |
 | `mfIsoState` | `src/blocks/views/mf-iso.js` | shell (1) |
 | `nodeState` | `src/blocks/views/node.js` | view2d (1) |
+| `picAdd` | `src/blocks/views/pic-store.js` | shell (1) |
+| `picGet` | `src/blocks/views/pic-store.js` | shell (1) |
+| `picPurge` | `src/blocks/views/pic-store.js` | shell (1) |
+| `picStats` | `src/blocks/views/pic-store.js` | shell (1) |
 | `renderPie3D` | `src/blocks/views/pie3d.js` | shell (1) |
 | `elecSchemeSvg` | `src/blocks/views/schemes.js` | electrical (1) |
 | `addSheet` | `src/blocks/views/sheet-model.js` | samples (3), hvac (1), shell (1) |
@@ -72,6 +79,14 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `VP_PRESET` | `src/blocks/views/sheet-model.js` | drafting (1) |
 | `VP_PRESET_N` | `src/blocks/views/sheet-model.js` | drafting (1) |
 | `withLv` | `src/blocks/views/sheet-model.js` | io (2) |
+| `addPicItem` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `pic3dAdd` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `pic3dUpdate` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picFromFile` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picImportFiles` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picOnDrop` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picOnPaste` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picReplace` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `camGeo` | `src/blocks/views/sheet-render.js` | shell (1) |
 | `camRasterX` | `src/blocks/views/sheet-render.js` | shell (1) |
 | `camSnaps` | `src/blocks/views/sheet-render.js` | shell (1) |
@@ -117,16 +132,16 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 9 / 34 | ок |
+| geometry | 0 | 10 / 35 | ок |
 | kernel | 0 | 12 / 28 | ок |
-| model | 1 | 22 / 119 | ок |
+| model | 1 | 24 / 124 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | commands | 2 | 7 / 15 | ок |
 | routing | 2 | 1 / 2 | ок |
 | spec | 2 | 4 / 27 | ок |
-| uikit | 2 | 15 / 35 | ок |
-| view2d | 2 | 11 / 46 | ок |
-| view3d | 2 | 7 / 44 | ок |
+| uikit | 2 | 16 / 37 | ок |
+| view2d | 2 | 12 / 47 | ок |
+| view3d | 2 | 8 / 45 | ок |
 | building | 3a | 10 / 47 | ок |
 | drafting | 3a | 4 / 4 | ок |
 | electrical | 3b | 3 / 3 | мимо depends, между 3b |
@@ -167,12 +182,14 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/ar/ar.js` | 1743 | Дополненная реальность в браузере телефона, без приложений и сервера |
 | `src/blocks/views/mf-iso.js` | 313 | The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi… |
 | `src/blocks/views/node.js` | 132 | Node views: wall build-up at large scale |
+| `src/blocks/views/pic-store.js` | 225 | Pictures of the project for the sheets (item `t: 'pic'`): the one store of the document `S.x.pics` and the geometry of a picture in its frame |
 | `src/blocks/views/pie3d.js` | 563 | Wall "pie" in 3D and layered walls for views |
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
 | `src/blocks/views/schemes.js` | 152 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
 | `src/blocks/views/sheet-model.js` | 344 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
-| `src/blocks/views/sheet-render.js` | 1234 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
-| `src/blocks/views/sheet-ui.js` | 2677 | Раздел «Проект»: sheet mode in the main canvas |
+| `src/blocks/views/sheet-pic.js` | 581 | The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img` of the program): a loaded picture or a render of the 3D view in a frame with a title and a… |
+| `src/blocks/views/sheet-render.js` | 1267 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
+| `src/blocks/views/sheet-ui.js` | 2725 | Раздел «Проект»: sheet mode in the main canvas |
 | `src/blocks/views/sheet-win-ui.js` | 212 | Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг… |
 | `src/blocks/views/sheet-win.js` | 380 | Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan, a camera view, an inserted drawing) has a centre, a scale and an angle that are… |
 | `src/blocks/views/soft3d.js` | 1453 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
@@ -184,7 +201,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 24 модулей, 13991 строк.
+Итого: 26 модулей, 14878 строк.
 <!-- auto:end -->
 
 ## Инварианты
