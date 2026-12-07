@@ -172,7 +172,7 @@
 | `ТРОЙНИК` | тройник, разветвитель, врезка, крестовина, tee | ductee | Тройник | Климат → Детали → «Тройник» | `mkHvu()` | src/blocks/hvac/air-units.js:2232 | hvac | src/blocks/hvac/air-units.js:2700 |
 | `ТРУБА` | pipe, тр, труба, трубопровод | pipe | Трубопровод ХВС/ГВС/К | Сантехника → Трубы → «Труба» | `pipePicker()` | src/blocks/plumbing/pipes.js:1576 | plumbing | src/blocks/plumbing/pipes.js:1706 |
 | `УВЕЛИЧИТЬ` | len, lengthen, увеличить, увел | lengthen | Увеличить (изменить длину) | — | `mkLengthen` | src/blocks/drafting/modify-commands.js:379 | drafting | src/blocks/drafting/modify-commands.js:501 |
-| `УДАЛИТЬ УЧАСТОК ПРОФИЛЯ` | trimgap, удучасток | trimgap | Удалить участок плинтуса / профиля между двумя точками | — | `mkTrimGap` | src/blocks/finishes/trims.js:503 | finishes | src/blocks/finishes/trims.js:562 |
+| `УДАЛИТЬ УЧАСТОК ПРОФИЛЯ` | trimgap, удучасток | trimgap | Удалить участок плинтуса / профиля между двумя точками | — | `mkTrimGap` | src/blocks/finishes/trims.js:527 | finishes | src/blocks/finishes/trims.js:586 |
 | `УДЛИНИТЬ` | ex, extend, удл, удлинить | extend | Удлинить (Shift — обрезать) | — | `mkCut()` | src/blocks/drafting/modify.js:680 | drafting | src/blocks/drafting/modify.js:1192 |
 | `УЗЕЛ` | node, detail, узел | node | Узел | Виды → Разрезы и узлы → «Узел» | `mkNode` | src/blocks/commands/element-commands.js:1491 | commands | src/blocks/commands/element-commands.js:1575 |
 | `УНИТАЗ` | wcfloor, унитаз | wcfloor | Унитаз напольный | Сантехника → Чистовая → «Унитаз» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:602 |

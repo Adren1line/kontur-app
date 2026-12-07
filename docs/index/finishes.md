@@ -344,7 +344,7 @@ Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue
 | `tileSVG` | 317 | — |  |
 | `tilePanel` | 343 | в |  |
 
-### src/blocks/finishes/trims.js (831 строк)
+### src/blocks/finishes/trims.js (855 строк)
 
 Transition elements: plinths, shadow gaps, cornices
 
@@ -356,21 +356,27 @@ Transition elements: plinths, shadow gaps, cornices
 | `trimWallPath` | 291 | э | (shell 1) |
 | `trimPts` | 309 | — |  |
 | `trimPath` | 312 | — |  |
-| `trimFree` | 318 | — | Detaches a wall trim (its current path becomes a free polyline) |
-| `trimLen` | 323 | — |  |
-| `trimChain` | 331 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
-| `trimWallAdd` | 361 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1) |
-| `trimSAt` | 400 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
-| `plParam` | 432 | — | Length parameter of the nearest point of a polyline (free trims) |
-| `plSub` | 452 | — |  |
-| `trimRemovePiece` | 474 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
-| `mkTrimGap` | 503 | — |  |
-| `defineTools: trimgap` | 561 | — | Удалить участок плинтуса / профиля между двумя точками |
-| `trimRound` | 569 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
-| `XT.trim` | 575 | — |  |
+| `trimProbes` | 324 | в | Points beside the middle of the longest piece of the trim, 150 mm off the path to both hands: [the room side first, the other hand] |
+| `trimFree` | 342 | — | Detaches a wall trim (its current path becomes a free polyline) |
+| `trimLen` | 347 | — |  |
+| `trimChain` | 355 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
+| `trimWallAdd` | 385 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1) |
+| `trimSAt` | 424 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
+| `plParam` | 456 | — | Length parameter of the nearest point of a polyline (free trims) |
+| `plSub` | 476 | — |  |
+| `trimRemovePiece` | 498 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
+| `mkTrimGap` | 527 | — |  |
+| `defineTools: trimgap` | 585 | — | Удалить участок плинтуса / профиля между двумя точками |
+| `trimRound` | 593 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
+| `XT.trim` | 599 | — |  |
 
-### src/blocks/finishes/ved-finishes.js (59 строк)
+### src/blocks/finishes/ved-finishes.js (196 строк)
 
 Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model)
 
-Объявлений верхнего уровня нет.
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `roomOfPts` | 27 | — | Name of the room that holds one of the points (the first that is in a room) |
+| `moldingProbes` | 35 | — | Points beside the middle of the wall of a molding, 150 mm off the face: [the side of the molding, the other side] |
+| `specRowsOf` | 45 | — | Runs XT[type].spec of one element into a fresh set of rows: [{ key, name, u, q, L?, ids }] in the order they were put |
+| `trimRecords` | 65 | — | Profiles of the project by room: one record per (level, room, kind, profile) |

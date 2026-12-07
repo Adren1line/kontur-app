@@ -2145,5 +2145,14 @@
     "view2d",
     "views",
     "io"
+  ],
+  "1159-ved-trims.test.js": [
+    "finishes",
+    "spec"
+  ],
+  "1160-ved-trims-browser.test.js": [
+    "finishes",
+    "views",
+    "spec"
   ]
 }

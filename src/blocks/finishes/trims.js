@@ -314,6 +314,30 @@ function trimPath(e) {
   if (e.closed && p.length > 2) p.push(p[0]);
   return p;
 }
+/**
+ * Points beside the middle of the longest piece of the trim, 150 mm off the path to both hands: [the room side first, the other hand].
+ * The room side is the hand of the trim (`side` 'L' — the room is on the `offsetLine` +d side of the path (the normal (-uy, ux)); a wall trim: the side of its wall face).
+ * For the statements (ведомости): the room of a trim is the room that holds one of these points.
+ * @param {object} e element of type trim
+ * @returns {{x:number,y:number}[]}
+ */
+export function trimProbes(e) {
+  const p = trimPath(e);
+  let k = 0,
+    best = -1;
+  for (let i = 0; i < p.length - 1; i++) {
+    const l = dist(p[i], p[i + 1]);
+    if (l > best) ((best = l), (k = i));
+  }
+  if (best <= 0) return p.length ? [p[0]] : [];
+  const a = p[k],
+    b = p[k + 1],
+    u = { x: (b.x - a.x) / best, y: (b.y - a.y) / best },
+    m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  const left = { x: m.x - u.y * 150, y: m.y + u.x * 150 },
+    right = { x: m.x + u.y * 150, y: m.y - u.x * 150 };
+  return e.side === 'R' ? [right, left] : [left, right];
+}
 /** Detaches a wall trim (its current path becomes a free polyline). */
 function trimFree(n, e) {
   if (!e.wall) return;

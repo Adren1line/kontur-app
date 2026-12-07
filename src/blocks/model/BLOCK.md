@@ -157,7 +157,7 @@
 | `NV` | `src/core/xt.js` | shell (4), electrical (3), view2d (2), view3d (2), heating (1), io (1), plumbing (1), views (1) |
 | `NVN` | `src/core/xt.js` | shell (1) |
 | `TN` | `src/core/xt.js` | shell (5), network (3), building (2), electrical (1) |
-| `XT` | `src/core/xt.js` | building (20), electrical (11), shell (7), drafting (6), furniture (6), hvac (6), finishes (5), views (5), network (3), plumbing (3), samples (3), view3d (3), commands (2), view2d (2), heating (1), io (1), spec (1), uikit (1) |
+| `XT` | `src/core/xt.js` | building (20), electrical (11), shell (7), drafting (6), finishes (6), furniture (6), hvac (6), views (5), network (3), plumbing (3), samples (3), view3d (3), commands (2), view2d (2), heating (1), io (1), spec (1), uikit (1) |
 
 ## Зависимости
 

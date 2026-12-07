@@ -229,7 +229,7 @@
 | `packSheets` | `src/blocks/building/walls/gkl-sheets.js` | shell (1) |
 | `SH_T` | `src/blocks/building/walls/gkl-sheets.js` | electrical (1), finishes (1) |
 | `defaultProfiles` | `src/blocks/building/walls/profiles.js` | finishes (1), samples (1) |
-| `getProf` | `src/blocks/building/walls/profiles.js` | finishes (2), commands (1), furniture (1) |
+| `getProf` | `src/blocks/building/walls/profiles.js` | finishes (3), commands (1), furniture (1) |
 | `PK` | `src/blocks/building/walls/profiles.js` | finishes (1), shell (1) |
 | `profLibAdd` | `src/blocks/building/walls/profiles.js` | finishes (1) |
 | `profLibGet` | `src/blocks/building/walls/profiles.js` | shell (1) |
@@ -291,7 +291,7 @@
 | `RFLIM` | `src/blocks/building/walls/walls.js` | shell (1) |
 | `syncWalls` | `src/blocks/building/walls/walls.js` | shell (5) |
 | `wallFrame` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
-| `wallInfo` | `src/blocks/building/walls/walls.js` | finishes (11), plumbing (9), furniture (4), electrical (3), commands (2), hvac (2), samples (2), view3d (2), agent (1), heating (1), io (1), network (1), shell (1), view2d (1), views (1) |
+| `wallInfo` | `src/blocks/building/walls/walls.js` | finishes (12), plumbing (9), furniture (4), electrical (3), commands (2), hvac (2), samples (2), view3d (2), agent (1), heating (1), io (1), network (1), shell (1), view2d (1), views (1) |
 | `wallNiches` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `wallPieces` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `WLOC` | `src/blocks/building/walls/walls.js` | shell (2), commands (1) |
