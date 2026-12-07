@@ -23,11 +23,14 @@ import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
+  hwCupPockets,
   hwDoorMotion,
+  hwDrawerModel,
   hwHingePick,
   hwHingeZs,
   hwLegNote,
   hwLegsPut,
+  hwPutDrawer,
   hwPutHinges,
   hwPutRunners,
   hwRunnerModel
@@ -568,12 +571,23 @@ function kitMove(A, gid, f, it, xf, d, ft, nl, hg) {
  * @param {string} gid group of the door, '' without the animation
  * @returns {object|null} { hp, xi, zs, ang, mir } for kitMove, or null while the model is not loaded
  */
-function kitHingesPut(F, Fp, f, w, d, mir, gid) {
+function kitHingeSpec(f, w) {
   const xi = f.hinge === 'L' ? (f.x0 < 5 ? 16 : f.x0 - 1.5 + 8) : f.x1 > w - 5 ? w - 16 : f.x1 + 1.5 - 8;
   const hp = hwHingePick(f.hinge === 'L' ? xi - f.x0 : f.x1 - xi);
   if (!hp) return null;
   const L = f.z1 - f.z0;
-  const zs = hwHingeZs(L, hingesFor(L, f.x1 - f.x0), []);
+  return { hp, xi, zs: hwHingeZs(L, hingesFor(L, f.x1 - f.x0), []) };
+}
+/** Round pockets of the hinge cups in the back of a kitchen door (MB.pockets; fh6): set before kitFrontPanel, `null` after. */
+function kitCupPockets(F, f, w, d, on) {
+  const sp = f.kind === 'door' && on ? kitHingeSpec(f, w) : null;
+  F.pockets(sp ? hwCupPockets(sp.hp, f.hinge, sp.xi, d, f.z0, sp.zs) : null);
+}
+/** Blum hinges and mounting plates of a kitchen door (models; the arm on the carcass, the cup moves with the door group gid). */
+function kitHingesPut(F, Fp, f, w, d, mir, gid) {
+  const sp = kitHingeSpec(f, w);
+  if (!sp) return null;
+  const { hp, xi, zs } = sp;
   if (!hwPutHinges(F, Fp, hp, f.hinge, xi, d, f.z0, zs, 0, gid ? 'rest' : 'all', mir)) return null;
   if (gid) {
     Fp.grp(gid + 'L');
@@ -675,7 +689,9 @@ export function kitBuild(e, mb, o) {
           );
           const gid = A ? 'k' + m.id + '_' + FR.indexOf(f) : '';
           F.grp(gid);
+          kitCupPockets(F, f, w, cd, true);
           kitFrontPanel(F, f, cd, ft, c.fcol, c.fstyle);
+          F.pockets(null);
           if (hk) {
             F.tag('Ручки');
             F.hw(true);
@@ -697,14 +713,21 @@ export function kitBuild(e, mb, o) {
               xa: 16,
               xb: w - 16,
               y0: cd - 4,
-              z0: f.z0 + 22,
+              z0: f.z0 + 8,
               nl,
               grps: { cab: '', mid: gid ? gid + 'M' : '', drw: gid },
               keep: { C: '', M: '', D: '' }
             });
+          // TANDEMBOX antaro M from the library (the nearest NL, stretched between the panels as in the cabinets); until it is loaded the plain box stays (animation only)
+          const dm = f.kind === 'drawer' ? hwDrawerModel(nl) : null;
+          if (dm) {
+            F.grp(gid);
+            hwPutDrawer(F, dm, w / 2, w - 32 - 8, cd, f.z0 + 16);
+            F.grp('');
+          }
           if (gid) {
             kitMove(A, gid, f, it, xf, cd, ft, nl, hg);
-            if (f.kind === 'drawer') {
+            if (f.kind === 'drawer' && !dm) {
               // the box of the drawer behind its front, it comes out with it (only in the animation: closed it is hidden in the carcass)
               mb.tag('Ящик (корпус выдвижной)');
               mb.grp(gid);
@@ -801,7 +824,9 @@ export function kitBuild(e, mb, o) {
         const gid = A ? 'k' + m.id + '_' + FR.indexOf(f) : '';
         F.grp(gid);
         F.tag(f.kind === 'flap' ? 'Фасад откидной (AVENTOS)' : 'Фасады навесные');
+        kitCupPockets(F, f, w, d, true);
         kitFrontPanel(F, f, d, ft, c.fcol, c.fstyle);
+        F.pockets(null);
         if (hk) {
           F.tag('Ручки');
           F.hw(true);

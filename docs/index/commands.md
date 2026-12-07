@@ -56,7 +56,7 @@
 | `КОРПУСНАЯ МЕБЕЛЬ` | cab, шкаф, корпус | cab | Шкаф или стеллаж: точка у стены | Интерьер → Мебель → «Шкаф» | `mkCab` | src/blocks/furniture/cabinets.js:871 | furniture | src/blocks/furniture/cabinets.js:950 |
 | `КРУГ` | c, circle, кр, круг | circle | Круг | Черчение → Рисование → «Круг» | `mkCircle` | src/blocks/commands/commands.js:176 | commands | src/blocks/commands/commands.js:1689 |
 | `КРЫША` | roof, крыша, кровля | roof | Крыша (визуальная): двускатная, вальмовая, односкатная, плоская — по стенам этажа или по точкам | Архитектура → Этажи и плиты → «Крыша» | `mkRoof` | src/blocks/building/slabs/roof.js:294 | building | src/blocks/building/slabs/roof.js:374 |
-| `КУХНЯ` | kitchen, кухня | kitchen | Кухня (конструктор модулей) | Интерьер → Мебель → «Кухня» | `mkKitchen` | src/blocks/furniture/kitchen.js:1912 | furniture | src/blocks/furniture/kitchen.js:2484 |
+| `КУХНЯ` | kitchen, кухня | kitchen | Кухня (конструктор модулей) | Интерьер → Мебель → «Кухня» | `mkKitchen` | src/blocks/furniture/kitchen.js:1937 | furniture | src/blocks/furniture/kitchen.js:2509 |
 | `ЛАН` | netline, utp, лан, витаяпара, кабельсети | netline | Сетевой кабель: UTP между роутером, коммутатором и точками доступа | Электрика → Слаботочка → «Кабель ЛАН» | `mkNetLine` | src/blocks/network/net-lines.js:148 | network | src/blocks/network/net-lines.js:194 |
 | `ЛЕСТНИЦА` | st, stair, лест, лестница | stair | Лестница | Архитектура → Лестницы → «Лестница» | `mkStair` | src/blocks/building/stairs/stairs.js:1584 | building | src/blocks/building/stairs/stairs.js:1930 |
 | `ЛУЧ` | ray, луч | ray |  | — | `mkXline()` | src/blocks/drafting/draw-commands.js:174 | drafting | src/blocks/drafting/draw-commands.js:568 |

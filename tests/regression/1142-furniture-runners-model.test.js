@@ -106,7 +106,27 @@
     near(lenOf(300) - lenOf(270), 30, 0.5, 'the length follows NL (270 → 300)');
     // --- 5. the cab modules are checked in the browser (1143: three.js groups)
     // --- 6. the kitchen: hinges and runners from the library
+    S.ents.length = 0;
+    const kk0 = addEnt({ type: 'kitchen', runs: [{ a: P(0, 0), b: P(3600, 0) }], cfg: kitDefaults(), mods: [], layer: ensureLayer('Мебель') });
+    kitAutofill(kk0);
+    const tris = (k_, grpRe) => {
+      const m_ = MB();
+      kitBuild(k_, m_, { anim: true });
+      let n = 0;
+      for (const q of m_.meshes()) if (!q.hw && q.grp && grpRe.test(q.grp)) n += q.pos.length / 9;
+      return n;
+    };
+    const doorGrp = /^k/;
+    const trisOld = tris(kk0, doorGrp);
+    const boxOld = (() => {
+      const m_ = MB();
+      kitBuild(kk0, m_, { anim: true });
+      return m_.meshes().filter(q => /Ящик \(корпус выдвижной\)/.test(q.tag || '')).length;
+    })();
+    ok(boxOld > 0, 'before the models: the plain grey box of the drawer in the animation');
     for (const id of ['blum-71m2580', 'blum-173h7100']) load(id);
+    ok(tris(kk0, doorGrp) > trisOld, 'hinge cups: round pockets in the doors of the kitchen (more triangles): ' + trisOld + ' → ' + tris(kk0, doorGrp));
+    for (const r of libModelsOf('furniture', 'drawer')) load(r.id);
     S.ents.length = 0;
     const k = addEnt({ type: 'kitchen', runs: [{ a: P(0, 0), b: P(3600, 0) }], cfg: kitDefaults(), mods: [], layer: ensureLayer('Мебель') });
     kitAutofill(k);
@@ -121,6 +141,8 @@
       ok(kms.some(q => q.grp === m.gid + 'M' && q.hw), 'kitchen middle rail ' + m.gid);
     }
     ok(kms.some(q => !q.grp && RN.test(q.tag || '') && q.hw), 'kitchen rails on the carcass');
+    ok(!kms.some(q => /Ящик \(корпус выдвижной\)/.test(q.tag || '')), 'the grey boxes are replaced by the model');
+    for (const m of kd) ok(kms.some(q => q.grp === m.gid && /TANDEMBOX/.test(q.tag || '') && q.hw), 'kitchen TANDEMBOX antaro in the group of the drawer ' + m.gid);
     const kdoors = Ak.moves.filter(m => m.kind === 'door');
     ok(kdoors.length >= 2, 'kitchen doors ' + kdoors.length);
     ok(kdoors.every(m => m.links && m.ang), 'kitchen doors go by their hinges (links by the angle)');
