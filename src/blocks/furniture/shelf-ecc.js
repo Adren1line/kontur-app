@@ -59,24 +59,26 @@ export function sfYs(depth) {
   return span >= 32 ? [yF, yF - span] : [yF, SF_FRONT];
 }
 /**
- * Specification rows [name, qty] of the supports for `n` shelves: the support and the screw (4 of each per shelf); the article is «уточнить» until the owner names it.
+ * Specification rows [name, qty] of the supports for `n` shelves: the support and the screw (`q` of each, 4 per shelf by default; the bill passes the number of the pin holes
+ * of the drilling); the article is «уточнить» until the owner names it.
  * @param {string} fix 'housing' | 'cam'
  * @param {number} n number of loose shelves
+ * @param {number} [q] number of supports (= screws)
  * @returns {Array<[string, number]>}
  */
-export function sfRows(fix, n) {
+export function sfRows(fix, n, q = n * 4) {
   const R = sfRecs(fix);
-  if (!R || !n) return [];
+  if (!R || !n || !q) return [];
   const a = R.sh.art || 'уточнить',
     b = R.scr.art || 'уточнить';
   return fix === 'housing'
     ? [
-        [`Полкодержатель эксцентриковый в пластиковом корпусе Ø20 (корпус + эксцентрик), арт. ${a}`, n * 4],
-        [`Штифт-винт 20 мм к полкодержателю эксцентриковому (резьба 11, Ø6,3), арт. ${b}`, n * 4]
+        [`Полкодержатель эксцентриковый в пластиковом корпусе Ø20 (корпус + эксцентрик), арт. ${a}`, q],
+        [`Штифт-винт 20 мм к полкодержателю эксцентриковому (резьба 11, Ø6,3), арт. ${b}`, q]
       ]
     : [
-        [`Полкодержатель эксцентриковый (стяжка): эксцентрик Ø15 × 12, арт. ${a}`, n * 4],
-        [`Шток к полкодержателю эксцентриковому 44 мм (тело 30, резьба Ø6,1 × 11), арт. ${b}`, n * 4]
+        [`Полкодержатель эксцентриковый (стяжка): эксцентрик Ø15 × 12, арт. ${a}`, q],
+        [`Шток к полкодержателю эксцентриковому 44 мм (тело 30, резьба Ø6,1 × 11), арт. ${b}`, q]
       ];
 }
 /**

@@ -20,7 +20,9 @@ import { DEVK } from '../routing/index.js';
 import { cR, esc, openWindow, xGroups } from '../uikit/index.js';
 import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
+import { BLUM_DR, BLUM_NL, cabParts, hingesFor } from './cabinets.js';
+import { dr3Box, dr3Screws } from './drill-3d.js';
+import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
   hwCupPockets,
@@ -33,13 +35,14 @@ import {
   hwPutDrawer,
   hwPutHinges,
   hwPutRunners,
+  hwReady,
   hwRunnerModel
 } from './hw-models.js';
 import { K3, drawKitchen3D, k3Btns, k3Draw } from './kitchen-3d.js';
 import { KFS, KHC, kitApplianceShape, kitFrontPanel, kitGola, kitHandleShape, kitSub } from './kitchen-fronts.js';
 import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
 import { oaRotX, oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
-import { partCarcass, partCol, partsEditor, partsMesh } from './parts-editor.js';
+import { partCarcass, partCol, partsEditor, partsMesh, partsToCut } from './parts-editor.js';
 
 /* кухня: зона по стенам (прямая, Г, П), модули в отдельном конструкторе — нижние, навесные, пеналы, техника;
    столешница, цоколь, фартук; фурнитура Blum (CLIP top BLUMOTION, LEGRABOX/TANDEMBOX, AVENTOS) и Häfele (опоры, навесы, Gola, LeMans) */
@@ -445,6 +448,219 @@ function kitSinkOwn(sk) {
 }
 /** Winding flip of a run frame: true when its frame (x along the run, y from the wall) is mirrored. */
 const kitXFlip = r => r.u.x * r.n.y - r.u.y * r.n.x < 0;
+/** Config of the pseudo cabinet of a kitchen module (cabParts): the same carcass for the cutting list, the drawings, the 3D and the drilling. */
+function kitUnitCfg(e, it) {
+  const c = e.cfg,
+    m = it.m,
+    k = m.kind,
+    w = +m.w;
+  const cd = ((it.r && it.r.depth) || c.depth) - 40;
+  if (it.row === 'low') {
+    const tall = it.tall;
+    return {
+      w,
+      h: tall ? c.wallZ + c.wallH - c.legs : c.baseH,
+      d: cd,
+      t: 16,
+      sec: 1,
+      doors: false,
+      fills: ['shelves'],
+      nf: [/b_door|b_corner|t_store/.test(k) ? 1 : tall ? 3 : 0],
+      back: k === 'b_sink' ? 'none' : 'hdf',
+      plinth: 0,
+      legs: false,
+      drawer: c.drawer,
+      handle: c.handle,
+      col: c.ccol,
+      fcol: c.fcol,
+      kitchen: true
+    };
+  }
+  return {
+    w,
+    h: c.wallH,
+    d: c.wallD,
+    t: 16,
+    sec: 1,
+    doors: false,
+    fills: ['shelves'],
+    nf: [k === 'w_hood' ? 0 : 1],
+    back: 'hdf',
+    plinth: 0,
+    legs: false,
+    drawer: c.drawer,
+    handle: c.handle,
+    col: c.ccol,
+    fcol: c.fcol
+  };
+}
+/**
+ * The unit of a kitchen module: the carcass (sides, bottom, roof or rails, back, shelves — cabParts), the fronts and the drawer boxes, with the boxes in the coordinates of the module
+ * (x along the run from the module, y from the wall, z from the legs / the wall row). The cutting list, the drawings, the drilling, the 3D (kitBuild) and the bill (kitHardware) take
+ * the parts of this one list. `nobuild` marks a module without a carcass of its own (own parts, an open hood): its holes are not in the bill.
+ * @param {object} e kitchen element
+ * @param {object} it item of kitLayout
+ * @param {number} n number of the unit in the drawing set
+ * @returns {object} unit { name, c, R, parts, mod, it, no, nobuild }
+ */
+export function kitUnit(e, it, n) {
+  const c = e.cfg,
+    k = it.m.kind;
+  const cc = kitUnitCfg(e, it);
+  // a hood module stands higher over a gas hob; the open shelf has no back
+  const zOff = it.row === 'up' && k === 'w_hood' ? kitHoodCab(e, it.m) - c.wallZ : 0;
+  if (zOff) cc.h = c.wallH - zOff;
+  if (k === 'w_open') cc.back = 'none';
+  const R = cabParts(cc);
+  const U = {
+    name: `М${n} · ${KM[k].n} ${it.m.w}${it.m.parts ? ' (свои детали)' : ''}`,
+    c: cc,
+    R,
+    parts: R.parts.map(p => ({ ...p })),
+    mod: it.m.id,
+    it,
+    no: n
+  };
+  if (it.m.parts) {
+    // own parts: exactly as drawn in the constructor
+    U.parts = partsToCut(it.m.parts, it.row === 'low' ? 0 : c.wallZ);
+    U.nobuild = true;
+    return U;
+  }
+  if (zOff)
+    for (const p of U.parts)
+      if (p.box) p.box = [p.box[0], p.box[1], p.box[2] + zOff, p.box[3], p.box[4], p.box[5] + zOff];
+  if (it.row === 'up' && k === 'w_hood' && ['dome', 'incl', 'ceil'].includes(kitHoodT(e, it.m))) {
+    // an open hood (dome, inclined, in the ceiling) has no cabinet
+    U.parts = U.parts.filter(p => p.grp !== 'Корпус');
+    U.nobuild = true;
+  }
+  if (it.row === 'low' && !it.tall) {
+    U.parts = U.parts.filter(p => p.name !== 'Крыша');
+    const rail = (y0, y1) => ({
+      name: 'Царга (планка) верхняя',
+      L: cc.w - 2 * cc.t,
+      W: 100,
+      t: cc.t,
+      mat: 'ldsp',
+      edge: 'Д1 0,4 мм',
+      box: [cc.t, y0, cc.h - cc.t, cc.w - cc.t, y1, cc.h],
+      qty: 1,
+      grp: 'Корпус'
+    });
+    U.parts.push(rail(0, 100), rail(cc.d - 100, cc.d));
+  }
+  // fronts and drawer boxes from the kitchen layout
+  for (const f of kitFrontsOf(e, it)) {
+    const H_ = Math.round(f.z1 - f.z0),
+      W_ = Math.round(f.x1 - f.x0);
+    if (f.tech) continue;
+    U.parts.push({
+      name:
+        f.kind === 'door'
+          ? 'Фасад распашной'
+          : f.kind === 'drawer'
+            ? 'Фасад ящика'
+            : f.kind === 'flap'
+              ? 'Фасад подъёмный'
+              : f.kind === 'dw'
+                ? 'Фасад ПММ (на петлях ПММ)'
+                : f.kind === 'glass'
+                  ? 'Дверь стеклянная (рамка)'
+                  : 'Панель глухая углового модуля',
+      L: H_,
+      W: W_,
+      t: 18,
+      mat: 'front',
+      edge: 'по периметру 2 мм',
+      box: [
+        f.x0,
+        cc.d,
+        f.z0 - (it.row === 'low' ? c.legs : c.wallZ),
+        f.x1,
+        cc.d + 18,
+        f.z1 - (it.row === 'low' ? c.legs : c.wallZ)
+      ],
+      qty: 1,
+      grp: 'Фасады',
+      hinge: f.hinge
+    });
+    if (f.kind === 'drawer') {
+      const NL = BLUM_NL(cc.d);
+      const LW = cc.w - 2 * cc.t;
+      const bh = Math.min(186, Math.max(90, H_ - 60));
+      U.parts.push(
+        {
+          name: 'Дно ящика ЛДСП 16 (по формуле Blum)',
+          L: NL - 10,
+          W: LW - (cc.drawer === 'legrabox' ? 35 : cc.drawer === 'tandembox' ? 75 : 42),
+          t: 16,
+          mat: 'ldsp',
+          edge: '',
+          qty: 1,
+          grp: 'Ящики'
+        },
+        {
+          name: 'Задняя стенка ящика ЛДСП 16',
+          L: LW - (cc.drawer === 'legrabox' ? 38 : 87),
+          W: bh - 30,
+          t: 16,
+          mat: 'ldsp',
+          edge: '',
+          qty: 1,
+          grp: 'Ящики'
+        }
+      );
+    }
+  }
+  return U;
+}
+/**
+ * The drilling of the kitchen (the same holes as the drawings): every module with a carcass of its own is drilled as the unit of kitUnit, the counts are summed.
+ * The bill (kitHardware) takes the fasteners from `N`, the 3D (kitBuild) cuts the bores of `items` into the panels.
+ * @param {object} e kitchen element
+ * @param {object} [L] kitLayout(e)
+ * @returns {{ N: object, join: string, items: Map<object, object> }} `items`: item of the layout → unit with `holes` in its parts
+ */
+function kitDrill(e, L = kitLayout(e)) {
+  const c = e.cfg,
+    join = c.join === 'minifix' ? 'minifix' : 'conf';
+  const N = {},
+    items = new Map();
+  for (const it of L.items) {
+    const k = it.m.kind;
+    if (k === 'gap' || k === 'wgap' || kmFS(k)) continue;
+    const U = kitUnit(e, it, 0);
+    if (U.nobuild) continue;
+    const n = drillUnit(U, { join, shelfFix: '', handle: c.handle, hSize: 160, wallUnit: it.row !== 'low' });
+    for (const [kk, v] of Object.entries(n)) N[kk] = (N[kk] || 0) + v;
+    items.set(it, U);
+  }
+  return { N, join, items };
+}
+/**
+ * The carcass of a module into the sub-builder `F` (x along the module): the panels of the unit with the bores of its drilling near the camera, the confirmats in the bores.
+ * @param {object} F sub-builder (kitSub)
+ * @param {object} U unit of kitDrill
+ * @param {string} tag tag of the panels
+ * @param {number} zb height of the unit's zero above the floor, mm
+ * @param {string} col colour of the panels
+ */
+function kitCarcassPut(F, U, tag, zb, col) {
+  if (!U) return;
+  const bores = drBores(
+    U.parts.filter(p => p.box && p.grp === 'Корпус'),
+    [0, 0, zb]
+  );
+  for (const p of U.parts) {
+    if (!p.box || p.grp !== 'Корпус') continue;
+    const b = p.box;
+    F.tag(p.name === 'Полка' ? 'Полка' : tag);
+    dr3Box(F, [b[0], b[1], b[2] + zb, b[3], b[4], b[5] + zb], p.mat === 'hdf' ? '#d8d0c2' : col, bores.get(p));
+  }
+  F.tag(tag);
+  dr3Screws(F, bores, col);
+}
 /** Sink of a module: type, mounting, material (the kitchen's material by default). */
 function kitSink(e, m) {
   return {
@@ -613,6 +829,8 @@ export function kitBuild(e, mb, o) {
   const zt = c.legs + c.baseH;
   const BK = '#16181b';
   const SUBS = [];
+  // the drilling of the carcasses: the bores of the panels and the confirmats (the same holes as the drawings and the bill)
+  const DRL = kitDrill(e, L);
   for (const it of L.items) {
     const m = it.m,
       k = m.kind,
@@ -641,16 +859,13 @@ export function kitBuild(e, mb, o) {
       }
       const H = it.tall ? c.wallZ + c.wallH : zt;
       if (!custom) {
-        mb.tag(it.tall ? 'Пенал (корпус ЛДСП 16)' : 'Корпус нижний (ЛДСП 16)');
-        B(0, 0, c.legs, 16, cd, H, c.ccol);
-        B(w - 16, 0, c.legs, w, cd, H, c.ccol);
-        B(16, 0, c.legs, w - 16, cd, c.legs + 16, c.ccol);
-        if (it.tall) B(16, 0, H - 16, w - 16, cd, H, c.ccol);
-        else {
-          B(16, cd - 100, zt - 16, w - 16, cd, zt, c.ccol);
-          B(16, 0, zt - 16, w - 16, 100, zt, c.ccol);
-        }
-        B(2, -3, c.legs + 2, w - 2, 0, H - 2, '#d8d0c2');
+        kitCarcassPut(
+          SB.F,
+          DRL.items.get(it),
+          it.tall ? 'Пенал (корпус ЛДСП 16)' : 'Корпус нижний (ЛДСП 16)',
+          c.legs,
+          c.ccol
+        );
         mb.tag('Опоры Häfele + цоколь');
         // the legs: the model of the adjustable leg under the bottom (the number as in the bill: 4, from 900 mm wide 6); the front ones stand behind the plinth
         hwLegsPut(mb, [it.s0, 0, it.s0 + w, cd], 0, c.legs, { yb: 100, mid: w > 900, map: xf, flip: kitXFlip(it.r) });
@@ -779,16 +994,7 @@ export function kitBuild(e, mb, o) {
       const z0 = k === 'w_hood' ? kitHoodCab(e, m) : c.wallZ,
         z1 = c.wallZ + c.wallH,
         d = c.wallD;
-      mb.tag('Корпус навесной (ЛДСП 16)');
-      B(0, 0, z0, 16, d, z1, c.ccol);
-      B(w - 16, 0, z0, w, d, z1, c.ccol);
-      B(16, 0, z0, w - 16, d, z0 + 16, c.ccol);
-      B(16, 0, z1 - 16, w - 16, d, z1, c.ccol);
-      if (k !== 'w_open') B(2, -3, z0 + 2, w - 2, 0, z1 - 2, '#d8d0c2');
-      else {
-        mb.tag('Полка');
-        B(16, 0, (z0 + z1) / 2 - 8, w - 16, d - 10, (z0 + z1) / 2 + 8, c.ccol);
-      }
+      kitCarcassPut(SB.F, DRL.items.get(it), 'Корпус навесной (ЛДСП 16)', c.wallZ, c.ccol);
       if (k === 'w_hood') {
         const ht = kitHoodT(e, m);
         if (ht === 'built') {
@@ -1228,7 +1434,9 @@ export const kitModelsReady = () => [
   libModelReady((libModelDef('plumbing', 'ksink') || {}).id),
   libModelReady((libModelDef('plumbing', 'kmix') || {}).id),
   libModelReady((libModelDef('furniture', 'kitchob') || {}).id),
-  libModelReady((libModelDef('furniture', 'leg') || {}).id)
+  libModelReady((libModelDef('furniture', 'leg') || {}).id),
+  // the confirmats and the caps of the carcass (drill-3d.js) and the other Blum models come as files: the 3D is rebuilt when one arrives
+  hwReady()
 ];
 /** Hobs: induction, flex, gas with grates, domino, induction with a built-in hood. */
 function kitHobMesh(mb, e, it, B, xf, zs) {
@@ -1535,6 +1743,10 @@ export function kitHardware(e) {
     if (it.row === 'up' && k === 'w_hood') add_(`Вытяжка: ${HOOD_T[kitHoodT(e, it.m)]}`, 1);
     if (k === 'b_bottle') add_('Бутылочница выдвижная Häfele (каркас + направляющие)', 1);
   }
+  // the fasteners: the holes of the drilling (the same as in the 3D and in the drawings)
+  const D = kitDrill(e, L);
+  if (D.N.pin) add_('Полкодержатель Ø5 (под переставные полки)', D.N.pin);
+  for (const [n, q, u] of drRows([], D.N, D.join)) add_(n, q, u);
   if (c.handle === 'gola') {
     const Lm =
       L.items

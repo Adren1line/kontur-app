@@ -109,6 +109,7 @@ export function drillUnit(U, opts = {}) {
     cam: 0,
     dowel: 0,
     pin: 0,
+    pinShoe: 0,
     cups: 0,
     plates: 0,
     run: 0,
@@ -255,6 +256,7 @@ export function drillUnit(U, opts = {}) {
           });
           N.pin++;
           N.ecc++;
+          if (/обувная/.test(sh.name)) N.pinShoe++;
         }
       }
       continue;
@@ -277,6 +279,7 @@ export function drillUnit(U, opts = {}) {
           k: 'pin'
         });
         N.pin++;
+        if (/обувная/.test(sh.name)) N.pinShoe++;
       }
     }
   }
@@ -400,6 +403,20 @@ export function drHardware(N, join) {
   add_('Евровинт 6,3×16 (монтажные планки, направляющие)', N.plates * 2 + N.run);
   add_('Винт М4×25 для ручек', N.hdlScrews);
   return out;
+}
+/** Names of the hardware rows that the drilling counts (drHardware): a row of the item's own list with such a name is replaced by the drilled count. */
+const DR_ROW =
+  /^(Конфирмат|Заглушка конфирмата|Эксцентрик Minifix|Шток эксцентрика|Заглушка эксцентрика|Шкант 8×30|Евровинт|Винт М4×25)/;
+/**
+ * The hardware rows of an item with the fasteners from the drilling: the rows of `rows` ([name, qty, unit]) that drHardware counts (confirmats and caps, eccentrics, dowels,
+ * Eurovint screws, handle screws) are dropped and the rows of drHardware(N, join) stand in their place, so the bill, the drawing set and the 3D show one number (the holes).
+ * @param {Array<[string, number, string]>} rows rows of the item
+ * @param {object} N counts of drillUnit (summed over the item)
+ * @param {string} join 'conf' | 'minifix'
+ * @returns {Array<[string, number, string]>}
+ */
+export function drRows(rows, N, join) {
+  return rows.filter(r => !DR_ROW.test(r[0])).concat(drHardware(N, join));
 }
 /** The drilling of all parts as CSV (one line per hole) for the machine operator. */
 export function drCSV(M) {

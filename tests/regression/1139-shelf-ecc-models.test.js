@@ -158,7 +158,7 @@
     // the cab module (cabinets.js): the same supports and rows
     const cab = { ...cbDefaults('wardrobe'), shelfFix: 'cam' };
     const Rc = cabParts(cab),
-      nsc = Rc.parts.filter(p => /^Полка/.test(p.name)).reduce((a, p) => a + p.qty, 0);
+      nsc = Rc.parts.filter(p => /^Полка/.test(p.name) && !/над штангой|стационарн/.test(p.name)).reduce((a, p) => a + p.qty, 0);
     ok(nsc > 0, 'cab shelves ' + nsc);
     const hc = cabHardware(cab, Rc);
     ok(hc.some(r => /Полкодержатель эксцентриковый \(стяжка\)/.test(r[0]) && r[1] === nsc * 4) && !hc.some(r => /Häfele \(4 шт/.test(r[0])), 'cab rows ' + JSON.stringify(hc.map(r => r[0])));

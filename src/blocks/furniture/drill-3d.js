@@ -26,7 +26,7 @@ function dr3Recs() {
  * @param {number[]} [off] offset [dx, dy, dz]
  * @returns {Map<object, object[]>} part → bores
  */
-export function dr3Drill(parts, opts, off) {
+function dr3Drill(parts, opts, off) {
   drillUnit({ parts }, opts);
   return drBores(parts, off);
 }

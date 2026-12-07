@@ -17,7 +17,8 @@ import { LP, devF, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { dr3Box, dr3Drill, dr3Screws } from './drill-3d.js';
+import { dr3Box, dr3Screws } from './drill-3d.js';
+import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
   HW_DMP,
@@ -364,8 +365,23 @@ function cabDrawerExtras(c, mb, R, f, servoDone) {
     }
   }
 }
+/**
+ * The drilling of a cabinet module (the same holes for the drawings, the 3D and the bill): the holes are written to the parts of `R`, the drilled copies go to the 3D.
+ * @param {object} c config of the module
+ * @param {{ parts: object[] }} R parts of cabParts
+ * @returns {{ N: object, join: string, W: object[] }} `W` — copies of the parts with `box` and `holes` (`_src` — the part of `R`)
+ */
+export function cabDrill(c, R) {
+  const join = c.join === 'minifix' ? 'minifix' : 'conf';
+  const W = R.parts.filter(p => p.box).map(p => ({ ...p, _src: p }));
+  const N = drillUnit({ parts: W }, { join, shelfFix: c.shelfFix, handle: c.handle });
+  for (const w of W) w._src.holes = w.holes || [];
+  return { N, join, W };
+}
+/** Bill of the hardware of a module: the fasteners and the shelf supports are counted from the drilling (cabDrill), the rest from the geometry. */
 export function cabHardware(c, R) {
   if (c.own) return sheetHardware(c, R);
+  const D = cabDrill(c, R);
   const out = [];
   const add_ = (n, q, u = 'шт') => {
     if (q) out.push([n, q, u]);
@@ -396,16 +412,17 @@ export function cabHardware(c, R) {
     drw.map(f => ({ NL: f.NL, sec: f.sec }))
   ))
     add_(n, q);
-  const nsh = R.parts.filter(p => /^Полка/.test(p.name)).reduce((a, p) => a + p.qty, 0);
-  if (sfFix(c) && sfRows(c.shelfFix, nsh).length) for (const [n, q] of sfRows(c.shelfFix, nsh)) add_(n, q);
-  else add_('Полкодержатель Häfele (4 шт на полку)', nsh * 4);
+  // the supports under the loose shelves: the pin holes of the drilling
+  const pins = D.N.pin;
+  if (sfFix(c) && sfRows(c.shelfFix, 1, pins).length) for (const [n, q] of sfRows(c.shelfFix, 1, pins)) add_(n, q);
+  else add_('Полкодержатель Häfele (4 шт на полку)', pins);
   for (const r of rods) add_(`Штанга Häfele овальная 30×15, L=${Math.round(r.x1 - r.x0)} + 2 держателя`, 1);
   if (c.legs || c.kitchen) add_('Опора регулируемая Häfele 100–150 мм', c.kitchen ? (c.w >= 600 ? 4 : 4) : 4);
   if (c.handle === 'bar' || c.handle === 'knob')
     add_(c.handle === 'bar' ? 'Ручка-скоба Häfele (м/о 128/160)' : 'Ручка-кнопка Häfele', doors.length + drw.length);
-  add_('Конфирмат 7×50', 8 + (R.sec - 1) * 4 + R.parts.filter(p => p.name === 'Полка над штангой').length * 4);
   add_('Гвозди/саморезы для ХДФ', Math.ceil(((c.w + c.h) * 2) / 150));
-  return out;
+  // the connectors, the screws of the plates and the runners, the screws of the handles: the holes of the drilling
+  return out.concat(drRows([], D.N, D.join));
 }
 /**
  * The meshes of a corpus into `mb`. With `A` ({ anim, xf, moves, extra }) the doors and drawer fronts are built closed in groups of their own
@@ -421,14 +438,9 @@ function cabBuild(c, mb, R, A) {
     return;
   }
   // the drilling in 3D (drill-3d.js): the holes of the parts are cut into the panels, the confirmats stand in them
-  const drW = R.parts.filter(p => p.box).map(p => ({ ...p, _src: p })),
+  const { W: drW } = cabDrill(c, R),
     drB = new Map();
-  for (const [w, list] of dr3Drill(
-    drW,
-    { join: c.join === 'minifix' ? 'minifix' : 'conf', shelfFix: c.shelfFix, handle: c.handle },
-    [0, 0, 0]
-  ))
-    drB.set(w._src, list);
+  for (const [w, list] of drBores(drW, [0, 0, 0])) drB.set(w._src, list);
   for (const p of R.parts) {
     if (p.grp === 'Фасады') continue;
     mb.tag(p.name);
@@ -445,9 +457,8 @@ function cabBuild(c, mb, R, A) {
       );
       if (fi >= 0) mb.grp('c' + fi);
     }
-    mb.box(b[0], b[1], b[2], b[3], b[4], b[5], p.mat === 'hdf' ? '#d8d0c2' : p.grp === 'Ящики' ? '#e7e2da' : col);
-    if (A) mb.grp('');
     dr3Box(mb, b, p.mat === 'hdf' ? '#d8d0c2' : p.grp === 'Ящики' ? '#e7e2da' : col, drB.get(p));
+    if (A) mb.grp('');
     // eccentric supports of the shelves (cfg.shelfFix, shelf-ecc.js)
     if (
       sfFix(c) &&

@@ -12,11 +12,11 @@ import { byId, doorDrawModel, doorSheets } from '../building/index.js';
 import { filesState, furnCad, furnCad11, saveCad, saveCnc, zipStore } from '../io/index.js';
 import { esc, log, openWindow } from '../uikit/index.js';
 import { asmSheets } from './asm-sheets.js';
-import { BLUM_NL, CBK, cabHardware, cabParts, hingeCount, hingesFor } from './cabinets.js';
+import { CBK, cabDrill, cabHardware, cabParts, hingeCount, hingesFor } from './cabinets.js';
 import { cwGeneral, cwGeneralInside } from './casework-ui.js';
-import { DR_JOIN, DR_K, drCSV, drHardware, drSig, drillUnit } from './drilling.js';
-import { KD, KM, kitEndParts, kitFrontsOf, kitHardware, kitLayout, kmFS } from './kitchen.js';
-import { partsToCut } from './parts-editor.js';
+import { cwDrill } from './casework.js';
+import { DR_JOIN, DR_K, drCSV, drRows, drSig, drillUnit } from './drilling.js';
+import { KD, kitEndParts, kitFrontsOf, kitHardware, kitLayout, kitUnit, kmFS } from './kitchen.js';
 import { fdGeneralPlan } from './sheet-island.js';
 
 /* корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой,
@@ -44,151 +44,17 @@ function cabFurnUnit(c, name) {
   const R = cabParts(c);
   return { name, c, R, parts: R.parts.map(p => ({ ...p })) };
 }
-function kitUnitCfg(e, it) {
-  const c = e.cfg,
-    m = it.m,
-    k = m.kind,
-    w = +m.w;
-  const cd = ((it.r && it.r.depth) || c.depth) - 40;
-  if (it.row === 'low') {
-    const tall = it.tall;
-    return {
-      w,
-      h: tall ? c.wallZ + c.wallH - c.legs : c.baseH,
-      d: cd,
-      t: 16,
-      sec: 1,
-      doors: false,
-      fills: ['shelves'],
-      nf: [/b_door|b_corner|t_store/.test(k) ? 1 : tall ? 3 : 0],
-      back: k === 'b_sink' ? 'none' : 'hdf',
-      plinth: 0,
-      legs: false,
-      drawer: c.drawer,
-      handle: c.handle,
-      col: c.ccol,
-      fcol: c.fcol,
-      kitchen: true
-    };
-  }
-  return {
-    w,
-    h: c.wallH,
-    d: c.wallD,
-    t: 16,
-    sec: 1,
-    doors: false,
-    fills: ['shelves'],
-    nf: [k === 'w_hood' ? 0 : 1],
-    back: 'hdf',
-    plinth: 0,
-    legs: false,
-    drawer: c.drawer,
-    handle: c.handle,
-    col: c.ccol,
-    fcol: c.fcol
-  };
-}
 /** Units of the drawing model of a kitchen (or of the pseudo kitchen of an island): modules with fronts and drawer boxes, and the decorative ends. */
 export function kitFurnUnits(e) {
-  const L = kitLayout(e),
-    c = e.cfg;
+  const L = kitLayout(e);
   const out = [];
   let n = 0;
   for (const it of L.items) {
     const k = it.m.kind;
     if (k === 'gap' || k === 'wgap' || (kmFS(k) && !it.m.parts)) continue;
-    n++;
-    const cc = kitUnitCfg(e, it);
-    const U = cabFurnUnit(cc, `М${n} · ${KM[k].n} ${it.m.w}${it.m.parts ? ' (свои детали)' : ''}`);
-    U.mod = it.m.id;
-    U.it = it;
-    U.no = n;
-    if (it.m.parts) {
-      // own parts: exactly as drawn in the constructor
-      U.parts = partsToCut(it.m.parts, it.row === 'low' ? 0 : c.wallZ);
-      out.push(U);
-      continue;
-    }
-    if (it.row === 'low' && !it.tall) {
-      U.parts = U.parts.filter(p => p.name !== 'Крыша');
-      U.parts.push({
-        name: 'Царга (планка) верхняя',
-        L: cc.w - 2 * cc.t,
-        W: 100,
-        t: cc.t,
-        mat: 'ldsp',
-        edge: 'Д1 0,4 мм',
-        box: [cc.t, 0, cc.h - cc.t, cc.w - cc.t, 100, cc.h],
-        qty: 2,
-        grp: 'Корпус'
-      });
-    }
-    // fronts and drawer boxes from the kitchen layout
-    for (const f of kitFrontsOf(e, it)) {
-      const H_ = Math.round(f.z1 - f.z0),
-        W_ = Math.round(f.x1 - f.x0);
-      if (f.tech) continue;
-      U.parts.push({
-        name:
-          f.kind === 'door'
-            ? 'Фасад распашной'
-            : f.kind === 'drawer'
-              ? 'Фасад ящика'
-              : f.kind === 'flap'
-                ? 'Фасад подъёмный'
-                : f.kind === 'dw'
-                  ? 'Фасад ПММ (на петлях ПММ)'
-                  : f.kind === 'glass'
-                    ? 'Дверь стеклянная (рамка)'
-                    : 'Панель глухая углового модуля',
-        L: H_,
-        W: W_,
-        t: 18,
-        mat: 'front',
-        edge: 'по периметру 2 мм',
-        box: [
-          f.x0,
-          cc.d,
-          f.z0 - (it.row === 'low' ? c.legs : c.wallZ),
-          f.x1,
-          cc.d + 18,
-          f.z1 - (it.row === 'low' ? c.legs : c.wallZ)
-        ],
-        qty: 1,
-        grp: 'Фасады',
-        hinge: f.hinge
-      });
-      if (f.kind === 'drawer') {
-        const NL = BLUM_NL(cc.d);
-        const LW = cc.w - 2 * cc.t;
-        const bh = Math.min(186, Math.max(90, H_ - 60));
-        U.parts.push(
-          {
-            name: 'Дно ящика ЛДСП 16 (по формуле Blum)',
-            L: NL - 10,
-            W: LW - (cc.drawer === 'legrabox' ? 35 : cc.drawer === 'tandembox' ? 75 : 42),
-            t: 16,
-            mat: 'ldsp',
-            edge: '',
-            qty: 1,
-            grp: 'Ящики'
-          },
-          {
-            name: 'Задняя стенка ящика ЛДСП 16',
-            L: LW - (cc.drawer === 'legrabox' ? 38 : 87),
-            W: bh - 30,
-            t: 16,
-            mat: 'ldsp',
-            edge: '',
-            qty: 1,
-            grp: 'Ящики'
-          }
-        );
-      }
-    }
-    out.push(U);
+    out.push(kitUnit(e, it, ++n));
   }
+  const c = e.cfg;
   const ends = kitEndParts(e);
   if (ends.length) {
     n++;
@@ -251,29 +117,15 @@ export function furnModel(kind, id) {
     handle: cfg.handle,
     hSize: kind === 'casework' ? cfg.hSize : kind === 'kitchen' ? 160 : 0
   };
-  if (kind === 'casework') {
-    // one carcass along each run: the sections share partitions, so they are drilled together
-    const groups = new Map();
+  // the fasteners of the bill are the holes of this drilling: cwHardware, cabHardware and kitHardware count them from the same drilling as the 3D
+  if (kind === 'casework') sumN(cwDrill(e, units).N);
+  else if (kind === 'cab') sumN(cabDrill(cfg, units[0]).N);
+  else
     for (const U of units) {
-      const R = U.S_ ? U.S_.R : U.R;
-      const dx = U.S_ ? U.S_.b0 : R ? R.xs0 : 0;
-      if (!groups.has(R)) groups.set(R, []);
-      for (const p of U.parts) groups.get(R).push({ p, dx });
+      const N = drillUnit(U, { ...dOpts, wallUnit: !!(U.it && U.it.row !== 'low') });
+      if (!U.nobuild) sumN(N); // an own module and an open hood are not drawn with a carcass: their holes are not in the bill
     }
-    for (const L of groups.values()) {
-      const W = L.map(({ p, dx }) => ({
-        ...p,
-        box: p.box ? [p.box[0] + dx, p.box[1], p.box[2], p.box[3] + dx, p.box[4], p.box[5]] : null,
-        _src: p
-      }));
-      sumN(drillUnit({ parts: W }, dOpts));
-      for (const w of W) w._src.holes = w.holes || [];
-    }
-  } else for (const U of units) sumN(drillUnit(U, { ...dOpts, wallUnit: !!(U.it && U.it.row !== 'low') }));
-  hw = hw.filter(h => !/^Конфирмат/.test(h[0])).concat(drHardware(NT, join));
-  // shelf pins counted from the drilling when the item's own list has no such row (the kitchen)
-  if (NT.pin && !hw.some(h => /Полкодержатель/.test(h[0])))
-    hw.push(['Полкодержатель Ø5 (под переставные полки)', NT.pin, 'шт']);
+  if (kind === 'cab' && cfg.own) hw = drRows(hw, NT, join); // an own item of sheets: its bill is its own formulas, the drawing counts the holes
   // positions: identical parts (with identical drilling) share a number
   const pos = new Map();
   let np = 0;

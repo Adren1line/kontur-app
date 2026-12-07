@@ -2107,5 +2107,14 @@
   ],
   "1147-drill-bores-browser.test.js": [
     "furniture"
+  ],
+  "1148-bill-by-drilling.test.js": [
+    "furniture"
+  ],
+  "1149-kitchen-drilling.test.js": [
+    "furniture"
+  ],
+  "1150-kitchen-drilling-browser.test.js": [
+    "furniture"
   ]
 }

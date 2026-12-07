@@ -27,7 +27,8 @@ import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openCasework } from './casework-ui.js';
-import { dr3Box, dr3Drill, dr3Screws } from './drill-3d.js';
+import { dr3Box, dr3Screws } from './drill-3d.js';
+import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
   hwCupPockets,
@@ -1015,8 +1016,42 @@ function cwHinges(f) {
 function cwFrontKg(f) {
   return (((f.x1 - f.x0) * (f.z1 - f.z0)) / 1e6) * (f.ft ? f.ft.kg : 11.5);
 }
+/**
+ * The drilling of a casework item: one carcass along each run (the sections of a run share partitions, so they are drilled together), the same for the drawings, the 3D and the bill.
+ * The holes are written to the parts of `U` (`p.holes`); returns the summed counts of drillUnit and the drilled copies of the parts per run (their boxes shifted to the run).
+ * @param {object} e casework element
+ * @param {object[]} U units of cwUnits
+ * @returns {{ N: object, join: string, groups: Array<{ R: object, W: object[] }> }} `W` — copies of the parts with `box`, `holes` and `_src` (the part of `U`)
+ */
+export function cwDrill(e, U) {
+  const c = e.cfg,
+    join = c.join === 'minifix' ? 'minifix' : 'conf';
+  const byR = new Map();
+  for (const u of U) {
+    const R = u.extra ? u.R : u.S_.R,
+      dx = u.extra ? R.xs0 : u.S_.b0;
+    if (!byR.has(R)) byR.set(R, []);
+    for (const p of u.parts) if (p.box) byR.get(R).push({ p, dx });
+  }
+  const N = {},
+    groups = [];
+  for (const [R, L] of byR) {
+    const W = L.map(({ p, dx }) => ({
+      ...p,
+      box: [p.box[0] + dx, p.box[1], p.box[2], p.box[3] + dx, p.box[4], p.box[5]],
+      _src: p
+    }));
+    const n = drillUnit({ parts: W }, { join, shelfFix: c.shelfFix, handle: c.handle, hSize: c.hSize });
+    for (const [k, v] of Object.entries(n)) N[k] = (N[k] || 0) + v;
+    for (const w of W) w._src.holes = w.holes || [];
+    groups.push({ R, W });
+  }
+  return { N, join, groups };
+}
+/** Bill of the hardware of a casework item: the fasteners and the supports are counted from the drilling (cwDrill), the rest from the geometry. */
 export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
   const c = e.cfg;
+  const D = cwDrill(e, U);
   const H = new Map();
   const add_ = (n, q, u = 'шт') => {
     if (!q) return;
@@ -1061,20 +1096,14 @@ export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
       add_(`Брючница выдвижная Häfele, ширина ${Math.round(it.x1 - it.x0)} мм, NL ${BLUM_NL(G.Dc - 10)}`, 1);
     if (it.kind === 'basket') add_(`Корзина сетчатая выдвижная ${Math.round(it.x1 - it.x0)} мм + направляющие`, 1);
   }
-  let sh = 0,
-    shoes = 0,
-    fixed = 0;
-  for (const u of U)
-    for (const p of u.parts) {
-      if (p.name === 'Полка') sh += p.qty;
-      if (/обувная/.test(p.name)) shoes += p.qty;
-      if (p.name === 'Полка стационарная') fixed += p.qty;
-    }
-  if (sfFix(c) && sfRows(c.shelfFix, sh).length) for (const [n, q] of sfRows(c.shelfFix, sh)) add_(n, q);
-  else add_('Полкодержатель Häfele (4 шт. на полку)', sh * 4);
-  add_('Полкодержатель наклонный для обувной полки (пара)', shoes * 2);
-  const vert = G.secs.length + (c.build === 'modules' ? G.secs.length : G.runs.length);
-  add_('Конфирмат 7×50 (+ заглушки)', vert * 8 + fixed * 4);
+  // the supports under the loose shelves: the pin holes of the drilling (the shoe shelves have holders of their own: a pair per two holes)
+  const pins = D.N.pin - D.N.pinShoe;
+  if (sfFix(c) && sfRows(c.shelfFix, pins ? 1 : 0, pins).length)
+    for (const [n, q] of sfRows(c.shelfFix, 1, pins)) add_(n, q);
+  else add_('Полкодержатель Häfele (4 шт. на полку)', pins);
+  add_('Полкодержатель наклонный для обувной полки (пара)', D.N.pinShoe / 2);
+  // the connectors, the screws of the plates and the runners, the screws of the handles: the holes of the drilling
+  for (const [n, q, u] of drRows([], D.N, D.join)) add_(n, q, u);
   if (c.build === 'modules') add_('Стяжка межсекционная', Math.max(0, G.secs.length - G.runs.length) * 4);
   if (c.back !== 'none' && c.build !== 'built')
     add_(
@@ -1765,32 +1794,13 @@ export function cwMeshes(e, o = {}) {
           : p.grp === 'Доборы'
             ? c.fcol
             : c.col;
-  // the drilling in 3D (drill-3d.js): the holes of the parts are cut into the panels, the confirmats stand in them (the same holes as the drawings)
+  // the drilling in 3D (drill-3d.js): the holes of the parts are cut into the panels, the confirmats stand in them (the holes of cwDrill: the same as the drawings and the bill)
   const drB = new Map(),
     drR = new Map();
-  {
-    const byR = new Map();
-    for (const u of U) {
-      const R = u.extra ? u.R : u.S_.R,
-        dx = u.extra ? R.xs0 : u.S_.b0;
-      if (!byR.has(R)) byR.set(R, []);
-      for (const p of u.parts) if (p.box) byR.get(R).push({ p, dx });
-    }
-    for (const [R, L] of byR) {
-      const W = L.map(({ p, dx }) => ({
-        ...p,
-        box: [p.box[0] + dx, p.box[1], p.box[2], p.box[3] + dx, p.box[4], p.box[5]],
-        _src: p
-      }));
-      const bm = dr3Drill(
-        W,
-        { join: c.join === 'minifix' ? 'minifix' : 'conf', shelfFix: c.shelfFix, handle: c.handle, hSize: c.hSize },
-        [0, G.yB, 0]
-      );
-      const mR = new Map();
-      for (const [w, list] of bm) (drB.set(w._src, list), mR.set(w._src, list));
-      drR.set(R, mR);
-    }
+  for (const { R, W } of cwDrill(e, U).groups) {
+    const mR = new Map();
+    for (const [w, list] of drBores(W, [0, G.yB, 0])) (drB.set(w._src, list), mR.set(w._src, list));
+    drR.set(R, mR);
   }
   for (const u of U) {
     const R = u.extra ? u.R : u.S_.R;
