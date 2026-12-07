@@ -137,7 +137,7 @@
 | `src/blocks/furniture/kitchen-island.js` | 1810 | Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with a seating overhang, two-level (work + raised bar), island-table, T-shaped, L-sha… |
 | `src/blocks/furniture/kitchen.js` | 2408 | Kitchen: runs along walls, modules (Blum/Häfele), fronts, hardware, checks, the constructor dialog |
 | `src/blocks/furniture/mini3d.js` | 534 | Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, zoom, pan, picking, translucent walls behind the runs, a floor grid and a selec… |
-| `src/blocks/furniture/open-anim-3d.js` | 182 | The opening animation of furniture in the main 3D view (three.js): the meshes of the moving groups (userData.grp) get a matrix per frame (open-anim.js), the li… |
+| `src/blocks/furniture/open-anim-3d.js` | 184 | The opening animation of furniture in the main 3D view (three.js): the meshes of the moving groups (userData.grp) get a matrix per frame (open-anim.js), the li… |
 | `src/blocks/furniture/open-anim.js` | 227 | Opening animation of the fronts of case furniture and kitchens (show only: nothing is written into the document) |
 | `src/blocks/furniture/parts-editor.js` | 385 | Own parts of furniture: a module of a kitchen or island, or a section of a wardrobe, can be built (or rebuilt) from separate parts — sides, bottom, top, shelve… |
 | `src/blocks/furniture/room-fill.js` | 281 | Отделка помещения одним щелчком (команда ПОМЕЩЕНИЕ): внутри помещения создаются пол с пирогом, потолок, отделка сторон стен, обращённых в помещение, и плинтус… |
@@ -145,7 +145,7 @@
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
 | `src/blocks/furniture/tv.js` | 416 | TV sets with stands and wall brackets |
 
-Итого: 19 модулей, 14041 строк.
+Итого: 19 модулей, 14043 строк.
 <!-- auto:end -->
 
 ## Инварианты

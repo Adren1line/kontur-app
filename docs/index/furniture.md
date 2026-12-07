@@ -378,7 +378,7 @@ Small WebGL viewer for furniture constructors (kitchen, case furniture): orbit, 
 |---|---|---|---|
 | `mini3D` | 26 | в |  |
 
-### src/blocks/furniture/open-anim-3d.js (182 строк)
+### src/blocks/furniture/open-anim-3d.js (184 строк)
 
 The opening animation of furniture in the main 3D view (three.js): the meshes of the moving groups (userData.grp) get a matrix per frame (open-anim.js), the li…
 
@@ -388,18 +388,18 @@ The opening animation of furniture in the main 3D view (three.js): the meshes of
 | `setMat` | 19 | — | The matrix (three.js, row-major set) of a 3×4 affine one |
 | `pose` | 25 | — | Moves the groups of element `id` to the poses of `now` (force — also the unchanged ones) |
 | `oa3Attach` | 76 | в | Registers the model of element e just built (build3) and gives it the state of its animation: a product shown open by the document (cfg.sho… |
-| `kick` | 99 | — | Starts the frame loop (requestAnimationFrame) while some front moves |
-| `oa3Groups` | 117 | э | The ids (groups) of the fronts of element id that open (shell 1) |
-| `oa3IsOpen` | 122 | э | Whether some front of element id is open (or opening) (shell 1) |
-| `setTo` | 127 | — | Sends the groups gids of element id to `to` (0 / 1): animated, at once with prefers-reduced-motion |
-| `oa3Toggle` | 142 | э | «Открыть / Закрыть»: all the fronts of element id open, or (all open) close (shell 1) |
-| `oa3One` | 148 | э | Opens / closes one front (group gid) of element id (shell 1) |
-| `oa3Sweep` | 154 | — | Forgets the state of the animation of elements that are gone |
-| `oa3Pose` | 159 | э | Poses the model of id at the time `now` at once (tests) (shell 1) |
-| `uiHooks.frontTap` | 164 | — | a tap on a front of the selected product (view3d: pick3) opens or closes it alone |
-| `oa3Xray` | 169 | э | «Рентген» of the furniture of the main 3D (the same switch as in «Показ ▾») (shell 1) |
-| `oa3Btns` | 174 | в | Buttons of the properties of a product: «Открыть / Закрыть» (all fronts) and «Рентген» (data-xa = oatoggle / oaxray, see oa3Action) |
-| `oa3Action` | 177 | в | Action of the buttons oa3Btns() for element e; true when it was one of them |
+| `kick` | 101 | — | Starts the frame loop (requestAnimationFrame) while some front moves |
+| `oa3Groups` | 119 | э | The ids (groups) of the fronts of element id that open (shell 1) |
+| `oa3IsOpen` | 124 | э | Whether some front of element id is open (or opening) (shell 1) |
+| `setTo` | 129 | — | Sends the groups gids of element id to `to` (0 / 1): animated, at once with prefers-reduced-motion |
+| `oa3Toggle` | 144 | э | «Открыть / Закрыть»: all the fronts of element id open, or (all open) close (shell 1) |
+| `oa3One` | 150 | э | Opens / closes one front (group gid) of element id (shell 1) |
+| `oa3Sweep` | 156 | — | Forgets the state of the animation of elements that are gone |
+| `oa3Pose` | 161 | э | Poses the model of id at the time `now` at once (tests) (shell 1) |
+| `uiHooks.frontTap` | 166 | — | a tap on a front of the selected product (view3d: pick3) opens or closes it alone |
+| `oa3Xray` | 171 | э | «Рентген» of the furniture of the main 3D (the same switch as in «Показ ▾») (shell 1) |
+| `oa3Btns` | 176 | в | Buttons of the properties of a product: «Открыть / Закрыть» (all fronts) and «Рентген» (data-xa = oatoggle / oaxray, see oa3Action) |
+| `oa3Action` | 179 | в | Action of the buttons oa3Btns() for element e; true when it was one of them |
 
 ### src/blocks/furniture/open-anim.js (227 строк)
 
