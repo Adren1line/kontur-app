@@ -821,6 +821,79 @@ function buildBm(F, J, o, bb, size, base) {
   return true;
 }
 
+/**
+ * The reach of a hinge over its swing (fd9): the vertices of the parts (cup — rides with the door, arm — stays, the two links turn about the pins of the arm) are moved
+ * by the same four-bar as the program (hw-models.js hwKinT / hwHingePose) for every degree from 0 to min(meta.angle, 95). Returns { reachIn, back, swing }: the largest
+ * −X and the largest Y − doorY of any vertex over the swing (without kinematics — of the closed pose).
+ */
+function hingeSwing(o, J, meta, bb) {
+  const closed = { reachIn: -bb.lo[0], back: bb.hi[1] - meta.doorY, swing: 0 };
+  const kin = meta.kin;
+  if (!kin || !J.parts || !J.parts.length) return closed;
+  const pin = id => kin.pins.find(p => p.id === id).p;
+  const A = pin('armA'),
+    B = pin('armB'),
+    Ca = pin('cupA'),
+    Cb = pin('cupB');
+  const la = Math.hypot(A[0] - Ca[0], A[1] - Ca[1]),
+    lb = Math.hypot(B[0] - Cb[0], B[1] - Cb[1]);
+  const solve = (phi, sg) => {
+    const c = Math.cos(phi),
+      s = Math.sin(phi);
+    const rot = p => [c * p[0] - s * p[1], s * p[0] + c * p[1]];
+    const ra = rot(Ca),
+      rb = rot(Cb);
+    const P1 = [A[0] - ra[0], A[1] - ra[1]],
+      P2 = [B[0] - rb[0], B[1] - rb[1]];
+    const dx = P2[0] - P1[0],
+      dy = P2[1] - P1[1],
+      d = Math.hypot(dx, dy);
+    if (d > la + lb || d < Math.abs(la - lb) || d < 1e-9) return null;
+    const a = (la * la - lb * lb + d * d) / (2 * d),
+      h = Math.sqrt(Math.max(0, la * la - a * a));
+    return [P1[0] + (a * dx) / d - (sg * h * dy) / d, P1[1] + (a * dy) / d + (sg * h * dx) / d];
+  };
+  const n = t => (t ? Math.hypot(t[0], t[1]) : 1e9);
+  const sg = n(solve(0, 1)) <= n(solve(0, -1)) ? 1 : -1;
+  // vertices of every part (the same selection as the baker: connected parts per material)
+  const pv = {};
+  const byMat = {};
+  for (const pt of J.parts) {
+    const m = pt.select.mat;
+    if (!byMat[m]) byMat[m] = bakerComps({ V: o.V, F: o.F.filter(f => f.m === m) });
+    const sub = o.F.filter(f => f.m === m);
+    for (const ci of pt.select.comp) {
+      const c = byMat[m][ci];
+      (pv[pt.id] = pv[pt.id] || []);
+      for (const k of c.fi) for (const j of sub[k].ix) pv[pt.id].push(o.V[j]);
+    }
+  }
+  if (!pv.cup || !pv.arm || !pv.linkA || !pv.linkB) return closed;
+  const top = Math.min(meta.angle || 110, 95);
+  const out = { reachIn: -Infinity, back: -Infinity, swing: top };
+  const take = v => {
+    out.reachIn = Math.max(out.reachIn, -v[0]);
+    out.back = Math.max(out.back, v[1] - meta.doorY);
+  };
+  for (let deg = 0; deg <= top; deg++) {
+    const phi = (deg * Math.PI) / 180,
+      t = solve(phi, sg);
+    if (!t) return closed;
+    const c = Math.cos(phi),
+      s = Math.sin(phi);
+    for (const v of pv.arm) take(v);
+    for (const v of pv.cup) take([c * v[0] - s * v[1] + t[0], s * v[0] + c * v[1] + t[1]]);
+    for (const [nm, Ap, Cp] of [['linkA', A, Ca], ['linkB', B, Cb]]) {
+      const X = c * Cp[0] - s * Cp[1] + t[0],
+        Y = s * Cp[0] + c * Cp[1] + t[1];
+      const th = Math.atan2(Y - Ap[1], X - Ap[0]) - Math.atan2(Cp[1] - Ap[1], Cp[0] - Ap[0]);
+      const ct = Math.cos(th),
+        st = Math.sin(th);
+      for (const v of pv[nm]) take([Ap[0] + ct * (v[0] - Ap[0]) - st * (v[1] - Ap[1]), Ap[1] + st * (v[0] - Ap[0]) + ct * (v[1] - Ap[1])]);
+    }
+  }
+  return out;
+}
 /** Builds model.json of one folder. */
 function build(F) {
   const o = readObj(path.join(F.dir, 'model.obj.gz'));
@@ -923,6 +996,14 @@ function build(F) {
         meta.spring = /^71/.test(art0);
         meta.src = SRC_CAT + '82/';
       }
+    }
+    // fd9: how far the hinge with its plate reaches into the carcass from the inner face of the panel (reachIn, −X of the frame) and behind the inner face of the
+    // door (back, Y of the frame from doorY) over the whole swing 0 … min(meta.angle, 95°) (the links swing deeper than the closed pose: hingeSwing); reachClosed —
+    // the closed pose. Measured on the vertices of the file; hwHingeEnvelope (furniture/hw-models.js) adds the plate
+    if (meta.frame === 'plate' && meta.doorY !== undefined) {
+      const sw = hingeSwing(o, J, meta, bb);
+      meta.env = { reachIn: r1(sw.reachIn), back: r1(sw.back), reachClosed: r1(-bb.lo[0]), swing: sw.swing };
+      meta.envSrc = 'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до ' + sw.swing + '° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size';
     }
     // mounting plate of the hinge (hwHingePick): the catalogue gives no separate plate for the overlay / half overlay / inset hinge of the
     // 110° series — the planning data of all three applications are «based on factory setting, mounting plate spacing = 0 mm», the

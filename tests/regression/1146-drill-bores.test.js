@@ -88,7 +88,7 @@
     const kinds = {};
     for (const p of flat) {
       const L = bm.get(p) || [];
-      const hs = (p.holes || []).filter(h => ['conf', 'bolt', 'dowel', 'cam', 'pin', 'plate', 'run'].includes(h.k) && (h.f === 'E' || h.sd));
+      const hs = (p.holes || []).filter(h => ['conf', 'bolt', 'dowel', 'cam', 'pin', 'plate', 'run', 'hdl', 'ins'].includes(h.k) && (h.f === 'E' || h.sd));
       ok(L.length === hs.length, `${p.name}: ${L.length} bores vs ${hs.length} holes`);
       nh += hs.length;
       nb += L.length;

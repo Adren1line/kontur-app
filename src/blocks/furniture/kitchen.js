@@ -21,7 +21,7 @@ import { cR, esc, openWindow, xGroups } from '../uikit/index.js';
 import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, cabParts, hingesFor } from './cabinets.js';
-import { dr3Box, dr3Screws } from './drill-3d.js';
+import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } from './drill-3d.js';
 import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
@@ -502,11 +502,11 @@ function kitUnitCfg(e, it) {
 /**
  * The unit of a kitchen module: the carcass (sides, bottom, roof or rails, back, shelves — cabParts), the fronts and the drawer boxes, with the boxes in the coordinates of the module
  * (x along the run from the module, y from the wall, z from the legs / the wall row). The cutting list, the drawings, the drilling, the 3D (kitBuild) and the bill (kitHardware) take
- * the parts of this one list. `nobuild` marks a module without a carcass of its own (own parts, an open hood): its holes are not in the bill.
+ * the parts of this one list. `nobuild` marks a module without a carcass (an open hood): its holes are not in the bill; `custom` — a module of own parts (m.parts), drilled like the rest.
  * @param {object} e kitchen element
  * @param {object} it item of kitLayout
  * @param {number} n number of the unit in the drawing set
- * @returns {object} unit { name, c, R, parts, mod, it, no, nobuild }
+ * @returns {object} unit { name, c, R, parts, mod, it, no, nobuild, custom }
  */
 export function kitUnit(e, it, n) {
   const c = e.cfg,
@@ -527,9 +527,9 @@ export function kitUnit(e, it, n) {
     no: n
   };
   if (it.m.parts) {
-    // own parts: exactly as drawn in the constructor
+    // own parts: exactly as drawn in the constructor; drilled like a carcass (the holes go to the drawings, the 3D and the bill)
     U.parts = partsToCut(it.m.parts, it.row === 'low' ? 0 : c.wallZ);
-    U.nobuild = true;
+    U.custom = true;
     return U;
   }
   if (zOff)
@@ -836,6 +836,23 @@ export function kitBuild(e, mb, o) {
   const SUBS = [];
   // the drilling of the carcasses: the bores of the panels and the confirmats (the same holes as the drawings and the bill)
   const DRL = kitDrill(e, L);
+  // the bores of the fronts of a module (handle holes, INSERTA holes): drilled once per module
+  const FBs = new Map();
+  const FB = (it, zb) => {
+    if (!FBs.has(it)) {
+      const U = DRL.items.get(it);
+      FBs.set(
+        it,
+        U
+          ? drBores(
+              U.parts.filter(p => p.box && p.grp === 'Фасады'),
+              [0, 0, zb]
+            )
+          : new Map()
+      );
+    }
+    return FBs.get(it);
+  };
   for (const it of L.items) {
     const m = it.m,
       k = m.kind,
@@ -856,7 +873,33 @@ export function kitBuild(e, mb, o) {
     const SBp = kitSub(mb, xf, it.s0); // the parts of the Blum hardware that stay on the carcass (hinge plates, runners)
     SUBS.push(SBp);
     const custom = !!m.parts;
-    if (custom) partsMesh(mb, m.parts, c, B);
+    if (custom) {
+      // own parts: the panels and the fronts are cut by the holes of their drilling, the handles stand on the axes of the handle holes
+      const zb = it.row === 'low' ? 0 : c.wallZ,
+        U = DRL.items.get(it),
+        bores = U
+          ? drBores(
+              U.parts.filter(p => p.box),
+              [0, 0, zb],
+              { cups: true }
+            )
+          : new Map(),
+        key = b => b.map(v => Math.round(v * 10)).join(','),
+        byBox = new Map();
+      for (const [p, l] of bores) byBox.set(key(p.box), l);
+      partsMesh(mb, m.parts, c, (x0, y0, z0, x1, y1, z1, col, op, p, tag) => {
+        const l = byBox.get(key([x0, y0, z0 - zb, x1, y1, z1 - zb]));
+        if (!l) return B(x0, y0, z0, x1, y1, z1, col, op);
+        F.tag(tag);
+        dr3Box(F, [x0, y0, z0, x1, y1, z1], col, l);
+      });
+      F.tag('Корпус (свои детали)');
+      dr3Screws(F, bores, c.ccol);
+      for (const [p, l] of bores) {
+        const sp = dr3HandleSpots(l);
+        if (sp.length) dr3Handle(F, sp, p.box[4], hcol);
+      }
+    }
     if (it.row === 'low') {
       if (kmFS(k) && !custom) {
         kitFreeUnit(F, k, w, c);
@@ -910,12 +953,16 @@ export function kitBuild(e, mb, o) {
           const gid = A ? 'k' + m.id + '_' + FR.indexOf(f) : '';
           F.grp(gid);
           kitCupPockets(F, f, w, cd, true);
+          // the holes of the handle and the INSERTA holes of the drilling are cut into the front (the cups are the pockets), the handle stands on the axes of the holes
+          const fb = dr3FrontBores(FB(it, c.legs), f, 0, c.legs);
+          dr3Cut(F, fb);
           kitFrontPanel(F, f, cd, ft, c.fcol, c.fstyle);
+          dr3Cut(F, null);
           F.pockets(null);
           if (hk) {
             F.tag('Ручки');
             F.hw(true);
-            kitHandleShape(F, f, cd + ft, hk, hcol, { tall: it.tall });
+            kitHandleShape(F, f, cd + ft, hk, hcol, { tall: it.tall, spots: dr3HandleSpots(fb) });
             F.hw(false);
           }
           F.grp('');
@@ -1036,12 +1083,15 @@ export function kitBuild(e, mb, o) {
         F.grp(gid);
         F.tag(f.kind === 'flap' ? 'Фасад откидной (AVENTOS)' : 'Фасады навесные');
         kitCupPockets(F, f, w, d, true);
+        const fb = dr3FrontBores(FB(it, c.wallZ), f, 0, c.wallZ);
+        dr3Cut(F, fb);
         kitFrontPanel(F, f, d, ft, c.fcol, c.fstyle);
+        dr3Cut(F, null);
         F.pockets(null);
         if (hk) {
           F.tag('Ручки');
           F.hw(true);
-          kitHandleShape(F, f, d + ft, hk, hcol, { up: true });
+          kitHandleShape(F, f, d + ft, hk, hcol, { up: true, spots: dr3HandleSpots(fb) });
           F.hw(false);
         }
         F.grp('');

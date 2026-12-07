@@ -927,6 +927,10 @@ export function MB(xf) {
         return L.filter((v, j) => j === 0 || v > L[j - 1] + 1e-6);
       };
       const A = [ax(0), ax(1), ax(2)];
+      // bores (mb.bores) and pockets in the flat middle of the faces ±y of the rounded box (the front of a door): the holes whose circle lies inside the flat cell are cut
+      const on = BR.length ? boresOnBox(lo, hi) : null;
+      let wallG = null,
+        floorG = null;
       const proj = v => {
         const c = v.map((x, i) => Math.min(Math.max(x, lo[i] + r), hi[i] - r));
         const d = [v[0] - c[0], v[1] - c[1], v[2] - c[2]];
@@ -953,9 +957,62 @@ export function MB(xf) {
           v[ic] = w;
           return proj(v);
         };
-        const back = PK.length > 0 && ia === 1 && !s;
+        const back = PK.length > 0 && ia === 1 && !s && !on;
+        let hs = ia === 1 && on ? on.get('1,' + s) : null;
+        if (hs) {
+          // the face ±y: u runs along z for the outward normal +y and along x for −y (as in holedFace)
+          const uA = s ? 2 : 0,
+            vA = s ? 0 : 2;
+          hs = hs.filter(
+            h =>
+              h.u - h.r > lo[uA] + r + 0.2 &&
+              h.u + h.r < hi[uA] - r - 0.2 &&
+              h.v - h.r > lo[vA] + r + 0.2 &&
+              h.v + h.r < hi[vA] - r - 0.2
+          );
+          if (!hs.length) hs = null;
+        }
+        let holedDone = false;
         for (let i = 0; i + 1 < B.length; i++)
           for (let j = 0; j + 1 < C.length; j++) {
+            // the flat middle cell of a face with holes
+            if (
+              hs &&
+              B[i] >= lo[ib] + r - 1e-6 &&
+              B[i + 1] <= hi[ib] - r + 1e-6 &&
+              C[j] >= lo[ic] + r - 1e-6 &&
+              C[j + 1] <= hi[ic] - r + 1e-6
+            ) {
+              if (!holedDone) {
+                holedDone = true;
+                const rgb = Array.isArray(col) ? col : hex2rgb(col);
+                wallG =
+                  wallG ||
+                  g(
+                    rgb.map(v => v * 0.78),
+                    op,
+                    true
+                  );
+                floorG =
+                  floorG ||
+                  g(
+                    rgb.map(v => v * 0.62),
+                    op
+                  );
+                holedFace(
+                  a,
+                  wallG,
+                  floorG,
+                  1,
+                  s ? 1 : -1,
+                  fix,
+                  [lo[0] + r, 0, lo[2] + r],
+                  [hi[0] - r, 0, hi[2] - r],
+                  hs
+                );
+              }
+              continue;
+            }
             // the back face (normal −y): B runs along z, C along x
             if (back && pocketFace(a, col, op, C[j], C[j + 1], B[i], B[i + 1], fix, y1 - y0)) continue;
             const p00 = P_(B[i], C[j]),

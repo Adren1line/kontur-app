@@ -50,7 +50,14 @@
     "fixSrc": "каталог: …50 на саморезы, …80 под пресс, …90 INSERTA (стр. 76, 78, 118)",
     "spring": true,
     "blumotion": true,
-    "src": "https://publications.blum.com/2024/catalogue/ru/76/"
+    "src": "https://publications.blum.com/2024/catalogue/ru/76/",
+    "env": {
+      "reachIn": 54.7,
+      "back": 73.4,
+      "reachClosed": 54.7,
+      "swing": 0
+    },
+    "envSrc": "по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 0° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size"
   },
   "ports": [],
   "note": "шарнир не разделён на части: звеньев с двумя круглыми концами найдено 0 (нужно два): структура файла отличается от петель CLIP 71M (широкоугольная петля 125° по выписке каталога: плечо из нескольких звеньев, не четырёхзвенник CLIP 71M)"

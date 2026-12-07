@@ -95,3 +95,67 @@ export function dr3Screws(mb, bores, capCol) {
   mb.lod('');
   return n;
 }
+/**
+ * Switches the bores of the following boxes on (the front of a door or a drawer with its handle and INSERTA holes, one pass: the holes are small) or off (`null`); on a phone nothing is cut.
+ * @param {object} mb mesh builder
+ * @param {object[]|null} bores bores of the front (dr3FrontBores)
+ */
+export function dr3Cut(mb, bores) {
+  mb.bores(bores && bores.length && !meshState.lite ? bores : null);
+}
+/**
+ * The bores of one front: the entry of `bores` (Map part → bores of drBores) whose part has the box of the front `f` (x0, x1, z0, z1; the box of the part is shifted by `dx`, `dz`
+ * to the frame of `f`). Gives the handle holes (`hdl`), the INSERTA holes (`ins`) and, when drBores was asked for them, the cups.
+ * @param {Map<object, object[]>} bores from drBores
+ * @param {{ x0: number, x1: number, z0: number, z1: number }} f front
+ * @param {number} [dx] shift of the boxes of the parts along x
+ * @param {number} [dz] shift of the boxes of the parts along z
+ * @returns {object[]} bores of the front ([] when it has none)
+ */
+export function dr3FrontBores(bores, f, dx = 0, dz = 0) {
+  for (const [p, list] of bores) {
+    const b = p.box;
+    if (
+      b &&
+      Math.abs(b[0] + dx - f.x0) < 1.5 &&
+      Math.abs(b[3] + dx - f.x1) < 1.5 &&
+      Math.abs(b[2] + dz - f.z0) < 1.5 &&
+      Math.abs(b[5] + dz - f.z1) < 1.5
+    )
+      return list.filter(q => q.k === 'hdl' || q.k === 'ins' || q.k === 'cup');
+  }
+  return [];
+}
+/**
+ * The centres [x, z] of the handle holes of a list of bores (dr3FrontBores), in the frame of the bores.
+ * @param {object[]} list bores of one front
+ * @returns {number[][]}
+ */
+export function dr3HandleSpots(list) {
+  return list.filter(q => q.k === 'hdl').map(q => [q.p[0], q.p[2]]);
+}
+/**
+ * A handle of a front on the axes of its holes: a bar on two posts (two holes), a knob (one). `y` is the outer face of the front; `col` the colour of the metal.
+ * Used for the fronts that the handle is not drawn on otherwise (an item of sheets, a module of own parts).
+ * @param {object} mb mesh builder
+ * @param {number[][]} spots hole centres [x, z]
+ * @param {number} y outer face of the front
+ * @param {string} [col] colour
+ */
+export function dr3Handle(mb, spots, y, col = '#9aa1a9') {
+  if (!spots.length || meshState.lite) return;
+  mb.tag('Ручки');
+  mb.hw(true);
+  mb.smooth(true);
+  if (spots.length === 1) {
+    const [x, z] = spots[0];
+    mb.tube([x, y, z], [x, y + 20, z], 6, col, 16);
+    mb.rbox(x - 15, y + 18, z - 15, x + 15, y + 32, z + 15, 7, col, 4);
+  } else {
+    const [a, b] = spots;
+    for (const [x, z] of [a, b]) mb.tube([x, y, z], [x, y + 26, z], 4.5, col, 14);
+    mb.tube([a[0], y + 30, a[1]], [b[0], y + 30, b[1]], 6, col, 14);
+  }
+  mb.smooth(false);
+  mb.hw(false);
+}

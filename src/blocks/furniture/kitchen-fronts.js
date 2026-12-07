@@ -85,7 +85,8 @@ export function kitFrontPanel(F, f, y, ft, col, style) {
 }
 /**
  * Handle on a front (y — its face). kind: bar (posts + bar), edge (aluminium profile on the edge), knob.
- * up — the front of a wall unit (handle at the bottom).
+ * up — the front of a wall unit (handle at the bottom). `opts.spots` — the centres [x, z] of the handle holes of the drilling (dr3HandleSpots): the handle stands on their axes
+ * (a knob on the one, a bar with a post on each of two), without them in the places of the old default.
  */
 export function kitHandleShape(F, f, y, kind, col, opts = {}) {
   const { x0, x1, z0, z1 } = f;
@@ -108,9 +109,20 @@ export function kitHandleShape(F, f, y, kind, col, opts = {}) {
     );
     return;
   }
+  const sp = opts.spots || [];
   if (kind === 'knob') {
-    const kx = tallDoor ? (f.hinge === 'L' ? x1 - 50 : x0 + 50) : xc,
-      kz = tallDoor ? (opts.tall ? (z0 + z1) / 2 : opts.up ? z0 + 60 : z1 - 60) : opts.up ? z0 + 50 : z1 - 50;
+    const kx = sp.length ? sp[0][0] : tallDoor ? (f.hinge === 'L' ? x1 - 50 : x0 + 50) : xc,
+      kz = sp.length
+        ? sp[0][1]
+        : tallDoor
+          ? opts.tall
+            ? (z0 + z1) / 2
+            : opts.up
+              ? z0 + 60
+              : z1 - 60
+          : opts.up
+            ? z0 + 50
+            : z1 - 50;
     F.sweep(
       [
         [kx, y, kz],
@@ -139,7 +151,14 @@ export function kitHandleShape(F, f, y, kind, col, opts = {}) {
     );
     F.lod('');
   };
-  if (tallDoor) {
+  if (sp.length === 2) {
+    const [a, b] = sp;
+    post(a[0], a[1], 30);
+    post(b[0], b[1], 30);
+    if (Math.abs(a[0] - b[0]) < 1)
+      F.rbox(a[0] - 6, y + 28, Math.min(a[1], b[1]) - 16, a[0] + 6, y + 38, Math.max(a[1], b[1]) + 16, 4, col, 3);
+    else F.rbox(Math.min(a[0], b[0]) - 16, y + 28, a[1] - 6, Math.max(a[0], b[0]) + 16, y + 38, a[1] + 6, 4, col, 3);
+  } else if (tallDoor) {
     const hx = f.hinge === 'L' ? x1 - 40 : x0 + 40,
       zc = opts.tall ? (z0 + z1) / 2 : opts.up ? z0 + 120 : z1 - 140,
       L = Math.min(320, (z1 - z0) * 0.4);

@@ -15,7 +15,7 @@ import { asmSheets } from './asm-sheets.js';
 import { CBK, cabDrill, cabHardware, cabParts, hingeCount, hingesFor } from './cabinets.js';
 import { cwGeneral, cwGeneralInside } from './casework-ui.js';
 import { cwDrill } from './casework.js';
-import { DR_JOIN, DR_K, drCSV, drRows, drSig, drillUnit } from './drilling.js';
+import { DR_JOIN, DR_K, drCSV, drSig, drillUnit } from './drilling.js';
 import { KD, kitEndParts, kitFrontsOf, kitHardware, kitLayout, kitUnit, kmFS } from './kitchen.js';
 import { fdGeneralPlan } from './sheet-island.js';
 
@@ -123,9 +123,8 @@ export function furnModel(kind, id) {
   else
     for (const U of units) {
       const N = drillUnit(U, { ...dOpts, wallUnit: !!(U.it && U.it.row !== 'low') });
-      if (!U.nobuild) sumN(N); // an own module and an open hood are not drawn with a carcass: their holes are not in the bill
+      if (!U.nobuild) sumN(N); // an open hood has no carcass: its holes are not in the bill (a module of own parts is drilled like the rest)
     }
-  if (kind === 'cab' && cfg.own) hw = drRows(hw, NT, join); // an own item of sheets: its bill is its own formulas, the drawing counts the holes
   // positions: identical parts (with identical drilling) share a number
   const pos = new Map();
   let np = 0;

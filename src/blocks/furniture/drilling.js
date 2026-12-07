@@ -70,14 +70,15 @@ const isFront = p =>
   /^Фасад|^Дверь-купе|Фальшпланка|^Добор|Панель глухая/.test(p.name) || p.grp === 'Фасады' || p.grp === 'Доборы';
 const isInnerFront = p => /Фронт внутреннего ящика/.test(p.name);
 const isLooseShelf = p => /^Полка/.test(p.name) && !/стационарн|над штангой/.test(p.name);
-/** Parts that take connectors in the carcass. */
+/** Parts that take connectors in the carcass: the false strips behind hinged doors (fd9) are joined to the shelves like a partition, the other spacers (coupe) are not drilled. */
 const isCarcass = p =>
   p.box &&
   (p.mat === 'ldsp' || p.mat === 'front') &&
   !isFront(p) &&
   !isLooseShelf(p) &&
   p.grp !== 'Ящики' &&
-  !/Проставка|Планка крепления|ХДФ|на клипсах/.test(p.name);
+  (!/^Проставка/.test(p.name) || /фальш-планка/.test(p.name)) &&
+  !/Планка крепления|ХДФ|на клипсах/.test(p.name);
 
 /**
  * Drilling of one unit. opts: { join: 'conf' | 'minifix', handle, hSize, wallUnit }.
@@ -289,8 +290,10 @@ export function drillUnit(U, opts = {}) {
   for (const f of parts.filter(p => (isFront(p) || isInnerFront(p)) && G.has(p))) {
     const g = G.get(f);
     if (g.at !== 1) continue; // fronts stand across y
-    const door = /Фасад распашной|антресоли распашной/.test(f.name);
-    const drawer = /^Фасад ящика|Фронт внутреннего ящика/.test(f.name);
+    // a door / a drawer front of an item of sheets (sheet-furniture, a kitchen module of own parts) is known by the kind of the part (pk), not by the name the owner typed
+    const door = /Фасад распашной|антресоли распашной/.test(f.name) || f.pk === 'door';
+    const hdlDrawer = /^Фасад ящика/.test(f.name) || f.pk === 'dfront';
+    const drawer = hdlDrawer || /Фронт внутреннего ящика/.test(f.name);
     const mo = +opts.hSize || (f.W < 450 || door ? 128 : 160);
     // the inner face of the front: towards the carcass (−y)
     const yIn = g.lo[1];
@@ -308,9 +311,9 @@ export function drillUnit(U, opts = {}) {
         sg = f.hinge === 'L' ? 1 : -1;
       for (const zz of zs) {
         const z = g.lo[2] + zz;
-        hole(f, g, [xE + sg * 22.5, yIn, z], { f: 'A', d: 35, dep: 13, k: 'cup' });
+        hole(f, g, [xE + sg * 22.5, yIn, z], { f: 'A', sd: 'lo', d: 35, dep: 13, k: 'cup' });
         for (const dz of [-22.5, 22.5])
-          hole(f, g, [xE + sg * (22.5 + 9.5), yIn, z + dz], { f: 'A', d: 8, dep: 11, k: 'ins' });
+          hole(f, g, [xE + sg * (22.5 + 9.5), yIn, z + dz], { f: 'A', sd: 'lo', d: 8, dep: 11, k: 'ins' });
         N.cups++;
         // mounting plate on the carcass
         const v = vertAt(f.hinge === 'L' ? g.lo[0] + 20 : g.hi[0] - 20, f.hinge, z, g.lo[1]);
@@ -354,7 +357,10 @@ export function drillUnit(U, opts = {}) {
     }
     // handles: through holes from the inner face
     const H = opts.handle;
-    if ((H === 'bar' || H === 'long' || H === 'knob' || H === 'leather') && (door || /^Фасад ящика/.test(f.name))) {
+    if (
+      (H === 'bar' || H === 'long' || H === 'knob' || H === 'leather') &&
+      ((door && (f.pk !== 'door' || f.hinge === 'L' || f.hinge === 'R')) || hdlDrawer)
+    ) {
       const pts = [];
       if (door) {
         const yE = f.hinge === 'R' ? g.lo[0] + 40 : g.hi[0] - 40;
@@ -370,7 +376,7 @@ export function drillUnit(U, opts = {}) {
         else pts.push([xc - mo / 2, zc], [xc + mo / 2, zc]);
       }
       for (const [x, z] of pts) {
-        hole(f, g, [x, yIn, z], { f: 'A', d: 5, dep: R1(g.t), thr: true, k: 'hdl' });
+        hole(f, g, [x, yIn, z], { f: 'A', sd: 'lo', d: 5, dep: R1(g.t), thr: true, k: 'hdl' });
         N.hdlScrews++;
       }
     }
@@ -406,7 +412,7 @@ export function drHardware(N, join) {
 }
 /** Names of the hardware rows that the drilling counts (drHardware): a row of the item's own list with such a name is replaced by the drilled count. */
 const DR_ROW =
-  /^(Конфирмат|Заглушка конфирмата|Эксцентрик Minifix|Шток эксцентрика|Заглушка эксцентрика|Шкант 8×30|Евровинт|Винт М4×25)/;
+  /^(Конфирмат 7×50|Заглушка конфирмата|Эксцентрик Minifix|Шток эксцентрика|Заглушка эксцентрика|Шкант 8×30|Евровинт|Винт М4×25)/;
 /**
  * The hardware rows of an item with the fasteners from the drilling: the rows of `rows` ([name, qty, unit]) that drHardware counts (confirmats and caps, eccentrics, dowels,
  * Eurovint screws, handle screws) are dropped and the rows of drHardware(N, join) stand in their place, so the bill, the drawing set and the 3D show one number (the holes).
@@ -451,17 +457,18 @@ function drConfFace() {
   const f = r && r.meta.drill && r.meta.drill.face;
   return f ? { ...f } : { d: 7, head: 10, rim: 2.5, headH: 4 };
 }
-/** Kinds of holes that are cut into the 3D boxes (the fronts are cut by the pockets of their own). */
-const DR_3D = new Set(['conf', 'bolt', 'dowel', 'cam', 'pin', 'plate', 'run']);
+/** Kinds of holes that are cut into the 3D boxes: the panels and the fronts (the handle holes and the INSERTA holes; the hinge cups of the fronts are cut by the pockets of their own, `opts.cups` cuts them too). */
+const DR_3D = new Set(['conf', 'bolt', 'dowel', 'cam', 'pin', 'plate', 'run', 'hdl', 'ins']);
 /**
  * The 3D bores of the parts of a drilled unit (after drillUnit): the same holes as the drawing and the CSV, as `mb.bores` items in the coordinates of the box of the part
  * (add the offset of the unit with `dx, dy, dz`). A confirmat hole of the panel the head sits in is entered from the face opposite to the joint, with the countersink of the head
  * (drConfFace) and goes through; the others are blind holes of the diameter and the depth of the record. Returns Map part → [{ p, a, s, prof, thru, k }]; `heads` of an item marks a confirmat head.
  * @param {object[]} parts parts with `box` and `holes`
  * @param {number[]} [off] offset [dx, dy, dz] of the boxes
+ * @param {{ cups?: boolean }} [opts] `cups`: the hinge cups are bored too (a front that has no pockets of its own: an item of sheets, a module of own parts)
  * @returns {Map<object, object[]>}
  */
-export function drBores(parts, off = [0, 0, 0]) {
+export function drBores(parts, off = [0, 0, 0], opts = {}) {
   const out = new Map(),
     cf = drConfFace();
   for (const p of parts) {
@@ -469,7 +476,7 @@ export function drBores(parts, off = [0, 0, 0]) {
     if (!g || !p.holes) continue;
     const list = [];
     for (const h of p.holes) {
-      if (!DR_3D.has(h.k)) continue;
+      if (!DR_3D.has(h.k) && !(opts.cups && h.k === 'cup')) continue;
       const q = [0, 0, 0];
       let ia, sg;
       if (h.f === 'E') {

@@ -1039,7 +1039,7 @@ export function cwGeneralInside(M) {
         s += svgT(
           X((S_.b0 + S_.b1) / 2),
           Y(0) + 4,
-          `проставки ${[S_.sp.L, S_.sp.R].filter(Boolean).join('/')} мм`,
+          `${S_.sp.why === 'hinge' ? 'фальш-планки' : 'проставки'} ${[S_.sp.L, S_.sp.R].filter(Boolean).join('/')} мм`,
           2,
           'middle'
         );

@@ -58,6 +58,30 @@ function hwPlateOf(h) {
   const a = h && h.meta && h.meta.plate;
   return (a && libModelsOf('furniture', 'plate').find(m => m.art === a)) || libModelDef('furniture', 'plate');
 }
+/**
+ * Spare between the closed hinge with its plate and the false strip (spacer) beside the inner drawers, added to the reach of the hinge inside the carcass, mm.
+ * A rule of the owner (2026-12-07, fd9: «посмотри эти расстояния и добавь 5 мм»), not a number of Blum.
+ */
+export const HW_SPACER_ADD = 5;
+/** Spare between the front of an inner drawer and the closed hinge with its plate along the depth, mm. A rule of the owner (2026-12-07, fd9: «зазор до петли где-то 10 мм»). */
+export const HW_FRONT_GAP = 10;
+/**
+ * How far a hinge with its mounting plate reaches into the carcass: `reachIn` from the inner face of the side panel (along X) and `back` behind the inner
+ * face of the door (along Y, towards the back of the carcass). The hinge: `meta.env` of its record (tools/gen-blum.js, measured on the vertices of the file), the
+ * plate: its height `meta.height` and half of its length `meta.size[1]` about Y = 0 of the frame. The record holds the reach over the whole swing 0…95° (the links of the
+ * four-bar go deeper than the closed pose: 30.5 mm against 26 mm of the default hinge), that is the number of the strip and of the drawer fronts.
+ * @param {{hinge:object,plate:object}|null} pick the pick of hwHingePick
+ * @returns {{reachIn:number, back:number}|null} mm, or null when the record has no `meta.env`
+ */
+export function hwHingeEnvelope(pick) {
+  const h = pick && pick.hinge && pick.hinge.meta,
+    pl = pick && pick.plate && pick.plate.meta;
+  if (!h || !h.env || typeof h.doorY !== 'number') return null;
+  const plIn = pl && pl.height ? pl.height : 0,
+    plBack = pl && pl.size ? pl.size[1] / 2 - h.doorY : 0;
+  const r1 = v => Math.round(v * 10) / 10;
+  return { reachIn: r1(Math.max(h.env.reachIn, plIn)), back: r1(Math.max(h.env.back, plBack)) };
+}
 /** Whether the hinges are moved off the shelves (hwHingeAvoid): on by default. */
 let hwAvoid = true;
 /** Switch of the avoidance of shelves by the hinges (hwHingePlace): false brings back the usual places — for the developer and the «before» pictures of the tests. */

@@ -206,7 +206,9 @@ export function partsToCut(parts, zBase = 0, grpOf, all = false) {
       own: true,
       ownMat: p.mat,
       col: p.col,
-      nocut: !CUT_MAT[p.mat]
+      nocut: !CUT_MAT[p.mat],
+      pk: p.k, // the kind of the part (door, dfront…): the drilling knows a door and a drawer front by it, not by the name
+      hinge: p.hinge
     });
   }
   return out;
@@ -269,7 +271,7 @@ export function partCol(p, c) {
     tech: '#2b2f35'
   }[p.mat];
 }
-/** Draws the parts with B(x0,y0,z0,x1,y1,z1,col,op) of the module. */
+/** Draws the parts with B(x0,y0,z0,x1,y1,z1,col,op,part,tag) of the module. */
 export function partsMesh(mb, parts, c, B) {
   for (const p0 of parts || []) {
     if (p0.k === 'drawer') {
@@ -277,11 +279,10 @@ export function partsMesh(mb, parts, c, B) {
       continue;
     }
     const p = p0;
-    mb.tag(
-      `${p.n || PART_K[p.k]?.n || 'Деталь'} (${PART_MAT[p.mat] || ''}${CUT_MAT[p.mat] ? ' ' + Math.round(partT(p)) + ' мм' : ''})`
-    );
+    const tag = `${p.n || PART_K[p.k]?.n || 'Деталь'} (${PART_MAT[p.mat] || ''}${CUT_MAT[p.mat] ? ' ' + Math.round(partT(p)) + ' мм' : ''})`;
+    mb.tag(tag);
     const b = partBox(p);
-    B(b[0], b[1], b[2], b[3], b[4], b[5], partCol(p, c), p.mat === 'glass' ? 0.45 : undefined, p);
+    B(b[0], b[1], b[2], b[3], b[4], b[5], partCol(p, c), p.mat === 'glass' ? 0.45 : undefined, p, tag);
   }
 }
 

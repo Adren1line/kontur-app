@@ -27,10 +27,12 @@ import { pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openCasework } from './casework-ui.js';
-import { dr3Box, dr3Screws } from './drill-3d.js';
+import { dr3Box, dr3Cut, dr3FrontBores, dr3HandleSpots, dr3Screws } from './drill-3d.js';
 import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
+  HW_FRONT_GAP,
+  HW_SPACER_ADD,
   hwCupPockets,
   hwDoorDamperRows,
   hwDoorMotion,
@@ -41,6 +43,7 @@ import {
   hwDrawerOpenRows,
   hwFeetPut,
   hwHingeBlocks,
+  hwHingeEnvelope,
   hwHingePick,
   hwHingePlace,
   hwHingeStripAt,
@@ -409,14 +412,30 @@ export function cwGeom(e) {
   for (const S_ of G.secs) cwItems(G, S_);
   return G;
 }
+/** Thicknesses of the LDSP of the program, mm: the spacer takes the nearest one that is not smaller than the need. */
+const CW_SPACER_ROW = [16, 18, 22, 25, 32];
 /**
- * Spacers next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion
+ * Thickness of a spacer for the need `need` (mm): the nearest of CW_SPACER_ROW that is not smaller; above 32 mm — the smallest pack of two sheets of the row
+ * (2 × 18 = 36 …), above the pack — whole panel thicknesses t.
+ */
+function cwSpacerT(need, t) {
+  const one = CW_SPACER_ROW.find(x => x >= need);
+  if (one) return one;
+  let best = Infinity;
+  for (const a of CW_SPACER_ROW) for (const b of CW_SPACER_ROW) if (a + b >= need && a + b < best) best = a + b;
+  return best < Infinity ? best : Math.ceil(need / t) * t;
+}
+/**
+ * Spacers (false strips) next to inner drawers / pull-outs: behind hinged doors for the hinge arms (none with 155° zero-protrusion
  * hinges), behind sliding doors to clear the door joints. { L, R } — thickness on each side, mm.
+ * Behind a hinged door (fd9): the thickness is the reach of the closed hinge with its plate inside the carcass (hwHingeEnvelope: from the models of the
+ * hinge and the plate) plus HW_SPACER_ADD, taken from CW_SPACER_ROW (cwSpacerT); `reachL` / `reachR` — those reaches, `back` — how far the hinge reaches behind the
+ * door (the fronts of the inner drawers stand HW_FRONT_GAP before it, cwItems). Without the data of the model the old rule: t (2t at 95°), `back` 0.
  */
 function cwSpacers(G, S_) {
   const c = G.c,
     t = G.t;
-  const sp = { L: 0, R: 0, why: '' };
+  const sp = { L: 0, R: 0, why: '', back: 0, reachL: 0, reachR: 0 };
   if (G.slide) {
     for (const [a, b] of cwCoupeJoints(S_.R)) {
       if (!(S_.ix0 < b && S_.ix1 > a)) continue;
@@ -431,7 +450,14 @@ function cwSpacers(G, S_) {
   if (G.noFront || cwFT(c, S_.sec).none || +c.hingeAng === 155) return sp;
   const th = +c.hingeAng === 95 ? 2 * t : t;
   const doors = G.fronts.filter(f => f.sec === S_ && f.kind === 'door' && !f.ant);
-  for (const d of doors) sp[d.hinge] = th;
+  for (const d of doors) {
+    const env = hwHingeEnvelope(cwHingePick(d));
+    sp[d.hinge] = env ? cwSpacerT(env.reachIn + HW_SPACER_ADD, t) : th;
+    if (env) {
+      sp['reach' + d.hinge] = env.reachIn;
+      sp.back = Math.max(sp.back, env.back);
+    }
+  }
   sp.why = 'hinge';
   return sp;
 }
@@ -442,13 +468,17 @@ function cwItems(G, S_) {
   S_.sp = pull ? cwSpacers(G, S_) : { L: 0, R: 0, why: '' };
   const ax0 = S_.ix0 + S_.sp.L,
     ax1 = S_.ix1 - S_.sp.R;
-  const NL = BLUM_NL(G.Dc - 10);
+  // the outer face of the fronts of the inner drawers (from the back of the carcass): 4 mm before the edge of the panels, behind hinges — HW_FRONT_GAP behind the
+  // closed hinge with its plate (the door sits on the edge), whole mm down
+  const yf = S_.sp.why === 'hinge' && S_.sp.back ? Math.floor(G.Dc - S_.sp.back - HW_FRONT_GAP) : G.Dc - 4;
+  S_.yf = yf;
+  const NL = BLUM_NL(yf - 6);
   for (const z of S_.zones) {
     const k = z.k;
     if (k === 'rod') G.items.push({ kind: 'rod', S_, x0: S_.ix0, x1: S_.ix1, z: z.z1 - 60, z0: z.z0, z1: z.z1 });
     if (k === 'rodx') G.items.push({ kind: 'rodx', S_, x0: (S_.ix0 + S_.ix1) / 2, z: z.z1 - 40, z0: z.z0, z1: z.z1 });
     if (k === 'lift') G.items.push({ kind: 'lift', S_, x0: S_.ix0, x1: S_.ix1, z: z.z1 - 110, z0: z.z0, z1: z.z1 });
-    if (k === 'trousers') G.items.push({ kind: 'trousers', S_, x0: ax0, x1: ax1, z0: z.z0, z1: z.z1, NL });
+    if (k === 'trousers') G.items.push({ kind: 'trousers', S_, x0: ax0, x1: ax1, z0: z.z0, z1: z.z1, NL, yf });
     if (k === 'baskets')
       for (let j = 0; j < Math.max(1, z.n); j++) {
         const hh = z.h / Math.max(1, z.n);
@@ -459,7 +489,8 @@ function cwItems(G, S_) {
           x1: ax1,
           z0: z.z0 + j * hh + 10,
           z1: z.z0 + j * hh + Math.min(hh - 20, 220),
-          NL
+          NL,
+          yf
         });
       }
     if (k === 'drawers' && z.n) {
@@ -475,6 +506,7 @@ function cwItems(G, S_) {
           z0: fz0,
           z1: fz0 + hh - 6,
           NL,
+          yf,
           bh: Math.min(186, Math.max(70, hh - 50))
         });
       }
@@ -696,9 +728,14 @@ export function cwUnits(e, G = cwGeom(e)) {
     const sp = S_.sp || { L: 0, R: 0 };
     const zPull = S_.zones.filter(z => ['drawers', 'baskets', 'trousers'].includes(z.k));
     for (const z of zPull) {
-      const nm = sp.why === 'coupe' ? 'Проставка под профиль двери-купе' : 'Проставка под петли (внутренние ящики)';
-      if (sp.L) add_(nm, z.h, G.Dc - 2, [lx, 0, z.z0, lx + sp.L, G.Dc - 2, z.z1], 'Д1 2 мм', 'ldsp', 1, 'Корпус', sp.L);
-      if (sp.R) add_(nm, z.h, G.Dc - 2, [rx - sp.R, 0, z.z0, rx, G.Dc - 2, z.z1], 'Д1 2 мм', 'ldsp', 1, 'Корпус', sp.R);
+      const nm =
+        sp.why === 'coupe'
+          ? 'Проставка под профиль двери-купе'
+          : 'Проставка под петли (фальш-планка, внутренние ящики)';
+      // behind a hinged door the strip ends at the fronts of the drawers (before the hinge and its plate), beside sliding doors it runs the whole depth
+      const dp = sp.why === 'hinge' && S_.yf ? Math.min(S_.yf, G.Dc - 2) : G.Dc - 2;
+      if (sp.L) add_(nm, z.h, dp, [lx, 0, z.z0, lx + sp.L, dp, z.z1], 'Д1 2 мм', 'ldsp', 1, 'Корпус', sp.L);
+      if (sp.R) add_(nm, z.h, dp, [rx - sp.R, 0, z.z0, rx, dp, z.z1], 'Д1 2 мм', 'ldsp', 1, 'Корпус', sp.R);
     }
     for (const z of S_.zones) {
       const k = z.k;
@@ -727,7 +764,7 @@ export function cwUnits(e, G = cwGeom(e)) {
         'Фронт внутреннего ящика ЛДСП 16',
         LW - 4,
         it.z1 - it.z0,
-        [x0 + 2, G.Dc - 4 - t, it.z0, x1 - 2, G.Dc - 4, it.z1],
+        [x0 + 2, it.yf - t, it.z0, x1 - 2, it.yf, it.z1],
         'по периметру 1 мм',
         'ldsp',
         1,
@@ -737,7 +774,7 @@ export function cwUnits(e, G = cwGeom(e)) {
         'Дно ящика ЛДСП 16 (по формуле Blum, уточнить)',
         NL - 10,
         LW - (c.drawer === 'legrabox' ? 35 : c.drawer === 'tandembox' ? 75 : 42),
-        [x0 + 18, G.Dc - 4 - t - NL + 10, it.z0 + 14, x1 - 18, G.Dc - 4 - t, it.z0 + 30],
+        [x0 + 18, it.yf - t - NL + 10, it.z0 + 14, x1 - 18, it.yf - t, it.z0 + 30],
         '',
         'ldsp',
         1,
@@ -747,7 +784,7 @@ export function cwUnits(e, G = cwGeom(e)) {
         'Задняя стенка ящика ЛДСП 16',
         LW - (c.drawer === 'legrabox' ? 38 : 87),
         it.bh - 30,
-        [x0 + 22, G.Dc - 4 - t - NL + 10, it.z0 + 30, x1 - 22, G.Dc - 4 - t - NL + 26, it.z0 + it.bh],
+        [x0 + 22, it.yf - t - NL + 10, it.z0 + 30, x1 - 22, it.yf - t - NL + 26, it.z0 + it.bh],
         '',
         'ldsp',
         1,
@@ -1268,11 +1305,13 @@ export function cwChecks(e, G = cwGeom(e)) {
       if (z.k === 'drawers' && z.n && z.h / z.n < 120)
         W('warn', `С${S_.gi}: ящик высотой ${Math.round(z.h / z.n)} мм — минимум 120.`);
     }
-    if (S_.sp && (S_.sp.L || S_.sp.R) && Math.max(S_.sp.L, S_.sp.R) <= 3 * c.t)
+    if (S_.sp && (S_.sp.L || S_.sp.R) && Math.max(S_.sp.L, S_.sp.R) <= 3 * c.t) {
+      const reach = Math.max(S_.sp.reachL || 0, S_.sp.reachR || 0);
       W(
         'info',
-        `С${S_.gi}: выдвижные элементы ${S_.sp.why === 'coupe' ? 'за стыком дверей-купе' : 'за распашной дверью'} — добавлены проставки ${[S_.sp.L, S_.sp.R].filter(Boolean).join(' / ')} мм${S_.sp.why === 'hinge' ? ' под петли (или петли 155° с нулевым выступом)' : ''}.`
+        `С${S_.gi}: выдвижные элементы ${S_.sp.why === 'coupe' ? 'за стыком дверей-купе' : 'за распашной дверью'} — добавлены ${S_.sp.why === 'hinge' ? 'фальш-планки' : 'проставки'} ${[S_.sp.L, S_.sp.R].filter(Boolean).join(' / ')} мм${S_.sp.why === 'hinge' ? (reach ? ` (вылет петли с планкой ${String(reach).replace('.', ',')} мм + ${HW_SPACER_ADD} мм), фасады ящиков отодвинуты на ${HW_FRONT_GAP} мм от петель: ${Math.round(G.Dc - S_.yf)} мм вглубь от кромки корпуса` : ' под петли') : ''}${S_.sp.why === 'hinge' ? '; петли 155° с нулевым выступом — без фальш-планок' : ''}.`
       );
+    }
     if (S_.sp && Math.max(S_.sp.L, S_.sp.R) > 3 * c.t)
       W(
         'bad',
@@ -1614,7 +1653,11 @@ function cwFrontMesh(mb, c, FT, x0, x1, z0, z1, y0, opts = {}) {
   }
   R(x0, x1, z0, z1, y0, y0 + th, FT.mat === 'ldsp' ? c.fcol : col, FT.mat === 'ldsp' ? 1 : 1.8);
 }
-function cwHandleMesh(mb, c, f, y0, kind) {
+/**
+ * The handle of a front. `spots` — the centres [x, z] of the handle holes of the drilling (dr3HandleSpots): a bar stands on two of them, a knob or a strap on the axes, as the holes are bored;
+ * without them in the places of the old default.
+ */
+function cwHandleMesh(mb, c, f, y0, kind, spots = []) {
   const HD = c.handle;
   const hc = (CW_HCOL[c.hCol] || CW_HCOL.black)[1];
   const th = f.ft.t || 16;
@@ -1680,19 +1723,45 @@ function cwHandleMesh(mb, c, f, y0, kind) {
     mb.lod('');
   };
   if (HD === 'knob' || HD === 'leather') {
-    const zc = door ? Math.min(f.z1 - 80, Math.max(f.z0 + 80, f.ant ? f.z0 + 60 : +c.hZ)) : f.z1 - 50;
+    let zc = door ? Math.min(f.z1 - 80, Math.max(f.z0 + 80, f.ant ? f.z0 + 60 : +c.hZ)) : f.z1 - 50;
     if (HD === 'knob') {
+      let xK = xEdge;
+      if (spots.length) [xK, zc] = spots[0];
       mb.sweep(
         [
-          [xEdge, yf, zc],
-          [xEdge, yf + 3, zc]
+          [xK, yf, zc],
+          [xK, yf + 3, zc]
         ],
         14,
         hc,
         28
       );
-      mb.tube([xEdge, yf + 3, zc], [xEdge, yf + 20, zc], 6, hc, 16);
-      mb.rbox(xEdge - 15, yf + 18, zc - 15, xEdge + 15, yf + 32, zc + 15, 7, hc, 4);
+      mb.tube([xK, yf + 3, zc], [xK, yf + 20, zc], 6, hc, 16);
+      mb.rbox(xK - 15, yf + 18, zc - 15, xK + 15, yf + 32, zc + 15, 7, hc, 4);
+    } else if (spots.length === 2) {
+      // a strap loop on the two screw caps of the holes
+      const [a, b] = spots,
+        at = u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+      const P = roundPath(
+        [
+          [a[0], yf, a[1]],
+          [at(0.2)[0], yf + 22, at(0.2)[1]],
+          [at(0.8)[0], yf + 22, at(0.8)[1]],
+          [b[0], yf, b[1]]
+        ],
+        16
+      ).pts;
+      mb.sweep(P, 6, '#6b4a33', 12);
+      for (const [x, z] of spots)
+        mb.sweep(
+          [
+            [x, yf, z],
+            [x, yf + 4, z]
+          ],
+          8,
+          hc,
+          20
+        );
     } else {
       // leather strap loop on two screw caps
       const P = roundPath(
@@ -1722,7 +1791,38 @@ function cwHandleMesh(mb, c, f, y0, kind) {
   const L = +c.hSize || 160;
   const pr = (CW_HD[HD] || CW_HD.bar).pr;
   // a bar on two posts with rosettes; the bar has rounded ends
-  if (door) {
+  if (spots.length === 2) {
+    // on the axes of the two handle holes of the drilling
+    const [a, b] = spots;
+    for (const [x, z] of spots) {
+      mb.tube([x, yf, z], [x, yf + pr - 6, z], 4.5, hc, 14);
+      rosette(x, z);
+    }
+    if (Math.abs(a[0] - b[0]) < 1)
+      mb.rbox(
+        a[0] - 6,
+        yf + pr - 12,
+        Math.min(a[1], b[1]) - 14,
+        a[0] + 6,
+        yf + pr,
+        Math.max(a[1], b[1]) + 14,
+        5,
+        hc,
+        3
+      );
+    else
+      mb.rbox(
+        Math.min(a[0], b[0]) - 14,
+        yf + pr - 12,
+        a[1] - 6,
+        Math.max(a[0], b[0]) + 14,
+        yf + pr,
+        a[1] + 6,
+        5,
+        hc,
+        3
+      );
+  } else if (door) {
     const len = Math.min(L, f.z1 - f.z0 - 80);
     const zc = f.ant ? f.z0 + 40 + len / 2 : Math.min(f.z1 - 40 - len / 2, Math.max(f.z0 + 40 + len / 2, +c.hZ));
     for (const z of [zc - len / 2, zc + len / 2]) {
@@ -1796,10 +1896,11 @@ export function cwMeshes(e, o = {}) {
             : c.col;
   // the drilling in 3D (drill-3d.js): the holes of the parts are cut into the panels, the confirmats stand in them (the holes of cwDrill: the same as the drawings and the bill)
   const drB = new Map(),
+    drF = new Map(),
     drR = new Map();
   for (const { R, W } of cwDrill(e, U).groups) {
     const mR = new Map();
-    for (const [w, list] of drBores(W, [0, G.yB, 0])) (drB.set(w._src, list), mR.set(w._src, list));
+    for (const [w, list] of drBores(W, [0, G.yB, 0])) (drB.set(w._src, list), mR.set(w._src, list), drF.set(w, list));
     drR.set(R, mR);
   }
   for (const u of U) {
@@ -1891,7 +1992,7 @@ export function cwMeshes(e, o = {}) {
       mb.tag('Брючница');
       const z1 = Math.min(it.z1 - 20, it.z0 + 560);
       mb.box(it.x0 + 4, y + 30, it.z0 + 10, it.x1 - 4, y + 50, z1, '#9ea4aa');
-      mb.box(it.x0 + 4, y + G.Dc - 70, it.z0 + 10, it.x1 - 4, y + G.Dc - 50, z1, '#9ea4aa');
+      mb.box(it.x0 + 4, y + it.yf - 66, it.z0 + 10, it.x1 - 4, y + it.yf - 46, z1, '#9ea4aa');
       mb.smooth(true);
       for (let i = 0; i < 9; i++) {
         const xx = it.x0 + 30 + ((it.x1 - it.x0 - 60) * i) / 8;
@@ -1904,7 +2005,7 @@ export function cwMeshes(e, o = {}) {
       const x0 = it.x0 + 12,
         x1 = it.x1 - 12,
         y0 = y + 30,
-        y1 = y + G.Dc - 40;
+        y1 = y + it.yf - 36;
       mb.box(x0, y0, it.z0, x1, y1, it.z0 + 4, '#b9bec4');
       mb.box(x0, y0, it.z0, x1, y0 + 4, it.z1, '#b9bec4');
       mb.box(x0, y1 - 4, it.z0, x1, y1, it.z1, '#b9bec4');
@@ -1913,19 +2014,19 @@ export function cwMeshes(e, o = {}) {
     }
     if (it.kind === 'idrawer') {
       mb.tag('Ящики внутренние');
-      mb.box(it.x0 + 2, y + G.Dc - 4 - G.t, it.z0, it.x1 - 2, y + G.Dc - 4, it.z1, '#ece8e0');
+      mb.box(it.x0 + 2, y + it.yf - G.t, it.z0, it.x1 - 2, y + it.yf, it.z1, '#ece8e0');
       const rec = tbox ? hwDrawerModel(it.NL) : null;
-      if (rec) hwPutDrawer(mb, rec, (it.x0 + it.x1) / 2, it.x1 - it.x0 - 8, y + G.Dc - 4 - G.t, it.z0 + 14);
+      if (rec) hwPutDrawer(mb, rec, (it.x0 + it.x1) / 2, it.x1 - it.x0 - 8, y + it.yf - G.t, it.z0 + 14);
       else {
-        mb.box(it.x0 + 4, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x0 + 18, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
-        mb.box(it.x1 - 18, y + G.Dc - 4 - it.NL, it.z0 + 14, it.x1 - 4, y + G.Dc - 4 - G.t, it.z0 + it.bh, '#c3c7cc');
+        mb.box(it.x0 + 4, y + it.yf - it.NL, it.z0 + 14, it.x0 + 18, y + it.yf - G.t, it.z0 + it.bh, '#c3c7cc');
+        mb.box(it.x1 - 18, y + it.yf - it.NL, it.z0 + 14, it.x1 - 4, y + it.yf - G.t, it.z0 + it.bh, '#c3c7cc');
       }
       const rn = hwRunnerModel();
       if (rn)
         hwPutRunners(mb, mb, mb, rn, {
           xa: it.x0,
           xb: it.x1,
-          y0: y + G.Dc - 4 - G.t,
+          y0: y + it.yf - G.t,
           z0: it.z0 + 6,
           nl: it.NL || 450,
           grps: { cab: '', mid: A ? 'i' + iIdx.get(it) + 'M' : '', drw: A ? 'i' + iIdx.get(it) : '' },
@@ -2085,11 +2186,15 @@ export function cwMeshes(e, o = {}) {
     const mb = MB(xf);
     if (A && f.kind !== 'fixed') mb.grp(gid);
     if (hp) mb.pockets(hwCupPockets(hp, f.hinge, hxi, y0, f.z0, hzs));
+    // the holes of the handle and the INSERTA holes of the drilling (the cups are the pockets above); the handle stands on the axes of the handle holes
+    const fb = f.kind === 'fixed' ? [] : dr3FrontBores(drF, f);
+    dr3Cut(mb, fb);
     cwFrontMesh(mb, c, f.ft, f.x0, f.x1, f.z0, f.z1, y0, {});
+    dr3Cut(mb, null);
     mb.pockets(null);
     if (f.kind !== 'fixed') {
       mb.hw(true);
-      cwHandleMesh(mb, c, f, y0, f.kind === 'door' ? 'door' : 'drawer');
+      cwHandleMesh(mb, c, f, y0, f.kind === 'door' ? 'door' : 'drawer', dr3HandleSpots(fb));
       mb.hw(false);
     }
     if (hp) hwPutHinges(mb, mbOf(R), hp, f.hinge, hxi, y0, f.z0, hzs, opened, A ? 'rest' : 'all');

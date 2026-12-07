@@ -17,7 +17,7 @@ import { LP, devF, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
 import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
-import { dr3Box, dr3Screws } from './drill-3d.js';
+import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } from './drill-3d.js';
 import { drBores, drRows, drillUnit } from './drilling.js';
 import { openFurnDraw } from './furniture-drawings.js';
 import {
@@ -380,8 +380,8 @@ export function cabDrill(c, R) {
 }
 /** Bill of the hardware of a module: the fasteners and the shelf supports are counted from the drilling (cabDrill), the rest from the geometry. */
 export function cabHardware(c, R) {
-  if (c.own) return sheetHardware(c, R);
   const D = cabDrill(c, R);
+  if (c.own) return sheetHardware(c, R, D);
   const out = [];
   const add_ = (n, q, u = 'шт') => {
     if (q) out.push([n, q, u]);
@@ -433,7 +433,22 @@ function cabBuild(c, mb, R, A) {
   const col = c.col,
     fcol = c.fcol;
   if (c.own) {
-    partsMesh(mb, c.parts, c, (x0, y0, z0, x1, y1, z1, cc, op) => mb.box(x0, y0, z0, x1, y1, z1, cc, op));
+    // the drilling in 3D: the panels and the fronts of the item are cut by the same holes as its drawings and its bill (cabDrill), the confirmats stand in the bores
+    const own = drBores(cabDrill(c, R).W, [0, 0, 0], { cups: true }),
+      byBox = new Map(),
+      key = b => b.map(v => Math.round(v * 10)).join(',');
+    for (const [w, list] of own) byBox.set(key(w.box), list);
+    partsMesh(mb, c.parts, c, (x0, y0, z0, x1, y1, z1, cc, op) => {
+      const list = byBox.get(key([x0, y0, z0, x1, y1, z1]));
+      if (list) dr3Box(mb, [x0, y0, z0, x1, y1, z1], cc, list);
+      else mb.box(x0, y0, z0, x1, y1, z1, cc, op);
+    });
+    dr3Screws(mb, own, col);
+    // the handles on the axes of the handle holes (the part of a front that has them)
+    for (const [w, list] of own) {
+      const sp = dr3HandleSpots(list);
+      if (sp.length) dr3Handle(mb, sp, w.box[4], c.hcol);
+    }
     if (c.legs) hwLegsPut(mb, [0, 0, c.w, c.d], -100, 0);
     return;
   }
@@ -491,7 +506,12 @@ function cabBuild(c, mb, R, A) {
       );
       mb.pockets(hwCupPockets(hp0, f.hinge, cabHingeX(c, R, f), c.d, f.z0, zs0));
     }
+    // the holes of the handle and the INSERTA holes of the drilling (the cups are the pockets above)
+    const fb = dr3FrontBores(drB, f),
+      hs = dr3HandleSpots(fb);
+    dr3Cut(mb, fb);
     mb.box(f.x0, c.d, f.z0, f.x1, c.d + 18, f.z1, fcol);
+    dr3Cut(mb, null);
     mb.pockets(null);
     const mv = gid ? { gid, kind: f.kind, base: A.xf } : null;
     if (f.kind === 'door') {
@@ -575,14 +595,24 @@ function cabBuild(c, mb, R, A) {
       const zc = f.kind === 'door' ? Math.min(f.z1 - 120, f.z0 + (f.z1 - f.z0) * 0.5) : f.z1 - 50;
       const xc = f.kind === 'door' ? (f.hinge === 'L' ? f.x1 - 50 : f.x0 + 50) : (f.x0 + f.x1) / 2;
       mb.smooth(true);
-      if (f.kind === 'door') mb.tube([xc, c.d + 18 + 30, zc - 80], [xc, c.d + 18 + 30, zc + 80], 6, '#9aa1a9', 12);
+      // on the axes of the handle holes of the drilling
+      if (hs.length === 2)
+        mb.tube([hs[0][0], c.d + 18 + 30, hs[0][1]], [hs[1][0], c.d + 18 + 30, hs[1][1]], 6, '#9aa1a9', 12);
+      else if (f.kind === 'door') mb.tube([xc, c.d + 18 + 30, zc - 80], [xc, c.d + 18 + 30, zc + 80], 6, '#9aa1a9', 12);
       else mb.tube([xc - 80, c.d + 18 + 30, zc], [xc + 80, c.d + 18 + 30, zc], 6, '#9aa1a9', 12);
       mb.smooth(false);
     }
     if (c.handle === 'knob') {
       mb.tag('Ручки');
-      const xc = f.kind === 'door' ? (f.hinge === 'L' ? f.x1 - 50 : f.x0 + 50) : (f.x0 + f.x1) / 2,
-        zc = f.kind === 'door' ? (f.z0 + f.z1) / 2 : f.z1 - 50;
+      const xc =
+          hs.length === 1
+            ? hs[0][0]
+            : f.kind === 'door'
+              ? f.hinge === 'L'
+                ? f.x1 - 50
+                : f.x0 + 50
+              : (f.x0 + f.x1) / 2,
+        zc = hs.length === 1 ? hs[0][1] : f.kind === 'door' ? (f.z0 + f.z1) / 2 : f.z1 - 50;
       mb.smooth(true);
       mb.tube([xc, c.d + 18, zc], [xc, c.d + 18 + 28, zc], 14, '#9aa1a9', 16);
       mb.smooth(false);

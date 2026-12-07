@@ -4697,7 +4697,15 @@ export const LIBMODELS = [
       angle: 100,
       fix: 'screw',
       spring: false,
-      src: 'https://publications.blum.com/2024/catalogue/ru/82/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      env: {
+        reachIn: 48.5,
+        back: 67.7,
+        reachClosed: 44,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge',
@@ -4783,7 +4791,15 @@ export const LIBMODELS = [
       angle: 100,
       fix: 'screw',
       spring: false,
-      src: 'https://publications.blum.com/2024/catalogue/ru/82/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      env: {
+        reachIn: 48.5,
+        back: 67.7,
+        reachClosed: 44,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge',
@@ -4874,6 +4890,14 @@ export const LIBMODELS = [
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
       src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 50.1,
+        back: 67.9,
+        reachClosed: 44.5,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -4967,6 +4991,14 @@ export const LIBMODELS = [
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
       src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 55,
+        back: 67.9,
+        reachClosed: 50,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -5007,7 +5039,15 @@ export const LIBMODELS = [
       fixSrc: 'каталог: …50 на саморезы, …80 под пресс, …90 INSERTA (стр. 76, 78, 118)',
       spring: true,
       blumotion: true,
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 54.7,
+        back: 73.4,
+        reachClosed: 54.7,
+        swing: 0
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 0° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge',
@@ -5045,7 +5085,15 @@ export const LIBMODELS = [
       fixSrc: 'каталог: …50 на саморезы, …80 под пресс, …90 INSERTA (стр. 76, 78, 118)',
       spring: true,
       blumotion: true,
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 54.7,
+        back: 73.4,
+        reachClosed: 54.7,
+        swing: 0
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 0° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge',
@@ -5083,7 +5131,15 @@ export const LIBMODELS = [
       fixSrc: 'каталог: …50 на саморезы, …80 под пресс, …90 INSERTA (стр. 76, 78, 118)',
       spring: true,
       blumotion: true,
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 54.7,
+        back: 73.4,
+        reachClosed: 54.7,
+        swing: 0
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 0° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge',
@@ -5173,7 +5229,15 @@ export const LIBMODELS = [
       angle: 95,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 40.4,
+        back: 68,
+        reachClosed: 31.9,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge',
@@ -5263,7 +5327,15 @@ export const LIBMODELS = [
       angle: 95,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 44.9,
+        back: 68,
+        reachClosed: 36,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge-2',
@@ -5353,7 +5425,15 @@ export const LIBMODELS = [
       angle: 95,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 49.9,
+        back: 68,
+        reachClosed: 41.4,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge-2',
@@ -5443,7 +5523,15 @@ export const LIBMODELS = [
       angle: 95,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 53.4,
+        back: 68,
+        reachClosed: 44.5,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge-2',
@@ -5533,7 +5621,15 @@ export const LIBMODELS = [
       angle: 95,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 53.4,
+        back: 68,
+        reachClosed: 44.5,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge-2',
@@ -5623,7 +5719,15 @@ export const LIBMODELS = [
       angle: 95,
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
-      src: 'https://publications.blum.com/2024/catalogue/ru/76/'
+      src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 58.4,
+        back: 68,
+        reachClosed: 49.9,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size'
     },
     ports: [],
     pk: 'furniture-hinge-2',
@@ -5710,6 +5814,14 @@ export const LIBMODELS = [
       fix: 'press',
       spring: true,
       src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      env: {
+        reachIn: 30.5,
+        back: 67.7,
+        reachClosed: 26,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -5799,6 +5911,14 @@ export const LIBMODELS = [
       fix: 'screw',
       spring: true,
       src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      env: {
+        reachIn: 40,
+        back: 67.7,
+        reachClosed: 35.5,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -5888,6 +6008,14 @@ export const LIBMODELS = [
       fix: 'press',
       spring: true,
       src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      env: {
+        reachIn: 40,
+        back: 67.7,
+        reachClosed: 35.5,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -5977,6 +6105,14 @@ export const LIBMODELS = [
       fix: 'screw',
       spring: true,
       src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      env: {
+        reachIn: 48.5,
+        back: 67.7,
+        reachClosed: 44,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -6066,6 +6202,14 @@ export const LIBMODELS = [
       fix: 'press',
       spring: true,
       src: 'https://publications.blum.com/2024/catalogue/ru/82/',
+      env: {
+        reachIn: 48.5,
+        back: 67.7,
+        reachClosed: 44,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -6159,6 +6303,14 @@ export const LIBMODELS = [
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
       src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 30.1,
+        back: 67.9,
+        reachClosed: 24.5,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -6252,6 +6404,14 @@ export const LIBMODELS = [
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
       src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 30.1,
+        back: 67.9,
+        reachClosed: 24.5,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -6344,6 +6504,14 @@ export const LIBMODELS = [
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
       src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 30.1,
+        back: 67.9,
+        reachClosed: 24.5,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'
@@ -6437,6 +6605,14 @@ export const LIBMODELS = [
       angleSrc:
         'каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется',
       src: 'https://publications.blum.com/2024/catalogue/ru/76/',
+      env: {
+        reachIn: 35,
+        back: 67.9,
+        reachClosed: 30,
+        swing: 95
+      },
+      envSrc:
+        'по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size',
       plate: '173H7100',
       plateSrc:
         'Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)'

@@ -160,7 +160,14 @@
     "angle": 100,
     "fix": "screw",
     "spring": false,
-    "src": "https://publications.blum.com/2024/catalogue/ru/82/"
+    "src": "https://publications.blum.com/2024/catalogue/ru/82/",
+    "env": {
+      "reachIn": 48.5,
+      "back": 67.7,
+      "reachClosed": 44,
+      "swing": 95
+    },
+    "envSrc": "по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size"
   },
   "ports": []
 }

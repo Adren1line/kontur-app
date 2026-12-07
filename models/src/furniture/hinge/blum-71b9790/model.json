@@ -213,7 +213,14 @@
     "blumotion": true,
     "angle": 95,
     "angleSrc": "каталог (стр. 76, 78 — 110°; стр. 100, 118 — 95°; стр. 108 — 125° для 71B7550D); по звеньям предел не определяется",
-    "src": "https://publications.blum.com/2024/catalogue/ru/76/"
+    "src": "https://publications.blum.com/2024/catalogue/ru/76/",
+    "env": {
+      "reachIn": 58.4,
+      "back": 68,
+      "reachClosed": 49.9,
+      "swing": 95
+    },
+    "envSrc": "по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size"
   },
   "ports": []
 }

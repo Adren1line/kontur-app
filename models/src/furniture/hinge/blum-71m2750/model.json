@@ -161,6 +161,13 @@
     "fix": "screw",
     "spring": true,
     "src": "https://publications.blum.com/2024/catalogue/ru/82/",
+    "env": {
+      "reachIn": 48.5,
+      "back": 67.7,
+      "reachClosed": 44,
+      "swing": 95
+    },
+    "envSrc": "по вершинам файла петли: закрытое положение и поворот четырёхзвенника до 95° (шаг 1°); планка — в hwHingeEnvelope по meta.height и meta.size",
     "plate": "173H7100",
     "plateSrc": "Blum: каталог 2024–2025, стр. «Ответные планки» (https://publications.blum.com/2024/catalogue/ru/152/): крестообразная 37/32, 173H7100 — зазор 0 мм, высота 8,5; 173H7130 — 3 мм, 11,5; данные планирования накладной / двойной / вкладной установки — «по заводской настройке, зазор планки = 0 мм» (брошюра CLIP top BLUMOTION, с. 21)"
   },

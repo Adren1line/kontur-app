@@ -2119,5 +2119,20 @@
   ],
   "1151-niche-no-shelves.test.js": [
     "furniture"
+  ],
+  "1152-inner-drawer-hinge-clear.test.js": [
+    "furniture"
+  ],
+  "1153-inner-drawer-hinge-browser.test.js": [
+    "furniture"
+  ],
+  "1154-sheet-drilling.test.js": [
+    "furniture"
+  ],
+  "1155-kitchen-custom-drilling.test.js": [
+    "furniture"
+  ],
+  "1156-sheet-fronts-browser.test.js": [
+    "furniture"
   ]
 }

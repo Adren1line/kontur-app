@@ -15,7 +15,9 @@ import { opInfo } from '../building/index.js';
 import { FINM, faceFinishAt, zoneCalc } from '../finishes/index.js';
 import { esc, openWindow } from '../uikit/index.js';
 import { cbDefaults, hingesFor } from './cabinets.js';
+import { drRows } from './drilling.js';
 import { PART_OPEN, partCarcass, partsEditor, partsToCut } from './parts-editor.js';
+import { sfFix, sfRows } from './shelf-ecc.js';
 
 const SHEET_PRE = {
   tv: 'ТВ-тумба: корпус, ниша, два ящика',
@@ -146,8 +148,15 @@ export function sheetParts(c) {
   return { parts, fronts, t, sw: 0, sec, z0: 0, inH: +c.h - 2 * t, own: true };
 }
 
-/** Hardware of an own item: [name, qty, unit]. */
-export function sheetHardware(c, R) {
+/**
+ * Hardware of an own item: [name, qty, unit]. The fasteners and the supports of the shelves are the holes of the drilling `D` (cabDrill: the same as the drawings and the 3D):
+ * confirmats and caps, Eurovint screws of the runners and the plates, handle screws, shelf pins; the rest (hinges, runners, handles, legs, hangers) is by the geometry of the parts.
+ * @param {object} c config of the item
+ * @param {{ fronts: object[] }} R parts of sheetParts
+ * @param {{ N: object, join: string }} D drilling of the item (cabDrill)
+ * @returns {Array<[string, number, string]>}
+ */
+export function sheetHardware(c, R, D) {
   const out = [];
   const add_ = (n, q, u = 'шт') => {
     if (!q) return;
@@ -185,18 +194,27 @@ export function sheetHardware(c, R) {
     add_(c.handle === 'bar' ? 'Ручка-скоба (м/о 128/160)' : 'Ручка-кнопка', doors.length + flaps.length + drw.length);
   if (fixed.length) add_('Уголок мебельный 20×20 для глухой панели', fixed.length * 4);
   if (mirrors.length) add_('Клей-герметик для зеркал + держатели (на двери / панели)', mirrors.length);
-  const shelves = ps.filter(p => p.k === 'shelf').length;
-  add_('Полкодержатель (4 на полку)', shelves * 4);
-  // panel joints: a side / partition holds the horizontals by two confirmats at each end
-  const vert = ps.filter(p => p.k === 'side' || p.k === 'part').length;
-  const hor = ps.filter(p => p.k === 'top' || p.k === 'bottom' || p.k === 'rail').length;
-  add_('Конфирмат 7×50', hor * 4 + Math.max(0, vert - 2) * 2);
-  for (const p of ps.filter(p => p.k === 'drawer')) (void p, add_('Конфирмат 6,3×50 (сборка ящика)', 8));
+  // the supports under the loose shelves: the pin holes of the drilling (the eccentric ones with their own rows, as in a cabinet)
+  const pins = D.N.pin;
+  if (sfFix(c) && sfRows(c.shelfFix, 1, pins).length) for (const [n, q] of sfRows(c.shelfFix, 1, pins)) add_(n, q);
+  else add_('Полкодержатель Häfele Ø5', pins);
   if (ps.some(p => p.k === 'back')) add_('Гвозди / саморезы для ХДФ', Math.ceil(((+c.w + +c.h) * 2) / 150));
   if (c.legs) add_('Опора регулируемая 100–150 мм', +c.w > 1400 ? 6 : 4);
   if ((c.hangZ || 0) > 0 || c.hang) add_('Навес мебельный регулируемый (пара) + монтажная шина', 1);
-  for (const x of c.hwx || []) if (x && x.n) add_(x.n, +x.q || 1, x.u || 'шт');
-  return out;
+  // the connectors, the screws of the plates and the runners, the screws of the handles: the holes of the drilling
+  const rows = drRows(out, D.N, D.join);
+  // the drawer boxes are put together by the owner's own confirmats 6,3 (not drilled here)
+  const nd = ps.filter(p => p.k === 'drawer').length;
+  if (nd) rows.push(['Конфирмат 6,3×50 (сборка ящика)', nd * 8, 'шт']);
+  // rows of the owner: kept as typed
+  const more = c.hwx || [];
+  for (const x of more)
+    if (x && x.n) {
+      const o = rows.find(r => r[0] === x.n);
+      if (o) o[1] += +x.q || 1;
+      else rows.push([x.n, +x.q || 1, x.u || 'шт']);
+    }
+  return rows;
 }
 
 /* ---------- the editor dialog ---------- */
