@@ -86,7 +86,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `layerOn` | 357 | э | Switches a layer on (creating it when needed) (electrical 1, hvac 1, network 1) |
 | `wsHide` | 362 | э | (io 1, shell 1) |
 | `ovState` | 371 | э | Overlays (core/overlays.js): vp — the viewport whose own states count (set by applyVpLayers while a viewport is drawn, snapped or entered;… (io 1, view2d 1, views 1) |
-| `overlayVis` | 376 | э | The one helper of overlay visibility: 'on' \| 'dim' \| 'off' of the overlay `id` in the current context — the viewport being drawn (its own s… (view2d 1) |
+| `overlayVis` | 376 | э | The one helper of overlay visibility: 'on' \| 'dim' \| 'off' of the overlay `id` in the current context — the viewport being drawn (its own s… (building 1, electrical 1, view2d 1) |
 | `ovDraw` | 383 | э | Draws one overlay through fn: 'off' — fn is not called (returns false); 'dim' — the drawing is paler by the one rule OV_DIM (the pen via ov… (building 3, hvac 3, electrical 1, finishes 1, heating 1, plumbing 1, view2d 1, view3d 1) |
 | `lswCtx` | 407 | э | The target of the switcher on a sheet (set by views/sheet-ui.js): while a plan viewport is selected or entered the popup edits ONLY that vi… (shell 1, views 1) |
 | `ovW` | 409 | э | Pen width w, thinner while a dimmed overlay is drawn (electrical 1, network 1) |
@@ -216,18 +216,18 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `matcher` | 13 | — |  |
-| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, finishes 7, plumbing 7, electrical 6, network 6, building 5, furniture 5, shell 5, views 3, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, spec 1, view3d 1) |
+| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, electrical 7, finishes 7, plumbing 7, network 6, building 5, furniture 5, shell 5, views 3, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, spec 1, view3d 1) |
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (130 строк)
+### src/core/xt.js (131 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 69 | э | (building 20, electrical 11, shell 7, drafting 6, finishes 6, furniture 6, hvac 6, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
-| `TN` | 71 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 5, network 3, building 2, electrical 1) |
-| `defaultX` | 101 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 117 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
-| `NVN` | 121 | э | (shell 1) |
+| `XT` | 70 | э | (building 20, electrical 11, shell 7, drafting 6, finishes 6, furniture 6, hvac 6, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
+| `TN` | 72 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 5, network 3, building 2, electrical 1) |
+| `defaultX` | 102 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 118 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
+| `NVN` | 122 | э | (shell 1) |

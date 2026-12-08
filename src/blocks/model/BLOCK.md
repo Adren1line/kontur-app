@@ -71,7 +71,7 @@
 | `OSN` | `src/core/document.js` | shell (2), view2d (2) |
 | `osTypes` | `src/core/document.js` | shell (1), view2d (1), view3d (1) |
 | `ovDraw` | `src/core/document.js` | building (3), hvac (3), electrical (1), finishes (1), heating (1), plumbing (1), view2d (1), view3d (1) |
-| `overlayVis` | `src/core/document.js` | view2d (1) |
+| `overlayVis` | `src/core/document.js` | building (1), electrical (1), view2d (1) |
 | `OVR` | `src/core/document.js` | shell (1) |
 | `ovState` | `src/core/document.js` | io (1), view2d (1), views (1) |
 | `ovW` | `src/core/document.js` | electrical (1), network (1) |
@@ -150,7 +150,7 @@
 | `OV_STATES` | `src/core/overlays.js` | views (2), shell (1) |
 | `OVERLAYS` | `src/core/overlays.js` | views (2), shell (1) |
 | `ovResolve` | `src/core/overlays.js` | shell (1), views (1) |
-| `query` | `src/core/query.js` | hvac (8), finishes (7), plumbing (7), electrical (6), network (6), building (5), furniture (5), shell (5), views (3), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), spec (1), view3d (1) |
+| `query` | `src/core/query.js` | hvac (8), electrical (7), finishes (7), plumbing (7), network (6), building (5), furniture (5), shell (5), views (3), commands (2), io (2), view2d (2), drafting (1), heating (1), routing (1), spec (1), view3d (1) |
 | `queryAny` | `src/core/query.js` | furniture (5), hvac (5), commands (1), finishes (1), views (1) |
 | `queryFirst` | `src/core/query.js` | building (1), electrical (1), finishes (1), heating (1), hvac (1), plumbing (1) |
 | `defaultX` | `src/core/xt.js` | samples (1) |
@@ -200,9 +200,9 @@
 | `src/core/model-api.js` | 83 | Writes into the keys of the document S that the block `model` owns, as functions: other blocks call these instead of assigning S.sel / S.ents / S.nextId / S.la… |
 | `src/core/overlays.js` | 65 | Registry of the «расчётные наложения» of the plan: what the program draws over the model as a result of a calculation or as service marking, not as an element… |
 | `src/core/query.js` | 31 | Query of the model by element type: the one way for a block to ask "which elements of type X are there" instead of filtering by the literal type of someone els… |
-| `src/core/xt.js` | 130 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
+| `src/core/xt.js` | 131 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
 
-Итого: 10 модулей, 2101 строк.
+Итого: 10 модулей, 2102 строк.
 <!-- auto:end -->
 
 ## Инварианты

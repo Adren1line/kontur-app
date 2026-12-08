@@ -15,7 +15,7 @@ import { heldZ, spanTop } from '../building/slabs/z-limit.js';
 import { defineTools, placeOnWall } from '../commands/index.js';
 import { LP, devF, xfLocal } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
-import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
+import { captionBox, drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } from './drill-3d.js';
 import { drBores, drRows, drillUnit } from './drilling.js';
@@ -746,6 +746,20 @@ function cabOwnForm(e) {
 }
 /** The bottom of a cabinet (`z`, mm from the floor) held under the finished ceiling: a wall cabinet is never drawn above it. */
 const cabZ = e => heldZ(e, 'z', +e.z || 0);
+/**
+ * The caption of a cabinet on the plan: text, screen point, font, align, baseline. The draw and labelBox use it (one truth).
+ * @param {object} e cab
+ */
+function cabCaption(e) {
+  const c = e.cfg;
+  return {
+    t: `${CBK[c.kind] || 'Корпус'} ${c.w}×${c.h}×${c.d}`,
+    s: w2s(LP(e, 0, c.d / 2)),
+    font: '10px "IBM Plex Mono", monospace',
+    align: 'center',
+    base: 'alphabetic'
+  };
+}
 XT.cab = {
   /** `z` (a wall cabinet) and `cfg.h`: the top of the cabinet not above the underside of the finished ceiling (the slab where there is no ceiling). */
   zLim: (e, k) => {
@@ -822,13 +836,20 @@ XT.cab = {
       ctx.globalAlpha = 1;
     }
     if (!ghost && view.k > 0.05) {
-      const s = w2s(LP(e, 0, c.d / 2));
+      const k = cabCaption(e);
       ctx.fillStyle = cc;
-      ctx.font = '10px "IBM Plex Mono", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${CBK[c.kind] || 'Корпус'} ${c.w}×${c.h}×${c.d}`, s.x, s.y);
+      ctx.font = k.font;
+      ctx.textAlign = k.align;
+      ctx.textBaseline = k.base;
+      ctx.fillText(k.t, k.s.x, k.s.y);
     }
     ctx.restore();
+  },
+  /** screen box of the caption «<вид> <ш>×<в>×<г>» on the plan (the lighting callouts keep off it); none when the plan does not draw it */
+  labelBox: e => {
+    if (!(view.k > 0.05) || !e.cfg) return null;
+    const k = cabCaption(e);
+    return captionBox(k.t, k.s, k.font, k.align, k.base);
   },
   k3: e => [hwReady(), cabZ(e)],
   build3(e) {

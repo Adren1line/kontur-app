@@ -140,7 +140,7 @@
 |---|---|---|---|
 | geometry | 0 | 24 / 119 | ок |
 | kernel | 0 | 12 / 27 | ок |
-| model | 1 | 27 / 113 | ок |
+| model | 1 | 27 / 115 | ок |
 | catalog | 2 | 3 / 7 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 9 | ок |
@@ -192,7 +192,7 @@
 | `src/blocks/electrical/elec-api.js` | 73 | Writes into the key S.elec that the block `electrical` owns, as functions: other blocks call these instead of assigning S.elec themselves |
 | `src/blocks/electrical/furn-load.js` | 58 | 230 V consumers that furniture carries (hook `XT.<type>.elecLoad`: furniture with SERVO-DRIVE — the Blum power supply, 72 W) and the socket that feeds them |
 | `src/blocks/electrical/junction-boxes.js` | 669 | Junction boxes of the wiring: the size from the number of cables coming in, what is joined to what inside, the load |
-| `src/blocks/electrical/led-lines.js` | 608 | Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —… |
+| `src/blocks/electrical/led-lines.js` | 674 | Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —… |
 | `src/blocks/electrical/lights.js` | 959 | Light fittings: kinds, parameters, 3D models, light settings panel |
 | `src/blocks/electrical/panel-wiring.js` | 401 | Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h… |
 | `src/blocks/electrical/panel.js` | 1055 | Electrical panel: enclosure, DIN modules layout, drawing and 3D |
@@ -211,7 +211,7 @@
 | `src/blocks/electrical/wire-xt.js` | 220 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
 | `src/blocks/electrical/wiring.js` | 653 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 32 модулей, 14728 строк.
+Итого: 32 модулей, 14794 строк.
 <!-- auto:end -->
 
 ## Инварианты

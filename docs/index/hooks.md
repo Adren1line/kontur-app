@@ -8,7 +8,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 10 | (встроена) | src/blocks/view2d/render.js:2361 | view2d |
+| 10 | (встроена) | src/blocks/view2d/render.js:2382 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:531 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1286 | view3d |
@@ -158,7 +158,7 @@
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
-| 60 | (встроена) | src/blocks/furniture/cabinets.js:1001 | furniture |
+| 60 | (встроена) | src/blocks/furniture/cabinets.js:1022 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
@@ -304,6 +304,7 @@
 | `bind` | 6 | да | binds the controls of the panel after it was rendered (buttons, selects of its own) |
 | `hosted` | 6 | да | lives on a host element (e.host): moved/copied/deleted with it |
 | `ifc` | 6 | да | IFC export: [class, predefined type, property set] |
+| `labelBox` | 6 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
 | `cut` | 5 | нет |  |
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
@@ -337,7 +338,6 @@
 | `geo` | 1 | нет |  |
 | `hasCabinet` | 1 | да | the fixture has its own service cabinet, so a concealed one needs no hatch (a manifold node) |
 | `label` | 1 | нет |  |
-| `labelBox` | 1 | нет |  |
 | `lazyDefaults` | 1 | нет |  |
 | `lvLoad` | 1 | нет |  |
 | `mapOff` | 1 | нет |  |

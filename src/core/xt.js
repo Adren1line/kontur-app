@@ -41,6 +41,7 @@
  * @property {(e,k,raw)=>boolean} set    a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it
  * @property {(e)=>number} zMax           the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are held under it
  * @property {(e,key,value)=>({lo?:number,hi?:number,why?:string,whyLo?:string}|null)} zLim the range of the typed value of the height field `key` (v59.164): the form and `fieldSet` hold the value inside it with a note in the log, the getter that draws it uses `heldZ` (building/slabs/z-limit.js); null — the field is not limited
+ * @property {(e)=>({x0:number,y0:number,x1:number,y1:number}|Array<{x0:number,y0:number,x1:number,y1:number}>|null)} labelBox  the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); null or [] — no caption drawn now. The LED callouts (electrical/led-lines) keep off these boxes
  * @property {(e,path,value)=>void} onSet called after a form field changed (derived values, normalisation)
  * @property {(el,e,changed)=>void} bind     binds the controls of the panel after it was rendered (buttons, selects of its own)
  * @property {(e,action,el,button)=>void} action  buttons with data-xa="action" in the panel

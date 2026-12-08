@@ -2195,5 +2195,10 @@
     "electrical",
     "catalog",
     "view3d"
+  ],
+  "1171-led-callout-avoid.test.js": [
+    "electrical",
+    "furniture",
+    "building"
   ]
 }

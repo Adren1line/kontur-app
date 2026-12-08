@@ -3,7 +3,7 @@
  *
  * Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection.
  */
-import { S, documentState, ensureLayer, ovDraw, uiHooks, view, visible } from '../../../core/document.js';
+import { S, documentState, ensureLayer, ovDraw, overlayVis, uiHooks, view, visible } from '../../../core/document.js';
 import { areaPickDist, closedSegs } from '../../../core/entity-geometry.js';
 import { C, D2R, TFONT, ctx } from '../../../core/env.js';
 import {
@@ -37,7 +37,7 @@ import { avRoomPanel } from '../../hvac/index.js';
 import { drainH, drainName, drainY } from '../../plumbing/index.js';
 import { LP, plen } from '../../routing/index.js';
 import { cR, esc, log, xGroups } from '../../uikit/index.js';
-import { drawEnt, hexA, pathPoly, w2s } from '../../view2d/index.js';
+import { captionBox, drawEnt, hexA, pathPoly, w2s } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
 import { lineX, wallInfo } from '../walls/walls.js';
 import { lvCur, lvMark } from './levels.js';
@@ -546,6 +546,35 @@ export function floorChecks(z) {
     ]);
   return out;
 }
+/**
+ * The caption of a room on the plan (name: finish; the pie and the levels): two lines, each with its font and screen point, placed
+ * at the centroid of the room. The draw and labelBox use it (one truth for the caption box).
+ * @param {object} e floorz
+ * @returns {{lines:{t:string,font:string,s:{x:number,y:number}}[]}}
+ */
+function roomLbl(e) {
+  const fin = (e.layers || [])
+    .slice()
+    .reverse()
+    .find(l => (FLK[l.k] || {}).fin);
+  const St = zoneStack(e),
+    S_ = St.surf;
+  const s = w2s(polyCentroid(e.pts));
+  return {
+    lines: [
+      {
+        t: `${e.name || 'Пол'}: ${fin ? FLK[fin.k].n.split(' /')[0] : '—'}`,
+        font: `10.5px ${TFONT}`,
+        s: { x: s.x, y: s.y - 8 }
+      },
+      {
+        t: `${lvMark(+e.ffl || 0)} · пирог ${Math.round(St.total)}${St.si >= 0 ? ` · стяжка ${Math.round(St.scrMin)}${S_.drop > 0.5 ? '–' + Math.round(St.scrMax) : ''}` : ''}`,
+        font: '10px "IBM Plex Mono", monospace',
+        s: { x: s.x, y: s.y + 6 }
+      }
+    ]
+  };
+}
 XT.floorz = {
   layer: 'Полы',
   /** Miniature of the row of a covering (tile, parquet, stone …): a plate of the colour of the covering. */
@@ -572,6 +601,12 @@ XT.floorz = {
   },
   grips: (e, set) =>
     e.pts.map((v, i) => ({ p: v, apply: set((n, p) => (n.pts[i] = p)) })).concat(edgeGrips ? edgeGrips(e, set) : []),
+  /** screen boxes of the room caption (name / pie, two lines) — drawn only for a room big enough on the screen and with the overlay on; none otherwise */
+  labelBox: e => {
+    if (e.pts.length < 3 || !(Math.sqrt(Math.abs(polyArea(e.pts))) * view.k > 70) || overlayVis('roomlbl') === 'off')
+      return [];
+    return roomLbl(e).lines.map(r => captionBox(r.t, r.s, r.font, 'center', 'middle'));
+  },
   draw(e, color, o, ghost, col) {
     const fin = (e.layers || [])
       .slice()
@@ -617,19 +652,15 @@ XT.floorz = {
     const big = Math.sqrt(Math.abs(polyArea(e.pts))) * view.k;
     if (big > 70)
       ovDraw('roomlbl', () => {
-        const s = w2s(c);
+        const L = roomLbl(e);
         ctx.save();
         ctx.fillStyle = col;
-        ctx.font = `10.5px ${TFONT}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(`${e.name || 'Пол'}: ${fin ? FLK[fin.k].n.split(' /')[0] : '—'}`, s.x, s.y - 8);
-        ctx.font = '10px "IBM Plex Mono", monospace';
-        ctx.fillText(
-          `${lvMark(+e.ffl || 0)} · пирог ${Math.round(St.total)}${St.si >= 0 ? ` · стяжка ${Math.round(St.scrMin)}${S_.drop > 0.5 ? '–' + Math.round(St.scrMax) : ''}` : ''}`,
-          s.x,
-          s.y + 6
-        );
+        for (const r of L.lines) {
+          ctx.font = r.font;
+          ctx.fillText(r.t, r.s.x, r.s.y);
+        }
         ctx.restore();
       });
     // slope arrows (ГОСТ: стрелка и i=…)

@@ -304,14 +304,14 @@
 |---|---|---|---|
 | geometry | 0 | 39 / 278 | ок |
 | kernel | 0 | 24 / 60 | ок |
-| model | 1 | 39 / 191 | ок |
+| model | 1 | 39 / 192 | ок |
 | catalog | 2 | 5 / 5 | мимо depends |
 | checks | 2 | 2 / 2 | ок |
 | commands | 2 | 14 / 22 | ок |
 | routing | 2 | 7 / 11 | ок |
 | spec | 2 | 2 / 4 | ок |
 | uikit | 2 | 25 / 69 | ок |
-| view2d | 2 | 23 / 62 | ок |
+| view2d | 2 | 23 / 63 | ок |
 | view3d | 2 | 20 / 35 | ок |
 | drafting | 3a | 3 / 4 | мимо depends |
 | electrical | 3b | 3 / 6 | мимо depends, выше слоем |
@@ -363,7 +363,7 @@
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
 | `src/blocks/building/slabs/ceilings.js` | 878 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
-| `src/blocks/building/slabs/floors.js` | 1221 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
+| `src/blocks/building/slabs/floors.js` | 1252 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 401 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
@@ -396,7 +396,7 @@
 | `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 50 модулей, 24582 строк.
+Итого: 50 модулей, 24613 строк.
 <!-- auto:end -->
 
 ## Инварианты

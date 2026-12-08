@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/furniture/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/furniture/cabinets.js (1009 строк)
+### src/blocks/furniture/cabinets.js (1030 строк)
 
 Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 
@@ -27,10 +27,11 @@ Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 | `cabPanelForm` | 641 | — |  |
 | `cabOwnForm` | 715 | — |  |
 | `cabZ` | 748 | — | The bottom of a cabinet (`z`, mm from the floor) held under the finished ceiling: a wall cabinet is never drawn above it |
-| `XT.cab` | 749 | — |  |
-| `mkCab` | 914 | — |  |
-| `defineTools: cab` | 992 | — | Шкаф или стеллаж: точка у стены |
-| `migrate.step(order 60)` | 1001 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
+| `cabCaption` | 753 | — | The caption of a cabinet on the plan: text, screen point, font, align, baseline |
+| `XT.cab` | 763 | — |  |
+| `mkCab` | 935 | — |  |
+| `defineTools: cab` | 1013 | — | Шкаф или стеллаж: точка у стены |
+| `migrate.step(order 60)` | 1022 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
 
 ### src/blocks/furniture/casework-ui.js (1058 строк)
 
@@ -58,7 +59,7 @@ Constructor of the case furniture generator: product templates, sizes and gaps, 
 | `cwGeneral` | 907 | в | General view (A3): fronts of every wall with opening marks and dimensions |
 | `cwGeneralInside` | 982 | в | Interior view (A3): carcass, zones and items of every wall, zone heights |
 
-### src/blocks/furniture/casework.js (2737 строк)
+### src/blocks/furniture/casework.js (2759 строк)
 
 Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish…
 
@@ -109,15 +110,16 @@ Case furniture generator along walls (wardrobes, sliding wardrobes, built-in nic
 | `cwMeshes` | 1863 | в | Meshes of the product |
 | `cwFoot` | 2300 | — |  |
 | `cwDraw` | 2307 | — |  |
-| `cwPanelForm` | 2398 | — |  |
-| `XT.casework` | 2455 | — |  |
-| `cwRaySeg` | 2586 | — |  |
-| `cwRay` | 2595 | — |  |
-| `cwNiche` | 2608 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
-| `cwWallAt` | 2636 | — |  |
-| `cwCreate` | 2640 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
-| `mkCasework` | 2651 | — |  |
-| `defineTools: casework` | 2731 | — | Корпусная мебель по стенам (генератор) |
+| `cwCaptions` | 2404 | — | The captions of the sections on the plan: text, screen point, font, align, baseline |
+| `cwPanelForm` | 2418 | — |  |
+| `XT.casework` | 2475 | — |  |
+| `cwRaySeg` | 2608 | — |  |
+| `cwRay` | 2617 | — |  |
+| `cwNiche` | 2630 | э | A niche around point p: the nearest wall face behind, the side walls left and right (shell 1) |
+| `cwWallAt` | 2658 | — |  |
+| `cwCreate` | 2662 | э | Creates the product along the runs, detects walls at the run ends, fills it with a template (samples 3, building 1, shell 1) |
+| `mkCasework` | 2673 | — |  |
+| `defineTools: casework` | 2753 | — | Корпусная мебель по стенам (генератор) |
 
 ### src/blocks/furniture/checks-furniture.js (26 строк)
 
@@ -298,7 +300,7 @@ Shaped kitchen fronts and handles: front styles (flat with rounded edges, shaker
 | `kitGola` | 177 | в | Gola channel (C-section) along a base module at the top of its fronts |
 | `kitApplianceShape` | 186 | в | Built-in appliance front: oven / steam with a glazed door and knobs, microwave, coffee machine, warming drawer |
 
-### src/blocks/furniture/kitchen-island.js (1810 строк)
+### src/blocks/furniture/kitchen-island.js (1828 строк)
 
 Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with a seating overhang, two-level (work + raised bar), island-table, T-shaped, L-sha…
 
@@ -324,15 +326,16 @@ Kitchen islands and bar counters (type 'kisland'): islands — rectangular, with
 | `islandChecks` | 885 | — |  |
 | `islandKitAll` | 1021 | — | The cabinets of the island as one kitchen with a run per side (for the drawings): the free island itself, otherwise the virtual kitchens me… |
 | `virtKits` | 1034 | — |  |
-| `islandDraw` | 1080 | — |  |
-| `railX` | 1143 | — |  |
-| `railY` | 1144 | — |  |
-| `islandBuild` | 1152 | — |  |
-| `XT.kisland` | 1331 | — |  |
-| `nearestDir` | 1688 | — |  |
-| `mkIsland` | 1710 | — |  |
-| `defineTools: island` | 1798 | — | Кухонный остров |
-| `defineTools: barcounter` | 1804 | — | Барная стойка |
+| `islandCaption` | 1085 | — | The caption of an island or a bar on the plan: text, screen point, font, align, baseline (the draw and labelBox use it) |
+| `islandDraw` | 1101 | — |  |
+| `railX` | 1155 | — |  |
+| `railY` | 1156 | — |  |
+| `islandBuild` | 1164 | — |  |
+| `XT.kisland` | 1343 | — |  |
+| `nearestDir` | 1706 | — |  |
+| `mkIsland` | 1728 | — |  |
+| `defineTools: island` | 1816 | — | Кухонный остров |
+| `defineTools: barcounter` | 1822 | — | Барная стойка |
 
 ### src/blocks/furniture/kitchen.js (2784 строк)
 

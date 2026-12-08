@@ -11,12 +11,13 @@
  * strip, the cable by voltage drop. Specification: strip (reels of 5 m), profiles of 2 m, diffuser, end caps,
  * connectors, switch / sensor.
  */
-import { S, ovDraw, view } from '../../core/document.js';
+import { S, ovDraw, overlayVis, view } from '../../core/document.js';
 import { ctx } from '../../core/env.js';
 import { P, dist, fmt, segPt } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { entsPush, newId } from '../../core/model-api.js';
+import { query } from '../../core/query.js';
 import { TN, XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
 import { defineTools } from '../commands/index.js';
@@ -106,13 +107,42 @@ function ledFeedText(e) {
 /** Fonts of the callout: upright bold; on a sheet 4 px = 1 mm, so 15 px = 3.75 mm (cap height 2.6 mm), 11 px = 2.75 mm (1.9 mm). */
 const LED_F1 = 'bold 15px "IBM Plex Sans", Arial, sans-serif';
 const LED_F2 = 'bold 11px "IBM Plex Sans", Arial, sans-serif';
+/** How far (px) from the strip a caption still counts as a neighbour of its callout. */
+const LED_NEAR = 320;
+/** Types whose captions the callouts keep off: every type with the hook labelBox, except the strips themselves (see ledCalloutAll). */
+function captionTypes() {
+  return Object.keys(XT).filter(t => t !== 'ledline' && XT[t] && XT[t].labelBox);
+}
 /**
- * The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first
- * of the places where the box does not cover the caption of the object the strip lies in (XT.<type>.labelBox) or the strip itself.
- * @param {object} e ledline
- * @returns {{t1:string,t2:string,s:{x:number,y:number},sx:number,sy:number,ey:number,box:{x0:number,y0:number,x1:number,y1:number}}|null}
+ * Screen boxes of the captions on the plan that are read through the hook labelBox of their types (query by type, R5).
+ * A hook may return one box, an array of boxes or null (the caption is not drawn).
+ * @returns {{x0:number,y0:number,x1:number,y1:number}[]}
  */
-export function ledCallout(e) {
+function captionBoxes() {
+  const out = [];
+  for (const o of query(captionTypes())) {
+    try {
+      for (const b of [].concat(XT[o.type].labelBox(o) || [])) if (b) out.push(b);
+    } catch (err) {
+      /* the caption of this element is not drawn: nothing to keep off */
+    }
+  }
+  return out;
+}
+/** Area of the overlap of the box r with the box q grown by 4 px (0 — no overlap). */
+function ledOverlap(r, q) {
+  const w = Math.min(r.x1, q.x1 + 4) - Math.max(r.x0, q.x0 - 4),
+    h = Math.min(r.y1, q.y1 + 4) - Math.max(r.y0, q.y0 - 4);
+  return w > 0 && h > 0 ? w * h : 0;
+}
+/**
+ * The callout of one strip: the first of the places (the middle of the longest segment, the side, the distance) where its box
+ * does not cover the boxes in `avoid`; if there is no free place — the place with the least overlap.
+ * @param {object} e ledline
+ * @param {{x0:number,y0:number,x1:number,y1:number}[]} avoid the boxes to keep off
+ * @returns {object|null}
+ */
+function ledPlace(e, avoid) {
   const sg = ledSegs(e);
   if (!sg.length) return null;
   let [a, b] = sg[0];
@@ -127,17 +157,8 @@ export function ledCallout(e) {
   ctx.font = LED_F2;
   const w = Math.max(w1, ctx.measureText(t2).width);
   ctx.restore();
-  const o = e.src != null ? byId(e.src) : null;
-  const X = o && XT[o.type];
-  const av = [];
-  try {
-    const lb = X && X.labelBox ? X.labelBox(o) : null;
-    if (lb) av.push(lb);
-  } catch (err) {
-    /* no caption to avoid */
-  }
-  const hit = (r, q) => r.x0 < q.x1 + 4 && q.x0 < r.x1 + 4 && r.y0 < q.y1 + 4 && q.y0 < r.y1 + 4;
-  let first = null;
+  let best = null,
+    bestOv = Infinity;
   for (const t of [0.5, 0.2, 0.8])
     for (const [sx, sy] of [
       [1, -1],
@@ -150,10 +171,49 @@ export function ledCallout(e) {
         const ey = s.y + sy * dy;
         const x0 = sx > 0 ? s.x + 36 : s.x - 36 - w;
         const r = { t1, t2, s, sx, sy, ey, w1, box: { x0, x1: x0 + w, y0: ey - 14, y1: ey + 16 } };
-        first = first || r;
-        if (!av.some(q => hit(r.box, q))) return r;
+        let ov = 0;
+        for (const q of avoid) ov += ledOverlap(r.box, q);
+        if (ov === 0) return r;
+        if (ov < bestOv) {
+          best = r;
+          bestOv = ov;
+        }
       }
-  return first;
+  return best;
+}
+/**
+ * The callouts of all strips of the plan, placed one after another in the order of the model: each strip keeps off the captions
+ * of the other types (captionBoxes, near it) and the callouts of the strips placed before it. Returns Map id → callout.
+ * The strips do not read each other's labelBox, so there is no recursion.
+ * @returns {Map<number, object>}
+ */
+function ledCalloutAll() {
+  const caps = captionBoxes();
+  const placed = [];
+  const out = new Map();
+  for (const e of query('ledline')) {
+    const sg = ledSegs(e);
+    if (!sg.length) continue;
+    const len = q => Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]);
+    const L = sg.reduce((m, q) => (len(q) > len(m) ? q : m), sg[0]);
+    const mid = w2s(P((L[0][0] + L[1][0]) / 2, (L[0][1] + L[1][1]) / 2));
+    const near = q => Math.abs((q.x0 + q.x1) / 2 - mid.x) < LED_NEAR && Math.abs((q.y0 + q.y1) / 2 - mid.y) < LED_NEAR;
+    const avoid = caps.filter(near).concat(placed);
+    const r = ledPlace(e, avoid);
+    if (!r) continue;
+    out.set(e.id, r);
+    placed.push(r.box);
+  }
+  return out;
+}
+/**
+ * The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first
+ * of the free places (see ledPlace): clear of the captions of the other types (XT.<type>.labelBox) and of the other callouts.
+ * @param {object} e ledline
+ * @returns {{t1:string,t2:string,s:{x:number,y:number},sx:number,sy:number,ey:number,box:{x0:number,y0:number,x1:number,y1:number}}|null}
+ */
+export function ledCallout(e) {
+  return ledCalloutAll().get(e.id) || null;
 }
 /**
  * The drawing of a strip in plan units (mm) for the scale k (px per mm): pen, dash, colour, the ticks across both ends of every
@@ -251,6 +311,12 @@ export function initLedPorts() {
 XT.ledline = {
   layer: 'Освещение',
   net: 'el',
+  /** screen box of the callout «LED …» with the feed line (the other strips' callouts and the captions keep off it); none when the callout is not drawn */
+  labelBox: e => {
+    if (!(view.k > 0.08) || overlayVis('len') === 'off') return null;
+    const L = ledCallout(e);
+    return L ? L.box : null;
+  },
   prims: e => ledSegs(e).map(([a, b]) => ({ t: 's', a: P(a[0], a[1]), b: P(b[0], b[1]) })),
   /** Ends and middles of the segments of the strip. */
   keys: e => segKeys(ledSegs(e).map(([a, b]) => [P(a[0], a[1]), P(b[0], b[1])])),

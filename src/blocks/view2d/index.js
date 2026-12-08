@@ -5,6 +5,7 @@ export {
   CAD,
   blend,
   cadKeep,
+  captionBox,
   cur,
   devTag,
   dirty,

@@ -23,7 +23,7 @@ import { wallInfo } from '../building/index.js';
 import { spanTop } from '../building/slabs/z-limit.js';
 import { defineTools } from '../commands/index.js';
 import { cR, esc, escNum, log, xGroups } from '../uikit/index.js';
-import { pathPoly, w2s } from '../view2d/index.js';
+import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openCasework } from './casework-ui.js';
@@ -2383,15 +2383,35 @@ function cwDraw(e, col, o, ghost) {
   }
   if (view.k > 0.05 && !ghost) {
     ctx.fillStyle = ctx.strokeStyle;
-    ctx.font = '9.5px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'center';
-    for (const S_ of G.secs) {
-      const q = cwXF(S_.R)((S_.b0 + S_.b1) / 2, G.yB + G.Dc * 0.5, 0);
-      const s = w2s(P(q[0], q[1]));
-      ctx.fillText(`С${S_.gi} · ${Math.round(S_.w)}`, s.x, s.y);
+    for (const c of cwCaptions(e, G)) {
+      ctx.font = c.font;
+      ctx.textAlign = c.align;
+      ctx.textBaseline = c.base;
+      ctx.fillText(c.t, c.s.x, c.s.y);
     }
   }
   ctx.restore();
+}
+/** Font of the captions «С<секция> · <ширина>» on the plan. */
+const CW_CAP_FONT = '9.5px "IBM Plex Mono", monospace';
+/**
+ * The captions of the sections on the plan: text, screen point, font, align, baseline. cwDraw draws them and labelBox measures
+ * them with the same descriptors (one truth for the caption box).
+ * @param {object} e casework
+ * @param {object} [G=cwGeom(e)]
+ * @returns {{t:string,s:{x:number,y:number},font:string,align:string,base:string}[]}
+ */
+function cwCaptions(e, G = cwGeom(e)) {
+  return G.secs.map(S_ => {
+    const q = cwXF(S_.R)((S_.b0 + S_.b1) / 2, G.yB + G.Dc * 0.5, 0);
+    return {
+      t: `С${S_.gi} · ${Math.round(S_.w)}`,
+      s: w2s(P(q[0], q[1])),
+      font: CW_CAP_FONT,
+      align: 'center',
+      base: 'alphabetic'
+    };
+  });
 }
 
 /* ---------- element ---------- */
@@ -2502,6 +2522,8 @@ XT.casework = {
     return oa3Attach(e, meshGroup(cwMeshes(e, A), { edges: true }), A.moves, A.initOpen);
   },
   group: e => `${CW_PR[e.cfg.product] || 'Корпусная мебель'} · ${e.secs.length} секц.`,
+  /** screen boxes of the section captions «С<n> · <ширина>» (the lighting callouts keep off them); none when the plan does not draw them */
+  labelBox: e => (view.k > 0.05 ? cwCaptions(e).map(c => captionBox(c.t, c.s, c.font, c.align, c.base)) : []),
   /** lighting lines (blocks/electrical/led-lines): under the bottom of hanging furniture and shelves, at the front */
   ledSegs(e, mode) {
     const G = cwGeom(e);

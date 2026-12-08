@@ -396,7 +396,7 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `XT.ceil` | 616 | — |  |
 | `stretchLights` | 873 | — |  |
 
-### src/blocks/building/slabs/floors.js (1221 строк)
+### src/blocks/building/slabs/floors.js (1252 строк)
 
 Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection
 
@@ -419,16 +419,17 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `rimPoints` | 397 | — | Points of an outline edge A→B: the vertices of the triangulation lying on it plus a uniform subdivision (so that the rim has no T-junctions) |
 | `floorBuild` | 409 | — |  |
 | `floorChecks` | 499 | э | (plumbing 1) |
-| `XT.floorz` | 549 | — |  |
-| `mkFloorZ` | 855 | — |  |
-| `addFloorZ` | 950 | э | (shell 1) |
-| `roomAt` | 967 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
-| `roomPolyAt` | 971 | э | (commands 2, agent 1, plumbing 1, shell 1) |
-| `rasterLoop` | 1047 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
-| `wallsFootprint` | 1113 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
-| `distToPoly` | 1180 | э | (plumbing 3, model 1) |
-| `dpSimplify` | 1185 | — |  |
-| `defineTools: floorz` | 1215 | — | Пол: пирог, стяжка, наливной, уклоны |
+| `roomLbl` | 555 | — | The caption of a room on the plan (name: finish; the pie and the levels): two lines, each with its font and screen point, placed at the cen… |
+| `XT.floorz` | 578 | — |  |
+| `mkFloorZ` | 886 | — |  |
+| `addFloorZ` | 981 | э | (shell 1) |
+| `roomAt` | 998 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
+| `roomPolyAt` | 1002 | э | (commands 2, agent 1, plumbing 1, shell 1) |
+| `rasterLoop` | 1078 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
+| `wallsFootprint` | 1144 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
+| `distToPoly` | 1211 | э | (plumbing 3, model 1) |
+| `dpSimplify` | 1216 | — |  |
+| `defineTools: floorz` | 1246 | — | Пол: пирог, стяжка, наливной, уклоны |
 
 ### src/blocks/building/slabs/level-links.js (401 строк)
 

@@ -24,7 +24,7 @@ import { spanTop } from '../building/slabs/z-limit.js';
 import { defineTools, kw, placeOnWall } from '../commands/index.js';
 import { LP, devF } from '../routing/index.js';
 import { cR, esc, log, xGroups, xRows } from '../uikit/index.js';
-import { drawEnt, pathPoly, w2s } from '../view2d/index.js';
+import { captionBox, drawEnt, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { kitFurnUnits, openFurnDraw } from './furniture-drawings.js';
 import {
@@ -1077,6 +1077,27 @@ function virtKits(e) {
 }
 
 /* ---------- plan ---------- */
+/**
+ * The caption of an island or a bar on the plan: text, screen point, font, align, baseline (the draw and labelBox use it).
+ * @param {object} e the island element
+ * @param {object} M its model (islandModel(e))
+ */
+function islandCaption(e, M) {
+  const c = M.c;
+  return {
+    t: `${ISK[e.kind].g === 'b' ? 'Стойка' : 'Остров'} h=${fmt(c.raised ? c.barH : c.H)}${M.seats.length ? ` · ${M.seats.length} мест` : ''}`,
+    s: w2s(
+      W2(
+        e,
+        0,
+        M.tops[0] ? (Math.min(...M.tops[0].poly.map(p => p[1])) + Math.max(...M.tops[0].poly.map(p => p[1]))) / 2 : 0
+      )
+    ),
+    font: '10px "IBM Plex Mono", monospace',
+    align: 'center',
+    base: 'alphabetic'
+  };
+}
 function islandDraw(e, color, o, ghost) {
   const M = islandModel(e),
     c = M.c;
@@ -1123,20 +1144,11 @@ function islandDraw(e, color, o, ghost) {
     ctx.fill();
   }
   if (!ghost && view.k > 0.04) {
-    const s = w2s(
-      W2(
-        e,
-        0,
-        M.tops[0] ? (Math.min(...M.tops[0].poly.map(p => p[1])) + Math.max(...M.tops[0].poly.map(p => p[1]))) / 2 : 0
-      )
-    );
-    ctx.font = '10px "IBM Plex Mono", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(
-      `${ISK[e.kind].g === 'b' ? 'Стойка' : 'Остров'} h=${fmt(c.raised ? c.barH : c.H)}${M.seats.length ? ` · ${M.seats.length} мест` : ''}`,
-      s.x,
-      s.y
-    );
+    const k = islandCaption(e, M);
+    ctx.font = k.font;
+    ctx.textAlign = k.align;
+    ctx.textBaseline = k.base;
+    ctx.fillText(k.t, k.s.x, k.s.y);
   }
   ctx.restore();
 }
@@ -1385,6 +1397,12 @@ XT.kisland = {
     }
   ],
   draw: islandDraw,
+  /** screen box of the caption «Остров h=…» / «Стойка h=…» (the lighting callouts keep off it); none when the plan does not draw it */
+  labelBox: e => {
+    if (!(view.k > 0.04)) return null;
+    const k = islandCaption(e, islandModel(e));
+    return captionBox(k.t, k.s, k.font, k.align, k.base);
+  },
   k3: e => [icfg(e), islandMods(e), S.ceil, (kitOf(e) || {}).cfg, ...kitModelsReady()],
   build3: islandBuild,
   group: e => (ISK[e.kind] ? ISK[e.kind].n : 'Остров'),

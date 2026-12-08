@@ -158,6 +158,27 @@ export function strokePrims(pr) {
   ctx.stroke();
 }
 export const seg = (a, b) => strokePrims([{ t: 's', a, b }]);
+/**
+ * Screen box {x0,y0,x1,y1} (px) of a caption drawn with fillText at the screen point s: the measured width of the text in the
+ * font (CSS string, its size in px), the text aligned as textAlign (center | left | right) and the baseline base (alphabetic | middle).
+ * The blocks that draw a caption call it with the same font, align and baseline, so the box and the drawn text are one truth.
+ * @param {string} t the text
+ * @param {{x:number,y:number}} s the point on the screen
+ * @param {string} font CSS font, e.g. '10px "IBM Plex Mono", monospace'
+ * @param {string} [align='center']
+ * @param {string} [base='alphabetic']
+ * @returns {{x0:number,y0:number,x1:number,y1:number}}
+ */
+export function captionBox(t, s, font, align = 'center', base = 'alphabetic') {
+  ctx.save();
+  ctx.font = font;
+  const w = ctx.measureText(t).width;
+  ctx.restore();
+  const size = +(font.match(/([\d.]+)px/) || [])[1] || 10;
+  const x0 = align === 'center' ? s.x - w / 2 : align === 'right' ? s.x - w : s.x;
+  const mid = base === 'middle';
+  return { x0, x1: x0 + w, y0: s.y - (mid ? 0.5 : 0.8) * size, y1: s.y + (mid ? 0.5 : 0.22) * size };
+}
 /** Draws a label in world units; f — font { font, wt, ital } (by default the font of the dimension style: the labels of notes, sections and angular dimensions follow it). */
 export function drawTextW(p, s, h, rot, color, align, f) {
   const px = h * view.k,

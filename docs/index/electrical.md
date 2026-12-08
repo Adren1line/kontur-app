@@ -257,26 +257,31 @@ Junction boxes of the wiring: the size from the number of cables coming in, what
 | `jbWireKey` | 624 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
 | `initJunctionBoxes` | 638 | э | The box devices get the model with their contents and the connection table (shell 1) |
 
-### src/blocks/electrical/led-lines.js (608 строк)
+### src/blocks/electrical/led-lines.js (674 строк)
 
 Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TN.ledline` | 47 | — | Подсветка (LED-лента) |
-| `ledFeed` | 54 | э | The point where the power comes to a strip: by the property `feed` (start / end / middle of the length / a point of the strip nearest to `f… (shell 1) |
-| `ledFeedText` | 100 | — | The feed point in words for the ведомость and the callout: «начало · X 1200, Y 340, Z 2200 мм» |
-| `ledCallout` | 115 | э | The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first of the pla… (shell 1) |
-| `ledGlyph` | 164 | — | The drawing of a strip in plan units (mm) for the scale k (px per mm): pen, dash, colour, the ticks across both ends of every segment and t… |
-| `ledInfo` | 188 | в | The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point |
-| `ledSegs` | 204 | — | Segments of a line: from its object (src) by the mode, or its own points |
-| `ledLen` | 219 | — |  |
-| `ledCfg` | 220 | — |  |
-| `feedFields` | 227 | — | Fields of the manual feed point (the point is made from the start of the strip when it is not set yet) |
-| `initLedPorts` | 238 | э | Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to (shell 1) |
-| `XT.ledline` | 251 | — |  |
-| `mkLedLine` | 488 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
-| `defineTools: ledline` | 601 | — | Подсветка полок и ниш (LED-лента в профиле) |
+| `TN.ledline` | 48 | — | Подсветка (LED-лента) |
+| `ledFeed` | 55 | э | The point where the power comes to a strip: by the property `feed` (start / end / middle of the length / a point of the strip nearest to `f… (shell 1) |
+| `ledFeedText` | 101 | — | The feed point in words for the ведомость and the callout: «начало · X 1200, Y 340, Z 2200 мм» |
+| `captionTypes` | 113 | — | Types whose captions the callouts keep off: every type with the hook labelBox, except the strips themselves (see ledCalloutAll) |
+| `captionBoxes` | 121 | — | Screen boxes of the captions on the plan that are read through the hook labelBox of their types (query by type, R5) |
+| `ledOverlap` | 133 | — | Area of the overlap of the box r with the box q grown by 4 px (0 — no overlap) |
+| `ledPlace` | 145 | — | The callout of one strip: the first of the places (the middle of the longest segment, the side, the distance) where its box does not cover… |
+| `ledCalloutAll` | 190 | — | The callouts of all strips of the plan, placed one after another in the order of the model: each strip keeps off the captions of the other… |
+| `ledCallout` | 215 | э | The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first of the fre… (shell 1) |
+| `ledGlyph` | 224 | — | The drawing of a strip in plan units (mm) for the scale k (px per mm): pen, dash, colour, the ticks across both ends of every segment and t… |
+| `ledInfo` | 248 | в | The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point |
+| `ledSegs` | 264 | — | Segments of a line: from its object (src) by the mode, or its own points |
+| `ledLen` | 279 | — |  |
+| `ledCfg` | 280 | — |  |
+| `feedFields` | 287 | — | Fields of the manual feed point (the point is made from the start of the strip when it is not set yet) |
+| `initLedPorts` | 298 | э | Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to (shell 1) |
+| `XT.ledline` | 311 | — |  |
+| `mkLedLine` | 554 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
+| `defineTools: ledline` | 667 | — | Подсветка полок и ниш (LED-лента в профиле) |
 
 ### src/blocks/electrical/lights.js (959 строк)
 
