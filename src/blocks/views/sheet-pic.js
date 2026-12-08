@@ -8,7 +8,7 @@
  */
 import { fmt } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
-import { esc, log } from '../uikit/index.js';
+import { esc, log, openWindow } from '../uikit/index.js';
 import { V3 } from '../view3d/index.js';
 import {
   PIC_LIMITS,
@@ -341,11 +341,73 @@ function pic3dCam(kind, style) {
     style: style || 'color'
   };
 }
+/** Limits of a render by the device: the long side and the area of the frame (px) and the side of a tile (px). A phone keeps the old low limits. */
+export const PIC_RENDER = {
+  dpi: 300,
+  desk: { long: 5000, area: 18e6, tile: 1536 },
+  phone: { long: 2400, area: 4e6, tile: 1024 }
+};
+/** True on a phone / a small touch screen: the render keeps the low limits there. */
+function picPhone() {
+  try {
+    return (
+      typeof matchMedia === 'function' &&
+      matchMedia('(pointer: coarse)').matches &&
+      Math.min(innerWidth, innerHeight) <= 520
+    );
+  } catch (_) {
+    return false;
+  }
+}
 /**
- * Renders the camera cfg to a picture: the frame has the aspect of the viewport, the long side is `longMm` of the paper at 300 dpi (≤ 2400 px and
- * ≤ 4 million px). Returns { image (JPEG data URL), w, h, cfg } with the camera as fitted (so that a later update repeats it) or null.
+ * The size of the render of a frame of w × h mm whose long side is `longMm` of the paper at 300 dpi, within the limits of the device (`phone`): the long
+ * side ≤ 5000 px and the area ≤ 18 million px (A3 landscape at 300 dpi is 4961 × 3508 px), on a phone ≤ 2400 px and ≤ 4 million px.
+ * Returns { k (px per mm), wpx, hpx, tile (side of a tile, px), capped (true when a limit cut the 300 dpi) }.
  */
-function pic3dRender(cfg, longMm) {
+export function picRenderPx(w, h, longMm, phone) {
+  const L = phone ? PIC_RENDER.phone : PIC_RENDER.desk;
+  const lon = Math.max(w, h);
+  const want = (((longMm || lon) / 25.4) * PIC_RENDER.dpi) / lon;
+  const k = Math.min(want, L.long / lon, Math.sqrt(L.area / (w * h)));
+  return {
+    k,
+    wpx: Math.max(16, Math.round(w * k)),
+    hpx: Math.max(16, Math.round(h * k)),
+    tile: L.tile,
+    capped: k < want * 0.999
+  };
+}
+/**
+ * The tiles of a frame of wpx × hpx px: rows × columns of rectangles { x, y, w, h } that cover the frame exactly (the sum of the areas is wpx · hpx, no gap,
+ * no overlap). The origin of every tile is even, so that the sampling grid of the renderer is the same for all (no seam). One tile when the frame
+ * fits in `tile` × `tile`.
+ */
+export function picTiles(wpx, hpx, tile) {
+  const nx = Math.max(1, Math.ceil(wpx / tile)),
+    ny = Math.max(1, Math.ceil(hpx / tile));
+  const tw = nx === 1 ? wpx : Math.ceil(wpx / nx / 2) * 2,
+    th = ny === 1 ? hpx : Math.ceil(hpx / ny / 2) * 2;
+  const out = [];
+  for (let j = 0; j < ny; j++)
+    for (let i = 0; i < nx; i++) {
+      const x = i * tw,
+        y = j * th;
+      if (x < wpx && y < hpx) out.push({ x, y, w: Math.min(tw, wpx - x), h: Math.min(th, hpx - y) });
+    }
+  return out;
+}
+/** The margin (px, even) that a tile is painted beyond its rectangle: the smoothing of the anti-aliasing reads it, and only the inside goes to the picture. */
+const TILE_MARGIN = 4;
+/** Rounds up to an even number (the sampling grid of a tile). */
+const even = v => Math.ceil(v / 2) * 2;
+let picBusy = false;
+/**
+ * Renders the camera cfg to a picture: the frame has the aspect of the viewport, the long side is `longMm` of the paper at 300 dpi (limits —
+ * `picRenderPx`: ≤ 5000 px and 18 million px, on a phone ≤ 2400 px and 4 million px). A big frame is painted by tiles (several shots of the same camera with
+ * the shifted part of the view, `soft3dPaint` option `tile`) and joined on a canvas. `opt.progress(done, total)` is called after every tile, `opt.stop()` returning true
+ * cancels. Returns { image (JPEG data URL), w, h, cfg } with the camera as fitted (so that a later update repeats it) or null (error or cancelled).
+ */
+async function pic3dRender(cfg, longMm, opt = {}) {
   const it = {
     id: -1,
     t: 'vp',
@@ -360,11 +422,7 @@ function pic3dRender(cfg, longMm) {
     dims3: []
   };
   it.src.style = cfg.style || it.src.style || 'color';
-  const lon = Math.max(it.w, it.h);
-  let k = (((longMm || lon) / 25.4) * 300) / lon;
-  k = Math.min(k, 2400 / lon, Math.sqrt(4e6 / (it.w * it.h)));
-  const wpx = Math.max(16, Math.round(it.w * k)),
-    hpx = Math.max(16, Math.round(it.h * k));
+  const { k, wpx, hpx, tile } = picRenderPx(it.w, it.h, longMm, opt.phone != null ? opt.phone : picPhone());
   const cv = document.createElement('canvas');
   cv.width = wpx;
   cv.height = hpx;
@@ -374,16 +432,88 @@ function pic3dRender(cfg, longMm) {
   try {
     const G = camGeo(it);
     const cam = camFor(it, G);
-    soft3dPaint(c2, G, cam, { k, w: it.w, h: it.h, clip: camClip(it), fill: camFill(it), style: it.src.style });
+    const base = { k, w: it.w, h: it.h, clip: camClip(it), fill: camFill(it), style: it.src.style };
+    const tiles = wpx <= tile && hpx <= tile ? null : picTiles(wpx, hpx, tile);
+    if (!tiles) soft3dPaint(c2, G, cam, base);
+    else {
+      let n = 0;
+      for (const t of tiles) {
+        if (opt.progress) opt.progress(n, tiles.length);
+        // let the page breathe (the progress window, the Cancel button)
+        await new Promise(r => setTimeout(r, 0));
+        if (opt.stop && opt.stop()) return null;
+        const m = TILE_MARGIN,
+          tw = even(t.w + 2 * m),
+          th = even(t.h + 2 * m);
+        const tc = document.createElement('canvas');
+        tc.width = tw;
+        tc.height = th;
+        const tx = tc.getContext('2d');
+        tx.fillStyle = '#fff';
+        tx.fillRect(0, 0, tw, th);
+        soft3dPaint(tx, G, cam, { ...base, tile: { x: t.x - m, y: t.y - m, w: tw, h: th } });
+        c2.drawImage(tc, m, m, t.w, t.h, t.x, t.y, t.w, t.h);
+        tc.width = tc.height = 0;
+        n++;
+      }
+      if (opt.progress) opt.progress(n, tiles.length);
+    }
   } catch (err) {
     console.error('render 3D', err);
     return null;
   }
-  const image = cv.toDataURL('image/jpeg', 0.92);
+  if (opt.stop && opt.stop()) return null;
+  let image = '';
+  for (const q of [0.92, 0.85, 0.75, 0.6]) {
+    image = cv.toDataURL('image/jpeg', q);
+    if (image.length <= PIC_LIMITS.data * 0.95) break;
+  }
+  cv.width = cv.height = 0;
   return { image, w: wpx, h: hpx, cfg: { ...cfg, src: it.src, scale: it.scale, style: it.src.style } };
 }
+/**
+ * The render with the user interface: a small window «Рендер 3 / 8…» with the progress and the button «Отмена» (shown when the work is not instant), one render at a
+ * time. Returns the result of `pic3dRender` or null (an error, a cancel — the message is in the log).
+ */
+async function pic3dRenderUi(cfg, longMm) {
+  if (picBusy) {
+    log('Рендер уже идёт', true);
+    return null;
+  }
+  picBusy = true;
+  let stop = false,
+    win = null;
+  const set = (d, t) => {
+    const el = win && win.el && win.el.querySelector('#picRdMsg');
+    if (el) el.textContent = `Рендер ${Math.min(d + 1, t)} / ${t}…`;
+    const pr = win && win.el && win.el.querySelector('#picRdBar');
+    if (pr && t) pr.value = d / t;
+    set.last = [d, t];
+  };
+  const timer = setTimeout(() => {
+    win = openWindow({
+      id: 'picRdDlg',
+      title: 'Рендер 3D',
+      sub: 'Снимок большого кадра по частям',
+      size: 'sm',
+      over: true,
+      body: '<p id="picRdMsg">Рендер…</p><progress id="picRdBar" max="1" value="0" style="width:100%"></progress>',
+      footer: [{ n: 'Отмена', id: 'picRdStop', a: () => (stop = true) }]
+    });
+    if (set.last) set(...set.last);
+  }, 400);
+  try {
+    const r = await pic3dRender(cfg, longMm, { progress: set, stop: () => stop });
+    if (!r && stop) log('Рендер отменён');
+    return r;
+  } finally {
+    clearTimeout(timer);
+    if (win) win.close();
+    picBusy = false;
+  }
+}
 /** «+ Рендер 3D»: snaps the 3D view `kind` (see pic3dCam) onto the current sheet as a picture. Returns the item or null. */
-export function pic3dAdd(kind, style) {
+export async function pic3dAdd(kind, style) {
   const sh = shCur();
   if (!sh) {
     log('Сначала откройте лист', true);
@@ -395,8 +525,9 @@ export function pic3dAdd(kind, style) {
     return null;
   }
   const box = picBox(shInner(sh), cfg.w / cfg.h);
-  const r = pic3dRender(cfg, box.w);
-  const ref = r && picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
+  const r = await pic3dRenderUi(cfg, box.w);
+  if (!r) return null;
+  const ref = picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
   if (!ref) {
     log('Не удалось снять рендер', true);
     return null;
@@ -411,11 +542,12 @@ export function pic3dAdd(kind, style) {
   return it;
 }
 /** «Обновить рендер»: draws the picture again with the camera kept in the item, by the current model, at the resolution of the frame. */
-export function pic3dUpdate(it) {
+export async function pic3dUpdate(it) {
   const cam = it && it.src && it.src.cam;
   if (!cam) return false;
-  const r = pic3dRender(cam, Math.max(it.w, it.h));
-  const ref = r && picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
+  const r = await pic3dRenderUi(cam, Math.max(it.w, it.h));
+  if (!r) return false;
+  const ref = picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
   if (!ref) {
     log('Не удалось обновить рендер', true);
     return false;
@@ -479,12 +611,14 @@ export function picPanelBind(el, it, after) {
       if (a === 'update') return pic3dUpdate(it);
       if (a === 'shot') {
         const cfg = pic3dCam('cur');
-        const r = cfg && pic3dRender(cfg, Math.max(it.w, it.h));
-        const ref = r && picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
-        if (!ref) return log('Откройте 3D-окно: снимать нечего', true);
-        pushUndo();
-        it.src = { k: 'pic', ref, cam: r.cfg };
-        return after();
+        if (!cfg) return log('Откройте 3D-окно: снимать нечего', true);
+        return pic3dRenderUi(cfg, Math.max(it.w, it.h)).then(r => {
+          const ref = r && picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
+          if (!ref) return r && log('Не удалось снять рендер', true);
+          pushUndo();
+          it.src = { k: 'pic', ref, cam: r.cfg };
+          after();
+        });
       }
       pushUndo();
       if (a === 'fit') {

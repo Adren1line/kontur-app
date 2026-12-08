@@ -168,20 +168,20 @@
     });
     await pg.waitForTimeout(600);
     const cur = await K(() => !!(window.__kontur.V3 && window.__kontur.V3.inited));
-    const r1 = await K(() => {
+    const r1 = await K(async () => {
       const k = window.__kontur;
-      const i = k.pic3dAdd('v:iso');
+      const i = await k.pic3dAdd('v:iso');
       return i && { id: i.id, ref: i.src.ref, cam: !!i.src.cam, w: i.w, h: i.h, len: k.picGet(i.src.ref).image.length, pw: k.picGet(i.src.ref).w };
     });
     ok(r1 && r1.cam && r1.len > 5000, 'render of the standard view: ' + JSON.stringify(r1));
-    ok(r1.pw >= 1000 && r1.pw <= 2400, 'the resolution follows the frame at 300 dpi: ' + r1.pw + ' px');
+    ok(r1.pw >= 1000 && r1.pw <= 5000, 'the resolution follows the frame at 300 dpi: ' + r1.pw + ' px');
     await pg.waitForTimeout(800);
     await shot('si1-7-render3d-iso.png');
     let r2 = null;
     if (cur) {
-      r2 = await K(() => {
+      r2 = await K(async () => {
         const k = window.__kontur;
-        const i = k.pic3dAdd('cur');
+        const i = await k.pic3dAdd('cur');
         return i && { ref: i.src.ref, len: k.picGet(i.src.ref).image.length };
       });
       ok(r2 && r2.len > 5000, 'render of the current 3D camera: ' + JSON.stringify(r2));
@@ -190,7 +190,7 @@
     }
     // the update repeats the camera by the current model: change the model, the picture changes
     const before = r1.ref;
-    await K(() => {
+    await K(async () => {
       const k = window.__kontur;
       const i = k.shCur().items.find(x => x.id);
       const it = k.shCur().items[0];
@@ -198,7 +198,7 @@
         if (e.type === 'wall') e.h = (e.h || 2700) + 600;
       });
       k.changed();
-      k.pic3dUpdate(it);
+      await k.pic3dUpdate(it);
     });
     const after = await K(() => window.__kontur.shCur().items[0].src.ref);
     ok(after && after !== before, 'the update draws the picture again by the model: ' + before + ' → ' + after);

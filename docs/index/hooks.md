@@ -62,7 +62,7 @@
 | Ключ | Значение | Регистрация | Блок | Вызывают |
 |---|---|---|---|---|
 | `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:119 | building | model 1, shell 1 |
-| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1622 | views | model 1 |
+| `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1644 | views | model 1 |
 | `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:681) | src/blocks/views/ar/ar.js:697 | views | views 1 |
 | `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1684 | views | views 1 |
 | `uiHooks.arNoteForm` | (встроена) | src/blocks/views/ar/ar-notes.js:132 | views | views 1 |
@@ -106,21 +106,22 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:825 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:831 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
-| `uiHooks.sheetClip` | sheetClip (src/blocks/views/sheet-ui.js:905) | src/blocks/views/sheet-ui.js:923 | views | shell 1 |
-| `uiHooks.sheetClipHas` | sheetClipHas (src/blocks/views/sheet-ui.js:734) | src/blocks/views/sheet-ui.js:741 | views | shell 1 |
-| `uiHooks.sheetCtx` | (встроена) | src/blocks/views/sheet-ui.js:449 | views | shell 1 |
+| `uiHooks.sheetClip` | sheetClip (src/blocks/views/sheet-ui.js:927) | src/blocks/views/sheet-ui.js:945 | views | shell 1 |
+| `uiHooks.sheetClipHas` | sheetClipHas (src/blocks/views/sheet-ui.js:756) | src/blocks/views/sheet-ui.js:763 | views | shell 1 |
+| `uiHooks.sheetCtx` | (встроена) | src/blocks/views/sheet-ui.js:471 | views | shell 1 |
 | `uiHooks.sheetCube` | (встроена) | src/blocks/views/sbox-view.js:361 | views | views 1 |
-| `uiHooks.sheetDbl` | (встроена) | src/blocks/views/sheet-ui.js:664 | views | shell 1 |
-| `uiHooks.sheetDel` | (встроена) | src/blocks/views/sheet-ui.js:704 | views | shell 1 |
-| `uiHooks.sheetDown` | (встроена) | src/blocks/views/sheet-ui.js:507 | views | shell 1 |
-| `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:684 | views | shell 1 |
-| `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:581 | views | shell 1 |
-| `uiHooks.sheetSel` | (встроена) | src/blocks/views/sheet-ui.js:736 | views | shell 1 |
-| `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:654 | views | shell 1 |
+| `uiHooks.sheetDbl` | (встроена) | src/blocks/views/sheet-ui.js:686 | views | shell 1 |
+| `uiHooks.sheetDel` | (встроена) | src/blocks/views/sheet-ui.js:726 | views | shell 1 |
+| `uiHooks.sheetDown` | (встроена) | src/blocks/views/sheet-ui.js:529 | views | shell 1 |
+| `uiHooks.sheetEsc` | (встроена) | src/blocks/views/sheet-ui.js:706 | views | shell 1 |
+| `uiHooks.sheetMove` | (встроена) | src/blocks/views/sheet-ui.js:603 | views | shell 1 |
+| `uiHooks.sheetSel` | (встроена) | src/blocks/views/sheet-ui.js:758 | views | shell 1 |
+| `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:676 | views | shell 1 |
+| `uiHooks.sheetZoom` | (встроена) | src/blocks/views/sheet-ui.js:450 | views | shell 1 |
 | `uiHooks.specAlbum` | openSpecAlbum (src/blocks/views/album-ui.js:405) | src/blocks/views/album-ui.js:429 | views | spec 1 |
 | `uiHooks.stageBind` | stageBind (src/blocks/drafting/stages.js:241) | src/blocks/drafting/stages.js:328 | drafting | shell 1 |
 | `uiHooks.stageBtn` | stageBtn (src/blocks/drafting/stages.js:331) | src/blocks/drafting/stages.js:467 | drafting | shell 1 |
@@ -131,12 +132,12 @@
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
-| `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:1132 | views | drafting 1, views 1 |
+| `uiHooks.viewToSheet` | (встроена) | src/blocks/views/sheet-ui.js:1154 | views | drafting 1, views 1 |
 | `uiHooks.vpActive` | (встроена) | src/blocks/views/sheet-win.js:282 | views | shell 1 |
 | `uiHooks.vpFit` | winFitHook (src/blocks/views/sheet-win.js:268) | src/blocks/views/sheet-win.js:281 | views | view2d 1 |
 | `uiHooks.vpView` | winSync (src/blocks/views/sheet-win.js:172) | src/blocks/views/sheet-win.js:280 | views | view2d 1 |
-| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2591 | views | shell 1 |
-| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2667 | views | shell 1 |
+| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2613 | views | shell 1 |
+| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2689 | views | shell 1 |
 | `uiHooks.zoneOps` | ZONE_OP (src/blocks/building/walls/zone-tools.js:21) | src/blocks/building/walls/zone-tools.js:106 | building | building 1, furniture 1 |
 | `uiHooks.zoneOutlineAt` | zoneOutlineAt (src/blocks/building/walls/zone-tools.js:76) | src/blocks/building/walls/zone-tools.js:105 | building | building 1, furniture 1 |
 
@@ -158,7 +159,7 @@
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
-| 60 | (встроена) | src/blocks/furniture/cabinets.js:1022 | furniture |
+| 60 | (встроена) | src/blocks/furniture/cabinets.js:1049 | furniture |
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
@@ -305,47 +306,48 @@
 | `hosted` | 6 | да | lives on a host element (e.host): moved/copied/deleted with it |
 | `ifc` | 6 | да | IFC export: [class, predefined type, property set] |
 | `labelBox` | 6 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
-| `cut` | 5 | нет |  |
+| `cut` | 5 | да | plan outline ({x,y}) the element cuts out of the finish of the level: 'floor' — the layout of the floor covering, 'ceil' — ceilings (a rail… |
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
 | `set` | 5 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
 | `get` | 4 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
 | `name` | 4 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `snapOnly` | 4 | да | the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (l… |
-| `followPorts` | 3 | нет |  |
+| `followPorts` | 3 | да | after the element changed: moves the connected ends found by `portsOf` to the new places (a duct end to its spigot, a tap to the same run a… |
 | `matchExtra` | 3 | да | properties the panel shows by its own controls: [{k, l, g, put(dst)}] — put writes the property of e into dst |
 | `ovl` | 3 | да | the calculation overlay this element is (id of core/overlays.js): in the state «нет» it is not drawn, not picked, gives no snaps (it is sti… |
-| `portsOf` | 3 | нет |  |
+| `portsOf` | 3 | да | the connections that stand on the element before it changes: [{ d: connected entity, i: point index, … }] (duct ends at the spigots of a un… |
 | `struct` | 3 | да | load-bearing structure |
 | `accessPoints` | 2 | да | points a revision hatch must reach |
-| `checks` | 2 | нет |  |
-| `cutSpan` | 2 | нет |  |
+| `checks` | 2 | да | the checks of the element that its own panel and the check rules read: [['bad'\|'warn'\|'info', text]] |
+| `cutSpan` | 2 | да | the height range { z0, z1 } (mm) and the plan points of a body that the 3D cutaway cuts like a column: the part above the cut height is cli… |
 | `elecLoad` | 2 | да | a 230 V consumer that the element carries and that needs a socket next to it (furniture with SERVO-DRIVE: the power supply, 72 W); the elec… |
-| `furn` | 2 | нет |  |
+| `furn` | 2 | да | the drawing model of a piece of furniture (units, title, hardware, kit, plan); read by furnModel in blocks/furniture/furniture-drawings.js |
 | `k3tail` | 2 | да | string appended to the cache key (what the model depends on besides k3: cables ending in a box, hops of a wire); '' = nothing |
-| `ledSegs` | 2 | нет |  |
+| `ledSegs` | 2 | да | where a LED strip can be laid along the element: segments [[x,y,z],[x,y,z]] by the mode ('top', 'shelves', …); read by blocks/electrical/le… |
 | `like` | 2 | да | are two elements of this type «alike» for the tool «Копирование свойств» (default: the same `kind`; dim — always, pipe — the same family of… |
 | `matchStyle` | 2 | да | all properties of the type are one group «Стиль текста / размера» for «Копирование свойств» |
 | `needsAccess` | 2 | да | why the element needs a revision hatch (blocks/building/structure/revision-hatches.js) |
-| `slabHole` | 2 | нет |  |
+| `slabHole` | 2 | да | the hole the element makes itself in the slabs it crosses (a riser, a vent shaft): contours in the plan and the height range from the floor… |
 | `surf` | 2 | да | surfaces that things can be placed over (tables, counters): plan polygon and height of the top above the floor, mm (the height checks of pe… |
 | `basic` | 1 | да | keys of `fields` that the phone panel shows at once (the rest — under «Дополнительно»; a field may also carry `adv: true\|false`); default:… |
-| `calc` | 1 | нет |  |
-| `cutFrame` | 1 | нет |  |
+| `calc` | 1 | да | the calculation of the element (glass: the report with the issues, the result is the same as glassCalcOf(e)); no generic caller — glass-vie… |
+| `cutFrame` | 1 | да | the cut of this element has its own frame (a curtain niche: edge track, hangers, a board of `depth` mm); null — no frame |
 | `dialogPanel` | 1 | да | HTML of the form in the object dialog when it differs from `panel` (default: panel) |
-| `dir` | 1 | нет |  |
-| `family` | 1 | нет |  |
-| `geo` | 1 | нет |  |
+| `dir` | 1 | да | unit vector of the viewing direction of a section (the normal of its line, flipped by e.flip); read by views, sheet-render, network-view, d… |
+| `family` | 1 | да | the kinds a fixture may be switched to (its family); read by the command of the fixture (commands/element-commands.js mkFix) |
+| `geo` | 1 | да | geometry of an angular dimension (radius, the angles of its ends, the sweep, the value in degrees, the point of the caption); read by block… |
 | `hasCabinet` | 1 | да | the fixture has its own service cabinet, so a concealed one needs no hatch (a manifold node) |
-| `label` | 1 | нет |  |
-| `lazyDefaults` | 1 | нет |  |
-| `lvLoad` | 1 | нет |  |
-| `mapOff` | 1 | нет |  |
-| `mapOffGroup` | 1 | нет |  |
+| `label` | 1 | да | caption text of the element (hvu: the kind, the size, the machine); read by blocks/hvac/air-calc.js through the exported hvLabel; no generi… |
+| `lazyDefaults` | 1 | да | the panel fills in its defaults later (by the panel, not when the project is opened): app/migrate.js (settleDefaults) does not call `panel`… |
+| `lvLoad` | 1 | да | the low-voltage load the element carries (LED line: watts, volts, the supply it is fed from); read by blocks/electrical/power-supplies.js f… |
+| `mapOff` | 1 | да | after mapEnt (move/copy/rotate/mirror): why the copy `n` cannot stand ('' = it can; an opening without a wall or on a taken place); `except… |
+| `mapOffGroup` | 1 | да | the same for the whole group of pairs [original, copy] judged by the final places together; returns the messages aligned with the pairs |
 | `mepTab` | 1 | да | tab of the engineering dialog opened by the button #bMEPopen (default: 'vt' when net === 'vt', else 'el') |
-| `poly` | 1 | нет |  |
-| `pt` | 1 | нет |  |
-| `segs` | 1 | нет |  |
+| `poly` | 1 | да | plan polygon of the body of a beam (with the fire protection); read by structure.js, hvac/air-units.js, electrical/routing.js and checks-el… |
+| `pt` | 1 | да | the point of the element on its host (a load on a wall); null when the host is gone; read by reinforcement.js and building/checks-building.… |
+| `segs` | 1 | да | the line segments of the element on its host (a reinforcement: a bar or a plate); [] when the host is gone; read by reinforcement.js and bu… |
 | `topKind` | 1 | да | the switch of «Потолок» in 3D that hides the element ('beam' — «Ригели»; the other kinds are decided by view3d/cutaway.js) |
 | `zMax` | 1 | да | the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are… |
 | `matchSkip` | 0 | да | keys of the panel that «Копирование свойств» never copies for this type (links, a text that belongs to the object) |
+| `slot` | 0 | да | the free place on the wall `host`: the centre along the wall nearest to the wished one t for an opening of the size o (null — it fits nowhe… |

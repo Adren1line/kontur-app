@@ -2200,5 +2200,21 @@
     "electrical",
     "furniture",
     "building"
+  ],
+  "1174-shelf-ecc-cab.test.js": [
+    "furniture"
+  ],
+  "1175-shelf-ecc-cab-browser.test.js": [
+    "furniture"
+  ],
+  "1172-sheet-render-tiles.test.js": [
+    "views"
+  ],
+  "1173-sheet-render-a3-browser.test.js": [
+    "views",
+    "view3d"
+  ],
+  "1184-xt-contract-complete.test.js": [
+    "model"
   ]
 }

@@ -44,7 +44,7 @@ import {
 } from '../view2d/index.js';
 import { albumNames } from './album-model.js';
 import { albumAskNew, openAlbumEditor, openAlbumExport } from './album-ui.js';
-import { picPanBy, picReady } from './pic-store.js';
+import { picPanBy, picReady, picZoomAt } from './pic-store.js';
 import {
   SH_CAM,
   SH_FMT,
@@ -442,6 +442,28 @@ function itemAt(p) {
 }
 
 /* ---------- pointer / keyboard hooks ---------- */
+/**
+ * The wheel / the pinch of a touchpad over the selected picture of a sheet: the zoom of its frame about the cursor (×1–8, `picZoomAt`) instead of the zoom of
+ * the sheet. f — the factor of the step. Returns true when the picture took it. One undo step for a series of turns.
+ */
+let picWheelT = 0;
+uiHooks.sheetZoom = (sx, sy, f) => {
+  if (!SHT.on || SHT.win != null || SHT.drag || wantsPoint() || SHT.sel == null) return false;
+  const sh = shCur();
+  const it = sh && itemById(sh, SHT.sel);
+  if (!it || it.t !== 'pic' || it.lock || !vpHas(it, s2w(sx, sy))) return false;
+  const p = s2w(sx, sy);
+  // the limit (×1 or ×8) is reached: the wheel is taken, nothing changes and no undo step is made
+  if (!picZoomAt({ ...it }, p, f)) return true;
+  if (Date.now() - picWheelT > 700) pushUndo();
+  picZoomAt(it, p, f);
+  picWheelT = Date.now();
+  changed();
+  renderPanel();
+  dirty();
+  return true;
+};
+
 /**
  * The context menu of a ведомость on a sheet: «Настроить…», «Дополнить части», «Продолжить на этом листе колонкой», «Продолжить на новом листе».
  * Returns true when the menu is shown (the click was on such a table), so that the common menu is not.

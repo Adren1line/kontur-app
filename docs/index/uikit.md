@@ -72,4 +72,4 @@ The common frame of inner windows (docs/UI-LAYOUT.md, «Внутренние о�
 | `winBtn` | 30 | — | One button of a header, footer or menu as HTML: classes btn / btn pri / btn danger, optional id, data attributes and title |
 | `winFill` | 38 | — | Puts a string (HTML) or a node into a container |
 | `paperCss` | 51 | э | CSS text of the rules of the page whose selector matches `re` (for a print document that has no access to the page styles: the paper drawin… (building 1, finishes 1) |
-| `openWindow` | 70 | э | Opens (or rebuilds in place when the id exists) an inner window and returns its handle (shell 13, views 7, furniture 4, io 4, finishes 3, building 2, drafting 2, catalog 1, hvac 1, plumbing 1, spec 1) |
+| `openWindow` | 70 | э | Opens (or rebuilds in place when the id exists) an inner window and returns its handle (shell 13, views 8, furniture 4, io 4, finishes 3, building 2, drafting 2, catalog 1, hvac 1, plumbing 1, spec 1) |

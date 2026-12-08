@@ -60,7 +60,7 @@ import { oa3Action, oa3Attach, oa3Btns } from './open-anim-3d.js';
 import { oaRotZ, oaShift, oaStep, oaTravel } from './open-anim.js';
 import { partsMesh } from './parts-editor.js';
 import { openSheetEditor, sheetHardware, sheetParts, sheetPreset } from './sheet-furniture.js';
-import { SF_FIX, sfFix, sfPut, sfRows } from './shelf-ecc.js';
+import { SF_FIX, sfFix, sfPut, sfRows, sfThickNote } from './shelf-ecc.js';
 
 /* корпусная мебель: корпус из ЛДСП (боковины, крыша/дно, перегородки, полки, задняя стенка, цоколь), фасады, ящики;
    деталировка с размерами и кромкой — основа для будущего раскроя; фурнитура Blum (CLIP top, TIP-ON, LEGRABOX/TANDEMBOX) и Häfele
@@ -380,6 +380,20 @@ export function cabDrill(c, R) {
   for (const w of W) w._src.holes = w.holes || [];
   return { N, join, W };
 }
+/**
+ * Checks of a module (the same rule as the casework): the eccentric shelf supports are made for certain thicknesses of the plate (`sfThickNote`, shelf-ecc.js).
+ * @param {object} c config of the module
+ * @param {{ parts: object[] }} R parts of cabParts
+ * @returns {Array<[string, string]>} [level, text]
+ */
+function cabChecks(c, R) {
+  const out = [];
+  if (!c.own && sfFix(c) && R.parts.some(p => /^Полка( над штангой)?$/.test(p.name))) {
+    const nt = sfThickNote(c.shelfFix, +c.t || 16);
+    if (nt) out.push(['warn', nt]);
+  }
+  return out;
+}
 /** Bill of the hardware of a module: the fasteners and the shelf supports are counted from the drilling (cabDrill), the rest from the geometry. */
 export function cabHardware(c, R) {
   const D = cabDrill(c, R);
@@ -683,7 +697,9 @@ function cabPanelForm(e) {
         ],
         ['Цоколь, мм', 'cfg.plinth', 'n'],
         ['На опорах', 'cfg.legs', 'b'],
-        ['Крепление полок', 'cfg.shelfFix', 's', Object.entries(SF_FIX)],
+        ...(R.parts.some(p => /^Полка( над штангой)?$/.test(p.name))
+          ? [['Крепление полок', 'cfg.shelfFix', 's', Object.entries(SF_FIX)]]
+          : []),
         ['Поворот, °', 'rotd', 'n']
       ]
     ],
@@ -705,6 +721,17 @@ function cabPanelForm(e) {
           .map(([n, q, u]) => cR(esc(n), q + ' ' + u))
           .join('')
     ],
+    ...(cabChecks(c, R).length
+      ? [
+          [
+            'Проверки',
+            '',
+            cabChecks(c, R)
+              .map(([l, m]) => `<dt></dt><dd class="${esc(l)}">${esc(m)}</dd>`)
+              .join('')
+          ]
+        ]
+      : []),
     [
       'Деталировка (для раскроя)',
       `${R.parts.reduce((a, p) => a + p.qty, 0)} дет.`,

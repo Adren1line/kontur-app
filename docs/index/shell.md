@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (995 строк)
+### src/app/boot.js (1001 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 390 | — |  |
-| `uiHooks.redraw` | 825 | — |  |
+| `xBoot` | 393 | — |  |
+| `uiHooks.redraw` | 831 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -350,7 +350,7 @@ The base palette of the project: 120 RAL Classic colours with the nearest NCS an
 | `initPalette` | 279 | в | Wires the palette to every colour field of the page |
 | `palUsed` | 304 | в | Colours used in the project: hex → [elements]; scans the element, its cfg and their nested objects |
 
-### src/ui/pointer.js (529 строк)
+### src/ui/pointer.js (533 строк)
 
 Pointer input on the plan: pan, zoom, pinch, selection, grips
 
@@ -358,14 +358,15 @@ Pointer input on the plan: pan, zoom, pinch, selection, grips
 |---|---|---|---|
 | `evPos` | 58 | — |  |
 | `updateCursor` | 62 | э | (view2d 1) |
-| `up` | 82 | — |  |
-| `touchCancel` | 132 | — |  |
-| `touchDown` | 137 | — |  |
-| `touchMove` | 183 | — |  |
-| `touchUp` | 215 | — | Returns true when the touch is fully handled here |
-| `initPointer` | 265 | в | Wires this module to the page (DOM events, initial UI state) |
-| `primaryDown` | 340 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
-| `initPointerRest` | 403 | — |  |
+| `zoomPic` | 83 | — | The zoom of the wheel / the pinch: over the selected picture of a sheet it is the zoom of its frame (views/sheet-ui), elsewhere — the zoom… |
+| `up` | 86 | — |  |
+| `touchCancel` | 136 | — |  |
+| `touchDown` | 141 | — |  |
+| `touchMove` | 187 | — |  |
+| `touchUp` | 219 | — | Returns true when the touch is fully handled here |
+| `initPointer` | 269 | в | Wires this module to the page (DOM events, initial UI state) |
+| `primaryDown` | 344 | — | The left button / a tap: a point for the command, a grip, a pick, or the start of a selection box |
+| `initPointerRest` | 407 | — |  |
 
 ### src/ui/profiles-dialog.js (589 строк)
 

@@ -21,6 +21,7 @@ export {
   withLv
 } from './sheet-model.js';
 export {
+  PIC_RENDER,
   addPicItem,
   pic3dAdd,
   pic3dUpdate,
@@ -28,7 +29,9 @@ export {
   picImportFiles,
   picOnDrop,
   picOnPaste,
-  picReplace
+  picRenderPx,
+  picReplace,
+  picTiles
 } from './sheet-pic.js';
 export { SHT, camGeo, camRasterX, camSnaps, drawSheet } from './sheet-render.js';
 export {

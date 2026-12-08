@@ -22,7 +22,7 @@
 | `S.x.agRuns` | agent | — | agRuns (src/agent/flow.js:65) | — | agent 2 |
 | `S.x.ar` | views | — | arCfg (src/blocks/views/ar/ar.js:54) | — | views 6 |
 | `S.x.arNotes` | views | — | arNotes (src/blocks/views/ar/ar-notes.js:34); arNoteDel (src/blocks/views/ar/ar-notes.js:85) | — | views 2 |
-| `S.x.ascale` | views | ascaleSet (src/blocks/views/views-api.js:10) | drawPlanVp (src/blocks/views/sheet-render.js:389); (код модуля) (src/blocks/views/sheet-ui.js:1590); enterMS (src/blocks/views/sheet-ui.js:189); exitMS (src/blocks/views/sheet-ui.js:222) | drafting: stageBind (src/blocks/drafting/stages.js:241); drafting: stageOpen (src/blocks/drafting/stages.js:67) | drafting 7, shell 5, views 3, io 2 |
+| `S.x.ascale` | views | ascaleSet (src/blocks/views/views-api.js:10) | drawPlanVp (src/blocks/views/sheet-render.js:389); (код модуля) (src/blocks/views/sheet-ui.js:1612); enterMS (src/blocks/views/sheet-ui.js:189); exitMS (src/blocks/views/sheet-ui.js:222) | drafting: stageBind (src/blocks/drafting/stages.js:241); drafting: stageOpen (src/blocks/drafting/stages.js:67) | drafting 7, shell 5, views 3, io 2 |
 | `S.x.brush` | finishes | — | brush (src/blocks/finishes/finishing.js:677) | — | finishes 2 |
 | `S.x.cats3` | view3d | — | renderCats3 (src/blocks/view3d/build.js:138) | — | view3d 4 |
 | `S.x.clamps` | — | — | clampToggle (src/blocks/plumbing/clamp-fix.js:36) | — | ? 3, plumbing 1 |

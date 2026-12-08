@@ -910,15 +910,23 @@ function partOnScreen(PR, i, cam, X, Y, W_, H_) {
  * Paints the geometry to a 2D context: the viewport is w×h mm, k px per mm, the camera cam (camOf), clip — planes
  * [{n, d, cut, cap}] (keep n·v + d ≥ 0); style — lines / hidden / revit / color / shade; fast — a quick frame while
  * the view is being turned (no silhouettes, no section caps, coarser).
+ * `o.tile` = { x, y, w, h } (px of the whole frame w·k × h·k) paints only that part of the frame into a context of size w × h (a tile of a big render,
+ * the same as `camera.setViewOffset`): the camera and the sampling grid stay those of the whole frame, so the tiles join without a seam when the origin
+ * (x, y) is even.
  */
 export function soft3dPaint(c2d, G, cam, o) {
   const k = o.k,
     w = o.w,
     h = o.h;
-  const W_ = w * k,
-    H_ = h * k;
-  const X = x => W_ * 0.5 + x * k,
-    Y = y => H_ * 0.5 - y * k;
+  // the whole frame (FW × FH px) and the part that is painted (W_ × H_ px at ox, oy)
+  const FW = w * k,
+    FH = h * k;
+  const ox = o.tile ? o.tile.x : 0,
+    oy = o.tile ? o.tile.y : 0;
+  const W_ = o.tile ? o.tile.w : FW,
+    H_ = o.tile ? o.tile.h : FH;
+  const X = x => FW * 0.5 - ox + x * k,
+    Y = y => FH * 0.5 - oy - y * k;
   const fast = !!o.fast;
   const cuts = [];
   const clip = o.clip || [];
@@ -1021,8 +1029,8 @@ export function soft3dPaint(c2d, G, cam, o) {
             sz[v] = q[2];
             dz += q[2];
           } else {
-            sx[v] = W_ * 0.5 + ((dx * r_[0] + dy * r_[1] + dzz * r_[2]) / N) * k;
-            sy[v] = H_ * 0.5 - ((dx * u_[0] + dy * u_[1] + dzz * u_[2]) / N) * k;
+            sx[v] = FW * 0.5 - ox + ((dx * r_[0] + dy * r_[1] + dzz * r_[2]) / N) * k;
+            sy[v] = FH * 0.5 - oy - ((dx * u_[0] + dy * u_[1] + dzz * u_[2]) / N) * k;
             sz[v] = dx * f_[0] + dy * f_[1] + dzz * f_[2];
             dz += sz[v];
           }
@@ -1142,7 +1150,7 @@ export function soft3dPaint(c2d, G, cam, o) {
   }
   const zb = !o.vector && typeof ImageData !== 'undefined' && typeof document !== 'undefined';
   if (zb) {
-    const ss = fast ? 1 : W_ * H_ > 4e6 ? 1.5 : 2;
+    const ss = fast ? 1 : FW * FH > 4e6 ? 1.5 : 2;
     const R = zbufRender(G, { n, IT, IS, IV, IF, IZ, POLY, POLYZ, SEGS }, W_, H_, ss, o.style, fast, k, cam.N || 1);
     const cv = document.createElement('canvas');
     cv.width = R.w;

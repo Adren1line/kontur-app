@@ -47,7 +47,7 @@
 | `log` | `src/blocks/uikit/messages.js` | shell (23), building (18), drafting (9), views (8), electrical (7), finishes (7), io (7), plumbing (6), furniture (5), hvac (5), network (3), view3d (3), commands (2), spec (2), catalog (1), checks (1), heating (1), view2d (1) |
 | `fitPop` | `src/blocks/uikit/popfit.js` | shell (2), plumbing (1) |
 | `placeNear` | `src/blocks/uikit/popfit.js` | shell (2) |
-| `openWindow` | `src/blocks/uikit/window.js` | shell (13), views (7), furniture (4), io (4), finishes (3), building (2), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |
+| `openWindow` | `src/blocks/uikit/window.js` | shell (13), views (8), furniture (4), io (4), finishes (3), building (2), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |
 | `paperCss` | `src/blocks/uikit/window.js` | building (1), finishes (1) |
 
 ## Зависимости

@@ -48,7 +48,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (73 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (141 из 214) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (76 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (142 из 218) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -80,13 +80,16 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `VP_PRESET_N` | `src/blocks/views/sheet-model.js` | drafting (1) |
 | `withLv` | `src/blocks/views/sheet-model.js` | io (2) |
 | `addPicItem` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `PIC_RENDER` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `pic3dAdd` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `pic3dUpdate` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `picFromFile` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `picImportFiles` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `picOnDrop` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `picOnPaste` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picRenderPx` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `picReplace` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picTiles` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `camGeo` | `src/blocks/views/sheet-render.js` | shell (1) |
 | `camRasterX` | `src/blocks/views/sheet-render.js` | shell (1) |
 | `camSnaps` | `src/blocks/views/sheet-render.js` | shell (1) |
@@ -139,7 +142,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | commands | 2 | 7 / 15 | ок |
 | routing | 2 | 1 / 2 | ок |
 | spec | 2 | 4 / 27 | ок |
-| uikit | 2 | 16 / 37 | ок |
+| uikit | 2 | 16 / 38 | ок |
 | view2d | 2 | 12 / 47 | ок |
 | view3d | 2 | 8 / 45 | ок |
 | building | 3a | 10 / 47 | ок |
@@ -182,17 +185,17 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/ar/ar.js` | 1743 | Дополненная реальность в браузере телефона, без приложений и сервера |
 | `src/blocks/views/mf-iso.js` | 313 | The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi… |
 | `src/blocks/views/node.js` | 132 | Node views: wall build-up at large scale |
-| `src/blocks/views/pic-store.js` | 225 | Pictures of the project for the sheets (item `t: 'pic'`): the one store of the document `S.x.pics` and the geometry of a picture in its frame |
+| `src/blocks/views/pic-store.js` | 249 | Pictures of the project for the sheets (item `t: 'pic'`): the one store of the document `S.x.pics` and the geometry of a picture in its frame |
 | `src/blocks/views/pie3d.js` | 563 | Wall "pie" in 3D and layered walls for views |
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
 | `src/blocks/views/schemes.js` | 152 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
 | `src/blocks/views/sheet-model.js` | 344 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
-| `src/blocks/views/sheet-pic.js` | 581 | The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img` of the program): a loaded picture or a render of the 3D view in a frame with a title and a… |
+| `src/blocks/views/sheet-pic.js` | 715 | The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img` of the program): a loaded picture or a render of the 3D view in a frame with a title and a… |
 | `src/blocks/views/sheet-render.js` | 1267 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
-| `src/blocks/views/sheet-ui.js` | 2725 | Раздел «Проект»: sheet mode in the main canvas |
+| `src/blocks/views/sheet-ui.js` | 2747 | Раздел «Проект»: sheet mode in the main canvas |
 | `src/blocks/views/sheet-win-ui.js` | 212 | Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг… |
 | `src/blocks/views/sheet-win.js` | 380 | Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan, a camera view, an inserted drawing) has a centre, a scale and an angle that are… |
-| `src/blocks/views/soft3d.js` | 1453 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
+| `src/blocks/views/soft3d.js` | 1461 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
 | `src/blocks/views/stamp-editor.js` | 270 | User-made title block (штамп): a set of cells {x, y, w, h, t, sz, al, b, lw} in millimetres from the lower-left corner of the stamp, with field tokens in the t… |
 | `src/blocks/views/ved-ui.js` | 475 | The window «Ведомости» (command ВЕДОМОСТИ): on the left the tree of the categories with the search (the ready tables of the project and the templates of the so… |
 | `src/blocks/views/view3-entities.js` | 367 | View entities: horizontal and complex sections, 3D boxes |
@@ -201,7 +204,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 26 модулей, 14878 строк.
+Итого: 26 модулей, 15066 строк.
 <!-- auto:end -->
 
 ## Инварианты

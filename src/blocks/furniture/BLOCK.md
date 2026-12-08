@@ -127,7 +127,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/furniture/cabinets.js` | 1030 | Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D |
+| `src/blocks/furniture/cabinets.js` | 1057 | Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D |
 | `src/blocks/furniture/casework-ui.js` | 1058 | Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,… |
 | `src/blocks/furniture/casework.js` | 2759 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
 | `src/blocks/furniture/checks-furniture.js` | 26 | Checks of the furniture block (docs/validation.js runs them): the checklists of the TV and the kitchen |
@@ -147,7 +147,7 @@
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
 | `src/blocks/furniture/tv.js` | 416 | TV sets with stands and wall brackets |
 
-Итого: 19 модулей, 15241 строк.
+Итого: 19 модулей, 15268 строк.
 <!-- auto:end -->
 
 ## Инварианты

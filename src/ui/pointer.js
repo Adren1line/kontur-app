@@ -79,6 +79,10 @@ export function updateCursor(sx, sy) {
   $('#coords').textContent = `X ${fmt(w.x)}  Y ${fmt(w.y)}`;
   dirty();
 }
+/** The zoom of the wheel / the pinch: over the selected picture of a sheet it is the zoom of its frame (views/sheet-ui), elsewhere — the zoom of the view. */
+const zoomPic = (sx, sy, f) => {
+  if (!(uiHooks.sheetZoom && uiHooks.sheetZoom(sx, sy, f))) zoomAt(sx, sy, f);
+};
 const up = e => {
   const { sx, sy } = evPos(e);
   if (e.pointerType === 'touch') {
@@ -417,12 +421,12 @@ function initPointerRest() {
       const dy = e.deltaY * k,
         dx = e.deltaX * k;
       if (e.ctrlKey)
-        zoomAt(sx, sy, Math.exp(-dy * 0.01)); // pinch on a touchpad
+        zoomPic(sx, sy, Math.exp(-dy * 0.01)); // pinch on a touchpad
       else if (wheelIsPad(e)) {
         // two fingers on a touchpad: move the plan
         panBy(-dx, -dy);
         dirty();
-      } else zoomAt(sx, sy, Math.exp(-dy * 0.0015));
+      } else zoomPic(sx, sy, Math.exp(-dy * 0.0015));
       updateCursor(sx, sy);
     },
     { passive: false }
@@ -437,7 +441,7 @@ function initPointerRest() {
     e.preventDefault();
     if (!G) return;
     const { sx, sy } = evPos(e);
-    zoomAt(sx, sy, e.scale / G.s);
+    zoomPic(sx, sy, e.scale / G.s);
     G.s = e.scale;
   });
   cv.addEventListener('gestureend', e => {

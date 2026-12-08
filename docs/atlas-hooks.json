@@ -3928,8 +3928,8 @@
       },
       "title": "Изображение на листе: загруженная картинка и рендер 3D, хранилище картинок проекта",
       "when": "Изображение на листе: загруженная картинка и рендер 3D, хранилище картинок проекта",
-      "where": "views/sheet-pic.js: `addPicItem`, `picFromFile` (файл → хранилище, SVG → PNG, пределы), `picImportFiles`, `picOnPaste` / `picOnDrop` (события браузера), `pic3dAdd` / `pic3dRender` / `pic3dUpdate` (рендер камеры через soft3d), `picPanelHTML` / `picPanelBind`, `picKeepRatio`; views/pic-store.js: `S.x.pics`, `picAdd`, `picHash`, `picLayout` (вписать / заполнить / обрезать, поворот), `picPurge`, `picPruneDoc`, `picReady`; отрисовка — `drawPicItem` в sheet-render.js; санитизация — `sanPics` в core/doc-sanitize.js; сохранение без неиспользуемых — `uiHooks.docPrune` в io/save-contents.js; хранилище вне шагов отмены — `UNDO_SKIP` в core/history.js",
-      "how": "элемент `t:'pic'` с `src:{k:'pic',ref,cam?}`, кадр — `fit` ('fit'|'fill'|'crop'), `cz`, `cu`, `cv`, `rot` (0/90/180/270), `free`, `caption`; данные картинки — `S.x.pics[ref] = {image: data:image/png|jpeg|webp, w, h, n}`, ключ — хэш содержимого, одинаковая картинка хранится один раз; в документе допустимы только растровые data URL (`safeImg`); отрисовка ждёт загрузки изображения (`picImage`), экспорт — `await picReady()`; рендер: камера `src.cam` = {src камеры вида, scale, w, h, layers, style}. Тесты 1166, 1167, 1168",
+      "where": "views/sheet-pic.js: `addPicItem`, `picFromFile` (файл → хранилище, SVG → PNG, пределы), `picImportFiles`, `picOnPaste` / `picOnDrop` (события браузера), `pic3dAdd` / `pic3dRender` / `pic3dUpdate` (рендер камеры через soft3d), `picPanelHTML` / `picPanelBind`, `picKeepRatio`; рендер по плиткам: `picRenderPx` (предел по листу и 300 dpi: A3 = 4961×3508, телефон 2400 px / 4 млн), `picTiles`, `PIC_RENDER`, `pic3dRender` (async, плитки через `soft3dPaint` опция `tile`), `pic3dRenderUi` (окно «Рендер n / N…», «Отмена»); колесо над выбранной картинкой — `uiHooks.sheetZoom` (sheet-ui.js) → `picZoomAt` (pic-store.js), вызывается из `zoomPic` в ui/pointer.js; views/pic-store.js: `S.x.pics`, `picAdd`, `picHash`, `picLayout` (вписать / заполнить / обрезать, поворот), `picPurge`, `picPruneDoc`, `picReady`; отрисовка — `drawPicItem` в sheet-render.js; санитизация — `sanPics` в core/doc-sanitize.js; сохранение без неиспользуемых — `uiHooks.docPrune` в io/save-contents.js; хранилище вне шагов отмены — `UNDO_SKIP` в core/history.js",
+      "how": "элемент `t:'pic'` с `src:{k:'pic',ref,cam?}`, кадр — `fit` ('fit'|'fill'|'crop'), `cz`, `cu`, `cv`, `rot` (0/90/180/270), `free`, `caption`; данные картинки — `S.x.pics[ref] = {image: data:image/png|jpeg|webp, w, h, n}`, ключ — хэш содержимого, одинаковая картинка хранится один раз; в документе допустимы только растровые data URL (`safeImg`); отрисовка ждёт загрузки изображения (`picImage`), экспорт — `await picReady()`; рендер: камера `src.cam` = {src камеры вида, scale, w, h, layers, style}. `pic3dAdd` / `pic3dUpdate` асинхронные (await). Тесты 1166, 1167, 1168, 1172, 1173",
       "tests": [],
       "rules": [],
       "nav": true,
@@ -4093,12 +4093,14 @@
       },
       "title": "Эксцентриковые полкодержатели (крепление полки): 3D, присадка, спецификация, проверка",
       "when": "Поменять или добавить вид крепления переставных полок (не штыри Ø5), места опор, строки спецификации, присадку полки",
-      "where": "furniture/shelf-ecc.js: `sfFix(c)`, `sfRecs(fix)`, `sfPut(mb, box, fix)` (3D, зовёт `cwMeshes` после деталей секции), `sfYs(depth)` (места: 37 мм от передней кромки + кратно 32), `sfRows` (строки в `cwHardware`), `sfThickNote` (замечание в `cwChecks`), `sfDrill`; присадка — `drillUnit` (блок «переставные полки», `opts.shelfFix`, счётчик `N.ecc`); поле `cfg.shelfFix` ('' / housing / cam) — окно casework-ui, группа «Полки»",
+      "where": "furniture/shelf-ecc.js: `sfFix(c)`, `sfRecs(fix)`, `sfPut(mb, box, fix)` (3D, зовёт `cwMeshes` после деталей секции), `sfYs(depth)` (места: 37 мм от передней кромки + кратно 32), `sfRows` (строки в `cwHardware`), `sfThickNote` (замечание в `cwChecks` и `cabChecks`), `sfDrill`; шкаф-модуль `cab`: `cabDrill`/`cabBuild`/`cabHardware`/`cabChecks` (cabinets.js) зовут те же функции; присадка — `drillUnit` (блок «переставные полки», `opts.shelfFix`, счётчик `N.ecc`); поле `cfg.shelfFix` ('' / housing / cam) — окно casework-ui, группа «Полки»",
       "how": "числа присадки и толщины — в `meta.drill` / `meta.thick` записи модели типа `shelfsup` (`tools/gen-shelf-ecc.js`, таблица размеров вверху), не в коде; вид A = записи с `meta.view: 'A'` (корпус + штифт), B = `'B'` (эксцентрик + шток); умолчание `cfg.shelfFix` пусто = штыри, ключ в новом изделии не пишется (эталоны не меняются). Модель полки: Z наружу из пласти, X от кромки в интерьер; винт: X из боковины. Ключ `hwReady` считает тип `shelfsup`",
       "tests": [
         "1139-shelf-ecc-models",
         "1140-shelf-ecc-browser",
-        "1141-shelf-ecc-default"
+        "1141-shelf-ecc-default",
+        "1174-shelf-ecc-cab",
+        "1175-shelf-ecc-cab-browser"
       ],
       "nav": true,
       "rules": []
@@ -4319,6 +4321,23 @@
         "rules": [],
         "nav": true,
         "from": "dr1, 2026-12-08"
+    },
+    {
+        "id": "xt-contract-1",
+        "target": {
+            "kind": "core",
+            "name": "xt"
+        },
+        "title": "Новый ключ в записи XT.<тип> — описать в контракте",
+        "when": "тип получает новый хук (ключ записи XT.<тип>)",
+        "where": "src/core/xt.js: @typedef ElementType",
+        "how": "добавить `@property {тип} имя` — назначение, кто вызывает, какие типы реализуют; `npm run docs:index` (в docs/index/hooks.md «Контракт: да»)",
+        "tests": [
+            "1184-xt-contract-complete"
+        ],
+        "rules": [
+            "тест 1184 падает на любом неописанном ключе записи XT"
+        ]
     }
   ]
 }

@@ -199,6 +199,30 @@ export function picPanBy(it, o, dx, dy) {
   it.cv = Math.round(pClamp(o.cv + dy / (L0.rh * L0.s), 0, 1) * 1000) / 1000;
   return true;
 }
+/**
+ * Zooms the picture of an item by the factor f about the paper point p = { x, y } (mm, y up) — the wheel / the pinch over the picture: the point of the
+ * picture under the cursor stays under it. The zoom is the `cz` of the mode 'crop' (×1–8, ×1 is «Заполнить»); a picture shown whole ('fit') or filled
+ * turns into 'crop' on the first zoom in. Returns true when the frame changed.
+ */
+export function picZoomAt(it, p, f) {
+  const d = picGet(it.src && it.src.ref);
+  if (!d || !(f > 0) || !(f !== 1)) return false;
+  const L0 = picLayout(it, d.w, d.h);
+  const cz0 = L0.mode === 'crop' ? pClamp(+it.cz || 1, 1, 8) : 1;
+  const cz1 = Math.round(pClamp(cz0 * f, 1, 8) * 1000) / 1000;
+  if (L0.mode === 'crop' ? cz1 === cz0 : L0.mode === 'fill' ? cz1 === 1 : f < 1) return false;
+  // the point of the picture (fractions, y down) under the cursor, before and after
+  const cx = it.x + it.w / 2,
+    cy = it.y + it.h / 2;
+  const U = L0.u + (p.x - cx) / (L0.rw * L0.s),
+    V = L0.v - (p.y - cy) / (L0.rh * L0.s);
+  it.fit = 'crop';
+  it.cz = cz1;
+  const L1 = picLayout({ ...it, cu: 0.5, cv: 0.5 }, d.w, d.h);
+  it.cu = Math.round(pClamp(U - (p.x - cx) / (L1.rw * L1.s), 0, 1) * 1000) / 1000;
+  it.cv = Math.round(pClamp(V + (p.y - cy) / (L1.rh * L1.s), 0, 1) * 1000) / 1000;
+  return true;
+}
 /** The frame of a new picture of the aspect ar = w / h on the sheet: the largest that fits 60 % of the drawable area (mm, rounded). */
 export function picBox(inner, ar) {
   const [x0, y0, x1, y1] = inner;

@@ -259,6 +259,7 @@ import {
   sync3DBusy
 } from '../blocks/view3d/index.js';
 import {
+  PIC_RENDER,
   addCamVp,
   addImg,
   addMfIsoSheet,
@@ -298,8 +299,10 @@ import {
   picOnDrop,
   picOnPaste,
   picPurge,
+  picRenderPx,
   picReplace,
   picStats,
+  picTiles,
   proj,
   setHTML,
   shCur,
@@ -606,6 +609,9 @@ function xBoot() {
     picImportFiles,
     picFromFile,
     picReplace,
+    PIC_RENDER,
+    picRenderPx,
+    picTiles,
     pic3dAdd,
     pic3dUpdate,
     picPurge,

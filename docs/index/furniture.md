@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/furniture/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/furniture/cabinets.js (1030 строк)
+### src/blocks/furniture/cabinets.js (1057 строк)
 
 Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 
@@ -21,17 +21,18 @@ Case furniture: parts of an LDSP carcass with sizes and edging, hardware, 3D
 | `cabTipOn` | 305 | — | The TIP-ON pusher of a door of a corpus: the panel it stands on (opposite to the hinges), x of its inner face, the heights, and the pose by… |
 | `cabDrawerExtras` | 341 | — | TIP-ON BLUMOTION (a set on both panels of the section) or SERVO-DRIVE (the drive on the back wall, the profile and the power supply once pe… |
 | `cabDrill` | 376 | в | The drilling of a cabinet module (the same holes for the drawings, the 3D and the bill): the holes are written to the parts of `R`, the dri… |
-| `cabHardware` | 384 | в | Bill of the hardware of a module: the fasteners and the shelf supports are counted from the drilling (cabDrill), the rest from the geometry |
-| `cabBuild` | 434 | — | The meshes of a corpus into `mb` |
-| `cabPoly` | 632 | — |  |
-| `cabPanelForm` | 641 | — |  |
-| `cabOwnForm` | 715 | — |  |
-| `cabZ` | 748 | — | The bottom of a cabinet (`z`, mm from the floor) held under the finished ceiling: a wall cabinet is never drawn above it |
-| `cabCaption` | 753 | — | The caption of a cabinet on the plan: text, screen point, font, align, baseline |
-| `XT.cab` | 763 | — |  |
-| `mkCab` | 935 | — |  |
-| `defineTools: cab` | 1013 | — | Шкаф или стеллаж: точка у стены |
-| `migrate.step(order 60)` | 1022 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
+| `cabChecks` | 389 | — | Checks of a module (the same rule as the casework): the eccentric shelf supports are made for certain thicknesses of the plate (`sfThickNot… |
+| `cabHardware` | 398 | в | Bill of the hardware of a module: the fasteners and the shelf supports are counted from the drilling (cabDrill), the rest from the geometry |
+| `cabBuild` | 448 | — | The meshes of a corpus into `mb` |
+| `cabPoly` | 646 | — |  |
+| `cabPanelForm` | 655 | — |  |
+| `cabOwnForm` | 742 | — |  |
+| `cabZ` | 775 | — | The bottom of a cabinet (`z`, mm from the floor) held under the finished ceiling: a wall cabinet is never drawn above it |
+| `cabCaption` | 780 | — | The caption of a cabinet on the plan: text, screen point, font, align, baseline |
+| `XT.cab` | 790 | — |  |
+| `mkCab` | 962 | — |  |
+| `defineTools: cab` | 1040 | — | Шкаф или стеллаж: точка у стены |
+| `migrate.step(order 60)` | 1049 | — | v39.11: furniture keeps the height it was given; the old automatic filler strip to the ceiling is dropped |
 
 ### src/blocks/furniture/casework-ui.js (1058 строк)
 
