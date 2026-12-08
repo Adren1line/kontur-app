@@ -10,6 +10,11 @@ cd "$SRC"
 N="work/rel"
 for f in "$N/e$3.md" "$N/a$3.md" "$N/b$3.md"; do [ -f "$f" ] || { echo "нет файла $f"; exit 1; }; done
 python3 -W ignore tools/release-notes.py "$1" "$2" "$N/e$3.md" "$N/b$3.md" "$N/a$3.md"
+# паспорта блоков, указатель и атлас — до коммита (устаревший BLOCK.md уронил CI v59.177);
+# строки журнала базы знаний с «уточнить» получают версию выпуска
+npm run -s docs:blocks >/dev/null; npm run -s docs:index >/dev/null; node tools/atlas.js >/dev/null
+J="База знаний Контур/99 История/Журнал базы знаний.md"
+[ -f "$J" ] && sed -i -E "s/^(\| [0-9]+ \| [0-9-]+ \| )уточнить/\1${1#v}/" "$J"
 if [ -f work/trailer.txt ]; then T=$(cat work/trailer.txt); else T="Co-Authored-By: Claude <noreply@anthropic.com>"; fi
 git add -A && git commit -qm "$1: $4
 

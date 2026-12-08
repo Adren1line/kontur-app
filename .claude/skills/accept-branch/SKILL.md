@@ -8,6 +8,8 @@ description: Приём работы исполнителя из рабочей 
 Отчёт исполнителя — сведения, а не доказательство: всё проверяется самим.
 
 1. **Просмотр.** Снимки из отчёта посмотреть глазами; `git -C .claude/worktrees/<имя> status --short` и разницу по коду прочитать. Эталоны, изменённые без согласия владельца, не принимать.
+**Одной командой:** `sh tools/accept-branch.sh <ветка> "<сообщение>" [vNEXT]` — шаги 2–4 (коммит ветки без TASK / NOTES / MISSING, слияние, объединение `docs/atlas-hooks.json` по id — `tools/hooks-union.py`, `tools/merge-resolve.sh`, паспорта, указатель, атлас, версия в строках журнала вместо «уточнить», проверка `tests/blocks.json`); печатает оставшиеся конфликты — их разобрать руками, затем `git add -A && git commit`, `npm run -s imports`, `node tools/models.js`, `npm run -s build`. Ниже — что скрипт делает по шагам.
+
 2. **Коммит ветки** (исполнители коммитов не делают):
    `git checkout CHANGELOG.md` → `git add -A -- . ':!TASK-*.md' ':!NOTES-*.md'` → `git commit`.
 3. **Слияние** в `master`: `git merge --no-ff --no-commit <ветка>`; при конфликтах — `sh tools/merge-resolve.sh`.
