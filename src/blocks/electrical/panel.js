@@ -24,7 +24,7 @@ import {
   module3D,
   moduleSvg
 } from './din-modules.js';
-import { PWNAME, termsSvg, wires3D, wiresSvg } from './panel-wiring.js';
+import { PWNAME, panelChannels, panelWireClash, termsSvg, wires3D, wiresSvg } from './panel-wiring.js';
 import { panelPsuModules } from './power-supplies.js';
 
 // the 3D of the panel depends on which library models of the devices are loaded (a loaded model replaces the stub)
@@ -182,6 +182,18 @@ const RAIL = 125,
 /** Rail TS35×7,5 (EN 60715): width 35, the back 27, the depth 7.5, the wall 1; the rail ends 10 mm short of the outer face of the side walls. */
 const RAIL_END = 10,
   RAIL_DEPTH = 7.5;
+/**
+ * The planes of a panel in the depth (y of the panel 3D, −y out of the wall; box — the plane of the mounting side of the box): the face of
+ * the mounting plate `yp`, the flange faces of the rail `yFl`, the front plane of the modules `yM`.
+ * @param {{fl?: boolean, D: number}} L panelLayout()
+ * @returns {{yB: number, yp: number, yFl: number, yM: number}}
+ */
+export function panelDepths(L) {
+  const yB = L.fl ? L.D - 2 : 0;
+  const yp = yB - 1.5 - 2;
+  const yFl = yp - RAIL_DEPTH;
+  return { yB, yp, yFl, yM: yFl - MOD_D };
+}
 /** Length of the DIN rail of a panel, mm: the width of the box less 2 × 10 mm (the same number in the 3D and in the list of parts). */
 function railLength(W) {
   return Math.round(W - 2 * RAIL_END);
@@ -800,6 +812,19 @@ function panelChecks() {
         );
     }
   });
+  // the wires of the panel in 3D: wire against wire, the bus bar, a device, the comb
+  const clash = panelWireClash(L);
+  if (clash.length)
+    put(
+      'warn',
+      `Провода пересекаются: ${clash.length}`,
+      `${clash
+        .slice(0, 4)
+        .map(c => c.msg)
+        .join(
+          '; '
+        )}${clash.length > 4 ? '; …' : ''}. Подведите провода к шине петлями по порядку винтов (внутренняя — к верхнему винту) или переставьте провод на другой винт.`
+    );
   if (!P_.head.surge)
     put(
       'info',
@@ -981,9 +1006,7 @@ export function panelMeshes(e) {
     }
   // the rail stands on the face of the mounting plate with its back (no gap), the flange faces are 7.5 mm in front of it,
   // the front plane of the modules is MOD_D in front of the flange faces
-  const yp = yB - t - 2; // face of the mounting plate
-  const yFl = yp - RAIL_DEPTH; // flange faces of the rail
-  const yM = yFl - MOD_D; // module front plane
+  const { yp, yFl, yM } = panelDepths(L); // face of the mounting plate, flange faces of the rail, module front plane
   mb.tag('DIN-рейки');
   const ra = -railLength(W) / 2,
     rb = railLength(W) / 2;
@@ -1001,10 +1024,7 @@ export function panelMeshes(e) {
     }
   }
   // cable ducts between the rows (on the back plate)
-  L.rowsL.forEach((R, i) => {
-    const nx = L.rowsL[i + 1];
-    if (nx) duct3D(mb, xa, xb, z0 + H - (R.y + nx.y) / 2, yp + 1);
-  });
+  for (const y of panelChannels(L).ducts) duct3D(mb, xa, xb, z0 + H - y, yp + 1);
   for (const R of L.rowsL) {
     const zr = z0 + H - R.y;
     let run = null;

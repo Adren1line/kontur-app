@@ -39,7 +39,7 @@
 | `S.x.lib` | catalog | — | — | building: lib (src/blocks/building/build-catalog.js:206) | building 2 |
 | `S.x.lv` | model | — | — | — | building 9, view3d 8, network 7, spec 4, ? 3, hvac 2, electrical 1, view2d 1 |
 | `S.x.ovl` | — | — | — | — | shell 4, views 1 |
-| `S.x.panel` | electrical | — | — | — | electrical 23, views 5, routing 4 |
+| `S.x.panel` | electrical | — | — | — | electrical 25, views 5, routing 4 |
 | `S.x.phaseMode` | drafting | — | setPhaseMode (src/blocks/drafting/phases.js:125) | — | — |
 | `S.x.pics` | views | — | — | — | views 2 |
 | `S.x.pipeLook` | plumbing | — | initPipeNetwork (src/blocks/plumbing/pipe-network.js:424) | — | plumbing 3 |

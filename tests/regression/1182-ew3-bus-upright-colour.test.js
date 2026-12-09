@@ -177,7 +177,8 @@
       const w6 = panelWires(L6).filter(w => [w.a, w.b].some(e => typeof e === 'string' && e.startsWith(nb6.id + '|')));
       ok(w6.length > 0, 'wires on the screws of the bar');
       const routes = w6.map((w, i) => wireRoute2D(L6, w, i));
-      ok(routes.some(r => r && r.some(p => p[2] && p[2].vb)), 'the route of a wire of an upright bar has the point at the end of the bar');
+      // pw1: a bar at the end of its row has loops (the point of the loop `xl`), a bar between neighbours — the old route along the bar (the point `vb`)
+      ok(routes.some(r => r && r.some(p => p[2] && (p[2].vb || p[2].xl !== undefined))), 'the route of a wire of an upright bar has the point at the end of the bar or the corner of the loop');
     }
     // ---- 4. a long bar: the warning of the checks
     for (const n of [12, 23]) {

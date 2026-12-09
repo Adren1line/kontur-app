@@ -2250,5 +2250,8 @@
     "plumbing",
     "catalog",
     "view3d"
+  ],
+  "1185-pw1-bus-wire-loops.test.js": [
+    "electrical"
   ]
 }

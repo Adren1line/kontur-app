@@ -356,9 +356,10 @@ export function ferrule3D(mb, p, up, row) {
  * A ring lug in 3D (fork — true: a fork lug, the slot of the width A open towards the far end, the other sizes the same as the ring one): the centre of the ring at p = [x, y, z], the plate lies across y with the face towards −y (on the bar), the tail
  * and the wire go along z in the direction up. The flat part is the outline of ringContour extruded by the thickness RING_T
  * (extrudeLoops, the hole A), the crimp tube is a cylinder, the collar — a cone and a cylinder of the diameter D, the length l.
+ * horiz — the tail goes along x (±up) instead of z: the lug of a screw of an upright bar whose wire goes out sideways.
  * Returns the point where the insulation of the wire begins (the end of the collar).
  */
-export function ringLug3D(mb, p, up, row, fork) {
+export function ringLug3D(mb, p, up, row, fork, horiz) {
   const t = RING_T,
     rb = row.D / 2 - 0.7,
     hw = rb * 0.85;
@@ -369,14 +370,17 @@ export function ringLug3D(mb, p, up, row, fork) {
   const hole = [];
   for (let i = 0; i < 24; i++)
     hole.push([(row.A / 2) * Math.cos((i / 24) * Math.PI * 2), (row.A / 2) * Math.sin((i / 24) * Math.PI * 2)]);
-  const map = (s, x, y) => [p[0] + y, p[1] + s, p[2] + up * x];
+  // horiz: the tail goes along the row (x) in the direction up, the width is along z (the lug of a screw of an upright bar, the wire goes out sideways)
+  const map = horiz
+    ? (s, x, y) => [p[0] + up * x, p[1] + s, p[2] + y]
+    : (s, x, y) => [p[0] + y, p[1] + s, p[2] + up * x];
   const nm = fork ? 'вилочный' : 'кольцевой';
   mb.tag(`Наконечник ${nm} ${row.type}: лапка`);
   if (fork) extrudeLoops(mb, map, outline, null, null, -t / 2, t / 2, '#c9ccd0');
   else extrudeLoops(mb, map, outline, hole, [0, 0], -t / 2, t / 2, '#c9ccd0');
-  const u = [0, 0, up];
+  const u = horiz ? [up, 0, 0] : [0, 0, up];
   const z0 = xn - 0.4; // from the centre of the ring
-  const base = [p[0], p[1], p[2] + up * z0];
+  const base = horiz ? [p[0] + up * z0, p[1], p[2]] : [p[0], p[1], p[2] + up * z0];
   mb.tag(`Наконечник ${nm} ${row.type}: гильза`);
   mb.smooth(true);
   ringBand(
@@ -409,5 +413,5 @@ export function ringLug3D(mb, p, up, row, fork) {
   );
   mb.smooth(false);
   mb.tag('');
-  return [p[0], p[1], p[2] + up * (row.L - c0)];
+  return horiz ? [p[0] + up * (row.L - c0), p[1], p[2]] : [p[0], p[1], p[2] + up * (row.L - c0)];
 }
