@@ -14,6 +14,7 @@
     const put = x => ((x.id = S.nextId++), S.ents.push(x), x);
     // a free strip: the first place (middle of the segment, right, above by 26 px)
     const alone = put({ type: 'ledline', segs: [[[1000, 500, 2200], [3000, 500, 2200]]], wpm: 9.6, volt: 24, prof: 'surf', ct: 3000, psu: 'local', ctl: 'sw', layer: 'Освещение' });
+    documentState.docVer++; // the callouts are kept for a version of the document (lw1)
     const A = ledCallout(alone);
     ok(A && A.sx === 1 && A.sy === -1 && Math.abs(A.ey - (A.s.y - 26)) < 1e-6, 'no neighbours: the first place as before ' + JSON.stringify([A && A.sx, A && A.sy, A && A.ey]));
     S.ents.length = 0;
@@ -42,6 +43,7 @@
     ok(XT.ledline.labelBox(l3) && Math.abs(XT.ledline.labelBox(l3).x0 - L3.box.x0) < 1e-9, 'the strip labelBox is its callout box');
     // the hook: a caption of the type that is not on the plan (the view is too far) is not drawn, so it is not kept off
     view.k = 0.01;
+    documentState.docVer++;
     ok(XT.casework.labelBox(cw).length === 0 && XT.ledline.labelBox(l3) === null, 'far view: no captions drawn, no boxes');
     view.k = 0.5;
     // a caption lies exactly on the first place of a free strip: the callout moves to another place
@@ -49,17 +51,20 @@
     const F0 = ledCallout(l4);
     const savedCw = XT.casework.labelBox;
     XT.casework.labelBox = () => [F0.box];
+    documentState.docVer++;
     let F1 = null;
     try {
       F1 = ledCallout(l4);
     } finally {
       XT.casework.labelBox = savedCw;
+      documentState.docVer++;
     }
     ok(F1 && !(F1.sx === F0.sx && F1.sy === F0.sy && F1.ey === F0.ey), 'the first place is taken by a caption: the callout moves ' + JSON.stringify([F0.sx, F0.sy, F1 && F1.sx, F1 && F1.sy]));
     ok(!ov(F1.box, F0.box), 'the moved callout does not cover the caption');
     // no free place: every candidate is covered by a box of a caption — the least overlap is chosen, the callout is still there
     const saved = XT.casework.labelBox;
     XT.casework.labelBox = () => [{ x0: -1e6, y0: -1e6, x1: 1e6, y1: 1e6 }];
+    documentState.docVer++;
     let F = null;
     try {
       F = ledCallout(l2);

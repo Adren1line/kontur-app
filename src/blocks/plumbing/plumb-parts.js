@@ -102,7 +102,7 @@ export function angleValve(mb, x, z, tx, ty, tz, handle) {
   mb.lod('');
 }
 /** Colour of the first chunk of a part of a library model as '#rrggbb' (for the tubes that fill the gaps between the pieces). */
-function partHex(M, id) {
+export function partHex(M, id) {
   const c = ((M.parts[id] || [])[0] || {}).col || [0.7, 0.7, 0.7];
   return (
     '#' +

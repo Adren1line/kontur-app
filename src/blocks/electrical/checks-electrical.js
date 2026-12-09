@@ -25,6 +25,7 @@ import { lightCeilIssues } from './ceiling-lights.js';
 import { devHostIssues } from './dev-host.js';
 import { boxType } from './devices.js';
 import { FURN_SOCKET_REACH, furnConsumers } from './furn-load.js';
+import { ledIssues } from './led-lines.js';
 import { criseIssues } from './level-risers.js';
 import { pendIssues } from './pendants-checks.js';
 import { lcalcChecks } from './photometry.js';
@@ -168,6 +169,7 @@ checkRule('dev-host', { order: 64, run: ({ add }) => devHostIssues(add) });
 checkRule('wire-routes', { order: 66, stage: () => routeAll(), run: ({ add }) => wireRouteIssues(add) });
 checkRule('level-risers', { order: 68, run: ({ add }) => criseIssues(add) });
 checkRule('power-supplies', { order: 74, run: ({ add }) => psuIssues(add) });
+checkRule('led-connected', { order: 75, run: ({ add }) => ledIssues(add) });
 checkRule('pendant-height', { order: 85, run: ({ add }) => pendIssues(add) });
 checkRule('ceiling-lights', { order: 84, run: ({ add }) => lightCeilIssues(add) });
 checkRule('lcalc', {

@@ -111,6 +111,8 @@ function pbOf(e) {
 }
 
 /* ---------- consumers and the plan ---------- */
+/** Efficiency of a power supply (input power = load / PSU_EFF): the one number of the plan of power supplies and of the group load of a LED strip. */
+export const PSU_EFF = 0.9;
 const PC = { v: -1, plan: null };
 function consumers() {
   const out = [];
@@ -209,7 +211,14 @@ export function psuPlan() {
     }
     for (const b of bins) {
       const model = series.find(m => m.P * LOADMAX >= b.load) || series[series.length - 1];
-      psus.push({ target, U, model, load: b.load, cs: b.cs.map(c => c.id), Pin: Math.round((b.load / 0.9) * 10) / 10 });
+      psus.push({
+        target,
+        U,
+        model,
+        load: b.load,
+        cs: b.cs.map(c => c.id),
+        Pin: Math.round((b.load / PSU_EFF) * 10) / 10
+      });
     }
     for (const c of L) {
       const T = targetPos(target, c);

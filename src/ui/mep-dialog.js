@@ -46,12 +46,13 @@ import {
 import { esc, escNum, log, openWindow } from '../blocks/uikit/index.js';
 import { selChanged } from '../blocks/view2d/index.js';
 import { safeCol } from '../core/doc-sanitize.js';
-import { S } from '../core/document.js';
+import { S, visible } from '../core/document.js';
 import { $ } from '../core/env.js';
 import { fmt } from '../core/geom.js';
 import { changed, pushUndo } from '../core/history.js';
 import { selSet } from '../core/model-api.js';
 import { query } from '../core/query.js';
+import { XT } from '../core/xt.js';
 import { openWT } from './wall-types-dialog.js';
 
 /* engineering dialog */
@@ -100,6 +101,17 @@ export function groupStats() {
       s.P += (+e.pw || 0) + furnSocketW(e);
       s.n++;
       s.ids.push(e.id);
+    }
+    // an element with the hook groupLoad (a LED strip) takes power from its group: it is counted like a device
+    const XG = XT[e.type];
+    if (XG && XG.groupLoad && e.group != null && visible(e)) {
+      const w = XG.groupLoad(e);
+      if (w > 0) {
+        const s = g(e.group);
+        s.P += w;
+        s.n++;
+        s.ids.push(e.id);
+      }
     }
     if (e.type === 'wire') {
       const s = g(e.group);

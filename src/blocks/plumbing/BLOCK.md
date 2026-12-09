@@ -35,7 +35,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/plumbing/index.js` (116 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (248 из 364) используются только внутри блока.
+Точка входа блока — `src/blocks/plumbing/index.js` (116 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (249 из 365) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -203,7 +203,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/plumbing/appliances.js` | 1122 | Household appliances on the water: washing machine (front, narrow, top-loading, a washer-dryer column, a dryer; the base graphics without a brand come from the… |
-| `src/blocks/plumbing/baths.js` | 1146 | Baths: built-in (screen/podium) and freestanding |
+| `src/blocks/plumbing/baths.js` | 1234 | Baths: built-in (screen/podium) and freestanding |
 | `src/blocks/plumbing/checks-plumbing.js` | 436 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
 | `src/blocks/plumbing/collector-legacy.js` | 66 | Simple water collector (older collector tab, still used by the specification) |
 | `src/blocks/plumbing/crossings.js` | 396 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
@@ -243,7 +243,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 40 модулей, 27721 строк.
+Итого: 40 модулей, 27809 строк.
 <!-- auto:end -->
 
 ## Инварианты

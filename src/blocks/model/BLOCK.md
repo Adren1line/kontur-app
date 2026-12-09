@@ -19,7 +19,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 88, electrical 87, plumbing 51, hvac 45, shell 25, samples 20, drafting 19, views 18, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 7, commands 5, heating 4, spec 3, checks 1, network 1, routing 1 | — |
+| `S.ents` | building 88, electrical 87, plumbing 51, hvac 45, shell 25, samples 20, drafting 19, views 18, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 7, commands 6, heating 4, spec 3, checks 1, network 1, routing 1 | — |
 | `S.layers` | shell 17, views 9, drafting 7, io 3, samples 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 19, drafting 13, views 11, commands 9, view3d 7, building 3, electrical 3, view2d 3, io 2 | — |
@@ -51,7 +51,7 @@
 | `dimOwn` | `src/core/document.js` | drafting (1) |
 | `dimStyle` | `src/core/document.js` | shell (2), view2d (1) |
 | `docFont` | `src/core/document.js` | drafting (2), shell (1) |
-| `documentState` | `src/core/document.js` | plumbing (11), electrical (8), shell (7), building (6), hvac (6), finishes (5), view3d (5), samples (4), agent (2), io (2), view2d (2), views (2), checks (1), network (1), routing (1), spec (1) |
+| `documentState` | `src/core/document.js` | plumbing (11), electrical (9), shell (7), building (6), hvac (6), finishes (5), view3d (5), samples (4), agent (2), io (2), view2d (2), views (2), checks (1), network (1), routing (1), spec (1) |
 | `docView` | `src/core/document.js` | shell (3), views (3), view2d (2), drafting (1), io (1) |
 | `elemVis` | `src/core/document.js` | view3d (1) |
 | `ensureLayer` | `src/core/document.js` | building (13), hvac (7), furniture (6), electrical (4), finishes (4), drafting (3), io (3), network (3), samples (3), views (3), commands (2), plumbing (2), agent (1), heating (1), shell (1) |
@@ -71,7 +71,7 @@
 | `OSN` | `src/core/document.js` | shell (2), view2d (2) |
 | `osTypes` | `src/core/document.js` | shell (1), view2d (1), view3d (1) |
 | `ovDraw` | `src/core/document.js` | building (3), hvac (3), electrical (1), finishes (1), heating (1), plumbing (1), view2d (1), view3d (1) |
-| `overlayVis` | `src/core/document.js` | building (1), electrical (1), view2d (1) |
+| `overlayVis` | `src/core/document.js` | electrical (2), building (1), view2d (1) |
 | `OVR` | `src/core/document.js` | shell (1) |
 | `ovState` | `src/core/document.js` | io (1), view2d (1), views (1) |
 | `ovW` | `src/core/document.js` | electrical (1), network (1) |
@@ -85,7 +85,7 @@
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
 | `uiHooks` | `src/core/document.js` | shell (17), views (11), building (5), furniture (3), view3d (3), drafting (2), view2d (2), agent (1), checks (1), electrical (1), io (1), routing (1), spec (1) |
 | `view` | `src/core/document.js` | building (15), electrical (7), hvac (7), views (7), finishes (6), drafting (5), furniture (5), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
-| `visible` | `src/core/document.js` | electrical (14), plumbing (14), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), io (2), routing (2), checks (1), commands (1), furniture (1), heating (1), shell (1), spec (1) |
+| `visible` | `src/core/document.js` | electrical (16), plumbing (14), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), commands (2), io (2), routing (2), shell (2), checks (1), furniture (1), heating (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |
 | `wsView` | `src/core/document.js` | shell (3), view2d (1) |
 | `areaPickDist` | `src/core/entity-geometry.js` | building (1), electrical (1), heating (1), hvac (1), network (1) |
@@ -110,7 +110,7 @@
 | `textW` | `src/core/entity-geometry.js` | view2d (1) |
 | `addEnt` | `src/core/history.js` | building (8), drafting (6), hvac (6), furniture (5), finishes (4), commands (2), electrical (2), views (2), heating (1), plumbing (1), shell (1) |
 | `afterAdd` | `src/core/history.js` | building (1), checks (1), hvac (1) |
-| `afterChange` | `src/core/history.js` | shell (2), checks (1), view2d (1), view3d (1) |
+| `afterChange` | `src/core/history.js` | shell (2), checks (1), electrical (1), view2d (1), view3d (1) |
 | `afterRestore` | `src/core/history.js` | building (1), view2d (1), views (1) |
 | `changed` | `src/core/history.js` | shell (15), building (12), views (11), hvac (8), plumbing (8), drafting (7), furniture (6), electrical (5), finishes (4), io (3), agent (2), commands (2), heating (1), spec (1), uikit (1), view3d (1) |
 | `docDefaults` | `src/core/history.js` | building (2), routing (1) |
@@ -156,8 +156,8 @@
 | `defaultX` | `src/core/xt.js` | samples (1) |
 | `NV` | `src/core/xt.js` | shell (4), electrical (3), view2d (2), view3d (2), heating (1), io (1), plumbing (1), views (1) |
 | `NVN` | `src/core/xt.js` | shell (1) |
-| `TN` | `src/core/xt.js` | shell (5), network (3), building (2), electrical (1) |
-| `XT` | `src/core/xt.js` | building (20), electrical (11), shell (7), drafting (6), finishes (6), furniture (6), hvac (6), views (5), network (3), plumbing (3), samples (3), view3d (3), commands (2), view2d (2), heating (1), io (1), spec (1), uikit (1) |
+| `TN` | `src/core/xt.js` | shell (5), network (3), building (2), electrical (2) |
+| `XT` | `src/core/xt.js` | building (20), electrical (11), shell (8), drafting (6), finishes (6), furniture (6), hvac (6), views (5), network (3), plumbing (3), samples (3), view3d (3), commands (2), view2d (2), heating (1), io (1), routing (1), spec (1), uikit (1) |
 
 ## Зависимости
 
@@ -200,9 +200,9 @@
 | `src/core/model-api.js` | 83 | Writes into the keys of the document S that the block `model` owns, as functions: other blocks call these instead of assigning S.sel / S.ents / S.nextId / S.la… |
 | `src/core/overlays.js` | 65 | Registry of the «расчётные наложения» of the plan: what the program draws over the model as a result of a calculation or as service marking, not as an element… |
 | `src/core/query.js` | 31 | Query of the model by element type: the one way for a block to ask "which elements of type X are there" instead of filtering by the literal type of someone els… |
-| `src/core/xt.js` | 157 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
+| `src/core/xt.js` | 159 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
 
-Итого: 10 модулей, 2128 строк.
+Итого: 10 модулей, 2130 строк.
 <!-- auto:end -->
 
 ## Инварианты

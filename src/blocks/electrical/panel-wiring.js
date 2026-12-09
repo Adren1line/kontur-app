@@ -16,7 +16,7 @@ import { S } from '../../core/document.js';
 import { roundPath } from '../../core/mesh.js';
 import { brkA, cableMm, groupOf } from '../routing/index.js';
 import { esc } from '../uikit/index.js';
-import { busPick, busScrews, dinTerminals, modPoles } from './din-modules.js';
+import { busPick, busReach, busScrews, dinTerminals, modPoles } from './din-modules.js';
 import { modW, panelLayout } from './panel.js';
 import { BUS_LAYER, BUS_PITCH, busLugKinds, busLugLayer, ferrule3D, lugKindOf, lugOf, ringLug3D } from './wire-lugs.js';
 
@@ -28,6 +28,10 @@ export const PWNAME = {
   X: 'прочее (чёрный)'
 };
 const PW_MODW = 17.5;
+/** Sideways offsets (mm) of the three lanes of the wires that leave an upright bar; the wire of the rank r takes lane r mod 3 and the depth level ceil(r / 3). */
+const BUS_LANES = [0, 5, -5];
+/** Depth of the wire of an upright bar in front of the plane of its lug: level 0 on the plane, then 4.2 mm, then 3.8 mm more per level. */
+const busLevelDepth = lv => (lv ? 4.2 + (lv - 1) * 3.8 : 0);
 const HEAD = /^(main2|mcb4|meter|meter6|meter3|relay|vrel|uzoF)$/;
 const PW_BRK = /^(mcb1|mcb1n|mcb2|mcb3|mcb4|rcbo)$/;
 
@@ -42,20 +46,33 @@ function panelTerms(L = panelLayout()) {
       if (m.k === 'nbus' || m.k === 'pebus') {
         // the screws of the bar: of the library model chosen for the panel (the ports `screw`), else the old pitch
         const rec = busPick(m.k, S.x.panel.mods),
-          sc = rec ? busScrews(rec, X - L.W / 2, 0, 0) : [];
+          sc = rec ? busScrews(rec, X - L.W / 2, 0, 0) : [],
+          rc = busReach(rec);
         if (sc.length)
-          sc.forEach((q, k) =>
+          sc.forEach((q, k) => {
+            // the neighbours send their wires to opposite sides (even screws up, odd down); of the screws of one side the one nearest to
+            // the end of an upright bar is the first (rank): the wires fan out sideways (lane) and in depth (level) beyond the bar
+            const g = (k + 1) % 2 ? -1 : 1;
+            const rank = g < 0 ? Math.floor(k / 2) : Math.floor((sc.length - 1 - k) / 2);
             T.set(`${m.id}|${k}|bus`, {
               x: q.x + L.W / 2,
-              y: R.y,
-              g: (k + 1) % 2 ? -1 : 1,
+              y: R.y - q.z,
+              g,
               row: ri,
               bus: m.k,
               m,
               fy: q.y,
-              dx: q.dx
-            })
-          );
+              dx: q.dx,
+              sk: k,
+              vb: rc
+                ? {
+                    endY: g < 0 ? R.y - rc.up - 8 : R.y + rc.down + 8,
+                    lane: BUS_LANES[rank % 3],
+                    level: Math.ceil(rank / 3)
+                  }
+                : null
+            });
+          });
         else {
           let k = 0;
           for (let x = X + 5; x < X + w - 2; x += BUS_PITCH)
@@ -180,7 +197,7 @@ function wireRoute2D(L, w, lane = 0) {
       if (!t) return null;
       // the gutter next to the terminal: above the row for a top clamp, below for a bottom one
       const gi = t.g < 0 ? t.row : t.row + 1;
-      return { p: [t.x, t.y], gi };
+      return { p: [t.x, t.y], gi, vb: t.vb || null, t };
     }
     if (e.exit) return { p: [e.exit.x, L.H + 12], gi: G.ys.length - 1, out: true };
     if (e.input) return { p: [e.input.x, -12], gi: 0, out: true };
@@ -193,9 +210,15 @@ function wireRoute2D(L, w, lane = 0) {
   const ya = G.ys[A.gi] + off,
     yb = G.ys[B.gi] + off,
     xs = G.xs + off;
-  const pts = [A.p, [A.p[0], ya]];
+  // an upright bar: the wire leaves along the bar, steps sideways into its lane at the end of the bar (the point carries the terminal: 3D depth)
+  const lx = E => E.p[0] + (E.vb ? E.vb.lane : 0);
+  const endAt = (E, yg) =>
+    E.vb && (E.p[1] - yg) * (E.p[1] - E.vb.endY) > 0 && Math.abs(E.vb.endY - E.p[1]) < Math.abs(yg - E.p[1]) - 0.1
+      ? [[lx(E), E.vb.endY, E.t]]
+      : [];
+  const pts = [A.p, ...endAt(A, ya), [lx(A), ya]];
   if (A.gi !== B.gi) pts.push([xs, ya], [xs, yb]);
-  pts.push([B.p[0], yb], B.p);
+  pts.push([lx(B), yb], ...endAt(B, yb).reverse(), B.p);
   return pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.1);
 }
 /** The wires in the assembly drawing (SVG fragment). */
@@ -336,7 +359,9 @@ export function wires3D(mb, L, z0, yM, yB) {
         last = k === P.length - 1;
       const t = first ? ta : last ? tb : null;
       let d = yD + dl;
-      if (t) d = t.bus ? yM + (t.fy === undefined ? 22 : t.fy) + 5 : yM + 19;
+      // the point at the end of an upright bar (carries its terminal): in front of the plane of the lug, by the level of its lane
+      if (p[2] && p[2].vb) d = yM + p[2].fy - 0.4 - busLugLayer(p[2].sk) - busLevelDepth(p[2].vb.level);
+      else if (t) d = t.bus ? yM + (t.fy === undefined ? 22 : t.fy) + 5 : yM + 19;
       else if ((first && !ta) || (last && !tb)) d = (yM + yB) / 2;
       return [p[0] - W / 2, d, z0 + H - p[1]];
     });

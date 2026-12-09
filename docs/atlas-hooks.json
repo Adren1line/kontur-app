@@ -4000,11 +4000,13 @@
       "title": "Обозначение LED-ленты на чертеже, подвод питания, порт подвода",
       "when": "Обозначение LED-ленты на чертеже, подвод питания, порт подвода",
       "where": "electrical/led-lines.js: `ledGlyph` (перо, штрих-пунктир, засечки, знак подвода — чистая функция в мм плана), `ledFeed` / `ledFeedText` (точка подвода по свойству `feed`: start / end / mid / pt + `feedPt`), `initLedPorts` (привязка плана), `XT.ledline.draw`; наложение `led` в core/overlays.js; колонка `feed` в ved-electrical.js",
-      "how": "перо 3 px, цвет #ff8a00 свой (не `col` слоя), в DXF 0,5 мм (`CAD_PEN.ledline`); подпись `ledCallout` ищет место вне рамок `labelBox` всех типов (через `query`; рамки — `captionBox` из view2d), без свободного — с наименьшим перекрытием, шрифт прямой (`cadKeep`); засечки и знак подвода в `ovDraw('led')`, подпись с выноской в `ovDraw('len')`; `lvLoad` берёт точку подвода (кабель БП идёт к ней); точка подвода — `snapHooks.ports` («подвод питания LED»); провод `to` к ленте не подключается (нужен тип конечной точки у `wire`). Тесты 1157–1158",
+      "how": "перо 3 px, цвет #ff8a00 свой (не `col` слоя), в DXF 0,5 мм (`CAD_PEN.ledline`); подпись `ledCallout` ищет место вне рамок `labelBox` всех типов (через `query`; рамки — `captionBox` из view2d), без свободного — с наименьшим перекрытием, шрифт прямой (`cadKeep`); засечки и знак подвода в `ovDraw('led')`, подпись с выноской в `ovDraw('len')`; `lvLoad` берёт точку подвода (кабель БП идёт к ней); точка подвода — `snapHooks.ports` («подвод питания LED»); провод к ленте: `wire.from/to` = id ленты, конец провода — в точке подвода (хук `XT.ledline.wirePort`, поиск конца — `wirePortAt` в routing, перенос — `relinkWires` и `afterChange` в led-lines), группа щита — `e.group`, нагрузка в группу — хук `XT.<тип>.groupLoad` (`ledGroupW` = Вт/м × длина / `PSU_EFF`; читает `groupStats`), проверка «не подключена» — `ledIssues` (правило led-connected, 75), колонки «Группа», «Подключение» в ведомости. Подпись группы устройства — один описатель `devTagSpec` (view2d/render.js): его рисует `devTag`, его мерит `XT.dev.labelBox`; выноски лент кэшируются (`LC`, ключ — docVer и экран). Тесты 1157–1158, 1171, 1180–1181",
       "tests": [
         "1157-led-symbol",
         "1158-led-symbol-browser",
-        "1171-led-callout-avoid"
+        "1171-led-callout-avoid",
+        "1180-led-wire-element",
+        "1181-dev-label-box"
       ],
       "rules": [],
       "nav": true,
@@ -4301,43 +4303,58 @@
       "title": "Шины N / PE, гребёнка и кросс-модуль щита из моделей",
       "when": "Шины N и PE на DIN-рейке, число винтов, шаг винтов, гребёнка над автоматами, кросс-модуль щита, модель вместо нарисованного в щите",
       "where": "src/blocks/electrical/din-modules.js (`busModels`, `busNeed`, `busPick`, `busModules`, `busScrews`, `busModel3D`, `comb3D`, `modelSpecTail`), panel.js (`modW`), panel-wiring.js (`panelTerms`, `termEnds3D`, `wires3D`), models/src/electrical/din/<id>/model.json",
-      "how": "Модель шины — запись `electrical/din` с `meta.kinds` ['nbus','pebus'] (PEN — только 'pebus') и `meta.bus: {n (винтов), pitch, w, face, bd, bh}`; винты — порты `s: \"screw\"` (`p` — центр винта на грани, на которой лежит кольцо наконечника, `dir` — наружу). Выбор: `busPick(kind, mods)` берёт наименьшую по `meta.bus.n` с числом винтов не меньше `busNeed` (PE: ввод + линии групп; N: N каждого УЗО, при отсутствии — один, + одно-полюсные автоматы групп); при равенстве n — по id; ширина места — `busModules` (ceil((w + 0,2) / 17,5)), модель не растягивается. Терминалы шины в `panelTerms` — порты модели (`fy`, `dx` — грань и шаг до соседнего винта; шаг ШНИ и PEN около 6 мм, TDM 8,6 мм), без модели — прежний шаг BUS_PITCH. Гребёнка (`meta.kinds: ['comb']`, части `head` / `mid` / `tail` / `tooth`, нарезка `band` в `tools/models.js`): голова + (n−2) периодов + хвост, зуб в каждом полюсе (шаг модели 18 мм сжат до 17,5), зубья над окнами `t` автомата ряда (`dinTerminals`). Кросс-модуль — обычная модель `meta.kinds: ['cross']`, `meta.mod` = `MODL.cross.w`. Спецификация: хвост названия `modelSpecTail` (артикул изготовителя, если он известен). DIN-реек моделей нет: рейка рисуется программой (`panel.js`, «DIN-рейки»). Тесты 1161, 1162, 1163",
+      "how": "Модель шины — запись `electrical/din` с `meta.kinds` ['nbus','pebus'] (PEN — только 'pebus') и `meta.bus: {n (винтов), pitch, w, face, bd, bh}`; винты — порты `s: \"screw\"` (`p` — центр винта на грани, на которой лежит кольцо наконечника, `dir` — наружу). Выбор: `busPick(kind, mods)` берёт наименьшую по `meta.bus.n` с числом винтов не меньше `busNeed` (PE: ввод + линии групп; N: N каждого УЗО, при отсутствии — один, + одно-полюсные автоматы групп); при равенстве n — по id; ширина места — `busModules` (ceil((w + 0,2) / 17,5)), модель не растягивается. Терминалы шины в `panelTerms` — порты модели (`fy`, `dx` — грань и шаг до соседнего винта; шаг ШНИ и PEN около 6 мм, TDM 8,6 мм), без модели — прежний шаг BUS_PITCH. Гребёнка (`meta.kinds: ['comb']`, части `head` / `mid` / `tail` / `tooth`, нарезка `band` в `tools/models.js`): голова + (n−2) периодов + хвост, зуб в каждом полюсе (шаг модели 18 мм сжат до 17,5), зубья над окнами `t` автомата ряда (`dinTerminals`). Кросс-модуль — обычная модель `meta.kinds: ['cross']`, `meta.mod` = `MODL.cross.w`. Спецификация: хвост названия `modelSpecTail` (артикул изготовителя, если он известен). DIN-реек моделей нет (в архивах ek3 / el1 / el2 проверены, рейки ни отдельной, ни частью шины нет): рейка рисуется программой (`panel.js`, «DIN-рейки»). Цвет изолятора по роли шины — `BUS_COL` (N синий, PE жёлто-зелёный; часть `ins` модели ШНИ и TDM, у PEN — стойки), металл и винты шины остаются цветом модели. Провода вертикальной шины: чётные винты вверх, нечётные вниз; у конца шины провод уходит в полосу (`BUS_LANES`, 0 / +5 / −5 мм) и на уровень глубины (`vb` у терминала). Тесты 1182, 1183 Тесты 1161, 1162, 1163",
       "tests": [],
       "rules": [],
       "nav": true,
       "from": "docs/MODELS.md, пачка ek3"
     },
     {
-        "id": "nav-electrical-dr1",
-        "target": {
-            "kind": "block",
-            "name": "electrical"
-        },
-        "title": "DIN-рейка щита и посадка аппаратов на неё (`meta.rail`)",
-        "when": "Положение DIN-рейки в 3D щита, зазор рейки и монтажной панели, длина рейки, ось рейки и опорная плоскость аппарата или шины, модель аппарата выше / ниже рейки, глубина модулей",
-        "where": "src/blocks/electrical/panel.js (`panelMeshes`: `yp` — лицо монтажной панели, `yFl` — лицо полок, `yM`; `railLength`), din-modules.js (`railSeat`, `modelModule3D`, `dinTerminals`, `busScrews`, `busModel3D`), tools/din-rail.js, models/src/electrical/din/<id>/model.json (`meta.rail`)",
-        "how": "Рейка TS35×7,5: спинка на лице монтажной панели (`yB − t − 2`), полки к аппаратам (`yFl = yp − 7,5`), плоскость лица модулей `yM = yFl − 70`; длина `railLength(W)` = W − 20 (3D и ведомость). Модель аппарата ставится по `meta.rail = { z, y }` (ось рейки и дно паза в кадре модели, `tools/din-rail.js --write` — измеряет по геометрии): `y_мир = yM + 70 + y − rail.y`, `z_мир = zr + z − rail.z` (`railSeat(rec)`); клеммы и винты шин используют ту же посадку. У шин ШНИ и TDM паз поперёк шины (`axis: 'z'`): шина лежит вдоль ряда, по `rail.y` садится на полки, по z — серединой на ось. Без `meta.rail` — z = 0, y = 0 (PEN, Wi-Fi-контроллер). Тесты 1169, 1170; панель для тестов отдаёт сетки через `panelMeshes({ meshes: [] })`",
-        "tests": [],
-        "rules": [],
-        "nav": true,
-        "from": "dr1, 2026-12-08"
+      "id": "nav-electrical-dr1",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "DIN-рейка щита и посадка аппаратов на неё (`meta.rail`)",
+      "when": "Положение DIN-рейки в 3D щита, зазор рейки и монтажной панели, длина рейки, ось рейки и опорная плоскость аппарата или шины, модель аппарата выше / ниже рейки, глубина модулей",
+      "where": "src/blocks/electrical/panel.js (`panelMeshes`: `yp` — лицо монтажной панели, `yFl` — лицо полок, `yM`; `railLength`), din-modules.js (`railSeat`, `modelModule3D`, `dinTerminals`, `busScrews`, `busModel3D`), tools/din-rail.js, models/src/electrical/din/<id>/model.json (`meta.rail`)",
+      "how": "Рейка TS35×7,5: спинка на лице монтажной панели (`yB − t − 2`), полки к аппаратам (`yFl = yp − 7,5`), плоскость лица модулей `yM = yFl − 70`; длина `railLength(W)` = W − 20 (3D и ведомость). Модель аппарата ставится по `meta.rail = { z, y }` (ось рейки и дно паза в кадре модели, `tools/din-rail.js --write` — измеряет по геометрии): `y_мир = yM + 70 + y − rail.y`, `z_мир = zr + z − rail.z` (`railSeat(rec)`); клеммы и винты шин используют ту же посадку. У шин ШНИ и TDM паз поперёк шины (`axis: 'z'`): шина стоит **вертикально** поперёк горизонтальной рейки (`busVertical`): паз изолятора (`meta.rail.x`) на оси рейки, по `rail.y` садится на полки, изолятор по x посередине своего места (одно место 17,5 мм: ширина места — `meta.bh`), винты друг над другом сверху вниз (`busScrews`: x = середина места + z порта, z = ось + rail.x − x порта), вверх от оси `busReach().up`, вниз `.down`; в `panelChecks` предупреждение, если шина выходит за кабель-канал (48 мм от оси рейки) — взять шину короче. PEN (без `meta.rail`) лежит вдоль ряда Без `meta.rail` — z = 0, y = 0 (PEN, Wi-Fi-контроллер). Тесты 1169, 1170; панель для тестов отдаёт сетки через `panelMeshes({ meshes: [] })`",
+      "tests": [],
+      "rules": [],
+      "nav": true,
+      "from": "dr1, 2026-12-08"
     },
     {
-        "id": "xt-contract-1",
-        "target": {
-            "kind": "core",
-            "name": "xt"
-        },
-        "title": "Новый ключ в записи XT.<тип> — описать в контракте",
-        "when": "тип получает новый хук (ключ записи XT.<тип>)",
-        "where": "src/core/xt.js: @typedef ElementType",
-        "how": "добавить `@property {тип} имя` — назначение, кто вызывает, какие типы реализуют; `npm run docs:index` (в docs/index/hooks.md «Контракт: да»)",
-        "tests": [
-            "1184-xt-contract-complete"
-        ],
-        "rules": [
-            "тест 1184 падает на любом неописанном ключе записи XT"
-        ]
+      "id": "xt-contract-1",
+      "target": {
+        "kind": "core",
+        "name": "xt"
+      },
+      "title": "Новый ключ в записи XT.<тип> — описать в контракте",
+      "when": "тип получает новый хук (ключ записи XT.<тип>)",
+      "where": "src/core/xt.js: @typedef ElementType",
+      "how": "добавить `@property {тип} имя` — назначение, кто вызывает, какие типы реализуют; `npm run docs:index` (в docs/index/hooks.md «Контракт: да»)",
+      "tests": [
+        "1184-xt-contract-complete"
+      ],
+      "rules": [
+        "тест 1184 падает на любом неописанном ключе записи XT"
+      ]
+    },
+    {
+      "id": "nav-furniture-captions-checks",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "Подписи мебели на плане (labelBox) и проверка фасада ящика под TANDEMBOX",
+      "when": "Подпись модуля на плане, обход подписей лентой LED; минимальная высота фасада ящика",
+      "where": "furniture: `cwCaptions` / `cabCaption` / `islandCaption` / `kitCaptions` (kitchen.js) — описатель подписей, по нему рисует draw и считает `XT.<тип>.labelBox` (`captionBox`); `hwBoxMinFront` / `hwBoxFrontNote` (hw-models.js) — порог фасада TANDEMBOX; проверки: `cwChecks`, `kitChecks`, `cabChecks` (панель шкафа-модуля)",
+      "how": "подпись менять только в описателе (draw и labelBox видят её сразу); порог TANDEMBOX = HW_BOX_UP + meta.height модели + HW_BOX_GAP (127,2), не отдельным числом; для других систем остаётся прежний минимум 120. Тесты 1178, 1179",
+      "tests": [],
+      "rules": [],
+      "nav": true,
+      "from": "fk5, 2026-12-09"
     }
   ]
 }

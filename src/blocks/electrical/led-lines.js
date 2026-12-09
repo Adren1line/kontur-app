@@ -11,21 +11,21 @@
  * strip, the cable by voltage drop. Specification: strip (reels of 5 m), profiles of 2 m, diffuser, end caps,
  * connectors, switch / sensor.
  */
-import { S, ovDraw, overlayVis, view } from '../../core/document.js';
+import { S, documentState, ovDraw, overlayVis, view, visible } from '../../core/document.js';
 import { ctx } from '../../core/env.js';
 import { P, dist, fmt, segPt } from '../../core/geom.js';
-import { changed, pushUndo } from '../../core/history.js';
+import { afterChange, changed, pushUndo } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { entsPush, newId } from '../../core/model-api.js';
 import { query } from '../../core/query.js';
 import { TN, XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
 import { defineTools } from '../commands/index.js';
-import { cR, log, xGroups } from '../uikit/index.js';
+import { cR, grpOpts, log, xGroups } from '../uikit/index.js';
 import { cadKeep, hexA, snapHooks, w2s } from '../view2d/index.js';
 import { W3, meshGroup } from '../view3d/index.js';
 import { segKeys } from './light-snap.js';
-import { targetOptions } from './power-supplies.js';
+import { PSU_EFF, targetOptions } from './power-supplies.js';
 
 const LED_W = [4.8, 9.6, 14.4, 19.2];
 const LED_PROF = { surf: 'накладной', rec: 'врезной (в паз)', corner: 'угловой 45°', none: 'без профиля' };
@@ -107,6 +107,8 @@ function ledFeedText(e) {
 /** Fonts of the callout: upright bold; on a sheet 4 px = 1 mm, so 15 px = 3.75 mm (cap height 2.6 mm), 11 px = 2.75 mm (1.9 mm). */
 const LED_F1 = 'bold 15px "IBM Plex Sans", Arial, sans-serif';
 const LED_F2 = 'bold 11px "IBM Plex Sans", Arial, sans-serif';
+/** Cache of the callouts of all strips: the key (version, screen), the map, the number of calculations. */
+const LC = { key: '', map: null, calc: 0 };
 /** How far (px) from the strip a caption still counts as a neighbour of its callout. */
 const LED_NEAR = 320;
 /** Types whose captions the callouts keep off: every type with the hook labelBox, except the strips themselves (see ledCalloutAll). */
@@ -184,10 +186,18 @@ function ledPlace(e, avoid) {
 /**
  * The callouts of all strips of the plan, placed one after another in the order of the model: each strip keeps off the captions
  * of the other types (captionBoxes, near it) and the callouts of the strips placed before it. Returns Map id → callout.
- * The strips do not read each other's labelBox, so there is no recursion.
+ * The strips do not read each other's labelBox, so there is no recursion. The result is kept for the version of the document and
+ * the screen of the plan (LC.calc counts the calculations — the test of «one per frame»).
  * @returns {Map<number, object>}
  */
 function ledCalloutAll() {
+  // one calculation per frame: the key is the version of the document and the screen of the plan (the scale, the shift, the turn
+  // — all in the screen point of two world points); the other things the callouts depend on change the document (changed()).
+  const o = w2s(P(0, 0)),
+    u = w2s(P(1000, 0));
+  const key = [documentState.docVer, view.k, o.x, o.y, u.x, u.y, overlayVis('len'), overlayVis('cable')].join('|');
+  if (LC.key === key && LC.map) return LC.map;
+  LC.calc++;
   const caps = captionBoxes();
   const placed = [];
   const out = new Map();
@@ -204,6 +214,8 @@ function ledCalloutAll() {
     out.set(e.id, r);
     placed.push(r.box);
   }
+  LC.key = key;
+  LC.map = out;
   return out;
 }
 /**
@@ -257,6 +269,8 @@ export function ledInfo(e) {
     profName: LED_PROF[C.prof],
     n: sg.length,
     feed: ledFeedText(e),
+    group: e.group != null ? e.group : null,
+    wires: ledWires(e).length,
     p: sg.length ? P(sg[0][0][0], sg[0][0][1]) : null
   };
 }
@@ -294,6 +308,78 @@ function feedFields(e) {
     ['Подвод Y, мм', 'feedPt.y', 'n', 1]
   ];
 }
+/**
+ * The wires of the electrics that are joined to a strip (`from` / `to` = its id): they end at its feed point.
+ * @param {object} e ledline
+ * @returns {object[]}
+ */
+function ledWires(e) {
+  return query('wire', w => w.from === e.id || w.to === e.id);
+}
+/**
+ * The input power of a strip from the group of the panel, W at 230 V: the power of the strip (W/m × length) over the efficiency of the
+ * power supply (PSU_EFF — the same number as the plan of power supplies, power-supplies.js). 0 — the strip is not in a group.
+ * @param {object} e ledline
+ * @returns {number}
+ */
+function ledGroupW(e) {
+  if (e.group == null) return 0;
+  const P_ = (ledLen(e) / 1000) * ledCfg(e).W;
+  return Math.round((P_ / PSU_EFF) * 10) / 10;
+}
+/**
+ * The state of the connection of a strip: the number of the wires that end at its feed point, and the group it is in.
+ * @param {object} e ledline
+ * @returns {{wires:number, group:(number|null), connected:boolean}}
+ */
+function ledConn(e) {
+  const n = ledWires(e).length;
+  return { wires: n, group: e.group != null ? e.group : null, connected: n > 0 };
+}
+/**
+ * The check «the strip is not connected»: a strip that has no wire at its feed point and no group of the panel (the load of the strip is
+ * not in any group). Only strips with a length; `add_` — the function of the checks (element, level, text, point).
+ * @param {(e:object,lvl:string,msg:string,p:object)=>void} add_
+ */
+export function ledIssues(add_) {
+  for (const e of query('ledline')) {
+    if (!visible(e) || ledLen(e) < 1) continue;
+    const C = ledConn(e);
+    const F = ledFeed(e);
+    if (!F) continue;
+    if (!C.connected)
+      add_(
+        e,
+        'info',
+        'Подсветка не подключена: нет провода к точке подвода питания' +
+          (C.group == null ? ' и группы щита — нагрузка ленты не учтена в щите.' : '.'),
+        F.p
+      );
+    else if (C.group == null)
+      add_(e, 'warn', 'Подсветка подключена проводом, но не входит в группу щита — нагрузка ленты не учтена.', F.p);
+  }
+}
+/** The wire ends follow the feed points of the strips after every change (the strip follows its niche, the feed is changed in the properties). */
+function followLedWires() {
+  let moved = false;
+  for (const w of query('wire')) {
+    if (!w.pts || w.pts.length < 2) continue;
+    for (const [id, i] of [
+      [w.from, 0],
+      [w.to, w.pts.length - 1]
+    ]) {
+      const o = id != null ? byId(id) : null;
+      if (!o || o.type !== 'ledline') continue;
+      const F = ledFeed(o);
+      if (F && dist(F.p, w.pts[i]) > 0.5) {
+        w.pts[i] = P(F.p.x, F.p.y);
+        moved = true;
+      }
+    }
+  }
+  if (moved) documentState.docVer++;
+}
+afterChange(followLedWires, 5);
 /** Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to. Called once by app/boot.js. */
 export function initLedPorts() {
   const prev = snapHooks.ports;
@@ -321,6 +407,13 @@ XT.ledline = {
   /** Ends and middles of the segments of the strip. */
   keys: e => segKeys(ledSegs(e).map(([a, b]) => [P(a[0], a[1]), P(b[0], b[1])])),
   snapOnly: () => true,
+  /** the wire to the strip ends at its feed point (relinkWires moves it after the point moves) */
+  wirePort(e) {
+    const F = ledFeed(e);
+    return F ? { p: F.p, z: F.z } : null;
+  },
+  /** the strip takes its power from its group of the panel: the load over the efficiency of the power supply */
+  groupLoad: e => ledGroupW(e),
   sample: e => ledSegs(e).flatMap(([a, b]) => [P(a[0], a[1]), P(b[0], b[1])]),
   map(n, e, f) {
     if (e.src != null || !e.segs) return;
@@ -477,6 +570,7 @@ XT.ledline = {
             ['Профиль', 'prof', 's', Object.entries(LED_PROF)],
             ['Подвод питания', 'feed', 's', Object.entries(LED_FEED)],
             ...(e.feed === 'pt' ? feedFields(e) : []),
+            ['Группа щита', 'group', 's', [['', 'нет'], ...grpOpts()]],
             ['Блок питания', 'psu', 's', targetOptions(e)],
             [
               'Управление',

@@ -8,6 +8,7 @@ export {
   captionBox,
   cur,
   devTag,
+  devTagSpec,
   dirty,
   drawDev,
   drawDuct,

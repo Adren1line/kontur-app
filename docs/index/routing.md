@@ -13,60 +13,61 @@ Connection anchors of catalogue elements made in the converter (modelling: water
 | `allInstPorts` | 49 | э | Ports of all visible instances (for the pipe snapping), then those the blocks bring through `portHooks.ext` (plumbing 1) |
 | `drawInstPorts` | 60 | э | (view2d 1) |
 
-### src/blocks/routing/engineering-data.js (306 строк)
+### src/blocks/routing/engineering-data.js (316 строк)
 
 Engineering reference data: cables, breakers, laying methods, device kinds, groups, ventilation systems and ducts
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CABLES` | 16 | э | engineering: electrics & ventilation (electrical 2, commands 1, shell 1) |
-| `cableMm` | 25 | э | (electrical 5, shell 1) |
-| `CABLE_MAXA` | 29 | э | (hvac 1, shell 1) |
-| `BREAKERS` | 30 | э | (shell 1) |
-| `brkA` | 43 | э | (electrical 3, shell 1, views 1) |
-| `METHODS` | 47 | э | (electrical 5, commands 1, shell 1) |
-| `methodZ` | 52 | э | (electrical 3, shell 3, commands 1) |
-| `DEVK` | 53 | э | (electrical 19, hvac 9, samples 3, shell 3, agent 2, furniture 2, network 2, plumbing 2, building 1, commands 1, view2d 1, view3d 1) |
-| `FAMS` | 105 | э | (samples 3, hvac 2, agent 1, commands 1, electrical 1, plumbing 1, shell 1) |
-| `DUCT_MATS` | 112 | э | (hvac 2, agent 1, commands 1) |
-| `DUCT_INS` | 119 | э | (hvac 1) |
-| `VKINDS` | 120 | э | (shell 1) |
-| `VKCOL` | 122 | э | Standard colours of the systems (7.1): supply blue, extract red, AC supply magenta, AC return light blue (hvac 2, shell 1) |
-| `VKCOL_OLD` | 130 | э | Earlier standard colours: systems that still have them follow the standard (hvac 1) |
-| `ACL_STD` | 132 | э | Freon and condensate drain (hvac 1) |
-| `GPAL` | 133 | э | (shell 1) |
-| `defaultElec` | 145 | э | (samples 1) |
-| `defaultVent` | 158 | э | (agent 1, samples 1) |
-| `groupOf` | 171 | э | (electrical 6, commands 1, hvac 1, view2d 1) |
-| `ensureGroup` | 182 | э | (shell 2, commands 1) |
-| `sysOf` | 189 | э | (hvac 8, electrical 2, view2d 1, view3d 1) |
-| `secParse` | 192 | э | (agent 1, commands 1, shell 1) |
-| `secTxt` | 202 | э | (hvac 5, agent 1, commands 1, shell 1, view2d 1) |
-| `ductW` | 203 | э | (hvac 4, view2d 1, view3d 1) |
-| `ductArea` | 204 | э | (hvac 3) |
-| `ductPerim` | 205 | э | (hvac 2) |
-| `flowHooks` | 207 | э | Calculated state of a duct, set by the hvac block (the flow of a duct is never typed): flowHooks.duct(e) → { flow, v, vmax, ratio } \| null (hvac 1) |
-| `climHooks` | 209 | э | Wi-Fi level (dBm, −120 — no signal) at a point, set by the network block: climHooks.wifiAt(x, y, z) → number \| null (null — no radios in th… (hvac 1, network 1) |
-| `ductCalc` | 211 | э | Calculated state of a duct: { flow, v, vmax, ratio } or null outside a network (view2d 1) |
-| `ductFlow` | 213 | — | Calculated flow of a duct, m³/h (0 outside a network) |
-| `ductVel` | 215 | э | Calculated air velocity in a duct, m/s (0 outside a network) (hvac 1, shell 1) |
-| `plen` | 216 | э | (building 2, electrical 2, finishes 2, hvac 2, heating 1, plumbing 1) |
-| `linkLen` | 221 | — |  |
-| `wireLen` | 234 | э | (electrical 4, shell 2, view2d 1) |
-| `ductLen` | 240 | э | (hvac 2, shell 1) |
-| `ductBends` | 244 | э | (hvac 2) |
-| `devAt` | 254 | э | (agent 1, commands 1) |
-| `devF` | 264 | э | (plumbing 6, building 2, furniture 2, hvac 2, electrical 1, shell 1, view2d 1, view3d 1) |
-| `devS` | 265 | э | (plumbing 4, hvac 2, building 1, shell 1, view2d 1) |
-| `devR` | 266 | э | (electrical 1, view2d 1) |
-| `devCenter` | 267 | э | (electrical 1) |
-| `sizeWH` | 272 | э | (hvac 4, electrical 1, view2d 1, view3d 1) |
-| `relinkWires` | 277 | э | (commands 1, drafting 1, shell 1) |
-| `rgbHex` | 285 | э | (view3d 2, finishes 1, geometry 1, plumbing 1) |
-| `LP` | 294 | э | (plumbing 10, hvac 7, building 4, furniture 3, heating 1) |
-| `xfLocal` | 299 | э | (furniture 2, hvac 2, building 1, heating 1, plumbing 1) |
-| `docDefaults.elec` | 305 | — | → defaultElec |
-| `docDefaults.vent` | 306 | — | → defaultVent |
+| `CABLES` | 17 | э | engineering: electrics & ventilation (electrical 2, commands 1, shell 1) |
+| `cableMm` | 26 | э | (electrical 5, shell 1) |
+| `CABLE_MAXA` | 30 | э | (hvac 1, shell 1) |
+| `BREAKERS` | 31 | э | (shell 1) |
+| `brkA` | 44 | э | (electrical 3, shell 1, views 1) |
+| `METHODS` | 48 | э | (electrical 5, commands 1, shell 1) |
+| `methodZ` | 53 | э | (electrical 3, shell 3, commands 1) |
+| `DEVK` | 54 | э | (electrical 19, hvac 9, samples 3, shell 3, agent 2, furniture 2, network 2, plumbing 2, building 1, commands 1, view2d 1, view3d 1) |
+| `FAMS` | 106 | э | (samples 3, hvac 2, agent 1, commands 1, electrical 1, plumbing 1, shell 1) |
+| `DUCT_MATS` | 113 | э | (hvac 2, agent 1, commands 1) |
+| `DUCT_INS` | 120 | э | (hvac 1) |
+| `VKINDS` | 121 | э | (shell 1) |
+| `VKCOL` | 123 | э | Standard colours of the systems (7.1): supply blue, extract red, AC supply magenta, AC return light blue (hvac 2, shell 1) |
+| `VKCOL_OLD` | 131 | э | Earlier standard colours: systems that still have them follow the standard (hvac 1) |
+| `ACL_STD` | 133 | э | Freon and condensate drain (hvac 1) |
+| `GPAL` | 134 | э | (shell 1) |
+| `defaultElec` | 146 | э | (samples 1) |
+| `defaultVent` | 159 | э | (agent 1, samples 1) |
+| `groupOf` | 172 | э | (electrical 6, commands 1, hvac 1, view2d 1) |
+| `ensureGroup` | 183 | э | (shell 2, commands 1) |
+| `sysOf` | 190 | э | (hvac 8, electrical 2, view2d 1, view3d 1) |
+| `secParse` | 193 | э | (agent 1, commands 1, shell 1) |
+| `secTxt` | 203 | э | (hvac 5, agent 1, commands 1, shell 1, view2d 1) |
+| `ductW` | 204 | э | (hvac 4, view2d 1, view3d 1) |
+| `ductArea` | 205 | э | (hvac 3) |
+| `ductPerim` | 206 | э | (hvac 2) |
+| `flowHooks` | 208 | э | Calculated state of a duct, set by the hvac block (the flow of a duct is never typed): flowHooks.duct(e) → { flow, v, vmax, ratio } \| null (hvac 1) |
+| `climHooks` | 210 | э | Wi-Fi level (dBm, −120 — no signal) at a point, set by the network block: climHooks.wifiAt(x, y, z) → number \| null (null — no radios in th… (hvac 1, network 1) |
+| `ductCalc` | 212 | э | Calculated state of a duct: { flow, v, vmax, ratio } or null outside a network (view2d 1) |
+| `ductFlow` | 214 | — | Calculated flow of a duct, m³/h (0 outside a network) |
+| `ductVel` | 216 | э | Calculated air velocity in a duct, m/s (0 outside a network) (hvac 1, shell 1) |
+| `plen` | 217 | э | (building 2, electrical 2, finishes 2, hvac 2, heating 1, plumbing 1) |
+| `linkLen` | 222 | — |  |
+| `wireLen` | 235 | э | (electrical 4, shell 2, view2d 1) |
+| `ductLen` | 241 | э | (hvac 2, shell 1) |
+| `ductBends` | 245 | э | (hvac 2) |
+| `devAt` | 255 | э | (agent 1, commands 1) |
+| `devF` | 265 | э | (plumbing 6, building 2, furniture 2, hvac 2, electrical 1, shell 1, view2d 1, view3d 1) |
+| `devS` | 266 | э | (plumbing 4, hvac 2, building 1, shell 1, view2d 1) |
+| `devR` | 267 | э | (electrical 1, view2d 1) |
+| `devCenter` | 268 | э | (electrical 1) |
+| `sizeWH` | 273 | э | (hvac 4, electrical 1, view2d 1, view3d 1) |
+| `wireEnd` | 279 | — | The plan point where a wire / duct ends at the element `o`: a device — its point; any other element — the point of its hook `XT.<type>.wire… |
+| `relinkWires` | 287 | э | Puts the ends of the wires and ducts back at the elements they are joined to (devices and the elements with the hook `wirePort`) (commands 1, drafting 1, shell 1) |
+| `rgbHex` | 295 | э | (view3d 2, finishes 1, geometry 1, plumbing 1) |
+| `LP` | 304 | э | (plumbing 10, hvac 7, building 4, furniture 3, heating 1) |
+| `xfLocal` | 309 | э | (furniture 2, hvac 2, building 1, heating 1, plumbing 1) |
+| `docDefaults.elec` | 315 | — | → defaultElec |
+| `docDefaults.vent` | 316 | — | → defaultVent |
 
 ### src/blocks/routing/floor-outlets.js (592 строк)
 

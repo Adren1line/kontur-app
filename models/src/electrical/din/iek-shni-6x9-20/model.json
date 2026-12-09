@@ -6,7 +6,7 @@
   "series": "ШНИ-6х9 на DIN-изоляторе",
   "art": "ШНИ-6х9-20-Д-С",
   "name": "IEK, шина N на DIN-изоляторе ШНИ-6х9-20-Д-С (20 отверстий)",
-  "source": "owner OBJ (ImageToStl) of the archive ek3, folder «IEK Шина N на DIN-изоляторе ШНИ-6х9-20-Д-С», mm, Z up (the screws and the front of the bar point to +Z; the foot with the rail hooks at Z = 0; the bar runs along X, 12 mm thick along Y). Item frame: x along the rail (left edge of the insulator = 0), y = 0 the seat on the rail, the front at -y, z = 0 the middle of the bar. The colour is the model's (white).",
+  "source": "owner OBJ (ImageToStl) of the archive ek3, folder «IEK Шина N на DIN-изоляторе ШНИ-6х9-20-Д-С», mm, Z up (the screws and the front of the bar point to +Z; the foot with the rail hooks at Z = 0; the bar runs along X, 12 mm thick along Y). Item frame: x along the rail (left edge of the insulator = 0), y = 0 the seat on the rail, the front at -y, z = 0 the middle of the bar. The file is one white material: the insulator (part ins: the body of the file below Z = 32.25, the foot with the hooks and the walls) is cut from the bar and the screws by a box in the axes of the file and gets its colour by the role of the bar (N blue, PE yellow-green: busModel3D); the bar and the screws keep the colour of the model (white).",
   "units": "mm",
   "axes": [
     "x",
@@ -23,7 +23,25 @@
       "tag": "Шина N: ШНИ-6х9-20-Д-С"
     }
   },
-  "parts": [],
+  "parts": [
+    {
+      "id": "ins",
+      "tag": "Изолятор шины ШНИ-6х9-20-Д-С",
+      "col": "#2f6fd6",
+      "select": {
+        "mat": "mat0",
+        "comp": 0,
+        "box": [
+          -10000,
+          10000,
+          -10000,
+          10000,
+          -1,
+          32.25
+        ]
+      }
+    }
+  ],
   "meta": {
     "kinds": [
       "nbus",

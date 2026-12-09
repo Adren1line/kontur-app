@@ -2216,5 +2216,39 @@
   ],
   "1184-xt-contract-complete.test.js": [
     "model"
+  ],
+  "1180-led-wire-element.test.js": [
+    "electrical",
+    "routing",
+    "commands"
+  ],
+  "1181-dev-label-box.test.js": [
+    "electrical",
+    "view2d"
+  ],
+  "1178-kitchen-label-box.test.js": [
+    "furniture",
+    "electrical"
+  ],
+  "1179-tandembox-front-min.test.js": [
+    "furniture"
+  ],
+  "1182-ew3-bus-upright-colour.test.js": [
+    "electrical",
+    "catalog"
+  ],
+  "1183-ew3-bus-upright-browser.test.js": [
+    "electrical",
+    "catalog",
+    "view3d"
+  ],
+  "1176-bath-overflow-tube.test.js": [
+    "plumbing",
+    "catalog"
+  ],
+  "1177-bath-overflow-tube-browser.test.js": [
+    "plumbing",
+    "catalog",
+    "view3d"
   ]
 }

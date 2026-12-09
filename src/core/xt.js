@@ -73,6 +73,8 @@
  * @property {(e,action,el,button)=>void} action  buttons with data-xa="action" in the panel
  * @property {(e,row,ctx)=>any} specThumb  miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of the library, { sample: {k:'swatch', col, tile} } — a plate of a finish; undefined — the default rules; ctx = { first, primary } (primary: the row is the first row of every element it lists)
  * @property {(e)=>(null|{W:number,V:number,name:string})} elecLoad  a 230 V consumer that the element carries and that needs a socket next to it (furniture with SERVO-DRIVE: the power supply, 72 W); the electrical check «Нет розетки у мебели» reads it, the element is measured by its `dist`
+ * @property {(e)=>(null|{p:{x:number,y:number},z:number})} wirePort  the point where a wire of the electrics joins the element (a LED strip: the feed point): a wire with `from` / `to` = the id of the element ends there, relinkWires moves its end after the point moves
+ * @property {(e)=>number} groupLoad  the power the element takes from its group of the panel (`e.group`), W at 230 V: groupStats adds it to the group like a device (a LED strip: power of the strip over the efficiency of the power supply)
  * @property {(e,put)=>void} spec         specification rows: put(section, key, {name, u}, row => {row.q += …})
  * @property {(e,cat)=>[string,string,string|null]} ifc  IFC export: [class, predefined type, property set]
  * @property {(a,b)=>boolean} like      are two elements of this type «alike» for the tool «Копирование свойств» (default: the same `kind`; dim — always, pipe — the same family of systems)

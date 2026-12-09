@@ -36,7 +36,11 @@
     ok(busKeys(nb.id).length === 8 && busKeys(pb.id).length === 8, 'both bars are TDM of 8 screws: ' + busKeys(nb.id).length + '/' + busKeys(pb.id).length);
     const it = L.rowsL.flatMap(R => R.items).find(i => i.m === nb);
     const X = L.x0 + it.x * 17.5;
-    busKeys(nb.id).forEach((k, i) => near(T.get(k).x, X + 0.1 + tdm.ports[i].p[0], 0.01, 'screw ' + i + ' of the N bar at the port of the model'));
+    busKeys(nb.id).forEach((k, i) => {
+      // TDM stands upright across the rail: the screws one over another in the middle of the place, from the top end down (the port x along the bar → up)
+      near(T.get(k).x, X + 0.1 + (17.5 - 0.2) / 2 + tdm.ports[i].p[2], 0.01, 'screw ' + i + ' of the N bar at the port of the model: across');
+      near(T.get(k).y, L.rowsL.find(R => R.items.includes(it)).y - (tdm.meta.rail.x - tdm.ports[i].p[0]), 0.01, 'screw ' + i + ' of the N bar at the port of the model: along the bar');
+    });
     near(T.get(busKeys(nb.id)[0]).fy, 70 - 34.8 + 8 - tdm.meta.rail.y, 0.2, 'the face of the bar of TDM: 8 mm from its front, 34.8 from the seat → 70 − 26.8 from the front plane');
     // the wires take the screws: N of the RCD-less panel and the lines; PE: the input and the lines
     const W = panelWires(L);

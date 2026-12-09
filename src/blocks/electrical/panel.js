@@ -13,7 +13,17 @@ import { DEVK, brkA, cableMm, groupOf, panelDesignations } from '../routing/inde
 import { esc, escNum } from '../uikit/index.js';
 import { glCreate, meshGroup } from '../view3d/index.js';
 import { elecSchemeSvg } from '../views/index.js';
-import { busModules, busPick, comb3D, dinModelsKey, duct3D, modPoles, module3D, moduleSvg } from './din-modules.js';
+import {
+  busModules,
+  busPick,
+  busReach,
+  comb3D,
+  dinModelsKey,
+  duct3D,
+  modPoles,
+  module3D,
+  moduleSvg
+} from './din-modules.js';
 import { PWNAME, termsSvg, wires3D, wiresSvg } from './panel-wiring.js';
 import { panelPsuModules } from './power-supplies.js';
 
@@ -163,6 +173,8 @@ const PBOX = {
   54: [3, 18, 370, 640],
   72: [4, 18, 370, 800]
 }; // ряды, мод/ряд, Ш, В (ориентир.)
+/** Half of the height of the cable duct between the rows (`duct3D`), mm. */
+const DUCT_HALF = 14.5;
 const RAIL = 125,
   MOD_W = 17.5,
   MOD_H = 90,
@@ -290,7 +302,17 @@ export function panelSvgMM(selId) {
       const grp = m.g && m.g.length ? 'гр. ' + m.g.join(', ') : m.k === 'main2' ? 'ввод' : '';
       s +=
         `<g data-mi="${esc(m.id)}" style="cursor:grab"><title>${esc(((des.get(m.id) || '') + ' ' + ((MODL[m.k] || {}).n || m.k) + ' ' + (m.r || '') + (m.label ? ' — ' + m.label : '')).trim())}</title>` +
-        moduleSvg(m, m.k, X, Y, w, MODCOL(m.k), on, des.get(m.id) || '') +
+        moduleSvg(
+          m,
+          m.k,
+          X,
+          Y,
+          w,
+          MODCOL(m.k),
+          on,
+          des.get(m.id) || '',
+          /bus$/.test(m.k) ? busPick(m.k, S.x.panel.mods) : null
+        ) +
         (grp
           ? `<text x="${X + w / 2}" y="${Y + MOD_H + 9}" font-size="7" fill="#3a4049" text-anchor="middle">${esc(grp)}</text>`
           : '') +
@@ -760,6 +782,24 @@ function panelChecks() {
       );
     else put('ok', 'Шины N и PE есть', `Мест на шине PE: ${Math.floor(cap)}, линий: ${lines}.`);
   }
+  // an upright bar (ШНИ, TDM) stands across the rail: its ends must stay clear of the cable ducts between the rows (and of the walls of the box)
+  L.rowsL.forEach((R, i) => {
+    for (const it of R.items) {
+      const rc = /bus$/.test(it.m.k) ? busReach(busPick(it.m.k, P_.mods)) : null;
+      if (!rc) continue;
+      const room = {
+        up: i > 0 ? RAIL / 2 - DUCT_HALF : R.y - 12,
+        down: i < L.rowsL.length - 1 ? RAIL / 2 - DUCT_HALF : L.H - R.y - 12
+      };
+      const over = Math.max(rc.up - room.up, rc.down - room.down);
+      if (over > 0.5)
+        put(
+          'warn',
+          `Шина ${it.m.k === 'nbus' ? 'N' : 'PE'} (ряд ${i + 1}) стоит вертикально и выходит на ${Math.round(over)} мм за кабель-канал`,
+          `Изолятор шины надет на рейку, сама шина идёт поперёк неё: ${Math.round(rc.up)} мм вверх и ${Math.round(rc.down)} мм вниз от рейки, до кабель-канала ${Math.round(Math.min(room.up, room.down))} мм. Возьмите шину короче (меньше отверстий) или поставьте две.`
+        );
+    }
+  });
   if (!P_.head.surge)
     put(
       'info',

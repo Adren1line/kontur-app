@@ -86,7 +86,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `layerOn` | 357 | э | Switches a layer on (creating it when needed) (electrical 1, hvac 1, network 1) |
 | `wsHide` | 362 | э | (io 1, shell 1) |
 | `ovState` | 371 | э | Overlays (core/overlays.js): vp — the viewport whose own states count (set by applyVpLayers while a viewport is drawn, snapped or entered;… (io 1, view2d 1, views 1) |
-| `overlayVis` | 376 | э | The one helper of overlay visibility: 'on' \| 'dim' \| 'off' of the overlay `id` in the current context — the viewport being drawn (its own s… (building 1, electrical 1, view2d 1) |
+| `overlayVis` | 376 | э | The one helper of overlay visibility: 'on' \| 'dim' \| 'off' of the overlay `id` in the current context — the viewport being drawn (its own s… (electrical 2, building 1, view2d 1) |
 | `ovDraw` | 383 | э | Draws one overlay through fn: 'off' — fn is not called (returns false); 'dim' — the drawing is paler by the one rule OV_DIM (the pen via ov… (building 3, hvac 3, electrical 1, finishes 1, heating 1, plumbing 1, view2d 1, view3d 1) |
 | `lswCtx` | 407 | э | The target of the switcher on a sheet (set by views/sheet-ui.js): while a plan viewport is selected or entered the popup edits ONLY that vi… (shell 1, views 1) |
 | `ovW` | 409 | э | Pen width w, thinner while a dimmed overlay is drawn (electrical 1, network 1) |
@@ -95,13 +95,13 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `ovDimSheet` | 421 | — | True for an element that is a dimmed overlay and is looked at on a sheet: it is not picked there |
 | `in2d` | 426 | э | Drawn / picked / snapped in the current 2D context (in paper space the model is not there) (view2d 2, io 1, shell 1) |
 | `sysOff` | 429 | — | A ventilation system switched off in the list of systems hides its ducts and units |
-| `visible` | 436 | э | (electrical 14, plumbing 14, hvac 7, building 6, views 5, drafting 4, network 4, view3d 4, finishes 3, view2d 3, io 2, routing 2, checks 1, commands 1, furniture 1, heating 1, shell 1, spec 1) |
+| `visible` | 436 | э | (electrical 16, plumbing 14, hvac 7, building 6, views 5, drafting 4, network 4, view3d 4, finishes 3, view2d 3, commands 2, io 2, routing 2, shell 2, checks 1, furniture 1, heating 1, spec 1) |
 | `hasLeader` | 441 | э | A shown leader points at this element: its own caption would only double that text on the drawing (hvac 1, view2d 1) |
 | `pickable` | 442 | э | (shell 4, building 2, commands 2, drafting 1, view2d 1, view3d 1) |
 | `ANN_TYPES` | 447 | э | drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) (drafting 1) |
 | `ensureLayer` | 468 | э | Makes sure the layer n exists and returns its name (building 13, hvac 7, furniture 6, electrical 4, finishes 4, drafting 3, io 3, network 3, samples 3, views 3, commands 2, plumbing 2, agent 1, heating 1, shell 1) |
 | `uid` | 475 | э | (shell 2, electrical 1, io 1) |
-| `documentState` | 477 | э | Mutable state of this module that other modules read or change (plumbing 11, electrical 8, shell 7, building 6, hvac 6, finishes 5, view3d 5, samples 4, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1, spec 1) |
+| `documentState` | 477 | э | Mutable state of this module that other modules read or change (plumbing 11, electrical 9, shell 7, building 6, hvac 6, finishes 5, view3d 5, samples 4, agent 2, io 2, view2d 2, views 2, checks 1, network 1, routing 1, spec 1) |
 
 ### src/core/entity-geometry.js (312 строк)
 
@@ -140,7 +140,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `byOrder` | 18 | — | Extension points of the model |
 | `orderedAdd` | 23 | — |  |
 | `docDefaults` | 28 | э | Defaults of the document parts a loaded project may lack: docDefaults.wtypes / profiles / elec / vent = () => value (building 2, routing 1) |
-| `afterChange` | 30 | э | fn() runs at the end of every changed(), after save(), in the order of `order` (view2d 10, panels 20, checks 30, 3D 40) (shell 2, checks 1, view2d 1, view3d 1) |
+| `afterChange` | 30 | э | fn() runs at the end of every changed(), after save(), in the order of `order` (view2d 10, panels 20, checks 30, 3D 40) (shell 2, checks 1, electrical 1, view2d 1, view3d 1) |
 | `guardChange` | 32 | э | fn(lastUndoStep) -> message\|null: runs first in changed(); a message means the change was rolled back (structGuard) (building 1) |
 | `afterAdd` | 34 | э | fn(e) runs after addEnt() has added e and called changed() (building 1, checks 1, hvac 1) |
 | `afterRestore` | 36 | э | fn() runs at the end of restore(), after the project has been loaded and migrated (building 1, view2d 1, views 1) |
@@ -220,14 +220,14 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (157 строк)
+### src/core/xt.js (159 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 96 | э | (building 20, electrical 11, shell 7, drafting 6, finishes 6, furniture 6, hvac 6, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, spec 1, uikit 1) |
-| `TN` | 98 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 5, network 3, building 2, electrical 1) |
-| `defaultX` | 128 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 144 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
-| `NVN` | 148 | э | (shell 1) |
+| `XT` | 98 | э | (building 20, electrical 11, shell 8, drafting 6, finishes 6, furniture 6, hvac 6, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
+| `TN` | 100 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 5, network 3, building 2, electrical 2) |
+| `defaultX` | 130 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 146 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
+| `NVN` | 150 | э | (shell 1) |

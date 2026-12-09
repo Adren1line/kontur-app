@@ -1129,6 +1129,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 странице, вопрос перед загрузкой LibreDWG, адресат postMessage конвертора, состав файла перед сохранением, распаковка с
 пределом, PBKDF2 600 000 и блокировка. Подробно — разделы 1 и 7, `docs/BUGS.md` (SEC-7…SEC-20).
 
+## v59.194 — провод к LED-ленте, подписи кухни и устройств в обходе LED, порог TANDEMBOX, шины щита вертикально и в цвете, перелив ванны Multiplex
+
+Хуки `wirePort`, `groupLoad` (`core/xt.js`), `followLedWires` (`afterChange`), правило `led-connected`; `devTagSpec` + `XT.dev.labelBox`, кэш `ledCalloutAll`; `kitCaptions` + `XT.kitchen.labelBox`; `hwBoxMinFront` / `hwBoxFrontNote`, одна `cabChecks` (толщина под эксцентрики + порог фасада); шины: часть `ins` и `BUS_COL`, постановка по пазу `meta.rail` вертикально, предупреждение «выходит за кабель-канал»; `bathSiphonPorts` — поворот сифона, муфта по порту, гофра в габарите ванны (`meta.ovf`, `tools/gen-siphons.js`).
+
 ## v59.193 — подписи LED обходят надписи плана, рендер на лист до 300 dpi A3, эксцентриковые полкодержатели в шкафах-модулях, контракт хуков
 
 Хук `labelBox` (`captionBox`, `view2d/render.js`) у `casework`, `cab`, `kisland`, `floorz`, `ledline`; `ledCallout` / `ledCalloutAll` обходят рамки через `query`. Рендер листа плитками (`soft3dPaint` `tile`, предел 5000 px / 18 Мп, телефон 2400 / 4 Мп), `picZoomAt` — колесо по кадру. `cabChecks` + `sfThickNote` в шкафе-модуле. Все ключи `XT` описаны в `@typedef ElementType` (тест 1184 падает на неописанном хуке). Служебное: `tools/accept-branch.sh`, `tools/hooks-union.py`, `tools/artifact-packs.py`, `release.sh` перегенерирует паспорта до коммита.

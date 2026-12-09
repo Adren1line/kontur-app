@@ -9,6 +9,7 @@ import { D2R } from '../../core/env.js';
 import { P, add, clamp, dist, dot, fmt, mul, nrm, sub } from '../../core/geom.js';
 import { docDefaults } from '../../core/history.js';
 import { query } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
 import { wireExtra } from '../electrical/index.js';
 
@@ -274,12 +275,21 @@ export function sizeWH(s) {
   if (!p) return { w: 200, h: 200, round: true, d: 200 };
   return p.shape === 'round' ? { w: p.d, h: p.d, round: true, d: p.d } : { w: p.w, h: p.hh, round: false };
 }
+/** The plan point where a wire / duct ends at the element `o`: a device — its point; any other element — the point of its hook `XT.<type>.wirePort` (a LED strip: the feed point); else null. */
+function wireEnd(o) {
+  if (!o) return null;
+  if (o.type === 'dev') return o.p;
+  const X = XT[o.type];
+  const q = X && X.wirePort ? X.wirePort(o) : null;
+  return q ? P(q.p.x, q.p.y) : null;
+}
+/** Puts the ends of the wires and ducts back at the elements they are joined to (devices and the elements with the hook `wirePort`). */
 export function relinkWires() {
   for (const e of query(['wire', 'duct'])) {
-    const a = e.from != null ? byId(e.from) : null,
-      b = e.to != null ? byId(e.to) : null;
-    if (a && a.type === 'dev') e.pts[0] = a.p;
-    if (b && b.type === 'dev') e.pts[e.pts.length - 1] = b.p;
+    const a = wireEnd(e.from != null ? byId(e.from) : null),
+      b = wireEnd(e.to != null ? byId(e.to) : null);
+    if (a) e.pts[0] = a;
+    if (b) e.pts[e.pts.length - 1] = b;
   }
 }
 export const rgbHex = c =>

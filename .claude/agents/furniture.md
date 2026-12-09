@@ -21,3 +21,5 @@ model: sonnet
 - Одна функция для `casework`, `cab` и кухни (R13) — не копировать код между ними.
 - Мок THREE в Node-тестах без `traverse` / `matrix` — защищай обращения (`oa3Attach`, `pose`).
 - Высоты систем ящиков TANDEMBOX / LEGRABOX пока не из каталога (`MISSING-fr1.md`) — не выдумывать.
+- Подпись на плане — только через описатель (`kitCaptions`, `cwCaptions`…): draw и `labelBox` берут его же; подпись внутри цикла draw с локальной геометрией ломает обход лентой LED.
+- Порог фасада ящика TANDEMBOX — `hwBoxMinFront` (из констант и `meta.height`), не число 127 в проверке.

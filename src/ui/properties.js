@@ -671,6 +671,8 @@ export function updateProps() {
         pushUndo();
         const was = documentState.undoS[documentState.undoS.length - 1];
         for (const x of targets) fieldSet(x, k, inp.type === 'checkbox' ? inp.checked : inp.value);
+        // the wires of a strip follow its feed point (feed, feedPt)
+        if (targets.some(x => XT[x.type] && XT[x.type].wirePort)) relinkWires();
         // a refused change leaves no empty undo step
         if (undoSame(was)) documentState.undoS.pop();
         syncWalls();

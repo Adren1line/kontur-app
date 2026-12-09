@@ -5,7 +5,7 @@
  * щитовое оборудование и коробки (registry blocks/spec/ved-model). Lengths are those of the specification (`wireLen`: plan + drops + reserve).
  */
 import { S } from '../../core/document.js';
-import { XT } from '../../core/xt.js';
+import { TN, XT } from '../../core/xt.js';
 import { DEVK, METHODS, wireLen } from '../routing/index.js';
 import { vedLegend, vedSource, vedSymEnt, vedSymLine } from '../spec/index.js';
 import { wireColor } from './cables.js';
@@ -18,7 +18,7 @@ const grpName = n => {
   return g ? `${n}. ${g.name}` : n == null ? '' : String(n);
 };
 /** Name of a device kind of an element. */
-const devName = e => (e && DEVK[e.kind] ? DEVK[e.kind].n : '');
+const devName = e => (e && DEVK[e.kind] ? DEVK[e.kind].n : e && e.type === 'ledline' ? TN.ledline : '');
 
 vedSource('el-groups', {
   cat: 'el',
@@ -247,7 +247,8 @@ function ledRows(ctx) {
       name: r.name,
       unit: r.u,
       q: r.q,
-      grp: '',
+      grp: r.e.type === 'ledline' && r.e.group != null ? grpName(r.e.group) : '',
+      wire: L ? (L.wires ? `провод: ${L.wires} шт.` : 'не подключена') : '',
       lv: ctx.lvOf(r.e),
       ids: [r.e.id],
       sym: null
@@ -344,6 +345,7 @@ vedSource('el-led', {
     { key: 'feed', title: 'Подвод питания', kind: 't', w: 36 },
     { key: 'kind', title: 'Вид', kind: 't', w: 24, def: false },
     { key: 'grp', title: 'Группа', kind: 't', w: 20, def: false },
+    { key: 'wire', title: 'Подключение', kind: 't', w: 20, def: false },
     { key: 'lv', title: 'Этаж', kind: 't', w: 12, def: false }
   ],
   defaults: { group: { by: 'room', sub: true } },

@@ -60,26 +60,27 @@ Lights in ceilings: cut-outs, profile collisions, stretch-ceiling platforms and 
 | `drawCeilLightsOverlay` | 206 | э | Plan overlay: GKL profile layout, spot collisions with profiles, stretch-ceiling platforms (called from XT.ceil.draw) (building 1) |
 | `lightCeilIssues` | 262 | в |  |
 
-### src/blocks/electrical/checks-electrical.js (180 строк)
+### src/blocks/electrical/checks-electrical.js (182 строк)
 
 Checks of the electrical block (docs/validation.js runs them): flush boxes in columns and load-bearing / RC / plasterboard walls, devices under a beam, wall ch…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `checkRule('dev-box')` | 36 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
-| `checkRule('dev-beam')` | 73 | — | порядок 34 |
-| `checkRule('wire-bearing-wall')` | 86 | — | порядок 36 |
-| `checkRule('fix-socket')` | 113 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
-| `checkRule('furn-socket')` | 128 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
-| `checkRule('wire-branch')` | 152 | — | порядок 60 |
-| `checkRule('switches')` | 166 | — | порядок 62 |
-| `checkRule('dev-host')` | 167 | — | порядок 64 |
-| `checkRule('wire-routes')` | 168 | — | порядок 66, есть stage |
-| `checkRule('level-risers')` | 169 | — | порядок 68 |
-| `checkRule('power-supplies')` | 170 | — | порядок 74 |
-| `checkRule('pendant-height')` | 171 | — | порядок 85 |
-| `checkRule('ceiling-lights')` | 172 | — | порядок 84 |
-| `checkRule('lcalc')` | 173 | — | порядок 92 |
+| `checkRule('dev-box')` | 37 | — | the walk over the visible elements (sweep 'ents', see blocks/building/checks-building.js) |
+| `checkRule('dev-beam')` | 74 | — | порядок 34 |
+| `checkRule('wire-bearing-wall')` | 87 | — | порядок 36 |
+| `checkRule('fix-socket')` | 114 | — | the fixture is plumbing, the data scanned is the sockets: see the header |
+| `checkRule('furn-socket')` | 129 | — | furniture with a 230 V consumer (SERVO-DRIVE power supply): the socket next to it and its group (furn-load.js) |
+| `checkRule('wire-branch')` | 153 | — | порядок 60 |
+| `checkRule('switches')` | 167 | — | порядок 62 |
+| `checkRule('dev-host')` | 168 | — | порядок 64 |
+| `checkRule('wire-routes')` | 169 | — | порядок 66, есть stage |
+| `checkRule('level-risers')` | 170 | — | порядок 68 |
+| `checkRule('power-supplies')` | 171 | — | порядок 74 |
+| `checkRule('led-connected')` | 172 | — | порядок 75 |
+| `checkRule('pendant-height')` | 173 | — | порядок 85 |
+| `checkRule('ceiling-lights')` | 174 | — | порядок 84 |
+| `checkRule('lcalc')` | 175 | — | порядок 92 |
 
 ### src/blocks/electrical/dev-host.js (140 строк)
 
@@ -95,16 +96,16 @@ Wall-mounted devices (sockets, switches, panels, data outlets…) stay on the fa
 | `wallGap` | 119 | — | The gap, mm, between a point and the surface of the nearest straight wall (Infinity when there is none) |
 | `devHostIssues` | 124 | в | Issues: wall devices that are not on a wall: no wall at their place (the gap to the surface is told) |
 
-### src/blocks/electrical/dev-xt.js (217 строк)
+### src/blocks/electrical/dev-xt.js (223 строк)
 
 XT.dev — the element type «dev» (a device: socket, switch, light, panel, junction box, … and the ventilation terminals and units of kind vterm) in the registry…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.dev` | 34 | — |  |
-| `devFields` | 144 | — | Simple fields of a device for the properties table (XT.dev.fields) |
-| `devPanel` | 196 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
-| `devPanelAfter` | 214 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
+| `devFields` | 150 | — | Simple fields of a device for the properties table (XT.dev.fields) |
+| `devPanel` | 202 | — | Properties panel of a device (XT.dev.panel): the system or the group data, the light options (devCfgPanel), the panel of its kind (DEVK[kin… |
+| `devPanelAfter` | 220 | — | Button row of a device under the properties table (XT.dev.panelAfter) |
 
 ### src/blocks/electrical/device-series.js (141 строк)
 
@@ -167,7 +168,7 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `drawBlkPosts` | 182 | э | (view2d 1) |
 | `migrate.step(order 62)` | 293 | — |  |
 
-### src/blocks/electrical/din-modules.js (587 строк)
+### src/blocks/electrical/din-modules.js (662 строк)
 
 Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh…
 
@@ -183,16 +184,18 @@ Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of rea
 | `busModels` | 130 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
 | `busNeed` | 140 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
 | `busPick` | 147 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
-| `busModules` | 155 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
-| `busScrews` | 162 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
-| `busModel3D` | 177 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size, the left edge of the insulator at the left of the place… |
-| `modelSpecTail` | 199 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
-| `module3D` | 206 | в | A module in 3D: the body, the screws, the front by kind |
-| `combModelOf` | 470 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
-| `comb3D` | 481 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model (a comb… |
-| `duct3D` | 502 | в | The cable duct between rows: the channel with fingers (on the back plate) |
-| `esc_` | 515 | — |  |
-| `moduleSvg` | 517 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
+| `busVertical` | 163 | — | True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ, TDM… |
+| `busModules` | 171 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
+| `busReach` | 180 | в | How far an upright bar reaches above and below the axis of the rail, mm: the groove of the insulator is on the axis, the screws run from th… |
+| `busScrews` | 188 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
+| `busModel3D` | 208 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove acr… |
+| `modelSpecTail` | 239 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
+| `module3D` | 246 | в | A module in 3D: the body, the screws, the front by kind |
+| `combModelOf` | 510 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
+| `comb3D` | 521 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model (a comb… |
+| `duct3D` | 542 | в | The cable duct between rows: the channel with fingers (on the back plate) |
+| `esc_` | 555 | — |  |
+| `moduleSvg` | 560 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
 
 ### src/blocks/electrical/elec-api.js (73 строк)
 
@@ -257,7 +260,7 @@ Junction boxes of the wiring: the size from the number of cables coming in, what
 | `jbWireKey` | 624 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
 | `initJunctionBoxes` | 638 | э | The box devices get the model with their contents and the connection table (shell 1) |
 
-### src/blocks/electrical/led-lines.js (674 строк)
+### src/blocks/electrical/led-lines.js (768 строк)
 
 Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —…
 
@@ -266,22 +269,28 @@ Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — 
 | `TN.ledline` | 48 | — | Подсветка (LED-лента) |
 | `ledFeed` | 55 | э | The point where the power comes to a strip: by the property `feed` (start / end / middle of the length / a point of the strip nearest to `f… (shell 1) |
 | `ledFeedText` | 101 | — | The feed point in words for the ведомость and the callout: «начало · X 1200, Y 340, Z 2200 мм» |
-| `captionTypes` | 113 | — | Types whose captions the callouts keep off: every type with the hook labelBox, except the strips themselves (see ledCalloutAll) |
-| `captionBoxes` | 121 | — | Screen boxes of the captions on the plan that are read through the hook labelBox of their types (query by type, R5) |
-| `ledOverlap` | 133 | — | Area of the overlap of the box r with the box q grown by 4 px (0 — no overlap) |
-| `ledPlace` | 145 | — | The callout of one strip: the first of the places (the middle of the longest segment, the side, the distance) where its box does not cover… |
-| `ledCalloutAll` | 190 | — | The callouts of all strips of the plan, placed one after another in the order of the model: each strip keeps off the captions of the other… |
-| `ledCallout` | 215 | э | The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first of the fre… (shell 1) |
-| `ledGlyph` | 224 | — | The drawing of a strip in plan units (mm) for the scale k (px per mm): pen, dash, colour, the ticks across both ends of every segment and t… |
-| `ledInfo` | 248 | в | The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point |
-| `ledSegs` | 264 | — | Segments of a line: from its object (src) by the mode, or its own points |
-| `ledLen` | 279 | — |  |
-| `ledCfg` | 280 | — |  |
-| `feedFields` | 287 | — | Fields of the manual feed point (the point is made from the start of the strip when it is not set yet) |
-| `initLedPorts` | 298 | э | Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to (shell 1) |
-| `XT.ledline` | 311 | — |  |
-| `mkLedLine` | 554 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
-| `defineTools: ledline` | 667 | — | Подсветка полок и ниш (LED-лента в профиле) |
+| `captionTypes` | 115 | — | Types whose captions the callouts keep off: every type with the hook labelBox, except the strips themselves (see ledCalloutAll) |
+| `captionBoxes` | 123 | — | Screen boxes of the captions on the plan that are read through the hook labelBox of their types (query by type, R5) |
+| `ledOverlap` | 135 | — | Area of the overlap of the box r with the box q grown by 4 px (0 — no overlap) |
+| `ledPlace` | 147 | — | The callout of one strip: the first of the places (the middle of the longest segment, the side, the distance) where its box does not cover… |
+| `ledCalloutAll` | 193 | — | The callouts of all strips of the plan, placed one after another in the order of the model: each strip keeps off the captions of the other… |
+| `ledCallout` | 227 | э | The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first of the fre… (shell 1) |
+| `ledGlyph` | 236 | — | The drawing of a strip in plan units (mm) for the scale k (px per mm): pen, dash, colour, the ticks across both ends of every segment and t… |
+| `ledInfo` | 260 | в | The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point |
+| `ledSegs` | 278 | — | Segments of a line: from its object (src) by the mode, or its own points |
+| `ledLen` | 293 | — |  |
+| `ledCfg` | 294 | — |  |
+| `feedFields` | 301 | — | Fields of the manual feed point (the point is made from the start of the strip when it is not set yet) |
+| `ledWires` | 316 | — | The wires of the electrics that are joined to a strip (`from` / `to` = its id): they end at its feed point |
+| `ledGroupW` | 325 | — | The input power of a strip from the group of the panel, W at 230 V: the power of the strip (W/m × length) over the efficiency of the power… |
+| `ledConn` | 335 | — | The state of the connection of a strip: the number of the wires that end at its feed point, and the group it is in |
+| `ledIssues` | 344 | в | The check «the strip is not connected»: a strip that has no wire at its feed point and no group of the panel (the load of the strip is not… |
+| `followLedWires` | 363 | — | The wire ends follow the feed points of the strips after every change (the strip follows its niche, the feed is changed in the properties) |
+| `afterChange(order 5)` | 382 | — | → followLedWires |
+| `initLedPorts` | 384 | э | Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to (shell 1) |
+| `XT.ledline` | 397 | — |  |
+| `mkLedLine` | 648 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
+| `defineTools: ledline` | 761 | — | Подсветка полок и ниш (LED-лента в профиле) |
 
 ### src/blocks/electrical/lights.js (959 строк)
 
@@ -300,53 +309,54 @@ Light fittings: kinds, parameters, 3D models, light settings panel
 | `lightMesh` | 126 | э | (view3d 1) |
 | `devCfgPanel` | 767 | э | light options panel (shell 1) |
 
-### src/blocks/electrical/panel-wiring.js (401 строк)
+### src/blocks/electrical/panel-wiring.js (426 строк)
 
 Wires inside the panel, in the assembly drawing (2D, mm of the panel front) and in 3D: - terminals: the clamps of every pole of a module, top and bottom (the h…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `PWNAME` | 24 | в |  |
-| `panelTerms` | 35 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
-| `autoWires` | 81 | — | Automatic wiring: [{a, b, c}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
-| `panelWires` | 160 | — | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
-| `gutters` | 166 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
-| `wireRoute2D` | 174 | — | The route of a wire in 2D: [[x, y], …] (first and last — at the terminals / outside the box) |
-| `wiresSvg` | 202 | в | The wires in the assembly drawing (SVG fragment) |
-| `termsSvg` | 216 | в | Hit circles over the terminals for drawing wires by hand |
-| `modSection` | 231 | — | Section of the wire at a module, mm²: the cable of its groups, else by the rating (PW_IDOP); 0 — unknown (a bus bar, a terminal block) |
-| `wireSection` | 239 | — | Section of a wire, mm²: the larger of the two ends; 2.5 (assumption) when neither end tells |
-| `termEnds3D` | 250 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
-| `busLugPlan` | 275 | — | The screw lugs of the bus bars: key of the screw → { kind: 'ring'\|'fork', k (the number of the screw along the bar), row } |
-| `panelLugs` | 299 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw |
-| `wires3D` | 315 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
+| `busLevelDepth` | 34 | — | Depth of the wire of an upright bar in front of the plane of its lug: level 0 on the plane, then 4.2 mm, then 3.8 mm more per level |
+| `panelTerms` | 39 | — | All terminals of the panel: key → {x, y (the hole / the screw), g (gutter side: −1 up, +1 down), row, kind} |
+| `autoWires` | 98 | — | Automatic wiring: [{a, b, c}] — keys of terminals, or {exit\|input: {x}} for the outgoing lines and the input |
+| `panelWires` | 177 | — | All wires: the automatic ones (unless switched off) and the ones drawn by hand |
+| `gutters` | 183 | — | The gutters of the panel: above / between / below the rows (2D y) and the side gutter (2D x) |
+| `wireRoute2D` | 191 | — | The route of a wire in 2D: [[x, y], …] (first and last — at the terminals / outside the box) |
+| `wiresSvg` | 225 | в | The wires in the assembly drawing (SVG fragment) |
+| `termsSvg` | 239 | в | Hit circles over the terminals for drawing wires by hand |
+| `modSection` | 254 | — | Section of the wire at a module, mm²: the cable of its groups, else by the rating (PW_IDOP); 0 — unknown (a bus bar, a terminal block) |
+| `wireSection` | 262 | — | Section of a wire, mm²: the larger of the two ends; 2.5 (assumption) when neither end tells |
+| `termEnds3D` | 273 | — | The ends of the wires at the terminals in 3D (coordinates of panelMeshes less z0 and yM: z from the bottom of the panel, y from the front p… |
+| `busLugPlan` | 298 | — | The screw lugs of the bus bars: key of the screw → { kind: 'ring'\|'fork', k (the number of the screw along the bar), row } |
+| `panelLugs` | 322 | в | Lugs of the wire ends of the panel: [{ kind, mm2, row, key }] — a ferrule on a wire into a clamp, a ring lug on a bus screw |
+| `wires3D` | 338 | в | The wires in 3D (in the coordinates of panelMeshes), with the lugs on their ends |
 
-### src/blocks/electrical/panel.js (1055 строк)
+### src/blocks/electrical/panel.js (1095 строк)
 
 Electrical panel: enclosure, DIN modules layout, drawing and 3D
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `MODL` | 29 | в | Kinds of the modules of the panel: n — the name, w — the width in modules of 17.5 mm by default (the standard one of the kind), wv — the wi… |
-| `modW` | 58 | в | Width of a device of the panel in modules: its own `m.wd` when the kind has that choice (`MODL[k].wv`), else the width of the kind |
-| `buildPanel` | 67 | — |  |
-| `panelSize` | 112 | в |  |
-| `railLength` | 174 | — | Length of the DIN rail of a panel, mm: the width of the box less 2 × 10 mm (the same number in the 3D and in the list of parts) |
-| `panelDims` | 179 | э | (view2d 1) |
-| `panelLayout` | 200 | э | (building 1) |
-| `freezeRows` | 223 | — |  |
-| `MODCOL` | 231 | — |  |
-| `panelDes` | 252 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
-| `BRK_RUN` | 253 | — |  |
-| `panelSvgMM` | 254 | э | (views 1) |
-| `renderPanelAsm` | 335 | — |  |
-| `renderPanelTab` | 630 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
-| `panelChecks` | 656 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
-| `checksHTML` | 771 | — |  |
-| `listHTML` | 780 | — |  |
-| `renderPanel3D` | 801 | — |  |
-| `bus.on('libmodel')` | 858 | — |  |
-| `panelMeshes` | 886 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z; e.meshes — an array that receives the meshes (tests) (view3d 1) |
+| `MODL` | 39 | в | Kinds of the modules of the panel: n — the name, w — the width in modules of 17.5 mm by default (the standard one of the kind), wv — the wi… |
+| `modW` | 68 | в | Width of a device of the panel in modules: its own `m.wd` when the kind has that choice (`MODL[k].wv`), else the width of the kind |
+| `buildPanel` | 77 | — |  |
+| `panelSize` | 122 | в |  |
+| `railLength` | 186 | — | Length of the DIN rail of a panel, mm: the width of the box less 2 × 10 mm (the same number in the 3D and in the list of parts) |
+| `panelDims` | 191 | э | (view2d 1) |
+| `panelLayout` | 212 | э | (building 1) |
+| `freezeRows` | 235 | — |  |
+| `MODCOL` | 243 | — |  |
+| `panelDes` | 264 | — | Designations of the modules in the order of the panel: QF1, QF2…, QD1…, FV1… (the same ones as in the diagram) |
+| `BRK_RUN` | 265 | — |  |
+| `panelSvgMM` | 266 | э | (views 1) |
+| `renderPanelAsm` | 357 | — |  |
+| `renderPanelTab` | 652 | э | Draws the «Щит» tab into `el`: the second row of tabs (.wtabs.sub) and the chosen section (assembly, 3D, scheme, checks, list) (shell 1) |
+| `panelChecks` | 678 | — | The checks of the panel: what is wrong, why and what to do (with the rule it comes from) |
+| `checksHTML` | 811 | — |  |
+| `listHTML` | 820 | — |  |
+| `renderPanel3D` | 841 | — |  |
+| `bus.on('libmodel')` | 898 | — |  |
+| `panelMeshes` | 926 | э | panel 3D in device-local coords: x across, -y out of the wall, z up; centre at e.z; e.meshes — an array that receives the meshes (tests) (view3d 1) |
 
 ### src/blocks/electrical/pendants-3d.js (839 строк)
 
@@ -443,7 +453,7 @@ Lighting calculation
 | `pickIES` | 647 | — | File picker: loads an IES file into the project and assigns it to the given lights |
 | `initPhotometry` | 670 | э | Wires the «Загрузить IES…» buttons of the light panel (shell 1) |
 
-### src/blocks/electrical/power-supplies.js (548 строк)
+### src/blocks/electrical/power-supplies.js (557 строк)
 
 Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-voltage power supply system: consumers on 24/48 V are fed from power supplies placed in the a…
 
@@ -453,25 +463,26 @@ Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-v
 | `isLV` | 65 | э | (shell 1) |
 | `eoutKind` | 68 | — |  |
 | `pbOf` | 108 | — |  |
-| `consumers` | 115 | — |  |
-| `devZ` | 151 | — |  |
-| `targetPos` | 152 | — |  |
-| `seriesFor` | 161 | — |  |
-| `lvCable` | 164 | — | Cross-section for a two-core low-voltage line: voltage drop ≤ du % and current ≤ ampacity |
-| `psuPlan` | 173 | э | (shell 1) |
-| `panelPsuModules` | 260 | в | DIN modules of power supplies that go into the apartment panel (used by buildPanel) |
-| `psuboxLayout` | 270 | — |  |
-| `psuboxSvg` | 316 | — |  |
-| `targetOptions` | 340 | в |  |
-| `eoutPanel` | 344 | — |  |
-| `psuboxPanel` | 372 | — |  |
-| `drawEout` | 389 | — |  |
-| `drawPsuBox` | 405 | — |  |
-| `eoutMesh` | 419 | — |  |
-| `psuboxMesh` | 439 | — |  |
-| `psuSpec` | 476 | в |  |
-| `psuIssues` | 520 | в |  |
-| `defineTools: eout` | 542 | — | Электровывод 230 / 24 / 48 В |
+| `PSU_EFF` | 115 | в | Efficiency of a power supply (input power = load / PSU_EFF): the one number of the plan of power supplies and of the group load of a LED st… |
+| `consumers` | 117 | — |  |
+| `devZ` | 153 | — |  |
+| `targetPos` | 154 | — |  |
+| `seriesFor` | 163 | — |  |
+| `lvCable` | 166 | — | Cross-section for a two-core low-voltage line: voltage drop ≤ du % and current ≤ ampacity |
+| `psuPlan` | 175 | э | (shell 1) |
+| `panelPsuModules` | 269 | в | DIN modules of power supplies that go into the apartment panel (used by buildPanel) |
+| `psuboxLayout` | 279 | — |  |
+| `psuboxSvg` | 325 | — |  |
+| `targetOptions` | 349 | в |  |
+| `eoutPanel` | 353 | — |  |
+| `psuboxPanel` | 381 | — |  |
+| `drawEout` | 398 | — |  |
+| `drawPsuBox` | 414 | — |  |
+| `eoutMesh` | 428 | — |  |
+| `psuboxMesh` | 448 | — |  |
+| `psuSpec` | 485 | в |  |
+| `psuIssues` | 529 | в |  |
+| `defineTools: eout` | 551 | — | Электровывод 230 / 24 / 48 В |
 
 ### src/blocks/electrical/routing.js (1782 строк)
 
@@ -562,7 +573,7 @@ Track lighting: track geometry, stock cutting, connectors, drivers, track module
 | `defineTools: track` | 1041 | — | Трековое освещение |
 | `defineTools: tmod` | 1047 | — | Модуль трека |
 
-### src/blocks/electrical/ved-electrical.js (387 строк)
+### src/blocks/electrical/ved-electrical.js (389 строк)
 
 Sources of ведомостей of the electrical block: ведомость групп щита, кабельный журнал, розетки и выключатели, светильники, щитовое оборудование и коробки (regi…
 
@@ -577,7 +588,7 @@ Sources of ведомостей of the electrical block: ведомость гр
 | `LED_SYM` | 219 | — | Sample of an LED line in the legend column (as on the plan: a dashed amber line) |
 | `nameW` | 221 | — | The power of a LED power supply by its name («… 90 Вт …», «…, 60 Вт)»), W |
 | `ledRows` | 223 | — | Rows of the strip lighting: strips and profiles of the lines, the strips of the mirrors and the power supplies, with the room |
-| `TRK_KEEP` | 353 | — | Keeps every captured specification row (tracks) |
+| `TRK_KEEP` | 355 | — | Keeps every captured specification row (tracks) |
 
 ### src/blocks/electrical/wire-colors.js (245 строк)
 

@@ -27,6 +27,7 @@ import {
   HW_RUN_UP,
   HW_TIP,
   HW_TIPPOS,
+  hwBoxFrontNote,
   hwCupPockets,
   hwDoorDamperRows,
   hwDoorMotion,
@@ -380,20 +381,6 @@ export function cabDrill(c, R) {
   for (const w of W) w._src.holes = w.holes || [];
   return { N, join, W };
 }
-/**
- * Checks of a module (the same rule as the casework): the eccentric shelf supports are made for certain thicknesses of the plate (`sfThickNote`, shelf-ecc.js).
- * @param {object} c config of the module
- * @param {{ parts: object[] }} R parts of cabParts
- * @returns {Array<[string, string]>} [level, text]
- */
-function cabChecks(c, R) {
-  const out = [];
-  if (!c.own && sfFix(c) && R.parts.some(p => /^Полка( над штангой)?$/.test(p.name))) {
-    const nt = sfThickNote(c.shelfFix, +c.t || 16);
-    if (nt) out.push(['warn', nt]);
-  }
-  return out;
-}
 /** Bill of the hardware of a module: the fasteners and the shelf supports are counted from the drilling (cabDrill), the rest from the geometry. */
 export function cabHardware(c, R) {
   const D = cabDrill(c, R);
@@ -652,6 +639,28 @@ function cabPoly(e) {
     [0, c.d + 18]
   ].map(([x, y]) => LP(e, x - c.w / 2, y));
 }
+/**
+ * The checks of a cabinet module: the thickness of the plate for eccentric shelf supports (sfThickNote) and the drawer fronts against the TANDEMBOX box (hwBoxFrontNote, one function for casework, cab and kitchen).
+ * @param {object} e cab
+ * @param {object} [R=cabParts(e.cfg)]
+ * @returns {Array<[string,string]>} [level, message]
+ */
+function cabChecks(e, R = cabParts(e.cfg)) {
+  const out = [];
+  const c = e.cfg;
+  if (c.own) return out;
+  // the eccentric shelf supports are made for certain plate thicknesses (sfThickNote, shelf-ecc.js — the same rule as the casework)
+  if (sfFix(c) && R.parts.some(p => /^Полка( над штангой)?$/.test(p.name))) {
+    const nt = sfThickNote(c.shelfFix, +c.t || 16);
+    if (nt) out.push(['warn', nt]);
+  }
+  for (const f of R.fronts)
+    if (f.kind === 'drawer') {
+      const tb = hwBoxFrontNote(e.cfg.drawer, f.z1 - f.z0, BLUM_NL(e.cfg.d));
+      if (tb && !out.some(o => o[1] === tb)) out.push(['warn', tb]);
+    }
+  return out;
+}
 function cabPanelForm(e) {
   const c = e.cfg;
   const R = cabParts(c);
@@ -721,17 +730,13 @@ function cabPanelForm(e) {
           .map(([n, q, u]) => cR(esc(n), q + ' ' + u))
           .join('')
     ],
-    ...(cabChecks(c, R).length
-      ? [
-          [
-            'Проверки',
-            '',
-            cabChecks(c, R)
-              .map(([l, m]) => `<dt></dt><dd class="${esc(l)}">${esc(m)}</dd>`)
-              .join('')
-          ]
-        ]
-      : []),
+    [
+      'Проверки',
+      '',
+      cabChecks(e, R)
+        .map(([l, m]) => `<dt></dt><dd class="${esc(l)}">${esc(m)}</dd>`)
+        .join('') || cR('Фасады ящиков', '✓')
+    ],
     [
       'Деталировка (для раскроя)',
       `${R.parts.reduce((a, p) => a + p.qty, 0)} дет.`,

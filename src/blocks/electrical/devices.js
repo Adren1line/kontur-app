@@ -287,7 +287,7 @@ export function drawBlkPosts(e, G_) {
       ctx.fillText(String(i + 1), q.x, q.y);
     }
   });
-  devTag(e, Lb(x1 + 0.45 * r, 0.6 * r), r, col);
+  devTag(e, col);
 }
 
 migrate.step(() => {

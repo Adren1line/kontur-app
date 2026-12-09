@@ -93,6 +93,32 @@ export const hwRunHoleZ = () => HW_RUN_UP + HW_RUN_HOLE;
  */
 const hwBoxRoom = hFront => hFront - HW_BOX_UP - HW_BOX_GAP;
 /**
+ * The least height of a drawer front that takes the TANDEMBOX antaro box (decision of the owner 2026-12-09: «поднимай»): the inverse of hwBoxFits — HW_BOX_UP +
+ * the height of the model + HW_BOX_GAP (the same constants, no new number).
+ * @param {number} [nl=450] NL of the box (picks the record; the model has one height)
+ * @returns {number|null} mm; null while the library has no TANDEMBOX record
+ */
+function hwBoxMinFront(nl = 450) {
+  const r = hwDrawerPick(nl);
+  return r ? HW_BOX_UP + r.meta.height + HW_BOX_GAP : null;
+}
+/**
+ * The check note of a drawer front against the box system: TANDEMBOX — the front lower than hwBoxMinFront gives «Фасад ящика N мм ниже минимума TANDEMBOX
+ * (M мм)»; the other systems (LEGRABOX / MERIVOBOX / chipboard) — null here, the caller keeps its own old minimum. One function for casework, cab and kitchen (R13).
+ * @param {string} sys system of the drawers (`cfg.drawer`)
+ * @param {number} hFront height of the front, mm
+ * @param {number} [nl=450]
+ * @returns {string|null}
+ */
+export function hwBoxFrontNote(sys, hFront, nl = 450) {
+  const m = sys === 'tandembox' ? hwBoxMinFront(nl) : null;
+  if (m === null || hFront >= m - 1e-6) return null;
+  const a = Math.round(hFront),
+    b = Math.round(m);
+  const f = v => (a === b ? String(Math.round(v * 10) / 10).replace('.', ',') : String(Math.round(v)));
+  return `Фасад ящика ${f(hFront)} мм ниже минимума TANDEMBOX (${f(m)} мм)`;
+}
+/**
  * Whether the box of the TANDEMBOX model (its height `meta.height`, there is one height of the model: M) fits under the front.
  * @param {{meta:{height:number}}} rec record of hwDrawerModel
  * @param {number} hFront height of the front, mm

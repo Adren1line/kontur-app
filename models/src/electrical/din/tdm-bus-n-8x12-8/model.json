@@ -23,10 +23,18 @@
       "tag": "Шина N: TDM 8 групп"
     },
     "mat1": {
-      "tag": "Шина N: TDM 8 групп"
+      "tag": "Шина N: TDM 8 групп (латунь)"
     }
   },
-  "parts": [],
+  "parts": [
+    {
+      "id": "ins",
+      "tag": "Изолятор шины N: TDM 8 групп",
+      "select": {
+        "mat": "mat0"
+      }
+    }
+  ],
   "meta": {
     "kinds": [
       "nbus",

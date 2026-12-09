@@ -18,7 +18,7 @@ import { defineTools } from '../commands/index.js';
 import { pipeInWallZone } from '../plumbing/index.js';
 import { DEVK } from '../routing/index.js';
 import { cR, esc, openWindow, xGroups } from '../uikit/index.js';
-import { pathPoly, w2s } from '../view2d/index.js';
+import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { BLUM_DR, BLUM_NL, cabParts, hingesFor } from './cabinets.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } from './drill-3d.js';
@@ -28,6 +28,7 @@ import {
   HW_BOX_UP,
   HW_RUN_UP,
   hwBoxFits,
+  hwBoxFrontNote,
   hwCupPockets,
   hwDoorMotion,
   hwDrawerModel,
@@ -1639,6 +1640,38 @@ function kitHoodBottom(e, m) {
   if (ht === 'built') return kitHoodZ(e) - 20;
   return kitHoodZ(e);
 }
+/** Plan depth of a base-row module (mm): appliances 600/680, a module with parts — by the parts, else the carcase depth + 18. */
+function kitLowDepth(e, it) {
+  const k = it.m.kind,
+    cd = kdep(e, it.r) - 40;
+  return kmFS(k)
+    ? k === 'f_stove' || k === 'f_wm'
+      ? 600
+      : 680
+    : it.m.parts
+      ? Math.max(cd + 18, ...it.m.parts.map(p => p.y + p.d))
+      : cd + 18;
+}
+/** Font of the module width captions on the plan. */
+const KIT_CAP_FONT = '9.5px "IBM Plex Mono", monospace';
+/**
+ * The captions of the base modules on the plan (the width in mm): text, screen point, font, align, baseline. kitDraw draws them
+ * and XT.kitchen.labelBox measures them with the same descriptors (one truth for the caption box). Empty when the plan is too small.
+ * @param {object} e kitchen
+ * @param {object} [L=kitLayout(e)]
+ * @returns {{t:string,s:{x:number,y:number},font:string,align:string,base:string}[]}
+ */
+function kitCaptions(e, L = kitLayout(e)) {
+  const out = [];
+  if (!(view.k > 0.06)) return out;
+  for (const it of L.items) {
+    const k = it.m.kind;
+    if (k === 'gap' || k === 'wgap' || it.row !== 'low') continue;
+    const q = kitXF(it.r)(it.s0 + +it.m.w / 2, kitLowDepth(e, it) - 60, 0);
+    out.push({ t: String(+it.m.w), s: w2s(P(q[0], q[1])), font: KIT_CAP_FONT, align: 'center', base: 'alphabetic' });
+  }
+  return out;
+}
 /* ---------- plan ---------- */
 export function kitDraw(e, col, o, ghost) {
   const c = e.cfg,
@@ -1658,13 +1691,7 @@ export function kitDraw(e, col, o, ghost) {
     if (k === 'gap' || k === 'wgap') continue;
     const cd = kdep(e, it.r) - 40;
     if (it.row === 'low') {
-      const D = kmFS(k)
-        ? k === 'f_stove' || k === 'f_wm'
-          ? 600
-          : 680
-        : it.m.parts
-          ? Math.max(cd + 18, ...it.m.parts.map(p => p.y + p.d))
-          : cd + 18;
+      const D = kitLowDepth(e, it);
       pathPoly([P2(0, 0), P2(w, 0), P2(w, D), P2(0, D)]);
       ctx.stroke();
       if (it.tall || kmFS(k)) {
@@ -1710,19 +1737,19 @@ export function kitDraw(e, col, o, ghost) {
           ctx.stroke();
         }
       }
-      if (view.k > 0.06) {
-        const s = w2s(P2(w / 2, D - 60));
-        ctx.fillStyle = ctx.strokeStyle;
-        ctx.font = '9.5px "IBM Plex Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(String(w), s.x, s.y);
-      }
     } else {
       ctx.setLineDash([6, 4]);
       pathPoly([P2(0, 0), P2(w, 0), P2(w, c.wallD), P2(0, c.wallD)]);
       ctx.stroke();
       ctx.setLineDash([]);
     }
+  }
+  ctx.fillStyle = ctx.strokeStyle;
+  for (const c of kitCaptions(e, L)) {
+    ctx.font = c.font;
+    ctx.textAlign = c.align;
+    ctx.textBaseline = c.base;
+    ctx.fillText(c.t, c.s.x, c.s.y);
   }
   // end panels
   for (const r of L.runs) {
@@ -1910,6 +1937,13 @@ export function kitChecks(e) {
           `Угол между стенами ${r.i} и ${r.i + 1}: последний модуль стены ${r.i} — угловой (слепой угол), иначе ящики/двери упрутся.`
         ]);
     }
+  // the drawer fronts against the TANDEMBOX box (hwBoxFrontNote: the same function as the casework and the cab module)
+  for (const it of low)
+    for (const f of kitFrontsOf(e, it))
+      if (f.kind === 'drawer') {
+        const tb = hwBoxFrontNote(c.drawer, f.z1 - f.z0, BLUM_NL(kdep(e, it.r) - 40));
+        if (tb && !out.some(o => o[1] === tb)) out.push(['warn', tb]);
+      }
   const zt = c.legs + c.baseH + c.top;
   const fin = kitFinTop(e);
   if (c.wallZ + c.wallH > fin)
@@ -2062,6 +2096,8 @@ XT.kitchen = {
   draw(e, color, o, ghost, col) {
     kitDraw(e, ghost ? C.ghost : col, o, ghost);
   },
+  /** screen boxes of the module width captions on the plan (the lighting callouts keep off them); [] when the plan does not draw them */
+  labelBox: e => kitCaptions(e).map(c => captionBox(c.t, c.s, c.font, c.align, c.base)),
   k3: e => [S.ceil, ...kitModelsReady()],
   build3(e) {
     const mb = MB(),

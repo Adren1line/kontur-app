@@ -48,7 +48,8 @@
     // one device: the stub, then the model
     const draw = (k, x0 = 100, zr = 500, yM = -80) => {
       const mb = MB();
-      module3D(mb, k, x0, MODL[k].w * 17.5, zr, yM, '#d0443a', MODL[k].n, /bus$/.test(k) ? busPick(k, S.x.panel.mods) : null);
+      const bus = /bus$/.test(k) ? busPick(k, S.x.panel.mods) : null; // the place of a bar is the width of its model (an upright bar — of its insulator)
+      module3D(mb, k, x0, (bus ? busModules(bus) : MODL[k].w) * 17.5, zr, yM, '#d0443a', MODL[k].n, bus);
       const lo = [1e9, 1e9, 1e9],
         hi = [-1e9, -1e9, -1e9];
       let tris = 0;
@@ -132,7 +133,7 @@
         return [r.lo[0], r.hi[0], it.m.k];
       });
       for (let i = 1; i < spans.length; i++) ok(spans[i][0] >= spans[i - 1][1] - 1e-6, `no overlap: ${spans[i - 1][2]} / ${spans[i][2]}: ${spans[i - 1][1]} vs ${spans[i][0]}`);
-      for (let i = 1; i < spans.length; i++) ok(spans[i][0] - spans[i - 1][1] < (/bus$/.test(spans[i - 1][2]) ? 17.5 : 1), 'neighbours stand close (a bus bar keeps the size of its model, less than a module of free place): ' + (spans[i][0] - spans[i - 1][1]));
+      for (let i = 1; i < spans.length; i++) ok(spans[i][0] - spans[i - 1][1] < (/bus$/.test(spans[i - 1][2]) || /^(bus|nbus|pebus)$/.test(spans[i][2]) || spans[i - 1][2] === 'wifi' ? 17.5 + 3 : 1), 'neighbours stand close (a bus bar keeps the size of its model, less than a module of free place; an upright bar stands in the middle of its module; the Wi-Fi controller keeps its size): ' + spans[i - 1][2] + '/' + spans[i][2] + ' ' + (spans[i][0] - spans[i - 1][1]));
     }
     // the specification, the checks, the layout of the panel did not change after loading
     ok(snap() === before, 'the specification, the checks and the layout do not depend on the models');

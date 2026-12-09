@@ -290,21 +290,21 @@ Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТ
 | `initMatchProps` | 430 | в | Declares the tool: command, palette entry, icon, help (called once by app/boot.js; the tool sits in the common tools of the «Модель» bar) |
 | `defineTools: matchprop в initMatchProps` | 432 | — | Копирование свойств |
 
-### src/ui/mep-dialog.js (381 строк)
+### src/ui/mep-dialog.js (393 строк)
 
 Engineering dialog (groups, panel, collector)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `mepWindow` | 67 | — | Builds the «Инженерные системы» window once, on the first call (the frame code loads after the start-up code): one row of tabs, the body is… |
-| `openMEP` | 85 | э | Opens the engineering window on the tab `t` (the last tab when omitted) (commands 1, plumbing 1) |
-| `groupStats` | 91 | э | (electrical 1, views 1) |
-| `groupCheck` | 112 | — |  |
-| `wcCell` | 129 | — | The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly… |
-| `renderMEP` | 141 | э | (electrical 1, plumbing 1) |
-| `defineTools: panel` | 354 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
-| `defineTools: coll` | 365 | — |  |
-| `initMepDialog` | 378 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
+| `mepWindow` | 68 | — | Builds the «Инженерные системы» window once, on the first call (the frame code loads after the start-up code): one row of tabs, the body is… |
+| `openMEP` | 86 | э | Opens the engineering window on the tab `t` (the last tab when omitted) (commands 1, plumbing 1) |
+| `groupStats` | 92 | э | (electrical 1, views 1) |
+| `groupCheck` | 124 | — |  |
+| `wcCell` | 141 | — | The «Провода» cell of a group row: the colour assigned to the wires of the group (auto / palette / own) and a ⚠ for a colour that is hardly… |
+| `renderMEP` | 153 | э | (electrical 1, plumbing 1) |
+| `defineTools: panel` | 366 | — | Щит: сборка, 3D, однолинейная схема, проверки и ведомость аппаратов |
+| `defineTools: coll` | 377 | — |  |
+| `initMepDialog` | 390 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
 ### src/ui/object-dialog.js (573 строк)
 
@@ -388,7 +388,7 @@ Profiles dialog
 | `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
 | `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
-### src/ui/properties.js (805 строк)
+### src/ui/properties.js (807 строк)
 
 Properties panel of the selection
 
@@ -406,7 +406,7 @@ Properties panel of the selection
 | `propRow` | 493 | в |  |
 | `finRow` | 507 | — |  |
 | `updateProps` | 518 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
-| `toCatalog` | 763 | — |  |
+| `toCatalog` | 765 | — |  |
 
 ### src/ui/recovery-ui.js (93 строк)
 

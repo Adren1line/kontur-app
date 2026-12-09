@@ -36,40 +36,42 @@ Household appliances on the water: washing machine (front, narrow, top-loading, 
 | `defineTools: drycab` | 1112 | — | Сушильный шкаф для одежды: слив конденсата, питание |
 | `defineTools: towel` | 1117 | — | Полотенцесушитель водяной или электрический |
 
-### src/blocks/plumbing/baths.js (1146 строк)
+### src/blocks/plumbing/baths.js (1234 строк)
 
 Baths: built-in (screen/podium) and freestanding
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `resample` | 56 | — | Closed 2D polyline resampled to n points evenly by length, starting at the first point |
-| `roundCorners` | 77 | — | Rounds the corners of a closed polygon (radius r, k segments per corner) |
-| `bathOutline` | 110 | — | Plan outline of the bath with inset i (0 — outer edge, rim — the inner edge of the rim), z from zf(x, y) |
-| `rimZ` | 179 | — | Rim height at a point: raised head of slipper / clawfoot baths |
-| `bathShell` | 185 | — |  |
-| `bathCarezza` | 281 | — | Puts the library model of the freestanding bath Vasca Free Carezza in place of the generated bowl, stretched to the length, width and heigh… |
-| `bathSiphonRec` | 294 | — | The record of the siphon kit of the bath (library type bsif: Viega Multiplex) or null |
-| `bathSiphonPut` | 300 | — | The drain and overflow kit of a built-in bath from the model of the manufacturer: the siphon with the strainer under the drain D (the top o… |
-| `bathDrain` | 312 | — | Drain and overflow positions (local) |
-| `bathMixDef` | 333 | — | Default place of the mixer: wall and hidden mixers — on the long wall, rim and floor mixers — at the left end |
-| `bathMix` | 339 | — | Where the bath mixer stands (local frame: x along the bath, y from the wall): the point on the wall, rim or floor and the direction of the… |
-| `bathBuild` | 351 | — |  |
-| `bathDep` | 448 | — | Depth of the bowl (rim to bottom) |
-| `bathOutZ` | 452 | — | Height of the drain outlet axis of a built-in bath: under the bowl bottom (the siphon), not lower than 60. |
-| `bathScreenRuns` | 464 | — | Faces of the screen: [{x0, x1, y (the tile face), dir: 1 front / along y, side: 'front'\|'L'\|'R'}] |
-| `bathRunBox` | 475 | — | A box in run coordinates: s along the run (a…b), n into the bath from the finish face (0 — the face), z |
-| `bathFin` | 483 | — |  |
-| `bathFinFaces` | 500 | — | Faces of the finish of a screen / podium, each with its layout zone: [{ R, z: { x0, x1, z0, z1, k, tile, col, _cuts: the hatch openings, _m… |
-| `bathFinDraw` | 555 | — | 3D of one finished face: the tiles of the layout on the glue (joints show), or one slab of the finish |
-| `bathFinSpec` | 571 | — | Specification rows of the finish of a screen / podium |
-| `bathGklScreen` | 613 | — |  |
-| `bathGklSpec` | 661 | — | Materials of the screen (one layer of boards, tiles on both sides of nothing — only the outside) |
-| `bathPolyW` | 944 | — | a built-in bath closes the walls it stands against up to its rim (no finish behind it, the finish of the wall comes down onto the rim) and,… |
-| `bathWallContacts` | 963 | — | Where the rim meets the walls: [{ w, side, a, b (world ends on the face), len }] — from the covered parts |
-| `bathSealBuild` | 990 | — | 3D of the seal along the rim at the walls, in the local frame of the bath |
-| `bathSealSpec` | 1034 | — | Specification rows of the joint bath — walls (silicone tubes 280 ml ≈ 7.5 m of a 6×6 bead, border pieces 1.85 m) |
-| `bathFinFields` | 1051 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
-| `bathMigrate` | 1114 | — |  |
+| `resample` | 57 | — | Closed 2D polyline resampled to n points evenly by length, starting at the first point |
+| `roundCorners` | 78 | — | Rounds the corners of a closed polygon (radius r, k segments per corner) |
+| `bathOutline` | 111 | — | Plan outline of the bath with inset i (0 — outer edge, rim — the inner edge of the rim), z from zf(x, y) |
+| `rimZ` | 180 | — | Rim height at a point: raised head of slipper / clawfoot baths |
+| `bathShell` | 186 | — |  |
+| `bathCarezza` | 282 | — | Puts the library model of the freestanding bath Vasca Free Carezza in place of the generated bowl, stretched to the length, width and heigh… |
+| `bathSiphonRec` | 295 | — | The record of the siphon kit of the bath (library type bsif: Viega Multiplex) or null |
+| `bathSiphonPorts` | 304 | — | Where the parts of the overflow tube of the siphon kit stand for the drain D, the bowl bottom zb, the overflow height zo and the box of the… |
+| `bathSiphonPut` | 370 | — | The drain and overflow kit of a built-in bath from the model of the manufacturer: the siphon with the strainer under the drain D (the top o… |
+| `bathWallX` | 385 | — | The place of the face of the overflow cover on the end wall of a corner or asymmetric bowl: the wall at the height of the cover (the first… |
+| `bathDrain` | 400 | — | Drain and overflow positions (local) |
+| `bathMixDef` | 421 | — | Default place of the mixer: wall and hidden mixers — on the long wall, rim and floor mixers — at the left end |
+| `bathMix` | 427 | — | Where the bath mixer stands (local frame: x along the bath, y from the wall): the point on the wall, rim or floor and the direction of the… |
+| `bathBuild` | 439 | — |  |
+| `bathDep` | 536 | — | Depth of the bowl (rim to bottom) |
+| `bathOutZ` | 540 | — | Height of the drain outlet axis of a built-in bath: under the bowl bottom (the siphon), not lower than 60. |
+| `bathScreenRuns` | 552 | — | Faces of the screen: [{x0, x1, y (the tile face), dir: 1 front / along y, side: 'front'\|'L'\|'R'}] |
+| `bathRunBox` | 563 | — | A box in run coordinates: s along the run (a…b), n into the bath from the finish face (0 — the face), z |
+| `bathFin` | 571 | — |  |
+| `bathFinFaces` | 588 | — | Faces of the finish of a screen / podium, each with its layout zone: [{ R, z: { x0, x1, z0, z1, k, tile, col, _cuts: the hatch openings, _m… |
+| `bathFinDraw` | 643 | — | 3D of one finished face: the tiles of the layout on the glue (joints show), or one slab of the finish |
+| `bathFinSpec` | 659 | — | Specification rows of the finish of a screen / podium |
+| `bathGklScreen` | 701 | — |  |
+| `bathGklSpec` | 749 | — | Materials of the screen (one layer of boards, tiles on both sides of nothing — only the outside) |
+| `bathPolyW` | 1032 | — | a built-in bath closes the walls it stands against up to its rim (no finish behind it, the finish of the wall comes down onto the rim) and,… |
+| `bathWallContacts` | 1051 | — | Where the rim meets the walls: [{ w, side, a, b (world ends on the face), len }] — from the covered parts |
+| `bathSealBuild` | 1078 | — | 3D of the seal along the rim at the walls, in the local frame of the bath |
+| `bathSealSpec` | 1122 | — | Specification rows of the joint bath — walls (silicone tubes 280 ml ≈ 7.5 m of a 6×6 bead, border pieces 1.85 m) |
+| `bathFinFields` | 1139 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
+| `bathMigrate` | 1202 | — |  |
 
 ### src/blocks/plumbing/checks-plumbing.js (436 строк)
 
@@ -893,7 +895,7 @@ Shaped plumbing parts shared by the fixtures: corrugated hose, angle valve with 
 | `gofra` | 31 | в | Corrugated hose (гофра): a smooth hose from afar, ribs near the camera |
 | `gofraTube` | 47 | в | The corrugated tube of the stainless water pipe along a ready path (it is not rounded here: the bends of the pipe are already arcs): from a… |
 | `angleValve` | 62 | в | Angle valve on the wall at (x, z) with a braided hose up to (tx, ty, tz) |
-| `partHex` | 105 | — | Colour of the first chunk of a part of a library model as '#rrggbb' (for the tubes that fill the gaps between the pieces) |
+| `partHex` | 105 | в | Colour of the first chunk of a part of a library model as '#rrggbb' (for the tubes that fill the gaps between the pieces) |
 | `basinSiphonId` | 119 | в | The id of the library siphon of a basin by the mounting: 'open' (visible, Grohe) or 'closed' (inside a vanity, McAlpine); null when the dat… |
 | `bottleTrap` | 128 | в | The siphon of a basin from the model of the manufacturer (type wsif: Grohe for the open mounting, McAlpine inside a vanity): the model is p… |
 | `deckMixer` | 146 | в | Deck mixer for a basin: round body on the deck at (x, y, z) with a short spout forward and a lever; H — height of the body (default 160) |

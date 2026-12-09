@@ -553,19 +553,61 @@ function drawZonesSafe(w) {
   }
   ctx.restore();
 }
-export function devTag(e, L, r, col) {
-  if (r * view.k < 9) return;
+/**
+ * The caption of a device on the plan (the group number of an electrical device, the system of a ventilation terminal) as one
+ * descriptor: text, world point, screen point, font, align, baseline. devTag draws it and XT.dev.labelBox measures it, so the box and
+ * the drawn text are one truth (like cwCaptions of the furniture). The point is by the symbol of the kind: a kind with its own symbol
+ * and a socket — up to the right; a switch — to the left; a wall light — to the right; a ceiling light — up to the right of it
+ * (the other way along the axis); a multi-post block — behind its frame; a ventilation terminal — beyond its size.
+ * @param {object} e dev
+ * @returns {{t:string,p:{x:number,y:number},s:{x:number,y:number},font:string,align:string,base:string}|null} null — no caption now (small symbol, no group, a kind without a caption)
+ */
+export function devTagSpec(e) {
   const d = DEVK[e.kind];
+  if (!d) return null;
+  const r = devR();
+  if (r * view.k < 9) return null;
   const t = d.f === 'vterm' ? e.sys : e.group != null ? String(e.group) : '';
-  if (!t) return;
+  if (!t) return null;
+  const f = devF(e),
+    sd = devS(e);
+  const L = (u, v) => add(add(e.p, mul(sd, u)), mul(f, v));
+  let p = null;
+  if (d.draw) p = L(1.15 * r, 0.6 * r);
+  else if (
+    e.blk &&
+    (d.f === 'socket' || d.f === 'switch') &&
+    (postMods(e).length > 1 || (MOD2K[postMods(e)[0]] || e.kind) !== e.kind)
+  )
+    p = L(((postMods(e).length * 1.55) / 2 + 0.45) * r, 0.6 * r);
+  else if (d.f === 'socket') p = L(1.15 * r, 0.6 * r);
+  else if (d.f === 'switch') p = L(-1.0 * r, 0.6 * r);
+  else if (d.f === 'light') p = e.kind === 'lwall' ? L(1.0 * r, 0.75 * r) : L(0.95 * r, -0.75 * r);
+  else if (d.f === 'vterm') {
+    const sz = sizeWH(e.size);
+    p = L(Math.max(sz.w / 2, 0.5 * r) + 0.5 * r, Math.max(sz.h / 2, 0.5 * r) + 0.2 * r);
+  }
+  if (!p) return null;
+  return {
+    t,
+    p,
+    s: w2s(p),
+    font: `600 ${clamp(r * view.k * 0.38, 9, 12)}px ${TFONT}`,
+    align: 'center',
+    base: 'middle'
+  };
+}
+/** Draws the caption of a device by its descriptor (devTagSpec), in the overlay of the cables. */
+export function devTag(e, col) {
+  const T = devTagSpec(e);
+  if (!T) return;
   ovDraw('cable', () => {
-    const p = w2s(L);
     ctx.save();
     ctx.fillStyle = col;
-    ctx.font = `600 ${clamp(r * view.k * 0.38, 9, 12)}px ${TFONT}`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(t, p.x, p.y);
+    ctx.font = T.font;
+    ctx.textAlign = T.align;
+    ctx.textBaseline = T.base;
+    ctx.fillText(T.t, T.s.x, T.s.y);
     ctx.restore();
   });
 }
@@ -621,7 +663,7 @@ export function drawDev(e, color, o = {}) {
   if (d.draw) {
     // kinds with their own plan symbol (DEVK[kind].draw)
     d.draw(e, { p, s, f, r, col, L });
-    devTag(e, L(1.15 * r, 0.6 * r), r, col);
+    devTag(e, col);
     ctx.restore();
     return;
   }
@@ -649,7 +691,7 @@ export function drawDev(e, color, o = {}) {
       poly([L(-0.24 * r, 1.45 * r), L(0.24 * r, 1.45 * r), L(0.24 * r, 1.85 * r), L(-0.24 * r, 1.85 * r)]);
     if (k === 'tv') circ(L(0, 1.7 * r), 0.24 * r);
     if (k === 'rj45') poly([L(-0.28 * r, 1.45 * r), L(0.28 * r, 1.45 * r), L(0, 1.95 * r)]);
-    devTag(e, L(1.15 * r, 0.6 * r), r, col);
+    devTag(e, col);
   } else if (d.f === 'switch') {
     const c = L(0, 0.85 * r);
     circ(c, 0.3 * r, true);
@@ -667,7 +709,7 @@ export function drawDev(e, color, o = {}) {
       seg(L(-0.55 * r, 0.4 * r), L(0.55 * r, 1.3 * r));
     }
     seg(p, L(0, 0.55 * r));
-    devTag(e, L(-1.0 * r, 0.6 * r), r, col);
+    devTag(e, col);
   } else if (d.f === 'light') {
     if (k === 'lwall') {
       const c = L(0, 0.75 * r);
@@ -675,7 +717,7 @@ export function drawDev(e, color, o = {}) {
       seg(L(-0.32 * r, 0.43 * r), L(0.32 * r, 1.07 * r));
       seg(L(0.32 * r, 0.43 * r), L(-0.32 * r, 1.07 * r));
       seg(p, L(0, 0.3 * r));
-      devTag(e, L(1.0 * r, 0.75 * r), r, col);
+      devTag(e, col);
     } else {
       circ(p, 0.65 * r);
       if (k === 'lspot') {
@@ -721,7 +763,7 @@ export function drawDev(e, color, o = {}) {
         circ(p, 0.16 * r, true);
       }
       if (d.planX) d.planX(e, { ctx, L, circ, poly });
-      devTag(e, L(0.95 * r, -0.75 * r), r, col);
+      devTag(e, col);
     }
   } else if (d.f === 'eq') {
     if (k === 'jbox' || k === 'jboxc') {
@@ -818,7 +860,7 @@ export function drawDev(e, color, o = {}) {
         poly([L(-0.2 * r, 1.15 * r), L(0.2 * r, 1.15 * r), L(0, 1.45 * r)], true);
       }
     }
-    devTag(e, L(W2 + 0.5 * r, W2 + 0.2 * r), r, col);
+    devTag(e, col);
   }
   if (false) {
     const q = w2s(L(0, -0.55 * r));

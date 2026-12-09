@@ -33,7 +33,7 @@
 | `cR` | `src/blocks/uikit/forms.js` | building (9), electrical (6), furniture (5), hvac (5), plumbing (4), network (3), finishes (2), heating (1), routing (1), shell (1) |
 | `cS` | `src/blocks/uikit/forms.js` | building (1) |
 | `getPath` | `src/blocks/uikit/forms.js` | plumbing (1), shell (1) |
-| `grpOpts` | `src/blocks/uikit/forms.js` | electrical (2) |
+| `grpOpts` | `src/blocks/uikit/forms.js` | electrical (3) |
 | `initFormGuard` | `src/blocks/uikit/forms.js` | shell (1) |
 | `metaOf` | `src/blocks/uikit/forms.js` | commands (1), shell (1) |
 | `openGroups` | `src/blocks/uikit/forms.js` | building (3), shell (2) |

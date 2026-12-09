@@ -57,16 +57,16 @@
     ok(pickIds(12)[0] === 'iek-shni-6x9-14' && pickIds(14)[0] === 'iek-shni-6x9-20' && pickIds(19)[0] === 'iek-shni-6x9-20', 'the order 14 / 20: ' + pickIds(12) + ' ' + pickIds(14));
     ok(pickIds(23)[0] === 'iek-shni-6x9-24' && pickIds(23)[1] === 'iek-pen-ynn11-24-100', 'the largest: ШНИ-24 for N, PEN for PE: ' + pickIds(23));
     ok(pickIds(40)[0] === 'iek-shni-6x9-24', 'more lines than any bar: the largest (the checks of the panel warn)');
-    ok(SHNI.map(n => busModules(byId['iek-shni-6x9-' + n])).join() === '6,6,6,9,10' && busModules(tdm) === 6 && busModules(pen) === 10, 'width of the places, modules');
+    ok(SHNI.map(n => busModules(byId['iek-shni-6x9-' + n])).join() === '1,1,1,1,1' && busModules(tdm) === 1 && busModules(pen) === 10, 'width of the places, modules: an upright bar (ШНИ, TDM) — the width of its insulator along the rail (12 mm), PEN along the row');
     // the width of the place in the layout of the panel follows the model
     const P_ = S.x.panel;
     P_.box = 0;
     P_.auto = false;
     P_.mods = lines(8);
     const bus = P_.mods.find(m => m.k === 'nbus');
-    ok(modW(bus) === 6, 'the place of the bus of 12 screws: ' + modW(bus));
+    ok(modW(bus) === 1, 'the place of the bus of 12 screws: one module (upright, the insulator 12 mm): ' + modW(bus));
     P_.mods = lines(3);
-    ok(modW(P_.mods.find(m => m.k === 'nbus')) === 6, 'ШНИ-6: 6 modules (88.5 mm)');
+    ok(modW(P_.mods.find(m => m.k === 'nbus')) === 1, 'ШНИ-6: 1 module (upright)');
     // ---- the bus in 3D: stub, then the model at its true size, rail seat at yM + 70
     const draw = (f, ...a) => {
       const mb = MB();
@@ -93,20 +93,30 @@
     for (const id of [...SHNI.map(n => 'iek-shni-6x9-' + n), 'tdm-bus-n-8x12-8', 'iek-pen-ynn11-24-100']) {
       const n = busModules(byId[id]);
       const r = (spans[id] = draw((mb, ...a) => module3D(mb, ...a), 'nbus', 100, n * 17.5, 500, -80, '#fff', 'x', byId[id]));
-      near(r.lo[0], 100.1, 0.2, id + ': left edge of the model at the left of the place');
-      near(r.hi[0] - r.lo[0], byId[id].meta.w, 0.5, id + ': true size, not stretched');
+      const rc = busReach(byId[id]);
+      if (rc) {
+        // upright across the rail: the insulator in the middle of its place, the groove on the axis of the rail, the bar up and down
+        near((r.lo[0] + r.hi[0]) / 2, 100.1 + (n * 17.5 - 0.2) / 2, 0.3, id + ': the insulator in the middle of the place');
+        near(r.hi[0] - r.lo[0], byId[id].meta.bh, 0.5, id + ': the width is the thickness of the insulator');
+        near(r.hi[2] - 500, rc.up, 0.5, id + ': the top end above the axis of the rail');
+        near(500 - r.lo[2], rc.down, 0.5, id + ': the bottom end under the axis of the rail');
+      } else {
+        near(r.lo[0], 100.1, 0.2, id + ': left edge of the model at the left of the place');
+        near(r.hi[0] - r.lo[0], byId[id].meta.w, 0.5, id + ': true size, not stretched');
+      }
       ok(r.hi[0] <= 100 + n * 17.5, id + ': inside its place');
       const ry = (byId[id].meta.rail || { y: 0 }).y; // the groove floor on the flange faces (batch dr1)
       ok(r.hi[1] <= -80 + 70 - ry + 0.01 && r.lo[1] > -80 + 70 - ry - 50 && r.lo[1] < -80 + 70 - ry - 9, id + ' stands on the rail seat: ' + r.lo[1] + '…' + r.hi[1]);
-      ok(r.lo[2] >= 500 - 8 && r.hi[2] <= 500 + 8, id + ' height ' + r.lo[2] + '…' + r.hi[2]);
-      ok(r.tris > 1000 && r.tags.every(t => /^Шина /.test(t)), id + ' is the model: ' + r.tris + ' ' + r.tags);
+      if (!rc) ok(r.lo[2] >= 500 - 8 && r.hi[2] <= 500 + 8, id + ' height ' + r.lo[2] + '…' + r.hi[2]);
+      ok(r.tris > 1000 && r.tags.every(t => /^(Шина |Изолятор шины)/.test(t)), id + ' is the model: ' + r.tris + ' ' + r.tags);
     }
     ok(spans['iek-pen-ynn11-24-100'].hi[1] >= -80 + 70 - 0.01, 'PEN: the posts under the bar reach the rail');
     // ---- the screws of the model: the terminals of the wires of the panel
     const sc = busScrews(byId['iek-shni-6x9-12'], 100, 500, -80);
     ok(sc.length === 12, 'screws of ШНИ-12');
     near(sc[0].y, -80 + 70 - 40 - byId['iek-shni-6x9-12'].meta.rail.y, 0.2, 'the ring lies on the top face of the bar (40 mm from the seat)');
-    near(sc[1].x - sc[0].x, 7, 0.1, 'pitch 7 mm and 6 mm: the first gap (the model has 7 at the ends)');
+    near(sc[0].z - sc[1].z, 7, 0.1, 'pitch 7 mm and 6 mm along the upright bar, from the top down: the first gap (the model has 7 at the ends)');
+    near(sc[1].x, sc[0].x, 1e-9, 'the screws of an upright bar stand one over another');
     near(sc[0].dx, 7, 0.1, 'dx of the first screw');
     // ---- the comb: head + periods + tail, a tooth per pole
     const kx = 17.5 / 18;

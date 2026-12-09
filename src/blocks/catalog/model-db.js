@@ -1255,7 +1255,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'plumbing-angv',
-    o: 412196,
+    o: 376820,
     n: 18520
   },
   {
@@ -8609,7 +8609,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 366240,
+    o: 366328,
     n: 15048
   },
   {
@@ -9376,7 +9376,7 @@ export const LIBMODELS = [
     file: 'iek-shni-6x9-12.kmb',
     bbox: [0, -45.35, -6, 92.4, 0, 6],
     tris: 14152,
-    parts: ['body'],
+    parts: ['ins', 'body'],
     meta: {
       kinds: ['nbus', 'pebus'],
       bus: {
@@ -9524,7 +9524,7 @@ export const LIBMODELS = [
     ],
     pk: 'electrical-din-2',
     o: 166472,
-    n: 128540
+    n: 129012
   },
   {
     id: 'iek-shni-6x9-14',
@@ -9538,7 +9538,7 @@ export const LIBMODELS = [
     file: 'iek-shni-6x9-14.kmb',
     bbox: [0, -45.35, -6, 103, 0, 6],
     tris: 16201,
-    parts: ['body'],
+    parts: ['ins', 'body'],
     meta: {
       kinds: ['nbus', 'pebus'],
       bus: {
@@ -9705,8 +9705,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-2',
-    o: 295012,
-    n: 147144
+    o: 295484,
+    n: 147608
   },
   {
     id: 'iek-shni-6x9-20',
@@ -9720,7 +9720,7 @@ export const LIBMODELS = [
     file: 'iek-shni-6x9-20.kmb',
     bbox: [0, -45.35, -6, 142, 0, 6],
     tris: 22342,
-    parts: ['body'],
+    parts: ['ins', 'body'],
     meta: {
       kinds: ['nbus', 'pebus'],
       bus: {
@@ -9948,7 +9948,7 @@ export const LIBMODELS = [
     ],
     pk: 'electrical-din-3',
     o: 0,
-    n: 202916
+    n: 203372
   },
   {
     id: 'iek-shni-6x9-24',
@@ -9962,7 +9962,7 @@ export const LIBMODELS = [
     file: 'iek-shni-6x9-24.kmb',
     bbox: [0, -45.35, -6, 168, 0, 6],
     tris: 26439,
-    parts: ['body'],
+    parts: ['ins', 'body'],
     meta: {
       kinds: ['nbus', 'pebus'],
       bus: {
@@ -10229,8 +10229,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-3',
-    o: 202916,
-    n: 240140
+    o: 203372,
+    n: 240592
   },
   {
     id: 'iek-shni-6x9-6',
@@ -10244,7 +10244,7 @@ export const LIBMODELS = [
     file: 'iek-shni-6x9-6.kmb',
     bbox: [0, -45.35, -6, 88.5, 0, 6],
     tris: 8008,
-    parts: ['body'],
+    parts: ['ins', 'body'],
     meta: {
       kinds: ['nbus', 'pebus'],
       bus: {
@@ -10331,8 +10331,8 @@ export const LIBMODELS = [
       }
     ],
     pk: 'electrical-din-3',
-    o: 443056,
-    n: 72712
+    o: 443964,
+    n: 73184
   },
   {
     id: 'kleg-100',
@@ -10569,7 +10569,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 111620,
+    o: 111708,
     n: 254620
   },
   {
@@ -29984,7 +29984,7 @@ export const LIBMODELS = [
     file: 'tdm-bus-n-8x12-8.kmb',
     bbox: [0, -34.8, -6.25, 95, 0, 6.25],
     tris: 12293,
-    parts: ['body'],
+    parts: ['ins', 'body'],
     meta: {
       kinds: ['nbus', 'pebus'],
       bus: {
@@ -30092,7 +30092,7 @@ export const LIBMODELS = [
     ],
     pk: 'electrical-din-5',
     o: 0,
-    n: 111620
+    n: 111708
   },
   {
     id: 'tece-033000699',
@@ -42088,7 +42088,7 @@ export const LIBMODELS = [
     },
     ports: [],
     pk: 'electrical-din-5',
-    o: 381288,
+    o: 381376,
     n: 2024
   },
   {
@@ -42134,7 +42134,7 @@ export const LIBMODELS = [
     def: true,
     file: 'viega-multiplex.kmb',
     bbox: [-386.5, -62.4, -148.55, 287.05, 37.9, 570.35],
-    tris: 17942,
+    tris: 14037,
     parts: ['sif', 'head', 'pipe'],
     meta: {
       head: {
@@ -42146,17 +42146,25 @@ export const LIBMODELS = [
       siphon: {
         x0: -76.6,
         x1: 286.7,
+        y0: -59.2,
+        y1: 37.9,
         z0: -148.1
       },
       overflow: {
         dx: -353,
         dz: 532
+      },
+      ovf: {
+        r: 16,
+        sif: [-76.6, -0.1, -48.2],
+        stub: [-116.6, 0, -48.2],
+        head: [-352.7, -8.1, 421.8]
       }
     },
     ports: [],
     pk: 'plumbing-angv',
     o: 244320,
-    n: 167876
+    n: 132500
   },
   {
     id: 'viega-vario-70',
@@ -42244,20 +42252,20 @@ export const LIBPACKS = {
     h: 'ff83cd5425c5c61e'
   },
   'electrical-din-2': {
-    n: 442156,
-    h: '374746fdf97395b6'
+    n: 443092,
+    h: '958a1f72bdcac55b'
   },
   'electrical-din-3': {
-    n: 515768,
-    h: '89f8782e1d8ef5fd'
+    n: 517148,
+    h: 'd7e2e0c7756782bf'
   },
   'electrical-din-4': {
     n: 511068,
     h: '1d57fa02c2285d71'
   },
   'electrical-din-5': {
-    n: 383312,
-    h: 'ad502ad0cc26d746'
+    n: 383400,
+    h: '7fbe4263aa0b4ce3'
   },
   'furniture-cap': {
     n: 134420,
@@ -42340,8 +42348,8 @@ export const LIBPACKS = {
     h: '9aaf914cddc10f69'
   },
   'plumbing-angv': {
-    n: 430716,
-    h: 'f31b2f1112179e8d'
+    n: 395340,
+    h: '7a0949c6085d8b91'
   },
   'plumbing-dmach': {
     n: 329732,

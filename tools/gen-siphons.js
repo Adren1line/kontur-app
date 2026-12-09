@@ -348,7 +348,21 @@ if (want('multiplex')) {
   );
   const ovT = pick(o, comps, 'mat0', [1]);
   const head = cut(ovT, 2, 470);
-  const pipeT = head.lo.concat(pick(o, comps, 'mat1', 'all'), pick(o, comps, 'mat2', 'all'));
+  const pipeAll = head.lo.concat(pick(o, comps, 'mat1', 'all'), pick(o, comps, 'mat2', 'all'));
+  // the overflow tube of the kit (a straight run from the siphon, a bend, a slanted corrugated tube up to the cover) does not fit the bath of the program (the cover is 15 mm from the drain, not 353):
+  // only the sleeve at the siphon (up to STUB mm from its end) is kept as the part `pipe`; the rest of the way is a tube of the same radius laid by the program between the ports (plumbing/baths.js)
+  const STUB = 40;
+  const ring = (tris, ax, c, tol) => {
+    // the centre and the radius of the vertices of the triangles on the plane axis = c (the section of a tube)
+    const pts = [].concat(...tris).filter(p => Math.abs(p[ax] - c) <= tol);
+    const k = [0, 1, 2].filter(a => a !== ax);
+    const mid = a => (Math.min(...pts.map(p => p[a])) + Math.max(...pts.map(p => p[a]))) / 2;
+    const rad = a => (Math.max(...pts.map(p => p[a])) - Math.min(...pts.map(p => p[a]))) / 2;
+    return { c: [0, 1, 2].map(a => (a === ax ? c : mid(a))), r: Math.max(rad(k[0]), rad(k[1])) };
+  };
+  const endCut = 288 - 106.6 - STUB; // file x of the cut (the sleeve end of the pipe is at x = -106.6 of the model)
+  // the kit is exploded (30 mm between the pieces): the sleeve is moved 30 mm to the siphon, so that it sits in the socket without a gap
+  const pipeT = move(cut(pipeAll, 0, endCut).hi, [30, 0, 0]);
   const hb = bbox(head.hi);
   const pieces = [
     { mat: 'sif', col: '#eceff1', tag: 'Сифон Viega Multiplex: корпус и выпуск', tris: simp(sifT, 9000) },
@@ -358,6 +372,11 @@ if (want('multiplex')) {
   for (const p of pieces) p.part = { id: p.mat, tag: p.tag, select: { mat: p.mat } };
   const sb = bbox(sifT);
   const O = [288, 582, 48.2];
+  const rel = p => p.map((v, a) => +(v - O[a]).toFixed(1));
+  // the ports of the overflow tube, read off the geometry (file frame, shown relative to O): the inlet of the siphon, the end of the sleeve of the pipe, the lower mouth of the cover
+  const inl = ring(sifT, 0, sb.lo[0], 0.5); // the socket of the siphon: its mouth faces -x
+  const stub = ring(pipeT, 0, endCut + 30, 0.01); // the section of the pipe at the end of the kept sleeve (after the move)
+  const mouth = ring(head.hi, 2, hb.lo[2], 1.5); // the tube of the cover leaves it downwards
   emit(
     base(
       'viega-multiplex',
@@ -378,9 +397,19 @@ if (want('multiplex')) {
         siphon: {
           x0: +(sb.lo[0] - O[0]).toFixed(1),
           x1: +(sb.hi[0] - O[0]).toFixed(1),
+          y0: +(sb.lo[1] - O[1]).toFixed(1),
+          y1: +(sb.hi[1] - O[1]).toFixed(1),
           z0: +(sb.lo[2] - O[2]).toFixed(1)
         },
-        overflow: { dx: -353, dz: 532 }
+        overflow: { dx: -353, dz: 532 },
+        // the overflow tube: r — the radius of the tube of the kit, `sif` — the mouth of the siphon (the tube enters it going +x), `stub` — the end of the sleeve kept in the part `pipe`
+        // (the tube goes on from there along -x), `head` — the mouth of the tube of the cover (the tube comes to it from below); all in the frame of the model
+        ovf: {
+          r: +stub.r.toFixed(1),
+          sif: rel(inl.c),
+          stub: rel(stub.c),
+          head: rel(mouth.c)
+        }
       }
     ),
     pieces,

@@ -24,6 +24,7 @@ import {
 import { LP, devF, devS } from '../routing/index.js';
 import { cR, esc, hexOk } from '../uikit/index.js';
 import { CHR, FIXK } from './fixtures.js';
+import { gofra, partHex } from './plumb-parts.js';
 
 /* baths: встраиваемые (экран / обстройка с плиткой / на ножках) и отдельностоящие (овал / прямоугольная)
    local: x along the length (centre), y from the wall (0) to the front (d), z up from the floor */
@@ -269,7 +270,7 @@ function bathShell(mb, c, col, free) {
     // a free-standing bath has a floor outlet of its own (not the kit for built-in baths): only the plate of the drain
     mb.tag('Слив-перелив');
     mb.cyl(D.x, D.y, h - dep - 1, h - dep + 1.5, 30, '#c7ccd2', 24);
-  } else bathSiphonPut(mb, D, h - dep, h - 95);
+  } else bathSiphonPut(mb, D, h - dep, h - 95, c);
   mb.smooth(false);
   return { dep, bx };
 }
@@ -293,20 +294,107 @@ function bathCarezza(mb, c) {
 /** The record of the siphon kit of the bath (library type bsif: Viega Multiplex) or null. */
 const bathSiphonRec = () => libModelsOf('plumbing', 'bsif')[0] || null;
 /**
- * The drain and overflow kit of a built-in bath from the model of the manufacturer: the siphon with the strainer under the drain D (the top of the strainer at the bowl bottom zb, the outlet
- * elbow towards the middle of the bath) and the cover of the overflow on the wall of the bowl at (D.ox, D.oy, zo), its face to the inside of the bath. The model is a rigid kit: its overflow
- * is 353 mm from the drain and 532 mm over it (meta.overflow), the bath of the program has them closer, so the tube of the model between the siphon and the cover is not drawn. Nothing is drawn until the model is loaded.
+ * Where the parts of the overflow tube of the siphon kit stand for the drain D, the bowl bottom zb, the overflow height zo and the box of the bath box = [x0, x1, y0, y1] (the frame of the bath): the whole kit
+ * (siphon, sleeve, hose, cover) lies inside that box. The siphon is turned about the vertical axis of the drain by a multiple of 90° (`th`) — the one that keeps its body in the box and gives the shortest hose.
+ * Result: `S` — the mouth of the siphon, `E` — the end of the sleeve (the part `pipe` of the model, it sits in the mouth), `u` — the direction from S to E, `H` — the lower mouth of the cover, `r` — the radius of the tube
+ * of the kit, `map(px, py, pz)` — the place of a point of the siphon and of the sleeve, `sw` — the side of the cover, `route` — the centre line of the hose between E and H (corners, rounded by `gofra`): from the sleeve
+ * under the bowl (z of the sleeve) to the column at the end wall (as near to it as the radius of the hose allows), up the column to 3 R under the cover, along the wall to the cover and up into its mouth; when the cover
+ * is behind the sleeve the column is reached after the turn and the hose runs along the wall above the bowl bottom. Returns null until the model is loaded.
  */
-function bathSiphonPut(mb, D, zb, zo) {
-  const r = bathSiphonRec(),
-    M = r && libModel(r.id);
-  if (!M) return;
-  const sx = D.x < 0 ? 1 : -1; // towards the middle of the bath along x
-  libModelPut(mb, M, ['sif'], (px, py, pz) => [D.x + sx * px, D.y + py, zb + 1.5 + pz], sx < 0);
-  const hd = r.meta.head,
-    xf = r.bbox[0]; // the face of the cover: the least x of the model
-  const sw = D.ox < 0 ? 1 : -1; // the inside of the bath at the overflow
+function bathSiphonPorts(D, zb, zo, box) {
+  const rec = bathSiphonRec(),
+    M = rec && libModel(rec.id);
+  if (!M || !rec.meta.ovf) return null;
+  const ov = rec.meta.ovf,
+    hd = rec.meta.head,
+    sb = rec.meta.siphon;
+  const sw = D.ox < 0 ? 1 : -1,
+    xf = rec.bbox[0],
+    r = ov.r,
+    R = 30;
+  const H = [D.ox - sw * (ov.head[0] - xf), D.oy + ov.head[1] - hd.y, zo + ov.head[2] - hd.z];
+  const lim = [box[0] + r, box[1] - r, box[2] + r, box[3] - r];
+  const over = p => Math.max(0, lim[0] - p[0], p[0] - lim[1], lim[2] - p[1], p[1] - lim[3]);
+  // the column at the end wall: OUT mm behind the mouth of the cover, not nearer to the wall than the radius of the hose
+  const OUT = 110,
+    gx = sw > 0 ? Math.min(H[0], Math.max(H[0] - OUT, lim[0])) : Math.max(H[0], Math.min(H[0] + OUT, lim[1]));
+  const T = [gx, H[1]];
+  let best = null;
+  for (let k = 0; k < 4; k++) {
+    const th = (k * Math.PI) / 2,
+      cs = Math.round(Math.cos(th)),
+      sn = Math.round(Math.sin(th));
+    const map = (px, py, pz) => [D.x + cs * px - sn * py, D.y + sn * px + cs * py, zb + 1.5 + pz];
+    const S = map(...ov.sif),
+      E = map(...ov.stub);
+    const u = [
+      (E[0] - S[0]) / Math.hypot(E[0] - S[0], E[1] - S[1]),
+      (E[1] - S[1]) / Math.hypot(E[0] - S[0], E[1] - S[1])
+    ];
+    // the body of the siphon (its box) in the box of the bath
+    let bad = 0;
+    for (const px of [sb.x0, sb.x1])
+      for (const py of [sb.y0, sb.y1]) {
+        const q = map(px, py, 0);
+        bad = Math.max(bad, box[0] - q[0], q[0] - box[1], box[2] - q[1], q[1] - box[3]);
+      }
+    const zj = Math.max(E[2] + 3 * R, H[2] - 3 * R),
+      A = [E[0] + u[0] * R, E[1] + u[1] * R, E[2]];
+    // the first move from A is across the sleeve (to the line of the column); the move along it comes after the rise when it goes back
+    const ax = Math.abs(u[0]) > 0.5 ? 0 : 1,
+      bx = 1 - ax;
+    const B = [0, 0, E[2]];
+    B[ax] = A[ax];
+    B[bx] = T[bx];
+    const ahead = (T[ax] - A[ax]) * u[ax] >= 0;
+    const route = [E, A, B];
+    if (ahead) route.push([T[0], T[1], E[2]], [T[0], T[1], zj]);
+    else route.push([B[0], B[1], zj], [T[0], T[1], zj]);
+    route.push([H[0], H[1], zj], H);
+    const ok = route.map(over).reduce((m, v) => Math.max(m, v), 0);
+    let len = 0;
+    for (let i = 1; i < route.length; i++) len += Math.hypot(...route[i].map((v, a) => v - route[i - 1][a]));
+    const cand = { th, map, S, E, u, route, bad: Math.max(bad, ok), len };
+    if (!best || cand.bad < best.bad - 0.5 || (Math.abs(cand.bad - best.bad) <= 0.5 && cand.len < best.len))
+      best = cand;
+  }
+  return { ...best, H, r, sw, xf, R, M, rec, box };
+}
+/**
+ * The drain and overflow kit of a built-in bath from the model of the manufacturer: the siphon with the strainer under the drain D (the top of the strainer at the bowl bottom zb, turned about the vertical axis
+ * so that the kit stays inside the bath; its sleeve of the overflow tube — the part `pipe` — sits in its mouth) and the cover of the overflow on the wall of the bowl at (D.ox, D.oy, zo), its face to the inside
+ * of the bath. The model is a rigid exploded kit: its cover is 353 mm from the drain and 532 mm over it (meta.overflow), the bath of the program has them closer, so the rest of the overflow tube between the sleeve
+ * and the mouth of the cover is laid by the program (bathSiphonPorts): a corrugated hose (`gofra`, as the siphon of a basin) of the radius of the model (meta.ovf.r) in the colour of its pipe. `c` — the config of the bath
+ * (its box). Nothing is drawn until the model is loaded.
+ */
+function bathSiphonPut(mb, D, zb, zo, c) {
+  const P = bathSiphonPorts(D, zb, zo, [-c.w / 2, c.w / 2, 0, c.d]);
+  if (!P) return;
+  const { M, rec, sw, xf } = P;
+  libModelPut(mb, M, ['sif', 'pipe'], P.map);
+  const hd = rec.meta.head;
   libModelPut(mb, M, ['head'], (px, py, pz) => [D.ox - sw * (px - xf), D.oy + py - hd.y, zo + pz - hd.z], sw > 0);
+  mb.tag('Труба перелива');
+  gofra(mb, P.route, P.r, partHex(M, 'pipe'), P.R);
+  mb.tag('');
+}
+/**
+ * The place of the face of the overflow cover on the end wall of a corner or asymmetric bowl: the wall at the height of the cover (the first ring of the bowl, scaled about the middle of the inner outline)
+ * crossed by the line y = oy on the side of `ox0` (the former point, kept when the line does not cross it); the cover sits 40 mm deep as on the rectangular bath (its body goes into the wall).
+ */
+function bathWallX(c, oy, ox0) {
+  const I = bathOutline(c, 55, true),
+    cx = I.reduce((a, p) => a + p[0], 0) / I.length,
+    cy = I.reduce((a, p) => a + p[1], 0) / I.length;
+  const Q = I.map(p => [cx + (p[0] - cx) * 0.97, cy + (p[1] - cy) * 0.97]);
+  const xs = [];
+  for (let i = 0; i < Q.length; i++) {
+    const a = Q[i],
+      b = Q[(i + 1) % Q.length];
+    if ((a[1] - oy) * (b[1] - oy) < 0) xs.push(a[0] + ((b[0] - a[0]) * (oy - a[1])) / (b[1] - a[1]));
+  }
+  if (!xs.length) return ox0;
+  return ox0 < 0 ? Math.min(...xs) + 40 : Math.max(...xs) - 40;
 }
 /** Drain and overflow positions (local). */
 function bathDrain(c) {
@@ -320,11 +408,11 @@ function bathDrain(c) {
   }
   if (c.shape === 'corner') {
     const W = Math.min(w, d);
-    return { x: -w / 2 + W * 0.42, y: W * 0.42, ox: -w / 2 + W * 0.25, oy: W * 0.25 };
+    return { x: -w / 2 + W * 0.42, y: W * 0.42, ox: bathWallX(c, W * 0.25, -w / 2 + W * 0.25), oy: W * 0.25 };
   }
   if (c.shape === 'asymL' || c.shape === 'asymR') {
     const m = c.shape === 'asymR' ? -1 : 1;
-    return { x: m * (-w * 0.12), y: d * 0.45, ox: m * (-w / 2 + 120), oy: d * 0.45 };
+    return { x: m * (-w * 0.12), y: d * 0.45, ox: bathWallX(c, d * 0.45, m * (-w / 2 + 120)), oy: d * 0.45 };
   }
   const x = -w / 2 + (free ? w * 0.32 : 150) + (free ? 0 : -w * 0.06);
   return { x, y: d / 2, ox: -w / 2 + 55 + 8, oy: d / 2 };

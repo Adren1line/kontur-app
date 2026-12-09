@@ -36,6 +36,7 @@ import {
   HW_RUN_UP,
   HW_SPACER_ADD,
   hwBoxFits,
+  hwBoxFrontNote,
   hwCupPockets,
   hwDoorDamperRows,
   hwDoorMotion,
@@ -1313,8 +1314,12 @@ export function cwChecks(e, G = cwGeom(e)) {
       if (z.k === 'lift' && (iw < 600 || iw > 1150))
         W('bad', `С${S_.gi}: пантограф выпускается на ширину 600–1150 мм, у секции ${Math.round(iw)}.`);
       if (z.k === 'drawers' && z.z1 > 1300) W('warn', `С${S_.gi}: ящики выше 1300 мм неудобны — опустите зону.`);
-      if (z.k === 'drawers' && z.n && z.h / z.n < 120)
-        W('warn', `С${S_.gi}: ящик высотой ${Math.round(z.h / z.n)} мм — минимум 120.`);
+      if (z.k === 'drawers' && z.n) {
+        const tb = hwBoxFrontNote(c.drawer, z.h / z.n);
+        if (tb) W('warn', `С${S_.gi}: ${tb}.`);
+        else if (c.drawer !== 'tandembox' && z.h / z.n < 120)
+          W('warn', `С${S_.gi}: ящик высотой ${Math.round(z.h / z.n)} мм — минимум 120.`);
+      }
     }
     if (S_.sp && (S_.sp.L || S_.sp.R) && Math.max(S_.sp.L, S_.sp.R) <= 3 * c.t) {
       const reach = Math.max(S_.sp.reachL || 0, S_.sp.reachR || 0);
@@ -1383,7 +1388,12 @@ export function cwChecks(e, G = cwGeom(e)) {
         }
       }
     }
-    if (f.kind === 'drawer' && h < 120) W('warn', `С${f.sec.gi}: фасад ящика ${Math.round(h)} мм — минимум 120.`);
+    if (f.kind === 'drawer') {
+      const tb = hwBoxFrontNote(c.drawer, h, f.NL || 450);
+      if (tb) W('warn', `С${f.sec.gi}: ${tb}.`);
+      else if (c.drawer !== 'tandembox' && h < 120)
+        W('warn', `С${f.sec.gi}: фасад ящика ${Math.round(h)} мм — минимум 120.`);
+    }
     if (f.kind === 'coupe') {
       if (w > 1200)
         W('warn', `Стена ${f.R.i + 1}: дверь-купе ${Math.round(w)} мм — шире 1200 тяжело катится, добавьте дверь.`);

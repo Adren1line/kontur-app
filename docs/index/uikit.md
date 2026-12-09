@@ -29,7 +29,7 @@ Building blocks of property panels: rows and groups, forms bound to paths in an 
 | `metaOf` | 177 | э | (commands 1, shell 1) |
 | `fieldLimit` | 185 | — | The largest \|value\| a number field accepts: data-max of the field, a coordinate (…x, …y) — 1e7 mm, any other field — 1e6 |
 | `initFormGuard` | 192 | э | Wires the page: a number field refuses NaN, Infinity and values beyond its limit (the old value comes back, a message is shown); the handle… (shell 1) |
-| `grpOpts` | 211 | э | (electrical 2) |
+| `grpOpts` | 211 | э | (electrical 3) |
 | `sysOpts` | 212 | э | (electrical 1, hvac 1) |
 | `openGroups` | 213 | э | (building 3, shell 2) |
 | `cS` | 214 | э | (building 1) |

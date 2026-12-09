@@ -29,7 +29,7 @@
       const ms = XT.cab.build3(e);
       let nv = 0;
       ms.traverse(m => m.geometry && m.geometry.attributes.position && (nv += m.geometry.attributes.position.count));
-      return JSON.stringify({ bill: cabHardware(e.cfg, R), chk: cabChecks(e.cfg, R), N: D.N, nv });
+      return JSON.stringify({ bill: cabHardware(e.cfg, R), chk: cabChecks(e, R), N: D.N, nv });
     };
     const a0 = snap();
     e.cfg.shelfFix = '';
@@ -88,12 +88,12 @@
     // the thickness of the shelf: 16 is in the passport (both views); 18 → a remark
     e.cfg.shelfFix = 'housing';
     e.cfg.t = 16;
-    ok(cabChecks(e.cfg, cabParts(e.cfg)).length === 0, '16: no remark');
+    ok(cabChecks(e, cabParts(e.cfg)).length === 0, '16: no remark');
     e.cfg.t = 18;
-    const ck = cabChecks(e.cfg, cabParts(e.cfg));
+    const ck = cabChecks(e, cabParts(e.cfg));
     ok(ck.length === 1 && ck[0][0] === 'warn' && /18 мм/.test(ck[0][1]), '18: a remark ' + JSON.stringify(ck));
     e.cfg.shelfFix = '';
-    ok(cabChecks(e.cfg, cabParts(e.cfg)).length === 0, 'pins: no remark');
+    ok(cabChecks(e, cabParts(e.cfg)).length === 0, 'pins: no remark');
     // a module without loose shelves: no supports, no pin row
     e.cfg.t = 16;
     e.cfg.shelfFix = 'cam';

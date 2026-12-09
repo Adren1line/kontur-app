@@ -4,7 +4,7 @@
  * Command engine: the command table CMDS of the core tools, command start/finish, point input, core commands
  * (line, rect, wall, device, wire, duct, opening, slab, insert, move, rotate, erase…).
  */
-import { S, ensureLayer, pickable, view } from '../../core/document.js';
+import { S, ensureLayer, pickable, view, visible } from '../../core/document.js';
 import { mapEnt, mapOffGroup } from '../../core/entity-geometry.js';
 import { D2R, TFONT, cin, ctx } from '../../core/env.js';
 import { P, add, ang, clamp, cross, dist, dot, fmt, len, mid, mul, nrm, rotP, segPt, sub } from '../../core/geom.js';
@@ -470,7 +470,7 @@ export function mkGrip(e, g) {
         tok = X && X.portsOf && X.followPorts ? X.portsOf(e) : null;
       Object.assign(e, g.apply(orig, p));
       if (tok) X.followPorts(e, tok);
-      if (e.type === 'dev') relinkWires();
+      if (e.type === 'dev' || (X && X.wirePort)) relinkWires();
       // a pipe pulled next to another one joins its row of modular clips
       if (e.type === 'pipe' && bundleSnap(e)) log('Труба пристроена к соседней в ряд модульных клипс');
       changed();
@@ -933,6 +933,24 @@ export function mkDevice(fam) {
     }
   };
 }
+/**
+ * The element (not a device) with the hook `wirePort` whose wire port lies within `tol` mm of the point `p` (a LED strip: its feed point):
+ * a wire started or ended there is joined to it (read through the hook of the type, R5/R7: no import of the owner). The nearest one wins.
+ * @param {{x:number,y:number}} p
+ * @param {number} [tol=30]
+ * @returns {{e:object, p:{x:number,y:number}}|null} the element and its port point
+ */
+function wirePortAt(p, tol = 30) {
+  let best = null;
+  for (const e of S.ents) {
+    const X = XT[e.type];
+    if (!X || !X.wirePort || !visible(e)) continue;
+    const q = X.wirePort(e);
+    const d = q ? dist(q.p, p) : Infinity;
+    if (d <= tol && (!best || d < best.d)) best = { e, p: P(q.p.x, q.p.y), d };
+  }
+  return best ? { e: best.e, p: best.p } : null;
+}
 function mkWire() {
   const pts = [];
   let grp = S.elec.cur || 1,
@@ -945,7 +963,7 @@ function mkWire() {
   // it was placed, so a cable from a box takes the consumer at the far end, else the group of the cables on the box.
   const grpNow = () => {
     if (gSet || !pts.length) return grp;
-    const endDev = p => devAt(p) || (jbPortAt(p) || {}).dev || null;
+    const endDev = p => devAt(p) || (jbPortAt(p) || {}).dev || (wirePortAt(p) || {}).e || null;
     const ends = [endDev(pts[0]), pts.length > 1 ? endDev(pts[pts.length - 1]) : null].filter(Boolean);
     const isBox = d => d.kind === 'jbox' || d.kind === 'jboxc';
     const own = ends.filter(d => d.kind !== 'panel' && !isBox(d) && d.group != null);
@@ -1007,6 +1025,17 @@ function mkWire() {
         jb = !b && jbPortAt(pts[pts.length - 1]);
       if (ja) a = ja.dev;
       if (jb) b = jb.dev;
+      // the ends at the wire port of an element (a LED strip: the feed point): the wire is joined to it and ends exactly at the port
+      const la = !a && wirePortAt(pts[0]),
+        lb = !b && wirePortAt(pts[pts.length - 1]);
+      if (la) {
+        a = la.e;
+        pts[0] = la.p;
+      }
+      if (lb) {
+        b = lb.e;
+        pts[pts.length - 1] = lb.p;
+      }
       const base = {
         type: 'wire',
         pts: pts.slice(),
@@ -1022,6 +1051,9 @@ function mkWire() {
       };
       const r = resolveSw();
       addEnt({ ...base, sw: r ? { dev: r.dev, key: r.key } : null });
+      // a strip with no group takes the group of the wire that is joined to it (the load goes to the group of the panel)
+      for (const l of [la, lb]) if (l && l.e.group == null) l.e.group = base.group;
+      if (la || lb) changed();
       if (r)
         log(`Привязан к выключателю №${r.dev}, кл.${r.label}. Другая клавиша — опция [Клавиша] или свойства провода.`);
     }

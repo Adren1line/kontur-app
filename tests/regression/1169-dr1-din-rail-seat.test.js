@@ -109,8 +109,15 @@
       near(s2.y, yM + 70, 0.5, r.id + ': the floor of the groove is on the flange faces of the rail');
       if (!bar) near(s2.z, 0, 0.5, r.id + ': the groove is on the axis of the rail');
       else {
-        const zz = V.map(v => v[2]);
-        near((Math.min(...zz) + Math.max(...zz)) / 2, 0, 0.6, r.id + ': the bar is on the axis of the row');
+        // a bar with the groove across it (ШНИ, TDM) stands upright across the rail (ew3): the groove (meta.rail.x, checked on the geometry above) is on the
+        // axis of the rail, the bar reaches up by rail.x and down by the rest, the insulator is in the middle of its place
+        const zz = V.map(v => v[2]),
+          xx = pos.filter((_, i) => i % 3 === 0);
+        if (R.axis === 'z') {
+          near(Math.max(...zz), R.x, 0.3, r.id + ': the top end of the bar is rail.x above the axis of the rail');
+          near(-Math.min(...zz), r.meta.w - R.x, 0.3, r.id + ': the bottom end is the rest under the axis');
+          near((Math.min(...xx) + Math.max(...xx)) / 2, 50 + w / 2, 0.6, r.id + ': the insulator in the middle of its place');
+        } else near((Math.min(...zz) + Math.max(...zz)) / 2, 0, 0.6, r.id + ': the bar is on the axis of the row');
       }
       n++;
     }

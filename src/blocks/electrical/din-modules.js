@@ -151,28 +151,59 @@ export function busPick(k, mods) {
   const need = Math.ceil(busNeed(mods, k) / cnt);
   return L.find(r => r.meta.bus.n >= need) || L[L.length - 1];
 }
-/** Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm). */
+/** Colour of the insulator of a bus bar by its role (marking: N blue, PE yellow-green); the same colours as in the drawing (`moduleSvg`). */
+const BUS_COL = { nbus: '#2f6fd6', pebus: '#b9c22e' };
+/**
+ * True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ,
+ * TDM), so the bar stands perpendicular to the horizontal rail and the rail passes through the groove. A bar without the groove (PEN on
+ * posts) lies along the row.
+ * @param {{meta?: object}|null} rec library record of a bar
+ * @returns {boolean}
+ */
+function busVertical(rec) {
+  const r = rec && rec.meta && rec.meta.rail;
+  return !!(r && r.axis === 'z');
+}
+/**
+ * Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm).
+ * An upright bar takes the width of its insulator along the rail (`meta.bh`), a bar along the row — its length (`meta.w`).
+ */
 export function busModules(rec) {
-  return Math.max(1, Math.ceil((rec.meta.w + 0.2) / 17.5));
+  return Math.max(1, Math.ceil(((busVertical(rec) ? rec.meta.bh : rec.meta.w) + 0.2) / 17.5));
+}
+/**
+ * How far an upright bar reaches above and below the axis of the rail, mm: the groove of the insulator is on the axis, the screws run from
+ * the top end (screw 1) down. null for a bar along the row.
+ * @param {{meta?: object}|null} rec library record of a bar
+ * @returns {{up: number, down: number}|null}
+ */
+export function busReach(rec) {
+  return busVertical(rec) ? { up: rec.meta.rail.x, down: rec.meta.w - rec.meta.rail.x } : null;
 }
 /**
  * The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from
- * the axis of the rail): [{ x, y (the face the ring lug lies on), z, dx (to the next screw) }], left to right.
+ * the axis of the rail): [{ x, y (the face the ring lug lies on), z, dx (to the next screw, mm along the bar) }], left to right (an upright bar —
+ * from the top down).
  */
 export function busScrews(rec, x0, zr, yM) {
   const P = (rec.ports || []).filter(p => p.s === 'screw');
   const sd = railSeat(rec);
+  const up = busVertical(rec);
+  const xc = x0 + 0.1 + (busModules(rec) * 17.5 - 0.2) / 2;
   return P.map((p, i) => ({
-    x: x0 + 0.1 + p.p[0],
+    x: up ? xc + p.p[2] : x0 + 0.1 + p.p[0],
     y: yM + DIN_D + p.p[1] - sd.y,
-    z: zr + p.p[2] - sd.z,
-    dx: i + 1 < P.length ? P[i + 1].p[0] - p.p[0] : 0
+    z: up ? zr + rec.meta.rail.x - p.p[0] : zr + p.p[2] - sd.z,
+    dx: i + 1 < P.length ? Math.abs(P[i + 1].p[0] - p.p[0]) : 0
   }));
 }
 /**
- * A bus bar N / PE from the library model (the model of `busPick`): at its true size, the left edge of the insulator at the left of
- * the place; the rail seat at y = yM + 70. A model with `meta.posts` (PEN: the file has no insulators) gets two dark posts under the
- * bar. Until the model is loaded a plain block of its size stands in its place.
+ * A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove
+ * across it (ШНИ, TDM: `busVertical`) stands upright across the rail: the groove of its insulator on the axis of the rail, the insulator in
+ * the middle of its place, the screws from the top end down. A bar along the row (PEN) has the left edge at the left of the place; a model
+ * with `meta.posts` (PEN: the file has no insulators) gets two posts under the bar. The insulator (part `ins`, and the posts) is coloured by
+ * the role of the bar (`BUS_COL`: N blue, PE yellow-green), the bar and the screws keep the colour of the model. Until the model is loaded
+ * a plain block of its size stands in its place.
  */
 function busModel3D(mb, k, rec, x0, zr, yM) {
   mb.tag(k === 'nbus' ? 'Шина N' : 'Шина PE');
@@ -182,13 +213,22 @@ function busModel3D(mb, k, rec, x0, zr, yM) {
   }
   const m = libModel(rec.id);
   const M = rec.meta;
+  const up = busVertical(rec);
+  const xc = x0 + 0.1 + (busModules(rec) * 17.5 - 0.2) / 2;
   if (M.posts)
     for (const px of M.posts)
-      mb.box(x0 + 0.1 + px - 3, yM + DIN_D - M.stand, zr - 4, x0 + 0.1 + px + 3, yM + DIN_D, zr + 4, DMK);
-  if (!m) mb.box(x0 + 0.1, yM + DIN_D - M.bd, zr - M.bh / 2, x0 + 0.1 + M.w, yM + DIN_D, zr + M.bh / 2, BODY);
-  else {
+      mb.box(x0 + 0.1 + px - 3, yM + DIN_D - M.stand, zr - 4, x0 + 0.1 + px + 3, yM + DIN_D, zr + 4, BUS_COL[k]);
+  if (!m) {
+    if (up)
+      mb.box(xc - M.bh / 2, yM + DIN_D - M.bd, zr - M.rail.x, xc + M.bh / 2, yM + DIN_D, zr + M.w - M.rail.x, BODY);
+    else mb.box(x0 + 0.1, yM + DIN_D - M.bd, zr - M.bh / 2, x0 + 0.1 + M.w, yM + DIN_D, zr + M.bh / 2, BODY);
+  } else {
     const sd = railSeat(rec);
-    libModelPut(mb, m, ['body'], (x, y, z) => [x0 + 0.1 + x, yM + DIN_D + y - sd.y, zr + z - sd.z]);
+    const map = up
+      ? (x, y, z) => [xc + z, yM + DIN_D + y - sd.y, zr + M.rail.x - x]
+      : (x, y, z) => [x0 + 0.1 + x, yM + DIN_D + y - sd.y, zr + z - sd.z];
+    libModelPut(mb, m, ['body'], map);
+    if (m.parts.ins) libModelPut(mb, m, ['ins'], map, false, BUS_COL[k]);
   }
 }
 
@@ -513,13 +553,48 @@ export function duct3D(mb, xa, xb, zc, yB) {
   mb.lod('');
 }
 const esc_ = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-/** Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code. */
-export function moduleSvg(m, k, X, Y, w, hc, on, des) {
+/**
+ * Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code. rec — the library record
+ * of a bus bar (`busPick`): an upright bar (`busVertical`) is drawn standing across the rail, with the screws of the model.
+ */
+export function moduleSvg(m, k, X, Y, w, hc, on, des, rec) {
   const poles = modPoles(k, Math.round(w / 17.5)),
     pw = w / poles,
     xm = X + w / 2;
   if (k === 'nbus' || k === 'pebus') {
-    const col = k === 'nbus' ? '#2f6fd6' : '#b9c22e';
+    const col = BUS_COL[k];
+    if (busVertical(rec)) {
+      const rc = busReach(rec),
+        st = on ? '#5b8def' : '#5d656f';
+      // (strings, not a template: every number is the model's, the colours are constants)
+      let v =
+        '<rect x="' +
+        Number(xm - rec.meta.bh / 2) +
+        '" y="' +
+        Number(Y + 45 - rc.up) +
+        '" width="' +
+        Number(rec.meta.bh) +
+        '" height="' +
+        Number(rec.meta.w) +
+        '" rx="2" fill="' +
+        col +
+        '" stroke="' +
+        st +
+        '" stroke-width="' +
+        (on ? 2 : 0.6) +
+        '"/>';
+      for (const q of busScrews(rec, X, 0, 0))
+        v +=
+          '<circle cx="' +
+          Number(q.x) +
+          '" cy="' +
+          Number(Y + 45 - q.z) +
+          '" r="2.3" fill="#c9ced3" stroke="#5d656f" stroke-width="0.4"/>';
+      return (
+        v +
+        `<text x="${Number(xm)}" y="${Number(Y + 45 - rc.up - 3)}" font-size="7" fill="#2b2f35" text-anchor="middle">${k === 'nbus' ? 'N' : 'PE'}</text>`
+      );
+    }
     let s = `<rect x="${X + 1}" y="${Y + 36}" width="${w - 2}" height="18" rx="3" fill="${col}" stroke="${on ? '#5b8def' : '#5d656f'}" stroke-width="${on ? 2 : 0.6}"/>`;
     for (let x = X + 5; x < X + w - 2; x += 7)
       s += `<circle cx="${x}" cy="${Y + 45}" r="2.3" fill="#c9ced3" stroke="#5d656f" stroke-width="0.4"/>`;

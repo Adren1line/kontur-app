@@ -12,7 +12,7 @@
  * the same entity type: the single record stays here (the split is a later step).
  * Entity: { type:'dev', kind (key of DEVK), p, rot, z, group | sys + flow + size, blk, host, … } — see devices.js.
  */
-import { S, documentState } from '../../core/document.js';
+import { S, documentState, overlayVis, visible } from '../../core/document.js';
 import { P, dist } from '../../core/geom.js';
 import { NV, XT } from '../../core/xt.js';
 import { devDialogPanel } from '../../ui/properties.js';
@@ -20,7 +20,7 @@ import { byId, isKnauf } from '../building/index.js';
 import { placeOnWall } from '../commands/index.js';
 import { DEVK, devCenter, devR, groupOf, sysOf } from '../routing/index.js';
 import { esc, grpOpts, sysOpts } from '../uikit/index.js';
-import { drawDev } from '../view2d/index.js';
+import { captionBox, devTagSpec, drawDev } from '../view2d/index.js';
 import { buildDev3 } from '../view3d/index.js';
 import { devSetZ, devZEff } from './dev-height.js';
 import { blkSpec } from './devices-3d.js';
@@ -73,6 +73,12 @@ XT.dev = {
     }
   ],
   draw: (e, color, o) => drawDev(e, color, o),
+  /** Screen box of the group caption of the device (the same descriptor devTag draws); null — no caption drawn now. The LED callouts keep off it. */
+  labelBox: e => {
+    if (!visible(e) || overlayVis('cable') === 'off') return null;
+    const T = devTagSpec(e);
+    return T ? captionBox(T.t, T.s, T.font, T.align, T.base) : null;
+  },
   k3own: true,
   k3: e => [
     e.lc || 0,
