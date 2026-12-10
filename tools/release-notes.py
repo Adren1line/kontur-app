@@ -15,6 +15,12 @@ A_ = open(arch, encoding='utf8').read().rstrip() + '\n\n'
 B_ = open(bugs, encoding='utf8').read().rstrip() + '\n'
 if not E_.startswith('## ' + ver + ' — '):
     sys.exit('entry: первая строка должна быть «## ' + ver + ' — …»')
+# запись архитектуры — с тем же заголовком: без него следующий выпуск не найдёт якорь «## vPREV —» (v59.195–196)
+if not A_.startswith('## ' + ver + ' — '):
+    sys.exit('arch: первая строка должна быть «## ' + ver + ' — …» (пустой aNN.md тоже нельзя)')
+for path in ('CHANGELOG.md', 'ARCHITECTURE.md', 'docs/ROADMAP.md'):
+    if '## ' + prev + ' —' not in open(root + path, encoding='utf8').read():
+        sys.exit(path + ': нет записи «## ' + prev + ' —» — ничего не вставлено')
 
 
 def ins(path, anchor, text):

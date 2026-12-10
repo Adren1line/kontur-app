@@ -4390,6 +4390,26 @@
         "R13"
       ],
       "nav": true
+    },
+    {
+      "id": "nav-catalog-solidcraft",
+      "target": {
+        "kind": "block",
+        "name": "catalog"
+      },
+      "title": "Своя модель изделия из SolidCraft",
+      "when": "Модели производителя нет — построить в SolidCraft и подключить",
+      "where": ".claude/skills/solidcraft/SKILL.md, tools/sc-obj.js",
+      "how": "Python `solidcraft` (`sc.headless`, `sc.find`) или MCP владельца; мм, оси Контура, тело = часть; OBJ → `node tools/sc-obj.js <obj> models/src/<раздел>/<тип>/<id>/` → приём по `docs/MODELS.md`",
+      "tests": [
+        "1186-sc-obj.test.js"
+      ],
+      "rules": [
+        "R13",
+        "R14"
+      ],
+      "nav": true,
+      "from": "скилл solidcraft (2026-12-10)"
     }
   ]
 }

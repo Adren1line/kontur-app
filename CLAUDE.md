@@ -38,7 +38,8 @@
 
 - `release` — выпуск версии: заметки в `work/rel/`, `sh tools/quick-check.sh`, `sh tools/release.sh vНОВАЯ vПРЕДЫДУЩАЯ NN "сообщение"`, проверка CI;
 - `model-intake` — приём архива моделей производителей;
-- `accept-branch` — приём ветки исполнителя из `.claude/worktrees/<имя>` (`tools/merge-resolve.sh`).
+- `accept-branch` — приём ветки исполнителя из `.claude/worktrees/<имя>` (`tools/merge-resolve.sh`);
+- `solidcraft` — моделирование в SolidCraft (Python `solidcraft` или MCP на компьютере владельца) → STEP владельцу, OBJ + MTL (`tools/sc-obj.js`) в библиотеку моделей.
 
 История версий и план — `docs/ROADMAP.md`.
 
@@ -59,6 +60,7 @@
 | `node tools/boundaries.js --report` | нарушения границ блоков по видам и парам |
 | `npm run docs:blocks`, `npm run docs:index` | перегенерировать паспорта и указатель |
 | `node tools/atlas.js` | «Атлас проекта»: `dist/atlas.html` (ядро и блоки-«нейроны», хуки, зона влияния правки, дорожная карта); `--check` — актуальность, `npm run atlas` — то же |
+| `node tools/sc-obj.js <файл.obj> <папка>` | OBJ из SolidCraft → `model.obj` + `model.mtl` для приёма моделей (тело = материал) |
 | `sh tools/quick-check.sh` | все быстрые проверки одной командой (`--check` — ничего не переписывая) |
 | `sh tools/release.sh vНОВАЯ vПРЕДЫДУЩАЯ NN "сообщение"` | выпуск версии |
 

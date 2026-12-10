@@ -2256,5 +2256,8 @@
   ],
   "1185-pw1-bus-wire-loops.test.js": [
     "electrical"
+  ],
+  "1186-sc-obj.test.js": [
+    "catalog"
   ]
 }

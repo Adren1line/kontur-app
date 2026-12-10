@@ -1131,6 +1131,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.197 — моделирование в SolidCraft: скилл, переходник OBJ → OBJ + MTL
+
+`tools/sc-obj.js` (`convert`): OBJ SolidCraft (`o <тело>`, без материалов) → `model.obj` + `model.mtl`, тело = материал (приём моделей выбирает части по `usemtl`). Скилл `.claude/skills/solidcraft/SKILL.md`, раздел в `docs/MODELS.md`, роль `modeler`. Тест 1186.
+
+## v59.196 — импорт DWG 2004+ на странице с CSP через изолированного читателя
+
 `io/cad-import.js`: `evalBlocked()` — под CSP без `'unsafe-eval'` DWG 2004+ читается в изолированной странице `dwg-reader.html` (скрытый `<iframe sandbox="allow-scripts">`, origin `null`, `postMessage` с передачей `ArrayBuffer`, проверка `ev.source`/`ev.origin`, таймаут 30 с); своя CSP читателя (`tools/build.js` `readerHtml`: только CDN LibreDWG, `'wasm-unsafe-eval' 'unsafe-eval'`); `release-pages.sh` кладёт читатель рядом с `index.html`. Без CSP — прежний прямой путь, разбор `ldbToXe`/`xeToCad` общий. Тест 504.
 
 ## v59.195 — провода щита без пересечений
