@@ -81,28 +81,31 @@ Object graph of a drawing database built from a neutral CAD document (io/cad-doc
 | `cadFontFile` | 120 | — | File name of a font family for the table of text styles |
 | `hx` | 123 | в | Handle as upper-case hex (DXF) |
 
-### src/blocks/io/cad-import.js (685 строк)
+### src/blocks/io/cad-import.js (756 строк)
 
 Import of DWG and DXF drawings onto the plan
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ocsMir` | 32 | — | OCS → WCS for 2D entities: only the mirrored plane (0,0,-1) is common; other planes are projected |
-| `splinePts` | 34 | — | B-spline (or a curve through fit points) → points |
-| `mtextEmit` | 94 | — | MTEXT → lines of TEXT through the sink |
-| `xeEmit` | 117 | — | Expands xe records into a sink (inserts and block references recursively) |
-| `xeToCad` | 216 | — | Neutral drawing ({layers, blocks, ents, units}) → CAD document in millimetres |
-| `ldwgAsk` | 230 | — | Asks once per session before the DWG module is downloaded from the CDN (SEC-11): resolves true when the user agrees |
-| `libreDwg` | 255 | — |  |
-| `pt` | 264 | — |  |
-| `ldbEnt` | 267 | — | One LibreDWG entity → xe record (null — not drawn) |
-| `ldbToXe` | 408 | — | LibreDWG database → neutral drawing |
-| `cadFromFile` | 428 | в | File bytes (DWG or DXF) → CAD document |
-| `DWG_VERS` | 461 | в |  |
-| `scaleCad` | 472 | в | CAD document scaled about the origin (units conversion) |
-| `cadToPlan` | 495 | в | Puts a CAD document on the plan |
-| `wallsFromLines` | 605 | — | Selected lines / polylines of an imported plan → walls |
-| `wallsFromSelection` | 657 | э | Command «Стены по линиям»: the selected lines of an imported plan become walls of the matching thickness (shell 1) |
+| `ocsMir` | 33 | — | OCS → WCS for 2D entities: only the mirrored plane (0,0,-1) is common; other planes are projected |
+| `splinePts` | 35 | — | B-spline (or a curve through fit points) → points |
+| `mtextEmit` | 95 | — | MTEXT → lines of TEXT through the sink |
+| `xeEmit` | 118 | — | Expands xe records into a sink (inserts and block references recursively) |
+| `xeToCad` | 217 | — | Neutral drawing ({layers, blocks, ents, units}) → CAD document in millimetres |
+| `ldwgAsk` | 231 | — | Asks once per session before the DWG module is downloaded from the CDN (SEC-11): resolves true when the user agrees |
+| `evalBlocked` | 257 | — | True when the page forbids code from strings (the published page's CSP has no 'unsafe-eval'): LibreDWG (embind) cannot run here |
+| `libreDwg` | 265 | — |  |
+| `ldwgViaFrame` | 280 | — | DWG bytes → LibreDWG database through the isolated reader page `dwg-reader.html` (next to the page; built by tools/build.js with its own CS… |
+| `ldwgDb` | 327 | — | DWG 2004+ bytes → LibreDWG database: directly where the page may run code from strings (kontur.html, artifact), else in the isolated reader |
+| `pt` | 342 | — |  |
+| `ldbEnt` | 345 | — | One LibreDWG entity → xe record (null — not drawn) |
+| `ldbToXe` | 486 | — | LibreDWG database → neutral drawing |
+| `cadFromFile` | 509 | в | File bytes (DWG or DXF) → CAD document |
+| `DWG_VERS` | 532 | в |  |
+| `scaleCad` | 543 | в | CAD document scaled about the origin (units conversion) |
+| `cadToPlan` | 566 | в | Puts a CAD document on the plan |
+| `wallsFromLines` | 676 | — | Selected lines / polylines of an imported plan → walls |
+| `wallsFromSelection` | 728 | э | Command «Стены по линиям»: the selected lines of an imported plan become walls of the matching thickness (shell 1) |
 
 ### src/blocks/io/cad-record.js (678 строк)
 

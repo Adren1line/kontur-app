@@ -4,7 +4,8 @@
  * Import of DWG and DXF drawings onto the plan.
  *  · DXF — read here (io/dxf-read.js);
  *  · DWG 2000 — read here (io/dwg-read.js), offline;
- *  · DWG 2004…2018 — through LibreDWG (WebAssembly, GPL-3.0), loaded from the CDN only when such a file is opened.
+ *  · DWG 2004…2018 — through LibreDWG (WebAssembly, GPL-3.0), loaded from the CDN only when such a file is opened;
+ *    on the published page (CSP without 'unsafe-eval') the module runs in the isolated reader page dwg-reader.html (hidden sandboxed iframe).
  * Everything comes to one neutral list (xe records), inserts and dimension blocks are expanded, units
  * converted to millimetres, and the drawing lands on the plan as drafting entities (lines, polylines, arcs,
  * circles, texts, solid hatches) on layers «DWG · <layer>» — snappable, editable, switchable.
@@ -252,14 +253,91 @@ function ldwgAsk() {
     });
   });
 }
+/** True when the page forbids code from strings (the published page's CSP has no 'unsafe-eval'): LibreDWG (embind) cannot run here. */
+function evalBlocked() {
+  try {
+    new globalThis.Function('');
+    return false;
+  } catch (err) {
+    return true;
+  }
+}
 async function libreDwg() {
   if (LDWG) return LDWG;
-  if (!(await ldwgAsk())) throw new Error('модуль LibreDWG не загружен — импорт отменён');
   const mod = await import(/* @vite-ignore */ `${LDWG_BASE}/dist/libredwg-web.js`);
   const Lib = mod.LibreDwg || (mod.default && mod.default.LibreDwg);
   if (!Lib) throw new Error('модуль LibreDWG не найден');
   LDWG = await Lib.create(`${LDWG_BASE}/wasm`);
   return LDWG;
+}
+/**
+ * DWG bytes → LibreDWG database through the isolated reader page `dwg-reader.html` (next to the page; built by tools/build.js with its own
+ * CSP): a hidden `<iframe sandbox="allow-scripts">` (origin `null`), bytes go over postMessage as a transferred ArrayBuffer, the answer is
+ * `{k:'ok', db}` or `{k:'err', msg}`. Both sides check the sender: here `event.source` is the frame's window and `event.origin` is `'null'`.
+ * @param {ArrayBuffer} buf bytes of the DWG file (transferred, unusable afterwards)
+ * @returns {Promise<object>} the database as returned by `LibreDwg.convert`
+ */
+function ldwgViaFrame(buf) {
+  return new Promise((res, rej) => {
+    const fr = document.createElement('iframe');
+    fr.setAttribute('sandbox', 'allow-scripts');
+    fr.style.display = 'none';
+    const id = Date.now() + '-' + Math.random().toString(36).slice(2);
+    let tReady = 0,
+      tAll = 0,
+      fin = false;
+    const done = (err, db) => {
+      if (fin) return;
+      fin = true;
+      clearTimeout(tReady);
+      clearTimeout(tAll);
+      window.removeEventListener('message', on);
+      fr.remove();
+      err ? rej(err) : res(db);
+    };
+    const on = ev => {
+      if (ev.source !== fr.contentWindow || ev.origin !== 'null') return;
+      const m = ev.data || {};
+      if (m.k === 'ready') {
+        clearTimeout(tReady);
+        try {
+          fr.contentWindow.postMessage({ k: 'read', id, bytes: buf }, '*', [buf]);
+        } catch (err) {
+          done(new Error('не удалось передать файл читателю DWG: ' + (err.message || err)));
+        }
+      } else if (m.id === id && m.k === 'ok') done(null, m.db);
+      else if (m.id === id && m.k === 'err') done(new Error('читатель DWG: ' + m.msg));
+    };
+    window.addEventListener('message', on);
+    tReady = setTimeout(
+      () =>
+        done(
+          new Error(
+            'страница-читатель dwg-reader.html не отвечает (нет рядом со страницей или нет доступа к cdn.jsdelivr.net)'
+          )
+        ),
+      30000
+    );
+    tAll = setTimeout(() => done(new Error('читатель DWG не ответил за 5 минут')), 300000);
+    fr.src = new URL('dwg-reader.html', location.href).href;
+    document.body.appendChild(fr);
+  });
+}
+/** DWG 2004+ bytes → LibreDWG database: directly where the page may run code from strings (kontur.html, artifact), else in the isolated reader. */
+async function ldwgDb(u) {
+  if (!(await ldwgAsk())) throw new Error('модуль LibreDWG не загружен — импорт отменён');
+  const buf = u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
+  if (evalBlocked()) return ldwgViaFrame(buf);
+  const L = await libreDwg();
+  const dwg = L.dwg_read_data(buf, 0);
+  if (!dwg) throw new Error('LibreDWG не смог прочитать файл');
+  try {
+    return L.convert(dwg);
+  } finally {
+    try {
+      L.dwg_free(dwg);
+    } catch (err) {}
+  }
 }
 const pt = v => (v ? [+v.x || 0, +v.y || 0, +v.z || 0] : [0, 0, 0]);
 const R2D = 180 / Math.PI;
@@ -416,6 +494,9 @@ function ldbToXe(db) {
       base: pt(b.basePoint),
       ents: (b.entities || []).map(ldbEnt).filter(Boolean)
     });
+  // LibreDWG answers broken bytes with an empty database instead of an error (its message goes to the console only)
+  if (!layers.size && !blocks.size && !(db.entities || []).length)
+    throw new Error('в файле DWG не нашлось данных чертежа — файл повреждён или обрезан');
   return {
     layers,
     blocks,
@@ -443,17 +524,7 @@ export async function cadFromFile(name, bytes) {
     cad.via = 'DWG 2000';
     return cad;
   }
-  const L = await libreDwg();
-  const dwg = L.dwg_read_data(u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength), 0);
-  if (!dwg) throw new Error('LibreDWG не смог прочитать файл');
-  let db;
-  try {
-    db = L.convert(dwg);
-  } finally {
-    try {
-      L.dwg_free(dwg);
-    } catch (err) {}
-  }
+  const db = await ldwgDb(u);
   const cad = xeToCad(ldbToXe(db));
   cad.via = `DWG ${DWG_VERS[ver] || ver} (LibreDWG)`;
   return cad;

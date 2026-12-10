@@ -104,7 +104,7 @@
 | `src/blocks/io/cad-doc.js` | 376 | Neutral CAD document — the exchange model between Контур and DXF/DWG |
 | `src/blocks/io/cad-export.js` | 964 | Export to DWG (AutoCAD 2000) and DXF: the plan of a level or of all levels, the sheets, the furniture drawings, the drilling of the parts for CNC machines, the… |
 | `src/blocks/io/cad-graph.js` | 123 | Object graph of a drawing database built from a neutral CAD document (io/cad-doc.js): every table, record, dictionary, layout and entity gets a handle and an o… |
-| `src/blocks/io/cad-import.js` | 685 | Import of DWG and DXF drawings onto the plan |
+| `src/blocks/io/cad-import.js` | 756 | Import of DWG and DXF drawings onto the plan |
 | `src/blocks/io/cad-record.js` | 678 | A stand-in for CanvasRenderingContext2D that records vector geometry into a CAD document |
 | `src/blocks/io/dwg-bits.js` | 425 | Bit-level primitives of the DWG format (R13–R2000): bit stream writer and reader, bit-coded numbers (BS, BL, BD, DD), modular chars/shorts, handle references,… |
 | `src/blocks/io/dwg-read.js` | 1037 | Reader of DWG files AutoCAD R2000 (AC1015) — the format Контур writes |
@@ -124,7 +124,7 @@
 | `src/blocks/io/save-contents.js` | 94 | What goes into a project file beyond what is seen on the plan (SEC-13): before «Сохранить проект…» and «Экспорт проекта в JSON…» a window lists it — AR notes w… |
 | `src/blocks/io/svg-cad.js` | 433 | SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in sheet millimetres) → CAD document |
 
-Итого: 23 модулей, 10227 строк.
+Итого: 23 модулей, 10298 строк.
 <!-- auto:end -->
 
 ## Инварианты

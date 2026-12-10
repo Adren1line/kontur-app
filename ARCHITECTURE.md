@@ -1131,6 +1131,14 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+`io/cad-import.js`: `evalBlocked()` — под CSP без `'unsafe-eval'` DWG 2004+ читается в изолированной странице `dwg-reader.html` (скрытый `<iframe sandbox="allow-scripts">`, origin `null`, `postMessage` с передачей `ArrayBuffer`, проверка `ev.source`/`ev.origin`, таймаут 30 с); своя CSP читателя (`tools/build.js` `readerHtml`: только CDN LibreDWG, `'wasm-unsafe-eval' 'unsafe-eval'`); `release-pages.sh` кладёт читатель рядом с `index.html`. Без CSP — прежний прямой путь, разбор `ldbToXe`/`xeToCad` общий. Тест 504.
+
+## v59.195 — провода щита без пересечений
+
+`panel-wiring.js`: `panelChannels` (кабель-каналы — объёмы жгута), `busLoops` / `nestBusScrews` (петли к вертикальной шине по порядку винтов), `wirePaths3D` (одна раскладка для 3D и проверки), `panelWireClash` / `pathsClash` (провод × провод вне канала, × шина, × аппарат, × гребёнка) → `panelChecks`; `panelDepths` в `panel.js`. Правило R14. Тест 1185.
+
+
+
 ## v59.194 — провод к LED-ленте, подписи кухни и устройств в обходе LED, порог TANDEMBOX, шины щита вертикально и в цвете, перелив ванны Multiplex
 
 Хуки `wirePort`, `groupLoad` (`core/xt.js`), `followLedWires` (`afterChange`), правило `led-connected`; `devTagSpec` + `XT.dev.labelBox`, кэш `ledCalloutAll`; `kitCaptions` + `XT.kitchen.labelBox`; `hwBoxMinFront` / `hwBoxFrontNote`, одна `cabChecks` (толщина под эксцентрики + порог фасада); шины: часть `ins` и `BUS_COL`, постановка по пазу `meta.rail` вертикально, предупреждение «выходит за кабель-канал»; `bathSiphonPorts` — поворот сифона, муфта по порту, гофра в габарите ванны (`meta.ovf`, `tools/gen-siphons.js`).

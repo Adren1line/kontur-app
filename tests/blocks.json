@@ -1066,6 +1066,9 @@
     "io",
     "uikit"
   ],
+  "504-dwg-csp-reader-browser.test.js": [
+    "io"
+  ],
   "502-import-bad-shapes-browser.test.js": [
     "io",
     "view2d"

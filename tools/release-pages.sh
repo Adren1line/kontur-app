@@ -13,6 +13,8 @@ git rm -rq --ignore-unmatch . >/dev/null
 git clean -fdq
 (cd "$SRC" && git archive HEAD) | tar -x
 cp "$SRC/dist/kontur-offline.html" index.html
+# the isolated DWG reader (own CSP with eval for LibreDWG; opened by index.html in a sandboxed iframe) — next to index.html
+cp "$SRC/dist/dwg-reader.html" dwg-reader.html
 # the library of manufacturer models: one file <id>.kmb per model next to the page, loaded on first use (blocks/catalog/model-lib.js).
 # The packs <pack>.pak.txt are for the artifact page only (its limit is 511 files) and are not published here.
 mkdir -p models && cp "$SRC"/dist/models/*.kmb models/

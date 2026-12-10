@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Контур — читатель DWG</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1E3nCUk2KayHO3GxyikM91YN+U0CLAkXkL4PgBecEmg=' 'wasm-unsafe-eval' 'unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; connect-src https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; base-uri 'none'; form-action 'none'; frame-src 'none'">
+</head><body>
+<!-- Изолированная страница-читатель DWG 2004+ (tools/build.js → dist/dwg-reader.html). Основная страница под строгой CSP не может
+     выполнять код из строк ('unsafe-eval'), а модуль LibreDWG (embind) это делает. Поэтому он живёт здесь: страница открывается в скрытом
+     <iframe sandbox="allow-scripts"> (origin null — ни проектов, ни ключа API основной страницы здесь нет), принимает байты файла через
+     postMessage и отвечает результатом L.convert(dwg) либо текстом ошибки. Сети, кроме CDN модуля, у неё нет (CSP). -->
+<script type="module">
+const BASE = 'https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9';
+const host = window.parent;
+let lib = null;
+/** Origin of the embedding page (when the browser tells it): messages from any other origin are ignored. */
+let hostOrigin = '';
+try {
+  hostOrigin = (location.ancestorOrigins && location.ancestorOrigins[0]) || (document.referrer ? new URL(document.referrer).origin : '');
+} catch (e) {}
+if (hostOrigin === 'null' || hostOrigin === 'file://') hostOrigin = '';
+const say = m => host.postMessage(m, '*');
+async function load() {
+  if (lib) return lib;
+  const mod = await import(`${BASE}/dist/libredwg-web.js`);
+  const Lib = mod.LibreDwg || (mod.default && mod.default.LibreDwg);
+  if (!Lib) throw new Error('модуль LibreDWG не найден');
+  lib = await Lib.create(`${BASE}/wasm`);
+  return lib;
+}
+addEventListener('message', async ev => {
+  if (ev.source !== host || (hostOrigin && ev.origin !== hostOrigin)) return;
+  const d = ev.data;
+  const id = d && d.id;
+  try {
+    if (!d || d.k !== 'read' || !(d.bytes instanceof ArrayBuffer)) throw new Error('читатель DWG: ждёт {k:"read", bytes:ArrayBuffer}');
+    const L = await load();
+    const dwg = L.dwg_read_data(d.bytes, 0);
+    if (!dwg) throw new Error('LibreDWG не смог прочитать файл');
+    let db;
+    try {
+      db = L.convert(dwg);
+    } finally {
+      try { L.dwg_free(dwg); } catch (e) {}
+    }
+    try {
+      say({ k: 'ok', id, db });
+    } catch (e) {
+      say({ k: 'ok', id, db: JSON.parse(JSON.stringify(db)) });
+    }
+  } catch (err) {
+    say({ k: 'err', id, msg: String((err && err.message) || err) });
+  }
+});
+say({ k: 'ready' });
+</script>
+</body></html>

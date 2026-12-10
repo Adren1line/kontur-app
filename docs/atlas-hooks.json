@@ -4372,6 +4372,24 @@
       "rules": [],
       "nav": true,
       "from": "TASK-pw1 (владелец 2026-12-09)"
+    },
+    {
+      "id": "io-dwg-csp-reader",
+      "target": {
+        "kind": "block",
+        "name": "io"
+      },
+      "title": "DWG 2004+ под CSP читается в изолированной странице-читателе",
+      "when": "импорт DWG 2004 и новее не работает на опубликованной странице (EvalError, 'unsafe-eval'); правка чтения DWG, CSP читателя",
+      "where": "src/dwg-reader.html (страница-читатель, CSP в tools/build.js readerHtml), src/blocks/io/cad-import.js (evalBlocked, ldwgViaFrame, ldwgDb), tools/release-pages.sh",
+      "how": "Основная страница под CSP без 'unsafe-eval', а LibreDWG (embind) выполняет код из строки, поэтому `ldwgDb` при `evalBlocked()` отдаёт байты через postMessage (ArrayBuffer) в скрытый `<iframe sandbox=\"allow-scripts\" src=dwg-reader.html>` (origin null: проверка `ev.source === fr.contentWindow && ev.origin === 'null'`; читатель проверяет `ev.source === parent`). Читатель отвечает `{k:'ok', db}` или `{k:'err', msg}`; дальше общий разбор `ldbToXe` → `xeToCad`. На странице без CSP (kontur.html, артефакт) работает прямой путь. CSP основной страницы не ослаблять. dist/dwg-reader.html кладётся рядом с index.html (tools/release-pages.sh).",
+      "tests": [
+        "tests/regression/504-dwg-csp-reader-browser.test.js"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true
     }
   ]
 }
