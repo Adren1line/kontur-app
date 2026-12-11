@@ -34,7 +34,7 @@
 |---|---|---|
 | `S.wtypes` | samples 11, shell 11, agent 5, commands 3, io 2, view3d 2, network 1 | — |
 | `S.curWt` | shell 10, commands 1, view3d 1 | — |
-| `S.ceil` | hvac 28, electrical 20, furniture 20, finishes 19, commands 11, views 10, agent 5, network 5, plumbing 5, view3d 3, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
+| `S.ceil` | hvac 28, electrical 20, finishes 20, furniture 20, commands 11, views 10, agent 5, network 5, plumbing 5, view3d 3, routing 2, shell 2, heating 1, io 1, view2d 1 | — |
 | `S.x.screed` | electrical 8, shell 2, io 1, plumbing 1 | — |
 | `S.x.wniche` | — | — |
 
@@ -161,14 +161,14 @@
 | `drawLvUnderlay` | `src/blocks/building/slabs/levels.js` | view2d (1) |
 | `initLevels` | `src/blocks/building/slabs/levels.js` | shell (1) |
 | `levelsState` | `src/blocks/building/slabs/levels.js` | samples (2), io (1) |
-| `LV` | `src/blocks/building/slabs/levels.js` | views (5), io (3), electrical (2), hvac (2), samples (2), shell (1) |
+| `LV` | `src/blocks/building/slabs/levels.js` | views (6), io (3), electrical (2), hvac (2), samples (2), shell (1) |
 | `lvById` | `src/blocks/building/slabs/levels.js` | — |
-| `lvCur` | `src/blocks/building/slabs/levels.js` | hvac (6), plumbing (5), electrical (3), samples (3), commands (2), io (2), heating (1), shell (1), view3d (1), views (1) |
+| `lvCur` | `src/blocks/building/slabs/levels.js` | hvac (6), plumbing (5), electrical (3), samples (3), commands (2), io (2), shell (2), views (2), heating (1), view3d (1) |
 | `lvEntById` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `lvMark` | `src/blocks/building/slabs/levels.js` | plumbing (1) |
 | `openLevels` | `src/blocks/building/slabs/levels.js` | shell (2) |
 | `specAllLevels` | `src/blocks/building/slabs/levels.js` | spec (1) |
-| `switchLevel` | `src/blocks/building/slabs/levels.js` | views (3), shell (1) |
+| `switchLevel` | `src/blocks/building/slabs/levels.js` | views (4), shell (1) |
 | `sync3DLevels` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `withLevel` | `src/blocks/building/slabs/levels.js` | electrical (1), io (1) |
 | `withLevelView` | `src/blocks/building/slabs/levels.js` | views (1) |
@@ -304,7 +304,7 @@
 |---|---|---|---|
 | geometry | 0 | 39 / 278 | ок |
 | kernel | 0 | 24 / 60 | ок |
-| model | 1 | 39 / 192 | ок |
+| model | 1 | 39 / 193 | ок |
 | catalog | 2 | 5 / 5 | мимо depends |
 | checks | 2 | 2 / 2 | ок |
 | commands | 2 | 14 / 22 | ок |
@@ -393,10 +393,10 @@
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 426 | Wall types: Knauf systems and layered walls, materials, finishes |
 | `src/blocks/building/walls/wall-xt.js` | 400 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
-| `src/blocks/building/walls/walls.js` | 1465 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
+| `src/blocks/building/walls/walls.js` | 1476 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 50 модулей, 24613 строк.
+Итого: 50 модулей, 24624 строк.
 <!-- auto:end -->
 
 ## Инварианты

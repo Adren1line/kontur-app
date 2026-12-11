@@ -23,15 +23,16 @@ What lies along the edges of a ceiling, and what follows from it: - corners of t
 | `ceilJointLen` | 311 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
 | `ceilBoardsMesh` | 319 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
 
-### src/blocks/finishes/checks-finishes.js (112 строк)
+### src/blocks/finishes/checks-finishes.js (157 строк)
 
 Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `checkRule('finish-zones')` | 18 | — | порядок 10 |
-| `checkRule('mirror')` | 56 | — | the walk over all elements (sweep 'misc', see checks-building.js) |
-| `checkRule('curtain-niche')` | 66 | — | a curtain rail hidden in a ceiling: the niche is cut out of the ceilings it touches (sweep 'misc') |
+| `checkRule('finish-zones')` | 19 | — | порядок 10 |
+| `checkRule('mirror')` | 57 | — | the walk over all elements (sweep 'misc', see checks-building.js) |
+| `checkRule('curtain-niche')` | 67 | — | a curtain rail hidden in a ceiling: the niche is cut out of the ceilings it touches (sweep 'misc') |
+| `checkRule('trim-recessed')` | 116 | — | a recessed plinth / cornice (the groove in the finish): the section must go under the surface and sit on a wall; the sizes of a built-in se… |
 
 ### src/blocks/finishes/curtains.js (816 строк)
 
@@ -94,48 +95,48 @@ The face a wall finish lies on, as a developed strip: s runs along the face (mm)
 | `panelMesh` | 210 | в | Adds a panel (s range sa…sb, height za…zb, depth da…db outward) to a mesh builder in world coordinates (z of the wall base added by the cal… |
 | `panelPlan` | 257 | в | Plan outline of a panel band (depth da…db): a closed polygon in world x/y |
 
-### src/blocks/finishes/finishing.js (1120 строк)
+### src/blocks/finishes/finishing.js (1133 строк)
 
 Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FINM` | 34 | э | wall finishing tool: whole side or zones; panels surface / flush with the build-up; substrate made up from sheet materials; joint profiles… (furniture 2, building 1, plumbing 1) |
-| `subFill` | 81 | — | best set of 1–3 sheets that fills the gap without exceeding it; the rest goes to adhesive / mounting layer |
-| `sideLayers` | 100 | — |  |
-| `zoneCalc` | 104 | э | (building 1, furniture 1) |
-| `zoneOpsRects` | 148 | в |  |
-| `FACE_BLOCKERS` | 157 | э | Elements that stand against a wall face and close part of it, by type:kind → (e) => { poly: world outline, z0, z1 (absolute heights) } \| nu… (plumbing 1) |
-| `sideObstacles` | 164 | э | Covered parts of a wall side — no finish there: walls abutting or crossing the face (T- and X-joints, the inner corners at the ends) and el… (plumbing 1) |
-| `sideObstacles0` | 171 | — |  |
-| `zoneCuts` | 248 | в | Everything a zone does not cover on its side: openings and the covered parts (sideObstacles) |
-| `sideObstArea` | 252 | в | Area of the covered parts of a wall side within the wall (m²) — taken off a whole-side finish |
-| `zoneX` | 263 | — | The x range (wall frame) a zone really covers: a zone that starts or ends at the wall end (x ≤ 5 mm from it) runs to the ridge of an outer… |
-| `bevelRects` | 279 | — | Pieces cut by the abutting walls get their ends along the slanted face of the wall: `x1` / `x0` is moved to the structural face line and ka… |
-| `planPieces` | 293 | — | Pieces of the columns [a, b] seen from above (the walls that cover the whole height of the zone cut them) |
-| `zoneRects` | 299 | э | (building 1) |
-| `zoneArea` | 303 | — |  |
-| `zonesArea` | 306 | в |  |
-| `zoneEdges` | 309 | — |  |
-| `zoneProfLen` | 319 | — |  |
-| `faceFinishAt` | 324 | э | finished surface offset (from the structural face) at a point of a wall side — used for bindings like the flush plate (plumbing 2, furniture 1) |
-| `withZones` | 334 | э | (building 1, views 1) |
-| `bevelBox` | 344 | — | A box whose ends are slanted: the end x moves by ka / kb per mm of depth from the face (wall frame, y — across) |
-| `zonesGroup` | 377 | — |  |
-| `zoneFollows` | 444 | — | The face path of a zone, or null when the plain straight build is exact (straight wall, no rounding, no layout) |
-| `zonePieces` | 455 | — | Pieces of a zone in face coordinates (x = s): the panels of its layout (panels) or the whole span, minus openings |
-| `zonePanels` | 472 | — | Panels of a zone for the specification: full panels and cut ones (by area), with the layout |
-| `drawZonesPlan` | 487 | э | (view2d 1) |
-| `zonesSpec` | 546 | в |  |
-| `brush` | 677 | — |  |
-| `wallSideAt` | 692 | э | (building 1) |
-| `applySide` | 707 | — |  |
-| `newZone` | 717 | — |  |
-| `mkFinish` | 741 | э | (commands 1) |
-| `showFinPop` | 859 | — | Shows or hides the floating panel of the finishing brush (a `float` window of the common frame, id finpop); closing it with × ends the comm… |
-| `zonesPanel` | 972 | э | (shell 1) |
-| `panelLayoutHTML` | 1036 | — | Panel layout of a zone: size, joint, alignment, bending on curves |
-| `bindZones` | 1061 | э | (shell 1) |
+| `FINM` | 35 | э | wall finishing tool: whole side or zones; panels surface / flush with the build-up; substrate made up from sheet materials; joint profiles… (furniture 2, building 1, plumbing 1) |
+| `subFill` | 82 | — | best set of 1–3 sheets that fills the gap without exceeding it; the rest goes to adhesive / mounting layer |
+| `sideLayers` | 101 | — |  |
+| `zoneCalc` | 105 | э | (building 1, furniture 1) |
+| `zoneOpsRects` | 149 | в |  |
+| `FACE_BLOCKERS` | 158 | э | Elements that stand against a wall face and close part of it, by type:kind → (e) => { poly: world outline, z0, z1 (absolute heights) } \| nu… (plumbing 1) |
+| `sideObstacles` | 165 | э | Covered parts of a wall side — no finish there: walls abutting or crossing the face (T- and X-joints, the inner corners at the ends) and el… (plumbing 1) |
+| `sideObstacles0` | 172 | — |  |
+| `zoneCuts` | 261 | в | Everything a zone does not cover on its side: openings and the covered parts (sideObstacles) |
+| `sideObstArea` | 265 | в | Area of the covered parts of a wall side within the wall (m²) — taken off a whole-side finish |
+| `zoneX` | 276 | — | The x range (wall frame) a zone really covers: a zone that starts or ends at the wall end (x ≤ 5 mm from it) runs to the ridge of an outer… |
+| `bevelRects` | 292 | — | Pieces cut by the abutting walls get their ends along the slanted face of the wall: `x1` / `x0` is moved to the structural face line and ka… |
+| `planPieces` | 306 | — | Pieces of the columns [a, b] seen from above (the walls that cover the whole height of the zone cut them) |
+| `zoneRects` | 312 | э | (building 1) |
+| `zoneArea` | 316 | — |  |
+| `zonesArea` | 319 | в |  |
+| `zoneEdges` | 322 | — |  |
+| `zoneProfLen` | 332 | — |  |
+| `faceFinishAt` | 337 | э | finished surface offset (from the structural face) at a point of a wall side — used for bindings like the flush plate (plumbing 2, furniture 1) |
+| `withZones` | 347 | э | (building 1, views 1) |
+| `bevelBox` | 357 | — | A box whose ends are slanted: the end x moves by ka / kb per mm of depth from the face (wall frame, y — across) |
+| `zonesGroup` | 390 | — |  |
+| `zoneFollows` | 457 | — | The face path of a zone, or null when the plain straight build is exact (straight wall, no rounding, no layout) |
+| `zonePieces` | 468 | — | Pieces of a zone in face coordinates (x = s): the panels of its layout (panels) or the whole span, minus openings |
+| `zonePanels` | 485 | — | Panels of a zone for the specification: full panels and cut ones (by area), with the layout |
+| `drawZonesPlan` | 500 | э | (view2d 1) |
+| `zonesSpec` | 559 | в |  |
+| `brush` | 690 | — |  |
+| `wallSideAt` | 705 | э | (building 1) |
+| `applySide` | 720 | — |  |
+| `newZone` | 730 | — |  |
+| `mkFinish` | 754 | э | (commands 1) |
+| `showFinPop` | 872 | — | Shows or hides the floating panel of the finishing brush (a `float` window of the common frame, id finpop); closing it with × ends the comm… |
+| `zonesPanel` | 985 | э | (shell 1) |
+| `panelLayoutHTML` | 1049 | — | Panel layout of a zone: size, joint, alignment, bending on curves |
+| `bindZones` | 1074 | э | (shell 1) |
 
 ### src/blocks/finishes/floor-cover.js (1762 строк)
 
@@ -344,7 +345,7 @@ Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue
 | `tileSVG` | 317 | — |  |
 | `tilePanel` | 343 | в |  |
 
-### src/blocks/finishes/trims.js (855 строк)
+### src/blocks/finishes/trims.js (1072 строк)
 
 Transition elements: plinths, shadow gaps, cornices
 
@@ -353,24 +354,30 @@ Transition elements: plinths, shadow gaps, cornices
 | `TRIMK` | 23 | э | (commands 1, furniture 1) |
 | `trimProfOpts` | 46 | — | Sections to choose for a trim: the document's and the built-in ones, and of a manufacturer's library only those of the zone of the trim (a… |
 | `trimProfiles` | 54 | э | (building 1) |
-| `trimWallPath` | 291 | э | (shell 1) |
-| `trimPts` | 309 | — |  |
-| `trimPath` | 312 | — |  |
-| `trimProbes` | 324 | в | Points beside the middle of the longest piece of the trim, 150 mm off the path to both hands: [the room side first, the other hand] |
-| `trimFree` | 342 | — | Detaches a wall trim (its current path becomes a free polyline) |
-| `trimLen` | 347 | — |  |
-| `trimChain` | 355 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
-| `trimWallAdd` | 385 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1) |
-| `trimSAt` | 424 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
-| `plParam` | 456 | — | Length parameter of the nearest point of a polyline (free trims) |
-| `plSub` | 476 | — |  |
-| `trimRemovePiece` | 498 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
-| `mkTrimGap` | 527 | — |  |
-| `defineTools: trimgap` | 585 | — | Удалить участок плинтуса / профиля между двумя точками |
-| `trimRound` | 593 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
-| `XT.trim` | 599 | — |  |
+| `trimWallPath` | 297 | э | (shell 1) |
+| `trimPts` | 315 | — |  |
+| `trimPath` | 318 | — |  |
+| `trimSecBox` | 329 | — | Bounding box of a section in the frame of the trim (x from the surface the trim sits on, negative — into the wall / the finish; y from the… |
+| `trimSecOf` | 340 | — | The section of a trim for the data that are not in a document copy (the flags `inset` / `tbd` of the built-in sections) |
+| `trimCanRecess` | 346 | в | Can the trim be recessed: its section goes under the surface it sits on (negative x), by the geometry of the section |
+| `trimRecess` | 358 | в | The groove of a recessed trim (e.rec) in the wall it sits on: the section goes under the finished surface by its own depth (the geometry of… |
+| `trimCornerKinds` | 405 | — | Corners of a wall trim at its two ends, by kind: at an outer corner of the walls the face reaches its ridge beyond the axis, at an inner on… |
+| `trimProbes` | 427 | в | Points beside the middle of the longest piece of the trim, 150 mm off the path to both hands: [the room side first, the other hand] |
+| `trimFree` | 445 | — | Detaches a wall trim (its current path becomes a free polyline) |
+| `trimLen` | 450 | — |  |
+| `trimChain` | 458 | э | The walls of one face run from wall w (side sd): along the joins end to end, both ways — at each end the single joined wall continues the f… (commands 1) |
+| `trimWallAdd` | 488 | э | Adds trims of a kind along the face of wall w (side sd) — the whole face, a floor trim broken at the doors; a piece already there (same kin… (commands 1) |
+| `trimSAt` | 527 | — | The developed s of a point on the face of a wall trim (nearest point of its face, the whole face) |
+| `plParam` | 559 | — | Length parameter of the nearest point of a polyline (free trims) |
+| `plSub` | 579 | — |  |
+| `trimRemovePiece` | 601 | — | Removes the piece of a trim between points p1 and p2 (an unwanted run behind a cabinet, across a niche): a wall trim stays two wall trims o… |
+| `mkTrimGap` | 630 | — |  |
+| `defineTools: trimgap` | 688 | — | Удалить участок плинтуса / профиля между двумя точками |
+| `trimRound` | 696 | — | True when the wall end of a wall trim is a rounding (the trim bends, no corner piece) |
+| `trimRecessRows` | 706 | — | Rows of the panel of a trim that can be recessed: the switch «Встраиваемый», the groove it makes (the depth is the section's, what is in th… |
+| `XT.trim` | 728 | — |  |
 
-### src/blocks/finishes/ved-finishes.js (196 строк)
+### src/blocks/finishes/ved-finishes.js (215 строк)
 
 Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model)
 

@@ -49,7 +49,7 @@ Picking and selection on the plan, grips, box selection
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `dirty` | 117 | э | (shell 13, views 10, drafting 3, view3d 3, commands 2, building 1, checks 1, io 1, network 1) |
+| `dirty` | 117 | э | (shell 13, views 11, drafting 3, view3d 3, commands 2, building 1, checks 1, io 1, network 1) |
 | `hexA` | 120 | э | (building 9, electrical 3, finishes 2, hvac 2, plumbing 2, shell 2, drafting 1, heating 1, view3d 1) |
 | `blend` | 124 | э | (building 1, plumbing 1) |
 | `pathPoly` | 129 | э | (building 16, electrical 6, hvac 6, drafting 5, finishes 5, furniture 5, plumbing 5, commands 1, heating 1, network 1, routing 1, view3d 1, views 1) |
@@ -81,9 +81,9 @@ Picking and selection on the plan, grips, box selection
 | `drawInst` | 1207 | — | Plan drawing of a catalog object (inst): its hull, the model lines from above, the name, the ports |
 | `trackCtx` | 1242 | — | Counts ctx.save()/restore() so that a frame can be put back in order after an element threw in the middle of its drawing |
 | `safeDraw` | 1260 | — | Runs the drawing of one element; an exception skips the element (the canvas state is put back) and is reported once per element |
-| `drawEnt` | 1277 | э | Draws an element on the plan; an element that cannot be drawn is skipped, the frame goes on (building 8, drafting 6, furniture 4, hvac 4, network 3, commands 2, electrical 2, heating 1, shell 1, views 1) |
+| `drawEnt` | 1277 | э | Draws an element on the plan; an element that cannot be drawn is skipped, the frame goes on (building 8, drafting 6, furniture 4, hvac 4, network 3, commands 2, electrical 2, views 2, heating 1, shell 1) |
 | `drawEnt0` | 1281 | — | Draws one element on the plan (the body of drawEnt, without the protection of the frame) |
-| `ghostSeg` | 1328 | э | (drafting 5, commands 2) |
+| `ghostSeg` | 1328 | э | (drafting 5, commands 2, views 1) |
 | `drawGrid` | 1342 | — | The grid runs along the axes of the screen: its nodes are the world turned by the screen angle about the origin |
 | `drawUCS` | 1399 | — |  |
 | `drawModelLines` | 1440 | — | Lines of a catalogue model (its frame) on the plan: one Path2D on screen, segment by segment for exports |
@@ -147,7 +147,7 @@ Plan viewport: world ↔ screen, zoom, resize
 | `winAngSet` | 37 | э | Sets the angle (rad) of a sheet viewport that replaces the screen angle (null — none); returns the previous one (views 3) |
 | `viewAng` | 43 | э | The screen angle in effect (rad): the model turned counter-clockwise on the screen (a sheet window: its own angle); 0 on sheets and off-scr… (shell 3, drafting 1) |
 | `rotCS` | 52 | — | [cos, sin] of the angle a (cached: w2s is called for every point) |
-| `w2s` | 61 | э | World point → screen px (rotated by the screen angle unless the rotation is in the canvas transform) (building 16, drafting 8, electrical 7, hvac 6, views 6, finishes 5, furniture 5, plumbing 4, network 3, commands 2, routing 2, heating 1, shell 1, view3d 1) |
+| `w2s` | 61 | э | World point → screen px (rotated by the screen angle unless the rotation is in the canvas transform) (building 16, drafting 8, electrical 7, views 7, hvac 6, finishes 5, furniture 5, plumbing 4, network 3, commands 2, routing 2, heating 1, shell 1, view3d 1) |
 | `s2w` | 70 | э | Screen px → world point (inverse of w2s) (shell 2, views 2, drafting 1, io 1) |
 | `toFrame` | 79 | в | A world vector or point seen in the axes of the screen (y up): rotated by the screen angle about the origin |
 | `fromFrame` | 86 | э | Inverse of toFrame: a vector given along the screen axes → world (shell 1) |

@@ -644,9 +644,7 @@ export function init3D() {
       h = host.clientHeight;
     if (!w || !h) return;
     r.setSize(w, h, false);
-    cam.aspect = w / h;
-    cam.updateProjectionMatrix();
-    req3();
+    fitCamProj();
   }).observe(host);
   let down = null;
   r.domElement.addEventListener('pointerdown', e => {
@@ -695,6 +693,94 @@ export function init3D() {
       req3();
     }
   });
+  return true;
+}
+/**
+ * The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the field of view of the
+ * focal length for the frame, the clip planes, the shift of the vertical correction — and the frame over the picture (`#v3camfr`: the dimmed rest and the safe frames).
+ */
+function fitCamProj() {
+  const cam = V3.cam,
+    host = V3.host;
+  if (!cam || !host) return;
+  const w = host.clientWidth,
+    h = host.clientHeight;
+  if (!w || !h) return;
+  cam.aspect = w / h;
+  const v = V3.camView;
+  const fr = host.querySelector('#v3camfr');
+  if (!v) {
+    cam.clearViewOffset();
+    if (V3.camSave) {
+      cam.fov = V3.camSave.fov;
+      cam.near = V3.camSave.near;
+      cam.far = V3.camSave.far;
+      V3.camSave = null;
+    }
+    cam.updateProjectionMatrix();
+    if (fr) fr.hidden = true;
+    req3();
+    return;
+  }
+  if (!V3.camSave) V3.camSave = { fov: cam.fov, near: cam.near, far: cam.far };
+  const A = v.aspect;
+  const tanVF = v.tanVF; // tangent of the half vertical angle of the frame
+  let fw, fh;
+  if (A >= w / h) {
+    fw = w * 0.94;
+    fh = fw / A;
+  } else {
+    fh = h * 0.94;
+    fw = fh * A;
+  }
+  const tanV = tanVF * (h / fh);
+  cam.fov = (2 * Math.atan(tanV) * 180) / Math.PI;
+  cam.near = v.near;
+  cam.far = v.far;
+  cam.clearViewOffset();
+  // the lens shift of the vertical correction: the axis is horizontal, the picture goes up by `shift` of the half height of the window so that the centre of the frame shows the pitch `vpitch`
+  const shift = v.vpitch ? -Math.tan(v.vpitch) / tanV : 0;
+  V3.camShift = shift;
+  if (shift) cam.setViewOffset(w, h, 0, (shift * h) / 2, w, h);
+  else cam.updateProjectionMatrix();
+  V3.camFrame = { x: (w - fw) / 2, y: (h - fh) / 2, w: fw, h: fh, tanV };
+  if (fr) {
+    fr.hidden = false;
+    const st = fr.style;
+    st.left = V3.camFrame.x + 'px';
+    st.top = V3.camFrame.y + 'px';
+    st.width = fw + 'px';
+    st.height = fh + 'px';
+    fr.dataset.label = v.label || '';
+    for (const [i, k] of [0.9, 0.8].entries()) {
+      const sf = fr.children[i];
+      if (!sf) continue;
+      sf.style.left = ((1 - k) / 2) * 100 + '%';
+      sf.style.top = ((1 - k) / 2) * 100 + '%';
+      sf.style.width = k * 100 + '%';
+      sf.style.height = k * 100 + '%';
+      sf.hidden = !v.safe;
+    }
+  }
+  req3();
+}
+/**
+ * Switches the 3D window to the view from a camera of the project or back (null). `v` = { aspect, tanVF (half vertical angle of the frame, tangent),
+ * near, far, vpitch (rad: the pitch of the centre of the frame with the vertical correction, 0 — none), safe (show the safe frames), label }. The orbit, the pan and the zoom keep working; only the lens is the camera's.
+ */
+export function setCamView(v) {
+  if (!V3.inited) return false;
+  V3.camView = v || null;
+  const host = V3.host;
+  let fr = host.querySelector('#v3camfr');
+  if (v && !fr) {
+    fr = document.createElement('div');
+    fr.id = 'v3camfr';
+    fr.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 2; i++) fr.appendChild(document.createElement('i'));
+    host.appendChild(fr);
+  }
+  fitCamProj();
   return true;
 }
 export function req3() {

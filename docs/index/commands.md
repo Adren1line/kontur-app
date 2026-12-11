@@ -43,6 +43,7 @@
 | `ИМПОРТ` | imp, import, импорт | import |  | — | `pickFile()` | src/blocks/io/import.js:27 | io | src/blocks/commands/commands.js:1796 |
 | `ИНЖЕНЕРИЯ` | mep, инж, инженерия | mep |  | — | `openMEP()` | src/ui/mep-dialog.js:86 | shell | src/blocks/commands/commands.js:1824 |
 | `ИНСТАЛЛЯЦИЯ` | inst, инсталляция, каркас | inst | Инсталляция для подвесного унитаза: рама, бачок, клавиша | Сантехника → Инсталляции → «Инсталляция» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:638 |
+| `КАМЕРА` | cam, camera, камера | cam | Камера: позиция и цель двумя щелчками; фокусное, формат кадра, отсечение — в свойствах | Виды → Камера → «Камера» | `mkCam` | src/blocks/views/camera.js:342 | views | src/blocks/views/camera.js:372 |
 | `КАНАЛИЗАЦИЯ` | sewergen, канализация, развести канализацию, автоканализация | sewergen | Развести канализацию: трассы от приборов к стояку с уклоном, поворотами 2×45° и в обход ванн, поддонов и мебели | Сантехника → Трубы → «Канализация авто» | `sewerGenCmd()` | src/blocks/plumbing/sewer-gen.js:610 | plumbing | src/blocks/plumbing/sewer-gen.js:626 |
 | `КАРНИЗ` | curtain, карниз, шторы, гардина | curtain | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро | Интерьер → Отделка → «Карниз» | `mkCurtain` | src/blocks/finishes/curtains.js:747 | finishes | src/blocks/finishes/curtains.js:811 |
 | `КАТАЛОГ` | i, insert, cat, вст, вставить, каталог | catalog | Вставить из каталога | Интерьер → Мебель → «Каталог» | `openCatalog()` | src/ui/catalog.js:143 | shell | src/blocks/commands/commands.js:1764 |
@@ -80,7 +81,7 @@
 | `ОСТРОВ` | остров, island, полуостров | island | Кухонный остров | Интерьер → Мебель → «Остров» | `mkIsland()` | src/blocks/furniture/kitchen-island.js:1728 | furniture | src/blocks/furniture/kitchen-island.js:1817 |
 | `ОТВЕРСТИЕ В ПЛИТЕ` | shole, проходка, отверстие, гильза | shole | Отверстие в плите (проходка) | Архитектура → Этажи и плиты → «Отверстие» | `mkSHole` | src/blocks/building/slabs/slab-openings.js:200 | building | src/blocks/building/slabs/slab-openings.js:326 |
 | `ОТВОДПРЯМ` | отводпрямоугольный, отводпрям, колено, rectbend | rbend | Отвод прямоугольный 90°/45° | Климат → Прямоугольные детали → «Отвод прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2240 | hvac | src/blocks/hvac/rect-parts.js:32 |
-| `ОТДЕЛКА` | otd, finish, отд, отделка, покраска, краска, панели | finish | Отделка стен: покраска, плитка, панели — на сторону стены или зоной | Интерьер → Отделка → «Отделка» | `mkFinish()` | src/blocks/finishes/finishing.js:741 | finishes | src/blocks/commands/commands.js:1804 |
+| `ОТДЕЛКА` | otd, finish, отд, отделка, покраска, краска, панели | finish | Отделка стен: покраска, плитка, панели — на сторону стены или зоной | Интерьер → Отделка → «Отделка» | `mkFinish()` | src/blocks/finishes/finishing.js:754 | finishes | src/blocks/commands/commands.js:1804 |
 | `ОТМЕНИТЬ` | u, undo, отменить | undo |  | — | `undo()` | src/core/history.js:221 | model | src/blocks/commands/commands.js:1738 |
 | `ОТРЕЗОК` | l, line, отр, отрезок | line | Отрезок | Черчение → Рисование → «Отрезок» | `mkLine` | src/blocks/commands/commands.js:121 | commands | src/blocks/commands/commands.js:1718 |
 | `ПАН` | p, pan, пан | pan | Панорама | — | `mkPan` | src/blocks/commands/commands.js:450 | commands | src/blocks/commands/commands.js:1729 |
@@ -173,7 +174,7 @@
 | `ТРОЙНИК` | тройник, разветвитель, врезка, крестовина, tee | ductee | Тройник | Климат → Детали → «Тройник» | `mkHvu()` | src/blocks/hvac/air-units.js:2240 | hvac | src/blocks/hvac/air-units.js:2708 |
 | `ТРУБА` | pipe, тр, труба, трубопровод | pipe | Трубопровод ХВС/ГВС/К | Сантехника → Трубы → «Труба» | `pipePicker()` | src/blocks/plumbing/pipes.js:1576 | plumbing | src/blocks/plumbing/pipes.js:1706 |
 | `УВЕЛИЧИТЬ` | len, lengthen, увеличить, увел | lengthen | Увеличить (изменить длину) | — | `mkLengthen` | src/blocks/drafting/modify-commands.js:379 | drafting | src/blocks/drafting/modify-commands.js:501 |
-| `УДАЛИТЬ УЧАСТОК ПРОФИЛЯ` | trimgap, удучасток | trimgap | Удалить участок плинтуса / профиля между двумя точками | — | `mkTrimGap` | src/blocks/finishes/trims.js:527 | finishes | src/blocks/finishes/trims.js:586 |
+| `УДАЛИТЬ УЧАСТОК ПРОФИЛЯ` | trimgap, удучасток | trimgap | Удалить участок плинтуса / профиля между двумя точками | — | `mkTrimGap` | src/blocks/finishes/trims.js:630 | finishes | src/blocks/finishes/trims.js:689 |
 | `УДЛИНИТЬ` | ex, extend, удл, удлинить | extend | Удлинить (Shift — обрезать) | — | `mkCut()` | src/blocks/drafting/modify.js:680 | drafting | src/blocks/drafting/modify.js:1192 |
 | `УЗЕЛ` | node, detail, узел | node | Узел | Виды → Разрезы и узлы → «Узел» | `mkNode` | src/blocks/commands/element-commands.js:1491 | commands | src/blocks/commands/element-commands.js:1575 |
 | `УНИТАЗ` | wcfloor, унитаз | wcfloor | Унитаз напольный | Сантехника → Чистовая → «Унитаз» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:602 |

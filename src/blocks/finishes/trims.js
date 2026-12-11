@@ -70,6 +70,8 @@ export function trimProfiles() {
     {
       id: 'tr_hplinth',
       kind: 'trim',
+      inset: true,
+      tbd: true,
       name: 'Скрытый плинтус Al 60, заподлицо, с теневым швом',
       color: '#c3c8ce',
       pts: [
@@ -96,6 +98,8 @@ export function trimProfiles() {
     {
       id: 'tr_shadowF',
       kind: 'trim',
+      inset: true,
+      tbd: true,
       name: 'Теневой профиль у пола Al 10×12 (чёрный)',
       color: '#2c3036',
       pts: [
@@ -124,6 +128,8 @@ export function trimProfiles() {
     {
       id: 'tr_shadowC',
       kind: 'trim',
+      inset: true,
+      tbd: true,
       name: 'Теневой профиль потолочный Al 10×15 (чёрный)',
       color: '#2c3036',
       pts: [
@@ -313,6 +319,103 @@ function trimPath(e) {
   const p = trimPts(e).slice();
   if (e.closed && p.length > 2) p.push(p[0]);
   return p;
+}
+/**
+ * Bounding box of a section in the frame of the trim (x from the surface the trim sits on, negative — into the wall / the finish; y from the floor up,
+ * from the ceiling down), the details of the section included.
+ * @param {object} pr section (kind «trim»)
+ * @returns {{x0:number,x1:number,y0:number,y1:number}}
+ */
+function trimSecBox(pr) {
+  const W0 = (pr.an && pr.an.W) || [0, 0];
+  const ps = [...pr.pts, ...(pr.parts || []).flatMap(q => q.pts)].map(([x, y]) => [x - W0[0], y - W0[1]]);
+  return {
+    x0: Math.min(...ps.map(q => q[0])),
+    x1: Math.max(...ps.map(q => q[0])),
+    y0: Math.min(...ps.map(q => q[1])),
+    y1: Math.max(...ps.map(q => q[1]))
+  };
+}
+/** The section of a trim for the data that are not in a document copy (the flags `inset` / `tbd` of the built-in sections). */
+function trimSecOf(e) {
+  const pr = getProf(e.prof, 'trim');
+  const D = trimProfiles().find(p => p.id === pr.id);
+  return D && !pr.tbd && D.tbd ? { ...pr, inset: D.inset, tbd: D.tbd } : pr;
+}
+/** Can the trim be recessed: its section goes under the surface it sits on (negative x), by the geometry of the section. */
+export function trimCanRecess(e) {
+  return !!e.wall && trimSecBox(getProf(e.prof, 'trim')).x0 < -0.05;
+}
+const TRIMR = new WeakMap();
+/**
+ * The groove of a recessed trim (e.rec) in the wall it sits on: the section goes under the finished surface by its own depth (the geometry
+ * of the section, not a number of the code), the finish ends on the profile (the groove in the finish: `faceCut`) and what is deeper than the
+ * finish is cut into the build-up of the wall (a niche: `wallNiches`). Null: not recessed, no wall, a curved wall, nothing under the surface.
+ * x along the axis of the wall (the straight part of the face), z absolute heights, mm.
+ * @param {object} e element of type trim
+ * @returns {{w:number,side:number,x0:number,x1:number,z0:number,z1:number,depth:number,fin:number,body:number}|null}
+ */
+export function trimRecess(e) {
+  if (!e || !e.rec || !e.wall) return null;
+  const key = documentState.docVer + '|' + JSON.stringify(e.wall) + '|' + e.z + '|' + e.zone + '|' + e.prof;
+  const m = TRIMR.get(e);
+  if (m && m.key === key) return m.r;
+  let r = null;
+  const w = byId(e.wall.id);
+  if (w) {
+    const box = trimSecBox(getProf(e.prof, 'trim'));
+    const F = box.x0 < -0.05 ? facePath(w, e.wall.side, { ends: true }) : null;
+    if (F && !F.curved) {
+      const W = e.wall;
+      const a = W.w0 ? F.s0 : Math.max(F.s0, +W.s0),
+        b = W.w1 ? F.s1 : Math.min(F.s1, +W.s1);
+      const x0 = Math.max(a, F.xa),
+        x1 = Math.min(b, F.xb);
+      if (x1 - x0 > 1) {
+        const ceil = e.zone === 'ceil';
+        const z = +e.z || (ceil ? S.ceil : 0);
+        const zc = ceil ? z - 40 : +e.z || 40;
+        let fin = Infinity;
+        for (const s_ of [x0, (x0 + x1) / 2, x1]) fin = Math.min(fin, finAt(w, W.side, s_, zc));
+        const depth = -box.x0;
+        r = {
+          w: w.id,
+          side: W.side,
+          x0,
+          x1,
+          z0: ceil ? z - box.y1 : z + box.y0,
+          z1: ceil ? z - box.y0 : z + box.y1,
+          depth,
+          fin,
+          body: Math.max(0, Math.round((depth - fin) * 10) / 10)
+        };
+      }
+    }
+  }
+  TRIMR.set(e, { key, r });
+  return r;
+}
+/**
+ * Corners of a wall trim at its two ends, by kind: at an outer corner of the walls the face reaches its ridge beyond the axis, at an inner one
+ * it is shorter (half a corner per end — the neighbour counts the other half, like the specification does for all corners). A join without a
+ * break (a straight continuation, a free end) is neither.
+ * @param {object} e element of type trim
+ * @returns {{inn:number,out:number}}
+ */
+function trimCornerKinds(e) {
+  const W = e.wall,
+    r = { inn: 0, out: 0 };
+  const w = W && byId(W.id);
+  if (!w) return r;
+  const F = facePath(w, W.side, { ends: true });
+  const k = (on, rd, v) => {
+    if (!on || rd || F.curved) return;
+    if (v < -1) r.out += 0.5;
+    else if (v > 1) r.inn += 0.5;
+  };
+  k(W.w0, trimRound(e, 0), F.xa);
+  k(W.w1, trimRound(e, 1), F.L - F.xb);
+  return r;
 }
 /**
  * Points beside the middle of the longest piece of the trim, 150 mm off the path to both hands: [the room side first, the other hand].
@@ -596,6 +699,32 @@ function trimRound(e, end) {
   const F = facePath(w, e.wall.side, { ends: true });
   return end ? F.s1 > F.xb + 1 : F.s0 < F.xa - 1;
 }
+/**
+ * Rows of the panel of a trim that can be recessed: the switch «Встраиваемый», the groove it makes (the depth is the section's, what is in the
+ * finish and what in the wall), the joints with the floor covering / the ceiling and a note when the sizes of the section are not from a passport.
+ */
+function trimRecessRows(e) {
+  const r = trimRecess(e),
+    pr = trimSecOf(e);
+  const rows = [['Встраиваемый (паз в отделке стены)', 'rec', 'b']];
+  if (e.rec && r)
+    rows.push([
+      'Паз',
+      `${fmt(Math.round(r.depth * 10) / 10)} мм от поверхности отделки, высота ${fmt(Math.round((r.z1 - r.z0) * 10) / 10)} мм; в отделке ${fmt(Math.round(Math.min(r.depth, r.fin) * 10) / 10)} мм, в стене ${fmt(r.body)} мм. Отделка кончается на профиле`,
+      'r'
+    ]);
+  if (e.rec)
+    rows.push([
+      'Стык',
+      e.zone === 'ceil'
+        ? 'с потолком: лист ГКЛ / натяжное полотно кончается у плоскости стены; зазор и заход — уточнить (паспорт производителя)'
+        : 'с покрытием пола: зазор до покрытия — уточнить (паспорт производителя)',
+      'r'
+    ]);
+  if (e.rec && pr.tbd)
+    rows.push(['Сечение', 'размеры условные, не из паспорта производителя — уточнить (артикул, размеры)', 'r']);
+  return rows;
+}
 XT.trim = {
   layer: 'Переходные элементы',
   prims: e => {
@@ -657,6 +786,15 @@ XT.trim = {
     pathPoly(off, false);
     ctx.stroke();
     ctx.setLineDash([]);
+    // a recessed profile: the groove in the finish — a second dashed line at the depth of the section, on the other hand of the path
+    const gr = trimRecess(e);
+    if (gr) {
+      ctx.setLineDash([7, 2, 1.5, 2]);
+      ctx.lineWidth = 1.2;
+      pathPoly(offsetLine(p, (e.side === 'R' ? 1 : -1) * gr.depth), false);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     if (!ghost && view.k * trimLen(e) > 120)
       ovDraw('len', () => {
         let bi = 0,
@@ -740,6 +878,7 @@ XT.trim = {
               ['R', 'справа по ходу']
             ]
           ],
+          ...(trimCanRecess(e) ? trimRecessRows(e) : []),
           ['Отметка', e.zone === 'ceil' ? 'z' : 'z', 'n'],
           ...(e.wall
             ? [
@@ -806,6 +945,9 @@ XT.trim = {
     const k = TRIMK[e.kind] || { n: 'Профиль', bar: 2500 };
     const pr = getProf(e.prof, 'trim');
     const L = trimLen(e);
+    // a recessed profile (the groove in the finish) is its own set of rows: «— встраиваемый», the corners by kind, the connectors
+    const rc = e.rec ? ' — встраиваемый' : '',
+      rk = e.rec ? 'r' : '';
     // along a curved wall: the flexible version of the profile, no corners on the faceting points
     const bent = e.wall ? (trimWallPath(e), (TRIMW.get(e) || {}).bent) : e.flex;
     const fx = bent ? ' — гибкий (радиусный)' : '';
@@ -813,8 +955,8 @@ XT.trim = {
     const bar = pr.lib ? pr.len : k.bar;
     put(
       'Переходные элементы',
-      't' + e.prof + (bent ? 'f' : ''),
-      { name: pr.lib ? `${pr.name}${fx}` : `${k.n}: ${pr.name}${fx}`, u: 'м' },
+      't' + e.prof + (bent ? 'f' : '') + rk,
+      { name: (pr.lib ? `${pr.name}${fx}` : `${k.n}: ${pr.name}${fx}`) + rc, u: 'м' },
       r => {
         r.q += L / 1000;
         r.ids.push(e.id);
@@ -823,8 +965,8 @@ XT.trim = {
     if (bar)
       put(
         'Переходные элементы',
-        'tb' + e.prof + (bent ? 'f' : ''),
-        { name: `${pr.name}${fx} — ${pr.lib ? 'планок' : 'хлыстов'} по ${fmt(bar)} мм (запас 8%)`, u: 'шт' },
+        'tb' + e.prof + (bent ? 'f' : '') + rk,
+        { name: `${pr.name}${fx}${rc} — ${pr.lib ? 'планок' : 'хлыстов'} по ${fmt(bar)} мм (запас 8%)`, u: 'шт' },
         r => {
           r.L = (r.L || 0) + L;
           r.q = Math.ceil((r.L * 1.08) / bar);
@@ -840,6 +982,47 @@ XT.trim = {
         ? 0
         : Math.max(0, e.pts.length - (e.closed ? 0 : 2));
     const caps = W ? (W.w0 ? 0 : 1) + (W.w1 ? 0 : 1) : e.closed ? 0 : 2;
+    if (e.rec) {
+      // a recessed profile: inner and outer corners apart (the corners of the walls), the end caps, the connectors between the bars
+      const ck = W ? trimCornerKinds(e) : { inn: corners, out: 0 };
+      for (const [key, nm, v] of [
+        ['tci', 'внутренние', ck.inn],
+        ['tco', 'внешние', ck.out]
+      ])
+        if (v)
+          put(
+            'Переходные элементы',
+            key + e.prof + rk,
+            { name: `Углы ${nm} для «${pr.name}» (встраиваемый)`, u: 'шт' },
+            r => {
+              r.qq = (r.qq || 0) + v;
+              r.q = Math.ceil(r.qq - 1e-9);
+              r.ids.push(e.id);
+            }
+          );
+      if (caps)
+        put(
+          'Переходные элементы',
+          'te' + e.prof + rk,
+          { name: `Заглушки торцевые для «${pr.name}» (встраиваемый)`, u: 'шт' },
+          r => {
+            r.q += caps;
+            r.ids.push(e.id);
+          }
+        );
+      const joints = bar ? Math.max(0, Math.ceil(L / bar - 1e-9) - 1) : 0;
+      if (joints)
+        put(
+          'Переходные элементы',
+          'tj' + e.prof + rk,
+          { name: `Соединители для «${pr.name}» (встраиваемый)`, u: 'шт' },
+          r => {
+            r.q += joints;
+            r.ids.push(e.id);
+          }
+        );
+      return;
+    }
     if ((e.kind === 'plinth' || e.kind === 'hplinth') && corners)
       put('Переходные элементы', 'tc' + e.prof, { name: `Углы для «${pr.name}»`, u: 'шт' }, r => {
         r.qq = (r.qq || 0) + corners;
@@ -852,4 +1035,38 @@ XT.trim = {
         r.ids.push(e.id);
       });
   }
+};
+/**
+ * The niche of a recessed trim in the build-up of the wall `w` (XT.trim.wallNiches): only what is deeper than the finish goes into the wall;
+ * the sheets and layers of the wall are cut by it like by any niche (no frame: a niche of a few millimetres).
+ */
+XT.trim.wallNiches = (e, w) => {
+  const r = trimRecess(e);
+  if (!r || r.w !== w.id || r.body <= 0.05) return [];
+  const L = wallInfo(w).L,
+    z0 = +w.z || 0;
+  const x0 = Math.max(0, r.x0),
+    x1 = Math.min(L, r.x1);
+  if (x1 - x0 <= 1) return [];
+  return [
+    {
+      x0,
+      x1,
+      z0: r.z0 - z0,
+      z1: r.z1 - z0,
+      side: r.side > 0 ? 1 : -1,
+      depth: Math.min(r.body, Math.max(5, w.th - 12.5)),
+      raw: r.body,
+      noFrame: true,
+      n: 'Паз под встраиваемый профиль',
+      id: e.id,
+      trim: true
+    }
+  ];
+};
+/** The groove of a recessed trim in the finish of the side (XT.trim.faceCut): the finish of the zones ends on the profile. */
+XT.trim.faceCut = (e, w, side) => {
+  const r = trimRecess(e);
+  if (!r || r.w !== w.id || Math.sign(r.side) !== Math.sign(side) || r.fin <= 0.05) return null;
+  return { x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1 };
 };

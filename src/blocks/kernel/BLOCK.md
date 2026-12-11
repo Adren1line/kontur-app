@@ -28,9 +28,9 @@
 | `bus` | `src/core/bus.js` | plumbing (2), catalog (1), electrical (1), model (1), routing (1) |
 | `$` | `src/core/env.js` | shell (29), view3d (7), plumbing (5), building (4), furniture (4), drafting (3), views (3), finishes (2), io (2), spec (2), uikit (2), electrical (1), hvac (1) |
 | `APP_VER` | `src/core/env.js` | io (1), shell (1) |
-| `C` | `src/core/env.js` | building (11), drafting (5), furniture (5), hvac (5), electrical (3), network (3), plumbing (2), commands (1), finishes (1), heating (1), io (1), shell (1), view2d (1), views (1) |
+| `C` | `src/core/env.js` | building (11), drafting (5), furniture (5), hvac (5), electrical (3), network (3), plumbing (2), views (2), commands (1), finishes (1), heating (1), io (1), shell (1), view2d (1) |
 | `cin` | `src/core/env.js` | shell (12), building (2), plumbing (2), commands (1), drafting (1), electrical (1), hvac (1), io (1), uikit (1), view2d (1), view3d (1) |
-| `ctx` | `src/core/env.js` | building (21), drafting (10), electrical (7), finishes (6), hvac (6), plumbing (6), views (6), furniture (5), network (3), commands (2), routing (2), view2d (2), heating (1), model (1), view3d (1) |
+| `ctx` | `src/core/env.js` | building (21), drafting (10), electrical (7), views (7), finishes (6), hvac (6), plumbing (6), furniture (5), network (3), commands (2), routing (2), view2d (2), heating (1), model (1), view3d (1) |
 | `cv` | `src/core/env.js` | shell (5), io (1), view2d (1), views (1) |
 | `D2R` | `src/core/env.js` | building (8), drafting (8), plumbing (5), shell (5), furniture (3), commands (2), electrical (2), hvac (2), io (2), view2d (2), view3d (2), views (2), routing (1), uikit (1) |
 | `DS` | `src/core/env.js` | drafting (3), model (1), views (1) |
@@ -38,7 +38,7 @@
 | `INPUT` | `src/core/env.js` | view2d (2), model (1), shell (1) |
 | `swapCtx` | `src/core/env.js` | views (2), io (1) |
 | `TAU` | `src/core/env.js` | plumbing (9), drafting (8), electrical (8), building (6), furniture (4), geometry (4), hvac (4), catalog (2), io (2), routing (2), view2d (2), views (2), finishes (1), network (1), shell (1), view3d (1) |
-| `TFONT` | `src/core/env.js` | building (8), views (7), electrical (4), finishes (3), hvac (2), network (2), routing (2), commands (1), drafting (1), model (1), view2d (1), view3d (1) |
+| `TFONT` | `src/core/env.js` | building (8), views (8), electrical (4), finishes (3), hvac (2), network (2), routing (2), commands (1), drafting (1), model (1), view2d (1), view3d (1) |
 | `ensureFont` | `src/core/fonts.js` | drafting (1), shell (1), view2d (1) |
 | `FONT_ARCH_PENDING` | `src/core/fonts.js` | shell (1) |
 | `FONT_DEFAULT` | `src/core/fonts.js` | shell (2), model (1) |

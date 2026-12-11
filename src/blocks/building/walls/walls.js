@@ -9,6 +9,7 @@ import { TAU, ctx } from '../../../core/env.js';
 import { P, add, clamp, dist, dot, len, mid, mul, segPt, sub, triPolyXY } from '../../../core/geom.js';
 import { afterAdd } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
+import { XT } from '../../../core/xt.js';
 import { panelLayout } from '../../electrical/index.js';
 import { zoneCalc, zoneRects } from '../../finishes/index.js';
 import { hygGeo, instGeo, mixerGeo, shsGeo, vtOf } from '../../plumbing/index.js';
@@ -589,6 +590,16 @@ function wallOpeningNiches(w) {
     out.push({ x0: t - hw, x1: t + hw, z0, z1, side, depth: Math.min(depth, w.th), raw: depth, n, id: e.id });
   };
   for (const e of S.ents) {
+    // an element with its own niches in the wall (XT.<type>.wallNiches: a recessed profile)
+    const XN = XT[e.type] && XT[e.type].wallNiches;
+    if (XN) {
+      try {
+        out.push(...XN(e, w));
+      } catch (err) {
+        console.error(err);
+      }
+      continue;
+    }
     if (!((e.type === 'dev' && e.kind === 'panel') || e.type === 'fix') || !e.p || !on(e)) continue;
     if (e.type === 'dev' && e.kind === 'panel') {
       let L;

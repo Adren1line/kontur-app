@@ -14,6 +14,17 @@ export {
   vrTeleport,
   vrTurn
 } from './ar/vr.js';
+export { camFFromEdge, camPose, fFromFov, fovFromF } from './cam-math.js';
+export {
+  camById,
+  camList,
+  camNew,
+  camSheetCfg,
+  camViewEnter,
+  camViewExit,
+  camViewState,
+  camViewUpdate
+} from './camera.js';
 export { mfIsoDrawing, mfIsoState } from './mf-iso.js';
 export { nodeState } from './node.js';
 export { picAdd, picGet, picPurge, picStats } from './pic-store.js';

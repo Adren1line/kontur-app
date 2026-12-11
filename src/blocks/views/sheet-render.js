@@ -611,7 +611,18 @@ export function camFor(it, G) {
     s.dist = Math.round(f.dist);
     s.fit = false;
   }
-  return camOf({ dir, tgt: s.tgt, N: vpN(it), persp: !!s.persp, fov: s.fov || 45, dist: s.dist || 8000, vh: it.h });
+  return camOf({
+    dir,
+    tgt: s.tgt,
+    N: vpN(it),
+    persp: !!s.persp,
+    fov: s.fov || 45,
+    dist: s.dist || 8000,
+    vh: it.h,
+    near: s.near,
+    far: s.far,
+    vc: s.vc
+  });
 }
 /** Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one). */
 export function camContentSize(it) {

@@ -592,7 +592,7 @@ export function rerouteAll() {
    light / air calculations, curtains…) keeps the routes, the grids and the stack / hop passes as they are — the
    checks after such an edit no longer re-route the whole house. Computed once per document version. */
 const RT_IGNORE = new Set(
-  'dim adim rdim text note sect node view3 xline point hatch ellipse spline circle arc line pline lcalc acalc duct hvu ac acl rhatch curtain molding mirror tv arpt load reinf'.split(
+  'dim adim rdim text note sect node view3 xline point hatch ellipse spline circle arc line pline lcalc acalc duct hvu ac acl rhatch curtain molding mirror tv arpt cam load reinf'.split(
     ' '
   )
 );

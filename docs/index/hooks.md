@@ -29,7 +29,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:1460 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:1471 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:440 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:213 | null |
@@ -77,7 +77,7 @@
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:125) | src/ui/layout.js:135 | shell | shell 1 |
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
 | `uiHooks.docPrune` | picPruneDoc (src/blocks/views/pic-store.js:98) | src/blocks/views/pic-store.js:106 | views | io 1 |
-| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:425 | shell | model 1 |
+| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:428 | shell | model 1 |
 | `uiHooks.fileStatus` | (встроена) | src/ui/recovery-ui.js:120 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:99) | src/ui/layout.js:117 | shell | view2d 1 |
 | `uiHooks.flowEpoch` | (встроена) | src/blocks/routing/flow-path.js:181 | routing | view3d 1 |
@@ -108,7 +108,7 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:851 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:879 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -166,7 +166,7 @@
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:463) | src/blocks/building/walls/walls.js:1458 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:464) | src/blocks/building/walls/walls.js:1469 | building |
 | 95 | (встроена) | src/app/migrate.js:51 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 
@@ -220,7 +220,7 @@
 
 | order | id | stage | Регистрация | Блок |
 |---|---|---|---|---|
-| 10 | `finish-zones` |  | src/blocks/finishes/checks-finishes.js:18 | finishes |
+| 10 | `finish-zones` |  | src/blocks/finishes/checks-finishes.js:19 | finishes |
 | 20 | `wall-niches` |  | src/blocks/building/checks-building.js:49 | building |
 | 30 | `dev-box` |  | src/blocks/electrical/checks-electrical.js:37 | electrical |
 | 32 | `dev-socket-bath` |  | src/blocks/plumbing/checks-plumbing.js:38 | plumbing |
@@ -263,8 +263,9 @@
 | 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:174 | electrical |
 | 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:173 | electrical |
 | 86 | `air-exchange` |  | src/blocks/hvac/checks-hvac.js:19 | hvac |
-| 88 | `mirror` |  | src/blocks/finishes/checks-finishes.js:56 | finishes |
-| 89 | `curtain-niche` |  | src/blocks/finishes/checks-finishes.js:66 | finishes |
+| 88 | `mirror` |  | src/blocks/finishes/checks-finishes.js:57 | finishes |
+| 89 | `curtain-niche` |  | src/blocks/finishes/checks-finishes.js:67 | finishes |
+| 89 | `trim-recessed` |  | src/blocks/finishes/checks-finishes.js:116 | finishes |
 | 89 | `tv` |  | src/blocks/furniture/checks-furniture.js:11 | furniture |
 | 90 | `kitchen` |  | src/blocks/furniture/checks-furniture.js:19 | furniture |
 | 91 | `opening` |  | src/blocks/building/checks-building.js:248 | building |
@@ -278,31 +279,31 @@
 
 ## Хуки записи XT
 
-Ключи записей `XT.<тип>` (всего типов с записью: 66). «Типов» — сколько записей реализует ключ; «Контракт» — описан ли ключ в `@typedef ElementType` (`src/core/xt.js`). Список реализующих типов — в `types.md`.
+Ключи записей `XT.<тип>` (всего типов с записью: 67). «Типов» — сколько записей реализует ключ; «Контракт» — описан ли ключ в `@typedef ElementType` (`src/core/xt.js`). Список реализующих типов — в `types.md`.
 
 | Хук | Типов | Контракт | Назначение |
 |---|---|---|---|
-| `draw` | 64 | да | draw on the plan (ctx, w2s, view.k); o = {sel, hover} |
-| `keys` | 64 | да | snap key points (k: 'end' \| 'mid' \| 'ins' \| 'cen' \| 'quad' \| …; area — capture radius of a 'cen' around the point, mm) |
-| `map` | 64 | да | copy geometry of e into n mapped by f (move/rotate/mirror/scale), dA = rotation |
-| `panel` | 64 | да | HTML of the properties panel (use xGroups / xRows from ui/forms.js) |
-| `prims` | 64 | да | plan primitives ({t:'s',a,b} segments, arcs) for picking, snapping, trim |
-| `sample` | 64 | да | points that represent the element (zoom extents, box selection) |
-| `grips` | 62 | да | editable grips: [{p, apply: set((n, p) => …)}] |
-| `k3` | 62 | да | cache key: the 3D model is rebuilt only when JSON(k3) changes; null = no 3D |
-| `group` | 59 | да | one-line description for the project browser |
-| `spec` | 57 | да | specification rows: put(section, key, {name, u}, row => {row.q += …}) |
-| `layer` | 56 | да | default layer of new elements of this type |
-| `dist` | 50 | да | distance from point p to the element (negative = inside), null = not hit |
+| `draw` | 65 | да | draw on the plan (ctx, w2s, view.k); o = {sel, hover} |
+| `keys` | 65 | да | snap key points (k: 'end' \| 'mid' \| 'ins' \| 'cen' \| 'quad' \| …; area — capture radius of a 'cen' around the point, mm) |
+| `map` | 65 | да | copy geometry of e into n mapped by f (move/rotate/mirror/scale), dA = rotation |
+| `panel` | 65 | да | HTML of the properties panel (use xGroups / xRows from ui/forms.js) |
+| `prims` | 65 | да | plan primitives ({t:'s',a,b} segments, arcs) for picking, snapping, trim |
+| `sample` | 65 | да | points that represent the element (zoom extents, box selection) |
+| `grips` | 63 | да | editable grips: [{p, apply: set((n, p) => …)}] |
+| `k3` | 63 | да | cache key: the 3D model is rebuilt only when JSON(k3) changes; null = no 3D |
+| `group` | 60 | да | one-line description for the project browser |
+| `spec` | 58 | да | specification rows: put(section, key, {name, u}, row => {row.q += …}) |
+| `layer` | 57 | да | default layer of new elements of this type |
+| `dist` | 51 | да | distance from point p to the element (negative = inside), null = not hit |
 | `build3` | 49 | да | 3D model (usually MB → meshGroup) |
 | `fields` | 35 | да | simple fields for the generic properties table |
-| `onSet` | 33 | да | called after a form field changed (derived values, normalisation) |
-| `action` | 23 | да | buttons with data-xa="action" in the panel |
+| `onSet` | 34 | да | called after a form field changed (derived values, normalisation) |
+| `action` | 24 | да | buttons with data-xa="action" in the panel |
 | `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
 | `net` | 14 | да | engineering network for the network view ('el', 'water', …) |
 | `inside` | 13 | да | point-in-element test for window/crossing selection |
 | `zLim` | 12 | да | the range of the typed value of the height field `key` (v59.164): the form and `fieldSet` hold the value inside it with a note in the log,… |
-| `anno` | 10 | да | annotation (not part of the model) |
+| `anno` | 11 | да | annotation (not part of the model) |
 | `k3own` | 9 | да | k3 returns the whole key (the key is JSON(k3)); otherwise the key is JSON([e, k3(e)]) |
 | `labelBox` | 8 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
 | `mirror` | 7 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
@@ -312,10 +313,10 @@
 | `ifc` | 6 | да | IFC export: [class, predefined type, property set] |
 | `cut` | 5 | да | plan outline ({x,y}) the element cuts out of the finish of the level: 'floor' — the layout of the floor covering, 'ceil' — ceilings (a rail… |
 | `ifcSolids` | 5 | да | IFC export: the element as solids instead of the triangles of its mesh — { k:'disk', pts:[[x,y,z]], r, col } (a disk swept along a polyline… |
+| `name` | 5 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `panelAfter` | 5 | да | HTML under the properties table (button rows): after «Параметры объекта…», before the issues |
 | `set` | 5 | да | a simple field with its own rule (fieldSet asks the type first): true = handled here, the generic code does not write it |
 | `get` | 4 | да | value of a simple field (see `fields`) when it differs from e[k] (a default); undefined = read e[k] |
-| `name` | 4 | да | name of the element in the «Выбрано» line of the properties panel (default: TN[type]) |
 | `snapOnly` | 4 | да | the snaps of this element are only its keys: no «Ближайшая» / «Нормаль» / «Пересечение» by its prims and no snaps to the edges of its 3D (l… |
 | `followPorts` | 3 | да | after the element changed: moves the connected ends found by `portsOf` to the new places (a duct end to its spigot, a tap to the same run a… |
 | `matchExtra` | 3 | да | properties the panel shows by its own controls: [{k, l, g, put(dst)}] — put writes the property of e into dst |
@@ -355,5 +356,7 @@
 | `topKind` | 1 | да | the switch of «Потолок» in 3D that hides the element ('beam' — «Ригели»; the other kinds are decided by view3d/cutaway.js) |
 | `wirePort` | 1 | да | the point where a wire of the electrics joins the element (a LED strip: the feed point): a wire with `from` / `to` = the id of the element… |
 | `zMax` | 1 | да | the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are… |
+| `faceCut` | 0 | да | the part of the face of the wall `w` (side ±1) where the element takes the place of the finish — the finish of the zones ends at it (finish… |
 | `matchSkip` | 0 | да | keys of the panel that «Копирование свойств» never copies for this type (links, a text that belongs to the object) |
 | `slot` | 0 | да | the free place on the wall `host`: the centre along the wall nearest to the wished one t for an opening of the size o (null — it fits nowhe… |
+| `wallNiches` | 0 | да | the niches the element cuts into the build-up of the wall `w` (wall frame: x along the axis from w.a, z from the wall bottom, depth from th… |

@@ -4483,6 +4483,42 @@
       "rules": [],
       "nav": true,
       "from": "docs/ROADMAP.md, задача 22"
+    },
+    {
+      "id": "nav-finishes-recessed-trim",
+      "target": {
+        "kind": "block",
+        "name": "finishes"
+      },
+      "title": "Встраиваемый плинтус / карниз: паз в отделке и в стене, строки спецификации «— встраиваемый»",
+      "when": "Профиль утоплен в отделку стены (теневой / скрытый плинтус, теневой карниз): признак `e.rec`, паз вычитается из отделки и из слоёв стены",
+      "where": "finishes/trims.js (`trimRecess` — паз по геометрии сечения, `trimCanRecess`, `trimCornerKinds`, `XT.trim.wallNiches` → building/walls/walls.js `wallOpeningNiches` → `wallNiches`: слои и листы ГКЛ стены; `XT.trim.faceCut` → finishes/finishing.js `sideObstacles0`: отделка зон кончается на профиле; `spec` — строки «— встраиваемый», углы внутренние / внешние, заглушки, соединители); finishes/ved-finishes.js (`fin-trims`: вид «…, встраиваемый», столбцы углов и соединителей); checks-finishes.js (`trim-recessed`); core/xt.js (хуки `wallNiches`, `faceCut`)",
+      "how": "Глубина и высота паза — из сечения (отрицательный x), не из кода; в стену уходит только то, что глубже отделки (`finAt`). Размеры встроенных сечений (`tr_hplinth`, `tr_shadowF`, `tr_shadowC`, флаг `tbd`) не из паспорта — см. MISSING-tm1.md; зазоры с покрытием пола и потолком — «уточнить». Накладной профиль не меняется (признак по умолчанию выключен)",
+      "tests": [
+        "1199-trim-recessed.test.js",
+        "1200-trim-recessed-browser.test.js",
+        "1159-ved-trims.test.js"
+      ],
+      "rules": [
+        "паз вычитается через хуки XT (wallNiches / faceCut), новой системы вычитания нет"
+      ],
+      "nav": true,
+      "from": "docs/ROADMAP.md, задача 9"
+    },
+    {
+      "id": "nav-views-camera",
+      "target": {
+        "kind": "block",
+        "name": "views"
+      },
+      "title": "Камера проекта (как в 3ds Max): элемент cam, вид из камеры, рендер на лист",
+      "when": "Камера проекта: нацеленная / свободная, фокусное ↔ угол, формат кадра, отсечение, коррекция вертикалей, вид из камеры, камера как источник рендера на лист",
+      "where": "views/camera.js: `XT.cam` (prims, grips — позиция, цель / направление, два края конуса → `camFFromEdge`, draw, panel, onSet: поля `fovd`, `kind`, `near`/`far`), `mkCam` + `defineTools({cam})`, `camList` / `camById` / `camSheetCfg`, вид из камеры `camViewEnter` / `camViewExit` / `camViewUpdate` (`camViewState`); числа без DOM — views/cam-math.js (`fovFromF`, `fFromFov`, `camPose`, `camCone`, `camFrameFit`, `camShiftNdc`, `camSheetSrc`); окно 3D — `setCamView` / `fitCamProj` в view3d/scene.js (`V3.camView`, рамка `#v3camfr`, сдвиг объектива `setViewOffset`); рендер на лист: `pic3dCam('c:<id>')` и `pic3dUpdate` (sheet-pic.js), `camOf` в soft3d.js (опции `near`, `far`, `vc`)",
+      "how": "данные `cam`: `kind` 'target'|'free', `p`, `tp`+`th` (цель) или `a`+`pitch`+`d` (направление), `h` над полом этажа, `f` мм (датчик 36 мм), `fmt` ('16:9'|'4:3'|'3:2'|'1:1'|'A'), `near`, `far`, `vc`; высоты от пола этажа (`z` этажа берёт `camList`); в 3D-окне камера проекта не меняется, пока не `camViewUpdate`; при `vc` ось горизонтальна, объектив сдвинут на `-tan(наклон)/tan(половина угла окна)`; `src.cam` у `pic` хранит `kind:'c:<id>'`, «Обновить рендер» перечитывает камеру. Этап 2: глубина резкости, экспозиция, облёт по пути, 3D-модель камеры",
+      "tests": [],
+      "rules": [],
+      "nav": true,
+      "from": "cm1 (камера вида), 2026-12-12"
     }
   ]
 }

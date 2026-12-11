@@ -254,6 +254,57 @@ VR в шлеме (Meta Quest 3 и другие WebXR-шлемы): сессия `
 | `vrStop` | 694 | э | Leaves VR: ends the session, gives the model root back to the 3D window, restores the materials and the mesh quality (shell 1) |
 | `defineTools: vr` | 729 | — | Виртуальная реальность: модель 1:1 в шлеме (Meta Quest 3 и др.) |
 
+### src/blocks/views/cam-math.js (183 строк)
+
+The camera of the project («Камера», element `cam`) as pure numbers, no DOM and no three.js: focal length ↔ field of view (frame width 36 mm), the frame format…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `CAM_SENSOR` | 10 | в | Width of the frame the focal length is counted for, mm (a full frame): the field of view across the frame is 2·atan(18 / f) |
+| `CAM_F` | 12 | в | Limits of the focal length, mm (a wide lens … a long one) and its default; the plan grips of the cone keep the focal length inside |
+| `CAM_FORMATS` | 14 | в | Frame formats: [id, name, width / height] |
+| `CAM_DEF` | 22 | в | Defaults of a new camera (heights above the floor of the level, mm; clip planes, mm) |
+| `camAspect` | 28 | в | Aspect (width / height) of a frame format; an unknown one is 16 : 9. |
+| `fovFromF` | 33 | э | Field of view across the frame (deg) of the focal length f (mm) (shell 1) |
+| `fFromFov` | 37 | э | Focal length (mm) that gives the field of view `fov` (deg) across the frame (shell 1) |
+| `vfovFromF` | 41 | — | Field of view across the height of the frame (deg) for the focal length f and the aspect of the frame |
+| `clampF` | 45 | в | Focal length held inside the limits of `CAM_F` |
+| `camFree` | 49 | в | True for a free camera (a position and a direction); a targeted one has a target point |
+| `camPose` | 55 | э | The pose of a camera in the world, mm: { eye, tgt, dir (unit), yaw (rad), pitch (rad, down is negative), dist (eye → target), hdist (on the… (shell 1) |
+| `camFieldsFromPose` | 87 | в | The fields that make a pose of the view: `eye` and `tgt` in the world (mm), z0 the floor of the level |
+| `camCone` | 104 | в | The cone of view on the plan: the points of the two edges at the length `len` and the half angle (rad): { l, r, half } with l, r = { x, y } |
+| `camFFromEdge` | 115 | э | The focal length (mm) that a grip of a cone edge at the plan point `q` gives: the half angle is the angle between the view direction and th… (shell 1) |
+| `camFrameFit` | 125 | — | The frame of a camera inside a window of w × h px: { tanV (tangent of the half vertical angle of the WINDOW), fw, fh, fx, fy (the frame rec… |
+| `camShiftNdc` | 142 | — | The vertical correction: the lens is shifted instead of the camera tilted, so that the vertical lines stay vertical |
+| `camPitchOfShift` | 146 | — | The pitch (rad) of the centre of the frame of a horizontal camera whose picture is shifted by `s` (see camShiftNdc) |
+| `camSheetSrc` | 157 | в | A camera as a source of a render on a sheet: the data of a camera viewport (`src`) and the frame in mm |
+
+### src/blocks/views/camera.js (481 строк)
+
+«Камера» (element `cam`, `XT.cam`): a targeted camera (position + target) or a free one (position + direction) with the focal length, the frame format, the cli…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `TN.cam` | 40 | — | Камера |
+| `camViewState` | 43 | э | The state of the view from a camera: { id of the camera or null, z0 (floor of its level), vc, pitch (rad of the centre of the frame), dist… (shell 1) |
+| `camZ0` | 46 | — | The elevation of the floor of the level of the entity `e` (the level being worked on, or another one that keeps it in S.x.lv.ents) |
+| `camList` | 58 | э | The cameras of the project of all levels: [{ e, z0 (floor of the level, mm), lv (level id) }], the level being worked on first (shell 1) |
+| `camById` | 69 | э | A camera of the project by its id (any level): { e, z0, lv } or null (shell 1) |
+| `camSheetCfg` | 73 | э | The camera as a source of a render on a sheet (see camSheetSrc), in the form of `pic3dCam` of sheet-pic.js; null when there is no such came… (shell 1) |
+| `camName` | 80 | в | The name shown in the lists: «Камера 1» (the own name or the number) |
+| `camNames` | 84 | — | The names the cameras of the current level already have |
+| `newCamName` | 86 | — | Free name «Камера N» for a new camera |
+| `camNew` | 91 | э | A camera of the project with the defaults, at `p` looking at `tp` (a targeted one) or along `a` (a free one) (shell 1) |
+| `coneLen` | 117 | — | The length of the cone on the plan, mm: to the target, a free camera — its `d`; not shorter than 1 m |
+| `XT.cam` | 119 | — |  |
+| `mkCam` | 342 | — | The command «КАМЕРА»: the position, then the target; puts a targeted camera with the defaults and selects it |
+| `defineTools: cam` | 371 | — | Камера: позиция и цель двумя щелчками; фокусное, формат кадра, отсечение — в свойствах |
+| `camViewApply` | 380 | — | Puts the 3D window to the lens and the place of the camera `e` (z0 — the floor of its level) |
+| `camViewEnter` | 409 | э | «Вид из камеры»: the 3D window looks from the camera `id` (opens the 3D window beside the plan when only the plan is shown) (shell 1) |
+| `camViewExit` | 423 | э | Leaves the view from a camera: the 3D window gets its own lens back (the position it stands in stays) (shell 1) |
+| `camViewUpdate` | 435 | э | «Обновить камеру из вида»: the camera of the project takes the place and the direction of the 3D window (with the vertical correction — the… (shell 1) |
+| `camBar` | 464 | — | The small bar over the 3D window in the view from a camera: «Обновить камеру из вида», «Выйти» |
+
 ### src/blocks/views/mf-iso.js (313 строк)
 
 The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi…
@@ -409,43 +460,43 @@ Project sheets (раздел «Проект»): the template (format, orientatio
 | `vedItems` | 331 | э | Items of a ведомость (the tables of the sheets with `src.vid`) on all sheets: [{ sh, it, part }] in the order of the parts (shell 1) |
 | `vedSizesOf` | 339 | э | [w, h] of the items of the parts of a ведомость, by the number of the part (a missing part repeats the size of the previous one) (shell 1) |
 
-### src/blocks/views/sheet-pic.js (715 строк)
+### src/blocks/views/sheet-pic.js (725 строк)
 
 The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img` of the program): a loaded picture or a render of the 3D view in a frame with a title and a…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `picUi` | 29 | в | Hooks that sheet-ui registers: panel() redraws the side panel, at(clientX, clientY) gives the paper point (or null), camItem(o) makes a cam… |
-| `picHandleSize` | 32 | в | Size of the handles of an item on the paper (px): bigger under a finger |
-| `addPicItem` | 47 | э | A new picture item on the sheet sh for the reference ref of the store (shell 1) |
-| `picKeepRatio` | 81 | в | Keeps the aspect of a picture frame being resized by the handle k from the state o = { x, y, w, h } to (w, h): returns { x, y, w, h } |
-| `picKeepAspect` | 100 | в | After the width or the height of the frame was typed: the other side follows unless the item is «Свободно» |
-| `picB64` | 108 | — | Bytes → base64 text (in chunks, a big file does not overflow the stack) |
-| `loadImg` | 114 | — | Loads an image from a URL (the browser decodes it; a script of an SVG does not run in an image) |
-| `picFromFile` | 126 | э | Reads an image file for the store: the type is taken from the content (the name and the declared type are not trusted), the size is limited… (shell 1) |
-| `picImportFiles` | 199 | э | Files → pictures on the current sheet (one undo step); at — the paper point of the first one (drop), otherwise the free place (shell 1) |
-| `picPick` | 234 | — | Opens the file chooser (a phone offers the gallery and the camera) and adds the chosen pictures to the current sheet |
-| `picReplace` | 248 | э | Replaces the picture of an item by a file (the frame stays) (shell 1) |
-| `pic3dSources` | 270 | — | The sources of a render: [id, name] — the current 3D window, the standard views, the views of the project and the 3D viewports of the curre… |
-| `pic3dCam` | 285 | — | The camera of a render as data: { src (the camera viewport source), scale, w, h (the viewport frame in mm: its aspect), layers, style } |
-| `PIC_RENDER` | 345 | э | Limits of a render by the device: the long side and the area of the frame (px) and the side of a tile (px) (shell 1) |
-| `picPhone` | 351 | — | True on a phone / a small touch screen: the render keeps the low limits there |
-| `picRenderPx` | 367 | э | The size of the render of a frame of w × h mm whose long side is `longMm` of the paper at 300 dpi, within the limits of the device (`phone`… (shell 1) |
-| `picTiles` | 385 | э | The tiles of a frame of wpx × hpx px: rows × columns of rectangles { x, y, w, h } that cover the frame exactly (the sum of the areas is wpx… (shell 1) |
-| `even` | 402 | — | Rounds up to an even number (the sampling grid of a tile) |
-| `pic3dRender` | 410 | — | Renders the camera cfg to a picture: the frame has the aspect of the viewport, the long side is `longMm` of the paper at 300 dpi (limits —… |
-| `pic3dRenderUi` | 478 | — | The render with the user interface: a small window «Рендер 3 / 8…» with the progress and the button «Отмена» (shown when the work is not in… |
-| `pic3dAdd` | 516 | э | «+ Рендер 3D»: snaps the 3D view `kind` (see pic3dCam) onto the current sheet as a picture (shell 1) |
-| `pic3dUpdate` | 545 | э | «Обновить рендер»: draws the picture again with the camera kept in the item, by the current model, at the resolution of the frame (shell 1) |
-| `picPanelHTML` | 571 | в | HTML of the properties of a picture item (the common rows — title, place, size, frame, lock — are made by sheet-ui) |
-| `picSheetHTML` | 596 | в | The pictures of the panel of the sheet: «Изображение» block (buttons, the source of a render, the store) |
-| `picPanelBind` | 606 | в | Binds the buttons of picPanelHTML; after() redraws the item and the panel |
-| `picSheetAction` | 649 | в | The panel button «Очистить неиспользуемые» / «+ Рендер 3D» / «+ Изображение…»: returns true when the action `a` of the sheet panel was hand… |
-| `imgFiles` | 672 | — | The image files of a clipboard or a drag (items first, then files) |
-| `picOnPaste` | 683 | э | The browser event `paste` with an image (Ctrl+V on the sheet): the picture goes to the current sheet (shell 1) |
-| `picOnDrop` | 694 | э | The events `dragover` / `drop` of a file over the sheet: the picture is put where it was dropped (shell 1) |
+| `picUi` | 30 | в | Hooks that sheet-ui registers: panel() redraws the side panel, at(clientX, clientY) gives the paper point (or null), camItem(o) makes a cam… |
+| `picHandleSize` | 33 | в | Size of the handles of an item on the paper (px): bigger under a finger |
+| `addPicItem` | 48 | э | A new picture item on the sheet sh for the reference ref of the store (shell 1) |
+| `picKeepRatio` | 82 | в | Keeps the aspect of a picture frame being resized by the handle k from the state o = { x, y, w, h } to (w, h): returns { x, y, w, h } |
+| `picKeepAspect` | 101 | в | After the width or the height of the frame was typed: the other side follows unless the item is «Свободно» |
+| `picB64` | 109 | — | Bytes → base64 text (in chunks, a big file does not overflow the stack) |
+| `loadImg` | 115 | — | Loads an image from a URL (the browser decodes it; a script of an SVG does not run in an image) |
+| `picFromFile` | 127 | э | Reads an image file for the store: the type is taken from the content (the name and the declared type are not trusted), the size is limited… (shell 1) |
+| `picImportFiles` | 200 | э | Files → pictures on the current sheet (one undo step); at — the paper point of the first one (drop), otherwise the free place (shell 1) |
+| `picPick` | 235 | — | Opens the file chooser (a phone offers the gallery and the camera) and adds the chosen pictures to the current sheet |
+| `picReplace` | 249 | э | Replaces the picture of an item by a file (the frame stays) (shell 1) |
+| `pic3dSources` | 271 | — | The sources of a render: [id, name] — the current 3D window, the standard views, the views of the project and the 3D viewports of the curre… |
+| `pic3dCam` | 287 | — | The camera of a render as data: { src (the camera viewport source), scale, w, h (the viewport frame in mm: its aspect), layers, style } |
+| `PIC_RENDER` | 349 | э | Limits of a render by the device: the long side and the area of the frame (px) and the side of a tile (px) (shell 1) |
+| `picPhone` | 355 | — | True on a phone / a small touch screen: the render keeps the low limits there |
+| `picRenderPx` | 371 | э | The size of the render of a frame of w × h mm whose long side is `longMm` of the paper at 300 dpi, within the limits of the device (`phone`… (shell 1) |
+| `picTiles` | 389 | э | The tiles of a frame of wpx × hpx px: rows × columns of rectangles { x, y, w, h } that cover the frame exactly (the sum of the areas is wpx… (shell 1) |
+| `even` | 406 | — | Rounds up to an even number (the sampling grid of a tile) |
+| `pic3dRender` | 414 | — | Renders the camera cfg to a picture: the frame has the aspect of the viewport, the long side is `longMm` of the paper at 300 dpi (limits —… |
+| `pic3dRenderUi` | 482 | — | The render with the user interface: a small window «Рендер 3 / 8…» with the progress and the button «Отмена» (shown when the work is not in… |
+| `pic3dAdd` | 520 | э | «+ Рендер 3D»: snaps the 3D view `kind` (see pic3dCam) onto the current sheet as a picture (shell 1) |
+| `pic3dUpdate` | 549 | э | «Обновить рендер»: draws the picture again with the camera kept in the item, by the current model, at the resolution of the frame (shell 1) |
+| `picPanelHTML` | 581 | в | HTML of the properties of a picture item (the common rows — title, place, size, frame, lock — are made by sheet-ui) |
+| `picSheetHTML` | 606 | в | The pictures of the panel of the sheet: «Изображение» block (buttons, the source of a render, the store) |
+| `picPanelBind` | 616 | в | Binds the buttons of picPanelHTML; after() redraws the item and the panel |
+| `picSheetAction` | 659 | в | The panel button «Очистить неиспользуемые» / «+ Рендер 3D» / «+ Изображение…»: returns true when the action `a` of the sheet panel was hand… |
+| `imgFiles` | 682 | — | The image files of a clipboard or a drag (items first, then files) |
+| `picOnPaste` | 693 | э | The browser event `paste` with an image (Ctrl+V on the sheet): the picture goes to the current sheet (shell 1) |
+| `picOnDrop` | 704 | э | The events `dragover` / `drop` of a file over the sheet: the picture is put where it was dropped (shell 1) |
 
-### src/blocks/views/sheet-render.js (1267 строк)
+### src/blocks/views/sheet-render.js (1278 строк)
 
 Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod…
 
@@ -481,28 +532,28 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `fitGeo` | 567 | — | What to fit the camera to: the box of a view3 region (not the whole model), else the geometry |
 | `fitExtents` | 590 | — | What an orthographic view cut by planes (a section) really shows: { tgt, ex, ey } of the cut geometry, to fit the camera to it and not to t… |
 | `camFor` | 598 | в | The camera of a camera viewport (fitted to the geometry G first when it is not yet or «fit» is asked) |
-| `camContentSize` | 617 | в | Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one) |
-| `camRasterX` | 630 | э | (shell 1) |
-| `camRaster` | 631 | — |  |
-| `turnedBox` | 669 | — | Size [w, h] (mm) of the box that covers the window of a viewport turned by its angle |
-| `camToPaper` | 676 | в | Projects a world point of a camera viewport to paper coords (the window angle of the viewport is applied) |
-| `dim3Geo` | 684 | в | Geometry of a 3D dimension: points of the dimension line and the value |
-| `drawDims3` | 704 | — |  |
-| `vent3Anchor` | 751 | — | Leaders of the ventilation elements on a 3D / axonometric viewport (it.src.tags): from a point of the element to a shelf with the text take… |
-| `drawVentTags` | 771 | — |  |
-| `drawCamVp` | 823 | — |  |
-| `camSnaps` | 885 | э | Snap points of a camera viewport in paper coords: [{p, w (world), k}] (shell 1) |
-| `imgSvg` | 898 | в |  |
-| `imgOf` | 936 | в | The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, .. |
-| `imgWin` | 960 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
-| `drawImgItem` | 968 | — |  |
-| `drawPicItem` | 999 | — | The item «Изображение»: the picture of the store in its frame (fit / fill / crop, turn); the DXF gets only the frame and the title (the pic… |
-| `specRows` | 1028 | — |  |
-| `drawSymBox` | 1053 | — | The symbol of a legend column (views/ved-symbol) centred at (cx, cy) of a sheet, fitted into w × h mm: paths on the canvas (DXF gets them a… |
-| `drawVed` | 1081 | — | Draws a ведомость item of a sheet: the table with the symbols (shared with DXF export) |
-| `drawSpec` | 1150 | — |  |
-| `drawSheet` | 1200 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
-| `drawSheet0` | 1210 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
+| `camContentSize` | 628 | в | Model size (mm) the camera viewport must show: the width and height of the fitted geometry in the view plane (null for a perspective one) |
+| `camRasterX` | 641 | э | (shell 1) |
+| `camRaster` | 642 | — |  |
+| `turnedBox` | 680 | — | Size [w, h] (mm) of the box that covers the window of a viewport turned by its angle |
+| `camToPaper` | 687 | в | Projects a world point of a camera viewport to paper coords (the window angle of the viewport is applied) |
+| `dim3Geo` | 695 | в | Geometry of a 3D dimension: points of the dimension line and the value |
+| `drawDims3` | 715 | — |  |
+| `vent3Anchor` | 762 | — | Leaders of the ventilation elements on a 3D / axonometric viewport (it.src.tags): from a point of the element to a shelf with the text take… |
+| `drawVentTags` | 782 | — |  |
+| `drawCamVp` | 834 | — |  |
+| `camSnaps` | 896 | э | Snap points of a camera viewport in paper coords: [{p, w (world), k}] (shell 1) |
+| `imgSvg` | 909 | в |  |
+| `imgOf` | 947 | в | The picture of an inserted drawing (cached by its source and the document version): { w, h, img, ok, .. |
+| `imgWin` | 971 | в | Where an inserted drawing sits in its window: z — paper mm per drawing mm, (cx, cy) — the drawing point (mm, y down) at the window centre |
+| `drawImgItem` | 979 | — |  |
+| `drawPicItem` | 1010 | — | The item «Изображение»: the picture of the store in its frame (fit / fill / crop, turn); the DXF gets only the frame and the title (the pic… |
+| `specRows` | 1039 | — |  |
+| `drawSymBox` | 1064 | — | The symbol of a legend column (views/ved-symbol) centred at (cx, cy) of a sheet, fitted into w × h mm: paths on the canvas (DXF gets them a… |
+| `drawVed` | 1092 | — | Draws a ведомость item of a sheet: the table with the symbols (shared with DXF export) |
+| `drawSpec` | 1161 | — |  |
+| `drawSheet` | 1211 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
+| `drawSheet0` | 1221 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
 
 ### src/blocks/views/sheet-ui.js (2747 строк)
 
@@ -663,7 +714,7 @@ Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan,
 | `winRect` | 367 | в | Returns the usual rectangular window (the frame stays as the box of the contour was) |
 | `polyHandles` | 371 | в | Vertices (and the mid-edge points for adding a vertex) of the contour as handles: [x, y, key] |
 
-### src/blocks/views/soft3d.js (1461 строк)
+### src/blocks/views/soft3d.js (1467 строк)
 
 Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/…
 
@@ -680,17 +731,17 @@ Software renderer of the model for sheet viewports (sections, elevations, 3D vie
 | `soft3dGeo` | 216 | в |  |
 | `v3` | 472 | в |  |
 | `camOf` | 485 | в | Camera of a viewport: dir — view direction, tgt — point in the centre, N — scale 1:N (ortho), persp — perspective with fov (deg); returns b… |
-| `camFit` | 532 | в | Fits the camera to the geometry: centre and, if wanted, the largest standard scale that fits w×h mm (rot — the window is turned by this ang… |
-| `clipPoly` | 553 | — |  |
-| `triRGBA` | 574 | — | Fill colour of triangle t in a style: [r, g, b, alpha 0…1] |
-| `zbufRender` | 596 | — | Z-buffer rasteriser of the collected triangles (ss — supersampling): faces with a depth test, then feature edges, silhouettes and clipped e… |
-| `partPlanes` | 803 | — | Planes of clip that cut the box b (8 numbers from PR at i): null — the box is outside one of them |
-| `camExtents` | 828 | в | Extents of what the camera will show: the geometry cut by the clip planes (section, cube), projected on the view plane of an orthographic c… |
-| `partOnScreen` | 892 | — | Is the part box on screen (ortho cameras; perspective — always) |
-| `soft3dPaint` | 917 | в | Paints the geometry to a 2D context: the viewport is w×h mm, k px per mm, the camera cam (camOf), clip — planes [{n, d, cut, cap}] (keep n·… |
-| `s3ClipSeg` | 1267 | — | Part of the segment a–b inside all planes (n·v + d ≥ 0), or null |
-| `drawCaps` | 1284 | — | Fills the cut surfaces: segments per plane and part are chained into loops and filled (even–odd) |
-| `soft3dSnaps` | 1453 | в | Snap points of the geometry in viewport paper coords (from the centre): [x, y, depth, world, kind] |
+| `camFit` | 538 | в | Fits the camera to the geometry: centre and, if wanted, the largest standard scale that fits w×h mm (rot — the window is turned by this ang… |
+| `clipPoly` | 559 | — |  |
+| `triRGBA` | 580 | — | Fill colour of triangle t in a style: [r, g, b, alpha 0…1] |
+| `zbufRender` | 602 | — | Z-buffer rasteriser of the collected triangles (ss — supersampling): faces with a depth test, then feature edges, silhouettes and clipped e… |
+| `partPlanes` | 809 | — | Planes of clip that cut the box b (8 numbers from PR at i): null — the box is outside one of them |
+| `camExtents` | 834 | в | Extents of what the camera will show: the geometry cut by the clip planes (section, cube), projected on the view plane of an orthographic c… |
+| `partOnScreen` | 898 | — | Is the part box on screen (ortho cameras; perspective — always) |
+| `soft3dPaint` | 923 | в | Paints the geometry to a 2D context: the viewport is w×h mm, k px per mm, the camera cam (camOf), clip — planes [{n, d, cut, cap}] (keep n·… |
+| `s3ClipSeg` | 1273 | — | Part of the segment a–b inside all planes (n·v + d ≥ 0), or null |
+| `drawCaps` | 1290 | — | Fills the cut surfaces: segments per plane and part are chained into loops and filled (even–odd) |
+| `soft3dSnaps` | 1459 | в | Snap points of the geometry in viewport paper coords (from the centre): [x, y, depth, world, kind] |
 
 ### src/blocks/views/stamp-editor.js (270 строк)
 

@@ -23,6 +23,8 @@
     "src/blocks/views/ar/ar-notes.js",
     "src/blocks/views/ar/ar.js",
     "src/blocks/views/ar/vr.js",
+    "src/blocks/views/cam-math.js",
+    "src/blocks/views/camera.js",
     "src/blocks/views/mf-iso.js",
     "src/blocks/views/node.js",
     "src/blocks/views/pic-store.js",
@@ -47,7 +49,8 @@
   "owns": {
     "types": [
       "view3",
-      "arpt"
+      "arpt",
+      "cam"
     ],
     "doc": [
       "x.proj",

@@ -483,7 +483,10 @@ export const v3 = {
  * with fov (deg); returns basis and project(v) → [x, y (paper mm from the viewport centre, y up), depth].
  */
 export function camOf(c) {
-  const f = v3.nrm(c.dir || [1, 1, -0.82]);
+  const f0 = v3.nrm(c.dir || [1, 1, -0.82]);
+  // vertical correction of a perspective camera (lens shift): the axis is horizontal, the picture is moved so that the target stays in the centre
+  const vc = !!(c.persp && c.vc && Math.abs(f0[2]) < 0.99);
+  const f = vc ? v3.nrm([f0[0], f0[1], 0]) : f0;
   const upw = Math.abs(f[2]) > 0.99 ? [0, 1, 0] : c.up || [0, 0, 1];
   const r = v3.nrm(v3.cross(f, upw));
   const u = v3.cross(r, f);
@@ -491,8 +494,11 @@ export function camOf(c) {
   const N = +c.N || 50;
   if (c.persp) {
     const dist = +c.dist || 8000;
-    const eye = [tgt[0] - f[0] * dist, tgt[1] - f[1] * dist, tgt[2] - f[2] * dist];
+    const eye = [tgt[0] - f0[0] * dist, tgt[1] - f0[1] * dist, tgt[2] - f0[2] * dist];
     const fl = (c.vh || 100) / 2 / Math.tan(((+c.fov || 45) * Math.PI) / 360);
+    const ys = vc ? (-fl * f0[2]) / Math.hypot(f0[0], f0[1]) : 0;
+    const near = +c.near || 50,
+      far = +c.far || 0;
     return {
       f,
       r,
@@ -503,8 +509,8 @@ export function camOf(c) {
       project(v) {
         const d = v3.sub(v, eye);
         const z = v3.dot(d, f);
-        if (z < 50) return null;
-        return [(v3.dot(d, r) / z) * fl, (v3.dot(d, u) / z) * fl, z];
+        if (z < near || (far && z > far)) return null;
+        return [(v3.dot(d, r) / z) * fl, (v3.dot(d, u) / z) * fl + ys, z];
       }
     };
   }

@@ -470,8 +470,8 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `LV` | 25 | э | levels (этажи) (views 5, io 3, electrical 2, hvac 2, samples 2, shell 1) |
-| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 5, electrical 3, samples 3, commands 2, io 2, heating 1, shell 1, view3d 1, views 1) |
+| `LV` | 25 | э | levels (этажи) (views 6, io 3, electrical 2, hvac 2, samples 2, shell 1) |
+| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 5, electrical 3, samples 3, commands 2, io 2, shell 2, views 2, heating 1, view3d 1) |
 | `lvById` | 43 | э |  |
 | `lvSorted` | 46 | — |  |
 | `lvBelow` | 51 | в |  |
@@ -482,7 +482,7 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | `withLevel` | 67 | э | Runs fn with the entities of level id as the current ones (no history, no events) (electrical 1, io 1) |
 | `withLevelView` | 90 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
 | `levelsState` | 101 | э | Mutable state of this module that other modules read or change (samples 2, io 1) |
-| `switchLevel` | 105 | э | (views 3, shell 1) |
+| `switchLevel` | 105 | э | (views 4, shell 1) |
 | `lvMark` | 121 | э | (plumbing 1) |
 | `addLevel` | 125 | э | Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns t… (shell 1) |
 | `delLevel` | 170 | — |  |
@@ -997,53 +997,53 @@ XT.wall — the element type «wall» in the registry of element types: plan pri
 | `XT.wall` | 40 | — |  |
 | `wallCoreCol` | 393 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
-### src/blocks/building/walls/walls.js (1465 строк)
+### src/blocks/building/walls/walls.js (1476 строк)
 
 Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rebuildW` | 38 | — |  |
-| `byId` | 51 | э | (electrical 16, plumbing 7, shell 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
-| `hosted` | 61 | э | (shell 2, heating 1, hvac 1, io 1) |
-| `JMODES` | 67 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
-| `WLOC` | 74 | э | (shell 2, commands 1) |
-| `RFK` | 75 | э | (shell 1) |
-| `RFLIM` | 81 | э | (shell 1) |
-| `coreRangeT` | 82 | — |  |
-| `locOffT` | 96 | э | (commands 1, shell 1, view3d 1) |
-| `wEndDir` | 116 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
-| `wBasis` | 125 | — |  |
-| `lineX` | 131 | э | (commands 1, drafting 1, heating 1) |
-| `joinsAll` | 140 | э | (finishes 2, view2d 1, views 1) |
-| `endCut` | 202 | — |  |
-| `wallPolyLocal` | 300 | — |  |
-| `clipHP` | 329 | — |  |
-| `clipX` | 344 | э | (view3d 1, views 1) |
-| `clipY` | 349 | э | (view3d 1, views 1) |
-| `xRangeAt` | 354 | — |  |
-| `prismL` | 360 | э | (finishes 1, view3d 1, views 1) |
-| `wallPieces` | 409 | э | (view3d 1, views 1) |
-| `wallInfo` | 423 | э | (finishes 12, plumbing 9, furniture 4, electrical 3, commands 2, hvac 2, samples 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
-| `syncWalls` | 463 | э | (shell 5) |
-| `doorMass` | 527 | э | (shell 1) |
-| `rfOf` | 531 | — |  |
-| `rectSub` | 538 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
-| `wallOpeningNiches` | 559 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
-| `nicheBands` | 706 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
-| `nicheHoles` | 719 | э | (view3d 1, views 1) |
-| `gklWall` | 728 | э | (plumbing 1, shell 1, views 1) |
-| `profC` | 1030 | — |  |
-| `profU` | 1043 | — |  |
-| `bandXZ` | 1052 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
-| `gklFrame3D` | 1075 | э | (shell 2, views 1) |
-| `drawStudsPlan` | 1289 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
-| `opInfo` | 1399 | э | (hvac 3, furniture 2, shell 2, finishes 1, heating 1, io 1, view2d 1) |
-| `wallNiches` | 1421 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
-| `userNiches` | 1425 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
-| `wallFrame` | 1445 | э | (view3d 1, views 1) |
-| `migrate.step(order 90)` | 1458 | — | → syncWalls |
-| `afterAdd(order 5)` | 1460 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
+| `rebuildW` | 39 | — |  |
+| `byId` | 52 | э | (electrical 16, plumbing 7, shell 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
+| `hosted` | 62 | э | (shell 2, heating 1, hvac 1, io 1) |
+| `JMODES` | 68 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
+| `WLOC` | 75 | э | (shell 2, commands 1) |
+| `RFK` | 76 | э | (shell 1) |
+| `RFLIM` | 82 | э | (shell 1) |
+| `coreRangeT` | 83 | — |  |
+| `locOffT` | 97 | э | (commands 1, shell 1, view3d 1) |
+| `wEndDir` | 117 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
+| `wBasis` | 126 | — |  |
+| `lineX` | 132 | э | (commands 1, drafting 1, heating 1) |
+| `joinsAll` | 141 | э | (finishes 2, view2d 1, views 1) |
+| `endCut` | 203 | — |  |
+| `wallPolyLocal` | 301 | — |  |
+| `clipHP` | 330 | — |  |
+| `clipX` | 345 | э | (view3d 1, views 1) |
+| `clipY` | 350 | э | (view3d 1, views 1) |
+| `xRangeAt` | 355 | — |  |
+| `prismL` | 361 | э | (finishes 1, view3d 1, views 1) |
+| `wallPieces` | 410 | э | (view3d 1, views 1) |
+| `wallInfo` | 424 | э | (finishes 12, plumbing 9, furniture 4, electrical 3, commands 2, hvac 2, samples 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
+| `syncWalls` | 464 | э | (shell 5) |
+| `doorMass` | 528 | э | (shell 1) |
+| `rfOf` | 532 | — |  |
+| `rectSub` | 539 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
+| `wallOpeningNiches` | 560 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
+| `nicheBands` | 717 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
+| `nicheHoles` | 730 | э | (view3d 1, views 1) |
+| `gklWall` | 739 | э | (plumbing 1, shell 1, views 1) |
+| `profC` | 1041 | — |  |
+| `profU` | 1054 | — |  |
+| `bandXZ` | 1063 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
+| `gklFrame3D` | 1086 | э | (shell 2, views 1) |
+| `drawStudsPlan` | 1300 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
+| `opInfo` | 1410 | э | (hvac 3, furniture 2, shell 2, finishes 1, heating 1, io 1, view2d 1) |
+| `wallNiches` | 1432 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
+| `userNiches` | 1436 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
+| `wallFrame` | 1456 | э | (view3d 1, views 1) |
+| `migrate.step(order 90)` | 1469 | — | → syncWalls |
+| `afterAdd(order 5)` | 1471 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
 ### src/blocks/building/walls/zone-tools.js (296 строк)
 

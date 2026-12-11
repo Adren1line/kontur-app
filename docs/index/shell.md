@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1022 строк)
+### src/app/boot.js (1050 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 403 | — |  |
-| `uiHooks.redraw` | 851 | — |  |
+| `xBoot` | 417 | — |  |
+| `uiHooks.redraw` | 879 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -791,7 +791,7 @@ Wall types dialog
 | `ctConsHTML` | 628 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
 | `ctBind` | 659 | — |  |
 
-### src/ui/workspaces.js (518 строк)
+### src/ui/workspaces.js (521 строк)
 
 Workspaces (which tools are shown), tooltips, help texts, flyouts
 
@@ -799,19 +799,19 @@ Workspaces (which tools are shown), tooltips, help texts, flyouts
 |---|---|---|---|
 | `TT` | 17 | э | (drafting 2, commands 1) |
 | `WSDEF` | 26 | в | Workspaces |
-| `WS` | 137 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
-| `TLBL` | 144 | в | Short names of the toolbar buttons (shown next to the icons) |
-| `HELP` | 300 | в |  |
-| `CMDHELP` | 314 | э | (commands 1) |
-| `curWS` | 394 | э | (views 1) |
-| `setWS` | 400 | э | (electrical 1, hvac 1, views 1) |
-| `wsApply` | 415 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
-| `uiHooks.entAdded` | 425 | — |  |
-| `initWsView` | 431 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
-| `toolBtn` | 446 | в |  |
-| `FLY` | 468 | э | (commands 1) |
-| `flyMenu` | 483 | — |  |
-| `defineTools: finish` | 504 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
-| `defineTools: joinwalls` | 508 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
-| `defineTools: pline` | 512 | — | Полилиния: отрезки, дуги, скругление |
-| `defineTools: arc` | 515 | — | Дуга (варианты построения) |
+| `WS` | 138 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
+| `TLBL` | 145 | в | Short names of the toolbar buttons (shown next to the icons) |
+| `HELP` | 302 | в |  |
+| `CMDHELP` | 316 | э | (commands 1) |
+| `curWS` | 397 | э | (views 1) |
+| `setWS` | 403 | э | (electrical 1, hvac 1, views 1) |
+| `wsApply` | 418 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
+| `uiHooks.entAdded` | 428 | — |  |
+| `initWsView` | 434 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
+| `toolBtn` | 449 | в |  |
+| `FLY` | 471 | э | (commands 1) |
+| `flyMenu` | 486 | — |  |
+| `defineTools: finish` | 507 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
+| `defineTools: joinwalls` | 511 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
+| `defineTools: pline` | 515 | — | Полилиния: отрезки, дуги, скругление |
+| `defineTools: arc` | 518 | — | Дуга (варианты построения) |

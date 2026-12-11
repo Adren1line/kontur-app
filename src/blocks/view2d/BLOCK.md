@@ -42,16 +42,16 @@
 | `cur` | `src/blocks/view2d/render.js` | shell (4), view3d (2), commands (1), drafting (1) |
 | `devTag` | `src/blocks/view2d/render.js` | electrical (1) |
 | `devTagSpec` | `src/blocks/view2d/render.js` | electrical (1) |
-| `dirty` | `src/blocks/view2d/render.js` | shell (13), views (10), drafting (3), view3d (3), commands (2), building (1), checks (1), io (1), network (1) |
+| `dirty` | `src/blocks/view2d/render.js` | shell (13), views (11), drafting (3), view3d (3), commands (2), building (1), checks (1), io (1), network (1) |
 | `drawDev` | `src/blocks/view2d/render.js` | commands (1), electrical (1) |
 | `drawDuct` | `src/blocks/view2d/render.js` | commands (1), hvac (1) |
-| `drawEnt` | `src/blocks/view2d/render.js` | building (8), drafting (6), furniture (4), hvac (4), network (3), commands (2), electrical (2), heating (1), shell (1), views (1) |
+| `drawEnt` | `src/blocks/view2d/render.js` | building (8), drafting (6), furniture (4), hvac (4), network (3), commands (2), electrical (2), views (2), heating (1), shell (1) |
 | `drawModel` | `src/blocks/view2d/render.js` | views (2), io (1), shell (1) |
 | `drawOpening` | `src/blocks/view2d/render.js` | building (1), commands (1) |
 | `drawTextW` | `src/blocks/view2d/render.js` | drafting (3), views (1) |
 | `drawWire` | `src/blocks/view2d/render.js` | commands (1), electrical (1) |
 | `fillPoly` | `src/blocks/view2d/render.js` | building (1) |
-| `ghostSeg` | `src/blocks/view2d/render.js` | drafting (5), commands (2) |
+| `ghostSeg` | `src/blocks/view2d/render.js` | drafting (5), commands (2), views (1) |
 | `hexA` | `src/blocks/view2d/render.js` | building (9), electrical (3), finishes (2), hvac (2), plumbing (2), shell (2), drafting (1), heating (1), view3d (1) |
 | `infLine` | `src/blocks/view2d/render.js` | drafting (1) |
 | `initRender` | `src/blocks/view2d/render.js` | shell (1) |
@@ -90,7 +90,7 @@
 | `viewRotSet` | `src/blocks/view2d/viewport.js` | shell (1) |
 | `viewRotSync` | `src/blocks/view2d/viewport.js` | building (1), shell (1) |
 | `W` | `src/blocks/view2d/viewport.js` | views (2), drafting (1) |
-| `w2s` | `src/blocks/view2d/viewport.js` | building (16), drafting (8), electrical (7), hvac (6), views (6), finishes (5), furniture (5), plumbing (4), network (3), commands (2), routing (2), heating (1), shell (1), view3d (1) |
+| `w2s` | `src/blocks/view2d/viewport.js` | building (16), drafting (8), electrical (7), views (7), hvac (6), finishes (5), furniture (5), plumbing (4), network (3), commands (2), routing (2), heating (1), shell (1), view3d (1) |
 | `winAngSet` | `src/blocks/view2d/viewport.js` | views (3) |
 | `zoomAt` | `src/blocks/view2d/viewport.js` | shell (1) |
 | `zoomExtents` | `src/blocks/view2d/viewport.js` | shell (5), io (3), commands (1) |

@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.199 — хуки wallNiches / faceCut, тип cam
+
+`XT.<тип>.wallNiches(e, w)` (читает `wallOpeningNiches`, `building/walls/walls.js`) и `faceCut(e, w, side)` (`sideObstacles0`, `finishing.js`) — паз встраиваемого профиля `e.rec` (`trimRecess`, `trimSecBox`), правило `trim-recessed`, тесты 1199–1200. Тип `cam` (`views/camera.js`, `cam-math.js`), `setCamView` / `fitCamProj` (`view3d/scene.js`), `camOf` с `near` / `far` / `vc` (`soft3d.js`), источник рендера `c:<id>`, тесты 1201–1202.
+
 ## v59.198 — fileState, межэтажная автопроводка, vr.js, server/
 
 `core/history.js` `fileState`/`fileUnsaved`/`fileMarkSaved`, `io/kontur-format.js` `askUnsaved`, `ui/recovery-ui.js` (`beforeunload`), тест 1100. `electrical/wiring.js` `groupTree`/`wireOtherLevels`, `level-risers.js` `criseChannel`/`criseEnsure`, тест 1197. `views/ar/vr.js` (сессия `immersive-vr`, тележка `dolly`, `vrAim`, панель на руке), тест 1198. `server/` (Node без пакетов: `node:sqlite`/JSONL, свой WebSocket, scrypt, журнал операций, присутствие), `tools/build-server.js` (санитайзер из `src/core`), ADR-003, тест 1187. XC-1 hvac: JSDoc хуков.

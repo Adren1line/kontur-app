@@ -72,8 +72,9 @@ function trimRecords(ctx) {
       const mol = t === 'molding';
       const room = roomOfPts(ctx, mol ? moldingProbes(e, walls) : trimProbes(e), e);
       const lv = ctx.lvOf(e);
-      const key = [lv, room, t, e.kind || '', e.prof, first.name].join('|');
-      if (!G.has(key)) G.set(key, { lv, room, mol, kind: e.kind, prof: e.prof, rows: new Map(), els: [] });
+      const key = [lv, room, t, e.kind || '', e.prof, first.name, e.rec ? 'rec' : ''].join('|');
+      if (!G.has(key))
+        G.set(key, { lv, room, mol, kind: e.kind, prof: e.prof, rec: !!e.rec, rows: new Map(), els: [] });
       const g = G.get(key);
       g.els.push(e);
       specRowsOf(e, g.rows);
@@ -85,16 +86,28 @@ function trimRecords(ctx) {
     const bars = R.find(r => r.u === 'шт' && / — (планок|хлыстов)/.test(r.name));
     const corn = R.find(r => /^Углы для/.test(r.name));
     const caps = R.find(r => /^Заглушки торцевые/.test(r.name));
+    // a recessed profile: the corners by kind (inner / outer) and the connectors
+    const sumQ = re => {
+      const rs = R.filter(r => re.test(r.name));
+      return rs.length ? rs.reduce((a, r) => a + r.q, 0) : null;
+    };
+    const cin = sumQ(/^Углы внутренние для/),
+      cout = sumQ(/^Углы внешние для/);
     return {
       lv: g.lv,
       room: g.room,
-      view: g.mol ? 'Молдинг' : TRIM_VIEW[g.kind] || (TRIMK[g.kind] || {}).n || 'Профиль',
+      view:
+        (g.mol ? 'Молдинг' : TRIM_VIEW[g.kind] || (TRIMK[g.kind] || {}).n || 'Профиль') +
+        (g.rec ? ', встраиваемый' : ''),
       pr,
       prof: pr.lib ? `${pr.brand || ''} ${pr.art || ''}`.trim() : pr.name,
       mat: pr.mat || '',
       len: m.L != null ? m.L / 1000 : m.q,
       bars: bars ? bars.q : null,
-      corn: corn ? corn.q : null,
+      corn: corn ? corn.q : cin != null || cout != null ? (cin || 0) + (cout || 0) : null,
+      cin,
+      cout,
+      conn: sumQ(/^Соединители для/),
       caps: caps ? caps.q : null,
       ids: g.els.map(e => e.id)
     };
@@ -126,7 +139,7 @@ vedSource('fin-rooms', {
     const zones = new Map(ctx.q('floorz').map(e => [e.id, e]));
     // the plinth of a room: the section / article and the length (the elements of the kind plinth / hidden plinth, the lengths of the specification)
     const plin = new Map();
-    for (const t of trimRecords(ctx).filter(x => x.view === 'Плинтус' || x.view === 'Плинтус скрытый')) {
+    for (const t of trimRecords(ctx).filter(x => x.view === 'Плинтус' || x.view.startsWith('Плинтус скрытый'))) {
       const k = t.lv + '|' + t.room;
       plin.set(k, [
         ...(plin.get(k) || []),
@@ -176,6 +189,9 @@ vedSource('fin-trims', {
     { key: 'len', title: 'Длина, м', kind: 'n', dec: 2, w: 12, agg: 'sum' },
     { key: 'bars', title: 'Планок, шт', kind: 'n', dec: 0, w: 12, agg: 'sum' },
     { key: 'corn', title: 'Углов, шт', kind: 'n', dec: 0, w: 11, agg: 'sum' },
+    { key: 'cin', title: 'Углов внутр., шт', kind: 'n', dec: 0, w: 12, agg: 'sum', def: false },
+    { key: 'cout', title: 'Углов внешн., шт', kind: 'n', dec: 0, w: 12, agg: 'sum', def: false },
+    { key: 'conn', title: 'Соединителей, шт', kind: 'n', dec: 0, w: 13, agg: 'sum', def: false },
     { key: 'caps', title: 'Заглушек, шт', kind: 'n', dec: 0, w: 12, agg: 'sum', def: false }
   ],
   defaults: { group: { by: 'view', sub: true } },
@@ -189,6 +205,9 @@ vedSource('fin-trims', {
       len: t.len,
       bars: t.bars,
       corn: t.corn,
+      cin: t.cin,
+      cout: t.cout,
+      conn: t.conn,
       caps: t.caps,
       ids: t.ids
     }));

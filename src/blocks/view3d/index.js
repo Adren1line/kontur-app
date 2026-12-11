@@ -58,6 +58,7 @@ export {
   meshGroup,
   req3,
   sceneState,
+  setCamView,
   smoothNormals,
   vertGroups
 } from './scene.js';

@@ -53,7 +53,7 @@ for (const [b, l] of Object.entries({
   building: 'wall door window opening glass slab ceil floorz stair rail roof col beam solid gbody rhatch',
   electrical: 'dev wire track tmod lcalc', plumbing: 'pipe fix', heating: 'rad ufh', hvac: 'duct vshaft hvu ac acl acalc', network: 'net netline wcalc',
   drafting: 'line pline circle arc ellipse spline xline point hatch dim adim rdim text note',
-  furniture: 'cab casework kitchen kisland tv', finishes: 'trim molding curtain mirror', views: 'sect node view3 arpt' })) for (const t of l.split(' ')) TZ[t] = b;
+  furniture: 'cab casework kitchen kisland tv', finishes: 'trim molding curtain mirror', views: 'sect node view3 arpt cam' })) for (const t of l.split(' ')) TZ[t] = b;
 
 // ---------------------------------------------------------------- globals set
 let BROWSER = new Set();

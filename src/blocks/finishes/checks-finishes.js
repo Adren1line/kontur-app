@@ -2,7 +2,7 @@
  * blocks/finishes/checks-finishes
  *
  * Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall
- * zones, mirrors, curtain niches in ceilings. Orders of the rules: 10, 88, 89 (one list for all blocks, see docs/validation.js).
+ * zones, mirrors, curtain niches in ceilings, recessed profiles (plinths, cornices). Orders of the rules: 10, 88, 89 (one list for all blocks, see docs/validation.js).
  */
 import { visible } from '../../core/document.js';
 import { add, fmt, mul } from '../../core/geom.js';
@@ -14,6 +14,7 @@ import { nicheTop } from './ceiling-edges.js';
 import { zoneCalc } from './finishing.js';
 import { mirrorChecks } from './mirrors.js';
 import { isTileK, tileLayout } from './tiles.js';
+import { trimCanRecess, trimProfiles, trimRecess } from './trims.js';
 
 checkRule('finish-zones', {
   order: 10,
@@ -108,5 +109,49 @@ checkRule('curtain-niche', {
           );
       }
     }
+  }
+});
+
+/* a recessed plinth / cornice (the groove in the finish): the section must go under the surface and sit on a wall; the sizes of a built-in section are not a passport's (sweep 'misc') */
+checkRule('trim-recessed', {
+  order: 89,
+  sweep: 'misc',
+  types: ['trim'],
+  each(e, { add: add_, listPt }) {
+    if (!e.rec) return;
+    const P = listPt(e);
+    if (!e.wall) {
+      add_(
+        e,
+        'warn',
+        'Встраиваемый профиль не привязан к стене: паз в отделке не вырезается. Поставьте профиль по стене командой ПРОФИЛЬ (плинтус).',
+        P
+      );
+      return;
+    }
+    if (!trimCanRecess(e)) {
+      add_(
+        e,
+        'warn',
+        'Встраиваемый профиль: у сечения нет части под поверхностью отделки — паз не вырезается. Выберите встраиваемое сечение.',
+        P
+      );
+      return;
+    }
+    if (!trimRecess(e))
+      add_(
+        e,
+        'info',
+        'Встраиваемый профиль: паз не вырезается (изогнутая стена или участок вне прямой части грани).',
+        P
+      );
+    const D = trimProfiles().find(p => p.id === e.prof);
+    if (D && D.tbd)
+      add_(
+        e,
+        'info',
+        `Встраиваемый профиль «${D.name}»: размеры сечения не из паспорта производителя — уточнить артикул и размеры; зазор со стыком (пол / потолок) не задан.`,
+        P
+      );
   }
 });

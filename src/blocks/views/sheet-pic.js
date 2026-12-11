@@ -10,6 +10,7 @@ import { fmt } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { esc, log, openWindow } from '../uikit/index.js';
 import { V3 } from '../view3d/index.js';
+import { camList, camName, camSheetCfg } from './camera.js';
 import {
   PIC_LIMITS,
   picAdd,
@@ -271,6 +272,7 @@ function pic3dSources() {
   const out = [];
   if (V3 && V3.inited) out.push(['cur', 'Текущий 3D-вид (камера окна)']);
   out.push(...picUi.camSources());
+  for (const c of camList()) out.push(['c:' + c.e.id, `Камера: ${camName(c.e)}`]);
   const sh = shCur();
   if (sh)
     for (const it of sh.items)
@@ -285,6 +287,8 @@ function pic3dSources() {
 function pic3dCam(kind, style) {
   let it = null;
   const sh = shCur();
+  // a camera of the project: the data of the camera as they are now (the frame has the format of the camera)
+  if (kind.startsWith('c:')) return camSheetCfg(+kind.slice(2), style);
   if (kind === 'cur') {
     if (!(V3 && V3.inited && V3.cam && V3.ctl)) return null;
     const p = V3.cam.position,
@@ -543,8 +547,14 @@ export async function pic3dAdd(kind, style) {
 }
 /** «Обновить рендер»: draws the picture again with the camera kept in the item, by the current model, at the resolution of the frame. */
 export async function pic3dUpdate(it) {
-  const cam = it && it.src && it.src.cam;
+  let cam = it && it.src && it.src.cam;
   if (!cam) return false;
+  // a render from a camera of the project is made again from the camera as it is now (moved, another focal length); a deleted camera keeps the saved one
+  if (cam.kind && cam.kind.startsWith('c:')) {
+    const now = camSheetCfg(+cam.kind.slice(2), cam.style);
+    if (now) cam = now;
+    else log('Камеры уже нет в проекте: снимок по сохранённым данным', true);
+  }
   const r = await pic3dRenderUi(cam, Math.max(it.w, it.h));
   if (!r) return false;
   const ref = picAdd(r.image, { w: r.w, h: r.h, name: '3D' });

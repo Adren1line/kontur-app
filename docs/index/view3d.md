@@ -39,7 +39,7 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `sceneBox` | 1024 | — |  |
 | `fitShadow` | 1030 | — |  |
 | `camTo` | 1045 | э | (shell 2, io 1) |
-| `setView` | 1079 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1) |
+| `setView` | 1079 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1, views 1) |
 | `devMeshes` | 1116 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
 | `key3` | 1130 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
 | `initBuild` | 1137 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
@@ -97,7 +97,7 @@ Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cu
 | `renderCapped` | 446 | — | Renders the scene clipped by `planes` (THREE.Plane[], keep the side the normals point to) and closes the cuts with section caps |
 | `renderScene` | 575 | э | Renders the scene; when the renderer has clipping planes, the cuts are capped (see renderCapped), otherwise a plain render (views 1) |
 
-### src/blocks/view3d/index.js (64 строк)
+### src/blocks/view3d/index.js (65 строк)
 
 Публичный API блока view3d; генерируется tools/imports.js — не править вручную
 
@@ -153,14 +153,14 @@ Drawing and placing in 3D: points from surfaces or the work plane
 | `tqCycle` | 48 | в |  |
 | `initQuality` | 59 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/view3d/scene.js (721 строк)
+### src/blocks/view3d/scene.js (807 строк)
 
 three.js scene, materials, mesh groups, 3D view state
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `V3` | 23 | э | 3D (shell 6, views 5, building 3, commands 2, drafting 1, furniture 1) |
-| `sceneState` | 37 | э | Mutable state of this module that other modules read or change (shell 6, commands 1, drafting 1, electrical 1, hvac 1, network 1, view2d 1, views 1) |
+| `V3` | 23 | э | 3D (shell 6, views 6, building 3, commands 2, drafting 1, furniture 1) |
+| `sceneState` | 37 | э | Mutable state of this module that other modules read or change (shell 6, views 2, commands 1, drafting 1, electrical 1, hvac 1, network 1, view2d 1) |
 | `is3D` | 42 | э | (shell 2, io 1) |
 | `MATC` | 43 | в |  |
 | `matFor` | 51 | э | (building 2) |
@@ -182,9 +182,11 @@ three.js scene, materials, mesh groups, 3D view state
 | `xrayMat` | 419 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
 | `meshGroup` | 426 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, commands 1, heating 1, routing 1, views 1) |
 | `fitPixelRatio` | 480 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
-| `init3D` | 493 | э | (views 3) |
-| `req3` | 700 | э | (shell 3, views 2, commands 1, furniture 1) |
-| `cats3` | 715 | в |  |
+| `init3D` | 493 | э | (views 4) |
+| `fitCamProj` | 702 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
+| `setCamView` | 771 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
+| `req3` | 786 | э | (shell 3, views 3, commands 1, furniture 1) |
+| `cats3` | 801 | в |  |
 
 ### src/blocks/view3d/gl-pool.js (195 строк)
 

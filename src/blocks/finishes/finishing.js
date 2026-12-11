@@ -9,6 +9,7 @@ import { add, clamp, dist, dot, fmt, mul, segPt, sub } from '../../core/geom.js'
 import { changed, pushUndo, save } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
+import { XT } from '../../core/xt.js';
 import { refreshPrompt } from '../../ui/command-line.js';
 import { FIN, RAL, computeType, rectSub, typeOf, wallInfo, winOpRects } from '../building/index.js';
 import { commandsState, endCmd } from '../commands/index.js';
@@ -229,6 +230,18 @@ function sideObstacles0(w, side) {
         const z = +o.z || 0;
         out.push({ x0: o.t - o.w / 2, x1: o.t + o.w / 2, z0: z, z1: z + o.h, by: 'niche', e: o });
       }
+      continue;
+    }
+    // an element that takes the place of the finish itself (XT.<type>.faceCut: the groove of a recessed profile)
+    const FC = XT[o.type] && XT[o.type].faceCut;
+    if (FC) {
+      let c = null;
+      try {
+        c = FC(o, w, side);
+      } catch (err) {
+        c = null;
+      }
+      if (c) push([c.x0, c.x1], c.z0, c.z1, 'groove', o);
       continue;
     }
     const B = o.kind != null ? FACE_BLOCKERS[o.type + ':' + o.kind] : null;

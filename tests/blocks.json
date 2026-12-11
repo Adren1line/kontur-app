@@ -2276,5 +2276,21 @@
   ],
   "1198-vr2-session-browser.test.js": [
     "views"
+  ],
+  "1199-trim-recessed.test.js": [
+    "finishes",
+    "building",
+    "spec"
+  ],
+  "1200-trim-recessed-browser.test.js": [
+    "finishes",
+    "views"
+  ],
+  "1201-cam-camera.test.js": [
+    "views"
+  ],
+  "1202-cam-view-browser.test.js": [
+    "views",
+    "view3d"
   ]
 }
