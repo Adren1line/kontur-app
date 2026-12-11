@@ -32,7 +32,8 @@ setTimeout(() => {
     const gap = Math.abs(parts[1].pts[0].x - parts[0].pts[parts[0].pts.length - 1].x);
     ok(Math.abs(gap - 1000) < 1, 'gap = silencer + spigots: ' + gap);
     // plenum with a slot grille: two spigots, flexible connections to the main
-    const pl = addEnt({ type: 'hvu', kind: 'plen', p: P(5600, 4000), rot: 0, L: 2200, W: 150, H: 250, n: 2, d: 160, conn: 'top', slots: 2, sw: 30, flow: 780, flowTxt: '780+180', sys: 'П1', layer: lay });
+    // the unit hangs lower than the main: the height limit of a unit (fh2) holds the unit under the slab (the ceiling), so the plenum is set below the main's height
+    const pl = addEnt({ type: 'hvu', kind: 'plen', p: P(5600, 4000), rot: 0, z: 1900, L: 2200, W: 150, H: 250, n: 2, d: 160, conn: 'top', slots: 2, sw: 30, flow: 780, flowTxt: '780+180', sys: 'П1', layer: lay });
     ok(Math.abs(plenSlot(pl).v - 1.64) < 0.02, 'slot velocity ' + plenSlot(pl).v);
     ok(/2200 мм, 2 щели 30 мм/.test(hvLabel(pl)) && /L=780\+180/.test(hvLabel(pl)) && /V=1,6 м\/с/.test(hvLabel(pl)), 'grille label: ' + hvLabel(pl));
     const n = flexConnect(pl);

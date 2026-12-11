@@ -364,7 +364,7 @@
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
 | `src/blocks/building/slabs/ceilings.js` | 878 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
 | `src/blocks/building/slabs/floors.js` | 1252 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
-| `src/blocks/building/slabs/level-links.js` | 401 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
+| `src/blocks/building/slabs/level-links.js` | 405 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
 | `src/blocks/building/slabs/railings.js` | 305 | Railings as standalone elements (galleries, openings) and slab holes |
@@ -396,7 +396,7 @@
 | `src/blocks/building/walls/walls.js` | 1476 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 50 модулей, 24624 строк.
+Итого: 50 модулей, 24628 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -431,38 +431,39 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `dpSimplify` | 1216 | — |  |
 | `defineTools: floorz` | 1246 | — | Пол: пирог, стяжка, наливной, уклоны |
 
-### src/blocks/building/slabs/level-links.js (401 строк)
+### src/blocks/building/slabs/level-links.js (405 строк)
 
 Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `RL_TOL` | 27 | э | The plan distance, mm, within which two risers of neighbouring levels count as one axis (hvac 1) |
-| `rlinks` | 33 | — | The list of the link records (created on the first use) |
-| `rlinkProvider` | 39 | э | Registers the provider of the risers of a system: fn(ref) → { x, y, z, shape, d, w, hh, ins, … } or null (hvac 1) |
-| `lvSortedAll` | 43 | — | The levels sorted from the lowest |
-| `lvNeighbour` | 49 | э | The level just above (dir = 1) or below (dir = −1) the level id, or null (electrical 1, hvac 1) |
-| `lvEntsOf` | 55 | э | The elements of a level by its id without switching to it (the open level — S.ents) (hvac 1) |
-| `lvFind` | 60 | э | An element of any level by id (hvac 1, shell 1) |
-| `lvPush` | 64 | э | Adds an element to any level (a new id if it has none); the caller calls changed() and pushUndo() (hvac 1, shell 1) |
-| `lvErase` | 72 | э | Deletes the elements with the given ids from a level; returns how many went (hvac 1) |
-| `lvLocalZ` | 85 | э | A height given in the coordinates of the level `from` as a height in the coordinates of the level `to` (hvac 1) |
-| `rlinkLevels` | 92 | э | The heights between the lower level and the upper one in the coordinates of the lower one: the underside of the slab between them, its top,… (hvac 1) |
-| `rlinkGet` | 101 | э | A link by id, or null (hvac 1) |
-| `rlinkList` | 105 | э | The links of a system (all when sys is omitted) (hvac 1, shell 1) |
-| `rlinkAt` | 109 | э | The links that an element touches (its channel, when ch is given) (hvac 1) |
-| `rlinkPeer` | 115 | — | The other end of a link as seen from the ref (lv, id, ch) |
-| `rlinkEnd` | 120 | э | The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null (hvac 1) |
-| `rlinkAxial` | 129 | э | Whether two ends lie on one axis in the plan (within the tolerance) (hvac 1) |
-| `rlinkAdd` | 136 | э | Adds a link of the lower riser `a` to the upper riser `b` (refs) (hvac 1) |
-| `rlinkDel` | 162 | э | Removes the record of a link (what the system built for it is removed by the system: `made`); returns it (hvac 1) |
-| `rlinkPlan` | 180 | э | Plans the path of a transition between two risers (hvac 1) |
-| `rlPt3` | 255 | — | A point of a path: { x, y, z } |
-| `rlinkPierce` | 261 | э | A hole in the slab of the upper level at a point for a transition of the given size, if there is none yet: round (Ø) or rectangular (w × h)… (hvac 1) |
-| `rlinkMarks` | 294 | — | The marks of the links on the plan of the open level: a ring at the axis of the riser, an arrow up (↑) or down (↓) and the name of the leve… |
-| `drawRlinkMarks` | 316 | в | Draws the marks of the links on the plan (called from drawLvOverlay) |
-| `rlinkProblems` | 357 | — | Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not exist for the provider |
-| `checkRule('level-links')` | 391 | — | порядок 83 |
+| `rlinks` | 33 | — | The list of the link records for reading: a document that has none is not changed by a read (an empty list that is not stored) |
+| `rlinksW` | 37 | — | The list of the link records for writing (created on the first record) |
+| `rlinkProvider` | 43 | э | Registers the provider of the risers of a system: fn(ref) → { x, y, z, shape, d, w, hh, ins, … } or null (hvac 1) |
+| `lvSortedAll` | 47 | — | The levels sorted from the lowest |
+| `lvNeighbour` | 53 | э | The level just above (dir = 1) or below (dir = −1) the level id, or null (electrical 1, hvac 1) |
+| `lvEntsOf` | 59 | э | The elements of a level by its id without switching to it (the open level — S.ents) (hvac 1) |
+| `lvFind` | 64 | э | An element of any level by id (hvac 1, shell 1) |
+| `lvPush` | 68 | э | Adds an element to any level (a new id if it has none); the caller calls changed() and pushUndo() (hvac 1, shell 1) |
+| `lvErase` | 76 | э | Deletes the elements with the given ids from a level; returns how many went (hvac 1) |
+| `lvLocalZ` | 89 | э | A height given in the coordinates of the level `from` as a height in the coordinates of the level `to` (hvac 1) |
+| `rlinkLevels` | 96 | э | The heights between the lower level and the upper one in the coordinates of the lower one: the underside of the slab between them, its top,… (hvac 1) |
+| `rlinkGet` | 105 | э | A link by id, or null (hvac 1) |
+| `rlinkList` | 109 | э | The links of a system (all when sys is omitted) (hvac 1, shell 1) |
+| `rlinkAt` | 113 | э | The links that an element touches (its channel, when ch is given) (hvac 1) |
+| `rlinkPeer` | 119 | — | The other end of a link as seen from the ref (lv, id, ch) |
+| `rlinkEnd` | 124 | э | The end of a link resolved by the provider of its system: { …provider data, ref, lv (the level) } or null (hvac 1) |
+| `rlinkAxial` | 133 | э | Whether two ends lie on one axis in the plan (within the tolerance) (hvac 1) |
+| `rlinkAdd` | 140 | э | Adds a link of the lower riser `a` to the upper riser `b` (refs) (hvac 1) |
+| `rlinkDel` | 166 | э | Removes the record of a link (what the system built for it is removed by the system: `made`); returns it (hvac 1) |
+| `rlinkPlan` | 184 | э | Plans the path of a transition between two risers (hvac 1) |
+| `rlPt3` | 259 | — | A point of a path: { x, y, z } |
+| `rlinkPierce` | 265 | э | A hole in the slab of the upper level at a point for a transition of the given size, if there is none yet: round (Ø) or rectangular (w × h)… (hvac 1) |
+| `rlinkMarks` | 298 | — | The marks of the links on the plan of the open level: a ring at the axis of the riser, an arrow up (↑) or down (↓) and the name of the leve… |
+| `drawRlinkMarks` | 320 | в | Draws the marks of the links on the plan (called from drawLvOverlay) |
+| `rlinkProblems` | 361 | — | Problems of the records: an element of a link is gone, the levels are not neighbours any more, the ends do not exist for the provider |
+| `checkRule('level-links')` | 395 | — | порядок 83 |
 
 ### src/blocks/building/slabs/levels.js (540 строк)
 

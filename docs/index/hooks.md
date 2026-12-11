@@ -259,7 +259,7 @@
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
 | 80 | `hatches` |  | src/blocks/building/checks-building.js:244 | building |
 | 82 | `slab-passages` |  | src/blocks/building/checks-building.js:245 | building |
-| 83 | `level-links` |  | src/blocks/building/slabs/level-links.js:391 | building |
+| 83 | `level-links` |  | src/blocks/building/slabs/level-links.js:395 | building |
 | 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:174 | electrical |
 | 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:173 | electrical |
 | 86 | `air-exchange` |  | src/blocks/hvac/checks-hvac.js:19 | hvac |

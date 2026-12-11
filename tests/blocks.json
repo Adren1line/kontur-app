@@ -2292,5 +2292,8 @@
   "1202-cam-view-browser.test.js": [
     "views",
     "view3d"
+  ],
+  "1203-rlink-read-pure.test.js": [
+    "building"
   ]
 }

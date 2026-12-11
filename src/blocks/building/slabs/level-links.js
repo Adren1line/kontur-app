@@ -29,8 +29,12 @@ export const RL_TOL = 30;
 const RL_CLEAR = 50;
 const PROV = {};
 
-/** The list of the link records (created on the first use). */
+/** The list of the link records for reading: a document that has none is not changed by a read (an empty list that is not stored). */
 function rlinks() {
+  return S.x && Array.isArray(S.x.rl) ? S.x.rl : [];
+}
+/** The list of the link records for writing (created on the first record). */
+function rlinksW() {
   const x = S.x;
   if (!Array.isArray(x.rl)) x.rl = [];
   return x.rl;
@@ -155,7 +159,7 @@ export function rlinkAdd(o) {
     form: ['ortho', 'diag'].includes(o.form) ? o.form : 'auto',
     made: []
   };
-  rlinks().push(l);
+  rlinksW().push(l);
   return l;
 }
 /** Removes the record of a link (what the system built for it is removed by the system: `made`); returns it. */

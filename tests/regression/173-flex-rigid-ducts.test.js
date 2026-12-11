@@ -99,8 +99,11 @@ setTimeout(() => {
       'flex: the rest of the route is not changed'
     );
     ok(rg.pts.length === 5, 'rigid: a turn is added so that the next run keeps its axis (' + rg.pts.length + ')');
-    // raised 300 mm
-    setZ(pl, hvZ(pl) + 300);
+    // raised 300 mm (the height limit of a unit, fh2, holds it under the slab: the room is made higher first)
+    const zBase = hvZ(pl);
+    S.ceil = 3300;
+    documentState.docVer++;
+    setZ(pl, zBase + 300);
     const q2 = hvSpigots(pl)[0];
     ok(fx.pts.length === 4, 'flex: no new points after the raise');
     noStep(fx);

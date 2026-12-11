@@ -7,6 +7,9 @@ setTimeout(() => {
       if (!c) throw new Error(m);
     };
     S.ents.length = 0;
+    // the box hangs at 2800 + its height: the height limit of a unit (fh2) holds it under the slab, so the room is made high enough
+    S.ceil = 3200;
+    documentState.docVer++;
     const e = { type: 'hvu', id: S.nextId++, kind: 'dbox', p: P(0, 0), rot: 0, z: 2800, ...dbDefaults(), sys: 'П1', layer: 'Вентиляция' };
     S.ents.push(e);
     changed();

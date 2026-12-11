@@ -7,7 +7,8 @@ setTimeout(() => {
       if (!c) throw new Error(m);
     };
     sceneState.raw = true;
-    S.ceil = 2700;
+    // the ducts hang at 2900: the height limit of a unit (fh2) holds the fittings under the slab (the ceiling), so the room is high enough
+    S.ceil = 3200;
     S.vent = defaultVent();
     const lay = ensureLayer('Вентиляция');
     // colours: supply green, extract pink, AC supply light blue, AC return red

@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.200 — rlinks без записи
+
+`building/slabs/level-links.js`: `rlinks()` только читает (пустой список без записи в `S.x`), `rlinksW()` создаёт список при записи (`rlinkAdd`); тест 1203. Алиасы: `ledline` — «ПОДСВЕТКА ПОЛОК», у `hvu plen` убран «камера» (тест 298 — уникальность алиасов). Тесты 114, 118, 158, 173 — высоты в пределах потолка.
+
 ## v59.199 — хуки wallNiches / faceCut, тип cam
 
 `XT.<тип>.wallNiches(e, w)` (читает `wallOpeningNiches`, `building/walls/walls.js`) и `faceCut(e, w, side)` (`sideObstacles0`, `finishing.js`) — паз встраиваемого профиля `e.rec` (`trimRecess`, `trimSecBox`), правило `trim-recessed`, тесты 1199–1200. Тип `cam` (`views/camera.js`, `cam-math.js`), `setCamView` / `fitCamProj` (`view3d/scene.js`), `camOf` с `near` / `far` / `vc` (`soft3d.js`), источник рендера `c:<id>`, тесты 1201–1202.
