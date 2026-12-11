@@ -51,7 +51,7 @@ Messages to the user: the command-line log (last three lines)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `log` | 11 | э | (shell 23, building 18, drafting 9, views 8, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
+| `log` | 11 | э | (shell 24, building 18, drafting 9, views 9, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
 
 ### src/blocks/uikit/popfit.js (67 строк)
 
@@ -72,4 +72,4 @@ The common frame of inner windows (docs/UI-LAYOUT.md, «Внутренние о�
 | `winBtn` | 30 | — | One button of a header, footer or menu as HTML: classes btn / btn pri / btn danger, optional id, data attributes and title |
 | `winFill` | 38 | — | Puts a string (HTML) or a node into a container |
 | `paperCss` | 51 | э | CSS text of the rules of the page whose selector matches `re` (for a print document that has no access to the page styles: the paper drawin… (building 1, finishes 1) |
-| `openWindow` | 70 | э | Opens (or rebuilds in place when the id exists) an inner window and returns its handle (shell 13, views 8, furniture 4, io 4, finishes 3, building 2, drafting 2, catalog 1, hvac 1, plumbing 1, spec 1) |
+| `openWindow` | 70 | э | Opens (or rebuilds in place when the id exists) an inner window and returns its handle (shell 13, views 8, io 5, furniture 4, finishes 3, building 2, drafting 2, catalog 1, hvac 1, plumbing 1, spec 1) |

@@ -1,0 +1,12 @@
+[Unit]
+Description=Контур — копия базы в папку-шару
+
+[Service]
+Type=oneshot
+User=kontur
+Group=kontur
+EnvironmentFile=/etc/kontur/kontur.env
+# КОПИЯ_В — папка-шара, смонтированная в ВМ (см. server/README.md); без неё копия идёт в /var/lib/kontur/backup
+ExecStart=/bin/sh -c 'exec /usr/bin/env node /opt/kontur/server/index.js backup "${KONTUR_BACKUP_DIR:-/var/lib/kontur/backup}" --keep "${KONTUR_BACKUP_KEEP:-14}"'
+Environment=NODE_NO_WARNINGS=1
+UMask=0077

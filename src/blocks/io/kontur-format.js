@@ -5,13 +5,13 @@
  */
 import { S, documentState, hideReset } from '../../core/document.js';
 import { cv } from '../../core/env.js';
-import { changed, pushUndo, restore } from '../../core/history.js';
+import { changed, fileMarkSaved, fileUnsaved, pushUndo, restore } from '../../core/history.js';
 import { xInit } from '../../core/model-api.js';
 import { docShapeError } from '../../core/sanity.js';
 import { openCatalog } from '../../ui/catalog.js';
 import { vaultAsk } from '../../ui/vault-ui.js';
 import { ASSETS, idb, vaultFileOn, vaultIsWrapped, vaultUnwrapFile, vaultWrapFile } from '../catalog/index.js';
-import { log } from '../uikit/index.js';
+import { log, openWindow } from '../uikit/index.js';
 import { zoomExtents } from '../view2d/index.js';
 import { projectAssetsIn, projectRemapAssets } from './asset-intake.js';
 import { filesState, unpackAsset } from './files.js';
@@ -197,6 +197,42 @@ export async function konRead(buf) {
 }
 // inside claude.ai only allow-listed extensions can be saved: there the file gets «.kontur.txt» (same bytes; Контур opens it either way).
 // Outside claude.ai (own hosting, desktop wrapper, local file) the browser saves a real «.kontur».
+/**
+ * Before a project is replaced (new, open, example): when there are changes not saved to a file asks «Сохранить / Не сохранять / Отмена» in the program's own
+ * window. Resolves true when the project may be replaced (nothing unsaved, «Не сохранять», or «Сохранить» and the file was really saved), false on «Отмена».
+ */
+export async function askUnsaved() {
+  if (!fileUnsaved()) return true;
+  const v = await new Promise(res => {
+    let fin = false;
+    const done = x => {
+      if (fin) return;
+      fin = true;
+      res(x);
+      w.close();
+    };
+    const w = openWindow({
+      id: 'unsavedask',
+      title: 'Проект не сохранён в файл',
+      size: 's',
+      over: true,
+      onClose: () => done('cancel'),
+      body: '<div class="vub"><div class="vum">Проект не сохранён в файл. Автосохранение держит копию только в этом браузере: она пропадёт при очистке браузера или в другом окне. Сохранить проект в файл перед тем, как заменить его?</div></div>',
+      footer: [
+        { n: 'Сохранить', id: 'unsSave', pri: true, a: () => done('save') },
+        { n: 'Не сохранять', id: 'unsDrop', danger: true, a: () => done('drop') },
+        { n: 'Отмена', id: 'unsCancel', a: () => done('cancel') }
+      ]
+    });
+  });
+  if (v === 'drop') return true;
+  if (v === 'save') {
+    await saveKontur();
+    return !fileUnsaved();
+  }
+  return false;
+}
+/** Saves the project to a «.kontur» file (asks what goes into it unless `opt` is given); marks the project as saved to a file when the file is handed over. */
 export async function saveKontur(opt) {
   // what goes into the file beyond the plan, and «Без служебных данных» (SEC-13); tests pass opt to skip the question
   const ask = opt || (await saveAsk('Сохранить проект', vaultFileOn()));
@@ -235,6 +271,7 @@ export async function saveKontur(opt) {
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(u), 4000);
+      fileMarkSaved();
       log(`Сохранено: ${base}.kontur (${kb} КБ)${enc ? ', зашифрован паролем проекта' : ''}`);
     } catch (e) {
       log('Сохранение файлов недоступно в этом окне', true);
@@ -244,6 +281,7 @@ export async function saveKontur(opt) {
   const name = base + '.kontur.txt';
   try {
     await filesState.downloads.save({ filename: name, data: blob });
+    fileMarkSaved();
     log(
       `Файл передан на сохранение: ${name} (${kb} КБ)${enc ? ', зашифрован паролем проекта' : ''}. В claude.ai нельзя сохранить расширение .kontur — можно убрать «.txt» в имени файла; Контур открывает оба варианта.`
     );
@@ -272,12 +310,16 @@ export async function openKontur(f) {
     if (bad) throw new Error(bad);
     // models of a project file are models of that project only (SEC-9)
     const pin = projectAssetsIn(checkAssets(o.assets || [], false), ASSETS);
+    busy('');
+    if (!(await askUnsaved())) return log('Открытие отменено');
+    busy('Открываю .kontur…');
     openProjectText(
       Object.keys(pin.remap).length ? JSON.stringify(projectRemapAssets(JSON.parse(o.proj), pin.remap)) : o.proj
     );
     for (const a of pin.assets) ASSETS.set(a.id, a);
     if (pin.assets.length) await idb.putMany('assets', pin.assets);
     changed();
+    fileMarkSaved();
     zoomExtents();
     log(
       `Проект открыт: ${S.ents.length} объектов${o.meta && o.meta.saved ? ' · сохранён ' + new Date(o.meta.saved).toLocaleString('ru-RU') : ''}`
@@ -348,10 +390,14 @@ export async function openJson(f) {
       const js = JSON.stringify(projectRemapAssets(o.project, pin.remap));
       const bad = projectTextError(js);
       if (bad) throw new Error(bad);
+      busy('');
+      if (!(await askUnsaved())) return log('Открытие отменено');
+      busy('Читаю файл…');
       openProjectText(js);
       for (const a of pin.assets) ASSETS.set(a.id, a);
       await idb.putMany('assets', pin.assets);
       changed();
+      fileMarkSaved();
       zoomExtents();
       log(`Проект открыт: ${S.ents.length} объектов`);
     } else if (o.format === 'kontur-catalog') {

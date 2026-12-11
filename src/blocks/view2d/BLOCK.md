@@ -84,7 +84,7 @@
 | `resize` | `src/blocks/view2d/viewport.js` | shell (1), view3d (1) |
 | `rotBegin` | `src/blocks/view2d/viewport.js` | drafting (1), views (1) |
 | `rotEnd` | `src/blocks/view2d/viewport.js` | drafting (1), views (1) |
-| `s2w` | `src/blocks/view2d/viewport.js` | shell (2), drafting (1), io (1), views (1) |
+| `s2w` | `src/blocks/view2d/viewport.js` | shell (2), views (2), drafting (1), io (1) |
 | `swapWH` | `src/blocks/view2d/viewport.js` | views (2), io (1) |
 | `viewAng` | `src/blocks/view2d/viewport.js` | shell (3), drafting (1) |
 | `viewRotSet` | `src/blocks/view2d/viewport.js` | shell (1) |

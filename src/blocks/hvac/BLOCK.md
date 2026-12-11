@@ -142,8 +142,8 @@
 | `src/blocks/hvac/air-conditioners.js` | 1331 | Air conditioners: split, ducted, cassette; routes, grilles, checks |
 | `src/blocks/hvac/air-flow.js` | 245 | Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an… |
 | `src/blocks/hvac/air-panel.js` | 346 | Window «Расчёт климата»: air exchange by rooms, cooling loads and air conditioners, duct networks (flows, sections, pressure, dampers), noise, collisions, quan… |
-| `src/blocks/hvac/air-room.js` | 938 | Air of a room (type 'acalc', a calculation zone over a room, like the lighting calculation): - what the room needs by the norms: air exchange (supply / extract… |
-| `src/blocks/hvac/air-units.js` | 2721 | Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery air handling unit: body, four spigots (outdoor air, exhaust, supply, extract) with… |
+| `src/blocks/hvac/air-room.js` | 942 | Air of a room (type 'acalc', a calculation zone over a room, like the lighting calculation): - what the room needs by the norms: air exchange (supply / extract… |
+| `src/blocks/hvac/air-units.js` | 2729 | Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery air handling unit: body, four spigots (outdoor air, exhaust, supply, extract) with… |
 | `src/blocks/hvac/checks-hvac.js` | 78 | Checks of the hvac block (docs/validation.js runs them): clashes of the ducts with the structure, air exchange and the climate design (avIssues), air condition… |
 | `src/blocks/hvac/clim-detail.js` | 262 | Details of the 3D models of the climate machines (to the catalogue sizes, few polygons; small parts are drawn only near the camera, `mb.lod('n')`): an air cond… |
 | `src/blocks/hvac/clim-ports.js` | 552 | Connection points of the climate machines and their control: ports (water supply / return of a fan coil — heating T1/T2 and cooling T11/T21, freon liquid / gas… |
@@ -160,10 +160,10 @@
 | `src/blocks/hvac/ved-hvac.js` | 55 | Source of ведомостей «Вентиляция»: воздуховоды по системам и сечениям (registry blocks/spec/ved-model) |
 | `src/blocks/hvac/vent-api.js` | 48 | Writes into the key S.vent that the block `hvac` owns, as functions: other blocks call these instead of assigning S.vent themselves |
 | `src/blocks/hvac/vent-links.js` | 626 | Links of the ventilation risers of neighbouring levels through the slab (the common mechanism is blocks/building/slabs/level-links.js; here is what belongs to… |
-| `src/blocks/hvac/vent-shafts.js` | 870 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
+| `src/blocks/hvac/vent-shafts.js` | 872 | Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes |
 | `src/blocks/hvac/vent-terminals.js` | 260 | Shaped ventilation devices: round ceiling diffuser (stepped cones), ceiling and wall grilles with angled louvres, supply valve with a round grille, air handlin… |
 
-Итого: 25 модулей, 13155 строк.
+Итого: 25 модулей, 13169 строк.
 <!-- auto:end -->
 
 ## Инварианты

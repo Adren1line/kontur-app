@@ -14,9 +14,10 @@
  */
 import { S, ensureLayer } from '../../core/document.js';
 import { C, ctx } from '../../core/env.js';
-import { P, dist } from '../../core/geom.js';
+import { P, add, dist, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { afterAdd, changed } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
+import { XT } from '../../core/xt.js';
 import { LV, RL_TOL, WLVKEEP, lvCur, lvNeighbour, lvPush, rlinkLevels, rlinkPierce } from '../building/index.js';
 import { DEVK } from '../routing/index.js';
 import { esc, escNum, log } from '../uikit/index.js';
@@ -73,7 +74,7 @@ function criseMate(d) {
  * @param {object} d riser (either half)
  * @returns {{lo:{lv:object,d:object}, up:{lv:object,d:object}}|null}
  */
-function crisePair(d) {
+export function crisePair(d) {
   const m = criseMate(d),
     lv = levelOf(d);
   if (!m || !lv) return null;
@@ -121,8 +122,8 @@ function criseVertical(pr) {
   };
 }
 /**
- * The length that the vertical adds to a cable route: the route that comes to the lower riser carries it (the first by number, so that the
- * vertical is counted once). 0 for any other route.
+ * The length that the vertical adds to a cable route: the route of a group that comes to the lower riser carries it (the first of that
+ * group by number, so that the vertical is counted once per cable: every group has its own cable through the slab). 0 for any other route.
  * @param {object} w cable route
  * @returns {number} mm
  */
@@ -133,17 +134,36 @@ export function criseExtra(w) {
     if (!isCrise(d) || d.ud !== 1) continue;
     const pr = crisePair(d);
     if (!pr) continue;
-    const first = criseWires(pr.lo)[0];
+    const first = criseWires(pr.lo).find(x => x.group === w.group);
     if (first === w) return criseVertical(pr).len;
   }
   return 0;
 }
-/** Whether the slab over the lower level has a sleeve (a hole) at the riser. */
+/** Whether a vent shaft of either level of the pair contains the point: the cable goes in its channel, the shaft makes the hole itself. */
+function inShaft(pr, p) {
+  return [pr.lo.lv, pr.up.lv].some(l => criseLevelEnts(l.id).some(e => e.type === 'vshaft' && XT.vshaft.inside(e, p)));
+}
+/** Whether the slab over the lower level has a sleeve (a hole) at the riser, or a shaft goes through it there. */
 function criseHole(pr) {
-  return criseLevelEnts(pr.up.lv.id).some(
-    e =>
-      e.type === 'shole' &&
-      dist(e.p, pr.up.d.p) <= Math.max(RL_TOL, (e.shape === 'round' ? e.d : Math.min(e.w, e.h)) / 2)
+  return (
+    inShaft(pr, pr.up.d.p) ||
+    criseLevelEnts(pr.up.lv.id).some(
+      e =>
+        e.type === 'shole' &&
+        dist(e.p, pr.up.d.p) <= Math.max(RL_TOL, (e.shape === 'round' ? e.d : Math.min(e.w, e.h)) / 2)
+    )
+  );
+}
+/** Whether a channel set by the user (a shaft or a hole that the program did not make itself) takes the riser. */
+function criseOwnChannel(pr) {
+  return (
+    inShaft(pr, pr.up.d.p) ||
+    criseLevelEnts(pr.up.lv.id).some(
+      e =>
+        e.type === 'shole' &&
+        !e.autoSleeve &&
+        dist(e.p, pr.up.d.p) <= Math.max(RL_TOL, (e.shape === 'round' ? e.d : Math.min(e.w, e.h)) / 2)
+    )
   );
 }
 /**
@@ -163,6 +183,33 @@ export function criseFlowPts(d) {
 }
 
 /* ---------- the pair is made by one placement ---------- */
+/**
+ * Adds the other half of a riser `e` to the neighbour level `nb` (in line on the plan, the opposite direction) and the sleeve in the slab
+ * (it belongs to the upper level).
+ * @param {object} e riser already on its level `lv` (with `ud`)
+ * @param {object} lv its level
+ * @param {object} nb the neighbour level
+ * @param {boolean} [pierce] make the sleeve (false where a shaft goes through the slab)
+ * @returns {object} the other half
+ */
+function criseMateAdd(e, lv, nb, pierce = true) {
+  const mate = {
+    type: 'dev',
+    kind: 'crise',
+    p: P(e.p.x, e.p.y),
+    rot: 0,
+    ud: -e.ud,
+    layer: e.layer || ensureLayer('Электрика')
+  };
+  if (e.noCh) mate.noCh = true;
+  lvPush(nb.id, mate);
+  // the sleeve in the slab between the two floors (it belongs to the upper level)
+  if (pierce) {
+    const h = rlinkPierce(e.ud === 1 ? nb.id : lv.id, e.p, { d: gofraFor(CRISE_CABLE) });
+    if (e.auto) h.autoSleeve = true;
+  }
+  return mate;
+}
 afterAdd(e => {
   if (!isCrise(e) || e.ud != null) return;
   const lv = levelOf(e);
@@ -174,20 +221,86 @@ afterAdd(e => {
   }
   e.ud = up ? 1 : -1;
   const nb = up || dn;
-  const mate = {
-    type: 'dev',
-    kind: 'crise',
-    p: P(e.p.x, e.p.y),
-    rot: 0,
-    ud: -e.ud,
-    layer: e.layer || ensureLayer('Электрика')
-  };
-  lvPush(nb.id, mate);
-  // the sleeve in the slab between the two floors (it belongs to the upper level)
-  rlinkPierce(up ? up.id : lv.id, e.p, { d: gofraFor(CRISE_CABLE) });
+  criseMateAdd(e, lv, nb);
   changed();
   log(`Переход этажей: пара на этаже «${nb.n}» и гильза в плите`);
 }, 62);
+
+/* ---------- the channel between two floors for the auto wiring ---------- */
+/**
+ * Where the cable of the auto wiring goes from the floor `lv` to the neighbour floor `nb`: the nearest to `from` of the channels the project
+ * already has — a riser pair of the two levels, a hole in the slab (`shole`, not made for another system), a vent shaft (`vshaft`);
+ * where there is none, the wall of `lv` nearest to `from` (the point is beside the point of the wall, aside from the panel) with
+ * `noCh` set — the check then asks the user to set a channel.
+ * @param {object} lv level of the panel (a record of `LV().list`)
+ * @param {object} nb the neighbouring level (the floor above or below)
+ * @param {{x:number,y:number}} from the panel
+ * @returns {{p:{x:number,y:number}, src:'riser'|'shole'|'vshaft'|'wall', d:object|null}} the point on the plan; `d` — the riser of `lv` when it exists
+ */
+export function criseChannel(lv, nb, from) {
+  const dir = nb.z > lv.z ? 1 : -1,
+    upLv = dir === 1 ? nb : lv;
+  const md = p => Math.abs(p.x - from.x) + Math.abs(p.y - from.y);
+  const c = [];
+  for (const d of criseLevelEnts(lv.id))
+    if (isCrise(d) && d.ud === dir && crisePair(d)) c.push({ p: d.p, src: 'riser', d });
+  for (const e of criseLevelEnts(upLv.id))
+    if (e.type === 'shole' && e.rlk == null && !e.autoSleeve) c.push({ p: e.p, src: 'shole', d: null });
+  for (const l of [lv, nb])
+    for (const e of criseLevelEnts(l.id))
+      if (e.type === 'vshaft') {
+        const pl = XT.vshaft.sample(e);
+        if (pl && pl.length)
+          c.push({
+            p: P(pl.reduce((a, q) => a + q.x, 0) / pl.length, pl.reduce((a, q) => a + q.y, 0) / pl.length),
+            src: 'vshaft',
+            d: null
+          });
+      }
+  if (c.length) return c.sort((a, b) => md(a.p) - md(b.p))[0];
+  // no channel in the project: beside the panel at the nearest wall
+  let best = null;
+  for (const w of criseLevelEnts(lv.id))
+    if (w.type === 'wall') {
+      const q = segPt(w.a, w.b, from),
+        dd = dist(q, from);
+      if (!best || dd < best.dd) best = { w, q, dd };
+    }
+  if (!best) return { p: P(from.x + 500, from.y), src: 'wall', d: null };
+  const { w, q } = best;
+  const t = nrm(sub(w.b, w.a)),
+    n0 = P(-t.y, t.x);
+  const side = (from.x - q.x) * n0.x + (from.y - q.y) * n0.y >= 0 ? 1 : -1;
+  let p = add(q, mul(n0, side * ((w.th || 200) / 2 + 100)));
+  // aside from the panel along the wall, to the longer part of the wall
+  const along = add(p, mul(t, (dist(q, w.a) >= dist(q, w.b) ? -1 : 1) * 500));
+  if (dist(along, w.a) + dist(along, w.b) <= dist(w.a, w.b) + 1) p = along;
+  return { p, src: 'wall', d: null };
+}
+/**
+ * The riser of the auto wiring on the level `lv` at the channel `ch` (found by `criseChannel`): the existing one or a new pair with the
+ * sleeve (where a shaft goes through the slab — without it). A pair made on a wall point is marked `noCh`.
+ * @param {object} lv level of the panel
+ * @param {object} nb the neighbouring level
+ * @param {{p:object, src:string, d:object|null}} ch the channel
+ * @returns {object} the riser of `lv`
+ */
+export function criseEnsure(lv, nb, ch) {
+  if (ch.d) return ch.d;
+  const e = {
+    type: 'dev',
+    kind: 'crise',
+    p: P(ch.p.x, ch.p.y),
+    rot: 0,
+    ud: nb.z > lv.z ? 1 : -1,
+    auto: true,
+    layer: ensureLayer('Электрика')
+  };
+  if (ch.src === 'wall') e.noCh = true;
+  lvPush(lv.id, e);
+  criseMateAdd(e, lv, nb, ch.src !== 'vshaft');
+  return e;
+}
 
 /* ---------- the checks ---------- */
 /**
@@ -205,6 +318,13 @@ export function criseIssues(add) {
     }
     if (d.ud === 1 && !criseHole(pr))
       add(d, 'warn', 'Проход кабеля через плиту: в перекрытии над переходом нет гильзы (отверстия).', d.p);
+    if (d.ud === 1 && d.noCh && !criseOwnChannel(pr))
+      add(
+        d,
+        'warn',
+        'Нет канала между этажами: кабель проложен по стене у щита — задайте канал (шахту, отверстие в перекрытии) и перенесите переход.',
+        d.p
+      );
   }
   const L = LV();
   if (L.list.length < 2) return;
@@ -235,7 +355,18 @@ DEVK.crise.draw = (e, { p, col }) => {
   ctx.textBaseline = 'middle';
   const lv = levelOf(e),
     nb = lv && lvNeighbour(lv.id, e.ud === -1 ? -1 : 1);
-  ctx.fillText(`${e.ud === -1 ? '↓' : '↑'} ${nb ? nb.n : '?'}`, s.x + r + 3, s.y);
+  const grp = [
+    ...new Set(
+      criseWires({ lv, d: e })
+        .map(w => w.group)
+        .filter(g => g != null)
+    )
+  ].sort((a, b) => a - b);
+  ctx.fillText(
+    `${e.ud === -1 ? '↓' : '↑'} ${nb ? nb.n : '?'}${grp.length ? ' · гр. ' + grp.join(', ') : ''}`,
+    s.x + r + 3,
+    s.y
+  );
   ctx.restore();
 };
 /** The cache key of the 3D of a riser: its pair and the heights it joins. */

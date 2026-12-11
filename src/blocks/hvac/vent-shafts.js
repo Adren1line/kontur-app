@@ -186,6 +186,7 @@ export function vshaftChannel(e, i) {
     ? { x: q.x, y: q.y, shape: 'round', d: c.w, w: c.w, hh: c.w }
     : { x: q.x, y: q.y, shape: 'rect', d: Math.round(Math.sqrt(c.w * c.h)), w: c.w, hh: c.h };
 }
+/** The plan outline of a shaft (4 points, the body with the walls) at its place and turn: the cut and the picking of XT.vshaft. */
 function vsPoly(e) {
   const L = vsLayout(e);
   return [
@@ -197,6 +198,7 @@ function vsPoly(e) {
 }
 XT.vshaft = {
   layer: 'Вентиляция',
+  /** Hook XT.vshaft.cut: the outline the shaft cuts out of the floor / ceiling finish (the same for both: `where` is not used). */
   cut: e => vsPoly(e),
   prims: e => closedSegs(vsPoly(e)),
   dist: (e, p) => (inPoly(p, vsPoly(e)) ? -0.3 : null),

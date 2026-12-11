@@ -672,7 +672,7 @@ XT.wire — the element type «wire» (a cable route between devices, the panel 
 | `wirePanel` | 198 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
 | `wirePanelAfter` | 215 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
 
-### src/blocks/electrical/wiring.js (653 строк)
+### src/blocks/electrical/wiring.js (754 строк)
 
 Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture)
 
@@ -685,20 +685,24 @@ Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wa
 | `polyDist` | 63 | — | Distance from a point to a closed polygon (0 inside) |
 | `bindLightsToKeys` | 75 | — | Gives a key to the lights that have none: the nearest switch of the same room (a switch stands in the wall, so «the same room» is a contour… |
 | `optimizeWiring` | 152 | э | Rebuilds all the wiring: lights get their switch keys, then the feed, switched lines, light chains and socket lines are drawn (shell 2, samples 1) |
-| `autoWirePanel` | 270 | э | Draws the missing lines from the panel to the devices of the groups (only the groups of `only` — a set of group numbers — when it is given) (shell 2, samples 1) |
-| `JOINTS` | 366 | э | (shell 1) |
-| `onRoute` | 370 | — |  |
-| `wireTopo` | 387 | э | (view2d 1, view3d 1) |
-| `wireExtra` | 446 | э | (routing 1) |
-| `wireJointsSpec` | 454 | в |  |
-| `isSwitch` | 494 | э | (commands 1, shell 1) |
-| `switchKeys` | 506 | э | (samples 2, commands 1) |
-| `keyLabel` | 527 | э | (view2d 1) |
-| `allKeys` | 530 | в |  |
-| `isLight` | 537 | э | (commands 1, shell 1) |
-| `keyConnected` | 538 | э | (commands 1) |
-| `nearestSwitch` | 549 | э | (commands 1) |
-| `wireKeyOptions` | 567 | э | (commands 1) |
-| `migrateKeys` | 585 | — |  |
-| `switchIssues` | 617 | в |  |
-| `migrate.step(order 41)` | 653 | — |  |
+| `groupTree` | 280 | — | Draws the missing lines of one group from `root` (the panel, or the riser on another floor) to the devices `devs`: the shortest orthogonal… |
+| `groupDevs` | 346 | — | The consumers of group `n` of the open level that the panel feeds (a light on a switch key takes its power through the switch) |
+| `treeDist` | 352 | — | «Distance» for the tree on the open level: orthogonal length plus every wall the straight line crosses (a pass costs a hole, a sleeve and a… |
+| `wireOtherLevels` | 370 | — | The groups of the panel that have consumers on the other floors: the line goes from the panel to the riser (the channel between the floors,… |
+| `autoWirePanel` | 420 | э | Draws the missing lines from the panel to the devices of the groups (only the groups of `only` — a set of group numbers — when it is given) (shell 3, samples 1) |
+| `JOINTS` | 467 | э | (shell 1) |
+| `onRoute` | 471 | — |  |
+| `wireTopo` | 488 | э | (view2d 1, view3d 1) |
+| `wireExtra` | 547 | э | (routing 1) |
+| `wireJointsSpec` | 555 | в |  |
+| `isSwitch` | 595 | э | (commands 1, shell 1) |
+| `switchKeys` | 607 | э | (samples 2, commands 1) |
+| `keyLabel` | 628 | э | (view2d 1) |
+| `allKeys` | 631 | в |  |
+| `isLight` | 638 | э | (commands 1, shell 1) |
+| `keyConnected` | 639 | э | (commands 1) |
+| `nearestSwitch` | 650 | э | (commands 1) |
+| `wireKeyOptions` | 668 | э | (commands 1) |
+| `migrateKeys` | 686 | — |  |
+| `switchIssues` | 718 | в |  |
+| `migrate.step(order 41)` | 754 | — |  |

@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1001 строк)
+### src/app/boot.js (1022 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 393 | — |  |
-| `uiHooks.redraw` | 831 | — |  |
+| `xBoot` | 403 | — |  |
+| `uiHooks.redraw` | 851 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -244,7 +244,7 @@ Frame of the application window (docs/UI-LAYOUT.md): the burger and the header c
 | `syncSideTog` | 466 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
 | `initLayout` | 478 | в | Wires the frame to the page |
 
-### src/ui/menubar.js (779 строк)
+### src/ui/menubar.js (781 строк)
 
 Menu bar and small dialogs
 
@@ -267,9 +267,9 @@ Menu bar and small dialogs
 | `closeMenu` | 564 | — |  |
 | `miniDlg` | 571 | — | A simple window with an HTML body, on the common frame (openWindow); w is an old width in px, mapped to a size class |
 | `openUI` | 574 | — |  |
-| `openHelp` | 688 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
-| `openAbout` | 710 | — |  |
-| `initMenubar` | 723 | в | Wires this module to the page (DOM events, initial UI state) |
+| `openHelp` | 690 | в | The window «Горячие клавиши и команды» (a table of the commands and their aliases) |
+| `openAbout` | 712 | — |  |
+| `initMenubar` | 725 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/match-props.js (443 строк)
 
@@ -408,18 +408,19 @@ Properties panel of the selection
 | `updateProps` | 518 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
 | `toCatalog` | 765 | — |  |
 
-### src/ui/recovery-ui.js (93 строк)
+### src/ui/recovery-ui.js (145 строк)
 
 Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `choose` | 13 | — | Asks a question in a window; resolves with the `v` of the pressed button (`dflt` when the window is closed) |
-| `downloadProjectCopy` | 34 | — | Saves the text of a project to a file without leaving the page (a copy before the project is replaced) |
-| `crashRecoveryScreen` | 54 | в | The previous start did not reach the first frame: 'open' the last project or start 'empty' (the last project is saved to a copy file first) |
-| `initRecovery` | 69 | в | Wires the hooks of the model: the question about a second tab and the mark of a failed autosave |
-| `uiHooks.tabConflict в initRecovery` | 70 | — |  |
-| `uiHooks.saveStatus в initRecovery` | 86 | — |  |
+| `choose` | 15 | — | Asks a question in a window; resolves with the `v` of the pressed button (`dflt` when the window is closed) |
+| `downloadProjectCopy` | 36 | — | Saves the text of a project to a file without leaving the page (a copy before the project is replaced) |
+| `crashRecoveryScreen` | 56 | в | The previous start did not reach the first frame: 'open' the last project or start 'empty' (the last project is saved to a copy file first) |
+| `initRecovery` | 71 | в | Wires the hooks of the model: the question about a second tab and the mark of a failed autosave |
+| `uiHooks.tabConflict в initRecovery` | 72 | — |  |
+| `uiHooks.saveStatus в initRecovery` | 88 | — |  |
+| `uiHooks.fileStatus в initRecovery` | 120 | — |  |
 
 ### src/ui/responsive.js (453 строк)
 
@@ -693,24 +694,24 @@ The window «Стили текста и размеров» (Настройки �
 | `uiHooks.dimStyle` | 263 | — |  |
 | `uiHooks.textStyles` | 264 | — | → openTextStyles |
 
-### src/ui/theme.js (307 строк)
+### src/ui/theme.js (308 строк)
 
 UI settings and themes
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `UI_DEF` | 13 | в | menu bar (Файл / Правка / Вид / Вставка / Сервис / Настройки / Справка) interface settings (theme, drawing background, grid, accent, icons,… |
-| `themeState` | 25 | э | Mutable state of this module that other modules read or change (building 2, drafting 1, electrical 1, view2d 1, view3d 1) |
-| `THEMES` | 39 | в |  |
-| `ICONS` | 164 | в |  |
-| `lumOf` | 170 | — |  |
-| `contrastOf` | 176 | — | Contrast ratio of two #rrggbb colours (WCAG) |
-| `accentText` | 185 | — | Accent for text on the surfaces of the frame: the accent mixed with black (light themes) or white (dark ones) until it has 4.8:1 on every s… |
-| `CANV_LIGHT` | 205 | э | (finishes 1) |
-| `paperColors` | 207 | э | Paper colours for sheets: dark ink on white; returns a restore function (io 1, views 1) |
-| `applyUI` | 223 | в |  |
-| `saveUI` | 279 | э | (building 1, view3d 1) |
-| `inkC` | 287 | э | (io 1, view2d 1) |
+| `themeState` | 26 | э | Mutable state of this module that other modules read or change (building 2, drafting 1, electrical 1, view2d 1, view3d 1) |
+| `THEMES` | 40 | в |  |
+| `ICONS` | 165 | в |  |
+| `lumOf` | 171 | — |  |
+| `contrastOf` | 177 | — | Contrast ratio of two #rrggbb colours (WCAG) |
+| `accentText` | 186 | — | Accent for text on the surfaces of the frame: the accent mixed with black (light themes) or white (dark ones) until it has 4.8:1 on every s… |
+| `CANV_LIGHT` | 206 | э | (finishes 1) |
+| `paperColors` | 208 | э | Paper colours for sheets: dark ink on white; returns a restore function (io 1, views 1) |
+| `applyUI` | 224 | в |  |
+| `saveUI` | 280 | э | (building 1, view3d 1) |
+| `inkC` | 288 | э | (io 1, view2d 1) |
 
 ### src/ui/tool-groups.js (225 строк)
 
@@ -732,7 +733,7 @@ Split-button tool groups and repeat of the last tool
 | `LASTRUN` | 201 | в | repeat the last tool with the same settings (Space / Enter on an empty command line) |
 | `noteRun` | 215 | э | (commands 1) |
 
-### src/ui/toolbar.js (356 строк)
+### src/ui/toolbar.js (360 строк)
 
 Toolbar: icons, buttons, snap popup
 
@@ -748,7 +749,7 @@ Toolbar: icons, buttons, snap popup
 | `placePop` | 170 | э | Shows a floating list at the point (x, y), moved and limited so that it stays inside the window (uikit/popfit.js) (building 2, electrical 1, hvac 1, plumbing 1) |
 | `showSnapMenu` | 173 | в |  |
 | `newProject` | 185 | — | «Новый чертёж»: the empty document (emptyDocument, as at a start without the example) in one undo step; leaves a sheet for the model plan |
-| `initToolbar` | 200 | в | Wires this module to the page (DOM events, initial UI state) |
+| `initToolbar` | 202 | в | Wires this module to the page (DOM events, initial UI state) |
 
 ### src/ui/vault-ui.js (237 строк)
 

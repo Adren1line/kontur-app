@@ -42,7 +42,7 @@
 
 | Тип | Проверяют вне блока |
 |---|---|
-| `wall` | shell 17, electrical 14, finishes 10, furniture 10, plumbing 9, views 8, view3d 5, hvac 4, view2d 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
+| `wall` | shell 17, electrical 14, finishes 10, furniture 10, plumbing 9, views 9, view3d 5, hvac 4, view2d 4, commands 3, drafting 3, network 3, agent 2, io 2, heating 1 |
 | `door` | drafting 9, shell 9, finishes 7, commands 6, io 5, view3d 3, hvac 2, view2d 2, agent 1, furniture 1, heating 1, model 1, network 1, views 1 |
 | `window` | drafting 9, shell 7, commands 6, heating 4, hvac 4, io 3, view2d 3, agent 2, view3d 2, finishes 1, model 1, network 1, views 1 |
 | `opening` | hvac 3, io 2, agent 1, finishes 1, network 1, shell 1 |
@@ -134,7 +134,7 @@
 | `floorsState` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `floorZoneAt` | `src/blocks/building/slabs/floors.js` | heating (1), plumbing (1) |
 | `roomAt` | `src/blocks/building/slabs/floors.js` | electrical (2), drafting (1), furniture (1), heating (1), hvac (1), network (1) |
-| `roomPolyAt` | `src/blocks/building/slabs/floors.js` | commands (2), agent (1), plumbing (1), shell (1) |
+| `roomPolyAt` | `src/blocks/building/slabs/floors.js` | commands (2), agent (1), plumbing (1), shell (1), views (1) |
 | `scrMinAll` | `src/blocks/building/slabs/floors.js` | electrical (2), plumbing (1) |
 | `wallsFootprint` | `src/blocks/building/slabs/floors.js` | commands (1), network (1) |
 | `zoneSurf` | `src/blocks/building/slabs/floors.js` | finishes (1) |
@@ -142,7 +142,7 @@
 | `lvErase` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
 | `lvFind` | `src/blocks/building/slabs/level-links.js` | hvac (1), shell (1) |
 | `lvLocalZ` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
-| `lvNeighbour` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
+| `lvNeighbour` | `src/blocks/building/slabs/level-links.js` | electrical (1), hvac (1) |
 | `lvPush` | `src/blocks/building/slabs/level-links.js` | hvac (1), shell (1) |
 | `RL_TOL` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
 | `rlinkAdd` | `src/blocks/building/slabs/level-links.js` | hvac (1) |
@@ -161,16 +161,16 @@
 | `drawLvUnderlay` | `src/blocks/building/slabs/levels.js` | view2d (1) |
 | `initLevels` | `src/blocks/building/slabs/levels.js` | shell (1) |
 | `levelsState` | `src/blocks/building/slabs/levels.js` | samples (2), io (1) |
-| `LV` | `src/blocks/building/slabs/levels.js` | views (4), io (3), hvac (2), samples (2), electrical (1), shell (1) |
+| `LV` | `src/blocks/building/slabs/levels.js` | views (5), io (3), electrical (2), hvac (2), samples (2), shell (1) |
 | `lvById` | `src/blocks/building/slabs/levels.js` | — |
-| `lvCur` | `src/blocks/building/slabs/levels.js` | hvac (6), plumbing (5), samples (3), commands (2), electrical (2), io (2), heating (1), shell (1), view3d (1) |
+| `lvCur` | `src/blocks/building/slabs/levels.js` | hvac (6), plumbing (5), electrical (3), samples (3), commands (2), io (2), heating (1), shell (1), view3d (1), views (1) |
 | `lvEntById` | `src/blocks/building/slabs/levels.js` | view3d (1) |
 | `lvMark` | `src/blocks/building/slabs/levels.js` | plumbing (1) |
 | `openLevels` | `src/blocks/building/slabs/levels.js` | shell (2) |
 | `specAllLevels` | `src/blocks/building/slabs/levels.js` | spec (1) |
-| `switchLevel` | `src/blocks/building/slabs/levels.js` | views (2), shell (1) |
+| `switchLevel` | `src/blocks/building/slabs/levels.js` | views (3), shell (1) |
 | `sync3DLevels` | `src/blocks/building/slabs/levels.js` | view3d (1) |
-| `withLevel` | `src/blocks/building/slabs/levels.js` | io (1) |
+| `withLevel` | `src/blocks/building/slabs/levels.js` | electrical (1), io (1) |
 | `withLevelView` | `src/blocks/building/slabs/levels.js` | views (1) |
 | `WLV` | `src/blocks/building/slabs/levels.js` | — |
 | `WLVKEEP` | `src/blocks/building/slabs/levels.js` | — |

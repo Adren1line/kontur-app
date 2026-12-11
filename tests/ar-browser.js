@@ -63,6 +63,7 @@ async function open(o = {}) {
     return r.abort();
   });
   await pg.addInitScript(INIT(o));
+  if (o.init) await pg.addInitScript(o.init);
   if (o.ios) await pg.addInitScript(ms => (window.__iosAsk = ms), o.ios);
   await pg.goto(`http://127.0.0.1:${srv.address().port}/kontur.html`);
   await pg.waitForFunction(() => window.__kontur && window.__kontur.sample, null, { timeout: 60000 });

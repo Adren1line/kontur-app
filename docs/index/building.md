@@ -424,7 +424,7 @@ Floor build-up zones (slab → screed → levelling → covering), slopes, room 
 | `mkFloorZ` | 886 | — |  |
 | `addFloorZ` | 981 | э | (shell 1) |
 | `roomAt` | 998 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
-| `roomPolyAt` | 1002 | э | (commands 2, agent 1, plumbing 1, shell 1) |
+| `roomPolyAt` | 1002 | э | (commands 2, agent 1, plumbing 1, shell 1, views 1) |
 | `rasterLoop` | 1078 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
 | `wallsFootprint` | 1144 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
 | `distToPoly` | 1211 | э | (plumbing 3, model 1) |
@@ -441,7 +441,7 @@ Links of the risers of neighbouring levels (floors) through the slab: a riser of
 | `rlinks` | 33 | — | The list of the link records (created on the first use) |
 | `rlinkProvider` | 39 | э | Registers the provider of the risers of a system: fn(ref) → { x, y, z, shape, d, w, hh, ins, … } or null (hvac 1) |
 | `lvSortedAll` | 43 | — | The levels sorted from the lowest |
-| `lvNeighbour` | 49 | э | The level just above (dir = 1) or below (dir = −1) the level id, or null (hvac 1) |
+| `lvNeighbour` | 49 | э | The level just above (dir = 1) or below (dir = −1) the level id, or null (electrical 1, hvac 1) |
 | `lvEntsOf` | 55 | э | The elements of a level by its id without switching to it (the open level — S.ents) (hvac 1) |
 | `lvFind` | 60 | э | An element of any level by id (hvac 1, shell 1) |
 | `lvPush` | 64 | э | Adds an element to any level (a new id if it has none); the caller calls changed() and pushUndo() (hvac 1, shell 1) |
@@ -470,8 +470,8 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `LV` | 25 | э | levels (этажи) (views 4, io 3, hvac 2, samples 2, electrical 1, shell 1) |
-| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 5, samples 3, commands 2, electrical 2, io 2, heating 1, shell 1, view3d 1) |
+| `LV` | 25 | э | levels (этажи) (views 5, io 3, electrical 2, hvac 2, samples 2, shell 1) |
+| `lvCur` | 38 | э | The level being worked on: the open one, or the one swapped in by withLevel (3D of other levels, specs) (hvac 6, plumbing 5, electrical 3, samples 3, commands 2, io 2, heating 1, shell 1, view3d 1, views 1) |
 | `lvById` | 43 | э |  |
 | `lvSorted` | 46 | — |  |
 | `lvBelow` | 51 | в |  |
@@ -479,10 +479,10 @@ Levels (floors of a building): current level, other levels in 3D, underlay on th
 | `lvEnts` | 59 | — |  |
 | `WLV` | 64 | э | run fn with another level swapped into S.ents (caches keyed by docVer are invalidated around) |
 | `WLVKEEP` | 65 | э |  |
-| `withLevel` | 67 | э | Runs fn with the entities of level id as the current ones (no history, no events) (io 1) |
+| `withLevel` | 67 | э | Runs fn with the entities of level id as the current ones (no history, no events) (electrical 1, io 1) |
 | `withLevelView` | 90 | э | Like withLevel, but for looking only: fields that the code of the views fills in lazily (defaults, route caches) on the way are not left in… (views 1) |
 | `levelsState` | 101 | э | Mutable state of this module that other modules read or change (samples 2, io 1) |
-| `switchLevel` | 105 | э | (views 2, shell 1) |
+| `switchLevel` | 105 | э | (views 3, shell 1) |
 | `lvMark` | 121 | э | (plumbing 1) |
 | `addLevel` | 125 | э | Adds a level above the top one (o: n, z, h, top, slab, copyFrom — a level whose walls and columns are copied) and switches to it; returns t… (shell 1) |
 | `delLevel` | 170 | — |  |

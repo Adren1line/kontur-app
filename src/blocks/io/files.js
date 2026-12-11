@@ -5,6 +5,7 @@
  */
 import { assetSanitize } from '../../core/doc-sanitize.js';
 import { S } from '../../core/document.js';
+import { fileMarkSaved } from '../../core/history.js';
 import { catalogItems } from '../../ui/catalog.js';
 import { ASSETS, vaultFileOn } from '../catalog/index.js';
 import { log } from '../uikit/index.js';
@@ -106,12 +107,14 @@ export async function exportProject(opt) {
     .map(id => ASSETS.get(id))
     .filter(a => a && !a.builtin)
     .map(packAsset);
-  return saveFile('kontur-project.json', {
+  const done = await saveFile('kontur-project.json', {
     format: 'kontur-project',
     version: 2,
     project: JSON.parse(saveSnapshot(ask.lean)),
     assets
   });
+  if (done) fileMarkSaved();
+  return done;
 }
 export function exportCatalog() {
   const assets = catalogItems()

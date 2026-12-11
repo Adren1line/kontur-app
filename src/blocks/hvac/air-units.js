@@ -381,7 +381,7 @@ function hvMark(e) {
   return e.sys || '';
 }
 /**
- * The text of a unit. `short` is the drawing form: a mark and the figures that are read off the sheet; the
+ * The text of a unit (hook XT.hvu.label). `short` is the drawing form: a mark and the figures that are read off the sheet; the
  * model of the catalogue stays in the properties and in the specification.
  */
 export function hvLabel(e, short) {
@@ -1050,6 +1050,10 @@ export function powerRows(e) {
   );
 }
 /* ---------- checks ---------- */
+/**
+ * The checks of a unit (hook XT.hvu.checks): [['bad'|'warn'|'info', text]] — the flow limit, the systems, the power supply, the
+ * plenum slot speed, the free spigots, the box and the climate checks. Read by the panel of the unit and by hvac/checks-hvac.js (directly, not through the hook).
+ */
 export function hvChecks(e) {
   const out = [];
   if (e.kind === 'ahu') {
@@ -1595,7 +1599,11 @@ function dbAction(e, a) {
 }
 
 /* ---------- connections ---------- */
-/** The duct ends standing at the spigots of a unit: [{ d: duct, i: point index, k: spigot index }]. */
+/**
+ * The duct ends standing at the spigots of a unit (hook XT.hvu.portsOf / XT.ac.portsOf, the contract of core/xt.js):
+ * [{ d: duct, i: point index, key: the key of the spigot, old: { p, dir } — the spigot as it was }]. Taken before the unit
+ * changes and handed to hvFollow.
+ */
 export function hvPorts(e) {
   const sp = spKeyed(e);
   const out = [];
@@ -1724,7 +1732,7 @@ function moveDuctEnd(d, i, T, opt = {}) {
 /** The fittings that stand in a duct line: their ducts always have the Ø of the fitting. */
 const INLINE_KINDS = ['red', 'tee', 'sil', ...Object.keys(RF_KIND)];
 /**
- * After a unit changed (height, turn, size), the duct ends that stood at its spigots go with them (moveDuctEnd).
+ * Hook XT.hvu.followPorts / XT.ac.followPorts. After a unit changed (height, turn, size), the duct ends that stood at its spigots go with them (moveDuctEnd).
  * The section: a flexible duct is put on the spigot, so it takes the Ø of a round spigot. A rigid duct keeps its Ø,
  * except a short stub (one run) and the ducts of an inline fitting (a reducer, a tee, a silencer) — those take it:
  * on a longer run a different Ø of the spigot is a place of a transition (checks, specification, drawing).
@@ -1834,7 +1842,7 @@ export function trName(t) {
 }
 /* ---------- taps follow their main ---------- */
 /**
- * The ends of the taps (ducts with tap: true) lying on the axis of a main duct: [{ d: tap, i: end, seg, u }] with
+ * Hook XT.duct.portsOf. The ends of the taps (ducts with tap: true) lying on the axis of a main duct: [{ d: tap, i: end, seg, u }] with
  * the number of the run of the main and the parameter along it. Taken before the main changes (XT.duct.portsOf).
  */
 export function ductPorts(m) {
@@ -1867,7 +1875,7 @@ export function ductPorts(m) {
   }
   return out;
 }
-/** After the main changed (XT.duct.followPorts): the ends of its taps go to the same run and parameter. */
+/** Hook XT.duct.followPorts. After the main changed: the ends of its taps go to the same run and parameter. */
 export function ductFollow(m, links) {
   for (const { d, i, seg, u } of links) {
     const k = Math.min(seg, m.pts.length - 1);

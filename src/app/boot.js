@@ -72,6 +72,7 @@ import {
   SER_OWN,
   WCAT,
   addIES,
+  autoWirePanel,
   defBlk,
   initJunctionBoxes,
   initLedPorts,
@@ -316,7 +317,16 @@ import {
   vedSizesOf,
   vedToSheet,
   vedUiState,
-  viewsList
+  viewsList,
+  vrAim,
+  vrPanelModel,
+  vrPress,
+  vrRefreshButton,
+  vrStart,
+  vrState,
+  vrStop,
+  vrTeleport,
+  vrTurn
 } from '../blocks/views/index.js';
 import { assetSanitize } from '../core/doc-sanitize.js';
 import {
@@ -346,7 +356,7 @@ import {
   fontStack
 } from '../core/fonts.js';
 import { P, polyCentroid } from '../core/geom.js';
-import { KEY, addEnt, changed, pushUndo, restore, save, saveBoot, snapshot } from '../core/history.js';
+import { KEY, addEnt, changed, fileMarkSaved, pushUndo, restore, save, saveBoot, snapshot } from '../core/history.js';
 import { MB, meshState } from '../core/mesh.js';
 import { NV, TN, XT } from '../core/xt.js';
 import { sample } from '../samples/sample.js';
@@ -753,6 +763,7 @@ function xBoot() {
     psuPlan,
     ledCallout,
     ledFeed,
+    autoWirePanel,
     snapHooks,
     openSolidEditor,
     solidEditorState,
@@ -794,6 +805,15 @@ function xBoot() {
     req3,
     arState,
     arStart,
+    vrAim,
+    vrPanelModel,
+    vrPress,
+    vrRefreshButton,
+    vrStart,
+    vrState,
+    vrStop,
+    vrTeleport,
+    vrTurn,
     flowPathOf,
     flowPathsDrop,
     flowFxState,
@@ -977,6 +997,7 @@ try {
   syncModes();
   refreshPrompt();
   xBoot();
+  fileMarkSaved(); // what is opened from the browser's autosave counts as the starting point: the reminder is about changes made in this session
   log('Контур: план и 3D, единицы в миллиметрах');
   log(
     'Разделы — в шапке. Инструменты раздела — слева, по группам; любую команду можно ввести здесь (Справка → Горячие клавиши и команды)'

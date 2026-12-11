@@ -3,6 +3,17 @@ export { albumData } from './album-model.js';
 export { albDocHTML } from './album-render.js';
 export { albumSheetsDoc, openAlbumEditor, openSpecAlbum, specAlbumDoc } from './album-ui.js';
 export { arStart, arState } from './ar/ar.js';
+export {
+  vrAim,
+  vrPanelModel,
+  vrPress,
+  vrRefreshButton,
+  vrStart,
+  vrState,
+  vrStop,
+  vrTeleport,
+  vrTurn
+} from './ar/vr.js';
 export { mfIsoDrawing, mfIsoState } from './mf-iso.js';
 export { nodeState } from './node.js';
 export { picAdd, picGet, picPurge, picStats } from './pic-store.js';

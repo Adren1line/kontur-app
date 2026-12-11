@@ -2259,5 +2259,22 @@
   ],
   "1186-sc-obj.test.js": [
     "catalog"
+  ],
+  "1197-fw2-level-autowire.test.js": [
+    "electrical",
+    "routing",
+    "building"
+  ],
+  "1187-cw1-server.test.js": [
+    "model",
+    "io"
+  ],
+  "1100-unsaved-file-warning-browser.test.js": [
+    "io",
+    "uikit",
+    "shell"
+  ],
+  "1198-vr2-session-browser.test.js": [
+    "views"
   ]
 }

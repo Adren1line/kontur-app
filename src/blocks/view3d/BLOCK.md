@@ -35,7 +35,7 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `applySel3D` | `src/blocks/view3d/build.js` | views (2), drafting (1), view2d (1) |
+| `applySel3D` | `src/blocks/view3d/build.js` | views (3), drafting (1), view2d (1) |
 | `boxesGroup` | `src/blocks/view3d/build.js` | building (1) |
 | `build3` | `src/blocks/view3d/build.js` | shell (3), views (2), building (1) |
 | `buildDev3` | `src/blocks/view3d/build.js` | electrical (1) |
@@ -53,9 +53,9 @@
 | `key3` | `src/blocks/view3d/build.js` | building (1), view2d (1), views (1) |
 | `s3Stat` | `src/blocks/view3d/build.js` | shell (1) |
 | `setView` | `src/blocks/view3d/build.js` | shell (3), commands (1), drafting (1), electrical (1), hvac (1), network (1), spec (1) |
-| `setXray3` | `src/blocks/view3d/build.js` | furniture (1) |
+| `setXray3` | `src/blocks/view3d/build.js` | furniture (1), views (1) |
 | `sweepProfile` | `src/blocks/view3d/build.js` | finishes (2) |
-| `sync3D` | `src/blocks/view3d/build.js` | shell (4), views (2), building (1), drafting (1), plumbing (1) |
+| `sync3D` | `src/blocks/view3d/build.js` | shell (4), views (3), building (1), drafting (1), plumbing (1) |
 | `sync3DBusy` | `src/blocks/view3d/build.js` | shell (1) |
 | `sync3DSoon` | `src/blocks/view3d/build.js` | shell (1) |
 | `wirePlain3` | `src/blocks/view3d/build.js` | electrical (1) |
@@ -78,13 +78,13 @@
 | `glRelease` | `src/blocks/view3d/gl-pool.js` | shell (1) |
 | `glStats` | `src/blocks/view3d/gl-pool.js` | shell (1) |
 | `glSweep` | `src/blocks/view3d/gl-pool.js` | shell (1) |
-| `glTouch` | `src/blocks/view3d/gl-pool.js` | views (2), shell (1) |
+| `glTouch` | `src/blocks/view3d/gl-pool.js` | views (3), shell (1) |
 | `hoverFxSet` | `src/blocks/view3d/hover-fx.js` | views (2) |
 | `applyClip` | `src/blocks/view3d/network-view.js` | drafting (1) |
 | `isNetEnt` | `src/blocks/view3d/network-view.js` | building (1), view2d (1) |
 | `netShown` | `src/blocks/view3d/network-view.js` | view2d (2) |
 | `networkViewState` | `src/blocks/view3d/network-view.js` | checks (1), shell (1) |
-| `setNV` | `src/blocks/view3d/network-view.js` | shell (3) |
+| `setNV` | `src/blocks/view3d/network-view.js` | shell (3), views (1) |
 | `xHatch` | `src/blocks/view3d/network-view.js` | view2d (1) |
 | `xRenderOverlay` | `src/blocks/view3d/network-view.js` | view2d (1) |
 | `clear3pick` | `src/blocks/view3d/placing.js` | commands (1) |
@@ -96,7 +96,7 @@
 | `faceNormals` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `featureEdges` | `src/blocks/view3d/scene.js` | furniture (1) |
 | `groupAddMesh` | `src/blocks/view3d/scene.js` | building (2), electrical (1) |
-| `init3D` | `src/blocks/view3d/scene.js` | views (2) |
+| `init3D` | `src/blocks/view3d/scene.js` | views (3) |
 | `is3D` | `src/blocks/view3d/scene.js` | shell (2), io (1) |
 | `lazyPart` | `src/blocks/view3d/scene.js` | electrical (1) |
 | `matFor` | `src/blocks/view3d/scene.js` | building (2) |
@@ -104,7 +104,7 @@
 | `req3` | `src/blocks/view3d/scene.js` | shell (3), views (2), commands (1), furniture (1) |
 | `sceneState` | `src/blocks/view3d/scene.js` | shell (6), commands (1), drafting (1), electrical (1), hvac (1), network (1), view2d (1), views (1) |
 | `smoothNormals` | `src/blocks/view3d/scene.js` | furniture (1), plumbing (1) |
-| `V3` | `src/blocks/view3d/scene.js` | shell (6), views (4), building (3), commands (2), drafting (1), furniture (1) |
+| `V3` | `src/blocks/view3d/scene.js` | shell (6), views (5), building (3), commands (2), drafting (1), furniture (1) |
 | `vertGroups` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `capFillRule` | `src/blocks/view3d/section-caps.js` | views (2) |
 | `renderScene` | `src/blocks/view3d/section-caps.js` | views (1) |

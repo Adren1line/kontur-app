@@ -48,7 +48,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (76 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (142 из 218) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (85 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (146 из 231) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -60,6 +60,15 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `specAlbumDoc` | `src/blocks/views/album-ui.js` | shell (1) |
 | `arStart` | `src/blocks/views/ar/ar.js` | shell (1) |
 | `arState` | `src/blocks/views/ar/ar.js` | shell (1) |
+| `vrAim` | `src/blocks/views/ar/vr.js` | shell (1) |
+| `vrPanelModel` | `src/blocks/views/ar/vr.js` | shell (1) |
+| `vrPress` | `src/blocks/views/ar/vr.js` | shell (1) |
+| `vrRefreshButton` | `src/blocks/views/ar/vr.js` | shell (1) |
+| `vrStart` | `src/blocks/views/ar/vr.js` | shell (1) |
+| `vrState` | `src/blocks/views/ar/vr.js` | shell (1) |
+| `vrStop` | `src/blocks/views/ar/vr.js` | shell (1) |
+| `vrTeleport` | `src/blocks/views/ar/vr.js` | shell (1) |
+| `vrTurn` | `src/blocks/views/ar/vr.js` | shell (1) |
 | `mfIsoDrawing` | `src/blocks/views/mf-iso.js` | shell (1) |
 | `mfIsoState` | `src/blocks/views/mf-iso.js` | shell (1) |
 | `nodeState` | `src/blocks/views/node.js` | view2d (1) |
@@ -135,17 +144,17 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 10 / 35 | ок |
+| geometry | 0 | 11 / 36 | ок |
 | kernel | 0 | 12 / 28 | ок |
-| model | 1 | 24 / 124 | ок |
+| model | 1 | 25 / 127 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
-| commands | 2 | 7 / 15 | ок |
+| commands | 2 | 8 / 16 | ок |
 | routing | 2 | 1 / 2 | ок |
 | spec | 2 | 4 / 27 | ок |
-| uikit | 2 | 16 / 38 | ок |
-| view2d | 2 | 12 / 47 | ок |
-| view3d | 2 | 8 / 45 | ок |
-| building | 3a | 10 / 47 | ок |
+| uikit | 2 | 17 / 39 | ок |
+| view2d | 2 | 13 / 48 | ок |
+| view3d | 2 | 9 / 52 | ок |
+| building | 3a | 11 / 51 | ок |
 | drafting | 3a | 4 / 4 | ок |
 | electrical | 3b | 3 / 3 | мимо depends, между 3b |
 | finishes | 3b | 2 / 3 | мимо depends, между 3b |
@@ -182,7 +191,8 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/album-ui.js` | 434 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
 | `src/blocks/views/ar/ar-focus.js` | 181 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
-| `src/blocks/views/ar/ar.js` | 1743 | Дополненная реальность в браузере телефона, без приложений и сервера |
+| `src/blocks/views/ar/ar.js` | 1753 | Дополненная реальность в браузере телефона, без приложений и сервера |
+| `src/blocks/views/ar/vr.js` | 742 | VR в шлеме (Meta Quest 3 и другие WebXR-шлемы): сессия `immersive-vr`, модель в масштабе 1:1 |
 | `src/blocks/views/mf-iso.js` | 313 | The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi… |
 | `src/blocks/views/node.js` | 132 | Node views: wall build-up at large scale |
 | `src/blocks/views/pic-store.js` | 249 | Pictures of the project for the sheets (item `t: 'pic'`): the one store of the document `S.x.pics` and the geometry of a picture in its frame |
@@ -204,7 +214,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 26 модулей, 15066 строк.
+Итого: 27 модулей, 15818 строк.
 <!-- auto:end -->
 
 ## Инварианты

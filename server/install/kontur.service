@@ -1,0 +1,26 @@
+[Unit]
+Description=Контур — сервер совместной работы
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kontur
+Group=kontur
+EnvironmentFile=/etc/kontur/kontur.env
+ExecStart=/usr/bin/env node /opt/kontur/server/index.js serve
+Restart=on-failure
+RestartSec=3
+# сервер пишет только в свою папку данных
+ProtectSystem=strict
+ReadWritePaths=/var/lib/kontur
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+Environment=NODE_NO_WARNINGS=1
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

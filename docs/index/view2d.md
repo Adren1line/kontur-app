@@ -148,7 +148,7 @@ Plan viewport: world ↔ screen, zoom, resize
 | `viewAng` | 43 | э | The screen angle in effect (rad): the model turned counter-clockwise on the screen (a sheet window: its own angle); 0 on sheets and off-scr… (shell 3, drafting 1) |
 | `rotCS` | 52 | — | [cos, sin] of the angle a (cached: w2s is called for every point) |
 | `w2s` | 61 | э | World point → screen px (rotated by the screen angle unless the rotation is in the canvas transform) (building 16, drafting 8, electrical 7, hvac 6, views 6, finishes 5, furniture 5, plumbing 4, network 3, commands 2, routing 2, heating 1, shell 1, view3d 1) |
-| `s2w` | 70 | э | Screen px → world point (inverse of w2s) (shell 2, drafting 1, io 1, views 1) |
+| `s2w` | 70 | э | Screen px → world point (inverse of w2s) (shell 2, views 2, drafting 1, io 1) |
 | `toFrame` | 79 | в | A world vector or point seen in the axes of the screen (y up): rotated by the screen angle about the origin |
 | `fromFrame` | 86 | э | Inverse of toFrame: a vector given along the screen axes → world (shell 1) |
 | `dirToScr` | 93 | в | Unit screen-px direction (y down) of a world direction (the rotation in the canvas transform counts as applied) |

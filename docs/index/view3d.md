@@ -26,14 +26,14 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `devMeshesGeneric` | 663 | — |  |
 | `disposeObj` | 765 | э | (shell 3, views 2, building 1) |
 | `sync3DSoon` | 773 | э | (shell 1) |
-| `sync3D` | 785 | э | (shell 4, views 2, building 1, drafting 1, plumbing 1) |
+| `sync3D` | 785 | э | (shell 4, views 3, building 1, drafting 1, plumbing 1) |
 | `sync3DBusy` | 792 | э | True while a sliced pass is still building (shell 1) |
 | `sync3DNext` | 800 | — |  |
 | `s3Stat` | 814 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
 | `sync3DPass` | 815 | — |  |
 | `sync3DPass0` | 836 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
-| `applySel3D` | 941 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 2, drafting 1, view2d 1) |
-| `setXray3` | 1003 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (furniture 1) |
+| `applySel3D` | 941 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 3, drafting 1, view2d 1) |
+| `setXray3` | 1003 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (furniture 1, views 1) |
 | `hide3Pause` | 1010 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
 | `hide3Resume` | 1020 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
 | `sceneBox` | 1024 | — |  |
@@ -113,7 +113,7 @@ Network view: highlight engineering networks, x-ray other elements, clipping
 | `isNetEnt` | 26 | э | (building 1, view2d 1) |
 | `netShown` | 27 | э | (view2d 2) |
 | `ghostMat` | 34 | в |  |
-| `setNV` | 46 | э | (shell 3) |
+| `setNV` | 46 | э | (shell 3, views 1) |
 | `applyClip` | 56 | э | (drafting 1) |
 | `clipFill` | 69 | в | Fill setting of the section caps of the clipped 3D view ('' = by the rule of the view, 'black', 'mat') |
 | `xHatch` | 73 | э | (view2d 1) |
@@ -159,7 +159,7 @@ three.js scene, materials, mesh groups, 3D view state
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `V3` | 23 | э | 3D (shell 6, views 4, building 3, commands 2, drafting 1, furniture 1) |
+| `V3` | 23 | э | 3D (shell 6, views 5, building 3, commands 2, drafting 1, furniture 1) |
 | `sceneState` | 37 | э | Mutable state of this module that other modules read or change (shell 6, commands 1, drafting 1, electrical 1, hvac 1, network 1, view2d 1, views 1) |
 | `is3D` | 42 | э | (shell 2, io 1) |
 | `MATC` | 43 | в |  |
@@ -182,7 +182,7 @@ three.js scene, materials, mesh groups, 3D view state
 | `xrayMat` | 419 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
 | `meshGroup` | 426 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, commands 1, heating 1, routing 1, views 1) |
 | `fitPixelRatio` | 480 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
-| `init3D` | 493 | э | (views 2) |
+| `init3D` | 493 | э | (views 3) |
 | `req3` | 700 | э | (shell 3, views 2, commands 1, furniture 1) |
 | `cats3` | 715 | в |  |
 
@@ -197,7 +197,7 @@ Registry of the WebGL renderers of the page
 | `glSceneRatio` | 52 | в | Pixel ratio of the main view for the size of the scene: a big scene on a phone gets a lower ratio (the canvas buffers and the fill rate shr… |
 | `glRegister` | 68 | э | Registers an existing renderer in the pool and hangs the context-loss handlers on its canvas (views 1) |
 | `glCreate` | 111 | э | Creates an auxiliary renderer through the pool (shell 2, views 2, electrical 1) |
-| `glTouch` | 131 | э | Marks a renderer as in use now (for the ones whose canvas is never shown: sheets, thumbnails) (views 2, shell 1) |
+| `glTouch` | 131 | э | Marks a renderer as in use now (for the ones whose canvas is never shown: sheets, thumbnails) (views 3, shell 1) |
 | `glRelease` | 140 | э | Releases a renderer: frees its buffers, drops the context, removes the canvas and tells the owner (shell 1) |
 | `shown` | 157 | — | True when the canvas of a renderer is on screen (in the page, not under a hidden window) |
 | `glSweep` | 171 | э | One pass of the pool: an auxiliary renderer that has not been on screen or in use for its idle time is released (shell 1) |

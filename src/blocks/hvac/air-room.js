@@ -618,6 +618,10 @@ function drawAcalc(e, color, o, ghost) {
 
 /* ---------- checks and the panel ---------- */
 const kW = w => (w / 1000).toFixed(2).replace('.', ',');
+/**
+ * The checks of an air-calculation zone (hook XT.acalc.checks): [['bad'|'warn'|'info', text]] — the supply / extract
+ * against the norm, the cooling / heating against the loads, the draught, the still zone. Read by the panel of the zone and by the zone mark (the warn count).
+ */
 function acalcChecks(e) {
   const R = acalcRun(e),
     out = [];

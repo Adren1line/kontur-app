@@ -32,7 +32,7 @@
 | 5 | (встроена) | src/blocks/building/walls/walls.js:1460 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:440 | hvac |
-| 62 | (встроена) | src/blocks/electrical/level-risers.js:166 | null |
+| 62 | (встроена) | src/blocks/electrical/level-risers.js:213 | null |
 
 ## afterRestore
 
@@ -64,20 +64,21 @@
 |---|---|---|---|---|
 | `uiHooks.afterEdit` | (встроена) | src/blocks/building/walls/wall-autojoin.js:119 | building | model 1, shell 1 |
 | `uiHooks.annAdd` | (встроена) | src/blocks/views/sheet-ui.js:1644 | views | model 1 |
-| `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:681) | src/blocks/views/ar/ar.js:697 | views | views 1 |
-| `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1684 | views | views 1 |
+| `uiHooks.arLayout` | arLayout (src/blocks/views/ar/ar.js:687) | src/blocks/views/ar/ar.js:703 | views | views 1 |
+| `uiHooks.arMsg` | msg (src/blocks/views/ar/ar.js:349) | src/blocks/views/ar/ar.js:1694 | views | views 1 |
 | `uiHooks.arNoteForm` | (встроена) | src/blocks/views/ar/ar-notes.js:132 | views | views 1 |
 | `uiHooks.arNotesPanel` | (встроена) | src/blocks/views/ar/ar-notes.js:103 | views | views 2 |
 | `uiHooks.arPanelChange` | (встроена) | src/blocks/views/ar/ar-notes.js:146 | views | views 1 |
 | `uiHooks.arPanelClick` | (встроена) | src/blocks/views/ar/ar-notes.js:151 | views | views 1 |
 | `uiHooks.arPins` | (встроена) | src/blocks/views/ar/ar-notes.js:182 | views | views 1 |
-| `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1675 | views | views 1 |
-| `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1685 | views | shell 1 |
-| `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1680 | views | views 1 |
+| `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1685 | views | views 1 |
+| `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1695 | views | shell 1 |
+| `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1690 | views | views 1 |
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:125) | src/ui/layout.js:135 | shell | shell 1 |
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
 | `uiHooks.docPrune` | picPruneDoc (src/blocks/views/pic-store.js:98) | src/blocks/views/pic-store.js:106 | views | io 1 |
 | `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:425 | shell | model 1 |
+| `uiHooks.fileStatus` | (встроена) | src/ui/recovery-ui.js:120 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:99) | src/ui/layout.js:117 | shell | view2d 1 |
 | `uiHooks.flowEpoch` | (встроена) | src/blocks/routing/flow-path.js:181 | routing | view3d 1 |
 | `uiHooks.flowFxBody` | flowFxBody (src/blocks/view3d/flow-fx.js:89) | src/blocks/view3d/flow-fx.js:871 | view3d | view3d 1 |
@@ -107,8 +108,8 @@
 | `uiHooks.phaseStage` | phaseStage (src/blocks/drafting/stages.js:121) | src/blocks/drafting/stages.js:125 | drafting | views 1 |
 | `uiHooks.phaseWalls` | (встроена) | src/blocks/drafting/phases.js:45 | drafting | view2d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:831 | shell | shell 1 |
-| `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:86 | shell | model 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:851 | shell | shell 1 |
+| `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
 | `uiHooks.sheetClip` | sheetClip (src/blocks/views/sheet-ui.js:927) | src/blocks/views/sheet-ui.js:945 | views | shell 1 |
@@ -128,7 +129,7 @@
 | `uiHooks.stageBtn` | stageBtn (src/blocks/drafting/stages.js:331) | src/blocks/drafting/stages.js:467 | drafting | shell 1 |
 | `uiHooks.stageCapture` | stageCapture (src/blocks/drafting/stages.js:53) | src/blocks/drafting/stages.js:58 | drafting | views 1 |
 | `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:207) | src/blocks/drafting/stages.js:327 | drafting | shell 1 |
-| `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:70 | shell | model 1 |
+| `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:72 | shell | model 1 |
 | `uiHooks.textStyles` | openTextStyles (src/ui/text-styles-dialog.js:180) | src/ui/text-styles-dialog.js:264 | shell | shell 1 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
@@ -137,6 +138,7 @@
 | `uiHooks.vpActive` | (встроена) | src/blocks/views/sheet-win.js:282 | views | shell 1 |
 | `uiHooks.vpFit` | winFitHook (src/blocks/views/sheet-win.js:268) | src/blocks/views/sheet-win.js:281 | views | view2d 1 |
 | `uiHooks.vpView` | winSync (src/blocks/views/sheet-win.js:172) | src/blocks/views/sheet-win.js:280 | views | view2d 1 |
+| `uiHooks.vrOn` | (встроена) | src/blocks/views/ar/vr.js:83 | views | views 1 |
 | `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2613 | views | shell 1 |
 | `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2689 | views | shell 1 |
 | `uiHooks.zoneOps` | ZONE_OP (src/blocks/building/walls/zone-tools.js:21) | src/blocks/building/walls/zone-tools.js:106 | building | building 1, furniture 1 |
@@ -154,7 +156,7 @@
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
 | 40 | (встроена) | src/app/migrate.js:25 | model |
-| 41 | (встроена) | src/blocks/electrical/wiring.js:653 | electrical |
+| 41 | (встроена) | src/blocks/electrical/wiring.js:754 | electrical |
 | 50 | (встроена) | src/blocks/hvac/air-calc.js:1254 | hvac |
 | 55 | (встроена) | src/blocks/plumbing/pipes.js:103 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/manifold-ops.js:262 | plumbing |
@@ -175,7 +177,7 @@
 | Событие | Излучают | Слушают |
 |---|---|---|
 | `libmodel` | src/blocks/catalog/model-lib.js:171 | src/blocks/electrical/panel.js:923; src/blocks/plumbing/manifold-ed.js:1655 → mfeOnModel; src/blocks/plumbing/sanitary-lib.js:2189; src/blocks/routing/flow-path.js:191 |
-| `model:ents-changed` | src/core/history.js:403 | — |
+| `model:ents-changed` | src/core/history.js:420 | — |
 
 ## specSection
 
@@ -341,7 +343,7 @@
 | `geo` | 1 | да | geometry of an angular dimension (radius, the angles of its ends, the sweep, the value in degrees, the point of the caption); read by block… |
 | `groupLoad` | 1 | да | the power the element takes from its group of the panel (`e.group`), W at 230 V: groupStats adds it to the group like a device (a LED strip… |
 | `hasCabinet` | 1 | да | the fixture has its own service cabinet, so a concealed one needs no hatch (a manifold node) |
-| `label` | 1 | да | caption text of the element (hvu: the kind, the size, the machine); read by blocks/hvac/air-calc.js through the exported hvLabel; no generi… |
+| `label` | 1 | да | caption text of the element (hvu: the kind, the size, the machine); read through the exported hvLabel by blocks/hvac/air-calc.js and blocks… |
 | `lazyDefaults` | 1 | да | the panel fills in its defaults later (by the panel, not when the project is opened): app/migrate.js (settleDefaults) does not call `panel`… |
 | `lvLoad` | 1 | да | the low-voltage load the element carries (LED line: watts, volts, the supply it is fed from); read by blocks/electrical/power-supplies.js f… |
 | `mapOff` | 1 | да | after mapEnt (move/copy/rotate/mirror): why the copy `n` cannot stand ('' = it can; an opening without a wall or on a taken place); `except… |

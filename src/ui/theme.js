@@ -19,7 +19,8 @@ export const UI_DEF = {
   tlab: 'labels',
   font: 13,
   cross: 60,
-  sel: ''
+  sel: '',
+  fileRemind: 1
 };
 /** Mutable state of this module that other modules read or change. */
 export const themeState = {

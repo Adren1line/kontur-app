@@ -25,7 +25,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/io/index.js` (29 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (58 из 87) используются только внутри блока.
+Точка входа блока — `src/blocks/io/index.js` (30 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (58 из 88) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -51,9 +51,10 @@
 | `initImport` | `src/blocks/io/import.js` | shell (1) |
 | `pickFile` | `src/blocks/io/import.js` | shell (3), commands (1) |
 | `readFile` | `src/blocks/io/import.js` | shell (1) |
+| `askUnsaved` | `src/blocks/io/kontur-format.js` | shell (1) |
 | `konBuild` | `src/blocks/io/kontur-format.js` | shell (1) |
 | `konRead` | `src/blocks/io/kontur-format.js` | shell (1) |
-| `saveKontur` | `src/blocks/io/kontur-format.js` | shell (2) |
+| `saveKontur` | `src/blocks/io/kontur-format.js` | shell (3) |
 | `exportLibrary` | `src/blocks/io/library.js` | catalog (1), shell (1) |
 | `initLibrary` | `src/blocks/io/library.js` | shell (1) |
 | `loadStarter` | `src/blocks/io/library.js` | shell (1) |
@@ -67,10 +68,10 @@
 |---|---|---|---|
 | geometry | 0 | 7 / 37 | ок |
 | kernel | 0 | 6 / 12 | ок |
-| model | 1 | 10 / 51 | ок |
+| model | 1 | 10 / 54 | ок |
 | catalog | 2 | 6 / 17 | мимо depends |
 | commands | 2 | 2 / 3 | мимо depends |
-| uikit | 2 | 8 / 14 | ок |
+| uikit | 2 | 8 / 15 | ок |
 | view2d | 2 | 3 / 9 | мимо depends |
 | view3d | 2 | 1 / 2 | мимо depends |
 | building | 3a | 4 / 20 | мимо depends, выше слоем |
@@ -112,19 +113,19 @@
 | `src/blocks/io/dxf-read.js` | 432 | DXF reader (R12…2018, ASCII): layers, blocks and the model-space entities in a neutral list (the «xe» records io/cad-import.js expands into a CAD document — in… |
 | `src/blocks/io/dxf-write.js` | 491 | DXF writer, AutoCAD 2000 (AC1015) with the full set of tables, dictionaries and layouts, so the file opens without repair in AutoCAD, nanoCAD, BricsCAD, Компас… |
 | `src/blocks/io/dxf.js` | 220 | DXF import (profiles and drawings) |
-| `src/blocks/io/files.js` | 125 | Export/import of the project and catalogue as JSON |
+| `src/blocks/io/files.js` | 128 | Export/import of the project and catalogue as JSON |
 | `src/blocks/io/ifc-native.js` | 278 | IFC elements → the project: storeys become levels, straight walls become Kontur walls (with a wall type of their thickness), doors / windows / unfilled opening… |
 | `src/blocks/io/ifc-write.js` | 921 | IFC4 export: the model with its spatial structure (project → site → building → storeys from the levels), elements by IFC class with their geometry as solids (w… |
 | `src/blocks/io/ifc.js` | 1074 | IFC (STEP) parser for importing models |
 | `src/blocks/io/import.js` | 326 | Import dialog and file reading (IFC, glTF/GLB, OBJ) |
 | `src/blocks/io/index.js` | 10 | Публичный API блока io; генерируется tools/imports.js — не править вручную |
 | `src/blocks/io/inflate-limit.js` | 39 | Decompression with a limit (SEC-15): a file that unpacks into more than the limit or more than it declares is refused while it is being read, before the memory… |
-| `src/blocks/io/kontur-format.js` | 370 | Native .kontur file: chunked binary container with optional deflate |
+| `src/blocks/io/kontur-format.js` | 416 | Native .kontur file: chunked binary container with optional deflate |
 | `src/blocks/io/library.js` | 185 | The library as a whole: one file with every element of the catalogue (with models, anchors and parameters) — saved, loaded (added to the catalogue or replacing… |
 | `src/blocks/io/save-contents.js` | 94 | What goes into a project file beyond what is seen on the plan (SEC-13): before «Сохранить проект…» and «Экспорт проекта в JSON…» a window lists it — AR notes w… |
 | `src/blocks/io/svg-cad.js` | 433 | SVG drawings (furniture sheets, drilling maps, cutting maps — all drawn in sheet millimetres) → CAD document |
 
-Итого: 23 модулей, 10298 строк.
+Итого: 23 модулей, 10347 строк.
 <!-- auto:end -->
 
 ## Инварианты

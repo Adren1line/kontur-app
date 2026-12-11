@@ -4410,6 +4410,79 @@
       ],
       "nav": true,
       "from": "скилл solidcraft (2026-12-10)"
+    },
+    {
+      "id": "nav-electrical-fw2",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Автопроводка групп между этажами (щит на одном этаже, потребители на другом)",
+      "when": "Автопроводка групп между этажами (щит на одном этаже, потребители на другом)",
+      "where": "electrical/wiring.js (`autoWirePanel`, `wireOtherLevels`, `groupTree`); electrical/level-risers.js (`criseChannel`, `criseEnsure`, `criseExtra`, `criseIssues`)",
+      "how": "`autoWirePanel` на этаже щита: дерево группы на своём этаже (`groupTree`) включает переход `crise` как ещё одну точку; `wireOtherLevels` для групп с потребителями на соседнем этаже берёт канал `criseChannel` (готовая пара переходов → `shole` без `rlk` → `vshaft` → иначе стена у щита с `noCh` и предупреждением «Нет канала между этажами»), создаёт пару и гильзу `criseEnsure`, а на другом этаже строит дерево от второй половины перехода внутри `withLevel`. Вертикаль к длине — `criseExtra` на первой линии группы у нижнего перехода (по кабелю на группу), спецификация и 3D — прежние (`wireExtra`, `DEVK.crise.mesh`); знак перехода на плане с номерами групп — `DEVK.crise.draw`. Не соседний этаж не прокладывается (сообщение). `optimizeWiring` линии к переходам не трогает. Тест 1197",
+      "tests": [],
+      "rules": [],
+      "nav": true,
+      "from": "docs/NAVIGATION.md, «Готовые ответы»"
+    },
+    {
+      "id": "nav-core-collab-server",
+      "target": {
+        "kind": "core",
+        "name": "core"
+      },
+      "title": "Сервер совместной работы — где что",
+      "when": "Совместная работа (задача 17): вход, проекты на сервере, синхронизация операций, присутствие, установка в ВМ",
+      "where": "docs/adr/ADR-003-collaboration.md (решения, протокол, вопросы владельцу); server/README.md (установка, ВМ, копии); server/lib/app.js (маршруты HTTP и WebSocket), server/lib/doc.js (операции и проверка), server/lib/hub.js (версии, журнал, присутствие); санитайзер сервера — server/lib/doc-sanitize.gen.js, собирается tools/build-server.js из src/core/doc-sanitize.js",
+      "how": "Правка src/core/doc-sanitize.js или doc-schema.js → node tools/build-server.js (иначе тест 1187 красный). Новая операция — в server/lib/doc.js (check + apply) + тест server/test/doc.test.js и collab.test.js. Клиент в программе не подключён (этап 2): точка получения операций — changed() в core/history.js через сравнение элементов, функции записи model-api.js события не дают. Запуск проверок: node server/test/run.js",
+      "tests": [
+        "1187-cw1-server.test.js"
+      ],
+      "rules": [
+        "R4",
+        "R13",
+        "Ключ API ИИ — только в браузере, на сервер не уходит",
+        "Сервер не открывать наружу (без проброса портов)"
+      ],
+      "nav": true,
+      "from": "cw1 (2026-12-12)"
+    },
+    {
+      "id": "nav-core-unsaved-file",
+      "target": {
+        "kind": "core",
+        "name": "history"
+      },
+      "title": "Предупреждение «проект не сохранён в файл»",
+      "when": "Нужно знать, сохранён ли проект в файл, или спросить перед заменой проекта",
+      "where": "core/history.js: fileState, fileUnsaved, fileMarkSaved; io/kontur-format.js: askUnsaved; ui/recovery-ui.js: #filestat, beforeunload, напоминание",
+      "how": "любой changed() ставит «не сохранено»; сохранение в файл / открытие / новый / пример вызывают fileMarkSaved(); перед заменой проекта — await askUnsaved() (окно Сохранить / Не сохранять / Отмена); настройка themeState.UI.fileRemind",
+      "tests": [
+        "1100-unsaved-file-warning-browser.test.js"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true,
+      "from": "TASK-sv1 (2026-12-12)"
+    },
+    {
+      "id": "nav-views-vr",
+      "target": {
+        "kind": "block",
+        "name": "views"
+      },
+      "title": "VR: сессия, управление, меню",
+      "when": "VR в шлеме (Quest 3): сессия immersive-vr, телепорт, стики, панель на руке",
+      "where": "views/ar/vr.js",
+      "how": "`vrStart` (кнопка `#bVR` по `vrSupported`) → сессия `local-floor`, рендерер и слои из `ar.js` (`arRenderer`, `applyLayerOps`), лёгкая сетка `meshState.lite`; камера в `dolly` (телепорт `vrTeleport`, поворот `vrTurn` 30°); дуга и проверка пола `vrAim`; панель руки `vrPanelModel` / `vrPress`; тест — эмуляция `navigator.xr`, `tests/regression/1187-vr-session-browser.test.js`",
+      "tests": [
+        "1187-vr-session-browser.test.js"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "docs/ROADMAP.md, задача 22"
     }
   ]
 }

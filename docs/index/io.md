@@ -198,20 +198,20 @@ DXF import (profiles and drawings)
 |---|---|---|---|
 | `parseDXF` | 10 | э | DXF import (shell 1) |
 
-### src/blocks/io/files.js (125 строк)
+### src/blocks/io/files.js (128 строк)
 
 Export/import of the project and catalogue as JSON
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `b64` | 15 | — | files: export / open |
-| `unb64` | 21 | — |  |
-| `packAsset` | 27 | э | (catalog 1) |
-| `unpackAsset` | 30 | э | A model from a file (meshes as base64) → model in memory; checked by assetSanitize first: null when it is unusable (catalog 1) |
-| `filesState` | 46 | э | Mutable state of this module that other modules read or change (furniture 1, shell 1) |
-| `saveFile` | 53 | э | Saves `obj` as a JSON file: through the host's downloads (claude.ai) or, outside it, through a normal browser download (<a download>) (plumbing 1) |
-| `exportProject` | 91 | э | (shell 2) |
-| `exportCatalog` | 116 | э | (shell 1) |
+| `b64` | 16 | — | files: export / open |
+| `unb64` | 22 | — |  |
+| `packAsset` | 28 | э | (catalog 1) |
+| `unpackAsset` | 31 | э | A model from a file (meshes as base64) → model in memory; checked by assetSanitize first: null when it is unusable (catalog 1) |
+| `filesState` | 47 | э | Mutable state of this module that other modules read or change (furniture 1, shell 1) |
+| `saveFile` | 54 | э | Saves `obj` as a JSON file: through the host's downloads (claude.ai) or, outside it, through a normal browser download (<a download>) (plumbing 1) |
+| `exportProject` | 92 | э | (shell 2) |
+| `exportCatalog` | 119 | э | (shell 1) |
 
 ### src/blocks/io/ifc-native.js (278 строк)
 
@@ -290,7 +290,7 @@ Decompression with a limit (SEC-15): a file that unpacks into more than the limi
 |---|---|---|---|
 | `inflateLimited` | 13 | в | Unpacks u8 ('deflate-raw' by default) by streaming: throws when the output passes `max` or the declared length `want` (when given, the outp… |
 
-### src/blocks/io/kontur-format.js (370 строк)
+### src/blocks/io/kontur-format.js (416 строк)
 
 Native .kontur file: chunked binary container with optional deflate
 
@@ -309,13 +309,14 @@ Native .kontur file: chunked binary container with optional deflate
 | `konBuild` | 127 | э | (shell 1) |
 | `konSigHead` | 155 | — |  |
 | `konRead` | 164 | э | (shell 1) |
-| `saveKontur` | 200 | э | inside claude.ai only allow-listed extensions can be saved: there the file gets «.kontur.txt» (same bytes; Контур opens it either way) (shell 2) |
-| `openKontur` | 255 | в |  |
-| `projTitle` | 291 | — |  |
-| `projectTextError` | 295 | — | Why a project text cannot be opened (a message) or null: not JSON, wrong form (ents is not an array, an element without id/type…) |
-| `openProjectText` | 306 | — | Replaces the document by a project text as one undo step; if the text cannot be loaded the document stays as it was |
-| `checkAssets` | 317 | — | Checks the assets of a file and unpacks them; throws a readable message for a broken one (nothing is stored before the check) |
-| `openJson` | 334 | в |  |
+| `askUnsaved` | 204 | э | Before a project is replaced (new, open, example): when there are changes not saved to a file asks «Сохранить / Не сохранять / Отмена» in t… (shell 1) |
+| `saveKontur` | 236 | э | Saves the project to a «.kontur» file (asks what goes into it unless `opt` is given); marks the project as saved to a file when the file is… (shell 3) |
+| `openKontur` | 293 | в |  |
+| `projTitle` | 333 | — |  |
+| `projectTextError` | 337 | — | Why a project text cannot be opened (a message) or null: not JSON, wrong form (ents is not an array, an element without id/type…) |
+| `openProjectText` | 348 | — | Replaces the document by a project text as one undo step; if the text cannot be loaded the document stays as it was |
+| `checkAssets` | 359 | — | Checks the assets of a file and unpacks them; throws a readable message for a broken one (nothing is stored before the check) |
+| `openJson` | 376 | в |  |
 
 ### src/blocks/io/library.js (185 строк)
 

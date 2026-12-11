@@ -4,7 +4,7 @@
  * Toolbar: icons, buttons, snap popup.
  */
 import { commandsState, startCmd } from '../blocks/commands/index.js';
-import { exportCatalog, exportProject, pickFile } from '../blocks/io/index.js';
+import { askUnsaved, exportCatalog, exportProject, pickFile } from '../blocks/io/index.js';
 import { fitPop, log } from '../blocks/uikit/index.js';
 import {
   SNAPK_DEF,
@@ -20,7 +20,7 @@ import { camTo, is3D } from '../blocks/view3d/index.js';
 import { OSN, docView, documentState, modes, osTypes, uiHooks } from '../core/document.js';
 import { $, cin, cv } from '../core/env.js';
 import { clamp } from '../core/geom.js';
-import { changed, pushUndo, redo, snapshot, undo } from '../core/history.js';
+import { changed, fileMarkSaved, pushUndo, redo, snapshot, undo } from '../core/history.js';
 import { emptyDocument, sample } from '../samples/sample.js';
 import { openCatalog } from './catalog.js';
 import { applyOverride } from './command-line.js';
@@ -182,7 +182,8 @@ export function showSnapMenu(x, y) {
 }
 
 /** «Новый чертёж»: the empty document (emptyDocument, as at a start without the example) in one undo step; leaves a sheet for the model plan. */
-function newProject() {
+async function newProject() {
+  if (!(await askUnsaved())) return log('Новый чертёж отменён');
   // out of a sheet first: its tab belongs to the project that goes away
   if (docView.vp != null || docView.ms) {
     const m = document.querySelector('#tabs [data-tab="m"]');
@@ -194,6 +195,7 @@ function newProject() {
   changed();
   viewRotSync();
   zoomExtents();
+  fileMarkSaved();
   log('Новый чертёж. Ctrl+Z вернёт прежний.');
 }
 /** Wires this module to the page (DOM events, initial UI state). Called once by app/boot.js. */
@@ -303,7 +305,7 @@ export function initToolbar() {
       placePop(m, r.right - 250, r.bottom + 6);
     }
   };
-  $('#filemenu').addEventListener('click', e => {
+  $('#filemenu').addEventListener('click', async e => {
     const b = e.target.closest('button');
     if (!b) return;
     hideMenus();
@@ -312,10 +314,12 @@ export function initToolbar() {
     if (f === 'expProj') exportProject();
     if (f === 'expCat') exportCatalog();
     if (f === 'sample' || f === 'sampleFlat' || f === 'sampleVilla') {
+      if (!(await askUnsaved())) return log('Загрузка примера отменена');
       const u = snapshot();
       sample(f === 'sampleVilla' ? 'villa' : f === 'sampleFlat' ? 'flat' : 'house');
       documentState.undoS = [u];
       changed();
+      fileMarkSaved();
       zoomExtents();
       log(
         f === 'sampleVilla'

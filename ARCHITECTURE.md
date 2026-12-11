@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.198 — fileState, межэтажная автопроводка, vr.js, server/
+
+`core/history.js` `fileState`/`fileUnsaved`/`fileMarkSaved`, `io/kontur-format.js` `askUnsaved`, `ui/recovery-ui.js` (`beforeunload`), тест 1100. `electrical/wiring.js` `groupTree`/`wireOtherLevels`, `level-risers.js` `criseChannel`/`criseEnsure`, тест 1197. `views/ar/vr.js` (сессия `immersive-vr`, тележка `dolly`, `vrAim`, панель на руке), тест 1198. `server/` (Node без пакетов: `node:sqlite`/JSONL, свой WebSocket, scrypt, журнал операций, присутствие), `tools/build-server.js` (санитайзер из `src/core`), ADR-003, тест 1187. XC-1 hvac: JSDoc хуков.
+
 ## v59.197 — моделирование в SolidCraft: скилл, переходник OBJ → OBJ + MTL
 
 `tools/sc-obj.js` (`convert`): OBJ SolidCraft (`o <тело>`, без материалов) → `model.obj` + `model.mtl`, тело = материал (приём моделей выбирает части по `usemtl`). Скилл `.claude/skills/solidcraft/SKILL.md`, раздел в `docs/MODELS.md`, роль `modeler`. Тест 1186.

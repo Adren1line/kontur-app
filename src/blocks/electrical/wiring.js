@@ -9,13 +9,13 @@ import { P, dist, inPoly, segPt, segSeg } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { entsSet } from '../../core/model-api.js';
 import { query } from '../../core/query.js';
-import { byId, roomAt, setTimeout0 } from '../building/index.js';
+import { LV, byId, lvCur, lvNeighbour, roomAt, setTimeout0, withLevel } from '../building/index.js';
 import { addEntNoUndo } from '../drafting/index.js';
 import { DEVK, METHODS, methodZ, plen, wireLen } from '../routing/index.js';
 import { log } from '../uikit/index.js';
 import { wireKind } from './cables.js';
 import { MODK, hasSock } from './devices.js';
-import { criseExtra } from './level-risers.js';
+import { criseChannel, criseEnsure, criseExtra, crisePair } from './level-risers.js';
 import { isLV } from './power-supplies.js';
 import { wireRoute } from './routing.js';
 
@@ -155,7 +155,11 @@ export function optimizeWiring() {
     log('Нет щита в проекте — поставьте устройство «Щит»', true);
     return;
   }
-  const before = S.ents.filter(w => w.type === 'wire' && !/UTP|RG/.test(w.cable));
+  // the lines to a riser (to another floor) stay: they are made by `autoWirePanel` through the channel between the floors
+  const rises = new Set(S.ents.filter(e => e.type === 'dev' && e.kind === 'crise').map(e => e.id));
+  const before = S.ents.filter(
+    w => w.type === 'wire' && !/UTP|RG/.test(w.cable) && !rises.has(w.from) && !rises.has(w.to)
+  );
   const lenB = before.reduce((a, w) => a + plen(w.pts), 0);
   pushUndo();
   const lights = S.ents.filter(d => isLight(d) && visible(d));
@@ -264,13 +268,168 @@ export function optimizeWiring() {
   );
 }
 /**
+ * Draws the missing lines of one group from `root` (the panel, or the riser on another floor) to the devices `devs`: the shortest orthogonal
+ * tree, devices behind the same wall first. A line that comes to or leaves a riser counts only for its own group (every group has its own cable).
+ * @param {object} root the source of the group on this level
+ * @param {object} g group of the panel (`S.elec.groups`)
+ * @param {object[]} devs the devices to join (may hold risers) — on the level that is swapped in now
+ * @param {(a:object,b:object)=>number} md the «distance» for the tree
+ * @param {{method:string, sockM:string}} o the methods of the lines (ceiling / low)
+ * @returns {number} lines made
+ */
+function groupTree(root, g, devs, md, o) {
+  const isRise = x => x.kind === 'crise';
+  const lowOf = x => !(isLight(x) || isSwitch(x) || x.kind === 'panel' || isRise(x));
+  const ids = new Set([root.id, ...devs.map(d => d.id)]);
+  const adj = new Map([...ids].map(i => [i, new Set()]));
+  // a switched line brings no power: a switch reached only through its own lights still needs a feed
+  for (const w of S.ents)
+    if (w.type === 'wire' && !w.sw && ids.has(w.from) && ids.has(w.to)) {
+      if ((isRise(byId(w.from) || {}) || isRise(byId(w.to) || {})) && w.group !== g.n) continue;
+      adj.get(w.from).add(w.to);
+      adj.get(w.to).add(w.from);
+    }
+  const conn = new Set([root.id]);
+  const st = [root.id];
+  while (st.length) {
+    const x = st.pop();
+    for (const y of adj.get(x))
+      if (!conn.has(y)) {
+        conn.add(y);
+        st.push(y);
+      }
+  }
+  let rest = devs.filter(d => !conn.has(d.id));
+  let made = 0;
+  while (rest.length) {
+    let best = null;
+    for (const d of rest)
+      for (const cid of conn) {
+        const c = byId(cid);
+        const v = md(c, d);
+        if (!best || v < best.v) best = { d, c, v };
+      }
+    const a = best.c,
+      b = best.d;
+    const corner = Math.abs(a.p.x - b.p.x) > Math.abs(a.p.y - b.p.y) ? P(b.p.x, a.p.y) : P(a.p.x, b.p.y);
+    const pts = [a.p, corner, b.p].filter((p, i, arr) => i === 0 || dist(p, arr[i - 1]) > 1);
+    const sw = isSwitch(b) ? b : isSwitch(a) ? a : null;
+    const lamp = x => DEVK[x.kind] && DEVK[x.kind].f === 'light';
+    let swr = null;
+    // only a switch → light line is switched; a line to the switch from the tree is its feed
+    if (sw && lamp(sw === b ? a : b)) {
+      const ks = switchKeys(sw);
+      const k = ks.find(k => !keyConnected(sw, k.id)) || ks[0];
+      if (k) swr = { dev: sw.id, key: k.id };
+    }
+    const m = lowOf(b) || lowOf(a) ? o.sockM : o.method;
+    addEntNoUndo({
+      type: 'wire',
+      pts,
+      group: g.n,
+      cable: g.cable,
+      method: m,
+      z: methodZ(m),
+      from: a.id,
+      to: b.id,
+      sw: swr,
+      auto: true,
+      layer: ensureLayer('Электрика')
+    });
+    made++;
+    conn.add(b.id);
+    rest = rest.filter(x => x !== b);
+  }
+  return made;
+}
+/** The consumers of group `n` of the open level that the panel feeds (a light on a switch key takes its power through the switch). */
+const groupDevs = n =>
+  S.ents.filter(
+    d =>
+      d.type === 'dev' && visible(d) && d.group === n && d.kind !== 'panel' && !isLV(d) && !d.swk && d.kind !== 'crise'
+  );
+/** «Distance» for the tree on the open level: orthogonal length plus every wall the straight line crosses (a pass costs a hole, a sleeve and a detour). */
+function treeDist() {
+  const WS = query('wall');
+  return (a, b) => {
+    let v = Math.abs(a.p.x - b.p.x) + Math.abs(a.p.y - b.p.y);
+    for (const w of WS) if (segSeg(a.p, b.p, w.a, w.b)) v += w.bearing ? 4000 : 2500;
+    return v;
+  };
+}
+/**
+ * The groups of the panel that have consumers on the other floors: the line goes from the panel to the riser (the channel between the floors,
+ * `criseChannel`) on the floor of the panel, and from the other half of the riser to the consumers on their floor. The vertical (difference of the
+ * heights of the floors, the slab, the reserves) is added to the cable by `criseExtra`. A floor that is not next to the panel's one is not wired.
+ * @param {object} pd the panel on the open level
+ * @param {Set<number>|undefined} only group numbers to draw, all when omitted
+ * @param {{method:string, sockM:string}} o the methods of the lines
+ * @param {(n:number)=>object[]} ownDevs the consumers of the group on the panel's floor
+ * @returns {{made:number, noCh:number, skipped:string[]}} lines made, risers made without a channel, floors skipped
+ */
+function wireOtherLevels(pd, only, o, ownDevs) {
+  const L = LV(),
+    cur = lvCur();
+  const res = { made: 0, noCh: 0, skipped: [] };
+  if (L.list.length < 2) return res;
+  const chan = new Map();
+  const mdHere = treeDist();
+  for (const g of S.elec.groups) {
+    if (String(g.brk) === '—' || (only && !only.has(g.n))) continue;
+    for (const lv of L.list) {
+      if (lv.id === cur.id) continue;
+      const far = (L.ents[lv.id] || []).filter(
+        d =>
+          d.type === 'dev' &&
+          visible(d) &&
+          d.group === g.n &&
+          d.kind !== 'panel' &&
+          !isLV(d) &&
+          !d.swk &&
+          d.kind !== 'crise'
+      );
+      if (!far.length) continue;
+      const nbs = [lvNeighbour(cur.id, 1), lvNeighbour(cur.id, -1)];
+      if (!nbs.some(n => n && n.id === lv.id)) {
+        if (!res.skipped.includes(lv.n)) res.skipped.push(lv.n);
+        continue;
+      }
+      if (!chan.has(lv.id)) {
+        const ch = criseChannel(cur, lv, pd.p);
+        const here = criseEnsure(cur, lv, ch);
+        if (here.noCh && !ch.d) res.noCh++;
+        chan.set(lv.id, here);
+      }
+      const here = chan.get(lv.id);
+      // the floor of the panel: the group tree takes the riser as one more point of the group
+      res.made += groupTree(pd, g, [...ownDevs(g.n), here], mdHere, o);
+      // the other floor: from the other half of the riser to the consumers there
+      const pair = crisePair(here);
+      const mate = pair && (pair.lo.d === here ? pair.up : pair.lo);
+      if (!mate) continue;
+      res.made += withLevel(lv.id, () => groupTree(mate.d, g, groupDevs(g.n), treeDist(), o));
+    }
+  }
+  return res;
+}
+/**
  * Draws the missing lines from the panel to the devices of the groups (only the groups of `only` — a set of group numbers — when it is given).
+ * The consumers of a group on another floor are reached through the channel between the floors (`wireOtherLevels`).
  * `quiet` (a demo project being built) adds the lines only: no undo step, no `changed()` (it would join the walls of the unfinished demo and move the hosted devices), no message.
  */
 export function autoWirePanel(only, quiet) {
   const pd = S.ents.find(e => e.type === 'dev' && e.kind === 'panel' && visible(e));
   if (!pd) {
-    if (!quiet) log('Нет щита в проекте — поставьте устройство «Щит»', true);
+    const other = LV().list.find(
+      l => l.id !== lvCur().id && (LV().ents[l.id] || []).some(e => e.type === 'dev' && e.kind === 'panel')
+    );
+    if (!quiet)
+      log(
+        other
+          ? `Щит на этаже «${other.n}»: откройте его и повторите — провода к другим этажам идут через переход`
+          : 'Нет щита в проекте — поставьте устройство «Щит»',
+        true
+      );
     return;
   }
   if (!quiet) pushUndo();
@@ -278,81 +437,16 @@ export function autoWirePanel(only, quiet) {
   const method = S.elec.defMethod || 'ceil';
   // sockets and other consumers go low (floor / wall) like «Проводка пересоздана», lights and switches by the ceiling
   const sockM = S.elec.sockMethod || ((S.x.screed || 0) >= 35 ? 'floor' : 'wall');
-  const lowOf = x => !(isLight(x) || isSwitch(x) || x.kind === 'panel');
-  // «distance» for the tree: orthogonal length plus every wall the straight line crosses (a pass through a wall
-  // costs a hole, a sleeve and a longer detour) — devices behind the same wall are joined first
-  const WS = query('wall');
-  const md = (a, b) => {
-    let v = Math.abs(a.p.x - b.p.x) + Math.abs(a.p.y - b.p.y);
-    for (const w of WS) if (segSeg(a.p, b.p, w.a, w.b)) v += w.bearing ? 4000 : 2500;
-    return v;
-  };
+  const o = { method, sockM };
+  const md = treeDist();
   for (const g of S.elec.groups) {
     if (String(g.brk) === '—' || (only && !only.has(g.n))) continue;
-    // a light on a switch key takes its power through the switch: the tree feeds the switch, not the light
-    const devs = S.ents.filter(
-      d => d.type === 'dev' && visible(d) && d.group === g.n && d.kind !== 'panel' && !isLV(d) && !d.swk
-    );
+    const devs = groupDevs(g.n);
     if (!devs.length) continue;
-    const ids = new Set([pd.id, ...devs.map(d => d.id)]);
-    const adj = new Map([...ids].map(i => [i, new Set()]));
-    // a switched line brings no power: a switch reached only through its own lights still needs a feed
-    for (const w of S.ents)
-      if (w.type === 'wire' && !w.sw && ids.has(w.from) && ids.has(w.to)) {
-        adj.get(w.from).add(w.to);
-        adj.get(w.to).add(w.from);
-      }
-    const conn = new Set([pd.id]);
-    const st = [pd.id];
-    while (st.length) {
-      const x = st.pop();
-      for (const y of adj.get(x))
-        if (!conn.has(y)) {
-          conn.add(y);
-          st.push(y);
-        }
-    }
-    let rest = devs.filter(d => !conn.has(d.id));
-    while (rest.length) {
-      let best = null;
-      for (const d of rest)
-        for (const cid of conn) {
-          const c = byId(cid);
-          const v = md(c, d);
-          if (!best || v < best.v) best = { d, c, v };
-        }
-      const a = best.c,
-        b = best.d;
-      const corner = Math.abs(a.p.x - b.p.x) > Math.abs(a.p.y - b.p.y) ? P(b.p.x, a.p.y) : P(a.p.x, b.p.y);
-      const pts = [a.p, corner, b.p].filter((p, i, arr) => i === 0 || dist(p, arr[i - 1]) > 1);
-      const sw = isSwitch(b) ? b : isSwitch(a) ? a : null;
-      const lamp = x => DEVK[x.kind] && DEVK[x.kind].f === 'light';
-      let swr = null;
-      // only a switch → light line is switched; a line to the switch from the tree is its feed
-      if (sw && lamp(sw === b ? a : b)) {
-        const ks = switchKeys(sw);
-        const k = ks.find(k => !keyConnected(sw, k.id)) || ks[0];
-        if (k) swr = { dev: sw.id, key: k.id };
-      }
-      const m = lowOf(b) || lowOf(a) ? sockM : method;
-      addEntNoUndo({
-        type: 'wire',
-        pts,
-        group: g.n,
-        cable: g.cable,
-        method: m,
-        z: methodZ(m),
-        from: a.id,
-        to: b.id,
-        sw: swr,
-        auto: true,
-        layer: ensureLayer('Электрика')
-      });
-      made++;
-      conn.add(b.id);
-      rest = rest.filter(x => x !== b);
-    }
+    made += groupTree(pd, g, devs, md, o);
   }
+  const lvl = wireOtherLevels(pd, only, o, groupDevs);
+  made += lvl.made;
   if (quiet) return;
   changed();
   log(
@@ -360,6 +454,13 @@ export function autoWirePanel(only, quiet) {
       ? `Автотрассировка: добавлено трасс ${made} (кратчайшее ортогональное дерево от щита по каждой группе)`
       : 'Все устройства групп уже связаны со щитом'
   );
+  if (lvl.noCh)
+    log('Нет канала между этажами — проложено по стене у щита, задайте канал (шахту, отверстие в перекрытии)', true);
+  if (lvl.skipped.length)
+    log(
+      `Этаж «${lvl.skipped.join('», «')}» не соседний с этажом щита: провод туда не проложен — поставьте переходы по этажам`,
+      true
+    );
 }
 
 /* ---------- wire joints & jumpers: break in fixture vs. Wago at drawing points ---------- */

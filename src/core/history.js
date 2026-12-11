@@ -238,6 +238,18 @@ export function redo() {
   changed();
   say('Возвращено');
 }
+/** Whether the project differs from its last copy in a file: {dirty, since (ms of the first change after that copy)}. */
+const fileState = { dirty: false, since: 0 };
+/** True while there are changes that are not saved to a file (a .kontur / JSON, opened from a file, or a new empty project counts as saved). */
+export const fileUnsaved = () => fileState.dirty;
+/** When the oldest change not saved to a file was made (ms) or 0. */
+export const fileUnsavedSince = () => (fileState.dirty ? fileState.since : 0);
+/** The project is now the same as a file (saved to a file, opened from a file, a new or example project): the mark «not saved to a file» goes away. */
+export function fileMarkSaved() {
+  fileState.dirty = false;
+  fileState.since = 0;
+  if (uiHooks.fileStatus) uiHooks.fileStatus(false);
+}
 let saveT = null;
 /** Autosave bookkeeping: this tab's id, the time of the newest save it knows of, whether another tab owns the project, failed writes. */
 const saveState = {
@@ -397,6 +409,11 @@ export function changed() {
   if (uiHooks.onChanged) uiHooks.onChanged();
   documentState.docVer++;
   save();
+  if (!fileState.dirty) {
+    fileState.dirty = true;
+    fileState.since = Date.now();
+    if (uiHooks.fileStatus) uiHooks.fileStatus(true);
+  }
   for (const h of changeHooks) h.fn();
   // one event for everything that listens to the model; a transaction fills it in, a plain call does not know what changed
   if (!txCur)

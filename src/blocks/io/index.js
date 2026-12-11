@@ -6,5 +6,5 @@ export { exportCatalog, exportProject, filesState, packAsset, saveFile, unpackAs
 export { ifcSmallToggle, saveIFC, writeIFC, writeIFCAsync } from './ifc-write.js';
 export { parseIFC } from './ifc.js';
 export { initImport, pickFile, readFile } from './import.js';
-export { konBuild, konRead, saveKontur } from './kontur-format.js';
+export { askUnsaved, konBuild, konRead, saveKontur } from './kontur-format.js';
 export { exportLibrary, initLibrary, loadStarter, pickLibrary } from './library.js';

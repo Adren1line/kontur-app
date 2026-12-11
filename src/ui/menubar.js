@@ -619,6 +619,7 @@ function openUI() {
       [11, 12, 13, 14, 15, 16].map(v => [v, v + ' пикс']),
       themeState.UI.font
     )}</label>
+    <label class="chk"><input type="checkbox" id="uiFileRemind" ${themeState.UI.fileRemind !== 0 ? 'checked' : ''}> Напоминать о сохранении в файл (если проект не сохранён больше 10 минут)</label>
     <label>Перекрестие курсора${sel(
       'uiCross',
       [
@@ -661,6 +662,7 @@ function openUI() {
   };
   q('#uiFont').onchange = e => set('font', +e.target.value);
   q('#uiCross').onchange = e => set('cross', +e.target.value);
+  q('#uiFileRemind').onchange = e => set('fileRemind', e.target.checked ? 1 : 0);
   for (const [id, k] of [
     ['uiCanvas', 'canvas'],
     ['uiGrid', 'grid'],

@@ -90,7 +90,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `meshState` | 13 | э | Mutable state of this module that other modules read or change (view3d 3, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1) |
+| `meshState` | 13 | э | Mutable state of this module that other modules read or change (view3d 3, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1, views 1) |
 | `segQ` | 18 | э | (plumbing 1) |
 | `ribSweep` | 28 | э | A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between r and r - depth (electrical 1, plumbing 1) |
 | `ringBasis` | 54 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |

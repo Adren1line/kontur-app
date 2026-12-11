@@ -393,6 +393,11 @@ async function arCamVis() {
 /** Opens AR. Must be called from a click (iOS asks for the sensors only in a user gesture). */
 export async function arStart() {
   if (AR.on || AR.starting) return;
+  // one XR view at a time: the VR session owns the model root and the renderer
+  if (uiHooks.vrOn && uiHooks.vrOn()) {
+    log('Сначала выйдите из VR', true);
+    return;
+  }
   if (typeof THREE === 'undefined') {
     log('AR: 3D-библиотека не загружена. Откройте автономный файл программы или проверьте интернет.', true);
     return;
@@ -591,7 +596,8 @@ function camReason(err) {
 }
 let ARR = null;
 /** The one renderer of the AR view, created on the first entry and kept: a lost context drops it so that the next entry makes a new one. */
-function arRenderer() {
+/** The one WebGL renderer of the AR and VR views (created on demand, kept in the context pool as 'ar'; the VR session turns `xr` on it). */
+export function arRenderer() {
   if (!ARR) {
     const r = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     r.domElement.style.background = 'transparent';
@@ -1290,11 +1296,14 @@ function arLoop() {
 }
 
 /* ---------- layers: transparency by discipline groups; phases ---------- */
+/** Groups of layers [id, name, layers] the AR and VR panels switch. */
+export const arGroups = () => LSW_GROUPS;
 const arGrpOf = name => {
   const g = LSW_GROUPS.find(([, , ls]) => ls.includes(name));
   return g ? g[0] : 'other';
 };
-function applyLayerOps() {
+/** Applies the transparency of the layer groups (`arCfg().layerOp`) to the materials of the model; shared by the AR and VR views. */
+export function applyLayerOps() {
   const ops = arCfg().layerOp || {};
   // the materials by selection / dimming first, then the transparency of the layer groups over them
   applySel3D();
@@ -1334,7 +1343,8 @@ function applyLayerOps() {
   }
   flowFxSync();
 }
-function restoreLayerOps() {
+/** Puts the materials changed by applyLayerOps back. */
+export function restoreLayerOps() {
   for (const [, o] of V3.objs)
     o.obj.traverse(m => {
       if (m.userData.arBase) {

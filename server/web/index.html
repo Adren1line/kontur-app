@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контур — совместная работа</title>
+<link rel="stylesheet" href="/cabinet.css">
+</head>
+<body>
+<main>
+  <h1>Контур</h1>
+  <p class="sub">Сервер совместной работы (прототип, этап 1)</p>
+  <form id="login" hidden>
+    <label>Логин <input name="login" autocomplete="username" required></label>
+    <label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Войти</button>
+    <p class="err" id="loginErr"></p>
+  </form>
+  <section id="home" hidden>
+    <p>Вы вошли как <b id="who"></b> <button id="logout" class="link">выйти</button></p>
+    <h2>Проекты</h2>
+    <ul id="projects"></ul>
+    <form id="create"><input name="name" placeholder="Название нового проекта" required maxlength="120"><button>Создать</button></form>
+    <p class="hint">Проект открывается в программе кнопкой «Открыть». Подключение программы к серверу — этап 2.</p>
+  </section>
+</main>
+<script src="/cabinet.js"></script>
+</body>
+</html>

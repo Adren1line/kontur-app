@@ -72,7 +72,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `dimMetrics` | 239 | в | Sizes of one dimension in model units (mm): the style (with e.ds) times the annotation scale; .st is the style itself |
 | `dimTxt` | 247 | в | Text of a dimension value by the style: precision, units, decimal separator |
 | `clipState` | 259 | э | The program clipboard is one for the model and the sheets: `kind` is where the last copy / cut was made ('model' \| 'sheet' \| null); the dat… (shell 1, views 1) |
-| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 17, views 11, building 5, furniture 3, view3d 3, drafting 2, view2d 2, agent 1, checks 1, electrical 1, io 1, routing 1, spec 1) |
+| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 17, views 12, building 5, furniture 3, view3d 3, drafting 2, view2d 2, agent 1, checks 1, electrical 1, io 1, routing 1, spec 1) |
 | `vpVis` | 262 | — |  |
 | `wsView` | 268 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 287 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |
@@ -131,7 +131,7 @@ Geometry protocol of entities: primitives for picking/snapping/trim, key points,
 | `mapOffGroup` | 278 | э | mapOff for a whole group of pairs [original, copy]: a type with XT.<type>.mapOffGroup judges its pairs together (by the final places of the… (drafting 2, commands 1) |
 | `mapEnt` | 295 | э | (drafting 2, commands 1, shell 1, view2d 1, views 1) |
 
-### src/core/history.js (509 строк)
+### src/core/history.js (526 строк)
 
 Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stacks, changed(), addEnt(), eraseIds()
 
@@ -160,17 +160,20 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `pushUndo` | 214 | э | (shell 15, building 11, views 10, hvac 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
 | `undo` | 221 | э | (shell 6, commands 1, drafting 1, plumbing 1) |
 | `redo` | 231 | э | (shell 4, commands 1, plumbing 1) |
-| `readMeta` | 253 | — | The record of the last autosave of any tab ({tab, ts}) or null |
-| `saveMark` | 262 | — | Sets the status of the autosave in the interface (a red mark in the status bar when it does not work) |
-| `saveBoot` | 266 | э | Called after a project has been read from the storage at start: remembers which save this tab has seen, and listens to the other tabs (shell 1) |
-| `tabConflict` | 294 | — | Another tab works with the same project: asks once what to do (the interface registers uiHooks.tabConflict) |
-| `flushSave` | 313 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
-| `save` | 365 | э | (shell 5, finishes 1, view3d 1, views 1) |
-| `savePending` | 370 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
-| `changed` | 383 | э | (shell 15, building 12, views 11, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
-| `tx` | 411 | э | (network 3, drafting 2) |
-| `addEnt` | 481 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, views 2, heating 1, plumbing 1, shell 1) |
-| `eraseIds` | 498 | э | (agent 1, commands 1, hvac 1) |
+| `fileUnsaved` | 244 | э | True while there are changes that are not saved to a file (a .kontur / JSON, opened from a file, or a new empty project counts as saved) (io 1, shell 1) |
+| `fileUnsavedSince` | 246 | э | When the oldest change not saved to a file was made (ms) or 0. (shell 1) |
+| `fileMarkSaved` | 248 | э | The project is now the same as a file (saved to a file, opened from a file, a new or example project): the mark «not saved to a file» goes… (io 2, shell 2) |
+| `readMeta` | 265 | — | The record of the last autosave of any tab ({tab, ts}) or null |
+| `saveMark` | 274 | — | Sets the status of the autosave in the interface (a red mark in the status bar when it does not work) |
+| `saveBoot` | 278 | э | Called after a project has been read from the storage at start: remembers which save this tab has seen, and listens to the other tabs (shell 1) |
+| `tabConflict` | 306 | — | Another tab works with the same project: asks once what to do (the interface registers uiHooks.tabConflict) |
+| `flushSave` | 325 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
+| `save` | 377 | э | (shell 5, finishes 1, view3d 1, views 1) |
+| `savePending` | 382 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
+| `changed` | 395 | э | (shell 15, building 12, views 11, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
+| `tx` | 428 | э | (network 3, drafting 2) |
+| `addEnt` | 498 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, views 2, heating 1, plumbing 1, shell 1) |
+| `eraseIds` | 515 | э | (agent 1, commands 1, hvac 1) |
 
 ### src/core/model-api.js (83 строк)
 
@@ -216,7 +219,7 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `matcher` | 13 | — |  |
-| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, electrical 7, finishes 7, plumbing 7, network 6, building 5, furniture 5, shell 5, views 3, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, spec 1, view3d 1) |
+| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, electrical 7, finishes 7, plumbing 7, network 6, building 5, furniture 5, shell 5, views 4, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, spec 1, view3d 1) |
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
@@ -229,5 +232,5 @@ XT — registry of element types (each type provides prims, draw, build3, panel,
 | `XT` | 98 | э | (building 20, electrical 11, shell 8, drafting 6, finishes 6, furniture 6, hvac 6, views 5, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
 | `TN` | 100 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 5, network 3, building 2, electrical 2) |
 | `defaultX` | 130 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 146 | э | (shell 4, electrical 3, view2d 2, view3d 2, heating 1, io 1, plumbing 1, views 1) |
+| `NV` | 146 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
 | `NVN` | 150 | э | (shell 1) |

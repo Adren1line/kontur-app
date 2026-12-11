@@ -78,7 +78,7 @@
 | `flexRoundR` | `src/core/mesh.js` | hvac (1), view2d (1) |
 | `helixRidge` | `src/core/mesh.js` | hvac (1) |
 | `MB` | `src/core/mesh.js` | building (17), electrical (11), furniture (7), hvac (6), finishes (5), plumbing (5), shell (3), view3d (3), catalog (2), io (2), network (2), views (2), commands (1), heating (1), routing (1) |
-| `meshState` | `src/core/mesh.js` | view3d (3), furniture (2), plumbing (2), catalog (1), hvac (1), shell (1) |
+| `meshState` | `src/core/mesh.js` | view3d (3), furniture (2), plumbing (2), catalog (1), hvac (1), shell (1), views (1) |
 | `mitreRing` | `src/core/mesh.js` | building (2) |
 | `ribSweep` | `src/core/mesh.js` | electrical (1), plumbing (1) |
 | `ringBand` | `src/core/mesh.js` | hvac (1) |

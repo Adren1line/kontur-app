@@ -118,7 +118,7 @@
 | `WCAT` | `src/blocks/electrical/wire-colors.js` | shell (2) |
 | `WIRE_PALETTE` | `src/blocks/electrical/wire-colors.js` | shell (1) |
 | `wireColorWarn` | `src/blocks/electrical/wire-colors.js` | shell (1) |
-| `autoWirePanel` | `src/blocks/electrical/wiring.js` | shell (2), samples (1) |
+| `autoWirePanel` | `src/blocks/electrical/wiring.js` | shell (3), samples (1) |
 | `isLight` | `src/blocks/electrical/wiring.js` | commands (1), shell (1) |
 | `isSwitch` | `src/blocks/electrical/wiring.js` | commands (1), shell (1) |
 | `JOINTS` | `src/blocks/electrical/wiring.js` | shell (1) |
@@ -149,7 +149,7 @@
 | uikit | 2 | 14 / 38 | ок |
 | view2d | 2 | 10 / 28 | ок |
 | view3d | 2 | 12 / 17 | ок |
-| building | 3a | 18 / 49 | ок |
+| building | 3a | 18 / 53 | ок |
 | drafting | 3a | 2 / 2 | мимо depends |
 | plumbing | 3b | 2 / 4 | мимо depends, между 3b |
 | views | 3b | 1 / 1 | мимо depends, между 3b |
@@ -209,9 +209,9 @@
 | `src/blocks/electrical/wire-flow.js` | 162 | Путь и направление тока кабельной трассы: вся линия группы от щита через коробки и выключатели до устройств |
 | `src/blocks/electrical/wire-parts.js` | 330 | Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from afar, ribbed near the camera); - fixing of the conduit on the slab: a dowel clam… |
 | `src/blocks/electrical/wire-xt.js` | 220 | XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking… |
-| `src/blocks/electrical/wiring.js` | 653 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
+| `src/blocks/electrical/wiring.js` | 754 | Wiring logic: wire kinds, switch keys, automatic wiring to the panel, joints (Wago vs. in-fixture) |
 
-Итого: 32 модулей, 15729 строк.
+Итого: 32 модулей, 15830 строк.
 <!-- auto:end -->
 
 ## Инварианты
