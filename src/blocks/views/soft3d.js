@@ -112,7 +112,13 @@ function flatten(g, out, parent, dz) {
       }
       const mat = Array.isArray(o.material) ? o.material[0] : o.material;
       const c = mat && mat.color ? mat.color.clone().convertLinearToSRGB() : { r: 0.85, g: 0.85, b: 0.85 };
-      out.push({ m: { pos, color: [c.r, c.g, c.b], op: mat && mat.transparent ? mat.opacity : 1 }, xf: parent, dz });
+      // the finish of a textured material (view3d/surface.js: userData.surf = 'kind|finish|…') — the highlight of a gloss on the sheet
+      const fin = mat && mat.userData && mat.userData.surf ? String(mat.userData.surf).split('|')[1] : '';
+      out.push({
+        m: { pos, color: [c.r, c.g, c.b], op: mat && mat.transparent ? mat.opacity : 1, surf: fin ? { fin } : null },
+        xf: parent,
+        dz
+      });
     });
   }
 }
@@ -250,7 +256,9 @@ export function soft3dGeo(o = {}) {
     TC = new Float32Array(nt * 3),
     TO = new Float32Array(nt),
     TF = new Uint8Array(nt),
-    TM = new Uint32Array(nt);
+    TM = new Uint32Array(nt),
+    /** finish of the surface of a triangle: 0 matt, 1 semi-matt, 2 gloss */
+    TG = new Uint8Array(nt);
   let partNo = 0;
   let t = 0;
   let x0 = Infinity,
@@ -336,6 +344,7 @@ export function soft3dGeo(o = {}) {
     const op = m.op == null ? 1 : m.op;
     const base = t;
     const dzz = dz || 0;
+    const fg = m.surf && m.surf.fin === 'gloss' ? 2 : m.surf && m.surf.fin === 'semi' ? 1 : 0;
     partNo++;
     for (let i = 0; i + 8 < pos.length; i += 9) {
       const o9 = t * 9;
@@ -368,6 +377,7 @@ export function soft3dGeo(o = {}) {
       TC[t * 3 + 1] = c[1];
       TC[t * 3 + 2] = c[2];
       TO[t] = op;
+      TG[t] = fg;
       TM[t] = partNo;
       const ux = TP[o9 + 3] - TP[o9],
         uy = TP[o9 + 4] - TP[o9 + 1],
@@ -455,6 +465,7 @@ export function soft3dGeo(o = {}) {
     TP,
     TC,
     TO,
+    TG,
     TF,
     TM,
     N3,
@@ -587,12 +598,14 @@ function triRGBA(G, t, style) {
     return [v, v, v, 1];
   }
   const sh = style === 'revit' ? 0.62 + 0.38 * lam : style === 'shade' ? 0.55 + 0.45 * lam : 0.78 + 0.22 * lam;
-  return [
-    Math.round(G.TC[t * 3] * 255 * sh),
-    Math.round(G.TC[t * 3 + 1] * 255 * sh),
-    Math.round(G.TC[t * 3 + 2] * 255 * sh),
-    op < 0.95 ? Math.max(style === 'revit' ? 0.3 : 0.25, op) : 1
-  ];
+  // a glossy / semi-matt surface: a highlight (the colour goes toward white where the normal looks at the light)
+  const gl = G.TG ? G.TG[t] : 0;
+  const hi = gl ? (gl === 2 ? 0.34 : 0.12) * Math.pow(lam, 6) : 0;
+  const ch = k => {
+    const v = G.TC[t * 3 + k] * 255 * sh;
+    return Math.round(v + (255 - v) * hi);
+  };
+  return [ch(0), ch(1), ch(2), op < 0.95 ? Math.max(style === 'revit' ? 0.3 : 0.25, op) : 1];
 }
 /**
  * Z-buffer rasteriser of the collected triangles (ss — supersampling): faces with a depth test, then feature edges,

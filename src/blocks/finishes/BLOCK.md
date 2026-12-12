@@ -97,9 +97,9 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 13 / 78 | ок |
+| geometry | 0 | 13 / 87 | ок |
 | kernel | 0 | 7 / 13 | ок |
-| model | 1 | 14 / 60 | ок |
+| model | 1 | 14 / 61 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 10 | ок |
@@ -141,20 +141,20 @@
 | `src/blocks/finishes/evroplast-db.js` | 20 | Сечения карнизов, плинтусов и молдингов Европласт (162 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interi… |
 | `src/blocks/finishes/evroplast.js` | 205 | Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored… |
 | `src/blocks/finishes/finish-path.js` | 273 | The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face |
-| `src/blocks/finishes/finishing.js` | 1133 | Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool |
-| `src/blocks/finishes/floor-cover.js` | 1762 | Floor coverings of a floor zone (floorz.cover): materials with their standard formats, layout generator (deck with offsets, English 1/2, 1/3, classic / double… |
+| `src/blocks/finishes/finishing.js` | 1167 | Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool |
+| `src/blocks/finishes/floor-cover.js` | 1782 | Floor coverings of a floor zone (floorz.cover): materials with their standard formats, layout generator (deck with offsets, English 1/2, 1/3, classic / double… |
 | `src/blocks/finishes/layout-cut.js` | 280 | Cutting of tiles (wall tiles, floor tiles and porcelain, planks) for a layout: which tile each cut piece comes from, where in that tile it lies, and what goes… |
-| `src/blocks/finishes/layout-view.js` | 670 | «Раскладка детально» — the layout of a tiled wall zone or a floor covering on one page, the way a master reads it: the outline of the surface, the layout schem… |
+| `src/blocks/finishes/layout-view.js` | 719 | «Раскладка детально» — the layout of a tiled wall zone or a floor covering on one page, the way a master reads it: the outline of the surface, the layout schem… |
 | `src/blocks/finishes/mirrors.js` | 542 | Mirror generator: shapes, frames, lighting, heating, mounting |
 | `src/blocks/finishes/molding-editor.js` | 1136 | The molding layout editor: an elevation of the wall face with its openings, where frames and lines are drawn, moved and resized by hand (snapping to each other… |
 | `src/blocks/finishes/moldings.js` | 975 | Wall moldings: a profile is swept along a geometry drawn on the face of a wall |
 | `src/blocks/finishes/profiles-api.js` | 16 | Writes into the key S.profiles that the block `finishes` owns, as functions: other blocks call these instead of assigning S.profiles themselves |
 | `src/blocks/finishes/spec-finishes.js` | 42 | Specification section of the finishes block: the table «Отделка стен» — the surface finishes of the wall faces (paint, plaster, tiles …) and the finishing zone… |
-| `src/blocks/finishes/tiles.js` | 427 | Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue |
+| `src/blocks/finishes/tiles.js` | 451 | Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue |
 | `src/blocks/finishes/trims.js` | 1072 | Transition elements: plinths, shadow gaps, cornices |
 | `src/blocks/finishes/ved-finishes.js` | 215 | Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model) |
 
-Итого: 18 модулей, 10065 строк.
+Итого: 18 модулей, 10192 строк.
 <!-- auto:end -->
 
 ## Инварианты

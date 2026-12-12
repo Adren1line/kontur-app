@@ -18,6 +18,7 @@ import { cutLabels, topLabels } from './cutaway.js';
 import { glRatio, glRegister, glSceneRatio } from './gl-pool.js';
 import { clear3pick, gen3Click, gen3Move } from './placing.js';
 import { tqWant, tqWatch } from './quality.js';
+import { SURF, surfMat } from './surface.js';
 
 /* 3D */
 export const V3 = {
@@ -428,15 +429,16 @@ export function meshGroup(meshes, opts = {}) {
   const g = new THREE.Group();
   for (const m of meshes) {
     let geo = opts.shared ? opts.shared.get(m) : null;
-    if (!geo && meshState.lite && !opts.shared && m.pos.length <= DEDUP_MAX) geo = dedupGeometry(m);
+    if (!geo && meshState.lite && !opts.shared && !m.uv && m.pos.length <= DEDUP_MAX) geo = dedupGeometry(m);
     if (!geo) {
       geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
       if (m.smooth) geo.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease), 3));
       else geo.computeVertexNormals();
+      if (m.uv) geo.setAttribute('uv', new THREE.BufferAttribute(m.uv, 2));
       if (opts.shared) opts.shared.set(m, geo);
     }
-    const mesh = new THREE.Mesh(geo, matFor(m.color, m.op));
+    const mesh = new THREE.Mesh(geo, m.surf ? surfMat(m.color, m.op, m.surf, matFor) : matFor(m.color, m.op));
     mesh.userData.part = m.tag;
     mesh.userData.rgb = m.color;
     if (m.hw) {
@@ -783,6 +785,7 @@ export function setCamView(v) {
   fitCamProj();
   return true;
 }
+SURF.redraw = () => req3();
 export function req3() {
   if (V3.need) return;
   V3.need = true;

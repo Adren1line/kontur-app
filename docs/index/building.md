@@ -989,62 +989,64 @@ Wall types: Knauf systems and layered walls, materials, finishes
 | `docDefaults.wtypes` | 405 | — | → defaultWallTypes |
 | `migrate.step(order 10)` | 407 | — | migration of older projects: every wall has a type and finishes of both sides |
 
-### src/blocks/building/walls/wall-xt.js (400 строк)
+### src/blocks/building/walls/wall-xt.js (433 строк)
 
 XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.wall` | 40 | — |  |
-| `wallCoreCol` | 393 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
+| `XT.wall` | 42 | — |  |
+| `wallCoreSurf` | 420 | — | The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate… |
+| `wallCoreCol` | 426 | — | The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material) |
 
-### src/blocks/building/walls/walls.js (1476 строк)
+### src/blocks/building/walls/walls.js (1547 строк)
 
 Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `rebuildW` | 39 | — |  |
-| `byId` | 52 | э | (electrical 16, plumbing 7, shell 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
-| `hosted` | 62 | э | (shell 2, heating 1, hvac 1, io 1) |
-| `JMODES` | 68 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
-| `WLOC` | 75 | э | (shell 2, commands 1) |
-| `RFK` | 76 | э | (shell 1) |
-| `RFLIM` | 82 | э | (shell 1) |
-| `coreRangeT` | 83 | — |  |
-| `locOffT` | 97 | э | (commands 1, shell 1, view3d 1) |
-| `wEndDir` | 117 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
-| `wBasis` | 126 | — |  |
-| `lineX` | 132 | э | (commands 1, drafting 1, heating 1) |
-| `joinsAll` | 141 | э | (finishes 2, view2d 1, views 1) |
-| `endCut` | 203 | — |  |
-| `wallPolyLocal` | 301 | — |  |
-| `clipHP` | 330 | — |  |
-| `clipX` | 345 | э | (view3d 1, views 1) |
-| `clipY` | 350 | э | (view3d 1, views 1) |
-| `xRangeAt` | 355 | — |  |
-| `prismL` | 361 | э | (finishes 1, view3d 1, views 1) |
-| `wallPieces` | 410 | э | (view3d 1, views 1) |
-| `wallInfo` | 424 | э | (finishes 12, plumbing 9, furniture 4, electrical 3, commands 2, hvac 2, samples 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
-| `syncWalls` | 464 | э | (shell 5) |
-| `doorMass` | 528 | э | (shell 1) |
-| `rfOf` | 532 | — |  |
-| `rectSub` | 539 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
-| `wallOpeningNiches` | 560 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
-| `nicheBands` | 717 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
-| `nicheHoles` | 730 | э | (view3d 1, views 1) |
-| `gklWall` | 739 | э | (plumbing 1, shell 1, views 1) |
-| `profC` | 1041 | — |  |
-| `profU` | 1054 | — |  |
-| `bandXZ` | 1063 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
-| `gklFrame3D` | 1086 | э | (shell 2, views 1) |
-| `drawStudsPlan` | 1300 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
-| `opInfo` | 1410 | э | (hvac 3, furniture 2, shell 2, finishes 1, heating 1, io 1, view2d 1) |
-| `wallNiches` | 1432 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
-| `userNiches` | 1436 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
-| `wallFrame` | 1456 | э | (view3d 1, views 1) |
-| `migrate.step(order 90)` | 1469 | — | → syncWalls |
-| `afterAdd(order 5)` | 1471 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
+| `rebuildW` | 40 | — |  |
+| `byId` | 53 | э | (electrical 16, plumbing 7, shell 7, views 6, furniture 5, hvac 5, view3d 5, finishes 4, drafting 2, commands 1, heating 1, routing 1) |
+| `hosted` | 63 | э | (shell 2, heating 1, hvac 1, io 1) |
+| `JMODES` | 69 | в | wall joins (L / T / X / multi), location line, real profiles, door-opening reinforcement (timber / steel UA / double stud) |
+| `WLOC` | 76 | э | (shell 2, commands 1) |
+| `RFK` | 77 | э | (shell 1) |
+| `RFLIM` | 83 | э | (shell 1) |
+| `coreRangeT` | 84 | — |  |
+| `locOffT` | 98 | э | (commands 1, shell 1, view3d 1) |
+| `wEndDir` | 118 | — | Direction from the end `end` (0 — a, 1 — b) into the wall: along its axis, the tangent for a curved wall |
+| `wBasis` | 127 | — |  |
+| `lineX` | 133 | э | (commands 1, drafting 1, heating 1) |
+| `joinsAll` | 142 | э | (finishes 2, view2d 1, views 1) |
+| `endCut` | 204 | — |  |
+| `wallPolyLocal` | 302 | — |  |
+| `clipHP` | 331 | — |  |
+| `clipX` | 346 | э | (view3d 1, views 1) |
+| `clipY` | 351 | э | (view3d 1, views 1) |
+| `xRangeAt` | 356 | — |  |
+| `prismL` | 362 | э | (finishes 1, view3d 1, views 1) |
+| `wallPieces` | 411 | э | (view3d 1, views 1) |
+| `wallInfo` | 425 | э | (finishes 12, plumbing 9, furniture 4, electrical 3, commands 2, hvac 2, samples 2, view3d 2, agent 1, heating 1, io 1, network 1, shell 1, view2d 1, views 1) |
+| `syncWalls` | 465 | э | (shell 5) |
+| `doorMass` | 529 | э | (shell 1) |
+| `rfOf` | 533 | — |  |
+| `rectSub` | 540 | э | rectangle minus holes → list of rectangles (wall-local x/z) (finishes 2, plumbing 2, view3d 1, views 1) |
+| `wallOpeningNiches` | 561 | — | embedded objects that need a niche in a wall: flush panel, concealed bodies of mixers / shower sets |
+| `nicheBands` | 718 | э | holes in a layer band [y0,y1] (wall-local y; side +1 = the +n face) (view3d 1, views 1) |
+| `nicheHoles` | 731 | э | (view3d 1, views 1) |
+| `gklWall` | 740 | э | (plumbing 1, shell 1, views 1) |
+| `profC` | 1042 | — |  |
+| `profU` | 1055 | — |  |
+| `bandXZ` | 1064 | — | Band along a CCW outline chain (x, z), offset outward by d: polygon for prismXZ |
+| `gklFrame3D` | 1087 | э | (shell 2, views 1) |
+| `gklFaceGroup` | 1309 | в | The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green… |
+| `drawStudsPlan` | 1371 | э | plan: studs as real C-sections, timber / UA at door openings, junction studs (view2d 1) |
+| `opInfo` | 1481 | э | (hvac 3, furniture 2, shell 2, finishes 1, heating 1, io 1, view2d 1) |
+| `wallNiches` | 1503 | э | All niches/openings that cut the wall build-up: door/window openings and niches, plus revision hatches (view3d 1, views 1) |
+| `userNiches` | 1507 | — | Niches drawn by the user (blocks/building/walls/wall-niches.js): cut to their depth, never through (12.5 mm stay) |
+| `wallFrame` | 1527 | э | (view3d 1, views 1) |
+| `migrate.step(order 90)` | 1540 | — | → syncWalls |
+| `afterAdd(order 5)` | 1542 | — | a wall made by a tool gets the offset of its location line at once (not later, on the first edit of the panel, outside any undo step) |
 
 ### src/blocks/building/walls/zone-tools.js (296 строк)
 

@@ -12,6 +12,8 @@
 
 Пул WebGL-контекстов (gl-pool.js): основной рендерер 3D — единственный постоянный контекст; вспомогательные (окно объекта, щит, «пирог» стены, листы, миниатюры каталога, AR) создаются через `glCreate` и отдаются (forceContextLoss), когда их холст скрыт дольше 8 с; владелец получает `onRelease` и строит новый при следующем использовании. На телефоне (`data-form="phone"`): pixelRatio ≤ 1,5 (≤ 1,25 при сцене больше 600 тыс. треугольников, ≤ 1 при 1,5 млн), лёгкая сборка (`meshState.lite`: без деталей «только вблизи», TQK 1, до 28 граней, грубые рёбра гофры), одинаковые геометрии общие (`geoRelease` вместо `dispose`). Потеря контекста: сообщение в `#v3msg` и перерисовка при возврате.
 
+Материалы поверхностей (surface.js; дескриптор, UV и параметры — `src/core/surface.js`): мешам строителя `MB` ставится поверхность (`mb.surf`, `mb.surfAt`), `meshGroup` строит UV в мм и материал «цвет × процедурная текстура»; вид (штукатурка, шпон, паркет, плитка, бетон, кирпич, блок, ГКЛ, серпянка, шурупы), `fin` — матовая / полуматовая / глянец (шероховатость и отражение простой карты окружения), своя картинка плитки из `S.x.pics` через `uiHooks.picGet`. Кэш текстур и материалов — `SURF`; лёгкая сборка (`meshState.lite`): 64 px, без рельефа.
+
 Путь и течение (flow-fx.js, расчёт без three.js — flow-glow.js): подсветка пути выделенной трубы или провода поверх сцены облаком частиц (THREE.Points, мягкие спрайты) по осевой нарисованного элемента, остальное приглушено, у проводов вспышка белого света от щита до потребителей и обратно раз в 5–10 с, у труб полосы по ходу потока, подписи приёмников; тело линий пути — сплошное, плоским цветом системы (ядро облака), у выбранной светлее, спрайты не меньше пяти шагов и не больше предела точки устройства, в AR вплотную свет гаснет; кнопка «Течение» / команда ТЕЧЕНИЕ выключает движение, кнопка «Подсветка трасс» / команда ПОДСВЕТКА — весь эффект (выбор запоминается в браузере). Подсветка объекта под перекрестием AR — hover-fx.js.
 
 <!-- auto:begin -->
@@ -31,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view3d/index.js` (74 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (27 из 101) используются только внутри блока.
+Точка входа блока — `src/blocks/view3d/index.js` (74 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (29 из 103) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -116,9 +118,9 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 5 / 15 | ок |
+| geometry | 0 | 6 / 18 | ок |
 | kernel | 0 | 8 / 15 | ок |
-| model | 1 | 7 / 45 | ок |
+| model | 1 | 8 / 46 | ок |
 | catalog | 2 | 2 / 4 | мимо depends |
 | checks | 2 | 1 / 3 | мимо depends |
 | commands | 2 | 4 / 15 | мимо depends |
@@ -163,10 +165,11 @@
 | `src/blocks/view3d/network-view.js` | 164 | Network view: highlight engineering networks, x-ray other elements, clipping |
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
-| `src/blocks/view3d/scene.js` | 807 | three.js scene, materials, mesh groups, 3D view state |
+| `src/blocks/view3d/scene.js` | 810 | three.js scene, materials, mesh groups, 3D view state |
 | `src/blocks/view3d/section-caps.js` | 583 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
+| `src/blocks/view3d/surface.js` | 283 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 11 модулей, 4851 строк.
+Итого: 12 модулей, 5137 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -6,6 +6,7 @@
  * file onto the sheet, paste from the clipboard (event `paste`), a render of a 3D view (`pic3dAdd`, camera kept in `src.cam`, «Обновить рендер»).
  * The data of the pictures live in the store of the project (pic-store.js); the item keeps the reference and the frame (fit, zoom, centre, turn).
  */
+import { uiHooks } from '../../core/document.js';
 import { fmt } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { esc, log, openWindow } from '../uikit/index.js';
@@ -196,6 +197,8 @@ export async function picFromFile(file) {
     return { ok: false, msg: `«${name}»: ${err && err.message ? err.message : 'ошибка чтения'}` };
   }
 }
+/** The panels of finishing (tile with an own texture) load a picture file into the store of the project through this hook. */
+uiHooks.picFromFile = picFromFile;
 /** Files → pictures on the current sheet (one undo step); at — the paper point of the first one (drop), otherwise the free place. Returns the number added. */
 export async function picImportFiles(files, at) {
   const sh = shCur();

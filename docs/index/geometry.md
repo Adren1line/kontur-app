@@ -84,25 +84,43 @@ Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes
 | `sanPipe` | 71 | э | polyline pipe with real bends (quadratic arcs at corners) (plumbing 4) |
 | `sanShade` | 76 | э | (electrical 1, plumbing 1) |
 
-### src/core/mesh.js (1145 строк)
+### src/core/mesh.js (1181 строк)
 
 MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `meshState` | 13 | э | Mutable state of this module that other modules read or change (view3d 3, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1, views 1) |
-| `segQ` | 18 | э | (plumbing 1) |
-| `ribSweep` | 28 | э | A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between r and r - depth (electrical 1, plumbing 1) |
-| `ringBasis` | 54 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |
-| `ringBand` | 68 | э | A thin ring on a round pipe (a bead, a tape): a surface of revolution about the axis through c along the unit vector u with the profile pro… (hvac 1) |
-| `helixRidge` | 97 | э | A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit u), one turn per pitch, n… (hvac 1) |
-| `extrude` | 128 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
-| `earClip` | 151 | — | Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping |
-| `extrudeLoops` | 184 | в | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
-| `mitreRing` | 266 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
-| `flexRoundR` | 301 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
-| `roundPath` | 304 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
-| `MB` | 376 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
+| `meshState` | 14 | э | Mutable state of this module that other modules read or change (view3d 4, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1, views 1) |
+| `segQ` | 19 | э | (plumbing 1) |
+| `ribSweep` | 29 | э | A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between r and r - depth (electrical 1, plumbing 1) |
+| `ringBasis` | 55 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |
+| `ringBand` | 69 | э | A thin ring on a round pipe (a bead, a tape): a surface of revolution about the axis through c along the unit vector u with the profile pro… (hvac 1) |
+| `helixRidge` | 98 | э | A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit u), one turn per pitch, n… (hvac 1) |
+| `extrude` | 129 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
+| `earClip` | 152 | — | Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping |
+| `extrudeLoops` | 185 | в | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
+| `mitreRing` | 267 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
+| `flexRoundR` | 302 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
+| `roundPath` | 305 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
+| `MB` | 377 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
+
+### src/core/surface.js (131 строк)
+
+The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `FIN_MODES` | 10 | э | Finishes of a surface: name and the parameters of the material (roughness, strength of the reflection of the surroundings) (finishes 3) |
+| `surfFin` | 16 | э | The finish named f, or the one of the kind k when f is not a finish (finishes 1) |
+| `rotN` | 38 | — | Quarter-turn-free normalisation of a turn: degrees in 0…359 (an integer, so that planks of one direction share a group) |
+| `finOk` | 40 | — | True for a plain finish name |
+| `surfDesc` | 50 | э | A descriptor of a surface: kind k, finish fin (the default of the kind when absent), the turn rot of the texture (degrees), the period sz [… (finishes 3, building 2) |
+| `surfPer` | 65 | — | The period of the texture of a descriptor in mm: its own size, else the default of the kind |
+| `surfKey` | 67 | в | The key of a descriptor: equal keys — one group of a mesh and one material (the origin of the UV is not in it) |
+| `surfSpec` | 75 | э | The parameters of the material of a descriptor: roughness, strength of the reflection of the surroundings, the key of the texture (kind, pe… (view3d 1) |
+| `surfUV` | 99 | в | UV of the point of a plane: (a, b) in mm from the origin of the surface, turned by rot degrees, in periods of the texture |
+| `surfAxis` | 114 | в | The plane of a triangle in the frame of the builder: which two coordinates make the UV (the dominant axis of the normal): 2 — the plan (x,… |
+| `surfHash` | 127 | э | Hash of a string to an unsigned 32-bit integer (the seed of a texture, the choice of a variant of a tile) (finishes 2, view3d 1) |
 
 ### src/core/profile.js (232 строк)
 

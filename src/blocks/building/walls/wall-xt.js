@@ -11,9 +11,10 @@ import { S } from '../../../core/document.js';
 import { closedSegs } from '../../../core/entity-geometry.js';
 import { ctx } from '../../../core/env.js';
 import { clamp, fmt, inPoly, mid } from '../../../core/geom.js';
+import { surfDesc } from '../../../core/surface.js';
 import { XT } from '../../../core/xt.js';
 import { withZones } from '../../finishes/index.js';
-import { log } from '../../uikit/index.js';
+import { hexOk, log } from '../../uikit/index.js';
 import { pathPoly, seg } from '../../view2d/index.js';
 import { boxesGroup } from '../../view3d/index.js';
 import { opOutline, openingFills, prismXZ } from '../openings/openings.js';
@@ -27,6 +28,7 @@ import {
   WLOC,
   clipX,
   clipY,
+  gklFaceGroup,
   gklWall,
   hosted,
   nicheHoles,
@@ -162,6 +164,14 @@ XT.wall = {
       zp: coreCol
     };
     const tie = wallTie(e);
+    // surface by the colour of a face: the core (concrete pores, brick courses, block pores) and a decorative plaster finish
+    const cSurf = wallCoreSurf(ct);
+    const hx = c => String(c).toLowerCase();
+    const bySurf = col => {
+      for (const f of [e.fa, e.fb])
+        if (f && f.k === 'plaster' && hexOk(f.col) && hx(col) === hx(f.col)) return surfDesc('plaster', { fin: f.fin });
+      return cSurf && hx(col) === hx(coreCol) ? cSurf : null;
+    };
     // a curved wall: the outline bent onto its arc (no openings, niches or stair cuts on it)
     if (wi.arc)
       return withZones(
@@ -169,6 +179,7 @@ XT.wall = {
         boxesGroup(
           null,
           mb => {
+            mb.surf(bySurf);
             if (tie.below > 0.5) arcPrism(mb, wi.arc, wi.lp, -tie.below, 0, C6, z0);
             if (tie.above > 0.5) arcPrism(mb, wi.arc, wi.lp, e.h, e.h + tie.above, C6, z0);
             arcPrism(mb, wi.arc, wi.lp, 0, e.h, C6, z0);
@@ -177,11 +188,12 @@ XT.wall = {
         )
       );
     const nich = wallNiches(e);
-    return withZones(
+    const G3 = withZones(
       e,
       boxesGroup(
         typeof stairClampXF === 'function' ? stairClampXF(e, xf) : xf,
         mb => {
+          mb.surf(bySurf);
           // an outer wall down to its slab and up to the slab above (the band of the floor build-up)
           if (tie.below > 0.5) prismL(mb, wi.lp, -tie.below, 0, C6);
           if (tie.above > 0.5) prismL(mb, wi.lp, e.h, e.h + tie.above, C6);
@@ -219,6 +231,16 @@ XT.wall = {
         { edges: true }
       )
     );
+    // a plasterboard partition without a finish on a side: sheets, joints with tape, screw heads (building/walls/walls.js gklFaceGroup)
+    const bare = [1, -1].filter(sd => {
+      const f = sd > 0 ? e.fa : e.fb;
+      return !(f && f.k !== 'none') && !(e.zones || []).some(z => z.side === sd) && !(sd < 0 && ct.info.lin);
+    });
+    if (bare.length && ct.layers.some(l => l.cls === 'gkl')) {
+      const gf = gklFaceGroup(e, bare);
+      if (gf) G3.add(gf);
+    }
+    return G3;
   },
   set: (e, k, raw) => wallSetH(e, k, raw, log),
   /** «Копирование свойств»: the finish of the sides А and Б (the panel edits it by its own selects). */
@@ -389,6 +411,17 @@ XT.wall = {
     return out;
   }
 };
+/**
+ * The 3D surface of the core layer of a wall type (core/surface.js): reinforced concrete — pores and seams of the pour, ceramic and silicate brick —
+ * courses (250 × 65 with a 10 mm joint), blocks — pores, plaster — grain; null for plasterboard (its sheets are built by gklFaceGroup), insulation, air.
+ * @param {object} ct computed type (computeType)
+ * @returns {object|null} descriptor
+ */
+function wallCoreSurf(ct) {
+  const core = ct.layers.reduce((a, l) => (l.th > a.th ? l : a), ct.layers[0] || { m: '', th: 0, cls: 'block' });
+  const k = { conc: 'concrete', brick: 'brick', aer: 'block', block: 'block', plas: 'plaster' }[core.cls];
+  return k ? surfDesc(k) : null;
+}
 /** The colour (hex) of the core layer of a wall type: the one of the thickest layer (plasterboard sheet, insulation, the material). */
 function wallCoreCol(ct) {
   const core = ct.layers.reduce((a, l) => (l.th > a.th ? l : a), ct.layers[0] || { m: '', th: 0, cls: 'block' });

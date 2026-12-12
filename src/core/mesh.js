@@ -6,6 +6,7 @@
  */
 import { hex2rgb } from '../blocks/catalog/index.js';
 import { TAU } from './env.js';
+import { surfAxis, surfKey, surfUV } from './surface.js';
 
 /* smooth CAD surfaces: adaptive tessellation (chordal quality TQK, by camera distance),
    continuous swept tubes with parallel-transport frames and rounded corners — no slits between segments */
@@ -381,8 +382,13 @@ export function MB(xf) {
     RIB = false,
     LOD = '',
     HW = false,
-    GRP = '';
+    GRP = '',
+    /** surface descriptor of the groups that follow (core/surface.js) or a function colour → descriptor, and the origin of its UV */
+    SURF = null,
+    SURFO = [0, 0, 0];
+  const surfOf = col => (typeof SURF === 'function' ? SURF(col) : SURF);
   const g = (col, op, sm) => {
+    const SD = surfOf(col);
     op = op ?? 1;
     const S_ = SM || !!sm;
     const k =
@@ -395,9 +401,12 @@ export function MB(xf) {
       (RIB ? '|r' : '') +
       (LOD ? '|L' + LOD : '') +
       (HW ? '|H' : '') +
-      (GRP ? '|G' + GRP : '');
+      (GRP ? '|G' + GRP : '') +
+      (SD ? '|S' + surfKey(SD) : '');
     if (!G.has(k))
       G.set(k, {
+        sd: SD,
+        uv: SD ? [] : null,
         c: Array.isArray(col) ? col : hex2rgb(col),
         op,
         p: [],
@@ -408,10 +417,22 @@ export function MB(xf) {
         hw: HW,
         grp: GRP
       });
-    return G.get(k).p;
+    const grp = G.get(k);
+    if (grp.uv) UVOF.set(grp.p, grp);
+    return grp.p;
   };
+  /** array of positions → its group (to push the UV with the positions) */
+  const UVOF = new Map();
   const tri = (a, p, q, r) => {
     a.push(...T(p[0], p[1], p[2]), ...T(q[0], q[1], q[2]), ...T(r[0], r[1], r[2]));
+    const gr = UVOF.get(a);
+    if (gr) {
+      const ax = surfAxis(p, q, r),
+        o = SURFO,
+        i = ax === 2 ? 0 : ax === 1 ? 0 : 1,
+        j = ax === 2 ? 1 : 2;
+      for (const v of [p, q, r]) gr.uv.push(...surfUV(gr.sd, v[i] - o[i], v[j] - o[j]));
+    }
   };
   /** Round pockets cut into the back face (the plane y = pk.y, the normal −y) of the boxes that follow: [{ x, z, r, d, y }]. */
   let PK = [];
@@ -780,6 +801,17 @@ export function MB(xf) {
       TAG = t || '';
     },
     /**
+     * The surface of the groups that follow: a descriptor of core/surface.js (surfDesc), or a function colour (as given to the primitive: '#rrggbb' or rgb) → descriptor | null,
+     * or null — plain colour. The triangles get UV in the sizes of the material (mm, turned by `rot`) in the frame of the builder (before xf).
+     */
+    surf(d) {
+      SURF = d || null;
+    },
+    /** The origin [x, y, z] of the UV of the surface (the corner of a tile, of a sheet); not a part of the group key. */
+    surfAt(x, y, z) {
+      SURFO = [x || 0, y || 0, z || 0];
+    },
+    /**
      * Round pockets for the boxes (box, rbox) that follow: [{ x, z, r, d, y }] — the centre (x, z) in the plane y of the back face
      * (the normal −y), radius r, depth d (limited by the thickness of the box). A pocket is cut into the box whose back face holds
      * the whole circle (a flat cell of the rounded box), the wall and the floor are darker than the face; empty list — off.
@@ -1138,6 +1170,10 @@ export function MB(xf) {
           if (v.lod) m.lod = v.lod;
           if (v.hw) m.hw = true;
           if (v.grp) m.grp = v.grp;
+          if (v.sd) {
+            m.surf = v.sd;
+            m.uv = new Float32Array(v.uv);
+          }
           return m;
         });
     }

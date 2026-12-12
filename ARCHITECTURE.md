@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.204 — surface: процедурные текстуры
+
+`core/surface.js` (дескриптор, UV, параметры `fin`), `view3d/surface.js` (холст, кэш, материал); `mb.surf` / `mb.surfAt` в построителе `MB` (`core/mesh.js`), `gklFaceGroup` (`walls.js`), своя текстура — `S.x.pics` через `pic-store.js`. Тесты 1210–1211.
+
 ## v59.203 — mode-spec: одна строка шапки
 
 `styles/zzzzzz-ui-rules.css` раздел 5: в `body.mode-spec` видны `#bMenu`, `#mbar`, `#hr1`; сетка `grid-template-rows: var(--r1) 1fr`, области `'bur mbar hr1' 'stage stage stage'`. Тест 1205.

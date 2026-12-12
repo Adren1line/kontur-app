@@ -19,7 +19,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 88, electrical 88, plumbing 51, hvac 45, shell 25, samples 20, views 20, drafting 19, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 7, commands 6, heating 4, spec 3, checks 1, network 1, routing 1 | — |
+| `S.ents` | building 88, electrical 88, plumbing 51, hvac 45, shell 25, views 23, samples 20, drafting 19, io 12, view2d 11, view3d 10, agent 9, finishes 7, furniture 7, commands 6, heating 4, spec 3, checks 1, network 1, routing 1 | — |
 | `S.layers` | shell 17, views 9, drafting 7, io 3, samples 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 19, drafting 13, views 11, commands 9, view3d 7, building 3, electrical 3, view2d 3, io 2 | — |
@@ -83,7 +83,7 @@
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |
 | `textStyle` | `src/core/document.js` | shell (2), views (2), drafting (1) |
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
-| `uiHooks` | `src/core/document.js` | shell (17), views (12), building (5), furniture (3), view3d (3), drafting (2), view2d (2), agent (1), checks (1), electrical (1), io (1), routing (1), spec (1) |
+| `uiHooks` | `src/core/document.js` | shell (17), views (13), building (5), view3d (4), furniture (3), drafting (2), view2d (2), agent (1), checks (1), electrical (1), finishes (1), io (1), routing (1), spec (1) |
 | `view` | `src/core/document.js` | building (15), views (8), electrical (7), hvac (7), finishes (6), drafting (5), furniture (5), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
 | `visible` | `src/core/document.js` | electrical (16), plumbing (14), hvac (7), building (6), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), commands (2), io (2), routing (2), shell (2), checks (1), furniture (1), heating (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |

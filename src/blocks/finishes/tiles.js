@@ -5,6 +5,7 @@
  */
 import { S } from '../../core/document.js';
 import { fmt } from '../../core/geom.js';
+import { FIN_MODES, surfDesc, surfHash } from '../../core/surface.js';
 import { rectSub, wallInfo } from '../building/index.js';
 import { hex2rgb } from '../catalog/index.js';
 import { rgbHex } from '../routing/index.js';
@@ -50,7 +51,10 @@ export function tileCfg(z) {
     kerf: st ? 3 : 2,
     reuse: 'factory',
     waste: st ? 10 : 5,
-    minCut: st ? 150 : 60
+    minCut: st ? 150 : 60,
+    // surface of the tile in 3D: matt / semi / gloss; pics — own pictures of the face (references of S.x.pics), one is picked per tile
+    fin: 'semi',
+    pics: []
   };
   return Object.assign(d, z.tile || {});
 }
@@ -281,6 +285,7 @@ export function tileGrout(L) {
 export function tileGlue(L) {
   return L.net * 1.4 * (+L.c.glue || 0);
 }
+/** 3D of a tiled zone: the glue, the grout and the tiles with the surface (finish, own picture) of the configuration. */
 export function tileMeshes(mb, w, z, face, s, col) {
   const L = tileLayout(w, z),
     c = L.c,
@@ -301,8 +306,15 @@ export function tileMeshes(mb, w, z, face, s, col) {
   mb.tag(z.k === 'stone' ? 'Керамогранит' : 'Плитка');
   const [y0, y1] = Y(g, g + t);
   const mc = +c.minCut || 0;
+  const { W: tW, H: tH } = tileDims(c);
+  const pics = tilePics(c);
   for (const p of L.pieces) {
     const bad = (p.cx && p.w < mc) || (p.cz && p.h < mc);
+    // the face of the tile: texture in the sizes of the tile (own picture — the whole face from the corner of its tile)
+    const pic = pics.length ? pics[surfHash(p.orig) % pics.length] : '';
+    // seen from side A the wall's x runs to the left: an own picture is turned back and starts at the far edge of its tile
+    mb.surf(surfDesc('tile', { fin: c.fin, pic, sz: pic ? [tW, tH] : null, flip: !!pic && s > 0 }));
+    mb.surfAt(p.tx + (pic && s > 0 ? tW : 0), 0, p.tz);
     mb.box(
       p.x0,
       y0,
@@ -313,6 +325,11 @@ export function tileMeshes(mb, w, z, face, s, col) {
       bad ? rgbHex(hex2rgb(col).map((v, i) => (i === 0 ? Math.min(1, v * 1.15) : v * 0.85))) : col
     );
   }
+  mb.surf(null);
+}
+/** Own pictures of the tile face (references of the store of the project) of a tile configuration: [ref]. */
+function tilePics(c) {
+  return Array.isArray(c.pics) ? c.pics.filter(r => typeof r === 'string' && r).slice(0, 6) : [];
 }
 function tileSVG(w, z) {
   const L = tileLayout(w, z),
@@ -345,6 +362,7 @@ export function tilePanel(w, z, i) {
     c = L.c;
   const sel = (k, opts, v) =>
     `<select data-zn="${i}:tile.${k}">${opts.map(([a, b]) => `<option value="${esc(a)}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>`;
+  const sel_ = sel;
   const num = (k, l, st) =>
     `<label>${l}<input type="number" step="${st || 'any'}" data-zn="${i}:tile.${k}" value="${fmt(+c[k] || 0)}"></label>`;
   const fmtCur = `${Math.min(c.w, c.h)}×${Math.max(c.w, c.h)}`;
@@ -363,6 +381,12 @@ export function tilePanel(w, z, i) {
       [1, 1.5, 2, 3, 4, 5].map(v => [v, 'шов ' + v + ' мм']),
       c.j
     )}<input type="color" data-zn="${i}:tile.jcol" value="${hexOk(c.jcol) ? c.jcol : '#cfd0cc'}" title="Цвет затирки">
+    ${sel_(
+      'fin',
+      Object.entries(FIN_MODES).map(([k, v]) => [k, 'поверхность: ' + v.n.toLowerCase()]),
+      c.fin
+    )}
+    <button class="btn" data-lay="pic:wall:${Number(w.id)}:${Number(i)}" title="Картинка лица плитки (PNG, JPEG, WebP): размер плитки — выше; несколько картинок дают разброс рисунка">Своя текстура…</button>${tilePics(c).length ? `<button class="btn" data-lay="pic:wall:${Number(w.id)}:${Number(i)}c" title="Вернуть процедурную текстуру">× ${tilePics(c).length} карт.</button>` : ''}
     ${sel(
       'pat',
       [

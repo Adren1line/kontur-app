@@ -4554,6 +4554,27 @@
       "rules": [],
       "nav": true,
       "from": "sp1, 2026-12-12"
+    },
+    {
+      "id": "nav-view3d-surface",
+      "target": {
+        "kind": "block",
+        "name": "view3d"
+      },
+      "title": "Вид поверхности материала в 3D: текстура, матовость / глянец, своя текстура плитки",
+      "when": "Текстура материала в 3D; штукатурка, шпон, паркет, плитка, бетон, кирпич, ГКЛ выглядят как материал; матовая / полуматовая / глянцевая поверхность; блик, отражение; своя текстура плитки; масштаб текстуры по мм; лёгкая сборка на телефоне",
+      "where": "src/core/surface.js (дескриптор `surfDesc`, `surfSpec`, `surfUV`); `MB.surf(desc|fn)` и `MB.surfAt(x,y,z)` в src/core/mesh.js; src/blocks/view3d/surface.js (холст, кэш, `surfMat`); `meshGroup` в view3d/scene.js",
+      "how": "Поверхность — свойство группы мешей, не новый тип. Строитель перед `mb.box/tri3` ставит `mb.surf(surfDesc('<вид>', {fin, rot, sz, pic, lab, flip}))` (или функцию «цвет → дескриптор» для тела стены) и начало рисунка `mb.surfAt(x,y,z)`; UV считается в рамке строителя (до xf) в мм по доминирующей оси нормали, делится на период текстуры (`SURF_KINDS[k].per` или `sz`), `rot` — поворот по раскладке. `mb.meshes()` отдаёт `m.surf` + `m.uv`, `meshGroup` берёт `surfMat` (цвет × текстура, шероховатость и `envMap` по `fin`; ключ материала включает дескриптор). Новый вид текстуры: `SURF_KINDS` (период, `fin` по умолчанию) + ветка в `drawSurf` (view3d/surface.js). Свойство `fin` хранится в данных отделки: `zone.fin` (штукатурка, шпон), `zone.tile.fin`, `cover.fin`; значение по умолчанию задаёт старым проектам вид. Своя текстура плитки: `zone.tile.pics` / `cover.pics` (ссылки `S.x.pics`), кнопка `data-lay=\"pic:wall|floor:id:i\"` (finishes/layout-view.js `tilePicAction`), чтение — `uiHooks.picGet`, загрузка — `uiHooks.picFromFile`; склад чистит `picRefs` (views/pic-store.js). Телефон: `meshState.lite` — 64 px, без рельефа. Лист-рендер: `soft3d` читает `userData.surf` / `m.surf.fin` (блик). Голые листы ГКЛ, серпянка, шурупы стены — `gklFaceGroup` (building/walls/walls.js). Тесты 1210, 1211",
+      "tests": [
+        "1210-mt1-materials-browser.test.js",
+        "1211-mt1-surfaces.test.js"
+      ],
+      "rules": [
+        "Не добавлять тип и категорию каталога: вид поверхности — свойство материала (R13)",
+        "Размеры периода — только из данных программы; чего нет — без рисунка (см. MISSING-mt1.md)"
+      ],
+      "nav": true,
+      "from": "mt1, 2026-12-12"
     }
   ]
 }

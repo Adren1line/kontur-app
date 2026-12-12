@@ -1,6 +1,6 @@
 {
   "name": "kontur",
-  "version": "59.203.0",
+  "version": "59.204.0",
   "private": true,
   "description": "Контур — BIM/CAD-редактор для дизайна интерьеров (один HTML-файл в браузере)",
   "scripts": {

@@ -38,7 +38,7 @@ export function saveSnapshot(lean) {
   // pictures of the sheets that no item uses stay out of the file (the live project keeps them for the undo)
   if (js.includes('"pics"')) {
     const o0 = JSON.parse(js);
-    if (uiHooks.docPrune && uiHooks.docPrune(o0.x)) js = JSON.stringify(o0);
+    if (uiHooks.docPrune && uiHooks.docPrune(o0.x, o0.ents)) js = JSON.stringify(o0);
   }
   if (!lean) return js;
   const o = JSON.parse(js);

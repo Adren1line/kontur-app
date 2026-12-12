@@ -10,6 +10,7 @@
  *
  * The numbers are the same as in the specification: both read tileLayout() (walls) and coverStats() (floors).
  */
+import { uiHooks } from '../../core/document.js';
 import { inPoly } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { query, queryFirst } from '../../core/query.js';
@@ -656,6 +657,53 @@ defineTools({
   }
 });
 
+/**
+ * Own texture of a tile face (the buttons of the panel of a tile zone / a floor covering): «add» picks a picture file and puts it into the
+ * store of the project (S.x.pics, once per content) and into the list `pics` of the tile configuration — several pictures give a spread of
+ * variants (one is picked per tile); «clear» empties the list. data-lay = «pic:<wall|floor>:<id>:<zone index>|clear».
+ * @param {string} kind 'wall' | 'floor'
+ * @param {string} id entity id
+ * @param {string} i zone index of a wall, or 'clear' to drop the pictures
+ */
+function tilePicAction(kind, id, i) {
+  const e = byId(+id);
+  if (!e) return;
+  const clear = i === 'clear' || String(i).endsWith('c');
+  const zi = parseInt(i, 10) || 0;
+  const cfg = () => {
+    if (kind === 'floor') return (e.cover = { ...coverCfg(e), ...(e.cover || {}) });
+    const z = (e.zones || [])[zi];
+    return z ? (z.tile = Object.assign(tileCfg(z), z.tile || {})) : null;
+  };
+  if (clear) {
+    const c = cfg();
+    if (!c) return;
+    pushUndo();
+    c.pics = [];
+    changed();
+    return;
+  }
+  if (!uiHooks.picFromFile) return;
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
+  inp.multiple = true;
+  inp.onchange = async () => {
+    const c = cfg();
+    if (!c) return;
+    pushUndo();
+    const pics = Array.isArray(c.pics) ? c.pics.slice() : [];
+    for (const f of [...inp.files].slice(0, 6)) {
+      const r = await uiHooks.picFromFile(f);
+      if (!r.ok) log(r.msg);
+      else if (!pics.includes(r.ref) && pics.length < 6) pics.push(r.ref);
+    }
+    c.pics = pics;
+    changed();
+  };
+  inp.click();
+}
+
 /** Wires the module: the buttons «Раскладка детально» / «Начало…» in Properties. Called once by app/boot.js. */
 export function initLayoutView() {
   try {
@@ -663,7 +711,8 @@ export function initLayoutView() {
       const b = ev.target.closest && ev.target.closest('[data-lay]');
       if (!b) return;
       const [act, kind, id, i] = b.dataset.lay.split(':');
-      if (act === 'view') openLayoutView(kind, id, i);
+      if (act === 'pic') tilePicAction(kind, id, i);
+      else if (act === 'view') openLayoutView(kind, id, i);
       else if (act === 'org') startCmd('layorg', mkLayOrg({ kind, id: +id, i: +i || 0 }));
     });
   } catch (e) {}

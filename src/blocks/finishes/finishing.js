@@ -9,6 +9,7 @@ import { add, clamp, dist, dot, fmt, mul, segPt, sub } from '../../core/geom.js'
 import { changed, pushUndo, save } from '../../core/history.js';
 import { MB } from '../../core/mesh.js';
 import { query } from '../../core/query.js';
+import { FIN_MODES, surfDesc, surfFin } from '../../core/surface.js';
 import { XT } from '../../core/xt.js';
 import { refreshPrompt } from '../../ui/command-line.js';
 import { FIN, RAL, computeType, rectSub, typeOf, wallInfo, winOpRects } from '../building/index.js';
@@ -387,6 +388,17 @@ function bevelBox(mb, r, y0, y1, face, s, col) {
     else (mb.tri3(col, p, t, q), mb.tri3(col, p, u, t));
   }
 }
+/**
+ * The surface of a zone of a wall for the 3D texture: decorative plaster — grain, veneer panel — grain along the height (z.grain 'h' —
+ * across), the finish (matt / semi-matt / gloss) from z.fin; paint, wallpaper and tiles carry no texture here (a tile has its own).
+ * @param {object} z zone
+ * @returns {object|null} descriptor of core/surface.js
+ */
+function zoneSurfDesc(z) {
+  if (z.k === 'plaster') return surfDesc('plaster', { fin: z.fin });
+  if (z.k === 'veneer') return surfDesc('veneer', { fin: z.fin, dir: z.grain });
+  return null;
+}
 function zonesGroup(w) {
   if (!w.zones || !w.zones.length) return null;
   const wi = wallInfo(w),
@@ -404,6 +416,9 @@ function zonesGroup(w) {
       col = hexOk(z.col) ? z.col : C.M.col || '#e0ddd6';
     const Y = (a, b) => [face + s * a, face + s * b].sort((p, q) => p - q);
     const rs = bevelRects(w, z, zoneRects(w, z));
+    const sd = zoneSurfDesc(z);
+    mb.surf(sd);
+    mb2.surf(sd);
     // the face path: curved walls, rounded corners and panel layouts are built along it, in world coordinates
     const FP = zoneFollows(w, z);
     const slab = (a, b, c, tag, panels) => {
@@ -1041,7 +1056,7 @@ export function zonesPanel(w) {
         ],
         z.wrap === false ? '0' : '1'
       )}</div>${C.M.panel && !isTileK(z.k) ? panelLayoutHTML(w, z, i) : ''}
-      ${isTileK(z.k) ? tilePanel(w, z, i) : `<div class="zc">${calc}</div>`}</div>`;
+      ${isTileK(z.k) ? tilePanel(w, z, i) : `<div class="zc">${calc}</div>`}${surfPanel(z, i, sel)}</div>`;
     })
     .join('');
 }
@@ -1070,6 +1085,24 @@ function panelLayoutHTML(w, z, i) {
     ],
     bend
   )}${bend === 'seg' ? num('segw', 'сегмент', zoneSegW(z), 'Ширина сегмента на скруглении и дуге, мм') : ''}</div><div class="zc">${P.full} целых + ${P.cut} подрезанных · по развёртке ${fmt(P.len)} мм${bend === 'seg' ? ' · на скруглениях — плоскими сегментами' : ''}</div>`;
+}
+/** Row of the surface of a zone (finish; the grain of a veneer) for the panel: plaster, veneer, panels and paint have a finish in 3D. */
+function surfPanel(z, i, sel_) {
+  if (isTileK(z.k)) return '';
+  const fo = Object.entries(FIN_MODES).map(([k, v]) => [k, 'поверхность: ' + v.n.toLowerCase()]);
+  const cur = surfFin(z.fin, (zoneSurfDesc(z) || {}).k);
+  return `<div class="zg">${sel_('fin', fo, cur)}${
+    z.k === 'veneer'
+      ? sel_(
+          'grain',
+          [
+            ['v', 'волокно вертикально'],
+            ['h', 'волокно горизонтально']
+          ],
+          z.grain === 'h' ? 'h' : 'v'
+        )
+      : ''
+  }</div>`;
 }
 export function bindZones(el, w) {
   el.querySelectorAll('[data-zn]').forEach(inp => {
@@ -1108,7 +1141,8 @@ export function bindZones(el, w) {
         return;
       }
       if (['x0', 'x1', 'z0', 'z1', 'th', 'side', 'pw', 'ph', 'pg', 'segw'].includes(k)) v = parseFloat(v);
-      if (!['ral', 'col', 'k', 'mount', 'sub', 'joint', 'palign', 'bend'].includes(k) && !isFinite(v)) return;
+      if (!['ral', 'col', 'k', 'mount', 'sub', 'joint', 'palign', 'bend', 'fin', 'grain'].includes(k) && !isFinite(v))
+        return;
       z[k] = v;
       if (k === 'ral') {
         const r = RAL.find(q => q[0] === v);

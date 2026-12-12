@@ -153,40 +153,56 @@ Drawing and placing in 3D: points from surfaces or the work plane
 | `tqCycle` | 48 | в |  |
 | `initQuality` | 59 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/view3d/scene.js (807 строк)
+### src/blocks/view3d/scene.js (810 строк)
 
 three.js scene, materials, mesh groups, 3D view state
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `V3` | 23 | э | 3D (shell 6, views 6, building 3, commands 2, drafting 1, furniture 1) |
-| `sceneState` | 37 | э | Mutable state of this module that other modules read or change (shell 6, views 2, commands 1, drafting 1, electrical 1, hvac 1, network 1, view2d 1) |
-| `is3D` | 42 | э | (shell 2, io 1) |
-| `MATC` | 43 | в |  |
-| `matFor` | 51 | э | (building 2) |
-| `edgeMat` | 75 | э | (building 2) |
-| `vertGroups` | 81 | э | Vertices of a triangle soup grouped by position (rounded to 0.1 mm): gid[v] = group of vertex v, n = groups (view2d 1) |
-| `faceNormals` | 116 | э | (view2d 1) |
-| `smoothNormals` | 138 | э | Smooth normals of a triangle soup: faces meeting at a vertex within ~57° are averaged (either winding) (furniture 1, plumbing 1) |
-| `featureEdges` | 190 | э | Feature edges of a triangle soup, as THREE.EdgesGeometry draws them (an edge between faces turned by more than `deg`, and every edge with o… (furniture 1) |
-| `v3stub` | 226 | — | A group of raw meshes (no THREE objects): sheets collect the model geometry with it (blocks/views/soft3d) |
-| `rawGroup` | 240 | — |  |
-| `lodOk` | 262 | в | False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden) |
-| `lodApply` | 269 | в | Shows the near or the far parts of every object by its distance to the camera |
-| `lazyApply` | 303 | — |  |
-| `lazyPart` | 328 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
-| `groupAddMesh` | 345 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
-| `dedupGeometry` | 358 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
-| `geoRelease` | 389 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
-| `dedupStats` | 405 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
-| `xrayMat` | 419 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
-| `meshGroup` | 426 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, commands 1, heating 1, routing 1, views 1) |
-| `fitPixelRatio` | 480 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
-| `init3D` | 493 | э | (views 4) |
-| `fitCamProj` | 702 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
-| `setCamView` | 771 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
-| `req3` | 786 | э | (shell 3, views 3, commands 1, furniture 1) |
-| `cats3` | 801 | в |  |
+| `V3` | 24 | э | 3D (shell 6, views 6, building 3, commands 2, drafting 1, furniture 1) |
+| `sceneState` | 38 | э | Mutable state of this module that other modules read or change (shell 6, views 2, commands 1, drafting 1, electrical 1, hvac 1, network 1, view2d 1) |
+| `is3D` | 43 | э | (shell 2, io 1) |
+| `MATC` | 44 | в |  |
+| `matFor` | 52 | э | (building 2) |
+| `edgeMat` | 76 | э | (building 2) |
+| `vertGroups` | 82 | э | Vertices of a triangle soup grouped by position (rounded to 0.1 mm): gid[v] = group of vertex v, n = groups (view2d 1) |
+| `faceNormals` | 117 | э | (view2d 1) |
+| `smoothNormals` | 139 | э | Smooth normals of a triangle soup: faces meeting at a vertex within ~57° are averaged (either winding) (furniture 1, plumbing 1) |
+| `featureEdges` | 191 | э | Feature edges of a triangle soup, as THREE.EdgesGeometry draws them (an edge between faces turned by more than `deg`, and every edge with o… (furniture 1) |
+| `v3stub` | 227 | — | A group of raw meshes (no THREE objects): sheets collect the model geometry with it (blocks/views/soft3d) |
+| `rawGroup` | 241 | — |  |
+| `lodOk` | 263 | в | False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden) |
+| `lodApply` | 270 | в | Shows the near or the far parts of every object by its distance to the camera |
+| `lazyApply` | 304 | — |  |
+| `lazyPart` | 329 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
+| `groupAddMesh` | 346 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
+| `dedupGeometry` | 359 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
+| `geoRelease` | 390 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
+| `dedupStats` | 406 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
+| `xrayMat` | 420 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
+| `meshGroup` | 427 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, commands 1, heating 1, routing 1, views 1) |
+| `fitPixelRatio` | 482 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
+| `init3D` | 495 | э | (views 4) |
+| `fitCamProj` | 704 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
+| `setCamView` | 773 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
+| `req3` | 789 | э | (shell 3, views 3, commands 1, furniture 1) |
+| `cats3` | 804 | в |  |
+
+### src/blocks/view3d/surface.js (283 строк)
+
+Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `SURF` | 13 | в | Caches: textures by the key of the picture, materials by colour + surface, the environment map (one) |
+| `rng` | 16 | — | Seeded random generator (mulberry32): the same key gives the same picture |
+| `g8` | 27 | — | Grey `rgb(v,v,v)` of a level 0…255 |
+| `grain` | 32 | — | Grain: n random dots of grey around `base` on the canvas (wrapping at the edges: the picture tiles without a seam) |
+| `drawSurf` | 50 | — | Draws the picture of a kind (a neutral light picture: it is multiplied by the colour of the material) |
+| `envMap` | 172 | — | The environment of the reflections: a light room (a bright «window» band, a dark floor), drawn once |
+| `texSetup` | 198 | — | Sets a texture to repeat, filtered and decoded as sRGB |
+| `surfTexture` | 209 | — | The texture of a spec: procedural (cached by `spec.tex`); an own picture of the project is read through `uiHooks.picGet` (the store of the… |
+| `surfMat` | 248 | в | The material of a mesh with a surface: colour × texture, roughness and reflection by the finish (cached) |
 
 ### src/blocks/view3d/gl-pool.js (195 строк)
 

@@ -9,6 +9,7 @@ import { TAU, ctx } from '../../../core/env.js';
 import { P, add, clamp, dist, dot, len, mid, mul, segPt, sub, triPolyXY } from '../../../core/geom.js';
 import { afterAdd } from '../../../core/history.js';
 import { MB } from '../../../core/mesh.js';
+import { surfDesc } from '../../../core/surface.js';
 import { XT } from '../../../core/xt.js';
 import { panelLayout } from '../../electrical/index.js';
 import { zoneCalc, zoneRects } from '../../finishes/index.js';
@@ -1295,6 +1296,76 @@ export function gklFrame3D(w, exp = 0) {
       }
     }
   return meshGroup(mb.meshes(), { edges: true });
+}
+/**
+ * The sheets of a plasterboard wall on a bare face (no finishing): the outer layer as thin sheets with the texture of its kind (grey / green /
+ * red cardboard by the sheet type, a faint printed mark), the joints of the sheet layout covered with fibreglass tape (serpyanka) with putty,
+ * the heads of the screws along the studs (pitch from the screw consumption of the specification: 29 per m² of the outer layer). All of it
+ * lies 0.5…0.9 mm over the face of the wall body, in the sizes of the layout (gklWall). Not built for a face with a finish.
+ * @param {object} w wall
+ * @param {number[]} sides sides to cover: 1 (A), -1 (B)
+ * @returns {object|null} group of meshes in the world frame, or null (not a framed plasterboard wall, or no layout)
+ */
+export function gklFaceGroup(w, sides) {
+  if (arcOf(w) || !sides.length) return null;
+  const G = gklWall(w);
+  if (!G || !G.sides.length) return null;
+  const F = wallFrame(w),
+    mb = MB(F.xf);
+  const step = G.step || 600,
+    pitch = Math.round((1000 * (1000 / step)) / 29);
+  let any = false;
+  for (const sd of G.sides) {
+    if (!sides.includes(sd.side)) continue;
+    const ly = sd.layers[0];
+    if (!ly) continue;
+    const sh = SHEETS[ly.sheet] || SHEETS['ГКЛ'];
+    const col = sh.col,
+      face = sd.side > 0 ? ly.y1 : ly.y0,
+      o = sd.side;
+    const holes = [...G.ops, ...nicheHoles(G.w || w, G.nich || [], ly.y0, ly.y1)];
+    const lab = `${ly.sheet} ${String(+(ly.y1 - ly.y0).toFixed(1)).replace('.', ',')}`;
+    const yy = (a, b) => [face + o * a, face + o * b].sort((p, q) => p - q);
+    const [s0, s1] = yy(0.1, 0.5),
+      [t0, t1] = yy(0.5, 0.8),
+      [k0, k1] = yy(0.8, 1.0);
+    for (const p of ly.pieces) {
+      mb.tag(`Лист ${ly.sheet}: ${Math.round(p.x1 - p.x0)}×${Math.round(p.z1 - p.z0)}`);
+      mb.surf(surfDesc('gkl', { lab, flip: sd.side > 0 }));
+      mb.surfAt(p.x0, 0, p.z0);
+      for (const q of rectSub({ x0: p.x0, x1: p.x1, z0: p.z0, z1: p.z1 }, holes))
+        if (q.x1 - q.x0 > 2 && q.z1 - q.z0 > 2) {
+          mb.box(q.x0, s0, q.z0, q.x1, s1, q.z1, col);
+          any = true;
+        }
+      // joints: tape 100 mm wide along the left and the lower edge of the sheet (inner edges of the layout only)
+      mb.tag('Серпянка и шпаклёвка на стыке');
+      mb.surf(surfDesc('tape'));
+      mb.surfAt(0, 0, 0);
+      const strips = [];
+      if (p.x0 > ly.sx0 + 1) strips.push({ x0: p.x0 - 50, x1: p.x0 + 50, z0: p.z0, z1: p.z1 });
+      if (p.z0 > 1) strips.push({ x0: p.x0, x1: p.x1, z0: p.z0 - 50, z1: p.z0 + 50 });
+      for (const st of strips)
+        for (const q of rectSub(st, holes))
+          if (q.x1 - q.x0 > 1 && q.z1 - q.z0 > 1) mb.box(q.x0, t0, q.z0, q.x1, t1, q.z1, '#f2efe8');
+      // heads of the screws along the studs inside the sheet: a strip with a dot per pitch
+      mb.tag('Головки шурупов');
+      mb.lod('n');
+      mb.surf(surfDesc('screws', { sz: [10, pitch] }));
+      mb.surfAt(0, 0, p.z0 + pitch / 2);
+      for (const st of G.studs) {
+        if (st.x < p.x0 + 8 || st.x > p.x1 - 8) continue;
+        const z0 = Math.max(p.z0 + 10, st.z0),
+          z1 = Math.min(p.z1 - 10, st.z1);
+        if (z1 - z0 < pitch / 2) continue;
+        for (const q of rectSub({ x0: st.x - 5, x1: st.x + 5, z0, z1 }, holes))
+          if (q.z1 - q.z0 > pitch / 2) mb.box(q.x0, k0, q.z0, q.x1, k1, q.z1, '#8a9097');
+      }
+      mb.lod('');
+    }
+  }
+  mb.surf(null);
+  return any ? meshGroup(mb.meshes(), { edges: false }) : null;
 }
 /* plan: studs as real C-sections, timber / UA at door openings, junction studs */
 export function drawStudsPlan(w) {

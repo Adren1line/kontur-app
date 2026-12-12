@@ -2302,5 +2302,18 @@
   "1205-spec-mode-clean-browser.test.js": [
     "shell",
     "spec"
+  ],
+  "1210-mt1-materials-browser.test.js": [
+    "view3d",
+    "finishes",
+    "building",
+    "views"
+  ],
+  "1211-mt1-surfaces.test.js": [
+    "view3d",
+    "finishes",
+    "building",
+    "views",
+    "geometry"
   ]
 }

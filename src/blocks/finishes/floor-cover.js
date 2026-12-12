@@ -15,6 +15,7 @@ import { documentState, view } from '../../core/document.js';
 import { ctx } from '../../core/env.js';
 import { P, add, dist, inPoly, mul, polyArea, polyCentroid, triPolyXY } from '../../core/geom.js';
 import { query } from '../../core/query.js';
+import { FIN_MODES, surfDesc, surfHash } from '../../core/surface.js';
 import { CANV_LIGHT } from '../../ui/theme.js';
 import { coverCuttersIn, cutPolys, opInfo, zoneSurf } from '../building/index.js';
 import { plen } from '../routing/index.js';
@@ -225,7 +226,10 @@ export function coverCfg(z) {
     reuse: c.reuse || (M.wood ? 'reuse' : 'factory'),
     kerf: c.kerf ?? (M.wood ? 0 : mat === 'stone' ? 3 : 2),
     slopeCut: c.slopeCut !== false,
-    cst: cstCfg(c.cst)
+    cst: cstCfg(c.cst),
+    // surface in 3D: matt / semi / gloss (lacquered wood and glazed tile — semi by default), own pictures of a tile face (S.x.pics)
+    fin: FIN_MODES[c.fin] ? c.fin : 'semi',
+    pics: Array.isArray(c.pics) ? c.pics.filter(r => typeof r === 'string' && r).slice(0, 6) : []
   };
 }
 /* ---------- layout constructor: border bands round the room and a field inside ---------- */
@@ -1459,6 +1463,20 @@ export function coverMesh(z, mb, f) {
             ? colVar(c.col, i % 12, 0.09)
             : colVar(c.col, i % 6, 0.025);
     const z0 = (x, y) => f(x, y);
+    // the texture of the piece: planks — grain along the plank, a tile — its face; the frame of the tile gives the turn and the origin
+    const tf = pc.tf || { x: 0, y: 0, c: 1, s: 0, mx: 0, my: 0 },
+      tw = Math.atan2(tf.s, tf.c);
+    const pic = !M.wood && c.pics.length ? c.pics[surfHash(pc.orig || String(i)) % c.pics.length] : '';
+    mb.surf(
+      surfDesc(M.wood ? 'wood' : 'tile', {
+        fin: c.fin,
+        rot: (tw * 180) / Math.PI,
+        pic,
+        sz: pic ? [pc.sw, pc.shh] : null
+      })
+    );
+    const sh = M.wood ? (surfHash(pc.orig || String(i)) % 1000) * 1.7 : 0;
+    mb.surfAt(tf.x + tf.mx * tf.c - tf.my * tf.s + sh * tf.c, tf.y + tf.mx * tf.s + tf.my * tf.c + sh * tf.s, 0);
     // a cut piece can be non-convex (an inner corner of the room): real triangulation, not a fan
     const tris =
       q.length === 3
@@ -1476,6 +1494,7 @@ export function coverMesh(z, mb, f) {
       mb.tri3(col, [a[0], a[1], z0(a[0], a[1])], [b[0], b[1], z0(b[0], b[1])], [d[0], d[1], z0(d[0], d[1])]);
     }
   }
+  mb.surf(null);
   return jcol;
 }
 
@@ -1579,6 +1598,7 @@ export function coverPanel(z) {
         ]
       : []),
     ['Цвет', 'cover.col', 'c'],
+    ['Поверхность', 'cover.fin', 's', Object.entries(FIN_MODES).map(([k, v]) => [k, v.n])],
     ...(['checker', 'rhomb', 'octa', 'hops', 'cst'].includes(c.pat)
       ? [['Второй цвет / вставка', 'cover.col2', 'c']]
       : []),
@@ -1624,7 +1644,7 @@ export function coverPanel(z) {
             .join('')}</select></dd>`
       ).join('')
     : cR('Проёмы рядом', 'нет');
-  const btns = `<dt></dt><dd><div class="btnrow"><button class="btn" data-lay="view:floor:${esc(z.id)}" title="Контур, схема с размерами и раскрой каждой плитки: откуда взята деталь и что уходит в выброс">Раскладка детально</button><button class="btn" data-lay="org:floor:${esc(z.id)}" title="Указать точку начала раскладки на плане (с привязками)">Начало…</button></div></dd>`;
+  const btns = `<dt></dt><dd><div class="btnrow"><button class="btn" data-lay="view:floor:${esc(z.id)}" title="Контур, схема с размерами и раскрой каждой плитки: откуда взята деталь и что уходит в выброс">Раскладка детально</button><button class="btn" data-lay="org:floor:${esc(z.id)}" title="Указать точку начала раскладки на плане (с привязками)">Начало…</button>${M.wood ? '' : `<button class="btn" data-lay="pic:floor:${esc(z.id)}:0" title="Картинка лица плитки (PNG, JPEG, WebP); размер плитки — формат выше; несколько картинок дают разброс рисунка">Своя текстура…</button>${c.pics.length ? `<button class="btn" data-lay="pic:floor:${esc(z.id)}:0c" title="Вернуть процедурную текстуру">× ${c.pics.length} карт.</button>` : ''}`}</div></dd>`;
   return [
     [
       'Покрытие и раскладка',

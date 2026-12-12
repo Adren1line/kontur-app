@@ -28,6 +28,8 @@ export function picGet(ref) {
   const p = S.x && S.x.pics;
   return p && picRefOk(ref) && Object.prototype.hasOwnProperty.call(p, ref) ? p[ref] : null;
 }
+/** The 3D view reads own pictures of tiles through this hook (view3d does not import views). */
+uiHooks.picGet = picGet;
 /** The content hash of a string (53 bit, 'cyrb53') with its length: the key of a picture in the store. */
 function picHash(s) {
   let h1 = 0xdeadbeef,
@@ -81,23 +83,28 @@ export function picAdd(image, o = {}) {
   return ref;
 }
 /** The references that the sheets use (all sheets, all items with `src.ref`). */
-function picRefs(x = S.x) {
+function picRefs(x = S.x, ents = S.ents) {
   const out = new Set();
   const P_ = x && x.proj;
   if (P_ && Array.isArray(P_.sheets))
     for (const sh of P_.sheets)
       for (const it of sh.items || []) if (it && it.t === 'pic' && it.src && it.src.ref) out.add(it.src.ref);
+  // own pictures of tile faces (tile zones of walls: zone.tile.pics, coverings of floors: cover.pics) are used too
+  for (const e of ents || []) {
+    for (const z of e.zones || []) for (const r of (z.tile && z.tile.pics) || []) out.add(r);
+    for (const r of (e.cover && e.cover.pics) || []) out.add(r);
+  }
   return out;
 }
 /** Pictures of the store that no item uses: [ref]. */
-function picUnused(x = S.x) {
-  const used = picRefs(x);
+function picUnused(x = S.x, ents = S.ents) {
+  const used = picRefs(x, ents);
   return Object.keys((x && x.pics) || {}).filter(r => !used.has(r));
 }
 /** Removes the unused pictures from the document x (a copy for a file, or the live document); returns the number removed. */
-function picPruneDoc(x) {
+function picPruneDoc(x, ents) {
   if (!x || !x.pics) return 0;
-  const gone = picUnused(x);
+  const gone = picUnused(x, ents);
   for (const r of gone) delete x.pics[r];
   if (!Object.keys(x.pics).length) delete x.pics;
   return gone.length;
@@ -106,7 +113,7 @@ function picPruneDoc(x) {
 uiHooks.docPrune = picPruneDoc;
 /** «Очистить неиспользуемые»: drops the unused pictures from the live project (not an undo step by itself: the caller pushes it). Returns the number. */
 export function picPurge() {
-  return picPruneDoc(S.x);
+  return picPruneDoc(S.x, S.ents);
 }
 /** Size of the store in bytes of the data (about 3/4 of the base64 text): { n, bytes, unused, unusedBytes }. */
 export function picStats() {

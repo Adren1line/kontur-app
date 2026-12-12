@@ -10,6 +10,7 @@
     "src/core/geom.js",
     "src/core/loft.js",
     "src/core/mesh.js",
+    "src/core/surface.js",
     "src/core/profile.js",
     "src/core/sanity.js",
     "src/core/solids.js"

@@ -95,84 +95,86 @@ The face a wall finish lies on, as a developed strip: s runs along the face (mm)
 | `panelMesh` | 210 | в | Adds a panel (s range sa…sb, height za…zb, depth da…db outward) to a mesh builder in world coordinates (z of the wall base added by the cal… |
 | `panelPlan` | 257 | в | Plan outline of a panel band (depth da…db): a closed polygon in world x/y |
 
-### src/blocks/finishes/finishing.js (1133 строк)
+### src/blocks/finishes/finishing.js (1167 строк)
 
 Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FINM` | 35 | э | wall finishing tool: whole side or zones; panels surface / flush with the build-up; substrate made up from sheet materials; joint profiles… (furniture 2, building 1, plumbing 1) |
-| `subFill` | 82 | — | best set of 1–3 sheets that fills the gap without exceeding it; the rest goes to adhesive / mounting layer |
-| `sideLayers` | 101 | — |  |
-| `zoneCalc` | 105 | э | (building 1, furniture 1) |
-| `zoneOpsRects` | 149 | в |  |
-| `FACE_BLOCKERS` | 158 | э | Elements that stand against a wall face and close part of it, by type:kind → (e) => { poly: world outline, z0, z1 (absolute heights) } \| nu… (plumbing 1) |
-| `sideObstacles` | 165 | э | Covered parts of a wall side — no finish there: walls abutting or crossing the face (T- and X-joints, the inner corners at the ends) and el… (plumbing 1) |
-| `sideObstacles0` | 172 | — |  |
-| `zoneCuts` | 261 | в | Everything a zone does not cover on its side: openings and the covered parts (sideObstacles) |
-| `sideObstArea` | 265 | в | Area of the covered parts of a wall side within the wall (m²) — taken off a whole-side finish |
-| `zoneX` | 276 | — | The x range (wall frame) a zone really covers: a zone that starts or ends at the wall end (x ≤ 5 mm from it) runs to the ridge of an outer… |
-| `bevelRects` | 292 | — | Pieces cut by the abutting walls get their ends along the slanted face of the wall: `x1` / `x0` is moved to the structural face line and ka… |
-| `planPieces` | 306 | — | Pieces of the columns [a, b] seen from above (the walls that cover the whole height of the zone cut them) |
-| `zoneRects` | 312 | э | (building 1) |
-| `zoneArea` | 316 | — |  |
-| `zonesArea` | 319 | в |  |
-| `zoneEdges` | 322 | — |  |
-| `zoneProfLen` | 332 | — |  |
-| `faceFinishAt` | 337 | э | finished surface offset (from the structural face) at a point of a wall side — used for bindings like the flush plate (plumbing 2, furniture 1) |
-| `withZones` | 347 | э | (building 1, views 1) |
-| `bevelBox` | 357 | — | A box whose ends are slanted: the end x moves by ka / kb per mm of depth from the face (wall frame, y — across) |
-| `zonesGroup` | 390 | — |  |
-| `zoneFollows` | 457 | — | The face path of a zone, or null when the plain straight build is exact (straight wall, no rounding, no layout) |
-| `zonePieces` | 468 | — | Pieces of a zone in face coordinates (x = s): the panels of its layout (panels) or the whole span, minus openings |
-| `zonePanels` | 485 | — | Panels of a zone for the specification: full panels and cut ones (by area), with the layout |
-| `drawZonesPlan` | 500 | э | (view2d 1) |
-| `zonesSpec` | 559 | в |  |
-| `brush` | 690 | — |  |
-| `wallSideAt` | 705 | э | (building 1) |
-| `applySide` | 720 | — |  |
-| `newZone` | 730 | — |  |
-| `mkFinish` | 754 | э | (commands 1) |
-| `showFinPop` | 872 | — | Shows or hides the floating panel of the finishing brush (a `float` window of the common frame, id finpop); closing it with × ends the comm… |
-| `zonesPanel` | 985 | э | (shell 1) |
-| `panelLayoutHTML` | 1049 | — | Panel layout of a zone: size, joint, alignment, bending on curves |
-| `bindZones` | 1074 | э | (shell 1) |
+| `FINM` | 36 | э | wall finishing tool: whole side or zones; panels surface / flush with the build-up; substrate made up from sheet materials; joint profiles… (furniture 2, building 1, plumbing 1) |
+| `subFill` | 83 | — | best set of 1–3 sheets that fills the gap without exceeding it; the rest goes to adhesive / mounting layer |
+| `sideLayers` | 102 | — |  |
+| `zoneCalc` | 106 | э | (building 1, furniture 1) |
+| `zoneOpsRects` | 150 | в |  |
+| `FACE_BLOCKERS` | 159 | э | Elements that stand against a wall face and close part of it, by type:kind → (e) => { poly: world outline, z0, z1 (absolute heights) } \| nu… (plumbing 1) |
+| `sideObstacles` | 166 | э | Covered parts of a wall side — no finish there: walls abutting or crossing the face (T- and X-joints, the inner corners at the ends) and el… (plumbing 1) |
+| `sideObstacles0` | 173 | — |  |
+| `zoneCuts` | 262 | в | Everything a zone does not cover on its side: openings and the covered parts (sideObstacles) |
+| `sideObstArea` | 266 | в | Area of the covered parts of a wall side within the wall (m²) — taken off a whole-side finish |
+| `zoneX` | 277 | — | The x range (wall frame) a zone really covers: a zone that starts or ends at the wall end (x ≤ 5 mm from it) runs to the ridge of an outer… |
+| `bevelRects` | 293 | — | Pieces cut by the abutting walls get their ends along the slanted face of the wall: `x1` / `x0` is moved to the structural face line and ka… |
+| `planPieces` | 307 | — | Pieces of the columns [a, b] seen from above (the walls that cover the whole height of the zone cut them) |
+| `zoneRects` | 313 | э | (building 1) |
+| `zoneArea` | 317 | — |  |
+| `zonesArea` | 320 | в |  |
+| `zoneEdges` | 323 | — |  |
+| `zoneProfLen` | 333 | — |  |
+| `faceFinishAt` | 338 | э | finished surface offset (from the structural face) at a point of a wall side — used for bindings like the flush plate (plumbing 2, furniture 1) |
+| `withZones` | 348 | э | (building 1, views 1) |
+| `bevelBox` | 358 | — | A box whose ends are slanted: the end x moves by ka / kb per mm of depth from the face (wall frame, y — across) |
+| `zoneSurfDesc` | 397 | — | The surface of a zone of a wall for the 3D texture: decorative plaster — grain, veneer panel — grain along the height (z.grain 'h' — across… |
+| `zonesGroup` | 402 | — |  |
+| `zoneFollows` | 472 | — | The face path of a zone, or null when the plain straight build is exact (straight wall, no rounding, no layout) |
+| `zonePieces` | 483 | — | Pieces of a zone in face coordinates (x = s): the panels of its layout (panels) or the whole span, minus openings |
+| `zonePanels` | 500 | — | Panels of a zone for the specification: full panels and cut ones (by area), with the layout |
+| `drawZonesPlan` | 515 | э | (view2d 1) |
+| `zonesSpec` | 574 | в |  |
+| `brush` | 705 | — |  |
+| `wallSideAt` | 720 | э | (building 1) |
+| `applySide` | 735 | — |  |
+| `newZone` | 745 | — |  |
+| `mkFinish` | 769 | э | (commands 1) |
+| `showFinPop` | 887 | — | Shows or hides the floating panel of the finishing brush (a `float` window of the common frame, id finpop); closing it with × ends the comm… |
+| `zonesPanel` | 1000 | э | (shell 1) |
+| `panelLayoutHTML` | 1064 | — | Panel layout of a zone: size, joint, alignment, bending on curves |
+| `surfPanel` | 1090 | — | Row of the surface of a zone (finish; the grain of a veneer) for the panel: plaster, veneer, panels and paint have a finish in 3D |
+| `bindZones` | 1107 | э | (shell 1) |
 
-### src/blocks/finishes/floor-cover.js (1762 строк)
+### src/blocks/finishes/floor-cover.js (1782 строк)
 
 Floor coverings of a floor zone (floorz.cover): materials with their standard formats, layout generator (deck with offsets, English 1/2, 1/3, classic / double…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `COVER_MAT` | 26 | э | (building 1, heating 1) |
-| `COVER_PAT` | 137 | в |  |
-| `coverCfg` | 189 | э | Effective covering config of a floor zone (defaults by the finishing layer) (building 1, heating 1, routing 1) |
-| `cstCfg` | 249 | — | Constructor settings (flat, so the properties form binds them directly): n bands from the wall inward, each b{i}w — width, b{i}l — tile len… |
-| `cstInset` | 280 | — | The polygon (CCW, [x, y]) moved inward by d: each edge shifted along its inner normal, neighbours intersected |
-| `cstPieces` | 311 | — | Pieces of the constructor in the layout frame: border tiles along every wall (clipped to their band, mitred or with corner tiles), then the… |
-| `fcShade` | 419 | — |  |
-| `coverSize` | 424 | в |  |
-| `rectP` | 436 | — |  |
-| `ccwP` | 442 | — |  |
-| `coverPieces` | 454 | — | Pieces of the pattern covering the layout-frame box [x0,x1]×[y0,y1]: [{ p: [[x,y]…], sh, ins }] |
-| `clipConvex` | 657 | — | Sutherland–Hodgman: subject polygon (any) clipped by a convex CCW polygon |
-| `fcDedup` | 690 | — |  |
-| `areaA` | 700 | — |  |
-| `convexParts` | 715 | — | A simple polygon ([x, y]…) as convex parts (triangulation, then neighbouring triangles merged while the result stays convex — Hertel–Mehlho… |
-| `mergeFrags` | 760 | — | Fragments of one piece (convex, CCW) that share an edge are joined back into one outline |
-| `coverTrans` | 796 | — | Openings next to the zone: [{ o (door / opening), rect (world, CCW), side, depth, pos, kind, len }] |
-| `coverLayout` | 826 | в | Layout of the covering: pieces in world coordinates with counts |
-| `coverLayout0` | 864 | — |  |
-| `coverCutting` | 1160 | — | Cutting of the floor pieces by tile kinds (a pattern may have two: tile and insert) |
-| `slopeRegions` | 1183 | — | Convex regions of the zone between the slope lines (one point drain — triangles to the corners; a drain line — two sides) |
-| `coverStats` | 1252 | в | Summary: areas, waste, packs, glue / grout, plywood |
-| `colVar` | 1324 | — |  |
-| `drawCover` | 1325 | э | (building 1) |
-| `coverMesh` | 1430 | э | 3D pieces of the covering on the surface function f(x,y) (top of the finishing layer) (building 1) |
-| `cstRows` | 1484 | — | Rows of the constructor in the covering panel: the bands one by one, the corners, the field |
-| `coverPanel` | 1521 | э | (building 1) |
-| `coverSpec` | 1637 | э | (building 1) |
-| `coverChecks` | 1719 | э | (building 1) |
+| `COVER_MAT` | 27 | э | (building 1, heating 1) |
+| `COVER_PAT` | 138 | в |  |
+| `coverCfg` | 190 | э | Effective covering config of a floor zone (defaults by the finishing layer) (building 1, heating 1, routing 1) |
+| `cstCfg` | 253 | — | Constructor settings (flat, so the properties form binds them directly): n bands from the wall inward, each b{i}w — width, b{i}l — tile len… |
+| `cstInset` | 284 | — | The polygon (CCW, [x, y]) moved inward by d: each edge shifted along its inner normal, neighbours intersected |
+| `cstPieces` | 315 | — | Pieces of the constructor in the layout frame: border tiles along every wall (clipped to their band, mitred or with corner tiles), then the… |
+| `fcShade` | 423 | — |  |
+| `coverSize` | 428 | в |  |
+| `rectP` | 440 | — |  |
+| `ccwP` | 446 | — |  |
+| `coverPieces` | 458 | — | Pieces of the pattern covering the layout-frame box [x0,x1]×[y0,y1]: [{ p: [[x,y]…], sh, ins }] |
+| `clipConvex` | 661 | — | Sutherland–Hodgman: subject polygon (any) clipped by a convex CCW polygon |
+| `fcDedup` | 694 | — |  |
+| `areaA` | 704 | — |  |
+| `convexParts` | 719 | — | A simple polygon ([x, y]…) as convex parts (triangulation, then neighbouring triangles merged while the result stays convex — Hertel–Mehlho… |
+| `mergeFrags` | 764 | — | Fragments of one piece (convex, CCW) that share an edge are joined back into one outline |
+| `coverTrans` | 800 | — | Openings next to the zone: [{ o (door / opening), rect (world, CCW), side, depth, pos, kind, len }] |
+| `coverLayout` | 830 | в | Layout of the covering: pieces in world coordinates with counts |
+| `coverLayout0` | 868 | — |  |
+| `coverCutting` | 1164 | — | Cutting of the floor pieces by tile kinds (a pattern may have two: tile and insert) |
+| `slopeRegions` | 1187 | — | Convex regions of the zone between the slope lines (one point drain — triangles to the corners; a drain line — two sides) |
+| `coverStats` | 1256 | в | Summary: areas, waste, packs, glue / grout, plywood |
+| `colVar` | 1328 | — |  |
+| `drawCover` | 1329 | э | (building 1) |
+| `coverMesh` | 1434 | э | 3D pieces of the covering on the surface function f(x,y) (top of the finishing layer) (building 1) |
+| `cstRows` | 1503 | — | Rows of the constructor in the covering panel: the bands one by one, the corners, the field |
+| `coverPanel` | 1540 | э | (building 1) |
+| `coverSpec` | 1657 | э | (building 1) |
+| `coverChecks` | 1739 | э | (building 1) |
 
 ### src/blocks/finishes/layout-cut.js (280 строк)
 
@@ -187,38 +189,39 @@ Cutting of tiles (wall tiles, floor tiles and porcelain, planks) for a layout: w
 | `lcTurn` | 87 | — | The local polygon turned in the tile: 0 / 90 / 180 / 270° |
 | `cutLayout` | 99 | в | Cuts the pieces |
 
-### src/blocks/finishes/layout-view.js (670 строк)
+### src/blocks/finishes/layout-view.js (719 строк)
 
 «Раскладка детально» — the layout of a tiled wall zone or a floor covering on one page, the way a master reads it: the outline of the surface, the layout schem…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `lvPct` | 24 | — |  |
-| `lvN2` | 25 | — |  |
-| `lvMm` | 26 | — |  |
-| `layoutData` | 35 | — | { title, sub, outline: [[x,y]][], holes: [[x,y]][], pieces: [{ poly, no, lbl, full, sheet, grp, w, h, mit, slope }], groups: [{ W, H, src,… |
-| `lvFit` | 207 | — |  |
-| `lvPts` | 221 | — |  |
-| `outlineSvg` | 230 | — | Outline with overall sizes |
-| `schemeSvg` | 258 | — | The layout scheme: pieces, numbers, sizes, mitre and slope lines, the start point |
-| `lvDimH` | 308 | — |  |
-| `lvDimV` | 311 | — |  |
-| `sheetSvg` | 316 | — | One cut tile: the pieces it gives and what goes to waste |
-| `cuttingHtml` | 336 | — |  |
-| `tableHtml` | 356 | — |  |
-| `openLayoutView` | 372 | — |  |
-| `renderLayoutView` | 420 | — |  |
-| `lvHighlight` | 437 | — |  |
-| `onBodyClick` | 451 | — |  |
-| `pickInScheme` | 470 | — |  |
-| `setLayoutCfg` | 495 | — | Changes the layout settings of the zone being viewed |
-| `lvTarget` | 503 | — |  |
-| `lvApply` | 512 | — |  |
-| `printLayout` | 547 | — |  |
-| `layoutAt` | 570 | — | Finds the tiled wall zone / floor zone under a plan point |
-| `mkLayOrg` | 582 | — |  |
-| `defineTools: layorg` | 652 | — | Начало раскладки плитки — точка на стене или на полу, с привязками |
-| `initLayoutView` | 660 | э | Wires the module: the buttons «Раскладка детально» / «Начало…» in Properties (shell 1) |
+| `lvPct` | 25 | — |  |
+| `lvN2` | 26 | — |  |
+| `lvMm` | 27 | — |  |
+| `layoutData` | 36 | — | { title, sub, outline: [[x,y]][], holes: [[x,y]][], pieces: [{ poly, no, lbl, full, sheet, grp, w, h, mit, slope }], groups: [{ W, H, src,… |
+| `lvFit` | 208 | — |  |
+| `lvPts` | 222 | — |  |
+| `outlineSvg` | 231 | — | Outline with overall sizes |
+| `schemeSvg` | 259 | — | The layout scheme: pieces, numbers, sizes, mitre and slope lines, the start point |
+| `lvDimH` | 309 | — |  |
+| `lvDimV` | 312 | — |  |
+| `sheetSvg` | 317 | — | One cut tile: the pieces it gives and what goes to waste |
+| `cuttingHtml` | 337 | — |  |
+| `tableHtml` | 357 | — |  |
+| `openLayoutView` | 373 | — |  |
+| `renderLayoutView` | 421 | — |  |
+| `lvHighlight` | 438 | — |  |
+| `onBodyClick` | 452 | — |  |
+| `pickInScheme` | 471 | — |  |
+| `setLayoutCfg` | 496 | — | Changes the layout settings of the zone being viewed |
+| `lvTarget` | 504 | — |  |
+| `lvApply` | 513 | — |  |
+| `printLayout` | 548 | — |  |
+| `layoutAt` | 571 | — | Finds the tiled wall zone / floor zone under a plan point |
+| `mkLayOrg` | 583 | — |  |
+| `defineTools: layorg` | 653 | — | Начало раскладки плитки — точка на стене или на полу, с привязками |
+| `tilePicAction` | 668 | — | Own texture of a tile face (the buttons of the panel of a tile zone / a floor covering): «add» picks a picture file and puts it into the st… |
+| `initLayoutView` | 708 | э | Wires the module: the buttons «Раскладка детально» / «Начало…» in Properties (shell 1) |
 
 ### src/blocks/finishes/mirrors.js (542 строк)
 
@@ -321,29 +324,30 @@ Specification section of the finishes block: the table «Отделка стен
 |---|---|---|---|
 | `specSection('wall-finish')` | 12 | — | порядок 40, «Отделка стен» |
 
-### src/blocks/finishes/tiles.js (427 строк)
+### src/blocks/finishes/tiles.js (451 строк)
 
 Tile/porcelain layout generator: formats, joints, patterns, cuts, grout and glue
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TILEF` | 17 | э | tile / porcelain generator: formats, joints, patterns, alignment, cutting with kerf, factory-edge-only vs offcut reuse, consumption (plumbing 1) |
-| `isTileK` | 36 | э | (building 1, plumbing 1) |
-| `tileCfg` | 37 | э | (building 1, plumbing 1) |
-| `tileDims` | 57 | — |  |
-| `tileLayoutAt` | 62 | — |  |
-| `tileAnchor` | 116 | — | Tile start for a manual point: the joint, the tile centre or the tile corner lies at v |
-| `tileOrigins` | 119 | — |  |
-| `minCutOf` | 133 | — |  |
-| `tileLayout` | 141 | э | (plumbing 1) |
-| `tilePack` | 178 | — | how many tiles the cut pieces really need: the cutting of every piece (blocks/finishes/layout-cut) |
-| `tileMiterLines` | 210 | — | Lines of the zone that get a 45° mitre (запил): the outer corners of the wall on this side, a free wall end, and the reveals of windows and… |
-| `wallEndOuter` | 242 | — | True when the face of side s turns round an outer corner at the wall end (or the wall ends freely there) |
-| `tileGrout` | 277 | э | (plumbing 1) |
-| `tileGlue` | 281 | э | (plumbing 1) |
-| `tileMeshes` | 284 | в |  |
-| `tileSVG` | 317 | — |  |
-| `tilePanel` | 343 | в |  |
+| `TILEF` | 18 | э | tile / porcelain generator: formats, joints, patterns, alignment, cutting with kerf, factory-edge-only vs offcut reuse, consumption (plumbing 1) |
+| `isTileK` | 37 | э | (building 1, plumbing 1) |
+| `tileCfg` | 38 | э | (building 1, plumbing 1) |
+| `tileDims` | 61 | — |  |
+| `tileLayoutAt` | 66 | — |  |
+| `tileAnchor` | 120 | — | Tile start for a manual point: the joint, the tile centre or the tile corner lies at v |
+| `tileOrigins` | 123 | — |  |
+| `minCutOf` | 137 | — |  |
+| `tileLayout` | 145 | э | (plumbing 1) |
+| `tilePack` | 182 | — | how many tiles the cut pieces really need: the cutting of every piece (blocks/finishes/layout-cut) |
+| `tileMiterLines` | 214 | — | Lines of the zone that get a 45° mitre (запил): the outer corners of the wall on this side, a free wall end, and the reveals of windows and… |
+| `wallEndOuter` | 246 | — | True when the face of side s turns round an outer corner at the wall end (or the wall ends freely there) |
+| `tileGrout` | 281 | э | (plumbing 1) |
+| `tileGlue` | 285 | э | (plumbing 1) |
+| `tileMeshes` | 289 | в | 3D of a tiled zone: the glue, the grout and the tiles with the surface (finish, own picture) of the configuration |
+| `tilePics` | 331 | — | Own pictures of the tile face (references of the store of the project) of a tile configuration: [ref] |
+| `tileSVG` | 334 | — |  |
+| `tilePanel` | 360 | в |  |
 
 ### src/blocks/finishes/trims.js (1072 строк)
 
