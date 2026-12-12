@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.203 — mode-spec: одна строка шапки
+
+`styles/zzzzzz-ui-rules.css` раздел 5: в `body.mode-spec` видны `#bMenu`, `#mbar`, `#hr1`; сетка `grid-template-rows: var(--r1) 1fr`, области `'bur mbar hr1' 'stage stage stage'`. Тест 1205.
+
 ## v59.202 — body.mode-spec
 
 `view3d/build.js` `setView` ставит `body.mode-spec`; правила — раздел 5 `styles/zzzzzz-ui-rules.css`; `ui/keyboard.js` — в режиме проходят только Ctrl+Z / Ctrl+Y. Тест 1205.

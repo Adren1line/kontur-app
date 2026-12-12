@@ -1,3 +1,4 @@
+// sp2: the menu strip (burger, menus, undo / redo, checks, catalogue) stays and the burger is level with it; the table starts under it.
 // sp1, in a real browser (playwright): the view «Спецификация» shows nothing but the table and the view switch (body.mode-spec): the menu bar, the rows of
 // level / stage / modes / layers, the row over the field, the palette, the right panel and its button, the «Модель» panel, the drawing row and the modes
 // are hidden and take no room; the table is wider than in the plan; back to «План» everything is as it was; a phone keeps the switch; the drafting keys do nothing
@@ -10,7 +11,7 @@
     };
     K.PRE = 'sp1';
     const H = await K.start();
-    const HIDE = ['#mbar', '#hr1', '#top', '#lvseg', '#stgChip', '#layerChip', '#tools', '#v3bar', '#side', '#sideTog', '#dock', '#tabs', '#cmdline', '#toolsWrap', '#smodes'];
+    const HIDE = ['#top', '#lvseg', '#stgChip', '#layerChip', '#tools', '#v3bar', '#side', '#sideTog', '#dock', '#tabs', '#cmdline', '#toolsWrap', '#smodes'];
     const state = pg =>
       pg.evaluate(hide => {
         const vis = s => {
@@ -22,6 +23,7 @@
         };
         const r = s => document.querySelector(s).getBoundingClientRect();
         return {
+          bar: ['#bMenu', '#mbar', '#hr1', '#bUndo', '#bRedo', '#bIss', '#bCat'].reduce((o, s) => ((o[s] = vis(s) ? r(s).toJSON() : null), o), {}),
           vis: Object.fromEntries(hide.map(s => [s, vis(s)])),
           views: vis('#views'),
           viewsR: r('#views').toJSON(),
@@ -43,7 +45,7 @@
       await pg.waitForTimeout(300);
       const plan = await state(pg);
       ok(!plan.cls, 'no class in the plan');
-      for (const s of ['#mbar', '#top', '#tools', '#toolsWrap', '#smodes']) ok(plan.vis[s], 'in the plan it is visible: ' + s);
+      for (const s of ['#top', '#tools', '#toolsWrap', '#smodes']) ok(plan.vis[s], 'in the plan it is visible: ' + s);
       await pg.click('#views [data-v="spec"]');
       await pg.waitForSelector('#spec table', { timeout: 20000 });
       await pg.waitForTimeout(400);
@@ -51,8 +53,20 @@
       ok(sp.cls, 'body.mode-spec is set');
       for (const s of HIDE) ok(!sp.vis[s], 'hidden in the specification: ' + s);
       ok(sp.views && sp.spec, 'the switch and the table are visible');
-      ok(sp.stage.top < 5 && sp.stage.left < 2 && sp.stage.width >= 1919, 'the field takes the whole width and the top: ' + JSON.stringify(sp.stage));
-      ok(await pg.evaluate(() => document.querySelector('#spec h2').getBoundingClientRect().top < 60), 'the heading starts at the top');
+      for (const s of ['#bMenu', '#mbar', '#hr1', '#bUndo', '#bRedo', '#bIss', '#bCat']) ok(sp.bar[s], 'the menu strip stays: ' + s);
+      const bm = sp.bar['#bMenu'], mb = sp.bar['#mbar'];
+      ok(Math.abs(bm.height - mb.height) <= 1 && Math.abs(bm.top - mb.top) <= 1 && Math.abs(bm.bottom - mb.bottom) <= 1, 'the burger is level with the strip: ' + JSON.stringify([bm, mb]));
+      ok(sp.stage.top >= mb.bottom - 1 && sp.stage.top < mb.bottom + 4 && sp.stage.left < 2 && sp.stage.width >= 1919, 'the field is right under the strip, whole width: ' + JSON.stringify(sp.stage));
+      ok(await pg.evaluate(() => document.querySelector('#spec h2').getBoundingClientRect().top < 110), 'the heading starts right under the strip');
+      // the menus work: «Правка» undoes, the burger opens the file menu
+      await pg.click('#bMenu');
+      await pg.waitForTimeout(300);
+      ok(await pg.evaluate(() => /Сохранить/.test(document.body.innerText)), 'the burger opens the file menu with «Сохранить»');
+      await pg.keyboard.press('Escape');
+      await pg.waitForTimeout(150);
+      if (await pg.evaluate(() => /Сохранить проект/.test(document.body.innerText) && document.querySelector('#bMenu.open'))) await pg.click('#bMenu');
+      await pg.waitForTimeout(300);
+      ok(await pg.evaluate(() => [...document.querySelectorAll('#mbar button')].some(b => /Правка/.test(b.textContent) && b.getBoundingClientRect().width > 0)), 'the «Правка» menu is in the strip');
       ok(sp.stage.bottom <= sp.status.top + 1, 'the field ends above the switch');
       ok(sp.status.height < 40, 'the switch has one row, no empty contour: ' + sp.status.height);
       ok(sp.viewsR.width > 200 && sp.status.width <= sp.viewsR.width + 30, 'the frame fits the switch: ' + sp.status.width + ' vs ' + sp.viewsR.width);
@@ -76,7 +90,7 @@
       await pg.evaluate(() => document.body.classList.remove('mode-spec'));
       await pg.waitForTimeout(200);
       const old = await state(pg);
-      ok(old.vis['#mbar'] && old.vis['#toolsWrap'], 'without the class the old frame is back');
+      ok(old.bar['#mbar'] && old.vis['#toolsWrap'], 'without the class the old frame is back');
       await H.shot(pg, 'before-1920x944');
       await pg.evaluate(() => document.body.classList.add('mode-spec'));
       ok(sp.specW > 0, 'the table is wider than before: ' + sp.specW + ' vs ' + old.specW);
@@ -86,7 +100,7 @@
       await pg.waitForTimeout(400);
       const back = await state(pg);
       ok(!back.cls, 'the class is gone in the plan');
-      for (const s of ['#mbar', '#top', '#tools', '#toolsWrap', '#smodes']) ok(back.vis[s], 'back in the plan: ' + s);
+      for (const s of ['#top', '#tools', '#toolsWrap', '#smodes']) ok(back.vis[s], 'back in the plan: ' + s);
       ok(JSON.stringify(back.status) === JSON.stringify(plan.status), 'the status bar is as it was: ' + JSON.stringify(back.status) + ' ' + JSON.stringify(plan.status));
       ok(JSON.stringify(back.stage) === JSON.stringify(plan.stage), 'the field is as it was');
       // the split and 3D give the frame back as well
@@ -116,9 +130,10 @@
       await ph.waitForTimeout(400);
       const ps = await state(ph);
       ok(ps.views, 'the phone shows the view switch');
+      ok(ps.bar['#bMenu'], 'the phone keeps the burger');
       ok(ps.viewsR.right <= 391 && ps.viewsR.left >= -1, 'the switch is inside the screen: ' + JSON.stringify(ps.viewsR));
-      for (const s of ['#mbar', '#top', '#tools', '#v3bar', '#side', '#dock']) ok(!ps.vis[s], 'phone, hidden: ' + s);
-      ok(ps.spec && ps.stage.width >= 389 && ps.stage.bottom <= ps.status.top + 1, 'the specification fills the screen above the switch: ' + JSON.stringify(ps.stage));
+      for (const s of ['#top', '#tools', '#v3bar', '#side', '#dock']) ok(!ps.vis[s], 'phone, hidden: ' + s);
+      ok(ps.spec && ps.stage.top >= 47 && ps.stage.width >= 389 && ps.stage.bottom <= ps.status.top + 1, 'the specification fills the screen above the switch: ' + JSON.stringify(ps.stage));
       await H.shot(ph, 'phone');
       await ph.evaluate(() => document.querySelector('#views [data-v="plan"]').click());
       await ph.waitForTimeout(300);
