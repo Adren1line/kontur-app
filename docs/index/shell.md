@@ -792,7 +792,7 @@ Wall types dialog
 | `ctConsHTML` | 628 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
 | `ctBind` | 659 | — |  |
 
-### src/ui/workspaces.js (535 строк)
+### src/ui/workspaces.js (538 строк)
 
 Workspaces (which tools are shown), tooltips, help texts, flyouts
 
@@ -800,20 +800,20 @@ Workspaces (which tools are shown), tooltips, help texts, flyouts
 |---|---|---|---|
 | `TT` | 17 | э | (drafting 2, commands 1) |
 | `WSDEF` | 26 | в | Workspaces |
-| `WS` | 138 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
-| `DRAW_ROW` | 147 | в | The always-visible row of the status bar (drawing and editing tools): groups `[caption, tools]` |
-| `TLBL` | 159 | в | Short names of the toolbar buttons (shown next to the icons) |
-| `HELP` | 316 | в |  |
-| `CMDHELP` | 330 | э | (commands 1) |
-| `curWS` | 411 | э | (views 1) |
-| `setWS` | 417 | э | (electrical 1, hvac 1, views 1) |
-| `wsApply` | 432 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
-| `uiHooks.entAdded` | 442 | — |  |
-| `initWsView` | 448 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
-| `toolBtn` | 463 | в |  |
-| `FLY` | 485 | э | (commands 1) |
-| `flyMenu` | 500 | — |  |
-| `defineTools: finish` | 521 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
-| `defineTools: joinwalls` | 525 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
-| `defineTools: pline` | 529 | — | Полилиния: отрезки, дуги, скругление |
-| `defineTools: arc` | 532 | — | Дуга (варианты построения) |
+| `WS` | 139 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
+| `DRAW_ROW` | 148 | в | The always-visible row of the status bar (drawing and editing tools): groups `[caption, tools]` |
+| `TLBL` | 160 | в | Short names of the toolbar buttons (shown next to the icons) |
+| `HELP` | 319 | в |  |
+| `CMDHELP` | 333 | э | (commands 1) |
+| `curWS` | 414 | э | (views 1) |
+| `setWS` | 420 | э | (electrical 1, hvac 1, views 1) |
+| `wsApply` | 435 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
+| `uiHooks.entAdded` | 445 | — |  |
+| `initWsView` | 451 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
+| `toolBtn` | 466 | в |  |
+| `FLY` | 488 | э | (commands 1) |
+| `flyMenu` | 503 | — |  |
+| `defineTools: finish` | 524 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
+| `defineTools: joinwalls` | 528 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
+| `defineTools: pline` | 532 | — | Полилиния: отрезки, дуги, скругление |
+| `defineTools: arc` | 535 | — | Дуга (варианты построения) |

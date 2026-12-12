@@ -17,6 +17,7 @@
     "checks"
   ],
   "files": [
+    "src/blocks/network/cam-calc.js",
     "src/blocks/network/checks-network.js",
     "src/blocks/network/net-3d.js",
     "src/blocks/network/net-data.js",

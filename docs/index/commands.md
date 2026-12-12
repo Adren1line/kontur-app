@@ -81,7 +81,7 @@
 | `ОСТРОВ` | остров, island, полуостров | island | Кухонный остров | Интерьер → Мебель → «Остров» | `mkIsland()` | src/blocks/furniture/kitchen-island.js:1728 | furniture | src/blocks/furniture/kitchen-island.js:1817 |
 | `ОТВЕРСТИЕ В ПЛИТЕ` | shole, проходка, отверстие, гильза | shole | Отверстие в плите (проходка) | Архитектура → Этажи и плиты → «Отверстие» | `mkSHole` | src/blocks/building/slabs/slab-openings.js:200 | building | src/blocks/building/slabs/slab-openings.js:326 |
 | `ОТВОДПРЯМ` | отводпрямоугольный, отводпрям, колено, rectbend | rbend | Отвод прямоугольный 90°/45° | Климат → Прямоугольные детали → «Отвод прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2240 | hvac | src/blocks/hvac/rect-parts.js:32 |
-| `ОТДЕЛКА` | otd, finish, отд, отделка, покраска, краска, панели | finish | Отделка стен: покраска, плитка, панели — на сторону стены или зоной | Интерьер → Отделка → «Отделка» | `mkFinish()` | src/blocks/finishes/finishing.js:769 | finishes | src/blocks/commands/commands.js:1804 |
+| `ОТДЕЛКА` | otd, finish, отд, отделка, покраска, краска, панели | finish | Отделка стен: покраска, плитка, панели — на сторону стены или зоной | Интерьер → Отделка → «Отделка» | `mkFinish()` | src/blocks/finishes/finishing.js:834 | finishes | src/blocks/commands/commands.js:1804 |
 | `ОТМЕНИТЬ` | u, undo, отменить | undo |  | — | `undo()` | src/core/history.js:221 | model | src/blocks/commands/commands.js:1738 |
 | `ОТРЕЗОК` | l, line, отр, отрезок | line | Отрезок | Черчение → Рисование → «Отрезок» | `mkLine` | src/blocks/commands/commands.js:121 | commands | src/blocks/commands/commands.js:1718 |
 | `ПАН` | p, pan, пан | pan | Панорама | — | `mkPan` | src/blocks/commands/commands.js:450 | commands | src/blocks/commands/commands.js:1729 |
@@ -192,4 +192,4 @@
 | `ЭЛЛИПС` | el, ellipse, эл, эллипс | ellipse | Эллипс | — | `mkEllipse` | src/blocks/drafting/draw-commands.js:95 | drafting | src/blocks/drafting/draw-commands.js:546 |
 | `ЭТАЖИ` | level, lv, этаж, этажи | level | Этажи: отметки, добавить, переключить | Архитектура → Этажи и плиты → «Этажи» | `openLevels()` | src/blocks/building/slabs/levels.js:391 | building | src/blocks/building/slabs/levels.js:484 |
 
-Кнопки палитры без своей команды (9): `inquiry`, `lvpanel`, `mesh`, `netsw`, `ont`, `repeater`, `router`, `sheetdraw`, `wap`.
+Кнопки палитры без своей команды (11): `cctv`, `inquiry`, `lvpanel`, `mesh`, `netsw`, `nvr`, `ont`, `repeater`, `router`, `sheetdraw`, `wap`.

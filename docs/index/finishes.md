@@ -23,16 +23,16 @@ What lies along the edges of a ceiling, and what follows from it: - corners of t
 | `ceilJointLen` | 311 | э | Length of the edges a ceiling shares with the ceilings of its joint frame, m (building 1) |
 | `ceilBoardsMesh` | 319 | э | 3D boards as prisms (thickness th, inside the outline) into a mesh builder (building 1) |
 
-### src/blocks/finishes/checks-finishes.js (157 строк)
+### src/blocks/finishes/checks-finishes.js (173 строк)
 
 Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `checkRule('finish-zones')` | 19 | — | порядок 10 |
-| `checkRule('mirror')` | 57 | — | the walk over all elements (sweep 'misc', see checks-building.js) |
-| `checkRule('curtain-niche')` | 67 | — | a curtain rail hidden in a ceiling: the niche is cut out of the ceilings it touches (sweep 'misc') |
-| `checkRule('trim-recessed')` | 116 | — | a recessed plinth / cornice (the groove in the finish): the section must go under the surface and sit on a wall; the sizes of a built-in se… |
+| `checkRule('mirror')` | 73 | — | the walk over all elements (sweep 'misc', see checks-building.js) |
+| `checkRule('curtain-niche')` | 83 | — | a curtain rail hidden in a ceiling: the niche is cut out of the ceilings it touches (sweep 'misc') |
+| `checkRule('trim-recessed')` | 132 | — | a recessed plinth / cornice (the groove in the finish): the section must go under the surface and sit on a wall; the sizes of a built-in se… |
 
 ### src/blocks/finishes/curtains.js (816 строк)
 
@@ -76,69 +76,75 @@ Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/ev
 | `clipHalf` | 128 | — | Clips a convex polygon of [x, y, z, u, v…] points by the half-space s(point) ≥ 0 (s — a function of the point), interpolating all the numbe… |
 | `evrOrnamentAdd` | 149 | в | Adds the ornament of a plinth with a relief to the mesh builder: the module is repeated along every straight run of the path (from its star… |
 
-### src/blocks/finishes/finish-path.js (273 строк)
+### src/blocks/finishes/finish-path.js (282 строк)
 
 The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PANEL_DEF` | 17 | в | Defaults of a panel layout per material key (width along the face, height 0 = whole zone, joint) |
-| `facePath` | 24 | э | Face path of a wall side: { s0, s1, L, at(s, d) → point, out(s) → outward unit vector, xs(s) → wall x or null } (shell 1) |
-| `finAt` | 108 | в | Thickness of the finish on a wall side at s (clamped to the wall) and height z: the face the trims sit on |
-| `zoneSpan` | 117 | в | The developed s range of a zone: a zone reaching a wall end continues around its rounding (unless wrap is off) |
-| `panelGrid` | 125 | в | Panel layout of a zone: columns [sa, sb] along the face and rows [za, zb]; joints of pg mm between panels |
-| `segSplit` | 154 | в | Flat panels cannot cross a bend: a panel is cut at the joins of the straight face and a rounding, and on a curved part into facets no wider… |
-| `zoneSegW` | 172 | в | Width of a segment on a curve for a zone, mm |
-| `zoneBend` | 175 | в | Bending mode of a zone: 'smooth' (bent with the face) or 'seg' (flat facets) |
-| `faceSamples` | 180 | в | s samples of a piece of the face: dense on curved parts (≤ 4°, ≤ 60 mm), the ends only on straight ones |
-| `bevAt` | 200 | — | Point of the face path with the ends of a panel cut along the neighbour wall: bev = { ka, kb } — the shift of the start (sa) and of the end… |
-| `panelMesh` | 210 | в | Adds a panel (s range sa…sb, height za…zb, depth da…db outward) to a mesh builder in world coordinates (z of the wall base added by the cal… |
-| `panelPlan` | 257 | в | Plan outline of a panel band (depth da…db): a closed polygon in world x/y |
+| `PANEL_DEF` | 18 | в | Defaults of a panel layout per material key (width along the face, height 0 = whole zone, joint) |
+| `facePath` | 27 | э | Face path of a wall side: { s0, s1, L, at(s, d) → point, out(s) → outward unit vector, xs(s) → wall x or null } (shell 1) |
+| `finAt` | 111 | в | Thickness of the finish on a wall side at s (clamped to the wall) and height z: the face the trims sit on |
+| `zoneSpan` | 120 | в | The developed s range of a zone: a zone reaching a wall end continues around its rounding (unless wrap is off) |
+| `panelGrid` | 128 | в | Panel layout of a zone: columns [sa, sb] along the face and rows [za, zb]; joints of pg mm between panels |
+| `segSplit` | 163 | в | Flat panels cannot cross a bend: a panel is cut at the joins of the straight face and a rounding, and on a curved part into facets no wider… |
+| `zoneSegW` | 181 | в | Width of a segment on a curve for a zone, mm |
+| `zoneBend` | 184 | в | Bending mode of a zone: 'smooth' (bent with the face) or 'seg' (flat facets) |
+| `faceSamples` | 189 | в | s samples of a piece of the face: dense on curved parts (≤ 4°, ≤ 60 mm), the ends only on straight ones |
+| `bevAt` | 209 | — | Point of the face path with the ends of a panel cut along the neighbour wall: bev = { ka, kb } — the shift of the start (sa) and of the end… |
+| `panelMesh` | 219 | в | Adds a panel (s range sa…sb, height za…zb, depth da…db outward) to a mesh builder in world coordinates (z of the wall base added by the cal… |
+| `panelPlan` | 266 | в | Plan outline of a panel band (depth da…db): a closed polygon in world x/y |
 
-### src/blocks/finishes/finishing.js (1167 строк)
+### src/blocks/finishes/finishing.js (1301 строк)
 
 Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FINM` | 36 | э | wall finishing tool: whole side or zones; panels surface / flush with the build-up; substrate made up from sheet materials; joint profiles… (furniture 2, building 1, plumbing 1) |
-| `subFill` | 83 | — | best set of 1–3 sheets that fills the gap without exceeding it; the rest goes to adhesive / mounting layer |
-| `sideLayers` | 102 | — |  |
-| `zoneCalc` | 106 | э | (building 1, furniture 1) |
-| `zoneOpsRects` | 150 | в |  |
-| `FACE_BLOCKERS` | 159 | э | Elements that stand against a wall face and close part of it, by type:kind → (e) => { poly: world outline, z0, z1 (absolute heights) } \| nu… (plumbing 1) |
-| `sideObstacles` | 166 | э | Covered parts of a wall side — no finish there: walls abutting or crossing the face (T- and X-joints, the inner corners at the ends) and el… (plumbing 1) |
-| `sideObstacles0` | 173 | — |  |
-| `zoneCuts` | 262 | в | Everything a zone does not cover on its side: openings and the covered parts (sideObstacles) |
-| `sideObstArea` | 266 | в | Area of the covered parts of a wall side within the wall (m²) — taken off a whole-side finish |
-| `zoneX` | 277 | — | The x range (wall frame) a zone really covers: a zone that starts or ends at the wall end (x ≤ 5 mm from it) runs to the ridge of an outer… |
-| `bevelRects` | 293 | — | Pieces cut by the abutting walls get their ends along the slanted face of the wall: `x1` / `x0` is moved to the structural face line and ka… |
-| `planPieces` | 307 | — | Pieces of the columns [a, b] seen from above (the walls that cover the whole height of the zone cut them) |
-| `zoneRects` | 313 | э | (building 1) |
-| `zoneArea` | 317 | — |  |
-| `zonesArea` | 320 | в |  |
-| `zoneEdges` | 323 | — |  |
-| `zoneProfLen` | 333 | — |  |
-| `faceFinishAt` | 338 | э | finished surface offset (from the structural face) at a point of a wall side — used for bindings like the flush plate (plumbing 2, furniture 1) |
-| `withZones` | 348 | э | (building 1, views 1) |
-| `bevelBox` | 358 | — | A box whose ends are slanted: the end x moves by ka / kb per mm of depth from the face (wall frame, y — across) |
-| `zoneSurfDesc` | 397 | — | The surface of a zone of a wall for the 3D texture: decorative plaster — grain, veneer panel — grain along the height (z.grain 'h' — across… |
-| `zonesGroup` | 402 | — |  |
-| `zoneFollows` | 472 | — | The face path of a zone, or null when the plain straight build is exact (straight wall, no rounding, no layout) |
-| `zonePieces` | 483 | — | Pieces of a zone in face coordinates (x = s): the panels of its layout (panels) or the whole span, minus openings |
-| `zonePanels` | 500 | — | Panels of a zone for the specification: full panels and cut ones (by area), with the layout |
-| `drawZonesPlan` | 515 | э | (view2d 1) |
-| `zonesSpec` | 574 | в |  |
-| `brush` | 705 | — |  |
-| `wallSideAt` | 720 | э | (building 1) |
-| `applySide` | 735 | — |  |
-| `newZone` | 745 | — |  |
-| `mkFinish` | 769 | э | (commands 1) |
-| `showFinPop` | 887 | — | Shows or hides the floating panel of the finishing brush (a `float` window of the common frame, id finpop); closing it with × ends the comm… |
-| `zonesPanel` | 1000 | э | (shell 1) |
-| `panelLayoutHTML` | 1064 | — | Panel layout of a zone: size, joint, alignment, bending on curves |
-| `surfPanel` | 1090 | — | Row of the surface of a zone (finish; the grain of a veneer) for the panel: plaster, veneer, panels and paint have a finish in 3D |
-| `bindZones` | 1107 | э | (shell 1) |
+| `FINM` | 38 | э | wall finishing tool: whole side or zones; panels surface / flush with the build-up; substrate made up from sheet materials; joint profiles… (furniture 2, building 1, plumbing 1) |
+| `subFill` | 87 | — | best set of 1–3 sheets that fills the gap without exceeding it; the rest goes to adhesive / mounting layer |
+| `sideLayers` | 106 | — |  |
+| `zoneCalc` | 110 | э | (building 1, furniture 1) |
+| `zoneOpsRects` | 157 | в |  |
+| `FACE_BLOCKERS` | 166 | э | Elements that stand against a wall face and close part of it, by type:kind → (e) => { poly: world outline, z0, z1 (absolute heights) } \| nu… (plumbing 1) |
+| `sideObstacles` | 173 | э | Covered parts of a wall side — no finish there: walls abutting or crossing the face (T- and X-joints, the inner corners at the ends) and el… (plumbing 1) |
+| `sideObstacles0` | 180 | — |  |
+| `zoneCuts` | 269 | в | Everything a zone does not cover on its side: openings and the covered parts (sideObstacles) |
+| `sideObstArea` | 273 | в | Area of the covered parts of a wall side within the wall (m²) — taken off a whole-side finish |
+| `zoneX` | 284 | — | The x range (wall frame) a zone really covers: a zone that starts or ends at the wall end (x ≤ 5 mm from it) runs to the ridge of an outer… |
+| `bevelRects` | 300 | — | Pieces cut by the abutting walls get their ends along the slanted face of the wall: `x1` / `x0` is moved to the structural face line and ka… |
+| `planPieces` | 314 | — | Pieces of the columns [a, b] seen from above (the walls that cover the whole height of the zone cut them) |
+| `zoneRects` | 320 | э | (building 1) |
+| `zoneArea` | 324 | — |  |
+| `zonesArea` | 327 | в |  |
+| `zoneEdges` | 330 | — |  |
+| `zoneProfLen` | 340 | — |  |
+| `faceFinishAt` | 345 | э | finished surface offset (from the structural face) at a point of a wall side — used for bindings like the flush plate (plumbing 2, furniture 1) |
+| `withZones` | 355 | э | (building 1, views 1) |
+| `bevelBox` | 365 | — | A box whose ends are slanted: the end x moves by ka / kb per mm of depth from the face (wall frame, y — across) |
+| `zoneSurfDesc` | 404 | — | The surface of a zone of a wall for the 3D texture: decorative plaster — grain, veneer panel — grain along the height (z.grain 'h' — across… |
+| `zonesGroup` | 409 | — |  |
+| `zoneFollows` | 486 | — | The face path of a zone, or null when the plain straight build is exact (straight wall, no rounding, no layout) |
+| `zonePieces` | 497 | — | Pieces of a zone in face coordinates (x = s): the panels of its layout (panels) or the whole span, minus openings |
+| `wpGeo` | 517 | — | Geometry of a wall-panel zone for battens, profiles and the specification: pieces without layout, grid, battens (wpBattens) and runs of the… |
+| `wpZoneInfo` | 534 | в | Offset, battens and profile runs of a wall-panel zone for the checks and tests: null for other zones |
+| `zonePanels` | 549 | — | Panels of a zone for the specification: full panels and cut ones (by area), with the layout |
+| `drawZonesPlan` | 564 | э | (view2d 1) |
+| `zonesSpec` | 633 | в |  |
+| `brush` | 769 | — |  |
+| `wallSideAt` | 784 | э | (building 1) |
+| `applySide` | 799 | — |  |
+| `newZone` | 809 | — |  |
+| `mkFinish` | 834 | э | (commands 1) |
+| `showFinPop` | 952 | — | Shows or hides the floating panel of the finishing brush (a `float` window of the common frame, id finpop); closing it with × ends the comm… |
+| `zonesPanel` | 1067 | э | (shell 1) |
+| `zoneOptsHTML` | 1117 | — | Thickness / mounting / system fields of a zone row of the wall properties (a string of ready markup) |
+| `wpSelHTML` | 1136 | — | System choice and orientation of a wall-panel zone (the kind and the mounting come from the system) |
+| `wpBrushHTML` | 1157 | — | Brush row of the finishing tool for wall panels: the system and the orientation |
+| `wpCalcText` | 1174 | — | The offset of a wall-panel zone from the wall (panel + battens) and what the system leaves to be clarified |
+| `panelLayoutHTML` | 1180 | — | Panel layout of a zone: size, joint, alignment, bending on curves |
+| `surfPanel` | 1206 | — | Row of the surface of a zone (finish; the grain of a veneer) for the panel: plaster, veneer, panels and paint have a finish in 3D |
+| `bindZones` | 1223 | э | (shell 1) |
 
 ### src/blocks/finishes/floor-cover.js (1782 строк)
 

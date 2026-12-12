@@ -7,6 +7,7 @@
 import { MB } from '../../core/mesh.js';
 import { libModel, libModelPut, libModelsOf } from '../catalog/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { camData, camTilt, camZone } from './cam-calc.js';
 import { netModel } from './net-data.js';
 
 const N3_WHITE = '#eef0f2',
@@ -41,6 +42,78 @@ function routerModelParts(mb, rec, m, z, yc, wallish) {
   const k = m.w / rec.meta.w;
   const y0 = wallish ? -rec.meta.backY * k : 0;
   libModelPut(mb, mdl, ['body'], (x, y, zz) => [x * k, y0 + y * k, z - h / 2 + zz * k]);
+}
+/** A camera: a dome (base + dark dome), a bullet (a tube on a bracket) or a PTZ (a head under an arm), turned to the tilt; on a ceiling the base is on the ceiling. Then its field of view on the floor. */
+function camParts(mb, e, m) {
+  const c = camData(e),
+    z = +e.z || 0,
+    t = (camTilt(e) * Math.PI) / 180;
+  const ax = [0, Math.cos(t), -Math.sin(t)];
+  const at = (o, k) => [o[0] + ax[0] * k, o[1] + ax[1] * k, o[2] + ax[2] * k];
+  const ceil = e.mount === 'ceil';
+  const r = Math.max(m.w, m.h) / 2;
+  if (c.form === 'bullet') {
+    const o = ceil ? [0, 0, z + m.h / 2] : [0, 55, z];
+    mb.tag('Кронштейн');
+    if (ceil) mb.cyl(0, 0, z + m.h / 2, z + m.h / 2 + 8, 30, N3_METAL, 20);
+    else mb.tube([0, 0, z], [0, 55, z], 9, N3_METAL, 10);
+    mb.tag('Корпус камеры');
+    mb.tube(at(o, -m.d * 0.3), at(o, m.d * 0.7), m.w / 2, N3_WHITE, 18);
+    mb.tag('Объектив');
+    mb.tube(at(o, m.d * 0.7), at(o, m.d * 0.7 + 3), m.w / 2 - 8, N3_DARK, 18);
+  } else if (c.form === 'ptz') {
+    mb.tag('Кронштейн');
+    if (ceil) mb.cyl(0, 0, z + m.h / 2, z + m.h / 2 + 8, 40, N3_METAL, 20);
+    else mb.tube([0, 0, z + m.h / 2 - 10], [0, 140, z + m.h / 2 - 10], 12, N3_METAL, 10);
+    const y0 = ceil ? 0 : 140;
+    mb.tag('Корпус камеры');
+    mb.cyl(0, y0, z - m.h / 2, z + m.h / 2, r, N3_WHITE, 36);
+    mb.tag('Объектив');
+    mb.cyl(0, y0, z - m.h / 2 - 2, z - m.h / 2 + 30, r * 0.55, N3_DARK, 24);
+  } else {
+    if (ceil) {
+      mb.tag('Основание');
+      mb.cyl(0, 0, z - m.h / 2, z + m.h / 2, r, N3_WHITE, 36);
+      mb.tag('Купол');
+      mb.cyl(0, 0, z - m.h / 2 - 12, z - m.h / 2, r * 0.6, N3_DARK, 28);
+    } else {
+      mb.tag('Основание');
+      mb.tube([0, 0, z], [0, m.d * 0.35, z], r, N3_WHITE, 36);
+      mb.tag('Купол');
+      mb.tube([0, m.d * 0.35, z], at([0, m.d * 0.35, z], m.d * 0.3), r * 0.6, N3_DARK, 28);
+    }
+  }
+  const zn = camZone(e);
+  const c0 = Math.cos(e.rot || 0),
+    s0 = Math.sin(e.rot || 0);
+  const loc = p => {
+    const dx = p.x - e.p.x,
+      dy = p.y - e.p.y;
+    return [dx * c0 + dy * s0, -dx * s0 + dy * c0];
+  };
+  const ap = [0, 0];
+  zn.levels.forEach((l, i) => {
+    const zz = 4 + i * 2,
+      col = l.col;
+    const P2 = p => {
+      const q = loc(p);
+      return [q[0], q[1], zz];
+    };
+    for (let k = 0; k + 1 < l.out.length; k++) {
+      const a = P2(l.out[k]),
+        b = P2(l.out[k + 1]);
+      const tri = l.inn
+        ? [
+            [P2(l.inn[k]), a, b],
+            [P2(l.inn[k]), b, P2(l.inn[k + 1])]
+          ]
+        : [[[ap[0], ap[1], zz], a, b]];
+      for (const T of tri) {
+        mb.tri3(col, T[0], T[1], T[2], 0.22);
+        mb.tri3(col, T[0], T[2], T[1], 0.22);
+      }
+    }
+  });
 }
 /** Builds the meshes of a device into mb (local frame: the mounting surface at y = 0, +y into the room, z absolute); returns nothing. */
 function netParts(mb, e) {
@@ -150,6 +223,20 @@ function netParts(mb, e) {
         mb.box(x - pw / 2, yc + d / 2, z - h / 4, x + pw / 2, yc + d / 2 + 1, z + h / 4, N3_DARK);
         mb.box(x - 1.5, yc + d / 2, z + h / 4 + 1, x + 1.5, yc + d / 2 + 1, z + h / 4 + 4, N3_LED);
       }
+      break;
+    }
+    case 'cam': {
+      camParts(mb, e, m);
+      break;
+    }
+    case 'nvr': {
+      mb.tag('Корпус регистратора');
+      mb.rbox(-w / 2, yc - d / 2, z - h / 2, w / 2, yc + d / 2, z + h / 2, 3, N3_GREY);
+      mb.tag('Передняя панель');
+      mb.box(-w / 2 + 6, yc + d / 2, z - h / 2 + 8, w / 2 - 6, yc + d / 2 + 1, z + h / 2 - 8, N3_DARK);
+      mb.tag('Индикаторы');
+      for (let i = 0; i < 4; i++)
+        mb.box(w / 2 - 40 + i * 8, yc + d / 2, z - 2, w / 2 - 36 + i * 8, yc + d / 2 + 1, z + 2, N3_LED);
       break;
     }
     default: {

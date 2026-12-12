@@ -65,7 +65,7 @@ export function netPoeLoads(G) {
     if (!sw) continue;
     const r = m.get(sw.id);
     r.n++;
-    r.w += w;
+    r.w = Math.round((r.w + w) * 10) / 10;
     r.ids.push(e.id);
   }
   return m;

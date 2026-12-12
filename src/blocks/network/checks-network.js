@@ -10,6 +10,7 @@ import { P, dist, polyCentroid } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { checkRule } from '../checks/index.js';
 import { DEVK } from '../routing/index.js';
+import { CAM_WIFI_MIN, camData, camWifiLevel, camsOf, nvrDays, nvrLoad } from './cam-calc.js';
 import { BANDS, GOOD, netModel, netPorts, netRelayMin } from './net-data.js';
 import { netRelaySpot } from './net-devices.js';
 import { netLineLen } from './net-lines.js';
@@ -25,6 +26,8 @@ const BAD_SHARE = 0.1;
 function sockets() {
   return S.ents.filter(d => d.p && DEVK[d.kind] && DEVK[d.kind].f === 'socket' && DEVK[d.kind].pw > 0);
 }
+/** A device the cables of the access points and cameras lead to: router, switch, low-voltage panel, recorder. */
+const onNet = n => n.kind === 'router' || n.kind === 'switch' || n.kind === 'lvpanel' || n.kind === 'nvr';
 /** Millimetres → metres text with a decimal comma. */
 const mm = wcalcMeters;
 checkRule('net-coverage', {
@@ -70,12 +73,11 @@ checkRule('net-devices', {
     const G = memo('net-graph', netGraph);
     const socks = memo('net-sockets', sockets);
     const poe = memo('net-poe', () => netPoeLoads(G));
-    const onNet = n => n.kind === 'router' || n.kind === 'switch' || n.kind === 'lvpanel';
     const here = G.nets.some(onNet);
     for (const e of G.nets) {
       const m = netModel(e),
         nm = e.label ? `«${e.label}»` : m.n;
-      if (e.kind !== 'lvpanel') {
+      if (e.kind !== 'lvpanel' && e.kind !== 'cam') {
         if (e.pwr === 'poe') {
           if (!m.poe) add(e, 'warn', `${nm}: модель не поддерживает PoE — выберите питание от розетки.`, e.p);
           else if (!netReachable(G, e, n => netModel(n).poeOut > 0).length)
@@ -172,5 +174,84 @@ checkRule('net-devices', {
           `Кабель ${mm(netLineLen(l))} м длиннее ${mm(UTP_MAX)} м (предел витой пары) — поставьте коммутатор или оптику.`,
           l.pts[0]
         );
+  }
+});
+/** Text of a number with a decimal comma, one digit. */
+const f1 = v => v.toFixed(1).replace('.', ',');
+checkRule('net-cameras', {
+  order: 112,
+  run({ add, memo }) {
+    const G = memo('net-graph', netGraph);
+    const socks = memo('net-sockets', sockets);
+    const cams = camsOf(G),
+      nvrs = G.nets.filter(n => n.kind === 'nvr');
+    for (const e of cams) {
+      const m = netModel(e),
+        nm = e.label ? `«${e.label}»` : m.n;
+      const wifi = e.link === 'wifi' && camData(e).wifi;
+      // power: PoE from a switch / a recorder with PoE, or a socket for the adapter
+      if (e.pwr === 'poe') {
+        if (!m.poe) add(e, 'warn', `${nm}: модель не поддерживает PoE — выберите питание от розетки.`, e.p);
+        else if (!netReachable(G, e, n => netModel(n).poeOut > 0).length)
+          add(e, 'warn', `${nm}: камера без питания — нужен кабель (ЛАН) до коммутатора или регистратора с PoE.`, e.p);
+      } else if (!socks.some(s => dist(s.p, e.p) <= 1500))
+        add(
+          e,
+          'warn',
+          `${nm}: камера без питания — рядом (1,5 м) нет розетки; добавьте розетку или переведите на PoE.`,
+          e.p
+        );
+      // data: a cable to the network, or the Wi-Fi level at the place
+      if (wifi) {
+        const v = camWifiLevel(e);
+        const t = x => String(Math.round(x)).replace('-', '−');
+        if (v == null) add(e, 'warn', `${nm}: Wi-Fi — в проекте нет роутера или точки доступа (2,4 ГГц).`, e.p);
+        else if (v < CAM_WIFI_MIN)
+          add(
+            e,
+            'warn',
+            `${nm}: слабый Wi-Fi в месте камеры — ${t(v)} дБм (для видео нужно не хуже −67 дБм); переставьте камеру, поставьте точку доступа или проведите кабель.`,
+            e.p
+          );
+      } else if (e.pwr !== 'poe' && !netReachable(G, e, onNet).length)
+        add(e, 'warn', `${nm}: нет кабеля (ЛАН) до коммутатора, регистратора или роутера — камера без данных.`, e.p);
+      else if (e.pwr === 'poe' && !netReachable(G, e, onNet).length)
+        add(e, 'warn', `${nm}: камера без данных — нет кабеля (ЛАН).`, e.p);
+    }
+    if (cams.length && !nvrs.length)
+      add(
+        cams[0],
+        'info',
+        `Камер ${cams.length}, а видеорегистратора нет — добавьте регистратор, иначе записи не будет.`,
+        cams[0].p
+      );
+    const chTotal = nvrs.reduce((a, n) => a + nvrLoad(G, n).ch, 0);
+    if (nvrs.length && cams.length > chTotal)
+      add(
+        nvrs[0],
+        'warn',
+        `Камер ${cams.length}, а каналов видеорегистраторов ${chTotal} — не хватает ${cams.length - chTotal}.`,
+        nvrs[0].p
+      );
+    for (const n of nvrs) {
+      const L = nvrLoad(G, n),
+        nm = n.label ? `«${n.label}»` : netModel(n).n;
+      if (L.cams.length > L.ch)
+        add(n, 'warn', `${nm}: камер ${L.cams.length}, а каналов ${L.ch} — добавьте регистратор.`, n.p);
+      if (L.mbps > L.inMbps)
+        add(
+          n,
+          'warn',
+          `${nm}: поток камер ${f1(L.mbps)} Мбит/с больше входящей полосы ${L.inMbps} Мбит/с — снизьте битрейт.`,
+          n.p
+        );
+      if (L.cams.length && L.days < nvrDays(n))
+        add(
+          n,
+          'warn',
+          `${nm}: архива хватит на ${f1(Math.floor(L.days * 10) / 10)} сут при записи без пауз, нужно ${nvrDays(n)} — добавьте диск или снизьте битрейт.`,
+          n.p
+        );
+    }
   }
 });

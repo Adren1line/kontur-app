@@ -77,7 +77,7 @@
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:125) | src/ui/layout.js:135 | shell | shell 1 |
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
 | `uiHooks.docPrune` | picPruneDoc (src/blocks/views/pic-store.js:105) | src/blocks/views/pic-store.js:113 | views | io 1 |
-| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:442 | shell | model 1 |
+| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:445 | shell | model 1 |
 | `uiHooks.fileStatus` | (встроена) | src/ui/recovery-ui.js:120 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:99) | src/ui/layout.js:117 | shell | view2d 1 |
 | `uiHooks.flowEpoch` | (встроена) | src/blocks/routing/flow-path.js:181 | routing | view3d 1 |
@@ -265,9 +265,9 @@
 | 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:174 | electrical |
 | 85 | `pendant-height` |  | src/blocks/electrical/checks-electrical.js:173 | electrical |
 | 86 | `air-exchange` |  | src/blocks/hvac/checks-hvac.js:19 | hvac |
-| 88 | `mirror` |  | src/blocks/finishes/checks-finishes.js:57 | finishes |
-| 89 | `curtain-niche` |  | src/blocks/finishes/checks-finishes.js:67 | finishes |
-| 89 | `trim-recessed` |  | src/blocks/finishes/checks-finishes.js:116 | finishes |
+| 88 | `mirror` |  | src/blocks/finishes/checks-finishes.js:73 | finishes |
+| 89 | `curtain-niche` |  | src/blocks/finishes/checks-finishes.js:83 | finishes |
+| 89 | `trim-recessed` |  | src/blocks/finishes/checks-finishes.js:132 | finishes |
 | 89 | `tv` |  | src/blocks/furniture/checks-furniture.js:11 | furniture |
 | 90 | `kitchen` |  | src/blocks/furniture/checks-furniture.js:19 | furniture |
 | 91 | `opening` |  | src/blocks/building/checks-building.js:248 | building |
@@ -276,8 +276,9 @@
 | 94 | `air-conditioners` |  | src/blocks/hvac/checks-hvac.js:25 | hvac |
 | 96 | `hvu-ducts` |  | src/blocks/hvac/checks-hvac.js:32 | hvac |
 | 98 | `stairs` |  | src/blocks/building/checks-building.js:265 | building |
-| 110 | `net-coverage` | да | src/blocks/network/checks-network.js:30 | network |
-| 111 | `net-devices` |  | src/blocks/network/checks-network.js:67 | network |
+| 110 | `net-coverage` | да | src/blocks/network/checks-network.js:33 | network |
+| 111 | `net-devices` |  | src/blocks/network/checks-network.js:70 | network |
+| 112 | `net-cameras` |  | src/blocks/network/checks-network.js:181 | network |
 
 ## Хуки записи XT
 

@@ -30,6 +30,8 @@ import {
   zoneSpan
 } from './finish-path.js';
 import { TILEF, isTileK, tileCfg, tileGlue, tileGrout, tileLayout, tileMeshes, tilePanel } from './tiles.js';
+import { WP_KINDS, WP_MOUNTS, WP_SYS, wpBatt, wpDims, wpNeedsBatten, wpSys, wpUnknown } from './wall-panels-db.js';
+import { wpBattens, wpProfileRuns, wpSpec } from './wall-panels.js';
 
 /* wall finishing tool: whole side or zones; panels surface / flush with the build-up;
    substrate made up from sheet materials; joint profiles on zone borders */
@@ -41,7 +43,9 @@ export const FINM = {
   stone: { n: 'Керамогранит крупноформатный (с клеем)', th: 12 },
   veneer: { n: 'Панель МДФ шпонированная', th: 16, panel: true, col: '#a7764a' },
   mdfp: { n: 'Панель МДФ под покраску', th: 16, panel: true },
-  hpl: { n: 'Панель HPL', th: 10, panel: true, col: '#6d6a66' }
+  hpl: { n: 'Панель HPL', th: 10, panel: true, col: '#6d6a66' },
+  // стеновые панели по системам (wall-panels-db.js): накладные, отступ = панель + обрешётка системы
+  wpanel: { n: 'Стеновые панели', th: 5, panel: true, sys: true, col: '#c9a56b' }
 };
 const JOINT = {
   none: 'Без профиля (стык)',
@@ -105,10 +109,13 @@ function sideLayers(w, side) {
 }
 export function zoneCalc(w, z) {
   const M = FINM[z.k] || FINM.paint;
-  const P = isTileK(z.k) ? +tileCfg(z).t + +tileCfg(z).glue : +z.th > 0 ? +z.th : M.th;
+  const P0 = isTileK(z.k) ? +tileCfg(z).t + +tileCfg(z).glue : +z.th > 0 ? +z.th : M.th;
+  // система панелей: чистовая плоскость = панель + обрешётка; только накладной монтаж
+  const bt = M.sys ? wpBatt(wpSys(z)) : 0,
+    P = P0 + bt;
   const fb = finTh(z.side > 0 ? w.fa : w.fb);
-  if (!M.panel || z.mount !== 'flush')
-    return { M, P, fb, flush: false, outer: P, R: 0, gap: 0, subs: [], rest: 0, short: 0, removed: [] };
+  if (!M.panel || z.mount !== 'flush' || M.sys)
+    return { M, P, pt: P0, bt, fb, flush: false, outer: P, R: 0, gap: 0, subs: [], rest: 0, short: 0, removed: [] };
   let R = 0,
     chase = 0,
     chaseL = null;
@@ -438,7 +445,14 @@ function zonesGroup(w) {
     };
     if (isTileK(z.k)) tileMeshes(mb, w, z, face, s, col);
     else if (!C.M.panel) slab(z.k === 'paint' ? 0.4 : 0, z.k === 'paint' ? 1.2 : C.P, col, `Отделка: ${C.M.n}`);
-    else if (!C.flush) slab(0, C.P, col, `${C.M.n} (накладная)`, true);
+    else if (C.M.sys && !C.flush) {
+      const G = wpGeo(w, z);
+      if (C.bt > 0) {
+        mb2.tag('Обрешётка');
+        for (const r of G.bat.strips) panelMesh(mb2, FP.F, r.x0, r.x1, r.z0, r.z1, 0, C.bt, '#b99a76', false, z0w);
+      }
+      slab(C.bt, C.P, col, `${C.M.n} · ${(wpSys(z) || {}).n || ''}`, true);
+    } else if (!C.flush) slab(0, C.P, col, `${C.M.n} (накладная)`, true);
     else {
       let cur = -C.R;
       for (const it of C.subs) {
@@ -484,7 +498,7 @@ function zonePieces(w, z, FP, panels) {
   const ops = zoneCuts(w, z.side);
   const out = [];
   if (panels && (FINM[z.k] || {}).panel) {
-    const G = panelGrid(z, FP.sa, FP.sb);
+    const G = panelGrid(z, FP.sa, FP.sb, w.h);
     const seg = zoneBend(z) === 'seg';
     for (const [a0, b0] of G.cols)
       for (const [a, b] of seg ? segSplit(FP.F, a0, b0, zoneSegW(z)) : [[a0, b0]])
@@ -496,10 +510,45 @@ function zonePieces(w, z, FP, panels) {
     out.filter(r => r.x1 - r.x0 > 1 && r.z1 - r.z0 > 1)
   );
 }
+/**
+ * Geometry of a wall-panel zone for battens, profiles and the specification: pieces without layout, grid, battens
+ * (wpBattens) and runs of the joint profiles (wpProfileRuns).
+ */
+function wpGeo(w, z) {
+  const FP = zoneFollows(w, z);
+  const pieces = zonePieces(w, z, FP, false);
+  const grid = panelGrid(z, FP.sa, FP.sb, w.h);
+  const bat = wpBattens(z, pieces, FP.sa, FP.sb);
+  const runs = wpProfileRuns(z, {
+    pieces,
+    cuts: zoneCuts(w, z.side),
+    sa: FP.sa,
+    sb: FP.sb,
+    L: wallInfo(w).L,
+    H: w.h,
+    grid
+  });
+  return { FP, pieces, grid, bat, runs };
+}
+/** Offset, battens and profile runs of a wall-panel zone for the checks and tests: null for other zones. */
+export function wpZoneInfo(w, z) {
+  if (!(FINM[z.k] || {}).sys) return null;
+  const C = zoneCalc(w, z),
+    G = wpGeo(w, z);
+  return {
+    S: wpSys(z),
+    offset: C.P,
+    panel: C.pt,
+    batten: C.bt,
+    battens: G.bat,
+    runs: G.runs,
+    unknown: wpUnknown(wpSys(z))
+  };
+}
 /** Panels of a zone for the specification: full panels and cut ones (by area), with the layout. */
 function zonePanels(w, z) {
   const FP = zoneFollows(w, z) || { F: facePath(w, z.side, { ends: 'out' }), sa: zoneX(w, z)[0], sb: zoneX(w, z)[1] };
-  const G = panelGrid(z, FP.sa, FP.sb);
+  const G = panelGrid(z, FP.sa, FP.sb, w.h);
   let full = 0,
     cut = 0;
   for (const [a, b] of G.cols)
@@ -523,7 +572,9 @@ export function drawZonesPlan(w) {
       face = (s * w.th) / 2,
       C = zoneCalc(w, z),
       col = hexOk(z.col) ? z.col : C.M.col || '#e0ddd6';
-    const band = C.flush ? [face - s * C.R, face + s * C.fb] : [face, face + s * Math.max(C.P, 1.5 / view.k)];
+    const band = C.flush
+      ? [face - s * C.R, face + s * C.fb]
+      : [face + s * (C.bt || 0), face + s * Math.max(C.P, 1.5 / view.k)];
     const FP = zoneFollows(w, z);
     if (FP) {
       // along the face: every panel of the layout (joints show), bent or flat
@@ -534,6 +585,14 @@ export function drawZonesPlan(w) {
       const cols = panels
         ? panelGrid(z, FP.sa, FP.sb).cols.flatMap(c => (seg ? segSplit(FP.F, c[0], c[1], zoneSegW(z)) : [c]))
         : [[FP.sa, FP.sb]];
+      // battens of the system: a band between the wall and the panels
+      if (C.bt > 0) {
+        ctx.fillStyle = hexA('#b99a76', 0.9);
+        for (const r of wpGeo(w, z).bat.strips) {
+          pathPoly(panelPlan(FP.F, r.x0, r.x1, 0, C.bt, false));
+          ctx.fill();
+        }
+      }
       ctx.fillStyle = hexA(col, 0.85);
       ctx.strokeStyle = col;
       ctx.lineWidth = 1;
@@ -635,6 +694,11 @@ export function zonesSpec(w, put, fins) {
         r.q += tileGlue(L);
         r.ids.push(w.id);
       });
+      continue;
+    }
+    if (C.M.sys) {
+      const G = wpGeo(w, z);
+      wpSpec(z, { w, A, P: zonePanels(w, z), runs: G.runs, bat: G.bat, ral }, put, fins);
       continue;
     }
     put(
@@ -754,8 +818,9 @@ function newZone(ws, x0, x1, z0, z1, B) {
     k: B.k,
     ral: B.ral || '',
     col: B.col || M.col || '#e0ddd6',
-    th: M.th,
-    mount: M.panel ? B.mount : 'surface',
+    th: M.sys ? (wpSys({ k: B.k, sys: B.sys }) || {}).th || M.th : M.th,
+    mount: M.panel && !M.sys ? B.mount : 'surface',
+    ...(M.sys ? { sys: B.sys || WP_SYS[0].id, orient: B.orient || 'v' } : {}),
     sub: B.sub,
     joint: B.joint,
     ...(isTileK(B.k)
@@ -908,16 +973,18 @@ function showFinPop(on) {
   )}</div>
     <div class="fp-row">${sel('ral', [['', 'Свой цвет'], ...RAL.map(r => [r[0], r[0] + ' ' + r[1]])], B.ral)}<input type="color" data-b="col" value="${hexOk(B.col) ? B.col : '#f1f0ea'}"></div>
     ${
-      M.panel
-        ? `<div class="fp-row">${sel(
-            'mount',
-            [
-              ['flush', 'вровень с отделкой'],
-              ['surface', 'накладная']
-            ],
-            B.mount
-          )}${sel('sub', [...Object.keys(SUBF).map(k => [k, 'добор: ' + k]), ['Авто', 'добор: любые листы']], B.sub)}</div>`
-        : ''
+      M.sys
+        ? wpBrushHTML(B, sel)
+        : M.panel
+          ? `<div class="fp-row">${sel(
+              'mount',
+              [
+                ['flush', 'вровень с отделкой'],
+                ['surface', 'накладная']
+              ],
+              B.mount
+            )}${sel('sub', [...Object.keys(SUBF).map(k => [k, 'добор: ' + k]), ['Авто', 'добор: любые листы']], B.sub)}</div>`
+          : ''
     }
     ${
       isTileK(B.k)
@@ -1011,9 +1078,11 @@ export function zonesPanel(w) {
         ? C.short
           ? `<b class="bad">Не хватает глубины ${fmt(C.short)} мм: снимаемые слои ${fmt(C.R)} мм + отделка ${fmt(C.fb)} мм < панели ${fmt(C.P)} мм — панель выступит. Нужна штроба, толще обшивка или накладной монтаж.</b>`
           : `Снимаем: ${C.removed.map(l => esc(l.m) + ' ' + fmt(l.th)).join(' + ') || '—'}${C.chase ? ` + штроба в основании (${esc(C.chaseL.m)}) ${fmt(C.chase)} мм` : ''} (${fmt(C.R)} мм) + отделка ${fmt(C.fb)} мм − панель ${fmt(C.P)} мм = добор ${fmt(C.gap)} мм → ${C.subs.length ? C.subs.map(x => esc(x[0])).join(' + ') : 'без подложки'}${C.rest ? ` · остаток ${fmt(C.rest)} мм — клей/монтажный слой` : ''}`
-        : C.M.panel
-          ? `Накладная: чистовая плоскость +${fmt(C.P)} мм от стены`
-          : `Слой ${fmt(C.P)} мм`;
+        : C.M.sys
+          ? wpCalcText(z, C)
+          : C.M.panel
+            ? `Накладная: чистовая плоскость +${fmt(C.P)} мм от стены`
+            : `Слой ${fmt(C.P)} мм`;
       return `<div class="zone"><div class="zh"><b>${i + 1}. ${esc(C.M.n)}</b> · сторона ${z.side > 0 ? 'А' : 'Б'} · ${fmt(z.x1 - z.x0)}×${fmt(z.z1 - z.z0)} · ${zoneArea(w, z).toFixed(2)} м²<button class="x" data-zn="${i}:del" title="Удалить зону">×</button></div>
       <div class="zg">${sel(
         'k',
@@ -1027,28 +1096,12 @@ export function zonesPanel(w) {
         ],
         z.side
       )}
-      ${num('x0', 'от')}${num('x1', 'до')}${num('z0', 'низ')}${num('z1', 'верх')}${
-        isTileK(z.k)
-          ? ''
-          : C.M.panel
-            ? num('th', 'толщина') +
-              sel(
-                'mount',
-                [
-                  ['flush', 'вровень'],
-                  ['surface', 'накладная']
-                ],
-                z.mount
-              ) +
-              (z.mount === 'flush'
-                ? sel(
-                    'sub',
-                    [...Object.keys(SUBF).map(k => [k, 'добор: ' + k]), ['Авто', 'добор: любые']],
-                    z.sub || 'Фанера'
-                  )
-                : '')
-            : ''
-      }${sel('joint', Object.entries(JOINT), z.joint || 'none')}${sel(
+      ${num('x0', 'от')}${num('x1', 'до')}${num('z0', 'низ')}${num('z1', 'верх')}${zoneOptsHTML(
+        z,
+        C,
+        sel,
+        num
+      )}${sel('joint', Object.entries(JOINT), z.joint || 'none')}${sel(
         'wrap',
         [
           ['1', 'на скругления'],
@@ -1060,9 +1113,72 @@ export function zonesPanel(w) {
     })
     .join('');
 }
+/** Thickness / mounting / system fields of a zone row of the wall properties (a string of ready markup). */
+function zoneOptsHTML(z, C, sel, num) {
+  if (isTileK(z.k)) return '';
+  if (C.M.sys) return wpSelHTML(z, sel, num);
+  if (!C.M.panel) return '';
+  const mount = sel(
+    'mount',
+    [
+      ['flush', 'вровень'],
+      ['surface', 'накладная']
+    ],
+    z.mount
+  );
+  const sub =
+    z.mount === 'flush'
+      ? sel('sub', [...Object.keys(SUBF).map(k => [k, 'добор: ' + k]), ['Авто', 'добор: любые']], z.sub || 'Фанера')
+      : '';
+  return num('th', 'толщина') + mount + sub;
+}
+/** System choice and orientation of a wall-panel zone (the kind and the mounting come from the system). */
+function wpSelHTML(z, sel, num) {
+  const S = wpSys(z);
+  return (
+    sel(
+      'sys',
+      WP_SYS.map(q => [q.id, `${WP_KINDS[q.kind]} · ${q.n} · ${q.mount ? WP_MOUNTS[q.mount].n : 'монтаж: уточнить'}`]),
+      S.id
+    ) +
+    sel(
+      'orient',
+      [
+        ['v', 'панели вертикально'],
+        ['h', 'панели горизонтально']
+      ],
+      z.orient || 'v'
+    ) +
+    num('th', 'толщина панели') +
+    (wpNeedsBatten(S) ? num('bt', 'обрешётка, мм') + num('bstep', 'шаг обрешётки') + num('bw', 'рейка, ширина') : '')
+  );
+}
+/** Brush row of the finishing tool for wall panels: the system and the orientation. */
+function wpBrushHTML(B, sel) {
+  const sys = sel(
+    'sys',
+    WP_SYS.map(q => [q.id, WP_KINDS[q.kind] + ' · ' + q.n]),
+    B.sys || WP_SYS[0].id
+  );
+  const or = sel(
+    'orient',
+    [
+      ['v', 'вертикально'],
+      ['h', 'горизонтально']
+    ],
+    B.orient || 'v'
+  );
+  return '<div class="fp-row">' + sys + or + '</div>';
+}
+/** The offset of a wall-panel zone from the wall (panel + battens) and what the system leaves to be clarified. */
+function wpCalcText(z, C) {
+  const S = wpSys(z),
+    u = wpUnknown(S);
+  return `Отступ от стены ${fmt(C.P)} мм = панель ${fmt(C.pt)}${C.bt ? ` + обрешётка ${fmt(C.bt)}` : ''}${u.length ? ` · <b class="bad">уточнить: ${esc(u.join(', '))}</b>` : ''}`;
+}
 /** Panel layout of a zone: size, joint, alignment, bending on curves. */
 function panelLayoutHTML(w, z, i) {
-  const D = PANEL_DEF[z.k] || {};
+  const D = { ...(PANEL_DEF[z.k] || {}), ...wpDims(z) };
   const sel = (k, opts, v) =>
     `<select data-zn="${i}:${k}">${opts.map(([a, b]) => `<option value="${esc(a)}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>`;
   const num = (k, l, v, t) =>
@@ -1142,6 +1258,9 @@ export function bindZones(el, w) {
       }
       if (['x0', 'x1', 'z0', 'z1', 'th', 'side', 'pw', 'ph', 'pg', 'segw'].includes(k)) v = parseFloat(v);
       if (!['ral', 'col', 'k', 'mount', 'sub', 'joint', 'palign', 'bend', 'fin', 'grain'].includes(k) && !isFinite(v))
+        if (['x0', 'x1', 'z0', 'z1', 'th', 'side', 'pw', 'ph', 'pg', 'segw', 'bt', 'bstep', 'bw'].includes(k))
+          v = parseFloat(v);
+      if (!['ral', 'col', 'k', 'mount', 'sub', 'joint', 'palign', 'bend', 'sys', 'orient'].includes(k) && !isFinite(v))
         return;
       z[k] = v;
       if (k === 'ral') {
@@ -1158,6 +1277,21 @@ export function bindZones(el, w) {
           z.col = M.col;
           z.ral = '';
         }
+      }
+      // another system / orientation: the layout sizes and the thickness come from the system again
+      if (k === 'sys' || k === 'orient') {
+        delete z.pw;
+        delete z.ph;
+        delete z.pg;
+        const S = wpSys(z);
+        if (k === 'sys' && S && S.th > 0) z.th = S.th;
+      }
+      if (k === 'k' && (FINM[v] || {}).sys) {
+        z.sys = z.sys || WP_SYS[0].id;
+        z.orient = z.orient || 'v';
+        z.mount = 'surface';
+        const S = wpSys(z);
+        if (S && S.th > 0) z.th = S.th;
       }
       if (z.x0 > z.x1) [z.x0, z.x1] = [z.x1, z.x0];
       if (z.z0 > z.z1) [z.z0, z.z1] = [z.z1, z.z0];

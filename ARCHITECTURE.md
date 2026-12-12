@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.205 — wpanel, cam/nvr в net
+
+`finishes/wall-panels-db.js` (`WP_SYS`), `wall-panels.js` (`wpBattens`, `wpProfileRuns`, `wpSpec`), вид `FINM.wpanel` на `panelGrid`; тесты 1206–1207. `network/cam-calc.js` (`camSees`, DORI), виды `net` `cam` / `nvr` (`CAM_MODELS`, `net-data.js`), `netWifiLevel` (`wifi-model.js`), правило `net-cameras`; тесты 1212–1213.
+
 ## v59.204 — surface: процедурные текстуры
 
 `core/surface.js` (дескриптор, UV, параметры `fin`), `view3d/surface.js` (холст, кэш, материал); `mb.surf` / `mb.surfAt` в построителе `MB` (`core/mesh.js`), `gklFaceGroup` (`walls.js`), своя текстура — `S.x.pics` через `pic-store.js`. Тесты 1210–1211.

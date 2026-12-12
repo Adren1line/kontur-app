@@ -165,9 +165,9 @@
 | `src/ui/toolbar.js` | 360 | Toolbar: icons, buttons, snap popup |
 | `src/ui/vault-ui.js` | 237 | The windows of the vault (core/vault.js): the password question at start, the password of an encrypted file, «Защита паролем» — set, change or remove the proje… |
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
-| `src/ui/workspaces.js` | 535 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
+| `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 43 модулей, 16256 строк.
+Итого: 43 модулей, 16259 строк.
 <!-- auto:end -->
 
 ## Инварианты

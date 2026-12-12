@@ -68,7 +68,23 @@ export const NET_KINDS = {
     z: { wall: 1500, desk: 1000 },
     snap: true
   },
-  lvpanel: { n: 'Слаботочный щит', ab: 'ЩС', mounts: ['wall'], mount: 'wall', z: { wall: 1500 }, snap: true }
+  lvpanel: { n: 'Слаботочный щит', ab: 'ЩС', mounts: ['wall'], mount: 'wall', z: { wall: 1500 }, snap: true },
+  cam: {
+    n: 'Камера видеонаблюдения',
+    ab: 'Камера',
+    mounts: ['wall', 'ceil'],
+    mount: 'wall',
+    z: { wall: 2500, ceil: 0 },
+    snap: true
+  },
+  nvr: {
+    n: 'Видеорегистратор',
+    ab: 'NVR',
+    mounts: ['desk', 'wall'],
+    mount: 'desk',
+    z: { desk: 1000, wall: 1500 },
+    snap: false
+  }
 };
 /** Names of the mounts. */
 export const NET_MOUNT = { wall: 'на стене', ceil: 'на потолке', desk: 'на полке / столе', outlet: 'в розетку' };
@@ -327,6 +343,154 @@ export const NET_MODELS = {
     d: 120
   }
 };
+/**
+ * Video surveillance (R13: a camera and a recorder are devices of the network, kinds `cam` / `nvr` of the type `net`). Numbers are the datasheet figures of the manufacturers
+ * (the knowledge base, «Видеонаблюдение — камеры и регистраторы»). Camera: `cam` = { form: dome | bullet | ptz, res: [w, h] px, lenses: [[focal mm, horizontal °, vertical ° or null]],
+ * a lens is [focal mm, horizontal °, vertical ° or null, datasheet DORI distances [detect, observe, recognize, identify] m or null]; zoom: the lens is a zoom between the first and the last entry
+ * (the datasheet gives the DORI only for one end); ir: IR range m, ip, kbps: the highest bit rate of the stream (null — the datasheet does not give it), dc: W from 12 V, wifi: GHz of the built-in
+ * Wi-Fi client or 0, src: the datasheet }; `pw` is the PoE draw (W) of a model with PoE.
+ * Recorder: `nvr` = { ch: channels, inMbps: incoming bandwidth, hdd: bays, hddTb: the biggest disk, src }; PoE ports of the recorder are `poeOut` / `poeW`, LAN ports `ports`.
+ */
+const CAM_MODELS = {
+  'cam-hik-2143g2': {
+    k: 'cam',
+    n: 'Камера купольная 4 Мп Hikvision DS-2CD2143G2-I (2,8 мм), PoE',
+    std: null,
+    b: [],
+    tx: 0,
+    g: 0,
+    poe: true,
+    pw: 6.5,
+    w: 111,
+    h: 85,
+    d: 111,
+    cam: {
+      form: 'dome',
+      res: [2688, 1520],
+      lenses: [
+        [2.8, 103, 55, [67, 26, 13, 6]],
+        [4, 84, 45, [80, 31, 16, 8]]
+      ],
+      ir: 30,
+      ip: 'IP67',
+      kbps: 8000,
+      dc: 5,
+      poeStd: '802.3af, класс 3',
+      wifi: 0,
+      src: 'Hikvision DS-2CD2143G2-I datasheet 20251021'
+    }
+  },
+  'cam-dh-hfw2441s': {
+    k: 'cam',
+    n: 'Камера цилиндрическая 4 Мп Dahua IPC-HFW2441S-S (2,8 мм), PoE',
+    std: null,
+    b: [],
+    tx: 0,
+    g: 0,
+    poe: true,
+    pw: 5.1,
+    w: 70,
+    h: 70,
+    d: 166,
+    cam: {
+      form: 'bullet',
+      res: [2688, 1520],
+      lenses: [[2.8, 95, 52, [63.6, 25.4, 12.7, 6.4]]],
+      ir: 30,
+      ip: 'IP67',
+      kbps: 6144,
+      dc: 4.2,
+      poeStd: '802.3af',
+      wifi: 0,
+      src: 'Dahua DH-IPC-HFW2441S-S-0280B datasheet'
+    }
+  },
+  'cam-hik-2cv2041w': {
+    k: 'cam',
+    n: 'Камера цилиндрическая 4 Мп Wi-Fi Hikvision DS-2CV2041G2-IDW (2,8 мм), 12 В',
+    std: null,
+    b: [],
+    tx: 0,
+    g: 0,
+    w: 73,
+    h: 89,
+    d: 176,
+    cam: {
+      form: 'bullet',
+      res: [2560, 1440],
+      lenses: [
+        [2.8, 97, 53, [63, 25, 12, 6]],
+        [4, 82, 44, [78, 31, 15, 7]]
+      ],
+      ir: 30,
+      ip: 'IP66',
+      kbps: 4096,
+      dc: 6,
+      wifi: 2.4,
+      src: 'Hikvision DS-2CV2041G2-IDW datasheet 20250313'
+    }
+  },
+  'cam-hik-2de2a404': {
+    k: 'cam',
+    n: 'Камера поворотная PTZ 4 Мп Hikvision DS-2DE2A404IWG1-E (4× zoom), PoE',
+    std: null,
+    b: [],
+    tx: 0,
+    g: 0,
+    poe: true,
+    pw: 9.2,
+    w: 131,
+    h: 104,
+    d: 131,
+    cam: {
+      form: 'ptz',
+      res: [2560, 1440],
+      lenses: [
+        [2.8, 99.4, null, null],
+        [12, 32.8, null, [180, 71.4, 36, 18]]
+      ],
+      zoom: true,
+      ir: 20,
+      ip: 'IP66',
+      kbps: null,
+      dc: 0,
+      poeStd: '802.3af',
+      wifi: 0,
+      src: 'Hikvision DS-2DE2A404IWG1-E datasheet 20260606'
+    }
+  },
+  'nvr-hik-7608': {
+    k: 'nvr',
+    n: 'Видеорегистратор 8 каналов Hikvision DS-7608NXI-K2/8P, 8 портов PoE (80 Вт), 2 HDD',
+    std: null,
+    b: [],
+    tx: 0,
+    g: 0,
+    ports: 9,
+    poeOut: 8,
+    poeW: 80,
+    w: 384,
+    h: 52,
+    d: 317,
+    nvr: { ch: 8, inMbps: 80, hdd: 2, hddTb: 16, src: 'Hikvision DS-7608NXI-K2/8P VPro datasheet 20260205' }
+  },
+  'nvr-hik-7616': {
+    k: 'nvr',
+    n: 'Видеорегистратор 16 каналов Hikvision DS-7616NXI-K2/16P, 16 портов PoE (200 Вт), 2 HDD',
+    std: null,
+    b: [],
+    tx: 0,
+    g: 0,
+    ports: 17,
+    poeOut: 16,
+    poeW: 200,
+    w: 384,
+    h: 52,
+    d: 317,
+    nvr: { ch: 16, inMbps: 160, hdd: 2, hddTb: 16, src: 'Hikvision DS-7616NXI-K2/16P VPro datasheet 20260205' }
+  }
+};
+Object.assign(NET_MODELS, CAM_MODELS);
 /** Cables: id → { n: name, u: row of the specification }. */
 export const NET_CABLES = {
   cat6: 'Кабель витая пара U/UTP cat.6, 4×2×0,57, LSZH',
@@ -341,7 +505,17 @@ for (const [id, w] of Object.entries(AP_POE_W)) if (NET_MODELS[id]) NET_MODELS[i
 export function netPorts(e) {
   const m = netModel(e);
   if (m.ports) return m.ports;
-  const by = { router: 5, ont: m.b && m.b.length ? 4 : 1, ap: 1, mesh: 2, repeater: 0, lvpanel: 0, switch: 5 };
+  const by = {
+    router: 5,
+    ont: m.b && m.b.length ? 4 : 1,
+    ap: 1,
+    mesh: 2,
+    repeater: 0,
+    lvpanel: 0,
+    switch: 5,
+    cam: 1,
+    nvr: 1
+  };
   return m.lan != null ? m.lan : (by[m.k] ?? 0);
 }
 /** Number of PoE ports of a switch model (0 for any other device). */

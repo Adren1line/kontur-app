@@ -77,7 +77,7 @@ export function sceneSig() {
   return sig;
 }
 let SC = null;
-/** The scene of the current level: [{ a, b, L, nx, ny, th, z0, z1, A0, A1, ops, bbox }]; cached by sceneSig. */
+/** The scene of the current level: [{ id, ax, ay, bx, by, L, nx, ny, th, z0, z1, A0, A1, ops: [{ s0, s1, z0, z1, L, t (type of the opening) }], bbox }]; cached by sceneSig. */
 export function wifiScene() {
   const sig = sceneSig();
   if (SC && SC.sig === sig) return SC.scene;
@@ -112,7 +112,8 @@ export function wifiScene() {
         s1,
         z0: z0 + (+o.sill || 0),
         z1: z0 + (+o.sill || 0) + (+o.h || 0),
-        L: openingLoss(o)
+        L: openingLoss(o),
+        t: o.type
       }))
     });
   }
@@ -385,6 +386,11 @@ export function bestAt(scene, srcs, band, x, y, z) {
     }
   }
   return { v, k, s: k >= 0 ? srcs[k] : null, sp, spb, kb };
+}
+/** Wi-Fi level (dBm) of the best source of a band at a point of the current level (x, y, z in mm), or null when the band has no source; the client side of a Wi-Fi camera. */
+export function netWifiLevel(band, x, y, z) {
+  const srcs = wifiSources(band);
+  return srcs.length ? bestAt(wifiScene(), srcs, band, x, y, z).v : null;
 }
 /** Level at which a place for a relay counts as «good» (the strong end of the recommended place), dBm. */
 const RELAY_SPOT = -65;

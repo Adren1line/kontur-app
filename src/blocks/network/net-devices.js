@@ -15,6 +15,7 @@ import { TN, XT } from '../../core/xt.js';
 import { defineTools, kw } from '../commands/index.js';
 import { cR, esc, log, xGroups } from '../uikit/index.js';
 import { drawEnt, w2s } from '../view2d/index.js';
+import { camData, camGeom, camKbps, camWifiLevel, camZone, camZoneKey, nvrData, nvrDays, nvrLoad } from './cam-calc.js';
 import { netMesh, netModelsKey } from './net-3d.js';
 import {
   BANDS,
@@ -60,10 +61,16 @@ export function wallSnap(p, reach = 400) {
 export function netDefaults(kind, modelId) {
   const id = modelId && NET_MODELS[modelId] && NET_MODELS[modelId].k === kind ? modelId : modelsOf(kind)[0][0];
   const m = NET_MODELS[id];
+  const cm = m.cam,
+    nm = m.nvr;
   return {
     type: 'net',
     kind,
     model: id,
+    ...(cm
+      ? { lens: 0, fov: cm.lenses[0][1], tilt: 25, kbps: cm.kbps || '', env: 'in', link: cm.wifi ? 'wifi' : 'lan' }
+      : {}),
+    ...(nm ? { hdd: 1, hddTb: 4, days: 14 } : {}),
     std: m.std,
     b24: m.b.includes(2.4),
     b5: m.b.includes(5),
@@ -73,7 +80,7 @@ export function netDefaults(kind, modelId) {
     ch24: 'auto',
     ch5: 'auto',
     pwr: m.poe ? 'poe' : 'outlet',
-    link: 'wifi',
+    ...(cm ? {} : { link: 'wifi' }),
     label: '',
     layer: 'Слаботочка'
   };
@@ -116,11 +123,18 @@ function netGlyph(e, s, r, col) {
       ctx.stroke();
     }
     if (k === 'repeater') ctx.fillRect(s.x - r * 0.3, s.y + r * 0.55, r * 0.6, r * 0.18);
+  } else if (k === 'cam') {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, r * 0.38, 0, TAU);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, r * 0.14, 0, TAU);
+    ctx.fill();
   } else {
     ctx.font = `700 ${Math.max(7, r * 0.7)}px ${TFONT}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(k === 'ont' ? 'ONT' : k === 'switch' ? 'SW' : 'ЩС', s.x, s.y);
+    ctx.fillText(k === 'ont' ? 'ONT' : k === 'switch' ? 'SW' : k === 'nvr' ? 'NVR' : 'ЩС', s.x, s.y);
   }
 }
 /** A better place for a repeater / mesh node that does not work: { p, rot, mount, z, v, from, band } (the point where it hears the best source at about −65 dBm, put at a wall), or null. */
@@ -168,6 +182,8 @@ function infoRows(e) {
         h += `<dt></dt><dd><button class="btn" data-xa="moverelay" title="Точка на линии от «${esc(sp.from)}», где приём около −65 дБм">Переставить сюда: ${fmt(Math.round(sp.p.x))}; ${fmt(Math.round(sp.p.y))} (${dBm(sp.v)})</button></dd>`;
     }
   }
+  if (e.kind === 'cam') h += camRows(e);
+  if (e.kind === 'nvr') h += nvrRows(e);
   if (e.kind !== 'lvpanel' && netPorts(e)) {
     const G = netGraph();
     h += cR('Порты LAN', `занято ${G.ports.get(e.id) || 0} из ${netPorts(e)}`);
@@ -180,6 +196,107 @@ function infoRows(e) {
   }
   if (netPoeDraw(e)) h += cR('Потребляет по PoE', `${netPoeDraw(e)} Вт`);
   return h;
+}
+/** Group of the panel «Камера»: lens, zoom angle, tilt, installation, bit rate, link. */
+function camGroup(e, m) {
+  const c = m.cam;
+  return [
+    'Камера',
+    c.form === 'dome' ? 'купольная' : c.form === 'ptz' ? 'PTZ' : 'цилиндрическая',
+    [
+      ...(c.lenses.length > 1 && !c.zoom
+        ? [['Объектив', 'lens', 's', c.lenses.map((l, i) => [i, `${l[0]} мм (${l[1]}°)`])]]
+        : []),
+      ...(c.zoom ? [['Угол обзора, °', 'fov', 'n']] : []),
+      ['Наклон вниз, °', 'tilt', 'n'],
+      [
+        'Установка',
+        'env',
+        's',
+        [
+          ['in', 'внутри помещения'],
+          ['out', 'снаружи']
+        ]
+      ],
+      ['Поток, кбит/с', 'kbps', 'n'],
+      [
+        'Подключение',
+        'link',
+        's',
+        [['lan', 'кабелем (ЛАН)'], ...(c.wifi ? [['wifi', `по Wi-Fi ${String(c.wifi).replace('.', ',')} ГГц`]] : [])]
+      ]
+    ]
+  ];
+}
+/** Draws the field of view of a camera on the plan: nested polygons of the DORI levels (shadow of the walls inside), the axis; the reach of IR at night as a dashed arc when selected. */
+function drawCamZone(e, s, o) {
+  const z = camZone(e);
+  ctx.save();
+  for (let i = 0; i < z.levels.length; i++) {
+    const l = z.levels[i];
+    if (l.poly.length < 3) continue;
+    ctx.beginPath();
+    l.poly.forEach((p, j) => {
+      const q = w2s(p);
+      j ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = l.col + '30';
+    ctx.fill();
+    // the CAD look of the plan drops translucent tinted fills (render.js «CAD display shim»), so every level also has its outline in its colour
+    ctx.strokeStyle = l.col + (i === 0 ? '90' : 'e0');
+    ctx.lineWidth = i === 3 ? 1.4 : 1;
+    ctx.stroke();
+  }
+  if (o && (o.sel || o.hover)) {
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = 'rgba(255,120,60,.8)';
+    ctx.beginPath();
+    const a = z.g.dir,
+      h = (z.g.fov * Math.PI) / 360,
+      ir = camData(e).ir * 1000 * view.k;
+    ctx.arc(s.x, s.y, ir, a - h, a + h);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.restore();
+}
+/** Rows of the panel of a camera: the field of view, the distances of the DORI levels, the power, the Wi-Fi level at its place. */
+function camRows(e) {
+  const c = camData(e),
+    g = camGeom(e);
+  const f1 = v => v.toFixed(1).replace('.', ',');
+  let h = cR('Угол обзора', `${f1(g.fov)}° по горизонтали, ${f1(g.v)}° по вертикали`);
+  h += cR('Разрешение', `${c.res[0]} × ${c.res[1]}`);
+  for (const l of g.levels) h += cR(`${l.n} (${l.px} px/м)`, `до ${f1(l.d)} м`);
+  if (g.near > 0) h += cR('Мёртвая зона у стены', `до ${f1(g.near / 1000)} м по полу`);
+  h += cR('ИК-подсветка', `до ${c.ir} м, ${c.ip}`);
+  h += cR('Поток', `${camKbps(e)} кбит/с`);
+  if (e.link === 'wifi' && c.wifi) {
+    const v = camWifiLevel(e);
+    h += cR('Wi-Fi в месте камеры', v == null ? 'нет источников' : `${dBm(v)}`);
+  }
+  return h;
+}
+/** Rows of the panel of a recorder: channels, bandwidth, the archive. */
+function nvrRows(e) {
+  const G = netGraph(),
+    L = nvrLoad(G, e);
+  const days = Number.isFinite(L.days)
+    ? `${(Math.floor(L.days * 10) / 10).toFixed(1).replace('.', ',')} сут`
+    : 'нет камер';
+  return (
+    cR('Каналы', `<b class="${L.cams.length > L.ch ? 'bad' : 'ok'}">${L.cams.length} из ${esc(L.ch)}</b>`) +
+    cR(
+      'Входящий поток',
+      `<b class="${L.mbps > L.inMbps ? 'bad' : 'ok'}">${esc(L.mbps.toFixed(1).replace('.', ','))} из ${esc(L.inMbps)} Мбит/с</b>`
+    ) +
+    cR('Диски', `${L.hdd} × ${e.hddTb} ТБ = ${L.tb} ТБ`) +
+    cR(
+      'Архив',
+      `<b class="${L.days < nvrDays(e) ? 'bad' : 'ok'}">${esc(days)}</b> при записи без пауз (нужно ${esc(nvrDays(e))} сут)`
+    )
+  );
 }
 XT.net = {
   layer: 'Слаботочка',
@@ -202,7 +319,8 @@ XT.net = {
     const r = Math.max(8, Math.min(15, 150 * view.k));
     const col = ghost ? C.ghost : o && o.sel ? C.sel : '#62c7f0';
     ctx.save();
-    if (!ghost && o && (o.sel || o.hover))
+    if (e.kind === 'cam') drawCamZone(e, s, o);
+    if (!ghost && o && (o.sel || o.hover) && e.kind !== 'cam')
       for (const b of netBands(e)) {
         ctx.strokeStyle = 'rgba(98,199,240,.45)';
         ctx.setLineDash([6, 4]);
@@ -226,7 +344,7 @@ XT.net = {
     }
     ctx.restore();
   },
-  k3: e => [e.p, e.rot, e.z, e.kind, e.model, e.mount, e.kind === 'router' ? netModelsKey() : 0],
+  k3: e => [e.p, e.rot, e.z, e.kind, e.model, e.mount, e.kind === 'router' ? netModelsKey() : 0, camZoneKey(e)],
   build3: e => netMesh(e),
   name: e => NET_KINDS[e.kind].n,
   group: e => `${NET_KINDS[e.kind].n}: ${netModel(e).n}`,
@@ -256,6 +374,20 @@ XT.net = {
             : [])
         ]
       ],
+      ...(e.kind === 'cam' ? [camGroup(e, m)] : []),
+      ...(e.kind === 'nvr'
+        ? [
+            [
+              'Запись',
+              `${nvrData(e).ch} кан.`,
+              [
+                ['Дисков, шт', 'hdd', 'n'],
+                ['Ёмкость диска, ТБ', 'hddTb', 'n'],
+                ['Глубина архива, сут', 'days', 'n']
+              ]
+            ]
+          ]
+        : []),
       [
         'Установка',
         NET_MOUNT[e.mount] || '',
@@ -309,7 +441,14 @@ XT.net = {
     if (p === 'model') {
       const d = netDefaults(e.kind, e.model);
       for (const k of ['std', 'b24', 'b5', 'b6', 'tx', 'gain', 'pwr']) e[k] = d[k];
+      if (e.kind === 'cam') for (const k of ['lens', 'fov', 'kbps', 'link']) e[k] = d[k];
+      if (e.kind === 'nvr') e.hdd = Math.min(+e.hdd || 1, nvrData(e).hdd);
     }
+    if (p === 'lens' && e.kind === 'cam') {
+      e.lens = +e.lens || 0;
+      e.fov = camData(e).lenses[e.lens][1];
+    }
+    if (p === 'link' && e.kind === 'cam' && e.link === 'wifi' && !camData(e).wifi) e.link = 'lan';
     if (p === 'mount') {
       const K = NET_KINDS[e.kind];
       e.z = e.mount === 'ceil' ? (S.ceil || 2700) - netModel(e).h / 2 : (K.z[e.mount] ?? e.z);
@@ -323,6 +462,32 @@ XT.net = {
       r.q++;
       r.ids.push(e.id);
     });
+    // video surveillance: a bracket / a box for a camera, disks for a recorder
+    if (e.kind === 'cam') {
+      const f = camData(e).form;
+      put(
+        T,
+        'cam-box' + f,
+        {
+          name:
+            f === 'dome'
+              ? 'Монтажная коробка для купольной камеры'
+              : f === 'ptz'
+                ? 'Кронштейн настенный для PTZ-камеры'
+                : 'Кронштейн для цилиндрической камеры с монтажной коробкой',
+          u: 'шт'
+        },
+        r => {
+          r.q++;
+          r.ids.push(e.id);
+        }
+      );
+    }
+    if (e.kind === 'nvr' && +e.hdd > 0)
+      put(T, 'hdd' + e.hddTb, { name: `Жёсткий диск для видеонаблюдения, ${e.hddTb} ТБ`, u: 'шт' }, r => {
+        r.q += +e.hdd;
+        r.ids.push(e.id);
+      });
     // a patch cord between devices that stand next to each other (counted once per pair)
     for (const n of query('net'))
       if (n.id > e.id && n.p && dist(n.p, e.p) < LINK_R)
@@ -374,7 +539,9 @@ const NET_ICON = {
     '<rect x="6" y="5" width="8" height="9" rx="1.5"/><path d="M8 14v3M12 14v3M3.5 4a8 8 0 0 1 0 6M16.5 4a8 8 0 0 0 0 6"/>',
   ont: '<rect x="3" y="6" width="14" height="9" rx="1.5"/><path d="M6 9h.01M9 9h.01M12 9h.01"/><path d="M10 15v3"/>',
   netsw: '<rect x="2" y="7" width="16" height="7" rx="1"/><path d="M5 10v2M8 10v2M11 10v2M14 10v2"/>',
-  lvpanel: '<rect x="4" y="3" width="12" height="14" rx="1"/><path d="M4 8h12M4 13h12M13 15.5h.01"/>'
+  lvpanel: '<rect x="4" y="3" width="12" height="14" rx="1"/><path d="M4 8h12M4 13h12M13 15.5h.01"/>',
+  cctv: '<path d="M3 7h9a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H3z"/><path d="M14 9l4-2v7l-4-2M7 14v3M5 17h4"/>',
+  nvr: '<rect x="2" y="6" width="16" height="8" rx="1"/><circle cx="14" cy="10" r="1.6"/><path d="M5 9h5M5 11h3"/>'
 };
 const NET_DEFS = [
   [
@@ -424,6 +591,22 @@ const NET_DEFS = [
     ['netswitch', 'коммутатор', 'poe', 'свитч'],
     'Коммутатор (с PoE для точек доступа)',
     'Коммутатор: щелчок у стены. Модель с PoE питает точки доступа по кабелю (ЛАН).'
+  ],
+  [
+    'cctv',
+    'cam',
+    'ВИДЕОКАМЕРА',
+    ['cctv', 'видеокамера', 'ipcam', 'видеонаблюдение'],
+    'Камера видеонаблюдения: купольная, цилиндрическая, PTZ',
+    'Камера: щелчок у стены (по умолчанию на высоте 2500 мм) или [Потолок]. Модель — [Модель]; угол, наклон и поворот — в свойствах. Зона обзора с тенью от стен и плотностью пикселей — на плане. Питание PoE или от розетки; кабель (ЛАН) — до коммутатора или регистратора.'
+  ],
+  [
+    'nvr',
+    'nvr',
+    'РЕГИСТРАТОР',
+    ['nvr', 'регистратор', 'видеорегистратор'],
+    'Видеорегистратор (каналы, диски, PoE-порты)',
+    'Видеорегистратор: щелчок на столе или [Стена]. Кабелями (ЛАН) подключите камеры — в свойствах каналы, поток и глубина архива.'
   ],
   [
     'lvpanel',

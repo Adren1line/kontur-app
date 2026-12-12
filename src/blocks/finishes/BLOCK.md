@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/finishes/index.js` (53 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (43 из 96) используются только внутри блока.
+Точка входа блока — `src/blocks/finishes/index.js` (53 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (44 из 97) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -136,12 +136,12 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/finishes/ceiling-edges.js` | 324 | What lies along the edges of a ceiling, and what follows from it: - corners of the outline: rounded, chamfered or notched (a quarter-circle cut out of an outer… |
-| `src/blocks/finishes/checks-finishes.js` | 157 | Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic… |
+| `src/blocks/finishes/checks-finishes.js` | 173 | Checks of the finishes block (docs/validation.js runs them): tile layouts with narrow cuts, flush panels (chase, depth) in the wall zones, mirrors, curtain nic… |
 | `src/blocks/finishes/curtains.js` | 816 | Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,… |
 | `src/blocks/finishes/evroplast-db.js` | 20 | Сечения карнизов, плинтусов и молдингов Европласт (162 артикулов): генерируется tools/evroplast-profiles.js из DXF (models/inbox/evroplast) и models/src/interi… |
 | `src/blocks/finishes/evroplast.js` | 205 | Library of cornice, plinth and molding sections of Evroplast (from DXF, tools/evroplast-profiles.js): read-only profiles of the kind «trim» that are not stored… |
-| `src/blocks/finishes/finish-path.js` | 273 | The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face |
-| `src/blocks/finishes/finishing.js` | 1167 | Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool |
+| `src/blocks/finishes/finish-path.js` | 282 | The face a wall finish lies on, as a developed strip: s runs along the face (mm), d is the depth outward from the structural face |
+| `src/blocks/finishes/finishing.js` | 1301 | Wall finishing: whole sides or zones, panels, areas and edges for the specification, the finishing tool |
 | `src/blocks/finishes/floor-cover.js` | 1782 | Floor coverings of a floor zone (floorz.cover): materials with their standard formats, layout generator (deck with offsets, English 1/2, 1/3, classic / double… |
 | `src/blocks/finishes/layout-cut.js` | 280 | Cutting of tiles (wall tiles, floor tiles and porcelain, planks) for a layout: which tile each cut piece comes from, where in that tile it lies, and what goes… |
 | `src/blocks/finishes/layout-view.js` | 719 | «Раскладка детально» — the layout of a tiled wall zone or a floor covering on one page, the way a master reads it: the outline of the surface, the layout schem… |
@@ -154,7 +154,7 @@
 | `src/blocks/finishes/trims.js` | 1072 | Transition elements: plinths, shadow gaps, cornices |
 | `src/blocks/finishes/ved-finishes.js` | 215 | Source of ведомостей «Ведомость отделки помещений»: по помещению — покрытие пола (материал, раскладка, размер), стяжка, потолки (registry blocks/spec/ved-model) |
 
-Итого: 18 модулей, 10192 строк.
+Итого: 18 модулей, 10351 строк.
 <!-- auto:end -->
 
 ## Инварианты

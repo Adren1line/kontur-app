@@ -973,6 +973,12 @@
   "382-net-levels.test.js": [
     "network"
   ],
+  "1212-cctv-cameras.test.js": [
+    "network"
+  ],
+  "1213-cctv-browser.test.js": [
+    "network"
+  ],
   "350-rot-corner-widget-browser.test.js": [
     "shell",
     "view2d"
@@ -2315,5 +2321,12 @@
     "building",
     "views",
     "geometry"
+  ],
+  "1206-wall-panels.test.js": [
+    "finishes"
+  ],
+  "1207-wall-panels-browser.test.js": [
+    "finishes",
+    "view3d"
   ]
 }

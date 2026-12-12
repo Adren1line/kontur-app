@@ -12,12 +12,15 @@
 import { P, add, dot, mul, nrm, sub } from '../../core/geom.js';
 import { arcOf, arcPt, joinsAll, wallFaceRounds, wallInfo } from '../building/index.js';
 import { faceFinishAt } from './finishing.js';
+import { wpDims, wpSys } from './wall-panels-db.js';
 
 /** Defaults of a panel layout per material key (width along the face, height 0 = whole zone, joint). */
 export const PANEL_DEF = {
   veneer: { pw: 1200, ph: 0, pg: 0, bend: 'smooth' },
   mdfp: { pw: 1200, ph: 0, pg: 0, bend: 'smooth' },
-  hpl: { pw: 1300, ph: 0, pg: 4, bend: 'seg' }
+  hpl: { pw: 1300, ph: 0, pg: 4, bend: 'seg' },
+  // стеновые панели по системам: размеры берёт wpDims (wall-panels-db.js), это умолчание, если система их не называет
+  wpanel: { pw: 1200, ph: 0, pg: 0, bend: 'seg' }
 };
 
 /** Face path of a wall side: { s0, s1, L, at(s, d) → point, out(s) → outward unit vector, xs(s) → wall x or null }. */
@@ -122,8 +125,8 @@ export function zoneSpan(F, z) {
 }
 
 /** Panel layout of a zone: columns [sa, sb] along the face and rows [za, zb]; joints of pg mm between panels. */
-export function panelGrid(z, sa, sb) {
-  const D = PANEL_DEF[z.k] || { pw: 1200, ph: 0, pg: 0 };
+export function panelGrid(z, sa, sb, H) {
+  const D = { ...(PANEL_DEF[z.k] || { pw: 1200, ph: 0, pg: 0 }), ...wpDims(z) };
   const pw = +z.pw > 50 ? +z.pw : D.pw,
     ph = +z.ph > 50 ? +z.ph : D.ph,
     pg = z.pg != null && isFinite(+z.pg) ? Math.max(0, +z.pg) : D.pg;
@@ -141,9 +144,15 @@ export function panelGrid(z, sa, sb) {
     if (b - a > 1) cols.push([a, b]);
   }
   const rows = [];
+  // зазор системы до пола и потолка (стыки с плинтусом и потолком)
+  const S = wpSys(z),
+    gf = S && S.gap && z.z0 <= 5 ? +S.gap.floor || 0 : 0,
+    gc = S && S.gap && H > 0 && z.z1 >= H - 5 ? +S.gap.ceil || 0 : 0;
+  const r0 = z.z0 + gf,
+    r1 = z.z1 - gc;
   if (ph > 0) {
-    for (let zc = z.z0; zc < z.z1 - 1; zc += ph + pg) rows.push([zc, Math.min(z.z1, zc + ph)]);
-  } else rows.push([z.z0, z.z1]);
+    for (let zc = r0; zc < r1 - 1; zc += ph + pg) rows.push([zc, Math.min(r1, zc + ph)]);
+  } else rows.push([r0, r1]);
   return { cols, rows, pw, ph, pg };
 }
 

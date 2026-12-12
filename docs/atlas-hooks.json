@@ -1038,6 +1038,24 @@
       "from": "src/blocks/electrical/BLOCK.md, «Типовые задачи»"
     },
     {
+      "id": "nav-finishes-wallpanels",
+      "target": {
+        "kind": "block",
+        "name": "finishes"
+      },
+      "title": "Стеновые панели: новая система, обрешётка, профили, крепёж, отступ от стены",
+      "when": "Стеновые панели: новая система, обрешётка, профили, крепёж, отступ от стены",
+      "where": "src/blocks/finishes/wall-panels-db.js, wall-panels.js, finishing.js (zoneCalc, wpGeo, zonesGroup, zonesSpec)",
+      "how": "вид зоны `wpanel` (`FINM.wpanel`, `sys: true`), поля зоны `sys`, `orient` ('v'/'h'), `bt` / `bstep` / `bw` (числа, которых нет в источнике системы). Новая система — запись в `WP_SYS` (`wall-panels-db.js`, числа только из источника, нет — `null` = «уточнить»); размеры раскладки берёт `wpDims` в `panelGrid`; отступ от стены `zoneCalc` = панель + обрешётка (`faceFinishAt` отдаёт его плинтусам и приборам); обрешётка и профили — `wpBattens` / `wpProfileRuns`, строки спецификации — `wpSpec`; замечания — правило `finish-zones` (`checks-finishes.js`). Тесты 1206, 1207",
+      "tests": [
+        "1206-wall-panels.test.js",
+        "1207-wall-panels-browser.test.js"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "docs/NAVIGATION.md, «Готовые ответы»"
+    },
+    {
       "id": "finishes-task-1",
       "target": {
         "kind": "block",
@@ -4575,6 +4593,27 @@
       ],
       "nav": true,
       "from": "mt1, 2026-12-12"
+    },
+    {
+      "id": "nav-net-cctv",
+      "target": {
+        "kind": "block",
+        "name": "network"
+      },
+      "title": "Видеонаблюдение: камера и регистратор — виды сетевого устройства",
+      "when": "Камера видеонаблюдения; видеорегистратор; зона обзора камеры; плотность пикселей, DORI; архив регистратора; PoE-бюджет камер; слабый Wi-Fi камеры; добавить модель камеры или регистратора",
+      "where": "src/blocks/network/net-data.js (CAM_MODELS — модели данными, NET_KINDS cam / nvr), cam-calc.js (зона, camSees, DORI, nvrLoad), net-devices.js (drawCamZone, camGroup, команды ВИДЕОКАМЕРА / РЕГИСТРАТОР), net-3d.js (camParts, зона на полу), checks-network.js (правило net-cameras, order 112)",
+      "how": "Камера и регистратор — не новый тип, а kind `cam` / `nvr` типа `net` (R13): PoE, порты, граф кабелей, кабель netline, спецификация, проверки питания — готовые. Новая модель — запись в `CAM_MODELS` (числа только из даташита; линзы `[фокус, угол H, угол V, DORI]`; без DORI в даташите — расчёт по матрице). Зона: `camZone(e)` (кэш по `sceneSig`; стены из `wifiScene()`, окно и проём прозрачны, дверь нет; высота цели 1500 мм); точка: `camSees(e, x, y)`. На плане CAD-режим отбрасывает полупрозрачные заливки (render.js, CAD display shim) — рисуй контуры. Архив — `nvrLoad(G, nvr)`. Wi-Fi камеры — `netWifiLevel` (wifi-model). Тест: `1212-cctv-cameras`, снимки `1213-cctv-browser` (рабочий набор «Эл.»: `#wsbar button[data-ws=elec]`).",
+      "nav": true,
+      "tests": [
+        "1212-cctv-cameras.test.js",
+        "1213-cctv-browser.test.js"
+      ],
+      "rules": [
+        "R13",
+        "R14"
+      ],
+      "from": "cc1"
     }
   ]
 }

@@ -11,7 +11,7 @@ import { XT } from '../../core/xt.js';
 import { ceilFrameEdges, wallInfo } from '../building/index.js';
 import { checkRule } from '../checks/index.js';
 import { nicheTop } from './ceiling-edges.js';
-import { zoneCalc } from './finishing.js';
+import { wpZoneInfo, zoneCalc } from './finishing.js';
 import { mirrorChecks } from './mirrors.js';
 import { isTileK, tileLayout } from './tiles.js';
 import { trimCanRecess, trimProfiles, trimRecess } from './trims.js';
@@ -31,6 +31,22 @@ checkRule('finish-zones', {
               w,
               'warn',
               `Раскладка ${L.W}×${L.H}: узких подрезок ${L.slivers} (< ${L.c.minCut} мм). Смените привязку (авто / по центру шва) или формат.`,
+              zp
+            );
+        }
+        if (C.M.sys) {
+          const I = wpZoneInfo(w, z);
+          add_(
+            w,
+            'info',
+            `Стеновые панели (${I.S.n}): отступ от стены ${fmt(I.offset)} мм — внутренний размер помещения у этой стены меньше на столько же.`,
+            zp
+          );
+          if (I.unknown.length)
+            add_(
+              w,
+              'warn',
+              `Стеновые панели (${I.S.n}): в системе не заданы — ${I.unknown.join(', ')}. Уточните по документации производителя; расчёт этих чисел не выдумывает.`,
               zp
             );
         }

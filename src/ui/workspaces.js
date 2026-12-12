@@ -73,7 +73,8 @@ export const WSDEF = [
       ['Свет', ['light', 'track', 'tmod', 'ledline', 'lcalc']],
       ['Щит и кабели', ['eq', 'wire']],
       ['Wi-Fi', ['wap', 'router', 'mesh', 'repeater', 'wcalc']],
-      ['Слаботочка', ['ont', 'netsw', 'lvpanel', 'netline']]
+      ['Слаботочка', ['ont', 'netsw', 'lvpanel', 'netline']],
+      ['Видео', ['cctv', 'nvr']]
     ]
   },
   {
@@ -234,6 +235,8 @@ export const TLBL = {
   netsw: 'Коммутатор',
   lvpanel: 'Слаботочный щит',
   netline: 'Кабель ЛАН',
+  cctv: 'Видеокамера',
+  nvr: 'Регистратор',
   eq: 'Щит',
   wire: 'Провод',
   pipe: 'Труба',
