@@ -158,7 +158,7 @@ const PROFS = {
 /** Brackets connecting a frame to the base wall (rigidity of linings and «наросты»). maxGap — max gap, mm. */
 export const BRK = {
   none: { n: 'Нет (каркас стоит свободно)' },
-  direct: { n: 'Подвес прямой П-образный', maxGap: 120, kg: 0.06, dowel: 2, screw: 2 },
+  direct: { n: 'Подвес прямой П-образный', maxGap: 120, kg: 0.06, dowel: 2, screw: 4 },
   director: { n: 'Кронштейн-директор (Г-образный, регулируемый)', maxGap: 200, kg: 0.12, dowel: 2, screw: 2 },
   long: { n: 'Кронштейн удлинённый / из ПН (большой зазор)', maxGap: 400, kg: 0.25, dowel: 2, screw: 4 },
   vibro: { n: 'Виброподвес (акустический)', maxGap: 120, kg: 0.1, dowel: 1, screw: 2 }

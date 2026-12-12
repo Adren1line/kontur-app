@@ -1478,6 +1478,10 @@
     "catalog",
     "view3d"
   ],
+  "1216-gp1-frame-stock.test.js": [
+    "building",
+    "catalog"
+  ],
   "830-knauf-frame-models.test.js": [
     "building",
     "catalog"
@@ -2340,5 +2344,9 @@
   "1215-sound-section-browser.test.js": [
     "building",
     "view3d"
+  ],
+  "1217-eng-view-one-generation-browser.test.js": [
+    "view3d",
+    "views"
   ]
 }

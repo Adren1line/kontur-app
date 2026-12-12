@@ -9,6 +9,8 @@ import { MB } from '../../core/mesh.js';
 import { XT } from '../../core/xt.js';
 import { labelsApart, odAxis } from '../../ui/object-dialog.js';
 import {
+  HANGER_H,
+  HANGER_W,
   KN,
   MATS,
   SHEETS,
@@ -296,8 +298,8 @@ function wallPie3D(t) {
               [1, 0, 0],
               [0, 0, 1],
               [0, Math.sign(y0 - yw) || 1, 0],
-              62 / 104,
-              Math.min(1.3, Math.max(0.3, gap / 101))
+              62 / HANGER_W,
+              Math.min(1.3, Math.max(0.3, gap / HANGER_H))
             ) || mb.box(x - 10, yw, z, x + 60, y0, z + 3, '#9aa1a9');
           }
       }

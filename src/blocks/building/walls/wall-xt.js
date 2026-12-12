@@ -20,6 +20,7 @@ import { boxesGroup } from '../../view3d/index.js';
 import { opOutline, openingFills, prismXZ } from '../openings/openings.js';
 import { wallCapSig, wallCapSplit, wallSetH } from '../slabs/wall-cap.js';
 import { stairClampXF, stairSig, stairSplit } from '../stairs/stairs.js';
+import { STOCK_MAX, profMass } from './profile-stock.js';
 import { arcOf, arcPrism, arcPt, sagittaThrough } from './wall-arc.js';
 import { wallTie } from './wall-tie.js';
 import { KN, MATS, SHEETS, computeType, typeOf } from './wall-types.js';
@@ -329,14 +330,67 @@ XT.wall = {
             }
           );
       if (G.hasFrame) {
-        put(S_, 'ps' + G.studName + G.psStock, { name: `Профиль ${G.studName}, L=${G.psStock}`, u: 'шт' }, r => {
-          r.q += G.psCount;
-          r.ids.push(e.id);
-        });
-        put(S_, 'pn' + G.trackName, { name: `Профиль ${G.trackName}, L=3000`, u: 'шт' }, r => {
-          r.q += G.pnCount;
-          r.ids.push(e.id);
-        });
+        // bars of standard lengths (profile-stock.js): «шт × длина», the metres are for reference; a taller wall is spliced with a connector
+        put(
+          S_,
+          'ps' + G.studName + G.psStock,
+          {
+            name: `Профиль ${G.studName}, L=${G.psStock} (справочно ${G.psPlan.metres.toFixed(1).replace('.', ',')} п. м)`,
+            u: 'шт'
+          },
+          r => {
+            r.q += G.psCount;
+            r.ids.push(e.id);
+          }
+        );
+        put(
+          S_,
+          'pn' + G.trackName + G.pnStock,
+          {
+            name: `Профиль ${G.trackName}, L=${G.pnStock} (справочно ${G.pnPlan.metres.toFixed(1).replace('.', ',')} п. м)`,
+            u: 'шт'
+          },
+          r => {
+            r.q += G.pnCount;
+            r.ids.push(e.id);
+          }
+        );
+        for (const [pl, nm] of [
+          [G.psPlan, G.studName],
+          [G.pnPlan, G.trackName]
+        ])
+          if (pl.spl)
+            put(
+              S_,
+              'spl' + nm,
+              {
+                name: `Соединитель профилей ${nm} — наращивание выше ${STOCK_MAX} мм (длина нахлёста — уточнить)`,
+                u: 'шт'
+              },
+              r => {
+                r.q += pl.spl;
+                r.ids.push(e.id);
+              }
+            );
+        for (const [pl, nm, k] of [
+          [G.psPlan, G.studName, 'ps'],
+          [G.pnPlan, G.trackName, 'pn']
+        ]) {
+          const kg = profMass(nm);
+          if (kg && pl.n)
+            put(
+              S_,
+              'mass' + k + nm,
+              {
+                name: `Масса профиля ${nm}, кг (по таблице: ${String(kg).replace('.', ',')} кг/м × длина хлыстов)`,
+                u: 'кг'
+              },
+              r => {
+                r.q = Math.round((r.q + kg * pl.metres) * 100) / 100;
+                r.ids.push(e.id);
+              }
+            );
+        }
         if (G.bentL)
           put(
             S_,
@@ -386,8 +440,17 @@ XT.wall = {
             r.q += G.ps2N;
             r.ids.push(e.id);
           });
-        put(S_, 'dw', { name: 'Дюбель-гвоздь для ПН (шаг ≤1000)', u: 'шт' }, r => {
-          r.q += G.dowels;
+        put(
+          S_,
+          'dw',
+          { name: 'Дюбель-гвоздь для ПН (шаг 500, на каждом отрезке направляющей пол / потолок)', u: 'шт' },
+          r => {
+            r.q += G.dowels;
+            r.ids.push(e.id);
+          }
+        );
+        put(S_, 'sl', { name: 'Лента уплотнительная — по длине направляющих', u: 'м' }, r => {
+          r.q = Math.round((r.q + G.pnLen / 1000) * 10) / 10;
           r.ids.push(e.id);
         });
       }

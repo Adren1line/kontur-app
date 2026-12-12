@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view3d/index.js` (74 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (29 из 103) используются только внутри блока.
+Точка входа блока — `src/blocks/view3d/index.js` (75 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (29 из 104) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -110,6 +110,7 @@
 | `V3` | `src/blocks/view3d/scene.js` | shell (6), views (6), building (3), commands (2), drafting (1), furniture (1) |
 | `vertGroups` | `src/blocks/view3d/scene.js` | view2d (1) |
 | `capFillRule` | `src/blocks/view3d/section-caps.js` | views (2) |
+| `cull3Stat` | `src/blocks/view3d/section-caps.js` | shell (1) |
 | `renderScene` | `src/blocks/view3d/section-caps.js` | views (1) |
 
 ## Зависимости
@@ -158,7 +159,7 @@
 |---|---|---|
 | `src/blocks/view3d/build.js` | 1288 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 382 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
-| `src/blocks/view3d/flow-fx.js` | 872 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
+| `src/blocks/view3d/flow-fx.js` | 880 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
 | `src/blocks/view3d/hover-fx.js` | 69 | Подсветка объекта «под прицелом» (перекрестие AR): материал объекта заменяется светящимся, поверх контура рисуются рёбра без проверки глубины |
 | `src/blocks/view3d/index.js` | 65 | Публичный API блока view3d; генерируется tools/imports.js — не править вручную |
@@ -166,10 +167,10 @@
 | `src/blocks/view3d/placing.js` | 365 | Drawing and placing in 3D: points from surfaces or the work plane |
 | `src/blocks/view3d/quality.js` | 61 | 3D surface quality: automatic by camera distance or fixed |
 | `src/blocks/view3d/scene.js` | 810 | three.js scene, materials, mesh groups, 3D view state |
-| `src/blocks/view3d/section-caps.js` | 583 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
+| `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 283 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 12 модулей, 5137 строк.
+Итого: 12 модулей, 5236 строк.
 <!-- auto:end -->
 
 ## Инварианты

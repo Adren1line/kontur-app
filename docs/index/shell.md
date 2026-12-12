@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1050 строк)
+### src/app/boot.js (1052 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 417 | — |  |
-| `uiHooks.redraw` | 879 | — |  |
+| `xBoot` | 418 | — |  |
+| `uiHooks.redraw` | 881 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -307,7 +307,7 @@ Engineering dialog (groups, panel, collector)
 | `defineTools: coll` | 377 | — |  |
 | `initMepDialog` | 390 | в | Wires this module to the page (the buttons that open the windows; the windows themselves are built on first open) |
 
-### src/ui/object-dialog.js (573 строк)
+### src/ui/object-dialog.js (579 строк)
 
 Object settings dialog: form + 3D / exploded preview
 
@@ -326,13 +326,13 @@ Object settings dialog: form + 3D / exploded preview
 | `odFit` | 322 | — |  |
 | `odRender` | 342 | — |  |
 | `odFormHtml` | 357 | — |  |
-| `odBindForm` | 380 | — |  |
-| `odBarHtml` | 397 | — |  |
-| `odBindBar` | 413 | — |  |
-| `od2d` | 442 | — |  |
-| `bindXA` | 533 | в |  |
-| `labelsApart` | 556 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
-| `odAxis` | 571 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
+| `odBindForm` | 386 | — |  |
+| `odBarHtml` | 403 | — |  |
+| `odBindBar` | 419 | — |  |
+| `od2d` | 448 | — |  |
+| `bindXA` | 539 | в |  |
+| `labelsApart` | 562 | э | Labels of the parts over a 3D view, moved apart: a label that would cover another drops a row lower (approximate box: 6.5 px a letter at 11… (views 1) |
+| `odAxis` | 577 | э | Axis along which the parts of an element are exploded in the object dialog (views 1) |
 
 ### src/ui/palette.js (319 строк)
 

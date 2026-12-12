@@ -368,8 +368,14 @@ function odFormHtml(e) {
             `${l.count} л. ${esc((SHEETS[l.sheet] || { n: l.sheet }).n)} (${l.pieces.length} кусков)`
           );
       h +=
-        cR('Стойки ПС ' + G.prof, `${G.studs.length * G.fr} шт → ${G.psCount} × L${G.psStock}`) +
-        cR('Направляющие ПН', `${(G.pnLen / 1000).toFixed(1)} м → ${G.pnCount} × L3000`) +
+        cR(
+          'Стойки ' + G.studName,
+          `${G.studs.length * G.fr} шт → ${G.psCount} × L${G.psStock}${G.psPlan.spl ? ` + ${G.psPlan.spl} нарощ. (соединитель)` : ''}`
+        ) +
+        cR('Направляющие ' + G.trackName, `${(G.pnLen / 1000).toFixed(1)} м → ${G.pnCount} × L${G.pnStock}`) +
+        (G.psPlan.spl || G.pnPlan.spl
+          ? cR('Наращивание', 'выше 4500 мм — соединитель профилей, длина нахлёста не задана (уточнить)')
+          : '') +
         (G.doorStuds ? cR('Стойки у дверей', `${G.doorStuds} — усилить брусом или UA`) : '');
     }
   } else if (XT[e.type] && (XT[e.type].dialogPanel || XT[e.type].panel))

@@ -3,6 +3,8 @@
  *
  * GKL sheet layout and stock packing for partitions and ceilings.
  */
+import { STOCK_MAX, stdStock } from './profile-stock.js';
+
 /* ---------- sheet layout (ГКЛ 1200 × L) — simplified, piece-based ---------- */
 export const SH_LEN = [2000, 2500, 2700, 3000],
   SH_W = 1200,
@@ -113,9 +115,9 @@ export function packSheets(pieces, Ls) {
   }
   return n + sb.length;
 }
-const PS_STOCK = [2750, 3000, 4000];
+/** Standard bar length for a stud of height h (STOCK_STD: 2750 / 3000 / 4000 / 4500); a taller wall takes the longest bar and is spliced (profile-stock.js barPlan). */
 export function studStock(h) {
-  return PS_STOCK.find(l => l >= h) || 4000;
+  return stdStock(h) || STOCK_MAX;
 }
 
 /* ---------- Knauf partition breakdown: frame + sheets per side/layer ---------- */

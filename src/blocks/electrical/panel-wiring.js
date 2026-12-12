@@ -772,13 +772,13 @@ function wirePaths3D(L, z0, yM, yB, nominal = false) {
         if (lp) {
           // a loop: the lug lies along the row, the wire goes out of its collar sideways (the next point of the route is the corner of the loop)
           if (lug.row) lugs.push({ f: false, c0, up: lp.side, row: lug.row, fork: lug.kind === 'fork', horiz: true });
-          q = [c0[0] + lp.side * (lug.row ? lug.row.L - lug.row.B / 2 : 12), c0[1], c0[2]];
+          q = [c0[0] + lp.side * (lug.row ? lug.row.reach : 12), c0[1], c0[2]];
           pts[k] = q;
           return;
         }
         const up = -t.g > 0 ? 1 : -1;
         if (lug.row) lugs.push({ f: false, c0, up, row: lug.row, fork: lug.kind === 'fork' });
-        q = [c0[0], c0[1], c0[2] + up * (lug.row ? lug.row.L - lug.row.B / 2 : 12)];
+        q = [c0[0], c0[1], c0[2] + up * (lug.row ? lug.row.reach : 12)];
         pts[k] = q;
         // 10 mm along the lug's tail the wire goes to the plane of its level (not past the lugs of the neighbours in the plane of the lugs)
         // the step of the depth is at the end of the lug (the neighbour screws are 13 mm away)

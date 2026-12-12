@@ -89,7 +89,7 @@
 | spec | 2 | 7 / 22 | ок |
 | uikit | 2 | 31 / 84 | ок |
 | view2d | 2 | 24 / 78 | ок |
-| view3d | 2 | 13 / 59 | ок |
+| view3d | 2 | 13 / 60 | ок |
 | building | 3a | 14 / 102 | ок |
 | drafting | 3a | 11 / 34 | ок |
 | electrical | 3b | 7 / 57 | ок |
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 1050 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 1052 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 281 | Command line: log, prompt, input parsing, history |
@@ -141,7 +141,7 @@
 | `src/ui/menubar.js` | 781 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 393 | Engineering dialog (groups, panel, collector) |
 | `src/ui/motion.js` | 134 | Small movements of the frame (docs/UI-LAYOUT.md, «Движение и материал»): the caption plaque beside a button of the tool column (it replaces the system `title`… |
-| `src/ui/object-dialog.js` | 573 | Object settings dialog: form + 3D / exploded preview |
+| `src/ui/object-dialog.js` | 579 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 533 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
@@ -167,7 +167,7 @@
 | `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 43 модулей, 16270 строк.
+Итого: 43 модулей, 16278 строк.
 <!-- auto:end -->
 
 ## Инварианты

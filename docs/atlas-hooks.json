@@ -4399,8 +4399,8 @@
       },
       "title": "Наконечники проводов щита — модели SolidCraft (electrical/lug), заглушка и точка подключения",
       "when": "Изменить или добавить размер наконечника (кольцевой KYK, вилочный, втулочный DIN 46228-4), цвет манжеты, форму; наконечник не на месте / не тот размер; обновить модели из SolidCraft",
-      "where": "tools/gen-lugs.js (таблица размеров, table.json, model.json, сверка габаритов с таблицей), models/src/electrical/lug/build_lugs.py (SolidCraft), src/blocks/electrical/wire-lugs.js (`ferrule3D`, `ringLug3D`, `lugModelsKey`), docs/MODELS.md («Наконечники проводов щита — electrical/lug»)",
-      "how": "Правка размера: таблица вверху gen-lugs.js (и сверка с базой знаний) → `python3 -I models/src/electrical/lug/build_lugs.py` (нужен пакет solidcraft) → `node tools/gen-lugs.js --from-sc` → `node tools/models.js`. Три модели (kyk-ring, kyk-fork, din46228-ferrule): размер = части файла, смещение — meta.items[код].o; постановка в щит — только повороты (up, horiz), точка подключения = центр кольца / торец гильзы, возвращаемая точка = конец манжеты (трассы проводов не зависят от модели). Пока файл грузится — заглушка из боксов по габариту; lod 'n'; ключ 3D щита — dinModelsKey (включает lugModelsKey).",
+      "where": "tools/gen-lugs.js (таблица размеров, table.json, model.json, сверка габаритов с таблицей), models/src/electrical/lug/build_lugs.py (SolidCraft), src/blocks/electrical/wire-lugs.js (`ferrule3D`, `ringLug3D`, `lugModelsKey`, `forkFor` — подбор вилочного КВТ НВИ по сечению и винту), docs/MODELS.md («Наконечники проводов щита — electrical/lug»)",
+      "how": "Правка размера: таблица вверху gen-lugs.js (и сверка с базой знаний) → `python3 -I models/src/electrical/lug/build_lugs.py` (нужен пакет solidcraft) → `node tools/gen-lugs.js --from-sc` → `node tools/models.js`. Три модели (kyk-ring — KYK по таблице владельца, kyk-fork — вилочные КВТ НВИ / НВИ(н) со своей таблицей D, B, L, P, d1, S, din46228-ferrule): размер = части файла, смещение — meta.items[код].o; формы — сечениями по промерам чертежей (build_lugs.py, правило «0» навыка solidcraft), после `--from-sc` идёт прореживание mesh-simplify (FACES в gen-lugs.js); постановка в щит — только повороты (up, horiz), точка подключения = центр кольца / дна прорези / торец гильзы, возвращаемая точка = конец манжеты (`row.reach`) (трассы проводов не зависят от модели). Пока файл грузится — заглушка из боксов по габариту; lod 'n'; ключ 3D щита — dinModelsKey (включает lugModelsKey).",
       "tests": [
         "1190-lg1-lug-models.test.js",
         "981-ew1-lugs.test.js",
@@ -4656,6 +4656,44 @@
       ],
       "nav": true,
       "from": "TASK-sn1"
+    },
+    {
+      "id": "nav-building-gp1",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Профили каркаса ГКЛ: модели, длины хлыстов, раскрой, масса, крепёж; подвес потолка (прямой / с зажимом на тяге), краб",
+      "when": "Профили каркаса ГКЛ: модели, длины хлыстов, раскрой, масса, крепёж; подвес потолка (прямой / с зажимом на тяге), краб",
+      "where": "building/walls/profile-stock.js (PROF_STD, STOCK_STD, barPlan, hangerFor); walls/frame-parts.js (FRAME_MODELS, studPut / trackPut / ceilProfPut / hangerPut / crabPut / clampPut / rodPut); walls/walls.js gklWall (psPlan, pnPlan, dowels); walls/wall-xt.js spec; slabs/ceilings.js (ceilHanger, ceilLayout().cross, buildCeilParts3, spec); модели models/src/building/{profile/gp-*,hanger/gp-*} (tools/sc-profiles.py → tools/sc-profiles-install.py → node tools/models.js)",
+      "how": "Модель профиля — только в инженерных видах (окно объекта «Каркас», разнесённый вид потолка, «пирог»); в обычном 3D каркаса нет, пока модель грузится — боксы. Новая марка: строка в `PROF_STD` (масса — из таблицы владельца) и модель `gp-*` по образцу. Раскрой: `barPlan(куски, { stock })`, в G стены — `psPlan` / `pnPlan`; выше 4500 — наращивание и строка «Соединитель профилей» (нахлёст «уточнить»). Подвес потолка — `ceilHanger(e)` (предел прямого из модели, флажок `hkAlways`, крепление соединителей `jk`), краб — `ceilLayout(e).cross`. Тесты 830, 831, 1216",
+      "tests": [
+        "830",
+        "831",
+        "1216"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "gp1, 2026-12-13"
+    },
+    {
+      "id": "nav-view3d-one-generation",
+      "target": {
+        "kind": "block",
+        "name": "view3d"
+      },
+      "title": "Инженерные виды: одна генерация, отрисовка по требованию",
+      "when": "3D-окно, 3D-куб, горизонтальный / сложный разрез, разрез с подрезкой тормозят, или нужно добавить в кадр новую работу",
+      "where": "view3d/scene.js (`req3` — кадр только по запросу, `ctl change` → `req3`), view3d/build.js (`render3Main`: в кадре только `applyCut`, `lodApply`, отрисовка; сборка — `sync3DPass0` по ключу `key3`), views/views.js (`vwBox` — `vwExtra` кэшируется по `docVer`), view3d/section-caps.js (`renderScene` → `cullOutside`, `cull3Stat`), view3d/flow-fx.js (`flowFxLoop`, `FX_FPS`)",
+      "how": "в кадре ничего не собирать: меши, раскладки, трассы, подписи, материалы строятся при открытии вида и при смене `documentState.docVer` (кэш по ключу, как `M3X` / `VW.extraKey` / `CAP.lineKey`). Кадр = камера + отрисовка. Постоянного цикла `requestAnimationFrame` нет, кроме бегущего свечения потока (`flowFxLoop`, не чаще 30 раз в секунду, только пока выбран путь). Объекты целиком за плоскостями среза не рисуются (`cullOutside`: бокс объекта кэшируется по его трансформации; выключатель `cull3Stat.off` для замеров). Слияние мешей по материалу проверено и не взято: у почти всех мешей разный тег `part` (нужен для разноса и показа частей), выигрыш ~1 % вызовов. Тяжёлое в кадре — число вызовов отрисовки и треугольников (мебель и модели производителей), не пересчёт",
+      "tests": [
+        "1217-eng-view-one-generation-browser"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true,
+      "from": "TASK-pf1"
     }
   ]
 }

@@ -1,119 +1,119 @@
 newmtl d0_5_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d0_5_collar
-Kd 0.941 0.941 0.925
+Kd 0.894 0.894 0.871
 Ka 0 0 0
 d 1
 
 newmtl d0_75_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d0_75_collar
-Kd 0.561 0.580 0.596
+Kd 0.502 0.522 0.541
 Ka 0 0 0
 d 1
 
 newmtl d1_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d1_collar
-Kd 0.831 0.227 0.184
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
 newmtl d1_5_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d1_5_collar
-Kd 0.149 0.157 0.169
+Kd 0.165 0.173 0.184
 Ka 0 0 0
 d 1
 
 newmtl d2_5_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d2_5_collar
-Kd 0.184 0.373 0.812
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
 newmtl d4_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d4_collar
-Kd 0.561 0.580 0.596
+Kd 0.502 0.522 0.541
 Ka 0 0 0
 d 1
 
 newmtl d6_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d6_collar
-Kd 0.910 0.769 0.141
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
 newmtl d10_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d10_collar
-Kd 0.831 0.227 0.184
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
 newmtl d16_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d16_collar
-Kd 0.184 0.373 0.812
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
 newmtl d25_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d25_collar
-Kd 0.910 0.769 0.141
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
 newmtl d35_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d35_collar
-Kd 0.831 0.227 0.184
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
 newmtl d50_sleeve
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl d50_collar
-Kd 0.184 0.373 0.812
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1

@@ -22,6 +22,7 @@ import {
   sub
 } from '../../../core/geom.js';
 import { MB } from '../../../core/mesh.js';
+import { profileInfo } from '../../../core/profile.js';
 import { query } from '../../../core/query.js';
 import { XT } from '../../../core/xt.js';
 import { hex2rgb } from '../../catalog/index.js';
@@ -41,9 +42,20 @@ import { DEVK } from '../../routing/index.js';
 import { cR, xGroups } from '../../uikit/index.js';
 import { hexA, pathPoly, w2s } from '../../view2d/index.js';
 import { V3, edgeMat, groupAddMesh, matFor, meshGroup } from '../../view3d/index.js';
+import { BRK } from '../build-catalog.js';
 import { SND_CEIL, SND_HANG, SND_PLATE, SND_PP, sndCeilInfo } from '../sound-systems.js';
-import { ceilProfPut, ceilTrackPut, hangerPut } from '../walls/frame-parts.js';
+import {
+  HANGER_H,
+  HANGER_W,
+  ceilProfPut,
+  ceilTrackPut,
+  clampPut,
+  crabPut,
+  hangerPut,
+  rodPut
+} from '../walls/frame-parts.js';
 import { SH_T, SH_W } from '../walls/gkl-sheets.js';
+import { CLAMP_HOLE_Z, barPlan, directReach, hangerFor, profMass } from '../walls/profile-stock.js';
 import { SHEETS } from '../walls/wall-types.js';
 import { prismL } from '../walls/walls.js';
 import { cuttersIn, zoneMinusCutters } from './plan-cutters.js';
@@ -370,7 +382,21 @@ export function ceilLayout(e) {
   }
   r.bearL = r.bear.reduce((s, [a, b]) => s + dist(a, b), 0) / 1000;
   r.baseL = r.base.reduce((s, [a, b]) => s + dist(a, b), 0) / 1000;
-  r.conn = e.sys === 'П113' ? Math.round(r.bear.length * r.base.length * 0.8) : Math.round((r.bearL * 1000) / sB);
+  // the connectors stand where a bearing profile (along y) crosses a base one (along x): the real crossings of the layout
+  r.cross = [];
+  for (const [a, b] of r.bear)
+    for (const [c, d] of r.base) {
+      const x = a.x,
+        y = c.y;
+      if (
+        x >= Math.min(c.x, d.x) - 0.5 &&
+        x <= Math.max(c.x, d.x) + 0.5 &&
+        y >= Math.min(a.y, b.y) - 0.5 &&
+        y <= Math.max(a.y, b.y) + 0.5
+      )
+        r.cross.push(P(x, y));
+    }
+  r.conn = r.cross.length;
   return r;
 }
 function drawCeilPlan(e, color, o, ghost, col) {
@@ -487,6 +513,18 @@ function clipRect(poly, x0, y0, x1, y1) {
   }
   return out;
 }
+/**
+ * The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' | 'clamp', rod }. The direct hanger stands while its length
+ * is enough for the gap (`reach` from the geometry of its model, profile-stock.js directReach; BRK.direct.maxGap while the models' records are missing), then the clamp hanger on a rod;
+ * the flag `hkAlways` of the ceiling («Всегда подвес с зажимом на тяге») puts the clamp hanger everywhere. Hangers along the edge track of a niche (they carry `d`) stay direct.
+ */
+function ceilHanger(e) {
+  const th = SH_T * (e.layers || 1) + (e.sys === 'П112' ? 27 : 0);
+  const gap = Math.max(1, (e.gap || 100) - th);
+  const reach =
+    directReach((profileInfo('gp-hanger-u') || {}).meta, (profileInfo('gp-pp-60x27') || {}).meta) || BRK.direct.maxGap;
+  return { gap, reach, ...hangerFor(!!e.hkAlways, gap, reach) };
+}
 function buildCeilParts3(e) {
   const r = ceilLayout(e);
   const R = r.R;
@@ -527,21 +565,38 @@ function buildCeilParts3(e) {
         mb.box(a.x, a.y - 30, zb, b.x, a.y + 30, zb + 27, '#a7afb8');
     mb.tag('Подвесы');
     const ztop = z + (e.gap || 100);
+    const HG = ceilHanger(e);
     for (const h of r.hang) {
+      const d = h.d || P(1, 0);
+      if (!h.d && HG.kind === 'clamp') {
+        // the clamp hanger on the main profile (the model by the scheme of the table): the rod from the slab through the hole of the clamp
+        mb.tag('Подвес с зажимом для ПП 60/27');
+        const okc = clampPut(mb, h.x, h.y, zb, d.x, d.y);
+        mb.tag('Тяга подвеса с ушком');
+        if (!(okc && rodPut(mb, h.x, h.y, ztop, zb + CLAMP_HOLE_Z))) {
+          mb.tube([h.x, h.y, zb + CLAMP_HOLE_Z], [h.x, h.y, ztop], 2, '#9aa1a9', 8);
+          if (!okc) mb.box(h.x - 15, h.y - 15, zb, h.x + 15, h.y + 15, zb + 27, '#6f7883');
+        }
+        continue;
+      }
       // U hanger: the base on the slab, the legs down along the flanges of the profile; a rod when the gap is longer than the legs
-      const d = h.d || P(1, 0),
-        w = h.d ? 30 : 62,
+      const w = h.d ? 30 : 62,
         len = Math.max(1, ztop - zb),
-        ky = Math.min(1, len / 101);
-      if (hangerPut(mb, [h.x, h.y, ztop], [-d.y, d.x, 0], [d.x, d.y, 0], [0, 0, -1], w / 104, ky)) {
-        if (len > 101 + 1) {
+        ky = Math.min(1, len / HANGER_H);
+      if (hangerPut(mb, [h.x, h.y, ztop], [-d.y, d.x, 0], [d.x, d.y, 0], [0, 0, -1], w / HANGER_W, ky)) {
+        if (len > HANGER_H + 1) {
           mb.tag('Тяга подвеса');
-          mb.tube([h.x, h.y, zb + 27], [h.x, h.y, ztop - 101], 2, '#9aa1a9', 8);
+          mb.tube([h.x, h.y, zb + 27], [h.x, h.y, ztop - HANGER_H], 2, '#9aa1a9', 8);
         }
       } else {
         mb.tag('Подвесы');
         mb.box(h.x - 15, h.y - 15, zb + 27, h.x + 15, h.y + 15, ztop, '#6f7883');
       }
+    }
+    if (e.sys === 'П113') {
+      // one-level frame: the crab on every crossing of a bearing and a base profile (the plate on the flange edges, the lugs down the flanges)
+      mb.tag('Соединитель одноуровневый «краб»');
+      for (const q of r.cross) crabPut(mb, q.x, q.y, zb + 27);
     }
     mb.tag('ПН 28/27 по периметру');
     for (const pts of [r.poly, ...r.holes])
@@ -742,6 +797,35 @@ XT.ceil = {
           ['Шаг основных ПП', 'stepB', 'n'],
           ['Шаг подвесов', 'stepH', 'n'],
           [
+            'Крепление соединителей',
+            'jk',
+            's',
+            [
+              ['screw', 'саморезы (по 1 в каждый загиб краба)'],
+              ['punch', 'просекатель (саморезы не считаются, инструмент в спецификацию не входит)']
+            ]
+          ],
+          ['Всегда подвес с зажимом на тяге (прямые не ставить)', 'hkAlways', 'b'],
+          [
+            'Крепление соединителей',
+            'jk',
+            's',
+            [
+              ['screw', 'саморезы (по 1 в каждый загиб краба)'],
+              ['punch', 'просекатель (саморезы не считаются, инструмент в спецификацию не входит)']
+            ]
+          ],
+          [
+            'Вид подвеса',
+            'hk',
+            's',
+            [
+              ['auto', `авто: прямой до отступа ${BRK.direct.maxGap} мм, дальше — с зажимом на тяге`],
+              ['direct', 'прямой'],
+              ['clamp', 'с зажимом на тяге (ПП 60×27)']
+            ]
+          ],
+          [
             'Звукоизоляция (ТехноНИКОЛЬ)',
             'ac',
             's',
@@ -827,15 +911,90 @@ XT.ceil = {
           x.q += Math.ceil(grp.reduce((a, c) => a + sheetRaw(c), 0));
           for (const c of grp) x.ids.push(c.id);
         });
-      put(S_, 'cpp', { name: 'Профиль ПП 60/27, L=3000', u: 'шт' }, x => {
-        x.q += Math.ceil(((r.bearL + r.baseL + bq.st) / 3) * 1.05);
-        x.ids.push(e.id);
-      });
-      // the perimeter track without the niche edges (they have their own lines below)
-      put(S_, 'cpn', { name: 'Профиль ПН 28/27, L=3000', u: 'шт' }, x => {
-        x.q += Math.ceil(((Math.max(0, r.Pm - ceilJointLen(e) - r.frameL) + 2 * bq.L) / 3) * 1.05);
-        x.ids.push(e.id);
-      });
+      // bars of standard lengths from the real pieces of the layout (profile-stock.js): «шт × длина», the metres are for reference, the mass by the table
+      const chunk = (B, c) => {
+        const o = [];
+        for (let q = B; q > 0.5; q -= c) o.push(Math.min(c, q));
+        return o;
+      };
+      const ppPlan = barPlan([...r.bear, ...r.base].map(([a, b]) => dist(a, b)).concat(chunk(bq.st * 1000, 3000)));
+      const ref = pl => String(pl.metres.toFixed(1)).replace('.', ',');
+      if (ppPlan.n) {
+        put(
+          S_,
+          'cpp' + ppPlan.stock,
+          { name: `Профиль ПП 60/27, L=${ppPlan.stock} (справочно ${ref(ppPlan)} п. м)`, u: 'шт' },
+          x => {
+            x.q += ppPlan.n;
+            x.ids.push(e.id);
+          }
+        );
+        if (ppPlan.spl)
+          put(
+            S_,
+            'cppspl',
+            {
+              name: 'Соединитель профилей ПП 60/27 — наращивание длиннее 4500 мм (длина нахлёста — уточнить)',
+              u: 'шт'
+            },
+            x => {
+              x.q += ppPlan.spl;
+              x.ids.push(e.id);
+            }
+          );
+        put(
+          S_,
+          'cppm',
+          {
+            name: `Масса профиля ПП 60/27, кг (по таблице: ${profMass('ПП 60/27')} кг/м × длина хлыстов)`.replace(
+              '.',
+              ','
+            ),
+            u: 'кг'
+          },
+          x => {
+            x.q = Math.round((x.q + profMass('ПП 60/27') * ppPlan.metres) * 100) / 100;
+            x.ids.push(e.id);
+          }
+        );
+      }
+      // the perimeter track without the niche edges (they have their own lines below): the edges of the contour, scaled by the joints cut out
+      const pnTot = Math.max(0, r.Pm - ceilJointLen(e) - r.frameL) + 2 * bq.L;
+      const edges = [r.poly, ...r.holes].flatMap(pts => pts.map((a, i) => dist(a, pts[(i + 1) % pts.length])));
+      const kE = r.Pm > 0 ? Math.max(0, Math.max(0, r.Pm - ceilJointLen(e) - r.frameL)) / r.Pm : 0;
+      const pnPieces = edges.map(l => l * kE).concat(chunk(2 * bq.L, 3000));
+      const pnPlan = barPlan(pnPieces);
+      if (pnPlan.n) {
+        put(
+          S_,
+          'cpn' + pnPlan.stock,
+          { name: `Профиль ПН 28/27, L=${pnPlan.stock} (справочно ${ref(pnPlan)} п. м)`, u: 'шт' },
+          x => {
+            x.q += pnPlan.n;
+            x.ids.push(e.id);
+          }
+        );
+        put(
+          S_,
+          'cpnm',
+          {
+            name: `Масса профиля ПН 28/27, кг (по таблице: ${profMass('ПН 28/27')} кг/м × длина хлыстов)`.replace(
+              '.',
+              ','
+            ),
+            u: 'кг'
+          },
+          x => {
+            x.q = Math.round((x.q + profMass('ПН 28/27') * pnPlan.metres) * 100) / 100;
+            x.ids.push(e.id);
+          }
+        );
+      }
+      if (pnPieces.some(l => l > 0.5))
+        put(S_, 'cpnd', { name: 'Дюбель-гвоздь для ПН 28/27 (шаг 500, как у направляющих стен)', u: 'шт' }, x => {
+          x.q += pnPieces.reduce((t, l) => t + (l > 0.5 ? Math.ceil(l / 500) + 1 : 0), 0);
+          x.ids.push(e.id);
+        });
       if (r.frame.length) {
         put(S_, 'cnf', { name: 'Профиль ПН 28/27, L=3000 — обрамление ниши карниза (кромка)', u: 'шт' }, x => {
           x.q += Math.ceil((r.frameL / 3) * 1.05);
@@ -862,15 +1021,57 @@ XT.ceil = {
           x.ids.push(e.id);
         });
       const sc = e.ac ? SND_CEIL[e.ac] : null;
-      put(
-        S_,
-        sc && e.achg === 'vibro' ? 'chgv' : 'chg',
-        { name: sc && e.achg === 'vibro' ? 'Виброподвес (акустический)' : 'Подвес прямой / с тягой', u: 'шт' },
-        x => {
-          x.q += r.hang.length;
+      // hangers: the direct ones (to the slab with dowels, to the profile with screws LN — the numbers of BRK), or the clamp ones on a rod (the dowel through the eye of the rod,
+      // the clamp needs no screws); the rod is ordered by length (series of the table 250–1000)
+      const HG = ceilHanger(e);
+      const nTrack = r.hang.filter(h => h.d).length,
+        nMain = r.hang.length - nTrack;
+      const nClamp = HG.kind === 'clamp' && !(sc && e.achg === 'vibro') ? nMain : 0;
+      const nDirect = r.hang.length - nClamp;
+      if (nDirect)
+        put(
+          S_,
+          sc && e.achg === 'vibro' ? 'chgv' : 'chg',
+          { name: sc && e.achg === 'vibro' ? 'Виброподвес (акустический)' : 'Подвес прямой / с тягой', u: 'шт' },
+          x => {
+            x.q += nDirect;
+            x.ids.push(e.id);
+          }
+        );
+      if (nClamp) {
+        put(S_, 'chc', { name: 'Подвес с зажимом для ПП 60×27 (ТУ 25.11.23-003-19209435-2017)', u: 'шт' }, x => {
+          x.q += nClamp;
           x.ids.push(e.id);
-        }
-      );
+        });
+        put(
+          S_,
+          'chr' + HG.rod.len + (HG.rod.cut > 0.5 ? 'c' + Math.round(HG.rod.cut) : ''),
+          {
+            name: `Тяга подвеса с зажимом Ø4, L=${HG.rod.len}${HG.rod.over ? ` (нужно ${Math.round(HG.rod.need)} — больше 1000, уточнить)` : HG.rod.cut > 0.5 ? ` — укоротить до ${Math.round(HG.rod.need)}` : ''}`,
+            u: 'шт'
+          },
+          x => {
+            x.q += nClamp;
+            x.ids.push(e.id);
+          }
+        );
+        put(S_, 'chra', { name: 'Анкер-клин / дюбель 6×40 — тяга к плите через ушко', u: 'шт' }, x => {
+          x.q += nClamp;
+          x.ids.push(e.id);
+        });
+      }
+      // the dowels and screws of the direct hangers (the catalogue numbers); the clamp hangers have the dowel of the rod above
+      const KH = sc && e.achg === 'vibro' ? BRK.vibro : BRK.direct;
+      if (nDirect) {
+        put(S_, 'chgd', { name: 'Анкер-клин / дюбель 6×40 для подвесов', u: 'шт' }, x => {
+          x.q += nDirect * KH.dowel;
+          x.ids.push(e.id);
+        });
+        put(S_, 'chgs', { name: 'Шуруп LN 9 (подвес — профиль)', u: 'шт' }, x => {
+          x.q += nDirect * KH.screw;
+          x.ids.push(e.id);
+        });
+      }
       if (sc) {
         // ТН-ПОТОЛОК Акустик Каркас: plates 1200×600 over the whole area, vibration tape on the perimeter track, joints sealed
         put(
@@ -905,6 +1106,14 @@ XT.ceil = {
           x.ids.push(e.id);
         }
       );
+      // the crab is screwed with one self-tapping metal screw into every lug (the owner's rule 2026-12-13; the number of lugs is the model's `meta.lugs`);
+      // a punch tool (`jk: 'punch'`) makes the joint without screws: no row, no tool in the specification
+      const crabLugs = ((profileInfo('gp-crab-pp') || {}).meta || {}).lugs;
+      if (e.sys === 'П113' && r.conn && e.jk !== 'punch' && crabLugs)
+        put(S_, 'cscr', { name: 'Шуруп LN 9 — саморез по металлу (клоп) — краб, по 1 в каждый загиб', u: 'шт' }, x => {
+          x.q += r.conn * crabLugs;
+          x.ids.push(e.id);
+        });
       put(S_, 'ctn', { name: 'Шуруп TN 25 (≈23 шт/м² на слой, ориентир.)', u: 'шт' }, x => {
         x.q += Math.ceil(r.A * 23 * (e.layers || 1));
         x.ids.push(e.id);

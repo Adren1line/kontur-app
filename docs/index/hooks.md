@@ -29,7 +29,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | (встроена) | src/blocks/building/walls/walls.js:1542 | building |
+| 5 | (встроена) | src/blocks/building/walls/walls.js:1562 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
 | 60 | (встроена) | src/blocks/hvac/vent-links.js:440 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:213 | null |
@@ -81,10 +81,10 @@
 | `uiHooks.fileStatus` | (встроена) | src/ui/recovery-ui.js:120 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:99) | src/ui/layout.js:117 | shell | view2d 1 |
 | `uiHooks.flowEpoch` | (встроена) | src/blocks/routing/flow-path.js:181 | routing | view3d 1 |
-| `uiHooks.flowFxBody` | flowFxBody (src/blocks/view3d/flow-fx.js:89) | src/blocks/view3d/flow-fx.js:871 | view3d | view3d 1 |
-| `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:74) | src/blocks/view3d/flow-fx.js:870 | view3d | view3d 1 |
-| `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:485 | view3d | view3d 1 |
-| `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:513) | src/blocks/view3d/flow-fx.js:872 | view3d | routing 1, view3d 1 |
+| `uiHooks.flowFxBody` | flowFxBody (src/blocks/view3d/flow-fx.js:90) | src/blocks/view3d/flow-fx.js:879 | view3d | view3d 1 |
+| `uiHooks.flowFxDims` | flowFxDims (src/blocks/view3d/flow-fx.js:75) | src/blocks/view3d/flow-fx.js:878 | view3d | view3d 1 |
+| `uiHooks.flowFxScale` | (встроена) | src/blocks/view3d/flow-fx.js:486 | view3d | view3d 1 |
+| `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:521) | src/blocks/view3d/flow-fx.js:880 | view3d | routing 1, view3d 1 |
 | `uiHooks.flowInfoOf` | flowInfoOf (src/blocks/routing/flow-path.js:204) | src/blocks/routing/flow-path.js:221 | routing | view3d 1, views 1 |
 | `uiHooks.flowPathOf` | flowPathOf (src/blocks/routing/flow-path.js:163) | src/blocks/routing/flow-path.js:180 | routing | view3d 1, views 1 |
 | `uiHooks.frontTap` | (встроена) | src/blocks/furniture/open-anim-3d.js:169 | furniture | view3d 1 |
@@ -110,7 +110,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:27) | src/blocks/views/pic-store.js:32 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:879 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:881 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -168,7 +168,7 @@
 | 61 | (встроена) | src/blocks/building/openings/doors.js:400 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
-| 90 | syncWalls (src/blocks/building/walls/walls.js:465) | src/blocks/building/walls/walls.js:1540 | building |
+| 90 | syncWalls (src/blocks/building/walls/walls.js:466) | src/blocks/building/walls/walls.js:1560 | building |
 | 95 | (встроена) | src/app/migrate.js:51 | model |
 | 96 | (встроена) | src/blocks/electrical/lights.js:81 | electrical |
 

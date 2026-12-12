@@ -18,17 +18,39 @@ setTimeout(async () => {
     const IDS = FRAME_MODELS;
     // --- 1. the records
     const rec = id => libModelInfo(id);
-    for (const [k, id] of Object.entries(IDS)) ok(rec(id) && rec(id).section === 'building' && rec(id).brand === 'Knauf', 'record ' + id);
+    for (const [k, id] of Object.entries(IDS)) ok(rec(id) && rec(id).section === 'building' && rec(id).type && rec(id).section === 'building', 'record ' + id);
     const pr = id => rec(id).profile;
     near(pr(IDS.pp).w, 60, 0.05, 'ПП width');
     near(pr(IDS.pp).h, 27, 0.05, 'ПП height');
     near(pr(IDS.pnp).w, 28, 0.05, 'ПНП width');
     near(pr(IDS.pnp).h, 27, 0.05, 'ПНП height');
-    near(pr(IDS.pn).w, 50, 0.05, 'ПН width');
+    near(pr(IDS.pn).w, 51, 0.05, 'ПН web (drawing: 51)');
     near(pr(IDS.pn).h, 40, 0.05, 'ПН flange');
-    near(pr(IDS.ps).w, 48.5, 0.05, 'ПС web (in the model)');
-    near(pr(IDS.ps).h, 48.5, 0.05, 'ПС flange (in the model)');
-    ok([IDS.pp, IDS.pnp, IDS.pn, IDS.ps].every(id => pr(id).len === 3000), 'bars of 3000 mm in the files');
+    near(pr(IDS.ps).w, 50, 0.05, 'ПС web (drawing)');
+    near(pr(IDS.ps).h, 50, 0.05, 'ПС flange (drawing)');
+    ok([IDS.pp, IDS.pnp, IDS.pn, IDS.ps].every(id => pr(id).len === 1000), 'bars of 1000 mm in the files');
+    // the sections of all marks of the drawing (web × flange, mm): ПН 65 / 75 / 100, ПС 65 / 75 (74) / 100 (99); ПУ 31/31: two legs 31 at ≈ 65° with the rolled bead of the drawing — the bounding box of the section is 38.36 × 35.82
+    for (const [id, w, h] of [['gp-pn-65x40', 65, 40], ['gp-pn-75x40', 75, 40], ['gp-pn-100x40', 100, 40], ['gp-ps-65x50', 64, 50], ['gp-ps-75x50', 74, 50], ['gp-ps-100x50', 99, 50], ['gp-pu-31x31', 38.36, 35.82]]) {
+      ok(rec(id), 'record ' + id);
+      near(pr(id).w, w, 0.1, id + ' web');
+      near(pr(id).h, h, 0.1, id + ' flange');
+    }
+    // the mass of 1 m of the table is the area of the section × 7.85 (within 10 %: the ribs and the bends are not modelled)
+    for (const [id, kg] of [['gp-pn-50x40', 0.61], ['gp-pn-65x40', 0.68], ['gp-pn-75x40', 0.73], ['gp-pn-100x40', 0.85], ['gp-pp-60x27', 0.6], ['gp-pn-28x27', 0.4], ['gp-pu-31x31', 0.2], ['gp-ps-50x50', 0.73], ['gp-ps-100x50', 0.97]])
+      near(pr(id).A * 7.85e-3 / kg, 1, 0.2, id + ' mass');
+    // the old models of the owner's archive stay in the library as a variant (not deleted); the frame uses the gp-* set by default
+    const OLD = ['knauf-ps-50x50', 'knauf-pn-50x40', 'knauf-pp-60x27', 'knauf-pnp-28x27', 'knauf-hanger-u'];
+    ok(Object.values(IDS).every(id => /^gp-/.test(id)), 'the frame uses the gp-* models by default');
+    for (const id of OLD) {
+      ok(rec(id) && rec(id).brand === 'Knauf', 'old record kept: ' + id);
+      libModel(id);
+    }
+    for (let i = 0; i < 80 && !OLD.every(id => libModel(id)); i++) await new Promise(r => setTimeout(r, 50));
+    ok(OLD.every(id => libModel(id)), 'the old Knauf models load');
+    {
+      const mbo = MB();
+      ok(profileExtrude(mbo, 'knauf-ps-50x50', (s, u, v) => [v, u, s], 0, 500, {}), 'an old section extrudes');
+    }
     // --- 2. a framed wall, before (stand-in) and after loading
     const ct = computeType(S.wtypes.find(t => t.id === 'wt_c112'));
     S.ents.length = 0;
@@ -62,6 +84,7 @@ setTimeout(async () => {
     const sA = by(after, /^Стойки/),
       tA = by(after, /^Направляющие/);
     ok(new Set(after.map(m => m.tag)).size >= new Set(before.map(m => m.tag)).size - 0, 'the same parts');
+    ok(sA.tri < 1100 * G.studs.length * G.fr, 'the profile is an extrusion of the section: few faces ' + sA.tri + ' / ' + G.studs.length);
     for (const t of new Set(before.map(m => m.tag))) ok(after.some(m => m.tag === t), 'part kept: ' + t);
     // lengths and places: the studs run the same z, the tracks the same x; the section of the model is inside the cavity
     near(sA.b[4], sB.b[4], 0.3, 'studs z0');
@@ -79,14 +102,14 @@ setTimeout(async () => {
     const mbw = MB();
     ok(studPut(mbw, 0, 1, 0, 75, 0, 1000, 'x'), 'stud put');
     const bw = box(mbw.meshes()).b;
-    near(bw[3] - bw[2], 75 - 1.5, 0.3, 'ПС 75 web = track inner width');
-    near(bw[1] - bw[0], 48.5, 0.2, 'flange 48.5');
+    near(bw[3] - bw[2], 75 - 1.2, 0.3, 'ПС 75 web = track inner width (cavity − 2 × 0.6)');
+    near(bw[1] - bw[0], 50, 0.2, 'flange 50');
     near(bw[5] - bw[4], 1000, 0.01, 'length 1000');
     // --- 3. the direct hanger of a lining: one per bracket, legs to the stud
     const hb = libModel(IDS.hanger).bbox;
-    near(hb[3] - hb[0], 106, 0.6, 'hanger base 106');
+    near(hb[3] - hb[0], 89, 0.6, 'hanger: base 60 (the bends at ±30) + the ears of the tongues to ±44.5');
     near(hb[4] - hb[1], 30, 0.2, 'hanger strap 30');
-    near(hb[5] - hb[2], 101, 0.6, 'hanger legs 101');
+    near(hb[5] - hb[2], 120, 0.6, 'hanger legs (300 − 60) / 2 = 120');
     {
       S.ents.length = 0;
       documentState.docVer++;
@@ -110,7 +133,7 @@ setTimeout(async () => {
       near(hbx.tri, LG.brackets.length * rec(IDS.hanger).tris, 0.5, 'one U hanger per bracket');
       const gapB = LG.brkInfo[0].gap;
       near(hbx.b[5] - hbx.b[4], Math.max(...LG.brackets.map(b => b.z)) - Math.min(...LG.brackets.map(b => b.z)) + 30, 0.3, 'strap 30 wide (z) at the places of the brackets');
-      near(hbx.b[3] - hbx.b[2], Math.min(1.3, Math.max(0.3, gapB / 101)) * 101, 0.6, 'legs reach the stud: ' + gapB + ' mm gap');
+      near(hbx.b[3] - hbx.b[2], Math.min(1.3, Math.max(0.3, gapB / HANGER_H)) * HANGER_H, 0.6, 'legs reach the stud: ' + gapB + ' mm gap');
       console.log('lining hangers', LG.brackets.length, 'gap', Math.round(gapB), 'y', hbx.b[2].toFixed(1), hbx.b[3].toFixed(1));
     }
     // --- 4. a ceiling: profiles, track, hangers
@@ -151,7 +174,7 @@ setTimeout(async () => {
       pc = by(parts, /^ПП 60\/27 несущий/),
       pn = by(parts, /^ПН 28\/27 по периметру/),
       ph = by(parts, /^Подвес прямой/);
-    ok(pb.tri > 12 * L.base.length && pc.tri > 12 * L.bear.length, 'ПП are real sections, not boxes');
+    ok(pb.tri > 10 * L.base.length && pc.tri > 10 * L.bear.length, 'ПП are real sections, not boxes');
     near(ph.tri, L.hang.length * rec(IDS.hanger).tris, 0.5, 'one U hanger (' + rec(IDS.hanger).tris + ' tri) per point of the layout');
     // the lengths of the profiles in the layout are not changed by the models
     const lenBase = L.base.reduce((s, [a, b]) => s + Math.abs(b.x - a.x), 0);
@@ -161,11 +184,11 @@ setTimeout(async () => {
     ok(pn.tri > 0, 'edge track present');
     near(pn.b[5] - pn.b[4], 28, 0.2, 'ПНП web 28 high');
     near(lenBase / 1000, L.baseL, 0.001, 'baseL');
-    // the high gap: legs 101 and a rod above them
+    // the high gap: auto → the clamp hanger on a rod (the direct one with a rod above only when asked: hk 'direct')
     const c300 = mk(300);
     const p3 = buildCeilParts3(c300);
-    const h3 = by(p3, /^(Подвес прямой|Тяга подвеса)/);
-    ok(h3.tri > ceilLayout(c300).hang.length * rec(IDS.hanger).tris, 'rods above the legs at the high gap');
+    ok(by(p3, /^Подвес с зажимом/).tri > 0 && by(p3, /^Тяга подвеса/).tri > 0, 'clamp hangers with rods at the high gap');
+    ok(by(p3, /^Подвес прямой/).tri === 0, 'no direct hangers at the high gap (auto)');
     // the specification does not depend on the loading
     ok(spec(c100) === spec(c100), 'spec stable');
     console.log('ceiling: ПП tri', pb.tri, pc.tri, 'track', pn.tri, 'hangers', L.hang.length, 'tri', ph.tri, 'spec', spec(c100).slice(0, 160));

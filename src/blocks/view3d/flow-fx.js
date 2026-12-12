@@ -43,6 +43,7 @@ export const flowFxState = {
   reduced: false,
   t: 0,
   loop: 0,
+  lastDraw: 0,
   external: false,
   keep: null,
   // overview: with nothing selected the arrows run on every network of the model (AR turns it on); allKey — what is built
@@ -483,13 +484,20 @@ function flowFxScale(cam, now) {
   }
 }
 uiHooks.flowFxScale = () => flowFxScale();
+/** Redraws a second of the moving glow in the 3D window. */
+const FX_FPS = 30;
 /** Internal frame loop of the 3D window while the glow moves (AR runs its own frames and calls flowFxTick). */
 function flowFxLoop() {
   const F = flowFxState;
   F.loop = 0;
   if (!F.group || !F.anim || F.reduced || F.external || F.freeze != null) return;
-  flowFxTick(performance.now());
-  req3();
+  const now = performance.now();
+  // the bands run by the clock, not by the frame: at most FX_FPS redraws a second (a full render of the model each time)
+  if (now - F.lastDraw >= 1000 / FX_FPS - 1) {
+    F.lastDraw = now;
+    flowFxTick(now);
+    req3();
+  }
   F.loop = requestAnimationFrame(flowFxLoop);
 }
 /** Shows the path (null — hides it): the glow and the labels over the scene, the rest of the model dimmed. With the highlight off nothing is shown. */

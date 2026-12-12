@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.208 — profile-stock, gp-модели, lug по КВТ, cullOutside
+
+`building/walls/profile-stock.js` (`PROF_STD`, `stdStock`, `barPlan`), модели `gp-*` (`tools/sc-profiles.py`, `tools/model-compare.*`), свойства потолка `jk`, `hkAlways`; тест 1216. Наконечники: `FORKS`, `forkFor`, `forkTip`, `row.reach` (`wire-lugs.js`), сетки из контуров в `build_lugs.py`; тест 1190. `view3d/section-caps.js` `cullOutside`, `cull3Stat`; `flow-fx.js` `FX_FPS`; тест 1217.
+
 ## v59.207 — electrical/lug
 
 Модели `models/src/electrical/lug/` (`kyk-ring`, `kyk-fork`, `din46228-ferrule`; размеры в `meta.items[код].o`), `tools/gen-lugs.js` (сверка с базой знаний, `--check` в quick-check), `ferrule3D` / `ringLug3D` ставят модель (`wire-lugs.js`). Тест 1190.
@@ -1438,7 +1442,7 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 ## v59.132 — модели: каталог коллектора, профили Knauf, климат, кухня, ТВ
 
 - Типы `plumbing/mfcol`, `mfvlv`, `mffil`, `mfrdc`, `mfmtr`, `mfpmp`, `mftnk`, `mffit` (`tools/gen-mfx.js`, `tools/mfx-measure.js`); тесты 832, 833.
-- `building/walls/frame-parts.js`, `core/profile.js` (`profileExtrude`: `tag`, `widen`; `modelPlace`), модели `building/profile/knauf-*`, `building/hanger/knauf-hanger-u`; тесты 830, 831.
+- `building/walls/frame-parts.js`, `core/profile.js` (`profileExtrude`: `tag`, `widen`; `modelPlace`), `building/walls/profile-stock.js` (хлысты, масса, раскрой), модели `building/profile/gp-*`, `building/hanger/gp-*` (SolidCraft, `tools/sc-profiles.py`); тесты 830, 831, 1216.
 - `hvac/ac`, `hvac/accas`, `hvac/acpanel`, `furniture/kitchob`, `furniture/tvfix`; блок hvac зависит от catalog; тесты 822, 823.
 
 ## v59.131 — модели Grohe Rapid SL и гигиенического душа; переименование стадий

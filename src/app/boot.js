@@ -238,6 +238,7 @@ import {
 import {
   V3,
   build3,
+  cull3Stat,
   dedupStats,
   flowFxFreeze,
   flowFxHighlight,
@@ -821,6 +822,7 @@ function xBoot() {
     V3,
     glStats,
     dedupStats,
+    cull3Stat,
     sync3D,
     glSweep,
     glRelease,

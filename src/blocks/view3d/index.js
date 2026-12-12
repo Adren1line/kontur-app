@@ -62,4 +62,4 @@ export {
   smoothNormals,
   vertGroups
 } from './scene.js';
-export { capFillRule, renderScene } from './section-caps.js';
+export { capFillRule, cull3Stat, renderScene } from './section-caps.js';

@@ -16,7 +16,7 @@
     const OUT = path.join(ROOT, 'tests', 'out');
     fs.mkdirSync(OUT, { recursive: true });
     const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
-    ok(fs.existsSync(path.join(DIST, 'models', 'knauf-ps-50x50.kmb')), 'dist/models/knauf-ps-50x50.kmb is not built (npm run build)');
+    ok(fs.existsSync(path.join(DIST, 'models', 'gp-ps-50x50.kmb')), 'dist/models/gp-ps-50x50.kmb is not built (npm run build)');
     let withModels = true;
     const hits = [];
     const srv = http.createServer((q, r) => {
@@ -76,6 +76,11 @@
           fin: { col: '#f1f0ea' },
           layer: 'Потолки'
         });
+        // a one-level frame (П113) with a big gap: the crabs on the crossings, the clamp hangers on rods (gp1)
+        window.__c2 = K.addEnt({
+          type: 'ceil', kind: 'gkl', pts: [K.P(7000, 0), K.P(9400, 0), K.P(9400, 1800), K.P(7000, 1800)], z: 2700, gap: 450, sys: 'П113', layers: 1,
+          sheet: 'ГКЛ', stepB: 1000, stepC: 500, stepH: 900, str: { mat: 'pvc', fin: 'mat', prof: 'shadow', col: '#f4f4f2' }, fin: { col: '#f1f0ea' }, layer: 'Потолки'
+        });
         K.changed();
         K.setView('3d');
       });
@@ -85,7 +90,7 @@
         const K = window.__kontur;
         for (const o of K.V3.objs.values()) o.obj.visible = false;
         if (window.__g) K.V3.scene.remove(window.__g);
-        const g = what === 'wall' ? K.gklFrame3D(window.__w) : K.XT.ceil.parts3(window.__c);
+        const g = what === 'wall' ? K.gklFrame3D(window.__w) : K.XT.ceil.parts3(what === 'ceil2' ? window.__c2 : window.__c);
         const names = [];
         const isSheet = m => /Лист|Короб/.test((m.userData && m.userData.part) || '');
         const kill = [];
@@ -138,7 +143,8 @@
         // the models are asked by the first drawing, then the frame is built again
         await show(pg, 'wall');
         await show(pg, 'ceil');
-        for (let i = 0; i < 60 && !['knauf-ps-50x50', 'knauf-pn-50x40', 'knauf-pp-60x27', 'knauf-pnp-28x27', 'knauf-hanger-u'].every(id => hits.some(h => h.includes(id))); i++)
+        await show(pg, 'ceil2');
+        for (let i = 0; i < 60 && !['gp-ps-75x50', 'gp-pn-75x40', 'gp-pp-60x27', 'gp-pn-28x27', 'gp-hanger-u', 'gp-crab-pp', 'gp-clamp-hanger', 'gp-rod-eye'].every(id => hits.some(h => h.includes(id))); i++)
           await pg.waitForTimeout(250);
         await pg.waitForTimeout(1500);
       }
@@ -152,6 +158,11 @@
       await shot(pg, 'ceil-wide-' + tag);
       await cam(pg, 4300, 300, 2790, 650, A + 0.5, 0.55);
       await shot(pg, 'ceil-corner-' + tag);
+      await show(pg, 'ceil2');
+      await cam(pg, 8000, 900, 2800, 1500, A + 0.4, 0.5);
+      await shot(pg, 'ceil-crab-wide-' + tag);
+      await cam(pg, 7500, 500, 2760, 500, A + 0.6, 0.45);
+      await shot(pg, 'ceil-crab-' + tag);
       ok(!pg.__errs.length, 'page errors: ' + pg.__errs.join(' | '));
       console.log(tag, 'wall parts', n1.join(' | '), '; ceil parts', n2.join(' | '));
       await pg.close();
@@ -162,7 +173,7 @@
     hits.length = 0;
     withModels = true;
     await run('after');
-    ok(['knauf-ps-50x50', 'knauf-pn-50x40', 'knauf-pp-60x27', 'knauf-pnp-28x27', 'knauf-hanger-u'].every(id => hits.some(h => h.includes(id))), 'all five models are loaded: ' + hits.join(','));
+    ok(['gp-ps-75x50', 'gp-pn-75x40', 'gp-pp-60x27', 'gp-pn-28x27', 'gp-hanger-u', 'gp-crab-pp', 'gp-clamp-hanger', 'gp-rod-eye'].every(id => hits.some(h => h.includes(id))), 'all five models are loaded: ' + hits.join(','));
     await b.close();
     srv.close();
     console.log('ALL OK');

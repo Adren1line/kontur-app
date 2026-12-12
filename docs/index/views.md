@@ -365,21 +365,21 @@ Pictures of the project for the sheets (item `t: 'pic'`): the one store of the d
 | `picSizeText` | 249 | в | The size of the store in a readable form (МБ / КБ) |
 | `picUses` | 252 | — | Reads the store through the sheets of the project: how many items use the picture |
 
-### src/blocks/views/pie3d.js (563 строк)
+### src/blocks/views/pie3d.js (565 строк)
 
 Wall "pie" in 3D and layered walls for views
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `make3View` | 55 | в | A small orbit 3D view in `host` (wall pie, section box) on its own renderer taken from the GL pool: when the host is hidden for long the co… |
-| `partsList` | 151 | в |  |
-| `explodeGroup` | 166 | — |  |
-| `wallPie3D` | 185 | — |  |
-| `renderPie3D` | 328 | э | (shell 1) |
-| `pieVis` | 365 | — |  |
-| `wallLayers3D` | 402 | в |  |
-| `partsOf` | 518 | в |  |
-| `clipKeep` | 544 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
+| `make3View` | 57 | в | A small orbit 3D view in `host` (wall pie, section box) on its own renderer taken from the GL pool: when the host is hidden for long the co… |
+| `partsList` | 153 | в |  |
+| `explodeGroup` | 168 | — |  |
+| `wallPie3D` | 187 | — |  |
+| `renderPie3D` | 330 | э | (shell 1) |
+| `pieVis` | 367 | — |  |
+| `wallLayers3D` | 404 | в |  |
+| `partsOf` | 520 | в |  |
+| `clipKeep` | 546 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
 
 ### src/blocks/views/sbox-view.js (361 строк)
 

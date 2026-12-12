@@ -1,269 +1,269 @@
 newmtl r590010_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590010_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590010_collar
-Kd 0.831 0.227 0.184
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
 newmtl r590011_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590011_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590011_collar
-Kd 0.831 0.227 0.184
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
 newmtl r590012_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590012_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590012_collar
-Kd 0.831 0.227 0.184
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
 newmtl r590013_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590013_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590013_collar
-Kd 0.831 0.227 0.184
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
 newmtl r590014_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590014_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590014_collar
-Kd 0.831 0.227 0.184
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
 newmtl r590015_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590015_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590015_collar
-Kd 0.831 0.227 0.184
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
 newmtl r590020_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590020_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590020_collar
-Kd 0.184 0.373 0.812
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
 newmtl r590021_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590021_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590021_collar
-Kd 0.184 0.373 0.812
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
 newmtl r590022_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590022_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590022_collar
-Kd 0.184 0.373 0.812
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
 newmtl r590023_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590023_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590023_collar
-Kd 0.184 0.373 0.812
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
 newmtl r590024_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590024_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590024_collar
-Kd 0.184 0.373 0.812
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
 newmtl r590025_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590025_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590025_collar
-Kd 0.184 0.373 0.812
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
 newmtl r590030_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590030_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590030_collar
-Kd 0.910 0.769 0.141
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
 newmtl r590031_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590031_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590031_collar
-Kd 0.910 0.769 0.141
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
 newmtl r590032_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590032_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590032_collar
-Kd 0.910 0.769 0.141
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
 newmtl r590033_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590033_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590033_collar
-Kd 0.910 0.769 0.141
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
 newmtl r590034_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590034_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590034_collar
-Kd 0.910 0.769 0.141
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
 newmtl r590035_plate
-Kd 0.788 0.800 0.816
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590035_tube
-Kd 0.725 0.745 0.769
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
 newmtl r590035_collar
-Kd 0.910 0.769 0.141
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1

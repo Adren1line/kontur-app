@@ -169,7 +169,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | uikit | 2 | 18 / 43 | ок |
 | view2d | 2 | 14 / 52 | ок |
 | view3d | 2 | 10 / 58 | ок |
-| building | 3a | 12 / 54 | ок |
+| building | 3a | 12 / 56 | ок |
 | drafting | 3a | 4 / 4 | ок |
 | electrical | 3b | 3 / 3 | мимо depends, между 3b |
 | finishes | 3b | 2 / 3 | мимо depends, между 3b |
@@ -213,7 +213,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/mf-iso.js` | 313 | The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi… |
 | `src/blocks/views/node.js` | 132 | Node views: wall build-up at large scale |
 | `src/blocks/views/pic-store.js` | 256 | Pictures of the project for the sheets (item `t: 'pic'`): the one store of the document `S.x.pics` and the geometry of a picture in its frame |
-| `src/blocks/views/pie3d.js` | 563 | Wall "pie" in 3D and layered walls for views |
+| `src/blocks/views/pie3d.js` | 565 | Wall "pie" in 3D and layered walls for views |
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
 | `src/blocks/views/schemes.js` | 152 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
 | `src/blocks/views/sheet-model.js` | 344 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
@@ -231,7 +231,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 29 модулей, 16532 строк.
+Итого: 29 модулей, 16534 строк.
 <!-- auto:end -->
 
 ## Инварианты

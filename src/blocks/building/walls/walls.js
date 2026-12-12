@@ -20,8 +20,9 @@ import { meshGroup } from '../../view3d/index.js';
 import { BRK } from '../build-catalog.js';
 import { opFrame, prismXZ } from '../openings/openings.js';
 import { hatchWallNiches } from '../structure/revision-hatches.js';
-import { hangerPut, studPut, trackPut } from './frame-parts.js';
+import { HANGER_H, HANGER_W, hangerPut, studPut, trackPut } from './frame-parts.js';
 import { SH_W, chooseOff, gklSheetsState, pack1D, packSheets, sheetLen, studStock, surfPieces } from './gkl-sheets.js';
+import { barPlan } from './profile-stock.js';
 import { arcBendPoly, arcLocal, arcOf, wArcTan } from './wall-arc.js';
 import {
   applyCornerClips,
@@ -990,6 +991,22 @@ export function gklWall(w) {
   const FL = Math.max(0, fx1 - fx0);
   const uaN = uaPieces.length ? pack1D(uaPieces, studStock(Hh)) : 0;
   const uaStuds = uaPieces.length;
+  // the bars: studs cut from the standard length that holds the height (a taller wall — spliced), tracks from the length with the fewest metres;
+  // the dowels (step 500 mm, + 1 at the end) stand along every floor / ceiling track run, the sealing tape runs along all the tracks
+  const trackRuns = tracks.filter(t_ => t_.kind !== 'lint').map(t_ => t_.x1 - t_.x0);
+  const chunk = (B, c) => {
+    const o = [];
+    for (let q = B; q > 0.5; q -= c) o.push(Math.min(c, q));
+    return o;
+  };
+  const pnPieces = [];
+  for (let i = 0; i < fr; i++) {
+    for (const t_ of tracks) pnPieces.push(t_.x1 - t_.x0 + (t_.kind === 'lint' ? 300 : 0));
+    pnPieces.push(...chunk(bentL, 3000));
+  }
+  pnPieces.push(...chunk(arcL, 3000));
+  const psPlan = hasFrame ? barPlan(psPieces, { stock: studStock(Hh) }) : barPlan([]);
+  const pnPlan = hasFrame ? barPlan(pnPieces) : barPlan([]);
   const r = {
     w,
     t,
@@ -1017,12 +1034,15 @@ export function gklWall(w) {
     bent,
     arcs,
     bentL: Math.round(bentL * fr + arcL),
-    psCount: hasFrame ? pack1D(psPieces, studStock(Hh)) : 0,
-    psStock: studStock(Hh),
+    psCount: psPlan.n,
+    psStock: psPlan.stock,
+    psPlan,
+    pnPlan,
     pnLen,
-    pnCount: hasFrame ? Math.ceil((pnLen / 3000) * 1.05) : 0,
+    pnCount: pnPlan.n,
+    pnStock: pnPlan.stock,
     doorStuds: ds.length * fr,
-    dowels: hasFrame ? Math.ceil((FL / 1000) * 2 + 2) * fr : 0,
+    dowels: hasFrame ? trackRuns.reduce((a, l) => a + Math.ceil(l / 500) + 1, 0) * fr : 0,
     joinN: studs.filter(x => x.kind === 'join').length * fr,
     brusM: Math.round(brusM * 100) / 100,
     brusSec: `${Math.max(40, prof - 4)}×${t.drw || 40}`,
@@ -1161,8 +1181,8 @@ export function gklFrame3D(w, exp = 0) {
           [1, 0, 0],
           [0, 0, 1],
           [0, -sg, 0],
-          59 / 104,
-          Math.min(1.3, Math.max(0.3, gap / 101))
+          59 / HANGER_W,
+          Math.min(1.3, Math.max(0.3, gap / HANGER_H))
         );
       if (!model) {
         mb.box(b.x - 32, wallY - (sg > 0 ? 2 : 0), b.z - 60, b.x + 32, wallY + (sg < 0 ? 2 : 0), b.z + 60, col);

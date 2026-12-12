@@ -579,5 +579,96 @@ export function renderScene(r, scene, cam, o = {}) {
     r.render(scene, cam);
     return null;
   }
-  return renderCapped(r, scene, cam, pl, o);
+  // what lies wholly on the clipped side is not drawn at all (the picture is the same: every fragment of it would be clipped)
+  const back = cullOutside(scene, pl);
+  try {
+    const info = renderCapped(r, scene, cam, pl, o);
+    if (info) info.culled = back.n;
+    return info;
+  } finally {
+    back.restore();
+  }
+}
+/** Boxes of the element objects, cached by their transform: obj → { k, box }. */
+const CULL = { boxes: new WeakMap(), last: { n: 0, total: 0, off: false } };
+/** Counters of the last culling pass: how many element objects were hidden of how many; `off` = true turns the culling off (for the tests and the bench). */
+export const cull3Stat = CULL.last;
+/** World box of an object (padded: parts that swing out of it — a door leaf, a drawer — stay inside), cached until its transform or child count changes. */
+function cullBox(o) {
+  const q = o.position,
+    rt = o.rotation,
+    sc = o.scale;
+  let k =
+    o.children.length +
+    '|' +
+    q.x +
+    ',' +
+    q.y +
+    ',' +
+    q.z +
+    '|' +
+    rt.x +
+    ',' +
+    rt.y +
+    ',' +
+    rt.z +
+    '|' +
+    sc.x +
+    ',' +
+    sc.y +
+    ',' +
+    sc.z;
+  for (let p = o.parent; p; p = p.parent)
+    if (p.position) k += '|' + p.position.x + ',' + p.position.y + ',' + p.position.z;
+  const c = CULL.boxes.get(o);
+  if (c && c.k === k) return c.box;
+  const b = new THREE.Box3().setFromObject(o);
+  let box = null;
+  if (!b.isEmpty()) {
+    const pad = b.min.distanceTo(b.max) * 0.1 + 500;
+    box = [b.min.x - pad, b.min.y - pad, b.min.z - pad, b.max.x + pad, b.max.y + pad, b.max.z + pad];
+  }
+  CULL.boxes.set(o, { k, box });
+  return box;
+}
+/**
+ * Hides the element objects (children of the scene's top groups: the model root, the extra groups of the views) whose box lies wholly on the
+ * clipped side of a plane (THREE.Plane[], the side the normals point to is kept). Not for objects with an opening animation.
+ * @returns {{n:number, restore:Function}} how many objects were hidden and the function that shows them again
+ */
+function cullOutside(scene, planes) {
+  const hid = [];
+  let total = 0;
+  if (CULL.last.off) return { n: 0, restore: () => {} };
+  try {
+    const out = box => {
+      for (const p of planes) {
+        const n = p.normal;
+        const m =
+          n.x * (n.x > 0 ? box[3] : box[0]) +
+          n.y * (n.y > 0 ? box[4] : box[1]) +
+          n.z * (n.z > 0 ? box[5] : box[2]) +
+          p.constant;
+        if (m < 0) return true;
+      }
+      return false;
+    };
+    for (const g of scene.children) {
+      if (!g.visible || !g.isGroup || !g.children.length) continue;
+      for (const o of g.children) {
+        if (!o.visible || !o.isGroup || o.userData.oa != null) continue;
+        total++;
+        const box = cullBox(o);
+        if (box && out(box)) {
+          o.visible = false;
+          hid.push(o);
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('3D: culling skipped: ' + (err && err.message));
+  }
+  CULL.last.n = hid.length;
+  CULL.last.total = total;
+  return { n: hid.length, restore: () => hid.forEach(o => (o.visible = true)) };
 }

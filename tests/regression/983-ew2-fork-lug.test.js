@@ -34,10 +34,11 @@
     ok(busLugKinds([r401, r401]).join() === 'ring,ring', 'B 6: no overlap');
     ok(busLugKinds([r502, null, r502]).join() === 'ring,,ring' || busLugKinds([r502, null, r502]).join() === 'ring,,ring', 'not neighbours: rings');
     ok(busLugKinds([null, r502]).join() === ',ring', 'a single lug: a ring');
-    // the same sizes as the ring one: the row of the table (A, B, D, L, l, colour)
+    // lg2: the fork lug has its own table (КВТ НВИ: D, B, L, P, d1, S): by the section and the screw M5 (4.8 mm → the smallest slot D ≥ 4.8)
     const lf = lugOf('fork', 4),
       lr = lugOf('ring', 4);
-    ok(lf.row === lr.row && lf.kind === 'fork' && lr.kind === 'ring', 'a fork takes the row of the ring lug of the same section and screw');
+    ok(lf.kind === 'fork' && lr.kind === 'ring' && lf.row.type === 'НВИ 6.0-5' && lr.row.type === 'KYK-506', 'a fork: the row of the table КВТ ' + lf.row.type);
+    ok(lugOf('fork', 2.5).row.type === 'НВИ 2.5-5' && lugOf('fork', 1.5).row.type === 'НВИ 1.5-5' && lugOf('fork', 10).row.type === 'НВИ(н) 10-5' && lugOf('fork', 16).row.type === 'НВИ(н) 16-6' && lugOf('fork', 25).row === null && lugOf('ring', 10).row === null, 'the choice by the section and the screw');
     // the panel: the N bar of 2.5 mm² wires — forks; neighbours on different planes, tails to opposite sides
     S.x.panel.box = 0;
     S.x.panel.mods = [
@@ -79,9 +80,10 @@
     for (const m of mb2.meshes())
       if (/^Наконечник вилочный .*лапка/.test(m.tag || '')) for (let i = 1; i < m.pos.length; i += 3) pl.add(Math.round(m.pos[i] * 100) / 100);
     ok(pl.size >= 3, 'fork plates are built: ' + [...pl].join());
-    const sorted = [...pl].sort((a, b) => a - b);
-    const gaps = sorted.slice(1).map((v, i) => v - sorted[i]);
-    ok(gaps.every(d => d < 1e-6 || d >= RING_T - 1e-6 || Math.abs(d - RING_T) < 0.02 || d >= 0.1 - 1e-6), 'plate faces');
+    // lg2: the plates of the neighbours lie one BUS_LAYER (RING_T + 0.1) apart; the fork НВИ 6.0 (S 1.0) overlaps its neighbour by 0.1 mm — the step stays so that the routes of the wires do not change
+    ok(Math.abs(BUS_LAYER - (RING_T + 0.1)) < 1e-9 && FORKS.filter(f => f.s1 <= 2.5).every(f => f.S <= RING_T + 1e-9), 'the plate step ' + BUS_LAYER);
+    const ys = [...pl].sort((a, b) => a - b);
+    ok(ys[ys.length - 1] - ys[0] >= BUS_LAYER, 'the fork plates lie on two planes at least: ' + ys[0] + '…' + ys[ys.length - 1]);
     // the specification (the flag is off by default; on only in this test)
     const rows = () => specRowsPriced().filter(r => /Щит/.test(r.sec) && /аконечник/.test(r.name));
     S.ents.push({ id: uid(), type: 'dev', kind: 'panel', p: P(1500, 0), rot: 0, z: 1700, layer: 'Электрика' });
@@ -89,7 +91,7 @@
     LUGS.spec = true;
     const Rw = rows();
     LUGS.spec = false;
-    const fr = Rw.filter(r => /^Наконечник вилочный изолированный \d,?\d?–\d,?\d? мм², под винт M5$/.test(r.name) && r.u === 'шт');
+    const fr = Rw.filter(r => /^Наконечник вилочный изолированный [\d,–]+ мм², под винт M5 \(НВИ[^)]*\)$/.test(r.name) && r.u === 'шт');
     ok(fr.length >= 1 && fr.reduce((q, r) => q + r.q, 0) === forks.length, 'fork rows: ' + Rw.map(r => r.name + ' ' + r.q).join(' | '));
     ok(Rw.filter(r => /кольцевой/.test(r.name)).reduce((q, r) => q + r.q, 0) === rings.length, 'ring rows are only the screws after the 12 mm gap of the model');
     console.log('ALL OK');

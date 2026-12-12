@@ -132,7 +132,7 @@ Parametric linear parts from manufacturer models («профиль-сечени�
 | `profileId` | 25 | э | Id of the default profile model of a brand (e.g. 'tece-9000000') or null (plumbing 3, building 1) |
 | `angleId` | 29 | э | Id of the default connecting angle model of a brand (e.g. 'tece-9010002') or null (plumbing 3, building 1) |
 | `profileFind` | 37 | э | Record of the first model of a section and type whose `meta` matches: every key of `match` equals the value in the meta, or (when the meta… (electrical 1) |
-| `profileInfo` | 42 | э | Database record of a profile or fitting model (article, name, section size, inertia …) or null (plumbing 2, electrical 1) |
+| `profileInfo` | 42 | э | Database record of a profile or fitting model (article, name, section size, inertia …) or null (plumbing 2, building 1, electrical 1) |
 | `profileLoad` | 46 | э | Starts the load of the geometry of a model (once) and tells whether it is ready: the generator that waits for a model asks with this (electrical 1) |
 | `profileReady` | 50 | э | True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started) (building 2, plumbing 2, electrical 1) |
 | `profileProps` | 58 | э | Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and along v, an equivalen… (building 1) |

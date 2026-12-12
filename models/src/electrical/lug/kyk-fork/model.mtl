@@ -1,269 +1,194 @@
-newmtl f590010_plate
-Kd 0.788 0.800 0.816
+newmtl fnvi-1_5-3_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590010_tube
-Kd 0.725 0.745 0.769
+newmtl fnvi-1_5-3_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590010_collar
-Kd 0.831 0.227 0.184
+newmtl fnvi-1_5-3_collar
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
-newmtl f590011_plate
-Kd 0.788 0.800 0.816
+newmtl fnvi-1_5-4_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590011_tube
-Kd 0.725 0.745 0.769
+newmtl fnvi-1_5-4_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590011_collar
-Kd 0.831 0.227 0.184
+newmtl fnvi-1_5-4_collar
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
-newmtl f590012_plate
-Kd 0.788 0.800 0.816
+newmtl fnvi-1_5-5_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590012_tube
-Kd 0.725 0.745 0.769
+newmtl fnvi-1_5-5_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590012_collar
-Kd 0.831 0.227 0.184
+newmtl fnvi-1_5-5_collar
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
-newmtl f590013_plate
-Kd 0.788 0.800 0.816
+newmtl fnvi-2_5-4_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590013_tube
-Kd 0.725 0.745 0.769
+newmtl fnvi-2_5-4_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590013_collar
-Kd 0.831 0.227 0.184
+newmtl fnvi-2_5-4_collar
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
-newmtl f590014_plate
-Kd 0.788 0.800 0.816
+newmtl fnvi-2_5-5_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590014_tube
-Kd 0.725 0.745 0.769
+newmtl fnvi-2_5-5_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590014_collar
-Kd 0.831 0.227 0.184
+newmtl fnvi-2_5-5_collar
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
-newmtl f590015_plate
-Kd 0.788 0.800 0.816
+newmtl fnvi-2_5-6_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590015_tube
-Kd 0.725 0.745 0.769
+newmtl fnvi-2_5-6_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590015_collar
-Kd 0.831 0.227 0.184
+newmtl fnvi-2_5-6_collar
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
-newmtl f590020_plate
-Kd 0.788 0.800 0.816
+newmtl fnvi-6_0-4_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590020_tube
-Kd 0.725 0.745 0.769
+newmtl fnvi-6_0-4_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590020_collar
-Kd 0.184 0.373 0.812
+newmtl fnvi-6_0-4_collar
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
-newmtl f590021_plate
-Kd 0.788 0.800 0.816
+newmtl fnvi-6_0-5_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590021_tube
-Kd 0.725 0.745 0.769
+newmtl fnvi-6_0-5_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590021_collar
-Kd 0.184 0.373 0.812
+newmtl fnvi-6_0-5_collar
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
-newmtl f590022_plate
-Kd 0.788 0.800 0.816
+newmtl fnvi-6_0-6_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590022_tube
-Kd 0.725 0.745 0.769
+newmtl fnvi-6_0-6_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590022_collar
-Kd 0.184 0.373 0.812
+newmtl fnvi-6_0-6_collar
+Kd 0.831 0.690 0.125
 Ka 0 0 0
 d 1
 
-newmtl f590023_plate
-Kd 0.788 0.800 0.816
+newmtl fnvin-10-5_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590023_tube
-Kd 0.725 0.745 0.769
+newmtl fnvin-10-5_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590023_collar
-Kd 0.184 0.373 0.812
+newmtl fnvin-10-5_collar
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
-newmtl f590024_plate
-Kd 0.788 0.800 0.816
+newmtl fnvin-10-6_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590024_tube
-Kd 0.725 0.745 0.769
+newmtl fnvin-10-6_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590024_collar
-Kd 0.184 0.373 0.812
+newmtl fnvin-10-6_collar
+Kd 0.722 0.227 0.188
 Ka 0 0 0
 d 1
 
-newmtl f590025_plate
-Kd 0.788 0.800 0.816
+newmtl fnvin-16-6_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590025_tube
-Kd 0.725 0.745 0.769
+newmtl fnvin-16-6_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590025_collar
-Kd 0.184 0.373 0.812
+newmtl fnvin-16-6_collar
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1
 
-newmtl f590030_plate
-Kd 0.788 0.800 0.816
+newmtl fnvin-16-8_plate
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590030_tube
-Kd 0.725 0.745 0.769
+newmtl fnvin-16-8_tube
+Kd 0.604 0.627 0.651
 Ka 0 0 0
 d 1
 
-newmtl f590030_collar
-Kd 0.910 0.769 0.141
-Ka 0 0 0
-d 1
-
-newmtl f590031_plate
-Kd 0.788 0.800 0.816
-Ka 0 0 0
-d 1
-
-newmtl f590031_tube
-Kd 0.725 0.745 0.769
-Ka 0 0 0
-d 1
-
-newmtl f590031_collar
-Kd 0.910 0.769 0.141
-Ka 0 0 0
-d 1
-
-newmtl f590032_plate
-Kd 0.788 0.800 0.816
-Ka 0 0 0
-d 1
-
-newmtl f590032_tube
-Kd 0.725 0.745 0.769
-Ka 0 0 0
-d 1
-
-newmtl f590032_collar
-Kd 0.910 0.769 0.141
-Ka 0 0 0
-d 1
-
-newmtl f590033_plate
-Kd 0.788 0.800 0.816
-Ka 0 0 0
-d 1
-
-newmtl f590033_tube
-Kd 0.725 0.745 0.769
-Ka 0 0 0
-d 1
-
-newmtl f590033_collar
-Kd 0.910 0.769 0.141
-Ka 0 0 0
-d 1
-
-newmtl f590034_plate
-Kd 0.788 0.800 0.816
-Ka 0 0 0
-d 1
-
-newmtl f590034_tube
-Kd 0.725 0.745 0.769
-Ka 0 0 0
-d 1
-
-newmtl f590034_collar
-Kd 0.910 0.769 0.141
-Ka 0 0 0
-d 1
-
-newmtl f590035_plate
-Kd 0.788 0.800 0.816
-Ka 0 0 0
-d 1
-
-newmtl f590035_tube
-Kd 0.725 0.745 0.769
-Ka 0 0 0
-d 1
-
-newmtl f590035_collar
-Kd 0.910 0.769 0.141
+newmtl fnvin-16-8_collar
+Kd 0.153 0.278 0.561
 Ka 0 0 0
 d 1

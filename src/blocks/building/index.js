@@ -103,7 +103,15 @@ export { BRICK_COL, GLULAM_BEAM, GLULAM_COL, STEEL, sizesOf, steelSection } from
 export { clashOfNew } from './structure/struct-clash.js';
 export { colPoly, placeOnCol, structBox } from './structure/structure.js';
 export { vedRoomRows } from './ved-building.js';
-export { hangerPut, liningProfPut, liningTrackPut, studPut, trackPut } from './walls/frame-parts.js';
+export {
+  HANGER_H,
+  HANGER_W,
+  hangerPut,
+  liningProfPut,
+  liningTrackPut,
+  studPut,
+  trackPut
+} from './walls/frame-parts.js';
 export { SH_T, packSheets } from './walls/gkl-sheets.js';
 export { PK, defaultProfiles, getProf, profLibAdd, profLibGet, profOpts, profReady } from './walls/profiles.js';
 export {

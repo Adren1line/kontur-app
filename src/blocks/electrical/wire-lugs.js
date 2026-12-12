@@ -76,7 +76,52 @@ const RINGS = [
   L: r[7],
   l: r[8],
   col: r[9],
-  hex: { красный: '#d43a2f', синий: '#2f5fcf', жёлтый: '#e8c424' }[r[9]]
+  hex: { красный: '#b83a30', синий: '#27478f', жёлтый: '#d4b020' }[r[9]],
+  reach: r[7] - r[5] / 2 // from the centre of the ring to the end of the collar (the wire goes out there)
+}));
+/**
+ * Insulated fork lugs НВИ (PVC collar) and НВИ(н) (nylon collar), the catalogue of КВТ (ТУ 3424-001-59861269-2004,
+ * om-ek.ru/_files/etm/TechDesc/f7f186ef8d5537ef239de4c58adda1aa.pdf, read 2026-12-13; knowledge base «Наконечники — KYK и втулочные»): key (the part of the model kyk-fork),
+ * type, section range (mm²), the screw (mm), D — the width of the slot, B — the width, L — the length, P — the length of the collar, d1 — the inner Ø of the tube, S — the sheet (mm), the colour.
+ * The plate is a circle Ø B round the centre of the slot (the drawing of КВТ); the prongs end by this circle with the corners rounded by ρ = min(S, 0.4 (B − D)/2):
+ * the tips are `T` from the centre (T = √((B/2 − ρ)² − (D/2 + ρ)²) + ρ, ≈ B/2); the wire goes out at `reach` = L − T. The same formula is in tools/gen-lugs.js and build_lugs.py.
+ */
+function forkTip(B, D, S) {
+  const R = B / 2,
+    h = D / 2,
+    rho = Math.min(S, 0.4 * (R - h));
+  return Math.round((Math.sqrt((R - rho) ** 2 - (h + rho) ** 2) + rho) * 1000) / 1000;
+}
+const FORKS = [
+  ['nvi-1.5-3', 'НВИ 1.5-3', 0.25, 1.5, 3.5, 3.7, 5.8, 21.0, 10, 1.7, 0.8, 'красный'],
+  ['nvi-1.5-4', 'НВИ 1.5-4', 0.25, 1.5, 4, 4.3, 7.2, 21.0, 10, 1.7, 0.8, 'красный'],
+  ['nvi-1.5-5', 'НВИ 1.5-5', 0.25, 1.5, 5, 5.3, 8.0, 21.0, 10, 1.7, 0.8, 'красный'],
+  ['nvi-2.5-4', 'НВИ 2.5-4', 1.0, 2.5, 4, 4.3, 7.2, 21.0, 10, 2.3, 0.8, 'синий'],
+  ['nvi-2.5-5', 'НВИ 2.5-5', 1.0, 2.5, 5, 5.3, 8.0, 21.0, 10, 2.3, 0.8, 'синий'],
+  ['nvi-2.5-6', 'НВИ 2.5-6', 1.0, 2.5, 6, 6.4, 10.7, 21.0, 10, 2.3, 0.8, 'синий'],
+  ['nvi-6.0-4', 'НВИ 6.0-4', 2.5, 6, 4, 4.3, 8.2, 26.3, 13, 3.4, 1.0, 'жёлтый'],
+  ['nvi-6.0-5', 'НВИ 6.0-5', 2.5, 6, 5, 5.3, 9.0, 26.3, 13, 3.4, 1.0, 'жёлтый'],
+  ['nvi-6.0-6', 'НВИ 6.0-6', 2.5, 6, 6, 6.4, 9.0, 31.2, 13, 3.4, 1.0, 'жёлтый'],
+  ['nvin-10-5', 'НВИ(н) 10-5', 10, 10, 5, 5.3, 10.6, 28.3, 16, 4.6, 1.2, 'красный'],
+  ['nvin-10-6', 'НВИ(н) 10-6', 10, 10, 6, 6.4, 10.9, 29.9, 16, 4.6, 1.2, 'красный'],
+  ['nvin-16-6', 'НВИ(н) 16-6', 16, 16, 6, 6.4, 11.0, 36.6, 21, 5.6, 1.5, 'синий'],
+  ['nvin-16-8', 'НВИ(н) 16-8', 16, 16, 8, 8.4, 13.9, 39.4, 21, 5.6, 1.5, 'синий']
+].map(r => ({
+  key: r[0],
+  type: r[1],
+  s0: r[2],
+  s1: r[3],
+  screw: r[4],
+  D: r[5],
+  B: r[6],
+  L: r[7],
+  P: r[8],
+  d1: r[9],
+  S: r[10],
+  col: r[11],
+  hex: { красный: '#b83a30', синий: '#27478f', жёлтый: '#d4b020' }[r[11]],
+  T: forkTip(r[6], r[5], r[10]), // the tips of the prongs from the centre of the slot
+  reach: Math.round((r[7] - forkTip(r[6], r[5], r[10])) * 1000) / 1000 // from the centre of the slot to the end of the collar
 }));
 /** Source of the ring-lug table, for the documents. */
 const RING_SRC = 'таблица KYK, прислана владельцем 2026-12-06';
@@ -92,13 +137,16 @@ const BUS_SCREW = { d: 4.8, m: 5 };
 export const BUS_PITCH = 7;
 /**
  * The ring lug is replaced by the fork one (the owner, 2026-12-06: «если они сильно пересекаются, надо использовать его»; the
- * fork lug is for a screw connection and has the same sizes as the ring one, table KYK) when the ring overlaps the ring of the
+ * fork lug is for a screw connection; since lg2 it is the НВИ of the catalogue of КВТ with its own sizes, `forkFor`; the choice by the overlap uses the width B of the ring row) when the ring overlaps the ring of the
  * next lug on the same bar by this part of its width B or more. The overlap of two rings of the widths Bi, Bj at the pitch p is
  * (Bi + Bj) / 2 − p. At the pitch 7 mm: B 8 (KYK-501) — 1 mm, 12.5 % → fork (was ring at 20 %); B 9.5 (KYK-502 / 506) — 2.5 mm, 26 % → fork;
  * B 6 (KYK-401) and less do not overlap. The owner (2026-12-06, «можно даже 10 %») lowered the threshold from 20 to 10 %: B 8 pairs (12.5 %) are forks now, only the pairs that overlap by under a tenth stay rings.
  */
 const FORK_OVERLAP = 0.1;
-/** Thickness step between the plates of the neighbour lugs of a bar (a plate is RING_T thick: the next one lies 0.1 mm above). */
+/**
+ * Thickness step between the plates of the neighbour lugs of a bar (a ring plate is RING_T thick: the next one lies 0.1 mm above). The fork lug НВИ 6.0 has S 1.0 mm (КВТ): two
+ * neighbours of that size overlap by 0.1 mm (not visible); the step stays so that the routes of the wires (the depth steps of panel-wiring) do not change (lg2).
+ */
 export const BUS_LAYER = RING_T + 0.1;
 /** Ferrule for a wire section (mm²): the smallest of the table that is not less than the section (the largest for a bigger one). */
 function ferruleFor(mm2) {
@@ -115,6 +163,16 @@ function ringFor(mm2, screwD = BUS_SCREW.d) {
   const grp = rg.filter(r => r.s0 === rg[0].s0);
   return grp.find(r => r.A >= screwD - 1e-9) || grp[grp.length - 1];
 }
+/**
+ * Fork lug for a wire section (mm²) and the diameter of the screw (mm): the first size of the catalogue (КВТ НВИ) whose range reaches the section (the upper limit ≥ it: 1.5, 2.5, 6, 10, 16)
+ * and in it the smallest slot D ≥ the screw. null above 16 mm².
+ */
+function forkFor(mm2, screwD = BUS_SCREW.d) {
+  const top = FORKS.find(f => f.s1 >= (mm2 || 0) - 1e-9);
+  if (!top) return null;
+  const grp = FORKS.filter(f => f.s1 === top.s1);
+  return grp.find(f => f.D >= screwD - 1e-9) || grp[grp.length - 1];
+}
 /** The lug of a terminal: 'ferrule' for the clamp of a device, 'ring' for the screw of a bus bar (t.bus), by the terminal of panelTerms. */
 export function lugKindOf(t) {
   return t && t.bus ? 'ring' : 'ferrule';
@@ -123,7 +181,7 @@ export function lugKindOf(t) {
 const lugNum = x => String(x).replace('.', ',');
 /** A lug of a wire end: { kind: 'ferrule'|'ring'|'fork', mm2, row } (row — the table row, null for a screw lug above the table). */
 export function lugOf(kind, mm2) {
-  return { kind, mm2, row: kind === 'ferrule' ? ferruleFor(mm2) : ringFor(mm2) };
+  return { kind, mm2, row: kind === 'ferrule' ? ferruleFor(mm2) : kind === 'fork' ? forkFor(mm2) : ringFor(mm2) };
 }
 /** Overlap of two ring lugs of the rows a, b on screws p mm apart, as a part of the narrower width B (0 — none). */
 function ringOverlap(a, b, p = BUS_PITCH) {
@@ -168,7 +226,7 @@ export function lugsSpec(put, section, list) {
         section,
         'lug-v' + l.row.type,
         {
-          name: `Наконечник вилочный изолированный ${lugNum(l.row.s0)}–${lugNum(l.row.s1)} мм², под винт M${BUS_SCREW.m}`,
+          name: `Наконечник вилочный изолированный ${l.row.s0 === l.row.s1 ? lugNum(l.row.s0) : lugNum(l.row.s0) + '–' + lugNum(l.row.s1)} мм², под винт M${BUS_SCREW.m} (${l.row.type})`,
           u: 'шт'
         },
         r => r.q++
@@ -255,21 +313,23 @@ export function ferrule3D(mb, p, up, row) {
   return [p[0], p[1], p[2] + up * row.l1];
 }
 /**
- * A ring lug in 3D (fork — true: a fork lug, the slot of the width A open towards the far end; the sizes are the same): the centre of the ring at p = [x, y, z], the plate
+ * A ring lug in 3D (fork — true: a fork lug НВИ with the slot D open towards the far end, the row of `forkFor`): the centre of the ring (the slot) at p = [x, y, z], the plate
  * lies across y with the face towards −y (on the bar), the tail and the wire go along z in the direction up; horiz — the tail goes along x (±up) instead of z (the lug of a screw
  * of an upright bar whose wire goes out sideways). The model (kyk-ring / kyk-fork, the part of the code of the row) stands there; until its file is loaded a plain stand-in
- * of the size of the row (a plate B wide and RING_T thick, a collar D across, l long). Returns the point where the insulation of the wire begins (the end of the collar).
+ * of the size of the row (a plate B wide and RING_T / S thick, a collar across, l / P long). Returns the point where the insulation of the wire begins (the end of the collar).
  */
 export function ringLug3D(mb, p, up, row, fork, horiz) {
   const nm = fork ? 'вилочный' : 'кольцевой';
-  const g = lugItem(fork ? 'fork' : 'ring', row.code);
-  const c0 = row.B / 2; // the ring centre from the far end
+  const g = lugItem(fork ? 'fork' : 'ring', fork ? row.key : row.code);
+  const far = fork ? row.T : row.B / 2; // the far end (the tips of the prongs / the ring) from the centre
   mb.tag(`Наконечник ${nm} ${row.type}`);
   if (g) lugPut(mb, g, p, horiz ? (x, y, z) => [up * z, y, -up * x] : (x, y, z) => [up * x, y, up * z]);
   else {
-    // the stand-in: a box along the tail from the far end to the end of the collar, B wide across the plate and D across the collar
-    const t = RING_T / 2,
-      s0 = row.L - row.l - c0; // the collar begins here, from the centre of the ring
+    // the stand-in: a box along the tail from the far end to the end of the collar, B wide across the plate and the collar across
+    const t = (fork ? row.S : RING_T) / 2,
+      cl = fork ? row.P : row.l, // the length of the collar
+      cd = fork ? (row.d1 + row.S) / 0.68 : row.D, // the outer Ø of the collar
+      s0 = row.reach - cl; // the collar begins here, from the centre
     const bx = (a0, a1, w, th, col) => {
       // a0…a1 along the tail (from the centre), w across (in the plane of the plate), th across the sheet
       const lo = up * a0,
@@ -295,9 +355,9 @@ export function ringLug3D(mb, p, up, row, fork, horiz) {
           col
         );
     };
-    bx(-c0, s0, row.B, t * 2, '#c9ccd0');
-    bx(s0, row.L - c0, row.D, row.D, row.hex);
+    bx(-far, s0, row.B, t * 2, '#9aa0a6');
+    bx(s0, row.reach, cd, cd, row.hex);
   }
   mb.tag('');
-  return horiz ? [p[0] + up * (row.L - c0), p[1], p[2]] : [p[0], p[1], p[2] + up * (row.L - c0)];
+  return horiz ? [p[0] + up * row.reach, p[1], p[2]] : [p[0], p[1], p[2] + up * row.reach];
 }

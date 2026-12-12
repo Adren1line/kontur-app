@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (228 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (127 из 355) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (230 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (130 из 360) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -223,6 +223,8 @@
 | `placeOnCol` | `src/blocks/building/structure/structure.js` | commands (1) |
 | `structBox` | `src/blocks/building/structure/structure.js` | commands (1), hvac (1) |
 | `vedRoomRows` | `src/blocks/building/ved-building.js` | finishes (1) |
+| `HANGER_H` | `src/blocks/building/walls/frame-parts.js` | views (1) |
+| `HANGER_W` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `hangerPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `liningProfPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
 | `liningTrackPut` | `src/blocks/building/walls/frame-parts.js` | views (1) |
@@ -304,7 +306,7 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 40 / 281 | ок |
+| geometry | 0 | 40 / 282 | ок |
 | kernel | 0 | 24 / 60 | ок |
 | model | 1 | 40 / 195 | ок |
 | catalog | 2 | 5 / 5 | мимо depends |
@@ -364,7 +366,7 @@
 | `src/blocks/building/openings/openings.js` | 711 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
-| `src/blocks/building/slabs/ceilings.js` | 955 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
+| `src/blocks/building/slabs/ceilings.js` | 1164 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
 | `src/blocks/building/slabs/floors.js` | 1322 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 405 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
@@ -386,8 +388,8 @@
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
 | `src/blocks/building/structure/structure.js` | 690 | Load-bearing structure: columns and beams |
 | `src/blocks/building/ved-building.js` | 202 | Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,… |
-| `src/blocks/building/walls/frame-parts.js` | 90 | Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to… |
-| `src/blocks/building/walls/gkl-sheets.js` | 126 | GKL sheet layout and stock packing for partitions and ceilings |
+| `src/blocks/building/walls/frame-parts.js` | 155 | Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to… |
+| `src/blocks/building/walls/gkl-sheets.js` | 128 | GKL sheet layout and stock packing for partitions and ceilings |
 | `src/blocks/building/walls/profiles.js` | 184 | Profiles (sections) for door/window frames, extensions and casings |
 | `src/blocks/building/walls/wall-arc.js` | 175 | Curved walls: a wall with `arc` — the sagitta (mm) of its axis, positive to the left of a→b (the side of the wall normal n) |
 | `src/blocks/building/walls/wall-autojoin.js` | 144 | Walls join (L mitre / butt, T, X) only where their axis ends meet exactly |
@@ -396,11 +398,11 @@
 | `src/blocks/building/walls/wall-niches.js` | 544 | Niches in walls and partitions («Ниша», НИША): a recess pushed into a wall side — like push/pull of the converter: the outline on the face (two points along th… |
 | `src/blocks/building/walls/wall-tie.js` | 89 | How a wall meets the slabs |
 | `src/blocks/building/walls/wall-types.js` | 433 | Wall types: Knauf systems and layered walls, materials, finishes |
-| `src/blocks/building/walls/wall-xt.js` | 433 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
-| `src/blocks/building/walls/walls.js` | 1547 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
+| `src/blocks/building/walls/wall-xt.js` | 496 | XT.wall — the element type «wall» in the registry of element types: plan primitives, picking, snap points, grips, mapping (move / rotate / mirror), plan drawin… |
+| `src/blocks/building/walls/walls.js` | 1567 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 52 модулей, 25134 строк.
+Итого: 52 модулей, 25493 строк.
 <!-- auto:end -->
 
 ## Инварианты

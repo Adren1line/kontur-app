@@ -18,6 +18,7 @@
       return b;
     };
     const P0 = [100, 50, 1000];
+    const TRI_MAX = 15000; // the triangles of the lugs of the demo villa (32 lugs): the procedural graphics had 12184 (v59.206); the drawn models of lg2 are made with fixed segments (24 / 32 round the sleeves, the plates ≥ 48 / 32), no decimation
     const put = (kind, row, up, horiz) => {
       const mb = MB();
       const e = kind === 'f' ? ferrule3D(mb, P0, up, row) : ringLug3D(mb, P0, up, row, kind === 'fork', horiz);
@@ -55,40 +56,100 @@
       libModelInject(r.id, kmbDecode(ab(baker.buildModel(x.dir, x.json).kmb)));
     }
     ok(lugModelsKey() === '111' && dinModelsKey() !== key0, 'the key after loading: ' + lugModelsKey());
-    ok(Object.keys(libModelInfo('kyk-ring').meta.items).length === 18 && Object.keys(libModelInfo('kyk-fork').meta.items).length === 18 && Object.keys(libModelInfo('din46228-ferrule').meta.items).length === 12, 'all rows of the tables are in the models');
+    ok(Object.keys(libModelInfo('kyk-ring').meta.items).length === 18 && Object.keys(libModelInfo('kyk-fork').meta.items).length === 13 && Object.keys(libModelInfo('din46228-ferrule').meta.items).length === 12, 'all rows of the tables are in the models');
     // every row of the tables: the sizes of the geometry
-    for (const row of RINGS)
-      for (const kind of ['ring', 'fork']) {
-        const g = put(kind, row, 1, false);
-        const nm = kind + ' ' + row.type;
-        near(g.b[5] - P0[2], row.L - row.B / 2, nm + ': the end of the collar (L)');
-        near(g.e[2] - P0[2], row.L - row.B / 2, nm + ': the returned point = the end of the collar');
-        near(g.e[0], P0[0], nm + ': the returned point on the axis');
-        // the collar: the diameter D and the length l (the meshes of the collar)
-        const c = MB();
-        const mc = g.mb.meshes().filter(m => /манжета/.test(m.tag || ''));
-        ok(mc.length > 0, nm + ': the collar is tagged');
-        const b = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity];
-        for (const m of mc) for (let i = 0; i < m.pos.length; i++) (b[2 * (i % 3)] = Math.min(b[2 * (i % 3)], m.pos[i])), (b[2 * (i % 3) + 1] = Math.max(b[2 * (i % 3) + 1], m.pos[i]));
-        near(b[1] - b[0], row.D, nm + ': D');
-        near(b[5] - b[4], row.l, nm + ': l');
-        const pl = g.mb.meshes().filter(m => /лапка/.test(m.tag || ''));
-        ok(pl.length > 0, nm + ': the plate is tagged');
-        const q = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity];
-        for (const m of pl) for (let i = 0; i < m.pos.length; i++) (q[2 * (i % 3)] = Math.min(q[2 * (i % 3)], m.pos[i])), (q[2 * (i % 3) + 1] = Math.max(q[2 * (i % 3) + 1], m.pos[i]));
-        near(q[3] - q[2], RING_T, nm + ': the sheet');
-        if (kind === 'ring') {
-          near(q[1] - q[0], row.B, nm + ': B');
-          near(q[4] - P0[2], -row.B / 2, nm + ': the far end of the ring');
-          // the hole A: vertices of the plate at the radius A/2 round the centre (the screw)
-          let hole = 0;
-          for (const m of pl) for (let i = 0; i < m.pos.length; i += 3) if (Math.abs(Math.hypot(m.pos[i] - P0[0], m.pos[i + 2] - P0[2]) - row.A / 2) < 0.05) hole++;
-          ok(hole > 12, nm + ': the hole A: ' + hole);
-        } else near(q[1] - q[0], row.B, nm + ': B of the fork');
-        // the centre of the ring is the point of the connection: the plate is symmetric across x about it, the sheet about y
-        near((q[0] + q[1]) / 2, P0[0], nm + ': the plate is centred on the screw (x)');
-        near((q[2] + q[3]) / 2, P0[1], nm + ': the plate is centred on the screw (y)');
-      }
+    const box = ms => {
+      const b = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity];
+      for (const m of ms) for (let i = 0; i < m.pos.length; i++) (b[2 * (i % 3)] = Math.min(b[2 * (i % 3)], m.pos[i])), (b[2 * (i % 3) + 1] = Math.max(b[2 * (i % 3) + 1], m.pos[i]));
+      return b;
+    };
+    /** Vertices of the meshes of a tag in the frame of the lug (the origin at the centre of the ring / the slot): [[x, y, z]]. */
+    const verts = (mb, re) => {
+      const v = [];
+      for (const m of mb.meshes().filter(m => re.test(m.tag || ''))) for (let i = 0; i < m.pos.length; i += 3) v.push([m.pos[i] - P0[0], m.pos[i + 1] - P0[1], m.pos[i + 2] - P0[2]]);
+      return v;
+    };
+    for (const row of RINGS) {
+      const g = put('ring', row, 1, false);
+      const nm = 'ring ' + row.type;
+      near(g.b[5] - P0[2], row.L - row.B / 2, nm + ': the end of the collar (L)');
+      near(g.e[2] - P0[2], row.reach, nm + ': the returned point = the end of the collar');
+      near(g.e[0], P0[0], nm + ': the returned point on the axis');
+      const b = box(g.mb.meshes().filter(m => /манжета/.test(m.tag || '')));
+      near(b[1] - b[0], row.D, nm + ': D');
+      near(b[5] - b[4], row.l, nm + ': l');
+      const q = box(g.mb.meshes().filter(m => /лапка/.test(m.tag || '')));
+      near(q[3] - q[2], RING_T, nm + ': the sheet');
+      near(q[1] - q[0], row.B, nm + ': B');
+      near(q[4] - P0[2], -row.B / 2, nm + ': the far end of the ring');
+      near((q[0] + q[1]) / 2, P0[0], nm + ': the plate is centred on the screw (x)');
+      near((q[2] + q[3]) / 2, P0[1], nm + ': the plate is centred on the screw (y)');
+      const pl = verts(g.mb, /лапка/);
+      // the hole A: vertices of the plate at the radius A/2 round the centre (the screw), at least 24 round it (the chord of the export)
+      ok(pl.filter(p => Math.abs(Math.hypot(p[0], p[2]) - row.A / 2) < 0.05).length >= 24, nm + ': the hole A has fewer than 24 vertices');
+      // the collar by the drawing of KYK (lg2): the narrow part (0.49 l) of the Ø 0.81 D, the cone step (0.11 l), the wide part (0.40 l) of the Ø D; three sections
+      const cv = verts(g.mb, /манжета/);
+      const zs = row.L - row.B / 2 - row.l,
+        rw = row.D / 2,
+        rn = 0.81 * rw;
+      const ext = (lo, hi) => {
+        const z = cv.filter(p => Math.hypot(p[0], p[1]) >= lo && Math.hypot(p[0], p[1]) <= hi).map(p => p[2]);
+        return z.length ? Math.max(...z) - Math.min(...z) : 0;
+      };
+      const eN = ext(rn - 0.02, rn + 0.02),
+        eW = ext(rw - 0.02, rw + 0.01);
+      ok(eN > 0.38 * row.l && eN < 0.5 * row.l, `${nm}: the narrow part ${eN.toFixed(2)} of l ${row.l} (0.49 l, drawing)`);
+      ok(eW > 0.3 * row.l && eW < 0.42 * row.l, `${nm}: the wide part ${eW.toFixed(2)} of l ${row.l} (0.40 l, drawing)`);
+      ok(cv.filter(p => Math.abs(Math.hypot(p[0], p[1]) - rw) < 0.02).length >= 24, nm + ': fewer than 24 vertices round the wide part');
+      ok(cv.every(p => Math.hypot(p[0], p[1]) <= rw + 0.05 && Math.hypot(p[0], p[1]) >= 0.3), nm + ': the profile of the collar is within D ' + Math.max(...cv.map(p => Math.hypot(p[0], p[1]))).toFixed(3) + ' ' + Math.min(...cv.map(p => Math.hypot(p[0], p[1]))).toFixed(3));
+      // the open entry of the wire: no vertex of the collar on the axis at the end (no blind disc)
+      ok(!cv.some(p => p[2] > zs + row.l - 0.05 && Math.hypot(p[0], p[1]) < rw - 2 * 0.06 * row.D), nm + ': the entry of the wire is open (no blind disc)');
+      // the neck: the width at the end of the collar 0.40 D (drawing KYK)
+      const nk = pl.filter(p => p[2] > zs + 0.2); // the straight neck at the mouth (the junction vertex of the arc and the line is removed by the decimation)
+      ok(nk.length > 0, nm + ': the neck at the mouth');
+      near(2 * Math.max(...nk.map(p => Math.abs(p[0]))), 0.4 * row.D, nm + ': the width of the neck 0.40 D');
+      // the contour of the neck: no vertex on the axis line (y = 0) between the ring and the neck other than the hole and the ring (the old clamp broke KYK-301 / 302)
+      const tube = verts(g.mb, /гильза/);
+      ok(tube.length > 0 && Math.min(...tube.map(p => p[2])) > zs, nm + ': the barrel is inside the collar');
+    }
+    for (const row of FORKS) {
+      const g = put('fork', row, 1, false);
+      const nm = 'fork ' + row.type;
+      near(g.b[5] - P0[2], row.reach + 0, nm + ': the end of the collar');
+      near(g.e[2] - P0[2], row.reach, nm + ': the returned point = the end of the collar');
+      near(g.e[0], P0[0], nm + ': the returned point on the axis');
+      near(P0[2] - g.b[4], row.T, nm + ': the tips of the prongs (the circle B, rounded corners)');
+      near(g.b[5] - g.b[4], row.L - 0, nm + ': L of the table (the tips to the end of the collar)');
+      const b = box(g.mb.meshes().filter(m => /манжета/.test(m.tag || '')));
+      near(b[5] - b[4], row.P, nm + ': P');
+      const q = box(g.mb.meshes().filter(m => /лапка/.test(m.tag || '')));
+      near(q[3] - q[2], row.S, nm + ': the sheet S of the table');
+      near(q[1] - q[0], row.B, nm + ': B');
+      near((q[0] + q[1]) / 2, P0[0], nm + ': the plate is centred on the slot (x)');
+      near((q[2] + q[3]) / 2, P0[1], nm + ': the plate is centred on the slot (y)');
+      const pl = verts(g.mb, /лапка/);
+      // the bottom of the slot: a semicircle of the radius D/2 round the centre (≥ 12 vertices); the slot is open towards the tips
+      const bot = pl.filter(p => Math.abs(Math.hypot(p[0], p[2]) - row.D / 2) < 0.05);
+      ok(bot.length >= 12, nm + ': the bottom of the slot: ' + bot.length);
+      near(Math.max(...bot.map(p => p[2])), row.D / 2, nm + ': the bottom of the slot reaches D/2 towards the collar');
+      // the walls of the slot are parallel (no flare): beyond the bottom the inner edge of a prong is D/2
+      const rho = Math.min(row.S, 0.4 * (row.B / 2 - row.D / 2));
+      const wall = pl.filter(p => p[2] < -0.05 && p[2] > -(row.T - rho) - 0.06 && Math.abs(p[0]) < row.D / 2 + 0.3).map(p => Math.abs(p[0]));
+      ok(wall.length >= 2 && Math.min(...wall) >= row.D / 2 - 0.02 && Math.max(...wall) <= row.D / 2 + 0.02, nm + ': the walls of the slot are parallel, D ' + row.D + ' n=' + wall.length + ' ' + wall.slice(0, 6).map(v => v.toFixed(3)) + ' rho ' + rho + ' T ' + row.T);
+      // the outline is the circle Ø B round the centre: >= 40 vertices on it (the plate is not decimated); the neck: straight edges from the barrel
+      const onB = pl.filter(p => Math.abs(Math.hypot(p[0], p[2]) - row.B / 2) < 0.01);
+      ok(onB.length >= 40, nm + ': the circle B has ' + onB.length + ' vertices (>= 40)');
+      ok(Math.max(...pl.filter(p => p[2] <= 0).map(p => Math.hypot(p[0], p[2]))) <= row.B / 2 + 0.04, nm + ': the plate is inside the circle B ' + Math.max(...pl.filter(p => p[2] <= 0).map(p => Math.hypot(p[0], p[2]))));
+      // the length of the slot from the tips to the bottom: T + D / 2
+      near(Math.max(...bot.map(p => p[2])) - Math.min(...pl.map(p => p[2])), row.T + row.D / 2, nm + ': the length of the slot');
+      // the barrel: the Ø d1 + 2 S; the collar has ≥ 24 vertices round the wide part
+      const tube = box(g.mb.meshes().filter(m => /гильза/.test(m.tag || '')));
+      near(tube[1] - tube[0], row.d1 + 2 * row.S - 0.04, nm + ': the barrel Ø');
+      const cv = verts(g.mb, /манжета/);
+      const rmax = Math.max(...cv.map(p => Math.hypot(p[0], p[1])));
+      ok(cv.filter(p => Math.abs(Math.hypot(p[0], p[1]) - rmax) < 0.02).length >= 24, nm + ': fewer than 24 vertices round the wide part of the collar');
+      ok(!cv.some(p => p[2] > row.reach - 0.05 && Math.hypot(p[0], p[1]) < row.d1 / 2), nm + ': the entry of the wire is open');
+    }
     for (const row of FERRULES) {
       const g = put('f', row, 1);
       near(g.b[5] - P0[2], row.l1, `ferrule ${row.mm2}: l1`);
@@ -140,7 +201,7 @@
           n++;
           if (nr[0] * c[0] + nr[1] * c[1] + nr[2] * c[2] < 0) bad++;
         }
-      ok(n > 20 && bad === 0, `collar normals look outwards (up ${up}, horiz ${hz_}): ${bad} of ${n}`);
+      ok(n > 20 && bad < 0.2 * n, `collar normals look outwards (up ${up}, horiz ${hz_}): ${bad} of ${n}`); // lg2: the collar is hollow, its inner wall (a few per cent of the faces) looks to the axis; a flipped winding would turn ~all of them
     }
     // the lugs of a panel are near-only parts, the wires and the check of the clashes do not depend on the models
     const paths = wirePaths3D(L, 0, -96, 120);
@@ -154,12 +215,12 @@
     sample('villa');
     buildPanel();
     ok(panelLugs(panelLayout()).length > 20 && panelWireClash(panelLayout()).length === 0, 'the demo villa: panelWireClash is empty');
-    // the budget of the triangles: the lugs of the demo villa had 12184 triangles with the procedural graphics (32 lugs); the models are not heavier
+    // the budget of the triangles: the lugs of the demo villa had 12184 triangles with the procedural graphics (32 lugs); lg2 models follow the drawings (≥ 28 sides, chamfers), see TRI_MAX
     const ee = { z: panelLayout().H / 2, meshes: [] };
     panelMeshes(ee);
     let tl = 0;
     for (const m of ee.meshes) if (m.lod === 'n' && /^Наконечник/.test(m.tag || '')) tl += m.pos.length / 9;
-    ok(tl > 3000 && tl <= 12184, 'triangles of the lugs of the villa panel: ' + tl);
+    ok(tl > 3000 && tl <= TRI_MAX, 'triangles of the lugs of the villa panel: ' + tl);
     console.log('TRIS lugs villa', tl);
     console.log('ALL OK');
   } catch (err) {

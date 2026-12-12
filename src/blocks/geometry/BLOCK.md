@@ -90,7 +90,7 @@
 | `profileExtrude` | `src/core/profile.js` | building (2), plumbing (2), electrical (1), furniture (1) |
 | `profileFind` | `src/core/profile.js` | electrical (1) |
 | `profileId` | `src/core/profile.js` | plumbing (3), building (1) |
-| `profileInfo` | `src/core/profile.js` | plumbing (2), electrical (1) |
+| `profileInfo` | `src/core/profile.js` | plumbing (2), building (1), electrical (1) |
 | `profileLoad` | `src/core/profile.js` | electrical (1) |
 | `profileProps` | `src/core/profile.js` | building (1) |
 | `profileReady` | `src/core/profile.js` | building (2), plumbing (2), electrical (1) |
