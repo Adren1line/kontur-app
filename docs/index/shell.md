@@ -151,7 +151,7 @@ Small movements of the frame (docs/UI-LAYOUT.md, «Движение и мате�
 | `initBusy` | 100 | — | While the field is being panned, zoomed or rotated (a pressed button on the stage, the wheel) the html element carries the class `k-busy` (… |
 | `initMotion` | 127 | в | Starts the small movements of the frame (call once at start) |
 
-### src/ui/keyboard.js (231 строк)
+### src/ui/keyboard.js (236 строк)
 
 Keyboard shortcuts and mode toggles
 

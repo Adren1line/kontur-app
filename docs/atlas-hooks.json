@@ -4537,6 +4537,23 @@
       "rules": [],
       "nav": true,
       "from": "dp1 (панель черчения в нижней строке), 2026-12-12"
+    },
+    {
+      "id": "nav-shell-spec-mode",
+      "target": {
+        "kind": "block",
+        "name": "shell"
+      },
+      "title": "Режим «Спецификация»: что скрыто",
+      "when": "Режим «Спецификация»; скрыть или показать элемент интерфейса в виде «Спецификация»; панели, меню, ряд черчения в спецификации; клавиши в спецификации",
+      "where": "src/blocks/view3d/build.js: setView (класс body.mode-spec); src/styles/zzzzzz-ui-rules.css, раздел 5; src/ui/keyboard.js (клавиши)",
+      "how": "`setView('spec')` ставит `body.mode-spec`, остальные виды снимают. Правила — раздел 5 `zzzzzz-ui-rules.css`: список скрываемых элементов `:is(...)` с `display: none !important`, поле `#stage` на всё окно кроме строки переключателя `#views`. Новый элемент интерфейса, который должен исчезать в спецификации, дописывается в этот список. Клавиши черчения отсечены в начале обработчика `ui/keyboard.js` (проходят только Ctrl+Z / Ctrl+Y). Тест 1205",
+      "tests": [
+        "1205-spec-mode-clean-browser.test.js"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "sp1, 2026-12-12"
     }
   ]
 }

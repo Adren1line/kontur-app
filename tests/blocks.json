@@ -2298,5 +2298,9 @@
   ],
   "1204-status-draw-row-browser.test.js": [
     "shell"
+  ],
+  "1205-spec-mode-clean-browser.test.js": [
+    "shell",
+    "spec"
   ]
 }

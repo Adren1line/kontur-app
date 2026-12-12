@@ -1080,6 +1080,8 @@ export function setView(v) {
   sceneState.viewMode = v;
   const st = $('#stage');
   st.className = 'v-' + v;
+  // task sp1: «Спецификация» shows nothing but the table and the view switch (rules in styles/zzzzzz-ui-rules.css, section 5)
+  document.body.classList.toggle('mode-spec', v === 'spec');
   document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   if (is3D()) {
     if (init3D()) {

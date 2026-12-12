@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.202 — body.mode-spec
+
+`view3d/build.js` `setView` ставит `body.mode-spec`; правила — раздел 5 `styles/zzzzzz-ui-rules.css`; `ui/keyboard.js` — в режиме проходят только Ctrl+Z / Ctrl+Y. Тест 1205.
+
 ## v59.201 — DRAW_ROW в строке состояния
 
 `ui/workspaces.js` `DRAW_ROW` (из `WSDEF` «Черчение» + прежние «Общие»), `#sceneTools` в `#status`, высота ряда `--drowH`, `placeDrawRow` (`ui/layout.js`) — на телефоне ряд в нижней панели. Тест 1204.

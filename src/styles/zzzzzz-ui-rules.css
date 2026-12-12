@@ -348,3 +348,45 @@ html:not([data-form='phone']) #app #toolsHs::after {
 html:not([data-form='phone']) #app #rotw {
   bottom: calc(var(--dockB) + var(--drowH));
 }
+
+/* ---------- 5. Mode «Спецификация» (task sp1) ----------
+   One class on the root, `body.mode-spec`, set by setView('spec') (blocks/view3d/build.js) and removed by every other view. Of the whole frame only the
+   specification and the view switch «План | План + 3D | 3D | Спецификация» stay: the menu bar, the rows of level / stage / modes / layers, the row over the
+   field, the palette, the right panel with its button, the «Модель» panel, the drawing row and the modes of the status bar are hidden (display: none —
+   they keep no room and keep their state: the panels, the place of the «Модель» panel and the drawing row come back as they were). The table takes the
+   whole window except the switch. The drafting keys do not work here (ui/keyboard.js). Same rule on a tablet and a phone (on a phone the status bar is
+   shown with the switch only). */
+html body.mode-spec #app :is(#bMenu, #mbar, #hr1, #top, #tools, #toolsHs, #wsPlaque, #v3bar, #dock, #side, #sideTog, #sideGrip, #hideBadge, #rotw, #lswPop) {
+  display: none !important;
+}
+html body.mode-spec #app #status :is(#toolsWrap, #smodes, #filestat, #savestat) {
+  display: none !important;
+}
+html body.mode-spec #app #stage {
+  grid-area: 1 / 1 / -1 / -1;
+  margin: 0 0 var(--stripH);
+}
+html body.mode-spec #app #status {
+  display: flex !important;
+  grid-template-columns: auto;
+  grid-template-rows: var(--stripH);
+  width: max-content;
+  height: var(--stripH);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-m) var(--r-m) 0 0;
+  overflow: hidden;
+}
+html body.mode-spec #app #status #views {
+  position: static;
+  grid-row: 1;
+  grid-column: 1;
+  margin: 0;
+  padding: 0 var(--sp-2);
+  background: none;
+}
+/* the table starts at the top: the floating panel and the command panel it used to clear are hidden */
+html body.mode-spec #app #spec {
+  padding-top: var(--sp-4);
+  padding-bottom: var(--sp-5);
+}

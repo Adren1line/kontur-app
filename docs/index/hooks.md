@@ -12,7 +12,7 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2424 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1286 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1288 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 
 ## guardChange

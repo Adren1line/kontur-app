@@ -98,6 +98,11 @@ export function initKeyboard() {
         return;
       }
     }
+    // «Спецификация» (task sp1): the drawing panel is hidden, so its keys do nothing; only the undo / redo keys of the project work
+    if (document.body.classList.contains('mode-spec')) {
+      const k = e.key.toLowerCase();
+      if (!((e.ctrlKey || e.metaKey) && !e.altKey && ['z', 'я', 'y', 'н'].includes(k))) return;
+    }
     if (e.key === 'F12') {
       e.preventDefault();
       themeState.UI.dyn = themeState.UI.dyn === false;
