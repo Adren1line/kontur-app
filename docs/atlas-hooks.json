@@ -4392,6 +4392,28 @@
       "from": "TASK-pw1 (владелец 2026-12-09)"
     },
     {
+      "id": "nav-electrical-lg1",
+      "target": {
+        "kind": "block",
+        "name": "electrical"
+      },
+      "title": "Наконечники проводов щита — модели SolidCraft (electrical/lug), заглушка и точка подключения",
+      "when": "Изменить или добавить размер наконечника (кольцевой KYK, вилочный, втулочный DIN 46228-4), цвет манжеты, форму; наконечник не на месте / не тот размер; обновить модели из SolidCraft",
+      "where": "tools/gen-lugs.js (таблица размеров, table.json, model.json, сверка габаритов с таблицей), models/src/electrical/lug/build_lugs.py (SolidCraft), src/blocks/electrical/wire-lugs.js (`ferrule3D`, `ringLug3D`, `lugModelsKey`), docs/MODELS.md («Наконечники проводов щита — electrical/lug»)",
+      "how": "Правка размера: таблица вверху gen-lugs.js (и сверка с базой знаний) → `python3 -I models/src/electrical/lug/build_lugs.py` (нужен пакет solidcraft) → `node tools/gen-lugs.js --from-sc` → `node tools/models.js`. Три модели (kyk-ring, kyk-fork, din46228-ferrule): размер = части файла, смещение — meta.items[код].o; постановка в щит — только повороты (up, horiz), точка подключения = центр кольца / торец гильзы, возвращаемая точка = конец манжеты (трассы проводов не зависят от модели). Пока файл грузится — заглушка из боксов по габариту; lod 'n'; ключ 3D щита — dinModelsKey (включает lugModelsKey).",
+      "tests": [
+        "1190-lg1-lug-models.test.js",
+        "981-ew1-lugs.test.js",
+        "983-ew2-fork-lug.test.js"
+      ],
+      "rules": [
+        "Процедурную графику наконечников не возвращать (правило владельца о моделях)",
+        "Допущения (толщина листа 0,8, конус манжеты, рога вилочного) — только помеченные, чисел из головы нет"
+      ],
+      "nav": true,
+      "from": "TASK-lg1 (владелец 2026-12-13)"
+    },
+    {
       "id": "io-dwg-csp-reader",
       "target": {
         "kind": "block",

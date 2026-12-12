@@ -2242,6 +2242,10 @@
   "1179-tandembox-front-min.test.js": [
     "furniture"
   ],
+  "1190-lg1-lug-models.test.js": [
+    "electrical",
+    "catalog"
+  ],
   "1182-ew3-bus-upright-colour.test.js": [
     "electrical",
     "catalog"

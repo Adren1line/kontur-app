@@ -182,7 +182,7 @@ function earClip(poly) {
  * a fan from c. With c = null (and no hole) the outline is any simple closed polygon (a fork lug: its slot is open): the caps are
  * cut by ear clipping.
  */
-export function extrudeLoops(mb, map, outer, hole, c, s0, s1, col, op) {
+function extrudeLoops(mb, map, outer, hole, c, s0, s1, col, op) {
   const ccw = L => {
     let a = 0;
     for (let i = 0; i < L.length; i++) {

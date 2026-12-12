@@ -168,34 +168,34 @@ Modular wiring devices: mechanisms, back boxes, the block panel, keys of switche
 | `drawBlkPosts` | 182 | э | (view2d 1) |
 | `migrate.step(order 62)` | 293 | — |  |
 
-### src/blocks/electrical/din-modules.js (662 строк)
+### src/blocks/electrical/din-modules.js (665 строк)
 
 Modular devices of an apartment panel on a DIN rail (35 mm), by the shape of real ones: - the common body of a module: a rear block 90 mm high, the terminal sh…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `modPoles` | 22 | в | Number of poles (for the levers and the screws) |
-| `railSeat` | 50 | — | The seat of a library model on the rail (`meta.rail`, measured on the geometry by tools/din-rail.js): `z` — the axis of the rail in the ite… |
-| `dinModelOf` | 55 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
-| `dinModelKinds` | 59 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
-| `dinModelsKey` | 63 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
-| `modelModule3D` | 73 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
-| `dinTerminals` | 106 | в | The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] per po… |
-| `busModels` | 130 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
-| `busNeed` | 140 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
-| `busPick` | 147 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
-| `busVertical` | 163 | — | True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ, TDM… |
-| `busModules` | 171 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
-| `busReach` | 180 | в | How far an upright bar reaches above and below the axis of the rail, mm: the groove of the insulator is on the axis, the screws run from th… |
-| `busScrews` | 188 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
-| `busModel3D` | 208 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove acr… |
-| `modelSpecTail` | 239 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
-| `module3D` | 246 | в | A module in 3D: the body, the screws, the front by kind |
-| `combModelOf` | 510 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
-| `comb3D` | 521 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model (a comb… |
-| `duct3D` | 542 | в | The cable duct between rows: the channel with fingers (on the back plate) |
-| `esc_` | 555 | — |  |
-| `moduleSvg` | 560 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
+| `modPoles` | 23 | в | Number of poles (for the levers and the screws) |
+| `railSeat` | 51 | — | The seat of a library model on the rail (`meta.rail`, measured on the geometry by tools/din-rail.js): `z` — the axis of the rail in the ite… |
+| `dinModelOf` | 56 | — | The library record of the model that draws a module kind (library `electrical` / `din`, `meta.kinds`), or null |
+| `dinModelKinds` | 60 | — | Kinds of modules that a library model draws (the same list as `meta.kinds` of the records) |
+| `dinModelsKey` | 64 | в | Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel) |
+| `modelModule3D` | 76 | — | A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module place (less a seam… |
+| `dinTerminals` | 109 | в | The wire windows of a module whose library model is loaded, in the coordinates of the panel 3D (x across, y depth, z up): [{ t, b }] per po… |
+| `busModels` | 133 | — | Records of the bus bar models of a kind (`nbus` / `pebus`: library `electrical` / `din`, `meta.bus`), by the number of screws |
+| `busNeed` | 143 | — | The number of screws a bus bar of the kind has to have in a panel (the wires of the automatic scheme): PE — the input and a line per group… |
+| `busPick` | 150 | в | The model of a bus bar for the panel: the smallest of the kind with enough screws (the largest when none has), null without models |
+| `busVertical` | 166 | — | True for a bar model that stands upright across the rail: the groove of its insulator is across the bar (`meta.rail.axis === 'z'`: ШНИ, TDM… |
+| `busModules` | 174 | в | Width of the place of a bus bar model, modules of 17.5 mm: the model keeps its size and stands inside its place (less the seam of 0.2 mm) |
+| `busReach` | 183 | в | How far an upright bar reaches above and below the axis of the rail, mm: the groove of the insulator is on the axis, the screws run from th… |
+| `busScrews` | 191 | в | The screws of a bus bar model in the coordinates of the panel 3D (x across, y depth from the front plane of the modules, z up from the axis… |
+| `busModel3D` | 211 | — | A bus bar N / PE from the library model (the model of `busPick`): at its true size; the rail seat at y = yM + 70. A bar with the groove acr… |
+| `modelSpecTail` | 242 | в | The tail of the specification name of a module that has a library model with an article of the maker: ', IEK ШНИ-6х9-12-Д-С (12 винтов)' (a… |
+| `module3D` | 249 | в | A module in 3D: the body, the screws, the front by kind |
+| `combModelOf` | 513 | — | Library record of the comb bus (library `electrical` / `din`, `meta.kinds` has `comb`) or null |
+| `comb3D` | 524 | в | A comb bus over a run of breakers of a row, from the library model: the run xa…xb has n = round((xb − xa) / 17.5) poles; the model (a comb… |
+| `duct3D` | 545 | в | The cable duct between rows: the channel with fingers (on the back plate) |
+| `esc_` | 558 | — |  |
+| `moduleSvg` | 563 | в | Front view of a module for the drawing (mm): body, shoulders, screws, the front by kind, the rating, the code |
 
 ### src/blocks/electrical/elec-api.js (73 строк)
 

@@ -98,7 +98,7 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `helixRidge` | 98 | э | A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit u), one turn per pitch, n… (hvac 1) |
 | `extrude` | 129 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
 | `earClip` | 152 | — | Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping |
-| `extrudeLoops` | 185 | в | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
+| `extrudeLoops` | 185 | — | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
 | `mitreRing` | 267 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
 | `flexRoundR` | 302 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
 | `roundPath` | 305 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |

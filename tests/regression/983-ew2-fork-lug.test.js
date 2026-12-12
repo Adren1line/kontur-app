@@ -5,56 +5,24 @@
       if (!c) throw new Error(m);
     };
     await new Promise(r => setTimeout(r, 500));
+    // the lug models (electrical / lug) are loaded for the picture of the plates
+    {
+      const path = require('path');
+      const ROOT = path.join(__dirname, '..', '..');
+      const baker = require(path.join(ROOT, 'tools', 'models.js'));
+      const ab = u => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
+      for (const r of libModelsOf('electrical', 'lug')) {
+        const x = baker.findModels(path.join(ROOT, 'models', 'src')).find(k => k.json.id === r.id);
+        libModelInject(r.id, kmbDecode(ab(baker.buildModel(x.dir, x.json).kmb)));
+      }
+    }
     const inPoly = (P, x, y) => {
       let w = false;
       for (let i = 0, j = P.length - 1; i < P.length; j = i++)
         if (P[i][1] > y !== P[j][1] > y && x < ((P[j][0] - P[i][0]) * (y - P[i][1])) / (P[j][1] - P[i][1]) + P[i][0]) w = !w;
       return w;
     };
-    // the contour of a fork KYK-506 (A 5.3, B 9.5): a simple loop, the slot is open to the far end
-    const row = RINGS.find(r => r.type === 'KYK-506');
-    const R = row.B / 2,
-      g = row.A / 2;
-    const C = forkContour(row.B, row.A, 2.2, 8, 9.2);
-    ok(C.length > 60, 'a smooth contour: ' + C.length);
-    ok(!inPoly(C, 0, 0), 'the screw is in the slot (the contour does not close round it)');
-    ok(!inPoly(C, -0.3 * R, 0) && !inPoly(C, -0.3 * R, g - 0.1) && !inPoly(C, -0.3 * R, -g + 0.1), 'the slot is open to the far end');
-    ok(inPoly(C, -0.3 * R, g + 0.15) && inPoly(C, -0.3 * R, -g - 0.15) && inPoly(C, g + 0.6, 0), 'the prongs and the bottom of the slot are material');
-    const edge = C.filter(p => p[0] < -0.2 * R && p[0] > -0.45 * R && Math.abs(Math.abs(p[1]) - g) < 1e-6);
-    ok(edge.length >= 0, 'edges');
-    // the slot edges are parallel at ±A/2: the points of the straight part
-    const ys = C.filter(p => p[0] <= 0 && p[0] > -R * 0.5 && Math.abs(p[1]) < g + 0.2).map(p => Math.abs(p[1]));
-    ok(ys.length === 0 || Math.min(...ys) >= g - 1e-6, 'nothing inside the slot');
-    const w = Math.max(...C.map(p => Math.abs(p[1])));
-    ok(Math.abs(w - R) < 0.05, 'the width of the lug is B: ' + w);
-    // the extrusion: faces outwards (the walls look away from the plate, the caps — along ±s)
-    const mb = MB();
-    extrudeLoops(mb, (s, x, y) => [y, s, x], C, null, null, -0.4, 0.4, '#ccc');
-    let wrong = 0,
-      n = 0;
-    for (const m of mb.meshes()) {
-      const P = m.pos;
-      for (let i = 0; i < P.length; i += 9) {
-        const a = [P[i], P[i + 1], P[i + 2]],
-          b = [P[i + 3], P[i + 4], P[i + 5]],
-          d = [P[i + 6], P[i + 7], P[i + 8]];
-        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
-          v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
-        const nr = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-        const len = Math.hypot(...nr);
-        if (len < 1e-9) continue;
-        n++;
-        const ym = (a[1] + b[1] + d[1]) / 3;
-        if (Math.abs(nr[1]) / len > 0.99) {
-          if (nr[1] > 0 !== ym > 0) wrong++;
-        } else {
-          const cx = (a[2] + b[2] + d[2]) / 3,
-            cy = (a[0] + b[0] + d[0]) / 3; // plate (x, y) = 3D (z, x)
-          if (inPoly(C, cx + (0.02 * nr[2]) / len, cy + (0.02 * nr[0]) / len)) wrong++; // a step along the normal must leave the plate
-        }
-      }
-    }
-    ok(n > 200 && wrong === 0, `fork faces outwards: ${wrong} wrong of ${n}`);
+    // the contour and the faces of the fork plate are the model's now (tests 1190, 1191)
     // the choice on a bar: the overlap of the rings at the pitch 7 against the threshold
     const r501 = RINGS.find(r => r.type === 'KYK-501'),
       r502 = RINGS.find(r => r.type === 'KYK-502'),

@@ -103,7 +103,7 @@
     load('merlin-gerin-mcb-1p');
     ok(dinModelsKey() !== key0 && /^1+$/.test(dinModelsKey()) === false, 'the 3D key of the panel shows which models are loaded: ' + key0 + ' → ' + dinModelsKey());
     for (const r of all) load(r.id);
-    ok(/^1+$/.test(dinModelsKey()), 'all loaded: ' + dinModelsKey());
+    ok(/^1+$/.test(dinModelsKey().slice(0, all.length)), 'all loaded: ' + dinModelsKey());
     for (const k of KEYS) {
       const r = (gabs[k] = draw(k));
       const w = MODL[k].w * 17.5;

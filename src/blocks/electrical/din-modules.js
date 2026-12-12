@@ -17,6 +17,7 @@
  */
 import { extrude } from '../../core/mesh.js';
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../catalog/index.js';
+import { lugModelsKey } from './wire-lugs.js';
 
 /** Number of poles (for the levers and the screws). */
 export function modPoles(k, w) {
@@ -61,9 +62,11 @@ function dinModelKinds() {
 }
 /** Which of the models of the panel are loaded: part of the 3D key of the panel (a loaded model rebuilds the panel). */
 export function dinModelsKey() {
-  return libModelsOf('electrical', 'din')
-    .map(m => (libModel(m.id) ? 1 : 0))
-    .join('');
+  return (
+    libModelsOf('electrical', 'din')
+      .map(m => (libModel(m.id) ? 1 : 0))
+      .join('') + lugModelsKey()
+  );
 }
 /**
  * A device with a library model in 3D: the model is stretched across so that its width is exactly the width of the module

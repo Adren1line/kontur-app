@@ -10,9 +10,10 @@
  *   and a cylinder of the diameter D, the length l) — on a wire that is screwed to a bar (the N and PE bus bars on the DIN rail);
  * - the tables of sizes with their sources, the choice of the size, the meshes, and the rows of the specification (a separate
  *   function that is switched off by LUGS.spec).
- * The lugs are small parts: they are built as near-only (mb.lod('n'), view3d/scene.js LOD_NEAR 4200 mm) and not on a phone.
+ * The lugs are small parts: they are built as near-only (mb.lod('n'), view3d/scene.js LOD_NEAR 4200 mm) and not on a phone. The 3D of a lug is a library model
+ * (electrical / lug, tools/gen-lugs.js, built in SolidCraft by these tables); the tables here stay for the choice of the size and the specification.
  */
-import { extrudeLoops, ringBand } from '../../core/mesh.js';
+import { libModel, libModelInfo, libModelPut } from '../catalog/index.js';
 
 /** Switches: spec — the lugs are counted in the specification of the panel (on by default). */
 const LUGS = { spec: false }; // the rows of the specification wait for the owner's decision (asked 2026-12-06)
@@ -194,224 +195,109 @@ export function lugsSpec(put, section, list) {
       );
   }
 }
+/** Ids of the lug models (library `electrical` / `lug`, tools/gen-lugs.js): the ring and the fork lugs KYK, the ferrules DIN 46228-4. */
+const LUG_MODELS = { ring: 'kyk-ring', fork: 'kyk-fork', ferrule: 'din46228-ferrule' };
+/** Which of the lug models are loaded: a part of the 3D key of the panel (a loaded model rebuilds the panel). */
+export function lugModelsKey() {
+  return Object.values(LUG_MODELS)
+    .map(id => (libModel(id) ? 1 : 0))
+    .join('');
+}
 /**
- * Contour of the flat part of a ring lug (mm, the centre of the ring at (0, 0), the tail along +x): the far half of the ring is an
- * arc of the radius B/2, the neck narrows to the half-width of the crimp tube by a cubic curve (a spline: it leaves the ring along
- * its tangent and meets the tube parallel to the axis), then the tail goes straight to xe. A closed loop counter-clockwise,
- * star-shaped about the centre.
+ * The model of a lug and its item: { m (decoded model), it (meta.items[code]: the shift o and the part ids) } or null while the file is not loaded
+ * (or the size is not in the model). The key is the code of the ring row, the section of the ferrule.
  */
-function ringContour(B, hw, xn, xe, n = 10, na = 28) {
-  const R = B / 2,
-    phi = (55 * Math.PI) / 180;
-  const p0 = [R * Math.cos(phi), R * Math.sin(phi)];
-  const t0 = [Math.sin(phi), -Math.cos(phi)]; // the tangent of the ring at p0, towards the tail
-  const p1 = [Math.max(xn, p0[0] + 0.6), hw];
-  const k = Math.max(0.4, (p1[0] - p0[0]) * 0.45);
-  const c1 = [p0[0] + t0[0] * k, p0[1] + t0[1] * k],
-    c2 = [p1[0] - k, p1[1]];
-  const bez = t => {
-    const u = 1 - t;
-    return [
-      u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p1[0],
-      u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p1[1]
-    ];
-  };
-  const up = [[xe, hw]];
-  for (let i = 0; i <= n; i++) up.push(bez(1 - i / n)); // from the tube to the ring
-  const arc = [];
-  for (let i = 1; i < na; i++) {
-    const a = phi + ((2 * Math.PI - 2 * phi) * i) / na;
-    arc.push([R * Math.cos(a), R * Math.sin(a)]);
-  }
-  const dn = [];
-  for (let i = 0; i <= n; i++) {
-    const q = bez(i / n);
-    dn.push([q[0], -q[1]]);
-  }
-  dn.push([xe, -hw]);
-  // the first of «up» is the tail end, the bezier ends at p0 (angle φ): the arc continues from φ round the far side to −φ
-  return up.concat(arc, dn);
-}
-/** Removes the repeated points of a closed loop. */
-function dedupe(L) {
-  const o = [];
-  for (const p of L)
-    if (!o.length || Math.hypot(p[0] - o[o.length - 1][0], p[1] - o[o.length - 1][1]) > 1e-6) o.push(p);
-  while (o.length > 1 && Math.hypot(o[0][0] - o[o.length - 1][0], o[0][1] - o[o.length - 1][1]) <= 1e-6) o.pop();
-  return o;
+function lugItem(kind, key) {
+  const m = libModel(LUG_MODELS[kind]);
+  const it = m && libModelInfo(LUG_MODELS[kind]).meta.items[key];
+  return it ? { m, it } : null;
 }
 /**
- * Contour of the flat part of a fork lug (mm; the screw at (0, 0), the tail along +x, the open end towards −x): the same neck and
- * tail as the ring lug (ringContour: a cubic curve from the tangent of the circle B to the tube), the outer circle of the width B
- * up to the prongs, the prongs end in semicircles, the slot of the width A has parallel edges and a round bottom round the screw.
- * The prong is cut at x = −B/2 · 0.5 (the length of the prong is not in the table of the owner: an assumption for the picture).
- * A closed simple counter-clockwise loop (not star-shaped: the caps are cut by ear clipping).
+ * Puts the parts of a lug item into the mesh builder: rot(x, y, z) turns the item frame (the origin of the item at 0) into the panel frame, p — the origin of the lug.
+ * The flat part (the first part of a ring / fork lug) is flat-shaded, the round parts are smooth. Every map is a rotation (determinant +1), so no winding is flipped.
  */
-function forkContour(B, A, hw, xn, xe, n = 10, na = 20) {
-  const R = B / 2,
-    g = A / 2,
-    phi = (55 * Math.PI) / 180;
-  const xt = -R * 0.5,
-    yo = Math.sqrt(R * R - xt * xt),
-    rt = (yo - g) / 2,
-    yc = (yo + g) / 2;
-  const ring = ringContour(B, hw, xn, xe, n, 2); // only its tail and neck are used: the points up to the circle
-  const up = ring.slice(0, n + 2); // the tail end, the curve to p0 (angle φ)
-  const dn = ring.slice(ring.length - (n + 2)); // the curve from −φ, the tail end
-  const th = Math.atan2(yo, xt);
-  const arc = (a0, a1, m) => {
-    const o = [];
-    for (let i = 1; i <= m; i++) {
-      const a = a0 + ((a1 - a0) * i) / m;
-      o.push([R * Math.cos(a), R * Math.sin(a)]);
-    }
-    return o;
-  };
-  const cap = (cy, t0, t1, m) => {
-    const o = [];
-    for (let i = 0; i <= m; i++) {
-      const t = t0 + ((t1 - t0) * i) / m;
-      o.push([xt + rt * Math.cos(t), cy + rt * Math.sin(t)]);
-    }
-    return o;
-  };
-  const slot = [];
-  for (let i = 0; i <= na; i++) {
-    const a = Math.PI / 2 - (Math.PI * i) / na; // the round bottom round the screw: from the top to the bottom, through +x
-    slot.push([g * Math.cos(a), g * Math.sin(a)]);
-  }
-  return [].concat(
-    up,
-    arc(phi, th, na),
-    cap(yc, Math.PI / 2, (3 * Math.PI) / 2, 8), // upper prong end, from the outer edge to the slot
-    slot, // (xt, g) → (0, g) is the straight edge, then the round bottom to (0, −g), then back along y = −g
-    cap(-yc, Math.PI / 2, (3 * Math.PI) / 2, 8),
-    arc(2 * Math.PI - th, 2 * Math.PI - phi, na),
-    dn
-  );
+function lugPut(mb, g, p, rot) {
+  const o = g.it.o;
+  g.it.parts.forEach((id, i) => {
+    const flat = i === 0 && g.it.parts.length > 1;
+    libModelPut(
+      mb,
+      g.m,
+      [id],
+      (x, y, z) => {
+        const q = rot(x - o[0], y - o[1], z - o[2]);
+        return [p[0] + q[0], p[1] + q[1], p[2] + q[2]];
+      },
+      false,
+      undefined,
+      flat
+    );
+  });
 }
 /**
- * The lathe profile of an insulated collar along the axis from s = 0: [[s, radius], …] closed round the wall (the inner wall, the
- * end ring at s = s0, the cone from r0 to r1 over lc, the cylinder to s1, the ring at the open end down to ro): a hollow part with
- * every face looking out of the material.
- */
-function collarProfile(s0, s1, r0, r1, lc, ri, ro) {
-  return [
-    [s1, ro],
-    [s1, r1],
-    [s0 + lc, r1],
-    [s0, r0],
-    [s0, ri]
-  ];
-}
-/**
- * A ferrule in 3D: the tip of the metal sleeve at p = [x, y, z], the wire goes along z in the direction up (+1 / −1); the sleeve
- * (a cylinder: the inner wall, the end ring, the outer wall) up to l2 and the insulated collar (a cone over 55 % of its length
- * and a cylinder) up to l1. Returns the point where the insulation of the wire begins (the end of the collar).
+ * A ferrule in 3D: the tip of the metal sleeve at p = [x, y, z], the wire goes along z in the direction up (+1 / −1). The model of the ferrule (din46228-ferrule, the
+ * part of the section) stands there; until its file is loaded a plain stand-in of the size of the row (a cylinder of the sleeve and a cylinder of the collar, no cone).
+ * Returns the point where the insulation of the wire begins (the end of the collar).
  */
 export function ferrule3D(mb, p, up, row) {
-  const ri = row.d1 / 2,
-    ro = ri + row.s1,
-    rc = row.d2 / 2,
-    lc = (row.l1 - row.l2) * 0.55;
-  const u = [0, 0, up];
+  const g = lugItem('ferrule', String(row.mm2));
   mb.tag(`Наконечник втулочный ${lugNum(row.mm2)} мм²`);
-  mb.smooth(true);
-  // the metal sleeve: inner wall (from the top down), the ring of the tip, the outer wall (up)
-  ringBand(
-    mb,
-    p,
-    u,
-    [
-      [row.l2 - 0.6, ri],
-      [0, ri],
-      [0, ro],
-      [row.l2, ro]
-    ],
-    '#b9bec4',
-    20
-  );
-  mb.tag(`Наконечник втулочный ${lugNum(row.mm2)} мм² (манжета ${row.col})`);
-  // the collar: the outer wall from the sleeve out to the cone and the cylinder, the end ring, the inner wall back
-  ringBand(
-    mb,
-    p,
-    u,
-    [
-      [row.l2 - 0.6, ri + 0.1],
-      [row.l2, ro],
-      [row.l2 + lc, rc],
-      [row.l1, rc],
-      [row.l1, ro + 0.2],
-      [row.l2, ro + 0.2]
-    ],
-    row.hex,
-    20
-  );
-  mb.smooth(false);
+  if (g) lugPut(mb, g, p, (x, y, z) => [x, up * y, up * z]);
+  else {
+    const zs = p[2] + up * row.l2,
+      ze = p[2] + up * row.l1;
+    const r1 = row.d1 / 2 + row.s1,
+      r2 = row.d2 / 2;
+    mb.box(p[0] - r1, p[1] - r1, Math.min(p[2], zs), p[0] + r1, p[1] + r1, Math.max(p[2], zs), '#b9bec4');
+    mb.box(p[0] - r2, p[1] - r2, Math.min(zs, ze), p[0] + r2, p[1] + r2, Math.max(zs, ze), row.hex);
+  }
   mb.tag('');
   return [p[0], p[1], p[2] + up * row.l1];
 }
 /**
- * A ring lug in 3D (fork — true: a fork lug, the slot of the width A open towards the far end, the other sizes the same as the ring one): the centre of the ring at p = [x, y, z], the plate lies across y with the face towards −y (on the bar), the tail
- * and the wire go along z in the direction up. The flat part is the outline of ringContour extruded by the thickness RING_T
- * (extrudeLoops, the hole A), the crimp tube is a cylinder, the collar — a cone and a cylinder of the diameter D, the length l.
- * horiz — the tail goes along x (±up) instead of z: the lug of a screw of an upright bar whose wire goes out sideways.
- * Returns the point where the insulation of the wire begins (the end of the collar).
+ * A ring lug in 3D (fork — true: a fork lug, the slot of the width A open towards the far end; the sizes are the same): the centre of the ring at p = [x, y, z], the plate
+ * lies across y with the face towards −y (on the bar), the tail and the wire go along z in the direction up; horiz — the tail goes along x (±up) instead of z (the lug of a screw
+ * of an upright bar whose wire goes out sideways). The model (kyk-ring / kyk-fork, the part of the code of the row) stands there; until its file is loaded a plain stand-in
+ * of the size of the row (a plate B wide and RING_T thick, a collar D across, l long). Returns the point where the insulation of the wire begins (the end of the collar).
  */
 export function ringLug3D(mb, p, up, row, fork, horiz) {
-  const t = RING_T,
-    rb = row.D / 2 - 0.7,
-    hw = rb * 0.85;
-  const xc = row.L - row.l; // the collar begins at the distance L − l from the far end of the ring
-  const c0 = row.B / 2; // the ring centre from the far end
-  const xn = xc - c0 + 0.2; // the neck meets the tube here (from the centre of the ring)
-  const outline = fork ? dedupe(forkContour(row.B, row.A, hw, xn, xn + 1.2)) : ringContour(row.B, hw, xn, xn + 1.2);
-  const hole = [];
-  for (let i = 0; i < 24; i++)
-    hole.push([(row.A / 2) * Math.cos((i / 24) * Math.PI * 2), (row.A / 2) * Math.sin((i / 24) * Math.PI * 2)]);
-  // horiz: the tail goes along the row (x) in the direction up, the width is along z (the lug of a screw of an upright bar, the wire goes out sideways)
-  const map = horiz
-    ? (s, x, y) => [p[0] + up * x, p[1] + s, p[2] + y]
-    : (s, x, y) => [p[0] + y, p[1] + s, p[2] + up * x];
   const nm = fork ? 'вилочный' : 'кольцевой';
-  mb.tag(`Наконечник ${nm} ${row.type}: лапка`);
-  if (fork) extrudeLoops(mb, map, outline, null, null, -t / 2, t / 2, '#c9ccd0');
-  else extrudeLoops(mb, map, outline, hole, [0, 0], -t / 2, t / 2, '#c9ccd0');
-  const u = horiz ? [up, 0, 0] : [0, 0, up];
-  const z0 = xn - 0.4; // from the centre of the ring
-  const base = horiz ? [p[0] + up * z0, p[1], p[2]] : [p[0], p[1], p[2] + up * z0];
-  mb.tag(`Наконечник ${nm} ${row.type}: гильза`);
-  mb.smooth(true);
-  ringBand(
-    mb,
-    base,
-    u,
-    [
-      [0, rb],
-      [row.L - c0 - z0 - 0.5, rb]
-    ],
-    '#b9bec4',
-    18
-  );
-  mb.tag(`Наконечник ${nm} ${row.type}: манжета ${row.col}`);
-  const s0 = xc - c0 - z0,
-    s1 = row.L - c0 - z0;
-  ringBand(
-    mb,
-    base,
-    u,
-    [
-      [s0, rb + 0.1],
-      [s0 + (s1 - s0) * 0.15, row.D / 2],
-      [s1, row.D / 2],
-      [s1, rb + 0.3],
-      [s0, rb + 0.3]
-    ],
-    row.hex,
-    22
-  );
-  mb.smooth(false);
+  const g = lugItem(fork ? 'fork' : 'ring', row.code);
+  const c0 = row.B / 2; // the ring centre from the far end
+  mb.tag(`Наконечник ${nm} ${row.type}`);
+  if (g) lugPut(mb, g, p, horiz ? (x, y, z) => [up * z, y, -up * x] : (x, y, z) => [up * x, y, up * z]);
+  else {
+    // the stand-in: a box along the tail from the far end to the end of the collar, B wide across the plate and D across the collar
+    const t = RING_T / 2,
+      s0 = row.L - row.l - c0; // the collar begins here, from the centre of the ring
+    const bx = (a0, a1, w, th, col) => {
+      // a0…a1 along the tail (from the centre), w across (in the plane of the plate), th across the sheet
+      const lo = up * a0,
+        hi = up * a1;
+      if (horiz)
+        mb.box(
+          p[0] + Math.min(lo, hi),
+          p[1] - th / 2,
+          p[2] - w / 2,
+          p[0] + Math.max(lo, hi),
+          p[1] + th / 2,
+          p[2] + w / 2,
+          col
+        );
+      else
+        mb.box(
+          p[0] - w / 2,
+          p[1] - th / 2,
+          p[2] + Math.min(lo, hi),
+          p[0] + w / 2,
+          p[1] + th / 2,
+          p[2] + Math.max(lo, hi),
+          col
+        );
+    };
+    bx(-c0, s0, row.B, t * 2, '#c9ccd0');
+    bx(s0, row.L - c0, row.D, row.D, row.hex);
+  }
   mb.tag('');
   return horiz ? [p[0] + up * (row.L - c0), p[1], p[2]] : [p[0], p[1], p[2] + up * (row.L - c0)];
 }

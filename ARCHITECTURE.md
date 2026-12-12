@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.207 — electrical/lug
+
+Модели `models/src/electrical/lug/` (`kyk-ring`, `kyk-fork`, `din46228-ferrule`; размеры в `meta.items[код].o`), `tools/gen-lugs.js` (сверка с базой знаний, `--check` в quick-check), `ferrule3D` / `ringLug3D` ставят модель (`wire-lugs.js`). Тест 1190.
+
 ## v59.206 — sound-systems
 
 `building/sound-systems.js` (данные, `sndWallSys`, `sndFloorRow`, `sndCeilInfo`), шаблоны `CTPL` с `t.ac` (`build-catalog.js`), `floorSound` (`floors.js`), поля потолка `ac` / `achg` (`ceilings.js`), `building/sound-checks.js` (`sound-socket`, `sound-ceil`), `sound-pipe-wall` (`plumbing/checks-plumbing.js`). Тесты 1214–1215.
