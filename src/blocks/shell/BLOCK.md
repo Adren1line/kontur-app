@@ -23,7 +23,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (118 из 162) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (119 из 163) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -136,7 +136,7 @@
 | `src/ui/keyboard.js` | 231 | Keyboard shortcuts and mode toggles |
 | `src/ui/layer-switch.js` | 311 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
 | `src/ui/layers-panel.js` | 120 | Layers panel |
-| `src/ui/layout.js` | 625 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
+| `src/ui/layout.js` | 644 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
 | `src/ui/match-props.js` | 443 | Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТВА / КС / MA): the properties of one object (the source) are written into other objects of the same kind (the recei… |
 | `src/ui/menubar.js` | 781 | Menu bar and small dialogs |
 | `src/ui/mep-dialog.js` | 393 | Engineering dialog (groups, panel, collector) |
@@ -153,7 +153,7 @@
 | `src/ui/screen-hide.js` | 140 | On-screen visibility of single objects: «Скрыть выделенное», «Скрыть остальное», «Скрыть всё», «Вернуть всё» and «Показать выделенное» (zoom to the selection)… |
 | `src/ui/screen-rotate.js` | 128 | Screen rotation of the 2D plan: the command ПОВОРОТЭКРАНА (angle by number, [Линия] — a wall or a line becomes horizontal, [+90], [−90], [Сброс]), the item of… |
 | `src/ui/short-labels.js` | 282 | Short labels for the interface |
-| `src/ui/side-panel.js` | 542 | Side panel: tools of the workspace, help, issues |
+| `src/ui/side-panel.js` | 536 | Side panel: tools of the workspace, help, issues |
 | `src/ui/skins-panel.js` | 375 | «Свои модели изделий»: the list of factory parts whose graphics can be replaced by a catalogue model (slots of core/skins.js), the assignment of a model to a p… |
 | `src/ui/solid-editor.js` | 1937 | Editor of solid bodies («Тело»), modelled on SketchUp: - draw on any face (or on the floor / a wall around the body): rectangle, line (polygon), circle; - Push… |
 | `src/ui/spec-catalog.js` | 38 | Specification section «Мебель и оборудование из каталога»: the catalog instances (type inst) with article and price; docs/spec.js sorts the rows by layer and t… |
@@ -165,9 +165,9 @@
 | `src/ui/toolbar.js` | 360 | Toolbar: icons, buttons, snap popup |
 | `src/ui/vault-ui.js` | 237 | The windows of the vault (core/vault.js): the password question at start, the password of an encrypted file, «Защита паролем» — set, change or remove the proje… |
 | `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
-| `src/ui/workspaces.js` | 521 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
+| `src/ui/workspaces.js` | 535 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 43 модулей, 16224 строк.
+Итого: 43 модулей, 16251 строк.
 <!-- auto:end -->
 
 ## Инварианты

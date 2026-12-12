@@ -30,10 +30,8 @@
       ok(v.on && v.n >= 9, 'the tools of «Модель» are not shown by default ' + JSON.stringify(v));
       await pg.click('#tabs [data-tab="m"]');
       v = await vis();
-      ok(!v.on, 'a press on the open «Модель» did not hide the tools');
-      await pg.click('#tabs [data-tab="m"]');
-      v = await vis();
-      ok(v.on, 'a press on «Модель» did not show the tools');
+      // dp1: on a desk the row stands in the status bar and is always visible; «Модель» toggles it on a phone only (test 1204)
+      ok(v.on, 'a press on «Модель» hid the always-visible row of the status bar');
       // scrolling of the strip: shrink the window so that the tabs do not fit
       await pg.setViewportSize({ width: 1280, height: 800 });
       await pg.waitForTimeout(500);

@@ -285,6 +285,19 @@ function newSheet() {
 function formNow() {
   return (document.documentElement.dataset && document.documentElement.dataset.form) || 'desk';
 }
+/**
+ * Puts the row of the drawing and editing tools (`#toolsWrap`) where the device form wants it: the upper row of the status bar
+ * (desk, tablet: always visible) or, on a phone where the status bar is a pop-up, the bottom panel as before («Модель» toggles it).
+ */
+function placeDrawRow() {
+  const w = $('#toolsWrap'),
+    st = $('#status'),
+    main = $('#dockMain');
+  if (!w || !st || !main) return;
+  if (formNow() === 'phone') {
+    if (w.parentNode !== main) main.insertBefore(w, $('#cmdline'));
+  } else if (w.parentNode !== st) st.insertBefore(w, st.firstChild);
+}
 /** Collapses or expands the bottom dock; the choice is kept per device form. */
 function setDock(collapsed, save = true) {
   const dock = $('#dock');
@@ -536,7 +549,7 @@ export function initLayout() {
       'click',
       ev => {
         const m = ev.target.closest && ev.target.closest('[data-tab="m"]');
-        if (m) setTools(m.classList.contains('on') ? !toolsOn() : true);
+        if (m && formNow() === 'phone') setTools(m.classList.contains('on') ? !toolsOn() : true);
       },
       true
     );
@@ -545,6 +558,12 @@ export function initLayout() {
     tl = localStorage.getItem(KEY_TOOLS) || tl;
   } catch (_) {}
   setTools(tl !== '0', false);
+  placeDrawRow();
+  if (typeof MutationObserver !== 'undefined')
+    new MutationObserver(placeDrawRow).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-form']
+    });
   initHScroll($('#tabsWrap'), '#tabs');
   initHScroll($('#toolsWrap'), '#sceneTools');
   initDrum($('#toolsWrap'), '#sceneTools');

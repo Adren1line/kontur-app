@@ -2295,5 +2295,8 @@
   ],
   "1203-rlink-read-pure.test.js": [
     "building"
+  ],
+  "1204-status-draw-row-browser.test.js": [
+    "shell"
   ]
 }

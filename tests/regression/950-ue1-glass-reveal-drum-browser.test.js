@@ -216,7 +216,7 @@
       await rd.context().close();
 
       // ---------- phone: the drawer and the drum ----------
-      const ph = await A.open(400, 800, { touch: true });
+      const ph = await A.open(400, 800, { touch: true, fullDock: true });
       await ph.click('#bMenu');
       const d1 = await ph.evaluate(() => {
         const e = document.querySelector('#mbar');

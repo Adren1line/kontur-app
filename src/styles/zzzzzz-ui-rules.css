@@ -248,3 +248,103 @@ html[data-form='phone'] #app #tools.drum .tool:hover {
 html[data-form='phone'] #app #tools.drum.hs-drag {
   scroll-snap-type: none;
 }
+
+/* ---------- 4. Status bar, two rows (task dp1) ----------
+   The outline of the status bar is pulled up: one background and one frame. The lower row is the old strip (modes, views), the upper row
+   is `#toolsWrap` with the drawing and editing tools (one list, DRAW_ROW in ui/workspaces.js), shown in every section, tab and stage.
+   Desk and tablet only; a phone keeps the row in the bottom panel (ui/layout.js placeDrawRow). The field shrinks by the row height
+   (`--drowH`), the bottom panel and the palette column stand above the bar. A narrow window: the row scrolls, it never wraps. */
+html:not([data-form='phone']) #app {
+  --drowH: 36px;
+}
+html[data-form='tablet'] #app,
+html[data-touch='1']:not([data-form='phone']) #app {
+  --drowH: 52px;
+}
+html[data-form='phone'] #app {
+  --drowH: 0px;
+}
+html:not([data-form='phone']) #app #status {
+  display: grid;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  grid-template-columns: minmax(0, max-content) auto;
+  grid-template-rows: var(--drowH) var(--stripH);
+  height: auto;
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  overflow: hidden;
+}
+html:not([data-form='phone']) #app #status #smodes {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  grid-row: 2;
+  grid-column: 1;
+  min-width: 0;
+  height: var(--stripH);
+  padding: 0 var(--sp-3);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  background: none;
+}
+html:not([data-form='phone']) #app #status #smodes::-webkit-scrollbar {
+  display: none;
+}
+html:not([data-form='phone']) #app #status #views {
+  grid-row: 2;
+  grid-column: 2;
+  height: var(--stripH);
+  padding-right: var(--sp-3);
+}
+html:not([data-form='phone']) #app #status #toolsWrap {
+  display: flex;
+  grid-row: 1;
+  grid-column: 1 / -1;
+  flex: none;
+  margin: 0;
+  padding: 0 var(--sp-2);
+  height: var(--drowH);
+  border-bottom: 1px solid var(--line);
+  box-sizing: border-box;
+  min-width: 0;
+}
+html:not([data-form='phone']) #app #status #sceneTools {
+  flex: 0 1 auto;
+}
+html #app #sceneTools .tfix {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--sp-1);
+  width: max-content;
+  padding: 0 var(--sp-1);
+  border: 0;
+  margin: 0;
+}
+html #app #sceneTools .tfix .tsep {
+  width: 1px;
+  height: 18px;
+  margin: 0 var(--sp-1);
+  background: var(--line);
+  flex: none;
+}
+html:not([data-form='phone']) #app #stage {
+  margin-bottom: var(--drowH);
+}
+html:not([data-form='phone']) #app #dock {
+  bottom: calc(var(--dockB) + var(--drowH));
+}
+html:not([data-form='phone']) #app #tools {
+  padding-bottom: calc(var(--stripH) + var(--drowH) + var(--sp-1));
+}
+html:not([data-form='phone']) #app #toolsHs::after {
+  bottom: calc(var(--stripH) + var(--drowH) + var(--sp-1) + var(--sp-2));
+}
+html:not([data-form='phone']) #app #rotw {
+  bottom: calc(var(--dockB) + var(--drowH));
+}

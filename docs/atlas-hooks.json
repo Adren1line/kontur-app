@@ -4519,6 +4519,24 @@
       "rules": [],
       "nav": true,
       "from": "cm1 (камера вида), 2026-12-12"
+    },
+    {
+      "id": "nav-shell-draw-row",
+      "target": {
+        "kind": "block",
+        "name": "shell"
+      },
+      "title": "Нижняя строка: ряд черчения",
+      "when": "Нижняя строка: ряд черчения; добавить, убрать или переставить кнопку черчения или правки в строке состояния; высота строки; отступ поля",
+      "where": "src/ui/workspaces.js: DRAW_ROW; src/ui/side-panel.js: renderTools; src/ui/layout.js: placeDrawRow; src/styles/zzzzzz-ui-rules.css, раздел 4; src/index.html: #status",
+      "how": "Ряд `#toolsWrap`/`#sceneTools` — верхняя строка `#status` (две строки, один контур). Состав и группы — `DRAW_ROW` (рисование берётся из `WSDEF` раздела «Черчение»), кнопки — `toolBtn`, подсветка — `syncTools`; в плавающей панели ряда нет. Высота строки — `--drowH` (36 / планшет и касание 52 / телефон 0): на неё сдвинуты `#stage` (margin-bottom), `#dock`, `#rotw`, палитра. Телефон: `placeDrawRow` держит ряд в `#dockMain` («Модель» включает), строка состояния всплывающая. Тест 1204",
+      "tests": [
+        "1204-status-draw-row-browser.test.js",
+        "910-dock-scroll-model-browser.test.js"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "dp1 (панель черчения в нижней строке), 2026-12-12"
     }
   ]
 }

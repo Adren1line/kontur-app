@@ -46,7 +46,7 @@ import { updateProps } from './properties.js';
 import { revealCircle } from './reveal.js';
 import { hideMenus, placePop, syncTools, tb } from './toolbar.js';
 import { openWT } from './wall-types-dialog.js';
-import { CMDHELP, HELP, TT, WS, curWS, toolBtn } from './workspaces.js';
+import { CMDHELP, DRAW_ROW, HELP, TT, WS, curWS, toolBtn } from './workspaces.js';
 
 export function renderTools() {
   tb.innerHTML = '';
@@ -108,21 +108,15 @@ export function renderTools() {
   lab.className = 'tlab';
   lab.textContent = 'Общие';
   fix.appendChild(lab);
-  for (const t of [
-    'move',
-    'copy',
-    'matchprop',
-    'rotate',
-    'erase',
-    'pan',
-    'zoomext',
-    'zoomsel',
-    'hidesel',
-    'hideoth',
-    'hideall',
-    'hideoff'
-  ])
-    fix.appendChild(toolBtn(t));
+  // the row of the status bar: the same buttons in every section, stage and tab (DRAW_ROW: one list)
+  DRAW_ROW.forEach(([cap, list], i) => {
+    if (i) sep(fix);
+    for (const t of list) {
+      const b = toolBtn(t);
+      b.dataset.rg = cap;
+      fix.appendChild(b);
+    }
+  });
   // the section plaque and the common tools live in their own places of the frame (docs/UI-LAYOUT.md)
   const plaque = $('#wsPlaque'),
     scene = $('#sceneTools');

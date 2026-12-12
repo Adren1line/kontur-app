@@ -113,9 +113,6 @@
         <button id="dockKb" class="dmini" title="Командная строка: ввод с клавиатуры" aria-label="Командная строка">⌨</button>
         <button id="dockMore" class="dmini more" title="Нижняя панель: ещё" aria-label="Нижняя панель: ещё" aria-haspopup="true">⋮</button>
       </div>
-      <div id="toolsWrap" class="hs">
-        <div id="sceneTools" class="hs-in" aria-label="Общие инструменты («Модель»)"></div>
-      </div>
       <footer id="cmdline">
         <div id="hist"></div>
         <div class="row"><span id="prompt"></span><input id="cin" autocomplete="off" spellcheck="false" aria-label="Командная строка"><span id="coords">0, 0</span><button id="histTog" class="dmini" title="Журнал команд: развернуть или свернуть" aria-label="Журнал команд: развернуть или свернуть">⤢</button></div>
@@ -124,6 +121,9 @@
   </footer>
 
   <footer id="status">
+      <div id="toolsWrap" class="hs">
+        <div id="sceneTools" class="hs-in" aria-label="Черчение и правка"></div>
+      </div>
     <div id="smodes">
     <button class="mode" data-m="grid" title="Сетка (F7)">Сетка<span class="fk">F7</span></button>
     <button class="mode" data-m="snap" title="Шаг курсора по сетке (F9)">Шаг<span class="fk">F9</span></button>

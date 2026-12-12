@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 5 | followLedWires (src/blocks/electrical/led-lines.js:363) | src/blocks/electrical/led-lines.js:382 | electrical |
 | 10 | (встроена) | src/blocks/view2d/render.js:2424 | view2d |
-| 20 | (встроена) | src/ui/side-panel.js:531 | shell |
+| 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1286 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
@@ -77,7 +77,7 @@
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:125) | src/ui/layout.js:135 | shell | shell 1 |
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
 | `uiHooks.docPrune` | picPruneDoc (src/blocks/views/pic-store.js:98) | src/blocks/views/pic-store.js:106 | views | io 1 |
-| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:428 | shell | model 1 |
+| `uiHooks.entAdded` | (встроена) | src/ui/workspaces.js:442 | shell | model 1 |
 | `uiHooks.fileStatus` | (встроена) | src/ui/recovery-ui.js:120 | shell | model 1 |
 | `uiHooks.fitInsets` | fitInsets (src/ui/layout.js:99) | src/ui/layout.js:117 | shell | view2d 1 |
 | `uiHooks.flowEpoch` | (встроена) | src/blocks/routing/flow-path.js:181 | routing | view3d 1 |

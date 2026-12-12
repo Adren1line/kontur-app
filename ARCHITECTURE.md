@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.201 — DRAW_ROW в строке состояния
+
+`ui/workspaces.js` `DRAW_ROW` (из `WSDEF` «Черчение» + прежние «Общие»), `#sceneTools` в `#status`, высота ряда `--drowH`, `placeDrawRow` (`ui/layout.js`) — на телефоне ряд в нижней панели. Тест 1204.
+
 ## v59.200 — rlinks без записи
 
 `building/slabs/level-links.js`: `rlinks()` только читает (пустой список без записи в `S.x`), `rlinksW()` создаёт список при записи (`rlinkAdd`); тест 1203. Алиасы: `ledline` — «ПОДСВЕТКА ПОЛОК», у `hvu plen` убран «камера» (тест 298 — уникальность алиасов). Тесты 114, 118, 158, 173 — высоты в пределах потолка.

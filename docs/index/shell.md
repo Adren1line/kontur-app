@@ -198,7 +198,7 @@ Layers panel
 | `setLayerOn` | 102 | в |  |
 | `initLayersPanel` | 110 | в | Wires this module to the page (DOM events, initial UI state) |
 
-### src/ui/layout.js (625 строк)
+### src/ui/layout.js (644 строк)
 
 Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o…
 
@@ -229,20 +229,21 @@ Frame of the application window (docs/UI-LAYOUT.md): the burger and the header c
 | `tabItems` | 271 | — | Items of the sheet list of the collapsed bottom panel: the tabs «Модель» and the sheets, the open one ticked |
 | `newSheet` | 278 | — | Adds a sheet through the hidden «+» tab of the tab strip (the one handler of the new sheet) |
 | `formNow` | 285 | — | The form of the device now: phone, tablet or desk (from <html data-form>) |
-| `setDock` | 289 | — | Collapses or expands the bottom dock; the choice is kept per device form |
-| `toolsOn` | 314 | — | True while the common tools of «Модель» are shown in the bottom panel |
-| `setPalette` | 323 | — | Phone: shows or hides the palette of the drawing tools (the section plaque and the strip of tools); it is hidden by default, the choice is… |
-| `setTools` | 333 | — | Shows or hides the common tools of «Модель» (button «Модель» of the tab strip, item of the lists); the choice is kept |
-| `dockDefault` | 346 | — | Sets the bottom panel to the state stored for the current form (collapsed by default on a tablet and a phone) |
-| `typeInCmd` | 354 | — | Opens the command line of the collapsed bottom panel and gives it the keyboard focus (a dialog on a phone) |
-| `toggleHist` | 362 | — | Switches the command history between the short and the tall view |
-| `toggleStrip` | 367 | — | Shows or hides the mode strip at the bottom edge and remembers the choice |
-| `syncDockCur` | 375 | — | Writes the name of the open sheet tab into the collapsed bottom panel |
-| `syncFbar` | 383 | — | Greys the controls of the panel over the field that do not apply to the current view |
-| `placeV3Menus` | 412 | — | Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet) |
-| `buildPhoneViews` | 438 | — | Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden |
-| `syncSideTog` | 466 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
-| `initLayout` | 478 | в | Wires the frame to the page |
+| `placeDrawRow` | 292 | — | Puts the row of the drawing and editing tools (`#toolsWrap`) where the device form wants it: the upper row of the status bar (desk, tablet:… |
+| `setDock` | 302 | — | Collapses or expands the bottom dock; the choice is kept per device form |
+| `toolsOn` | 327 | — | True while the common tools of «Модель» are shown in the bottom panel |
+| `setPalette` | 336 | — | Phone: shows or hides the palette of the drawing tools (the section plaque and the strip of tools); it is hidden by default, the choice is… |
+| `setTools` | 346 | — | Shows or hides the common tools of «Модель» (button «Модель» of the tab strip, item of the lists); the choice is kept |
+| `dockDefault` | 359 | — | Sets the bottom panel to the state stored for the current form (collapsed by default on a tablet and a phone) |
+| `typeInCmd` | 367 | — | Opens the command line of the collapsed bottom panel and gives it the keyboard focus (a dialog on a phone) |
+| `toggleHist` | 375 | — | Switches the command history between the short and the tall view |
+| `toggleStrip` | 380 | — | Shows or hides the mode strip at the bottom edge and remembers the choice |
+| `syncDockCur` | 388 | — | Writes the name of the open sheet tab into the collapsed bottom panel |
+| `syncFbar` | 396 | — | Greys the controls of the panel over the field that do not apply to the current view |
+| `placeV3Menus` | 425 | — | Puts the drop-down menus of the panel over the field under their buttons (on a phone they open as a sheet) |
+| `buildPhoneViews` | 451 | — | Builds the view switch inside the panel over the field for a phone, where the mode strip is hidden |
+| `syncSideTog` | 479 | — | Sets the «‹» / «›» button of the right panel to the open or closed state of the panel |
+| `initLayout` | 491 | в | Wires the frame to the page |
 
 ### src/ui/menubar.js (781 строк)
 
@@ -522,23 +523,23 @@ Short labels for the interface
 | `scan` | 240 | — |  |
 | `initShortLabels` | 247 | в | Watches the page and shortens labels as panels are rebuilt |
 
-### src/ui/side-panel.js (542 строк)
+### src/ui/side-panel.js (536 строк)
 
 Side panel: tools of the workspace, help, issues
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `renderTools` | 51 | в |  |
-| `formOf` | 142 | — | Device form from <html data-form> (desk when not set) |
-| `sideW` | 147 | — | Sets the width of the right panel (px); a width of 0 or less closes the panel |
-| `setSideOpen` | 161 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
-| `initSide` | 173 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
-| `renderWS` | 232 | э | (drafting 1, view3d 1) |
-| `renderHelp` | 464 | в |  |
-| `selectAndShow` | 472 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
-| `showTab` | 487 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
-| `renderIssues` | 499 | э | (checks 1) |
-| `afterChange(order 20)` | 531 | — |  |
+| `formOf` | 136 | — | Device form from <html data-form> (desk when not set) |
+| `sideW` | 141 | — | Sets the width of the right panel (px); a width of 0 or less closes the panel |
+| `setSideOpen` | 155 | — | Opens or closes the right panel (all forms); on a desktop the choice is remembered |
+| `initSide` | 167 | в | Wires the right panel: the toggle, the width grip; the panel is closed unless it was left open |
+| `renderWS` | 226 | э | (drafting 1, view3d 1) |
+| `renderHelp` | 458 | в |  |
+| `selectAndShow` | 466 | э | (hvac 2, agent 1, building 1, electrical 1, plumbing 1, views 1) |
+| `showTab` | 481 | в | Shows a tab: «Проект» and «Агент» in the right panel; «Проверки» and «Слои» are drop-downs of the header |
+| `renderIssues` | 493 | э | (checks 1) |
+| `afterChange(order 20)` | 525 | — |  |
 
 ### src/ui/skins-panel.js (375 строк)
 
@@ -791,7 +792,7 @@ Wall types dialog
 | `ctConsHTML` | 628 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
 | `ctBind` | 659 | — |  |
 
-### src/ui/workspaces.js (521 строк)
+### src/ui/workspaces.js (535 строк)
 
 Workspaces (which tools are shown), tooltips, help texts, flyouts
 
@@ -800,18 +801,19 @@ Workspaces (which tools are shown), tooltips, help texts, flyouts
 | `TT` | 17 | э | (drafting 2, commands 1) |
 | `WSDEF` | 26 | в | Workspaces |
 | `WS` | 138 | в | Workspaces with the flat tool list (`\|` between groups) kept for older callers |
-| `TLBL` | 145 | в | Short names of the toolbar buttons (shown next to the icons) |
-| `HELP` | 302 | в |  |
-| `CMDHELP` | 316 | э | (commands 1) |
-| `curWS` | 397 | э | (views 1) |
-| `setWS` | 403 | э | (electrical 1, hvac 1, views 1) |
-| `wsApply` | 418 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
-| `uiHooks.entAdded` | 428 | — |  |
-| `initWsView` | 434 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
-| `toolBtn` | 449 | в |  |
-| `FLY` | 471 | э | (commands 1) |
-| `flyMenu` | 486 | — |  |
-| `defineTools: finish` | 507 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
-| `defineTools: joinwalls` | 511 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
-| `defineTools: pline` | 515 | — | Полилиния: отрезки, дуги, скругление |
-| `defineTools: arc` | 518 | — | Дуга (варианты построения) |
+| `DRAW_ROW` | 147 | в | The always-visible row of the status bar (drawing and editing tools): groups `[caption, tools]` |
+| `TLBL` | 159 | в | Short names of the toolbar buttons (shown next to the icons) |
+| `HELP` | 316 | в |  |
+| `CMDHELP` | 330 | э | (commands 1) |
+| `curWS` | 411 | э | (views 1) |
+| `setWS` | 417 | э | (electrical 1, hvac 1, views 1) |
+| `wsApply` | 432 | — | The plan shows the engineering section of the workspace: hidden elements leave the selection, the plan redraws |
+| `uiHooks.entAdded` | 442 | — |  |
+| `initWsView` | 448 | в | «Все разделы»: every engineering section on the plan at once (slower on a full house) |
+| `toolBtn` | 463 | в |  |
+| `FLY` | 485 | э | (commands 1) |
+| `flyMenu` | 500 | — |  |
+| `defineTools: finish` | 521 | — | Отделка стен: покраска, плитка, панели — на сторону стены или зоной |
+| `defineTools: joinwalls` | 525 | — | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) |
+| `defineTools: pline` | 529 | — | Полилиния: отрезки, дуги, скругление |
+| `defineTools: arc` | 532 | — | Дуга (варианты построения) |

@@ -139,6 +139,20 @@ export const WS = WSDEF.map(w => ({
   ...w,
   tools: w.g.flatMap((x, i) => (i ? ['|', ...x[1]] : x[1]))
 }));
+/**
+ * The always-visible row of the status bar (drawing and editing tools): groups `[caption, tools]`. One source: the
+ * drawing groups come from the workspace «Черчение» (`WSDEF`), the editing and the view tools are the former «Общие» row.
+ * Keep the list of tool names here only (docs/UI-LAYOUT.md, «Нижняя строка: ряд черчения»).
+ */
+export const DRAW_ROW = (() => {
+  const g = Object.fromEntries(WSDEF.find(w => w.id === 'draft').g);
+  return [
+    ['Рисование', g['Рисование']],
+    ['Оформление', g['Оформление']],
+    ['Правка', ['move', 'copy', 'rotate', 'erase', 'matchprop', ...g['Изменение']]],
+    ['Вид', ['pan', 'zoomext', 'zoomsel', 'hidesel', 'hideoth', 'hideall', 'hideoff']]
+  ];
+})();
 /** Workspaces of earlier versions → current ones (saved choice). */
 const WS_OLD = { mep: 'elec', ann: 'draft' };
 /** Short names of the toolbar buttons (shown next to the icons). */
