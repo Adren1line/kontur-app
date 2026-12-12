@@ -8,6 +8,7 @@ import { S } from '../../../core/document.js';
 import { fmt } from '../../../core/geom.js';
 import { docDefaults } from '../../../core/history.js';
 import { boardsAll, frameMaxH, insAll, matRho, profsAll, registerLib } from '../build-catalog.js';
+import { sndWallSys } from '../sound-systems.js';
 
 /* wall types: Knauf systems & layered walls */
 export const SHEETS = {
@@ -349,6 +350,12 @@ function customLayers(t) {
     furring: !!(f0 && f0.p.kind === 'furring'),
     mass: Math.round(mass)
   };
+  // a soundproofing system of the manufacturer (data of sound-systems.js): the rating is the document's, only for the unedited stack
+  const snd = sndWallSys(t);
+  if (snd) {
+    info.snd = snd;
+    info.Rw = snd.Rw;
+  }
   return { layers, info };
 }
 /** A custom type from a Knauf system type (to continue editing it freely). */

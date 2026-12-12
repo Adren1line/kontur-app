@@ -14,7 +14,7 @@ import { S, visible } from '../../core/document.js';
 import { closedSegs, segCrossPoly } from '../../core/entity-geometry.js';
 import { dist, inPoly, mid, segPt } from '../../core/geom.js';
 import { query } from '../../core/query.js';
-import { floorAt, isRC, lvCur, slabUnder, wallInfo } from '../building/index.js';
+import { floorAt, isRC, lvCur, slabUnder, wallInfo, wallSnd } from '../building/index.js';
 import { checkRule } from '../checks/index.js';
 import { DEVK } from '../routing/index.js';
 import { wmBehind, wmShort } from './appliances.js';
@@ -432,5 +432,29 @@ checkRule('fix-drain-tece', {
       add_(e, 'warn', `Трап ${drainName(e)}: уклон пола ${sl}% — TECE требует не менее ${FA.iMin}% к трапу.`, e.p);
     if (sl && FA.iMax && sl > FA.iMax)
       add_(e, 'warn', `Трап ${drainName(e)}: уклон пола ${sl}% — TECE рекомендует не более ${FA.iMax}%.`, e.p);
+  }
+});
+
+/* a pipe through a soundproofed wall (soundproofing systems of the building block): the node with a sleeve and a sealed gap */
+checkRule('sound-pipe-wall', {
+  order: 81,
+  run({ add: add_ }) {
+    for (const w of query('wall')) {
+      if (!visible(w) || !wallSnd(w)) continue;
+      const poly = wallInfo(w).poly;
+      for (const p of query('pipe')) {
+        if (!visible(p) || !p.pts) continue;
+        for (let i = 0; i < p.pts.length - 1; i++)
+          if (segCrossPoly(p.pts[i], p.pts[i + 1], poly)) {
+            add_(
+              p,
+              'warn',
+              `Труба №${p.id} проходит через звукоизолированную стену №${w.id}: оформите узел — гильза с виброразвязкой, зазор заделать герметиком (иначе падает Rw)`,
+              p.pts[i]
+            );
+            break;
+          }
+      }
+    }
   }
 });

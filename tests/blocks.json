@@ -2328,5 +2328,13 @@
   "1207-wall-panels-browser.test.js": [
     "finishes",
     "view3d"
+  ],
+  "1214-sound-systems.test.js": [
+    "building",
+    "plumbing"
+  ],
+  "1215-sound-section-browser.test.js": [
+    "building",
+    "view3d"
   ]
 }

@@ -31,7 +31,7 @@
 
 | Имя | Модуль | Используют |
 |---|---|---|
-| `checkRule` | `src/blocks/checks/validation.js` | building (2), plumbing (2), electrical (1), finishes (1), furniture (1), hvac (1), network (1) |
+| `checkRule` | `src/blocks/checks/validation.js` | building (3), plumbing (2), electrical (1), finishes (1), furniture (1), hvac (1), network (1) |
 | `issuesFresh` | `src/blocks/checks/validation.js` | shell (1), view3d (1) |
 | `issuesNow` | `src/blocks/checks/validation.js` | shell (2), view3d (1) |
 | `issuesPanel` | `src/blocks/checks/validation.js` | shell (2) |

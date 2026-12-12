@@ -73,7 +73,7 @@ Baths: built-in (screen/podium) and freestanding
 | `bathFinFields` | 1139 | — | Properties of the finish of a screen / podium: material, colour, tile format, joint, layout, mitre |
 | `bathMigrate` | 1202 | — |  |
 
-### src/blocks/plumbing/checks-plumbing.js (436 строк)
+### src/blocks/plumbing/checks-plumbing.js (460 строк)
 
 Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa…
 
@@ -93,6 +93,7 @@ Checks of the plumbing block (docs/validation.js runs them): a socket close to a
 | `checkRule('screeds')` | 407 | — | порядок 70 |
 | `checkRule('pipe-crossings')` | 408 | — | порядок 72 |
 | `checkRule('fix-drain-tece')` | 411 | — | a TECE shower drain: the travel of its supports and the slope of the floor to it (TG 2020 of TECEdrainline 2-28 / 2-9, TECEdrainprofile 1-2… |
+| `checkRule('sound-pipe-wall')` | 439 | — | a pipe through a soundproofed wall (soundproofing systems of the building block): the node with a sleeve and a sealed gap |
 
 ### src/blocks/plumbing/collector-legacy.js (66 строк)
 

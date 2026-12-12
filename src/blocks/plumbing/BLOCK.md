@@ -174,7 +174,7 @@
 | uikit | 2 | 13 / 31 | ок |
 | view2d | 2 | 6 / 15 | ок |
 | view3d | 2 | 4 / 4 | ок |
-| building | 3a | 16 / 53 | ок |
+| building | 3a | 16 / 54 | ок |
 | electrical | 3b | 2 / 3 | мимо depends, между 3b |
 | finishes | 3b | 2 / 11 | мимо depends, между 3b |
 | shell | 4 | 3 / 7 | мимо depends, выше слоем |
@@ -204,7 +204,7 @@
 |---|---|---|
 | `src/blocks/plumbing/appliances.js` | 1122 | Household appliances on the water: washing machine (front, narrow, top-loading, a washer-dryer column, a dryer; the base graphics without a brand come from the… |
 | `src/blocks/plumbing/baths.js` | 1234 | Baths: built-in (screen/podium) and freestanding |
-| `src/blocks/plumbing/checks-plumbing.js` | 436 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
+| `src/blocks/plumbing/checks-plumbing.js` | 460 | Checks of the plumbing block (docs/validation.js runs them): a socket close to a bath or shower, manifold units, pipes (slope, fittings, speed, floor and RC wa… |
 | `src/blocks/plumbing/collector-legacy.js` | 66 | Simple water collector (older collector tab, still used by the specification) |
 | `src/blocks/plumbing/crossings.js` | 396 | Pipe × pipe crossings: crossover fittings or bends, 3D humps, plan symbols, checks |
 | `src/blocks/plumbing/drain-tece.js` | 429 | TECE shower drains in the floor drain fixture (FIXK.fdrain): the sets TECEdrainline (channel 700–1500 + the tile base plate II + a siphon + supports), TECEdrai… |
@@ -243,7 +243,7 @@
 | `src/blocks/plumbing/wall-valve.js` | 54 | The one truth about the depth of a wall water connection: the finished face of the wall (the structural face + the finish in front of it: tile, panels) is the… |
 | `src/blocks/plumbing/water-gen.js` | 495 | Water supply generator: radial lines from the outlets of a water manifold to the cold / hot water connections of the fixtures (one line per fixture connection,… |
 
-Итого: 40 модулей, 27809 строк.
+Итого: 40 модулей, 27833 строк.
 <!-- auto:end -->
 
 ## Инварианты

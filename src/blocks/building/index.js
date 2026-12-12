@@ -79,6 +79,8 @@ export { CUTK, coverCuttersIn, cutPolys } from './slabs/plan-cutters.js';
 export { offsetPolyline, slabHoles, slabOutline } from './slabs/railings.js';
 export { ceilSlabTop, lvArr, secondLight, slabCsgMeshes, slabPierce, slabUnder } from './slabs/second-light.js';
 export { sholePoly, slabHoleAt } from './slabs/slab-openings.js';
+export { wallSnd } from './sound-checks.js';
+export { SND_SRC } from './sound-systems.js';
 export { wallSpecArea } from './spec-building.js';
 export { stairDefaults } from './stairs/stairs.js';
 export { DYNK, PANEL_M, loadCheck } from './structure/reinforcement.js';

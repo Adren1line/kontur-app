@@ -4614,6 +4614,26 @@
         "R14"
       ],
       "from": "cc1"
+    },
+    {
+      "id": "nav-building-sound",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Системы шумоизоляции (стена, пол, потолок) — данными",
+      "when": "Добавить или изменить звукоизоляционную систему производителя (Rw / ΔLnw / ΔLw, слои, спецификация, проверки узлов)",
+      "where": "building/sound-systems.js (данные SND_WALLS / SND_FLOORS / SND_CEIL), build-catalog.js (CTPL, INSUL tnak), floors.js (FLK tflor, floorSound), ceilings.js (e.ac, ceilSoundNotes), sound-checks.js",
+      "how": "стена — шаблон конструктора `CTPL[id]` с `ac: id`, рейтинг `info.snd` только у нетронутого стека (`sndWallSys`), спецификация в `customSpec`; пол — слой `tflor` + стяжка, строка таблицы `sndFloorRow`, минимум стяжки 40 мм; потолок — поля `ac`/`achg` ГКЛ-потолка; числа только из документа (источник в шапке модуля и в базе знаний)",
+      "tests": [
+        "1214-sound-systems",
+        "1215-sound-section-browser"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true,
+      "from": "TASK-sn1"
     }
   ]
 }

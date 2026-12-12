@@ -7,6 +7,7 @@ import {
   FIN,
   KN,
   RAL,
+  SND_SRC,
   WLOC,
   arcOf,
   byId,
@@ -598,6 +599,11 @@ export function updateProps() {
           );
         }
         if (i.Rw) ro('Звукоизоляция', `Rw ${i.Rw} дБ`);
+        if (i.snd)
+          ro(
+            'Система',
+            `${esc(i.snd.n)} · по документу ${esc(SND_SRC)}, стр. ${i.snd.pg}; Rw для основания газобетон D500 100 мм`
+          );
         if (i.EI) ro('Огнестойкость', `EI ${i.EI}`);
         if (i.mass) ro('Масса', `≈${i.mass} кг/м²`);
         const opA = hosted(e.id).reduce((a, o) => a + opArea(o), 0);

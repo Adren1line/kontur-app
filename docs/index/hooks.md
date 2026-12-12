@@ -54,7 +54,7 @@
 | `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:146) | src/blocks/routing/engineering-data.js:315 | routing |
 | `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:184 | building |
 | `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:159) | src/blocks/routing/engineering-data.js:316 | routing |
-| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:216) | src/blocks/building/walls/wall-types.js:405 | building |
+| `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:217) | src/blocks/building/walls/wall-types.js:412 | building |
 
 ## uiHooks
 
@@ -152,7 +152,7 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 10 | (встроена) | src/blocks/building/walls/wall-types.js:407 | building |
+| 10 | (встроена) | src/blocks/building/walls/wall-types.js:414 | building |
 | 20 | (встроена) | src/blocks/finishes/moldings.js:973 | finishes |
 | 30 | (встроена) | src/blocks/building/openings/doors.js:397 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
@@ -187,23 +187,23 @@
 
 | order | id | Заголовок | Регистрация | Блок |
 |---|---|---|---|---|
-| 10 | `constructions` | Конструкции | src/blocks/building/spec-building.js:319 | building |
-| 20 | `door-kit` | Комплектация дверей | src/blocks/building/spec-building.js:327 | building |
-| 30 | `window-kit` | Комплектация окон | src/blocks/building/spec-building.js:332 | building |
+| 10 | `constructions` | Конструкции | src/blocks/building/spec-building.js:320 | building |
+| 20 | `door-kit` | Комплектация дверей | src/blocks/building/spec-building.js:328 | building |
+| 30 | `window-kit` | Комплектация окон | src/blocks/building/spec-building.js:333 | building |
 | 40 | `wall-finish` | Отделка стен | src/blocks/finishes/spec-finishes.js:12 | finishes |
-| 50 | `knauf` | Материалы Кнауф (по расходу на 1 м² из техлиста С11) | src/blocks/building/spec-building.js:337 | building |
-| 60 | `masonry` | Кладка, бетон, штукатурка | src/blocks/building/spec-building.js:342 | building |
+| 50 | `knauf` | Материалы Кнауф (по расходу на 1 м² из техлиста С11) | src/blocks/building/spec-building.js:338 | building |
+| 60 | `masonry` | Кладка, бетон, штукатурка | src/blocks/building/spec-building.js:343 | building |
 | 70 | `electrical` | Электрика | src/blocks/electrical/spec-electrical.js:69 | electrical |
 | 80 | `hvac` | Вентиляция | src/blocks/hvac/spec-hvac.js:13 | hvac |
 | 100 | `electrical-joints` | Электрика: соединения и перемычки | src/blocks/electrical/spec-electrical.js:81 | electrical |
 | 101 | `electrical-psu` |  | src/blocks/electrical/spec-electrical.js:87 | electrical |
 | 102 | `electrical-routes` |  | src/blocks/electrical/spec-electrical.js:88 | electrical |
-| 110 | `bearing` | Несущие конструкции | src/blocks/building/spec-building.js:349 | building |
-| 120 | `ceilings` | Потолки | src/blocks/building/spec-building.js:350 | building |
-| 130 | `trims` | Переходные элементы | src/blocks/building/spec-building.js:351 | building |
-| 140 | `gkl-layout` | ГКЛ: раскрой и каркас (шт) | src/blocks/building/spec-building.js:352 | building |
-| 150 | `reinforcement` | Усиления | src/blocks/building/spec-building.js:353 | building |
-| 160 | `entry-doors` | Входные двери | src/blocks/building/spec-building.js:354 | building |
+| 110 | `bearing` | Несущие конструкции | src/blocks/building/spec-building.js:350 | building |
+| 120 | `ceilings` | Потолки | src/blocks/building/spec-building.js:351 | building |
+| 130 | `trims` | Переходные элементы | src/blocks/building/spec-building.js:352 | building |
+| 140 | `gkl-layout` | ГКЛ: раскрой и каркас (шт) | src/blocks/building/spec-building.js:353 | building |
+| 150 | `reinforcement` | Усиления | src/blocks/building/spec-building.js:354 | building |
+| 160 | `entry-doors` | Входные двери | src/blocks/building/spec-building.js:355 | building |
 | 170 | `electrical-fittings` | Электроустановочные изделия (модульно) | src/blocks/electrical/spec-electrical.js:99 | electrical |
 | 172 | `network` | Сеть и Wi-Fi | src/blocks/network/spec-network.js:8 | network |
 | 180 | `panel` | Щит (по составу из вкладки «Щит») | src/blocks/electrical/spec-electrical.js:100 | electrical |
@@ -258,8 +258,11 @@
 | 74 | `power-supplies` |  | src/blocks/electrical/checks-electrical.js:171 | electrical |
 | 75 | `led-connected` |  | src/blocks/electrical/checks-electrical.js:172 | electrical |
 | 76 | `struct-clash` |  | src/blocks/building/checks-building.js:243 | building |
+| 77 | `sound-socket` |  | src/blocks/building/sound-checks.js:19 | building |
 | 78 | `hvac-clash` | да | src/blocks/hvac/checks-hvac.js:17 | hvac |
+| 79 | `sound-ceil` |  | src/blocks/building/sound-checks.js:38 | building |
 | 80 | `hatches` |  | src/blocks/building/checks-building.js:244 | building |
+| 81 | `sound-pipe-wall` |  | src/blocks/plumbing/checks-plumbing.js:439 | plumbing |
 | 82 | `slab-passages` |  | src/blocks/building/checks-building.js:245 | building |
 | 83 | `level-links` |  | src/blocks/building/slabs/level-links.js:395 | building |
 | 84 | `ceiling-lights` |  | src/blocks/electrical/checks-electrical.js:174 | electrical |

@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.206 — sound-systems
+
+`building/sound-systems.js` (данные, `sndWallSys`, `sndFloorRow`, `sndCeilInfo`), шаблоны `CTPL` с `t.ac` (`build-catalog.js`), `floorSound` (`floors.js`), поля потолка `ac` / `achg` (`ceilings.js`), `building/sound-checks.js` (`sound-socket`, `sound-ceil`), `sound-pipe-wall` (`plumbing/checks-plumbing.js`). Тесты 1214–1215.
+
 ## v59.205 — wpanel, cam/nvr в net
 
 `finishes/wall-panels-db.js` (`WP_SYS`), `wall-panels.js` (`wpBattens`, `wpProfileRuns`, `wpSpec`), вид `FINM.wpanel` на `panelGrid`; тесты 1206–1207. `network/cam-calc.js` (`camSees`, DORI), виды `net` `cam` / `nvr` (`CAM_MODELS`, `net-data.js`), `netWifiLevel` (`wifi-model.js`), правило `net-cameras`; тесты 1212–1213.

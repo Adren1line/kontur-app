@@ -41,6 +41,7 @@ import { DEVK } from '../../routing/index.js';
 import { cR, xGroups } from '../../uikit/index.js';
 import { hexA, pathPoly, w2s } from '../../view2d/index.js';
 import { V3, edgeMat, groupAddMesh, matFor, meshGroup } from '../../view3d/index.js';
+import { SND_CEIL, SND_HANG, SND_PLATE, SND_PP, sndCeilInfo } from '../sound-systems.js';
 import { ceilProfPut, ceilTrackPut, hangerPut } from '../walls/frame-parts.js';
 import { SH_T, SH_W } from '../walls/gkl-sheets.js';
 import { SHEETS } from '../walls/wall-types.js';
@@ -49,6 +50,31 @@ import { cuttersIn, zoneMinusCutters } from './plan-cutters.js';
 import { slabUnder } from './second-light.js';
 
 /* ---------- ceilings: slab finish, Knauf frame ceilings, stretch ---------- */
+/**
+ * Notes of the acoustic ceiling (ТН-ПОТОЛОК) for the checks: the ceiling space that must hold the plate and the profile, the hanger
+ * step of the document, the layers of the tested system. [level, text] pairs; empty without `ac`.
+ * @param {object} e ceiling
+ * @returns {Array<[string,string]>}
+ */
+export function ceilSoundNotes(e) {
+  const sc = e.kind === 'gkl' && e.ac ? SND_CEIL[e.ac] : null;
+  if (!sc) return [];
+  const out = [];
+  const need = sc.plate + SND_PP;
+  if ((+e.gap || 0) < need)
+    out.push([
+      'bad',
+      `Акустический потолок: пространство до плиты ${Math.round(+e.gap || 0)} мм, а плита ${sc.plate} мм + профиль ${SND_PP} мм — нужно не менее ${need} мм (без подвеса). Опустите потолок (потеря высоты)`
+    ]);
+  if (e.stepH && (e.stepH < SND_HANG[0] || e.stepH > SND_HANG[1]))
+    out.push([
+      'warn',
+      `Шаг подвесов ${e.stepH} мм вне диапазона документа ${SND_HANG[0]}–${SND_HANG[1]} мм (по весу облицовки)`
+    ]);
+  const ci = sndCeilInfo(e);
+  if (ci && !ci.ok) out.push(['info', `${sc.n}: ${ci.text}`]);
+  return out;
+}
 export const CEILK = { gkl: 'Каркасный из ГКЛ (Кнауф)', stretch: 'Натяжной', slab: 'По плите перекрытия' };
 const CEIL_SYS = {
   П112: 'П 112 · двухуровневый каркас ПП 60/27',
@@ -715,6 +741,26 @@ XT.ceil = {
           ['Шаг несущих ПП', 'stepC', 'n'],
           ['Шаг основных ПП', 'stepB', 'n'],
           ['Шаг подвесов', 'stepH', 'n'],
+          [
+            'Звукоизоляция (ТехноНИКОЛЬ)',
+            'ac',
+            's',
+            [['', 'нет'], ...Object.entries(SND_CEIL).map(([k, v]) => [k, v.n])]
+          ],
+          ...(e.ac
+            ? [
+                [
+                  'Подвесы акустического потолка',
+                  'achg',
+                  's',
+                  [
+                    ['direct', 'прямые'],
+                    ['vibro', 'виброподвесы']
+                  ]
+                ],
+                ['По документу', (sndCeilInfo(e) || {}).text || '', 'r']
+              ]
+            : []),
           ['Цвет окраски', 'fin.col', 'c']
         ]
       ]);
@@ -815,10 +861,41 @@ XT.ceil = {
           x.q += Math.round(bq.A * 100) / 100;
           x.ids.push(e.id);
         });
-      put(S_, 'chg', { name: 'Подвес прямой / с тягой', u: 'шт' }, x => {
-        x.q += r.hang.length;
-        x.ids.push(e.id);
-      });
+      const sc = e.ac ? SND_CEIL[e.ac] : null;
+      put(
+        S_,
+        sc && e.achg === 'vibro' ? 'chgv' : 'chg',
+        { name: sc && e.achg === 'vibro' ? 'Виброподвес (акустический)' : 'Подвес прямой / с тягой', u: 'шт' },
+        x => {
+          x.q += r.hang.length;
+          x.ids.push(e.id);
+        }
+      );
+      if (sc) {
+        // ТН-ПОТОЛОК Акустик Каркас: plates 1200×600 over the whole area, vibration tape on the perimeter track, joints sealed
+        put(
+          S_,
+          'cakp' + sc.plate,
+          { name: `ТЕХНОАКУСТИК ${sc.plate} мм, плита ${SND_PLATE.w}×${SND_PLATE.l} мм`, u: 'шт' },
+          x => {
+            x.q += Math.ceil(r.A / ((SND_PLATE.w * SND_PLATE.l) / 1e6));
+            x.ids.push(e.id);
+          }
+        );
+        put(S_, 'cakt', { name: 'Лента виброизоляционная на направляющий профиль', u: 'м' }, x => {
+          x.q += Math.round(r.Pm * 10) / 10;
+          x.ids.push(e.id);
+        });
+        put(
+          S_,
+          'caks',
+          { name: 'Герметик ТЕХНОНИКОЛЬ универсальный нейтральный силиконовый белый — шов по периметру', u: 'м' },
+          x => {
+            x.q += Math.round(r.Pm * 10) / 10;
+            x.ids.push(e.id);
+          }
+        );
+      }
       put(
         S_,
         'ccn' + e.sys,

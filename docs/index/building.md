@@ -2,22 +2,22 @@
 
 Паспорт блока: `src/blocks/building/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/building/build-catalog.js (347 строк)
+### src/blocks/building/build-catalog.js (353 строк)
 
 Catalogue for custom wall and lining types («Конструктор»): sheet boards, frame profiles, insulation, and the project library of the user's own materials / boa…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `BRK` | 158 | э | Brackets connecting a frame to the base wall (rigidity of linings and «наросты») (shell 1) |
-| `MAT_CLS` | 194 | э | Classes for user materials (shell 1) |
-| `lib` | 206 | э | (shell 1) |
-| `boardsAll` | 216 | э | (shell 1) |
-| `profsAll` | 217 | э | (shell 1) |
-| `insAll` | 218 | э | (shell 1) |
-| `matRho` | 219 | в |  |
-| `registerLib` | 224 | э | User materials and boards become known to the wall machinery (colours, classes, sheet names) (shell 1) |
-| `frameMaxH` | 232 | в | Max height of a frame: catalogue value for step 600 and one board per side, corrected for step and boards |
-| `CTPL` | 239 | э | Ready-made stacks for the constructor (templates) (shell 1) |
+| `BRK` | 159 | э | Brackets connecting a frame to the base wall (rigidity of linings and «наросты») (shell 1) |
+| `MAT_CLS` | 198 | э | Classes for user materials (shell 1) |
+| `lib` | 210 | э | (shell 1) |
+| `boardsAll` | 220 | э | (shell 1) |
+| `profsAll` | 221 | э | (shell 1) |
+| `insAll` | 222 | э | (shell 1) |
+| `matRho` | 223 | в |  |
+| `registerLib` | 228 | э | User materials and boards become known to the wall machinery (colours, classes, sheet names) (shell 1) |
+| `frameMaxH` | 236 | в | Max height of a frame: catalogue value for step 600 and one board per side, corrected for step and boards |
+| `CTPL` | 243 | э | Ready-made stacks for the constructor (templates) (shell 1) |
 
 ### src/blocks/building/checks-building.js (271 строк)
 
@@ -369,67 +369,69 @@ Window configurator model
 | `hingeAtHigh` | 244 | э | (view2d 1, view3d 1) |
 | `migrate.step(order 31)` | 246 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (878 строк)
+### src/blocks/building/slabs/ceilings.js (955 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `CEILK` | 52 | э | (commands 1) |
-| `ceilPts` | 67 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
-| `ceilBase` | 71 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
-| `ceilOutline` | 75 | э | (finishes 1, hvac 1) |
-| `ceilCut` | 81 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
-| `ceilCurvedLen` | 105 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
-| `frameEdgesOf` | 112 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
-| `ceilFrameEdges` | 166 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
-| `ceilJoins` | 180 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
-| `ceilRot` | 218 | — |  |
-| `polyHits` | 224 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
-| `swapXY` | 237 | — |  |
-| `ceilLayout` | 243 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
-| `drawCeilPlan` | 350 | — |  |
-| `buildCeil3` | 408 | — |  |
-| `clipRect` | 440 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `buildCeilParts3` | 464 | — |  |
-| `ceilBoardQ` | 592 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 616 | — |  |
-| `stretchLights` | 873 | — |  |
+| `ceilSoundNotes` | 59 | в | Notes of the acoustic ceiling (ТН-ПОТОЛОК) for the checks: the ceiling space that must hold the plate and the profile, the hanger step of t… |
+| `CEILK` | 78 | э | (commands 1) |
+| `ceilPts` | 93 | — | Outline of the ceiling with rounded corners: rOut for convex corners, rIn for inner (concave) ones |
+| `ceilBase` | 97 | — | The outline after shadow gaps along the walls and the worked corners (round / chamfer / notch) |
+| `ceilOutline` | 101 | э | (finishes 1, hvac 1) |
+| `ceilCut` | 107 | — | The cut outline (columns and shafts at the edges taken off, the ones inside as holes) costs a raster trace — 30–40 ms for the ceilings of t… |
+| `ceilCurvedLen` | 131 | — | Curved part of the ceiling perimeter, m (bent profiles / flexible baguette): arcs of rounded and notched corners |
+| `frameEdgesOf` | 138 | — | Frame edges of a ceiling (uncached): the cut outline's edges that lie on the boundary of a framed cutter |
+| `ceilFrameEdges` | 192 | э | Edges of a ceiling that run along a cut-out with its own frame (a curtain niche): [{a, b, len, depth, kind, cu (id of the cutter), inw (uni… (finishes 2) |
+| `ceilJoins` | 206 | — | Transition lines (ПЕРЕХОД) of a ceiling with the parts that run through a cut-out with a frame taken off: [{a, b, kind}] |
+| `ceilRot` | 244 | — |  |
+| `polyHits` | 250 | — | Intervals [x0, x1] of the line at y inside the loops (even–odd: the outline and its holes) |
+| `swapXY` | 263 | — |  |
+| `ceilLayout` | 269 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
+| `drawCeilPlan` | 376 | — |  |
+| `buildCeil3` | 434 | — |  |
+| `clipRect` | 466 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `buildCeilParts3` | 490 | — |  |
+| `ceilBoardQ` | 618 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 642 | — |  |
+| `stretchLights` | 950 | — |  |
 
-### src/blocks/building/slabs/floors.js (1252 строк)
+### src/blocks/building/slabs/floors.js (1322 строк)
 
 Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `floorLayer` | 85 | э | A floor layer with its default thickness (samples 3) |
-| `floorLayersOf` | 88 | э | (samples 3, agent 1, furniture 1) |
-| `rayHitPoly` | 92 | — |  |
-| `zoneDrains` | 108 | — | drains inside a floor zone: [{kind:'pt',c}\|{kind:'ln',a,b}] |
-| `floorsState` | 136 | э | Mutable state of this module that other modules read or change (shell 1) |
-| `zoneSurf` | 139 | э | (finishes 1) |
-| `zoneStack` | 196 | — |  |
-| `zoneLayerFns` | 210 | — | z-functions per layer: returns [{k,th,bot(x,y),top(x,y)}] |
-| `floorZoneAt` | 237 | э | (heating 1, plumbing 1) |
-| `floorAt` | 255 | э | The floor build-up at a point: { zone, ffl (finished floor), slabTop, above (layers over the screed), scr (screed thickness), base } where… (plumbing 5, heating 1, routing 1, shell 1) |
-| `scrMinAll` | 270 | э | (electrical 2, plumbing 1) |
-| `zoneTris` | 279 | — |  |
-| `cutTris` | 338 | — | Triangles minus the outlines of what cuts the floor (convectors, columns, shafts, floor boxes, drains) |
-| `boundaryRim` | 345 | — | Boundary edges [A, B] (points, the solid on the left) of an upward-facing triangulation, with T-junctions resolved |
-| `rimPoints` | 397 | — | Points of an outline edge A→B: the vertices of the triangulation lying on it plus a uniform subdivision (so that the rim has no T-junctions) |
-| `floorBuild` | 409 | — |  |
-| `floorChecks` | 499 | э | (plumbing 1) |
-| `roomLbl` | 555 | — | The caption of a room on the plan (name: finish; the pie and the levels): two lines, each with its font and screen point, placed at the cen… |
-| `XT.floorz` | 578 | — |  |
-| `mkFloorZ` | 886 | — |  |
-| `addFloorZ` | 981 | э | (shell 1) |
-| `roomAt` | 998 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
-| `roomPolyAt` | 1002 | э | (commands 2, agent 1, plumbing 1, shell 1, views 1) |
-| `rasterLoop` | 1078 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
-| `wallsFootprint` | 1144 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
-| `distToPoly` | 1211 | э | (plumbing 3, model 1) |
-| `dpSimplify` | 1216 | — |  |
-| `defineTools: floorz` | 1246 | — | Пол: пирог, стяжка, наливной, уклоны |
+| `floorLayer` | 103 | э | A floor layer with its default thickness (samples 3) |
+| `floorLayersOf` | 106 | э | (samples 3, agent 1, furniture 1) |
+| `rayHitPoly` | 110 | — |  |
+| `zoneDrains` | 126 | — | drains inside a floor zone: [{kind:'pt',c}\|{kind:'ln',a,b}] |
+| `floorsState` | 154 | э | Mutable state of this module that other modules read or change (shell 1) |
+| `zoneSurf` | 157 | э | (finishes 1) |
+| `zoneStack` | 214 | — |  |
+| `zoneLayerFns` | 228 | — | z-functions per layer: returns [{k,th,bot(x,y),top(x,y)}] |
+| `floorZoneAt` | 255 | э | (heating 1, plumbing 1) |
+| `floorAt` | 273 | э | The floor build-up at a point: { zone, ffl (finished floor), slabTop, above (layers over the screed), scr (screed thickness), base } where… (plumbing 5, heating 1, routing 1, shell 1) |
+| `scrMinAll` | 288 | э | (electrical 2, plumbing 1) |
+| `zoneTris` | 297 | — |  |
+| `cutTris` | 356 | — | Triangles minus the outlines of what cuts the floor (convectors, columns, shafts, floor boxes, drains) |
+| `boundaryRim` | 363 | — | Boundary edges [A, B] (points, the solid on the left) of an upward-facing triangulation, with T-junctions resolved |
+| `rimPoints` | 415 | — | Points of an outline edge A→B: the vertices of the triangulation lying on it plus a uniform subdivision (so that the rim has no T-junctions) |
+| `floorBuild` | 427 | — |  |
+| `floorSound` | 524 | — | The soundproofing floor «ТН-ПОЛ Акустик Проф» of a zone (a ТЕХНОФЛОР plate under the screed): the row of the document's table (ΔLnw, total)… |
+| `floorChecks` | 534 | э | (plumbing 1) |
+| `roomLbl` | 608 | — | The caption of a room on the plan (name: finish; the pie and the levels): two lines, each with its font and screen point, placed at the cen… |
+| `XT.floorz` | 631 | — |  |
+| `mkFloorZ` | 956 | — |  |
+| `addFloorZ` | 1051 | э | (shell 1) |
+| `roomAt` | 1068 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
+| `roomPolyAt` | 1072 | э | (commands 2, agent 1, plumbing 1, shell 1, views 1) |
+| `rasterLoop` | 1148 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
+| `wallsFootprint` | 1214 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
+| `distToPoly` | 1281 | э | (plumbing 3, model 1) |
+| `dpSimplify` | 1286 | — |  |
+| `defineTools: floorz` | 1316 | — | Пол: пирог, стяжка, наливной, уклоны |
 
 ### src/blocks/building/slabs/level-links.js (405 строк)
 
@@ -600,26 +602,56 @@ XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry
 | `slabPanelAfter` | 106 | — | Button row of a slab under the properties table (XT.slab.panelAfter) |
 | `bindSlabLine` | 110 | — | Binds the slab panel (XT.slab.bind): «outline from a polyline» |
 
-### src/blocks/building/spec-building.js (415 строк)
+### src/blocks/building/sound-systems.js (164 строк)
+
+Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over the existing machinery: wall systems are templates of the wall-type constructor…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `SND_SRC` | 16 | э | The source document of the systems (for the properties and the knowledge base) (shell 2) |
+| `SND_PLATE` | 20 | в | Plate of stone wool ТЕХНОАКУСТИК / ТЕХНОФЛОР: 1200 × 600 mm, 0,72 m² (nav.tn.ru, pages of the products) |
+| `frameStd` | 25 | — | Frame layer of the Стандарт systems: ПС profile, step 600, the plate of ТЕХНОАКУСТИК inside, free-standing |
+| `sh` | 28 | — | One layer of sheathing of the board `b` |
+| `SND_WALLS` | 34 | в | Wall systems |
+| `SND_SCREED_MIN` | 111 | в | Minimum thickness of the reinforced cement-sand screed on the plate by the document (p |
+| `SND_CEIL` | 117 | в | Ceiling systems «ТН-ПОТОЛОК Акустик Каркас» (p |
+| `SND_HANG` | 122 | в | Allowed hanger step of the acoustic ceiling, mm (p |
+| `SND_PP` | 124 | в | Depth of the ПП 60/27 profile of the frame ceiling, mm (the catalogue of the constructor) |
+| `sndWallSys` | 132 | в | The system of a custom wall type: its data when the type carries `ac` and its layers are still the ones of the system (an edited stack no l… |
+| `sndFloorRow` | 143 | в | The row of the floor table for a floor zone: exact plate and screed thickness (the screed is the computed mean) |
+| `sndCeilInfo` | 152 | в | Rating line of a ceiling with `ac` for the properties and the spec: Rw / ΔLw hold for ONE layer of ГКЛ only |
+| `sndWallLine` | 164 | — | One-line description of a wall system for the properties: «Rw 58 дБ · 62,5 мм (по документу)» |
+
+### src/blocks/building/sound-checks.js (43 строк)
+
+Checks of the soundproofing systems (sound-systems.js): sockets and switches in a soundproofed wall, pipes through it, the space of an acoustic ceiling
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `wallSnd` | 16 | э | The soundproofing system of a wall (data of its type) or null (plumbing 1) |
+| `checkRule('sound-socket')` | 19 | — | Sockets / switches with a box in a soundproofed wall: the acoustic box or a casing is needed |
+| `checkRule('sound-ceil')` | 38 | — | Ceilings with acoustic plates: the space under the slab, the hanger step, the tested layers |
+
+### src/blocks/building/spec-building.js (450 строк)
 
 Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wallSpecArea` | 28 | э | Type, computed type, length (mm) and net area (m², without the openings) of a wall; shared with the finishes table (finishes 1) |
-| `collectBuilding` | 39 | — | One pass over the visible walls, doors and windows: the buckets of all base tables of the building |
-| `specSection('constructions')` | 319 | — | порядок 10, «Конструкции» |
-| `specSection('door-kit')` | 327 | — | порядок 20, «Комплектация дверей» |
-| `specSection('window-kit')` | 332 | — | порядок 30, «Комплектация окон» |
-| `specSection('knauf')` | 337 | — | порядок 50, «Материалы Кнауф (по расходу на 1 м² из техлиста С11)» |
-| `specSection('masonry')` | 342 | — | порядок 60, «Кладка, бетон, штукатурка» |
-| `specSection('bearing')` | 349 | — | positions of the tables that the element types fill through XT[type].spec (the rows come from the types themselves) |
-| `specSection('ceilings')` | 350 | — | порядок 120, «Потолки» |
-| `specSection('trims')` | 351 | — | порядок 130, «Переходные элементы» |
-| `specSection('gkl-layout')` | 352 | — | порядок 140, «ГКЛ: раскрой и каркас (шт)» |
-| `specSection('reinforcement')` | 353 | — | порядок 150, «Усиления» |
-| `specSection('entry-doors')` | 354 | — | порядок 160, «Входные двери» |
-| `customSpec` | 361 | — | Materials of a custom wall type per its area A (m²): boards (+5 %), screws by layer (outer 29 / inner 13 per m²), frame studs and tracks by… |
+| `wallSpecArea` | 29 | э | Type, computed type, length (mm) and net area (m², without the openings) of a wall; shared with the finishes table (finishes 1) |
+| `collectBuilding` | 40 | — | One pass over the visible walls, doors and windows: the buckets of all base tables of the building |
+| `specSection('constructions')` | 320 | — | порядок 10, «Конструкции» |
+| `specSection('door-kit')` | 328 | — | порядок 20, «Комплектация дверей» |
+| `specSection('window-kit')` | 333 | — | порядок 30, «Комплектация окон» |
+| `specSection('knauf')` | 338 | — | порядок 50, «Материалы Кнауф (по расходу на 1 м² из техлиста С11)» |
+| `specSection('masonry')` | 343 | — | порядок 60, «Кладка, бетон, штукатурка» |
+| `specSection('bearing')` | 350 | — | positions of the tables that the element types fill through XT[type].spec (the rows come from the types themselves) |
+| `specSection('ceilings')` | 351 | — | порядок 120, «Потолки» |
+| `specSection('trims')` | 352 | — | порядок 130, «Переходные элементы» |
+| `specSection('gkl-layout')` | 353 | — | порядок 140, «ГКЛ: раскрой и каркас (шт)» |
+| `specSection('reinforcement')` | 354 | — | порядок 150, «Усиления» |
+| `specSection('entry-doors')` | 355 | — | порядок 160, «Входные двери» |
+| `customSpec` | 362 | — | Materials of a custom wall type per its area A (m²): boards (+5 %), screws by layer (outer 29 / inner 13 per m²), frame studs and tracks by… |
 
 ### src/blocks/building/stairs/stairs.js (1935 строк)
 
@@ -959,35 +991,35 @@ How a wall meets the slabs
 | `wallIsOuter` | 32 | — | Is the wall on the outer contour of its level (one face sees no other wall)? |
 | `wallTie` | 61 | в | Extra wall height below the finished floor and above the wall top in the 3D model: {below, above} (mm, ≥ 0) |
 
-### src/blocks/building/walls/wall-types.js (426 строк)
+### src/blocks/building/walls/wall-types.js (433 строк)
 
 Wall types: Knauf systems and layered walls, materials, finishes
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `SHEETS` | 13 | э | wall types: Knauf systems & layered walls (shell 2, view2d 1, view3d 1, views 1) |
-| `FIRE` | 19 | — |  |
-| `KN` | 22 | э | Technical data: KNAUF technical sheet C11 (02/2025) — consumption per 1 m², Rw ranges, EI, mass; max heights for С111 per profile from KNAU… (shell 2, views 1) |
-| `MATS` | 99 | э | (views 2, shell 1, view3d 1) |
-| `RAL` | 113 | э | (finishes 2, shell 1) |
-| `FIN` | 133 | э | (finishes 2, shell 1) |
-| `defFin` | 140 | э | (io 2, commands 1, shell 1) |
-| `tcache` | 141 | э | (shell 1) |
-| `computeType` | 142 | э | (io 3, samples 3, agent 2, hvac 2, plumbing 2, shell 2, view3d 2, views 2, commands 1, electrical 1, finishes 1, heating 1, network 1, view2d 1) |
-| `knName` | 208 | э | (shell 1) |
-| `defaultWallTypes` | 216 | э | (samples 1) |
-| `typeOf` | 264 | э | (views 3, hvac 2, plumbing 2, agent 1, electrical 1, finishes 1, heating 1, io 1, network 1, shell 1, view2d 1, view3d 1) |
-| `findOrMakeType` | 265 | э | (io 2, shell 2) |
-| `customLayers` | 279 | — | Layers of a custom («Конструктор») type in the common layer format of computeType: boards → cls 'gkl' (sheet layout, screws), frames → fram… |
-| `knaufToCustom` | 355 | э | A custom type from a Knauf system type (to continue editing it freely) (shell 1) |
-| `coreOf` | 375 | э | (electrical 1, plumbing 1) |
-| `isFramedType` | 380 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (views 2, plumbing 1) |
-| `isKnauf` | 382 | э | (electrical 5, commands 1, finishes 1, furniture 1, plumbing 1, view2d 1) |
-| `isRC` | 383 | э | (electrical 3, plumbing 2, view3d 1) |
-| `cavityOf` | 384 | э | (commands 1) |
-| `sheetLayers` | 390 | в |  |
-| `docDefaults.wtypes` | 405 | — | → defaultWallTypes |
-| `migrate.step(order 10)` | 407 | — | migration of older projects: every wall has a type and finishes of both sides |
+| `SHEETS` | 14 | э | wall types: Knauf systems & layered walls (shell 2, view2d 1, view3d 1, views 1) |
+| `FIRE` | 20 | — |  |
+| `KN` | 23 | э | Technical data: KNAUF technical sheet C11 (02/2025) — consumption per 1 m², Rw ranges, EI, mass; max heights for С111 per profile from KNAU… (shell 2, views 1) |
+| `MATS` | 100 | э | (views 2, shell 1, view3d 1) |
+| `RAL` | 114 | э | (finishes 2, shell 1) |
+| `FIN` | 134 | э | (finishes 2, shell 1) |
+| `defFin` | 141 | э | (io 2, commands 1, shell 1) |
+| `tcache` | 142 | э | (shell 1) |
+| `computeType` | 143 | э | (io 3, samples 3, agent 2, hvac 2, plumbing 2, shell 2, view3d 2, views 2, commands 1, electrical 1, finishes 1, heating 1, network 1, view2d 1) |
+| `knName` | 209 | э | (shell 1) |
+| `defaultWallTypes` | 217 | э | (samples 1) |
+| `typeOf` | 265 | э | (views 3, hvac 2, plumbing 2, agent 1, electrical 1, finishes 1, heating 1, io 1, network 1, shell 1, view2d 1, view3d 1) |
+| `findOrMakeType` | 266 | э | (io 2, shell 2) |
+| `customLayers` | 280 | — | Layers of a custom («Конструктор») type in the common layer format of computeType: boards → cls 'gkl' (sheet layout, screws), frames → fram… |
+| `knaufToCustom` | 362 | э | A custom type from a Knauf system type (to continue editing it freely) (shell 1) |
+| `coreOf` | 382 | э | (electrical 1, plumbing 1) |
+| `isFramedType` | 387 | э | Framed (dry) construction: a Knauf system or a custom type with a frame layer (views 2, plumbing 1) |
+| `isKnauf` | 389 | э | (electrical 5, commands 1, finishes 1, furniture 1, plumbing 1, view2d 1) |
+| `isRC` | 390 | э | (electrical 3, plumbing 2, view3d 1) |
+| `cavityOf` | 391 | э | (commands 1) |
+| `sheetLayers` | 397 | в |  |
+| `docDefaults.wtypes` | 412 | — | → defaultWallTypes |
+| `migrate.step(order 10)` | 414 | — | migration of older projects: every wall has a type and finishes of both sides |
 
 ### src/blocks/building/walls/wall-xt.js (433 строк)
 

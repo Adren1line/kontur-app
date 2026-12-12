@@ -18,6 +18,7 @@ import { CLOSER_T, HANDLE_SER } from './openings/door-hw.js';
 import { DCOL, GLASS_T, HANDLE_T, HINGE_T, LOCK_T, STOP_T, doorModel, leafSize } from './openings/doors.js';
 import { opArea } from './openings/openings.js';
 import { SASH_T, SILL_M, SLOPE_T, winModel } from './openings/windows.js';
+import { SND_PLATE } from './sound-systems.js';
 import { getProf } from './walls/profiles.js';
 import { arcOf } from './walls/wall-arc.js';
 import { cornerFinishQty } from './walls/wall-corners.js';
@@ -360,6 +361,17 @@ specSection('entry-doors', { order: 160, title: 'Входные двери' });
  */
 function customSpec(e, ty, ct, A, put, kn, mas) {
   const L = ct.layers;
+  const snd = ct.info.snd;
+  /** plates of an insulation with a plate size: pieces by the area (+0 %, the document gives no waste) */
+  const plates = (ins, th) =>
+    row(
+      kn,
+      'cpl' + ins.n + th,
+      `${ins.n} ${th} мм, плита ${ins.pl.w}×${ins.pl.l} мм`,
+      'шт',
+      A / ((ins.pl.w * ins.pl.l) / 1e6),
+      0
+    );
   const row = (grp, k, name, u, v, dec = 2) =>
     v > 0 &&
     put(grp, k, { name, u }, r => {
@@ -398,9 +410,32 @@ function customSpec(e, ty, ct, A, put, kn, mas) {
         row(kn, 'cfbs', 'Шуруп LN 9 (кронштейн — профиль)', 'шт', n * K.screw, 0);
       }
       if (p.kind === 'furring' || p.kind === 'stud') row(kn, 'cdw', 'Дюбель-гвоздь 6×40', 'шт', A * 1.6, 0);
-      row(kn, 'csl', 'Лента уплотнительная', 'м', A * 1.2);
+      // a soundproofing system: the sealing tape runs along the perimeter and the studs touching the base (see below)
+      if (!snd) row(kn, 'csl', 'Лента уплотнительная', 'м', A * 1.2);
       if (l.ins) row(kn, 'cin' + l.ins.n + l.insTh, `${l.ins.n}, ${l.insTh} мм`, 'м²', A);
-    } else if (l.insu) row(kn, 'cin' + l.m + l.th, `${l.m}, ${l.th} мм`, 'м²', A);
+      if (l.ins && l.ins.pl) plates(l.ins, l.insTh);
+    } else if (l.insu) {
+      row(kn, 'cin' + l.m + l.th, `${l.m}, ${l.th} мм`, 'м²', A);
+      if (l.insu.pl) plates(l.insu, l.th);
+    }
+  }
+  if (snd) {
+    // lengths from the geometry of the wall: perimeter of the face and the studs of the frame (step of the frame)
+    const Lw = Math.hypot(e.b.x - e.a.x, e.b.y - e.a.y),
+      per = (2 * (Lw + e.h)) / 1000,
+      fr = L.find(x => x.frame);
+    const studs = fr ? (Math.floor(Lw / (fr.step || 600)) * e.h) / 1000 : 0;
+    row(kn, 'csndt', 'Лента уплотнительная (виброразвязка) — по периметру и стойкам у основания', 'м', per + studs);
+    row(kn, 'csnds', 'Герметик ТЕХНОНИКОЛЬ универсальный нейтральный силиконовый белый — шов по периметру', 'м', per);
+    if (snd.glue)
+      row(
+        kn,
+        'csndg',
+        'Клей-пена ТЕХНОНИКОЛЬ 500 PROFESSIONAL — полосы по периметру и по центру плиты (расчёт по геометрии)',
+        'м',
+        ((A / ((SND_PLATE.w * SND_PLATE.l) / 1e6)) * 2 * (SND_PLATE.w + SND_PLATE.l)) / 1000 +
+          ((A / ((SND_PLATE.w * SND_PLATE.l) / 1e6)) * SND_PLATE.w) / 1000
+      );
   }
   if (L.some(l => l.cls === 'gkl')) {
     row(kn, 'carm', 'Лента армирующая (стыки)', 'м', A * 1.5);

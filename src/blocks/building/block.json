@@ -42,6 +42,8 @@
     "src/blocks/building/slabs/second-light.js",
     "src/blocks/building/slabs/slab-openings.js",
     "src/blocks/building/slabs/slab-xt.js",
+    "src/blocks/building/sound-systems.js",
+    "src/blocks/building/sound-checks.js",
     "src/blocks/building/spec-building.js",
     "src/blocks/building/stairs/stairs.js",
     "src/blocks/building/structure/gkl-bodies.js",

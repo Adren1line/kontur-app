@@ -26,7 +26,7 @@ Engineering reference data: cables, breakers, laying methods, device kinds, grou
 | `brkA` | 44 | э | (electrical 3, shell 1, views 1) |
 | `METHODS` | 48 | э | (electrical 5, commands 1, shell 1) |
 | `methodZ` | 53 | э | (electrical 3, shell 3, commands 1) |
-| `DEVK` | 54 | э | (electrical 19, hvac 9, samples 3, shell 3, agent 2, furniture 2, network 2, plumbing 2, building 1, commands 1, view2d 1, view3d 1) |
+| `DEVK` | 54 | э | (electrical 19, hvac 9, samples 3, shell 3, agent 2, building 2, furniture 2, network 2, plumbing 2, commands 1, view2d 1, view3d 1) |
 | `FAMS` | 106 | э | (samples 3, hvac 2, agent 1, commands 1, electrical 1, plumbing 1, shell 1) |
 | `DUCT_MATS` | 113 | э | (hvac 2, agent 1, commands 1) |
 | `DUCT_INS` | 120 | э | (hvac 1) |

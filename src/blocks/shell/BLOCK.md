@@ -90,7 +90,7 @@
 | uikit | 2 | 31 / 84 | ок |
 | view2d | 2 | 24 / 78 | ок |
 | view3d | 2 | 13 / 59 | ок |
-| building | 3a | 14 / 100 | ок |
+| building | 3a | 14 / 102 | ок |
 | drafting | 3a | 11 / 34 | ок |
 | electrical | 3b | 7 / 57 | ок |
 | finishes | 3b | 3 / 12 | ок |
@@ -145,7 +145,7 @@
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 533 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
-| `src/ui/properties.js` | 807 | Properties panel of the selection |
+| `src/ui/properties.js` | 813 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 145 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
 | `src/ui/responsive.js` | 453 | Phones, tablets and laptops with a touchpad |
 | `src/ui/reveal.js` | 359 | The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re… |
@@ -164,10 +164,10 @@
 | `src/ui/tool-groups.js` | 225 | Split-button tool groups and repeat of the last tool |
 | `src/ui/toolbar.js` | 360 | Toolbar: icons, buttons, snap popup |
 | `src/ui/vault-ui.js` | 237 | The windows of the vault (core/vault.js): the password question at start, the password of an encrypted file, «Защита паролем» — set, change or remove the proje… |
-| `src/ui/wall-types-dialog.js` | 776 | Wall types dialog |
+| `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 43 модулей, 16259 строк.
+Итого: 43 модулей, 16270 строк.
 <!-- auto:end -->
 
 ## Инварианты

@@ -389,25 +389,25 @@ Profiles dialog
 | `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
 | `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
-### src/ui/properties.js (807 строк)
+### src/ui/properties.js (813 строк)
 
 Properties panel of the selection
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `devDialogPanel` | 84 | э | Form of a device in the object dialog (XT.dev.dialogPanel): the fields, the block of mechanisms, the light options, the panel of its kind (electrical 1) |
-| `fieldsFor` | 92 | в |  |
-| `fieldGet` | 97 | в | The value a simple field of the panel shows (the type's own `get` first, then the generic reading) |
-| `heldUnderSlab` | 170 | — | A typed height held under the slab over the element (XT.<type>.zMax): above it the value is cut and the log says so |
-| `fieldSet` | 177 | в |  |
-| `titleSelects` | 434 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
-| `fitLongLabels` | 447 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
-| `isBasicField` | 471 | — | Is the field basic (always shown on a phone) or advanced (folded into «Дополнительно»)? |
-| `propRowsAdv` | 479 | — | Rows of the fields of one element for the panel: the advanced ones carry class `adv` (hidden on a phone until «Дополнительно» is opened) |
-| `propRow` | 493 | в |  |
-| `finRow` | 507 | — |  |
-| `updateProps` | 518 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
-| `toCatalog` | 765 | — |  |
+| `devDialogPanel` | 85 | э | Form of a device in the object dialog (XT.dev.dialogPanel): the fields, the block of mechanisms, the light options, the panel of its kind (electrical 1) |
+| `fieldsFor` | 93 | в |  |
+| `fieldGet` | 98 | в | The value a simple field of the panel shows (the type's own `get` first, then the generic reading) |
+| `heldUnderSlab` | 171 | — | A typed height held under the slab over the element (XT.<type>.zMax): above it the value is cut and the log says so |
+| `fieldSet` | 178 | в |  |
+| `titleSelects` | 435 | — | Gives every select of a panel without a hint the full text of its chosen option (the width may cut a long value) |
+| `fitLongLabels` | 448 | — | A label that does not fit a third of the row in two lines (measured; without a layout — longer than LONG_LABEL characters) gets the class «… |
+| `isBasicField` | 472 | — | Is the field basic (always shown on a phone) or advanced (folded into «Дополнительно»)? |
+| `propRowsAdv` | 480 | — | Rows of the fields of one element for the panel: the advanced ones carry class `adv` (hidden on a phone until «Дополнительно» is opened) |
+| `propRow` | 494 | в |  |
+| `finRow` | 508 | — |  |
+| `updateProps` | 519 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
+| `toCatalog` | 771 | — |  |
 
 ### src/ui/recovery-ui.js (145 строк)
 
@@ -770,27 +770,27 @@ The windows of the vault (core/vault.js): the password question at start, the pa
 | `defineTools: vaultlock` | 225 | — | Заблокировать: забыть ключ в памяти до ввода пароля проекта |
 | `defineTools: vault` | 231 | — | Защита паролем: шифрование проекта в браузере и файлов «.kontur» |
 
-### src/ui/wall-types-dialog.js (776 строк)
+### src/ui/wall-types-dialog.js (781 строк)
 
 Wall types dialog
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `wtUsage` | 44 | — |  |
-| `sheetOpts` | 45 | — |  |
-| `openWT` | 51 | э | Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `i… (building 1, commands 1) |
-| `renderWT` | 57 | — |  |
-| `wtEditor` | 86 | в |  |
-| `drawSection` | 336 | — |  |
-| `wtWindow` | 422 | — | Builds the wall types window once: three creation buttons in the header, the list of types on the left, the editor of the chosen type in th… |
-| `wtNewKnauf` | 447 | — | Adds a Knauf partition type (С112) and selects it |
-| `wtNewCustom` | 465 | — | Adds an empty custom wall (constructor) type and selects it |
-| `wtNewLayers` | 479 | — | Adds a layered wall type (plaster, aerated concrete, plaster) and selects it |
-| `opt` | 499 | — |  |
-| `ctLayerColor` | 503 | — |  |
-| `ctEditorHTML` | 510 | — |  |
-| `ctConsHTML` | 628 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
-| `ctBind` | 659 | — |  |
+| `wtUsage` | 45 | — |  |
+| `sheetOpts` | 46 | — |  |
+| `openWT` | 52 | э | Opens the wall types window (built on the first call, not at start: the frame code is loaded after the start-up code) and shows the type `i… (building 1, commands 1) |
+| `renderWT` | 58 | — |  |
+| `wtEditor` | 87 | в |  |
+| `drawSection` | 339 | — |  |
+| `wtWindow` | 425 | — | Builds the wall types window once: three creation buttons in the header, the list of types on the left, the editor of the chosen type in th… |
+| `wtNewKnauf` | 450 | — | Adds a Knauf partition type (С112) and selects it |
+| `wtNewCustom` | 468 | — | Adds an empty custom wall (constructor) type and selects it |
+| `wtNewLayers` | 482 | — | Adds a layered wall type (plaster, aerated concrete, plaster) and selects it |
+| `opt` | 502 | — |  |
+| `ctLayerColor` | 506 | — |  |
+| `ctEditorHTML` | 513 | — |  |
+| `ctConsHTML` | 631 | — | Per m² materials of a custom type (shown in the dialog; the specification uses the same rules) |
+| `ctBind` | 662 | — |  |
 
 ### src/ui/workspaces.js (538 строк)
 

@@ -39,6 +39,7 @@ import { LP, plen } from '../../routing/index.js';
 import { cR, esc, log, xGroups } from '../../uikit/index.js';
 import { captionBox, drawEnt, hexA, pathPoly, w2s } from '../../view2d/index.js';
 import { meshGroup } from '../../view3d/index.js';
+import { SND_PLATE, SND_SCREED_MIN, SND_SRC, sndFloorRow } from '../sound-systems.js';
 import { lineX, wallInfo } from '../walls/walls.js';
 import { lvCur, lvMark } from './levels.js';
 import { clipZone, cutPolys, cuttersIn } from './plan-cutters.js';
@@ -46,6 +47,22 @@ import { clipZone, cutPolys, cuttersIn } from './plan-cutters.js';
 /* floor build-up (пирог пола): плита → стяжка → наливной пол → покрытие, отметки, выравнивание, уклоны к трапам.
    Level datum ±0.000 = чистый пол; верх плиты этажа = lvCur().top (например −80). */
 var FLK = {
+  tflor: {
+    n: 'Плита ТЕХНОФЛОР СТАНДАРТ (каменная вата, ТехноНИКОЛЬ)',
+    col: '#e0c75a',
+    th: 30,
+    u: 'м²',
+    plate: 'tflor',
+    pl: true
+  },
+  tflorp: {
+    n: 'Плита ТЕХНОФЛОР ПРОФ (каменная вата, ТехноНИКОЛЬ)',
+    col: '#d6b648',
+    th: 30,
+    u: 'м²',
+    plate: 'tflorp',
+    pl: true
+  },
   insul: { n: 'Звукоизоляция / ЭППС', col: '#e8d36a', th: 30, u: 'м²' },
   hydro: { n: 'Гидроизоляция обмазочная (2 слоя + лента)', col: '#4a6fa5', th: 2, u: 'м²', hydro: true },
   screed: {
@@ -79,6 +96,7 @@ var FLPRE = {
   eng: ['Инженерная доска на клей', ['screed', 'self', 'pglue', 'eng']],
   vinyl: ['Кварцвинил на клей', ['screed', 'self', 'pglue', 'vinyl']],
   float: ['Плавающая стяжка (звукоизоляция)', ['insul', 'screed', 'self', 'underlay', 'lam']],
+  tnpol: ['ТН-ПОЛ Акустик Проф: плита ТЕХНОФЛОР + стяжка', ['tflor', 'screed', 'self', 'underlay', 'lam']],
   ufh: ['Тёплый водяной пол + плитка', ['insul', 'ufh', 'screed', 'glue', 'tile']]
 };
 /** A floor layer with its default thickness. */
@@ -496,10 +514,45 @@ function floorBuild(z, mb) {
         }
   }
 }
+/**
+ * The soundproofing floor «ТН-ПОЛ Акустик Проф» of a zone (a ТЕХНОФЛОР plate under the screed): the row of the document's table
+ * (ΔLnw, total), the screed thickness and the lowest mark of the finished floor that keeps the minimum screed of the document;
+ * null for a floor without such a plate.
+ * @param {object} z floor zone
+ * @returns {{plate:number, scr:number, row:object|null, minFfl:number, lift:number}|null}
+ */
+function floorSound(z) {
+  const L = z.layers || [],
+    St = zoneStack(z);
+  const pi = L.findIndex(l => (FLK[l.k] || {}).pl);
+  if (pi < 0 || St.si < 0 || pi > St.si) return null;
+  const scr = (St.scrMin + St.scrMax) / 2;
+  const row = sndFloorRow({ pl: L[pi].k, plate: +L[pi].th, scr });
+  const minFfl = St.top + St.others + SND_SCREED_MIN;
+  return { plate: +L[pi].th, scr, row, minFfl, lift: Math.max(0, minFfl - St.ffl) };
+}
 export function floorChecks(z) {
   const St = zoneStack(z),
     out = [];
   const L = z.layers || [];
+  const snd = floorSound(z);
+  if (snd) {
+    if (snd.row)
+      out.push([
+        'info',
+        `ТН-ПОЛ Акустик Проф: ΔLnw ${snd.row.dLnw} дБ, пирог ${snd.row.total} мм (${SND_SRC}, стр. 21)`
+      ]);
+    else
+      out.push([
+        'info',
+        `ТН-ПОЛ: для плиты ${snd.plate} мм и стяжки ${Math.round(snd.scr)} мм строки в таблице документа нет — ΔLnw не указывается`
+      ]);
+    if (snd.lift > 0)
+      out.push([
+        'bad',
+        `Стяжка ${Math.round(snd.scr)} мм тоньше ${SND_SCREED_MIN} мм (минимум по документу для ЦПС на плите). Поднимите отметку чистого пола не ниже ${Math.round(snd.minFfl)} мм (на ${Math.round(snd.lift)} мм)`
+      ]);
+  }
   const sl = L[St.si];
   const K = sl ? FLK[sl.k] : null;
   if (K) {
@@ -866,6 +919,23 @@ XT.floorz = {
           r.ids.push(e.id);
         });
         continue;
+      }
+      if (K.pl) {
+        // plate 1200×600 (0,72 m²): расход 1,02 м²/м² и пароизоляция 1,15 м²/м² — технический лист ПОЛ-09-KZ (07.2017)
+        const n = Math.ceil((A * 1.02) / ((SND_PLATE.w * SND_PLATE.l) / 1e6));
+        put(
+          S_,
+          'flpl' + l.k + l.th,
+          { name: `${K.n} ${l.th} мм, плита ${SND_PLATE.w}×${SND_PLATE.l} мм`, u: 'шт' },
+          r => {
+            r.q += n;
+            r.ids.push(e.id);
+          }
+        );
+        put(S_, 'flvap', { name: 'Плёнка пароизоляционная под стяжку (расход 1,15 м²/м²)', u: 'м²' }, r => {
+          r.q = Math.round((r.q + A * 1.15) * 100) / 100;
+          r.ids.push(e.id);
+        });
       }
       const q = K.hydro ? A + per * 0.2 : A * (K.waste || 1);
       put(

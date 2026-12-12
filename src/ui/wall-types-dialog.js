@@ -12,6 +12,7 @@ import {
   RFK,
   RFLIM,
   SHEETS,
+  SND_SRC,
   boardsAll,
   computeType,
   curWtSet,
@@ -138,6 +139,8 @@ export function wtEditor(el, t, mode) {
     h += `<div class="kpi"><b>${i.maxH ? fmt(i.maxH / 1000) + ' м' : '—'}</b><span>Макс. высота${i.maxH ? ', шаг 600' : ''}${i.approxH ? ' · ориентир.' : ''}</span></div><div class="kpi"><b>${i.Rw ? 'Rw ' + i.Rw + ' дБ' : '—'}</b><span>Звукоизоляция${t.ins ? '' : ' без минваты, ориентир.'}</span></div><div class="kpi"><b>${i.EI ? 'EI ' + i.EI : '—'}</b><span>Огнестойкость</span></div><div class="kpi"><b>${i.mass ? '≈' + i.mass : '—'}</b><span>Масса, кг/м²</span></div>`;
   if (t.kind !== 'knauf')
     h += `<div class="kpi"><b>${i.maxH ? fmt(i.maxH / 1000) + ' м' : '—'}</b><span>Макс. высота каркаса${i.maxH ? ' · ориентир.' : ''}</span></div><div class="kpi"><b>${i.mass != null ? '≈' + i.mass : '—'}</b><span>Масса, кг/м²</span></div>`;
+  if (i.snd)
+    h += `<div class="kpi" title="${esc(SND_SRC)}, стр. ${esc(i.snd.pg)}"><b>Rw ${escNum(i.snd.Rw)} дБ</b><span>По документу, стр. ${esc(i.snd.pg)}</span></div>`;
   h += `<div class="kpi"><b>${used}</b><span>Стен в проекте</span></div></div>`;
   if (t.kind === 'custom') h += ctConsHTML(t, ct);
   if (t.kind === 'knauf' && i.cons) {
@@ -725,6 +728,8 @@ function ctBind(el, t, commit, rer) {
       if (!tpl.value) return;
       pushUndo();
       t.layers = JSON.parse(JSON.stringify(CTPL[tpl.value].layers));
+      if (CTPL[tpl.value].ac) t.ac = CTPL[tpl.value].ac;
+      else delete t.ac;
       if (/^Своя стена/.test(t.name)) t.name = CTPL[tpl.value].n;
       commit();
     };

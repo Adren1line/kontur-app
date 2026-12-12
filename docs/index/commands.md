@@ -107,7 +107,7 @@
 | `ПОДСВЕТКА ПОЛОК` | ledline, подсветкаполок, лента, led | ledline | Подсветка полок и ниш (LED-лента в профиле) | Электрика → Свет → «Подсветка» | `mkLedLine` | src/blocks/electrical/led-lines.js:648 | electrical | src/blocks/electrical/led-lines.js:762 |
 | `ПОКАЗАТЬ ВСЁ` | z, ze, zoom, показать | zoomext | Показать всё | — | `zoomExtents()` | src/blocks/view2d/viewport.js:226 | view2d | src/blocks/commands/commands.js:1730 |
 | `ПОКРЫТИЕ` | wcalc, wificalc, покрытие, покрытиеwifi | wcalc | Покрытие Wi-Fi: карта сигнала с учётом стен и перекрытий | Электрика → Wi-Fi → «Покрытие» | `mkWcalc` | src/blocks/network/wifi-calc.js:464 | network | src/blocks/network/wifi-calc.js:529 |
-| `ПОЛ` | floor, пол, стяжка, fl | floorz | Пол: пирог, стяжка, наливной, уклоны | Интерьер → Помещение → «Пол» | `mkFloorZ` | src/blocks/building/slabs/floors.js:886 | building | src/blocks/building/slabs/floors.js:1247 |
+| `ПОЛ` | floor, пол, стяжка, fl | floorz | Пол: пирог, стяжка, наливной, уклоны | Интерьер → Помещение → «Пол» | `mkFloorZ` | src/blocks/building/slabs/floors.js:956 | building | src/blocks/building/slabs/floors.js:1317 |
 | `ПОМЕЩЕНИЕ` | roomfill, помещение, отделкапомещения | roomfill | Отделка помещения: пол, потолок, стены и плинтус одним щелчком | Интерьер → Помещение → «Помещение» | `mkRoomFill` | src/blocks/furniture/room-fill.js:222 | furniture | src/blocks/furniture/room-fill.js:276 |
 | `ПОТОЛОК` | ceil, ceiling, пот, потолок | ceil | Потолок | Интерьер → Помещение → «Потолок» | `mkCeil` | src/blocks/commands/element-commands.js:153 | commands | src/blocks/commands/element-commands.js:1525 |
 | `ПРОЁМ` | portal, проём, проем, арка | portal | Проём (прямоугольный, арка, фигурный) | Архитектура → Стены и проёмы → «Проём» | `mkPortal` | src/blocks/building/openings/openings.js:645 | building | src/blocks/building/openings/openings.js:706 |
@@ -167,7 +167,7 @@
 | `ТЕЛЕВИЗОР` | tvset, телевизор, тв | tv | Телевизор и кронштейн | Интерьер → Мебель → «Телевизор» | `mkTV` | src/blocks/furniture/tv.js:354 | furniture | src/blocks/furniture/tv.js:410 |
 | `ТЕЛО` | gb, gbody, гклт, короб, камин, тело, solid | gbody | Тело — сложная геометрия: короб, подиум, ниша, камин (выдавливание, вырезы, материалы) | Конструкции → ГКЛ и тела → «Тело» | `mkGbody` | src/blocks/commands/element-commands.js:439 | commands | src/blocks/commands/element-commands.js:1540 |
 | `ТЕЧЕНИЕ` | flow, течение, поток | flow | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) | — | `flowFxToggle()` | src/blocks/view3d/flow-fx.js:781 | views | src/blocks/views/ar/ar.js:1700 |
-| `ТИПЫ СТЕН` | wt, типы, типстен | walltypes |  | — | `openWT()` | src/ui/wall-types-dialog.js:51 | shell | src/blocks/commands/commands.js:1816 |
+| `ТИПЫ СТЕН` | wt, типы, типстен | walltypes |  | — | `openWT()` | src/ui/wall-types-dialog.js:52 | shell | src/blocks/commands/commands.js:1816 |
 | `ТОЧКА` | po, point, точ, точка | point | Точка | Черчение → Рисование → «Точка» | `mkPoint` | src/blocks/drafting/draw-commands.js:287 | drafting | src/blocks/drafting/draw-commands.js:573 |
 | `ТРАП` | drain, трап, лоток | drain | Трап (Viega, MCH, TECE, точечный) | Сантехника → Канализация → «Трап» | `mkDrain` | src/blocks/plumbing/drains.js:551 | plumbing | src/blocks/plumbing/drains.js:558 |
 | `ТРЕК` | track, трек, шинопровод | track | Трековое освещение | Электрика → Свет → «Трек» | `mkTrack` | src/blocks/electrical/tracks.js:482 | electrical | src/blocks/electrical/tracks.js:1042 |

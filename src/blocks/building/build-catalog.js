@@ -14,6 +14,7 @@
  */
 import { S } from '../../core/document.js';
 import { xInit } from '../../core/model-api.js';
+import { SND_PLATE, SND_WALLS } from './sound-systems.js';
 import { MATS, SHEETS } from './walls/wall-types.js';
 
 /** Sheet boards: th mm, kg/m², sheet w × l mm, fire / moisture flags; screw — screw length for this board. */
@@ -171,7 +172,10 @@ const INSUL = {
   glass: { n: 'Стекловата 15 кг/м³', rho: 15, col: '#efe08f' },
   eps: { n: 'Пенополистирол ППС 25', rho: 25, col: '#f1f3f5' },
   xps: { n: 'XPS 35 кг/м³', rho: 35, col: '#a9cbe0' },
-  cork: { n: 'Пробка 200 кг/м³', rho: 200, col: '#a77b4f' }
+  cork: { n: 'Пробка 200 кг/м³', rho: 200, col: '#a77b4f' },
+  // ТехноНИКОЛЬ (nav.tn.ru): ТЕХНОАКУСТИК 40 кг/м³, плита 1200×600; плотность ТЕХНОАКУСТИК ПРОФ в источнике не найдена (rho 0, MISSING-sn1.md)
+  tnak: { n: 'ТЕХНОАКУСТИК (каменная вата, ТехноНИКОЛЬ)', rho: 40, col: '#d9c06a', pl: SND_PLATE },
+  tnakp: { n: 'ТЕХНОАКУСТИК ПРОФ (каменная вата, ТехноНИКОЛЬ)', rho: 0, col: '#cdb05a', pl: SND_PLATE }
 };
 /** Density of the standard materials, kg/m³ (for the mass of a wall). */
 const MAT_RHO = {
@@ -345,3 +349,5 @@ export const CTPL = {
     ]
   }
 };
+/* Soundproofing wall systems of the manufacturer: templates of the constructor made from the data (sound-systems.js) */
+for (const [id, v] of Object.entries(SND_WALLS)) CTPL[id] = { n: v.n, ac: id, layers: v.layers };

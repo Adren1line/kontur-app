@@ -95,7 +95,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `ovDimSheet` | 421 | — | True for an element that is a dimmed overlay and is looked at on a sheet: it is not picked there |
 | `in2d` | 426 | э | Drawn / picked / snapped in the current 2D context (in paper space the model is not there) (view2d 2, io 1, shell 1) |
 | `sysOff` | 429 | — | A ventilation system switched off in the list of systems hides its ducts and units |
-| `visible` | 436 | э | (electrical 16, plumbing 14, hvac 7, building 6, views 5, drafting 4, network 4, view3d 4, finishes 3, view2d 3, commands 2, io 2, routing 2, shell 2, checks 1, furniture 1, heating 1, spec 1) |
+| `visible` | 436 | э | (electrical 16, plumbing 14, building 7, hvac 7, views 5, drafting 4, network 4, view3d 4, finishes 3, view2d 3, commands 2, io 2, routing 2, shell 2, checks 1, furniture 1, heating 1, spec 1) |
 | `hasLeader` | 441 | э | A shown leader points at this element: its own caption would only double that text on the drawing (hvac 1, view2d 1) |
 | `pickable` | 442 | э | (shell 4, building 2, commands 2, drafting 1, view2d 1, view3d 1) |
 | `ANN_TYPES` | 447 | э | drafting entities that belong to the viewport they were drawn in (dimensions, texts, leaders, lines) (drafting 1) |
@@ -219,7 +219,7 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `matcher` | 13 | — |  |
-| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, electrical 7, finishes 7, plumbing 7, network 6, building 5, furniture 5, shell 5, views 5, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, spec 1, view3d 1) |
+| `query` | 16 | э | Elements of type `type` (a string or an array of strings) that satisfy `pred`, from `from` (default S.ents) (hvac 8, electrical 7, finishes 7, plumbing 7, building 6, network 6, furniture 5, shell 5, views 5, commands 2, io 2, view2d 2, drafting 1, heating 1, routing 1, spec 1, view3d 1) |
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
