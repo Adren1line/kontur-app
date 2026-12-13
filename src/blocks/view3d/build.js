@@ -63,6 +63,7 @@ import { renderSpec } from '../spec/index.js';
 import { esc, log } from '../uikit/index.js';
 import { leafColor, offsetLine, resize, selChanged, stopPos } from '../view2d/index.js';
 import { bindCats, catsUI, sceneVis, vwExtra } from '../views/index.js';
+import { batchBegin } from './batch.js';
 import { CUTH, CUTM, TOPK, applyCut, cutAbove, cutCfg, cutLabels, renderCut, topCfg, topLabels } from './cutaway.js';
 import { applyClip, ghostMat, isNetEnt, netShown } from './network-view.js';
 import { W3 } from './placing.js';
@@ -86,6 +87,16 @@ import {
 } from './scene.js';
 
 const M3X = { key: null, X: null };
+/** Does the view leave the scene as it is (no x-ray, cutaway, section, categories): then batch.js may draw the merged copies. «Потолок» (hidden roof, ceilings) only hides objects: the chunks with them fall back and are built again without them. */
+function batchPlain(cats) {
+  return (
+    !V3.xray &&
+    cutCfg().mode === 'off' &&
+    S.x.clip == null &&
+    !Object.keys(cats).length &&
+    !(V3.r.clippingPlanes && V3.r.clippingPlanes.length)
+  );
+}
 export function render3Main() {
   const cats = cats3();
   if (!Object.keys(cats).length || typeof sceneVis !== 'function') {
@@ -94,7 +105,18 @@ export function render3Main() {
     } catch (err) {
       console.error(err);
     }
-    renderCut(null);
+    try {
+      lodApply(); // the window or the lens may have changed: the size of the parts on the screen with it
+    } catch (err) {
+      console.error(err);
+    }
+    // lod2: the merged copies of the small meshes (batch.js), when nothing in the view changes the scene
+    const bk = batchBegin({ plain: batchPlain(cats), busy: sync3DBusy() });
+    try {
+      renderCut(null);
+    } finally {
+      bk();
+    }
     return;
   }
   try {

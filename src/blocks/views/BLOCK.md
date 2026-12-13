@@ -34,7 +34,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | Ключ | Читают | Пишут |
 |---|---|---|
 | `S.x.proj` | drafting 2 | — |
-| `S.x.clip` | view3d 8, drafting 5 | drafting 1 |
+| `S.x.clip` | view3d 9, drafting 5 | drafting 1 |
 | `S.x.ascale` | drafting 7, shell 5, io 2 | drafting 3 |
 | `S.x.arNotes` | — | — |
 | `S.x.ar` | — | — |

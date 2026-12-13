@@ -2391,5 +2391,20 @@
   "1251-lod-far-browser.test.js": [
     "view3d",
     "furniture"
+  ],
+  "1270-batch-browser.test.js": [
+    "view3d"
+  ],
+  "1271-lod-screen-size-browser.test.js": [
+    "view3d",
+    "furniture"
+  ],
+  "1272-frame-lod-browser.test.js": [
+    "view3d",
+    "building"
+  ],
+  "1273-open-anim-lod-browser.test.js": [
+    "view3d",
+    "furniture"
   ]
 }

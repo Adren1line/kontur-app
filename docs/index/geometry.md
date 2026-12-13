@@ -84,13 +84,13 @@ Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes
 | `sanPipe` | 71 | э | polyline pipe with real bends (quadratic arcs at corners) (plumbing 4) |
 | `sanShade` | 76 | э | (electrical 1, plumbing 1) |
 
-### src/core/mesh.js (1241 строк)
+### src/core/mesh.js (1262 строк)
 
 MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `meshState` | 14 | э | Mutable state of this module that other modules read or change (view3d 4, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1, views 1) |
+| `meshState` | 14 | э | Mutable state of this module that other modules read or change (view3d 5, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1, views 1) |
 | `segQ` | 19 | э | (plumbing 1) |
 | `ribSweep` | 29 | э | A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between r and r - depth (electrical 1, plumbing 1) |
 | `ringBasis` | 55 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |
@@ -103,7 +103,8 @@ MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triang
 | `flexRoundR` | 302 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
 | `roundPath` | 305 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
 | `MB` | 377 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
-| `lodCells` | 1225 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
+| `detailSize` | 1229 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
+| `lodCells` | 1246 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
 
 ### src/core/surface.js (131 строк)
 
@@ -123,7 +124,7 @@ The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mes
 | `surfAxis` | 114 | в | The plane of a triangle in the frame of the builder: which two coordinates make the UV (the dominant axis of the normal): 2 — the plan (x,… |
 | `surfHash` | 127 | э | Hash of a string to an unsigned 32-bit integer (the seed of a texture, the choice of a variant of a tile) (finishes 2, view3d 1) |
 
-### src/core/profile.js (232 строк)
+### src/core/profile.js (265 строк)
 
 Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e…
 
@@ -137,13 +138,13 @@ Parametric linear parts from manufacturer models («профиль-сечени�
 | `profileLoad` | 46 | э | Starts the load of the geometry of a model (once) and tells whether it is ready: the generator that waits for a model asks with this (electrical 1) |
 | `profileReady` | 50 | э | True when the geometry of the model is loaded (for the cache keys of the 3D items; no load is started) (building 2, plumbing 2, electrical 1) |
 | `profileProps` | 58 | э | Properties of the section of a profile model for the strength checks: { w, h, t, I, W, Ib, Wb, kg } — size across and along v, an equivalen… (building 1) |
-| `profileExtrude` | 82 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (building 2, plumbing 2, electrical 1, furniture 1) |
-| `angleSeat` | 147 | — | Seat of the connecting angle in the model's own axes, from the ports of the model: { c: [x, y, z] } — the point where the face of the profi… |
-| `profileAngle` | 159 | э | Puts the connecting angle into a joint: P — the point where the face of the profile A meets the face of the profile B, ey — the unit vector… (plumbing 2, building 1) |
-| `modelPlace` | 174 | э | Puts a whole model (all its parts) of the library into a mesh builder: map(x, y, z) places a point of the model (axes of the model after it… (building 1) |
-| `profileBars` | 181 | — | Cutting plan: the pieces (mm) go into stock bars of the given length (first fit decreasing, 3 mm per cut); pieces longer than a bar are spl… |
-| `profileSpecRows` | 203 | э | Specification rows of the profile parts of one element: [[key, name, q, unit, extra]] — metres of the profile, the stock bars (the quantity… (plumbing 2, building 1) |
-| `profileRowPut` | 222 | э | Puts one row of profileSpecRows (or an ordinary [key, name, q, unit] row) through put(section, key, {name, u}, f); the rows with pieces acc… (building 1, plumbing 1) |
+| `profileExtrude` | 84 | э | Extrudes the section of a profile model along a line: map(s, x, y) gives the 3D point of the section point (x, y) at the distance s; the ba… (building 2, plumbing 2, electrical 1, furniture 1) |
+| `angleSeat` | 180 | — | Seat of the connecting angle in the model's own axes, from the ports of the model: { c: [x, y, z] } — the point where the face of the profi… |
+| `profileAngle` | 192 | э | Puts the connecting angle into a joint: P — the point where the face of the profile A meets the face of the profile B, ey — the unit vector… (plumbing 2, building 1) |
+| `modelPlace` | 207 | э | Puts a whole model (all its parts) of the library into a mesh builder: map(x, y, z) places a point of the model (axes of the model after it… (building 1) |
+| `profileBars` | 214 | — | Cutting plan: the pieces (mm) go into stock bars of the given length (first fit decreasing, 3 mm per cut); pieces longer than a bar are spl… |
+| `profileSpecRows` | 236 | э | Specification rows of the profile parts of one element: [[key, name, q, unit, extra]] — metres of the profile, the stock bars (the quantity… (plumbing 2, building 1) |
+| `profileRowPut` | 255 | э | Puts one row of profileSpecRows (or an ordinary [key, name, q, unit] row) through put(section, key, {name, u}, f); the rows with pieces acc… (building 1, plumbing 1) |
 
 ### src/core/sanity.js (91 строк)
 

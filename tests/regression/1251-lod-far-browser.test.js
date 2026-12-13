@@ -1,6 +1,6 @@
 // lod1 in a real browser (villa): from the general view the hardware and the small model details (screws, legs, hinges, fittings,
 // end pieces, clips) are not drawn - a fraction of the triangles and of the draw calls; near a cabinet its screws are drawn in full;
-// the border of the near zone has a hysteresis (no flicker). Pictures tests/out/lod1-*.png.
+// the border of the near zone (the size on the screen, lod2: view3d/scene.js lodReach) has a hysteresis (no flicker). Pictures tests/out/lod1-*.png.
 // @timeout 420
 (async () => {
   const A = require('../browser/ui-audit.js');
@@ -92,7 +92,7 @@
       const c = m.geometry.boundingSphere.center.clone().applyMatrix4(m.matrixWorld);
       const r = m.geometry.boundingSphere.radius;
       window.__lodM = m;
-      window.__lodC = [c.x, c.y, c.z, r];
+      window.__lodC = [c.x, c.y, c.z, r, m.userData.lodS];
       return { c: [c.x, c.y, c.z], r, tag: m.userData.part };
     });
     const place = d =>
@@ -112,7 +112,13 @@
         V.ctl.dispatchEvent({ type: 'change' });
         return window.__lodM.visible;
       }, d);
-    const dist = 4200;
+    // the near border of this cell: where its size on the screen falls to LOD_PX (lod2), measured to the surface of its sphere
+    const dist = await K(() => {
+      const V = window.__kontur.V3;
+      return V.lodReach(window.__lodC[3], V.lodFrame(), 1, window.__lodC[4]);
+    });
+    console.log('reach', dist);
+    ok(dist > 3000 && dist < 12000, 'the border of a small cell at 1440x900 is a few metres: ' + dist);
     ok((await place(dist * 0.9)) === true, 'at 0.9 of the near border the cell is drawn');
     await pg.waitForTimeout(300);
     const nearStat = await stat();

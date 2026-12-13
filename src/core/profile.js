@@ -78,6 +78,8 @@ export function profileProps(id) {
  * grooves) stays — the same profile family at another web width (ПС 50 → 75 / 100, ПН 50/40 → 75/40). opt.col — colour instead of the
  * one of the model (a white track); opt.open0 / opt.open1 — no cap at the start / end of the bar (a joint with the next bar: the
  * channel goes on). map may shift the ends along the run by the section coordinate (a mitre joint): it is called with s0 and s1 only.
+ * opt.far — level of detail (lod2): the bar is near-only ('n') and from afar it is a plain box around its section (a stand-in 'f', the
+ * same tag and colour); the bars of one object are switched together by the distance to it (view3d/scene.js lodApply).
  */
 export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
   const m = id && SRC.model(id);
@@ -104,6 +106,8 @@ export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
     const a = ch.v[i * 3 + iu];
     return [wd ? a + (a > 0 ? wd : -wd) : a, ch.v[i * 3 + iv]];
   };
+  const lod0 = opt.far && mb.lod ? mb.lod() : null;
+  if (opt.far && mb.lod && !lod0) mb.lod('n');
   mb.smooth(true);
   mb.tag(opt.tag || ch.tag);
   for (const L of pr.loops)
@@ -135,6 +139,35 @@ export function profileExtrude(mb, id, map, s0, s1, opt = {}) {
     }
   }
   mb.smooth(false);
+  if (opt.far && mb.lod && !lod0) {
+    // the stand-in for the far view: the box of the section along the whole run (the faces turn with the same flip as the bar)
+    let u0 = Infinity,
+      u1 = -Infinity,
+      v0 = Infinity,
+      v1 = -Infinity;
+    for (const L of pr.loops)
+      for (const i of L) {
+        const q = uv(i);
+        u0 = Math.min(u0, q[0]);
+        u1 = Math.max(u1, q[0]);
+        v0 = Math.min(v0, q[1]);
+        v1 = Math.max(v1, q[1]);
+      }
+    const Q = (s, u, v) => map(s, u, v);
+    const quad = (a, b, c, d) => {
+      T(a, b, c);
+      T(a, c, d);
+    };
+    mb.lod('f');
+    // right-handed frame (s, u, v): u × v = s, v × s = u, s × u = v
+    quad(Q(s1, u0, v0), Q(s1, u1, v0), Q(s1, u1, v1), Q(s1, u0, v1));
+    quad(Q(s0, u0, v1), Q(s0, u1, v1), Q(s0, u1, v0), Q(s0, u0, v0));
+    quad(Q(s0, u1, v0), Q(s0, u1, v1), Q(s1, u1, v1), Q(s1, u1, v0));
+    quad(Q(s1, u0, v0), Q(s1, u0, v1), Q(s0, u0, v1), Q(s0, u0, v0));
+    quad(Q(s0, u0, v1), Q(s1, u0, v1), Q(s1, u1, v1), Q(s0, u1, v1));
+    quad(Q(s1, u0, v0), Q(s0, u0, v0), Q(s0, u1, v0), Q(s1, u1, v0));
+    mb.lod('');
+  }
   mb.tag('');
   return true;
 }

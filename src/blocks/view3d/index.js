@@ -54,6 +54,7 @@ export {
   init3D,
   is3D,
   lazyPart,
+  lodOk,
   matFor,
   meshGroup,
   req3,

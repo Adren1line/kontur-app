@@ -614,8 +614,13 @@ function buildCeilParts3(e) {
         m2.tag('ПН 28/27 по периметру');
         ceilTrackPut(m2, L, z + th, 'ПН 28/27 по периметру') || m2.box(0, 0, z + th, L, 28, z + th + 27, '#8f98a2');
         m2.meshes().forEach(m => {
+          // the stand-in / detail of the level of detail goes with the copy (core/mesh.js: lod, det)
           mb.tag(m.tag);
+          mb.lod(m.lod || '');
+          mb.det(!!m.det);
           mb.raw(m.color, m.op, m.pos);
+          mb.det(false);
+          mb.lod('');
         });
       }
     mb.tag('Короб / перепад ГКЛ');

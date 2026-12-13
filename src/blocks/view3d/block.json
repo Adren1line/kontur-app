@@ -9,6 +9,7 @@
     "uikit"
   ],
   "files": [
+    "src/blocks/view3d/batch.js",
     "src/blocks/view3d/build.js",
     "src/blocks/view3d/cutaway.js",
     "src/blocks/view3d/section-caps.js",

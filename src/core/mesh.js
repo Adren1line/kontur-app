@@ -867,8 +867,9 @@ export function MB(xf) {
       RIB = !!v;
     },
     /** Level of detail of what follows: 'n' — only near the camera (small details), 'f' — only from afar (their
-       simple stand-ins), '' — always. */
+       simple stand-ins), '' — always; without an argument — the current value. */
     lod(v) {
+      if (!arguments.length) return LOD; // only a call without arguments reads; mb.lod(undefined) resets (callers pass m.lod of a mesh that has none)
       LOD = v || '';
     },
     /**
@@ -1200,7 +1201,10 @@ export function MB(xf) {
           if (v.rib) m.crease = 0.9;
           else if (v.seam) m.seam = v.seam;
           if (lod) m.lod = lod;
-          if (parts.length > 1 || (lod === 'n' && (v.hw || v.det) && !v.sd)) m.lodC = true;
+          if (parts.length > 1 || (lod === 'n' && (v.hw || v.det) && !v.sd)) {
+            m.lodC = true;
+            m.lodS = detailSize(p);
+          }
           if (v.hw) m.hw = true;
           if (v.det) m.det = true;
           if (v.grp) m.grp = v.grp;
@@ -1214,6 +1218,23 @@ export function MB(xf) {
       return out;
     }
   };
+}
+/**
+ * Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm.
+ * A cell of hardware may hold many small parts far from each other; its sphere says how far they are scattered, this says how big
+ * the parts are (fine meshes of a screw or a hinge — a few mm, a box of a rail — its length). The level of detail takes it for the
+ * size on the screen (view3d/scene.js lodReach).
+ * @param {number[]} p positions
+ */
+function detailSize(p) {
+  const n = p.length / 9;
+  let s = 0;
+  for (let t = 0; t < n; t++) {
+    const o = t * 9;
+    const e = (i, j) => Math.hypot(p[o + i] - p[o + j], p[o + i + 1] - p[o + j + 1], p[o + i + 2] - p[o + j + 2]);
+    s += Math.max(e(0, 3), e(3, 6), e(6, 0));
+  }
+  return n ? Math.round((s / n) * 10) / 10 : 0;
 }
 /** Side of a cell (mm) of the level-of-detail split: hardware and model details are drawn cell by cell by their own distance. */
 const LOD_CELL = 1500;

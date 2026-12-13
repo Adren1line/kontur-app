@@ -10,7 +10,7 @@
  *   and a cylinder of the diameter D, the length l) — on a wire that is screwed to a bar (the N and PE bus bars on the DIN rail);
  * - the tables of sizes with their sources, the choice of the size, the meshes, and the rows of the specification (a separate
  *   function that is switched off by LUGS.spec).
- * The lugs are small parts: they are built as near-only (mb.lod('n'), view3d/scene.js LOD_NEAR 4200 mm) and not on a phone. The 3D of a lug is a library model
+ * The lugs are small parts: they are built as near-only (mb.lod('n'), view3d/scene.js, the size on the screen LOD_PX, ≈4 m for a small part) and not on a phone. The 3D of a lug is a library model
  * (electrical / lug, tools/gen-lugs.js, built in SolidCraft by these tables); the tables here stay for the choice of the size and the specification.
  */
 import { libModel, libModelInfo, libModelPut } from '../catalog/index.js';

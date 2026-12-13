@@ -369,7 +369,7 @@ Window configurator model
 | `hingeAtHigh` | 244 | э | (view2d 1, view3d 1) |
 | `migrate.step(order 31)` | 246 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (1164 строк)
+### src/blocks/building/slabs/ceilings.js (1169 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
@@ -394,9 +394,9 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `clipRect` | 492 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
 | `ceilHanger` | 521 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
 | `buildCeilParts3` | 528 | — |  |
-| `ceilBoardQ` | 673 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 697 | — |  |
-| `stretchLights` | 1159 | — |  |
+| `ceilBoardQ` | 678 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 702 | — |  |
+| `stretchLights` | 1164 | — |  |
 
 ### src/blocks/building/slabs/floor-parts-ui.js (645 строк)
 
@@ -917,7 +917,7 @@ Sources of ведомостей of the building block (registry blocks/spec/ved-
 | `perim` | 21 | — | Perimeter of a polygon, m |
 | `vedRoomRows` | 25 | э | Rooms of the project: one row per floor zone — shared by the explication and the finishes statement (finishes/ved-finishes) (finishes 1) |
 
-### src/blocks/building/walls/frame-parts.js (155 строк)
+### src/blocks/building/walls/frame-parts.js (175 строк)
 
 Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to…
 
@@ -925,18 +925,20 @@ Knauf frame parts from manufacturer models: the sections of the profiles ПС / 
 |---|---|---|---|
 | `HANGER_W` | 30 | э | Distance between the legs of the hanger model (base 100 − 2 × 1 mm) and its leg height, mm: the callers scale the legs to the profile and t… (views 1) |
 | `HANGER_H` | 31 | э | (views 1) |
-| `nearestMark` | 33 | — | Nearest model of a table by the web width w |
-| `frameModelsKey` | 40 | — | Cache key part of the frame drawings: which of the models are loaded (the drawing changes when one arrives) |
-| `studPut` | 59 | э | Stud ПС: web on the plane x (flanges go to dir = ±1), across the cavity y0…y1 (web outer width = the inner width of the track), along z fro… (views 1) |
-| `trackPut` | 72 | э | Track ПН: web on the plane z (up — flanges upwards from z, otherwise downwards), the cavity y0…y1 across (web outer width = y1 − y0), along… (views 1) |
-| `ceilProfPut` | 82 | в | Ceiling profile ПП 60/27 along a line: web at z, flanges up, the axis at (x, y) → (x2, y2), tag — name of the part |
-| `ceilTrackPut` | 94 | в | Edge track ПНП 28/27 of a ceiling in the frame of the edge (x along the edge, y into the room): the web stands on the wall (y = 0), the fla… |
-| `hangerPut` | 102 | э | Direct hanger (U): the base lies on the plane of the fixing (the slab, the base wall), the legs go from it along the unit vector `up`, the… (views 1) |
-| `liningProfPut` | 119 | э | Lining profile ПП 60/27 standing in a cavity (the wall build-up sample): the web (60 wide along x, centre xc) lies on the plane y0, the fla… (views 1) |
-| `liningTrackPut` | 123 | э | Lining track ПНП 28/27 on the floor: the web (28 wide across, centre yc) on the plane z, the flanges 27 mm up, along x from x0 to x1 (views 1) |
-| `crabPut` | 130 | в | One-level connector «краб» (the model of the drawing of ООО «Металлист») at the crossing of two ПП: the middle of the plate over the point… |
-| `clampPut` | 137 | в | Hanger with a clamp for ПП 60×27 (the model computed by the scheme of the table): the bottom of the hook on the plane z (the web of the pro… |
-| `rodPut` | 149 | в | Rod Ø4 with an eye from the slab (the top of the eye at zTop) down to the clamp (z of the hole zLow): the model gives the eye and a 50 mm s… |
+| `detPut` | 36 | — | Builds a fastening or a connector of the frame (a hanger, a clamp, a crab, a rod with an eye) as a small detail: near-only and cut into cel… |
+| `nearestMark` | 46 | — | Nearest model of a table by the web width w |
+| `frameModelsKey` | 53 | — | Cache key part of the frame drawings: which of the models are loaded (the drawing changes when one arrives) |
+| `studPut` | 72 | э | Stud ПС: web on the plane x (flanges go to dir = ±1), across the cavity y0…y1 (web outer width = the inner width of the track), along z fro… (views 1) |
+| `trackPut` | 86 | э | Track ПН: web on the plane z (up — flanges upwards from z, otherwise downwards), the cavity y0…y1 across (web outer width = y1 − y0), along… (views 1) |
+| `ceilProfPut` | 97 | в | Ceiling profile ПП 60/27 along a line: web at z, flanges up, the axis at (x, y) → (x2, y2), tag — name of the part |
+| `ceilTrackPut` | 110 | в | Edge track ПНП 28/27 of a ceiling in the frame of the edge (x along the edge, y into the room): the web stands on the wall (y = 0), the fla… |
+| `hangerPut` | 118 | э | Direct hanger (U): the base lies on the plane of the fixing (the slab, the base wall), the legs go from it along the unit vector `up`, the… (views 1) |
+| `hangerPut0` | 122 | — | The body of `hangerPut`: the model of the hanger placed by the three axes |
+| `liningProfPut` | 139 | э | Lining profile ПП 60/27 standing in a cavity (the wall build-up sample): the web (60 wide along x, centre xc) lies on the plane y0, the fla… (views 1) |
+| `liningTrackPut` | 146 | э | Lining track ПНП 28/27 on the floor: the web (28 wide across, centre yc) on the plane z, the flanges 27 mm up, along x from x0 to x1 (views 1) |
+| `crabPut` | 153 | в | One-level connector «краб» (the model of the drawing of ООО «Металлист») at the crossing of two ПП: the middle of the plate over the point… |
+| `clampPut` | 160 | в | Hanger with a clamp for ПП 60×27 (the model computed by the scheme of the table): the bottom of the hook on the plane z (the web of the pro… |
+| `rodPut` | 169 | в | Rod Ø4 with an eye from the slab (the top of the eye at zTop) down to the clamp (z of the hole zLow): the model gives the eye and a 50 mm s… |
 
 ### src/blocks/building/walls/gkl-sheets.js (128 строк)
 

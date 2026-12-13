@@ -257,13 +257,52 @@ function rawGroup(meshes) {
   return g;
 }
 /* ---------- level of detail: small parts are drawn only near the camera, their simple stand-ins only from afar ---------- */
-const LOD_NEAR = 4200;
+/**
+ * A part (a cell of hardware, a group of details) is drawn while its characteristic size on the screen is at least LOD_PX pixels.
+ * The size is the size of its details for a cell (the mean longest edge of its triangles) and the diameter of its sphere for a group, kept
+ * between LOD_SMIN and LOD_SMAX mm (a lone screw counts as a small fitting, a long run of hinges is not taller than a big bracket): a small fitting (120 mm) is drawn up to ≈4 m with the 45° lens of a window 1440 x 900 (the 3D area is about 770 px high),
+ * a bracket of 300 mm up to ≈10 m; a bigger window, a narrower lens and a closer orthographic camera show the parts farther.
+ */
+const LOD_PX = 27;
+const LOD_SMIN = 120;
+const LOD_SMAX = 300;
 /** The part leaves the near zone only this much farther than it entered (no flicker at the border). */
 const LOD_HYST = 1.12;
 const lodBox = new WeakMap();
 const lodSph = new WeakMap();
+/**
+ * Scale of the screen for the level of detail: the size in pixels of a length s (mm) at the distance d (mm) is s·k/d with a
+ * perspective camera and s·k with an orthographic one. k = half of the height of the 3D window in CSS pixels × the cell of the
+ * projection matrix (the angle of view), the pixels of the drawing buffer are kept in step with the density of the screen.
+ * @returns {{k:number, thr:number, ortho:boolean}} thr — the threshold LOD_PX in the same units
+ */
+function lodFrame() {
+  const el = V3.r && V3.r.domElement;
+  const h = (el && el.clientHeight) || 900;
+  const e = V3.cam.projectionMatrix.elements;
+  const ratio = typeof V3.r.getPixelRatio === 'function' ? V3.r.getPixelRatio() : 1;
+  const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+  return { k: (h / 2) * e[5] * ratio, thr: LOD_PX * dpr, ortho: !!V3.cam.isOrthographicCamera };
+}
+/**
+ * The distance from the camera to the sphere of a part (mm, to its surface) up to which the part is drawn: Infinity when an
+ * orthographic camera shows it large enough, 0 when it is too small, `hyst` ≥ 1 widens the zone for a part that is already drawn.
+ * @param {number} r radius of the sphere of the part (mm)
+ * @param {{k:number, thr:number, ortho:boolean}} F lodFrame()
+ * @param {number} [hyst]
+ * @param {number} [size] characteristic size of the part when it is known (a cell: the size of its details, core/mesh.js `detailSize`);
+ *   by default the diameter of the sphere
+ */
+function lodReach(r, F, hyst = 1, size) {
+  const s = Math.min(LOD_SMAX, Math.max(LOD_SMIN, size || 2 * r));
+  if (F.ortho) return (s * F.k * hyst) / F.thr >= 1 ? Infinity : 0;
+  return ((s * F.k) / F.thr) * hyst;
+}
+V3.lodReach = lodReach;
+V3.lodFrame = lodFrame;
 /** False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden). */
 export function lodOk(o) {
+  if (o.userData && o.userData.animHide) return false; // hidden by the opening animation (open-anim-3d: the links of the closed state)
   const L = o.userData && o.userData.lod;
   if (!L || !o.parent) return true;
   if (L === 'n' && V3.xray && o.userData.hw) return true;
@@ -286,15 +325,16 @@ function lodSphere(m) {
   return c;
 }
 /**
- * Shows the near or the far parts of every object by its distance to the camera. A group of meshes is near as a whole;
- * the cells of hardware and model details (userData.lodC, see core/mesh.js `meshes()`) are near each by its own distance,
+ * Shows the near or the far parts of every object by their size on the screen (LOD_PX, see above). A group of meshes is near as a
+ * whole; the cells of hardware and model details (userData.lodC, see core/mesh.js `meshes()`) are near each by its own sphere,
  * so that a long kitchen or a whole villa draws the screws and fittings only around the camera. extra — the group of the
- * engineering view (vwExtra), whose objects are handled the same way. Entering the near zone
- * is at LOD_NEAR, leaving it — at LOD_NEAR × LOD_HYST.
+ * engineering view (vwExtra), whose objects are handled the same way. Entering the near zone is at the threshold, leaving it —
+ * at LOD_HYST times the threshold.
  */
 export function lodApply(extra) {
   if (!V3.inited || !V3.objs) return;
   const cp = V3.cam.position;
+  const F = lodFrame();
   const roots = [...V3.objs.values()].map(o => o.obj);
   // the detailed replacements of the engineering view (walls by layers, frames, wires) are objects too
   if (extra && extra.children) roots.push(...extra.children);
@@ -314,7 +354,7 @@ export function lodApply(extra) {
         lodBox.set(gg, c);
       }
       const d = cp.distanceTo(c.p) - c.r;
-      const near = d < LOD_NEAR * (gg.userData.lodNear ? LOD_HYST : 1);
+      const near = d < lodReach(c.r, F, gg.userData.lodNear ? LOD_HYST : 1);
       const flip = gg.userData.lodNear !== near;
       gg.userData.lodNear = near;
       for (const m of gg.children) {
@@ -324,14 +364,14 @@ export function lodApply(extra) {
         if (m.userData.lodC) {
           const q = lodSphere(m);
           if (q) {
-            nr = cp.distanceTo(q.p) - q.r < LOD_NEAR * (m.userData.lodNear ? LOD_HYST : 1);
+            nr = cp.distanceTo(q.p) - q.r < lodReach(q.r, F, m.userData.lodNear ? LOD_HYST : 1, m.userData.lodS);
             if (m.userData.lodNear === nr) continue;
             m.userData.lodNear = nr;
           }
         } else if (!flip) continue;
         // the x-ray keeps the small hardware parts at any distance
         const show = L === 'n' ? nr || (V3.xray && !!m.userData.hw) : !nr;
-        m.visible = m.userData.edge ? show && V3.edges : show;
+        m.visible = m.userData.animHide ? false : m.userData.edge ? show && V3.edges : show;
       }
     }
   }
@@ -485,7 +525,10 @@ export function meshGroup(meshes, opts = {}) {
     if (m.grp) mesh.userData.grp = m.grp;
     if (m.lod) {
       mesh.userData.lod = m.lod;
-      if (m.lodC) mesh.userData.lodC = true;
+      if (m.lodC) {
+        mesh.userData.lodC = true;
+        if (m.lodS) mesh.userData.lodS = m.lodS;
+      }
       g.userData.hasLod = true;
     }
     mesh.castShadow = m.op >= 1;
@@ -505,7 +548,10 @@ export function meshGroup(meshes, opts = {}) {
       l.userData.part = m.tag;
       if (m.grp) l.userData.grp = m.grp;
       if (m.lod) l.userData.lod = m.lod;
-      if (m.lodC) l.userData.lodC = true;
+      if (m.lodC) {
+        l.userData.lodC = true;
+        if (m.lodS) l.userData.lodS = m.lodS;
+      }
       if (opts.shared) l.userData.shared = true;
       l.visible = V3.edges;
       g.add(l);

@@ -4,7 +4,7 @@
 
 | Команда | Псевдонимы | id | Название | Палитра: раздел → группа → «подпись» | Конструктор | Объявление | Блок | Регистрация |
 |---|---|---|---|---|---|---|---|---|
-| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1079 | view3d | src/blocks/commands/commands.js:1772 |
+| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1101 | view3d | src/blocks/commands/commands.js:1772 |
 | `3D-КУБ` | vbox, куб, 3dкуб | vbox | 3D-вид в кубе сечения + составные части объекта | Виды → 3D и инженерные → «3D-куб» | `mkVbox` | src/blocks/views/view3-entities.js:187 | views | src/blocks/views/view3-entities.js:358 |
 | `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:394 | views | src/blocks/views/ar/ar.js:1731 |
 | `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:108 | views | src/blocks/views/ar/ar.js:1726 |
@@ -93,7 +93,7 @@
 | `ПЕРЕХОДКРУГ` | переходкруг, прямоугольникккругу, rectround | rrc | Переход прямоугольник–круг | Климат → Прямоугольные детали → «Пер. круг» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/rect-parts.js:20 |
 | `ПЕРЕХОДНИК` | переходник, редуктор, reducer | reducer | Переход диаметров | Климат → Детали → «Переход» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/air-units.js:2752 |
 | `ПЕРЕХОДПРЯМ` | переходпрямоугольный, переходпрям, rectreducer | rred | Переход прямоугольный | Климат → Прямоугольные детали → «Пер. прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/rect-parts.js:14 |
-| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1079 | view3d | src/blocks/commands/commands.js:1780 |
+| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1101 | view3d | src/blocks/commands/commands.js:1780 |
 | `ПЛИНИЯ` | pl, pline, пл, плиния, полилиния | pline | Полилиния: отрезки, дуги, скругление | Черчение → Рисование → «Полилиния» | `mkPline` | src/blocks/drafting/polyline.js:166 | drafting | src/blocks/commands/commands.js:1719 |
 | `ПЛИТАПОТОЛКА` | ceilslab, плитапотолка, плита потолка, перекрытие сверху, потолочная плита | ceilslab | Плита потолка над этажом | Архитектура → Этажи и плиты → «Плита потолка» | `mkSlab()` | src/blocks/commands/commands.js:1568 | commands | src/blocks/commands/commands.js:1759 |
 | `ПЛОЩАДЬ` | aa, area, площадь, пл2 | area |  | — | `mkArea` | src/blocks/drafting/inquiry-commands.js:36 | drafting | src/blocks/drafting/inquiry-commands.js:112 |
@@ -151,7 +151,7 @@
 | `СОЕДИНИТЬСТОЯКИ` | ventlink, соединитьстояки, связьэтажей, стояксвязь | ventlink | Связь вентиляционных стояков соседних этажей | Климат → Вентиляция → «Связь этажей» | `mkVentLink` | src/blocks/hvac/vent-links.js:471 | hvac | src/blocks/hvac/vent-links.js:548 |
 | `СОПРЯЖЕНИЕ` | f, fillet, сопр, сопряжение, скругл | fillet | Сопряжение (скругление) | Черчение → Изменение → «Сопряжение» | `mkFillet()` | src/blocks/drafting/modify.js:775 | drafting | src/blocks/drafting/modify.js:1197 |
 | `СОСТЫКОВАТЬ` | joinwalls, состыковать, стыковка, соединить стены | joinwalls | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) | Архитектура → Стены и проёмы → «Стыковка» | `joinWallsCmd()` | src/blocks/building/walls/wall-autojoin.js:124 | building | src/blocks/building/walls/wall-autojoin.js:135 |
-| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1079 | view3d | src/blocks/commands/commands.js:1788 |
+| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1101 | view3d | src/blocks/commands/commands.js:1788 |
 | `СПЛАЙН` | spl, spline, спл, сплайн | spline | Сплайн | — | `mkSpline` | src/blocks/drafting/draw-commands.js:256 | drafting | src/blocks/drafting/draw-commands.js:552 |
 | `СТАДИЯ` | stage, стадия | stage | Новая стадия черчения: своя видимость, размеры и тексты | — | `stageAdd()` | src/blocks/drafting/stages.js:126 | drafting | src/blocks/drafting/stages.js:472 |
 | `СТЕНА` | wa, wall, ст, стена | wall | Стена | Архитектура → Стены и проёмы → «Стена» | `mkWall` | src/blocks/commands/commands.js:488 | commands | src/blocks/commands/commands.js:1754 |

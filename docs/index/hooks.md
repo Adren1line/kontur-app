@@ -12,7 +12,7 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2424 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1288 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1310 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 
 ## guardChange
@@ -88,7 +88,7 @@
 | `uiHooks.flowFxSync` | flowFxSync (src/blocks/view3d/flow-fx.js:521) | src/blocks/view3d/flow-fx.js:880 | view3d | routing 1, view3d 1 |
 | `uiHooks.flowInfoOf` | flowInfoOf (src/blocks/routing/flow-path.js:204) | src/blocks/routing/flow-path.js:221 | routing | view3d 1, views 1 |
 | `uiHooks.flowPathOf` | flowPathOf (src/blocks/routing/flow-path.js:163) | src/blocks/routing/flow-path.js:180 | routing | view3d 1, views 1 |
-| `uiHooks.frontTap` | (встроена) | src/blocks/furniture/open-anim-3d.js:169 | furniture | view3d 1 |
+| `uiHooks.frontTap` | (встроена) | src/blocks/furniture/open-anim-3d.js:173 | furniture | view3d 1 |
 | `uiHooks.helpAfter` | hlpRefresh (src/ui/help-ui.js:416) | src/ui/help-ui.js:879 | shell | — |
 | `uiHooks.helpBadge` | (встроена) | src/ui/help-ui.js:801 | shell | spec 1 |
 | `uiHooks.helpBind` | (встроена) | src/ui/help-ui.js:771 | shell | shell 1 |

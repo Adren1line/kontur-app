@@ -2,48 +2,72 @@
 
 Паспорт блока: `src/blocks/view3d/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/view3d/build.js (1288 строк)
+### src/blocks/view3d/batch.js (390 строк)
+
+Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `tupOf` | 44 | — | Position, scale and rotation of a node as numbers (what a chunk is built from) |
+| `sameTup` | 51 | — | Is the node still as `tupOf` saw it |
+| `chainOf` | 69 | — | The nodes from a mesh up to the object of the element (the mesh, its groups, the object), or null when it is not under one |
+| `mergeable` | 78 | — | Does the mesh qualify for merging (see the header)? |
+| `visibleUp` | 94 | — | Visible with every parent |
+| `why` | 99 | — | Why a chunk is not as it was built ('' — it is): 'obj' an object left the scene, 'node' a node is hidden or moved, 'mat' a material or a pa… |
+| `valid` | 106 | — | Is a chunk still as it was built? |
+| `mergeChunk` | 108 | — | Merges the candidates of a chunk into meshes (world coordinates, normals carried over from each piece) |
+| `dropChunk` | 190 | — | Frees the merged copies of a chunk |
+| `collect` | 200 | — | Gathers the candidates of the whole scene by chunk (a Map chunk key → [candidate]) |
+| `buildPass` | 250 | — | Builds (or rebuilds) the chunks that differ from the scene; one pass from a timer |
+| `batchStats` | 311 | — | Numbers of the merge for the tests and the diagnostics |
+| `batchCheck` | 323 | — | For the diagnostics: [chunk key, items, reason it is not used ('' — used)] of every chunk |
+| `batchClear` | 328 | — | Forgets everything built (the merged copies are freed) |
+| `batchBegin` | 342 | в | Starts the merged drawing for one frame: the chunks that are still as they were built are shown, their single meshes are put on a layer the… |
+| `batchItems` | 383 | — | The single meshes that are drawn by the merged copies now (a Set), for the tests |
+
+### src/blocks/view3d/build.js (1310 строк)
 
 Builds three.js objects for entities and keeps the 3D scene in sync with the model
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `render3Main` | 89 | в |  |
-| `renderCats3` | 138 | — |  |
-| `hit3` | 158 | э | (commands 1) |
-| `pick3` | 180 | в |  |
-| `key3Base` | 215 | — |  |
-| `boxesGroup` | 224 | э | (building 1) |
-| `buildSlab3` | 230 | э | 3D model of a slab (XT.slab.build3): extruded outline with holes, cut by CSG where walls of the level below rise through it (building 1) |
-| `buildDuct3` | 258 | э | 3D model of a duct (XT.duct.build3): rectangular body or swept round duct, flex, fittings, taps, penetrations (hvac 1) |
-| `buildDev3` | 340 | э | 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model (electrical 1) |
-| `wirePlain3` | 352 | э | The line a cable route is drawn along when the engineering view is off: the plan points at the cable height, the drops inside the wall to t… (electrical 1) |
-| `buildWire3` | 369 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
-| `build3` | 379 | э | (shell 3, views 2, building 1) |
-| `sweepProfile` | 397 | э | (finishes 2) |
-| `buildDoor3` | 426 | э | (building 1) |
-| `buildWin3` | 490 | э | (building 1) |
-| `devMeshesGeneric` | 658 | — |  |
-| `disposeObj` | 760 | э | (shell 3, views 2, building 1) |
-| `sync3DSoon` | 768 | э | (shell 1) |
-| `sync3D` | 780 | э | (shell 4, views 3, building 1, drafting 1, plumbing 1) |
-| `sync3DBusy` | 787 | э | True while a sliced pass is still building (shell 1) |
-| `sync3DNext` | 795 | — |  |
-| `s3Stat` | 809 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
-| `sync3DPass` | 810 | — |  |
-| `sync3DPass0` | 831 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
-| `applySel3D` | 941 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 3, drafting 1, view2d 1) |
-| `setXray3` | 1003 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (furniture 1, views 1) |
-| `hide3Pause` | 1010 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
-| `hide3Resume` | 1020 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
-| `sceneBox` | 1024 | — |  |
-| `fitShadow` | 1030 | — |  |
-| `camTo` | 1045 | э | (shell 2, io 1) |
-| `setView` | 1079 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1, views 1) |
-| `devMeshes` | 1118 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
-| `key3` | 1132 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
-| `initBuild` | 1139 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `afterChange(order 40)` | 1288 | — |  |
+| `batchPlain` | 91 | — | Does the view leave the scene as it is (no x-ray, cutaway, section, categories): then batch.js may draw the merged copies |
+| `render3Main` | 100 | в |  |
+| `renderCats3` | 160 | — |  |
+| `hit3` | 180 | э | (commands 1) |
+| `pick3` | 202 | в |  |
+| `key3Base` | 237 | — |  |
+| `boxesGroup` | 246 | э | (building 1) |
+| `buildSlab3` | 252 | э | 3D model of a slab (XT.slab.build3): extruded outline with holes, cut by CSG where walls of the level below rise through it (building 1) |
+| `buildDuct3` | 280 | э | 3D model of a duct (XT.duct.build3): rectangular body or swept round duct, flex, fittings, taps, penetrations (hvac 1) |
+| `buildDev3` | 362 | э | 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model (electrical 1) |
+| `wirePlain3` | 374 | э | The line a cable route is drawn along when the engineering view is off: the plan points at the cable height, the drops inside the wall to t… (electrical 1) |
+| `buildWire3` | 391 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
+| `build3` | 401 | э | (shell 3, views 2, building 1) |
+| `sweepProfile` | 419 | э | (finishes 2) |
+| `buildDoor3` | 448 | э | (building 1) |
+| `buildWin3` | 512 | э | (building 1) |
+| `devMeshesGeneric` | 680 | — |  |
+| `disposeObj` | 782 | э | (shell 3, views 2, building 1) |
+| `sync3DSoon` | 790 | э | (shell 1) |
+| `sync3D` | 802 | э | (shell 4, views 3, building 1, drafting 1, plumbing 1) |
+| `sync3DBusy` | 809 | э | True while a sliced pass is still building (shell 1) |
+| `sync3DNext` | 817 | — |  |
+| `s3Stat` | 831 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
+| `sync3DPass` | 832 | — |  |
+| `sync3DPass0` | 853 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
+| `applySel3D` | 963 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 3, drafting 1, view2d 1) |
+| `setXray3` | 1025 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (furniture 1, views 1) |
+| `hide3Pause` | 1032 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
+| `hide3Resume` | 1042 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
+| `sceneBox` | 1046 | — |  |
+| `fitShadow` | 1052 | — |  |
+| `camTo` | 1067 | э | (shell 2, io 1) |
+| `setView` | 1101 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1, views 1) |
+| `devMeshes` | 1140 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
+| `key3` | 1154 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
+| `initBuild` | 1161 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `afterChange(order 40)` | 1310 | — |  |
 
 ### src/blocks/view3d/cutaway.js (382 строк)
 
@@ -100,7 +124,7 @@ Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cu
 | `cullBox` | 597 | — | World box of an object (padded: parts that swing out of it — a door leaf, a drawer — stay inside), cached until its transform or child coun… |
 | `cullOutside` | 639 | — | Hides the element objects (children of the scene's top groups: the model root, the extra groups of the views) whose box lies wholly on the… |
 
-### src/blocks/view3d/index.js (65 строк)
+### src/blocks/view3d/index.js (66 строк)
 
 Публичный API блока view3d; генерируется tools/imports.js — не править вручную
 
@@ -156,7 +180,7 @@ Drawing and placing in 3D: points from surfaces or the work plane
 | `tqCycle` | 48 | в |  |
 | `initQuality` | 59 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/view3d/scene.js (849 строк)
+### src/blocks/view3d/scene.js (895 строк)
 
 three.js scene, materials, mesh groups, 3D view state
 
@@ -174,23 +198,25 @@ three.js scene, materials, mesh groups, 3D view state
 | `featureEdges` | 191 | э | Feature edges of a triangle soup, as THREE.EdgesGeometry draws them (an edge between faces turned by more than `deg`, and every edge with o… (furniture 1) |
 | `v3stub` | 227 | — | A group of raw meshes (no THREE objects): sheets collect the model geometry with it (blocks/views/soft3d) |
 | `rawGroup` | 241 | — |  |
-| `lodOk` | 266 | в | False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden) |
-| `lodSphere` | 276 | — | World sphere {p, r} of a mesh cell of a group (cached; the objects are rebuilt when they move) |
-| `lodApply` | 295 | в | Shows the near or the far parts of every object by its distance to the camera |
-| `lazyApply` | 341 | — |  |
-| `lazyPart` | 366 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
-| `groupAddMesh` | 383 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
-| `dedupGeometry` | 396 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
-| `geoRelease` | 427 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
-| `dedupStats` | 443 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
-| `xrayMat` | 457 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
-| `meshGroup` | 464 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, commands 1, heating 1, routing 1, views 1) |
-| `fitPixelRatio` | 521 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
-| `init3D` | 534 | э | (views 4) |
-| `fitCamProj` | 743 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
-| `setCamView` | 812 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
-| `req3` | 828 | э | (shell 3, views 3, commands 1, furniture 1) |
-| `cats3` | 843 | в |  |
+| `lodFrame` | 279 | — | Scale of the screen for the level of detail: the size in pixels of a length s (mm) at the distance d (mm) is s·k/d with a perspective camer… |
+| `lodReach` | 296 | — | The distance from the camera to the sphere of a part (mm, to its surface) up to which the part is drawn: Infinity when an orthographic came… |
+| `lodOk` | 304 | э | False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden) (furniture 1) |
+| `lodSphere` | 315 | — | World sphere {p, r} of a mesh cell of a group (cached; the objects are rebuilt when they move) |
+| `lodApply` | 334 | в | Shows the near or the far parts of every object by their size on the screen (LOD_PX, see above) |
+| `lazyApply` | 381 | — |  |
+| `lazyPart` | 406 | э | Adds a lazy part to a group from meshGroup: gen() returns the positions (smooth shading), c / r — the centre and the radius of the piece (electrical 1) |
+| `groupAddMesh` | 423 | э | Adds the result of meshGroup to a THREE group (building 2, electrical 1) |
+| `dedupGeometry` | 436 | — | A geometry for the positions of a mesh, shared with the earlier meshes of the same content (a phone: the sockets, spots and fittings of one… |
+| `geoRelease` | 467 | в | Gives a geometry back: a shared one is freed when the last mesh using it goes, a plain one at once |
+| `dedupStats` | 483 | э | Number of distinct shared geometries and the uses saved by sharing (for the diagnostics and the tests) (shell 1) |
+| `xrayMat` | 497 | в | The translucent material of the «Рентген» view for a mesh of colour rgb (0..1): a cold tint of its colour at 0.18, no depth write |
+| `meshGroup` | 504 | э | (building 16, electrical 8, furniture 6, hvac 6, finishes 5, network 2, plumbing 2, shell 2, commands 1, heating 1, routing 1, views 1) |
+| `fitPixelRatio` | 567 | в | Sets the pixel ratio of the main view by the size of the built scene: on a phone a big scene (many triangles) is drawn with a lower ratio,… |
+| `init3D` | 580 | э | (views 4) |
+| `fitCamProj` | 789 | — | The projection of the 3D window: the aspect of the window and, in the view from a camera of the project (`V3.camView`), its lens — the fiel… |
+| `setCamView` | 858 | э | Switches the 3D window to the view from a camera of the project or back (null) (views 1) |
+| `req3` | 874 | э | (shell 3, views 3, commands 1, furniture 1) |
+| `cats3` | 889 | в |  |
 
 ### src/blocks/view3d/surface.js (283 строк)
 

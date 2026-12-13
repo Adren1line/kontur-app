@@ -7,7 +7,7 @@
  * of the product, a tap on a front of the selected product, and the «Рентген» switch (view3d: setXray3) are the ways in.
  */
 import { S, uiHooks } from '../../core/document.js';
-import { V3, meshGroup, req3, setXray3 } from '../view3d/index.js';
+import { V3, lodOk, meshGroup, req3, setXray3 } from '../view3d/index.js';
 import { oaIsId, oaMatrix, oaReduced, oaState, oaSubs } from './open-anim.js';
 
 /** Clock of the animation, ms (the tests replace it to freeze the frames). */
@@ -55,7 +55,11 @@ function pose(id, now, force) {
         E.dyn.delete(gid);
         // closed: the links of the static build; otherwise the links of the pose in a group of their own
         E.group.traverse(o => {
-          if (o.userData.grp === mv.links.grp && !o.userData.dyn) o.visible = k === 0;
+          if (o.userData.grp === mv.links.grp && !o.userData.dyn) {
+            // the links of the closed state are hidden while the group of the pose is shown; the level of detail must not show them again
+            o.userData.animHide = k !== 0;
+            o.visible = k === 0 && lodOk(o);
+          }
         });
         if (k !== 0) {
           const g = meshGroup(mv.links.build(u), {});

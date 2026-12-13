@@ -86,7 +86,7 @@
       await pg.waitForTimeout(700);
       return pg.evaluate(() => [window.__hwDrawn, [...window.__hwTags]]);
     };
-    // lod1: the hardware is drawn only near (4.2 m to its cell), so the solid view is looked at from 3.5 m
+    // lod2: the hardware is drawn only near (the size on the screen: about 4 m to its cell for small parts), so the solid view is looked at from 3.5 m
     await cam(3000, 300, 700, 3500, Math.PI + 0.5, 0.35);
     const n0 = (await drawn())[0];
     ok(n0 > 20, 'hardware drawn in the solid view: ' + n0);

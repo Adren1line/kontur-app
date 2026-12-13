@@ -29,6 +29,19 @@ const PN_BY_W = { 50: 'gp-pn-50x40', 65: 'gp-pn-65x40', 75: 'gp-pn-75x40', 100: 
 /** Distance between the legs of the hanger model (base 100 − 2 × 1 mm) and its leg height, mm: the callers scale the legs to the profile and to the gap by these. */
 export const HANGER_W = 58;
 export const HANGER_H = 120;
+/**
+ * Builds a fastening or a connector of the frame (a hanger, a clamp, a crab, a rod with an eye) as a small detail: near-only and cut into
+ * cells (core/mesh.js `det`), so that a ceiling seen from afar does not draw thousands of them. Returns what the builder returns.
+ */
+function detPut(mb, build) {
+  const d0 = mb.det ? mb.det() : false;
+  if (mb.det) mb.det(true);
+  try {
+    return build();
+  } finally {
+    if (mb.det) mb.det(d0);
+  }
+}
 /** Nearest model of a table by the web width w. */
 const nearestMark = (T, w) =>
   T[
@@ -62,6 +75,7 @@ export function studPut(mb, x, dir, y0, y1, z0, z1, tag, nest = 0) {
   // the web of the stud = the inner width of the track (the cavity − 2 × steel), the nested stud is narrower by `nest`
   return profileExtrude(mb, id, (s, u, v) => [x + dir * v, yc + u, z0 + s], 0, z1 - z0, {
     tag,
+    far: true,
     widen: y1 - y0 - 2 * T_ST - nest - WEB[id]
   });
 }
@@ -75,6 +89,7 @@ export function trackPut(mb, x0, x1, y0, y1, z, up, tag) {
   const id = nearestMark(PN_BY_W, y1 - y0);
   return profileExtrude(mb, id, (s, u, v) => [x0 + s, yc + u, up ? z + v : z - v], 0, x1 - x0, {
     tag,
+    far: true,
     widen: y1 - y0 - WEB[id]
   });
 }
@@ -84,7 +99,8 @@ export function ceilProfPut(mb, x, y, x2, y2, z, tag) {
     ex = (x2 - x) / L,
     ey = (y2 - y) / L;
   return profileExtrude(mb, FRAME_MODELS.pp, (s, u, v) => [x + ex * s - ey * u, y + ey * s + ex * u, z + v], 0, L, {
-    tag
+    tag,
+    far: true
   });
 }
 /**
@@ -92,7 +108,7 @@ export function ceilProfPut(mb, x, y, x2, y2, z, tag) {
  * the flanges 27 mm into the room, the lower flange carries the sheet at z0 (the web is 28 high).
  */
 export function ceilTrackPut(mb, L, z0, tag) {
-  return profileExtrude(mb, FRAME_MODELS.pnp, (s, u, v) => [s, v, z0 + 14 + u], 0, L, { tag });
+  return profileExtrude(mb, FRAME_MODELS.pnp, (s, u, v) => [s, v, z0 + 14 + u], 0, L, { tag, far: true });
 }
 /**
  * Direct hanger (U): the base lies on the plane of the fixing (the slab, the base wall), the legs go from it along the unit vector
@@ -100,6 +116,10 @@ export function ceilTrackPut(mb, L, z0, tag) {
  * width of the profile between them), ky times longer (to the gap). The model (drawing of the owner, SolidCraft) is 60 × 30 × 120 mm (the bends at ±30, the ears of the tongues stick out to ±44.5), 58 between the legs (HANGER_W), 1 mm sheet; kx = the wanted distance between the legs / HANGER_W, ky = the wanted height / HANGER_H.
  */
 export function hangerPut(mb, o, ex, ew, up, kx, ky) {
+  return detPut(mb, () => hangerPut0(mb, o, ex, ew, up, kx, ky));
+}
+/** The body of `hangerPut`: the model of the hanger placed by the three axes. */
+function hangerPut0(mb, o, ex, ew, up, kx, ky) {
   const X = ex.map(a => a * kx),
     Y = ew,
     Z = up.map(a => a * ky);
@@ -117,29 +137,29 @@ export function hangerPut(mb, o, ex, ew, up, kx, ky) {
  * the flanges go 27 mm to dir = ±1, the profile runs along z from z0 to z1.
  */
 export function liningProfPut(mb, xc, y0, dir, z0, z1, tag) {
-  return profileExtrude(mb, FRAME_MODELS.pp, (s, u, v) => [xc + u, y0 + dir * v, z0 + s], 0, z1 - z0, { tag });
+  return profileExtrude(mb, FRAME_MODELS.pp, (s, u, v) => [xc + u, y0 + dir * v, z0 + s], 0, z1 - z0, {
+    tag,
+    far: true
+  });
 }
 /** Lining track ПНП 28/27 on the floor: the web (28 wide across, centre yc) on the plane z, the flanges 27 mm up, along x from x0 to x1. */
 export function liningTrackPut(mb, x0, x1, yc, z, tag) {
-  return profileExtrude(mb, FRAME_MODELS.pnp, (s, u, v) => [x0 + s, yc + u, z + v], 0, x1 - x0, { tag });
+  return profileExtrude(mb, FRAME_MODELS.pnp, (s, u, v) => [x0 + s, yc + u, z + v], 0, x1 - x0, { tag, far: true });
 }
 /**
  * One-level connector «краб» (the model of the drawing of ООО «Металлист») at the crossing of two ПП: the middle of the plate over the point (x, y), the plate's
  * underside on the plane z (the flange edges of the profiles), the 8 lugs go down along the flanges. Returns false while the model is not loaded.
  */
 export function crabPut(mb, x, y, z) {
-  return modelPlace(mb, FRAME_MODELS.crab, (px, py, pz) => [x + px, y + py, z + pz], false);
+  return detPut(mb, () => modelPlace(mb, FRAME_MODELS.crab, (px, py, pz) => [x + px, y + py, z + pz], false));
 }
 /**
  * Hanger with a clamp for ПП 60×27 (the model computed by the scheme of the table): the bottom of the hook on the plane z (the web of the profile), the plate across the profile
  * (60 wide), (dx, dy) — the unit vector along the profile. The rod goes through the hole at z + CLAMP_HOLE_Z. Returns false while the model is not loaded.
  */
 export function clampPut(mb, x, y, z, dx, dy) {
-  return modelPlace(
-    mb,
-    FRAME_MODELS.clamp,
-    (px, py, pz) => [x + dx * px - dy * py, y + dy * px + dx * py, z + pz],
-    false
+  return detPut(mb, () =>
+    modelPlace(mb, FRAME_MODELS.clamp, (px, py, pz) => [x + dx * px - dy * py, y + dy * px + dx * py, z + pz], false)
   );
 }
 /**
@@ -148,7 +168,7 @@ export function clampPut(mb, x, y, z, dx, dy) {
  */
 export function rodPut(mb, x, y, zTop, zLow) {
   const H = 50 + ROD_EYE_H; // the model: the stub 50 + the drop-shaped eye
-  const ok = modelPlace(mb, FRAME_MODELS.rod, (px, py, pz) => [x + px, y + py, zTop - H + pz], false);
+  const ok = detPut(mb, () => modelPlace(mb, FRAME_MODELS.rod, (px, py, pz) => [x + px, y + py, zTop - H + pz], false));
   mb.tag('Тяга подвеса с ушком');
   if (zTop - H > zLow + 0.5) mb.tube([x, y, zLow], [x, y, zTop - H], 2, '#9aa1a9', 8);
   return ok;
