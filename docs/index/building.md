@@ -398,41 +398,105 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `XT.ceil` | 697 | — |  |
 | `stretchLights` | 1159 | — |  |
 
-### src/blocks/building/slabs/floors.js (1322 строк)
+### src/blocks/building/slabs/floor-parts-ui.js (645 строк)
+
+«Конструктор пола»: what the floor zone does with its parts (floor-parts.js) — the joints between the regions (kinds by the difference of heights and coverings…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `fpDeps` | 27 | в | Hands over the functions of the floor and the covering modules |
+| `fpState` | 32 | э | The constructor session: the zone being edited, the selected region (number), the selected cut (index) (shell 1) |
+| `fpFinish` | 36 | — | The kind of the covering of a region for the choice of a joint: the covering material, or the finishing layer when the covering is off |
+| `fpInfo` | 50 | э | The regions of a zone as virtual zones, the joints between them with the kinds and the differences of heights (shell 1) |
+| `fpWallNet` | 83 | — | Length of a wall edge of a region without the openings that are in it, mm |
+| `fpDraw` | 108 | в | Draws the dividing lines of a zone (by the kind of the joint) and, while the zone is in the constructor, the numbers of the regions |
+| `fpMeshes` | 175 | в | The joints of a zone in 3D: strips of the profiles (the metal of the profile), seams and sealant on the line between two regions, at the hi… |
+| `fpSpec` | 209 | в | Specification rows of the joints and of the wall sealing of a zone (the coverings, the layers and the screed are put by the regions as zone… |
+| `fpChecks` | 260 | в | The checks of the parts: a step between the regions without a transition profile, a line with a free end (the contour is not closed), a reg… |
+| `fpPanelRows` | 300 | в | The summary of the parts for the properties of the zone (markup of a group of rows) with the button that opens the constructor |
+| `fpZoneById` | 310 | — | The floor zone with the id, or undefined |
+| `fpEdit` | 312 | — | Writes the parts of the zone (an undo step, a redraw), then refreshes the window |
+| `fpSetOf` | 322 | — | The set (settings) of region n: created at the seed point on the first write |
+| `fpAddCut` | 332 | — | Adds a drawn polyline as a cut of the zone |
+| `mkFpDraw` | 351 | — | The drawing command of the constructor: PLINE with its own sink (every finished polyline is a cut of the zone and the command goes on with… |
+| `mkFpPick` | 395 | — | The command that takes a point on the plan and gives it to `f` (the start of the layout, the choice of a region) |
+| `fpSel` | 410 | — | A select of the constructor window as markup (data-fp = the field, the options escaped) |
+| `fpNum` | 413 | — | A number input of the constructor window as markup (data-fp = the field) |
+| `fpHtml` | 417 | — | The markup of the constructor window: the tools, the parts, the settings of the selected part, the joints, the walls, the checks |
+| `fpChecksHtml` | 494 | — | The markup of the checks of the parts of a zone |
+| `fpRender` | 499 | — | Redraws the window (after an edit) |
+| `fpApply` | 506 | — | Applies a value of the window to the zone |
+| `fpOpen` | 539 | э | Opens the constructor of a floor zone: the plan is fitted to the zone, the floating window and the drawing of the lines (shell 1) |
+| `fpClose` | 614 | — | Closes the window of the constructor |
+| `mkFloorParts` | 623 | в | The command ПОЛКОНСТР: opens the constructor of the selected floor zone, or of the zone under the click |
+
+### src/blocks/building/slabs/floor-parts.js (532 строк)
+
+Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `FP_JOINT` | 31 | в | Joint kinds of a dividing line |
+| `fpJointNames` | 50 | э | Takes the names of the profile kinds from the table of the transitions of the openings (the single list of the program) (finishes 1) |
+| `fpOn` | 55 | в | True when the zone has dividing lines |
+| `fpCuts` | 58 | — | The cuts of a zone (a stored list, `[]` for a plain zone) |
+| `fpFlat` | 65 | в | Flattens a polyline with bulges into points (an arc by a sag of FP_SAG) |
+| `fpCutLen` | 97 | в | Length of a cut, mm (arcs by the flattened line) |
+| `segDist` | 106 | — | Distance from a point to a segment and the parameter of the foot (0..1) |
+| `segCross` | 114 | — | Proper crossing of two segments: the parameter on the first and the point, or null (parallel ones do not cross) |
+| `fpPartition` | 135 | — | The planar partition of a polygon by lines |
+| `fpBridge` | 325 | — | Joins a hole (clockwise) to the outer ring (counter-clockwise) by a bridge between the nearest pair of vertices that sees each other |
+| `fpClean` | 350 | — | Drops the repeated and the collinear vertices of a ring (the bridge of an island is kept: its two copies are not neighbours) |
+| `fpRegions` | 374 | э | The regions of a zone: the partition by its cuts with the settings (`parts.sets`) matched by the points inside, numbered from the lower left (shell 1) |
+| `fpZone` | 435 | в | The virtual floor zone of a region: the zone's record with the outline of the region and the settings of its set (covering, layers, mark of… |
+| `fpZones` | 449 | в | The virtual zones of a zone (null for a plain zone), cached by the zone record |
+| `fpZoneAt` | 455 | в | The virtual zone under a point, or null |
+| `fpKind` | 471 | в | The kind of a joint: the one set by hand, or by the difference of heights (a step needs a transition profile), of the coverings (different… |
+| `fpJointName` | 484 | в | The profile name: the kind, the material of a profile (the metal), the way it is counted |
+| `fpBars` | 492 | в | Number of bars of a profile of the length L (mm) by the bar length: the bars of 8% reserve for cuts, as the profiles of the finish (trims) |
+| `fpMap` | 495 | в | Moves the zone's parts with a transform of points (copy, move, rotate, mirror): cuts and the seeds of the sets |
+| `fpInner` | 511 | в | A point well inside a region (the centroid, or the middle of the widest horizontal chord when the centroid falls outside): the seed of the… |
+
+### src/blocks/building/slabs/floors.js (1446 строк)
 
 Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `floorLayer` | 103 | э | A floor layer with its default thickness (samples 3) |
-| `floorLayersOf` | 106 | э | (samples 3, agent 1, furniture 1) |
-| `rayHitPoly` | 110 | — |  |
-| `zoneDrains` | 126 | — | drains inside a floor zone: [{kind:'pt',c}\|{kind:'ln',a,b}] |
-| `floorsState` | 154 | э | Mutable state of this module that other modules read or change (shell 1) |
-| `zoneSurf` | 157 | э | (finishes 1) |
-| `zoneStack` | 214 | — |  |
-| `zoneLayerFns` | 228 | — | z-functions per layer: returns [{k,th,bot(x,y),top(x,y)}] |
-| `floorZoneAt` | 255 | э | (heating 1, plumbing 1) |
-| `floorAt` | 273 | э | The floor build-up at a point: { zone, ffl (finished floor), slabTop, above (layers over the screed), scr (screed thickness), base } where… (plumbing 5, heating 1, routing 1, shell 1) |
-| `scrMinAll` | 288 | э | (electrical 2, plumbing 1) |
-| `zoneTris` | 297 | — |  |
-| `cutTris` | 356 | — | Triangles minus the outlines of what cuts the floor (convectors, columns, shafts, floor boxes, drains) |
-| `boundaryRim` | 363 | — | Boundary edges [A, B] (points, the solid on the left) of an upward-facing triangulation, with T-junctions resolved |
-| `rimPoints` | 415 | — | Points of an outline edge A→B: the vertices of the triangulation lying on it plus a uniform subdivision (so that the rim has no T-junctions) |
-| `floorBuild` | 427 | — |  |
-| `floorSound` | 524 | — | The soundproofing floor «ТН-ПОЛ Акустик Проф» of a zone (a ТЕХНОФЛОР plate under the screed): the row of the document's table (ΔLnw, total)… |
-| `floorChecks` | 534 | э | (plumbing 1) |
-| `roomLbl` | 608 | — | The caption of a room on the plan (name: finish; the pie and the levels): two lines, each with its font and screen point, placed at the cen… |
-| `XT.floorz` | 631 | — |  |
-| `mkFloorZ` | 956 | — |  |
-| `addFloorZ` | 1051 | э | (shell 1) |
-| `roomAt` | 1068 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
-| `roomPolyAt` | 1072 | э | (commands 2, agent 1, plumbing 1, shell 1, views 1) |
-| `rasterLoop` | 1148 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
-| `wallsFootprint` | 1214 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
-| `distToPoly` | 1281 | э | (plumbing 3, model 1) |
-| `dpSimplify` | 1286 | — |  |
-| `defineTools: floorz` | 1316 | — | Пол: пирог, стяжка, наливной, уклоны |
+| `floorLayer` | 105 | э | A floor layer with its default thickness (samples 3) |
+| `floorLayersOf` | 108 | э | (samples 3, agent 1, furniture 1) |
+| `rayHitPoly` | 112 | — |  |
+| `zoneDrains` | 128 | — | drains inside a floor zone: [{kind:'pt',c}\|{kind:'ln',a,b}] |
+| `floorsState` | 156 | э | Mutable state of this module that other modules read or change (shell 1) |
+| `zoneSurf` | 159 | э | (finishes 1) |
+| `zoneStack` | 216 | — |  |
+| `zoneLayerFns` | 230 | — | z-functions per layer: returns [{k,th,bot(x,y),top(x,y)}] |
+| `floorZoneAt` | 257 | э | (heating 1, plumbing 1) |
+| `floorAt` | 275 | э | The floor build-up at a point: { zone, ffl (finished floor), slabTop, above (layers over the screed), scr (screed thickness), base } where… (plumbing 5, heating 1, routing 1, shell 1) |
+| `scrMinAll` | 291 | э | (electrical 2, plumbing 1) |
+| `zoneTris` | 300 | — |  |
+| `cutTris` | 359 | — | Triangles minus the outlines of what cuts the floor (convectors, columns, shafts, floor boxes, drains) |
+| `boundaryRim` | 366 | — | Boundary edges [A, B] (points, the solid on the left) of an upward-facing triangulation, with T-junctions resolved |
+| `rimPoints` | 418 | — | Points of an outline edge A→B: the vertices of the triangulation lying on it plus a uniform subdivision (so that the rim has no T-junctions) |
+| `floorBuild` | 430 | — |  |
+| `floorSound` | 527 | — | The soundproofing floor «ТН-ПОЛ Акустик Проф» of a zone (a ТЕХНОФЛОР plate under the screed): the row of the document's table (ΔLnw, total)… |
+| `floorChecks` | 542 | э | The checks of a floor zone; a zone divided into parts gives the checks of each part (with its number) and those of the joints (plumbing 1) |
+| `floorChecks0` | 550 | — | The checks of one floor zone (the whole zone or a part of it as a virtual zone) |
+| `roomLbl` | 624 | — | The caption of a room on the plan (name: finish; the pie and the levels): two lines, each with its font and screen point, placed at the cen… |
+| `XT.floorz` | 647 | — |  |
+| `floorCutKeys` | 1017 | — | Snap points of the dividing lines of a zone: the vertices and the middles of the sides |
+| `floorCutPrims` | 1027 | — | Snap and trim primitives of the dividing lines (arcs by the flattened line) |
+| `fpSetMat` | 1043 | э | Sets the covering of a part of a zone by the material (the finishing layer, the format, the pattern, the joint, the gap and the colour foll… (shell 1) |
+| `mkFloorZ` | 1074 | — |  |
+| `addFloorZ` | 1169 | э | (shell 1) |
+| `roomAt` | 1186 | э | room contour from wall faces: flood fill on a 20 мм grid, contour, simplify, snap edges to wall faces (electrical 2, drafting 1, furniture 1, heating 1, hvac 1, network 1) |
+| `roomPolyAt` | 1190 | э | (commands 2, agent 1, plumbing 1, shell 1, views 1) |
+| `rasterLoop` | 1266 | — | The largest boundary loop of the filled cells F, simplified and snapped to the wall faces |
+| `wallsFootprint` | 1332 | э | Footprint of the building on this level: the outline along the outer faces of the walls (everything the outside cannot reach) (commands 1, network 1) |
+| `distToPoly` | 1399 | э | (plumbing 3, model 1) |
+| `dpSimplify` | 1404 | — |  |
+| `defineTools: floorz` | 1434 | — | Пол: пирог, стяжка, наливной, уклоны |
+| `defineTools: floorparts` | 1440 | — | Конструктор пола: участки, покрытия, стыки и профили |
 
 ### src/blocks/building/slabs/level-links.js (405 строк)
 
@@ -603,6 +667,16 @@ XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry
 | `slabPanelAfter` | 106 | — | Button row of a slab under the properties table (XT.slab.panelAfter) |
 | `bindSlabLine` | 110 | — | Binds the slab panel (XT.slab.bind): «outline from a polyline» |
 
+### src/blocks/building/sound-checks.js (43 строк)
+
+Checks of the soundproofing systems (sound-systems.js): sockets and switches in a soundproofed wall, pipes through it, the space of an acoustic ceiling
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `wallSnd` | 16 | э | The soundproofing system of a wall (data of its type) or null (plumbing 1) |
+| `checkRule('sound-socket')` | 19 | — | Sockets / switches with a box in a soundproofed wall: the acoustic box or a casing is needed |
+| `checkRule('sound-ceil')` | 38 | — | Ceilings with acoustic plates: the space under the slab, the hanger step, the tested layers |
+
 ### src/blocks/building/sound-systems.js (164 строк)
 
 Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over the existing machinery: wall systems are templates of the wall-type constructor…
@@ -622,16 +696,6 @@ Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over 
 | `sndFloorRow` | 143 | в | The row of the floor table for a floor zone: exact plate and screed thickness (the screed is the computed mean) |
 | `sndCeilInfo` | 152 | в | Rating line of a ceiling with `ac` for the properties and the spec: Rw / ΔLw hold for ONE layer of ГКЛ only |
 | `sndWallLine` | 164 | — | One-line description of a wall system for the properties: «Rw 58 дБ · 62,5 мм (по документу)» |
-
-### src/blocks/building/sound-checks.js (43 строк)
-
-Checks of the soundproofing systems (sound-systems.js): sockets and switches in a soundproofed wall, pipes through it, the space of an acoustic ceiling
-
-| Имя | Строка | Экспорт | Описание |
-|---|---|---|---|
-| `wallSnd` | 16 | э | The soundproofing system of a wall (data of its type) or null (plumbing 1) |
-| `checkRule('sound-socket')` | 19 | — | Sockets / switches with a box in a soundproofed wall: the acoustic box or a casing is needed |
-| `checkRule('sound-ceil')` | 38 | — | Ceilings with acoustic plates: the space under the slab, the hanger step, the tested layers |
 
 ### src/blocks/building/spec-building.js (450 строк)
 

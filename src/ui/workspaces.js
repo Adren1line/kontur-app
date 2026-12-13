@@ -59,7 +59,7 @@ export const WSDEF = [
     n: 'Интерьер',
     ab: 'Инт.',
     g: [
-      ['Помещение', ['roomfill', 'floorz', 'ceil', 'ztrans', 'zmerge']],
+      ['Помещение', ['roomfill', 'floorz', 'floorparts', 'ceil', 'ztrans', 'zmerge']],
       ['Отделка', ['finish', 'trim', 'molding', 'curtain', 'mirrorobj']],
       ['Мебель', ['catalog', 'casework', 'cab', 'kitchen', 'island', 'barcounter', 'tv']]
     ]

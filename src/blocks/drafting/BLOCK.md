@@ -97,7 +97,7 @@
 |---|---|---|---|
 | geometry | 0 | 15 / 157 | ок |
 | kernel | 0 | 14 / 50 | ок |
-| model | 1 | 16 / 109 | ок |
+| model | 1 | 16 / 110 | ок |
 | commands | 2 | 10 / 25 | ок |
 | routing | 2 | 1 / 1 | мимо depends |
 | uikit | 2 | 13 / 19 | ок |
@@ -143,14 +143,14 @@
 | `src/blocks/drafting/modify.js` | 1221 | Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join |
 | `src/blocks/drafting/path-objects.js` | 158 | The drafting tools on objects drawn through points (wires, pipes, ducts, profiles, railings, tracks, AC lines, underfloor heating loops): trim, extend, break,… |
 | `src/blocks/drafting/phases.js` | 233 | Фазы элементов и упрощённое отображение |
-| `src/blocks/drafting/polyline.js` | 282 | Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command |
+| `src/blocks/drafting/polyline.js` | 290 | Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command |
 | `src/blocks/drafting/prims-xt.js` | 218 | XT.line, XT.pline, XT.circle, XT.arc — the plain drafting primitives in the registry of element types: plan primitives, snap points, sample points, mapping (mo… |
 | `src/blocks/drafting/stages.js` | 489 | Стадии черчения (раздел «Черчение») |
 | `src/blocks/drafting/text-styles.js` | 41 | Owner of the styles of text and dimensions in the document: S.x.textStyle (default style of new texts), S.x.dimStyle (style of dimensions) and S.x.fv (version… |
 | `src/blocks/drafting/text.js` | 258 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
 | `src/blocks/drafting/vertex-edit.js` | 101 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
 
-Итого: 18 модулей, 6040 строк.
+Итого: 18 модулей, 6048 строк.
 <!-- auto:end -->
 
 ## Инварианты

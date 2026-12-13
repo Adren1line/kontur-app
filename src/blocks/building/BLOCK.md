@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (230 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (130 из 360) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (236 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (149 из 385) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -125,6 +125,11 @@
 | `CEILK` | `src/blocks/building/slabs/ceilings.js` | commands (1) |
 | `ceilLayout` | `src/blocks/building/slabs/ceilings.js` | electrical (1) |
 | `ceilOutline` | `src/blocks/building/slabs/ceilings.js` | finishes (1), hvac (1) |
+| `fpJointNames` | `src/blocks/building/slabs/floor-parts.js` | finishes (1) |
+| `fpRegions` | `src/blocks/building/slabs/floor-parts.js` | shell (1) |
+| `fpInfo` | `src/blocks/building/slabs/floor-parts-ui.js` | shell (1) |
+| `fpOpen` | `src/blocks/building/slabs/floor-parts-ui.js` | shell (1) |
+| `fpState` | `src/blocks/building/slabs/floor-parts-ui.js` | shell (1) |
 | `addFloorZ` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `distToPoly` | `src/blocks/building/slabs/floors.js` | plumbing (3), model (1) |
 | `floorAt` | `src/blocks/building/slabs/floors.js` | plumbing (5), heating (1), routing (1), shell (1) |
@@ -133,6 +138,7 @@
 | `floorLayersOf` | `src/blocks/building/slabs/floors.js` | samples (3), agent (1), furniture (1) |
 | `floorsState` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `floorZoneAt` | `src/blocks/building/slabs/floors.js` | heating (1), plumbing (1) |
+| `fpSetMat` | `src/blocks/building/slabs/floors.js` | shell (1) |
 | `roomAt` | `src/blocks/building/slabs/floors.js` | electrical (2), drafting (1), furniture (1), heating (1), hvac (1), network (1) |
 | `roomPolyAt` | `src/blocks/building/slabs/floors.js` | commands (2), agent (1), plumbing (1), shell (1), views (1) |
 | `scrMinAll` | `src/blocks/building/slabs/floors.js` | electrical (2), plumbing (1) |
@@ -306,16 +312,16 @@
 
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
-| geometry | 0 | 40 / 282 | ок |
-| kernel | 0 | 24 / 60 | ок |
-| model | 1 | 40 / 195 | ок |
+| geometry | 0 | 42 / 293 | ок |
+| kernel | 0 | 25 / 61 | ок |
+| model | 1 | 41 / 200 | ок |
 | catalog | 2 | 5 / 5 | мимо depends |
 | checks | 2 | 3 / 3 | ок |
-| commands | 2 | 14 / 22 | ок |
+| commands | 2 | 15 / 25 | ок |
 | routing | 2 | 8 / 12 | ок |
 | spec | 2 | 2 / 4 | ок |
-| uikit | 2 | 25 / 70 | ок |
-| view2d | 2 | 23 / 63 | ок |
+| uikit | 2 | 26 / 73 | ок |
+| view2d | 2 | 24 / 66 | ок |
 | view3d | 2 | 20 / 35 | ок |
 | drafting | 3a | 3 / 4 | мимо depends |
 | electrical | 3b | 3 / 6 | мимо depends, выше слоем |
@@ -367,7 +373,9 @@
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
 | `src/blocks/building/slabs/ceilings.js` | 1164 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
-| `src/blocks/building/slabs/floors.js` | 1322 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
+| `src/blocks/building/slabs/floor-parts-ui.js` | 645 | «Конструктор пола»: what the floor zone does with its parts (floor-parts.js) — the joints between the regions (kinds by the difference of heights and coverings… |
+| `src/blocks/building/slabs/floor-parts.js` | 532 | Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat… |
+| `src/blocks/building/slabs/floors.js` | 1446 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
 | `src/blocks/building/slabs/level-links.js` | 405 | Links of the risers of neighbouring levels (floors) through the slab: a riser of the lower level is joined to the riser of the upper one, in line (coaxial) or… |
 | `src/blocks/building/slabs/levels.js` | 540 | Levels (floors of a building): current level, other levels in 3D, underlay on the plan, levels dialog |
 | `src/blocks/building/slabs/plan-cutters.js` | 324 | Что прорезает пол и потолок: внутрипольные конвекторы, напольные лючки и розетки, колонны, вентшахты, отверстия в плите |
@@ -402,7 +410,7 @@
 | `src/blocks/building/walls/walls.js` | 1567 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 52 модулей, 25493 строк.
+Итого: 54 модулей, 26794 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -423,6 +431,7 @@
 - связь стояков соседних этажей (общий механизм для вентиляции и канализации: записи `S.x.rl`, поставщики стояков `rlinkProvider`, планировщик пути перехода `rlinkPlan`, проходка `rlinkPierce`, метки на плане, `lvPush`/`lvErase` для элементов любого этажа) → src/blocks/building/slabs/level-links; системная часть (вентиляция) — src/blocks/hvac/vent-links
 - состав стены, слои, стыки, отверстия → src/blocks/building/walls/walls.js, src/blocks/building/walls/wall-types.js, src/blocks/building/build-catalog.js
 - дверь и окно: модель, фурнитура, чертежи → src/blocks/building/openings/doors.js, src/blocks/building/openings/door-hw.js, src/blocks/building/openings/door-drawings.js, src/blocks/building/openings/windows.js, src/blocks/building/openings/window-parts.js
+- конструктор пола (участки зоны пола, стыки, профили, швы, окно, команда ПОЛКОНСТР) → src/blocks/building/slabs/floor-parts.js (геометрия), src/blocks/building/slabs/floor-parts-ui.js (стыки, 3D, спецификация, проверки, окно), хуки `XT.floorz` в floors.js
 - полы и потолки, контуры помещений → src/blocks/building/slabs/floors.js, src/blocks/building/slabs/ceilings.js, src/blocks/building/walls/zone-tools.js
 - что вырезает потолок (колонна, шахта, ниша карниза), каркас у выреза → src/blocks/building/slabs/plan-cutters.js, src/blocks/building/slabs/ceilings.js (`ceilFrameEdges`, `ceilLayout`)
 - лестница, колонна, балка, армирование → src/blocks/building/stairs/stairs.js, src/blocks/building/structure/structure.js, src/blocks/building/structure/reinforcement.js

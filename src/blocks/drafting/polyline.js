@@ -3,7 +3,7 @@
  *
  * Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command.
  */
-import { S } from '../../core/document.js';
+import { S, uiHooks } from '../../core/document.js';
 import { TAU } from '../../core/env.js';
 import { P, add, ang, cross, dist, dot, mid, mul, nrm, polar, polyArea, rotP, sub, sweepOf } from '../../core/geom.js';
 import { addEnt } from '../../core/history.js';
@@ -159,7 +159,11 @@ export function chamferVertex(pts, b, i, d1, d2) {
   b.splice(i, 0, 0);
   return true;
 }
-export function mkPline() {
+/**
+ * The PLINE command. `o.sink(pline)` — where the finished polyline goes instead of the drawing (the dividing lines of the floor constructor take it).
+ * @param {{sink?:function(object):void}} [o]
+ */
+export function mkPline(o_ = {}) {
   const pts = [],
     bs = [];
   let arcMode = false,
@@ -182,7 +186,8 @@ export function mkPline() {
       }
       const o = { type: 'pline', pts: P_, closed: closed && P_.length > 2 };
       if (B.some(x => Math.abs(x) > 1e-9)) o.b = B;
-      addEnt(o);
+      if (o_.sink) o_.sink(o);
+      else addEnt(o);
     }
     return 'end';
   };
@@ -280,3 +285,6 @@ export function mkPline() {
     }
   };
 }
+
+/** The PLINE command for the tools that draw polylines into their own data (the floor constructor): `uiHooks.mkPline({ sink })`. */
+uiHooks.mkPline = mkPline;

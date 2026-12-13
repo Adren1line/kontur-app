@@ -561,6 +561,57 @@ html .modal.win > .mlewin.win-dlg {
   font-size: 13px;
 }
 
+/* ---- the floor constructor: a floating panel next to the plan (floor-parts-ui) ---- */
+.fpwin .fp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  max-height: calc(100vh - 220px);
+  overflow: auto;
+}
+.fpwin .fp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.fpwin .fp-row select {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+.fpwin .fp-row label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.fpwin .fp-regs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.fpwin h4 {
+  margin: 8px 0 2px;
+  font-size: 12px;
+}
+.fpwin .fp-cut {
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  padding-top: 4px;
+}
+.fpwin .fp-cut.sel {
+  background: rgba(224, 97, 28, 0.08);
+}
+.fpwin .hint {
+  font-size: 11px;
+  opacity: 0.75;
+}
+.fpwin .hint.warn,
+.fpwin .hint.bad {
+  opacity: 1;
+  color: #b4551a;
+}
+
 /* ---- the zones of a wall in the properties panel (finishing) ---- */
 .props > .zone,
 .props > .btnrow,

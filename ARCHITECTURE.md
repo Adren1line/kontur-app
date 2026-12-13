@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.209 — floor-parts
+
+`building/slabs/floor-parts.js` (планарное разбиение полилиний с дугами, `fpZones`), `floor-parts-ui.js` (стыки, 3D, спецификация, проверки, окно), данные `floorz.parts = { cuts, sets, seal }`, `mkPline({ sink })` (`drafting/polyline.js`), `floorAt` по участкам. Тесты 1235–1236.
+
 ## v59.208 — profile-stock, gp-модели, lug по КВТ, cullOutside
 
 `building/walls/profile-stock.js` (`PROF_STD`, `stdStock`, `barPlan`), модели `gp-*` (`tools/sc-profiles.py`, `tools/model-compare.*`), свойства потолка `jk`, `hkAlways`; тест 1216. Наконечники: `FORKS`, `forkFor`, `forkTip`, `row.reach` (`wire-lugs.js`), сетки из контуров в `build_lugs.py`; тест 1190. `view3d/section-caps.js` `cullOutside`, `cull3Stat`; `flow-fx.js` `FX_FPS`; тест 1217.

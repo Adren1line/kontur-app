@@ -28,10 +28,10 @@
 | `closeFloatWindow` | `src/blocks/commands/commands.js` | shell (1) |
 | `cmdContinues` | `src/blocks/commands/commands.js` | shell (1) |
 | `CMDS` | `src/blocks/commands/commands.js` | shell (4) |
-| `commandsState` | `src/blocks/commands/commands.js` | shell (9), view2d (3), view3d (3), drafting (2), building (1), finishes (1), plumbing (1), views (1) |
+| `commandsState` | `src/blocks/commands/commands.js` | shell (9), view2d (3), view3d (3), building (2), drafting (2), finishes (1), plumbing (1), views (1) |
 | `deliverPoint` | `src/blocks/commands/commands.js` | shell (2), view3d (1) |
 | `DEV_OPTS` | `src/blocks/commands/commands.js` | electrical (1) |
-| `endCmd` | `src/blocks/commands/commands.js` | shell (3), building (1), drafting (1), finishes (1), plumbing (1), views (1) |
+| `endCmd` | `src/blocks/commands/commands.js` | shell (3), building (2), drafting (1), finishes (1), plumbing (1), views (1) |
 | `eraseSel` | `src/blocks/commands/commands.js` | shell (5) |
 | `finishIf` | `src/blocks/commands/commands.js` | shell (2), building (1), view3d (1) |
 | `getBase` | `src/blocks/commands/commands.js` | shell (2), view2d (2), drafting (1), view3d (1) |
@@ -45,7 +45,7 @@
 | `placeOnWall` | `src/blocks/commands/commands.js` | hvac (4), furniture (3), samples (3), plumbing (2), agent (1), electrical (1), heating (1), shell (1) |
 | `resolveCmd` | `src/blocks/commands/commands.js` | shell (2) |
 | `selEnts` | `src/blocks/commands/commands.js` | shell (8), drafting (5), plumbing (4), view2d (1), view3d (1) |
-| `startCmd` | `src/blocks/commands/commands.js` | shell (11), drafting (4), finishes (2), views (2), building (1), electrical (1), hvac (1), io (1), network (1), plumbing (1) |
+| `startCmd` | `src/blocks/commands/commands.js` | shell (11), drafting (4), building (2), finishes (2), views (2), electrical (1), hvac (1), io (1), network (1), plumbing (1) |
 | `wantsPoint` | `src/blocks/commands/commands.js` | shell (5), view2d (2), view3d (2), drafting (1), views (1) |
 | `mkFix` | `src/blocks/commands/element-commands.js` | plumbing (5), shell (1) |
 | `mkNote` | `src/blocks/commands/element-commands.js` | shell (1) |

@@ -2348,5 +2348,15 @@
   "1217-eng-view-one-generation-browser.test.js": [
     "view3d",
     "views"
+  ],
+  "1235-flr1-floor-parts.test.js": [
+    "building",
+    "finishes",
+    "drafting"
+  ],
+  "1236-flr1-floor-parts-browser.test.js": [
+    "building",
+    "finishes",
+    "drafting"
   ]
 }

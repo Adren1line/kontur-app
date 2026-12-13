@@ -4694,6 +4694,26 @@
       ],
       "nav": true,
       "from": "TASK-pf1"
+    },
+    {
+      "id": "nav-building-floor-parts",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Конструктор пола: участки зоны пола, стыки, профили",
+      "when": "Нужно изменить разбиение зоны пола на участки, стыки между покрытиями, профили и швы, окно «Конструктор пола»",
+      "where": "building/slabs/floor-parts.js (геометрия: fpPartition, fpRegions, fpZone, fpKind), building/slabs/floor-parts-ui.js (fpInfo, fpDraw, fpMeshes, fpSpec, fpChecks, окно fpOpen, команда ПОЛКОНСТР), хуки в XT.floorz (floors.js: draw, build3, spec, keys, prims, map, grips, panel)",
+      "how": "Данные — `floorz.parts = { cuts[], sets[], seal }`; участок = виртуальная зона `fpZone(e, r)` (id `<id>~<n>`), поэтому пирог, раскладка, спецификация и проверки зоны работают на нём без копий. Линии чертятся командой ПЛИНИЯ с приёмником `uiHooks.mkPline({ sink })`. Вид стыка — `fpKind` (авто по перепаду и покрытиям) или `cut.j.kind`; имена профилей — из `TRANS_K` покрытия.",
+      "tests": [
+        "1235-flr1-floor-parts",
+        "1236-flr1-floor-parts-browser"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true,
+      "from": "задача 19, этап 1"
     }
   ]
 }

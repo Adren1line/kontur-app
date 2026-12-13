@@ -20,6 +20,8 @@ export {
 } from './openings/window-parts.js';
 export { SILL_M, WSYS, defWinCfg, hingeAtHigh, winDoorToggle, winModel, winOpRects } from './openings/windows.js';
 export { CEILK, ceilFrameEdges, ceilLayout, ceilOutline } from './slabs/ceilings.js';
+export { fpInfo, fpOpen, fpState } from './slabs/floor-parts-ui.js';
+export { fpJointNames, fpRegions } from './slabs/floor-parts.js';
 export {
   addFloorZ,
   distToPoly,
@@ -29,6 +31,7 @@ export {
   floorLayersOf,
   floorZoneAt,
   floorsState,
+  fpSetMat,
   roomAt,
   roomPolyAt,
   scrMinAll,

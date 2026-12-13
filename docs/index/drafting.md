@@ -236,7 +236,7 @@ The drafting tools on objects drawn through points (wires, pipes, ducts, profile
 | `uiHooks.phaseBtn` | 220 | — | → v3PhaseBtn |
 | `uiHooks.phaseCol3` | 224 | — | Colour of an element in the software 3D views (sheets): { c: [r, g, b], op } or null |
 
-### src/blocks/drafting/polyline.js (282 строк)
+### src/blocks/drafting/polyline.js (290 строк)
 
 Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command
 
@@ -257,7 +257,8 @@ Polylines with arc segments (bulges): geometry, sub-paths, the PLINE command
 | `DRAFTABLE` | 128 | в |  |
 | `filletVertex` | 131 | в |  |
 | `chamferVertex` | 149 | в |  |
-| `mkPline` | 162 | э | (commands 1) |
+| `mkPline` | 166 | э | The PLINE command (commands 1) |
+| `uiHooks.mkPline` | 290 | — | The PLINE command for the tools that draw polylines into their own data (the floor constructor): `uiHooks.mkPline({ sink })` |
 
 ### src/blocks/drafting/prims-xt.js (218 строк)
 

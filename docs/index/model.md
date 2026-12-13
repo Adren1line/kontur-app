@@ -49,8 +49,8 @@ The document model S (entities, layers, settings), categories, view state, snap 
 |---|---|---|---|
 | `CATS` | 12 | э | categories & document (io 1, samples 1, shell 1) |
 | `catColor` | 40 | э | (samples 1, shell 1) |
-| `S` | 41 | э | (building 35, electrical 27, shell 22, plumbing 21, views 17, hvac 16, drafting 14, furniture 9, finishes 8, io 8, view3d 6, agent 4, network 4, spec 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, uikit 1) |
-| `view` | 55 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 15, views 8, electrical 7, hvac 7, finishes 6, drafting 5, furniture 5, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
+| `S` | 41 | э | (building 36, electrical 27, shell 22, plumbing 21, views 17, hvac 16, drafting 14, furniture 9, finishes 8, io 8, view3d 6, agent 4, network 4, spec 4, view2d 4, routing 3, samples 3, commands 2, checks 1, heating 1, uikit 1) |
+| `view` | 55 | э | The plan view: x, y — the world point at the screen centre (mm), k — px per mm, a — screen angle (rad, the model turned counter-clockwise o… (building 16, views 8, electrical 7, hvac 7, finishes 6, drafting 5, furniture 5, plumbing 4, view2d 4, network 3, routing 3, shell 3, commands 2, io 2, heating 1) |
 | `newAnnoRot` | 57 | э | Angle (rad) a new text or callout gets: horizontal on the turned plan screen, i.e. minus the screen angle (0 on sheets) (commands 1, drafting 1) |
 | `modes` | 60 | э | (shell 3, view2d 2, view3d 1, views 1) |
 | `OSN` | 61 | э | (shell 2, view2d 2) |
@@ -72,7 +72,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `dimMetrics` | 239 | в | Sizes of one dimension in model units (mm): the style (with e.ds) times the annotation scale; .st is the style itself |
 | `dimTxt` | 247 | в | Text of a dimension value by the style: precision, units, decimal separator |
 | `clipState` | 259 | э | The program clipboard is one for the model and the sheets: `kind` is where the last copy / cut was made ('model' \| 'sheet' \| null); the dat… (shell 1, views 1) |
-| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 17, views 13, building 5, view3d 4, furniture 3, drafting 2, view2d 2, agent 1, checks 1, electrical 1, finishes 1, io 1, routing 1, spec 1) |
+| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 17, views 13, building 6, view3d 4, drafting 3, furniture 3, finishes 2, view2d 2, agent 1, checks 1, electrical 1, io 1, routing 1, spec 1) |
 | `vpVis` | 262 | — |  |
 | `wsView` | 268 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 287 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |
@@ -157,7 +157,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `undoSame` | 179 | э | True when a step equals the current document (shell 2) |
 | `undoPrune` | 187 | — | Drops pooled strings no step refers to any more (cheap: runs when the pool has grown well past the steps) |
 | `dropBadEnts` | 201 | э | Removes the elements that are not fit to live in the document (NaN, beyond ±10 km) after an import or the agent; they go to the quarantine… (io 1) |
-| `pushUndo` | 214 | э | (shell 15, building 11, views 11, hvac 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
+| `pushUndo` | 214 | э | (shell 15, building 12, views 11, hvac 8, furniture 7, plumbing 7, drafting 6, electrical 6, finishes 4, io 3, agent 2, commands 1, heating 1, routing 1, spec 1, uikit 1, view3d 1) |
 | `undo` | 221 | э | (shell 6, commands 1, drafting 1, plumbing 1) |
 | `redo` | 231 | э | (shell 4, commands 1, plumbing 1) |
 | `fileUnsaved` | 244 | э | True while there are changes that are not saved to a file (a .kontur / JSON, opened from a file, or a new empty project counts as saved) (io 1, shell 1) |
@@ -170,7 +170,7 @@ Persistence and undo: snapshot/restore, autosave to localStorage, undo/redo stac
 | `flushSave` | 325 | — | Writes the project at once (the autosave timer is skipped); true when it is stored |
 | `save` | 377 | э | (shell 5, finishes 1, view3d 1, views 1) |
 | `savePending` | 382 | — | True while an autosave is waiting for its timer (a change was made less than 400 ms ago) |
-| `changed` | 395 | э | (shell 15, building 12, views 12, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
+| `changed` | 395 | э | (shell 15, building 13, views 12, hvac 8, plumbing 8, drafting 7, furniture 6, electrical 5, finishes 4, io 3, agent 2, commands 2, heating 1, spec 1, uikit 1, view3d 1) |
 | `tx` | 428 | э | (network 3, drafting 2) |
 | `addEnt` | 498 | э | (building 8, drafting 6, hvac 6, furniture 5, finishes 4, commands 2, electrical 2, views 2, heating 1, plumbing 1, shell 1) |
 | `eraseIds` | 515 | э | (agent 1, commands 1, hvac 1) |

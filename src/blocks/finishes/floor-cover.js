@@ -11,13 +11,13 @@
  * Layout frame: origin O (room centre or a corner + offsets), x along the angle `ang`. Pieces are generated in the
  * frame as convex polygons and clipped by the zone polygon (and by the door extensions) in world coordinates.
  */
-import { documentState, view } from '../../core/document.js';
+import { documentState, uiHooks, view } from '../../core/document.js';
 import { ctx } from '../../core/env.js';
 import { P, add, dist, inPoly, mul, polyArea, polyCentroid, triPolyXY } from '../../core/geom.js';
 import { query } from '../../core/query.js';
 import { FIN_MODES, surfDesc, surfHash } from '../../core/surface.js';
 import { CANV_LIGHT } from '../../ui/theme.js';
-import { coverCuttersIn, cutPolys, opInfo, zoneSurf } from '../building/index.js';
+import { coverCuttersIn, cutPolys, fpJointNames, opInfo, zoneSurf } from '../building/index.js';
 import { plen } from '../routing/index.js';
 import { cR, esc, xRows } from '../uikit/index.js';
 import { hexA, w2s } from '../view2d/index.js';
@@ -172,6 +172,7 @@ const COVER_WASTE = {
   hops: 8,
   cst: 12
 };
+/** Kinds of the transition profile in an opening or between two parts of a floor: key → name. */
 const TRANS_K = {
   none: 'Без порога (материалы на одной высоте, шов герметиком)',
   t: 'Т-профиль (компенсационный, алюминий / латунь)',
@@ -1780,3 +1781,7 @@ export function coverChecks(z) {
       out.push(['info', `Проём №${t.o.id}: стык дерева с другим покрытием без профиля — нужна пробка или Т-профиль.`]);
   return out;
 }
+
+// the joints between the parts of a floor zone (the floor constructor) take the names of the profiles from TRANS_K and read the layout of the covering from here
+fpJointNames(TRANS_K);
+uiHooks.floorCover = { COVER_PAT, coverLayout };

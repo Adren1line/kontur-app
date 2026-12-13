@@ -41,6 +41,8 @@ import { captionBox, drawEnt, hexA, pathPoly, w2s } from '../../view2d/index.js'
 import { meshGroup } from '../../view3d/index.js';
 import { SND_PLATE, SND_SCREED_MIN, SND_SRC, sndFloorRow } from '../sound-systems.js';
 import { lineX, wallInfo } from '../walls/walls.js';
+import { fpChecks, fpDeps, fpDraw, fpMeshes, fpOpen, fpPanelRows, fpSpec, mkFloorParts } from './floor-parts-ui.js';
+import { fpFlat, fpMap, fpOn, fpZoneAt, fpZones } from './floor-parts.js';
 import { lvCur, lvMark } from './levels.js';
 import { clipZone, cutPolys, cuttersIn } from './plan-cutters.js';
 
@@ -274,7 +276,8 @@ export function floorAt(p) {
   const top = lvCur().top;
   const z = p ? floorZoneAt(p) : null;
   if (!z) return { zone: null, ffl: 0, slabTop: top, scr: -top, above: 0, base: top };
-  const St = zoneStack(z);
+  // a zone divided into parts: the part under the point has its own build-up and mark
+  const St = zoneStack((fpOn(z) && fpZoneAt(z, p)) || z);
   const ffl = St.surf.f(p.x, p.y);
   return {
     zone: z,
@@ -531,7 +534,20 @@ function floorSound(z) {
   const minFfl = St.top + St.others + SND_SCREED_MIN;
   return { plate: +L[pi].th, scr, row, minFfl, lift: Math.max(0, minFfl - St.ffl) };
 }
+/**
+ * The checks of a floor zone; a zone divided into parts gives the checks of each part (with its number) and those of the joints.
+ * @param {object} z floor zone
+ * @returns {[string,string][]} [level, text]
+ */
 export function floorChecks(z) {
+  const Z = fpZones(z);
+  if (!Z) return floorChecks0(z);
+  const out = [];
+  for (const q of Z) for (const [l, m] of floorChecks0(q)) out.push([l, `Участок ${q.__part}: ${m}`]);
+  return out.concat(fpChecks(z));
+}
+/** The checks of one floor zone (the whole zone or a part of it as a virtual zone). */
+function floorChecks0(z) {
   const St = zoneStack(z),
     out = [];
   const L = z.layers || [];
@@ -639,13 +655,22 @@ XT.floorz = {
       ? { sample: { k: 'swatch', col: e.cover.col, tile: /^(Керамогранит|Плитка|Камень)/.test(row.name) } }
       : undefined,
   lazyDefaults: true, // the covering defaults feed the colour spec: written by the panel, not on open
-  prims: e => closedSegs(e.pts),
+  prims: e => [...closedSegs(e.pts), ...floorCutPrims(e)],
   dist: (e, p) => areaPickDist(e.pts, p),
   inside: (e, p) => inPoly(p, e.pts),
-  keys: e => [...e.pts.map(p => ({ p, k: 'end' })), ...closedSegs(e.pts).map(s => ({ p: mid(s.a, s.b), k: 'mid' }))],
+  keys: e => [
+    ...e.pts.map(p => ({ p, k: 'end' })),
+    ...closedSegs(e.pts).map(s => ({ p: mid(s.a, s.b), k: 'mid' })),
+    ...floorCutKeys(e)
+  ],
   sample: e => e.pts,
+  /** The bulges of the dividing lines change their sign in a mirror. */
+  mirror: (n, e) => {
+    if (e.parts && n.parts) for (const c of n.parts.cuts || []) if (c.b) c.b = c.b.map(x => -(x || 0));
+  },
   map: (n, e, f) => {
     n.pts = e.pts.map(f);
+    if (e.parts) n.parts = fpMap(e.parts, f);
     if (e.slope && e.slope.ang != null && f) {
       const a = f(P(0, 0)),
         b = f(P(Math.cos(e.slope.ang * D2R), Math.sin(e.slope.ang * D2R)));
@@ -653,7 +678,14 @@ XT.floorz = {
     }
   },
   grips: (e, set) =>
-    e.pts.map((v, i) => ({ p: v, apply: set((n, p) => (n.pts[i] = p)) })).concat(edgeGrips ? edgeGrips(e, set) : []),
+    e.pts
+      .map((v, i) => ({ p: v, apply: set((n, p) => (n.pts[i] = p)) }))
+      .concat(edgeGrips ? edgeGrips(e, set) : [])
+      .concat(
+        ((e.parts && e.parts.cuts) || []).flatMap((c, ci) =>
+          c.pts.map((v, i) => ({ p: v, apply: set((n, p) => (n.parts.cuts[ci].pts[i] = p)) }))
+        )
+      ),
   /** screen boxes of the room caption (name / pie, two lines) — drawn only for a room big enough on the screen and with the overlay on; none otherwise */
   labelBox: e => {
     if (e.pts.length < 3 || !(Math.sqrt(Math.abs(polyArea(e.pts))) * view.k > 70) || overlayVis('roomlbl') === 'off')
@@ -668,18 +700,25 @@ XT.floorz = {
     const fc = fin ? FLK[fin.k].col : '#c9c4b8';
     if (!ghost) {
       // the fill and the covering stop at columns, convectors, floor boxes, drains
-      const cuts = cuttersIn(e.pts, 'floor', e.__lv);
-      ctx.save();
-      if (cuts.length) clipZone(e.pts, cuts);
-      pathPoly(e.pts);
-      ctx.fillStyle = hexA(fc, 0.08);
-      ctx.fill();
-      try {
-        drawCover(e, ghost);
-      } catch (err) {
-        console.error(err);
+      // a zone divided into parts: each part is drawn as a zone of its own (its covering and layout)
+      for (const z of fpZones(e) || [e]) {
+        const cuts = cuttersIn(z.pts, 'floor', e.__lv);
+        const zf = (z.layers || [])
+          .slice()
+          .reverse()
+          .find(l => (FLK[l.k] || {}).fin);
+        ctx.save();
+        if (cuts.length) clipZone(z.pts, cuts);
+        pathPoly(z.pts);
+        ctx.fillStyle = hexA(zf ? FLK[zf.k].col : fc, 0.08);
+        ctx.fill();
+        try {
+          drawCover(z, ghost);
+        } catch (err) {
+          console.error(err);
+        }
+        ctx.restore();
       }
-      ctx.restore();
     }
     ctx.save();
     ctx.strokeStyle = ghost ? C.ghost : o.sel ? C.sel : hexA(col.startsWith('#') ? col : '#9aa1a9', 0.8);
@@ -689,6 +728,7 @@ XT.floorz = {
     ctx.stroke();
     ctx.restore();
     if (ghost || e.pts.length < 3) return;
+    fpDraw(e, col);
     // transitions drawn by hand (ПЕРЕХОД): a thick joint line
     for (const j of e.joins || []) {
       ctx.save();
@@ -782,7 +822,11 @@ XT.floorz = {
   build3(e) {
     if (e.pts.length < 3) return null;
     const mb = MB();
-    floorBuild(e, mb);
+    const Z = fpZones(e);
+    if (Z) {
+      for (const z of Z) floorBuild(z, mb);
+      fpMeshes(e, mb);
+    } else floorBuild(e, mb);
     return meshGroup(mb.meshes(), { edges: false });
   },
   group: e => `Пол ${e.name || ''} · ${FLPRE[e.pre] ? FLPRE[e.pre][0] : 'свой пирог'}`,
@@ -819,6 +863,7 @@ XT.floorz = {
         `<div class="pgfull">${rows}<div class="btnrow"><button class="btn" data-xa="ladd">+ Слой</button></div><p class="hint">Стяжка выравнивает: её толщина = отметка чистого пола − верх плиты − остальные слои (с учётом уклона).</p></div>`
       ],
       ...coverPanel(e),
+      ['Участки пола (конструктор)', fpOn(e) ? `${(fpZones(e) || []).length}` : '', fpPanelRows(e)],
       heatPanel(e),
       avRoomPanel(e),
       [
@@ -872,6 +917,7 @@ XT.floorz = {
     if (p === 'slope.mode' && v === 'dir' && e.slope.ang == null) e.slope.ang = 0;
   },
   action(e, a, el, b) {
+    if (a === 'fpopen') return fpOpen(e);
     const i = +b.dataset.i;
     const L = e.layers || (e.layers = []);
     pushUndo();
@@ -884,6 +930,20 @@ XT.floorz = {
   },
   fields: e => [],
   spec(e, put) {
+    // a zone divided into parts: the parts are specified as zones of their own (a row of the whole zone is its parts' ids), then the joints
+    const Z = fpZones(e);
+    if (Z) {
+      const put2 = (sec, k, d, f) =>
+        put(sec, k, d, r => {
+          f(r);
+          const u = [...new Set(r.ids.map(i => (String(i).includes('~') ? e.id : i)))];
+          r.ids.length = 0;
+          r.ids.push(...u);
+        });
+      for (const z of Z) XT.floorz.spec(z, put2);
+      fpSpec(e, put);
+      return;
+    }
     coverSpec(e, put);
     const A = Math.abs(polyArea(e.pts)) / 1e6;
     const St = zoneStack(e);
@@ -953,6 +1013,64 @@ XT.floorz = {
     }
   }
 };
+/** Snap points of the dividing lines of a zone: the vertices and the middles of the sides. */
+function floorCutKeys(e) {
+  const out = [];
+  for (const c of (e.parts && e.parts.cuts) || []) {
+    for (const p of c.pts) out.push({ p, k: 'end' });
+    const f = fpFlat(c);
+    for (let i = 0; i + 1 < f.pts.length; i++) out.push({ p: mid(f.pts[i], f.pts[i + 1]), k: 'mid' });
+  }
+  return out;
+}
+/** Snap and trim primitives of the dividing lines (arcs by the flattened line). */
+function floorCutPrims(e) {
+  const out = [];
+  for (const c of (e.parts && e.parts.cuts) || []) {
+    const f = fpFlat(c);
+    for (let i = 0; i + 1 < f.pts.length; i++) out.push({ t: 's', a: f.pts[i], b: f.pts[i + 1] });
+    if (f.closed) out.push({ t: 's', a: f.pts[f.pts.length - 1], b: f.pts[0] });
+  }
+  return out;
+}
+/**
+ * Sets the covering of a part of a zone by the material (the finishing layer, the format, the pattern, the joint, the gap and the colour
+ * follow the material, as the choice of the covering of the zone does); '' — as the zone, 'self' — a self-levelling floor without a covering.
+ * @param {object} e floor zone
+ * @param {object} s settings of the part (`parts.sets[i]`)
+ * @param {string} mat key of COVER_MAT, 'self' or ''
+ */
+export function fpSetMat(e, s, mat) {
+  delete s.self;
+  if (!mat) {
+    delete s.cover;
+    delete s.layers;
+    return;
+  }
+  const L = (s.layers || e.layers || []).map(l => ({ ...l }));
+  const fi = L.map(l => !!(FLK[l.k] || {}).fin).lastIndexOf(true);
+  if (mat === 'self') {
+    s.cover = { on: false };
+    s.self = true;
+    const out = L.filter(l => l.k !== 'glue' && l.k !== 'pglue' && l.k !== 'ply' && !(FLK[l.k] || {}).fin);
+    out.push({ k: 'self', th: FLK.self.th });
+    s.layers = out;
+    return;
+  }
+  const M = COVER_MAT[mat];
+  if (!M) return;
+  s.cover = { on: true, mat, size: M.def, pat: M.pat, joint: M.joint, gap: M.gap, col: M.col };
+  if (fi >= 0) L[fi] = { k: M.fl, th: M.th };
+  else L.push({ k: M.fl, th: M.th });
+  s.layers = L;
+}
+fpDeps({
+  coverCfg,
+  COVER_MAT,
+  FLK,
+  setMat: fpSetMat,
+  zoneAt: p => query('floorz', z => z.pts && z.pts.length > 2 && inPoly(p, z.pts))[0]
+});
 function mkFloorZ() {
   const pts = [];
   let pre = mkFloorZ.pre || 'tile';
@@ -1318,5 +1436,11 @@ defineTools({
     title: 'Пол: пирог, стяжка, наливной, уклоны · ПОЛ',
     icon: '<path d="M2 12l8-4 8 4-8 4z"/><path d="M2 12v2.5l8 4 8-4V12"/><path d="M6 10l1.5 3M10 8.3l1.5 3" opacity=".6"/>',
     help: 'Пол: щёлкните внутри помещения — контур найдётся по стенам. Пирог из шаблона (плитка, мокрая зона, ламинат, доска, тёплый пол), стяжка выравнивает до отметки чистого пола, уклон строится к трапам.'
+  },
+  floorparts: {
+    command: { t: 'ПОЛКОНСТР', m: mkFloorParts, a: ['floorparts', 'полконстр', 'конструкторпола', 'flrc'] },
+    title: 'Конструктор пола: участки, покрытия, стыки и профили · ПОЛКОНСТР',
+    icon: '<path d="M2 12l8-4 8 4-8 4z"/><path d="M5 13.5l8-4" stroke-dasharray="2 2"/><path d="M2 12v2.5l8 4 8-4V12" opacity=".6"/>',
+    help: 'Конструктор пола: окно с контуром зоны пола. Линии раздела и замкнутые контуры чертятся командой ПЛИНИЯ (дуги, привязки) и делят зону на участки; у участка своё покрытие, раскладка, направление, начало и отметка верха; на линии — стык: порог, профиль, шов, герметик.'
   }
 });

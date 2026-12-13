@@ -146,7 +146,7 @@ Wall finishing: whole sides or zones, panels, areas and edges for the specificat
 | `surfPanel` | 1206 | — | Row of the surface of a zone (finish; the grain of a veneer) for the panel: plaster, veneer, panels and paint have a finish in 3D |
 | `bindZones` | 1223 | э | (shell 1) |
 
-### src/blocks/finishes/floor-cover.js (1782 строк)
+### src/blocks/finishes/floor-cover.js (1787 строк)
 
 Floor coverings of a floor zone (floorz.cover): materials with their standard formats, layout generator (deck with offsets, English 1/2, 1/3, classic / double…
 
@@ -154,33 +154,34 @@ Floor coverings of a floor zone (floorz.cover): materials with their standard fo
 |---|---|---|---|
 | `COVER_MAT` | 27 | э | (building 1, heating 1) |
 | `COVER_PAT` | 138 | в |  |
-| `coverCfg` | 190 | э | Effective covering config of a floor zone (defaults by the finishing layer) (building 1, heating 1, routing 1) |
-| `cstCfg` | 253 | — | Constructor settings (flat, so the properties form binds them directly): n bands from the wall inward, each b{i}w — width, b{i}l — tile len… |
-| `cstInset` | 284 | — | The polygon (CCW, [x, y]) moved inward by d: each edge shifted along its inner normal, neighbours intersected |
-| `cstPieces` | 315 | — | Pieces of the constructor in the layout frame: border tiles along every wall (clipped to their band, mitred or with corner tiles), then the… |
-| `fcShade` | 423 | — |  |
-| `coverSize` | 428 | в |  |
-| `rectP` | 440 | — |  |
-| `ccwP` | 446 | — |  |
-| `coverPieces` | 458 | — | Pieces of the pattern covering the layout-frame box [x0,x1]×[y0,y1]: [{ p: [[x,y]…], sh, ins }] |
-| `clipConvex` | 661 | — | Sutherland–Hodgman: subject polygon (any) clipped by a convex CCW polygon |
-| `fcDedup` | 694 | — |  |
-| `areaA` | 704 | — |  |
-| `convexParts` | 719 | — | A simple polygon ([x, y]…) as convex parts (triangulation, then neighbouring triangles merged while the result stays convex — Hertel–Mehlho… |
-| `mergeFrags` | 764 | — | Fragments of one piece (convex, CCW) that share an edge are joined back into one outline |
-| `coverTrans` | 800 | — | Openings next to the zone: [{ o (door / opening), rect (world, CCW), side, depth, pos, kind, len }] |
-| `coverLayout` | 830 | в | Layout of the covering: pieces in world coordinates with counts |
-| `coverLayout0` | 868 | — |  |
-| `coverCutting` | 1164 | — | Cutting of the floor pieces by tile kinds (a pattern may have two: tile and insert) |
-| `slopeRegions` | 1187 | — | Convex regions of the zone between the slope lines (one point drain — triangles to the corners; a drain line — two sides) |
-| `coverStats` | 1256 | в | Summary: areas, waste, packs, glue / grout, plywood |
-| `colVar` | 1328 | — |  |
-| `drawCover` | 1329 | э | (building 1) |
-| `coverMesh` | 1434 | э | 3D pieces of the covering on the surface function f(x,y) (top of the finishing layer) (building 1) |
-| `cstRows` | 1503 | — | Rows of the constructor in the covering panel: the bands one by one, the corners, the field |
-| `coverPanel` | 1540 | э | (building 1) |
-| `coverSpec` | 1657 | э | (building 1) |
-| `coverChecks` | 1739 | э | (building 1) |
+| `coverCfg` | 191 | э | Effective covering config of a floor zone (defaults by the finishing layer) (building 1, heating 1, routing 1) |
+| `cstCfg` | 254 | — | Constructor settings (flat, so the properties form binds them directly): n bands from the wall inward, each b{i}w — width, b{i}l — tile len… |
+| `cstInset` | 285 | — | The polygon (CCW, [x, y]) moved inward by d: each edge shifted along its inner normal, neighbours intersected |
+| `cstPieces` | 316 | — | Pieces of the constructor in the layout frame: border tiles along every wall (clipped to their band, mitred or with corner tiles), then the… |
+| `fcShade` | 424 | — |  |
+| `coverSize` | 429 | в |  |
+| `rectP` | 441 | — |  |
+| `ccwP` | 447 | — |  |
+| `coverPieces` | 459 | — | Pieces of the pattern covering the layout-frame box [x0,x1]×[y0,y1]: [{ p: [[x,y]…], sh, ins }] |
+| `clipConvex` | 662 | — | Sutherland–Hodgman: subject polygon (any) clipped by a convex CCW polygon |
+| `fcDedup` | 695 | — |  |
+| `areaA` | 705 | — |  |
+| `convexParts` | 720 | — | A simple polygon ([x, y]…) as convex parts (triangulation, then neighbouring triangles merged while the result stays convex — Hertel–Mehlho… |
+| `mergeFrags` | 765 | — | Fragments of one piece (convex, CCW) that share an edge are joined back into one outline |
+| `coverTrans` | 801 | — | Openings next to the zone: [{ o (door / opening), rect (world, CCW), side, depth, pos, kind, len }] |
+| `coverLayout` | 831 | в | Layout of the covering: pieces in world coordinates with counts |
+| `coverLayout0` | 869 | — |  |
+| `coverCutting` | 1165 | — | Cutting of the floor pieces by tile kinds (a pattern may have two: tile and insert) |
+| `slopeRegions` | 1188 | — | Convex regions of the zone between the slope lines (one point drain — triangles to the corners; a drain line — two sides) |
+| `coverStats` | 1257 | в | Summary: areas, waste, packs, glue / grout, plywood |
+| `colVar` | 1329 | — |  |
+| `drawCover` | 1330 | э | (building 1) |
+| `coverMesh` | 1435 | э | 3D pieces of the covering on the surface function f(x,y) (top of the finishing layer) (building 1) |
+| `cstRows` | 1504 | — | Rows of the constructor in the covering panel: the bands one by one, the corners, the field |
+| `coverPanel` | 1541 | э | (building 1) |
+| `coverSpec` | 1658 | э | (building 1) |
+| `coverChecks` | 1740 | э | (building 1) |
+| `uiHooks.floorCover` | 1787 | — |  |
 
 ### src/blocks/finishes/layout-cut.js (280 строк)
 
