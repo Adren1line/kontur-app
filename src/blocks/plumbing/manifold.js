@@ -513,6 +513,9 @@ function mfMerge(mb, sub) {
   for (const m of sub.meshes()) {
     mb.tag(m.tag || '');
     mb.smooth(!!m.smooth);
+    mb.lod(m.lod || '');
+    mb.det(!!m.det);
+    mb.hw(!!m.hw);
     const p = m.pos;
     for (let i = 0; i < p.length; i += 9)
       mb.tri3(
@@ -525,6 +528,9 @@ function mfMerge(mb, sub) {
   }
   mb.smooth(false);
   mb.tag('');
+  mb.lod('');
+  mb.det(false);
+  mb.hw(false);
 }
 /* ---- geometry: bars stacked, outlets down, inlets rise from below on alternating sides ---- */
 const MF_STEP = 50,

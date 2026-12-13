@@ -52,7 +52,8 @@
       console.log(JSON.stringify(m));
       ok(m.sw <= m.cw, 'no horizontal page scroll: ' + m.sw + ' > ' + m.cw);
       ok(m.v[0] >= 0 && m.v[1] <= m.cw, 'the floating panel is inside the window: ' + m.v);
-      ok(/^Слои(: \d+)? ▾$/.test(m.lsw) && !m.lswOver, 'layers label ' + m.lsw);
+      // the caret is its own glyph (<i class="car">, zzzzzz-ui-rules.css): the space before it is optional in the text
+      ok(/^Слои(: \d+)? ?▾$/.test(m.lsw) && !m.lswOver, 'layers label ' + m.lsw);
     } finally {
       await b.close();
       srv.close();

@@ -258,20 +258,47 @@ function rawGroup(meshes) {
 }
 /* ---------- level of detail: small parts are drawn only near the camera, their simple stand-ins only from afar ---------- */
 const LOD_NEAR = 4200;
+/** The part leaves the near zone only this much farther than it entered (no flicker at the border). */
+const LOD_HYST = 1.12;
 const lodBox = new WeakMap();
+const lodSph = new WeakMap();
 /** False for a near-only / far-only part hidden at the current distance (edges toggles keep it hidden). */
 export function lodOk(o) {
   const L = o.userData && o.userData.lod;
-  if (!L || !o.parent || o.parent.userData.lodNear == null) return true;
+  if (!L || !o.parent) return true;
   if (L === 'n' && V3.xray && o.userData.hw) return true;
+  if (o.userData.lodC)
+    return o.userData.lodNear === undefined ? true : L === 'n' ? o.userData.lodNear : !o.userData.lodNear;
+  if (o.parent.userData.lodNear == null) return true;
   return (L === 'n') === !!o.parent.userData.lodNear;
 }
-/** Shows the near or the far parts of every object by its distance to the camera. */
-export function lodApply() {
+/** World sphere {p, r} of a mesh cell of a group (cached; the objects are rebuilt when they move). */
+function lodSphere(m) {
+  let c = lodSph.get(m);
+  if (c) return c;
+  const geo = m.geometry;
+  if (!geo || !geo.attributes.position) return null;
+  if (!geo.boundingSphere) geo.computeBoundingSphere();
+  m.updateWorldMatrix(true, false);
+  const bs = geo.boundingSphere;
+  c = { p: bs.center.clone().applyMatrix4(m.matrixWorld), r: bs.radius * m.matrixWorld.getMaxScaleOnAxis() };
+  lodSph.set(m, c);
+  return c;
+}
+/**
+ * Shows the near or the far parts of every object by its distance to the camera. A group of meshes is near as a whole;
+ * the cells of hardware and model details (userData.lodC, see core/mesh.js `meshes()`) are near each by its own distance,
+ * so that a long kitchen or a whole villa draws the screws and fittings only around the camera. extra — the group of the
+ * engineering view (vwExtra), whose objects are handled the same way. Entering the near zone
+ * is at LOD_NEAR, leaving it — at LOD_NEAR × LOD_HYST.
+ */
+export function lodApply(extra) {
   if (!V3.inited || !V3.objs) return;
   const cp = V3.cam.position;
-  for (const [, o] of V3.objs) {
-    const g = o.obj;
+  const roots = [...V3.objs.values()].map(o => o.obj);
+  // the detailed replacements of the engineering view (walls by layers, frames, wires) are objects too
+  if (extra && extra.children) roots.push(...extra.children);
+  for (const g of roots) {
     if (!g || !g.userData) continue;
     let groups = g.userData.hasLod ? [g] : null;
     if (!groups && g.children)
@@ -286,14 +313,24 @@ export function lodApply() {
         c = { p: b.getCenter(new THREE.Vector3()), r: b.getSize(new THREE.Vector3()).length() / 2 };
         lodBox.set(gg, c);
       }
-      const near = cp.distanceTo(c.p) - c.r < LOD_NEAR;
-      if (gg.userData.lodNear === near) continue;
+      const d = cp.distanceTo(c.p) - c.r;
+      const near = d < LOD_NEAR * (gg.userData.lodNear ? LOD_HYST : 1);
+      const flip = gg.userData.lodNear !== near;
       gg.userData.lodNear = near;
       for (const m of gg.children) {
         const L = m.userData.lod;
         if (!L) continue;
+        let nr = near;
+        if (m.userData.lodC) {
+          const q = lodSphere(m);
+          if (q) {
+            nr = cp.distanceTo(q.p) - q.r < LOD_NEAR * (m.userData.lodNear ? LOD_HYST : 1);
+            if (m.userData.lodNear === nr) continue;
+            m.userData.lodNear = nr;
+          }
+        } else if (!flip) continue;
         // the x-ray keeps the small hardware parts at any distance
-        const show = L === 'n' ? near || (V3.xray && !!m.userData.hw) : !near;
+        const show = L === 'n' ? nr || (V3.xray && !!m.userData.hw) : !nr;
         m.visible = m.userData.edge ? show && V3.edges : show;
       }
     }
@@ -448,6 +485,7 @@ export function meshGroup(meshes, opts = {}) {
     if (m.grp) mesh.userData.grp = m.grp;
     if (m.lod) {
       mesh.userData.lod = m.lod;
+      if (m.lodC) mesh.userData.lodC = true;
       g.userData.hasLod = true;
     }
     mesh.castShadow = m.op >= 1;
@@ -467,6 +505,7 @@ export function meshGroup(meshes, opts = {}) {
       l.userData.part = m.tag;
       if (m.grp) l.userData.grp = m.grp;
       if (m.lod) l.userData.lod = m.lod;
+      if (m.lodC) l.userData.lodC = true;
       if (opts.shared) l.userData.shared = true;
       l.visible = V3.edges;
       g.add(l);

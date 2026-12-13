@@ -133,7 +133,7 @@
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
 | `src/ui/help-ui.js` | 888 | The help of an element or a position (task 13): the section «Справка» in the properties of an element, the mark in a row of the specification, the viewer windo… |
 | `src/ui/hover-pill.js` | 103 | One shared highlight pill per group of buttons (docs/UI-LAYOUT.md, «Движение и материал»): an absolutely positioned element that is inside the group, under its… |
-| `src/ui/hscroll.js` | 242 | Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk |
+| `src/ui/hscroll.js` | 243 | Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk |
 | `src/ui/keyboard.js` | 236 | Keyboard shortcuts and mode toggles |
 | `src/ui/layer-switch.js` | 311 | Quick layer switcher over the plan and the 3D view: layers grouped by discipline, each group on / dimmed / off, view presets (planning, finishing and floors, f… |
 | `src/ui/layers-panel.js` | 120 | Layers panel |
@@ -168,7 +168,7 @@
 | `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17188 строк.
+Итого: 44 модулей, 17189 строк.
 <!-- auto:end -->
 
 ## Инварианты

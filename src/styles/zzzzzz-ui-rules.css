@@ -333,7 +333,8 @@ html #app #sceneTools .tfix .tsep {
   background: var(--line);
   flex: none;
 }
-html:not([data-form='phone']) #app #stage {
+/* the field leaves room for the status bar only while the bar is there: in the compact mode (uc1) the bar is hidden and the field fills the window */
+html:not([data-form='phone']):not(.compact) #app #stage {
   margin-bottom: var(--drowH);
 }
 html:not([data-form='phone']) #app #dock {

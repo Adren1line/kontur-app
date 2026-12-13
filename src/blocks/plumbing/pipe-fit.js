@@ -1078,6 +1078,7 @@ export function fitPlan(e, pts, M) {
         j => j.kind === 'tee' && j.owner === e.id && j.cuts.some(c => dist({ x: c.P[0], y: c.P[1] }, t.p) < 25)
       ),
     put(mb, col) {
+      mb.det(true); // fittings are small details: only near the camera, cell by cell (core/mesh.js det)
       for (const j of jobs) {
         if (j.owner !== e.id) continue;
         if (j.nuts) gofPutNuts(mb, j);
@@ -1103,6 +1104,7 @@ export function fitPlan(e, pts, M) {
           if (m) libModelPut(mb, m, ['body'], fitXf(P_, [0, 0, 0], [0, 0, 1], [1, 0, 0], d_, fitSide(d_)));
         }
       }
+      mb.det(false);
     }
   };
 }

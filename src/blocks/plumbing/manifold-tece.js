@@ -164,7 +164,9 @@ export function mfPutEnds(mb, it, col) {
   }
   for (const j of ends) {
     const P = it.sp ? at(O, (j * mfSplPitch()) / 2, 0, spr.bbox[5] - THS) : O;
+    mb.det(true); // the end piece is a small detail: only near the camera (core/mesh.js det)
     put(cov, P);
+    mb.det(false);
     mb.tag('Труба выхода');
     const a = at(P, 0, 0, cov.bbox[5] - 2);
     mb.tube(a, j > 0 ? it.E2 : it.E, rp, col, 16);
@@ -205,7 +207,9 @@ export function mfPutRec(mb, it, ids) {
   mb.tag(ids ? `${rec.name}@${it.addr}` : rec.name);
   const m = libModel(rec.id);
   if (m) {
+    mb.det(true); // a free part (an end, a splitter) is a small detail: only near the camera (core/mesh.js det)
     libModelPut(mb, m, ['body'], (x, y, z) => [0, 1, 2].map(i => it.p[i] + X[i] * x + Y[i] * y + Z[i] * z));
+    mb.det(false);
     return true;
   }
   const L = rec.bbox ? rec.bbox[5] : 30;

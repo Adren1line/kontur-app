@@ -200,12 +200,19 @@ export function libModel(id) {
 export function libModelReady(id) {
   return libCache.has(id);
 }
+/** The longest side (mm) of a model that is drawn as a small detail (near-only, cell by cell: core/mesh.js `det`). */
+const LIB_SMALL = 130;
 /**
  * Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror),
  * col (#rrggbb, optional) replaces the colour of every chunk, flat (optional) keeps the faces flat instead of smoothing the normals
  * (a plate with big flat faces: smoothing would smear the shade over the long triangles).
  */
 export function libModelPut(mb, m, ids, map, flip, col, flat) {
+  // a small model (a fitting, an end piece, a clip, a screw: every side up to LIB_SMALL) is a detail drawn only near the camera
+  const bb = m.bbox,
+    small = !!bb && Math.max(bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]) <= LIB_SMALL,
+    det0 = small && mb.det ? mb.det() : false;
+  if (small && mb.det) mb.det(true);
   mb.smooth(!flat);
   for (const id of ids)
     for (const c of m.parts[id] || []) {
@@ -223,6 +230,7 @@ export function libModelPut(mb, m, ids, map, flip, col, flat) {
     }
   mb.smooth(false);
   mb.tag('');
+  if (small && mb.det) mb.det(det0);
 }
 /** Test hook: puts a decoded model into the cache without a download. */
 function libModelInject(id, m) {

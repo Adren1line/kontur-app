@@ -383,6 +383,7 @@ export function MB(xf) {
     SEAM = 0,
     LOD = '',
     HW = false,
+    DET = false,
     GRP = '',
     /** surface descriptor of the groups that follow (core/surface.js) or a function colour → descriptor, and the origin of its UV */
     SURF = null,
@@ -401,7 +402,8 @@ export function MB(xf) {
       (S_ ? '|s' : '') +
       (RIB ? '|r' : '') +
       (SEAM ? '|m' + SEAM : '') +
-      (LOD ? '|L' + LOD : '') +
+      (LOD || DET ? '|L' + (LOD || 'n') : '') +
+      (DET ? '|D' : '') +
       (HW ? '|H' : '') +
       (GRP ? '|G' + GRP : '') +
       (SD ? '|S' + surfKey(SD) : '');
@@ -414,7 +416,8 @@ export function MB(xf) {
         p: [],
         tag: TAG,
         sm: S_,
-        lod: LOD,
+        lod: LOD || (DET ? 'n' : ''),
+        det: DET,
         rib: RIB,
         seam: SEAM,
         hw: HW,
@@ -868,6 +871,14 @@ export function MB(xf) {
     lod(v) {
       LOD = v || '';
     },
+    /**
+     * Small model detail (a fitting, a clip, an end piece, a screw) for what follows: near-only like lod 'n' (an empty lod becomes 'n'),
+     * drawn from afar by no stand-in, kept in the light build and cut into cells (see meshes()) so that each cell is drawn by its own distance.
+     */
+    det(v) {
+      if (v === undefined) return DET;
+      DET = !!v;
+    },
     /** Hardware (hinges, runners, drawer boxes, handles, legs, rods) for what follows: the meshes carry `hw: true` (the «Рентген» view keeps them solid). */
     hw(v) {
       HW = !!v;
@@ -1176,23 +1187,55 @@ export function MB(xf) {
         tri(ar, v[f[0]], v[f[1]], v[f[2]]);
     },
     meshes() {
-      return [...G.values()]
-        .filter(v => v.p.length && !(meshState.lite && v.lod === 'n' && !v.hw))
-        .map(v => {
-          const m = { pos: new Float32Array(v.p), color: v.c, op: v.op };
+      const out = [];
+      for (const v of G.values()) {
+        const lod = v.lod || (v.hw ? 'n' : '');
+        if (!v.p.length || (meshState.lite && lod === 'n' && !v.hw && !v.det)) continue;
+        // hardware and small model details are cut into cells: each cell is drawn by its own distance to the camera
+        const parts = lod === 'n' && (v.hw || v.det) && !v.sd ? lodCells(v.p) : [v.p];
+        for (const p of parts) {
+          const m = { pos: new Float32Array(p), color: v.c, op: v.op };
           if (v.tag) m.tag = v.tag;
           if (v.sm) m.smooth = true;
           if (v.rib) m.crease = 0.9;
           else if (v.seam) m.seam = v.seam;
-          if (v.lod) m.lod = v.lod;
+          if (lod) m.lod = lod;
+          if (parts.length > 1 || (lod === 'n' && (v.hw || v.det) && !v.sd)) m.lodC = true;
           if (v.hw) m.hw = true;
+          if (v.det) m.det = true;
           if (v.grp) m.grp = v.grp;
           if (v.sd) {
             m.surf = v.sd;
             m.uv = new Float32Array(v.uv);
           }
-          return m;
-        });
+          out.push(m);
+        }
+      }
+      return out;
     }
   };
+}
+/** Side of a cell (mm) of the level-of-detail split: hardware and model details are drawn cell by cell by their own distance. */
+const LOD_CELL = 1500;
+/**
+ * Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL.
+ * @param {number[]} p positions
+ * @returns {number[][]} one array when everything lies in one cell
+ */
+function lodCells(p) {
+  const n = p.length / 9;
+  const M = new Map();
+  for (let t = 0; t < n; t++) {
+    const o = t * 9;
+    const k =
+      Math.floor((p[o] + p[o + 3] + p[o + 6]) / (3 * LOD_CELL)) +
+      ',' +
+      Math.floor((p[o + 1] + p[o + 4] + p[o + 7]) / (3 * LOD_CELL)) +
+      ',' +
+      Math.floor((p[o + 2] + p[o + 5] + p[o + 8]) / (3 * LOD_CELL));
+    let a = M.get(k);
+    if (!a) M.set(k, (a = []));
+    for (let i = 0; i < 9; i++) a.push(p[o + i]);
+  }
+  return [...M.values()];
 }

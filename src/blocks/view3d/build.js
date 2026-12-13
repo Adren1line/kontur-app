@@ -117,7 +117,7 @@ export function render3Main() {
       console.error(err);
     }
     try {
-      lodApply();
+      lodApply(X.extra);
     } catch (err) {
       console.error(err);
     }
@@ -890,6 +890,11 @@ function sync3DPass0(budget, tok, t0) {
     if (paint) {
       s3Paint = now;
       s3Painted = true;
+      try {
+        lodApply(); // the objects of the slice start with every part visible: pick near / far by the camera now
+      } catch (err) {
+        console.error(err);
+      }
       applySel3D();
       applyClip();
       req3();

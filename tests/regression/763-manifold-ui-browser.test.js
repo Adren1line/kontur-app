@@ -63,8 +63,10 @@
     ok(labels.length > 25 && labels.every(t => !/\d{5,}/.test(t)), 'no article in the names of ' + labels.length + ' parts');
     ok((await pg.locator('#mfcat [data-mfk] .mfx-tag').count()) > 5, 'the manufacturer mark');
     // the sizes of a series are one card: at most nine cards in a category, the size is chosen in the card
-    const per = await pg.locator('#mfcat .mfx-grp').evaluateAll(g => g.map(x => x.querySelectorAll('.mfx-card').length));
-    ok(Math.max(...per) <= 9, 'cards in a category: ' + per);
+    // a series is one card: no two cards of a category carry the same title (the catalogue grows: the count per category is not fixed)
+    const titles = await pg.locator('#mfcat .mfx-grp').evaluateAll(g => g.map(x => [...x.querySelectorAll('.mfx-card')].map(c => (c.querySelector('.mfx-in') || c).textContent.trim())));
+    ok(titles.every(list => new Set(list).size === list.length), 'a series is split into several cards: ' + JSON.stringify(titles.map(l => l.length)));
+    ok(titles.flat().length > 25, 'the cards of the catalogue: ' + titles.flat().length);
     ok((await pg.locator('#mfcat select.mfx-var').count()) >= 5, 'the sizes are in the cards');
     // the search by the article and by the name opens the categories that match
     await pg.fill('#mfeq', '712544');

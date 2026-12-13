@@ -86,7 +86,8 @@
       await pg.waitForTimeout(700);
       return pg.evaluate(() => [window.__hwDrawn, [...window.__hwTags]]);
     };
-    await cam(3000, 300, 700, 9000, Math.PI + 0.5, 0.35);
+    // lod1: the hardware is drawn only near (4.2 m to its cell), so the solid view is looked at from 3.5 m
+    await cam(3000, 300, 700, 3500, Math.PI + 0.5, 0.35);
     const n0 = (await drawn())[0];
     ok(n0 > 20, 'hardware drawn in the solid view: ' + n0);
     await shot('solid');
@@ -106,7 +107,7 @@
     });
     const [n2] = await drawn();
     ok(n2 >= n0, 'the shell is hidden: the hardware stays ' + n2);
-    await cam(3000, 300, 700, 9000, Math.PI + 0.5, 0.35);
+    await cam(3000, 300, 700, 3500, Math.PI + 0.5, 0.35);
     await shot('shell-hidden');
     // the switch «Фурнитура»
     await pg.evaluate(() => document.querySelector('#v3gShow [data-a="hw"]').click());

@@ -172,7 +172,7 @@ The grid of the rows «label — field» in the inner windows (docs/UI-LAYOUT.md
 | `fitDialogLabels` | 21 | — | Marks the long labels of the windows under `root`: the label text needs more than two lines in its column of the grid |
 | `initDialogGrid` | 47 | в | Wires the grid of the windows: the labels are measured when a window opens, changes its content or the window is resized |
 
-### src/ui/hscroll.js (242 строк)
+### src/ui/hscroll.js (243 строк)
 
 Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk
 
@@ -180,7 +180,7 @@ Scrolling of strips that do not fit: the sheet tabs and the common tools of the 
 |---|---|---|---|
 | `scrollState` | 13 | — | The scroll state of an element on one axis: `{ pos, max }` (max is 0 when everything fits) |
 | `initHScroll` | 26 | в | Makes a strip scrollable and marks its edges |
-| `initDrum` | 195 | в | The «drum» of the common tools on a phone: the row snaps (`scroll-snap`, CSS class `drum` of the host), the tool in the middle is large and… |
+| `initDrum` | 196 | в | The «drum» of the common tools on a phone: the row snaps (`scroll-snap`, CSS class `drum` of the host), the tool in the middle is large and… |
 
 ### src/ui/motion.js (134 строк)
 

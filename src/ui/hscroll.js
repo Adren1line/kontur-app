@@ -41,6 +41,7 @@ export function initHScroll(host, sel = '', axis = 'x', events = host) {
       a.setAttribute('aria-label', a.title);
       a.addEventListener('click', ev => {
         ev.stopPropagation();
+        host.__fling = (host.__fling || 0) + 1; // an arrow press stops the inertia of a drag that is still going
         const sc = find();
         if (sc) sc.scrollBy({ left: dir * Math.max(80, sc.clientWidth * 0.7), behavior: 'smooth' });
       });

@@ -129,8 +129,13 @@
     ok(same, 'the marker differs from the logo of the header');
     const m0 = await bm();
     ok(!m0.open && m0.mark === 0 && m0.a === 'matrix(1, 0, 0, 1, 3, 6)' && m0.c === 'matrix(1, 0, 0, 1, 3, 14)', 'burger at rest: ' + JSON.stringify(m0));
+    // the burger turns in 140–300 ms (the mark 180 ms later): wait until every transition has ended, not for a fixed time (a slow frame)
+    const settle = async () => {
+      await pg.waitForTimeout(100);
+      await pg.waitForFunction(() => document.querySelector('#bMenu').getAnimations({ subtree: true }).every(a => a.playState === 'finished'), null, { timeout: 5000 });
+    };
     await pg.click('#bMenu');
-    await pg.waitForTimeout(500);
+    await settle();
     const m1 = await bm();
     await pg.screenshot({ path: path.join(OUT, 'uc1-after-menu.png'), clip: { x: 0, y: 0, width: 520, height: 320 } });
     // open: the top bar is the top side of the corner (3,3 → 17,3), the bottom one is the left side, the middle one is the dashed diagonal
@@ -140,7 +145,7 @@
     ok(Math.abs(dg[0] - 1) < 1e-3 && Math.abs(dg[1] + 1) < 1e-3 && dg[4] === 3 && dg[5] === 17, 'diagonal: ' + m1.b);
     ok(/1\.41/.test(m1.dash), 'the diagonal is not dashed: ' + m1.dash);
     await pg.click('#bMenu');
-    await pg.waitForTimeout(500);
+    await settle();
     // three big pictures of the button: closed, the middle of the animation (stopped, not waited for), open
     const big = await (await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 4 })).newPage();
     await big.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
@@ -202,7 +207,20 @@
     });
     await ph.screenshot({ path: path.join(OUT, 'uc1-phone-after.png') });
     ok(pi.form === 'phone' && pi.open, 'phone sheet: ' + JSON.stringify(pi));
-    ok(!pi.list && !pi.iss && pi.tabs && pi.props && pi.help && pi.keys && pi.hdrIss, 'phone sheet content: ' + JSON.stringify(pi));
+    // the phone sheet holds the properties; the tabs stay under «Проект / Агент» (zz-responsive.css, html.sidemore); the hints and the keys
+    // are not shown on the phone at all (commit mv1: «разгрузка мобильной версии»)
+    ok(!pi.list && !pi.iss && !pi.tabs && pi.props && !pi.help && !pi.keys && pi.hdrIss, 'phone sheet content: ' + JSON.stringify(pi));
+    await ph.click('#bSideMore');
+    await ph.waitForTimeout(300);
+    const pm = await ph.evaluate(() => {
+      const s = document.querySelector('#side');
+      const shown = sel => {
+        const e = s.querySelector(sel);
+        return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0;
+      };
+      return { tabs: shown('.stabs'), help: shown('#secHelp'), keys: shown('#secKeys') };
+    });
+    ok(pm.tabs && !pm.help && !pm.keys, '«Проект / Агент» shows the tabs, and the hints and keys stay hidden on the phone: ' + JSON.stringify(pm));
     await ph.close();
     await pg.click('#sideTog');
     await pg.waitForTimeout(500);

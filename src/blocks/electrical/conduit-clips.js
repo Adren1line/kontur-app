@@ -160,6 +160,7 @@ export function clipModel(mb, c, u, gof, up, opt = {}) {
   const N = meshState.lite ? 8 : opt.full ? 36 : 16;
   mb.tag(`Держатель с защёлкой для гофрированной трубы Ø${clipDia(gof)}`);
   mb.lod('');
+  mb.det(!opt.full); // the holder is a small detail: only near the camera, cell by cell (core/mesh.js det)
   // the base: a plate B×C, height H − T under the seat
   if (opt.full) {
     // a step cut in the bottom in the middle (the drawing), the oval hole E×K through the plate, the groove of the dovetail on the −n side
@@ -230,6 +231,7 @@ export function clipModel(mb, c, u, gof, up, opt = {}) {
   ])
     arcBand(mb, at, dc, -0.75, 0.75, Ro, Ro + 1.2, t0, t1, 4, CLIP_COL);
   mb.lod('');
+  mb.det(false);
   return K;
 }
 /**

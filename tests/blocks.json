@@ -2379,5 +2379,17 @@
   ],
   "1242-duct-catalog-browser.test.js": [
     "hvac"
+  ],
+  "1260-golden-diff-sections.test.js": [
+    "samples",
+    "spec"
+  ],
+  "1250-lod-cells.test.js": [
+    "core",
+    "view3d"
+  ],
+  "1251-lod-far-browser.test.js": [
+    "view3d",
+    "furniture"
   ]
 }

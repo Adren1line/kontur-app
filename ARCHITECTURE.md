@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.212 — lod-cells, golden diff
+
+`meshes()` (`core/mesh.js`) режет группы hw и мелких деталей на ячейки 1500 мм (`lodC`), порог входа 4200 мм, выход ×1,12; `mb.det()`; `libModelPut` — модели до `LIB_SMALL` = 130 мм помечаются деталью; `lodApply` вызывается после сборки, `zoomExtents`, в срезах сборки и для `vwExtra`. `tools/golden.js`: разница по вхождениям одноимённых разделов, строки — мультимножества. `ui/hscroll.js` — стрелка сбрасывает инерцию. Тесты 1250, 1251, 1260; поправлены 910, 920, 763, 337, 1143 (порог видимости фурнитуры 3500 мм).
+
 ## v59.211 — duct-catalog
 
 `src/blocks/hvac/duct-catalog.js` — таблицы каталога НЕВАТОМ (длины и толщины фасонных частей, шаг и состав подвеса `nvHangStep` / `nvHangRows`, классы герметичности). Круглый отвод — один свип с митрованными кольцами и двумя группами сглаживания (`mb.sweep(..., alt)`, `mb.seams` в `core/mesh.js`), валик-шов `ringBand` только в ближнем LOD. `hvacQty` считает подвесы через `ductHangRows`. Эталон `tests/golden/villa.json` обновлён с согласия владельца. Тесты 1240–1242.

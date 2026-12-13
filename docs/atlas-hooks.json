@@ -4696,6 +4696,26 @@
       "from": "TASK-pf1"
     },
     {
+      "id": "nav-lod-far-details",
+      "target": {
+        "kind": "block",
+        "name": "view3d"
+      },
+      "title": "Упрощённый вид вдали: фурнитура и мелкие детали моделей рисуются только рядом с камерой",
+      "when": "3D тормозит на большой сцене (вилла: миллионы треугольников), нужно, чтобы мелкая деталь вдали не рисовалась, или новая деталь должна вдали пропадать",
+      "where": "core/mesh.js (`mb.lod('n'|'f')`, `mb.det(true)`, `meshes()` — разрезает группы hw и det на ячейки `LOD_CELL` 1500 мм, метка `lodC`; hw без lod становится 'n'), view3d/scene.js (`lodApply(extra)`, `lodOk`, `LOD_NEAR` 4200, `LOD_HYST` — у каждой ячейки своя сфера и свой порог), catalog/model-lib.js (`libModelPut`: модель до `LIB_SMALL` 130 мм — деталь `det`), plumbing/pipe-fit.js и plumbing/manifold-tece.js (`det` вокруг фитингов и концовок), electrical/conduit-clips.js (держатели), plumbing/manifold.js (`mfMerge` переносит lod / det / hw)",
+      "how": "новая мелкая деталь: `mb.det(true)` … `mb.det(false)` вокруг её построения (пустой lod становится 'n', явный 'f' остаётся, в лёгкой сборке деталь не отбрасывается); фурнитура — `mb.hw(true)`, отдельно lod не нужен. Группы hw / det режутся на ячейки, и каждая ячейка видна, когда камера ближе LOD_NEAR к её сфере (выход — с запасом ×1,12, без мигания). Корпус и его упрощённый заменитель ('f', напр. `dr3Box`) в ячейки не режутся — они переключаются целиком. Рентген мебели держит hw на любом расстоянии. Объекты инженерного вида (`vwExtra`) обрабатываются тем же `lodApply(X.extra)`. Копируя меши в другой построитель через `tri3` / `raw`, переноси `lod`, `det`, `hw` (как `mfMerge`), иначе деталь окажется «всегда видна».",
+      "tests": [
+        "1250-lod-cells",
+        "1251-lod-far-browser"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true,
+      "from": "TASK-lod1"
+    },
+    {
       "id": "nav-building-floor-parts",
       "target": {
         "kind": "block",

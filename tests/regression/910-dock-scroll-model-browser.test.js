@@ -104,7 +104,10 @@
       ok(line.every(x => x.w > 0), 'a button of the collapsed panel is not shown ' + JSON.stringify(line));
       ok(line.every(x => Math.abs(x.c - line[0].c) <= 1.5), 'buttons of the collapsed panel are not in one line ' + JSON.stringify(line));
       ok(await pg.evaluate(() => !document.getElementById('tabsWrap').offsetWidth), 'the tab strip is shown in the collapsed panel');
-      // the collapsed tool row scrolls and ends at the last tool
+      // the collapsed tool row scrolls and ends at the last tool; on a desktop window the row fits (v59.201: it scrolls on a narrow screen),
+      // so the window is narrowed to 1100 px first, where the row is wider than the strip
+      await pg.setViewportSize({ width: 1100, height: 900 });
+      await pg.waitForTimeout(500);
       const tr = await pg.evaluate(() => {
         const t = document.getElementById('sceneTools');
         const last = [...t.querySelectorAll('.tool')].pop();

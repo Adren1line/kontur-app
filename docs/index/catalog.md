@@ -156,7 +156,7 @@ Database of the manufacturer models (records without geometry: section › type 
 | `libArtTokens` | 46 | — | The words of a row name that can be an article: at least 4 characters with a digit («763616», «173H9130.10», «POLO-KAL»), no trailing punct… |
 | `libModelFind` | 59 | э | The record of the model library for a row of the specification: by the article, by an article inside the name, by the exact name; null when… (shell 2) |
 
-### src/blocks/catalog/model-lib.js (240 строк)
+### src/blocks/catalog/model-lib.js (248 строк)
 
 Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into dist/models/<id>.kmb and, for hosts that limit the number of files or serve on…
 
@@ -176,8 +176,8 @@ Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into
 | `libModelWhen` | 189 | э | Promise of the decoded model: starts the load once (a model that is loading or loaded is not asked again); null for an unknown model or a f… (shell 2) |
 | `libModel` | 193 | э | The decoded model if it is ready, otherwise null (the load is started on the first call) (plumbing 14, furniture 3, heating 2, hvac 2, shell 2, electrical 1, network 1) |
 | `libModelReady` | 200 | э | True when the geometry of the model is loaded (cheap: no load is started) (plumbing 10, furniture 3, heating 2, hvac 2, electrical 1, shell 1) |
-| `libModelPut` | 208 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 14, furniture 3, heating 2, hvac 2, electrical 1, network 1, shell 1) |
-| `libModelInject` | 228 | — | Test hook: puts a decoded model into the cache without a download |
+| `libModelPut` | 210 | э | Puts the parts ids of a model into the mesh builder; map(x, y, z) → [x, y, z] places a point, flip reverses the winding (mirror), col (#rrg… (plumbing 14, furniture 3, heating 2, hvac 2, electrical 1, network 1, shell 1) |
+| `libModelInject` | 236 | — | Test hook: puts a decoded model into the cache without a download |
 
 ### src/blocks/catalog/skins.js (234 строк)
 

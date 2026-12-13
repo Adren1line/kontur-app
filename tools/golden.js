@@ -63,38 +63,81 @@ function normalise(raw) {
   return res;
 }
 
+/**
+ * Sections of a snapshot keyed by name. A name that repeats (two «Трубы» blocks) is kept apart by its occurrence: the second
+ * one is «Трубы #2», so no section is lost to a Map that keeps only the last of the same name.
+ */
+function sectionsOf(x) {
+  const m = new Map(), seen = new Map();
+  for (const s of x.spec) {
+    const n = (seen.get(s.section) || 0) + 1;
+    seen.set(s.section, n);
+    m.set(n > 1 ? `${s.section} #${n}` : s.section, s.rows);
+  }
+  return m;
+}
+
+/** Groups items by a key into lists (a key may hold several items: two rows of the same name and unit are both kept). */
+function groupBy(list, keyOf) {
+  const m = new Map();
+  for (const x of list) {
+    const k = keyOf(x);
+    if (!m.has(k)) m.set(k, []);
+    m.get(k).push(x);
+  }
+  return m;
+}
+
+/**
+ * The lines of the difference between two snapshots (`a` before, `b` after): every section, every row and every issue; a
+ * change of the number of rows or issues shows as added / removed lines, a repeated row or issue is counted each time.
+ * @param {{spec:Array, issues:string[]}} a the golden file
+ * @param {{spec:Array, issues:string[]}} b the new snapshot
+ * @returns {string[]} the lines (empty when nothing differs)
+ */
 function diff(a, b) {
   const L = [];
-  const secs = x => new Map(x.spec.map(s => [s.section, s.rows]));
-  const sa = secs(a), sb = secs(b);
+  const sa = sectionsOf(a), sb = sectionsOf(b);
   for (const k of new Set([...sa.keys(), ...sb.keys()])) {
     if (!sa.has(k)) { L.push(`  + section "${k}" (${sb.get(k).length} rows)`); continue; }
     if (!sb.has(k)) { L.push(`  - section "${k}" (${sa.get(k).length} rows)`); continue; }
-    const ra = new Map(sa.get(k).map(r => [r.name + '|' + r.u, r])), rb = new Map(sb.get(k).map(r => [r.name + '|' + r.u, r]));
-    for (const [key, r] of rb) {
-      const o = ra.get(key);
-      if (!o) L.push(`  [${k}] + ${r.name}: ${r.q} ${r.u}`);
-      else if (JSON.stringify(o) !== JSON.stringify(r)) L.push(`  [${k}] ~ ${r.name}: ${o.q} -> ${r.q} ${r.u}` + (o.sum !== r.sum || o.price !== r.price ? ` (price ${o.price}/${o.sum} -> ${r.price}/${r.sum})` : ''));
+    const ga = groupBy(sa.get(k), r => r.name + '|' + r.u), gb = groupBy(sb.get(k), r => r.name + '|' + r.u);
+    for (const key of new Set([...ga.keys(), ...gb.keys()])) {
+      const xa = ga.get(key) || [], xb = gb.get(key) || [];
+      for (let i = 0; i < Math.max(xa.length, xb.length); i++) {
+        const o = xa[i], r = xb[i];
+        if (!o) L.push(`  [${k}] + ${r.name}: ${r.q} ${r.u}`);
+        else if (!r) L.push(`  [${k}] - ${o.name}: ${o.q} ${o.u}`);
+        else if (JSON.stringify(o) !== JSON.stringify(r)) L.push(`  [${k}] ~ ${r.name}: ${o.q} -> ${r.q} ${r.u}` + (o.sum !== r.sum || o.price !== r.price ? ` (price ${o.price}/${o.sum} -> ${r.price}/${r.sum})` : ''));
+      }
     }
-    for (const [key, r] of ra) if (!rb.has(key)) L.push(`  [${k}] - ${r.name}: ${r.q} ${r.u}`);
   }
-  const ia = new Set(a.issues), ib = new Set(b.issues);
-  for (const i of ib) if (!ia.has(i)) L.push('  issue + ' + i);
-  for (const i of ia) if (!ib.has(i)) L.push('  issue - ' + i);
+  const ca = groupBy(a.issues, i => i), cb = groupBy(b.issues, i => i);
+  for (const msg of new Set([...ca.keys(), ...cb.keys()])) {
+    const na = (ca.get(msg) || []).length, nb = (cb.get(msg) || []).length;
+    for (let n = nb; n > na; n--) L.push('  issue + ' + msg);
+    for (let n = na; n > nb; n--) L.push('  issue - ' + msg);
+  }
   return L;
 }
 
-const cur = normalise(snapshotRaw());
-let bad = 0;
-fs.mkdirSync(gdir, { recursive: true });
-for (const [name, snap] of Object.entries(cur)) {
-  const f = path.join(gdir, name + '.json'), text = JSON.stringify(snap, null, 1) + '\n';
-  const rows = snap.spec.reduce((n, s) => n + s.rows.length, 0);
-  if (update) { fs.writeFileSync(f, text); console.log(`updated ${name}: ${rows} spec rows, ${snap.issues.length} issues`); continue; }
-  if (!fs.existsSync(f)) { bad++; console.log(`MISSING ${name} (run with --update)`); continue; }
-  if (fs.readFileSync(f, 'utf8') === text) { console.log(`ok ${name}: ${rows} spec rows, ${snap.issues.length} issues`); continue; }
-  bad++;
-  console.log(`DIFF ${name}:`);
-  console.log(diff(JSON.parse(fs.readFileSync(f, 'utf8')), snap).join('\n') || '  (formatting only)');
+function main() {
+  const cur = normalise(snapshotRaw());
+  let bad = 0;
+  fs.mkdirSync(gdir, { recursive: true });
+  for (const [name, snap] of Object.entries(cur)) {
+    const f = path.join(gdir, name + '.json'), text = JSON.stringify(snap, null, 1) + '\n';
+    const rows = snap.spec.reduce((n, s) => n + s.rows.length, 0);
+    if (update) { fs.writeFileSync(f, text); console.log(`updated ${name}: ${rows} spec rows, ${snap.issues.length} issues`); continue; }
+    if (!fs.existsSync(f)) { bad++; console.log(`MISSING ${name} (run with --update)`); continue; }
+    if (fs.readFileSync(f, 'utf8') === text) { console.log(`ok ${name}: ${rows} spec rows, ${snap.issues.length} issues`); continue; }
+    bad++;
+    console.log(`DIFF ${name}:`);
+    console.log(diff(JSON.parse(fs.readFileSync(f, 'utf8')), snap).join('\n') || '  (formatting only)');
+  }
+  process.exit(bad ? 1 : 0);
 }
-process.exit(bad ? 1 : 0);
+
+// required by a test (tests/regression/1260-…): only the functions above; run as a script — the comparison
+if (require.main === module) main();
+module.exports = { diff, normalise, parseSpec, snapshotRaw };
