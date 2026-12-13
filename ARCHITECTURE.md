@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.211 — duct-catalog
+
+`src/blocks/hvac/duct-catalog.js` — таблицы каталога НЕВАТОМ (длины и толщины фасонных частей, шаг и состав подвеса `nvHangStep` / `nvHangRows`, классы герметичности). Круглый отвод — один свип с митрованными кольцами и двумя группами сглаживания (`mb.sweep(..., alt)`, `mb.seams` в `core/mesh.js`), валик-шов `ringBand` только в ближнем LOD. `hvacQty` считает подвесы через `ductHangRows`. Эталон `tests/golden/villa.json` обновлён с согласия владельца. Тесты 1240–1242.
+
 ## v59.210 — help-store, qr
 
 `views/help-store.js` (`S.x.help`, ключи позиций `m:` / `a:` / `n:`, `e:<id>`), склад файлов `S.x.files` рядом с `S.x.pics` (`pic-store.js`), `views/qr.js` (ISO 18004, байтовый режим, версии 1–10), `ui/help-ui.js`, страница `#help=<ключ>` (`helpBoot`), `meta.docs`. Тесты 1230–1232.

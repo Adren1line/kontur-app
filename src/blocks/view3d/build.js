@@ -57,7 +57,7 @@ import {
 import { ASSETS, hex2rgb, skinsState } from '../catalog/index.js';
 import { commandsState, finishIf, selEnts } from '../commands/index.js';
 import { DEF_MODS, LCD, blkMeshes, defBlk, lightMesh, panelMeshes, wireColor, wireEng3D } from '../electrical/index.js';
-import { ductDetails3, ductPath3, flexBuild, hvShade, penetrationMesh, rectDuctBody } from '../hvac/index.js';
+import { ductBody3, ductDetails3, ductPath3, flexBuild, hvShade, penetrationMesh } from '../hvac/index.js';
 import { DEVK, devF, ductW, rgbHex, sizeWH, sysOf } from '../routing/index.js';
 import { renderSpec } from '../spec/index.js';
 import { esc, log } from '../uikit/index.js';
@@ -303,7 +303,7 @@ export function buildDuct3(e, trans = []) {
     body[i] = b;
   }
   // a rectangular duct: one body with mitred corners (nothing past the elbows)
-  if (e.shape === 'rect') rectDuctBody(mb, body, W, Hh, col);
+  if (e.shape === 'rect') ductBody3(mb, body, W, Hh, col);
   if (e.shape !== 'rect') {
     const ends = [
       [e.from, 0],
@@ -312,12 +312,7 @@ export function buildDuct3(e, trans = []) {
       const d = id != null ? byId(id) : null;
       return d && d.type === 'dev' && Math.abs(d.z - z) > 1 ? [pts[i][0], pts[i][1], d.z - 15] : null;
     });
-    mb.sweep(
-      roundPath([...(ends[0] ? [ends[0]] : []), ...body, ...(ends[1] ? [ends[1]] : [])], rr * 1.5).pts,
-      rr,
-      col,
-      18
-    );
+    ductBody3(mb, [...(ends[0] ? [ends[0]] : []), ...body, ...(ends[1] ? [ends[1]] : [])], 2 * rr, 0, col, rr, ins);
   }
   [
     [e.from, 0],

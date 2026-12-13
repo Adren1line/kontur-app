@@ -28,6 +28,7 @@
     "src/blocks/hvac/clim-detail.js",
     "src/blocks/hvac/clim-ports.js",
     "src/blocks/hvac/dist-box.js",
+    "src/blocks/hvac/duct-catalog.js",
     "src/blocks/hvac/duct-fittings.js",
     "src/blocks/hvac/duct-joints.js",
     "src/blocks/hvac/duct-penetrations.js",

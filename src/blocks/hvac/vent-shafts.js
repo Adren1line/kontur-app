@@ -100,17 +100,17 @@ function gvSheet(e) {
   const L = vsLayout(e);
   return gvSheetBySide(Math.max(L.W, L.D), e.ins === 'fire');
 }
-/** Sheet thickness, mm, of a galvanised channel by its larger side (a shaft and a rigid duct alike); ≥ 0,8 when fire-rated. */
-export function gvSheetBySide(side, fire) {
+/** Sheet thickness, mm, of a galvanised channel by its larger side; ≥ 0,8 when fire-rated. */
+function gvSheetBySide(side, fire) {
   const t = side <= 250 ? 0.5 : side <= 1000 ? 0.7 : side <= 2000 ? 0.9 : 1.2;
   return fire ? Math.max(t, 0.8) : t;
 }
 /**
  * Rows of the joints between sections of a galvanised channel with the perimeter P_ (m) and the given number of
  * joints, as in a shaft: the bus joint (rail 20 + corner pieces + clips), the angle flanges, or the seam; plus the
- * sealant. [{ k, name, u, q }] — the shaft and the rigid rectangular duct count them the same way.
+ * sealant. [{ k, name, u, q }].
  */
-export function gvJointRows(P_, joints, join) {
+function gvJointRows(P_, joints, join) {
   const rows = [];
   const R = x => Math.round(x * 10) / 10;
   if (join === 'rail' || !join) {

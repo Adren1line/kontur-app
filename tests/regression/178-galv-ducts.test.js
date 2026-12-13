@@ -85,8 +85,8 @@ setTimeout(() => {
     });
     const rq = rows(dr);
     ok(
-      rq.some(n => /1250/.test(n) && /t=0,7/.test(n)),
-      'rect bars of 1.25 m: ' + rq
+      rq.some(n => /L = 1500/.test(n) && /t=0,7/.test(n)),
+      'rect bars of 1.5 m (the rail): ' + rq
     );
     ok(
       rq.some(n => /Шина/.test(n)) && rq.some(n => /Уголок/.test(n)) && rq.some(n => /клипс/.test(n)),

@@ -236,7 +236,14 @@ function ventLinkBuild(l) {
       : secA.d >= secB.d
         ? secA
         : secB;
-  const legOf = deg => Math.max(40, elbowLeg({ ...bigSec, ins }, true) * Math.tan((deg * Math.PI) / 360));
+  // a round elbow is the segmented one (R = 1.5·D, duct-catalog.js): its leg comes from the angle; a rectangular leg grows with tg(θ/2)
+  const legOf = deg =>
+    Math.max(
+      40,
+      bigSec.shape === 'rect'
+        ? elbowLeg({ ...bigSec, ins }, true) * Math.tan((deg * Math.PI) / 360)
+        : elbowLeg({ ...bigSec, ins }, true, deg)
+    );
   const diff = !sameSec(secA, secB);
   const base = {
     mode: l.mode,

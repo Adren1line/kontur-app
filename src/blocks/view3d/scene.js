@@ -361,7 +361,7 @@ function dedupGeometry(m) {
   const u = new Uint32Array(m.pos.buffer, m.pos.byteOffset, n);
   let h = 2166136261;
   for (let i = 0; i < n; i++) h = Math.imul(h ^ u[i], 16777619);
-  const key = n + '|' + (m.smooth ? 1 : 0) + '|' + (m.crease || 0) + '|' + h;
+  const key = n + '|' + (m.smooth ? 1 : 0) + '|' + (m.crease || m.seam || 0) + '|' + h;
   const list = DEDUP.get(key) || [];
   for (const g of list) {
     const a = g.userData.src;
@@ -374,7 +374,7 @@ function dedupGeometry(m) {
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
-  if (m.smooth) geo.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease), 3));
+  if (m.smooth) geo.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease || m.seam), 3));
   else geo.computeVertexNormals();
   geo.userData.dk = key;
   geo.userData.refs = 1;
@@ -433,7 +433,7 @@ export function meshGroup(meshes, opts = {}) {
     if (!geo) {
       geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
-      if (m.smooth) geo.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease), 3));
+      if (m.smooth) geo.setAttribute('normal', new THREE.BufferAttribute(smoothNormals(m.pos, m.crease || m.seam), 3));
       else geo.computeVertexNormals();
       if (m.uv) geo.setAttribute('uv', new THREE.BufferAttribute(m.uv, 2));
       if (opts.shared) opts.shared.set(m, geo);

@@ -12,7 +12,7 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2424 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1288 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1283 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 
 ## guardChange
@@ -31,7 +31,7 @@
 |---|---|---|---|
 | 5 | (встроена) | src/blocks/building/walls/walls.js:1562 | building |
 | 50 (по умолчанию) | xAfterAdd (src/blocks/checks/validation.js:149) | src/blocks/checks/validation.js:158 | checks |
-| 60 | (встроена) | src/blocks/hvac/vent-links.js:440 | hvac |
+| 60 | (встроена) | src/blocks/hvac/vent-links.js:447 | hvac |
 | 62 | (встроена) | src/blocks/electrical/level-risers.js:213 | null |
 
 ## afterRestore

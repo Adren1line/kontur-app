@@ -16,6 +16,8 @@ import { aclD, aclZ } from './ac-lines.js';
 import { avFc, avFcDrawn, avSlabU, hvHooksAv } from './air-calc.js';
 import { acDim, acZ } from './air-conditioners.js';
 import { hvSpigots } from './air-units.js';
+import { nvCapRectH, nvCapRound, nvHangRows, nvHangStep } from './duct-catalog.js';
+import { ductTurns } from './duct-fittings.js';
 import { ductJoints3, flexTrace } from './duct-joints.js';
 import { ductWallCrossings, penetrationRows, wallPassKind } from './duct-penetrations.js';
 import { isPvc } from './pvc-ducts.js';
@@ -475,6 +477,25 @@ export function hvacClashIssues(add_) {
     }
 }
 
+/**
+ * Hangers of a rigid duct by the step of СП 73.13330.2016 (6 m round up to Ø630 / rectangular up to the perimeter 1600,
+ * else 4 m / 3 m; 4.5 m on a vertical piece) and the set of a hanger (clamp or traverse with studs): [{ name, u, q }].
+ * Where the norm asks for it, one more hanger at every turn.
+ * @param {object} e the duct
+ */
+function ductHangRows(e) {
+  const sec = e.shape === 'rect' ? { shape: 'rect', w: +e.w, hh: +e.hh } : { shape: 'round', d: +e.d };
+  const H = nvHangStep(sec, false);
+  const n = Math.ceil(plen(e.pts) / H.step - 1e-9) + (H.extra ? ductTurns(e).length : 0);
+  return nvHangRows(sec, Math.max(1, n)).map(r => ({ name: r.name, u: r.u, q: r.q }));
+}
+/** The catalogue length of the cap of a duct end for its name: round «, L=50 мм» (НЕВАТОМ стр. 34), rectangular «, H=75 мм» (стр. 21). */
+function capDim(e) {
+  if (isPvc(e) || e.flex) return '';
+  return e.shape === 'rect'
+    ? `, H=${nvCapRectH(e.join, +e.w, +e.hh)} мм`
+    : `, L=${nvCapRound(+e.d).L} мм, t=${String(nvCapRound(+e.d).t).replace('.', ',')} мм`;
+}
 const HC_GRP = ['Фасонные части', 'Изоляция', 'Крепёж', 'Проходки', 'Гибкие вставки'];
 const hcSizeTxt = s => {
   const w = sizeWH(s);
@@ -500,8 +521,11 @@ export function hvacQty() {
       sy = e.sys || '';
     if (e.ins > 0)
       put('Изоляция', `Изоляция воздуховодов ${e.ins} мм`, 'м²', (ductPerim(e) * ductLen(e)) / 1000, [e.id]);
-    if (plen(e.pts) > 0 && !isPvc(e))
-      put('Крепёж', 'Подвес воздуховода (шаг 1,5 м)', 'шт', Math.ceil(plen(e.pts) / 1500 - 1e-9), [e.id]);
+    if (plen(e.pts) > 0 && !isPvc(e)) {
+      if (e.flex || /Гибкий|Полужёсткий/.test(e.mat || ''))
+        put('Крепёж', 'Подвес воздуховода (шаг 1,5 м)', 'шт', Math.ceil(plen(e.pts) / 1500 - 1e-9), [e.id]);
+      else for (const r of ductHangRows(e)) put('Крепёж', r.name, r.u, r.q, [e.id]);
+    }
     for (const [p, id] of [
       [e.pts[0], e.from],
       [e.pts[e.pts.length - 1], e.to]
@@ -546,7 +570,7 @@ export function hvacQty() {
           );
         }
       } else if (!hit.length && !hcDev(id) && !hcUnitNear(vis, p))
-        put('Фасонные части', `Заглушка ${st} · ${sy}`, 'шт', 1, [e.id]);
+        put('Фасонные части', `Заглушка ${st}${capDim(e)} · ${sy}`, 'шт', 1, [e.id]);
     }
   }
   // passes through walls: a hole drilled / cut in a block or monolithic wall, a framed opening in a framed one, foam

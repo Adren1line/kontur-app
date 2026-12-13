@@ -42,6 +42,7 @@ import {
   dbSpigotFlows,
   dbSpigotsL
 } from './dist-box.js';
+import { NV_FIT_D, nvRedL, nvSheetRound, nvTeeL } from './duct-catalog.js';
 import { ductTransition3 } from './duct-fittings.js';
 import {
   RF_KIND,
@@ -138,7 +139,7 @@ const AHU_CAT = {
 const SIL_D = [100, 125, 160, 200, 250, 315];
 const SIL_L = [600, 900, 1200];
 /** Diameters of the fittings. */
-const FIT_D = [100, 125, 160, 200, 250, 315];
+const FIT_D = NV_FIT_D;
 const silOuter = d => d + (d <= 125 ? 100 : 100);
 const HV_KIND = {
   ahu: 'Приточно-вытяжная установка',
@@ -183,8 +184,12 @@ const silName = e => {
     : `Шумоглушитель CSR ${+e.d || 160}/${+e.L || 900}`;
 };
 /** A reducer: the length of the cone by the difference of the diameters; a tee: the branch plus the collars. */
-const redLen = e => Math.max(100, Math.round(Math.abs((+e.d || 200) - (+e.d2 || 160)) * 1.2 + 80));
-const teeLen = e => Math.round((+e.d2 || 160) * (+e.ang === 45 ? 1.5 : 1) + 120);
+const redLen = e => nvRedL(+e.d || 200, +e.d2 || 160, !!e.one).L;
+const teeLen = e => nvTeeL(+e.d2 || 160, e.pants ? pantsA(e) : +e.ang);
+/** A reducer with one straight generatrix: the outlet axis is shifted by half the difference of the diameters, mm. */
+const redShift = e => (e.one ? ((+e.d || 200) - (+e.d2 || 160)) / 2 : 0);
+/** Angle α of a «штаны» branch from the run axis, degrees: 30 (default, as the scheme) or 45 (НЕВАТОМ стр. 42: L min 30° = 2·D1 + 100, 45° = 1,5·D1 + 100; the branches are symmetric about the axis). */
+const pantsA = e => (+e.pa === 45 ? 45 : 30);
 export function hvDim(e) {
   if (e.kind === 'dbox') return dbDim(e);
   if (isRF(e.kind)) return rfDim(e);
@@ -276,7 +281,16 @@ function hvSpigotsRaw(e) {
   } else if (e.kind === 'red') {
     out.push(
       { x: -L / 2 - 40, y: 0, z: 0, dir: [-1, 0, 0], d: +e.d || 200, role: 'in', sys: e.sys || null, n: 'Большой Ø' },
-      { x: L / 2 + 40, y: 0, z: 0, dir: [1, 0, 0], d: +e.d2 || 160, role: 'out', sys: e.sys || null, n: 'Малый Ø' }
+      {
+        x: L / 2 + 40,
+        y: redShift(e),
+        z: 0,
+        dir: [1, 0, 0],
+        d: +e.d2 || 160,
+        role: 'out',
+        sys: e.sys || null,
+        n: 'Малый Ø'
+      }
     );
   } else if (e.kind === 'tee') {
     const d = +e.d || 200,
@@ -284,6 +298,18 @@ function hvSpigotsRaw(e) {
     const a45 = +e.ang === 45,
       bl = d / 2 + 90;
     const bd = a45 ? [Math.SQRT1_2, Math.SQRT1_2, 0] : [0, 1, 0];
+    if (e.pants) {
+      // «штаны»: the run splits into two branches D1 symmetric about the axis
+      const ca = Math.cos((pantsA(e) * Math.PI) / 180),
+        sa = Math.sin((pantsA(e) * Math.PI) / 180),
+        k = L / 2 + 40;
+      out.push(
+        { x: -L / 2 - 40, y: 0, z: 0, dir: [-1, 0, 0], d, role: 'in', sys: e.sys || null, n: 'Вход' },
+        { x: k * ca, y: -k * sa, z: 0, dir: [ca, -sa, 0], d: d2, role: 'out', sys: e.sys || null, n: 'Ветвь 1' },
+        { x: k * ca, y: k * sa, z: 0, dir: [ca, sa, 0], d: d2, role: 'br', sys: e.sys || null, n: 'Ветвь 2' }
+      );
+      return out;
+    }
     out.push(
       { x: -L / 2 - 40, y: 0, z: 0, dir: [-1, 0, 0], d, role: 'in', sys: e.sys || null, n: 'Вход' },
       { x: L / 2 + 40, y: 0, z: 0, dir: [1, 0, 0], d, role: 'out', sys: e.sys || null, n: 'Проход' },
@@ -394,9 +420,11 @@ export function hvLabel(e, short) {
     return `${e.name ? e.name + ' · ' : ''}${a.n}\n${q}`;
   }
   if (e.kind === 'sil') return silName(e);
-  if (e.kind === 'red') return `Переход ø${+e.d || 200}/ø${+e.d2 || 160}`;
+  if (e.kind === 'red') return `Переход ø${+e.d || 200}/ø${+e.d2 || 160}${e.one ? ' односторонний' : ''}`;
   if (e.kind === 'tee')
-    return `${e.cross ? 'Крестовина' : 'Тройник'} ø${+e.d || 200}/ø${+e.d2 || 160}${+e.ang === 45 ? ' 45°' : ''}`;
+    return e.pants
+      ? `Тройник «штаны» ø${+e.d || 200}/ø${+e.d2 || 160}/ø${+e.d2 || 160}`
+      : `${e.cross ? 'Крестовина' : 'Тройник'} ø${+e.d || 200}/ø${+e.d2 || 160}${+e.ang === 45 ? ' 45°' : ''}`;
   const s = plenSlot(e);
   const [L, W] = hvDim(e);
   const wall = e.mount === 'wall';
@@ -520,14 +548,18 @@ function hvBuild(e, mb) {
         [
           [-L / 2 - 40, 0, 0],
           [-L / 2, 0, 0],
-          [L / 2, 0, 0],
-          [L / 2 + 40, 0, 0]
+          [L / 2, redShift(e), 0],
+          [L / 2 + 40, redShift(e), 0]
         ],
         [r1, r1, r2, r2],
         col,
         28
       );
-    else {
+    else if (e.pants) {
+      const [qi, ...qs] = SP;
+      mb.tube([qi.x, qi.y, 0], [0, 0, 0], r1, col, 28);
+      for (const q of qs) mb.tube([0, 0, 0], [q.x, q.y, 0], q.d / 2, col, 24);
+    } else {
       mb.tube([-L / 2 - 40, 0, 0], [L / 2 + 40, 0, 0], r1, col, 28);
       for (const q of SP.filter(q => q.role === 'br')) mb.tube([0, 0, 0], [q.x, q.y, 0], q.d / 2, col, 24);
     }
@@ -819,7 +851,8 @@ function hvDraw(e, color, o, ghost) {
           const l = hvDim(e)[0] / 2,
             a = (+e.d || 200) / 2,
             b = (+e.d2 || 160) / 2;
-          return [LP(e, -l, -a), LP(e, l, -b), LP(e, l, b), LP(e, -l, a)];
+          const sh = redShift(e);
+          return [LP(e, -l, -a), LP(e, l, sh - b), LP(e, l, sh + b), LP(e, -l, a)];
         })()
       : hvPoly(e);
   pathPoly(poly);
@@ -972,7 +1005,7 @@ function hvDraw(e, color, o, ghost) {
             : e.kind === 'red'
               ? `ø${+e.d || 200}/ø${+e.d2 || 160}`
               : e.kind === 'tee'
-                ? `${e.cross ? '✚' : 'T'} ø${+e.d || 200}/ø${+e.d2 || 160}`
+                ? `${e.pants ? 'Y' : e.cross ? '✚' : 'T'} ø${+e.d || 200}/ø${+e.d2 || 160}`
                 : e.kind === 'dbox'
                   ? `${e.sys ? e.sys + ' · ' : ''}${fmt(L)}×${fmt(W)}×${fmt(hvDim(e)[2])}`
                   : `${fmt(L)}×${fmt(W)}`;
@@ -1220,9 +1253,23 @@ XT.hvu = {
                         [45, '45°']
                       ]
                     ],
-                    ['Крестовина (два ответвления)', 'cross', 'b']
+                    ['Крестовина (два ответвления)', 'cross', 'b'],
+                    ['Штаны (две ветви Ø ответвления)', 'pants', 'b'],
+                    ...(e.pants
+                      ? [
+                          [
+                            'Угол ветви α от оси',
+                            'pa',
+                            's',
+                            [
+                              [30, '30°'],
+                              [45, '45°']
+                            ]
+                          ]
+                        ]
+                      : [])
                   ]
-                : []),
+                : [['Односторонний (одна образующая прямая)', 'one', 'b']]),
               ['Система', 'sys', 's', sysOpts],
               ['Отметка оси, мм', 'z', 'n'],
               ['Поворот, °', 'rotd', 'n']
@@ -1350,7 +1397,10 @@ XT.hvu = {
       const r = rfSpec(e);
       one(r.k, r.name);
     } else if (e.kind === 'red' || e.kind === 'tee')
-      one(`hvfit${e.kind}${e.d}-${e.d2}-${e.ang || 90}-${e.cross ? 1 : 0}`, hvLabel(e) + ', оцинкованная сталь');
+      one(
+        `hvfit${e.kind}${e.d}-${e.d2}-${e.ang || 90}-${e.cross ? 1 : 0}${e.pants ? 'p' + pantsA(e) : ''}${e.one ? 'o' : ''}`,
+        `${hvLabel(e)}, оцинкованная сталь, t=${String(nvSheetRound(Math.max(+e.d || 200, +e.d2 || 160), true)).replace('.', ',')} мм`
+      );
     else if (e.kind === 'sil') {
       const rs = hvSec(e, 'io', 'Ø' + (+e.d || 160));
       if (rs.shape === 'rect')

@@ -10,7 +10,25 @@
  * commands. The run of a part is along the local x, the width of a rectangular section across it (y), the height up (z).
  */
 import { fmt } from '../../core/geom.js';
-import { ductTransition3, rectDuctBody } from './duct-fittings.js';
+import {
+  NV_BEND_RECT,
+  NV_JOG_END,
+  NV_TAP,
+  NV_TAP_RECT,
+  NV_TEE_RECT,
+  nvBendRectR,
+  nvCapRectH,
+  nvFlange,
+  nvJogL,
+  nvPerim,
+  nvRectRedL,
+  nvRrp,
+  nvSheetRect,
+  nvSheetRound,
+  nvTapIsRound,
+  nvTapRound
+} from './duct-catalog.js';
+import { ductTransition3, rectDuctBody, rectJoinName } from './duct-fittings.js';
 import { busJoint3 } from './vent-shafts.js';
 
 /** The names of the kinds of rectangular fittings. */
@@ -72,40 +90,172 @@ function rfShift(e) {
   if (e.ecc === 'side') return { y: (secW(b) - secW(a)) / 2, z: 0 };
   return { y: 0, z: 0 };
 }
-/** Leg of a rectangular elbow: from the corner to the end of the body, mm. */
-const bendLeg = e => Math.round((e.plane === 'v' ? num(e.hh, 200) : num(e.w, 400)) / 2 + 100);
+/** Dimension of the elbow section in the plane of the turn (НЕВАТОМ «фасонная сторона» A), mm. */
+const bendA = e => (e.plane === 'v' ? num(e.hh, 200) : num(e.w, 400));
+/** Form of a rectangular elbow: '' — with shelves (a mitred corner), 'rad' — with a radius, 'rrp' — even flow with the vanes. */
+const bendForm = e => (e.kind === 'rbend' && (e.form === 'rad' || e.form === 'rrp') ? e.form : '');
+/** Inner radius R of an elbow, mm (0 with shelves): not under the catalogue minimum (120 for 90°, 290 for 45°); РРП — 150 / 300 by A. */
+const bendR = e =>
+  bendForm(e) === 'rrp'
+    ? nvRrp(bendA(e)).R
+    : bendForm(e) === 'rad'
+      ? Math.max(nvBendRectR(e.ang), num(e.r, nvBendRectR(e.ang)))
+      : 0; // with shelves the inner corner is sharp (НЕВАТОМ стр. 22), the outer wall is the arc of radius A
+/** Shelf H1 / H2 of an elbow, mm: with shelves — not under 50 (a stored part without H keeps the old 100, new parts get 50 from rfDefaults); with a radius — not under 30; РРП — none. */
+const bendH = (e, v) => {
+  const f = bendForm(e);
+  if (f === 'rrp') return 0;
+  return f === 'rad'
+    ? Math.max(NV_BEND_RECT.legMin, num(v, NV_BEND_RECT.legMin))
+    : Math.max(NV_BEND_RECT.shelfMin, num(v, 100));
+};
+/** Turn angle of an elbow, radians. */
+const bendTh = e => ((+e.ang === 45 ? 45 : 90) * Math.PI) / 180;
+/**
+ * Legs of a rectangular elbow, mm: from the corner (the intersection of the axes) to the inlet and to the outlet end of the
+ * body. With shelves — half of A + the shelf; with a radius — the tangent R_axis·tg(θ/2) + the shelf, R_axis = R + A/2.
+ */
+const bendLegs = e => {
+  const A = bendA(e),
+    k = (bendR(e) + A / 2) * Math.tan(bendTh(e) / 2);
+  return [Math.round(k + bendH(e, e.h1)), Math.round(k + bendH(e, e.h2))];
+};
+/** Axis path of an elbow in the local frame: the points of the body from the inlet end to the outlet end (arc by chords for a radius). */
+function bendPath(e) {
+  const [li, lo] = bendLegs(e),
+    o = outVec(e);
+  const A0 = [-li, 0, 0],
+    B0 = [o[0] * lo, o[1] * lo, o[2] * lo];
+  const th = bendTh(e),
+    Ra = bendR(e) + bendA(e) / 2,
+    k = Ra * Math.tan(th / 2),
+    n = Math.max(3, Math.ceil(th / ((7.5 * Math.PI) / 180)));
+  const nv = [0, o[1], o[2]].map(x => x); // the side the elbow turns to (perpendicular to the inlet axis)
+  const nl = Math.hypot(...nv) || 1;
+  const pts = [A0, [-k, 0, 0]];
+  for (let j = 1; j < n; j++) {
+    const f = (th * j) / n;
+    pts.push([-k + Ra * Math.sin(f), (nv[1] / nl) * Ra * (1 - Math.cos(f)), (nv[2] / nl) * Ra * (1 - Math.cos(f))]);
+  }
+  pts.push([o[0] * k, o[1] * k, o[2] * k], B0);
+  return pts;
+}
+/** Dimension of a jog in the plane of the offset (НЕВАТОМ «фасонная сторона» A): height for a vertical jog, width for a horizontal one. */
+const jogA = e => (e.plane === 'v' ? num(e.hh, 200) : num(e.w, 400));
+/** Whether the tee part is a tap (a wall tap of НЕВАТОМ: straight, «Сапог», collar), not a tee in the run. */
+const isTap = e => e.kind === 'rtee' && !!NV_TAP[e.tap];
+/** Section of a tap: round (01–03 of the round taps) or the rectangular part section; H, A1 of a tap, mm. */
+function tapSec(e) {
+  return nvTapIsRound(e.tap)
+    ? { shape: 'round', d: num(e.d2, 160) }
+    : { shape: 'rect', w: num(e.w, 400), hh: num(e.hh, 200) };
+}
+/** Tap height H (stub length from the main's wall), mm: from the round table or the rect minimum / entered value. */
+const tapH = e =>
+  nvTapIsRound(e.tap)
+    ? nvTapRound(num(e.d2, 160)).H
+    : Math.max(e.tap === 'bootr' ? NV_TAP_RECT.rBoot + NV_TAP_RECT.straight : 0, num(e.th, NV_TAP_RECT.h));
+/** Tap width along the main A1, mm (not less than the catalogue minimum). */
+const tapA1 = e =>
+  Math.max(/boot/.test(e.tap || '') ? NV_TAP_RECT.a1MinBoot : NV_TAP_RECT.a1Min, num(e.a1, NV_TAP_RECT.a1));
+/** Tap bend radius R of the boot, mm (not less than the catalogue minimum). */
+const tapR = e => Math.max(NV_TAP_RECT.rBoot, num(e.r, NV_TAP_RECT.rBoot));
+/** Axis path of a tap's stub from the wall of the main (the origin) to the spigot: straight out, to the side or up / down. */
+function tapPath(e) {
+  const s_ = +e.sgn < 0 ? -1 : 1,
+    H = tapH(e);
+  return e.side === 'top'
+    ? [
+        [0, 0, 0],
+        [0, 0, s_ * H]
+      ]
+    : [
+        [0, 0, 0],
+        [0, s_ * H, 0]
+      ];
+}
+/** The reach of the foot of a «Сапог» along the main, mm: the radius R (≥ 150) or the bevel L (default — the height H); 0 for the others. */
+function tapReach(e) {
+  if (e.tap === 'bootr') return tapR(e);
+  return e.tap === 'bootb' || e.tap === 'bootc' ? num(e.ls, tapH(e)) : 0;
+}
+/**
+ * The body of a «Сапог» (НЕВАТОМ стр. 20): a stub whose section grows towards the wall — one face is a quarter circle of radius R
+ * (bootr) or a slanted plane of reach L (bootb, bootc), the other three are straight; slices along the stub, the near face
+ * runs back by `reach` at the foot. The spigot side (t = 1) is the section w × hh.
+ */
+function bootBody(mb, e, sc, col) {
+  const s_ = +e.sgn < 0 ? -1 : 1,
+    H = tapH(e),
+    reach = tapReach(e),
+    N = e.tap === 'bootr' ? 12 : 1;
+  const ext = t => {
+    if (e.tap !== 'bootr') return reach * (1 - t);
+    const u = 1 - t; // 1 at the foot, 0 at the top
+    return reach * (1 - Math.sqrt(Math.max(0, 1 - u * u)));
+  };
+  const ring = k => {
+    const t = k / N,
+      y = s_ * H * t,
+      x0 = -sc.w / 2 - ext(t),
+      x1 = sc.w / 2,
+      z = sc.hh / 2;
+    return [
+      [x0, y, -z],
+      [x1, y, -z],
+      [x1, y, z],
+      [x0, y, z]
+    ];
+  };
+  for (let k = 0; k < N; k++) {
+    const A = ring(k),
+      B = ring(k + 1);
+    for (let j = 0; j < 4; j++) {
+      const j2 = (j + 1) % 4;
+      mb.tri3(col, A[j], A[j2], B[j2]);
+      mb.tri3(col, A[j], B[j2], B[j]);
+    }
+  }
+}
+/** Diameter of the main duct of a collar tap, mm (the collar goes round it). */
+const tapDm = e => num(e.dm, nvTapIsRound(e.tap) ? num(e.d2, 160) : 250);
 /** Length of the body of the part along the run (the part between the stubs), mm. */
 function rfLen(e) {
   const a = rfSecA(e),
     b = rfSecB(e);
   switch (e.kind) {
     case 'rred':
-      return Math.max(250, Math.round(2 * Math.max(Math.abs(a.w - b.w), Math.abs(a.hh - b.hh))));
     case 'rrc':
-      return Math.max(250, Math.round(1.5 * Math.abs(Math.max(a.w, a.hh) - b.d)));
+      // НЕВАТОМ стр. 24: L = 300 мм при периметре перехода до 2500 мм, иначе 500
+      return nvRectRedL(Math.max(nvPerim(a), nvPerim(b)));
     case 'rflg':
       return 120;
     case 'rjog':
-      return Math.max(400, Math.abs(Math.round(+e.off || 200)) + 300);
+      // НЕВАТОМ стр. 26: L по таблице (A, T) и прямые концы H, H1 ≥ 30
+      return nvJogL(jogA(e), Math.abs(Math.round(+e.off || 200))) + 2 * NV_JOG_END;
     case 'rbend':
-      return 2 * bendLeg(e);
+      return bendLegs(e)[0] + bendLegs(e)[1];
     case 'rtee':
-      return Math.max(300, secW(rfSecBr(e)) + 120);
+      if (isTap(e)) return tapH(e);
+      // НЕВАТОМ стр. 25: L = ширина ответвления + H + H1 (H = H1 = 100 по умолчанию)
+      return secW(rfSecBr(e)) + 2 * Math.max(NV_TEE_RECT.hMin, num(e.th, NV_TEE_RECT.h));
+    case 'rcap':
+      return nvCapRectH(e.join, a.w, a.hh);
     default:
       return 100;
   }
 }
 /** Distance from the point of the part to its inlet spigot (along −x), mm. */
 export function rfInOff(e) {
-  return (e.kind === 'rbend' ? bendLeg(e) : rfLen(e) / 2) + EXT;
+  return (e.kind === 'rbend' ? bendLegs(e)[0] : rfLen(e) / 2) + EXT;
 }
 /** Body size in the local frame for the units' contract: [length, depth in the plan, height]. */
 export function rfDim(e) {
   const a = rfSecA(e),
     b = rfSecB(e);
   if (e.kind === 'rbend') {
-    const lg = bendLeg(e);
-    return [2 * lg, e.plane === 'v' ? a.w : Math.round(2 * lg), a.hh];
+    const [li, lo] = bendLegs(e);
+    return [li + lo, e.plane === 'v' ? a.w : li + lo, a.hh];
   }
   if (e.kind === 'rtee') return [rfLen(e), a.w + 2 * (secW(rfSecBr(e)) + 150), a.hh];
   if (e.kind === 'rjog') return [rfLen(e), a.w + (e.plane === 'v' ? 0 : Math.abs(+e.off || 200)), a.hh];
@@ -126,9 +276,30 @@ export function rfSpigotsL(e) {
     L = rfLen(e);
   const sp = (x, y, z, dir, s, role, n) => ({ x, y, z, dir, ...sf(s), role, sys, n });
   if (e.kind === 'rbend') {
-    const lg = bendLeg(e) + EXT,
+    const [li, lo] = bendLegs(e),
       o = outVec(e);
-    return [sp(-lg, 0, 0, [-1, 0, 0], a, 'in', 'Вход'), sp(o[0] * lg, o[1] * lg, o[2] * lg, o, a, 'out', 'Выход')];
+    return [
+      sp(-li - EXT, 0, 0, [-1, 0, 0], a, 'in', 'Вход'),
+      sp(o[0] * (lo + EXT), o[1] * (lo + EXT), o[2] * (lo + EXT), o, a, 'out', 'Выход')
+    ];
+  }
+  if (isTap(e)) {
+    // a tap stands on the wall of a main: one spigot at the tip of its stub, looking out
+    const P = tapPath(e),
+      t = P[P.length - 1],
+      p = P[P.length - 2];
+    const d = Math.hypot(t[0] - p[0], t[1] - p[1], t[2] - p[2]) || 1;
+    return [
+      sp(
+        t[0],
+        t[1],
+        t[2],
+        [(t[0] - p[0]) / d, (t[1] - p[1]) / d, (t[2] - p[2]) / d],
+        tapSec(e),
+        'in',
+        'Патрубок врезки'
+      )
+    ];
   }
   if (e.kind === 'rcap') return [sp(-L / 2 - EXT, 0, 0, [-1, 0, 0], a, 'in', 'Вход')];
   if (e.kind === 'rtee') {
@@ -184,7 +355,7 @@ export function rfPoly(e) {
     L = rfLen(e);
   const hw = a.w ? a.w / 2 : a.d / 2;
   if (e.kind === 'rbend') {
-    const lg = bendLeg(e);
+    const lg = bendLegs(e)[0];
     if (e.plane === 'v')
       return [
         [-lg, -hw],
@@ -193,11 +364,7 @@ export function rfPoly(e) {
         [-lg, hw]
       ];
     return ribbon(
-      [
-        [-lg, 0],
-        [0, 0],
-        [outVec(e)[0] * lg, outVec(e)[1] * lg]
-      ],
+      bendPath(e).map(p => [p[0], p[1]]),
       hw
     );
   }
@@ -206,8 +373,8 @@ export function rfPoly(e) {
     return ribbon(
       [
         [-L / 2, 0],
-        [-L / 2 + 150, 0],
-        [L / 2 - 150, off],
+        [-L / 2 + NV_JOG_END, 0],
+        [L / 2 - NV_JOG_END, off],
         [L / 2, off]
       ],
       hw
@@ -272,9 +439,19 @@ export function rfLabel(e) {
       return `Адаптер-фланец ${st(a)}/${st(b)}`;
     case 'rjog':
       return `Утка ${st(a)}, смещение ${Math.abs(Math.round(+e.off || 200))} (${e.plane === 'v' ? 'верт.' : 'гориз.'})`;
-    case 'rbend':
-      return `Отвод ${+e.ang === 45 ? 45 : 90}° ${st(a)} (${e.plane === 'v' ? 'вертикальный' : 'горизонтальный'})`;
+    case 'rbend': {
+      const f = bendForm(e),
+        pl = e.plane === 'v' ? 'вертикальный' : 'горизонтальный';
+      if (f === 'rrp')
+        return `Отвод РРП ${+e.ang === 45 ? 45 : 90}° ${st(a)}, R${bendR(e)}, ламелей ${nvRrp(bendA(e)).n} (${pl})`;
+      return `Отвод ${+e.ang === 45 ? 45 : 90}° ${st(a)}${f === 'rad' ? ', R' + bendR(e) : ''} (${pl})`;
+    }
     case 'rtee':
+      if (isTap(e)) {
+        const sc = tapSec(e),
+          rd = nvTapIsRound(e.tap);
+        return `${NV_TAP[e.tap]} ${st(sc)}, H=${tapH(e)}${rd ? '' : ', A1=' + tapA1(e)}`;
+      }
       return `${e.side === 'top' ? 'Врезка' : 'Тройник'} ${st(a)} / ответвление ${st(rfSecBr(e))}${+e.ang === 45 ? ' 45°' : ''}`;
     default:
       return `Заглушка ${st(a)}`;
@@ -283,7 +460,20 @@ export function rfLabel(e) {
 /** The row of the specification: { k (key), name, u }. */
 export function rfSpec(e) {
   const nm = rfLabel(e);
-  return { k: `hvrf${e.kind}${nm}`, name: `${nm}, оцинкованная сталь, фланцы на шинорейке`, u: 'шт' };
+  const a = rfSecA(e),
+    b = rfSecB(e);
+  const sc = isTap(e) ? tapSec(e) : a;
+  const t =
+    sc.shape === 'round' && e.kind !== 'rrc'
+      ? nvSheetRound(sc.d, true)
+      : nvSheetRect(Math.max(secW(a), secH(a), secW(b), secH(b), sc.shape === 'rect' ? secW(sc) : 0));
+  const fl =
+    sc.shape === 'rect' || e.kind === 'rrc' ? `, ${rectJoinName({ join: e.join, w: secW(a), hh: secH(a) })}` : '';
+  return {
+    k: `hvrf${e.kind}${nm}${e.join || ''}`,
+    name: `${nm}, оцинкованная сталь, t=${String(t).replace('.', ',')} мм${fl}`,
+    u: 'шт'
+  };
 }
 /** The short text on the plan under the part. */
 export const rfMark = e => rfLabel(e);
@@ -312,9 +502,18 @@ export function rfDefaults(kind, o = {}) {
     case 'rjog':
       return { w, hh, off: o.off || 200, plane: 'h' };
     case 'rbend':
-      return { w, hh, ang: o.ang || 90, plane: 'h', sgn: 1 };
+      return {
+        w,
+        hh,
+        ang: o.ang || 90,
+        plane: 'h',
+        sgn: 1,
+        form: '',
+        h1: NV_BEND_RECT.shelfMin,
+        h2: NV_BEND_RECT.shelfMin
+      };
     case 'rtee':
-      return { w, hh, br: 'round', d2: o.d2 || 160, bw: 300, bh: 150, ang: 90, side: 'side', sgn: 1 };
+      return { w, hh, br: 'round', d2: o.d2 || 160, bw: 300, bh: 150, ang: 90, side: 'side', sgn: 1, tap: '' };
     default:
       return { w, hh };
   }
@@ -339,7 +538,23 @@ export function rfRows(e, sysOpts) {
     ['Ширина, мм', 'w', 'n'],
     ['Высота, мм', 'hh', 'n']
   ];
+  const tapRow = () => [
+    'Вид врезки',
+    'tap',
+    's',
+    [['', 'тройник / врезка (ответвление круглое или прямоугольное)'], ...Object.entries(NV_TAP)]
+  ];
   const tail = [
+    [
+      'Соединение',
+      'join',
+      's',
+      [
+        ['', 'шинорейка'],
+        ['tdc', 'TDC III'],
+        ['weld', 'сварной фланец']
+      ]
+    ],
     ['Система', 'sys', 's', sysOpts],
     ['Отметка оси, мм', 'z', 'n'],
     ['Поворот, °', 'rotd', 'n']
@@ -381,10 +596,49 @@ export function rfRows(e, sysOpts) {
         ]
       ],
       ['Плоскость', 'plane', 's', pl],
-      ['Поворот', 'sgn', 's', sg]
+      ['Поворот', 'sgn', 's', sg],
+      [
+        'Исполнение',
+        'form',
+        's',
+        [
+          ['', 'с полками'],
+          ['rad', 'с радиусом'],
+          ['rrp', 'РРП (ламели)']
+        ]
+      ],
+      ...(bendForm(e) === 'rrp'
+        ? []
+        : [
+            ['Полка у входа H1, мм', 'h1', 'n'],
+            ['Полка у выхода H2, мм', 'h2', 'n']
+          ]),
+      ...(bendForm(e) === 'rad' ? [['Радиус R, мм (не меньше каталога)', 'r', 'n']] : [])
+    ];
+  else if (isTap(e))
+    r = [
+      ...(nvTapIsRound(e.tap) ? [['Ø врезки, мм', 'd2', 'n']] : A),
+      tapRow(),
+      ['Высота H, мм', 'th', 'n'],
+      ...(nvTapIsRound(e.tap) ? [] : [['Отбортовка A1, мм', 'a1', 'n']]),
+      ...(e.tap === 'bootr' ? [['Радиус изгиба R, мм (не меньше 150)', 'r', 'n']] : []),
+      ...(e.tap === 'bootb' || e.tap === 'bootc' ? [['Вылет скоса L, мм', 'ls', 'n']] : []),
+      ...(e.tap === 'col' || e.tap === 'bootc' || e.tap === 'rcol'
+        ? [['Ø основного воздуховода D, мм', 'dm', 'n']]
+        : []),
+      [
+        'Врезка',
+        'side',
+        's',
+        [
+          ['side', 'сбоку'],
+          ['top', 'сверху / снизу']
+        ]
+      ]
     ];
   else if (e.kind === 'rtee')
     r = [
+      tapRow(),
       ...A,
       [
         'Ответвление',
@@ -455,6 +709,7 @@ export function rfFlange(mb, tip, dir, w, hh, col) {
     hh,
     {
       col,
+      rail: nvFlange(w, hh).h,
       fit: false,
       tag: 'Фланец патрубка (шинорейка)'
     }
@@ -480,6 +735,116 @@ function stub(mb, q, base, col, dark) {
   }
 }
 const FR = { s: [0, 1, 0], v: [0, 0, 1] };
+/**
+ * The vanes of an even-flow elbow (РРП, НЕВАТОМ стр. 23): n = nvRrp(A).n thin arcs between the inlet and the outlet, spaced
+ * evenly across the section A in the plane of the turn, concentric with the axis arc; their edges stand 6 mm out of the
+ * cheeks so that they read from outside. Drawn near the camera only.
+ */
+function rrpVanes(mb, e, a, col) {
+  const n = nvRrp(bendA(e)).n,
+    R = bendR(e),
+    A = bendA(e),
+    th = bendTh(e),
+    Ra = R + A / 2,
+    k = Ra * Math.tan(th / 2),
+    o = outVec(e);
+  const nv = [0, o[1], o[2]],
+    nl = Math.hypot(...nv) || 1,
+    nn = nv.map(x => x / nl);
+  const m = Math.max(3, Math.ceil(th / ((7.5 * Math.PI) / 180)));
+  mb.lod('n');
+  mb.tag(`Ламели РРП (${n})`);
+  for (let j = 1; j <= n; j++) {
+    const r = R + (A * j) / (n + 1);
+    const pts = [];
+    for (let q = 0; q <= m; q++) {
+      const f = (th * q) / m;
+      const along = -k + r * Math.sin(f),
+        side = Ra - r * Math.cos(f);
+      pts.push([along, nn[1] * side, nn[2] * side]);
+    }
+    for (let q = 0; q < m; q++)
+      e.plane === 'v'
+        ? mb.obox(pts[q], pts[q + 1], a.w + 12, 1.5, col)
+        : mb.obox(pts[q], pts[q + 1], 1.5, a.hh + 12, col);
+  }
+  mb.lod('');
+}
+/**
+ * 3D of a wall tap (НЕВАТОМ стр. 20, 32): the base plate with the flange A1 on the wall of the main, the stub (straight, a
+ * «Сапог» with a radius or a bevel, round), the collar round the main for the collar kinds, the flange / bead at the tip.
+ */
+function tapBuild(mb, e, q, col, dark) {
+  const P = tapPath(e),
+    sc = tapSec(e),
+    rd = sc.shape === 'round',
+    top = e.side === 'top',
+    s_ = +e.sgn < 0 ? -1 : 1,
+    reach = top ? 0 : tapReach(e);
+  const d0 = P[1];
+  const dl = Math.hypot(...d0) || 1,
+    u0 = d0.map(x => x / dl);
+  const sx = top ? [1, 0, 0] : undefined;
+  const base = rd ? nvTapRound(sc.d).base : null;
+  const pw = rd ? (e.tap === 'rpl' ? base : base) : sc.w + 2 * tapA1(e),
+    ph = rd ? (e.tap === 'rpl' ? base : base) : sc.hh + 2 * tapA1(e);
+  mb.tag('Основание врезки (отбортовка)');
+  if (rd && e.tap !== 'rpl') {
+    mb.smooth(true);
+    mb.tube(
+      [0, 0, 0],
+      u0.map(x => x * 2),
+      base / 2,
+      dark,
+      28
+    );
+    mb.smooth(false);
+  } else if (reach) {
+    // the foot of a «Сапог» is wider by the reach, towards −x
+    mb.obox([-reach / 2, 0, 0], [-reach / 2, 2 * u0[1], 0], pw + reach, ph, dark, undefined, sx);
+  } else
+    mb.obox(
+      [0, 0, 0],
+      u0.map(x => x * 2),
+      pw,
+      ph,
+      dark,
+      undefined,
+      sx
+    );
+  mb.tag(rfLabel(e));
+  const tip = [q.x, q.y, q.z];
+  if (rd) {
+    mb.smooth(true);
+    mb.sweep(P, sc.d / 2, col, 24);
+    mb.tube(
+      [tip[0] - q.dir[0] * 26, tip[1] - q.dir[1] * 26, tip[2] - q.dir[2] * 26],
+      [tip[0] - q.dir[0] * 18, tip[1] - q.dir[1] * 18, tip[2] - q.dir[2] * 18],
+      sc.d / 2 + 3,
+      dark,
+      24
+    );
+    mb.smooth(false);
+  } else {
+    if (/boot/.test(e.tap) && !top) bootBody(mb, e, sc, col);
+    else mb.obox(P[0], P[1], sc.w, sc.hh, col, undefined, sx);
+    rfFlange(mb, tip, q.dir, sc.w, sc.hh, dark);
+  }
+  if (e.tap === 'rcol' || e.tap === 'col' || e.tap === 'bootc') {
+    const dm = tapDm(e),
+      Lc = rd ? nvTapRound(sc.d).collarL : sc.w + 80;
+    mb.tag('Воротник врезки');
+    mb.smooth(true);
+    mb.tube(
+      [-Lc / 2, -s_ * (top ? 0 : dm / 2), top ? (-dm / 2) * s_ : 0],
+      [Lc / 2, -s_ * (top ? 0 : dm / 2), top ? (-dm / 2) * s_ : 0],
+      dm / 2 + 1.5,
+      dark,
+      32
+    );
+    mb.smooth(false);
+  }
+}
 /** 3D of a part in its local frame (the axis at z = 0): the body, the stubs, the flanges on the rectangular ends. */
 export function rfBuild(mb, e, col, dark) {
   const a = rfSecA(e),
@@ -491,21 +856,19 @@ export function rfBuild(mb, e, col, dark) {
     const [i, o] = SP;
     const path =
       e.kind === 'rbend'
-        ? [
-            [i.x, i.y, i.z],
-            [0, 0, 0],
-            [o.x, o.y, o.z]
-          ]
+        ? [[i.x, i.y, i.z], ...bendPath(e), [o.x, o.y, o.z]]
         : [
             [i.x, i.y, i.z],
-            [-L / 2 + 150, 0, 0],
-            [L / 2 - 150, o.y, o.z],
+            [-L / 2 + NV_JOG_END, 0, 0],
+            [L / 2 - NV_JOG_END, o.y, o.z],
             [o.x, o.y, o.z]
           ];
     rectDuctBody(mb, path, a.w, a.hh, col);
     for (const q of SP) rfFlange(mb, [q.x, q.y, q.z], q.dir, q.w, q.hh, dark);
+    if (bendForm(e) === 'rrp') rrpVanes(mb, e, a, dark);
     return;
   }
+  if (isTap(e)) return tapBuild(mb, e, SP[0], col, dark);
   if (e.kind === 'rcap') {
     const q = SP[0];
     mb.obox([q.x, 0, 0], [L / 2, 0, 0], a.w, a.hh, col);

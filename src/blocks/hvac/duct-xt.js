@@ -26,13 +26,14 @@ import {
   secTxt,
   sysOf
 } from '../routing/index.js';
-import { sysOpts } from '../uikit/index.js';
+import { esc, sysOpts } from '../uikit/index.js';
 import { drawDuct } from '../view2d/index.js';
 import { buildDuct3 } from '../view3d/index.js';
 import { avDuctCalc } from './air-calc.js';
 import { AF_RECT, AF_RND } from './air-flow.js';
 import { ductFollow, ductLen3, ductPath3, ductPorts, ductTransitions, trName } from './air-units.js';
-import { ductElbows, ductLib, ductSysRows, ductTurns } from './duct-fittings.js';
+import { NV_TIGHT, nvBarRect, nvOffCatalog, nvTightName, nvTightOf } from './duct-catalog.js';
+import { ductElbows, ductLib, ductSysRows, ductTurns, rectJoinName } from './duct-fittings.js';
 import { ductJointsKey } from './duct-joints.js';
 import { ductWallCrossings } from './duct-penetrations.js';
 import { PVC_MAT, PVC_SIZES, isPvc, pvcSpec } from './pvc-ducts.js';
@@ -232,11 +233,17 @@ XT.duct = {
           r.ids.push(e.id);
         });
       // the straight bars and their joints (nipples, flanges, sleeves)
+      const tight = NV_TIGHT[sysOf(e.sys).tight] ? `, класс герметичности ${sysOf(e.sys).tight}` : '';
       for (const r of ductSysRows(e))
-        put(S_, 'b:ds' + e.mat + r.k, { name: `${r.name} · ${e.sys}`, u: r.u || 'шт', base: true }, x => {
-          x.q = Math.round((x.q + r.q) * 10) / 10;
-          x.ids.push(e.id);
-        });
+        put(
+          S_,
+          'b:ds' + e.mat + r.k + (/^b/.test(r.k) ? tight : ''),
+          { name: `${r.name}${/^b/.test(r.k) ? tight : ''} · ${e.sys}`, u: r.u || 'шт', base: true },
+          x => {
+            x.q = Math.round((x.q + r.q) * 10) / 10;
+            x.ids.push(e.id);
+          }
+        );
       // every turn made of the real elbows of the material
       const lib = ductLib(e);
       for (const t of ductTurns(e))
@@ -279,7 +286,10 @@ function ductPanelAfter() {
 /** Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]]. */
 function secOptions(e) {
   const cur = e.shape === 'rect' ? `${e.w}x${e.hh}` : String(e.d);
-  const std = [...AF_RND.map(d => [String(d), `Ø${d}`]), ...AF_RECT.map(([w, h]) => [`${w}x${h}`, `${w}×${h}`])];
+  const std = [
+    ...AF_RND.map(d => [String(d), `Ø${d}`]),
+    ...AF_RECT.map(([w, h]) => [`${w}x${h}`, `${w}×${h}${nvOffCatalog(w, h) ? ' (вне каталога НЕВАТОМ)' : ''}`])
+  ];
   return std.some(([v]) => v === cur) ? std : [[cur, `своё: ${secTxt(e)}`], ...std];
 }
 /** The calculated flow of a duct as text for the properties: «120 · рассчитан». */
@@ -288,6 +298,13 @@ function ductFlowTxt(e) {
   return c
     ? `${Math.round(c.flow)} <span class="mut">· рассчитан</span>`
     : '— <span class="mut">· вне расчётной сети</span>';
+}
+/** Tightness class of a duct as text: the class of its system, else what its joint gives (TDC — C, rail — A, round with EPDM — D). */
+function tightTxt(e) {
+  const t = sysOf(e.sys).tight;
+  if (NV_TIGHT[t]) return nvTightName(t);
+  const k = e.shape === 'rect' ? nvTightOf(e.join) : null;
+  return k ? `не задан <span class="mut">· соединение даёт ${esc(k)}</span>` : 'не задан';
 }
 /** Simple fields of a duct for the properties table (XT.duct.fields). */
 function ductFields(e) {
@@ -310,6 +327,25 @@ function ductFields(e) {
           { l: 'Обратных клапанов', k: 'cv', num: true }
         ]
       : []),
-    { l: 'Изоляция', k: 'ins', sel: DUCT_INS.map(v => [v, v ? v + ' мм' : 'нет']) }
+    { l: 'Изоляция', k: 'ins', sel: DUCT_INS.map(v => [v, v ? v + ' мм' : 'нет']) },
+    ...(e.shape === 'rect' && e.mat !== PVC_MAT && !e.flex
+      ? [
+          {
+            l: 'Соединение фланцев',
+            k: 'join',
+            sel: [
+              ['', 'шинорейка'],
+              ['tdc', 'TDC III'],
+              ['weld', 'сварной фланец']
+            ]
+          },
+          { l: 'Фланец, секция', ro: `${rectJoinName(e)}, секция ${nvBarRect(e.join, +e.w, +e.hh)} мм` }
+        ]
+      : []),
+    {
+      l: 'Класс герметичности',
+      ro: tightTxt(e),
+      tip: 'Класс системы задаётся в окне «Системы вентиляции»; без него — то, что даёт соединение (НЕВАТОМ, стр. 15)'
+    }
   ];
 }

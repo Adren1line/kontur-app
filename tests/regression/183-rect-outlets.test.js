@@ -327,7 +327,7 @@ setTimeout(() => {
     const red = mkE({
       type: 'hvu',
       kind: 'rred',
-      p: P(2300, 0),
+      p: P(2250, 0), // L = 300 by НЕВАТОМ: the inlet spigot is at 2250 − 150 − 40 = 2060, as the old 400 mm reducer at 2300
       rot: 0,
       sys: 'П1',
       z: 2500,

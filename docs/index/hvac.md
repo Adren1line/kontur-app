@@ -118,34 +118,34 @@ Air conditioners: split, ducted, cassette; routes, grilles, checks
 | `mkAC` | 1245 | — |  |
 | `defineTools: ac` | 1325 | — | Кондиционер |
 
-### src/blocks/hvac/air-flow.js (245 строк)
+### src/blocks/hvac/air-flow.js (249 строк)
 
 Aerodynamic formulas of the duct networks: section area, equivalent diameter, velocity, friction by Altshul, local loss coefficients, recommended velocities an…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `AF_VREC` | 23 | в | Recommended velocities, m/s, by purpose (residential, ABOK / СП 60.13330 practice): a rectangular main above the ceiling ≤ 5, a round main… |
-| `AF_RND` | 25 | в | Standard round sections Ø, mm |
-| `AF_RECT` | 27 | в | Standard rectangular sections [W, H], mm (by growing area) |
-| `afArea` | 46 | в | Area of a round or rectangular section, m² (shape 'rect' — w × hh, else Ø d) |
-| `afDeq` | 48 | — | Equivalent (hydraulic) diameter, m: 2AB/(A+B) for a rectangle, Ø for a circle |
-| `afVel` | 50 | в | Velocity, m/s, of a flow L (m³/h) in the area F (m²): v = L/(3600·F) |
-| `afDyn` | 52 | в | Dynamic pressure, Pa: ρv²/2 |
-| `afKe` | 54 | — | Equivalent roughness of a duct, mm, by its material and kind |
-| `afLambda` | 61 | — | Altshul friction factor λ = 0.11·(kэ/d + 68/Re)^0.25, kэ in mm, d in m |
-| `afSeg` | 63 | в | Section state at a flow: { F, de, v, pd, Re, lam, R } — area, equivalent Ø, velocity, dynamic pressure, Reynolds, λ, friction Pa/m |
-| `afCapacity` | 74 | в | Capacity of a section, m³/h, at the recommended velocity: 3600·v_rec·F |
-| `afZetaBend` | 77 | в | ζ of a bend by the section and the angle (round 90° 0.25, rectangular 90° 0.4, flexible by the radius r/d; scales with the angle) |
-| `afZetaReducer` | 87 | в | ζ of a reducer/expander by the areas (F1 → F2, m²) and its length (m); referred to the smaller section (cone angle softens it) |
-| `afZetaTee` | 96 | в | ζ of a tee for the pass (role 'pass') or the 90° branch ('branch'), by the ratio of the branch flow to the common flow |
-| `afZetaTerm` | 101 | в | Typical ζ of a terminal by its kind, referred to the velocity in its spigot (grille with a plenum); a catalogue ζ (zeta) wins |
-| `afZetaPart` | 112 | в | ζ of an inline part: silencer 2, adapter 0.3; a round reducer / tee are counted by their sections (0 here) |
-| `afRecSection` | 125 | в | Section for a flow at a velocity limit within a height limit, from the standard rows: { shape:'round', d } \| { shape:'rect', w, hh } |
-| `afSecStd` | 136 | — | Value of the section select of a duct: «160» or «400x200» when it is in the standard rows, else '' (own size) |
-| `afFanCurve` | 146 | в | Fan curve of a machine: P(Q) in Pa, Q in m³/h |
-| `afWorkPoint` | 169 | — | Working point: the flow Q where the curve P(Q) meets the network ΔP = k·Q² (bisection); qmax when the network has no resistance |
-| `afParallel` | 181 | — | Resistance of branches in parallel: 1 / (Σ 1/√k)² |
-| `afBalance` | 196 | в | Balancing of a tree of pieces without dampers: the flow splits at every node ∝ 1/√k of the branches (equal pressure at the node), the machi… |
+| `AF_RND` | 25 | в | Standard round sections Ø, mm (up to Ø1250 as in the НЕВАТОМ catalogue, p |
+| `AF_RECT` | 27 | в | Standard rectangular sections [W, H], mm (by growing area); 100×50 is not in the НЕВАТОМ catalogue (nvOffCatalog), the rest up to 1200×1000… |
+| `afArea` | 50 | в | Area of a round or rectangular section, m² (shape 'rect' — w × hh, else Ø d) |
+| `afDeq` | 52 | — | Equivalent (hydraulic) diameter, m: 2AB/(A+B) for a rectangle, Ø for a circle |
+| `afVel` | 54 | в | Velocity, m/s, of a flow L (m³/h) in the area F (m²): v = L/(3600·F) |
+| `afDyn` | 56 | в | Dynamic pressure, Pa: ρv²/2 |
+| `afKe` | 58 | — | Equivalent roughness of a duct, mm, by its material and kind |
+| `afLambda` | 65 | — | Altshul friction factor λ = 0.11·(kэ/d + 68/Re)^0.25, kэ in mm, d in m |
+| `afSeg` | 67 | в | Section state at a flow: { F, de, v, pd, Re, lam, R } — area, equivalent Ø, velocity, dynamic pressure, Reynolds, λ, friction Pa/m |
+| `afCapacity` | 78 | в | Capacity of a section, m³/h, at the recommended velocity: 3600·v_rec·F |
+| `afZetaBend` | 81 | в | ζ of a bend by the section and the angle (round 90° 0.25, rectangular 90° 0.4, flexible by the radius r/d; scales with the angle) |
+| `afZetaReducer` | 91 | в | ζ of a reducer/expander by the areas (F1 → F2, m²) and its length (m); referred to the smaller section (cone angle softens it) |
+| `afZetaTee` | 100 | в | ζ of a tee for the pass (role 'pass') or the 90° branch ('branch'), by the ratio of the branch flow to the common flow |
+| `afZetaTerm` | 105 | в | Typical ζ of a terminal by its kind, referred to the velocity in its spigot (grille with a plenum); a catalogue ζ (zeta) wins |
+| `afZetaPart` | 116 | в | ζ of an inline part: silencer 2, adapter 0.3; a round reducer / tee are counted by their sections (0 here) |
+| `afRecSection` | 129 | в | Section for a flow at a velocity limit within a height limit, from the standard rows: { shape:'round', d } \| { shape:'rect', w, hh } |
+| `afSecStd` | 140 | — | Value of the section select of a duct: «160» or «400x200» when it is in the standard rows, else '' (own size) |
+| `afFanCurve` | 150 | в | Fan curve of a machine: P(Q) in Pa, Q in m³/h |
+| `afWorkPoint` | 173 | — | Working point: the flow Q where the curve P(Q) meets the network ΔP = k·Q² (bisection); qmax when the network has no resistance |
+| `afParallel` | 185 | — | Resistance of branches in parallel: 1 / (Σ 1/√k)² |
+| `afBalance` | 200 | в | Balancing of a tree of pieces without dampers: the flow splits at every node ∝ 1/√k of the branches (equal pressure at the node), the machi… |
 
 ### src/blocks/hvac/air-panel.js (346 строк)
 
@@ -200,110 +200,112 @@ Air of a room (type 'acalc', a calculation zone over a room, like the lighting c
 | `acalcMenu` | 911 | — |  |
 | `initAirRoom` | 939 | э | Wires the header button (shell 1) |
 
-### src/blocks/hvac/air-units.js (2729 строк)
+### src/blocks/hvac/air-units.js (2779 строк)
 
 Ventilation equipment and its connection (type 'hvu'): - ahu — heat-recovery air handling unit: body, four spigots (outdoor air, exhaust, supply, extract) with…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `silOuter` | 142 | — |  |
-| `ahuOf` | 154 | — |  |
-| `hvMachine` | 156 | в | Characteristic of an air handling unit from its model: { q, pa, qmax, curve, setQ } — nominal flow and pressure, max flow, catalogue curve… |
-| `ahuVert` | 161 | — | A unit set vertically (on a wall or on the floor): by its own setting, else as the model is made |
-| `hvZ` | 164 | э | The height of the unit's reference: ahu and plen — the bottom of the body, sil — its axis (views 1) |
-| `silName` | 179 | — | The name of a silencer: round CSR Ø/L or rectangular W×H/L |
-| `redLen` | 186 | — | A reducer: the length of the cone by the difference of the diameters; a tee: the branch plus the collars |
-| `teeLen` | 187 | — |  |
-| `hvDim` | 188 | э | (views 1) |
-| `hvSec` | 213 | — | The section of a spigot kind of a unit from its own setting (e.sp[key].sec) or the default text: { shape, d \| w, h, txt } |
-| `hvSpKey` | 217 | — | The key of the section setting of a spigot: the role of an air handling unit, io of a silencer, conn of a plenum |
-| `hvSecDef` | 221 | — | The section a spigot has by the model / the round Ø of the unit, as text: «Ø250» or the catalogue's «500×250» |
-| `hvSpigotsL` | 229 | — | Spigots in the local frame: { x, y, z, dir:[dx,dy,dz], d, role, sys, n }; a rectangular one also shape: 'rect', w, hh |
-| `hvSpigotsRaw` | 250 | — | The spigots of a unit as the model and the round Ø of the catalogue make them (before the unit's own sections) |
-| `hvSpigots` | 329 | э | Spigots in the world: { p:[x,y,z] (the end of the spigot), dir, d, role, sys, n, e } (samples 1, shell 1) |
-| `hvPoly` | 345 | — | Plan outline of the body |
-| `plenSlot` | 364 | в | Free area of the slot grille of a plenum, m², and the air velocity in the slots |
-| `n1` | 372 | — |  |
-| `hvMark` | 375 | — | Mark of a unit for the drawing: its own name, else the systems it serves, else the kind |
-| `hvLabel` | 387 | в | The text of a unit (hook XT.hvu.label) |
-| `hvShade` | 409 | э | (view3d 1) |
-| `arrow` | 417 | — | A flat arrow lying on a plane: tail at a, pointing along u (local x/y), at height z |
-| `spigotTube` | 436 | — |  |
-| `hvBuild` | 456 | — |  |
-| `ductPath3` | 611 | э | 3D path of a duct: per-point z (flexible connections) or the duct's axis height (view3d 1, views 1) |
-| `ductPath3raw` | 613 | в | The path as drawn (no detours) |
-| `ductDetour` | 623 | — |  |
-| `flexRamp` | 703 | — | The horizontal length of the ramp with which a flexible duct goes down (or up) by dz: not shorter than two diameters and not steeper than 4… |
-| `segPolyInterval` | 707 | — | The parameter interval [t0, t1] of segment a–b inside a convex polygon grown by r (null if it misses) |
-| `ductLen3` | 746 | э | (views 1) |
-| `flexMinR` | 754 | — | The smallest bend radius the path allows (each corner rounded inside its shorter leg) |
-| `ductJoints` | 787 | — | Rigid duct: rings (round) or flanges (rectangular) at the joints of the 1250 mm sections |
-| `hvDraw` | 809 | — |  |
-| `unitPower` | 994 | в |  |
-| `powerNear` | 998 | в | The power point of a unit: the one made for it, else any socket or outlet within 2 m |
-| `addPower` | 1009 | в | Puts an outlet or a socket for the unit on the nearest wall, at the height of the unit |
-| `powerRows` | 1037 | в | The row of the properties: the kind of the power point, its state and the button |
-| `hvChecks` | 1057 | в | The checks of a unit (hook XT.hvu.checks): [['bad'\|'warn'\|'info', text]] — the flow limit, the systems, the power supply, the plenum slot s… |
-| `spigotLinked` | 1082 | — | A duct end at the spigot |
-| `flexChecks` | 1095 | в | Checks of a flexible duct: the length limit and the bend radius |
-| `XT.hvu` | 1112 | — |  |
-| `hvSecRows` | 1385 | — | Rows of the form and size of the spigots of a unit (an air handling unit: each role, a silencer, a plenum: one) |
-| `hvSecOnSet` | 1404 | — | After a field of the spigot sections changed (sp.<key>.shape \| d \| w \| h): the section is kept as one text in e.sp[key].sec; a silencer and… |
-| `dbSel` | 1429 | — |  |
-| `dbTxt` | 1431 | — |  |
-| `dbPanel` | 1434 | — | Properties of a distribution box: the box, the inlet, the list of outlets (face, section, offset, flow), the air |
-| `dbSecInputs` | 1517 | — | Section of an opening: the form (round Ø / rectangular) and its sizes — Ø, or width × height |
-| `dbOnSet` | 1532 | — |  |
-| `dbAction` | 1562 | — | Buttons of the box: add / delete an outlet, write the flows into the connected ducts |
-| `hvPorts` | 1607 | э | The duct ends standing at the spigots of a unit (hook XT.hvu.portsOf / XT.ac.portsOf, the contract of core/xt.js): [{ d: duct, i: point ind… (shell 1) |
-| `spKeyed` | 1626 | — | Spigots with a steady key: the role and the number within the role («sup:2») |
-| `moveDuctEnd` | 1643 | — | Brings one end of a duct (point i of its route) to the point T = [x, y, z]; the rest of the route is kept |
-| `hvFollow` | 1740 | э | Hook XT.hvu.followPorts / XT.ac.followPorts (shell 1) |
-| `ductTransitions` | 1773 | в | The places where a rigid round duct ends at a round spigot of another Ø: [{ i (end), d1 (duct), d2 (spigot), p (the end), u (unit vector al… |
-| `trSec` | 1822 | — | Section of a duct or a spigot for the transitions: { shape: 'round', d } or { shape: 'rect', w, hh } |
-| `trDiff` | 1826 | — | Whether two sections differ (a transition is needed between them) |
-| `trLabel` | 1831 | в | The name of a section: «Ø160» or «400×200» |
-| `trName` | 1835 | в | The name of a transition between two sections: round–round «Ø200/Ø160» (larger first), otherwise «400×200/Ø160» |
-| `ductPorts` | 1848 | в | Hook XT.duct.portsOf |
-| `ductFollow` | 1879 | в | Hook XT.duct.followPorts |
-| `axisZAt` | 1891 | — | The height of the drawn axis of a duct (its 3D path with the detours under beams) at the plan point c |
-| `nearMain` | 1906 | — | The nearest point on the rigid ducts of a system (or any, if the system has none near) |
-| `rigidExit` | 1927 | — | The straight exit of a rigid duct out of a spigot before it turns, mm: 100–150, half the way ahead within that |
-| `flexPath` | 1929 | — | The flexible duct path from a spigot to a point on the main: out of the spigot, then to the main's axis |
-| `flexD` | 1964 | — | The Ø of a hose put on a spigot: the spigot's own, for a rectangular one the standard Ø of about the same area |
-| `freeSpigots` | 1970 | — | Free spigots of other equipment a connection may go to (not the street side of an air handling unit) |
-| `spigotPath` | 1974 | — | The path between two spigots: out of each along its axis; a rigid run keeps to the axes of the plan |
-| `flexConnect` | 1995 | э | Connects every free round spigot of the unit: to the nearest main duct or to the nearest free spigot of other equipment (an adapter to a du… (samples 1, shell 1) |
-| `ductAxisZ` | 2086 | э | The axis height of a duct: the height of its longest horizontal run (shell 1) |
-| `ductBends3` | 2101 | — | Bend angles of a duct with a 3D path (per-point heights), rounded to 15° |
-| `hvHooks` | 2117 | в | Spigots of other units (ducted air conditioners with chambers) — filled by air-conditioners.js |
-| `uiSpigots` | 2118 | — |  |
-| `allSpigots` | 2120 | в | All spigots of the model, for the duct command and the snaps |
-| `spigotAt` | 2129 | э | (commands 1) |
-| `ventLabel` | 2152 | э | The label text of a ventilation element, or null (drafting 1, views 1) |
-| `labelAnchor` | 2160 | — | Anchor of an element's leader on the plan |
-| `labelSystems` | 2182 | э | Puts a leader on every ventilation element of the shown systems that has none (rigid ducts longer than 600 mm, units, ducted air conditione… (shell 1) |
-| `ventIds` | 2223 | — | Elements of the ventilation and air conditioning (for the scheme sheet) |
-| `mkHvu` | 2240 | в | The command of an equipment part: «kind» is ahu, sil, red, tee, plen, dbox or one of the rectangular fittings |
-| `ductEndAt` | 2395 | — | The free end of a duct near a point: { d, i, u (outward direction in plan), z } or null |
-| `attachAtEnd` | 2419 | э | A fitting clicked at the free end of a duct goes onto it: its inlet on the end, the duct's height, Ø and system, turned along the run (a ve… (shell 1) |
-| `insertSilencer` | 2459 | э | Cuts a duct at a point and puts a silencer into the gap (axis, height, Ø and system of the duct) (samples 1, shell 1) |
-| `insertInline` | 2464 | э | Cuts a round duct at a point and puts an inline part into the gap: a silencer, a reducer (the run after it takes the smaller Ø) or a tee (t… (samples 1, shell 1) |
-| `rfFit` | 2537 | — | A rectangular part sized for a duct: its section (a rectangular duct's W × H) and what the command remembers |
-| `SIL_SNAP` | 2548 | — |  |
-| `unitAt` | 2551 | — | The equipment under a click: its body, its chambers or any of its spigots |
-| `mkFlex` | 2560 | — |  |
-| `mkLabels` | 2604 | — |  |
-| `ventAlbum` | 2613 | э | Album sheets of the ventilation: the plan (systems over the dimmed architecture, with the leaders), the axonometric scheme (systems only, w… (samples 1, shell 1) |
-| `defineTools: ventsheet` | 2660 | — | Листы вентиляции: план, аксонометрия, 3D |
-| `defineTools: ahu` | 2673 | — | Приточно-вытяжная установка |
-| `defineTools: silencer` | 2679 | — | Шумоглушитель |
-| `defineTools: distbox` | 2685 | — | Распределительный короб (вход и несколько выходов) |
-| `defineTools: plenum` | 2695 | — | Адаптер решётки со щелевой решёткой |
-| `defineTools: reducer` | 2701 | — | Переход диаметров |
-| `defineTools: ductee` | 2707 | — | Тройник |
-| `defineTools: flexconn` | 2713 | — | Гибкая подводка вручную |
-| `defineTools: ventlabel` | 2723 | — | Подписать системы |
+| `silOuter` | 143 | — |  |
+| `ahuOf` | 155 | — |  |
+| `hvMachine` | 157 | в | Characteristic of an air handling unit from its model: { q, pa, qmax, curve, setQ } — nominal flow and pressure, max flow, catalogue curve… |
+| `ahuVert` | 162 | — | A unit set vertically (on a wall or on the floor): by its own setting, else as the model is made |
+| `hvZ` | 165 | э | The height of the unit's reference: ahu and plen — the bottom of the body, sil — its axis (views 1) |
+| `silName` | 180 | — | The name of a silencer: round CSR Ø/L or rectangular W×H/L |
+| `redLen` | 187 | — | A reducer: the length of the cone by the difference of the diameters; a tee: the branch plus the collars |
+| `teeLen` | 188 | — |  |
+| `redShift` | 190 | — | A reducer with one straight generatrix: the outlet axis is shifted by half the difference of the diameters, mm |
+| `pantsA` | 192 | — | Angle α of a «штаны» branch from the run axis, degrees: 30 (default, as the scheme) or 45 (НЕВАТОМ стр |
+| `hvDim` | 193 | э | (views 1) |
+| `hvSec` | 218 | — | The section of a spigot kind of a unit from its own setting (e.sp[key].sec) or the default text: { shape, d \| w, h, txt } |
+| `hvSpKey` | 222 | — | The key of the section setting of a spigot: the role of an air handling unit, io of a silencer, conn of a plenum |
+| `hvSecDef` | 226 | — | The section a spigot has by the model / the round Ø of the unit, as text: «Ø250» or the catalogue's «500×250» |
+| `hvSpigotsL` | 234 | — | Spigots in the local frame: { x, y, z, dir:[dx,dy,dz], d, role, sys, n }; a rectangular one also shape: 'rect', w, hh |
+| `hvSpigotsRaw` | 255 | — | The spigots of a unit as the model and the round Ø of the catalogue make them (before the unit's own sections) |
+| `hvSpigots` | 355 | э | Spigots in the world: { p:[x,y,z] (the end of the spigot), dir, d, role, sys, n, e } (samples 1, shell 1) |
+| `hvPoly` | 371 | — | Plan outline of the body |
+| `plenSlot` | 390 | в | Free area of the slot grille of a plenum, m², and the air velocity in the slots |
+| `n1` | 398 | — |  |
+| `hvMark` | 401 | — | Mark of a unit for the drawing: its own name, else the systems it serves, else the kind |
+| `hvLabel` | 413 | в | The text of a unit (hook XT.hvu.label) |
+| `hvShade` | 437 | э | (view3d 1) |
+| `arrow` | 445 | — | A flat arrow lying on a plane: tail at a, pointing along u (local x/y), at height z |
+| `spigotTube` | 464 | — |  |
+| `hvBuild` | 484 | — |  |
+| `ductPath3` | 643 | э | 3D path of a duct: per-point z (flexible connections) or the duct's axis height (view3d 1, views 1) |
+| `ductPath3raw` | 645 | в | The path as drawn (no detours) |
+| `ductDetour` | 655 | — |  |
+| `flexRamp` | 735 | — | The horizontal length of the ramp with which a flexible duct goes down (or up) by dz: not shorter than two diameters and not steeper than 4… |
+| `segPolyInterval` | 739 | — | The parameter interval [t0, t1] of segment a–b inside a convex polygon grown by r (null if it misses) |
+| `ductLen3` | 778 | э | (views 1) |
+| `flexMinR` | 786 | — | The smallest bend radius the path allows (each corner rounded inside its shorter leg) |
+| `ductJoints` | 819 | — | Rigid duct: rings (round) or flanges (rectangular) at the joints of the 1250 mm sections |
+| `hvDraw` | 841 | — |  |
+| `unitPower` | 1027 | в |  |
+| `powerNear` | 1031 | в | The power point of a unit: the one made for it, else any socket or outlet within 2 m |
+| `addPower` | 1042 | в | Puts an outlet or a socket for the unit on the nearest wall, at the height of the unit |
+| `powerRows` | 1070 | в | The row of the properties: the kind of the power point, its state and the button |
+| `hvChecks` | 1090 | в | The checks of a unit (hook XT.hvu.checks): [['bad'\|'warn'\|'info', text]] — the flow limit, the systems, the power supply, the plenum slot s… |
+| `spigotLinked` | 1115 | — | A duct end at the spigot |
+| `flexChecks` | 1128 | в | Checks of a flexible duct: the length limit and the bend radius |
+| `XT.hvu` | 1145 | — |  |
+| `hvSecRows` | 1435 | — | Rows of the form and size of the spigots of a unit (an air handling unit: each role, a silencer, a plenum: one) |
+| `hvSecOnSet` | 1454 | — | After a field of the spigot sections changed (sp.<key>.shape \| d \| w \| h): the section is kept as one text in e.sp[key].sec; a silencer and… |
+| `dbSel` | 1479 | — |  |
+| `dbTxt` | 1481 | — |  |
+| `dbPanel` | 1484 | — | Properties of a distribution box: the box, the inlet, the list of outlets (face, section, offset, flow), the air |
+| `dbSecInputs` | 1567 | — | Section of an opening: the form (round Ø / rectangular) and its sizes — Ø, or width × height |
+| `dbOnSet` | 1582 | — |  |
+| `dbAction` | 1612 | — | Buttons of the box: add / delete an outlet, write the flows into the connected ducts |
+| `hvPorts` | 1657 | э | The duct ends standing at the spigots of a unit (hook XT.hvu.portsOf / XT.ac.portsOf, the contract of core/xt.js): [{ d: duct, i: point ind… (shell 1) |
+| `spKeyed` | 1676 | — | Spigots with a steady key: the role and the number within the role («sup:2») |
+| `moveDuctEnd` | 1693 | — | Brings one end of a duct (point i of its route) to the point T = [x, y, z]; the rest of the route is kept |
+| `hvFollow` | 1790 | э | Hook XT.hvu.followPorts / XT.ac.followPorts (shell 1) |
+| `ductTransitions` | 1823 | в | The places where a rigid round duct ends at a round spigot of another Ø: [{ i (end), d1 (duct), d2 (spigot), p (the end), u (unit vector al… |
+| `trSec` | 1872 | — | Section of a duct or a spigot for the transitions: { shape: 'round', d } or { shape: 'rect', w, hh } |
+| `trDiff` | 1876 | — | Whether two sections differ (a transition is needed between them) |
+| `trLabel` | 1881 | в | The name of a section: «Ø160» or «400×200» |
+| `trName` | 1885 | в | The name of a transition between two sections: round–round «Ø200/Ø160» (larger first), otherwise «400×200/Ø160» |
+| `ductPorts` | 1898 | в | Hook XT.duct.portsOf |
+| `ductFollow` | 1929 | в | Hook XT.duct.followPorts |
+| `axisZAt` | 1941 | — | The height of the drawn axis of a duct (its 3D path with the detours under beams) at the plan point c |
+| `nearMain` | 1956 | — | The nearest point on the rigid ducts of a system (or any, if the system has none near) |
+| `rigidExit` | 1977 | — | The straight exit of a rigid duct out of a spigot before it turns, mm: 100–150, half the way ahead within that |
+| `flexPath` | 1979 | — | The flexible duct path from a spigot to a point on the main: out of the spigot, then to the main's axis |
+| `flexD` | 2014 | — | The Ø of a hose put on a spigot: the spigot's own, for a rectangular one the standard Ø of about the same area |
+| `freeSpigots` | 2020 | — | Free spigots of other equipment a connection may go to (not the street side of an air handling unit) |
+| `spigotPath` | 2024 | — | The path between two spigots: out of each along its axis; a rigid run keeps to the axes of the plan |
+| `flexConnect` | 2045 | э | Connects every free round spigot of the unit: to the nearest main duct or to the nearest free spigot of other equipment (an adapter to a du… (samples 1, shell 1) |
+| `ductAxisZ` | 2136 | э | The axis height of a duct: the height of its longest horizontal run (shell 1) |
+| `ductBends3` | 2151 | — | Bend angles of a duct with a 3D path (per-point heights), rounded to 15° |
+| `hvHooks` | 2167 | в | Spigots of other units (ducted air conditioners with chambers) — filled by air-conditioners.js |
+| `uiSpigots` | 2168 | — |  |
+| `allSpigots` | 2170 | в | All spigots of the model, for the duct command and the snaps |
+| `spigotAt` | 2179 | э | (commands 1) |
+| `ventLabel` | 2202 | э | The label text of a ventilation element, or null (drafting 1, views 1) |
+| `labelAnchor` | 2210 | — | Anchor of an element's leader on the plan |
+| `labelSystems` | 2232 | э | Puts a leader on every ventilation element of the shown systems that has none (rigid ducts longer than 600 mm, units, ducted air conditione… (shell 1) |
+| `ventIds` | 2273 | — | Elements of the ventilation and air conditioning (for the scheme sheet) |
+| `mkHvu` | 2290 | в | The command of an equipment part: «kind» is ahu, sil, red, tee, plen, dbox or one of the rectangular fittings |
+| `ductEndAt` | 2445 | — | The free end of a duct near a point: { d, i, u (outward direction in plan), z } or null |
+| `attachAtEnd` | 2469 | э | A fitting clicked at the free end of a duct goes onto it: its inlet on the end, the duct's height, Ø and system, turned along the run (a ve… (shell 1) |
+| `insertSilencer` | 2509 | э | Cuts a duct at a point and puts a silencer into the gap (axis, height, Ø and system of the duct) (samples 1, shell 1) |
+| `insertInline` | 2514 | э | Cuts a round duct at a point and puts an inline part into the gap: a silencer, a reducer (the run after it takes the smaller Ø) or a tee (t… (samples 1, shell 1) |
+| `rfFit` | 2587 | — | A rectangular part sized for a duct: its section (a rectangular duct's W × H) and what the command remembers |
+| `SIL_SNAP` | 2598 | — |  |
+| `unitAt` | 2601 | — | The equipment under a click: its body, its chambers or any of its spigots |
+| `mkFlex` | 2610 | — |  |
+| `mkLabels` | 2654 | — |  |
+| `ventAlbum` | 2663 | э | Album sheets of the ventilation: the plan (systems over the dimmed architecture, with the leaders), the axonometric scheme (systems only, w… (samples 1, shell 1) |
+| `defineTools: ventsheet` | 2710 | — | Листы вентиляции: план, аксонометрия, 3D |
+| `defineTools: ahu` | 2723 | — | Приточно-вытяжная установка |
+| `defineTools: silencer` | 2729 | — | Шумоглушитель |
+| `defineTools: distbox` | 2735 | — | Распределительный короб (вход и несколько выходов) |
+| `defineTools: plenum` | 2745 | — | Адаптер решётки со щелевой решёткой |
+| `defineTools: reducer` | 2751 | — | Переход диаметров |
+| `defineTools: ductee` | 2757 | — | Тройник |
+| `defineTools: flexconn` | 2763 | — | Гибкая подводка вручную |
+| `defineTools: ventlabel` | 2773 | — | Подписать системы |
 
 ### src/blocks/hvac/checks-hvac.js (78 строк)
 
@@ -386,27 +388,79 @@ Distribution box (распределительный короб): a rectangular 
 | `dbBuild` | 250 | в | 3D of the box in its local frame (z from the bottom): the body, the spigots with their collars, flow arrows |
 | `dbSpigotFlows` | 284 | в | Flows per spigot for the plan labels: { 'in' \| i → m³/h } |
 
-### src/blocks/hvac/duct-fittings.js (489 строк)
+### src/blocks/hvac/duct-catalog.js (398 строк)
+
+Данные каталога воздуховодов и фасонных частей — без геометрии и без обращения к документу
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `NV_FIT_D` | 24 | в | Ряд диаметров фасонных частей Ø100…Ø1250 для выбора в свойствах (подмножество ряда, где каталог даёт L) |
+| `nvOffCatalog` | 30 | в | Вне каталога НЕВАТОМ: сторона меньше 100 мм или сечение 100×50 |
+| `nvSheetRect` | 40 | в | Толщина листа прямоугольного воздуховода и фасонной части, мм, по большей стороне B (стр |
+| `nvSheetRound` | 50 | в | Толщина листа круглой детали, мм, по диаметру: спирально-навивной воздуховод (стр |
+| `nvGrp` | 54 | — | Группа диаметра по размерам A / L / L заглушки: 0 — до Ø315, 1 — Ø355…800, 2 — с Ø900 (стр |
+| `nvA` | 56 | — | Удлинение A круглой фасонной части (отвод, ниппель, тройник, крестовина, утка, врезка), мм: 35 / 55 / 100 (стр |
+| `nvAred` | 58 | — | Удлинение A круглого перехода, мм: 50 / 65 / 100 (стр |
+| `nvFlange` | 75 | в | Выбор фланца прямоугольного воздуховода по размеру (стр |
+| `nvJoin` | 82 | в | Нормализация типа соединения: `tdc`, `rail`, `weld`; пусто или чужое — шинорейка (как в проектах до каталога) |
+| `nvBarRect` | 91 | в | Длина секции прямого прямоугольного воздуховода, мм (стр |
+| `NV_BAR_ROUND` | 99 | в | Длина секции круглого спирально-навивного воздуховода, мм: 3 м на ниппелях (стр |
+| `nvBolt` | 101 | в | Болт фланца: M8×25 для высоты 20, M10×25 для 30 (стр |
+| `NV_CLIP_STEP` | 103 | в | Шаг скоб по стороне стыка, мм (стр |
+| `nvTape` | 105 | в | Уплотнительная лента фланца, мм: ширина 9 (высота 20) / 12 (30), толщина 4 — Lindab RJSM (ширина в НЕВАТОМ не дана) |
+| `nvWeldAngle` | 107 | в | Уголок сварного фланца: 25×25×2 (высота 20) / 32×32×2 (30) (стр |
+| `nvCapRectH` | 109 | в | Заглушка прямоугольная: длина H, мм — шинорейка 20 или без неё 20, шинорейка 30 — 30, TDC III — 75 (стр |
+| `NV_TIGHT` | 116 | э | Классы герметичности, м³/(ч·м²) при 400 Па (стр (shell 1) |
+| `nvTightName` | 118 | э | Название класса для свойств и спецификации: «B (1,57 м³/(ч·м²))» (shell 1) |
+| `nvTightOf` | 120 | в | Достижимый класс по типу соединения: TDC — C (0,47), шинорейка — A (4,07), круглый с EPDM — D (стр |
+| `nvRedL` | 174 | в | Длина круглого перехода L, мм: из таблицы стр |
+| `nvTeeL` | 210 | в | Длина тройника круглого, мм: 90° и крестовина — по D1 из таблицы (стр |
+| `nvBendGeom` | 226 | в | Размеры сегментного круглого отвода: радиус по оси R = 1,5·D, число сегментов по 15° (90° — 6, 45° — 3, 30° — 2), прямой конец A (35 / 55 /… |
+| `nvNipple` | 234 | в | Ниппель (стр |
+| `nvCapRound` | 239 | в | Заглушка круглая (стр |
+| `nvTapRound` | 241 | в | Врезка круглая прямая (01, стр |
+| `nvRectRedL` | 251 | в | Длина прямоугольного или прямоугольно-круглого перехода L, мм (стр |
+| `nvPerim` | 253 | в | Периметр сечения прямоугольного 2·(A+B), мм; круглого — π·D |
+| `nvJogL` | 272 | в | Длина утки прямоугольной L, мм, по размеру фасонной стороны A и смещению T (стр |
+| `NV_JOG_END` | 278 | в | Прямые концы утки H, H1: не менее 30 мм (схема стр |
+| `NV_BEND_RECT` | 283 | в | Отвод прямоугольный (стр |
+| `nvBendRectR` | 285 | в | Минимальный радиус R прямоугольного отвода с радиусом, мм: 120 для 90°, 290 для 45° (стр |
+| `nvRrp` | 292 | в | Отвод РРП (стр |
+| `NV_TEE_RECT` | 305 | в | Тройник прямоугольный (стр |
+| `NV_TAP_RECT` | 307 | в | Врезка прямоугольная (стр |
+| `NV_TAP` | 309 | в | Виды врезок: прямоугольные (стр |
+| `nvTapIsRound` | 320 | в | Врезка круглая (01–03): основной воздуховод прямоугольный (прямая, с пластиной) или круглый (воротниковая) |
+| `nvHangStep` | 332 | в | Шаг подвесов горизонтальных неизолированных металлических воздуховодов, мм (СП 73.13330.2016, п |
+| `nvClampThread` | 350 | — | Хомут STALMAX LC-A круглого (паспорт 2025): резьба гайки M8 для Ø100…400, M10 для Ø450…1000; больше — нет в источнике |
+| `nvHangRows` | 359 | в | Состав подвеса одного воздуховода: [{ k, name, u, q }] на `n` подвесов |
+
+### src/blocks/hvac/duct-fittings.js (751 строк)
 
 Real duct fittings: every material has its catalogue of elbows, and a turn of a duct is made only of them (like the sewer pipes): the duct command snaps the ne…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `DLIB` | 17 | в |  |
-| `ductLib` | 25 | э | The catalogue of a duct (by its material) (commands 1) |
-| `ductSnapTurn` | 32 | э | The nearest turn the catalogue makes (one or two elbows), degrees (commands 1) |
-| `ductElbows` | 36 | в | Elbows of a turn of `deg` degrees: { c: [angles], err } (vertical — for the turns over the narrow side) |
-| `ductTurns` | 43 | в | The turns of a duct path: [{ deg (exact), vertical (over the narrow side / up–down), p (plan point) }] |
-| `ductBadTurns` | 67 | в | Turns no set of the catalogue's elbows makes (more than 3° off): for the checks |
-| `ductSys` | 91 | — |  |
-| `elbowLeg` | 99 | в | Leg of an elbow (corner to its end) for a duct section: round — one diameter, rectangular — half the width + 50. |
-| `ductLayout` | 109 | — | The layout of a duct along its 3D path: per straight piece the free part between the elbows (where the straight duct goes), the joints betw… |
-| `ductSysRows` | 169 | в | Specification rows of the straight parts and joints of a rigid duct (PVC flat channels have their own): [{ k, name, q, u? |
-| `rotAB` | 204 | — | Rotation of vector x by the rotation taking unit a onto unit b (Rodrigues) |
-| `ductTransition3` | 218 | в | A transition between two sections (round or rectangular) along the straight a→b: a loft whose rings are cut at the same angles (the corners… |
-| `rectDuctBody` | 272 | э | A rectangular duct body along a 3D polyline with mitred corners: the section (width across the run, height up on a level run) is carried al… (view3d 1) |
-| `ductDetails3` | 344 | э | Details of a rigid duct: the joints between the straight bars (nipple rings, flanges, PVC sleeves) and the ends of the elbows (the fitting'… (view3d 1) |
-| `roundJoints3` | 403 | — | A rolled joint of a spiral-wound round duct, as it is seen outside: the ends of the two pipes with a 3 mm dark slit over the stop bead of t… |
+| `DLIB` | 31 | в |  |
+| `ductLib` | 39 | э | The catalogue of a duct (by its material) (commands 1) |
+| `ductSnapTurn` | 46 | э | The nearest turn the catalogue makes (one or two elbows), degrees (commands 1) |
+| `ductElbows` | 50 | в | Elbows of a turn of `deg` degrees: { c: [angles], err } (vertical — for the turns over the narrow side) |
+| `ductTurns` | 57 | в | The turns of a duct path: [{ deg (exact), vertical (over the narrow side / up–down), p (plan point) }] |
+| `ductBadTurns` | 81 | в | Turns no set of the catalogue's elbows makes (more than 3° off): for the checks |
+| `barOf` | 106 | — | Длина секции прямого воздуховода, мм: круглый — 3 м; прямоугольный — по типу соединения и размеру (каталог НЕВАТОМ) |
+| `ductSys` | 109 | — |  |
+| `elbowLeg` | 123 | в | Leg of an elbow (corner to its end) for a duct section: round — the segmented elbow of the owner's rule (R = 1.5·D, 15° segments, a straigh… |
+| `ductLayout` | 133 | — | The layout of a duct along its 3D path: per straight piece the free part between the elbows (where the straight duct goes), the joints betw… |
+| `rectJoinName` | 195 | в | Name of the joint of a rectangular duct for the spec: «TDC III 20», «шинорейка 30», «сварной фланец 30 (уголок 32×32×2)» |
+| `rectJointRows` | 211 | — | Kit of the flange joints of a rectangular duct for `nj` joints (a joint = two frames), as the catalogue lists it (НЕВАТОМ стр |
+| `ductSysRows` | 251 | в | Specification rows of the straight parts and joints of a rigid duct (PVC flat channels have their own): [{ k, name, q, u? |
+| `segBendPath` | 303 | — | The path of a round rigid duct with its turns made as segmented elbows (the owner's rule, 2026-12-13, after Nordfab: R = 1.5·D on the axis,… |
+| `rotAB` | 350 | — | Rotation of vector x by the rotation taking unit a onto unit b (Rodrigues) |
+| `ductTransition3` | 364 | в | A transition between two sections (round or rectangular) along the straight a→b: a loft whose rings are cut at the same angles (the corners… |
+| `ductBody3` | 423 | э | The body of a duct along a 3D polyline: rectangular — mitred corners (`rectDuctBody`); round (`W` = 0 and the outer radius `rr`, the wall `… (view3d 1) |
+| `planarFace` | 465 | — | A planar polygon (points in order, `n` the outward normal) as triangles by ear clipping: repeated points and collinear vertices are dropped… |
+| `rectDuctBody` | 513 | в | A rectangular duct body along a 3D polyline with mitred corners: the section (width across the run, height up on a level run) is carried al… |
+| `ductDetails3` | 606 | э | Details of a rigid duct: the joints between the straight bars (nipple rings, flanges, PVC sleeves) and the ends of the elbows (the fitting'… (view3d 1) |
+| `roundJoints3` | 665 | — | A rolled joint of a spiral-wound round duct, as it is seen outside: the ends of the two pipes with a 3 mm dark slit over the stop bead of t… |
 
 ### src/blocks/hvac/duct-joints.js (260 строк)
 
@@ -439,52 +493,55 @@ Where a duct passes a wall
 | `penetrationRows` | 111 | в | Specification rows of the passes of duct e: [{ k, name, u, q }] |
 | `penetrationMesh` | 140 | э | 3D of the passes: the foam ring in the wall and, in a framed wall, the profile frame (view3d 1) |
 
-### src/blocks/hvac/duct-xt.js (315 строк)
+### src/blocks/hvac/duct-xt.js (351 строк)
 
 XT.duct — the element type «duct» (air duct, rigid, flexible or flat PVC) in the registry of element types: plan primitives with the sides of the duct, picking…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `ductSides` | 45 | — | The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two end faces |
-| `offsetPts` | 54 | — | A polyline offset by d to the left (mitred joins) |
-| `XT.duct` | 75 | — |  |
-| `ductPanel` | 254 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
-| `ductPanelAfter` | 276 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
-| `secOptions` | 280 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
-| `ductFlowTxt` | 286 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
-| `ductFields` | 293 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
+| `ductSides` | 46 | — | The outline of a duct in plan: the left and the right side (offset by half the width plus insulation) and the two end faces |
+| `offsetPts` | 55 | — | A polyline offset by d to the left (mitred joins) |
+| `XT.duct` | 76 | — |  |
+| `ductPanel` | 261 | — | Properties panel of a duct (XT.duct.panel): the air velocity and the calculated sizes |
+| `ductPanelAfter` | 283 | — | Button row of a duct under the properties table (XT.duct.panelAfter) |
+| `secOptions` | 287 | — | Options of the standard section row for a duct, with its own section in front when it is not in the row: [[value, label]] |
+| `ductFlowTxt` | 296 | — | The calculated flow of a duct as text for the properties: «120 · рассчитан» |
+| `tightTxt` | 303 | — | Tightness class of a duct as text: the class of its system, else what its joint gives (TDC — C, rail — A, round with EPDM — D) |
+| `ductFields` | 310 | — | Simple fields of a duct for the properties table (XT.duct.fields) |
 
-### src/blocks/hvac/hvac-clash.js (575 строк)
+### src/blocks/hvac/hvac-clash.js (599 строк)
 
 Collisions of air ducts (with insulation) with other ducts, pipes, AC lines and units, ventilation units, beams, columns, the slab, the false ceiling and walls…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `hcSub` | 43 | — |  |
-| `hcDot` | 44 | — |  |
-| `hcV` | 45 | — |  |
-| `hcClosest` | 47 | — | Closest points of 3D segments p1q1 and p2q2: { v: c2 - c1, c1, c2 } |
-| `hcPolyDist` | 76 | — |  |
-| `hcHalf` | 79 | — | Half sizes of a duct section with insulation: plan half width and half height |
-| `hcDev` | 83 | — |  |
-| `hcDuctSegs` | 91 | — | Axis segments of a duct, including the vertical drops to linked terminals (as build3 draws them) |
-| `hcZones` | 113 | — | Where a flexible duct is joined to a unit or to a main duct: [{ p (3D), R, main: id, unit: id }] |
-| `hcInJoint` | 130 | — | The closest approach r of bodies A and B lies in a joint zone of a flexible duct: not a collision |
-| `hcSecName` | 140 | — |  |
-| `hcBodies` | 143 | — | Linear bodies: ducts, pipes and AC lines as { e, kind, label, segs, hw, hh, flex, zones, devs } |
-| `hcBoxes` | 174 | — | Box obstacles: beams, columns, indoor AC units, ventilation units and fans |
-| `hcConnected` | 202 | — | Segment pair of two ducts that meet at an end (a connection, not a collision) |
-| `hcGap` | 211 | — | Gap between two bodies from the closest axis points: negative = overlap, mm |
-| `hcBoxGap` | 218 | — | Worst (smallest) gap of a moving section (round for a hose) to a box obstacle, sampled along the segment |
-| `hcWallFlags` | 243 | — |  |
-| `hcInOpening` | 264 | — | Rough opening (door, window, shaped opening) of wall w that contains plan point p at heights z0..z1 (z0 null: any height) |
-| `hcWho` | 275 | — | The word for a duct in a message: hose or duct |
-| `hcFind` | 276 | — |  |
-| `hvacClashes` | 461 | в | Collisions of the ducts on the current level, cached by docVer (opts.fresh recomputes) |
-| `hvacClashIssues` | 470 | в | Model check: 'bad' and 'warn' duct collisions go to validate(); wall crossings with 'info' do not |
-| `hcSizeTxt` | 479 | — |  |
-| `hvacQty` | 487 | в | Ventilation quantities of the current level beyond duct length and bends: [{ grp, name, u, q, ids }] |
-| `hcUnitNear` | 565 | — | A terminal or a ducted indoor unit at the plan point p: the duct end there is a connection, not a free end |
+| `hcSub` | 45 | — |  |
+| `hcDot` | 46 | — |  |
+| `hcV` | 47 | — |  |
+| `hcClosest` | 49 | — | Closest points of 3D segments p1q1 and p2q2: { v: c2 - c1, c1, c2 } |
+| `hcPolyDist` | 78 | — |  |
+| `hcHalf` | 81 | — | Half sizes of a duct section with insulation: plan half width and half height |
+| `hcDev` | 85 | — |  |
+| `hcDuctSegs` | 93 | — | Axis segments of a duct, including the vertical drops to linked terminals (as build3 draws them) |
+| `hcZones` | 115 | — | Where a flexible duct is joined to a unit or to a main duct: [{ p (3D), R, main: id, unit: id }] |
+| `hcInJoint` | 132 | — | The closest approach r of bodies A and B lies in a joint zone of a flexible duct: not a collision |
+| `hcSecName` | 142 | — |  |
+| `hcBodies` | 145 | — | Linear bodies: ducts, pipes and AC lines as { e, kind, label, segs, hw, hh, flex, zones, devs } |
+| `hcBoxes` | 176 | — | Box obstacles: beams, columns, indoor AC units, ventilation units and fans |
+| `hcConnected` | 204 | — | Segment pair of two ducts that meet at an end (a connection, not a collision) |
+| `hcGap` | 213 | — | Gap between two bodies from the closest axis points: negative = overlap, mm |
+| `hcBoxGap` | 220 | — | Worst (smallest) gap of a moving section (round for a hose) to a box obstacle, sampled along the segment |
+| `hcWallFlags` | 245 | — |  |
+| `hcInOpening` | 266 | — | Rough opening (door, window, shaped opening) of wall w that contains plan point p at heights z0..z1 (z0 null: any height) |
+| `hcWho` | 277 | — | The word for a duct in a message: hose or duct |
+| `hcFind` | 278 | — |  |
+| `hvacClashes` | 463 | в | Collisions of the ducts on the current level, cached by docVer (opts.fresh recomputes) |
+| `hvacClashIssues` | 472 | в | Model check: 'bad' and 'warn' duct collisions go to validate(); wall crossings with 'info' do not |
+| `ductHangRows` | 486 | — | Hangers of a rigid duct by the step of СП 73.13330.2016 (6 m round up to Ø630 / rectangular up to the perimeter 1600, else 4 m / 3 m; 4.5 m… |
+| `capDim` | 493 | — | The catalogue length of the cap of a duct end for its name: round «, L=50 мм» (НЕВАТОМ стр |
+| `hcSizeTxt` | 500 | — |  |
+| `hvacQty` | 508 | в | Ventilation quantities of the current level beyond duct length and bends: [{ grp, name, u, q, ids }] |
+| `hcUnitNear` | 589 | — | A terminal or a ducted indoor unit at the plan point p: the duct end there is a connection, not a free end |
 
 ### src/blocks/hvac/pvc-ducts.js (142 строк)
 
@@ -502,40 +559,58 @@ Flat PVC duct system (plastic rectangular channels): channels of up to 2 m joine
 | `roundAt` | 91 | — | Round diameter of what a duct end connects to (a terminal, a spigot): mm, or null |
 | `pvcSpec` | 105 | в | The specification rows of a PVC duct: [{ k, name, u, q }] |
 
-### src/blocks/hvac/rect-fittings.js (547 строк)
+### src/blocks/hvac/rect-fittings.js (910 строк)
 
 Fittings of rectangular ducts as separate parts (type 'hvu', kinds rred, rrc, rjog, rbend, rtee, rcap, rflg): a rectangular reducer (concentric or one-sided),…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `RF_KIND` | 17 | в | The names of the kinds of rectangular fittings |
-| `isRF` | 27 | в | Whether the kind is one of the rectangular fittings |
-| `num` | 38 | — | A positive size in whole millimetres, else the default |
-| `rfSecA` | 40 | — | Section of the inlet of a part: { shape: 'rect', w, hh } or { shape: 'round', d } |
-| `rfSecB` | 46 | — | Section of the outlet of a part (the second size of a reducer, the round of a rectangle–round one) |
-| `rfSecBr` | 52 | — | Section of the branch of a tee: round Ø or rectangular W × H |
-| `secW` | 58 | — | Width of a section across the run (Ø of a round one), mm |
-| `secH` | 60 | — | Height of a section (Ø of a round one), mm |
-| `sf` | 62 | — | Spigot fields of a section: round { d }, rectangular { d: w, shape: 'rect', w, hh } |
-| `st` | 64 | — | The text of a section: «Ø160» or «400×200» |
-| `rfShift` | 66 | — | Offset of the outlet axis against the inlet axis of a reducer: { y, z } by the one-sided flat (ecc) |
-| `bendLeg` | 76 | — | Leg of a rectangular elbow: from the corner to the end of the body, mm |
-| `rfLen` | 78 | — | Length of the body of the part along the run (the part between the stubs), mm |
-| `rfInOff` | 99 | в | Distance from the point of the part to its inlet spigot (along −x), mm |
-| `rfDim` | 103 | в | Body size in the local frame for the units' contract: [length, depth in the plan, height] |
-| `outVec` | 115 | — | The direction (unit) and the position of the outlet of an elbow / jog in the local frame |
-| `rfSpigotsL` | 122 | в | Spigots of a part in the local frame: { x, y, z, dir, d, shape?, w?, hh?, role, sys, n } |
-| `ribbon` | 161 | — | A closed outline of a polyline thickened by hw on both sides, the corners mitred: [[x, y], …] |
-| `rfPoly` | 181 | в | Outline of a part on the plan, a closed polygon in the local frame: [[x, y], …] |
-| `rfLabel` | 263 | в | The label of a part: the name and the sections |
-| `rfSpec` | 284 | в | The row of the specification: { k (key), name, u } |
-| `rfMark` | 289 | в | The short text on the plan under the part |
-| `rfAreas` | 291 | в | The ζ-sizing data of a part for the flow calculation: the areas of its sections, m², and the length, m |
-| `rfDefaults` | 296 | в | Defaults of a new part of a kind (o — what the command remembers: sizes) |
-| `rfRows` | 323 | в | Rows of the properties of a part: [[label, key, type, options?]] |
-| `rfFlange` | 445 | в | A flange of a rectangular spigot: the bus rail (busJoint3) at the end of the stub, across the run |
-| `stub` | 464 | — | A stub of a spigot from the base to the tip: a box (rectangular) or a tube (round), with its flange or bead |
-| `rfBuild` | 484 | в | 3D of a part in its local frame (the axis at z = 0): the body, the stubs, the flanges on the rectangular ends |
+| `RF_KIND` | 35 | в | The names of the kinds of rectangular fittings |
+| `isRF` | 45 | в | Whether the kind is one of the rectangular fittings |
+| `num` | 56 | — | A positive size in whole millimetres, else the default |
+| `rfSecA` | 58 | — | Section of the inlet of a part: { shape: 'rect', w, hh } or { shape: 'round', d } |
+| `rfSecB` | 64 | — | Section of the outlet of a part (the second size of a reducer, the round of a rectangle–round one) |
+| `rfSecBr` | 70 | — | Section of the branch of a tee: round Ø or rectangular W × H |
+| `secW` | 76 | — | Width of a section across the run (Ø of a round one), mm |
+| `secH` | 78 | — | Height of a section (Ø of a round one), mm |
+| `sf` | 80 | — | Spigot fields of a section: round { d }, rectangular { d: w, shape: 'rect', w, hh } |
+| `st` | 82 | — | The text of a section: «Ø160» or «400×200» |
+| `rfShift` | 84 | — | Offset of the outlet axis against the inlet axis of a reducer: { y, z } by the one-sided flat (ecc) |
+| `bendA` | 94 | — | Dimension of the elbow section in the plane of the turn (НЕВАТОМ «фасонная сторона» A), mm |
+| `bendForm` | 96 | — | Form of a rectangular elbow: '' — with shelves (a mitred corner), 'rad' — with a radius, 'rrp' — even flow with the vanes |
+| `bendR` | 98 | — | Inner radius R of an elbow, mm (0 with shelves): not under the catalogue minimum (120 for 90°, 290 for 45°); РРП — 150 / 300 by A |
+| `bendH` | 105 | — | Shelf H1 / H2 of an elbow, mm: with shelves — not under 50 (a stored part without H keeps the old 100, new parts get 50 from rfDefaults); w… |
+| `bendTh` | 113 | — | Turn angle of an elbow, radians |
+| `bendLegs` | 118 | — | Legs of a rectangular elbow, mm: from the corner (the intersection of the axes) to the inlet and to the outlet end of the body |
+| `bendPath` | 124 | — | Axis path of an elbow in the local frame: the points of the body from the inlet end to the outlet end (arc by chords for a radius) |
+| `jogA` | 144 | — | Dimension of a jog in the plane of the offset (НЕВАТОМ «фасонная сторона» A): height for a vertical jog, width for a horizontal one |
+| `isTap` | 146 | — | Whether the tee part is a tap (a wall tap of НЕВАТОМ: straight, «Сапог», collar), not a tee in the run |
+| `tapSec` | 148 | — | Section of a tap: round (01–03 of the round taps) or the rectangular part section; H, A1 of a tap, mm |
+| `tapH` | 154 | — | Tap height H (stub length from the main's wall), mm: from the round table or the rect minimum / entered value |
+| `tapA1` | 159 | — | Tap width along the main A1, mm (not less than the catalogue minimum) |
+| `tapR` | 162 | — | Tap bend radius R of the boot, mm (not less than the catalogue minimum) |
+| `tapPath` | 164 | — | Axis path of a tap's stub from the wall of the main (the origin) to the spigot: straight out, to the side or up / down |
+| `tapReach` | 178 | — | The reach of the foot of a «Сапог» along the main, mm: the radius R (≥ 150) or the bevel L (default — the height H); 0 for the others |
+| `bootBody` | 187 | — | The body of a «Сапог» (НЕВАТОМ стр |
+| `tapDm` | 221 | — | Diameter of the main duct of a collar tap, mm (the collar goes round it) |
+| `rfLen` | 223 | — | Length of the body of the part along the run (the part between the stubs), mm |
+| `rfInOff` | 249 | в | Distance from the point of the part to its inlet spigot (along −x), mm |
+| `rfDim` | 253 | в | Body size in the local frame for the units' contract: [length, depth in the plan, height] |
+| `outVec` | 265 | — | The direction (unit) and the position of the outlet of an elbow / jog in the local frame |
+| `rfSpigotsL` | 272 | в | Spigots of a part in the local frame: { x, y, z, dir, d, shape?, w?, hh?, role, sys, n } |
+| `ribbon` | 332 | — | A closed outline of a polyline thickened by hw on both sides, the corners mitred: [[x, y], …] |
+| `rfPoly` | 352 | в | Outline of a part on the plan, a closed polygon in the local frame: [[x, y], …] |
+| `rfLabel` | 430 | в | The label of a part: the name and the sections |
+| `rfSpec` | 461 | в | The row of the specification: { k (key), name, u } |
+| `rfMark` | 479 | в | The short text on the plan under the part |
+| `rfAreas` | 481 | в | The ζ-sizing data of a part for the flow calculation: the areas of its sections, m², and the length, m |
+| `rfDefaults` | 486 | в | Defaults of a new part of a kind (o — what the command remembers: sizes) |
+| `rfRows` | 522 | в | Rows of the properties of a part: [[label, key, type, options?]] |
+| `rfFlange` | 699 | в | A flange of a rectangular spigot: the bus rail (busJoint3) at the end of the stub, across the run |
+| `stub` | 719 | — | A stub of a spigot from the base to the tip: a box (rectangular) or a tube (round), with its flange or bead |
+| `rrpVanes` | 743 | — | The vanes of an even-flow elbow (РРП, НЕВАТОМ стр |
+| `tapBuild` | 777 | — | 3D of a wall tap (НЕВАТОМ стр |
+| `rfBuild` | 849 | в | 3D of a part in its local frame (the axis at z = 0): the body, the stubs, the flanges on the rectangular ends |
 
 ### src/blocks/hvac/rect-parts.js (59 строк)
 
@@ -582,7 +657,7 @@ Writes into the key S.vent that the block `hvac` owns, as functions: other block
 | `ventVmaxSet` | 42 | э | S.vent.vmax = v (shell 1) |
 | `ventVelColorSet` | 46 | в | Sets the plan colouring of the ducts by velocity against the recommended one (S.vent.velColor) |
 
-### src/blocks/hvac/vent-links.js (626 строк)
+### src/blocks/hvac/vent-links.js (633 строк)
 
 Links of the ventilation risers of neighbouring levels through the slab (the common mechanism is blocks/building/slabs/level-links.js; here is what belongs to…
 
@@ -603,20 +678,20 @@ Links of the ventilation risers of neighbouring levels through the slab (the com
 | `shiftVertical` | 169 | — | The one-millimetre shift of the plan point of a vertical run that the duct command makes (the plan keeps a direction) |
 | `reducerFor` | 187 | — | The reducer between two sections on a horizontal run: { kind, part, flip } or { err } |
 | `ventLinkBuild` | 219 | — | Builds (or rebuilds) what the link needs: the transition between the two risers, the reducer where their sections differ and the hole in th… |
-| `failBuild` | 372 | — | Undoes what a failed build left (including the lowered top of a shaft) and returns the refusal |
-| `rlinkPierceFor` | 379 | — | The hole in the slab of the upper level for the transition (a new one is tied to the link) |
-| `ventLinkMake` | 393 | э | Links the riser end `a` (refs { lv, id, ch?, end }) to `b` and builds the transition (shell 1) |
-| `ventLinkRemove` | 404 | э | Removes a link with everything it built (shell 1) |
-| `ventLinkAuto` | 415 | э | Links the risers that stand in line (within the tolerance in the plan) on neighbouring levels: the top of each riser of a level to the bott… (shell 1) |
-| `ventLinksOf` | 432 | в | The link of the riser of an element on a level (any of its ends), or [] |
-| `isRiser` | 436 | — | Whether the element is a riser the links know (a shaft or a duct with a vertical end) |
-| `afterAdd(order 60)` | 440 | — | a new riser over or under a riser in line joins it at once (a transition off the axis is made only by the command) |
-| `riserAt` | 452 | — | The riser end under a click on the open level: { ref, x, y, … } or null; `end` — the end that goes through the slab |
-| `mkVentLink` | 464 | — | The command СОЕДИНИТЬСТОЯКИ: a riser of this level, then the nearest riser of the level above or below; Enter joins them |
-| `defineTools: ventlink` | 540 | — | Связь вентиляционных стояков соседних этажей |
-| `ventLinkPanel` | 551 | в | Properties of a riser for the panel: the links of the element and the buttons (`data-xa`): link with the level above / below, remove the li… |
-| `ventLinkAction` | 566 | в | The panel buttons of a riser: 'vlup' / 'vldown' link its nearest end to the nearest riser of the level above / below, 'vldel:<id>' removes… |
-| `ventLinkInfo` | 609 | в | Rows of the properties of a duct: the link of floors that it belongs to (a transition it was built by) or its vertical end is joined by |
+| `failBuild` | 379 | — | Undoes what a failed build left (including the lowered top of a shaft) and returns the refusal |
+| `rlinkPierceFor` | 386 | — | The hole in the slab of the upper level for the transition (a new one is tied to the link) |
+| `ventLinkMake` | 400 | э | Links the riser end `a` (refs { lv, id, ch?, end }) to `b` and builds the transition (shell 1) |
+| `ventLinkRemove` | 411 | э | Removes a link with everything it built (shell 1) |
+| `ventLinkAuto` | 422 | э | Links the risers that stand in line (within the tolerance in the plan) on neighbouring levels: the top of each riser of a level to the bott… (shell 1) |
+| `ventLinksOf` | 439 | в | The link of the riser of an element on a level (any of its ends), or [] |
+| `isRiser` | 443 | — | Whether the element is a riser the links know (a shaft or a duct with a vertical end) |
+| `afterAdd(order 60)` | 447 | — | a new riser over or under a riser in line joins it at once (a transition off the axis is made only by the command) |
+| `riserAt` | 459 | — | The riser end under a click on the open level: { ref, x, y, … } or null; `end` — the end that goes through the slab |
+| `mkVentLink` | 471 | — | The command СОЕДИНИТЬСТОЯКИ: a riser of this level, then the nearest riser of the level above or below; Enter joins them |
+| `defineTools: ventlink` | 547 | — | Связь вентиляционных стояков соседних этажей |
+| `ventLinkPanel` | 558 | в | Properties of a riser for the panel: the links of the element and the buttons (`data-xa`): link with the level above / below, remove the li… |
+| `ventLinkAction` | 573 | в | The panel buttons of a riser: 'vlup' / 'vldown' link its nearest end to the nearest riser of the level above / below, 'vldel:<id>' removes… |
+| `ventLinkInfo` | 616 | в | Rows of the properties of a duct: the link of floors that it belongs to (a transition it was built by) or its vertical end is joined by |
 
 ### src/blocks/hvac/vent-shafts.js (872 строк)
 
@@ -625,8 +700,8 @@ Ventilation shafts: precast blocks, brick and modular shafts, ducts in boxes
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `gvSheet` | 98 | — | Sheet thickness of a galvanised shaft, mm: by the larger channel side (СП 60.13330, прил |
-| `gvSheetBySide` | 104 | в | Sheet thickness, mm, of a galvanised channel by its larger side (a shaft and a rigid duct alike); ≥ 0,8 when fire-rated |
-| `gvJointRows` | 113 | в | Rows of the joints between sections of a galvanised channel with the perimeter P_ (m) and the given number of joints, as in a shaft: the bu… |
+| `gvSheetBySide` | 104 | — | Sheet thickness, mm, of a galvanised channel by its larger side; ≥ 0,8 when fire-rated |
+| `gvJointRows` | 113 | — | Rows of the joints between sections of a galvanised channel with the perimeter P_ (m) and the given number of joints, as in a shaft: the bu… |
 | `vsDefaults` | 143 | э | (shell 1) |
 | `vsLayout` | 160 | — |  |
 | `vshaftChannel` | 179 | в | The axis of channel i of a shaft in the plan and its section: { x, y, shape, d, w, hh } (a round steel channel — Ø, the others — the width… |

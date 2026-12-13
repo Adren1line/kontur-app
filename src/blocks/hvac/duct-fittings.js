@@ -10,9 +10,23 @@
 import { helixRidge, ringBand } from '../../core/mesh.js';
 import { decompose, snapTurn } from '../plumbing/index.js';
 import { ductPath3, hvShade } from './air-units.js';
+import {
+  NV_BAR_ROUND,
+  NV_CLIP_STEP,
+  nvBarRect,
+  nvBendGeom,
+  nvBolt,
+  nvFlange,
+  nvJoin,
+  nvNipple,
+  nvSheetRect,
+  nvSheetRound,
+  nvTape,
+  nvWeldAngle
+} from './duct-catalog.js';
 import { tapRings } from './duct-joints.js';
 import { PVC_MAT } from './pvc-ducts.js';
-import { busJoint3, gvJointRows, gvSheetBySide } from './vent-shafts.js';
+import { busJoint3 } from './vent-shafts.js';
 
 export const DLIB = {
   // galvanised: only 45° and 90° elbows, level and vertical (a combination — two elbows); a gentle slope is no turn
@@ -77,17 +91,21 @@ export function ductBadTurns(e) {
  * of a leg an elbow takes (its leg from the corner to its end, where the duct joins it).
  */
 const DSYS = {
-  galvRound: { bar: 3000, bn: 'Воздуховод спирально-навивной', jn: 'Ниппель', jt: 'ring', fitJ: 0 },
+  galvRound: { bar: NV_BAR_ROUND, bn: 'Воздуховод спирально-навивной', jn: 'Ниппель', jt: 'ring', fitJ: 0 },
   galvRect: {
-    bar: 1250,
-    bn: 'Воздуховод прямоугольный оцинкованный, секция 1250 мм',
-    jn: 'Фланцевое соединение (шина 20, уголки, уплотнитель, крепёж)',
+    bar: 1500,
+    bn: 'Воздуховод прямоугольный оцинкованный',
+    jn: 'Фланцевое соединение',
     jt: 'flange',
     fitJ: 1
   },
   pvcRound: { bar: 2000, bn: 'Труба ПВХ вентиляционная', jn: 'Соединитель ПВХ', jt: 'sleeve', fitJ: 0 },
   pvcFlat: { bar: 2000, bn: 'Канал ПВХ плоский', jn: 'Соединитель каналов ПВХ', jt: 'sleeve', fitJ: 0 }
 };
+/** Длина секции прямого воздуховода, мм: круглый — 3 м; прямоугольный — по типу соединения и размеру (каталог НЕВАТОМ). */
+function barOf(e, S_) {
+  return S_ === DSYS.galvRect ? nvBarRect(e.join, +e.w, +e.hh) : S_.bar;
+}
 function ductSys(e) {
   const L = ductLib(e);
   if (L === DLIB.flex) return null;
@@ -95,9 +113,15 @@ function ductSys(e) {
   if (L === DLIB.pvcRound) return e.shape === 'rect' ? DSYS.pvcFlat : DSYS.pvcRound;
   return e.shape === 'rect' ? DSYS.galvRect : DSYS.galvRound;
 }
-/** Leg of an elbow (corner to its end) for a duct section: round — one diameter, rectangular — half the width + 50. */
-export function elbowLeg(e, vertical) {
-  if (e.shape !== 'rect') return Math.max(60, +e.d || 160);
+/**
+ * Leg of an elbow (corner to its end) for a duct section: round — the segmented elbow of the owner's rule (R = 1.5·D,
+ * 15° segments, a straight end A: duct-catalog.js), rectangular — half the width + 50.
+ * @param {object} e the duct
+ * @param {boolean} [vertical] a turn over the narrow side
+ * @param {number} [deg] the turn, degrees (90 by default)
+ */
+export function elbowLeg(e, vertical, deg = 90) {
+  if (e.shape !== 'rect') return nvBendGeom(Math.max(60, +e.d || 160), deg).leg;
   const ins = 2 * (+e.ins || 0);
   return (vertical ? +e.hh : +e.w) / 2 + ins / 2 + 50;
 }
@@ -129,6 +153,11 @@ function ductLayout(e) {
   for (let i = 0; i < segs.length; i++) {
     const s = segs[i];
     // a turn at the start / end of this piece: the elbow takes its leg
+    const tdeg = j => {
+      const u = segs[j].u,
+        v = segs[j + 1].u;
+      return (Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]))) * 180) / Math.PI;
+    };
     const turn = j => {
       if (j < 0 || j >= segs.length - 1) return false;
       const u = segs[j].u,
@@ -136,8 +165,8 @@ function ductLayout(e) {
       return u[0] * v[0] + u[1] * v[1] + u[2] * v[2] < Math.cos((3 * Math.PI) / 180);
     };
     const vt = j => segs[j] && segs[j + 1] && (segs[j].vert || segs[j + 1].vert);
-    const l0 = turn(i - 1) ? Math.min(s.L / 2, elbowLeg(e, vt(i - 1))) : 0,
-      l1 = turn(i) ? Math.min(s.L / 2, elbowLeg(e, vt(i))) : 0;
+    const l0 = turn(i - 1) ? Math.min(s.L / 2, elbowLeg(e, vt(i - 1), tdeg(i - 1))) : 0,
+      l1 = turn(i) ? Math.min(s.L / 2, elbowLeg(e, vt(i), tdeg(i))) : 0;
     if (l0) out.fitEnds.push({ c: at(s, l0), u: s.u });
     if (l1) {
       out.fitEnds.push({ c: at(s, s.L - l1), u: s.u });
@@ -146,25 +175,78 @@ function ductLayout(e) {
     const free = s.L - l0 - l1;
     if (free < 5) continue;
     out.straightL += free;
-    const n = Math.max(1, Math.ceil(free / S_.bar - 1e-9));
+    const bar = barOf(e, S_);
+    const n = Math.max(1, Math.ceil(free / bar - 1e-9));
     out.bars += n;
-    for (let k = 1; k < n; k++) out.joints.push({ c: at(s, l0 + k * S_.bar), u: s.u });
+    for (let k = 1; k < n; k++) out.joints.push({ c: at(s, l0 + k * bar), u: s.u });
     // the free part of the piece: its start, axis, length, where the bars meet and whether an elbow joins each end
     out.runs.push({
       c: at(s, l0),
       u: s.u,
       len: free,
-      cuts: Array.from({ length: n - 1 }, (_, k) => (k + 1) * S_.bar),
+      cuts: Array.from({ length: n - 1 }, (_, k) => (k + 1) * bar),
       e0: l0 > 0,
       e1: l1 > 0
     });
   }
   return out;
 }
+/** Name of the joint of a rectangular duct for the spec: «TDC III 20», «шинорейка 30», «сварной фланец 30 (уголок 32×32×2)». */
+export function rectJoinName(e) {
+  const f = nvFlange(+e.w, +e.hh),
+    j = f.angle ? 'weld' : nvJoin(e.join);
+  return j === 'tdc'
+    ? `TDC III ${f.h}`
+    : j === 'rail'
+      ? `шинорейка ${f.h}`
+      : `сварной фланец ${f.h} (уголок ${nvWeldAngle(f.h)})`;
+}
+/**
+ * Kit of the flange joints of a rectangular duct for `nj` joints (a joint = two frames), as the catalogue lists it
+ * (НЕВАТОМ стр. 16–17): the bus rail (not for TDC) by the perimeter × 2 frames, 4 corner pieces per frame (8 per joint),
+ * a bolt in each corner (M8×25 / M10×25), clips every 500 mm along each side, the gasket tape along the perimeter.
+ * A welded flange: the angle 25×25×2 / 32×32×2 instead of the rail and the corner pieces.
+ * @returns {{k: string, name: string, u: string, q: number}[]}
+ */
+function rectJointRows(e, nj) {
+  const w = +e.w,
+    hh = +e.hh,
+    f = nvFlange(w, hh),
+    j = f.angle ? 'weld' : nvJoin(e.join),
+    P_ = (2 * (w + hh)) / 1000,
+    R = x => Math.round(x * 10) / 10,
+    tp = nvTape(f.h);
+  const rows = [];
+  if (j === 'rail')
+    rows.push({
+      k: 'gvrail',
+      name: `Шина (рейка) соединительная ${f.h} мм для воздуховодов`,
+      u: 'м',
+      q: R(2 * P_ * nj)
+    });
+  if (j === 'weld')
+    rows.push({ k: 'gvang', name: `Уголок ${nvWeldAngle(f.h)} (сварной фланец)`, u: 'м', q: R(2 * P_ * nj) });
+  else
+    rows.push({
+      k: 'gvcorn',
+      name: `Уголок ${j === 'tdc' ? 'TDC III' : 'для шины'} ${f.h} мм с болтом`,
+      u: 'шт',
+      q: 8 * nj
+    });
+  rows.push({ k: 'gvbolt', name: `Болт ${nvBolt(f.h)} с шайбой и гайкой`, u: 'шт', q: 4 * nj });
+  rows.push({
+    k: 'gvclip',
+    name: `Скоба (клипса) фланца, шаг ${NV_CLIP_STEP} мм`,
+    u: 'шт',
+    q: nj * 2 * (Math.ceil(w / NV_CLIP_STEP) + Math.ceil(hh / NV_CLIP_STEP))
+  });
+  rows.push({ k: 'gvtape', name: `Лента-уплотнитель фланца ${tp.w}×${tp.t} мм`, u: 'м', q: R(P_ * nj) });
+  return rows;
+}
 /**
  * Specification rows of the straight parts and joints of a rigid duct (PVC flat channels have their own):
- * [{ k, name, q, u? }]. A galvanised duct is counted like the galvanised shaft: the bars with the sheet thickness, the
- * joints — a round one by nipples with sealant, a rectangular one by the bus joint (rail, corner pieces, clips).
+ * [{ k, name, q, u? }]. The sections are by the catalogue (НЕВАТОМ: 3 m round on nipples; rectangular 1410 / 1390 TDC,
+ * 1500 rail, 1480 / 1470 welded), the sheet by the size, the joints by the real layout (rectJointRows, the nipple).
  */
 export function ductSysRows(e) {
   const S_ = ductSys(e);
@@ -174,14 +256,22 @@ export function ductSysRows(e) {
   const rows = [];
   const galv = S_ === DSYS.galvRound || S_ === DSYS.galvRect;
   const t = galv
-    ? ` t=${String(gvSheetBySide(e.shape === 'rect' ? Math.max(+e.w, +e.hh) : +e.d)).replace('.', ',')} мм`
+    ? ` t=${String(e.shape === 'rect' ? nvSheetRect(Math.max(+e.w, +e.hh)) : nvSheetRound(+e.d)).replace('.', ',')} мм`
     : '';
-  if (L.bars) rows.push({ k: 'b' + st, name: `${S_.bn} ${st}, L = ${S_.bar} мм${t} (с подрезкой)`, q: L.bars });
+  const bar = barOf(e, S_);
+  if (L.bars)
+    rows.push({
+      k: 'b' + st,
+      name: `${S_.bn} ${st}, L = ${bar} мм${t}${S_ === DSYS.galvRect ? ', ' + rectJoinName(e) : ''} (с подрезкой)`,
+      q: L.bars
+    });
   // joints: between the bars; a flanged system also at both ends of every elbow
   const nj = L.joints.length + (S_.fitJ ? L.fitEnds.length : 0);
   if (nj && S_ === DSYS.galvRect) {
-    const P_ = (2 * (+e.w + +e.hh)) / 1000;
-    for (const r of gvJointRows(P_, nj, 'rail')) rows.push({ k: r.k + st, name: `${r.name} ${st}`, q: r.q, u: r.u });
+    for (const r of rectJointRows(e, nj)) rows.push({ k: r.k + st, name: `${r.name} ${st}`, q: r.q, u: r.u });
+  } else if (nj && S_ === DSYS.galvRound) {
+    const n = nvNipple(+e.d);
+    rows.push({ k: 'j' + st, name: `${S_.jn} ${st}, L=${n.L} мм, t=${String(n.t).replace('.', ',')} мм`, q: nj });
   } else if (nj) rows.push({ k: 'j' + st, name: `${S_.jn} ${st}`, q: nj });
   if (nj && S_ === DSYS.galvRound)
     rows.push({ k: 'js' + st, name: `Герметик (лента) для ниппельных соединений ${st}`, q: nj });
@@ -200,6 +290,62 @@ const dv3 = {
     return [a[0] / l, a[1] / l, a[2] / l];
   }
 };
+/**
+ * The path of a round rigid duct with its turns made as segmented elbows (the owner's rule, 2026-12-13, after Nordfab:
+ * R = 1.5·D on the axis, segments of 15° — 6 for 90°, 3 for 45° — and two straight ends): at each corner the straight
+ * lines are cut at the tangent length R·tg(θ/2) (not more than half a leg) and the arc is replaced by n chords whose
+ * joints a sweep draws as mitred rings.
+ * @param {number[][]} pts the 3D polyline of the duct, mm
+ * @param {number} d the diameter of the duct, mm
+ * @param {boolean[]} [ch] filled with one flag per piece of the result: true — a chord of an elbow, false — a straight piece
+ * @returns {number[][]} the polyline with the elbows
+ */
+function segBendPath(pts, d, ch) {
+  const P = [];
+  for (const p of pts) {
+    const l = P[P.length - 1];
+    if (!l || Math.hypot(p[0] - l[0], p[1] - l[1], p[2] - l[2]) > 1e-4) P.push(p);
+  }
+  if (P.length < 3) {
+    if (ch) for (let i = 1; i < P.length; i++) ch.push(false);
+    return P;
+  }
+  const out = [P[0]];
+  for (let i = 1; i < P.length - 1; i++) {
+    const a = dv3.sub(P[i], P[i - 1]),
+      b = dv3.sub(P[i + 1], P[i]);
+    const l1 = Math.hypot(...a),
+      l2 = Math.hypot(...b),
+      u = dv3.mul(a, 1 / l1),
+      w = dv3.mul(b, 1 / l2);
+    const cs = Math.max(-1, Math.min(1, dv3.dot(u, w))),
+      th = Math.acos(cs),
+      deg = (th * 180) / Math.PI;
+    if (deg < 3 || deg > 177) {
+      if (ch) ch.push(false);
+      out.push(P[i]);
+      continue;
+    }
+    const g = nvBendGeom(d, deg);
+    const k = Math.min(g.tan, l1 / 2, l2 / 2),
+      R = k / Math.tan(th / 2);
+    const nv = dv3.nrm(dv3.sub(w, dv3.mul(u, cs)));
+    const A = dv3.sub(P[i], dv3.mul(u, k));
+    if (ch) ch.push(false);
+    out.push(A);
+    for (let j = 1; j < g.n; j++) {
+      const f = (th * j) / g.n;
+      if (ch) ch.push(true);
+      out.push(dv3.add(A, dv3.add(dv3.mul(u, R * Math.sin(f)), dv3.mul(nv, R * (1 - Math.cos(f))))));
+    }
+    if (ch) ch.push(true);
+    out.push(dv3.add(P[i], dv3.mul(w, k)));
+  }
+  if (ch) ch.push(false);
+  out.push(P[P.length - 1]);
+  return out;
+}
+
 /** Rotation of vector x by the rotation taking unit a onto unit b (Rodrigues). */
 function rotAB(x, a, b) {
   const k = dv3.cross(a, b),
@@ -264,6 +410,101 @@ export function ductTransition3(mb, a, b, sa, sb, col, fr) {
   }
 }
 /**
+ * The body of a duct along a 3D polyline: rectangular — mitred corners (`rectDuctBody`); round (`W` = 0 and the outer
+ * radius `rr`, the wall `ins` inside) — a sweep along the elbows made of segments (`segBendPath`).
+ * @param {object} mb the mesh builder
+ * @param {number[][]} q the polyline, mm
+ * @param {number} W width of the rect section / outer diameter of the round one
+ * @param {number} H height of the rect section (0 for the round one)
+ * @param {string} col colour
+ * @param {number} [rr] outer radius (round)
+ * @param {number} [ins] insulation thickness (round)
+ */
+export function ductBody3(mb, q, W, H, col, rr, ins = 0) {
+  if (rr == null) return rectDuctBody(mb, q, W, H, col);
+  // one sweep with mitred rings; the pieces between the rings alternate between two smoothing groups (hard edge at every
+  // joint of the segments, the same triangles as a plain sweep); a dark bead rings each joint, only near the camera
+  const ch = [],
+    P = segBendPath(q, 2 * (rr - ins), ch);
+  const dir = i => dv3.nrm(dv3.sub(P[i + 1], P[i]));
+  mb.seams(0.97);
+  mb.sweep(P, rr, col, 32, undefined, undefined, true);
+  mb.seams(0);
+  mb.tag('Шов отвода');
+  mb.lod('n');
+  mb.smooth(true);
+  for (let k = 1; k + 1 < P.length; k++) {
+    if (!ch[k - 1] && !ch[k]) continue;
+    const t = dv3.nrm(dv3.add(dir(k - 1), dir(k)));
+    ringBand(
+      mb,
+      P[k],
+      t,
+      [
+        [-3, rr],
+        [-3, rr + 2.5],
+        [3, rr + 2.5],
+        [3, rr]
+      ],
+      '#3b4046',
+      32
+    );
+  }
+  mb.smooth(false);
+  mb.lod('');
+  mb.tag('');
+}
+/**
+ * A planar polygon (points in order, `n` the outward normal) as triangles by ear clipping: repeated points and
+ * collinear vertices are dropped first; the winding of the loop is kept.
+ * @param {object} mb the mesh builder
+ * @param {string} col colour
+ * @param {number[][]} pts the loop, 3D points of one plane
+ * @param {number[]} n the normal of the plane (unit)
+ */
+function planarFace(mb, col, pts, n) {
+  const ax = [0, 1, 2].sort((a, b) => Math.abs(n[b]) - Math.abs(n[a]))[0],
+    [i, j] = [
+      [1, 2],
+      [2, 0],
+      [0, 1]
+    ][ax];
+  const sg = n[ax] < 0 ? -1 : 1;
+  const P = [];
+  for (const p of pts) {
+    const l = P[P.length - 1];
+    if (!l || Math.hypot(p[0] - l[0], p[1] - l[1], p[2] - l[2]) > 1e-3) P.push(p);
+  }
+  while (P.length > 2 && Math.hypot(...dv3.sub(P[0], P[P.length - 1])) <= 1e-3) P.pop();
+  const cr = (a, b, c) => sg * ((b[i] - a[i]) * (c[j] - a[j]) - (b[j] - a[j]) * (c[i] - a[i]));
+  let guard = P.length * P.length + 9;
+  while (P.length > 3 && guard-- > 0) {
+    let cut = false;
+    for (let q = 0; q < P.length; q++) {
+      const a = P[(q + P.length - 1) % P.length],
+        b = P[q],
+        c = P[(q + 1) % P.length];
+      const area = cr(a, b, c);
+      if (Math.abs(area) < 1e-6) {
+        P.splice(q, 1);
+        cut = true;
+        break;
+      }
+      if (area < 0) continue;
+      const inside = P.some(
+        p => p !== a && p !== b && p !== c && cr(a, b, p) > 1e-9 && cr(b, c, p) > 1e-9 && cr(c, a, p) > 1e-9
+      );
+      if (inside) continue;
+      mb.tri3(col, a, b, c);
+      P.splice(q, 1);
+      cut = true;
+      break;
+    }
+    if (!cut) break;
+  }
+  if (P.length === 3 && Math.abs(cr(P[0], P[1], P[2])) > 1e-6) mb.tri3(col, P[0], P[1], P[2]);
+}
+/**
  * A rectangular duct body along a 3D polyline with mitred corners: the section (width across the run, height up
  * on a level run) is carried along the path, so at a level turn the width turns with it and at a turn up or down the
  * duct turns over its narrow side; each corner of the section runs straight to the bisector plane of the turn —
@@ -318,10 +559,31 @@ export function rectDuctBody(mb, q, W, H, col) {
       return dv3.add(o, dv3.mul(sg.d, t));
     });
   };
-  for (let i = 0; i < segs.length; i++) {
-    const A = ring(i, 0),
-      B = ring(i, 1);
+  const rings = segs.map((_, i) => [ring(i, 0), ring(i, 1)]);
+  // a side face that stays in one plane along the whole body (the cheeks of a flat elbow) is one polygon: no seams
+  const flat = new Set();
+  if (segs.length > 1)
     for (let k = 0; k < 4; k++) {
+      const k2 = (k + 1) % 4;
+      const nrm = (a, b, c) => dv3.nrm(dv3.cross(dv3.sub(b, a), dv3.sub(c, a)));
+      const n0 = rings[0][0][k] && nrm(rings[0][0][k], rings[0][0][k2], rings[0][1][k2]);
+      const ok = rings.every(([A, B]) => {
+        const n = nrm(A[k], A[k2], B[k2]);
+        return (
+          n.every(Number.isFinite) && dv3.dot(n, n0) > 0.99999 && Math.abs(dv3.dot(dv3.sub(B[k], A[k]), n0)) < 1e-6
+        );
+      });
+      if (!ok) continue;
+      flat.add(k);
+      const loop = [rings[0][0][k], rings[0][0][k2]];
+      for (const [, B] of rings) loop.push(B[k2]);
+      for (let i = rings.length - 1; i >= 0; i--) loop.push(rings[i][1][k]);
+      planarFace(mb, col, loop, n0);
+    }
+  for (let i = 0; i < segs.length; i++) {
+    const [A, B] = rings[i];
+    for (let k = 0; k < 4; k++) {
+      if (flat.has(k)) continue;
       const k2 = (k + 1) % 4;
       mb.tri3(col, A[k], A[k2], B[k2]);
       mb.tri3(col, A[k], B[k2], B[k]);
@@ -378,7 +640,7 @@ export function ductDetails3(mb, e, W, H, col, dark) {
       let sx = sv || (Math.abs(u[2]) > 0.9 ? [1, 0, 0] : [-u[1], u[0], 0]);
       const sl = Math.hypot(...sx);
       sx = sx.map(x => x / sl);
-      busJoint3(mb, c, u, sx, W, H, { col: dark });
+      busJoint3(mb, c, u, sx, W, H, { col: dark, rail: nvFlange(+e.w, +e.hh).h });
     };
     for (const j of L.joints) bus(j.c, j.u);
     for (const f of L.fitEnds) bus(f.c, f.u);

@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/view3d/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/view3d/build.js (1288 строк)
+### src/blocks/view3d/build.js (1283 строк)
 
 Builds three.js objects for entities and keeps the 3D scene in sync with the model
 
@@ -16,34 +16,34 @@ Builds three.js objects for entities and keeps the 3D scene in sync with the mod
 | `boxesGroup` | 224 | э | (building 1) |
 | `buildSlab3` | 230 | э | 3D model of a slab (XT.slab.build3): extruded outline with holes, cut by CSG where walls of the level below rise through it (building 1) |
 | `buildDuct3` | 258 | э | 3D model of a duct (XT.duct.build3): rectangular body or swept round duct, flex, fittings, taps, penetrations (hvac 1) |
-| `buildDev3` | 345 | э | 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model (electrical 1) |
-| `wirePlain3` | 357 | э | The line a cable route is drawn along when the engineering view is off: the plan points at the cable height, the drops inside the wall to t… (electrical 1) |
-| `buildWire3` | 374 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
-| `build3` | 384 | э | (shell 3, views 2, building 1) |
-| `sweepProfile` | 402 | э | (finishes 2) |
-| `buildDoor3` | 431 | э | (building 1) |
-| `buildWin3` | 495 | э | (building 1) |
-| `devMeshesGeneric` | 663 | — |  |
-| `disposeObj` | 765 | э | (shell 3, views 2, building 1) |
-| `sync3DSoon` | 773 | э | (shell 1) |
-| `sync3D` | 785 | э | (shell 4, views 3, building 1, drafting 1, plumbing 1) |
-| `sync3DBusy` | 792 | э | True while a sliced pass is still building (shell 1) |
-| `sync3DNext` | 800 | — |  |
-| `s3Stat` | 814 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
-| `sync3DPass` | 815 | — |  |
-| `sync3DPass0` | 836 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
-| `applySel3D` | 941 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 3, drafting 1, view2d 1) |
-| `setXray3` | 1003 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (furniture 1, views 1) |
-| `hide3Pause` | 1010 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
-| `hide3Resume` | 1020 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
-| `sceneBox` | 1024 | — |  |
-| `fitShadow` | 1030 | — |  |
-| `camTo` | 1045 | э | (shell 2, io 1) |
-| `setView` | 1079 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1, views 1) |
-| `devMeshes` | 1118 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
-| `key3` | 1132 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
-| `initBuild` | 1139 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
-| `afterChange(order 40)` | 1288 | — |  |
+| `buildDev3` | 340 | э | 3D model of a device (XT.dev.build3): socket/switch blocks, light fittings, the symbol model (electrical 1) |
+| `wirePlain3` | 352 | э | The line a cable route is drawn along when the engineering view is off: the plan points at the cable height, the drops inside the wall to t… (electrical 1) |
+| `buildWire3` | 369 | э | 3D model of a cable route (XT.wire.build3): the real route (ceiling, screed, chases) or a plain tube with drops to the boxes (electrical 1) |
+| `build3` | 379 | э | (shell 3, views 2, building 1) |
+| `sweepProfile` | 397 | э | (finishes 2) |
+| `buildDoor3` | 426 | э | (building 1) |
+| `buildWin3` | 490 | э | (building 1) |
+| `devMeshesGeneric` | 658 | — |  |
+| `disposeObj` | 760 | э | (shell 3, views 2, building 1) |
+| `sync3DSoon` | 768 | э | (shell 1) |
+| `sync3D` | 780 | э | (shell 4, views 3, building 1, drafting 1, plumbing 1) |
+| `sync3DBusy` | 787 | э | True while a sliced pass is still building (shell 1) |
+| `sync3DNext` | 795 | — |  |
+| `s3Stat` | 809 | э | Timing of the last build (for the bench): slices, the longest one and the sum, ms; byType — ms of build3 per element type (shell 1) |
+| `sync3DPass` | 810 | — |  |
+| `sync3DPass0` | 831 | — | One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass) |
+| `applySel3D` | 936 | э | Materials of the 3D objects by selection, dimmed layers and the on-screen visibility buttons: the selected ones in the selection material,… (views 3, drafting 1, view2d 1) |
+| `setXray3` | 998 | э | Switches the «Рентген» view of the furniture in the main 3D: the carcass, the fronts and the shelves translucent with thin edges, the hardw… (furniture 1, views 1) |
+| `hide3Pause` | 1005 | э | Shows everything for a moment (a 3D view for a sheet): hidden objects visible, faded ones in their own material (views 1) |
+| `hide3Resume` | 1015 | э | Ends hide3Pause: the on-screen visibility buttons act again (views 1) |
+| `sceneBox` | 1019 | — |  |
+| `fitShadow` | 1025 | — |  |
+| `camTo` | 1040 | э | (shell 2, io 1) |
+| `setView` | 1074 | э | (shell 3, commands 1, drafting 1, electrical 1, hvac 1, network 1, spec 1, views 1) |
+| `devMeshes` | 1113 | — | 3D model of a device: socket/switch blocks, detailed light fittings, otherwise the generic symbol model |
+| `key3` | 1127 | э | Cache key of the 3D model of an element (null = no 3D) (building 1, view2d 1, views 1) |
+| `initBuild` | 1134 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `afterChange(order 40)` | 1283 | — |  |
 
 ### src/blocks/view3d/cutaway.js (382 строк)
 

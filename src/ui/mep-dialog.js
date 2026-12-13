@@ -16,6 +16,8 @@ import {
   wireColorWarn
 } from '../blocks/electrical/index.js';
 import {
+  NV_TIGHT,
+  nvTightName,
   ventCurSet,
   ventFlexMaxSet,
   ventOffDel,
@@ -252,10 +254,16 @@ export function renderMEP() {
     }
     const fast = query('duct', e => ductVel(e) > (S.vent.vmax || 4));
     el.innerHTML = `<p class="hint">Система объединяет воздуховоды и решётки одного назначения. Скорость в воздуховоде считается из расхода и сечения; для жилых помещений обычно держат до 3–4 м/с в ответвлениях, чтобы не было шума.</p>
-    <div class="tblwrap"><table class="mtbl"><thead><tr><th title="Показывать систему на плане и в 3D">Вид</th><th>Обозначение</th><th>Название</th><th>Тип</th><th>Цвет</th><th class="n">Устройств</th><th class="n">Σ расход, м³/ч</th><th class="n">Воздуховоды, м</th><th></th></tr></thead><tbody>${S.vent.systems
+    <div class="tblwrap"><table class="mtbl"><thead><tr><th title="Показывать систему на плане и в 3D">Вид</th><th>Обозначение</th><th>Название</th><th>Тип</th><th>Цвет</th><th title="Класс герметичности по СП 60.13330.2020 (НЕВАТОМ, стр. 15): попадает в свойства воздуховода и спецификацию">Класс герм.</th><th class="n">Устройств</th><th class="n">Σ расход, м³/ч</th><th class="n">Воздуховоды, м</th><th></th></tr></thead><tbody>${S.vent.systems
       .map((s, i) => {
         const r = stat.get(s.id);
-        return `<tr data-s="${i}"><td><input type="checkbox" data-voff="${esc(s.id)}" ${S.vent.off && S.vent.off[s.id] ? '' : 'checked'} aria-label="Показывать ${esc(s.id)}"></td><td><input data-k="id" class="mep-id" value="${esc(s.id)}" aria-label="Обозначение"></td><td><input data-k="name" value="${esc(s.name)}" aria-label="Название"></td><td><select data-k="kind">${VKINDS.map(k => `<option ${k === s.kind ? 'selected' : ''}>${k}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(s.col, '#888888')}" aria-label="Цвет"></td><td class="n">${esc(r.n)}</td><td class="n">${Math.round(r.q)}</td><td class="n">${(r.L / 1000).toFixed(1)}</td><td><button class="btn" data-del="${i}" ${r.n || r.L ? 'disabled title="Система используется"' : ''} aria-label="Удалить систему">×</button></td></tr>`;
+        return `<tr data-s="${i}"><td><input type="checkbox" data-voff="${esc(s.id)}" ${S.vent.off && S.vent.off[s.id] ? '' : 'checked'} aria-label="Показывать ${esc(s.id)}"></td><td><input data-k="id" class="mep-id" value="${esc(s.id)}" aria-label="Обозначение"></td><td><input data-k="name" value="${esc(s.name)}" aria-label="Название"></td><td><select data-k="kind">${VKINDS.map(k => `<option ${k === s.kind ? 'selected' : ''}>${k}</option>`).join('')}</select></td><td><input type="color" data-nopal data-k="col" value="${safeCol(s.col, '#888888')}" aria-label="Цвет"></td><td><select data-k="tight" aria-label="Класс герметичности"><option value="">—</option>${Object.keys(
+          NV_TIGHT
+        )
+          .map(k => `<option value="${esc(k)}" ${k === s.tight ? 'selected' : ''}>${esc(nvTightName(k))}</option>`)
+          .join(
+            ''
+          )}</select></td><td class="n">${esc(r.n)}</td><td class="n">${Math.round(r.q)}</td><td class="n">${(r.L / 1000).toFixed(1)}</td><td><button class="btn" data-del="${i}" ${r.n || r.L ? 'disabled title="Система используется"' : ''} aria-label="Удалить систему">×</button></td></tr>`;
       })
       .join('')}</tbody></table></div>
     <div class="btnrow mep-row"><button class="btn" id="mepAddS">+ Система</button><button class="btn" id="mepStdCol" title="Приток — синий, вытяжка — красный, подача кондиционера — малиновый, забор — голубой">Цвета по стандарту</button><label class="fl mep-fl" title="Длиннее — замечание в проверках">Гибкая подводка до, мм <input type="number" step="100" id="mepFlex" class="mep-num" value="${escNum(S.vent.flexMax, 3000) || 3000}"></label><label class="fl mep-fl">Предельная скорость, м/с <input type="number" step="0.5" id="mepV" class="mep-num" value="${escNum(S.vent.vmax, '')}"></label></div>

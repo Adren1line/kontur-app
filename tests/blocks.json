@@ -2369,5 +2369,15 @@
   "1232-help-browser.test.js": [
     "views",
     "spec"
+  ],
+  "1240-duct-catalog-data.test.js": [
+    "hvac",
+    "spec"
+  ],
+  "1241-duct-catalog-parts.test.js": [
+    "hvac"
+  ],
+  "1242-duct-catalog-browser.test.js": [
+    "hvac"
   ]
 }

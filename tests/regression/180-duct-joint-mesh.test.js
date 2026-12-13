@@ -98,14 +98,14 @@ setTimeout(() => {
     ]) {
       const d = mk('rect', W, H),
         { v } = details(d, W, H);
-      const jv = v.filter(p => Math.abs(p[0] - 1250) < 40);
+      const jv = v.filter(p => Math.abs(p[0] - 1500) < 40);
       const off = p => Math.max(Math.abs(p[1]) - W / 2, Math.abs(p[2]) - H / 2);
       ok(Math.max(...jv.map(off)) <= R + 3, `${W}×${H}: flanges within ${R} mm (${Math.max(...jv.map(off))})`);
       ok(Math.max(...jv.map(off)) >= R - 0.5, `${W}×${H}: the flange is ${R} mm`);
-      ok(Math.max(...jv.map(p => Math.abs(p[0] - 1250))) < 20, `${W}×${H}: the joint is short along the duct`);
+      ok(Math.max(...jv.map(p => Math.abs(p[0] - 1500))) < 20, `${W}×${H}: the joint is short along the duct`);
       // the gasket: its faces 3.5 mm apart
       ok(
-        jv.some(p => Math.abs(Math.abs(p[0] - 1250) - 1.75) < 0.01),
+        jv.some(p => Math.abs(Math.abs(p[0] - 1500) - 1.75) < 0.01),
         `${W}×${H}: the gasket gap of 3.5 mm`
       );
       // clips: points past the flange edge stay ≥ 100 mm from the corners
@@ -137,7 +137,7 @@ setTimeout(() => {
       const tri = [];
       for (const m of mb.meshes())
         for (let i = 0; i < m.pos.length; i += 9) {
-          if (Math.abs(m.pos[i] - 1250) > 40) continue;
+          if (Math.abs(m.pos[i] - 1500) > 40) continue;
           const ks = [0, 3, 6].map(o => key(m.pos[i + o], m.pos[i + o + 1], m.pos[i + o + 2]));
           ks.forEach(k => par.has(k) || par.set(k, k));
           par.set(find(ks[1]), find(ks[0]));
@@ -157,7 +157,7 @@ setTimeout(() => {
         ok(Math.min(...dim) <= 40, `${W}×${H}: a cube-like piece ${dim.map(Math.round)}`);
       }
       let n = 0;
-      for (const m of mb.meshes()) for (let i = 0; i < m.pos.length; i += 9) if (Math.abs(m.pos[i] - 1250) < 40) n++;
+      for (const m of mb.meshes()) for (let i = 0; i < m.pos.length; i += 9) if (Math.abs(m.pos[i] - 1500) < 40) n++;
       console.log(`${W}×${H}: joint ${n} triangles`);
       ok(n <= 1800, `${W}×${H}: the joint is light: ${n}`);
     }

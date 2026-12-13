@@ -21,9 +21,9 @@ const AF_KE = { galv: 0.1, pvc: 0.05, flex: 2 };
  * 1.5–2 (bedrooms 1.5). The project norms (vMain, vLeaf, vBed) override the round main and the feeds.
  */
 export const AF_VREC = { mainRect: 5, mainRound: 4, branch: 3, feed: 2.5, feedBed: 2, grille: 2, grilleBed: 1.5 };
-/** Standard round sections Ø, mm. */
-export const AF_RND = [100, 125, 160, 200, 250, 315, 355, 400, 450, 500, 560, 630, 710, 800];
-/** Standard rectangular sections [W, H], mm (by growing area). */
+/** Standard round sections Ø, mm (up to Ø1250 as in the НЕВАТОМ catalogue, p. 30). */
+export const AF_RND = [100, 125, 160, 200, 250, 315, 355, 400, 450, 500, 560, 630, 710, 800, 900, 1000, 1120, 1250];
+/** Standard rectangular sections [W, H], mm (by growing area); 100×50 is not in the НЕВАТОМ catalogue (nvOffCatalog), the rest up to 1200×1000 are. */
 export const AF_RECT = [
   [100, 50],
   [150, 100],
@@ -39,7 +39,11 @@ export const AF_RECT = [
   [600, 300],
   [800, 300],
   [800, 400],
-  [1000, 400]
+  [1000, 400],
+  [1000, 600],
+  [1200, 600],
+  [1200, 800],
+  [1200, 1000]
 ];
 
 /** Area of a round or rectangular section, m² (shape 'rect' — w × hh, else Ø d). */

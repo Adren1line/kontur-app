@@ -54,8 +54,9 @@ setTimeout(() => {
     const caps = q.filter(r => /Заглушка/.test(r.name)).reduce((s, r) => s + r.q, 0);
     ok(caps === 3, 'caps ' + caps); // m start, branch end, nx end
     ok(
-      q.some(r => /Подвес/.test(r.name) && r.q === 2 + 1 + 1),
-      'hangers ' + JSON.stringify(q.filter(r => /Подвес/.test(r.name)))
+      // СП 73: a rectangular duct up to the perimeter 1600 hangs every 6 m — one traverse per duct (3 ducts, none over 6 m)
+      q.filter(r => /Траверса подвеса/.test(r.name)).reduce((n, r) => n + r.q, 0) === 3,
+      'hangers ' + JSON.stringify(q.filter(r => /Траверса|Шпилька|Хомут/.test(r.name)))
     );
     S.ents.length = 0;
     // wall: sleeve size = section + 2 × (ins + 25); warn for a load-bearing wall

@@ -35,11 +35,11 @@ setTimeout(() => {
     // old project: nothing linked, nothing built
     ok(rlinkList().length === 0, 'no links in a new project');
     const rA = addEnt(vert(2000, 2000, 300, 2500)); // in line with the riser above
-    const rB = addEnt(vert(4000, 2000, 300, 2300, {})); // round, off the axis
+    const rB = addEnt(vert(4000, 2000, 300, 2200, {})); // round, off the axis // the top 2200: the segmented elbows R = 1.5·D (НЕВАТОМ, owner rule) need more room under the slab
     const rC = addEnt(vert(6000, 2000, 300, 1500, { shape: 'rect', w: 400, hh: 200, d: 283 })); // rectangular, off the axis
-    const rD = addEnt(vert(8000, 2000, 300, 2300, { d: 200 })); // round 200, the one above is 160
+    const rD = addEnt(vert(8000, 2000, 300, 2200, { d: 200 })); // round 200, the one above is 160
     const rE = addEnt(vert(1000, 5000, 300, 2000)); // over the floor of the upper floor
-    const rF = addEnt(vert(10000, 2000, 300, 2300));
+    const rF = addEnt(vert(10000, 2000, 300, 2200));
     const nLow = S.ents.length;
     const up = addLevel({});
     ok(LV().cur === up.id && up.z === 3000, 'second floor ' + up.z);
@@ -76,7 +76,7 @@ setTimeout(() => {
     );
     const tB = lb.made.map(m => lvFind(m.lv, m.id)).find(e => e.type === 'duct');
     ok(
-      tB.pts.length === 4 && tB.pts[0].z === 2300 && tB.pts[3].z === 3300,
+      tB.pts.length === 4 && tB.pts[0].z === 2200 && tB.pts[3].z === 3300,
       'transition from the riser top to the riser above ' + JSON.stringify(tB.pts.map(p => p.z))
     );
     // slab underside on the lower floor; the run under it: 50 clear + half of Ø200
@@ -207,7 +207,7 @@ setTimeout(() => {
         type: 'duct',
         ...D1,
         z: 300,
-        pts: [Object.assign(P(4000, 2000), { z: 300 }), Object.assign(P(4001, 2000), { z: 2300 })]
+        pts: [Object.assign(P(4000, 2000), { z: 300 }), Object.assign(P(4001, 2000), { z: 2200 })]
       },
       lo2
     );

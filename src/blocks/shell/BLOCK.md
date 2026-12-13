@@ -96,7 +96,7 @@
 | finishes | 3b | 3 / 12 | ок |
 | furniture | 3b | 1 / 28 | ок |
 | heating | 3b | 1 / 2 | ок |
-| hvac | 3b | 3 / 29 | ок |
+| hvac | 3b | 3 / 31 | ок |
 | plumbing | 3b | 8 / 57 | ок |
 | views | 3b | 9 / 108 | ок |
 | agent | 4 | 3 / 15 | мимо depends |
@@ -140,7 +140,7 @@
 | `src/ui/layout.js` | 644 | Frame of the application window (docs/UI-LAYOUT.md): the burger and the header chips (checks, catalogue, level, stage, modes, current layer), drop-downs that o… |
 | `src/ui/match-props.js` | 443 | Tool «Копирование свойств» (КОПИРОВАТЬСВОЙСТВА / КС / MA): the properties of one object (the source) are written into other objects of the same kind (the recei… |
 | `src/ui/menubar.js` | 781 | Menu bar and small dialogs |
-| `src/ui/mep-dialog.js` | 393 | Engineering dialog (groups, panel, collector) |
+| `src/ui/mep-dialog.js` | 401 | Engineering dialog (groups, panel, collector) |
 | `src/ui/motion.js` | 134 | Small movements of the frame (docs/UI-LAYOUT.md, «Движение и материал»): the caption plaque beside a button of the tool column (it replaces the system `title`… |
 | `src/ui/object-dialog.js` | 579 | Object settings dialog: form + 3D / exploded preview |
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
@@ -168,7 +168,7 @@
 | `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17180 строк.
+Итого: 44 модулей, 17188 строк.
 <!-- auto:end -->
 
 ## Инварианты

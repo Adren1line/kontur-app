@@ -380,6 +380,7 @@ export function MB(xf) {
   let TAG = '',
     SM = false,
     RIB = false,
+    SEAM = 0,
     LOD = '',
     HW = false,
     GRP = '',
@@ -399,6 +400,7 @@ export function MB(xf) {
       TAG +
       (S_ ? '|s' : '') +
       (RIB ? '|r' : '') +
+      (SEAM ? '|m' + SEAM : '') +
       (LOD ? '|L' + LOD : '') +
       (HW ? '|H' : '') +
       (GRP ? '|G' + GRP : '') +
@@ -414,6 +416,7 @@ export function MB(xf) {
         sm: S_,
         lod: LOD,
         rib: RIB,
+        seam: SEAM,
         hw: HW,
         grp: GRP
       });
@@ -698,7 +701,7 @@ export function MB(xf) {
     }
     rect(u0, u1, z, hi[vAx]);
   };
-  const sweepFn = (pts, r, col, seg, op, caps) => {
+  const sweepFn = (pts, r, col, seg, op, caps, alt) => {
     // r: one radius, or one per point (a profile along the path: ribs of a corrugated pipe, a taper)
     const Q = [],
       RR = Array.isArray(r) ? [] : null;
@@ -714,6 +717,15 @@ export function MB(xf) {
     if (n < 2 || !(r > 0)) return;
     seg = segQ(seg || 14, r);
     const ar = g(col, op, true);
+    // alt: the pieces between the rings go to two groups by turns (the group key differs by 1e-4 in the seam threshold), so the
+    // smooth shading never averages across a ring — a hard edge at every joint of an elbow made of segments
+    let ar2 = ar;
+    if (alt) {
+      const s0 = SEAM;
+      SEAM = s0 + 1e-4;
+      ar2 = g(col, op, true);
+      SEAM = s0;
+    }
     const nr = v => {
       const l = Math.hypot(v[0], v[1], v[2]);
       return l > 1e-12 ? [v[0] / l, v[1] / l, v[2] / l] : null;
@@ -779,8 +791,8 @@ export function MB(xf) {
         B = R[i + 1];
       for (let j = 0; j < seg; j++) {
         const j2 = (j + 1) % seg;
-        tri(ar, A[j], A[j2], B[j2]);
-        tri(ar, A[j], B[j2], B[j]);
+        tri(i % 2 ? ar2 : ar, A[j], A[j2], B[j2]);
+        tri(i % 2 ? ar2 : ar, A[j], B[j2], B[j]);
       }
     }
     if (caps ?? (op == null || op >= 1)) {
@@ -794,8 +806,8 @@ export function MB(xf) {
     }
   };
   return {
-    sweep(pts, r, col, seg, op, caps) {
-      sweepFn(pts, r, col, seg, op, caps);
+    sweep(pts, r, col, seg, op, caps, alt) {
+      sweepFn(pts, r, col, seg, op, caps, alt);
     },
     tag(t) {
       TAG = t || '';
@@ -842,6 +854,10 @@ export function MB(xf) {
     },
     smooth(v) {
       SM = !!v;
+    },
+    /** Seams (a segmented elbow): smooth shading of what follows keeps a crease between faces turned apart by more than this threshold (cosine of the angle, e.g. 0.97 ≈ 14°); 0 — the usual smoothing. */
+    seams(v) {
+      SEAM = +v || 0;
     },
     /** Ribbed surface (a corrugated hose): smooth shading keeps the creases between the ribs (what follows). */
     ribbed(v) {
@@ -1167,6 +1183,7 @@ export function MB(xf) {
           if (v.tag) m.tag = v.tag;
           if (v.sm) m.smooth = true;
           if (v.rib) m.crease = 0.9;
+          else if (v.seam) m.seam = v.seam;
           if (v.lod) m.lod = v.lod;
           if (v.hw) m.hw = true;
           if (v.grp) m.grp = v.grp;

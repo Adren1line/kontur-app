@@ -4735,6 +4735,27 @@
       ],
       "nav": true,
       "from": "TASK-dc1"
+    },
+    {
+      "id": "nav-duct-catalog",
+      "target": {
+        "kind": "block",
+        "name": "hvac"
+      },
+      "title": "Каталог воздуховодов и фасонных частей НЕВАТОМ: размеры, длины секций, комплекты соединений, подвесы",
+      "when": "нужно поменять длину секции, толщину листа, выбор фланца TDC / шинорейка, длину фасонной части (переход, тройник, утка, отвод, заглушка), состав комплекта соединения или подвеса, добавить вид врезки / отвода, класс герметичности",
+      "where": "hvac/duct-catalog.js (только данные и функции `nv…` с номером страницы каталога у каждой таблицы), hvac/duct-fittings.js (`ductLayout` — раскладка секций, `ductSysRows` / `rectJointRows` — строки спецификации, `elbowLeg` и `segBendPath` — сегментный круглый отвод R = 1,5·D по 15°), hvac/air-units.js (`redLen`, `teeLen`, `redShift`, `PANTS_HALF` — переход, тройник, «штаны»), hvac/rect-fittings.js (`rfLen`, `bendLegs` / `bendPath` / `rrpVanes` — отвод с полками, с радиусом, РРП; `isTap` / `tapBuild` / `bootBody` — врезки), hvac/hvac-clash.js (`ductHangRows` — подвесы по СП 73), hvac/duct-xt.js (свойства воздуховода, строка класса герметичности), ui/mep-dialog.js (колонка «Класс герм.» у системы, поле `S.vent.systems[].tight`)",
+      "how": "Число — только в duct-catalog.js и только из базы знаний («10 Производители/НЕВАТОМ», «Вентиляция — узлы и крепёж»); чего нет в источнике — `null` / «уточнить» и строка в `MISSING-dv1.md`. Вид врезки — ключ в `NV_TAP` и ветка в `tapBuild`; врезка — вариант детали `rtee` (`e.tap`), отдельного вида нет. Тип соединения воздуховода — `e.join` (`tdc` / `rail` / `weld`, пусто = шинорейка, как в старых проектах). Тесты: 1240-duct-catalog-data, 1241-duct-catalog-parts, снимки 1242-duct-catalog-browser.",
+      "nav": true,
+      "tests": [
+        "1240-duct-catalog-data",
+        "1241-duct-catalog-parts",
+        "1242-duct-catalog-browser"
+      ],
+      "rules": [
+        "R13",
+        "R14"
+      ]
     }
   ]
 }

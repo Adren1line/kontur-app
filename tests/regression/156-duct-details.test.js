@@ -36,7 +36,7 @@ setTimeout(() => {
         vs.some(([x, y]) => Math.abs(x - 3900) < 0.5 && Math.abs(y - 100) < 0.5),
       'mitre points'
     );
-    // layout: an elbow takes its legs, the straight parts are 1250 mm sections joined by flanges
+    // layout: an elbow takes its legs, the straight parts are 1500 mm sections (the bus rail, НЕВАТОМ) joined by flanges
     const L = ductLayout(d);
     ok(L.elbows === 1 && L.fitEnds.length === 2, 'one elbow, two ends');
     const legs = elbowLeg(d, false);
@@ -44,7 +44,7 @@ setTimeout(() => {
     const R = ductSysRows(d);
     ok(
       R.some(
-        r => /секция 1250 мм/.test(r.name) && r.q === Math.ceil((4000 - legs) / 1250) + Math.ceil((3000 - legs) / 1250)
+        r => /L = 1500 мм/.test(r.name) && r.q === Math.ceil((4000 - legs) / 1500) + Math.ceil((3000 - legs) / 1500)
       ),
       'sections: ' + JSON.stringify(R)
     );

@@ -23,7 +23,8 @@ export {
   ventAlbum,
   ventLabel
 } from './air-units.js';
-export { ductDetails3, ductLib, ductSnapTurn, rectDuctBody } from './duct-fittings.js';
+export { NV_TIGHT, nvTightName } from './duct-catalog.js';
+export { ductBody3, ductDetails3, ductLib, ductSnapTurn } from './duct-fittings.js';
 export { flexBuild } from './duct-joints.js';
 export { ductWallCrossings, penetrationMesh } from './duct-penetrations.js';
 export { PVC_MAT, PVC_SIZES } from './pvc-ducts.js';
