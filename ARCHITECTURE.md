@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.210 — help-store, qr
+
+`views/help-store.js` (`S.x.help`, ключи позиций `m:` / `a:` / `n:`, `e:<id>`), склад файлов `S.x.files` рядом с `S.x.pics` (`pic-store.js`), `views/qr.js` (ISO 18004, байтовый режим, версии 1–10), `ui/help-ui.js`, страница `#help=<ключ>` (`helpBoot`), `meta.docs`. Тесты 1230–1232.
+
 ## v59.209 — floor-parts
 
 `building/slabs/floor-parts.js` (планарное разбиение полилиний с дугами, `fpZones`), `floor-parts-ui.js` (стыки, 3D, спецификация, проверки, окно), данные `floorz.parts = { cuts, sets, seal }`, `mkPline({ sink })` (`drafting/polyline.js`), `floorAt` по участкам. Тесты 1235–1236.

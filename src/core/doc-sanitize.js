@@ -69,6 +69,25 @@ export function safeImg(v) {
   return typeof v === 'string' && v.length <= DOC_LIMITS.img && IMG_RE.test(v) ? v : null;
 }
 
+/** A PDF safe as a stored file: a data:application/pdf;base64 URL within the size limit; otherwise null. */
+function safePdf(v) {
+  return typeof v === 'string' && v.length <= DOC_LIMITS.img && /^data:application\/pdf;base64,[A-Za-z0-9+/=]*$/.test(v)
+    ? v
+    : null;
+}
+/** A web address safe to put into a link: http or https only, no spaces or control codes, at most 2000 characters; otherwise ''. The result is the address as the URL parser writes it. */
+export function safeUrl(v) {
+  if (typeof v !== 'string') return '';
+  const s = v.trim();
+  if (!s || s.length > 2000 || /[\u0000-\u0020\u007f<>"'`\\]/.test(s) || !/^https?:\/\/[^/?#]+/i.test(s)) return '';
+  try {
+    const u = new URL(s);
+    return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : '';
+  } catch (e) {
+    return '';
+  }
+}
+
 /** Generic walk of a value: returns the cleaned value (undefined — drop the field). ctx counts nodes. */
 function sanVal(v, path, key, depth, ctx) {
   if (++ctx.n > DOC_LIMITS.nodes) throw new Error('В файле слишком много данных');
@@ -90,6 +109,11 @@ function sanVal(v, path, key, depth, ctx) {
       ctx.fixed++;
       const n = /^\s*-?\d+(\.\d+)?(e-?\d+)?\s*$/i.test(v) ? Number(v) : NaN;
       return Number.isFinite(n) ? n : path.endsWith('[]') ? 0 : undefined;
+    }
+    if (key === 'pdf') {
+      const p = safePdf(v);
+      if (p === null && v) ctx.fixed++;
+      return p;
     }
     if (IMG_KEY.test(key)) {
       const s = safeImg(v);
@@ -218,6 +242,67 @@ function sanPics(x, ctx) {
           return true;
         });
 }
+/**
+ * The help of the elements (S.x.help, blocks/views/help-store) and the store of the files (S.x.files, PDF): an item holds a kind from the list,
+ * a title, and at least one of: an address (http / https only), a reference to a picture or a file of the stores (plain tokens), a text;
+ * it belongs to one element (`ent`, an integer) or to a position of the specification (`pos`, a short text). Files are data:application/pdf only.
+ */
+function sanHelp(x, ctx) {
+  const REF = /^[A-Za-z0-9_-]{4,48}$/;
+  if (x.files !== undefined) {
+    const out = {};
+    if (x.files && typeof x.files === 'object' && !Array.isArray(x.files))
+      for (const [k, p] of Object.entries(x.files)) {
+        const pdf = p && typeof p === 'object' ? safePdf(p.pdf) : null;
+        if (REF.test(k) && pdf)
+          out[k] = {
+            pdf,
+            n: typeof p.n === 'string' ? p.n.slice(0, 120) : '',
+            size: Number.isFinite(+p.size) && +p.size >= 0 ? Math.round(+p.size) : 0
+          };
+        else ctx.dropped++;
+      }
+    else ctx.dropped++;
+    if (Object.keys(out).length) x.files = out;
+    else delete x.files;
+  }
+  if (x.help !== undefined) {
+    const KINDS = ['link', 'drawing', 'manual', 'note'];
+    const items = [];
+    const src = x.help && typeof x.help === 'object' && Array.isArray(x.help.items) ? x.help.items : [];
+    if (!src.length && x.help && x.help.items !== undefined) ctx.dropped++;
+    const ids = new Set();
+    for (const it of src) {
+      if (!it || typeof it !== 'object' || !KINDS.includes(it.kind) || !plainToken(it.id) || ids.has(it.id)) {
+        ctx.dropped++;
+        continue;
+      }
+      const o = { id: it.id, kind: it.kind, title: String(it.title == null ? '' : it.title).slice(0, 200) };
+      const url = it.url ? safeUrl(it.url) : '';
+      if (it.url && !url) ctx.dropped++;
+      if (url) o.url = url;
+      if (typeof it.pic === 'string' && REF.test(it.pic)) o.pic = it.pic;
+      if (typeof it.file === 'string' && REF.test(it.file)) o.file = it.file;
+      if (typeof it.text === 'string' && it.text.trim()) o.text = it.text.slice(0, 8000);
+      if (typeof it.name === 'string' && it.name) o.name = it.name.slice(0, 120);
+      if (!(o.url || o.pic || o.file || o.text)) {
+        ctx.dropped++;
+        continue;
+      }
+      if (Number.isInteger(it.ent)) o.ent = it.ent;
+      else if (typeof it.pos === 'string' && it.pos && it.pos.length <= 300 && !/[\u0000-\u001f]/.test(it.pos))
+        o.pos = it.pos;
+      else {
+        ctx.dropped++;
+        continue;
+      }
+      ids.add(o.id);
+      items.push(o);
+    }
+    if (items.length) x.help = { items };
+    else delete x.help;
+  }
+}
 /** S.x lists with their own rules (after the generic walk): ids and numbers that the interface puts into markup. */
 function sanX(x, ctx) {
   const keep = (arr, ok) => (Array.isArray(arr) ? arr.filter(it => (ok(it) ? true : (ctx.dropped++, false))) : arr);
@@ -227,6 +312,7 @@ function sanX(x, ctx) {
     for (const sh of x.proj.sheets) if (Array.isArray(sh.items)) sh.items = keep(sh.items, intId);
   }
   sanPics(x, ctx);
+  sanHelp(x, ctx);
   if (x.lv && Array.isArray(x.lv.list)) x.lv.list = keep(x.lv.list, intId);
   if (Array.isArray(x.arNotes)) {
     x.arNotes = keep(x.arNotes, n => n && typeof n === 'object' && (Number.isInteger(n.id) || plainToken(n.id)));

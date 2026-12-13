@@ -6,8 +6,8 @@
 |---|---|---|---|---|---|---|---|---|
 | `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1079 | view3d | src/blocks/commands/commands.js:1772 |
 | `3D-КУБ` | vbox, куб, 3dкуб | vbox | 3D-вид в кубе сечения + составные части объекта | Виды → 3D и инженерные → «3D-куб» | `mkVbox` | src/blocks/views/view3-entities.js:187 | views | src/blocks/views/view3-entities.js:358 |
-| `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:394 | views | src/blocks/views/ar/ar.js:1729 |
-| `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:108 | views | src/blocks/views/ar/ar.js:1724 |
+| `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:394 | views | src/blocks/views/ar/ar.js:1731 |
+| `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:108 | views | src/blocks/views/ar/ar.js:1726 |
 | `VR` | vr, вр, виртуальная | vr | Виртуальная реальность: модель 1:1 в шлеме (Meta Quest 3 и др.) | — | `vrStart()` | src/blocks/views/ar/vr.js:433 | views | src/blocks/views/ar/vr.js:730 |
 | `АДАПТЕР` | адаптер, пленум, камерапленум, щелевая, plenum | plenum | Адаптер решётки со щелевой решёткой | Климат → Оборудование → «Адаптер» | `mkHvu()` | src/blocks/hvac/air-units.js:2240 | hvac | src/blocks/hvac/air-units.js:2696 |
 | `АДАПТЕРФЛАНЕЦ` | адаптерфланец, фланецпатрубка, rectflange | rflg | Адаптер-фланец патрубка машины | Климат → Прямоугольные детали → «Адаптер-фланец» | `mkHvu()` | src/blocks/hvac/air-units.js:2240 | hvac | src/blocks/hvac/rect-parts.js:54 |
@@ -103,7 +103,7 @@
 | `ПОДЕЛИТЬ` | div, divide, поделить | divide | Поделить / Разметить | Черчение → Изменение → «Поделить» | `mkDivide()` | src/blocks/drafting/draw-commands.js:472 | drafting | src/blocks/drafting/draw-commands.js:589 |
 | `ПОДОБИЕ` | o, offset, под, подобие, смещ, смещение | offset | Подобие: копия объекта со смещением на расстояние или через точку | Черчение → Изменение → «Подобие» | `mkOffset` | src/blocks/drafting/modify.js:109 | drafting | src/blocks/drafting/modify.js:1177 |
 | `ПОДПИСАТЬСИСТЕМУ` | подписать, подписатьсистему, выноски вентиляции | ventlabel | Подписать системы | Климат → Схемы → «Подписать» | `mkLabels` | src/blocks/hvac/air-units.js:2604 | hvac | src/blocks/hvac/air-units.js:2724 |
-| `ПОДСВЕТКА` | flowhl, подсветка, подсветкатрасс | flowhl | Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) | — | `flowFxHighlight()` | src/blocks/view3d/flow-fx.js:820 | views | src/blocks/views/ar/ar.js:1712 |
+| `ПОДСВЕТКА` | flowhl, подсветка, подсветкатрасс | flowhl | Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) | — | `flowFxHighlight()` | src/blocks/view3d/flow-fx.js:820 | views | src/blocks/views/ar/ar.js:1714 |
 | `ПОДСВЕТКА ПОЛОК` | ledline, подсветкаполок, лента, led | ledline | Подсветка полок и ниш (LED-лента в профиле) | Электрика → Свет → «Подсветка» | `mkLedLine` | src/blocks/electrical/led-lines.js:648 | electrical | src/blocks/electrical/led-lines.js:762 |
 | `ПОКАЗАТЬ ВСЁ` | z, ze, zoom, показать | zoomext | Показать всё | — | `zoomExtents()` | src/blocks/view2d/viewport.js:226 | view2d | src/blocks/commands/commands.js:1730 |
 | `ПОКРЫТИЕ` | wcalc, wificalc, покрытие, покрытиеwifi | wcalc | Покрытие Wi-Fi: карта сигнала с учётом стен и перекрытий | Электрика → Wi-Fi → «Покрытие» | `mkWcalc` | src/blocks/network/wifi-calc.js:464 | network | src/blocks/network/wifi-calc.js:529 |
@@ -167,7 +167,7 @@
 | `ТЕКСТ` | t, dt, text, те, текст | text | Текст | Черчение → Оформление → «Текст» | `mkText` | src/blocks/drafting/text.js:233 | drafting | src/blocks/commands/commands.js:1723 |
 | `ТЕЛЕВИЗОР` | tvset, телевизор, тв | tv | Телевизор и кронштейн | Интерьер → Мебель → «Телевизор» | `mkTV` | src/blocks/furniture/tv.js:354 | furniture | src/blocks/furniture/tv.js:410 |
 | `ТЕЛО` | gb, gbody, гклт, короб, камин, тело, solid | gbody | Тело — сложная геометрия: короб, подиум, ниша, камин (выдавливание, вырезы, материалы) | Конструкции → ГКЛ и тела → «Тело» | `mkGbody` | src/blocks/commands/element-commands.js:439 | commands | src/blocks/commands/element-commands.js:1540 |
-| `ТЕЧЕНИЕ` | flow, течение, поток | flow | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) | — | `flowFxToggle()` | src/blocks/view3d/flow-fx.js:789 | views | src/blocks/views/ar/ar.js:1700 |
+| `ТЕЧЕНИЕ` | flow, течение, поток | flow | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) | — | `flowFxToggle()` | src/blocks/view3d/flow-fx.js:789 | views | src/blocks/views/ar/ar.js:1702 |
 | `ТИПЫ СТЕН` | wt, типы, типстен | walltypes |  | — | `openWT()` | src/ui/wall-types-dialog.js:52 | shell | src/blocks/commands/commands.js:1816 |
 | `ТОЧКА` | po, point, точ, точка | point | Точка | Черчение → Рисование → «Точка» | `mkPoint` | src/blocks/drafting/draw-commands.js:287 | drafting | src/blocks/drafting/draw-commands.js:573 |
 | `ТРАП` | drain, трап, лоток | drain | Трап (Viega, MCH, TECE, точечный) | Сантехника → Канализация → «Трап» | `mkDrain` | src/blocks/plumbing/drains.js:551 | plumbing | src/blocks/plumbing/drains.js:558 |

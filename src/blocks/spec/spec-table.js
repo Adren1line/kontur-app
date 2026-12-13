@@ -5,7 +5,7 @@
  * foldable sections with totals, the bar (prices window, template, Excel, CSV, search), the window of the price lists, the files.
  * Rows come from spec.js (specRowsPriced); the prices — from spec-prices.js. No price → the price and the sum cells are empty.
  */
-import { S } from '../../core/document.js';
+import { S, uiHooks } from '../../core/document.js';
 import { $ } from '../../core/env.js';
 import { esc, escNum, log, openWindow } from '../uikit/index.js';
 import {
@@ -252,7 +252,7 @@ function sectionHtml(sec, rows, i0, legacyPriced) {
   const body = rows
     .map((r, k) => {
       const i = i0 + k;
-      return `<tr data-ids="${esc((r.ids || []).join(','))}" data-ri="${escNum(i)}"><td class="spth" data-l="">${hasThumb(r) ? `<span class="spimg" data-ri="${escNum(i)}"></span>` : ''}</td><td data-l="Наименование">${esc(r.name)}</td><td data-l="Артикул">${esc(r.art)}</td><td class="n" data-l="Кол-во">${esc(fmtQ(r))}</td><td data-l="Ед.">${esc(r.u)}</td><td class="n" data-l="Цена"${r.price != null ? ` title="Источник цены: ${esc(r.src)}"` : ''}>${r.price != null ? esc(fmtPrice(r.price, r.cur)) : ''}</td><td class="n" data-l="Сумма">${r.sum != null ? esc(fmtPrice(r.sum, r.cur)) : ''}</td></tr>`;
+      return `<tr data-ids="${esc((r.ids || []).join(','))}" data-ri="${escNum(i)}"><td class="spth" data-l="">${hasThumb(r) ? `<span class="spimg" data-ri="${escNum(i)}"></span>` : ''}</td><td data-l="Наименование">${esc(r.name)}${uiHooks.helpBadge ? uiHooks.helpBadge(r, i) : ''}</td><td data-l="Артикул">${esc(r.art)}</td><td class="n" data-l="Кол-во">${esc(fmtQ(r))}</td><td data-l="Ед.">${esc(r.u)}</td><td class="n" data-l="Цена"${r.price != null ? ` title="Источник цены: ${esc(r.src)}"` : ''}>${r.price != null ? esc(fmtPrice(r.price, r.cur)) : ''}</td><td class="n" data-l="Сумма">${r.sum != null ? esc(fmtPrice(r.sum, r.cur)) : ''}</td></tr>`;
     })
     .join('');
   let tot = '';
@@ -569,6 +569,13 @@ export function initSpecTable(h) {
   root.addEventListener('click', e => {
     const h3 = e.target.closest('.spsec');
     if (h3) return fold(h3);
+    const hb = e.target.closest('[data-sphelp]');
+    if (hb) {
+      e.stopPropagation();
+      const row = tblShown[+hb.dataset.sphelp];
+      if (row && uiHooks.helpOpenRow) uiHooks.helpOpenRow(row);
+      return;
+    }
     const b = e.target.closest('[data-spa]');
     if (!b) return;
     e.stopPropagation();

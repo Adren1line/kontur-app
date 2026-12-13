@@ -656,10 +656,12 @@ export function updateProps() {
     after += issuesPanel(e) + metaPanel(e);
   }
   if (uiHooks.phaseProps) after = uiHooks.phaseProps(es) + after;
+  if (uiHooks.helpProps && es.length === 1) after += uiHooks.helpProps(es[0]);
   el.innerHTML = h + '</dl>' + after;
   titleSelects(el);
   fitLongLabels(el);
   if (uiHooks.phaseBind) uiHooks.phaseBind(el, es);
+  if (uiHooks.helpBind) uiHooks.helpBind(el, es);
   const ls = $('#pLayer');
   ls.onchange = () => {
     if (!ls.value) return;

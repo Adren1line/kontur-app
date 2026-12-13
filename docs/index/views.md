@@ -139,7 +139,7 @@ Windows of the album design: the editor «Оформление альбома…
 | `renderList` | 337 | — |  |
 | `uiHooks.openArNotes` | 425 | — | → openArNotes |
 
-### src/blocks/views/ar/ar.js (1753 строк)
+### src/blocks/views/ar/ar.js (1755 строк)
 
 Дополненная реальность в браузере телефона, без приложений и сервера
 
@@ -208,15 +208,15 @@ Windows of the album design: the editor «Оформление альбома…
 | `arShot` | 1494 | — | Snapshot of the camera and the model (JPEG, ≤ 720 px) for a note |
 | `arState` | 1515 | э | The live AR session object (tests and the focus module read it; nothing outside the block writes to it) (shell 1) |
 | `bindUi` | 1518 | — |  |
-| `toggle` | 1676 | — |  |
-| `uiHooks.arRefreshPanel` | 1685 | — |  |
-| `uiHooks.arShowPanel` | 1690 | — |  |
-| `uiHooks.arMsg` | 1694 | — | → msg |
-| `uiHooks.arSensorCheck` | 1695 | — |  |
-| `defineTools: flow` | 1699 | — | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) |
-| `defineTools: flowhl` | 1711 | — | Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) |
-| `defineTools: arpt` | 1723 | — | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру |
-| `defineTools: ar` | 1728 | — | Дополненная реальность: модель поверх камеры телефона |
+| `toggle` | 1678 | — |  |
+| `uiHooks.arRefreshPanel` | 1687 | — |  |
+| `uiHooks.arShowPanel` | 1692 | — |  |
+| `uiHooks.arMsg` | 1696 | — | → msg |
+| `uiHooks.arSensorCheck` | 1697 | — |  |
+| `defineTools: flow` | 1701 | — | Течение: анимация потока по подсвеченному пути трубы или провода (вкл / выкл) |
+| `defineTools: flowhl` | 1713 | — | Подсветка трасс: путь выбранной трубы или провода светится, остальное приглушено (вкл / выкл) |
+| `defineTools: arpt` | 1725 | — | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру |
+| `defineTools: ar` | 1730 | — | Дополненная реальность: модель поверх камеры телефона |
 
 ### src/blocks/views/ar/vr.js (742 строк)
 
@@ -279,6 +279,30 @@ The camera of the project («Камера», element `cam`) as pure numbers, no 
 | `camPitchOfShift` | 146 | — | The pitch (rad) of the centre of the frame of a horizontal camera whose picture is shifted by `s` (see camShiftNdc) |
 | `camSheetSrc` | 157 | в | A camera as a source of a render on a sheet: the data of a camera viewport (`src`) and the frame in mm |
 
+### src/blocks/views/help-store.js (216 строк)
+
+The help of an element or a position of the specification (task 13): the materials the owner attaches — a link (YouTube, the site of the maker, any address), a…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `HELP_KINDS` | 18 | э | The kinds of the materials: key → the name shown (shell 1) |
+| `helpItems` | 25 | э | The list of the items of the project (the live array; empty when none) (shell 1) |
+| `helpUrlOk` | 27 | э | The address of a link as the program opens it (http / https), or '' when it is not one (shell 1) |
+| `helpVideo` | 29 | э | The site of a video by the address: 'youtube' \| 'vimeo' \| 'rutube' \| '' (the video gets its own mark; it is opened in a new tab, never embe… (shell 1) |
+| `hNorm` | 40 | — | A name for comparison: lower case, «ё» = «е», one space |
+| `helpPosKey` | 51 | э | The key of a position of the specification: the same for every element that makes that position (shell 1) |
+| `helpId` | 62 | — | A new plain id of an item (no two alike in the project) |
+| `helpAdd` | 73 | э | Adds an item to the help of the project (shell 1) |
+| `helpDel` | 108 | э | Removes an item by its id (the files it used stay until the project is saved: the unused ones are dropped then) (shell 1) |
+| `helpScope` | 117 | — | Changes the scope of an item: to the element `ent` («к этому элементу») or to the position `pos` («ко всем таким») |
+| `helpLibDocs` | 130 | — | The materials the record of the model library brings (`meta.docs`: [{ kind, title, url \| file }]) — only what is well formed |
+| `helpFor` | 159 | э | The materials of an element: its own (`ent`), those of its position (`pos`), and those of the library (`docs`) (shell 1) |
+| `helpCount` | 169 | — | The number of the materials of an element, a position and the library together |
+| `helpIsPdf` | 171 | — | Is it a PDF by its first bytes (`%PDF-`); the name and the declared type are not trusted |
+| `helpB64` | 174 | — | Bytes → base64 text, in chunks (a big file does not overflow the stack) |
+| `helpReadFile` | 184 | э | Reads a file for the help by its content: a PDF goes to the store of the files, a picture (PNG / JPEG / WebP, SVG is drawn into a PNG) to t… (shell 1) |
+| `helpQrToSheet` | 205 | э | «На лист»: puts the PNG of a QR code (a data URL) on the current sheet as the item «Изображение» (the existing item `pic`, no frame); a pro… (shell 1) |
+
 ### src/blocks/views/camera.js (481 строк)
 
 «Камера» (element `cam`, `XT.cam`): a targeted camera (position + target) or a free one (position + direction) with the focal length, the frame format, the cli…
@@ -333,37 +357,42 @@ Node views: wall build-up at large scale
 | `defineTools: elev` | 123 | — | Развёртка стены |
 | `nodeState` | 130 | э | Mutable state of this module that other modules read or change (view2d 1) |
 
-### src/blocks/views/pic-store.js (256 строк)
+### src/blocks/views/pic-store.js (328 строк)
 
 Pictures of the project for the sheets (item `t: 'pic'`): the one store of the document `S.x.pics` and the geometry of a picture in its frame
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `PIC_LIMITS` | 15 | в | Limits of the pictures: file size, side in px, the stored data URL (the document limit of an image is 12 000 000 characters) |
-| `picRefOk` | 19 | — | True for a plain reference of the store (what a sheet item may hold in `src.ref`) |
-| `picsOf` | 21 | — | The store of the pictures of the project: { ref: { image, w, h, n } }; created on demand |
-| `picGet` | 27 | э | The record of a picture by its reference or null (shell 1) |
-| `uiHooks.picGet` | 32 | — | The 3D view reads own pictures of tiles through this hook (view3d does not import views) |
-| `picHash` | 34 | — | The content hash of a string (53 bit, 'cyrb53') with its length: the key of a picture in the store |
-| `picSniff` | 47 | в | The type of an image by its first bytes ('png' \| 'jpeg' \| 'webp' \| 'svg' \| null); the file name and the declared type are not trusted |
-| `picAdd` | 71 | э | Adds a picture (data URL png / jpeg / webp) to the store: the same content is stored once (shell 1) |
-| `picRefs` | 86 | — | The references that the sheets use (all sheets, all items with `src.ref`) |
-| `picUnused` | 100 | — | Pictures of the store that no item uses: [ref] |
-| `picPruneDoc` | 105 | — | Removes the unused pictures from the document x (a copy for a file, or the live document); returns the number removed |
-| `uiHooks.docPrune` | 113 | — | The save of a project (io/save-contents) drops the unused pictures from its copy of the document through this hook |
-| `picPurge` | 115 | э | «Очистить неиспользуемые»: drops the unused pictures from the live project (not an undo step by itself: the caller pushes it) (shell 1) |
-| `picStats` | 119 | э | Size of the store in bytes of the data (about 3/4 of the base64 text): { n, bytes, unused, unusedBytes } (shell 1) |
-| `picImage` | 135 | — | The loaded image of a picture of the store, or null while it loads (the sheet is redrawn when it arrives) |
-| `picReady` | 161 | в | Resolves when the pictures of all the sheets are loaded (or after 6 s): the export draws the sheets only after it |
-| `pClamp` | 174 | — | v limited to [a, b] |
-| `picRot` | 176 | — | The turn of a picture item as a number of quarter turns (0..3) |
-| `picLayout` | 182 | в | Where a picture of iw × ih px sits in the frame of the item (mm): the displayed size rw × rh (px, after the turn), s — mm per px, the mode… |
-| `picPanBy` | 201 | в | Shifts the picture in its frame by (dx, dy) mm of the paper (y up) from the state o = { cu, cv }; only in 'fill' and 'crop' |
-| `picZoomAt` | 214 | в | Zooms the picture of an item by the factor f about the paper point p = { x, y } (mm, y up) — the wheel / the pinch over the picture: the po… |
-| `picBox` | 234 | в | The frame of a new picture of the aspect ar = w / h on the sheet: the largest that fits 60 % of the drawable area (mm, rounded) |
-| `picOf` | 244 | в | The picture of an item: { d (the record of the store), im (the loaded image or null while it loads) } or null when the store has no such pi… |
-| `picSizeText` | 249 | в | The size of the store in a readable form (МБ / КБ) |
-| `picUses` | 252 | — | Reads the store through the sheets of the project: how many items use the picture |
+| `PIC_LIMITS` | 17 | в | Limits of the pictures: file size, side in px, the stored data URL (the document limit of an image is 12 000 000 characters) |
+| `FILE_LIMIT` | 19 | в | Limit of a PDF of the help (bytes of the file; the stored data URL is a third bigger and stays under the document limit of 12 000 000 chara… |
+| `picRefOk` | 23 | — | True for a plain reference of the store (what a sheet item may hold in `src.ref`) |
+| `picsOf` | 25 | — | The store of the pictures of the project: { ref: { image, w, h, n } }; created on demand |
+| `picGet` | 31 | э | The record of a picture by its reference or null (shell 2) |
+| `uiHooks.picGet` | 36 | — | The 3D view reads own pictures of tiles through this hook (view3d does not import views) |
+| `picHash` | 38 | — | The content hash of a string (53 bit, 'cyrb53') with its length: the key of a picture in the store |
+| `picSniff` | 51 | в | The type of an image by its first bytes ('png' \| 'jpeg' \| 'webp' \| 'svg' \| null); the file name and the declared type are not trusted |
+| `picAdd` | 75 | э | Adds a picture (data URL png / jpeg / webp) to the store: the same content is stored once (shell 1) |
+| `filesOf` | 90 | — | The store of the binary files of the project (PDF of the help): { ref: { pdf (data:application/pdf;base64), n (name), size (bytes) } }; cre… |
+| `fileGet` | 96 | э | The record of a file of the store or null (shell 1) |
+| `fileAdd` | 104 | в | Adds a PDF (data URL application/pdf) to the store of the files: the same content is stored once (the key is the hash of the content, as fo… |
+| `helpRefs` | 121 | — | The references of the pictures and files that the items of the help use: { pics: Set, files: Set } |
+| `picRefs` | 130 | — | The references that the sheets use (all sheets, all items with `src.ref`) and the help |
+| `picUnused` | 144 | — | Pictures of the store that no item uses: [ref] |
+| `picPruneDoc` | 149 | — | Removes the unused pictures from the document x (a copy for a file, or the live document); returns the number removed |
+| `uiHooks.docPrune` | 179 | — | The save of a project (io/save-contents) drops the unused pictures from its copy of the document through this hook |
+| `picPurge` | 181 | э | «Очистить неиспользуемые»: drops the unused pictures from the live project (not an undo step by itself: the caller pushes it) (shell 1) |
+| `picStats` | 185 | э | Size of the store in bytes of the data (about 3/4 of the base64 text): { n, bytes, unused, unusedBytes } (shell 1) |
+| `picImage` | 207 | — | The loaded image of a picture of the store, or null while it loads (the sheet is redrawn when it arrives) |
+| `picReady` | 233 | в | Resolves when the pictures of all the sheets are loaded (or after 6 s): the export draws the sheets only after it |
+| `pClamp` | 246 | — | v limited to [a, b] |
+| `picRot` | 248 | — | The turn of a picture item as a number of quarter turns (0..3) |
+| `picLayout` | 254 | в | Where a picture of iw × ih px sits in the frame of the item (mm): the displayed size rw × rh (px, after the turn), s — mm per px, the mode… |
+| `picPanBy` | 273 | в | Shifts the picture in its frame by (dx, dy) mm of the paper (y up) from the state o = { cu, cv }; only in 'fill' and 'crop' |
+| `picZoomAt` | 286 | в | Zooms the picture of an item by the factor f about the paper point p = { x, y } (mm, y up) — the wheel / the pinch over the picture: the po… |
+| `picBox` | 306 | в | The frame of a new picture of the aspect ar = w / h on the sheet: the largest that fits 60 % of the drawable area (mm, rounded) |
+| `picOf` | 316 | в | The picture of an item: { d (the record of the store), im (the loaded image or null while it loads) } or null when the store has no such pi… |
+| `picSizeText` | 321 | в | The size of the store in a readable form (МБ / КБ) |
+| `picUses` | 324 | — | Reads the store through the sheets of the project: how many items use the picture |
 
 ### src/blocks/views/pie3d.js (565 строк)
 
@@ -380,6 +409,36 @@ Wall "pie" in 3D and layered walls for views
 | `wallLayers3D` | 404 | в |  |
 | `partsOf` | 520 | в |  |
 | `clipKeep` | 546 | — | Clips a polygon (array points) by half-planes { q, n }: keeps the side n points to, for all of them |
+
+### src/blocks/views/qr.js (562 строк)
+
+QR code of the help page of an element (task 13): the encoder of the standard ISO/IEC 18004 (byte mode, UTF-8, error correction L / M / Q / H, versions 1–10, t…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `qrRawModules` | 35 | — | Number of modules of a version that carry data and correction codewords (without the function patterns) |
+| `qrDataWords` | 45 | — | Data codewords of a version at a level |
+| `qrAlignPos` | 50 | — | Centres of the alignment patterns of a version (ascending) |
+| `qrMul` | 59 | — | Multiplication in GF(256) with the polynomial 0x11D |
+| `qrGen` | 68 | — | The generator polynomial of the degree d (without the leading 1) |
+| `qrRs` | 82 | — | The Reed–Solomon correction codewords of a block of data |
+| `qrBytes` | 92 | — | UTF-8 bytes of a string |
+| `qrBit` | 96 | — | Bit i of a number |
+| `qrCapacity` | 103 | — | The capacity in bytes of the byte mode: how long a text fits into the version at the level |
+| `qrEncode` | 114 | — | Encodes a text into a QR matrix (byte mode, UTF-8) |
+| `qrPenalty` | 281 | — | The penalty of the standard for a matrix (runs, 2×2 blocks, finder-like patterns, balance): the lower the better |
+| `qrRows` | 317 | — | The matrix as rows of '0' / '1' (for tests and for comparing with the reference vectors) |
+| `QR_DESIGN` | 322 | э | The defaults of the design of a QR picture (what the settings window shows first) (shell 1) |
+| `qrNum` | 339 | — | A number for markup, rounded to thousandths |
+| `qrRaw` | 341 | — | Marks a string that is ready markup (built of numbers, checked colours and escaped text above): for the HTML lint |
+| `qrEsc` | 343 | — | XML-safe text |
+| `qrDesignNorm` | 349 | э | The design with its fields brought to the allowed ranges (the same for the screen, the file and the check) (shell 1) |
+| `qrLum` | 369 | — | Relative luminance of #rgb / #rrggbb (the standard of web contrast); 1 for what is not read |
+| `qrContrast` | 380 | — | Contrast ratio of two colours (1–21) |
+| `qrWarnings` | 392 | — | What in the design may make the code unreadable: warnings (texts) — a quiet zone under 4 modules, low contrast (under 3 : 1 — scanners need… |
+| `qrPicture` | 417 | э | The QR picture of a text with the design: { ok, svg, w, h (px), version, ec, warnings } or { ok: false, msg } (shell 1) |
+| `qrPngUrl` | 493 | э | PNG of an SVG picture through the canvas of the browser: resolves with a data URL image/png, or null when the browser cannot draw it (shell 1) |
+| `qrStickers` | 530 | э | A sheet of stickers A4 (210 × 297 mm) as SVG: a grid of QR codes with captions (shell 1) |
 
 ### src/blocks/views/sbox-view.js (361 строк)
 

@@ -196,6 +196,7 @@ export function initSpec() {
   specThumbLevels(specAllLevels);
   $('#spec').addEventListener('click', e => {
     if (e.target.closest('#specAlbumBtn')) return uiHooks.specAlbum ? uiHooks.specAlbum() : undefined;
+    if (e.target.closest('[data-sphelp]')) return;
     const tr = e.target.closest('tr[data-ids]');
     if (!tr || !tr.dataset.ids) return;
     selSet(tr.dataset.ids.split(',').map(Number));

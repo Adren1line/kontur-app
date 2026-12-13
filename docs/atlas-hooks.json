@@ -4714,6 +4714,27 @@
       ],
       "nav": true,
       "from": "задача 19, этап 1"
+    },
+    {
+      "id": "nav-element-help",
+      "target": {
+        "kind": "block",
+        "name": "views"
+      },
+      "title": "Справка у элемента и у позиции: материалы, QR-код, страница #help",
+      "when": "нужно прикрепить к элементу или позиции спецификации ссылку / чертёж / инструкцию / заметку, добавить базовые материалы модели, сделать QR-код справки, наклейки, страницу по адресу #help=…",
+      "where": "views/help-store.js (данные `S.x.help.items`: `helpAdd`, `helpDel`, `helpScope`, `helpFor`, ключ позиции `helpPosKey` = модель `m:` / артикул `a:` / название `n:`; `helpReadFile` — файл в склад; `helpQrToSheet`), views/pic-store.js (склад: картинки `S.x.pics`, PDF `S.x.files` — по хэшу один раз, `fileAdd`, очистка в `picPruneDoc`), core/doc-sanitize.js (`sanHelp`, `safeUrl` — только http / https, `safePdf`), views/qr.js (кодировщик ISO 18004 `qrEncode`, дизайн `qrPicture` / `qrDesignNorm` / `qrWarnings`, `qrStickers`), ui/help-ui.js (окно `hlpOpen`, QR `hlpOpenQr`, наклейки, страница `helpPage` / `helpBoot`, хуки `uiHooks.helpProps` / `helpBind` / `helpBadge` / `helpOpenRow` / `helpOpenEnt`)",
+      "how": "Новый вид материала — ключ в `HELP_KINDS` и в списке `KINDS` у `sanHelp`. Материалы модели библиотеки — `meta.docs` записи (`helpLibDocs`, docs/MODELS.md), показываются «из библиотеки». Значок в строке спецификации — `uiHooks.helpBadge` (`spec-table.js: sectionHtml`), раздел свойств — `uiHooks.helpProps` (`ui/properties.js`), карточка AR — `uiHooks.helpOpenEnt` (`views/ar/ar.js`). Адрес справки: `hlpPageUrl` (`#help=<ключ>`; `e:<id>` — элемент, иначе ключ позиции). QR только своим кодировщиком (сети нет); версии 1–10, длиннее — сообщение, не картинка",
+      "tests": [
+        "1230-qr-code",
+        "1231-help-store",
+        "1232-help-browser"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true,
+      "from": "TASK-dc1"
     }
   ]
 }

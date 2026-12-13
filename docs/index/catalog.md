@@ -154,7 +154,7 @@ Database of the manufacturer models (records without geometry: section › type 
 | `libArtNorm` | 20 | — | An article for matching: lower case, no spaces; '' for an empty or «уточнить» / «—» article |
 | `libFindIndex` | 28 | — | The indexes of the database: { art: article → record, name: name → record }; a record with `def` wins among equal keys, then the first one |
 | `libArtTokens` | 46 | — | The words of a row name that can be an article: at least 4 characters with a digit («763616», «173H9130.10», «POLO-KAL»), no trailing punct… |
-| `libModelFind` | 59 | э | The record of the model library for a row of the specification: by the article, by an article inside the name, by the exact name; null when… (shell 1) |
+| `libModelFind` | 59 | э | The record of the model library for a row of the specification: by the article, by an article inside the name, by the exact name; null when… (shell 2) |
 
 ### src/blocks/catalog/model-lib.js (240 строк)
 
@@ -162,7 +162,7 @@ Library of manufacturer models (OBJ from SketchUp, baked by tools/models.js into
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `libModelInfo` | 44 | э | The database record of a model (no geometry) or null (plumbing 4, shell 2, furniture 1, heating 1) |
+| `libModelInfo` | 44 | э | The database record of a model (no geometry) or null (plumbing 4, shell 3, furniture 1, heating 1) |
 | `libModelsOf` | 48 | э | Records of a section and type (e.g. 'plumbing', 'inst'), optionally of one brand (plumbing 9, furniture 2, electrical 1, heating 1, hvac 1, network 1) |
 | `libModelDef` | 52 | э | The default record of a section and type (the one with def, e.g. the kitchen sink 'ksink' or the kitchen mixer 'kmix'), or null (furniture 2, hvac 2, plumbing 1) |
 | `libModelDefault` | 56 | — | The default model of a brand within the section and type (the record with def), or null |

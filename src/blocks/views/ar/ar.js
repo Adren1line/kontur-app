@@ -1408,7 +1408,7 @@ function infoCard(e, hitP) {
   for (const d of meta.data || []) L.push(`<div>${esc(d.k || d[0] || '')}: <b>${esc(d.v || d[1] || '')}</b></div>`);
   if ((meta.files || []).length) L.push(`<div class="muted">Файлов: ${meta.files.length}</div>`);
   L.push(
-    `<div class="row"><button class="arbtn" data-ar="noteat">Заметка к объекту</button><button class="arbtn" data-ar="close">Закрыть</button></div>`
+    `<div class="row"><button class="arbtn" data-ar="noteat">Заметка к объекту</button>${uiHooks.helpOpenEnt && typeof e.id === 'number' ? '<button class="arbtn" data-ar="help">Справка</button>' : ''}<button class="arbtn" data-ar="close">Закрыть</button></div>`
   );
   AR.info = { e, p: hitP };
   return L.join('');
@@ -1579,6 +1579,8 @@ function bindUi() {
     if (a === 'xr') return startXR();
     if (a === 'gps') return toggleGps(b);
     if (a === 'noteat') return arNoteHere();
+    // the same help as in the properties and the specification (ui/help-ui): the window of the program, no logic of its own
+    if (a === 'help' && AR.info && uiHooks.helpOpenEnt) return uiHooks.helpOpenEnt(AR.info.e.id);
     if (uiHooks.arPanelClick) uiHooks.arPanelClick(b, showPanel);
   });
   v.addEventListener('input', ev => {

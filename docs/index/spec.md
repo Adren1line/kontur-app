@@ -47,7 +47,7 @@ Prices of the specification outside the program code: price files (.xlsx / .csv)
 | `priceSnapshotSave` | 441 | в | Writes the snapshot of the prices of the rows that took them from a list into the project (S.x.prices = { at, items: { key: {price, cur, sr… |
 | `priceTemplate` | 458 | в | The template of a price file for the rows of the specification: .xlsx with the columns Артикул, Название, Ед., Количество (for reference),… |
 
-### src/blocks/spec/spec-table.js (594 строк)
+### src/blocks/spec/spec-table.js (601 строк)
 
 The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t…
 
@@ -109,7 +109,7 @@ Tables as files without outside packages: ZIP (stored on writing, stored or defl
 | `refCol` | 323 | — | Column index (0-based) of a cell reference like «C12» |
 | `xlsxRead` | 340 | в | First sheet of an .xlsx → array of rows (strings; numbers are kept as numbers) |
 
-### src/blocks/spec/spec.js (211 строк)
+### src/blocks/spec/spec.js (212 строк)
 
 Specification (bill of quantities) of the whole project, across levels; the Specification tab
 
@@ -120,7 +120,7 @@ Specification (bill of quantities) of the whole project, across levels; the Spec
 | `gather` | 66 | — | Runs the sections over the visible elements and assembles the tables: { T: base tables [title, rows] with the base rows joined in and the f… |
 | `xSpec` | 133 | — | The tables filled through put() (rows of the element types, panel, collector, colours …): [title, rows], in the display order |
 | `levelRows` | 141 | — | Flat rows of the tables of the current level set, in the display order: { sec (title), tbl (table number), name, art, u, unit, q, ids, pric… |
-| `specRowsPriced` | 173 | э | Rows of the specification of the whole project (all levels) with prices: `[{ sec (section), name, art, unit, u, q, price (number or null),… (views 3, shell 1) |
+| `specRowsPriced` | 173 | э | Rows of the specification of the whole project (all levels) with prices: `[{ sec (section), name, art, unit, u, q, price (number or null),… (views 3, shell 2) |
 | `pricedLevelRows` | 177 | в | Rows of the current level set with prices (and the miniatures unless opt.thumbs === false) |
 | `renderSpec` | 186 | э | Specification tab: all levels of the project (shell 2, view3d 1) |
 | `initSpec` | 195 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |

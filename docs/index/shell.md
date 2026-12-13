@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1062 строк)
+### src/app/boot.js (1064 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 423 | — |  |
-| `uiHooks.redraw` | 891 | — |  |
+| `xBoot` | 424 | — |  |
+| `uiHooks.redraw` | 892 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -108,6 +108,49 @@ Generic property forms bound to paths in an element; notes and attached data
 |---|---|---|---|
 | `metaPanel` | 13 | в |  |
 | `bindMeta` | 22 | в |  |
+
+### src/ui/help-ui.js (888 строк)
+
+The help of an element or a position (task 13): the section «Справка» in the properties of an element, the mark in a row of the specification, the viewer windo…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `hlpName` | 39 | — | The name of an element as the program shows it |
+| `hlpRowKey` | 48 | — | The key of a row of the specification: the model of the library, the article or the name (helpPosKey) |
+| `hlpDocsOf` | 53 | — | The materials of the library record of a row (`meta.docs`) or [] |
+| `hlpTarget` | 62 | — | What a help belongs to: { title, sub, ents (ids), ent (the one element or null), pos (key of the position or ''), docs (of the library) } |
+| `hlpAll` | 93 | — | All the materials of a target: of its elements, of its position and of the library |
+| `hlpPageUrl` | 102 | — | The address of the help page of a target (mode «ссылка на справку в программе»): the program's address + `#help=<token>` |
+| `hlpHere` | 107 | — | The address of the program for the QR (the current page without the hash; a file opened from the disk has none that a phone could use) |
+| `hlpFree` | 120 | — | Drops the blob addresses made for the viewer |
+| `hlpPdfUrl` | 125 | — | A blob address of a PDF stored as a data URL |
+| `hlpRaw` | 134 | — | Marks a string that is ready markup (the pictures of the QR code are built in blocks/views/qr from checked values): for the HTML lint |
+| `hlpMark` | 136 | — | The mark of the kind of an item (a letter in a square, no pictures) |
+| `hlpViewHtml` | 143 | — | The HTML of the viewer of one item; the zoomable picture is wired by hlpWire |
+| `hlpWire` | 168 | — | Wires the picture viewer of a container: wheel zoom about the cursor, drag, the buttons + − Вписать 1 : 1. |
+| `hlpFrom` | 243 | — | The scope label of an item |
+| `hlpRender` | 252 | — | Draws the list and the viewer (or the form) of the open help window |
+| `hlpFormHtml` | 309 | — | The form of adding a material |
+| `hlpFormWire` | 327 | — | Wires the form of adding |
+| `hlpOpen` | 386 | — | Opens the window of the help of a target: `{ row }` (a row of the specification) or `{ ent }` (an element id); `{ add: true }` opens the fo… |
+| `hlpRefresh` | 416 | — | Re-draws the open window of the help after the data changed (undo, an edit elsewhere) |
+| `hlpQrDesignLoad` | 423 | — | The memory of the design between the windows (the logo is not kept: it is big) |
+| `hlpQrDesignSave` | 432 | — | Saves the design (without the logo) for the next time |
+| `hlpDownload` | 438 | — | Hands a text or a data URL to the browser as a file |
+| `hlpFile` | 463 | — | A file name from a title: Latin letters, digits, «_» and «-» |
+| `hlpOpenQr` | 474 | — | Opens the QR window: the mode («ссылка на справку в программе» with the address of the program, or «прямая ссылка» to an external material)… |
+| `hlpPositions` | 656 | — | The rows of the specification that can carry a sticker: { row, T } |
+| `hlpOpenStickers` | 674 | — | The window of the stickers: a list of positions with a tick, the size of a sticker, print and file |
+| `uiHooks.helpProps` | 758 | — | The section «Справка» of the properties of one element (the list of its own materials, the buttons) |
+| `uiHooks.helpBind` | 771 | — | Wires the section «Справка» of the properties |
+| `uiHooks.helpBadge` | 801 | — | The mark of a row of the specification: a small button with the number of the materials of the position (the library ones included) |
+| `uiHooks.helpOpenEnt` | 811 | — | The card of an element in AR («Справка») opens the same window of the help |
+| `uiHooks.helpOpenRow` | 813 | — | A click on the mark of a row opens the help of the position |
+| `hlpResolve` | 818 | — | Finds what the token of the page names: { T, items } or null |
+| `helpPage` | 832 | — | Shows the card of the help named by `#help=<token>` instead of the interface (no tools, no panels): the title, the position, the materials |
+| `hlpUnescape` | 858 | — | A text of an address without the percent codes (UTF-8): what `encodeURIComponent` wrote |
+| `helpBoot` | 869 | в | Reads the address of the page: `#help=<token>` shows the card; returns true when it did |
+| `uiHooks.helpAfter` | 879 | — | Redraws the open help window when the document changes |
 
 ### src/ui/hover-pill.js (103 строк)
 
@@ -389,7 +432,7 @@ Profiles dialog
 | `initProfilesDialog` | 552 | в | Wires the DXF file input (the window itself is built on the first opening) |
 | `uiHooks.openProfiles` | 589 | — | the door and window panels (building) open this dialog through the hook, not through an import of the shell |
 
-### src/ui/properties.js (813 строк)
+### src/ui/properties.js (815 строк)
 
 Properties panel of the selection
 
@@ -407,7 +450,7 @@ Properties panel of the selection
 | `propRow` | 494 | в |  |
 | `finRow` | 508 | — |  |
 | `updateProps` | 519 | э | (building 1, commands 1, electrical 1, plumbing 1, view2d 1, view3d 1) |
-| `toCatalog` | 771 | — |  |
+| `toCatalog` | 773 | — |  |
 
 ### src/ui/recovery-ui.js (145 строк)
 

@@ -25,10 +25,23 @@ export {
   camViewState,
   camViewUpdate
 } from './camera.js';
+export {
+  HELP_KINDS,
+  helpAdd,
+  helpDel,
+  helpFor,
+  helpItems,
+  helpPosKey,
+  helpQrToSheet,
+  helpReadFile,
+  helpUrlOk,
+  helpVideo
+} from './help-store.js';
 export { mfIsoDrawing, mfIsoState } from './mf-iso.js';
 export { nodeState } from './node.js';
-export { picAdd, picGet, picPurge, picStats } from './pic-store.js';
+export { fileGet, picAdd, picGet, picPurge, picStats } from './pic-store.js';
 export { renderPie3D } from './pie3d.js';
+export { QR_DESIGN, qrDesignNorm, qrPicture, qrPngUrl, qrStickers } from './qr.js';
 export { elecSchemeSvg } from './schemes.js';
 export {
   VP_PRESET,

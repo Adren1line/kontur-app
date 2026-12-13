@@ -40,6 +40,8 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `S.x.ar` | — | — |
 | `S.x.planView` | — | — |
 | `S.x.pics` | — | — |
+| `S.x.files` | — | — |
+| `S.x.help` | — | — |
 
 Типы объектов (`owns.types`); в колонке — другие блоки, проверяющие литерал типа (`X.type === '…'`, `switch`, `includes`), и число проверок:
 
@@ -51,7 +53,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (97 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (157 из 254) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (113 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (159 из 272) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -84,14 +86,30 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `camViewExit` | `src/blocks/views/camera.js` | shell (1) |
 | `camViewState` | `src/blocks/views/camera.js` | shell (1) |
 | `camViewUpdate` | `src/blocks/views/camera.js` | shell (1) |
+| `HELP_KINDS` | `src/blocks/views/help-store.js` | shell (1) |
+| `helpAdd` | `src/blocks/views/help-store.js` | shell (1) |
+| `helpDel` | `src/blocks/views/help-store.js` | shell (1) |
+| `helpFor` | `src/blocks/views/help-store.js` | shell (1) |
+| `helpItems` | `src/blocks/views/help-store.js` | shell (1) |
+| `helpPosKey` | `src/blocks/views/help-store.js` | shell (1) |
+| `helpQrToSheet` | `src/blocks/views/help-store.js` | shell (1) |
+| `helpReadFile` | `src/blocks/views/help-store.js` | shell (1) |
+| `helpUrlOk` | `src/blocks/views/help-store.js` | shell (1) |
+| `helpVideo` | `src/blocks/views/help-store.js` | shell (1) |
 | `mfIsoDrawing` | `src/blocks/views/mf-iso.js` | shell (1) |
 | `mfIsoState` | `src/blocks/views/mf-iso.js` | shell (1) |
 | `nodeState` | `src/blocks/views/node.js` | view2d (1) |
+| `fileGet` | `src/blocks/views/pic-store.js` | shell (1) |
 | `picAdd` | `src/blocks/views/pic-store.js` | shell (1) |
-| `picGet` | `src/blocks/views/pic-store.js` | shell (1) |
+| `picGet` | `src/blocks/views/pic-store.js` | shell (2) |
 | `picPurge` | `src/blocks/views/pic-store.js` | shell (1) |
 | `picStats` | `src/blocks/views/pic-store.js` | shell (1) |
 | `renderPie3D` | `src/blocks/views/pie3d.js` | shell (1) |
+| `QR_DESIGN` | `src/blocks/views/qr.js` | shell (1) |
+| `qrDesignNorm` | `src/blocks/views/qr.js` | shell (1) |
+| `qrPicture` | `src/blocks/views/qr.js` | shell (1) |
+| `qrPngUrl` | `src/blocks/views/qr.js` | shell (1) |
+| `qrStickers` | `src/blocks/views/qr.js` | shell (1) |
 | `elecSchemeSvg` | `src/blocks/views/schemes.js` | electrical (1) |
 | `addSheet` | `src/blocks/views/sheet-model.js` | samples (3), hvac (1), shell (1) |
 | `proj` | `src/blocks/views/sheet-model.js` | samples (3), io (2), shell (1) |
@@ -161,7 +179,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 |---|---|---|---|
 | geometry | 0 | 12 / 39 | ок |
 | kernel | 0 | 13 / 31 | ок |
-| model | 1 | 26 / 139 | ок |
+| model | 1 | 28 / 143 | ок |
 | catalog | 2 | 1 / 1 | мимо depends |
 | commands | 2 | 9 / 17 | ок |
 | routing | 2 | 1 / 2 | ок |
@@ -206,14 +224,16 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/album-ui.js` | 434 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
 | `src/blocks/views/ar/ar-focus.js` | 181 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
-| `src/blocks/views/ar/ar.js` | 1753 | Дополненная реальность в браузере телефона, без приложений и сервера |
+| `src/blocks/views/ar/ar.js` | 1755 | Дополненная реальность в браузере телефона, без приложений и сервера |
 | `src/blocks/views/ar/vr.js` | 742 | VR в шлеме (Meta Quest 3 и другие WebXR-шлемы): сессия `immersive-vr`, модель в масштабе 1:1 |
 | `src/blocks/views/cam-math.js` | 183 | The camera of the project («Камера», element `cam`) as pure numbers, no DOM and no three.js: focal length ↔ field of view (frame width 36 mm), the frame format… |
 | `src/blocks/views/camera.js` | 481 | «Камера» (element `cam`, `XT.cam`): a targeted camera (position + target) or a free one (position + direction) with the focal length, the frame format, the cli… |
+| `src/blocks/views/help-store.js` | 216 | The help of an element or a position of the specification (task 13): the materials the owner attaches — a link (YouTube, the site of the maker, any address), a… |
 | `src/blocks/views/mf-iso.js` | 313 | The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi… |
 | `src/blocks/views/node.js` | 132 | Node views: wall build-up at large scale |
-| `src/blocks/views/pic-store.js` | 256 | Pictures of the project for the sheets (item `t: 'pic'`): the one store of the document `S.x.pics` and the geometry of a picture in its frame |
+| `src/blocks/views/pic-store.js` | 328 | Pictures of the project for the sheets (item `t: 'pic'`): the one store of the document `S.x.pics` and the geometry of a picture in its frame |
 | `src/blocks/views/pie3d.js` | 565 | Wall "pie" in 3D and layered walls for views |
+| `src/blocks/views/qr.js` | 562 | QR code of the help page of an element (task 13): the encoder of the standard ISO/IEC 18004 (byte mode, UTF-8, error correction L / M / Q / H, versions 1–10, t… |
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
 | `src/blocks/views/schemes.js` | 152 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
 | `src/blocks/views/sheet-model.js` | 344 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
@@ -231,7 +251,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 29 модулей, 16534 строк.
+Итого: 31 модулей, 17386 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -254,6 +274,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Типовые задачи → куда смотреть
 
+- справка элемента и позиции (ссылки, чертежи, инструкции, заметки), QR-код, наклейки → src/blocks/views/help-store (данные `S.x.help`, ключ позиции), src/blocks/views/qr (кодировщик ISO 18004 и дизайн картинки), склад файлов — src/blocks/views/pic-store (`S.x.files`); окно, значок в спецификации, раздел свойств, страница `#help=` — src/ui/help-ui (хук атласа `nav-element-help`)
 - рисунок коллекторного узла на листе (изометрия на белом, цвета деталей, выноски, таблица позиций; источники листа `mfiso:asm:ID` / `mfiso:exp:ID`) → src/blocks/views/mf-iso.js (`mfIsoDrawing`, `mfIsoTable`), модель приходит хуком `mfIsoState.build` (plumbing/manifold-iso.js), лист — `addMfIsoSheet` / `mfIsoToSheet` в sheet-ui.js; тесты 761, 762
 - лист, рамка и штамп → src/blocks/views/sheet-model, src/blocks/views/stamp-editor
 - оформление альбома (данные, геометрия полос, шаблоны, нумерация внутри альбома, разбиение таблицы по страницам) → src/blocks/views/album-model; разметка титула, содержания, листа и таблиц → album-render; окна (редактор, выгрузка альбома, альбом спецификации) → album-ui; полосы на листе-холсте → `drawAlbumFrame` в sheet-render; тесты 860, 861

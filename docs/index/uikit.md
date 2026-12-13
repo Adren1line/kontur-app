@@ -8,8 +8,8 @@ Generic DOM and text helpers for property forms: HTML escaping, colour check
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 24, views 15, building 13, plumbing 11, furniture 10, electrical 9, finishes 8, hvac 7, drafting 5, io 3, network 2, agent 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
-| `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 7, shell 5, furniture 2, agent 1, building 1, drafting 1, electrical 1, hvac 1, plumbing 1, spec 1) |
+| `esc` | 7 | э | Text → HTML text or attribute value (both quote kinds escaped) (shell 25, views 15, building 13, plumbing 11, furniture 10, electrical 9, finishes 8, hvac 7, drafting 5, io 3, network 2, agent 1, checks 1, heating 1, routing 1, spec 1, view3d 1) |
+| `escNum` | 13 | э | A number for markup: the value as a finite number (a string or anything else from a file → the fallback, default 0) (views 7, shell 6, furniture 2, agent 1, building 1, drafting 1, electrical 1, hvac 1, plumbing 1, spec 1) |
 | `hexOk` | 18 | э | (plumbing 3, building 2, finishes 2, shell 2, views 1) |
 
 ### src/blocks/uikit/forms.js (223 строк)
@@ -51,7 +51,7 @@ Messages to the user: the command-line log (last three lines)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `log` | 11 | э | (shell 24, building 19, views 10, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
+| `log` | 11 | э | (shell 25, building 19, views 10, drafting 9, electrical 7, finishes 7, io 7, plumbing 6, furniture 5, hvac 5, network 3, view3d 3, commands 2, spec 2, catalog 1, checks 1, heating 1, view2d 1) |
 
 ### src/blocks/uikit/popfit.js (67 строк)
 
@@ -72,4 +72,4 @@ The common frame of inner windows (docs/UI-LAYOUT.md, «Внутренние о�
 | `winBtn` | 30 | — | One button of a header, footer or menu as HTML: classes btn / btn pri / btn danger, optional id, data attributes and title |
 | `winFill` | 38 | — | Puts a string (HTML) or a node into a container |
 | `paperCss` | 51 | э | CSS text of the rules of the page whose selector matches `re` (for a print document that has no access to the page styles: the paper drawin… (building 1, finishes 1) |
-| `openWindow` | 70 | э | Opens (or rebuilds in place when the id exists) an inner window and returns its handle (shell 13, views 8, io 5, furniture 4, building 3, finishes 3, drafting 2, catalog 1, hvac 1, plumbing 1, spec 1) |
+| `openWindow` | 70 | э | Opens (or rebuilds in place when the id exists) an inner window and returns its handle (shell 14, views 8, io 5, furniture 4, building 3, finishes 3, drafting 2, catalog 1, hvac 1, plumbing 1, spec 1) |

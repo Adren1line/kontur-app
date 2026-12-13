@@ -23,7 +23,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (119 из 163) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (120 из 164) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -80,17 +80,17 @@
 |---|---|---|---|
 | geometry | 0 | 17 / 52 | ок |
 | kernel | 0 | 32 / 72 | ок |
-| model | 1 | 31 / 221 | ок |
-| catalog | 2 | 11 / 62 | ок |
+| model | 1 | 32 / 227 | ок |
+| catalog | 2 | 12 / 64 | ок |
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 24 / 75 | ок |
 | io | 2 | 6 / 27 | ок |
 | routing | 2 | 5 / 29 | ок |
-| spec | 2 | 7 / 22 | ок |
-| uikit | 2 | 31 / 84 | ок |
+| spec | 2 | 8 / 23 | ок |
+| uikit | 2 | 32 / 88 | ок |
 | view2d | 2 | 24 / 78 | ок |
 | view3d | 2 | 13 / 60 | ок |
-| building | 3a | 14 / 107 | ок |
+| building | 3a | 15 / 108 | ок |
 | drafting | 3a | 11 / 34 | ок |
 | electrical | 3b | 7 / 57 | ок |
 | finishes | 3b | 3 / 12 | ок |
@@ -98,7 +98,7 @@
 | heating | 3b | 1 / 2 | ок |
 | hvac | 3b | 3 / 29 | ок |
 | plumbing | 3b | 8 / 57 | ок |
-| views | 3b | 8 / 91 | ок |
+| views | 3b | 9 / 108 | ок |
 | agent | 4 | 3 / 15 | мимо depends |
 | samples | 5 | 2 / 3 | мимо depends, выше слоем |
 
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 1062 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 1064 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 281 | Command line: log, prompt, input parsing, history |
@@ -131,6 +131,7 @@
 | `src/ui/context-menu.js` | 260 | Context menu and clipboard (copy/paste/duplicate/select similar) |
 | `src/ui/dialog-grid.js` | 72 | The grid of the rows «label — field» in the inner windows (docs/UI-LAYOUT.md, «Сетка диалогов») |
 | `src/ui/forms.js` | 118 | Generic property forms bound to paths in an element; notes and attached data |
+| `src/ui/help-ui.js` | 888 | The help of an element or a position (task 13): the section «Справка» in the properties of an element, the mark in a row of the specification, the viewer windo… |
 | `src/ui/hover-pill.js` | 103 | One shared highlight pill per group of buttons (docs/UI-LAYOUT.md, «Движение и материал»): an absolutely positioned element that is inside the group, under its… |
 | `src/ui/hscroll.js` | 242 | Scrolling of strips that do not fit: the sheet tabs and the common tools of the bottom dock, the tool strip of a phone, the tool column of the desk |
 | `src/ui/keyboard.js` | 236 | Keyboard shortcuts and mode toggles |
@@ -145,7 +146,7 @@
 | `src/ui/palette.js` | 319 | The base palette of the project: 120 RAL Classic colours with the nearest NCS and 8 metal finishes (128 in all) |
 | `src/ui/pointer.js` | 533 | Pointer input on the plan: pan, zoom, pinch, selection, grips |
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
-| `src/ui/properties.js` | 813 | Properties panel of the selection |
+| `src/ui/properties.js` | 815 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 145 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
 | `src/ui/responsive.js` | 453 | Phones, tablets and laptops with a touchpad |
 | `src/ui/reveal.js` | 359 | The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re… |
@@ -167,7 +168,7 @@
 | `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 43 модулей, 16288 строк.
+Итого: 44 модулей, 17180 строк.
 <!-- auto:end -->
 
 ## Инварианты

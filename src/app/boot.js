@@ -386,6 +386,7 @@ import { initCommandLine, refreshPrompt } from '../ui/command-line.js';
 import { initCompact } from '../ui/compact.js';
 import { initContextMenu } from '../ui/context-menu.js';
 import { initDialogGrid } from '../ui/dialog-grid.js';
+import { helpBoot } from '../ui/help-ui.js';
 import { initKeyboard } from '../ui/keyboard.js';
 import { initLayerSwitch } from '../ui/layer-switch.js';
 import { initLayersPanel, renderLayers } from '../ui/layers-panel.js';
@@ -1037,6 +1038,7 @@ try {
   syncModes();
   refreshPrompt();
   xBoot();
+  helpBoot(); // the address `#help=<token>` shows the card of an element's help instead of the interface
   fileMarkSaved(); // what is opened from the browser's autosave counts as the starting point: the reminder is about changes made in this session
   log('Контур: план и 3D, единицы в миллиметрах');
   log(

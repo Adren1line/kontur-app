@@ -15,6 +15,7 @@ const BASE = path.join(__dirname, 'html-lint-baseline.json');
 const SAFE_CALL = new Set(['esc', 'safeCol', 'escNum', 'safeImg', 'safeThumb', 'fmt', 'fmtMoney', 'Number', 'albMm', 'parseInt', 'parseFloat', 'encodeURIComponent', 'isFinite']);
 // functions that return ready, escaped HTML (their own templates are checked where they are written)
 const HTML_FN = new Set([
+  'qrNum', 'qrRaw', 'hlpRaw', 'hlpMark', 'hlpSel', 'uiHooks.helpBadge',
   'wcCell', 'vsRaw', 'cwBlumGrp', 'oa3Btns',
   'sel_', 'surfPanel',
   'sel_', 'wpSelHTML', 'wpBrushHTML', 'zoneOptsHTML',

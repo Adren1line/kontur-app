@@ -47,10 +47,10 @@
 | `cafeBind` | `src/blocks/catalog/cafe-lib.js` | shell (1) |
 | `converterForget` | `src/blocks/catalog/converter-host.js` | shell (1) |
 | `openConverter` | `src/blocks/catalog/converter-host.js` | shell (2) |
-| `libModelFind` | `src/blocks/catalog/model-find.js` | shell (1) |
+| `libModelFind` | `src/blocks/catalog/model-find.js` | shell (2) |
 | `libModel` | `src/blocks/catalog/model-lib.js` | plumbing (14), furniture (3), heating (2), hvac (2), shell (2), electrical (1), network (1) |
 | `libModelDef` | `src/blocks/catalog/model-lib.js` | furniture (2), hvac (2), plumbing (1) |
-| `libModelInfo` | `src/blocks/catalog/model-lib.js` | plumbing (4), shell (2), furniture (1), heating (1) |
+| `libModelInfo` | `src/blocks/catalog/model-lib.js` | plumbing (4), shell (3), furniture (1), heating (1) |
 | `libModelPut` | `src/blocks/catalog/model-lib.js` | plumbing (14), furniture (3), heating (2), hvac (2), electrical (1), network (1), shell (1) |
 | `libModelReady` | `src/blocks/catalog/model-lib.js` | plumbing (10), furniture (3), heating (2), hvac (2), electrical (1), shell (1) |
 | `libModelsOf` | `src/blocks/catalog/model-lib.js` | plumbing (9), furniture (2), electrical (1), heating (1), hvac (1), network (1) |

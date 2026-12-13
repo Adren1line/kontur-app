@@ -48,7 +48,7 @@
 |---|---|---|
 | `initSpec` | `src/blocks/spec/spec.js` | shell (1) |
 | `renderSpec` | `src/blocks/spec/spec.js` | shell (2), view3d (1) |
-| `specRowsPriced` | `src/blocks/spec/spec.js` | views (3), shell (1) |
+| `specRowsPriced` | `src/blocks/spec/spec.js` | views (3), shell (2) |
 | `specSection` | `src/blocks/spec/spec.js` | shell (2), building (1), electrical (1), finishes (1), hvac (1), network (1), plumbing (1) |
 | `specTotals` | `src/blocks/spec/spec-prices.js` | — |
 | `openPrices` | `src/blocks/spec/spec-table.js` | shell (1) |
@@ -100,7 +100,7 @@
 |---|---|---|---|
 | geometry | 0 | — | объявлено, не используется |
 | kernel | 0 | 2 / 2 | ок |
-| model | 1 | 4 / 12 | ок |
+| model | 1 | 4 / 13 | ок |
 | uikit | 2 | 2 / 5 | ок |
 | view2d | 2 | 1 / 1 | мимо depends |
 | view3d | 2 | 1 / 1 | мимо depends |
@@ -128,13 +128,13 @@
 |---|---|---|
 | `src/blocks/spec/index.js` | 47 | Публичный API блока spec; генерируется tools/imports.js — не править вручную |
 | `src/blocks/spec/spec-prices.js` | 486 | Prices of the specification outside the program code: price files (.xlsx / .csv) loaded into the browser, matching of the specification rows with them (by the… |
-| `src/blocks/spec/spec-table.js` | 594 | The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t… |
+| `src/blocks/spec/spec-table.js` | 601 | The table of the «Спецификация» view and what hangs on it: columns miniature · name · article · quantity · unit · price · sum, foldable sections with totals, t… |
 | `src/blocks/spec/spec-xlsx.js` | 401 | Tables as files without outside packages: ZIP (stored on writing, stored or deflated on reading), the minimal .xlsx (one sheet, numbers as numbers, column widt… |
-| `src/blocks/spec/spec.js` | 211 | Specification (bill of quantities) of the whole project, across levels; the Specification tab |
+| `src/blocks/spec/spec.js` | 212 | Specification (bill of quantities) of the whole project, across levels; the Specification tab |
 | `src/blocks/spec/ved-model.js` | 686 | «Ведомость» — the named, configured, LIVE table of the project (S.x.ved) |
 | `src/blocks/spec/ved-sources.js` | 133 | Sources of ведомостей made of the rows of the specification (the tables of all blocks): a source is a filter of the sections by title |
 
-Итого: 7 модулей, 2558 строк.
+Итого: 7 модулей, 2566 строк.
 <!-- auto:end -->
 
 ## Инварианты

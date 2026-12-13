@@ -281,7 +281,7 @@
 | `SHEETS` | `src/blocks/building/walls/wall-types.js` | shell (2), view2d (1), view3d (1), views (1) |
 | `tcache` | `src/blocks/building/walls/wall-types.js` | shell (1) |
 | `typeOf` | `src/blocks/building/walls/wall-types.js` | views (3), hvac (2), plumbing (2), agent (1), electrical (1), finishes (1), heating (1), io (1), network (1), shell (1), view2d (1), view3d (1) |
-| `byId` | `src/blocks/building/walls/walls.js` | electrical (16), plumbing (7), shell (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), drafting (2), commands (1), heating (1), routing (1) |
+| `byId` | `src/blocks/building/walls/walls.js` | electrical (16), shell (8), plumbing (7), views (6), furniture (5), hvac (5), view3d (5), finishes (4), drafting (2), commands (1), heating (1), routing (1) |
 | `clipX` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `clipY` | `src/blocks/building/walls/walls.js` | view3d (1), views (1) |
 | `doorMass` | `src/blocks/building/walls/walls.js` | shell (1) |

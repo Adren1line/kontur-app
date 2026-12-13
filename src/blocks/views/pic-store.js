@@ -5,6 +5,8 @@
  * The store keeps every picture once: key — a hash of the content (`picHash`), value — { image (data:image/png|jpeg|webp;base64), w, h, n (name) };
  * an item of a sheet holds only the reference `src.ref` and its frame (fit mode, zoom, centre, turn). A picture that no item uses is dropped on
  * saving (`picPruneDoc`) or by «Очистить неиспользуемые» (`picPurge`). Only raster data URLs go into the document (core/doc-sanitize: safeImg).
+ * Beside it the store of the binary files `S.x.files` (a PDF of the help, `fileAdd` / `fileGet`; the same hash, the same pruning; core/doc-sanitize: safePdf).
+ * The pictures and files of the help items (`S.x.help`, blocks/views/help-store) count as used; the help of an element that is gone is dropped on saving.
  */
 import { safeImg } from '../../core/doc-sanitize.js';
 import { S, uiHooks } from '../../core/document.js';
@@ -13,6 +15,8 @@ import { proj } from './sheet-model.js';
 
 /** Limits of the pictures: file size, side in px, the stored data URL (the document limit of an image is 12 000 000 characters). */
 export const PIC_LIMITS = { file: 8 * 1024 * 1024, side: 6000, data: 11500000, svg: 2 * 1024 * 1024 };
+/** Limit of a PDF of the help (bytes of the file; the stored data URL is a third bigger and stays under the document limit of 12 000 000 characters). */
+export const FILE_LIMIT = 8 * 1024 * 1024;
 const REF_RE = /^[A-Za-z0-9_-]{4,48}$/;
 
 /** True for a plain reference of the store (what a sheet item may hold in `src.ref`). */
@@ -82,9 +86,49 @@ export function picAdd(image, o = {}) {
   }
   return ref;
 }
-/** The references that the sheets use (all sheets, all items with `src.ref`). */
+/** The store of the binary files of the project (PDF of the help): { ref: { pdf (data:application/pdf;base64), n (name), size (bytes) } }; created on demand. */
+function filesOf() {
+  const x = S.x;
+  if (!x.files || typeof x.files !== 'object' || Array.isArray(x.files)) x.files = {};
+  return x.files;
+}
+/** The record of a file of the store or null. */
+export function fileGet(ref) {
+  const p = S.x && S.x.files;
+  return p && picRefOk(ref) && Object.prototype.hasOwnProperty.call(p, ref) ? p[ref] : null;
+}
+/**
+ * Adds a PDF (data URL application/pdf) to the store of the files: the same content is stored once (the key is the hash of the content, as for the pictures).
+ * Returns the reference or null (not a PDF data URL, or over the limit).
+ */
+export function fileAdd(pdf, o = {}) {
+  if (typeof pdf !== 'string' || pdf.length > PIC_LIMITS.data || !PDF_RE.test(pdf)) return null;
+  const st = filesOf();
+  let ref = picHash(pdf),
+    n = 2;
+  while (st[ref] && st[ref].pdf !== pdf) ref = picHash(pdf) + '_' + n++;
+  if (!st[ref])
+    st[ref] = {
+      pdf,
+      n: String(o.name || '').slice(0, 120),
+      size: Math.max(0, Math.round(+o.size || Math.round(((pdf.length - 28) * 3) / 4)))
+    };
+  return ref;
+}
+/** A PDF as the store keeps it (the same rule as core/doc-sanitize: safePdf). */
+const PDF_RE = /^data:application\/pdf;base64,[A-Za-z0-9+/=]*$/;
+/** The references of the pictures and files that the items of the help use: { pics: Set, files: Set }. */
+function helpRefs(x = S.x) {
+  const out = { pics: new Set(), files: new Set() };
+  for (const it of (x && x.help && x.help.items) || []) {
+    if (it.pic) out.pics.add(it.pic);
+    if (it.file) out.files.add(it.file);
+  }
+  return out;
+}
+/** The references that the sheets use (all sheets, all items with `src.ref`) and the help. */
 function picRefs(x = S.x, ents = S.ents) {
-  const out = new Set();
+  const out = new Set(helpRefs(x).pics);
   const P_ = x && x.proj;
   if (P_ && Array.isArray(P_.sheets))
     for (const sh of P_.sheets)
@@ -103,11 +147,33 @@ function picUnused(x = S.x, ents = S.ents) {
 }
 /** Removes the unused pictures from the document x (a copy for a file, or the live document); returns the number removed. */
 function picPruneDoc(x, ents) {
-  if (!x || !x.pics) return 0;
-  const gone = picUnused(x, ents);
-  for (const r of gone) delete x.pics[r];
-  if (!Object.keys(x.pics).length) delete x.pics;
-  return gone.length;
+  if (!x) return 0;
+  let n = 0;
+  // the help of the elements that are gone (any level) goes with them; the pictures and files nobody shows go after it
+  if (x.help && Array.isArray(x.help.items)) {
+    const ids = new Set((ents || []).map(e => e.id));
+    for (const l of Object.values((x.lv && x.lv.ents) || {})) for (const e of l || []) ids.add(e.id);
+    const keep = x.help.items.filter(it => it.ent == null || ids.has(it.ent));
+    n += x.help.items.length - keep.length;
+    if (keep.length) x.help.items = keep;
+    else delete x.help;
+  }
+  if (x.files) {
+    const used = helpRefs(x).files;
+    for (const r of Object.keys(x.files))
+      if (!used.has(r)) {
+        delete x.files[r];
+        n++;
+      }
+    if (!Object.keys(x.files).length) delete x.files;
+  }
+  if (x.pics) {
+    const gone = picUnused(x, ents);
+    for (const r of gone) delete x.pics[r];
+    if (!Object.keys(x.pics).length) delete x.pics;
+    n += gone.length;
+  }
+  return n;
 }
 /** The save of a project (io/save-contents) drops the unused pictures from its copy of the document through this hook. */
 uiHooks.docPrune = picPruneDoc;
@@ -121,12 +187,18 @@ export function picStats() {
   const un = new Set(picUnused());
   let bytes = 0,
     ub = 0;
+  for (const f of Object.values((S.x && S.x.files) || {})) bytes += f.size || 0;
   for (const [r, p] of Object.entries(st)) {
     const b = Math.round((p.image.length * 3) / 4);
     bytes += b;
     if (un.has(r)) ub += b;
   }
-  return { n: Object.keys(st).length, bytes, unused: un.size, unusedBytes: ub };
+  return {
+    n: Object.keys(st).length + Object.keys((S.x && S.x.files) || {}).length,
+    bytes,
+    unused: un.size,
+    unusedBytes: ub
+  };
 }
 
 /* ---------- loaded images (runtime, not saved) ---------- */

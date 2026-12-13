@@ -2358,5 +2358,16 @@
     "building",
     "finishes",
     "drafting"
+  ],
+  "1230-qr-code.test.js": [
+    "views"
+  ],
+  "1231-help-store.test.js": [
+    "views",
+    "spec"
+  ],
+  "1232-help-browser.test.js": [
+    "views",
+    "spec"
   ]
 }
