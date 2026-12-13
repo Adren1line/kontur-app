@@ -33,7 +33,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/furniture/index.js` (46 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (132 из 178) используются только внутри блока.
+Точка входа блока — `src/blocks/furniture/index.js` (46 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (140 из 186) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -92,16 +92,16 @@
 |---|---|---|---|
 | geometry | 0 | 12 / 74 | ок |
 | kernel | 0 | 8 / 21 | ок |
-| model | 1 | 12 / 63 | ок |
+| model | 1 | 13 / 65 | ок |
 | catalog | 2 | 4 / 14 | ок |
 | checks | 2 | 1 / 1 | ок |
 | commands | 2 | 6 / 11 | ок |
 | io | 2 | 1 / 6 | мимо depends |
 | routing | 2 | 4 / 9 | мимо depends |
-| uikit | 2 | 11 / 33 | ок |
+| uikit | 2 | 12 / 34 | ок |
 | view2d | 2 | 6 / 18 | ок |
 | view3d | 2 | 7 / 12 | ок |
-| building | 3a | 8 / 17 | ок |
+| building | 3a | 8 / 18 | ок |
 | finishes | 3b | 2 / 5 | мимо depends, между 3b |
 | plumbing | 3b | 2 / 3 | мимо depends, между 3b |
 
@@ -131,8 +131,9 @@
 | `src/blocks/furniture/casework-ui.js` | 1058 | Constructor of the case furniture generator: product templates, sizes and gaps, carcass, opening and fronts, handles; per section — width, leaves, hinge side,… |
 | `src/blocks/furniture/casework.js` | 2769 | Case furniture generator along walls (wardrobes, sliding wardrobes, built-in niches, hallways, walk-in systems, bookcases): the zone is picked along the finish… |
 | `src/blocks/furniture/checks-furniture.js` | 26 | Checks of the furniture block (docs/validation.js runs them): the checklists of the TV and the kitchen |
-| `src/blocks/furniture/drilling.js` | 522 | Drilling (присадка) of case furniture from the geometry of its parts |
-| `src/blocks/furniture/furniture-drawings.js` | 1387 | Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification |
+| `src/blocks/furniture/drilling.js` | 535 | Drilling (присадка) of case furniture from the geometry of its parts |
+| `src/blocks/furniture/furniture-drawings.js` | 1413 | Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification |
+| `src/blocks/furniture/hw-blanks.js` | 298 | Library of the blanks of hardware: for every kind of hardware (hinge cup and plate, runner, handle, TIP-ON, shelf support, door lock and strike, door hinge, gl… |
 | `src/blocks/furniture/hw-models.js` | 992 | Blum hardware from the model library (models/src/furniture, tools/gen-blum.js) in the 3D of furniture: hinges with their mounting plates, the TANDEMBOX antaro… |
 | `src/blocks/furniture/kitchen-3d.js` | 104 | 3D view of the kitchen constructor (the shared mini 3D viewer with kitchen picking and selection) |
 | `src/blocks/furniture/kitchen-fronts.js` | 276 | Shaped kitchen fronts and handles: front styles (flat with rounded edges, shaker, slim shaker, ribbed), handles (bar on posts, edge profile, knob), the Gola ch… |
@@ -146,8 +147,10 @@
 | `src/blocks/furniture/sheet-furniture.js` | 397 | Own furniture from sheets: a corpus item (cab) whose parts are edited one by one — panels of LDSP, MDF, plywood, HDF, doors with their hinges, drawer fronts, d… |
 | `src/blocks/furniture/sheet-island.js` | 48 | The drawing sheet of an island or a bar counter without cabinets: the plan of the tops, the panels and the supports (legs, a pipe, a column) with the overall s… |
 | `src/blocks/furniture/tv.js` | 416 | TV sets with stands and wall brackets |
+| `src/blocks/furniture/tz-front.js` | 92 | Sheets of the technical task for the fronts of case furniture and the kitchen: the front with the blanks of its hinges and handle put where the drilling (`dril… |
+| `src/blocks/furniture/tz-sheet.js` | 378 | The common sheet of the technical task (A3) for a part with hardware — a door leaf, a glass panel, a furniture front: the view of the part with sizes, the blan… |
 
-Итого: 19 модулей, 15349 строк.
+Итого: 22 модулей, 16156 строк.
 <!-- auto:end -->
 
 ## Инварианты

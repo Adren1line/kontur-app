@@ -104,7 +104,7 @@
 | `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:111 | electrical | model 1, shell 1 |
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
 | `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:190 | shell | shell 2 |
-| `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1140) | src/blocks/furniture/furniture-drawings.js:1191 | furniture | building 1 |
+| `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1153) | src/blocks/furniture/furniture-drawings.js:1204 | furniture | building 2 |
 | `uiHooks.openProfiles` | openProfiles (src/ui/profiles-dialog.js:192) | src/ui/profiles-dialog.js:589 | shell | building 1 |
 | `uiHooks.phaseBind` | (встроена) | src/blocks/drafting/phases.js:166 | drafting | shell 1 |
 | `uiHooks.phaseBtn` | v3PhaseBtn (src/blocks/drafting/phases.js:200) | src/blocks/drafting/phases.js:220 | drafting | drafting 1 |
@@ -141,6 +141,7 @@
 | `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:207) | src/blocks/drafting/stages.js:327 | drafting | shell 1 |
 | `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:72 | shell | model 1 |
 | `uiHooks.textStyles` | openTextStyles (src/ui/text-styles-dialog.js:180) | src/ui/text-styles-dialog.js:264 | shell | shell 1 |
+| `uiHooks.tz` | (встроена) | src/blocks/furniture/tz-sheet.js:378 | furniture | building 2 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |

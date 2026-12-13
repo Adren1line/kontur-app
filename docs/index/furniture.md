@@ -131,75 +131,91 @@ Checks of the furniture block (docs/validation.js runs them): the checklists of 
 | `checkRule('tv')` | 11 | — | порядок 89 |
 | `checkRule('kitchen')` | 19 | — | порядок 90 |
 
-### src/blocks/furniture/drilling.js (522 строк)
+### src/blocks/furniture/drilling.js (535 строк)
 
 Drilling (присадка) of case furniture from the geometry of its parts
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `DR_JOIN` | 21 | в | Connection systems of the carcass |
-| `DR_K` | 26 | э | Kinds of holes: label and colour on the drawings (io 1) |
-| `R1` | 39 | — |  |
-| `pGeo` | 42 | — | Box of a part as lo / hi arrays, thickness axis, length and width axes |
-| `toPart` | 57 | — | Place of a 3D point on a part: x along L, y along W (from the box corner) |
-| `drSpots` | 61 | — | Spots of connectors along a joint of length L: 50 mm from the ends, ≤ 250 mm apart |
-| `isFront` | 69 | — |  |
-| `isInnerFront` | 71 | — |  |
-| `isLooseShelf` | 72 | — |  |
-| `isCarcass` | 74 | — | Parts that take connectors in the carcass: the false strips behind hinged doors (fd9) are joined to the shelves like a partition, the other… |
-| `drillUnit` | 87 | э | Drilling of one unit |
-| `drSig` | 389 | в | Signature of the drilling of a part (identical parts share a position only with identical holes) |
-| `drHardware` | 396 | э | Hardware rows from the drilling counts: [name, qty, unit] |
-| `drRows` | 425 | в | The hardware rows of an item with the fasteners from the drilling: the rows of `rows` ([name, qty, unit]) that drHardware counts (confirmat… |
-| `drCSV` | 429 | в | The drilling of all parts as CSV (one line per hole) for the machine operator |
-| `drConfFace` | 456 | — | Numbers of the confirmat bore in the face the head sits in: the data of the model `meta.drill.face` (tools/gen-confirmat.js), the table whe… |
-| `drBores` | 472 | э | The 3D bores of the parts of a drilled unit (after drillUnit): the same holes as the drawing and the CSV, as `mb.bores` items in the coordi… |
+| `DR_JOIN` | 22 | в | Connection systems of the carcass |
+| `DR_K` | 27 | э | Kinds of holes: label and colour on the drawings (io 1) |
+| `R1` | 40 | — |  |
+| `pGeo` | 43 | — | Box of a part as lo / hi arrays, thickness axis, length and width axes |
+| `toPart` | 58 | — | Place of a 3D point on a part: x along L, y along W (from the box corner) |
+| `drSpots` | 62 | — | Spots of connectors along a joint of length L: 50 mm from the ends, ≤ 250 mm apart |
+| `isFront` | 70 | — |  |
+| `isInnerFront` | 72 | — |  |
+| `isLooseShelf` | 73 | — |  |
+| `isCarcass` | 75 | — | Parts that take connectors in the carcass: the false strips behind hinged doors (fd9) are joined to the shelves like a partition, the other… |
+| `drillUnit` | 88 | э | Drilling of one unit |
+| `drSig` | 402 | в | Signature of the drilling of a part (identical parts share a position only with identical holes) |
+| `drHardware` | 409 | э | Hardware rows from the drilling counts: [name, qty, unit] |
+| `drRows` | 438 | в | The hardware rows of an item with the fasteners from the drilling: the rows of `rows` ([name, qty, unit]) that drHardware counts (confirmat… |
+| `drCSV` | 442 | в | The drilling of all parts as CSV (one line per hole) for the machine operator |
+| `drConfFace` | 469 | — | Numbers of the confirmat bore in the face the head sits in: the data of the model `meta.drill.face` (tools/gen-confirmat.js), the table whe… |
+| `drBores` | 485 | э | The 3D bores of the parts of a drilled unit (after drillUnit): the same holes as the drawing and the CSV, as `mb.bores` items in the coordi… |
 
-### src/blocks/furniture/furniture-drawings.js (1387 строк)
+### src/blocks/furniture/furniture-drawings.js (1413 строк)
 
 Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FD_SHEET` | 24 | э | корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой, карты раскроя ЛДСП / ХДФ / МДФ… (io 1) |
-| `FD_KERF` | 29 | э | (io 1) |
-| `FD_TRIM` | 30 | э | (io 1) |
-| `edgeInfo` | 31 | э | (io 1) |
-| `cabFurnUnit` | 43 | — |  |
-| `kitFurnUnits` | 48 | в | Units of the drawing model of a kitchen (or of the pseudo kitchen of an island): modules with fronts and drawer boxes, and the decorative e… |
-| `furnModel` | 85 | э | (views 2, io 1, shell 1) |
-| `furnPackSheets` | 175 | — |  |
-| `svgT` | 253 | э | (building 1) |
-| `svgL` | 256 | э | (building 1) |
-| `svgR` | 259 | э | (building 1) |
-| `arrowHead` | 262 | — |  |
-| `dimS` | 268 | э | dimension between (x1,y1)-(x2,y2) offset perpendicular by off (sheet mm), value in real mm (building 1) |
-| `balloon` | 292 | — |  |
-| `balloonCol` | 299 | — |  |
-| `fdFrame` | 318 | э | frame and title block (simplified ГОСТ 2.104, form 1) (building 1) |
-| `fdScale` | 369 | э | (building 1) |
-| `niceK` | 374 | э | (building 1) |
-| `fdGeneralCab` | 381 | — |  |
-| `fdGeneralKit` | 486 | — |  |
-| `fdPartCell` | 560 | — |  |
-| `fdDetails` | 604 | — |  |
-| `drHolesSvg` | 626 | — | SVG of the holes of a part: X(x), Y(y) map part mm to sheet mm, k — scale; numbers — label each hole (the labels are spread so that none li… |
-| `drLegend` | 687 | — |  |
-| `fdDrill` | 704 | — | Sheet: drilling map of one part — the part to scale with all holes numbered, ordinate sizes and the hole table |
-| `fdCut` | 795 | — |  |
-| `fdHwCalc` | 881 | — |  |
-| `fdSpec` | 994 | — |  |
-| `furnSheets` | 1089 | э | (views 2, io 1) |
-| `planSheets` | 1128 | — | The sheets of an item that is only a top on supports (no cabinets): the plan sheet, framed like the others |
-| `openFurnDraw` | 1140 | э | (shell 1) |
-| `uiHooks.openFurnDraw` | 1191 | — | the door panel (building) opens the drawings through the hook, not through an import of furniture |
-| `fdCur` | 1192 | — |  |
-| `renderFurnDraw` | 1202 | — |  |
-| `fdBlobSave` | 1261 | э | (io 2, views 1) |
-| `fdHTML` | 1304 | — |  |
-| `fdSave` | 1309 | — |  |
-| `fdCadMenu` | 1326 | — | Small menu of the CAD exports of the furniture item |
-| `fdPrint` | 1365 | — |  |
+| `FD_SHEET` | 25 | э | корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой, карты раскроя ЛДСП / ХДФ / МДФ… (io 1) |
+| `FD_KERF` | 30 | э | (io 1) |
+| `FD_TRIM` | 31 | э | (io 1) |
+| `edgeInfo` | 32 | э | (io 1) |
+| `cabFurnUnit` | 44 | — |  |
+| `kitFurnUnits` | 49 | в | Units of the drawing model of a kitchen (or of the pseudo kitchen of an island): modules with fronts and drawer boxes, and the decorative e… |
+| `furnModel` | 86 | э | (views 2, io 1, shell 1) |
+| `furnPackSheets` | 176 | — |  |
+| `svgT` | 254 | э | (building 1) |
+| `svgL` | 257 | э | (building 1) |
+| `svgR` | 260 | э | (building 1) |
+| `arrowHead` | 263 | — |  |
+| `dimS` | 269 | э | dimension between (x1,y1)-(x2,y2) offset perpendicular by off (sheet mm), value in real mm (building 1) |
+| `balloon` | 293 | — |  |
+| `balloonCol` | 300 | — |  |
+| `fdStampLines` | 319 | — | Text of the title block: one line at y1, or two lines (from y2) of the same size when it is longer than n characters — wrapped on spaces, n… |
+| `fdFrame` | 336 | э | frame and title block (simplified ГОСТ 2.104, form 1) (building 1) |
+| `fdScale` | 375 | э | (building 1) |
+| `niceK` | 380 | э | (building 1) |
+| `fdGeneralCab` | 387 | — |  |
+| `fdGeneralKit` | 492 | — |  |
+| `fdPartCell` | 566 | — |  |
+| `fdDetails` | 610 | — |  |
+| `drHolesSvg` | 632 | — | SVG of the holes of a part: X(x), Y(y) map part mm to sheet mm, k — scale; numbers — label each hole (the labels are spread so that none li… |
+| `drLegend` | 693 | — |  |
+| `fdDrill` | 710 | — | Sheet: drilling map of one part — the part to scale with all holes numbered, ordinate sizes and the hole table |
+| `fdCut` | 801 | — |  |
+| `fdHwCalc` | 887 | — |  |
+| `fdSpec` | 1000 | — |  |
+| `furnSheets` | 1095 | э | (views 2, io 1) |
+| `planSheets` | 1141 | — | The sheets of an item that is only a top on supports (no cabinets): the plan sheet, framed like the others |
+| `openFurnDraw` | 1153 | э | (shell 1) |
+| `uiHooks.openFurnDraw` | 1204 | — | the door panel (building) opens the drawings through the hook, not through an import of furniture |
+| `fdCur` | 1205 | — |  |
+| `renderFurnDraw` | 1216 | — |  |
+| `fdBlobSave` | 1285 | э | (io 2, views 1) |
+| `fdHTML` | 1328 | — |  |
+| `fdSave` | 1333 | — |  |
+| `fdCadMenu` | 1350 | — | Small menu of the CAD exports of the furniture item |
+| `fdPrint` | 1391 | — |  |
+
+### src/blocks/furniture/hw-blanks.js (298 строк)
+
+Library of the blanks of hardware: for every kind of hardware (hinge cup and plate, runner, handle, TIP-ON, shelf support, door lock and strike, door hinge, gl…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `HW_TBD` | 17 | в | The word written where a size or a tolerance is not in any source |
+| `HW_HINGE` | 25 | в | Drilling of the facade hinge (Blum CLIP top: cup on the door, plate on the side panel), mm |
+| `HW_RUNNER` | 31 | в | Screws of the runner of a drawer in the side panel: Ø, distances from the front edge of the panel, depth limit (mm) |
+| `HW_HANDLE` | 33 | в | Handle holes: Ø through the front; the distance between the axes of a short bar handle (mm) |
+| `hole` | 38 | — | A round hole of a blank (see the frame of the blank in the header) |
+| `bRect` | 40 | — | A rectangular milling of a blank |
+| `hwBlank` | 258 | в | The blank with its features: { id, kind, host, title, src, tol, todo, feats } |
+| `hwPlace` | 274 | в | Puts the features of a blank on a view of the part |
 
 ### src/blocks/furniture/hw-models.js (992 строк)
 
@@ -539,3 +555,32 @@ TV sets with stands and wall brackets
 | `tvPoly` | 342 | — |  |
 | `mkTV` | 354 | — |  |
 | `defineTools: tv` | 409 | — | Телевизор и кронштейн |
+
+### src/blocks/furniture/tz-front.js (92 строк)
+
+Sheets of the technical task for the fronts of case furniture and the kitchen: the front with the blanks of its hinges and handle put where the drilling (`dril…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `tzArtOf` | 15 | — | Article written in a name of the bill, or the word «уточнить»: a catalogue code is digits, a letter and digits (Blum 71B3550, 175H9160) |
+| `tzFrontSheets` | 27 | в | The sheets of the technical task of the fronts of an item (at most `max`): { n, f } like the other sheets of `furnSheets` (`f` builds the b… |
+| `tzFront` | 44 | — | The sheet of one front position: the blanks of its hinges, handle and runner on the front, the table from the bill |
+
+### src/blocks/furniture/tz-sheet.js (378 строк)
+
+The common sheet of the technical task (A3) for a part with hardware — a door leaf, a glass panel, a furniture front: the view of the part with sizes, the blan…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `tzWrap` | 18 | — | Breaks a text into lines of at most n characters on spaces |
+| `tzNum` | 31 | — | A size as written on the sheet: one decimal at most, decimal comma |
+| `tzDim` | 33 | — | A dimension with the value as it is (one decimal), not rounded to millimetres as `dimS` writes it |
+| `tzFeatText` | 39 | — | Text of a feature on a detail: Ø and depth, or the sizes of a milling |
+| `featSvg` | 45 | — | One feature on a view: the circle or the rectangle (sheet mm), with the number of the row of the table |
+| `viewSvg` | 79 | — | The view of the part with its features, marked edges, ordinate sizes and the overall sizes |
+| `detailSvg` | 156 | — | A blank enlarged: the edge (or the axis) of the part at the left, the features with their sizes; the lettering in a list at the right, join… |
+| `tableSvg` | 225 | — | The table of the hardware: №, article, name, quantity |
+| `tzSheet` | 270 | в | The body of the technical-task sheet |
+| `tzList` | 340 | — | A sheet without a view: the common list of the hardware of a construction (table, notes, info) |
+| `tzSvg` | 369 | — | A sheet of the technical task as the full SVG (frame, title block) — the same wrap as the other drawing sets |
+| `uiHooks.tz` | 378 | — | the generators of the lower blocks (doors, glass) take the blanks and the sheet through the hook, not through an import of furniture |

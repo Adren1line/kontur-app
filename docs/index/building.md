@@ -76,7 +76,7 @@ Aluminium glazing (витражи): stick curtain walls (стоечно-риге
 | `aluPanel` | 737 | в |  |
 | `defineTools: vitrage` | 873 | — | Витраж алюминиевый |
 
-### src/blocks/building/openings/door-drawings.js (1865 строк)
+### src/blocks/building/openings/door-drawings.js (1956 строк)
 
 Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f…
 
@@ -116,8 +116,9 @@ Drawing set (A3) of a door, like the one of case furniture: general view with th
 | `ddTrim` | 1348 | — |  |
 | `ddMills` | 1422 | — |  |
 | `ddSpec` | 1615 | — |  |
-| `ddAssembly` | 1670 | — | Exploded scheme in a cabinet projection: s to the right, the depth across the wall up-right at half scale, z up |
-| `doorSheets` | 1842 | э | Sheets of the door drawing set (the same dialog as the furniture drawings) (furniture 1) |
+| `ddTz` | 1670 | — | Sheet of the technical task of the leaf: the leaf with the blanks of the hinges, the lock and the handle (the same blanks as the glass and… |
+| `ddAssembly` | 1752 | — | Exploded scheme in a cabinet projection: s to the right, the depth across the wall up-right at half scale, z up |
+| `doorSheets` | 1924 | э | Sheets of the door drawing set (the same dialog as the furniture drawings) (furniture 1) |
 
 ### src/blocks/building/openings/door-hw.js (693 строк)
 
@@ -234,21 +235,22 @@ Glass for bathrooms (shower screens and doors) and interior glass partitions: th
 | `glassProfLen` | 335 | — | The length of that profile to order: by the long side of each mitre |
 | `glassCalc` | 343 | в | Hardware, processing and loads of a glass run |
 
-### src/blocks/building/openings/glass-view.js (156 строк)
+### src/blocks/building/openings/glass-view.js (278 строк)
 
 «Чертёж стекла» — the order drawing of a glass construction: the plan of the run, every panel with its size, the holes and cut-outs with their distances from t…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `gvRu` | 14 | — |  |
-| `gvMm` | 15 | — |  |
-| `panelSvg` | 17 | — |  |
-| `runSvg` | 56 | — |  |
-| `openGlassView` | 89 | в |  |
-| `renderGlassView` | 109 | — |  |
-| `printGlass` | 137 | — |  |
+| `gvRu` | 15 | — |  |
+| `gvMm` | 16 | — |  |
+| `panelSvg` | 18 | — |  |
+| `runSvg` | 57 | — |  |
+| `openGlassView` | 90 | в |  |
+| `renderGlassView` | 110 | — |  |
+| `printGlass` | 138 | — |  |
+| `glassSheets` | 174 | э | The drawing model and the sheets of the technical task of a glass construction: one sheet for every panel with holes or cut-outs (the other… (furniture 1) |
 
-### src/blocks/building/openings/glass.js (493 строк)
+### src/blocks/building/openings/glass.js (494 строк)
 
 Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system…
 
@@ -262,10 +264,10 @@ Glass constructions as one element type `glass`: shower screens and doors (use '
 | `drawGlass` | 60 | — |  |
 | `glassPanelHtml` | 177 | — |  |
 | `XT.glass` | 314 | — |  |
-| `glassFloorCut` | 419 | — | Floor layout: the line of a bottom profile or threshold is a joint the tiles are cut to |
-| `mkGlass` | 438 | — |  |
-| `defineTools: gshower` | 481 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
-| `defineTools: gpart` | 487 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
+| `glassFloorCut` | 420 | — | Floor layout: the line of a bottom profile or threshold is a joint the tiles are cut to |
+| `mkGlass` | 439 | — |  |
+| `defineTools: gshower` | 482 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
+| `defineTools: gpart` | 488 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
 
 ### src/blocks/building/openings/opening-panels.js (551 строк)
 

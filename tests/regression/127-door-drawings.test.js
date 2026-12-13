@@ -85,7 +85,8 @@ setTimeout(() => {
     ok(millText({ kind: 'hinge', d: HINGE_MILL.butterfly, z: 100 }).startsWith('без врезки'), 'butterfly');
     // dialog
     openFurnDraw('door', d1.id);
-    ok(/Чертежи двери/.test($('#fddlg').innerHTML) || $('#fdCad').hidden, 'door dialog');
+    // gen1: the DXF button is shown for the door now (the sheets go to DXF like the furniture ones); the dialog lists the sheets of the door, with the TZ sheet
+    ok(/Эскиз/.test($('#fdList').innerHTML) && /ТЗ: полотно/.test($('#fdList').innerHTML) && !$('#fdCad').hidden && $('#fdCsv').hidden, 'door dialog');
     console.log('ALL OK');
   } catch (err) {
     console.log('FAIL', String(err.stack).split('\n').slice(0,4).join(' | '));

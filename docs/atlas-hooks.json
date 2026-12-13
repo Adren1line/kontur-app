@@ -4798,6 +4798,24 @@
         "R13",
         "R14"
       ]
+    },
+    {
+      "id": "nav-furniture-tz-blank",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "Как добавить заготовку фурнитуры в чертёж (лист ТЗ двери, стекла, фасада)",
+      "when": "Как добавить заготовку фурнитуры в чертёж (лист ТЗ двери, стекла, фасада)",
+      "where": "furniture/hw-blanks.js, furniture/tz-sheet.js",
+      "how": "1) запись в `HW_BLANKS` (`hw-blanks.js`): `kind`, `host`, `title`, `src`, `tol`, `todo` и `feats(data)` — отверстия `hole {u,v,d,dep,thr}` и выборки `rect {u,v,w,h,dep}` в системе узла (u от кромки в деталь, v вдоль кромки); числа — из данных генератора (`LOCK_MILL`, `HINGE_MILL`, отверстие панели стекла, `meta.drill` модели) или из константы с источником, чего нет — `HW_TBD` «уточнить»; 2) генератор берёт `hwBlank(id, данные)` и ставит на вид `hwPlace(b, {x, y, ux, swap, elev, no})`; 3) `tzSheet({view, details, rows, info, notes})` строит лист (виды, узлы крупно, таблица, координаты, примечания), `tzSvg` оборачивает рамкой и штампом; нижние блоки (двери, стекло) берут функции через `uiHooks.tz`; 4) лист добавить в набор листов генератора: двери — `doorSheets` (`ddTz`), стекло — `glassSheets` (`glass-view.js`), фасады — `tzFrontSheets` (`tz-front.js`); в PDF и DXF лист выходит с остальными (`furnCad(kind, id, only, pre)`); присадка `drillUnit` берёт числа петли, направляющей и ручки из `HW_HINGE`, `HW_RUNNER`, `HW_HANDLE`",
+      "tests": [
+        "1280-hw-blanks",
+        "1281-tz-sheets"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "docs/NAVIGATION.md, «Готовые ответы»"
     }
   ]
 }

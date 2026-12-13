@@ -14,6 +14,7 @@
  */
 import { libModelsOf } from '../catalog/index.js';
 import { hingesFor } from './cabinets.js';
+import { HW_HANDLE, HW_HINGE, HW_RUNNER } from './hw-blanks.js';
 import { hwHingeBlocks, hwHingeZs, hwRunHoleZ } from './hw-models.js';
 import { sfDrill, sfFix, sfYs } from './shelf-ecc.js';
 
@@ -311,21 +312,33 @@ export function drillUnit(U, opts = {}) {
         sg = f.hinge === 'L' ? 1 : -1;
       for (const zz of zs) {
         const z = g.lo[2] + zz;
-        hole(f, g, [xE + sg * 22.5, yIn, z], { f: 'A', sd: 'lo', d: 35, dep: 13, k: 'cup' });
-        for (const dz of [-22.5, 22.5])
-          hole(f, g, [xE + sg * (22.5 + 9.5), yIn, z + dz], { f: 'A', sd: 'lo', d: 8, dep: 11, k: 'ins' });
+        hole(f, g, [xE + sg * HW_HINGE.cup.u, yIn, z], {
+          f: 'A',
+          sd: 'lo',
+          d: HW_HINGE.cup.d,
+          dep: HW_HINGE.cup.dep,
+          k: 'cup'
+        });
+        for (const dz of [-HW_HINGE.ins.dv, HW_HINGE.ins.dv])
+          hole(f, g, [xE + sg * (HW_HINGE.cup.u + HW_HINGE.ins.du), yIn, z + dz], {
+            f: 'A',
+            sd: 'lo',
+            d: HW_HINGE.ins.d,
+            dep: HW_HINGE.ins.dep,
+            k: 'ins'
+          });
         N.cups++;
         // mounting plate on the carcass
         const v = vertAt(f.hinge === 'L' ? g.lo[0] + 20 : g.hi[0] - 20, f.hinge, z, g.lo[1]);
         if (v) {
           const gv = G.get(v);
           const sideV = f.hinge === 'L' ? 'hi' : 'lo';
-          for (const dz of [-16, 16])
-            hole(v, gv, [sideV === 'hi' ? gv.hi[0] : gv.lo[0], gv.hi[1] - 37, z + dz], {
+          for (const dz of [-HW_HINGE.plate.dv, HW_HINGE.plate.dv])
+            hole(v, gv, [sideV === 'hi' ? gv.hi[0] : gv.lo[0], gv.hi[1] - HW_HINGE.plate.u, z + dz], {
               f: faceOf(gv, sideV),
               sd: sideV,
-              d: 5,
-              dep: R1(Math.min(12, gv.t - 4)),
+              d: HW_HINGE.plate.d,
+              dep: R1(Math.min(HW_HINGE.plate.depMax, gv.t - 4)),
               k: 'plate'
             });
           N.plates++;
@@ -342,14 +355,14 @@ export function drillUnit(U, opts = {}) {
         if (!v) continue;
         const gv = G.get(v);
         const yF = Math.min(gv.hi[1], g.lo[1]);
-        for (const off of [37, 261, 485]) {
+        for (const off of HW_RUNNER.us) {
           const y = yF - off;
           if (y < gv.lo[1] + 20) break;
           hole(v, gv, [side === 'L' ? gv.hi[0] : gv.lo[0], y, zr], {
             f: faceOf(gv, side === 'L' ? 'hi' : 'lo'),
             sd: side === 'L' ? 'hi' : 'lo',
-            d: 5,
-            dep: R1(Math.min(12, gv.t - 4)),
+            d: HW_RUNNER.d,
+            dep: R1(Math.min(HW_RUNNER.depMax, gv.t - 4)),
             k: 'run'
           });
           N.run++;
@@ -377,7 +390,7 @@ export function drillUnit(U, opts = {}) {
         else pts.push([xc - mo / 2, zc], [xc + mo / 2, zc]);
       }
       for (const [x, z] of pts) {
-        hole(f, g, [x, yIn, z], { f: 'A', sd: 'lo', d: 5, dep: R1(g.t), thr: true, k: 'hdl' });
+        hole(f, g, [x, yIn, z], { f: 'A', sd: 'lo', d: HW_HANDLE.d, dep: R1(g.t), thr: true, k: 'hdl' });
         N.hdlScrews++;
       }
     }

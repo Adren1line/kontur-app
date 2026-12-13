@@ -6,6 +6,7 @@ export { doorDrawModel, doorSheets } from './openings/door-drawings.js';
 export { closerSet, doorInner3, doorSeal3, handleSet, hingeSet, leafBody, stopSet } from './openings/door-hw.js';
 export { applyDoorMode, defDoorCfg, doorModel, entryFrame, entryLeaf, leafRot, setTimeout0 } from './openings/doors.js';
 export { GL_HANDLE } from './openings/glass-hw.js';
+export { glassSheets } from './openings/glass-view.js';
 export { bindCfg } from './openings/opening-panels.js';
 export { opArea, opDefaults } from './openings/openings.js';
 export {

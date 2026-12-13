@@ -9,7 +9,7 @@
  * Coordinates of a door (as in doors.js): s — along the wall from the opening edge, d — across it (d = 0 the face of
  * the swing side, into the wall negative), z — up from the clean floor.
  */
-import { S } from '../../../core/document.js';
+import { S, uiHooks } from '../../../core/document.js';
 import { dimS, fdFrame, fdScale, niceK, svgL, svgR, svgT } from '../../furniture/index.js';
 import { esc } from '../../uikit/index.js';
 import { getProf } from '../walls/profiles.js';
@@ -1660,6 +1660,88 @@ function ddSpec(D) {
   return { body: s, scale: '—' };
 }
 
+/* ---------- sheet: technical task of the leaf (blanks of the hardware) ---------- */
+/**
+ * Sheet of the technical task of the leaf: the leaf with the blanks of the hinges, the lock and the handle (the same
+ * blanks as the glass and the furniture sheets, `hw-blanks.js`), the blanks enlarged, the table of the hardware.
+ * @param {any} D result of `doorDrawModel`
+ * @returns {{body:string, scale:string}}
+ */
+function ddTz(D) {
+  // the library of blanks and the sheet builder are the furniture's: the hook, not an import of furniture (R7)
+  const { HW_TBD, hwBlank, hwPlace, tzSheet } = uiHooks.tz;
+  const { M } = D;
+  const leaf = D.parts.find(p => p.key === 'leaf');
+  const left = doorHand(M) === 'левое';
+  const w = leaf.B,
+    h = leaf.L;
+  const hEdge = left ? 'L' : 'R',
+    lEdge = left ? 'R' : 'L';
+  const edgeX = e => (e === 'L' ? 0 : w);
+  const dir = e => (e === 'L' ? 1 : -1);
+  const rows = [];
+  const rowNo = (re, qty) => {
+    const r = D.hw.find(x => re.test(x.name));
+    if (!r) return 0;
+    rows.push({ no: rows.length + 1, art: HW_TBD, name: r.name, qty: qty != null ? qty : r.q });
+    return rows.length;
+  };
+  const feats = [],
+    details = [];
+  const HM = D.mills.find(m => m.kind === 'hinge' && m.part === 'leaf');
+  const LMill = D.mills.find(m => m.kind === 'lock');
+  const HDM = D.mills.find(m => m.kind === 'handle');
+  if (HM) {
+    const no = rowNo(/^Петля/, D.hz.length);
+    const b = hwBlank('door-hinge', HM.d);
+    details.push({ no, b });
+    for (const m of D.mills.filter(m => m.kind === 'hinge' && m.part === 'leaf' && m.leaf === HM.leaf))
+      feats.push(...hwPlace(b, { x: edgeX(hEdge), y: m.z, ux: dir(hEdge), elev: true, no }));
+  }
+  if (LMill) {
+    const no = rowNo(/бэксет|Замок|защёлка|завёртка/i, 1);
+    const b = hwBlank('door-lock', LMill.d);
+    details.push({ no, b });
+    feats.push(...hwPlace(b, { x: edgeX(lEdge), y: LMill.z, ux: dir(lEdge), elev: true, no }));
+    details.push({ no, b: hwBlank('door-strike', LMill.d) });
+  }
+  if (HDM) {
+    const no = rowNo(/^Ручка/, 1);
+    const b = hwBlank('door-handle', { handle: HDM.d, lock: LMill && LMill.d });
+    details.push({ no, b });
+    feats.push(...hwPlace(b, { x: edgeX(lEdge) + dir(lEdge) * D.bs, y: HDM.z, ux: dir(lEdge), no }));
+  }
+  for (const r of D.hw)
+    if (/Цилиндр|Завёртка/.test(r.name) && !rows.some(x => x.name === r.name))
+      rows.push({ no: rows.length + 1, art: HW_TBD, name: r.name, qty: r.q });
+  return tzSheet({
+    // the material of the leaf and the frame with the thickness of the leaf: the field and the stamp read this line
+    mat: `${D.mat} · полотно ${leaf.T} мм`,
+    view: {
+      name: `Полотно ${w} × ${h} × ${leaf.T} мм · вид со стороны открывания`,
+      w,
+      h,
+      feats,
+      marks: [
+        { side: hEdge, text: 'петельная кромка' },
+        { side: lEdge, text: 'замочная кромка' }
+      ]
+    },
+    details,
+    rows,
+    info: [
+      ['Изделие', D.title],
+      ['Открывание', `${doorHand(M)}, бэксет ручки ${D.bs} мм`],
+      ['Кромка торцов', HW_TBD]
+    ],
+    notes: [
+      'Врезки в торцах полотна — по размерам узлов справа; ответная планка — в стойке коробки.',
+      'Высота — от нижней кромки полотна до оси узла.',
+      'Размеры типовые для выбранной фурнитуры: сверить с паспортом изделия перед фрезеровкой.'
+    ]
+  });
+}
+
 /* ---------- sheet 7: exploded assembly ---------- */
 /**
  * Exploded scheme in a cabinet projection: s to the right, the depth across the wall up-right at half scale, z up.
@@ -1848,12 +1930,21 @@ export function doorSheets(D) {
   out.push({ n: 'Доборы и наличники', f: () => ddTrim(D) });
   const mp = ddMills(D).pages;
   for (let i = 0; i < mp; i++) out.push({ n: `Узлы врезки${mp > 1 ? ' ' + (i + 1) : ''}`, f: () => ddMills(D, i) });
+  out.push({ n: 'ТЗ: полотно и фурнитура', f: () => ddTz(D), tz: true });
   out.push({ n: 'Уплотнитель и спецификация', f: () => ddSpec(D) });
   out.push({ n: 'Схема сборки', f: () => ddAssembly(D) });
   return out.map((sh, i, arr) => ({
     n: sh.n,
     svg: () => {
       const r = sh.f();
+      // the sheet of the technical task is the common one of the doors, the glass and the furniture: the type of the frame set, not the italic
+      if (sh.tz)
+        return (
+          '<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297"><rect width="420" height="297" fill="#fff"/>' +
+          r.body +
+          fdFrame({ ...D, e: { name: doorCode(D.e) }, mat: r.mat }, D.title, sh.n, i + 1, arr.length, r.scale) +
+          '</svg>'
+        );
       // the door sheets are lettered in the draughting italic, like the sketches the factories take
       return `<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297"><rect width="420" height="297" fill="#fff"/>${r.body}${fdFrame({ ...D, e: { name: doorCode(D.e) } }, D.title, sh.n, i + 1, arr.length, r.scale)}</svg>`.replace(
         /font-family="IBM Plex Sans, Arial, sans-serif"/g,

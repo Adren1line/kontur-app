@@ -22,7 +22,7 @@ Checks a project or a catalogue model read from outside (a file, the browser's a
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `plainToken` | 55 | — | True for a string with no markup characters (quotes, angle brackets, &, =, ;, backslash, braces, control codes) |
-| `safeCol` | 58 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, views 3) |
+| `safeCol` | 58 | э | A colour safe in markup and CSS: #rgb / #rrggbb / #rrggbbaa; otherwise the fallback (default '#d9dde3') (shell 9, views 3, furniture 1) |
 | `docColor` | 60 | — | A colour value of a document: #hex, rgb()/hsl() of numbers or a plain word ('white', 'белый'); otherwise null |
 | `safeImg` | 68 | э | A picture safe as src: a data:image/(png\|jpeg\|webp);base64 URL within the size limit; otherwise null (views 3) |
 | `safePdf` | 73 | — | A PDF safe as a stored file: a data:application/pdf;base64 URL within the size limit; otherwise null |
@@ -75,7 +75,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `dimMetrics` | 239 | в | Sizes of one dimension in model units (mm): the style (with e.ds) times the annotation scale; .st is the style itself |
 | `dimTxt` | 247 | в | Text of a dimension value by the style: precision, units, decimal separator |
 | `clipState` | 259 | э | The program clipboard is one for the model and the sheets: `kind` is where the last copy / cut was made ('model' \| 'sheet' \| null); the dat… (shell 1, views 1) |
-| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 18, views 13, building 6, view3d 4, drafting 3, furniture 3, finishes 2, spec 2, view2d 2, agent 1, checks 1, electrical 1, io 1, routing 1) |
+| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 18, views 13, building 9, furniture 4, view3d 4, drafting 3, finishes 2, spec 2, view2d 2, agent 1, checks 1, electrical 1, io 1, routing 1) |
 | `vpVis` | 262 | — |  |
 | `wsView` | 268 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 287 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |

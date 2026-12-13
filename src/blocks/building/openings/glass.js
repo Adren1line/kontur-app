@@ -8,7 +8,7 @@
  * (tempering limits, hole distances, loads) and a cut-out in the floor layout (the profile or threshold line) come
  * from here; catalogue and calculations — blocks/building/openings/glass-hw.js; the glass order drawing — blocks/building/openings/glass-view.js.
  */
-import { S, ensureLayer, ovDraw, view } from '../../../core/document.js';
+import { S, ensureLayer, ovDraw, uiHooks, view } from '../../../core/document.js';
 import { C, ctx } from '../../../core/env.js';
 import { dist, segPt } from '../../../core/geom.js';
 import { addEnt } from '../../../core/history.js';
@@ -306,7 +306,7 @@ function glassPanelHtml(e) {
         st + loads + iss
       ]
     ]) +
-    `<div class="btnrow"><button class="btn pri" data-xa="gview" title="Панели с размерами, отверстия и вырезы с привязками, закалка или бронеплёнка, фурнитура и нагрузки">Чертёж стекла…</button></div>`
+    `<div class="btnrow"><button class="btn pri" data-xa="gview" title="Панели с размерами, отверстия и вырезы с привязками, закалка или бронеплёнка, фурнитура и нагрузки">Чертёж стекла…</button><button class="btn" data-xa="gtz" title="Листы ТЗ на стекло: панели с отверстиями и вырезами, таблица фурнитуры; печать, PDF и DXF">ТЗ на стекло (PDF / DXF)…</button></div>`
   );
 }
 
@@ -379,6 +379,7 @@ XT.glass = {
   },
   action(e, a) {
     if (a === 'gview') openGlassView(e.id);
+    if (a === 'gtz') uiHooks.openFurnDraw('glass', e.id);
   },
   spec(e, put) {
     const R = glassCalcOf(e);

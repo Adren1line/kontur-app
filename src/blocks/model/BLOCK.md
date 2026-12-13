@@ -41,7 +41,7 @@
 | `migrate` | `src/app/migrate.js` | building (4), plumbing (4), electrical (3), drafting (1), finishes (1), furniture (1), hvac (1) |
 | `xMigrate` | `src/app/migrate.js` | samples (1) |
 | `assetSanitize` | `src/core/doc-sanitize.js` | io (2), shell (1) |
-| `safeCol` | `src/core/doc-sanitize.js` | shell (9), views (3) |
+| `safeCol` | `src/core/doc-sanitize.js` | shell (9), views (3), furniture (1) |
 | `safeImg` | `src/core/doc-sanitize.js` | views (3) |
 | `safeUrl` | `src/core/doc-sanitize.js` | views (1) |
 | `ANN_TYPES` | `src/core/document.js` | drafting (1) |
@@ -84,7 +84,7 @@
 | `stageById` | `src/core/document.js` | views (3), drafting (2) |
 | `textStyle` | `src/core/document.js` | shell (2), views (2), drafting (1) |
 | `uid` | `src/core/document.js` | shell (2), electrical (1), io (1) |
-| `uiHooks` | `src/core/document.js` | shell (18), views (13), building (6), view3d (4), drafting (3), furniture (3), finishes (2), spec (2), view2d (2), agent (1), checks (1), electrical (1), io (1), routing (1) |
+| `uiHooks` | `src/core/document.js` | shell (18), views (13), building (9), furniture (4), view3d (4), drafting (3), finishes (2), spec (2), view2d (2), agent (1), checks (1), electrical (1), io (1), routing (1) |
 | `view` | `src/core/document.js` | building (16), views (8), electrical (7), hvac (7), finishes (6), drafting (5), furniture (5), plumbing (4), view2d (4), network (3), routing (3), shell (3), commands (2), io (2), heating (1) |
 | `visible` | `src/core/document.js` | electrical (16), plumbing (14), building (7), hvac (7), views (5), drafting (4), network (4), view3d (4), finishes (3), view2d (3), commands (2), io (2), routing (2), shell (2), checks (1), furniture (1), heating (1), spec (1) |
 | `wsHide` | `src/core/document.js` | io (1), shell (1) |

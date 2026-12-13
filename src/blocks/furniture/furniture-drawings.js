@@ -8,7 +8,7 @@ import { S, uiHooks } from '../../core/document.js';
 import { $ } from '../../core/env.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { XT } from '../../core/xt.js';
-import { byId, doorDrawModel, doorSheets } from '../building/index.js';
+import { byId, doorDrawModel, doorSheets, glassSheets } from '../building/index.js';
 import { filesState, furnCad, furnCad11, saveCad, saveCnc, zipStore } from '../io/index.js';
 import { esc, log, openWindow } from '../uikit/index.js';
 import { asmSheets } from './asm-sheets.js';
@@ -18,6 +18,7 @@ import { cwDrill } from './casework.js';
 import { DR_JOIN, DR_K, drCSV, drSig, drillUnit } from './drilling.js';
 import { KD, kitEndParts, kitFrontsOf, kitHardware, kitLayout, kitUnit, kmFS } from './kitchen.js';
 import { fdGeneralPlan } from './sheet-island.js';
+import { tzFrontSheets } from './tz-front.js';
 
 /* корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой,
    карты раскроя ЛДСП / ХДФ / МДФ, схема сборки (аксонометрия с разнесением), спецификация материалов и фурнитуры */
@@ -314,6 +315,23 @@ function balloonCol(A, colX, y0, y1) {
   });
   return out;
 }
+/** Text of the title block: one line at y1, or two lines (from y2) of the same size when it is longer than n characters — wrapped on spaces, never shrunk (a third line is not written). */
+function fdStampLines(t, x, y1, y2, sz, n) {
+  const w = [];
+  let cur = '';
+  for (const word of String(t).split(/\s+/)) {
+    if (cur && (cur + ' ' + word).length > n) {
+      w.push(cur);
+      cur = word;
+    } else cur = cur ? cur + ' ' + word : word;
+  }
+  if (cur) w.push(cur);
+  if (w.length <= 1) return svgT(x, y1, w[0] || '', sz, 'middle');
+  return w
+    .slice(0, 2)
+    .map((l, i) => svgT(x, y2 + i * (sz + 0.7), l, sz, 'middle'))
+    .join('');
+}
 /* frame and title block (simplified ГОСТ 2.104, form 1) */
 export function fdFrame(M, title, sheetName, no, tot, scale) {
   const d = new Date().toLocaleDateString('ru-RU');
@@ -340,21 +358,9 @@ export function fdFrame(M, title, sheetName, no, tot, scale) {
     svgT(X + 1, Y + 49, 'Утв.', 2.5);
   s +=
     svgT(X + 125, Y + 9, (M.own || M.e).name || 'Изделие №' + M.id, 4, 'middle') +
-    svgT(
-      X + 100,
-      Y + 24,
-      title.length > 64 ? title.slice(0, 63) + '…' : title,
-      Math.min(3.2, 125 / Math.max(1, title.length)),
-      'middle'
-    ) +
-    svgT(
-      X + 100,
-      Y + 31,
-      sheetName.length > 64 ? sheetName.slice(0, 63) + '…' : sheetName,
-      Math.min(3.2, 125 / Math.max(1, sheetName.length)),
-      'middle'
-    ) +
-    svgT(X + 100, Y + 50, M.mat || 'ЛДСП 16 · кромка ПВХ', 2.6, 'middle');
+    fdStampLines(title, X + 100, Y + 24, Y + 20, 3, 40) +
+    fdStampLines(sheetName, X + 100, Y + 31, Y + 30, 3, 40) +
+    fdStampLines(M.mat || 'ЛДСП 16 · кромка ПВХ', X + 100, Y + 50, Y + 46.5, 2.6, 46);
   s +=
     svgT(X + 143, Y + 19, 'Лист', 2.4, 'middle') +
     svgT(X + 160, Y + 19, 'Листов', 2.4, 'middle') +
@@ -1112,6 +1118,7 @@ export function furnSheets(M, sel) {
         f: () => fdCut(M, mat, i)
       });
   }
+  out.push(...tzFrontSheets(M));
   out.push(...asmSheets(M, sel));
   out.push({ n: 'Расчёт фурнитуры', f: () => fdHwCalc(M) });
   for (let i = 0; i * 34 < M.P.length; i++)
@@ -1120,7 +1127,13 @@ export function furnSheets(M, sel) {
     n: sh.n,
     svg: () => {
       const r = sh.f();
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297"><rect width="420" height="297" fill="#fff"/>${r.body}${fdFrame(M, M.title, sh.n, i + 1, arr.length, r.scale)}</svg>`;
+      // a sheet that brings its own material line (the technical task) has it in the stamp too
+      return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297"><rect width="420" height="297" fill="#fff"/>' +
+        r.body +
+        fdFrame(r.mat ? { ...M, mat: r.mat } : M, M.title, sh.n, i + 1, arr.length, r.scale) +
+        '</svg>'
+      );
     }
   }));
 }
@@ -1195,6 +1208,7 @@ function fdCur() {
     const D = e && doorDrawModel(e);
     return D ? { M: D, SH: doorSheets(D) } : null;
   }
+  if (FDD.kind === 'glass') return glassSheets(byId(FDD.id));
   const M = furnModel(FDD.kind, FDD.id);
   if (!M) return null;
   return { M, SH: furnSheets(M, KD.sel) };
@@ -1204,28 +1218,38 @@ function renderFurnDraw() {
   if (!X) return;
   const { M, SH } = X;
   FDD.i = Math.min(FDD.i, SH.length - 1);
+  const glass = FDD.kind === 'glass';
   const door = FDD.kind === 'door';
-  for (const id of ['#fdCsv', '#fdCad']) $(id).hidden = door;
+  // a door and a glass have no drilling CSV and no carcass join; their sheets go to DXF like the furniture ones (all / one)
+  $('#fdCsv').hidden = door || glass;
+  $('#fdCad').hidden = false;
   const wm = $('#fddlg .win-more');
-  if (wm) wm.hidden = door;
-  $('#fdJoin').closest('.fd-bar').hidden = door;
+  if (wm) wm.hidden = false;
+  $('#fdJoin').closest('.fd-bar').hidden = door || glass;
   if (FDD.win)
     FDD.win.setTitle(
-      door ? 'Чертежи двери: полотно, коробка, фрезеровки, сборка' : 'Чертежи: деталировка, раскрой, сборка',
+      glass
+        ? 'Чертёж стекла: ТЗ панелей, отверстия и вырезы'
+        : door
+          ? 'Чертежи двери: полотно, коробка, фрезеровки, сборка'
+          : 'Чертежи: деталировка, раскрой, сборка',
       M.title
     );
-  if (door) {
+  if (door || glass) {
     $('#fdList').innerHTML =
       SH.map(
         (s, i) =>
           `<button class="btn bld-item ${i === FDD.i ? 'pri' : ''}" data-fdi="${i}">${i + 1}. ${esc(s.n)}</button>`
       ).join('') +
-      `<div class="hint bld-sech">Деталей: ${M.parts.reduce((a, p) => a + p.qty, 0)} · фрезеровок: ${M.mills.length}<br>${M.seal.len ? `Уплотнитель: ${M.seal.buy.toFixed(1).replace('.', ',')} м` : 'Без уплотнителя'}</div><p class="hint">Размеры фрезеровок — типовые для выбранной фурнитуры; сверьте с паспортом конкретной модели перед фрезеровкой.</p>`;
+      (glass
+        ? `<div class="hint bld-sech">Листов ТЗ: ${Number(SH.length)}</div><p class="hint">Отверстия и вырезы — по расчёту панелей; допуски и размеры фурнитуры — уточнить у завода.</p>`
+        : `<div class="hint bld-sech">Деталей: ${M.parts.reduce((a, p) => a + p.qty, 0)} · фрезеровок: ${M.mills.length}<br>${M.seal.len ? `Уплотнитель: ${M.seal.buy.toFixed(1).replace('.', ',')} м` : 'Без уплотнителя'}</div><p class="hint">Размеры фрезеровок — типовые для выбранной фурнитуры; сверьте с паспортом конкретной модели перед фрезеровкой.</p>`);
     $('#fdList')
       .querySelectorAll('[data-fdi]')
       .forEach(b => (b.onclick = () => ((FDD.i = +b.dataset.fdi), renderFurnDraw())));
-    $('#fdView').innerHTML =
-      `<div class="fd-sheet">${SH[FDD.i].svg().replace('width="420mm" height="297mm"', 'width="100%" height="100%"')}</div>`;
+    $('#fdView').innerHTML = SH.length
+      ? `<div class="fd-sheet">${SH[FDD.i].svg().replace('width="420mm" height="297mm"', 'width="100%" height="100%"')}</div>`
+      : '';
     return;
   }
   $('#fdList').innerHTML =
@@ -1337,11 +1361,11 @@ function fdCadMenu() {
     over: true,
     closeId: 'fdcX',
     body: `<div class="win-form">
-  <label class="radio"><input type="radio" name="fdcw" value="real" checked> Чертежи в натуральную величину 1:1 — модули, детали с кромкой и отверстиями, раскрой листов (для работы в CAD)</label>
-  <label class="radio"><input type="radio" name="fdcw" value="all"> Листы А3 как на бумаге (все, в масштабе листа)</label>
+  <label class="radio"><input type="radio" name="fdcw" value="real" ${FDD.kind === 'door' || FDD.kind === 'glass' ? 'disabled' : 'checked'}> Чертежи в натуральную величину 1:1 — модули, детали с кромкой и отверстиями, раскрой листов (для работы в CAD)</label>
+  <label class="radio"><input type="radio" name="fdcw" value="all" ${FDD.kind === 'door' || FDD.kind === 'glass' ? 'checked' : ''}> Листы А3 как на бумаге (все, в масштабе листа)</label>
   <label class="radio"><input type="radio" name="fdcw" value="one"> Только текущий лист А3</label>
-  <label class="radio"><input type="radio" name="fdcw" value="cnc"> Присадка для ЧПУ: все детали одной раскладкой</label>
-  <label class="radio"><input type="radio" name="fdcw" value="cncz"> Присадка для ЧПУ: по файлу на деталь (ZIP)</label>
+  <label class="radio"><input type="radio" name="fdcw" value="cnc" ${FDD.kind === 'door' || FDD.kind === 'glass' ? 'disabled' : ''}> Присадка для ЧПУ: все детали одной раскладкой</label>
+  <label class="radio"><input type="radio" name="fdcw" value="cncz" ${FDD.kind === 'door' || FDD.kind === 'glass' ? 'disabled' : ''}> Присадка для ЧПУ: по файлу на деталь (ZIP)</label>
   <label>Формат<select id="fdcFmt"><option value="dwg">DWG (AutoCAD 2000)</option><option value="dxf">DXF (AutoCAD 2000)</option></select></label>
   <p class="hint">1:1 — всё в миллиметрах модели: лист раскроя 2800×2070 в AutoCAD и есть 2800×2070. ЧПУ: контур детали на слое CONTOUR, отверстия пласти А — окружности на слоях DRILL_A_D⌀_Z⌀глубины (сквозные — …_THRU), пласть Б — справа, зеркально, отверстия в торцах — линии на слоях DRILL_E_…, глубиной как отверстие. Начало координат — левый нижний угол пласти А, как в таблице присадки.</p></div>`,
     footer: [{ n: 'Сохранить', id: 'fdcGo', pri: true }]
@@ -1351,11 +1375,13 @@ function fdCadMenu() {
     const w = m.querySelector('input[name=fdcw]:checked').value,
       fmt = m.querySelector('#fdcFmt').value;
     win.close();
+    const pre = FDD.kind === 'door' || FDD.kind === 'glass' ? X : undefined;
     try {
       if (w === 'cnc' || w === 'cncz') saveCnc(X.M, fmt, w === 'cncz');
       else if (w === 'real') saveCad(furnCad11(FDD.kind, FDD.id), `${base} — 1-1`, fmt);
-      else if (w === 'one') saveCad(furnCad(FDD.kind, FDD.id, FDD.i), `${base} — ${FDD.i + 1} ${X.SH[FDD.i].n}`, fmt);
-      else saveCad(furnCad(FDD.kind, FDD.id), `${base} — чертежи`, fmt);
+      else if (w === 'one')
+        saveCad(furnCad(FDD.kind, FDD.id, FDD.i, pre), `${base} — ${FDD.i + 1} ${X.SH[FDD.i].n}`, fmt);
+      else saveCad(furnCad(FDD.kind, FDD.id, undefined, pre), `${base} — чертежи`, fmt);
     } catch (err) {
       console.error(err);
       log('Экспорт не удался: ' + (err.message || err), true);

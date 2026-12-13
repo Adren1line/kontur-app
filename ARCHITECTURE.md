@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.214 — hw-blanks, tz-sheet
+
+`furniture/hw-blanks.js` — `HW_BLANKS`, `hwBlank(id, данные)`, `hwPlace`; константы `HW_HINGE` / `HW_RUNNER` / `HW_HANDLE`, которыми теперь пользуется `drilling.js`. `furniture/tz-sheet.js` — `tzSheet` (одна функция листа ТЗ), `tz-front.js` — листы фасадов; нижние блоки получают его через `uiHooks.tz`. `door-drawings.js` — `ddTz`; `glass-view.js` — `glassSheets`; `io/cad-export.js` — `furnCad(kind, id, only, pre)` принимает готовые листы; `fdStampLines` в `fdFrame`. Тесты 1280, 1281; поправлен 127 (кнопка DXF двери теперь видна).
+
 ## v59.213 — batch, lodReach
 
 `view3d/batch.js` — статическое слияние мешей до 4000 треугольников по ячейкам 6 м и материалу; копии включаются на один кадр (`batchBegin` в `render3Main`), исходники на это время на невидимом камере слое; ячейка сбрасывается при изменении входящих мешей; не работает при рентгене, срезе, разрезе, «Составе», на телефоне; прозрачные меши и рёбра ближе 250 мм к ним не сливаются. `lodFrame` / `lodReach` (`view3d/scene.js`) — порог `LOD_PX` по размеру ячейки `lodS` на экране. `frame-parts.js` — соединители каркаса через `detPut`, профили `profileExtrude(..., {far:true})`. `userData.animHide` в `open-anim-3d.js`. Тесты 1270–1273.

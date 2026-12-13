@@ -5,6 +5,7 @@
  * the holes and cut-outs with their distances from the edges, tempering or safety film, mass; the fittings list,
  * the loads and the checks; the processing rules for the chosen thickness.
  */
+import { uiHooks } from '../../../core/document.js';
 import { esc, log, openWindow, paperCss } from '../../uikit/index.js';
 import { byId } from '../walls/walls.js';
 import { GL_DOOR, GL_KIND, GL_SYS, GL_T, GL_USE, TEMP_MIN, TEMP_MIN_HOLES } from './glass-hw.js';
@@ -152,5 +153,126 @@ function printGlass() {
     } catch (err) {
       log('Печать недоступна в этом окне', true);
     }
+  };
+}
+
+/* ---------- sheets of the technical task of the glass (the common sheet with the blanks of the hardware) ---------- */
+const GL_ROW = {
+  коннектор: /Коннектор|зажим/i,
+  петля: /Петл|шарнир/i,
+  ручка: /Ручк/i,
+  штанга: /Штанг/i,
+  ролик: /Ролик|ходов/i
+};
+/**
+ * The drawing model and the sheets of the technical task of a glass construction: one sheet for every panel with holes
+ * or cut-outs (the others — one sheet each, up to six in all). The holes and notches are the blanks of the library
+ * (`hw-blanks.js`), put where `glassCalcOf` cut them; the table is the bill of the construction.
+ * @param {any} e glass entity (`gpart` or `gshower`)
+ * @returns {{M:any, SH:{n:string, svg:()=>string}[]}|null} M — the model for the title block; SH — the sheets
+ */
+export function glassSheets(e) {
+  const T = uiHooks.tz;
+  if (!e || !T) return null;
+  const R = glassCalcOf(e);
+  const c = R.c;
+  const G = GL_KIND[c.gk] || GL_KIND.clear;
+  const title = `${GL_USE[c.use]} · ${GL_SYS[c.sys]}`;
+  const M = {
+    id: e.id,
+    e,
+    own: { name: GL_USE[c.use] },
+    title,
+    mat: `${GL_T[c.t] || c.t + ' мм'} · ${G.n.toLowerCase()}`
+  };
+  const panels = [...R.panels].sort((a, b) => b.holes.length + b.notches.length - (a.holes.length + a.notches.length));
+  const list = panels.slice(0, 6).sort((a, b) => a.i - b.i);
+  const rr = R.rules;
+  const itemOf = kind => R.items.find(it => (GL_ROW[kind] || /^$/).test(it.n));
+  // material, thickness and edge in one line: the field «Материал» of the sheet and the stamp read it
+  const mat = `${GL_T[c.t] || c.t + ' мм'} · ${G.n.toLowerCase()} · кромка: полировка`;
+  const sheets = list.map(p => ({
+    n: `ТЗ: панель ${p.i + 1} — ${gvMm(p.w)}×${gvMm(p.h)}`,
+    f: () => {
+      // the table of the panel: only the hardware that is cut into this panel (its holes and notches), counted on the panel
+      const kinds = [...new Set([...p.holes, ...p.notches].map(q => q.kind))];
+      const rows = kinds.map((k, i) => {
+        const it = itemOf(k);
+        const cnt = [...p.holes, ...p.notches].filter(q => q.kind === k).length;
+        return { no: i + 1, art: T.HW_TBD, name: it ? it.n : `Обработка: ${k}`, qty: `${cnt} шт`, note: 'на панели' };
+      });
+      const rowNo = kind => kinds.indexOf(kind) + 1;
+      const feats = [],
+        details = [],
+        seen = new Set();
+      for (const h of p.holes) {
+        const b = T.hwBlank('glass-hole', h);
+        feats.push(...T.hwPlace(b, { x: h.x, y: h.y, no: rowNo(h.kind) }));
+        if (!seen.has('h' + h.kind + h.d)) {
+          seen.add('h' + h.kind + h.d);
+          details.push({ no: rowNo(h.kind), b: { ...b, title: `${b.title.split(' (')[0]}: ${h.kind}` } });
+        }
+      }
+      for (const n of p.notches) {
+        const b = T.hwBlank('glass-notch', n);
+        const ax =
+          n.side === 'L' || n.side === 'R'
+            ? { x: n.side === 'L' ? 0 : p.w, y: n.y, ux: n.side === 'L' ? 1 : -1 }
+            : { x: n.x, y: n.side === 'B' ? 0 : p.h, ux: n.side === 'B' ? 1 : -1, swap: true };
+        feats.push(...T.hwPlace(b, { ...ax, no: rowNo(n.kind) }));
+        if (!seen.has('n' + n.kind + n.w + n.d)) {
+          seen.add('n' + n.kind + n.w + n.d);
+          details.push({ no: rowNo(n.kind), b: { ...b, title: `${b.title.split(' (')[0]}: ${n.kind}` } });
+        }
+      }
+      return T.tzSheet({
+        view: {
+          name: `Панель ${p.i + 1}${p.kind === 'door' ? ' (дверь)' : ''} · ${gvMm(p.w)} × ${gvMm(p.h)} мм · ${c.t} мм`,
+          w: p.w,
+          h: p.h,
+          feats
+        },
+        details,
+        rows,
+        mat,
+        info: [
+          [
+            'Обработка',
+            p.temper.film ? 'не закаливается — бронеплёнка' : /Триплекс/.test(GL_T[c.t] || '') ? 'триплекс' : 'закалка'
+          ],
+          ['Масса панели', `${gvRu(p.m, 1)} кг`]
+        ],
+        notes: [
+          `Отверстие: Ø не меньше ${rr.dMin} мм; от кромки до отверстия не меньше ${rr.edge} мм, между отверстиями ${rr.between} мм, от угла ${Math.round(rr.corner)} мм.`,
+          `Внутренние углы вырезов — радиус не меньше ${gvRu(rr.notchR, 1)} мм.`,
+          'Размеры: X от левой кромки, Y от нижней; уточняются по замеру и по каталогу выбранной фурнитуры.',
+          'Общий список фурнитуры ограждения — на последнем листе.'
+        ]
+      });
+    }
+  }));
+  // the common list of the construction on a sheet of its own: all the hardware, the seals, the film, the sealant
+  sheets.push({
+    n: 'Фурнитура ограждения',
+    f: () =>
+      T.tzSheet({
+        mat,
+        listTitle: 'Фурнитура и материалы ограждения (общий список)',
+        rows: R.items.map((it, i) => ({
+          no: i + 1,
+          art: T.HW_TBD,
+          name: it.n,
+          qty: it.u === 'шт' ? `${it.q} шт` : `${gvRu(it.q, 2)} ${it.u}`
+        })),
+        info: [
+          ['Панелей', String(R.panels.length)],
+          ['Стекло', `${gvRu(R.area, 2)} м² · ${R.mass.toFixed(0)} кг`]
+        ],
+        notes: ['На листах панелей — только то, что вырезано или просверлено в этой панели.']
+      })
+  });
+  return {
+    M,
+    SH: sheets.map((sh, i, arr) => ({ n: sh.n, svg: () => T.tzSvg(M, title, sh.n, i + 1, arr.length, sh.f()) }))
   };
 }

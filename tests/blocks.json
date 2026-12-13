@@ -2406,5 +2406,13 @@
   "1273-open-anim-lod-browser.test.js": [
     "view3d",
     "furniture"
+  ],
+  "1280-hw-blanks.test.js": [
+    "furniture"
+  ],
+  "1281-tz-sheets.test.js": [
+    "furniture",
+    "building",
+    "io"
   ]
 }

@@ -207,11 +207,12 @@ function furnLayer(el, st) {
   const w = parseFloat((st && st['stroke-width']) || 0);
   return w >= 0.5 ? 'Контуры' : 'Чертёж';
 }
-/** Furniture drawings (all sheets, or one) → CAD document in sheet mm. */
-export function furnCad(kind, id, only) {
-  const M = furnModel(kind, id);
+/** Furniture drawings (all sheets, or one) → CAD document in sheet mm. pre: { M, SH } of the drawings of a door or a glass. */
+export function furnCad(kind, id, only, pre) {
+  // pre — the model and the sheets of an item the furniture does not know (a door, a glass): { M, SH }
+  const M = pre ? pre.M : furnModel(kind, id);
   if (!M) return null;
-  const SH = furnSheets(M);
+  const SH = pre ? pre.SH : furnSheets(M);
   const cad = cadNew();
   cadLayer(cad, 'Чертёж', { color: 7, lw: 25 });
   cadLayer(cad, 'Контуры', { color: 7, lw: 50 });

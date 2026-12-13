@@ -65,7 +65,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/building/index.js` (236 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (149 из 385) используются только внутри блока.
+Точка входа блока — `src/blocks/building/index.js` (237 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (149 из 386) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -103,6 +103,7 @@
 | `leafRot` | `src/blocks/building/openings/doors.js` | view2d (1), view3d (1) |
 | `setTimeout0` | `src/blocks/building/openings/doors.js` | electrical (1) |
 | `GL_HANDLE` | `src/blocks/building/openings/glass-hw.js` | shell (1) |
+| `glassSheets` | `src/blocks/building/openings/glass-view.js` | furniture (1) |
 | `bindCfg` | `src/blocks/building/openings/opening-panels.js` | shell (1) |
 | `opArea` | `src/blocks/building/openings/openings.js` | shell (1) |
 | `opDefaults` | `src/blocks/building/openings/openings.js` | agent (1) |
@@ -314,7 +315,7 @@
 |---|---|---|---|
 | geometry | 0 | 42 / 293 | ок |
 | kernel | 0 | 25 / 61 | ок |
-| model | 1 | 41 / 200 | ок |
+| model | 1 | 42 / 203 | ок |
 | catalog | 2 | 5 / 5 | мимо depends |
 | checks | 2 | 3 / 3 | ок |
 | commands | 2 | 15 / 25 | ок |
@@ -359,13 +360,13 @@
 | `src/blocks/building/checks-building.js` | 271 | Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load… |
 | `src/blocks/building/doc-api.js` | 29 | Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed), as functions: other blocks call these instead of… |
 | `src/blocks/building/openings/curtain-walls.js` | 878 | Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,… |
-| `src/blocks/building/openings/door-drawings.js` | 1865 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
+| `src/blocks/building/openings/door-drawings.js` | 1956 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
 | `src/blocks/building/openings/door-hw.js` | 693 | Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,… |
 | `src/blocks/building/openings/doors.js` | 402 | Door configurator model (leaves, frames, hardware), entry doors |
 | `src/blocks/building/openings/glass-3d.js` | 581 | The 3D model of glass constructions (shower screens, glass partitions): glass with a polished edge, hinges (wall–glass, glass–glass at any angle, butt hinges o… |
 | `src/blocks/building/openings/glass-hw.js` | 676 | Glass for bathrooms (shower screens and doors) and interior glass partitions: the catalogue (glass, systems, profiles, hinges, clamps, bars, seals, thresholds,… |
-| `src/blocks/building/openings/glass-view.js` | 156 | «Чертёж стекла» — the order drawing of a glass construction: the plan of the run, every panel with its size, the holes and cut-outs with their distances from t… |
-| `src/blocks/building/openings/glass.js` | 493 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
+| `src/blocks/building/openings/glass-view.js` | 278 | «Чертёж стекла» — the order drawing of a glass construction: the plan of the run, every panel with its size, the holes and cut-outs with their distances from t… |
+| `src/blocks/building/openings/glass.js` | 494 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
 | `src/blocks/building/openings/opening-panels.js` | 551 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
 | `src/blocks/building/openings/opening-place.js` | 124 | Placing a door, a window or an opening on a wall: the wall under a point, a free place beside the neighbours, and the re-hosting of an opening that is moved or… |
 | `src/blocks/building/openings/opening-xt.js` | 202 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
@@ -410,7 +411,7 @@
 | `src/blocks/building/walls/walls.js` | 1567 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 54 модулей, 26819 строк.
+Итого: 54 модулей, 27033 строк.
 <!-- auto:end -->
 
 ## Инварианты
