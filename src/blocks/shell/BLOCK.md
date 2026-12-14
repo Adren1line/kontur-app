@@ -80,7 +80,7 @@
 |---|---|---|---|
 | geometry | 0 | 17 / 52 | ок |
 | kernel | 0 | 32 / 72 | ок |
-| model | 1 | 32 / 227 | ок |
+| model | 1 | 32 / 228 | ок |
 | catalog | 2 | 12 / 64 | ок |
 | checks | 2 | 4 / 7 | ок |
 | commands | 2 | 24 / 75 | ок |
@@ -148,7 +148,7 @@
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
 | `src/ui/properties.js` | 815 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 145 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
-| `src/ui/responsive.js` | 453 | Phones, tablets and laptops with a touchpad |
+| `src/ui/responsive.js` | 477 | Phones, tablets and laptops with a touchpad |
 | `src/ui/reveal.js` | 359 | The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re… |
 | `src/ui/rot-widget.js` | 148 | Corner widget of the screen rotation: a compact plaque in the bottom-right corner of the plan field (and of the active viewport window of a sheet) with the com… |
 | `src/ui/screen-hide.js` | 140 | On-screen visibility of single objects: «Скрыть выделенное», «Скрыть остальное», «Скрыть всё», «Вернуть всё» and «Показать выделенное» (zoom to the selection)… |
@@ -168,7 +168,7 @@
 | `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17189 строк.
+Итого: 44 модулей, 17213 строк.
 <!-- auto:end -->
 
 ## Инварианты

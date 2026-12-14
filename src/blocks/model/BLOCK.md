@@ -62,7 +62,7 @@
 | `hideCounts` | `src/core/document.js` | shell (1) |
 | `hideDimOthers` | `src/core/document.js` | shell (1) |
 | `hideReset` | `src/core/document.js` | io (1), samples (1), shell (1) |
-| `hideState` | `src/core/document.js` | shell (2), view3d (2), io (1), plumbing (1), view2d (1) |
+| `hideState` | `src/core/document.js` | shell (3), view3d (2), io (1), plumbing (1), view2d (1) |
 | `in2d` | `src/core/document.js` | view2d (2), io (1), shell (1) |
 | `layerOf` | `src/core/document.js` | io (2), view3d (2), building (1), drafting (1), view2d (1) |
 | `layerOn` | `src/core/document.js` | electrical (1), hvac (1), network (1) |

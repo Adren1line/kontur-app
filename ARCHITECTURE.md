@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.221 — cutRun lite, phone selbar
+
+`core/mesh.js` → `cutRun`: в лёгкой сборке (`meshState.lite`) одно простое тело без lod вместо пары 'n'/'f' (хук `nav-geometry-lite-lod`). `ui/responsive.js` — кнопки `hidesel`, `hideoth`, `hideoff` в мобильной панели выбора, панель прокручивается `initHScroll`; `styles/zz-touch.css`. Тесты 1340, 1341, 1350; дополнены 1300, 1320.
+
 ## v59.220 — hinge-mill, hingeKinOf
 
 `building/openings/hinge-mill.js` — `HINGE_MILL` (перенесён из `door-drawings.js`, чтобы не было цикла импортов) и `frameForHinges` (утолщение стойки коробки по `frameDepth` + 3 мм; `doorModel` берёт утолщённый профиль). `door-models.js` — `hingeKinOf` (четырёхзвенник по углу полотна из `meta.kin.links`), `KIN_IN`, `plan.kin`; сдвиг полотна по шатуну через `shiftAt` в `leafRot`. Эталоны спецификации обновлены с согласия владельца (размеры полотен скрытых дверей). Тесты 1320, 1321.

@@ -840,11 +840,23 @@ export function MB(xf) {
   };
   /**
    * Draws `fn` as one closed solid with the cuts subtracted. With no level of detail set, the cut solid is drawn near the camera (lod 'n')
-   * and the plain one from afar (lod 'f') — as the drilled panels of the furniture (drill-3d.js dr3Box).
+   * and the plain one from afar (lod 'f') — as the drilled panels of the furniture (drill-3d.js dr3Box); on a phone (meshState.lite) — the
+   * plain one only, at any distance.
    */
   const cutRun = fn => {
     if (CAP) return fn();
     const split = LOD === '' && !DET && !HW;
+    // a phone (meshState.lite) builds no near-only part (meshes() drops lod 'n'): the plain solid is drawn at any distance, as dr3Box does —
+    // else the far stand-in hides near the camera and nothing takes its place (the leaf of a door vanished, v59.218)
+    if (split && meshState.lite) {
+      const C = CUTS;
+      CUTS = [];
+      try {
+        return fn();
+      } finally {
+        CUTS = C;
+      }
+    }
     if (split) {
       const C = CUTS;
       CUTS = [];

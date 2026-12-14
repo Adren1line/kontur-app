@@ -79,7 +79,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `vpVis` | 262 | — |  |
 | `wsView` | 268 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 287 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |
-| `hideState` | 305 | э | On-screen visibility of single objects (buttons «Скрыть выделенное», «Скрыть остальное», «Скрыть всё»): not a part of the document S, not i… (shell 2, view3d 2, io 1, plumbing 1, view2d 1) |
+| `hideState` | 305 | э | On-screen visibility of single objects (buttons «Скрыть выделенное», «Скрыть остальное», «Скрыть всё»): not a part of the document S, not i… (shell 3, view3d 2, io 1, plumbing 1, view2d 1) |
 | `scrHidden` | 307 | э | True while the element is hidden on the screen by the visibility buttons (view3d 2) |
 | `scrDimmed` | 311 | э | True while the element is faded and not selectable on the screen by the visibility buttons (view2d 1, view3d 1) |
 | `hideAdd` | 313 | э | Hides the given elements and the openings hosted on them; returns how many elements were added (shell 1) |

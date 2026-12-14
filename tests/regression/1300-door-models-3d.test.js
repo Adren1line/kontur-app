@@ -316,6 +316,35 @@ setTimeout(async () => {
     ok(!pe.hinge && !pe.lock && !pe.cyl, 'no models for the entry door');
     const me = build(de);
     ok(!me.some(m => m.hw && /PUNTO|Morelli|магнитн|цилиндр/i.test(m.tag || '')) && !me.some(m => m.lod === 'f' && m.tag === 'Полотно'), 'entry door without models and cuts');
+
+    // 7. lf1: the light build of a phone (meshState.lite) builds no near-only part — the leaf and the frame are the plain solids at any
+    // distance (a far-only stand-in with nothing near left the leaf out of the 3D of a phone, v59.218–v59.220)
+    const lite0 = meshState.lite;
+    try {
+      meshState.lite = true;
+      const dh = mk(3000, ch);
+      for (const [nm, d] of [['card', d1], ['hidden', dh]])
+        for (const a of [0, 90]) {
+          d.cfg.open = a;
+          changed();
+          // the meshes only (the light build dedups the geometry of three.js, not in this mock)
+          const ml = [],
+            _mg = meshGroup;
+          meshGroup = ms => (ml.push(...ms), null);
+          try {
+            buildDoor3(d);
+          } finally {
+            meshGroup = _mg;
+          }
+          for (const tag of ['Полотно', 'Коробка']) {
+            const t = ml.filter(m => m.tag === tag);
+            ok(t.length && t.every(m => !m.lod), `lite ${nm} ${a}°: ${tag} drawn at any distance: ` + JSON.stringify(t.map(m => m.lod || '')));
+            ok(vol(t) > 1e6, `lite ${nm} ${a}°: ${tag} has its volume: ` + Math.round(vol(t)));
+          }
+        }
+    } finally {
+      meshState.lite = lite0;
+    }
     console.log('ALL OK');
   } catch (err) {
     console.log('FAIL', String(err.stack).split('\n').slice(0, 5).join(' | '));

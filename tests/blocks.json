@@ -2453,5 +2453,18 @@
   "1321-morelli-hinge-browser.test.js": [
     "building",
     "view3d"
+  ],
+  "1350-phone-selbar-hide-browser.test.js": [
+    "shell"
+  ],
+  "1340-door-leaf-visible-browser.test.js": [
+    "building",
+    "view3d",
+    "geometry"
+  ],
+  "1341-door-leaf-visible-desktop-browser.test.js": [
+    "building",
+    "view3d",
+    "geometry"
   ]
 }

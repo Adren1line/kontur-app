@@ -15,11 +15,12 @@
 import { commandsState, eraseSel, startCmd } from '../blocks/commands/index.js';
 import { selChanged } from '../blocks/view2d/index.js';
 import { V3, req3 } from '../blocks/view3d/index.js';
-import { S } from '../core/document.js';
+import { S, hideState } from '../core/document.js';
 import { $, INPUT, cin } from '../core/env.js';
 import { undo } from '../core/history.js';
 import { selClear } from '../core/model-api.js';
 import { cmdDialog, submit } from './command-line.js';
+import { initHScroll } from './hscroll.js';
 import { escape } from './keyboard.js';
 import { menubarState, openMenu, syncBurger } from './menubar.js';
 import { revealCircle } from './reveal.js';
@@ -370,8 +371,18 @@ export function initResponsive() {
     ['copy', 'Копия', '<rect x="3" y="3" width="10" height="10"/><path d="M7 17h10V7"/>'],
     ['rotate', 'Повернуть', '<path d="M15.5 6.5A6.5 6.5 0 1 0 16.5 11"/><path d="M15.8 2.8v4h-4"/>'],
     ['del', 'Удалить', '<path d="M4 5.5h12M8 5.5V3.5h4v2M5.5 5.5l1 11h7l1-11M8.5 8.5v5.5M11.5 8.5v5.5"/>'],
+    ['hide', 'Скрыть', '<rect x="4" y="5" width="12" height="10" stroke-dasharray="2.4 2"/><path d="M3 17L17 3"/>'],
+    [
+      'iso',
+      'Изолировать',
+      '<rect x="3" y="3" width="14" height="14" stroke-dasharray="2 2"/><rect x="7" y="7" width="6" height="6"/>'
+    ],
+    ['unhide', 'Вернуть все', '<rect x="4" y="4" width="12" height="12"/><path d="M7.5 10.5l2 2 3.5-4.5"/>'],
     ['none', 'Снять', '<path d="M5 5l10 10M15 5L5 15"/>']
   ];
+  // on 390 px the first screen holds: Свойства, Перенести, Скрыть, Изолировать, Удалить, Снять; «Копия» and «Повернуть» are behind the scroll
+  const ORDER = ['props', 'move', 'hide', 'iso', 'del', 'none', 'unhide', 'copy', 'rotate'];
+  SB.sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
   bar.innerHTML =
     '<span class="sbn"></span>' +
     SB.map(
@@ -380,6 +391,7 @@ export function initResponsive() {
     ).join('');
   const host = $('#stage') || document.body;
   host.appendChild(bar);
+  initHScroll(bar, '', 'x');
   bar.addEventListener('click', ev => {
     const b = ev.target.closest('[data-sb]');
     if (!b) return;
@@ -389,6 +401,9 @@ export function initResponsive() {
       if (side) side.classList.add('open');
     } else if (k === 'move' || k === 'copy' || k === 'rotate') startCmd(k);
     else if (k === 'del') eraseSel();
+    else if (k === 'hide') startCmd('hidesel');
+    else if (k === 'iso') startCmd('hideoth');
+    else if (k === 'unhide') startCmd('hideoff');
     else if (k === 'none') {
       selClear();
       selChanged();
@@ -402,7 +417,16 @@ export function initResponsive() {
     const n = S.sel ? S.sel.size : 0;
     const sheetOpen = side && side.classList.contains('open');
     const inSpec = !!document.querySelector('#stage.v-spec');
-    const show = n > 0 && !commandsState.cmd && !inSpec && !(sheetOpen && RESP.form === 'phone');
+    // «Вернуть все» lives in the same bar and shows without a selection while something is hidden or faded
+    const anyHidden = hideState.hid.size > 0 || hideState.dim.size > 0;
+    const show =
+      (n > 0 || anyHidden) && !commandsState.cmd && !inSpec && !(sheetOpen && RESP.form === 'phone' && n > 0);
+    bar.classList.toggle('only-unhide', n === 0);
+    for (const b of bar.querySelectorAll('[data-sb]')) {
+      const k = b.dataset.sb;
+      const vis = k === 'unhide' ? anyHidden : n > 0;
+      if (b.hidden === vis) b.hidden = !vis;
+    }
     const t = n > 1 ? `Выбрано: ${n}` : n ? 'Выбран объект' : '';
     const sn = bar.querySelector('.sbn');
     if (sn.textContent !== t) sn.textContent = t;

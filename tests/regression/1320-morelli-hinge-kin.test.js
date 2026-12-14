@@ -282,6 +282,47 @@ setTimeout(async () => {
     }
     d.cfg.open = 0;
 
+    // 4a. lf1: the light build of a phone (meshState.lite) keeps the leaf and the frame of the hidden door — plain solids at any distance,
+    // where the usual build puts its plain leaf afar (the shift of the four-bar too); v59.218–v59.220 lost them near the camera
+    {
+      const grab = () => {
+        const ms = [],
+          _mg = meshGroup;
+        meshGroup = m => (ms.push(...m), null); // the meshes only: the light build dedups the geometry of three.js, not in this mock
+        try {
+          buildDoor3(d);
+        } finally {
+          meshGroup = _mg;
+        }
+        return ms;
+      };
+      const box = ms => {
+        const lo = [1e18, 1e18, 1e18], hi = [-1e18, -1e18, -1e18];
+        for (const m of ms) for (let i = 0; i < m.pos.length; i++) (lo[i % 3] = Math.min(lo[i % 3], m.pos[i])), (hi[i % 3] = Math.max(hi[i % 3], m.pos[i]));
+        return lo.concat(hi);
+      };
+      const lite0 = meshState.lite;
+      try {
+        for (const a of [0, 45, 90]) {
+          d.cfg.open = a;
+          changed();
+          meshState.lite = false;
+          const full = grab();
+          meshState.lite = true;
+          const lt = grab();
+          for (const tag of ['Полотно', 'Коробка']) {
+            const t = lt.filter(m => m.tag === tag);
+            ok(t.length && t.every(m => !m.lod) && vol(t) > 1e6, `lite ${a}°: ${tag} at any distance with its volume: ` + JSON.stringify(t.map(m => m.lod || '')) + ' ' + Math.round(vol(t)));
+          }
+          const bf = box(full.filter(m => m.tag === 'Полотно' && m.lod === 'f')), bl = box(lt.filter(m => m.tag === 'Полотно'));
+          ok(bf.every((v, i) => Math.abs(v - bl[i]) < 0.01), `lite ${a}°: the leaf where the far leaf of the usual build is: ` + JSON.stringify([bf, bl]));
+        }
+      } finally {
+        meshState.lite = lite0;
+      }
+      d.cfg.open = 0;
+    }
+
     // 5. the drawing set: the node of Morelli and the list of the millings by HINGE_MILL (the maker), not by meta.cut of the model
     changed();
     const nodes = hwNodes('door-hinge', HINGE_MILL.hidden);
