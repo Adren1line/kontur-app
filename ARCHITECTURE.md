@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.223 — kload mark
+
+`#kload` (`src/index.html`, `<style id="kloadCss">`) — SVG логотипа с путями `#bMenu` / `.brand`, ключевые кадры повторяют трансформы `.bm-a/.bm-b/.bm-c` (экран загрузки рисуется до основных стилей); окно хода клонирует тот же SVG (`progress.js`). Знак OMNI удалён. Тест 1360 проверяет геометрию знака.
+
 ## v59.222 — kload, uikit/progress
 
 `index.html` — `#kload` первым элементом `body`, стили в `<head>`, сторож-скрипт (хэш вносит сборка в CSP); `app/boot.js` → `loaderDone()` после первого кадра. `blocks/uikit/progress.js` — `progressStart`, `withProgress`, `progressYield`, `progressState`; `#busy` переделан, `busy()` в `io/import.js` — обёртка; `views/sheet-ui.js` — `setHTMLSteps`; `view3d/build.js` — пассивная плашка. `ui/responsive.js` — без `initHScroll` на `#selBar`. Тесты 1360, 1361.

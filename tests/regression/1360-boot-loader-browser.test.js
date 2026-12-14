@@ -7,7 +7,7 @@
 //  3. phone 390×844: the loader takes the whole screen; dark and light theme of the system: the same graphite;
 //  4. prefers-reduced-motion: no animation on the loader (a static mark and bar);
 //  5. a start that fails does not hang on the loader: the message and «Обновить» appear.
-// Pictures: tests/out/ld1-*.png (frames of the animation on the desk and the phone, the mark next to the owner's sample).
+// Pictures: tests/out/ld1-*.png (frames of the animation on the desk and the phone, the logo drawing).
 const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
 const fs = require('fs'), path = require('path'), http = require('http');
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
@@ -25,7 +25,7 @@ const REC = () => {
     window.__kl = {
       bg: c.backgroundColor, pos: c.position, z: c.zIndex, op: c.opacity,
       rect: [r.left, r.top, r.width, r.height], win: [innerWidth, innerHeight],
-      plate: !!l.querySelector('svg.kl-mark path.kl-plate'), dot: !!l.querySelector('svg.kl-mark circle.kl-dot'),
+      plate: l.querySelectorAll('svg.kl-mark path').length === 3 && !!l.querySelector('svg.kl-mark path.kl-a') && !!l.querySelector('svg.kl-mark path.kl-b') && !!l.querySelector('svg.kl-mark path.kl-c'), dot: !!l.querySelector('svg.kl-mark rect.kl-mk'),
       img: l.querySelectorAll('img').length, name: (l.querySelector('.kl-name') || {}).textContent, ver: (l.querySelector('.kl-ver') || {}).textContent,
       ready: document.documentElement.hasAttribute('data-kready'), app: !!window.__kontur
     };
@@ -39,7 +39,7 @@ const REC = () => {
     const l = document.getElementById('kload');
     const at = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
     window.__klDom = { centre: !!(l && at && l.contains(at)), anims: l ? l.getAnimations({ subtree: true }).length : -1,
-      fill: l ? getComputedStyle(l.querySelector('.kl-plate')).fillOpacity : null, ready: document.documentElement.hasAttribute('data-kready') };
+      fill: null, ready: document.documentElement.hasAttribute('data-kready') };
   });
 };
 (async () => {
@@ -94,7 +94,7 @@ const REC = () => {
       const k = await pg.evaluate(() => window.__kl);
       ok(k.bg === 'rgb(42, 42, 42)', 'first frame: the loader is not graphite: ' + k.bg);
       ok(k.pos === 'fixed' && k.rect[0] === 0 && k.rect[1] === 0 && k.rect[2] >= k.win[0] && k.rect[3] >= k.win[1], 'the loader does not cover the window: ' + JSON.stringify(k));
-      ok(k.plate && k.dot && k.img === 0, 'no SVG mark (plate + circle) or a raster picture in the loader');
+      ok(k.plate && k.dot && k.img === 0, 'no SVG logo (three bars + marker) or a raster picture in the loader');
       ok(k.name === 'КОНТУР' && /^v\d+\.\d+/.test(k.ver), 'name / version: ' + k.name + ' ' + k.ver);
       ok(!k.ready && !k.app, 'the loader was not first: ' + JSON.stringify(k));
       await pg.waitForFunction(() => window.__klDom, null, { timeout: 30000 });
@@ -121,35 +121,26 @@ const REC = () => {
       ok(!errs.length, 'page errors: ' + errs[0]);
       await pg.screenshot({ path: `${OUT}/ld1-desk-ready.png` });
       await frames(pg, 'desk');
-      // the mark large, next to the owner's sample (the same 350 units, on the grey of the sample)
+      // the mark is the logo of the program: the finished drawing (reduced motion) equals .brand — the corner, the dashed diagonal, the marker (20x20)
       const svg = await pg.evaluate(() => document.querySelector('#kload .kl-mark').outerHTML);
-      const sample = path.join(__dirname, '..', '..', 'scratchpad', 'ld1', 'in', 'logo-mark.png');
-      if (fs.existsSync(sample)) {
-        const p2 = await ctx.newPage();
-        await p2.setViewportSize({ width: 740, height: 390 });
-        const css = await pg.evaluate(() => document.getElementById('kloadCss').textContent);
-        await p2.setContent(`<style>${css} body{margin:0;background:#fff;display:flex;gap:20px;padding:20px;font:12px sans-serif} .c{background:#e5e5e5;width:350px;height:350px;position:relative} .c .kl-mark{width:350px;height:350px} .kl-mark .kl-plate,.kl-mark .kl-dot{animation:none;fill-opacity:1;stroke-opacity:0;opacity:1}</style><div class="c"><img src="data:image/png;base64,${fs.readFileSync(sample).toString('base64')}"></div><div class="c">${svg}</div>`);
-        await p2.screenshot({ path: `${OUT}/ld1-mark-vs-sample.png` });
-        // the outline matches the sample: share of differing pixels (white plate / grey background / dark circle)
-        const diff = await p2.evaluate(async () => {
-          const imgs = document.querySelectorAll('.c');
-          const get = async el => { const r = el.getBoundingClientRect(); return r; };
-          return [await get(imgs[0]), await get(imgs[1])].map(r => [r.left, r.top]);
-        });
-        const shot = await p2.screenshot();
-        const cmp = await p2.evaluate(async ([b64, pos]) => {
-          const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
-          const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
-          const g = c.getContext('2d'); g.drawImage(im, 0, 0);
-          const A = g.getImageData(pos[0][0], pos[0][1], 350, 350).data, B = g.getImageData(pos[1][0], pos[1][1], 350, 350).data;
-          let n = 0;
-          for (let i = 0; i < A.length; i += 4) if (Math.abs(A[i] - B[i]) > 12) n++;
-          return n / (350 * 350);
-        }, [shot.toString('base64'), diff]);
-        ok(cmp < 0.03, 'the mark differs from the sample: ' + (cmp * 100).toFixed(2) + ' % of the pixels');
-        console.log('mark vs sample: ' + (cmp * 100).toFixed(2) + ' % pixels differ');
-        await p2.close();
-      }
+      const css = await pg.evaluate(() => document.getElementById('kloadCss').textContent);
+      const p2 = await ctx.newPage();
+      await p2.emulateMedia({ reducedMotion: 'reduce' });
+      await p2.setViewportSize({ width: 420, height: 260 });
+      await p2.setContent(`<style>${css} body{margin:0;background:#2a2a2a;display:flex;gap:30px;padding:20px;align-items:center} .kl-mark{width:96px;height:96px} .kl-mark.s{width:40px;height:40px}</style>${svg}${svg.replace('class="kl-mark"', 'class="kl-mark s"')}`);
+      const geo = await p2.evaluate(() => {
+        const m = document.querySelector('.kl-mark'), box = n => { const r = n.getBoundingClientRect(), o = m.getBoundingClientRect(), k = 20 / o.width; return [(r.left - o.left) * k, (r.top - o.top) * k, r.width * k, r.height * k].map(v => Math.round(v * 10) / 10); };
+        return { a: box(m.querySelector('.kl-a')), c: box(m.querySelector('.kl-c')), b: box(m.querySelector('.kl-b')), mk: box(m.querySelector('.kl-mk')),
+          dash: getComputedStyle(m.querySelector('.kl-b')).strokeDasharray, sw: parseFloat(getComputedStyle(m.querySelector('.kl-a')).strokeWidth) * document.querySelector('.kl-mark.s').getBoundingClientRect().width / 20 };
+      });
+      ok(geo.a[0] === 3 && geo.a[1] === 3 && geo.a[2] === 14 && geo.a[3] === 0, 'the logo: the top side of the corner is not at its place ' + JSON.stringify(geo.a));
+      ok(geo.c[0] === 3 && geo.c[1] === 3 && geo.c[2] === 0 && geo.c[3] === 14, 'the logo: the left side of the corner is not at its place ' + JSON.stringify(geo.c));
+      ok(geo.b[0] === 3 && geo.b[1] === 3 && geo.b[2] === 14 && geo.b[3] === 14, 'the logo: the diagonal is not at its place ' + JSON.stringify(geo.b));
+      ok(geo.mk[0] === 15.5 && geo.mk[1] === 1.5 && geo.mk[2] === 3, 'the logo: the marker is not at its place ' + JSON.stringify(geo.mk));
+      ok(/^1\.41\d*(px)?[ ,]+1\.41/.test(geo.dash), 'the logo: the diagonal is not dashed ' + geo.dash);
+      ok(geo.sw >= 1.5, 'the line of the 40 px logo is thinner than 1.5 px: ' + geo.sw);
+      await p2.screenshot({ path: `${OUT}/ld1-mark-logo.png` });
+      await p2.close();
       await ctx.close();
     }
     // 3. phone, dark and light theme of the system
@@ -170,9 +161,9 @@ const REC = () => {
       await pg.waitForFunction(() => window.__klDom, null, { timeout: 30000 });
       await ready(pg);
       await replay(pg);
-      const r = await pg.evaluate(() => { const l = document.getElementById('kload'); return { n: l.getAnimations({ subtree: true }).length, fill: getComputedStyle(l.querySelector('.kl-plate')).fillOpacity, dot: getComputedStyle(l.querySelector('.kl-dot')).opacity }; });
+      const r = await pg.evaluate(() => { const l = document.getElementById('kload'); return { n: l.getAnimations({ subtree: true }).length, fill: getComputedStyle(l.querySelector('.kl-a')).transform, dot: getComputedStyle(l.querySelector('.kl-mk')).opacity }; });
       ok(r.n === 0, 'reduced motion: the loader is animated (' + r.n + ')');
-      ok(r.fill === '1' && r.dot === '1', 'reduced motion: the mark is not drawn at once ' + JSON.stringify(r));
+      ok(r.fill !== 'none' && r.dot === '1', 'reduced motion: the logo is not finished at once ' + JSON.stringify(r));
       await pg.screenshot({ path: `${OUT}/ld1-desk-reduced.png` });
       await ctx.close();
     }

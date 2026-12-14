@@ -19,21 +19,24 @@ html:not([data-kready]){background:#2a2a2a}
 #kload .kl-re{margin-top:12px;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#2a2a2a;background:#fff;border:0;border-radius:999px;padding:10px 22px;cursor:pointer}
 #kload.kl-fail .kl-bar{display:none}
 @media (max-width:520px){#kload .kl-mark{width:76px;height:76px}#kload .kl-name{font-size:22px;margin-top:28px}}
-/* the mark: the plate draws its outline, then fills in, the circle breathes (cycle 1.6 s); the same classes animate the copy in the indicator #busy */
-.kl-mark{display:block;overflow:visible}
-.kl-mark .kl-plate{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:3;stroke-dasharray:1 1;stroke-dashoffset:1;animation:kl-draw .9s cubic-bezier(.6,.05,.3,1) forwards,kl-fill .6s ease .55s forwards}
-.kl-mark .kl-dot{fill:#2a2a2a;transform-box:fill-box;transform-origin:center;opacity:0;animation:kl-dot-in .4s ease .9s forwards,kl-breathe 1.6s ease-in-out 1.3s infinite}
-@keyframes kl-draw{to{stroke-dashoffset:0}}
-@keyframes kl-fill{to{fill-opacity:1;stroke-opacity:0}}
-@keyframes kl-dot-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
-@keyframes kl-breathe{0%,100%{transform:scale(1)}50%{transform:scale(.8)}}
+/* the mark = the logo of the program (the corner, the dashed diagonal and the square marker of .brand), the same drawing as the burger #bMenu becomes (zzz-layout.css «uc1»):
+   the three bars lie as the bars of the burger, turn into the sides of the corner and the dashed diagonal, then the marker appears; the same transforms as .bm-a/.bm-b/.bm-c (cycle 1.8 s).
+   The resting style is the finished logo (reduced motion shows it); the same classes animate the copy in the indicator #busy */
+.kl-mark{display:block;overflow:visible;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kl-mark path{transform-box:view-box;transform-origin:0 0}
+.kl-mark .kl-a{transform:translate(3px,3px) rotate(0deg);animation:kl-a 1.8s cubic-bezier(.3,.7,.2,1) infinite}
+.kl-mark .kl-c{transform:translate(3px,3px) rotate(90deg);animation:kl-c 1.8s cubic-bezier(.3,.7,.2,1) infinite}
+.kl-mark .kl-b{transform:translate(3px,17px) rotate(-45deg) scaleX(1.4142);stroke-dasharray:1.4142 1.4142;stroke-linecap:butt;animation:kl-b 1.8s cubic-bezier(.3,.7,.2,1) infinite}
+.kl-mark .kl-mk{fill:#fff;stroke:none;transform-box:fill-box;transform-origin:50% 50%;animation:kl-mk 1.8s ease infinite}
+@keyframes kl-a{0%,10%{transform:translate(3px,6px) rotate(0deg)}38%,68%{transform:translate(3px,3px) rotate(0deg)}96%,100%{transform:translate(3px,6px) rotate(0deg)}}
+@keyframes kl-c{0%,10%{transform:translate(3px,14px) rotate(0deg)}38%,68%{transform:translate(3px,3px) rotate(90deg)}96%,100%{transform:translate(3px,14px) rotate(0deg)}}
+@keyframes kl-b{0%,10%{transform:translate(3px,10px) rotate(0deg) scaleX(1);stroke-dasharray:14 0;stroke-linecap:round}38%,68%{transform:translate(3px,17px) rotate(-45deg) scaleX(1.4142);stroke-dasharray:1.4142 1.4142;stroke-linecap:butt}96%,100%{transform:translate(3px,10px) rotate(0deg) scaleX(1);stroke-dasharray:14 0;stroke-linecap:round}}
+@keyframes kl-mk{0%,30%{opacity:0;transform:scale(.3)}46%,68%{opacity:1;transform:none}78%,100%{opacity:0;transform:scale(.3)}}
 .kl-bar{position:relative;width:160px;height:1px;background:rgba(255,255,255,.16);overflow:hidden}
 .kl-bar>i{position:absolute;left:0;top:0;bottom:0;width:32%;background:#fff;animation:kl-run 1.6s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes kl-run{from{transform:translateX(-100%)}to{transform:translateX(320%)}}
 @media (prefers-reduced-motion:reduce){
-  .kl-mark .kl-plate,.kl-mark .kl-dot,.kl-bar>i{animation:none}
-  .kl-mark .kl-plate{fill-opacity:1;stroke-opacity:0;stroke-dashoffset:0}
-  .kl-mark .kl-dot{opacity:1}
+  .kl-mark .kl-a,.kl-mark .kl-b,.kl-mark .kl-c,.kl-mark .kl-mk,.kl-bar>i{animation:none}
   .kl-bar>i{width:100%;opacity:.5}
   #kload{transition:none}
 }
@@ -42,7 +45,7 @@ html:not([data-kready]){background:#2a2a2a}
 <style>/*__CSS__*/</style>
 
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
-  <svg class="kl-mark" viewBox="0 0 350 350" aria-hidden="true" focusable="false"><path class="kl-plate" pathLength="1" d="M48 0H88C118 0 145 36 175 36C205 36 232 0 262 0H302C328.5 0 350 21.5 350 48V302C350 328.5 328.5 350 302 350H255Q243 350 243 338V328Q243 314 229 314H121Q107 314 107 328V338Q107 350 95 350H48C21.5 350 0 328.5 0 302V48C0 21.5 21.5 0 48 0Z"/><circle class="kl-dot" cx="175" cy="175" r="70"/></svg>
+  <svg class="kl-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path class="kl-a" d="M0 0H14"/><path class="kl-b" d="M0 0H14"/><path class="kl-c" d="M0 0H14"/><rect class="kl-mk" x="15.5" y="1.5" width="3" height="3"/></svg>
   <div class="kl-name">КОНТУР</div>
   <div class="kl-ver">v<!--__KVER__--></div>
   <div class="kl-bar"><i></i></div>
