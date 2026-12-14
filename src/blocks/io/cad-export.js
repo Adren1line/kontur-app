@@ -220,7 +220,12 @@ export function furnCad(kind, id, only, pre) {
   for (const [, [n, c]] of Object.entries(DR_K))
     cadLayer(cad, 'Присадка · ' + n.split(/[:,(]/)[0].trim(), { color: c });
   const list = only != null ? [SH[only]] : SH;
-  list.forEach((sh, i) => svgToCad(cad, sh.svg(), { dx: i * 440, dy: 0, layer: furnLayer }));
+  // the sheets side by side, each at its own width (A3 landscape, A3 upright, A4) and 20 mm apart
+  let dx = 0;
+  for (const sh of list) {
+    svgToCad(cad, sh.svg(), { dx, dy: 0, layer: furnLayer });
+    dx += (sh.w || 420) + 20;
+  }
   cad.title = M.title;
   return cad;
 }

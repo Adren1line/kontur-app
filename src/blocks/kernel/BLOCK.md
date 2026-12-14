@@ -39,7 +39,7 @@
 | `swapCtx` | `src/core/env.js` | views (2), io (1) |
 | `TAU` | `src/core/env.js` | plumbing (9), drafting (8), electrical (8), building (6), furniture (4), geometry (4), hvac (4), catalog (2), io (2), routing (2), view2d (2), views (2), finishes (1), network (1), shell (1), view3d (1) |
 | `TFONT` | `src/core/env.js` | building (8), views (8), electrical (4), finishes (3), hvac (2), network (2), routing (2), commands (1), drafting (1), model (1), view2d (1), view3d (1) |
-| `ensureFont` | `src/core/fonts.js` | drafting (1), shell (1), view2d (1) |
+| `ensureFont` | `src/core/fonts.js` | drafting (1), furniture (1), shell (1), view2d (1) |
 | `FONT_ARCH_PENDING` | `src/core/fonts.js` | shell (1) |
 | `FONT_DEFAULT` | `src/core/fonts.js` | shell (2), model (1) |
 | `FONT_GROUPS` | `src/core/fonts.js` | drafting (1), shell (1) |
@@ -47,7 +47,7 @@
 | `FONT_REG` | `src/core/fonts.js` | shell (2), drafting (1) |
 | `FONT_WEIGHTS` | `src/core/fonts.js` | drafting (2) |
 | `fontCss` | `src/core/fonts.js` | shell (2), drafting (1), model (1), view2d (1) |
-| `fontFaceCss` | `src/core/fonts.js` | shell (1), views (1) |
+| `fontFaceCss` | `src/core/fonts.js` | furniture (1), shell (1), views (1) |
 | `fontHooks` | `src/core/fonts.js` | shell (1) |
 | `fontInstalled` | `src/core/fonts.js` | shell (2), drafting (1) |
 | `fontKeepsLook` | `src/core/fonts.js` | drafting (1), view2d (1) |

@@ -76,7 +76,7 @@ Aluminium glazing (витражи): stick curtain walls (стоечно-риге
 | `aluPanel` | 737 | в |  |
 | `defineTools: vitrage` | 873 | — | Витраж алюминиевый |
 
-### src/blocks/building/openings/door-drawings.js (2069 строк)
+### src/blocks/building/openings/door-drawings.js (2859 строк)
 
 Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f…
 
@@ -116,38 +116,70 @@ Drawing set (A3) of a door, like the one of case furniture: general view with th
 | `ddTrim` | 1445 | — |  |
 | `ddMills` | 1519 | — |  |
 | `ddSpec` | 1712 | — |  |
-| `ddTz` | 1767 | — | Sheet of the technical task of the leaf: the leaf with the blanks of the hinges, the lock and the handle (the same blanks as the glass and… |
-| `ddAssembly` | 1864 | — | Exploded scheme in a cabinet projection: s to the right, the depth across the wall up-right at half scale, z up |
-| `doorSheets` | 2037 | э | Sheets of the door drawing set (the same dialog as the furniture drawings) (furniture 1) |
+| `ddMatKind` | 1793 | — | The material of a section by its name (GOST 2.306): steel — metal, wood — wood, boards and the rest — non-metal; a filling — no hatching |
+| `ddFeatText` | 1801 | — | A feature of a blank as it is written in the list of the millings: a pocket w × h × depth, a hole Ø and depth |
+| `ddTzData` | 1811 | — | The numbers of the set: the positions of the specification (the parts, then the hardware — the same numbers as the sheet «Уплотнитель и спе… |
+| `ddBalloon` | 1932 | — | A position on a drawing (GOST 2.109): the dot on the part, the leader, the shelf with the number (5 mm) and the quantity under it |
+| `ddBalloonCol` | 1944 | — | A column of balloons: sorted by the height of their parts so that the leaders do not cross, at least gap apart |
+| `ddTzLeafView` | 1971 | — | The view of the leaf from the swing side: the hidden pockets of the edges, the holes, the axes, the heights from the bottom, the balloons,… |
+| `ddTzSection` | 2065 | — | The section А–А of the door in plan at the axis of the handle: the frame, the casings, the leaf by its layers with the pocket of the lock a… |
+| `ddTzIso` | 2320 | — | The isometry of the door (GOST 2.317, reduced: 1 along the axes) from its 3D: the visible lines and the balloons of the composition |
+| `ddTzMain` | 2428 | — | Sheet 1 of the set (A3 upright, form 1): the leaf, the section А–А, the isometry with the balloons, the technical requirements |
+| `ddTzNodes` | 2454 | — | Sheets of the nodes (A3 landscape, form 2a): up to four nodes a sheet, two by two, at 1:1 or 1:2 where they fit |
+| `ddTzSpecRows` | 2474 | — | The specification of the door (GOST 2.106): documentation, parts, other items, materials — sheets A4 upright, form 2a |
+| `ddTzMillRows` | 2503 | — | The rows of the list of the millings: every feature with its place (from the lower corner of the leaf seen from the swing side) |
+| `ddTzTables` | 2517 | — | Tables split into A4 sheets: the first one under its heading, every next one from the top of the frame |
+| `ddTzSet` | 2548 | — | The sheets of the technical task of the leaf: the drawing of the leaf with the isometry (A3 upright), the nodes (A3 landscape, up to four a… |
+| `ddAssembly` | 2593 | — | Exploded scheme in a cabinet projection: s to the right, the depth across the wall up-right at half scale, z up |
+| `doorSheets` | 2766 | э | Sheets of the door drawing set (the same dialog as the furniture drawings); every sheet knows its paper (`w`, `h`, mm) (furniture 1) |
+| `ddInk` | 2843 | — | The ink of a drawing: every line black; a fill of colour — white (it still hides what is behind it in a scheme) or black where it was dark… |
 
-### src/blocks/building/openings/door-hw.js (695 строк)
+### src/blocks/building/openings/door-hw.js (704 строк)
 
 Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `LEAF_ST` | 17 | в |  |
-| `HANDLE_SER` | 23 | в |  |
-| `CLOSER_T` | 24 | в |  |
-| `GLASS_K` | 25 | в |  |
-| `GLASS_GRID` | 31 | в |  |
-| `lo` | 48 | — |  |
-| `hi` | 49 | — |  |
-| `bx` | 51 | — | Box between two corner points in any order |
-| `quad` | 62 | — | Two triangles both ways (no back-face holes): a flat quad in the leaf |
-| `doorShade` | 69 | — | A slightly darker shade (grooves and recesses read as cuts) |
-| `leafBody` | 76 | э | (view3d 1) |
-| `leafPanels` | 127 | — | Panelled leaf: stiles and rails, recessed fields with a bevel on both faces |
-| `leafGlass` | 183 | — | Glazed leaf: stiles and rails, glazing beads on both faces, a glazing grid |
-| `hingeSet` | 234 | э | (view3d 1) |
-| `rosette` | 320 | — | Rosette on the face: depth from the face df outwards (sg) |
-| `lever` | 355 | — | Lever from the rosette towards the leaf middle (dir: hinge side direction) |
-| `lockFit` | 377 | — | Cylinder or privacy fitting under the handle (zl) |
-| `handleSet` | 433 | э | (view3d 1) |
-| `stopSet` | 560 | э | (view3d 1) |
-| `doorInner3` | 596 | э | Concealed parts of a door: the lock body in its mortise, the rabbet seal in the frame, an automatic drop threshold in the leaf bottom and t… (view3d 1) |
-| `doorSeal3` | 640 | э | The rabbet seal of the frame round the leaves (stays with the frame) (view3d 1) |
-| `closerSet` | 652 | э | (view3d 1) |
+| `LEAF_ST` | 18 | в |  |
+| `HANDLE_SER` | 24 | в |  |
+| `CLOSER_T` | 25 | в |  |
+| `GLASS_K` | 26 | в |  |
+| `GLASS_GRID` | 32 | в |  |
+| `lo` | 49 | — |  |
+| `hi` | 50 | — |  |
+| `bx` | 52 | — | Box between two corner points in any order |
+| `quad` | 63 | — | Two triangles both ways (no back-face holes): a flat quad in the leaf |
+| `doorShade` | 70 | — | A slightly darker shade (grooves and recesses read as cuts) |
+| `leafBody` | 77 | э | (view3d 1) |
+| `leafPanels` | 128 | — | Panelled leaf: stiles and rails, recessed fields with a bevel on both faces |
+| `leafGlass` | 184 | — | Glazed leaf: stiles and rails, glazing beads on both faces, a glazing grid |
+| `hingeSet` | 235 | э | (view3d 1) |
+| `rosette` | 323 | — | Rosette on the face: depth from the face df outwards (sg) |
+| `lever` | 358 | — | Lever from the rosette towards the leaf middle (dir: hinge side direction) |
+| `lockFit` | 380 | — | Cylinder or privacy fitting under the handle (zl) |
+| `handleSet` | 437 | э | (view3d 1) |
+| `stopSet` | 568 | э | (view3d 1) |
+| `doorInner3` | 604 | э | Concealed parts of a door: the lock body in its mortise, the rabbet seal in the frame, an automatic drop threshold in the leaf bottom and t… (view3d 1) |
+| `doorSeal3` | 649 | э | The rabbet seal of the frame round the leaves (stays with the frame) (view3d 1) |
+| `closerSet` | 661 | э | (view3d 1) |
+
+### src/blocks/building/openings/door-models.js (277 строк)
+
+Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `doorModelsOf` | 31 | в | The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;… |
+| `pickOf` | 37 | — | The model of a list asked by id, else the default one (`def`), else the first one; null for an empty list |
+| `doorHwPick` | 46 | — | The records of the hardware models of a door by its choice: { hinge, lock, cyl } (null where no model serves the choice, and for the entry… |
+| `doorModelsReady` | 63 | в | Key for the 3D cache of the doors: how many door models are loaded (the door is rebuilt when a file arrives) |
+| `axisVec` | 70 | — | A unit vector of the door (s, d, z) for an axis name of the data ('n', '-t', 'z' …) at a door edge whose `n` is ns |
+| `placeOf` | 83 | — | The placement of a model in the door: { B: rows — the door vector of each model axis, O: the door point of the model origin `meta.door.o`,… |
+| `doorCutsOf` | 110 | — | The cuts of a model (`meta.cut`) of one host ('leaf' \| 'frame') in the coordinates of the door, for MB.cuts: a box — by two corners (`open`… |
+| `doorHwPlan` | 174 | в | The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame, and… |
+| `partIds` | 220 | — | The part ids of a model minus the hidden ones |
+| `doorHingesPut` | 229 | в | Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed do… |
+| `doorLockPut` | 259 | в | Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder), t… |
 
 ### src/blocks/building/openings/doors.js (402 строк)
 
@@ -269,16 +301,17 @@ Glass constructions as one element type `glass`: shower screens and doors (use '
 | `defineTools: gshower` | 482 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
 | `defineTools: gpart` | 488 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
 
-### src/blocks/building/openings/opening-panels.js (551 строк)
+### src/blocks/building/openings/opening-panels.js (571 строк)
 
 Properties panels of doors and windows (XT.door / XT.window panel and bind)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `doorPanel` | 42 | в |  |
-| `winPanel` | 280 | в |  |
-| `setPath` | 440 | — |  |
-| `bindCfg` | 448 | э | (shell 1) |
+| `hwModelRow` | 47 | — | The row of the choice of a hardware model of an interior door (door-models.js): '' — the automatic one (`auto` names the rule), then the mo… |
+| `doorPanel` | 51 | в |  |
+| `winPanel` | 300 | в |  |
+| `setPath` | 460 | — |  |
+| `bindCfg` | 468 | э | (shell 1) |
 
 ### src/blocks/building/openings/opening-place.js (124 строк)
 
@@ -299,14 +332,14 @@ Placing a door, a window or an opening on a wall: the wall under a point, a free
 | `openingOff` | 98 | в | True when the copy n made by mapEnt cannot stand: it has no wall, or its place is taken (the openings in `except` are leaving) |
 | `openingOffGroup` | 108 | в | The openings of a group (pairs [original, copy made by map]) that cannot stand, judged by the final places of the whole group: first every… |
 
-### src/blocks/building/openings/opening-xt.js (202 строк)
+### src/blocks/building/openings/opening-xt.js (223 строк)
 
 XT.door and XT.window — the element types «door» and «window» in the registry of element types
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT.door` | 102 | — |  |
-| `XT.window` | 175 | — |  |
+| `XT.door` | 121 | — |  |
+| `XT.window` | 196 | — |  |
 
 ### src/blocks/building/openings/openings.js (711 строк)
 
@@ -959,7 +992,7 @@ GKL sheet layout and stock packing for partitions and ceilings
 | `studStock` | 119 | в | Standard bar length for a stud of height h (STOCK_STD: 2750 / 3000 / 4000 / 4500); a taller wall takes the longest bar and is spliced (prof… |
 | `gklSheetsState` | 125 | в | Mutable state of this module that other modules read or change |
 
-### src/blocks/building/walls/profiles.js (184 строк)
+### src/blocks/building/walls/profiles.js (186 строк)
 
 Profiles (sections) for door/window frames, extensions and casings
 
@@ -970,10 +1003,10 @@ Profiles (sections) for door/window frames, extensions and casings
 | `profLibAdd` | 161 | э | Registers a library of read-only profiles ({id, kind, name, pts, an, group, …}); a profile id may then be used as `prof` of an element (finishes 1) |
 | `profLibAll` | 165 | — | All profiles of the manufacturer libraries (of one kind when given) |
 | `profLibGet` | 167 | э | The library profile with this id, or undefined (shell 1) |
-| `getProf` | 169 | э | The profile of a kind by id: the document's own, then a manufacturer library, then the first of the kind (finishes 3, commands 1, furniture 1) |
-| `profOpts` | 178 | э | Options [id, name, group?] of the profiles of a kind: the document's, then the library ones (with the group name as the third item) (finishes 2) |
-| `profReady` | 182 | э | (shell 1) |
-| `docDefaults.profiles` | 184 | — | → defaultProfiles |
+| `getProf` | 169 | э | The profile of a kind by id: the document's own, then a manufacturer library, then a built-in one, then the first of the kind (finishes 3, commands 1, furniture 1) |
+| `profOpts` | 180 | э | Options [id, name, group?] of the profiles of a kind: the document's, then the library ones (with the group name as the third item) (finishes 2) |
+| `profReady` | 184 | э | (shell 1) |
+| `docDefaults.profiles` | 186 | — | → defaultProfiles |
 
 ### src/blocks/building/walls/wall-arc.js (175 строк)
 

@@ -2421,5 +2421,20 @@
   "1295-door-tz-nodes.test.js": [
     "furniture",
     "building"
+  ],
+  "1300-door-models-3d.test.js": [
+    "building",
+    "geometry",
+    "view3d"
+  ],
+  "1301-door-models-browser.test.js": [
+    "building",
+    "view3d"
+  ],
+  "1310-door-tz-set.test.js": [
+    "building",
+    "furniture",
+    "view2d",
+    "io"
   ]
 }

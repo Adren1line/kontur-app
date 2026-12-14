@@ -11,7 +11,7 @@
  */
 import { S, uiHooks } from '../../../core/document.js';
 import { dimS, fdFrame, fdScale, niceK, svgL, svgR, svgT } from '../../furniture/index.js';
-import { esc } from '../../uikit/index.js';
+import { esc, escNum } from '../../uikit/index.js';
 import { getProf } from '../walls/profiles.js';
 import { CLOSER_T, GLASS_K, HANDLE_SER, LEAF_ST } from './door-hw.js';
 import { DCOL, GLASS_T, HANDLE_T, HINGE_T, LOCK_T, STOP_T, defEntry, doorModel, leafSize } from './doors.js';
@@ -1722,7 +1722,31 @@ function ddSpec(D) {
       ]
     : ['Уплотнитель не предусмотрен'];
   s += note(32, 22, L, 2.8, 4.4);
-  // the table: parts and hardware
+  // the table of the parts and the hardware: lines and columns of GOST 21.110, no fills (the kit of the drawings when it is there)
+  const rows = [
+    ...D.parts.map(p => [p.no, p.name, p.L, p.B, p.T, p.mat + (p.cut ? ', рез ' + p.cut : ''), p.qty, 'шт']),
+    ...D.hw.map((h, i) => [D.parts.length + i + 1, h.name, '', '', '', '', String(h.q).replace('.', ','), h.u])
+  ];
+  const G = uiHooks.tz && uiHooks.tz.g;
+  if (G) {
+    s += G.gT(25, 42, 'Спецификация', 5);
+    const cols = [
+      { n: 'Поз.', w: 12, a: 'middle' },
+      { n: 'Наименование', w: 112 },
+      { n: 'Длина', w: 20, a: 'middle' },
+      { n: 'Ширина', w: 20, a: 'middle' },
+      { n: 'Толщ.', w: 16, a: 'middle' },
+      { n: 'Материал, примечание', w: 108 },
+      { n: 'Кол.', w: 16, a: 'middle' },
+      { n: 'Ед.', w: 12, a: 'middle' }
+    ];
+    s += G.gTable(
+      cols,
+      rows.map(r => ({ c: r })),
+      { x: 25, y: 46, hh: 10, yMax: 262 }
+    ).svg;
+    return { body: s, scale: '—' };
+  }
   let y = 46;
   const x0 = 25;
   const cols = [
@@ -1739,10 +1763,6 @@ function ddSpec(D) {
   s += ddR(x0, y, 318, 7, 0.45, '#f1efe9');
   for (const [cx, w, t] of cols) s += svgT(x0 + cx + w / 2, y + 5, t, 2.7, 'middle', 'font-weight="600"');
   y += 7;
-  const rows = [
-    ...D.parts.map(p => [p.no, p.name, p.L, p.B, p.T, p.mat, p.qty, 'шт']),
-    ...D.hw.map((h, i) => [D.parts.length + i + 1, h.name, '', '', '', '', h.q, h.u])
-  ];
   for (const r of rows) {
     if (y > 228) break;
     s += ddR(x0, y, 318, 6, 0.2);
@@ -1757,16 +1777,39 @@ function ddSpec(D) {
   return { body: s, scale: '—' };
 }
 
-/* ---------- sheet: technical task of the leaf (blanks of the hardware) ---------- */
-/**
- * Sheet of the technical task of the leaf: the leaf with the blanks of the hinges, the lock and the handle (the same
- * blanks as the glass and the furniture sheets, `hw-blanks.js`), the blanks enlarged, the table of the hardware.
- * @param {any} D result of `doorDrawModel`
- * @returns {{body:string, scale:string}}
+/* ---------- the set of the technical task of the leaf: drawings, not a screen ---------- */
+/*
+ * The owner (2026-12-14): the door is drawn as a drawing — a vertical object on a vertical sheet; the isometry of the
+ * door with the balloons of its composition; the nodes larger, two to four on a sheet of their own; the
+ * specification and the list of the millings on sheets of their own, as tables of GOST. Black lines of GOST 2.303,
+ * hatching of GOST 2.306, the draughting type of GOST 2.304, the title blocks of GOST 2.104 (form 1 — the first sheet,
+ * form 2a — the next ones). The kit of the sheet is the furniture's (`uiHooks.tz.g`, tz-gost.js).
  */
-function ddTz(D) {
-  // the library of blanks and the sheet builder are the furniture's: the hook, not an import of furniture (R7)
-  const { HW_TBD, hwBlank, hwNodes, hwPlace, tzSheet } = uiHooks.tz;
+/** Sizes of the sheets of the set, mm. */
+const TZ_A3P = { w: 297, h: 420 },
+  TZ_A3L = { w: 420, h: 297 },
+  TZ_A4 = { w: 210, h: 297 };
+/** The material of a section by its name (GOST 2.306): steel — metal, wood — wood, boards and the rest — non-metal; a filling — no hatching. */
+function ddMatKind(name) {
+  const n = String(name || '').toLowerCase();
+  if (/стал|металл|алюмин/.test(n)) return 'metal';
+  if (/сот|воздух|утепл|пустот/.test(n)) return '';
+  if (/брус|массив|сосн|дуб|бук|ясен|хвойн|lvl|дерев/.test(n)) return 'wood';
+  return 'nonmetal';
+}
+/** A feature of a blank as it is written in the list of the millings: a pocket w × h × depth, a hole Ø and depth. */
+function ddFeatText(f, tzNum) {
+  if (f.t === 'prof') return `Ø${tzNum(f.d)} + паз ${tzNum(f.w)}, профиль ${tzNum(f.len)} R${tzNum(f.r)}, сквозное`;
+  if (f.t === 'hole') return `Ø${tzNum(f.d)}${f.thr ? ', сквозное' : f.dep ? ', глуб. ' + tzNum(f.dep) : ''}`;
+  return `${tzNum(f.w)}×${tzNum(f.h)}${f.dep ? ', глуб. ' + tzNum(f.dep) : ''}`;
+}
+/**
+ * The numbers of the set: the positions of the specification (the parts, then the hardware — the same numbers as the
+ * sheet «Уплотнитель и спецификация»), the features of the leaf in their places, the nodes, the rows of the millings.
+ * @param {any} D result of `doorDrawModel`
+ */
+function ddTzData(D) {
+  const T = uiHooks.tz;
   const { M } = D;
   const leaf = D.parts.find(p => p.key === 'leaf');
   const left = doorHand(M) === 'левое';
@@ -1776,82 +1819,768 @@ function ddTz(D) {
     lEdge = left ? 'R' : 'L';
   const edgeX = e => (e === 'L' ? 0 : w);
   const dir = e => (e === 'L' ? 1 : -1);
-  const rows = [];
-  const rowNo = (re, qty) => {
-    const r = D.hw.find(x => re.test(x.name));
-    if (!r) return 0;
-    rows.push({ no: rows.length + 1, art: HW_TBD, name: r.name, qty: qty != null ? qty : r.q });
-    return rows.length;
+  const hwPos = re => {
+    const i = D.hw.findIndex(x => re.test(x.name));
+    return i < 0 ? 0 : D.parts.length + 1 + i;
+  };
+  const partNo = key => (D.parts.find(p => p.key === key) || {}).no || 0;
+  const pos = {
+    hinge: hwPos(/^Петля/),
+    lock: hwPos(/бэксет|Замок|защёлка|завёртка/i),
+    handle: hwPos(/^Ручка/),
+    cyl: hwPos(/^Цилиндр|^Завёртка/),
+    seal: hwPos(/Уплотнитель/),
+    stop: hwPos(/стопор/i),
+    thr: hwPos(/^Порог/),
+    closer: hwPos(/оводчик/)
   };
   const feats = [],
-    details = [];
+    details = [],
+    mills = [];
   const HM = D.mills.find(m => m.kind === 'hinge' && m.part === 'leaf');
   const LMill = D.mills.find(m => m.kind === 'lock');
   const HDM = D.mills.find(m => m.kind === 'handle');
+  const CYM = D.mills.find(m => m.kind === 'cyl' || m.kind === 'turn');
+  // the frame by the name of its profile: MDF — non-metal, solid wood — wood, the steel frame of an entry door — metal
+  const frM = ddMatKind(M.fr.name) || 'nonmetal';
+  const coreM = ddMatKind((D.build.layers[1] || [''])[0]) === 'metal' ? 'metal' : 'wood';
+  const entry = D.c.mode === 'entry';
+  // every placed feature keeps the text of its blank feature (the same order as the blank's features)
+  const srcs = [];
+  const place = (b, o, part) => {
+    if (b.src && !srcs.includes(b.src)) srcs.push(b.src);
+    const P = T.hwPlace(b, o);
+    P.forEach((g, i) => {
+      g.txt = ddFeatText(b.feats[i], T.tzNum);
+      mills.push({ no: o.no, part, x: g.x, y: g.y, txt: g.txt, label: b.feats[i].label || '' });
+    });
+    feats.push(...P);
+  };
   if (HM) {
-    const no = rowNo(/^Петля/, D.hz.length);
-    const b = hwBlank('door-hinge', HM.d);
-    // the nodes as on the drawings of the makers (Punto, Morelli); a type with no drawing — the plain blank
-    const nv = D.c.mode === 'entry' ? null : hwNodes('door-hinge', HM.d);
-    if (nv) for (const node of nv) details.push({ no, b, node });
-    else details.push({ no, b });
+    const b = T.hwBlank('door-hinge', HM.d);
+    const nv = entry ? null : T.hwNodes('door-hinge', HM.d);
+    if (nv)
+      for (const node of nv)
+        details.push({ no: pos.hinge, b, node, mat: /^(Коробка|Дверная коробка)/.test(node.title) ? frM : coreM });
     for (const m of D.mills.filter(m => m.kind === 'hinge' && m.part === 'leaf' && m.leaf === HM.leaf))
-      feats.push(...hwPlace(b, { x: edgeX(hEdge), y: m.z, ux: dir(hEdge), elev: true, no }));
+      place(b, { x: edgeX(hEdge), y: m.z, ux: dir(hEdge), elev: true, no: pos.hinge }, 'Полотно, петельная кромка');
+    for (const m of D.mills.filter(m => m.kind === 'hinge' && m.part === 'post-h'))
+      for (const f of b.feats.filter(q => q.t === 'rect'))
+        mills.push({
+          no: pos.hinge,
+          part: 'Стойка петлевая',
+          x: null,
+          y: m.z,
+          txt: ddFeatText(f, T.tzNum),
+          label: f.label || ''
+        });
   }
   if (LMill) {
-    const no = rowNo(/бэксет|Замок|защёлка|завёртка/i, 1);
-    const b = hwBlank('door-lock', LMill.d);
+    const b = T.hwBlank('door-lock', LMill.d);
     const lctx = { bs: D.bs, spindle: HDM && HDM.d && HDM.d.spindle };
-    const nl = D.c.mode === 'entry' ? null : hwNodes('door-lock', LMill.d, lctx);
-    if (nl) for (const node of nl) details.push({ no, b, node });
-    else details.push({ no, b });
-    feats.push(...hwPlace(b, { x: edgeX(lEdge), y: LMill.z, ux: dir(lEdge), elev: true, no }));
-    const bk = hwBlank('door-strike', LMill.d),
-      nk = D.c.mode === 'entry' ? null : hwNodes('door-strike', LMill.d);
-    if (nk) for (const node of nk) details.push({ no, b: bk, node });
-    else details.push({ no, b: bk });
+    const nl = entry ? null : T.hwNodes('door-lock', LMill.d, lctx);
+    if (nl) for (const node of nl) details.push({ no: pos.lock, b, node, mat: coreM });
+    place(b, { x: edgeX(lEdge), y: LMill.z, ux: dir(lEdge), elev: true, no: pos.lock }, 'Полотно, замочная кромка');
+    const bk = T.hwBlank('door-strike', LMill.d),
+      nk = entry ? null : T.hwNodes('door-strike', LMill.d);
+    if (nk) for (const node of nk) details.push({ no: pos.lock, b: bk, node, mat: frM });
+    const SK = D.mills.find(m => m.kind === 'strike');
+    if (SK)
+      bk.feats.forEach(f =>
+        mills.push({
+          no: pos.lock,
+          part: 'Стойка притворная',
+          x: null,
+          y: SK.z,
+          txt: ddFeatText(f, T.tzNum),
+          label: f.label || ''
+        })
+      );
   }
   if (HDM) {
-    const no = rowNo(/^Ручка/, 1);
-    const b = hwBlank('door-handle', { handle: HDM.d, lock: LMill && LMill.d });
-    details.push({ no, b });
-    feats.push(...hwPlace(b, { x: edgeX(lEdge) + dir(lEdge) * D.bs, y: HDM.z, ux: dir(lEdge), no }));
+    const b = T.hwBlank('door-handle', { handle: HDM.d, lock: LMill && LMill.d });
+    place(b, { x: edgeX(lEdge) + dir(lEdge) * D.bs, y: HDM.z, ux: dir(lEdge), no: pos.handle }, 'Полотно, пласть');
+    // the cylinder hole is a feature of the handle blank: its own position
+    if (pos.cyl) for (const f of feats) if (f.t === 'prof' && f.no === pos.handle) f.no = pos.cyl;
+    for (const m of mills) if (/профиль/.test(m.txt) && m.no === pos.handle && pos.cyl) m.no = pos.cyl;
   }
-  for (const r of D.hw)
-    if (/Цилиндр|Завёртка/.test(r.name) && !rows.some(x => x.name === r.name))
-      rows.push({
-        no: rows.length + 1,
-        art: HW_TBD,
-        name: r.name,
-        qty: r.q,
-        note: /Цилиндр/.test(r.name) ? `длина L (A+B) по толщине полотна ${leaf.T} мм: ${HW_TBD}` : ''
-      });
-  return tzSheet({
-    // the material of the leaf and the frame with the thickness of the leaf: the field and the stamp read this line
-    mat: `${D.mat} · полотно ${leaf.T} мм`,
-    view: {
-      name: `Полотно ${w} × ${h} × ${leaf.T} мм · вид со стороны открывания`,
-      w,
-      h,
-      feats,
-      marks: [
-        { side: hEdge, text: 'петельная кромка' },
-        { side: lEdge, text: 'замочная кромка' }
-      ]
-    },
+  return {
+    T,
+    G: T.g,
+    M,
+    leaf,
+    left,
+    w,
+    h,
+    hEdge,
+    lEdge,
+    feats,
     details,
-    rows,
-    info: [
-      ['Изделие', D.title],
-      ['Открывание', `${doorHand(M)}, бэксет ручки ${D.bs} мм`],
-      ['Кромка торцов', HW_TBD]
-    ],
-    notes: [
-      'Врезки в торцах полотна — по размерам узлов справа; ответная планка — в стойке коробки.',
-      'Высота — от нижней кромки полотна до оси узла.',
-      'Размеры типовые для выбранной фурнитуры: сверить с паспортом изделия перед фрезеровкой.'
-    ]
+    mills,
+    pos,
+    partNo,
+    HDM,
+    LMill,
+    CYM,
+    frM,
+    srcs,
+    code: `${doorCode(D.e)}.ТЗ`
+  };
+}
+
+/** A position on a drawing (GOST 2.109): the dot on the part, the leader, the shelf with the number (5 mm) and the quantity under it. */
+function ddBalloon(G, x, y, tx, ty, no, right, qty) {
+  const wS = Math.max(7, String(no).length * 3 + 3);
+  const x2 = right ? tx + wS : tx - wS;
+  let s =
+    `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="0.6" fill="#000"/>` +
+    G.gL(x, y, tx, ty, 0.25) +
+    G.gL(tx, ty, x2, ty, 0.25);
+  s += G.gT((tx + x2) / 2, ty - 1, no, 5, 'middle');
+  if (qty) s += G.gT((tx + x2) / 2, ty + 3.6, qty, 2.5, 'middle');
+  return s;
+}
+/** A column of balloons: sorted by the height of their parts so that the leaders do not cross, at least gap apart. */
+function ddBalloonCol(G, A, colX, y0, y1, right, gap = 11) {
+  // every leader would like to fall at about 30° to its shelf: sorted by where that line meets the column, they run side by side
+  const want = a => a.y + Math.abs(colX - a.x) * 0.5;
+  A.sort((a, b) => want(a) - want(b));
+  const ys = [];
+  A.forEach((a, i) => ys.push(Math.max(want(a), i ? ys[i - 1] + gap : y0)));
+  const over = (ys.length ? ys[ys.length - 1] : 0) - y1;
+  if (over > 0) for (let i = 0; i < ys.length; i++) ys[i] = Math.max(y0, ys[i] - over);
+  for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + gap);
+  // two leaders that still cross change their shelves
+  const cross = (p, q, r, t) => {
+    const d = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    return d(p, q, r) * d(p, q, t) < 0 && d(r, t, p) * d(r, t, q) < 0;
+  };
+  for (let it = 0, sw = true; sw && it < 50; it++) {
+    sw = false;
+    for (let i = 0; i < A.length; i++)
+      for (let j = i + 1; j < A.length; j++)
+        if (cross([A[i].x, A[i].y], [colX, ys[i]], [A[j].x, A[j].y], [colX, ys[j]])) {
+          [ys[i], ys[j]] = [ys[j], ys[i]];
+          sw = true;
+        }
+  }
+  return A.map((a, i) => ddBalloon(G, a.x, a.y, colX, ys[i], a.no, right, a.qty)).join('');
+}
+
+/** The view of the leaf from the swing side: the hidden pockets of the edges, the holes, the axes, the heights from the bottom, the balloons, the line of the section. */
+function ddTzLeafView(D, X, bx, by, bw, bh) {
+  const { T, G, w, h, feats, pos } = X;
+  const k = niceK(Math.min(bw / w, bh / h, 1));
+  const pw = w * k,
+    ph = h * k;
+  const ox = bx + (bw - pw) / 2,
+    oy = by + (bh - ph) / 2;
+  const XX = x => ox + x * k,
+    YY = y => oy + ph - y * k;
+  let s = G.gR(ox, oy, pw, ph, G.GL.S);
+  for (const f of feats) {
+    if (f.t === 'rect') {
+      const fw = Math.max(0.6, f.w * k),
+        fh = Math.max(0.6, f.h * k);
+      s += G.gR(XX(f.x) - fw / 2, YY(f.y) - fh / 2, fw, fh, G.GL.s2, '2 1');
+      s += G.gL(XX(f.x) - fw / 2 - 2, YY(f.y), XX(f.x) + fw / 2 + 2, YY(f.y), 0.18, '4 1 1 1');
+    } else if (f.t === 'hole') {
+      const r = Math.max(0.4, (f.d / 2) * k);
+      s += `<circle cx="${XX(f.x).toFixed(2)}" cy="${YY(f.y).toFixed(2)}" r="${r.toFixed(2)}" fill="none" stroke="#000" stroke-width="${escNum(f.thr ? G.GL.S : G.GL.s2)}"${f.thr ? '' : ' stroke-dasharray="1 0.6"'}/>`;
+    } else if (f.t === 'prof') s += T.tzProf(XX(f.x), YY(f.y), k, [f.d, f.len, f.w, f.r], 0.35);
+  }
+  // the axis of the handle and the cylinder (dash-dot)
+  const hf = feats.filter(f => f.t !== 'rect');
+  if (hf.length) {
+    const ax = XX(hf[0].x),
+      ya = Math.min(...hf.map(f => YY(f.y))) - 4,
+      yb = Math.max(...hf.map(f => YY(f.y))) + 6;
+    s += G.gL(ax, ya, ax, yb, 0.18, '4 1 1 1');
+  }
+  // heights from the bottom edge: the hinges at the hinge edge, the handle and the cylinder at the lock edge
+  const hingeLeft = X.hEdge === 'L';
+  const hz = [
+    ...new Set(feats.filter(f => f.no === pos.hinge && f.t === 'rect').map(f => Math.round(f.y * 10) / 10))
+  ].sort((a, b) => a - b);
+  const lz = [...new Set(feats.filter(f => f.t !== 'rect').map(f => Math.round(f.y * 10) / 10))].sort((a, b) => a - b);
+  const side = (zs, onLeft) => {
+    let t = '';
+    const x = onLeft ? ox : ox + pw;
+    zs.forEach((z, i) => {
+      const off = 8 + i * 7;
+      t += T.tzDim(x, YY(0), x, YY(z), onLeft ? -off : off, z, 3.5);
+    });
+    return { t, n: zs.length };
+  };
+  const sh = side(hz, hingeLeft),
+    sl = side(lz, !hingeLeft);
+  s += sh.t + sl.t;
+  const nL = hingeLeft ? sh.n : sl.n,
+    nR = hingeLeft ? sl.n : sh.n;
+  // the overall sizes
+  s += T.tzDim(ox, YY(0), ox, YY(h), -(8 + nL * 7), h, 3.5);
+  s += T.tzDim(ox, YY(0), ox + pw, YY(0), 10, w, 3.5);
+  // the backset: from the lock edge to the axis of the handle, above the holes
+  if (X.HDM) {
+    const xe = hingeLeft ? ox + pw : ox,
+      xh = XX(hingeLeft ? w - D.bs : D.bs);
+    const yt = Math.min(...hf.map(f => YY(f.y))) - 10;
+    s += T.tzDim(Math.min(xe, xh), yt, Math.max(xe, xh), yt, 0, D.bs, 3.5);
+  }
+  // balloons: into the leaf, from the first feature of every position
+  const seen = new Set();
+  const B = [];
+  for (const f of feats) {
+    if (!f.no || seen.has(f.no)) continue;
+    const top = feats.filter(g => g.no === f.no).sort((a, b) => b.y - a.y)[0];
+    seen.add(f.no);
+    const n = f.no === pos.hinge ? hz.length : 0;
+    B.push({ x: XX(top.x), y: YY(top.y), no: f.no, qty: n > 1 ? `${n} шт.` : '' });
+  }
+  // the shelves inside the leaf, a column at each edge: the leaders of one edge do not cross
+  const mid = ox + pw / 2;
+  const BL = B.filter(b => b.x < mid),
+    BR = B.filter(b => b.x >= mid);
+  if (BL.length) s += ddBalloonCol(G, BL, ox + 16, oy + 8, oy + ph - 8, true, 10);
+  if (BR.length) s += ddBalloonCol(G, BR, ox + pw - 16, oy + 8, oy + ph - 8, false, 10);
+  // the line of the section А–А at the axis of the handle (the lock without a handle: its middle)
+  // the section goes through the latch (the middle of the lock): the pocket of the lock and the pocket of the strike in one cut
+  const zc = X.LMill ? X.LMill.z : X.HDM ? X.HDM.z : h / 2;
+  const yc = YY(zc);
+  const xa = ox - (8 + nL * 7) - 18,
+    xb = ox + pw + 8 + nR * 7 + 6;
+  for (const [x0, sg] of [
+    [xa, 1],
+    [xb, -1]
+  ]) {
+    s += G.gL(x0, yc, x0 + sg * 8, yc, 0.8);
+    s += G.gL(x0 + sg * 2, yc, x0 + sg * 2, yc + 7, 0.25);
+    s += `<path d="M${(x0 + sg * 2).toFixed(2)},${(yc + 9).toFixed(2)} L${(x0 + sg * 2 - 0.9).toFixed(2)},${(yc + 5.5).toFixed(2)} L${(x0 + sg * 2 + 0.9).toFixed(2)},${(yc + 5.5).toFixed(2)}Z" fill="#000"/>`;
+    s += G.gT(x0 + sg * 6, yc + 8, 'А', 5, 'middle');
+  }
+  return { svg: s, k, zc };
+}
+
+/** The section А–А of the door in plan at the axis of the handle: the frame, the casings, the leaf by its layers with the pocket of the lock and the hole of the handle, broken in the middle. */
+function ddTzSection(D, X, x0, y0, bw, zc) {
+  const { G, M } = X;
+  const W = M.W;
+  const l = M.leaves.find(q => q.act) || M.leaves[0];
+  const polys = [];
+  const addP = (pts, mat, lockPost) => polys.push({ pts: pts.map(p => [p[0], M.Dm(p[1])]), mat, lockPost });
+  const mirror = pts => pts.map(p => [W - p[0], p[1]]);
+  const fm = X.frM;
+  const lockLeft0 = l.dir < 0;
+  addP(M.frPts, fm, lockLeft0 && M.leaves.length === 1);
+  addP(mirror(M.frPts), fm, !lockLeft0 && M.leaves.length === 1);
+  if (M.ext) {
+    const m = ddMatKind(M.ext.prof.name);
+    addP(M.ext.pts, m);
+    addP(mirror(M.ext.pts), m);
+  }
+  for (const cs of [M.casA, M.casB])
+    if (cs) {
+      const m = ddMatKind(cs.prof.name);
+      addP(cs.pts, m);
+      addP(mirror(cs.pts), m);
+    }
+  let sL = 1e9,
+    sR = -1e9,
+    dLo = 1e9,
+    dHi = -1e9;
+  for (const P of polys)
+    for (const [s0, d0] of P.pts) {
+      sL = Math.min(sL, s0);
+      sR = Math.max(sR, s0);
+      dLo = Math.min(dLo, d0);
+      dHi = Math.max(dHi, d0);
+    }
+  dLo = Math.min(dLo, l.dlo);
+  dHi = Math.max(dHi, l.dhi);
+  const lockLeft = l.dir < 0;
+  // the break: the hinge side to 130 past the leaf edge, the lock side from 200 before it
+  const aEnd = M.leaves[0].sa + (lockLeft ? 200 : 130),
+    bBeg = M.leaves[M.leaves.length - 1].sb - (lockLeft ? 130 : 200);
+  const lenA = aEnd - sL,
+    lenB = sR - bBeg,
+    gap = 12;
+  const inv = [5, 10, 15, 20].find(v => (lenA + lenB) / v + gap <= bw) || 20;
+  const k = 1 / inv;
+  const totW = (lenA + lenB) * k + gap;
+  const xL = x0 + (bw - totW) / 2;
+  const XS = s0 => (s0 <= aEnd + 1e-6 ? xL + (s0 - sL) * k : xL + lenA * k + gap + (s0 - bBeg) * k);
+  const YD = d0 => y0 + (d0 - dLo) * k;
+  let s = G.gT(xL + totW / 2, y0 - 6, `А–А (1:${inv})`, 5, 'middle');
+  // the pocket of the strike in the lock-side post: the plate recess and the pocket of the latch, on the face towards the leaf edge
+  const LMd = X.LMill && X.LMill.d;
+  const into = lockLeft ? -1 : 1;
+  const dmid = (l.dhi + l.dlo) / 2;
+  const edge = lockLeft ? l.sa : l.sb;
+  // the face of the jamb opposite the leaf edge: the edge of the post along d at the middle of the leaf, nearest the leaf edge
+  let face = null;
+  for (const P of polys)
+    if (P.lockPost)
+      P.pts.forEach((A, i) => {
+        const B = P.pts[(i + 1) % P.pts.length];
+        if (Math.abs(A[0] - B[0]) > 0.3 || (A[0] - edge) * into < -0.5) return;
+        // the outer face of the post (nothing of the post beyond it) is not where the strike goes
+        if (!P.pts.some(q => (q[0] - A[0]) * into > 1)) return;
+        if (Math.min(A[1], B[1]) > dmid || Math.max(A[1], B[1]) < dmid) return;
+        if (face == null || Math.abs(A[0] - edge) < Math.abs(face - edge)) face = A[0];
+      });
+  const strikeSteps =
+    LMd && LMd.strike && LMd.pocket
+      ? [
+          [LMd.strike[0], LMd.strike[2]],
+          [LMd.pocket[0], LMd.strike[2] + LMd.pocket[2]]
+        ].sort((p, q) => q[0] - p[0])
+      : [];
+  for (const P of polys) {
+    const pts = P.pts.map(([a, b]) => [XS(a), YD(b)]);
+    // does the face of this post towards the leaf lie on `face` (an edge along d there)?
+    const onFace =
+      face != null &&
+      P.lockPost &&
+      strikeSteps.length &&
+      P.pts.some((A, i) => Math.abs(A[0] - face) < 0.6 && Math.abs(P.pts[(i + 1) % P.pts.length][0] - face) < 0.6);
+    if (!onFace) {
+      if (P.mat) s += G.gHatch([pts], P.mat, { step: 1.4 });
+      s += G.gPoly(pts, G.GL.S);
+      continue;
+    }
+    // the stepped outline of the pocket (the widest and shallowest first), cut out of the hatching and out of the outline of the face
+    const [w0] = strikeSteps[0];
+    const notch = [[face - into * 1, dmid - w0 / 2]];
+    let prev = 0;
+    for (const [w, dep] of strikeSteps) {
+      notch.push([face + into * prev, dmid - w / 2], [face + into * dep, dmid - w / 2]);
+      prev = dep;
+    }
+    const back = [];
+    prev = 0;
+    for (const [w, dep] of strikeSteps) {
+      back.unshift([face + into * dep, dmid + w / 2], [face + into * prev, dmid + w / 2]);
+      prev = dep;
+    }
+    notch.push(...back, [face - into * 1, dmid + w0 / 2]);
+    const hole = notch.map(([a, b]) => [XS(a), YD(b)]);
+    if (P.mat) s += G.gHatch([pts], P.mat, { step: 1.4, holes: [hole] });
+    // the outline: every edge, the one on the face broken at the mouth of the pocket
+    for (let i = 0; i < P.pts.length; i++) {
+      const A = P.pts[i],
+        B = P.pts[(i + 1) % P.pts.length];
+      if (Math.abs(A[0] - face) < 0.6 && Math.abs(B[0] - face) < 0.6) {
+        const lo = Math.min(A[1], B[1]),
+          hi = Math.max(A[1], B[1]);
+        const m0 = dmid - w0 / 2,
+          m1 = dmid + w0 / 2;
+        if (m0 > lo) s += G.gL(XS(face), YD(lo), XS(face), YD(Math.min(m0, hi)), G.GL.S);
+        if (m1 < hi) s += G.gL(XS(face), YD(Math.max(m1, lo)), XS(face), YD(hi), G.GL.S);
+      } else s += G.gL(XS(A[0]), YD(A[1]), XS(B[0]), YD(B[1]), G.GL.S);
+    }
+    s += G.gPath(hole.slice(1, -1), G.GL.S);
+  }
+  // the leaf by its layers, every fragment closed by a wavy break line
+  const lay = D.build.layers;
+  const th = l.dhi - l.dlo;
+  const tot = lay.reduce((a, x) => a + x[1], 0) || th;
+  const free = l.dir > 0 ? l.sb : l.sa;
+  const LM = X.LMill && X.LMill.d;
+  const spD0 = X.HDM && X.HDM.d ? X.HDM.d.spindle || 20 : 0;
+  // the hole of the handle is cut only where the plane of the section goes through it; otherwise its axis is shown
+  const spD = spD0 && Math.abs(X.HDM.z - zc) < spD0 / 2 ? spD0 : 0;
+  const hx = free - l.dir * D.bs;
+  const wave = (x, ya, yb) => {
+    const pts = [];
+    for (let i = 0; i <= 8; i++) {
+      const y = ya + ((yb - ya) * i) / 8;
+      pts.push([x + Math.sin(((y - y0) / 6) * Math.PI) * 1.1, y]);
+    }
+    return pts;
+  };
+  for (const lf of M.leaves) {
+    const frags = [
+      [lf.sa, Math.min(lf.sb, aEnd), lf.sa < aEnd],
+      [Math.max(lf.sa, bBeg), lf.sb, lf.sb > bBeg]
+    ];
+    let dd = lf.dhi;
+    lay.forEach(([name, t], li) => {
+      const t1 = (t / tot) * th;
+      const da = dd - t1,
+        db = dd;
+      dd = da;
+      const core = li > 0 && li < lay.length - 1;
+      for (const [a, b, on] of frags) {
+        if (!on || b - a < 1) continue;
+        const ya = YD(da),
+          yb = YD(db);
+        const breakR = b < lf.sb - 1,
+          breakL = a > lf.sa + 1;
+        const xa = XS(a),
+          xb = XS(b);
+        const left = breakL
+          ? wave(xa, yb, ya)
+          : [
+              [xa, yb],
+              [xa, ya]
+            ];
+        const right = breakR
+          ? wave(xb, ya, yb)
+          : [
+              [xb, ya],
+              [xb, yb]
+            ];
+        const outline = [...left, ...right];
+        // the holes: the spindle of the handle through the leaf; the pocket of the lock in the core at the free edge
+        const holes = [];
+        if (spD && lf === l && hx > a && hx < b)
+          holes.push([
+            [XS(hx - spD / 2), YD(da) - 1],
+            [XS(hx + spD / 2), YD(da) - 1],
+            [XS(hx + spD / 2), YD(db) + 1],
+            [XS(hx - spD / 2), YD(db) + 1]
+          ]);
+        if (LM && lf === l && core) {
+          const dm = (lf.dhi + lf.dlo) / 2;
+          for (const [wq, dep] of [
+            [LM.face[0], LM.face[2]],
+            [LM.body[0], LM.body[2]]
+          ]) {
+            const s0 = free + l.dir * 1,
+              s1 = free - l.dir * dep;
+            if ((s0 > a && s0 < b) || (s1 > a && s1 < b))
+              holes.push([
+                [XS(Math.min(s0, s1)), YD(dm - wq / 2)],
+                [XS(Math.max(s0, s1)), YD(dm - wq / 2)],
+                [XS(Math.max(s0, s1)), YD(dm + wq / 2)],
+                [XS(Math.min(s0, s1)), YD(dm + wq / 2)]
+              ]);
+          }
+        }
+        let m = ddMatKind(name);
+        // the core of a framed leaf: the bars at the edges (wood), the filling between them; the block of the lock at the free edge
+        if (core && !m && D.build.bar) {
+          const bar = D.build.bar;
+          const blocks = [
+            [lf.sa, lf.sa + (lf === l && l.dir < 0 && LM ? Math.max(bar, LM.body[2] + 15) : bar)],
+            [lf.sb - (lf === l && l.dir > 0 && LM ? Math.max(bar, LM.body[2] + 15) : bar), lf.sb]
+          ];
+          for (const [p0, p1] of blocks) {
+            const q0 = Math.max(p0, a),
+              q1 = Math.min(p1, b);
+            if (q1 - q0 < 1) continue;
+            const pts = [
+              [XS(q0), yb],
+              [XS(q0), ya],
+              [XS(q1), ya],
+              [XS(q1), yb]
+            ];
+            s += G.gHatch([pts], 'wood', { holes, step: 1.3 });
+            s += G.gL(XS(q0), ya, XS(q0), yb, G.GL.s2) + G.gL(XS(q1), ya, XS(q1), yb, G.GL.s2);
+          }
+        } else if (m) s += G.gHatch([outline], m, { holes, step: 1.3 });
+        s += G.gPath(left, breakL ? 0.25 : G.GL.S) + G.gPath(right, breakR ? 0.25 : G.GL.S);
+        s += G.gL(xa, ya, xb, ya, G.GL.S) + G.gL(xa, yb, xb, yb, G.GL.S);
+        for (const H of holes) s += G.gPoly(H, G.GL.S);
+      }
+    });
+  }
+  // the lock body in its pocket (a bought item is not cut: its outline) and the sizes: the thickness, the backset
+  if (LM && X.HDM) {
+    const dm = (l.dhi + l.dlo) / 2;
+    const s0 = free,
+      s1 = free - l.dir * (LM.body[2] - 2);
+    s += G.gR(
+      Math.min(XS(s0), XS(s1)),
+      YD(dm - LM.body[0] / 2 + 1),
+      Math.abs(XS(s1) - XS(s0)),
+      (LM.body[0] - 2) * k,
+      0.25
+    );
+  }
+  const xf = XS(free);
+  if (X.HDM && !spD) s += G.gL(XS(hx), YD(l.dlo) - 3, XS(hx), YD(l.dhi) + 3, 0.18, G.GL.axis);
+  // the thickness of the leaf at the break of the hinge-side fragment, clear of the lock
+  const xt = XS(l.dir > 0 ? aEnd : bBeg) + (l.dir > 0 ? -8 : 8);
+  s += X.T.tzDim(xt, YD(l.dhi), xt, YD(l.dlo), 0, th, 3.5);
+  if (X.HDM) s += X.T.tzDim(Math.min(xf, XS(hx)), YD(dLo) - 4, Math.max(xf, XS(hx)), YD(dLo) - 4, 0, D.bs, 3.5);
+  s +=
+    G.gT(xL, YD(dHi) + 7, 'Сторона открывания', 2.5) +
+    G.gT(
+      xL + totW,
+      YD(dHi) + 7,
+      `сечение по оси ${X.LMill ? 'защёлки' : 'ручки'}: ${X.T.tzNum(zc)} от низа полотна`,
+      2.5,
+      'end'
+    );
+  return { svg: s, inv, h: (dHi - dLo) * k + 14 };
+}
+
+/** The isometry of the door (GOST 2.317, reduced: 1 along the axes) from its 3D: the visible lines and the balloons of the composition. */
+function ddTzIso(D, X, bx, by, bw, bh) {
+  const { G, M, pos } = X;
+  const hook = uiHooks.axoLines;
+  const e = D.e;
+  if (!hook) return { svg: '', k: 0, n: 0 };
+  // the eye in front of the swing side, to the right and above: R, U, E in (s, d, z); then in the world
+  const r2 = Math.SQRT1_2,
+    r6 = 1 / Math.sqrt(6),
+    r3 = 1 / Math.sqrt(3);
+  const loc = { R: [r2, -r2, 0], U: [-r6, -r6, 2 * r6], E: [r3, r3, r3] };
+  const W3 = ([a, b, c]) => [a * M.u.x + b * M.nA.x, a * M.u.y + b * M.nA.y, c];
+  const V = { R: W3(loc.R), U: W3(loc.U), E: W3(loc.E), cells: 1800 };
+  const closed = { ...e, cfg: { ...e.cfg, open: 0 } };
+  const L = hook(closed, V);
+  if (!L || !L.seg.length) return { svg: '', k: 0, n: 0 };
+  const KR = Math.sqrt(1.5); // the reduced isometry: the axes at their true length
+  const seg = L.seg;
+  let x0 = 1e9,
+    y0 = 1e9,
+    x1 = -1e9,
+    y1 = -1e9;
+  for (let i = 0; i < seg.length; i += 2) {
+    x0 = Math.min(x0, seg[i]);
+    x1 = Math.max(x1, seg[i]);
+    y0 = Math.min(y0, seg[i + 1]);
+    y1 = Math.max(y1, seg[i + 1]);
+  }
+  const k = niceK(Math.min((bw - 40) / ((x1 - x0) * KR), bh / ((y1 - y0) * KR), 1));
+  const kk = k * KR;
+  const ox = bx + 20 + (bw - 40 - (x1 - x0) * kk) / 2 - x0 * kk,
+    oy = by + (bh - (y1 - y0) * kk) / 2 + y1 * kk;
+  const PX = x => ox + x * kk,
+    PY = y => oy - y * kk;
+  let s = '';
+  // the visible contour: one path of moves and lines (thousands of segments)
+  let d = '';
+  for (let i = 0; i < seg.length; i += 4)
+    d += `M${PX(seg[i]).toFixed(2)} ${PY(seg[i + 1]).toFixed(2)}L${PX(seg[i + 2]).toFixed(2)} ${PY(seg[i + 3]).toFixed(2)}`;
+  s += '<path d="' + d + '" fill="none" stroke="#000" stroke-width="0.35" stroke-linecap="round"/>';
+  // balloons: the hardware at its places (the numbers of the model), the other parts at the centres of their 3D
+  const z0 = (M.I.w && M.I.w.z) || 0;
+  // a floor stop stands on the floor in front of the door where the open leaf meets it (as in 3D): a patch of the floor under it, thin lines
+  {
+    const st = L.parts.find(q => /^Стопор/.test(q.tag));
+    if (st && st.tag === 'Стопор') {
+      const ax = [M.u.x * V.R[0] + M.u.y * V.R[1], M.u.x * V.U[0] + M.u.y * V.U[1]],
+        ay = [M.nA.x * V.R[0] + M.nA.y * V.R[1], M.nA.x * V.U[0] + M.nA.y * V.U[1]];
+      const bx = (st.x0 + st.x1) / 2,
+        by = st.y0 + 0.25 * (st.y1 - st.y0);
+      const c = (i, j) => [PX(bx + (ax[0] * i + ay[0] * j) * 90), PY(by + (ax[1] * i + ay[1] * j) * 90)];
+      const q = [c(-1, -1), c(1, -1), c(1, 1), c(-1, 1)];
+      for (let k = 0; k < 4; k++) s += G.gL(q[k][0], q[k][1], q[(k + 1) % 4][0], q[(k + 1) % 4][1], 0.18);
+    }
+  }
+  const P3 = (s0, d0, z) => {
+    const p = M.Wp(s0, d0);
+    const q = [p.x, p.y, z + z0];
+    return [PX(q[0] * V.R[0] + q[1] * V.R[1] + q[2] * V.R[2]), PY(q[0] * V.U[0] + q[1] * V.U[1] + q[2] * V.U[2])];
+  };
+  const tags = new Map(L.parts.map(p => [p.tag, p]));
+  const has = re => [...tags.keys()].some(t => re.test(t));
+  const l = M.leaves.find(q => q.act) || M.leaves[0];
+  const free = l.dir > 0 ? l.sb : l.sa;
+  const A = [];
+  const add = (no, p, qty) => no && !A.some(a => a.no === no) && A.push({ no, x: p[0], y: p[1], qty });
+  if (has(/^Петл/) && pos.hinge)
+    add(pos.hinge, P3(l.hs, l.dhi, Math.max(...D.hz)), `${D.hw.find(h => /^Петля/.test(h.name)).q} шт.`);
+  if (X.HDM && has(/Ручк/)) add(pos.handle, P3(free - l.dir * (D.bs + 60), l.dhi + 55, M.zb + X.HDM.z));
+  if (X.CYM && pos.cyl) add(pos.cyl, P3(free - l.dir * D.bs, l.dhi + 2, M.zb + X.CYM.z));
+  if (X.LMill && has(/^Замок/)) add(pos.lock, P3(free, (l.dhi + l.dlo) / 2, M.zb + X.LMill.z + 60));
+  const byTag = (re, no, qty) => {
+    const p = [...tags.values()].find(q => re.test(q.tag));
+    if (p && no) add(no, [PX(p.x), PY(p.y)], qty);
+  };
+  // the frame, the casings, the extensions: on the front of the far post (the right one in the picture), two thirds up
+  const H3 = M.H * 0.68;
+  const front = pts => {
+    const dm = Math.max(...pts.map(p => M.Dm(p[1])));
+    const at = pts.filter(p => Math.abs(M.Dm(p[1]) - dm) < 0.5);
+    return [(Math.min(...at.map(p => p[0])) + Math.max(...at.map(p => p[0]))) / 2, dm];
+  };
+  const onRight = (pts, z, no) => {
+    if (!no) return;
+    const [s0, d0] = front(pts);
+    add(no, P3(M.W - s0, d0, z));
+  };
+  if (has(/^Наличник/) && M.casA) onRight(M.casA.pts, H3, X.partNo('cas-v'));
+  if (has(/^Коробка/)) onRight(M.frPts, H3 - 260, X.partNo('post-h'));
+  // the extensions are on the far side of the wall: not seen in this view, no balloon
+  if (has(/Уплотн/) && pos.seal) add(pos.seal, P3(M.W - M.Lx + 3, M.Dm(M.Ly) - 4, M.H * 0.4));
+  byTag(/Уплотн/, pos.seal);
+  byTag(/Стопор/, pos.stop);
+  byTag(/^Порог/, pos.thr);
+  byTag(/Доводчик/, pos.closer);
+  // the leaf: in its upper third, clear of the handle and the cylinder
+  if (has(/^Полотно/))
+    add(X.partNo('leaf'), P3((l.sa + l.sb) / 2 + l.dir * l.w * 0.12, l.dhi, M.zb + (M.zt - M.zb) * 0.8));
+  byTag(/^Коробка/, X.partNo('post-h'));
+  byTag(/^Наличник/, X.partNo('cas-v'));
+  const cx = (PX(x0) + PX(x1)) / 2;
+  const Lf = A.filter(a => a.x < cx),
+    Rt = A.filter(a => a.x >= cx);
+  s += ddBalloonCol(G, Lf, Math.min(bx + 12, PX(x0) - 4), by + 6, by + bh - 4, false);
+  s += ddBalloonCol(G, Rt, Math.max(bx + bw - 12, PX(x1) + 4), by + 6, by + bh - 4, true);
+  return { svg: s, k, n: A.length, nos: A.map(a => a.no) };
+}
+
+/** Sheet 1 of the set (A3 upright, form 1): the leaf, the section А–А, the isometry with the balloons, the technical requirements. */
+function ddTzMain(D, X) {
+  const { G } = X;
+  const V = ddTzLeafView(D, X, 52, 34, 92, 238);
+  let s = V.svg;
+  const I = ddTzIso(D, X, 160, 26, 128, 262);
+  s += I.svg;
+  const SEC = ddTzSection(D, X, 24, 306, 262, V.zc);
+  s += SEC.svg;
+  // the technical requirements, above the title block on the left
+  const req = [
+    'Размеры для справок по полотну — по паспорту производителя полотна.',
+    'Высоты врезок — от нижней кромки полотна до оси узла; узлы — листы «Узлы врезки».',
+    'Размеры врезок типовые для выбранной фурнитуры; сверить с паспортом изделия до фрезеровки.',
+    'Позиции — по спецификации; координаты — по ведомости фрезеровок.'
+  ];
+  let y = 364;
+  req.forEach((t, i) =>
+    G.gWrap(`${i + 1}. ${t}`, 44).forEach((ln, j) => {
+      if (y < 413) s += G.gT(24 + (j ? 3 : 0), y, ln, 2.5);
+      y += 3.6;
+    })
+  );
+  return { body: s, scale: fdScale(V.k), iso: I };
+}
+
+/** Sheets of the nodes (A3 landscape, form 2a): up to four nodes a sheet, two by two, at 1:1 or 1:2 where they fit. */
+function ddTzNodes(D, X) {
+  const cells = X.details.filter(q => q.node);
+  const pages = [];
+  for (let i = 0; i < cells.length; i += 4) pages.push(cells.slice(i, i + 4));
+  return pages.map(pg => () => {
+    let s = '';
+    const inv = [];
+    pg.forEach((c, j) => {
+      const cx = 26 + (j % 2) * 194,
+        cy = 20 + Math.floor(j / 2) * 130;
+      const r = X.T.tzNodeCell({ ...c, tag: `Узел ${c.no ? 'поз. ' + c.no : ''}`.trim() }, cx, cy, 186, 126);
+      s += r.svg;
+      inv.push(r.inv);
+    });
+    const worst = Math.max(...inv);
+    return { body: s, scale: `1:${String(worst).replace('.', ',')}`, inv };
   });
+}
+
+/** The specification of the door (GOST 2.106): documentation, parts, other items, materials — sheets A4 upright, form 2a. */
+function ddTzSpecRows(D, X) {
+  const rows = [{ sec: 'Документация' }, { c: ['A3', '', '', X.code, 'Технологическое задание на полотно', '', ''] }];
+  rows.push({ sec: 'Детали' });
+  for (const p of D.parts)
+    rows.push({
+      // a part without its own drawing: the size and the material in the name (GOST 2.106)
+      c: ['', '', p.no, '', `${p.name} ${p.L}×${p.B}×${p.T}${p.mat ? ', ' + p.mat : ''}`, p.qty, '']
+    });
+  const items = D.hw.map((h, i) => ({ h, no: D.parts.length + 1 + i })).filter(q => q.h.u !== 'м');
+  const mats = D.hw.map((h, i) => ({ h, no: D.parts.length + 1 + i })).filter(q => q.h.u === 'м');
+  if (items.length) rows.push({ sec: 'Прочие изделия' });
+  const leaf = X.leaf;
+  for (const { h, no } of items)
+    rows.push({
+      c: [
+        '',
+        '',
+        no,
+        '',
+        h.name,
+        h.q,
+        /^Цилиндр/.test(h.name) ? `L (A+B) по полотну ${leaf.T}: уточнить` : 'артикул уточнить'
+      ]
+    });
+  if (mats.length) rows.push({ sec: 'Материалы' });
+  for (const { h, no } of mats) rows.push({ c: ['', '', no, '', h.name, String(h.q).replace('.', ','), 'м'] });
+  return rows;
+}
+/** The rows of the list of the millings: every feature with its place (from the lower corner of the leaf seen from the swing side). */
+function ddTzMillRows(X) {
+  return X.mills.map(m => ({
+    c: [m.no || '', m.part, m.x == null ? '—' : X.T.tzNum(m.x), X.T.tzNum(m.y), m.txt, m.label || '']
+  }));
+}
+const MILL_COLS = [
+  { n: 'Поз.', w: 10, a: 'middle' },
+  { n: 'Деталь, место', w: 52 },
+  { n: 'X', w: 15, a: 'middle' },
+  { n: 'Y', w: 15, a: 'middle' },
+  { n: 'Выборка, отверстие\n(ш × д, глубина)', w: 65 },
+  { n: 'Примечание', w: 28 }
+];
+/** Tables split into A4 sheets: the first one under its heading, every next one from the top of the frame. */
+function ddTzTables(X, cols, rows, title, note) {
+  const G = X.G;
+  const out = [];
+  let rest = rows;
+  let first = true;
+  do {
+    // below the box of the designation (graph 26); the specification has no heading of its own (GOST 2.106)
+    const y0 = first && title ? 30 : 22;
+    const r = G.gTable(cols, rest, { x: 20, y: y0, yMax: 297 - 5 - 15 - 2, secCol: 4 });
+    let body =
+      (title
+        ? first
+          ? G.gT(150, 26, title, 5, 'middle')
+          : G.gT(150, 18, `Продолжение. ${title}`, 3.5, 'middle')
+        : '') + r.svg;
+    if (!r.rest.length && note)
+      G.gWrap(note, 100).forEach((l, i) => (body += G.gT(22, r.bottom + 6 + i * 4.2, l, 2.5)));
+    out.push(body);
+    if (r.rest.length === rest.length) break;
+    rest = r.rest;
+    first = false;
+  } while (rest.length);
+  return out;
+}
+
+/**
+ * The sheets of the technical task of the leaf: the drawing of the leaf with the isometry (A3 upright), the nodes
+ * (A3 landscape, up to four a sheet), the specification and the list of the millings (A4 upright).
+ * @param {any} D result of `doorDrawModel`
+ * @returns {{n:string, size:{w:number,h:number}, form:1|'2a', f:()=>{body:string, scale:string}}[]}
+ */
+function ddTzSet(D) {
+  const X = ddTzData(D);
+  const out = [{ n: 'ТЗ: полотно и фурнитура', size: TZ_A3P, form: 1, f: () => ddTzMain(D, X), X }];
+  const np = ddTzNodes(D, X);
+  np.forEach((f, i) =>
+    out.push({ n: `ТЗ: узлы врезки${np.length > 1 ? ' ' + (i + 1) : ''}`, size: TZ_A3L, form: '2a', f, X })
+  );
+  const sp = ddTzTables(X, X.G.SPEC_COLS, ddTzSpecRows(D, X), '');
+  sp.forEach((b, i) =>
+    out.push({
+      n: `ТЗ: спецификация${sp.length > 1 ? ' ' + (i + 1) : ''}`,
+      size: TZ_A4,
+      form: '2a',
+      f: () => ({ body: b, scale: '—' }),
+      X
+    })
+  );
+  const ml = ddTzTables(
+    X,
+    MILL_COLS,
+    ddTzMillRows(X),
+    'Ведомость фрезеровок',
+    'X — от левой кромки полотна, Y — от нижней (вид со стороны открывания); для стоек коробки Y — от пола. Глубина — от кромки или пласти. ' +
+      'Источники размеров: ' +
+      [...new Set(X.details.map(q => q.b.src).concat(X.srcs))].join('; ')
+  );
+  ml.forEach((b, i) =>
+    out.push({
+      n: `ТЗ: ведомость фрезеровок${ml.length > 1 ? ' ' + (i + 1) : ''}`,
+      size: TZ_A4,
+      form: '2a',
+      f: () => ({ body: b, scale: '—' }),
+      X
+    })
+  );
+  return out;
 }
 
 /* ---------- sheet 7: exploded assembly ---------- */
@@ -2033,7 +2762,7 @@ function ddAssembly(D) {
   return { body: s, scale: '—' };
 }
 
-/** Sheets of the door drawing set (the same dialog as the furniture drawings). */
+/** Sheets of the door drawing set (the same dialog as the furniture drawings); every sheet knows its paper (`w`, `h`, mm). */
 export function doorSheets(D) {
   const out = [{ n: 'Эскиз', f: () => ddSketch(D) }];
   D.M.leaves.forEach((l, i) =>
@@ -2041,23 +2770,62 @@ export function doorSheets(D) {
   );
   out.push({ n: 'Коробка', f: () => ddFrame(D) });
   out.push({ n: 'Доборы и наличники', f: () => ddTrim(D) });
-  const mp = ddMills(D).pages;
-  for (let i = 0; i < mp; i++) out.push({ n: `Узлы врезки${mp > 1 ? ' ' + (i + 1) : ''}`, f: () => ddMills(D, i) });
-  out.push({ n: 'ТЗ: полотно и фурнитура', f: () => ddTz(D), tz: true });
+  // the technical task of the leaf: its own sheets of drawings (upright, landscape, A4) with the title blocks of GOST 2.104
+  const tz = uiHooks.tz ? ddTzSet(D) : [];
+  // the old sheet of the millings repeats the nodes of the technical task: kept only where the task has no nodes (an entry door)
+  if (!tz.some(q => /узлы врезки/.test(q.n))) {
+    const mp = ddMills(D).pages;
+    for (let i = 0; i < mp; i++) out.push({ n: `Узлы врезки${mp > 1 ? ' ' + (i + 1) : ''}`, f: () => ddMills(D, i) });
+  }
+  out.push(...tz.map(q => ({ ...q, tz: true })));
   out.push({ n: 'Уплотнитель и спецификация', f: () => ddSpec(D) });
   out.push({ n: 'Схема сборки', f: () => ddAssembly(D) });
   return out.map((sh, i, arr) => ({
     n: sh.n,
+    w: sh.size ? sh.size.w : 420,
+    h: sh.size ? sh.size.h : 297,
     svg: () => {
       const r = sh.f();
-      // the sheet of the technical task is the common one of the doors, the glass and the furniture: the type of the frame set, not the italic
-      if (sh.tz)
-        return (
-          '<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297"><rect width="420" height="297" fill="#fff"/>' +
-          r.body +
-          fdFrame({ ...D, e: { name: doorCode(D.e) }, mat: r.mat }, D.title, sh.n, i + 1, arr.length, r.scale) +
-          '</svg>'
+      const G = uiHooks.tz && uiHooks.tz.g;
+      if (sh.tz) {
+        // a drawing: the draughting type in every text, the frame of the format, form 1 on the first sheet of the task
+        const fr = G.gFrame({
+          w: sh.size.w,
+          h: sh.size.h,
+          form: sh.form,
+          code: sh.X.code,
+          title: D.title,
+          name: 'Технологическое задание на полотно',
+          mat: `${D.mat} · полотно ${sh.X.leaf.T} мм`,
+          no: i + 1,
+          tot: arr.length,
+          scale: r.scale
+        });
+        return G.gSvg(sh.size.w, sh.size.h, r.body, fr).replace(
+          /font-family="IBM Plex Sans, Arial, sans-serif"/g,
+          G.GOST_FONT
         );
+      }
+      if (G) {
+        // the other sheets of the door are drawings too: the frame of GOST 2.104 (form 1 on the sketch — the first sheet,
+        // form 2a on the next ones), black lines, no fills of colour, the draughting type; the body moves down clear of graph 26
+        const fr = G.gFrame({
+          w: 420,
+          h: 297,
+          form: i === 0 ? 1 : '2a',
+          code: doorCode(D.e),
+          title: D.title,
+          name: sh.n,
+          mat: D.mat,
+          no: i + 1,
+          tot: arr.length,
+          scale: r.scale
+        });
+        return G.gSvg(420, 297, '<g transform="translate(0 12)">' + ddInk(r.body) + '</g>', fr)
+          .replace(/font-family="IBM Plex Sans, Arial, sans-serif"/g, G.GOST_FONT)
+          .split(DD_FONT)
+          .join(G.GOST_FONT);
+      }
       // the door sheets are lettered in the draughting italic, like the sketches the factories take
       return `<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297"><rect width="420" height="297" fill="#fff"/>${r.body}${fdFrame({ ...D, e: { name: doorCode(D.e) } }, D.title, sh.n, i + 1, arr.length, r.scale)}</svg>`.replace(
         /font-family="IBM Plex Sans, Arial, sans-serif"/g,
@@ -2065,5 +2833,27 @@ export function doorSheets(D) {
       );
     }
   }));
+}
+/**
+ * The ink of a drawing: every line black; a fill of colour — white (it still hides what is behind it in a scheme) or
+ * black where it was dark (a thin section); texts black, not bold. Hatching patterns keep their lines, in black.
+ * @param {string} svg the body of a sheet
+ * @returns {string}
+ */
+function ddInk(svg) {
+  const lum = h => {
+    const x = h.length === 4 ? h.slice(1).replace(/./g, c => c + c) : h.slice(1);
+    const v = parseInt(x, 16);
+    return (0.2126 * ((v >> 16) & 255) + 0.7152 * ((v >> 8) & 255) + 0.0722 * (v & 255)) / 255;
+  };
+  return svg
+    .replace(/<text\b[^>]*>/g, t =>
+      t.replace(/ fill="#[0-9a-fA-F]{3,6}"/g, ' fill="#000"').replace(/ font-weight="\d+"/g, '')
+    )
+    .replace(/stroke="#[0-9a-fA-F]{3,6}"/g, 'stroke="#000"')
+    .replace(/fill="(#[0-9a-fA-F]{3,6})"/g, (m, c) =>
+      /^#(000|000000)$/i.test(c) ? m : lum(c) < 0.3 ? 'fill="#000"' : 'fill="#fff"'
+    )
+    .replace(/ (?:fill|stroke)-opacity="[\d.]+"/g, '');
 }
 const ddEsc = esc;

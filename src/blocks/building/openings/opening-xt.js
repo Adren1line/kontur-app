@@ -17,6 +17,7 @@ import { buildDoor3, buildWin3 } from '../../view3d/index.js';
 import { getProf } from '../walls/profiles.js';
 import { isFramedType, typeOf } from '../walls/wall-types.js';
 import { RFK, byId, opInfo } from '../walls/walls.js';
+import { doorHwPlan, doorModelsReady } from './door-models.js';
 import { defDoorCfg, defEntry } from './doors.js';
 import { bindCfg, doorPanel, winPanel } from './opening-panels.js';
 import {
@@ -94,7 +95,25 @@ const hostedOpening = {
             c.casing && getProf(c.casing.prof, 'casing')
           ]
         : 0;
-    return [e.type, e.t, e.w, e.h, e.sill, e.flip, e.hand, w.a, w.b, w.th, w.z, c, pr, w.fa, w.fb];
+    // the door is rebuilt when a file of its hardware models arrives (door-models.js)
+    return [
+      e.type,
+      e.t,
+      e.w,
+      e.h,
+      e.sill,
+      e.flip,
+      e.hand,
+      w.a,
+      w.b,
+      w.th,
+      w.z,
+      c,
+      pr,
+      w.fa,
+      w.fb,
+      e.type === 'door' ? doorModelsReady() : 0
+    ];
   },
   bind: (el, e) => bindCfg(el, e)
 };
@@ -104,6 +123,8 @@ XT.door = {
   /** Miniature of a row: the door itself for the rows «Дверь …» (the leaf, the lock, the threshold are its parts). */
   specThumb: (e, row) => /^Дверь\s/.test(row.name || ''),
   build3: e => buildDoor3(e),
+  /** The hardware models of a leaf and their mortises (door-models.js doorHwPlan): buildDoor3 asks it before the frame and the leaf. */
+  hwPlan: (l, M, c, hz) => doorHwPlan(l, M, c, hz),
   group: e => `Дверь ${fmt(e.w)}×${fmt(e.h)}`,
   panel: e => {
     if (!e.cfg) e.cfg = defDoorCfg();

@@ -13,6 +13,7 @@ import { uiHooks } from '../../core/document.js';
 import { esc, escNum } from '../uikit/index.js';
 import { dimS, fdFrame, fdScale, niceK, svgL, svgR, svgT } from './furniture-drawings.js';
 import { HW_TBD, hwBlank, hwNodes, hwPlace } from './hw-blanks.js';
+import { GL, GOST_FONT, SPEC_COLS, gFrame, gHatch, gL, gPath, gPoly, gR, gSvg, gT, gTable, gWrap } from './tz-gost.js';
 
 /** Breaks a text into lines of at most n characters on spaces. */
 function tzWrap(s, n) {
@@ -49,10 +50,10 @@ function profSvg(cx, cy, k, [D, len, w, r], col, sw, thr) {
     yE = cy + (len - D / 2 - r) * k,
     hw = (w / 2) * k;
   const dy = Math.sqrt(Math.max(0, R * R - hw * hw));
-  let s = `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${R.toFixed(2)}" fill="${thr ? safeCol(c) : 'none'}" fill-opacity="${thr ? 0.12 : 1}" stroke="${safeCol(c)}" stroke-width="${escNum(sw)}"/>`;
+  let s = `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${R.toFixed(2)}" fill="${thr && thr !== 'g' ? safeCol(c) : 'none'}"${thr === 'g' ? '' : ` fill-opacity="${thr ? 0.12 : 1}"`} stroke="${safeCol(c)}" stroke-width="${escNum(sw)}"/>`;
   s += svgL(cx - hw, cy + dy, cx - hw, yE, sw, c) + svgL(cx + hw, cy + dy, cx + hw, yE, sw, c);
   s += `<circle cx="${cx.toFixed(2)}" cy="${yE.toFixed(2)}" r="${(r * k).toFixed(2)}" fill="none" stroke="${safeCol(c)}" stroke-width="${escNum(sw)}"/>`;
-  return s + `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="0.3" fill="${safeCol(c)}"/>`;
+  return s + (thr === 'g' ? '' : `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="0.3" fill="${safeCol(c)}"/>`);
 }
 
 /** One feature on a view: the circle or the rectangle (sheet mm), with the number of the row of the table. */
@@ -212,10 +213,20 @@ function nodeBox(prims) {
   }
   return [xa, xb, ya, yb];
 }
-/** The primitives of a node as SVG: X, Y — mm of the node to the sheet, k — the scale. */
-function nodePrims(prims, X, Y, k) {
+/** The same styles on a drawing (GOST 2.303): black; the milling — the hidden line, the axes — dash-dot. */
+const NSTY_G = {
+  part: ['#000', GL.S, ''],
+  prod: ['#000', GL.s2, ''],
+  cut: ['#000', GL.s2, GL.hid],
+  hole: ['#000', GL.s2, ''],
+  axis: ['#000', 0.18, GL.axis],
+  thin: ['#000', 0.18, '']
+};
+/** The primitives of a node as SVG: X, Y — mm of the node to the sheet, k — the scale; g — drawn as a drawing (black, GOST lines, type 2.5). */
+function nodePrims(prims, X, Y, k, g) {
   let s = '';
-  const st = n => NSTY[n] || NSTY.thin;
+  const SS = g ? NSTY_G : NSTY;
+  const st = n => SS[n] || SS.thin;
   for (const p of prims) {
     if (p.k === 'rect') {
       const [c, w, d] = st(p.st);
@@ -231,9 +242,9 @@ function nodePrims(prims, X, Y, k) {
       const m = Math.max(1, r + 0.8);
       s +=
         svgL(X(p.x) - m, Y(p.y), X(p.x) + m, Y(p.y), 0.12, c) + svgL(X(p.x), Y(p.y) - m, X(p.x), Y(p.y) + m, 0.12, c);
-    } else if (p.k === 'prof') s += profSvg(X(p.x), Y(p.y), k, p.prof, COL.hole, 0.25, true);
-    else if (p.k === 'txt') s += svgT(X(p.x), Y(p.y), p.s, p.sz, p.anc);
-    else if (p.k === 'dim') s += tzDimT(X(p.x1), Y(p.y1), X(p.x2), Y(p.y2), p.off, p.val, p.txt, 2.2);
+    } else if (p.k === 'prof') s += profSvg(X(p.x), Y(p.y), k, p.prof, g ? '#000' : COL.hole, 0.25, g ? 'g' : true);
+    else if (p.k === 'txt') s += svgT(X(p.x), Y(p.y), p.s, g ? Math.max(2.5, p.sz) : p.sz, p.anc);
+    else if (p.k === 'dim') s += tzDimT(X(p.x1), Y(p.y1), X(p.x2), Y(p.y2), p.off, p.val, p.txt, g ? 2.5 : 2.2);
   }
   return s;
 }
@@ -281,6 +292,133 @@ function nodeSvg(D, x0, y0, cw, ch) {
   nl_.forEach((l, i) => (s += svgT(x0, y0 + ch - 1 - (nl_.length - 1 - i) * 2.6, l, 1.9)));
   s += svgT(x0 + cw, y0 + ch + 2.6, `М 1:${String(inv).replace('.', ',')}`, 2.2, 'end');
   return s;
+}
+
+/** Scales of GOST 2.302 for a node on its own sheet: natural or a reduction no finer than 1:2 where it fits. */
+const NODE_ROW = [1, 2, 2.5, 4, 5];
+/**
+ * The section of a node across the edge: the part near the edge (broken off by wavy lines at both sides), hatched by
+ * its material (GOST 2.306), the pockets of the blank cut into it as steps, with their widths and depths.
+ * @param {any} b the blank (`hwBlank`): its rectangular features with a depth
+ * @param {'wood'|'nonmetal'|'metal'} mat the material of the part at the edge
+ * @param {number} x0 left of the section (sheet mm)
+ * @param {number} y0 the edge line (sheet mm, the depth goes down)
+ * @param {number} k scale
+ * @returns {{svg:string, w:number, h:number}|null}
+ */
+function nodeSection(b, mat, x0, y0, k) {
+  const R = (b.feats || []).filter(f => f.t === 'rect' && f.dep > 0).sort((p, q) => q.w - p.w || p.dep - q.dep);
+  if (!R.length) return null;
+  const steps = [];
+  for (const f of R) {
+    const last = steps[steps.length - 1];
+    // the same width: one step, as deep as the deepest
+    if (last && Math.abs(last.w - f.w) < 0.05) {
+      if (f.dep > last.dep) steps[steps.length - 1] = f;
+    } else if (!last || f.dep > last.dep) steps.push(f);
+  }
+  const maxW = steps[0].w,
+    maxD = steps[steps.length - 1].dep;
+  const bw = maxW + 24,
+    bd = maxD + 12;
+  const X = u => x0 + (u + bw / 2) * k,
+    Y = d => y0 + d * k;
+  // the outline of the pockets: down the left side from the widest and shallowest step, back up the right side
+  const L = [];
+  for (let i = 0; i < steps.length; i++) {
+    const f = steps[i],
+      dPrev = i ? steps[i - 1].dep : 0;
+    L.push([X(-f.w / 2), Y(dPrev)], [X(-f.w / 2), Y(f.dep)]);
+  }
+  const right = [];
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const f = steps[i],
+      dPrev = i ? steps[i - 1].dep : 0;
+    right.push([X(f.w / 2), Y(f.dep)], [X(f.w / 2), Y(dPrev)]);
+  }
+  const hole = [[X(-maxW / 2), Y(-2)], ...L, ...right, [X(maxW / 2), Y(-2)]];
+  // the part with wavy break lines at the sides
+  const wave = (x, ya, yb) => {
+    const pts = [];
+    const n = 24,
+      per = Math.max(1, Math.round(Math.abs(yb - ya) / 12));
+    for (let i = 0; i <= n; i++) pts.push([x + Math.sin((i / n) * Math.PI * 2 * per) * 0.9, ya + ((yb - ya) * i) / n]);
+    return pts;
+  };
+  const wl = wave(X(-bw / 2), Y(0), Y(bd)),
+    wr = wave(X(bw / 2), Y(bd), Y(0));
+  const part = [...wl, ...wr];
+  let s = gHatch([part], mat, { holes: [hole], step: mat === 'wood' ? 1.5 : 1.6 });
+  s += gPath([...wl], 0.18) + gPath([...wr], 0.18);
+  s += gL(X(-bw / 2), Y(bd), X(bw / 2), Y(bd), 0.18);
+  // the edge and the pocket in the main line
+  s += gPath([[X(-bw / 2), Y(0)], ...L, ...right, [X(bw / 2), Y(0)]], GL.S);
+  // sizes: the width of each step above, the depths at the right
+  steps.forEach((f, i) => (s += tzDim(X(-f.w / 2), Y(0), X(f.w / 2), Y(0), -(3 + i * 5), f.w, 2.5)));
+  steps.forEach((f, i) => (s += tzDim(X(bw / 2) + 2, Y(f.dep), X(bw / 2) + 2, Y(0), 3 + i * 6, f.dep, 2.5)));
+  return { svg: s, w: bw * k + 4 + steps.length * 6, h: bd * k };
+}
+/**
+ * A node on the sheet of the nodes, drawn as a drawing: the views of the maker's drawing (`hwNodes`) in black lines of
+ * GOST 2.303 (the milling — the hidden line, the axes — dash-dot), at a scale of GOST 2.302 no finer than 1:2 where the
+ * cell lets it, the section across the edge hatched by the material, the title with the position and the scale.
+ * @param {{node:any, b:any, no?:number, mat?:'wood'|'nonmetal'|'metal', tag?:string}} D the node, its blank, the position
+ * @param {number} x0 cell left
+ * @param {number} y0 cell top
+ * @param {number} cw cell width
+ * @param {number} ch cell height
+ * @returns {{svg:string, inv:number}} the cell and the scale (1:inv)
+ */
+function tzNodeCell(D, x0, y0, cw, ch) {
+  const N = D.node;
+  let s = '';
+  const head = `${D.tag ? D.tag + '. ' : ''}${N.title}`;
+  const SW = 58;
+  // the notes go in the right column under the section: the node keeps the whole height of the cell
+  const nl_ = (N.notes || []).flatMap(l => gWrap(l, Math.floor((SW - 2) / 1.25)));
+  const ML = 14,
+    MR = 10 + SW,
+    MT = 13,
+    MB = 9;
+  const [xa, xb, ya, yb] = nodeBox(N.prim);
+  const need = Math.min((cw - ML - MR) / Math.max(xb - xa, 1), (ch - MT - MB) / Math.max(yb - ya, 1), 1);
+  const inv = NODE_ROW.find(v => v >= 1 / need - 1e-6) || Math.ceil(1 / need);
+  const k = 1 / inv;
+  s += gT(x0, y0 + 5, head, 3.5) + gT(x0 + cw, y0 + 5, `М 1:${String(inv).replace('.', ',')}`, 3.5, 'end');
+  s += gL(x0, y0 + 6.5, x0 + cw, y0 + 6.5, 0.18);
+  const ox = x0 + ML + (cw - ML - MR - (xb - xa) * k) / 2 - xa * k,
+    oy = y0 + MT + (ch - MT - MB - (yb - ya) * k) / 2 + yb * k;
+  s += nodePrims(
+    N.prim,
+    x => ox + x * k,
+    y => oy - y * k,
+    k,
+    true
+  );
+  // the right column: the section across the edge (at the scale of the node), the notes, the inset (the profile of a cylinder)
+  const sec = nodeSection(D.b, D.mat || 'wood', x0 + cw - SW + 4, y0 + MT + 18, k);
+  let ny = y0 + MT + 8;
+  if (sec) {
+    s += gT(x0 + cw - SW + 4, y0 + MT + 4, 'Сечение по выборке', 2.5) + sec.svg;
+    ny = y0 + MT + 18 + sec.h + 9;
+  }
+  nl_.forEach((l, i) => (s += gT(x0 + cw - SW + 4, ny + i * 3.8, l, 2.5)));
+  ny += nl_.length * 3.8 + 4;
+  if (N.inset) {
+    const [ia, ib, ja, jb] = nodeBox(N.inset.prim);
+    const ki = 1 / (N.inset.inv || 2);
+    const ix = x0 + cw - SW / 2 - ((ia + ib) / 2) * ki,
+      iy = ny + 8 + jb * ki;
+    s += gT(x0 + cw - SW + 4, ny, N.inset.title, 2.5);
+    s += nodePrims(
+      N.inset.prim,
+      x => ix + x * ki,
+      y => iy - y * ki,
+      ki,
+      true
+    );
+  }
+  return { svg: s, inv };
 }
 
 /** A blank enlarged: the edge (or the axis) of the part at the left, the features with their sizes; the lettering in a list at the right, joined by leaders. */
@@ -508,4 +646,16 @@ function tzSvg(M, title, name, no, tot, r) {
   );
 }
 /* the generators of the lower blocks (doors, glass) take the blanks and the sheet through the hook, not through an import of furniture */
-uiHooks.tz = { HW_TBD, hwBlank, hwNodes, hwPlace, tzSheet, tzSvg };
+uiHooks.tz = {
+  HW_TBD,
+  hwBlank,
+  hwNodes,
+  hwPlace,
+  tzSheet,
+  tzSvg,
+  tzNodeCell,
+  tzNum,
+  tzProf: (cx, cy, k, prof, sw = 0.5) => profSvg(cx, cy, k, prof, '#000', sw, 'g'),
+  tzDim,
+  g: { GL, GOST_FONT, SPEC_COLS, gFrame, gHatch, gL, gPath, gPoly, gR, gSvg, gT, gTable, gWrap }
+};

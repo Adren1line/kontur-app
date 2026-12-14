@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/geometry/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/core/csg.js (336 строк)
+### src/core/csg.js (338 строк)
 
 Constructive solid geometry on polygon meshes with BSP trees (union, subtract, intersect)
 
@@ -14,19 +14,19 @@ Constructive solid geometry on polygon meshes with BSP trees (union, subtract, i
 | `csgLen` | 18 | — |  |
 | `csgLerp` | 19 | — |  |
 | `csgPlaneOf` | 22 | — | Plane through three points: { n, w } with n·p = w |
-| `csgPoly` | 37 | — |  |
-| `csgFlip` | 41 | — |  |
-| `csgSplit` | 48 | — | Splits polygon p by plane pl into the four lists |
-| `CsgNode` | 90 | — | BSP node |
-| `csgUnion` | 176 | э | A ∪ B (building 1) |
-| `csgSubtract` | 190 | э | A − B (building 2) |
-| `csgIntersect` | 205 | — | A ∩ B |
-| `prismSolid` | 223 | э | Prism: 2D polygon (array points [u, v]) in a plane frame { o, u, v, n } extruded along n from t0 to t1 (building 2, shell 1) |
-| `csgEarClip` | 263 | — | Ear clipping of a simple CCW polygon (array points); returns triangles as point triples |
-| `solidVolume` | 301 | э | Volume of a closed polygon solid, mm³ (divergence theorem) (building 1) |
-| `csgPolyArea` | 307 | э | Area of a planar polygon, mm² (building 1) |
-| `solidBBox` | 316 | э | Bounding box of a polygon solid (building 1) |
-| `csgFrame` | 328 | э | Orthonormal frame of a plane with normal n: u horizontal when possible (for walls: along, v up) (building 1, shell 1) |
+| `csgPoly` | 38 | в | A polygon of a solid: { v, s, pl } (null for a degenerate one); s — the tag carried through the operations |
+| `csgFlip` | 43 | в | The polygon turned over (the normal reversed, the tag kept) |
+| `csgSplit` | 50 | — | Splits polygon p by plane pl into the four lists |
+| `CsgNode` | 92 | — | BSP node |
+| `csgUnion` | 178 | э | A ∪ B (building 1) |
+| `csgSubtract` | 192 | э | A − B (building 2) |
+| `csgIntersect` | 207 | — | A ∩ B |
+| `prismSolid` | 225 | э | Prism: 2D polygon (array points [u, v]) in a plane frame { o, u, v, n } extruded along n from t0 to t1 (building 2, shell 1) |
+| `csgEarClip` | 265 | — | Ear clipping of a simple CCW polygon (array points); returns triangles as point triples |
+| `solidVolume` | 303 | э | Volume of a closed polygon solid, mm³ (divergence theorem) (building 1) |
+| `csgPolyArea` | 309 | э | Area of a planar polygon, mm² (building 1) |
+| `solidBBox` | 318 | э | Bounding box of a polygon solid (building 1) |
+| `csgFrame` | 330 | э | Orthonormal frame of a plane with normal n: u horizontal when possible (for walls: along, v up) (building 1, shell 1) |
 
 ### src/core/geom.js (282 строк)
 
@@ -84,27 +84,27 @@ Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes
 | `sanPipe` | 71 | э | polyline pipe with real bends (quadratic arcs at corners) (plumbing 4) |
 | `sanShade` | 76 | э | (electrical 1, plumbing 1) |
 
-### src/core/mesh.js (1262 строк)
+### src/core/mesh.js (1518 строк)
 
 MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `meshState` | 14 | э | Mutable state of this module that other modules read or change (view3d 5, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1, views 1) |
-| `segQ` | 19 | э | (plumbing 1) |
-| `ribSweep` | 29 | э | A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between r and r - depth (electrical 1, plumbing 1) |
-| `ringBasis` | 55 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |
-| `ringBand` | 69 | э | A thin ring on a round pipe (a bead, a tape): a surface of revolution about the axis through c along the unit vector u with the profile pro… (hvac 1) |
-| `helixRidge` | 98 | э | A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit u), one turn per pitch, n… (hvac 1) |
-| `extrude` | 129 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
-| `earClip` | 152 | — | Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping |
-| `extrudeLoops` | 185 | — | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
-| `mitreRing` | 267 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
-| `flexRoundR` | 302 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
-| `roundPath` | 305 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
-| `MB` | 377 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
-| `detailSize` | 1229 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
-| `lodCells` | 1246 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
+| `meshState` | 15 | э | Mutable state of this module that other modules read or change (view3d 5, furniture 2, plumbing 2, catalog 1, hvac 1, shell 1, views 1) |
+| `segQ` | 20 | э | (plumbing 1) |
+| `ribSweep` | 30 | э | A ribbed sweep (corrugated pipe / hose) along a polyline: points every half pitch, the radius alternates between r and r - depth (electrical 1, plumbing 1) |
+| `ringBasis` | 56 | — | A basis (e1, e2) across the unit axis u, right-handed with u (e1 × e2 = u): the rings of the sweeps below |
+| `ringBand` | 70 | э | A thin ring on a round pipe (a bead, a tape): a surface of revolution about the axis through c along the unit vector u with the profile pro… (hvac 1) |
+| `helixRidge` | 99 | э | A raised helical strip on a round pipe (the spiral seam): from the distance t0 to t1 along the axis from a (unit u), one turn per pitch, n… (hvac 1) |
+| `extrude` | 130 | э | A straight extrusion of a closed section along a line: map(s, x, y) gives the 3D point of section point (x, y) at the distance s; the secti… (building 1, electrical 1, finishes 1) |
+| `earClip` | 153 | — | Triangles [i, j, k] (indices) of a simple counter-clockwise polygon [[x, y], …] by ear clipping |
+| `extrudeLoops` | 186 | — | A plate: the straight extrusion of a closed outline with a hole (a ring lug, a washer, a flange) from s0 to s1; the outline and the hole ar… |
+| `mitreRing` | 268 | э | A rectangular frame from a section with mitred corners: the rectangle x0..x1 × z0..z1 in the plane (x, z), section points [w, d] — w inward… (building 2) |
+| `flexRoundR` | 303 | э | The radius at which a flexible (round) duct is rounded in the 3D model and on the plan: one value for both views (hvac 1, view2d 1) |
+| `roundPath` | 306 | э | round the corners of a 3D polyline (plumbing 5, hvac 3, building 2, electrical 2, catalog 1, furniture 1, view2d 1, view3d 1) |
+| `MB` | 378 | э | (building 17, electrical 11, furniture 7, hvac 6, finishes 5, plumbing 5, shell 3, view3d 3, catalog 2, io 2, network 2, views 2, commands 1, heating 1, routing 1) |
+| `detailSize` | 1485 | — | Characteristic size of the details in a flat triangle array (9 numbers a triangle): the mean of the longest edge of a triangle, mm |
+| `lodCells` | 1502 | — | Splits a flat triangle array (9 numbers a triangle) into groups of the triangles whose centres fall into one cell of LOD_CELL |
 
 ### src/core/surface.js (131 строк)
 

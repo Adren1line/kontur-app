@@ -34,11 +34,13 @@ function csgPlaneOf(v) {
   n = [n[0] / l, n[1] / l, n[2] / l];
   return { n, w: csgDot(n, v[0]) };
 }
-function csgPoly(v, s, pl) {
+/** A polygon of a solid: { v, s, pl } (null for a degenerate one); s — the tag carried through the operations. */
+export function csgPoly(v, s, pl) {
   const p = pl || csgPlaneOf(v);
   return p ? { v, s, pl: p } : null;
 }
-const csgFlip = p => ({
+/** The polygon turned over (the normal reversed, the tag kept). */
+export const csgFlip = p => ({
   v: p.v.slice().reverse(),
   s: p.s,
   pl: { n: [-p.pl.n[0], -p.pl.n[1], -p.pl.n[2]], w: -p.pl.w }

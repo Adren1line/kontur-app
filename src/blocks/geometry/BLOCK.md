@@ -21,7 +21,7 @@
 
 ## Публичный API
 
-Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (3 из 92) используются только внутри блока.
+Экспорты файлов блока, которые импортируют другие блоки (в скобках — число импортирующих модулей). Остальные экспорты (5 из 94) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -145,16 +145,16 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/core/csg.js` | 336 | Constructive solid geometry on polygon meshes with BSP trees (union, subtract, intersect) |
+| `src/core/csg.js` | 338 | Constructive solid geometry on polygon meshes with BSP trees (union, subtract, intersect) |
 | `src/core/geom.js` | 282 | 2D vector math and geometric predicates (points, segments, arcs, polygons) |
 | `src/core/loft.js` | 76 | Mesh helpers on top of MB: superellipse rings, lofts, strips, caps, swept pipes |
-| `src/core/mesh.js` | 1262 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
+| `src/core/mesh.js` | 1518 | MB — the mesh builder used by every 3D model (boxes, cylinders, sweeps, triangles, smooth groups, tags) and surface quality (TQK) |
 | `src/core/profile.js` | 265 | Parametric linear parts from manufacturer models («профиль-сечение»): only the cross-section is taken from the model (an outline with grooves and holes + the e… |
 | `src/core/sanity.js` | 91 | Limits of numbers and the checks of a project's shape: coordinates and sizes are bounded (no Infinity, NaN or 1e300 gets into the document), and a project that… |
 | `src/core/solids.js` | 165 | Generic solids: prisms from polygons, slabs, rounded treads |
 | `src/core/surface.js` | 131 | The surface of a material in 3D: a plain descriptor `{ k, fin, … }` that a mesh group carries (MB.surf), without three.js |
 
-Итого: 8 модулей, 2608 строк.
+Итого: 8 модулей, 2866 строк.
 <!-- auto:end -->
 
 ## Инварианты

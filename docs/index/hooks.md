@@ -12,7 +12,7 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2424 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1310 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1338 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 
 ## guardChange
@@ -52,7 +52,7 @@
 | Ключ | Функция | Регистрация | Блок |
 |---|---|---|---|
 | `docDefaults.elec` | defaultElec (src/blocks/routing/engineering-data.js:146) | src/blocks/routing/engineering-data.js:315 | routing |
-| `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:184 | building |
+| `docDefaults.profiles` | defaultProfiles (src/blocks/building/walls/profiles.js:32) | src/blocks/building/walls/profiles.js:186 | building |
 | `docDefaults.vent` | defaultVent (src/blocks/routing/engineering-data.js:159) | src/blocks/routing/engineering-data.js:316 | routing |
 | `docDefaults.wtypes` | defaultWallTypes (src/blocks/building/walls/wall-types.js:217) | src/blocks/building/walls/wall-types.js:412 | building |
 
@@ -74,6 +74,7 @@
 | `uiHooks.arRefreshPanel` | (встроена) | src/blocks/views/ar/ar.js:1687 | views | views 1 |
 | `uiHooks.arSensorCheck` | (встроена) | src/blocks/views/ar/ar.js:1697 | views | shell 1 |
 | `uiHooks.arShowPanel` | (встроена) | src/blocks/views/ar/ar.js:1692 | views | views 1 |
+| `uiHooks.axoLines` | axoLines (src/blocks/view2d/model-lines.js:357) | src/blocks/view2d/model-lines.js:397 | view2d | building 1 |
 | `uiHooks.closeDropdowns` | closeDropdowns (src/ui/layout.js:125) | src/ui/layout.js:135 | shell | shell 1 |
 | `uiHooks.dimStyle` | (встроена) | src/ui/text-styles-dialog.js:263 | shell | shell 2, views 1 |
 | `uiHooks.docPrune` | picPruneDoc (src/blocks/views/pic-store.js:149) | src/blocks/views/pic-store.js:179 | views | io 1 |
@@ -104,7 +105,7 @@
 | `uiHooks.onChanged` | (встроена) | src/blocks/electrical/dev-host.js:111 | electrical | model 1, shell 1 |
 | `uiHooks.openArNotes` | openArNotes (src/blocks/views/ar/ar-notes.js:298) | src/blocks/views/ar/ar-notes.js:425 | views | shell 1 |
 | `uiHooks.openDropdown` | (встроена) | src/ui/layout.js:190 | shell | shell 2 |
-| `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1153) | src/blocks/furniture/furniture-drawings.js:1204 | furniture | building 2 |
+| `uiHooks.openFurnDraw` | openFurnDraw (src/blocks/furniture/furniture-drawings.js:1154) | src/blocks/furniture/furniture-drawings.js:1205 | furniture | building 2 |
 | `uiHooks.openProfiles` | openProfiles (src/ui/profiles-dialog.js:192) | src/ui/profiles-dialog.js:589 | shell | building 1 |
 | `uiHooks.phaseBind` | (встроена) | src/blocks/drafting/phases.js:166 | drafting | shell 1 |
 | `uiHooks.phaseBtn` | v3PhaseBtn (src/blocks/drafting/phases.js:200) | src/blocks/drafting/phases.js:220 | drafting | drafting 1 |
@@ -141,7 +142,7 @@
 | `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:207) | src/blocks/drafting/stages.js:327 | drafting | shell 1 |
 | `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:72 | shell | model 1 |
 | `uiHooks.textStyles` | openTextStyles (src/ui/text-styles-dialog.js:180) | src/ui/text-styles-dialog.js:264 | shell | shell 1 |
-| `uiHooks.tz` | (встроена) | src/blocks/furniture/tz-sheet.js:511 | furniture | building 2 |
+| `uiHooks.tz` | (встроена) | src/blocks/furniture/tz-sheet.js:649 | furniture | building 2 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |
@@ -359,6 +360,7 @@
 | `geo` | 1 | да | geometry of an angular dimension (radius, the angles of its ends, the sweep, the value in degrees, the point of the caption); read by block… |
 | `groupLoad` | 1 | да | the power the element takes from its group of the panel (`e.group`), W at 230 V: groupStats adds it to the group like a device (a LED strip… |
 | `hasCabinet` | 1 | да | the fixture has its own service cabinet, so a concealed one needs no hatch (a manifold node) |
+| `hwPlan` | 1 | да | the hardware models of a door leaf and their mortises (shaped cuts of MB.cuts in the leaf and the frame): `buildDoor3` asks it before it sw… |
 | `label` | 1 | да | caption text of the element (hvu: the kind, the size, the machine); read through the exported hvLabel by blocks/hvac/air-calc.js and blocks… |
 | `lazyDefaults` | 1 | да | the panel fills in its defaults later (by the panel, not when the project is opened): app/migrate.js (settleDefaults) does not call `panel`… |
 | `lvLoad` | 1 | да | the low-voltage load the element carries (LED line: watts, volts, the supply it is fed from); read by blocks/electrical/power-supplies.js f… |

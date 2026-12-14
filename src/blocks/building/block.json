@@ -21,6 +21,7 @@
     "src/blocks/building/openings/curtain-walls.js",
     "src/blocks/building/openings/door-drawings.js",
     "src/blocks/building/openings/door-hw.js",
+    "src/blocks/building/openings/door-models.js",
     "src/blocks/building/openings/doors.js",
     "src/blocks/building/openings/glass-3d.js",
     "src/blocks/building/openings/glass-hw.js",

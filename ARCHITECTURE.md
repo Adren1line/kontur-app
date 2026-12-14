@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.218 — door-models, mb.cuts, tz-gost
+
+`building/openings/door-models.js` (хук `XT.door.hwPlan`) — выбор моделей по `use: door-interior` и `meta.door.key`, посадка по `meta.door`, вырезы по `meta.cut` (`poly` + `t` + `open`, контуры снимает `models/src/building/doorhw/dm_cuts.py`). `core/mesh.js` — `mb.cuts(list)`, `mb.solid(fn)`, `cutSolid` (рост контура по биссектрисам), `cutWeld`; `core/csg.js` экспортирует `csgPoly`, `csgFlip`; `view3d/build.js` — согласованные торцы `sweepProfile`. `furniture/tz-gost.js` — рамка и основная надпись ГОСТ 2.104 любого формата, штриховки ГОСТ 2.306 линиями, таблицы; `door-drawings.js` — `ddTzSet`; `view2d/model-lines.js` — `axoLines` (изометрия из 3D через `topLines`); `walls/profiles.js` — `getProf` ищет встроенный профиль по id. Тесты 1300, 1301, 1310.
+
 ## v59.217 — doorhw: вариант Fable
 
 Модели `doorhinge/*`, `doorlock/*`, `doorcyl/*` и скрипты `build_*.py` / `make_*.py` — из веток fh1 / fl1 (Fable 5.2); `dhlib.py` — объединение добавлений обоих вариантов; новые `dh_here.py`, `fl_paths.py` (пути сборки по месту скрипта), `dh_shot.js`, `dh_render.js` (снимки со сглаживанием как в программе). У магнитных замков части `strike`, `strikeBox`, `strikeInsert`. `tools/release-pages.sh` сохраняет `share/` из опубликованной ветки.

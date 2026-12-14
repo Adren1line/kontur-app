@@ -4258,6 +4258,23 @@
       "rules": []
     },
     {
+      "id": "nav-door-hw-models",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Как добавить модель фурнитуры двери (петля, замок, цилиндр, завёртка, стопор): данные model.json, вырезы, порты",
+      "when": "Новая модель фурнитуры межкомнатной двери должна стоять в двери в 3D, вырезаться из полотна и коробки, поворачиваться с полотном и появиться в выборе двери",
+      "where": "models/src/building/<doorhinge|doorlock|doorcyl>/<id>/model.json (`meta.use`, `meta.door`, `meta.cut`); building/openings/door-models.js (`doorModelsOf`, `doorHwPick`, `doorHwPlan`, `doorCutsOf`, `doorHingesPut`, `doorLockPut`, `doorModelsReady`); opening-xt.js (`XT.door.hwPlan`, ключ кэша 3D `k3`); view3d/build.js `buildDoor3` (вырезы коробки — `mb.cuts` + `mb.solid(sweepProfile)`, полотна — `lm.cuts` вокруг `leafBody`); door-hw.js (`hingeSet`, `handleSet`, `doorInner3` — условная графика только без модели); opening-panels.js (`hwModelRow`: «Петли → Модель», «Замок → Модель / Цилиндр»); core/mesh.js (`mb.cuts`, `mb.solid`, `cutFlush`, `cutWeld`), core/csg.js",
+      "how": "Только данные, без кода: `meta.use` с `door-interior`; `meta.door.key` = ключ `HINGE_T` / `LOCK_T` (цилиндр `doorcyl` — в порт `cyl` замка, длина по `meta.doorThickness`); `meta.door.axes` (оси модели → n вглубь от кромки, t поперёк полотна к стороне открывания, z вверх), `o` (точка модели в точке двери: петля — `at: face|mid`, замок — кромка свободной стороны на высоте «ручка − z порта handle»), `closed` (диагональ поворота частей `meta.kin.moving` в закрытой двери), `frame` (части в коробку), `hide`, `slide` (`if: open`); `meta.cut` — `host: leaf|frame`, `box` + `open`, `cyl` + `a`, `d`, `t` | `thru`, `poly` + `a` + `t` — призма по контуру изделия со скруглениями, не габарит (контуры снимает `models/src/building/doorhw/dm_cuts.py`; координаты модели, у петли вырезы полотна — подвижной половины); затем `node tools/models.js`. Вычитание: `MB.cuts` режет `box`/`rbox` и `MB.solid(fn)` (коробка) через core/csg.js: вблизи (lod n) вырезанное тело, издали (lod f) простое; вырезы растут на `CUT_GROW` 0,013 мм (нет совпадающих граней), швы CSG сшиваются `cutWeld` (иначе контур 3D рисует их линиями). Развёртка профиля (`sweepProfile`) — замкнутое тело: торцы обращены как бока. Входная дверь не трогается; пока модель не загружена — условная графика door-hw.js.",
+      "tests": [
+        "1300-door-models-3d",
+        "1301-door-models-browser"
+      ],
+      "nav": true,
+      "rules": []
+    },
+    {
       "id": "nav-furniture-bill-by-drilling",
       "target": {
         "kind": "block",
@@ -4808,7 +4825,7 @@
       "title": "Как добавить заготовку фурнитуры в чертёж (лист ТЗ двери, стекла, фасада)",
       "when": "Как добавить заготовку фурнитуры в чертёж (лист ТЗ двери, стекла, фасада)",
       "where": "furniture/hw-blanks.js, furniture/tz-sheet.js",
-      "how": "1) запись в `HW_BLANKS` (`hw-blanks.js`): `kind`, `host`, `title`, `src`, `tol`, `todo` и `feats(data)` — отверстия `hole {u,v,d,dep,thr}` и выборки `rect {u,v,w,h,dep}` в системе узла (u от кромки в деталь, v вдоль кромки); числа — из данных генератора (`LOCK_MILL`, `HINGE_MILL`, отверстие панели стекла, `meta.drill` модели) или из константы с источником, чего нет — `HW_TBD` «уточнить»; 2) генератор берёт `hwBlank(id, данные)` и ставит на вид `hwPlace(b, {x, y, ux, swap, elev, no})`; 3) узел как на чертеже производителя — `hwNodes(id, данные, ctx)` (`hw-blanks.js`: `nodeHinge`, `nodeLock`, `nodeStrike`; примитивы rect / circ / line / prof / dim / txt, пунктир — выборка, серая тонкая — изделие), числа берёт из `dwg` записи `LOCK_MILL` / `HINGE_MILL` (источник — чертёж владельца), деталь листа с `node` рисует `nodeSvg` (`tz-sheet.js`); нет `dwg` — прежняя заготовка; входная дверь — `LOCK_ENTRY`, `lockMill(c)`; `tzSheet({view, details, rows, info, notes})` строит лист (виды, узлы крупно, таблица, координаты, примечания), `tzSvg` оборачивает рамкой и штампом; нижние блоки (двери, стекло) берут функции через `uiHooks.tz`; 4) лист добавить в набор листов генератора: двери — `doorSheets` (`ddTz`), стекло — `glassSheets` (`glass-view.js`), фасады — `tzFrontSheets` (`tz-front.js`); в PDF и DXF лист выходит с остальными (`furnCad(kind, id, only, pre)`); присадка `drillUnit` берёт числа петли, направляющей и ручки из `HW_HINGE`, `HW_RUNNER`, `HW_HANDLE`",
+      "how": "1) запись в `HW_BLANKS` (`hw-blanks.js`): `kind`, `host`, `title`, `src`, `tol`, `todo` и `feats(data)` — отверстия `hole {u,v,d,dep,thr}` и выборки `rect {u,v,w,h,dep}` в системе узла (u от кромки в деталь, v вдоль кромки); числа — из данных генератора (`LOCK_MILL`, `HINGE_MILL`, отверстие панели стекла, `meta.drill` модели) или из константы с источником, чего нет — `HW_TBD` «уточнить»; 2) генератор берёт `hwBlank(id, данные)` и ставит на вид `hwPlace(b, {x, y, ux, swap, elev, no})`; 3) узел как на чертеже производителя — `hwNodes(id, данные, ctx)` (`hw-blanks.js`: `nodeHinge`, `nodeLock`, `nodeStrike`; примитивы rect / circ / line / prof / dim / txt, пунктир — выборка, серая тонкая — изделие), числа берёт из `dwg` записи `LOCK_MILL` / `HINGE_MILL` (источник — чертёж владельца), деталь листа с `node` рисует `nodeSvg` (`tz-sheet.js`); нет `dwg` — прежняя заготовка; входная дверь — `LOCK_ENTRY`, `lockMill(c)`; `tzSheet({view, details, rows, info, notes})` строит лист (виды, узлы крупно, таблица, координаты, примечания), `tzSvg` оборачивает рамкой и штампом; нижние блоки (двери, стекло) берут функции через `uiHooks.tz`; 4) лист добавить в набор листов генератора: двери — `doorSheets` (`ddTzSet`, см. хук «Комплект ТЗ двери»), стекло — `glassSheets` (`glass-view.js`), фасады — `tzFrontSheets` (`tz-front.js`); в PDF и DXF лист выходит с остальными (`furnCad(kind, id, only, pre)`); присадка `drillUnit` берёт числа петли, направляющей и ручки из `HW_HINGE`, `HW_RUNNER`, `HW_HANDLE`",
       "tests": [
         "1280-hw-blanks",
         "1281-tz-sheets"
@@ -4816,6 +4833,25 @@
       "rules": [],
       "nav": true,
       "from": "docs/NAVIGATION.md, «Готовые ответы»"
+    },
+    {
+      "id": "nav-building-door-tz-set",
+      "target": {
+        "kind": "block",
+        "name": "building"
+      },
+      "title": "Комплект ТЗ двери как чертёж: лист книжный, изометрия с позициями, узлы, спецификация и ведомость фрезеровок",
+      "when": "Как устроены листы ТЗ двери (формат по объекту, рамка ГОСТ 2.104, штриховки ГОСТ 2.306, изометрия из 3D, таблицы ГОСТ 2.106) и как добавить в них лист, позицию или узел",
+      "where": "building/openings/door-drawings.js: `ddTzSet` (набор листов, у каждого `size` и `form`), `ddTzData` (позиции спецификации: детали, затем фурнитура — те же номера, что `ddSpec`; элементы полотна `hwPlace`; узлы `hwNodes`; строки ведомости), `ddTzMain` (A3 книжный: `ddTzLeafView` — вид, высоты от низа, выноски, линия А–А; `ddTzSection` — разрез А–А с разрывом; `ddTzIso` — изометрия), `ddTzNodes` (A3 альбомный, до 4 узлов), `ddTzSpecRows` / `ddTzMillRows` + `ddTzTables` (A4, перенос на следующие листы); обёртка в `doorSheets` (рамка `gFrame`, шрифт `GOST_FONT`); набор чертёжных средств — furniture/tz-gost.js (`gFrame` форма 1 / 2а под любой формат, `gHatch` — металл / неметалл / дерево линиями с вырезами, `gTable` + `SPEC_COLS`, `gT`, `gL`, `GL`), узел — `tzNodeCell` + `nodeSection` (tz-sheet.js); изометрия — `axoLines` (view2d/model-lines.js: `entTris` → поворот → `topLines`), хук `uiHooks.axoLines`; размер листа в окне, печати и DXF — `sh.w`/`sh.h` (`renderFurnDraw`, `fdHTML`, `furnCad`); остальные листы двери — та же рамка `gFrame` (Эскиз — форма 1, дальше 2а), тело сдвинуто на 12 мм под графу 26 и проходит `ddInk` (линии чёрные, цветные заливки — белые или чёрные, текст без жирного), «Уплотнитель и спецификация» — таблица `gTable`; старый лист «Узлы врезки» (`ddMills`) только там, где у ТЗ нет узлов (входная); разрез А–А — по оси защёлки, карман ответной планки вырезан из притворной стойки; коробка — по профилю двери (`getProf` берёт встроенный профиль по id, напр. `fr_steel` входной, если в документе его нет)",
+      "how": "Нижний блок (двери) берёт чертёжные средства через `uiHooks.tz.g`, линии изометрии — через `uiHooks.axoLines` (R7). Новая позиция в изометрии — якорь в `ddTzIso` (по месту фурнитуры из модели двери или по тегу 3D-сетки `entTris(...).tag`); номер — из `ddTzData.pos`. Новый узел — `hwNodes` (hw-blanks.js): попадает на лист узлов сам, масштаб из ряда `NODE_ROW` (1, 2, 2,5…), сечение строится по прямоугольным элементам заготовки с глубиной, материал — `mat` детали (`ddMatKind`). Цвета только #000/#fff, «уточнить» — текстом в графе «Примечание».",
+      "tests": [
+        "1310-door-tz-set",
+        "1281-tz-sheets",
+        "1295-door-tz-nodes"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "dd2: слова владельца 2026-12-14 «чертёж должен быть чертежом»"
     }
   ]
 }

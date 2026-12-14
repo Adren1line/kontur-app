@@ -155,52 +155,53 @@ Drilling (присадка) of case furniture from the geometry of its parts
 | `drConfFace` | 469 | — | Numbers of the confirmat bore in the face the head sits in: the data of the model `meta.drill.face` (tools/gen-confirmat.js), the table whe… |
 | `drBores` | 485 | э | The 3D bores of the parts of a drilled unit (after drillUnit): the same holes as the drawing and the CSV, as `mb.bores` items in the coordi… |
 
-### src/blocks/furniture/furniture-drawings.js (1413 строк)
+### src/blocks/furniture/furniture-drawings.js (1433 строк)
 
 Drawing set (A3) for case furniture and the kitchen: general view, part drawings, cutting maps, assembly scheme, specification
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `FD_SHEET` | 25 | э | корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой, карты раскроя ЛДСП / ХДФ / МДФ… (io 1) |
-| `FD_KERF` | 30 | э | (io 1) |
-| `FD_TRIM` | 31 | э | (io 1) |
-| `edgeInfo` | 32 | э | (io 1) |
-| `cabFurnUnit` | 44 | — |  |
-| `kitFurnUnits` | 49 | в | Units of the drawing model of a kitchen (or of the pseudo kitchen of an island): modules with fronts and drawer boxes, and the decorative e… |
-| `furnModel` | 86 | э | (views 2, io 1, shell 1) |
-| `furnPackSheets` | 176 | — |  |
-| `svgT` | 254 | э | (building 1) |
-| `svgL` | 257 | э | (building 1) |
-| `svgR` | 260 | э | (building 1) |
-| `arrowHead` | 263 | — |  |
-| `dimS` | 269 | э | dimension between (x1,y1)-(x2,y2) offset perpendicular by off (sheet mm), value in real mm (building 1) |
-| `balloon` | 293 | — |  |
-| `balloonCol` | 300 | — |  |
-| `fdStampLines` | 319 | — | Text of the title block: one line at y1, or two lines (from y2) of the same size when it is longer than n characters — wrapped on spaces, n… |
-| `fdFrame` | 336 | э | frame and title block (simplified ГОСТ 2.104, form 1) (building 1) |
-| `fdScale` | 375 | э | (building 1) |
-| `niceK` | 380 | э | (building 1) |
-| `fdGeneralCab` | 387 | — |  |
-| `fdGeneralKit` | 492 | — |  |
-| `fdPartCell` | 566 | — |  |
-| `fdDetails` | 610 | — |  |
-| `drHolesSvg` | 632 | — | SVG of the holes of a part: X(x), Y(y) map part mm to sheet mm, k — scale; numbers — label each hole (the labels are spread so that none li… |
-| `drLegend` | 693 | — |  |
-| `fdDrill` | 710 | — | Sheet: drilling map of one part — the part to scale with all holes numbered, ordinate sizes and the hole table |
-| `fdCut` | 801 | — |  |
-| `fdHwCalc` | 887 | — |  |
-| `fdSpec` | 1000 | — |  |
-| `furnSheets` | 1095 | э | (views 2, io 1) |
-| `planSheets` | 1141 | — | The sheets of an item that is only a top on supports (no cabinets): the plan sheet, framed like the others |
-| `openFurnDraw` | 1153 | э | (shell 1) |
-| `uiHooks.openFurnDraw` | 1204 | — | the door panel (building) opens the drawings through the hook, not through an import of furniture |
-| `fdCur` | 1205 | — |  |
-| `renderFurnDraw` | 1216 | — |  |
+| `FD_SHEET` | 26 | э | корпусная мебель и кухня: комплект чертежей (A3) — общий вид с размерами, деталировка с кромкой и присадкой, карты раскроя ЛДСП / ХДФ / МДФ… (io 1) |
+| `FD_KERF` | 31 | э | (io 1) |
+| `FD_TRIM` | 32 | э | (io 1) |
+| `edgeInfo` | 33 | э | (io 1) |
+| `cabFurnUnit` | 45 | — |  |
+| `kitFurnUnits` | 50 | в | Units of the drawing model of a kitchen (or of the pseudo kitchen of an island): modules with fronts and drawer boxes, and the decorative e… |
+| `furnModel` | 87 | э | (views 2, io 1, shell 1) |
+| `furnPackSheets` | 177 | — |  |
+| `svgT` | 255 | э | (building 1) |
+| `svgL` | 258 | э | (building 1) |
+| `svgR` | 261 | э | (building 1) |
+| `arrowHead` | 264 | — |  |
+| `dimS` | 270 | э | dimension between (x1,y1)-(x2,y2) offset perpendicular by off (sheet mm), value in real mm (building 1) |
+| `balloon` | 294 | — |  |
+| `balloonCol` | 301 | — |  |
+| `fdStampLines` | 320 | — | Text of the title block: one line at y1, or two lines (from y2) of the same size when it is longer than n characters — wrapped on spaces, n… |
+| `fdFrame` | 337 | э | frame and title block (simplified ГОСТ 2.104, form 1) (building 1) |
+| `fdScale` | 376 | э | (building 1) |
+| `niceK` | 381 | э | (building 1) |
+| `fdGeneralCab` | 388 | — |  |
+| `fdGeneralKit` | 493 | — |  |
+| `fdPartCell` | 567 | — |  |
+| `fdDetails` | 611 | — |  |
+| `drHolesSvg` | 633 | — | SVG of the holes of a part: X(x), Y(y) map part mm to sheet mm, k — scale; numbers — label each hole (the labels are spread so that none li… |
+| `drLegend` | 694 | — |  |
+| `fdDrill` | 711 | — | Sheet: drilling map of one part — the part to scale with all holes numbered, ordinate sizes and the hole table |
+| `fdCut` | 802 | — |  |
+| `fdHwCalc` | 888 | — |  |
+| `fdSpec` | 1001 | — |  |
+| `furnSheets` | 1096 | э | (views 2, io 1) |
+| `planSheets` | 1142 | — | The sheets of an item that is only a top on supports (no cabinets): the plan sheet, framed like the others |
+| `openFurnDraw` | 1154 | э | (shell 1) |
+| `uiHooks.openFurnDraw` | 1205 | — | the door panel (building) opens the drawings through the hook, not through an import of furniture |
+| `fdCur` | 1206 | — |  |
+| `renderFurnDraw` | 1217 | — |  |
 | `fdBlobSave` | 1285 | э | (io 2, views 1) |
 | `fdHTML` | 1328 | — |  |
-| `fdSave` | 1333 | — |  |
-| `fdCadMenu` | 1350 | — | Small menu of the CAD exports of the furniture item |
-| `fdPrint` | 1391 | — |  |
+| `fdFit` | 1350 | — | A sheet of any paper fitted to the window of the drawings (its own size in mm goes, the view box stays) |
+| `fdSave` | 1353 | — |  |
+| `fdCadMenu` | 1370 | — | Small menu of the CAD exports of the furniture item |
+| `fdPrint` | 1411 | — |  |
 
 ### src/blocks/furniture/hw-blanks.js (526 строк)
 
@@ -576,26 +577,28 @@ Sheets of the technical task for the fronts of case furniture and the kitchen: t
 | `tzFrontSheets` | 27 | в | The sheets of the technical task of the fronts of an item (at most `max`): { n, f } like the other sheets of `furnSheets` (`f` builds the b… |
 | `tzFront` | 44 | — | The sheet of one front position: the blanks of its hinges, handle and runner on the front, the table from the bill |
 
-### src/blocks/furniture/tz-sheet.js (511 строк)
+### src/blocks/furniture/tz-sheet.js (661 строк)
 
 The common sheet of the technical task (A3) for a part with hardware — a door leaf, a glass panel, a furniture front: the view of the part with sizes, the blan…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `tzWrap` | 18 | — | Breaks a text into lines of at most n characters on spaces |
-| `tzNum` | 31 | — | A size as written on the sheet: one decimal at most, decimal comma |
-| `tzDim` | 33 | — | A dimension with the value as it is (one decimal), not rounded to millimetres as `dimS` writes it |
-| `tzFeatText` | 39 | — | Text of a feature on a detail: Ø and depth, or the sizes of a milling |
-| `profSvg` | 46 | — | The euro profile of a cylinder (Ø17 circle, slot 10 wide down to 33 overall, end R5) with its centre at (cx, cy), scale k, y down on the sh… |
-| `featSvg` | 59 | — | One feature on a view: the circle or the rectangle (sheet mm), with the number of the row of the table |
-| `viewSvg` | 104 | — | The view of the part with its features, marked edges, ordinate sizes and the overall sizes |
-| `tzDimT` | 190 | — | A dimension with its own text (a size read from a drawing is a number; where there is none — the word) |
-| `nodeBox` | 195 | — | The box [x0, x1, y0, y1] of the primitives of a node, mm (the sizes are not counted) |
-| `nodePrims` | 216 | — | The primitives of a node as SVG: X, Y — mm of the node to the sheet, k — the scale |
-| `nodeSvg` | 241 | — | A node enlarged: the views of the maker's drawing (see `hwNodes`) in a cell, one scale, the chains of sizes |
-| `detailSvg` | 287 | — | A blank enlarged: the edge (or the axis) of the part at the left, the features with their sizes; the lettering in a list at the right, join… |
-| `tableSvg` | 358 | — | The table of the hardware: №, article, name, quantity |
-| `tzSheet` | 403 | в | The body of the technical-task sheet |
-| `tzList` | 473 | — | A sheet without a view: the common list of the hardware of a construction (table, notes, info) |
-| `tzSvg` | 502 | — | A sheet of the technical task as the full SVG (frame, title block) — the same wrap as the other drawing sets |
-| `uiHooks.tz` | 511 | — | the generators of the lower blocks (doors, glass) take the blanks and the sheet through the hook, not through an import of furniture |
+| `tzWrap` | 19 | — | Breaks a text into lines of at most n characters on spaces |
+| `tzNum` | 32 | — | A size as written on the sheet: one decimal at most, decimal comma |
+| `tzDim` | 34 | — | A dimension with the value as it is (one decimal), not rounded to millimetres as `dimS` writes it |
+| `tzFeatText` | 40 | — | Text of a feature on a detail: Ø and depth, or the sizes of a milling |
+| `profSvg` | 47 | — | The euro profile of a cylinder (Ø17 circle, slot 10 wide down to 33 overall, end R5) with its centre at (cx, cy), scale k, y down on the sh… |
+| `featSvg` | 60 | — | One feature on a view: the circle or the rectangle (sheet mm), with the number of the row of the table |
+| `viewSvg` | 105 | — | The view of the part with its features, marked edges, ordinate sizes and the overall sizes |
+| `tzDimT` | 191 | — | A dimension with its own text (a size read from a drawing is a number; where there is none — the word) |
+| `nodeBox` | 196 | — | The box [x0, x1, y0, y1] of the primitives of a node, mm (the sizes are not counted) |
+| `nodePrims` | 226 | — | The primitives of a node as SVG: X, Y — mm of the node to the sheet, k — the scale; g — drawn as a drawing (black, GOST lines, type 2.5) |
+| `nodeSvg` | 252 | — | A node enlarged: the views of the maker's drawing (see `hwNodes`) in a cell, one scale, the chains of sizes |
+| `nodeSection` | 309 | — | The section of a node across the edge: the part near the edge (broken off by wavy lines at both sides), hatched by its material (GOST 2.306… |
+| `tzNodeCell` | 372 | — | A node on the sheet of the nodes, drawn as a drawing: the views of the maker's drawing (`hwNodes`) in black lines of GOST 2.303 (the millin… |
+| `detailSvg` | 425 | — | A blank enlarged: the edge (or the axis) of the part at the left, the features with their sizes; the lettering in a list at the right, join… |
+| `tableSvg` | 496 | — | The table of the hardware: №, article, name, quantity |
+| `tzSheet` | 541 | в | The body of the technical-task sheet |
+| `tzList` | 611 | — | A sheet without a view: the common list of the hardware of a construction (table, notes, info) |
+| `tzSvg` | 640 | — | A sheet of the technical task as the full SVG (frame, title block) — the same wrap as the other drawing sets |
+| `uiHooks.tz` | 649 | — | the generators of the lower blocks (doors, glass) take the blanks and the sheet through the hook, not through an import of furniture |

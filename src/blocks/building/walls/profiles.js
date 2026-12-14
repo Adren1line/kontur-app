@@ -165,11 +165,13 @@ export function profLibAdd(list) {
 const profLibAll = kind => [...PROF_LIB.values()].filter(p => !kind || p.kind === kind);
 /** The library profile with this id, or undefined. */
 export const profLibGet = id => PROF_LIB.get(id);
-/** The profile of a kind by id: the document's own, then a manufacturer library, then the first of the kind. */
+/** The profile of a kind by id: the document's own, then a manufacturer library, then a built-in one, then the first of the kind. */
 export function getProf(id, kind) {
   return (
     S.profiles.find(p => p.id === id && p.kind === kind) ||
     (PROF_LIB.get(id) && PROF_LIB.get(id).kind === kind ? PROF_LIB.get(id) : 0) ||
+    // a built-in profile the document does not carry (the steel frame of an entry door in an older project): by its id, not the first of the kind
+    defaultProfiles().find(p => p.id === id && p.kind === kind) ||
     S.profiles.find(p => p.kind === kind) ||
     defaultProfiles().find(p => p.kind === kind)
   );

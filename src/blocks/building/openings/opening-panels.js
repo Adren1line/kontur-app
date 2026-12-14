@@ -11,6 +11,7 @@ import { profOpts } from '../walls/profiles.js';
 import { aluDefaults, aluPanel } from './curtain-walls.js';
 import { SEAL_T, THR_T, sealCalc } from './door-drawings.js';
 import { CLOSER_T, GLASS_GRID, GLASS_K, HANDLE_SER, LEAF_ST } from './door-hw.js';
+import { doorModelsOf } from './door-models.js';
 import {
   DCOL,
   GLASS_T,
@@ -39,6 +40,14 @@ import {
   winModel
 } from './windows.js';
 
+/**
+ * The row of the choice of a hardware model of an interior door (door-models.js): '' — the automatic one (`auto` names the rule), then the
+ * models of the library that serve the choice (a new model.json of the type is a new option with no change of the code); no models — no row.
+ */
+function hwModelRow(label, key, list, val, auto) {
+  if (!list.length) return '';
+  return cR(label, cS(key, [['', auto], ...list.map(m => [m.id, m.name])], val || ''));
+}
 export function doorPanel(e) {
   const c = e.cfg,
     M = doorModel(e);
@@ -189,6 +198,7 @@ export function doorPanel(e) {
           c.hinges.count
         )
       ) +
+      hwModelRow('Модель', 'hinges.model', doorModelsOf('doorhinge', c.hinges.type), c.hinges.model, 'по умолчанию') +
       cR('От верха полотна', cN('hinges.top', c.hinges.top)) +
       cR('От низа полотна', cN('hinges.bottom', c.hinges.bottom)) +
       cR('Цвет', cC('hinges.color', c.hinges.color, MCOL))
@@ -206,7 +216,17 @@ export function doorPanel(e) {
       cR('Высота', cN('handle.h', c.handle.h)) +
       cR('Цвет', cC('handle.color', c.handle.color, MCOL))
   );
-  h += cGrp('Замок', LOCK_T[c.lock.type], cR('Тип', cS('lock.type', Object.entries(LOCK_T), c.lock.type)));
+  h += cGrp(
+    'Замок',
+    LOCK_T[c.lock.type],
+    cR('Тип', cS('lock.type', Object.entries(LOCK_T), c.lock.type)) +
+      (c.mode === 'entry'
+        ? ''
+        : hwModelRow('Модель', 'lock.model', doorModelsOf('doorlock', c.lock.type), c.lock.model, 'по умолчанию') +
+          (c.lock.type === 'cyl'
+            ? hwModelRow('Цилиндр', 'lock.cyl', doorModelsOf('doorcyl'), c.lock.cyl, 'по толщине полотна')
+            : ''))
+  );
   const cl = c.closer || (c.closer = { type: 'none', color: '#a9adb0' });
   h += cGrp(
     'Доводчик',

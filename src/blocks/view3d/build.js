@@ -439,11 +439,29 @@ export function sweepProfile(mb, pts, col, path, depth) {
       []
     );
   } catch (_) {}
-  for (const k of [0, m - 1])
+  // the caps wound like the sides (the swept profile is a closed solid: MB.solid cuts the mortises of the door hardware out of the frame):
+  // the sides look outwards when the profile (X, depth) runs clockwise; a cap looks back along the path at the start and on at the end
+  let ar = 0;
+  for (let i = 0; i < n; i++) {
+    const a = pts[i],
+      b = pts[(i + 1) % n];
+    ar += a[0] * depth(b[1]) - b[0] * depth(a[1]);
+  }
+  const out = ar < 0 ? 1 : -1;
+  for (const k of [0, m - 1]) {
+    const a = path[k === 0 ? 0 : m - 2],
+      b = path[k === 0 ? 1 : m - 1];
+    const sg = (k === 0 ? -1 : 1) * out,
+      hint = [(b.x - a.x) * sg, 0, (b.y - a.y) * sg];
     for (const t of tris) {
       const v = t.map(i => [off[i].q[k].x, off[i].d, off[i].q[k].y]);
-      mb.tri3(col, v[0], v[1], v[2]);
+      const u = [v[1][0] - v[0][0], v[1][1] - v[0][1], v[1][2] - v[0][2]],
+        w = [v[2][0] - v[0][0], v[2][1] - v[0][1], v[2][2] - v[0][2]];
+      const nn = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      if (nn[0] * hint[0] + nn[1] * hint[1] + nn[2] * hint[2] < 0) mb.tri3(col, v[0], v[2], v[1]);
+      else mb.tri3(col, v[0], v[1], v[2]);
     }
+  }
 }
 export function buildDoor3(e) {
   const M = doorModel(e);
@@ -457,8 +475,20 @@ export function buildDoor3(e) {
   const mb = MB(P3);
   const U = [P(0, 0), P(0, M.H), P(M.W, M.H), P(M.W, 0)];
   const sw = (pts, col, dfn) => sweepProfile(mb, pts, col, U, dfn);
+  // hinges positions
+  const hz = [];
+  const n = Math.max(2, c.hinges.count | 0);
+  const zt = M.zt - c.hinges.top,
+    zb_ = M.zb + c.hinges.bottom;
+  for (let i = 0; i < n; i++)
+    hz.push(n === 3 && c.hinges.count === 3 && i === 1 ? zt - 500 : zt - ((zt - zb_) * i) / (n - 1));
+  if (n === 3) hz.sort((a, b) => b - a);
+  // the hardware models of the leaves and their mortises in the leaf and the frame (door-models.js)
+  for (const l of M.leaves) l.hw = XT.door && XT.door.hwPlan ? XT.door.hwPlan(l, M, c, hz) : null;
   mb.tag('Коробка');
-  sw(M.frPts, c.frame.color, y => M.Dm(y));
+  mb.cuts(M.leaves.flatMap(l => (l.hw ? l.hw.frameCuts : [])));
+  mb.solid(() => sw(M.frPts, c.frame.color, y => M.Dm(y)));
+  mb.cuts(null);
   mb.tag('Доборы');
   if (M.ext) sw(M.ext.pts, c.ext.color, y => M.Dm(y));
   for (const cs of [M.casA, M.casB]) {
@@ -473,20 +503,14 @@ export function buildDoor3(e) {
   }
   const open = clamp(+c.open || 0, 0, 110);
   const lc = leafColor(e, M);
-  // hinges positions
-  const hz = [];
-  const n = Math.max(2, c.hinges.count | 0);
-  const zt = M.zt - c.hinges.top,
-    zb_ = M.zb + c.hinges.bottom;
-  for (let i = 0; i < n; i++)
-    hz.push(n === 3 && c.hinges.count === 3 && i === 1 ? zt - 500 : zt - ((zt - zb_) * i) / (n - 1));
-  if (n === 3) hz.sort((a, b) => b - a);
   for (const l of M.leaves) {
     const lm = MB((s, d, z) => {
       const q = leafRot(l, s, d, open);
       return P3(q[0], q[1], z);
     });
+    lm.cuts(l.hw && l.hw.leafCuts);
     leafBody(lm, l, M, c, lc);
+    lm.cuts(null);
     hingeSet(mb, lm, l, M, c, hz);
     if (c.mode === 'entry') entryLeaf(lm, mb, l, M, c);
     if (l.act) {
@@ -498,9 +522,13 @@ export function buildDoor3(e) {
     lm.meshes().forEach(m => {
       mb.tag(m.tag);
       mb.lod(m.lod);
+      mb.hw(!!m.hw);
+      mb.det(!!m.det);
       mb.smooth(!!m.smooth);
       mb.raw(m.color, m.op, m.pos);
     });
+    mb.hw(false);
+    mb.det(false);
     mb.lod('');
     mb.smooth(false);
     mb.tag('');

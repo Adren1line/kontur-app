@@ -175,7 +175,8 @@ export function entTris(e, dz = 0) {
       out[i + 1] = v[1];
       out[i + 2] = v[2] + (z || 0);
     }
-    return { pos: out, color: colRGB(m.color), op: m.op == null ? 1 : m.op };
+    // tag and hw: the part of the element (the sheets of a door mark its hardware by them)
+    return { pos: out, color: colRGB(m.color), op: m.op == null ? 1 : m.op, tag: m.tag || '', hw: !!m.hw };
   });
 }
 const colRGB = c => (Array.isArray(c) ? c : typeof c === 'string' ? hex2rgb(c) : [0.85, 0.85, 0.85]);

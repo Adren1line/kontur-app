@@ -50,5 +50,5 @@ Fonts of the drawing text and dimensions: the register (built-in, Windows by nam
 | `fontCss` | 92 | э | CSS font of a text object { font, wt \| bold, ital } at px pixels (shell 2, drafting 1, model 1, view2d 1) |
 | `fontInstalled` | 100 | э | True when the browser has the font: a built-in one always; a system one by the width of a test line against the generic fonts (the usual me… (shell 2, drafting 1) |
 | `fontHooks` | 119 | э | Callbacks of the loading of a font (the plan redraws itself when a font arrives) (shell 1) |
-| `ensureFont` | 125 | э | Asks the browser to load a built-in font in the weight and slant (a canvas does not load a font by itself): once per combination; when it h… (drafting 1, shell 1, view2d 1) |
-| `fontFaceCss` | 141 | э | The @font-face rules of the built-in fonts as the page carries them ('' without the page): for the markup that is printed or saved (shell 1, views 1) |
+| `ensureFont` | 125 | э | Asks the browser to load a built-in font in the weight and slant (a canvas does not load a font by itself): once per combination; when it h… (drafting 1, furniture 1, shell 1, view2d 1) |
+| `fontFaceCss` | 141 | э | The @font-face rules of the built-in fonts as the page carries them ('' without the page): for the markup that is printed or saved (furniture 1, shell 1, views 1) |

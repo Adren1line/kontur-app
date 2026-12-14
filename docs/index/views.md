@@ -775,7 +775,7 @@ Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan,
 | `winRect` | 367 | в | Returns the usual rectangular window (the frame stays as the box of the contour was) |
 | `polyHandles` | 371 | в | Vertices (and the mid-edge points for adding a vertex) of the contour as handles: [x, y, key] |
 
-### src/blocks/views/soft3d.js (1480 строк)
+### src/blocks/views/soft3d.js (1481 строк)
 
 Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/…
 
@@ -787,22 +787,22 @@ Software renderer of the model for sheet viewports (sections, elevations, 3D vie
 | `slabRaw` | 125 | — |  |
 | `entMeshes` | 137 | — |  |
 | `entTris` | 165 | э | World triangles of one element: [{pos: Float32Array (xyz × 3 per triangle), color: [r,g,b] 0…1}] — the 3D export (io 2, view2d 1) |
-| `colRGB` | 181 | — |  |
-| `geoVer` | 193 | э | (shell 1) |
-| `soft3dGeo` | 222 | в |  |
-| `v3` | 483 | в |  |
-| `camOf` | 496 | в | Camera of a viewport: dir — view direction, tgt — point in the centre, N — scale 1:N (ortho), persp — perspective with fov (deg); returns b… |
-| `camFit` | 549 | в | Fits the camera to the geometry: centre and, if wanted, the largest standard scale that fits w×h mm (rot — the window is turned by this ang… |
-| `clipPoly` | 570 | — |  |
-| `triRGBA` | 591 | — | Fill colour of triangle t in a style: [r, g, b, alpha 0…1] |
-| `zbufRender` | 615 | — | Z-buffer rasteriser of the collected triangles (ss — supersampling): faces with a depth test, then feature edges, silhouettes and clipped e… |
-| `partPlanes` | 822 | — | Planes of clip that cut the box b (8 numbers from PR at i): null — the box is outside one of them |
-| `camExtents` | 847 | в | Extents of what the camera will show: the geometry cut by the clip planes (section, cube), projected on the view plane of an orthographic c… |
-| `partOnScreen` | 911 | — | Is the part box on screen (ortho cameras; perspective — always) |
-| `soft3dPaint` | 936 | в | Paints the geometry to a 2D context: the viewport is w×h mm, k px per mm, the camera cam (camOf), clip — planes [{n, d, cut, cap}] (keep n·… |
-| `s3ClipSeg` | 1286 | — | Part of the segment a–b inside all planes (n·v + d ≥ 0), or null |
-| `drawCaps` | 1303 | — | Fills the cut surfaces: segments per plane and part are chained into loops and filled (even–odd) |
-| `soft3dSnaps` | 1472 | в | Snap points of the geometry in viewport paper coords (from the centre): [x, y, depth, world, kind] |
+| `colRGB` | 182 | — |  |
+| `geoVer` | 194 | э | (shell 1) |
+| `soft3dGeo` | 223 | в |  |
+| `v3` | 484 | в |  |
+| `camOf` | 497 | в | Camera of a viewport: dir — view direction, tgt — point in the centre, N — scale 1:N (ortho), persp — perspective with fov (deg); returns b… |
+| `camFit` | 550 | в | Fits the camera to the geometry: centre and, if wanted, the largest standard scale that fits w×h mm (rot — the window is turned by this ang… |
+| `clipPoly` | 571 | — |  |
+| `triRGBA` | 592 | — | Fill colour of triangle t in a style: [r, g, b, alpha 0…1] |
+| `zbufRender` | 616 | — | Z-buffer rasteriser of the collected triangles (ss — supersampling): faces with a depth test, then feature edges, silhouettes and clipped e… |
+| `partPlanes` | 823 | — | Planes of clip that cut the box b (8 numbers from PR at i): null — the box is outside one of them |
+| `camExtents` | 848 | в | Extents of what the camera will show: the geometry cut by the clip planes (section, cube), projected on the view plane of an orthographic c… |
+| `partOnScreen` | 912 | — | Is the part box on screen (ortho cameras; perspective — always) |
+| `soft3dPaint` | 937 | в | Paints the geometry to a 2D context: the viewport is w×h mm, k px per mm, the camera cam (camOf), clip — planes [{n, d, cut, cap}] (keep n·… |
+| `s3ClipSeg` | 1287 | — | Part of the segment a–b inside all planes (n·v + d ≥ 0), or null |
+| `drawCaps` | 1304 | — | Fills the cut surfaces: segments per plane and part are chained into loops and filled (even–odd) |
+| `soft3dSnaps` | 1473 | в | Snap points of the geometry in viewport paper coords (from the centre): [x, y, depth, world, kind] |
 
 ### src/blocks/views/stamp-editor.js (270 строк)
 

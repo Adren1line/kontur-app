@@ -75,7 +75,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `dimMetrics` | 239 | в | Sizes of one dimension in model units (mm): the style (with e.ds) times the annotation scale; .st is the style itself |
 | `dimTxt` | 247 | в | Text of a dimension value by the style: precision, units, decimal separator |
 | `clipState` | 259 | э | The program clipboard is one for the model and the sheets: `kind` is where the last copy / cut was made ('model' \| 'sheet' \| null); the dat… (shell 1, views 1) |
-| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 18, views 13, building 9, furniture 4, view3d 4, drafting 3, finishes 2, spec 2, view2d 2, agent 1, checks 1, electrical 1, io 1, routing 1) |
+| `uiHooks` | 261 | э | Late-bound UI hooks (sheet mode etc.) for modules that load earlier than their providers (shell 18, views 13, building 9, furniture 4, view3d 4, drafting 3, view2d 3, finishes 2, spec 2, agent 1, checks 1, electrical 1, io 1, routing 1) |
 | `vpVis` | 262 | — |  |
 | `wsView` | 268 | э | Engineering sections on the working plan: wiring, pipes, ducts, heating are drawn (and picked, snapped) only in the workspace of their sect… (shell 3, view2d 1) |
 | `entSection` | 287 | э | Workspaces an element belongs to as an engineering one: null — always shown (shell 1) |
@@ -226,14 +226,14 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (161 строк)
+### src/core/xt.js (162 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 100 | э | (building 21, electrical 11, shell 9, finishes 7, drafting 6, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
-| `TN` | 102 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
-| `defaultX` | 132 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 148 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
-| `NVN` | 152 | э | (shell 1) |
+| `XT` | 101 | э | (building 21, electrical 11, shell 9, finishes 7, drafting 6, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
+| `TN` | 103 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
+| `defaultX` | 133 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 149 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
+| `NVN` | 153 | э | (shell 1) |

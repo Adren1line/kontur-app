@@ -8,20 +8,22 @@
 
 Объявлений верхнего уровня нет.
 
-### src/blocks/view2d/model-lines.js (342 строк)
+### src/blocks/view2d/model-lines.js (397 строк)
 
 Models drawn on the plan as a drawing, not as an outline: the visible edges of the 3D geometry seen from above (creases, open edges and the silhouette), with h…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `topLines` | 26 | э | Visible lines of a triangle soup seen from above: Float32Array [x1, y1, x2, y2, …] in the soup's own x/y (shell 1) |
-| `soupOf` | 179 | — |  |
-| `assetLines` | 191 | э | Lines of a catalogue model (its frame), or null while they are being made / for a too heavy model (shell 1) |
-| `mlMake` | 228 | — |  |
-| `modelLinesSync` | 241 | — | Makes every line now (tests, exports) |
-| `assetPath` | 245 | в | Path2D of the lines in the model's frame (drawing: translate / rotate / scale the context to the element) |
-| `M3_T` | 260 | в | Kinds whose 3D is offered for snapping (walls, slabs, wires, pipes, ducts and drafting have their own points) |
-| `entLines` | 289 | э | World lines of an element seen from above (Float64Array [x1, y1, x2, y2 …]) or null (shell 1) |
+| `topLines` | 27 | э | Visible lines of a triangle soup seen from above: Float32Array [x1, y1, x2, y2, …] in the soup's own x/y (shell 1) |
+| `soupOf` | 180 | — |  |
+| `assetLines` | 192 | э | Lines of a catalogue model (its frame), or null while they are being made / for a too heavy model (shell 1) |
+| `mlMake` | 229 | — |  |
+| `modelLinesSync` | 242 | — | Makes every line now (tests, exports) |
+| `assetPath` | 246 | в | Path2D of the lines in the model's frame (drawing: translate / rotate / scale the context to the element) |
+| `M3_T` | 261 | в | Kinds whose 3D is offered for snapping (walls, slabs, wires, pipes, ducts and drafting have their own points) |
+| `entLines` | 290 | э | World lines of an element seen from above (Float64Array [x1, y1, x2, y2 …]) or null (shell 1) |
+| `axoLines` | 357 | — | Visible lines of an element seen along a direction (an isometry, a dimetry): the triangles of its 3D (the same as the export, `entTris`) ar… |
+| `uiHooks.axoLines` | 397 | — | the sheets of the lower blocks (a door in building) take the lines through the hook, not through an import of view2d |
 
 ### src/blocks/view2d/picking.js (198 строк)
 

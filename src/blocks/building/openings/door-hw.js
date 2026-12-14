@@ -12,6 +12,7 @@
 import { roundPath } from '../../../core/mesh.js';
 import { skinPut } from '../../catalog/index.js';
 import { doorBackset, lockMill, sealCalc } from './door-drawings.js';
+import { doorHingesPut, doorLockPut } from './door-models.js';
 import { leafRot } from './doors.js';
 
 export const LEAF_ST = {
@@ -240,6 +241,8 @@ export function hingeSet(mb, lm, l, M, c, hz) {
     { dlo, dhi } = l;
   mb.tag('Петли');
   lm.tag('Петли');
+  // the manufacturer model of the chosen hinge (door-models.js): it replaces the parametric graphics below
+  if (l.hw && l.hw.hinge) return doorHingesPut(l.hw, mb, lm);
   const knuckle = (m, z0, z1, r) => {
     m.cyl(hs, dp + 4, z0, z1, r, hc, 20);
   };
@@ -374,11 +377,12 @@ function lever(lm, ser, x, df, sg, z, dir, col) {
   }
 }
 /** Cylinder or privacy fitting under the handle (zl). inside: the face of the swing side. */
-function lockFit(lm, c, ser, x, df, sg, zl, col) {
+function lockFit(lm, c, ser, x, df, sg, zl, col, cylM) {
   const t = c.lock.type;
   if (t !== 'cyl' && t !== 'wc') return;
   rosette(lm, ser, x, df, sg, zl, col, true);
   const f = df + sg * (ser === 'slim' ? 4.5 : 9.5);
+  if (t === 'cyl' && cylM) return; // the cylinder model (door-models.js) stands through the rosette
   if (t === 'cyl') {
     lm.sweep(
       [
@@ -432,8 +436,10 @@ function lockFit(lm, c, ser, x, df, sg, zl, col) {
 }
 export function handleSet(lm, mb, l, M, c) {
   const { sa, sb, dlo, dhi, dir } = l;
+  const hw = l.hw || {},
+    cylM = !!hw.cyl;
   const free = dir > 0 ? sb : sa,
-    hx = free - dir * doorBackset(c),
+    hx = hw.hx ?? free - dir * doorBackset(c),
     hz = c.handle.h,
     col = c.handle.color,
     ser = c.handle.series || 'round',
@@ -450,7 +456,7 @@ export function handleSet(lm, mb, l, M, c) {
       rosette(lm, ser, hx, df, sg, hz, col);
       lever(lm, ser, hx, df + sg * (ser === 'slim' ? 4.5 : 9.5), sg, hz, dir, col);
       lm.tag('Замок');
-      lockFit(lm, c, ser, hx, df, sg, zl, col);
+      lockFit(lm, c, ser, hx, df, sg, zl, col, cylM);
       lm.tag('Ручка');
     } else if (ty === 'norose') {
       // no rosette: the lever rises straight from a thin disc set flush into the leaf
@@ -465,7 +471,7 @@ export function handleSet(lm, mb, l, M, c) {
       );
       lever(lm, ser === 'square' ? 'square' : 'slim', hx, df, sg, hz, dir, col);
       lm.tag('Замок');
-      lockFit(lm, c, 'slim', hx, df, sg, zl, col);
+      lockFit(lm, c, 'slim', hx, df, sg, zl, col, cylM);
       lm.tag('Ручка');
     } else if (ty === 'knob') {
       rosette(lm, ser === 'square' ? 'round' : ser, hx, df, sg, hz, col);
@@ -473,7 +479,7 @@ export function handleSet(lm, mb, l, M, c) {
       const cd = df + sg * 56;
       lm.rbox(hx - 28, cd - 22, hz - 28, hx + 28, cd + 22, hz + 28, 22, col, 5);
       lm.tag('Замок');
-      lockFit(lm, c, ser === 'square' ? 'round' : ser, hx, df, sg, zl, col);
+      lockFit(lm, c, ser === 'square' ? 'round' : ser, hx, df, sg, zl, col, cylM);
       lm.tag('Ручка');
     } else if (ty === 'plate') {
       bx(lm, hx - 25, df, hz - 175, hx + 25, df + sg * 8, hz + 75, col, 3, 3);
@@ -481,7 +487,7 @@ export function handleSet(lm, mb, l, M, c) {
       if (c.lock.type === 'cyl' || c.lock.type === 'wc') {
         lm.tag('Замок');
         const f = df + sg * 8;
-        if (c.lock.type === 'cyl') {
+        if (c.lock.type === 'cyl' && !cylM) {
           lm.sweep(
             [
               [hx, f, zl],
@@ -522,6 +528,8 @@ export function handleSet(lm, mb, l, M, c) {
       bx(lm, hx - 17, df, hz - 87, hx + 17, df + sg * 1.2, hz - 85, col);
     }
   }
+  // the manufacturer model of the lock with its strike and cylinder (door-models.js) replaces the faceplate and the strike below
+  if (hw.lock) return doorLockPut(hw, mb, lm, +c.open || 0);
   // lock faceplate on the leaf edge, strike plate on the frame
   // the lock stands by its body: the middle of the lock is `sp` below the axis of the handle (the drawing of the lock)
   const hp = hz - ((lockMill(c) || {}).sp || 0),
@@ -599,7 +607,8 @@ export function doorInner3(mb, lm, l, M, c) {
   const free = dir > 0 ? sb : sa;
   if (l.act && c.mode !== 'entry') {
     const L = lockMill(c);
-    if (L) {
+    // the case of a lock model is a part of the model (doorLockPut)
+    if (L && !(l.hw && l.hw.lock)) {
       const hz = c.handle.h - (L.sp || 0);
       lm.tag('Замок (корпус)');
       bx(

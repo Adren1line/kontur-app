@@ -242,7 +242,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/sheet-ui.js` | 2747 | Раздел «Проект»: sheet mode in the main canvas |
 | `src/blocks/views/sheet-win-ui.js` | 212 | Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг… |
 | `src/blocks/views/sheet-win.js` | 380 | Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan, a camera view, an inserted drawing) has a centre, a scale and an angle that are… |
-| `src/blocks/views/soft3d.js` | 1480 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
+| `src/blocks/views/soft3d.js` | 1481 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
 | `src/blocks/views/stamp-editor.js` | 270 | User-made title block (штамп): a set of cells {x, y, w, h, t, sz, al, b, lw} in millimetres from the lower-left corner of the stamp, with field tokens in the t… |
 | `src/blocks/views/ved-ui.js` | 475 | The window «Ведомости» (command ВЕДОМОСТИ): on the left the tree of the categories with the search (the ready tables of the project and the templates of the so… |
 | `src/blocks/views/view3-entities.js` | 367 | View entities: horizontal and complex sections, 3D boxes |
@@ -251,7 +251,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 31 модулей, 17386 строк.
+Итого: 31 модулей, 17387 строк.
 <!-- auto:end -->
 
 ## Инварианты

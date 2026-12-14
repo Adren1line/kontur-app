@@ -10,6 +10,7 @@
  * elements are made from their 3D (the same triangles as the 3D export) when a snap asks near them, and kept until
  * their 3D changes.
  */
+import { uiHooks } from '../../core/document.js';
 import { ASSETS } from '../catalog/index.js';
 import { faceNormals, key3, sceneState, vertGroups } from '../view3d/index.js';
 import { entTris } from '../views/index.js';
@@ -340,3 +341,57 @@ export function entLines(e) {
   ML_ENT.set(e, { k, seg });
   return seg;
 }
+
+/* ---------- an element in an axonometric view (the isometry of a door on its sheet) ---------- */
+/**
+ * Visible lines of an element seen along a direction (an isometry, a dimetry): the triangles of its 3D (the same as the
+ * export, `entTris`) are turned so that the eye looks down the axis E and drawn by `topLines` — creases, open edges and
+ * the silhouette with the hidden lines removed by a depth raster. The parts keep their tags, so a sheet can put its
+ * balloons on the hardware.
+ * @param {any} e the element (built closed or open as its data says)
+ * @param {{R:number[], U:number[], E:number[], cells?:number}} o R — the right of the picture, U — its up, E — towards
+ *   the eye (unit vectors in the world, z up); cells — the resolution of the depth raster along the longer side
+ * @returns {{seg:Float64Array, parts:{tag:string, hw:boolean, x:number, y:number, x0:number, y0:number, x1:number, y1:number}[]}|null}
+ *   seg — segments [x1, y1, x2, y2, …] in the picture plane, world mm, y up; parts — the centre and the box of every tag
+ */
+function axoLines(e, o) {
+  let parts;
+  try {
+    parts = entTris(e).filter(p => p.op >= 0.5);
+  } catch (err) {
+    return null;
+  }
+  let n = 0;
+  for (const p of parts) n += p.pos.length;
+  if (!n || n / 9 > ML_MAXTRI) return null;
+  const [R, U, E] = [o.R, o.U, o.E];
+  const pos = new Float32Array(n);
+  const tags = new Map();
+  let k = 0;
+  for (const p of parts) {
+    const q = p.pos;
+    let T = tags.get(p.tag);
+    if (!T) tags.set(p.tag, (T = { tag: p.tag, hw: p.hw, sx: 0, sy: 0, n: 0, x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }));
+    for (let i = 0; i + 2 < q.length; i += 3) {
+      const x = q[i] * R[0] + q[i + 1] * R[1] + q[i + 2] * R[2],
+        y = q[i] * U[0] + q[i + 1] * U[1] + q[i + 2] * U[2];
+      pos[k++] = x;
+      pos[k++] = y;
+      pos[k++] = q[i] * E[0] + q[i + 1] * E[1] + q[i + 2] * E[2];
+      T.sx += x;
+      T.sy += y;
+      T.n++;
+      if (x < T.x0) T.x0 = x;
+      if (x > T.x1) T.x1 = x;
+      if (y < T.y0) T.y0 = y;
+      if (y > T.y1) T.y1 = y;
+    }
+  }
+  const seg = Float64Array.from(topLines(pos, o.cells || 1500));
+  const out = [...tags.values()]
+    .filter(T => T.n)
+    .map(T => ({ tag: T.tag, hw: T.hw, x: T.sx / T.n, y: T.sy / T.n, x0: T.x0, y0: T.y0, x1: T.x1, y1: T.y1 }));
+  return { seg, parts: out };
+}
+/* the sheets of the lower blocks (a door in building) take the lines through the hook, not through an import of view2d */
+uiHooks.axoLines = axoLines;

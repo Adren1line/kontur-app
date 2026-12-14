@@ -5,6 +5,7 @@
  * surface quality (TQK).
  */
 import { hex2rgb } from '../blocks/catalog/index.js';
+import { csgFlip, csgPoly, csgSubtract, prismSolid } from './csg.js';
 import { TAU } from './env.js';
 import { surfAxis, surfKey, surfUV } from './surface.js';
 
@@ -430,6 +431,10 @@ export function MB(xf) {
   /** array of positions → its group (to push the UV with the positions) */
   const UVOF = new Map();
   const tri = (a, p, q, r) => {
+    if (CAP) {
+      CAP.push(a, p, q, r);
+      return;
+    }
     a.push(...T(p[0], p[1], p[2]), ...T(q[0], q[1], q[2]), ...T(r[0], r[1], r[2]));
     const gr = UVOF.get(a);
     if (gr) {
@@ -704,6 +709,240 @@ export function MB(xf) {
     }
     rect(u0, u1, z, hi[vAx]);
   };
+  /**
+   * Shaped cuts (mb.cuts): solids subtracted from the boxes (box, rbox) that follow and from what `mb.solid(fn)` draws — a mortise of a
+   * hinge in steps, the pocket of a lock, a profile hole; [{ bb: [lo, hi], P: polygons of core/csg.js }]. CAP — the triangles of the solid
+   * being captured (group array, p, q, r, …) while a cut solid is drawn.
+   */
+  let CUTS = [],
+    CAP = null;
+  /** A cut grows by this much, mm: no face of a cut lies in a face of the solid (the BSP of core/csg.js splits such faces badly). */
+  const CUT_GROW = 0.013;
+  /** The cuts whose box overlaps the box lo…hi (a touch does not count). */
+  const cutsOn = (lo, hi) =>
+    CUTS.filter(c => [0, 1, 2].every(i => c.bb[0][i] < hi[i] - 1e-6 && c.bb[1][i] > lo[i] + 1e-6));
+  /**
+   * Subtracts the cuts from the captured closed solid `cap` and draws the rest: the faces of the solid go to their own groups, the walls
+   * and floors of the cuts to a darker group of the colour of the solid (a milled face reads as a cut). A solid wound inwards (a profile
+   * swept the other way) is turned over for the operation and back after it.
+   */
+  const cutFlush = cap => {
+    const lo = [1e18, 1e18, 1e18],
+      hi = [-1e18, -1e18, -1e18];
+    for (let i = 0; i < cap.length; i += 4)
+      for (let k = 1; k <= 3; k++)
+        for (let j = 0; j < 3; j++) {
+          const v = cap[i + k][j];
+          if (v < lo[j]) lo[j] = v;
+          if (v > hi[j]) hi[j] = v;
+        }
+    const on = cap.length ? cutsOn(lo, hi) : [];
+    if (!on.length) {
+      for (let i = 0; i < cap.length; i += 4) tri(cap[i], cap[i + 1], cap[i + 2], cap[i + 3]);
+      return;
+    }
+    const arrs = [];
+    let P = [],
+      vol = 0;
+    for (let i = 0; i < cap.length; i += 4) {
+      const a = cap[i],
+        p = cap[i + 1],
+        q = cap[i + 2],
+        r = cap[i + 3];
+      let k = arrs.indexOf(a);
+      if (k < 0) k = arrs.push(a) - 1;
+      const pg = csgPoly([p, q, r], k);
+      if (!pg) continue;
+      P.push(pg);
+      vol +=
+        p[0] * (q[1] * r[2] - q[2] * r[1]) + p[1] * (q[2] * r[0] - q[0] * r[2]) + p[2] * (q[0] * r[1] - q[1] * r[0]);
+    }
+    const inv = vol < 0;
+    if (inv) P = P.map(csgFlip);
+    for (const c of on) P = csgSubtract(P, c.P);
+    if (inv) P = P.map(csgFlip);
+    cutWeld(P);
+    // the colour of the solid: the group of its first triangle
+    let gr = null;
+    for (const v of G.values()) if (v.p === arrs[0]) gr = v;
+    const wall = gr
+      ? g(
+          gr.c.map(v => v * 0.78),
+          gr.op
+        )
+      : arrs[0];
+    // a triangle has three vertices of its polygon or, with a vertex welded into an edge (cutWeld), a fan from the centre: no triangle
+    // is flat, every piece of an edge belongs to one triangle
+    for (const pg of P) {
+      const a = typeof pg.s === 'number' ? arrs[pg.s] : wall,
+        v = pg.v,
+        n = v.length;
+      if (n === 3) {
+        tri(a, v[0], v[1], v[2]);
+        continue;
+      }
+      const c = [0, 0, 0];
+      for (const q of v) for (let k = 0; k < 3; k++) c[k] += q[k] / n;
+      for (let j = 0; j < n; j++) tri(a, c, v[j], v[(j + 1) % n]);
+    }
+  };
+  /**
+   * Removes the T-junctions of the polygons of a cut solid (a vertex of one polygon lying inside an edge of another): the vertex is put
+   * into that edge too, so the triangles of the neighbours share their edges — the outline of the 3D (view3d featureEdges) draws an edge
+   * that has one triangle only, and without this the faces split by core/csg.js would show their seams.
+   * @param {Array<{v: number[][]}>} P polygons, changed in place
+   */
+  const cutWeld = P => {
+    const C = 25,
+      E = 1e-3;
+    const grid = new Map(),
+      V = [],
+      seen = new Map();
+    const ck = (i, j, k) => i + ',' + j + ',' + k;
+    for (const pg of P)
+      for (const v of pg.v) {
+        const k = v[0].toFixed(4) + ',' + v[1].toFixed(4) + ',' + v[2].toFixed(4);
+        if (seen.has(k)) continue;
+        seen.set(k, V.length);
+        const c = ck(Math.floor(v[0] / C), Math.floor(v[1] / C), Math.floor(v[2] / C));
+        if (!grid.has(c)) grid.set(c, []);
+        grid.get(c).push(V.length);
+        V.push(v);
+      }
+    for (const pg of P) {
+      const out = [],
+        n = pg.v.length;
+      for (let i = 0; i < n; i++) {
+        const a = pg.v[i],
+          b = pg.v[(i + 1) % n];
+        out.push(a);
+        const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+          L2 = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+        if (L2 < 1e-8) continue;
+        const lo = [0, 1, 2].map(j => Math.floor((Math.min(a[j], b[j]) - E) / C)),
+          hi = [0, 1, 2].map(j => Math.floor((Math.max(a[j], b[j]) + E) / C));
+        const on = [];
+        for (let x = lo[0]; x <= hi[0]; x++)
+          for (let y = lo[1]; y <= hi[1]; y++)
+            for (let z = lo[2]; z <= hi[2]; z++)
+              for (const vi of grid.get(ck(x, y, z)) || []) {
+                const v = V[vi];
+                const t = ((v[0] - a[0]) * d[0] + (v[1] - a[1]) * d[1] + (v[2] - a[2]) * d[2]) / L2;
+                if (t <= 1e-6 || t >= 1 - 1e-6) continue;
+                const q = [a[0] + d[0] * t - v[0], a[1] + d[1] * t - v[1], a[2] + d[2] * t - v[2]];
+                if (q[0] * q[0] + q[1] * q[1] + q[2] * q[2] < E * E) on.push([t, v]);
+              }
+        on.sort((p, q) => p[0] - q[0]);
+        for (const [, v] of on) out.push(v);
+      }
+      pg.v = out;
+    }
+  };
+  /**
+   * Draws `fn` as one closed solid with the cuts subtracted. With no level of detail set, the cut solid is drawn near the camera (lod 'n')
+   * and the plain one from afar (lod 'f') — as the drilled panels of the furniture (drill-3d.js dr3Box).
+   */
+  const cutRun = fn => {
+    if (CAP) return fn();
+    const split = LOD === '' && !DET && !HW;
+    if (split) {
+      const C = CUTS;
+      CUTS = [];
+      LOD = 'f';
+      fn();
+      CUTS = C;
+      LOD = 'n';
+    }
+    CAP = [];
+    try {
+      fn();
+    } finally {
+      const cap = CAP;
+      CAP = null;
+      cutFlush(cap);
+      if (split) LOD = '';
+    }
+  };
+  /**
+   * A cut of mb.cuts as a solid of core/csg.js with its box: { box: [x0, y0, z0, x1, y1, z1] } — a box; { poly: [[u, v]…], a, t0, t1 } —
+   * a prism along the axis a (0 x, 1 y, 2 z) from t0 to t1, the outline in the axes (a + 1) % 3, (a + 2) % 3; { cyl: [u, v], r, a, t0, t1, n }
+   * — a round hole as a prism of n sides (the polygon goes round the circle: the hole is not smaller than r).
+   */
+  const cutSolid = c => {
+    const e = CUT_GROW;
+    if (c.box) {
+      const b = c.box,
+        lo = [Math.min(b[0], b[3]) - e, Math.min(b[1], b[4]) - e, Math.min(b[2], b[5]) - e],
+        hi = [Math.max(b[0], b[3]) + e, Math.max(b[1], b[4]) + e, Math.max(b[2], b[5]) + e];
+      const E = [
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1]
+      ];
+      return {
+        bb: [lo, hi],
+        P: prismSolid(
+          { o: [0, 0, 0], u: E[0], v: E[1], n: E[2] },
+          [
+            [lo[0], lo[1]],
+            [hi[0], lo[1]],
+            [hi[0], hi[1]],
+            [lo[0], hi[1]]
+          ],
+          lo[2],
+          hi[2],
+          'cut'
+        )
+      };
+    }
+    const a = c.a | 0,
+      ib = (a + 1) % 3,
+      ic = (a + 2) % 3;
+    let pts = c.poly;
+    if (c.cyl) {
+      const n = c.n || boreSeg(c.r) + 2,
+        R = c.r / Math.cos(Math.PI / n);
+      pts = [];
+      for (let k = 0; k < n; k++)
+        pts.push([c.cyl[0] + R * Math.cos((k / n) * TAU), c.cyl[1] + R * Math.sin((k / n) * TAU)]);
+    }
+    // the outline grows by e too (each vertex along the bisector of its edges): a face of the item that lies on the wall of the mortise
+    // is not inside the solid
+    {
+      let ar = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i],
+          q = pts[(i + 1) % pts.length];
+        ar += p[0] * q[1] - q[0] * p[1];
+      }
+      const sg = ar > 0 ? 1 : -1,
+        n = pts.length;
+      const nrm = (p, q) => {
+        const dx = q[0] - p[0],
+          dy = q[1] - p[1],
+          l = Math.hypot(dx, dy) || 1;
+        return [(sg * dy) / l, (-sg * dx) / l];
+      };
+      pts = pts.map((p, i) => {
+        const a = nrm(pts[(i + n - 1) % n], p),
+          b = nrm(p, pts[(i + 1) % n]);
+        const k = e / Math.max(0.2, 1 + a[0] * b[0] + a[1] * b[1]);
+        return [p[0] + (a[0] + b[0]) * k, p[1] + (a[1] + b[1]) * k];
+      });
+    }
+    const E = i => [0, 1, 2].map(j => (j === i ? 1 : 0));
+    const t0 = Math.min(c.t0, c.t1) - e,
+      t1 = Math.max(c.t0, c.t1) + e;
+    const lo = [0, 0, 0],
+      hi = [0, 0, 0];
+    lo[a] = t0;
+    hi[a] = t1;
+    lo[ib] = Math.min(...pts.map(q => q[0]));
+    hi[ib] = Math.max(...pts.map(q => q[0]));
+    lo[ic] = Math.min(...pts.map(q => q[1]));
+    hi[ic] = Math.max(...pts.map(q => q[1]));
+    return { bb: [lo, hi], P: prismSolid({ o: [0, 0, 0], u: E(ib), v: E(ic), n: E(a) }, pts, t0, t1, 'cut') };
+  };
   const sweepFn = (pts, r, col, seg, op, caps, alt) => {
     // r: one radius, or one per point (a profile along the path: ribs of a corrugated pipe, a taper)
     const Q = [],
@@ -855,6 +1094,19 @@ export function MB(xf) {
             }
       );
     },
+    /**
+     * Shaped cuts for the boxes (`box`, `rbox`) that follow and for `solid(fn)`: [{ box } | { poly, a, t0, t1 } | { cyl, r, a, t0, t1 }] in the
+     * coordinates of the builder (see cutSolid) — the mortises of door hardware (the data `meta.cut` of a model: blocks/building/openings/door-models.js).
+     * A box that a cut touches is subtracted by core/csg.js: the cut one near the camera, the plain one from afar. Empty list or nothing — off.
+     */
+    cuts(list) {
+      CUTS = (list || []).map(cutSolid).filter(c => c.P.length);
+    },
+    /** Draws fn (any primitives: a swept profile of a door frame) as one closed solid with the cuts of `cuts` subtracted. */
+    solid(fn) {
+      if (!CUTS.length) return fn();
+      cutRun(fn);
+    },
     smooth(v) {
       SM = !!v;
     },
@@ -890,6 +1142,8 @@ export function MB(xf) {
     },
     box(x0, y0, z0, x1, y1, z1, col, op) {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6 || z1 - z0 < 1e-6) return;
+      if (CUTS.length && !CAP && cutsOn([x0, y0, z0], [x1, y1, z1]).length)
+        return cutRun(() => this.box(x0, y0, z0, x1, y1, z1, col, op));
       const a = g(col, op);
       const v = [
         [x0, y0, z0],
@@ -976,6 +1230,8 @@ export function MB(xf) {
     rbox(x0, y0, z0, x1, y1, z1, r, col, k = 4, op) {
       r = Math.max(0, Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2));
       if (r < 0.5) return this.box(x0, y0, z0, x1, y1, z1, col, op);
+      if (CUTS.length && !CAP && cutsOn([x0, y0, z0], [x1, y1, z1]).length)
+        return cutRun(() => this.rbox(x0, y0, z0, x1, y1, z1, r, col, k, op));
       const a = g(col, op, true);
       const lo = [x0, y0, z0],
         hi = [x1, y1, z1];

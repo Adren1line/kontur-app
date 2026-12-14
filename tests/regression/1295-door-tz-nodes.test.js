@@ -17,14 +17,30 @@
       const d = addEnt({ type: 'door', host: w.id, t: 1000, w: 900, h: 2100, cfg: c, layer: 'Двери' });
       changed();
       const D = doorDrawModel(d);
-      const sv = doorSheets(D).find(q => /^ТЗ/.test(q.n)).svg();
+      // dd2: the technical task is a set of sheets (the leaf, the nodes, the specification, the list of the millings): the checks run over the whole set
+      const sv = doorSheets(D)
+        .filter(q => /^ТЗ/.test(q.n))
+        .map(q => q.svg())
+        .join('');
       ok(!/NaN|undefined|Infinity/.test(sv), 'clean ' + ht + ' ' + lt);
       S.ents.splice(S.ents.indexOf(d), 1);
       return { D, sv };
     };
     // 1. the hidden hinge (Morelli): the frame and the leaf, the chains 110 / 105, 92, 12 + 12, the depth 27, Ø5
     const h = mk('hidden', 'magnetic');
-    for (const t of ['Дверная коробка', 'Дверное полотно', '>110<', '>105<', '>14<', 'карта 24×110×3,7', '>92<', '>24<', '>27<', '>12<', 'Ø5 под шурупы'])
+    for (const t of [
+      'Дверная коробка',
+      'Дверное полотно',
+      '>110<',
+      '>105<',
+      '>14<',
+      'карта 24×110×3,7',
+      '>92<',
+      '>24<',
+      '>27<',
+      '>12<',
+      'Ø5 под шурупы'
+    ])
       ok(h.sv.includes(t), 'hidden hinge: «' + t + '»');
     ok(cnt(h.sv, '>92<') >= 2, 'hidden hinge: the chain 92 in both views');
     ok(/Morelli/.test(h.sv), 'the source Morelli is named');
@@ -36,14 +52,31 @@
       hd = l.D.mills.find(m => m.kind === 'handle');
     ok(cy.z === hd.z - 85, 'the cylinder is 85 below the spindle');
     ok(lm.z === hd.z - 45, 'the lock middle is 45 below the spindle (the drawing)');
-    for (const t of ['>85<', '>50<', '>45<', '>132<', '>196<', 'бэксет 50', 'межосевое 85', 'Ø17', 'R5', '22×82×2', 'Ответная планка', 'Замок: торец полотна', 'Замок: пласть полотна'])
+    for (const t of [
+      '>85<',
+      '>50<',
+      '>45<',
+      '>132<',
+      '>196<',
+      'бэксет 50',
+      'межосевое 85',
+      'Ø17',
+      'R5',
+      '22×82×2',
+      'Ответная планка',
+      'Замок: торец полотна',
+      'Замок: пласть полотна'
+    ])
       ok(l.sv.includes(t), 'cylinder lock: «' + t + '»');
     // 3. the card hinge (Punto): holes Ø6, the step 27
     ok(/Ø6 ×4, шаг 27/.test(l.sv), 'card: Ø6 ×4, step 27');
     ok(cnt(l.sv, '>27<') >= 6, 'card: three steps of 27 in each of the two views, ' + cnt(l.sv, '>27<'));
     ok(cnt(l.sv, '>9,5<') >= 4, 'card: 9.5 from the ends');
     ok(l.sv.includes('>15<') && l.sv.includes('>9<'), 'card: 15 and 9 from the edge');
-    ok(l.sv.includes('Коробка: врезка карточной петли') && l.sv.includes('Полотно: врезка карточной петли'), 'card: both views');
+    ok(
+      l.sv.includes('Коробка: врезка карточной петли') && l.sv.includes('Полотно: врезка карточной петли'),
+      'card: both views'
+    );
     // 4. the magnetic lock: Ø18 at 45 and 51, E
     const m = mk('card', 'magnetic');
     for (const t of ['Ø18', '>45<', '>51<', '>28<', '>150<', '18×196×3', '16×132×78'])

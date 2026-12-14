@@ -6,6 +6,7 @@
  */
 import { S, uiHooks } from '../../core/document.js';
 import { $ } from '../../core/env.js';
+import { ensureFont, fontFaceCss } from '../../core/fonts.js';
 import { changed, pushUndo } from '../../core/history.js';
 import { XT } from '../../core/xt.js';
 import { byId, doorDrawModel, doorSheets, glassSheets } from '../building/index.js';
@@ -1235,6 +1236,8 @@ function renderFurnDraw() {
           : 'Чертежи: деталировка, раскрой, сборка',
       M.title
     );
+  // the sheets of the technical task of a door are lettered in the draughting type: the embedded font is loaded on demand
+  if (door) ensureFont('GOST type B', 400, true);
   if (door || glass) {
     $('#fdList').innerHTML =
       SH.map(
@@ -1247,9 +1250,7 @@ function renderFurnDraw() {
     $('#fdList')
       .querySelectorAll('[data-fdi]')
       .forEach(b => (b.onclick = () => ((FDD.i = +b.dataset.fdi), renderFurnDraw())));
-    $('#fdView').innerHTML = SH.length
-      ? `<div class="fd-sheet">${SH[FDD.i].svg().replace('width="420mm" height="297mm"', 'width="100%" height="100%"')}</div>`
-      : '';
+    $('#fdView').innerHTML = SH.length ? '<div class="fd-sheet">' + fdFit(SH[FDD.i].svg()) + '</div>' : '';
     return;
   }
   $('#fdList').innerHTML =
@@ -1277,8 +1278,7 @@ function renderFurnDraw() {
     );
   const js = $('#fdJoin');
   if (js) js.value = M.join;
-  $('#fdView').innerHTML =
-    `<div class="fd-sheet">${SH[FDD.i].svg().replace('width="420mm" height="297mm"', 'width="100%" height="100%"')}</div>`;
+  $('#fdView').innerHTML = '<div class="fd-sheet">' + fdFit(SH[FDD.i].svg()) + '</div>';
 }
 /** Extensions the claude.ai downloads capability accepts; anything else (DWG, DXF, IFC) is handed over in a ZIP. */
 const DL_OK = /\.(gif|png|jpe?g|webp|mp4|webm|mov|txt|json|md|docx|pptx|epub|csv|ttf|html|svg|pdf|xlsx|zip)$/i;
@@ -1328,7 +1328,27 @@ export async function fdBlobSave(name, blob) {
 function fdHTML() {
   const X = fdCur();
   if (!X) return '';
-  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(X.M.title)} — чертежи</title><style>@page{size:A3 landscape;margin:0}body{margin:0;background:#888}svg{display:block;background:#fff;margin:0 auto 8mm;page-break-after:always;width:420mm;height:297mm}@media print{body{background:#fff}svg{margin:0}}</style></head><body>${X.SH.map(s => s.svg()).join('\n')}</body></html>`;
+  // every sheet prints on its own paper: A3 landscape, A3 upright, A4 (a named page of its size); the draughting type goes with the file
+  const sizes = [...new Set(X.SH.map(s => (s.w || 420) + 'x' + (s.h || 297)))];
+  const pages = sizes
+    .map((z, i) => '@page p' + i + '{size:' + z.replace('x', 'mm ') + 'mm;margin:0}.p' + i + '{page:p' + i + '}')
+    .join('');
+  const body = X.SH.map(
+    s => '<div class="pg p' + sizes.indexOf((s.w || 420) + 'x' + (s.h || 297)) + '">' + s.svg() + '</div>'
+  ).join('\n');
+  return (
+    `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(X.M.title)} — чертежи</title><style>` +
+    fontFaceCss() +
+    '@page{size:A3 landscape;margin:0}' +
+    pages +
+    'body{margin:0;background:#888}.pg{page-break-after:always}svg{display:block;background:#fff;margin:0 auto 8mm}@media print{body{background:#fff}svg{margin:0}}</style></head><body>' +
+    body +
+    '</body></html>'
+  );
+}
+/** A sheet of any paper fitted to the window of the drawings (its own size in mm goes, the view box stays). */
+function fdFit(svg) {
+  return svg.replace(/width="\d+mm" height="\d+mm"/, 'width="100%" height="100%"');
 }
 function fdSave(fmt) {
   const X = fdCur();
