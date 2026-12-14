@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.220 — hinge-mill, hingeKinOf
+
+`building/openings/hinge-mill.js` — `HINGE_MILL` (перенесён из `door-drawings.js`, чтобы не было цикла импортов) и `frameForHinges` (утолщение стойки коробки по `frameDepth` + 3 мм; `doorModel` берёт утолщённый профиль). `door-models.js` — `hingeKinOf` (четырёхзвенник по углу полотна из `meta.kin.links`), `KIN_IN`, `plan.kin`; сдвиг полотна по шатуну через `shiftAt` в `leafRot`. Эталоны спецификации обновлены с согласия владельца (размеры полотен скрытых дверей). Тесты 1320, 1321.
+
 ## v59.219 — entry door rebate
 
 `building/openings/doors.js`: `frameRebate` (четверть по сечению коробки), `leafStep` (ступенчатое полотно, если толще четверти), `ENTRY_GAP`, `leafOutline` / `l.outline`, `leafSpanAt`, `leafFree`; `fr_steel` — стенка четверти 27 мм. `door-hw.js` строит полотно двумя телами, замок и ручка от кромки тела; `view2d/render.js` рисует `l.outline`; `door-drawings.js` — притвор и тело в разрезе А–А и на эскизе. Тесты 1332, 1333. Сечение притвора — «База знаний/20 Монтаж и нормы/Входная стальная дверь — сечение притвора.md».

@@ -360,10 +360,10 @@
 | `src/blocks/building/checks-building.js` | 271 | Checks of the building block (docs/validation.js runs them): niches deeper than the wall, wall height and brackets, sheet joints, door leaves, openings in load… |
 | `src/blocks/building/doc-api.js` | 29 | Writes into the keys of the document S that the block `building` owns (S.wtypes, S.curWt, S.ceil, S.x.screed), as functions: other blocks call these instead of… |
 | `src/blocks/building/openings/curtain-walls.js` | 878 | Aluminium glazing (витражи): stick curtain walls (стоечно-ригельные: стойки, ригели, прижимная планка, декоративная крышка) and frame systems (рамные витражи,… |
-| `src/blocks/building/openings/door-drawings.js` | 2936 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
+| `src/blocks/building/openings/door-drawings.js` | 2885 | Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f… |
 | `src/blocks/building/openings/door-hw.js` | 724 | Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,… |
-| `src/blocks/building/openings/door-models.js` | 277 | Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the… |
-| `src/blocks/building/openings/doors.js` | 504 | Door configurator model (leaves, frames, hardware), entry doors |
+| `src/blocks/building/openings/door-models.js` | 382 | Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the… |
+| `src/blocks/building/openings/doors.js` | 512 | Door configurator model (leaves, frames, hardware), entry doors |
 | `src/blocks/building/openings/glass-3d.js` | 581 | The 3D model of glass constructions (shower screens, glass partitions): glass with a polished edge, hinges (wall–glass, glass–glass at any angle, butt hinges o… |
 | `src/blocks/building/openings/glass-hw.js` | 676 | Glass for bathrooms (shower screens and doors) and interior glass partitions: the catalogue (glass, systems, profiles, hinges, clamps, bars, seals, thresholds,… |
 | `src/blocks/building/openings/glass-view.js` | 278 | «Чертёж стекла» — the order drawing of a glass construction: the plan of the run, every panel with its size, the holes and cut-outs with their distances from t… |
@@ -412,7 +412,7 @@
 | `src/blocks/building/walls/walls.js` | 1567 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 55 модулей, 28466 строк.
+Итого: 55 модулей, 28528 строк.
 <!-- auto:end -->
 
 ## Инварианты

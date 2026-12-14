@@ -9,6 +9,7 @@ import { D2R } from '../../../core/env.js';
 import { add, mul } from '../../../core/geom.js';
 import { getProf } from '../walls/profiles.js';
 import { opInfo } from '../walls/walls.js';
+import { frameForHinges } from './hinge-mill.js';
 
 /* door configurator */
 export const HINGE_T = {
@@ -146,7 +147,8 @@ export function doorModel(e) {
     O = add(I.w.a, mul(u, I.t - W / 2));
   const mir = c.mode === 'hidden' && c.flushSide === 'opposite';
   const Dm = d => (mir ? -T - d : d);
-  const fr = getProf(c.frame.prof, 'frame'),
+  // the jamb thickened under concealed hinges (hinge-mill.js): the plan, the 3D and the drawings take the same profile
+  const fr = frameForHinges(getProf(c.frame.prof, 'frame'), c),
     B = fr.an.B || [0, 0],
     g = c.frame.gap || 0;
   const rel = (p, a) => [p[0] - a[0], p[1] - a[1]];
@@ -323,11 +325,17 @@ export function leafFree(l) {
   const dF = st.d0 === l.dhi ? l.dlo : l.dhi;
   return { s: l.dir > 0 ? st.bb : st.ba, mid: (dF + st.d1) / 2 };
 }
+/**
+ * A point (s, d) of a leaf turned by its angle a° round the hinge edge; in 3D a leaf on concealed hinges of links also goes by the
+ * shift of their four-bar (`l.hw.shiftAt(a)`, door-models.js doorHwPlan) — every part of the leaf, its hardware and its closer alike.
+ */
 export function leafRot(l, s, d, a) {
   const r = a * l.dir * D2R,
     ds = s - l.hs,
     dd = d - l.dp;
-  return [l.hs + ds * Math.cos(r) - dd * Math.sin(r), l.dp + ds * Math.sin(r) + dd * Math.cos(r)];
+  const q = [l.hs + ds * Math.cos(r) - dd * Math.sin(r), l.dp + ds * Math.sin(r) + dd * Math.cos(r)];
+  const k = l.hw && l.hw.shiftAt ? l.hw.shiftAt(a) : null;
+  return k ? [q[0] + k[0], q[1] + k[1]] : q;
 }
 export const leafSize = e => {
   const M = doorModel(e);

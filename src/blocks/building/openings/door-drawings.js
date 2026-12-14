@@ -29,6 +29,7 @@ import {
   leafSize,
   leafSpanAt
 } from './doors.js';
+import { HINGE_MILL } from './hinge-mill.js';
 
 /* ---------- hardware and milling data ---------- */
 /** Concealed thresholds: none, an automatic drop seal milled into the leaf bottom, a profile threshold on the floor. */
@@ -39,61 +40,6 @@ export const THR_T = {
 };
 /** Rabbet seals in the frame. */
 export const SEAL_T = { none: 'Без уплотнителя', pvc: 'ПВХ в паз коробки', sil: 'Силиконовый в паз коробки' };
-/**
- * Hinge mortises, mm: in the leaf edge and the frame. card — two cards mortised flush (card 100 × 30 × 2.5);
- * butterfly — surface mounted, no mortise; barrel — two threaded pins in drilled holes; hidden — a 3D concealed hinge
- * (body and plate in a two-step pocket).
- */
-const HINGE_MILL = {
-  card: {
-    n: 'Карточная петля',
-    // the card: 100 long, 31.5 wide (35 from the axis of the barrel minus 3.5 to the barrel — a measure of the model of the
-    // maker, doorhinge/punto-100x70x25), 2.5 thick (the drawing, the view from above)
-    steps: [{ L: 100, W: 31.5, D: 2.5, nm: 'карта' }],
-    screws: 4,
-    sd: 6,
-    // Punto 100×70 (the drawing of the owner, 2026-12-14): 4 holes Ø6 staggered 15 / 9 mm from the outer edge of the card,
-    // step 27, 9.5 from the ends
-    dwg: {
-      src: 'Punto 100×70, чертёж владельца; ширина карты — промер модели doorhinge/punto-100x70x25',
-      L: 100,
-      total: 70,
-      barrel: 12,
-      hd: 6,
-      step: 27,
-      end: 9.5,
-      cols: [15, 9]
-    }
-  },
-  butterfly: { n: 'Петля-бабочка', steps: [], screws: 4, sd: 3.5, note: 'накладная, без врезки' },
-  barrel: { n: 'Ввертная петля', holes: [{ d: 6, D: 55, dz: 26 }], note: 'два ввёртных штыря Ø6 в полотно и коробку' },
-  hidden: {
-    n: 'Скрытая петля 3D',
-    // Morelli HH-1 / HH-2 (the drawing of the owner + the model doorhinge/morelli-hh): the plate (card) 24 wide and 3.7 thick
-    // (a measure) in a shallow mortise, the body in a deep pocket: 22 wide (computed) down to 14, then 19 wide down to 27
-    // (the scheme of the mortise); plates 110 and 105 long, screws Ø5 at 92
-    steps: [
-      { L: 105, W: 24, D: 3.7, nm: 'карта' },
-      { L: 103, W: 22, D: 14, nm: 'корпус, верх' },
-      { L: 99, W: 19, D: 27, nm: 'корпус, низ' }
-    ],
-    screws: 6,
-    sd: 5,
-    dwg: {
-      src: 'Morelli HH-1/HH-2, чертёж владельца; размеры карты и корпуса — модель doorhinge/morelli-hh (промер)',
-      leaf: 105,
-      frame: 110,
-      W: 24,
-      card: 3.7,
-      D: 27,
-      up: [22, 14, 2],
-      low: [19, 27, 6],
-      pitch: 92,
-      hd: 5,
-      body: [24, 13, 24]
-    }
-  }
-};
 /**
  * Lock mortises in the leaf edge, the strike in the frame, the backset of the handle axis, mm. face — the faceplate
  * [width, length, thickness]; body — the pocket [width across the leaf, height, depth from the edge]; strike, pocket — the
@@ -448,7 +394,8 @@ export function doorDrawModel(e) {
   for (const l of M.leaves)
     for (const z of hz)
       mills.push({ part: 'leaf', leaf: l, edge: 'hinge', z: z - M.zb, kind: 'hinge', d: HM, name: HM.n });
-  for (const z of hz) mills.push({ part: 'post-h', z: z, kind: 'hinge', d: HM, name: HM.n });
+  const HMf = HM.frameSteps ? { ...HM, steps: HM.frameSteps } : HM;
+  for (const z of hz) mills.push({ part: 'post-h', z: z, kind: 'hinge', d: HMf, name: HM.n });
   const act = M.leaves.find(l => l.act) || M.leaves[0];
   const LM = lockMill(c);
   const hzAbs = c.handle.h;
@@ -1927,8 +1874,10 @@ function ddTzData(D) {
         details.push({ no: pos.hinge, b, node, mat: /^(Коробка|Дверная коробка)/.test(node.title) ? frM : coreM });
     for (const m of D.mills.filter(m => m.kind === 'hinge' && m.part === 'leaf' && m.leaf === HM.leaf))
       place(b, { x: edgeX(hEdge), y: m.z, ux: dir(hEdge), elev: true, no: pos.hinge }, 'Полотно, петельная кромка');
+    // the frame has its own pocket where the maker gives it (Morelli: the plate pocket 5 deep in the frame, 7 in the leaf)
+    const bf = HM.d.frameSteps ? T.hwBlank('door-hinge', { ...HM.d, steps: HM.d.frameSteps }) : b;
     for (const m of D.mills.filter(m => m.kind === 'hinge' && m.part === 'post-h'))
-      for (const f of b.feats.filter(q => q.t === 'rect'))
+      for (const f of bf.feats.filter(q => q.t === 'rect'))
         mills.push({
           no: pos.hinge,
           part: 'Стойка петлевая',

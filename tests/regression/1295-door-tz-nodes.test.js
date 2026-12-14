@@ -26,15 +26,20 @@
       S.ents.splice(S.ents.indexOf(d), 1);
       return { D, sv };
     };
-    // 1. the hidden hinge (Morelli): the frame and the leaf, the chains 110 / 105, 92, 12 + 12, the depth 27, Ø5
+    // 1. the hidden hinge (Morelli, the scheme of the mortise of the maker, mh3): the frame and the leaf, the chains 110, 92, 78, 12 + 12,
+    // the depth 27, the plate pocket 5 (frame) / 7 (leaf), Ø5; the halves named: the frame — 110 / 26, the leaf — 105 / 25,5
     const h = mk('hidden', 'magnetic');
     for (const t of [
       'Дверная коробка',
       'Дверное полотно',
       '>110<',
-      '>105<',
-      '>14<',
-      'карта 24×110×3,7',
+      '>78<',
+      '>5<',
+      '>7<',
+      'карта 24×110×5',
+      'карта 24×110×7',
+      'картой 110 и корпусом 26',
+      'картой 105 и корпусом 25,5',
       '>92<',
       '>24<',
       '>27<',

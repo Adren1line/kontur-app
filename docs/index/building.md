@@ -76,63 +76,63 @@ Aluminium glazing (витражи): stick curtain walls (стоечно-риге
 | `aluPanel` | 737 | в |  |
 | `defineTools: vitrage` | 873 | — | Витраж алюминиевый |
 
-### src/blocks/building/openings/door-drawings.js (2936 строк)
+### src/blocks/building/openings/door-drawings.js (2885 строк)
 
 Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `THR_T` | 35 | в | Concealed thresholds: none, an automatic drop seal milled into the leaf bottom, a profile threshold on the floor |
-| `SEAL_T` | 41 | в | Rabbet seals in the frame |
-| `lockMill` | 185 | в | The lock record of a door: the entry door takes its own typical one where it has it |
-| `doorBackset` | 189 | в | Backset of the handle axis from the free edge of the leaf, mm |
-| `leafBuild` | 258 | — | Filling of the leaf by its kind: the layers through the thickness and the frame of bars inside |
-| `hingeZs` | 308 | — | Heights of the hinges above the floor (the same rule as the 3D builder) |
-| `r0` | 317 | — |  |
-| `profWD` | 319 | — | Width of a profile across its run (s) and its depth (d), mm |
-| `doorDrawModel` | 328 | э | All numbers of the drawings: the parts with sizes and cuts, the millings with their places, the hardware and the seal (furniture 1) |
-| `sealCalc` | 580 | в | Rabbet seal of the door: contours, length with a reserve |
-| `ddR` | 611 | — | A rectangle that may be given with a negative width or height (drawn towards the hinge edge) |
-| `fmt0` | 614 | — |  |
-| `poly` | 615 | — |  |
-| `circ` | 619 | — |  |
-| `note` | 622 | — |  |
-| `pos` | 626 | — | Leader with a numbered circle |
-| `skT` | 636 | — | Italic text of the sketch |
-| `ddNum` | 640 | — | A size as written on drawings: decimal comma, no trailing zeros |
-| `skArrow` | 645 | — | Open arrowhead (two strokes) at p pointing along ang |
-| `skDim` | 657 | — | Dimension of the sketch between p1 and p2 (sheet mm), offset by off along the left normal of p1→p2 |
-| `skLeader` | 705 | — | Leader with a shelf: from the point on the drawing to a text written over the shelf |
-| `skCross` | 716 | — | Where a horizontal line d = const crosses a polygon given in (s, d): the s values |
-| `doorTwins` | 730 | — | Number of identical doors in the project (the same configuration and size) — the «Кол-во» of the sketch |
-| `doorCode` | 740 | — | Code of the door on the drawings and in the order |
-| `sketchNotes` | 744 | — | Explanation lines of the sketch, in the order the factory reads them |
-| `ddWrap` | 782 | — | Breaks a note into lines of at most n characters on spaces |
-| `doorHand` | 795 | — | Opening hand seen from the swing side: «левое» when the hinges are on the left |
-| `ddSketch` | 800 | — |  |
-| `ddLeaf` | 1186 | — |  |
-| `millText` | 1391 | — | Short text of a milling: size and place |
-| `ddFrame` | 1424 | — |  |
-| `ddTrim` | 1508 | — |  |
-| `ddMills` | 1582 | — |  |
-| `ddSpec` | 1775 | — |  |
-| `ddMatKind` | 1856 | — | The material of a section by its name (GOST 2.306): steel — metal, wood — wood, boards and the rest — non-metal; a filling — no hatching |
-| `ddFeatText` | 1864 | — | A feature of a blank as it is written in the list of the millings: a pocket w × h × depth, a hole Ø and depth |
-| `ddTzData` | 1874 | — | The numbers of the set: the positions of the specification (the parts, then the hardware — the same numbers as the sheet «Уплотнитель и спе… |
-| `ddBalloon` | 1995 | — | A position on a drawing (GOST 2.109): the dot on the part, the leader, the shelf with the number (5 mm) and the quantity under it |
-| `ddBalloonCol` | 2007 | — | A column of balloons: sorted by the height of their parts so that the leaders do not cross, at least gap apart |
-| `ddTzLeafView` | 2034 | — | The view of the leaf from the swing side: the hidden pockets of the edges, the holes, the axes, the heights from the bottom, the balloons,… |
-| `ddTzSection` | 2128 | — | The section А–А of the door in plan at the axis of the handle: the frame, the casings, the leaf by its layers with the pocket of the lock a… |
-| `ddTzIso` | 2397 | — | The isometry of the door (GOST 2.317, reduced: 1 along the axes) from its 3D: the visible lines and the balloons of the composition |
-| `ddTzMain` | 2505 | — | Sheet 1 of the set (A3 upright, form 1): the leaf, the section А–А, the isometry with the balloons, the technical requirements |
-| `ddTzNodes` | 2531 | — | Sheets of the nodes (A3 landscape, form 2a): up to four nodes a sheet, two by two, at 1:1 or 1:2 where they fit |
-| `ddTzSpecRows` | 2551 | — | The specification of the door (GOST 2.106): documentation, parts, other items, materials — sheets A4 upright, form 2a |
-| `ddTzMillRows` | 2580 | — | The rows of the list of the millings: every feature with its place (from the lower corner of the leaf seen from the swing side) |
-| `ddTzTables` | 2594 | — | Tables split into A4 sheets: the first one under its heading, every next one from the top of the frame |
-| `ddTzSet` | 2625 | — | The sheets of the technical task of the leaf: the drawing of the leaf with the isometry (A3 upright), the nodes (A3 landscape, up to four a… |
-| `ddAssembly` | 2670 | — | Exploded scheme in a cabinet projection: s to the right, the depth across the wall up-right at half scale, z up |
-| `doorSheets` | 2843 | э | Sheets of the door drawing set (the same dialog as the furniture drawings); every sheet knows its paper (`w`, `h`, mm) (furniture 1) |
-| `ddInk` | 2920 | — | The ink of a drawing: every line black; a fill of colour — white (it still hides what is behind it in a scheme) or black where it was dark… |
+| `THR_T` | 36 | в | Concealed thresholds: none, an automatic drop seal milled into the leaf bottom, a profile threshold on the floor |
+| `SEAL_T` | 42 | в | Rabbet seals in the frame |
+| `lockMill` | 131 | в | The lock record of a door: the entry door takes its own typical one where it has it |
+| `doorBackset` | 135 | в | Backset of the handle axis from the free edge of the leaf, mm |
+| `leafBuild` | 204 | — | Filling of the leaf by its kind: the layers through the thickness and the frame of bars inside |
+| `hingeZs` | 254 | — | Heights of the hinges above the floor (the same rule as the 3D builder) |
+| `r0` | 263 | — |  |
+| `profWD` | 265 | — | Width of a profile across its run (s) and its depth (d), mm |
+| `doorDrawModel` | 274 | э | All numbers of the drawings: the parts with sizes and cuts, the millings with their places, the hardware and the seal (furniture 1) |
+| `sealCalc` | 527 | в | Rabbet seal of the door: contours, length with a reserve |
+| `ddR` | 558 | — | A rectangle that may be given with a negative width or height (drawn towards the hinge edge) |
+| `fmt0` | 561 | — |  |
+| `poly` | 562 | — |  |
+| `circ` | 566 | — |  |
+| `note` | 569 | — |  |
+| `pos` | 573 | — | Leader with a numbered circle |
+| `skT` | 583 | — | Italic text of the sketch |
+| `ddNum` | 587 | — | A size as written on drawings: decimal comma, no trailing zeros |
+| `skArrow` | 592 | — | Open arrowhead (two strokes) at p pointing along ang |
+| `skDim` | 604 | — | Dimension of the sketch between p1 and p2 (sheet mm), offset by off along the left normal of p1→p2 |
+| `skLeader` | 652 | — | Leader with a shelf: from the point on the drawing to a text written over the shelf |
+| `skCross` | 663 | — | Where a horizontal line d = const crosses a polygon given in (s, d): the s values |
+| `doorTwins` | 677 | — | Number of identical doors in the project (the same configuration and size) — the «Кол-во» of the sketch |
+| `doorCode` | 687 | — | Code of the door on the drawings and in the order |
+| `sketchNotes` | 691 | — | Explanation lines of the sketch, in the order the factory reads them |
+| `ddWrap` | 729 | — | Breaks a note into lines of at most n characters on spaces |
+| `doorHand` | 742 | — | Opening hand seen from the swing side: «левое» when the hinges are on the left |
+| `ddSketch` | 747 | — |  |
+| `ddLeaf` | 1133 | — |  |
+| `millText` | 1338 | — | Short text of a milling: size and place |
+| `ddFrame` | 1371 | — |  |
+| `ddTrim` | 1455 | — |  |
+| `ddMills` | 1529 | — |  |
+| `ddSpec` | 1722 | — |  |
+| `ddMatKind` | 1803 | — | The material of a section by its name (GOST 2.306): steel — metal, wood — wood, boards and the rest — non-metal; a filling — no hatching |
+| `ddFeatText` | 1811 | — | A feature of a blank as it is written in the list of the millings: a pocket w × h × depth, a hole Ø and depth |
+| `ddTzData` | 1821 | — | The numbers of the set: the positions of the specification (the parts, then the hardware — the same numbers as the sheet «Уплотнитель и спе… |
+| `ddBalloon` | 1944 | — | A position on a drawing (GOST 2.109): the dot on the part, the leader, the shelf with the number (5 mm) and the quantity under it |
+| `ddBalloonCol` | 1956 | — | A column of balloons: sorted by the height of their parts so that the leaders do not cross, at least gap apart |
+| `ddTzLeafView` | 1983 | — | The view of the leaf from the swing side: the hidden pockets of the edges, the holes, the axes, the heights from the bottom, the balloons,… |
+| `ddTzSection` | 2077 | — | The section А–А of the door in plan at the axis of the handle: the frame, the casings, the leaf by its layers with the pocket of the lock a… |
+| `ddTzIso` | 2346 | — | The isometry of the door (GOST 2.317, reduced: 1 along the axes) from its 3D: the visible lines and the balloons of the composition |
+| `ddTzMain` | 2454 | — | Sheet 1 of the set (A3 upright, form 1): the leaf, the section А–А, the isometry with the balloons, the technical requirements |
+| `ddTzNodes` | 2480 | — | Sheets of the nodes (A3 landscape, form 2a): up to four nodes a sheet, two by two, at 1:1 or 1:2 where they fit |
+| `ddTzSpecRows` | 2500 | — | The specification of the door (GOST 2.106): documentation, parts, other items, materials — sheets A4 upright, form 2a |
+| `ddTzMillRows` | 2529 | — | The rows of the list of the millings: every feature with its place (from the lower corner of the leaf seen from the swing side) |
+| `ddTzTables` | 2543 | — | Tables split into A4 sheets: the first one under its heading, every next one from the top of the frame |
+| `ddTzSet` | 2574 | — | The sheets of the technical task of the leaf: the drawing of the leaf with the isometry (A3 upright), the nodes (A3 landscape, up to four a… |
+| `ddAssembly` | 2619 | — | Exploded scheme in a cabinet projection: s to the right, the depth across the wall up-right at half scale, z up |
+| `doorSheets` | 2792 | э | Sheets of the door drawing set (the same dialog as the furniture drawings); every sheet knows its paper (`w`, `h`, mm) (furniture 1) |
+| `ddInk` | 2869 | — | The ink of a drawing: every line black; a fill of colour — white (it still hides what is behind it in a scheme) or black where it was dark… |
 
 ### src/blocks/building/openings/door-hw.js (724 строк)
 
@@ -163,56 +163,59 @@ Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, r
 | `doorSeal3` | 657 | э | The rabbet seal of the frame round the leaves (stays with the frame) (view3d 1) |
 | `closerSet` | 681 | э | (view3d 1) |
 
-### src/blocks/building/openings/door-models.js (277 строк)
+### src/blocks/building/openings/door-models.js (382 строк)
 
 Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `doorModelsOf` | 31 | в | The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;… |
-| `pickOf` | 37 | — | The model of a list asked by id, else the default one (`def`), else the first one; null for an empty list |
-| `doorHwPick` | 46 | — | The records of the hardware models of a door by its choice: { hinge, lock, cyl } (null where no model serves the choice, and for the entry… |
-| `doorModelsReady` | 63 | в | Key for the 3D cache of the doors: how many door models are loaded (the door is rebuilt when a file arrives) |
-| `axisVec` | 70 | — | A unit vector of the door (s, d, z) for an axis name of the data ('n', '-t', 'z' …) at a door edge whose `n` is ns |
-| `placeOf` | 83 | — | The placement of a model in the door: { B: rows — the door vector of each model axis, O: the door point of the model origin `meta.door.o`,… |
-| `doorCutsOf` | 110 | — | The cuts of a model (`meta.cut`) of one host ('leaf' \| 'frame') in the coordinates of the door, for MB.cuts: a box — by two corners (`open`… |
-| `doorHwPlan` | 174 | в | The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame, and… |
-| `partIds` | 220 | — | The part ids of a model minus the hidden ones |
-| `doorHingesPut` | 229 | в | Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed do… |
-| `doorLockPut` | 259 | в | Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder), t… |
+| `smoother` | 32 | — | Smooth step 0 → 1 with flat ends (t in 0..1) |
+| `doorModelsOf` | 40 | в | The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;… |
+| `pickOf` | 46 | — | The model of a list asked by id, else the default one (`def`), else the first one; null for an empty list |
+| `doorHwPick` | 55 | — | The records of the hardware models of a door by its choice: { hinge, lock, cyl } (null where no model serves the choice, and for the entry… |
+| `doorModelsReady` | 72 | в | Key for the 3D cache of the doors: how many door models are loaded (the door is rebuilt when a file arrives) |
+| `axisVec` | 79 | — | A unit vector of the door (s, d, z) for an axis name of the data ('n', '-t', 'z' …) at a door edge whose `n` is ns |
+| `placeOf` | 92 | — | The placement of a model in the door: { B: rows — the door vector of each model axis, O: the door point of the model origin `meta.door.o`,… |
+| `doorCutsOf` | 119 | — | The cuts of a model (`meta.cut`) of one host ('leaf' \| 'frame') in the coordinates of the door, for MB.cuts: a box — by two corners (`open`… |
+| `hingeKinOf` | 185 | — | The four-bar of a concealed hinge (`meta.kin.links`: the axis `a` of each link in the fixed half, `b` in the moving one, the length L) in a… |
+| `hingeKinAt` | 221 | — | The kinematics of the hinges of a leaf open by `a`° for the plan of its models: { show — the links are drawn, w — how far the leaf follows… |
+| `doorHwPlan` | 237 | в | The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame, and… |
+| `partIds` | 290 | — | The part ids of a model minus the hidden ones |
+| `doorHingesPut` | 301 | в | Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed do… |
+| `doorLockPut` | 364 | в | Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder), t… |
 
-### src/blocks/building/openings/doors.js (504 строк)
+### src/blocks/building/openings/doors.js (512 строк)
 
 Door configurator model (leaves, frames, hardware), entry doors
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `HINGE_T` | 14 | в | door configurator |
-| `HANDLE_T` | 20 | в |  |
-| `LOCK_T` | 29 | в |  |
-| `STOP_T` | 36 | в |  |
-| `GLASS_T` | 37 | в |  |
-| `DCOL` | 38 | в |  |
-| `MCOL` | 48 | в |  |
-| `defDoorCfg` | 58 | э | (samples 3, agent 1, commands 1, io 1) |
-| `applyDoorMode` | 90 | э | (samples 3) |
-| `doorModel` | 136 | э | (view2d 1, view3d 1) |
-| `ENTRY_GAP` | 236 | в | Clearances of a stepped (entry) leaf in the rabbet of a steel frame, mm: the lip back to the stop face (the seal contour is squeezed there)… |
-| `frameRebate` | 244 | — | The rabbet of a frame from its section (frame points already shifted by the installation gap): the inner corner of the stop — the vertex be… |
-| `leafStep` | 260 | — | A leaf thicker than the rabbet (steel entry leaf 80 in a rabbet 24): the lip (притвор) of the leaf lies in the rabbet, the body stands in t… |
-| `leafOutline` | 283 | в | Plan section of a leaf, closed outline [[s, d], …] in door coordinates: a rectangle, or the step of the lip |
-| `leafSpanAt` | 308 | в | Width of the leaf at a depth: the whole leaf in the lip, the body behind it |
-| `leafFree` | 320 | в | The free edge of a leaf where the lock face plate stands (the body edge of a stepped leaf) and the middle depth of the lock there |
-| `leafRot` | 326 | э | (view2d 1, view3d 1) |
-| `leafSize` | 332 | в |  |
-| `setLeafSize` | 336 | в |  |
-| `setTimeout0` | 344 | э | (electrical 1) |
-| `defEntry` | 351 | в |  |
-| `entryLeaf` | 364 | э | (view3d 1) |
-| `entryFrame` | 473 | э | (view3d 1) |
-| `frSteel` | 481 | в |  |
-| `migrate.step(order 30)` | 499 | — |  |
-| `migrate.step(order 61)` | 502 | — |  |
+| `HINGE_T` | 15 | в | door configurator |
+| `HANDLE_T` | 21 | в |  |
+| `LOCK_T` | 30 | в |  |
+| `STOP_T` | 37 | в |  |
+| `GLASS_T` | 38 | в |  |
+| `DCOL` | 39 | в |  |
+| `MCOL` | 49 | в |  |
+| `defDoorCfg` | 59 | э | (samples 3, agent 1, commands 1, io 1) |
+| `applyDoorMode` | 91 | э | (samples 3) |
+| `doorModel` | 137 | э | (view2d 1, view3d 1) |
+| `ENTRY_GAP` | 238 | в | Clearances of a stepped (entry) leaf in the rabbet of a steel frame, mm: the lip back to the stop face (the seal contour is squeezed there)… |
+| `frameRebate` | 246 | — | The rabbet of a frame from its section (frame points already shifted by the installation gap): the inner corner of the stop — the vertex be… |
+| `leafStep` | 262 | — | A leaf thicker than the rabbet (steel entry leaf 80 in a rabbet 24): the lip (притвор) of the leaf lies in the rabbet, the body stands in t… |
+| `leafOutline` | 285 | в | Plan section of a leaf, closed outline [[s, d], …] in door coordinates: a rectangle, or the step of the lip |
+| `leafSpanAt` | 310 | в | Width of the leaf at a depth: the whole leaf in the lip, the body behind it |
+| `leafFree` | 322 | в | The free edge of a leaf where the lock face plate stands (the body edge of a stepped leaf) and the middle depth of the lock there |
+| `leafRot` | 332 | э | A point (s, d) of a leaf turned by its angle a° round the hinge edge; in 3D a leaf on concealed hinges of links also goes by the shift of t… (view2d 1, view3d 1) |
+| `leafSize` | 340 | в |  |
+| `setLeafSize` | 344 | в |  |
+| `setTimeout0` | 352 | э | (electrical 1) |
+| `defEntry` | 359 | в |  |
+| `entryLeaf` | 372 | э | (view3d 1) |
+| `entryFrame` | 481 | э | (view3d 1) |
+| `frSteel` | 489 | в |  |
+| `migrate.step(order 30)` | 507 | — |  |
+| `migrate.step(order 61)` | 510 | — |  |
 
 ### src/blocks/building/openings/glass-3d.js (581 строк)
 

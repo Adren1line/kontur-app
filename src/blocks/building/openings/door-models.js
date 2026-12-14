@@ -14,6 +14,7 @@
  */
 import { libModel, libModelPut, libModelReady, libModelsOf } from '../../catalog/index.js';
 import { lockMill } from './door-drawings.js';
+import { leafRot } from './doors.js';
 
 /** The use of the models of an interior door (model.json «use»). */
 const DOOR_USE = 'door-interior';
@@ -21,6 +22,14 @@ const DOOR_USE = 'door-interior';
 const CUT_OVER = 0.05;
 /** How far a through hole goes along its axis each way, mm (it cuts only the leaf or the frame it belongs to). */
 const CUT_THRU = 400;
+/**
+ * The angle of the leaf, °, from which the leaf of a door with a concealed hinge of links (`meta.kin.links`) goes as the coupler
+ * of the four-bar and the links are drawn; below it the leaf comes to the four-bar smoothly from its closed place and the
+ * links stay folded in the bodies (not drawn): the simplified four-bar of the model does not close (its axes lie on the face).
+ */
+const KIN_IN = 30;
+/** Smooth step 0 → 1 with flat ends (t in 0..1). */
+const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
 
 /**
  * The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;
@@ -163,6 +172,60 @@ function doorCutsOf(cuts, host, pl, mv) {
   return out;
 }
 /**
+ * The four-bar of a concealed hinge (`meta.kin.links`: the axis `a` of each link in the fixed half, `b` in the moving one, the
+ * length L) in a door open by `a`°, in the plane of the door (s, d): the leaf turns by its angle (leafRot) and the four-bar gives
+ * where the moving half must stand — the shift T of the leaf (the branch on the side of the leaf: the larger along `n`), the
+ * axes A of the links in the frame and their ends E on the moving half. Null when the model has no links or no solution.
+ * @param {object} rec the record of the hinge model
+ * @param {object} pl placeOf of one hinge
+ * @param {object} l the leaf
+ * @param {number} a the angle of the leaf, °
+ * @returns {{T:number[], A:number[][], E:number[][], R:number[][], links:object[]}|null} R — the ends of the links in the drawing (rest) pose
+ */
+function hingeKinOf(rec, pl, l, a) {
+  const links = rec && rec.meta && rec.meta.kin && rec.meta.kin.links;
+  if (!links || links.length < 2) return null;
+  const l0 = { ...l, hw: null };
+  const A = links.map(k => pl.P(k.a, false)),
+    R = links.map(k => pl.P(k.b, false)),
+    Q = links.map(k => leafRot(l0, ...pl.P(k.b, true).slice(0, 2), a));
+  // T lies on the circle of the radius L_i round A_i − Q_i for both links
+  const c1 = [A[0][0] - Q[0][0], A[0][1] - Q[0][1]],
+    c2 = [A[1][0] - Q[1][0], A[1][1] - Q[1][1]],
+    r1 = links[0].L,
+    r2 = links[1].L;
+  const dx = c2[0] - c1[0],
+    dy = c2[1] - c1[1],
+    dd = Math.hypot(dx, dy);
+  if (dd < 1e-9 || dd > r1 + r2 || dd < Math.abs(r1 - r2)) return null;
+  const f = (r1 * r1 - r2 * r2 + dd * dd) / (2 * dd),
+    h = Math.sqrt(Math.max(0, r1 * r1 - f * f));
+  const mx = c1[0] + (f * dx) / dd,
+    my = c1[1] + (f * dy) / dd;
+  const sols = [
+    [mx - (h * dy) / dd, my + (h * dx) / dd],
+    [mx + (h * dy) / dd, my - (h * dx) / dd]
+  ];
+  const n = [pl.B[2][0], pl.B[2][1]];
+  const T = sols.sort((p, q) => q[0] * n[0] + q[1] * n[1] - (p[0] * n[0] + p[1] * n[1]))[0];
+  return { T, A, R, E: Q.map(q => [q[0] + T[0], q[1] + T[1]]), links };
+}
+/**
+ * The kinematics of the hinges of a leaf open by `a`° for the plan of its models: { show — the links are drawn, w — how far the
+ * leaf follows the four-bar, shift [s, d] — the shift of the leaf (leafRot adds it), k — hingeKinOf }; null without links.
+ * @param {object} rec the record of the hinge model
+ * @param {object} pl placeOf of one hinge
+ * @param {object} l the leaf
+ * @param {number} a the angle of the leaf, °
+ */
+function hingeKinAt(rec, pl, l, a) {
+  if (!(a > 0)) return null;
+  const k = hingeKinOf(rec, pl, l, a);
+  if (!k) return null;
+  const w = a >= KIN_IN ? 1 : smoother(a / KIN_IN);
+  return { show: a >= KIN_IN, w, shift: [k.T[0] * w, k.T[1] * w], k };
+}
+/**
  * The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame,
  * and the door point of the handle axis of the lock (`hx`, `hz`). Null for the entry door or when no model of the choice is loaded.
  * @param {object} l the leaf (doors.js doorModel)
@@ -187,6 +250,13 @@ export function doorHwPlan(l, M, c, hz, hp) {
       plan.hinges.push(pl);
       plan.leafCuts.push(...doorCutsOf(pk.hinge.meta.cut, 'leaf', pl, true));
       plan.frameCuts.push(...doorCutsOf(pk.hinge.meta.cut, 'frame', pl, false));
+    }
+    // the links of a concealed hinge: the leaf goes as the coupler of the four-bar (the same shift for every hinge of the leaf)
+    const open = Math.max(0, Math.min(110, +c.open || 0));
+    const kin = plan.hinges.length ? hingeKinAt(pk.hinge, plan.hinges[0], l, open) : null;
+    if (kin) {
+      plan.kin = { ...kin, a: open, per: plan.hinges.map(pl => hingeKinOf(pk.hinge, pl, l, open)) };
+      plan.shiftAt = ang => (Math.abs(ang - open) < 1e-9 ? plan.kin.shift : null);
     }
   }
   const lm_ = l.act ? ld(pk.lock) : null;
@@ -220,7 +290,9 @@ export function doorHwPlan(l, M, c, hz, hp) {
 const partIds = (m, D, keep) => Object.keys(m.parts).filter(id => !(D.hide || []).includes(id) && keep(id));
 /**
  * Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed
- * door into the leaf builder `lm` (they turn with the leaf); the parts of `meta.door.hide` (links folded inside the bodies) are not drawn.
+ * door into the leaf builder `lm` (they turn with the leaf); the parts of `meta.door.hide` (links folded inside the bodies) are not drawn
+ * in a closed door; in a door open by KIN_IN° and more the links of `meta.kin.links` are drawn into the frame builder, each turned
+ * round its axis to its end on the moving half (the four-bar, hingeKinOf), with their axes.
  * @param {object} plan doorHwPlan
  * @param {object} mb the frame builder
  * @param {object} lm the leaf builder
@@ -231,7 +303,14 @@ export function doorHingesPut(plan, mb, lm, col) {
   const { rec, m } = plan.hinge,
     D = rec.meta.door,
     mov = new Set((rec.meta.kin && rec.meta.kin.moving) || []);
-  for (const pl of plan.hinges)
+  const kin = plan.kin && plan.kin.show ? plan.kin : null;
+  const links = (kin && rec.meta.kin.links) || [];
+  const linkIds = new Set(links.map(k => k.part));
+  // an open door shows the links and the axes of its four-bar (hidden while they are folded in a closed one)
+  const D2 = kin
+    ? { ...D, hide: (D.hide || []).filter(id => !linkIds.has(id) && !links.some(k => k.pins.includes(id))) }
+    : D;
+  plan.hinges.forEach((pl, hi) => {
     for (const [b, mv] of [
       [mb, false],
       [lm, true]
@@ -240,13 +319,39 @@ export function doorHingesPut(plan, mb, lm, col) {
       libModelPut(
         b,
         m,
-        partIds(m, D, id => mov.has(id) === mv),
+        partIds(m, D2, id => !linkIds.has(id) && mov.has(id) === mv),
         (x, y, z) => pl.P([x, y, z], mv),
         pl.det < 0,
         col
       );
       b.hw(false);
     }
+    const k = kin && kin.per[hi];
+    if (!k) return;
+    // each link turns round its axis in the frame from its rest pose (the drawing: along the cards) to its end on the moving half
+    mb.hw(true);
+    links.forEach((lk, i) => {
+      const A = k.A[i],
+        r = Math.atan2(k.R[i][1] - A[1], k.R[i][0] - A[0]),
+        e = Math.atan2(k.E[i][1] - A[1], k.E[i][0] - A[0]),
+        cs = Math.cos(e - r),
+        sn = Math.sin(e - r);
+      libModelPut(
+        mb,
+        m,
+        [lk.part],
+        (x, y, z) => {
+          const p = pl.P([x, y, z], false),
+            u = p[0] - A[0],
+            v = p[1] - A[1];
+          return [A[0] + u * cs - v * sn, A[1] + u * sn + v * cs, p[2]];
+        },
+        pl.det < 0,
+        col
+      );
+    });
+    mb.hw(false);
+  });
 }
 /**
  * Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder),

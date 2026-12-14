@@ -164,7 +164,7 @@
 |---|---|---|---|
 | 10 | (встроена) | src/blocks/building/walls/wall-types.js:414 | building |
 | 20 | (встроена) | src/blocks/finishes/moldings.js:973 | finishes |
-| 30 | (встроена) | src/blocks/building/openings/doors.js:499 | building |
+| 30 | (встроена) | src/blocks/building/openings/doors.js:507 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
 | 40 | (встроена) | src/app/migrate.js:25 | model |
@@ -175,7 +175,7 @@
 | 56 | (встроена) | src/blocks/plumbing/sanitary-lib.js:416 | plumbing |
 | 56 | (встроена) | src/blocks/plumbing/tece-modules.js:224 | plumbing |
 | 60 | (встроена) | src/blocks/furniture/cabinets.js:1054 | furniture |
-| 61 | (встроена) | src/blocks/building/openings/doors.js:502 | building |
+| 61 | (встроена) | src/blocks/building/openings/doors.js:510 | building |
 | 62 | (встроена) | src/blocks/electrical/devices.js:293 | electrical |
 | 70 | (встроена) | src/app/migrate.js:30 | model |
 | 90 | syncWalls (src/blocks/building/walls/walls.js:466) | src/blocks/building/walls/walls.js:1560 | building |

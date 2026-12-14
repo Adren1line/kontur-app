@@ -2444,5 +2444,14 @@
   "1333-entry-door-rebate-browser.test.js": [
     "building",
     "view3d"
+  ],
+  "1320-morelli-hinge-kin.test.js": [
+    "building",
+    "furniture",
+    "view3d"
+  ],
+  "1321-morelli-hinge-browser.test.js": [
+    "building",
+    "view3d"
   ]
 }

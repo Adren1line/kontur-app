@@ -203,7 +203,7 @@ Drawing set (A3) for case furniture and the kitchen: general view, part drawings
 | `fdCadMenu` | 1370 | — | Small menu of the CAD exports of the furniture item |
 | `fdPrint` | 1411 | — |  |
 
-### src/blocks/furniture/hw-blanks.js (526 строк)
+### src/blocks/furniture/hw-blanks.js (534 строк)
 
 Library of the blanks of hardware: for every kind of hardware (hinge cup and plate, runner, handle, TIP-ON, shelf support, door lock and strike, door hinge, gl…
 
@@ -221,12 +221,12 @@ Library of the blanks of hardware: for every kind of hardware (hinge cup and pla
 | `nd` | 273 | — | Node primitive: a dimension (see the header of the node primitives) |
 | `nt` | 275 | — | Node primitive: a text |
 | `nodeHinge` | 278 | — | Door hinge: the pocket of the frame and of the leaf (two views with chains of sizes), by the drawings of Punto and Morelli |
-| `nodeLock` | 352 | — | Door lock: the edge of the leaf (plate, pocket, screws) and the face (pocket, backset, holes, cylinder), by the drawings of the owner |
-| `nodeStrike` | 436 | — | Strike plate in the frame (lock with a cylinder, the drawing of the owner): the plate, the screws, the pocket |
-| `tzN` | 464 | — | A size as written on the sheet: one decimal, a decimal comma |
-| `hwNodes` | 475 | в | The views of a node as on the maker's drawings (primitives in mm, see the rules above), or null where the generator's record has no drawing… |
-| `hwBlank` | 486 | в | The blank with its features: { id, kind, host, title, src, tol, todo, feats } |
-| `hwPlace` | 502 | в | Puts the features of a blank on a view of the part |
+| `nodeLock` | 360 | — | Door lock: the edge of the leaf (plate, pocket, screws) and the face (pocket, backset, holes, cylinder), by the drawings of the owner |
+| `nodeStrike` | 444 | — | Strike plate in the frame (lock with a cylinder, the drawing of the owner): the plate, the screws, the pocket |
+| `tzN` | 472 | — | A size as written on the sheet: one decimal, a decimal comma |
+| `hwNodes` | 483 | в | The views of a node as on the maker's drawings (primitives in mm, see the rules above), or null where the generator's record has no drawing… |
+| `hwBlank` | 494 | в | The blank with its features: { id, kind, host, title, src, tol, todo, feats } |
+| `hwPlace` | 510 | в | Puts the features of a blank on a view of the part |
 
 ### src/blocks/furniture/hw-models.js (992 строк)
 

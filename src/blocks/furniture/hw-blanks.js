@@ -195,10 +195,10 @@ const HW_BLANKS = {
     kind: 'hinge',
     host: 'leaf',
     title: 'Петля двери: врезка в торце полотна',
-    src: 'HINGE_MILL (door-drawings.js): карточная — Punto 100×70, скрытая — Morelli HH-1/HH-2 (чертежи владельца); остальные типы — типовые, паспорт — уточнить',
+    src: 'HINGE_MILL (hinge-mill.js): карточная — Punto 100×70 (чертёж владельца), скрытая — Morelli HH-1/HH-2 (схема врезки производителя); остальные типы — типовые, паспорт — уточнить',
     tol: HW_TBD,
     todo: [
-      'карточная: ширина карты 30 и глубина 2,5 на чертеже не проставлены; скрытая: какая из пластин 110 / 105 в коробке, ступень 14 и ширина верха корпуса 22 (по модели, промер) — сверить'
+      'карточная: ширина карты 30 и глубина 2,5 на чертеже не проставлены; скрытая (Morelli HH, схема врезки производителя): ширина гнезда корпуса на схеме не проставлена (принята 24), от какой пласти отсчитаны 4 мм — сверить'
     ],
     /** @param {{steps?:{L:number,W:number,D:number,nm:string}[], holes?:{d:number,D:number,dz:number}[]}} d record of HINGE_MILL */
     feats: d => {
@@ -306,40 +306,48 @@ function nodeHinge(d, ctx) {
     return out;
   }
   if (g.pitch) {
-    // Morelli HH: three outlines (the card 24 × 3.7, the upper body 22 down to 14, the lower body 19 down to 27) and the section
+    // Morelli HH, the scheme of the mortise of the maker («Коробка» / «Дверь»): the plate pocket L × W (rounded R W/2) and in it
+    // the body pocket `body` long, the screws at `pitch`; the section along the pocket — the plate step (5 in the frame, 7 in the
+    // leaf) and the body down to D; the pocket `face` mm from the face. Which half goes where: the deeper one (the plate 110 with
+    // the holes A, the body 26) — into the frame, the one with the oval holes B and F (105, 25.5) — into the leaf.
     for (const side of ['frame', 'leaf']) {
-      const L = side === 'frame' ? g.frame : g.leaf,
+      const L = g.L,
         W = g.W,
         cx = W / 2,
         sx = W + 14,
-        [uw, ud, ul] = g.up,
-        [lw, ld, ll] = g.low;
+        bl = g.body,
+        pd = g.plate[side],
+        y0 = (L - bl) / 2;
       const prim = [
         nr(0, 0, W, L, 'cut', W / 2),
-        nr(cx - uw / 2, ul / 2, uw, L - ul, 'cut', uw / 2),
-        nr(cx - lw / 2, ll / 2, lw, L - ll, 'cut', lw / 2),
+        nr(0, y0, W, bl, 'cut', W / 2),
         nl(cx, -4, cx, L + 4, 'axis'),
         nc(cx, L / 2 + g.pitch / 2, g.hd),
         nc(cx, L / 2 - g.pitch / 2, g.hd),
-        nd(0, 0, 0, L, -9, L),
-        nd(0, L / 2 - g.pitch / 2, 0, L / 2 + g.pitch / 2, -4, g.pitch),
+        nd(0, 0, 0, L, -13, L),
+        nd(0, L / 2 - g.pitch / 2, 0, L / 2 + g.pitch / 2, -8.5, g.pitch),
+        nd(0, y0, 0, y0 + bl, -4, bl),
         nd(0, L, cx, L, -4, cx),
         nd(cx, L, W, L, -4, cx),
         nd(0, 0, W, 0, 5, W),
-        // the section along the pocket: the face of the part and the three levels
+        // the section along the pocket: the face of the part, the plate step and the body
         nl(sx, -4, sx, L + 4, 'part'),
-        nr(sx, 0, g.card, L, 'cut'),
-        nr(sx, ul / 2, ud, L - ul, 'cut'),
-        nr(sx, ll / 2, ld, L - ll, 'cut'),
-        nd(sx, 0, sx + ld, 0, 4, ld),
-        nd(sx, 0, sx + ud, 0, 9, ud)
+        nr(sx, 0, pd, L, 'cut'),
+        nr(sx, y0, g.D, bl, 'cut'),
+        nd(sx, 0, sx + pd, 0, 4, pd),
+        nd(sx, 0, sx + g.D, 0, 9, g.D)
       ];
+      const card = g.card[side],
+        dep = g.depth[side];
       out.push({
-        title: `${side === 'frame' ? 'Дверная коробка' : 'Дверное полотно'}: ниша скрытой петли (Morelli HH)`,
+        title:
+          side === 'frame'
+            ? `Дверная коробка: ниша скрытой петли Morelli HH — половина с картой ${tzN(card)} и корпусом ${tzN(dep)} (глубокая)`
+            : `Дверное полотно: ниша скрытой петли Morelli HH — половина с картой ${tzN(card)} и корпусом ${tzN(dep)}`,
         prim,
         notes: [
-          `Ø${tzN(g.hd)} под шурупы, шаг ${g.pitch}; карта ${tzN(W)}×${tzN(L)}×${tzN(g.card)}`,
-          `корпус ${tzN(uw)}×${tzN(L - ul)}×${tzN(ud)} и ${tzN(lw)}×${tzN(L - ll)}×${tzN(ld)}`
+          `Ø${tzN(g.hd)} под шурупы, шаг ${g.pitch}; карта ${tzN(W)}×${tzN(L)}×${tzN(pd)}, корпус ${tzN(W)}×${tzN(bl)}×${tzN(g.D)}`,
+          `${side === 'frame' ? 'в коробку' : 'в полотно'}; ниша в ${tzN(g.face)} мм от пласти, зазор ${tzN(g.gap[0])}…${tzN(g.gap[1])}`
         ]
       });
     }
