@@ -13,7 +13,7 @@ import { roundPath } from '../../../core/mesh.js';
 import { skinPut } from '../../catalog/index.js';
 import { doorBackset, lockMill, sealCalc } from './door-drawings.js';
 import { doorHingesPut, doorLockPut } from './door-models.js';
-import { leafRot } from './doors.js';
+import { ENTRY_GAP, leafFree, leafRot } from './doors.js';
 
 export const LEAF_ST = {
   flat: 'Гладкое',
@@ -80,6 +80,14 @@ export function leafBody(lm, l, M, c, col) {
     z1 = M.zt,
     L = c.leaf;
   lm.tag('Полотно');
+  // a stepped steel leaf: the lip in the rabbet of the frame, the body between the stops (doors.js leafStep)
+  if (l.st) {
+    const st = l.st,
+      dF = st.d0 === dhi ? dlo : dhi;
+    bx(lm, sa, Math.min(st.d0, st.d1), z0, sb, Math.max(st.d0, st.d1), z1, col, 2, 2);
+    bx(lm, st.ba, Math.min(dF, st.d1), z0, st.bb, Math.max(dF, st.d1), st.zt, col, 1, 1);
+    return;
+  }
   if (L.glass && L.glass !== 'none') leafGlass(lm, l, M, c, col);
   else {
     const st = L.style || 'flat';
@@ -438,7 +446,7 @@ export function handleSet(lm, mb, l, M, c) {
   const { sa, sb, dlo, dhi, dir } = l;
   const hw = l.hw || {},
     cylM = !!hw.cyl;
-  const free = dir > 0 ? sb : sa,
+  const free = leafFree(l).s,
     hx = hw.hx ?? free - dir * doorBackset(c),
     hz = c.handle.h,
     col = c.handle.color,
@@ -533,7 +541,7 @@ export function handleSet(lm, mb, l, M, c) {
   // lock faceplate on the leaf edge, strike plate on the frame
   // the lock stands by its body: the middle of the lock is `sp` below the axis of the handle (the drawing of the lock)
   const hp = hz - ((lockMill(c) || {}).sp || 0),
-    mid = (dlo + dhi) / 2,
+    mid = leafFree(l).mid,
     mag = c.lock.type === 'magnetic' || c.lock.type === 'none';
   lm.tag('Замок');
   bx(lm, free, mid - 10, hp - (mag ? 60 : 120), free + dir * 1.6, mid + 10, hp + (mag ? 60 : 120), '#b8bcc0', 0.8, 1);
@@ -651,6 +659,18 @@ export function doorSeal3(mb, M, c) {
   mb.tag('Уплотнитель');
   const sa = Math.min(...M.leaves.map(l => l.sa)),
     sb = Math.max(...M.leaves.map(l => l.sb));
+  // a stepped leaf: the contour lies in the rabbet, squeezed between the lip back and the stop face of the frame
+  const l0 = M.leaves[0];
+  if (l0.st) {
+    const a = l0.st.d1,
+      b = a + (l0.st.d1 < l0.st.d0 ? -1 : 1) * ENTRY_GAP.seal;
+    const y0 = Math.min(a, b) + 0.3,
+      y1 = Math.max(a, b) - 0.3;
+    bx(mb, sa + 4, y0, M.zb + 2, sa + 12, y1, M.zt - 4, RUBBER);
+    bx(mb, sb - 12, y0, M.zb + 2, sb - 4, y1, M.zt - 4, RUBBER);
+    bx(mb, sa + 4, y0, M.zt - 12, sb - 4, y1, M.zt - 4, RUBBER);
+    return;
+  }
   const d0 = Math.min(...M.leaves.map(l => l.dlo));
   bx(mb, sa + 3, d0 - 0.5, M.zb + 2, sa + 11, d0 - 4.5, M.zt - 3, RUBBER);
   bx(mb, sb - 3, d0 - 0.5, M.zb + 2, sb - 11, d0 - 4.5, M.zt - 3, RUBBER);

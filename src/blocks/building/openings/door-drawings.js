@@ -14,7 +14,21 @@ import { dimS, fdFrame, fdScale, niceK, svgL, svgR, svgT } from '../../furniture
 import { esc, escNum } from '../../uikit/index.js';
 import { getProf } from '../walls/profiles.js';
 import { CLOSER_T, GLASS_K, HANDLE_SER, LEAF_ST } from './door-hw.js';
-import { DCOL, GLASS_T, HANDLE_T, HINGE_T, LOCK_T, STOP_T, defEntry, doorModel, leafSize } from './doors.js';
+import {
+  DCOL,
+  ENTRY_GAP,
+  GLASS_T,
+  HANDLE_T,
+  HINGE_T,
+  LOCK_T,
+  STOP_T,
+  defEntry,
+  doorModel,
+  leafFree,
+  leafOutline,
+  leafSize,
+  leafSpanAt
+} from './doors.js';
 
 /* ---------- hardware and milling data ---------- */
 /** Concealed thresholds: none, an automatic drop seal milled into the leaf bottom, a profile threshold on the floor. */
@@ -903,7 +917,7 @@ function ddSketch(D) {
     }
     // handle and lock on the active leaf
     if (l.act && c.handle.type !== 'none') {
-      const free = l.dir > 0 ? l.sb : l.sa;
+      const free = leafFree(l).s;
       const hx = free - l.dir * D.bs,
         hz = c.handle.h;
       if (c.handle.type === 'pull') s += ddR(X(hx) - 1, Y(hz + 150), 2, 300 * k, 0.3, '#fff');
@@ -991,7 +1005,7 @@ function ddSketch(D) {
   });
   // backset of the handle
   if (c.handle.type !== 'none') {
-    const free = lA.dir > 0 ? lA.sb : lA.sa;
+    const free = leafFree(lA).s;
     const hxa = free - lA.dir * D.bs;
     s += skDim(
       X(Math.min(free, hxa)),
@@ -1038,8 +1052,36 @@ function ddSketch(D) {
     );
   // the leaf, cut
   const l0 = M.leaves[0];
-  s += ddR(SX(l0.dhi), Y(M.zt), (l0.dhi - l0.dlo) * k, (M.zt - M.zb) * k, 0.4, 'url(#skX)');
-  if (D.seal.len) s += ddR(SX(l0.dlo) - 0.1, Y(M.zt - 3), 0.9, 8 * k + 0.4, 0.15, SK_BLUE, SK_BLUE);
+  if (l0.st) {
+    // a stepped leaf: the lip up to the leaf top in the rabbet, the body lower, between the stops
+    const st = l0.st,
+      dF = st.d0 === l0.dhi ? l0.dlo : l0.dhi;
+    s += poly(
+      [
+        [st.d0, M.zb],
+        [st.d0, M.zt],
+        [st.d1, M.zt],
+        [st.d1, st.zt],
+        [dF, st.zt],
+        [dF, M.zb]
+      ].map(p => [SX(p[0]), Y(p[1])]),
+      0.4,
+      'url(#skX)'
+    );
+    if (D.seal.len)
+      s += ddR(
+        SX(st.d1),
+        Y(M.zt - 4),
+        (st.d1 - st.d0 > 0 ? 1 : -1) * ENTRY_GAP.seal * k,
+        8 * k,
+        0.15,
+        SK_BLUE,
+        SK_BLUE
+      );
+  } else {
+    s += ddR(SX(l0.dhi), Y(M.zt), (l0.dhi - l0.dlo) * k, (M.zt - M.zb) * k, 0.4, 'url(#skX)');
+    if (D.seal.len) s += ddR(SX(l0.dlo) - 0.1, Y(M.zt - 3), 0.9, 8 * k + 0.4, 0.15, SK_BLUE, SK_BLUE);
+  }
   if (D.thr === 'drop') {
     s += ddR(SX(dm + 7), Y(M.zb + 30), 14 * k, 30 * k, 0.25, '#fff');
     s += skLeader(SX(dm), Y(M.zb + 15), SX(-T - ctB) + 6, Y(M.zb + 180), 'Автоматический порог', 3, true);
@@ -1073,6 +1115,27 @@ function ddSketch(D) {
   if (M.casA) s += side(M.casA.pts, '#fff');
   if (M.casB) s += side(M.casB.pts, '#fff');
   for (const l of M.leaves) {
+    if (l.st) {
+      s += poly(
+        leafOutline(l).map(p => [X(p[0]), PYd(p[1])]),
+        0.4,
+        'url(#skX)'
+      );
+      if (D.seal.len)
+        for (const e0 of [l.sa, l.sb]) {
+          const inw = e0 === l.sa ? 1 : -1;
+          s += ddR(
+            Math.min(X(e0 + inw * 4), X(e0 + inw * 12)),
+            PYd(l.st.d1),
+            8 * k,
+            (l.st.d0 > l.st.d1 ? 1 : -1) * ENTRY_GAP.seal * k,
+            0.12,
+            SK_BLUE,
+            SK_BLUE
+          );
+        }
+      continue;
+    }
     s += ddR(X(l.sa), PYd(l.dhi), l.w * k, (l.dhi - l.dlo) * k, 0.4, 'url(#skX)');
     if (D.seal.len)
       for (const e0 of [l.sa, l.sb]) {
@@ -1081,7 +1144,7 @@ function ddSketch(D) {
       }
   }
   if (c.handle.type !== 'none' && !['flush'].includes(c.handle.type)) {
-    const free = lA.dir > 0 ? lA.sb : lA.sa;
+    const free = leafFree(lA).s;
     const hxa = free - lA.dir * D.bs;
     for (const [d0, sg] of [
       [lA.dhi, 1],
@@ -2114,8 +2177,8 @@ function ddTzSection(D, X, x0, y0, bw, zc) {
   // the pocket of the strike in the lock-side post: the plate recess and the pocket of the latch, on the face towards the leaf edge
   const LMd = X.LMill && X.LMill.d;
   const into = lockLeft ? -1 : 1;
-  const dmid = (l.dhi + l.dlo) / 2;
-  const edge = lockLeft ? l.sa : l.sb;
+  const dmid = leafFree(l).mid;
+  const edge = leafFree(l).s;
   // the face of the jamb opposite the leaf edge: the edge of the post along d at the middle of the leaf, nearest the leaf edge
   let face = null;
   for (const P of polys)
@@ -2184,7 +2247,7 @@ function ddTzSection(D, X, x0, y0, bw, zc) {
   const lay = D.build.layers;
   const th = l.dhi - l.dlo;
   const tot = lay.reduce((a, x) => a + x[1], 0) || th;
-  const free = l.dir > 0 ? l.sb : l.sa;
+  const free = leafFree(l).s;
   const LM = X.LMill && X.LMill.d;
   const spD0 = X.HDM && X.HDM.d ? X.HDM.d.spindle || 20 : 0;
   // the hole of the handle is cut only where the plane of the section goes through it; otherwise its axis is shown
@@ -2199,23 +2262,37 @@ function ddTzSection(D, X, x0, y0, bw, zc) {
     return pts;
   };
   for (const lf of M.leaves) {
-    const frags = [
-      [lf.sa, Math.min(lf.sb, aEnd), lf.sa < aEnd],
-      [Math.max(lf.sa, bBeg), lf.sb, lf.sb > bBeg]
-    ];
     let dd = lf.dhi;
+    // the bands of a layer: a stepped leaf (lip in the rabbet, body between the stops) is split at the lip back
+    const bands = [];
     lay.forEach(([name, t], li) => {
       const t1 = (t / tot) * th;
-      const da = dd - t1,
-        db = dd;
-      dd = da;
+      const da0 = dd - t1,
+        db0 = dd;
+      dd = da0;
+      const cut = lf.st && lf.st.d1 > da0 + 0.01 && lf.st.d1 < db0 - 0.01 ? lf.st.d1 : null;
+      const parts =
+        cut == null
+          ? [[da0, db0]]
+          : [
+              [da0, cut],
+              [cut, db0]
+            ];
+      for (const [da, db] of parts) bands.push({ name, li, da, db, sp: leafSpanAt(lf, (da + db) / 2) });
+    });
+    bands.forEach(({ name, li, da, db, sp }) => {
+      const [la, lb] = sp;
       const core = li > 0 && li < lay.length - 1;
+      const frags = [
+        [la, Math.min(lb, aEnd), la < aEnd],
+        [Math.max(la, bBeg), lb, lb > bBeg]
+      ];
       for (const [a, b, on] of frags) {
         if (!on || b - a < 1) continue;
         const ya = YD(da),
           yb = YD(db);
-        const breakR = b < lf.sb - 1,
-          breakL = a > lf.sa + 1;
+        const breakR = b < lb - 1,
+          breakL = a > la + 1;
         const xa = XS(a),
           xb = XS(b);
         const left = breakL
@@ -2241,7 +2318,7 @@ function ddTzSection(D, X, x0, y0, bw, zc) {
             [XS(hx - spD / 2), YD(db) + 1]
           ]);
         if (LM && lf === l && core) {
-          const dm = (lf.dhi + lf.dlo) / 2;
+          const dm = leafFree(lf).mid;
           for (const [wq, dep] of [
             [LM.face[0], LM.face[2]],
             [LM.body[0], LM.body[2]]
@@ -2262,8 +2339,8 @@ function ddTzSection(D, X, x0, y0, bw, zc) {
         if (core && !m && D.build.bar) {
           const bar = D.build.bar;
           const blocks = [
-            [lf.sa, lf.sa + (lf === l && l.dir < 0 && LM ? Math.max(bar, LM.body[2] + 15) : bar)],
-            [lf.sb - (lf === l && l.dir > 0 && LM ? Math.max(bar, LM.body[2] + 15) : bar), lf.sb]
+            [la, la + (lf === l && l.dir < 0 && LM ? Math.max(bar, LM.body[2] + 15) : bar)],
+            [lb - (lf === l && l.dir > 0 && LM ? Math.max(bar, LM.body[2] + 15) : bar), lb]
           ];
           for (const [p0, p1] of blocks) {
             const q0 = Math.max(p0, a),
@@ -2287,7 +2364,7 @@ function ddTzSection(D, X, x0, y0, bw, zc) {
   }
   // the lock body in its pocket (a bought item is not cut: its outline) and the sizes: the thickness, the backset
   if (LM && X.HDM) {
-    const dm = (l.dhi + l.dlo) / 2;
+    const dm = leafFree(l).mid;
     const s0 = free,
       s1 = free - l.dir * (LM.body[2] - 2);
     s += G.gR(
@@ -2379,7 +2456,7 @@ function ddTzIso(D, X, bx, by, bw, bh) {
   const tags = new Map(L.parts.map(p => [p.tag, p]));
   const has = re => [...tags.keys()].some(t => re.test(t));
   const l = M.leaves.find(q => q.act) || M.leaves[0];
-  const free = l.dir > 0 ? l.sb : l.sa;
+  const free = leafFree(l).s;
   const A = [];
   const add = (no, p, qty) => no && !A.some(a => a.no === no) && A.push({ no, x: p[0], y: p[1], qty });
   if (has(/^Петл/) && pos.hinge)

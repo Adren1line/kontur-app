@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.219 — entry door rebate
+
+`building/openings/doors.js`: `frameRebate` (четверть по сечению коробки), `leafStep` (ступенчатое полотно, если толще четверти), `ENTRY_GAP`, `leafOutline` / `l.outline`, `leafSpanAt`, `leafFree`; `fr_steel` — стенка четверти 27 мм. `door-hw.js` строит полотно двумя телами, замок и ручка от кромки тела; `view2d/render.js` рисует `l.outline`; `door-drawings.js` — притвор и тело в разрезе А–А и на эскизе. Тесты 1332, 1333. Сечение притвора — «База знаний/20 Монтаж и нормы/Входная стальная дверь — сечение притвора.md».
+
 ## v59.218 — door-models, mb.cuts, tz-gost
 
 `building/openings/door-models.js` (хук `XT.door.hwPlan`) — выбор моделей по `use: door-interior` и `meta.door.key`, посадка по `meta.door`, вырезы по `meta.cut` (`poly` + `t` + `open`, контуры снимает `models/src/building/doorhw/dm_cuts.py`). `core/mesh.js` — `mb.cuts(list)`, `mb.solid(fn)`, `cutSolid` (рост контура по биссектрисам), `cutWeld`; `core/csg.js` экспортирует `csgPoly`, `csgFlip`; `view3d/build.js` — согласованные торцы `sweepProfile`. `furniture/tz-gost.js` — рамка и основная надпись ГОСТ 2.104 любого формата, штриховки ГОСТ 2.306 линиями, таблицы; `door-drawings.js` — `ddTzSet`; `view2d/model-lines.js` — `axoLines` (изометрия из 3D через `topLines`); `walls/profiles.js` — `getProf` ищет встроенный профиль по id. Тесты 1300, 1301, 1310.

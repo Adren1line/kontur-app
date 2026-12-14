@@ -264,12 +264,7 @@ function drawDoorPlan(o, col, ghost, opt) {
     if (M.casB) fillPoly(map(M.casB.pts, right), fc(c.casing.color), col, 0.8);
   }
   for (const l of M.leaves) {
-    const r = [
-      [l.sa, l.dlo],
-      [l.sb, l.dlo],
-      [l.sb, l.dhi],
-      [l.sa, l.dhi]
-    ].map(([s, d]) => {
+    const r = l.outline.map(([s, d]) => {
       const q = leafRot(l, s, d, 90);
       return Wp(q[0], q[1]);
     });

@@ -223,8 +223,105 @@ export function doorModel(e) {
     l.dhi = dhi;
     l.dp = dhi;
   });
+  const rb = frameRebate(frPts, Lx, Ly);
+  if (rb && th > rb.depth - 0.5) leaves.forEach(l => leafStep(l, rb, { W, H, Lx, Ly, th, Dm }));
+  // the plan section of every leaf (view2d draws it turned by leafRot)
+  for (const l of leaves) l.outline = leafOutline(l);
   const Wp = (s, d) => add(add(O, mul(u, s)), mul(nA, T / 2 + d));
   return { I, c, T, W, H, u, nA, O, Wp, Dm, frPts, ext, casA, casB, leaves, Lx, Ly, Cx, Ex, span, th, zb, zt, fr, mir };
+}
+/** Clearances of a stepped (entry) leaf in the rabbet of a steel frame, mm: the lip back to the stop face (the seal
+ * contour is squeezed there) and the body of the leaf to the stop edge. Owner's rule 3–4 mm; the section:
+ * «База знаний Контур/20 Монтаж и нормы/Входная стальная дверь — сечение притвора.md». */
+export const ENTRY_GAP = { seal: 4, body: 4 };
+/**
+ * The rabbet of a frame from its section (frame points already shifted by the installation gap): the inner corner of
+ * the stop — the vertex beyond the leaf anchor nearest the leaf face. depth = how deep the leaf may go into the rabbet.
+ * @param {number[][]} frPts frame section [s, depth], depth 0 at the face, negative into the wall
+ * @param {number} Lx leaf edge (s) @param {number} Ly leaf face (depth)
+ * @returns {{x:number, y:number, depth:number}|null}
+ */
+function frameRebate(frPts, Lx, Ly) {
+  let R = null;
+  for (const p of frPts) {
+    if (p[0] <= Lx + 0.5 || p[1] > Ly + 0.01) continue;
+    if (!R || p[1] > R[1] + 0.01 || (Math.abs(p[1] - R[1]) <= 0.01 && p[0] < R[0])) R = p;
+  }
+  return R && Ly - R[1] > 1 ? { x: R[0], y: R[1], depth: Ly - R[1] } : null;
+}
+/**
+ * A leaf thicker than the rabbet (steel entry leaf 80 in a rabbet 24): the lip (притвор) of the leaf lies in the rabbet,
+ * the body stands in the clear opening between the stops. Sets `l.st` = { d0 face, d1 lip back, ba, bb body edges, zt
+ * body top }: the body edges at the frame keep ENTRY_GAP.body to the stop edge, the free edge is pulled in so that its far
+ * corner swings inside the arc of the stop corner (no clash at any angle 0–90°).
+ * @param {object} l leaf of doorModel @param {{x:number,y:number,depth:number}} rb frameRebate
+ * @param {{W:number,H:number,Lx:number,Ly:number,th:number,Dm:Function}} m
+ */
+function leafStep(l, rb, m) {
+  const lip = Math.max(2, rb.depth - ENTRY_GAP.seal);
+  const atA = Math.abs(l.sa - m.Lx) < 0.5,
+    atB = Math.abs(l.sb - (m.W - m.Lx)) < 0.5;
+  let ba = atA ? rb.x + ENTRY_GAP.body : l.sa,
+    bb = atB ? m.W - rb.x - ENTRY_GAP.body : l.sb;
+  const dFar = m.Dm(m.Ly - m.th),
+    dStop = m.Dm(rb.y);
+  // the free edge at the frame: the far corner of the body must stay inside the arc of the stop corner
+  const freeAtFrame = l.dir > 0 ? atB : atA;
+  if (freeAtFrame) {
+    const sStop = l.dir > 0 ? m.W - rb.x : rb.x;
+    const rS = Math.hypot(sStop - l.hs, dStop - l.dp) - 1;
+    const ds = Math.sqrt(Math.max(0, rS * rS - (dFar - l.dp) ** 2));
+    if (l.dir > 0) bb = Math.min(bb, l.hs + ds);
+    else ba = Math.max(ba, l.hs - ds);
+  }
+  l.st = { d0: m.Dm(m.Ly), d1: m.Dm(m.Ly - lip), ba, bb, zt: m.H - rb.x - ENTRY_GAP.body };
+}
+/**
+ * Plan section of a leaf, closed outline [[s, d], …] in door coordinates: a rectangle, or the step of the lip.
+ * @param {object} l leaf of doorModel @returns {number[][]}
+ */
+export function leafOutline(l) {
+  const { sa, sb, dlo, dhi, st } = l;
+  if (!st)
+    return [
+      [sa, dlo],
+      [sb, dlo],
+      [sb, dhi],
+      [sa, dhi]
+    ];
+  const dF = st.d0 === dhi ? dlo : dhi;
+  return [
+    [sa, st.d0],
+    [sb, st.d0],
+    [sb, st.d1],
+    [st.bb, st.d1],
+    [st.bb, dF],
+    [st.ba, dF],
+    [st.ba, st.d1],
+    [sa, st.d1]
+  ];
+}
+/**
+ * Width of the leaf at a depth: the whole leaf in the lip, the body behind it.
+ * @param {object} l leaf of doorModel @param {number} d depth (door coordinates) @returns {number[]} [sa, sb]
+ */
+export function leafSpanAt(l, d) {
+  const st = l.st;
+  if (!st) return [l.sa, l.sb];
+  const lo = Math.min(st.d0, st.d1),
+    hi = Math.max(st.d0, st.d1);
+  return d >= lo - 1e-6 && d <= hi + 1e-6 ? [l.sa, l.sb] : [st.ba, st.bb];
+}
+/**
+ * The free edge of a leaf where the lock face plate stands (the body edge of a stepped leaf) and the middle depth of
+ * the lock there.
+ * @param {object} l leaf of doorModel @returns {{s:number, mid:number}}
+ */
+export function leafFree(l) {
+  const st = l.st;
+  if (!st) return { s: l.dir > 0 ? l.sb : l.sa, mid: (l.dlo + l.dhi) / 2 };
+  const dF = st.d0 === l.dhi ? l.dlo : l.dhi;
+  return { s: l.dir > 0 ? st.bb : st.ba, mid: (dF + st.d1) / 2 };
 }
 export function leafRot(l, s, d, a) {
   const r = a * l.dir * D2R,
@@ -269,12 +366,17 @@ export function entryLeaf(lm, mb, l, M, c) {
   const { sa, sb, dlo, dhi } = l,
     z1 = M.zt,
     z0 = M.zb;
+  // the panel on the body side of a stepped leaf covers the body only (it must not run into the stops of the frame)
+  const st = l.st,
+    oa = st && st.d0 === dhi ? st.ba : sa,
+    ob = st && st.d0 === dhi ? st.bb : sb,
+    oz = st && st.d0 === dhi ? st.zt : z1;
   lm.tag('Панель снаружи');
-  lm.box(sa + 4, dlo - 6, z0 + 4, sb - 4, dlo, z1 - 4, en.outCol);
+  lm.box(oa + 4, dlo - 6, z0 + 4, ob - 4, dlo, oz - 4, en.outCol);
   lm.tag('Панель изнутри');
   lm.box(sa + 4, dhi, z0 + 4, sb - 4, dhi + 10, z1 - 4, en.inCol);
   if (l.act) {
-    const free = l.dir > 0 ? sb : sa,
+    const free = leafFree(l).s,
       hx = free - l.dir * 62,
       col = c.handle.color;
     // lock escutcheons with the cylinder face and the keyway; the main lock is the one on the handle plate
@@ -384,8 +486,8 @@ export function frSteel() {
     color: '#3a3f45',
     pts: [
       [0, 0],
-      [30, 0],
-      [30, -24],
+      [27, 0],
+      [27, -24],
       [52, -24],
       [52, -90],
       [0, -90]

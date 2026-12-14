@@ -2436,5 +2436,13 @@
     "furniture",
     "view2d",
     "io"
+  ],
+  "1332-entry-door-rebate.test.js": [
+    "building",
+    "view3d"
+  ],
+  "1333-entry-door-rebate-browser.test.js": [
+    "building",
+    "view3d"
   ]
 }
