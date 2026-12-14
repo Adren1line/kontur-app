@@ -9,9 +9,13 @@ APP=${KONTUR_APP:-/home/claude/kontur-app}
 cd "$APP"
 git fetch -q origin main
 git checkout -q -B main FETCH_HEAD
+# share/ — отдельные страницы владельца (например, share/door-double), которых нет в исходниках Контура:
+# сохраняются из опубликованной ветки, иначе выпуск их удалит
+KEEP=$(mktemp -d); [ -d share ] && cp -r share "$KEEP/"
 git rm -rq --ignore-unmatch . >/dev/null
 git clean -fdq
 (cd "$SRC" && git archive HEAD) | tar -x
+[ -d "$KEEP/share" ] && cp -r "$KEEP/share" . ; rm -rf "$KEEP"
 cp "$SRC/dist/kontur-offline.html" index.html
 # the isolated DWG reader (own CSP with eval for LibreDWG; opened by index.html in a sandboxed iframe) — next to index.html
 cp "$SRC/dist/dwg-reader.html" dwg-reader.html
