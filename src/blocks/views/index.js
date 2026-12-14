@@ -14,12 +14,15 @@ export {
   vrTeleport,
   vrTurn
 } from './ar/vr.js';
-export { camFFromEdge, camPose, fFromFov, fovFromF } from './cam-math.js';
+export { camAspectOf, camCutPlane, camFFromEdge, camPose, fFromFov, fovFromF } from './cam-math.js';
 export {
   camById,
   camList,
+  camMenuFill,
+  camMenuItems,
   camNew,
   camSheetCfg,
+  camShotSave,
   camViewEnter,
   camViewExit,
   camViewState,

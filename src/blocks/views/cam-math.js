@@ -19,7 +19,27 @@ export const CAM_FORMATS = [
   ['A', 'Лист A (√2 : 1)', Math.SQRT2]
 ];
 /** Defaults of a new camera (heights above the floor of the level, mm; clip planes, mm). */
-export const CAM_DEF = { h: 1600, th: 1500, f: CAM_F.def, fmt: '16:9', near: 100, far: 100000, vc: false, d: 4000 };
+export const CAM_DEF = {
+  h: 1600,
+  th: 1500,
+  f: CAM_F.def,
+  fmt: '16:9',
+  near: 100,
+  far: 100000,
+  vc: false,
+  d: 4000,
+  secd: 1000
+};
+/** Resolutions of the picture of a camera, px: [width, height]; «своё» is any other pair (the fields `rw` × `rh`). */
+export const CAM_RES = [
+  [1920, 1080],
+  [2560, 1440],
+  [3840, 2160],
+  [1080, 1350],
+  [1080, 1920]
+];
+/** Limits of a side of the picture, px. */
+export const CAM_PX = { min: 16, max: 8192 };
 /** Safe frames drawn over the view from the camera, share of the frame: [action safe, title safe]. */
 const CAM_SAFE = [0.9, 0.8];
 const RAD = Math.PI / 180;
@@ -28,6 +48,74 @@ const RAD = Math.PI / 180;
 export function camAspect(fmt) {
   const f = CAM_FORMATS.find(x => x[0] === fmt);
   return f ? f[2] : 16 / 9;
+}
+/**
+ * Aspect (width / height) of the frame of a camera: from its resolution in pixels (`rw` × `rh`) when it has one, otherwise from the format `fmt`.
+ * @param {object} e element `cam`
+ * @returns {number}
+ */
+export function camAspectOf(e) {
+  const w = +e.rw,
+    h = +e.rh;
+  return w > 0 && h > 0 ? w / h : camAspect(e.fmt);
+}
+/**
+ * The resolution of the picture of a camera, px: { w, h } — its own `rw` × `rh`, or 1920 px wide at the aspect of the format.
+ * @param {object} e element `cam`
+ * @returns {{w:number,h:number}}
+ */
+export function camRes(e) {
+  const w = Math.round(+e.rw),
+    h = Math.round(+e.rh);
+  if (w > 0 && h > 0) return { w, h };
+  return { w: 1920, h: Math.round(1920 / camAspect(e.fmt)) };
+}
+/**
+ * The format id that has the aspect `a` (a tolerance of 0.5 %), or 'px' when none has it (the frame is set by the pixels only).
+ * @param {number} a width / height
+ * @returns {string}
+ */
+export function camFmtOf(a) {
+  const f = CAM_FORMATS.find(x => Math.abs(x[2] - a) / a < 0.005);
+  return f ? f[0] : 'px';
+}
+/**
+ * The section plane of a camera (`sec` on): a plane across the axis of the camera at `secd` mm in front of it; all that is nearer is cut off in the view from
+ * the camera. With the vertical correction the axis is horizontal, so is the normal. `n`·x + `c` ≥ 0 is the side that stays (THREE.Plane(n, c) keeps it).
+ * On the plan: `L` — the distance along the direction of the camera to the line of the plane at the height of the camera, `a`, `b` — the ends of that line
+ * (as wide as the cone), `mid` — its middle (the grip); null when the camera looks almost straight up or down.
+ * @param {object} e element `cam`
+ * @param {number} [z0] elevation of the floor of its level, mm
+ * @returns {null|{n:number[],c:number,d:number,L:number,a:object,b:object,mid:object}|{n:number[],c:number,d:number}}
+ */
+export function camCutPlane(e, z0 = 0) {
+  if (!e || !e.sec) return null;
+  const P = camPose(e, z0);
+  const vc = !!e.vc && Math.abs(P.pitch) < 1.4;
+  const n = vc ? [Math.cos(P.yaw), Math.sin(P.yaw), 0] : P.dir;
+  const d = Math.max(1, +e.secd || CAM_DEF.secd);
+  const c = -(n[0] * P.eye[0] + n[1] * P.eye[1] + n[2] * P.eye[2]) - d;
+  const hk = Math.hypot(n[0], n[1]);
+  if (hk < 0.05) return { n, c, d };
+  const L = d / hk;
+  const cy = Math.cos(P.yaw),
+    sy = Math.sin(P.yaw);
+  const w = L * Math.tan(Math.atan(CAM_SENSOR / 2 / clampF(e.f)));
+  const mid = { x: e.p.x + cy * L, y: e.p.y + sy * L };
+  return { n, c, d, L, mid, a: { x: mid.x - sy * w, y: mid.y + cy * w }, b: { x: mid.x + sy * w, y: mid.y - cy * w } };
+}
+/**
+ * The distance `secd` (mm, along the axis) that puts the line of the section plane through the plan point `q` (the grip of the plane).
+ * @param {object} e element `cam`
+ * @param {object} q plan point { x, y }
+ * @returns {number}
+ */
+export function camSecFromPt(e, q) {
+  const P = camPose(e, 0);
+  const vc = !!e.vc && Math.abs(P.pitch) < 1.4;
+  const along = (q.x - e.p.x) * Math.cos(P.yaw) + (q.y - e.p.y) * Math.sin(P.yaw);
+  const hk = vc ? 1 : Math.hypot(P.dir[0], P.dir[1]);
+  return Math.max(10, Math.round(along * hk));
 }
 /** Field of view across the frame (deg) of the focal length f (mm). */
 export function fovFromF(f, sensor = CAM_SENSOR) {
@@ -156,7 +244,9 @@ function camPitchOfShift(s, tanV) {
  */
 export function camSheetSrc(e, z0 = 0, wMm = 180) {
   const P = camPose(e, z0);
-  const A = camAspect(e.fmt);
+  const A = camAspectOf(e);
+  // the section plane is across the axis, as the near plane is: the soft render takes it as the near plane (without caps)
+  const near = Math.max(+e.near || CAM_DEF.near, e.sec ? Math.max(1, +e.secd || CAM_DEF.secd) : 0);
   return {
     src: {
       k: 'cam',
@@ -172,8 +262,8 @@ export function camSheetSrc(e, z0 = 0, wMm = 180) {
       fit: false,
       allLv: true,
       cutZ: 0,
-      near: +e.near || CAM_DEF.near,
-      far: +e.far || CAM_DEF.far,
+      near,
+      far: Math.max(+e.far || CAM_DEF.far, near * 2),
       vc: !!e.vc,
       camId: e.id
     },

@@ -4,7 +4,7 @@
 
 | Команда | Псевдонимы | id | Название | Палитра: раздел → группа → «подпись» | Конструктор | Объявление | Блок | Регистрация |
 |---|---|---|---|---|---|---|---|---|
-| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1153 | view3d | src/blocks/commands/commands.js:1772 |
+| `3D` | 3d, 3д | v3d |  | — | `setView()` | src/blocks/view3d/build.js:1156 | view3d | src/blocks/commands/commands.js:1772 |
 | `3D-КУБ` | vbox, куб, 3dкуб | vbox | 3D-вид в кубе сечения + составные части объекта | Виды → 3D и инженерные → «3D-куб» | `mkVbox` | src/blocks/views/view3-entities.js:187 | views | src/blocks/views/view3-entities.js:358 |
 | `AR` | ar, ар, дополненная | ar | Дополненная реальность: модель поверх камеры телефона | — | `arStart()` | src/blocks/views/ar/ar.js:394 | views | src/blocks/views/ar/ar.js:1731 |
 | `AR-ТОЧКИ` | arpt, арточки | arpt | Точки привязки AR: три точки на полу (A, B, C) для совмещения модели с объектом через камеру | Виды → Объект (AR) → «AR-точки» | `mkArPts` | src/blocks/views/ar/ar.js:108 | views | src/blocks/views/ar/ar.js:1726 |
@@ -43,7 +43,7 @@
 | `ИМПОРТ` | imp, import, импорт | import |  | — | `pickFile()` | src/blocks/io/import.js:27 | io | src/blocks/commands/commands.js:1796 |
 | `ИНЖЕНЕРИЯ` | mep, инж, инженерия | mep |  | — | `openMEP()` | src/ui/mep-dialog.js:88 | shell | src/blocks/commands/commands.js:1824 |
 | `ИНСТАЛЛЯЦИЯ` | inst, инсталляция, каркас | inst | Инсталляция для подвесного унитаза: рама, бачок, клавиша | Сантехника → Инсталляции → «Инсталляция» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:638 |
-| `КАМЕРА` | cam, camera, камера | cam | Камера: позиция и цель двумя щелчками; фокусное, формат кадра, отсечение — в свойствах | Виды → Камера → «Камера» | `mkCam` | src/blocks/views/camera.js:342 | views | src/blocks/views/camera.js:372 |
+| `КАМЕРА` | cam, camera, камера | cam | Камера: позиция и цель двумя щелчками; фокусное, формат кадра, отсечение — в свойствах | Виды → Камера → «Камера» | `mkCam` | src/blocks/views/camera.js:422 | views | src/blocks/views/camera.js:452 |
 | `КАНАЛИЗАЦИЯ` | sewergen, канализация, развести канализацию, автоканализация | sewergen | Развести канализацию: трассы от приборов к стояку с уклоном, поворотами 2×45° и в обход ванн, поддонов и мебели | Сантехника → Трубы → «Канализация авто» | `sewerGenCmd()` | src/blocks/plumbing/sewer-gen.js:610 | plumbing | src/blocks/plumbing/sewer-gen.js:626 |
 | `КАРНИЗ` | curtain, карниз, шторы, гардина | curtain | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро | Интерьер → Отделка → «Карниз» | `mkCurtain` | src/blocks/finishes/curtains.js:747 | finishes | src/blocks/finishes/curtains.js:811 |
 | `КАТАЛОГ` | i, insert, cat, вст, вставить, каталог | catalog | Вставить из каталога | Интерьер → Мебель → «Каталог» | `openCatalog()` | src/ui/catalog.js:143 | shell | src/blocks/commands/commands.js:1764 |
@@ -93,7 +93,7 @@
 | `ПЕРЕХОДКРУГ` | переходкруг, прямоугольникккругу, rectround | rrc | Переход прямоугольник–круг | Климат → Прямоугольные детали → «Пер. круг» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/rect-parts.js:20 |
 | `ПЕРЕХОДНИК` | переходник, редуктор, reducer | reducer | Переход диаметров | Климат → Детали → «Переход» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/air-units.js:2752 |
 | `ПЕРЕХОДПРЯМ` | переходпрямоугольный, переходпрям, rectreducer | rred | Переход прямоугольный | Климат → Прямоугольные детали → «Пер. прям.» | `mkHvu()` | src/blocks/hvac/air-units.js:2290 | hvac | src/blocks/hvac/rect-parts.js:14 |
-| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1153 | view3d | src/blocks/commands/commands.js:1780 |
+| `ПЛАН` | plan, план | vplan |  | — | `setView()` | src/blocks/view3d/build.js:1156 | view3d | src/blocks/commands/commands.js:1780 |
 | `ПЛИНИЯ` | pl, pline, пл, плиния, полилиния | pline | Полилиния: отрезки, дуги, скругление | Черчение → Рисование → «Полилиния» | `mkPline` | src/blocks/drafting/polyline.js:166 | drafting | src/blocks/commands/commands.js:1719 |
 | `ПЛИТАПОТОЛКА` | ceilslab, плитапотолка, плита потолка, перекрытие сверху, потолочная плита | ceilslab | Плита потолка над этажом | Архитектура → Этажи и плиты → «Плита потолка» | `mkSlab()` | src/blocks/commands/commands.js:1568 | commands | src/blocks/commands/commands.js:1759 |
 | `ПЛОЩАДЬ` | aa, area, площадь, пл2 | area |  | — | `mkArea` | src/blocks/drafting/inquiry-commands.js:36 | drafting | src/blocks/drafting/inquiry-commands.js:112 |
@@ -144,14 +144,14 @@
 | `СВЕТОРАСЧЁТ` | lcalc, светорасчет, светорасчёт, освещенность | lcalc | Светорасчёт помещения (тепловая карта, нормы) | Электрика → Свет → «Светорасчёт» | `mkLcalc` | src/blocks/electrical/photometry.js:508 | electrical | src/blocks/electrical/photometry.js:551 |
 | `СВОИМОДЕЛИ` | skins, своимодели, своиизделия | skins | Свои модели изделий: своя графика розеток, рамок, смесителей, деталей коллектора, ручек и петель | — | `openSkins()` | src/ui/skins-panel.js:188 | shell | src/ui/skins-panel.js:369 |
 | `СЕККУБ` | sbox, секкуб, секущийкуб, 3dвид | sbox | 3D-вид с секущим кубом: видовой домик, тонировка, заливка сечений | Виды → 3D и инженерные → «3D-вид» | `mkVbox()` | src/blocks/views/view3-entities.js:187 | views | src/blocks/views/view3-entities.js:363 |
-| `СЕТИ` | nv, сети | nv |  | — | `setNV()` | src/blocks/view3d/network-view.js:46 | view3d | src/blocks/view3d/network-view.js:155 |
+| `СЕТИ` | nv, сети | nv |  | — | `setNV()` | src/blocks/view3d/network-view.js:46 | view3d | src/blocks/view3d/network-view.js:160 |
 | `СЛОЖНЫЙ РАЗРЕЗ` | csect, ср, сложный | csect | Сложный разрез по ломаной: вертикальный развёрнутый или горизонтальный ступенчатый | Виды → 3D и инженерные → «Сложный разрез» | `mkCsect` | src/blocks/views/view3-entities.js:257 | views | src/blocks/views/view3-entities.js:353 |
 | `СМЕСИТЕЛЬ` | mixer, смеситель, кран | mixer | Смеситель; [СкрытыйДуш], [ДушеваяСистема], [Гигиенический] | Сантехника → Чистовая → «Смеситель» | `mkFix()` | src/blocks/commands/element-commands.js:1150 | plumbing | src/blocks/plumbing/risers.js:620 |
 | `СОЕДИНИТЬ` | j, join, соед, соединить | join | Соединить в полилинию | — | `mkJoin` | src/blocks/drafting/modify.js:1158 | drafting | src/blocks/drafting/modify.js:1217 |
 | `СОЕДИНИТЬСТОЯКИ` | ventlink, соединитьстояки, связьэтажей, стояксвязь | ventlink | Связь вентиляционных стояков соседних этажей | Климат → Вентиляция → «Связь этажей» | `mkVentLink` | src/blocks/hvac/vent-links.js:471 | hvac | src/blocks/hvac/vent-links.js:548 |
 | `СОПРЯЖЕНИЕ` | f, fillet, сопр, сопряжение, скругл | fillet | Сопряжение (скругление) | Черчение → Изменение → «Сопряжение» | `mkFillet()` | src/blocks/drafting/modify.js:775 | drafting | src/blocks/drafting/modify.js:1197 |
 | `СОСТЫКОВАТЬ` | joinwalls, состыковать, стыковка, соединить стены | joinwalls | Состыковать стены: свободные концы — в углы и примыкания (выделенные или все на этаже) | Архитектура → Стены и проёмы → «Стыковка» | `joinWallsCmd()` | src/blocks/building/walls/wall-autojoin.js:124 | building | src/blocks/building/walls/wall-autojoin.js:135 |
-| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1153 | view3d | src/blocks/commands/commands.js:1788 |
+| `СПЕЦИФИКАЦИЯ` | spec, спец, спецификация | vspec |  | — | `setView()` | src/blocks/view3d/build.js:1156 | view3d | src/blocks/commands/commands.js:1788 |
 | `СПЛАЙН` | spl, spline, спл, сплайн | spline | Сплайн | — | `mkSpline` | src/blocks/drafting/draw-commands.js:256 | drafting | src/blocks/drafting/draw-commands.js:552 |
 | `СТАДИЯ` | stage, стадия | stage | Новая стадия черчения: своя видимость, размеры и тексты | — | `stageAdd()` | src/blocks/drafting/stages.js:126 | drafting | src/blocks/drafting/stages.js:472 |
 | `СТЕНА` | wa, wall, ст, стена | wall | Стена | Архитектура → Стены и проёмы → «Стена» | `mkWall` | src/blocks/commands/commands.js:488 | commands | src/blocks/commands/commands.js:1754 |

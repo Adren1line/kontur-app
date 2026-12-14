@@ -254,7 +254,7 @@ VR в шлеме (Meta Quest 3 и другие WebXR-шлемы): сессия `
 | `vrStop` | 694 | э | Leaves VR: ends the session, gives the model root back to the 3D window, restores the materials and the mesh quality (shell 1) |
 | `defineTools: vr` | 729 | — | Виртуальная реальность: модель 1:1 в шлеме (Meta Quest 3 и др.) |
 
-### src/blocks/views/cam-math.js (183 строк)
+### src/blocks/views/cam-math.js (273 строк)
 
 The camera of the project («Камера», element `cam`) as pure numbers, no DOM and no three.js: focal length ↔ field of view (frame width 36 mm), the frame format…
 
@@ -264,20 +264,27 @@ The camera of the project («Камера», element `cam`) as pure numbers, no 
 | `CAM_F` | 12 | в | Limits of the focal length, mm (a wide lens … a long one) and its default; the plan grips of the cone keep the focal length inside |
 | `CAM_FORMATS` | 14 | в | Frame formats: [id, name, width / height] |
 | `CAM_DEF` | 22 | в | Defaults of a new camera (heights above the floor of the level, mm; clip planes, mm) |
-| `camAspect` | 28 | в | Aspect (width / height) of a frame format; an unknown one is 16 : 9. |
-| `fovFromF` | 33 | э | Field of view across the frame (deg) of the focal length f (mm) (shell 1) |
-| `fFromFov` | 37 | э | Focal length (mm) that gives the field of view `fov` (deg) across the frame (shell 1) |
-| `vfovFromF` | 41 | — | Field of view across the height of the frame (deg) for the focal length f and the aspect of the frame |
-| `clampF` | 45 | в | Focal length held inside the limits of `CAM_F` |
-| `camFree` | 49 | в | True for a free camera (a position and a direction); a targeted one has a target point |
-| `camPose` | 55 | э | The pose of a camera in the world, mm: { eye, tgt, dir (unit), yaw (rad), pitch (rad, down is negative), dist (eye → target), hdist (on the… (shell 1) |
-| `camFieldsFromPose` | 87 | в | The fields that make a pose of the view: `eye` and `tgt` in the world (mm), z0 the floor of the level |
-| `camCone` | 104 | в | The cone of view on the plan: the points of the two edges at the length `len` and the half angle (rad): { l, r, half } with l, r = { x, y } |
-| `camFFromEdge` | 115 | э | The focal length (mm) that a grip of a cone edge at the plan point `q` gives: the half angle is the angle between the view direction and th… (shell 1) |
-| `camFrameFit` | 125 | — | The frame of a camera inside a window of w × h px: { tanV (tangent of the half vertical angle of the WINDOW), fw, fh, fx, fy (the frame rec… |
-| `camShiftNdc` | 142 | — | The vertical correction: the lens is shifted instead of the camera tilted, so that the vertical lines stay vertical |
-| `camPitchOfShift` | 146 | — | The pitch (rad) of the centre of the frame of a horizontal camera whose picture is shifted by `s` (see camShiftNdc) |
-| `camSheetSrc` | 157 | в | A camera as a source of a render on a sheet: the data of a camera viewport (`src`) and the frame in mm |
+| `CAM_RES` | 34 | в | Resolutions of the picture of a camera, px: [width, height]; «своё» is any other pair (the fields `rw` × `rh`) |
+| `CAM_PX` | 42 | в | Limits of a side of the picture, px |
+| `camAspect` | 48 | в | Aspect (width / height) of a frame format; an unknown one is 16 : 9. |
+| `camAspectOf` | 57 | э | Aspect (width / height) of the frame of a camera: from its resolution in pixels (`rw` × `rh`) when it has one, otherwise from the format `f… (shell 1) |
+| `camRes` | 67 | в | The resolution of the picture of a camera, px: { w, h } — its own `rw` × `rh`, or 1920 px wide at the aspect of the format |
+| `camFmtOf` | 78 | в | The format id that has the aspect `a` (a tolerance of 0.5 %), or 'px' when none has it (the frame is set by the pixels only) |
+| `camCutPlane` | 91 | э | The section plane of a camera (`sec` on): a plane across the axis of the camera at `secd` mm in front of it; all that is nearer is cut off… (shell 1) |
+| `camSecFromPt` | 113 | в | The distance `secd` (mm, along the axis) that puts the line of the section plane through the plan point `q` (the grip of the plane) |
+| `fovFromF` | 121 | э | Field of view across the frame (deg) of the focal length f (mm) (shell 1) |
+| `fFromFov` | 125 | э | Focal length (mm) that gives the field of view `fov` (deg) across the frame (shell 1) |
+| `vfovFromF` | 129 | — | Field of view across the height of the frame (deg) for the focal length f and the aspect of the frame |
+| `clampF` | 133 | в | Focal length held inside the limits of `CAM_F` |
+| `camFree` | 137 | в | True for a free camera (a position and a direction); a targeted one has a target point |
+| `camPose` | 143 | э | The pose of a camera in the world, mm: { eye, tgt, dir (unit), yaw (rad), pitch (rad, down is negative), dist (eye → target), hdist (on the… (shell 1) |
+| `camFieldsFromPose` | 175 | в | The fields that make a pose of the view: `eye` and `tgt` in the world (mm), z0 the floor of the level |
+| `camCone` | 192 | в | The cone of view on the plan: the points of the two edges at the length `len` and the half angle (rad): { l, r, half } with l, r = { x, y } |
+| `camFFromEdge` | 203 | э | The focal length (mm) that a grip of a cone edge at the plan point `q` gives: the half angle is the angle between the view direction and th… (shell 1) |
+| `camFrameFit` | 213 | — | The frame of a camera inside a window of w × h px: { tanV (tangent of the half vertical angle of the WINDOW), fw, fh, fx, fy (the frame rec… |
+| `camShiftNdc` | 230 | — | The vertical correction: the lens is shifted instead of the camera tilted, so that the vertical lines stay vertical |
+| `camPitchOfShift` | 234 | — | The pitch (rad) of the centre of the frame of a horizontal camera whose picture is shifted by `s` (see camShiftNdc) |
+| `camSheetSrc` | 245 | в | A camera as a source of a render on a sheet: the data of a camera viewport (`src`) and the frame in mm |
 
 ### src/blocks/views/help-store.js (216 строк)
 
@@ -303,31 +310,36 @@ The help of an element or a position of the specification (task 13): the materia
 | `helpReadFile` | 184 | э | Reads a file for the help by its content: a PDF goes to the store of the files, a picture (PNG / JPEG / WebP, SVG is drawn into a PNG) to t… (shell 1) |
 | `helpQrToSheet` | 205 | э | «На лист»: puts the PNG of a QR code (a data URL) on the current sheet as the item «Изображение» (the existing item `pic`, no frame); a pro… (shell 1) |
 
-### src/blocks/views/camera.js (481 строк)
+### src/blocks/views/camera.js (660 строк)
 
 «Камера» (element `cam`, `XT.cam`): a targeted camera (position + target) or a free one (position + direction) with the focal length, the frame format, the cli…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `TN.cam` | 40 | — | Камера |
-| `camViewState` | 43 | э | The state of the view from a camera: { id of the camera or null, z0 (floor of its level), vc, pitch (rad of the centre of the frame), dist… (shell 1) |
-| `camZ0` | 46 | — | The elevation of the floor of the level of the entity `e` (the level being worked on, or another one that keeps it in S.x.lv.ents) |
-| `camList` | 58 | э | The cameras of the project of all levels: [{ e, z0 (floor of the level, mm), lv (level id) }], the level being worked on first (shell 1) |
-| `camById` | 69 | э | A camera of the project by its id (any level): { e, z0, lv } or null (shell 1) |
-| `camSheetCfg` | 73 | э | The camera as a source of a render on a sheet (see camSheetSrc), in the form of `pic3dCam` of sheet-pic.js; null when there is no such came… (shell 1) |
-| `camName` | 80 | в | The name shown in the lists: «Камера 1» (the own name or the number) |
-| `camNames` | 84 | — | The names the cameras of the current level already have |
-| `newCamName` | 86 | — | Free name «Камера N» for a new camera |
-| `camNew` | 91 | э | A camera of the project with the defaults, at `p` looking at `tp` (a targeted one) or along `a` (a free one) (shell 1) |
-| `coneLen` | 117 | — | The length of the cone on the plan, mm: to the target, a free camera — its `d`; not shorter than 1 m |
-| `XT.cam` | 119 | — |  |
-| `mkCam` | 342 | — | The command «КАМЕРА»: the position, then the target; puts a targeted camera with the defaults and selects it |
-| `defineTools: cam` | 371 | — | Камера: позиция и цель двумя щелчками; фокусное, формат кадра, отсечение — в свойствах |
-| `camViewApply` | 380 | — | Puts the 3D window to the lens and the place of the camera `e` (z0 — the floor of its level) |
-| `camViewEnter` | 409 | э | «Вид из камеры»: the 3D window looks from the camera `id` (opens the 3D window beside the plan when only the plan is shown) (shell 1) |
-| `camViewExit` | 423 | э | Leaves the view from a camera: the 3D window gets its own lens back (the position it stands in stays) (shell 1) |
-| `camViewUpdate` | 435 | э | «Обновить камеру из вида»: the camera of the project takes the place and the direction of the 3D window (with the vertical correction — the… (shell 1) |
-| `camBar` | 464 | — | The small bar over the 3D window in the view from a camera: «Обновить камеру из вида», «Выйти» |
+| `TN.cam` | 47 | — | Камера |
+| `camViewState` | 50 | э | The state of the view from a camera: { id of the camera or null, z0 (floor of its level), vc, pitch (rad of the centre of the frame), dist… (shell 1) |
+| `camZ0` | 53 | — | The elevation of the floor of the level of the entity `e` (the level being worked on, or another one that keeps it in S.x.lv.ents) |
+| `camList` | 65 | э | The cameras of the project of all levels: [{ e, z0 (floor of the level, mm), lv (level id) }], the level being worked on first (shell 1) |
+| `camById` | 76 | э | A camera of the project by its id (any level): { e, z0, lv } or null (shell 1) |
+| `camSheetCfg` | 80 | э | The camera as a source of a render on a sheet (see camSheetSrc), in the form of `pic3dCam` of sheet-pic.js; null when there is no such came… (shell 1) |
+| `camName` | 87 | в | The name shown in the lists: «Камера 1» (the own name or the number) |
+| `camNames` | 91 | — | The names the cameras of the current level already have |
+| `newCamName` | 93 | — | Free name «Камера N» for a new camera |
+| `camNew` | 98 | э | A camera of the project with the defaults, at `p` looking at `tp` (a targeted one) or along `a` (a free one) (shell 1) |
+| `coneLen` | 124 | — | The length of the cone on the plan, mm: to the target, a free camera — its `d`; not shorter than 1 m |
+| `XT.cam` | 126 | — |  |
+| `mkCam` | 422 | — | The command «КАМЕРА»: the position, then the target; puts a targeted camera with the defaults and selects it |
+| `defineTools: cam` | 451 | — | Камера: позиция и цель двумя щелчками; фокусное, формат кадра, отсечение — в свойствах |
+| `camViewApply` | 460 | — | Puts the 3D window to the lens and the place of the camera `e` (z0 — the floor of its level) |
+| `camViewEnter` | 494 | э | «Вид из камеры»: the 3D window looks from the camera `id` (opens the 3D window beside the plan when only the plan is shown) (shell 1) |
+| `camViewExit` | 510 | э | Leaves the view from a camera: the 3D window gets its own lens back (the position it stands in stays) (shell 1) |
+| `camViewUpdate` | 523 | э | «Обновить камеру из вида»: the camera of the project takes the place and the direction of the 3D window (with the vertical correction — the… (shell 1) |
+| `camViewNav` | 555 | — | The end of a gesture in the view from a camera (orbit, pan, wheel, double click): a camera that is not locked follows the view — its place… |
+| `camShotSave` | 567 | э | «Сохранить снимок»: the picture of the camera `id` exactly in its resolution (`rw` × `rh`), as PNG — the view from the camera is opened if… (shell 1) |
+| `camMenuItems` | 593 | э | The cameras of the project as the items of the menu «Вид» over the 3D window (and the same list on a phone): [{ id, name, on }] — `on` for… (shell 1) |
+| `camMenuFill` | 601 | э | Fills the section «Камеры» of a menu element: a button for every camera of the project (`data-cam`), «Выйти из камеры» (`data-camx`) in the… (shell 2) |
+| `camBar` | 622 | — | The small bar over the 3D window in the view from a camera: «Обновить камеру из вида», «Выйти» |
+| `camBarSync` | 653 | — | The bar over the 3D window follows the camera: the lock box; «Обновить камеру из вида» only for a camera that is not locked (the gestures m… |
 
 ### src/blocks/views/mf-iso.js (313 строк)
 

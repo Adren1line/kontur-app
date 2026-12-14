@@ -71,6 +71,7 @@ import { tqCycle } from './quality.js';
 import {
   MATC,
   V3,
+  camLocked,
   cats3,
   edgeMat,
   fitPixelRatio,
@@ -1118,6 +1119,8 @@ function fitShadow() {
 }
 export function camTo(kind) {
   if (!V3.inited) return;
+  // the view from a locked camera of the project does not move («Изометрия», «К выделенному» and the like are ignored)
+  if (camLocked()) return;
   const b = sceneBox(),
     c = b.getCenter(new THREE.Vector3()),
     s = b.getSize(new THREE.Vector3());
@@ -1167,6 +1170,7 @@ export function setView(v) {
       // model at the end — unless the user has moved it meanwhile
       let at = null;
       const fit = () => {
+        if (V3.camView) return; // the view from a camera of the project keeps its place
         camTo('iso');
         at = V3.cam.position.clone();
       };

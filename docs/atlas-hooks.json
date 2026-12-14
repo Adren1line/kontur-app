@@ -4613,11 +4613,31 @@
       "title": "Камера проекта (как в 3ds Max): элемент cam, вид из камеры, рендер на лист",
       "when": "Камера проекта: нацеленная / свободная, фокусное ↔ угол, формат кадра, отсечение, коррекция вертикалей, вид из камеры, камера как источник рендера на лист",
       "where": "views/camera.js: `XT.cam` (prims, grips — позиция, цель / направление, два края конуса → `camFFromEdge`, draw, panel, onSet: поля `fovd`, `kind`, `near`/`far`), `mkCam` + `defineTools({cam})`, `camList` / `camById` / `camSheetCfg`, вид из камеры `camViewEnter` / `camViewExit` / `camViewUpdate` (`camViewState`); числа без DOM — views/cam-math.js (`fovFromF`, `fFromFov`, `camPose`, `camCone`, `camFrameFit`, `camShiftNdc`, `camSheetSrc`); окно 3D — `setCamView` / `fitCamProj` в view3d/scene.js (`V3.camView`, рамка `#v3camfr`, сдвиг объектива `setViewOffset`); рендер на лист: `pic3dCam('c:<id>')` и `pic3dUpdate` (sheet-pic.js), `camOf` в soft3d.js (опции `near`, `far`, `vc`)",
-      "how": "данные `cam`: `kind` 'target'|'free', `p`, `tp`+`th` (цель) или `a`+`pitch`+`d` (направление), `h` над полом этажа, `f` мм (датчик 36 мм), `fmt` ('16:9'|'4:3'|'3:2'|'1:1'|'A'), `near`, `far`, `vc`; высоты от пола этажа (`z` этажа берёт `camList`); в 3D-окне камера проекта не меняется, пока не `camViewUpdate`; при `vc` ось горизонтальна, объектив сдвинут на `-tan(наклон)/tan(половина угла окна)`; `src.cam` у `pic` хранит `kind:'c:<id>'`, «Обновить рендер» перечитывает камеру. Этап 2: глубина резкости, экспозиция, облёт по пути, 3D-модель камеры",
+      "how": "данные `cam`: `kind` 'target'|'free', `p`, `tp`+`th` (цель) или `a`+`pitch`+`d` (направление), `h` над полом этажа, `f` мм (датчик 36 мм), `fmt` ('16:9'|'4:3'|'3:2'|'1:1'|'A'), `near`, `far`, `vc`; высоты от пола этажа (`z` этажа берёт `camList`); в 3D-окне при `lock` камера проекта и вид не меняются (жесты и `camTo` игнорируются), без `lock` конец жеста (`end` OrbitControls, колесо через 400 мс, двойной щелчок) → `V3.camView.onNav` → `camViewUpdate(true)` пишет позу в документ; при `vc` ось горизонтальна, объектив сдвинут на `-tan(наклон)/tan(половина угла окна)`; `src.cam` у `pic` хранит `kind:'c:<id>'`, «Обновить рендер» перечитывает камеру. Этап 2: глубина резкости, экспозиция, облёт по пути, 3D-модель камеры",
       "tests": [],
       "rules": [],
       "nav": true,
       "from": "cm1 (камера вида), 2026-12-12"
+    },
+    {
+      "id": "nav-views-cam-cut-lock-res",
+      "target": {
+        "kind": "block",
+        "name": "views"
+      },
+      "title": "Камера вида: секущая плоскость, фиксация, разрешение в пикселях, снимок, камеры в меню «Вид»",
+      "when": "Камера: секущая плоскость (камера за стеной), зафиксировать камеру / вид двигает камеру, разрешение кадра в пикселях и снимок PNG, список камер в меню «Вид» над 3D (и на телефоне)",
+      "where": "views/cam-math.js: `CAM_RES`, `CAM_PX`, `camAspectOf` (соотношение из `rw`×`rh`, иначе из `fmt`), `camRes`, `camFmtOf`, `camCutPlane` (плоскость {n, c} и линия на плане a/b/mid), `camSecFromPt` (ручка); views/camera.js: поля панели `sec`/`secd`, `res`/`rw`/`rh`, `lock`, ручка плоскости (5-я), линия на плане в `draw`, `camViewNav`, `camShotSave`, `camMenuItems` / `camMenuFill` (раздел `#v3cams` в первом `.v3menu` над 3D, заполняется в ui/layout.js при открытии `.v3g` / `#fbpBtn`), полоска `#v3cambar` (галочка фиксации, «Снимок»); view3d/network-view.js `applyClip` (плоскость `V3.camView.cut` вместе с «Подрезать 3D»); view3d/scene.js `camLocked`, `camNavDone`, `camShot(w, h)`",
+      "how": "секущая плоскость — обычная clipping-плоскость рендерера (`V3.r.clippingPlanes`), крышки сечения даёт `renderScene` (section-caps.js), нового механизма нет; в рендере листа — как `near` (`camSheetSrc`). Снимок: буфер рендерера на один кадр ставится в `rw`×`rh` (pixelRatio 1), объектив — кадр камеры без полей окна, `render3Main`, `toDataURL`, затем размер окна и `fitCamProj` возвращаются; предел — `MAX_RENDERBUFFER_SIZE`. Формат `fmt` = id формата с тем же соотношением или `px`. id камер — числа, в `data-cam` — строка (сравнивать через String). Первая подгонка 3D (`camTo('iso')` после сборки) пропускается при `V3.camView`. Тесты 1370, 1371 (браузер, сцена flat: villa в swiftshader снимается ~40 с)",
+      "tests": [
+        "tests/regression/1370-cam-section-res.test.js",
+        "tests/regression/1371-cam-section-lock-browser.test.js"
+      ],
+      "rules": [
+        "R13"
+      ],
+      "nav": true,
+      "from": "cm2 (камера: плоскость, фиксация, разрешение, меню), 2026-12-15"
     },
     {
       "id": "nav-shell-draw-row",

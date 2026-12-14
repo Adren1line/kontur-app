@@ -46,6 +46,7 @@ export { W3, clear3pick, clearMarks3 } from './placing.js';
 export { initQuality } from './quality.js';
 export {
   V3,
+  camShot,
   dedupStats,
   edgeMat,
   faceNormals,

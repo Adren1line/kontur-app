@@ -623,6 +623,7 @@ export function init3D() {
     if (typeof tqWatch === 'function') tqWatch();
     lodApply();
   });
+  ctl.addEventListener('end', () => camNavDone(0));
   scene.add(new THREE.HemisphereLight(0xf4f1ea, 0x3a4048, 0.62));
   const amb = new THREE.AmbientLight(0xffffff, 0.18);
   scene.add(amb);
@@ -643,7 +644,7 @@ export function init3D() {
   tc.setSize(0.9);
   tc.addEventListener('change', req3);
   tc.addEventListener('dragging-changed', e => {
-    ctl.enabled = !e.value;
+    ctl.enabled = !e.value && !camLocked();
     if (e.value) {
       pushUndo();
     } else {
@@ -698,6 +699,8 @@ export function init3D() {
     'wheel',
     ev => {
       ev.preventDefault();
+      if (camLocked()) return;
+      camNavDone(400);
       if (ev.ctrlKey)
         // a touchpad pinch: small deltas — scaled up
         zoom3({ clientX: ev.clientX, clientY: ev.clientY, deltaY: ev.deltaY * 6, deltaMode: 0 });
@@ -773,10 +776,12 @@ export function init3D() {
     showCtx(e.clientX, e.clientY, cur.r ? cur.r.p : null);
   });
   r.domElement.addEventListener('dblclick', e => {
+    if (camLocked()) return;
     const hit = hit3(e);
     if (hit) {
       ctl.target.copy(hit.point);
       ctl.update();
+      camNavDone(0);
       req3();
     }
   });
@@ -858,6 +863,8 @@ function fitCamProj() {
 export function setCamView(v) {
   if (!V3.inited) return false;
   V3.camView = v || null;
+  // a locked camera: the orbit and the pan of the window are off (the wheel and the double click check camLocked)
+  if (V3.ctl) V3.ctl.enabled = !camLocked();
   const host = V3.host;
   let fr = host.querySelector('#v3camfr');
   if (v && !fr) {
@@ -869,6 +876,72 @@ export function setCamView(v) {
   }
   fitCamProj();
   return true;
+}
+/** Is the 3D window in the view from a camera that is locked («Зафиксировать камеру»): the gestures do not move the view. */
+export function camLocked() {
+  return !!(V3.camView && V3.camView.lock);
+}
+let camNavT = 0;
+/**
+ * The end of a gesture that moved the 3D window: in the view from a camera that is not locked, `V3.camView.onNav` (views/camera.js) writes the place of the
+ * window into the camera of the project — at once (`ms` 0: the end of an orbit or a pan) or after `ms` of quiet (the wheel turns in many steps).
+ * @param {number} ms delay, ms
+ */
+function camNavDone(ms) {
+  const v = V3.camView;
+  if (!v || v.lock || typeof v.onNav !== 'function') return;
+  clearTimeout(camNavT);
+  const run = () => {
+    if (V3.camView === v || (V3.camView && V3.camView.onNav === v.onNav)) v.onNav();
+  };
+  if (ms) camNavT = setTimeout(run, ms);
+  else run();
+}
+/**
+ * A picture of the view from a camera exactly `w` × `h` px (PNG data URL): the drawing buffer is set to that size for one frame, the lens is the frame of the
+ * camera without the margin of the window (the field of view of the frame, the lens shift of the vertical correction, the clip planes and the section plane),
+ * then the window gets its size back. Null outside the view from a camera or when the size is over the limit of the video card.
+ * @param {number} w width, px
+ * @param {number} h height, px
+ * @returns {string|null}
+ */
+export function camShot(w, h) {
+  const v = V3.camView;
+  if (!V3.inited || !v || V3.lost) return null;
+  const r = V3.r,
+    cam = V3.cam;
+  const gl = r.getContext();
+  const mx = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0]);
+  if (!(w >= 1 && h >= 1) || w > mx || h > mx) return null;
+  const size = new THREE.Vector2();
+  r.getSize(size);
+  const pr = r.getPixelRatio();
+  let url = null;
+  try {
+    r.setPixelRatio(1);
+    r.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.fov = (2 * Math.atan(v.tanVF) * 180) / Math.PI;
+    cam.near = v.near;
+    cam.far = v.far;
+    cam.clearViewOffset();
+    const shift = v.vpitch ? -Math.tan(v.vpitch) / v.tanVF : 0;
+    if (shift) cam.setViewOffset(w, h, 0, (shift * h) / 2, w, h);
+    else cam.updateProjectionMatrix();
+    lodApply();
+    render3Main();
+    url = r.domElement.toDataURL('image/png');
+  } catch (err) {
+    console.error(err);
+    url = null;
+  } finally {
+    r.setPixelRatio(pr);
+    r.setSize(size.x, size.y, false);
+    fitCamProj();
+    lodApply();
+    req3();
+  }
+  return url;
 }
 SURF.redraw = () => req3();
 export function req3() {

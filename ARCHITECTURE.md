@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.225 — cam sec / lock / px
+
+`views/camera.js`, `cam-math.js`: свойства `sec`, `secd`, фиксация, `px` (ширина × высота, 16…8192) — соотношение кадра и рамка из разрешения; секущая плоскость — плоскость окна 3D, как у «Подрезать 3D» (`view3d/scene.js`), в рендере на лист — ближняя плоскость отсечения; снимок PNG — перерисовка окна 3D на один кадр в заданном размере. Меню «Вид» — раздел «Камеры» (`ui/layout.js`). Тесты 1370, 1371.
+
 ## v59.224 — compositor-only loader
 
 Знак `#kload` — пять слоёв `<i>` (`will-change: transform, opacity`), анимируются только `transform` и `opacity`; пунктир — градиент без анимации; размер через `font-size` (1em = единица рисунка 20×20). Полоса с известной долей — `transform: scaleX` (`progress.js`). `sheet-ui.js`, `album-ui.js` — уступка управления между отрисовкой листа и кодированием PNG. Тесты 1360, 1361 проверяют, что анимации на компоновщике (CDP LayerTree).

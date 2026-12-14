@@ -53,16 +53,21 @@ export function setNV(on) {
   dirty();
   log(on ? 'Вид инженерных сетей: архитектура приглушена, фильтр систем — в панели раздела' : 'Вид сетей выключен');
 }
+/**
+ * The clipping planes of the main 3D window: the section «Подрезать 3D» (`S.x.clip`) and the section plane of the camera the view is from
+ * (`V3.camView.cut` = { n, c }, see camCutPlane of views/cam-math.js). The cuts are capped by renderScene (section-caps.js) as any clipped view.
+ */
 export function applyClip() {
   if (!V3.inited) return;
   const e = S.x.clip != null ? byId(S.x.clip) : null;
-  if (!e || e.type !== 'sect') {
-    V3.r.clippingPlanes = [];
-    req3();
-    return;
+  const pl = [];
+  if (e && e.type === 'sect') {
+    const d = XT.sect.dir(e);
+    pl.push(new THREE.Plane(new THREE.Vector3(d.x, d.y, 0), -(d.x * e.a.x + d.y * e.a.y)));
   }
-  const d = XT.sect.dir(e);
-  V3.r.clippingPlanes = [new THREE.Plane(new THREE.Vector3(d.x, d.y, 0), -(d.x * e.a.x + d.y * e.a.y))];
+  const cc = V3.camView && V3.camView.cut;
+  if (cc && cc.n) pl.push(new THREE.Plane(new THREE.Vector3(cc.n[0], cc.n[1], cc.n[2]), cc.c));
+  V3.r.clippingPlanes = pl;
   req3();
 }
 /** Fill setting of the section caps of the clipped 3D view ('' = by the rule of the view, 'black', 'mat'). */

@@ -2476,5 +2476,12 @@
     "io",
     "views",
     "view3d"
+  ],
+  "1370-cam-section-res.test.js": [
+    "views"
+  ],
+  "1371-cam-section-lock-browser.test.js": [
+    "views",
+    "view3d"
   ]
 }

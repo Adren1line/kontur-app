@@ -12,7 +12,7 @@ import { PHM, SCALES, setPhaseMode } from '../blocks/drafting/index.js';
 import { esc, placeNear } from '../blocks/uikit/index.js';
 import { zoomExtents } from '../blocks/view2d/index.js';
 import { sceneState } from '../blocks/view3d/index.js';
-import { ascaleSet } from '../blocks/views/index.js';
+import { ascaleSet, camMenuFill } from '../blocks/views/index.js';
 import { safeCol } from '../core/doc-sanitize.js';
 import { S, phaseMode, uiHooks, wsView } from '../core/document.js';
 import { $ } from '../core/env.js';
@@ -621,6 +621,8 @@ export function initLayout() {
       ev => {
         const f = ev.target.closest('[data-a="fit"]');
         if (f && sceneState.viewMode !== '3d') zoomExtents();
+        // the section «Камеры» of the menu «Вид»: the cameras of the project, read when the menu (or the sheet on a phone) opens
+        if (ev.target.closest('.v3g, #fbpBtn')) camMenuFill($('#v3cams'));
         if (ev.target.closest('#fbpBtn')) bar.classList.toggle('fbopen');
         setTimeout(placeV3Menus, 0);
       },

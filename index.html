@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-V0bJN8KU7mdNyeNY5fZEr/TyoFfMunzg9dss5P2E66E=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ol8a/9tblV/NYdnuYb3+b0bFrieJJ5XAqhXJPAyF7A4=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -3655,6 +3655,35 @@ label.ck {
   display: flex;
   gap: 6px;
   align-items: center;
+}
+#v3cambar .btn {
+  white-space: nowrap;
+}
+#v3cambar label.btn {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  cursor: pointer;
+}
+#v3cambar [hidden] {
+  display: none;
+}
+/* The section «Камеры» of the menu «Вид» over the 3D window (the cameras of the project) */
+.v3cams:empty {
+  display: none;
+}
+.v3cams {
+  border-top: 1px solid var(--line, rgba(127, 127, 127, 0.3));
+  margin-top: 4px;
+  padding-top: 4px;
+}
+.v3cams .mh {
+  font-size: 11px;
+  opacity: 0.7;
+  padding: 2px 8px;
+}
+.v3cams button.on {
+  font-weight: 600;
 }
 
 /* Help of an element (ui/help-ui.js): the list and the viewer, the form, the QR window, the page #help=<token>, the mark in the specification. */
@@ -13863,7 +13892,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.224</div>
+  <div class="kl-ver">v59.225</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -13928,7 +13957,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
   <div id="v3bar" role="toolbar" aria-label="Панель над полем">
     <button id="fbpBtn" class="fbpbtn" aria-haspopup="true">Вид<i class="car">▾</i></button>
     <div class="fbp fbp-lsw" id="fbpLayers"></div>
-    <div class="fbp"><div class="v3grp"><button class="v3g" title="Направление взгляда">Вид<i class="car">▾</i></button><div class="v3menu" hidden><button data-a="fit" title="Показать всё">Показать всё</button><button data-a="iso">Изометрия</button><button data-a="top">Сверху</button><button data-a="front" title="Вид спереди (с юга)">Спереди</button><button data-a="right" title="Вид справа (с востока)">Справа</button><button data-a="left" title="Вид слева (с запада)">Слева</button><button data-a="back" title="Вид сзади (с севера)">Сзади</button><button data-a="sel" title="Приблизить выделенное (двойной щелчок по объекту — центр вращения)">К выделенному</button></div></div></div>
+    <div class="fbp"><div class="v3grp"><button class="v3g" title="Направление взгляда">Вид<i class="car">▾</i></button><div class="v3menu" hidden><button data-a="fit" title="Показать всё">Показать всё</button><button data-a="iso">Изометрия</button><button data-a="top">Сверху</button><button data-a="front" title="Вид спереди (с юга)">Спереди</button><button data-a="right" title="Вид справа (с востока)">Справа</button><button data-a="left" title="Вид слева (с запада)">Слева</button><button data-a="back" title="Вид сзади (с севера)">Сзади</button><button data-a="sel" title="Приблизить выделенное (двойной щелчок по объекту — центр вращения)">К выделенному</button><div class="v3cams" id="v3cams"></div></div></div></div>
     <div class="fbp fbp-cut"><button data-a="cut" id="v3cut" title="Стены перед камерой срезаются, потолок скрыт. Щелчок — полные / срез / низкие">Стены: полные</button><button data-a="cuth" id="v3cuth" title="Высота среза стен" hidden>Срез: 400</button></div>
     <div class="fbp"><div class="v3grp"><button class="v3g" id="v3top" title="Скрыть крышу, чистовой потолок, перекрытие или ригели, чтобы заглянуть в помещение сверху">Потолок<i class="car">▾</i></button><div class="v3menu" hidden id="v3gTop"><button data-top="roof" class="on" title="Кровля и скаты">Крыша</button><button data-top="ceil" class="on" title="Натяжной, ГКЛ, реечный, отделка по плите">Чистовой потолок</button><button data-top="slab" class="on" title="Несущая плита над этажом">Перекрытие</button><button data-top="beam" class="on" title="Ригели и балки; колонны остаются">Ригели</button><button data-top="all" title="Скрыть всё над помещением или вернуть">Скрыть всё / показать всё</button></div></div></div>
     <div class="fbp"><div class="v3grp"><button class="v3g" title="Тени, рёбра, гладкость, фазы, состав по категориям, правка в 3D">Показ<i class="car">▾</i></button><div class="v3menu" hidden id="v3gShow"><button data-a="shadow" class="on">Тени</button><button data-a="edges" class="on">Рёбра</button><button data-a="tq" id="v3tq">Гладкость: авто</button><button data-a="cats" id="v3catsBtn">Состав…</button><button data-a="hw" id="v3hw" class="on" title="Фурнитура мебели (петли, направляющие, ящики, полкодержатели, ножки, ручки) остаётся видимой, даже когда корпус скрыт или в рентгене">Фурнитура</button><button data-a="xray" id="v3xray" title="Рентген мебели: корпус, фасады и полки полупрозрачные, фурнитура (петли, направляющие, ящики, ручки, ножки) видна поверх">Рентген мебели</button><hr><div class="mh">Правка в 3D</div><button data-a="move" title="Перетаскивание выбранного объекта">Переместить</button><button data-a="rot" title="Поворот выбранного объекта">Повернуть</button><button data-a="pipe3" title="Нарисовать трубу прямо в 3D: щелчок по точке подключения прибора или по поверхности; Shift — вертикальный участок (подъём/опуск)">Труба</button><button data-a="wp" id="v3wp" title="Рабочая плоскость для рисования в 3D, когда курсор не над объектом">Плоскость: пол</button></div></div></div>
@@ -21029,7 +21058,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.224';
+const APP_VER = '59.225';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -39390,6 +39419,7 @@ function init3D() {
     if (typeof tqWatch === 'function') tqWatch();
     lodApply();
   });
+  ctl.addEventListener('end', () => camNavDone(0));
   scene.add(new THREE.HemisphereLight(0xf4f1ea, 0x3a4048, 0.62));
   const amb = new THREE.AmbientLight(0xffffff, 0.18);
   scene.add(amb);
@@ -39410,7 +39440,7 @@ function init3D() {
   tc.setSize(0.9);
   tc.addEventListener('change', req3);
   tc.addEventListener('dragging-changed', e => {
-    ctl.enabled = !e.value;
+    ctl.enabled = !e.value && !camLocked();
     if (e.value) {
       pushUndo();
     } else {
@@ -39465,6 +39495,8 @@ function init3D() {
     'wheel',
     ev => {
       ev.preventDefault();
+      if (camLocked()) return;
+      camNavDone(400);
       if (ev.ctrlKey)
         // a touchpad pinch: small deltas — scaled up
         zoom3({ clientX: ev.clientX, clientY: ev.clientY, deltaY: ev.deltaY * 6, deltaMode: 0 });
@@ -39540,10 +39572,12 @@ function init3D() {
     showCtx(e.clientX, e.clientY, cur.r ? cur.r.p : null);
   });
   r.domElement.addEventListener('dblclick', e => {
+    if (camLocked()) return;
     const hit = hit3(e);
     if (hit) {
       ctl.target.copy(hit.point);
       ctl.update();
+      camNavDone(0);
       req3();
     }
   });
@@ -39625,6 +39659,8 @@ function fitCamProj() {
 function setCamView(v) {
   if (!V3.inited) return false;
   V3.camView = v || null;
+  // a locked camera: the orbit and the pan of the window are off (the wheel and the double click check camLocked)
+  if (V3.ctl) V3.ctl.enabled = !camLocked();
   const host = V3.host;
   let fr = host.querySelector('#v3camfr');
   if (v && !fr) {
@@ -39636,6 +39672,72 @@ function setCamView(v) {
   }
   fitCamProj();
   return true;
+}
+/** Is the 3D window in the view from a camera that is locked («Зафиксировать камеру»): the gestures do not move the view. */
+function camLocked() {
+  return !!(V3.camView && V3.camView.lock);
+}
+let camNavT = 0;
+/**
+ * The end of a gesture that moved the 3D window: in the view from a camera that is not locked, `V3.camView.onNav` (views/camera.js) writes the place of the
+ * window into the camera of the project — at once (`ms` 0: the end of an orbit or a pan) or after `ms` of quiet (the wheel turns in many steps).
+ * @param {number} ms delay, ms
+ */
+function camNavDone(ms) {
+  const v = V3.camView;
+  if (!v || v.lock || typeof v.onNav !== 'function') return;
+  clearTimeout(camNavT);
+  const run = () => {
+    if (V3.camView === v || (V3.camView && V3.camView.onNav === v.onNav)) v.onNav();
+  };
+  if (ms) camNavT = setTimeout(run, ms);
+  else run();
+}
+/**
+ * A picture of the view from a camera exactly `w` × `h` px (PNG data URL): the drawing buffer is set to that size for one frame, the lens is the frame of the
+ * camera without the margin of the window (the field of view of the frame, the lens shift of the vertical correction, the clip planes and the section plane),
+ * then the window gets its size back. Null outside the view from a camera or when the size is over the limit of the video card.
+ * @param {number} w width, px
+ * @param {number} h height, px
+ * @returns {string|null}
+ */
+function camShot(w, h) {
+  const v = V3.camView;
+  if (!V3.inited || !v || V3.lost) return null;
+  const r = V3.r,
+    cam = V3.cam;
+  const gl = r.getContext();
+  const mx = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0]);
+  if (!(w >= 1 && h >= 1) || w > mx || h > mx) return null;
+  const size = new THREE.Vector2();
+  r.getSize(size);
+  const pr = r.getPixelRatio();
+  let url = null;
+  try {
+    r.setPixelRatio(1);
+    r.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.fov = (2 * Math.atan(v.tanVF) * 180) / Math.PI;
+    cam.near = v.near;
+    cam.far = v.far;
+    cam.clearViewOffset();
+    const shift = v.vpitch ? -Math.tan(v.vpitch) / v.tanVF : 0;
+    if (shift) cam.setViewOffset(w, h, 0, (shift * h) / 2, w, h);
+    else cam.updateProjectionMatrix();
+    lodApply();
+    render3Main();
+    url = r.domElement.toDataURL('image/png');
+  } catch (err) {
+    console.error(err);
+    url = null;
+  } finally {
+    r.setPixelRatio(pr);
+    r.setSize(size.x, size.y, false);
+    fitCamProj();
+    lodApply();
+    req3();
+  }
+  return url;
 }
 SURF.redraw = () => req3();
 function req3() {
@@ -41090,6 +41192,8 @@ function fitShadow() {
 }
 function camTo(kind) {
   if (!V3.inited) return;
+  // the view from a locked camera of the project does not move («Изометрия», «К выделенному» and the like are ignored)
+  if (camLocked()) return;
   const b = sceneBox(),
     c = b.getCenter(new THREE.Vector3()),
     s = b.getSize(new THREE.Vector3());
@@ -41139,6 +41243,7 @@ function setView(v) {
       // model at the end — unless the user has moved it meanwhile
       let at = null;
       const fit = () => {
+        if (V3.camView) return; // the view from a camera of the project keeps its place
         camTo('iso');
         at = V3.cam.position.clone();
       };
@@ -77282,16 +77387,21 @@ function setNV(on) {
   dirty();
   log(on ? 'Вид инженерных сетей: архитектура приглушена, фильтр систем — в панели раздела' : 'Вид сетей выключен');
 }
+/**
+ * The clipping planes of the main 3D window: the section «Подрезать 3D» (`S.x.clip`) and the section plane of the camera the view is from
+ * (`V3.camView.cut` = { n, c }, see camCutPlane of views/cam-math.js). The cuts are capped by renderScene (section-caps.js) as any clipped view.
+ */
 function applyClip() {
   if (!V3.inited) return;
   const e = S.x.clip != null ? byId(S.x.clip) : null;
-  if (!e || e.type !== 'sect') {
-    V3.r.clippingPlanes = [];
-    req3();
-    return;
+  const pl = [];
+  if (e && e.type === 'sect') {
+    const d = XT.sect.dir(e);
+    pl.push(new THREE.Plane(new THREE.Vector3(d.x, d.y, 0), -(d.x * e.a.x + d.y * e.a.y)));
   }
-  const d = XT.sect.dir(e);
-  V3.r.clippingPlanes = [new THREE.Plane(new THREE.Vector3(d.x, d.y, 0), -(d.x * e.a.x + d.y * e.a.y))];
+  const cc = V3.camView && V3.camView.cut;
+  if (cc && cc.n) pl.push(new THREE.Plane(new THREE.Vector3(cc.n[0], cc.n[1], cc.n[2]), cc.c));
+  V3.r.clippingPlanes = pl;
   req3();
 }
 /** Fill setting of the section caps of the clipped 3D view ('' = by the rule of the view, 'black', 'mat'). */
@@ -142594,6 +142704,8 @@ function initLayout() {
       ev => {
         const f = ev.target.closest('[data-a="fit"]');
         if (f && sceneState.viewMode !== '3d') zoomExtents();
+        // the section «Камеры» of the menu «Вид»: the cameras of the project, read when the menu (or the sheet on a phone) opens
+        if (ev.target.closest('.v3g, #fbpBtn')) camMenuFill($('#v3cams'));
         if (ev.target.closest('#fbpBtn')) bar.classList.toggle('fbopen');
         setTimeout(placeV3Menus, 0);
       },
@@ -155583,6 +155695,646 @@ function initSpecTable(h) {
   });
 }
 
+// ===== blocks/views/camera.js =====
+/**
+ * views/camera.js
+ *
+ * «Камера» (element `cam`, `XT.cam`): a targeted camera (position + target) or a free one (position + direction) with the focal length, the frame format,
+ * the clip planes and the vertical correction. On the plan: the icon, the line to the target and the cone of view with grips (position, target or direction,
+ * the two edges of the cone — they change the focal length). The command «Камера» puts it by two clicks (position, target).
+ * «Вид из камеры» (`camViewEnter`): the 3D window looks from the camera — its lens, the frame with the dimmed rest and the safe frames; the camera of the project
+ * stays as it is until «Обновить камеру из вида» (`camViewUpdate`). A camera is also the source of a render on a sheet (`camSheetCfg`, used by sheet-pic.js).
+ * The numbers (focal length ↔ angle, the pose, the lens shift) are in cam-math.js.
+ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TN.cam = 'Камера';
+
+/** The state of the view from a camera: { id of the camera or null, z0 (floor of its level), vc, pitch (rad of the centre of the frame), dist (to the target, mm) }. */
+const camViewState = { id: null, z0: 0, vc: false, dist: 0 };
+
+/** The elevation of the floor of the level of the entity `e` (the level being worked on, or another one that keeps it in S.x.lv.ents). */
+function camZ0(e) {
+  const L = LV();
+  for (const l of L.list) {
+    const list = l.id === L.cur ? S.ents : L.ents[l.id];
+    if (list && list.includes(e)) return l.z || 0;
+  }
+  return lvCur().z || 0;
+}
+/**
+ * The cameras of the project of all levels: [{ e, z0 (floor of the level, mm), lv (level id) }], the level being worked on first. Other levels are read
+ * from S.x.lv.ents (the levels keep their entities there while they are not open).
+ */
+function camList() {
+  const L = LV();
+  const out = [];
+  for (const l of [L.list.find(x => x.id === L.cur), ...L.list.filter(x => x.id !== L.cur)]) {
+    if (!l) continue;
+    const list = l.id === L.cur ? S.ents : L.ents[l.id] || [];
+    for (const e of list) if (e.type === 'cam') out.push({ e, z0: l.z || 0, lv: l.id });
+  }
+  return out;
+}
+/** A camera of the project by its id (any level): { e, z0, lv } or null. */
+function camById(id) {
+  return camList().find(c => c.e.id === id) || null;
+}
+/** The camera as a source of a render on a sheet (see camSheetSrc), in the form of `pic3dCam` of sheet-pic.js; null when there is no such camera. */
+function camSheetCfg(id, style) {
+  const c = camById(id);
+  if (!c) return null;
+  const r = camSheetSrc(c.e, c.z0);
+  return { kind: 'c:' + id, src: r.src, scale: 0, w: r.w, h: r.h, layers: null, style: style || 'color' };
+}
+/** The name shown in the lists: «Камера 1» (the own name or the number). */
+function camName(e) {
+  return e.name || 'Камера';
+}
+/** The names the cameras of the current level already have. */
+const camNames = () => new Set(query('cam').map(e => e.name));
+/** Free name «Камера N» for a new camera. */
+function newCamName() {
+  const used = camNames();
+  for (let i = 1; ; i++) if (!used.has('Камера ' + i)) return 'Камера ' + i;
+}
+/** A camera of the project with the defaults, at `p` looking at `tp` (a targeted one) or along `a` (a free one). */
+function camNew(p, tp, o = {}) {
+  const e = {
+    id: newId(),
+    type: 'cam',
+    kind: o.free ? 'free' : 'target',
+    name: newCamName(),
+    p,
+    h: CAM_DEF.h,
+    f: CAM_DEF.f,
+    fmt: CAM_DEF.fmt,
+    near: CAM_DEF.near,
+    far: CAM_DEF.far,
+    vc: false,
+    layer: ensureLayer('Аннотации')
+  };
+  if (o.free) {
+    e.a = Math.atan2(tp.y - p.y, tp.x - p.x);
+    e.pitch = 0;
+    e.d = Math.max(1000, dist(p, tp));
+  } else {
+    e.tp = tp;
+    e.th = CAM_DEF.th;
+  }
+  return e;
+}
+/** The length of the cone on the plan, mm: to the target, a free camera — its `d`; not shorter than 1 m. */
+const coneLen = (e, P0) => Math.max(1000, P0.hdist || +e.d || CAM_DEF.d);
+
+XT.cam = {
+  layer: 'Аннотации',
+  anno: true,
+  prims: e => {
+    const P0 = camPose(e, 0),
+      c = camCone(e, 0, coneLen(e, P0));
+    return [
+      { t: 's', a: e.p, b: c.l },
+      { t: 's', a: e.p, b: c.r },
+      { t: 's', a: e.p, b: P(P0.eye[0] + P0.dir[0] * coneLen(e, P0), P0.eye[1] + P0.dir[1] * coneLen(e, P0)) }
+    ];
+  },
+  dist: (e, p) => dist(e.p, p),
+  keys: e =>
+    e.tp && !camFree(e)
+      ? [
+          { p: e.p, k: 'ins' },
+          { p: e.tp, k: 'end' }
+        ]
+      : [{ p: e.p, k: 'ins' }],
+  sample: e => {
+    const P0 = camPose(e, 0);
+    return [e.p, P(P0.tgt[0], P0.tgt[1])];
+  },
+  map: (n, e, f) => {
+    n.p = f(e.p);
+    if (e.tp) n.tp = f(e.tp);
+    if (camFree(e)) {
+      // the direction through two mapped points: it follows a move, a turn and a mirror alike
+      const q = f(P(e.p.x + Math.cos(e.a || 0) * 100, e.p.y + Math.sin(e.a || 0) * 100));
+      n.a = Math.atan2(q.y - n.p.y, q.x - n.p.x);
+    }
+  },
+  grips: (e, set) => {
+    const P0 = camPose(e, 0),
+      L = coneLen(e, P0),
+      c = camCone(e, 0, L);
+    const out = [{ p: e.p, apply: set((n, p) => (n.p = p)) }];
+    if (camFree(e)) {
+      out.push({
+        p: P(e.p.x + Math.cos(P0.yaw) * L, e.p.y + Math.sin(P0.yaw) * L),
+        apply: set((n, p) => {
+          n.a = Math.atan2(p.y - n.p.y, p.x - n.p.x);
+          n.d = Math.max(1000, dist(n.p, p));
+        })
+      });
+    } else out.push({ p: e.tp, apply: set((n, p) => (n.tp = p)) });
+    // the edges of the cone: the angle between an edge and the direction is the focal length
+    out.push({ p: c.l, apply: set((n, p) => (n.f = camFFromEdge(n, 0, p))) });
+    out.push({ p: c.r, apply: set((n, p) => (n.f = camFFromEdge(n, 0, p))) });
+    // the section plane: its line on the plan is dragged along the axis
+    const sp = camCutPlane(e, 0);
+    if (sp && sp.mid) out.push({ p: sp.mid, apply: set((n, p) => (n.secd = camSecFromPt(n, p))) });
+    return out;
+  },
+  draw(e, color, o, ghost) {
+    const P0 = camPose(e, 0),
+      L = coneLen(e, P0),
+      c = camCone(e, 0, L);
+    const on = !!(o && o.sel),
+      cur = camViewState.id === e.id;
+    const col = ghost ? C.ghost : on ? C.sel : cur ? '#ffb340' : '#35b6c9';
+    const s0 = w2s(e.p);
+    ctx.save();
+    // the cone of view
+    const sl = w2s(c.l),
+      sr = w2s(c.r);
+    ctx.globalAlpha = ghost ? 0.4 : 1;
+    ctx.fillStyle = col + '22';
+    ctx.strokeStyle = col;
+    ctx.lineWidth = o && o.hover ? 2 : 1;
+    ctx.beginPath();
+    ctx.moveTo(s0.x, s0.y);
+    ctx.lineTo(sl.x, sl.y);
+    ctx.lineTo(sr.x, sr.y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // the line to the target (or the axis of a free one) and the mark of the target
+    const tp = camFree(e) ? P(P0.eye[0] + P0.dir[0] * L, P0.eye[1] + P0.dir[1] * L) : e.tp;
+    const st = w2s(tp);
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(s0.x, s0.y);
+    ctx.lineTo(st.x, st.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    if (camFree(e)) {
+      ctx.moveTo(st.x - 4, st.y - 4);
+      ctx.lineTo(st.x + 4, st.y);
+      ctx.lineTo(st.x - 4, st.y + 4);
+    } else {
+      ctx.arc(st.x, st.y, 5, 0, Math.PI * 2);
+      ctx.moveTo(st.x - 8, st.y);
+      ctx.lineTo(st.x + 8, st.y);
+      ctx.moveTo(st.x, st.y - 8);
+      ctx.lineTo(st.x, st.y + 8);
+    }
+    ctx.stroke();
+    // the section plane: a thick line across the cone with short ticks to the side that stays (the conventional sign of a cut)
+    const sp = camCutPlane(e, 0);
+    if (sp && sp.a) {
+      const qa = w2s(sp.a),
+        qb = w2s(sp.b);
+      const tx = st.x - s0.x,
+        ty = st.y - s0.y,
+        tl = Math.hypot(tx, ty) || 1;
+      const kx = (tx / tl) * 9,
+        ky = (ty / tl) * 9;
+      ctx.save();
+      ctx.strokeStyle = ghost ? C.ghost : '#e5484d';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 3, 2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(qa.x, qa.y);
+      ctx.lineTo(qb.x, qb.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      for (const q of [qa, qb]) {
+        ctx.moveTo(q.x, q.y);
+        ctx.lineTo(q.x + kx, q.y + ky);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    // the icon: a body and a lens turned along the view direction (screen px, turned with the plan)
+    const ax = st.x - s0.x,
+      ay = st.y - s0.y,
+      al = Math.hypot(ax, ay) || 1;
+    const ux = ax / al,
+      uy = ay / al,
+      vx = -uy,
+      vy = ux;
+    const pt = (a, b) => [s0.x + ux * a + vx * b, s0.y + uy * a + vy * b];
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    for (const [i, q] of [pt(-9, -6), pt(5, -6), pt(5, 6), pt(-9, 6)].entries())
+      ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1]);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    for (const [i, q] of [pt(5, -3), pt(12, -7), pt(12, 7), pt(5, 3)].entries())
+      ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1]);
+    ctx.closePath();
+    ctx.fill();
+    if (view.k > 0.02) {
+      ctx.fillStyle = col;
+      ctx.font = `600 11px ${TFONT}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${camName(e)} · ${fmt(clampF(e.f))} мм`, s0.x + 14, s0.y - 12);
+    }
+    ctx.restore();
+  },
+  k3: () => null,
+  group: e => `${camName(e)} · ${fmt(clampF(e.f))} мм`,
+  name: e => camName(e),
+  panel: e => {
+    const fr = camFree(e);
+    const res = camRes(e),
+      resOwn = !CAM_RES.some(([w, h]) => w === res.w && h === res.h);
+    return (
+      xGroups(e, [
+        [
+          'Камера',
+          fr ? 'свободная' : 'нацеленная',
+          [
+            ['Название', 'name', 't'],
+            [
+              'Тип',
+              'kind',
+              's',
+              [
+                ['target', 'Нацеленная (камера + цель)'],
+                ['free', 'Свободная (камера + направление)']
+              ]
+            ],
+            ['Высота камеры над полом, мм', 'h', 'n'],
+            ...(fr
+              ? [
+                  ['Наклон вверх (°)', 'pitch', 'n'],
+                  ['Длина конуса, мм', 'd', 'n']
+                ]
+              : [['Высота цели над полом, мм', 'th', 'n']])
+          ]
+        ],
+        [
+          'Объектив и кадр',
+          `${fmt(clampF(e.f))} мм`,
+          cR(
+            `Фокусное расстояние, мм (${CAM_F.min}–${CAM_F.max})`,
+            `<input type="number" step="any" data-x="f" data-xt="n" value="${fmt(clampF(e.f))}">`
+          ) +
+            cR(
+              `Угол обзора по ширине кадра ${CAM_SENSOR} мм, °`,
+              `<input type="number" step="any" data-x="fovd" data-xt="n" value="${fmt(Math.round(fovFromF(clampF(e.f)) * 10) / 10)}">`
+            ) +
+            cR(
+              'Формат кадра',
+              `<select data-x="fmt">${CAM_FORMATS.map(([k, n]) => `<option value="${esc(k)}" ${e.fmt === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}${e.fmt === 'px' ? '<option value="px" selected>по разрешению</option>' : ''}</select>`
+            ) +
+            cR(
+              'Разрешение, px',
+              `<select data-x="res">${CAM_RES.map(([w, h]) => `<option value="${escNum(w)}x${escNum(h)}" ${res.w === w && res.h === h ? 'selected' : ''}>${escNum(w)} × ${escNum(h)}</option>`).join('')}<option value="own" ${resOwn ? 'selected' : ''}>своё</option></select>`
+            ) +
+            cR(
+              'Ширина × высота, px',
+              `<span class="camres"><input type="number" step="1" min="${escNum(CAM_PX.min)}" max="${escNum(CAM_PX.max)}" data-x="rw" data-xt="n" value="${escNum(res.w)}" aria-label="Ширина кадра, px" style="width:6em"> × <input type="number" step="1" min="${escNum(CAM_PX.min)}" max="${escNum(CAM_PX.max)}" data-x="rh" data-xt="n" value="${escNum(res.h)}" aria-label="Высота кадра, px" style="width:6em"></span>`
+            )
+        ],
+        [
+          'Секущая плоскость',
+          e.sec ? `${fmt(Math.max(1, +e.secd || CAM_DEF.secd))} мм` : 'выкл',
+          [
+            ['Секущая плоскость (всё ближе неё отсечено)', 'sec', 'b'],
+            ...(e.sec ? [['Расстояние от камеры по оси, мм', 'secd', 'n']] : [])
+          ]
+        ],
+        [
+          'Отсечение и перспектива',
+          e.vc ? 'вертикали прямые' : '',
+          [
+            ['Ближняя плоскость отсечения, мм', 'near', 'n'],
+            ['Дальняя плоскость отсечения, мм', 'far', 'n'],
+            ['Коррекция вертикальной перспективы (вертикали параллельны)', 'vc', 'b']
+          ]
+        ],
+        [
+          'Вид из камеры',
+          e.lock ? 'закреплена' : 'вид двигает камеру',
+          [['Зафиксировать камеру (вращение и сдвиг вида не двигают её)', 'lock', 'b']]
+        ]
+      ]) +
+      `<div class="btnrow"><button class="btn ${camViewState.id === e.id ? 'pri' : ''}" data-xa="view">${camViewState.id === e.id ? 'Выйти из камеры' : 'Вид из камеры'}</button>${camViewState.id === e.id && !e.lock ? '<button class="btn" data-xa="update">Обновить камеру из вида</button>' : ''}<button class="btn" data-xa="shot" title="PNG ровно в разрешении кадра">Сохранить снимок ${escNum(res.w)}×${escNum(res.h)}</button></div>` +
+      `<p class="hint">Ручки на плане: камера, цель (у свободной — направление), края конуса меняют фокусное расстояние, линия секущей плоскости — её расстояние. Рендер на лист — в панели листа: источник «Камера: …». Камеры проекта — в меню «Вид» над 3D.</p>`
+    );
+  },
+  onSet(e, p) {
+    if (p === 'fovd') {
+      e.f = fFromFov(e.fovd);
+      delete e.fovd;
+    }
+    if (p === 'f' || p === 'fovd') e.f = Math.round(clampF(e.f) * 100) / 100;
+    if (p === 'kind') {
+      // the other kind keeps the direction the camera looks along now
+      const z0 = camZ0(e);
+      const old = { ...e, kind: e.kind === 'free' ? 'target' : 'free' };
+      const P0 = camPose(old, z0);
+      Object.assign(e, camFieldsFromPose(e, P0.eye, P0.tgt, z0));
+      if (e.kind === 'free') {
+        delete e.tp;
+        delete e.th;
+      } else {
+        delete e.a;
+        delete e.pitch;
+        delete e.d;
+      }
+    }
+    if (p === 'res' && /^\d+x\d+$/.test(e.res || '')) {
+      const [w, h] = e.res.split('x').map(Number);
+      e.rw = w;
+      e.rh = h;
+    }
+    if (p === 'res') delete e.res;
+    const px = v => Math.max(CAM_PX.min, Math.min(CAM_PX.max, Math.round(+v) || 0));
+    if (p === 'fmt' && e.fmt !== 'px') {
+      const w = camRes(e).w;
+      e.rw = w;
+      e.rh = px(w / camAspect(e.fmt));
+    }
+    if (p === 'res' || p === 'rw' || p === 'rh') {
+      const r = camRes(e);
+      e.rw = px(p === 'rw' ? e.rw : r.w);
+      e.rh = px(p === 'rh' ? e.rh : r.h);
+      e.fmt = camFmtOf(e.rw / e.rh);
+    }
+    if (p === 'secd' || (p === 'sec' && e.sec)) e.secd = Math.max(10, Math.round(+e.secd || CAM_DEF.secd));
+    if (p === 'near') e.near = Math.max(1, +e.near || CAM_DEF.near);
+    if (p === 'far' || p === 'near') e.far = Math.max((+e.near || 1) * 2, +e.far || CAM_DEF.far);
+    if (camViewState.id === e.id) camViewApply(e);
+  },
+  action(e, a) {
+    if (a === 'view') {
+      if (camViewState.id === e.id) camViewExit();
+      else camViewEnter(e.id);
+    }
+    if (a === 'update') camViewUpdate();
+    if (a === 'shot') camShotSave(e.id);
+  },
+  spec() {}
+};
+
+/* ---------- the command «Камера»: two clicks, the position and the target ---------- */
+/** The command «КАМЕРА»: the position, then the target; puts a targeted camera with the defaults and selects it. */
+function mkCam() {
+  let a = null;
+  return {
+    name: 'cam',
+    base: () => a,
+    prompt: () => (!a ? 'Камера: точка стояния (позиция):' : 'Камера: точка цели (куда смотрит):'),
+    onPoint(p) {
+      if (!a) {
+        a = p;
+        return;
+      }
+      if (dist(a, p) < 100) return log('Цель совпадает с позицией: укажите другую точку', true);
+      const e = camNew(a, p);
+      pushUndo();
+      entsPush(e);
+      selSet([e.id]);
+      changed();
+      log(`${e.name} поставлена: фокусное ${fmt(e.f)} мм, кадр ${e.fmt}. «Вид из камеры» — в свойствах.`);
+      return 'end';
+    },
+    onEnter: () => 'end',
+    preview(cur) {
+      if (!a) return;
+      ghostSeg(a, cur);
+      if (dist(a, cur) > 100) drawEnt(camNew(a, cur), 'ghost');
+    }
+  };
+}
+defineTools({
+  cam: {
+    command: { t: 'КАМЕРА', m: mkCam, a: ['cam', 'camera', 'камера'] },
+    title: 'Камера: позиция и цель двумя щелчками; фокусное, формат кадра, отсечение — в свойствах · КАМЕРА',
+    icon: '<rect x="2.5" y="6" width="10" height="8" rx="1.5"/><path d="M12.5 8.5l5-2.5v8l-5-2.5z"/><circle cx="7.5" cy="10" r="1.6" class="t"/>'
+  }
+});
+
+/* ---------- the view from a camera ---------- */
+/** Puts the 3D window to the lens and the place of the camera `e` (z0 — the floor of its level). Does not touch the camera of the project. */
+function camViewApply(e, z0 = camViewState.z0) {
+  const P0 = camPose(e, z0);
+  const A = camAspectOf(e),
+    f = clampF(e.f);
+  const vc = !!e.vc && Math.abs(P0.pitch) < 1.4;
+  camViewState.id = e.id;
+  camViewState.z0 = z0;
+  camViewState.vc = vc;
+  camViewState.dist = P0.dist;
+  const eye = P0.eye;
+  // the vertical correction: the axis of the camera is horizontal, the lens is shifted
+  const tgt = vc ? [eye[0] + Math.cos(P0.yaw) * P0.hdist, eye[1] + Math.sin(P0.yaw) * P0.hdist, eye[2]] : P0.tgt;
+  V3.cam.position.set(eye[0], eye[1], eye[2]);
+  V3.ctl.target.set(tgt[0], tgt[1], tgt[2]);
+  V3.ctl.update();
+  setCamView({
+    aspect: A,
+    tanVF: CAM_SENSOR / 2 / f / A,
+    near: Math.max(1, +e.near || CAM_DEF.near),
+    far: Math.max(+e.near * 2 || 200, +e.far || CAM_DEF.far),
+    vpitch: vc ? P0.pitch : 0,
+    vc,
+    safe: true,
+    cut: camCutPlane(e, z0),
+    lock: !!e.lock,
+    onNav: camViewNav,
+    label: `${camName(e)} · ${fmt(f)} мм · ${camRes(e).w}×${camRes(e).h}${e.sec ? ` · сечение ${fmt(Math.max(1, +e.secd || CAM_DEF.secd))} мм` : ''}${e.lock ? ' · закреплена' : ''}`
+  });
+  applyClip();
+  camBarSync(e);
+  req3();
+  dirty();
+}
+/** «Вид из камеры»: the 3D window looks from the camera `id` (opens the 3D window beside the plan when only the plan is shown). */
+function camViewEnter(id) {
+  const c = camById(id);
+  if (!c) return false;
+  if (c.lv !== LV().cur) switchLevel(c.lv, true);
+  if (sceneState.viewMode === 'plan' || sceneState.viewMode === 'spec') setView('split');
+  if (!init3D()) return false;
+  camBar(true);
+  camViewApply(c.e, c.z0);
+  log(
+    c.e.lock
+      ? `Вид из камеры «${camName(c.e)}»: камера закреплена — вращение, сдвиг и колесо её не двигают`
+      : `Вид из камеры «${camName(c.e)}»: вращение, сдвиг и колесо двигают саму камеру (на плане тоже); «Зафиксировать камеру» — в свойствах`
+  );
+  return true;
+}
+/** Leaves the view from a camera: the 3D window gets its own lens back (the position it stands in stays). */
+function camViewExit() {
+  if (camViewState.id == null) return false;
+  camViewState.id = null;
+  setCamView(null);
+  applyClip();
+  camBar(false);
+  dirty();
+  return true;
+}
+/**
+ * «Обновить камеру из вида»: the camera of the project takes the place and the direction of the 3D window (with the vertical correction — the direction of
+ * the centre of the frame, so that the picture of the camera stays as seen). One undo step. Returns the camera or null.
+ */
+function camViewUpdate(quiet = false) {
+  const c = camViewState.id != null ? camById(camViewState.id) : null;
+  if (!c || !V3.inited) return null;
+  const pos = V3.cam.position,
+    tg = V3.ctl.target;
+  const eye = [pos.x, pos.y, pos.z];
+  let d = [tg.x - pos.x, tg.y - pos.y, tg.z - pos.z];
+  const L = Math.hypot(...d) || 1;
+  d = d.map(v => v / L);
+  if (camViewState.vc && V3.camView && V3.camView.vc) {
+    // the centre of the frame looks `shift` below the axis: the axis plus the up vector times (−shift · tanV)
+    const k = -(V3.camShift || 0) * (V3.camFrame ? V3.camFrame.tanV : 0);
+    const h = Math.hypot(d[0], d[1]) || 1;
+    // the up vector of the camera at the pitch of the axis
+    const up = [(-d[2] * d[0]) / h, (-d[2] * d[1]) / h, h];
+    d = [d[0] + up[0] * k, d[1] + up[1] * k, d[2] + up[2] * k];
+    const l2 = Math.hypot(...d);
+    d = d.map(v => v / l2);
+  }
+  const dist0 = camViewState.dist || L;
+  const tgt = [eye[0] + d[0] * dist0, eye[1] + d[1] * dist0, eye[2] + d[2] * dist0];
+  pushUndo();
+  Object.assign(c.e, camFieldsFromPose(c.e, eye, tgt, c.z0));
+  changed();
+  camViewApply(c.e, c.z0);
+  if (!quiet) log(`Камера «${camName(c.e)}» обновлена из вида`);
+  return c.e;
+}
+/**
+ * The end of a gesture in the view from a camera (orbit, pan, wheel, double click): a camera that is not locked follows the view — its place and direction are
+ * written into the document (one undo step), so it moves on the plan as well. A locked camera does not get here (the 3D window ignores the gestures).
+ */
+function camViewNav() {
+  const c = camViewState.id != null ? camById(camViewState.id) : null;
+  if (!c || c.e.lock) return;
+  camViewUpdate(true);
+}
+/**
+ * «Сохранить снимок»: the picture of the camera `id` exactly in its resolution (`rw` × `rh`), as PNG — the view from the camera is opened if it is not.
+ * Returns the data URL (null when the 3D window cannot draw); with `download` false only returns it (the tests).
+ * @param {string} id camera id
+ * @param {boolean} [download] save the file (default true)
+ * @returns {string|null}
+ */
+function camShotSave(id, download = true) {
+  const c = camById(id);
+  if (!c) return null;
+  if (camViewState.id !== id && !camViewEnter(id)) return null;
+  const r = camRes(c.e);
+  const url = camShot(r.w, r.h);
+  if (!url) {
+    log('Снимок не получился: 3D недоступно или разрешение больше, чем позволяет видеокарта', true);
+    return null;
+  }
+  if (download) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${camName(c.e)} ${r.w}x${r.h}.png`.replace(/[\\/:*?"<>|]/g, '_');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    log(`Снимок «${camName(c.e)}» ${r.w}×${r.h} px сохранён`);
+  }
+  return url;
+}
+/**
+ * The cameras of the project as the items of the menu «Вид» over the 3D window (and the same list on a phone): [{ id, name, on }] — `on` for the camera the
+ * view is from now.
+ * @returns {{id:string,name:string,on:boolean}[]}
+ */
+function camMenuItems() {
+  return camList().map(c => ({ id: c.e.id, name: camName(c.e), on: camViewState.id === c.e.id }));
+}
+/**
+ * Fills the section «Камеры» of a menu element: a button for every camera of the project (`data-cam`), «Выйти из камеры» (`data-camx`) in the view from
+ * a camera; empty — a hint. The clicks are wired once per element.
+ * @param {HTMLElement} box the container of the section
+ */
+function camMenuFill(box) {
+  if (!box) return;
+  const it = camMenuItems();
+  box.innerHTML =
+    '<div class="mh">Камеры</div>' +
+    (it.length
+      ? it.map(c => `<button data-cam="${esc(c.id)}" class="${c.on ? 'on' : ''}">${esc(c.name)}</button>`).join('')
+      : '<button disabled title="Команда «Камера» (Виды → Камера)">Камер в проекте нет</button>') +
+    (camViewState.id != null ? '<button data-camx="1">Выйти из камеры</button>' : '');
+  if (box.dataset.camw) return;
+  box.dataset.camw = '1';
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-cam],[data-camx]');
+    if (!b) return;
+    if (b.dataset.camx) return camViewExit();
+    // the ids of the elements are numbers, the attribute is a string
+    const c = camList().find(x => String(x.e.id) === b.dataset.cam);
+    if (c) camViewEnter(c.e.id);
+  });
+}
+/** The small bar over the 3D window in the view from a camera: «Обновить камеру из вида», «Выйти». */
+function camBar(on) {
+  const host = V3.host;
+  if (!host) return;
+  let bar = host.querySelector('#v3cambar');
+  if (!on) {
+    if (bar) bar.remove();
+    return;
+  }
+  if (bar) return;
+  bar = document.createElement('div');
+  bar.id = 'v3cambar';
+  bar.innerHTML =
+    '<label class="btn" title="Закреплена — вращение, сдвиг и колесо не двигают камеру; иначе вид двигает саму камеру"><input type="checkbox" data-cb="lock"> Зафиксировать камеру</label><button class="btn pri" data-cb="update">Обновить камеру из вида</button><button class="btn" data-cb="shot" title="PNG в разрешении кадра">Снимок</button><button class="btn" data-cb="exit">Выйти из камеры</button>';
+  bar.addEventListener('pointerdown', ev => ev.stopPropagation());
+  bar.querySelector('[data-cb="update"]').onclick = () => camViewUpdate();
+  bar.querySelector('[data-cb="exit"]').onclick = () => camViewExit();
+  bar.querySelector('[data-cb="shot"]').onclick = () => camViewState.id != null && camShotSave(camViewState.id);
+  bar.querySelector('[data-cb="lock"]').onchange = ev => {
+    const c = camViewState.id != null ? camById(camViewState.id) : null;
+    if (!c) return;
+    pushUndo();
+    c.e.lock = !!ev.target.checked;
+    changed();
+    camViewApply(c.e, c.z0);
+  };
+  host.appendChild(bar);
+}
+/**
+ * The bar over the 3D window follows the camera: the lock box; «Обновить камеру из вида» only for a camera that is not locked (the gestures move it
+ * themselves, the button takes a view set otherwise — «Изометрия», «К выделенному»); a locked camera has no view of its own to take.
+ */
+function camBarSync(e) {
+  const bar = V3.host && V3.host.querySelector('#v3cambar');
+  if (!bar) return;
+  const lk = bar.querySelector('[data-cb="lock"]');
+  if (lk) lk.checked = !!e.lock;
+  const up = bar.querySelector('[data-cb="update"]');
+  if (up) up.hidden = !!e.lock;
+}
+
 // ===== blocks/views/mf-iso.js =====
 /**
  * blocks/views/mf-iso
@@ -163590,6 +164342,11 @@ function xBoot() {
     camViewExit,
     camViewState,
     camViewUpdate,
+    camShotSave,
+    camMenuItems,
+    camMenuFill,
+    camCutPlane,
+    camAspectOf,
     fFromFov,
     fovFromF,
     pic3dAdd,
@@ -272571,7 +273328,27 @@ const CAM_FORMATS = [
   ['A', 'Лист A (√2 : 1)', Math.SQRT2]
 ];
 /** Defaults of a new camera (heights above the floor of the level, mm; clip planes, mm). */
-const CAM_DEF = { h: 1600, th: 1500, f: CAM_F.def, fmt: '16:9', near: 100, far: 100000, vc: false, d: 4000 };
+const CAM_DEF = {
+  h: 1600,
+  th: 1500,
+  f: CAM_F.def,
+  fmt: '16:9',
+  near: 100,
+  far: 100000,
+  vc: false,
+  d: 4000,
+  secd: 1000
+};
+/** Resolutions of the picture of a camera, px: [width, height]; «своё» is any other pair (the fields `rw` × `rh`). */
+const CAM_RES = [
+  [1920, 1080],
+  [2560, 1440],
+  [3840, 2160],
+  [1080, 1350],
+  [1080, 1920]
+];
+/** Limits of a side of the picture, px. */
+const CAM_PX = { min: 16, max: 8192 };
 /** Safe frames drawn over the view from the camera, share of the frame: [action safe, title safe]. */
 const CAM_SAFE = [0.9, 0.8];
 const RAD = Math.PI / 180;
@@ -272580,6 +273357,74 @@ const RAD = Math.PI / 180;
 function camAspect(fmt) {
   const f = CAM_FORMATS.find(x => x[0] === fmt);
   return f ? f[2] : 16 / 9;
+}
+/**
+ * Aspect (width / height) of the frame of a camera: from its resolution in pixels (`rw` × `rh`) when it has one, otherwise from the format `fmt`.
+ * @param {object} e element `cam`
+ * @returns {number}
+ */
+function camAspectOf(e) {
+  const w = +e.rw,
+    h = +e.rh;
+  return w > 0 && h > 0 ? w / h : camAspect(e.fmt);
+}
+/**
+ * The resolution of the picture of a camera, px: { w, h } — its own `rw` × `rh`, or 1920 px wide at the aspect of the format.
+ * @param {object} e element `cam`
+ * @returns {{w:number,h:number}}
+ */
+function camRes(e) {
+  const w = Math.round(+e.rw),
+    h = Math.round(+e.rh);
+  if (w > 0 && h > 0) return { w, h };
+  return { w: 1920, h: Math.round(1920 / camAspect(e.fmt)) };
+}
+/**
+ * The format id that has the aspect `a` (a tolerance of 0.5 %), or 'px' when none has it (the frame is set by the pixels only).
+ * @param {number} a width / height
+ * @returns {string}
+ */
+function camFmtOf(a) {
+  const f = CAM_FORMATS.find(x => Math.abs(x[2] - a) / a < 0.005);
+  return f ? f[0] : 'px';
+}
+/**
+ * The section plane of a camera (`sec` on): a plane across the axis of the camera at `secd` mm in front of it; all that is nearer is cut off in the view from
+ * the camera. With the vertical correction the axis is horizontal, so is the normal. `n`·x + `c` ≥ 0 is the side that stays (THREE.Plane(n, c) keeps it).
+ * On the plan: `L` — the distance along the direction of the camera to the line of the plane at the height of the camera, `a`, `b` — the ends of that line
+ * (as wide as the cone), `mid` — its middle (the grip); null when the camera looks almost straight up or down.
+ * @param {object} e element `cam`
+ * @param {number} [z0] elevation of the floor of its level, mm
+ * @returns {null|{n:number[],c:number,d:number,L:number,a:object,b:object,mid:object}|{n:number[],c:number,d:number}}
+ */
+function camCutPlane(e, z0 = 0) {
+  if (!e || !e.sec) return null;
+  const P = camPose(e, z0);
+  const vc = !!e.vc && Math.abs(P.pitch) < 1.4;
+  const n = vc ? [Math.cos(P.yaw), Math.sin(P.yaw), 0] : P.dir;
+  const d = Math.max(1, +e.secd || CAM_DEF.secd);
+  const c = -(n[0] * P.eye[0] + n[1] * P.eye[1] + n[2] * P.eye[2]) - d;
+  const hk = Math.hypot(n[0], n[1]);
+  if (hk < 0.05) return { n, c, d };
+  const L = d / hk;
+  const cy = Math.cos(P.yaw),
+    sy = Math.sin(P.yaw);
+  const w = L * Math.tan(Math.atan(CAM_SENSOR / 2 / clampF(e.f)));
+  const mid = { x: e.p.x + cy * L, y: e.p.y + sy * L };
+  return { n, c, d, L, mid, a: { x: mid.x - sy * w, y: mid.y + cy * w }, b: { x: mid.x + sy * w, y: mid.y - cy * w } };
+}
+/**
+ * The distance `secd` (mm, along the axis) that puts the line of the section plane through the plan point `q` (the grip of the plane).
+ * @param {object} e element `cam`
+ * @param {object} q plan point { x, y }
+ * @returns {number}
+ */
+function camSecFromPt(e, q) {
+  const P = camPose(e, 0);
+  const vc = !!e.vc && Math.abs(P.pitch) < 1.4;
+  const along = (q.x - e.p.x) * Math.cos(P.yaw) + (q.y - e.p.y) * Math.sin(P.yaw);
+  const hk = vc ? 1 : Math.hypot(P.dir[0], P.dir[1]);
+  return Math.max(10, Math.round(along * hk));
 }
 /** Field of view across the frame (deg) of the focal length f (mm). */
 function fovFromF(f, sensor = CAM_SENSOR) {
@@ -272708,7 +273553,9 @@ function camPitchOfShift(s, tanV) {
  */
 function camSheetSrc(e, z0 = 0, wMm = 180) {
   const P = camPose(e, z0);
-  const A = camAspect(e.fmt);
+  const A = camAspectOf(e);
+  // the section plane is across the axis, as the near plane is: the soft render takes it as the near plane (without caps)
+  const near = Math.max(+e.near || CAM_DEF.near, e.sec ? Math.max(1, +e.secd || CAM_DEF.secd) : 0);
   return {
     src: {
       k: 'cam',
@@ -272724,482 +273571,14 @@ function camSheetSrc(e, z0 = 0, wMm = 180) {
       fit: false,
       allLv: true,
       cutZ: 0,
-      near: +e.near || CAM_DEF.near,
-      far: +e.far || CAM_DEF.far,
+      near,
+      far: Math.max(+e.far || CAM_DEF.far, near * 2),
       vc: !!e.vc,
       camId: e.id
     },
     w: wMm,
     h: Math.round((wMm / A) * 10) / 10
   };
-}
-
-// ===== blocks/views/camera.js =====
-/**
- * views/camera.js
- *
- * «Камера» (element `cam`, `XT.cam`): a targeted camera (position + target) or a free one (position + direction) with the focal length, the frame format,
- * the clip planes and the vertical correction. On the plan: the icon, the line to the target and the cone of view with grips (position, target or direction,
- * the two edges of the cone — they change the focal length). The command «Камера» puts it by two clicks (position, target).
- * «Вид из камеры» (`camViewEnter`): the 3D window looks from the camera — its lens, the frame with the dimmed rest and the safe frames; the camera of the project
- * stays as it is until «Обновить камеру из вида» (`camViewUpdate`). A camera is also the source of a render on a sheet (`camSheetCfg`, used by sheet-pic.js).
- * The numbers (focal length ↔ angle, the pose, the lens shift) are in cam-math.js.
- */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-TN.cam = 'Камера';
-
-/** The state of the view from a camera: { id of the camera or null, z0 (floor of its level), vc, pitch (rad of the centre of the frame), dist (to the target, mm) }. */
-const camViewState = { id: null, z0: 0, vc: false, dist: 0 };
-
-/** The elevation of the floor of the level of the entity `e` (the level being worked on, or another one that keeps it in S.x.lv.ents). */
-function camZ0(e) {
-  const L = LV();
-  for (const l of L.list) {
-    const list = l.id === L.cur ? S.ents : L.ents[l.id];
-    if (list && list.includes(e)) return l.z || 0;
-  }
-  return lvCur().z || 0;
-}
-/**
- * The cameras of the project of all levels: [{ e, z0 (floor of the level, mm), lv (level id) }], the level being worked on first. Other levels are read
- * from S.x.lv.ents (the levels keep their entities there while they are not open).
- */
-function camList() {
-  const L = LV();
-  const out = [];
-  for (const l of [L.list.find(x => x.id === L.cur), ...L.list.filter(x => x.id !== L.cur)]) {
-    if (!l) continue;
-    const list = l.id === L.cur ? S.ents : L.ents[l.id] || [];
-    for (const e of list) if (e.type === 'cam') out.push({ e, z0: l.z || 0, lv: l.id });
-  }
-  return out;
-}
-/** A camera of the project by its id (any level): { e, z0, lv } or null. */
-function camById(id) {
-  return camList().find(c => c.e.id === id) || null;
-}
-/** The camera as a source of a render on a sheet (see camSheetSrc), in the form of `pic3dCam` of sheet-pic.js; null when there is no such camera. */
-function camSheetCfg(id, style) {
-  const c = camById(id);
-  if (!c) return null;
-  const r = camSheetSrc(c.e, c.z0);
-  return { kind: 'c:' + id, src: r.src, scale: 0, w: r.w, h: r.h, layers: null, style: style || 'color' };
-}
-/** The name shown in the lists: «Камера 1» (the own name or the number). */
-function camName(e) {
-  return e.name || 'Камера';
-}
-/** The names the cameras of the current level already have. */
-const camNames = () => new Set(query('cam').map(e => e.name));
-/** Free name «Камера N» for a new camera. */
-function newCamName() {
-  const used = camNames();
-  for (let i = 1; ; i++) if (!used.has('Камера ' + i)) return 'Камера ' + i;
-}
-/** A camera of the project with the defaults, at `p` looking at `tp` (a targeted one) or along `a` (a free one). */
-function camNew(p, tp, o = {}) {
-  const e = {
-    id: newId(),
-    type: 'cam',
-    kind: o.free ? 'free' : 'target',
-    name: newCamName(),
-    p,
-    h: CAM_DEF.h,
-    f: CAM_DEF.f,
-    fmt: CAM_DEF.fmt,
-    near: CAM_DEF.near,
-    far: CAM_DEF.far,
-    vc: false,
-    layer: ensureLayer('Аннотации')
-  };
-  if (o.free) {
-    e.a = Math.atan2(tp.y - p.y, tp.x - p.x);
-    e.pitch = 0;
-    e.d = Math.max(1000, dist(p, tp));
-  } else {
-    e.tp = tp;
-    e.th = CAM_DEF.th;
-  }
-  return e;
-}
-/** The length of the cone on the plan, mm: to the target, a free camera — its `d`; not shorter than 1 m. */
-const coneLen = (e, P0) => Math.max(1000, P0.hdist || +e.d || CAM_DEF.d);
-
-XT.cam = {
-  layer: 'Аннотации',
-  anno: true,
-  prims: e => {
-    const P0 = camPose(e, 0),
-      c = camCone(e, 0, coneLen(e, P0));
-    return [
-      { t: 's', a: e.p, b: c.l },
-      { t: 's', a: e.p, b: c.r },
-      { t: 's', a: e.p, b: P(P0.eye[0] + P0.dir[0] * coneLen(e, P0), P0.eye[1] + P0.dir[1] * coneLen(e, P0)) }
-    ];
-  },
-  dist: (e, p) => dist(e.p, p),
-  keys: e =>
-    e.tp && !camFree(e)
-      ? [
-          { p: e.p, k: 'ins' },
-          { p: e.tp, k: 'end' }
-        ]
-      : [{ p: e.p, k: 'ins' }],
-  sample: e => {
-    const P0 = camPose(e, 0);
-    return [e.p, P(P0.tgt[0], P0.tgt[1])];
-  },
-  map: (n, e, f) => {
-    n.p = f(e.p);
-    if (e.tp) n.tp = f(e.tp);
-    if (camFree(e)) {
-      // the direction through two mapped points: it follows a move, a turn and a mirror alike
-      const q = f(P(e.p.x + Math.cos(e.a || 0) * 100, e.p.y + Math.sin(e.a || 0) * 100));
-      n.a = Math.atan2(q.y - n.p.y, q.x - n.p.x);
-    }
-  },
-  grips: (e, set) => {
-    const P0 = camPose(e, 0),
-      L = coneLen(e, P0),
-      c = camCone(e, 0, L);
-    const out = [{ p: e.p, apply: set((n, p) => (n.p = p)) }];
-    if (camFree(e)) {
-      out.push({
-        p: P(e.p.x + Math.cos(P0.yaw) * L, e.p.y + Math.sin(P0.yaw) * L),
-        apply: set((n, p) => {
-          n.a = Math.atan2(p.y - n.p.y, p.x - n.p.x);
-          n.d = Math.max(1000, dist(n.p, p));
-        })
-      });
-    } else out.push({ p: e.tp, apply: set((n, p) => (n.tp = p)) });
-    // the edges of the cone: the angle between an edge and the direction is the focal length
-    out.push({ p: c.l, apply: set((n, p) => (n.f = camFFromEdge(n, 0, p))) });
-    out.push({ p: c.r, apply: set((n, p) => (n.f = camFFromEdge(n, 0, p))) });
-    return out;
-  },
-  draw(e, color, o, ghost) {
-    const P0 = camPose(e, 0),
-      L = coneLen(e, P0),
-      c = camCone(e, 0, L);
-    const on = !!(o && o.sel),
-      cur = camViewState.id === e.id;
-    const col = ghost ? C.ghost : on ? C.sel : cur ? '#ffb340' : '#35b6c9';
-    const s0 = w2s(e.p);
-    ctx.save();
-    // the cone of view
-    const sl = w2s(c.l),
-      sr = w2s(c.r);
-    ctx.globalAlpha = ghost ? 0.4 : 1;
-    ctx.fillStyle = col + '22';
-    ctx.strokeStyle = col;
-    ctx.lineWidth = o && o.hover ? 2 : 1;
-    ctx.beginPath();
-    ctx.moveTo(s0.x, s0.y);
-    ctx.lineTo(sl.x, sl.y);
-    ctx.lineTo(sr.x, sr.y);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    // the line to the target (or the axis of a free one) and the mark of the target
-    const tp = camFree(e) ? P(P0.eye[0] + P0.dir[0] * L, P0.eye[1] + P0.dir[1] * L) : e.tp;
-    const st = w2s(tp);
-    ctx.setLineDash([6, 4]);
-    ctx.beginPath();
-    ctx.moveTo(s0.x, s0.y);
-    ctx.lineTo(st.x, st.y);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    if (camFree(e)) {
-      ctx.moveTo(st.x - 4, st.y - 4);
-      ctx.lineTo(st.x + 4, st.y);
-      ctx.lineTo(st.x - 4, st.y + 4);
-    } else {
-      ctx.arc(st.x, st.y, 5, 0, Math.PI * 2);
-      ctx.moveTo(st.x - 8, st.y);
-      ctx.lineTo(st.x + 8, st.y);
-      ctx.moveTo(st.x, st.y - 8);
-      ctx.lineTo(st.x, st.y + 8);
-    }
-    ctx.stroke();
-    // the icon: a body and a lens turned along the view direction (screen px, turned with the plan)
-    const ax = st.x - s0.x,
-      ay = st.y - s0.y,
-      al = Math.hypot(ax, ay) || 1;
-    const ux = ax / al,
-      uy = ay / al,
-      vx = -uy,
-      vy = ux;
-    const pt = (a, b) => [s0.x + ux * a + vx * b, s0.y + uy * a + vy * b];
-    ctx.fillStyle = col;
-    ctx.beginPath();
-    for (const [i, q] of [pt(-9, -6), pt(5, -6), pt(5, 6), pt(-9, 6)].entries())
-      ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1]);
-    ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    for (const [i, q] of [pt(5, -3), pt(12, -7), pt(12, 7), pt(5, 3)].entries())
-      ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1]);
-    ctx.closePath();
-    ctx.fill();
-    if (view.k > 0.02) {
-      ctx.fillStyle = col;
-      ctx.font = `600 11px ${TFONT}`;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`${camName(e)} · ${fmt(clampF(e.f))} мм`, s0.x + 14, s0.y - 12);
-    }
-    ctx.restore();
-  },
-  k3: () => null,
-  group: e => `${camName(e)} · ${fmt(clampF(e.f))} мм`,
-  name: e => camName(e),
-  panel: e => {
-    const fr = camFree(e);
-    return (
-      xGroups(e, [
-        [
-          'Камера',
-          fr ? 'свободная' : 'нацеленная',
-          [
-            ['Название', 'name', 't'],
-            [
-              'Тип',
-              'kind',
-              's',
-              [
-                ['target', 'Нацеленная (камера + цель)'],
-                ['free', 'Свободная (камера + направление)']
-              ]
-            ],
-            ['Высота камеры над полом, мм', 'h', 'n'],
-            ...(fr
-              ? [
-                  ['Наклон вверх (°)', 'pitch', 'n'],
-                  ['Длина конуса, мм', 'd', 'n']
-                ]
-              : [['Высота цели над полом, мм', 'th', 'n']])
-          ]
-        ],
-        [
-          'Объектив и кадр',
-          `${fmt(clampF(e.f))} мм`,
-          cR(
-            `Фокусное расстояние, мм (${CAM_F.min}–${CAM_F.max})`,
-            `<input type="number" step="any" data-x="f" data-xt="n" value="${fmt(clampF(e.f))}">`
-          ) +
-            cR(
-              `Угол обзора по ширине кадра ${CAM_SENSOR} мм, °`,
-              `<input type="number" step="any" data-x="fovd" data-xt="n" value="${fmt(Math.round(fovFromF(clampF(e.f)) * 10) / 10)}">`
-            ) +
-            cR(
-              'Формат кадра',
-              `<select data-x="fmt">${CAM_FORMATS.map(([k, n]) => `<option value="${esc(k)}" ${e.fmt === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`
-            )
-        ],
-        [
-          'Отсечение и перспектива',
-          e.vc ? 'вертикали прямые' : '',
-          [
-            ['Ближняя плоскость отсечения, мм', 'near', 'n'],
-            ['Дальняя плоскость отсечения, мм', 'far', 'n'],
-            ['Коррекция вертикальной перспективы (вертикали параллельны)', 'vc', 'b']
-          ]
-        ]
-      ]) +
-      `<div class="btnrow"><button class="btn ${camViewState.id === e.id ? 'pri' : ''}" data-xa="view">${camViewState.id === e.id ? 'Выйти из камеры' : 'Вид из камеры'}</button>${camViewState.id === e.id ? '<button class="btn" data-xa="update">Обновить камеру из вида</button>' : ''}</div>` +
-      `<p class="hint">Ручки на плане: камера, цель (у свободной — направление), края конуса меняют фокусное расстояние. Рендер на лист — в панели листа: источник «Камера: …».</p>`
-    );
-  },
-  onSet(e, p) {
-    if (p === 'fovd') {
-      e.f = fFromFov(e.fovd);
-      delete e.fovd;
-    }
-    if (p === 'f' || p === 'fovd') e.f = Math.round(clampF(e.f) * 100) / 100;
-    if (p === 'kind') {
-      // the other kind keeps the direction the camera looks along now
-      const z0 = camZ0(e);
-      const old = { ...e, kind: e.kind === 'free' ? 'target' : 'free' };
-      const P0 = camPose(old, z0);
-      Object.assign(e, camFieldsFromPose(e, P0.eye, P0.tgt, z0));
-      if (e.kind === 'free') {
-        delete e.tp;
-        delete e.th;
-      } else {
-        delete e.a;
-        delete e.pitch;
-        delete e.d;
-      }
-    }
-    if (p === 'near') e.near = Math.max(1, +e.near || CAM_DEF.near);
-    if (p === 'far' || p === 'near') e.far = Math.max((+e.near || 1) * 2, +e.far || CAM_DEF.far);
-    if (camViewState.id === e.id) camViewApply(e);
-  },
-  action(e, a) {
-    if (a === 'view') {
-      if (camViewState.id === e.id) camViewExit();
-      else camViewEnter(e.id);
-    }
-    if (a === 'update') camViewUpdate();
-  },
-  spec() {}
-};
-
-/* ---------- the command «Камера»: two clicks, the position and the target ---------- */
-/** The command «КАМЕРА»: the position, then the target; puts a targeted camera with the defaults and selects it. */
-function mkCam() {
-  let a = null;
-  return {
-    name: 'cam',
-    base: () => a,
-    prompt: () => (!a ? 'Камера: точка стояния (позиция):' : 'Камера: точка цели (куда смотрит):'),
-    onPoint(p) {
-      if (!a) {
-        a = p;
-        return;
-      }
-      if (dist(a, p) < 100) return log('Цель совпадает с позицией: укажите другую точку', true);
-      const e = camNew(a, p);
-      pushUndo();
-      entsPush(e);
-      selSet([e.id]);
-      changed();
-      log(`${e.name} поставлена: фокусное ${fmt(e.f)} мм, кадр ${e.fmt}. «Вид из камеры» — в свойствах.`);
-      return 'end';
-    },
-    onEnter: () => 'end',
-    preview(cur) {
-      if (!a) return;
-      ghostSeg(a, cur);
-      if (dist(a, cur) > 100) drawEnt(camNew(a, cur), 'ghost');
-    }
-  };
-}
-defineTools({
-  cam: {
-    command: { t: 'КАМЕРА', m: mkCam, a: ['cam', 'camera', 'камера'] },
-    title: 'Камера: позиция и цель двумя щелчками; фокусное, формат кадра, отсечение — в свойствах · КАМЕРА',
-    icon: '<rect x="2.5" y="6" width="10" height="8" rx="1.5"/><path d="M12.5 8.5l5-2.5v8l-5-2.5z"/><circle cx="7.5" cy="10" r="1.6" class="t"/>'
-  }
-});
-
-/* ---------- the view from a camera ---------- */
-/** Puts the 3D window to the lens and the place of the camera `e` (z0 — the floor of its level). Does not touch the camera of the project. */
-function camViewApply(e, z0 = camViewState.z0) {
-  const P0 = camPose(e, z0);
-  const A = camAspect(e.fmt),
-    f = clampF(e.f);
-  const vc = !!e.vc && Math.abs(P0.pitch) < 1.4;
-  camViewState.id = e.id;
-  camViewState.z0 = z0;
-  camViewState.vc = vc;
-  camViewState.dist = P0.dist;
-  const eye = P0.eye;
-  // the vertical correction: the axis of the camera is horizontal, the lens is shifted
-  const tgt = vc ? [eye[0] + Math.cos(P0.yaw) * P0.hdist, eye[1] + Math.sin(P0.yaw) * P0.hdist, eye[2]] : P0.tgt;
-  V3.cam.position.set(eye[0], eye[1], eye[2]);
-  V3.ctl.target.set(tgt[0], tgt[1], tgt[2]);
-  V3.ctl.update();
-  setCamView({
-    aspect: A,
-    tanVF: CAM_SENSOR / 2 / f / A,
-    near: Math.max(1, +e.near || CAM_DEF.near),
-    far: Math.max(+e.near * 2 || 200, +e.far || CAM_DEF.far),
-    vpitch: vc ? P0.pitch : 0,
-    vc,
-    safe: true,
-    label: `${camName(e)} · ${fmt(f)} мм · ${CAM_FORMATS.find(x => x[0] === e.fmt)?.[1] || e.fmt}`
-  });
-  req3();
-  dirty();
-}
-/** «Вид из камеры»: the 3D window looks from the camera `id` (opens the 3D window beside the plan when only the plan is shown). */
-function camViewEnter(id) {
-  const c = camById(id);
-  if (!c) return false;
-  if (c.lv !== LV().cur) switchLevel(c.lv, true);
-  if (sceneState.viewMode === 'plan' || sceneState.viewMode === 'spec') setView('split');
-  if (!init3D()) return false;
-  camViewApply(c.e, c.z0);
-  camBar(true);
-  log(
-    `Вид из камеры «${camName(c.e)}»: орбита и сдвиг свободны, камера проекта не меняется, пока не нажато «Обновить камеру из вида»`
-  );
-  return true;
-}
-/** Leaves the view from a camera: the 3D window gets its own lens back (the position it stands in stays). */
-function camViewExit() {
-  if (camViewState.id == null) return false;
-  camViewState.id = null;
-  setCamView(null);
-  camBar(false);
-  dirty();
-  return true;
-}
-/**
- * «Обновить камеру из вида»: the camera of the project takes the place and the direction of the 3D window (with the vertical correction — the direction of
- * the centre of the frame, so that the picture of the camera stays as seen). One undo step. Returns the camera or null.
- */
-function camViewUpdate() {
-  const c = camViewState.id != null ? camById(camViewState.id) : null;
-  if (!c || !V3.inited) return null;
-  const pos = V3.cam.position,
-    tg = V3.ctl.target;
-  const eye = [pos.x, pos.y, pos.z];
-  let d = [tg.x - pos.x, tg.y - pos.y, tg.z - pos.z];
-  const L = Math.hypot(...d) || 1;
-  d = d.map(v => v / L);
-  if (camViewState.vc && V3.camView && V3.camView.vc) {
-    // the centre of the frame looks `shift` below the axis: the axis plus the up vector times (−shift · tanV)
-    const k = -(V3.camShift || 0) * (V3.camFrame ? V3.camFrame.tanV : 0);
-    const h = Math.hypot(d[0], d[1]) || 1;
-    // the up vector of the camera at the pitch of the axis
-    const up = [(-d[2] * d[0]) / h, (-d[2] * d[1]) / h, h];
-    d = [d[0] + up[0] * k, d[1] + up[1] * k, d[2] + up[2] * k];
-    const l2 = Math.hypot(...d);
-    d = d.map(v => v / l2);
-  }
-  const dist0 = camViewState.dist || L;
-  const tgt = [eye[0] + d[0] * dist0, eye[1] + d[1] * dist0, eye[2] + d[2] * dist0];
-  pushUndo();
-  Object.assign(c.e, camFieldsFromPose(c.e, eye, tgt, c.z0));
-  changed();
-  camViewApply(c.e, c.z0);
-  log(`Камера «${camName(c.e)}» обновлена из вида`);
-  return c.e;
-}
-/** The small bar over the 3D window in the view from a camera: «Обновить камеру из вида», «Выйти». */
-function camBar(on) {
-  const host = V3.host;
-  if (!host) return;
-  let bar = host.querySelector('#v3cambar');
-  if (!on) {
-    if (bar) bar.remove();
-    return;
-  }
-  if (bar) return;
-  bar = document.createElement('div');
-  bar.id = 'v3cambar';
-  bar.innerHTML =
-    '<button class="btn pri" data-cb="update">Обновить камеру из вида</button><button class="btn" data-cb="exit">Выйти из камеры</button>';
-  bar.addEventListener('pointerdown', ev => ev.stopPropagation());
-  bar.querySelector('[data-cb="update"]').onclick = () => camViewUpdate();
-  bar.querySelector('[data-cb="exit"]').onclick = () => camViewExit();
-  host.appendChild(bar);
 }
 
 // ===== blocks/views/help-store.js =====

@@ -53,7 +53,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (113 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (159 из 272) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (118 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (164 из 282) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -74,14 +74,19 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `vrStop` | `src/blocks/views/ar/vr.js` | shell (1) |
 | `vrTeleport` | `src/blocks/views/ar/vr.js` | shell (1) |
 | `vrTurn` | `src/blocks/views/ar/vr.js` | shell (1) |
+| `camAspectOf` | `src/blocks/views/cam-math.js` | shell (1) |
+| `camCutPlane` | `src/blocks/views/cam-math.js` | shell (1) |
 | `camFFromEdge` | `src/blocks/views/cam-math.js` | shell (1) |
 | `camPose` | `src/blocks/views/cam-math.js` | shell (1) |
 | `fFromFov` | `src/blocks/views/cam-math.js` | shell (1) |
 | `fovFromF` | `src/blocks/views/cam-math.js` | shell (1) |
 | `camById` | `src/blocks/views/camera.js` | shell (1) |
 | `camList` | `src/blocks/views/camera.js` | shell (1) |
+| `camMenuFill` | `src/blocks/views/camera.js` | shell (2) |
+| `camMenuItems` | `src/blocks/views/camera.js` | shell (1) |
 | `camNew` | `src/blocks/views/camera.js` | shell (1) |
 | `camSheetCfg` | `src/blocks/views/camera.js` | shell (1) |
+| `camShotSave` | `src/blocks/views/camera.js` | shell (1) |
 | `camViewEnter` | `src/blocks/views/camera.js` | shell (1) |
 | `camViewExit` | `src/blocks/views/camera.js` | shell (1) |
 | `camViewState` | `src/blocks/views/camera.js` | shell (1) |
@@ -184,9 +189,9 @@ AR (подблок views/ar): перекрестие в центре экран�
 | commands | 2 | 9 / 17 | ок |
 | routing | 2 | 1 / 2 | ок |
 | spec | 2 | 4 / 27 | ок |
-| uikit | 2 | 18 / 48 | ок |
+| uikit | 2 | 18 / 49 | ок |
 | view2d | 2 | 14 / 52 | ок |
-| view3d | 2 | 10 / 58 | ок |
+| view3d | 2 | 10 / 60 | ок |
 | building | 3a | 12 / 56 | ок |
 | drafting | 3a | 4 / 4 | ок |
 | electrical | 3b | 3 / 3 | мимо depends, между 3b |
@@ -226,8 +231,8 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
 | `src/blocks/views/ar/ar.js` | 1755 | Дополненная реальность в браузере телефона, без приложений и сервера |
 | `src/blocks/views/ar/vr.js` | 742 | VR в шлеме (Meta Quest 3 и другие WebXR-шлемы): сессия `immersive-vr`, модель в масштабе 1:1 |
-| `src/blocks/views/cam-math.js` | 183 | The camera of the project («Камера», element `cam`) as pure numbers, no DOM and no three.js: focal length ↔ field of view (frame width 36 mm), the frame format… |
-| `src/blocks/views/camera.js` | 481 | «Камера» (element `cam`, `XT.cam`): a targeted camera (position + target) or a free one (position + direction) with the focal length, the frame format, the cli… |
+| `src/blocks/views/cam-math.js` | 273 | The camera of the project («Камера», element `cam`) as pure numbers, no DOM and no three.js: focal length ↔ field of view (frame width 36 mm), the frame format… |
+| `src/blocks/views/camera.js` | 660 | «Камера» (element `cam`, `XT.cam`): a targeted camera (position + target) or a free one (position + direction) with the focal length, the frame format, the cli… |
 | `src/blocks/views/help-store.js` | 216 | The help of an element or a position of the specification (task 13): the materials the owner attaches — a link (YouTube, the site of the maker, any address), a… |
 | `src/blocks/views/mf-iso.js` | 313 | The output graphic of a collector node on a sheet: an isometric picture of the node in the style of the manufacturers' assembly drawings (white background, thi… |
 | `src/blocks/views/node.js` | 132 | Node views: wall build-up at large scale |
@@ -251,7 +256,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 31 модулей, 17429 строк.
+Итого: 31 модулей, 17698 строк.
 <!-- auto:end -->
 
 ## Инварианты
