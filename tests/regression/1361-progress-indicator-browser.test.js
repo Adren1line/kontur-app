@@ -4,7 +4,9 @@
 //  2. the set of drawings (sheetsHTML): «Комплект листов», a share per sheet that grows, «Отмена», gone at the end;
 //  3. a quick operation (< 300 ms) shows nothing;
 //  4. an operation that fails: the indicator goes away and the message is in the command line;
-//  5. the 3D rebuild of a big project: a small plate that takes no input (kp-passive).
+//  5. the 3D rebuild of a big project: a small plate that takes no input (kp-passive);
+//  an1: the mark of the window is the copy of the loader's layers (no SVG), the known share moves the stripe by transform: scaleX
+//     (the compositor), not by its width.
 // The processor is slowed down (CDP) so that the operations of the demo project last. Pictures: tests/out/ld1-progress-*.png.
 const THREE_DIR = process.env.THREE_DIR || '/tmp/three';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -43,7 +45,7 @@ fs.mkdirSync(OUT, { recursive: true });
     const slow = rate => cdp.send('Emulation.setCPUThrottlingRate', { rate });
     // what the indicator showed, sampled from the page
     const watch = () => pg.evaluate(() => {
-      window.__pw = { vis: 0, passive: 0, cancel: 0 };
+      window.__pw = { vis: 0, passive: 0, cancel: 0, mark: 0, scale: 0, width: 0 };
       const t = setInterval(() => {
         const e = document.getElementById('busy');
         if (e && !e.hidden && getComputedStyle(e).display !== 'none') {
@@ -51,6 +53,10 @@ fs.mkdirSync(OUT, { recursive: true });
           if (e.classList.contains('kp-passive')) window.__pw.passive++;
           const c = document.getElementById('busyCancel');
           if (c && !c.hidden) window.__pw.cancel++;
+          if (e.querySelectorAll('.kp-mark .kl-mark > i').length === 5 && !e.querySelector('.kp-mark svg')) window.__pw.mark++;
+          const bi = e.querySelector('.kp-bar:not(.kp-ind) > i');
+          if (bi && /scaleX\(/.test(bi.style.transform)) window.__pw.scale++;
+          if (bi && bi.style.width) window.__pw.width++;
         }
       }, 30);
       window.__pwStop = () => clearInterval(t);
@@ -109,6 +115,8 @@ fs.mkdirSync(OUT, { recursive: true });
     const f2 = await logOf('Комплект листов');
     ok(await pg.evaluate(() => window.__setDone), 'the set of drawings did not end');
     ok(w2.vis > 0 && w2.cancel > 0, 'no indicator / «Отмена» on the set of drawings ' + JSON.stringify(w2));
+    ok(w2.mark === w2.vis, 'the mark of the window is not the layers of the loader ' + JSON.stringify(w2));
+    ok(w2.scale > 0 && !w2.width, 'the share of the set does not move the stripe by scaleX ' + JSON.stringify(w2));
     ok(grows(f2) && f2[f2.length - 1] === 1, 'the share of the set does not grow to 1: ' + JSON.stringify(f2));
     ok(await gone(), 'the indicator stays after the set');
     ok(!!(await dl), 'the set was not saved');

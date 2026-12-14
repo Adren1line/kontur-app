@@ -1750,13 +1750,12 @@ details.ps dl {
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
   text-align: left;
 }
+/* the size of the mark = font-size × 20 (index.html: 1em = 1 unit of the drawing): 40 px, 22 px on the plate */
 .kp-mark .kl-mark {
-  width: 40px;
-  height: 40px;
+  font-size: 2px;
 }
 .kp-passive .kp-mark .kl-mark {
-  width: 22px;
-  height: 22px;
+  font-size: 1.1px;
 }
 #busytxt {
   margin-top: 18px;
@@ -1786,11 +1785,13 @@ details.ps dl {
   margin: 0;
   width: 90px;
 }
+/* the known share: the whole stripe scaled from the left (progress.js sets transform: scaleX) — the compositor moves it, not the layout */
 .kp-bar:not(.kp-ind) > i {
   animation: none;
-  transform: none;
-  width: 0;
-  transition: width 0.2s ease;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.2s ease;
 }
 #busyCancel {
   margin-top: 20px;

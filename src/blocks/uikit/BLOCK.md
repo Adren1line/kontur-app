@@ -88,10 +88,10 @@
 | `src/blocks/uikit/index.js` | 26 | Публичный API блока uikit; генерируется tools/imports.js — не править вручную |
 | `src/blocks/uikit/messages.js` | 19 | Messages to the user: the command-line log (last three lines) |
 | `src/blocks/uikit/popfit.js` | 67 | One way to put a floating list (drop-down, menu, panel) on the screen so that it never leaves the window: it opens under the anchor or above it (where there is… |
-| `src/blocks/uikit/progress.js` | 175 | The one indicator of heavy operations (import, the 3D rebuild, sets of drawings and albums, export) and the end of the start-up screen: the mark of the program… |
+| `src/blocks/uikit/progress.js` | 177 | The one indicator of heavy operations (import, the 3D rebuild, sets of drawings and albums, export) and the end of the start-up screen: the mark of the program… |
 | `src/blocks/uikit/window.js` | 198 | The common frame of inner windows (docs/UI-LAYOUT.md, «Внутренние окна»): `openWindow` builds the backdrop, the frame, the header (title, subtitle, up to three… |
 
-Итого: 7 модулей, 728 строк.
+Итого: 7 модулей, 730 строк.
 <!-- auto:end -->
 
 ## Инварианты

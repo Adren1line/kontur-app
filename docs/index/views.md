@@ -73,7 +73,7 @@ Markup of the album pages (HTML, millimetres): the title page (background pictur
 | `albSpecPages` | 265 | в | The pages of the specification album (A4, portrait): title, contents (the sections with the sheet of their start) and the table pages with… |
 | `albDocHTML` | 304 | э | The whole document for printing / PDF: pages [{ W, H, html } \| { W, H, img, alt }]; the sheets of one size go under one @page (shell 1) |
 
-### src/blocks/views/album-ui.js (437 строк)
+### src/blocks/views/album-ui.js (440 строк)
 
 Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b…
 
@@ -89,12 +89,12 @@ Windows of the album design: the editor «Оформление альбома…
 | `albPrevPages` | 144 | — | The three preview pages of the design: title, contents, a drawing sheet |
 | `openAlbumEditor` | 165 | э | Opens the editor of the design of the album (the fields of S.x.proj.album, the templates, the live preview of three sheets) (shell 1) |
 | `albumSheetsDoc` | 306 | э | The markup of the album of the sheets of one block: the title page, the contents, the sheets as pictures (getCanvas(sheet, px per mm) → can… (shell 1) |
-| `openAlbumExport` | 333 | в | Opens the window of the output of one album by blocks: the choice of the album, printing / PDF and saving as HTML |
-| `specAlbumDoc` | 376 | э | The document of the specification album (A4 portrait) from the rows of the specification: { html, n (pages), pages (markup for the preview)… (shell 1) |
-| `specAlbumRowsReady` | 391 | — | The rows of the album with the miniatures under the indicator of heavy operations (uikit/progress.js): «Снимаю картинки с моделей: 12 из 11… |
-| `openSpecAlbum` | 408 | э | Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design (shell 1) |
-| `uiHooks.specAlbum` | 432 | — | → openSpecAlbum |
-| `albumAskNew` | 434 | в | Adds an own album (block) by a name asked from the user; returns the name or an empty string |
+| `openAlbumExport` | 336 | в | Opens the window of the output of one album by blocks: the choice of the album, printing / PDF and saving as HTML |
+| `specAlbumDoc` | 379 | э | The document of the specification album (A4 portrait) from the rows of the specification: { html, n (pages), pages (markup for the preview)… (shell 1) |
+| `specAlbumRowsReady` | 394 | — | The rows of the album with the miniatures under the indicator of heavy operations (uikit/progress.js): «Снимаю картинки с моделей: 12 из 11… |
+| `openSpecAlbum` | 411 | э | Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design (shell 1) |
+| `uiHooks.specAlbum` | 435 | — | → openSpecAlbum |
+| `albumAskNew` | 437 | в | Adds an own album (block) by a name asked from the user; returns the name or an empty string |
 
 ### src/blocks/views/ar/ar-focus.js (181 строк)
 
@@ -616,7 +616,7 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `drawSheet` | 1211 | э | Draws the sheet into the current context with the current view as the paper view (io 1) |
 | `drawSheet0` | 1221 | — | The sheet drawing itself (drawSheet wraps it so that the paper is drawn without the angle of an active window) |
 
-### src/blocks/views/sheet-ui.js (2777 строк)
+### src/blocks/views/sheet-ui.js (2783 строк)
 
 Раздел «Проект»: sheet mode in the main canvas
 
@@ -693,25 +693,25 @@ Drawing of a sheet into the current 2D context, paper coordinates through the pl
 | `sheetPNG` | 1938 | — |  |
 | `vedSheetHtml` | 1947 | э | HTML of the ведомости of a sheet as text over the picture of the sheet (the print document: the text is real text, not a picture) (shell 1) |
 | `setHTML` | 1983 | э | HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it (shell 1) |
-| `setPage` | 1987 | — | One page of the set: the picture of the sheet (px per mm) and what the document needs to place it |
-| `setDocHTML` | 1992 | — | The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures |
-| `setHTMLSteps` | 2003 | — | The same document as setHTML, sheet by sheet under the indicator of heavy operations: `job.step` gets the share of the sheets drawn, the pa… |
-| `sheetsPrint` | 2016 | — |  |
-| `sheetsHTML` | 2047 | э | (shell 1) |
-| `selS` | 2065 | — |  |
-| `fl` | 2067 | — |  |
-| `drawingSources` | 2068 | — |  |
-| `camSources` | 2083 | — |  |
-| `itemPanel` | 2089 | — |  |
-| `specSections` | 2213 | — |  |
-| `sheetPanel` | 2216 | — |  |
-| `bindPanel` | 2282 | — |  |
-| `renderPanel` | 2636 | — |  |
-| `uiHooks.wsPanel` | 2643 | — |  |
-| `openTpl` | 2649 | — |  |
-| `uiHooks.wsSet` | 2719 | — | Workspace switch: sheet mode follows the «Проект» workspace |
-| `shortHead` | 2758 | — |  |
-| `sheetShort` | 2764 | — |  |
+| `setPage` | 1990 | — | One page of the set: the picture of the sheet (px per mm) and what the document needs to place it; `cv` — the canvas of the sheet already d… |
+| `setDocHTML` | 1995 | — | The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures |
+| `setHTMLSteps` | 2006 | — | The same document as setHTML, sheet by sheet under the indicator of heavy operations: `job.step` gets the share of the sheets drawn, the pa… |
+| `sheetsPrint` | 2022 | — |  |
+| `sheetsHTML` | 2053 | э | (shell 1) |
+| `selS` | 2071 | — |  |
+| `fl` | 2073 | — |  |
+| `drawingSources` | 2074 | — |  |
+| `camSources` | 2089 | — |  |
+| `itemPanel` | 2095 | — |  |
+| `specSections` | 2219 | — |  |
+| `sheetPanel` | 2222 | — |  |
+| `bindPanel` | 2288 | — |  |
+| `renderPanel` | 2642 | — |  |
+| `uiHooks.wsPanel` | 2649 | — |  |
+| `openTpl` | 2655 | — |  |
+| `uiHooks.wsSet` | 2725 | — | Workspace switch: sheet mode follows the «Проект» workspace |
+| `shortHead` | 2764 | — |  |
+| `sheetShort` | 2770 | — |  |
 
 ### src/blocks/views/sheet-win-ui.js (212 строк)
 

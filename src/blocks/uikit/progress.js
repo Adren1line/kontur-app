@@ -2,7 +2,8 @@
  * uikit/progress.js
  *
  * The one indicator of heavy operations (import, the 3D rebuild, sets of drawings and albums, export) and the end of the
- * start-up screen: the mark of the program (the SVG of the loader `#kload` in index.html, cloned), the name of the operation,
+ * start-up screen: the mark of the program (the layers of the loader `#kload` in index.html, cloned; they move on the
+ * compositor — only transform and opacity, so the mark and the stripe go on while the operation holds the main thread), the name of the operation,
  * a bar (the share when it is known, a running stripe when not) and «Отмена» where the operation can be stopped. The window
  * `#busy` is shown only when the operation lasts longer than PROG_DELAY ms, so quick operations never flash it.
  */
@@ -74,7 +75,7 @@ function progressShow() {
   P.shown = true;
   progressPaint();
 }
-/** The mark of the program in the window: a copy of the SVG of the start-up screen (one drawing of the mark in the page). */
+/** The mark of the program in the window: a copy of the mark of the start-up screen (one drawing of the mark in the page). */
 function progressMark(box) {
   if (!box || box.firstChild) return;
   const src = $('#kload .kl-mark');
@@ -98,7 +99,8 @@ function progressPaint() {
   if (bar) {
     bar.classList.toggle('kp-ind', job.frac == null);
     const i = bar.firstElementChild;
-    if (i) i.style.width = job.frac == null ? '' : (job.frac * 100).toFixed(1) + '%';
+    // the share as scaleX of the whole stripe (a layer of the compositor), not its width (layout and paint on every step)
+    if (i) i.style.transform = job.frac == null ? '' : `scaleX(${job.frac.toFixed(3)})`;
     if (job.frac == null) bar.removeAttribute('aria-valuenow');
     else bar.setAttribute('aria-valuenow', String(Math.round(job.frac * 100)));
   }
@@ -160,7 +162,7 @@ export async function withProgress(title, fn, o = {}) {
 /**
  * Ends the start-up screen `#kload` (index.html): the program is ready — after the first frame of the plan, or before a
  * screen of the start that asks the user (the password of the vault, the recovery after a failed start). It fades out
- * (`kl-out`, it takes no input from that moment) and is hidden; its SVG stays in the page as the mark of the indicator.
+ * (`kl-out`, it takes no input from that moment) and is hidden; its mark stays in the page as the mark of the indicator.
  */
 export function loaderDone() {
   const el = $('#kload');

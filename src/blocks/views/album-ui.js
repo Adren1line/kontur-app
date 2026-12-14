@@ -324,7 +324,10 @@ export async function albumSheetsDoc(name, getCanvas, o = {}) {
       await progressYield();
     }
     const [w, h] = shSize(sh);
-    pages.push({ W: w, H: h, img: getCanvas(sh, o.px || 6).toDataURL('image/png'), alt: sh.name });
+    // drawing and encoding the PNG are two long pieces of work: under the indicator a frame between them
+    const cv = getCanvas(sh, o.px || 6);
+    if (o.job) await progressYield();
+    pages.push({ W: w, H: h, img: cv.toDataURL('image/png'), alt: sh.name });
   }
   if (o.job) o.job.step(1, 'Собираю документ…');
   return albDocHTML(a, pages, `${S.x.title || 'Проект'} — ${name || 'листы'}`);

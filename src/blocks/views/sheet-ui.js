@@ -1983,10 +1983,13 @@ export function vedSheetHtml(sh) {
 export function setHTML(pxmm = 8) {
   return setDocHTML(proj().sheets.map(sh => setPage(sh, pxmm)));
 }
-/** One page of the set: the picture of the sheet (px per mm) and what the document needs to place it. */
-function setPage(sh, pxmm) {
+/**
+ * One page of the set: the picture of the sheet (px per mm) and what the document needs to place it; `cv` — the canvas of the
+ * sheet already drawn (setHTMLSteps draws it and encodes it in two steps with a frame between them).
+ */
+function setPage(sh, pxmm, cv = sheetCanvas(sh, pxmm, { noVed: true })) {
   const [w, h] = shSize(sh);
-  return { w, h, src: sheetCanvas(sh, pxmm, { noVed: true }).toDataURL('image/png'), n: sh.name, sh };
+  return { w, h, src: cv.toDataURL('image/png'), n: sh.name, sh };
 }
 /** The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures. */
 function setDocHTML(pages) {
@@ -2007,7 +2010,10 @@ async function setHTMLSteps(pxmm, job, stop) {
     if (stop && stop()) return null;
     if (job) job.step(i / list.length, `Лист ${i + 1} из ${list.length}: ${list[i].name || ''}`);
     await progressYield();
-    pages.push(setPage(list[i], pxmm));
+    // drawing the sheet and encoding its PNG are two long pieces of work: a frame between them keeps the indicator alive
+    const cv = sheetCanvas(list[i], pxmm, { noVed: true });
+    await progressYield();
+    pages.push(setPage(list[i], pxmm, cv));
   }
   if (job) job.step(1, 'Собираю документ…');
   await progressYield();

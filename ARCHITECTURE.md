@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.224 — compositor-only loader
+
+Знак `#kload` — пять слоёв `<i>` (`will-change: transform, opacity`), анимируются только `transform` и `opacity`; пунктир — градиент без анимации; размер через `font-size` (1em = единица рисунка 20×20). Полоса с известной долей — `transform: scaleX` (`progress.js`). `sheet-ui.js`, `album-ui.js` — уступка управления между отрисовкой листа и кодированием PNG. Тесты 1360, 1361 проверяют, что анимации на компоновщике (CDP LayerTree).
+
 ## v59.223 — kload mark
 
 `#kload` (`src/index.html`, `<style id="kloadCss">`) — SVG логотипа с путями `#bMenu` / `.brand`, ключевые кадры повторяют трансформы `.bm-a/.bm-b/.bm-c` (экран загрузки рисуется до основных стилей); окно хода клонирует тот же SVG (`progress.js`). Знак OMNI удалён. Тест 1360 проверяет геометрию знака.
