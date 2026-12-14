@@ -1,15 +1,15 @@
 newmtl plateL
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl plateR
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl bodyLU
-Kd 0.498 0.522 0.545
+Kd 0.522 0.545 0.569
 Ka 0 0 0
 d 1
 
@@ -19,7 +19,7 @@ Ka 0 0 0
 d 1
 
 newmtl bodyRU
-Kd 0.498 0.522 0.545
+Kd 0.522 0.545 0.569
 Ka 0 0 0
 d 1
 
@@ -29,7 +29,12 @@ Ka 0 0 0
 d 1
 
 newmtl boltL1
-Kd 0.333 0.353 0.376
+Kd 0.365 0.384 0.408
+Ka 0 0 0
+d 1
+
+newmtl boltL2
+Kd 0.365 0.384 0.408
 Ka 0 0 0
 d 1
 
@@ -39,12 +44,7 @@ Ka 0 0 0
 d 1
 
 newmtl boltR1
-Kd 0.333 0.353 0.376
-Ka 0 0 0
-d 1
-
-newmtl boltL2
-Kd 0.333 0.353 0.376
+Kd 0.365 0.384 0.408
 Ka 0 0 0
 d 1
 
@@ -54,7 +54,7 @@ Ka 0 0 0
 d 1
 
 newmtl boltR2
-Kd 0.333 0.353 0.376
+Kd 0.365 0.384 0.408
 Ka 0 0 0
 d 1
 
@@ -64,7 +64,7 @@ Ka 0 0 0
 d 1
 
 newmtl boltE
-Kd 0.333 0.353 0.376
+Kd 0.365 0.384 0.408
 Ka 0 0 0
 d 1
 
@@ -74,36 +74,36 @@ Ka 0 0 0
 d 1
 
 newmtl boltD
-Kd 0.333 0.353 0.376
+Kd 0.365 0.384 0.408
 Ka 0 0 0
 d 1
 
 newmtl link1
-Kd 0.541 0.565 0.592
+Kd 0.584 0.608 0.631
 Ka 0 0 0
 d 1
 
 newmtl link2
-Kd 0.541 0.565 0.592
+Kd 0.584 0.608 0.631
 Ka 0 0 0
 d 1
 
 newmtl pin1L
-Kd 0.333 0.353 0.376
+Kd 0.365 0.384 0.408
 Ka 0 0 0
 d 1
 
 newmtl pin1R
-Kd 0.333 0.353 0.376
+Kd 0.365 0.384 0.408
 Ka 0 0 0
 d 1
 
 newmtl pin2L
-Kd 0.333 0.353 0.376
+Kd 0.365 0.384 0.408
 Ka 0 0 0
 d 1
 
 newmtl pin2R
-Kd 0.333 0.353 0.376
+Kd 0.365 0.384 0.408
 Ka 0 0 0
 d 1

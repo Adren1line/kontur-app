@@ -1,15 +1,15 @@
 newmtl faceplate
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.682
 Ka 0 0 0
 d 1
 
 newmtl case
-Kd 0.502 0.525 0.549
+Kd 0.490 0.514 0.537
 Ka 0 0 0
 d 1
 
 newmtl latch
-Kd 0.769 0.784 0.804
+Kd 0.788 0.804 0.820
 Ka 0 0 0
 d 1
 
@@ -19,11 +19,11 @@ Ka 0 0 0
 d 1
 
 newmtl strike
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.682
 Ka 0 0 0
 d 1
 
 newmtl strikeLip
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.682
 Ka 0 0 0
 d 1

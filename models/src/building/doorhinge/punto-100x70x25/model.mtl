@@ -1,45 +1,45 @@
 newmtl plateA
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl plateB
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl csA
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl csB
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl kn0A
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl kn1B
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl kn2A
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl kn3B
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 
 newmtl kn4A
-Kd 0.620 0.643 0.667
+Kd 0.639 0.663 0.686
 Ka 0 0 0
 d 1
 

@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.216 — doorhw: Ctx2.slab, lathe_vis
+
+`models/src/building/doorhw/dhlib.py` дополнен построителями сетки по контурам (`Ctx2.slab`, `Ctx2.lathe_vis`, `mesh_lprism`, `mesh_lathe_open`, `ring_offset`, `round_layers`); модели `doorhinge/*`, `doorlock/*`, `doorcyl/*` пересобраны, у магнитных замков новые части `strike`, `strikeInsert` и порт `strike`. Правило владельца: моделирование в SolidCraft — исполнитель Opus.
+
 ## v59.215 — doorhinge, doorlock, doorcyl, hwNodes
 
 Модели `models/src/building/doorhinge/` (`morelli-hh`, `punto-100x70x25`), `doorlock/` (`lockmag-196-e35/e50/e60`, `lockcyl-85-196`), `doorcyl/` (`cyl-euro-60/70/80`): `use: ["door-interior"]`, порты осей и плоскостей, `meta.kin` у петель; построение — `models/src/building/doorhw/*.py`. `hw-blanks.js` — `hwNodes`, `nodeHinge`, `nodeLock`, `nodeStrike`; `tz-sheet.js` — `nodeSvg`; `LOCK_MILL` / `HINGE_MILL` с полем `dwg`, входные — `LOCK_ENTRY` через `lockMill(c)`; `door-hw.js` — планка и ответная по корпусу замка. Тесты 1290, 1295.
