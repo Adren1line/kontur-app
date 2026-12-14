@@ -7,7 +7,7 @@
  */
 import { S, uiHooks } from '../../core/document.js';
 import { changed, pushUndo } from '../../core/history.js';
-import { esc, escNum, log, openWindow } from '../uikit/index.js';
+import { esc, escNum, log, openWindow, progressStart, progressYield, withProgress } from '../uikit/index.js';
 import { dirty } from '../view2d/index.js';
 import {
   ALB_FIT,
@@ -315,10 +315,18 @@ export async function albumSheetsDoc(name, getCanvas, o = {}) {
     const toc = albumToc(name).map(t => ({ ...t, page: t.no }));
     pages.push({ W, H, html: albPageHTML(a, W, H, albTocHTML(a, W, H, toc, { tot: list.length })) });
   }
-  for (const sh of list) {
+  for (let i = 0; i < list.length; i++) {
+    const sh = list[i];
+    // o.job — the indicator of heavy operations (uikit/progress.js): the share of the sheets drawn, a frame between the sheets
+    if (o.job) {
+      if (o.stop && o.stop()) return '';
+      o.job.step(i / list.length, `Лист ${i + 1} из ${list.length}: ${sh.name || ''}`);
+      await progressYield();
+    }
     const [w, h] = shSize(sh);
     pages.push({ W: w, H: h, img: getCanvas(sh, o.px || 6).toDataURL('image/png'), alt: sh.name });
   }
+  if (o.job) o.job.step(1, 'Собираю документ…');
   return albDocHTML(a, pages, `${S.x.title || 'Проект'} — ${name || 'листы'}`);
 }
 /** Opens the window of the output of one album by blocks: the choice of the album, printing / PDF and saving as HTML. */
@@ -345,9 +353,18 @@ export function openAlbumExport(getCanvas) {
   const build = async () => {
     ALB_UI.out = d.querySelector('#albOut').value;
     log('Готовлю альбом…');
-    return albumSheetsDoc(ALB_UI.out, getCanvas, { front: d.querySelector('#albFront').checked });
+    let stop = false;
+    const front = d.querySelector('#albFront').checked;
+    return withProgress(
+      'Альбом: ' + (ALB_UI.out || 'листы'),
+      job => albumSheetsDoc(ALB_UI.out, getCanvas, { front, job, stop: () => stop }),
+      { cancel: () => (stop = true) }
+    );
   };
-  d.querySelector('#albPrint').onclick = async () => albumPrint(await build());
+  d.querySelector('#albPrint').onclick = async () => {
+    const h = await build();
+    if (h) albumPrint(h);
+  };
   d.querySelector('#albHtml').onclick = async () => {
     const h = await build();
     if (h) albSave(albFile(ALB_UI.out || 'листы', 'html'), new Blob([h], { type: 'text/html' }));
@@ -367,38 +384,24 @@ export function specAlbumDoc(rows = albumSpecRows()) {
   return { html, n: r.pages.length, pages: r.pages, W: r.W, H: r.H, pag: r.pag };
 }
 /**
- * The rows of the album with the miniatures: a small window shows the progress («картинки 12 из 118») with the button «Без картинок» and a limit of time (`opt.ms`, 90 s);
- * the album is made with what is drawn by then. `opt.thumbs === false` — at once, no pictures.
+ * The rows of the album with the miniatures under the indicator of heavy operations (uikit/progress.js): «Снимаю картинки
+ * с моделей: 12 из 118», the button «Без картинок» and a limit of time (`opt.ms`, 90 s); the album is made with what is drawn
+ * by then. `opt.thumbs === false` — at once, no pictures.
  */
 async function specAlbumRowsReady(opt) {
   if (opt.thumbs === false) return (await albumSpecRowsThumbs({ thumbs: false })).rows;
-  let skip = false,
-    win = null,
-    timer = null;
-  const set = (d, t, ph) => {
-    const el = win && win.el && win.el.querySelector('#albThMsg');
-    if (el) el.textContent = ph === 'load' ? 'Загружаю модели…' : `Снимаю картинки с моделей: ${d} из ${t}`;
-    const pr = win && win.el && win.el.querySelector('#albThBar');
-    if (pr && t) pr.value = d / t;
-  };
-  // the window is shown only when the work is not instant
-  timer = setTimeout(() => {
-    win = openWindow({
-      id: 'albThDlg',
-      title: 'Альбом спецификации',
-      sub: 'Картинки для таблицы',
-      size: 'sm',
-      over: true,
-      body: '<p id="albThMsg">Снимаю картинки с моделей…</p><progress id="albThBar" max="1" value="0" style="width:100%"></progress>',
-      footer: [{ n: 'Без картинок', id: 'albThSkip', a: () => (skip = true) }]
-    });
-  }, 400);
+  let skip = false;
+  const job = progressStart('Альбом спецификации', { cancel: () => (skip = true), cancelText: 'Без картинок' });
+  const set = (d, t, ph) =>
+    job.step(
+      ph === 'load' || !t ? null : d / t,
+      ph === 'load' ? 'Загружаю модели…' : `Снимаю картинки с моделей: ${d} из ${t}`
+    );
   try {
     const r = await albumSpecRowsThumbs({ progress: set, stop: () => skip, ms: opt.ms });
     return r.rows;
   } finally {
-    clearTimeout(timer);
-    if (win) win.close();
+    job.done();
   }
 }
 /** Opens the specification album: the preview of its pages, printing / PDF, saving as HTML, the design. */

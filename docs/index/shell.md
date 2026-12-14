@@ -2,14 +2,14 @@
 
 Паспорт блока: `src/blocks/shell/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/app/boot.js (1064 строк)
+### src/app/boot.js (1085 строк)
 
 Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `xBoot` | 424 | — |  |
-| `uiHooks.redraw` | 892 | — |  |
+| `xBoot` | 434 | — |  |
+| `uiHooks.redraw` | 905 | — |  |
 
 ### src/ui/browser-panel.js (79 строк)
 
@@ -466,20 +466,20 @@ Questions about the saved project: what to do after a start that did not finish 
 | `uiHooks.saveStatus в initRecovery` | 88 | — |  |
 | `uiHooks.fileStatus в initRecovery` | 120 | — |  |
 
-### src/ui/responsive.js (477 строк)
+### src/ui/responsive.js (475 строк)
 
 Phones, tablets and laptops with a touchpad
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `respDetect` | 33 | — | Phone / tablet / desktop from the size and the pointer |
-| `wheelIsPad` | 56 | э | Is this wheel event a touchpad (two fingers) and not a mouse wheel? (view3d 1) |
-| `pad3` | 75 | э | Two fingers on a touchpad in 3D: orbit around the target (Shift — pan) (view3d 1) |
-| `syncAdvButtons` | 108 | — | Labels and aria of the folding buttons of the phone: «Дополнительно (N)» of the properties and «Проект / Агент» |
-| `initResponsive` | 126 | в | Wires the layout to the device |
-| `labelTables` | 441 | — | Phone: the cells of dialog tables get the names of their columns (data-l), so a table can be shown as cards — one card per row, «Автомат: C… |
-| `watchTables` | 452 | — |  |
-| `wheelModeMenu` | 466 | в | «Настройки» menu: wheel behaviour |
+| `respDetect` | 32 | — | Phone / tablet / desktop from the size and the pointer |
+| `wheelIsPad` | 55 | э | Is this wheel event a touchpad (two fingers) and not a mouse wheel? (view3d 1) |
+| `pad3` | 74 | э | Two fingers on a touchpad in 3D: orbit around the target (Shift — pan) (view3d 1) |
+| `syncAdvButtons` | 107 | — | Labels and aria of the folding buttons of the phone: «Дополнительно (N)» of the properties and «Проект / Агент» |
+| `initResponsive` | 125 | в | Wires the layout to the device |
+| `labelTables` | 439 | — | Phone: the cells of dialog tables get the names of their columns (data-l), so a table can be shown as cards — one card per row, «Автомат: C… |
+| `watchTables` | 450 | — |  |
+| `wheelModeMenu` | 464 | в | «Настройки» menu: wheel behaviour |
 
 ### src/ui/reveal.js (359 строк)
 

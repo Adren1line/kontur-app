@@ -220,7 +220,17 @@ import {
   vedSources,
   vedXlsx
 } from '../blocks/spec/index.js';
-import { esc, initFormGuard, log, openWindow, placeNear } from '../blocks/uikit/index.js';
+import {
+  esc,
+  initFormGuard,
+  loaderDone,
+  log,
+  openWindow,
+  placeNear,
+  progressStart,
+  progressState,
+  withProgress
+} from '../blocks/uikit/index.js';
 import {
   assetLines,
   dirty,
@@ -697,6 +707,9 @@ function xBoot() {
     furnModel,
     openFurnDraw,
     openWindow,
+    progressState,
+    progressStart,
+    withProgress,
     writeIFC,
     writeIFCAsync,
     parseIFC,
@@ -947,7 +960,11 @@ try {
 (async () => {
   await idb.open();
   // the vault first: what is stored is encrypted, a project password is asked before anything is read
-  if ((await vaultInit()) === 'locked') await vaultLockScreen();
+  // a screen of the start that asks the user ends the start-up screen first (uikit/progress.js loaderDone)
+  if ((await vaultInit()) === 'locked') {
+    loaderDone();
+    await vaultLockScreen();
+  }
   await agApiKeyLoad();
   const stored = (await idb.all('assets')) || [];
   let plainFiles = false;
@@ -1005,7 +1022,10 @@ try {
     crashed = localStorage.getItem(BOOT_KEY) != null;
     if (!document.hidden) localStorage.setItem(BOOT_KEY, String(Date.now()));
   } catch (_) {}
-  if (js && crashed && (await crashRecoveryScreen(js)) === 'empty') js = null;
+  if (js && crashed) {
+    loaderDone();
+    if ((await crashRecoveryScreen(js)) === 'empty') js = null;
+  }
   saveBoot();
   // a project stored in the clear by an earlier version is written again, encrypted
   if (legacy && vaultState.key) save();
@@ -1051,11 +1071,12 @@ try {
   document.fonts && document.fonts.ready.then(dirty);
   cin.focus({ preventScroll: true });
   loop();
-  // the first frame is drawn: this start is complete
+  // the first frame is drawn: this start is complete — the start-up screen fades out
   const bootDone = () => {
     try {
       localStorage.removeItem(BOOT_KEY);
     } catch (_) {}
+    loaderDone();
   };
   requestAnimationFrame(() => requestAnimationFrame(bootDone));
   try {

@@ -87,7 +87,7 @@
 | io | 2 | 6 / 27 | ок |
 | routing | 2 | 5 / 29 | ок |
 | spec | 2 | 8 / 23 | ок |
-| uikit | 2 | 32 / 88 | ок |
+| uikit | 2 | 32 / 92 | ок |
 | view2d | 2 | 24 / 78 | ок |
 | view3d | 2 | 13 / 60 | ок |
 | building | 3a | 15 / 108 | ок |
@@ -123,7 +123,7 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/app/boot.js` | 1064 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
+| `src/app/boot.js` | 1085 | Start-up: wires all UI modules to the page (init* functions in load order), restores the autosaved project, exposes the debug handle |
 | `src/ui/browser-panel.js` | 79 | Project browser panel |
 | `src/ui/catalog.js` | 388 | Catalogue dialog: items, thumbnails, prices, insertion |
 | `src/ui/command-line.js` | 281 | Command line: log, prompt, input parsing, history |
@@ -148,7 +148,7 @@
 | `src/ui/profiles-dialog.js` | 589 | Profiles dialog |
 | `src/ui/properties.js` | 815 | Properties panel of the selection |
 | `src/ui/recovery-ui.js` | 145 | Questions about the saved project: what to do after a start that did not finish (a hang while drawing the first frame), what to do when the same project is ope… |
-| `src/ui/responsive.js` | 477 | Phones, tablets and laptops with a touchpad |
+| `src/ui/responsive.js` | 475 | Phones, tablets and laptops with a touchpad |
 | `src/ui/reveal.js` | 359 | The circular reveal of the side menus: a panel opens as a circle that grows from the button that called it (`clip-path: circle(R at x y)`) and closes by the re… |
 | `src/ui/rot-widget.js` | 148 | Corner widget of the screen rotation: a compact plaque in the bottom-right corner of the plan field (and of the active viewport window of a sheet) with the com… |
 | `src/ui/screen-hide.js` | 140 | On-screen visibility of single objects: «Скрыть выделенное», «Скрыть остальное», «Скрыть всё», «Вернуть всё» and «Показать выделенное» (zoom to the selection)… |
@@ -168,7 +168,7 @@
 | `src/ui/wall-types-dialog.js` | 781 | Wall types dialog |
 | `src/ui/workspaces.js` | 538 | Workspaces (which tools are shown), tooltips, help texts, flyouts |
 
-Итого: 44 модулей, 17213 строк.
+Итого: 44 модулей, 17232 строк.
 <!-- auto:end -->
 
 ## Инварианты

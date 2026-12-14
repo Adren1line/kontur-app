@@ -13,7 +13,7 @@ import { numSane } from '../../core/sanity.js';
 import { makeThumb, openCatalog } from '../../ui/catalog.js';
 import { ASSETS, assetGeomInfo, idb, normalizeAsset, saveAsset } from '../catalog/index.js';
 import { mkInsert, startCmd } from '../commands/index.js';
-import { esc, log, openWindow } from '../uikit/index.js';
+import { esc, log, openWindow, progressStart } from '../uikit/index.js';
 import { zoomExtents } from '../view2d/index.js';
 import { camTo, is3D } from '../view3d/index.js';
 import { openCadImport } from './cad-export.js';
@@ -31,22 +31,25 @@ export function pickFile(accept, target) {
   fi.value = '';
   fi.click();
 }
-/** Shows the busy window with the text t (an empty text hides it); onCancel adds the «Отмена» button. */
-export function busy(t, onCancel) {
-  $('#busy').hidden = !t;
-  if (t) $('#busytxt').textContent = t;
-  let b = $('#busyCancel');
-  if (t && onCancel) {
-    if (!b) {
-      b = document.createElement('button');
-      b.id = 'busyCancel';
-      b.className = 'btn';
-      b.textContent = 'Отмена';
-      $('#busytxt').parentNode.appendChild(b);
-    }
-    b.hidden = false;
-    b.onclick = onCancel;
-  } else if (b) b.hidden = true;
+/** The operation of the indicator opened by `busy` (one at a time). */
+let busyJob = null;
+/**
+ * Shows the indicator of a heavy operation with the text t (an empty text ends it); onCancel adds the «Отмена» button,
+ * `frac` (0…1) — the share done, `label` — the line under the name. A thin wrapper over the common indicator `progressStart` (uikit/progress.js): it appears
+ * only when the operation lasts longer than PROG_DELAY.
+ */
+export function busy(t, onCancel, frac, label) {
+  if (!t) {
+    if (busyJob) busyJob.done();
+    busyJob = null;
+    return;
+  }
+  if (!busyJob || !busyJob.open) busyJob = progressStart(t, { cancel: onCancel });
+  else {
+    busyJob.cancel = onCancel || null;
+    busyJob.title(t);
+  }
+  busyJob.step(frac == null ? null : frac, label == null ? '' : label);
 }
 /** Opens (rebuilds) the import window #impdlg: the title, the form body, «Импортировать» (runs `go`) and «Отмена» in the footer; returns the window handle. */
 export function openImportWindow(title, body, go) {
@@ -177,7 +180,7 @@ async function runImport() {
     if (ext === 'ifc' || ext === 'ifczip') {
       const text = ext === 'ifczip' ? await unzipIFC(await readFile(f, false)) : await readFile(f, true);
       busy('Разбираю IFC…');
-      const els = await parseIFC(text, t => busy('Разбираю IFC… ' + t));
+      const els = await parseIFC(text, (t, f) => busy('Разбираю IFC…', null, f, t));
       if (!els.length) throw new Error('В файле не нашлось элементов с геометрией, которую умеет читать импорт.');
       if (mode === 'project') {
         const all = els.filter(e => !e.void).flatMap(e => e.meshes);

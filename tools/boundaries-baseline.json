@@ -163,7 +163,7 @@
   "cycle|src/blocks/view3d/build.js|routing": 6,
   "cycle|src/blocks/view3d/build.js|shell": 1,
   "cycle|src/blocks/view3d/build.js|spec": 1,
-  "cycle|src/blocks/view3d/build.js|uikit": 2,
+  "cycle|src/blocks/view3d/build.js|uikit": 3,
   "cycle|src/blocks/view3d/build.js|view2d": 5,
   "cycle|src/blocks/view3d/build.js|views": 4,
   "cycle|src/blocks/view3d/cutaway.js|building": 17,

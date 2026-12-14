@@ -2466,5 +2466,15 @@
     "building",
     "view3d",
     "geometry"
+  ],
+  "1360-boot-loader-browser.test.js": [
+    "shell",
+    "uikit"
+  ],
+  "1361-progress-indicator-browser.test.js": [
+    "uikit",
+    "io",
+    "views",
+    "view3d"
   ]
 }

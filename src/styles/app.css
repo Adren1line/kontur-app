@@ -1706,15 +1706,94 @@ details.ps dl {
   font-size: 12px;
   color: var(--muted);
 }
+/* the indicator of heavy operations (uikit/progress.js): graphite over the page, the mark of the program, the name, the bar;
+   .kp-passive — a small plate at the bottom that takes no input (the 3D rebuild) */
+#busy.kprog {
+  z-index: 2147482000;
+  /* no blur behind: a blurred page is redrawn on every frame of the bar (twice slower thumbnails on a software renderer) */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(42, 42, 42, 0.4);
+  color: #fff;
+  color-scheme: dark;
+}
+#busy.kprog.kp-passive {
+  background: none;
+  pointer-events: none;
+  place-items: end center;
+}
 .busybox {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 18px 22px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  min-width: 260px;
+  gap: 0;
+  box-sizing: border-box;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 30px 24px 26px;
+  border-radius: 14px;
+  background: #2a2a2a;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  font-family: 'Montserrat', 'Segoe UI Light', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+}
+.kp-passive .busybox {
+  margin-bottom: calc(64px + env(safe-area-inset-bottom));
+  flex-direction: row;
+  gap: 12px;
+  width: auto;
+  min-width: 0;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  background: rgba(42, 42, 42, 0.92);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+.kp-mark .kl-mark {
+  width: 44px;
+  height: 44px;
+}
+.kp-passive .kp-mark .kl-mark {
+  width: 22px;
+  height: 22px;
+}
+#busytxt {
+  margin-top: 18px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.kp-passive #busytxt {
+  margin: 0;
+  font-size: 12px;
+}
+.kp-sub {
+  margin-top: 6px;
+  min-height: 1.3em;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+.kp-passive .kp-sub {
+  display: none;
+}
+.kp-bar {
+  margin-top: 14px;
+  width: 220px;
+}
+.kp-passive .kp-bar {
+  margin: 0;
+  width: 90px;
+}
+.kp-bar:not(.kp-ind) > i {
+  animation: none;
+  transform: none;
+  width: 0;
+  transition: width 0.2s ease;
+}
+#busyCancel {
+  margin-top: 20px;
 }
 .spin {
   width: 18px;
@@ -3502,7 +3581,9 @@ label.ck {
   position: absolute;
   left: 6px;
   bottom: 4px;
-  font: 600 11px/1 system-ui, sans-serif;
+  font:
+    600 11px/1 system-ui,
+    sans-serif;
   color: #fff;
   text-shadow: 0 0 3px #000;
 }

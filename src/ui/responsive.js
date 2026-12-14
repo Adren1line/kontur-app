@@ -20,7 +20,6 @@ import { $, INPUT, cin } from '../core/env.js';
 import { undo } from '../core/history.js';
 import { selClear } from '../core/model-api.js';
 import { cmdDialog, submit } from './command-line.js';
-import { initHScroll } from './hscroll.js';
 import { escape } from './keyboard.js';
 import { menubarState, openMenu, syncBurger } from './menubar.js';
 import { revealCircle } from './reveal.js';
@@ -391,7 +390,6 @@ export function initResponsive() {
     ).join('');
   const host = $('#stage') || document.body;
   host.appendChild(bar);
-  initHScroll(bar, '', 'x');
   bar.addEventListener('click', ev => {
     const b = ev.target.closest('[data-sb]');
     if (!b) return;

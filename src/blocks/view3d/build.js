@@ -60,7 +60,7 @@ import { DEF_MODS, LCD, blkMeshes, defBlk, lightMesh, panelMeshes, wireColor, wi
 import { ductBody3, ductDetails3, ductPath3, flexBuild, hvShade, penetrationMesh } from '../hvac/index.js';
 import { DEVK, devF, ductW, rgbHex, sizeWH, sysOf } from '../routing/index.js';
 import { renderSpec } from '../spec/index.js';
-import { esc, log } from '../uikit/index.js';
+import { esc, log, progressStart } from '../uikit/index.js';
 import { leafColor, offsetLine, resize, selChanged, stopPos } from '../view2d/index.js';
 import { bindCats, catsUI, sceneVis, vwExtra } from '../views/index.js';
 import { batchBegin } from './batch.js';
@@ -848,7 +848,10 @@ function sync3DNext(tok, paint) {
     if (fired || tok !== s3Tok) return;
     fired = true;
     if (V3.inited && is3D()) sync3DPass(S3_SLICE, tok);
-    else s3Busy = false;
+    else {
+      s3Busy = false;
+      s3ProgEnd();
+    }
   };
   if (!paint) return void setTimeout(go, 0);
   // after the next paint; the timer is the fallback for a hidden tab (no frames there)
@@ -875,13 +878,31 @@ function sync3DPass(budget, tok) {
     if (!s3Busy) s3Stat.open = false;
   }
 }
+/** The operation of the indicator of heavy operations (uikit/progress.js) while a sliced pass builds: a small plate that takes no input. */
+let s3Job = null;
+/**
+ * Shows the share of the elements of the project passed by the sliced build (the plate appears only when the build lasts).
+ * The bar never goes back: a pass restarted by an edit starts from the beginning of the list, but what is built is kept.
+ */
+function s3Prog(f) {
+  if (!s3Job) s3Job = progressStart('Строю 3D-модель', { passive: true });
+  s3Job.step(f == null ? null : Math.max(s3Job.frac || 0, f));
+}
+/** Ends the plate of the 3D build. */
+function s3ProgEnd() {
+  if (s3Job) s3Job.done();
+  s3Job = null;
+}
 /** Elements whose 3D model failed, by id → the cache key it failed with (so a broken element is not rebuilt every pass). */
 const s3Failed = new Map();
 /** One pass of the 3D build: new and changed elements within the time budget (a part of sync3DPass). */
 function sync3DPass0(budget, tok, t0) {
   const seen = new Set();
-  let more = false;
+  let more = false,
+    idx = -1,
+    miss = -1;
   for (const e of S.ents) {
+    idx++;
     const L = layerOf(e);
     if (!L) continue;
     const k0 = key3(e);
@@ -895,6 +916,7 @@ function sync3DPass0(budget, tok, t0) {
     if (!o || o.key !== k) {
       if (performance.now() - t0 > budget) {
         more = true;
+        if (miss < 0) miss = idx;
         if (!o) continue;
       } else {
         if (o) {
@@ -949,10 +971,12 @@ function sync3DPass0(budget, tok, t0) {
       applyClip();
       req3();
     }
+    s3Prog(S.ents.length ? miss / S.ents.length : null);
     sync3DNext(tok, paint);
     return;
   }
   s3Busy = false;
+  s3ProgEnd();
   try {
     sync3DLevels(seen);
   } catch (err) {

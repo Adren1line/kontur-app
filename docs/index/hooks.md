@@ -12,7 +12,7 @@
 | 10 | (встроена) | src/blocks/view2d/render.js:2419 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
-| 40 | (встроена) | src/blocks/view3d/build.js:1338 | view3d |
+| 40 | (встроена) | src/blocks/view3d/build.js:1362 | view3d |
 | 60 | (встроена) в initScreenHide | src/ui/screen-hide.js:136 | shell |
 
 ## guardChange
@@ -119,7 +119,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:31) | src/blocks/views/pic-store.js:36 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:892 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:905 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -135,7 +135,7 @@
 | `uiHooks.sheetSel` | (встроена) | src/blocks/views/sheet-ui.js:758 | views | shell 1 |
 | `uiHooks.sheetUp` | (встроена) | src/blocks/views/sheet-ui.js:676 | views | shell 1 |
 | `uiHooks.sheetZoom` | (встроена) | src/blocks/views/sheet-ui.js:450 | views | shell 1 |
-| `uiHooks.specAlbum` | openSpecAlbum (src/blocks/views/album-ui.js:405) | src/blocks/views/album-ui.js:429 | views | spec 1 |
+| `uiHooks.specAlbum` | openSpecAlbum (src/blocks/views/album-ui.js:408) | src/blocks/views/album-ui.js:432 | views | spec 1 |
 | `uiHooks.stageBind` | stageBind (src/blocks/drafting/stages.js:241) | src/blocks/drafting/stages.js:328 | drafting | shell 1 |
 | `uiHooks.stageBtn` | stageBtn (src/blocks/drafting/stages.js:331) | src/blocks/drafting/stages.js:467 | drafting | shell 1 |
 | `uiHooks.stageCapture` | stageCapture (src/blocks/drafting/stages.js:53) | src/blocks/drafting/stages.js:58 | drafting | views 1 |
@@ -151,8 +151,8 @@
 | `uiHooks.vpFit` | winFitHook (src/blocks/views/sheet-win.js:268) | src/blocks/views/sheet-win.js:281 | views | view2d 1 |
 | `uiHooks.vpView` | winSync (src/blocks/views/sheet-win.js:172) | src/blocks/views/sheet-win.js:280 | views | view2d 1 |
 | `uiHooks.vrOn` | (встроена) | src/blocks/views/ar/vr.js:83 | views | views 1 |
-| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2613 | views | shell 1 |
-| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2689 | views | shell 1 |
+| `uiHooks.wsPanel` | (встроена) | src/blocks/views/sheet-ui.js:2643 | views | shell 1 |
+| `uiHooks.wsSet` | (встроена) | src/blocks/views/sheet-ui.js:2719 | views | shell 1 |
 | `uiHooks.zoneOps` | ZONE_OP (src/blocks/building/walls/zone-tools.js:21) | src/blocks/building/walls/zone-tools.js:106 | building | building 1, furniture 1 |
 | `uiHooks.zoneOutlineAt` | zoneOutlineAt (src/blocks/building/walls/zone-tools.js:76) | src/blocks/building/walls/zone-tools.js:105 | building | building 1, furniture 1 |
 

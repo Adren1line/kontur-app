@@ -1056,6 +1056,46 @@
       "from": "docs/NAVIGATION.md, «Готовые ответы»"
     },
     {
+      "id": "nav-shell-boot-loader",
+      "target": {
+        "kind": "block",
+        "name": "shell"
+      },
+      "title": "Экран загрузки: где показывается и когда снимается",
+      "when": "Экран загрузки программы (загрузка, boot, init, старт, «скелет» интерфейса при загрузке)",
+      "where": "src/index.html (`#kload` — первый элемент body, стили `#kloadCss` в head, сторож-скрипт после него), src/blocks/uikit/progress.js (`loaderDone`), src/app/boot.js (`bootDone` после первого кадра; перед `vaultLockScreen` и `crashRecoveryScreen`), tools/build.js (`<!--__KVER__-->` ← `APP_VER`)",
+      "how": "Загрузчик — разметка и стили в index.html до всех скриптов (графит #2a2a2a, знак SVG `.kl-mark`: плашка `.kl-plate` + круг `.kl-dot`, «КОНТУР», версия, полоса `.kl-bar`), поэтому голый каркас интерфейса `#app` не виден. Снимает его `loaderDone()` (класс `kl-out` — затухание 0,28 с, ввод не берёт; затем `hidden`; ставит `html[data-kready]`). Экран старта, который спрашивает пользователя (пароль хранилища, восстановление после сбоя), сначала вызывает `loaderDone()`. Сторож-скрипт: нет `data-kready` через 25 с (или через 4 с после необработанной ошибки / отказа промиса) — текст ошибки и кнопка «Обновить». Скрипт инлайн, хэш в CSP считает build.js сам. `prefers-reduced-motion` — без анимаций. Знак `.kl-mark` копирует индикатор `#busy` (uikit/progress.js). Тест 1360",
+      "tests": [
+        "1360-boot-loader-browser.test.js"
+      ],
+      "rules": [
+        "CSP не ослаблять: без 'unsafe-inline' в script-src, без внешних шрифтов",
+        "знак — только SVG, без растра"
+      ],
+      "nav": true,
+      "from": "docs/NAVIGATION.md, «Готовые ответы»"
+    },
+    {
+      "id": "nav-uikit-progress",
+      "target": {
+        "kind": "block",
+        "name": "uikit"
+      },
+      "title": "Индикатор хода тяжёлой операции (импорт, 3D, листы, альбом, выгрузка)",
+      "when": "Долгая операция должна показывать ход: импорт, пересборка 3D, комплект листов, альбом, выгрузка файла",
+      "where": "src/blocks/uikit/progress.js (`progressStart`, `withProgress`, `progressYield`, `progressState`), окно `#busy` в src/index.html, стили `#busy.kprog` в src/styles/app.css; обёртка `busy(t, onCancel, frac, label)` — src/blocks/io/import.js",
+      "how": "`withProgress('Название', async job => { … job.step(доля 0…1 | null, 'подпись'); await progressYield(); … }, { cancel })` — окно появляется, только если операция длится дольше `PROG_DELAY` (300 мс); `cancel` добавляет «Отмена» (`cancelText` — своя надпись); ошибка снимает индикатор и пишет «<название>: ошибка — …» в командную строку. Синхронную долгую работу делить на шаги с `await progressYield()` между ними (после кадра, когда окно на экране). `passive: true` — плашка внизу, не закрывает поле и не берёт ввод (3D: `s3Prog` в view3d/build.js). Подключено: импорт IFC / GLB / OBJ / .kontur / библиотека / DXF-DWG (через `busy`), выгрузка IFC (доля), комплект листов (`setHTMLSteps`, sheet-ui.js), альбом листов (`albumSheetsDoc` с `o.job`), альбом спецификации (картинки, «Без картинок»), пересборка 3D. Тест 1361",
+      "tests": [
+        "1361-progress-indicator-browser.test.js"
+      ],
+      "rules": [
+        "своё окно прогресса не строить — только progressStart / withProgress",
+        "результат операции при разбиении на шаги не меняется"
+      ],
+      "nav": true,
+      "from": "docs/NAVIGATION.md, «Готовые ответы»"
+    },
+    {
       "id": "finishes-task-1",
       "target": {
         "kind": "block",

@@ -248,7 +248,7 @@ IFC4 export: the model with its spatial structure (project → site → building
 | `ifcSmallToggle` | 865 | э | Menu command: switches the «without small details» mode of the IFC export on or off and says which it is now (shell 1) |
 | `saveIFC` | 876 | э | Menu command: the IFC file of the whole project (zipped = the «.ifczip» archive, several times smaller) (shell 1) |
 
-### src/blocks/io/ifc.js (1074 строк)
+### src/blocks/io/ifc.js (1076 строк)
 
 IFC (STEP) parser for importing models
 
@@ -261,20 +261,20 @@ IFC (STEP) parser for importing models
 | `ifcCat` | 207 | — |  |
 | `parseIFC` | 231 | э | (shell 1) |
 
-### src/blocks/io/import.js (326 строк)
+### src/blocks/io/import.js (329 строк)
 
 Import dialog and file reading (IFC, glTF/GLB, OBJ)
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `pickFile` | 27 | э | (shell 3, commands 1) |
-| `busy` | 35 | в | Shows the busy window with the text t (an empty text hides it); onCancel adds the «Отмена» button |
-| `openImportWindow` | 52 | в | Opens (rebuilds) the import window #impdlg: the title, the form body, «Импортировать» (runs `go`) and «Отмена» in the footer; returns the w… |
-| `openImport` | 67 | — |  |
-| `readFile` | 116 | э | (shell 1) |
-| `meshesFromObject` | 124 | — |  |
-| `runImport` | 165 | — |  |
-| `initImport` | 321 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
+| `busy` | 41 | в | Shows the indicator of a heavy operation with the text t (an empty text ends it); onCancel adds the «Отмена» button, `frac` (0…1) — the sha… |
+| `openImportWindow` | 55 | в | Opens (rebuilds) the import window #impdlg: the title, the form body, «Импортировать» (runs `go`) and «Отмена» in the footer; returns the w… |
+| `openImport` | 70 | — |  |
+| `readFile` | 119 | э | (shell 1) |
+| `meshesFromObject` | 127 | — |  |
+| `runImport` | 168 | — |  |
+| `initImport` | 324 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
 ### src/blocks/io/index.js (10 строк)
 

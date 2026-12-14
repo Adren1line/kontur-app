@@ -896,7 +896,7 @@ export function saveIFC(zipped = false) {
         name: T.object || (S.x && S.x.title) || base,
         small,
         cancel: () => stop,
-        progress: p => busy(`Готовлю IFC… ${Math.round((100 * p.done) / p.total)} %`, cancel)
+        progress: p => busy('Готовлю IFC…', cancel, p.total ? p.done / p.total : null)
       });
       if (!r) return log('Выгрузка IFC отменена');
       const { text, stats } = r;

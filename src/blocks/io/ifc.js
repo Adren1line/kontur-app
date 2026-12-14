@@ -987,7 +987,9 @@ export async function parseIFC(text, progress) {
   let n = 0;
   const ids = [...recs.keys()];
   const filledSet = new Set(fillOf.values());
+  let k = 0;
   for (const id of ids) {
+    k++;
     const r = recs.get(id);
     const isVoid = (r.t === 'IFCOPENINGELEMENT' || r.t === 'IFCOPENINGSTANDARDCASE') && voidHost.has(id);
     if ((IFC_SKIP.has(r.t) && !isVoid) || !r.raw.startsWith("('")) continue;
@@ -1055,7 +1057,7 @@ export async function parseIFC(text, progress) {
     n++;
     // give the page back every ~40 ms (a fixed count of elements can be seconds of work when the elements are heavy)
     if (performance.now() - tYield > 40) {
-      progress && progress(`Элементов: ${n}`);
+      progress && progress(`Элементов: ${n}`, k / ids.length);
       await new Promise(res => setTimeout(res, 0));
       tYield = performance.now();
     }

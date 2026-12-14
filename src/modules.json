@@ -60,6 +60,7 @@
   "blocks/io/kontur-format",
   "blocks/uikit/dom",
   "blocks/uikit/messages",
+  "blocks/uikit/progress",
   "blocks/uikit/forms",
   "ui/forms",
   "blocks/building/structure/structure",

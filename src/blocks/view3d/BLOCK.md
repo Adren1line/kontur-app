@@ -128,7 +128,7 @@
 | commands | 2 | 4 / 15 | мимо depends |
 | routing | 2 | 2 / 7 | мимо depends |
 | spec | 2 | 1 / 1 | мимо depends |
-| uikit | 2 | 3 / 4 | ок |
+| uikit | 2 | 3 / 5 | ок |
 | view2d | 2 | 4 / 13 | мимо depends |
 | building | 3a | 5 / 54 | мимо depends, выше слоем |
 | drafting | 3a | 1 / 1 | мимо depends, выше слоем |
@@ -146,7 +146,7 @@
 | depends | импорт мимо depends | 29 / 125 | 11 / 31 |
 | layer | импорт из более высокого слоя | 15 / 82 | — |
 | type | проверка чужого типа | 21 / 32 | — |
-| cycle | обратные рёбра циклов | 32 / 129 | — |
+| cycle | обратные рёбра циклов | 32 / 130 | — |
 
 ## События
 
@@ -159,7 +159,7 @@
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
 | `src/blocks/view3d/batch.js` | 390 | Static merge of small meshes for the main 3D view (lod2): many small objects of the same material in one area are drawn as ONE mesh, so that a villa costs hund… |
-| `src/blocks/view3d/build.js` | 1338 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
+| `src/blocks/view3d/build.js` | 1362 | Builds three.js objects for entities and keeps the 3D scene in sync with the model |
 | `src/blocks/view3d/cutaway.js` | 382 | 3D cutaway (walls between camera and view centre drop to a low stub; columns and beams across the cut are clipped and capped, a beam wholly above the cut is hi… |
 | `src/blocks/view3d/flow-fx.js` | 880 | Подсветка пути и анимация течения в 3D (и в AR, где корень модели лежит в калиброванной группе): путь выделенной трубы или провода (`FlowPath` блока routing, б… |
 | `src/blocks/view3d/gl-pool.js` | 195 | Registry of the WebGL renderers of the page |
@@ -172,7 +172,7 @@
 | `src/blocks/view3d/section-caps.js` | 674 | Section caps for clipped 3D (WebGL): where a clipping plane cuts a solid, the cut is closed with a fill instead of an empty shell |
 | `src/blocks/view3d/surface.js` | 283 | Materials of the surfaces with a texture: procedural pictures drawn on a canvas (no files, cached by key, light), the finish (matt / semi-matt / gloss — roughn… |
 
-Итого: 13 модулей, 5762 строк.
+Итого: 13 модулей, 5786 строк.
 <!-- auto:end -->
 
 ## Инварианты

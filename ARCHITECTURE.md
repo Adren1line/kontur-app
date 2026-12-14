@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.222 — kload, uikit/progress
+
+`index.html` — `#kload` первым элементом `body`, стили в `<head>`, сторож-скрипт (хэш вносит сборка в CSP); `app/boot.js` → `loaderDone()` после первого кадра. `blocks/uikit/progress.js` — `progressStart`, `withProgress`, `progressYield`, `progressState`; `#busy` переделан, `busy()` в `io/import.js` — обёртка; `views/sheet-ui.js` — `setHTMLSteps`; `view3d/build.js` — пассивная плашка. `ui/responsive.js` — без `initHScroll` на `#selBar`. Тесты 1360, 1361.
+
 ## v59.221 — cutRun lite, phone selbar
 
 `core/mesh.js` → `cutRun`: в лёгкой сборке (`meshState.lite`) одно простое тело без lod вместо пары 'n'/'f' (хук `nav-geometry-lite-lod`). `ui/responsive.js` — кнопки `hidesel`, `hideoth`, `hideoff` в мобильной панели выбора, панель прокручивается `initHScroll`; `styles/zz-touch.css`. Тесты 1340, 1341, 1350; дополнены 1300, 1320.

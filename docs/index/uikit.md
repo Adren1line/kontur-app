@@ -39,7 +39,7 @@ Building blocks of property panels: rows and groups, forms bound to paths in an 
 | `cGrp` | 221 | э | (building 2, electrical 2, routing 1, shell 1) |
 | `cR` | 223 | э | (building 9, electrical 6, furniture 5, hvac 5, plumbing 4, network 3, finishes 2, heating 1, routing 1, shell 1, views 1) |
 
-### src/blocks/uikit/index.js (25 строк)
+### src/blocks/uikit/index.js (26 строк)
 
 Публичный API блока uikit; генерируется tools/imports.js — не править вручную
 
@@ -61,6 +61,23 @@ One way to put a floating list (drop-down, menu, panel) on the screen so that it
 |---|---|---|---|
 | `fitPop` | 17 | э | Fits an already positioned (position: fixed) element into the window and returns its final box (shell 2, plumbing 1) |
 | `placeNear` | 65 | э | Opens `el` under (or above) the element `anchor`; see fitPop (shell 2) |
+
+### src/blocks/uikit/progress.js (175 строк)
+
+The one indicator of heavy operations (import, the 3D rebuild, sets of drawings and albums, export) and the end of the start-up screen: the mark of the program…
+
+| Имя | Строка | Экспорт | Описание |
+|---|---|---|---|
+| `progressState` | 15 | э | The state of the indicator: the open operations (the last one is shown), the timer of the delay, shown or not; `log` — the history of what… (shell 1) |
+| `progressStart` | 23 | э | Starts an operation of the indicator: `title` — its name; `o.cancel` — a function that stops it (adds the «Отмена» button, `o.cancelText` —… (io 1, shell 1, view3d 1, views 1) |
+| `progressStep` | 47 | — | Moves the bar of an operation: `f` — the share done (0…1), null — unknown (a running stripe); `label` — the line under the name |
+| `progressDone` | 55 | — | Ends an operation; the indicator goes away when no operation is left (at once, without a fade) |
+| `progressShow` | 70 | — | Shows the window after the delay, when an operation is still open |
+| `progressMark` | 78 | — | The mark of the program in the window: a copy of the SVG of the start-up screen (one drawing of the mark in the page) |
+| `progressPaint` | 84 | — | Draws the window from the last open operation: the name, the line, the bar, the «Отмена» button |
+| `progressYield` | 128 | э | Lets the page breathe between the steps of a long operation: when the indicator is on screen — after the next frame (the bar really moves;… (views 2) |
+| `withProgress` | 147 | э | Runs an async operation under the indicator: `fn(job)` gets the operation (`job.step(share, label)`); the indicator goes away at the end, a… (views 2, shell 1) |
+| `loaderDone` | 165 | э | Ends the start-up screen `#kload` (index.html): the program is ready — after the first frame of the plan, or before a screen of the start t… (shell 1) |
 
 ### src/blocks/uikit/window.js (198 строк)
 

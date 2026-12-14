@@ -184,7 +184,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | commands | 2 | 9 / 17 | ок |
 | routing | 2 | 1 / 2 | ок |
 | spec | 2 | 4 / 27 | ок |
-| uikit | 2 | 18 / 43 | ок |
+| uikit | 2 | 18 / 48 | ок |
 | view2d | 2 | 14 / 52 | ок |
 | view3d | 2 | 10 / 58 | ок |
 | building | 3a | 12 / 56 | ок |
@@ -221,7 +221,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 |---|---|---|
 | `src/blocks/views/album-model.js` | 400 | Album design (оформление альбома) as data: the brand of the title page, the bands and the stamp of the «Альбом» sheet template (studio, object, album type line… |
 | `src/blocks/views/album-render.js` | 321 | Markup of the album pages (HTML, millimetres): the title page (background picture between two bands, three centred lines, programs and revision / date in the b… |
-| `src/blocks/views/album-ui.js` | 434 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
+| `src/blocks/views/album-ui.js` | 437 | Windows of the album design: the editor «Оформление альбома…» (fields on the left, live preview of the title, the contents and a sheet on the right, pictures b… |
 | `src/blocks/views/ar/ar-focus.js` | 181 | Объект «под перекрестием» в AR: луч из центра камеры по сцене модели находит элемент, он подсвечивается (hover-fx блока view3d), внизу экрана плашка с название… |
 | `src/blocks/views/ar/ar-notes.js` | 425 | Заметки с объекта |
 | `src/blocks/views/ar/ar.js` | 1755 | Дополненная реальность в браузере телефона, без приложений и сервера |
@@ -239,7 +239,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/sheet-model.js` | 344 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
 | `src/blocks/views/sheet-pic.js` | 728 | The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img` of the program): a loaded picture or a render of the 3D view in a frame with a title and a… |
 | `src/blocks/views/sheet-render.js` | 1278 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
-| `src/blocks/views/sheet-ui.js` | 2747 | Раздел «Проект»: sheet mode in the main canvas |
+| `src/blocks/views/sheet-ui.js` | 2777 | Раздел «Проект»: sheet mode in the main canvas |
 | `src/blocks/views/sheet-win-ui.js` | 212 | Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг… |
 | `src/blocks/views/sheet-win.js` | 380 | Windows of sheet viewports «as in AutoCAD»: the content of a viewport (a plan, a camera view, an inserted drawing) has a centre, a scale and an angle that are… |
 | `src/blocks/views/soft3d.js` | 1481 | Software renderer of the model for sheet viewports (sections, elevations, 3D views): the geometry is collected as raw meshes from the element builders (view3d/… |
@@ -251,7 +251,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 31 модулей, 17387 строк.
+Итого: 31 модулей, 17420 строк.
 <!-- auto:end -->
 
 ## Инварианты

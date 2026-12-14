@@ -19,7 +19,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/uikit/index.js` (26 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 26) используются только внутри блока.
+Точка входа блока — `src/blocks/uikit/index.js` (31 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (0 из 31) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -47,6 +47,11 @@
 | `log` | `src/blocks/uikit/messages.js` | shell (25), building (19), views (10), drafting (9), electrical (7), finishes (7), io (7), plumbing (6), furniture (5), hvac (5), network (3), view3d (3), commands (2), spec (2), catalog (1), checks (1), heating (1), view2d (1) |
 | `fitPop` | `src/blocks/uikit/popfit.js` | shell (2), plumbing (1) |
 | `placeNear` | `src/blocks/uikit/popfit.js` | shell (2) |
+| `loaderDone` | `src/blocks/uikit/progress.js` | shell (1) |
+| `progressStart` | `src/blocks/uikit/progress.js` | io (1), shell (1), view3d (1), views (1) |
+| `progressState` | `src/blocks/uikit/progress.js` | shell (1) |
+| `progressYield` | `src/blocks/uikit/progress.js` | views (2) |
+| `withProgress` | `src/blocks/uikit/progress.js` | views (2), shell (1) |
 | `openWindow` | `src/blocks/uikit/window.js` | shell (14), views (8), io (5), furniture (4), building (3), finishes (3), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |
 | `paperCss` | `src/blocks/uikit/window.js` | building (1), finishes (1) |
 
@@ -57,7 +62,7 @@
 | Блок | Слой | Импортов | Состояние |
 |---|---|---|---|
 | geometry | 0 | 1 / 4 | ок |
-| kernel | 0 | 3 / 4 | ок |
+| kernel | 0 | 4 / 5 | ок |
 | model | 1 | 1 / 4 | ок |
 
 ## Нарушения границ
@@ -66,7 +71,7 @@
 
 | Вид | Что | Исходящие | Входящие |
 |---|---|---|---|
-| cycle | обратные рёбра циклов | — | 4 / 5 |
+| cycle | обратные рёбра циклов | — | 4 / 6 |
 
 ## События
 
@@ -80,12 +85,13 @@
 |---|---|---|
 | `src/blocks/uikit/dom.js` | 20 | Generic DOM and text helpers for property forms: HTML escaping, colour check |
 | `src/blocks/uikit/forms.js` | 223 | Building blocks of property panels: rows and groups, forms bound to paths in an element, option lists |
-| `src/blocks/uikit/index.js` | 25 | Публичный API блока uikit; генерируется tools/imports.js — не править вручную |
+| `src/blocks/uikit/index.js` | 26 | Публичный API блока uikit; генерируется tools/imports.js — не править вручную |
 | `src/blocks/uikit/messages.js` | 19 | Messages to the user: the command-line log (last three lines) |
 | `src/blocks/uikit/popfit.js` | 67 | One way to put a floating list (drop-down, menu, panel) on the screen so that it never leaves the window: it opens under the anchor or above it (where there is… |
+| `src/blocks/uikit/progress.js` | 175 | The one indicator of heavy operations (import, the 3D rebuild, sets of drawings and albums, export) and the end of the start-up screen: the mark of the program… |
 | `src/blocks/uikit/window.js` | 198 | The common frame of inner windows (docs/UI-LAYOUT.md, «Внутренние окна»): `openWindow` builds the backdrop, the frame, the header (title, subtitle, up to three… |
 
-Итого: 6 модулей, 552 строк.
+Итого: 7 модулей, 728 строк.
 <!-- auto:end -->
 
 ## Инварианты
@@ -97,6 +103,7 @@
 - Цвета окон — только переменные тем (`--win-bg`, `--win-head`, `--win-shadow`, `--ok`, `--warn`, `--scene` и общие); слои — `--z-win`, `--z-win2`, `--z-pop`. Значения переменных заданы для каждой темы в `FRAME` (ui/theme.js).
 - Идентификатор окна уникален во всей программе: повтор `id` у двух окон ломает выборку `$('#…')` (так «Этажи» показывали каркас «Раскладки»).
 - Чертежи внутри окон (бумага, схемы) цветов тем не получают.
+- Индикатор долгих операций один — `#busy` (uikit/progress.js); операции открывают его через `progressStart` / `withProgress` (или обёртку `busy` блока io), отдельные окна «Подождите…» не строятся. Знак в нём — копия SVG экрана загрузки `#kload`.
 - Код `window.js` в сборке стоит после стартового кода (`app/boot.js`): `openWindow` нельзя вызывать при старте из `init…()`, окно строится при первом открытии (так сделаны «Каталог», «Проектные виды», «Свои модели изделий»); построенное окно не пересобирается, а показывается снятием `hidden`.
 - Стили окон по группам лежат в `src/styles/zz-windows-*.css` (каталог и виды — `zz-windows-catalog.css`, отделка и стены — `zz-windows-finishes.css`, инженерия — `zz-windows-engineering.css`), а не в строках JS; три панели — `left` / `body` / `right`, на телефоне панели друг под другом.
 
@@ -107,6 +114,7 @@
 - стили окон групп «Каталог и виды» → src/styles/zz-windows-catalog.css, «Отделка и стены» → src/styles/zz-windows-finishes.css, «Инженерия» → src/styles/zz-windows-engineering.css (второй ряд вкладок внутри вкладки — `.wtabs.sub`, образец — вкладка «Щит»); страница для печати (схема раскладки, чертёж стекла) берёт правила из css через `paperCss(re)` в uikit/window.js, а не из строки JS; плавающая панель — `openWindow({float:true})` (образец — кисть отделки, src/blocks/finishes/finishing.js, `showFinPop`); перевод окон — docs/WINDOWS.md
 - внешний вид рамки, размеры, телефон, планшет → src/styles/zz-window.css; цвета тем → `FRAME` в src/ui/theme.js
 - свойства панелей типов (строки и группы форм) → src/blocks/uikit/forms.js
+- индикатор хода долгой операции → `withProgress(название, async job => …, {cancel, passive})` / `progressStart` из uikit/progress.js (окно `#busy`, появляется после 300 мс; доля — `job.step(0…1, подпись)`, между шагами `await progressYield()`); своё окно прогресса не строить. Экран загрузки `#kload` (index.html) снимает `loaderDone()` оттуда же
 
 ## Тесты
 

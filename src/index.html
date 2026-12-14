@@ -2,8 +2,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
 <!--__CSP__-->
+<style id="kloadCss">
+/* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
+html:not([data-kready]){background:#2a2a2a}
+#kload{position:fixed;inset:0;min-height:100vh;min-height:100lvh;z-index:2147483000;background:#2a2a2a;color:#fff;color-scheme:dark;display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font-family:"Montserrat","Segoe UI Light","Helvetica Neue",Arial,sans-serif;font-weight:300;opacity:1;transition:opacity .28s ease;-webkit-user-select:none;user-select:none}
+#kload.kl-out{opacity:0;pointer-events:none}
+#kload[hidden]{display:none}
+#kload .kl-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+#kload .kl-mark{width:96px;height:96px}
+#kload .kl-name{margin-top:34px;font-size:28px;line-height:1;letter-spacing:.42em;margin-right:-.42em;font-weight:300}
+#kload .kl-ver{margin-top:14px;font-size:11px;letter-spacing:.3em;margin-right:-.3em;opacity:.55}
+#kload .kl-bar{margin-top:30px}
+#kload .kl-err{margin-top:26px;font-size:13px;letter-spacing:.04em;line-height:1.5;max-width:min(80vw,420px)}
+#kload .kl-err p{margin:0 0 6px}
+#kload .kl-why{opacity:.6;font-size:11px;word-break:break-word}
+#kload .kl-re{margin-top:12px;font:inherit;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#2a2a2a;background:#fff;border:0;border-radius:999px;padding:10px 22px;cursor:pointer}
+#kload.kl-fail .kl-bar{display:none}
+@media (max-width:520px){#kload .kl-mark{width:76px;height:76px}#kload .kl-name{font-size:22px;margin-top:28px}}
+/* the mark: the plate draws its outline, then fills in, the circle breathes (cycle 1.6 s); the same classes animate the copy in the indicator #busy */
+.kl-mark{display:block;overflow:visible}
+.kl-mark .kl-plate{fill:#fff;fill-opacity:0;stroke:#fff;stroke-width:3;stroke-dasharray:1 1;stroke-dashoffset:1;animation:kl-draw .9s cubic-bezier(.6,.05,.3,1) forwards,kl-fill .6s ease .55s forwards}
+.kl-mark .kl-dot{fill:#2a2a2a;transform-box:fill-box;transform-origin:center;opacity:0;animation:kl-dot-in .4s ease .9s forwards,kl-breathe 1.6s ease-in-out 1.3s infinite}
+@keyframes kl-draw{to{stroke-dashoffset:0}}
+@keyframes kl-fill{to{fill-opacity:1;stroke-opacity:0}}
+@keyframes kl-dot-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes kl-breathe{0%,100%{transform:scale(1)}50%{transform:scale(.8)}}
+.kl-bar{position:relative;width:160px;height:1px;background:rgba(255,255,255,.16);overflow:hidden}
+.kl-bar>i{position:absolute;left:0;top:0;bottom:0;width:32%;background:#fff;animation:kl-run 1.6s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes kl-run{from{transform:translateX(-100%)}to{transform:translateX(320%)}}
+@media (prefers-reduced-motion:reduce){
+  .kl-mark .kl-plate,.kl-mark .kl-dot,.kl-bar>i{animation:none}
+  .kl-mark .kl-plate{fill-opacity:1;stroke-opacity:0;stroke-dashoffset:0}
+  .kl-mark .kl-dot{opacity:1}
+  .kl-bar>i{width:100%;opacity:.5}
+  #kload{transition:none}
+}
+</style>
 <style id="kfonts">/*__FONTS__*/</style>
 <style>/*__CSS__*/</style>
+
+<div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
+  <svg class="kl-mark" viewBox="0 0 350 350" aria-hidden="true" focusable="false"><path class="kl-plate" pathLength="1" d="M48 0H88C118 0 145 36 175 36C205 36 232 0 262 0H302C328.5 0 350 21.5 350 48V302C350 328.5 328.5 350 302 350H255Q243 350 243 338V328Q243 314 229 314H121Q107 314 107 328V338Q107 350 95 350H48C21.5 350 0 328.5 0 302V48C0 21.5 21.5 0 48 0Z"/><circle class="kl-dot" cx="175" cy="175" r="70"/></svg>
+  <div class="kl-name">КОНТУР</div>
+  <div class="kl-ver">v<!--__KVER__--></div>
+  <div class="kl-bar"><i></i></div>
+  <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
+</div></div>
+<script>
+/* the start-up screen must not hang: no ready mark (data-kready, set by loaderDone) 25 s after the page, or 4 s after an uncaught error, shows the message and «Обновить» */
+(function(){var d=document,R=d.documentElement,err='',T=0;
+function fail(){if(R.getAttribute('data-kready'))return;if(d.hidden){T=setTimeout(fail,2000);return}var l=d.getElementById('kload');if(!l)return;l.classList.add('kl-fail');l.querySelector('.kl-err').hidden=false;if(err)l.querySelector('.kl-why').textContent=err}
+function arm(ms){clearTimeout(T);T=setTimeout(fail,ms)}
+arm(25000);
+addEventListener('error',function(e){if(R.getAttribute('data-kready'))return;err=String((e&&e.message)||'ошибка скрипта').slice(0,200);arm(4000)});
+addEventListener('unhandledrejection',function(e){if(R.getAttribute('data-kready'))return;var r=e&&e.reason;err=String((r&&r.message)||r||'ошибка').slice(0,200);arm(4000)});
+d.querySelector('#kload .kl-re').addEventListener('click',function(){location.reload()});})();
+</script>
 
 <div id="app">
   <button id="bMenu" class="burger" aria-label="Меню: файл, о программе" aria-haspopup="menu" title="Меню: файл, о программе"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="bm-a" d="M0 0H14"/><path class="bm-b" d="M0 0H14"/><path class="bm-c" d="M0 0H14"/><rect class="bm-mark" x="15.5" y="1.5" width="3" height="3" fill="currentColor" stroke="none"/></svg></button>
@@ -166,7 +220,7 @@
 <div id="wsmenu" class="pop menu" hidden></div>
 <div id="pipemenu" class="pop" hidden role="dialog" aria-label="Выбор трубопровода"></div>
 <div id="flymenu" class="pop menu" hidden></div>
-<div id="busy" class="modal" hidden><div class="busybox"><div class="spin"></div><div id="busytxt">Обработка…</div></div></div>
+<div id="busy" class="modal kprog" hidden><div class="busybox" role="status" aria-live="polite"><span class="kp-mark" aria-hidden="true"></span><div id="busytxt">Обработка…</div><div class="kp-sub"></div><div class="kl-bar kp-bar kp-ind" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Ход операции"><i></i></div></div></div>
 <input type="file" id="fileIn" hidden accept=".ifc,.glb,.gltf,.obj,.json">
 
 <script type="text/plain" id="kcvSrc">/*__CONVERTER__*/</script>

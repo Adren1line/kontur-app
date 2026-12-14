@@ -22,4 +22,5 @@ export {
 } from './forms.js';
 export { log } from './messages.js';
 export { fitPop, placeNear } from './popfit.js';
+export { loaderDone, progressStart, progressState, progressYield, withProgress } from './progress.js';
 export { openWindow, paperCss } from './window.js';

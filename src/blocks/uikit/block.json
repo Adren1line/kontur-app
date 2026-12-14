@@ -13,6 +13,7 @@
     "src/blocks/uikit/index.js",
     "src/blocks/uikit/messages.js",
     "src/blocks/uikit/popfit.js",
+    "src/blocks/uikit/progress.js",
     "src/blocks/uikit/window.js"
   ],
   "owns": {

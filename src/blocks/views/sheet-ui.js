@@ -25,7 +25,7 @@ import { SCALES } from '../drafting/index.js';
 import { mlFacing, mlSheetDims } from '../finishes/index.js';
 import { fdBlobSave, furnModel, furnSheets } from '../furniture/index.js';
 import { specRowsPriced, vedById, vedMinH, vedNatWidth, vedPartLayout, vedTotalH } from '../spec/index.js';
-import { esc, log, openWindow } from '../uikit/index.js';
+import { esc, log, openWindow, progressYield, withProgress } from '../uikit/index.js';
 import {
   H,
   W,
@@ -1981,28 +1981,48 @@ export function vedSheetHtml(sh) {
 }
 /** HTML of all sheets for printing and the set file: the picture of the sheet and the ведомости as text over it. */
 export function setHTML(pxmm = 8) {
-  const pages = proj().sheets.map(sh => {
-    const [w, h] = shSize(sh);
-    return {
-      w,
-      h,
-      src: sheetCanvas(sh, pxmm, { noVed: true }).toDataURL('image/png'),
-      n: sh.name,
-      sh
-    };
-  });
+  return setDocHTML(proj().sheets.map(sh => setPage(sh, pxmm)));
+}
+/** One page of the set: the picture of the sheet (px per mm) and what the document needs to place it. */
+function setPage(sh, pxmm) {
+  const [w, h] = shSize(sh);
+  return { w, h, src: sheetCanvas(sh, pxmm, { noVed: true }).toDataURL('image/png'), n: sh.name, sh };
+}
+/** The document of the set from its pages (setPage): one @page per sheet size, the ведомости as text over the pictures. */
+function setDocHTML(pages) {
   const named = [...new Set(pages.map(p => `${p.w}x${p.h}`))];
   const css = named
     .map(n => `@page p${n.replace('x', '_')}{size:${n.split('x')[0]}mm ${n.split('x')[1]}mm;margin:0}`)
     .join('');
   return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(proj().tpl.fields.object || 'Проект')} — листы</title><style>${css}body{margin:0;background:#888}.pg{position:relative;margin:0 auto 8mm;background:#fff;page-break-after:always;overflow:hidden}.pg img{display:block;width:100%;height:100%}.vedt td{border:0.18mm solid #111;padding:0 0.8mm;line-height:1.2;overflow:hidden;white-space:nowrap;text-overflow:clip;box-sizing:border-box}.vedt td.h{border-bottom:0.5mm solid #111}@media print{body{background:#fff}.pg{margin:0}}${named.map(n => `.p${n.replace('x', '_')}{page:p${n.replace('x', '_')};width:${n.split('x')[0]}mm;height:${n.split('x')[1]}mm}`).join('')}</style></head><body>${pages.map(p => `<div class="pg p${esc(p.w)}_${esc(p.h)}" data-sheet="${esc(p.n)}"><img src="${esc(p.src)}" alt="${esc(p.n)}">${vedSheetHtml(p.sh)}</div>`).join('\n')}</body></html>`;
 }
+/**
+ * The same document as setHTML, sheet by sheet under the indicator of heavy operations: `job.step` gets the share of the
+ * sheets drawn, the page breathes between the sheets (progressYield); `stop()` true — the set is abandoned (null).
+ */
+async function setHTMLSteps(pxmm, job, stop) {
+  const list = proj().sheets.slice(),
+    pages = [];
+  for (let i = 0; i < list.length; i++) {
+    if (stop && stop()) return null;
+    if (job) job.step(i / list.length, `Лист ${i + 1} из ${list.length}: ${list[i].name || ''}`);
+    await progressYield();
+    pages.push(setPage(list[i], pxmm));
+  }
+  if (job) job.step(1, 'Собираю документ…');
+  await progressYield();
+  return setDocHTML(pages);
+}
 function sheetsPrint() {
   if (!proj().sheets.length) return log('Нет листов', true);
   log('Готовлю листы к печати…');
-  picReady().then(() =>
-    setTimeout(() => {
-      const html = setHTML(6);
+  let stop = false;
+  return withProgress(
+    'Комплект листов',
+    async job => {
+      await picReady();
+      const html = await setHTMLSteps(6, job, () => stop);
+      if (html == null) return log('Печать листов отменена');
       let f = $('#shPrintFrame');
       if (f) f.remove();
       f = document.createElement('iframe');
@@ -2020,14 +2040,24 @@ function sheetsPrint() {
           log('Печать недоступна в этом окне — сохраните комплект HTML', true);
         }
       }, 400);
-    }, 30)
+    },
+    { cancel: () => (stop = true) }
   );
 }
 export async function sheetsHTML() {
-  await picReady();
-  fdBlobSave(
-    `${(proj().tpl.fields.object || 'Проект').replace(/[\\/:*?"<>|]+/g, ' ')} — листы.html`,
-    new Blob([setHTML(8)], { type: 'text/html' })
+  let stop = false;
+  return withProgress(
+    'Комплект листов',
+    async job => {
+      await picReady();
+      const html = await setHTMLSteps(8, job, () => stop);
+      if (html == null) return log('Комплект листов отменён');
+      fdBlobSave(
+        `${(proj().tpl.fields.object || 'Проект').replace(/[\\/:*?"<>|]+/g, ' ')} — листы.html`,
+        new Blob([html], { type: 'text/html' })
+      );
+    },
+    { cancel: () => (stop = true) }
   );
 }
 
