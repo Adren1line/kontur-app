@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.217 — doorhw: вариант Fable
+
+Модели `doorhinge/*`, `doorlock/*`, `doorcyl/*` и скрипты `build_*.py` / `make_*.py` — из веток fh1 / fl1 (Fable 5.2); `dhlib.py` — объединение добавлений обоих вариантов; новые `dh_here.py`, `fl_paths.py` (пути сборки по месту скрипта), `dh_shot.js`, `dh_render.js` (снимки со сглаживанием как в программе). У магнитных замков части `strike`, `strikeBox`, `strikeInsert`. `tools/release-pages.sh` сохраняет `share/` из опубликованной ветки.
+
 ## v59.216 — doorhw: Ctx2.slab, lathe_vis
 
 `models/src/building/doorhw/dhlib.py` дополнен построителями сетки по контурам (`Ctx2.slab`, `Ctx2.lathe_vis`, `mesh_lprism`, `mesh_lathe_open`, `ring_offset`, `round_layers`); модели `doorhinge/*`, `doorlock/*`, `doorcyl/*` пересобраны, у магнитных замков новые части `strike`, `strikeInsert` и порт `strike`. Правило владельца: моделирование в SolidCraft — исполнитель Opus.

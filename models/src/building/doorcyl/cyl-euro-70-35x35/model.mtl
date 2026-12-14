@@ -23,12 +23,12 @@ Kd 0.435 0.459 0.482
 Ka 0 0 0
 d 1
 
-newmtl knob
-Kd 0.176 0.184 0.200
+newmtl neck
+Kd 0.620 0.643 0.667
 Ka 0 0 0
 d 1
 
-newmtl neck
-Kd 0.620 0.643 0.667
+newmtl knob
+Kd 0.682 0.702 0.725
 Ka 0 0 0
 d 1

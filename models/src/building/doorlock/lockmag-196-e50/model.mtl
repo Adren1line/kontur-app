@@ -22,3 +22,18 @@ newmtl strikeInsert
 Kd 0.365 0.388 0.408
 Ka 0 0 0
 d 1
+
+newmtl strike
+Kd 0.620 0.643 0.667
+Ka 0 0 0
+d 1
+
+newmtl strikeBox
+Kd 0.227 0.239 0.259
+Ka 0 0 0
+d 1
+
+newmtl strikeInsert
+Kd 0.725 0.741 0.761
+Ka 0 0 0
+d 1

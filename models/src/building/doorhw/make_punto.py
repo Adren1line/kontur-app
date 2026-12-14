@@ -1,70 +1,60 @@
-import os
-import dh_post, dh_make
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dh_here
 from dh_make import *
-
-# пути: dh_post / dh_make записаны под рабочую папку dh1 — переназначаются на текущий репозиторий (файлы dh_* общие, их не правим)
-ROOT_ = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
-dh_post.ROOT = ROOT_
-dh_make.LIB = os.path.join(ROOT_, 'models/src/building')
-dh_make.SHOTS = os.path.join(ROOT_, 'scratchpad/hng2/shots')
-dh_make.IN = os.path.join(ROOT_, 'scratchpad/hng2/in')
-dh_make.TMP = '/home/claude/sc/hng2/make'
-os.makedirs(dh_make.TMP, exist_ok=True)
-SRC2 = ('чертёж владельца 2026-12-14 (5-hinge-punto-100.jpg; копия — scratchpad/hng2/in/); модель — SolidCraft (models/src/building/doorhw/build_punto.py, '
-        'переделка формы hng2 2026-12-14), сетка из тех же контуров (dhlib.py, Ctx2.slab / lathe_vis)')
-
-
-def before_after(prefix, caption):
-    """«До | после»: сводный лист прежней модели (scratchpad/hng2/in/<prefix>-views.png) над новым (shots/<prefix>-views.png)."""
-    from PIL import Image, ImageDraw
-    a = Image.open(os.path.join(dh_make.IN, prefix + '-views.png')).convert('RGB')
-    b = Image.open(os.path.join(dh_make.SHOTS, prefix + '-views.png')).convert('RGB')
-    W = Image.new('RGB', (max(a.size[0], b.size[0]), a.size[1] + b.size[1] + 80), 'white')
-    dr = ImageDraw.Draw(W)
-    dr.text((10, 6), 'ДО (v59.215): ' + caption, fill=(160, 0, 0), font=font(26))
-    W.paste(a, (0, 40))
-    dr.text((10, a.size[1] + 44), 'ПОСЛЕ (hng2): ' + caption, fill=(0, 110, 0), font=font(26))
-    W.paste(b, (0, a.size[1] + 80))
-    W.save(os.path.join(dh_make.SHOTS, prefix + '-before-after.png'))
+from dh_here import side_by_side
 
 
 def make():
-    TMP_ = dh_make.TMP
-    out = TMP_ + '/punto'
-    subprocess.run(['python3', '-I', os.path.join(HERE, 'build_punto.py'), out], check=True)
-    met, brg = '#a3a9af', '#6f757b'
-    colors = {'plateA': met, 'plateB': met, 'csA': met, 'csB': met, 'kn0A': met, 'kn1B': met, 'kn2A': met, 'kn3B': met, 'kn4A': met,
-              'brg1': brg, 'brg2': brg, 'brg3': brg, 'brg4': brg}
+    out = TMP + '/punto'
+    subprocess.run(['python3', '-I', '-B', os.path.join(HERE, 'build_punto.py'), out], check=True)
+    met, ring = '#a9a8a2', '#93928c'            # матовый никель (фото изделия), кольца подшипников чуть темнее
+    colors = {'plateA': met, 'plateB': met, 'kn0A': met, 'kn1B': met, 'kn2A': met, 'kn3B': met, 'kn4A': met,
+              'brg1': ring, 'brg2': ring, 'brg3': ring, 'brg4': ring}
     tag = {'*': 'Петля карточная PUNTO 100×70×2,5', 'brg1': 'Подшипник петли', 'brg2': 'Подшипник петли', 'brg3': 'Подшипник петли', 'brg4': 'Подшипник петли'}
     meta = {
         'kind': 'card-hinge', 'door': 'interior',
-        'L': 100, 'H': 105, 'W': 70, 'T': 2.5, 'barrelD': 12, 'holeD': 6, 'bearings': 4, 'bearingRing': {'d': 13, 't': 5, 'note': 'вычислено по промеру чертежа: на 1 мм шире ствола, 5 по высоте; кромки скруглены R0,5 (оценка)'},
-        'knuckles': {'pitch': 21, 'count': 5, 'note': 'колена по 21 мм вычислены по ряду колец чертежа (20,8 / 41,3 / 61,8 / 84); торцы ствола — колпачки 2,5 (ствол 105 длиннее карты 100 на 2,5 с каждого торца)'},
-        'barrelBelowLeaf': 1.5, 'holes': {'rowsZ': [93.0, 66.0, 39.0, 12.0], 'A_fromOuterEdge': [9, 15, 9, 15], 'B_fromOuterEdge': [15, 9, 15, 9], 'pitch': 27, 'edge': 9.5},
-        'countersink': {'d': 8.5, 'angle': 90, 'face': 'лицевая y = −2', 'note': 'промер чертежа: наружная окружность двойного кружка Ø8,4 (4,5 px/мм)'},
+        'L': 100, 'H': 105, 'W': 70, 'T': 2.5, 'barrelD': 12, 'holeD': 6, 'bearings': 4, 'bearingRing': {'d': 13, 't': 5, 'note': 'вычислено по промеру чертежа: на 1 мм шире ствола, 5 по высоте'},
+        'knuckles': {'pitch': 21, 'count': 5, 'note': 'колена по 21 мм вычислены по ряду колец чертежа (20,8 / 41,3 / 61,8 / 84)'},
+        'barrelBelowLeaf': 1.5,
+        'holes': {'rowsZ': [93.0, 66.0, 39.0, 12.0], 'A_fromOuterEdge': [9, 15, 9, 15], 'B_fromOuterEdge': [15, 9, 15, 9], 'pitch': 27, 'edge': 9.5,
+                  'countersink': {'d': 9.5, 'depth': 1.75, 'side': 'лицевая плоскость y = −2 (сторона, куда выступает ствол)', 'note': 'промер: чертёж 9,4 (при пересчёте по Ø6), фото 8,7; конус 90°'}},
         'kin': {'axis': {'p': [0, 0, 0], 'dir': [0, 0, 1]}, 'fixed': ['plateA', 'csA', 'kn0A', 'kn2A', 'kn4A', 'brg1', 'brg2', 'brg3', 'brg4'], 'moving': ['plateB', 'csB', 'kn1B', 'kn3B'],
                 'angle': 'модель выгружена раскрытой на 180° (как на чертеже); угол между картами θ = 180° − φ, поворот части moving вокруг оси на φ против часовой (вид с +Z): закрыто θ = 0 (φ = 180°), открытие 90° — φ = 90°'},
-        'notes': ['толщина карты 2,5, выступ ствола под плоскостью карты 1,5 — по виду сверху чертежа (размерные линии 2,5 и 1,5); центр ствола над картой — вычислено (6 − 1,5 − 2,5 = 2)',
-                  'нижняя плоскость карт — y = −4,5 (прилегает к двери), верхняя (лицевая) y = −2; ось ствола x = y = 0',
-                  'зенковки отверстий Ø6 — конус 90° до Ø8,5 на лицевой плоскости y = −2 (части csA / csB — конус зенковки; прежняя модель ставила зенковку на прилегающую сторону — исправлено)',
-                  'форма (hng2): углы карт R1, фаски кромок 0,3, колпачки на торцах ствола со скруглением R1 и канавкой стыка, фаски колен 0,4, кольца подшипников со скруглёнными кромками — промер чертежа и фото типовых петель 100×70×2,5 с 4 подшипниками (оценка); клеймо PUNTO не моделировано',
-                  'отверстия Ø6: оси от наружной кромки 15 / 9, шаг 27, крайние 9,5 от торца карты; вид спереди чертежа — с лицевой стороны (+Y, зенковки видны; вид в плане над ним — вид снизу по ГОСТ: ствол выступает на лицевую сторону): левая на чертеже карта — B (x > 0): 15, 9, 15, 9 сверху вниз, карта A — 9, 15, 9, 15 (hng2; прежняя модель читала вид со стороны −Y — ряды карт A / B переставлены)'],
+        'shape': {'cornerR': 1.0, 'leafChamfer': 0.25, 'knuckleChamfer': 0.35, 'ringChamfer': 0.4, 'cap': {'d': 10, 'h': 1.3, 'fillet': 0.8},
+                  'note': 'форма не с размерных линий — по фото изделия (оценка): малый радиус наружных углов карт, колпачки ствола ступенью со скруглением, фаски колен и колец (канавки у колец); галтель перехода карты в колено не смоделирована (габарит частей plate* 2,5 и kn* Ø12 закреплён тестом)'},
+        'notes': ['толщина карты 2,5, выступ ствола за плоскость прилегания 1,5 — размерные линии вида над видом спереди; центр ствола над лицевой плоскостью — вычислено (6 − 1,5 − 2,5 = 2)',
+                  'плоскость прилегания карт — y = −4,5 (к полотну / коробке), лицевая y = −2; ось ствола x = y = 0',
+                  'сторона зенковок (fh1): вид над видом спереди на чертеже — вид снизу (ГОСТ, первая проекция): ствол выступает на 8 мм к зрителю вида спереди, зенковки — на лицевой плоскости y = −2; так же на фото изделия. В первой версии модели зенковки стояли на плоскости прилегания — исправлено',
+                  'лицевая сторона видна из +Y: слева карта B (x > 0), справа A (x < 0); изделие повёрнуто на 180° в своей плоскости относительно чертежа (петля универсальная), три колена — у карты A (id частей прежние)',
+                  'отверстия Ø6: оси от наружной кромки 15 / 9, шаг 27, крайние 9,5 от торца карты (размерные линии); сверху вниз: карта A — 9, 15, 9, 15; карта B — 15, 9, 15, 9 (на чертеже верхнее отверстие левой карты, если смотреть с лицевой стороны, — в 15 от кромки)',
+                  'зенковки — конус 90° Ø6 → Ø9,5 в теле карты (без отдельных частей csA / csB: имена оставлены в meta.kin для совместимости, частей с такими id нет); ось (стержень) внутри ствола на чертеже не задана — не смоделирована; клеймо PUNTO не делалось',
+                  'фото для сверки формы: PUNTO IN4100U-HD PN (4B/HD 100x70x2.5), vseinstrumenti.ru, товар 8107940 (просмотрено 2026-12-14)'],
         'doorRange': 'межкомнатные двери (не входные)'}
     ports = [{'id': 'axis', 'p': [0, 0, 0], 'dir': [0, 0, 1], 'd': 12, 's': '', 'n': 'ось вращения (ствол Ø12), длина 105'},
              {'id': 'leafA', 'p': [-19.25, -4.5, 52.5], 'dir': [0, -1, 0], 's': '', 'n': 'плоскость карты A (нижняя, к полотну / коробке), карта 31,5 × 100'},
              {'id': 'leafB', 'p': [19.25, -4.5, 52.5], 'dir': [0, -1, 0], 's': '', 'n': 'плоскость карты B (нижняя), движется с осью поворота'}]
     J = base('punto-100x70x25', 'doorhinge', 'Punto', 'Петля карточная 4 подшипника', 'уточнить', 'Петля карточная PUNTO 100×70×2,5 (4 подшипника)',
-             SRC2, colors, tag, meta, ports)
+             SRC % ('scratchpad/dh1/in/5-hinge-punto-100.jpg', 'build_punto.py'), colors, tag, meta, ports)
     folder = place(out + '/punto.obj', 'doorhinge', 'punto-100x70x25', J, out + '/punto', 'punto')
+    MOV = ['plateB', 'kn1B', 'kn3B']
     for nm, deg in (('closed', 180), ('open90', 90)):
-        po = TMP_ + '/punto_' + nm + '.obj'
-        pose(out + '/punto.obj', po, ['plateB', 'csB', 'kn1B', 'kn3B'], 'Z', (0, 0, 0), deg)
-        install(po, TMP_ + '/punto_' + nm, {k: c for k, c in colors.items()})
-        shots(TMP_ + '/punto_' + nm + '/model.obj', os.path.join(dh_make.SHOTS, 'punto-' + nm), {'iso': VIEWS['iso'], 'top': VIEWS['top']}, size=700)
-    iso0 = dh_post.VIEWS['iso']
-    dh_post.VIEWS['iso'] = (0.9, 1, 0.8, 0, 0, 1)            # изометрия с лицевой стороны (зенковки)
-    contact(folder + '/model.obj', 'punto', 'PUNTO 100×70×2,5 — раскрыта на 180° (как на чертеже); изометрия — с лицевой стороны +Y')
-    dh_post.VIEWS['iso'] = iso0
-    before_after('punto', 'PUNTO 100×70×2,5')
-    compare('punto', [('модель: с лицевой стороны (из +Y)', 'back', 'чертёж: вид спереди', '5-hinge-punto-100.jpg', (300, 310, 720, 830)),
-                      ('модель: снизу (из −Z), лицевая вверх', 'bottom', 'чертёж: вид в плане (вид снизу)', '5-hinge-punto-100.jpg', (300, 170, 720, 270))])
+        po = TMP + '/punto_' + nm + '.obj'
+        pose(out + '/punto.obj', po, MOV, 'Z', (0, 0, 0), deg)
+        install(po, TMP + '/punto_' + nm, {k: c for k, c in colors.items()})
+        shots(TMP + '/punto_' + nm + '/model.obj', os.path.join(SHOTS, 'punto-' + nm), {'iso': VIEWS['iso'], 'top': VIEWS['top'], 'front': VIEWS['front']}, size=700)
+    contact(folder + '/model.obj', 'punto', 'PUNTO 100×70×2,5 — раскрыта на 180° (как на чертеже)')
+    d = os.path.join(SHOTS, 'punto')
+    # лицевая сторона (зенковки) — из +Y; чтобы совпасть с чертежом, кадр повёрнут на 180° (верх кадра = −Z); вид снизу по ГОСТ — взгляд из −Z, лицевая сторона вверху
+    shots(folder + '/model.obj', d, {'face': (0, 1, 0, 0, 0, -1), 'face-up': (0, 1, 0, 0, 0, 1), 'sect': (0, 0, -1, 0, 1, 0), 'iso-face': (-1, 1, 0.9, 0, 0, 1),
+                                     'cap': (-0.6, 1, 1.5, 0, 0, 1, 3.2), 'ring': (-0.5, 1, 0.35, 0, 0, 1, 3.2), 'hole': (0.5, 1, 0.5, 0, 0, 1, 3.0)}, size=900)
+    compare('punto', [('модель: лицевая сторона', 'face', 'чертёж: вид спереди', '5-hinge-punto-100.jpg', (300, 310, 720, 830)),
+                      ('модель: с торца (из −Z)', 'sect', 'чертёж: вид снизу (над видом спереди)', '5-hinge-punto-100.jpg', (300, 170, 720, 270))])
+    side_by_side(os.path.join(SHOTS, 'punto-before-after.png'), [('до (v59.215)', os.path.join(IN, 'punto-views.png')), ('после (fh1)', os.path.join(SHOTS, 'punto-views.png'))], H=1160,
+                 caption='PUNTO 100×70×2,5: до | после (6 видов + изометрия)')
+    side_by_side(os.path.join(SHOTS, 'punto-details.png'), [('лицевая сторона, изометрия', os.path.join(d, 'iso-face.png')), ('колпачок ствола', os.path.join(d, 'cap.png')),
+                                                             ('кольцо подшипника', os.path.join(d, 'ring.png')), ('зенковка', os.path.join(d, 'hole.png'))], H=700, caption='PUNTO: детали (fh1)')
+
+
+if __name__ == '__main__':
+    make()
