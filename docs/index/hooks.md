@@ -141,7 +141,7 @@
 | `uiHooks.stageHtml` | stageHtml (src/blocks/drafting/stages.js:207) | src/blocks/drafting/stages.js:327 | drafting | shell 1 |
 | `uiHooks.tabConflict` | (встроена) | src/ui/recovery-ui.js:72 | shell | model 1 |
 | `uiHooks.textStyles` | openTextStyles (src/ui/text-styles-dialog.js:180) | src/ui/text-styles-dialog.js:264 | shell | shell 1 |
-| `uiHooks.tz` | (встроена) | src/blocks/furniture/tz-sheet.js:378 | furniture | building 2 |
+| `uiHooks.tz` | (встроена) | src/blocks/furniture/tz-sheet.js:511 | furniture | building 2 |
 | `uiHooks.v3Init` | (встроена) | src/blocks/views/viewcube3d.js:52 | views | view3d 1 |
 | `uiHooks.validateSoon` | (встроена) | src/blocks/checks/validation.js:112 | checks | view3d 1 |
 | `uiHooks.vaultLocked` | (встроена) | src/agent/panel.js:282 | agent | shell 1 |

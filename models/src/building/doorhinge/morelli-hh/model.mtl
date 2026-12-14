@@ -1,0 +1,109 @@
+newmtl plateL
+Kd 0.620 0.643 0.667
+Ka 0 0 0
+d 1
+
+newmtl plateR
+Kd 0.620 0.643 0.667
+Ka 0 0 0
+d 1
+
+newmtl bodyLU
+Kd 0.498 0.522 0.545
+Ka 0 0 0
+d 1
+
+newmtl bodyLD
+Kd 0.435 0.459 0.482
+Ka 0 0 0
+d 1
+
+newmtl bodyRU
+Kd 0.498 0.522 0.545
+Ka 0 0 0
+d 1
+
+newmtl bodyRD
+Kd 0.435 0.459 0.482
+Ka 0 0 0
+d 1
+
+newmtl boltL1
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1
+
+newmtl blockR1
+Kd 0.435 0.459 0.482
+Ka 0 0 0
+d 1
+
+newmtl boltR1
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1
+
+newmtl boltL2
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1
+
+newmtl blockR2
+Kd 0.435 0.459 0.482
+Ka 0 0 0
+d 1
+
+newmtl boltR2
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1
+
+newmtl blockL
+Kd 0.435 0.459 0.482
+Ka 0 0 0
+d 1
+
+newmtl boltE
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1
+
+newmtl blockD
+Kd 0.435 0.459 0.482
+Ka 0 0 0
+d 1
+
+newmtl boltD
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1
+
+newmtl link1
+Kd 0.541 0.565 0.592
+Ka 0 0 0
+d 1
+
+newmtl link2
+Kd 0.541 0.565 0.592
+Ka 0 0 0
+d 1
+
+newmtl pin1L
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1
+
+newmtl pin1R
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1
+
+newmtl pin2L
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1
+
+newmtl pin2R
+Kd 0.333 0.353 0.376
+Ka 0 0 0
+d 1

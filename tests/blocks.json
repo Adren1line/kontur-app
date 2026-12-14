@@ -2414,5 +2414,12 @@
     "furniture",
     "building",
     "io"
+  ],
+  "1290-door-hardware-models.test.js": [
+    "building"
+  ],
+  "1295-door-tz-nodes.test.js": [
+    "furniture",
+    "building"
   ]
 }

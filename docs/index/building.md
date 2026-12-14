@@ -76,7 +76,7 @@ Aluminium glazing (витражи): stick curtain walls (стоечно-риге
 | `aluPanel` | 737 | в |  |
 | `defineTools: vitrage` | 873 | — | Витраж алюминиевый |
 
-### src/blocks/building/openings/door-drawings.js (1956 строк)
+### src/blocks/building/openings/door-drawings.js (2069 строк)
 
 Drawing set (A3) of a door, like the one of case furniture: general view with the plan section, the leaf with its filling and every milling on its edges, the f…
 
@@ -84,43 +84,43 @@ Drawing set (A3) of a door, like the one of case furniture: general view with th
 |---|---|---|---|
 | `THR_T` | 21 | в | Concealed thresholds: none, an automatic drop seal milled into the leaf bottom, a profile threshold on the floor |
 | `SEAL_T` | 27 | в | Rabbet seals in the frame |
-| `LOCK_MILL` | 48 | в | Lock mortises in the leaf edge, the strike in the frame, the backset of the handle axis, mm |
-| `doorBackset` | 86 | в | Backset of the handle axis from the free edge of the leaf, mm |
-| `leafBuild` | 155 | — | Filling of the leaf by its kind: the layers through the thickness and the frame of bars inside |
-| `hingeZs` | 205 | — | Heights of the hinges above the floor (the same rule as the 3D builder) |
-| `r0` | 214 | — |  |
-| `profWD` | 216 | — | Width of a profile across its run (s) and its depth (d), mm |
-| `doorDrawModel` | 225 | э | All numbers of the drawings: the parts with sizes and cuts, the millings with their places, the hardware and the seal (furniture 1) |
-| `sealCalc` | 469 | в | Rabbet seal of the door: contours, length with a reserve |
-| `ddR` | 500 | — | A rectangle that may be given with a negative width or height (drawn towards the hinge edge) |
-| `fmt0` | 503 | — |  |
-| `poly` | 504 | — |  |
-| `circ` | 508 | — |  |
-| `note` | 511 | — |  |
-| `pos` | 515 | — | Leader with a numbered circle |
-| `skT` | 525 | — | Italic text of the sketch |
-| `ddNum` | 529 | — | A size as written on drawings: decimal comma, no trailing zeros |
-| `skArrow` | 534 | — | Open arrowhead (two strokes) at p pointing along ang |
-| `skDim` | 546 | — | Dimension of the sketch between p1 and p2 (sheet mm), offset by off along the left normal of p1→p2 |
-| `skLeader` | 594 | — | Leader with a shelf: from the point on the drawing to a text written over the shelf |
-| `skCross` | 605 | — | Where a horizontal line d = const crosses a polygon given in (s, d): the s values |
-| `doorTwins` | 619 | — | Number of identical doors in the project (the same configuration and size) — the «Кол-во» of the sketch |
-| `doorCode` | 629 | — | Code of the door on the drawings and in the order |
-| `sketchNotes` | 633 | — | Explanation lines of the sketch, in the order the factory reads them |
-| `ddWrap` | 671 | — | Breaks a note into lines of at most n characters on spaces |
-| `doorHand` | 684 | — | Opening hand seen from the swing side: «левое» when the hinges are on the left |
-| `ddSketch` | 689 | — |  |
-| `ddLeaf` | 1026 | — |  |
-| `millText` | 1231 | — | Short text of a milling: size and place |
-| `ddFrame` | 1264 | — |  |
-| `ddTrim` | 1348 | — |  |
-| `ddMills` | 1422 | — |  |
-| `ddSpec` | 1615 | — |  |
-| `ddTz` | 1670 | — | Sheet of the technical task of the leaf: the leaf with the blanks of the hinges, the lock and the handle (the same blanks as the glass and… |
-| `ddAssembly` | 1752 | — | Exploded scheme in a cabinet projection: s to the right, the depth across the wall up-right at half scale, z up |
-| `doorSheets` | 1924 | э | Sheets of the door drawing set (the same dialog as the furniture drawings) (furniture 1) |
+| `lockMill` | 171 | в | The lock record of a door: the entry door takes its own typical one where it has it |
+| `doorBackset` | 175 | в | Backset of the handle axis from the free edge of the leaf, mm |
+| `leafBuild` | 244 | — | Filling of the leaf by its kind: the layers through the thickness and the frame of bars inside |
+| `hingeZs` | 294 | — | Heights of the hinges above the floor (the same rule as the 3D builder) |
+| `r0` | 303 | — |  |
+| `profWD` | 305 | — | Width of a profile across its run (s) and its depth (d), mm |
+| `doorDrawModel` | 314 | э | All numbers of the drawings: the parts with sizes and cuts, the millings with their places, the hardware and the seal (furniture 1) |
+| `sealCalc` | 566 | в | Rabbet seal of the door: contours, length with a reserve |
+| `ddR` | 597 | — | A rectangle that may be given with a negative width or height (drawn towards the hinge edge) |
+| `fmt0` | 600 | — |  |
+| `poly` | 601 | — |  |
+| `circ` | 605 | — |  |
+| `note` | 608 | — |  |
+| `pos` | 612 | — | Leader with a numbered circle |
+| `skT` | 622 | — | Italic text of the sketch |
+| `ddNum` | 626 | — | A size as written on drawings: decimal comma, no trailing zeros |
+| `skArrow` | 631 | — | Open arrowhead (two strokes) at p pointing along ang |
+| `skDim` | 643 | — | Dimension of the sketch between p1 and p2 (sheet mm), offset by off along the left normal of p1→p2 |
+| `skLeader` | 691 | — | Leader with a shelf: from the point on the drawing to a text written over the shelf |
+| `skCross` | 702 | — | Where a horizontal line d = const crosses a polygon given in (s, d): the s values |
+| `doorTwins` | 716 | — | Number of identical doors in the project (the same configuration and size) — the «Кол-во» of the sketch |
+| `doorCode` | 726 | — | Code of the door on the drawings and in the order |
+| `sketchNotes` | 730 | — | Explanation lines of the sketch, in the order the factory reads them |
+| `ddWrap` | 768 | — | Breaks a note into lines of at most n characters on spaces |
+| `doorHand` | 781 | — | Opening hand seen from the swing side: «левое» when the hinges are on the left |
+| `ddSketch` | 786 | — |  |
+| `ddLeaf` | 1123 | — |  |
+| `millText` | 1328 | — | Short text of a milling: size and place |
+| `ddFrame` | 1361 | — |  |
+| `ddTrim` | 1445 | — |  |
+| `ddMills` | 1519 | — |  |
+| `ddSpec` | 1712 | — |  |
+| `ddTz` | 1767 | — | Sheet of the technical task of the leaf: the leaf with the blanks of the hinges, the lock and the handle (the same blanks as the glass and… |
+| `ddAssembly` | 1864 | — | Exploded scheme in a cabinet projection: s to the right, the depth across the wall up-right at half scale, z up |
+| `doorSheets` | 2037 | э | Sheets of the door drawing set (the same dialog as the furniture drawings) (furniture 1) |
 
-### src/blocks/building/openings/door-hw.js (693 строк)
+### src/blocks/building/openings/door-hw.js (695 строк)
 
 Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, ribbed, grooved, glazed with beads and a glazing grid, aluminium edges), hinges,…
 
@@ -144,10 +144,10 @@ Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, r
 | `lever` | 355 | — | Lever from the rosette towards the leaf middle (dir: hinge side direction) |
 | `lockFit` | 377 | — | Cylinder or privacy fitting under the handle (zl) |
 | `handleSet` | 433 | э | (view3d 1) |
-| `stopSet` | 558 | э | (view3d 1) |
-| `doorInner3` | 594 | э | Concealed parts of a door: the lock body in its mortise, the rabbet seal in the frame, an automatic drop threshold in the leaf bottom and t… (view3d 1) |
-| `doorSeal3` | 638 | э | The rabbet seal of the frame round the leaves (stays with the frame) (view3d 1) |
-| `closerSet` | 650 | э | (view3d 1) |
+| `stopSet` | 560 | э | (view3d 1) |
+| `doorInner3` | 596 | э | Concealed parts of a door: the lock body in its mortise, the rabbet seal in the frame, an automatic drop threshold in the leaf bottom and t… (view3d 1) |
+| `doorSeal3` | 640 | э | The rabbet seal of the frame round the leaves (stays with the frame) (view3d 1) |
+| `closerSet` | 652 | э | (view3d 1) |
 
 ### src/blocks/building/openings/doors.js (402 строк)
 

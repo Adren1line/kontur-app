@@ -31,28 +31,79 @@ export const SEAL_T = { none: 'Без уплотнителя', pvc: 'ПВХ в �
  * (body and plate in a two-step pocket).
  */
 const HINGE_MILL = {
-  card: { n: 'Карточная петля', steps: [{ L: 100, W: 30, D: 2.5, nm: 'карта' }], screws: 4, sd: 4 },
+  card: {
+    n: 'Карточная петля',
+    // the card: 100 long, 31.5 wide (35 from the axis of the barrel minus 3.5 to the barrel — a measure of the model of the
+    // maker, doorhinge/punto-100x70x25), 2.5 thick (the drawing, the view from above)
+    steps: [{ L: 100, W: 31.5, D: 2.5, nm: 'карта' }],
+    screws: 4,
+    sd: 6,
+    // Punto 100×70 (the drawing of the owner, 2026-12-14): 4 holes Ø6 staggered 15 / 9 mm from the outer edge of the card,
+    // step 27, 9.5 from the ends
+    dwg: {
+      src: 'Punto 100×70, чертёж владельца; ширина карты — промер модели doorhinge/punto-100x70x25',
+      L: 100,
+      total: 70,
+      barrel: 12,
+      hd: 6,
+      step: 27,
+      end: 9.5,
+      cols: [15, 9]
+    }
+  },
   butterfly: { n: 'Петля-бабочка', steps: [], screws: 4, sd: 3.5, note: 'накладная, без врезки' },
   barrel: { n: 'Ввертная петля', holes: [{ d: 6, D: 55, dz: 26 }], note: 'два ввёртных штыря Ø6 в полотно и коробку' },
   hidden: {
     n: 'Скрытая петля 3D',
+    // Morelli HH-1 / HH-2 (the drawing of the owner + the model doorhinge/morelli-hh): the plate (card) 24 wide and 3.7 thick
+    // (a measure) in a shallow mortise, the body in a deep pocket: 22 wide (computed) down to 14, then 19 wide down to 27
+    // (the scheme of the mortise); plates 110 and 105 long, screws Ø5 at 92
     steps: [
-      { L: 180, W: 28, D: 1.5, nm: 'планка' },
-      { L: 160, W: 24, D: 28, nm: 'корпус' }
+      { L: 105, W: 24, D: 3.7, nm: 'карта' },
+      { L: 103, W: 22, D: 14, nm: 'корпус, верх' },
+      { L: 99, W: 19, D: 27, nm: 'корпус, низ' }
     ],
     screws: 6,
-    sd: 4
+    sd: 5,
+    dwg: {
+      src: 'Morelli HH-1/HH-2, чертёж владельца; размеры карты и корпуса — модель doorhinge/morelli-hh (промер)',
+      leaf: 105,
+      frame: 110,
+      W: 24,
+      card: 3.7,
+      D: 27,
+      up: [22, 14, 2],
+      low: [19, 27, 6],
+      pitch: 92,
+      hd: 5,
+      body: [24, 13, 24]
+    }
   }
 };
-/** Lock mortises in the leaf edge, the strike in the frame, the backset of the handle axis, mm. */
-export const LOCK_MILL = {
+/**
+ * Lock mortises in the leaf edge, the strike in the frame, the backset of the handle axis, mm. face — the faceplate
+ * [width, length, thickness]; body — the pocket [width across the leaf, height, depth from the edge]; strike, pocket — the
+ * strike plate and its pocket in the frame; sp — how far the axis of the handle spindle is above the middle of the lock.
+ * `dwg` — the numbers read from the drawing of the owner (magnetic: 3, cylinder 85: 4); the rest are typical.
+ */
+const LOCK_MILL = {
   magnetic: {
     n: 'Магнитная защёлка',
-    face: [24, 110, 3],
-    body: [18, 90, 75],
+    face: [18, 196, 3],
+    body: [16, 132, 78],
     strike: [20, 75, 3],
     pocket: [14, 52, 12],
-    bs: 50
+    bs: 50,
+    sp: 45,
+    dwg: {
+      kind: 'magnetic',
+      src: 'замок магнитный, чертёж владельца',
+      screws: 150,
+      holes: [45, -51],
+      hd: 18,
+      past: 28,
+      E: [35, 50, 60]
+    }
   },
   latch: {
     n: 'Механическая защёлка',
@@ -73,19 +124,57 @@ export const LOCK_MILL = {
   },
   cyl: {
     n: 'Замок с цилиндром',
+    face: [18, 196, 3],
+    body: [18, 132, 77],
+    strike: [22, 82, 2],
+    pocket: [14, 42, 14],
+    bs: 50,
+    cyl: 85,
+    sp: 45,
+    dwg: {
+      kind: 'cyl85',
+      src: 'замок под цилиндр 85, чертёж владельца',
+      screws: 174,
+      sd: 5.5,
+      sq: 8,
+      prof: [17, 33, 10, 5],
+      strikeScrews: [60, 5],
+      tongue: 42
+    }
+  },
+  none: null
+};
+/**
+ * The typical records of the locks of an entry door (not touched by the drawings of the interior locks above): the
+ * entry door keeps its own sizes and the backset 62.
+ */
+const LOCK_ENTRY = {
+  magnetic: {
+    n: 'Магнитная защёлка',
+    face: [24, 110, 3],
+    body: [18, 90, 75],
+    strike: [20, 75, 3],
+    pocket: [14, 52, 12],
+    bs: 50
+  },
+  cyl: {
+    n: 'Замок с цилиндром',
     face: [24, 235, 3],
     body: [18, 170, 85],
     strike: [20, 160, 3],
     pocket: [14, 120, 14],
     bs: 60,
     cyl: 85
-  },
-  none: null
+  }
 };
+/** The lock record of a door: the entry door takes its own typical one where it has it. */
+export function lockMill(c) {
+  return (c.mode === 'entry' && LOCK_ENTRY[c.lock.type]) || LOCK_MILL[c.lock.type];
+}
 /** Backset of the handle axis from the free edge of the leaf, mm. */
 export function doorBackset(c) {
   if (c.mode === 'entry') return 62;
-  const L = LOCK_MILL[c.lock.type];
+  const L = lockMill(c);
   return L ? L.bs : 50;
 }
 /** Holes of a handle through the leaf. */
@@ -347,14 +436,22 @@ export function doorDrawModel(e) {
       mills.push({ part: 'leaf', leaf: l, edge: 'hinge', z: z - M.zb, kind: 'hinge', d: HM, name: HM.n });
   for (const z of hz) mills.push({ part: 'post-h', z: z, kind: 'hinge', d: HM, name: HM.n });
   const act = M.leaves.find(l => l.act) || M.leaves[0];
-  const LM = LOCK_MILL[c.lock.type];
+  const LM = lockMill(c);
   const hzAbs = c.handle.h;
   const bs = doorBackset(c);
   if (LM) {
-    mills.push({ part: 'leaf', leaf: act, edge: 'lock', z: hzAbs - M.zb, kind: 'lock', d: LM, name: LM.n });
+    mills.push({
+      part: 'leaf',
+      leaf: act,
+      edge: 'lock',
+      z: hzAbs - (LM.sp || 0) - M.zb,
+      kind: 'lock',
+      d: LM,
+      name: LM.n
+    });
     mills.push({
       part: M.leaves.length > 1 ? 'leaf2' : 'post-l',
-      z: hzAbs,
+      z: hzAbs - (LM.sp || 0),
       kind: 'strike',
       d: LM,
       name: 'Ответная планка'
@@ -816,7 +913,7 @@ function ddSketch(D) {
         s += circ(X(hx), Y(hz), 9 * k + 0.2, 0.3, '#fff');
         s += ddR(Math.min(X(hx), X(hx - l.dir * 130)), Y(hz) - 0.7, 130 * k, 1.4, 0.3, '#fff');
       }
-      const LM = LOCK_MILL[c.lock.type];
+      const LM = lockMill(c);
       if (LM && (LM.cyl || LM.turn)) {
         const cz = hz - (LM.cyl || LM.turn);
         s +=
@@ -1669,7 +1766,7 @@ function ddSpec(D) {
  */
 function ddTz(D) {
   // the library of blanks and the sheet builder are the furniture's: the hook, not an import of furniture (R7)
-  const { HW_TBD, hwBlank, hwPlace, tzSheet } = uiHooks.tz;
+  const { HW_TBD, hwBlank, hwNodes, hwPlace, tzSheet } = uiHooks.tz;
   const { M } = D;
   const leaf = D.parts.find(p => p.key === 'leaf');
   const left = doorHand(M) === 'левое';
@@ -1694,16 +1791,25 @@ function ddTz(D) {
   if (HM) {
     const no = rowNo(/^Петля/, D.hz.length);
     const b = hwBlank('door-hinge', HM.d);
-    details.push({ no, b });
+    // the nodes as on the drawings of the makers (Punto, Morelli); a type with no drawing — the plain blank
+    const nv = D.c.mode === 'entry' ? null : hwNodes('door-hinge', HM.d);
+    if (nv) for (const node of nv) details.push({ no, b, node });
+    else details.push({ no, b });
     for (const m of D.mills.filter(m => m.kind === 'hinge' && m.part === 'leaf' && m.leaf === HM.leaf))
       feats.push(...hwPlace(b, { x: edgeX(hEdge), y: m.z, ux: dir(hEdge), elev: true, no }));
   }
   if (LMill) {
     const no = rowNo(/бэксет|Замок|защёлка|завёртка/i, 1);
     const b = hwBlank('door-lock', LMill.d);
-    details.push({ no, b });
+    const lctx = { bs: D.bs, spindle: HDM && HDM.d && HDM.d.spindle };
+    const nl = D.c.mode === 'entry' ? null : hwNodes('door-lock', LMill.d, lctx);
+    if (nl) for (const node of nl) details.push({ no, b, node });
+    else details.push({ no, b });
     feats.push(...hwPlace(b, { x: edgeX(lEdge), y: LMill.z, ux: dir(lEdge), elev: true, no }));
-    details.push({ no, b: hwBlank('door-strike', LMill.d) });
+    const bk = hwBlank('door-strike', LMill.d),
+      nk = D.c.mode === 'entry' ? null : hwNodes('door-strike', LMill.d);
+    if (nk) for (const node of nk) details.push({ no, b: bk, node });
+    else details.push({ no, b: bk });
   }
   if (HDM) {
     const no = rowNo(/^Ручка/, 1);
@@ -1713,7 +1819,13 @@ function ddTz(D) {
   }
   for (const r of D.hw)
     if (/Цилиндр|Завёртка/.test(r.name) && !rows.some(x => x.name === r.name))
-      rows.push({ no: rows.length + 1, art: HW_TBD, name: r.name, qty: r.q });
+      rows.push({
+        no: rows.length + 1,
+        art: HW_TBD,
+        name: r.name,
+        qty: r.q,
+        note: /Цилиндр/.test(r.name) ? `длина L (A+B) по толщине полотна ${leaf.T} мм: ${HW_TBD}` : ''
+      });
   return tzSheet({
     // the material of the leaf and the frame with the thickness of the leaf: the field and the stamp read this line
     mat: `${D.mat} · полотно ${leaf.T} мм`,
@@ -1795,9 +1907,10 @@ function ddAssembly(D) {
   for (const z of D.hz)
     B(l0.hs - l0.dir * 60, yL * 0.5 - 6, z - 50, l0.hs - l0.dir * 76, yL * 0.5 + 6, z + 50, hn, '#a9adb0');
   // the lock body out of the leaf edge, the strike at the frame
-  const LM = LOCK_MILL[c.lock.type];
+  const LM = lockMill(c);
   if (LM && c.mode !== 'entry') {
-    const hz = c.handle.h,
+    const hh = c.handle.h,
+      hz = hh - (LM.sp || 0),
       xo = free + l0.dir * 160;
     B(
       xo,
@@ -1823,10 +1936,10 @@ function ddAssembly(D) {
       B(
         free - l0.dir * D.bs - 9,
         yL - th - 140,
-        hz - LM.cyl - 17,
+        hh - LM.cyl - 17,
         free - l0.dir * D.bs + 9,
         yL - th - 100,
-        hz - LM.cyl + 17,
+        hh - LM.cyl + 17,
         hwNo(/^Цилиндр/),
         '#c2a35a'
       );

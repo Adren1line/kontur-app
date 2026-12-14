@@ -163,9 +163,9 @@ const HW_BLANKS = {
     kind: 'strike',
     host: 'frame',
     title: 'Ответная планка: врезка в стойке коробки',
-    src: 'LOCK_MILL (door-drawings.js): типовые размеры; паспорт замка — уточнить',
+    src: 'LOCK_MILL (door-drawings.js): планка замка под цилиндр 85 — чертёж владельца, остальные — типовые; паспорт — уточнить',
     tol: HW_TBD,
-    todo: ['размеры — типовые; сверить с паспортом выбранного замка'],
+    todo: ['карман в коробке под язычок: размеры типовые (на чертеже не проставлены)'],
     /** @param {{strike:number[], pocket:number[]}} d record of LOCK_MILL, mm */
     feats: d =>
       d && d.strike
@@ -195,9 +195,11 @@ const HW_BLANKS = {
     kind: 'hinge',
     host: 'leaf',
     title: 'Петля двери: врезка в торце полотна',
-    src: 'HINGE_MILL (door-drawings.js): типовые размеры; паспорт петли конкретной модели — уточнить',
+    src: 'HINGE_MILL (door-drawings.js): карточная — Punto 100×70, скрытая — Morelli HH-1/HH-2 (чертежи владельца); остальные типы — типовые, паспорт — уточнить',
     tol: HW_TBD,
-    todo: ['размеры — типовые; сверить с паспортом выбранной петли'],
+    todo: [
+      'карточная: ширина карты 30 и глубина 2,5 на чертеже не проставлены; скрытая: какая из пластин 110 / 105 в коробке, ступень 14 и ширина верха корпуса 22 (по модели, промер) — сверить'
+    ],
     /** @param {{steps?:{L:number,W:number,D:number,nm:string}[], holes?:{d:number,D:number,dz:number}[]}} d record of HINGE_MILL */
     feats: d => {
       const out = [];
@@ -221,8 +223,8 @@ const HW_BLANKS = {
         out = [];
       if (h.spindle) out.push(hole({ u: 0, v: 0, d: h.spindle, dep: 0, thr: true, k: 'spindle' }));
       for (const [a, b] of h.bolts || []) out.push(hole({ u: a, v: b, d: h.bd, dep: 0, thr: true, k: 'bolt' }));
-      if (L.cyl)
-        out.push(bRect({ u: 0, v: -L.cyl, w: 17, h: 33, dep: 0, thr: true, label: 'профиль цилиндра', k: 'cyl' }));
+      // the euro profile (the drawing of the cylinder, VoRteK): circle Ø17, slot 10 wide down to 33 overall, end R5
+      if (L.cyl) out.push({ t: 'prof', u: 0, v: -L.cyl, d: 17, len: 33, w: 10, r: 5, dep: 0, thr: true, k: 'cyl' });
       if (L.turn) out.push(hole({ u: 0, v: -L.turn, d: 20, dep: 0, thr: true, k: 'turn' }));
       return out;
     }
@@ -248,6 +250,232 @@ const HW_BLANKS = {
     feats: d => (d ? [bRect({ u: d.d / 2, v: 0, w: d.d, h: d.w, dep: 0, thr: true, k: 'glass' })] : [])
   }
 };
+
+/* ---------- nodes: the views of a hardware node as on the drawings of the makers ---------- */
+/*
+ * Rules of the presentation (knowledge base «Чертежи генераторов — библиотека заготовок фурнитуры», «Подача узлов»):
+ * the part is shown by its edge (a thick line) or by the plan of the edge; the milling is a dashed blue contour without
+ * hatching; the product is a thin grey line over it; holes — circles with centre marks, the screws of the product are
+ * the same; axes — dash-dot; sizes — chains from the edge and from the axis (backset, axis spacing, depth), the
+ * diameters beside the holes. A node is a list of primitives in mm, y up:
+ *   rect {x,y,w,h,st,r}, circ {x,y,d,st}, line {x1,y1,x2,y2,st}, prof {x,y,st}, txt {x,y,s,sz,anc},
+ *   dim {x1,y1,x2,y2,off,val,txt} (a horizontal one goes left to right, off > 0 — below; a vertical one goes up,
+ *   off > 0 — to the right).
+ * Styles: part, prod, cut, hole, axis, thin.
+ */
+/** Node primitive: a rectangle (a pocket, a plate). */
+const nr = (x, y, w, h, st, r) => ({ k: 'rect', x, y, w, h, st, r });
+/** Node primitive: a circle (a hole) of diameter d at (x, y). */
+const nc = (x, y, d, st = 'hole') => ({ k: 'circ', x, y, d, st });
+/** Node primitive: a line. */
+const nl = (x1, y1, x2, y2, st = 'thin') => ({ k: 'line', x1, y1, x2, y2, st });
+/** Node primitive: a dimension (see the header of the node primitives). */
+const nd = (x1, y1, x2, y2, off, val, txt) => ({ k: 'dim', x1, y1, x2, y2, off, val, txt });
+/** Node primitive: a text. */
+const nt = (x, y, s, anc = 'start', sz = 2) => ({ k: 'txt', x, y, s, sz, anc });
+
+/** Door hinge: the pocket of the frame and of the leaf (two views with chains of sizes), by the drawings of Punto and Morelli. */
+function nodeHinge(d, ctx) {
+  const g = d && d.dwg;
+  if (!g) return null;
+  const out = [];
+  if (g.cols) {
+    // Punto 100×70: the mortise of a card; the holes alternate 15 / 9 mm from the outer edge, step 27, 9.5 from the ends
+    const st = d.steps[0],
+      L = st.L,
+      W = st.W;
+    for (const side of ['frame', 'leaf']) {
+      const prim = [nr(0, 0, W, L, 'cut'), nl(W, -4, W, L + 4, 'part')];
+      const ys = [];
+      for (let i = 0; i < 4; i++) {
+        const y = L - g.end - i * g.step;
+        const x = g.cols[(i + (side === 'frame' ? 1 : 0)) % 2];
+        ys.push(y);
+        prim.push(nl(x, -2, x, L + 2, 'axis'), nc(x, y, g.hd), nl(0, y, x, y, 'thin'));
+      }
+      const yy = [0, ...[...ys].reverse(), L];
+      for (let i = 1; i < yy.length; i++) prim.push(nd(0, yy[i - 1], 0, yy[i], -5, yy[i] - yy[i - 1]));
+      prim.push(nd(0, 0, g.cols[1], 0, 5, g.cols[1]), nd(0, 0, g.cols[0], 0, 9.5, g.cols[0]));
+      prim.push(nd(W, 0, W, L, 5, L), nd(0, L, W, L, -4, W));
+      out.push({
+        title: `${side === 'frame' ? 'Коробка' : 'Полотно'}: врезка карточной петли ${tzN(L)}×${tzN(W)}×${tzN(st.D)}`,
+        prim,
+        notes: [`Ø${tzN(g.hd)} ×4, шаг ${tzN(g.step)}; выборка ${tzN(W)}×${tzN(L)}×${tzN(st.D)} (ш×д×г)`]
+      });
+    }
+    return out;
+  }
+  if (g.pitch) {
+    // Morelli HH: three outlines (the card 24 × 3.7, the upper body 22 down to 14, the lower body 19 down to 27) and the section
+    for (const side of ['frame', 'leaf']) {
+      const L = side === 'frame' ? g.frame : g.leaf,
+        W = g.W,
+        cx = W / 2,
+        sx = W + 14,
+        [uw, ud, ul] = g.up,
+        [lw, ld, ll] = g.low;
+      const prim = [
+        nr(0, 0, W, L, 'cut', W / 2),
+        nr(cx - uw / 2, ul / 2, uw, L - ul, 'cut', uw / 2),
+        nr(cx - lw / 2, ll / 2, lw, L - ll, 'cut', lw / 2),
+        nl(cx, -4, cx, L + 4, 'axis'),
+        nc(cx, L / 2 + g.pitch / 2, g.hd),
+        nc(cx, L / 2 - g.pitch / 2, g.hd),
+        nd(0, 0, 0, L, -9, L),
+        nd(0, L / 2 - g.pitch / 2, 0, L / 2 + g.pitch / 2, -4, g.pitch),
+        nd(0, L, cx, L, -4, cx),
+        nd(cx, L, W, L, -4, cx),
+        nd(0, 0, W, 0, 5, W),
+        // the section along the pocket: the face of the part and the three levels
+        nl(sx, -4, sx, L + 4, 'part'),
+        nr(sx, 0, g.card, L, 'cut'),
+        nr(sx, ul / 2, ud, L - ul, 'cut'),
+        nr(sx, ll / 2, ld, L - ll, 'cut'),
+        nd(sx, 0, sx + ld, 0, 4, ld),
+        nd(sx, 0, sx + ud, 0, 9, ud)
+      ];
+      out.push({
+        title: `${side === 'frame' ? 'Дверная коробка' : 'Дверное полотно'}: ниша скрытой петли (Morelli HH)`,
+        prim,
+        notes: [
+          `Ø${tzN(g.hd)} под шурупы, шаг ${g.pitch}; карта ${tzN(W)}×${tzN(L)}×${tzN(g.card)}`,
+          `корпус ${tzN(uw)}×${tzN(L - ul)}×${tzN(ud)} и ${tzN(lw)}×${tzN(L - ll)}×${tzN(ld)}`
+        ]
+      });
+    }
+    return out;
+  }
+  return null;
+}
+
+/** Door lock: the edge of the leaf (plate, pocket, screws) and the face (pocket, backset, holes, cylinder), by the drawings of the owner. */
+function nodeLock(d, ctx) {
+  const g = d && d.dwg;
+  if (!g) return null;
+  const E = (ctx && ctx.bs) || d.bs,
+    h = d.body[1],
+    dep = d.body[2],
+    pl = d.face[1],
+    pw = d.face[0];
+  // 1. the edge: the faceplate flush with the edge, the pocket of the body behind it, the screws of the plate
+  const e = [
+    nr(-pw / 2, -pl / 2, pw, pl, 'prod'),
+    nr(-d.body[0] / 2, -h / 2, d.body[0], h, 'cut'),
+    nl(0, -pl / 2 - 4, 0, pl / 2 + 4, 'axis')
+  ];
+  for (const s of [-1, 1]) e.push(nc(0, (s * g.screws) / 2, g.sd || 0));
+  e.push(
+    nd(-pw / 2, -pl / 2, pw / 2, -pl / 2, 4, pw),
+    nd(-d.body[0] / 2, h / 2, d.body[0] / 2, h / 2, -3, d.body[0]),
+    nd(pw / 2, -pl / 2, pw / 2, pl / 2, 5, pl),
+    nd(-pw / 2, -g.screws / 2, -pw / 2, g.screws / 2, -5, g.screws),
+    nd(pw / 2, -h / 2, pw / 2, h / 2, 12, h)
+  );
+  // 2. the face of the leaf: x from the edge, y from the axis of the plate
+  const f = [
+    nl(0, -pl / 2 - 3, 0, pl / 2 + 3, 'part'),
+    nr(0, -pl / 2, d.face[2], pl, 'cut'),
+    nr(0, -h / 2, dep, h, 'cut'),
+    nl(E, -h / 2 - 4, E, h / 2 + 4, 'axis'),
+    nl(-3, 0, dep + 4, 0, 'axis')
+  ];
+  const notes = [];
+  let inset = null;
+  if (g.kind === 'magnetic') {
+    f.push(nr(0, -h / 2, E + 25.5, h, 'prod'));
+    for (const y of g.holes) f.push(nc(E, y, g.hd), nt(E + g.hd / 2 + 2, y - 0.7, 'Ø' + g.hd));
+    f.push(
+      nd(0, -h / 2, E, -h / 2, 5, E),
+      nd(E, -h / 2, dep, -h / 2, 5, g.past),
+      nd(dep, 0, dep, g.holes[0], 5, g.holes[0]),
+      nd(dep, g.holes[1], dep, 0, 5, -g.holes[1]),
+      nd(dep, -h / 2, dep, h / 2, 12, h)
+    );
+    notes.push(`E = ${tzN(E)} (35 / 50 / 60 по замку); Ø${g.hd} под ручку и фиксатор`);
+  } else {
+    const yc = g.cylY || -(d.cyl - d.sp);
+    f.push(nr(E - g.sq / 2, d.sp - g.sq / 2, g.sq, g.sq, 'prod'));
+    if (ctx && ctx.spindle)
+      f.push(nc(E, d.sp, ctx.spindle), nt(E + ctx.spindle / 2 + 2, d.sp - 0.7, 'Ø' + tzN(ctx.spindle)));
+    f.push({ k: 'prof', x: E, y: yc, st: 'hole', prof: g.prof });
+    f.push(
+      nd(0, -h / 2, E, -h / 2, 5, E),
+      nd(E, yc, E, d.sp, -4, d.cyl),
+      nd(dep, 0, dep, d.sp, 5, d.sp),
+      nd(dep, -h / 2, dep, h / 2, 9, h),
+      nd(0, -h / 2, dep, -h / 2, 10, dep)
+    );
+    notes.push(`□${g.sq} под ручку; цилиндр Ø${g.prof[0]}, профиль ${g.prof[1]}`);
+    const [pD, pL, pW, pR] = g.prof;
+    inset = {
+      title: 'Профиль цилиндра 1:2',
+      inv: 2,
+      prim: [
+        { k: 'prof', x: 0, y: 0, st: 'hole', prof: g.prof },
+        nd(-pD / 2, -(pL - pD / 2), -pD / 2, pD / 2, -5, pL),
+        nd(-pW / 2, -(pL - pD / 2), pW / 2, -(pL - pD / 2), 4, pW),
+        nt(pD / 2 + 2, 1, 'Ø' + pD, 'start', 2),
+        nt(pW / 2 + 2, -(pL - pD / 2) + 2, 'R' + pR, 'start', 2)
+      ]
+    };
+  }
+  return [
+    {
+      title: 'Замок: торец полотна (планка, выборка, шурупы)',
+      prim: e,
+      notes: [
+        `планка ${d.face.map(tzN).join('×')} заподлицо; выборка ${d.body.map(tzN).join('×')}`,
+        `шурупы планки ${g.sd ? 'Ø' + tzN(g.sd) : 'Ø: ' + HW_TBD}, межосевое ${g.screws}`
+      ]
+    },
+    { title: `Замок: пласть полотна (бэксет ${tzN(E)}, межосевое${d.cyl ? ' ' + d.cyl : ''})`, prim: f, notes, inset }
+  ];
+}
+
+/** Strike plate in the frame (lock with a cylinder, the drawing of the owner): the plate, the screws, the pocket. */
+function nodeStrike(d) {
+  const g = d && d.dwg;
+  if (!g || !g.strikeScrews) return null;
+  const [pw, pl] = d.strike,
+    [pk, ph] = d.pocket;
+  const prim = [
+    nr(-pw / 2, -pl / 2, pw, pl, 'prod', pw / 2),
+    nr(-pk / 2, -ph / 2, pk, ph, 'cut'),
+    nl(0, -pl / 2 - 3, 0, pl / 2 + 3, 'axis'),
+    nc(0, g.strikeScrews[0] / 2, g.strikeScrews[1]),
+    nc(0, -g.strikeScrews[0] / 2, g.strikeScrews[1]),
+    nd(-pw / 2, pl / 2, pw / 2, pl / 2, -4, pw),
+    nd(pw / 2, -pl / 2, pw / 2, pl / 2, 5, pl),
+    nd(-pw / 2, -g.strikeScrews[0] / 2, -pw / 2, g.strikeScrews[0] / 2, -5, g.strikeScrews[0]),
+    nd(pw / 2, -ph / 2, pw / 2, ph / 2, 12, ph)
+  ];
+  return [
+    {
+      title: 'Ответная планка: врезка в стойке коробки',
+      prim,
+      notes: [
+        `планка ${d.strike.map(tzN).join('×')} заподлицо, Ø${tzN(g.strikeScrews[1])} под шурупы`,
+        `карман ${d.pocket.map(tzN).join('×')} — типовой`
+      ]
+    }
+  ];
+}
+/** A size as written on the sheet: one decimal, a decimal comma. */
+const tzN = v => String(Math.round(v * 10) / 10).replace('.', ',');
+const HW_NODES = { 'door-hinge': nodeHinge, 'door-lock': nodeLock, 'door-strike': nodeStrike };
+
+/**
+ * The views of a node as on the maker's drawings (primitives in mm, see the rules above), or null where the generator's
+ * record has no drawing of the maker (the sheet then draws the plain blank of `hwBlank`).
+ * @param {string} id key of HW_BLANKS
+ * @param {any} data the record of the generator (LOCK_MILL / HINGE_MILL)
+ * @param {{bs?:number, spindle?:number}} [ctx] backset of the handle axis, diameter of the spindle hole
+ * @returns {{title:string, prim:any[], notes:string[], inset?:{title:string, prim:any[]}|null}[]|null}
+ */
+export function hwNodes(id, data, ctx) {
+  const f = HW_NODES[id];
+  return f ? f(data, ctx) : null;
+}
 
 /**
  * The blank with its features: { id, kind, host, title, src, tol, todo, feats }.

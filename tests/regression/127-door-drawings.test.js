@@ -27,7 +27,7 @@ setTimeout(() => {
     ok(D.mills.some(m => m.kind === 'handle' && m.d.recess), 'handle without a rosette: flush recess');
     ok(D.mills.filter(m => m.kind === 'stop').length === 2, 'hidden stop in leaf and head');
     ok(D.mills.some(m => m.kind === 'drop' && m.L === leaf.B - 20), 'drop threshold groove');
-    ok(D.bs === 60, 'cylinder lock backset 60');
+    ok(D.bs === 50, 'cylinder lock backset 50 (the drawing of the lock under a cylinder 85: 50 to the spindle)');
     // seal: 2 × leaf height + leaf width, +5 %
     const lh = D.M.zt - D.M.zb,
       lw = D.M.leaves[0].w;

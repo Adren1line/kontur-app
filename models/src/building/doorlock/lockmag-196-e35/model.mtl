@@ -1,0 +1,14 @@
+newmtl faceplate
+Kd 0.620 0.643 0.667
+Ka 0 0 0
+d 1
+
+newmtl case
+Kd 0.502 0.525 0.549
+Ka 0 0 0
+d 1
+
+newmtl tongue
+Kd 0.769 0.784 0.804
+Ka 0 0 0
+d 1

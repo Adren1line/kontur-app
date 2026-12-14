@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.215 — doorhinge, doorlock, doorcyl, hwNodes
+
+Модели `models/src/building/doorhinge/` (`morelli-hh`, `punto-100x70x25`), `doorlock/` (`lockmag-196-e35/e50/e60`, `lockcyl-85-196`), `doorcyl/` (`cyl-euro-60/70/80`): `use: ["door-interior"]`, порты осей и плоскостей, `meta.kin` у петель; построение — `models/src/building/doorhw/*.py`. `hw-blanks.js` — `hwNodes`, `nodeHinge`, `nodeLock`, `nodeStrike`; `tz-sheet.js` — `nodeSvg`; `LOCK_MILL` / `HINGE_MILL` с полем `dwg`, входные — `LOCK_ENTRY` через `lockMill(c)`; `door-hw.js` — планка и ответная по корпусу замка. Тесты 1290, 1295.
+
 ## v59.214 — hw-blanks, tz-sheet
 
 `furniture/hw-blanks.js` — `HW_BLANKS`, `hwBlank(id, данные)`, `hwPlace`; константы `HW_HINGE` / `HW_RUNNER` / `HW_HANDLE`, которыми теперь пользуется `drilling.js`. `furniture/tz-sheet.js` — `tzSheet` (одна функция листа ТЗ), `tz-front.js` — листы фасадов; нижние блоки получают его через `uiHooks.tz`. `door-drawings.js` — `ddTz`; `glass-view.js` — `glassSheets`; `io/cad-export.js` — `furnCad(kind, id, only, pre)` принимает готовые листы; `fdStampLines` в `fdFrame`. Тесты 1280, 1281; поправлен 127 (кнопка DXF двери теперь видна).

@@ -11,7 +11,7 @@
  */
 import { roundPath } from '../../../core/mesh.js';
 import { skinPut } from '../../catalog/index.js';
-import { LOCK_MILL, doorBackset, sealCalc } from './door-drawings.js';
+import { doorBackset, lockMill, sealCalc } from './door-drawings.js';
 import { leafRot } from './doors.js';
 
 export const LEAF_ST = {
@@ -523,34 +523,36 @@ export function handleSet(lm, mb, l, M, c) {
     }
   }
   // lock faceplate on the leaf edge, strike plate on the frame
-  const mid = (dlo + dhi) / 2,
+  // the lock stands by its body: the middle of the lock is `sp` below the axis of the handle (the drawing of the lock)
+  const hp = hz - ((lockMill(c) || {}).sp || 0),
+    mid = (dlo + dhi) / 2,
     mag = c.lock.type === 'magnetic' || c.lock.type === 'none';
   lm.tag('Замок');
-  bx(lm, free, mid - 10, hz - (mag ? 60 : 120), free + dir * 1.6, mid + 10, hz + (mag ? 60 : 120), '#b8bcc0', 0.8, 1);
+  bx(lm, free, mid - 10, hp - (mag ? 60 : 120), free + dir * 1.6, mid + 10, hp + (mag ? 60 : 120), '#b8bcc0', 0.8, 1);
   lm.lod('n');
   if (mag)
     lm.sweep(
       [
-        [free + dir * 1.6, mid, hz],
-        [free + dir * 2.2, mid, hz]
+        [free + dir * 1.6, mid, hp],
+        [free + dir * 2.2, mid, hp]
       ],
       7,
       DARK,
       16
     );
   else {
-    bx(lm, free + dir * 1.6, mid - 7, hz - 10, free + dir * 4, mid + 7, hz + 10, '#9ea2a6', 1.5, 2);
+    bx(lm, free + dir * 1.6, mid - 7, hp - 10, free + dir * 4, mid + 7, hp + 10, '#9ea2a6', 1.5, 2);
     if (c.lock.type === 'cyl')
       bx(lm, free + dir * 1.6, mid - 6, zl - 12, free + dir * 3, mid + 6, zl + 12, '#9ea2a6', 1, 1);
   }
-  for (const zz of [hz - (mag ? 45 : 105), hz + (mag ? 45 : 105)])
+  for (const zz of [hp - (mag ? 45 : 105), hp + (mag ? 45 : 105)])
     lm.tube([free + dir * 1.6, mid, zz], [free + dir * 2.2, mid, zz], 2.8, '#8f9396', 10);
   lm.lod('');
   mb.tag('Ответная планка');
   const sx = free + dir * 2.5;
-  bx(mb, sx, mid - 12, hz - 45, sx + dir * 2, mid + 12, hz + 45, mag ? '#5a5f64' : '#b8bcc0', 0.8, 1);
+  bx(mb, sx, mid - 12, hp - 45, sx + dir * 2, mid + 12, hp + 45, mag ? '#5a5f64' : '#b8bcc0', 0.8, 1);
   mb.lod('n');
-  bx(mb, sx - dir * 0.3, mid - 5, hz - 12, sx + dir * 0.2, mid + 5, hz + 12, DARK);
+  bx(mb, sx - dir * 0.3, mid - 5, hp - 12, sx + dir * 0.2, mid + 5, hp + 12, DARK);
   mb.lod('');
 }
 
@@ -596,9 +598,9 @@ export function doorInner3(mb, lm, l, M, c) {
   const dm = (dlo + dhi) / 2;
   const free = dir > 0 ? sb : sa;
   if (l.act && c.mode !== 'entry') {
-    const L = LOCK_MILL[c.lock.type];
+    const L = lockMill(c);
     if (L) {
-      const hz = c.handle.h;
+      const hz = c.handle.h - (L.sp || 0);
       lm.tag('Замок (корпус)');
       bx(
         lm,

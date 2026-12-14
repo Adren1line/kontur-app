@@ -202,7 +202,7 @@ Drawing set (A3) for case furniture and the kitchen: general view, part drawings
 | `fdCadMenu` | 1350 | — | Small menu of the CAD exports of the furniture item |
 | `fdPrint` | 1391 | — |  |
 
-### src/blocks/furniture/hw-blanks.js (298 строк)
+### src/blocks/furniture/hw-blanks.js (526 строк)
 
 Library of the blanks of hardware: for every kind of hardware (hinge cup and plate, runner, handle, TIP-ON, shelf support, door lock and strike, door hinge, gl…
 
@@ -214,8 +214,18 @@ Library of the blanks of hardware: for every kind of hardware (hinge cup and pla
 | `HW_HANDLE` | 33 | в | Handle holes: Ø through the front; the distance between the axes of a short bar handle (mm) |
 | `hole` | 38 | — | A round hole of a blank (see the frame of the blank in the header) |
 | `bRect` | 40 | — | A rectangular milling of a blank |
-| `hwBlank` | 258 | в | The blank with its features: { id, kind, host, title, src, tol, todo, feats } |
-| `hwPlace` | 274 | в | Puts the features of a blank on a view of the part |
+| `nr` | 267 | — | Node primitive: a rectangle (a pocket, a plate) |
+| `nc` | 269 | — | Node primitive: a circle (a hole) of diameter d at (x, y) |
+| `nl` | 271 | — | Node primitive: a line |
+| `nd` | 273 | — | Node primitive: a dimension (see the header of the node primitives) |
+| `nt` | 275 | — | Node primitive: a text |
+| `nodeHinge` | 278 | — | Door hinge: the pocket of the frame and of the leaf (two views with chains of sizes), by the drawings of Punto and Morelli |
+| `nodeLock` | 352 | — | Door lock: the edge of the leaf (plate, pocket, screws) and the face (pocket, backset, holes, cylinder), by the drawings of the owner |
+| `nodeStrike` | 436 | — | Strike plate in the frame (lock with a cylinder, the drawing of the owner): the plate, the screws, the pocket |
+| `tzN` | 464 | — | A size as written on the sheet: one decimal, a decimal comma |
+| `hwNodes` | 475 | в | The views of a node as on the maker's drawings (primitives in mm, see the rules above), or null where the generator's record has no drawing… |
+| `hwBlank` | 486 | в | The blank with its features: { id, kind, host, title, src, tol, todo, feats } |
+| `hwPlace` | 502 | в | Puts the features of a blank on a view of the part |
 
 ### src/blocks/furniture/hw-models.js (992 строк)
 
@@ -566,7 +576,7 @@ Sheets of the technical task for the fronts of case furniture and the kitchen: t
 | `tzFrontSheets` | 27 | в | The sheets of the technical task of the fronts of an item (at most `max`): { n, f } like the other sheets of `furnSheets` (`f` builds the b… |
 | `tzFront` | 44 | — | The sheet of one front position: the blanks of its hinges, handle and runner on the front, the table from the bill |
 
-### src/blocks/furniture/tz-sheet.js (378 строк)
+### src/blocks/furniture/tz-sheet.js (511 строк)
 
 The common sheet of the technical task (A3) for a part with hardware — a door leaf, a glass panel, a furniture front: the view of the part with sizes, the blan…
 
@@ -576,11 +586,16 @@ The common sheet of the technical task (A3) for a part with hardware — a door 
 | `tzNum` | 31 | — | A size as written on the sheet: one decimal at most, decimal comma |
 | `tzDim` | 33 | — | A dimension with the value as it is (one decimal), not rounded to millimetres as `dimS` writes it |
 | `tzFeatText` | 39 | — | Text of a feature on a detail: Ø and depth, or the sizes of a milling |
-| `featSvg` | 45 | — | One feature on a view: the circle or the rectangle (sheet mm), with the number of the row of the table |
-| `viewSvg` | 79 | — | The view of the part with its features, marked edges, ordinate sizes and the overall sizes |
-| `detailSvg` | 156 | — | A blank enlarged: the edge (or the axis) of the part at the left, the features with their sizes; the lettering in a list at the right, join… |
-| `tableSvg` | 225 | — | The table of the hardware: №, article, name, quantity |
-| `tzSheet` | 270 | в | The body of the technical-task sheet |
-| `tzList` | 340 | — | A sheet without a view: the common list of the hardware of a construction (table, notes, info) |
-| `tzSvg` | 369 | — | A sheet of the technical task as the full SVG (frame, title block) — the same wrap as the other drawing sets |
-| `uiHooks.tz` | 378 | — | the generators of the lower blocks (doors, glass) take the blanks and the sheet through the hook, not through an import of furniture |
+| `profSvg` | 46 | — | The euro profile of a cylinder (Ø17 circle, slot 10 wide down to 33 overall, end R5) with its centre at (cx, cy), scale k, y down on the sh… |
+| `featSvg` | 59 | — | One feature on a view: the circle or the rectangle (sheet mm), with the number of the row of the table |
+| `viewSvg` | 104 | — | The view of the part with its features, marked edges, ordinate sizes and the overall sizes |
+| `tzDimT` | 190 | — | A dimension with its own text (a size read from a drawing is a number; where there is none — the word) |
+| `nodeBox` | 195 | — | The box [x0, x1, y0, y1] of the primitives of a node, mm (the sizes are not counted) |
+| `nodePrims` | 216 | — | The primitives of a node as SVG: X, Y — mm of the node to the sheet, k — the scale |
+| `nodeSvg` | 241 | — | A node enlarged: the views of the maker's drawing (see `hwNodes`) in a cell, one scale, the chains of sizes |
+| `detailSvg` | 287 | — | A blank enlarged: the edge (or the axis) of the part at the left, the features with their sizes; the lettering in a list at the right, join… |
+| `tableSvg` | 358 | — | The table of the hardware: №, article, name, quantity |
+| `tzSheet` | 403 | в | The body of the technical-task sheet |
+| `tzList` | 473 | — | A sheet without a view: the common list of the hardware of a construction (table, notes, info) |
+| `tzSvg` | 502 | — | A sheet of the technical task as the full SVG (frame, title block) — the same wrap as the other drawing sets |
+| `uiHooks.tz` | 511 | — | the generators of the lower blocks (doors, glass) take the blanks and the sheet through the hook, not through an import of furniture |

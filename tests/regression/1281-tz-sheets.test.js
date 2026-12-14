@@ -29,7 +29,7 @@
     clean(sv, 'door');
     const leaf = D.parts.find(p => p.key === 'leaf');
     const LM = LOCK_MILL.cyl;
-    for (const t of [String(leaf.B), String(leaf.L), `${LM.face[0]}×${LM.face[1]}×${LM.face[2]}`, `${LM.body[0]}×${LM.body[1]}×${LM.body[2]}`, `${LM.strike[0]}×${LM.strike[1]}×${LM.strike[2]}`, '30×100×2,5', 'Петля', 'Фурнитура', 'Артикул', 'уточнить', 'петельная кромка', 'замочная кромка'])
+    for (const t of [String(leaf.B), String(leaf.L), `${LM.face[0]}×${LM.face[1]}×${LM.face[2]}`, `${LM.body[0]}×${LM.body[1]}×${LM.body[2]}`, `${LM.strike[0]}×${LM.strike[1]}×${LM.strike[2]}`, '31,5×100×2,5', 'Петля', 'Фурнитура', 'Артикул', 'уточнить', 'петельная кромка', 'замочная кромка'])
       ok(sv.includes(t), 'door sheet has «' + t + '»');
     ok(/Источники размеров/.test(sv) && /LOCK_MILL/.test(sv), 'door sheet names the source of the sizes');
     // the hinge marks are at the hinge heights of the model: as many rects in red/blue as hinges + lock

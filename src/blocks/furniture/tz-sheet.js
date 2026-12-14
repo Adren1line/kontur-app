@@ -10,9 +10,9 @@
  */
 import { safeCol } from '../../core/doc-sanitize.js';
 import { uiHooks } from '../../core/document.js';
-import { esc } from '../uikit/index.js';
+import { esc, escNum } from '../uikit/index.js';
 import { dimS, fdFrame, fdScale, niceK, svgL, svgR, svgT } from './furniture-drawings.js';
-import { HW_TBD, hwBlank, hwPlace } from './hw-blanks.js';
+import { HW_TBD, hwBlank, hwNodes, hwPlace } from './hw-blanks.js';
 
 /** Breaks a text into lines of at most n characters on spaces. */
 function tzWrap(s, n) {
@@ -33,19 +33,44 @@ const tzNum = v => String(Math.round(v * 10) / 10).replace('.', ',');
 function tzDim(x1, y1, x2, y2, off, val, sz) {
   return dimS(x1, y1, x2, y2, off, val, sz).replace(/>-?\d+<\/text>$/, `>${esc(tzNum(val))}</text>`);
 }
-const COL = { hole: '#d0451b', rect: '#0b5cad' };
+const COL = { hole: '#d0451b', rect: '#0b5cad', prof: '#d0451b' };
 
 /** Text of a feature on a detail: Ø and depth, or the sizes of a milling. */
 function tzFeatText(f) {
+  if (f.t === 'prof') return `Ø${tzNum(f.d)} + паз ${tzNum(f.w)}, профиль ${tzNum(f.len)} R${tzNum(f.r)} сквозной`;
   if (f.t === 'hole') return `Ø${tzNum(f.d)}${f.thr ? ' сквозное' : f.dep ? '×' + tzNum(f.dep) : ''}`;
   return `${tzNum(f.w)}×${tzNum(f.h)}${f.dep ? '×' + tzNum(f.dep) : ''}${f.label ? ' ' + f.label : ''}`;
+}
+
+/** The euro profile of a cylinder (Ø17 circle, slot 10 wide down to 33 overall, end R5) with its centre at (cx, cy), scale k, y down on the sheet. */
+function profSvg(cx, cy, k, [D, len, w, r], col, sw, thr) {
+  const c = safeCol(col),
+    R = (D / 2) * k,
+    yE = cy + (len - D / 2 - r) * k,
+    hw = (w / 2) * k;
+  const dy = Math.sqrt(Math.max(0, R * R - hw * hw));
+  let s = `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${R.toFixed(2)}" fill="${thr ? safeCol(c) : 'none'}" fill-opacity="${thr ? 0.12 : 1}" stroke="${safeCol(c)}" stroke-width="${escNum(sw)}"/>`;
+  s += svgL(cx - hw, cy + dy, cx - hw, yE, sw, c) + svgL(cx + hw, cy + dy, cx + hw, yE, sw, c);
+  s += `<circle cx="${cx.toFixed(2)}" cy="${yE.toFixed(2)}" r="${(r * k).toFixed(2)}" fill="none" stroke="${safeCol(c)}" stroke-width="${escNum(sw)}"/>`;
+  return s + `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="0.3" fill="${safeCol(c)}"/>`;
 }
 
 /** One feature on a view: the circle or the rectangle (sheet mm), with the number of the row of the table. */
 function featSvg(f, X, Y, k, withNo, left) {
   const col = COL[f.t];
   let s = '';
-  if (f.t === 'hole') {
+  if (f.t === 'prof') {
+    s += profSvg(X(f.x), Y(f.y), k, [f.d, f.len, f.w, f.r], col, 0.25, f.thr);
+    if (withNo && f.no)
+      s += svgT(
+        X(f.x) + (left ? -f.d * k - 1 : f.d * k + 1),
+        Y(f.y) - f.d * k * 0.6,
+        f.no,
+        2.6,
+        left ? 'end' : 'start',
+        `fill="${safeCol(col)}"`
+      );
+  } else if (f.t === 'hole') {
     const r = Math.max(0.5, (f.d / 2) * k);
     s += `<circle cx="${X(f.x).toFixed(2)}" cy="${Y(f.y).toFixed(2)}" r="${r.toFixed(2)}" fill="${f.thr ? safeCol(col) : 'none'}" fill-opacity="${f.thr ? 0.15 : 1}" stroke="${safeCol(col)}" stroke-width="0.25"/>`;
     s += `<circle cx="${X(f.x).toFixed(2)}" cy="${Y(f.y).toFixed(2)}" r="0.3" fill="${safeCol(col)}"/>`;
@@ -152,6 +177,112 @@ function viewSvg(V, x0, y0, boxW, boxH) {
   return { svg: s, k };
 }
 
+/* ---------- nodes of the makers' drawings (hwNodes) ---------- */
+const NSTY = {
+  part: ['#000', 0.45, ''],
+  prod: ['#666', 0.15, ''],
+  cut: ['#0b5cad', 0.3, '2 1'],
+  hole: ['#d0451b', 0.25, ''],
+  axis: ['#888', 0.15, '4 1 1 1'],
+  thin: ['#999', 0.1, '']
+};
+/** A dimension with its own text (a size read from a drawing is a number; where there is none — the word). */
+function tzDimT(x1, y1, x2, y2, off, val, txt, sz) {
+  const t = dimS(x1, y1, x2, y2, off, val, sz);
+  return txt == null ? tzDim(x1, y1, x2, y2, off, val, sz) : t.replace(/>-?\d+<\/text>$/, `>${esc(txt)}</text>`);
+}
+/** The box [x0, x1, y0, y1] of the primitives of a node, mm (the sizes are not counted). */
+function nodeBox(prims) {
+  let xa = 1e9,
+    xb = -1e9,
+    ya = 1e9,
+    yb = -1e9;
+  const ext = (x, y) => {
+    xa = Math.min(xa, x);
+    xb = Math.max(xb, x);
+    ya = Math.min(ya, y);
+    yb = Math.max(yb, y);
+  };
+  for (const p of prims) {
+    if (p.k === 'rect') (ext(p.x, p.y), ext(p.x + p.w, p.y + p.h));
+    else if (p.k === 'circ') (ext(p.x - p.d / 2, p.y - p.d / 2), ext(p.x + p.d / 2, p.y + p.d / 2));
+    else if (p.k === 'line') (ext(p.x1, p.y1), ext(p.x2, p.y2));
+    else if (p.k === 'prof')
+      (ext(p.x - p.prof[0] / 2, p.y + p.prof[0] / 2), ext(p.x + p.prof[0] / 2, p.y - (p.prof[1] - p.prof[0] / 2)));
+  }
+  return [xa, xb, ya, yb];
+}
+/** The primitives of a node as SVG: X, Y — mm of the node to the sheet, k — the scale. */
+function nodePrims(prims, X, Y, k) {
+  let s = '';
+  const st = n => NSTY[n] || NSTY.thin;
+  for (const p of prims) {
+    if (p.k === 'rect') {
+      const [c, w, d] = st(p.st);
+      s += `<rect x="${X(p.x).toFixed(2)}" y="${Y(p.y + p.h).toFixed(2)}" width="${(p.w * k).toFixed(2)}" height="${(p.h * k).toFixed(2)}"${p.r ? ` rx="${(p.r * k).toFixed(2)}"` : ''} fill="none" stroke="${safeCol(c)}" stroke-width="${escNum(w)}"${d ? ` stroke-dasharray="${esc(d)}"` : ''}/>`;
+    } else if (p.k === 'line') {
+      const [c, w, d] = st(p.st);
+      s += svgL(X(p.x1), Y(p.y1), X(p.x2), Y(p.y2), w, c, d);
+    } else if (p.k === 'circ') {
+      const [c, w] = st(p.st),
+        r = (p.d / 2) * k;
+      if (p.d > 0)
+        s += `<circle cx="${X(p.x).toFixed(2)}" cy="${Y(p.y).toFixed(2)}" r="${Math.max(0.4, r).toFixed(2)}" fill="none" stroke="${safeCol(c)}" stroke-width="${escNum(w)}"/>`;
+      const m = Math.max(1, r + 0.8);
+      s +=
+        svgL(X(p.x) - m, Y(p.y), X(p.x) + m, Y(p.y), 0.12, c) + svgL(X(p.x), Y(p.y) - m, X(p.x), Y(p.y) + m, 0.12, c);
+    } else if (p.k === 'prof') s += profSvg(X(p.x), Y(p.y), k, p.prof, COL.hole, 0.25, true);
+    else if (p.k === 'txt') s += svgT(X(p.x), Y(p.y), p.s, p.sz, p.anc);
+    else if (p.k === 'dim') s += tzDimT(X(p.x1), Y(p.y1), X(p.x2), Y(p.y2), p.off, p.val, p.txt, 2.2);
+  }
+  return s;
+}
+/** A node enlarged: the views of the maker's drawing (see `hwNodes`) in a cell, one scale, the chains of sizes. */
+function nodeSvg(D, x0, y0, cw, ch) {
+  const N = D.node;
+  let s = '';
+  tzWrap(`${D.no ? D.no + '. ' : ''}${N.title}`, 44)
+    .slice(0, 2)
+    .forEach((l, i) => (s += svgT(x0, y0 + 3 + i * 3.4, l, 2.6)));
+  const nl_ = (N.notes || []).flatMap(l => tzWrap(l, 56));
+  const ML = 13,
+    MR = N.inset ? 2 : 12,
+    MT = 10,
+    MB = 11 + nl_.length * 2.6;
+  const [xa, xb, ya, yb] = nodeBox(N.prim);
+  // an inset (the profile of a cylinder at 1:1) takes the right strip of the cell
+  const WI = N.inset ? 27 : 0;
+  // the scale of a node: a finer row than the views (1:3, 1:6, …) — a node has to be as large as the cell lets it be
+  const need = Math.min((cw - ML - MR - WI) / Math.max(xb - xa, 1), (ch - MT - MB) / Math.max(yb - ya, 1), 1);
+  const inv = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 15, 20].find(v => v >= 1 / need - 1e-6) || Math.ceil(1 / need);
+  const k = 1 / inv;
+  const ox = x0 + ML + (cw - ML - MR - WI - (xb - xa) * k) / 2 - xa * k,
+    oy = y0 + MT + (ch - MT - MB - (yb - ya) * k) / 2 + yb * k;
+  s += nodePrims(
+    N.prim,
+    x => ox + x * k,
+    y => oy - y * k,
+    k
+  );
+  if (N.inset) {
+    const [ia, ib, ja, jb] = nodeBox(N.inset.prim);
+    const kk = 1 / (N.inset.inv || 2),
+      ix = x0 + cw - WI / 2 + 2.5 - ((ia + ib) / 2) * kk,
+      iy = y0 + MT + (ch - MT - MB) / 2 + ((ja + jb) / 2) * kk;
+    const ki = 1 / (N.inset.inv || 2);
+    s += nodePrims(
+      N.inset.prim,
+      x => ix + x * ki,
+      y => iy - y * ki,
+      ki
+    );
+    s += svgT(x0 + cw - WI / 2, y0 + MT + 1, N.inset.title, 2, 'middle');
+  }
+  nl_.forEach((l, i) => (s += svgT(x0, y0 + ch - 1 - (nl_.length - 1 - i) * 2.6, l, 1.9)));
+  s += svgT(x0 + cw, y0 + ch + 2.6, `М 1:${String(inv).replace('.', ',')}`, 2.2, 'end');
+  return s;
+}
+
 /** A blank enlarged: the edge (or the axis) of the part at the left, the features with their sizes; the lettering in a list at the right, joined by leaders. */
 function detailSvg(D, x0, y0, cw, ch) {
   const F = D.b.feats;
@@ -160,9 +291,11 @@ function detailSvg(D, x0, y0, cw, ch) {
   head.slice(0, 2).forEach((l, i) => (s += svgT(x0, y0 + 3 + i * 3.4, l, 2.6)));
   if (!F.length) return s + svgT(x0, y0 + 11, 'присадка и размеры: ' + HW_TBD, 2.4);
   const ext = f =>
-    f.t === 'hole'
-      ? [f.u - f.d / 2, f.u + f.d / 2, f.v - f.d / 2, f.v + f.d / 2]
-      : [f.u - f.w / 2, f.u + f.w / 2, f.v - f.h / 2, f.v + f.h / 2];
+    f.t === 'prof'
+      ? [f.u - f.d / 2, f.u + f.d / 2, f.v - (f.len - f.d / 2), f.v + f.d / 2]
+      : f.t === 'hole'
+        ? [f.u - f.d / 2, f.u + f.d / 2, f.v - f.d / 2, f.v + f.d / 2]
+        : [f.u - f.w / 2, f.u + f.w / 2, f.v - f.h / 2, f.v + f.h / 2];
   let uLo = 0,
     uM = 0,
     vLo = 1e9,
@@ -190,14 +323,14 @@ function detailSvg(D, x0, y0, cw, ch) {
     .forEach((f, i) => {
       const ty = Y(vHi) + 1 + i * 3.4;
       const col = safeCol(COL[f.t]);
-      const fx = X(f.t === 'hole' ? f.u + f.d / 2 : f.u + f.w / 2),
+      const fx = X(f.t === 'rect' ? f.u + f.w / 2 : f.u + f.d / 2),
         fy = Y(f.v);
       s += svgL(fx, fy, lx - 1, ty - 0.7, 0.1, col);
       s += svgT(lx, ty, tzFeatText(f), 2.1, 'start', `fill="${safeCol(col)}"`);
     });
   // sizes: from the edge to the axis of a hole / the far side of a milling (not on an axis blank); along the edge on the left
   if (!axis) {
-    const us = [...new Set(F.map(f => Math.round((f.t === 'hole' ? f.u : f.u + f.w / 2) * 10) / 10))].filter(
+    const us = [...new Set(F.map(f => Math.round((f.t === 'rect' ? f.u + f.w / 2 : f.u) * 10) / 10))].filter(
       v => v > 0
     );
     us.forEach((u, i) => (s += tzDim(ox, Y(vLo) + 4, X(u), Y(vLo) + 4, 3 + i * 5, u, 2.2)));
@@ -212,7 +345,7 @@ function detailSvg(D, x0, y0, cw, ch) {
     }
   }
   dimsV.sort((p, q) => q[2] - p[2]);
-  const vs = [...new Set(F.filter(f => f.t === 'hole').map(f => Math.round(f.v * 10) / 10))].sort((p, q) => p - q);
+  const vs = [...new Set(F.filter(f => f.t !== 'rect').map(f => Math.round(f.v * 10) / 10))].sort((p, q) => p - q);
   for (let i = 1; i < vs.length; i++) dimsV.push([vs[i - 1], vs[i], vs[i] - vs[i - 1]]);
   dimsV.forEach(
     ([v0, v1, val], j) => (s += tzDim(X(uLo) - 4 - j * 4.5, Y(v0), X(uLo) - 4 - j * 4.5, Y(v1), 0, val, 2.2))
@@ -274,7 +407,7 @@ export function tzSheet(S) {
   let s = V.svg;
   // details in a grid of cells 70 × 60: two columns
   S.details.slice(0, 6).forEach((D, i) => {
-    s += detailSvg(D, 170 + (i % 2) * 66, 14 + Math.floor(i / 2) * 68, 64, 62);
+    s += (D.node ? nodeSvg : detailSvg)(D, 170 + (i % 2) * 66, 14 + Math.floor(i / 2) * 68, 64, 62);
   });
   const T = tableSvg(S.rows, 305, 16, 108);
   s += T.svg;
@@ -375,4 +508,4 @@ function tzSvg(M, title, name, no, tot, r) {
   );
 }
 /* the generators of the lower blocks (doors, glass) take the blanks and the sheet through the hook, not through an import of furniture */
-uiHooks.tz = { HW_TBD, hwBlank, hwPlace, tzSheet, tzSvg };
+uiHooks.tz = { HW_TBD, hwBlank, hwNodes, hwPlace, tzSheet, tzSvg };
