@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ULZyejVLjoeQk0U5FKbArt0gHMgqYpuVVLkGx/CYuMo=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ZFEhkOjFTYAqMjgdqSdeN2gfwH+p16oLeaor7hYIOV4=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -13892,7 +13892,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.226</div>
+  <div class="kl-ver">v59.227</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21058,7 +21058,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.226';
+const APP_VER = '59.227';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -191953,7 +191953,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 216048,
+    o: 215760,
     n: 42632
   },
   {
@@ -192267,7 +192267,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 258680,
+    o: 258392,
     n: 39044
   },
   {
@@ -192581,7 +192581,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 297724,
+    o: 297436,
     n: 39044
   },
   {
@@ -192895,7 +192895,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 336768,
+    o: 336480,
     n: 39044
   },
   {
@@ -203702,7 +203702,7 @@ const LIBMODELS = [
     def: false,
     file: 'morelli-hh.kmb',
     bbox: [-30.5, -55, -26, 30.5, 55, 9.7],
-    tris: 5825,
+    tris: 5793,
     parts: [
       'plateL',
       'plateR',
@@ -203767,7 +203767,7 @@ const LIBMODELS = [
         'звенья: ширина 16, проушины R2,7 вокруг осей Ø3,5 на z = 1,0; горб над лицевой плоскостью 9,7 (вид сбоку: 9,6–10,4), толщина под площадкой горба 6'
       ],
       shape: {
-        note: 'форма не с размерных линий (оценка по схеме петли и фото семейства): фаска фланца 0,5; дно корпуса со скруглением R2, фаска ступени 0,6; головки болтов C, D, E — с внутренним шестигранником (на чертеже HH-4 того же семейства шестигранники видны; на чертеже HH-1/HH-2 — кружки); глубина кармана звеньев 9,5; звенья — литой профиль: проушины, горб с площадкой и выборка снизу, радиусы 1,6–3, фаски торцов 0,6; опорные щёки осей — условные',
+        note: 'форма не с размерных линий (оценка по схеме петли и фото семейства): фаска фланца 0,5; дно корпуса со скруглением R2, фаска ступени 0,6; головки болтов C, D, E — с внутренним шестигранником (на чертеже HH-4 того же семейства шестигранники видны; на чертеже HH-1/HH-2 — кружки); глубина кармана звеньев 9,5; звенья — литой профиль: проушины, горб с площадкой и выборка снизу, радиусы 1,6–3, фаски торцов 0,6, верхнее плечо у проушины — по окружности проушины R2,7 (mz4: плечо не задевает блоки при повороте звена); опорные щёки осей — условные',
         flangeChamfer: 0.5,
         bodyBottomFillet: 2,
         stepChamfer: 0.6,
@@ -203837,7 +203837,9 @@ const LIBMODELS = [
           }
         ],
         linksNote:
-          'звенья четырёхзвенника (центры осей — по геометрии щёк pin*: x = −12 / 17,7 и −22 / 12,9, z = 1,0; длины 29,7 и 34,9): ось `a` — в неподвижной половине (коробка), `b` — в подвижной (полотно); в двери звенья поворачиваются вокруг `a` по углу полотна (door-models.js hingeKinOf), в закрытой двери — сложены (не рисуются, meta.door.hide)'
+          'звенья четырёхзвенника (центры осей — по геометрии щёк pin*: x = −12 / 17,7 и −22 / 12,9, z = 1,0; длины 29,7 и 34,9): ось `a` — в неподвижной половине (коробка), `b` — в подвижной (полотно); в двери звенья поворачиваются вокруг `a` по углу полотна (door-models.js hingeKinOf), в закрытой двери — сложены (не рисуются, meta.door.hide); проверка mz4 (2026-12-15) по замкнутым телам: при 30…110° звенья не ближе 0,5 мм к корпусам, картам, блокам и болтам — ходят в среднем вырезе фланцев (карман до z = −9,5), глубже карман не нужен; ниже 30° звенья не рисуются',
+        closeNote:
+          'замыкание четырёхзвенника в закрытой двери (расчёт mz4, scratchpad/mz4/work): при осях звеньев внутри корпусов (22 × 26) и ребре полотна в 1 мм от коробки полотно на ходе 0…110° входит в коробку (симметричный механизм — на 7 мм, лучший найденный — на 0,6 мм с заклиниванием на 35–38° и уходом полотна на 35 мм за плоскость стены); у изделия звеньев больше — оси и длины оставлены прежними'
       },
       doorRange: 'межкомнатные двери (не входные)',
       use: ['door-interior'],
@@ -204087,7 +204089,7 @@ const LIBMODELS = [
     ],
     pk: 'building-doorcyl',
     o: 105120,
-    n: 60444
+    n: 60156
   },
   {
     id: 'neptun-base-ctrl',
@@ -212424,7 +212426,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 165564,
+    o: 165276,
     n: 50484
   },
   {
@@ -225110,8 +225112,8 @@ const LIBMODELS = [
 /** The packs of the geometry files (dist/models/<name>.pak, gzip of the raw KMB1 files one after another): raw length n and sha256 prefix h; a record's place in its pack is pk, o (offset), n (length). */
 const LIBPACKS = {
   'building-doorcyl': {
-    n: 375812,
-    h: '0d4c7148af501ef0'
+    n: 375524,
+    h: 'a90694d6d39625e6'
   },
   'building-hanger': {
     n: 226072,

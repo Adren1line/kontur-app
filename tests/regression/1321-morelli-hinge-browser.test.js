@@ -1,6 +1,6 @@
 // mh3: the concealed hinge Morelli HH in a hidden door in a real browser: the links of the four-bar drawn and folding with the leaf
 // (from above, cut over the upper link: 0 / 15 / 30 / 45 / 60 / 75 / 90 / 110° — the frames of the animation), the hinge in perspective
-// at 0 / 45 / 90°, the section through the hinge (the jamb thickened to the pocket + 3, the bodies in their pockets), and the sheet
+// at 0 / 30 / 45 / 60 / 90°, the section through the hinge (the jamb thickened to the pocket + 3, the bodies in their pockets), and the sheet
 // of the nodes of the technical task (tests/out/mh3-tz-nodes.svg of the test 1320). Pictures tests/out/mh3-*.png
 // (KONTUR_BEFORE=1 + KONTUR_DIST=<old dist>: mh3-before-*.png). No page errors.
 // @timeout 900
@@ -158,7 +158,7 @@
         await shot('anim-' + String(a).padStart(3, '0'));
         frames.push(a);
         await clip(null);
-        if ([0, 45, 90].includes(a)) {
+        if ([0, 30, 45, 60, 90].includes(a)) {
           // the hinge in perspective from the doorway (the jamb side), no cut
           await cam([h0[0] + 15, h0[1] - 20, h0[2]], 230, a ? 0.55 : 2.7, 0.35);
           await shot('hinge-' + a);

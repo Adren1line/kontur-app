@@ -1131,6 +1131,12 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.227 — петля Morelli HH: звенья без касания корпусов
+
+- `build_morelli.py`: плечо звеньев по окружности проушины R2,7 (`shoulder`); новый `install_morelli.py`, библиотека `dhlib_fh1.py`.
+- Тест 1320 по замкнутым телам (`tests/fixtures/morelli-hh-solids.json`), допуск 0,05 мм, проверка по объёму; 1321 — кадры 30° и 60° в перспективе.
+- Известно: общий `models/src/building/doorhw/dhlib.py` не компилируется после слияний — нужна отдельная починка.
+
 ## v59.226 — xt-contract, ledline.wireJoin, picDpi
 
 `tools/xt-contract.js` + `tools/xt-contract-baseline.json` (пустой) в `quick-check.sh`; `@role` / `@requires` в `ElementType` (`core/xt.js`), правило R15. `XT.ledline.wireJoin` (`ledJoin`, `wireJoinAt`), `labelBox` у восьми типов, `captionBoxRot`, `textWBox`, `wireCaption` (`view2d/render.js`), второй ярус кандидатов `ledPlace`. `views/sheet-pic.js` — `picRenderPx(..., dpi, gpu)`, `picDpi`, `picDpiPref`, `picGpuMax`, ход через `progressStart`. Тесты 1380, 1381, 1390, 1391, 1420; 1140 — без спреда больших массивов.

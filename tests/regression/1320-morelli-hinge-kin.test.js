@@ -4,8 +4,9 @@
 // scheme of the mortise of the maker: 27) + 3 at the least (frameForHinges), in the plan and in 3D alike; the links are drawn in an
 // open door, each turned round its axis in the frame to its axis on the moving half (the four-bar of `meta.kin.links`: the lengths
 // kept), from 30° on (folded, not drawn, below it); nothing pierces the leaf or the frame at 0 … 110°, the leaf does not go into the
-// frame, the links go through no other part of the hinge from 65° (below it they sink into the bodies, solid in the model, hollow in the
-// real hinge); the drawing set takes the numbers of HINGE_MILL (the scheme of the maker), not the `meta.cut` of the model.
+// frame, the links go through no other part of the hinge at 0, 10 … 110° (mz4: by the vertices and by the volume of the links against the
+// closed solids of the parts, tests/fixtures/morelli-hh-solids.json — the meshes of the model itself are open, their hidden faces are not
+// built; below 30° the links are folded, not drawn); the drawing set takes the numbers of HINGE_MILL (the scheme of the maker), not the `meta.cut` of the model.
 setTimeout(async () => {
   try {
     const path = require('path');
@@ -238,7 +239,65 @@ setTimeout(async () => {
       return T;
     };
     const parts = Object.keys(morelli.parts);
-    for (const a of [0, 10, 20, 30, 45, 60, 65, 90, 110]) {
+    // the closed solids of the parts (all the faces; the model keeps only the visible ones): written with the model by install_morelli.py
+    const SOL = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'tests', 'fixtures', 'morelli-hh-solids.json'), 'utf8')).parts;
+    const solTris = (id, f) => {
+      const { v, t } = SOL[id], T = [];
+      for (let i = 0; i < t.length; i += 3) T.push({ pos: [0, 1, 2].flatMap(k => f(v.slice(t[i + k] * 3, t[i + k] * 3 + 3))) });
+      return T;
+    };
+    ok(parts.every(id => SOL[id]) && Object.keys(SOL).length === parts.length, 'the closed solids hold the parts of the model');
+    for (const id of parts) {
+      // the solids are the model: the same box of every part, each edge shared by two triangles
+      const b = pbox([id]), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      for (let i = 0; i < SOL[id].v.length; i++) { lo[i % 3] = Math.min(lo[i % 3], SOL[id].v[i]); hi[i % 3] = Math.max(hi[i % 3], SOL[id].v[i]); }
+      // the stems of the bolts are in the solids only (hidden in the model): the box may go deeper along z
+      const stem = /^bolt[LED]/.test(id);
+      ok([0, 1, 2].every(k => (stem && k === 2 ? lo[k] <= b[0][k] + 0.05 : Math.abs(lo[k] - b[0][k]) < 0.05) && Math.abs(hi[k] - b[1][k]) < 0.05), 'the solid of ' + id + ' has the box of the part: ' + JSON.stringify([lo, hi, b]));
+    }
+    const linkIdsAll = links.map(q => q.part);
+    for (const id of linkIdsAll) {
+      const E = new Map(), t = SOL[id].t;
+      for (let i = 0; i < t.length; i += 3) for (let k = 0; k < 3; k++) { const p = t[i + k], q = t[i + ((k + 1) % 3)], key = Math.min(p, q) + '_' + Math.max(p, q); E.set(key, (E.get(key) || 0) + 1); }
+      ok([...E.values()].every(n => n === 2), 'the solid of ' + id + ' is closed');
+    }
+    // the points of a link: its vertices (the model and the solid) and the points of its volume (a grid of 0,8 mm inside the closed solid)
+    const linkPts = {};
+    for (const id of linkIdsAll) {
+      const P = [];
+      for (const c of morelli.parts[id]) for (let j = 0; j < c.v.length; j += 3) P.push(Array.from(c.v.slice(j, j + 3)));
+      const nv = P.length;
+      const S0 = solidOf(solTris(id, p => p));
+      for (let x = S0.lo[0] + 0.4; x < S0.hi[0]; x += 0.8) for (let y = S0.lo[1] + 0.4; y < S0.hi[1]; y += 0.8) for (let z = S0.lo[2] + 0.4; z < S0.hi[2]; z += 0.8) if (S0.deep([x, y, z], 0.05)) P.push([x, y, z]);
+      ok(nv > 100 && P.length - nv > 2000, id + ': the vertices and the points of the volume: ' + nv + ' + ' + (P.length - nv));
+      linkPts[id] = P;
+    }
+    // how many points of a link (turned by `extra` more, for the control) lie deeper than 0,05 mm in the solids of the other parts
+    const linkIn = (a, l, plan, lk, i, extra) => {
+      const pl = plan.hinges[0], k = plan.kin.per[0];
+      const fixP = p => pl.P(p, false);
+      const movP = p => {
+        const q = pl.P(p, true);
+        const r = leafRot(l, q[0], q[1], a);
+        return [r[0], r[1], q[2]];
+      };
+      const A = k.A[i], r = Math.atan2(k.R[i][1] - A[1], k.R[i][0] - A[0]), e = Math.atan2(k.E[i][1] - A[1], k.E[i][0] - A[0]) + (extra || 0);
+      const cs = Math.cos(e - r), sn = Math.sin(e - r);
+      const linkP = p => {
+        const q = pl.P(p, false), u = q[0] - A[0], v = q[1] - A[1];
+        return [A[0] + u * cs - v * sn, A[1] + u * sn + v * cs, q[2]];
+      };
+      const others = parts.filter(id => id !== lk.part && !lk.pins.includes(id) && !linkIdsAll.includes(id));
+      const sol = others.map(id => [id, solidOf(solTris(id, mov.has(id) ? movP : fixP))]);
+      const hit = {};
+      let n = 0;
+      for (const p0 of linkPts[lk.part]) {
+        const p = linkP(p0);
+        for (const [id, s] of sol) if (s.deep(p, 0.05)) { n++; hit[id] = (hit[id] || 0) + 1; }
+      }
+      return [n, hit];
+    };
+    for (const a of [0, 10, 20, 30, 40, 45, 50, 60, 65, 70, 80, 90, 100, 110]) {
       const { l, plan } = kinAt(a);
       const ms = build(d);
       const bad = clash(ms, 0.3);
@@ -250,35 +309,24 @@ setTimeout(async () => {
         for (let i = 0; i < m.pos.length; i += 3) if (F.deep([m.pos[i], m.pos[i + 1], m.pos[i + 2]], 0.3)) lf++;
       ok(!lf, a + '°: the leaf does not go into the frame: ' + lf);
       ok(a < 30 || (plan.kin && plan.kin.show), a + '°: the links are drawn');
-      // the four-bar of the model is free from 65°; below it the links go into the bodies of the hinge (hollow in the real one, solid in
-      // the model) — they never reach the leaf or the frame (the check above)
-      if (a < 65) continue;
-      const pl = plan.hinges[0], k = plan.kin.per[0];
-      const fixP = p => pl.P(p, false);
-      const movP = p => {
-        const q = pl.P(p, true);
-        const r = leafRot(l, q[0], q[1], a);
-        return [r[0], r[1], q[2]];
-      };
+      if (a < 30) {
+        // folded: the links and their axes are not in the door at all — nothing of them can go through the bodies or the plates
+        ok(!plan.kin || !plan.kin.show, a + '°: the links are folded (not drawn)');
+        ok(!ms.some(m => m.hw && /Звено петли|Ось шарнира звена/.test(m.tag)), a + '°: no mesh of a link or of its axis in the door');
+        continue;
+      }
+      // the drawn links: no vertex and no point of the volume in the bodies, the plates, the blocks, the bolts or the axes of the other link
       links.forEach((lk, i) => {
-        const A = k.A[i], r = Math.atan2(k.R[i][1] - A[1], k.R[i][0] - A[0]), e = Math.atan2(k.E[i][1] - A[1], k.E[i][0] - A[0]);
-        const cs = Math.cos(e - r), sn = Math.sin(e - r);
-        const linkP = p => {
-          const q = pl.P(p, false), u = q[0] - A[0], v = q[1] - A[1];
-          return [A[0] + u * cs - v * sn, A[1] + u * sn + v * cs, q[2]];
-        };
-        const others = parts.filter(id => id !== lk.part && !lk.pins.includes(id));
-        const sol = [
-          solidOf(partTris(others.filter(id => !mov.has(id) && !links.some(q => q.part === id)), fixP)),
-          solidOf(partTris(others.filter(id => mov.has(id)), movP))
-        ];
-        let n = 0;
-        for (const c of morelli.parts[lk.part]) for (let j = 0; j < c.v.length; j += 3) {
-          const p = linkP(c.v.slice(j, j + 3));
-          if (sol.some(s => s.deep(p, 0.3))) n++;
-        }
-        ok(!n, a + '°: ' + lk.part + ' goes through no other part of the hinge: ' + n);
+        const [n, hit] = linkIn(a, l, plan, lk, i, 0);
+        ok(!n, a + '°: ' + lk.part + ' goes through no other part of the hinge: ' + n + ' ' + JSON.stringify(hit));
       });
+      ok(ms.some(m => m.hw && /Звено петли/.test(m.tag)), a + '°: the meshes of the links are in the door');
+    }
+    {
+      // the control of the check itself: a link turned 3 rad further (back into its own half) goes through the bodies and is caught
+      const { l, plan } = kinAt(90);
+      const [n, hit] = linkIn(90, l, plan, links[0], 0, 3);
+      ok(n > 500 && hit.bodyLU > 100 && hit.bodyLD > 100, 'the control: a link turned into the body is caught: ' + n + ' ' + JSON.stringify(hit));
     }
     d.cfg.open = 0;
 
