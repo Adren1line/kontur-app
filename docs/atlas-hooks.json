@@ -4058,7 +4058,7 @@
       "title": "Обозначение LED-ленты на чертеже, подвод питания, порт подвода",
       "when": "Обозначение LED-ленты на чертеже, подвод питания, порт подвода",
       "where": "electrical/led-lines.js: `ledGlyph` (перо, штрих-пунктир, засечки, знак подвода — чистая функция в мм плана), `ledFeed` / `ledFeedText` (точка подвода по свойству `feed`: start / end / mid / pt + `feedPt`), `initLedPorts` (привязка плана), `XT.ledline.draw`; наложение `led` в core/overlays.js; колонка `feed` в ved-electrical.js",
-      "how": "перо 3 px, цвет #ff8a00 свой (не `col` слоя), в DXF 0,5 мм (`CAD_PEN.ledline`); подпись `ledCallout` ищет место вне рамок `labelBox` всех типов (через `query`; рамки — `captionBox` из view2d), без свободного — с наименьшим перекрытием, шрифт прямой (`cadKeep`); засечки и знак подвода в `ovDraw('led')`, подпись с выноской в `ovDraw('len')`; `lvLoad` берёт точку подвода (кабель БП идёт к ней); точка подвода — `snapHooks.ports` («подвод питания LED»); провод к ленте: `wire.from/to` = id ленты, конец провода — в точке подвода (хук `XT.ledline.wirePort`, поиск конца — `wirePortAt` в routing, перенос — `relinkWires` и `afterChange` в led-lines), группа щита — `e.group`, нагрузка в группу — хук `XT.<тип>.groupLoad` (`ledGroupW` = Вт/м × длина / `PSU_EFF`; читает `groupStats`), проверка «не подключена» — `ledIssues` (правило led-connected, 75), колонки «Группа», «Подключение» в ведомости. Подпись группы устройства — один описатель `devTagSpec` (view2d/render.js): его рисует `devTag`, его мерит `XT.dev.labelBox`; выноски лент кэшируются (`LC`, ключ — docVer и экран). Тесты 1157–1158, 1171, 1180–1181",
+      "how": "перо 3 px, цвет #ff8a00 свой (не `col` слоя), в DXF 0,5 мм (`CAD_PEN.ledline`); подпись `ledCallout` ищет место вне рамок `labelBox` всех типов (через `query`; рамки — `captionBox` из view2d), без свободного — с наименьшим перекрытием, шрифт прямой (`cadKeep`); засечки и знак подвода в `ovDraw('led')`, подпись с выноской в `ovDraw('len')`; `lvLoad` берёт точку подвода (кабель БП идёт к ней); точка подвода — `snapHooks.ports` («подвод питания LED»); провод к ленте: `wire.from/to` = id ленты, конец провода — в точке подвода (хук `XT.ledline.wirePort`, поиск конца — `wirePortAt` в routing, перенос — `relinkWires` и `afterChange` в led-lines), группа щита — `e.group`, нагрузка в группу — хук `XT.<тип>.groupLoad` (`ledGroupW` = Вт/м × длина / `PSU_EFF`; читает `groupStats`), проверка «не подключена» — `ledIssues` (правило led-connected, 75), колонки «Группа», «Подключение» в ведомости. Подпись группы устройства — один описатель `devTagSpec` (view2d/render.js): его рисует `devTag`, его мерит `XT.dev.labelBox`; выноски лент кэшируются (`LC`, ключ — docVer и экран). Провод к телу ленты: хук `XT.ledline.wireJoin` (`ledJoin`: начало / конец / середина в пределах 150 мм, иначе точка вручную), в команде провода `wireJoinAt` (commands.js), порты привязки — начало, конец, середина; перенос подвода — ручка `grips` + `relinkWires`. Подписи обходят `labelBox` всех типов (кабель, труба, потолок, карниз, молдинг, размер, выноска, разрез; поворотные — `captionBoxRot`, `drawTextW` — `textWBox` в view2d/render.js); выноска ищет место в два яруса кандидатов (`ledPlace`). Тесты 1157–1158, 1171, 1180–1181, 1380–1381",
       "tests": [
         "1157-led-symbol",
         "1158-led-symbol-browser",
@@ -4410,13 +4410,16 @@
       "title": "Новый ключ в записи XT.<тип> — описать в контракте",
       "when": "тип получает новый хук (ключ записи XT.<тип>)",
       "where": "src/core/xt.js: @typedef ElementType",
-      "how": "добавить `@property {тип} имя` — назначение, кто вызывает, какие типы реализуют; `npm run docs:index` (в docs/index/hooks.md «Контракт: да»)",
+      "how": "добавить `@property {тип} имя` — назначение, кто вызывает, какие типы реализуют; хуки, идущие вместе, — `@role имя хук хук — зачем`, зависимые — `@requires хук нужный`; хук одного типа («Type:» в описании) — реализация с JSDoc; проверка `node tools/xt-contract.js` (база `tools/xt-contract-baseline.json` только убывает, `--report` — нарушения по блокам); `npm run docs:index` (в docs/index/hooks.md «Контракт: да»)",
       "tests": [
-        "1184-xt-contract-complete"
+        "1184-xt-contract-complete",
+        "1420-xt-contract-tool"
       ],
       "rules": [
+        "R15",
         "тест 1184 падает на любом неописанном ключе записи XT"
-      ]
+      ],
+      "nav": true
     },
     {
       "id": "nav-furniture-captions-checks",

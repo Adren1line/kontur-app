@@ -6,6 +6,7 @@ export {
   blend,
   cadKeep,
   captionBox,
+  captionBoxRot,
   cur,
   devTag,
   devTagSpec,
@@ -32,7 +33,9 @@ export {
   renderState,
   seg,
   stopPos,
-  strokePrims
+  strokePrims,
+  textWBox,
+  wireCaption
 } from './render.js';
 export {
   SNAPK_DEF,

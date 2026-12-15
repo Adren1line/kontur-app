@@ -260,7 +260,7 @@ Junction boxes of the wiring: the size from the number of cables coming in, what
 | `jbWireKey` | 624 | в | 3D cache key part of a wire: the boxes it comes into (their contents change its conduit ends and the boxes it draws) |
 | `initJunctionBoxes` | 638 | э | The box devices get the model with their contents and the connection table (shell 1) |
 
-### src/blocks/electrical/led-lines.js (768 строк)
+### src/blocks/electrical/led-lines.js (827 строк)
 
 Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — one tool: a click on a niche (or on anything that offers lighting lines: XT[type].ledSegs(e, mode) —…
 
@@ -268,29 +268,30 @@ Lighting of shelves and niches («Подсветка», ПОДСВЕТКА) — 
 |---|---|---|---|
 | `TN.ledline` | 48 | — | Подсветка (LED-лента) |
 | `ledFeed` | 55 | э | The point where the power comes to a strip: by the property `feed` (start / end / middle of the length / a point of the strip nearest to `f… (shell 1) |
-| `ledFeedText` | 101 | — | The feed point in words for the ведомость and the callout: «начало · X 1200, Y 340, Z 2200 мм» |
-| `captionTypes` | 115 | — | Types whose captions the callouts keep off: every type with the hook labelBox, except the strips themselves (see ledCalloutAll) |
-| `captionBoxes` | 123 | — | Screen boxes of the captions on the plan that are read through the hook labelBox of their types (query by type, R5) |
-| `ledOverlap` | 135 | — | Area of the overlap of the box r with the box q grown by 4 px (0 — no overlap) |
-| `ledPlace` | 147 | — | The callout of one strip: the first of the places (the middle of the longest segment, the side, the distance) where its box does not cover… |
-| `ledCalloutAll` | 193 | — | The callouts of all strips of the plan, placed one after another in the order of the model: each strip keeps off the captions of the other… |
-| `ledCallout` | 227 | э | The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first of the fre… (shell 1) |
-| `ledGlyph` | 236 | — | The drawing of a strip in plan units (mm) for the scale k (px per mm): pen, dash, colour, the ticks across both ends of every segment and t… |
-| `ledInfo` | 260 | в | The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point |
-| `ledSegs` | 278 | — | Segments of a line: from its object (src) by the mode, or its own points |
-| `ledLen` | 293 | — |  |
-| `ledCfg` | 294 | — |  |
-| `feedFields` | 301 | — | Fields of the manual feed point (the point is made from the start of the strip when it is not set yet) |
-| `ledWires` | 316 | — | The wires of the electrics that are joined to a strip (`from` / `to` = its id): they end at its feed point |
-| `ledGroupW` | 325 | — | The input power of a strip from the group of the panel, W at 230 V: the power of the strip (W/m × length) over the efficiency of the power… |
-| `ledConn` | 335 | — | The state of the connection of a strip: the number of the wires that end at its feed point, and the group it is in |
-| `ledIssues` | 344 | в | The check «the strip is not connected»: a strip that has no wire at its feed point and no group of the panel (the load of the strip is not… |
-| `followLedWires` | 363 | — | The wire ends follow the feed points of the strips after every change (the strip follows its niche, the feed is changed in the properties) |
-| `afterChange(order 5)` | 382 | — | → followLedWires |
-| `initLedPorts` | 384 | э | Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to (shell 1) |
-| `XT.ledline` | 397 | — |  |
-| `mkLedLine` | 648 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
-| `defineTools: ledline` | 761 | — | Подсветка полок и ниш (LED-лента в профиле) |
+| `ledJoin` | 111 | — | The place where a wire joins the strip itself at the point `p` of the plan: the nearest point of the strip within `tol` mm |
+| `ledFeedText` | 128 | — | The feed point in words for the ведомость and the callout: «начало · X 1200, Y 340, Z 2200 мм» |
+| `captionTypes` | 142 | — | Types whose captions the callouts keep off: every type with the hook labelBox, except the strips themselves (see ledCalloutAll) |
+| `captionBoxes` | 150 | — | Screen boxes of the captions on the plan that are read through the hook labelBox of their types (query by type, R5) |
+| `ledOverlap` | 162 | — | Area of the overlap of the box r with the box q grown by 4 px (0 — no overlap) |
+| `ledPlace` | 174 | — | The callout of one strip: the first of the places (the middle of the longest segment, the side, the distance) where its box does not cover… |
+| `ledCalloutAll` | 229 | — | The callouts of all strips of the plan, placed one after another in the order of the model: each strip keeps off the captions of the other… |
+| `ledCallout` | 263 | э | The callout of a strip on the screen: the leader and the two lines placed beside the middle of the longest segment, on the first of the fre… (shell 1) |
+| `ledGlyph` | 272 | — | The drawing of a strip in plan units (mm) for the scale k (px per mm): pen, dash, colour, the ticks across both ends of every segment and t… |
+| `ledInfo` | 296 | в | The data of a strip line for the ведомость: length (m), W/m, V, colour temperature, profile (kind and name), number of segments, first point |
+| `ledSegs` | 314 | — | Segments of a line: from its object (src) by the mode, or its own points |
+| `ledLen` | 329 | — |  |
+| `ledCfg` | 330 | — |  |
+| `feedFields` | 337 | — | Fields of the manual feed point (the point is made from the start of the strip when it is not set yet) |
+| `ledWires` | 352 | — | The wires of the electrics that are joined to a strip (`from` / `to` = its id): they end at its feed point |
+| `ledGroupW` | 361 | — | The input power of a strip from the group of the panel, W at 230 V: the power of the strip (W/m × length) over the efficiency of the power… |
+| `ledConn` | 371 | — | The state of the connection of a strip: the number of the wires that end at its feed point, and the group it is in |
+| `ledIssues` | 380 | в | The check «the strip is not connected»: a strip that has no wire at its feed point and no group of the panel (the load of the strip is not… |
+| `followLedWires` | 399 | — | The wire ends follow the feed points of the strips after every change (the strip follows its niche, the feed is changed in the properties) |
+| `afterChange(order 5)` | 418 | — | → followLedWires |
+| `initLedPorts` | 420 | э | Snap ports of the plan: the feed point of every strip is a point the cable of the electrics snaps to (shell 1) |
+| `XT.ledline` | 439 | — |  |
+| `mkLedLine` | 707 | — | Command ПОДСВЕТКА: a click on a niche / shelf — lines where they belong; elsewhere — a free line by two points |
+| `defineTools: ledline` | 820 | — | Подсветка полок и ниш (LED-лента в профиле) |
 
 ### src/blocks/electrical/lights.js (959 строк)
 
@@ -503,7 +504,7 @@ Electrical outlets (электровыводы) on 230 / 24 / 48 V and the low-v
 | `psuIssues` | 529 | в |  |
 | `defineTools: eout` | 551 | — | Электровывод 230 / 24 / 48 В |
 
-### src/blocks/electrical/routing.js (1782 строк)
+### src/blocks/electrical/routing.js (1803 строк)
 
 Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and specification
 
@@ -537,18 +538,19 @@ Engineering routes of wires: routing grid, A*, lanes, chases, drops, issues and 
 | `measureRoute` | 850 | в |  |
 | `assignLanes` | 862 | — |  |
 | `computeRoute` | 999 | — |  |
-| `drawWireEng` | 1287 | э | (view2d 1) |
-| `wireRouteKey` | 1409 | в | Key of the 3D mesh of a wire: changes when its route changes |
-| `ceilBoxLight` | 1423 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
-| `hSegs` | 1435 | — |  |
-| `drawConduitClips` | 1462 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
-| `wireEngPaths` | 1508 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
-| `wireAxis3` | 1638 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
-| `wireEng3D` | 1642 | э | (view3d 1, views 1) |
-| `wireRouteIssues` | 1665 | в |  |
-| `elecRouteSpec` | 1687 | — |  |
-| `routeAll` | 1763 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
-| `elecEngSpec` | 1778 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
+| `wireEngCaption` | 1294 | в | The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen po… |
+| `drawWireEng` | 1326 | э | (view2d 1) |
+| `wireRouteKey` | 1430 | в | Key of the 3D mesh of a wire: changes when its route changes |
+| `ceilBoxLight` | 1444 | — | Kinds of ceiling luminaires hung on a canopy: they get a ceiling backbox (spots and tracks do not) |
+| `hSegs` | 1456 | — |  |
+| `drawConduitClips` | 1483 | — | Conduit holders of one wire: the snap-in holders (conduit-clips.js), or with the setting off the former dowel clamp on a single conduit and… |
+| `wireEngPaths` | 1529 | — | The drawn axes of a cable route in the engineering view: the route without repeated points, the ends stopped at the boxes (wall box, ceilin… |
+| `wireAxis3` | 1659 | э | The axes (pieces of 3D polylines, mm) the cable route is drawn along in the engineering view, or null when the route has no 3D points (the… (shell 1) |
+| `wireEng3D` | 1663 | э | (view3d 1, views 1) |
+| `wireRouteIssues` | 1686 | в |  |
+| `elecRouteSpec` | 1708 | — |  |
+| `routeAll` | 1784 | э | Routes all wires (A* on the routing grid), then lets crossing cables hop over each other and over pipes (shell 1) |
+| `elecEngSpec` | 1799 | в | Specification rows of the wire routes: corrugation, chases, boxes, clips, hops |
 
 ### src/blocks/electrical/spec-electrical.js (124 строк)
 
@@ -660,17 +662,17 @@ Shaped parts of the hidden wiring in 3D: - corrugated PVC conduit (smooth from a
 | `coreCols` | 207 | — |  |
 | `drawJunctionBox` | 213 | в | A junction box of the series with what is inside: the body, a see-through lid on four screws, membrane entries on the sides (as many as the… |
 
-### src/blocks/electrical/wire-xt.js (220 строк)
+### src/blocks/electrical/wire-xt.js (228 строк)
 
 XT.wire — the element type «wire» (a cable route between devices, the panel and the light fittings) in the registry of element types: plan primitives, picking…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `XT.wire` | 31 | — |  |
-| `wireSet` | 130 | — | A field of a cable route that has its own rule (XT.wire.set): «Прокладка» takes the default height of the method and drops the typed one; «… |
-| `wireFields` | 161 | — | Simple fields of a cable route for the properties table (XT.wire.fields) |
-| `wirePanel` | 198 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
-| `wirePanelAfter` | 215 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
+| `wireSet` | 138 | — | A field of a cable route that has its own rule (XT.wire.set): «Прокладка» takes the default height of the method and drops the typed one; «… |
+| `wireFields` | 169 | — | Simple fields of a cable route for the properties table (XT.wire.fields) |
+| `wirePanel` | 206 | — | Properties panel of a cable route (XT.wire.panel): the cable length and its ends |
+| `wirePanelAfter` | 223 | — | Button rows of a cable route under the properties table (XT.wire.panelAfter) |
 
 ### src/blocks/electrical/wiring.js (754 строк)
 

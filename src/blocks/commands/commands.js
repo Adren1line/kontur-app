@@ -951,6 +951,24 @@ function wirePortAt(p, tol = 30) {
   }
   return best ? { e: best.e, p: best.p } : null;
 }
+/**
+ * The element (not a device) with the hook `wireJoin` whose body lies within `tol` mm of the point `p` (a LED strip: any place of the
+ * strip): a wire ended there is joined to the element itself, at the place the hook gives (start / end / middle / a point by hand) and
+ * the `set` of the hook changes the element (the feed of the strip). The nearest one wins. Read through the hook (R5/R7).
+ * @param {{x:number,y:number}} p
+ * @param {number} [tol] mm; by default 60 mm or 8 px of the screen
+ * @returns {{e:object, p:{x:number,y:number}, set:object}|null}
+ */
+function wireJoinAt(p, tol = Math.max(60, 8 / view.k)) {
+  let best = null;
+  for (const e of S.ents) {
+    const X = XT[e.type];
+    if (!X || !X.wireJoin || !visible(e)) continue;
+    const j = X.wireJoin(e, p, tol);
+    if (j && (!best || j.d < best.d)) best = { e, p: P(j.p.x, j.p.y), set: j.set, d: j.d };
+  }
+  return best;
+}
 function mkWire() {
   const pts = [];
   let grp = S.elec.cur || 1,
@@ -963,7 +981,7 @@ function mkWire() {
   // it was placed, so a cable from a box takes the consumer at the far end, else the group of the cables on the box.
   const grpNow = () => {
     if (gSet || !pts.length) return grp;
-    const endDev = p => devAt(p) || (jbPortAt(p) || {}).dev || (wirePortAt(p) || {}).e || null;
+    const endDev = p => devAt(p) || (jbPortAt(p) || {}).dev || (wirePortAt(p) || wireJoinAt(p) || {}).e || null;
     const ends = [endDev(pts[0]), pts.length > 1 ? endDev(pts[pts.length - 1]) : null].filter(Boolean);
     const isBox = d => d.kind === 'jbox' || d.kind === 'jboxc';
     const own = ends.filter(d => d.kind !== 'panel' && !isBox(d) && d.group != null);
@@ -1026,8 +1044,9 @@ function mkWire() {
       if (ja) a = ja.dev;
       if (jb) b = jb.dev;
       // the ends at the wire port of an element (a LED strip: the feed point): the wire is joined to it and ends exactly at the port
-      const la = !a && wirePortAt(pts[0]),
-        lb = !b && wirePortAt(pts[pts.length - 1]);
+      // (else the body of the element: the wire is joined to the strip itself — start / end / middle / a point of it)
+      const la = !a && (wirePortAt(pts[0]) || wireJoinAt(pts[0])),
+        lb = !b && (wirePortAt(pts[pts.length - 1]) || wireJoinAt(pts[pts.length - 1]));
       if (la) {
         a = la.e;
         pts[0] = la.p;
@@ -1053,7 +1072,12 @@ function mkWire() {
       addEnt({ ...base, sw: r ? { dev: r.dev, key: r.key } : null });
       // a strip with no group takes the group of the wire that is joined to it (the load goes to the group of the panel)
       for (const l of [la, lb]) if (l && l.e.group == null) l.e.group = base.group;
-      if (la || lb) changed();
+      // the place of the connection on the element (the feed of a strip): relinkWires moves the other wires of the strip after it
+      for (const l of [la, lb]) if (l && l.set) Object.assign(l.e, l.set);
+      if (la || lb) {
+        relinkWires();
+        changed();
+      }
       if (r)
         log(`Привязан к выключателю №${r.dev}, кл.${r.label}. Другая клавиша — опция [Клавиша] или свойства провода.`);
     }

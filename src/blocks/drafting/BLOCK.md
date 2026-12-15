@@ -101,7 +101,7 @@
 | commands | 2 | 10 / 25 | ок |
 | routing | 2 | 1 / 1 | мимо depends |
 | uikit | 2 | 13 / 19 | ок |
-| view2d | 2 | 15 / 53 | ок |
+| view2d | 2 | 15 / 55 | ок |
 | view3d | 2 | 2 / 6 | мимо depends |
 | building | 3a | 4 / 4 | мимо depends |
 | hvac | 3b | 1 / 1 | мимо depends, выше слоем |
@@ -131,13 +131,13 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/drafting/annot-xt.js` | 239 | XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m… |
-| `src/blocks/drafting/annotations.js` | 319 | Annotations: callouts (notes), section marks, node marks |
+| `src/blocks/drafting/annot-xt.js` | 244 | XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m… |
+| `src/blocks/drafting/annotations.js` | 347 | Annotations: callouts (notes), section marks, node marks |
 | `src/blocks/drafting/arcs.js` | 188 | Arc command variants (3 points, start-centre-end, tangent…) |
 | `src/blocks/drafting/dim-commands.js` | 266 | Dimension commands: aligned, angular, radius, diameter, chain, baseline |
 | `src/blocks/drafting/draw-commands.js` | 604 | Drafting draw commands: polygon, ellipse, spline, construction lines, points, hatch, revision cloud, divide/measure |
 | `src/blocks/drafting/dynamic-input.js` | 175 | Dynamic input (length/angle next to the cursor) and edge grips of polylines/rectangles/slabs |
-| `src/blocks/drafting/entities.js` | 599 | Drafting entity types: ellipse, spline, xline/ray, point, hatch, aligned/radial dimensions |
+| `src/blocks/drafting/entities.js` | 600 | Drafting entity types: ellipse, spline, xline/ray, point, hatch, aligned/radial dimensions |
 | `src/blocks/drafting/inquiry-commands.js` | 143 | Inquiry commands: distance, area, point coordinates |
 | `src/blocks/drafting/modify-commands.js` | 506 | Modify commands: mirror, scale, stretch, lengthen, match properties |
 | `src/blocks/drafting/modify.js` | 1221 | Modify toolkit: offset, arrays, trim/extend, fillet/chamfer, break/explode/join |
@@ -150,7 +150,7 @@
 | `src/blocks/drafting/text.js` | 258 | Text: fonts, annotative height, multi-line layout, in-place editor, the TEXT command |
 | `src/blocks/drafting/vertex-edit.js` | 101 | Editing the vertices of anything drawn through points (polylines, splines, pipes, wires, ducts, tracks, slabs, ceilings, roofs, railings…), as with the multifu… |
 
-Итого: 18 модулей, 6048 строк.
+Итого: 18 модулей, 6082 строк.
 <!-- auto:end -->
 
 ## Инварианты

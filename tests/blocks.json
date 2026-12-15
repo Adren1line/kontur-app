@@ -2223,11 +2223,21 @@
   "1172-sheet-render-tiles.test.js": [
     "views"
   ],
+  "1390-sheet-render-dpi.test.js": [
+    "views"
+  ],
+  "1391-sheet-render-dpi-browser.test.js": [
+    "views",
+    "view3d"
+  ],
   "1173-sheet-render-a3-browser.test.js": [
     "views",
     "view3d"
   ],
   "1184-xt-contract-complete.test.js": [
+    "model"
+  ],
+  "1420-xt-contract-tool.test.js": [
     "model"
   ],
   "1180-led-wire-element.test.js": [
@@ -2483,5 +2493,16 @@
   "1371-cam-section-lock-browser.test.js": [
     "views",
     "view3d"
+  ],
+  "1380-led-wire-join.test.js": [
+    "electrical",
+    "commands"
+  ],
+  "1381-led-callout-all-captions.test.js": [
+    "electrical",
+    "drafting",
+    "plumbing",
+    "finishes",
+    "building"
   ]
 }

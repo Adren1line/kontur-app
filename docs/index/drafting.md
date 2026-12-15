@@ -2,7 +2,7 @@
 
 Паспорт блока: `src/blocks/drafting/BLOCK.md`. Таблица: объявление — строка в файле — экспорт (э — через index.js блока / используется другими блоками, в — только внутри блока, — нет) — описание (первое предложение комментария над объявлением; для экспорта в скобках блоки-потребители и число их модулей). «Регистрация» — запись в реестр (XT, defineTools, specSection, checkRule, afterChange, migrate.step, …). Читать функцию: `Read` с `offset` = строка.
 
-### src/blocks/drafting/annot-xt.js (239 строк)
+### src/blocks/drafting/annot-xt.js (244 строк)
 
 XT.dim, XT.text — the linear dimension and the text in the registry of element types: plan primitives, picking distance, snap points, sample points, mapping (m…
 
@@ -10,9 +10,9 @@ XT.dim, XT.text — the linear dimension and the text in the registry of element
 |---|---|---|---|
 | `drawDimEnds` | 22 | — | Draws the endings of a dimension line: lines, filled arrows and dots (dimEndPrims) |
 | `XT.dim` | 40 | — |  |
-| `XT.text` | 154 | — |  |
+| `XT.text` | 159 | — |  |
 
-### src/blocks/drafting/annotations.js (319 строк)
+### src/blocks/drafting/annotations.js (347 строк)
 
 Annotations: callouts (notes), section marks, node marks
 
@@ -23,8 +23,8 @@ Annotations: callouts (notes), section marks, node marks
 | `noteAnchor` | 37 | — |  |
 | `noteAt` | 45 | — | A point of the callout in its own frame (x along the text, y up) in the model; the frame is turned by e.rot |
 | `XT.note` | 49 | — |  |
-| `XT.sect` | 159 | — |  |
-| `XT.node` | 250 | — |  |
+| `XT.sect` | 174 | — |  |
+| `XT.node` | 278 | — |  |
 
 ### src/blocks/drafting/arcs.js (188 строк)
 
@@ -97,7 +97,7 @@ Dynamic input (length/angle next to the cursor) and edge grips of polylines/rect
 | `edgeGrips` | 131 | э | (building 2, heating 1) |
 | `initDynamicInput` | 164 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/drafting/entities.js (599 строк)
+### src/blocks/drafting/entities.js (600 строк)
 
 Drafting entity types: ellipse, spline, xline/ray, point, hatch, aligned/radial dimensions
 
@@ -121,7 +121,7 @@ Drafting entity types: ellipse, spline, xline/ray, point, hatch, aligned/radial 
 | `hPts` | 376 | — | associative: follows its boundary object while it exists |
 | `XT.hatch` | 384 | — |  |
 | `XT.adim` | 476 | — | angular and radial dimensions |
-| `XT.rdim` | 547 | — |  |
+| `XT.rdim` | 548 | — |  |
 
 ### src/blocks/drafting/inquiry-commands.js (143 строк)
 

@@ -34,7 +34,7 @@ Checks of the finishes block (docs/validation.js runs them): tile layouts with n
 | `checkRule('curtain-niche')` | 83 | — | a curtain rail hidden in a ceiling: the niche is cut out of the ceilings it touches (sweep 'misc') |
 | `checkRule('trim-recessed')` | 132 | — | a recessed plinth / cornice (the groove in the finish): the section must go under the surface and sit on a wall; the sizes of a built-in se… |
 
-### src/blocks/finishes/curtains.js (816 строк)
+### src/blocks/finishes/curtains.js (835 строк)
 
 Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling, ceiling plastic or aluminium rails, wall rods on brackets, wall profile rails,…
 
@@ -47,10 +47,11 @@ Curtain rails: hidden in a ceiling niche (plasterboard) or in a stretch ceiling,
 | `crNicheD` | 109 | — | Depth of the niche above the ceiling plane, mm (the board of the niche rises by it) |
 | `crBars` | 113 | — | Bars of rail of one row for length L: [{len, n}], joints |
 | `crFix` | 130 | — | Fasteners: ceiling — every ≤ 500 mm, wall brackets — every ≤ 1200 mm (one bracket carries all rows) |
-| `XT.curtain` | 137 | — |  |
-| `curtainAtWindow` | 711 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 2) |
-| `mkCurtain` | 747 | — |  |
-| `defineTools: curtain` | 810 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
+| `crCaption` | 143 | — | The caption of a curtain rod on the plan (text, screen point, angle, font), or null when the rod is too short on the screen: the draw and t… |
+| `XT.curtain` | 158 | — |  |
+| `curtainAtWindow` | 730 | э | A curtain rail over the window near p (overhang ext on each side), or null (samples 2) |
+| `mkCurtain` | 766 | — |  |
+| `defineTools: curtain` | 829 | — | Карниз для штор: в нише, в натяжном потолке, потолочный, настенный, электро |
 
 ### src/blocks/finishes/evroplast-db.js (20 строк)
 
@@ -281,7 +282,7 @@ The molding layout editor: an elevation of the wall face with its openings, wher
 | `mlSheetDims` | 1078 | э | Dimensions of a molding for a 3D view on a sheet (an elevation): the chains of offsets and the molding's own dimensions, as 3D dimensions (… (views 1) |
 | `mlFacing` | 1131 | э | Does a molding face the view direction f (looking along f)? (views 1) |
 
-### src/blocks/finishes/moldings.js (975 строк)
+### src/blocks/finishes/moldings.js (999 строк)
 
 Wall moldings: a profile is swept along a geometry drawn on the face of a wall
 
@@ -307,12 +308,13 @@ Wall moldings: a profile is swept along a geometry drawn on the face of a wall
 | `mlFramePath` | 312 | в | A closed frame path (s, z), starting in the middle of the bottom edge (the seam on a straight piece) |
 | `mlLayout` | 349 | в | The layout: [{path:[[s,z]…], closed, len, corners}], skipping frames over openings |
 | `mlDecorMesh` | 480 | — | A stucco element as a low relief: discs, ellipses, plates (mb in the face frame: x along, y up, z off) |
-| `XT.molding` | 571 | — |  |
-| `moldingAt` | 834 | э | A molding entity on the wall face near p (whole wall, or s0…s1) (samples 2) |
-| `mkMolding` | 860 | — |  |
-| `defineTools: molding` | 933 | — | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке |
-| `mlChains` | 944 | в | Chain dimensions of a layout in face coordinates (x from the left end of the face, z from the floor): under every row of frames — from the… |
-| `migrate.step(order 20)` | 973 | — |  |
+| `mlCaption` | 582 | — | The caption of a moulding on the plan (text, screen point, angle, font), or null when it is too short on the screen: the draw and the hook… |
+| `XT.molding` | 595 | — |  |
+| `moldingAt` | 858 | э | A molding entity on the wall face near p (whole wall, or s0…s1) (samples 2) |
+| `mkMolding` | 884 | — |  |
+| `defineTools: molding` | 957 | — | Молдинги на стене: рамки, поясок — профиль выдавливается по раскладке |
+| `mlChains` | 968 | в | Chain dimensions of a layout in face coordinates (x from the left end of the face, z from the floor): under every row of frames — from the… |
+| `migrate.step(order 20)` | 997 | — |  |
 
 ### src/blocks/finishes/profiles-api.js (16 строк)
 

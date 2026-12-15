@@ -48,11 +48,11 @@
 | `fitPop` | `src/blocks/uikit/popfit.js` | shell (2), plumbing (1) |
 | `placeNear` | `src/blocks/uikit/popfit.js` | shell (2) |
 | `loaderDone` | `src/blocks/uikit/progress.js` | shell (1) |
-| `progressStart` | `src/blocks/uikit/progress.js` | io (1), shell (1), view3d (1), views (1) |
+| `progressStart` | `src/blocks/uikit/progress.js` | views (2), io (1), shell (1), view3d (1) |
 | `progressState` | `src/blocks/uikit/progress.js` | shell (1) |
 | `progressYield` | `src/blocks/uikit/progress.js` | views (2) |
 | `withProgress` | `src/blocks/uikit/progress.js` | views (2), shell (1) |
-| `openWindow` | `src/blocks/uikit/window.js` | shell (14), views (8), io (5), furniture (4), building (3), finishes (3), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |
+| `openWindow` | `src/blocks/uikit/window.js` | shell (14), views (7), io (5), furniture (4), building (3), finishes (3), drafting (2), catalog (1), hvac (1), plumbing (1), spec (1) |
 | `paperCss` | `src/blocks/uikit/window.js` | building (1), finishes (1) |
 
 ## Зависимости

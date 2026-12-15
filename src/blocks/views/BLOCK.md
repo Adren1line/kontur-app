@@ -22,7 +22,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 Камера проекта (`camera.js`, числа — `cam-math.js`; элемент `cam`, команда `КАМЕРА`): нацеленная или свободная, фокусное ↔ угол (кадр 36 мм), формат кадра, плоскости отсечения, коррекция вертикалей; ручки на плане (позиция, цель, края конуса → фокусное); «Вид из камеры» ставит камеру 3D-окна (`setCamView` в view3d/scene.js: объектив, рамка, безопасные рамки, сдвиг объектива), камера проекта меняется только «Обновить камеру из вида» (`camViewUpdate`); источник рендера на лист `c:<id>` (`pic3dCam`, `camSheetCfg`, опции `near` / `far` / `vc` у `camOf` soft3d.js).
 
-Изображения на листах (`pic-store.js`, `sheet-pic.js`; элемент листа `t: 'pic'`, не путать с чертежом `img`): загруженная картинка (PNG / JPEG / WebP по содержимому, SVG растеризуется; перетаскивание, `paste`, выбор файла, камера телефона) или рендер 3D (`pic3dAdd`, камера `src.cam`, `pic3dUpdate`). Данные — в хранилище проекта `S.x.pics` (ключ — хэш содержимого, одна картинка — одна запись, только data:image/png|jpeg|webp), элемент хранит ссылку `src.ref` и кадр (`fit`, `cz`, `cu`, `cv`, `rot`). Хранилище не входит в шаги отмены (`UNDO_SKIP` в core/history.js) и не попадает в файл, если картинку не использует ни один элемент (`uiHooks.docPrune`). Рисует `drawPicItem` (sheet-render), в DXF — только рамка и подпись; печать и PNG ждут загрузки картинок (`picReady`).
+Изображения на листах (`pic-store.js`, `sheet-pic.js`; элемент листа `t: 'pic'`, не путать с чертежом `img`): загруженная картинка (PNG / JPEG / WebP по содержимому, SVG растеризуется; перетаскивание, `paste`, выбор файла, камера телефона) или рендер 3D (`pic3dAdd`, камера `src.cam`, `pic3dUpdate`). Разрешение рендера — по размеру кадра и dpi (150 / 200 / 300, по умолчанию 300; `picRenderPx`, выбор — `picDpiPref` и `it.dpi`); предел: длинная сторона 5000 px, 18 млн px и `MAX_TEXTURE_SIZE` видеокарты (`picGpuMax`), на телефоне 2400 px и 4 млн px с сообщением; большой кадр снимается плитками и склеивается без швов; ход — окно `progressStart` с «Отмена». Данные — в хранилище проекта `S.x.pics` (ключ — хэш содержимого, одна картинка — одна запись, только data:image/png|jpeg|webp), элемент хранит ссылку `src.ref` и кадр (`fit`, `cz`, `cu`, `cv`, `rot`). Хранилище не входит в шаги отмены (`UNDO_SKIP` в core/history.js) и не попадает в файл, если картинку не использует ни один элемент (`uiHooks.docPrune`). Рисует `drawPicItem` (sheet-render), в DXF — только рамка и подпись; печать и PNG ждут загрузки картинок (`picReady`).
 
 <!-- auto:begin -->
 <!-- Раздел создаётся командой `node tools/block-docs.js`; правьте block.json и код, а не этот текст. -->
@@ -53,7 +53,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/views/index.js` (118 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (164 из 282) используются только внутри блока.
+Точка входа блока — `src/blocks/views/index.js` (121 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (164 из 285) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -130,7 +130,10 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `PIC_RENDER` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `pic3dAdd` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `pic3dUpdate` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picDpi` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picDpiPref` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `picFromFile` | `src/blocks/views/sheet-pic.js` | shell (1) |
+| `picGpuMax` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `picImportFiles` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `picOnDrop` | `src/blocks/views/sheet-pic.js` | shell (1) |
 | `picOnPaste` | `src/blocks/views/sheet-pic.js` | shell (1) |
@@ -242,7 +245,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/sbox-view.js` | 361 | «3D-вид с секущим кубом» — обычный (не инженерный) 3D-вид как в Revit: модель внутри секущего куба, тонировка материалов с чёрными кромками или «скрытые линии»… |
 | `src/blocks/views/schemes.js` | 152 | Generated schemes for sheets: the single-line diagram of the apartment panel (input, main switch, meter, surge protection, fire RCD, the bus, every group with… |
 | `src/blocks/views/sheet-model.js` | 344 | Project sheets (раздел «Проект»): the template (format, orientation, frame, title block per ГОСТ Р 21.101 form 3, short form for the following sheets, studio b… |
-| `src/blocks/views/sheet-pic.js` | 728 | The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img` of the program): a loaded picture or a render of the 3D view in a frame with a title and a… |
+| `src/blocks/views/sheet-pic.js` | 765 | The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img` of the program): a loaded picture or a render of the 3D view in a frame with a title and a… |
 | `src/blocks/views/sheet-render.js` | 1278 | Drawing of a sheet into the current 2D context, paper coordinates through the plan view (sheet mode): the paper, frame and title block, plan viewports (the mod… |
 | `src/blocks/views/sheet-ui.js` | 2783 | Раздел «Проект»: sheet mode in the main canvas |
 | `src/blocks/views/sheet-win-ui.js` | 212 | Interface of the windows of sheet viewports: the rows of the view panel (scale from the list or a free one, angle, lock, «Войти», «Вписать», «Контур», «Прямоуг… |
@@ -256,7 +259,7 @@ AR (подблок views/ar): перекрестие в центре экран�
 | `src/blocks/views/views-api.js` | 12 | Writes into the key S.x.ascale that the block `views` owns, as a function: other blocks call it instead of assigning the key themselves |
 | `src/blocks/views/views.js` | 1061 | Project views (plans, sections, elevations, nodes) and visibility of components |
 
-Итого: 31 модулей, 17698 строк.
+Итого: 31 модулей, 17735 строк.
 <!-- auto:end -->
 
 ## Инварианты

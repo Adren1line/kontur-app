@@ -180,11 +180,11 @@
               const a = m.geometry.attributes.position;
               for (let i = 0; i < a.count; i++) P.push(new THREE.Vector3().fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld));
             });
-            const z0 = Math.min(...P.map(v => v.z));
+            const z0 = P.reduce((m, v) => Math.min(m, v.z), Infinity); // a loop, not Math.min(...P): the spread of 100k+ vertices overflows the stack
             const L = P.filter(v => Math.abs(v.z - z0) < 0.05);
-            const y1 = Math.max(...L.map(v => v.y));
+            const y1 = L.reduce((m, v) => Math.max(m, v.y), -Infinity);
             const F = L.filter(v => v.y > y1 - 30);
-            const x0 = Math.min(...F.map(v => v.x));
+            const x0 = F.reduce((m, v) => Math.min(m, v.x), Infinity);
             const C = F.filter(v => v.x < x0 + 30);
             const c0 = new THREE.Vector3(C.reduce((s, v) => s + v.x, 0) / C.length, C.reduce((s, v) => s + v.y, 0) / C.length, z0);
             const N = P.filter(v => v.distanceTo(c0) < 28),

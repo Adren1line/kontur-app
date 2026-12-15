@@ -137,6 +137,7 @@ XT.reinf = {
   layer: 'Усиления',
   hosted: true,
   net: 'str',
+  /** The line segments of the reinforcement on its host, [] when the host is gone (hook segs of the contract). */
   segs(e) {
     const H = hostPt(e);
     if (!H) return [];
@@ -933,6 +934,7 @@ XT.load = {
   layer: 'Усиления',
   hosted: true,
   net: 'str',
+  /** The point of the load on its host wall, null when the host is gone (hook pt of the contract). */
   pt(e) {
     const H = hostPt(e);
     if (!H) return null;

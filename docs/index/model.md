@@ -89,7 +89,7 @@ The document model S (entities, layers, settings), categories, view state, snap 
 | `layerOn` | 357 | э | Switches a layer on (creating it when needed) (electrical 1, hvac 1, network 1) |
 | `wsHide` | 362 | э | (io 1, shell 1) |
 | `ovState` | 371 | э | Overlays (core/overlays.js): vp — the viewport whose own states count (set by applyVpLayers while a viewport is drawn, snapped or entered;… (io 1, view2d 1, views 1) |
-| `overlayVis` | 376 | э | The one helper of overlay visibility: 'on' \| 'dim' \| 'off' of the overlay `id` in the current context — the viewport being drawn (its own s… (electrical 2, building 1, view2d 1) |
+| `overlayVis` | 376 | э | The one helper of overlay visibility: 'on' \| 'dim' \| 'off' of the overlay `id` in the current context — the viewport being drawn (its own s… (electrical 3, building 2, plumbing 1, view2d 1) |
 | `ovDraw` | 383 | э | Draws one overlay through fn: 'off' — fn is not called (returns false); 'dim' — the drawing is paler by the one rule OV_DIM (the pen via ov… (building 3, hvac 3, electrical 1, finishes 1, heating 1, plumbing 1, view2d 1, view3d 1) |
 | `lswCtx` | 407 | э | The target of the switcher on a sheet (set by views/sheet-ui.js): while a plan viewport is selected or entered the popup edits ONLY that vi… (shell 1, views 1) |
 | `ovW` | 409 | э | Pen width w, thinner while a dimmed overlay is drawn (electrical 1, network 1) |
@@ -226,14 +226,14 @@ Query of the model by element type: the one way for a block to ask "which elemen
 | `queryFirst` | 22 | э | The first such element or undefined (like find) (building 1, electrical 1, finishes 1, heating 1, hvac 1, plumbing 1) |
 | `queryAny` | 28 | э | Whether there is such an element (like some) (furniture 5, hvac 5, commands 1, finishes 1, views 1) |
 
-### src/core/xt.js (162 строк)
+### src/core/xt.js (176 строк)
 
 XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `XT` | 101 | э | (building 21, electrical 11, shell 9, finishes 7, drafting 6, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
-| `TN` | 103 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
-| `defaultX` | 133 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
-| `NV` | 149 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
-| `NVN` | 153 | э | (shell 1) |
+| `XT` | 115 | э | (building 21, electrical 11, shell 9, finishes 7, drafting 6, furniture 6, hvac 6, views 6, network 3, plumbing 3, samples 3, view3d 3, commands 2, view2d 2, heating 1, io 1, routing 1, spec 1, uikit 1) |
+| `TN` | 117 | э | Russian names of element types (project browser, properties); feature modules add their own: TN.glass = '…' (shell 6, network 3, building 2, electrical 2, views 1) |
+| `defaultX` | 147 | э | Starting value of S.x of a new project; fv — version of the fonts of the drawing text: 2 = Montserrat by default (an older project has no f… (samples 1) |
+| `NV` | 163 | э | (shell 4, electrical 3, view2d 2, view3d 2, views 2, heating 1, io 1, plumbing 1) |
+| `NVN` | 167 | э | (shell 1) |

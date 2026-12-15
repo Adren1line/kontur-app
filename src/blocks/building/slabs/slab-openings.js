@@ -50,6 +50,7 @@ export function slabHoleAt(p, d) {
 }
 XT.shole = {
   layer: 'Отверстия и проходки',
+  /** Plan outline of the slab opening in the floor finish; no cut in the ceiling (hook cut of the contract). */
   cut: (e, where) => (where === 'floor' ? sholePoly(e) : null),
   prims: e => closedSegs(sholePoly(e)),
   dist: (e, p) => (inPoly(p, sholePoly(e)) ? -0.2 : null),

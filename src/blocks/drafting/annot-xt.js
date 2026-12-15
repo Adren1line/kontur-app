@@ -15,7 +15,7 @@ import { TAU, ctx } from '../../core/env.js';
 import { FONT_WEIGHTS, fontWeight } from '../../core/fonts.js';
 import { P, inPoly } from '../../core/geom.js';
 import { XT } from '../../core/xt.js';
-import { drawTextW, pathPoly, strokePrims, w2s } from '../view2d/index.js';
+import { drawTextW, pathPoly, strokePrims, textWBox, w2s } from '../view2d/index.js';
 import { FONTS, drawTextE, fontLabel, textBoxE, textEditor, textPanel } from './text.js';
 
 /** Draws the endings of a dimension line: lines, filled arrows and dots (dimEndPrims). */
@@ -82,6 +82,11 @@ XT.dim = {
     ctx.lineWidth = o.hover ? 2.6 : 1.8;
     drawDimEnds(g, col);
     drawTextW(g.tp, g.txt, g.D.th, g.rot, col, 'center', g.D.st);
+  },
+  /** the screen box of the figure of the dimension (the callouts of the LED strips keep off it) */
+  labelBox: e => {
+    const g = dimGeom(e);
+    return g ? textWBox(g.tp, g.txt, g.D.th, g.rot, 'center', g.D.st) : null;
   },
   fields: e => {
     const own = [['def', 'как в стиле']];

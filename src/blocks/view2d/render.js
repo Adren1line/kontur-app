@@ -179,6 +179,68 @@ export function captionBox(t, s, font, align = 'center', base = 'alphabetic') {
   const mid = base === 'middle';
   return { x0, x1: x0 + w, y0: s.y - (mid ? 0.5 : 0.8) * size, y1: s.y + (mid ? 0.5 : 0.22) * size };
 }
+/**
+ * Screen box of a caption drawn after `translate(s)` + `rotate(rot)` (the text of a wire, a pipe, a curtain rod, a moulding): the
+ * bounding box of the turned box of the text. `dy` — the shift of the text across its line (the draw: `fillText(t, 0, dy)`).
+ * @param {string} t the text
+ * @param {{x:number,y:number}} s the point on the screen
+ * @param {string} font CSS font, e.g. '11px "IBM Plex Mono", monospace'
+ * @param {number} rot the angle of ctx.rotate, rad
+ * @param {string} [align='center']
+ * @param {string} [base='alphabetic'] 'alphabetic' | 'middle' | 'bottom'
+ * @param {number} [dy=0]
+ * @returns {{x0:number,y0:number,x1:number,y1:number}}
+ */
+export function captionBoxRot(t, s, font, rot, align = 'center', base = 'alphabetic', dy = 0) {
+  const b = captionBox(t, { x: 0, y: dy }, font, align, base);
+  if (base === 'bottom') {
+    const size = +(font.match(/([\d.]+)px/) || [])[1] || 10;
+    b.y0 = dy - size;
+    b.y1 = dy + 0.1 * size;
+  }
+  const c = Math.cos(rot),
+    n = Math.sin(rot);
+  let x0 = Infinity,
+    y0 = Infinity,
+    x1 = -Infinity,
+    y1 = -Infinity;
+  for (const [x, y] of [
+    [b.x0, b.y0],
+    [b.x1, b.y0],
+    [b.x1, b.y1],
+    [b.x0, b.y1]
+  ]) {
+    const X = s.x + x * c - y * n,
+      Y = s.y + x * n + y * c;
+    x0 = Math.min(x0, X);
+    x1 = Math.max(x1, X);
+    y0 = Math.min(y0, Y);
+    y1 = Math.max(y1, Y);
+  }
+  return { x0, y0, x1, y1 };
+}
+/**
+ * Screen box of the label drawn by drawTextW (the same arguments): the notes, sections and dimensions keep their text through it.
+ * Too small a text (under 4 px) is drawn as a bar: its box is the bar.
+ * @param {{x:number,y:number}} p world point
+ * @param {string} s the text
+ * @param {number} h height of the text, mm
+ * @param {number} rot angle, rad
+ * @param {string} [align]
+ * @param {object} [f] font as in drawTextW
+ * @returns {{x0:number,y0:number,x1:number,y1:number}}
+ */
+export function textWBox(p, s, h, rot, align, f) {
+  const px = h * view.k,
+    a = w2s(p),
+    fo = f || dimStyle();
+  if (px < 4) {
+    const w = Math.max(1, textW(s, h, fo) * view.k);
+    const x0 = a.x - (align === 'center' ? w / 2 : 0);
+    return { x0, x1: x0 + w, y0: a.y - px, y1: a.y };
+  }
+  return captionBoxRot(s, a, fontCss(fo, px), -rot, align, 'alphabetic', 0);
+}
 /** Draws a label in world units; f — font { font, wt, ital } (by default the font of the dimension style: the labels of notes, sections and angular dimensions follow it). */
 export function drawTextW(p, s, h, rot, color, align, f) {
   const px = h * view.k,
@@ -867,6 +929,38 @@ export function drawDev(e, color, o = {}) {
   }
   ctx.restore();
 }
+/**
+ * The caption of a cable on the plan (the plain view: group, key, cable, length) on its longest segment: text, screen point, angle,
+ * font, shift across the line; null when the segment is too short on the screen. The draw and the hook labelBox (electrical) take it from here.
+ * @param {object} e wire
+ * @returns {{t:string,s:{x:number,y:number},an:number,font:string,dy:number}|null}
+ */
+export function wireCaption(e) {
+  if (!(e.pts && e.pts.length > 1)) return null;
+  let bi = 0,
+    bl = 0;
+  for (let i = 0; i < e.pts.length - 1; i++) {
+    const l = dist(e.pts[i], e.pts[i + 1]);
+    if (l > bl) {
+      bl = l;
+      bi = i;
+    }
+  }
+  if (!(bl * view.k > 110)) return null;
+  const a = e.pts[bi],
+    b = e.pts[bi + 1];
+  let an = -ang(sub(b, a));
+  if (an > Math.PI / 2) an -= Math.PI;
+  if (an < -Math.PI / 2) an += Math.PI;
+  const L = wireLen(e);
+  return {
+    t: `${wireTopo().jumpers.has(e.id) ? 'перемычка · ' : ''}гр.${e.group}${e.sw ? ' · кл.' + keyLabel(e.sw) : ''} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(L.total / 1000).toFixed(1)} м`,
+    s: w2s(mid(a, b)),
+    an,
+    font: '11px "IBM Plex Mono", monospace',
+    dy: -3 - (e.lane || 0) * Math.max(25, 4.5 / view.k) * view.k
+  };
+}
 const WDASH = { ceil: [10, 5], wall: [], floor: [3, 4] };
 export function drawWire(e, color, o = {}) {
   const ghost = color === 'ghost',
@@ -900,38 +994,17 @@ export function drawWire(e, color, o = {}) {
   pathPoly(LP_, false);
   ctx.stroke();
   ctx.setLineDash([]);
-  if (!ghost && e.pts.length > 1) {
-    let bi = 0,
-      bl = 0;
-    for (let i = 0; i < e.pts.length - 1; i++) {
-      const l = dist(e.pts[i], e.pts[i + 1]);
-      if (l > bl) {
-        bl = l;
-        bi = i;
-      }
-    }
-    if (bl * view.k > 110)
-      ovDraw('cable', () => {
-        const a = e.pts[bi],
-          b = e.pts[bi + 1],
-          m = w2s(mid(a, b));
-        let an = -ang(sub(b, a));
-        if (an > Math.PI / 2) an -= Math.PI;
-        if (an < -Math.PI / 2) an += Math.PI;
-        const L = wireLen(e);
-        ctx.translate(m.x, m.y);
-        ctx.rotate(an);
-        ctx.font = `11px "IBM Plex Mono", monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillStyle = col;
-        ctx.fillText(
-          `${wireTopo().jumpers.has(e.id) ? 'перемычка · ' : ''}гр.${e.group}${e.sw ? ' · кл.' + keyLabel(e.sw) : ''} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(L.total / 1000).toFixed(1)} м`,
-          0,
-          -3 - (e.lane || 0) * Math.max(25, 4.5 / view.k) * view.k
-        );
-      });
-  }
+  const T = ghost ? null : wireCaption(e);
+  if (T)
+    ovDraw('cable', () => {
+      ctx.translate(T.s.x, T.s.y);
+      ctx.rotate(T.an);
+      ctx.font = T.font;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = col;
+      ctx.fillText(T.t, 0, T.dy);
+    });
   ctx.restore();
 }
 export function offsetLine(pts, d) {

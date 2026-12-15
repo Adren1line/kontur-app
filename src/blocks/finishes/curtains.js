@@ -18,7 +18,7 @@ import { holdBuild, spanTop } from '../building/slabs/z-limit.js';
 import { defineTools } from '../commands/index.js';
 import { nearestWallFace } from '../electrical/index.js';
 import { log, xGroups } from '../uikit/index.js';
-import { pathPoly, w2s } from '../view2d/index.js';
+import { captionBoxRot, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { ceilNicheTaken } from './ceiling-edges.js';
 
@@ -134,6 +134,27 @@ function crFix(e) {
   return Math.ceil(L / 500) + 1;
 }
 
+/**
+ * The caption of a curtain rod on the plan (text, screen point, angle, font), or null when the rod is too short on the screen:
+ * the draw and the hook labelBox take it from here.
+ * @param {object} e curtain
+ * @returns {{t:string,s:{x:number,y:number},an:number,font:string}|null}
+ */
+function crCaption(e) {
+  const K = CRK[e.kind] || CRK.ceil_pl;
+  const { u, n, L } = crU(e);
+  if (!(view.k * L > 90)) return null;
+  const rr = crRows(e);
+  let an = -ang(u);
+  if (an > Math.PI / 2) an -= Math.PI;
+  if (an < -Math.PI / 2) an += Math.PI;
+  return {
+    t: `Карниз ${K.n.split(' ')[0].toLowerCase()}, ${rr.length} ряд. · ${(L / 1000).toFixed(2)} м`,
+    s: w2s(add(mid(e.a, e.b), mul(n, rr[rr.length - 1] + 40))),
+    an,
+    font: `10px ${TFONT}`
+  };
+}
 XT.curtain = {
   /** The top of a rail / the axis of a rod (`z`): not above the underside of the finished ceiling (a ceiling rail sits on it); the plane of the niche (`ceil`): the niche under the slab. */
   zLim: (e, k) => {
@@ -174,6 +195,11 @@ XT.curtain = {
     { p: e.a, apply: set((n, p) => (n.a = p)) },
     { p: e.b, apply: set((n, p) => (n.b = p)) }
   ],
+  /** the screen box of the caption of the rod */
+  labelBox: e => {
+    const T = crCaption(e);
+    return T ? captionBoxRot(T.t, T.s, T.font, T.an) : null;
+  },
   draw(e, color, o, ghost, col) {
     const K = CRK[e.kind] || CRK.ceil_pl;
     const { u, n } = crU(e);
@@ -199,21 +225,14 @@ XT.curtain = {
       ctx.stroke();
       ctx.setLineDash([]);
     }
-    if (!ghost && view.k * crU(e).L > 90) {
-      const m = w2s(add(mid(e.a, e.b), mul(n, rr[rr.length - 1] + 40)));
-      let an = -ang(u);
-      if (an > Math.PI / 2) an -= Math.PI;
-      if (an < -Math.PI / 2) an += Math.PI;
-      ctx.translate(m.x, m.y);
-      ctx.rotate(an);
-      ctx.font = `10px ${TFONT}`;
+    const T = crCaption(e);
+    if (!ghost && T) {
+      ctx.translate(T.s.x, T.s.y);
+      ctx.rotate(T.an);
+      ctx.font = T.font;
       ctx.textAlign = 'center';
       ctx.fillStyle = col;
-      ctx.fillText(
-        `Карниз ${K.n.split(' ')[0].toLowerCase()}, ${rr.length} ряд. · ${(crU(e).L / 1000).toFixed(2)} м`,
-        0,
-        0
-      );
+      ctx.fillText(T.t, 0, 0);
     }
     ctx.restore();
   },

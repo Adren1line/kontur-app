@@ -1283,6 +1283,45 @@ function computeRoute(e) {
   return R;
 }
 
+/**
+ * The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen
+ * point, angle, font, shift across the line; null when the segment is short or the cables run in a bundle on a small scale.
+ * @param {object} e wire
+ * @param {object} [R] the route (wireRoute)
+ * @param {{x:number,y:number}[]} [pts] the plan points of the route
+ * @returns {{t:string,s:{x:number,y:number},an:number,font:string,dy:number}|null}
+ */
+export function wireEngCaption(e, R = wireRoute(e), pts) {
+  if (!pts) {
+    pts = [];
+    for (const p of R.pts3) {
+      const q = P(p[0], p[1]);
+      if (!pts.length || dist(q, pts[pts.length - 1]) > 0.5) pts.push(q);
+    }
+  }
+  let bi = 0,
+    bl = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const l = dist(pts[i], pts[i + 1]);
+    if (l > bl) {
+      bl = l;
+      bi = i;
+    }
+  }
+  if (!(bl * view.k > 140 && ((R.bundle || 1) < 2 || view.k > 0.9))) return null;
+  const a = pts[bi],
+    b = pts[bi + 1];
+  let an = -ang(sub(b, a));
+  if (an > Math.PI / 2) an -= Math.PI;
+  if (an < -Math.PI / 2) an += Math.PI;
+  return {
+    t: `${WKN[wireKind(e)]} · гофра Ø${R.gof} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(R.len / 1000).toFixed(1)} м`,
+    s: w2s(mid(a, b)),
+    an,
+    font: '11px "IBM Plex Mono", monospace',
+    dy: -Math.max(3, (R.gof * view.k) / 2 + 2)
+  };
+}
 /* ---------- drawing (plan, network view) ---------- */
 export function drawWireEng(e, o) {
   const R = wireRoute(e);
@@ -1373,33 +1412,15 @@ export function drawWireEng(e, o) {
     ctx.textBaseline = 'middle';
     ctx.fillText('!', s.x, s.y - 14);
   }
-  let bi = 0,
-    bl = 0;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const l = dist(pts[i], pts[i + 1]);
-    if (l > bl) {
-      bl = l;
-      bi = i;
-    }
-  }
-  if (bl * view.k > 140 && ((R.bundle || 1) < 2 || view.k > 0.9)) {
-    const a = pts[bi],
-      b = pts[bi + 1],
-      m = w2s(mid(a, b));
-    let an = -ang(sub(b, a));
-    if (an > Math.PI / 2) an -= Math.PI;
-    if (an < -Math.PI / 2) an += Math.PI;
-    ctx.translate(m.x, m.y);
-    ctx.rotate(an);
-    ctx.font = `11px "IBM Plex Mono", monospace`;
+  const T = wireEngCaption(e, R, pts);
+  if (T) {
+    ctx.translate(T.s.x, T.s.y);
+    ctx.rotate(T.an);
+    ctx.font = T.font;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
     ctx.fillStyle = col;
-    ctx.fillText(
-      `${WKN[wireKind(e)]} · гофра Ø${R.gof} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(R.len / 1000).toFixed(1)} м`,
-      0,
-      -Math.max(3, (R.gof * view.k) / 2 + 2)
-    );
+    ctx.fillText(T.t, 0, T.dy);
   }
   ctx.restore();
   return true;

@@ -21,7 +21,7 @@
 
 ## Публичный API
 
-Точка входа блока — `src/blocks/view2d/index.js` (70 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (6 из 76) используются только внутри блока.
+Точка входа блока — `src/blocks/view2d/index.js` (73 имён, генерируется `tools/imports.js`): другие блоки импортируют только из неё. В скобках — число импортирующих модулей. Остальные экспорты файлов (6 из 79) используются только внутри блока.
 
 | Имя | Модуль | Используют |
 |---|---|---|
@@ -38,7 +38,8 @@
 | `blend` | `src/blocks/view2d/render.js` | building (1), plumbing (1) |
 | `CAD` | `src/blocks/view2d/render.js` | drafting (1), io (1) |
 | `cadKeep` | `src/blocks/view2d/render.js` | drafting (1), electrical (1) |
-| `captionBox` | `src/blocks/view2d/render.js` | furniture (4), building (1), electrical (1) |
+| `captionBox` | `src/blocks/view2d/render.js` | furniture (4), building (2), electrical (1), plumbing (1) |
+| `captionBoxRot` | `src/blocks/view2d/render.js` | finishes (2), electrical (1), plumbing (1) |
 | `cur` | `src/blocks/view2d/render.js` | shell (4), view3d (2), commands (1), drafting (1) |
 | `devTag` | `src/blocks/view2d/render.js` | electrical (1) |
 | `devTagSpec` | `src/blocks/view2d/render.js` | electrical (1) |
@@ -66,6 +67,8 @@
 | `seg` | `src/blocks/view2d/render.js` | building (6), drafting (2), electrical (2), plumbing (2), commands (1), views (1) |
 | `stopPos` | `src/blocks/view2d/render.js` | view3d (1) |
 | `strokePrims` | `src/blocks/view2d/render.js` | drafting (4), building (1) |
+| `textWBox` | `src/blocks/view2d/render.js` | drafting (2) |
+| `wireCaption` | `src/blocks/view2d/render.js` | electrical (1) |
 | `acqTimer` | `src/blocks/view2d/snapping.js` | commands (1) |
 | `acquire` | `src/blocks/view2d/snapping.js` | shell (1) |
 | `findSnapAt` | `src/blocks/view2d/snapping.js` | views (1) |
@@ -139,14 +142,14 @@
 
 | Файл | Строк | Назначение (первое предложение шапки) |
 |---|---|---|
-| `src/blocks/view2d/index.js` | 69 | Публичный API блока view2d; генерируется tools/imports.js — не править вручную |
+| `src/blocks/view2d/index.js` | 72 | Публичный API блока view2d; генерируется tools/imports.js — не править вручную |
 | `src/blocks/view2d/model-lines.js` | 397 | Models drawn on the plan as a drawing, not as an outline: the visible edges of the 3D geometry seen from above (creases, open edges and the silhouette), with h… |
 | `src/blocks/view2d/picking.js` | 198 | Picking and selection on the plan, grips, box selection |
-| `src/blocks/view2d/render.js` | 2419 | 2D renderer of the plan: entities, pens (lineweights), grid, cursor |
+| `src/blocks/view2d/render.js` | 2492 | 2D renderer of the plan: entities, pens (lineweights), grid, cursor |
 | `src/blocks/view2d/snapping.js` | 364 | Object snaps and tracking |
 | `src/blocks/view2d/viewport.js` | 257 | Plan viewport: world ↔ screen, zoom, resize |
 
-Итого: 6 модулей, 3704 строк.
+Итого: 6 модулей, 3780 строк.
 <!-- auto:end -->
 
 ## Инварианты

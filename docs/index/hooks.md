@@ -8,8 +8,8 @@
 
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
-| 5 | followLedWires (src/blocks/electrical/led-lines.js:363) | src/blocks/electrical/led-lines.js:382 | electrical |
-| 10 | (встроена) | src/blocks/view2d/render.js:2419 | view2d |
+| 5 | followLedWires (src/blocks/electrical/led-lines.js:399) | src/blocks/electrical/led-lines.js:418 | electrical |
+| 10 | (встроена) | src/blocks/view2d/render.js:2492 | view2d |
 | 20 | (встроена) | src/ui/side-panel.js:525 | shell |
 | 30 | (встроена) | src/blocks/checks/validation.js:157 | checks |
 | 40 | (встроена) | src/blocks/view3d/build.js:1366 | view3d |
@@ -119,7 +119,7 @@
 | `uiHooks.picFromFile` | picFromFile (src/blocks/views/sheet-pic.js:128) | src/blocks/views/sheet-pic.js:201 | views | finishes 1 |
 | `uiHooks.picGet` | picGet (src/blocks/views/pic-store.js:31) | src/blocks/views/pic-store.js:36 | views | view3d 1 |
 | `uiHooks.planOverlay` | (встроена) | src/blocks/views/ar/ar-notes.js:244 | views | view2d 1 |
-| `uiHooks.redraw` | (встроена) | src/app/boot.js:915 | shell | shell 1 |
+| `uiHooks.redraw` | (встроена) | src/app/boot.js:921 | shell | shell 1 |
 | `uiHooks.saveStatus` | (встроена) | src/ui/recovery-ui.js:88 | shell | model 1 |
 | `uiHooks.sbPreview` | sbPreview (src/blocks/views/sbox-view.js:168) | src/blocks/views/sbox-view.js:308 | views | views 1 |
 | `uiHooks.sbReset` | (встроена) | src/blocks/views/sbox-view.js:310 | views | — |
@@ -163,7 +163,7 @@
 | order | Функция | Регистрация | Блок |
 |---|---|---|---|
 | 10 | (встроена) | src/blocks/building/walls/wall-types.js:414 | building |
-| 20 | (встроена) | src/blocks/finishes/moldings.js:973 | finishes |
+| 20 | (встроена) | src/blocks/finishes/moldings.js:997 | finishes |
 | 30 | (встроена) | src/blocks/building/openings/doors.js:507 | building |
 | 31 | (встроена) | src/blocks/building/openings/windows.js:246 | building |
 | 35 | (встроена) | src/blocks/drafting/text-styles.js:14 | drafting |
@@ -305,7 +305,7 @@
 | `panel` | 65 | да | HTML of the properties panel (use xGroups / xRows from ui/forms.js) |
 | `prims` | 65 | да | plan primitives ({t:'s',a,b} segments, arcs) for picking, snapping, trim |
 | `sample` | 65 | да | points that represent the element (zoom extents, box selection) |
-| `grips` | 63 | да | editable grips: [{p, apply: set((n, p) => …)}] |
+| `grips` | 64 | да | editable grips: [{p, apply: set((n, p) => …)}] |
 | `k3` | 63 | да | cache key: the 3D model is rebuilt only when JSON(k3) changes; null = no 3D |
 | `group` | 60 | да | one-line description for the project browser |
 | `spec` | 58 | да | specification rows: put(section, key, {name, u}, row => {row.q += …}) |
@@ -315,13 +315,13 @@
 | `fields` | 35 | да | simple fields for the generic properties table |
 | `onSet` | 34 | да | called after a form field changed (derived values, normalisation) |
 | `action` | 24 | да | buttons with data-xa="action" in the panel |
+| `labelBox` | 16 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
 | `specThumb` | 15 | да | miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of th… |
 | `net` | 14 | да | engineering network for the network view ('el', 'water', …) |
 | `inside` | 13 | да | point-in-element test for window/crossing selection |
 | `zLim` | 12 | да | the range of the typed value of the height field `key` (v59.164): the form and `fieldSet` hold the value inside it with a note in the log,… |
 | `anno` | 11 | да | annotation (not part of the model) |
 | `k3own` | 9 | да | k3 returns the whole key (the key is JSON(k3)); otherwise the key is JSON([e, k3(e)]) |
-| `labelBox` | 8 | да | the screen box(es) of the caption the element draws on the plan (px; the same text, font and point as the draw, via view2d captionBox); nul… |
 | `mirror` | 8 | да | called after map when the element is mirrored (f = reflection, th = mirror angle): fixes what a plain map cannot (a wall swaps its ends) |
 | `parts3` | 7 | да | exploded / "parts" model for the object dialog and views |
 | `bind` | 6 | да | binds the controls of the panel after it was rendered (buttons, selects of its own) |
@@ -371,6 +371,7 @@
 | `pt` | 1 | да | the point of the element on its host (a load on a wall); null when the host is gone; read by reinforcement.js and building/checks-building.… |
 | `segs` | 1 | да | the line segments of the element on its host (a reinforcement: a bar or a plate); [] when the host is gone; read by reinforcement.js and bu… |
 | `topKind` | 1 | да | the switch of «Потолок» in 3D that hides the element ('beam' — «Ригели»; the other kinds are decided by view3d/cutaway.js) |
+| `wireJoin` | 1 | да | a wire ended at the body of the element joins the element itself: the nearest place of it to the point `p` within `tol` mm (a LED strip: it… |
 | `wirePort` | 1 | да | the point where a wire of the electrics joins the element (a LED strip: the feed point): a wire with `from` / `to` = the id of the element… |
 | `zMax` | 1 | да | the highest axis height the element may be given (the underside of the slab over it minus its own half-height): the fields «Отметка …» are… |
 | `faceCut` | 0 | да | the part of the face of the wall `w` (side ±1) where the element takes the place of the finish — the finish of the zones ends at it (finish… |

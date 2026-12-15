@@ -13,7 +13,7 @@ import { groupName } from '../../ui/browser-panel.js';
 import { byId } from '../building/index.js';
 import { ventLabel } from '../hvac/index.js';
 import { esc, xGroups } from '../uikit/index.js';
-import { drawTextW, pathPoly, seg, w2s } from '../view2d/index.js';
+import { drawTextW, pathPoly, seg, textWBox, w2s } from '../view2d/index.js';
 import { applyClip, sceneState, setView } from '../view3d/index.js';
 
 /* ---------- annotations: callouts, sections, nodes ---------- */
@@ -74,6 +74,21 @@ XT.note = {
     { p: e.p, apply: set((n, p) => (n.p = p)) },
     { p: noteAnchor(e), apply: set((n, p) => (n.a = p)) }
   ],
+  /** the screen boxes of the note: the lines of a leader of a system element, else the plate of the note */
+  labelBox(e) {
+    const b = noteBox(e);
+    if (e.auto === 'vent')
+      return b.lines.map((l, i) =>
+        textWBox(noteAt(e, b.h * 0.3, b.h * 0.35 + (b.lines.length - 1 - i) * b.h * 1.35), l, b.h, e.rot || 0, 'left')
+      );
+    const q = [e.p, noteAt(e, b.w, 0), noteAt(e, b.w, b.H), noteAt(e, 0, b.H)].map(w2s);
+    return {
+      x0: Math.min(...q.map(v => v.x)),
+      x1: Math.max(...q.map(v => v.x)),
+      y0: Math.min(...q.map(v => v.y)),
+      y1: Math.max(...q.map(v => v.y))
+    };
+  },
   draw(e, color, o, ghost, col) {
     const b = noteBox(e),
       A = noteAnchor(e);
@@ -174,9 +189,22 @@ XT.sect = {
     { p: e.b, apply: set((n, p) => (n.b = p)) },
     { p: mid(e.a, e.b), apply: mv(mid(e.a, e.b)) }
   ],
+  /** Unit vector of the viewing direction of the section (hook dir of the contract). */
   dir: e => {
     const u = nrm(sub(e.b, e.a));
     return mul(P(-u.y, u.x), e.flip ? -1 : 1);
+  },
+  /** the screen boxes of the two section marks (the letters at the ends of the cut line) */
+  labelBox(e) {
+    const u = nrm(sub(e.b, e.a)),
+      d = XT.sect.dir(e),
+      L = Math.max(300, 24 / view.k);
+    return [
+      [e.a, -1],
+      [e.b, 1]
+    ].map(([p, sg]) =>
+      textWBox(add(add(p, mul(d, L * 1.1)), mul(u, sg * L * 0.25)), e.name || 'А', DS.th * 1.3, 0, 'center')
+    );
   },
   draw(e, color, o, ghost, col) {
     const c = ghost ? C.ghost : o.sel ? C.sel : S.x.clip === e.id ? '#e9ab45' : '#f2c879';

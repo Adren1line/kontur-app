@@ -339,6 +339,7 @@ XT.glass = {
     return `${c.use === 'shower' ? 'Душевое ограждение' : 'Стеклянная перегородка'} · ${GL_T[c.t] || c.t}`;
   },
   panel: glassPanelHtml,
+  /** The calculation report of the glass element, the same as glassCalcOf (hook calc of the contract). */
   calc: e => glassCalcOf(e),
   onSet(e, p, v) {
     if (/^doors\.\d+\.type$/.test(p) && v) {

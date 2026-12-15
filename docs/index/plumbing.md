@@ -822,7 +822,7 @@ Pipe network: hydraulics (DIN 1988-300), clamps, sewer checks, tees
 | `pipeTeesOf` | 418 | э |  |
 | `initPipeNetwork` | 424 | э | Wires this module to the page (DOM events, initial UI state) (shell 1) |
 
-### src/blocks/plumbing/pipes.js (1717 строк)
+### src/blocks/plumbing/pipes.js (1784 строк)
 
 Pipes: systems, materials, catalogue fittings, the pipe element type
 
@@ -862,13 +862,14 @@ Pipes: systems, materials, catalogue fittings, the pipe element type
 | `pipePath3Base` | 765 | — |  |
 | `drawPipePlan` | 820 | — |  |
 | `pipeZRoom` | 887 | в | The room of the axis of a pipe over its start point: between the top of the slab of the floor under it and the underside of the slab over i… |
-| `XT.pipe` | 893 | — |  |
-| `pipePicker` | 1576 | — |  |
-| `pipePath3` | 1668 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
-| `pipeAxis3` | 1678 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
-| `pipeFittings` | 1687 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
-| `defineTools: clamps` | 1693 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
-| `defineTools: pipe` | 1705 | — | Трубопровод ХВС/ГВС/К |
+| `pipeLabelBoxes` | 899 | — | The screen boxes of the captions of a pipe on the plan: the line label (system, Ø, length, slope), the heights at the risers and the radii… |
+| `XT.pipe` | 958 | — |  |
+| `pipePicker` | 1643 | — |  |
+| `pipePath3` | 1735 | — | 3D axis of a pipe: rounded bends from catalogue fittings + crossover humps over other pipes |
+| `pipeAxis3` | 1745 | в | The 3D axis of the pipe exactly as the model draws it: the points of `pipePath3` (the arcs of the turns with the radii of the bend plan, th… |
+| `pipeFittings` | 1754 | — | All fittings of a pipe run: elbows, couplings, tees, connections and crossovers |
+| `defineTools: clamps` | 1760 | — | Хомуты канализации: показывать и считать / выключить (при замерах) |
+| `defineTools: pipe` | 1772 | — | Трубопровод ХВС/ГВС/К |
 
 ### src/blocks/plumbing/plumb-cat.js (87 строк)
 

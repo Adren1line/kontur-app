@@ -532,7 +532,7 @@ Project sheets (раздел «Проект»): the template (format, orientatio
 | `vedItems` | 331 | э | Items of a ведомость (the tables of the sheets with `src.vid`) on all sheets: [{ sh, it, part }] in the order of the parts (shell 1) |
 | `vedSizesOf` | 339 | э | [w, h] of the items of the parts of a ведомость, by the number of the part (a missing part repeats the size of the previous one) (shell 1) |
 
-### src/blocks/views/sheet-pic.js (728 строк)
+### src/blocks/views/sheet-pic.js (765 строк)
 
 The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img` of the program): a loaded picture or a render of the 3D view in a frame with a title and a…
 
@@ -553,21 +553,24 @@ The item «Изображение» of a sheet (`t: 'pic'`, not the drawing `img
 | `pic3dSources` | 274 | — | The sources of a render: [id, name] — the current 3D window, the standard views, the views of the project and the 3D viewports of the curre… |
 | `pic3dCam` | 290 | — | The camera of a render as data: { src (the camera viewport source), scale, w, h (the viewport frame in mm: its aspect), layers, style } |
 | `PIC_RENDER` | 352 | э | Limits of a render by the device: the long side and the area of the frame (px) and the side of a tile (px) (shell 1) |
-| `picPhone` | 358 | — | True on a phone / a small touch screen: the render keeps the low limits there |
-| `picRenderPx` | 374 | э | The size of the render of a frame of w × h mm whose long side is `longMm` of the paper at 300 dpi, within the limits of the device (`phone`… (shell 1) |
-| `picTiles` | 392 | э | The tiles of a frame of wpx × hpx px: rows × columns of rectangles { x, y, w, h } that cover the frame exactly (the sum of the areas is wpx… (shell 1) |
-| `even` | 409 | — | Rounds up to an even number (the sampling grid of a tile) |
-| `pic3dRender` | 417 | — | Renders the camera cfg to a picture: the frame has the aspect of the viewport, the long side is `longMm` of the paper at 300 dpi (limits —… |
-| `pic3dRenderUi` | 485 | — | The render with the user interface: a small window «Рендер 3 / 8…» with the progress and the button «Отмена» (shown when the work is not in… |
-| `pic3dAdd` | 523 | э | «+ Рендер 3D»: snaps the 3D view `kind` (see pic3dCam) onto the current sheet as a picture (shell 1) |
-| `pic3dUpdate` | 552 | э | «Обновить рендер»: draws the picture again with the camera kept in the item, by the current model, at the resolution of the frame (shell 1) |
-| `picPanelHTML` | 584 | в | HTML of the properties of a picture item (the common rows — title, place, size, frame, lock — are made by sheet-ui) |
-| `picSheetHTML` | 609 | в | The pictures of the panel of the sheet: «Изображение» block (buttons, the source of a render, the store) |
-| `picPanelBind` | 619 | в | Binds the buttons of picPanelHTML; after() redraws the item and the panel |
-| `picSheetAction` | 662 | в | The panel button «Очистить неиспользуемые» / «+ Рендер 3D» / «+ Изображение…»: returns true when the action `a` of the sheet panel was hand… |
-| `imgFiles` | 685 | — | The image files of a clipboard or a drag (items first, then files) |
-| `picOnPaste` | 696 | э | The browser event `paste` with an image (Ctrl+V on the sheet): the picture goes to the current sheet (shell 1) |
-| `picOnDrop` | 707 | э | The events `dragover` / `drop` of a file over the sheet: the picture is put where it was dropped (shell 1) |
+| `picDpi` | 359 | э | The dpi of a render: `v` when it is one of PIC_RENDER.dpis, else the default 300. (shell 1) |
+| `picPhone` | 363 | — | True on a phone / a small touch screen: the render keeps the low limits there |
+| `picGpuMax` | 376 | э | The biggest side of a texture / a canvas of the video card (`MAX_TEXTURE_SIZE`, probed once; 0 when unknown) (shell 1) |
+| `picRenderPx` | 394 | э | The size of the render of a frame of w × h mm whose long side is `longMm` of the paper at `dpi` (150 / 200 / 300, default 300), within the… (shell 1) |
+| `picTiles` | 415 | э | The tiles of a frame of wpx × hpx px: rows × columns of rectangles { x, y, w, h } that cover the frame exactly (the sum of the areas is wpx… (shell 1) |
+| `even` | 432 | — | Rounds up to an even number (the sampling grid of a tile) |
+| `picDpiPref` | 435 | э | The dpi chosen in the panel for new renders (150 / 200 / 300); an item remembers its own in `it.dpi` (shell 1) |
+| `pic3dRender` | 442 | — | Renders the camera cfg to a picture: the frame has the aspect of the viewport, the long side is `longMm` of the paper at 300 dpi (limits —… |
+| `pic3dRenderUi` | 525 | — | The render with the user interface: a small window «Рендер 3 / 8…» with the progress and the button «Отмена» (shown when the work is not in… |
+| `pic3dAdd` | 544 | э | «+ Рендер 3D»: snaps the 3D view `kind` (see pic3dCam) onto the current sheet as a picture (shell 1) |
+| `pic3dUpdate` | 574 | э | «Обновить рендер»: draws the picture again with the camera kept in the item, by the current model, at the resolution of the frame (shell 1) |
+| `picPanelHTML` | 607 | в | HTML of the properties of a picture item (the common rows — title, place, size, frame, lock — are made by sheet-ui) |
+| `picSheetHTML` | 634 | в | The pictures of the panel of the sheet: «Изображение» block (buttons, the source of a render, the store) |
+| `picPanelBind` | 644 | в | Binds the buttons of picPanelHTML; after() redraws the item and the panel |
+| `picSheetAction` | 693 | в | The panel button «Очистить неиспользуемые» / «+ Рендер 3D» / «+ Изображение…»: returns true when the action `a` of the sheet panel was hand… |
+| `imgFiles` | 722 | — | The image files of a clipboard or a drag (items first, then files) |
+| `picOnPaste` | 733 | э | The browser event `paste` with an image (Ctrl+V on the sheet): the picture goes to the current sheet (shell 1) |
+| `picOnDrop` | 744 | э | The events `dragover` / `drop` of a file over the sheet: the picture is put where it was dropped (shell 1) |
 
 ### src/blocks/views/sheet-render.js (1278 строк)
 

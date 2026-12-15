@@ -9,7 +9,7 @@
 import { uiHooks } from '../../core/document.js';
 import { fmt } from '../../core/geom.js';
 import { changed, pushUndo } from '../../core/history.js';
-import { esc, log, openWindow } from '../uikit/index.js';
+import { esc, log, progressStart } from '../uikit/index.js';
 import { V3 } from '../view3d/index.js';
 import { camList, camName, camSheetCfg } from './camera.js';
 import {
@@ -348,12 +348,17 @@ function pic3dCam(kind, style) {
     style: style || 'color'
   };
 }
-/** Limits of a render by the device: the long side and the area of the frame (px) and the side of a tile (px). A phone keeps the old low limits. */
+/** Limits of a render by the device: the long side and the area of the frame (px) and the side of a tile (px). A phone keeps the old low limits. `dpi` — the resolution of the print (150 / 200 / 300). */
 export const PIC_RENDER = {
   dpi: 300,
+  dpis: [150, 200, 300],
   desk: { long: 5000, area: 18e6, tile: 1536 },
   phone: { long: 2400, area: 4e6, tile: 1024 }
 };
+/** The dpi of a render: `v` when it is one of PIC_RENDER.dpis, else the default 300. */
+export function picDpi(v) {
+  return PIC_RENDER.dpis.includes(+v) ? +v : 300;
+}
 /** True on a phone / a small touch screen: the render keeps the low limits there. */
 function picPhone() {
   try {
@@ -366,22 +371,40 @@ function picPhone() {
     return false;
   }
 }
+let gpuMax = 0;
+/** The biggest side of a texture / a canvas of the video card (`MAX_TEXTURE_SIZE`, probed once; 0 when unknown). */
+export function picGpuMax() {
+  if (gpuMax) return gpuMax;
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    gpuMax = (gl && gl.getParameter(gl.MAX_TEXTURE_SIZE)) | 0;
+    const x = gl && gl.getExtension('WEBGL_lose_context');
+    if (x) x.loseContext();
+  } catch (_) {
+    gpuMax = 0;
+  }
+  return gpuMax;
+}
 /**
- * The size of the render of a frame of w × h mm whose long side is `longMm` of the paper at 300 dpi, within the limits of the device (`phone`): the long
- * side ≤ 5000 px and the area ≤ 18 million px (A3 landscape at 300 dpi is 4961 × 3508 px), on a phone ≤ 2400 px and ≤ 4 million px.
- * Returns { k (px per mm), wpx, hpx, tile (side of a tile, px), capped (true when a limit cut the 300 dpi) }.
+ * The size of the render of a frame of w × h mm whose long side is `longMm` of the paper at `dpi` (150 / 200 / 300, default 300), within the limits of the device
+ * (`phone`; `gpu` — the biggest side of a texture of the video card, 0 = unknown): the long side ≤ 5000 px (and ≤ gpu) and the area ≤ 18 million px
+ * (A3 landscape at 300 dpi is 4961 × 3508 px), on a phone ≤ 2400 px and ≤ 4 million px; a tile is not bigger than gpu.
+ * Returns { k (px per mm), wpx, hpx, tile (side of a tile, px), capped (true when a limit cut the dpi), dpi }.
  */
-export function picRenderPx(w, h, longMm, phone) {
+export function picRenderPx(w, h, longMm, phone, dpi, gpu) {
   const L = phone ? PIC_RENDER.phone : PIC_RENDER.desk;
-  const lon = Math.max(w, h);
-  const want = (((longMm || lon) / 25.4) * PIC_RENDER.dpi) / lon;
-  const k = Math.min(want, L.long / lon, Math.sqrt(L.area / (w * h)));
+  const lon = Math.max(w, h),
+    d = picDpi(dpi);
+  const want = (((longMm || lon) / 25.4) * d) / lon;
+  const g = gpu > 0 ? gpu : Infinity;
+  const k = Math.min(want, Math.min(L.long, g) / lon, Math.sqrt(L.area / (w * h)));
   return {
     k,
     wpx: Math.max(16, Math.round(w * k)),
     hpx: Math.max(16, Math.round(h * k)),
-    tile: L.tile,
-    capped: k < want * 0.999
+    tile: Math.min(L.tile, g),
+    capped: k < want * 0.999,
+    dpi: d
   };
 }
 /**
@@ -408,6 +431,8 @@ const TILE_MARGIN = 4;
 /** Rounds up to an even number (the sampling grid of a tile). */
 const even = v => Math.ceil(v / 2) * 2;
 let picBusy = false;
+/** The dpi chosen in the panel for new renders (150 / 200 / 300); an item remembers its own in `it.dpi`. */
+export const picDpiPref = { v: 300 };
 /**
  * Renders the camera cfg to a picture: the frame has the aspect of the viewport, the long side is `longMm` of the paper at 300 dpi (limits —
  * `picRenderPx`: ≤ 5000 px and 18 million px, on a phone ≤ 2400 px and 4 million px). A big frame is painted by tiles (several shots of the same camera with
@@ -429,7 +454,16 @@ async function pic3dRender(cfg, longMm, opt = {}) {
     dims3: []
   };
   it.src.style = cfg.style || it.src.style || 'color';
-  const { k, wpx, hpx, tile } = picRenderPx(it.w, it.h, longMm, opt.phone != null ? opt.phone : picPhone());
+  const phone = opt.phone != null ? opt.phone : picPhone();
+  const px = picRenderPx(it.w, it.h, longMm, phone, opt.dpi != null ? opt.dpi : cfg.dpi, picGpuMax());
+  const { k, wpx, hpx, tile } = px;
+  if (px.capped)
+    log(
+      phone
+        ? `Телефон: рендер ограничен ${wpx}×${hpx} px (на компьютере — до ${px.dpi} dpi)`
+        : `Рендер ограничен возможностями видеокарты и памяти: ${wpx}×${hpx} px`,
+      true
+    );
   const cv = document.createElement('canvas');
   cv.width = wpx;
   cv.height = hpx;
@@ -476,46 +510,33 @@ async function pic3dRender(cfg, longMm, opt = {}) {
     if (image.length <= PIC_LIMITS.data * 0.95) break;
   }
   cv.width = cv.height = 0;
-  return { image, w: wpx, h: hpx, cfg: { ...cfg, src: it.src, scale: it.scale, style: it.src.style } };
+  return {
+    image,
+    w: wpx,
+    h: hpx,
+    dpi: px.dpi,
+    cfg: { ...cfg, src: it.src, scale: it.scale, style: it.src.style, dpi: px.dpi }
+  };
 }
 /**
  * The render with the user interface: a small window «Рендер 3 / 8…» with the progress and the button «Отмена» (shown when the work is not instant), one render at a
  * time. Returns the result of `pic3dRender` or null (an error, a cancel — the message is in the log).
  */
-async function pic3dRenderUi(cfg, longMm) {
+async function pic3dRenderUi(cfg, longMm, dpi) {
   if (picBusy) {
     log('Рендер уже идёт', true);
     return null;
   }
   picBusy = true;
-  let stop = false,
-    win = null;
-  const set = (d, t) => {
-    const el = win && win.el && win.el.querySelector('#picRdMsg');
-    if (el) el.textContent = `Рендер ${Math.min(d + 1, t)} / ${t}…`;
-    const pr = win && win.el && win.el.querySelector('#picRdBar');
-    if (pr && t) pr.value = d / t;
-    set.last = [d, t];
-  };
-  const timer = setTimeout(() => {
-    win = openWindow({
-      id: 'picRdDlg',
-      title: 'Рендер 3D',
-      sub: 'Снимок большого кадра по частям',
-      size: 'sm',
-      over: true,
-      body: '<p id="picRdMsg">Рендер…</p><progress id="picRdBar" max="1" value="0" style="width:100%"></progress>',
-      footer: [{ n: 'Отмена', id: 'picRdStop', a: () => (stop = true) }]
-    });
-    if (set.last) set(...set.last);
-  }, 400);
+  let stop = false;
+  const job = progressStart('Рендер 3D', { cancel: () => (stop = true), delay: 400 });
+  const set = (d, t) => job.step(t ? d / t : null, `Часть ${Math.min(d + 1, t)} из ${t}`);
   try {
-    const r = await pic3dRender(cfg, longMm, { progress: set, stop: () => stop });
+    const r = await pic3dRender(cfg, longMm, { progress: set, stop: () => stop, dpi });
     if (!r && stop) log('Рендер отменён');
     return r;
   } finally {
-    clearTimeout(timer);
-    if (win) win.close();
+    job.done();
     picBusy = false;
   }
 }
@@ -532,7 +553,7 @@ export async function pic3dAdd(kind, style) {
     return null;
   }
   const box = picBox(shInner(sh), cfg.w / cfg.h);
-  const r = await pic3dRenderUi(cfg, box.w);
+  const r = await pic3dRenderUi(cfg, box.w, picDpiPref.v);
   if (!r) return null;
   const ref = picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
   if (!ref) {
@@ -541,6 +562,7 @@ export async function pic3dAdd(kind, style) {
   }
   pushUndo();
   const it = addPicItem(sh, ref, { w: box.w, h: box.h, cam: r.cfg, title: '3D-вид' });
+  it.dpi = r.dpi;
   SHT.sel = it.id;
   changed();
   picUi.panel();
@@ -558,7 +580,7 @@ export async function pic3dUpdate(it) {
     if (now) cam = now;
     else log('Камеры уже нет в проекте: снимок по сохранённым данным', true);
   }
-  const r = await pic3dRenderUi(cam, Math.max(it.w, it.h));
+  const r = await pic3dRenderUi(cam, Math.max(it.w, it.h), it.dpi || cam.dpi || picDpiPref.v);
   if (!r) return false;
   const ref = picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
   if (!ref) {
@@ -567,6 +589,7 @@ export async function pic3dUpdate(it) {
   }
   pushUndo();
   it.src = { k: 'pic', ref, cam: r.cfg };
+  it.dpi = r.dpi;
   changed();
   picUi.panel();
   picUi.dirty();
@@ -601,8 +624,10 @@ export function picPanelHTML(it) {
   else if (V3 && V3.inited)
     h += `<button class="btn" data-pic="shot" title="Заменить картинку снимком 3D-вида">Снять рендер из 3D</button>`;
   h += `</div>`;
+  if (it.src && it.src.cam)
+    h += `<div class="btnrow"><span class="hint">Разрешение рендера</span>${PIC_RENDER.dpis.map(v => `<button class="btn ${picDpi(it.dpi || it.src.cam.dpi) === v ? 'pri' : ''}" data-pic="dpi:${esc(v)}" title="Печать ${esc(v)} dpi; применится при «Обновить рендер»">${esc(v)} dpi</button>`).join('')}</div>`;
   if (d)
-    h += `<p class="hint">Файл ${d.n ? esc(d.n) + ', ' : ''}${fmt(d.w)}×${fmt(d.h)} px, ${esc(picSizeText(Math.round((d.image.length * 3) / 4)))}; на 300 dpi при таком размере кадра — ${Math.round((Math.max(it.w, it.h) / 25.4) * 300)} px по длинной стороне.</p>`;
+    h += `<p class="hint">Файл ${d.n ? esc(d.n) + ', ' : ''}${fmt(d.w)}×${fmt(d.h)} px, ${esc(picSizeText(Math.round((d.image.length * 3) / 4)))}; на ${esc(picDpi(it.dpi || (it.src && it.src.cam && it.src.cam.dpi)))} dpi при таком размере кадра — ${Math.round((Math.max(it.w, it.h) / 25.4) * picDpi(it.dpi || (it.src && it.src.cam && it.src.cam.dpi)))} px по длинной стороне.</p>`;
   return h;
 }
 /** The pictures of the panel of the sheet: «Изображение» block (buttons, the source of a render, the store). */
@@ -610,7 +635,7 @@ export function picSheetHTML() {
   const st = picStats();
   const src = pic3dSources();
   let h = `<div class="shadd"><button class="btn pri" data-sa="picAdd" title="PNG, JPEG, WebP, SVG до 8 МБ; можно перетащить файл на лист или вставить из буфера (Ctrl+V)">+ Изображение…</button>`;
-  h += `<select id="shPic3" aria-label="Источник рендера">${src.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('')}</select><button class="btn" data-sa="pic3d" title="Снимок 3D-вида картинкой (в разрешении кадра при 300 dpi)">+ Рендер 3D</button></div>`;
+  h += `<select id="shPic3" aria-label="Источник рендера">${src.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('')}</select><button class="btn" data-sa="pic3d" title="Снимок 3D-вида картинкой (в разрешении кадра при выбранных dpi)">+ Рендер 3D</button>${PIC_RENDER.dpis.map(v => `<button class="btn ${picDpiPref.v === v ? 'pri' : ''}" data-sa="picDpi${esc(v)}" title="Разрешение новых рендеров для печати">${esc(v)} dpi</button>`).join('')}</div>`;
   if (st.n)
     h += `<p class="hint">Картинки проекта: ${fmt(st.n)}, ${esc(picSizeText(st.bytes))}${st.unused ? `; не используются: ${fmt(st.unused)} (${esc(picSizeText(st.unusedBytes))}) <button class="btn" data-sa="picPurge">Очистить неиспользуемые</button>` : ''}</p>`;
   return h;
@@ -622,14 +647,20 @@ export function picPanelBind(el, it, after) {
       const [a, v] = b.dataset.pic.split(':');
       if (a === 'replace') return picReplace(it);
       if (a === 'update') return pic3dUpdate(it);
+      if (a === 'dpi') {
+        pushUndo();
+        it.dpi = picDpi(v);
+        return after();
+      }
       if (a === 'shot') {
         const cfg = pic3dCam('cur');
         if (!cfg) return log('Откройте 3D-окно: снимать нечего', true);
-        return pic3dRenderUi(cfg, Math.max(it.w, it.h)).then(r => {
+        return pic3dRenderUi(cfg, Math.max(it.w, it.h), picDpiPref.v).then(r => {
           const ref = r && picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
           if (!ref) return r && log('Не удалось снять рендер', true);
           pushUndo();
           it.src = { k: 'pic', ref, cam: r.cfg };
+          it.dpi = r.dpi;
           after();
         });
       }
@@ -667,6 +698,12 @@ export function picSheetAction(a, el) {
   if (a === 'pic3d') {
     const s = el && el.querySelector('#shPic3');
     pic3dAdd(s ? s.value : 'v:iso');
+    return true;
+  }
+  const dm = /^picDpi(\d+)$/.exec(a || '');
+  if (dm) {
+    picDpiPref.v = picDpi(dm[1]);
+    picUi.panel();
     return true;
   }
   if (a === 'picPurge') {

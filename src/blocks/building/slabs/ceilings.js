@@ -3,7 +3,7 @@
  *
  * Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings.
  */
-import { documentState, ovDraw, view } from '../../../core/document.js';
+import { documentState, ovDraw, overlayVis, view } from '../../../core/document.js';
 import { closedSegs } from '../../../core/entity-geometry.js';
 import { TFONT, ctx } from '../../../core/env.js';
 import {
@@ -40,7 +40,7 @@ import {
 } from '../../finishes/index.js';
 import { DEVK } from '../../routing/index.js';
 import { cR, xGroups } from '../../uikit/index.js';
-import { hexA, pathPoly, w2s } from '../../view2d/index.js';
+import { captionBox, hexA, pathPoly, w2s } from '../../view2d/index.js';
 import { V3, edgeMat, groupAddMesh, matFor, meshGroup } from '../../view3d/index.js';
 import { BRK } from '../build-catalog.js';
 import { SND_CEIL, SND_HANG, SND_PLATE, SND_PP, sndCeilInfo } from '../sound-systems.js';
@@ -438,24 +438,40 @@ function drawCeilPlan(e, color, o, ghost, col) {
   }
   if (!ghost)
     ovDraw('ceil', () => {
-      const s = w2s(P(Math.min(...e.pts.map(p => p.x)), Math.max(...e.pts.map(p => p.y))));
-      s.x += 40;
-      s.y += 22;
-      if (Math.sqrt(Math.abs(polyArea(e.pts))) * view.k > 70) {
-        ctx.font = `11px ${TFONT}`;
+      const T = ceilCaption(e);
+      if (T) {
+        ctx.font = T.font;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = col;
-        const t =
-          e.kind === 'gkl'
-            ? `${e.sys} · ${e.layers}×${e.sheet}`
-            : e.kind === 'stretch'
-              ? `Натяжной · ${STR_FIN[e.str.fin] || ''}`
-              : 'Потолок по плите';
-        ctx.fillText(t, s.x, s.y - 7);
-        ctx.fillText(`низ +${fmt(e.z)}`, s.x, s.y + 7);
+        for (const r of T.lines) ctx.fillText(r.t, r.s.x, r.s.y);
       }
     });
+}
+/**
+ * The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when
+ * the ceiling is small on the screen. The draw and the hook labelBox take it from here.
+ * @param {object} e ceil
+ * @returns {{font:string,lines:{t:string,s:{x:number,y:number}}[]}|null}
+ */
+function ceilCaption(e) {
+  if (!(Math.sqrt(Math.abs(polyArea(e.pts))) * view.k > 70)) return null;
+  const s = w2s(P(Math.min(...e.pts.map(p => p.x)), Math.max(...e.pts.map(p => p.y))));
+  s.x += 40;
+  s.y += 22;
+  const t =
+    e.kind === 'gkl'
+      ? `${e.sys} · ${e.layers}×${e.sheet}`
+      : e.kind === 'stretch'
+        ? `Натяжной · ${STR_FIN[e.str.fin] || ''}`
+        : 'Потолок по плите';
+  return {
+    font: `11px ${TFONT}`,
+    lines: [
+      { t, s: { x: s.x, y: s.y - 7 } },
+      { t: `низ +${fmt(e.z)}`, s: { x: s.x, y: s.y + 7 } }
+    ]
+  };
 }
 function buildCeil3(e) {
   if (e.pts.length < 3) return null;
@@ -701,6 +717,11 @@ function ceilBoardQ(e) {
 }
 XT.ceil = {
   layer: 'Потолки',
+  /** the screen boxes of the two caption lines of the ceiling (none when the overlay «ceil» is off) */
+  labelBox: e => {
+    const T = e.pts && e.pts.length > 2 && overlayVis('ceil') !== 'off' ? ceilCaption(e) : null;
+    return T ? T.lines.map(r => captionBox(r.t, r.s, T.font, 'left', 'middle')) : null;
+  },
   /** Miniature of the row «Полотно натяжное»: a plate of the colour of the film. */
   specThumb: (e, row) =>
     /^Полотно натяжное/.test(row.name || '') && e.str && e.str.col

@@ -97,6 +97,33 @@ export function ledFeed(e) {
   const [a, b] = sg[0];
   return { ...at(a, b, 0), feed: 'start' };
 }
+/** How near (mm) to the start, the end or the middle of the length a click on the strip joins that place instead of a point by hand. */
+const LED_JOIN_SNAP = 150;
+/**
+ * The place where a wire joins the strip itself at the point `p` of the plan: the nearest point of the strip within `tol` mm. Near the
+ * start, the end or the middle of the length (LED_JOIN_SNAP) the place is that feed («начало», «конец», «середина»), elsewhere a point
+ * by hand (`feed` = 'pt', `feedPt`). The strip is not changed: `set` holds what the caller puts into it.
+ * @param {object} e ledline
+ * @param {{x:number,y:number}} p plan point
+ * @param {number} [tol=Infinity] largest distance from the strip, mm
+ * @returns {{p:{x:number,y:number}, z:number, d:number, set:{feed:string, feedPt?:{x:number,y:number}}}|null}
+ */
+function ledJoin(e, p, tol = Infinity) {
+  let best = null;
+  for (const [a, b] of ledSegs(e)) {
+    const m = segPt(P(a[0], a[1]), P(b[0], b[1]), p);
+    const d = dist(m, p);
+    if (!best || d < best.d) best = { m, d };
+  }
+  if (!best || best.d > tol) return null;
+  for (const f of ['start', 'end', 'mid']) {
+    const F = ledFeed({ ...e, feed: f });
+    if (F && dist(F.p, best.m) <= LED_JOIN_SNAP) return { p: F.p, z: F.z, d: best.d, set: { feed: f } };
+  }
+  const feedPt = { x: Math.round(best.m.x), y: Math.round(best.m.y) };
+  const F = ledFeed({ ...e, feed: 'pt', feedPt });
+  return F ? { p: F.p, z: F.z, d: best.d, set: { feed: 'pt', feedPt } } : null;
+}
 /** The feed point in words for the ведомость and the callout: «начало · X 1200, Y 340, Z 2200 мм». */
 function ledFeedText(e) {
   const F = ledFeed(e);
@@ -161,26 +188,35 @@ function ledPlace(e, avoid) {
   ctx.restore();
   let best = null,
     bestOv = Infinity;
-  for (const t of [0.5, 0.2, 0.8])
-    for (const [sx, sy] of [
-      [1, -1],
-      [1, 1],
-      [-1, -1],
-      [-1, 1]
-    ])
-      for (const dy of [26, 56]) {
-        const s = w2s(P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t));
-        const ey = s.y + sy * dy;
-        const x0 = sx > 0 ? s.x + 36 : s.x - 36 - w;
-        const r = { t1, t2, s, sx, sy, ey, w1, box: { x0, x1: x0 + w, y0: ey - 14, y1: ey + 16 } };
-        let ov = 0;
-        for (const q of avoid) ov += ledOverlap(r.box, q);
-        if (ov === 0) return r;
-        if (ov < bestOv) {
-          best = r;
-          bestOv = ov;
-        }
-      }
+  const sides = [
+    [1, -1],
+    [1, 1],
+    [-1, -1],
+    [-1, 1]
+  ];
+  // the first tier is the place as it always was (three places along the longest segment, two distances); a crowded plan goes on to the
+  // second tier: more places along the segment, farther from it and farther aside — the first free one is taken
+  const tiers = [
+    { ts: [0.5, 0.2, 0.8], dys: [26, 56], dxs: [36] },
+    { ts: [0.5, 0.35, 0.65, 0.2, 0.8, 0.08, 0.92], dys: [26, 56, 90, 130, 180], dxs: [36, 110, 190] }
+  ];
+  for (const T of tiers)
+    for (const dx of T.dxs)
+      for (const t of T.ts)
+        for (const [sx, sy] of sides)
+          for (const dy of T.dys) {
+            const s = w2s(P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t));
+            const ey = s.y + sy * dy;
+            const x0 = sx > 0 ? s.x + dx : s.x - dx - w;
+            const r = { t1, t2, s, sx, sy, ey, w1, dx, box: { x0, x1: x0 + w, y0: ey - 14, y1: ey + 16 } };
+            let ov = 0;
+            for (const q of avoid) ov += ledOverlap(r.box, q);
+            if (ov === 0) return r;
+            if (ov < bestOv) {
+              best = r;
+              bestOv = ov;
+            }
+          }
   return best;
 }
 /**
@@ -390,6 +426,12 @@ export function initLedPorts() {
         const F = ledFeed(e);
         if (F && dist(F.p, w) <= R)
           out.push({ p: P(F.p.x, F.p.y), z: F.z, n: 'подвод питания LED ' + ledCfg(e).U + ' В' });
+        // the other places a wire may join: the start, the end and the middle of the length of the strip
+        for (const f of ['start', 'end', 'mid']) {
+          const G = ledFeed({ ...e, feed: f });
+          if (G && G.feed === f && dist(G.p, w) <= R && !(F && dist(G.p, F.p) < 1))
+            out.push({ p: P(G.p.x, G.p.y), z: G.z, n: 'LED: ' + LED_FEED[f] + ' ленты' });
+        }
       }
     return out;
   };
@@ -411,6 +453,23 @@ XT.ledline = {
   wirePort(e) {
     const F = ledFeed(e);
     return F ? { p: F.p, z: F.z } : null;
+  },
+  /** the wire joins the strip itself: any place of it (start / end / middle / a point by hand), see ledJoin */
+  wireJoin: (e, p, tol) => ledJoin(e, p, tol),
+  /** the grip of the feed point: dragged along the strip it moves the place of the connection (the wires follow) */
+  grips: (e, set) => {
+    const F = ledFeed(e);
+    return F
+      ? [
+          {
+            p: F.p,
+            apply: set((n, p) => {
+              const j = ledJoin(n, p);
+              if (j) Object.assign(n, j.set);
+            })
+          }
+        ]
+      : [];
   },
   /** the strip takes its power from its group of the panel: the load over the efficiency of the power supply */
   groupLoad: e => ledGroupW(e),
@@ -498,7 +557,7 @@ XT.ledline = {
         // the callout: a leader and a bold upright two-line caption (the CAD slant is switched off for it)
         const L = ledCallout(e);
         if (!L) return;
-        const x = L.sx > 0 ? L.s.x + 36 : L.s.x - 36;
+        const x = L.sx > 0 ? L.s.x + L.dx : L.s.x - L.dx;
         ctx.strokeStyle = c;
         ctx.fillStyle = '#c25a00';
         ctx.lineWidth = 1.2;

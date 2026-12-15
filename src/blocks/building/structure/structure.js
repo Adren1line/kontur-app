@@ -135,7 +135,9 @@ export function placeOnCol(p) {
 XT.col = {
   layer: 'Конструкции',
   struct: true,
+  /** The height range and the point of the column for the 3D cutaway (hook cutSpan of the contract). */
   cutSpan: e => ({ pts: [e.p], ...structSpan(e) }),
+  /** Plan outline of the column that it cuts out of the floor and ceiling finish (hook cut of the contract). */
   cut: e => colPoly(e),
   prims: e => closedSegs(colPoly(e)),
   dist: e => null,
@@ -487,7 +489,9 @@ XT.beam = {
   layer: 'Конструкции',
   struct: true,
   topKind: 'beam',
+  /** The height range and the plan points of the beam for the 3D cutaway (hook cutSpan of the contract, core/xt.js). */
   cutSpan: e => ({ pts: [e.a, e.b], ...structSpan(e) }),
+  /** Plan polygon of the body of the beam with the fire protection (hook poly of the contract). */
   poly: e => {
     const u = nrm(sub(e.b, e.a)),
       n = P(-u.y, u.x),

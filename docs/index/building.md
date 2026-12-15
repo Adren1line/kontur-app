@@ -291,7 +291,7 @@ Glass for bathrooms (shower screens and doors) and interior glass partitions: th
 | `printGlass` | 138 | — |  |
 | `glassSheets` | 174 | э | The drawing model and the sheets of the technical task of a glass construction: one sheet for every panel with holes or cut-outs (the other… (furniture 1) |
 
-### src/blocks/building/openings/glass.js (494 строк)
+### src/blocks/building/openings/glass.js (495 строк)
 
 Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system…
 
@@ -305,10 +305,10 @@ Glass constructions as one element type `glass`: shower screens and doors (use '
 | `drawGlass` | 60 | — |  |
 | `glassPanelHtml` | 177 | — |  |
 | `XT.glass` | 314 | — |  |
-| `glassFloorCut` | 420 | — | Floor layout: the line of a bottom profile or threshold is a joint the tiles are cut to |
-| `mkGlass` | 439 | — |  |
-| `defineTools: gshower` | 482 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
-| `defineTools: gpart` | 488 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
+| `glassFloorCut` | 421 | — | Floor layout: the line of a bottom profile or threshold is a joint the tiles are cut to |
+| `mkGlass` | 440 | — |  |
+| `defineTools: gshower` | 483 | — | Душевое ограждение из стекла: глухие панели и двери, ЦС или профильная система |
+| `defineTools: gpart` | 489 | — | Стеклянная перегородка интерьерная: ЦС или профильная, двери, нащельники, уплотнители |
 
 ### src/blocks/building/openings/opening-panels.js (571 строк)
 
@@ -350,7 +350,7 @@ XT.door and XT.window — the element types «door» and «window» in the regis
 | `XT.door` | 121 | — |  |
 | `XT.window` | 196 | — |  |
 
-### src/blocks/building/openings/openings.js (711 строк)
+### src/blocks/building/openings/openings.js (712 строк)
 
 Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round…
 
@@ -368,10 +368,10 @@ Door openings without a door (проёмы): rectangular, arches (semicircular, 
 | `opFrame` | 305 | в | Frame of a shaped opening in a framed partition (centred local x, z): - runs: parts of the outline that are not on the lintel / sill line —… |
 | `prismXZ` | 354 | в | Extrudes a polygon given in wall-local (x, z) across the wall thickness y0…y1 (for the 3D wall) |
 | `XT.opening` | 371 | — |  |
-| `openingZLim` | 615 | в | The limit of the typed height `h` / the bottom `sill` of an opening (`XT.<type>.zLim` of an opening, a window, a door): the top (bottom + h… |
-| `openingChecks` | 625 | в | Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL |
-| `mkPortal` | 645 | — |  |
-| `defineTools: portal` | 705 | — | Проём (прямоугольный, арка, фигурный) |
+| `openingZLim` | 616 | в | The limit of the typed height `h` / the bottom `sill` of an opening (`XT.<type>.zLim` of an opening, a window, a door): the top (bottom + h… |
+| `openingChecks` | 626 | в | Checks of openings: fits into the wall, arch rise vs. width, reveals on GKL |
+| `mkPortal` | 646 | — |  |
+| `defineTools: portal` | 706 | — | Проём (прямоугольный, арка, фигурный) |
 
 ### src/blocks/building/openings/window-parts.js (376 строк)
 
@@ -413,7 +413,7 @@ Window configurator model
 | `hingeAtHigh` | 244 | э | (view2d 1, view3d 1) |
 | `migrate.step(order 31)` | 246 | — |  |
 
-### src/blocks/building/slabs/ceilings.js (1169 строк)
+### src/blocks/building/slabs/ceilings.js (1190 строк)
 
 Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 
@@ -434,13 +434,14 @@ Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings
 | `swapXY` | 275 | — |  |
 | `ceilLayout` | 281 | э | Layout of a ceiling: area, perimeter, sheet cells, profiles and hangers (electrical 1) |
 | `drawCeilPlan` | 402 | — |  |
-| `buildCeil3` | 460 | — |  |
-| `clipRect` | 492 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
-| `ceilHanger` | 521 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
-| `buildCeilParts3` | 528 | — |  |
-| `ceilBoardQ` | 678 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
-| `XT.ceil` | 702 | — |  |
-| `stretchLights` | 1164 | — |  |
+| `ceilCaption` | 457 | — | The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when the… |
+| `buildCeil3` | 476 | — |  |
+| `clipRect` | 508 | — | Polygon (array points) clipped by an axis-aligned rectangle (Sutherland–Hodgman, the window is convex) |
+| `ceilHanger` | 537 | — | The hanger of a frame ceiling by the gap: { gap (mm, from the web of the main profile to the slab), reach, kind: 'direct' \| 'clamp', rod } |
+| `buildCeilParts3` | 544 | — |  |
+| `ceilBoardQ` | 694 | — | Boards of a ceiling: area m², running length m, studs m (ПП 60/27 every 600 mm); the boards of curtain niches apart (nA, nL, nst) |
+| `XT.ceil` | 718 | — |  |
+| `stretchLights` | 1185 | — |  |
 
 ### src/blocks/building/slabs/floor-parts-ui.js (645 строк)
 
@@ -685,7 +686,7 @@ Roof — a visual element (no layers, no structure): over an outline (by points 
 | `ceilSlabTop` | 227 | э | Where a ceiling slab over the current level goes: its top (relative to the level floor) at the floor slab top of the level above (or the le… (commands 2) |
 | `slabUnder` | 247 | э | The underside of the slab over a set of points, mm in the level's coordinates: the room height `S.ceil`, or lower where a ceiling slab of t… (electrical 2, plumbing 2, hvac 1) |
 
-### src/blocks/building/slabs/slab-openings.js (331 строк)
+### src/blocks/building/slabs/slab-openings.js (332 строк)
 
 Openings in slabs (penetrations) and checks of pipes passing through slabs
 
@@ -694,10 +695,10 @@ Openings in slabs (penetrations) and checks of pipes passing through slabs
 | `sholePoly` | 24 | э | (electrical 1) |
 | `slabHoleAt` | 42 | э | (commands 1) |
 | `XT.shole` | 51 | — |  |
-| `mkSHole` | 200 | — |  |
-| `pipeSlabHits` | 249 | — | where does a pipe go into the slab? |
-| `slabPassIssues` | 275 | в |  |
-| `defineTools: shole` | 325 | — | Отверстие в плите (проходка) |
+| `mkSHole` | 201 | — |  |
+| `pipeSlabHits` | 250 | — | where does a pipe go into the slab? |
+| `slabPassIssues` | 276 | в |  |
+| `defineTools: shole` | 326 | — | Отверстие в плите (проходка) |
 
 ### src/blocks/building/slabs/slab-xt.js (133 строк)
 
@@ -809,7 +810,7 @@ Modelled GKL bodies: boxes, suspended fireplaces, niches
 | `XT.gbody` | 107 | — |  |
 | `gbodyLoad` | 377 | — |  |
 
-### src/blocks/building/structure/reinforcement.js (1070 строк)
+### src/blocks/building/structure/reinforcement.js (1072 строк)
 
 Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict
 
@@ -825,10 +826,10 @@ Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a sim
 | `teceJoints` | 99 | — | Joints of a TECEprofil tube with the other TECEprofil tubes of the same wall: { a: connecting angles [{ P, ey, ez }] in the wall frame (t,… |
 | `topMass` | 131 | — |  |
 | `XT.reinf` | 136 | — |  |
-| `consTop` | 696 | — |  |
-| `DYNK` | 712 | э | (commands 1) |
-| `loadCheck` | 733 | э | (commands 1) |
-| `XT.load` | 932 | — |  |
+| `consTop` | 697 | — |  |
+| `DYNK` | 713 | э | (commands 1) |
+| `loadCheck` | 734 | э | (commands 1) |
+| `XT.load` | 933 | — |  |
 
 ### src/blocks/building/structure/revision-hatches.js (896 строк)
 
@@ -928,7 +929,7 @@ Collisions of load-bearing structure (columns, beams) with openings (doors, wind
 | `structClashIssues` | 138 | в | Model check: clashes left in the project (older files) |
 | `guardChange` | 142 | — | → structGuard |
 
-### src/blocks/building/structure/structure.js (690 строк)
+### src/blocks/building/structure/structure.js (694 строк)
 
 Load-bearing structure: columns and beams
 
@@ -942,15 +943,15 @@ Load-bearing structure: columns and beams
 | `rebarLocal` | 78 | — |  |
 | `placeOnCol` | 105 | э | (commands 1) |
 | `XT.col` | 135 | — |  |
-| `colName` | 348 | — |  |
-| `drawSteelCol` | 354 | — |  |
-| `buildSteelCol` | 406 | — |  |
-| `steelSpec` | 445 | — | Specification rows of a steel column / beam: steel by mass, plates, anchors, fire protection |
-| `XT.beam` | 486 | — |  |
-| `beamName` | 664 | — |  |
-| `beamMB` | 670 | — | Mesh builder in the beam frame: x across, y up from the section centre, z along the beam from a |
-| `structSpan` | 678 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
-| `structBox` | 683 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
+| `colName` | 350 | — |  |
+| `drawSteelCol` | 356 | — |  |
+| `buildSteelCol` | 408 | — |  |
+| `steelSpec` | 447 | — | Specification rows of a steel column / beam: steel by mass, plates, anchors, fire protection |
+| `XT.beam` | 488 | — |  |
+| `beamName` | 668 | — |  |
+| `beamMB` | 674 | — | Mesh builder in the beam frame: x across, y up from the section centre, z along the beam from a |
+| `structSpan` | 682 | — | Height range { z0, z1 } of a column or beam: what the cutaway of the 3D view compares with the cut height (XT.<type>.cutSpan) |
+| `structBox` | 687 | э | Plan footprint and height range of a structural element (for clash checks) (commands 1, hvac 1) |
 
 ### src/blocks/building/ved-building.js (202 строк)
 

@@ -315,14 +315,14 @@
 |---|---|---|---|
 | geometry | 0 | 42 / 293 | ок |
 | kernel | 0 | 25 / 61 | ок |
-| model | 1 | 42 / 203 | ок |
+| model | 1 | 42 / 204 | ок |
 | catalog | 2 | 6 / 9 | мимо depends |
 | checks | 2 | 3 / 3 | ок |
 | commands | 2 | 15 / 25 | ок |
 | routing | 2 | 8 / 12 | ок |
 | spec | 2 | 2 / 4 | ок |
 | uikit | 2 | 26 / 74 | ок |
-| view2d | 2 | 24 / 66 | ок |
+| view2d | 2 | 24 / 67 | ок |
 | view3d | 2 | 20 / 35 | ок |
 | drafting | 3a | 3 / 4 | мимо depends |
 | electrical | 3b | 3 / 6 | мимо depends, выше слоем |
@@ -367,14 +367,14 @@
 | `src/blocks/building/openings/glass-3d.js` | 581 | The 3D model of glass constructions (shower screens, glass partitions): glass with a polished edge, hinges (wall–glass, glass–glass at any angle, butt hinges o… |
 | `src/blocks/building/openings/glass-hw.js` | 676 | Glass for bathrooms (shower screens and doors) and interior glass partitions: the catalogue (glass, systems, profiles, hinges, clamps, bars, seals, thresholds,… |
 | `src/blocks/building/openings/glass-view.js` | 278 | «Чертёж стекла» — the order drawing of a glass construction: the plan of the run, every panel with its size, the holes and cut-outs with their distances from t… |
-| `src/blocks/building/openings/glass.js` | 494 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
+| `src/blocks/building/openings/glass.js` | 495 | Glass constructions as one element type `glass`: shower screens and doors (use 'shower') and interior glass partitions (use 'part'), each as a frameless system… |
 | `src/blocks/building/openings/opening-panels.js` | 571 | Properties panels of doors and windows (XT.door / XT.window panel and bind) |
 | `src/blocks/building/openings/opening-place.js` | 124 | Placing a door, a window or an opening on a wall: the wall under a point, a free place beside the neighbours, and the re-hosting of an opening that is moved or… |
 | `src/blocks/building/openings/opening-xt.js` | 223 | XT.door and XT.window — the element types «door» and «window» in the registry of element types |
-| `src/blocks/building/openings/openings.js` | 711 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
+| `src/blocks/building/openings/openings.js` | 712 | Door openings without a door (проёмы): rectangular, arches (semicircular, segmental, elliptic, pointed), sloped or trapezoid tops and free polygons, with round… |
 | `src/blocks/building/openings/window-parts.js` | 376 | Shaped parts of a PVC window, in the local frame of the window model (s — along the wall, d — across it, + into the room, z — up; see buildWin3 in view3d/build… |
 | `src/blocks/building/openings/windows.js` | 251 | Window configurator model |
-| `src/blocks/building/slabs/ceilings.js` | 1169 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
+| `src/blocks/building/slabs/ceilings.js` | 1190 | Ceilings: slab finish, Knauf frame ceilings (profile layout), stretch ceilings |
 | `src/blocks/building/slabs/floor-parts-ui.js` | 645 | «Конструктор пола»: what the floor zone does with its parts (floor-parts.js) — the joints between the regions (kinds by the difference of heights and coverings… |
 | `src/blocks/building/slabs/floor-parts.js` | 532 | Parts of a floor zone (floorz.parts, «Конструктор пола»): the dividing lines and closed outlines drawn inside a zone (polylines with arc segments, the same dat… |
 | `src/blocks/building/slabs/floors.js` | 1446 | Floor build-up zones (slab → screed → levelling → covering), slopes, room contour detection |
@@ -384,19 +384,19 @@
 | `src/blocks/building/slabs/railings.js` | 305 | Railings as standalone elements (galleries, openings) and slab holes |
 | `src/blocks/building/slabs/roof.js` | 378 | Roof — a visual element (no layers, no structure): over an outline (by points or the outline of the level's walls) |
 | `src/blocks/building/slabs/second-light.js` | 260 | «Второй свет» (a double-height room) |
-| `src/blocks/building/slabs/slab-openings.js` | 331 | Openings in slabs (penetrations) and checks of pipes passing through slabs |
+| `src/blocks/building/slabs/slab-openings.js` | 332 | Openings in slabs (penetrations) and checks of pipes passing through slabs |
 | `src/blocks/building/slabs/slab-xt.js` | 133 | XT.slab — the element type «slab» (floor slab, ceiling slab) in the registry of element types: plan primitives, snap points, grips, mapping (move / rotate / mi… |
 | `src/blocks/building/sound-checks.js` | 43 | Checks of the soundproofing systems (sound-systems.js): sockets and switches in a soundproofed wall, pipes through it, the space of an acoustic ceiling |
 | `src/blocks/building/sound-systems.js` | 164 | Soundproofing systems of the manufacturer (task 14 of the roadmap) as DATA over the existing machinery: wall systems are templates of the wall-type constructor… |
 | `src/blocks/building/spec-building.js` | 450 | Specification sections of the building block: the walls (types, GKL / Knauf layout, masonry, finishes, rounded corners), the openings (door and window buckets,… |
 | `src/blocks/building/stairs/stairs.js` | 1935 | Stairs: geometry, solids, treads/finishes, railings on stairs, plan, checks, walls under stairs |
 | `src/blocks/building/structure/gkl-bodies.js` | 426 | Modelled GKL bodies: boxes, suspended fireplaces, niches |
-| `src/blocks/building/structure/reinforcement.js` | 1070 | Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict |
+| `src/blocks/building/structure/reinforcement.js` | 1072 | Reinforcement inside walls (steel tubes, OSB/plywood) and point loads with a simple verdict |
 | `src/blocks/building/structure/revision-hatches.js` | 896 | Revision (access) hatches: frames, reach of hatches, which elements need access, hatch views and specification |
 | `src/blocks/building/structure/solid-body.js` | 810 | Universal solid bodies («Тело»): boxes, podiums, niches, fireplaces, columns casings, furniture-like built-ins |
 | `src/blocks/building/structure/steel-profiles.js` | 269 | Catalogue of rolled and welded steel sections for columns and beams, timber and masonry presets, and section geometry |
 | `src/blocks/building/structure/struct-clash.js` | 142 | Collisions of load-bearing structure (columns, beams) with openings (doors, windows, shaped openings), ventilation shafts and other columns |
-| `src/blocks/building/structure/structure.js` | 690 | Load-bearing structure: columns and beams |
+| `src/blocks/building/structure/structure.js` | 694 | Load-bearing structure: columns and beams |
 | `src/blocks/building/ved-building.js` | 202 | Sources of ведомостей of the building block (registry blocks/spec/ved-model): экспликация помещений, ведомость проёмов (окна, двери), стены по типам, потолки,… |
 | `src/blocks/building/walls/frame-parts.js` | 175 | Knauf frame parts from manufacturer models: the sections of the profiles ПС / ПН / ПП / ПНП (models/src/building/profile, the generator extrudes the section to… |
 | `src/blocks/building/walls/gkl-sheets.js` | 128 | GKL sheet layout and stock packing for partitions and ceilings |
@@ -412,7 +412,7 @@
 | `src/blocks/building/walls/walls.js` | 1567 | Walls: joins (L/T/X), location line, wall pieces and outlines, GKL frame, openings and niches |
 | `src/blocks/building/walls/zone-tools.js` | 296 | Работа с границами полов и потолков: - контур помещения с заходом в проёмы (до грани стены, до середины проёма или насквозь; французские окна — как двери) и об… |
 
-Итого: 55 модулей, 28528 строк.
+Итого: 55 модулей, 28558 строк.
 <!-- auto:end -->
 
 ## Инварианты

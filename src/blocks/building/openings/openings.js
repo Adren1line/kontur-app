@@ -395,6 +395,7 @@ XT.opening = {
     return I ? I.rect : [];
   },
   map: (n, e, f) => openingRehost(n, e, f),
+  /** Why a copy of the opening cannot stand: '' = it can (hook mapOff of the contract). */
   mapOff: (n, except) => (n._off ? OPENING_OFF_MSG : openingOff(n, except) ? OPENING_BUSY_MSG : ''),
   /** The same for a whole group of pairs [original, copy]: judged by the final places of all of them (openingOffGroup). */
   mapOffGroup: (pairs, leaving) => openingOffGroup(pairs, leaving),

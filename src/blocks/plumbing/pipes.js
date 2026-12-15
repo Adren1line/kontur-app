@@ -4,7 +4,7 @@
  * Pipes: systems, materials, catalogue fittings, the pipe element type.
  */
 import { migrate } from '../../app/migrate.js';
-import { S, documentState, ensureLayer, ovDraw, view, visible } from '../../core/document.js';
+import { S, documentState, ensureLayer, ovDraw, overlayVis, view, visible } from '../../core/document.js';
 import { $, C, D2R, TAU, cin, ctx } from '../../core/env.js';
 import { P, add, ang, clamp, cross, dist, dot, fmt, len, mid, mul, nrm, segPt, sub } from '../../core/geom.js';
 import { MB, roundPath } from '../../core/mesh.js';
@@ -15,7 +15,7 @@ import { hex2rgb, skinAnchors, skinGet, skinsState } from '../catalog/index.js';
 import { defineTools, mkPipe, pipeLen3, startCmd } from '../commands/index.js';
 import { LP, allInstPorts, plen, rgbHex } from '../routing/index.js';
 import { cR, esc, log, xGroups } from '../uikit/index.js';
-import { blend, hexA, pathPoly, seg, snapHooks, w2s } from '../view2d/index.js';
+import { blend, captionBox, captionBoxRot, hexA, pathPoly, seg, snapHooks, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
 import { clampCfg, clampRodRows, clampToggle, clampTop, drawClampRod } from './clamp-fix.js';
 import { addCrossoverHumps, crossOf, crossoverFittings, drawPipeCrossings } from './crossings.js';
@@ -890,6 +890,71 @@ export function pipeZRoom(e) {
   const r = e.d / 2 + insTh(e);
   return { lo: lvCur().top + r, hi: slabUnder([e.pts[0]]) - r };
 }
+/**
+ * The screen boxes of the captions of a pipe on the plan: the line label (system, Ø, length, slope), the heights at the risers and the
+ * radii / angles at the bends. The same texts and points as drawPipePlan draws; the LED callouts keep off them.
+ * @param {object} e pipe
+ * @returns {{x0:number,y0:number,x1:number,y1:number}[]}
+ */
+function pipeLabelBoxes(e) {
+  if (!e.pts || e.pts.length < 2) return [];
+  const out = [],
+    k = view.k,
+    M = pipeModules(e),
+    sy = PSYS[e.sys] || PSYS.hvs,
+    F = '9.5px "IBM Plex Mono", monospace';
+  for (const r of M.runs) {
+    if (!r.vertical) continue;
+    const s = w2s(r.a),
+      rr = Math.max(4, e.d * k * 0.6);
+    out.push(
+      captionBox(
+        `${r.u3[2] > 0 ? '↑' : '↓'} ${fmt(r.a3[2])}→${fmt(r.b3[2])}`,
+        { x: s.x + rr + 4, y: s.y },
+        F,
+        'left',
+        'middle'
+      )
+    );
+  }
+  for (const v of M.verts) {
+    if (!(k * v.occ > 10)) continue;
+    const lbl = v.flex ? `R${Math.round(v.R)}` : v.els.map(x => String(x).replace('.', ',')).join('+') + '°';
+    const dv = P(v.v[0] - v.u[0], v.v[1] - v.u[1]);
+    const d = Math.max(e.d, 16 / k);
+    out.push(
+      captionBox(lbl, w2s(len(dv) > 0.05 ? add(v.p, mul(nrm(dv), -d)) : add(v.p, P(d, d))), F, 'center', 'middle')
+    );
+  }
+  let bi = 0,
+    bl = 0;
+  for (let i = 0; i < e.pts.length - 1; i++) {
+    const l = dist(e.pts[i], e.pts[i + 1]);
+    if (l > bl) {
+      bl = l;
+      bi = i;
+    }
+  }
+  if (bl * k > 90 && overlayVis('pipe') !== 'off') {
+    const a = e.pts[bi],
+      b = e.pts[bi + 1];
+    let an = -ang(sub(b, a));
+    if (an > Math.PI / 2) an -= Math.PI;
+    if (an < -Math.PI / 2) an += Math.PI;
+    out.push(
+      captionBoxRot(
+        `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${((plen(e.pts) - pipeBendSave(e)) / 1000).toFixed(1)} м`,
+        w2s(mid(a, b)),
+        '10.5px "IBM Plex Mono", monospace',
+        an,
+        'center',
+        'bottom',
+        -Math.max(3, (e.d * k) / 2 + 2)
+      )
+    );
+  }
+  return out;
+}
 XT.pipe = {
   /** «Отметка оси в начале» (`z`): the axis with the insulation between the slab of the floor and the underside of the slab over it. A sloping run is not cut: only the typed mark is held. */
   zLim: (e, k) => {
@@ -934,6 +999,8 @@ XT.pipe = {
         if (z != null) n.pts[i].z = z;
       })
     })),
+  /** the screen boxes of the captions of the pipe (see pipeLabelBoxes) */
+  labelBox: e => pipeLabelBoxes(e),
   draw(e, color, o, ghost, col0) {
     drawPipePlan(e, color, o, ghost, col0);
     if (!ghost) drawPipeCrossings(e, o);

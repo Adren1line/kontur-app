@@ -19,7 +19,7 @@
 
 | Ключ | Читают | Пишут |
 |---|---|---|
-| `S.ents` | building 90, electrical 88, plumbing 51, hvac 45, shell 25, views 23, samples 20, drafting 19, io 12, view3d 12, view2d 11, agent 9, finishes 7, furniture 7, commands 6, heating 4, spec 3, checks 1, network 1, routing 1 | — |
+| `S.ents` | building 90, electrical 88, plumbing 51, hvac 45, shell 25, views 23, samples 20, drafting 19, io 12, view3d 12, view2d 11, agent 9, commands 7, finishes 7, furniture 7, heating 4, spec 3, checks 1, network 1, routing 1 | — |
 | `S.layers` | shell 17, views 9, drafting 7, io 3, samples 1 | — |
 | `S.cur` | shell 5, drafting 2 | — |
 | `S.sel` | shell 19, drafting 13, views 11, commands 9, view3d 7, building 4, electrical 3, view2d 3, io 2 | — |
@@ -72,7 +72,7 @@
 | `OSN` | `src/core/document.js` | shell (2), view2d (2) |
 | `osTypes` | `src/core/document.js` | shell (1), view2d (1), view3d (1) |
 | `ovDraw` | `src/core/document.js` | building (3), hvac (3), electrical (1), finishes (1), heating (1), plumbing (1), view2d (1), view3d (1) |
-| `overlayVis` | `src/core/document.js` | electrical (2), building (1), view2d (1) |
+| `overlayVis` | `src/core/document.js` | electrical (3), building (2), plumbing (1), view2d (1) |
 | `OVR` | `src/core/document.js` | shell (1) |
 | `ovState` | `src/core/document.js` | io (1), view2d (1), views (1) |
 | `ovW` | `src/core/document.js` | electrical (1), network (1) |
@@ -204,9 +204,9 @@
 | `src/core/model-api.js` | 83 | Writes into the keys of the document S that the block `model` owns, as functions: other blocks call these instead of assigning S.sel / S.ents / S.nextId / S.la… |
 | `src/core/overlays.js` | 65 | Registry of the «расчётные наложения» of the plan: what the program draws over the model as a result of a calculation or as service marking, not as an element… |
 | `src/core/query.js` | 31 | Query of the model by element type: the one way for a block to ask "which elements of type X are there" instead of filtering by the literal type of someone els… |
-| `src/core/xt.js` | 162 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
+| `src/core/xt.js` | 176 | XT — registry of element types (each type provides prims, draw, build3, panel, spec …), Russian type names (TN), network-view flags and the default extension d… |
 
-Итого: 10 модулей, 2236 строк.
+Итого: 10 модулей, 2250 строк.
 <!-- auto:end -->
 
 ## Инварианты

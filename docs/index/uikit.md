@@ -69,7 +69,7 @@ The one indicator of heavy operations (import, the 3D rebuild, sets of drawings 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
 | `progressState` | 16 | э | The state of the indicator: the open operations (the last one is shown), the timer of the delay, shown or not; `log` — the history of what… (shell 1) |
-| `progressStart` | 24 | э | Starts an operation of the indicator: `title` — its name; `o.cancel` — a function that stops it (adds the «Отмена» button, `o.cancelText` —… (io 1, shell 1, view3d 1, views 1) |
+| `progressStart` | 24 | э | Starts an operation of the indicator: `title` — its name; `o.cancel` — a function that stops it (adds the «Отмена» button, `o.cancelText` —… (views 2, io 1, shell 1, view3d 1) |
 | `progressStep` | 48 | — | Moves the bar of an operation: `f` — the share done (0…1), null — unknown (a running stripe); `label` — the line under the name |
 | `progressDone` | 56 | — | Ends an operation; the indicator goes away when no operation is left (at once, without a fade) |
 | `progressShow` | 71 | — | Shows the window after the delay, when an operation is still open |
@@ -89,4 +89,4 @@ The common frame of inner windows (docs/UI-LAYOUT.md, «Внутренние о�
 | `winBtn` | 30 | — | One button of a header, footer or menu as HTML: classes btn / btn pri / btn danger, optional id, data attributes and title |
 | `winFill` | 38 | — | Puts a string (HTML) or a node into a container |
 | `paperCss` | 51 | э | CSS text of the rules of the page whose selector matches `re` (for a print document that has no access to the page styles: the paper drawin… (building 1, finishes 1) |
-| `openWindow` | 70 | э | Opens (or rebuilds in place when the id exists) an inner window and returns its handle (shell 14, views 8, io 5, furniture 4, building 3, finishes 3, drafting 2, catalog 1, hvac 1, plumbing 1, spec 1) |
+| `openWindow` | 70 | э | Opens (or rebuilds in place when the id exists) an inner window and returns its handle (shell 14, views 7, io 5, furniture 4, building 3, finishes 3, drafting 2, catalog 1, hvac 1, plumbing 1, spec 1) |

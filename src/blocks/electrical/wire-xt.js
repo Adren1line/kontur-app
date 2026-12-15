@@ -9,21 +9,21 @@
  * The cable rows of the specification are still collected per level in docs/spec.js (they share the table with the devices).
  * Entity: { type:'wire', pts, z, from, to, group, cable, method, sw, manual, rt, … } — see wiring.js.
  */
-import { S } from '../../core/document.js';
+import { S, overlayVis } from '../../core/document.js';
 import { P, dist, mid, segPt } from '../../core/geom.js';
 import { pushUndo } from '../../core/history.js';
 import { NV, XT } from '../../core/xt.js';
 import { byId } from '../building/index.js';
 import { CABLES, DEVK, METHODS, groupOf, methodZ, sysOf, wireLen } from '../routing/index.js';
 import { esc, grpOpts, log } from '../uikit/index.js';
-import { drawWire } from '../view2d/index.js';
+import { captionBoxRot, drawWire, wireCaption } from '../view2d/index.js';
 import { buildWire3 } from '../view3d/index.js';
 import { wireHopsKey } from './cable-hops.js';
 import { wireColor } from './cables.js';
 import { devZEff } from './dev-height.js';
 import { MODK } from './devices.js';
 import { jbWireKey } from './junction-boxes.js';
-import { routeZ, wireRoute, wireRouteKey, wireZRange } from './routing.js';
+import { routeZ, wireEngCaption, wireRoute, wireRouteKey, wireZRange } from './routing.js';
 import { WIRE_PALETTE, wireColorWarn } from './wire-colors.js';
 import { wireRoute3 } from './wire-flow.js';
 import { allKeys } from './wiring.js';
@@ -64,6 +64,14 @@ XT.wire = {
     n.pts = e.pts.map(f);
   },
   grips: (e, set) => e.pts.map((v, i) => ({ p: v, apply: set((n, p) => (n.pts[i] = p)) })),
+  /** the screen box of the caption of the cable (the engineering view: kind, corrugation; the plain one: group, key, cable) */
+  labelBox: e => {
+    let T;
+    const R = NV.on && S.elec.eng !== false && e.id != null ? wireRoute(e) : null;
+    if (R && R.pts3.length) T = wireEngCaption(e, R);
+    else if (overlayVis('cable') !== 'off') T = wireCaption(e);
+    return T ? captionBoxRot(T.t, T.s, T.font, T.an, 'center', 'bottom', T.dy) : null;
+  },
   draw: (e, color, o) => drawWire(e, color, o),
   k3own: true,
   k3: e => {

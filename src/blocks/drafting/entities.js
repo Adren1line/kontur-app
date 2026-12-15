@@ -476,6 +476,7 @@ XT.hatch = {
 XT.adim = {
   layer: 'Размеры',
   anno: true,
+  /** Geometry of the angular dimension: radius, end angles, sweep, value, the point of the caption (hook geo of the contract). */
   geo: e => {
     const r = dist(e.c, e.loc),
       a0 = ang(sub(e.a, e.c)),

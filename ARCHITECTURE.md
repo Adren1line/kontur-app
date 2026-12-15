@@ -1131,6 +1131,10 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.226 — xt-contract, ledline.wireJoin, picDpi
+
+`tools/xt-contract.js` + `tools/xt-contract-baseline.json` (пустой) в `quick-check.sh`; `@role` / `@requires` в `ElementType` (`core/xt.js`), правило R15. `XT.ledline.wireJoin` (`ledJoin`, `wireJoinAt`), `labelBox` у восьми типов, `captionBoxRot`, `textWBox`, `wireCaption` (`view2d/render.js`), второй ярус кандидатов `ledPlace`. `views/sheet-pic.js` — `picRenderPx(..., dpi, gpu)`, `picDpi`, `picDpiPref`, `picGpuMax`, ход через `progressStart`. Тесты 1380, 1381, 1390, 1391, 1420; 1140 — без спреда больших массивов.
+
 ## v59.225 — cam sec / lock / px
 
 `views/camera.js`, `cam-math.js`: свойства `sec`, `secd`, фиксация, `px` (ширина × высота, 16…8192) — соотношение кадра и рамка из разрешения; секущая плоскость — плоскость окна 3D, как у «Подрезать 3D» (`view3d/scene.js`), в рендере на лист — ближняя плоскость отсечения; снимок PNG — перерисовка окна 3D на один кадр в заданном размере. Меню «Вид» — раздел «Камеры» (`ui/layout.js`). Тесты 1370, 1371.

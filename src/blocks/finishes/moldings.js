@@ -19,7 +19,7 @@ import { byId, defaultProfiles, getProf, profOpts, wallInfo } from '../building/
 import { defineTools } from '../commands/index.js';
 import { nearestWallFace } from '../electrical/index.js';
 import { esc, log, xGroups } from '../uikit/index.js';
-import { pathPoly, w2s } from '../view2d/index.js';
+import { captionBoxRot, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup, sweepProfile } from '../view3d/index.js';
 import { evrFind, evrThumb } from './evroplast.js';
 import { facePath, faceSamples, finAt } from './finish-path.js';
@@ -568,6 +568,30 @@ function mlDecorMesh(mb, it, col, dk) {
   }
   mb.smooth(false);
 }
+/**
+ * The caption of a moulding on the plan (text, screen point, angle, font), or null when it is too short on the screen: the draw and
+ * the hook labelBox take it from here.
+ * @param {object} e molding
+ * @param {object} M the wall frame (mlWall)
+ * @param {{name:string}} pr the profile
+ * @param {number} dep depth of the profile
+ * @param {number} s0 start along the wall
+ * @param {number} s1 end along the wall
+ * @returns {{t:string,s:{x:number,y:number},an:number,font:string}|null}
+ */
+function mlCaption(e, M, pr, dep, s0, s1) {
+  if (!(view.k * (s1 - s0) > 100)) return null;
+  let an = -ang(M.wi.u);
+  if (an > Math.PI / 2) an -= Math.PI;
+  if (an < -Math.PI / 2) an += Math.PI;
+  const L = mlLayout(e);
+  return {
+    t: `Молдинги: ${mlFrames(L)} рамок${L.some(x => x.rail) ? (e.mode === 'custom' ? ` + ${L.filter(x => x.rail).length} лин.` : ' + поясок') : ''} · ${pr.name}`,
+    s: w2s(mlAt(M, (s0 + s1) / 2, Math.max(40, dep + 40), 1000)),
+    an,
+    font: `10px ${TFONT}`
+  };
+}
 XT.molding = {
   layer: 'Отделка',
   prims: e => {
@@ -590,6 +614,14 @@ XT.molding = {
     return [add(M.o, mul(M.wi.u, +e.s0 || 0)), add(M.o, mul(M.wi.u, +e.s1 || M.wi.L))];
   },
   map: () => {},
+  /** the screen box of the caption of the moulding */
+  labelBox: e => {
+    const M = mlWall(e);
+    if (!M) return null;
+    const pr = mlProf(e.prof);
+    const T = mlCaption(e, M, pr, Math.max(...pr.pts.map(p => p[0])), +e.s0 || 0, +e.s1 || M.wi.L);
+    return T ? captionBoxRot(T.t, T.s, T.font, T.an) : null;
+  },
   draw(e, color, o, ghost, col) {
     const M = mlWall(e);
     if (!M) return;
@@ -616,22 +648,14 @@ XT.molding = {
         ctx.stroke();
       }
     }
-    if (!ghost && view.k * (s1 - s0) > 100) {
-      const m = w2s(at((s0 + s1) / 2, Math.max(40, dep + 40)));
-      let an = -ang(M.wi.u);
-      if (an > Math.PI / 2) an -= Math.PI;
-      if (an < -Math.PI / 2) an += Math.PI;
-      ctx.translate(m.x, m.y);
-      ctx.rotate(an);
-      ctx.font = `10px ${TFONT}`;
+    const T = mlCaption(e, M, pr, dep, s0, s1);
+    if (!ghost && T) {
+      ctx.translate(T.s.x, T.s.y);
+      ctx.rotate(T.an);
+      ctx.font = T.font;
       ctx.textAlign = 'center';
       ctx.fillStyle = col;
-      const L = mlLayout(e);
-      ctx.fillText(
-        `Молдинги: ${mlFrames(L)} рамок${L.some(x => x.rail) ? (e.mode === 'custom' ? ` + ${L.filter(x => x.rail).length} лин.` : ' + поясок') : ''} · ${pr.name}`,
-        0,
-        0
-      );
+      ctx.fillText(T.t, 0, 0);
     }
     ctx.restore();
   },

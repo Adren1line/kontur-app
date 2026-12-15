@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ol8a/9tblV/NYdnuYb3+b0bFrieJJ5XAqhXJPAyF7A4=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ULZyejVLjoeQk0U5FKbArt0gHMgqYpuVVLkGx/CYuMo=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -13892,7 +13892,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.225</div>
+  <div class="kl-ver">v59.226</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21058,7 +21058,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.225';
+const APP_VER = '59.226';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -21461,6 +21461,19 @@ function ovResolve(id, vp, x) {
  * unless noted; the generic code (picking, snapping, rendering, 3D, properties, specification, checks) calls
  * whatever the type provides.
  *
+ * Roles (checked by tools/xt-contract.js): a record that has any hook of a role has all of them.
+ * @role plan  prims draw — a type that is on the plan is picked, snapped and drawn
+ * @role ports portsOf followPorts — a type with ports: the links before the change and their move after it
+ * @role mapoff mapOff mapOffGroup — a hosted opening: the check of a copy and the same for the group
+ * @requires cutFrame cut — a frame of a cut belongs to a cut of the type
+ * @requires k3own k3
+ * @requires k3tail k3
+ * @requires panelAfter panel
+ * @requires dialogPanel panel
+ * @requires mirror map
+ * @requires basic fields
+ * @requires build3 k3 — the 3D model has its cache key (a type without 3D has k3 returning null and no build3)
+ *
  * Geometry on the plan
  * @property {string|null} layer          default layer of new elements of this type
  * @property {(e)=>Prim[]} prims          plan primitives ({t:'s',a,b} segments, arcs) for picking, snapping, trim
@@ -21529,6 +21542,7 @@ function ovResolve(id, vp, x) {
  * @property {(e,row,ctx)=>any} specThumb  miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of the library, { sample: {k:'swatch', col, tile} } — a plate of a finish; undefined — the default rules; ctx = { first, primary } (primary: the row is the first row of every element it lists)
  * @property {(e)=>(null|{W:number,V:number,name:string})} elecLoad  a 230 V consumer that the element carries and that needs a socket next to it (furniture with SERVO-DRIVE: the power supply, 72 W); the electrical check «Нет розетки у мебели» reads it, the element is measured by its `dist`
  * @property {(e)=>(null|{p:{x:number,y:number},z:number})} wirePort  the point where a wire of the electrics joins the element (a LED strip: the feed point): a wire with `from` / `to` = the id of the element ends there, relinkWires moves its end after the point moves
+ * @property {(e,p,tol)=>(null|{p:{x:number,y:number},z:number,d:number,set:object})} wireJoin  a wire ended at the body of the element joins the element itself: the nearest place of it to the point `p` within `tol` mm (a LED strip: its start / end / middle or a point by hand); `set` is what the command puts into the element (the feed), `d` the distance
  * @property {(e)=>number} groupLoad  the power the element takes from its group of the panel (`e.group`), W at 230 V: groupStats adds it to the group like a device (a LED strip: power of the strip over the efficiency of the power supply)
  * @property {(e,put)=>void} spec         specification rows: put(section, key, {name, u}, row => {row.q += …})
  * @property {(e,cat)=>[string,string,string|null]} ifc  IFC export: [class, predefined type, property set]
@@ -34056,6 +34070,24 @@ function wirePortAt(p, tol = 30) {
   }
   return best ? { e: best.e, p: best.p } : null;
 }
+/**
+ * The element (not a device) with the hook `wireJoin` whose body lies within `tol` mm of the point `p` (a LED strip: any place of the
+ * strip): a wire ended there is joined to the element itself, at the place the hook gives (start / end / middle / a point by hand) and
+ * the `set` of the hook changes the element (the feed of the strip). The nearest one wins. Read through the hook (R5/R7).
+ * @param {{x:number,y:number}} p
+ * @param {number} [tol] mm; by default 60 mm or 8 px of the screen
+ * @returns {{e:object, p:{x:number,y:number}, set:object}|null}
+ */
+function wireJoinAt(p, tol = Math.max(60, 8 / view.k)) {
+  let best = null;
+  for (const e of S.ents) {
+    const X = XT[e.type];
+    if (!X || !X.wireJoin || !visible(e)) continue;
+    const j = X.wireJoin(e, p, tol);
+    if (j && (!best || j.d < best.d)) best = { e, p: P(j.p.x, j.p.y), set: j.set, d: j.d };
+  }
+  return best;
+}
 function mkWire() {
   const pts = [];
   let grp = S.elec.cur || 1,
@@ -34068,7 +34100,7 @@ function mkWire() {
   // it was placed, so a cable from a box takes the consumer at the far end, else the group of the cables on the box.
   const grpNow = () => {
     if (gSet || !pts.length) return grp;
-    const endDev = p => devAt(p) || (jbPortAt(p) || {}).dev || (wirePortAt(p) || {}).e || null;
+    const endDev = p => devAt(p) || (jbPortAt(p) || {}).dev || (wirePortAt(p) || wireJoinAt(p) || {}).e || null;
     const ends = [endDev(pts[0]), pts.length > 1 ? endDev(pts[pts.length - 1]) : null].filter(Boolean);
     const isBox = d => d.kind === 'jbox' || d.kind === 'jboxc';
     const own = ends.filter(d => d.kind !== 'panel' && !isBox(d) && d.group != null);
@@ -34131,8 +34163,9 @@ function mkWire() {
       if (ja) a = ja.dev;
       if (jb) b = jb.dev;
       // the ends at the wire port of an element (a LED strip: the feed point): the wire is joined to it and ends exactly at the port
-      const la = !a && wirePortAt(pts[0]),
-        lb = !b && wirePortAt(pts[pts.length - 1]);
+      // (else the body of the element: the wire is joined to the strip itself — start / end / middle / a point of it)
+      const la = !a && (wirePortAt(pts[0]) || wireJoinAt(pts[0])),
+        lb = !b && (wirePortAt(pts[pts.length - 1]) || wireJoinAt(pts[pts.length - 1]));
       if (la) {
         a = la.e;
         pts[0] = la.p;
@@ -34158,7 +34191,12 @@ function mkWire() {
       addEnt({ ...base, sw: r ? { dev: r.dev, key: r.key } : null });
       // a strip with no group takes the group of the wire that is joined to it (the load goes to the group of the panel)
       for (const l of [la, lb]) if (l && l.e.group == null) l.e.group = base.group;
-      if (la || lb) changed();
+      // the place of the connection on the element (the feed of a strip): relinkWires moves the other wires of the strip after it
+      for (const l of [la, lb]) if (l && l.set) Object.assign(l.e, l.set);
+      if (la || lb) {
+        relinkWires();
+        changed();
+      }
       if (r)
         log(`Привязан к выключателю №${r.dev}, кл.${r.label}. Другая клавиша — опция [Клавиша] или свойства провода.`);
     }
@@ -36072,6 +36110,68 @@ function captionBox(t, s, font, align = 'center', base = 'alphabetic') {
   const mid = base === 'middle';
   return { x0, x1: x0 + w, y0: s.y - (mid ? 0.5 : 0.8) * size, y1: s.y + (mid ? 0.5 : 0.22) * size };
 }
+/**
+ * Screen box of a caption drawn after `translate(s)` + `rotate(rot)` (the text of a wire, a pipe, a curtain rod, a moulding): the
+ * bounding box of the turned box of the text. `dy` — the shift of the text across its line (the draw: `fillText(t, 0, dy)`).
+ * @param {string} t the text
+ * @param {{x:number,y:number}} s the point on the screen
+ * @param {string} font CSS font, e.g. '11px "IBM Plex Mono", monospace'
+ * @param {number} rot the angle of ctx.rotate, rad
+ * @param {string} [align='center']
+ * @param {string} [base='alphabetic'] 'alphabetic' | 'middle' | 'bottom'
+ * @param {number} [dy=0]
+ * @returns {{x0:number,y0:number,x1:number,y1:number}}
+ */
+function captionBoxRot(t, s, font, rot, align = 'center', base = 'alphabetic', dy = 0) {
+  const b = captionBox(t, { x: 0, y: dy }, font, align, base);
+  if (base === 'bottom') {
+    const size = +(font.match(/([\d.]+)px/) || [])[1] || 10;
+    b.y0 = dy - size;
+    b.y1 = dy + 0.1 * size;
+  }
+  const c = Math.cos(rot),
+    n = Math.sin(rot);
+  let x0 = Infinity,
+    y0 = Infinity,
+    x1 = -Infinity,
+    y1 = -Infinity;
+  for (const [x, y] of [
+    [b.x0, b.y0],
+    [b.x1, b.y0],
+    [b.x1, b.y1],
+    [b.x0, b.y1]
+  ]) {
+    const X = s.x + x * c - y * n,
+      Y = s.y + x * n + y * c;
+    x0 = Math.min(x0, X);
+    x1 = Math.max(x1, X);
+    y0 = Math.min(y0, Y);
+    y1 = Math.max(y1, Y);
+  }
+  return { x0, y0, x1, y1 };
+}
+/**
+ * Screen box of the label drawn by drawTextW (the same arguments): the notes, sections and dimensions keep their text through it.
+ * Too small a text (under 4 px) is drawn as a bar: its box is the bar.
+ * @param {{x:number,y:number}} p world point
+ * @param {string} s the text
+ * @param {number} h height of the text, mm
+ * @param {number} rot angle, rad
+ * @param {string} [align]
+ * @param {object} [f] font as in drawTextW
+ * @returns {{x0:number,y0:number,x1:number,y1:number}}
+ */
+function textWBox(p, s, h, rot, align, f) {
+  const px = h * view.k,
+    a = w2s(p),
+    fo = f || dimStyle();
+  if (px < 4) {
+    const w = Math.max(1, textW(s, h, fo) * view.k);
+    const x0 = a.x - (align === 'center' ? w / 2 : 0);
+    return { x0, x1: x0 + w, y0: a.y - px, y1: a.y };
+  }
+  return captionBoxRot(s, a, fontCss(fo, px), -rot, align, 'alphabetic', 0);
+}
 /** Draws a label in world units; f — font { font, wt, ital } (by default the font of the dimension style: the labels of notes, sections and angular dimensions follow it). */
 function drawTextW(p, s, h, rot, color, align, f) {
   const px = h * view.k,
@@ -36760,6 +36860,38 @@ function drawDev(e, color, o = {}) {
   }
   ctx.restore();
 }
+/**
+ * The caption of a cable on the plan (the plain view: group, key, cable, length) on its longest segment: text, screen point, angle,
+ * font, shift across the line; null when the segment is too short on the screen. The draw and the hook labelBox (electrical) take it from here.
+ * @param {object} e wire
+ * @returns {{t:string,s:{x:number,y:number},an:number,font:string,dy:number}|null}
+ */
+function wireCaption(e) {
+  if (!(e.pts && e.pts.length > 1)) return null;
+  let bi = 0,
+    bl = 0;
+  for (let i = 0; i < e.pts.length - 1; i++) {
+    const l = dist(e.pts[i], e.pts[i + 1]);
+    if (l > bl) {
+      bl = l;
+      bi = i;
+    }
+  }
+  if (!(bl * view.k > 110)) return null;
+  const a = e.pts[bi],
+    b = e.pts[bi + 1];
+  let an = -ang(sub(b, a));
+  if (an > Math.PI / 2) an -= Math.PI;
+  if (an < -Math.PI / 2) an += Math.PI;
+  const L = wireLen(e);
+  return {
+    t: `${wireTopo().jumpers.has(e.id) ? 'перемычка · ' : ''}гр.${e.group}${e.sw ? ' · кл.' + keyLabel(e.sw) : ''} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(L.total / 1000).toFixed(1)} м`,
+    s: w2s(mid(a, b)),
+    an,
+    font: '11px "IBM Plex Mono", monospace',
+    dy: -3 - (e.lane || 0) * Math.max(25, 4.5 / view.k) * view.k
+  };
+}
 const WDASH = { ceil: [10, 5], wall: [], floor: [3, 4] };
 function drawWire(e, color, o = {}) {
   const ghost = color === 'ghost',
@@ -36793,38 +36925,17 @@ function drawWire(e, color, o = {}) {
   pathPoly(LP_, false);
   ctx.stroke();
   ctx.setLineDash([]);
-  if (!ghost && e.pts.length > 1) {
-    let bi = 0,
-      bl = 0;
-    for (let i = 0; i < e.pts.length - 1; i++) {
-      const l = dist(e.pts[i], e.pts[i + 1]);
-      if (l > bl) {
-        bl = l;
-        bi = i;
-      }
-    }
-    if (bl * view.k > 110)
-      ovDraw('cable', () => {
-        const a = e.pts[bi],
-          b = e.pts[bi + 1],
-          m = w2s(mid(a, b));
-        let an = -ang(sub(b, a));
-        if (an > Math.PI / 2) an -= Math.PI;
-        if (an < -Math.PI / 2) an += Math.PI;
-        const L = wireLen(e);
-        ctx.translate(m.x, m.y);
-        ctx.rotate(an);
-        ctx.font = `11px "IBM Plex Mono", monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillStyle = col;
-        ctx.fillText(
-          `${wireTopo().jumpers.has(e.id) ? 'перемычка · ' : ''}гр.${e.group}${e.sw ? ' · кл.' + keyLabel(e.sw) : ''} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(L.total / 1000).toFixed(1)} м`,
-          0,
-          -3 - (e.lane || 0) * Math.max(25, 4.5 / view.k) * view.k
-        );
-      });
-  }
+  const T = ghost ? null : wireCaption(e);
+  if (T)
+    ovDraw('cable', () => {
+      ctx.translate(T.s.x, T.s.y);
+      ctx.rotate(T.an);
+      ctx.font = T.font;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = col;
+      ctx.fillText(T.t, 0, T.dy);
+    });
   ctx.restore();
 }
 function offsetLine(pts, d) {
@@ -52189,7 +52300,9 @@ function placeOnCol(p) {
 XT.col = {
   layer: 'Конструкции',
   struct: true,
+  /** The height range and the point of the column for the 3D cutaway (hook cutSpan of the contract). */
   cutSpan: e => ({ pts: [e.p], ...structSpan(e) }),
+  /** Plan outline of the column that it cuts out of the floor and ceiling finish (hook cut of the contract). */
   cut: e => colPoly(e),
   prims: e => closedSegs(colPoly(e)),
   dist: e => null,
@@ -52541,7 +52654,9 @@ XT.beam = {
   layer: 'Конструкции',
   struct: true,
   topKind: 'beam',
+  /** The height range and the plan points of the beam for the 3D cutaway (hook cutSpan of the contract, core/xt.js). */
   cutSpan: e => ({ pts: [e.a, e.b], ...structSpan(e) }),
+  /** Plan polygon of the body of the beam with the fire protection (hook poly of the contract). */
   poly: e => {
     const u = nrm(sub(e.b, e.a)),
       n = P(-u.y, u.x),
@@ -53281,24 +53396,40 @@ function drawCeilPlan(e, color, o, ghost, col) {
   }
   if (!ghost)
     ovDraw('ceil', () => {
-      const s = w2s(P(Math.min(...e.pts.map(p => p.x)), Math.max(...e.pts.map(p => p.y))));
-      s.x += 40;
-      s.y += 22;
-      if (Math.sqrt(Math.abs(polyArea(e.pts))) * view.k > 70) {
-        ctx.font = `11px ${TFONT}`;
+      const T = ceilCaption(e);
+      if (T) {
+        ctx.font = T.font;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = col;
-        const t =
-          e.kind === 'gkl'
-            ? `${e.sys} · ${e.layers}×${e.sheet}`
-            : e.kind === 'stretch'
-              ? `Натяжной · ${STR_FIN[e.str.fin] || ''}`
-              : 'Потолок по плите';
-        ctx.fillText(t, s.x, s.y - 7);
-        ctx.fillText(`низ +${fmt(e.z)}`, s.x, s.y + 7);
+        for (const r of T.lines) ctx.fillText(r.t, r.s.x, r.s.y);
       }
     });
+}
+/**
+ * The two caption lines of a ceiling on the plan («Натяжной · матовое», «низ +2700»): text and screen point of each, the font; null when
+ * the ceiling is small on the screen. The draw and the hook labelBox take it from here.
+ * @param {object} e ceil
+ * @returns {{font:string,lines:{t:string,s:{x:number,y:number}}[]}|null}
+ */
+function ceilCaption(e) {
+  if (!(Math.sqrt(Math.abs(polyArea(e.pts))) * view.k > 70)) return null;
+  const s = w2s(P(Math.min(...e.pts.map(p => p.x)), Math.max(...e.pts.map(p => p.y))));
+  s.x += 40;
+  s.y += 22;
+  const t =
+    e.kind === 'gkl'
+      ? `${e.sys} · ${e.layers}×${e.sheet}`
+      : e.kind === 'stretch'
+        ? `Натяжной · ${STR_FIN[e.str.fin] || ''}`
+        : 'Потолок по плите';
+  return {
+    font: `11px ${TFONT}`,
+    lines: [
+      { t, s: { x: s.x, y: s.y - 7 } },
+      { t: `низ +${fmt(e.z)}`, s: { x: s.x, y: s.y + 7 } }
+    ]
+  };
 }
 function buildCeil3(e) {
   if (e.pts.length < 3) return null;
@@ -53544,6 +53675,11 @@ function ceilBoardQ(e) {
 }
 XT.ceil = {
   layer: 'Потолки',
+  /** the screen boxes of the two caption lines of the ceiling (none when the overlay «ceil» is off) */
+  labelBox: e => {
+    const T = e.pts && e.pts.length > 2 && overlayVis('ceil') !== 'off' ? ceilCaption(e) : null;
+    return T ? T.lines.map(r => captionBox(r.t, r.s, T.font, 'left', 'middle')) : null;
+  },
   /** Miniature of the row «Полотно натяжное»: a plate of the colour of the film. */
   specThumb: (e, row) =>
     /^Полотно натяжное/.test(row.name || '') && e.str && e.str.col
@@ -55630,6 +55766,7 @@ XT.reinf = {
   layer: 'Усиления',
   hosted: true,
   net: 'str',
+  /** The line segments of the reinforcement on its host, [] when the host is gone (hook segs of the contract). */
   segs(e) {
     const H = hostPt(e);
     if (!H) return [];
@@ -56426,6 +56563,7 @@ XT.load = {
   layer: 'Усиления',
   hosted: true,
   net: 'str',
+  /** The point of the load on its host wall, null when the host is gone (hook pt of the contract). */
   pt(e) {
     const H = hostPt(e);
     if (!H) return null;
@@ -57404,6 +57542,71 @@ function pipeZRoom(e) {
   const r = e.d / 2 + insTh(e);
   return { lo: lvCur().top + r, hi: slabUnder([e.pts[0]]) - r };
 }
+/**
+ * The screen boxes of the captions of a pipe on the plan: the line label (system, Ø, length, slope), the heights at the risers and the
+ * radii / angles at the bends. The same texts and points as drawPipePlan draws; the LED callouts keep off them.
+ * @param {object} e pipe
+ * @returns {{x0:number,y0:number,x1:number,y1:number}[]}
+ */
+function pipeLabelBoxes(e) {
+  if (!e.pts || e.pts.length < 2) return [];
+  const out = [],
+    k = view.k,
+    M = pipeModules(e),
+    sy = PSYS[e.sys] || PSYS.hvs,
+    F = '9.5px "IBM Plex Mono", monospace';
+  for (const r of M.runs) {
+    if (!r.vertical) continue;
+    const s = w2s(r.a),
+      rr = Math.max(4, e.d * k * 0.6);
+    out.push(
+      captionBox(
+        `${r.u3[2] > 0 ? '↑' : '↓'} ${fmt(r.a3[2])}→${fmt(r.b3[2])}`,
+        { x: s.x + rr + 4, y: s.y },
+        F,
+        'left',
+        'middle'
+      )
+    );
+  }
+  for (const v of M.verts) {
+    if (!(k * v.occ > 10)) continue;
+    const lbl = v.flex ? `R${Math.round(v.R)}` : v.els.map(x => String(x).replace('.', ',')).join('+') + '°';
+    const dv = P(v.v[0] - v.u[0], v.v[1] - v.u[1]);
+    const d = Math.max(e.d, 16 / k);
+    out.push(
+      captionBox(lbl, w2s(len(dv) > 0.05 ? add(v.p, mul(nrm(dv), -d)) : add(v.p, P(d, d))), F, 'center', 'middle')
+    );
+  }
+  let bi = 0,
+    bl = 0;
+  for (let i = 0; i < e.pts.length - 1; i++) {
+    const l = dist(e.pts[i], e.pts[i + 1]);
+    if (l > bl) {
+      bl = l;
+      bi = i;
+    }
+  }
+  if (bl * k > 90 && overlayVis('pipe') !== 'off') {
+    const a = e.pts[bi],
+      b = e.pts[bi + 1];
+    let an = -ang(sub(b, a));
+    if (an > Math.PI / 2) an -= Math.PI;
+    if (an < -Math.PI / 2) an += Math.PI;
+    out.push(
+      captionBoxRot(
+        `${sy.n} Ø${e.d}${sy.kind === 'sewer' ? ` i=${(e.slope || 0).toFixed(3).replace('.', ',')}` : ''} · ${((plen(e.pts) - pipeBendSave(e)) / 1000).toFixed(1)} м`,
+        w2s(mid(a, b)),
+        '10.5px "IBM Plex Mono", monospace',
+        an,
+        'center',
+        'bottom',
+        -Math.max(3, (e.d * k) / 2 + 2)
+      )
+    );
+  }
+  return out;
+}
 XT.pipe = {
   /** «Отметка оси в начале» (`z`): the axis with the insulation between the slab of the floor and the underside of the slab over it. A sloping run is not cut: only the typed mark is held. */
   zLim: (e, k) => {
@@ -57448,6 +57651,8 @@ XT.pipe = {
         if (z != null) n.pts[i].z = z;
       })
     })),
+  /** the screen boxes of the captions of the pipe (see pipeLabelBoxes) */
+  labelBox: e => pipeLabelBoxes(e),
   draw(e, color, o, ghost, col0) {
     drawPipePlan(e, color, o, ghost, col0);
     if (!ghost) drawPipeCrossings(e, o);
@@ -71417,6 +71622,45 @@ function computeRoute(e) {
   return R;
 }
 
+/**
+ * The caption of a cable in the engineering view (kind, corrugation, cable, length) on the longest segment of its plan route: text, screen
+ * point, angle, font, shift across the line; null when the segment is short or the cables run in a bundle on a small scale.
+ * @param {object} e wire
+ * @param {object} [R] the route (wireRoute)
+ * @param {{x:number,y:number}[]} [pts] the plan points of the route
+ * @returns {{t:string,s:{x:number,y:number},an:number,font:string,dy:number}|null}
+ */
+function wireEngCaption(e, R = wireRoute(e), pts) {
+  if (!pts) {
+    pts = [];
+    for (const p of R.pts3) {
+      const q = P(p[0], p[1]);
+      if (!pts.length || dist(q, pts[pts.length - 1]) > 0.5) pts.push(q);
+    }
+  }
+  let bi = 0,
+    bl = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const l = dist(pts[i], pts[i + 1]);
+    if (l > bl) {
+      bl = l;
+      bi = i;
+    }
+  }
+  if (!(bl * view.k > 140 && ((R.bundle || 1) < 2 || view.k > 0.9))) return null;
+  const a = pts[bi],
+    b = pts[bi + 1];
+  let an = -ang(sub(b, a));
+  if (an > Math.PI / 2) an -= Math.PI;
+  if (an < -Math.PI / 2) an += Math.PI;
+  return {
+    t: `${WKN[wireKind(e)]} · гофра Ø${R.gof} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(R.len / 1000).toFixed(1)} м`,
+    s: w2s(mid(a, b)),
+    an,
+    font: '11px "IBM Plex Mono", monospace',
+    dy: -Math.max(3, (R.gof * view.k) / 2 + 2)
+  };
+}
 /* ---------- drawing (plan, network view) ---------- */
 function drawWireEng(e, o) {
   const R = wireRoute(e);
@@ -71507,33 +71751,15 @@ function drawWireEng(e, o) {
     ctx.textBaseline = 'middle';
     ctx.fillText('!', s.x, s.y - 14);
   }
-  let bi = 0,
-    bl = 0;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const l = dist(pts[i], pts[i + 1]);
-    if (l > bl) {
-      bl = l;
-      bi = i;
-    }
-  }
-  if (bl * view.k > 140 && ((R.bundle || 1) < 2 || view.k > 0.9)) {
-    const a = pts[bi],
-      b = pts[bi + 1],
-      m = w2s(mid(a, b));
-    let an = -ang(sub(b, a));
-    if (an > Math.PI / 2) an -= Math.PI;
-    if (an < -Math.PI / 2) an += Math.PI;
-    ctx.translate(m.x, m.y);
-    ctx.rotate(an);
-    ctx.font = `11px "IBM Plex Mono", monospace`;
+  const T = wireEngCaption(e, R, pts);
+  if (T) {
+    ctx.translate(T.s.x, T.s.y);
+    ctx.rotate(T.an);
+    ctx.font = T.font;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
     ctx.fillStyle = col;
-    ctx.fillText(
-      `${WKN[wireKind(e)]} · гофра Ø${R.gof} · ${String(e.cable).replace('ВВГнг(А)-LS ', '')} · ${(R.len / 1000).toFixed(1)} м`,
-      0,
-      -Math.max(3, (R.gof * view.k) / 2 + 2)
-    );
+    ctx.fillText(T.t, 0, T.dy);
   }
   ctx.restore();
   return true;
@@ -76927,6 +77153,21 @@ XT.note = {
     { p: e.p, apply: set((n, p) => (n.p = p)) },
     { p: noteAnchor(e), apply: set((n, p) => (n.a = p)) }
   ],
+  /** the screen boxes of the note: the lines of a leader of a system element, else the plate of the note */
+  labelBox(e) {
+    const b = noteBox(e);
+    if (e.auto === 'vent')
+      return b.lines.map((l, i) =>
+        textWBox(noteAt(e, b.h * 0.3, b.h * 0.35 + (b.lines.length - 1 - i) * b.h * 1.35), l, b.h, e.rot || 0, 'left')
+      );
+    const q = [e.p, noteAt(e, b.w, 0), noteAt(e, b.w, b.H), noteAt(e, 0, b.H)].map(w2s);
+    return {
+      x0: Math.min(...q.map(v => v.x)),
+      x1: Math.max(...q.map(v => v.x)),
+      y0: Math.min(...q.map(v => v.y)),
+      y1: Math.max(...q.map(v => v.y))
+    };
+  },
   draw(e, color, o, ghost, col) {
     const b = noteBox(e),
       A = noteAnchor(e);
@@ -77027,9 +77268,22 @@ XT.sect = {
     { p: e.b, apply: set((n, p) => (n.b = p)) },
     { p: mid(e.a, e.b), apply: mv(mid(e.a, e.b)) }
   ],
+  /** Unit vector of the viewing direction of the section (hook dir of the contract). */
   dir: e => {
     const u = nrm(sub(e.b, e.a));
     return mul(P(-u.y, u.x), e.flip ? -1 : 1);
+  },
+  /** the screen boxes of the two section marks (the letters at the ends of the cut line) */
+  labelBox(e) {
+    const u = nrm(sub(e.b, e.a)),
+      d = XT.sect.dir(e),
+      L = Math.max(300, 24 / view.k);
+    return [
+      [e.a, -1],
+      [e.b, 1]
+    ].map(([p, sg]) =>
+      textWBox(add(add(p, mul(d, L * 1.1)), mul(u, sg * L * 0.25)), e.name || 'А', DS.th * 1.3, 0, 'center')
+    );
   },
   draw(e, color, o, ghost, col) {
     const c = ghost ? C.ghost : o.sel ? C.sel : S.x.clip === e.id ? '#e9ab45' : '#f2c879';
@@ -79424,6 +79678,7 @@ XT.hatch = {
 XT.adim = {
   layer: 'Размеры',
   anno: true,
+  /** Geometry of the angular dimension: radius, end angles, sweep, value, the point of the caption (hook geo of the contract). */
   geo: e => {
     const r = dist(e.c, e.loc),
       a0 = ang(sub(e.a, e.c)),
@@ -90778,6 +91033,7 @@ function slabHoleAt(p, d) {
 }
 XT.shole = {
   layer: 'Отверстия и проходки',
+  /** Plan outline of the slab opening in the floor finish; no cut in the ceiling (hook cut of the contract). */
   cut: (e, where) => (where === 'floor' ? sholePoly(e) : null),
   prims: e => closedSegs(sholePoly(e)),
   dist: (e, p) => (inPoly(p, sholePoly(e)) ? -0.2 : null),
@@ -128750,12 +129006,17 @@ function pic3dCam(kind, style) {
     style: style || 'color'
   };
 }
-/** Limits of a render by the device: the long side and the area of the frame (px) and the side of a tile (px). A phone keeps the old low limits. */
+/** Limits of a render by the device: the long side and the area of the frame (px) and the side of a tile (px). A phone keeps the old low limits. `dpi` — the resolution of the print (150 / 200 / 300). */
 const PIC_RENDER = {
   dpi: 300,
+  dpis: [150, 200, 300],
   desk: { long: 5000, area: 18e6, tile: 1536 },
   phone: { long: 2400, area: 4e6, tile: 1024 }
 };
+/** The dpi of a render: `v` when it is one of PIC_RENDER.dpis, else the default 300. */
+function picDpi(v) {
+  return PIC_RENDER.dpis.includes(+v) ? +v : 300;
+}
 /** True on a phone / a small touch screen: the render keeps the low limits there. */
 function picPhone() {
   try {
@@ -128768,22 +129029,40 @@ function picPhone() {
     return false;
   }
 }
+let gpuMax = 0;
+/** The biggest side of a texture / a canvas of the video card (`MAX_TEXTURE_SIZE`, probed once; 0 when unknown). */
+function picGpuMax() {
+  if (gpuMax) return gpuMax;
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    gpuMax = (gl && gl.getParameter(gl.MAX_TEXTURE_SIZE)) | 0;
+    const x = gl && gl.getExtension('WEBGL_lose_context');
+    if (x) x.loseContext();
+  } catch (_) {
+    gpuMax = 0;
+  }
+  return gpuMax;
+}
 /**
- * The size of the render of a frame of w × h mm whose long side is `longMm` of the paper at 300 dpi, within the limits of the device (`phone`): the long
- * side ≤ 5000 px and the area ≤ 18 million px (A3 landscape at 300 dpi is 4961 × 3508 px), on a phone ≤ 2400 px and ≤ 4 million px.
- * Returns { k (px per mm), wpx, hpx, tile (side of a tile, px), capped (true when a limit cut the 300 dpi) }.
+ * The size of the render of a frame of w × h mm whose long side is `longMm` of the paper at `dpi` (150 / 200 / 300, default 300), within the limits of the device
+ * (`phone`; `gpu` — the biggest side of a texture of the video card, 0 = unknown): the long side ≤ 5000 px (and ≤ gpu) and the area ≤ 18 million px
+ * (A3 landscape at 300 dpi is 4961 × 3508 px), on a phone ≤ 2400 px and ≤ 4 million px; a tile is not bigger than gpu.
+ * Returns { k (px per mm), wpx, hpx, tile (side of a tile, px), capped (true when a limit cut the dpi), dpi }.
  */
-function picRenderPx(w, h, longMm, phone) {
+function picRenderPx(w, h, longMm, phone, dpi, gpu) {
   const L = phone ? PIC_RENDER.phone : PIC_RENDER.desk;
-  const lon = Math.max(w, h);
-  const want = (((longMm || lon) / 25.4) * PIC_RENDER.dpi) / lon;
-  const k = Math.min(want, L.long / lon, Math.sqrt(L.area / (w * h)));
+  const lon = Math.max(w, h),
+    d = picDpi(dpi);
+  const want = (((longMm || lon) / 25.4) * d) / lon;
+  const g = gpu > 0 ? gpu : Infinity;
+  const k = Math.min(want, Math.min(L.long, g) / lon, Math.sqrt(L.area / (w * h)));
   return {
     k,
     wpx: Math.max(16, Math.round(w * k)),
     hpx: Math.max(16, Math.round(h * k)),
-    tile: L.tile,
-    capped: k < want * 0.999
+    tile: Math.min(L.tile, g),
+    capped: k < want * 0.999,
+    dpi: d
   };
 }
 /**
@@ -128810,6 +129089,8 @@ const TILE_MARGIN = 4;
 /** Rounds up to an even number (the sampling grid of a tile). */
 const even = v => Math.ceil(v / 2) * 2;
 let picBusy = false;
+/** The dpi chosen in the panel for new renders (150 / 200 / 300); an item remembers its own in `it.dpi`. */
+const picDpiPref = { v: 300 };
 /**
  * Renders the camera cfg to a picture: the frame has the aspect of the viewport, the long side is `longMm` of the paper at 300 dpi (limits —
  * `picRenderPx`: ≤ 5000 px and 18 million px, on a phone ≤ 2400 px and 4 million px). A big frame is painted by tiles (several shots of the same camera with
@@ -128831,7 +129112,16 @@ async function pic3dRender(cfg, longMm, opt = {}) {
     dims3: []
   };
   it.src.style = cfg.style || it.src.style || 'color';
-  const { k, wpx, hpx, tile } = picRenderPx(it.w, it.h, longMm, opt.phone != null ? opt.phone : picPhone());
+  const phone = opt.phone != null ? opt.phone : picPhone();
+  const px = picRenderPx(it.w, it.h, longMm, phone, opt.dpi != null ? opt.dpi : cfg.dpi, picGpuMax());
+  const { k, wpx, hpx, tile } = px;
+  if (px.capped)
+    log(
+      phone
+        ? `Телефон: рендер ограничен ${wpx}×${hpx} px (на компьютере — до ${px.dpi} dpi)`
+        : `Рендер ограничен возможностями видеокарты и памяти: ${wpx}×${hpx} px`,
+      true
+    );
   const cv = document.createElement('canvas');
   cv.width = wpx;
   cv.height = hpx;
@@ -128878,46 +129168,33 @@ async function pic3dRender(cfg, longMm, opt = {}) {
     if (image.length <= PIC_LIMITS.data * 0.95) break;
   }
   cv.width = cv.height = 0;
-  return { image, w: wpx, h: hpx, cfg: { ...cfg, src: it.src, scale: it.scale, style: it.src.style } };
+  return {
+    image,
+    w: wpx,
+    h: hpx,
+    dpi: px.dpi,
+    cfg: { ...cfg, src: it.src, scale: it.scale, style: it.src.style, dpi: px.dpi }
+  };
 }
 /**
  * The render with the user interface: a small window «Рендер 3 / 8…» with the progress and the button «Отмена» (shown when the work is not instant), one render at a
  * time. Returns the result of `pic3dRender` or null (an error, a cancel — the message is in the log).
  */
-async function pic3dRenderUi(cfg, longMm) {
+async function pic3dRenderUi(cfg, longMm, dpi) {
   if (picBusy) {
     log('Рендер уже идёт', true);
     return null;
   }
   picBusy = true;
-  let stop = false,
-    win = null;
-  const set = (d, t) => {
-    const el = win && win.el && win.el.querySelector('#picRdMsg');
-    if (el) el.textContent = `Рендер ${Math.min(d + 1, t)} / ${t}…`;
-    const pr = win && win.el && win.el.querySelector('#picRdBar');
-    if (pr && t) pr.value = d / t;
-    set.last = [d, t];
-  };
-  const timer = setTimeout(() => {
-    win = openWindow({
-      id: 'picRdDlg',
-      title: 'Рендер 3D',
-      sub: 'Снимок большого кадра по частям',
-      size: 'sm',
-      over: true,
-      body: '<p id="picRdMsg">Рендер…</p><progress id="picRdBar" max="1" value="0" style="width:100%"></progress>',
-      footer: [{ n: 'Отмена', id: 'picRdStop', a: () => (stop = true) }]
-    });
-    if (set.last) set(...set.last);
-  }, 400);
+  let stop = false;
+  const job = progressStart('Рендер 3D', { cancel: () => (stop = true), delay: 400 });
+  const set = (d, t) => job.step(t ? d / t : null, `Часть ${Math.min(d + 1, t)} из ${t}`);
   try {
-    const r = await pic3dRender(cfg, longMm, { progress: set, stop: () => stop });
+    const r = await pic3dRender(cfg, longMm, { progress: set, stop: () => stop, dpi });
     if (!r && stop) log('Рендер отменён');
     return r;
   } finally {
-    clearTimeout(timer);
-    if (win) win.close();
+    job.done();
     picBusy = false;
   }
 }
@@ -128934,7 +129211,7 @@ async function pic3dAdd(kind, style) {
     return null;
   }
   const box = picBox(shInner(sh), cfg.w / cfg.h);
-  const r = await pic3dRenderUi(cfg, box.w);
+  const r = await pic3dRenderUi(cfg, box.w, picDpiPref.v);
   if (!r) return null;
   const ref = picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
   if (!ref) {
@@ -128943,6 +129220,7 @@ async function pic3dAdd(kind, style) {
   }
   pushUndo();
   const it = addPicItem(sh, ref, { w: box.w, h: box.h, cam: r.cfg, title: '3D-вид' });
+  it.dpi = r.dpi;
   SHT.sel = it.id;
   changed();
   picUi.panel();
@@ -128960,7 +129238,7 @@ async function pic3dUpdate(it) {
     if (now) cam = now;
     else log('Камеры уже нет в проекте: снимок по сохранённым данным', true);
   }
-  const r = await pic3dRenderUi(cam, Math.max(it.w, it.h));
+  const r = await pic3dRenderUi(cam, Math.max(it.w, it.h), it.dpi || cam.dpi || picDpiPref.v);
   if (!r) return false;
   const ref = picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
   if (!ref) {
@@ -128969,6 +129247,7 @@ async function pic3dUpdate(it) {
   }
   pushUndo();
   it.src = { k: 'pic', ref, cam: r.cfg };
+  it.dpi = r.dpi;
   changed();
   picUi.panel();
   picUi.dirty();
@@ -129003,8 +129282,10 @@ function picPanelHTML(it) {
   else if (V3 && V3.inited)
     h += `<button class="btn" data-pic="shot" title="Заменить картинку снимком 3D-вида">Снять рендер из 3D</button>`;
   h += `</div>`;
+  if (it.src && it.src.cam)
+    h += `<div class="btnrow"><span class="hint">Разрешение рендера</span>${PIC_RENDER.dpis.map(v => `<button class="btn ${picDpi(it.dpi || it.src.cam.dpi) === v ? 'pri' : ''}" data-pic="dpi:${esc(v)}" title="Печать ${esc(v)} dpi; применится при «Обновить рендер»">${esc(v)} dpi</button>`).join('')}</div>`;
   if (d)
-    h += `<p class="hint">Файл ${d.n ? esc(d.n) + ', ' : ''}${fmt(d.w)}×${fmt(d.h)} px, ${esc(picSizeText(Math.round((d.image.length * 3) / 4)))}; на 300 dpi при таком размере кадра — ${Math.round((Math.max(it.w, it.h) / 25.4) * 300)} px по длинной стороне.</p>`;
+    h += `<p class="hint">Файл ${d.n ? esc(d.n) + ', ' : ''}${fmt(d.w)}×${fmt(d.h)} px, ${esc(picSizeText(Math.round((d.image.length * 3) / 4)))}; на ${esc(picDpi(it.dpi || (it.src && it.src.cam && it.src.cam.dpi)))} dpi при таком размере кадра — ${Math.round((Math.max(it.w, it.h) / 25.4) * picDpi(it.dpi || (it.src && it.src.cam && it.src.cam.dpi)))} px по длинной стороне.</p>`;
   return h;
 }
 /** The pictures of the panel of the sheet: «Изображение» block (buttons, the source of a render, the store). */
@@ -129012,7 +129293,7 @@ function picSheetHTML() {
   const st = picStats();
   const src = pic3dSources();
   let h = `<div class="shadd"><button class="btn pri" data-sa="picAdd" title="PNG, JPEG, WebP, SVG до 8 МБ; можно перетащить файл на лист или вставить из буфера (Ctrl+V)">+ Изображение…</button>`;
-  h += `<select id="shPic3" aria-label="Источник рендера">${src.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('')}</select><button class="btn" data-sa="pic3d" title="Снимок 3D-вида картинкой (в разрешении кадра при 300 dpi)">+ Рендер 3D</button></div>`;
+  h += `<select id="shPic3" aria-label="Источник рендера">${src.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join('')}</select><button class="btn" data-sa="pic3d" title="Снимок 3D-вида картинкой (в разрешении кадра при выбранных dpi)">+ Рендер 3D</button>${PIC_RENDER.dpis.map(v => `<button class="btn ${picDpiPref.v === v ? 'pri' : ''}" data-sa="picDpi${esc(v)}" title="Разрешение новых рендеров для печати">${esc(v)} dpi</button>`).join('')}</div>`;
   if (st.n)
     h += `<p class="hint">Картинки проекта: ${fmt(st.n)}, ${esc(picSizeText(st.bytes))}${st.unused ? `; не используются: ${fmt(st.unused)} (${esc(picSizeText(st.unusedBytes))}) <button class="btn" data-sa="picPurge">Очистить неиспользуемые</button>` : ''}</p>`;
   return h;
@@ -129024,14 +129305,20 @@ function picPanelBind(el, it, after) {
       const [a, v] = b.dataset.pic.split(':');
       if (a === 'replace') return picReplace(it);
       if (a === 'update') return pic3dUpdate(it);
+      if (a === 'dpi') {
+        pushUndo();
+        it.dpi = picDpi(v);
+        return after();
+      }
       if (a === 'shot') {
         const cfg = pic3dCam('cur');
         if (!cfg) return log('Откройте 3D-окно: снимать нечего', true);
-        return pic3dRenderUi(cfg, Math.max(it.w, it.h)).then(r => {
+        return pic3dRenderUi(cfg, Math.max(it.w, it.h), picDpiPref.v).then(r => {
           const ref = r && picAdd(r.image, { w: r.w, h: r.h, name: '3D' });
           if (!ref) return r && log('Не удалось снять рендер', true);
           pushUndo();
           it.src = { k: 'pic', ref, cam: r.cfg };
+          it.dpi = r.dpi;
           after();
         });
       }
@@ -129069,6 +129356,12 @@ function picSheetAction(a, el) {
   if (a === 'pic3d') {
     const s = el && el.querySelector('#shPic3');
     pic3dAdd(s ? s.value : 'v:iso');
+    return true;
+  }
+  const dm = /^picDpi(\d+)$/.exec(a || '');
+  if (dm) {
+    picDpiPref.v = picDpi(dm[1]);
+    picUi.panel();
     return true;
   }
   if (a === 'picPurge') {
@@ -137162,6 +137455,27 @@ function crFix(e) {
   return Math.ceil(L / 500) + 1;
 }
 
+/**
+ * The caption of a curtain rod on the plan (text, screen point, angle, font), or null when the rod is too short on the screen:
+ * the draw and the hook labelBox take it from here.
+ * @param {object} e curtain
+ * @returns {{t:string,s:{x:number,y:number},an:number,font:string}|null}
+ */
+function crCaption(e) {
+  const K = CRK[e.kind] || CRK.ceil_pl;
+  const { u, n, L } = crU(e);
+  if (!(view.k * L > 90)) return null;
+  const rr = crRows(e);
+  let an = -ang(u);
+  if (an > Math.PI / 2) an -= Math.PI;
+  if (an < -Math.PI / 2) an += Math.PI;
+  return {
+    t: `Карниз ${K.n.split(' ')[0].toLowerCase()}, ${rr.length} ряд. · ${(L / 1000).toFixed(2)} м`,
+    s: w2s(add(mid(e.a, e.b), mul(n, rr[rr.length - 1] + 40))),
+    an,
+    font: `10px ${TFONT}`
+  };
+}
 XT.curtain = {
   /** The top of a rail / the axis of a rod (`z`): not above the underside of the finished ceiling (a ceiling rail sits on it); the plane of the niche (`ceil`): the niche under the slab. */
   zLim: (e, k) => {
@@ -137202,6 +137516,11 @@ XT.curtain = {
     { p: e.a, apply: set((n, p) => (n.a = p)) },
     { p: e.b, apply: set((n, p) => (n.b = p)) }
   ],
+  /** the screen box of the caption of the rod */
+  labelBox: e => {
+    const T = crCaption(e);
+    return T ? captionBoxRot(T.t, T.s, T.font, T.an) : null;
+  },
   draw(e, color, o, ghost, col) {
     const K = CRK[e.kind] || CRK.ceil_pl;
     const { u, n } = crU(e);
@@ -137227,21 +137546,14 @@ XT.curtain = {
       ctx.stroke();
       ctx.setLineDash([]);
     }
-    if (!ghost && view.k * crU(e).L > 90) {
-      const m = w2s(add(mid(e.a, e.b), mul(n, rr[rr.length - 1] + 40)));
-      let an = -ang(u);
-      if (an > Math.PI / 2) an -= Math.PI;
-      if (an < -Math.PI / 2) an += Math.PI;
-      ctx.translate(m.x, m.y);
-      ctx.rotate(an);
-      ctx.font = `10px ${TFONT}`;
+    const T = crCaption(e);
+    if (!ghost && T) {
+      ctx.translate(T.s.x, T.s.y);
+      ctx.rotate(T.an);
+      ctx.font = T.font;
       ctx.textAlign = 'center';
       ctx.fillStyle = col;
-      ctx.fillText(
-        `Карниз ${K.n.split(' ')[0].toLowerCase()}, ${rr.length} ряд. · ${(crU(e).L / 1000).toFixed(2)} м`,
-        0,
-        0
-      );
+      ctx.fillText(T.t, 0, 0);
     }
     ctx.restore();
   },
@@ -138414,6 +138726,30 @@ function mlDecorMesh(mb, it, col, dk) {
   }
   mb.smooth(false);
 }
+/**
+ * The caption of a moulding on the plan (text, screen point, angle, font), or null when it is too short on the screen: the draw and
+ * the hook labelBox take it from here.
+ * @param {object} e molding
+ * @param {object} M the wall frame (mlWall)
+ * @param {{name:string}} pr the profile
+ * @param {number} dep depth of the profile
+ * @param {number} s0 start along the wall
+ * @param {number} s1 end along the wall
+ * @returns {{t:string,s:{x:number,y:number},an:number,font:string}|null}
+ */
+function mlCaption(e, M, pr, dep, s0, s1) {
+  if (!(view.k * (s1 - s0) > 100)) return null;
+  let an = -ang(M.wi.u);
+  if (an > Math.PI / 2) an -= Math.PI;
+  if (an < -Math.PI / 2) an += Math.PI;
+  const L = mlLayout(e);
+  return {
+    t: `Молдинги: ${mlFrames(L)} рамок${L.some(x => x.rail) ? (e.mode === 'custom' ? ` + ${L.filter(x => x.rail).length} лин.` : ' + поясок') : ''} · ${pr.name}`,
+    s: w2s(mlAt(M, (s0 + s1) / 2, Math.max(40, dep + 40), 1000)),
+    an,
+    font: `10px ${TFONT}`
+  };
+}
 XT.molding = {
   layer: 'Отделка',
   prims: e => {
@@ -138436,6 +138772,14 @@ XT.molding = {
     return [add(M.o, mul(M.wi.u, +e.s0 || 0)), add(M.o, mul(M.wi.u, +e.s1 || M.wi.L))];
   },
   map: () => {},
+  /** the screen box of the caption of the moulding */
+  labelBox: e => {
+    const M = mlWall(e);
+    if (!M) return null;
+    const pr = mlProf(e.prof);
+    const T = mlCaption(e, M, pr, Math.max(...pr.pts.map(p => p[0])), +e.s0 || 0, +e.s1 || M.wi.L);
+    return T ? captionBoxRot(T.t, T.s, T.font, T.an) : null;
+  },
   draw(e, color, o, ghost, col) {
     const M = mlWall(e);
     if (!M) return;
@@ -138462,22 +138806,14 @@ XT.molding = {
         ctx.stroke();
       }
     }
-    if (!ghost && view.k * (s1 - s0) > 100) {
-      const m = w2s(at((s0 + s1) / 2, Math.max(40, dep + 40)));
-      let an = -ang(M.wi.u);
-      if (an > Math.PI / 2) an -= Math.PI;
-      if (an < -Math.PI / 2) an += Math.PI;
-      ctx.translate(m.x, m.y);
-      ctx.rotate(an);
-      ctx.font = `10px ${TFONT}`;
+    const T = mlCaption(e, M, pr, dep, s0, s1);
+    if (!ghost && T) {
+      ctx.translate(T.s.x, T.s.y);
+      ctx.rotate(T.an);
+      ctx.font = T.font;
       ctx.textAlign = 'center';
       ctx.fillStyle = col;
-      const L = mlLayout(e);
-      ctx.fillText(
-        `Молдинги: ${mlFrames(L)} рамок${L.some(x => x.rail) ? (e.mode === 'custom' ? ` + ${L.filter(x => x.rail).length} лин.` : ' + поясок') : ''} · ${pr.name}`,
-        0,
-        0
-      );
+      ctx.fillText(T.t, 0, 0);
     }
     ctx.restore();
   },
@@ -144011,6 +144347,7 @@ XT.opening = {
     return I ? I.rect : [];
   },
   map: (n, e, f) => openingRehost(n, e, f),
+  /** Why a copy of the opening cannot stand: '' = it can (hook mapOff of the contract). */
   mapOff: (n, except) => (n._off ? OPENING_OFF_MSG : openingOff(n, except) ? OPENING_BUSY_MSG : ''),
   /** The same for a whole group of pairs [original, copy]: judged by the final places of all of them (openingOffGroup). */
   mapOffGroup: (pairs, leaving) => openingOffGroup(pairs, leaving),
@@ -146348,6 +146685,33 @@ function ledFeed(e) {
   const [a, b] = sg[0];
   return { ...at(a, b, 0), feed: 'start' };
 }
+/** How near (mm) to the start, the end or the middle of the length a click on the strip joins that place instead of a point by hand. */
+const LED_JOIN_SNAP = 150;
+/**
+ * The place where a wire joins the strip itself at the point `p` of the plan: the nearest point of the strip within `tol` mm. Near the
+ * start, the end or the middle of the length (LED_JOIN_SNAP) the place is that feed («начало», «конец», «середина»), elsewhere a point
+ * by hand (`feed` = 'pt', `feedPt`). The strip is not changed: `set` holds what the caller puts into it.
+ * @param {object} e ledline
+ * @param {{x:number,y:number}} p plan point
+ * @param {number} [tol=Infinity] largest distance from the strip, mm
+ * @returns {{p:{x:number,y:number}, z:number, d:number, set:{feed:string, feedPt?:{x:number,y:number}}}|null}
+ */
+function ledJoin(e, p, tol = Infinity) {
+  let best = null;
+  for (const [a, b] of ledSegs(e)) {
+    const m = segPt(P(a[0], a[1]), P(b[0], b[1]), p);
+    const d = dist(m, p);
+    if (!best || d < best.d) best = { m, d };
+  }
+  if (!best || best.d > tol) return null;
+  for (const f of ['start', 'end', 'mid']) {
+    const F = ledFeed({ ...e, feed: f });
+    if (F && dist(F.p, best.m) <= LED_JOIN_SNAP) return { p: F.p, z: F.z, d: best.d, set: { feed: f } };
+  }
+  const feedPt = { x: Math.round(best.m.x), y: Math.round(best.m.y) };
+  const F = ledFeed({ ...e, feed: 'pt', feedPt });
+  return F ? { p: F.p, z: F.z, d: best.d, set: { feed: 'pt', feedPt } } : null;
+}
 /** The feed point in words for the ведомость and the callout: «начало · X 1200, Y 340, Z 2200 мм». */
 function ledFeedText(e) {
   const F = ledFeed(e);
@@ -146412,26 +146776,35 @@ function ledPlace(e, avoid) {
   ctx.restore();
   let best = null,
     bestOv = Infinity;
-  for (const t of [0.5, 0.2, 0.8])
-    for (const [sx, sy] of [
-      [1, -1],
-      [1, 1],
-      [-1, -1],
-      [-1, 1]
-    ])
-      for (const dy of [26, 56]) {
-        const s = w2s(P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t));
-        const ey = s.y + sy * dy;
-        const x0 = sx > 0 ? s.x + 36 : s.x - 36 - w;
-        const r = { t1, t2, s, sx, sy, ey, w1, box: { x0, x1: x0 + w, y0: ey - 14, y1: ey + 16 } };
-        let ov = 0;
-        for (const q of avoid) ov += ledOverlap(r.box, q);
-        if (ov === 0) return r;
-        if (ov < bestOv) {
-          best = r;
-          bestOv = ov;
-        }
-      }
+  const sides = [
+    [1, -1],
+    [1, 1],
+    [-1, -1],
+    [-1, 1]
+  ];
+  // the first tier is the place as it always was (three places along the longest segment, two distances); a crowded plan goes on to the
+  // second tier: more places along the segment, farther from it and farther aside — the first free one is taken
+  const tiers = [
+    { ts: [0.5, 0.2, 0.8], dys: [26, 56], dxs: [36] },
+    { ts: [0.5, 0.35, 0.65, 0.2, 0.8, 0.08, 0.92], dys: [26, 56, 90, 130, 180], dxs: [36, 110, 190] }
+  ];
+  for (const T of tiers)
+    for (const dx of T.dxs)
+      for (const t of T.ts)
+        for (const [sx, sy] of sides)
+          for (const dy of T.dys) {
+            const s = w2s(P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t));
+            const ey = s.y + sy * dy;
+            const x0 = sx > 0 ? s.x + dx : s.x - dx - w;
+            const r = { t1, t2, s, sx, sy, ey, w1, dx, box: { x0, x1: x0 + w, y0: ey - 14, y1: ey + 16 } };
+            let ov = 0;
+            for (const q of avoid) ov += ledOverlap(r.box, q);
+            if (ov === 0) return r;
+            if (ov < bestOv) {
+              best = r;
+              bestOv = ov;
+            }
+          }
   return best;
 }
 /**
@@ -146641,6 +147014,12 @@ function initLedPorts() {
         const F = ledFeed(e);
         if (F && dist(F.p, w) <= R)
           out.push({ p: P(F.p.x, F.p.y), z: F.z, n: 'подвод питания LED ' + ledCfg(e).U + ' В' });
+        // the other places a wire may join: the start, the end and the middle of the length of the strip
+        for (const f of ['start', 'end', 'mid']) {
+          const G = ledFeed({ ...e, feed: f });
+          if (G && G.feed === f && dist(G.p, w) <= R && !(F && dist(G.p, F.p) < 1))
+            out.push({ p: P(G.p.x, G.p.y), z: G.z, n: 'LED: ' + LED_FEED[f] + ' ленты' });
+        }
       }
     return out;
   };
@@ -146662,6 +147041,23 @@ XT.ledline = {
   wirePort(e) {
     const F = ledFeed(e);
     return F ? { p: F.p, z: F.z } : null;
+  },
+  /** the wire joins the strip itself: any place of it (start / end / middle / a point by hand), see ledJoin */
+  wireJoin: (e, p, tol) => ledJoin(e, p, tol),
+  /** the grip of the feed point: dragged along the strip it moves the place of the connection (the wires follow) */
+  grips: (e, set) => {
+    const F = ledFeed(e);
+    return F
+      ? [
+          {
+            p: F.p,
+            apply: set((n, p) => {
+              const j = ledJoin(n, p);
+              if (j) Object.assign(n, j.set);
+            })
+          }
+        ]
+      : [];
   },
   /** the strip takes its power from its group of the panel: the load over the efficiency of the power supply */
   groupLoad: e => ledGroupW(e),
@@ -146749,7 +147145,7 @@ XT.ledline = {
         // the callout: a leader and a bold upright two-line caption (the CAD slant is switched off for it)
         const L = ledCallout(e);
         if (!L) return;
-        const x = L.sx > 0 ? L.s.x + 36 : L.s.x - 36;
+        const x = L.sx > 0 ? L.s.x + L.dx : L.s.x - L.dx;
         ctx.strokeStyle = c;
         ctx.fillStyle = '#c25a00';
         ctx.lineWidth = 1.2;
@@ -164330,6 +164726,9 @@ function xBoot() {
     picFromFile,
     picReplace,
     PIC_RENDER,
+    picDpi,
+    picDpiPref,
+    picGpuMax,
     picRenderPx,
     picTiles,
     camById,
@@ -170312,6 +170711,7 @@ XT.glass = {
     return `${c.use === 'shower' ? 'Душевое ограждение' : 'Стеклянная перегородка'} · ${GL_T[c.t] || c.t}`;
   },
   panel: glassPanelHtml,
+  /** The calculation report of the glass element, the same as glassCalcOf (hook calc of the contract). */
   calc: e => glassCalcOf(e),
   onSet(e, p, v) {
     if (/^doors\.\d+\.type$/.test(p) && v) {
@@ -225818,6 +226218,11 @@ XT.dim = {
     drawDimEnds(g, col);
     drawTextW(g.tp, g.txt, g.D.th, g.rot, col, 'center', g.D.st);
   },
+  /** the screen box of the figure of the dimension (the callouts of the LED strips keep off it) */
+  labelBox: e => {
+    const g = dimGeom(e);
+    return g ? textWBox(g.tp, g.txt, g.D.th, g.rot, 'center', g.D.st) : null;
+  },
   fields: e => {
     const own = [['def', 'как в стиле']];
     return [
@@ -232423,6 +232828,14 @@ XT.wire = {
     n.pts = e.pts.map(f);
   },
   grips: (e, set) => e.pts.map((v, i) => ({ p: v, apply: set((n, p) => (n.pts[i] = p)) })),
+  /** the screen box of the caption of the cable (the engineering view: kind, corrugation; the plain one: group, key, cable) */
+  labelBox: e => {
+    let T;
+    const R = NV.on && S.elec.eng !== false && e.id != null ? wireRoute(e) : null;
+    if (R && R.pts3.length) T = wireEngCaption(e, R);
+    else if (overlayVis('cable') !== 'off') T = wireCaption(e);
+    return T ? captionBoxRot(T.t, T.s, T.font, T.an, 'center', 'bottom', T.dy) : null;
+  },
   draw: (e, color, o) => drawWire(e, color, o),
   k3own: true,
   k3: e => {

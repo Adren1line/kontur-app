@@ -9,6 +9,19 @@
  * unless noted; the generic code (picking, snapping, rendering, 3D, properties, specification, checks) calls
  * whatever the type provides.
  *
+ * Roles (checked by tools/xt-contract.js): a record that has any hook of a role has all of them.
+ * @role plan  prims draw — a type that is on the plan is picked, snapped and drawn
+ * @role ports portsOf followPorts — a type with ports: the links before the change and their move after it
+ * @role mapoff mapOff mapOffGroup — a hosted opening: the check of a copy and the same for the group
+ * @requires cutFrame cut — a frame of a cut belongs to a cut of the type
+ * @requires k3own k3
+ * @requires k3tail k3
+ * @requires panelAfter panel
+ * @requires dialogPanel panel
+ * @requires mirror map
+ * @requires basic fields
+ * @requires build3 k3 — the 3D model has its cache key (a type without 3D has k3 returning null and no build3)
+ *
  * Geometry on the plan
  * @property {string|null} layer          default layer of new elements of this type
  * @property {(e)=>Prim[]} prims          plan primitives ({t:'s',a,b} segments, arcs) for picking, snapping, trim
@@ -77,6 +90,7 @@
  * @property {(e,row,ctx)=>any} specThumb  miniature of a specification row (ui/spec-thumbs.js): true — the object itself (build3 alone), false — nothing, { lib: id } — a model of the library, { sample: {k:'swatch', col, tile} } — a plate of a finish; undefined — the default rules; ctx = { first, primary } (primary: the row is the first row of every element it lists)
  * @property {(e)=>(null|{W:number,V:number,name:string})} elecLoad  a 230 V consumer that the element carries and that needs a socket next to it (furniture with SERVO-DRIVE: the power supply, 72 W); the electrical check «Нет розетки у мебели» reads it, the element is measured by its `dist`
  * @property {(e)=>(null|{p:{x:number,y:number},z:number})} wirePort  the point where a wire of the electrics joins the element (a LED strip: the feed point): a wire with `from` / `to` = the id of the element ends there, relinkWires moves its end after the point moves
+ * @property {(e,p,tol)=>(null|{p:{x:number,y:number},z:number,d:number,set:object})} wireJoin  a wire ended at the body of the element joins the element itself: the nearest place of it to the point `p` within `tol` mm (a LED strip: its start / end / middle or a point by hand); `set` is what the command puts into the element (the feed), `d` the distance
  * @property {(e)=>number} groupLoad  the power the element takes from its group of the panel (`e.group`), W at 230 V: groupStats adds it to the group like a device (a LED strip: power of the strip over the efficiency of the power supply)
  * @property {(e,put)=>void} spec         specification rows: put(section, key, {name, u}, row => {row.q += …})
  * @property {(e,cat)=>[string,string,string|null]} ifc  IFC export: [class, predefined type, property set]
