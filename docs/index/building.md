@@ -163,26 +163,27 @@ Shaped parts of an interior door in 3D: the leaf by its style (flat, panelled, r
 | `doorSeal3` | 657 | э | The rabbet seal of the frame round the leaves (stays with the frame) (view3d 1) |
 | `closerSet` | 681 | э | (view3d 1) |
 
-### src/blocks/building/openings/door-models.js (382 строк)
+### src/blocks/building/openings/door-models.js (389 строк)
 
 Manufacturer models of the hardware of an interior door (hinges, mortise locks, euro cylinders with a thumb-turn) placed by their data: which models serve the…
 
 | Имя | Строка | Экспорт | Описание |
 |---|---|---|---|
-| `smoother` | 32 | — | Smooth step 0 → 1 with flat ends (t in 0..1) |
-| `doorModelsOf` | 40 | в | The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;… |
-| `pickOf` | 46 | — | The model of a list asked by id, else the default one (`def`), else the first one; null for an empty list |
-| `doorHwPick` | 55 | — | The records of the hardware models of a door by its choice: { hinge, lock, cyl } (null where no model serves the choice, and for the entry… |
-| `doorModelsReady` | 72 | в | Key for the 3D cache of the doors: how many door models are loaded (the door is rebuilt when a file arrives) |
-| `axisVec` | 79 | — | A unit vector of the door (s, d, z) for an axis name of the data ('n', '-t', 'z' …) at a door edge whose `n` is ns |
-| `placeOf` | 92 | — | The placement of a model in the door: { B: rows — the door vector of each model axis, O: the door point of the model origin `meta.door.o`,… |
-| `doorCutsOf` | 119 | — | The cuts of a model (`meta.cut`) of one host ('leaf' \| 'frame') in the coordinates of the door, for MB.cuts: a box — by two corners (`open`… |
-| `hingeKinOf` | 185 | — | The four-bar of a concealed hinge (`meta.kin.links`: the axis `a` of each link in the fixed half, `b` in the moving one, the length L) in a… |
-| `hingeKinAt` | 221 | — | The kinematics of the hinges of a leaf open by `a`° for the plan of its models: { show — the links are drawn, w — how far the leaf follows… |
-| `doorHwPlan` | 237 | в | The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame, and… |
-| `partIds` | 290 | — | The part ids of a model minus the hidden ones |
-| `doorHingesPut` | 301 | в | Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed do… |
-| `doorLockPut` | 364 | в | Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder), t… |
+| `kinInOf` | 33 | — | The angle of the leaf, °, from which the links of a hinge model are drawn: `meta.kin.showFrom` of the record, else KIN_IN |
+| `smoother` | 38 | — | Smooth step 0 → 1 with flat ends (t in 0..1) |
+| `doorModelsOf` | 46 | в | The interior door models of a type ('doorhinge', 'doorlock', 'doorcyl') that serve the key of the choice of the door (HINGE_T / LOCK_T key;… |
+| `pickOf` | 52 | — | The model of a list asked by id, else the default one (`def`), else the first one; null for an empty list |
+| `doorHwPick` | 61 | — | The records of the hardware models of a door by its choice: { hinge, lock, cyl } (null where no model serves the choice, and for the entry… |
+| `doorModelsReady` | 78 | в | Key for the 3D cache of the doors: how many door models are loaded (the door is rebuilt when a file arrives) |
+| `axisVec` | 85 | — | A unit vector of the door (s, d, z) for an axis name of the data ('n', '-t', 'z' …) at a door edge whose `n` is ns |
+| `placeOf` | 98 | — | The placement of a model in the door: { B: rows — the door vector of each model axis, O: the door point of the model origin `meta.door.o`,… |
+| `doorCutsOf` | 125 | — | The cuts of a model (`meta.cut`) of one host ('leaf' \| 'frame') in the coordinates of the door, for MB.cuts: a box — by two corners (`open`… |
+| `hingeKinOf` | 191 | — | The four-bar of a concealed hinge (`meta.kin.links`: the axis `a` of each link in the fixed half, `b` in the moving one, the length L) in a… |
+| `hingeKinAt` | 227 | — | The kinematics of the hinges of a leaf open by `a`° for the plan of its models: { show — the links are drawn, w — how far the leaf follows… |
+| `doorHwPlan` | 244 | в | The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame, and… |
+| `partIds` | 297 | — | The part ids of a model minus the hidden ones |
+| `doorHingesPut` | 308 | в | Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed do… |
+| `doorLockPut` | 371 | в | Draws the lock and the cylinder of a plan: the lock into the leaf (the parts of `meta.door.frame` — the strike — into the frame builder), t… |
 
 ### src/blocks/building/openings/doors.js (512 строк)
 

@@ -25,9 +25,15 @@ const CUT_THRU = 400;
 /**
  * The angle of the leaf, °, from which the leaf of a door with a concealed hinge of links (`meta.kin.links`) goes as the coupler
  * of the four-bar and the links are drawn; below it the leaf comes to the four-bar smoothly from its closed place and the
- * links stay folded in the bodies (not drawn): the simplified four-bar of the model does not close (its axes lie on the face).
+ * links stay folded in the bodies (not drawn): the simplified four-bar of a model does not close. The default for a model that
+ * does not give its own angle `meta.kin.showFrom` (Morelli HH: 10 — its axes lie deep in the bodies, mz5).
  */
 const KIN_IN = 30;
+/** The angle of the leaf, °, from which the links of a hinge model are drawn: `meta.kin.showFrom` of the record, else KIN_IN. */
+const kinInOf = rec => {
+  const v = rec && rec.meta && rec.meta.kin && +rec.meta.kin.showFrom;
+  return v > 0 ? v : KIN_IN;
+};
 /** Smooth step 0 → 1 with flat ends (t in 0..1). */
 const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
 
@@ -222,8 +228,9 @@ function hingeKinAt(rec, pl, l, a) {
   if (!(a > 0)) return null;
   const k = hingeKinOf(rec, pl, l, a);
   if (!k) return null;
-  const w = a >= KIN_IN ? 1 : smoother(a / KIN_IN);
-  return { show: a >= KIN_IN, w, shift: [k.T[0] * w, k.T[1] * w], k };
+  const from = kinInOf(rec);
+  const w = a >= from ? 1 : smoother(a / from);
+  return { show: a >= from, w, shift: [k.T[0] * w, k.T[1] * w], k };
 }
 /**
  * The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame,
@@ -291,7 +298,7 @@ const partIds = (m, D, keep) => Object.keys(m.parts).filter(id => !(D.hide || []
 /**
  * Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed
  * door into the leaf builder `lm` (they turn with the leaf); the parts of `meta.door.hide` (links folded inside the bodies) are not drawn
- * in a closed door; in a door open by KIN_IN° and more the links of `meta.kin.links` are drawn into the frame builder, each turned
+ * in a closed door; in a door open by `meta.kin.showFrom`° (else KIN_IN°) and more the links of `meta.kin.links` are drawn into the frame builder, each turned
  * round its axis to its end on the moving half (the four-bar, hingeKinOf), with their axes.
  * @param {object} plan doorHwPlan
  * @param {object} mb the frame builder

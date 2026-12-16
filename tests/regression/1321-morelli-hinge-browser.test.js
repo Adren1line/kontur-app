@@ -1,6 +1,6 @@
 // mh3: the concealed hinge Morelli HH in a hidden door in a real browser: the links of the four-bar drawn and folding with the leaf
-// (from above, cut over the upper link: 0 / 15 / 30 / 45 / 60 / 75 / 90 / 110° — the frames of the animation), the hinge in perspective
-// at 0 / 30 / 45 / 60 / 90°, the section through the hinge (the jamb thickened to the pocket + 3, the bodies in their pockets), and the sheet
+// (from above, cut over the upper link: 0 / 10 / 15 / 30 / 45 / 60 / 75 / 90 / 110° — the frames of the animation), the hinge in perspective
+// at 0 / 10 / 15 / 30 / 45 / 60 / 90°; mz5: the links are in the scene from 10° on (`meta.kin.showFrom`), not below; the section through the hinge (the jamb thickened to the pocket + 3, the bodies in their pockets), and the sheet
 // of the nodes of the technical task (tests/out/mh3-tz-nodes.svg of the test 1320). Pictures tests/out/mh3-*.png
 // (KONTUR_BEFORE=1 + KONTUR_DIST=<old dist>: mh3-before-*.png). No page errors.
 // @timeout 900
@@ -147,18 +147,24 @@
       // the top of the links: the plane over the upper link (the links lie 0,5 … 16,5 mm off the middle of the hinge)
       const zTop = h0[2] + 18;
       const frames = [];
-      for (const a of [0, 15, 30, 45, 60, 75, 90, 110]) {
+      for (const a of [0, 5, 10, 15, 30, 45, 60, 75, 90, 110]) {
         await setOpen(a);
         await idle();
         await pg.waitForTimeout(2500);
         await idle();
+        if (!BEFORE) {
+          // mz5: the links are drawn from 10° on, folded (not in the scene) below
+          const lk = await centre(id, 'Звено петли', 0);
+          ok(a >= 10 ? !!lk : !lk, a + '°: the links ' + (a >= 10 ? 'are drawn' : 'are folded') + ': ' + JSON.stringify(lk));
+        }
+        if (a === 5) continue;
         // from above, cut over the upper link: the four-bar in plan
         await clip(zTop);
         await cam([h0[0] + 8, h0[1] - 22, zTop - 8], 135, 0.02, 1.52);
         await shot('anim-' + String(a).padStart(3, '0'));
         frames.push(a);
         await clip(null);
-        if ([0, 30, 45, 60, 90].includes(a)) {
+        if ([0, 10, 15, 30, 45, 60, 90].includes(a)) {
           // the hinge in perspective from the doorway (the jamb side), no cut
           await cam([h0[0] + 15, h0[1] - 20, h0[2]], 230, a ? 0.55 : 2.7, 0.35);
           await shot('hinge-' + a);

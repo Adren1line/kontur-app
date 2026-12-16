@@ -1,4 +1,4 @@
-"""Помощники построения дверной фурнитуры (dh1): один контур даёт два выхода.
+"""Помощники построения дверной фурнитуры (dh1; сведено из dh1 + fh1 + fl1, dhf1): один контур даёт два выхода.
   1) SolidCraft: эскиз + выдавливание / цилиндр -> source.sc и model.step (модель владельцу и для перестройки);
   2) сетка для Контура: призмы из контуров (ушная триангуляция с отверстиями), цилиндры и тела вращения — фиксированное число сегментов
      (>= 24 на окружность, по хорде <= 1/50 диаметра), без прореживания. Адаптивный export_obj SolidCraft на плоских деталях даёт тысячи
@@ -386,469 +386,6 @@ class Ctx:
             self.M.write(base + '.obj')
 
 
-# ---------------------------------------------------------------- lck2: слоёные призмы (скругления / фаски кромок, зенковки), открытые тела вращения
-def frame_of(f):
-    """Плоскость эскиза: ключ PL ('+X' …) или (origin, x_dir, y_dir) — произвольная плоскость (отгиб ответной планки)."""
-    if isinstance(f, str):
-        xd, yd = PL[f]
-        return [0.0, 0.0, 0.0], xd, yd
-    return f
-
-
-def frame_pt(f, u, v, w):
-    o, xd, yd = frame_of(f)
-    nv = cross(xd, yd)
-    return [o[i] + u * xd[i] + v * yd[i] + w * nv[i] for i in range(3)]
-
-
-def ring_clean(ring):
-    out = []
-    for p in ring:
-        if not out or math.hypot(p[0] - out[-1][0], p[1] - out[-1][1]) > 1e-7:
-            out.append(p)
-    if len(out) > 1 and math.hypot(out[0][0] - out[-1][0], out[0][1] - out[-1][1]) < 1e-7:
-        out.pop()
-    return out
-
-
-def ring_offset(ring, d):
-    """Смещение замкнутой ломаной на d влево от хода (при наружном контуре против часовой и отверстиях по часовой — внутрь материала); угол — по биссектрисе."""
-
-# ================================================================ fl1: плиты с кромками (фаска / скругление / зенковка) без прореживания
-def ring_offset(ring, d):
-    """Смещение замкнутой ломаной на d влево от хода (у наружного контура против часовой и у отверстия по часовой это — внутрь материала).
-    Вершины сдвигаются по биссектрисе соседних звеньев (митра, не длиннее 2·d)."""
-    if abs(d) < 1e-12:
-        return list(ring)
-    n = len(ring)
-    out = []
-    for i in range(n):
-        p0, p1, p2 = ring[i - 1], ring[i], ring[(i + 1) % n]
-        e1 = (p1[0] - p0[0], p1[1] - p0[1]); l1 = math.hypot(*e1)
-        e2 = (p2[0] - p1[0], p2[1] - p1[1]); l2 = math.hypot(*e2)
-        n1 = (-e1[1] / l1, e1[0] / l1); n2 = (-e2[1] / l2, e2[0] / l2)
-        s = max(0.05, 1 + n1[0] * n2[0] + n1[1] * n2[1])
-        out.append((p1[0] + d * (n1[0] + n2[0]) / s, p1[1] + d * (n1[1] + n2[1]) / s))
-    return out
-
-
-def round_layers(w0, r, n, sign=1, chamfer=False):
-    """Слои кромки у грани w0: [(w, d)] от грани (d = r) до начала прямой стенки (d = 0); sign — куда идёт толщина (+1: w растёт).
-    Скругление — четверть окружности n отрезками; chamfer — один отрезок (фаска 45°)."""
-    if chamfer:
-        return [(w0, r), (w0 + sign * r, 0.0)]
-    return [(w0 + sign * r * (1 - math.cos(math.pi / 2 * k / n)), r * (1 - math.sin(math.pi / 2 * k / n))) for k in range(n + 1)]
-
-
-def mesh_lprism(M, name, frame, layers, outer, holes=(), frac=0.02, caps=(True, True), spacing=8.0):
-    """Слоёная призма: контур outer с отверстиями holes; layers = [(w, d_наружн, d_отв)] по толщине (d_отв — число или список по отверстиям), d > 0 — внутрь материала.
-    Скругление кромки = несколько слоёв с убывающим d, зенковка = d отверстия, линейно падающий до 0. Средние слои кольца, где d меняется линейно, пропускаются.
-    caps — строить ли грани первого / последнего слоя (невидимые не строить). Возвращает число треугольников тела."""
-    o, xd, yd = frame_of(frame)
-    nv = cross(xd, yd)
-
-    def W(p, w):
-        return tuple(o[i] + p[0] * xd[i] + p[1] * yd[i] + w * nv[i] for i in range(3))
-    O = ring_clean(outer.pts(frac))
-    if area2(O) < 0:
-        O = O[::-1]
-    rings = [O]
-    for h in holes:
-        q = ring_clean(h.pts(frac))
-        if area2(q) > 0:
-            q = q[::-1]
-        rings.append(q)
-
-    def dof(L, k):
-        if k == 0:
-            return L[1]
-        dh = L[2] if len(L) > 2 else 0.0
-        return dh[k - 1] if isinstance(dh, (list, tuple)) else dh
-    B = M.body(name)
-    n0 = len(B[1])
-    nL = len(layers)
-    asc = layers[-1][0] > layers[0][0]
-    for ci, (li, sg) in enumerate(((0, -1 if asc else 1), (nL - 1, 1 if asc else -1))):
-        if not caps[ci]:
-            continue
-        L = layers[li]
-        rs = [ring_offset(r, dof(L, k)) for k, r in enumerate(rings)]
-        P, tris = triangulate(rs[0], rs[1:], spacing)
-        base = len(B[0])
-        B[0].extend(W(p, L[0]) for p in P)
-        for a, b, c in tris:
-            Mesh.tri(B, base + a, base + b, base + c, tuple(sg * v for v in nv))
-    for k, ring in enumerate(rings):
-        keep = [0]
-        for i in range(1, nL - 1):
-            wa, wb, wc = layers[keep[-1]][0], layers[i][0], layers[i + 1][0]
-            da, db, dc = dof(layers[keep[-1]], k), dof(layers[i], k), dof(layers[i + 1], k)
-            if abs((db - da) * (wc - wb) - (dc - db) * (wb - wa)) > 1e-9:
-                keep.append(i)
-        keep.append(nL - 1)
-        m = len(ring)
-        for a_, b_ in zip(keep, keep[1:]):
-            La, Lb = layers[a_], layers[b_]
-            if abs(Lb[0] - La[0]) < 1e-12:
-                continue
-            ra, rb = ring_offset(ring, dof(La, k)), ring_offset(ring, dof(Lb, k))
-            slope = (dof(Lb, k) - dof(La, k)) / (Lb[0] - La[0])
-            base = len(B[0])
-            for i in range(m):
-                B[0].append(W(ra[i], La[0])); B[0].append(W(rb[i], Lb[0]))
-            for i in range(m):
-                j = (i + 1) % m
-                dx, dy = ring[j][0] - ring[i][0], ring[j][1] - ring[i][1]
-                ll = math.hypot(dx, dy) or 1.0
-                ru = (dy / ll, -dx / ll)
-                nexp = tuple(ru[0] * xd[q] + ru[1] * yd[q] + slope * nv[q] for q in range(3))
-                a0, a1, b0, b1 = base + 2 * i, base + 2 * i + 1, base + 2 * j, base + 2 * j + 1
-                Mesh.tri(B, a0, b0, b1, nexp)
-                Mesh.tri(B, a0, b1, a1, nexp)
-    return len(B[1]) - n0
-
-
-def mesh_lathe_open(M, name, axis_pt, axis_dir, ref_dir, prof, N):
-    """Тело вращения по открытому профилю [(r, s)] (основание, лежащее на детали, не строится): ось через axis_pt вдоль axis_dir, ref_dir ⟂ оси.
-    Наружная сторона — как у профиля, замкнутого отрезком к оси на последнем s."""
-    a = axis_dir
-    u = ref_dir
-    w = cross(a, u)
-    P = list(prof)
-    closed = P + [(0.0, P[-1][1])] if abs(P[-1][0]) > 1e-9 else P
-    sg = 1 if area2(closed) > 0 else -1
-    B = M.body(name)
-    base = len(B[0])
-    for (r, s) in P:
-        for k in range(N):
-            t = 2 * math.pi * k / N
-            B[0].append(tuple(axis_pt[i] + r * (math.cos(t) * u[i] + math.sin(t) * w[i]) + s * a[i] for i in range(3)))
-    for i in range(len(P) - 1):
-        (r0, s0), (r1, s1) = P[i], P[i + 1]
-        dr, ds = r1 - r0, s1 - s0
-        for k in range(N):
-            k2 = (k + 1) % N
-            a0, a1, b0, b1 = base + i * N + k, base + i * N + k2, base + (i + 1) * N + k, base + (i + 1) * N + k2
-            tm = 2 * math.pi * (k + 0.5) / N
-            nr, ns = sg * ds, -sg * dr
-            nexp = tuple(nr * (math.cos(tm) * u[q] + math.sin(tm) * w[q]) + ns * a[q] for q in range(3))
-            if abs(r0) < 1e-9:
-                Mesh.tri(B, a0, b0, b1, nexp)
-            elif abs(r1) < 1e-9:
-                Mesh.tri(B, a0, a1, b0, nexp)
-            else:
-                Mesh.tri(B, a0, a1, b1, nexp); Mesh.tri(B, a0, b1, b0, nexp)
-
-
-def sc_edges(d, body, pts, r, chamfer=False, log=None):
-    """Скругление (или фаска) рёбер тела SolidCraft по точкам на рёбрах; цепочка касательных берётся целиком. Отказ ядра — в log, без остановки."""
-    try:
-        if chamfer:
-            d.cmd.solid.chamfer(edges=[[rd(c) for c in p] for p in pts], distance=rd(r), body=body)
-        else:
-            d.cmd.solid.fillet(edges=[[rd(c) for c in p] for p in pts], radius=rd(r), body=body)
-        return True
-    except Exception as e:
-        if log is not None:
-            log.append('%s %s r=%s: %s' % (body, 'chamfer' if chamfer else 'fillet', r, str(e)[:120]))
-        return False
-
-
-def path_edge_pts(path, frame, w):
-    """Точки посередине каждого отрезка / дуги контура на плоскости w (для выбора рёбер в sc_edges)."""
-    out = []
-    for s in path.segs:
-        if s[0] == 'L':
-            u, v = (s[1][0] + s[2][0]) / 2, (s[1][1] + s[2][1]) / 2
-        elif s[0] == 'C':
-            u, v = s[1][0] + s[2], s[1][1]
-        else:
-            am = (s[3] + s[4]) / 2
-            u, v = s[1][0] + s[2] * math.cos(am), s[1][1] + s[2] * math.sin(am)
-        out.append(frame_pt(frame, u, v, w))
-    return out
-# ================================================================ hng2: тела с фасками / скруглениями по контуру (добавлено, прежние функции не менялись)
-def bevel(kind, size, n=3):
-    """Профиль кромки: список (h, inset) от грани (h = 0, inset = size) до стенки (h = size, inset = 0).
-    kind 'c' — фаска 45°, 'r' — скругление дугой из n отрезков, None — острая кромка."""
-    if not kind or size <= 0:
-        return [(0.0, 0.0)]
-    if kind == 'c':
-        return [(0.0, size), (size, 0.0)]
-    return [(size * (1 - math.cos(math.pi / 2 * k / n)), size * (1 - math.sin(math.pi / 2 * k / n))) for k in range(n + 1)]
-
-
-def edge_prof(dist, bot=None, top=None, n=3):
-    """Профиль стенки призмы толщиной dist: bot / top = (вид, размер) или None. Возвращает [(h, inset)] по возрастанию h."""
-    b = bevel(*(bot or (None, 0)), n=n)
-    t = [(dist - h, i) for h, i in bevel(*(top or (None, 0)), n=n)][::-1]
-    if b[-1][0] >= t[0][0] - 1e-6:
-        raise ValueError('фаски больше толщины')
-    return b + t
-
-
-def prof_at(prof, h):
-    """inset профиля [(h, inset)] на высоте h (линейно; вне диапазона — крайние значения)."""
-    if h <= prof[0][0]:
-        return prof[0][1]
-    for (h0, i0), (h1, i1) in zip(prof, prof[1:]):
-        if h0 - 1e-9 <= h <= h1 + 1e-9:
-            return i0 if h1 - h0 < 1e-12 else i0 + (i1 - i0) * (h - h0) / (h1 - h0)
-    return prof[-1][1]
-
-
-def subdiv_ring(ring, s):
-    out = []
-    m = len(ring)
-    for i in range(m):
-        a, b = ring[i], ring[(i + 1) % m]
-        k = max(1, math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / s))
-        for t in range(k):
-            out.append((a[0] + (b[0] - a[0]) * t / k, a[1] + (b[1] - a[1]) * t / k))
-    return out
-
-
-def offset_ring(ring, d):
-    """Смещение ломаной (материал слева от хода) на d к материалу: биссектриса углов (miter, ограничение 3d)."""
-    m = len(ring)
-    if abs(d) < 1e-12:
-        return list(ring)
-    out = []
-    for i in range(m):
-        p0, p1, p2 = ring[i - 1], ring[i], ring[(i + 1) % m]
-        e1 = (p1[0] - p0[0], p1[1] - p0[1]); l1 = math.hypot(*e1) or 1
-        e2 = (p2[0] - p1[0], p2[1] - p1[1]); l2 = math.hypot(*e2) or 1
-
-        e1 = (p1[0] - p0[0], p1[1] - p0[1]); e2 = (p2[0] - p1[0], p2[1] - p1[1])
-        l1 = math.hypot(*e1) or 1.0; l2 = math.hypot(*e2) or 1.0
-        n1 = (-e1[1] / l1, e1[0] / l1); n2 = (-e2[1] / l2, e2[0] / l2)
-        bx, by = n1[0] + n2[0], n1[1] + n2[1]
-        bl = math.hypot(bx, by)
-        if bl < 1e-9:
-            bx, by, bl = n1[0], n1[1], 1.0
-        bx, by = bx / bl, by / bl
-        c = max(bx * n1[0] + by * n1[1], 1 / 3)
-        out.append((p1[0] + bx * d / c, p1[1] + by * d / c))
-    return out
-
-
-def tri_exact(O, H):
-    """Триангуляция контура O с отверстиями H без новых точек: индексы в O + H подряд; None — если рёбра контуров не сохранились."""
-    try:
-        P, T = triangulate(O, H, spacing=1e9)
-    except ValueError:
-        return None
-    if len(P) != len(O) + sum(len(h) for h in H):
-        return None
-    return T
-
-
-def tri_missing(rings):
-    """Delaunay по точкам колец (без новых точек) с отбором по центроиду: (треугольники, список пропавших рёбер (кольцо, i))."""
-    import numpy as np
-    from scipy.spatial import Delaunay
-    P, E, idx0 = [], {}, []
-    for ri, ring in enumerate(rings):
-        b = len(P)
-        idx0.append(b)
-        P.extend(ring)
-        m = len(ring)
-        for i in range(m):
-            E[frozenset((b + i, b + (i + 1) % m))] = (ri, i)
-    tri = Delaunay(np.array(P))
-    have, keep = set(), []
-    O, H = rings[0], rings[1:]
-    for sidx in tri.simplices:
-        a, b_, c = (int(v) for v in sidx)
-        cx, cy = (P[a][0] + P[b_][0] + P[c][0]) / 3, (P[a][1] + P[b_][1] + P[c][1]) / 3
-        if not _pip((cx, cy), O) or any(_pip((cx, cy), h) for h in H):
-            continue
-        keep.append((a, b_, c))
-        for e in ((a, b_), (b_, c), (c, a)):
-            have.add(frozenset(e))
-    return keep, [v for k, v in E.items() if k not in have]
-
-
-def _seg_pts(path, w, xd, yd, nv):
-    """Точки на рёбрах контура (середины отрезков и дуг) в мире на высоте w — для выбора рёбер solid.chamfer / solid.fillet."""
-    out = []
-    for s in path.segs:
-        if s[0] == 'L':
-            p = ((s[1][0] + s[2][0]) / 2, (s[1][1] + s[2][1]) / 2)
-        elif s[0] == 'C':
-            p = (s[1][0] + s[2], s[1][1])
-        else:
-            a = (s[3] + s[4]) / 2
-            p = (s[1][0] + s[2] * math.cos(a), s[1][1] + s[2] * math.sin(a))
-        out.append([rd(p[0] * xd[k] + p[1] * yd[k] + w * nv[k]) for k in range(3)])
-    return out
-
-
-class Ctx2(Ctx):
-    """Ctx с телами-«плитами» (slab): контур + отверстия, у каждого кольца свой профиль кромки (фаски, скругления, зенковки).
-    SolidCraft: выдавливание контура, затем solid.fillet / solid.chamfer по рёбрам и solid.cone (cut) под зенковки — неудачи пишутся в self.sc_log, сетка от них не зависит.
-    Сетка: кольца контура смещаются к материалу на inset(h) по уровням h (общие для всех колец), торцы — триангуляция без новых точек,
-    у торца с кромкой — «полоса-охрана» шириной guard в плоскости торца: сглаживание нормалей в программе не размазывает тень по большим треугольникам."""
-
-    def __init__(self, work=WORK):
-        Ctx.__init__(self, work)
-        self.sc_log = []
-
-    def sc_try(self, what, fn, **kw):
-        try:
-            fn(**kw)
-            return True
-        except Exception as e:                       # noqa: BLE001 — уточнение формы в STEP, сетка строится независимо
-            self.sc_log.append('%s: %s' % (what, str(e)[:160]))
-            return False
-
-    def slab(self, name, nrm, off, dist, outer, holes=(), prof=None, hprof=None, flip=False, op='new', guard=0.2, frac=0.02,
-             sc_edges=None, mesh=True, step=2.5, caps='both'):
-        """Плита: outer / holes — Path; prof — профиль наружного кольца [(h, inset)], h от начальной грани (off) по ходу выдавливания;
-        hprof — один профиль для всех отверстий или список по отверстиям. sc_edges: [(вид 'fillet'|'chamfer', размер, 'top'|'bot', индекс кольца)]."""
-        self.prism(name, nrm, off, dist, outer, holes, flip=flip, op=op, mesh=False)
-        xd, yd = PL[nrm]
-        nv = cross(xd, yd)
-        sg = -1 if flip else 1
-        for kind, size, side, ri in (sc_edges or []):
-            w = off + sg * (dist if side == 'top' else 0)
-            path = outer if ri == 0 else holes[ri - 1]
-            pts = _seg_pts(path, w, xd, yd, nv)
-            if kind == 'fillet':
-                self.sc_try('fillet ' + name, self.d.cmd.solid.fillet, edges=pts, radius=rd(size))
-            else:
-                self.sc_try('chamfer ' + name, self.d.cmd.solid.chamfer, edges=pts, distance=rd(size))
-        if mesh:
-            self.mesh_slab(name, nrm, off, dist, outer, holes, prof, hprof, flip, guard, frac, step, caps)
-
-    def mesh_slab(self, name, nrm, off, dist, outer, holes=(), prof=None, hprof=None, flip=False, guard=0.2, frac=0.02, step=2.5, caps='both'):
-        """caps: 'both' | 'top' (только торец h = dist) | 'bot' (только h = 0) | 'none' — скрытые торцы (стык слоёв одного тела, грань у стены) не строятся."""
-        xd, yd = PL[nrm]
-        nv = cross(xd, yd)
-        s = -1 if flip else 1
-        prof = prof or [(0.0, 0.0), (dist, 0.0)]
-        if hprof is None or (hprof and isinstance(hprof[0], tuple)):
-            hp = [hprof or [(0.0, 0.0), (dist, 0.0)]] * len(holes)
-        else:
-            hp = list(hprof)
-        O0 = outer.pts(frac)
-        if area2(O0) < 0:
-            O0 = O0[::-1]
-        H0 = []
-        for h in holes:
-            q = h.pts(frac)
-            if area2(q) > 0:
-                q = q[::-1]
-            H0.append(q)
-        profs = [prof] + hp
-        hs = sorted(set(round(h, 6) for p in profs for h, i in p))
-        hs = [h for h in hs if -1e-9 <= h <= dist + 1e-9]
-        if hs[0] > 1e-9:
-            hs = [0.0] + hs
-        if hs[-1] < dist - 1e-9:
-            hs.append(dist)
-
-        def W(p, w):
-            return tuple(p[0] * xd[k] + p[1] * yd[k] + w * nv[k] for k in range(3))
-        base_rings = [subdiv_ring(r, step) for r in [O0] + H0]
-        for attempt in range(40):
-            capl, bad = [], []
-            for lev, sgn in ((0, -1), (len(hs) - 1, 1)):
-                if caps == 'none' or (caps == 'top' and lev == 0) or (caps == 'bot' and lev != 0):
-                    continue
-                h = hs[lev]
-                rings = []
-                for r, p in zip(base_rings, profs):
-                    ins = prof_at(p, h)
-                    g = guard if abs(ins) > 1e-9 or abs(prof_at(p, hs[1 if lev == 0 else -2]) - ins) > 1e-9 else 0.0
-                    rings.append((offset_ring(r, ins), offset_ring(r, ins + g) if g else None))
-                inner = [b if b is not None else a for a, b in rings]
-                T, miss = tri_missing(inner)
-                bad += miss
-                capl.append((h, sgn, rings, inner, T))
-            if not bad:
-                break
-            # дробим только пропавшие рёбра (середина), остальные кольца не трогаем
-            cut = {}
-            for ri, i in bad:
-                cut.setdefault(ri, set()).add(i)
-            for ri, ids in cut.items():
-                r = base_rings[ri]
-                out = []
-                for i in range(len(r)):
-                    out.append(r[i])
-                    if i in ids:
-                        j = (i + 1) % len(r)
-                        out.append(((r[i][0] + r[j][0]) / 2, (r[i][1] + r[j][1]) / 2))
-                base_rings[ri] = out
-        else:
-            raise ValueError('mesh_slab: торец не триангулируется ' + name)
-        B = self.M.body(name)
-        for h, sgn, rings, inner, T in capl:                 # торцы
-            w = off + s * h
-            nexp = tuple(sgn * s * v for v in nv)
-            flat = [p for r in inner for p in r]
-            base = len(B[0])
-            B[0].extend(W(p, w) for p in flat)
-            for a, b, c in T:
-                Mesh.tri(B, base + a, base + b, base + c, nexp)
-            for (a_r, g_r) in rings:                         # полоса-охрана в плоскости торца
-                if g_r is None:
-                    continue
-                m = len(a_r)
-                b0 = len(B[0])
-                for i in range(m):
-                    B[0].append(W(a_r[i], w)); B[0].append(W(g_r[i], w))
-                for i in range(m):
-                    j = (i + 1) % m
-                    Mesh.tri(B, b0 + 2 * i, b0 + 2 * j, b0 + 2 * j + 1, nexp)
-                    Mesh.tri(B, b0 + 2 * i, b0 + 2 * j + 1, b0 + 2 * i + 1, nexp)
-        for r, p in zip(base_rings, profs):                  # стенки по уровням своего профиля кольца
-            m = len(r)
-            hs = sorted(set([0.0, dist] + [round(h, 6) for h, i in p if 1e-9 < h < dist - 1e-9]))
-            lv = [offset_ring(r, prof_at(p, h)) for h in hs]
-            for li in range(len(hs) - 1):
-                w0, w1 = off + s * hs[li], off + s * hs[li + 1]
-                base = len(B[0])
-                for i in range(m):
-                    B[0].append(W(lv[li][i], w0)); B[0].append(W(lv[li + 1][i], w1))
-                for i in range(m):
-                    j = (i + 1) % m
-                    dx, dy = r[j][0] - r[i][0], r[j][1] - r[i][1]
-                    nu = (dy, -dx)                           # от материала (вправо от хода)
-                    di = prof_at(p, hs[li + 1]) - prof_at(p, hs[li])
-                    dh = hs[li + 1] - hs[li]
-                    L = math.hypot(*nu) or 1
-                    nn = (nu[0] / L * dh, nu[1] / L * dh, s * di)   # наклон стенки: inset растёт по ходу — нормаль к торцу
-                    nexp = tuple(nn[0] * xd[k] + nn[1] * yd[k] + nn[2] * nv[k] for k in range(3))
-                    a0, a1, b0, b1 = base + 2 * i, base + 2 * i + 1, base + 2 * j, base + 2 * j + 1
-                    if math.dist(B[0][a0], B[0][a1]) < 1e-9 and math.dist(B[0][b0], B[0][b1]) < 1e-9:
-                        continue
-                    Mesh.tri(B, a0, b0, b1, nexp)
-                    Mesh.tri(B, a0, b1, a1, nexp)
-
-
-    def lathe_vis(self, name, ax, c, prof, vis, segs=None, op='new', frac=0.02):
-        """Тело вращения: SolidCraft — по замкнутому профилю prof [(r, s)]; сетка — только видимая поверхность по ломаной vis [(r, s)]
-        (наружу — вправо от хода в плоскости (r, s)): скрытые торцы колен у подшипников, внутренние стенки колец не строятся."""
-        self.lathe(name, ax, c, prof, segs, op=op, mesh=False, frac=frac)
-        N = segs or seg_for(max(r for r, s in vis), frac)
-        u_dir, v_dir = {'X': ([0, 1, 0], [1, 0, 0]), 'Y': ([0, 0, 1], [0, 1, 0]), 'Z': ([1, 0, 0], [0, 0, 1])}[ax]
-        w_dir = cross(u_dir, v_dir)
-        B = self.M.body(name)
-        base = len(B[0])
-        for (r, s) in vis:
-            for k in range(N):
-                t = 2 * math.pi * k / N
-                B[0].append(tuple(c[i] + r * math.cos(t) * u_dir[i] + r * math.sin(t) * w_dir[i] + s * v_dir[i] for i in range(3)))
-        for i in range(len(vis) - 1):
-            (r0, s0), (r1, s1) = vis[i], vis[i + 1]
-            nr, ns = s1 - s0, -(r1 - r0)
-            for k in range(N):
-                k2 = (k + 1) % N
-                a0, a1, b0, b1 = base + i * N + k, base + i * N + k2, base + (i + 1) * N + k, base + (i + 1) * N + k2
-                tm = 2 * math.pi * (k + 0.5) / N
-
 # ================================================================ fh1: кромки без булевых операций (слои по толщине)
 # Одно кольцо контура = ломаная с материалом слева (наружный контур против часовой, отверстия по часовой). Профиль кромки кольца —
 # список уровней [(w, inset)] снизу вверх: inset > 0 — смещение кольца в материал (фаска, скругление, зенковка). Стенки — полосы между
@@ -1022,14 +559,119 @@ def mesh_volume(V, T):
     return s / 6.0
 
 
+
+# ================================================================ fl1: плиты с кромками (фаска / скругление / зенковка) без прореживания
+def ring_offset_miter(ring, d):
+    """Вариант fl1 (митра не длиннее 2·d; ring_offset — вариант fh1 с другим ограничением острых углов). Смещение замкнутой ломаной на d влево от хода (у наружного контура против часовой и у отверстия по часовой это — внутрь материала).
+    Вершины сдвигаются по биссектрисе соседних звеньев (митра, не длиннее 2·d)."""
+    if abs(d) < 1e-12:
+        return list(ring)
+    n = len(ring)
+    out = []
+    for i in range(n):
+        p0, p1, p2 = ring[i - 1], ring[i], ring[(i + 1) % n]
+        e1 = (p1[0] - p0[0], p1[1] - p0[1]); e2 = (p2[0] - p1[0], p2[1] - p1[1])
+        l1 = math.hypot(*e1) or 1.0; l2 = math.hypot(*e2) or 1.0
+        n1 = (-e1[1] / l1, e1[0] / l1); n2 = (-e2[1] / l2, e2[0] / l2)
+        bx, by = n1[0] + n2[0], n1[1] + n2[1]
+        bl = math.hypot(bx, by)
+        if bl < 1e-9:
+            bx, by, bl = n1[0], n1[1], 1.0
+        bx, by = bx / bl, by / bl
+        k = 1.0 / max(0.5, bx * n1[0] + by * n1[1])
+        out.append((p1[0] + bx * d * k, p1[1] + by * d * k))
+    return out
+
+
+def edge_profile(w0, w1, bot=None, top=None, nf=3):
+    """Профиль кромки по толщине: список (w, inset). bot / top — None | ('c', d) фаска | ('f', r) скругление (nf звеньев) у грани w0 / w1."""
+    def part(tr):
+        if not tr:
+            return [(0.0, 0.0)]
+        if tr[0] == 'c':
+            return [(0.0, tr[1]), (tr[1], 0.0)]
+        r = tr[1]
+        return [(r * (1 - math.cos(math.pi / 2 * k / nf)), r * (1 - math.sin(math.pi / 2 * k / nf))) for k in range(nf + 1)]
+    lo = [(w0 + a, i) for a, i in part(bot)]
+    hi = [(w1 - a, i) for a, i in part(top)][::-1]
+    if hi[0][0] - lo[-1][0] < 1e-9:          # кромки сошлись (полное скругление) — общий уровень один
+        hi = hi[1:]
+    return lo + hi
+
+
+def seg_mid(s):
+    """Точка на звене контура (середина отрезка / дуги, точка окружности) — для выбора кромки в SolidCraft."""
+    if s[0] == 'L':
+        return ((s[1][0] + s[2][0]) / 2, (s[1][1] + s[2][1]) / 2)
+    if s[0] == 'C':
+        return (s[1][0] + s[2], s[1][1])
+    a = (s[3] + s[4]) / 2
+    return (s[1][0] + s[2] * math.cos(a), s[1][1] + s[2] * math.sin(a))
+
+
+def triangulate_lazy(outer, holes):
+    """Как triangulate, но сначала без дробления рёбер (нет T-стыков со стенками), затем с шагом 40 … 1,25."""
+    last = None
+    for sp in (1e9, 40.0, 20.0, 10.0, 5.0, 2.5, 1.25):
+        try:
+            import numpy as np
+            from scipy.spatial import Delaunay
+            P, E = [], set()
+            for ring in [outer] + list(holes):
+                m = len(ring); idx = []
+                for i in range(m):
+                    a, b = ring[i], ring[(i + 1) % m]
+                    k = max(1, math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / sp))
+                    for t in range(k):
+                        idx.append(len(P)); P.append((a[0] + (b[0] - a[0]) * t / k, a[1] + (b[1] - a[1]) * t / k))
+                for i in range(len(idx)):
+                    E.add(frozenset((idx[i], idx[(i + 1) % len(idx)])))
+            tri = Delaunay(np.array(P))
+            have, keep = set(), []
+            for sidx in tri.simplices:
+                a, b, c = (int(v) for v in sidx)
+                cx, cy = (P[a][0] + P[b][0] + P[c][0]) / 3, (P[a][1] + P[b][1] + P[c][1]) / 3
+                if not _pip((cx, cy), outer) or any(_pip((cx, cy), h) for h in holes):
+                    continue
+                if abs((P[b][0] - P[a][0]) * (P[c][1] - P[a][1]) - (P[b][1] - P[a][1]) * (P[c][0] - P[a][0])) < 1e-9:
+                    continue
+                keep.append((a, b, c))
+                for e in ((a, b), (b, c), (c, a)):
+                    have.add(frozenset(e))
+            if E <= have:
+                return P, keep
+        except Exception as e:      # вырожденный набор точек — пробуем мельче
+            last = e
+    raise ValueError('триангуляция не сошлась: %s' % last)
+
+
+def plane_frame(key, xd, yd):
+    """Завести произвольную плоскость эскиза (ключ для prism / slab): мир = u·xd + v·yd + w·(xd × yd)."""
+    PL[key] = (list(xd), list(yd))
+    return key
+
+
+
 class Ctx2(Ctx):
-    """Контекст fh1: к призмам и телам вращения Ctx добавлены плиты с профилем кромок (slab), тела вращения по контуру с дугами (turn),
-    сверка объёма сетки с телом SolidCraft (check). Q — вторая, замкнутая сетка (все торцы) только для сверки объёмов."""
+    """Контекст плит и тел вращения — единый для fh1 и fl1 (после слияния веток).
+    slab — два вида вызова, различаются по аргументам:
+      fl1:  slab(name, nrm, w0, w1, outer, holes=(), bot=, top=, hbot=, htop=, caps=, op=, guard=, frac=, nf=, solid=, walls=)  — кромки ('c', d) / ('f', r);
+            в SolidCraft кромки делают solid.chamfer / solid.fillet, в сетке — слои (edge_profile); замечания — self.warn;
+      fh1:  slab(name, nrm, outer, holes=(), profs=, w=(w0, w1), caps=, op=, sc=, edges=, n=, spacing=, mesh=, under=)  — профили кромок edge_prof;
+            замечания — self.log, вторая замкнутая сетка Q и сверка объёмов check().
+    Признак fl1 — третий позиционный аргумент число или ключ w0=; иначе fh1. Остальное: turn (тело вращения по контуру с дугами), grid, check, save."""
 
     def __init__(self, work=WORK):
         super().__init__(work)
-        self.Q = Mesh()
-        self.log = []
+        self.warn = []                  # fl1: кромки, не построенные в SolidCraft
+        self.Q = Mesh()                 # fh1: вторая, замкнутая сетка для сверки объёмов
+        self.log = []                   # fh1: журнал SolidCraft
+
+    def slab(self, name, nrm, *args, **kw):
+        """Плита: вид вызова fl1 (w0, w1, outer …) или fh1 (outer, holes, profs= …) — см. docstring класса."""
+        if 'w0' in kw or (args and isinstance(args[0], (int, float))):
+            return self._slab_fl(name, nrm, *args, **kw)
+        return self._slab_fh(name, nrm, *args, **kw)
 
     def _w(self, nrm):
         xd, yd = PL[nrm]
@@ -1037,7 +679,7 @@ class Ctx2(Ctx):
         return xd, yd, nv, (lambda p, w: (p[0] * xd[0] + p[1] * yd[0] + w * nv[0], p[0] * xd[1] + p[1] * yd[1] + w * nv[1], p[0] * xd[2] + p[1] * yd[2] + w * nv[2]))
 
     # ------------------------------------------------------------ плита
-    def slab(self, name, nrm, outer, holes=(), profs=None, w=None, caps=(True, True), op='new', sc=True, edges=None, n=None, spacing=40.0, mesh=True, under=None):
+    def _slab_fh(self, name, nrm, outer, holes=(), profs=None, w=None, caps=(True, True), op='new', sc=True, edges=None, n=None, spacing=40.0, mesh=True, under=None):
         """Плита: контур outer и отверстия holes (Path) в плоскости с нормалью nrm; profs — профили кромок по кольцам (edge_prof), один на все
         или список [наружный, отверстие 1, …]; w = (w0, w1) — если профилей нет. caps — строить ли нижний / верхний торец в сетке Контура
         (скрытые торцы не строятся). edges — обработка кромок в SolidCraft: список (кольцо, 'top' | 'bot', ('c', a[, b]) | ('f', r)).
@@ -1210,8 +852,6 @@ class Ctx2(Ctx):
                 else:
                     Mesh.tri(B, a0, a1, b1, nexp); Mesh.tri(B, a0, b1, b0, nexp)
 
-
-
     def check(self, tol=0.02, only=None):
         """Сверка объёмов: тело SolidCraft против замкнутой сетки Q (составные тела с наложением частей в сетке дают завышение — помечаются)."""
         sv = self.sc_volume()
@@ -1231,87 +871,7 @@ class Ctx2(Ctx):
         if self.log:
             print('ЖУРНАЛ SolidCraft:\n  ' + '\n  '.join(self.log))
 
-        k = 1.0 / max(0.5, bx * n1[0] + by * n1[1])
-        out.append((p1[0] + bx * d * k, p1[1] + by * d * k))
-    return out
-
-
-def edge_profile(w0, w1, bot=None, top=None, nf=3):
-    """Профиль кромки по толщине: список (w, inset). bot / top — None | ('c', d) фаска | ('f', r) скругление (nf звеньев) у грани w0 / w1."""
-    def part(tr):
-        if not tr:
-            return [(0.0, 0.0)]
-        if tr[0] == 'c':
-            return [(0.0, tr[1]), (tr[1], 0.0)]
-        r = tr[1]
-        return [(r * (1 - math.cos(math.pi / 2 * k / nf)), r * (1 - math.sin(math.pi / 2 * k / nf))) for k in range(nf + 1)]
-    lo = [(w0 + a, i) for a, i in part(bot)]
-    hi = [(w1 - a, i) for a, i in part(top)][::-1]
-    if hi[0][0] - lo[-1][0] < 1e-9:          # кромки сошлись (полное скругление) — общий уровень один
-        hi = hi[1:]
-    return lo + hi
-
-
-def seg_mid(s):
-    """Точка на звене контура (середина отрезка / дуги, точка окружности) — для выбора кромки в SolidCraft."""
-    if s[0] == 'L':
-        return ((s[1][0] + s[2][0]) / 2, (s[1][1] + s[2][1]) / 2)
-    if s[0] == 'C':
-        return (s[1][0] + s[2], s[1][1])
-    a = (s[3] + s[4]) / 2
-    return (s[1][0] + s[2] * math.cos(a), s[1][1] + s[2] * math.sin(a))
-
-
-def triangulate_lazy(outer, holes):
-    """Как triangulate, но сначала без дробления рёбер (нет T-стыков со стенками), затем с шагом 40 … 1,25."""
-    last = None
-    for sp in (1e9, 40.0, 20.0, 10.0, 5.0, 2.5, 1.25):
-        try:
-            import numpy as np
-            from scipy.spatial import Delaunay
-            P, E = [], set()
-            for ring in [outer] + list(holes):
-                m = len(ring); idx = []
-                for i in range(m):
-                    a, b = ring[i], ring[(i + 1) % m]
-                    k = max(1, math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / sp))
-                    for t in range(k):
-                        idx.append(len(P)); P.append((a[0] + (b[0] - a[0]) * t / k, a[1] + (b[1] - a[1]) * t / k))
-                for i in range(len(idx)):
-                    E.add(frozenset((idx[i], idx[(i + 1) % len(idx)])))
-            tri = Delaunay(np.array(P))
-            have, keep = set(), []
-            for sidx in tri.simplices:
-                a, b, c = (int(v) for v in sidx)
-                cx, cy = (P[a][0] + P[b][0] + P[c][0]) / 3, (P[a][1] + P[b][1] + P[c][1]) / 3
-                if not _pip((cx, cy), outer) or any(_pip((cx, cy), h) for h in holes):
-                    continue
-                if abs((P[b][0] - P[a][0]) * (P[c][1] - P[a][1]) - (P[b][1] - P[a][1]) * (P[c][0] - P[a][0])) < 1e-9:
-                    continue
-                keep.append((a, b, c))
-                for e in ((a, b), (b, c), (c, a)):
-                    have.add(frozenset(e))
-            if E <= have:
-                return P, keep
-        except Exception as e:      # вырожденный набор точек — пробуем мельче
-            last = e
-    raise ValueError('триангуляция не сошлась: %s' % last)
-
-
-def plane_frame(key, xd, yd):
-    """Завести произвольную плоскость эскиза (ключ для prism / slab): мир = u·xd + v·yd + w·(xd × yd)."""
-    PL[key] = (list(xd), list(yd))
-    return key
-
-
-class Ctx2(Ctx):
-    """Ctx + плита с обработанными кромками: одно описание даёт тело SolidCraft (extrude + fillet / chamfer) и сетку слоями (без прореживания)."""
-
-    def __init__(self, work=WORK):
-        super().__init__(work)
-        self.warn = []
-
-    def slab(self, name, nrm, w0, w1, outer, holes=(), bot=None, top=None, hbot=None, htop=None, caps=(True, True), op='new',
+    def _slab_fl(self, name, nrm, w0, w1, outer, holes=(), bot=None, top=None, hbot=None, htop=None, caps=(True, True), op='new',
              guard=0.18, frac=0.02, nf=3, solid=True, walls=True):
         """Плита между уровнями w0 < w1 вдоль нормали плоскости nrm. bot / top — кромка наружного контура у грани w0 / w1: None | ('c', d) | ('f', r);
         hbot / htop — то же для отверстий: одно значение на все или словарь {номер отверстия: кромка} (фаска у отверстия = зенковка).
@@ -1367,10 +927,10 @@ class Ctx2(Ctx):
             g0 = guard if prof[0][1] > 1e-9 else 0.0
             g1 = guard if prof[-1][1] > 1e-9 else 0.0
             if g0:
-                lv.append((ring_offset(ring, prof[0][1] + g0), prof[0][0]))
-            lv += [(ring_offset(ring, ins), w) for w, ins in prof]
+                lv.append((ring_offset_miter(ring, prof[0][1] + g0), prof[0][0]))
+            lv += [(ring_offset_miter(ring, ins), w) for w, ins in prof]
             if g1:
-                lv.append((ring_offset(ring, prof[-1][1] + g1), prof[-1][0]))
+                lv.append((ring_offset_miter(ring, prof[-1][1] + g1), prof[-1][0]))
             capr[0].append(lv[0][0]); capr[1].append(lv[-1][0])
             if not walls:
                 continue

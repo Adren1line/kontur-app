@@ -3,10 +3,11 @@
 // instruction of the maker HH-2 and the owner); the jamb of the hidden frame is as thick as the pocket of the frame (HINGE_MILL, the
 // scheme of the mortise of the maker: 27) + 3 at the least (frameForHinges), in the plan and in 3D alike; the links are drawn in an
 // open door, each turned round its axis in the frame to its axis on the moving half (the four-bar of `meta.kin.links`: the lengths
-// kept), from 30° on (folded, not drawn, below it); nothing pierces the leaf or the frame at 0 … 110°, the leaf does not go into the
-// frame, the links go through no other part of the hinge at 0, 10 … 110° (mz4: by the vertices and by the volume of the links against the
-// closed solids of the parts, tests/fixtures/morelli-hh-solids.json — the meshes of the model itself are open, their hidden faces are not
-// built; below 30° the links are folded, not drawn); the drawing set takes the numbers of HINGE_MILL (the scheme of the maker), not the `meta.cut` of the model.
+// kept), from 10° on (mz5, the owner 2026-12-15: the axes of the links lie deep in the bodies — `meta.kin.showFrom`; folded, not drawn,
+// below it); nothing pierces the leaf or the frame at 0 … 110°, the leaf does not go into the frame, the links go through no other part
+// of the hinge at 0, 5, 10 … 110° (mz4: by the vertices and by the volume of the links against the closed solids of the parts,
+// tests/fixtures/morelli-hh-solids.json — the meshes of the model itself are open, their hidden faces are not built), the four-bar does
+// not jam (the angle between the links is not less than `meta.kin.minLinkAngle` at 10 … 110°), the hump of the links is 9,7; the drawing set takes the numbers of HINGE_MILL (the scheme of the maker), not the `meta.cut` of the model.
 setTimeout(async () => {
   try {
     const path = require('path');
@@ -185,7 +186,22 @@ setTimeout(async () => {
 
     // 3. the links by the four-bar: drawn when open, the lengths kept, their ends on the axes of the moving half, turned by the angle
     const links = rec.meta.kin.links;
-    ok(links && links.length === 2 && links[0].L === 29.7 && links[1].L === 34.9, 'meta.kin.links: 29,7 and 34,9');
+    ok(links && links.length === 2 && links[0].L === 27.94 && links[1].L === 27.704, 'meta.kin.links: 27,94 and 27,704');
+    // mz5: the axes lie deep in the bodies (z −3 … −10, inside the bodies 22 wide), the length of a link is the distance of its axes
+    for (const lk of links) {
+      ok(Math.abs(Math.hypot(lk.b[0] - lk.a[0], lk.b[2] - lk.a[2]) - lk.L) < 0.001, lk.part + ': L is the distance of its axes');
+      ok(lk.a[2] <= -3 && lk.a[2] >= -10 && lk.b[2] <= -3 && lk.b[2] >= -10, lk.part + ': the axes are deep in the bodies: ' + lk.a[2] + ' / ' + lk.b[2]);
+      ok(lk.a[0] > -29.5 + 2.7 && lk.a[0] < -7.5 - 2.7 && lk.b[0] > 7.5 + 2.7 && lk.b[0] < 29.5 - 2.7, lk.part + ': the eyes are inside the bodies');
+    }
+    const SHOW = rec.meta.kin.showFrom, GMIN = rec.meta.kin.minLinkAngle;
+    ok(SHOW === 10 && GMIN >= 20, 'the links are drawn from 10°, the margin of the four-bar ' + GMIN + '°');
+    // the look of the drawing is kept: the hump of the links 9,7 over the face, the pocket of the links 9,5 deep, the links 16 wide
+    {
+      const b1 = pbox(['link1']), b2 = pbox(['link2']), bu = pbox(['bodyLU', 'bodyRU']);
+      ok(Math.abs(b1[1][2] - 9.7) < 0.01 && Math.abs(b2[1][2] - 9.7) < 0.01 && rec.meta.humpH === 9.7, 'the hump of the links 9,7: ' + b1[1][2] + ' / ' + b2[1][2]);
+      ok(Math.abs(b1[1][1] - b1[0][1] - 16) < 0.01 && Math.abs(b2[1][1] - b2[0][1] - 16) < 0.01, 'the links 16 wide');
+      ok(b1[0][2] > -9.5 && b2[0][2] > -9.5 && Math.abs(bu[0][2] + 14) < 0.01, 'the links lie in the pocket as it was (no deeper cavity)');
+    }
     const kinAt = a => {
       d.cfg.open = a;
       changed();
@@ -297,7 +313,8 @@ setTimeout(async () => {
       }
       return [n, hit];
     };
-    for (const a of [0, 10, 20, 30, 40, 45, 50, 60, 65, 70, 80, 90, 100, 110]) {
+    let gMin = 1e9, gAt = 0;
+    for (let a = 0; a <= 110; a += 5) {
       const { l, plan } = kinAt(a);
       const ms = build(d);
       const bad = clash(ms, 0.3);
@@ -308,8 +325,8 @@ setTimeout(async () => {
       for (const m of ms.filter(m => m.tag === 'Полотно' && m.lod !== 'f'))
         for (let i = 0; i < m.pos.length; i += 3) if (F.deep([m.pos[i], m.pos[i + 1], m.pos[i + 2]], 0.3)) lf++;
       ok(!lf, a + '°: the leaf does not go into the frame: ' + lf);
-      ok(a < 30 || (plan.kin && plan.kin.show), a + '°: the links are drawn');
-      if (a < 30) {
+      ok(a < SHOW || (plan.kin && plan.kin.show), a + '°: the links are drawn');
+      if (a < SHOW) {
         // folded: the links and their axes are not in the door at all — nothing of them can go through the bodies or the plates
         ok(!plan.kin || !plan.kin.show, a + '°: the links are folded (not drawn)');
         ok(!ms.some(m => m.hw && /Звено петли|Ось шарнира звена/.test(m.tag)), a + '°: no mesh of a link or of its axis in the door');
@@ -321,6 +338,31 @@ setTimeout(async () => {
         ok(!n, a + '°: ' + lk.part + ' goes through no other part of the hinge: ' + n + ' ' + JSON.stringify(hit));
       });
       ok(ms.some(m => m.hw && /Звено петли/.test(m.tag)), a + '°: the meshes of the links are in the door');
+      // the margin of the four-bar: the angle between the lines of the links (parallel links — the dead point of a leaf-driven four-bar)
+      const k = plan.kin.per[0];
+      const u = [0, 1].map(i => [k.E[i][0] - k.A[i][0], k.E[i][1] - k.A[i][1]]);
+      const g = (Math.asin(Math.min(1, Math.abs(u[0][0] * u[1][1] - u[0][1] * u[1][0]) / (links[0].L * links[1].L))) * 180) / Math.PI;
+      if (g < gMin) (gMin = g), (gAt = a);
+      ok(g >= GMIN, a + '°: the four-bar is far from jamming: the links ' + g.toFixed(1) + '° apart (not less than ' + GMIN + '°)');
+      if (a === 10) {
+        // the shift of the leaf where the links appear: along the wall from the hinge jamb and across it
+        const T = plan.kin.shift;
+        ok(Math.abs(T[0] - 16.43) < 0.05 && Math.abs(T[1] + 0.7) < 0.05, '10°: the shift of the leaf 16,43 / −0,70: ' + T.map(v => v.toFixed(2)));
+      }
+      // the leaf goes no further out of the wall and along it than before mz5 (13,05 and 20,45)
+      ok(plan.kin.shift[1] <= 1.3 && plan.kin.shift[0] <= 16.5, a + '°: the shift of the leaf is within its limits: ' + plan.kin.shift.map(v => v.toFixed(2)));
+    }
+    ok(gMin >= GMIN && gMin < GMIN + 0.2, 'the least angle between the links ' + gMin.toFixed(2) + '° at ' + gAt + '° is the margin of the data');
+    {
+      // the threshold itself: 9,9° — folded, 10° — drawn; a model without `showFrom` keeps 30°
+      ok(!kinAt(9.9).plan.kin.show && kinAt(10).plan.kin.show, 'the links appear at 10°');
+      const sf = rec.meta.kin.showFrom;
+      delete rec.meta.kin.showFrom;
+      try {
+        ok(!kinAt(29).plan.kin.show && kinAt(30).plan.kin.show, 'a model without showFrom: from 30°');
+      } finally {
+        rec.meta.kin.showFrom = sf;
+      }
     }
     {
       // the control of the check itself: a link turned 3 rad further (back into its own half) goes through the bodies and is caught

@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Контур CAD</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-ZFEhkOjFTYAqMjgdqSdeN2gfwH+p16oLeaor7hYIOV4=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VwZPIyNXcq1eglV36XULjdJdRs5jvtdKc8NunwA+2w8=' 'sha256-4TnI2VECCl/FXPs9bYz2AXOlkM2a/XtaMSIrPJLYW1I=' 'sha256-NnF+TjdxwNBfAPVr/fRQnH//3iHlNpSMWfWlIFspfpE=' 'sha256-fxi7Bp8Lj1MpnS2+1VxWtjtjuBAYAhnNNqcqzWXs6Xk=' 'sha256-QTDwhz5I9z/Y8Sq+e79XnKz5U368GwXGROZG47UYKN4=' 'sha256-ue5mQ4PtH7Zo3bhmHDjbkwq9QgtI2aqRFnngOoSNM5o=' 'sha256-i+DKBWuwxFUbyQY4HY7AZ4rC3sYU8hWzp4v86AYWGMw=' 'sha256-xBvKqJ9dqWRpGZkr3Kvt+riUz8eeFI0eiDaHD7twYG4=' 'sha256-df0XuOJN3qeP2U74TPgenwxQqpjWSr1ksB90yAkeN+Q=' 'sha256-WQu2xWpSauQSXtZQnDb358DsO83ecQABg3cv4mLg38U=' 'sha256-mFLuL86DjQLpOZHjlTSiv7rJfUFo/d2wa2CUgo4fdfU=' 'sha256-M54t3LDxRT26bFGriOqxEl6A8bJOYUsiKUmU66Agbng=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'self' https://api.anthropic.com blob: data: https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.7.9/; worker-src blob:; frame-src 'self' blob: about:; base-uri 'none'; form-action 'none'">
 <style id="kloadCss">
 /* start-up screen (#kload) and the mark of the program: painted before any script, so the page never shows the bare frame of the interface; uikit/progress.js loaderDone() ends it */
 html:not([data-kready]){background:#2a2a2a}
@@ -13892,7 +13892,7 @@ html body.mode-spec #app #spec {
 <div id="kload" role="progressbar" aria-label="Загрузка программы Контур" aria-busy="true"><div class="kl-in">
   <span class="kl-mark" aria-hidden="true"><i class="kl-a"></i><i class="kl-c"></i><i class="kl-b"></i><i class="kl-d"></i><i class="kl-mk"></i></span>
   <div class="kl-name">КОНТУР</div>
-  <div class="kl-ver">v59.227</div>
+  <div class="kl-ver">v59.228</div>
   <div class="kl-bar"><i></i></div>
   <div class="kl-err" hidden role="alert"><p>Программа не загрузилась.</p><p class="kl-why"></p><button type="button" class="kl-re">Обновить</button></div>
 </div></div>
@@ -21058,7 +21058,7 @@ d.querySelector('#kload .kl-re').addEventListener('click',function(){location.re
  * Environment: DOM handles of the main canvas and command input, colour constants, math constants.
  */
 /** Version of the program (shown in «Справка → О программе» and on the logo). */
-const APP_VER = '59.227';
+const APP_VER = '59.228';
 /** Input scale: pick and snap radii in px are multiplied by k (touch screens — larger). */
 const INPUT = { k: 1 };
 const TAU = Math.PI * 2,
@@ -170028,9 +170028,15 @@ const CUT_THRU = 400;
 /**
  * The angle of the leaf, °, from which the leaf of a door with a concealed hinge of links (`meta.kin.links`) goes as the coupler
  * of the four-bar and the links are drawn; below it the leaf comes to the four-bar smoothly from its closed place and the
- * links stay folded in the bodies (not drawn): the simplified four-bar of the model does not close (its axes lie on the face).
+ * links stay folded in the bodies (not drawn): the simplified four-bar of a model does not close. The default for a model that
+ * does not give its own angle `meta.kin.showFrom` (Morelli HH: 10 — its axes lie deep in the bodies, mz5).
  */
 const KIN_IN = 30;
+/** The angle of the leaf, °, from which the links of a hinge model are drawn: `meta.kin.showFrom` of the record, else KIN_IN. */
+const kinInOf = rec => {
+  const v = rec && rec.meta && rec.meta.kin && +rec.meta.kin.showFrom;
+  return v > 0 ? v : KIN_IN;
+};
 /** Smooth step 0 → 1 with flat ends (t in 0..1). */
 const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
 
@@ -170225,8 +170231,9 @@ function hingeKinAt(rec, pl, l, a) {
   if (!(a > 0)) return null;
   const k = hingeKinOf(rec, pl, l, a);
   if (!k) return null;
-  const w = a >= KIN_IN ? 1 : smoother(a / KIN_IN);
-  return { show: a >= KIN_IN, w, shift: [k.T[0] * w, k.T[1] * w], k };
+  const from = kinInOf(rec);
+  const w = a >= from ? 1 : smoother(a / from);
+  return { show: a >= from, w, shift: [k.T[0] * w, k.T[1] * w], k };
 }
 /**
  * The plan of the hardware models of one leaf: { hinge, lock, cyl } (each { rec, m, pl } or null), the cuts of the leaf and of the frame,
@@ -170294,7 +170301,7 @@ const partIds = (m, D, keep) => Object.keys(m.parts).filter(id => !(D.hide || []
 /**
  * Draws the hinge models of a plan: the fixed parts into the frame builder `mb`, the moving parts (`meta.kin.moving`) turned to the closed
  * door into the leaf builder `lm` (they turn with the leaf); the parts of `meta.door.hide` (links folded inside the bodies) are not drawn
- * in a closed door; in a door open by KIN_IN° and more the links of `meta.kin.links` are drawn into the frame builder, each turned
+ * in a closed door; in a door open by `meta.kin.showFrom`° (else KIN_IN°) and more the links of `meta.kin.links` are drawn into the frame builder, each turned
  * round its axis to its end on the moving half (the four-bar, hingeKinOf), with their axes.
  * @param {object} plan doorHwPlan
  * @param {object} mb the frame builder
@@ -191953,7 +191960,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 215760,
+    o: 217504,
     n: 42632
   },
   {
@@ -192267,7 +192274,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 258392,
+    o: 260136,
     n: 39044
   },
   {
@@ -192581,7 +192588,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 297436,
+    o: 299180,
     n: 39044
   },
   {
@@ -192895,7 +192902,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 336480,
+    o: 338224,
     n: 39044
   },
   {
@@ -203702,7 +203709,7 @@ const LIBMODELS = [
     def: false,
     file: 'morelli-hh.kmb',
     bbox: [-30.5, -55, -26, 30.5, 55, 9.7],
-    tris: 5793,
+    tris: 5985,
     parts: [
       'plateL',
       'plateR',
@@ -203764,10 +203771,10 @@ const LIBMODELS = [
         'средний вырез фланца (карман звеньев): по длине ±18,5 от середины, открыт к зазору, перемычка у дальней кромки 2',
         'левая карта: отверстия A Ø5 с зенковкой Ø10 (конус 90°); болты C в колодцах Ø10,5 — 3,3 от оси карты к наружной кромке, ±30,4; блок эксцентрика E в вырезе, эксцентрик 3,3 от оси, +9,7; окна защёлок накладок 2,4 × 3,2 на ±9,5 от оси, ±37,5',
         'правая карта: овалы B 4,5 × 7,5 с фаской 1 на оси отверстий (92); окна 9 × 9 с ползуном и отверстием F Ø3,5 на ±27,1; блок болта D в вырезе, болт 3,0 от оси, −10; окна защёлок 1,8 × 5 на ±9,5, ±37,5',
-        'звенья: ширина 16, проушины R2,7 вокруг осей Ø3,5 на z = 1,0; горб над лицевой плоскостью 9,7 (вид сбоку: 9,6–10,4), толщина под площадкой горба 6'
+        'звенья: ширина 16, проушины R2,7 вокруг осей Ø3,5 в кармане корпусов (оси — вычислено, mz5); горб над лицевой плоскостью 9,7 (вид сбоку: 9,6–10,4), толщина под площадкой горба 6'
       ],
       shape: {
-        note: 'форма не с размерных линий (оценка по схеме петли и фото семейства): фаска фланца 0,5; дно корпуса со скруглением R2, фаска ступени 0,6; головки болтов C, D, E — с внутренним шестигранником (на чертеже HH-4 того же семейства шестигранники видны; на чертеже HH-1/HH-2 — кружки); глубина кармана звеньев 9,5; звенья — литой профиль: проушины, горб с площадкой и выборка снизу, радиусы 1,6–3, фаски торцов 0,6, верхнее плечо у проушины — по окружности проушины R2,7 (mz4: плечо не задевает блоки при повороте звена); опорные щёки осей — условные',
+        note: 'форма не с размерных линий (оценка по схеме петли и фото семейства): фаска фланца 0,5; дно корпуса со скруглением R2, фаска ступени 0,6; головки болтов C, D, E — с внутренним шестигранником (на чертеже HH-4 того же семейства шестигранники видны; на чертеже HH-1/HH-2 — кружки); глубина кармана звеньев 9,5; звенья — литой профиль-арка (mz5): проушина в кармане, шейка 3,3–3,5, стойка, горб с площадкой и выборка снизу, радиусы 1–3, фаски торцов 0,6 — контур вписан в область, свободную при 10…110°; опорные щёки осей — условные',
         flangeChamfer: 0.5,
         bodyBottomFillet: 2,
         stepChamfer: 0.6,
@@ -203777,7 +203784,7 @@ const LIBMODELS = [
       notes: [
         'читаемость чертежа: на размерных линиях длины карт видно «110» и «105» (отношение 1 : 0,956 подтверждено по пикселям); в задании владельца — «110 / 116»: принято 110 и 105, значение 116 не подтверждено — уточнить',
         'схема петли показывает изделие без декоративных накладок (на общем виде накладки со стрелками закрывают фланцы): модель — без накладок, как схема; надписи и стрелки не смоделированы',
-        'кинематика модели — упрощённый плоский четырёхзвенник (оси звеньев на z = 1,0 над лицевой плоскостью, длины 29,7 и 34,9): у изделия оси звеньев утоплены в корпус и звеньев больше; опорные щёки осей в модели условные (части pin*)',
+        'кинематика модели — упрощённый плоский четырёхзвенник (mz5: оси звеньев в кармане корпусов, z = −3,0…−5,4, длины 27,94 и 27,7 — вычислено): у изделия звеньев больше; опорные щёки осей в модели условные (части pin*)',
         'теги частей прежние: bolt* — «Винт регулировки» (boltL1 / boltL2 — болты C, boltE — эксцентрик E, boltD — болт D, boltR1 / boltR2 — втулки отверстий F Ø3,5 с зенковкой), block* — «Блок регулировки» (blockR1 / blockR2 — ползуны окон F)',
         'схема врезки (коробка / полотно) на чертеже читается плохо: ширина паза 12 + 12 = 24 (вычислено по двум размерным линиям 12), длины и глубины — по габариту корпусов 110 / 105 и 26 / 25,5; остальные числа схемы — «уточнить»',
         'фото для сверки формы: Morelli HH-4 (то же семейство: 24 | 13 | 24, 110 / 105 / 92), 21vek.by, карточка hh4b_morelli, фото и чертёж DIMENSIONI (просмотрено 2026-12-14); фото именно HH-1 / HH-2 найти не удалось — уточнить'
@@ -203796,7 +203803,7 @@ const LIBMODELS = [
       },
       kin: {
         axis: {
-          p: [12.9, 0, 1],
+          p: [10.6, 0, -5.4],
           dir: [0, 1, 0]
         },
         fixed: ['plateL', 'bodyLU', 'bodyLD', 'blockL', 'boltL1', 'boltL2', 'boltE', 'link2', 'pin1L', 'pin2L'],
@@ -203814,32 +203821,34 @@ const LIBMODELS = [
           'pin2R'
         ],
         rotate: {
-          about: [4.9, 7.15, 0],
+          about: [-1.21, 0, 1.33],
           dir: [0, 1, 0],
-          deg: 90,
-          shift: [9.81, 0, 4.49]
+          deg: -90,
+          shift: [0, 0, 0]
         },
-        note: 'открытие 90°: правая карта с корпусом повёрнута на 90° и сдвинута так, что оба звена, повёрнутые вокруг своих осей в левой карте, сходятся на осях правой карты (четырёхзвенник в плоскости XZ, длины между осями 29,7 и 34,9 сохранены; решение вычислено); корпуса стоят под прямым углом',
+        note: 'открытие 90°: правая карта с корпусом повёрнута на 90° вокруг полюса `rotate.about` (ось Y; x → z) — так, что оба звена, повёрнутые вокруг своих осей в левой карте, сходятся на осях правой карты (четырёхзвенник в плоскости XZ, длины между осями 27,94 и 27,7 сохранены; решение вычислено по двери: ребро полотна — ось поворота, сдвиг полотна по четырёхзвеннику); корпуса стоят под прямым углом',
         links: [
           {
             part: 'link1',
             pins: ['pin1L', 'pin1R'],
-            a: [-12, 0, 1],
-            b: [17.7, 0, 1],
-            L: 29.7
+            a: [-10.6, 0, -4.5],
+            b: [17.3, 0, -3],
+            L: 27.94
           },
           {
             part: 'link2',
             pins: ['pin2L', 'pin2R'],
-            a: [-22, 0, 1],
-            b: [12.9, 0, 1],
-            L: 34.9
+            a: [-17, 0, -3],
+            b: [10.6, 0, -5.4],
+            L: 27.704
           }
         ],
         linksNote:
-          'звенья четырёхзвенника (центры осей — по геометрии щёк pin*: x = −12 / 17,7 и −22 / 12,9, z = 1,0; длины 29,7 и 34,9): ось `a` — в неподвижной половине (коробка), `b` — в подвижной (полотно); в двери звенья поворачиваются вокруг `a` по углу полотна (door-models.js hingeKinOf), в закрытой двери — сложены (не рисуются, meta.door.hide); проверка mz4 (2026-12-15) по замкнутым телам: при 30…110° звенья не ближе 0,5 мм к корпусам, картам, блокам и болтам — ходят в среднем вырезе фланцев (карман до z = −9,5), глубже карман не нужен; ниже 30° звенья не рисуются',
+          'звенья четырёхзвенника (mz5, 2026-12-15, правило владельца: оси в глубине корпусов, звенья видны с 10°): центры осей — в кармане звеньев корпусов (x = −10,6 / 17,3 и −17 / 10,6; z = −4,5 / −3,0 и −3,0 / −5,4; длины 27,94 и 27,7 — вычислено подбором, scratchpad/mz5/work); ось `a` — в неподвижной половине (коробка), `b` — в подвижной (полотно); в двери звенья поворачиваются вокруг `a` по углу полотна (door-models.js hingeKinOf) и рисуются с угла `showFrom` = 10°, ниже — сложены (не рисуются, meta.door.hide), полотно плавно приходит к четырёхзвеннику; запас от заклинивания `minLinkAngle` — наименьший угол между звеньями на ходе 10…110°: 22,1° (при 110°; звенья параллельны — мёртвая точка); сдвиг полотна при 10° — 16,43 мм вдоль стены от петлевой стойки и 0,7 мм поперёк; звенья-арки (ушко в кармане, шейка, стойка, горб 9,7) при 10…110° не ближе 0,3 мм к корпусам, картам, блокам, болтам и дереву коробки и полотна (контуры — morelli_links.py, проверка — тест 1320 по замкнутым телам); карман звеньев (дно −9,5) и корпуса не менялись',
         closeNote:
-          'замыкание четырёхзвенника в закрытой двери (расчёт mz4, scratchpad/mz4/work): при осях звеньев внутри корпусов (22 × 26) и ребре полотна в 1 мм от коробки полотно на ходе 0…110° входит в коробку (симметричный механизм — на 7 мм, лучший найденный — на 0,6 мм с заклиниванием на 35–38° и уходом полотна на 35 мм за плоскость стены); у изделия звеньев больше — оси и длины оставлены прежними'
+          'замыкание четырёхзвенника в закрытой двери (расчёт mz4): при осях звеньев внутри корпусов и ребре полотна в 1 мм от коробки полотно на ходе 0…110° входит в коробку — у изделия звеньев больше; mz5: оси в кармане корпусов, четырёхзвенник в закрытой двери не замкнут на 19,11 мм (сдвиг полотна в начале хода, при 10° — 16,45 мм; раньше — 20,4 мм к 30°), от 0 до 10° полотно плавно приходит к четырёхзвеннику; наибольший сдвиг полотна поперёк стены наружу — 1,21 мм (раньше 13,1), полотно в коробку не входит (кромка полотна не ближе 0,88 мм к лицу коробки)',
+        showFrom: 10,
+        minLinkAngle: 22.1
       },
       doorRange: 'межкомнатные двери (не входные)',
       use: ['door-interior'],
@@ -204080,7 +204089,7 @@ const LIBMODELS = [
       {
         id: 'axis',
         s: '',
-        p: [12.9, 0, 1],
+        p: [10.6, 0, -5.4],
         dir: [0, 1, 0],
         align: false,
         mirrorX: false,
@@ -204089,7 +204098,7 @@ const LIBMODELS = [
     ],
     pk: 'building-doorcyl',
     o: 105120,
-    n: 60156
+    n: 61900
   },
   {
     id: 'neptun-base-ctrl',
@@ -212426,7 +212435,7 @@ const LIBMODELS = [
       }
     ],
     pk: 'building-doorcyl',
-    o: 165276,
+    o: 167020,
     n: 50484
   },
   {
@@ -225112,8 +225121,8 @@ const LIBMODELS = [
 /** The packs of the geometry files (dist/models/<name>.pak, gzip of the raw KMB1 files one after another): raw length n and sha256 prefix h; a record's place in its pack is pk, o (offset), n (length). */
 const LIBPACKS = {
   'building-doorcyl': {
-    n: 375524,
-    h: 'a90694d6d39625e6'
+    n: 377268,
+    h: '8eb9221544d78dbe'
   },
   'building-hanger': {
     n: 226072,

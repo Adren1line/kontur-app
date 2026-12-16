@@ -1131,6 +1131,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.228 — петля Morelli HH: звенья видны с 10°
+
+- Morelli: оси звеньев z −3,0…−5,4 (`morelli_links.py`), длины 27,94 / 27,704, наименьший угол между звеньями 22,2°, сдвиг полотна при 10° — 16,4 мм вдоль стены; `meta.kin.showFrom` (10), `minLinkAngle`; `door-models.js` — `kinInOf`, без поля 30°. Тесты 1320 (0…110° через 5°), 1321 (кадры 0…110°).
+- `dhlib.py` — одна версия библиотеки моделей дверной фурнитуры (dh1 + fh1 + fl1, один `Ctx2`), все `build_*.py` дают установленные модели; `dhlib_fh1.py` удалён, Morelli на общем файле (model.obj совпал). Тест 1421: компиляция и повторные определения.
+
 ## v59.227 — петля Morelli HH: звенья без касания корпусов
 
 - `build_morelli.py`: плечо звеньев по окружности проушины R2,7 (`shoulder`); новый `install_morelli.py`, библиотека `dhlib_fh1.py`.
