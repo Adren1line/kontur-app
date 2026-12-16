@@ -1,0 +1,46 @@
+{
+  "id": "blum-zi7-0m07",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "ZI7.0M07",
+  "name": "Фиксатор внутреннего ящика LEGRABOX / MERIVOBOX-45X ZI7.0M07",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "dunkelgrau": {
+      "tag": "Blum ZI7.0M07 Фиксатор внутреннего ящика LEGRABOX / MERIVOBOX-45X",
+      "col": "#808080"
+    },
+    "color": {
+      "tag": "Blum ZI7.0M07 Фиксатор внутреннего ящика LEGRABOX / MERIVOBOX-45X",
+      "col": "#7a7d80"
+    },
+    "grau_220": {
+      "tag": "Blum ZI7.0M07 Фиксатор внутреннего ящика LEGRABOX / MERIVOBOX-45X",
+      "col": "#d2d2d2"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      54.3,
+      49.7,
+      44.9
+    ],
+    "kind": "latch",
+    "descEn": "Latch for interior drawer, for LEGRABOX/MERIVOBOX-45X",
+    "tris": 2353,
+    "src": "https://3dwarehouse.sketchup.com/model/3863871b-8c9c-4e73-97d4-44e2c4f83aec (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "Latch for interior drawer, for LEGRABOX/MERIVOBOX-45X"
+}

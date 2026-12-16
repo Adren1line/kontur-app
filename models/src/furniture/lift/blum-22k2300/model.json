@@ -1,0 +1,40 @@
+{
+  "id": "blum-22k2300",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HK top",
+  "art": "22K2300",
+  "name": "Подъёмный механизм 22K2300",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "Material-1": {
+      "tag": "Blum 22K2300 Подъёмный механизм",
+      "col": "#fdfdfd"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      25,
+      165.6,
+      178.9
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HK top stay lift, lift mechanism, PF=420-1610 (2 pieces), suitable for SERVO-DRIVE",
+    "tris": 10035,
+    "src": "https://3dwarehouse.sketchup.com/model/34fc9a4f-a0e3-4fdf-b20e-1602dd0aa2dc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "pf": "420-1610",
+    "servo": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HK top stay lift, lift mechanism, PF=420-1610 (2 pieces), suitable for SERVO-DRIVE"
+}

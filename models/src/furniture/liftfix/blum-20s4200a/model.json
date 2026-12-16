@@ -1,0 +1,42 @@
+{
+  "id": "blum-20s4200a",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HS/HL/HK",
+  "art": "20S4200A",
+  "name": "Монтажная планка 20S4200A",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 20S4200A Монтажная планка",
+      "col": "#d2d2d2"
+    },
+    "grau": {
+      "tag": "Blum 20S4200A Монтажная планка",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      29.8,
+      109.8,
+      25.7
+    ],
+    "kind": "plate",
+    "descEn": "AVENTOS HS/HL/HK and HK top lift systems, arm assembly mounting plate For narrow aluminum frames, screw-on",
+    "tris": 3128,
+    "src": "https://3dwarehouse.sketchup.com/model/1071b619-74c3-4687-9ed9-42e523863f64 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HS/HL/HK and HK top lift systems, arm assembly mounting plate For narrow aluminum frames, screw-on"
+}

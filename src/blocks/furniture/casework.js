@@ -25,6 +25,7 @@ import { defineTools } from '../commands/index.js';
 import { cR, esc, escNum, log, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { avBill, avChecks, avChosen, avFrontKg, avMech, avRec } from './aventos.js';
 import { BLUM_DR, BLUM_NL, hingesFor } from './cabinets.js';
 import { openCasework } from './casework-ui.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3HandleSpots, dr3Screws } from './drill-3d.js';
@@ -57,6 +58,7 @@ import {
   hwPutDamper,
   hwPutDrawer,
   hwPutHinges,
+  hwPutLift,
   hwPutRunners,
   hwPutServoBase,
   hwPutServoDrive,
@@ -266,6 +268,9 @@ export function cwDefaults() {
     topFill: 'none', // none | strip | ant — nothing is added over the product unless chosen
     antH: 450,
     antOpen: 'hinge', // hinge | lift
+    lift: '', // AVENTOS of the flap by hand: '' (no choice: the old row), 'none', or a kind of aventos.js (hk, hks, hkxs, hki, hf, hs, hl)
+    liftArt: '', // article of the power mechanism (aventos.js AV_KINDS[lift].mechs)
+    liftArm: '', // article of the lever (kinds with a choice of levers)
     gL: 5,
     gR: 5,
     fillL: 50,
@@ -1121,8 +1126,11 @@ export function cwHardware(e, G = cwGeom(e), U = cwUnits(e, G)) {
     if (f.ft.glass && !f.ft.bare)
       add_('Уплотнитель / штапик для стекла в рамке, м', Math.round((2 * (f.x1 - f.x0 + f.z1 - f.z0)) / 100) / 10, 'м');
   }
-  for (const f of G.fronts.filter(f => f.kind === 'flap'))
-    add_(f.z1 - f.z0 > 450 ? 'Blum AVENTOS HF (складной подъёмник)' : 'Blum AVENTOS HK top (подъёмник антресоли)', 1);
+  for (const f of G.fronts.filter(f => f.kind === 'flap')) {
+    if (avChosen(c)) for (const [n, q, u] of avBill(c, cwLiftDims(G, f)) || []) add_(n, q, u);
+    else
+      add_(f.z1 - f.z0 > 450 ? 'Blum AVENTOS HF (складной подъёмник)' : 'Blum AVENTOS HK top (подъёмник антресоли)', 1);
+  }
   const dr = BLUM_DR[c.drawer] || BLUM_DR.legrabox;
   const drw = G.fronts.filter(f => f.kind === 'drawer');
   for (const f of drw) add_(`${dr}, NL ${f.NL || BLUM_NL(G.Dc - 10)} мм, ${hwDrawerLabel(c)} — комплект`, 1);
@@ -1262,6 +1270,15 @@ export function cwMass(e, U = cwUnits(e)) {
 }
 
 /* ---------- checks: gaps, opening, ergonomics, mounting ---------- */
+/**
+ * Sizes of a flap for the choice of the AVENTOS lift (aventos.js): the height of the cabinet of the flap KH (the antresol box: from the underside of its bottom shelf to the top),
+ * the width of the front, the inner width LW of the section and the weight of the front (kg, program data).
+ * @returns {{KH:number,KB:number,LW:number,FG:number|null}}
+ */
+export function cwLiftDims(G, f) {
+  const KH = f.ant ? G.zt - G.zA + G.t / 2 : f.z1 - f.z0 + (+G.c.fg || 0);
+  return { KH, KB: f.x1 - f.x0, LW: f.sec ? f.sec.ix1 - f.sec.ix0 : f.x1 - f.x0, FG: avFrontKg(f) };
+}
 export function cwChecks(e, G = cwGeom(e)) {
   const c = e.cfg,
     out = [];
@@ -1442,6 +1459,10 @@ export function cwChecks(e, G = cwGeom(e)) {
       break;
     }
   }
+  // the AVENTOS chosen by hand against the catalogue (a mismatch is a warning, not a ban)
+  if (avChosen(c))
+    for (const f of G.fronts.filter(f => f.kind === 'flap'))
+      for (const q of avChecks(c, { ...cwLiftDims(G, f), where: `С${f.sec.gi}` })) W(q.lvl, q.text);
   // the same message for both leaves of a section once
   const seen = new Set();
   return out.filter(([l, m]) => !seen.has(m) && seen.add(m));
@@ -2241,6 +2262,13 @@ export function cwMeshes(e, o = {}) {
       if (mv && mv.links) out.push(...mv.links.build(0));
     }
     if (hp && c.dmp) hwPutDamper(mbOf(R), c.dmp, hp, f.hinge, hxi, y0, f.z0, hzs, cwHingeBlocks(f, G, U));
+    if (f.kind === 'flap' && avChosen(c)) {
+      // the power mechanisms of the chosen AVENTOS on both side panels of the section (temporarily by the geometry of the model: hwPutLift)
+      const rec = avRec(avMech(c));
+      if (rec)
+        for (const sd of ['L', 'R'])
+          hwPutLift(mbOf(R), rec, sd, sd === 'L' ? f.sec.ix0 : f.sec.ix1, y0 - 10, G.zt - G.t);
+    }
     if (tip) {
       // TIP-ON (tools/gen-blum.js, 956A1004 + adapter 956A1201): the housing and the adapter on the panel, the catch plate rides with the door, the
       // plunger is pressed in when closed; in the animation it is built apart (the group of the links), in the static picture it is out when the door is open

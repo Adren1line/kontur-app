@@ -1,0 +1,16 @@
+# tools/glb-to-obj.js
+newmtl ral9005jetblack
+Kd 0.0549 0.0549 0.0627
+d 1
+
+newmtl 05-ks-dunkelgrau
+Kd 0.502 0.502 0.502
+d 1
+
+newmtl StainlessSteel
+Kd 0.7333 0.7176 0.7529
+d 1
+
+newmtl DeepGrey
+Kd 0.2784 0.2784 0.2784
+d 1

@@ -1,0 +1,6 @@
+22L3800
+AVENTOS HL top lift up Lever
+cabinet height: 390-540 mm
+material: Steel
+non-handed: Yes
+source: 3dwarehouse.sketchup.com/model/e6fa6423-027a-4c14-ac8c-6ab3cc1111f3 (BlumUSA)

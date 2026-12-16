@@ -1,0 +1,52 @@
+{
+  "id": "blum-22s3500",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HS top",
+  "art": "22S3500",
+  "name": "Рычаг (плечо) 22S3500",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 22S3500 Рычаг (плечо)",
+      "col": "#d2d2d2"
+    },
+    "3_dunkelgrau": {
+      "tag": "Blum 22S3500 Рычаг (плечо)",
+      "col": "#808080"
+    },
+    "5_blum-orange": {
+      "tag": "Blum 22S3500 Рычаг (плечо)",
+      "col": "#ff460a"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      18,
+      260.5,
+      117.6
+    ],
+    "kind": "arm",
+    "descEn": "AVENTOS HS top up & over lift system, lever (Set), CH=350-800 mm, non-handed",
+    "tris": 3224,
+    "src": "https://3dwarehouse.sketchup.com/model/ce193b1e-fd89-4ffe-b3ad-b5754cadab06 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "ch": [
+      350,
+      800
+    ],
+    "set": true,
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HS top up & over lift system, lever (Set), CH=350-800 mm, non-handed"
+}

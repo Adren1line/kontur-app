@@ -1,0 +1,71 @@
+{
+  "id": "blum-24k8000",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HKi",
+  "art": "24K8000",
+  "name": "Заглушка (крышка) 24K8000",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 24K8000 Заглушка (крышка)",
+      "col": "#d2d2d2"
+    },
+    "3_dunkelgrau": {
+      "tag": "Blum 24K8000 Заглушка (крышка)",
+      "col": "#808080"
+    }
+  },
+  "parts": [
+    {
+      "id": "logo",
+      "tag": "Blum 24K8000 Элемент брендинга Blum",
+      "select": {
+        "box": [
+          -12.2,
+          -5.5,
+          -2.8,
+          126.2,
+          -268.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "cap",
+      "tag": "Blum 24K8000 Заглушка",
+      "select": {
+        "box": [
+          286.3,
+          301.7,
+          -1.9,
+          127.6,
+          -261.7,
+          -1.2
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      312.9,
+      129.4,
+      268
+    ],
+    "kind": "cap",
+    "descEn": "AVENTOS HKi, cover cap, plain, right+left",
+    "tris": 7836,
+    "src": "https://3dwarehouse.sketchup.com/model/113ef8a9-b951-4380-922e-16436ce7f8a7 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HKi, cover cap, plain, right+left"
+}

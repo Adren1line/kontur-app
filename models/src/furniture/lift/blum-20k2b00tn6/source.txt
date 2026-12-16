@@ -1,0 +1,7 @@
+20K2B00TN6
+AVENTOS HK-S stay lift Lift mechanism
+Power factor: 220-500 (with 2 pieces)
+Minimum internal cabinet depth: 163 mm
+Cabinet attachment: screw-on
+Non-handed: Yes
+source: 3dwarehouse.sketchup.com/model/7e4eddf7-2e3b-4384-a3be-3c392626586d (BlumUSA)

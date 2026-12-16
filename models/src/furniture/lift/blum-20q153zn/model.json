@@ -1,0 +1,46 @@
+{
+  "id": "blum-20q153zn",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HS",
+  "art": "20Q153ZN",
+  "name": "Стабилизатор (деталь) 20Q153ZN",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 20Q153ZN Стабилизатор (деталь)",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum 20Q153ZN Стабилизатор (деталь)",
+      "col": "#bfbfbf"
+    },
+    "_auto_4": {
+      "tag": "Blum 20Q153ZN Стабилизатор (деталь)",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      209,
+      24.9,
+      38.2
+    ],
+    "kind": "stabilizer",
+    "descEn": "AVENTOS HS up and over lift system, connector set for cross stabilizer rod mounted, round",
+    "tris": 1094,
+    "src": "https://3dwarehouse.sketchup.com/model/f4c4243a-d3a8-4052-8d5f-a1c475f38213 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HS up and over lift system, connector set for cross stabilizer rod mounted, round"
+}

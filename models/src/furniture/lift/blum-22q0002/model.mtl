@@ -1,0 +1,4 @@
+# tools/glb-to-obj.js
+newmtl far-ob_dg
+Kd 0.5098 0.5098 0.5098
+d 1

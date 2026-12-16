@@ -1,0 +1,58 @@
+{
+  "id": "blum-zs4-400mu",
+  "section": "furniture",
+  "type": "legrabox",
+  "brand": "Blum",
+  "series": "LEGRABOX",
+  "art": "ZS4.400MU",
+  "name": "Боковой стабилизатор LEGRABOX / MERIVOBOX / MOVENTO ZS4.400MU",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "3_dunkelgrau": {
+      "tag": "Blum ZS4.400MU Боковой стабилизатор LEGRABOX / MERIVOBOX / MOVENTO",
+      "col": "#808080"
+    },
+    "grau": {
+      "tag": "Blum ZS4.400MU Боковой стабилизатор LEGRABOX / MERIVOBOX / MOVENTO",
+      "col": "#808080"
+    },
+    "5_blum-orange": {
+      "tag": "Blum ZS4.400MU Боковой стабилизатор LEGRABOX / MERIVOBOX / MOVENTO",
+      "col": "#ff460a"
+    },
+    "grau_220": {
+      "tag": "Blum ZS4.400MU Боковой стабилизатор LEGRABOX / MERIVOBOX / MOVENTO",
+      "col": "#d2d2d2"
+    },
+    "2_hellgrau": {
+      "tag": "Blum ZS4.400MU Боковой стабилизатор LEGRABOX / MERIVOBOX / MOVENTO",
+      "col": "#c0c0c0"
+    },
+    "color": {
+      "tag": "Blum ZS4.400MU Боковой стабилизатор LEGRABOX / MERIVOBOX / MOVENTO",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1137,
+      78.4,
+      677.9
+    ],
+    "kind": "stabilizer",
+    "descEn": "LEGRABOX/MERIVOBOX/MOVENTO lateral stabilizer set, NL=400 mm, CW=1400 mm, full ext., for cutting to size",
+    "tris": 8476,
+    "src": "https://3dwarehouse.sketchup.com/model/22d3acdf-53dd-4b25-8b18-24b04170f7ec (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "LEGRABOX/MERIVOBOX/MOVENTO lateral stabilizer set, NL=400 mm, CW=1400 mm, full ext., for cutting to size"
+}

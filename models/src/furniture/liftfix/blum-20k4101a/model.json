@@ -1,0 +1,38 @@
+{
+  "id": "blum-20k4101a",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HK-XS",
+  "art": "20K4101A",
+  "name": "Кронштейн 20K4101A",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 20K4101A Кронштейн",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      40,
+      60,
+      19.9
+    ],
+    "kind": "bracket",
+    "descEn": "AVENTOS HK-XS small stay lift, front fixing bracket for narrow aluminum frames, screw-on",
+    "tris": 1320,
+    "src": "https://3dwarehouse.sketchup.com/model/d46472d1-ed4e-4794-9ec1-47bd9f334bc0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HK-XS small stay lift, front fixing bracket for narrow aluminum frames, screw-on"
+}

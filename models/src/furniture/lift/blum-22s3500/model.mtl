@@ -1,0 +1,12 @@
+# tools/glb-to-obj.js
+newmtl grau_220
+Kd 0.8235 0.8235 0.8235
+d 1
+
+newmtl 3_dunkelgrau
+Kd 0.502 0.502 0.502
+d 1
+
+newmtl 5_blum-orange
+Kd 1 0.2745 0.0392
+d 1

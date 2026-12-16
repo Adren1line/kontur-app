@@ -1,0 +1,4 @@
+# tools/glb-to-obj.js
+newmtl Material-1
+Kd 0.9922 0.9922 0.9922
+d 1

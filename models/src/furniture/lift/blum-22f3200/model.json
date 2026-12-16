@@ -1,0 +1,52 @@
+{
+  "id": "blum-22f3200",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HF top",
+  "art": "22F3200",
+  "name": "Рычаг (плечо) 22F3200",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 22F3200 Рычаг (плечо)",
+      "col": "#d2d2d2"
+    },
+    "3_dunkelgrau": {
+      "tag": "Blum 22F3200 Рычаг (плечо)",
+      "col": "#808080"
+    },
+    "1_weiss": {
+      "tag": "Blum 22F3200 Рычаг (плечо)",
+      "col": "#ffffff"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      19,
+      236.5,
+      43
+    ],
+    "kind": "arm",
+    "descEn": "AVENTOS HF top bi-fold lift system, lever (Set), CH=480-610 mm, non-handed",
+    "tris": 4140,
+    "src": "https://3dwarehouse.sketchup.com/model/294a42f5-834f-4922-aa7e-7358963017c6 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "ch": [
+      480,
+      610
+    ],
+    "set": true,
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HF top bi-fold lift system, lever (Set), CH=480-610 mm, non-handed"
+}

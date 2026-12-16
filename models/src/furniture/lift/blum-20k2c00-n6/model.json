@@ -1,0 +1,125 @@
+{
+  "id": "blum-20k2c00-n6",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HK-S",
+  "art": "20K2C00.N6",
+  "name": "Подъёмный механизм 20K2C00.N6",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "StainlessSteelLongsideBrushed": {
+      "tag": "Blum 20K2C00.N6 Подъёмный механизм",
+      "col": "#dcd9d2"
+    },
+    "zincplated": {
+      "tag": "Blum 20K2C00.N6 Подъёмный механизм",
+      "col": "#acaeba"
+    },
+    "DeepGrey": {
+      "tag": "Blum 20K2C00.N6 Подъёмный механизм",
+      "col": "#474747"
+    }
+  },
+  "parts": [
+    {
+      "id": "cap1",
+      "tag": "Blum 20K2C00.N6 Заглушка",
+      "select": {
+        "box": [
+          -333.2,
+          -302.7,
+          25,
+          161.1,
+          -123,
+          26.6
+        ]
+      }
+    },
+    {
+      "id": "mech1",
+      "tag": "Blum 20K2C00.N6 Силовой механизм",
+      "select": {
+        "box": [
+          -35.4,
+          -5.4,
+          -6.2,
+          122.1,
+          -111.4,
+          37.3
+        ]
+      }
+    },
+    {
+      "id": "logo",
+      "tag": "Blum 20K2C00.N6 Элемент брендинга Blum",
+      "select": {
+        "box": [
+          -1.2,
+          2.6,
+          204.8,
+          221.8,
+          -25.5,
+          25.5
+        ]
+      }
+    },
+    {
+      "id": "mech2",
+      "tag": "Blum 20K2C00.N6 Силовой механизм",
+      "select": {
+        "box": [
+          85.2,
+          115.2,
+          -29.2,
+          99.1,
+          -180,
+          -31.3
+        ]
+      }
+    },
+    {
+      "id": "cap2",
+      "tag": "Blum 20K2C00.N6 Заглушка",
+      "select": {
+        "box": [
+          334.5,
+          365,
+          -3.5,
+          132.6,
+          -123,
+          26.6
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      697.2,
+      250,
+      216.3
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HK-S stay lift lift mechanism",
+    "tris": 21488,
+    "src": "https://3dwarehouse.sketchup.com/model/1540830f-9fba-4be2-af2a-717ba94edcdd (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "pf": "400-1000",
+    "nonHanded": true,
+    "attrs": [
+      "Minimum internal cabinet depth: 163 mm",
+      "Cabinet attachment: screw-on",
+      "Non-handed: Yes",
+      "PF = 400-1000"
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HK-S stay lift lift mechanism"
+}

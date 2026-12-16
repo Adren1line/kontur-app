@@ -1,0 +1,117 @@
+{
+  "id": "blum-78z550ata6",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HF",
+  "art": "78Z550ATA6",
+  "name": "Комплект для узких алюминиевых рамок 78Z550ATA6",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 78Z550ATA6 Комплект для узких алюминиевых рамок",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum 78Z550ATA6 Комплект для узких алюминиевых рамок",
+      "col": "#e8e8e8"
+    },
+    "_auto_3": {
+      "tag": "Blum 78Z550ATA6 Комплект для узких алюминиевых рамок",
+      "col": "#d4d8db"
+    }
+  },
+  "parts": [
+    {
+      "id": "item1",
+      "tag": "Blum 78Z550ATA6 Деталь комплекта (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -269,
+          -234.3,
+          53.9,
+          119.2,
+          -167,
+          -117.7
+        ]
+      }
+    },
+    {
+      "id": "item2",
+      "tag": "Blum 78Z550ATA6 Деталь комплекта (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -208.5,
+          -169.2,
+          36.8,
+          94.2,
+          -166.4,
+          -121.5
+        ]
+      }
+    },
+    {
+      "id": "item3",
+      "tag": "Blum 78Z550ATA6 Деталь комплекта (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -149.8,
+          -126.4,
+          67.3,
+          111.2,
+          -132.6,
+          -101.5
+        ]
+      }
+    },
+    {
+      "id": "item4",
+      "tag": "Blum 78Z550ATA6 Деталь комплекта (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -106.6,
+          -69.1,
+          46.6,
+          131.8,
+          -129.8,
+          -73.5
+        ]
+      }
+    },
+    {
+      "id": "item5",
+      "tag": "Blum 78Z550ATA6 Деталь комплекта (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          -58.5,
+          -23.9,
+          80.9,
+          188.4,
+          -102.3,
+          -42.9
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      244,
+      150.6,
+      123.1
+    ],
+    "kind": "set",
+    "descEn": "Narrow aluminum hardware set, for AVENTOS HF",
+    "tris": 10821,
+    "src": "https://3dwarehouse.sketchup.com/model/c988da16-b30f-4f2e-8b8b-0f83d4bdf011 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "Narrow aluminum hardware set, for AVENTOS HF"
+}

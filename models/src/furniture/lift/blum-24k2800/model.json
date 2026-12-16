@@ -1,0 +1,44 @@
+{
+  "id": "blum-24k2800",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HKi",
+  "art": "24K2800",
+  "name": "Подъёмный механизм 24K2800",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 24K2800 Подъёмный механизм",
+      "col": "#d2d2d2"
+    },
+    "3_dunkelgrau": {
+      "tag": "Blum 24K2800 Подъёмный механизм",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      14.4,
+      128.5,
+      259.5
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HKi, lift mechanism (Set), PF=2600-7800 (with 2 pcs)",
+    "tris": 7700,
+    "src": "https://3dwarehouse.sketchup.com/model/00ca6b71-b329-4655-9d90-7abe2d81c07d (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "pf": "2600-7800",
+    "set": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HKi, lift mechanism (Set), PF=2600-7800 (with 2 pcs)"
+}

@@ -25,5 +25,5 @@ run node tools/html-lint.js
 run node tools/xt-contract.js
 run node tools/build-server.js --check
 run node tools/golden.js
-for g in ppr-fit-gen gen-mfarm gen-siphons gen-mfx gen-blum gen-tvswivel gen-closet gen-aquilo-fmk gen-shelf-ecc gen-lugs; do run node tools/$g.js --check; done
+for g in ppr-fit-gen gen-mfarm gen-siphons gen-mfx gen-blum gen-blum-aventos gen-tvswivel gen-closet gen-aquilo-fmk gen-shelf-ecc gen-lugs; do run node tools/$g.js --check; done
 [ $bad = 0 ] && echo "быстрые проверки пройдены" || exit 1

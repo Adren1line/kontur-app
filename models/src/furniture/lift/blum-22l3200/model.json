@@ -1,0 +1,113 @@
+{
+  "id": "blum-22l3200",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HL top",
+  "art": "22L3200",
+  "name": "Рычаг (плечо) 22L3200",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "NickelPlated": {
+      "tag": "Blum 22L3200 Рычаг (плечо)",
+      "col": "#e1ddd5"
+    },
+    "05-ks-dunkelgrau": {
+      "tag": "Blum 22L3200 Рычаг (плечо)",
+      "col": "#808080"
+    },
+    "StainlessSteel": {
+      "tag": "Blum 22L3200 Рычаг (плечо)",
+      "col": "#bbb7c0"
+    },
+    "DeepGrey": {
+      "tag": "Blum 22L3200 Рычаг (плечо)",
+      "col": "#474747"
+    }
+  },
+  "parts": [
+    {
+      "id": "lever",
+      "tag": "Blum 22L3200 Рычаг",
+      "select": {
+        "box": [
+          -82.3,
+          -63,
+          -23.6,
+          185.8,
+          -176.6,
+          -119.9
+        ]
+      }
+    },
+    {
+      "id": "stablen",
+      "tag": "Blum 22L3200 Компенсатор длины стабилизатора (как 22Q0004)",
+      "select": {
+        "box": [
+          -7.5,
+          72,
+          -10.5,
+          10.5,
+          -10.5,
+          10.5
+        ]
+      }
+    },
+    {
+      "id": "stabadapt",
+      "tag": "Blum 22L3200 Адаптер стабилизатора (как 22Q0002)",
+      "select": {
+        "box": [
+          87.8,
+          105.8,
+          -10.5,
+          10.5,
+          -36.9,
+          -15.9
+        ]
+      }
+    },
+    {
+      "id": "stabpart",
+      "tag": "Blum 22L3200 Деталь стабилизатора, 90 мм (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          133.4,
+          224.4,
+          -12.6,
+          12.6,
+          -47.8,
+          -22.5
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      305.7,
+      208.3,
+      186.1
+    ],
+    "kind": "arm",
+    "descEn": "AVENTOS HL top lift up, lever (Set), CH=300-339 mm, non-handed",
+    "tris": 6254,
+    "src": "https://3dwarehouse.sketchup.com/model/b3190e93-da6b-41af-b5b7-b4994677b696 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "ch": [
+      300,
+      339
+    ],
+    "set": true,
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HL top lift up, lever (Set), CH=300-339 mm, non-handed"
+}

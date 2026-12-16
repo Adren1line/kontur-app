@@ -1,0 +1,42 @@
+{
+  "id": "blum-20s42t1",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HS/HL/HK top",
+  "art": "20S42T1",
+  "name": "Кронштейн 20S42T1",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 20S42T1 Кронштейн",
+      "col": "#cccccc"
+    },
+    "_auto_3": {
+      "tag": "Blum 20S42T1 Кронштейн",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      16.5,
+      108,
+      19.4
+    ],
+    "kind": "bracket",
+    "descEn": "AVENTOS HS/HL/HK top lift systems, front fixing bracket front fixing bracket for thin fronts, EXPANDO T",
+    "tris": 3878,
+    "src": "https://3dwarehouse.sketchup.com/model/7500887e-dcc3-4e20-ba97-7d3c37edfebc (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HS/HL/HK top lift systems, front fixing bracket front fixing bracket for thin fronts, EXPANDO T"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "blum-20s4200",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HS/HL/HK",
+  "art": "20S4200",
+  "name": "Монтажная планка 20S4200",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "3_Dunkelgrau": {
+      "tag": "Blum 20S4200 Монтажная планка",
+      "col": "#808080"
+    },
+    "grau_220": {
+      "tag": "Blum 20S4200 Монтажная планка",
+      "col": "#d2d2d2"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      16.5,
+      108,
+      13.5
+    ],
+    "kind": "plate",
+    "descEn": "AVENTOS HS/HL/HK arm assembly mounting plate for wood and wide aluminum doors, non-handed, pair",
+    "tris": 2232,
+    "src": "https://3dwarehouse.sketchup.com/model/f93a2e7e-c1ff-4a0f-a39f-14b38ecb25bf (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HS/HL/HK arm assembly mounting plate for wood and wide aluminum doors, non-handed, pair"
+}

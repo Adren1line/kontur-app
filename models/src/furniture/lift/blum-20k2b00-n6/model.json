@@ -1,0 +1,93 @@
+{
+  "id": "blum-20k2b00-n6",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HK-S",
+  "art": "20K2B00.N6",
+  "name": "Подъёмный механизм 20K2B00.N6",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 20K2B00.N6 Подъёмный механизм",
+      "col": "#fcfcfc"
+    },
+    "_auto_1": {
+      "tag": "Blum 20K2B00.N6 Подъёмный механизм",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [
+    {
+      "id": "mech",
+      "tag": "Blum 20K2B00.N6 Силовой механизм",
+      "select": {
+        "box": [
+          -168.1,
+          -138.1,
+          50.1,
+          178.4,
+          -107.4,
+          41.3
+        ]
+      }
+    },
+    {
+      "id": "cap",
+      "tag": "Blum 20K2B00.N6 Заглушка (крышка механизма)",
+      "select": {
+        "box": [
+          -31.9,
+          -1.4,
+          5.6,
+          141.7,
+          -157.9,
+          -8.4
+        ]
+      }
+    },
+    {
+      "id": "logo",
+      "tag": "Blum 20K2B00.N6 Элемент брендинга Blum",
+      "select": {
+        "box": [
+          44,
+          49.1,
+          -1.6,
+          20.9,
+          -91.3,
+          -38.9
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      216.2,
+      179,
+      198.2
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HK-S stay lift lift mechanism",
+    "tris": 9458,
+    "src": "https://3dwarehouse.sketchup.com/model/b1a49b99-0f7b-4779-b354-f0bd2148f0fa (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "pf": "220-500",
+    "nonHanded": true,
+    "attrs": [
+      "Minimum internal cabinet depth: 163 mm",
+      "Cabinet attachment: screw-on",
+      "Non-handed: Yes",
+      "PF = 220-500 (with 2 pieces)"
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HK-S stay lift lift mechanism"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "blum-22f2800",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HF top",
+  "art": "22F2800",
+  "name": "Подъёмный механизм 22F2800",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 22F2800 Подъёмный механизм",
+      "col": "#d2d2d2"
+    },
+    "3_dunkelgrau": {
+      "tag": "Blum 22F2800 Подъёмный механизм",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      25,
+      102.3,
+      256.8
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HF top bi-fold lift system, lift mechanism (Set), PF=10000-19300 (with 2 pcs.), for screwing on, suitable for SERVO-DRIVE",
+    "tris": 1779,
+    "src": "https://3dwarehouse.sketchup.com/model/1435d36f-e4a1-4729-afb8-930d1194d707 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "pf": "10000-19300",
+    "set": true,
+    "servo": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HF top bi-fold lift system, lift mechanism (Set), PF=10000-19300 (with 2 pcs.), for screwing on, suitable for SERVO-DRIVE"
+}

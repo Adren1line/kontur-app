@@ -492,7 +492,8 @@ export function hwReady() {
     'servo',
     'leg',
     'shelfsup',
-    'screw'
+    'screw',
+    'lift'
   ])
     for (const m of libModelsOf('furniture', t)) if (libModelReady(m.id)) n++;
   return n;
@@ -775,6 +776,58 @@ export function hwPutDamper(mbP, dmp, pick, side, xi, yD, z0, zs, blocks) {
     return true;
   }
   return false;
+}
+/** Box [x0,y0,z0,x1,y1,z1] of one part of a decoded model (axes of Контур, mm). */
+function hwPartBox(m, id) {
+  const b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
+  for (const c of m.parts[id] || [])
+    for (let k = 0; k < c.v.length; k += 3)
+      for (let a = 0; a < 3; a++) {
+        b[a] = Math.min(b[a], c.v[k + a]);
+        b[a + 3] = Math.max(b[a + 3], c.v[k + a]);
+      }
+  return b;
+}
+/**
+ * One power mechanism of an AVENTOS lift (type `lift`, models of Blum 3D Warehouse: tools/gen-blum-aventos.js) on a side panel of a cabinet: the unit hangs under the top panel,
+ * its plane against the panel, its front end towards the front. Mounting by the catalogue (the offset from the top and from the front) is NOT in the extract of the catalogue: temporarily by
+ * the geometry of the model (the top of the unit at the underside of the top panel, the front end at yFront) — «уточнить». The side the model is drawn for is taken from the sign of its
+ * x (the interior is −x for a model at x < 0): on the other panel it is mirrored. A set exported as exploded pieces (parts `mech` / `mech1` and the cap `cap` / `cap1`) is put assembled:
+ * the cap is moved so that its box has the same centre as the box of its mechanism (the cap is a shell of the size of the mechanism); the second mechanism of a pair and the brand plate are not drawn.
+ * The levers are not put: the file has them in the open pose, apart from the unit (the unit shows them closed).
+ * @param {object} mb builder of the carcass
+ * @param {object} rec record of the library (avRec)
+ * @param {'L'|'R'} side panel
+ * @param {number} xi x of the inner face of the panel
+ * @param {number} yFront y of the front end of the unit (y grows to the front)
+ * @param {number} zTop z of the underside of the top panel
+ * @returns {boolean} false while the model is not loaded
+ */
+export function hwPutLift(mb, rec, side, xi, yFront, zTop) {
+  const m = rec && libModel(rec.id);
+  if (!m) return false;
+  const P = m.parts,
+    mech = P.mech1 ? 'mech1' : P.mech ? 'mech' : null,
+    cap = P.cap1 ? 'cap1' : P.cap ? 'cap' : null;
+  const ids = mech ? [mech, ...(cap ? [cap] : [])] : Object.keys(P);
+  const b = mech ? hwPartBox(m, mech) : m.bbox,
+    native = (b[0] + b[3]) / 2 < 0 ? 'R' : 'L';
+  const cen = q => [0, 1, 2].map(a => (q[a] + q[a + 3]) / 2);
+  const at = sh => (fx, fy, fz) => {
+    const x = fx + sh[0],
+      u = native === 'R' ? b[3] - x : x - b[0];
+    return [side === 'R' ? xi - u : xi + u, yFront + (fy + sh[1] - b[4]), zTop + (fz + sh[2] - b[5])];
+  };
+  for (const id of ids) {
+    let sh = [0, 0, 0];
+    if (id === cap) {
+      const c0 = cen(b),
+        c1 = cen(hwPartBox(m, cap));
+      sh = [c0[0] - c1[0], c0[1] - c1[1], c0[2] - c1[2]];
+    }
+    hwModelPut(mb, m, [id], at(sh), side !== native);
+  }
+  return true;
 }
 /** Records of the TIP-ON of a door: unit 956A1004 and the inline adapter 956A1201, or null while the library has none. */
 function hwTipOnRecs() {

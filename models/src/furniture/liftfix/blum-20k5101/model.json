@@ -1,0 +1,38 @@
+{
+  "id": "blum-20k5101",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HK-XS",
+  "art": "20K5101",
+  "name": "Монтажная планка 20K5101",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 20K5101 Монтажная планка",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      26,
+      68.5,
+      20.6
+    ],
+    "kind": "plate",
+    "descEn": "AVENTOS HK-XS small stay lift, cabinet mounting plate, screw-on",
+    "tris": 726,
+    "src": "https://3dwarehouse.sketchup.com/model/d5f52b29-26a2-4e6d-b759-01cb0d700f18 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HK-XS small stay lift, cabinet mounting plate, screw-on"
+}

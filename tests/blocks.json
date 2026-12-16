@@ -2516,5 +2516,17 @@
   ],
   "1423-glb-to-obj.test.js": [
     "model"
+  ],
+  "1430-furniture-blum-aventos-3dw.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1431-furniture-aventos-select.test.js": [
+    "furniture",
+    "catalog"
+  ],
+  "1432-furniture-aventos-browser.test.js": [
+    "furniture",
+    "catalog"
   ]
 }

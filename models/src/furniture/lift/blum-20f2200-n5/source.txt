@@ -1,0 +1,3 @@
+20F2200.N5
+AVENTOS HF bi-fold lift system, lift mechanism, PF=2600-5500 (with 2 pieces), suitable for SERVO-DRIVE
+source: 3dwarehouse.sketchup.com/model/f3bf737b-2eae-4ad6-bdb3-525e50f6852c (BlumUSA)

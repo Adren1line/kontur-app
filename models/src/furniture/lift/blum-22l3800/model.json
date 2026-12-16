@@ -1,0 +1,141 @@
+{
+  "id": "blum-22l3800",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HL top",
+  "art": "22L3800",
+  "name": "Рычаг (плечо) 22L3800",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "ral9005jetblack": {
+      "tag": "Blum 22L3800 Рычаг (плечо)",
+      "col": "#0e0e10"
+    },
+    "05-ks-dunkelgrau": {
+      "tag": "Blum 22L3800 Рычаг (плечо)",
+      "col": "#808080"
+    },
+    "StainlessSteel": {
+      "tag": "Blum 22L3800 Рычаг (плечо)",
+      "col": "#bbb7c0"
+    },
+    "DeepGrey": {
+      "tag": "Blum 22L3800 Рычаг (плечо)",
+      "col": "#474747"
+    }
+  },
+  "parts": [
+    {
+      "id": "lever1",
+      "tag": "Blum 22L3800 Рычаг",
+      "select": {
+        "box": [
+          -22.1,
+          -2.8,
+          -5.6,
+          293.7,
+          -17.2,
+          41.2
+        ]
+      }
+    },
+    {
+      "id": "stabadapt",
+      "tag": "Blum 22L3800 Адаптер стабилизатора (как 22Q0002)",
+      "select": {
+        "box": [
+          -7.6,
+          10.4,
+          317.8,
+          338.8,
+          -6.2,
+          14.8
+        ]
+      }
+    },
+    {
+      "id": "stabpart1",
+      "tag": "Blum 22L3800 Деталь стабилизатора, 90 мм (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          40.7,
+          131.7,
+          313.4,
+          338.5,
+          -10.1,
+          15.2
+        ]
+      }
+    },
+    {
+      "id": "stabpart2",
+      "tag": "Blum 22L3800 Деталь стабилизатора, 90 мм (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          167.7,
+          258.7,
+          316.4,
+          341.6,
+          -10.9,
+          14.4
+        ]
+      }
+    },
+    {
+      "id": "stablen",
+      "tag": "Blum 22L3800 Компенсатор длины стабилизатора (как 22Q0004)",
+      "select": {
+        "box": [
+          308.3,
+          387.8,
+          315.5,
+          336.5,
+          27,
+          48
+        ]
+      }
+    },
+    {
+      "id": "lever2",
+      "tag": "Blum 22L3800 Рычаг",
+      "select": {
+        "box": [
+          347.8,
+          367.1,
+          -0.5,
+          298.8,
+          -27,
+          31.4
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      408.9,
+      346.2,
+      73.9
+    ],
+    "kind": "arm",
+    "descEn": "AVENTOS HL top lift up Lever",
+    "tris": 12068,
+    "src": "https://3dwarehouse.sketchup.com/model/e6fa6423-027a-4c14-ac8c-6ab3cc1111f3 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "nonHanded": true,
+    "attrs": [
+      "cabinet height: 390-540 mm",
+      "material: Steel",
+      "non-handed: Yes"
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HL top lift up Lever"
+}

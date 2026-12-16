@@ -1,0 +1,52 @@
+{
+  "id": "blum-22s2510",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HS top",
+  "art": "22S2510",
+  "name": "Подъёмный механизм 22S2510",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 22S2510 Подъёмный механизм",
+      "col": "#d2d2d2"
+    },
+    "3_dunkelgrau": {
+      "tag": "Blum 22S2510 Подъёмный механизм",
+      "col": "#808080"
+    },
+    "5_blum-orange": {
+      "tag": "Blum 22S2510 Подъёмный механизм",
+      "col": "#ff460a"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      34,
+      126.9,
+      256.5
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HS top up & over lift system, lift mechanism (Set), CH=480-660 mm, with SYSTEM screws, suitable for SERVO-DRIVE",
+    "tris": 3724,
+    "src": "https://3dwarehouse.sketchup.com/model/0246984f-5d79-4b69-8961-94fbd82ee349 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "ch": [
+      480,
+      660
+    ],
+    "set": true,
+    "servo": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HS top up & over lift system, lift mechanism (Set), CH=480-660 mm, with SYSTEM screws, suitable for SERVO-DRIVE"
+}

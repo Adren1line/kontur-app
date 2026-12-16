@@ -1,0 +1,3 @@
+23P5020
+SERVO-DRIVE switch for AVENTOS, non-handed
+source: 3dwarehouse.sketchup.com/model/2a6ef415-83e1-44b0-b4ab-2eb0adb2876e (BlumUSA)

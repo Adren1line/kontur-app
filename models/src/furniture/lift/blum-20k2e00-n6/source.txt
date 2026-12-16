@@ -1,0 +1,7 @@
+20K2E00.N6
+AVENTOS HK-S stay lift lift mechanism
+Minimum internal cabinet depth: 163 mm
+Cabinet attachment: screw-on
+Non-handed: Yes
+PF = 960-2215 (with 2 pieces)
+source: 3dwarehouse.sketchup.com/model/3e3ba0b4-6838-475d-98d2-fd5a18e7ba32 (BlumUSA)

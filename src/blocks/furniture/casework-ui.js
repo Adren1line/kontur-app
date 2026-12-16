@@ -13,6 +13,7 @@ import { changed, pushUndo } from '../../core/history.js';
 import { meshState } from '../../core/mesh.js';
 import { byId } from '../building/index.js';
 import { esc, openWindow } from '../uikit/index.js';
+import { AV_KINDS, AV_ORDER, avHint, avLiftKind } from './aventos.js';
 import { BLUM_DR, BLUM_NL } from './cabinets.js';
 import {
   CW_FT,
@@ -32,6 +33,7 @@ import {
   cwGeom,
   cwHardware,
   cwLeaves,
+  cwLiftDims,
   cwMass,
   cwMeshes,
   cwUnits,
@@ -165,6 +167,49 @@ const cwNum = (lab, k, v, extra = '') =>
 const cwSel = (lab, k, v, o, num) =>
   `<label class="fl">${lab}<select data-cw="${k}" ${num ? 'data-t="n"' : ''}>${o.map(([a, b]) => `<option value="${a}" ${String(a) === String(v) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`;
 const cwCol = (lab, k, v) => `<label class="fl">${lab}<input type="color" data-cw="${k}" value="${v}"></label>`;
+/**
+ * The choice of the AVENTOS lift of the antresol flap by hand (aventos.js): the kind, the power mechanism, the lever (the kinds that have a choice) and the hint by the catalogue
+ * (the range of the height of the cabinet, the weight of the front by the program data, the mechanisms and levers of the table of the catalogue).
+ */
+const cwLiftUi = (c, G) => {
+  const f = G.fronts.find(q => q.kind === 'flap'),
+    k = avLiftKind(c),
+    d = f ? cwLiftDims(G, f) : null;
+  const sel = (lab, key, v, list) => cwSel(lab, key, v, [['', '— не выбран —'], ...list]);
+  const h = k && d ? avHint(c.lift, d) : null;
+  return (
+    cwSel('Подъёмник (вручную)', 'lift', c.lift || '', [
+      ['', 'как раньше: строка по высоте, без модели'],
+      ['none', 'нет'],
+      ...AV_ORDER.map(q => [q, AV_KINDS[q].n])
+    ]) +
+    (k
+      ? sel(
+          'Силовой механизм',
+          'liftArt',
+          c.liftArt,
+          k.mechs.map(m => [
+            m.art,
+            m.art +
+              (m.lf ? ` · LF ${m.lf[0]}–${m.lf[1]}` : m.kh ? ` · KH ${m.kh[0]}–${m.kh[1]}` : '') +
+              (m.tip ? ' · TIP-ON' : '')
+          ])
+        ) +
+        (k.arms
+          ? sel(
+              'Рычаг',
+              'liftArm',
+              c.liftArm,
+              k.arms.map(m => [
+                m.art,
+                `${m.art} · KH ${m.kh[0]}–${m.kh[1]}${m.fg ? ` · FG ${m.fg[0]}–${m.fg[1]} кг` : ''}`
+              ])
+            )
+          : '') +
+        `<div class="hint ${h && !h.ok ? 'warn' : ''}">${h ? h.lines.map(esc).join('<br>') : ''}</div>`
+      : '')
+  );
+};
 const cwChk = (lab, k, v) =>
   `<label class="ck"><input type="checkbox" data-cw="${k}" data-t="b" ${v ? 'checked' : ''}>${lab}</label>`;
 /** The group «Открывание Blum»: TIP-ON of the doors (only with the handle «без ручек», cfg.tip), the drawer opening (cfg.dopen) and the hint of SERVO-DRIVE. */
@@ -241,7 +286,8 @@ function renderCasework() {
             cwSel('Антресоль открывается', 'antOpen', c.antOpen, [
               ['hinge', 'распашные дверцы'],
               ['lift', 'подъёмник Blum AVENTOS']
-            ])
+            ]) +
+            (c.antOpen === 'lift' ? cwLiftUi(c, G) : '')
           : ''
       }${cwNum('Монтажный зазор у стены слева', 'gL', c.gL)}${cwNum('Монтажный зазор у стены справа', 'gR', c.gR)}${c.open !== 'slide' ? cwNum('Добор у стены слева, мм', 'fillL', c.fillL) + cwNum('Добор у стены справа, мм', 'fillR', c.fillR) + (G.runs.some(R => R.corner) ? cwNum('Угловой добор между шкафами', 'cornerFill', c.cornerFill) : '') : ''}${cwNum('Зазор за корпусом (плинтус, неровность)', 'gB', c.gB)}${cwSel(
         'Основание',
@@ -355,6 +401,7 @@ function renderCasework() {
     ${cwBlumGrp(c)}`;
   cwBind($('#cwLeft'), c, k => {
     if (k === 'build' && c.build === 'built') c.back = 'none';
+    if (k === 'lift') c.liftArt = c.liftArm = ''; // the articles of another kind do not fit
   });
   const pSel = $('#cwLeft').querySelector('[data-cw="_product"]');
   if (pSel) pSel.onchange = null;

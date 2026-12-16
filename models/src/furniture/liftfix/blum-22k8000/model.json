@@ -1,0 +1,43 @@
+{
+  "id": "blum-22k8000",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HK top",
+  "art": "22K8000",
+  "name": "Заглушка (крышка) 22K8000",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "silkwhite": {
+      "tag": "Blum 22K8000 Заглушка (крышка)",
+      "col": "#f2f2ec"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      30.2,
+      91,
+      185
+    ],
+    "kind": "cap",
+    "descEn": "AVENTOS HK top stay lift, Cover cap large",
+    "tris": 1040,
+    "src": "https://3dwarehouse.sketchup.com/model/7499ba69-bbbe-4dc6-925b-30329939da8f (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "attrs": [
+      "Material: Nylon",
+      "Color / finish: deep gray/stainless steel long side brushed.",
+      "Item package: right+left"
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HK top stay lift, Cover cap large"
+}

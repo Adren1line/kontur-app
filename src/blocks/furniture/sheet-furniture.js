@@ -14,6 +14,7 @@ import { pushUndo } from '../../core/history.js';
 import { opInfo } from '../building/index.js';
 import { FINM, faceFinishAt, zoneCalc } from '../finishes/index.js';
 import { esc, openWindow } from '../uikit/index.js';
+import { avBill, avChosen } from './aventos.js';
 import { cbDefaults, hingesFor } from './cabinets.js';
 import { drRows } from './drilling.js';
 import { PART_OPEN, partCarcass, partsEditor, partsToCut } from './parts-editor.js';
@@ -177,7 +178,9 @@ export function sheetHardware(c, R, D) {
     return a + hingesFor(f.z1 - f.z0, f.x1 - f.x0, mir ? 24 : 13);
   }, 0);
   add_(`Петля ${hn}${c.handle === 'push' ? ' без пружины (под TIP-ON)' : ' BLUMOTION'} + ответная планка`, hc);
-  if (flaps.length) add_('Подъёмный механизм Blum AVENTOS HK-S / петли для откидной двери (комплект)', flaps.length);
+  for (const f of flaps)
+    if (avChosen(c)) for (const [n, q, u] of avBill(c, { KB: f.x1 - f.x0, LW: f.x1 - f.x0 - 36 }) || []) add_(n, q, u);
+    else add_('Подъёмный механизм Blum AVENTOS HK-S / петли для откидной двери (комплект)', 1);
   if (c.handle === 'push') add_('Толкатель Blum TIP-ON', doors.length + flaps.length);
   for (const f of drw) {
     const box = ps.find(

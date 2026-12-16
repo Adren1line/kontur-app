@@ -1,0 +1,38 @@
+{
+  "id": "blum-24k4201a",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HKi",
+  "art": "24K4201A",
+  "name": "Кронштейн 24K4201A",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 24K4201A Кронштейн",
+      "col": "#d2d2d2"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      4,
+      74,
+      11.8
+    ],
+    "kind": "bracket",
+    "descEn": "AVENTOS HKi, front fixing bracket for narrow aluminum frames, screw-on",
+    "tris": 696,
+    "src": "https://3dwarehouse.sketchup.com/model/57e7cf52-8c24-4cb1-928a-8561eb77f106 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HKi, front fixing bracket for narrow aluminum frames, screw-on"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "blum-20k1301t",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HK-XS",
+  "art": "20K1301T",
+  "name": "Подъёмный механизм 20K1301T",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 20K1301T Подъёмный механизм",
+      "col": "#cccccc"
+    },
+    "_auto_2": {
+      "tag": "Blum 20K1301T Подъёмный механизм",
+      "col": "#808080"
+    },
+    "_auto_3": {
+      "tag": "Blum 20K1301T Подъёмный механизм",
+      "col": "#bfbfbf"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      20.2,
+      173.7,
+      110.4
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HK-XS small stay lift, lift mechanism, PF=500-1200 (one-sided lift mechanism), for TIP-ON",
+    "tris": 1910,
+    "src": "https://3dwarehouse.sketchup.com/model/bbd3d8e9-e7cd-45bb-9a9f-7ac0d40220e6 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "pf": "500-1200",
+    "tipOn": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HK-XS small stay lift, lift mechanism, PF=500-1200 (one-sided lift mechanism), for TIP-ON"
+}

@@ -1,0 +1,135 @@
+{
+  "id": "blum-22q080z",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HL top",
+  "art": "22Q080Z",
+  "name": "Стабилизатор (деталь) 22Q080Z",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "04-ks-hellgrau": {
+      "tag": "Blum 22Q080Z Стабилизатор (деталь)",
+      "col": "#c0c0c0"
+    },
+    "DeepGrey": {
+      "tag": "Blum 22Q080Z Стабилизатор (деталь)",
+      "col": "#474747"
+    },
+    "StainlessSteel": {
+      "tag": "Blum 22Q080Z Стабилизатор (деталь)",
+      "col": "#bbb7c0"
+    }
+  },
+  "parts": [
+    {
+      "id": "stabadapt1",
+      "tag": "Blum 22Q080Z Адаптер стабилизатора (как 22Q0002)",
+      "select": {
+        "box": [
+          -10.5,
+          7.5,
+          151.4,
+          172.4,
+          -10.5,
+          10.5
+        ]
+      }
+    },
+    {
+      "id": "stabpart1",
+      "tag": "Blum 22Q080Z Деталь стабилизатора, 90 мм (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          72.4,
+          163.4,
+          156.6,
+          181.7,
+          -9.1,
+          16.2
+        ]
+      }
+    },
+    {
+      "id": "holder",
+      "tag": "Blum 22Q080Z Держатель стабилизатора (как 22Q0007)",
+      "select": {
+        "box": [
+          215.8,
+          231.8,
+          28.1,
+          65.9,
+          -28.7,
+          15.2
+        ]
+      }
+    },
+    {
+      "id": "connector",
+      "tag": "Blum 22Q080Z Соединитель Ø20 (цинк)",
+      "select": {
+        "box": [
+          259.9,
+          340.9,
+          192.5,
+          213.5,
+          50.6,
+          71.6
+        ]
+      }
+    },
+    {
+      "id": "stabpart2",
+      "tag": "Blum 22Q080Z Деталь стабилизатора, 90 мм (название по каталогу — уточнить)",
+      "select": {
+        "box": [
+          324.5,
+          415.5,
+          161.5,
+          186.7,
+          -11.4,
+          13.9
+        ]
+      }
+    },
+    {
+      "id": "stabadapt2",
+      "tag": "Blum 22Q080Z Адаптер стабилизатора (как 22Q0002)",
+      "select": {
+        "box": [
+          430.4,
+          448.4,
+          162.4,
+          183.4,
+          -24.1,
+          -3.1
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      457.9,
+      184.4,
+      99.3
+    ],
+    "kind": "stabilizer",
+    "descEn": "AVENTOS HL top lift up Connector set for cross stabilizer rod",
+    "tris": 3334,
+    "src": "https://3dwarehouse.sketchup.com/model/01025017-42ff-4aaf-b7c5-f2e355ba2d73 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "attrs": [
+      "Material: nylon / Zinc",
+      "Length: 80 mm"
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HL top lift up Connector set for cross stabilizer rod"
+}

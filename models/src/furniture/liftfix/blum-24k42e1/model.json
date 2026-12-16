@@ -1,0 +1,46 @@
+{
+  "id": "blum-24k42e1",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HKi",
+  "art": "24K42E1",
+  "name": "Кронштейн 24K42E1",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "2_hellgrau": {
+      "tag": "Blum 24K42E1 Кронштейн",
+      "col": "#c0c0c0"
+    },
+    "3_dunkelgrau": {
+      "tag": "Blum 24K42E1 Кронштейн",
+      "col": "#808080"
+    },
+    "grau_220": {
+      "tag": "Blum 24K42E1 Кронштейн",
+      "col": "#d2d2d2"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      5,
+      74,
+      24.2
+    ],
+    "kind": "bracket",
+    "descEn": "AVENTOS HKi, front fixing bracket for wood fronts, EXPANDO",
+    "tris": 2376,
+    "src": "https://3dwarehouse.sketchup.com/model/28f2f925-3d1f-472d-bd84-d95f8c67f025 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HKi, front fixing bracket for wood fronts, EXPANDO"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "blum-20k7a41",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HK-S",
+  "art": "20K7A41",
+  "name": "Ограничитель угла 20K7A41",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 20K7A41 Ограничитель угла",
+      "col": "#3f3f3f"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      14.3,
+      36.6,
+      13.1
+    ],
+    "kind": "clip",
+    "descEn": "100° angle restriction clip for AVENTOS HK-S",
+    "tris": 271,
+    "src": "https://3dwarehouse.sketchup.com/model/cde5c1b7-bd87-4823-bdae-3d6cfdfe5236 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "100° angle restriction clip for AVENTOS HK-S"
+}

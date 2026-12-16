@@ -1,0 +1,39 @@
+{
+  "id": "blum-20f6001",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HF",
+  "art": "20F6001",
+  "name": "Кронштейн 20F6001",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 20F6001 Кронштейн",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      13.5,
+      187,
+      275.5
+    ],
+    "kind": "bracket",
+    "descEn": "AVENTOS HF bi-fold lift system mounting bracket for face frame cabinet (set)",
+    "tris": 1236,
+    "src": "https://3dwarehouse.sketchup.com/model/8bb0e641-1138-4987-a7a9-7d317f1ac2a2 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "set": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HF bi-fold lift system mounting bracket for face frame cabinet (set)"
+}

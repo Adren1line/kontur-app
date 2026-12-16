@@ -1,0 +1,42 @@
+{
+  "id": "blum-23-8000",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HF/HS/HL top",
+  "art": "23.8000",
+  "name": "Заглушка (крышка) 23.8000",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 23.8000 Заглушка (крышка)",
+      "col": "#d2d2d2"
+    },
+    "_dunkelgrau": {
+      "tag": "Blum 23.8000 Заглушка (крышка)",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      14.5,
+      42,
+      33.6
+    ],
+    "kind": "cap",
+    "descEn": "Cover cap set AVENTOS HF/HS/HL top (incl. crank switch for drilling, enclosed), plain, right+left, for SERVO-DRIVE",
+    "tris": 1606,
+    "src": "https://3dwarehouse.sketchup.com/model/6de7fc79-d933-4458-9d01-4e4c9ee4230c (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "Cover cap set AVENTOS HF/HS/HL top (incl. crank switch for drilling, enclosed), plain, right+left, for SERVO-DRIVE"
+}

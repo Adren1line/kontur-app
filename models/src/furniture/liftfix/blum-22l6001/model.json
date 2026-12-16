@@ -1,0 +1,67 @@
+{
+  "id": "blum-22l6001",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HL top",
+  "art": "22L6001",
+  "name": "Кронштейн 22L6001",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 22L6001 Кронштейн",
+      "col": "#686a7c"
+    }
+  },
+  "parts": [
+    {
+      "id": "bracket1",
+      "tag": "Blum 22L6001 Кронштейн корпуса",
+      "select": {
+        "box": [
+          -34,
+          15.5,
+          -76.1,
+          80,
+          -220.5,
+          42
+        ]
+      }
+    },
+    {
+      "id": "bracket2",
+      "tag": "Blum 22L6001 Кронштейн корпуса",
+      "select": {
+        "box": [
+          220.9,
+          270.4,
+          -74.2,
+          81.9,
+          -220.5,
+          42
+        ]
+      }
+    }
+  ],
+  "meta": {
+    "size": [
+      303.4,
+      157,
+      261.5
+    ],
+    "kind": "bracket",
+    "descEn": "AVENTOS HL top lift up Mounting bracket for face frame cabinet",
+    "tris": 1144,
+    "src": "https://3dwarehouse.sketchup.com/model/0ccfa5fc-2d5b-4c2c-ba8c-1f18f96c170a (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HL top lift up Mounting bracket for face frame cabinet"
+}

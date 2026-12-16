@@ -1,0 +1,43 @@
+{
+  "id": "blum-20l2300-n5",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HL",
+  "art": "20L2300.N5",
+  "name": "Подъёмный механизм 20L2300.N5",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 20L2300.N5 Подъёмный механизм",
+      "col": "#cccccc"
+    },
+    "_auto_1": {
+      "tag": "Blum 20L2300.N5 Подъёмный механизм",
+      "col": "#7f7f7f"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      25,
+      148.6,
+      275
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HL lift up, lift mechanism, suitable for SERVO-DRIVE",
+    "tris": 2444,
+    "src": "https://3dwarehouse.sketchup.com/model/c26beba9-5b30-4823-b09f-912656fd5ed1 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "servo": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HL lift up, lift mechanism, suitable for SERVO-DRIVE"
+}

@@ -4998,6 +4998,41 @@
       ],
       "nav": true,
       "from": "flz1 (2026-12-16): конструктор пола игнорировал стены в ряде случаев"
+    },
+    {
+      "id": "nav-blum-3dw-models",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "Модели Blum с 3D Warehouse: AVENTOS, LEGRABOX (типы lift, liftfix, legrabox)",
+      "when": "Нужно добавить модели с 3D Warehouse (glb) или найти, где лежат AVENTOS / LEGRABOX из партий BlumUSA",
+      "where": "tools/glb-to-obj.js; tools/gen-blum-aventos.js; models/src/furniture/{lift,liftfix,legrabox}; tests/regression/1430-furniture-blum-aventos-3dw.test.js",
+      "how": "glb → `node tools/glb-to-obj.js` (метры, Y вверх) → `node tools/gen-blum-aventos.js --import <папка>` (model.obj.gz + source.txt, model.json по таблице KINDS) → `node tools/models.js`. Типы новые: drawer и servo нельзя (hwDrawerPick и тест 1107 перебирают весь тип). Подключение в шкафу — хук nav-furniture-aventos. Числа в файле проверять по габариту (20K5501 — мм под видом метров)",
+      "tests": [
+        "1430-furniture-blum-aventos-3dw"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "docs/MODELS.md, карточка bl1"
+    },
+    {
+      "id": "nav-furniture-aventos",
+      "target": {
+        "kind": "block",
+        "name": "furniture"
+      },
+      "title": "AVENTOS в шкафу: ручной выбор подъёмника, подсказка, проверки, спецификация, модель в 3D",
+      "when": "Нужно изменить выбор подъёмника верхнего фасада (вид, механизм, рычаг), его подсказку по каталогу, проверки или комплект в спецификации, либо поставить другую модель подъёмника в шкаф",
+      "where": "src/blocks/furniture/aventos.js (данные видов AV_KINDS, avHint, avChecks, avBill, avRec); casework.js (cfg lift / liftArt / liftArm, cwLiftDims, cwHardware, cwChecks, cwMeshes); casework-ui.js (cwLiftUi); hw-models.js (hwPutLift); kitchen.js и sheet-furniture.js (строки спецификации); tests/regression/1431-furniture-aventos-select.test.js, 1432-furniture-aventos-browser.test.js; База знаний Контур/10 Производители/Blum/Blum — AVENTOS, выбор подъёмника и сверка габаритов (av1).md",
+      "how": "cfg.lift: '' — выбора нет (старая строка по высоте фасада, без модели; так открываются старые проекты), 'none' — нет подъёмника, иначе ключ вида (hk, hks, hkxs, hki, hf, hs, hl); cfg.liftArt — артикул силового механизма вида (AV_KINDS[вид].mechs), cfg.liftArm — рычаг (HF, HS, HL). Данные видов — только из выписки каталога (КБ), чего нет — null / «уточнить»; LF не считается (диаграмм и плотности ρ в данных нет), вес фасада = площадь × кг/м² типа фасада программы (CW_FT.kg). Несоответствие — предупреждение в cwChecks (avChecks), не запрет. Один набор функций для шкафа, кухни и листовой мебели (R13): строка спецификации — avBill (кухня и листовая берут cfg.lift своего конфига, UI нет). 3D: hwPutLift ставит механизм на обе боковины секции (по геометрии модели: верх к низу верхней панели, перед на 10 мм за плоскостью фасада; отступы каталога не получены), набор из разнесённых деталей — собранным (cap над mech). Анимация — общий поворот фасада вверх; рычаги и складывание HF / HS / HL не показываются. Модель нового артикула — по docs/MODELS.md (карточка av1), части — таблица в tools/gen-blum-aventos.js (nameOf)",
+      "tests": [
+        "1431-furniture-aventos-select",
+        "1432-furniture-aventos-browser"
+      ],
+      "rules": [],
+      "nav": true,
+      "from": "docs/MODELS.md, карточка av1"
     }
   ]
 }

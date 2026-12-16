@@ -1,0 +1,7 @@
+23KA000
+SERVO-DRIVE for AVENTOS drive unit
+Material: Nylon
+Color(s): light gray / dark gray / white
+nominal voltage: 24 Volt
+Supply voltage type: Direct current
+source: 3dwarehouse.sketchup.com/model/2acd1dbb-1162-4aff-a1ce-c5aeea9438c8 (BlumUSA)

@@ -1,0 +1,44 @@
+{
+  "id": "blum-23p5020",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "SERVO-DRIVE",
+  "art": "23P5020",
+  "name": "Выключатель SERVO-DRIVE 23P5020",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_": {
+      "tag": "Blum 23P5020 Выключатель SERVO-DRIVE",
+      "col": "#fcfcfc"
+    },
+    "_auto_1": {
+      "tag": "Blum 23P5020 Выключатель SERVO-DRIVE",
+      "col": "#7f7f7f"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      14.5,
+      42,
+      33.6
+    ],
+    "kind": "servo-switch",
+    "descEn": "SERVO-DRIVE switch for AVENTOS, non-handed",
+    "tris": 1494,
+    "src": "https://3dwarehouse.sketchup.com/model/2a6ef415-83e1-44b0-b4ab-2eb0adb2876e (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "servo": true,
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "SERVO-DRIVE switch for AVENTOS, non-handed"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "blum-abd-1000",
+  "section": "furniture",
+  "type": "liftfix",
+  "brand": "Blum",
+  "series": "AVENTOS HK top",
+  "art": "ABD.1000",
+  "name": "Заглушка (крышка) ABD.1000",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum ABD.1000 Заглушка (крышка)",
+      "col": "#fdfdfd"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      5.4,
+      15.7,
+      50
+    ],
+    "kind": "cap",
+    "descEn": "AVENTOS HK top stay lift,  AVENTOS HK top cover cap, non-handed",
+    "tris": 995,
+    "src": "https://3dwarehouse.sketchup.com/model/eb965cea-0346-49d6-9e7c-11631e92d518 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HK top stay lift,  AVENTOS HK top cover cap, non-handed"
+}

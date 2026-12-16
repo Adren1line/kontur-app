@@ -1,0 +1,4 @@
+# tools/glb-to-obj.js
+newmtl _auto_
+Kd 0.4078 0.4157 0.4863
+d 1

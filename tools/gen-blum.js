@@ -359,7 +359,7 @@ function importSelf(dir) {
 function folders() {
   const out = [];
   if (!fs.existsSync(OUT)) return out;
-  for (const t of fs.readdirSync(OUT).filter(t => fs.statSync(path.join(OUT, t)).isDirectory())) for (const f of fs.readdirSync(path.join(OUT, t)).filter(f => f.startsWith('blum-'))) out.push({ type: t, id: f, dir: path.join(OUT, t, f) });
+  for (const t of fs.readdirSync(OUT).filter(t => fs.statSync(path.join(OUT, t)).isDirectory())) for (const f of fs.readdirSync(path.join(OUT, t)).filter(f => f.startsWith('blum-') && !fs.existsSync(path.join(OUT, t, f, 'source.txt')))) out.push({ type: t, id: f, dir: path.join(OUT, t, f) });
   return out;
 }
 const mats = o => [...new Set(o.F.map(f => f.m))];

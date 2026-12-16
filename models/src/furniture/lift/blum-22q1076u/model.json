@@ -1,0 +1,48 @@
+{
+  "id": "blum-22q1076u",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HL top",
+  "art": "22Q1076U",
+  "name": "Стабилизатор (деталь) 22Q1076U",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "origin": [
+    -538,
+    -10,
+    -0.02
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 22Q1076U Стабилизатор (деталь)",
+      "col": "#d2d2d2"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      1076,
+      19.9,
+      19.9
+    ],
+    "kind": "stabilizer",
+    "descEn": "AVENTOS HL top lift up, stabilizer rod, round, length: 1076 mm",
+    "tris": 144,
+    "src": "https://3dwarehouse.sketchup.com/model/d912cb49-33b0-46de-b4a0-d60aca2d8b22 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "originFile": [
+      -538,
+      -10,
+      -0.02
+    ],
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HL top lift up, stabilizer rod, round, length: 1076 mm"
+}

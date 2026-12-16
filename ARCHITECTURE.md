@@ -1131,6 +1131,11 @@ Review fixes: floor-cover `fcDedup` (clipConvex/mergeFrags), slope split `clipCo
 
 
 
+## v59.230 — Blum AVENTOS: модели и ручной выбор подъёмника
+
+- bl1: типы моделей `lift`, `liftfix`, `legrabox` (`models/src/furniture/…/blum-<арт>`), генератор `tools/gen-blum-aventos.js`; тест 1430.
+- av1: `furniture/aventos.js` (виды, подсказка, проверки, `avBill`), `hwPutLift` (`hw-models.js`), свойства `lift` / `liftArt` / `liftArm`; части наборов (`groupsOf` / `partsOf`); сверка габаритов — база знаний «Blum — AVENTOS, выбор подъёмника и сверка габаритов (av1)». Тесты 1431, 1432.
+
 ## v59.229 — пол не заходит в стены, чистовой пол под элементами
 
 - `XT.wall.cut('floor')` (`wall-floor-cut.js`), хук `cut` может вернуть массив контуров; `XT.gbody` / `XT.solid` режут пол; `floorFin` / `floorFinFoot` — галочка чистового слоя (`e.finUnder`), `wall-islands.js`; `floorsFollowWalls` из `afterEdit`; `roomFloorPolyAt` — острова, висящие стены, арки; `floorNetArea`. Тест 1422. Эталоны golden обновлены с согласия владельца.

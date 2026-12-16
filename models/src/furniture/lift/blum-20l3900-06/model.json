@@ -1,0 +1,47 @@
+{
+  "id": "blum-20l3900-06",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HL",
+  "art": "20L3900.06",
+  "name": "Рычаг (плечо) 20L3900.06",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 20L3900.06 Рычаг (плечо)",
+      "col": "#808080"
+    },
+    "_auto_2": {
+      "tag": "Blum 20L3900.06 Рычаг (плечо)",
+      "col": "#cccccc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      95.2,
+      407,
+      63.5
+    ],
+    "kind": "arm",
+    "descEn": "AVENTOS HL lift up, arm assembly (set), CH=450-580 mm",
+    "tris": 3108,
+    "src": "https://3dwarehouse.sketchup.com/model/82fc2a57-9599-4ab5-883d-4ee7a9be61c1 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "ch": [
+      450,
+      580
+    ],
+    "set": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HL lift up, arm assembly (set), CH=450-580 mm"
+}

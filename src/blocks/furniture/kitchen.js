@@ -20,6 +20,7 @@ import { DEVK } from '../routing/index.js';
 import { cR, esc, openWindow, xGroups } from '../uikit/index.js';
 import { captionBox, pathPoly, w2s } from '../view2d/index.js';
 import { meshGroup } from '../view3d/index.js';
+import { avBill, avChosen } from './aventos.js';
 import { BLUM_DR, BLUM_NL, cabParts, hingesFor } from './cabinets.js';
 import { dr3Box, dr3Cut, dr3FrontBores, dr3Handle, dr3HandleSpots, dr3Screws } from './drill-3d.js';
 import { drBores, drRows, drillUnit } from './drilling.js';
@@ -1805,8 +1806,11 @@ export function kitHardware(e) {
         );
       if (f.kind === 'drawer')
         add_(`${BLUM_DR[c.drawer]}, NL ${BLUM_NL(cd)} мм${c.handle === 'tipon' ? ', SERVO-DRIVE' : ', BLUMOTION'}`, 1);
-      if (f.kind === 'flap')
-        add_(f.z1 - f.z0 > 450 ? 'Blum AVENTOS HF (складной подъёмник)' : 'Blum AVENTOS HK top (подъёмник)', 1);
+      if (f.kind === 'flap') {
+        // the lift chosen by hand (cfg.lift, aventos.js) — the same rows as the casework; no choice — the old row by the height
+        if (avChosen(c)) for (const [n, q] of avBill(c, { KB: f.x1 - f.x0, LW: f.x1 - f.x0 - 36 }) || []) add_(n, q);
+        else add_(f.z1 - f.z0 > 450 ? 'Blum AVENTOS HF (складной подъёмник)' : 'Blum AVENTOS HK top (подъёмник)', 1);
+      }
       if (f.kind === 'dw') add_('Петли для фасада ПММ (комплект Häfele)', 1);
       if (c.handle === 'bar' && !f.tech && f.kind !== 'blind') add_('Ручка-скоба Häfele 160 мм', 1);
     }

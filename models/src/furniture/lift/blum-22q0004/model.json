@@ -1,0 +1,38 @@
+{
+  "id": "blum-22q0004",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HL top",
+  "art": "22Q0004",
+  "name": "Стабилизатор (деталь) 22Q0004",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "far-ob_dg": {
+      "tag": "Blum 22Q0004 Стабилизатор (деталь)",
+      "col": "#828282"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      77.5,
+      20,
+      20
+    ],
+    "kind": "stabilizer",
+    "descEn": "AVENTOS HL top lift up, length adapter for cross stabiliser, insertion",
+    "tris": 796,
+    "src": "https://3dwarehouse.sketchup.com/model/73d388ee-8693-4bdd-8af5-3fe6534124db (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HL top lift up, length adapter for cross stabiliser, insertion"
+}

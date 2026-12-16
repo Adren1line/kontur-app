@@ -1,0 +1,52 @@
+{
+  "id": "blum-22l2210",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HL top",
+  "art": "22L2210",
+  "name": "Подъёмный механизм 22L2210",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 22L2210 Подъёмный механизм",
+      "col": "#d2d2d2"
+    },
+    "3_dunkelgrau": {
+      "tag": "Blum 22L2210 Подъёмный механизм",
+      "col": "#808080"
+    },
+    "5_blum-orange": {
+      "tag": "Blum 22L2210 Подъёмный механизм",
+      "col": "#ff460a"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      34,
+      132.8,
+      260.2
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HL top lift up, lift mechanism (Set), CH=300-389 mm, with SYSTEM screws, suitable for SERVO-DRIVE",
+    "tris": 5898,
+    "src": "https://3dwarehouse.sketchup.com/model/d4cb618b-5aa9-480a-bf19-a039da98c3e0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "ch": [
+      300,
+      389
+    ],
+    "set": true,
+    "servo": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HL top lift up, lift mechanism (Set), CH=300-389 mm, with SYSTEM screws, suitable for SERVO-DRIVE"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "blum-24k2300t",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HKi",
+  "art": "24K2300T",
+  "name": "Подъёмный механизм 24K2300T",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "grau_220": {
+      "tag": "Blum 24K2300T Подъёмный механизм",
+      "col": "#d2d2d2"
+    },
+    "3_dunkelgrau": {
+      "tag": "Blum 24K2300T Подъёмный механизм",
+      "col": "#808080"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      14.4,
+      128.5,
+      259.5
+    ],
+    "kind": "mechanism",
+    "descEn": "AVENTOS HKi, lift mechanism (Set), PF=420-1610 (with 2 pieces), for TIP-ON",
+    "tris": 7700,
+    "src": "https://3dwarehouse.sketchup.com/model/5ffe9616-b1e9-4edf-b5c7-4ecf124056c8 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "pf": "420-1610",
+    "set": true,
+    "tipOn": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HKi, lift mechanism (Set), PF=420-1610 (with 2 pieces), for TIP-ON"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "blum-20f3800-01",
+  "section": "furniture",
+  "type": "lift",
+  "brand": "Blum",
+  "series": "AVENTOS HF",
+  "art": "20F3800.01",
+  "name": "Рычаг (плечо) 20F3800.01",
+  "default": false,
+  "source": "3D Warehouse BlumUSA (glb → obj, tools/glb-to-obj.js), m, Y up; art = folder name",
+  "units": "m",
+  "axes": [
+    "x",
+    "z",
+    "y"
+  ],
+  "materials": {
+    "_auto_1": {
+      "tag": "Blum 20F3800.01 Рычаг (плечо)",
+      "col": "#7f7f7f"
+    },
+    "_auto_5": {
+      "tag": "Blum 20F3800.01 Рычаг (плечо)",
+      "col": "#fcfcfc"
+    }
+  },
+  "parts": [],
+  "meta": {
+    "size": [
+      19.6,
+      392.6,
+      50.8
+    ],
+    "kind": "arm",
+    "descEn": "AVENTOS HF bi-fold lift system, telescopic arm (set), CH=700-900 mm, non-handed",
+    "tris": 706,
+    "src": "https://3dwarehouse.sketchup.com/model/94106476-c12c-444a-ae51-40498d6e92c0 (3D Warehouse, BlumUSA); название и параметры — Blum, как в NAME.txt",
+    "ch": [
+      700,
+      900
+    ],
+    "set": true,
+    "nonHanded": true,
+    "note": "модель из 3D Warehouse (BlumUSA), метры, Y вверх, как в файле; сторона шкафа, перед и рабочее положение рычагов не проверялись — уточнить"
+  },
+  "ports": [],
+  "note": "AVENTOS HF bi-fold lift system, telescopic arm (set), CH=700-900 mm, non-handed"
+}
